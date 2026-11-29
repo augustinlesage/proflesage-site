@@ -10728,7 +10728,7 @@ const LABO = (function () {
   function guideHTML(x) {
     const ess = x.essais || [];
     return `<span>${fmt(x.p)}</span></p>${ess.length ? `<div class="row"><button type="button" class="btn ghost small" data-x="g-essai" data-i="0">Essayer avec <i>${esc(ess[0][0])}</i></button></div><p class="essai" aria-live="polite"></p>` : ''}
-      ${x.pas.map((p, j) => `<div class="g-pas" data-j="${j}"${j ? ' hidden' : ''}><p class="g-q"><span class="g-n">${j + 1}</span>${nb(p.q)}</p>${p.aide ? `<p class="g-aide small"><b>Coup de pouce${NB}:</b> ${nb(p.aide)}</p>` : ''}<div class="opts">${p.o.map(o => `<button type="button" class="opt" data-x="g-rep" data-j="${j}" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><p class="g-fb small" hidden></p></div>`).join('')}<div class="fb" hidden></div>`;
+      ${x.pas.map((p, j) => `<div class="g-pas" data-j="${j}"${j ? ' hidden' : ''}><p class="g-q"><span class="g-n">${j + 1}</span><span>${nb(p.q)}</span></p>${p.aide ? `<p class="g-aide small"><b>Coup de pouce${NB}:</b> ${nb(p.aide)}</p>` : ''}<div class="opts">${p.o.map(o => `<button type="button" class="opt" data-x="g-rep" data-j="${j}" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><p class="g-fb small" hidden></p></div>`).join('')}<div class="fb" hidden></div>`;
   }
   /* essai à plusieurs trous : pour chaque trou, un bouton Essayer et sa paire d’homophones */
   function essaiTrous(x) {
