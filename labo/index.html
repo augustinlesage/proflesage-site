@@ -670,6 +670,47 @@ header.top h1{color:var(--ink)}
 @keyframes apparait{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .fb .methode{display:block;margin:4px 0}
 @media (prefers-reduced-motion:reduce){.cart-regle.apparait{animation:none}}
+/* ---------- Lot C (29/11/2026) : trier un corpus, manipuler librement, J’explique, manipulation pas à pas ---------- */
+.opt.sel{border-color:var(--icon);background:var(--acc-soft);font-weight:700}
+.tri-banc{display:flex;flex-wrap:wrap;gap:8px;min-height:46px;padding:8px;border:1px dashed var(--clay);border-radius:12px;background:var(--paper);margin:6px 0 10px}
+.tri-carte{font:inherit;font-size:.92rem;text-align:left;padding:6px 11px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;max-width:100%}
+.tri-carte.sel{outline:2px solid var(--icon);outline-offset:2px}
+.tri-carte.ko{text-decoration:line-through;text-decoration-color:var(--brick);border-color:var(--brick);background:var(--brick-soft)}
+.tri-carte.ok{border-color:#4f9a5e;background:rgba(79,154,94,.12)}
+.tri-carte.fige{cursor:default;opacity:.8}
+.tri-carte:disabled{cursor:default}
+.tri-r{display:block;font-size:.75rem;font-weight:700;color:var(--muted);text-decoration:none}
+.tri-cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
+@media (max-width:560px){.tri-cols{grid-template-columns:1fr}}
+.tri-col{border:1px solid var(--line);border-radius:12px;background:var(--sheet);padding:6px;display:flex;flex-direction:column;gap:6px;min-height:90px}
+.tri-col.vise,.tri-banc.vise{border-color:var(--icon);box-shadow:0 0 0 2px var(--acc-soft)}
+.tri-col-h{font:inherit;font-weight:700;font-size:.85rem;border:0;border-radius:8px;background:var(--soft);color:var(--ink);padding:6px 8px;cursor:pointer;text-align:center}
+.tri-zone{display:flex;flex-direction:column;gap:6px}
+.tri-crit{margin-top:10px;border:1px dashed var(--clay);border-radius:12px;padding:10px 12px}
+.tri-crit .hyp-o{flex-direction:column;align-items:stretch}.tri-crit .hyp-o .opt{text-align:left;white-space:normal}
+.crit-fb{margin:8px 0 0}
+.mp-phr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
+.mp-fin{font-weight:700}
+.mp-act{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.mp-act .btn.sel{background:var(--acc-soft);border-color:var(--icon)}
+.mp-essai{border-left:3px solid var(--clay);padding:4px 10px;margin:0 0 10px}
+.mp-j{align-items:center;gap:8px;margin-top:4px}
+.mp-j .btn.ok{background:rgba(79,154,94,.16)}.mp-j .btn.ko{background:var(--brick-soft)}
+.mp-fb{margin:6px 0 0;border-radius:8px;padding:4px 8px}.mp-fb.ok{background:rgba(79,154,94,.12)}.mp-fb.ko{background:var(--brick-soft)}
+.mp-q{margin:10px 0 6px}
+.ex-qq{margin:4px 0 8px}
+.ex-l{display:flex;flex-direction:column;gap:4px;margin:6px 0}
+.ex-n{font-size:.82rem;font-weight:700;color:var(--muted)}
+.ex-phr{background:var(--paper);border-radius:10px;padding:8px 12px;min-height:1.5em;margin:8px 0}
+.ex-txt{width:100%;box-sizing:border-box;font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--sheet);color:var(--ink);resize:vertical}
+.ex-auto{margin:6px 0}.ex-c{display:flex;gap:8px;align-items:flex-start;font-size:.9rem;margin:3px 0}
+.g-pas{border-left:3px solid var(--clay);padding:2px 10px;margin:8px 0}
+.g-q{margin:0 0 6px;display:flex;gap:8px;align-items:baseline}
+.g-n{flex:none;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:.78rem;font-weight:800;border:2px solid var(--clay)}
+.g-aide{margin:0 0 6px;background:var(--sun-soft);border-radius:8px;padding:4px 8px}
+.g-fb{margin:6px 0 0;border-radius:8px;padding:4px 8px}.g-fb.ok{background:rgba(79,154,94,.12)}.g-fb.ko{background:var(--brick-soft)}
+html.dys .tri-carte,html.dys .tri-col,html.dys .tri-banc{border-width:2px}
+html.dys .tri-carte.ok,html.dys .opt.sel{border-width:3px;background:var(--sheet)}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
@@ -6283,6 +6324,198 @@ window.NPARC = window.NPARC || {};
 })();
 
 ;
+/* Lot C de l’audit (29/11/2026) — écrit pour le Laboratoire de la langue (M. Lesage, enseignant de français), licence CC BY-NC-SA 4.0.
+   Le programme demande « l’observation de corpus qui favorise la comparaison, les tris, les classements et les manipulations
+   syntaxiques » (cycle 3, BO n° 16 de 2025) et que l’élève « justifie ses choix » (cycle 4).
+   1. TRI : un corpus à trier par module (5 par niveau), en tête de « Observer et manipuler ». Le critère est demandé après le tri.
+   2. MANIP : « Manipuler librement » (supprimer, déplacer, remplacer, puis juger la phrase obtenue) dans six étapes de syntaxe.
+   3. EXPL : « J’explique » guidé (manipulation, résultat, conclusion) dans les mêmes étapes, et une version écrite en défi,
+      envoyée au professeur (journal de l’élève, 500 caractères au plus).
+   4. GUIDE : manipulation pas à pas avec coup de pouce dégressif dans « Je reprends les bases », modèle sur l’étape 6-P2.
+   Chargé après lot-b.js. Moteur : parcours2.js (kinds trier, manipuler, explique, guide). */
+(function () {
+  const NP = window.NPARC || {};
+  const ETAPES = {};
+  Object.keys(NP).forEach(function (p) { (NP[p].modules || []).forEach(function (m) { m.steps.forEach(function (s) { ETAPES[s.id] = s; }); }); });
+  const errDe = function (s) { const L = [s.reflexe].concat(s.manip || [], s.exos || []).filter(Boolean); for (let i = 0; i < L.length; i++) if (L[i].err) return L[i].err; return undefined; };
+
+  /* ---------- 1. Trier un corpus : cols, c: [[élément, colonne]], crit: { o, r }, x ---------- */
+  const TRI = {
+    /* 6ᵉ */
+    '6-P2': { cols: ['COD', 'attribut du sujet'], c: [['Léa mange **une pomme**.', 0], ['Léa semble **fatiguée**.', 1], ['Mon frère répare **le vélo**.', 0], ['Mon frère est **pompier**.', 1], ['Les enfants regardent **le ciel**.', 0], ['Les enfants deviennent **calmes**.', 1], ['Paul prend **son cartable**.', 0], ['Ce gâteau parait **délicieux**.', 1]],
+      crit: { o: ['Le verbe : être, sembler, devenir, paraitre, ou un autre verbe.', 'La place du groupe après le verbe.', 'La longueur du groupe.'], r: 0 },
+      x: 'Après un <em class="fx">verbe d’état</em> (<i>être, sembler, paraitre, devenir</i>), le groupe désigne le sujet lui-même : c’est un attribut du sujet. Après un autre verbe, il se remplace par <i>le, la, les</i> : c’est un COD.' },
+    '6-V3': { cols: ['temps du discours', 'temps du récit'], c: [['« Je **pars** demain », dit Tom.', 0], ['Le lendemain, Tom **partit** à l’aube.', 1], ['« Nous **avons gagné** ! » crient les joueurs.', 0], ['Les joueurs **rentrèrent** fatigués.', 1], ['« Tu **viendras** avec moi ? » demande Léa.', 0], ['La nuit **tombait** sur le village.', 1], ['« Il **fait** froid ici », murmura-t-elle.', 0], ['Le chevalier **prit** son épée.', 1]],
+      crit: { o: ['Qui parle : un personnage qui s’adresse à quelqu’un, ou le narrateur qui raconte.', 'La longueur de la phrase.', 'La présence d’un nom propre.'], r: 0 },
+      x: 'Dans les paroles d’un personnage, on emploie les <em class="fx">temps du discours</em> (présent, passé composé, futur). Le narrateur raconte avec les <em class="fx">temps du récit</em> (passé simple, imparfait).' },
+    '6-G1': { cols: ['adjectif', 'complément du nom'], c: [['une robe **rouge**', 0], ['une robe **de soirée**', 1], ['un chat **noir**', 0], ['un sac **en cuir**', 1], ['une **grande** maison', 0], ['la maison **de mes grands-parents**', 1], ['un film **passionnant**', 0], ['un verre **à pied**', 1]],
+      crit: { o: ['Le complément du nom commence par une préposition (de, en, à…).', 'L’adjectif est toujours placé après le nom.', 'Le complément du nom est le groupe le plus court.'], r: 0 },
+      x: 'Le complément du nom est relié au nom par une <em class="fx">préposition</em> (<i>de, en, à</i>) et ne s’accorde pas. L’adjectif s’accorde avec le nom : <i>des robes rouges</i>, <i>des robes de soirée</i>.' },
+    '6-H2': { cols: ['infinitif en -er', 'participe passé en -é'], c: [['Je vais **manger**.', 0], ['J’ai **mangé**.', 1], ['Il faut **ranger** ta chambre.', 0], ['Tu as **rangé** ta chambre.', 1], ['Nous voulons **jouer**.', 0], ['Les enfants ont **joué** dehors.', 1], ['Elle aime **chanter**.', 0], ['Le gâteau est **coupé**.', 1]],
+      crit: { o: ['On peut remplacer par vendre (infinitif) ou par vendu (participe passé).', 'Le mot est à la fin de la phrase.', 'Il y a un sujet juste avant le mot.'], r: 0 },
+      x: 'Je remplace par un verbe du 3ᵉ groupe : <i>je vais <b>vendre</b></i> → infinitif en <em class="fx">-er</em> ; <i>j’ai <b>vendu</b></i> → participe passé en <em class="fx">-é</em>.' },
+    '6-L1': { cols: ['préfixe', 'suffixe'], c: [['**dé**coller', 0], ['lente**ment**', 1], ['**im**possible', 0], ['jardin**ier**', 1], ['**pré**voir', 0], ['gentil**lesse**', 1], ['**in**connu', 0], ['boulang**erie**', 1]],
+      crit: { o: ['Le préfixe est placé avant le radical, le suffixe après.', 'Le préfixe change toujours la classe du mot.', 'Le suffixe a toujours deux lettres.'], r: 0 },
+      x: 'Le <em class="fx">préfixe</em> se place avant le radical et change le sens (<i>coller → décoller</i>). Le <em class="fx">suffixe</em> se place après et change souvent la classe du mot (<i>lent → lentement</i>).' },
+    /* 5ᵉ */
+    '5-P2': { cols: ['moyen', 'manière', 'but'], c: [['Il ouvre la porte **avec une clé**.', 0], ['Il marche **lentement**.', 1], ['Il s’entraine **pour gagner**.', 2], ['Elle voyage **en train**.', 0], ['Elle parle **avec douceur**.', 1], ['Elle économise **afin d’acheter un vélo**.', 2], ['Nous écrivons **au crayon**.', 0], ['Nous chantons **à voix basse**.', 1], ['Ils se lèvent tôt **pour voir le lever du soleil**.', 2]],
+      crit: { o: ['Le sens du complément : avec quoi, de quelle façon, dans quel but.', 'La place du groupe dans la phrase.', 'Le nombre de mots du groupe.'], r: 0 },
+      x: 'Le <em class="fx">moyen</em> est l’outil (<i>avec une clé</i>), la <em class="fx">manière</em> est la façon de faire (<i>lentement</i>), le <em class="fx">but</em> est ce qu’on veut obtenir (<i>pour gagner</i>).' },
+    '5-V3': { cols: ['premier plan (passé simple)', 'arrière-plan (imparfait)'], c: [['Il **faisait** nuit.', 1], ['Soudain, un cri **retentit**.', 0], ['Le vent **soufflait** fort.', 1], ['Le loup **sortit** du bois.', 0], ['Les oiseaux **chantaient** dans les arbres.', 1], ['Alors, Marie **ouvrit** la fenêtre.', 0], ['La maison **semblait** vide.', 1], ['Elle **appela** son frère.', 0]],
+      crit: { o: ['Les actions qui font avancer l’histoire, ou le décor et les descriptions.', 'Les phrases courtes et les phrases longues.', 'Les verbes en -er et les autres.'], r: 0 },
+      x: 'Le <em class="fx">passé simple</em> raconte les actions qui font avancer l’histoire (premier plan). L’<em class="fx">imparfait</em> peint le décor, les descriptions, les habitudes (arrière-plan).' },
+    '5-G1': { cols: ['article', 'déterminant possessif', 'déterminant démonstratif'], c: [['**le** livre', 0], ['**mon** livre', 1], ['**ce** livre', 2], ['**une** table', 0], ['**leurs** amis', 1], ['**cette** idée', 2], ['**des** fleurs', 0], ['**notre** maison', 1], ['**ces** enfants', 2]],
+      crit: { o: ['Ce que le déterminant ajoute : rien de plus, à qui est la chose, ou on la montre.', 'Le genre du nom.', 'Le nombre de lettres du déterminant.'], r: 0 },
+      x: 'L’<em class="fx">article</em> présente le nom, le <em class="fx">possessif</em> dit à qui est la chose (<i>mon, leurs</i>), le <em class="fx">démonstratif</em> la montre (<i>ce, cette, ces</i>).' },
+    '5-H2': { q: 'Range chaque nom selon son genre. Essaie-le avec un déterminant et un adjectif.', cols: ['masculin', 'féminin'], c: [['orage', 0], ['autoroute', 1], ['éclair', 0], ['atmosphère', 1], ['pétale', 0], ['oasis', 1], ['astérisque', 0], ['épice', 1]],
+      crit: { o: ['J’essaie avec un déterminant et un adjectif : un orage violent, une épice forte.', 'Les noms qui finissent par -e sont féminins.', 'Les noms qui commencent par une voyelle sont masculins.'], r: 0 },
+      x: 'Devant une voyelle, <i>l’</i> cache le genre : on vérifie avec <i>un / une</i> et un adjectif (<i>un orage violent</i>, <i>une oasis fraiche</i>). La lettre finale ne suffit pas : <i>pétale</i> est masculin.' },
+    '5-L3': { cols: ['familier', 'courant', 'soutenu'], c: [['bouquin', 0], ['livre', 1], ['ouvrage', 2], ['bosser', 0], ['travailler', 1], ['se marrer', 0], ['rire', 1], ['s’esclaffer', 2], ['demeure', 2]],
+      crit: { o: ['À qui je parle et dans quelle situation j’emploierais le mot.', 'La longueur du mot.', 'L’âge du mot.'], r: 0 },
+      x: 'Le niveau <em class="fx">familier</em> s’emploie entre proches, le niveau <em class="fx">courant</em> partout, le niveau <em class="fx">soutenu</em> à l’écrit ou dans une situation officielle.' },
+    /* 4ᵉ */
+    '4-P3': { cols: ['subordonnée complétive', 'subordonnée relative'], c: [['Je pense **que tu as raison**.', 0], ['Le livre **que tu lis** est passionnant.', 1], ['Il dit **qu’il viendra**.', 0], ['La fille **qui chante** est ma sœur.', 1], ['J’espère **que tu vas mieux**.', 0], ['La ville **où je suis né** est petite.', 1], ['Nous savons **que la Terre tourne**.', 0], ['Le chien **que j’ai adopté** dort.', 1]],
+      crit: { o: ['La relative complète un nom, son antécédent ; la complétive complète un verbe.', 'La complétive commence toujours par que, la relative jamais.', 'La relative est toujours à la fin de la phrase.'], r: 0 },
+      x: 'La <em class="fx">relative</em> complète un nom (<i>le livre que tu lis</i>) et se supprime. La <em class="fx">complétive</em> complète un verbe (<i>je pense que…</i>) et se remplace par <i>cela</i>. Les deux peuvent commencer par <i>que</i>.' },
+    '4-V2': { cols: ['indicatif', 'subjonctif'], c: [['Je sais qu’il **vient**.', 0], ['Je veux qu’il **vienne**.', 1], ['Il est sûr que tu **réussiras**.', 0], ['Il faut que tu **réussisses**.', 1], ['Je pense qu’elle **est** là.', 0], ['Je doute qu’elle **soit** là.', 1], ['Nous voyons qu’il **pleut**.', 0], ['Nous regrettons qu’il **pleuve**.', 1]],
+      crit: { o: ['Le verbe principal : un fait certain, ou une volonté, un doute, un sentiment.', 'La personne du verbe.', 'La présence de que.'], r: 0 },
+      x: 'Après un verbe qui présente un <em class="fx">fait certain</em> (<i>savoir, voir, être sûr</i>), on emploie l’indicatif. Après une <em class="fx">volonté, un doute, un sentiment</em> (<i>vouloir, douter, regretter, il faut</i>), le subjonctif.' },
+    '4-G1': { cols: ['comparatif', 'superlatif'], c: [['Léa est **plus grande que** sa sœur.', 0], ['C’est **la plus grande** de la classe.', 1], ['Ce film est **moins drôle que** l’autre.', 0], ['C’est **le moins cher** du magasin.', 1], ['Il est **aussi rapide que** moi.', 0], ['C’est **le meilleur** joueur de l’équipe.', 1], ['Ce gâteau est **meilleur que** le mien.', 0], ['C’est **la pire** idée de toutes.', 1]],
+      crit: { o: ['Le comparatif compare deux éléments ; le superlatif place au plus haut ou au plus bas d’un ensemble.', 'Le superlatif s’emploie toujours avec plus.', 'Le comparatif est toujours plus court.'], r: 0 },
+      x: 'Le <em class="fx">comparatif</em> compare (<i>plus… que, moins… que, aussi… que</i>). Le <em class="fx">superlatif</em> place au sommet d’un ensemble, avec un déterminant (<i>le plus, la moins, le meilleur</i>).' },
+    '4-H2': { q: 'Quelle lettre muette termine chaque mot ? Pense à un mot de la même famille.', cols: ['d', 't', 's'], c: [['gran…', 0], ['blon…', 0], ['bavar…', 0], ['chocola…', 1], ['peti…', 1], ['enfan…', 1], ['gro…', 2], ['françai…', 2], ['tapi…', 2]],
+      crit: { o: ['Un mot de la même famille fait entendre la lettre : grandeur, chocolatier, grosse.', 'On écrit toujours d après n.', 'Les mots courts finissent par t.'], r: 0 },
+      x: 'On fait entendre la lettre muette avec un mot de la <em class="fx">même famille</em> ou avec le féminin : <i>grande, blonde, bavarde</i> ; <i>chocolatier, petite, enfantin</i> ; <i>grosse, française, tapisser</i>.' },
+    '4-L1': { cols: ['nom', 'adjectif', 'adverbe'], c: [['rapidité', 0], ['rapide', 1], ['rapidement', 2], ['douceur', 0], ['doux', 1], ['doucement', 2], ['tristesse', 0], ['triste', 1], ['tristement', 2]],
+      crit: { o: ['Le suffixe : -ité, -eur, -esse forment des noms ; -ment forme des adverbes.', 'La première lettre du mot.', 'Le nombre de syllabes.'], r: 0 },
+      x: 'La <em class="fx">dérivation</em> change la classe du mot : les suffixes <i>-ité, -eur, -esse</i> forment des noms, <i>-ment</i> forme des adverbes à partir de l’adjectif au féminin (<i>douce → doucement</i>).' },
+    /* 3ᵉ */
+    '3-P3': { cols: ['relative', 'complétive', 'circonstancielle'], c: [['L’élève **qui a gagné** reçoit un prix.', 0], ['Je crois **qu’il a gagné**.', 1], ['Nous partirons **quand il aura gagné**.', 2], ['Le stylo **dont je me sers** est bleu.', 0], ['Elle souhaite **que tu viennes**.', 1], ['**Bien qu’il pleuve**, nous sortons.', 2], ['La maison **où il vit** est ancienne.', 0], ['On raconte **que ce château est hanté**.', 1], ['Il est resté **parce qu’il était malade**.', 2]],
+      crit: { o: ['La manipulation : la relative complète un nom, la complétive se remplace par cela, la circonstancielle se déplace et se supprime.', 'Le premier mot de la subordonnée.', 'La place de la subordonnée dans la phrase.'], r: 0 },
+      x: 'Le premier mot ne suffit pas (<i>que</i> introduit relatives et complétives). On manipule : la <em class="fx">relative</em> complète un nom, la <em class="fx">complétive</em> se remplace par <i>cela</i>, la <em class="fx">circonstancielle</em> se déplace et se supprime.' },
+    '3-V2': { cols: ['indicatif', 'subjonctif'], c: [['Nous attendrons jusqu’à ce qu’il **revienne**.', 1], ['Nous partirons après qu’il **sera revenu**.', 0], ['Il travaille pour que tu **puisses** te reposer.', 1], ['Il travaille parce que tu **es** fatigué.', 0], ['Bien qu’elle **soit** fatiguée, elle continue.', 1], ['Comme elle **est** fatiguée, elle s’arrête.', 0], ['Avant que tu **partes**, ferme la porte.', 1], ['Puisque tu **pars**, ferme la porte.', 0]],
+      crit: { o: ['La conjonction : le but, la concession, avant que, jusqu’à ce que demandent le subjonctif ; la cause et après que, l’indicatif.', 'Le temps du verbe principal.', 'La personne du sujet.'], r: 0 },
+      x: 'C’est la <em class="fx">conjonction</em> qui choisit le mode : <i>pour que, bien que, avant que, jusqu’à ce que</i> + subjonctif ; <i>parce que, comme, puisque, après que</i> + indicatif.' },
+    '3-G2': { cols: ['participe accordé', 'participe invariable'], c: [['Les fleurs que j’ai **cueillies**.', 0], ['Les heures que j’ai **dormi**.', 1], ['La lettre que tu as **écrite**.', 0], ['Les vingt euros que ce livre a **couté**.', 1], ['Les amis que nous avons **invités**.', 0], ['Les efforts qu’il a **fallu**.', 1], ['Les chansons que vous avez **chantées**.', 0], ['Les années qu’il a **vécu** à Paris.', 1]],
+      crit: { o: ['Si que reprend un vrai COD (je les ai cueillies), le participe s’accorde ; s’il reprend une durée, un prix ou un verbe impersonnel, il reste invariable.', 'Le participe s’accorde toujours avec que.', 'Le participe ne s’accorde jamais avec avoir.'], r: 0 },
+      x: 'Je pronominalise : <i>j’ai cueilli les fleurs → je <b>les</b> ai cueillies</i> (COD placé avant : accord). On ne dit pas <i>je les ai dormies</i> : <i>que</i> reprend une <em class="fx">durée</em>, le participe reste invariable.' },
+    '3-H1': { q: 'Range chaque phrase selon le mot qui complète le trou.', cols: ['quelque (environ)', 'quelques (déterminant)', 'quel que (+ être)'], c: [['Il a ___ vingt ans.', 0], ['J’ai ___ amis ici.', 1], ['___ soient tes raisons, reste.', 2], ['Il y a ___ cent mètres.', 0], ['Elle lit ___ livres.', 1], ['___ soit le temps, je sors.', 2], ['Il reste ___ minutes.', 1], ['Ils étaient ___ trois cents.', 0], ['___ soient les risques, il ira.', 2]],
+      crit: { o: ['Je remplace par environ (invariable) ou par des (déterminant), ou je repère le verbe être au subjonctif juste après.', 'La place du trou dans la phrase.', 'Le nombre de mots de la phrase.'], r: 0 },
+      x: 'Devant un nombre, <i>quelque</i> veut dire <em class="fx">environ</em> et reste invariable. Devant un nom, <i>quelques</i> est un déterminant qui s’accorde. Devant <i>être</i> au subjonctif, on écrit <em class="fx">quel que</em> en deux mots, accordé avec le sujet : <i>quelles que soient tes raisons</i>.' },
+    '3-L1': { cols: ['emprunt à l’anglais', 'emprunt à l’arabe', 'emprunt à l’italien'], c: [['week-end', 0], ['football', 0], ['parking', 0], ['algèbre', 1], ['toubib', 1], ['bled', 1], ['pizza', 2], ['piano', 2], ['balcon', 2]],
+      crit: { o: ['Je pense à la langue d’origine : la forme du mot et son domaine (sport, sciences, musique…).', 'La longueur du mot.', 'La première lettre du mot.'], r: 0 },
+      x: 'Les emprunts gardent souvent la trace de leur origine : <em class="fx">anglais</em> pour le sport et les loisirs (<i>football, week-end</i>), <em class="fx">arabe</em> pour les sciences et la langue familière (<i>algèbre, toubib</i>), <em class="fx">italien</em> pour la musique et l’architecture (<i>piano, balcon</i>).' },
+    /* FLE */
+    'F-A1-2': { cols: ['phrase affirmative', 'phrase négative'], c: [['Je mange.', 0], ['Je ne mange pas.', 1], ['Il n’aime pas le lait.', 1], ['Il aime le lait.', 0], ['Nous ne sortons jamais.', 1], ['Nous sortons souvent.', 0], ['Elle n’a plus faim.', 1], ['Elle a faim.', 0]],
+      crit: { o: ['ne… pas, ne… jamais, ne… plus entourent le verbe.', 'La phrase négative est plus longue.', 'Le verbe est à la fin de la phrase.'], r: 0 },
+      x: 'La négation a <em class="fx">deux mots</em> autour du verbe : <i>ne… pas, ne… jamais, ne… plus</i>. Devant une voyelle, <i>ne</i> devient <i>n’</i>.' },
+    'F-A1-3': { cols: ['être', 'avoir'], c: [['je suis', 0], ['tu as', 1], ['il est', 0], ['nous avons', 1], ['vous êtes', 0], ['ils ont', 1], ['tu es', 0], ['j’ai', 1]],
+      crit: { o: ['Je connais par cœur la conjugaison des deux verbes.', 'Les formes avec s sont avoir.', 'Les formes courtes sont être.'], r: 0 },
+      x: '<i>être</i> : je suis, tu es, il est, nous sommes, vous êtes, ils sont. <i>avoir</i> : j’ai, tu as, il a, nous avons, vous avez, ils ont. On les apprend <em class="fx">par cœur</em>.' },
+    'F-A1-4': { q: 'Range chaque nom : un ou une ?', cols: ['masculin (un, le)', 'féminin (une, la)'], c: [['livre', 0], ['table', 1], ['stylo', 0], ['chaise', 1], ['cahier', 0], ['fenêtre', 1], ['sac', 0], ['porte', 1]],
+      crit: { o: ['Je l’ai appris avec son article : un livre, une table.', 'Les noms qui finissent par -e sont féminins.', 'Les noms courts sont masculins.'], r: 0 },
+      x: 'Le genre ne se voit pas toujours : on apprend chaque nom <em class="fx">avec son article</em>. <i>un livre</i>, mais <i>une table</i>.' },
+    'F-A2-4': { q: 'Range chaque phrase : a ou à ?', cols: ['a (verbe avoir)', 'à (préposition)'], c: [['Il ___ un chien.', 0], ['Je vais ___ Paris.', 1], ['Elle ___ froid.', 0], ['Nous allons ___ la piscine.', 1], ['Tom ___ dix ans.', 0], ['C’est ___ moi.', 1], ['On ___ gagné.', 0], ['Je pense ___ toi.', 1]],
+      crit: { o: ['Je remplace par avait : si la phrase est correcte, c’est a.', 'à est toujours avant un nom de ville.', 'a est toujours après il ou elle.'], r: 0 },
+      x: 'Je remplace par <em class="fx">avait</em> : <i>il avait un chien</i> → <i>a</i>. Si c’est impossible (<i>je vais avait Paris</i>), c’est <i>à</i>.' },
+    'F-A2-5': { cols: ['synonyme de content', 'contraire de content'], c: [['heureux', 0], ['triste', 1], ['joyeux', 0], ['malheureux', 1], ['ravi', 0], ['déçu', 1], ['satisfait', 0], ['mécontent', 1]],
+      crit: { o: ['Le sens du mot : le même sens, ou le sens opposé.', 'Le préfixe du mot.', 'La longueur du mot.'], r: 0 },
+      x: 'Un <em class="fx">synonyme</em> a presque le même sens (<i>content, heureux</i>). Un <em class="fx">contraire</em> a le sens opposé (<i>content, mécontent</i>).' }
+  };
+  Object.keys(TRI).forEach(function (id) {
+    const s = ETAPES[id], d = TRI[id]; if (!s) return;
+    s.manip = [{ kind: 'trier', titre: 'Trier un corpus', consigne: 'Touche un élément, puis touche sa colonne (ou fais-le glisser). Quand tout est rangé, valide, puis dis quel critère tu as utilisé.', cols: d.cols, err: errDe(s), items: [{ q: d.q, c: d.c, crit: d.crit, x: d.x }] }].concat(s.manip || []);
+  });
+
+  /* ---------- 2. Manipuler librement : g = groupes ; s, d, r = phrases justes obtenues ([phrase, false] : obtenue mais fausse) ---------- */
+  const MANIP = {
+    '6-P2': { pron: ['les', 'leur'], items: [
+      { g: [{ t: 'Les enfants' }, { t: 'offrent' }, { t: 'des fleurs', r: { les: 'Les enfants les offrent à leur mère.' } }, { t: 'à leur mère', s: 'Les enfants offrent des fleurs.', d: ['À leur mère, les enfants offrent des fleurs.', false], r: { leur: 'Les enfants leur offrent des fleurs.' } }], v: 1,
+        q: 'Quel groupe est le COI ?', r: 'à leur mère', x: '<i>à leur mère</i> se remplace par <i>leur</i>, placé devant le verbe : c’est le <em class="fx">COI</em>. <i>des fleurs</i> se remplace par <i>les</i> : c’est le COD. On peut supprimer le COI : la suppression ne suffit donc pas, c’est le <em class="fx">pronom</em> qui permet de conclure.' },
+      { pron: ['la', 'lui'], g: [{ t: 'Léa' }, { t: 'ressemble' }, { t: 'à sa grand-mère', r: { lui: 'Léa lui ressemble.' } }], v: 1,
+        q: 'Le groupe <i>à sa grand-mère</i> est…', o: ['un COD', 'un COI', 'un CC de lieu'], r: 'un COI', x: 'On ne peut ni le supprimer ni le déplacer, et il se remplace par <i>lui</i> : c’est un <em class="fx">COI</em> du verbe <i>ressembler à</i>.' }] },
+    '6-P3': { pron: ['le', 'y'], items: [
+      { g: [{ t: 'Chaque matin', cc: true, s: 'Léa prend le bus devant l’école.', d: 'Léa prend le bus devant l’école chaque matin.' }, { t: 'Léa' }, { t: 'prend' }, { t: 'le bus', r: { le: 'Chaque matin, Léa le prend devant l’école.' } }, { t: 'devant l’école', s: 'Chaque matin, Léa prend le bus.', d: 'Devant l’école, Léa prend le bus chaque matin.', r: { y: 'Chaque matin, Léa y prend le bus.' } }], v: 2,
+        q: 'Quel groupe est le complément circonstanciel de lieu ?', r: 'devant l’école', x: '<i>devant l’école</i> se <em class="fx">supprime</em>, se <em class="fx">déplace</em> et se remplace par <i>y</i> : c’est un CC de lieu. <i>Chaque matin</i> se supprime et se déplace aussi : c’est un CC de temps.' },
+      { g: [{ t: 'Le match' }, { t: 'a été annulé' }, { t: 'à cause de la pluie', s: 'Le match a été annulé.', d: 'À cause de la pluie, le match a été annulé.' }], v: 1,
+        q: 'Le groupe <i>à cause de la pluie</i> est un complément circonstanciel…', o: ['de temps', 'de lieu', 'de cause'], r: 'de cause', x: 'On peut le supprimer et le déplacer : c’est un complément circonstanciel. Il dit pourquoi : <em class="fx">CC de cause</em>.' }] },
+    '5-P3': { pron: ['le', 'lui'], items: [
+      { g: [{ t: 'Le chien' }, { t: 'qui aboie', s: 'Le chien appartient à mon voisin.' }, { t: 'appartient' }, { t: 'à mon voisin', r: { lui: 'Le chien qui aboie lui appartient.' } }], v: 2,
+        q: 'Quel groupe est la subordonnée relative ?', r: 'qui aboie', x: '<i>qui aboie</i> se supprime, mais ne se déplace pas sans changer le sens (<i>mon voisin qui aboie</i>) : la relative reste collée au nom <i>chien</i>, qu’elle complète. Elle commence par le <em class="fx">pronom relatif</em> <i>qui</i>.' },
+      { g: [{ t: 'Nous' }, { t: 'avons lu' }, { t: 'le livre' }, { t: 'que tu nous as prêté', s: 'Nous avons lu le livre.' }], v: 1,
+        q: 'Quel nom la subordonnée relative complète-t-elle ?', o: ['nous', 'livre', 'prêté'], r: 'livre', x: '<i>que tu nous as prêté</i> se supprime et complète le nom <i>livre</i> : c’est son <em class="fx">antécédent</em>.' }] },
+    '4-P3': { pron: ['cela', 'le'], items: [
+      { g: [{ t: 'Le directeur' }, { t: 'annonce' }, { t: 'que la sortie est annulée', r: { cela: 'Le directeur annonce cela.', le: 'Le directeur l’annonce.' } }], v: 1,
+        q: 'La subordonnée <i>que la sortie est annulée</i> est…', o: ['une relative', 'une complétive', 'une circonstancielle'], r: 'une complétive', x: 'Elle se remplace par <i>cela</i> ou par <i>le</i>, mais ne se supprime pas sans perdre le sens : c’est une <em class="fx">complétive</em>, COD du verbe <i>annonce</i>.' },
+      { g: [{ t: 'Tom' }, { t: 'se demande' }, { t: 'si le magasin est ouvert', r: { cela: 'Tom se demande cela.' } }], v: 1,
+        q: 'La subordonnée <i>si le magasin est ouvert</i> est…', o: ['une complétive introduite par que', 'une interrogative indirecte', 'une relative'], r: 'une interrogative indirecte', x: 'Elle se remplace par <i>cela</i> : elle est COD de <i>se demande</i>. Elle commence par <i>si</i> et rapporte une question : c’est une <em class="fx">interrogative indirecte</em>.' }] },
+    '3-P2': { pron: ['les', 'y'], items: [
+      { g: [{ t: 'Pour réussir', cc: true, s: 'Inès révise ses leçons chaque soir.', d: 'Inès révise ses leçons chaque soir pour réussir.' }, { t: 'Inès' }, { t: 'révise' }, { t: 'ses leçons', s: 'Pour réussir, Inès révise chaque soir.', r: { les: 'Pour réussir, Inès les révise chaque soir.' } }, { t: 'chaque soir', s: 'Pour réussir, Inès révise ses leçons.', d: 'Chaque soir, pour réussir, Inès révise ses leçons.' }], v: 2,
+        q: 'Quel groupe exprime le but ?', r: 'Pour réussir', x: '<i>Pour réussir</i> et <i>chaque soir</i> se suppriment et se déplacent : ce sont des compléments circonstanciels. <i>Pour réussir</i> dit dans quel but : <em class="fx">CC de but</em>. <i>chaque soir</i> est un CC de temps.' },
+      { g: [{ t: 'Nous' }, { t: 'sommes rentrés' }, { t: 'parce qu’il pleuvait', s: 'Nous sommes rentrés.', d: 'Parce qu’il pleuvait, nous sommes rentrés.' }], v: 1,
+        q: 'La subordonnée <i>parce qu’il pleuvait</i> est…', o: ['un CC de cause', 'un CC de but', 'un COD'], r: 'un CC de cause', x: 'Elle se supprime et se déplace : c’est une subordonnée circonstancielle. Introduite par <i>parce que</i>, elle dit pourquoi : <em class="fx">CC de cause</em>.' }] },
+    '3-P3': { pron: ['cela', 'les'], items: [
+      { g: [{ t: 'Quand la nuit tombe', cc: true, s: 'Les chats qui vivent ici sortent.', d: 'Les chats qui vivent ici sortent quand la nuit tombe.' }, { t: 'les chats' }, { t: 'qui vivent ici', s: 'Quand la nuit tombe, les chats sortent.' }, { t: 'sortent' }], v: 3,
+        q: 'Quelle subordonnée est circonstancielle ?', o: ['Quand la nuit tombe', 'qui vivent ici'], r: 'Quand la nuit tombe', x: '<i>Quand la nuit tombe</i> se supprime et se déplace : c’est une <em class="fx">circonstancielle</em> de temps. <i>qui vivent ici</i> se supprime aussi, mais reste attachée au nom <i>chats</i> : c’est une relative.' }] }
+  };
+
+  /* ---------- 3. J’explique : t = phrase après chaque manipulation, v = la phrase reste-t-elle correcte, preuve = manipulations qui permettent de conclure ---------- */
+  const M3 = ['supprimer le groupe', 'déplacer le groupe', 'remplacer le groupe par un pronom'];
+  const MCELA = ['supprimer le groupe', 'déplacer le groupe', 'remplacer le groupe par cela'];
+  const MENC = ['supprimer le groupe', 'déplacer le groupe', 'encadrer le groupe par c’est… que'];
+  const AMORCE = 'J’ai essayé de… La phrase devient… Donc…';
+  const CRIT = ['Je nomme la manipulation que j’ai faite.', 'J’écris la phrase obtenue.', 'Je dis si la phrase reste correcte, puis je conclus avec la fonction du groupe.'];
+  const EXPL = {
+    '6-P2': { manips: M3, items: [
+      { p: 'Les enfants offrent des fleurs **à leur mère**.', q: 'Quelle est la fonction du groupe en gras ? Construis ton explication.', t: ['Les enfants offrent des fleurs.', 'À leur mère les enfants offrent des fleurs.', 'Les enfants leur offrent des fleurs.'], v: [true, false, true], preuve: [2], o: ['un COD', 'un COI', 'un CC de lieu'], r: 'un COI', x: 'Le groupe se remplace par <i>leur</i> : c’est un <em class="fx">COI</em>. La suppression ne suffit pas pour conclure.' },
+      { p: 'Mon frère range **sa chambre**.', q: 'Quelle est la fonction du groupe en gras ? Construis ton explication.', t: ['Mon frère range.', 'Sa chambre mon frère range.', 'Mon frère la range.'], v: [true, false, true], preuve: [2], o: ['un COD', 'un COI', 'un attribut du sujet'], r: 'un COD', x: 'Le groupe se remplace par <i>la</i> : c’est un <em class="fx">COD</em>.' }],
+      libre: { p: 'Léa téléphone **à sa grand-mère**.', q: 'Explique en deux ou trois phrases comment tu sais quelle est la fonction du groupe en gras.', x: '<i>J’ai remplacé le groupe par un pronom : Léa lui téléphone. La phrase reste correcte avec lui, donc c’est un COI.</i>' } },
+    '6-P3': { manips: M3, items: [
+      { p: 'Nous jouons au foot **après les cours**.', q: 'Quelle est la fonction du groupe en gras ? Construis ton explication.', t: ['Nous jouons au foot.', 'Après les cours, nous jouons au foot.', 'Nous y jouons au foot.'], v: [true, true, false], preuve: [0, 1], o: ['un COD', 'un CC de temps', 'un COI'], r: 'un CC de temps', x: 'On peut le <em class="fx">supprimer</em> et le <em class="fx">déplacer</em> : c’est un complément circonstanciel. Il dit quand : CC de temps.' },
+      { p: 'Le chat dort **sur le canapé**.', q: 'Quelle est la fonction du groupe en gras ? Construis ton explication.', t: ['Le chat dort.', 'Sur le canapé, le chat dort.', 'Le chat y dort.'], v: [true, true, true], preuve: [0, 1], o: ['un CC de lieu', 'un COD', 'un attribut du sujet'], r: 'un CC de lieu', x: 'On peut le supprimer et le déplacer : c’est un <em class="fx">CC de lieu</em>. Le remplacer par <i>y</i> montre que c’est un lieu, mais ne suffit pas pour dire qu’il est circonstanciel.' }],
+      libre: { p: 'Les élèves déjeunent **à la cantine** à midi.', q: 'Explique en deux ou trois phrases comment tu sais quelle est la fonction du groupe en gras.', x: '<i>J’ai supprimé le groupe : Les élèves déjeunent à midi. Je l’ai déplacé : À la cantine, les élèves déjeunent à midi. La phrase reste correcte, donc c’est un CC de lieu.</i>' } },
+    '5-P3': { manips: M3, items: [
+      { p: 'Le gâteau **que tu as fait** est délicieux.', q: 'Quelle est la nature du groupe en gras ? Construis ton explication.', t: ['Le gâteau est délicieux.', 'Que tu as fait le gâteau est délicieux.', 'Le gâteau le est délicieux.'], v: [true, false, false], preuve: [0], o: ['une subordonnée relative', 'un COD du verbe est', 'le sujet du verbe est'], r: 'une subordonnée relative', x: 'On peut la supprimer, mais pas la déplacer : elle reste collée au nom <i>gâteau</i> qu’elle complète. C’est une <em class="fx">subordonnée relative</em>, introduite par <i>que</i>.' },
+      { p: 'J’ai rencontré une fille **qui parle quatre langues**.', q: 'Quelle est la nature du groupe en gras ? Construis ton explication.', t: ['J’ai rencontré une fille.', 'Qui parle quatre langues j’ai rencontré une fille.', 'J’ai rencontré une fille la.'], v: [true, false, false], preuve: [0], o: ['une subordonnée relative', 'une subordonnée complétive', 'un CC de manière'], r: 'une subordonnée relative', x: 'Elle se supprime et complète le nom <i>fille</i> : c’est une <em class="fx">subordonnée relative</em>, introduite par <i>qui</i>.' }],
+      libre: { p: 'La chanson **que nous avons apprise** est très ancienne.', q: 'Explique en deux ou trois phrases comment tu sais quelle est la nature du groupe en gras.', x: '<i>J’ai supprimé le groupe : La chanson est très ancienne. La phrase reste correcte, mais le groupe ne se déplace pas : il complète le nom chanson. C’est une subordonnée relative.</i>' } },
+    '4-P3': { manips: MCELA, items: [
+      { p: 'Je sais **que tu dis la vérité**.', q: 'Quelle est la nature du groupe en gras ? Construis ton explication.', t: ['Je sais.', 'Que tu dis la vérité je sais.', 'Je sais cela.'], v: [true, false, true], preuve: [2], o: ['une subordonnée complétive', 'une subordonnée relative', 'une subordonnée circonstancielle'], r: 'une subordonnée complétive', x: 'Elle se remplace par <i>cela</i> : c’est une <em class="fx">complétive</em>, COD du verbe <i>sais</i>. Elle ne se déplace pas.' },
+      { p: 'Le professeur annonce **que la sortie est annulée**.', q: 'Quelle est la nature du groupe en gras ? Construis ton explication.', t: ['Le professeur annonce.', 'Que la sortie est annulée le professeur annonce.', 'Le professeur annonce cela.'], v: [false, false, true], preuve: [2], o: ['une subordonnée complétive', 'une subordonnée relative', 'une subordonnée circonstancielle'], r: 'une subordonnée complétive', x: 'Elle se remplace par <i>cela</i> et ne se supprime pas : c’est une <em class="fx">complétive</em>, COD du verbe <i>annonce</i>.' }],
+      libre: { p: 'Elle se demande **si le train partira à l’heure**.', q: 'Explique en deux ou trois phrases comment tu sais quelle est la nature du groupe en gras.', x: '<i>J’ai remplacé le groupe par cela : Elle se demande cela. La phrase reste correcte, donc le groupe est COD. Il commence par si et pose une question : c’est une interrogative indirecte.</i>' } },
+    '3-P2': { manips: MENC, items: [
+      { p: 'Inès révise ses leçons **pour réussir**.', q: 'Quelle est la fonction du groupe en gras ? Construis ton explication.', t: ['Inès révise ses leçons.', 'Pour réussir, Inès révise ses leçons.', 'C’est pour réussir qu’Inès révise ses leçons.'], v: [true, true, true], preuve: [0, 1], o: ['un CC de but', 'un CC de cause', 'un COI'], r: 'un CC de but', x: 'On peut le supprimer et le déplacer : c’est un complément circonstanciel. Il dit dans quel but : <em class="fx">CC de but</em>. L’encadrement met le groupe en valeur, mais ne suffit pas pour conclure.' },
+      { p: 'Le match a été annulé **parce qu’il pleuvait**.', q: 'Quelle est la fonction du groupe en gras ? Construis ton explication.', t: ['Le match a été annulé.', 'Parce qu’il pleuvait, le match a été annulé.', 'C’est parce qu’il pleuvait que le match a été annulé.'], v: [true, true, true], preuve: [0, 1], o: ['un CC de cause', 'un CC de conséquence', 'un COD'], r: 'un CC de cause', x: 'Elle se supprime et se déplace : c’est une subordonnée circonstancielle. Introduite par <i>parce que</i>, elle donne la cause : <em class="fx">CC de cause</em>.' }],
+      libre: { p: 'Il rentre à pied **bien qu’il pleuve**.', q: 'Explique en deux ou trois phrases comment tu sais quelle est la fonction du groupe en gras.', x: '<i>J’ai supprimé le groupe : Il rentre à pied. Je l’ai déplacé : Bien qu’il pleuve, il rentre à pied. La phrase reste correcte, donc c’est un complément circonstanciel. Il exprime une opposition : c’est un CC de concession.</i>' } },
+    '3-P3': { manips: MCELA, items: [
+      { p: '**Quand la nuit tombe**, les chats sortent.', q: 'Quelle est la nature du groupe en gras ? Construis ton explication.', t: ['Les chats sortent.', 'Les chats sortent quand la nuit tombe.', 'Cela, les chats sortent.'], v: [true, true, false], preuve: [0, 1], o: ['une subordonnée circonstancielle de temps', 'une subordonnée relative', 'une subordonnée complétive'], r: 'une subordonnée circonstancielle de temps', x: 'Elle se supprime et se déplace : c’est une <em class="fx">circonstancielle</em>. Introduite par <i>quand</i>, elle dit quand.' },
+      { p: 'On raconte **que ce château est hanté**.', q: 'Quelle est la nature du groupe en gras ? Construis ton explication.', t: ['On raconte.', 'Que ce château est hanté on raconte.', 'On raconte cela.'], v: [false, false, true], preuve: [2], o: ['une subordonnée complétive', 'une subordonnée relative', 'une subordonnée circonstancielle'], r: 'une subordonnée complétive', x: 'Elle se remplace par <i>cela</i> et ne se supprime pas : c’est une <em class="fx">complétive</em>, COD de <i>raconte</i>.' }],
+      libre: { p: 'Le livre **dont je t’ai parlé** est sorti.', q: 'Explique en deux ou trois phrases comment tu sais quelle est la nature du groupe en gras.', x: '<i>J’ai supprimé le groupe : Le livre est sorti. La phrase reste correcte, mais le groupe ne se déplace pas et complète le nom livre : c’est une subordonnée relative, introduite par dont.</i>' } }
+  };
+  Object.keys(MANIP).forEach(function (id) {
+    const s = ETAPES[id], d = MANIP[id], e = EXPL[id]; if (!s) return;
+    const err = errDe(s);
+    const items = d.items.map(function (x) { return Object.assign({ fin: '.', p: x.g.map(function (g) { return g.t; }).join(' ') + '.' }, x); });
+    s.manip = (s.manip || []).concat([{ kind: 'manipuler', titre: 'Manipuler librement', consigne: 'Supprime, déplace ou remplace un groupe, puis juge la phrase obtenue. Les manipulations t’aident à répondre.', pron: d.pron, err: err, items: items }]);
+    if (!e) return;
+    s.manip.push({ kind: 'explique', titre: 'J’explique', consigne: 'Construis ton explication en trois temps : la manipulation, ce que devient la phrase, ta conclusion.', manips: e.manips, err: err, items: e.items });
+    s.defi = (s.defi || []).concat([{ kind: 'explique', libre: true, titre: 'J’explique par écrit', consigne: 'Écris ton explication avec tes mots. Elle est envoyée à ton professeur.', err: err, items: [Object.assign({ libre: true, amorce: AMORCE, crit: CRIT }, e.libre)] }]);
+  });
+
+  /* ---------- 4. Manipulation pas à pas dans les bases (modèle sur 6-P2, à valider avant les autres étapes) ---------- */
+  const s62 = ETAPES['6-P2'];
+  if (s62 && s62.bases) s62.bases.guide = [{ kind: 'guide', titre: 'Je manipule pas à pas', consigne: 'Une chose à la fois. Le coup de pouce disparait peu à peu : à la fin, tu fais seul.', err: 'cod-coi', items: [
+    { p: 'Tom lit **un roman**.', essais: [['le', 'Tom le lit.'], ['lui', 'Tom lui lit.']], pas: [
+      { q: 'Trouve le verbe conjugué.', o: ['Tom', 'lit', 'roman'], r: 'lit', aide: 'Le verbe change quand on change le temps : hier, Tom <b>lisait</b>.' },
+      { q: 'Touche « Essayer » pour remplacer le groupe en gras par <i>le</i>, puis par <i>lui</i>. Quelle phrase est correcte ?', o: ['Tom le lit.', 'Tom lui lit.'], r: 'Tom le lit.', aide: 'Lis les deux phrases à voix basse. Une seule se dit en français.' },
+      { q: 'Le groupe se remplace par <i>le</i>. C’est donc…', o: ['un COD', 'un COI'], r: 'un COD', aide: '<i>le, la, les</i> remplacent un COD ; <i>lui, leur</i> remplacent un COI.' }] },
+    { p: 'Inès parle **à son frère**.', essais: [['le', 'Inès le parle.'], ['lui', 'Inès lui parle.']], pas: [
+      { q: 'Essaie les deux pronoms. Quelle phrase est correcte ?', o: ['Inès le parle.', 'Inès lui parle.'], r: 'Inès lui parle.' },
+      { q: 'Le groupe en gras est donc…', o: ['un COD', 'un COI'], r: 'un COI', aide: 'Regarde le pronom qui marche : <i>le</i> ou <i>lui</i> ?' }] },
+    { p: 'Mes parents achètent **des légumes**.', pas: [
+      { q: 'Seul, cette fois. Le groupe en gras est…', o: ['un COD', 'un COI'], r: 'un COD' }] }] }];
+})();
+
+;
 /* Approfondissement 6ᵉ — écrit pour le Laboratoire de la langue (M. Lesage, enseignant de français), licence CC BY-NC-SA 4.0.
    Lot 5 (23/11/2026) : pour chaque étape du parcours 6ᵉ, deux séries (c : consolidation, d : défi), proposées selon le diagnostic et les erreurs.
    Format : APPRO[pid][id de l’étape] = { c: [exo], d: [exo] } ; exo comme dans parcours2.js. */
@@ -10377,7 +10610,7 @@ const LABO = (function () {
     const rf = s.reflexe ? reflexeHTML(s) : '';
     /* deux couches pour les classes hétérogènes : reprendre les bases du cycle 3 / aller plus loin */
     const role = r && r[s.id];
-    const bases = s.bases ? `<details class="card n-couche n-bases"${role === 'travail' ? ' open' : ''}><summary><b>Je reprends les bases</b><span class="small muted">${role === 'travail' ? 'conseillé pour toi avant le rappel' : 'si tu veux tout reprendre depuis le début'}</span></summary><div class="cours">${EC}${nb(s.bases.cours)}</div>${exo({ kind: 'choice', titre: 'Pour vérifier', consigne: 'Des questions très simples, une chose à la fois.', items: s.bases.items }, 'bases', 'b0')}</details>` : '';
+    const bases = s.bases ? `<details class="card n-couche n-bases"${role === 'travail' ? ' open' : ''}><summary><b>Je reprends les bases</b><span class="small muted">${role === 'travail' ? 'conseillé pour toi avant le rappel' : 'si tu veux tout reprendre depuis le début'}</span></summary><div class="cours">${EC}${nb(s.bases.cours)}</div>${(s.bases.guide || []).map((g, gi) => exo(g, 'bases', 'g' + gi)).join('')}${exo({ kind: 'choice', titre: 'Pour vérifier', consigne: 'Des questions très simples, une chose à la fois.', items: s.bases.items }, 'bases', 'b0')}</details>` : '';
     const defi = s.defi ? `<details class="card n-couche n-defi"${role === 'acquis' ? ' open' : ''}><summary><b>Défi</b><span class="small muted">${role === 'acquis' ? 'pour toi : tu maitrises déjà cette notion' : 'pour aller plus loin, quand tu as fini'}</span></summary>${s.defi.map((x, xi) => exo(x, 'defi', 'd' + xi)).join('')}</details>` : '';
     const lots = ((s.loin || {}).lots || []).map(id => lotPourNiveau(id, NIVP[pid] || S.niveau) || DECKS.find(d => d.id === id || d.base === id)).filter(Boolean);
     const ap = (AP[pid] || {})[s.id] || {};
@@ -10423,7 +10656,79 @@ const LABO = (function () {
     else if (e.kind === 'etiqueter') items = e.items.map((x, ii) => it(ii, `</p><div class="etq-banc" role="group" aria-label="Étiquettes">${e.labels.map(l => `<button type="button" class="etq-lab" data-x="etq-lab" data-v="${esc(l)}">${nb(l)}</button>`).join('')}</div><div class="etiq">${x.g.map((g, gi) => `<div class="etq"><span>${nb(g)}</span><button type="button" class="etq-slot" data-x="etq-slot" data-g="${gi}" aria-label="Étiquette de « ${esc(plain(g))} »">dépose ici</button></div>`).join('')}</div><div class="row acts"><button type="button" class="btn small" data-x="etq-ok">Valider</button></div><div class="fb" hidden></div>`)).join('');
     else if (e.kind === 'fleche') items = e.items.map((x, ii) => it(ii, `</p><div class="grps fl">${x.g.map((g, gi) => gi === x.pp ? `<span class="grp pp" data-g="${gi}">…</span>` : `<button type="button" class="grp" data-x="fl-cible" data-g="${gi}">${nb(g)}</button>`).join('')}<svg class="fl-svg" aria-hidden="true"></svg></div>${e.pasAccord === false ? '' : `<div class="row"><button type="button" class="btn ghost small" data-x="fl-cible" data-g="-1">Pas d’accord</button></div>`}<div class="opts" hidden>${x.o.map(o => `<button type="button" class="opt" data-x="fl-forme" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><div class="fb" hidden></div>`)).join('');
     else if (e.kind === 'essai') items = e.items.map((x, ii) => { if (x.trous) return it(ii, essaiTrous(x)); const ess = [].concat(x.essais || x.essai || e.essai); return it(ii, `<span class="phr">${fmt(x.p.replace(/___/g, '<span class="trou">___</span>'))}</span></p><div class="row">${x.nous ? `<button type="button" class="btn ghost small" data-x="essai-nous">Essayer avec <i>nous</i></button>` : `<button type="button" class="btn ghost small" data-x="essai" data-w="${esc(ess.join('|'))}" data-i="0">Essayer avec <i>${esc(ess[0])}</i></button>`}</div><p class="essai" aria-live="polite"></p><div class="opts">${x.o.map(o => `<button type="button" class="opt" data-x="choix" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><div class="fb" hidden></div>`); }).join('');
+    else if (e.kind === 'trier') items = e.items.map((x, ii) => it(ii, triHTML(e, x))).join('');
+    else if (e.kind === 'manipuler') items = e.items.map((x, ii) => it(ii, mpHTML(e, x))).join('');
+    else if (e.kind === 'explique') items = e.items.map((x, ii) => it(ii, x.libre || e.libre ? exLibreHTML(x, t, id + '-' + ii) : exHTML(e, x))).join('');
+    else if (e.kind === 'guide') items = e.items.map((x, ii) => it(ii, guideHTML(x))).join('');
     return `<section class="exo" data-kind="${e.kind}">${head}${items}</section>`;
+  }
+
+  /* ---------- Lot C de l’audit (29/11/2026) : trier un corpus, manipuler librement, J’explique, manipulation pas à pas ----------
+     trier     exo.cols = [colonnes] ; item { q?, c: [[élément, n° de colonne]], crit?: { q?, o: [critères], r: indice }, x }
+     manipuler exo.pron = [pronoms] ; item { consigne?, g: [{ t, cc?, s?, d?, r?: { pronom: phrase } }], v: indice du verbe, fin, q, o?, r, x }
+               s / d / r[p] = phrase obtenue (juste) ou [phrase, false] ; sans donnée, la phrase est calculée et n’est pas correcte
+     explique  exo.manips = [manipulations] ; item { p, q, t: [phrase après chaque manipulation], v: [la phrase reste correcte ?],
+               preuve: [manipulations qui permettent de conclure], o: [conclusions], r, x }
+               libre (défi) : item { libre: true, p, q, amorce?, crit: [critères d’autoévaluation], x: explication modèle } ;
+               le texte (500 caractères au plus) va dans P.textes, donc sur le serveur avec la sauvegarde, et dans le journal du professeur
+     guide     (bases) item { p, essais?: [[mot, phrase]], pas: [{ q, o, r, aide?, x? }] } : une question à la fois, coup de pouce dégressif */
+  function triHTML(e, x) {
+    const cartes = shuffle(x.c.map((c, j) => [c[0], j]));
+    return `<span>${fmt(x.q || 'Range chaque élément dans sa colonne.')}</span></p>
+      <div class="tri-banc" data-x="tri-banc" aria-label="Éléments à ranger">${cartes.map(([c, j]) => `<button type="button" class="tri-carte" data-x="tri-carte" data-j="${j}">${fmt(c)}</button>`).join('')}</div>
+      <div class="tri-cols" style="--n:${e.cols.length}">${e.cols.map((l, ci) => `<div class="tri-col" data-c="${ci}"><button type="button" class="tri-col-h" data-x="tri-col" data-c="${ci}" aria-label="Ranger dans la colonne « ${esc(plain(l))} »">${nb(l)}</button><div class="tri-zone"></div></div>`).join('')}</div>
+      <div class="row acts"><button type="button" class="btn small" data-x="tri-ok">Valider le tri</button></div><div class="fb" hidden></div>
+      ${x.crit ? `<div class="tri-crit" hidden><p class="hyp-q"><b>${nb(x.crit.q || 'Quel critère t’a permis de trier ?')}</b></p><div class="opts hyp-o">${shuffle(x.crit.o.map((c, j) => [c, j])).map(([c, j]) => `<button type="button" class="opt" data-x="tri-crit" data-j="${j}">${nb(c)}</button>`).join('')}</div><p class="crit-fb" hidden></p></div>` : ''}`;
+  }
+  const ELIDE = /^[aeiouyéèêâàîïôh]/i;
+  /* phrase obtenue après une manipulation : donnée par le contenu, sinon calculée (et alors incorrecte) */
+  function mpPhrase(x, gi, a) {
+    const g = x.g[gi], fin = x.fin || '.', d = a === 's' ? g.s : a === 'd' ? g.d : (g.r || {})[a.slice(2)];
+    if (d != null) return Array.isArray(d) ? { t: d[0], ok: !!d[1] } : { t: d, ok: true };
+    const L = x.g.map((y, j) => ({ t: y.t, cc: y.cc, j }));
+    const [m] = L.splice(gi, 1);
+    if (a === 'd') { if (gi < x.v) L.push(m); else L.unshift(Object.assign({}, m, { cc: true })); } /* avant le verbe : à la fin ; après : en tête */
+    else if (a !== 's') { const p = a.slice(2), vi = L.findIndex(y => y.j === x.v); L.splice(vi < 0 ? gi : vi, 0, { t: p, pr: true }); }
+    let out = '';
+    L.forEach((y, k) => {
+      let t = k > 0 && y.j === 0 ? min(y.t) : y.t;
+      if (k === 0 && y.cc && L.length > 1) t += ',';
+      if (y.pr && /^(le|la)$/i.test(t) && L[k + 1] && ELIDE.test(L[k + 1].t)) { out += (out ? ' ' : '') + 'l’'; return; }
+      out += (out && !/’$/.test(out) ? ' ' : '') + t;
+    });
+    return { t: maj(out) + fin, ok: false };
+  }
+  const mpTexte = (x, gi, cc) => x.g[gi].t + (gi === 0 && x.g[gi].cc && cc ? ',' : '');
+  function mpHTML(e, x) {
+    const pron = x.pron || e.pron || [];
+    const opts = x.o || x.g.map(g => g.t);
+    return `<span>${fmt(x.consigne || 'Touche un groupe, puis essaie une manipulation : supprimer, déplacer, remplacer. Juge chaque phrase obtenue, puis réponds à la question.')}</span></p>
+      <p class="mp-phr">${x.g.map((g, gi) => `<button type="button" class="grp mp-g" data-x="mp-g" data-g="${gi}">${nb(mpTexte(x, gi, true))}</button>`).join(' ')}<span class="mp-fin">${esc(x.fin || '.')}</span></p>
+      <div class="mp-act" hidden role="group" aria-label="Manipulations"><button type="button" class="btn ghost small" data-x="mp-a" data-a="s">Supprimer</button><button type="button" class="btn ghost small" data-x="mp-a" data-a="d">Déplacer</button>${pron.map(p => `<button type="button" class="btn ghost small" data-x="mp-a" data-a="r:${esc(p)}">Remplacer par <i>${esc(p)}</i></button>`).join('')}</div>
+      <div class="mp-essai" hidden><p class="essai" aria-live="polite"></p><div class="row mp-j"><span class="small">Est-elle correcte, avec le même sens${NB}?</span><button type="button" class="btn ghost small" data-x="mp-j" data-v="1">Oui</button><button type="button" class="btn ghost small" data-x="mp-j" data-v="0">Non</button></div><p class="mp-fb small" hidden></p></div>
+      <p class="mp-q"><b>${nb(x.q)}</b></p><div class="opts">${opts.map(o => `<button type="button" class="opt" data-x="choix" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><div class="fb" hidden></div>`;
+  }
+  const EX_R = ['reste correcte', 'n’est plus correcte'];
+  function exHTML(e, x) {
+    const ligne = (n, titre, r, L) => `<div class="ex-l"><span class="ex-n">${n}. ${titre}</span><div class="opts">${L.map((o, j) => `<button type="button" class="opt" data-x="ex" data-r="${r}" data-j="${j}">${nb(o)}</button>`).join('')}</div></div>`;
+    return `<span>${fmt(x.p)}</span></p><p class="ex-qq">${nb(x.q)}</p>
+      ${ligne(1, 'J’ai essayé de…', 'm', e.manips)}<p class="essai" aria-live="polite"></p>
+      ${ligne(2, 'La phrase…', 'r', EX_R)}${ligne(3, 'Donc c’est…', 'c', x.o)}
+      <p class="ex-phr" aria-live="polite"></p>
+      <div class="row acts"><button type="button" class="btn small" data-x="ex-ok" disabled>Valider mon explication</button></div><div class="fb" hidden></div>`;
+  }
+  const exCle = k => T.pid + ':' + T.s.id + ':' + k;
+  function exLibreHTML(x, t, k) {
+    const deja = (P.textes || {})[exCle(k)];
+    return `<span>${fmt(x.p)}</span></p><p class="ex-qq">${nb(x.q)}</p>
+      <textarea class="ex-txt" maxlength="500" rows="4" placeholder="${esc(x.amorce || 'J’ai essayé de… La phrase… Donc…')}" aria-label="Mon explication"${deja ? ' disabled' : ''}>${deja ? esc(deja.t) : ''}</textarea>
+      <div class="row acts"><span class="small muted ex-cpt">${deja ? 'Envoyé le ' + esc(deja.d) : '0 / 500'}</span>${deja ? `<button type="button" class="btn ghost small" data-x="ex-modif">Modifier</button>` : `<button type="button" class="btn small" data-x="ex-env">Envoyer à mon professeur</button>`}</div>
+      <div class="ex-auto"${deja ? '' : ' hidden'}><p class="small"><b>Je relis mon explication.</b></p>${(x.crit || []).map(c => `<label class="ex-c"><input type="checkbox"> ${nb(c)}</label>`).join('')}</div><div class="fb" hidden></div>`;
+  }
+  function guideHTML(x) {
+    const ess = x.essais || [];
+    return `<span>${fmt(x.p)}</span></p>${ess.length ? `<div class="row"><button type="button" class="btn ghost small" data-x="g-essai" data-i="0">Essayer avec <i>${esc(ess[0][0])}</i></button></div><p class="essai" aria-live="polite"></p>` : ''}
+      ${x.pas.map((p, j) => `<div class="g-pas" data-j="${j}"${j ? ' hidden' : ''}><p class="g-q"><span class="g-n">${j + 1}</span>${nb(p.q)}</p>${p.aide ? `<p class="g-aide small"><b>Coup de pouce${NB}:</b> ${nb(p.aide)}</p>` : ''}<div class="opts">${p.o.map(o => `<button type="button" class="opt" data-x="g-rep" data-j="${j}" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><p class="g-fb small" hidden></p></div>`).join('')}<div class="fb" hidden></div>`;
   }
   /* essai à plusieurs trous : pour chaque trou, un bouton Essayer et sa paire d’homophones */
   function essaiTrous(x) {
@@ -10435,7 +10740,7 @@ const LABO = (function () {
     const [id, ii] = el.dataset.k.split('-'); const t = el.dataset.t;
     let e;
     if (t === 'rappel') e = { kind: 'choice', items: T.s.rappel };
-    else if (t === 'bases') e = { kind: 'choice', items: T.s.bases.items };
+    else if (t === 'bases') e = id[0] === 'g' ? T.s.bases.guide[+id.slice(1)] : { kind: 'choice', items: T.s.bases.items };
     else if (t === 'defi') e = T.s.defi[+id.slice(1)];
     else e = id[0] === 'm' ? T.s.manip[+id.slice(1)] : T.s.exos[+id.slice(1)];
     return { e, x: e.items[+ii], k: el.dataset.k, t };
@@ -10785,7 +11090,137 @@ const LABO = (function () {
       fb(item, ok, `<strong>${ok ? 'Juste.' : 'Non.'}</strong> ${cibleOk ? '' : x.cible < 0 ? 'Ici, le participe ne s’accorde pas. ' : `L’accord se fait avec <b>${nb(x.g[x.cible])}</b>. `}${formeOk ? '' : `Forme attendue${NB}: <b>${x.r}</b>. `}${ok ? '' : methode(err)}${x.x || ''}`);
       noter(t, k, ok, err, x.g.map((g, j) => j === x.pp ? x.r : g).join(' '));
     }
+    /* ----- lot C : trier ----- */
+    if (a === 'tri-carte') { if (item.dataset.fini || triGlisse || b.classList.contains('fige')) return; const sel = !b.classList.contains('sel'); item.querySelectorAll('.tri-carte').forEach(c => c.classList.toggle('sel', sel && c === b)); }
+    if (a === 'tri-col' || a === 'tri-banc') { const c = item.querySelector('.tri-carte.sel'); if (c) triPoser(c, a === 'tri-banc' ? item.querySelector('.tri-banc') : b.parentNode.querySelector('.tri-zone')); }
+    if (a === 'tri-ok') {
+      if (item.querySelector('.tri-banc .tri-carte')) { fb(item, false, 'Range d’abord tous les éléments dans une colonne.'); return; }
+      const cartes = [...item.querySelectorAll('.tri-carte')], bon = c => +c.closest('.tri-col').dataset.c === x.c[+c.dataset.j][1];
+      const faux = cartes.filter(c => !bon(c)), deux = item.dataset.aide === '1';
+      if (faux.length && !deux) {
+        item.dataset.aide = '1'; cartes.forEach(c => { c.classList.toggle('ko', !bon(c)); if (bon(c)) { c.classList.add('fige'); } });
+        fb(item, false, `<strong>Pas encore.</strong> ${faux.length} élément${faux.length > 1 ? 's sont mal rangés' : ' est mal rangé'} (barré${faux.length > 1 ? 's' : ''}). ${methode(err)}Déplace-${faux.length > 1 ? 'les' : 'le'}, puis valide à nouveau.`);
+        noter(t, k, false, err, x.c.map(c => c[0]).join(' · ')); return;
+      }
+      item.dataset.fini = 1; b.remove();
+      cartes.forEach(c => { c.disabled = true; c.classList.remove('sel', 'fige', 'ko'); c.classList.add(bon(c) ? 'ok' : 'ko'); if (!bon(c)) c.insertAdjacentHTML('beforeend', `<span class="tri-r">${nb(e.cols[x.c[+c.dataset.j][1]])}</span>`); });
+      item.querySelectorAll('.tri-col-h').forEach(h => { h.disabled = true; });
+      const ok = !faux.length;
+      if (ok && deux) aide(t, item);
+      fb(item, ok, `<strong>${ok ? (deux ? 'Juste, avec l’aide.' : 'Juste.') : 'Pas tout à fait.'}</strong> ${ok ? '' : 'La bonne colonne est indiquée sous chaque élément mal rangé. '}${x.x || ''}`);
+      if (!deux) noter(t, k, ok, err, x.c.map(c => c[0]).join(' · '));
+      const cr = item.querySelector('.tri-crit'); if (cr) cr.hidden = false;
+    }
+    if (a === 'tri-crit') {
+      const cr = b.closest('.tri-crit'), ok = +b.dataset.j === x.crit.r, f = cr.querySelector('.crit-fb');
+      cr.querySelectorAll('.opt').forEach(o => { o.disabled = true; if (+o.dataset.j === x.crit.r) o.classList.add('ok'); });
+      if (!ok) b.classList.add('ko');
+      f.className = 'crit-fb fb ' + (ok ? 'ok' : 'ko'); f.innerHTML = nb(ok ? '<strong>C’est bien ce critère.</strong> Garde-le pour la suite.' : '<strong>Le critère juste est celui qui est entouré.</strong> Relis le tri avec ce critère.'); f.hidden = false;
+    }
+    /* ----- lot C : manipuler librement ----- */
+    if (a === 'mp-g') {
+      if (item.dataset.mpFin) return;
+      item.querySelectorAll('.mp-g').forEach(g => g.classList.toggle('sel', g === b));
+      item.dataset.g = b.dataset.g; item.querySelector('.mp-act').hidden = false; item.querySelector('.mp-essai').hidden = true;
+    }
+    if (a === 'mp-a') {
+      const gi = +item.dataset.g, r = mpPhrase(x, gi, b.dataset.a), box = item.querySelector('.mp-essai');
+      item.dataset.mpOk = r.ok ? '1' : '0';
+      box.querySelector('.essai').innerHTML = 'Essai' + NB + ': <i>' + nb(r.t) + '</i>';
+      box.querySelectorAll('[data-x="mp-j"]').forEach(j => { j.disabled = false; j.classList.remove('ok', 'ko'); });
+      box.querySelector('.mp-fb').hidden = true; box.hidden = false;
+      item.querySelectorAll('[data-x="mp-a"]').forEach(y => y.classList.toggle('sel', y === b));
+    }
+    if (a === 'mp-j') {
+      const box = item.querySelector('.mp-essai'), vrai = item.dataset.mpOk === '1', dit = b.dataset.v === '1', bien = dit === vrai, f = box.querySelector('.mp-fb');
+      box.querySelectorAll('[data-x="mp-j"]').forEach(j => { j.disabled = true; });
+      b.classList.add(bien ? 'ok' : 'ko');
+      f.innerHTML = nb(bien ? (vrai ? '<b>Oui</b>, elle reste correcte et garde son sens.' : '<b>Bien vu</b> : elle n’est plus correcte, ou elle ne dit plus la même chose.') : (vrai ? 'Relis-la à voix basse : elle reste <b>correcte</b> et garde son sens.' : 'Relis-la à voix basse : elle n’est <b>plus correcte</b>, ou elle ne dit plus la même chose.'));
+      f.className = 'mp-fb small ' + (bien ? 'ok' : 'ko'); f.hidden = false;
+      item.dataset.mpN = (+item.dataset.mpN || 0) + 1;
+    }
+    if (a === 'choix' && e.kind === 'manipuler' && item.querySelector('.fb:not([hidden])') && item.querySelector('.opts .opt.ok')) { item.dataset.mpFin = 1; item.querySelectorAll('.mp-g, [data-x="mp-a"]').forEach(y => { y.disabled = true; }); }
+    /* ----- lot C : J’explique ----- */
+    if (a === 'ex') {
+      if (item.dataset.fini) return;
+      const row = b.closest('.opts'), r = b.dataset.r;
+      row.querySelectorAll('.opt').forEach(o => o.classList.toggle('sel', o === b));
+      item.dataset['ex' + r] = b.dataset.j;
+      if (r === 'm') item.querySelector('.essai').innerHTML = 'Essai' + NB + ': <i>' + nb(x.t[+b.dataset.j]) + '</i>';
+      const m = item.dataset.exm, rr = item.dataset.exr, c = item.dataset.exc;
+      item.querySelector('.ex-phr').innerHTML = nb(`<b>Mon explication${NB}:</b> J’ai essayé de ${m != null ? '<b>' + e.manips[+m] + '</b>' : '…'}${NB}: la phrase ${rr != null ? '<b>' + EX_R[+rr] + '</b>' : '…'}, donc c’est ${c != null ? '<b>' + x.o[+c] + '</b>' : '…'}.`);
+      item.querySelector('[data-x="ex-ok"]').disabled = m == null || rr == null || c == null;
+    }
+    if (a === 'ex-ok') {
+      const m = +item.dataset.exm, rr = +item.dataset.exr, c = +item.dataset.exc, deux = item.dataset.aide === '1';
+      const okR = (rr === 0) === !!x.v[m], okM = x.preuve.includes(m), okC = x.o[c] === x.r, ok = okR && okM && okC;
+      if (!ok && !deux) {
+        item.dataset.aide = '1';
+        const pourquoi = !okR ? `Relis l’essai${NB}: après cette manipulation, la phrase <b>${x.v[m] ? EX_R[0] : EX_R[1]}</b>.` : !okM ? 'Cette manipulation ne suffit pas pour conclure ici. Essaie une autre manipulation.' : methode(err);
+        fb(item, false, `<strong>Pas encore.</strong> ${pourquoi} Corrige, puis valide à nouveau.`);
+        noter(t, k, false, err, x.p); return;
+      }
+      item.dataset.fini = 1; b.remove();
+      item.querySelectorAll('[data-x="ex"]').forEach(o => { o.disabled = true; });
+      const p0 = x.preuve[0];
+      if (ok && deux) aide(t, item);
+      fb(item, ok, `<strong>${ok ? (deux ? 'Juste, avec l’aide.' : 'Explication juste.') : 'Pas tout à fait.'}</strong> ${ok ? '' : `Une explication juste${NB}: J’ai essayé de <b>${e.manips[p0]}</b>${NB}: <i>${x.t[p0]}</i> La phrase <b>${x.v[p0] ? EX_R[0] : EX_R[1]}</b>, donc c’est <b>${x.r}</b>. `}${x.x || ''}`);
+      if (!deux) noter(t, k, ok, err, x.p);
+    }
+    if (a === 'ex-env') {
+      const ta = item.querySelector('.ex-txt'), txt = ta.value.replace(/\s+/g, ' ').trim().slice(0, 500);
+      if (txt.length < 15) { fb(item, false, `Écris au moins une phrase complète${NB}: la manipulation, ce que devient la phrase, ta conclusion.`); ta.focus(); return; }
+      P.textes = P.textes || {}; P.textes[exCle(k)] = { t: txt, d: today(), q: plain(x.p).slice(0, 140) }; save();
+      ta.disabled = true; item.querySelector('.ex-cpt').textContent = 'Envoyé le ' + today();
+      b.outerHTML = '<button type="button" class="btn ghost small" data-x="ex-modif">Modifier</button>';
+      item.querySelector('.ex-auto').hidden = false;
+      fb(item, true, `<strong>Envoyé.</strong> Ton professeur lira ton explication. Relis-la avec la liste ci-dessus, puis compare${NB}: ${x.x || ''}`);
+      noter(t, k, true);
+    }
+    if (a === 'ex-modif') { const ta = item.querySelector('.ex-txt'); ta.disabled = false; ta.focus(); b.outerHTML = '<button type="button" class="btn small" data-x="ex-env">Envoyer à mon professeur</button>'; }
+    /* ----- lot C : manipulation pas à pas (bases) ----- */
+    if (a === 'g-essai') { const ess = x.essais, i = +b.dataset.i || 0; item.querySelector('.essai').innerHTML = 'Essai' + NB + ': <i>' + nb(ess[i][1]) + '</i>'; if (ess.length > 1) { const n = (i + 1) % ess.length; b.dataset.i = n; b.innerHTML = `Essayer avec <i>${esc(ess[n][0])}</i>`; } }
+    if (a === 'g-rep') {
+      const j = +b.dataset.j, p = x.pas[j], box = b.closest('.g-pas'), f = box.querySelector('.g-fb'), ok = b.dataset.v === p.r;
+      if (box.dataset.fini) return;
+      if (!ok) {
+        item.dataset.faux = 1; b.classList.add('ko'); b.disabled = true;
+        if (box.querySelectorAll('.opt:not(:disabled)').length > 1) { f.className = 'g-fb small ko'; f.innerHTML = nb(`<b>Pas encore.</b> ${p.aide ? 'Relis le coup de pouce.' : methode(err)} Choisis à nouveau.`); f.hidden = false; return; }
+      }
+      box.dataset.fini = 1;
+      box.querySelectorAll('.opt').forEach(o => { o.disabled = true; if (o.dataset.v === p.r) o.classList.add('ok'); });
+      f.className = 'g-fb small ' + (ok ? 'ok' : 'ko'); f.innerHTML = nb(`<b>${ok ? 'Oui.' : 'La réponse est entourée.'}</b> ${p.x || ''}`); f.hidden = false;
+      const nx = item.querySelector(`.g-pas[data-j="${j + 1}"]`);
+      if (nx) { nx.hidden = false; nx.classList.add('apparait'); return; }
+      const tout = !item.dataset.faux;
+      fb(item, tout, `<strong>${tout ? 'Bravo, tu as tout trouvé.' : 'C’est fini pour cette phrase.'}</strong> ${tout ? '' : 'Relis les étapes, puis passe à la suivante.'}`);
+      noter(t, k, tout, err, x.p);
+    }
   });
+  /* lot C : les éléments à trier se glissent aussi au doigt ou à la souris */
+  function triPoser(c, zone) { zone.appendChild(c); c.classList.remove('sel', 'ko'); const it = c.closest('.item'), f = it && it.querySelector('.fb'); if (f && !f.classList.contains('ok')) f.hidden = true; }
+  let triD = null, triGlisse = false;
+  document.addEventListener('pointerdown', ev => { const c = ev.target.closest('.tri-carte'); if (!c || c.disabled || c.classList.contains('fige') || ev.button > 0) return; triD = { c, x: ev.clientX, y: ev.clientY, fant: null }; triGlisse = false; });
+  document.addEventListener('pointermove', ev => {
+    if (!triD) return;
+    if (!triD.fant) { if (Math.hypot(ev.clientX - triD.x, ev.clientY - triD.y) < 6) return; const f = triD.c.cloneNode(true); f.classList.add('etq-fant'); f.removeAttribute('data-x'); document.body.appendChild(f); triD.fant = f; triGlisse = true; }
+    ev.preventDefault(); triD.fant.style.left = ev.clientX + 'px'; triD.fant.style.top = ev.clientY + 'px';
+    const el = document.elementFromPoint(ev.clientX, ev.clientY), z = el && el.closest('.tri-col, .tri-banc');
+    document.querySelectorAll('.tri-col.vise, .tri-banc.vise').forEach(y => y.classList.toggle('vise', y === z));
+    if (z && z.closest('.item') === triD.c.closest('.item')) z.classList.add('vise');
+  }, { passive: false });
+  const finTri = ev => {
+    if (!triD) return;
+    if (triD.fant) {
+      triD.fant.remove(); document.querySelectorAll('.vise').forEach(y => y.classList.remove('vise'));
+      const el = ev.type === 'pointerup' && document.elementFromPoint(ev.clientX, ev.clientY), z = el && el.closest('.tri-col, .tri-banc');
+      if (z && z.closest('.item') === triD.c.closest('.item') && !z.closest('.item').dataset.fini) triPoser(triD.c, z.classList.contains('tri-banc') ? z : z.querySelector('.tri-zone'));
+      setTimeout(() => { triGlisse = false; }, 0);
+    }
+    triD = null;
+  };
+  document.addEventListener('pointerup', finTri); document.addEventListener('pointercancel', finTri);
+  document.addEventListener('input', ev => { if (ev.target.classList && ev.target.classList.contains('ex-txt')) { const c = ev.target.closest('.item').querySelector('.ex-cpt'); if (c) c.textContent = ev.target.value.length + ' / 500'; } });
   document.addEventListener('keydown', ev => {
     const rf = document.getElementById('rf');
     if (rf && !ev.altKey && !ev.ctrlKey && !ev.metaKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName || '')) {
@@ -11296,7 +11731,7 @@ window.LABO_API='/labo/api';
     const pa = obj(la.parcours), pb = obj(lb.parcours);
     const labo = Object.assign({}, la, lb, {
       ceintures: ceintures(la.ceintures, lb.ceintures),
-      parcours: Object.assign({}, pa, pb, { prog: prog(pa.prog, pb.prog), diag: Object.assign({}, obj(pa.diag), obj(pb.diag)), sortie: Object.assign({}, obj(pa.sortie), obj(pb.sortie)), err: errs(pa.err, pb.err), diagH: diagH(pa.diagH, pb.diagH), chrono: maxi(pa.chrono, pb.chrono), temps: maxi(pa.temps, pb.temps), last: pb.last || pa.last || null })
+      parcours: Object.assign({}, pa, pb, { prog: prog(pa.prog, pb.prog), diag: Object.assign({}, obj(pa.diag), obj(pb.diag)), sortie: Object.assign({}, obj(pa.sortie), obj(pb.sortie)), err: errs(pa.err, pb.err), diagH: diagH(pa.diagH, pb.diagH), chrono: maxi(pa.chrono, pb.chrono), temps: maxi(pa.temps, pb.temps), textes: Object.assign({}, obj(pa.textes), obj(pb.textes)), last: pb.last || pa.last || null })
     });
     const fc = Object.assign({}, fa, fb, { res: res(fa.res, fb.res) });
     if (fa.test && (!fb.test || jour(fa.test.date) > jour(fb.test.date))) fc.test = fa.test; /* le test le plus récent */
@@ -11739,6 +12174,7 @@ ${erreursClasse(CACHE.data.eleves)}`);
     if (e.t === 'ceinture') { const c = ceintureDe(e.id), ec = (ECH.find(z => z[0] === c.ech) || [, c.ech])[1]; return `Ceinture ${esc(ec)} ${esc(c.nom)} ${e.etat === 'validee' ? 'validée' : 'réussie'}${e.score != null ? ` (${e.score}/${e.total})` : ''}`; }
     if (e.t === 'etape') { const c = /:([cd])$/.exec(e.id || ''); return `${c ? `Approfondissement${NB}: série ${c[1] === 'c' ? 'de consolidation' : 'défi'}` : `Parcours${NB}: étape ${e.done ? 'terminée' : 'commencée'}`}${e.score != null ? ` (${e.score}/${e.total})` : ''}${e.sec ? ', ' + duree(e.sec) : ''}`; }
     if (e.t === 'diagnostic') return 'Parcours' + NB + ': diagnostic fait';
+    if (e.t === 'explique') return `J’explique${NB}: ${e.q ? `<i>${esc(e.q)}</i> ` : ''}<span class="tb-expl">«${NNB}${esc(e.txt || '')}${NNB}»</span>`;
     if (e.t === 'exercice') return `Exercice «${NNB}${esc(e.id)}${NNB}»${e.ok != null ? `${NB}: ${e.ok}/${e.n}` : ''}`;
     if (e.t === 'lecon') return `Leçon «${NNB}${esc(e.id)}${NNB}»${e.done ? ' terminée' : ''}`;
     if (e.t === 'bilan') return `Bilan envoyé (${e.lots} lot${e.lots > 1 ? 's' : ''})`;
