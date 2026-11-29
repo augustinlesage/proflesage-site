@@ -720,6 +720,13 @@ html.dys .tri-carte.ok,html.dys .opt.sel{border-width:3px;background:var(--sheet
 .chemin-cons{font-size:.75em;font-weight:600;border-radius:999px;padding:1px 7px;background:rgba(0,0,0,.08)}
 .chemin[aria-pressed="true"] .chemin-cons{background:rgba(255,255,255,.25)}
 .chemins-t{margin:6px 0 0}
+/* lot D2 : travail assigné par le professeur */
+.travail-jour{margin:0 0 18px}
+.travail-jour h2{margin:0;font-size:1.15rem}
+.travail-jour .conseils{margin-top:8px}
+.tj-l{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.tj-l>span:first-child{display:flex;flex-direction:column}
+.tj-l.fait{opacity:.7}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
@@ -10182,7 +10189,7 @@ const LABO = (function () {
     const li = (href, t, tag, c) => `<li><a href="${href}">${esc(t)}</a><span class="tag${c ? ' conseil' : ''}">${esc(c ? 'Conseillé' : tag)}</span></li>`;
     const rub = (id, n, titre, role, items, more, moreHref) => `<article class="rub" id="rub-${id}"><div class="rub-h"><span class="num">${n}</span><h3>${titre}</h3></div><p class="role">${role}</p><ul>${items}</ul><a class="more" href="${moreHref}">${more} →</a></article>`;
     const th = id => (RUBRIQUES_FC.find(t => t.id === id) || THEMES.find(t => t.id === id) || {}).nom || '';
-    return `
+    return `${window.PARC2 && window.LABO_TRAVAIL ? window.PARC2.travailHTML(window.LABO_TRAVAIL) : ''}
   <section class="intro">
     <div class="lead">
       <div class="eyebrow">Bienvenue</div>
@@ -10858,11 +10865,25 @@ const LABO = (function () {
      commun = l’étape entière ; défi = un contrôle, puis le défi s’il est réussi. Proposé par le diagnostic, modifiable par l’élève (P.chemins). */
   const CHEMINS = { bases: ['Bases', 'Je reprends les bases, puis la moitié des exercices. Réflexe sans chronomètre.'], commun: ['Commun', 'Toute l’étape, dans l’ordre.'], defi: ['Défi', 'Un court contrôle. S’il est réussi, je passe directement au défi.'] };
   const cheminConseil = (pid, s) => { const r = roles(pid), ro = r && r[s.id]; return ro === 'travail' ? 'bases' : ro === 'acquis' ? 'defi' : 'commun'; };
-  const cheminDe = (pid, s) => ((P.chemins || {})[key(pid, s)]) || cheminConseil(pid, s);
+  /* lot D2 : travail assigné par le professeur (window.LABO_TRAVAIL, rempli par serveur/sync.js) ; le choix de l’élève fait après l’assignation l’emporte */
+  const assigne = (pid, s) => (window.LABO_TRAVAIL || []).filter(q => q.pid === pid && q.sid === s.id).sort((a, b) => String(b.date).localeCompare(String(a.date)))[0] || null;
+  const cheminDe = (pid, s) => { const u = (P.chemins || {})[key(pid, s)], a = assigne(pid, s);
+    if (u && u.c && (!a || u.t > Date.parse(a.date))) return u.c; return a ? a.ch : cheminConseil(pid, s); };
+  const frJour = d => { const m = /^(\d\d)\/(\d\d)\/(\d{4})/.exec(d || ''); return m ? m[3] + '-' + m[2] + '-' + m[1] : ''; };
+  function travailHTML(L) {
+    const vu = new Set(); /* une seule ligne par étape : l’assignation la plus récente */
+    const out = (L || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).filter(q => !vu.has(q.pid + ':' + q.sid) && vu.add(q.pid + ':' + q.sid)).map(q => {
+      const f = flat(q.pid), i = f.findIndex(x => x.s.id === q.sid); if (i < 0) return null;
+      const s = f[i].s, pr = P.prog[key(q.pid, s)], fait = pr && pr.done && frJour(pr.date) >= String(q.date).slice(0, 10);
+      return `<a href="#etape-${q.pid}-${i}" class="tj-l${fait ? ' fait' : ''}"><span><b>${nb(s.titre)}</b><span class="small muted">${esc(NP[q.pid].titre)} · chemin ${CHEMINS[q.ch][0]}</span></span><span class="tag${fait ? '' : ' conseil'}">${fait ? 'Faite ✓' : 'À faire'}</span></a>`;
+    }).filter(Boolean).slice(0, 5);
+    return out.length ? `<section class="card travail-jour" aria-labelledby="tj-h"><h2 id="tj-h">Ton travail</h2><p class="small muted">Demandé par ton professeur.</p><div class="conseils">${out.join('')}</div></section>` : '';
+  }
   const moitie = e => Object.assign({}, e, { items: e.items.slice(0, Math.ceil(e.items.length / 2)) });
   function cheminsHTML(pid, s, ch) {
-    const c = cheminConseil(pid, s), r = roles(pid);
-    return `<div class="chemins"><div class="chemins-b" role="group" aria-label="Mon chemin"><span class="small muted">Mon chemin${NB}:</span>${Object.keys(CHEMINS).map(k => `<button type="button" class="chemin c-${k}" data-x="chemin" data-c="${k}" aria-pressed="${k === ch}">${CHEMINS[k][0]}${r && k === c ? '<span class="chemin-cons">conseillé</span>' : ''}</button>`).join('')}</div><p class="small muted chemins-t">${nb(CHEMINS[ch][1])}</p></div>`;
+    const c = cheminConseil(pid, s), r = roles(pid), a = assigne(pid, s);
+    const marque = k => a && k === a.ch ? '<span class="chemin-cons">demandé</span>' : !a && r && k === c ? '<span class="chemin-cons">conseillé</span>' : '';
+    return `<div class="chemins"><div class="chemins-b" role="group" aria-label="Mon chemin"><span class="small muted">Mon chemin${NB}:</span>${Object.keys(CHEMINS).map(k => `<button type="button" class="chemin c-${k}" data-x="chemin" data-c="${k}" aria-pressed="${k === ch}">${CHEMINS[k][0]}${marque(k)}</button>`).join('')}</div><p class="small muted chemins-t">${nb(CHEMINS[ch][1])}</p></div>`;
   }
   function etape(pid, i) {
     const f = flat(pid); if (!f[i]) return plan(pid);
@@ -11265,7 +11286,7 @@ const LABO = (function () {
       return;
     }
     if (a === 'refaire') { LABO.route(); window.scrollTo(0, 0); return; }
-    if (a === 'chemin') { if (!T) return; P.chemins = Object.assign({}, P.chemins, { [key(T.pid, T.s)]: b.dataset.c }); save(); LABO.route(); window.scrollTo(0, 0); return; }
+    if (a === 'chemin') { if (!T) return; P.chemins = Object.assign({}, P.chemins, { [key(T.pid, T.s)]: { c: b.dataset.c, t: Date.now() } }); save(); LABO.route(); window.scrollTo(0, 0); return; }
     if (a === 'ap-niv') { apPid = b.dataset.p; LABO.route(); return; }
     if (a === 'rf-go') {
       const src = T.s.reflexe.items; R = { items: shuffle(src.slice()).slice(0, 10), i: 0, ok: 0, faux: [], t0: Date.now(), libre: rfSansChrono() };
@@ -11543,7 +11564,7 @@ const LABO = (function () {
   const fleFond = () => document.documentElement.classList.toggle('fle', /^#(parcours|diag|sortie|etape|serie)-nfle/.test(location.hash));
   window.addEventListener('hashchange', fleFond);
 
-  window.PARC2 = { cartes, flat, progres, roles, statuts, ERR, DOM, NP, approPage, approConseils, approAccueil };
+  window.PARC2 = { travailHTML, cartes, flat, progres, roles, statuts, ERR, DOM, NP, approPage, approConseils, approAccueil };
   vues.parcours2 = h => {
     fleFond();
     const sm = h.match(/^serie-(n6|n5|n4|n3|nfle)-(\d+)-([cd])$/); if (sm && NP[sm[1]]) { const k = chronoDe(sm[1], Number(sm[2]), sm[3]); if (k) chronoDebut(k); return serie(sm[1], Number(sm[2]), sm[3]); }
@@ -12561,7 +12582,74 @@ ${effacerJours(a, id)}
     }
     return out;
   }
-  return { pourCahier, classe, eleve, lignesCSV, vider: () => { CACHE = { cl: '', data: null, A: null }; }, analyse, vueEleve, cache: () => CACHE };
+  /* ---------- lot D2 (29/11/2026) : groupes de besoin et plan de travail ----------
+     Pour une étape, trois groupes calculés à partir du diagnostic du parcours (même règle que l’élève voit : à travailler → bases,
+     à consolider → commun, acquis → défi) ; l’enseignant assigne l’étape et un chemin à un groupe, l’élève la voit en tête de son accueil. */
+  const CH = { bases: 'Bases', commun: 'Commun', defi: 'Défi' };
+  const GR = [['bases', 'À travailler', 'chemin Bases'], ['commun', 'À consolider', 'chemin Commun'], ['defi', 'Acquis', 'chemin Défi'], ['sans', 'Sans diagnostic', 'chemin Commun']];
+  const PL = { pid: '', sid: '', plans: null, cl: '' };
+  const REFP = () => (window.LABO_BILANS_REF || {}).p || {};
+  const etapeDe = (pid, sid) => { const p = REFP()[pid]; const i = p ? p.s.findIndex(s => s.id === sid) : -1; return i < 0 ? null : Object.assign({ i }, p.s[i]); };
+  function groupeDe(x, pid, st0) {
+    const P = (((x && x.etat) || {}).labo || {}).parcours || {}, d = (P.diag || {})[pid], p = REFP()[pid];
+    const st = d && p && typeof LABO_BILANS !== 'undefined' ? LABO_BILANS.statutsDe(d.rep, p.dg) : null; if (!st) return 'sans';
+    const v = (st0.n || []).map(n => st[n]).filter(Boolean);
+    return v.includes('travail') ? 'bases' : v.includes('fragile') ? 'commun' : v.length ? 'defi' : 'bases';
+  }
+  const faitDe = (x, pid, sid) => { const pr = ((((x && x.etat) || {}).labo || {}).parcours || {}).prog || {}; const r = pr[pid + ':' + sid]; return r && r.done ? r : null; };
+  async function plan(ctx, force) {
+    if (!ctx.clSel || !ctx.classe()) return ctx.cadre('<div class="page-h"><h2>Plan de travail</h2><p>Crée d’abord une classe dans « Classes et élèves ».</p></div>');
+    ctx.cadre('<p class="muted">Chargement…</p>');
+    const { data, c } = await charger(ctx, force);
+    if (force || PL.cl !== ctx.clSel || !PL.plans) { PL.plans = (await ctx.appel('plans', { cl: ctx.clSel })).plans; PL.cl = ctx.clSel; }
+    const R = REFP(), pids = Object.keys(R);
+    if (!R[PL.pid]) PL.pid = pids.includes('n' + ctx.niv) ? 'n' + ctx.niv : pids[0];
+    const p = R[PL.pid]; if (!p.s.some(s => s.id === PL.sid)) PL.sid = p.s[0].id;
+    const st = etapeDe(PL.pid, PL.sid), X = {}; data.eleves.forEach(x => { X[x.el] = x; });
+    const G = { bases: [], commun: [], defi: [], sans: [] };
+    c.eleves.forEach(e => G[groupeDe(X[e.id], PL.pid, st)].push(e));
+    const nom = id => esc((c.eleves.find(e => e.id === id) || { prenom: id }).prenom);
+    const col = ([g, titre, ch]) => `<div class="card pl-gr pl-${g}"><h3>${titre} <span class="small muted">(${G[g].length})</span></h3><p class="small muted">${ch}</p>
+${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="checkbox" data-gr="${g}" value="${esc(e.id)}" checked> ${esc(e.prenom)}${faitDe(X[e.id], PL.pid, PL.sid) ? ' <span class="small muted">· étape faite</span>' : ''}</label></li>`).join('')}</ul>
+<div class="row"><button class="btn small" type="button" data-x="plan-assigner" data-gr="${g}" data-ch="${g === 'sans' ? 'commun' : g}">Assigner</button><button class="btn ghost small" type="button" data-x="plan-fiche" data-gr="${g}" data-ch="${g === 'sans' ? 'commun' : g}">Fiche à imprimer</button></div>` : '<p class="small muted">Personne.</p>'}</div>`;
+    const ligne = q => { const s = etapeDe(q.pid, q.sid), faits = q.el.filter(id => faitDe(X[id], q.pid, q.sid)).length;
+      return `<tr><td>${esc(frD(new Date(q.date)))}</td><td>${esc((R[q.pid] || {}).t || q.pid)}<br><b>${s ? esc(s.t.replace(/<[^>]+>/g, '')) : esc(q.sid)}</b></td><td>${CH[q.ch]}</td><td>${q.el.map(nom).join(', ')}</td><td class="n">${faits}${NNB}/${NNB}${q.el.length}</td>
+<td><div class="row"><button class="btn ghost small" type="button" data-x="plan-fiche" data-id="${esc(q.id)}">Fiche</button><button class="btn ghost small" type="button" data-x="plan-retirer" data-id="${esc(q.id)}">Retirer</button></div></td></tr>`; };
+    ctx.cadre(`<div class="page-h"><h2>Plan de travail</h2><p>Les groupes de besoin viennent du diagnostic de chaque élève. Assigne une étape et un chemin à un groupe${NB}: l’élève la voit en tête de son accueil («${NNB}Ton travail${NNB}»).</p></div>
+<div class="card p-reg"><div class="p-row">${ctx.selClasse()}
+<label class="field">Parcours<select id="pl-pid">${pids.map(k => `<option value="${k}"${k === PL.pid ? ' selected' : ''}>${esc(R[k].t)}</option>`).join('')}</select></label>
+<label class="field">Étape<select id="pl-sid">${p.s.map(s => `<option value="${esc(s.id)}"${s.id === PL.sid ? ' selected' : ''}>${esc(s.id)} · ${esc(s.t.replace(/<[^>]+>/g, ''))}</option>`).join('')}</select></label></div></div>
+<div class="pl-grs">${GR.map(col).join('')}</div>
+<div class="card tw p-table"><h3>Travail assigné</h3>${PL.plans.length ? `<table><thead><tr><th>Date</th><th>Étape</th><th>Chemin</th><th>Élèves</th><th>Faite</th><th></th></tr></thead><tbody>${PL.plans.slice().reverse().map(ligne).join('')}</tbody></table>` : '<p class="small muted">Rien pour l’instant.</p>'}</div>`);
+    ctx.lierClasse(plan);
+    const sp = document.getElementById('pl-pid'), ss = document.getElementById('pl-sid');
+    if (sp) sp.addEventListener('change', e => { PL.pid = e.target.value; PL.sid = ''; plan(ctx); });
+    if (ss) ss.addEventListener('change', e => { PL.sid = e.target.value; plan(ctx); });
+  }
+  function fiche(titreP, s, ch, noms) {
+    const w = window.open('', '_blank'); if (!w) return;
+    w.document.write(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Plan de travail</title><style>body{font:16px/1.5 system-ui,sans-serif;margin:24px;color:#1f2333}h1{font-size:22px;margin:0 0 4px}.m{color:#555}ul{columns:2}li{margin:2px 0}.c{border:1px solid #999;border-radius:8px;padding:10px 14px;margin:14px 0}</style><\/head><body>
+<h1>${esc(s ? s.t.replace(/<[^>]+>/g, '') : '')}</h1><p class="m">${esc(titreP)} · étape ${esc(s ? s.id : '')} · chemin ${CH[ch]}</p>
+<div class="c"><b>Ce que tu fais</b><br>${ch === 'bases' ? 'Ouvre « Je reprends les bases » et fais la manipulation pas à pas, puis les exercices. Le Réflexe se fait sans chronomètre.' : ch === 'defi' ? 'Lis la règle, fais le contrôle de quatre questions. S’il est réussi, fais le défi.' : 'Fais toute l’étape dans l’ordre : rappel, observation, exercices, Réflexe.'}<br>Sur proflesage.fr/labo, connecte-toi${NB}: l’étape est en tête de ton accueil.</div>
+<b>Élèves (${noms.length})</b><ul>${noms.map(n => `<li>☐ ${n}</li>`).join('')}</ul><\/body><\/html>`);
+    w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
+  }
+  async function planAction(ctx, x, t) {
+    const c = ctx.classe();
+    if (x === 'plan-assigner') {
+      const el = [...document.querySelectorAll(`input[data-gr="${t.dataset.gr}"]:checked`)].map(i => i.value);
+      if (!el.length) return ctx.flash('Coche au moins un élève.', true);
+      PL.plans = (await ctx.appel('plan-ajouter', { cl: ctx.clSel, pid: PL.pid, sid: PL.sid, ch: t.dataset.ch, el })).plans;
+      await plan(ctx); return ctx.flash(`Étape assignée à ${el.length} élève${el.length > 1 ? 's' : ''}.`);
+    }
+    if (x === 'plan-retirer') { if (!confirm('Retirer ce travail ? Les élèves ne le verront plus.')) return; PL.plans = (await ctx.appel('plan-retirer', { cl: ctx.clSel, id: t.dataset.id })).plans; await plan(ctx); return ctx.flash('Travail retiré.'); }
+    if (x === 'plan-fiche') {
+      const nom = id => esc((c.eleves.find(e => e.id === id) || { prenom: id }).prenom);
+      if (t.dataset.id) { const q = PL.plans.find(z => z.id === t.dataset.id); if (q) fiche((REFP()[q.pid] || {}).t || '', etapeDe(q.pid, q.sid), q.ch, q.el.map(nom)); return; }
+      fiche((REFP()[PL.pid] || {}).t || '', etapeDe(PL.pid, PL.sid), t.dataset.ch, [...document.querySelectorAll(`input[data-gr="${t.dataset.gr}"]:checked`)].map(i => nom(i.value)));
+    }
+  }
+  return { plan, planAction, pourCahier, classe, eleve, lignesCSV, vider: () => { CACHE = { cl: '', data: null, A: null }; }, analyse, vueEleve, cache: () => CACHE };
 })();
 
 ;
@@ -12857,6 +12945,11 @@ ${champ('bl-old', 'Code actuel')}${champ('bl-pin', 'Nouveau code')}${champ('bl-p
     } catch (e) { }
   }
   /* ---------- démarrage ---------- */
+  /* lot D2 : travail assigné par le professeur, montré en tête de l’accueil et dans le choix du chemin de l’étape */
+  async function travail() {
+    try { const d = await appel('travail', { jeton: compte.jeton }); window.LABO_TRAVAIL = d.plans || [];
+      if (window.LABO_TRAVAIL.length && document.querySelector('#vue .intro')) LABO.route(); } catch (e) { }
+  }
   function demarrer() {
     LABO.start(); entete();
     document.addEventListener('labo:vue', ev => { if (ev.detail === 'bilans') remplirBilans(); });
@@ -12869,7 +12962,7 @@ ${champ('bl-old', 'Code actuel')}${champ('bl-pin', 'Nouveau code')}${champ('bl-p
     window.addEventListener('pageshow', bientot);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') envoyer(true); });
     setInterval(envoyer, 15000);
-    appel('charger', { jeton: compte.jeton }).then(d => { appliquer(d.etat); pastille('ok'); envoyer(); })
+    appel('charger', { jeton: compte.jeton }).then(d => { appliquer(d.etat); pastille('ok'); envoyer(); travail(); })
       .catch(err => { if (err.status === 401) deconnexion(true); else pastille('horsligne'); });
   }
   function start() {

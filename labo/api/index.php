@@ -269,13 +269,14 @@ function eleve(string $action, array $body): void {
       repondre(['jeton' => jeton($cl, $el, (int) ($rec['pv'] ?? 0)), 'etat' => etatPropre($rec['etat'] ?? []), 'prenom' => $e['prenom'], 'classe' => $c['nom']]);
     });
   }
-  if ($action === 'charger' || $action === 'sauver' || $action === 'journal' || $action === 'badges') {
+  if ($action === 'charger' || $action === 'sauver' || $action === 'journal' || $action === 'badges' || $action === 'travail') {
     $j = lireJeton($body['jeton'] ?? ''); if (!$j) erreur('Session expirée : reconnecte-toi.', 401);
     avecVerrou("{$j['cl']}-{$j['el']}", function () use ($j, $action, $body) {
       $rec = lireJ(recRel($j['cl'], $j['el']));
       if (!$rec || (int) ($rec['pv'] ?? 0) !== $j['pv']) erreur('Session expirée : reconnecte-toi.', 401);
       if ($action === 'charger') repondre(['etat' => etatPropre($rec['etat'] ?? [])]);
       if ($action === 'badges') repondre(badgesEleve($j['cl'], $j['el']));
+      if ($action === 'travail') repondre(['plans' => plansEleve($j['cl'], $j['el'])]);
       if ($action === 'journal') repondre(['journal' => array_slice(lireJournal($j['cl'], $j['el']), -500), 'bilans' => listeBilans($j['cl'], $j['el'])]);
       $txt = json_encode($body['etat'] ?? new stdClass()); if (strlen((string) $txt) > MAX_ETAT) erreur('Progression trop volumineuse.', 413);
       $avant = etatPropreA($rec['etat'] ?? []);
@@ -325,7 +326,33 @@ function listeBilans(string $cl, string $el): array {
 }
 
 /* ---------------------------- professeur ---------------------------- */
+/* ---------------------------- lot D2 (29/11/2026) : plan de travail assigné par le professeur ----------------------------
+   plans.json : { classe: [ { id, pid, sid, ch (bases|commun|defi), el: [élèves], date } ] }. L'élève voit les siens en tête de l'accueil. */
+function plans(): array { $p = lireJ('plans.json', []); return is_array($p) ? $p : []; }
+function plansClasse(string $cl): array { $p = plans(); return array_values(is_array($p[$cl] ?? null) ? $p[$cl] : []); }
+function plansEleve(string $cl, string $el): array {
+  return array_values(array_map(fn($x) => array_intersect_key($x, array_flip(['id', 'pid', 'sid', 'ch', 'date'])), array_filter(plansClasse($cl), fn($x) => in_array($el, $x['el'] ?? [], true))));
+}
 function prof(string $action, array $body): void {
+  if ($action === 'plans') { if (!okId($body['cl'] ?? null)) erreur('Classe inconnue.'); repondre(['plans' => plansClasse($body['cl'])]); }
+  if ($action === 'plan-ajouter' || $action === 'plan-retirer') {
+    $cl = $body['cl'] ?? null; if (!okId($cl) || !classeParId($cl)) erreur('Classe inconnue.');
+    avecVerrou('plans', function () use ($action, $body, $cl) {
+      $P = plans(); $L = is_array($P[$cl] ?? null) ? array_values($P[$cl]) : [];
+      if ($action === 'plan-retirer') $L = array_values(array_filter($L, fn($x) => ($x['id'] ?? '') !== ($body['id'] ?? '')));
+      else {
+        $pid = $body['pid'] ?? ''; $sid = $body['sid'] ?? ''; $ch = $body['ch'] ?? '';
+        if (!preg_match('/^n[a-z0-9]{1,6}$/', (string) $pid) || !preg_match('/^[A-Za-z0-9-]{1,12}$/', (string) $sid) || !in_array($ch, ['bases', 'commun', 'defi'], true)) erreur('Étape inconnue.');
+        $ids = array_column(classeParId($cl)['eleves'], 'id');
+        $el = array_values(array_unique(array_filter(is_array($body['el'] ?? null) ? $body['el'] : [], fn($e) => is_string($e) && in_array($e, $ids, true))));
+        if (!$el) erreur('Aucun élève choisi.');
+        $L[] = ['id' => bin2hex(random_bytes(6)), 'pid' => $pid, 'sid' => $sid, 'ch' => $ch, 'el' => $el, 'date' => maintenant()];
+        $L = array_slice($L, -200);
+      }
+      $P[$cl] = $L; ecrireJ('plans.json', $P);
+      repondre(['plans' => $L]);
+    });
+  }
   if ($action === 'classes') repondre(classes());
   if ($action === 'reglages') repondre(majReglages($body));
   if ($action === 'enregistrer-classes') {
@@ -431,7 +458,7 @@ function prof(string $action, array $body): void {
       if ($r) { unset($r['pin'], $r['bperso']); $el[] = ['cl' => $cl, 'el' => $id, 'rec' => $r, 'journal' => lireJournal($cl, $id)]; } }
     $bi = []; foreach (glob(chemin('bilans/*/*/*.json')) ?: [] as $f) { $r = json_decode((string) file_get_contents($f), true);
       if ($r) $bi[] = ['cl' => basename(dirname($f, 2)), 'el' => basename(dirname($f)), 'ts' => basename($f, '.json'), 'recu' => $r['recu'] ?? '', 'bilan' => $r['bilan'] ?? null]; }
-    repondre(['format' => 'labo-sauvegarde-1', 'date' => maintenant(), 'classes' => classes(), 'eleves' => $el, 'bilans' => $bi]);
+    repondre(['format' => 'labo-sauvegarde-1', 'date' => maintenant(), 'classes' => classes(), 'eleves' => $el, 'bilans' => $bi, 'plans' => plans() ?: new stdClass()]);
   }
   if ($action === 'importer') { importer($body); }
   if ($action === 'mcp-adresse') repondre(['url' => adresseMcp()]);
@@ -494,6 +521,7 @@ function importer(array $D): void {
     }
     ecrireJ('classes.json', ['list' => array_values($par)]);
   }
+  if (is_array($D['plans'] ?? null) && $D['plans'] && !plans()) ecrireJ('plans.json', $D['plans']); /* lot D2 : plans de travail */
   $BI = is_array($D['bilans'] ?? null) ? $D['bilans'] : []; usort($BI, fn($x, $y) => strcmp((string) ($x['recu'] ?? ''), (string) ($y['recu'] ?? '')));
   foreach ($BI as $b) {
     $cl = $b['cl'] ?? ''; $el = $b['el'] ?? ''; $ts = (string) ($b['ts'] ?? '');
