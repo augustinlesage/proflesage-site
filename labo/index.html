@@ -3164,7 +3164,7 @@ NPARC.n4 = {
     { n: 'P18', q: 'Dans <i>Je pense que tu as raison.</i>, <i>que tu as raison</i> est…', r: 'une subordonnée complétive', o: ['une subordonnée relative', 'une subordonnée complétive'], x: 'On peut la remplacer par <i>cela</i> : <i>Je pense cela.</i> Elle complète le verbe.', err: 'completive' },
     { n: 'P20', q: '<i>Il me demande : « Où vas-tu ? »</i> Au discours indirect :', r: 'Il me demande où je vais.', o: ['Il me demande où vas-tu.', 'Il me demande où je vais.', 'Il me demande où est-ce que je vais ?'], x: 'Dans l’interrogative indirecte : pas d’inversion, pas de point d’interrogation.', err: 'interro-indirecte' },
     { n: 'P27', q: '<i>Elle a dit : « Je viendrai. »</i> Au discours indirect :', r: 'Elle a dit qu’elle viendrait.', o: ['Elle a dit qu’elle viendrait.', 'Elle a dit qu’elle viendra.', 'Elle a dit que je viendrai.'], x: 'Verbe introducteur au passé : le futur devient conditionnel.', err: 'discours-indirect' },
-    { n: 'V10', q: '<i>Si tu m’avais appelé, je ___ venu.</i>', r: 'serais', o: ['serai', 'serais', 'étais'], x: '<i>si</i> + plus-que-parfait, puis conditionnel passé : <i>je serais venu</i>.', err: 'cond-passe' },
+    { n: 'V10', q: '<i>Si tu m’avais appelé, nous ___ venus.</i>', r: 'serions', o: ['serons', 'serions', 'étions'], x: '<i>si</i> + plus-que-parfait, puis conditionnel passé : <i>nous serions venus</i>.', err: 'cond-passe' },
     { n: 'V14', q: 'Dans <i>En marchant, il chantait.</i>, <i>en marchant</i> est…', r: 'un gérondif', o: ['un participe passé', 'un gérondif', 'un infinitif'], x: '<i>en</i> + participe présent : gérondif.', err: 'modes-impersonnels' },
     { n: 'V20', q: '<i>Bien qu’il ___ malade, il est venu.</i>', r: 'soit', o: ['est', 'soit', 'sera'], x: 'Après <i>bien que</i> : subjonctif.', err: 'emplois-modes' },
     { n: 'V19', q: '<i>Il est en train de lire.</i> L’action est vue…', r: 'en cours', o: ['en cours', 'terminée', 'sur le point de commencer'], x: '<i>être en train de</i> montre l’action en cours de déroulement.', err: 'aspect' },
@@ -3385,9 +3385,9 @@ NPARC.n4 = {
       bases: {
         cours: '<p>Au <b>discours direct</b>, on cite les paroles exactes, entre guillemets. Au <b>discours indirect</b>, on les rapporte avec <i>que</i>, sans guillemets : les pronoms changent.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Léa dit : « Je suis fatiguée. »</i></p><ol><li>J’enlève les deux-points et les guillemets ; j’ajoute <i>que</i> : <i>Léa dit que…</i></li><li>Qui est <i>je</i> ? Léa. Donc <i>je</i> devient <em class="fx">elle</em>.</li><li><i>Léa dit qu’elle est fatiguée.</i></li></ol></div>',
         items: [
-          ['<i>Tom dit : « J’ai faim. »</i> → <i>Tom dit qu’___ a faim.</i>', 'il', '<i>je</i> = Tom : <i>il</i>.', ['je', 'il', 'tu'], 'discours-indirect'],
+          ['<i>Tom dit : « J’ai faim. »</i> → <i>Tom dit ___ a faim.</i>', 'qu’il', '<i>je</i> = Tom : <i>il</i>.', ['que je', 'qu’il', 'que tu'], 'discours-indirect'],
           ['Au discours indirect, on garde les guillemets ?', 'non', 'Plus de guillemets ni de deux-points.', ['oui', 'non'], 'discours-indirect'],
-          ['<i>Elles disent : « Nous partons. »</i> → <i>Elles disent qu’___ partent.</i>', 'elles', '<i>nous</i> = elles.', ['nous', 'elles', 'ils'], 'discours-indirect'],
+          ['<i>Elles disent : « Nous partons. »</i> → <i>Elles disent ___ partent.</i>', 'qu’elles', '<i>nous</i> = elles.', ['que nous', 'qu’elles', 'qu’ils'], 'discours-indirect'],
           ['<i>« Il fait beau », dit-il.</i> est au discours…', 'direct', 'Paroles exactes entre guillemets.', ['direct', 'indirect'], 'discours-indirect']
         ]
       },
@@ -3458,7 +3458,7 @@ NPARC.n4 = {
       defi: [
         { kind: 'choice', titre: 'Les pièges', consigne: 'Des formes plus difficiles, avec des pièges.',
           items: [
-            ['<i>Si j’avais su, je ne ___ pas venu.</i>', 'serais', '<i>venir</i> se conjugue avec <i>être</i>.', ['serai', 'serais', 'aurais'], 'cond-passe'],
+            ['<i>Si j’avais su, mon frère ___ resté chez lui.</i>', 'serait', '<i>rester</i> se conjugue avec <i>être</i>.', ['sera', 'serait', 'aurait'], 'cond-passe'],
             ['<i>Il faut que vous ___ terminé avant midi.</i>', 'ayez', 'Subjonctif passé : <i>que vous ayez terminé</i>, sans <i>i</i>.', ['ayez', 'ayiez', 'avez'], 'subj-forme'],
             ['<i>Ayant fini ses devoirs, il sortit.</i> <i>Ayant fini</i> est…', 'un participe passé composé', 'Participe présent de l’auxiliaire + participe passé.', ['un gérondif', 'un participe passé composé', 'un infinitif'], 'modes-impersonnels'],
             ['<i>Elles seraient ___ plus tôt.</i>', 'parties', 'Avec <i>être</i>, accord avec le sujet <i>elles</i>.', ['parti', 'partis', 'parties'], 'pp-etre']
@@ -3558,7 +3558,7 @@ NPARC.n4 = {
             ['<i>Il travaille pour que ses enfants ___ heureux.</i>', 'soient', '<i>pour que</i> + subjonctif.', ['sont', 'soient', 'seront'], 'emplois-modes'],
             ['<i>J’espère qu’il ___ beau.</i>', 'fera', '<i>espérer</i> est suivi de l’indicatif.', ['fera', 'fasse'], 'emplois-modes'],
             ['<i>Elle m’a dit qu’elle m’___.</i>', 'écrirait', 'Futur dans le passé.', ['écrira', 'écrirait'], 'emplois-modes'],
-            ['<i>Je regrette que tu ne ___ pas venu.</i>', 'sois', 'Sentiment : subjonctif.', ['es', 'sois'], 'emplois-modes']
+            ['<i>Je regrette que Paul ne ___ pas venu.</i>', 'soit', 'Sentiment : subjonctif.', ['est', 'soit'], 'emplois-modes']
           ] }
       ],
       reflexe: { consigne: 'Indicatif ou subjonctif après ces mots ?', options: ['indicatif', 'subjonctif'], err: 'emplois-modes', cible: 40,
@@ -4186,7 +4186,7 @@ NPARC.n3 = {
       ],
       rappel: [
         ['<i>Elle semble heureuse.</i> <i>heureuse</i> est…', 'attribut du sujet', '<i>sembler</i> est un verbe attributif.', ['épithète', 'attribut du sujet', 'COD'], 'attribut'],
-        ['<i>Je parle à mes amis.</i> → <i>Je ___ parle.</i>', 'leur', 'COI de personnes : <i>leur</i>.', ['les', 'leur', 'y'], 'pronom-compl'],
+        ['<i>Je parle à mes amis.</i> → <i>Je ___ parle.</i>', 'leur', 'COI de personnes : <i>leur</i>.', ['les', 'leur', 'lui'], 'pronom-compl'],
         ['<i>Il regarde la mer.</i> <i>la mer</i> est…', 'COD', 'Regarde quoi ? sans préposition.', ['COD', 'COI', 'CC de lieu'], 'cod-coi']
       ],
       rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Les fonctions grammaticales » dans les Entrainements.',
@@ -4584,7 +4584,7 @@ NPARC.n3 = {
           ['<i>Quelqu’un frappe.</i> <i>Quelqu’un</i> est…', 'un pronom indéfini', 'Il désigne une personne qu’on ne connait pas.', ['un pronom indéfini', 'un nom'], 'pronoms-indef-inter'],
           ['<i>Qui est là ?</i> <i>Qui</i> est…', 'un pronom interrogatif', 'Il pose une question.', ['un pronom relatif', 'un pronom interrogatif'], 'pronoms-indef-inter'],
           ['<i>Chaque</i> ou <i>chacun</i> ? <i>___ a reçu un cadeau.</i>', 'Chacun', 'Pas de nom après : pronom.', ['Chaque', 'Chacun'], 'pronoms-indef-inter'],
-          ['<i>Personne ne ___ venu.</i>', 'est', '<i>personne</i> (pronom) : singulier.', ['est', 'sont'], 'accord-sv']
+          ['<i>Personne ___ venu.</i>', 'n’est', '<i>personne</i> (pronom) : singulier.', ['n’est', 'ne sont'], 'accord-sv']
         ]
       },
       defi: [
@@ -4627,7 +4627,7 @@ NPARC.n3 = {
           items: [
             ['Dans <i>Rien ne bouge.</i>, <i>Rien</i> est…', 'un pronom indéfini', 'Sujet de <i>bouge</i>.', ['un adverbe', 'un pronom indéfini'], 'pronoms-indef-inter'],
             ['Dans <i>Que veux-tu ?</i>, <i>Que</i> est…', 'un pronom interrogatif', 'Il porte la question, COD de <i>veux</i>.', ['une conjonction', 'un pronom relatif', 'un pronom interrogatif'], 'pronoms-indef-inter'],
-            ['<i>Aucun de mes amis ne ___ là.</i>', 'était', '<i>aucun</i> : singulier.', ['était', 'étaient'], 'accord-sv'],
+            ['<i>Aucun de mes amis ___ là.</i>', 'n’était', '<i>aucun</i> : singulier.', ['n’était', 'n’étaient'], 'accord-sv'],
             ['<i>___ de tes cousins viendront ?</i>', 'Lesquels', 'Pluriel : <i>viendront</i>.', ['Lequel', 'Lesquels', 'Quels'], 'pronoms-indef-inter'],
             ['Dans <i>Certaines réponses sont fausses.</i>, <i>Certaines</i> est…', 'un déterminant indéfini', 'Il est devant le nom <i>réponses</i>.', ['un déterminant indéfini', 'un pronom indéfini'], 'pronoms-indef-inter']
           ] }
@@ -5074,9 +5074,9 @@ NPARC.nfle = {
     { n: 'G03', q: 'À la cantine : <i>Je mange ___ pain.</i>', r: 'du', o: ['le', 'du', 'un'], x: 'Une quantité qu’on ne compte pas : <i>du pain</i>.', err: 'article' },
     { n: 'G10', q: '<i>des chaussures ___</i>', r: 'noires', o: ['noir', 'noire', 'noires'], x: 'Féminin pluriel : <i>-es</i>.', err: 'gn-accord' },
     { n: 'L15', q: 'On écrit :', r: 'l’école', o: ['la école', 'l’école'], x: 'Devant une voyelle, <i>la</i> devient <i>l’</i>.', err: 'liaison-elision' },
-    { n: 'V06', q: 'Hier, <i>j’___ mangé une pizza.</i>', r: 'ai', o: ['ai', 'suis', 'est'], x: 'Passé composé avec <i>avoir</i> : <i>j’ai mangé</i>.', err: 'aux-choix' },
+    { n: 'V06', q: 'Hier, <i>___ mangé une pizza.</i>', r: 'j’ai', o: ['j’ai', 'je suis'], x: 'Passé composé avec <i>avoir</i> : <i>j’ai mangé</i>.', err: 'aux-choix' },
     { n: 'G14', q: 'Hier, <i>elle est ___ au cinéma.</i>', r: 'allée', o: ['allé', 'allée', 'aller'], x: 'Avec <i>être</i>, on accorde : <i>elle est allée</i>.', err: 'pp-etre' },
-    { n: 'V04', q: 'Demain, <i>je ___ voir mon cousin.</i>', r: 'vais', o: ['vais', 'suis', 'ai'], x: 'Futur proche : <i>aller</i> + infinitif.', err: 'futur-proche' },
+    { n: 'V04', q: 'Demain, <i>tu ___ voir ton cousin.</i>', r: 'vas', o: ['vas', 'es', 'as'], x: 'Futur proche : <i>aller</i> + infinitif.', err: 'futur-proche' },
     { n: 'V08', q: 'Le professeur dit aux élèves : <i>« ___ vos cahiers ! »</i>', r: 'Ouvrez', o: ['Ouvrez', 'Vous ouvrez', 'Ouvrir'], x: 'Impératif : pas de sujet.', err: 'imperatif-forme' },
     { n: 'G07', q: '<i>Je regarde la télé.</i> → <i>Je ___ regarde.</i>', r: 'la', o: ['le', 'la', 'lui'], x: '<i>la télé</i> devient <i>la</i>.', err: 'pronom-compl' },
     { n: 'H01', q: '<i>Il ___ un frère.</i>', r: 'a', o: ['a', 'à'], x: 'Verbe <i>avoir</i> : on peut dire <i>avait</i>.', err: 'homo-a' },
@@ -5230,7 +5230,7 @@ NPARC.nfle = {
       bases: {
         cours: '<p>Le <b>présent</b> sert à parler de maintenant ou de tous les jours. Quatre verbes sont très importants : <i>être, avoir, aller, faire</i>. On les apprend par cœur.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Nous ___ (être) en 6ᵉ.</i></p><ol><li>Le sujet est <i>nous</i>.</li><li>Je cherche <i>être</i> avec <i>nous</i> dans le tableau : <i>nous sommes</i>.</li><li>J’écris : <em class="fx">Nous sommes en 6ᵉ.</em></li></ol></div><div class="tw"><table><tr><th></th><th>être</th><th>avoir</th><th>aller</th><th>faire</th></tr><tr><td>je</td><td>suis</td><td>ai</td><td>vais</td><td>fais</td></tr><tr><td>tu</td><td>es</td><td>as</td><td>vas</td><td>fais</td></tr><tr><td>il, elle, on</td><td>est</td><td>a</td><td>va</td><td>fait</td></tr><tr><td>nous</td><td>sommes</td><td>avons</td><td>allons</td><td>faisons</td></tr><tr><td>vous</td><td>êtes</td><td>avez</td><td>allez</td><td>faites</td></tr><tr><td>ils, elles</td><td>sont</td><td>ont</td><td>vont</td><td>font</td></tr></table></div>',
         items: [
-          ['<i>Je ___ Moussa.</i> (être)', 'suis', '<i>je suis</i>.', ['suis', 'es', 'est'], 'present-forme'],
+          ['<i>Je ___ Moussa.</i> (être)', 'suis', '<i>je suis</i>.', ['suis', 'sommes', 'sont'], 'present-forme'],
           ['<i>Tu ___ douze ans.</i> (avoir)', 'as', '<i>tu as</i>.', ['ai', 'as', 'a'], 'present-forme'],
           ['<i>Elle ___ au collège.</i> (aller)', 'va', '<i>elle va</i>.', ['vais', 'va', 'vont'], 'present-forme'],
           ['<i>Ils ___ du sport.</i> (faire)', 'font', '<i>ils font</i>.', ['faisent', 'font', 'fait'], 'present-forme']
@@ -5275,7 +5275,7 @@ NPARC.nfle = {
       exos: [
         { kind: 'choice', titre: 'Se présenter', consigne: 'Choisis la bonne forme.',
           items: [
-            ['<i>J’___ onze ans.</i>', 'ai', '<i>avoir</i> : on dit <i>j’ai onze ans</i>, pas <i>je suis</i>.', ['ai', 'suis'], 'present-forme'],
+            ['<i>___ onze ans.</i>', 'j’ai', '<i>avoir</i> : on dit <i>j’ai onze ans</i>, pas <i>je suis</i>.', ['j’ai', 'je suis'], 'present-forme'],
             ['<i>Ma sœur ___ en 4ᵉ.</i>', 'est', '<i>être</i> : <i>elle est</i>.', ['es', 'est', 'et'], 'present-forme'],
             ['<i>Nous ___ à Paris.</i> (habiter)', 'habitons', '<i>-ons</i>.', ['habite', 'habitons', 'habitez'], 'present-forme'],
             ['<i>Mes amis ___ espagnol.</i> (parler)', 'parlent', '<i>-ent</i>.', ['parle', 'parlent', 'parlons'], 'present-forme'],
@@ -5473,10 +5473,10 @@ NPARC.nfle = {
       bases: {
         cours: '<p>Pour raconter une action finie, on emploie le <b>passé composé</b> : <b>avoir</b> ou <b>être</b> au présent + le <b>participe passé</b>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Samedi, je ___ (regarder) un film.</i></p><ol><li>La plupart des verbes prennent <i>avoir</i> : <i>j’ai</i>.</li><li>Le participe de <i>regarder</i> : <i>regardé</i> (les verbes en <i>-er</i> font <i>-é</i>).</li><li>J’écris <em class="fx">j’ai regardé</em>.</li></ol></div>',
         items: [
-          ['<i>Hier, j’___ joué au foot.</i>', 'ai', 'Avec <i>avoir</i>.', ['ai', 'suis'], 'aux-choix'],
+          ['<i>Hier, ___ joué au foot.</i>', 'j’ai', 'Avec <i>avoir</i>.', ['j’ai', 'je suis'], 'aux-choix'],
           ['Le participe de <i>manger</i> :', 'mangé', 'Verbe en <i>-er</i> : <i>-é</i>.', ['manger', 'mangé'], 'temps-compose'],
           ['Le participe de <i>finir</i> :', 'fini', 'Verbe en <i>-ir</i> : <i>-i</i>.', ['finé', 'fini'], 'temps-compose'],
-          ['<i>Hier, je ___ allé au parc.</i>', 'suis', '<i>aller</i> prend <i>être</i>.', ['ai', 'suis'], 'aux-choix']
+          ['<i>Hier, tu ___ allé au parc.</i>', 'es', '<i>aller</i> prend <i>être</i>.', ['as', 'es'], 'aux-choix']
         ]
       },
       defi: [
@@ -5485,7 +5485,7 @@ NPARC.nfle = {
             ['<i>Elles sont ___ en retard.</i> (arriver)', 'arrivées', 'Avec <i>être</i>, accord : féminin pluriel.', ['arrivé', 'arrivées', 'arriver'], 'pp-etre'],
             ['<i>J’ai ___ une lettre.</i> (écrire)', 'écrit', 'Participe irrégulier : <i>écrit</i>.', ['écrivé', 'écrit', 'écri'], 'temps-compose'],
             ['<i>Il a ___ ses devoirs.</i> (faire)', 'fait', 'Participe irrégulier : <i>fait</i>.', ['faire', 'fait', 'faisé'], 'temps-compose'],
-            ['<i>Ce matin, je me ___ levé tôt.</i>', 'suis', 'Les verbes avec <i>se</i> prennent <i>être</i>.', ['suis', 'ai'], 'aux-choix']
+            ['<i>Ce matin, il s’___ levé tôt.</i>', 'est', 'Les verbes avec <i>se</i> prennent <i>être</i>.', ['est', 'a'], 'aux-choix']
           ] },
         { kind: 'input', titre: 'À toi d’écrire', consigne: 'Écris le participe passé.', err: 'temps-compose',
           items: [
@@ -5520,7 +5520,7 @@ NPARC.nfle = {
           items: [
             ['<i>Samedi, nous ___ un gâteau.</i>', 'avons fait', '<i>faire</i> : <i>avoir</i> + <i>fait</i>.', ['avons fait', 'sommes faits', 'avons faire'], 'temps-compose'],
             ['<i>Ma sœur ___ au cinéma.</i>', 'est allée', '<i>aller</i> : <i>être</i>, accord féminin.', ['a allé', 'est allée', 'est allé'], 'aux-choix'],
-            ['<i>J’___ mes grands-parents.</i> (voir)', 'ai vu', '<i>voir</i> → <i>vu</i>.', ['ai vu', 'suis vu', 'ai voir'], 'temps-compose'],
+            ['<i>___ mes grands-parents.</i> (voir)', 'j’ai vu', '<i>voir</i> → <i>vu</i>.', ['j’ai vu', 'je suis vu', 'j’ai voir'], 'temps-compose'],
             ['<i>Mes cousins ___ de Tunisie.</i> (venir)', 'sont venus', '<i>venir</i> : <i>être</i>, accord.', ['ont venu', 'sont venus'], 'aux-choix'],
             ['<i>Dimanche, je ___ tard.</i> (se lever)', 'me suis levé', 'Verbe avec <i>se</i> : <i>être</i>.', ['me suis levé', 'm’ai levé'], 'aux-choix']
           ] }
@@ -5577,7 +5577,7 @@ NPARC.nfle = {
       exos: [
         { kind: 'choice', titre: 'Quel temps ?', consigne: 'Choisis la bonne forme.',
           items: [
-            ['<i>Quand j’étais petit, je ___ peur du noir.</i>', 'avais', 'Imparfait de <i>avoir</i>.', ['ai', 'avais', 'aurai'], 'temps-forme'],
+            ['<i>Quand tu étais petit, tu ___ peur du noir.</i>', 'avais', 'Imparfait de <i>avoir</i>.', ['as', 'avais', 'auras'], 'temps-forme'],
             ['<i>Ce weekend, on ___ faire du vélo.</i>', 'va', 'Futur proche.', ['va', 'est', 'a'], 'futur-proche'],
             ['<i>Dans dix ans, nous ___ grands.</i>', 'serons', 'Futur de <i>être</i>.', ['sommes', 'serons', 'étions'], 'cond-futur'],
             ['Consigne : <i>« Relevez les adjectifs. »</i> Il faut…', 'trouver les adjectifs et les recopier', '<i>relever</i>.', ['trouver les adjectifs et les recopier', 'effacer les adjectifs'], 'consignes'],
@@ -5602,8 +5602,8 @@ NPARC.nfle = {
       defi: [
         { kind: 'choice', titre: 'Les pièges', consigne: 'Des pronoms plus difficiles.',
           items: [
-            ['<i>Tu vas à la piscine ? — Oui, j’___ vais.</i>', 'y', 'Un lieu avec <i>à</i> : <i>y</i>.', ['en', 'y', 'la'], 'pronom-compl'],
-            ['<i>Tu veux du gâteau ? — Oui, j’___ veux.</i>', 'en', 'Une quantité : <i>en</i>.', ['le', 'en', 'y'], 'pronom-compl'],
+            ['<i>Tu vas à la piscine ? — Oui, j’___ vais.</i>', 'y', 'Un lieu avec <i>à</i> : <i>y</i>.', ['en', 'y'], 'pronom-compl'],
+            ['<i>Tu veux du gâteau ? — Oui, j’___ veux.</i>', 'en', 'Une quantité : <i>en</i>.', ['en', 'y'], 'pronom-compl'],
             ['<i>Tu as écrit à tes parents ? — Oui, je ___ ai écrit.</i>', 'leur', 'Plusieurs personnes avec <i>à</i> : <i>leur</i>.', ['les', 'leur', 'leurs'], 'homo-leur'],
             ['Impératif : <i>Donne le livre à Sami.</i> →', 'Donne-le-lui.', 'À l’impératif, les pronoms vont après le verbe, avec des traits d’union.', ['Le lui donne.', 'Donne-le-lui.'], 'pronom-compl']
           ] },
@@ -5633,15 +5633,15 @@ NPARC.nfle = {
       exos: [
         { kind: 'choice', titre: 'Conversations', consigne: 'Choisis le pronom.',
           items: [
-            ['<i>Tu as tes clés ? — Oui, je ___ ai.</i>', 'les', 'Pluriel.', ['les', 'leur', 'en'], 'pronom-compl'],
+            ['<i>Tu as tes clés ? — Oui, je ___ ai.</i>', 'les', 'Pluriel.', ['les', 'leur', 'lui'], 'pronom-compl'],
             ['<i>Tu as répondu à ta sœur ? — Oui, je ___ ai répondu.</i>', 'lui', '<i>répondre à</i> une personne.', ['la', 'lui'], 'pronom-compl'],
-            ['<i>Tu penses à ton examen ? — Oui, j’___ pense.</i>', 'y', '<i>penser à</i> une chose.', ['y', 'en', 'lui'], 'pronom-compl'],
-            ['<i>Tu as des frères ? — Oui, j’___ ai deux.</i>', 'en', 'Une quantité.', ['les', 'en', 'y'], 'pronom-compl'],
+            ['<i>Tu penses à ton examen ? — Oui, j’___ pense.</i>', 'y', '<i>penser à</i> une chose.', ['y', 'en'], 'pronom-compl'],
+            ['<i>Tu as des frères ? — Oui, j’___ ai deux.</i>', 'en', 'Une quantité.', ['en', 'y'], 'pronom-compl'],
             ['<i>Tu connais ces filles ? — Oui, je ___ connais.</i>', 'les', 'COD pluriel.', ['les', 'leur'], 'pronom-compl']
           ] }
       ],
       reflexe: { consigne: 'le ou lui ?', options: ['le', 'lui'], err: 'pronom-compl', cible: 40,
-        items: [['Je vois Paul. → Je … vois.', 'le'], ['Je parle à Paul. → Je … parle.', 'lui'], ['J’écoute Sami. → Je … écoute.', 'le'], ['J’écris à Sami. → Je … écris.', 'lui'], ['J’aide mon frère. → Je … aide.', 'le'], ['Je téléphone à mon frère. → Je … téléphone.', 'lui'], ['Je regarde le film. → Je … regarde.', 'le'], ['Je réponds au professeur. → Je … réponds.', 'lui'], ['J’attends le bus. → Je … attends.', 'le'], ['Je souris à mon voisin. → Je … souris.', 'lui'], ['Je cherche mon stylo. → Je … cherche.', 'le'], ['Je dis bonjour à mon oncle. → Je … dis bonjour.', 'lui']] },
+        items: [['Je vois Paul. → Je … vois.', 'le'], ['Je parle à Paul. → Je … parle.', 'lui'], ['Je salue Sami. → Je … salue.', 'le'], ['J’écris à Sami. → Je … écris.', 'lui'], ['Je console mon frère. → Je … console.', 'le'], ['Je téléphone à mon frère. → Je … téléphone.', 'lui'], ['Je regarde le film. → Je … regarde.', 'le'], ['Je réponds au professeur. → Je … réponds.', 'lui'], ['Je prends le bus. → Je … prends.', 'le'], ['Je souris à mon voisin. → Je … souris.', 'lui'], ['Je cherche mon stylo. → Je … cherche.', 'le'], ['Je dis bonjour à mon oncle. → Je … dis bonjour.', 'lui']] },
       loin: { lots: ['reprises-pronominales-6e', 'fonctions-6e'] }
     }] },
     { etape: 'A2', dom: 'H', steps: [{
@@ -5693,7 +5693,7 @@ NPARC.nfle = {
             ['<i>___ se voit demain ?</i>', 'On', '= il : <i>on</i>.', ['On', 'Ont'], 'homo-on'],
             ['<i>Mes parents ___ d’accord.</i>', 'sont', '= étaient.', ['son', 'sont'], 'homo-son'],
             ['<i>Rendez-vous ___ 15 h.</i>', 'à', 'Pas de remplacement par <i>avait</i>.', ['a', 'à'], 'homo-a'],
-            ['<i>Je vais te ___.</i> (appeler)', 'appeler', '<i>Je vais te vendre</i> : infinitif.', ['appelé', 'appeler', 'appelez'], 'fin-e']
+            ['<i>Je vais vous ___.</i> (appeler)', 'appeler', '<i>Je vais vous vendre</i> : infinitif.', ['appelé', 'appeler', 'appelez'], 'fin-e']
           ] }
       ],
       reflexe: { consigne: 'a ou à ?', options: ['a', 'à'], err: 'homo-a', cible: 40,
@@ -6109,7 +6109,7 @@ window.NPARC = window.NPARC || {};
       { n: 'P10', q: 'Dans <i>Mon oncle habite à Lyon.</i>, peut-on supprimer <i>à Lyon</i> ?', r: 'non, ce n’est pas un CC', o: ['oui, c’est un CC', 'non, ce n’est pas un CC'], x: '<i>Mon oncle habite.</i> est incomplet : <i>habiter</i> demande un complément.', err: 'cc-repere' },
       { n: 'P15', q: 'Dans <i>Il fait beau, mais il fait froid.</i>, les deux propositions sont…', r: 'coordonnées', o: ['juxtaposées', 'coordonnées', 'subordonnées'], x: '<i>mais</i> est une conjonction de coordination.', err: 'liaison-prop' },
       { n: 'V06', q: 'Hier, nous ___ partis tôt.', r: 'sommes', o: ['avons', 'sommes'], x: '<i>partir</i> se conjugue avec <i>être</i> : <i>nous sommes partis</i>.', err: 'aux-choix' },
-      { n: 'V18', q: 'Dans un dialogue, Tom dit : « Demain, je ___ au stade. »', r: 'irai', o: ['allai', 'irai', 'allait'], x: 'Tom parle : on emploie un temps du discours, ici le futur.', err: 'discours-recit' },
+      { n: 'V18', q: 'Dans un dialogue, Tom dit : « Demain, j’___ au stade. »', r: 'irai', o: ['allai', 'irai', 'allait'], x: 'Tom parle : on emploie un temps du discours, ici le futur.', err: 'discours-recit' },
       { n: 'G11', q: 'Quel groupe nominal contient un complément du nom ?', r: 'une tasse de chocolat', o: ['une grande tasse', 'une tasse de chocolat', 'cette tasse'], x: '<i>de chocolat</i> complète le nom <i>tasse</i>.', err: 'expansion' },
       { n: 'G12', q: 'Dans la classe ___ les élèves.', r: 'entrent', o: ['entre', 'entrent'], x: 'Le sujet <i>les élèves</i> est placé après le verbe : <i>ce sont les élèves qui entrent</i>.', err: 'sv-eloigne' },
       { n: 'H07', q: 'Ils ___ leurs devoirs le soir.', r: 'travaillent', o: ['travail', 'travaille', 'travaillent'], x: 'C’est le verbe, conjugué avec <i>ils</i> : on ajoute <i>-ent</i>.', err: 'nom-verbe' },
@@ -6158,7 +6158,7 @@ window.NPARC = window.NPARC || {};
       { n: 'P04', q: 'J’ai un chien. À la forme négative :', r: 'Je n’ai pas de chien.', o: ['Je n’ai pas un chien.', 'Je n’ai pas de chien.', 'Je ai pas de chien.'], x: 'Après <i>pas</i>, <i>un</i> devient <i>de</i>.', err: 'negation' },
       { n: 'G12', q: 'Mes sœurs ___ contentes.', r: 'sont', o: ['est', 'sont'], x: 'Le sujet <i>mes sœurs</i> est au pluriel.', err: 'gn-accord' },
       { n: 'L15', q: 'Dans <i>les amis</i>, on entend…', r: '[lezami]', o: ['[leami]', '[lezami]'], x: 'On fait la liaison : le <i>s</i> se prononce [z] devant la voyelle.', err: 'liaison-elision' },
-      { n: 'P07', q: 'Tu parles à ta mère ? Oui, je ___ parle.', r: 'lui', o: ['la', 'lui', 'y'], x: 'À + une personne : <i>lui</i>.', err: 'pronom-compl' },
+      { n: 'P07', q: 'Tu parles à ta mère ? Oui, je ___ parle.', r: 'lui', o: ['la', 'lui', 'leur'], x: 'À + une personne : <i>lui</i>.', err: 'pronom-compl' },
       { n: 'H03', q: 'Mon frère ___ malade.', r: 'est', o: ['et', 'est'], x: 'On peut dire <i>Mon frère était malade</i> : c’est le verbe être.', err: 'homo-et' },
       { n: 'L08', q: 'Quel mot est le mot général pour <i>pomme, banane, orange</i> ?', r: 'fruit', o: ['fruit', 'légume', 'arbre'], x: 'Les pommes, les bananes et les oranges sont des fruits.', err: 'vocabulaire' },
       { n: 'P26', q: 'Dans un dialogue, on change de personnage avec…', r: 'un tiret', o: ['un tiret', 'une virgule', 'un point-virgule'], x: 'Chaque nouvelle réplique commence par un tiret.', err: 'ponctuation' },
@@ -6516,7 +6516,7 @@ APPRO.n6 = {
       { kind: 'choice', titre: 'Le temps qui convient', consigne: 'Dans un récit au passé : passé simple pour les actions, imparfait pour le décor.', err: 'discours-recit',
         items: [
           ['<i>Le soleil ___ quand ils partirent.</i> (se lever)', 'se levait', 'Décor du récit : imparfait.', ['se levait', 's’est levé']],
-          ['<i>Ce matin, j’___ mon bus.</i> (rater)', 'ai raté', 'Discours : passé composé.', ['ai raté', 'ratai']],
+          ['<i>Ce matin, ___ mon bus.</i> (rater)', 'j’ai raté', 'Discours : passé composé.', ['j’ai raté', 'je ratai']],
           ['<i>Le roi ___ ses ministres.</i> (convoquer)', 'convoqua', 'Récit, action : passé simple.', ['convoqua', 'a convoqué']],
           ['<i>« Tu ___ mon message ? » demanda-t-il.</i> (lire)', 'as lu', 'Dans les paroles du personnage : discours, passé composé.', ['as lu', 'lus']]
         ] }
@@ -6537,7 +6537,7 @@ APPRO.n6 = {
         items: [
           ['<i>Le chevalier entra dans la salle et ___ le roi.</i>', 'salua', 'Récit au passé simple : <i>salua</i>.', ['salue', 'a salué', 'salua']],
           ['<i>Il faisait nuit ; la lune ___ la forêt.</i>', 'éclairait', 'Décor : imparfait, comme <i>faisait</i>.', ['éclaire', 'éclairait', 'éclaira']],
-          ['<i>« Je ___ fatigué », dit le voyageur.</i>', 'suis', 'Dans les paroles du personnage : présent du discours.', ['suis', 'fus', 'étais']]
+          ['<i>« Tu ___ fatigué », dit le voyageur à son fils.</i>', 'es', 'Dans les paroles du personnage : présent du discours.', ['es', 'fus', 'étais']]
         ] }
     ]
   },
@@ -6714,7 +6714,7 @@ APPRO.n6 = {
         items: [
           ['<i>Il range son ___.</i>', 'travail', 'Nom après <i>son</i> : <i>travail</i>.', ['travail', 'travaille']],
           ['<i>Elle ___ le soir.</i>', 'travaille', 'Verbe après <i>elle</i> : <i>travaille</i>.', ['travail', 'travaille']],
-          ['<i>Ce ___ est très lourd.</i>', 'appareil', 'Nom après <i>ce</i>.', ['appareil', 'appareille']],
+          ['<i>Cet ___ est très lourd.</i>', 'appareil', 'Nom après <i>cet</i>.', ['appareil', 'appareille']],
           ['<i>Je me ___ à 7 heures.</i>', 'réveille', 'Verbe après <i>je me</i>.', ['réveil', 'réveille']]
         ] }
     ]
@@ -7110,7 +7110,7 @@ APPRO.n3 = {
       { kind: 'choice', titre: 'Accord avec un pronom indéfini', err: 'accord-sv',
         items: [
           ['<i>Chacun ___ sa chance.</i>', 'tente', '<i>chacun</i> : singulier.', ['tente', 'tentent']],
-          ['<i>Personne n’___ venu.</i>', 'est', '<i>personne</i> : singulier.', ['est', 'sont']],
+          ['<i>Personne ___ venu.</i>', 'n’est', '<i>personne</i> : singulier.', ['n’est', 'ne sont']],
           ['<i>Plusieurs ___ partis.</i>', 'sont', '<i>plusieurs</i> : pluriel.', ['est', 'sont']],
           ['<i>Tout le monde ___ là.</i>', 'est', '<i>tout le monde</i> : singulier.', ['est', 'sont']]
         ] }
