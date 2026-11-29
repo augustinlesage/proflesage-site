@@ -711,6 +711,15 @@ header.top h1{color:var(--ink)}
 .g-fb{margin:6px 0 0;border-radius:8px;padding:4px 8px}.g-fb.ok{background:rgba(79,154,94,.12)}.g-fb.ko{background:var(--brick-soft)}
 html.dys .tri-carte,html.dys .tri-col,html.dys .tri-banc{border-width:2px}
 html.dys .tri-carte.ok,html.dys .opt.sel{border-width:3px;background:var(--sheet)}
+/* lot D1 : trois chemins par étape */
+.chemins{margin:0 0 14px}
+.chemins-b{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.chemin{border:1px solid var(--line);background:var(--sheet);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:inherit;font:inherit;font-weight:700}
+.chemin[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--sheet)}
+:root[data-theme="dark"] .chemin[aria-pressed="true"]{color:#1f2333}
+.chemin-cons{font-size:.75em;font-weight:600;border-radius:999px;padding:1px 7px;background:rgba(0,0,0,.08)}
+.chemin[aria-pressed="true"] .chemin-cons{background:rgba(255,255,255,.25)}
+.chemins-t{margin:6px 0 0}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
@@ -10845,22 +10854,36 @@ const LABO = (function () {
   /* ---------- Étape ---------- */
   let T = null; /* état de l’étape : { pid, i, s, main: { total, seen, ok }, rappel: {…} } */
   const SECS = [['rappel', 'Rappel'], ['observer', 'Observer et manipuler'], ['retenir', 'Retenir'], ['exos', 'S’exercer'], ['reflexe', 'Réflexe'], ['loin', 'Pour aller plus loin']];
+  /* lot D1 (29/11/2026) : trois chemins par étape. bases = bases ouvertes, la moitié des exercices, Réflexe sans chronomètre ;
+     commun = l’étape entière ; défi = un contrôle, puis le défi s’il est réussi. Proposé par le diagnostic, modifiable par l’élève (P.chemins). */
+  const CHEMINS = { bases: ['Bases', 'Je reprends les bases, puis la moitié des exercices. Réflexe sans chronomètre.'], commun: ['Commun', 'Toute l’étape, dans l’ordre.'], defi: ['Défi', 'Un court contrôle. S’il est réussi, je passe directement au défi.'] };
+  const cheminConseil = (pid, s) => { const r = roles(pid), ro = r && r[s.id]; return ro === 'travail' ? 'bases' : ro === 'acquis' ? 'defi' : 'commun'; };
+  const cheminDe = (pid, s) => ((P.chemins || {})[key(pid, s)]) || cheminConseil(pid, s);
+  const moitie = e => Object.assign({}, e, { items: e.items.slice(0, Math.ceil(e.items.length / 2)) });
+  function cheminsHTML(pid, s, ch) {
+    const c = cheminConseil(pid, s), r = roles(pid);
+    return `<div class="chemins"><div class="chemins-b" role="group" aria-label="Mon chemin"><span class="small muted">Mon chemin${NB}:</span>${Object.keys(CHEMINS).map(k => `<button type="button" class="chemin c-${k}" data-x="chemin" data-c="${k}" aria-pressed="${k === ch}">${CHEMINS[k][0]}${r && k === c ? '<span class="chemin-cons">conseillé</span>' : ''}</button>`).join('')}</div><p class="small muted chemins-t">${nb(CHEMINS[ch][1])}</p></div>`;
+  }
   function etape(pid, i) {
     const f = flat(pid); if (!f[i]) return plan(pid);
     const { m, s } = f[i];
     P.last = { pid, i }; save();
-    T = { pid, i, s, main: { total: 0, n: 0, ok: 0, seen: {} }, rappel: { total: 0, n: 0, ok: 0, seen: {} }, bases: { total: 0, n: 0, ok: 0, seen: {} }, defi: { total: 0, n: 0, ok: 0, seen: {} } };
+    const ch = cheminDe(pid, s);
+    T = { pid, i, s, ch, main: { total: 0, n: 0, ok: 0, seen: {} }, rappel: { total: 0, n: 0, ok: 0, seen: {} }, bases: { total: 0, n: 0, ok: 0, seen: {} }, defi: { total: 0, n: 0, ok: 0, seen: {} } };
     const r = roles(pid);
-    const sec = (id, titre, html) => html ? `<section class="n-sec" id="sec-${id}"><h3 class="n-sec-h"><span class="n-sec-no">${SECS.findIndex(x => x[0] === id) + 1}</span>${titre}</h3>${html}</section>` : '';
+    let no = 0; /* numéros des sections affichées, dans l’ordre du chemin */
+    const sec = (id, titre, html) => html ? `<section class="n-sec" id="sec-${id}"><h3 class="n-sec-h"><span class="n-sec-no">${++no}</span>${titre}</h3>${html}</section>` : '';
     const rappel = s.rappel && s.rappel.length ? exo({ kind: 'choice', titre: 'Ce que tu sais déjà', consigne: 'Trois questions sur ce que tu as appris avant. Si tu en manques, relis le mémo indiqué avant de continuer.', items: s.rappel }, 'rappel', 0) + (s.rappelVers ? `<p class="small muted">${nb(s.rappelVers)}</p>` : '') : '';
-    const O = s.observer, obs = (O ? (typeof O === 'string' ? `<div class="cours n-obs">${nb(O)}</div>` : `<div class="cart cart-obs cours"><span class="cart-l">J’observe</span>${EC}${nb(O.obs)}</div>${O.hyp ? hypHTML(O.hyp) : ''}<div class="cart cart-regle cours"${O.hyp ? ' hidden' : ''}><span class="cart-l">Je déduis la règle</span>${EC}${nb(O.regle)}</div>`) : '') + (s.manip || []).map((e, ei) => exo(e, 'main', 'm' + ei)).join('');
+    const O = s.observer, obs = ch === 'defi' ? '' : (O ? (typeof O === 'string' ? `<div class="cours n-obs">${nb(O)}</div>` : `<div class="cart cart-obs cours"><span class="cart-l">J’observe</span>${EC}${nb(O.obs)}</div>${O.hyp ? hypHTML(O.hyp) : ''}<div class="cart cart-regle cours"${O.hyp ? ' hidden' : ''}><span class="cart-l">Je déduis la règle</span>${EC}${nb(O.regle)}</div>`) : '') + (s.manip || []).map((e, ei) => exo(e, 'main', 'm' + ei)).join('');
     const ret = s.retenir ? `<div class="cours memos n-ret">${EC}${nb(s.retenir)}</div>` : '';
-    const ex = (s.exos || []).map((e, ei) => exo(e, 'main', 'e' + ei)).join('');
+    const ex = ch === 'defi' ? '' : (s.exos || []).map((e, ei) => exo(ch === 'bases' ? moitie(e) : e, 'main', 'e' + ei)).join('');
+    const LX = s.exos || [], dern = LX[LX.length - 1];
+    const ctl = ch === 'defi' && dern ? exo(Object.assign({}, dern, { titre: 'Je montre que je sais', items: dern.items.slice(0, 4) }), 'main', 'e' + (LX.length - 1)) : '';
     const rf = s.reflexe ? reflexeHTML(s) : '';
     /* deux couches pour les classes hétérogènes : reprendre les bases du cycle 3 / aller plus loin */
     const role = r && r[s.id];
-    const bases = s.bases ? `<details class="card n-couche n-bases"${role === 'travail' ? ' open' : ''}><summary><b>Je reprends les bases</b><span class="small muted">${role === 'travail' ? 'conseillé pour toi avant le rappel' : 'si tu veux tout reprendre depuis le début'}</span></summary><div class="cours">${EC}${nb(s.bases.cours)}</div>${(s.bases.guide || []).map((g, gi) => exo(g, 'bases', 'g' + gi)).join('')}${exo({ kind: 'choice', titre: 'Pour vérifier', consigne: 'Des questions très simples, une chose à la fois.', items: s.bases.items }, 'bases', 'b0')}</details>` : '';
-    const defi = s.defi ? `<details class="card n-couche n-defi"${role === 'acquis' ? ' open' : ''}><summary><b>Défi</b><span class="small muted">${role === 'acquis' ? 'pour toi : tu maitrises déjà cette notion' : 'pour aller plus loin, quand tu as fini'}</span></summary>${s.defi.map((x, xi) => exo(x, 'defi', 'd' + xi)).join('')}</details>` : '';
+    const bases = s.bases ? `<details class="card n-couche n-bases"${ch === 'bases' ? ' open' : ''}><summary><b>Je reprends les bases</b><span class="small muted">${ch === 'bases' ? 'ton chemin commence ici' : 'si tu veux tout reprendre depuis le début'}</span></summary><div class="cours">${EC}${nb(s.bases.cours)}</div>${(s.bases.guide || []).map((g, gi) => exo(g, 'bases', 'g' + gi)).join('')}${exo({ kind: 'choice', titre: 'Pour vérifier', consigne: 'Des questions très simples, une chose à la fois.', items: s.bases.items }, 'bases', 'b0')}</details>` : '';
+    const defi = s.defi ? `<details class="card n-couche n-defi" id="n-defi"${ch === 'defi' ? ' open' + ((P.prog[key(pid, s)] || {}).ctl ? '' : ' hidden') : ''}><summary><b>Défi</b><span class="small muted">${ch === 'defi' ? 'ton chemin${NB}: tu as réussi le contrôle' : 'pour aller plus loin, quand tu as fini'}</span></summary>${s.defi.map((x, xi) => exo(x, 'defi', 'd' + xi)).join('')}</details>` : '';
     const lots = ((s.loin || {}).lots || []).map(id => lotPourNiveau(id, NIVP[pid] || S.niveau) || DECKS.find(d => d.id === id || d.base === id)).filter(Boolean);
     const ap = (AP[pid] || {})[s.id] || {};
     const loin = `<div class="conseils">${['c', 'd'].filter(c => ap[c]).map(c => `<a href="#serie-${pid}-${i}-${c}"><span>Série ${SERIE_T[c][0].toLowerCase()} · ${nItems(ap[c])} questions</span><span class="tag conseil">Approfondissement</span></a>`).join('')}${lots.map(d => `<a href="${LABO.lienLot(d.id)}"><span>${esc(d.nom)}</span><span class="tag conseil">Flashcards</span></a>`).join('')}<a href="#ceintures"><span>Passer la ceinture de ce domaine</span><span class="tag">Ceinture</span></a><a href="#memos"><span>Relire les mémos</span><span class="tag">Mémos</span></a></div>`;
@@ -10870,7 +10893,8 @@ const LABO = (function () {
     <div class="layout-step"><div class="n-step m-${DOM[m.dom][1]}">
       <div class="page-h"><div class="row"><span class="pill">${DOM[m.dom][0]}</span>${roleHTML(r, s)}</div><h2>${nb(s.titre)}</h2>${s.sub ? `<p>${nb(s.sub)}</p>` : ''}
         <p class="small muted">${s.notions.map(n => esc(n) + ' ' + nb(nomNotion(n))).join(' · ')}</p></div>
-      ${bases}${sec('rappel', 'Rappel', rappel)}${sec('observer', 'Observer et manipuler', obs)}${sec('retenir', 'Retenir', ret)}${sec('exos', 'S’exercer', ex)}<div id="resultat" hidden></div>${sec('reflexe', 'Réflexe', rf)}${defi}${sec('loin', 'Pour aller plus loin', loin)}
+      ${cheminsHTML(pid, s, ch)}${ch === 'defi' ? `${sec('retenir', 'Retenir', ret)}${sec('exos', 'Contrôle', ctl)}<div id="resultat" hidden></div>${defi}${sec('reflexe', 'Réflexe', rf)}`
+        : `${bases}${sec('rappel', 'Rappel', rappel)}${sec('observer', 'Observer et manipuler', obs)}${sec('retenir', 'Retenir', ret)}${sec('exos', 'S’exercer', ex)}<div id="resultat" hidden></div>${sec('reflexe', 'Réflexe', rf)}${defi}`}${sec('loin', 'Pour aller plus loin', loin)}
     </div><aside>${side}</aside></div>`;
   }
 
@@ -11008,6 +11032,15 @@ const LABO = (function () {
     const pr = P.prog[key(pid, s)] || {};
     P.prog[key(pid, s)] = Object.assign(pr, { done: true, score: M.ok, total: M.total, aide: M.aide || undefined, rappel: T.rappel.total ? [T.rappel.ok, T.rappel.total] : undefined, date: today() }); save();
     const pct = M.ok / M.total, nx = suivante(pid, i);
+    if (T.ch === 'defi') {
+      const reussi = pct >= .75, d = document.getElementById('n-defi');
+      if (reussi) { P.prog[key(pid, s)].ctl = 1; save(); }
+      if (reussi && d) { d.hidden = false; d.open = true; d.classList.add('apparait'); }
+      const res = document.getElementById('resultat');
+      res.innerHTML = `<div class="result"><span class="big">${etoiles(M.ok, M.total)} <span class="small muted">${M.ok}/${M.total} au premier essai</span></span><p style="margin:0">${nb(reussi ? 'Contrôle réussi. Le défi est ouvert juste en dessous.' : 'Le contrôle montre qu’il faut encore t’entrainer. Reprends l’étape entière sur le chemin commun.')}</p>
+        <div class="row">${reussi ? (nx != null ? `<a class="btn ghost" href="#etape-${pid}-${nx}">Étape suivante →</a>` : '') : `<button type="button" class="btn" data-x="chemin" data-c="commun">Passer au chemin commun</button>`}</div></div>`;
+      res.hidden = false; return;
+    }
     const msg = pct >= .85 ? 'Notion maitrisée. Fais la série Réflexe pour l’automatiser, puis passe à l’étape suivante.' : pct >= .6 ? 'Bonne base. Relis le mémo et les explications des réponses manquées, puis fais la série Réflexe.' : 'Relis la partie « Retenir », puis refais l’étape.';
     const res = document.getElementById('resultat');
     res.innerHTML = `<div class="result"><span class="big">${etoiles(M.ok, M.total)} <span class="small muted">${M.ok}/${M.total} au premier essai${M.aide ? ` · ${M.aide} de plus avec l’aide` : ''}</span></span><p style="margin:0">${nb(msg)}</p>
@@ -11019,12 +11052,12 @@ const LABO = (function () {
   let R = null;
   /* flèches du clavier : ← 1re réponse, → 2e, ↓ 3e, ↑ 4e ; Entrée lance ou relance la série */
   const RF_K = [['ArrowLeft', '←'], ['ArrowRight', '→'], ['ArrowDown', '↓'], ['ArrowUp', '↑']];
-  /* cible de temps selon le diagnostic (lot A) : ×1,5 si la notion est à travailler, ×0,75 si elle est acquise ;
+  /* cible de temps selon le chemin (lot D1) : ×1,5 en bases (sans chronomètre par défaut), ×0,75 en défi ;
      « Sans chronomètre » : réglage de l’appareil (localStorage), le temps n’est ni affiché ni exigé */
-  const rfSansChrono = v => { try { if (v === undefined) return localStorage.getItem('labo.rf.sansChrono') === '1'; localStorage.setItem('labo.rf.sansChrono', v ? '1' : '0'); } catch (e) { } return !!v; };
+  const rfSansChrono = v => { try { if (v === undefined) { const x = localStorage.getItem('labo.rf.sansChrono'); return x === null ? !!(T && T.ch === 'bases') : x === '1'; } localStorage.setItem('labo.rf.sansChrono', v ? '1' : '0'); } catch (e) { } return !!v; };
   function rfCible(s) {
-    const base = s.reflexe.cible || 40, r = roles(T.pid), role = r && r[s.id];
-    return role === 'travail' ? Math.round(base * 1.5) : role === 'acquis' ? Math.round(base * .75) : base;
+    const base = s.reflexe.cible || 40, ch = T && T.ch;
+    return ch === 'bases' ? Math.round(base * 1.5) : ch === 'defi' ? Math.round(base * .75) : base;
   }
   const rfConsigne = s => `${nb(s.reflexe.consigne)} ${rfSansChrono() ? `Dix questions, à ton rythme${NB}: vise 10/10.` : `Dix questions, le plus vite possible${NB}: vise 10/10 en moins de ${rfCible(s)} secondes.`}`;
   function reflexeHTML(s) {
@@ -11232,6 +11265,7 @@ const LABO = (function () {
       return;
     }
     if (a === 'refaire') { LABO.route(); window.scrollTo(0, 0); return; }
+    if (a === 'chemin') { if (!T) return; P.chemins = Object.assign({}, P.chemins, { [key(T.pid, T.s)]: b.dataset.c }); save(); LABO.route(); window.scrollTo(0, 0); return; }
     if (a === 'ap-niv') { apPid = b.dataset.p; LABO.route(); return; }
     if (a === 'rf-go') {
       const src = T.s.reflexe.items; R = { items: shuffle(src.slice()).slice(0, 10), i: 0, ok: 0, faux: [], t0: Date.now(), libre: rfSansChrono() };

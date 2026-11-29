@@ -707,6 +707,15 @@ header.top h1{color:var(--ink)}
 .g-fb{margin:6px 0 0;border-radius:8px;padding:4px 8px}.g-fb.ok{background:rgba(79,154,94,.12)}.g-fb.ko{background:var(--brick-soft)}
 html.dys .tri-carte,html.dys .tri-col,html.dys .tri-banc{border-width:2px}
 html.dys .tri-carte.ok,html.dys .opt.sel{border-width:3px;background:var(--sheet)}
+/* lot D1 : trois chemins par étape */
+.chemins{margin:0 0 14px}
+.chemins-b{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.chemin{border:1px solid var(--line);background:var(--sheet);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:inherit;font:inherit;font-weight:700}
+.chemin[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--sheet)}
+:root[data-theme="dark"] .chemin[aria-pressed="true"]{color:#1f2333}
+.chemin-cons{font-size:.75em;font-weight:600;border-radius:999px;padding:1px 7px;background:rgba(0,0,0,.08)}
+.chemin[aria-pressed="true"] .chemin-cons{background:rgba(255,255,255,.25)}
+.chemins-t{margin:6px 0 0}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
