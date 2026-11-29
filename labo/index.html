@@ -661,6 +661,16 @@ header.top h1{color:var(--ink)}
 .rf-chrono{display:inline-flex;align-items:center;gap:6px;margin:6px 0;color:var(--muted);cursor:pointer}
 @media print{.ecoute{display:none}}
 
+/* Lot B (29/11/2026) : hypothèse avant la règle, rappel de méthode après une erreur */
+.cart-hyp{background:var(--sheet);border-color:var(--clay);border-style:dashed}.cart-hyp .cart-l{background:var(--soft);color:var(--ink)}
+.cart-hyp .hyp-q{margin:0 0 8px}
+.cart-hyp .hyp-o{flex-direction:column;align-items:stretch}.cart-hyp .hyp-o .opt{text-align:left;white-space:normal}
+.cart-hyp .fb{margin:8px 0 0}.cart-hyp .row{margin-top:8px}
+.cart-regle.apparait{animation:apparait .35s ease-out}
+@keyframes apparait{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.fb .methode{display:block;margin:4px 0}
+@media (prefers-reduced-motion:reduce){.cart-regle.apparait{animation:none}}
+
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
 /* Réglages des élèves (25/11/2026) */
@@ -5997,6 +6007,282 @@ NPARC.nfle = {
 window.NPARC = window.NPARC || {};
 
 ;
+/* Lot B de l’audit (29/11/2026) — écrit pour le Laboratoire de la langue (M. Lesage, enseignant de français), licence CC BY-NC-SA 4.0.
+   1. HYP : pour chaque étape, une question « Qu’as-tu remarqué ? » posée avant la règle (observer.hyp) : l’élève formule une hypothèse,
+      la règle ne s’affiche qu’ensuite (démarche inductive du programme : observer un corpus, comparer, puis institutionnaliser).
+   2. DIAG : une deuxième question de diagnostic pour chaque étape qui n’en avait qu’une. Les questions sont AJOUTÉES À LA FIN
+      du diagnostic : les réponses déjà enregistrées (rep, rangées par indice) restent valables ; l’affichage les range par étape.
+   3. METHODE : pour chaque type d’erreur, un rappel de méthode affiché après une première erreur (jamais la réponse).
+   Chargé après les fichiers n*.js. */
+(function () {
+  const NP = window.NPARC || {};
+
+  /* ---------- 1. Hypothèse avant la règle : { q, o: [3 hypothèses], r: la bonne } ---------- */
+  const Q = 'Qu’as-tu remarqué ?';
+  const HYP = {
+    /* 6ᵉ */
+    '6-P1': { o: ['Le verbe conjugué est le seul mot qu’on peut encadrer par ne… pas et qui change avec le temps.', 'Le verbe conjugué est toujours le deuxième mot de la phrase.', 'Le verbe conjugué est le mot le plus long de la phrase.'], r: 0 },
+    '6-P2': { o: ['Chaque complément se remplace par un pronom, et le pronom change selon la construction du verbe.', 'Les compléments ne se remplacent jamais par un pronom.', 'Le complément est toujours le dernier mot de la phrase.'], r: 0 },
+    '6-P3': { o: ['Le groupe ce matin peut être déplacé ou supprimé, et la phrase reste correcte.', 'Le groupe ce matin est obligatoire : sans lui, la phrase ne veut plus rien dire.', 'Le groupe ce matin est le sujet de la phrase.'], r: 0 },
+    '6-P4': { o: ['Certaines phrases contiennent deux verbes conjugués, reliés par une virgule ou par un petit mot.', 'Toutes les phrases ont un seul verbe conjugué.', 'Une phrase longue a toujours plus de mots, mais jamais plus de verbes.'], r: 0 },
+    '6-V1': { o: ['À l’impératif, le sujet disparait ; au conditionnel, on entend le r du futur et la fin de l’imparfait.', 'L’impératif et le conditionnel se forment de la même façon.', 'À l’impératif, on ajoute toujours le sujet tu.'], r: 0 },
+    '6-V2': { o: ['Le passé simple tient en un seul mot ; le passé composé en a deux (auxiliaire + participe).', 'Le passé simple et le passé composé ont toujours deux mots.', 'Le passé simple se reconnait parce qu’il finit toujours par -ait.'], r: 0 },
+    '6-V3': { o: ['Le récit raconte au passé simple et à l’imparfait ; quand un personnage parle, on emploie le présent, le passé composé, le futur.', 'Le récit et les paroles emploient les mêmes temps.', 'Les paroles d’un personnage sont toujours au passé simple.'], r: 0 },
+    '6-G1': { o: ['Quand le nom change de genre ou de nombre, le déterminant et les adjectifs changent avec lui, pas le complément du nom.', 'Seul le nom change ; les autres mots restent toujours pareils.', 'Tous les mots du groupe changent, même le complément du nom.'], r: 0 },
+    '6-G2': { o: ['Le verbe s’accorde avec le noyau du sujet, même si un autre nom est placé juste avant lui.', 'Le verbe s’accorde toujours avec le nom placé juste avant lui.', 'Le verbe reste toujours au singulier.'], r: 0 },
+    '6-G3': { o: ['Avec être, le participe s’accorde avec le sujet ; avec avoir, pas avec le sujet.', 'Le participe passé s’accorde toujours avec le sujet.', 'Le participe passé ne s’accorde jamais.'], r: 0 },
+    '6-H1': { o: ['Quand on remplace a par avait, la phrase marche seulement si a est le verbe avoir.', 'a et à s’emploient de la même façon.', 'On met un accent sur a quand il est en début de phrase.'], r: 0 },
+    '6-H2': { o: ['Si vendre convient, on écrit -er ; si vendu convient, on écrit -é.', 'On écrit toujours -er après un verbe.', 'On écrit toujours -é après avoir et après aller.'], r: 0 },
+    '6-L1': { o: ['On peut découper un mot en morceaux (préfixe, radical, suffixe) qui ont chacun un sens.', 'Un mot ne se découpe jamais.', 'Les mots longs sont toujours des mots composés de deux mots séparés.'], r: 0 },
+    '6-L2': { o: ['Un même mot peut avoir plusieurs sens, et des mots différents peuvent se prononcer pareil.', 'Un mot n’a jamais qu’un seul sens.', 'Les mots qui se prononcent pareil ont toujours le même sens.'], r: 0 },
+    '6-L3': { o: ['Dans une expression figée, on comprend l’ensemble, pas chaque mot séparément.', 'Une expression se comprend toujours mot à mot.', 'On peut changer librement les mots d’une expression.'], r: 0 },
+    /* 5ᵉ */
+    '5-P1': { o: ['Le sujet n’est pas toujours juste avant le verbe : un complément ou un pronom peut se placer entre eux.', 'Le mot placé juste avant le verbe est toujours son sujet.', 'Les pronoms la et leur sont des sujets.'], r: 0 },
+    '5-P2': { o: ['Ces groupes se déplacent et se suppriment, et ils n’expriment pas tous la même circonstance.', 'Ces groupes sont obligatoires dans la phrase.', 'Le mot avec a toujours le même sens.'], r: 0 },
+    '5-P3': { o: ['Le groupe qui m’a passionné joue le même rôle que l’adjectif passionnant : il précise le nom livre.', 'Le groupe qui m’a passionné est le sujet de la phrase.', 'Le groupe qui m’a passionné complète le verbe lire.'], r: 0 },
+    '5-P4': { o: ['Je, demain, ici dépendent de qui parle, quand et où ; dans un récit, on écrit le lendemain, cette ville.', 'Demain et le lendemain veulent toujours dire la même chose.', 'La virgule ne change jamais le sens d’une phrase.'], r: 0 },
+    '5-V1': { o: ['Une forme verbale se découpe en radical, marque de temps et marque de personne.', 'Les verbes ne se découpent pas.', 'La marque de personne se place toujours avant le radical.'], r: 0 },
+    '5-V2': { o: ['Le mode change selon que l’action est certaine, souhaitée ou imaginée.', 'Les trois phrases présentent des faits tout aussi certains.', 'Le subjonctif s’emploie pour parler du passé.'], r: 0 },
+    '5-V3': { o: ['Le présent ne parle pas toujours du moment présent ; dans un récit, chaque temps a un rôle.', 'Le présent parle toujours de ce qui se passe maintenant.', 'L’imparfait et le passé simple jouent le même rôle dans un récit.'], r: 0 },
+    '5-G1': { o: ['Tous ces mots se placent devant un nom et peuvent être remplacés par un article.', 'Ces mots se placent après le nom.', 'Ces mots sont des pronoms : ils remplacent un nom.'], r: 0 },
+    '5-G2': { o: ['Le COD de la première phrase devient le sujet de la seconde, et celui qui agit est introduit par par.', 'Les deux phrases ont le même sujet.', 'Les deux phrases ne racontent pas la même chose.'], r: 0 },
+    '5-G3': { o: ['Avec avoir, le participe s’accorde seulement quand le COD est placé avant le verbe.', 'Avec avoir, le participe s’accorde toujours avec le sujet.', 'Avec avoir, le participe ne s’accorde jamais.'], r: 0 },
+    '5-H1': { o: ['Les formes avec apostrophe se décomposent en deux mots, et on peut alors changer de personne.', 'sans et s’en sont le même mot écrit de deux façons.', 'L’apostrophe se met au hasard.'], r: 0 },
+    '5-H2': { o: ['Les mots venus du grec gardent des lettres comme ph, th, y ; certains noms ont un genre trompeur.', 'ph et f s’emploient au hasard.', 'Tous les noms qui finissent par -e sont féminins.'], r: 0 },
+    '5-L1': { o: ['Les mots d’une même famille savante partagent une racine latine ou grecque qui porte le sens.', 'Ces mots n’ont aucun lien entre eux.', 'Seuls les mots latins ont des racines.'], r: 0 },
+    '5-L2': { o: ['Plusieurs mots renvoient au même thème, et certaines phrases créent une image.', 'Tous ces mots ont exactement le même sens.', 'Une comparaison n’a jamais d’outil de comparaison.'], r: 0 },
+    '5-L3': { o: ['On peut dire la même chose de plusieurs façons selon la situation ; à l’oral, on lie ou on élide certains mots.', 'Il n’existe qu’une seule façon correcte de dire une chose.', 'On fait toujours la liaison, devant tous les mots.'], r: 0 },
+    /* 4ᵉ */
+    '4-P1': { o: ['Le sujet peut être loin du verbe ; dans Il pleut, il ne désigne personne.', 'Le verbe s’accorde avec le nom le plus proche.', 'Dans Il pleut, il désigne un homme.'], r: 0 },
+    '4-P2': { o: ['Les deux phrases disent la même chose ; l’une part de la cause, l’autre de la conséquence.', 'Les deux phrases ont des sens opposés.', 'Si bien que exprime la cause.'], r: 0 },
+    '4-P3': { o: ['La complétive se remplace par cela ; la question rapportée perd son point d’interrogation.', 'La complétive complète toujours un nom.', 'Une question rapportée garde toujours son point d’interrogation.'], r: 0 },
+    '4-P4': { o: ['Quand on rapporte les paroles au passé, les temps et les mots de temps changent.', 'On rapporte les paroles sans rien changer.', 'Seuls les pronoms changent.'], r: 0 },
+    '4-V1': { o: ['Les temps composés se forment avec l’auxiliaire conjugué ; l’infinitif, le participe et le gérondif ne changent pas selon la personne.', 'Le conditionnel passé se forme sans auxiliaire.', 'Le gérondif change selon la personne.'], r: 0 },
+    '4-V2': { o: ['Le mode change selon le sens : certain, douteux ou souhaité, imaginé.', 'Croire et douter sont toujours suivis du même mode.', 'Le conditionnel exprime toujours un fait certain.'], r: 0 },
+    '4-V3': { o: ['À la voix passive, le COD devient sujet et être prend le temps du verbe actif.', 'À la voix passive, le verbe change de sens.', 'Le participe passé ne s’accorde pas à la voix passive.'], r: 0 },
+    '4-G1': { o: ['Le groupe apposé est détaché par une virgule et précise le nom, comme une parenthèse.', 'Le groupe apposé est le sujet de la phrase.', 'Le groupe apposé ne peut jamais être supprimé.'], r: 0 },
+    '4-G2': { o: ['Le pronom remplace un groupe nominal entier ; les mots de liaison n’introduisent pas tous le même type de groupe.', 'Le tien et ton jouent le même rôle.', 'Après et parce que introduisent toujours le même type de groupe.'], r: 0 },
+    '4-G3': { o: ['Avec avoir, le participe s’accorde quand le COD est placé avant lui (les, que).', 'Avec avoir, le participe s’accorde toujours avec le sujet.', 'Le participe s’accorde avec le nom le plus proche.'], r: 0 },
+    '4-H1': { o: ['On choisit la bonne forme en la remplaçant par une autre expression de même sens.', 'Quoique et quoi que veulent dire la même chose.', 'Davantage et d’avantage s’emploient au hasard.'], r: 0 },
+    '4-H2': { o: ['Certaines lettres (ph, th, y) signalent une origine grecque ; les lettres muettes se retrouvent dans un mot de la même famille.', 'Les lettres muettes ne servent à rien.', 'Ph et f s’emploient au hasard.'], r: 0 },
+    '4-L1': { o: ['On peut changer la classe d’un mot avec un suffixe ; le français emprunte et crée des mots.', 'Un mot ne change jamais de classe.', 'Tous les mots français viennent du latin.'], r: 0 },
+    '4-L2': { o: ['Des mots proches n’ont pas la même force ; des mots presque identiques n’ont pas le même sens.', 'Fatigué et exténué ont la même force.', 'Éruption et irruption veulent dire la même chose.'], r: 0 },
+    '4-L3': { o: ['On peut exagérer, atténuer ou adoucir ce qu’on dit, et la façon de parler change selon les lieux.', 'Ces phrases disent exactement ce qu’elles signifient mot à mot.', 'Une seule façon de dire est correcte partout.'], r: 0 },
+    /* 3ᵉ */
+    '3-P1': { o: ['Quand on remplace le COD par un pronom, l’attribut du COD reste, l’épithète disparait avec lui.', 'L’attribut du COD et l’épithète disparaissent tous les deux.', 'L’attribut du COD est le sujet du verbe.'], r: 0 },
+    '3-P2': { o: ['Un même sens peut être exprimé par un groupe nominal ou par une subordonnée.', 'Malgré et bien que n’ont pas le même sens.', 'Une circonstance ne s’exprime que par une subordonnée.'], r: 0 },
+    '3-P3': { o: ['Certaines subordonnées ont un verbe non conjugué mais leur propre sujet.', 'Une subordonnée a toujours un verbe conjugué.', 'Les oiseaux est le sujet de j’entends.'], r: 0 },
+    '3-P4': { o: ['La troisième phrase mêle le récit (il, temps du passé) et l’exclamation du personnage, sans verbe introducteur.', 'Les trois phrases sont au discours direct.', 'La troisième phrase est au discours indirect, avec un verbe introducteur.'], r: 0 },
+    '3-V1': { o: ['Le subjonctif imparfait ressemble au passé simple, avec un accent circonflexe à la 3ᵉ personne.', 'Le subjonctif imparfait se forme sur le présent.', 'Fût et fut sont la même forme.'], r: 0 },
+    '3-V2': { o: ['Certaines conjonctions sont suivies de l’indicatif, d’autres du subjonctif ; l’imparfait et le passé simple voient l’action différemment.', 'Parce que et bien que sont suivis du même mode.', 'Nageait et nagea présentent l’action de la même façon.'], r: 0 },
+    '3-V3': { o: ['La voix passive met en avant celui qui subit l’action et permet de taire celui qui agit.', 'La voix passive change le sens de l’évènement.', 'À la voix passive, le complément d’agent est obligatoire.'], r: 0 },
+    '3-G1': { o: ['Un même mot est déterminant devant un nom, pronom quand il est seul.', 'Plusieurs est toujours un déterminant.', 'Lequel est un déterminant.'], r: 0 },
+    '3-G2': { o: ['On accorde le participe avec que seulement quand que est vraiment le COD du verbe.', 'Le participe s’accorde toujours avec que.', 'Le participe ne s’accorde jamais après que.'], r: 0 },
+    '3-G3': { o: ['Le verbe après qui s’accorde avec l’antécédent ; l’apposition s’accorde avec le nom qu’elle complète.', 'Après qui, le verbe est toujours à la 3ᵉ personne du singulier.', 'L’apposition reste toujours au masculin singulier.'], r: 0 },
+    '3-H1': { o: ['Quelque change d’écriture selon le mot qui le suit : un nom, un nombre, un adjectif ou le verbe être.', 'Quelque s’écrit toujours en un seul mot.', 'Quelque ne s’accorde jamais.'], r: 0 },
+    '3-H2': { o: ['L’orthographe rectifiée rend certaines graphies plus régulières, et des doubles graphies sont admises.', 'Une seule orthographe est correcte pour chaque mot.', 'Les accents se placent au hasard.'], r: 0 },
+    '3-L1': { o: ['Les racines se combinent comme des briques, et les emprunts viennent de nombreuses langues.', 'Bienveillant et malveillant n’ont pas de lien.', 'Tous les mots français viennent de l’anglais.'], r: 0 },
+    '3-L2': { o: ['Quand on change le contexte, un mot peut prendre un sens figuré.', 'Dévorer veut toujours dire manger.', 'Une expression se comprend toujours mot à mot.'], r: 0 },
+    '3-L3': { o: ['On peut dire la même chose à des niveaux différents, et répéter ou opposer des mots crée un effet.', 'Ces phrases n’ont aucun effet sur le lecteur.', 'Crevé, fatigué et harassé appartiennent au même niveau de langue.'], r: 0 },
+    /* FLE */
+    'F-A1-1': { o: ['La même question peut se poser de trois façons ; pour un ordre, on enlève le sujet.', 'Une question se pose toujours avec est-ce que.', 'Un ordre garde toujours le sujet.'], r: 0 },
+    'F-A1-2': { o: ['La négation a deux parties : ne avant le verbe, pas (ou plus, jamais) après.', 'La négation a une seule partie : pas.', 'Ne se place après le verbe.'], r: 0 },
+    'F-A1-3': { o: ['Les verbes en -er ont tous les mêmes terminaisons, et certaines ne s’entendent pas.', 'Chaque verbe en -er a ses propres terminaisons.', 'On entend toujours la terminaison -ent.'], r: 0 },
+    'F-A1-4': { o: ['On choisit l’article selon qu’on peut compter la chose ou non, et selon le verbe.', 'On peut toujours mettre le devant un nom.', 'Du et un veulent dire la même chose.'], r: 0 },
+    'F-A1-5': { o: ['L’adjectif et le verbe prennent le genre et le nombre du nom, même quand on ne l’entend pas.', 'L’adjectif ne change jamais.', 'On écrit seulement les lettres qu’on entend.'], r: 0 },
+    'F-A1-6': { o: ['L’élision se voit à l’écrit (apostrophe) ; la liaison s’entend seulement à l’oral.', 'La liaison s’écrit avec une apostrophe.', 'On fait la liaison devant tous les mots.'], r: 0 },
+    'F-A2-1': { o: ['La plupart des verbes prennent avoir ; quelques verbes de mouvement prennent être.', 'Tous les verbes prennent avoir.', 'Tous les verbes prennent être.'], r: 0 },
+    'F-A2-2': { o: ['L’imparfait parle d’une habitude passée ; pour le futur, il y a deux formes ; les consignes sont à l’impératif.', 'L’imparfait parle du futur.', 'Les consignes sont toujours au futur.'], r: 0 },
+    'F-A2-3': { o: ['Pour ne pas répéter, on remplace par un petit mot qui change selon ce qu’il remplace.', 'On répète toujours le nom.', 'On remplace toujours par le même petit mot.'], r: 0 },
+    'F-A2-4': { o: ['Si on peut mettre l’imparfait (avait, était…), c’est le verbe ; sinon, c’est l’autre mot.', 'a et à se prononcent différemment.', 'On choisit au hasard.'], r: 0 },
+    'F-A2-5': { o: ['Les mots vont en réseaux : familles, synonymes, contraires, mot général et mots précis.', 'Chaque mot doit s’apprendre seul.', 'Joli et laid sont synonymes.'], r: 0 },
+    'F-B1-1': { o: ['Avec un mot de liaison ou qui, on fait une seule phrase avec deux idées, sans répéter le nom.', 'On ne peut jamais relier deux phrases.', 'Parce que et mais disent le même lien.'], r: 0 },
+    'F-B1-2': { o: ['On peut citer les paroles exactes ou les raconter ; quand on les raconte, les pronoms changent.', 'On rapporte toujours les paroles avec des guillemets.', 'Les pronoms ne changent jamais.'], r: 0 },
+    'F-B1-3': { o: ['Le conditionnel rend une demande plus polie ou dit ce qu’on imagine ; le subjonctif suit il faut que.', 'Je veux et je voudrais ont la même politesse.', 'Le subjonctif s’emploie pour parler du passé.'], r: 0 },
+    'F-B1-4': { o: ['Un mot peut avoir un sens concret ou une image ; on parle différemment selon la personne et le pays.', 'Dévorer a un seul sens.', 'Une seule façon de parler est correcte.'], r: 0 }
+  };
+
+  /* ---------- 2. Deuxième question de diagnostic pour les étapes qui n’en avaient qu’une ---------- */
+  const DIAG = {
+    n6: [
+      { n: 'P08', q: 'Dans <i>Ma sœur semble heureuse.</i>, le mot <i>heureuse</i> est…', r: 'attribut du sujet', o: ['COD', 'COI', 'attribut du sujet'], x: 'On peut remplacer <i>semble</i> par <i>est</i> : <i>Ma sœur est heureuse.</i>', err: 'attribut' },
+      { n: 'P10', q: 'Dans <i>Mon oncle habite à Lyon.</i>, peut-on supprimer <i>à Lyon</i> ?', r: 'non, ce n’est pas un CC', o: ['oui, c’est un CC', 'non, ce n’est pas un CC'], x: '<i>Mon oncle habite.</i> est incomplet : <i>habiter</i> demande un complément.', err: 'cc-repere' },
+      { n: 'P15', q: 'Dans <i>Il fait beau, mais il fait froid.</i>, les deux propositions sont…', r: 'coordonnées', o: ['juxtaposées', 'coordonnées', 'subordonnées'], x: '<i>mais</i> est une conjonction de coordination.', err: 'liaison-prop' },
+      { n: 'V06', q: 'Hier, nous ___ partis tôt.', r: 'sommes', o: ['avons', 'sommes'], x: '<i>partir</i> se conjugue avec <i>être</i> : <i>nous sommes partis</i>.', err: 'aux-choix' },
+      { n: 'V18', q: 'Dans un dialogue, Tom dit : « Demain, je ___ au stade. »', r: 'irai', o: ['allai', 'irai', 'allait'], x: 'Tom parle : on emploie un temps du discours, ici le futur.', err: 'discours-recit' },
+      { n: 'G11', q: 'Quel groupe nominal contient un complément du nom ?', r: 'une tasse de chocolat', o: ['une grande tasse', 'une tasse de chocolat', 'cette tasse'], x: '<i>de chocolat</i> complète le nom <i>tasse</i>.', err: 'expansion' },
+      { n: 'G12', q: 'Dans la classe ___ les élèves.', r: 'entrent', o: ['entre', 'entrent'], x: 'Le sujet <i>les élèves</i> est placé après le verbe : <i>ce sont les élèves qui entrent</i>.', err: 'sv-eloigne' },
+      { n: 'H07', q: 'Ils ___ leurs devoirs le soir.', r: 'travaillent', o: ['travail', 'travaille', 'travaillent'], x: 'C’est le verbe, conjugué avec <i>ils</i> : on ajoute <i>-ent</i>.', err: 'nom-verbe' },
+      { n: 'L03', q: 'Le mot <i>bibliothèque</i> contient la racine grecque <i>biblio</i>, qui veut dire…', r: 'livre', o: ['livre', 'eau', 'loin'], x: 'Une bibliothèque est un lieu où l’on range des livres.', err: 'etymologie' },
+      { n: 'L16', q: 'Quel verbe est le plus précis dans <i>Le chat ___ la souris.</i> ?', r: 'guette', o: ['fait', 'a', 'guette'], x: '<i>guetter</i> dit exactement ce que fait le chat ; <i>faire</i> et <i>avoir</i> sont trop vagues.', err: 'vocabulaire' }
+    ],
+    n5: [
+      { n: 'P11', q: 'Dans <i>Il travaille pour réussir.</i>, le complément circonstanciel exprime…', r: 'le but', o: ['le moyen', 'la manière', 'le but'], x: '<i>pour réussir</i> dit dans quel but il travaille.', err: 'cc-type' },
+      { n: 'P17', q: 'Dans <i>J’ai retrouvé la clé que j’avais perdue.</i>, la subordonnée relative est…', r: 'que j’avais perdue', o: ['J’ai retrouvé', 'la clé', 'que j’avais perdue'], x: 'Elle commence par le pronom relatif <i>que</i> et complète le nom <i>clé</i>.', err: 'relative' },
+      { n: 'P26', q: 'Quelle ponctuation ouvre les paroles d’un personnage ?', r: 'les deux-points et les guillemets', o: ['les deux-points et les guillemets', 'les parenthèses', 'les points de suspension'], x: 'On écrit : <i>Il dit : « … »</i>', err: 'ponctuation' },
+      { n: 'V01', q: 'Dans <i>vous chantiez</i>, la marque <i>-i-</i> indique…', r: 'l’imparfait', o: ['le futur', 'l’imparfait', 'le présent'], x: '<i>-ai-</i> ou <i>-i-</i> devant <i>-ons</i>, <i>-ez</i> : c’est la marque de l’imparfait.', err: 'temps-forme' },
+      { n: 'G03', q: 'Dans <i>Chaque élève a un livre.</i>, <i>chaque</i> est…', r: 'un déterminant', o: ['un pronom', 'un déterminant', 'un adjectif'], x: '<i>chaque</i> se place devant le nom <i>élève</i>.', err: 'determinant' },
+      { n: 'G12', q: 'Le bruit des vagues ___ les enfants.', r: 'endort', o: ['endort', 'endorment'], x: 'Le noyau du sujet est <i>bruit</i>, au singulier.', err: 'sv-eloigne' },
+      { n: 'H05', q: 'Il ne faut pas ___ faire.', r: 's’en', o: ['sans', 's’en'], x: 'On peut dire <i>je m’en fais</i> : c’est <i>se</i> + <i>en</i>.', err: 'homo-decomp' },
+      { n: 'H11', q: 'Quel mot vient du grec et garde la trace de son origine ?', r: 'rythme', o: ['rime', 'rythme', 'rire'], x: '<i>th</i> et <i>y</i> signalent souvent un mot d’origine grecque.', err: 'ortho-etym' },
+      { n: 'L03', q: 'Un <i>aquarium</i> contient…', r: 'de l’eau', o: ['de l’eau', 'de l’air', 'du feu'], x: 'Racine latine <i>aqua</i> : l’eau.', err: 'etymologie' },
+      { n: 'L09', q: 'Quel mot n’appartient pas au champ lexical de l’école ?', r: 'plage', o: ['cahier', 'élève', 'plage', 'récréation'], x: '<i>plage</i> renvoie au thème des vacances ou de la mer.', err: 'champ-lexical' },
+      { n: 'L15', q: 'On écrit…', r: 'l’arbre', o: ['le arbre', 'l’arbre'], x: 'Devant une voyelle, <i>le</i> s’élide : <i>l’arbre</i>.', err: 'liaison-elision' }
+    ],
+    n4: [
+      { n: 'P30', q: 'Il pleuvait ; ___, le match a été annulé.', r: 'par conséquent', o: ['pourtant', 'par conséquent', 'car'], x: 'L’annulation est la conséquence de la pluie.', err: 'connecteurs' },
+      { n: 'P27', q: 'Il a dit : « Je suis ici. » Au discours indirect :', r: 'Il a dit qu’il était là.', o: ['Il a dit qu’il est ici.', 'Il a dit qu’il était là.', 'Il a dit que je suis ici.'], x: 'Le verbe introducteur est au passé : <i>suis</i> devient <i>était</i>, <i>ici</i> devient <i>là</i>.', err: 'discours-indirect' },
+      { n: 'V18', q: 'Pour être poli : <i>___-vous m’aider ?</i>', r: 'Pourriez', o: ['Pouvez', 'Pourriez', 'Pourrez'], x: 'Le conditionnel de politesse : <i>pourriez-vous</i>.', err: 'emplois-modes' },
+      { n: 'P24', q: 'Dans <i>Il sort car il fait beau.</i>, <i>car</i> est…', r: 'une conjonction de coordination', o: ['une préposition', 'une conjonction de coordination', 'une conjonction de subordination'], x: '<i>car</i> fait partie de la liste <i>mais, ou, et, donc, or, ni, car</i>.', err: 'prep-conj' },
+      { n: 'G11', q: 'Les livres de ma grand-mère ___ anciens.', r: 'sont', o: ['est', 'sont'], x: 'Le noyau du sujet est <i>livres</i>, au pluriel.', err: 'gn-accord' },
+      { n: 'H06', q: 'Il est arrivé ___ que prévu.', r: 'plus tôt', o: ['plutôt', 'plus tôt'], x: 'On peut dire <i>plus tard que prévu</i> : c’est <i>plus tôt</i>, en deux mots.', err: 'homo-rares' },
+      { n: 'H11', q: 'Quel mot de la même famille explique le <i>d</i> muet de <i>grand</i> ?', r: 'grandeur', o: ['grandeur', 'grain', 'gras'], x: 'On entend le <i>d</i> dans <i>grandeur</i>, <i>grandir</i>.', err: 'ortho-etym' },
+      { n: 'L01', q: 'À partir de l’adjectif <i>rapide</i>, l’adverbe est…', r: 'rapidement', o: ['rapidité', 'rapidement', 'rapides'], x: 'Le suffixe <i>-ment</i> forme un adverbe.', err: 'formation' },
+      { n: 'L10', q: 'Quel adjectif est le plus fort ?', r: 'exténué', o: ['fatigué', 'las', 'exténué'], x: '<i>exténué</i> veut dire très, très fatigué.', err: 'intensite' },
+      { n: 'L12', q: 'Quel mot appartient au niveau de langue familier ?', r: 'bouquin', o: ['livre', 'bouquin', 'ouvrage'], x: '<i>bouquin</i> (familier), <i>livre</i> (courant), <i>ouvrage</i> (soutenu).', err: 'niveaux-langue' }
+    ],
+    n3: [
+      { n: 'P13', q: 'S’il fait beau, nous sortirons. La subordonnée exprime…', r: 'la condition', o: ['la cause', 'la condition', 'le but'], x: '<i>si</i> introduit une condition.', err: 'cc-type' },
+      { n: 'P17', q: 'Dans <i>La maison où je suis né a été vendue.</i>, <i>où je suis né</i> est…', r: 'une subordonnée relative', o: ['une subordonnée relative', 'une subordonnée complétive', 'une subordonnée circonstancielle'], x: 'Elle commence par le pronom relatif <i>où</i> et complète le nom <i>maison</i>.', err: 'fonction-sub' },
+      { n: 'V19', q: 'Dans <i>Il allait partir quand le téléphone sonna.</i>, l’action de partir est vue…', r: 'sur le point de commencer', o: ['en cours', 'terminée', 'sur le point de commencer'], x: '<i>aller</i> + infinitif : l’action va commencer.', err: 'aspect' },
+      { n: 'G09', q: 'Dans <i>Plusieurs élèves sont absents.</i>, <i>plusieurs</i> est…', r: 'un déterminant indéfini', o: ['un déterminant indéfini', 'un pronom indéfini'], x: 'Il est placé devant le nom <i>élèves</i>.', err: 'pronoms-indef-inter' },
+      { n: 'G16', q: 'Les trois heures que j’ai ___ m’ont reposé.', r: 'dormi', o: ['dormi', 'dormies'], x: '<i>que</i> n’est pas COD : on dort <i>pendant</i> trois heures. Le participe reste invariable.', err: 'pp-relatif' },
+      { n: 'G10', q: 'C’est toi qui ___ raison.', r: 'as', o: ['a', 'as'], x: '<i>qui</i> reprend <i>toi</i> : le verbe est à la 2ᵉ personne du singulier.', err: 'gn-accord' },
+      { n: 'H06', q: 'Il a vécu ___ cent ans.', r: 'quelque', o: ['quelque', 'quelques'], x: 'Devant un nombre, <i>quelque</i> veut dire <i>environ</i> : il est invariable.', err: 'homo-rares' },
+      { n: 'H11', q: 'Le <i>p</i> muet de <i>corps</i> se retrouve dans…', r: 'corporel', o: ['corporel', 'cordon', 'corbeau'], x: '<i>corporel</i> appartient à la même famille et fait entendre le <i>p</i>.', err: 'ortho-etym' },
+      { n: 'L04', q: 'Le mot <i>pyjama</i> est un emprunt…', r: 'à l’hindi, par l’anglais', o: ['au latin', 'à l’hindi, par l’anglais', 'au grec'], x: '<i>pyjama</i> vient de l’hindi et est passé en français par l’anglais.', err: 'emprunts' },
+      { n: 'L13', q: 'Je suis fatigué. Je suis crevé. La deuxième phrase relève du niveau…', r: 'familier', o: ['familier', 'courant', 'soutenu'], x: '<i>crevé</i> appartient au langage familier.', err: 'niveaux-langue' }
+    ],
+    nfle: [
+      { n: 'P01', q: 'Pour donner un ordre, on écrit…', r: 'Ferme la porte !', o: ['Tu fermes la porte ?', 'Ferme la porte !', 'Tu fermes la porte.'], x: 'L’impératif n’a pas de sujet.', err: 'types-phrase' },
+      { n: 'P04', q: 'J’ai un chien. À la forme négative :', r: 'Je n’ai pas de chien.', o: ['Je n’ai pas un chien.', 'Je n’ai pas de chien.', 'Je ai pas de chien.'], x: 'Après <i>pas</i>, <i>un</i> devient <i>de</i>.', err: 'negation' },
+      { n: 'G12', q: 'Mes sœurs ___ contentes.', r: 'sont', o: ['est', 'sont'], x: 'Le sujet <i>mes sœurs</i> est au pluriel.', err: 'gn-accord' },
+      { n: 'L15', q: 'Dans <i>les amis</i>, on entend…', r: '[lezami]', o: ['[leami]', '[lezami]'], x: 'On fait la liaison : le <i>s</i> se prononce [z] devant la voyelle.', err: 'liaison-elision' },
+      { n: 'P07', q: 'Tu parles à ta mère ? Oui, je ___ parle.', r: 'lui', o: ['la', 'lui', 'y'], x: 'À + une personne : <i>lui</i>.', err: 'pronom-compl' },
+      { n: 'H03', q: 'Mon frère ___ malade.', r: 'est', o: ['et', 'est'], x: 'On peut dire <i>Mon frère était malade</i> : c’est le verbe être.', err: 'homo-et' },
+      { n: 'L08', q: 'Quel mot est le mot général pour <i>pomme, banane, orange</i> ?', r: 'fruit', o: ['fruit', 'légume', 'arbre'], x: 'Les pommes, les bananes et les oranges sont des fruits.', err: 'vocabulaire' },
+      { n: 'P26', q: 'Dans un dialogue, on change de personnage avec…', r: 'un tiret', o: ['un tiret', 'une virgule', 'un point-virgule'], x: 'Chaque nouvelle réplique commence par un tiret.', err: 'ponctuation' },
+      { n: 'V11', q: 'Il faut que tu ___ tes devoirs.', r: 'fasses', o: ['fais', 'fasses', 'feras'], x: 'Après <i>il faut que</i>, on emploie le subjonctif.', err: 'subj-forme' },
+      { n: 'L12', q: 'Pour parler à la directrice, on dit…', r: 'Bonjour, Madame.', o: ['Salut !', 'Bonjour, Madame.', 'Coucou !'], x: 'Avec un adulte de l’école, on emploie le niveau courant.', err: 'niveaux-langue' }
+    ]
+  };
+
+  /* ---------- 3. Rappels de méthode par type d’erreur (jamais la réponse) ---------- */
+  const METHODE = {
+    'verbe-repere': 'Encadre chaque mot par ne… pas, ou change le temps de la phrase : le verbe conjugué est le mot qui change.',
+    'sujet-repere': 'Encadre le groupe par c’est… qui (ou ce sont… qui) : si la phrase reste correcte, tu tiens le sujet.',
+    'sujet-inverse': 'Le sujet peut être placé après le verbe : cherche qui fait l’action avec c’est… qui.',
+    'imperatif-s': 'Pense au présent : les verbes en -er perdent le -s à la 2ᵉ personne de l’impératif (sauf devant en et y).',
+    'imperatif-forme': 'À l’impératif, il n’y a pas de sujet : pars du présent et enlève le pronom.',
+    'cond-futur': 'Remplace je par nous : nous ferons (futur) ou nous ferions (conditionnel) ? La phrase te dit lequel convient.',
+    'cond-forme': 'Conditionnel = radical du futur + terminaisons de l’imparfait (-ais, -ait, -ions…).',
+    'pp-etre': 'Avec être, cherche le sujet et accorde le participe avec lui.',
+    'pp-avoir-sujet': 'Avec avoir, on n’accorde jamais avec le sujet : cherche s’il y a un COD placé avant.',
+    'pp-avoir-cod': 'Trouve le COD avec un pronom. S’il est placé avant le verbe (l’, la, les, que), accorde avec lui.',
+    'homo-a': 'Remplace par avait : si la phrase reste correcte, c’est le verbe avoir.',
+    'homo-et': 'Remplace par était : si la phrase reste correcte, c’est le verbe être. Sinon, essaie et puis.',
+    'homo-son': 'Remplace par étaient : si la phrase reste correcte, c’est le verbe être. Sinon, essaie mon.',
+    'homo-on': 'Remplace par avaient : si la phrase reste correcte, c’est le verbe avoir. Sinon, essaie il.',
+    'homo-ces': 'Ajoute -là après le nom : si ça marche, c’est le démonstratif. Si on peut dire les siens, c’est le possessif.',
+    'homo-leur': 'Devant un verbe, leur est un pronom invariable. Devant un nom, regarde si ce nom est au pluriel.',
+    'polysemie': 'Lis toute la phrase : c’est le contexte qui donne le sens du mot.',
+    'homonymes': 'Les homonymes se prononcent pareil : regarde le sens de la phrase et l’orthographe.',
+    'hyper': 'Cherche le mot général qui englobe tous les autres : une pomme est un… ?',
+    'cod-coi': 'Remplace le complément par un pronom : le, la, les (complément direct) ou lui, leur (complément indirect) ?',
+    'attribut': 'Remplace le verbe par être : si la phrase garde son sens, le groupe est attribut du sujet.',
+    'pronom-compl': 'Regarde comment le verbe se construit : quelque chose (le, la, les), à quelqu’un (lui, leur), à un lieu (y), une quantité (en).',
+    'cc-type': 'Pose la question du sens : quand ? où ? pourquoi ? comment ? dans quel but ? avec quoi ?',
+    'cc-repere': 'Essaie de supprimer le groupe, puis de le déplacer : si la phrase reste correcte, c’est un complément circonstanciel.',
+    'propositions': 'Compte les verbes conjugués : une proposition par verbe conjugué.',
+    'liaison-prop': 'Regarde ce qui relie les propositions : une virgule, une conjonction de coordination ou un mot subordonnant ?',
+    'conj-coord': 'Récite la liste : mais, ou, et, donc, or, ni, car.',
+    'ps-forme': 'Repère le groupe du verbe : -a, -èrent pour les verbes en -er ; -it, -irent ou -ut, -urent pour les autres.',
+    'ps-imparfait': 'Action ponctuelle qui fait avancer l’histoire, ou description, habitude en arrière-plan ?',
+    'aux-choix': 'Mets le verbe au passé composé à voix haute : je suis… ou j’ai… ? Les verbes de mouvement prennent souvent être.',
+    'temps-compose': 'Temps composé = auxiliaire conjugué + participe passé. Quel temps de l’auxiliaire faut-il ici ?',
+    'discours-recit': 'Qui parle ? Si un personnage parle, on emploie les temps du discours ; sinon, ceux du récit.',
+    'transposer': 'Change le temps de chaque verbe, un par un, sans toucher au reste de la phrase.',
+    'gn-accord': 'Trouve le nom noyau, puis accorde avec lui le déterminant et les adjectifs.',
+    'pluriel-fem': 'Pense aux pluriels et aux féminins particuliers : -al → -aux, -eau → -eaux, -eux → -euse…',
+    'expansion': 'Supprime les mots autour du nom : ce qui peut partir est une expansion du nom.',
+    'accord-sv': 'Encadre le sujet par c’est… qui, trouve son noyau, puis accorde le verbe.',
+    'sv-eloigne': 'Ne regarde pas le mot juste avant le verbe : cherche le vrai sujet avec c’est… qui.',
+    'fin-e': 'Remplace par vendre ou par vendu : vendre → -er ; vendu → -é (accordé si besoin).',
+    'nom-verbe': 'Mets un déterminant devant (le, un) : si ça marche, c’est un nom. Sinon, c’est le verbe : conjugue-le.',
+    'formation': 'Découpe le mot : préfixe + radical + suffixe. Que veut dire chaque morceau ?',
+    'etymologie': 'Cherche la racine que tu connais dans le mot : elle porte le sens.',
+    'expressions': 'L’expression ne se comprend pas mot à mot : cherche ce qu’elle veut dire dans la situation.',
+    'vocabulaire': 'Remplace par chaque mot proposé et garde celui qui dit le plus précisément la chose.',
+    'relative': 'Le pronom relatif reprend le nom placé juste avant lui : c’est l’antécédent.',
+    'enonciation': 'Demande-toi qui parle, à qui, quand et où.',
+    'ponctuation': 'Relis la phrase à voix haute : où fais-tu une pause ? Qui parle ?',
+    'temps-forme': 'Découpe le verbe : radical, marque de temps, marque de personne.',
+    'subj-forme': 'Fais précéder le verbe de il faut que : la forme qui sonne juste est le subjonctif.',
+    'valeur-present': 'Est-ce vrai maintenant, toujours, chaque fois, ou est-ce un récit passé raconté au présent ?',
+    'determinant': 'Le déterminant se place devant un nom : peux-tu le remplacer par le ou un ?',
+    'voix-passive': 'Qui fait l’action ? Si le sujet la subit et que l’agent est introduit par par, c’est la voix passive.',
+    'homo-decomp': 'Change de personne : si tu peux dire m’en, t’en, c’est se + en (s’en).',
+    'genre-nom': 'Mets un ou une et un adjectif qui s’entend devant le nom : un espace vaste ou une espace vaste ?',
+    'ortho-etym': 'Cherche un mot de la même famille où l’on entend la lettre.',
+    'champ-lexical': 'Quel est le thème commun à la plupart des mots ? Le mot qui n’y renvoie pas est l’intrus.',
+    'figures': 'Y a-t-il un outil de comparaison (comme) ? Une exagération ? Une chose qui agit comme une personne ?',
+    'niveaux-langue': 'À qui parlerait-on ainsi : à un ami, à tout le monde, dans un discours officiel ?',
+    'liaison-elision': 'L’élision s’écrit avec une apostrophe devant une voyelle ; la liaison ne s’entend qu’à l’oral.',
+    'impersonnel': 'Essaie de remplacer il par un nom : si c’est impossible, la forme est impersonnelle.',
+    'connecteurs': 'Quel lien entre les deux idées : la cause, la conséquence, l’opposition, l’ajout ?',
+    'completive': 'Remplace la subordonnée par cela : si ça marche, c’est une complétive.',
+    'interro-indirecte': 'Une question rapportée n’a plus de point d’interrogation ni d’inversion du sujet.',
+    'discours-indirect': 'Le verbe introducteur est-il au passé ? Fais reculer les temps et change les pronoms et les mots de temps.',
+    'cond-passe': 'Auxiliaire au conditionnel présent (ou au subjonctif présent) + participe passé.',
+    'modes-impersonnels': 'Le verbe change-t-il avec la personne ? En + -ant : gérondif ; -ant seul : participe ; -er, -ir, -re : infinitif.',
+    'emplois-modes': 'Le fait est-il certain, souhaité ou douteux, imaginé ? Le sens décide du mode.',
+    'aspect': 'L’action est-elle en cours, terminée, ou sur le point de commencer ?',
+    'apposition': 'Le groupe est-il détaché par des virgules ? Peut-on mettre être entre lui et le nom ?',
+    'degres-adj': 'Compare-t-on deux éléments (plus… que) ou un seul au plus haut degré (le plus) ?',
+    'pronoms-demo-poss': 'Le pronom remplace tout le groupe nominal : avec quel nom s’accorde-t-il ?',
+    'prep-conj': 'Que suit le mot : un nom ou un infinitif (préposition), une proposition (conjonction) ?',
+    'homo-rares': 'Remplace par une expression de même sens (bien que, plus tard, environ) : si ça marche, tu as trouvé.',
+    'emprunts': 'Pense à l’histoire du mot : de quelle langue, de quelle époque, de quel domaine vient-il ?',
+    'intensite': 'Range les mots du plus faible au plus fort.',
+    'paronymes': 'Les deux mots se ressemblent : lequel a le sens qui convient dans cette phrase ?',
+    'variation': 'Où, quand, à qui parle-t-on ainsi ?',
+    'attribut-cod': 'Remplace le COD par un pronom : si l’adjectif reste, c’est un attribut du COD.',
+    'pronom-en-y': 'à + une chose ou un lieu → y ; de + une chose ou une quantité → en.',
+    'fonction-sub': 'Quel mot introduit la subordonnée ? Que complète-t-elle : un nom, le verbe, la phrase ?',
+    'infinitive-participiale': 'Le verbe n’est pas conjugué, mais a-t-il son propre sujet ?',
+    'dil': 'Y a-t-il un verbe introducteur ? Les pronoms et les temps sont-ils ceux du récit ?',
+    'modalisation': 'Quels mots montrent que celui qui parle doute, est sûr ou juge ?',
+    'subj-imparfait': 'Pars du passé simple : il fut → qu’il fût. Cherche l’accent circonflexe ou -ss-.',
+    'pronoms-indef-inter': 'Y a-t-il un nom juste après le mot ? Oui : déterminant. Non : pronom.',
+    'pp-relatif': 'que est-il vraiment le COD du verbe ? Si oui, accorde avec son antécédent.',
+    'accord-apposition': 'Trouve le nom que l’apposition complète, puis accorde en genre et en nombre.',
+    'reecriture': 'Change un seul élément à la fois (personne, temps ou nombre), puis vérifie chaque accord.',
+    'dictee': 'Pense aux rectifications de 1990 : accent grave devant une syllabe muette, pas d’accent circonflexe sur i et u.',
+    'sens-figure': 'Change le contexte : si le sens concret n’est plus possible, c’est le sens figuré.',
+    'types-phrase': 'La phrase pose-t-elle une question, donne-t-elle un ordre, ou dit-elle quelque chose ?',
+    'negation': 'La négation a deux parties : ne avant le verbe, pas après.',
+    'present-forme': 'Trouve le sujet, puis la terminaison du présent qui va avec lui.',
+    'article': 'Peut-on compter la chose ? Parle-t-on de la chose en général ou d’une partie ?',
+    'futur-proche': 'Futur proche = aller au présent + infinitif.',
+    'consignes': 'Cherche le verbe de la consigne : c’est lui qui dit ce qu’il faut faire.'
+  };
+  window.LABO_METHODE = METHODE;
+
+  /* ---------- Assemblage ---------- */
+  Object.keys(NP).forEach(pid => {
+    const p = NP[pid];
+    (p.modules || []).forEach(m => m.steps.forEach(s => {
+      if (HYP[s.id] && s.observer && typeof s.observer === 'object') s.observer.hyp = Object.assign({ q: Q }, HYP[s.id]);
+    }));
+    if (DIAG[pid] && Array.isArray(p.diagnostic)) {
+      p.diag0 = p.diagnostic.length; /* nombre de questions de l’ancien diagnostic : les réponses enregistrées avant restent valables */
+      p.diagnostic = p.diagnostic.concat(DIAG[pid]);
+      if (p.resume) p.resume = p.resume.replace(/diagnostic de \d+ questions/, 'diagnostic de ' + p.diagnostic.length + ' questions');
+    }
+  });
+})();
+
+;
 /* Approfondissement 6ᵉ — écrit pour le Laboratoire de la langue (M. Lesage, enseignant de français), licence CC BY-NC-SA 4.0.
    Lot 5 (23/11/2026) : pour chaque étape du parcours 6ᵉ, deux séries (c : consolidation, d : défi), proposées selon le diagnostic et les erreurs.
    Format : APPRO[pid][id de l’étape] = { c: [exo], d: [exo] } ; exo comme dans parcours2.js. */
@@ -9668,10 +9954,12 @@ const LABO = (function () {
 
   /* ---------- calcul ---------- */
   const k = (pid, s) => pid + ':' + s.id;
+  /* lot B (29/11/2026) : un diagnostic fait avant l’ajout de questions (réponses moins nombreuses) reste valable ;
+     « Je ne sais pas » rend la notion « à travailler » */
   function statutsDe(rep, Q) {
-    if (!Array.isArray(rep) || !Q || rep.length !== Q.length) return null;
-    const c = {}; Q.forEach(([n, r], i) => { const x = c[n] || (c[n] = { ok: 0, n: 0 }); x.n++; if (rep[i] === r) x.ok++; });
-    const st = {}; Object.keys(c).forEach(n => { st[n] = c[n].ok === c[n].n ? 'acquis' : c[n].ok ? 'fragile' : 'travail'; });
+    if (!Array.isArray(rep) || !Q || !rep.length || rep.length > Q.length) return null;
+    const c = {}; Q.forEach(([n, r], i) => { if (i >= rep.length) return; const x = c[n] || (c[n] = { ok: 0, n: 0, nsp: 0 }); x.n++; if (rep[i] === r) x.ok++; else if (rep[i] === 'Je ne sais pas') x.nsp++; });
+    const st = {}; Object.keys(c).forEach(n => { st[n] = c[n].nsp ? 'travail' : c[n].ok === c[n].n ? 'acquis' : c[n].ok ? 'fragile' : 'travail'; });
     return st;
   }
   const compte = st => { const o = { a: 0, f: 0, t: 0 }; Object.values(st || {}).forEach(v => { o[v === 'acquis' ? 'a' : v === 'fragile' ? 'f' : 't']++; }); return o; };
@@ -9679,7 +9967,7 @@ const LABO = (function () {
   function resumeDiag(R, pid, sortie, rep, date) {
     const p = R.p[pid]; if (!p) return null; const Q = sortie ? p.so : p.dg; const st = statutsDe(rep, Q); if (!st) return null;
     const c = compte(st);
-    return { pid, k: sortie ? 's' : 'd', date, ok: Q.filter(([, r], i) => rep[i] === r).length, n: Q.length, a: c.a, f: c.f, t: c.t };
+    return { pid, k: sortie ? 's' : 'd', date, ok: Q.filter(([, r], i) => rep[i] === r).length, n: rep.length, a: c.a, f: c.f, t: c.t };
   }
   function calc(P, R, niveau) {
     P = obj(P); R = R || ref();
@@ -9988,13 +10276,20 @@ const LABO = (function () {
   }
 
   /* ---------- Diagnostic par notion : acquis, fragile, à travailler ---------- */
-  const diagFait = pid => { const d = P.diag[pid]; return d && Array.isArray(d.rep) && d.rep.length === NP[pid].diagnostic.length ? d : null; };
+  /* lot B (29/11/2026) : le diagnostic a gagné des questions, ajoutées à la fin ; un diagnostic fait avant (diag0 réponses) reste valable */
+  const diagFait = pid => { const d = P.diag[pid], L = NP[pid].diagnostic.length; return d && Array.isArray(d.rep) && (d.rep.length === L || (NP[pid].diag0 && d.rep.length === NP[pid].diag0)) ? d : null; };
   function statuts(pid) {
     const d = diagFait(pid); if (!d) return null;
     const c = {};
-    NP[pid].diagnostic.forEach((q, i) => { const x = c[q.n] || (c[q.n] = { ok: 0, n: 0 }); x.n++; if (d.rep[i] === q.r) x.ok++; });
-    const st = {}; Object.keys(c).forEach(n => { st[n] = c[n].ok === c[n].n ? 'acquis' : c[n].ok ? 'fragile' : 'travail'; });
+    NP[pid].diagnostic.forEach((q, i) => { if (i >= d.rep.length) return; const x = c[q.n] || (c[q.n] = { ok: 0, n: 0, nsp: 0 }); x.n++; if (d.rep[i] === q.r) x.ok++; else if (d.rep[i] === NSP) x.nsp++; });
+    /* « Je ne sais pas » : la notion est à travailler, même si une autre question est juste */
+    const st = {}; Object.keys(c).forEach(n => { st[n] = c[n].nsp ? 'travail' : c[n].ok === c[n].n ? 'acquis' : c[n].ok ? 'fragile' : 'travail'; });
     return st;
+  }
+  /* ordre d’affichage du diagnostic : par étape du parcours (les indices des réponses ne changent pas) */
+  function ordreDiag(pid, Q) {
+    const rang = {}; flat(pid).forEach(({ s }, k) => s.notions.forEach(n => { if (rang[n] == null) rang[n] = k; }));
+    return Q.map((q, i) => i).sort((a, b) => ((rang[Q[a].n] ?? 99) - (rang[Q[b].n] ?? 99)) || a - b);
   }
   function roles(pid) {
     const st = statuts(pid); if (!st) return null;
@@ -10059,8 +10354,8 @@ const LABO = (function () {
     const intro = sortie ? `${Q.length} questions, une par étape, pour mesurer ce que tu as appris depuis le début du parcours. Ce n’est pas noté.` : `${Q.length} questions pour savoir où tu en es, notion par notion. Ce n’est pas noté${NB}: réponds « ${NSP} » plutôt que de répondre au hasard.`;
     return `${crumbs(`<a href="#parcours-${pid}">${esc(p.titre)}</a>`, sortie ? 'Diagnostic de sortie' : 'Diagnostic')}
     <div class="page-h"><h2>${sortie ? 'Diagnostic de sortie' : 'Diagnostic'} · ${esc(p.titre)}</h2><p>${intro}</p></div>
-    <div class="exo" id="n-diag" data-pid="${pid}"${sortie ? ' data-sortie="1"' : ''}>${Q.map((q, i) => `<div class="item diag-q" data-i="${i}"><p class="q"><span class="n">${i + 1}.</span>${EC}<span>${fmt(q.q)}</span></p>
-      <div class="opts">${q.o.concat(NSP).map(o => `<button type="button" class="opt" data-x="d-rep" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><div class="fb" hidden></div></div>`).join('')}</div>
+    <div class="exo" id="n-diag" data-pid="${pid}"${sortie ? ' data-sortie="1"' : ''}>${ordreDiag(pid, Q).map((i, rg) => { const q = Q[i]; return `<div class="item diag-q" data-i="${i}"><p class="q"><span class="n">${rg + 1}.</span>${EC}<span>${fmt(q.q)}</span></p>
+      <div class="opts">${q.o.concat(NSP).map(o => `<button type="button" class="opt" data-x="d-rep" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><div class="fb" hidden></div></div>`; }).join('')}</div>
     <div class="row"><button class="btn" type="button" data-x="d-ok" disabled id="n-d-ok">Voir mes résultats</button><span class="small muted" id="n-d-reste">${Q.length} questions sans réponse</span></div>
     <div id="n-d-res"></div>`;
   }
@@ -10076,7 +10371,7 @@ const LABO = (function () {
     const r = roles(pid);
     const sec = (id, titre, html) => html ? `<section class="n-sec" id="sec-${id}"><h3 class="n-sec-h"><span class="n-sec-no">${SECS.findIndex(x => x[0] === id) + 1}</span>${titre}</h3>${html}</section>` : '';
     const rappel = s.rappel && s.rappel.length ? exo({ kind: 'choice', titre: 'Ce que tu sais déjà', consigne: 'Trois questions sur ce que tu as appris avant. Si tu en manques, relis le mémo indiqué avant de continuer.', items: s.rappel }, 'rappel', 0) + (s.rappelVers ? `<p class="small muted">${nb(s.rappelVers)}</p>` : '') : '';
-    const O = s.observer, obs = (O ? (typeof O === 'string' ? `<div class="cours n-obs">${nb(O)}</div>` : `<div class="cart cart-obs cours"><span class="cart-l">J’observe</span>${EC}${nb(O.obs)}</div><div class="cart cart-regle cours"><span class="cart-l">Je déduis la règle</span>${EC}${nb(O.regle)}</div>`) : '') + (s.manip || []).map((e, ei) => exo(e, 'main', 'm' + ei)).join('');
+    const O = s.observer, obs = (O ? (typeof O === 'string' ? `<div class="cours n-obs">${nb(O)}</div>` : `<div class="cart cart-obs cours"><span class="cart-l">J’observe</span>${EC}${nb(O.obs)}</div>${O.hyp ? hypHTML(O.hyp) : ''}<div class="cart cart-regle cours"${O.hyp ? ' hidden' : ''}><span class="cart-l">Je déduis la règle</span>${EC}${nb(O.regle)}</div>`) : '') + (s.manip || []).map((e, ei) => exo(e, 'main', 'm' + ei)).join('');
     const ret = s.retenir ? `<div class="cours memos n-ret">${EC}${nb(s.retenir)}</div>` : '';
     const ex = (s.exos || []).map((e, ei) => exo(e, 'main', 'e' + ei)).join('');
     const rf = s.reflexe ? reflexeHTML(s) : '';
@@ -10096,6 +10391,23 @@ const LABO = (function () {
       ${bases}${sec('rappel', 'Rappel', rappel)}${sec('observer', 'Observer et manipuler', obs)}${sec('retenir', 'Retenir', ret)}${sec('exos', 'S’exercer', ex)}<div id="resultat" hidden></div>${sec('reflexe', 'Réflexe', rf)}${defi}${sec('loin', 'Pour aller plus loin', loin)}
     </div><aside>${side}</aside></div>`;
   }
+
+  /* lot B : l’élève choisit une hypothèse avant de lire la règle (non noté) ; la règle s’affiche après une bonne réponse,
+     après deux essais, ou à la demande (« Je ne sais pas ») */
+  function hypHTML(h) {
+    const o = shuffle(h.o.map((t, j) => [t, j]));
+    return `<div class="cart cart-hyp" id="n-hyp" data-r="${h.r}"><span class="cart-l">Mon hypothèse</span>${EC}<p class="hyp-q"><b>${nb(h.q)}</b></p><div class="opts hyp-o">${o.map(([t, j]) => `<button type="button" class="opt" data-x="hyp" data-j="${j}">${nb(t)}</button>`).join('')}</div><p class="fb" hidden></p><div class="row"><button type="button" class="btn ghost small" data-x="hyp-voir">Je ne sais pas${NB}: montrer la règle</button></div></div>`;
+  }
+  function hypVoir(msg, ok) {
+    const h = document.getElementById('n-hyp'); if (!h) return;
+    h.querySelectorAll('.opt').forEach(o => { o.disabled = true; if (o.dataset.j === h.dataset.r) o.classList.add('ok'); });
+    const f = h.querySelector('.fb'); f.className = 'fb ' + (ok ? 'ok' : 'ko'); f.innerHTML = nb(msg); f.hidden = false;
+    const bv = h.querySelector('[data-x="hyp-voir"]'); if (bv) bv.closest('.row').remove();
+    const rg = h.parentNode.querySelector('.cart-regle'); if (rg) { rg.hidden = false; rg.classList.add('apparait'); }
+  }
+  /* lot B : rappel de méthode après une erreur (jamais la réponse) ; parcours-donnees/lot-b.js */
+  const methode = err => `<span class="methode"><b>Méthode${NB}:</b> ${nb((window.LABO_METHODE || {})[err] || 'Relis la partie « Retenir », puis refais la manipulation de l’étape.')}</span> `;
+  const aide = (t, item) => { const C = T && T[t]; if (!C || item.dataset.aideOk) return; item.dataset.aideOk = 1; C.aide = (C.aide || 0) + 1; if (t === 'main' && C.n === C.total) terminer(); /* résultat déjà affiché : on le met à jour */ };
 
   /* un exercice ; t = 'main' ou 'rappel' (compté à part) ; id = identifiant dans l’étape */
   function exo(e, t, id) {
@@ -10140,11 +10452,11 @@ const LABO = (function () {
     if (T.serie) return serieFin();
     const { pid, i, s } = T, M = T.main;
     const pr = P.prog[key(pid, s)] || {};
-    P.prog[key(pid, s)] = Object.assign(pr, { done: true, score: M.ok, total: M.total, rappel: T.rappel.total ? [T.rappel.ok, T.rappel.total] : undefined, date: today() }); save();
+    P.prog[key(pid, s)] = Object.assign(pr, { done: true, score: M.ok, total: M.total, aide: M.aide || undefined, rappel: T.rappel.total ? [T.rappel.ok, T.rappel.total] : undefined, date: today() }); save();
     const pct = M.ok / M.total, nx = suivante(pid, i);
     const msg = pct >= .85 ? 'Notion maitrisée. Fais la série Réflexe pour l’automatiser, puis passe à l’étape suivante.' : pct >= .6 ? 'Bonne base. Relis le mémo et les explications des réponses manquées, puis fais la série Réflexe.' : 'Relis la partie « Retenir », puis refais l’étape.';
     const res = document.getElementById('resultat');
-    res.innerHTML = `<div class="result"><span class="big">${etoiles(M.ok, M.total)} <span class="small muted">${M.ok}/${M.total} au premier essai</span></span><p style="margin:0">${nb(msg)}</p>
+    res.innerHTML = `<div class="result"><span class="big">${etoiles(M.ok, M.total)} <span class="small muted">${M.ok}/${M.total} au premier essai${M.aide ? ` · ${M.aide} de plus avec l’aide` : ''}</span></span><p style="margin:0">${nb(msg)}</p>
       <div class="row"><button type="button" class="btn ghost" data-x="refaire">Refaire l’étape</button>${nx != null ? `<a class="btn" href="#etape-${pid}-${nx}">Étape suivante →</a>` : `<a class="btn" href="#parcours-${pid}">Retour au plan</a>`}</div></div>`;
     res.hidden = false;
   }
@@ -10245,7 +10557,7 @@ const LABO = (function () {
     const ok = M.ok / M.total >= .8, A = AP[pid][step.id];
     const msg = ok ? (c === 'c' ? 'Notion consolidée. Tu peux tenter le défi.' : 'Défi réussi. Bravo.') : 'Relis le mémo et les explications des réponses manquées, puis refais la série.';
     const res = document.getElementById('resultat');
-    res.innerHTML = `<div class="result"><span class="big">${etoiles(M.ok, M.total)} <span class="small muted">${M.ok}/${M.total} au premier essai</span></span><p style="margin:0">${nb(msg)}</p>
+    res.innerHTML = `<div class="result"><span class="big">${etoiles(M.ok, M.total)} <span class="small muted">${M.ok}/${M.total} au premier essai${M.aide ? ` · ${M.aide} de plus avec l’aide` : ''}</span></span><p style="margin:0">${nb(msg)}</p>
       <div class="row"><button type="button" class="btn ghost" data-x="refaire">Refaire la série</button>${ok && A[o] && c === 'c' ? `<a class="btn" href="#serie-${pid}-${i}-${o}">Série défi →</a>` : ''}<a class="btn${ok && c === 'c' ? ' ghost' : ''}" href="#approfondissement">Autres séries</a></div></div>`;
     res.hidden = false;
   }
@@ -10327,6 +10639,14 @@ const LABO = (function () {
     const b = ev.target.closest('[data-x]'); if (!b || !b.closest('#vue')) return;
     const a = b.dataset.x;
     if (a === 'ecouter') { lire(b); return; }
+    if (a === 'hyp') {
+      const h = document.getElementById('n-hyp'), ok = b.dataset.j === h.dataset.r;
+      if (ok) { b.classList.add('ok'); hypVoir('<strong>C’est bien ça.</strong> Lis la règle qui le dit avec précision.', true); return; }
+      b.classList.add('ko'); b.disabled = true; h.dataset.n = (+h.dataset.n || 0) + 1;
+      if (+h.dataset.n >= 2) { hypVoir('<strong>Regarde la bonne hypothèse</strong>, puis lis la règle et compare avec les exemples.', false); return; }
+      const f = h.querySelector('.fb'); f.className = 'fb ko'; f.innerHTML = nb('<strong>Pas tout à fait.</strong> Relis les exemples en comparant les phrases deux à deux, puis choisis à nouveau.'); f.hidden = false; return;
+    }
+    if (a === 'hyp-voir') { hypVoir('Voici l’hypothèse juste. Lis la règle, puis relis les exemples.', false); return; }
     if (a === 'rf-chrono') { rfSansChrono(b.checked); const c = document.getElementById('rf-consigne'); if (c) c.innerHTML = rfConsigne(T.s); return; }
     if (a === 'd-rep') {
       const q = b.closest('.diag-q'), i = Number(q.dataset.i); if (q.dataset.done) return;
@@ -10340,8 +10660,8 @@ const LABO = (function () {
       if (sortie) { P.sortie = P.sortie || {}; P.sortie[pid] = { rep: diagRep.slice(), date: today() }; } else P.diag[pid] = { rep: diagRep.slice(), date: today() };
       { const h = window.LABO_BILANS.resumeDiag(window.LABO_BILANS.ref(), pid, sortie, diagRep, today()); if (h) P.diagH = (Array.isArray(P.diagH) ? P.diagH : []).concat(h).slice(-30); } /* « Mes bilans » : historique */
       let ok = 0;
-      document.querySelectorAll('.diag-q').forEach((q, i) => {
-        const Q = L[i], juste = diagRep[i] === Q.r; if (juste) ok++; else if (diagRep[i] !== NSP) logErr(Q.err, Q.q);
+      document.querySelectorAll('.diag-q').forEach(q => {
+        const i = +q.dataset.i, Q = L[i], juste = diagRep[i] === Q.r; if (juste) ok++; else if (diagRep[i] !== NSP) logErr(Q.err, Q.q);
         q.dataset.done = 1;
         q.querySelectorAll('.opt').forEach(o => { o.disabled = true; o.classList.remove('ok'); if (o.dataset.v === Q.r) o.classList.add('ok'); else if (o.dataset.v === diagRep[i]) o.classList.add('ko'); });
         fb(q, juste, `<strong>${juste ? 'Juste.' : diagRep[i] === NSP ? 'À apprendre.' : 'Non.'}</strong> ${juste ? '' : `Réponse attendue${NB}: <b>${Q.r}</b>. `}${Q.x || ''}`);
@@ -10373,11 +10693,18 @@ const LABO = (function () {
     const { e, x, k, t } = trouve(item);
     const err = Array.isArray(x) ? (x[e.kind === 'input' ? 3 : 4] || e.err) : (x.err || e.err);
     if (a === 'choix') {
-      const r = Array.isArray(x) ? x[1] : x.r, expl = Array.isArray(x) ? x[2] : x.x, ok = b.dataset.v === r;
+      const r = Array.isArray(x) ? x[1] : x.r, expl = Array.isArray(x) ? x[2] : x.x, ok = b.dataset.v === r, deux = item.dataset.aide === '1';
+      /* lot B : première erreur avec au moins trois options → rappel de méthode et second essai (le score reste celui du premier essai) */
+      if (!ok && !deux && item.querySelectorAll('.opt:not(:disabled)').length > 2) {
+        b.classList.add('ko'); b.disabled = true; item.dataset.aide = '1';
+        fb(item, false, `<strong>Pas encore.</strong> ${methode(err)}Choisis à nouveau.`);
+        noter(t, k, false, err, Array.isArray(x) ? x[0] : x.p); return;
+      }
       item.querySelectorAll('.opt').forEach(o => { o.disabled = true; if (o.dataset.v === r) o.classList.add('ok'); });
       if (!ok) b.classList.add('ko');
+      if (ok && deux) aide(t, item);
       if (e.kind === 'essai') { const tr = item.querySelectorAll('.trou'), rr = tr.length > 1 ? r.split(' / ') : [r]; tr.forEach((s, j) => { s.textContent = rr[j] || r; }); }
-      fb(item, ok, `<strong>${ok ? 'Juste.' : 'Non.'}</strong> ${ok ? '' : `Réponse attendue${NB}: <b>${r}</b>. `}${expl || ''}`);
+      fb(item, ok, `<strong>${ok ? (deux ? 'Juste, avec l’aide.' : 'Juste.') : 'Non.'}</strong> ${ok ? '' : `${deux ? '' : methode(err)}Réponse attendue${NB}: <b>${r}</b>. `}${expl || ''}`);
       noter(t, k, ok, err, Array.isArray(x) ? x[0] : x.p);
     }
     if (a === 'essai-t') {
@@ -10406,8 +10733,8 @@ const LABO = (function () {
       const inp = item.querySelector('.blank'), rep = (Array.isArray(x) ? x[1] : x.r).split('|'), expl = Array.isArray(x) ? x[2] : x.x;
       if (!inp.value.trim()) { inp.focus(); return; }
       const ok = rep.some(y => norm(y) === norm(inp.value));
-      if (ok) { inp.classList.add('ok'); inp.disabled = true; item.querySelector('.acts').innerHTML = ''; fb(item, true, `<strong>Juste.</strong> ${expl || ''}`); noter(t, k, true); }
-      else { inp.classList.add('ko'); noter(t, k, false, err, Array.isArray(x) ? x[0] : x.p); item.querySelector('.acts').innerHTML = `<button type="button" class="btn small" data-x="verif">Vérifier à nouveau</button><button type="button" class="btn ghost small" data-x="voir">Voir la réponse</button>`; fb(item, false, '<strong>Pas encore.</strong> Relis la règle, corrige puis vérifie à nouveau, ou affiche la réponse.'); }
+      if (ok) { inp.classList.add('ok'); inp.disabled = true; item.querySelector('.acts').innerHTML = ''; const deux = item.dataset.aide === '1'; if (deux) aide(t, item); fb(item, true, `<strong>${deux ? 'Juste, avec l’aide.' : 'Juste.'}</strong> ${expl || ''}`); noter(t, k, true); }
+      else { inp.classList.add('ko'); item.dataset.aide = '1'; noter(t, k, false, err, Array.isArray(x) ? x[0] : x.p); item.querySelector('.acts').innerHTML = `<button type="button" class="btn small" data-x="verif">Vérifier à nouveau</button><button type="button" class="btn ghost small" data-x="voir">Voir la réponse</button>`; fb(item, false, `<strong>Pas encore.</strong> ${methode(err)}Corrige puis vérifie à nouveau, ou affiche la réponse.`); }
     }
     if (a === 'voir') {
       const inp = item.querySelector('.blank'), rep = (Array.isArray(x) ? x[1] : x.r).split('|');
@@ -10425,7 +10752,7 @@ const LABO = (function () {
       const gi = +sel.dataset.g, ok = [].concat(x.r).includes(gi);
       item.dataset.fini = 1; b.remove();
       item.querySelectorAll('.grp').forEach(g => { g.disabled = true; if ([].concat(x.r).includes(+g.dataset.g)) g.classList.add('ok'); else if (g === sel) g.classList.add('ko'); });
-      fb(item, ok, `<strong>${ok ? 'Juste.' : 'Non.'}</strong> ${ok ? '' : `La bonne transformation${NB}: <i>${nb(x.t || '')}</i>. `}${x.x || ''}`);
+      fb(item, ok, `<strong>${ok ? 'Juste.' : 'Non.'}</strong> ${ok ? '' : `${methode(err)}La bonne transformation${NB}: <i>${nb(x.t || '')}</i>. `}${x.x || ''}`);
       noter(t, k, ok, err, x.p.replace(/ \/ /g, ' '));
     }
     if (a === 'etq-lab') { if (etqGlisse) return; const sel = !b.classList.contains('sel'); item.querySelectorAll('.etq-lab').forEach(l => l.classList.toggle('sel', sel && l === b)); }
@@ -10437,7 +10764,7 @@ const LABO = (function () {
       sels.forEach(s => { const bon = s.dataset.v === x.l[+s.dataset.g]; if (!bon) ok = false; s.disabled = true; s.parentNode.classList.add(bon ? 'ok' : 'ko'); if (!bon) s.insertAdjacentHTML('afterend', `<span class="etq-r">${esc(x.l[+s.dataset.g])}</span>`); });
       item.querySelectorAll('.etq-lab').forEach(l => { l.disabled = true; l.classList.remove('sel'); });
       b.remove();
-      fb(item, ok, `<strong>${ok ? 'Juste.' : 'Pas tout à fait.'}</strong> ${x.x || ''}`);
+      fb(item, ok, `<strong>${ok ? 'Juste.' : 'Pas tout à fait.'}</strong> ${ok ? '' : methode(err)}${x.x || ''}`);
       noter(t, k, ok, err, x.g.join(' '));
     }
     if (a === 'fl-cible') {
@@ -10455,7 +10782,7 @@ const LABO = (function () {
       item.querySelectorAll('[data-x="fl-cible"]').forEach(g => g.disabled = true);
       item.querySelector('.grp.pp').textContent = x.r;
       fleche(item, x.cible, x.pp);
-      fb(item, ok, `<strong>${ok ? 'Juste.' : 'Non.'}</strong> ${cibleOk ? '' : x.cible < 0 ? 'Ici, le participe ne s’accorde pas. ' : `L’accord se fait avec <b>${nb(x.g[x.cible])}</b>. `}${formeOk ? '' : `Forme attendue${NB}: <b>${x.r}</b>. `}${x.x || ''}`);
+      fb(item, ok, `<strong>${ok ? 'Juste.' : 'Non.'}</strong> ${cibleOk ? '' : x.cible < 0 ? 'Ici, le participe ne s’accorde pas. ' : `L’accord se fait avec <b>${nb(x.g[x.cible])}</b>. `}${formeOk ? '' : `Forme attendue${NB}: <b>${x.r}</b>. `}${ok ? '' : methode(err)}${x.x || ''}`);
       noter(t, k, ok, err, x.g.map((g, j) => j === x.pp ? x.r : g).join(' '));
     }
   });
