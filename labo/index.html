@@ -4707,7 +4707,7 @@ NPARC.n3 = {
         ['<i>Elles sont ___.</i> (venir)', 'venues', 'Avec <i>être</i>, accord avec le sujet.', ['venu', 'venues'], 'pp-etre']
       ],
       rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Accords du participe passé » dans les Entrainements.',
-      observer: { obs: '<p>Compare.</p><ul><li><i>J’ai <b>visité</b> ces villes.</i></li><li><i>Les villes <b>que</b> j’ai <b>visitées</b>…</i></li><li><i>Les heures <b>que</b> j’ai <b>dormi</b>…</i></li></ul>', regle: '<ul><li>On accorde seulement si <i>que</i> est vraiment le <b>COD</b> du participe.</li><li>Pour le vérifier, je pose la question <i>quoi ?</i> ou <i>qui ?</i> : <i>J’ai visité quoi ? les villes</i> (COD).</li><li><i>J’ai dormi quoi ?</i> : la question n’a pas de sens ; <i>pendant combien de temps ? des heures</i> (<b>complément de durée</b>) : pas d’accord.</li></ul>' },
+      observer: { obs: '<p>Compare.</p><ul><li><i>J’ai <b>visité</b> ces villes.</i></li><li><i>Les villes <b>que</b> j’ai <b>visitées</b>…</i></li><li><i>Les heures <b>que</b> j’ai <b>dormi</b>…</i></li></ul>', regle: '<ul><li>On accorde seulement si <i>que</i> est vraiment le <b>COD</b> du participe.</li><li>Pour le vérifier, je remplace <i>que</i> par son antécédent, puis par <i>les</i> : <i>J’ai visité <b>les villes</b></i> → <i>Je <b>les</b> ai visitées</i>. Ça marche : c’est un <b>COD</b>, j’accorde.</li><li>Avec <i>dormir</i>, on ne peut pas dire <i>Je les ai dormies</i>. On dit <i>J’ai dormi <b>pendant</b> des heures</i> : c’est un <b>complément de durée</b>, pas d’accord.</li></ul>' },
       manip: [
         { kind: 'fleche', titre: 'Remonter à l’antécédent', consigne: 'Touche le mot qui commande l’accord du participe (ou « Pas d’accord »), puis choisis la forme.',
           items: [
@@ -6513,6 +6513,255 @@ window.NPARC = window.NPARC || {};
       { q: 'Le groupe en gras est donc…', o: ['un COD', 'un COI'], r: 'un COI', aide: 'Regarde le pronom qui marche : <i>le</i> ou <i>lui</i> ?' }] },
     { p: 'Mes parents achètent **des légumes**.', pas: [
       { q: 'Seul, cette fois. Le groupe en gras est…', o: ['un COD', 'un COI'], r: 'un COD' }] }] }];
+})();
+
+;
+/* Laboratoire — pas-à-pas guidés dans « Je reprends les bases » (modèle 6-P2, validé le 29/11/2026).
+   Une étape reçoit un guide quand la notion se trouve par une manipulation.
+   Trois phrases : coup de pouce complet, puis partiel, puis l’élève fait seul.
+   Item : { p, essais?: [[libellé, phrase obtenue]], pas: [{ q, o, r, aide? }] }. Chargé après lot-c.js. */
+(function () {
+  const NP = window.NPARC || {};
+  const ETAPES = {};
+  Object.keys(NP).forEach(function (p) { (NP[p].modules || []).forEach(function (m) { m.steps.forEach(function (s) { ETAPES[s.id] = s; }); }); });
+  const errDe = function (s) { const L = [s.reflexe].concat(s.manip || [], s.exos || []).filter(Boolean); for (let i = 0; i < L.length; i++) if (L[i].err) return L[i].err; return undefined; };
+  const SEUL = 'Seul, cette fois. ';
+  const OUI = ['oui', 'non'];
+
+  const G = {
+    /* ---------- 6ᵉ ---------- */
+    '6-P1': [
+      { p: 'Le chien aboie dans la cour.', essais: [['ne… pas', 'Le chien n’aboie pas dans la cour.'], ['hier', 'Hier, le chien aboyait dans la cour.']], pas: [
+        { q: 'Touche « Essayer » : encadre avec <i>ne… pas</i>, puis change le moment avec <i>hier</i>. Quel mot est encadré et change ?', o: ['chien', 'aboie', 'cour'], r: 'aboie', aide: 'Le mot entre <i>n’</i> et <i>pas</i> est aussi celui qui devient <i>aboyait</i>.' },
+        { q: '<i>aboie</i> est donc…', o: ['le verbe conjugué', 'le sujet'], r: 'le verbe conjugué', aide: 'Le mot qui change avec le temps, c’est le verbe.' },
+        { q: 'Qui est-ce qui aboie ?', o: ['le chien', 'la cour'], r: 'le chien', aide: 'Dis : <i>C’est … qui aboie.</i>' }] },
+      { p: 'Mes cousins arrivent à la gare.', essais: [['ne… pas', 'Mes cousins n’arrivent pas à la gare.'], ['hier', 'Hier, mes cousins arrivaient à la gare.']], pas: [
+        { q: 'Essaie les deux manipulations. Quel est le verbe conjugué ?', o: ['cousins', 'arrivent', 'gare'], r: 'arrivent' },
+        { q: 'Quel est son sujet ?', o: ['mes cousins', 'la gare'], r: 'mes cousins', aide: 'Dis : <i>Ce sont … qui arrivent.</i>' }] },
+      { p: 'Ma sœur range sa chambre.', pas: [
+        { q: SEUL + 'Quel est le verbe conjugué ?', o: ['sœur', 'range', 'chambre'], r: 'range' }] }],
+    '6-P3': [
+      { p: 'Inès lit **le soir**.', essais: [['supprimer', 'Inès lit.'], ['déplacer', 'Le soir, Inès lit.']], pas: [
+        { q: 'Touche « Essayer » pour supprimer le groupe en gras, puis pour le déplacer. La phrase reste-t-elle correcte ?', o: ['oui, les deux fois', 'non'], r: 'oui, les deux fois', aide: 'Lis les deux essais à voix basse.' },
+        { q: 'Ce groupe se supprime et se déplace. C’est donc…', o: ['un complément circonstanciel', 'un COD'], r: 'un complément circonstanciel', aide: 'Le complément circonstanciel se supprime et se déplace.' },
+        { q: 'Il répond à quelle question ?', o: ['quand ?', 'où ?', 'pourquoi ?'], r: 'quand ?', aide: '<i>le soir</i>, c’est un moment.' }] },
+      { p: 'Les élèves jouent **dans la cour**.', essais: [['supprimer', 'Les élèves jouent.'], ['déplacer', 'Dans la cour, les élèves jouent.']], pas: [
+        { q: 'Essaie de supprimer, puis de déplacer. Le groupe en gras est…', o: ['un complément circonstanciel', 'le sujet'], r: 'un complément circonstanciel' },
+        { q: 'C’est un complément circonstanciel…', o: ['de temps', 'de lieu', 'de cause'], r: 'de lieu', aide: 'Il dit où se passe l’action.' }] },
+      { p: 'Le match est annulé **à cause de la pluie**.', pas: [
+        { q: SEUL + 'Le groupe en gras est un complément circonstanciel…', o: ['de temps', 'de lieu', 'de cause'], r: 'de cause' }] }],
+    '6-V1': [
+      { p: 'Demain, c’est sûr, je ___ à la fête. (chanterai ou chanterais ?)', essais: [['nous chanterons', 'Demain, c’est sûr, nous chanterons à la fête.'], ['nous chanterions', 'Demain, c’est sûr, nous chanterions à la fête.']], pas: [
+        { q: 'Touche « Essayer » pour dire la phrase avec <i>nous</i>. Quelle phrase est correcte ?', o: ['Demain, c’est sûr, nous chanterons à la fête.', 'Demain, c’est sûr, nous chanterions à la fête.'], r: 'Demain, c’est sûr, nous chanterons à la fête.', aide: '<i>C’est sûr</i> : on annonce ce qui va se passer.' },
+        { q: 'Avec <i>nous</i>, on dit <i>chanterons</i>. C’est…', o: ['le futur', 'le conditionnel'], r: 'le futur', aide: 'Futur : <i>nous chanterons</i>. Conditionnel : <i>nous chanterions</i>.' },
+        { q: 'Avec <i>je</i>, j’écris donc…', o: ['chanterai', 'chanterais'], r: 'chanterai', aide: 'Futur avec <i>je</i> : <i>-rai</i>. Conditionnel avec <i>je</i> : <i>-rais</i>.' }] },
+      { p: 'Si j’avais le temps, je ___ un gâteau. (ferai ou ferais ?)', essais: [['nous ferons', 'Si nous avions le temps, nous ferons un gâteau.'], ['nous ferions', 'Si nous avions le temps, nous ferions un gâteau.']], pas: [
+        { q: 'Essaie avec <i>nous</i>. Quelle phrase est correcte ?', o: ['Si nous avions le temps, nous ferons un gâteau.', 'Si nous avions le temps, nous ferions un gâteau.'], r: 'Si nous avions le temps, nous ferions un gâteau.' },
+        { q: 'Avec <i>je</i>, j’écris donc…', o: ['ferai', 'ferais'], r: 'ferais', aide: '<i>nous ferions</i> : c’est le conditionnel.' }] },
+      { p: 'Je ___ un verre d’eau, s’il vous plait. (voudrai ou voudrais ?)', pas: [
+        { q: SEUL + 'J’écris…', o: ['voudrai', 'voudrais'], r: 'voudrais' }] }],
+    '6-G1': [
+      { p: 'une robe **rouge**', essais: [['au pluriel', 'des robes rouges']], pas: [
+        { q: 'Touche « Essayer » pour mettre le nom au pluriel. Le mot en gras change-t-il ?', o: OUI, r: 'oui', aide: 'Compare <i>rouge</i> et <i>rouges</i>.' },
+        { q: 'Il s’accorde avec le nom. C’est donc…', o: ['un adjectif', 'un complément du nom'], r: 'un adjectif', aide: 'Le complément du nom ne s’accorde pas.' }] },
+      { p: 'une robe **de soirée**', essais: [['au pluriel', 'des robes de soirée']], pas: [
+        { q: 'Essaie au pluriel. Le groupe en gras change-t-il ?', o: OUI, r: 'non' },
+        { q: 'C’est donc…', o: ['un adjectif', 'un complément du nom'], r: 'un complément du nom', aide: 'Il commence par une préposition : <i>de</i>.' }] },
+      { p: 'un sac **en cuir**', pas: [
+        { q: SEUL + 'Le groupe en gras est…', o: ['un adjectif', 'un complément du nom'], r: 'un complément du nom' }] }],
+    '6-G2': [
+      { p: 'Les enfants du voisin ___ dehors. (joue ou jouent ?)', pas: [
+        { q: 'Qui est-ce qui joue ?', o: ['les enfants', 'le voisin'], r: 'les enfants', aide: 'Cherche qui fait l’action de jouer.' },
+        { q: '<i>les enfants</i>, c’est comme…', o: ['il', 'ils'], r: 'ils', aide: 'Il y a plusieurs enfants.' },
+        { q: 'J’écris donc…', o: ['joue', 'jouent'], r: 'jouent', aide: 'Avec <i>ils</i>, le verbe finit par <i>-ent</i>.' }] },
+      { p: 'Le chien de mes cousins ___ fort. (aboie ou aboient ?)', pas: [
+        { q: 'Qui est-ce qui aboie ?', o: ['le chien', 'mes cousins'], r: 'le chien' },
+        { q: 'J’écris donc…', o: ['aboie', 'aboient'], r: 'aboie', aide: '<i>le chien</i>, c’est comme <i>il</i>.' }] },
+      { p: 'Les fleurs du jardin ___ bon. (sent ou sentent ?)', pas: [
+        { q: SEUL + 'J’écris…', o: ['sent', 'sentent'], r: 'sentent' }] }],
+    '6-G3': [
+      { p: 'Mes sœurs sont ___. (parti ou parties ?)', pas: [
+        { q: 'Quel est l’auxiliaire ?', o: ['être', 'avoir'], r: 'être', aide: '<i>sont</i> vient du verbe <i>être</i>.' },
+        { q: 'Avec <i>être</i>, le participe s’accorde avec le sujet. Le sujet <i>mes sœurs</i> est…', o: ['féminin pluriel', 'masculin singulier'], r: 'féminin pluriel', aide: 'Il y a plusieurs sœurs.' },
+        { q: 'J’écris donc…', o: ['parti', 'parties'], r: 'parties', aide: 'Féminin : <i>-e</i>. Pluriel : <i>-s</i>.' }] },
+      { p: 'Mes sœurs ont ___ une tarte. (mangé ou mangées ?)', pas: [
+        { q: 'Quel est l’auxiliaire ?', o: ['être', 'avoir'], r: 'avoir' },
+        { q: 'J’écris donc…', o: ['mangé', 'mangées'], r: 'mangé', aide: 'Avec <i>avoir</i>, le participe ne s’accorde pas avec le sujet.' }] },
+      { p: 'Les garçons sont ___ tard. (rentré ou rentrés ?)', pas: [
+        { q: SEUL + 'J’écris…', o: ['rentré', 'rentrés'], r: 'rentrés' }] }],
+    '6-H1': [
+      { p: 'Léo ___ un vélo. (a ou à ?)', essais: [['avait', 'Léo avait un vélo.']], pas: [
+        { q: 'Touche « Essayer » pour remplacer par <i>avait</i>. La phrase est-elle correcte ?', o: OUI, r: 'oui', aide: 'Lis l’essai à voix basse.' },
+        { q: 'C’est donc le verbe <i>avoir</i>. J’écris…', o: ['a', 'à'], r: 'a', aide: 'Le verbe <i>avoir</i> s’écrit sans accent.' }] },
+      { p: 'Nous allons ___ la piscine. (a ou à ?)', essais: [['avait', 'Nous allons avait la piscine.']], pas: [
+        { q: 'Essaie avec <i>avait</i>. J’écris…', o: ['a', 'à'], r: 'à', aide: 'Si <i>avait</i> ne marche pas, ce n’est pas le verbe.' }] },
+      { p: 'Elle ___ faim. (a ou à ?)', pas: [
+        { q: SEUL + 'J’écris…', o: ['a', 'à'], r: 'a' }] }],
+    '6-H2': [
+      { p: 'Je vais ___ une pomme. (manger ou mangé ?)', essais: [['vendre', 'Je vais vendre une pomme.'], ['vendu', 'Je vais vendu une pomme.']], pas: [
+        { q: 'Touche « Essayer » avec <i>vendre</i>, puis avec <i>vendu</i>. Quelle phrase est correcte ?', o: ['Je vais vendre une pomme.', 'Je vais vendu une pomme.'], r: 'Je vais vendre une pomme.', aide: 'Lis les deux essais à voix basse.' },
+        { q: '<i>vendre</i> marche : c’est l’infinitif. J’écris…', o: ['manger', 'mangé'], r: 'manger', aide: 'Infinitif : <i>-er</i>. Participe passé : <i>-é</i>.' }] },
+      { p: 'Tu as ___ ta chambre. (rangé ou ranger ?)', essais: [['vendre', 'Tu as vendre ta chambre.'], ['vendu', 'Tu as vendu ta chambre.']], pas: [
+        { q: 'Essaie les deux. J’écris…', o: ['rangé', 'ranger'], r: 'rangé', aide: 'C’est <i>vendu</i> qui marche : participe passé.' }] },
+      { p: 'Il faut ___ la table. (débarrasser ou débarrassé ?)', pas: [
+        { q: SEUL + 'J’écris…', o: ['débarrasser', 'débarrassé'], r: 'débarrasser' }] }],
+
+    /* ---------- 5ᵉ ---------- */
+    '5-P1': [
+      { p: 'Mes amis la regardent.', pas: [
+        { q: 'Quel est le verbe conjugué ?', o: ['amis', 'la', 'regardent'], r: 'regardent', aide: 'Change le moment : hier, mes amis la <b>regardaient</b>.' },
+        { q: 'Qui est-ce qui regarde ?', o: ['mes amis', 'la'], r: 'mes amis', aide: 'Encadre : <i>Ce sont … qui la regardent.</i>' },
+        { q: 'Et <i>la</i>, juste devant le verbe, c’est…', o: ['le sujet', 'un pronom COD'], r: 'un pronom COD', aide: '<i>la</i> remplace la personne qu’on regarde.' }] },
+      { p: 'Le facteur leur apporte un colis.', pas: [
+        { q: 'Qui est-ce qui apporte un colis ?', o: ['le facteur', 'leur'], r: 'le facteur' },
+        { q: '<i>leur</i> est…', o: ['le sujet', 'un pronom COI'], r: 'un pronom COI', aide: 'On apporte un colis <b>à</b> quelqu’un.' }] },
+      { p: 'Les voisins nous saluent.', pas: [
+        { q: SEUL + 'Quel est le sujet de <i>saluent</i> ?', o: ['les voisins', 'nous'], r: 'les voisins' }] }],
+    '5-P3': [
+      { p: 'Le livre **que tu lis** est passionnant.', essais: [['supprimer', 'Le livre est passionnant.']], pas: [
+        { q: 'Touche « Essayer » pour supprimer le groupe en gras. La phrase reste-t-elle correcte ?', o: OUI, r: 'oui', aide: 'Lis l’essai à voix basse.' },
+        { q: 'Le groupe a un verbe conjugué et précise un nom. C’est…', o: ['une proposition relative', 'un complément circonstanciel'], r: 'une proposition relative', aide: 'Il précise le nom, comme le ferait un adjectif.' },
+        { q: 'Quel nom précise-t-il ? (c’est son antécédent)', o: ['livre', 'passionnant'], r: 'livre', aide: 'Regarde le nom juste avant <i>que</i>.' }] },
+      { p: 'La fille **qui chante** est ma sœur.', essais: [['supprimer', 'La fille est ma sœur.']], pas: [
+        { q: 'Essaie de supprimer. Le groupe en gras est…', o: ['une proposition relative', 'le sujet'], r: 'une proposition relative' },
+        { q: 'Quel est l’antécédent de <i>qui</i> ?', o: ['la fille', 'ma sœur'], r: 'la fille', aide: 'Le nom juste avant <i>qui</i>.' }] },
+      { p: 'Le village **où je suis né** est petit.', pas: [
+        { q: SEUL + 'Quel est l’antécédent de <i>où</i> ?', o: ['le village', 'petit'], r: 'le village' }] }],
+    '5-G2': [
+      { p: 'La souris est attrapée par le chat.', pas: [
+        { q: 'Qui fait l’action d’attraper ?', o: ['la souris', 'le chat'], r: 'le chat', aide: 'Le groupe après <i>par</i> fait l’action.' },
+        { q: 'Le sujet <i>la souris</i>…', o: ['fait l’action', 'subit l’action'], r: 'subit l’action', aide: 'Ce n’est pas la souris qui attrape.' },
+        { q: 'C’est donc la voix…', o: ['active', 'passive'], r: 'passive', aide: 'Quand le sujet subit l’action, c’est la voix passive.' }] },
+      { p: 'Les gâteaux sont ___ par mon père. (préparé ou préparés ?)', pas: [
+        { q: 'À la voix passive, avec <i>être</i>, le participe s’accorde avec…', o: ['le sujet, les gâteaux', 'mon père'], r: 'le sujet, les gâteaux' },
+        { q: 'J’écris donc…', o: ['préparé', 'préparés'], r: 'préparés', aide: '<i>les gâteaux</i> : masculin pluriel.' }] },
+      { p: 'La lettre est ___ par Léa. (écrit ou écrite ?)', pas: [
+        { q: SEUL + 'J’écris…', o: ['écrit', 'écrite'], r: 'écrite' }] }],
+    '5-G3': [
+      { p: 'La tarte ? Je l’ai ___. (mangé ou mangée ?)', pas: [
+        { q: 'Avec <i>avoir</i>, je cherche le COD. Qu’est-ce que j’ai mangé ?', o: ['l’, qui remplace la tarte', 'je'], r: 'l’, qui remplace la tarte', aide: 'Le petit mot <i>l’</i> reprend <i>la tarte</i>.' },
+        { q: 'Ce COD est placé…', o: ['avant le verbe', 'après le verbe'], r: 'avant le verbe', aide: 'Regarde où est <i>l’</i> par rapport à <i>ai</i>.' },
+        { q: 'Le COD est avant, et <i>la tarte</i> est féminin. J’écris…', o: ['mangé', 'mangée'], r: 'mangée', aide: 'COD placé avant : j’accorde avec lui.' }] },
+      { p: 'J’ai ___ ces fleurs. (cueilli ou cueillies ?)', pas: [
+        { q: 'Le COD <i>ces fleurs</i> est placé…', o: ['avant le verbe', 'après le verbe'], r: 'après le verbe' },
+        { q: 'J’écris donc…', o: ['cueilli', 'cueillies'], r: 'cueilli', aide: 'COD placé après : pas d’accord.' }] },
+      { p: 'Tes clés ? Je les ai ___. (trouvé ou trouvées ?)', pas: [
+        { q: SEUL + 'J’écris…', o: ['trouvé', 'trouvées'], r: 'trouvées' }] }],
+    '5-H1': [
+      { p: 'Il ___ va. (sans ou s’en ?)', essais: [['avec', 'Il avec va.'], ['je', 'Je m’en vais.']], pas: [
+        { q: 'Touche « Essayer » avec <i>avec</i>, puis avec <i>je</i>. Quel essai marche ?', o: ['Il avec va.', 'Je m’en vais.'], r: 'Je m’en vais.', aide: 'Lis les deux essais à voix basse.' },
+        { q: 'Le mot change avec la personne : c’est <i>se</i> + <i>en</i>. J’écris…', o: ['sans', 's’en'], r: 's’en', aide: 'L’apostrophe montre deux petits mots collés.' }] },
+      { p: 'Je pars ___ toi. (sans ou s’en ?)', essais: [['avec', 'Je pars avec toi.']], pas: [
+        { q: 'Essaie avec <i>avec</i>. J’écris…', o: ['sans', 's’en'], r: 'sans', aide: '<i>sans</i> est le contraire de <i>avec</i>.' }] },
+      { p: 'Elle ___ souvient. (sans ou s’en ?)', pas: [
+        { q: SEUL + 'J’écris…', o: ['sans', 's’en'], r: 's’en' }] }],
+
+    /* ---------- 4ᵉ ---------- */
+    '4-P1': [
+      { p: 'Il pleut depuis ce matin.', essais: [['Paul', 'Paul pleut depuis ce matin.']], pas: [
+        { q: 'Touche « Essayer » pour remplacer <i>il</i> par un nom. La phrase a-t-elle un sens ?', o: OUI, r: 'non', aide: 'Personne ne peut pleuvoir.' },
+        { q: '<i>Il</i> ne remplace personne. C’est…', o: ['un pronom impersonnel', 'un pronom qui reprend un nom'], r: 'un pronom impersonnel' },
+        { q: 'Le verbe est donc à la forme…', o: ['impersonnelle', 'personnelle'], r: 'impersonnelle', aide: 'Forme impersonnelle : <i>il</i> ne désigne personne.' }] },
+      { p: 'Il manque deux élèves.', essais: [['Paul', 'Paul manque deux élèves.']], pas: [
+        { q: 'Essaie. <i>Il</i> remplace-t-il quelqu’un ?', o: OUI, r: 'non' },
+        { q: 'Qui manque vraiment ?', o: ['deux élèves', 'il'], r: 'deux élèves', aide: 'C’est le sujet réel, placé après le verbe.' }] },
+      { p: 'Mon frère est en retard. Il court.', pas: [
+        { q: SEUL + 'Dans <i>Il court</i>, <i>il</i> est…', o: ['un pronom impersonnel', 'un pronom qui reprend un nom'], r: 'un pronom qui reprend un nom' }] }],
+    '4-P3': [
+      { p: 'Je sais **que tu as raison**.', essais: [['cela', 'Je sais cela.']], pas: [
+        { q: 'Touche « Essayer » pour remplacer le groupe en gras par <i>cela</i>. La phrase est-elle correcte ?', o: OUI, r: 'oui', aide: 'Lis l’essai à voix basse.' },
+        { q: 'Le groupe complète…', o: ['le verbe sais', 'un nom'], r: 'le verbe sais', aide: 'Il n’y a pas de nom juste avant <i>que</i>.' },
+        { q: 'C’est donc une subordonnée…', o: ['complétive', 'relative'], r: 'complétive', aide: 'La complétive complète le verbe et se remplace par <i>cela</i>.' }] },
+      { p: 'Le film **que je regarde** est long.', essais: [['cela', 'Le film cela est long.']], pas: [
+        { q: 'Essaie avec <i>cela</i>. La phrase est-elle correcte ?', o: OUI, r: 'non' },
+        { q: 'Le groupe complète le nom <i>film</i>. C’est une subordonnée…', o: ['complétive', 'relative'], r: 'relative', aide: 'La relative complète un nom, son antécédent.' }] },
+      { p: 'Elle espère **que tu viendras**.', pas: [
+        { q: SEUL + 'Le groupe en gras est une subordonnée…', o: ['complétive', 'relative'], r: 'complétive' }] }],
+    '4-G3': [
+      { p: 'Ces histoires, je les ai ___ cent fois. (entendu ou entendues ?)', pas: [
+        { q: 'Qu’est-ce que j’ai entendu ?', o: ['les, qui reprend ces histoires', 'je'], r: 'les, qui reprend ces histoires', aide: 'Le petit mot <i>les</i> reprend <i>ces histoires</i>.' },
+        { q: 'Ce COD est placé…', o: ['avant le verbe', 'après le verbe'], r: 'avant le verbe' },
+        { q: 'J’écris donc…', o: ['entendu', 'entendues'], r: 'entendues', aide: 'COD placé avant : j’accorde avec lui (féminin pluriel).' }] },
+      { p: 'Elles ont ___ leurs devoirs. (fini ou finis ?)', pas: [
+        { q: 'Le COD <i>leurs devoirs</i> est placé…', o: ['avant le verbe', 'après le verbe'], r: 'après le verbe' },
+        { q: 'J’écris donc…', o: ['fini', 'finis'], r: 'fini', aide: 'Avec <i>avoir</i>, on n’accorde ni avec le sujet ni avec un COD placé après.' }] },
+      { p: 'La chanson ? Nous l’avons ___. (appris ou apprise ?)', pas: [
+        { q: SEUL + 'J’écris…', o: ['appris', 'apprise'], r: 'apprise' }] }],
+
+    /* ---------- 3ᵉ ---------- */
+    '3-P1': [
+      { p: 'Je pense **à mes vacances**.', essais: [['y', 'J’y pense.'], ['lui', 'Je lui pense.']], pas: [
+        { q: 'Touche « Essayer » avec <i>y</i>, puis avec <i>lui</i>. Quelle phrase est correcte ?', o: ['J’y pense.', 'Je lui pense.'], r: 'J’y pense.', aide: '<i>lui</i> remplace une personne.' },
+        { q: '<i>y</i> remplace un complément introduit par…', o: ['à', 'de'], r: 'à' },
+        { q: 'Le groupe en gras est donc…', o: ['un COI', 'un COD'], r: 'un COI', aide: 'Il est construit avec une préposition.' }] },
+      { p: 'Il a besoin **de son vélo**.', essais: [['en', 'Il en a besoin.'], ['y', 'Il y a besoin.']], pas: [
+        { q: 'Essaie les deux. Quelle phrase est correcte ?', o: ['Il en a besoin.', 'Il y a besoin.'], r: 'Il en a besoin.' },
+        { q: '<i>en</i> remplace un complément introduit par…', o: ['à', 'de'], r: 'de' }] },
+      { p: 'Nous allons **à Lyon**.', pas: [
+        { q: SEUL + 'Je remplace le groupe en gras par…', o: ['en', 'y'], r: 'y' }] }],
+    '3-P2': [
+      { p: 'Il travaille **pour réussir son examen**.', essais: [['supprimer', 'Il travaille.'], ['déplacer', 'Pour réussir son examen, il travaille.']], pas: [
+        { q: 'Touche « Essayer » pour supprimer, puis déplacer le groupe en gras. La phrase reste-t-elle correcte ?', o: ['oui, les deux fois', 'non'], r: 'oui, les deux fois' },
+        { q: 'C’est donc…', o: ['un complément circonstanciel', 'un COI'], r: 'un complément circonstanciel', aide: 'Il se supprime et se déplace.' },
+        { q: 'Il exprime…', o: ['le but', 'la cause'], r: 'le but', aide: 'Il dit ce qu’on veut obtenir.' }] },
+      { p: 'Nous sortons **malgré la pluie**.', essais: [['supprimer', 'Nous sortons.'], ['déplacer', 'Malgré la pluie, nous sortons.']], pas: [
+        { q: 'Après les essais, c’est un complément circonstanciel de…', o: ['cause', 'concession', 'but'], r: 'concession', aide: 'On sort quand même : la pluie n’empêche rien.' }] },
+      { p: 'Le match est reporté **en raison de l’orage**.', pas: [
+        { q: SEUL + 'C’est un complément circonstanciel de…', o: ['cause', 'conséquence', 'but'], r: 'cause' }] }],
+    '3-P3': [
+      { p: 'Nous partirons **quand il fera jour**.', essais: [['supprimer', 'Nous partirons.'], ['déplacer', 'Quand il fera jour, nous partirons.']], pas: [
+        { q: 'Touche « Essayer » pour supprimer, puis déplacer. La phrase reste-t-elle correcte ?', o: ['oui, les deux fois', 'non'], r: 'oui, les deux fois' },
+        { q: 'Elle se supprime et se déplace. C’est une subordonnée…', o: ['circonstancielle', 'complétive', 'relative'], r: 'circonstancielle', aide: 'Comme un complément circonstanciel.' }] },
+      { p: 'On raconte **que ce château est hanté**.', essais: [['cela', 'On raconte cela.'], ['déplacer', 'Que ce château est hanté, on raconte.']], pas: [
+        { q: 'Quel essai marche ?', o: ['On raconte cela.', 'Que ce château est hanté, on raconte.'], r: 'On raconte cela.' },
+        { q: 'Elle se remplace par <i>cela</i>. C’est une subordonnée…', o: ['circonstancielle', 'complétive', 'relative'], r: 'complétive' }] },
+      { p: 'Le stylo **dont je me sers** est bleu.', pas: [
+        { q: SEUL + 'C’est une subordonnée…', o: ['circonstancielle', 'complétive', 'relative'], r: 'relative' }] }],
+    '3-G2': [
+      { p: 'Les photos que j’ai ___ sont belles. (pris ou prises ?)', pas: [
+        { q: 'Je remplace <i>que</i> par son antécédent. Qu’est-ce que j’ai pris ?', o: ['les photos', 'j’'], r: 'les photos', aide: 'Cherche le nom juste avant <i>que</i>.' },
+        { q: 'Le COD <i>que</i> est placé…', o: ['avant le verbe', 'après le verbe'], r: 'avant le verbe' },
+        { q: '<i>les photos</i> est féminin pluriel. J’écris…', o: ['pris', 'prises'], r: 'prises', aide: 'COD placé avant : j’accorde avec lui.' }] },
+      { p: 'Les gâteaux que nous avons ___ étaient délicieux. (mangé ou mangés ?)', pas: [
+        { q: 'Quel est l’antécédent de <i>que</i> ?', o: ['les gâteaux', 'nous'], r: 'les gâteaux' },
+        { q: 'J’écris donc…', o: ['mangé', 'mangés'], r: 'mangés', aide: '<i>que</i>, COD placé avant, reprend <i>les gâteaux</i>.' }] },
+      { p: 'La lettre qu’il a ___ est arrivée. (écrit ou écrite ?)', pas: [
+        { q: SEUL + 'J’écris…', o: ['écrit', 'écrite'], r: 'écrite' }] }],
+    '3-G3': [
+      { p: 'C’est moi qui ___ la vaisselle. (fais ou fait ?)', pas: [
+        { q: 'Quel est l’antécédent de <i>qui</i> ?', o: ['moi', 'la vaisselle'], r: 'moi', aide: 'Le mot juste avant <i>qui</i>.' },
+        { q: 'Le verbe s’accorde avec cet antécédent. <i>moi</i>, c’est comme…', o: ['je', 'il'], r: 'je' },
+        { q: 'J’écris donc…', o: ['fais', 'fait'], r: 'fais', aide: 'Conjugue le verbe avec <i>je</i>.' }] },
+      { p: 'Les élèves qui ___ le bus arrivent tôt. (prend ou prennent ?)', pas: [
+        { q: 'Quel est l’antécédent de <i>qui</i> ?', o: ['les élèves', 'le bus'], r: 'les élèves' },
+        { q: 'J’écris donc…', o: ['prend', 'prennent'], r: 'prennent', aide: '<i>les élèves</i>, c’est comme <i>ils</i>.' }] },
+      { p: 'C’est toi qui ___ raison. (as ou a ?)', pas: [
+        { q: SEUL + 'J’écris…', o: ['as', 'a'], r: 'as' }] }],
+
+    /* ---------- FLE ---------- */
+    'F-A2-3': [
+      { p: 'Je regarde **la télévision**.', essais: [['la', 'Je la regarde.'], ['lui', 'Je lui regarde.']], pas: [
+        { q: 'Touche « Essayer » avec <i>la</i>, puis avec <i>lui</i>. Quelle phrase est correcte ?', o: ['Je la regarde.', 'Je lui regarde.'], r: 'Je la regarde.', aide: 'On regarde quelque chose, sans <i>à</i>.' },
+        { q: 'Le pronom se place…', o: ['avant le verbe', 'après le verbe'], r: 'avant le verbe' }] },
+      { p: 'Je téléphone **à ma mère**.', essais: [['la', 'Je la téléphone.'], ['lui', 'Je lui téléphone.']], pas: [
+        { q: 'Essaie les deux. Quelle phrase est correcte ?', o: ['Je la téléphone.', 'Je lui téléphone.'], r: 'Je lui téléphone.', aide: 'On téléphone <b>à</b> quelqu’un.' }] },
+      { p: 'Tu manges **du pain**.', pas: [
+        { q: SEUL + 'Quelle phrase est correcte ?', o: ['Tu le manges.', 'Tu en manges.'], r: 'Tu en manges.' }] }],
+    'F-A2-4': [
+      { p: 'Il ___ un frère. (a ou à ?)', essais: [['avait', 'Il avait un frère.']], pas: [
+        { q: 'Touche « Essayer » pour remplacer par <i>avait</i>. La phrase est-elle correcte ?', o: OUI, r: 'oui' },
+        { q: 'C’est le verbe <i>avoir</i>. J’écris…', o: ['a', 'à'], r: 'a', aide: 'Le verbe <i>avoir</i> s’écrit sans accent.' }] },
+      { p: 'Nous allons ___ l’école. (a ou à ?)', essais: [['avait', 'Nous allons avait l’école.']], pas: [
+        { q: 'Essaie avec <i>avait</i>. J’écris…', o: ['a', 'à'], r: 'à', aide: '<i>avait</i> ne marche pas : ce n’est pas le verbe.' }] },
+      { p: 'Elle habite ___ Paris. (a ou à ?)', pas: [
+        { q: SEUL + 'J’écris…', o: ['a', 'à'], r: 'à' }] }]
+  };
+
+  Object.keys(G).forEach(function (id) {
+    const s = ETAPES[id];
+    if (!s || !s.bases || s.bases.guide) return;
+    s.bases.guide = [{ kind: 'guide', titre: 'Je manipule pas à pas', consigne: 'Une chose à la fois. Le coup de pouce disparait peu à peu : à la fin, tu fais seul.', err: errDe(s), items: G[id] }];
+  });
 })();
 
 ;
