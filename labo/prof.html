@@ -723,6 +723,11 @@ html.dys .tri-carte.ok,html.dys .opt.sel{border-width:3px;background:var(--sheet
 .tj-l{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .tj-l>span:first-child{display:flex;flex-direction:column}
 .tj-l.fait{opacity:.7}
+/* lot D3 : texte support du module */
+.n-texte{margin:0 0 16px}
+.n-texte summary{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;cursor:pointer}
+.n-texte-c p{text-indent:1.2em;margin:.4em 0}
+.n-texte-c p.n-texte-s{text-indent:0;margin-top:10px}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
@@ -2526,7 +2531,7 @@ ${erreursClasse(CACHE.data.eleves)}`);
     if (e.t === 'ceinture') { const c = ceintureDe(e.id), ec = (ECH.find(z => z[0] === c.ech) || [, c.ech])[1]; return `Ceinture ${esc(ec)} ${esc(c.nom)} ${e.etat === 'validee' ? 'validée' : 'réussie'}${e.score != null ? ` (${e.score}/${e.total})` : ''}`; }
     if (e.t === 'etape') { const c = /:([cd])$/.exec(e.id || ''); return `${c ? `Approfondissement${NB}: série ${c[1] === 'c' ? 'de consolidation' : 'défi'}` : `Parcours${NB}: étape ${e.done ? 'terminée' : 'commencée'}`}${e.score != null ? ` (${e.score}/${e.total})` : ''}${e.sec ? ', ' + duree(e.sec) : ''}`; }
     if (e.t === 'diagnostic') return 'Parcours' + NB + ': diagnostic fait';
-    if (e.t === 'explique') return `J’explique${NB}: ${e.q ? `<i>${esc(e.q)}</i> ` : ''}<span class="tb-expl">«${NNB}${esc(e.txt || '')}${NNB}»</span>`;
+    if (e.t === 'explique') return `${/:w\d/.test(e.id || '') ? 'Gamme d’écriture' : 'J’explique'}${NB}: ${e.q ? `<i>${esc(e.q)}</i> ` : ''}<span class="tb-expl">«${NNB}${esc(e.txt || '')}${NNB}»</span>`;
     if (e.t === 'exercice') return `Exercice «${NNB}${esc(e.id)}${NNB}»${e.ok != null ? `${NB}: ${e.ok}/${e.n}` : ''}`;
     if (e.t === 'lecon') return `Leçon «${NNB}${esc(e.id)}${NNB}»${e.done ? ' terminée' : ''}`;
     if (e.t === 'bilan') return `Bilan envoyé (${e.lots} lot${e.lots > 1 ? 's' : ''})`;

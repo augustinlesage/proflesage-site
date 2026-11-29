@@ -727,6 +727,11 @@ html.dys .tri-carte.ok,html.dys .opt.sel{border-width:3px;background:var(--sheet
 .tj-l{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .tj-l>span:first-child{display:flex;flex-direction:column}
 .tj-l.fait{opacity:.7}
+/* lot D3 : texte support du module */
+.n-texte{margin:0 0 16px}
+.n-texte summary{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;cursor:pointer}
+.n-texte-c p{text-indent:1.2em;margin:.4em 0}
+.n-texte-c p.n-texte-s{text-indent:0;margin-top:10px}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
@@ -6781,6 +6786,67 @@ window.NPARC = window.NPARC || {};
 })();
 
 ;
+/* Laboratoire — lot D3 (29/11/2026) : texte support du module, application au texte, défis de production, gamme d’écriture.
+   MODÈLE sur l’étape 6-P2 (module « La phrase et ses fonctions » de 6ᵉ), à valider avant les autres étapes.
+   - module.texte = { titre, html, source } : un court texte de lecture, affiché en tête de chaque étape du module ;
+   - un exercice « Dans le texte » placé en tête de « S’exercer » (le dernier exercice reste le contrôle du chemin défi) ;
+   - défis de production : réécrire le texte, piéger un camarade, expliquer l’erreur d’une copie ;
+   - s.gamme : courte production écrite, autoévaluée avec une liste de critères, envoyée à l’enseignant (journal).
+   Chargé après guides.js. Moteur : parcours2.js. */
+(function () {
+  const NP = window.NPARC || {};
+  const ETAPES = {}, MODULE = {};
+  Object.keys(NP).forEach(function (p) { (NP[p].modules || []).forEach(function (m) { m.steps.forEach(function (s) { ETAPES[s.id] = s; MODULE[s.id] = m; }); }); });
+
+  const TEXTES = {
+    '6-P2': { titre: 'Le Petit Chaperon rouge (début)',
+      source: 'Charles Perrault, « Le Petit Chaperon rouge », Histoires ou contes du temps passé (1697). Orthographe et ponctuation modernisées.',
+      html: '<p>Il était une fois une petite fille de village, la plus jolie qu’on eût su voir : sa mère en était folle, et sa mère-grand plus folle encore. Cette bonne femme lui fit faire un petit chaperon rouge, qui lui seyait si bien que partout on l’appelait le Petit Chaperon rouge.</p>'
+        + '<p>Un jour, sa mère, ayant cuit et fait des galettes, lui dit : « Va voir comment se porte ta mère-grand, car on m’a dit qu’elle était malade. Porte-lui une galette et ce petit pot de beurre. »</p>'
+        + '<p>Le Petit Chaperon rouge partit aussitôt pour aller chez sa mère-grand, qui demeurait dans un autre village. En passant dans un bois, elle rencontra compère le Loup, qui eut bien envie de la manger ; mais il n’osa, à cause de quelques bucherons qui étaient dans la forêt. Il lui demanda où elle allait. La pauvre enfant, qui ne savait pas qu’il est dangereux de s’arrêter à écouter un loup, lui dit : « Je vais voir ma mère-grand, et lui porter une galette avec un petit pot de beurre que ma mère lui envoie. »</p>' }
+  };
+
+  const D = {
+    '6-P2': {
+      texte: [
+        { kind: 'choice', titre: 'Dans le texte', consigne: 'Ces phrases viennent du texte du module. Quelle est la fonction du groupe en gras ? Fais la manipulation avant de répondre.', options: ['COD', 'COI', 'attribut du sujet'], items: [
+          ['<i>Sa mère en était **folle**.</i>', 'attribut du sujet', 'On peut remplacer <i>était</i> par <i>semblait</i> : <i>folle</i> désigne la mère. C’est un <b>attribut du sujet</b>.', null, 'cod-coi'],
+          ['<i>Elle rencontra **compère le Loup**.</i>', 'COD', 'On peut dire <i>Elle <b>le</b> rencontra</i> : c’est un <b>COD</b>.', null, 'cod-coi'],
+          ['<i>Il **lui** demanda où elle allait.</i>', 'COI', '<i>lui</i> remplace <i>à la petite fille</i> : on demande <b>à</b> quelqu’un. C’est un <b>COI</b>.', null, 'cod-coi'],
+          ['<i>Porte-lui **une galette**.</i>', 'COD', 'On peut dire <i>Porte-<b>la</b>-lui</i> : c’est un <b>COD</b>.', null, 'cod-coi'],
+          ['<i>On m’a dit qu’elle était **malade**.</i>', 'attribut du sujet', 'On peut remplacer <i>était</i> par <i>semblait</i> : <i>malade</i> désigne <i>elle</i>. C’est un <b>attribut du sujet</b>.', null, 'cod-coi']] }],
+      defi: [
+        { kind: 'transformer', titre: 'Réécrire le texte', consigne: 'Récris la phrase du texte en remplaçant le groupe souligné par un pronom : <i>le, la, l’, les, lui</i> ou <i>leur</i>.', err: 'cod-coi', items: [
+          { p: '<i>Elle rencontra <u>compère le Loup</u>.</i>', r: 'Elle le rencontra.', x: '<i>compère le Loup</i> devient <i>le</i> : c’est un COD.' },
+          { p: '<i>Le Loup demanda <u>à la petite fille</u> où elle allait.</i>', r: 'Le Loup lui demanda où elle allait.', x: '<i>à la petite fille</i> devient <i>lui</i> : c’est un COI.' },
+          { p: '<i>Elle porte <u>la galette</u> à sa mère-grand.</i>', r: 'Elle la porte à sa mère-grand.', x: '<i>la galette</i> devient <i>la</i>, placé devant le verbe : c’est un COD.' }] },
+        { kind: 'explique', libre: true, titre: 'Piéger un camarade', consigne: 'Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.', err: 'cod-coi', items: [
+          { libre: true, p: 'Invente une phrase sur l’histoire du Petit Chaperon rouge avec un <b>attribut du sujet</b> qui ressemble à un COD.', q: 'Mets le groupe entre crochets, puis donne la bonne réponse et la manipulation qui la prouve.',
+            amorce: 'Ma phrase : … Le groupe [ … ] est … parce que…',
+            crit: ['Ma phrase est correcte et parle de l’histoire.', 'Le groupe entre crochets est vraiment un attribut du sujet.', 'Je donne la manipulation qui le prouve : remplacer le verbe par <i>être</i>.'],
+            x: '<i>Le Loup devint [aimable]. On peut dire : Le Loup était aimable. C’est un attribut du sujet.</i>' }] },
+        { kind: 'explique', libre: true, titre: 'Corriger une copie', consigne: 'Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.', err: 'cod-coi', items: [
+          { libre: true, p: 'Un élève a écrit : « Dans <i>Il lui demanda où elle allait</i>, <i>lui</i> est un COD. »', q: 'Explique son erreur et corrige-la en deux ou trois phrases.',
+            amorce: 'Il s’est trompé parce que… Si on remplace… Donc…',
+            crit: ['Je dis ce qui est faux.', 'Je fais la manipulation qui le montre.', 'Je donne la bonne fonction.'],
+            x: '<i>On demande <b>à</b> quelqu’un : Il demanda à la petite fille où elle allait. <b>lui</b> remplace donc un groupe introduit par <b>à</b> : c’est un COI, pas un COD.</i>' }] }],
+      gamme: { titre: 'Continuer le texte', p: 'Écris deux ou trois phrases qui continuent le texte : le Loup parle au Petit Chaperon rouge.', q: 'Emploie au moins un COD, un COI et un attribut du sujet. Mets-les entre crochets et note leur fonction.',
+        amorce: 'Le Loup [lui] (COI) proposa…',
+        crit: ['Mes phrases continuent l’histoire.', 'Il y a un COD, un COI et un attribut du sujet, entre crochets.', 'J’ai vérifié chaque fonction par une manipulation.', 'J’ai relu l’orthographe et la ponctuation.'],
+        x: '<i>Le Loup [lui] (COI) proposa [une course] (COD). Il semblait [aimable] (attribut du sujet).</i>' }
+    }
+  };
+
+  Object.keys(TEXTES).forEach(function (id) { const m = MODULE[id]; if (m && !m.texte) m.texte = TEXTES[id]; });
+  Object.keys(D).forEach(function (id) {
+    const s = ETAPES[id], d = D[id]; if (!s) return;
+    if (d.texte) { s.exos = d.texte.concat(s.exos || []); s.avecTexte = true; }
+    if (d.defi) s.defi = (s.defi || []).concat(d.defi);
+    if (d.gamme && !s.gamme) s.gamme = d.gamme;
+  });
+})();
+
+;
 /* Approfondissement 6ᵉ — écrit pour le Laboratoire de la langue (M. Lesage, enseignant de français), licence CC BY-NC-SA 4.0.
    Lot 5 (23/11/2026) : pour chaque étape du parcours 6ᵉ, deux séries (c : consolidation, d : défi), proposées selon le diagnostic et les erreurs.
    Format : APPRO[pid][id de l’étape] = { c: [exo], d: [exo] } ; exo comme dans parcours2.js. */
@@ -10890,7 +10956,7 @@ const LABO = (function () {
     const { m, s } = f[i];
     P.last = { pid, i }; save();
     const ch = cheminDe(pid, s);
-    T = { pid, i, s, ch, main: { total: 0, n: 0, ok: 0, seen: {} }, rappel: { total: 0, n: 0, ok: 0, seen: {} }, bases: { total: 0, n: 0, ok: 0, seen: {} }, defi: { total: 0, n: 0, ok: 0, seen: {} } };
+    T = { pid, i, s, ch, main: { total: 0, n: 0, ok: 0, seen: {} }, rappel: { total: 0, n: 0, ok: 0, seen: {} }, bases: { total: 0, n: 0, ok: 0, seen: {} }, defi: { total: 0, n: 0, ok: 0, seen: {} }, gamme: { total: 0, n: 0, ok: 0, seen: {} } };
     const r = roles(pid);
     let no = 0; /* numéros des sections affichées, dans l’ordre du chemin */
     const sec = (id, titre, html) => html ? `<section class="n-sec" id="sec-${id}"><h3 class="n-sec-h"><span class="n-sec-no">${++no}</span>${titre}</h3>${html}</section>` : '';
@@ -10901,6 +10967,9 @@ const LABO = (function () {
     const LX = s.exos || [], dern = LX[LX.length - 1];
     const ctl = ch === 'defi' && dern ? exo(Object.assign({}, dern, { titre: 'Je montre que je sais', items: dern.items.slice(0, 4) }), 'main', 'e' + (LX.length - 1)) : '';
     const rf = s.reflexe ? reflexeHTML(s) : '';
+    /* lot D3 : texte support du module (m.texte) et gamme d’écriture en fin d’étape (s.gamme, non notée, lue par l’enseignant) */
+    const tx = m.texte && s.avecTexte ? `<details class="card n-texte"${ch === 'defi' ? '' : ' open'}><summary><b>Le texte du module</b><span class="small muted">${nb(m.texte.titre)}</span></summary><div class="cours n-texte-c">${EC}${nb(m.texte.html)}<p class="small muted n-texte-s">${nb(m.texte.source)}</p></div></details>` : '';
+    const gm = s.gamme ? exo(Object.assign({ kind: 'explique', libre: true, titre: s.gamme.titre || 'J’écris', consigne: 'Une courte production pour utiliser ce que tu as appris. Elle est envoyée à ton professeur.' }, { items: [Object.assign({ libre: true, gamme: true }, s.gamme)] }), 'gamme', 'w0') : '';
     /* deux couches pour les classes hétérogènes : reprendre les bases du cycle 3 / aller plus loin */
     const role = r && r[s.id];
     const bases = s.bases ? `<details class="card n-couche n-bases"${ch === 'bases' ? ' open' : ''}><summary><b>Je reprends les bases</b><span class="small muted">${ch === 'bases' ? 'ton chemin commence ici' : 'si tu veux tout reprendre depuis le début'}</span></summary><div class="cours">${EC}${nb(s.bases.cours)}</div>${(s.bases.guide || []).map((g, gi) => exo(g, 'bases', 'g' + gi)).join('')}${exo({ kind: 'choice', titre: 'Pour vérifier', consigne: 'Des questions très simples, une chose à la fois.', items: s.bases.items }, 'bases', 'b0')}</details>` : '';
@@ -10914,8 +10983,8 @@ const LABO = (function () {
     <div class="layout-step"><div class="n-step m-${DOM[m.dom][1]}">
       <div class="page-h"><div class="row"><span class="pill">${DOM[m.dom][0]}</span>${roleHTML(r, s)}</div><h2>${nb(s.titre)}</h2>${s.sub ? `<p>${nb(s.sub)}</p>` : ''}
         <p class="small muted">${s.notions.map(n => esc(n) + ' ' + nb(nomNotion(n))).join(' · ')}</p></div>
-      ${cheminsHTML(pid, s, ch)}${ch === 'defi' ? `${sec('retenir', 'Retenir', ret)}${sec('exos', 'Contrôle', ctl)}<div id="resultat" hidden></div>${defi}${sec('reflexe', 'Réflexe', rf)}`
-        : `${bases}${sec('rappel', 'Rappel', rappel)}${sec('observer', 'Observer et manipuler', obs)}${sec('retenir', 'Retenir', ret)}${sec('exos', 'S’exercer', ex)}<div id="resultat" hidden></div>${sec('reflexe', 'Réflexe', rf)}${defi}`}${sec('loin', 'Pour aller plus loin', loin)}
+      ${cheminsHTML(pid, s, ch)}${tx}${ch === 'defi' ? `${sec('retenir', 'Retenir', ret)}${sec('exos', 'Contrôle', ctl)}<div id="resultat" hidden></div>${defi}${sec('reflexe', 'Réflexe', rf)}${sec('gamme', 'Gamme d’écriture', gm)}`
+        : `${bases}${sec('rappel', 'Rappel', rappel)}${sec('observer', 'Observer et manipuler', obs)}${sec('retenir', 'Retenir', ret)}${sec('exos', 'S’exercer', ex)}<div id="resultat" hidden></div>${sec('reflexe', 'Réflexe', rf)}${defi}${sec('gamme', 'Gamme d’écriture', gm)}`}${sec('loin', 'Pour aller plus loin', loin)}
     </div><aside>${side}</aside></div>`;
   }
 
@@ -11014,10 +11083,10 @@ const LABO = (function () {
   const exCle = k => T.pid + ':' + T.s.id + ':' + k;
   function exLibreHTML(x, t, k) {
     const deja = (P.textes || {})[exCle(k)];
-    return `<span>${fmt(x.p)}</span></p><p class="ex-qq">${nb(x.q)}</p>
-      <textarea class="ex-txt" maxlength="500" rows="4" placeholder="${esc(x.amorce || 'J’ai essayé de… La phrase… Donc…')}" aria-label="Mon explication"${deja ? ' disabled' : ''}>${deja ? esc(deja.t) : ''}</textarea>
+    return `<span>${fmt(x.p)}</span></p>${x.q ? `<p class="ex-qq">${nb(x.q)}</p>` : ''}
+      <textarea class="ex-txt" maxlength="500" rows="4" placeholder="${esc(x.amorce || 'J’ai essayé de… La phrase… Donc…')}" aria-label="${x.gamme ? 'Ma production' : 'Mon explication'}"${deja ? ' disabled' : ''}>${deja ? esc(deja.t) : ''}</textarea>
       <div class="row acts"><span class="small muted ex-cpt">${deja ? 'Envoyé le ' + esc(deja.d) : '0 / 500'}</span>${deja ? `<button type="button" class="btn ghost small" data-x="ex-modif">Modifier</button>` : `<button type="button" class="btn small" data-x="ex-env">Envoyer à mon professeur</button>`}</div>
-      <div class="ex-auto"${deja ? '' : ' hidden'}><p class="small"><b>Je relis mon explication.</b></p>${(x.crit || []).map(c => `<label class="ex-c"><input type="checkbox"> ${nb(c)}</label>`).join('')}</div><div class="fb" hidden></div>`;
+      <div class="ex-auto"${deja ? '' : ' hidden'}><p class="small"><b>${x.gamme ? 'Je relis ma production.' : 'Je relis mon explication.'}</b></p>${(x.crit || []).map(c => `<label class="ex-c"><input type="checkbox"> ${nb(c)}</label>`).join('')}</div><div class="fb" hidden></div>`;
   }
   function guideHTML(x) {
     const ess = x.essais || [];
@@ -11036,6 +11105,7 @@ const LABO = (function () {
     if (t === 'rappel') e = { kind: 'choice', items: T.s.rappel };
     else if (t === 'bases') e = id[0] === 'g' ? T.s.bases.guide[+id.slice(1)] : { kind: 'choice', items: T.s.bases.items };
     else if (t === 'defi') e = T.s.defi[+id.slice(1)];
+    else if (t === 'gamme') e = { kind: 'explique', libre: true, items: [Object.assign({ libre: true, gamme: true }, T.s.gamme)] };
     else e = id[0] === 'm' ? T.s.manip[+id.slice(1)] : T.s.exos[+id.slice(1)];
     return { e, x: e.items[+ii], k: el.dataset.k, t };
   }
@@ -11473,12 +11543,12 @@ const LABO = (function () {
     }
     if (a === 'ex-env') {
       const ta = item.querySelector('.ex-txt'), txt = ta.value.replace(/\s+/g, ' ').trim().slice(0, 500);
-      if (txt.length < 15) { fb(item, false, `Écris au moins une phrase complète${NB}: la manipulation, ce que devient la phrase, ta conclusion.`); ta.focus(); return; }
+      if (txt.length < 15) { fb(item, false, x.gamme ? 'Écris au moins une phrase complète.' : `Écris au moins une phrase complète${NB}: la manipulation, ce que devient la phrase, ta conclusion.`); ta.focus(); return; }
       P.textes = P.textes || {}; P.textes[exCle(k)] = { t: txt, d: today(), q: plain(x.p).slice(0, 140) }; save();
       ta.disabled = true; item.querySelector('.ex-cpt').textContent = 'Envoyé le ' + today();
       b.outerHTML = '<button type="button" class="btn ghost small" data-x="ex-modif">Modifier</button>';
       item.querySelector('.ex-auto').hidden = false;
-      fb(item, true, `<strong>Envoyé.</strong> Ton professeur lira ton explication. Relis-la avec la liste ci-dessus, puis compare${NB}: ${x.x || ''}`);
+      fb(item, true, x.gamme ? `<strong>Envoyé.</strong> Ton professeur lira ta production. Relis-la avec la liste ci-dessus. Un exemple${NB}: ${x.x || ''}` : `<strong>Envoyé.</strong> Ton professeur lira ton explication. Relis-la avec la liste ci-dessus, puis compare${NB}: ${x.x || ''}`);
       noter(t, k, true);
     }
     if (a === 'ex-modif') { const ta = item.querySelector('.ex-txt'); ta.disabled = false; ta.focus(); b.outerHTML = '<button type="button" class="btn small" data-x="ex-env">Envoyer à mon professeur</button>'; }
@@ -12478,7 +12548,7 @@ ${erreursClasse(CACHE.data.eleves)}`);
     if (e.t === 'ceinture') { const c = ceintureDe(e.id), ec = (ECH.find(z => z[0] === c.ech) || [, c.ech])[1]; return `Ceinture ${esc(ec)} ${esc(c.nom)} ${e.etat === 'validee' ? 'validée' : 'réussie'}${e.score != null ? ` (${e.score}/${e.total})` : ''}`; }
     if (e.t === 'etape') { const c = /:([cd])$/.exec(e.id || ''); return `${c ? `Approfondissement${NB}: série ${c[1] === 'c' ? 'de consolidation' : 'défi'}` : `Parcours${NB}: étape ${e.done ? 'terminée' : 'commencée'}`}${e.score != null ? ` (${e.score}/${e.total})` : ''}${e.sec ? ', ' + duree(e.sec) : ''}`; }
     if (e.t === 'diagnostic') return 'Parcours' + NB + ': diagnostic fait';
-    if (e.t === 'explique') return `J’explique${NB}: ${e.q ? `<i>${esc(e.q)}</i> ` : ''}<span class="tb-expl">«${NNB}${esc(e.txt || '')}${NNB}»</span>`;
+    if (e.t === 'explique') return `${/:w\d/.test(e.id || '') ? 'Gamme d’écriture' : 'J’explique'}${NB}: ${e.q ? `<i>${esc(e.q)}</i> ` : ''}<span class="tb-expl">«${NNB}${esc(e.txt || '')}${NNB}»</span>`;
     if (e.t === 'exercice') return `Exercice «${NNB}${esc(e.id)}${NNB}»${e.ok != null ? `${NB}: ${e.ok}/${e.n}` : ''}`;
     if (e.t === 'lecon') return `Leçon «${NNB}${esc(e.id)}${NNB}»${e.done ? ' terminée' : ''}`;
     if (e.t === 'bilan') return `Bilan envoyé (${e.lots} lot${e.lots > 1 ? 's' : ''})`;
