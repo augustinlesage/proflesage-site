@@ -648,6 +648,15 @@ header.top h1{color:var(--ink)}
 .mark{border-color:var(--labo);background:var(--labo-soft);color:var(--labo)}
 .mark svg{display:block}
 
+/* Lot A (29/11/2026) : bouton « Écouter » (synthèse vocale) et option « Sans chronomètre » du Réflexe */
+.ecoute{display:inline-flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;margin:-3px 2px 0 4px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--icon);cursor:pointer;vertical-align:middle}
+.ecoute:hover,.ecoute:focus-visible{background:var(--soft)}
+.ecoute.lit{background:var(--acc-soft);color:var(--ink)}
+.cours>.ecoute:first-child{float:right;margin:0 0 4px 8px}
+.cart>.ecoute{position:absolute;top:4px;right:8px;margin:0}
+.rf-chrono{display:inline-flex;align-items:center;gap:6px;margin:6px 0;color:var(--muted);cursor:pointer}
+@media print{.ecoute{display:none}}
+
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
 .arr-card{display:flex;flex-direction:column;gap:12px;max-width:420px}

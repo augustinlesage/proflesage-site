@@ -652,6 +652,15 @@ header.top h1{color:var(--ink)}
 .mark{border-color:var(--labo);background:var(--labo-soft);color:var(--labo)}
 .mark svg{display:block}
 
+/* Lot A (29/11/2026) : bouton « Écouter » (synthèse vocale) et option « Sans chronomètre » du Réflexe */
+.ecoute{display:inline-flex;align-items:center;justify-content:center;flex:none;width:28px;height:28px;margin:-3px 2px 0 4px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--icon);cursor:pointer;vertical-align:middle}
+.ecoute:hover,.ecoute:focus-visible{background:var(--soft)}
+.ecoute.lit{background:var(--acc-soft);color:var(--ink)}
+.cours>.ecoute:first-child{float:right;margin:0 0 4px 8px}
+.cart>.ecoute{position:absolute;top:4px;right:8px;margin:0}
+.rf-chrono{display:inline-flex;align-items:center;gap:6px;margin:6px 0;color:var(--muted);cursor:pointer}
+@media print{.ecoute{display:none}}
+
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
 /* Réglages des élèves (25/11/2026) */
@@ -766,8 +775,9 @@ const MEMOS = `
 <tr><td>Déplacer</td><td>le <b>complément circonstanciel</b></td><td><i class="ct">Nous jouons <em class="fx">dans le jardin</em>.</i></td><td><i class="ct"><em class="fx">Dans le jardin</em>, nous jouons.</i></td></tr>
 <tr><td>Remplacer par un pronom</td><td>le <b>sujet</b>, le <b>COD</b>, le <b>COI</b></td><td><i class="ct"><em class="fx">Léa</em> regarde <em class="fx">la mer</em>.</i></td><td><i class="ct"><em class="fx">Elle la</em> regarde.</i></td></tr>
 <tr><td>Encadrer</td><td>le <b>sujet</b>, avec <b>c’est… qui</b><br>le <b>verbe conjugué</b>, avec <b>ne… pas</b></td><td><i class="ct">La vague déferle.</i><br><i class="ct">Il mange.</i></td><td><i class="ct"><em class="fx">C’est</em> la vague <em class="fx">qui</em> déferle.</i><br><i class="ct">Il <em class="fx">ne</em> mange <em class="fx">pas</em>.</i></td></tr>
-<tr><td>Questionner</td><td>« <b>qui est-ce qui ?</b> » (sujet), « <b>qu’est-ce que ?</b> » (COD), « <b>à qui ? de quoi ?</b> » (COI) ; éviter « quoi ? »</td><td><i class="ct">Julie regarde <em class="fx">la mer</em>.</i></td><td><i class="ct"><em class="fx">Qu’est-ce que</em> Julie regarde ? → <em class="fx">la mer</em></i></td></tr>
-</table></div></section>
+<tr><td>Ajouter</td><td>un <b>adjectif</b> (on peut ajouter <b>très</b> devant)<br>un <b>nom</b> (on peut ajouter un adjectif ou un complément)</td><td><i class="ct">Le chat noir dort.</i><br><i class="ct">Le chat dort.</i></td><td><i class="ct">Le chat <em class="fx">très</em> noir dort.</i><br><i class="ct">Le chat <em class="fx">gris</em> <em class="fx">de Léa</em> dort.</i></td></tr>
+</table></div>
+<p class="memo-note"><b>Astuce.</b> Poser une question (« <b>qui est-ce qui ?</b> » pour le sujet, « <b>qu’est-ce que ?</b> » pour le COD) aide à trouver un groupe, mais ne suffit pas pour prouver sa fonction : dans <i class="ct">Julie part <em class="fx">le matin</em>.</i>, le complément circonstanciel répond lui aussi à une question. Vérifie toujours avec une manipulation. Évite « quoi ? ».</p></section>
 
 <section><h2>Les natures des mots</h2>
 <div class="tw"><table>
@@ -1486,11 +1496,11 @@ NPARC.n6 = {
   ADD.P.push({
     id: '6-P2', titre: 'COD, COI, attribut du sujet', sub: 'Remplacer le complément par un pronom pour savoir s’il est direct ou indirect ; reconnaitre l’attribut après un verbe d’état.', notions: ['P07', 'P08'],
     bases: {
-      cours: '<p>Après le verbe, il y a souvent un groupe qui <b>complète</b> le verbe : <i>Je mange <b>une pomme</b>.</i></p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Léa regarde la télé.</i></p><ol><li>Je trouve le verbe : <i>regarde</i>.</li><li>Je demande : <i>Léa regarde quoi ?</i> <i>la télé</i>.</li><li>Il n’y a pas de petit mot (<i>à, de</i>) entre le verbe et le complément : c’est un <em class="fx">COD</em>, complément d’objet <b>direct</b>.</li></ol></div><p>S’il y a <i>à</i> ou <i>de</i> (<i>Léa parle <b>à</b> sa sœur</i>), c’est un <em class="fx">COI</em>, complément d’objet <b>indirect</b>.</p><p>Après <i>être, sembler, devenir, paraitre, rester</i>, le groupe dit <b>comment est le sujet</b> : <i>Léa est <b>contente</b>.</i> C’est un <b>attribut du sujet</b>.</p>',
+      cours: '<p>Après le verbe, il y a souvent un groupe qui <b>complète</b> le verbe : <i>Je mange <b>une pomme</b>.</i> Pour savoir quel complément c’est, on le <b>remplace par un pronom</b>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Léa regarde la télé.</i></p><ol><li>Je trouve le verbe : <i>regarde</i>.</li><li>Je remplace <i>la télé</i> par un pronom : <i>Léa <b>la</b> regarde.</i></li><li>Le pronom est <i>le, la, l’</i> ou <i>les</i> : c’est un <em class="fx">COD</em>, complément d’objet <b>direct</b>. Le verbe se construit sans préposition : <i>regarder quelque chose</i>.</li></ol></div><p>Si le pronom est <i>lui</i> ou <i>leur</i> (<i>Léa parle à sa sœur → Léa <b>lui</b> parle</i>), c’est un <em class="fx">COI</em>, complément d’objet <b>indirect</b> : le verbe se construit avec <i>à</i> (<i>parler à quelqu’un</i>).</p><p>Après <i>être, sembler, devenir, paraitre, rester</i>, le groupe dit <b>comment est le sujet</b> : <i>Léa est <b>contente</b>.</i> C’est un <b>attribut du sujet</b>.</p>',
       items: [
-        ['<i>Tom lit un livre.</i> Tom lit quoi ?', 'un livre', 'Le complément répond à la question <i>quoi ?</i> posée après le verbe.', ['Tom', 'un livre'], 'cod-coi'],
-        ['<i>Il écrit une lettre.</i> Le groupe <i>une lettre</i> est :', 'COD', 'Pas de petit mot après <i>écrit</i> : complément direct.', ['COD', 'COI'], 'cod-coi'],
-        ['<i>Tom parle à son ami.</i> Le groupe <i>à son ami</i> est :', 'COI', 'Il y a <i>à</i> entre le verbe et le complément : complément indirect.', ['COD', 'COI'], 'cod-coi'],
+        ['<i>Tom lit un livre.</i> On remplace <i>un livre</i> par un pronom :', 'Tom le lit.', '<i>un livre</i> devient <i>le</i> : c’est un complément direct, un COD.', ['Tom le lit.', 'Tom lui lit.'], 'pronom-compl'],
+        ['<i>Il écrit une lettre.</i> Le groupe <i>une lettre</i> est :', 'COD', '<i>Il <b>l’</b>écrit.</i> Le pronom <i>l’</i> remplace un complément direct.', ['COD', 'COI'], 'cod-coi'],
+        ['<i>Tom parle à son ami.</i> Le groupe <i>à son ami</i> est :', 'COI', '<i>Tom <b>lui</b> parle.</i> On dit <i>parler à quelqu’un</i> : complément indirect.', ['COD', 'COI'], 'cod-coi'],
         ['<i>Mon chat est gros.</i> Le mot <i>gros</i> dit :', 'comment est le chat', 'Après <i>est</i>, <i>gros</i> décrit le sujet : c’est un attribut du sujet.', ['ce que fait le chat', 'comment est le chat'], 'attribut']
       ]
     },
@@ -1509,12 +1519,12 @@ NPARC.n6 = {
         ] }
     ],
     rappel: [
-      ['Dans <i>Léa mange une pomme.</i>, quel groupe complète le verbe ?', 'une pomme', '<i>Léa mange quoi ? une pomme</i>.', ['Léa', 'mange', 'une pomme'], 'cod-coi'],
+      ['Dans <i>Léa mange une pomme.</i>, quel groupe complète le verbe ?', 'une pomme', 'On peut dire <i>Léa la mange</i> : <i>une pomme</i> complète le verbe.', ['Léa', 'mange', 'une pomme'], 'cod-coi'],
       ['Dans <i>Tom parle à son frère.</i>, le complément du verbe commence par…', 'une préposition', '<i>à</i> est une préposition.', ['une préposition', 'un déterminant', 'un adverbe'], 'cod-coi'],
       ['Dans <i>Le chat semble fatigué.</i>, le mot <i>fatigué</i> donne une information sur…', 'le sujet', 'C’est le chat qui est fatigué.', ['le sujet', 'le verbe', 'un lieu'], 'attribut']
     ],
     rappelVers: 'Si tu as manqué une question, relis le mémo « Les fonctions autour du verbe » dans les Mémos.',
-    observer: { obs: '<p>Compare.</p><ul><li><i>Léa mange <b>une pomme</b>.</i> → <i>Léa <b>la</b> mange.</i></li><li><i>Tom parle <b>à son frère</b>.</i> → <i>Tom <b>lui</b> parle.</i></li><li><i>Le chat semble <b>fatigué</b>.</i> → <i>Le chat <b>est</b> fatigué.</i></li></ul>', regle: '<p>Le complément qui suit directement le verbe se remplace par <i>le, la, les</i> : c’est le COD. Celui qui commence par <i>à</i> ou <i>de</i> se remplace par <i>lui, leur, en, y</i> : c’est le COI. Après <i>sembler</i>, on peut mettre <i>être</i> : <i>fatigué</i> est attribut du sujet.</p>' },
+    observer: { obs: '<p>Compare.</p><ul><li><i>Léa mange <b>une pomme</b>.</i> → <i>Léa <b>la</b> mange.</i></li><li><i>Tom parle <b>à son frère</b>.</i> → <i>Tom <b>lui</b> parle.</i></li><li><i>Le chat semble <b>fatigué</b>.</i> → <i>Le chat <b>est</b> fatigué.</i></li></ul>', regle: '<p>Le complément qui suit directement le verbe se remplace par <i>le, la, les</i> : c’est le COD. Celui que le verbe construit avec une préposition (<i>parler à quelqu’un</i>, <i>avoir besoin de quelque chose</i>) se remplace par <i>lui, leur, en, y</i> : c’est le COI. Après <i>sembler</i>, on peut mettre <i>être</i> : <i>fatigué</i> est attribut du sujet.</p>' },
     manip: [
       { kind: 'transformer', titre: 'Remplacer par un pronom', consigne: 'Récris la phrase en remplaçant le groupe souligné par un pronom : <i>le, la, l’, les, lui</i> ou <i>leur</i>.', err: 'pronom-compl',
         items: [
@@ -1583,6 +1593,14 @@ NPARC.n6 = {
           { p: '<i>Les hirondelles reviennent au printemps.</i>', r: 'Au printemps, les hirondelles reviennent.', x: '<i>au printemps</i> se déplace : CC de temps.' },
           { p: '<i>Mon chat dort sous le lit.</i>', r: 'Sous le lit, mon chat dort.', x: '<i>sous le lit</i> se déplace : CC de lieu.' },
           { p: '<i>Le match est annulé à cause de la pluie.</i>', r: 'À cause de la pluie, le match est annulé.|A cause de la pluie, le match est annulé.', x: '<i>à cause de la pluie</i> se déplace : CC de cause.' }
+        ] },
+      { kind: 'choice', titre: 'Supprimer pour vérifier', consigne: 'On a supprimé le groupe en gras. Lis la phrase qui reste : est-elle encore correcte et complète ? Si oui, le groupe est un complément circonstanciel.', options: ['CC : on peut le supprimer', 'pas un CC : on ne peut pas le supprimer'], err: 'cc-repere',
+        items: [
+          ['<i>Les enfants jouent <b>dans la cour</b>.</i> → <i>Les enfants jouent.</i>', 'CC : on peut le supprimer', 'La phrase reste correcte et garde son sens principal : <i>dans la cour</i> est un CC de lieu.'],
+          ['<i>Mon oncle habite <b>à Marseille</b>.</i> → <i>Mon oncle habite.</i>', 'pas un CC : on ne peut pas le supprimer', 'La phrase est incomplète : <i>habiter</i> demande un complément. <i>à Marseille</i> est un complément du verbe.'],
+          ['<i><b>Pendant les vacances</b>, Sami lit beaucoup.</i> → <i>Sami lit beaucoup.</i>', 'CC : on peut le supprimer', 'La phrase reste correcte : <i>pendant les vacances</i> est un CC de temps.'],
+          ['<i>Nina va <b>au collège</b>.</i> → <i>Nina va.</i>', 'pas un CC : on ne peut pas le supprimer', 'La phrase ne se dit pas : <i>aller</i> demande un complément de lieu. Ce n’est pas un CC.'],
+          ['<i>Le chien aboie <b>à cause du bruit</b>.</i> → <i>Le chien aboie.</i>', 'CC : on peut le supprimer', 'La phrase reste correcte : <i>à cause du bruit</i> est un CC de cause.']
         ] },
       { kind: 'etiqueter', titre: 'Temps, lieu ou cause ?', consigne: 'Glisse les étiquettes sur chaque complément circonstanciel.', labels: ['temps', 'lieu', 'cause'], err: 'cc-type',
         items: [
@@ -9931,6 +9949,37 @@ const LABO = (function () {
   const etoiles = (ok, total) => { const n = total ? Math.floor(5 * ok / total) : 0; return `<span class="etoiles" role="img" aria-label="${n} étoile${n > 1 ? 's' : ''} sur 5">${'★'.repeat(n)}<span class="v">${'☆'.repeat(5 - n)}</span></span>`; };
   const nomNotion = id => { const n = (window.NOTIONS_LABO || {})[id]; return n ? n.nom : id; };
 
+  /* ---------- Lecture à voix haute (lot A, 29/11/2026) : bouton « Écouter » sur les consignes, les questions et les cours ----------
+     synthèse vocale du navigateur, voix française ; rien ne s’affiche si le navigateur ne sait pas lire */
+  const TTS = typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
+  let voixFr = null;
+  const choisirVoix = () => { const v = TTS ? speechSynthesis.getVoices() : []; voixFr = v.find(x => /^fr[-_]FR/i.test(x.lang)) || v.find(x => /^fr/i.test(x.lang)) || null; };
+  if (TTS) { choisirVoix(); if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', choisirVoix); }
+  const EC = TTS ? `<button type="button" class="ecoute" data-x="ecouter" aria-label="Écouter" title="Écouter" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button>` : '';
+  /* texte lu : la question (ou le cours) puis les réponses proposées ; les trous sont lus « blanc » */
+  function texteLu(b) {
+    const c = (b.closest('.item') || b.parentElement).cloneNode(true);
+    c.querySelectorAll('.ecoute, .fb, .n, .etq-slot, .etq-banc, svg, .row, .acts, kbd, .cart-l, [hidden]').forEach(x => x.remove());
+    c.querySelectorAll('.opts').forEach(o => { const t = [...o.querySelectorAll('.opt')].map(x => x.textContent.trim()); o.textContent = t.length ? '. Réponses possibles. ' + t.join(', ou ') + '.' : ''; });
+    c.querySelectorAll('input').forEach(i => i.replaceWith(' blanc '));
+    c.querySelectorAll('.grp, li, p, .etq').forEach(g => g.append(' '));
+    return c.textContent.replace(/→/g, ' devient ').replace(/_{2,}/g, ' blanc ').replace(/…/g, ' ').replace(/\s+/g, ' ').replace(/\s*:\s*\./g, '.').replace(/\.,/g, ',').replace(/([.!?])\s*\./g, '$1').trim();
+  }
+  function lire(b) {
+    if (!TTS) return;
+    const deja = b.classList.contains('lit');
+    speechSynthesis.cancel();
+    document.querySelectorAll('.ecoute.lit').forEach(x => { x.classList.remove('lit'); x.setAttribute('aria-pressed', 'false'); });
+    if (deja) return;
+    const u = new SpeechSynthesisUtterance(texteLu(b));
+    u.lang = 'fr-FR'; if (voixFr) u.voice = voixFr; u.rate = .9;
+    const fin = () => { b.classList.remove('lit'); b.setAttribute('aria-pressed', 'false'); };
+    u.onend = fin; u.onerror = fin;
+    b.classList.add('lit'); b.setAttribute('aria-pressed', 'true');
+    speechSynthesis.speak(u);
+  }
+  if (TTS) window.addEventListener('hashchange', () => speechSynthesis.cancel());
+
   function logErr(type, ex) {
     if (!type) return;
     const e = P.err[type] || { n: 0 };
@@ -10010,7 +10059,7 @@ const LABO = (function () {
     const intro = sortie ? `${Q.length} questions, une par étape, pour mesurer ce que tu as appris depuis le début du parcours. Ce n’est pas noté.` : `${Q.length} questions pour savoir où tu en es, notion par notion. Ce n’est pas noté${NB}: réponds « ${NSP} » plutôt que de répondre au hasard.`;
     return `${crumbs(`<a href="#parcours-${pid}">${esc(p.titre)}</a>`, sortie ? 'Diagnostic de sortie' : 'Diagnostic')}
     <div class="page-h"><h2>${sortie ? 'Diagnostic de sortie' : 'Diagnostic'} · ${esc(p.titre)}</h2><p>${intro}</p></div>
-    <div class="exo" id="n-diag" data-pid="${pid}"${sortie ? ' data-sortie="1"' : ''}>${Q.map((q, i) => `<div class="item diag-q" data-i="${i}"><p class="q"><span class="n">${i + 1}.</span><span>${fmt(q.q)}</span></p>
+    <div class="exo" id="n-diag" data-pid="${pid}"${sortie ? ' data-sortie="1"' : ''}>${Q.map((q, i) => `<div class="item diag-q" data-i="${i}"><p class="q"><span class="n">${i + 1}.</span>${EC}<span>${fmt(q.q)}</span></p>
       <div class="opts">${q.o.concat(NSP).map(o => `<button type="button" class="opt" data-x="d-rep" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><div class="fb" hidden></div></div>`).join('')}</div>
     <div class="row"><button class="btn" type="button" data-x="d-ok" disabled id="n-d-ok">Voir mes résultats</button><span class="small muted" id="n-d-reste">${Q.length} questions sans réponse</span></div>
     <div id="n-d-res"></div>`;
@@ -10027,13 +10076,13 @@ const LABO = (function () {
     const r = roles(pid);
     const sec = (id, titre, html) => html ? `<section class="n-sec" id="sec-${id}"><h3 class="n-sec-h"><span class="n-sec-no">${SECS.findIndex(x => x[0] === id) + 1}</span>${titre}</h3>${html}</section>` : '';
     const rappel = s.rappel && s.rappel.length ? exo({ kind: 'choice', titre: 'Ce que tu sais déjà', consigne: 'Trois questions sur ce que tu as appris avant. Si tu en manques, relis le mémo indiqué avant de continuer.', items: s.rappel }, 'rappel', 0) + (s.rappelVers ? `<p class="small muted">${nb(s.rappelVers)}</p>` : '') : '';
-    const O = s.observer, obs = (O ? (typeof O === 'string' ? `<div class="cours n-obs">${nb(O)}</div>` : `<div class="cart cart-obs cours"><span class="cart-l">J’observe</span>${nb(O.obs)}</div><div class="cart cart-regle cours"><span class="cart-l">Je déduis la règle</span>${nb(O.regle)}</div>`) : '') + (s.manip || []).map((e, ei) => exo(e, 'main', 'm' + ei)).join('');
-    const ret = s.retenir ? `<div class="cours memos n-ret">${nb(s.retenir)}</div>` : '';
+    const O = s.observer, obs = (O ? (typeof O === 'string' ? `<div class="cours n-obs">${nb(O)}</div>` : `<div class="cart cart-obs cours"><span class="cart-l">J’observe</span>${EC}${nb(O.obs)}</div><div class="cart cart-regle cours"><span class="cart-l">Je déduis la règle</span>${EC}${nb(O.regle)}</div>`) : '') + (s.manip || []).map((e, ei) => exo(e, 'main', 'm' + ei)).join('');
+    const ret = s.retenir ? `<div class="cours memos n-ret">${EC}${nb(s.retenir)}</div>` : '';
     const ex = (s.exos || []).map((e, ei) => exo(e, 'main', 'e' + ei)).join('');
     const rf = s.reflexe ? reflexeHTML(s) : '';
     /* deux couches pour les classes hétérogènes : reprendre les bases du cycle 3 / aller plus loin */
     const role = r && r[s.id];
-    const bases = s.bases ? `<details class="card n-couche n-bases"${role === 'travail' ? ' open' : ''}><summary><b>Je reprends les bases</b><span class="small muted">${role === 'travail' ? 'conseillé pour toi avant le rappel' : 'si tu veux tout reprendre depuis le début'}</span></summary><div class="cours">${nb(s.bases.cours)}</div>${exo({ kind: 'choice', titre: 'Pour vérifier', consigne: 'Des questions très simples, une chose à la fois.', items: s.bases.items }, 'bases', 'b0')}</details>` : '';
+    const bases = s.bases ? `<details class="card n-couche n-bases"${role === 'travail' ? ' open' : ''}><summary><b>Je reprends les bases</b><span class="small muted">${role === 'travail' ? 'conseillé pour toi avant le rappel' : 'si tu veux tout reprendre depuis le début'}</span></summary><div class="cours">${EC}${nb(s.bases.cours)}</div>${exo({ kind: 'choice', titre: 'Pour vérifier', consigne: 'Des questions très simples, une chose à la fois.', items: s.bases.items }, 'bases', 'b0')}</details>` : '';
     const defi = s.defi ? `<details class="card n-couche n-defi"${role === 'acquis' ? ' open' : ''}><summary><b>Défi</b><span class="small muted">${role === 'acquis' ? 'pour toi : tu maitrises déjà cette notion' : 'pour aller plus loin, quand tu as fini'}</span></summary>${s.defi.map((x, xi) => exo(x, 'defi', 'd' + xi)).join('')}</details>` : '';
     const lots = ((s.loin || {}).lots || []).map(id => lotPourNiveau(id, NIVP[pid] || S.niveau) || DECKS.find(d => d.id === id || d.base === id)).filter(Boolean);
     const ap = (AP[pid] || {})[s.id] || {};
@@ -10051,8 +10100,8 @@ const LABO = (function () {
   /* un exercice ; t = 'main' ou 'rappel' (compté à part) ; id = identifiant dans l’étape */
   function exo(e, t, id) {
     const C = T[t];
-    const head = `<div class="exo-h">${t === 'rappel' ? '' : `<span class="no">${e.kind === 'choice' || e.kind === 'input' ? 'Exercice' : 'Manipulation'}</span>`}<h3>${nb(e.titre)}</h3></div>${e.consigne ? `<p class="consigne">${nb(e.consigne)}</p>` : ''}`;
-    const it = (ii, inner) => { C.total++; return `<div class="item" data-t="${t}" data-k="${id}-${ii}"><p class="q"><span class="n">${ii + 1}.</span>${inner}</div>`; };
+    const head = `<div class="exo-h">${t === 'rappel' ? '' : `<span class="no">${e.kind === 'choice' || e.kind === 'input' ? 'Exercice' : 'Manipulation'}</span>`}<h3>${nb(e.titre)}</h3></div>${e.consigne ? `<p class="consigne">${nb(e.consigne)}${EC}</p>` : ''}`;
+    const it = (ii, inner) => { C.total++; return `<div class="item" data-t="${t}" data-k="${id}-${ii}"><p class="q"><span class="n">${ii + 1}.</span>${EC}${inner}</div>`; };
     const grp = (g, ii, cls) => g.map((x, gi) => `<button type="button" class="grp ${cls || ''}" data-x="grp" data-g="${gi}">${nb(x)}</button>`).join('');
     let items = '';
     if (e.kind === 'choice') items = e.items.map((x, ii) => it(ii, `<span>${fmt(x[0])}</span></p><div class="opts">${(x[3] || e.options).map(o => `<button type="button" class="opt" data-x="choix" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><div class="fb" hidden></div>`)).join('');
@@ -10104,22 +10153,33 @@ const LABO = (function () {
   let R = null;
   /* flèches du clavier : ← 1re réponse, → 2e, ↓ 3e, ↑ 4e ; Entrée lance ou relance la série */
   const RF_K = [['ArrowLeft', '←'], ['ArrowRight', '→'], ['ArrowDown', '↓'], ['ArrowUp', '↑']];
+  /* cible de temps selon le diagnostic (lot A) : ×1,5 si la notion est à travailler, ×0,75 si elle est acquise ;
+     « Sans chronomètre » : réglage de l’appareil (localStorage), le temps n’est ni affiché ni exigé */
+  const rfSansChrono = v => { try { if (v === undefined) return localStorage.getItem('labo.rf.sansChrono') === '1'; localStorage.setItem('labo.rf.sansChrono', v ? '1' : '0'); } catch (e) { } return !!v; };
+  function rfCible(s) {
+    const base = s.reflexe.cible || 40, r = roles(T.pid), role = r && r[s.id];
+    return role === 'travail' ? Math.round(base * 1.5) : role === 'acquis' ? Math.round(base * .75) : base;
+  }
+  const rfConsigne = s => `${nb(s.reflexe.consigne)} ${rfSansChrono() ? `Dix questions, à ton rythme${NB}: vise 10/10.` : `Dix questions, le plus vite possible${NB}: vise 10/10 en moins de ${rfCible(s)} secondes.`}`;
   function reflexeHTML(s) {
     const pr = P.prog[key(T.pid, s)] || {}, b = pr.reflexe;
-    return `<p class="consigne">${nb(s.reflexe.consigne)} Dix questions, le plus vite possible${NB}: vise 10/10 en moins de ${s.reflexe.cible || 40} secondes.</p>
+    return `<p class="consigne" id="rf-consigne">${rfConsigne(s)}</p>
+      <label class="small rf-chrono"><input type="checkbox" data-x="rf-chrono"${rfSansChrono() ? ' checked' : ''}> Sans chronomètre</label>
       ${b ? `<p class="small muted">Ton meilleur score${NB}: ${b[0]}/10 en ${b[1]} s.</p>` : ''}<div id="rf"><button type="button" class="btn" data-x="rf-go">Lancer la série</button></div>`;
   }
   function rfQuestion() {
     const q = R.items[R.i];
-    document.getElementById('rf').innerHTML = `<div class="rf-box"><div class="rf-top"><span>${R.i + 1}/10</span><span id="rf-t">${Math.round((Date.now() - R.t0) / 1000)} s</span></div><p class="rf-q">${fmt(q[0])}</p><div class="opts">${(q[2] || T.s.reflexe.options).map((o, j) => `<button type="button" class="opt" data-x="rf-rep" data-v="${esc(o)}">${RF_K[j] ? `<kbd class="rf-k" aria-hidden="true">${RF_K[j][1]}</kbd>` : ''}${nb(o)}</button>`).join('')}</div><p class="small muted rf-aide">Au clavier${NB}: les flèches choisissent la réponse.</p></div>`;
+    document.getElementById('rf').innerHTML = `<div class="rf-box"><div class="rf-top"><span>${R.i + 1}/10</span>${R.libre ? '' : `<span id="rf-t">${Math.round((Date.now() - R.t0) / 1000)} s</span>`}</div><p class="rf-q">${fmt(q[0])}</p><div class="opts">${(q[2] || T.s.reflexe.options).map((o, j) => `<button type="button" class="opt" data-x="rf-rep" data-v="${esc(o)}">${RF_K[j] ? `<kbd class="rf-k" aria-hidden="true">${RF_K[j][1]}</kbd>` : ''}${nb(o)}</button>`).join('')}</div><p class="small muted rf-aide">Au clavier${NB}: les flèches choisissent la réponse.</p></div>`;
   }
   function rfFin() {
     clearInterval(R.tick);
     const sec = Math.round((Date.now() - R.t0) / 1000), k = key(T.pid, T.s), pr = P.prog[k] || (P.prog[k] = {});
     const b = pr.reflexe; if (!b || R.ok > b[0] || (R.ok === b[0] && sec < b[1])) pr.reflexe = [R.ok, sec];
     save();
-    const cible = T.s.reflexe.cible || 40;
-    document.getElementById('rf').innerHTML = `<div class="result"><span class="big">${R.ok}/10 <span class="small muted">en ${sec} s</span></span><p style="margin:0">${R.ok === 10 && sec <= cible ? 'Réflexe acquis.' : R.ok >= 8 ? 'Presque automatique. Recommence pour gagner en vitesse.' : 'Relis le mémo, puis recommence.'}</p>${R.faux.length ? `<ul class="small">${R.faux.map(f => `<li>${fmt(f[0])} → <b>${nb(f[1])}</b></li>`).join('')}</ul>` : ''}<div class="row"><button type="button" class="btn" data-x="rf-go">Recommencer</button></div></div>`;
+    const cible = rfCible(T.s);
+    const msg = R.libre ? (R.ok === 10 ? 'Tout juste. Quand tu te sens prêt, essaie avec le chronomètre.' : R.ok >= 8 ? 'Presque. Recommence pour avoir tout juste.' : 'Relis le mémo, puis recommence.')
+      : R.ok === 10 && sec <= cible ? 'Réflexe acquis.' : R.ok >= 8 ? 'Presque automatique. Recommence pour gagner en vitesse.' : 'Relis le mémo, puis recommence.';
+    document.getElementById('rf').innerHTML = `<div class="result"><span class="big">${R.ok}/10${R.libre ? '' : ` <span class="small muted">en ${sec} s</span>`}</span><p style="margin:0">${msg}</p>${R.faux.length ? `<ul class="small">${R.faux.map(f => `<li>${fmt(f[0])} → <b>${nb(f[1])}</b></li>`).join('')}</ul>` : ''}<div class="row"><button type="button" class="btn" data-x="rf-go">Recommencer</button></div></div>`;
   }
 
   /* ---------- Approfondissement (lot 5) : deux séries par étape, consolidation (c) et défi (d) ---------- */
@@ -10266,6 +10326,8 @@ const LABO = (function () {
   document.addEventListener('click', ev => {
     const b = ev.target.closest('[data-x]'); if (!b || !b.closest('#vue')) return;
     const a = b.dataset.x;
+    if (a === 'ecouter') { lire(b); return; }
+    if (a === 'rf-chrono') { rfSansChrono(b.checked); const c = document.getElementById('rf-consigne'); if (c) c.innerHTML = rfConsigne(T.s); return; }
     if (a === 'd-rep') {
       const q = b.closest('.diag-q'), i = Number(q.dataset.i); if (q.dataset.done) return;
       q.querySelectorAll('.opt').forEach(o => o.classList.toggle('ok', o === b)); diagRep[i] = b.dataset.v;
@@ -10298,7 +10360,7 @@ const LABO = (function () {
     if (a === 'refaire') { LABO.route(); window.scrollTo(0, 0); return; }
     if (a === 'ap-niv') { apPid = b.dataset.p; LABO.route(); return; }
     if (a === 'rf-go') {
-      const src = T.s.reflexe.items; R = { items: shuffle(src.slice()).slice(0, 10), i: 0, ok: 0, faux: [], t0: Date.now() };
+      const src = T.s.reflexe.items; R = { items: shuffle(src.slice()).slice(0, 10), i: 0, ok: 0, faux: [], t0: Date.now(), libre: rfSansChrono() };
       R.tick = setInterval(() => { const t = document.getElementById('rf-t'); if (t) t.textContent = Math.round((Date.now() - R.t0) / 1000) + ' s'; else clearInterval(R.tick); }, 500);
       rfQuestion(); return;
     }
