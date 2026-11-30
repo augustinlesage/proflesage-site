@@ -476,6 +476,7 @@ html.fle[data-theme="dark"]:not(.dys){--paper:#211d15;--sheet:#2c271d;--soft:#3a
 html.dys .carte-fle{background:var(--sheet)}
 /* parcours « Socle du cycle 3 » : fond vert d'eau, placé avant la 6ᵉ (Augustin, 30/11/2026) */
 .carte-socle:not(.x){background:#e6f1ed;border-color:#bcd7cd}
+.grid2>.carte-socle{grid-column:1;grid-row:1}.grid2>.carte-fle{grid-column:1;grid-row:2} /* FLE sous le socle, première colonne (30/11/2026) */
 :root[data-theme="dark"] .carte-socle{background:#1e2c29;border-color:#35514a}
 html.dys .carte-socle{background:var(--sheet)}
 /* cartouches « J’observe » et « Je déduis la règle » (Augustin, 22/11/2026) */
@@ -28992,7 +28993,8 @@ const LABO = (function () {
   const crumbs = (...c) => `<nav class="crumbs" aria-label="Fil d’Ariane"><a href="#parcours">Parcours</a>${c.map(x => ` › ${x}`).join('')}</nav>`;
   function cartes() {
     const conseil = 'n' + S.niveau;
-    return ORDRE.filter(pid => NP[pid]).map(pid => {
+    /* page Parcours : le socle, puis le FLE en dessous, avant les niveaux (Augustin, 30/11/2026) */
+    return ['n0', 'nfle'].concat(ORDRE.filter(q => q !== 'n0' && q !== 'nfle')).filter(pid => NP[pid]).map(pid => {
       const p = NP[pid], pr = p.enPreparation ? null : progres(pid), d = p.enPreparation ? null : diagFait(pid);
       const btn = p.enPreparation ? `<a class="btn ghost small" href="#parcours-${pid}">En préparation</a>`
         : `<a class="btn small" href="${d || pr.done ? `#etape-${pid}-${premiereAFaire(pid)}` : `#diag-${pid}`}">${pr.done ? 'Reprendre' : d ? 'Commencer mon parcours' : 'Faire le diagnostic'}</a><a class="btn ghost small" href="#parcours-${pid}">Voir le plan</a>`;
