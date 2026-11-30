@@ -731,6 +731,19 @@ html.dys .tri-carte.ok,html.dys .opt.sel{border-width:3px;background:var(--sheet
 .n-texte-c p.n-texte-s{text-indent:0;margin-top:10px}
 .n-texte-c p.vers{text-indent:0;line-height:1.75}
 
+/* cours « Je reprends les bases » : lisibilité (variantes A et D, 30/11/2026) */
+.cours-bases{font-size:1.06rem;line-height:1.65;max-width:66ch}
+.cours-bases>p:first-of-type{font-size:1.14rem;line-height:1.5}
+.cours-bases>p{margin:0 0 12px}
+.cours-bases .ex-resolu{padding:12px 14px;margin:12px 0 16px}
+.cours-bases .ex-resolu>p{margin:0 0 8px}
+ol.pas{list-style:none;counter-reset:pas;padding:0;margin:0;display:grid;gap:10px}
+ol.pas>li{counter-increment:pas;position:relative;padding-left:2.6rem;min-height:1.9rem;margin:0}
+ol.pas>li::before{content:counter(pas);position:absolute;left:0;top:-.05rem;width:1.9rem;height:1.9rem;box-sizing:border-box;border-radius:50%;background:var(--sheet);border:1px solid var(--line);display:grid;place-items:center;font-weight:600;font-size:.92rem;line-height:1}
+ol.pas>li[hidden]{display:none}
+.pas-btns{margin:12px 0 0;align-items:center;gap:8px;flex-wrap:wrap}
+.pas-btns [hidden]{display:none}
+
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
 .arr-card{display:flex;flex-direction:column;gap:12px;max-width:420px}

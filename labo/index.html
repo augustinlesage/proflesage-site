@@ -735,6 +735,19 @@ html.dys .tri-carte.ok,html.dys .opt.sel{border-width:3px;background:var(--sheet
 .n-texte-c p.n-texte-s{text-indent:0;margin-top:10px}
 .n-texte-c p.vers{text-indent:0;line-height:1.75}
 
+/* cours « Je reprends les bases » : lisibilité (variantes A et D, 30/11/2026) */
+.cours-bases{font-size:1.06rem;line-height:1.65;max-width:66ch}
+.cours-bases>p:first-of-type{font-size:1.14rem;line-height:1.5}
+.cours-bases>p{margin:0 0 12px}
+.cours-bases .ex-resolu{padding:12px 14px;margin:12px 0 16px}
+.cours-bases .ex-resolu>p{margin:0 0 8px}
+ol.pas{list-style:none;counter-reset:pas;padding:0;margin:0;display:grid;gap:10px}
+ol.pas>li{counter-increment:pas;position:relative;padding-left:2.6rem;min-height:1.9rem;margin:0}
+ol.pas>li::before{content:counter(pas);position:absolute;left:0;top:-.05rem;width:1.9rem;height:1.9rem;box-sizing:border-box;border-radius:50%;background:var(--sheet);border:1px solid var(--line);display:grid;place-items:center;font-weight:600;font-size:.92rem;line-height:1}
+ol.pas>li[hidden]{display:none}
+.pas-btns{margin:12px 0 0;align-items:center;gap:8px;flex-wrap:wrap}
+.pas-btns [hidden]{display:none}
+
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
 /* Réglages des élèves (25/11/2026) */
@@ -19557,6 +19570,14 @@ const LABO = (function () {
   let voixFr = null;
   const choisirVoix = () => { const v = TTS ? speechSynthesis.getVoices() : []; voixFr = v.find(x => /^fr[-_]FR/i.test(x.lang)) || v.find(x => /^fr/i.test(x.lang)) || null; };
   if (TTS) { choisirVoix(); if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', choisirVoix); }
+  /* mise en page des cours « bases » : variante A (méthode numérotée visible) quand l’exemple résolu a 2 étapes,
+     variante D (une étape à la fois, l’élève avance) dès 3 étapes. */
+  const pasAPas = h => h.replace(/(<div class="ex-resolu">[\s\S]*?)<ol>([\s\S]*?)<\/ol>/g, (t, avant, l) => {
+    if (/<[ou]l[\s>]/.test(l)) return t;
+    const li = l.match(/<li>[\s\S]*?<\/li>/g) || [];
+    if (li.length < 3) return `${avant}<ol class="pas">${l}</ol>`;
+    return `${avant}<ol class="pas pas-d" aria-live="polite">${li.map((x, k) => k ? x.replace('<li>', '<li hidden>') : x).join('')}</ol><div class="row pas-btns"><button type="button" class="btn small" data-x="pas-suite">Étape suivante</button><button type="button" class="btn ghost small" data-x="pas-reprendre" hidden>Recommencer</button><span class="small muted pas-cpt">Étape 1 sur ${li.length}</span></div>`;
+  });
   const EC = TTS ? `<button type="button" class="ecoute" data-x="ecouter" aria-label="Écouter" title="Écouter" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button>` : '';
   /* texte lu : la question (ou le cours) puis les réponses proposées ; les trous sont lus « blanc » */
   function texteLu(b) {
@@ -19723,7 +19744,7 @@ const LABO = (function () {
     const gm = s.gamme ? exo(Object.assign({ kind: 'explique', libre: true, titre: s.gamme.titre || 'J’écris', consigne: 'Une courte production pour utiliser ce que tu as appris. Elle est envoyée à ton professeur.' }, { items: [Object.assign({ libre: true, gamme: true }, s.gamme)] }), 'gamme', 'w0') : '';
     /* deux couches pour les classes hétérogènes : reprendre les bases du cycle 3 / aller plus loin */
     const role = r && r[s.id];
-    const bases = s.bases ? `<details class="card n-couche n-bases"${ch === 'bases' ? ' open' : ''}><summary><b>Je reprends les bases</b><span class="small muted">${ch === 'bases' ? 'ton chemin commence ici' : 'si tu veux tout reprendre depuis le début'}</span></summary><div class="cours">${EC}${nb(s.bases.cours)}</div>${(s.bases.guide || []).map((g, gi) => exo(g, 'bases', 'g' + gi)).join('')}${exo({ kind: 'choice', titre: 'Pour vérifier', consigne: 'Des questions très simples, une chose à la fois.', items: s.bases.items }, 'bases', 'b0')}</details>` : '';
+    const bases = s.bases ? `<details class="card n-couche n-bases"${ch === 'bases' ? ' open' : ''}><summary><b>Je reprends les bases</b><span class="small muted">${ch === 'bases' ? 'ton chemin commence ici' : 'si tu veux tout reprendre depuis le début'}</span></summary><div class="cours cours-bases">${EC}${pasAPas(nb(s.bases.cours))}</div>${(s.bases.guide || []).map((g, gi) => exo(g, 'bases', 'g' + gi)).join('')}${exo({ kind: 'choice', titre: 'Pour vérifier', consigne: 'Des questions très simples, une chose à la fois.', items: s.bases.items }, 'bases', 'b0')}</details>` : '';
     const defi = s.defi ? `<details class="card n-couche n-defi" id="n-defi"${ch === 'defi' ? ' open' + ((P.prog[key(pid, s)] || {}).ctl ? '' : ' hidden') : ''}><summary><b>Défi</b><span class="small muted">${ch === 'defi' ? 'ton chemin${NB}: tu as réussi le contrôle' : 'pour aller plus loin, quand tu as fini'}</span></summary>${s.defi.map((x, xi) => exo(x, 'defi', 'd' + xi)).join('')}</details>` : '';
     const lots = ((s.loin || {}).lots || []).map(id => lotPourNiveau(id, NIVP[pid] || S.niveau) || DECKS.find(d => d.id === id || d.base === id)).filter(Boolean);
     const ap = (AP[pid] || {})[s.id] || {};
@@ -20070,6 +20091,16 @@ const LABO = (function () {
     const b = ev.target.closest('[data-x]'); if (!b || !b.closest('#vue')) return;
     const a = b.dataset.x;
     if (a === 'ecouter') { lire(b); return; }
+    if (a === 'pas-suite' || a === 'pas-reprendre') {
+      const z = b.closest('.ex-resolu'), L = [...z.querySelectorAll('.pas-d > li')];
+      let i = a === 'pas-reprendre' ? 0 : Math.min(L.findIndex(x => x.hidden) < 0 ? L.length - 1 : L.findIndex(x => x.hidden), L.length - 1);
+      L.forEach((x, k) => { x.hidden = k > i; });
+      const fin = i >= L.length - 1, s2 = z.querySelector('[data-x="pas-suite"]');
+      s2.disabled = fin; s2.textContent = fin ? 'Fini' : 'Étape suivante';
+      z.querySelector('[data-x="pas-reprendre"]').hidden = i === 0;
+      z.querySelector('.pas-cpt').textContent = `Étape ${i + 1} sur ${L.length}`;
+      return;
+    }
     if (a === 'hyp') {
       const h = document.getElementById('n-hyp'), ok = b.dataset.j === h.dataset.r;
       if (ok) { b.classList.add('ok'); hypVoir('<strong>C’est bien ça.</strong> Lis la règle qui le dit avec précision.', true); return; }
