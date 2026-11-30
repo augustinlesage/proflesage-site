@@ -174,13 +174,15 @@ const RAIL_AUTO = 1180, TIROIR = 600;
 /* Sur les autres pages du site (Lire au collège, Laboratoire, Les mots nouveaux), le menu est toujours réduit à l’ouverture :
    le bouton l’agrandit pour la visite en cours seulement, rien n’est mémorisé */
 const APPS = !!window.CLASSE_BASE; let railApps = "1";
-const SOURIS = matchMedia("(hover:hover) and (pointer:fine)");
+const SOURIS = matchMedia("(any-hover:hover) and (any-pointer:fine)");
+/* certains navigateurs (Safari) n’annoncent pas toujours la souris : le premier mouvement de souris réel suffit */
+let sourisVue = false;
 function etatRail(){ if(APPS) return railApps; let v=null; try{ v = localStorage.getItem("classe.rail"); }catch(e){} return v; }
 function appliquerRail(){
   const w = innerWidth, v = etatRail(), side = document.getElementById("side");
   const on = w > TIROIR && (v==="1" || (v===null && w <= RAIL_AUTO));
   /* à la souris, la barre réduite est cachée et apparait au survol ; sur écran tactile, on garde les icônes (un appui déplie le menu) */
-  const survol = on && SOURIS.matches;
+  const survol = on && (sourisVue || SOURIS.matches);
   document.documentElement.classList.toggle("cn-rail", on);
   document.documentElement.classList.toggle("cn-survol", survol);
   if(side && (!on || survol !== side._survol)) side.classList.remove("deploye");
@@ -217,6 +219,9 @@ function initRail(){
   document.addEventListener("keydown", ev=>{ if(ev.key==="Escape") side.classList.remove("deploye"); });
   addEventListener("resize", appliquerRail);
   if(SOURIS.addEventListener) SOURIS.addEventListener("change", appliquerRail);
+  const vuSouris = ev=>{ if(ev.pointerType && ev.pointerType !== "mouse") return; if(!sourisVue){ sourisVue = true; appliquerRail(); }
+    removeEventListener("pointermove", vuSouris); removeEventListener("mousemove", vuSouris); };
+  addEventListener(window.PointerEvent ? "pointermove" : "mousemove", vuSouris, {passive:true});
   appliquerRail();
 }
 
