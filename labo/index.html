@@ -10698,7 +10698,7 @@ window.NPARC = window.NPARC || {};
   const D = {
     '6-P2': {
       texte: [
-        { kind: 'choice', titre: 'Dans le texte', consigne: 'Ces phrases viennent du texte du module. Quelle est la fonction du groupe en gras ? Fais la manipulation avant de répondre.', options: ['COD', 'COI', 'attribut du sujet'], items: [
+        { kind: 'choice', titre: 'Dans le texte', consigne: 'Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Quelle est la fonction du groupe en gras ? Fais la manipulation avant de répondre.', options: ['COD', 'COI', 'attribut du sujet'], items: [
           ['<i>Sa mère en était **folle**.</i>', 'attribut du sujet', 'On peut remplacer <i>était</i> par <i>semblait</i> : <i>folle</i> désigne la mère. C’est un <b>attribut du sujet</b>.', null, 'cod-coi'],
           ['<i>Elle rencontra **compère le Loup**.</i>', 'COD', 'On peut dire <i>Elle <b>le</b> rencontra</i> : c’est un <b>COD</b>.', null, 'cod-coi'],
           ['<i>Il **lui** demanda où elle allait.</i>', 'COI', '<i>lui</i> remplace <i>à la petite fille</i> : on demande <b>à</b> quelqu’un. C’est un <b>COI</b>.', null, 'cod-coi'],
@@ -10732,6 +10732,1888 @@ window.NPARC = window.NPARC || {};
     if (d.texte) { s.exos = d.texte.concat(s.exos || []); s.avecTexte = true; }
     if (d.defi) s.defi = (s.defi || []).concat(d.defi);
     if (d.gamme && !s.gamme) s.gamme = d.gamme;
+  });
+})();
+
+;
+/* Laboratoire — lot D3 étendu (30/11/2026) : texte du module (affiché dans la gamme d’écriture), exercice « Dans le texte »,
+   défis de production (réécrire, piéger, corriger une copie) et gamme d’écriture pour toutes les étapes. Généré par gen_lotd/gen.py.
+   Textes sans source : écrits pour le Laboratoire de la langue (M. Lesage, enseignant de français), licence CC BY-NC-SA 4.0. */
+(function () {
+  const NP = window.NPARC || {}, ETAPES = {}, MODULE = {};
+  Object.keys(NP).forEach(function (p) { (NP[p].modules || []).forEach(function (m) { m.steps.forEach(function (s) { ETAPES[s.id] = s; MODULE[s.id] = m; }); }); });
+  const TEXTES = {
+ "6-V1": {
+  "titre": "Le grenier",
+  "html": "<p>Ce soir-là, Lina monta au grenier de sa grand-mère. Elle poussa la vieille porte, qui grinça. Il faisait sombre et une odeur de poussière flottait dans l’air. Soudain, elle aperçut une malle couverte de toiles d’araignée. Elle s’approcha et souleva le couvercle.</p><p>— Grand-mère, viens voir ! cria-t-elle. Il y a des lettres et une boite en fer.</p><p>La vieille dame monta lentement l’escalier.</p><p>— Ne touche à rien, s’il te plait, répondit-elle. Ces lettres, je les ai écrites quand j’avais ton âge. J’aimerais bien les relire avec toi.</p><p>Elles s’assirent sur le plancher et ouvrirent la première enveloppe.</p>",
+  "source": "Texte écrit pour le Laboratoire de la langue."
+ },
+ "6-G1": {
+  "titre": "Le marché du samedi",
+  "html": "<p>Sur la grande place, les marchands installent leurs étals colorés dès six heures. Les fruits frais du vieil Ahmed attirent les premiers clients. Une odeur de pain chaud vient de la boulangerie voisine.</p><p>Les enfants du quartier, qui adorent ce moment, courent entre les stands. Madame Diallo est arrivée tôt : elle a choisi des tomates rouges et des pêches juteuses. Ses deux filles sont restées près du stand de fleurs.</p><p>À midi, les marchands fatigués rangent leurs caisses vides.</p>",
+  "source": "Texte écrit pour le Laboratoire de la langue."
+ },
+ "6-H1": {
+  "titre": "La sortie au musée",
+  "html": "<p>Ce matin, la classe de 6ᵉ B est partie au musée. On a pris le bus à huit heures et les élèves ont chanté pendant tout le trajet.</p><p>Au musée, le guide a montré ses tableaux préférés. Il a expliqué comment les peintres travaillaient autrefois. Nora a demandé : « Est-ce qu’on peut dessiner ? » Le guide a accepté.</p><p>Les élèves ont sorti leurs crayons et ils ont commencé à dessiner. Leurs dessins sont restés au musée pour une exposition.</p>",
+  "source": "Texte écrit pour le Laboratoire de la langue."
+ },
+ "6-L1": {
+  "titre": "Le premier jour",
+  "html": "<p>Le jour de la rentrée, Yanis avait la gorge serrée. Il ne connaissait personne dans ce nouveau collège immense.</p><p>Dans la cour, une fille souriante s’approcha : « Tu as l’air perdu. Tu cherches ta classe ? » Yanis hocha la tête. Elle l’accompagna jusqu’à la salle 12. « Ne t’inquiète pas, dit-elle, ici, personne ne va te manger ! » Yanis éclata de rire.</p><p>Le soir, il raconta tout à sa mère : « Finalement, ce collège, c’est du gâteau. »</p>",
+  "source": "Texte écrit pour le Laboratoire de la langue."
+ }
+};
+  const D = {
+ "6-P1": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": null,
+    "items": [
+     [
+      "<i>Un jour, sa mère lui dit…</i> Le sujet de <i>dit</i> est :",
+      "sa mère",
+      "C’est sa mère qui dit.",
+      [
+       "Un jour",
+       "sa mère",
+       "lui"
+      ],
+      "sujet-repere"
+     ],
+     [
+      "<i>Le Petit Chaperon rouge partit aussitôt.</i> Le verbe conjugué est :",
+      "partit",
+      "On peut dire : <i>Le Petit Chaperon rouge ne partit pas.</i>",
+      [
+       "Chaperon",
+       "partit",
+       "aussitôt"
+      ],
+      "sujet-repere"
+     ],
+     [
+      "<i>Elle rencontra compère le Loup.</i> Le sujet est :",
+      "Elle",
+      "C’est elle qui rencontra le Loup.",
+      [
+       "Elle",
+       "compère le Loup"
+      ],
+      "sujet-repere"
+     ],
+     [
+      "<i>Il lui demanda où elle allait.</i> Combien de verbes conjugués ?",
+      "2",
+      "<i>demanda</i> et <i>allait</i> : deux verbes, deux sujets (<i>Il</i>, <i>elle</i>).",
+      [
+       "1",
+       "2",
+       "3"
+      ],
+      "sujet-repere"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris la phrase du texte en mettant le sujet au pluriel. Accorde le verbe.",
+    "err": "accord-sv",
+    "items": [
+     {
+      "p": "<i>Le Loup eut bien envie de la manger.</i> → <i>Les loups…</i>",
+      "r": "Les loups eurent bien envie de la manger.",
+      "x": "<i>Les loups</i> : pluriel, donc <i>eurent</i>."
+     },
+     {
+      "p": "<i>Sa mère en était folle.</i> → <i>Ses parents…</i>",
+      "r": "Ses parents en étaient fous.",
+      "x": "<i>Ses parents</i> : pluriel, donc <i>étaient</i> (et <i>fous</i>)."
+     },
+     {
+      "p": "<i>La pauvre enfant ne savait pas…</i> → <i>Les pauvres enfants…</i>",
+      "r": "Les pauvres enfants ne savaient pas…|Les pauvres enfants ne savaient pas",
+      "x": "<i>savaient</i> : le verbe s’accorde avec le sujet pluriel."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "sujet-inverse",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente une phrase où le sujet est placé <b>après</b> le verbe.",
+      "q": "Mets le sujet entre crochets avec le bouton, puis explique comment tu le trouves.",
+      "amorce": "Ma phrase : … Le sujet est […] parce que…",
+      "crit": [
+       "Ma phrase est correcte.",
+       "Le sujet est bien après le verbe.",
+       "J’encadre par <i>c’est… qui</i> pour le prouver."
+      ],
+      "x": "<i>Dans la forêt vivait [un loup]. C’est un loup qui vivait : c’est le sujet.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "sujet-repere",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « Dans <i>Un jour, sa mère lui dit…</i>, le sujet est <i>Un jour</i>. »",
+      "q": "Explique son erreur et corrige-la en deux ou trois phrases.",
+      "amorce": "Il s’est trompé parce que… Si on encadre… Donc…",
+      "crit": [
+       "Je dis ce qui est faux.",
+       "Je fais la manipulation <i>c’est… qui</i>.",
+       "Je donne le bon sujet."
+      ],
+      "x": "<i>On ne peut pas dire : C’est un jour qui dit. On dit : C’est sa mère qui dit. Le sujet est <b>sa mère</b> ; un jour dit quand.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Continuer le texte",
+   "p": "Écris deux ou trois phrases qui continuent le texte : le Loup répond au Petit Chaperon rouge.",
+   "q": "Mets chaque sujet entre crochets avec le bouton.",
+   "amorce": "[Le Loup] répondit…",
+   "crit": [
+    "Mes phrases continuent l’histoire.",
+    "Chaque verbe a son sujet entre crochets.",
+    "Chaque verbe est bien accordé avec son sujet.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>[Le Loup] répondit avec douceur. [Il] connaissait un chemin plus court.</i>",
+   "crochets": true
+  }
+ },
+ "6-P3": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": [
+     "CC de temps",
+     "CC de lieu",
+     "CC de cause"
+    ],
+    "items": [
+     [
+      "<i>Un jour, sa mère lui dit…</i> Le groupe <b>Un jour</b> est :",
+      "CC de temps",
+      "On peut le déplacer ou le supprimer ; il dit <b>quand</b>.",
+      null,
+      "cc-type"
+     ],
+     [
+      "<i>En passant dans un bois, elle rencontra compère le Loup.</i> Le groupe <b>dans un bois</b> dit :",
+      "CC de lieu",
+      "Il dit <b>où</b>.",
+      null,
+      "cc-type"
+     ],
+     [
+      "<i>Il n’osa, à cause de quelques bucherons.</i> Le groupe <b>à cause de quelques bucherons</b> est :",
+      "CC de cause",
+      "Il dit <b>pourquoi</b> le Loup n’ose pas.",
+      null,
+      "cc-type"
+     ],
+     [
+      "<i>…quelques bucherons qui étaient dans la forêt.</i> Le groupe <b>dans la forêt</b> est :",
+      "CC de lieu",
+      "Il dit <b>où</b> sont les bucherons.",
+      null,
+      "cc-type"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris la phrase du texte en déplaçant le complément circonstanciel en tête de phrase. N’oublie pas la virgule.",
+    "err": "cc-repere",
+    "items": [
+     {
+      "p": "<i>Elle rencontra compère le Loup en passant dans un bois.</i>",
+      "r": "En passant dans un bois, elle rencontra compère le Loup.",
+      "x": "Le CC se déplace : c’est la preuve que c’est un CC."
+     },
+     {
+      "p": "<i>Le Loup n’osa pas la manger à cause des bucherons.</i>",
+      "r": "À cause des bucherons, le Loup n’osa pas la manger.",
+      "x": "En tête de phrase, le CC est suivi d’une virgule."
+     },
+     {
+      "p": "<i>Sa mère lui dit un jour…</i>",
+      "r": "Un jour, sa mère lui dit…|Un jour, sa mère lui dit",
+      "x": "Le CC de temps se met souvent en tête du récit."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "cc-repere",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente une phrase avec un groupe qui <b>ressemble</b> à un CC de lieu mais qui est un COI ou un COD.",
+      "q": "Mets le groupe entre crochets, puis montre qu’on ne peut ni le déplacer ni le supprimer.",
+      "amorce": "Ma phrase : … Le groupe […] n’est pas un CC parce que…",
+      "crit": [
+       "Ma phrase est correcte.",
+       "Le groupe ne se déplace pas.",
+       "Je dis quelle est sa vraie fonction."
+      ],
+      "x": "<i>Il pense [à la forêt]. On ne peut pas dire : À la forêt, il pense. On ne peut pas le supprimer : c’est un COI.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "cc-type",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « Dans <i>Il n’osa, à cause de quelques bucherons</i>, le groupe souligné est un CC de lieu, car les bucherons sont dans la forêt. »",
+      "q": "Explique son erreur et corrige-la.",
+      "amorce": "Il s’est trompé parce que… Le groupe dit… Donc…",
+      "crit": [
+       "Je dis ce qui est faux.",
+       "Je dis ce que le groupe exprime : où, quand ou pourquoi.",
+       "Je donne la bonne fonction."
+      ],
+      "x": "<i>Le groupe ne dit pas où se passe l’action, il dit <b>pourquoi</b> le Loup n’ose pas : <b>à cause de</b>. C’est un CC de cause.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Continuer le texte",
+   "p": "Écris trois phrases qui racontent le chemin du Petit Chaperon rouge dans le bois.",
+   "q": "Emploie un CC de temps, un CC de lieu et un CC de cause. Mets-les entre crochets et note leur sens entre parenthèses.",
+   "amorce": "[Après quelques minutes] (temps), elle…",
+   "crit": [
+    "Mes phrases continuent l’histoire.",
+    "Il y a un CC de temps, de lieu et de cause, entre crochets.",
+    "J’ai vérifié que chaque CC peut se déplacer ou se supprimer.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>[Après quelques minutes] (temps), elle s’arrêta [près d’un ruisseau] (lieu). Elle cueillit des fleurs [parce qu’elles étaient belles] (cause).</i>",
+   "crochets": true
+  }
+ },
+ "6-P4": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": [
+     "phrase simple",
+     "phrase complexe"
+    ],
+    "items": [
+     [
+      "<i>Le Petit Chaperon rouge partit aussitôt pour aller chez sa mère-grand.</i>",
+      "phrase simple",
+      "Un seul verbe conjugué : <i>partit</i>. <i>aller</i> est à l’infinitif.",
+      null,
+      "propositions"
+     ],
+     [
+      "<i>Il lui demanda où elle allait.</i>",
+      "phrase complexe",
+      "Deux verbes conjugués : <i>demanda</i>, <i>allait</i>.",
+      null,
+      "propositions"
+     ],
+     [
+      "<i>Il eut bien envie de la manger ; mais il n’osa.</i>",
+      "phrase complexe",
+      "Deux verbes conjugués : <i>eut</i>, <i>osa</i>, reliés par <i>mais</i>.",
+      null,
+      "propositions"
+     ],
+     [
+      "<i>Un jour, sa mère lui dit…</i>",
+      "phrase simple",
+      "Un seul verbe conjugué : <i>dit</i>.",
+      null,
+      "propositions"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Relie les deux phrases avec le mot donné. Écris une seule phrase.",
+    "err": "liaison-prop",
+    "items": [
+     {
+      "p": "<i>Le Loup avait faim. Il n’osa pas la manger.</i> (mais)",
+      "r": "Le Loup avait faim, mais il n’osa pas la manger.",
+      "x": "Coordination avec <i>mais</i> : deux propositions."
+     },
+     {
+      "p": "<i>Elle allait chez sa mère-grand. Sa mère-grand était malade.</i> (qui)",
+      "r": "Elle allait chez sa mère-grand, qui était malade.",
+      "x": "<i>qui</i> remplace <i>sa mère-grand</i> : c’est une subordonnée relative."
+     },
+     {
+      "p": "<i>Elle s’arrêta. Elle vit le Loup.</i> (quand)",
+      "r": "Elle s’arrêta quand elle vit le Loup.|Quand elle vit le Loup, elle s’arrêta.",
+      "x": "<i>quand</i> introduit une subordonnée."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "propositions",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente une phrase <b>simple</b> qui a l’air complexe parce qu’elle est longue.",
+      "q": "Mets le verbe conjugué entre crochets, puis explique pourquoi la phrase est simple.",
+      "amorce": "Ma phrase : … Le seul verbe conjugué est […], donc…",
+      "crit": [
+       "Ma phrase est longue mais correcte.",
+       "Elle n’a qu’un verbe conjugué.",
+       "Je compte les verbes conjugués pour le prouver."
+      ],
+      "x": "<i>Le matin du premier jour des vacances, la petite fille de la voisine [partit] avec son panier rempli de galettes. Un seul verbe conjugué : phrase simple.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "propositions",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « <i>Le Petit Chaperon rouge partit pour aller chez sa mère-grand</i> est une phrase complexe, car il y a deux verbes. »",
+      "q": "Explique son erreur et corrige-la.",
+      "amorce": "Il s’est trompé parce que… Le verbe aller est… Donc…",
+      "crit": [
+       "Je dis ce qui est faux.",
+       "Je distingue verbe conjugué et infinitif.",
+       "Je donne la bonne réponse."
+      ],
+      "x": "<i><b>aller</b> est à l’infinitif : il n’est pas conjugué. Il n’y a qu’un verbe conjugué, <b>partit</b>. C’est une phrase simple.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Continuer le texte",
+   "p": "Écris deux phrases complexes qui racontent l’arrivée du Loup chez la mère-grand.",
+   "q": "Relie les propositions avec <i>et</i>, <i>mais</i>, <i>qui</i> ou <i>quand</i>. Mets chaque verbe conjugué entre crochets.",
+   "amorce": "Le Loup [arriva] le premier et il…",
+   "crit": [
+    "Mes phrases continuent l’histoire.",
+    "Chaque phrase a au moins deux verbes conjugués entre crochets.",
+    "J’ai utilisé au moins deux mots de liaison différents.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>Le Loup [arriva] le premier et il [frappa] à la porte. La mère-grand, qui [était] dans son lit, [cria] : « Qui est là ? »</i>",
+   "crochets": true
+  }
+ },
+ "6-V1": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": [
+     "impératif",
+     "conditionnel",
+     "indicatif"
+    ],
+    "items": [
+     [
+      "<i>Grand-mère, <b>viens</b> voir !</i>",
+      "impératif",
+      "Pas de sujet : c’est un ordre, à l’impératif.",
+      null,
+      "cond-forme"
+     ],
+     [
+      "<i>Ne <b>touche</b> à rien.</i>",
+      "impératif",
+      "Pas de sujet : impératif à la forme négative.",
+      null,
+      "cond-forme"
+     ],
+     [
+      "<i>J’<b>aimerais</b> bien les relire avec toi.</i>",
+      "conditionnel",
+      "Terminaison <i>-rais</i> : conditionnel, pour un souhait poli.",
+      null,
+      "cond-forme"
+     ],
+     [
+      "<i>Il y <b>a</b> des lettres.</i>",
+      "indicatif",
+      "C’est un fait, au présent de l’indicatif.",
+      null,
+      "cond-forme"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris la phrase du texte comme indiqué.",
+    "err": "imperatif-forme",
+    "items": [
+     {
+      "p": "<i>Viens voir !</i> → avec <i>vous</i>",
+      "r": "Venez voir !",
+      "x": "Impératif, 2ᵉ personne du pluriel : <i>venez</i>."
+     },
+     {
+      "p": "<i>Ne touche à rien.</i> → avec <i>nous</i>",
+      "r": "Ne touchons à rien.",
+      "x": "Impératif, 1<sup>re</sup> personne du pluriel : <i>touchons</i>."
+     },
+     {
+      "p": "<i>J’aimerais bien les relire.</i> → avec <i>nous</i>",
+      "r": "Nous aimerions bien les relire.",
+      "x": "Conditionnel : <i>-rions</i> avec <i>nous</i>."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "cond-futur",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente une phrase où un verbe au <b>futur</b> ressemble à un verbe au <b>conditionnel</b> (<i>-rai</i> / <i>-rais</i>).",
+      "q": "Mets le verbe entre crochets, puis donne le bon temps et la manipulation qui le prouve.",
+      "amorce": "Ma phrase : … Le verbe […] est au… parce que…",
+      "crit": [
+       "Ma phrase est correcte.",
+       "Le verbe est bien au futur ou au conditionnel.",
+       "Je change de personne (<i>nous</i>) pour le prouver."
+      ],
+      "x": "<i>Demain, je [relirai] ces lettres. Avec nous : nous relirons. C’est le futur.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "imperatif-s",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « <i>Ne touche à rien</i> : il manque le <i>-s</i>, il faut écrire <i>touches</i>. »",
+      "q": "Explique son erreur et corrige-la.",
+      "amorce": "Il s’est trompé parce que… À l’impératif… Donc…",
+      "crit": [
+       "Je dis ce qui est faux.",
+       "Je donne la règle de l’impératif des verbes en <i>-er</i>.",
+       "Je donne la bonne forme."
+      ],
+      "x": "<i>À l’impératif, les verbes en <b>-er</b> n’ont pas de <b>-s</b> à la 2ᵉ personne du singulier : <b>touche</b>, <b>regarde</b>.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Continuer le texte",
+   "p": "Écris la suite du dialogue : la grand-mère lit une lettre et donne des conseils à Lina.",
+   "q": "Emploie au moins deux verbes à l’impératif et un verbe au conditionnel. Mets-les entre crochets.",
+   "amorce": "— [Écoute] bien, dit la grand-mère…",
+   "crit": [
+    "Mon dialogue continue le texte, avec des tirets.",
+    "Il y a deux impératifs et un conditionnel entre crochets.",
+    "Les impératifs des verbes en <i>-er</i> n’ont pas de <i>-s</i>.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>— [Écoute] bien, dit la grand-mère. [Assieds-toi] près de moi. Je [voudrais] te lire celle-ci.</i>",
+   "crochets": true
+  }
+ },
+ "6-V2": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": [
+     "passé simple",
+     "imparfait",
+     "passé composé"
+    ],
+    "items": [
+     [
+      "<i>Lina <b>monta</b> au grenier.</i>",
+      "passé simple",
+      "Une action ponctuelle du récit : passé simple.",
+      null,
+      "ps-imparfait"
+     ],
+     [
+      "<i>Il <b>faisait</b> sombre.</i>",
+      "imparfait",
+      "Une description en arrière-plan : imparfait.",
+      null,
+      "ps-imparfait"
+     ],
+     [
+      "<i>Elles <b>s’assirent</b> sur le plancher.</i>",
+      "passé simple",
+      "Terminaison <i>-irent</i> : passé simple.",
+      null,
+      "ps-imparfait"
+     ],
+     [
+      "<i>Ces lettres, je les <b>ai écrites</b>.</i>",
+      "passé composé",
+      "Auxiliaire <i>avoir</i> + participe passé, dans un dialogue : passé composé.",
+      null,
+      "ps-imparfait"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris la phrase du texte avec le sujet donné.",
+    "err": "ps-forme",
+    "items": [
+     {
+      "p": "<i>Elle poussa la vieille porte.</i> → <i>Ils…</i>",
+      "r": "Ils poussèrent la vieille porte.",
+      "x": "Passé simple, verbe en <i>-er</i> : <i>-èrent</i>."
+     },
+     {
+      "p": "<i>Elle aperçut une malle.</i> → <i>Ils…</i>",
+      "r": "Ils aperçurent une malle.",
+      "x": "Passé simple : <i>ils aperçurent</i>."
+     },
+     {
+      "p": "<i>Elles ouvrirent la première enveloppe.</i> → <i>Elle…</i>",
+      "r": "Elle ouvrit la première enveloppe.",
+      "x": "Passé simple : <i>elle ouvrit</i>."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "ps-forme",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente une phrase où un verbe au passé simple ressemble à un verbe au présent (par exemple <i>il finit</i>, <i>il dit</i>).",
+      "q": "Mets le verbe entre crochets, puis explique comment savoir quel est le temps.",
+      "amorce": "Ma phrase : … Le verbe […] est au… parce que…",
+      "crit": [
+       "Ma phrase est correcte.",
+       "Le verbe peut se lire au présent ou au passé simple.",
+       "Je change de personne pour trancher."
+      ],
+      "x": "<i>Hier soir, elle [finit] ses devoirs. Avec ils : ils finirent. C’est le passé simple.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "ps-imparfait",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « <i>Il faisait sombre</i> est au passé simple, car c’est le passé. »",
+      "q": "Explique son erreur et corrige-la.",
+      "amorce": "Il s’est trompé parce que… La terminaison… Donc…",
+      "crit": [
+       "Je dis ce qui est faux.",
+       "Je donne la terminaison qui prouve le temps.",
+       "Je donne le bon temps et son rôle."
+      ],
+      "x": "<i>La terminaison <b>-ait</b> est celle de l’<b>imparfait</b>. Le passé simple serait : il fit. Ici, c’est une description : imparfait.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Continuer le texte",
+   "p": "Écris la suite : ce que Lina et sa grand-mère trouvent dans la boite en fer.",
+   "q": "Écris au passé : le passé simple pour les actions, l’imparfait pour les descriptions. Mets les verbes au passé simple entre crochets.",
+   "amorce": "Lina [ouvrit] la boite. Elle contenait…",
+   "crit": [
+    "Mon texte continue l’histoire.",
+    "Les actions sont au passé simple, entre crochets.",
+    "Les descriptions sont à l’imparfait.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>Lina [ouvrit] la boite. Elle contenait une photo jaunie. Sur la photo, une petite fille souriait. Lina la [reconnut] aussitôt.</i>",
+   "crochets": true
+  }
+ },
+ "6-V3": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": [
+     "temps du récit",
+     "temps du discours"
+    ],
+    "items": [
+     [
+      "<i>Elle <b>souleva</b> le couvercle.</i>",
+      "temps du récit",
+      "Le narrateur raconte : passé simple.",
+      null,
+      "discours-recit"
+     ],
+     [
+      "<i>Il y <b>a</b> des lettres.</i>",
+      "temps du discours",
+      "Lina parle : présent du discours.",
+      null,
+      "discours-recit"
+     ],
+     [
+      "<i>La vieille dame <b>monta</b> lentement l’escalier.</i>",
+      "temps du récit",
+      "Le narrateur raconte : passé simple.",
+      null,
+      "discours-recit"
+     ],
+     [
+      "<i>Je les <b>ai écrites</b> quand j’avais ton âge.</i>",
+      "temps du discours",
+      "La grand-mère parle : passé composé du discours.",
+      null,
+      "discours-recit"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris la phrase en dialogue : c’est le personnage qui parle, au présent ou au passé composé.",
+    "err": "discours-recit",
+    "items": [
+     {
+      "p": "<i>Lina aperçut une malle.</i> → Lina dit : « J’…",
+      "r": "J’aperçois une malle.|J’ai aperçu une malle.",
+      "x": "Dans le dialogue, on emploie le présent ou le passé composé."
+     },
+     {
+      "p": "<i>La grand-mère monta l’escalier.</i> → La grand-mère dit : « Je…",
+      "r": "Je monte l’escalier.|Je suis montée l’escalier.|J’ai monté l’escalier.",
+      "x": "Dans le dialogue : <i>je monte</i> ou <i>j’ai monté</i>."
+     },
+     {
+      "p": "<i>Elles ouvrirent l’enveloppe.</i> → Lina dit : « Nous…",
+      "r": "Nous ouvrons l’enveloppe.|Nous avons ouvert l’enveloppe.",
+      "x": "Dans le dialogue : présent ou passé composé."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "discours-recit",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente deux phrases : une du narrateur au passé simple, une réplique d’un personnage au passé composé, qui racontent la même action.",
+      "q": "Mets les deux verbes entre crochets, puis explique la différence.",
+      "amorce": "Narrateur : … Personnage : « … » Le premier verbe est… le second…",
+      "crit": [
+       "Mes deux phrases racontent la même action.",
+       "Le narrateur emploie le passé simple, le personnage le passé composé.",
+       "J’explique pourquoi."
+      ],
+      "x": "<i>Le chat [renversa] le vase. — Le chat [a renversé] le vase ! cria Lina. Le narrateur raconte, Lina parle.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "discours-recit",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit dans un dialogue : « — Hier, je trouvai une malle, dit Lina. »",
+      "q": "Explique son erreur et corrige la phrase.",
+      "amorce": "Il s’est trompé parce que… Dans un dialogue… Donc…",
+      "crit": [
+       "Je dis ce qui est faux.",
+       "Je donne le temps qu’on emploie quand un personnage parle.",
+       "Je récris la phrase."
+      ],
+      "x": "<i>Quand un personnage parle, on emploie le <b>passé composé</b>, pas le passé simple : — Hier, j’<b>ai trouvé</b> une malle, dit Lina.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Continuer le texte",
+   "p": "Écris la suite : la grand-mère raconte à Lina un souvenir de son enfance.",
+   "q": "Le narrateur raconte au passé simple ; la grand-mère parle au passé composé et à l’imparfait. Mets les verbes du narrateur entre crochets.",
+   "amorce": "La grand-mère [sourit]. — Quand j’avais ton âge, j’ai…",
+   "crit": [
+    "Mon texte continue l’histoire.",
+    "Le narrateur emploie le passé simple, entre crochets.",
+    "La grand-mère emploie le passé composé et l’imparfait.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>La grand-mère [sourit]. — Quand j’avais ton âge, j’ai caché cette boite ici. Je voulais la garder pour plus tard. Lina la [serra] dans ses bras.</i>",
+   "crochets": true
+  }
+ },
+ "6-G1": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": [
+     "adjectif épithète",
+     "complément du nom"
+    ],
+    "items": [
+     [
+      "<i>les étals <b>colorés</b></i>",
+      "adjectif épithète",
+      "<i>colorés</i> est un adjectif ; on peut le supprimer.",
+      null,
+      "expansion"
+     ],
+     [
+      "<i>les enfants <b>du quartier</b></i>",
+      "complément du nom",
+      "Un groupe introduit par <i>du</i> (de + le) complète le nom <i>enfants</i>.",
+      null,
+      "expansion"
+     ],
+     [
+      "<i>une odeur <b>de pain chaud</b></i>",
+      "complément du nom",
+      "Introduit par <i>de</i> : complément du nom <i>odeur</i>.",
+      null,
+      "expansion"
+     ],
+     [
+      "<i>des pêches <b>juteuses</b></i>",
+      "adjectif épithète",
+      "<i>juteuses</i> est un adjectif accordé avec <i>pêches</i>.",
+      null,
+      "expansion"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris le groupe du texte au singulier.",
+    "err": "gn-accord",
+    "items": [
+     {
+      "p": "<i>leurs étals colorés</i>",
+      "r": "son étal coloré|leur étal coloré",
+      "x": "Le nom au singulier : l’adjectif aussi."
+     },
+     {
+      "p": "<i>des tomates rouges</i>",
+      "r": "une tomate rouge",
+      "x": "<i>rouge</i> finit par <i>-e</i> au singulier."
+     },
+     {
+      "p": "<i>les marchands fatigués</i>",
+      "r": "le marchand fatigué",
+      "x": "Toute la chaine passe au singulier."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "gn-accord",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente un groupe nominal où l’adjectif est loin du nom qu’il complète.",
+      "q": "Mets l’adjectif entre crochets, puis explique avec quel nom il s’accorde et pourquoi.",
+      "amorce": "Mon groupe : … L’adjectif […] s’accorde avec…",
+      "crit": [
+       "Mon groupe est correct.",
+       "L’adjectif est séparé du nom par un autre groupe.",
+       "L’accord est juste et je le prouve."
+      ],
+      "x": "<i>des caisses de bois [vides] : ce sont les caisses qui sont vides, donc féminin pluriel.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "gn-accord",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « <i>des pêches juteuse</i>, car <i>juteuse</i> est un adjectif et les adjectifs ne prennent pas de <i>s</i>. »",
+      "q": "Explique son erreur et corrige-la.",
+      "amorce": "Il s’est trompé parce que… L’adjectif… Donc…",
+      "crit": [
+       "Je dis ce qui est faux.",
+       "Je dis avec quel nom l’adjectif s’accorde.",
+       "J’écris la bonne forme."
+      ],
+      "x": "<i>L’adjectif s’accorde avec le nom : <b>pêches</b> est au féminin pluriel, donc <b>juteuses</b>.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Continuer le texte",
+   "p": "Décris un autre stand du marché en deux ou trois phrases.",
+   "q": "Emploie au moins deux adjectifs épithètes et un complément du nom. Mets-les entre crochets.",
+   "amorce": "Plus loin, un marchand [souriant] vend…",
+   "crit": [
+    "Ma description continue le texte.",
+    "Il y a deux adjectifs et un complément du nom entre crochets.",
+    "Chaque adjectif est bien accordé.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>Plus loin, un marchand [souriant] vend des fromages [ronds]. L’odeur [du fromage] attire les curieux.</i>",
+   "crochets": true
+  }
+ },
+ "6-G2": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": null,
+    "items": [
+     [
+      "<i>Les fruits frais du vieil Ahmed ___ les premiers clients.</i>",
+      "attirent",
+      "Le sujet est <i>Les fruits</i> (pluriel), pas <i>Ahmed</i>.",
+      [
+       "attire",
+       "attirent"
+      ],
+      "sv-eloigne"
+     ],
+     [
+      "<i>Une odeur de pain chaud ___ de la boulangerie.</i>",
+      "vient",
+      "Le sujet est <i>Une odeur</i> (singulier).",
+      [
+       "vient",
+       "viennent"
+      ],
+      "sv-eloigne"
+     ],
+     [
+      "<i>Les enfants du quartier, qui adorent ce moment, ___ entre les stands.</i>",
+      "courent",
+      "Le sujet est <i>Les enfants</i>, séparé du verbe.",
+      [
+       "court",
+       "courent"
+      ],
+      "sv-eloigne"
+     ],
+     [
+      "<i>Les enfants, qui ___ ce moment…</i>",
+      "adorent",
+      "<i>qui</i> reprend <i>Les enfants</i> : pluriel.",
+      [
+       "adore",
+       "adorent"
+      ],
+      "sv-eloigne"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris la phrase avec le sujet donné. Accorde le verbe.",
+    "err": "accord-sv",
+    "items": [
+     {
+      "p": "<i>Les marchands installent leurs étals.</i> → <i>Le marchand…</i>",
+      "r": "Le marchand installe son étal.|Le marchand installe ses étals.",
+      "x": "<i>Le marchand</i> : singulier, donc <i>installe</i>."
+     },
+     {
+      "p": "<i>Une odeur de pain chaud vient de la boulangerie.</i> → <i>Des odeurs…</i>",
+      "r": "Des odeurs de pain chaud viennent de la boulangerie.",
+      "x": "Sujet pluriel : <i>viennent</i>."
+     },
+     {
+      "p": "<i>Les enfants du quartier courent.</i> → <i>L’enfant du quartier…</i>",
+      "r": "L’enfant du quartier court.",
+      "x": "Sujet singulier : <i>court</i>."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "sv-eloigne",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente une phrase où un nom placé juste avant le verbe n’est <b>pas</b> le sujet.",
+      "q": "Mets le vrai sujet entre crochets, puis explique le piège.",
+      "amorce": "Ma phrase : … Le vrai sujet est […] parce que…",
+      "crit": [
+       "Ma phrase est correcte.",
+       "Un autre nom est placé juste avant le verbe.",
+       "J’encadre par <i>c’est… qui</i> pour trouver le vrai sujet."
+      ],
+      "x": "<i>[Le panier] de pommes est lourd. Ce n’est pas les pommes qui sont lourdes, c’est le panier : le verbe est au singulier.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "accord-sv",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « <i>Les fruits du vieil Ahmed attire les clients.</i> »",
+      "q": "Explique son erreur et corrige-la.",
+      "amorce": "Il s’est trompé parce que… Le sujet est… Donc…",
+      "crit": [
+       "Je dis ce qui est faux.",
+       "Je trouve le vrai sujet avec <i>c’est… qui</i>.",
+       "J’écris la bonne forme."
+      ],
+      "x": "<i>Ce sont <b>les fruits</b> qui attirent, pas Ahmed. Le sujet est pluriel : <b>attirent</b>.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Continuer le texte",
+   "p": "Écris trois phrases sur la fin du marché.",
+   "q": "Dans chaque phrase, sépare le sujet du verbe par un complément du nom ou par <i>qui…</i>. Mets chaque sujet entre crochets.",
+   "amorce": "[Les clients du matin] repartent…",
+   "crit": [
+    "Mes phrases continuent le texte.",
+    "Chaque sujet est séparé de son verbe, entre crochets.",
+    "Chaque verbe est bien accordé.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>[Les clients du matin] repartent avec leurs sacs. [Le vieil Ahmed], qui est fatigué, s’assoit.</i>",
+   "crochets": true
+  }
+ },
+ "6-G3": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": null,
+    "items": [
+     [
+      "<i>Madame Diallo est ___ tôt.</i>",
+      "arrivée",
+      "Avec <i>être</i>, on accorde avec le sujet : <i>Madame Diallo</i>, féminin.",
+      [
+       "arrivé",
+       "arrivée",
+       "arrivées"
+      ],
+      "pp-etre"
+     ],
+     [
+      "<i>Elle a ___ des tomates rouges.</i>",
+      "choisi",
+      "Avec <i>avoir</i>, le COD est placé après : pas d’accord.",
+      [
+       "choisi",
+       "choisie",
+       "choisies"
+      ],
+      "pp-etre"
+     ],
+     [
+      "<i>Ses deux filles sont ___ près du stand.</i>",
+      "restées",
+      "Avec <i>être</i> : féminin pluriel.",
+      [
+       "resté",
+       "restées",
+       "restés"
+      ],
+      "pp-etre"
+     ],
+     [
+      "<i>Les tomates qu’elle a ___…</i>",
+      "choisies",
+      "Le COD <i>qu’</i> (les tomates) est placé avant : on accorde.",
+      [
+       "choisi",
+       "choisies"
+      ],
+      "pp-etre"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris la phrase avec le sujet donné. Accorde le participe passé si besoin.",
+    "err": "pp-etre",
+    "items": [
+     {
+      "p": "<i>Madame Diallo est arrivée tôt.</i> → <i>Monsieur Diallo…</i>",
+      "r": "Monsieur Diallo est arrivé tôt.",
+      "x": "Avec <i>être</i> : masculin singulier."
+     },
+     {
+      "p": "<i>Ses deux filles sont restées.</i> → <i>Ses deux fils…</i>",
+      "r": "Ses deux fils sont restés.",
+      "x": "Avec <i>être</i> : masculin pluriel."
+     },
+     {
+      "p": "<i>Elle a choisi des tomates.</i> → <i>Elles…</i>",
+      "r": "Elles ont choisi des tomates.",
+      "x": "Avec <i>avoir</i>, pas d’accord avec le sujet."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "pp-avoir-sujet",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente une phrase au passé composé avec <i>avoir</i> où on a envie d’accorder le participe avec le sujet.",
+      "q": "Mets le participe entre crochets, puis explique pourquoi on n’accorde pas.",
+      "amorce": "Ma phrase : … Le participe […] ne s’accorde pas parce que…",
+      "crit": [
+       "Ma phrase est correcte.",
+       "Le sujet est féminin ou pluriel.",
+       "J’explique la règle avec <i>avoir</i>."
+      ],
+      "x": "<i>Les marchandes ont [vendu] leurs fruits. Avec avoir, on n’accorde pas avec le sujet.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "pp-etre",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « <i>Ses deux filles sont resté près du stand.</i> »",
+      "q": "Explique son erreur et corrige-la.",
+      "amorce": "Il s’est trompé parce que… Avec être… Donc…",
+      "crit": [
+       "Je dis ce qui est faux.",
+       "Je donne la règle avec <i>être</i>.",
+       "J’écris la bonne forme."
+      ],
+      "x": "<i>Avec <b>être</b>, le participe passé s’accorde avec le sujet : <b>ses deux filles</b>, féminin pluriel, donc <b>restées</b>.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Continuer le texte",
+   "p": "Raconte au passé composé ce que les deux filles ont fait au marché.",
+   "q": "Emploie au moins deux verbes avec <i>être</i> et deux avec <i>avoir</i>. Mets les participes passés entre crochets.",
+   "amorce": "Les deux filles sont [allées]…",
+   "crit": [
+    "Mon texte continue l’histoire.",
+    "Il y a deux verbes avec <i>être</i> et deux avec <i>avoir</i>.",
+    "Les participes avec <i>être</i> sont accordés avec le sujet.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>Les deux filles sont [allées] au stand de fleurs. Elles ont [acheté] des roses. Puis elles sont [revenues] vers leur mère.</i>",
+   "crochets": true
+  }
+ },
+ "6-H1": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": null,
+    "items": [
+     [
+      "<i>La classe de 6ᵉ B ___ partie au musée.</i>",
+      "est",
+      "On peut dire <i>était</i> : verbe <i>être</i>.",
+      [
+       "et",
+       "est"
+      ],
+      "homo-on"
+     ],
+     [
+      "<i>___ a pris le bus.</i>",
+      "On",
+      "On peut dire <i>il</i> : pronom <i>on</i>.",
+      [
+       "On",
+       "Ont"
+      ],
+      "homo-on"
+     ],
+     [
+      "<i>Les élèves ___ chanté.</i>",
+      "ont",
+      "On peut dire <i>avaient</i> : verbe <i>avoir</i>.",
+      [
+       "on",
+       "ont"
+      ],
+      "homo-on"
+     ],
+     [
+      "<i>Le guide a montré ___ tableaux préférés.</i>",
+      "ses",
+      "Les tableaux sont à lui : <i>les siens</i>.",
+      [
+       "ces",
+       "ses"
+      ],
+      "homo-on"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris la phrase avec le sujet donné. Attention aux homophones.",
+    "err": "homo-on",
+    "items": [
+     {
+      "p": "<i>Le guide a montré ses tableaux.</i> → <i>Les guides…</i>",
+      "r": "Les guides ont montré leurs tableaux.",
+      "x": "<i>a</i> devient <i>ont</i> ; <i>ses</i> devient <i>leurs</i>."
+     },
+     {
+      "p": "<i>La classe est partie au musée.</i> → <i>Les classes…</i>",
+      "r": "Les classes sont parties au musée.",
+      "x": "<i>est</i> devient <i>sont</i>."
+     },
+     {
+      "p": "<i>On a pris le bus.</i> → <i>Ils…</i>",
+      "r": "Ils ont pris le bus.",
+      "x": "<i>a</i> devient <i>ont</i>."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "homo-on",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente une phrase qui contient <i>on</i> et <i>ont</i>.",
+      "q": "Mets chaque homophone entre crochets, puis donne la manipulation qui permet de choisir.",
+      "amorce": "Ma phrase : … […] se remplace par… […] se remplace par…",
+      "crit": [
+       "Ma phrase est correcte.",
+       "Elle contient <i>on</i> et <i>ont</i>.",
+       "Je donne la manipulation pour chacun."
+      ],
+      "x": "<i>[On] pense que les élèves [ont] aimé. On peut dire : il pense ; ils avaient aimé.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "homo-on",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « <i>Les élèves on sorti leurs crayons.</i> »",
+      "q": "Explique son erreur et corrige-la.",
+      "amorce": "Il s’est trompé parce que… Si on remplace par… Donc…",
+      "crit": [
+       "Je dis ce qui est faux.",
+       "Je fais la manipulation.",
+       "J’écris la bonne forme."
+      ],
+      "x": "<i>On peut dire : Les élèves <b>avaient</b> sorti. C’est le verbe <b>avoir</b> : <b>ont</b>.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Continuer le texte",
+   "p": "Raconte le retour de la classe en trois phrases.",
+   "q": "Emploie au moins <i>a</i> et <i>à</i>, <i>et</i> et <i>est</i>, <i>on</i> et <i>ont</i>. Mets ces mots entre crochets.",
+   "amorce": "[On] [est] rentrés…",
+   "crit": [
+    "Mon texte continue l’histoire.",
+    "J’ai employé les six homophones, entre crochets.",
+    "J’ai vérifié chacun par une manipulation.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>[On] [est] rentrés [à] cinq heures. Nora [a] dormi dans le bus [et] les autres [ont] chanté.</i>",
+   "crochets": true
+  }
+ },
+ "6-H2": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": null,
+    "items": [
+     [
+      "<i>Le guide a ___ comment les peintres travaillaient.</i>",
+      "expliqué",
+      "On peut dire <i>a vendu</i> : participe passé en <i>-é</i>.",
+      [
+       "expliqué",
+       "expliquer"
+      ],
+      "fin-e"
+     ],
+     [
+      "<i>Ils ont commencé à ___.</i>",
+      "dessiner",
+      "On peut dire <i>à vendre</i> : infinitif en <i>-er</i>.",
+      [
+       "dessiné",
+       "dessiner"
+      ],
+      "fin-e"
+     ],
+     [
+      "<i>Est-ce qu’on peut ___ ?</i>",
+      "dessiner",
+      "Après <i>peut</i>, on peut dire <i>vendre</i> : infinitif.",
+      [
+       "dessiné",
+       "dessiner"
+      ],
+      "fin-e"
+     ],
+     [
+      "<i>ses tableaux ___</i>",
+      "préférés",
+      "Un adjectif ou participe accordé avec <i>tableaux</i> : <i>préférés</i>.",
+      [
+       "préférer",
+       "préférés"
+      ],
+      "fin-e"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris la phrase du texte en remplaçant le verbe souligné par le verbe donné.",
+    "err": "fin-e",
+    "items": [
+     {
+      "p": "<i>Le guide a <u>accepté</u>.</i> (refuser)",
+      "r": "Le guide a refusé.",
+      "x": "<i>a vendu</i> : participe passé en <i>-é</i>."
+     },
+     {
+      "p": "<i>Ils ont commencé à <u>dessiner</u>.</i> (colorier)",
+      "r": "Ils ont commencé à colorier.",
+      "x": "<i>à vendre</i> : infinitif en <i>-er</i>."
+     },
+     {
+      "p": "<i>Nora a <u>demandé</u>…</i> (crier)",
+      "r": "Nora a crié…|Nora a crié",
+      "x": "<i>a vendu</i> : participe passé."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "fin-e",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente une phrase où un même verbe apparait à l’infinitif (<i>-er</i>) et au participe passé (<i>-é</i>).",
+      "q": "Mets les deux formes entre crochets, puis explique la manipulation.",
+      "amorce": "Ma phrase : … […] se remplace par vendre, […] par vendu…",
+      "crit": [
+       "Ma phrase est correcte.",
+       "Le même verbe est écrit en <i>-er</i> et en <i>-é</i>.",
+       "Je donne la manipulation avec <i>vendre</i> / <i>vendu</i>."
+      ],
+      "x": "<i>Il a [chanté] et il veut encore [chanter]. On dit : il a vendu, il veut vendre.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "fin-e",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « <i>Les élèves ont commencé à dessiné.</i> »",
+      "q": "Explique son erreur et corrige-la.",
+      "amorce": "Il s’est trompé parce que… Si on remplace par… Donc…",
+      "crit": [
+       "Je dis ce qui est faux.",
+       "Je remplace par <i>vendre</i> ou <i>vendu</i>.",
+       "J’écris la bonne forme."
+      ],
+      "x": "<i>On dit : commencé à <b>vendre</b>, pas à vendu. C’est l’infinitif : <b>dessiner</b>.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Continuer le texte",
+   "p": "Écris ce que Nora raconte à ses parents le soir.",
+   "q": "Emploie au moins deux infinitifs en <i>-er</i> et deux participes passés en <i>-é</i>. Mets-les entre crochets.",
+   "amorce": "« Nous avons [visité]… »",
+   "crit": [
+    "Mon texte continue l’histoire.",
+    "Il y a deux infinitifs et deux participes passés entre crochets.",
+    "J’ai vérifié chacun avec <i>vendre</i> / <i>vendu</i>.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>« Nous avons [visité] le musée. Le guide nous a [montré] des tableaux. Je voudrais y [retourner] pour [dessiner] encore. »</i>",
+   "crochets": true
+  }
+ },
+ "6-L1": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": null,
+    "items": [
+     [
+      "<i>la <b>rentrée</b></i> : le préfixe <i>re-</i> veut dire…",
+      "de nouveau",
+      "On <i>rentre</i> de nouveau à l’école.",
+      [
+       "de nouveau",
+       "contre",
+       "avant"
+      ],
+      "formation"
+     ],
+     [
+      "<i>une fille <b>souriante</b></i> : le mot vient de…",
+      "sourire",
+      "<i>souri-ante</i> : radical de <i>sourire</i> et suffixe <i>-ant</i>.",
+      [
+       "sourire",
+       "sourd",
+       "souris"
+      ],
+      "formation"
+     ],
+     [
+      "<i>un collège <b>immense</b></i> : un mot de la même famille…",
+      "immensité",
+      "<i>immense</i>, <i>immensité</i> : même radical.",
+      [
+       "immensité",
+       "mesure",
+       "immobile"
+      ],
+      "formation"
+     ],
+     [
+      "<i>Il ne connaissait personne.</i> Le mot de la même famille que <i>connaissait</i> :",
+      "inconnu",
+      "<i>connaitre</i>, <i>inconnu</i> : même radical.",
+      [
+       "inconnu",
+       "conte",
+       "naitre"
+      ],
+      "formation"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Forme le mot demandé à partir du mot du texte.",
+    "err": "formation",
+    "items": [
+     {
+      "p": "<i>souriante</i> → le nom",
+      "r": "sourire|le sourire|un sourire",
+      "x": "<i>souriante</i> vient du nom et du verbe <i>sourire</i>."
+     },
+     {
+      "p": "<i>connaissait</i> → l’adjectif contraire avec un préfixe",
+      "r": "inconnu",
+      "x": "<i>in-</i> + <i>connu</i>."
+     },
+     {
+      "p": "<i>immense</i> → le nom",
+      "r": "immensité|l’immensité",
+      "x": "Suffixe <i>-ité</i> : <i>immensité</i>."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "formation",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente une phrase avec un mot qui <b>semble</b> avoir un préfixe mais n’en a pas (par exemple <i>repas</i>, <i>dessin</i>).",
+      "q": "Mets le mot entre crochets, puis explique pourquoi ce n’est pas un préfixe.",
+      "amorce": "Ma phrase : … Le mot […] n’a pas de préfixe parce que…",
+      "crit": [
+       "Ma phrase est correcte.",
+       "Le mot commence comme un préfixe.",
+       "Je montre que le reste du mot n’existe pas seul."
+      ],
+      "x": "<i>Le [repas] était bon. « pas » seul ne veut pas dire manger : re- n’est pas un préfixe ici.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "formation",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « <i>souriante</i> est de la même famille que <i>souris</i>, car les deux commencent par <i>souri</i>. »",
+      "q": "Explique son erreur et corrige-la.",
+      "amorce": "Il s’est trompé parce que… Le sens… Donc…",
+      "crit": [
+       "Je dis ce qui est faux.",
+       "J’utilise le sens des mots.",
+       "Je donne la bonne famille."
+      ],
+      "x": "<i>Deux mots de la même famille ont un sens proche. <b>souriante</b> vient de <b>sourire</b> : la souris n’a rien à voir.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Continuer le texte",
+   "p": "Raconte le deuxième jour de Yanis au collège en trois phrases.",
+   "q": "Emploie au moins deux mots formés avec un préfixe ou un suffixe. Mets-les entre crochets.",
+   "amorce": "Le lendemain, Yanis [retrouva]…",
+   "crit": [
+    "Mon texte continue l’histoire.",
+    "Il y a deux mots dérivés entre crochets.",
+    "Je sais dire le radical de chaque mot.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>Le lendemain, Yanis [retrouva] la fille [souriante]. Elle s’appelait Inès et elle était très [bavarde].</i>",
+   "crochets": true
+  }
+ },
+ "6-L2": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": null,
+    "items": [
+     [
+      "<i>Dans la <b>cour</b>…</i> : ici, <i>cour</i> veut dire…",
+      "un espace dehors, au collège",
+      "Homonyme de <i>cours</i> (la leçon) et de <i>court</i> (petit).",
+      [
+       "un espace dehors, au collège",
+       "une leçon",
+       "petit"
+      ],
+      "polysemie"
+     ],
+     [
+      "<i>la gorge <b>serrée</b></i> : ici, <i>serrée</i> veut dire…",
+      "nouée par l’émotion",
+      "Sens figuré : il a peur, il est ému.",
+      [
+       "nouée par l’émotion",
+       "attachée fort",
+       "étroite"
+      ],
+      "polysemie"
+     ],
+     [
+      "<i>collège</i>, <i>école</i>, <i>lycée</i> : le mot générique (hyperonyme) est…",
+      "établissement scolaire",
+      "Le mot le plus général qui les englobe.",
+      [
+       "établissement scolaire",
+       "classe",
+       "cour"
+      ],
+      "polysemie"
+     ],
+     [
+      "<i>la <b>salle</b> 12</i> : un homonyme de <i>salle</i> est…",
+      "sale",
+      "<i>salle</i> / <i>sale</i> : même son, sens différent.",
+      [
+       "sale",
+       "salon",
+       "salir"
+      ],
+      "polysemie"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Écris une phrase avec le mot du texte pris dans un autre sens.",
+    "err": "polysemie",
+    "items": [
+     {
+      "p": "<i>la gorge serrée</i> (sens propre de <i>serrer</i>)",
+      "r": "Il serre la main de son ami.|Je serre ma ceinture.|Il serre la vis.",
+      "x": "Au sens propre, <i>serrer</i> veut dire tenir fort."
+     },
+     {
+      "p": "<i>la cour</i> (la cour du roi)",
+      "r": "Le roi réunit sa cour.|La cour du roi était nombreuse.",
+      "x": "<i>la cour</i> : les gens qui entourent un roi."
+     },
+     {
+      "p": "<i>perdu</i> (sens propre : avoir perdu un objet)",
+      "r": "J’ai perdu mes clés.|Il a perdu son stylo.",
+      "x": "Au sens propre : ne plus avoir un objet."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "polysemie",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente une phrase où un mot à plusieurs sens peut tromper le lecteur.",
+      "q": "Mets le mot entre crochets, puis donne le sens qu’il a dans ta phrase.",
+      "amorce": "Ma phrase : … Ici, […] veut dire…",
+      "crit": [
+       "Ma phrase est correcte.",
+       "Le mot a au moins deux sens.",
+       "Je dis lequel est employé et comment je le sais."
+      ],
+      "x": "<i>Il a pris une [note] au contrôle. Ici, note veut dire la note sur 20, pas une note de musique.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "polysemie",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « <i>Yanis avait la gorge serrée</i> veut dire que quelqu’un lui serrait le cou. »",
+      "q": "Explique son erreur et corrige-la.",
+      "amorce": "Il s’est trompé parce que… Le sens figuré… Donc…",
+      "crit": [
+       "Je dis ce qui est faux.",
+       "Je distingue sens propre et sens figuré.",
+       "Je donne le bon sens."
+      ],
+      "x": "<i>C’est un <b>sens figuré</b> : Yanis est ému, il a un peu peur. Personne ne lui serre le cou.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Continuer le texte",
+   "p": "Écris trois phrases où Yanis découvre le collège.",
+   "q": "Emploie un mot au sens figuré et un hyperonyme suivi de mots plus précis. Mets-les entre crochets.",
+   "amorce": "Yanis avait le cœur [léger]…",
+   "crit": [
+    "Mon texte continue l’histoire.",
+    "Il y a un sens figuré et un hyperonyme entre crochets.",
+    "Je sais expliquer chacun.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>Yanis avait le cœur [léger]. Dans le casier, il rangea ses [fournitures] : un cahier, une trousse et une règle.</i>",
+   "crochets": true
+  }
+ },
+ "6-L3": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": null,
+    "items": [
+     [
+      "<i>c’est du gâteau</i> veut dire…",
+      "c’est facile",
+      "Expression familière : c’est facile.",
+      [
+       "c’est facile",
+       "c’est bon à manger",
+       "c’est sucré"
+      ],
+      "expressions"
+     ],
+     [
+      "<i>avoir l’air perdu</i> veut dire…",
+      "sembler ne pas savoir où aller",
+      "<i>avoir l’air</i> : sembler.",
+      [
+       "sembler ne pas savoir où aller",
+       "avoir perdu son air",
+       "être en retard"
+      ],
+      "expressions"
+     ],
+     [
+      "<i>personne ne va te manger</i> veut dire…",
+      "tu n’as rien à craindre",
+      "Sens figuré : il n’y a pas de danger.",
+      [
+       "tu n’as rien à craindre",
+       "il n’y a pas de cantine",
+       "tu vas avoir faim"
+      ],
+      "expressions"
+     ],
+     [
+      "<i>Yanis éclata de rire.</i> Un synonyme de <i>éclata de rire</i> :",
+      "rit très fort",
+      "<i>éclater de rire</i> : rire tout à coup, très fort.",
+      [
+       "rit très fort",
+       "cassa quelque chose",
+       "pleura"
+      ],
+      "expressions"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris la phrase du texte en remplaçant l’expression par une phrase simple.",
+    "err": "expressions",
+    "items": [
+     {
+      "p": "<i>Ce collège, c’est du gâteau.</i>",
+      "r": "Ce collège, c’est facile.|Ce collège est facile.",
+      "x": "<i>c’est du gâteau</i> = c’est facile."
+     },
+     {
+      "p": "<i>Tu as l’air perdu.</i>",
+      "r": "Tu sembles perdu.|Tu sembles ne pas savoir où aller.",
+      "x": "<i>avoir l’air</i> = sembler."
+     },
+     {
+      "p": "<i>Personne ne va te manger !</i>",
+      "r": "Tu n’as rien à craindre !|N’aie pas peur !",
+      "x": "Sens figuré : il n’y a rien à craindre."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "expressions",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente une phrase avec une expression imagée qu’on ne peut pas comprendre mot à mot.",
+      "q": "Mets l’expression entre crochets, puis donne son sens.",
+      "amorce": "Ma phrase : … […] veut dire…",
+      "crit": [
+       "Ma phrase est correcte.",
+       "L’expression a un sens figuré.",
+       "Je donne son sens en mots simples."
+      ],
+      "x": "<i>Avant le contrôle, Lina avait [une boule au ventre]. Cela veut dire qu’elle avait peur.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "niveaux-langue",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « <i>C’est du gâteau</i> est du langage soutenu. »",
+      "q": "Explique son erreur et corrige-la.",
+      "amorce": "Il s’est trompé parce que… Dans quelle situation… Donc…",
+      "crit": [
+       "Je dis ce qui est faux.",
+       "Je donne le niveau de langue.",
+       "Je propose une phrase soutenue."
+      ],
+      "x": "<i>C’est une expression <b>familière</b>, qu’on dit entre amis. En langage soutenu : <b>c’est très facile</b>, <b>cela ne présente aucune difficulté</b>.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Continuer le texte",
+   "p": "Écris le message que Yanis envoie le soir à un ami de l’école primaire.",
+   "q": "Emploie au moins deux expressions imagées. Mets-les entre crochets.",
+   "amorce": "Salut ! Ce matin, j’avais [la gorge serrée]…",
+   "crit": [
+    "Mon message raconte la journée de Yanis.",
+    "Il y a deux expressions imagées entre crochets.",
+    "Je sais expliquer chaque expression.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>Salut ! Ce matin, j’avais [la gorge serrée]. Mais une fille m’a aidé et finalement, [c’était du gâteau] !</i>",
+   "crochets": true
+  }
+ }
+};
+  Object.keys(TEXTES).forEach(function (id) { const m = MODULE[id]; if (m && !m.texte) m.texte = TEXTES[id]; });
+  Object.keys(D).forEach(function (id) {
+    const s = ETAPES[id], d = D[id]; if (!s || s.gamme) return;
+    if (d.texte.length) { s.exos = d.texte.concat(s.exos || []); s.avecTexte = true; }
+    s.defi = (s.defi || []).concat(d.defi); s.gamme = d.gamme;
   });
 })();
 
