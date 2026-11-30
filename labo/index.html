@@ -3764,7 +3764,7 @@ NPARC.n4 = {
           items: [
             ['Dans <i>Victor Hugo, poète célèbre, est né en 1802.</i>, <i>poète célèbre</i> est…', 'apposé', 'Entre virgules, il désigne Victor Hugo.', ['épithète', 'apposé', 'COD'], 'apposition'],
             ['Dans <i>Surpris, le chat bondit.</i>, <i>Surpris</i> se rapporte à…', 'le chat', 'L’apposition en tête se rapporte au sujet.', ['le chat', 'bondit'], 'apposition'],
-            ['<i>Il est très gentil.</i> L’adjectif est au…', 'superlatif', '<i>très</i> : superlatif absolu.', ['comparatif', 'superlatif'], 'degres-adj'],
+            ['<i>Il est le moins bavard de tous.</i> L’adjectif est au…', 'superlatif d’infériorité', '<i>le moins… de tous</i> : superlatif d’infériorité. Attention : <i>très bavard</i> n’est pas un superlatif, <i>très</i> marque seulement l’intensité.', ['comparatif d’infériorité', 'superlatif d’infériorité', 'superlatif de supériorité'], 'degres-adj'],
             ['<i>Elle chante ___ que sa sœur.</i> (bien, supériorité)', 'mieux', '<i>mieux</i> est le comparatif de l’adverbe <i>bien</i>.', ['meilleur', 'mieux', 'plus bien'], 'degres-adj'],
             ['<i>C’est la ___ idée de toutes !</i> (mauvais)', 'pire', 'Superlatif : <i>la pire</i>.', ['plus pire', 'pire', 'pirement'], 'degres-adj']
           ] }
@@ -15726,7 +15726,7 @@ window.NPARC = window.NPARC || {};
       [
        "comparatif de supériorité",
        "superlatif",
-       "degré normal"
+       "superlatif de supériorité"
       ],
       "apposition"
      ]
@@ -15741,7 +15741,7 @@ window.NPARC = window.NPARC || {};
     "err": "degres-adj",
     "items": [
      {
-      "p": "<i>un petit être</i> → superlatif relatif (<i>de la maison</i>)",
+      "p": "<i>un petit être</i> → superlatif de supériorité (<i>de la maison</i>)",
       "r": "le plus petit être de la maison",
       "x": "<i>le plus</i> + adjectif + complément."
      },
@@ -15751,9 +15751,9 @@ window.NPARC = window.NPARC || {};
       "x": "<i>aussi… que</i> : égalité."
      },
      {
-      "p": "<i>une chose navrante</i> → superlatif absolu (<i>très</i>)",
-      "r": "une chose très navrante",
-      "x": "<i>très</i> + adjectif : superlatif absolu."
+      "p": "<i>une chose navrante</i> → comparatif d’égalité (<i>que la misère</i>)",
+      "r": "une chose aussi navrante que la misère",
+      "x": "<i>aussi</i> + adjectif + <i>que</i> : comparatif d’égalité."
      }
     ]
    },
@@ -21980,6 +21980,2162 @@ window.NPARC = window.NPARC || {};
 })();
 
 ;
+/* Laboratoire — lot E (30/11/2026), audit « Varier les QCM » : un troisième choix pour les questions à deux choix de « S’exercer »
+   (6ᵉ à 3ᵉ et FLE ; le socle garde deux choix, comme les bases et le Réflexe). Avec trois choix, la première erreur donne
+   droit au rappel de méthode et à un second essai (lot B). Généré par gen_lote/gen.py. Chargé après lot-d-ext.js. */
+(function () {
+  const NP = window.NPARC || {}, ETAPES = {};
+  Object.keys(NP).forEach(function (p) { (NP[p].modules || []).forEach(function (m) { m.steps.forEach(function (s) { ETAPES[s.id] = s; }); }); });
+  const O = {
+"6-P1": [
+[
+"<i>Elle rencontra compère le Loup.</i> Le sujet est :",
+[
+"rencontra",
+"Elle",
+"compère le Loup"
+]
+],
+[
+"<i>Sur la colline ___ deux moulins.</i>",
+[
+"tourne",
+"tournent",
+"tournes"
+]
+],
+[
+"<i>Le chien de mes voisins ___ toute la nuit.</i>",
+[
+"aboie",
+"aboient",
+"aboies"
+]
+],
+[
+"<i>Ma mère et ma tante ___ au marché.</i>",
+[
+"va",
+"vas",
+"vont"
+]
+],
+[
+"<i>Les élèves que je ___ sont en 6ᵉ.</i>",
+[
+"connais",
+"connait",
+"connaissent"
+]
+]
+],
+"6-P3": [
+[
+"<i>Le chat mange <b>dans la cuisine</b>.</i>",
+[
+"sujet",
+"CC",
+"complément du verbe"
+]
+],
+[
+"<i>Le chat mange <b>sa pâtée</b>.</i>",
+[
+"CC",
+"complément du verbe",
+"sujet"
+]
+],
+[
+"<i>Elle va <b>à Marseille</b>.</i>",
+[
+"sujet",
+"CC",
+"complément du verbe"
+]
+],
+[
+"<i>Elle chante <b>à Marseille</b>.</i>",
+[
+"CC",
+"complément du verbe",
+"sujet"
+]
+]
+],
+"6-V3": [
+[
+"<i>Il promet qu’il ___.</i>",
+[
+"viendrais",
+"viendra",
+"viendrait"
+]
+],
+[
+"<i>Il promit qu’il ___.</i>",
+[
+"viendra",
+"viendrais",
+"viendrait"
+]
+],
+[
+"<i>Elle pense qu’il ___ beau.</i>",
+[
+"fera",
+"ferait",
+"ferais"
+]
+],
+[
+"<i>Elle pensait qu’il ___ beau.</i>",
+[
+"ferais",
+"fera",
+"ferait"
+]
+],
+[
+"<i>Si j’___ le temps, je viendrais.</i>",
+[
+"aurai",
+"aurais",
+"avais"
+]
+]
+],
+"6-G1": [
+[
+"<i>ses yeux <b>doux</b></i>",
+[
+"attribut du sujet",
+"adjectif épithète",
+"complément du nom"
+]
+],
+[
+"<i>sa barbiche <b>de sous-officier</b></i>",
+[
+"adjectif épithète",
+"complément du nom",
+"attribut du sujet"
+]
+],
+[
+"<i>ses sabots <b>noirs</b> et <b>luisants</b></i>",
+[
+"attribut du sujet",
+"adjectif épithète",
+"complément du nom"
+]
+],
+[
+"<i>la petite chèvre <b>de M. Seguin</b></i>",
+[
+"attribut du sujet",
+"adjectif épithète",
+"complément du nom"
+]
+],
+[
+"<i>une ___ idée</i> (adjectif <i>bon</i>)",
+[
+"bon",
+"bonne",
+"bonnes"
+]
+],
+[
+"<i>des gestes ___</i> (adjectif <i>amical</i>)",
+[
+"amicals",
+"amicaux",
+"amicales"
+]
+],
+[
+"<i>les ___ de la ferme</i> (pluriel de <i>animal</i>)",
+[
+"animals",
+"animaux",
+"animaus"
+]
+]
+],
+"6-G2": [
+[
+"<i>ses longs poils blancs qui lui ___ une houppelande</i>",
+[
+"faisais",
+"faisait",
+"faisaient"
+]
+],
+[
+"<i>La chèvre se ___ très heureuse.</i>",
+[
+"trouvait",
+"trouvais",
+"trouvaient"
+]
+],
+[
+"<i>M. Seguin ___ derrière sa maison un clos.</i>",
+[
+"avait",
+"avaient",
+"avais"
+]
+],
+[
+"<i>De temps en temps il ___ voir si elle était bien.</i>",
+[
+"venais",
+"venait",
+"venaient"
+]
+],
+[
+"<i>Les feuilles de cet arbre ___ en automne.</i>",
+[
+"tombe",
+"tombent",
+"tombes"
+]
+],
+[
+"<i>Où ___ tes parents ?</i>",
+[
+"son",
+"est",
+"sont"
+]
+],
+[
+"<i>Le bruit des vagues me ___.</i>",
+[
+"berces",
+"berce",
+"bercent"
+]
+],
+[
+"<i>Je les ___ souvent.</i>",
+[
+"vois",
+"voit",
+"voient"
+]
+]
+],
+"6-G3": [
+[
+"<i>Il l’attacha à un pieu.</i> Au passé composé : <i>Il l’a ___</i>",
+[
+"attaché",
+"attacher",
+"attachée"
+]
+],
+[
+"<i>Il a ___ la chèvre à un pieu.</i>",
+[
+"attacher",
+"attaché",
+"attachée"
+]
+],
+[
+"<i>Ma sœur a ___ une tarte.</i>",
+[
+"préparé",
+"préparée",
+"préparer"
+]
+],
+[
+"<i>Cette tarte, ma sœur l’a ___ seule.</i>",
+[
+"préparer",
+"préparé",
+"préparée"
+]
+],
+[
+"<i>Les élèves ont ___ leurs exercices.</i>",
+[
+"fini",
+"finis",
+"finir"
+]
+]
+],
+"6-H1": [
+[
+"<i>Elle alla crier famine / Chez la fourmi, ___ voisine</i>",
+[
+"sa",
+"ses",
+"ça"
+]
+],
+[
+"<i>La fourmi n’___ pas prêteuse.</i>",
+[
+"es",
+"est",
+"et"
+]
+],
+[
+"<i>Elle a rangé ___ livres.</i>",
+[
+"c’est",
+"ses",
+"ces"
+]
+],
+[
+"<i>Regarde ___ nuages-là !</i>",
+[
+"ses",
+"ces",
+"c’est"
+]
+],
+[
+"<i>Le gâteau ___ prêt.</i>",
+[
+"et",
+"es",
+"est"
+]
+]
+],
+"6-H2": [
+[
+"<i>La cigale, ayant ___ / Tout l’été</i>",
+[
+"chantait",
+"chanté",
+"chanter"
+]
+],
+[
+"<i>Quelque grain pour ___</i>",
+[
+"subsisté",
+"subsistait",
+"subsister"
+]
+],
+[
+"<i>Les fleurs sont ___.</i>",
+[
+"faner",
+"fané",
+"fanées"
+]
+],
+[
+"<i>Mon ___ sonne à sept heures.</i>",
+[
+"réveil",
+"réveille",
+"réveils"
+]
+],
+[
+"<i>Il ___ dans un garage.</i>",
+[
+"travaillent",
+"travail",
+"travaille"
+]
+],
+[
+"<i>J’ai fini mon ___.</i>",
+[
+"travail",
+"travaille",
+"travails"
+]
+]
+],
+"6-L1": [
+[
+"<i>illisible</i> veut dire…",
+[
+"qu’on ne peut pas lire",
+"qu’on lit très bien",
+"qu’on lit souvent"
+]
+]
+],
+"5-P1": [
+[
+"Dans <i>Je leur ai répondu.</i>, <i>leur</i> est…",
+[
+"COD",
+"sujet",
+"COI"
+]
+],
+[
+"<i>Mes voisins nous ___ souvent.</i> (inviter)",
+[
+"invitons",
+"invite",
+"invitent"
+]
+],
+[
+"<i>Ces fleurs, je les ___ à ma mère.</i> (offrir)",
+[
+"offre",
+"offres",
+"offrent"
+]
+]
+],
+"5-P3": [
+[
+"<i>Quand il vit <b>que</b> l’autre touchait presque au bout…</i> Ici, <i>que</i> est…",
+[
+"un pronom relatif",
+"un pronom interrogatif",
+"une conjonction de subordination"
+]
+],
+[
+"<i>Le gâteau ___ est sur la table sent bon.</i>",
+[
+"dont",
+"qui",
+"que"
+]
+],
+[
+"<i>Le gâteau ___ tu as fait sent bon.</i>",
+[
+"qui",
+"dont",
+"que"
+]
+]
+],
+"5-P4": [
+[
+"Dans <i>« Nous partirons d’ici demain », annonça le capitaine.</i>, <i>nous</i> désigne…",
+[
+"les lecteurs",
+"le capitaine seul",
+"le capitaine et ses compagnons"
+]
+],
+[
+"<i>« Je reviendrai demain. »</i> rapporté dans un récit au passé donne :",
+[
+"Il déclara qu’il reviendrait le lendemain.",
+"Il déclara qu’il reviendra demain.",
+"Il déclara que je reviendrai demain."
+]
+],
+[
+"Que signale le tiret dans un dialogue ?",
+[
+"la fin du dialogue",
+"qu’une autre personne parle",
+"une question"
+]
+]
+],
+"5-V1": [
+[
+"<i>Elles ___ parties avant midi.</i> (futur antérieur)",
+[
+"auront",
+"seront",
+"serons"
+]
+]
+],
+"5-V2": [
+[
+"<i>Il faut que nous ___ ensemble.</i>",
+[
+"travaillerions",
+"travaillons",
+"travaillions"
+]
+],
+[
+"<i>Si tu ___ plus tôt, tu ne serais pas fatigué.</i>",
+[
+"te coucherais",
+"te coucheras",
+"te couchais"
+]
+],
+[
+"<i>D’après la radio, le président ___ malade.</i>",
+[
+"sera",
+"serais",
+"serait"
+]
+],
+[
+"<i>Bien qu’il ___ tard, nous continuons.</i>",
+[
+"est",
+"soit",
+"sera"
+]
+]
+],
+"5-V3": [
+[
+"<i>Il ___ beau ce jour-là, les oiseaux chantaient.</i>",
+[
+"fit",
+"faisait",
+"fera"
+]
+],
+[
+"<i>Tout à coup, le téléphone ___.</i>",
+[
+"sonnai",
+"sonnait",
+"sonna"
+]
+]
+],
+"5-G1": [
+[
+"Dans <i>Je mange du fromage.</i>, <i>du</i> est…",
+[
+"un article partitif",
+"de + le",
+"un article indéfini"
+]
+],
+[
+"Dans <i>la porte du garage</i>, <i>du</i> est…",
+[
+"un article partitif",
+"un article indéfini",
+"de + le"
+]
+],
+[
+"<i>___ élève a reçu un livre.</i>",
+[
+"Chaque",
+"Plusieurs",
+"Certains"
+]
+]
+],
+"5-G2": [
+[
+"Dans <i>La ville a été détruite par un séisme.</i>, le complément d’agent est…",
+[
+"a été détruite",
+"La ville",
+"par un séisme"
+]
+],
+[
+"<i>Les tableaux ont été ___ par le musée.</i>",
+[
+"acheter",
+"acheté",
+"achetés"
+]
+]
+],
+"5-G3": [
+[
+"<i>Patience et longueur de temps ___ plus que force ni que rage.</i>",
+[
+"Fait",
+"Fais",
+"Font"
+]
+],
+[
+"<i>Dont ses rugissements ne le ___ défaire.</i>",
+[
+"put",
+"purent",
+"pus"
+]
+],
+[
+"<i>De cette vérité deux fables ___ foi.</i>",
+[
+"ferons",
+"fera",
+"feront"
+]
+],
+[
+"<i>Une maille ___ emporta tout l’ouvrage.</i>",
+[
+"rongé",
+"rongée",
+"rongés"
+]
+],
+[
+"<i>Ma sœur ? Je l’ai ___ au marché.</i>",
+[
+"vu",
+"vue",
+"vus"
+]
+],
+[
+"<i>Mes amies ont ___ la chanson.</i>",
+[
+"appris",
+"apprises",
+"apprit"
+]
+],
+[
+"<i>La couleur des murs ___ triste.</i>",
+[
+"est",
+"et",
+"sont"
+]
+],
+[
+"<i>Les enfants, tu les as ___ ?</i>",
+[
+"appeler",
+"appelé",
+"appelés"
+]
+]
+],
+"5-H1": [
+[
+"<i>La chétive pécore s’enfla si bien ___ creva.</i>",
+[
+"qu’elle",
+"quel",
+"quelle"
+]
+],
+[
+"<i>Il se lève ___ l’aube.</i>",
+[
+"des",
+"dès",
+"dé"
+]
+],
+[
+"<i>Ce problème, il ___ intéresse.</i>",
+[
+"si",
+"ci",
+"s’y"
+]
+]
+],
+"5-H2": [
+[
+"Quel mot est bien écrit ?",
+[
+"orkestre",
+"orquestre",
+"orchestre"
+]
+],
+[
+"<i>un hémisphère ___</i>",
+[
+"entier",
+"entiers",
+"entière"
+]
+]
+],
+"5-L1": [
+[
+"Un <i>hippodrome</i> est un lieu pour…",
+[
+"les courses de chevaux",
+"les concerts",
+"les hippopotames"
+]
+],
+[
+"Une personne <i>polyglotte</i> parle…",
+[
+"une seule langue",
+"plusieurs langues",
+"très bien le français"
+]
+],
+[
+"La <i>chronologie</i> étudie…",
+[
+"les animaux préhistoriques",
+"l’ordre des évènements dans le temps",
+"les cartes du monde"
+]
+],
+[
+"Un <i>autographe</i> est…",
+[
+"une voiture ancienne",
+"une signature écrite par la personne elle-même",
+"un livre écrit à la main"
+]
+]
+],
+"5-L2": [
+[
+"Cette phrase sur les canards qui pondent des œufs est…",
+[
+"une métaphore",
+"une personnification",
+"une comparaison"
+]
+],
+[
+"<i>bataille, épée, bouclier, chevalier</i> forment le champ lexical…",
+[
+"de la guerre",
+"de la cuisine",
+"de la mer"
+]
+]
+],
+"5-L3": [
+[
+"<i>un objet long</i> : à l’oral, on prononce…",
+[
+"une liaison en [n]",
+"pas de liaison",
+"une liaison en [z]"
+]
+],
+[
+"<i>inexpliqué et inexplicable</i> : après <i>et</i>…",
+[
+"on ne fait jamais la liaison",
+"on fait la liaison en [z]",
+"on fait la liaison en [t]"
+]
+]
+],
+"4-P1": [
+[
+"<i>Le bruit des voitures qui passent sous mes fenêtres m’___.</i>",
+[
+"empêche",
+"empêchent",
+"empêches"
+]
+],
+[
+"<i>Les photos que mon oncle a prises en Islande ___ superbes.</i>",
+[
+"est",
+"sont",
+"son"
+]
+],
+[
+"Quelle phrase est à la forme impersonnelle ?",
+[
+"Il reste chez lui.",
+"Il reste du pain.",
+"Il reste calme."
+]
+],
+[
+"<i>Il ___ beaucoup de monde à la fête.</i>",
+[
+"y avait",
+"y avaient",
+"y avais"
+]
+],
+[
+"<i>Ni le froid ni la pluie ne nous ___.</i>",
+[
+"arrête",
+"arrêtent",
+"arrêtes"
+]
+]
+],
+"4-P3": [
+[
+"<i>Je pensais <b>que tu serais contente</b>.</i>",
+[
+"circonstancielle",
+"complétive",
+"relative"
+]
+],
+[
+"<i>une toilette convenable, <b>qui pourrait te servir encore</b></i>",
+[
+"complétive",
+"relative",
+"circonstancielle"
+]
+],
+[
+"<i>en voyant <b>que sa femme pleurait</b></i>",
+[
+"circonstancielle",
+"complétive",
+"relative"
+]
+],
+[
+"<i>la somme <b>qu’elle pouvait demander</b></i>",
+[
+"circonstancielle",
+"complétive",
+"relative"
+]
+]
+],
+"4-V1": [
+[
+"<i>Il travaille en écoutant de la musique.</i> <i>en écoutant</i> est…",
+[
+"un participe présent",
+"un infinitif",
+"un gérondif"
+]
+]
+],
+"4-V2": [
+[
+"<i>Si nous ___ plus tôt, nous aurions le train.</i>",
+[
+"partirions",
+"partirons",
+"partions"
+]
+],
+[
+"<i>J’espère qu’il ___ beau.</i>",
+[
+"fera",
+"ferait",
+"fasse"
+]
+],
+[
+"<i>Elle m’a dit qu’elle m’___.</i>",
+[
+"écrira",
+"écrirait",
+"écrive"
+]
+],
+[
+"<i>Je regrette que Paul ne ___ pas venu.</i>",
+[
+"est",
+"soit",
+"sera"
+]
+]
+],
+"4-V3": [
+[
+"<i>Elle est en train d’écrire.</i> L’action est…",
+[
+"en cours",
+"pas encore commencée",
+"terminée"
+]
+],
+[
+"<i>Dès qu’il eut fini, il sortit.</i> <i>eut fini</i> montre une action…",
+[
+"en cours",
+"qui n’a pas encore eu lieu",
+"terminée avant une autre"
+]
+]
+],
+"4-G1": [
+[
+"Dans <i>Surpris, le chat bondit.</i>, <i>Surpris</i> se rapporte à…",
+[
+"le chat",
+"bondit",
+"la phrase entière"
+]
+]
+],
+"4-G2": [
+[
+"<i><b>ce</b> petit être pas plus gros qu’un oiseau</i> : <i>ce</i> est…",
+[
+"un déterminant démonstratif",
+"un pronom personnel",
+"un pronom démonstratif"
+]
+],
+[
+"Dans <i>Je reste, car il pleut.</i>, <i>car</i> est…",
+[
+"une conjonction de coordination",
+"une conjonction de subordination",
+"un adverbe"
+]
+]
+],
+"4-G3": [
+[
+"<i>L’injustice l’avait ___ hargneuse.</i>",
+[
+"fait",
+"faites",
+"faite"
+]
+],
+[
+"<i>La misère l’avait ___ laide.</i>",
+[
+"rendu",
+"rendue",
+"rendues"
+]
+],
+[
+"<i>ce petit être pas plus gros qu’un oiseau, tremblant, effarouché et frissonnant, ___ le premier</i>",
+[
+"éveiller",
+"éveillé",
+"éveillée"
+]
+],
+[
+"<i>Nous avons ___ nos amis.</i> (inviter)",
+[
+"inviter",
+"invité",
+"invités"
+]
+],
+[
+"<i>des festivals ___</i> (régional)",
+[
+"régionals",
+"régionales",
+"régionaux"
+]
+]
+],
+"4-H1": [
+[
+"<i>Ce n’est pas moi, madame, qui ai vendu cette rivière ; j’ai ___ seulement fournir l’écrin.</i>",
+[
+"du",
+"dut",
+"dû"
+]
+],
+[
+"<i>Tu aurais ___ me la rendre plus tôt.</i>",
+[
+"dut",
+"du",
+"dû"
+]
+],
+[
+"<i>en déposant sur le comptoir ___ marchand</i>",
+[
+"du",
+"dut",
+"dû"
+]
+]
+],
+"4-H2": [
+[
+"Récit de la vie de quelqu’un :",
+[
+"biografie",
+"biographie",
+"biograffie"
+]
+],
+[
+"Lieu où l’on garde des livres :",
+[
+"bibliotèque",
+"bibliothèque",
+"bibliothéque"
+]
+]
+],
+"4-L2": [
+[
+"<i>Respectueux</i> veut dire…",
+[
+"qui manque de respect",
+"qui montre du respect",
+"qui mérite le respect"
+]
+],
+[
+"<i>un pic</i> est un mot plus précis que…",
+[
+"une montagne",
+"un arbre",
+"une péninsule"
+]
+],
+[
+"<i>La voiture est entrée en ___ avec un camion.</i>",
+[
+"collusion",
+"collision",
+"collation"
+]
+]
+],
+"4-L3": [
+[
+"<i>Ah ! non ! c’est un peu court, jeune homme !</i> Cyrano veut dire que c’est très pauvre : c’est…",
+[
+"une litote",
+"une hyperbole",
+"une métaphore"
+]
+],
+[
+"<i>C’est la Mer Rouge quand il saigne !</i>",
+[
+"une anaphore",
+"une litote",
+"une hyperbole"
+]
+]
+],
+"3-P1": [
+[
+"<i>Je considère ce joueur comme le meilleur.</i> <i>comme le meilleur</i> est…",
+[
+"COD",
+"CC de manière",
+"attribut du COD"
+]
+],
+[
+"<i>J’ai mangé une pomme verte.</i> <i>verte</i> est…",
+[
+"attribut du sujet",
+"épithète",
+"attribut du COD"
+]
+],
+[
+"<i>Il s’occupe de son jardin.</i> →",
+[
+"Il s’y occupe.",
+"Il s’en occupe.",
+"Il l’occupe."
+]
+]
+],
+"3-P2": [
+[
+"<i>Même s’il pleut, je sortirai.</i>",
+[
+"condition",
+"cause",
+"concession"
+]
+]
+],
+"3-P4": [
+[
+"<i>J’avais ça en magasin, <b>parait-il</b>.</i> <i>parait-il</i> montre que Bonnemort…",
+[
+"n’en est pas tout à fait sûr",
+"ment volontairement",
+"est absolument certain"
+]
+],
+[
+"<i>Ils sont malins, les bougres !</i> Bonnemort exprime…",
+[
+"une question",
+"un jugement",
+"une information neutre"
+]
+],
+[
+"<i>J’irai <b>bien</b> deux années.</i> <i>bien</i> montre…",
+[
+"qu’il refuse de partir",
+"qu’il en est sûr et décidé",
+"qu’il hésite"
+]
+],
+[
+"<i>Elle se demandait s’il viendrait.</i> est…",
+[
+"du discours indirect",
+"du discours direct",
+"du discours indirect libre"
+]
+]
+],
+"3-V1": [
+[
+"<i>Il eut terminé avant midi.</i>",
+[
+"indicatif passé antérieur",
+"subjonctif plus-que-parfait",
+"indicatif plus-que-parfait"
+]
+],
+[
+"<i>Je doutais qu’il pût venir.</i> <i>pût</i> est…",
+[
+"passé simple",
+"imparfait de l’indicatif",
+"subjonctif imparfait"
+]
+]
+],
+"3-V2": [
+[
+"<i>Il attendit qu’un autre patron <b>voulût</b> le mener en Italie.</i>",
+[
+"subjonctif",
+"conditionnel",
+"indicatif"
+]
+],
+[
+"<i>Si le gouverneur <b>fait</b> quelque difficulté…</i>",
+[
+"subjonctif",
+"indicatif",
+"conditionnel"
+]
+],
+[
+"<i>Il signifia qu’il ne <b>pouvait</b> partir à moins de vingt-mille.</i>",
+[
+"subjonctif",
+"indicatif",
+"conditionnel"
+]
+],
+[
+"<i>Il faut qu’il <b>soit</b> bien riche.</i>",
+[
+"subjonctif",
+"indicatif",
+"conditionnel"
+]
+],
+[
+"<i>Il travaille afin que ses enfants ___ étudier.</i>",
+[
+"pourront",
+"peuvent",
+"puissent"
+]
+],
+[
+"<i>Il attendait depuis une heure.</i> L’action est vue…",
+[
+"dans son déroulement",
+"comme un projet",
+"comme achevée"
+]
+],
+[
+"<i>Quand il a mangé, il fait la sieste.</i> <i>a mangé</i> montre…",
+[
+"une action en cours",
+"une action accomplie",
+"une action à venir"
+]
+]
+],
+"3-V3": [
+[
+"<i>Les deux moutons furent embarqués.</i> On ne dit pas par qui : cela permet…",
+[
+"de cacher qui agit",
+"de montrer qui agit",
+"de situer l’action dans le futur"
+]
+],
+[
+"<i>le patron prend son temps, met à la voile, démarre</i> : le passage au présent…",
+[
+"rend la scène rapide et vivante",
+"montre une action terminée",
+"exprime une vérité générale"
+]
+],
+[
+"Au féminin : <i>Il s’est assis, surpris.</i>",
+[
+"Elle s’est assis, surpris.",
+"Elle s’est assise, surprise.",
+"Elle s’est assise, surpris."
+]
+],
+[
+"<i>Si nous ___ plus riches, nous voyagerions.</i>",
+[
+"serions",
+"serons",
+"étions"
+]
+],
+[
+"<i>Des milliers d’arbres ont été abattus.</i> L’effet principal :",
+[
+"insister sur les arbres détruits",
+"accuser les bucherons",
+"féliciter les bucherons"
+]
+]
+],
+"3-G1": [
+[
+"<i><b>Tout</b> est d’airain, <b>tout</b> est de fer.</i> <i>tout</i> est…",
+[
+"un adverbe",
+"un pronom indéfini",
+"un déterminant indéfini"
+]
+],
+[
+"<i>Ils ne comprennent <b>rien</b> à leur destin.</i> <i>rien</i> est…",
+[
+"un nom",
+"un pronom indéfini",
+"un adverbe de négation"
+]
+],
+[
+"Dans <i>Rien ne bouge.</i>, <i>Rien</i> est…",
+[
+"un adverbe",
+"un nom",
+"un pronom indéfini"
+]
+],
+[
+"<i>Aucun de mes amis ___ là.</i>",
+[
+"était",
+"n’était",
+"n’étaient"
+]
+],
+[
+"Dans <i>Certaines réponses sont fausses.</i>, <i>Certaines</i> est…",
+[
+"un déterminant indéfini",
+"un adjectif qualificatif",
+"un pronom indéfini"
+]
+]
+],
+"3-G2": [
+[
+"<i>Ces doux êtres pensifs <b>que</b> la fièvre maigrit</i> : l’antécédent de <i>que</i> est…",
+[
+"ces doux êtres pensifs",
+"pensifs",
+"la fièvre"
+]
+],
+[
+"<i>voyez ce que nous font les hommes</i> → <i>voyez les malheurs que nous ont ___ les hommes</i>",
+[
+"fait",
+"faites",
+"faits"
+]
+],
+[
+"<i>Ô servitude infâme <b>imposée</b> à l’enfant !</i> <i>imposée</i> s’accorde avec…",
+[
+"infâme",
+"servitude",
+"l’enfant"
+]
+],
+[
+"<i>Défait ce qu’a fait Dieu</i> : <i>fait</i> ne prend pas de marque d’accord parce que…",
+[
+"fait est à l’infinitif",
+"que reprend ce, masculin singulier",
+"fait ne s’accorde jamais"
+]
+],
+[
+"<i>Les fautes que tu as ___ sont graves.</i> (commettre)",
+[
+"commit",
+"commis",
+"commises"
+]
+],
+[
+"<i>La somme que ce vélo a ___ m’a surpris.</i> (couter)",
+[
+"coutés",
+"couté",
+"coutée"
+]
+],
+[
+"<i>L’histoire que ma grand-mère m’a ___ était belle.</i> (raconter)",
+[
+"raconter",
+"raconté",
+"racontée"
+]
+],
+[
+"<i>Les enfants que j’ai ___ jouer</i> (voir)",
+[
+"voir",
+"vu",
+"vus"
+]
+],
+[
+"<i>Les amies qu’elle a ___ partir</i> (laisser)",
+[
+"laissé",
+"laissées",
+"laissés"
+]
+]
+],
+"3-G3": [
+[
+"<i>tous ces enfants dont pas un seul ne ___</i>",
+[
+"rit",
+"ris",
+"rient"
+]
+],
+[
+"<i>une machine sombre, Monstre hideux qui ___ on ne sait quoi</i>",
+[
+"mâche",
+"mâchent",
+"mâches"
+]
+],
+[
+"<i>___ sous les dents d’une machine sombre, […] Ils travaillent.</i>",
+[
+"Accroupit",
+"Accroupi",
+"Accroupis"
+]
+],
+[
+"<i>Innocents dans un bagne, anges dans un enfer</i> : ces appositions se rapportent à…",
+[
+"ils, les enfants",
+"le bagne",
+"la machine"
+]
+],
+[
+"<i>C’est moi qui ___ la vaisselle.</i> (faire)",
+[
+"fait",
+"font",
+"fais"
+]
+],
+[
+"<i>Ce sont mes parents qui m’___ appris à nager.</i>",
+[
+"a",
+"on",
+"ont"
+]
+]
+],
+"3-H1": [
+[
+"<i>une palissade, ___ mur de grosses planches</i>",
+[
+"quelque",
+"quelques",
+"quel que"
+]
+],
+[
+"<i>sans qu’il <b>comprît</b></i> : l’accent circonflexe indique…",
+[
+"un subjonctif imparfait",
+"un passé simple",
+"un futur"
+]
+],
+[
+"<i>Il a ___ soixante ans.</i> (environ)",
+[
+"quelque",
+"quelques",
+"quel que"
+]
+]
+],
+"3-H2": [
+[
+"<i>une <b>palissade</b></i> : pourquoi deux <i>s</i> ?",
+[
+"pour faire le son [z]",
+"pour faire le son [s] entre deux voyelles",
+"parce que le mot est au pluriel"
+]
+],
+[
+"<i>les feux <b>brulaient</b></i> : depuis les rectifications de 1990, <i>bruler</i> peut s’écrire…",
+[
+"avec deux r",
+"sans accent circonflexe",
+"avec deux l"
+]
+],
+[
+"Quel mot est bien écrit ?",
+[
+"rume",
+"atellier",
+"rhume"
+]
+],
+[
+"Quel mot est bien écrit ?",
+[
+"attelier",
+"atellier",
+"atelier"
+]
+],
+[
+"Graphie rectifiée de <i>il connait</i> :",
+[
+"il connait",
+"il conait",
+"il connais"
+]
+]
+],
+"3-L1": [
+[
+"Un <i>bénévole</i>…",
+[
+"veut le bien, travaille sans être payé",
+"est très riche",
+"est payé très cher"
+]
+],
+[
+"Un <i>polyglotte</i> parle…",
+[
+"une seule langue",
+"plusieurs langues",
+"une langue ancienne"
+]
+],
+[
+"Le mot <i>balcon</i> vient…",
+[
+"de l’italien",
+"de l’arabe",
+"de l’anglais"
+]
+]
+],
+"3-L2": [
+[
+"<i>le prince des nuées […] se rit de l’archer</i> : <i>se rire de</i> veut dire…",
+[
+"pleurer de peur",
+"se moquer du danger",
+"rire avec un ami"
+]
+],
+[
+"<i>Ce discours est creux.</i> <i>creux</i> signifie…",
+[
+"vide de sens",
+"percé d’un trou",
+"très long"
+]
+],
+[
+"<i>Avoir la main verte</i>, c’est…",
+[
+"savoir jardiner",
+"être peintre",
+"être malade"
+]
+],
+[
+"<i>Mettre les pieds dans le plat</i>, c’est…",
+[
+"aborder maladroitement un sujet délicat",
+"renverser un plat",
+"mal se tenir à table"
+]
+],
+[
+"<i>Prendre ses jambes à son cou</i>, c’est…",
+[
+"avoir mal au cou",
+"faire du sport",
+"s’enfuir en courant"
+]
+]
+],
+"3-L3": [
+[
+"<i>Le Poète est semblable au prince des nuées</i>",
+[
+"une personnification",
+"une comparaison",
+"une métaphore"
+]
+],
+[
+"<i>Ô rage ! ô désespoir ! ô vieillesse ennemie !</i> (Corneille)",
+[
+"une anaphore",
+"une comparaison",
+"une litote"
+]
+],
+[
+"<i>Je me meurs, je suis mort, je suis enterré.</i> (Molière)",
+[
+"une antithèse",
+"une comparaison",
+"une gradation"
+]
+]
+],
+"F-A1-1": [
+[
+"Tu veux savoir l’heure. Tu dis :",
+[
+"Il est quelle heure.",
+"Quelle heure est-il ?",
+"L’heure est quelle ?"
+]
+],
+[
+"Tu ne comprends pas. Tu dis au professeur :",
+[
+"Répète !",
+"Quoi ?",
+"Pouvez-vous répéter, s’il vous plait ?"
+]
+],
+[
+"<i>Prenez vos cahiers.</i> est…",
+[
+"une question",
+"un ordre",
+"une affirmation"
+]
+]
+],
+"F-A1-2": [
+[
+"<i>Je n’y pensais <b>plus</b>.</i> <i>ne… plus</i> veut dire…",
+[
+"avant oui, maintenant non",
+"toujours",
+"beaucoup"
+]
+],
+[
+"<i>Il ne craint <b>rien</b> ni <b>personne</b>.</i> Il n’a peur…",
+[
+"d’aucune chose et d’aucune personne",
+"de la nuit seulement",
+"de tout le monde"
+]
+],
+[
+"En classe :",
+[
+"Je n’ai compris pas.",
+"Je n’ai pas compris.",
+"J’ai pas compris."
+]
+],
+[
+"Le matin :",
+[
+"Je ne prends jamais de petit-déjeuner.",
+"Je prends jamais de petit-déjeuner.",
+"Je prends ne jamais de petit-déjeuner."
+]
+],
+[
+"Dans la cour :",
+[
+"Il y a personne.",
+"Il n’y a personne.",
+"Il n’y a pas personne."
+]
+],
+[
+"Après le repas :",
+[
+"J’ai plus faim.",
+"Je n’ai plus faim.",
+"Je n’ai faim plus."
+]
+]
+],
+"F-A1-3": [
+[
+"<i>___ onze ans.</i>",
+[
+"j’as",
+"j’ai",
+"je suis"
+]
+]
+],
+"F-A1-4": [
+[
+"<i>___ petite chèvre de M. Seguin</i>",
+[
+"la",
+"les",
+"le"
+]
+],
+[
+"<i>M. Seguin avait derrière sa maison ___ clos entouré d’aubépines.</i>",
+[
+"un",
+"une",
+"des"
+]
+],
+[
+"<i>La chèvre broutait ___ herbe de si bon cœur.</i>",
+[
+"l’",
+"la",
+"le"
+]
+]
+],
+"F-A1-5": [
+[
+"<i>ses yeux ___</i>",
+[
+"doux",
+"douces",
+"douce"
+]
+],
+[
+"<i>ses sabots noirs et ___</i>",
+[
+"luisant",
+"luisants",
+"luisantes"
+]
+],
+[
+"<i>ses cornes ___</i>",
+[
+"zébré",
+"zébrés",
+"zébrées"
+]
+],
+[
+"<i>Ma tante est ___.</i> (petit)",
+[
+"petit",
+"petits",
+"petite"
+]
+],
+[
+"<i>Mes cousins ___ drôles.</i>",
+[
+"est",
+"son",
+"sont"
+]
+],
+[
+"<i>Les fleurs ___ jolies.</i>",
+[
+"est",
+"sont",
+"son"
+]
+]
+],
+"F-A1-6": [
+[
+"<i>La cigale, ayant chanté tout ___ été</i>",
+[
+"la",
+"l’",
+"le"
+]
+],
+[
+"<i>Je vous paierai avant ___ aout</i>",
+[
+"la",
+"l’",
+"le"
+]
+],
+[
+"<i>Je vous paierai, foi ___ animal</i>",
+[
+"du",
+"d’",
+"de"
+]
+],
+[
+"<i>C’est ___ hôpital.</i>",
+[
+"le",
+"la",
+"l’"
+]
+],
+[
+"<i>Je ne sais pas ___ elle vient.</i>",
+[
+"si",
+"s’",
+"ci"
+]
+],
+[
+"<i>___ hibou</i>",
+[
+"le",
+"la",
+"l’"
+]
+]
+],
+"F-A2-1": [
+[
+"<i>Je n’avais pas huit ans, lorsque je suis descendu.</i> Le verbe <i>descendre</i> est conjugué avec l’auxiliaire…",
+[
+"aller",
+"être",
+"avoir"
+]
+],
+[
+"<i>J’ai tout fait là-dedans.</i> Le verbe <i>faire</i> est conjugué avec…",
+[
+"avoir",
+"être",
+"aller"
+]
+],
+[
+"<i>Ils m’___ fait charretier.</i>",
+[
+"on",
+"ont",
+"sont"
+]
+],
+[
+"<i>quand j’ai <b>eu</b> la force de rouler</i> : <i>eu</i> est le participe passé de…",
+[
+"avoir",
+"être",
+"aller"
+]
+],
+[
+"<i>Mes cousins ___ de Tunisie.</i> (venir)",
+[
+"ont venu",
+"sont venus",
+"sont venu"
+]
+],
+[
+"<i>Dimanche, je ___ tard.</i> (se lever)",
+[
+"me levé",
+"me suis levé",
+"m’ai levé"
+]
+]
+],
+"F-A2-2": [
+[
+"Consigne : <i>« Relevez les adjectifs. »</i> Il faut…",
+[
+"inventer des adjectifs",
+"trouver les adjectifs et les recopier",
+"effacer les adjectifs"
+]
+],
+[
+"Consigne : <i>« Justifiez. »</i> Il faut…",
+[
+"dire pourquoi",
+"recopier",
+"répondre oui ou non"
+]
+]
+],
+"F-A2-3": [
+[
+"<i>Tu as répondu à ta sœur ? — Oui, je ___ ai répondu.</i>",
+[
+"leur",
+"la",
+"lui"
+]
+],
+[
+"<i>Tu connais ces filles ? — Oui, je ___ connais.</i>",
+[
+"les",
+"lui",
+"leur"
+]
+]
+],
+"F-A2-4": [
+[
+"<i>Elle donne ce petit nom d’amour à ___ dernier né.</i>",
+[
+"son",
+"sont",
+"sons"
+]
+],
+[
+"<i>Il ___ hardi comme un bouc.</i>",
+[
+"et",
+"es",
+"est"
+]
+],
+[
+"<i>Honorine ___ encore oublié de fermer les poules.</i>",
+[
+"a",
+"à",
+"as"
+]
+],
+[
+"<i>Salut ! J’___ fini mes devoirs.</i>",
+[
+"ai",
+"est",
+"es"
+]
+],
+[
+"<i>Mes parents ___ d’accord.</i>",
+[
+"sons",
+"son",
+"sont"
+]
+],
+[
+"<i>Rendez-vous ___ 15 h.</i>",
+[
+"a",
+"as",
+"à"
+]
+]
+],
+"F-A2-5": [
+[
+"Synonyme de <i>maison</i> :",
+[
+"voiture",
+"habitation",
+"jardin"
+]
+],
+[
+"Contraire de <i>propre</i> :",
+[
+"net",
+"sale",
+"neuf"
+]
+],
+[
+"Contraire de <i>faire</i> :",
+[
+"refaire",
+"défaire",
+"parfaire"
+]
+],
+[
+"Même famille que <i>fleur</i> :",
+[
+"fleuriste",
+"rose",
+"jardin"
+]
+],
+[
+"<i>football, tennis, basket</i> sont des…",
+[
+"jeux vidéo",
+"métiers",
+"sports"
+]
+]
+],
+"F-B1-2": [
+[
+"<i>— Que veux-tu que je fasse de cela ?</i> Qui parle ?",
+[
+"Mathilde",
+"le narrateur",
+"le mari"
+]
+],
+[
+"Le tiret (—) au début d’une ligne veut dire…",
+[
+"qu’un personnage parle",
+"qu’on fait une liste",
+"que le texte est fini"
+]
+],
+[
+"<i>dit-il</i>, <i>répondit-elle</i> : ces petits morceaux servent à…",
+[
+"dire qui parle",
+"poser une question",
+"conclure le texte"
+]
+],
+[
+"<i>Sami dit : « J’ai perdu mon sac. »</i> →",
+[
+"Sami dit qu’il a perdu son sac.",
+"Sami dit que j’ai perdu mon sac.",
+"Sami dit qu’il a perdu mon sac."
+]
+],
+[
+"<i>Elle me demande : « Tu as faim ? »</i> →",
+[
+"Elle me demande si j’ai faim.",
+"Elle me demande si tu as faim.",
+"Elle me demande tu as faim."
+]
+],
+[
+"<i>Ma mère me dit : « Range ta chambre. »</i> →",
+[
+"Ma mère me dit de ranger sa chambre.",
+"Ma mère me dit de ranger ma chambre.",
+"Ma mère me dit range ta chambre."
+]
+],
+[
+"Quelle ponctuation ouvre les paroles ?",
+[
+"deux-points et guillemets",
+"une virgule",
+"un point"
+]
+],
+[
+"<i>Il a dit : « Je viendrai. »</i> →",
+[
+"Il a dit que je viendrai.",
+"Il a dit qu’il viendra.",
+"Il a dit qu’il viendrait."
+]
+]
+],
+"F-B1-3": [
+[
+"<i>Sire, que Votre Majesté ne se mette pas en colère.</i> L’agneau parle…",
+[
+"très poliment",
+"avec colère",
+"en se moquant"
+]
+],
+[
+"<i>Il faut que je me <b>venge</b>.</i> Après <i>il faut que</i>, le verbe est au…",
+[
+"subjonctif",
+"imparfait",
+"futur"
+]
+],
+[
+"<i>Comment l’<b>aurais</b>-je fait, si je n’étais pas né ?</i> Le verbe parle d’une chose…",
+[
+"impossible",
+"qui arrive souvent",
+"certaine"
+]
+],
+[
+"<i>Tu <b>seras</b> châtié de ta témérité.</i> C’est…",
+[
+"un futur",
+"un conditionnel",
+"un passé composé"
+]
+],
+[
+"<i>Si j’étais président, je ___ l’école gratuite pour tous.</i>",
+[
+"rendrai",
+"rendrais",
+"rends"
+]
+],
+[
+"<i>Il faut que vous ___ vos affaires.</i>",
+[
+"prendrez",
+"prenez",
+"preniez"
+]
+],
+[
+"<i>J’___ bien un dessert.</i> (aimer)",
+[
+"aimerai",
+"aimerais",
+"aimerait"
+]
+],
+[
+"<i>Ma mère veut que je ___ tôt.</i> (rentrer)",
+[
+"rentre",
+"rentrais",
+"rentrerai"
+]
+]
+],
+"F-B1-4": [
+[
+"<i>avoir pignon sur rue</i> veut dire…",
+[
+"avoir une belle maison, être bien installé",
+"avoir un nez rouge",
+"avoir peur de sortir"
+]
+],
+[
+"<i>Hé, ardé ! C’est-y un nez ? Nanain !</i> Ce langage est…",
+[
+"familier, comme à la campagne",
+"courant",
+"soutenu"
+]
+],
+[
+"<i>Souffrez, monsieur, qu’on vous salue.</i> Ce langage est…",
+[
+"soutenu",
+"familier",
+"courant"
+]
+],
+[
+"<i>Il a un poil dans la main</i> :",
+[
+"il est très fort",
+"il est paresseux",
+"il a besoin de se raser"
+]
+],
+[
+"Dans une lettre au principal, on écrit :",
+[
+"Merci beaucoup, à plus !",
+"Merci, c’est cool.",
+"Je vous remercie."
+]
+],
+[
+"<i>flipper</i> (avoir peur) est…",
+[
+"courant",
+"familier",
+"soutenu"
+]
+],
+[
+"<i>Donner sa langue au chat</i> :",
+[
+"parler la langue des chats",
+"renoncer à trouver la réponse",
+"nourrir son chat"
+]
+]
+]
+};
+  Object.keys(O).forEach(function (id) { const s = ETAPES[id]; if (!s) return;
+    O[id].forEach(function (q) { (s.exos || []).forEach(function (e) { if (e.kind !== 'choice') return;
+      e.items.forEach(function (it) { if (it[0] === q[0]) it[3] = q[1]; }); }); }); });
+})();
+
+;
 /* Approfondissement 6ᵉ — écrit pour le Laboratoire de la langue (M. Lesage, enseignant de français), licence CC BY-NC-SA 4.0.
    Lot 5 (23/11/2026) : pour chaque étape du parcours 6ᵉ, deux séries (c : consolidation, d : défi), proposées selon le diagnostic et les erreurs.
    Format : APPRO[pid][id de l’étape] = { c: [exo], d: [exo] } ; exo comme dans parcours2.js. */
@@ -23361,7 +25517,7 @@ APPRO.n4 = {
           ['<i>Léa est plus grande que sa sœur.</i>', 'comparatif', 'On compare deux éléments.'],
           ['<i>C’est le plus haut sommet d’Europe.</i>', 'superlatif', 'Le plus haut de tous.'],
           ['<i>Ce film est aussi drôle que l’autre.</i>', 'comparatif', 'Comparatif d’égalité.'],
-          ['<i>Elle est très gentille.</i>', 'superlatif', 'Superlatif absolu : sans comparaison.'],
+          ['<i>Elle est la moins bavarde de la classe.</i>', 'superlatif', 'Superlatif d’infériorité : <i>la moins… de</i>. (<i>très bavarde</i> n’est pas un superlatif : <i>très</i> marque l’intensité.)'],
           ['<i>Il est moins rapide que toi.</i>', 'comparatif', 'Comparatif d’infériorité.']
         ] }
     ],
