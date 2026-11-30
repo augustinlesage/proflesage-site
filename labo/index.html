@@ -476,6 +476,8 @@ html.fle[data-theme="dark"]:not(.dys){--paper:#211d15;--sheet:#2c271d;--soft:#3a
 html.dys .carte-fle{background:var(--sheet)}
 /* parcours « Socle du cycle 3 » : fond vert d'eau, placé avant la 6ᵉ (Augustin, 30/11/2026) */
 .carte-socle:not(.x){background:#e6f1ed;border-color:#bcd7cd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .carte-socle:not(.x){background:#1e2c29;border-color:#35514a}}
+:root[data-theme="dark"] .carte-socle:not(.x){background:#1e2c29;border-color:#35514a}
 .grid2>.carte-socle{grid-column:1;grid-row:1}.grid2>.carte-fle{grid-column:1;grid-row:2} /* FLE sous le socle, première colonne (30/11/2026) */
 :root[data-theme="dark"] .carte-socle{background:#1e2c29;border-color:#35514a}
 html.dys .carte-socle{background:var(--sheet)}
