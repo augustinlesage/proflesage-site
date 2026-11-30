@@ -703,6 +703,7 @@ header.top h1{color:var(--ink)}
 .ex-n{font-size:.82rem;font-weight:700;color:var(--muted)}
 .ex-phr{background:var(--paper);border-radius:10px;padding:8px 12px;min-height:1.5em;margin:8px 0}
 .ex-txt{width:100%;box-sizing:border-box;font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--sheet);color:var(--ink);resize:vertical}
+.ex-outils{margin:6px 0 0;align-items:center;gap:10px}
 .ex-auto{margin:6px 0}.ex-c{display:flex;gap:8px;align-items:flex-start;font-size:.9rem;margin:3px 0}
 .g-pas{border-left:3px solid var(--clay);padding:2px 10px;margin:8px 0}
 .g-q{margin:0 0 6px;display:flex;gap:8px;align-items:baseline}
@@ -728,7 +729,7 @@ html.dys .tri-carte.ok,html.dys .opt.sel{border-width:3px;background:var(--sheet
 .tj-l>span:first-child{display:flex;flex-direction:column}
 .tj-l.fait{opacity:.7}
 /* lot D3 : texte support du module */
-.n-texte{margin:0 0 16px}
+.n-texte{margin:0 0 14px;padding:10px 14px;border-left:3px solid var(--line);border-radius:6px;background:var(--sheet)}
 .n-texte summary{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;cursor:pointer}
 .n-texte-c p{text-indent:1.2em;margin:.4em 0}
 .n-texte-c p.n-texte-s{text-indent:0;margin-top:10px}
@@ -10709,16 +10710,16 @@ window.NPARC = window.NPARC || {};
           { p: '<i>Le Loup demanda <u>à la petite fille</u> où elle allait.</i>', r: 'Le Loup lui demanda où elle allait.', x: '<i>à la petite fille</i> devient <i>lui</i> : c’est un COI.' },
           { p: '<i>Elle porte <u>la galette</u> à sa mère-grand.</i>', r: 'Elle la porte à sa mère-grand.', x: '<i>la galette</i> devient <i>la</i>, placé devant le verbe : c’est un COD.' }] },
         { kind: 'explique', libre: true, titre: 'Piéger un camarade', consigne: 'Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.', err: 'cod-coi', items: [
-          { libre: true, p: 'Invente une phrase sur l’histoire du Petit Chaperon rouge avec un <b>attribut du sujet</b> qui ressemble à un COD.', q: 'Mets le groupe entre crochets, puis donne la bonne réponse et la manipulation qui la prouve.',
+          { libre: true, crochets: true, p: 'Invente une phrase avec un <b>attribut du sujet</b> qui ressemble à un COD.', q: 'Mets l’attribut entre crochets avec le bouton. Puis donne la bonne réponse et la manipulation qui la prouve.',
             amorce: 'Ma phrase : … Le groupe [ … ] est … parce que…',
-            crit: ['Ma phrase est correcte et parle de l’histoire.', 'Le groupe entre crochets est vraiment un attribut du sujet.', 'Je donne la manipulation qui le prouve : remplacer le verbe par <i>être</i>.'],
-            x: '<i>Le Loup devint [aimable]. On peut dire : Le Loup était aimable. C’est un attribut du sujet.</i>' }] },
+            crit: ['Ma phrase est correcte.', 'Le groupe entre crochets est vraiment un attribut du sujet.', 'Je donne la manipulation qui le prouve : remplacer le verbe par <i>être</i>.'],
+            x: '<i>Mon frère est devenu [un champion]. On peut dire : Mon frère est un champion. C’est un attribut du sujet, pas un COD.</i>' }] },
         { kind: 'explique', libre: true, titre: 'Corriger une copie', consigne: 'Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.', err: 'cod-coi', items: [
           { libre: true, p: 'Un élève a écrit : « Dans <i>Il lui demanda où elle allait</i>, <i>lui</i> est un COD. »', q: 'Explique son erreur et corrige-la en deux ou trois phrases.',
             amorce: 'Il s’est trompé parce que… Si on remplace… Donc…',
             crit: ['Je dis ce qui est faux.', 'Je fais la manipulation qui le montre.', 'Je donne la bonne fonction.'],
             x: '<i>On demande <b>à</b> quelqu’un : Il demanda à la petite fille où elle allait. <b>lui</b> remplace donc un groupe introduit par <b>à</b> : c’est un COI, pas un COD.</i>' }] }],
-      gamme: { titre: 'Continuer le texte', p: 'Écris deux ou trois phrases qui continuent le texte : le Loup parle au Petit Chaperon rouge.', q: 'Emploie au moins un COD, un COI et un attribut du sujet. Mets-les entre crochets et note leur fonction.',
+      gamme: { titre: 'Continuer le texte', p: 'Écris deux ou trois phrases qui continuent le texte : le Loup parle au Petit Chaperon rouge.', crochets: true, q: 'Emploie au moins un COD, un COI et un attribut du sujet. Mets-les entre crochets avec le bouton, et note leur fonction entre parenthèses.',
         amorce: 'Le Loup [lui] (COI) proposa…',
         crit: ['Mes phrases continuent l’histoire.', 'Il y a un COD, un COI et un attribut du sujet, entre crochets.', 'J’ai vérifié chaque fonction par une manipulation.', 'J’ai relu l’orthographe et la ponctuation.'],
         x: '<i>Le Loup [lui] (COI) proposa [une course] (COD). Il semblait [aimable] (attribut du sujet).</i>' }
@@ -17831,7 +17832,8 @@ const LABO = (function () {
     const ctl = ch === 'defi' && dern ? exo(Object.assign({}, dern, { titre: 'Je montre que je sais', items: dern.items.slice(0, 4) }), 'main', 'e' + (LX.length - 1)) : '';
     const rf = s.reflexe ? reflexeHTML(s) : '';
     /* lot D3 : texte support du module (m.texte) et gamme d’écriture en fin d’étape (s.gamme, non notée, lue par l’enseignant) */
-    const tx = m.texte && s.avecTexte ? `<details class="card n-texte"${ch === 'defi' ? '' : ' open'}><summary><b>Le texte du module</b><span class="small muted">${nb(m.texte.titre)}</span></summary><div class="cours n-texte-c">${EC}${nb(m.texte.html)}<p class="small muted n-texte-s">${nb(m.texte.source)}</p></div></details>` : '';
+    /* texte du module : seulement dans la gamme d’écriture, qui s’appuie dessus (retour d’Augustin, 29/11/2026) */
+    const tx = m.texte && s.gamme ? `<details class="n-texte" open><summary><b>Le texte</b><span class="small muted">${nb(m.texte.titre)}</span></summary><div class="cours n-texte-c">${EC}${nb(m.texte.html)}<p class="small muted n-texte-s">${nb(m.texte.source)}</p></div></details>` : '';
     const gm = s.gamme ? exo(Object.assign({ kind: 'explique', libre: true, titre: s.gamme.titre || 'J’écris', consigne: 'Une courte production pour utiliser ce que tu as appris. Elle est envoyée à ton professeur.' }, { items: [Object.assign({ libre: true, gamme: true }, s.gamme)] }), 'gamme', 'w0') : '';
     /* deux couches pour les classes hétérogènes : reprendre les bases du cycle 3 / aller plus loin */
     const role = r && r[s.id];
@@ -17846,8 +17848,8 @@ const LABO = (function () {
     <div class="layout-step"><div class="n-step m-${DOM[m.dom][1]}">
       <div class="page-h"><div class="row"><span class="pill">${DOM[m.dom][0]}</span>${roleHTML(r, s)}</div><h2>${nb(s.titre)}</h2>${s.sub ? `<p>${nb(s.sub)}</p>` : ''}
         <p class="small muted">${s.notions.map(n => esc(n) + ' ' + nb(nomNotion(n))).join(' · ')}</p></div>
-      ${cheminsHTML(pid, s, ch)}${tx}${ch === 'defi' ? `${sec('retenir', 'Retenir', ret)}${sec('exos', 'Contrôle', ctl)}<div id="resultat" hidden></div>${defi}${sec('reflexe', 'Réflexe', rf)}${sec('gamme', 'Gamme d’écriture', gm)}`
-        : `${bases}${sec('rappel', 'Rappel', rappel)}${sec('observer', 'Observer et manipuler', obs)}${sec('retenir', 'Retenir', ret)}${sec('exos', 'S’exercer', ex)}<div id="resultat" hidden></div>${sec('reflexe', 'Réflexe', rf)}${defi}${sec('gamme', 'Gamme d’écriture', gm)}`}${sec('loin', 'Pour aller plus loin', loin)}
+      ${cheminsHTML(pid, s, ch)}${ch === 'defi' ? `${sec('retenir', 'Retenir', ret)}${sec('exos', 'Contrôle', ctl)}<div id="resultat" hidden></div>${defi}${sec('reflexe', 'Réflexe', rf)}${sec('gamme', 'Gamme d’écriture', gm && tx + gm)}`
+        : `${bases}${sec('rappel', 'Rappel', rappel)}${sec('observer', 'Observer et manipuler', obs)}${sec('retenir', 'Retenir', ret)}${sec('exos', 'S’exercer', ex)}<div id="resultat" hidden></div>${sec('reflexe', 'Réflexe', rf)}${defi}${sec('gamme', 'Gamme d’écriture', gm && tx + gm)}`}${sec('loin', 'Pour aller plus loin', loin)}
     </div><aside>${side}</aside></div>`;
   }
 
@@ -17871,7 +17873,7 @@ const LABO = (function () {
   /* un exercice ; t = 'main' ou 'rappel' (compté à part) ; id = identifiant dans l’étape */
   function exo(e, t, id) {
     const C = T[t];
-    const head = `<div class="exo-h">${t === 'rappel' ? '' : `<span class="no">${e.kind === 'choice' || e.kind === 'input' ? 'Exercice' : 'Manipulation'}</span>`}<h3>${nb(e.titre)}</h3></div>${e.consigne ? `<p class="consigne">${nb(e.consigne)}${EC}</p>` : ''}`;
+    const head = `<div class="exo-h">${t === 'rappel' ? '' : `<span class="no">${t === 'gamme' ? 'Écriture' : e.libre && e.kind === 'explique' ? 'Production' : e.kind === 'choice' || e.kind === 'input' ? 'Exercice' : 'Manipulation'}</span>`}<h3>${nb(e.titre)}</h3></div>${e.consigne ? `<p class="consigne">${nb(e.consigne)}${EC}</p>` : ''}`;
     const it = (ii, inner) => { C.total++; return `<div class="item" data-t="${t}" data-k="${id}-${ii}"><p class="q"><span class="n">${ii + 1}.</span>${EC}${inner}</div>`; };
     const grp = (g, ii, cls) => g.map((x, gi) => `<button type="button" class="grp ${cls || ''}" data-x="grp" data-g="${gi}">${nb(x)}</button>`).join('');
     let items = '';
@@ -17948,6 +17950,7 @@ const LABO = (function () {
     const deja = (P.textes || {})[exCle(k)];
     return `<span>${fmt(x.p)}</span></p>${x.q ? `<p class="ex-qq">${nb(x.q)}</p>` : ''}
       <textarea class="ex-txt" maxlength="500" rows="4" placeholder="${esc(x.amorce || 'J’ai essayé de… La phrase… Donc…')}" aria-label="${x.gamme ? 'Ma production' : 'Mon explication'}"${deja ? ' disabled' : ''}>${deja ? esc(deja.t) : ''}</textarea>
+      ${x.crochets ? `<div class="row ex-outils"><button type="button" class="btn ghost small" data-x="ex-cr"${deja ? ' disabled' : ''}>[ ] Mettre entre crochets</button><span class="small muted">Sélectionne un groupe de mots, puis clique.</span></div>` : ''}
       <div class="row acts"><span class="small muted ex-cpt">${deja ? 'Envoyé le ' + esc(deja.d) : '0 / 500'}</span>${deja ? `<button type="button" class="btn ghost small" data-x="ex-modif">Modifier</button>` : `<button type="button" class="btn small" data-x="ex-env">Envoyer à mon professeur</button>`}</div>
       <div class="ex-auto"${deja ? '' : ' hidden'}><p class="small"><b>${x.gamme ? 'Je relis ma production.' : 'Je relis mon explication.'}</b></p>${(x.crit || []).map(c => `<label class="ex-c"><input type="checkbox"> ${nb(c)}</label>`).join('')}</div><div class="fb" hidden></div>`;
   }
@@ -18405,17 +18408,25 @@ const LABO = (function () {
       fb(item, ok, `<strong>${ok ? (deux ? 'Juste, avec l’aide.' : 'Explication juste.') : 'Pas tout à fait.'}</strong> ${ok ? '' : `Une explication juste${NB}: J’ai essayé de <b>${e.manips[p0]}</b>${NB}: <i>${x.t[p0]}</i> La phrase <b>${x.v[p0] ? EX_R[0] : EX_R[1]}</b>, donc c’est <b>${x.r}</b>. `}${x.x || ''}`);
       if (!deux) noter(t, k, ok, err, x.p);
     }
+    /* crochets sans clavier : entoure la sélection, ou place [ ] au curseur */
+    if (a === 'ex-cr') {
+      const ta = item.querySelector('.ex-txt'); if (ta.disabled) return;
+      const v = ta.value, d = ta.selectionStart ?? v.length, f = ta.selectionEnd ?? v.length, sel = v.slice(d, f).trim();
+      const avant = v.slice(0, d) + (sel ? v.slice(d, f).replace(sel, '[' + sel + ']') : '[]'), pos = sel ? avant.length : avant.length - 1;
+      ta.value = (avant + v.slice(f)).slice(0, 500); ta.focus(); ta.setSelectionRange(pos, pos);
+      ta.dispatchEvent(new Event('input', { bubbles: true })); return;
+    }
     if (a === 'ex-env') {
       const ta = item.querySelector('.ex-txt'), txt = ta.value.replace(/\s+/g, ' ').trim().slice(0, 500);
       if (txt.length < 15) { fb(item, false, x.gamme ? 'Écris au moins une phrase complète.' : `Écris au moins une phrase complète${NB}: la manipulation, ce que devient la phrase, ta conclusion.`); ta.focus(); return; }
       P.textes = P.textes || {}; P.textes[exCle(k)] = { t: txt, d: today(), q: plain(x.p).slice(0, 140) }; save();
-      ta.disabled = true; item.querySelector('.ex-cpt').textContent = 'Envoyé le ' + today();
+      ta.disabled = true; item.querySelectorAll('[data-x="ex-cr"]').forEach(c => { c.disabled = true; }); item.querySelector('.ex-cpt').textContent = 'Envoyé le ' + today();
       b.outerHTML = '<button type="button" class="btn ghost small" data-x="ex-modif">Modifier</button>';
       item.querySelector('.ex-auto').hidden = false;
       fb(item, true, x.gamme ? `<strong>Envoyé.</strong> Ton professeur lira ta production. Relis-la avec la liste ci-dessus. Un exemple${NB}: ${x.x || ''}` : `<strong>Envoyé.</strong> Ton professeur lira ton explication. Relis-la avec la liste ci-dessus, puis compare${NB}: ${x.x || ''}`);
       noter(t, k, true);
     }
-    if (a === 'ex-modif') { const ta = item.querySelector('.ex-txt'); ta.disabled = false; ta.focus(); b.outerHTML = '<button type="button" class="btn small" data-x="ex-env">Envoyer à mon professeur</button>'; }
+    if (a === 'ex-modif') { const ta = item.querySelector('.ex-txt'); ta.disabled = false; item.querySelectorAll('[data-x="ex-cr"]').forEach(c => { c.disabled = false; }); ta.focus(); b.outerHTML = '<button type="button" class="btn small" data-x="ex-env">Envoyer à mon professeur</button>'; }
     /* ----- lot C : manipulation pas à pas (bases) ----- */
     if (a === 'g-essai') { const ess = x.essais, i = +b.dataset.i || 0; item.querySelector('.essai').innerHTML = 'Essai' + NB + ': <i>' + nb(ess[i][1]) + '</i>'; if (ess.length > 1) { const n = (i + 1) % ess.length; b.dataset.i = n; b.innerHTML = `Essayer avec <i>${esc(ess[n][0])}</i>`; } }
     if (a === 'g-rep') {
