@@ -470,6 +470,13 @@ html.fle:not(.dys){--paper:#f4ecdc;--sheet:#fffaf0;--soft:#ebe0c8;--line:#ddcfb2
 html.fle[data-theme="dark"]:not(.dys){--paper:#211d15;--sheet:#2c271d;--soft:#3a3326;--line:#4b4232}
 :root[data-theme="dark"] .carte-fle{background:#2c271d;border-color:#4b4232}
 html.dys .carte-fle{background:var(--sheet)}
+/* parcours « Socle du cycle 3 » : fond vert d'eau, placé avant la 6ᵉ (Augustin, 30/11/2026) */
+.carte-socle:not(.x){background:#e6f1ed;border-color:#bcd7cd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .carte-socle:not(.x){background:#1e2c29;border-color:#35514a}}
+:root[data-theme="dark"] .carte-socle:not(.x){background:#1e2c29;border-color:#35514a}
+.grid2>.carte-socle{grid-column:1;grid-row:1}.grid2>.carte-fle{grid-column:1;grid-row:2} /* FLE sous le socle, première colonne (30/11/2026) */
+:root[data-theme="dark"] .carte-socle{background:#1e2c29;border-color:#35514a}
+html.dys .carte-socle{background:var(--sheet)}
 /* cartouches « J’observe » et « Je déduis la règle » (Augustin, 22/11/2026) */
 .cart{position:relative;border-radius:var(--r);padding:26px 16px 12px;border:1px solid}
 .cart>:last-child{margin-bottom:0}

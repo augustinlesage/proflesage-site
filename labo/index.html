@@ -474,6 +474,13 @@ html.fle:not(.dys){--paper:#f4ecdc;--sheet:#fffaf0;--soft:#ebe0c8;--line:#ddcfb2
 html.fle[data-theme="dark"]:not(.dys){--paper:#211d15;--sheet:#2c271d;--soft:#3a3326;--line:#4b4232}
 :root[data-theme="dark"] .carte-fle{background:#2c271d;border-color:#4b4232}
 html.dys .carte-fle{background:var(--sheet)}
+/* parcours « Socle du cycle 3 » : fond vert d'eau, placé avant la 6ᵉ (Augustin, 30/11/2026) */
+.carte-socle:not(.x){background:#e6f1ed;border-color:#bcd7cd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .carte-socle:not(.x){background:#1e2c29;border-color:#35514a}}
+:root[data-theme="dark"] .carte-socle:not(.x){background:#1e2c29;border-color:#35514a}
+.grid2>.carte-socle{grid-column:1;grid-row:1}.grid2>.carte-fle{grid-column:1;grid-row:2} /* FLE sous le socle, première colonne (30/11/2026) */
+:root[data-theme="dark"] .carte-socle{background:#1e2c29;border-color:#35514a}
+html.dys .carte-socle{background:var(--sheet)}
 /* cartouches « J’observe » et « Je déduis la règle » (Augustin, 22/11/2026) */
 .cart{position:relative;border-radius:var(--r);padding:26px 16px 12px;border:1px solid}
 .cart>:last-child{margin-bottom:0}
@@ -28882,7 +28889,7 @@ const LABO = (function () {
   const { S, save, esc, NB, vues, niv, today, shuffle } = LABO;
   const P = S.parcours; P.err = P.err || {};
   const NP = window.NPARC || {};
-  const ORDRE = ['n6', 'n0', 'n5', 'n4', 'n3', 'nfle'];
+  const ORDRE = ['n0', 'n6', 'n5', 'n4', 'n3', 'nfle']; /* socle du cycle 3 avant la 6ᵉ (Augustin, 30/11/2026) */
   const NIVP = { n6: '6', n5: '5', n4: '4', n3: '3', n0: '6' };
   /* socle du cycle 3 : conseillé quand le diagnostic de 6ᵉ est sous 40 % de bonnes réponses */
   const socleConseille = () => { const d = NP.n0 && NP.n6 && diagFait('n6'); return !!d && d.rep.filter((r, i) => NP.n6.diagnostic[i] && r === NP.n6.diagnostic[i].r).length / d.rep.length < .4; };
@@ -28988,11 +28995,12 @@ const LABO = (function () {
   const crumbs = (...c) => `<nav class="crumbs" aria-label="Fil d’Ariane"><a href="#parcours">Parcours</a>${c.map(x => ` › ${x}`).join('')}</nav>`;
   function cartes() {
     const conseil = 'n' + S.niveau;
-    return ORDRE.filter(pid => NP[pid]).map(pid => {
+    /* page Parcours : le socle, puis le FLE en dessous, avant les niveaux (Augustin, 30/11/2026) */
+    return ['n0', 'nfle'].concat(ORDRE.filter(q => q !== 'n0' && q !== 'nfle')).filter(pid => NP[pid]).map(pid => {
       const p = NP[pid], pr = p.enPreparation ? null : progres(pid), d = p.enPreparation ? null : diagFait(pid);
       const btn = p.enPreparation ? `<a class="btn ghost small" href="#parcours-${pid}">En préparation</a>`
         : `<a class="btn small" href="${d || pr.done ? `#etape-${pid}-${premiereAFaire(pid)}` : `#diag-${pid}`}">${pr.done ? 'Reprendre' : d ? 'Commencer mon parcours' : 'Faire le diagnostic'}</a><a class="btn ghost small" href="#parcours-${pid}">Voir le plan</a>`;
-      return `<div class="card${p.fle ? ' carte-fle' : ''}"><div class="row" style="justify-content:space-between"><h3>${esc(p.titre)}</h3>${pid === conseil ? `<span class="pill warn">Conseillé en ${niv(S.niveau)}</span>` : p.socle && socleConseille() ? '<span class="pill warn">Conseillé d’après ton diagnostic</span>' : ''}</div>
+      return `<div class="card${p.fle ? ' carte-fle' : p.socle ? ' carte-socle' : ''}"><div class="row" style="justify-content:space-between"><h3>${esc(p.titre)}</h3>${pid === conseil ? `<span class="pill warn">Conseillé en ${niv(S.niveau)}</span>` : p.socle && socleConseille() ? '<span class="pill warn">Conseillé d’après ton diagnostic</span>' : ''}</div>
         <p class="small muted">${esc(p.public)}${p.duree ? ' · ' + esc(p.duree) : ''}</p><p class="small">${nb(p.resume)}</p>
         ${pr ? `<p class="small muted">${pr.done ? `${pr.done} étape${pr.done > 1 ? 's' : ''} sur ${pr.total}` : 'Pas encore commencé'}${d ? ' · diagnostic fait le ' + esc(d.date || '') : ''}</p>` : ''}
         <div class="row">${btn}</div></div>`;
