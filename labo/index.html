@@ -29018,14 +29018,17 @@ const LABO = (function () {
     return `${crumbs(esc(p.titre))}
     <div class="page-h"><h2>${esc(p.titre)}</h2><p>${nb(p.resume)}</p></div>
     <div class="card"><div class="row">${d ? `<a class="btn small" href="#etape-${pid}-${premiereAFaire(pid)}">Suite de mon parcours →</a><a class="btn ghost small" href="#diag-${pid}">Refaire le diagnostic</a>` : `<a class="btn small" href="#diag-${pid}">Faire le diagnostic</a><a class="btn ghost small" href="#etape-${pid}-0">Commencer sans diagnostic</a>`}</div>
-      ${p.sortie ? (() => { const pr = progres(pid), so = P.sortie && P.sortie[pid]; return `<p class="small muted" style="margin-top:8px">${pr.done >= pr.total ? 'Tu as fini toutes les étapes' + NB + ': ' : `Quand tu auras fini les ${pr.total} étapes${NB}: `}<a href="#sortie-${pid}">diagnostic de sortie</a>${so ? ' (fait le ' + esc(so.date || '') + ')' : ''}.</p>`; })() : ''}
       ${d ? `<p class="small muted" style="margin-top:8px">Ton parcours personnalisé${NB}: d’abord les étapes « à travailler », puis celles « à consolider »${NB}; les notions déjà acquises restent ouvertes.</p>` : ''}</div>
     <div class="plan">${p.modules.map((m, mi) => `${etapeH(p, mi, 'h2')}<section class="mod m-${DOM[m.dom][1]}"><h3><span class="mdot"></span>${DOM[m.dom][0]}</h3><ol>${m.steps.map(s => {
       i++; const pr = P.prog[key(pid, s)];
       const ok = pr && pr.done ? '✓ ' + etoiles(pr.score, pr.total) : '';
       return `<li><a class="stp" href="#etape-${pid}-${i}"><span class="t"><b>${nb(s.titre)}</b><span>${nb(s.sub || '')}</span></span><span class="s">${roleHTML(r, s)}${ok}</span></a></li>`;
     }).join('')}</ol></section>`).join('')}</div>
-    ${st ? `<p class="small muted">Diagnostic${NB}: ${Object.keys(st).map(n => `${esc(n)} ${st[n] === 'acquis' ? 'acquis' : st[n] === 'fragile' ? 'fragile' : 'à travailler'}`).join(' · ')}</p>` : ''}`;
+    ${st ? `<p class="small muted">Diagnostic${NB}: ${Object.keys(st).map(n => `${esc(n)} ${st[n] === 'acquis' ? 'acquis' : st[n] === 'fragile' ? 'fragile' : 'à travailler'}`).join(' · ')}</p>` : ''}
+    ${p.sortie ? (() => { /* 30/11/2026 (Augustin) : l’examen de fin de parcours dans son propre cartouche, en bas du plan */
+      const pr = progres(pid), so = P.sortie && P.sortie[pid];
+      return `<div class="card fin-parcours"><div class="row"><a class="btn small" href="#sortie-${pid}">${so ? 'Refaire l’examen de fin de parcours' : 'Examen de fin de parcours'}</a></div>
+      <p class="small muted" style="margin-top:8px">${so ? `Examen passé le ${esc(so.date || '')}.` : pr.done >= pr.total ? `Tu as fini toutes les étapes${NB}: ${p.sortie.length} questions pour mesurer tes progrès.` : `Quand tu auras fini les ${pr.total} étapes${NB}: ${p.sortie.length} questions pour mesurer tes progrès.`}</p></div>`; })() : ''}`;
   }
 
   let diagRep = null;
