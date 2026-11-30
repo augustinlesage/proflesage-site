@@ -733,6 +733,7 @@ html.dys .tri-carte.ok,html.dys .opt.sel{border-width:3px;background:var(--sheet
 .n-texte summary{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;cursor:pointer}
 .n-texte-c p{text-indent:1.2em;margin:.4em 0}
 .n-texte-c p.n-texte-s{text-indent:0;margin-top:10px}
+.n-texte-c p.vers{text-indent:0;line-height:1.75}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
@@ -10744,24 +10745,24 @@ window.NPARC = window.NPARC || {};
   Object.keys(NP).forEach(function (p) { (NP[p].modules || []).forEach(function (m) { m.steps.forEach(function (s) { ETAPES[s.id] = s; MODULE[s.id] = m; }); }); });
   const TEXTES = {
  "6-V1": {
-  "titre": "Le grenier",
-  "html": "<p>Ce soir-là, Lina monta au grenier de sa grand-mère. Elle poussa la vieille porte, qui grinça. Il faisait sombre et une odeur de poussière flottait dans l’air. Soudain, elle aperçut une malle couverte de toiles d’araignée. Elle s’approcha et souleva le couvercle.</p><p>— Grand-mère, viens voir ! cria-t-elle. Il y a des lettres et une boite en fer.</p><p>La vieille dame monta lentement l’escalier.</p><p>— Ne touche à rien, s’il te plait, répondit-elle. Ces lettres, je les ai écrites quand j’avais ton âge. J’aimerais bien les relire avec toi.</p><p>Elles s’assirent sur le plancher et ouvrirent la première enveloppe.</p>",
-  "source": "Texte écrit pour le Laboratoire de la langue."
+  "titre": "Les Fées (extrait)",
+  "html": "<p>Un jour qu’elle était à cette fontaine, il vint à elle une pauvre femme qui la pria de lui donner à boire. « Oui-da, ma bonne mère », lui dit la jeune fille ; et, rinçant aussitôt sa cruche, elle puisa de l’eau au plus bel endroit de la fontaine et la lui présenta, soutenant toujours la cruche, afin qu’elle bût plus aisément.</p><p>La bonne femme, ayant bu, lui dit : « Vous êtes si bonne et si honnête que je ne puis m’empêcher de vous faire un don. » Car c’était une fée qui avait pris la forme d’une pauvre femme de village, pour voir jusqu’où irait l’honnêteté de cette jeune fille. « Je vous donne pour don, poursuivit la fée, qu’à chaque parole que vous direz, il vous sortira de la bouche ou une fleur, ou une pierre précieuse. »</p><p>Lorsque cette fille arriva au logis, sa mère la gronda de revenir si tard de la fontaine. « Je vous demande pardon, ma mère, dit cette pauvre fille, d’avoir tardé si longtemps » ; et, en disant ces mots, il lui sortit de la bouche deux roses, deux perles et deux gros diamants.</p>",
+  "source": "Charles Perrault, « Les Fées », Histoires ou contes du temps passé (1697). Orthographe et ponctuation modernisées."
  },
  "6-G1": {
-  "titre": "Le marché du samedi",
-  "html": "<p>Sur la grande place, les marchands installent leurs étals colorés dès six heures. Les fruits frais du vieil Ahmed attirent les premiers clients. Une odeur de pain chaud vient de la boulangerie voisine.</p><p>Les enfants du quartier, qui adorent ce moment, courent entre les stands. Madame Diallo est arrivée tôt : elle a choisi des tomates rouges et des pêches juteuses. Ses deux filles sont restées près du stand de fleurs.</p><p>À midi, les marchands fatigués rangent leurs caisses vides.</p>",
-  "source": "Texte écrit pour le Laboratoire de la langue."
+  "titre": "La chèvre de M. Seguin (extrait)",
+  "html": "<p>Ah ! Gringoire, qu’elle était jolie la petite chèvre de M. Seguin ! qu’elle était jolie avec ses yeux doux, sa barbiche de sous-officier, ses sabots noirs et luisants, ses cornes zébrées et ses longs poils blancs qui lui faisaient une houppelande ! C’était presque aussi charmant que le cabri d’Esméralda, tu te rappelles, Gringoire ? et puis, docile, caressante, se laissant traire sans bouger, sans mettre son pied dans l’écuelle. Un amour de petite chèvre…</p><p>M. Seguin avait derrière sa maison un clos entouré d’aubépines. C’est là qu’il mit sa nouvelle pensionnaire. Il l’attacha à un pieu, au plus bel endroit du pré, en ayant soin de lui laisser beaucoup de corde, et de temps en temps il venait voir si elle était bien. La chèvre se trouvait très heureuse et broutait l’herbe de si bon cœur que M. Seguin était ravi.</p>",
+  "source": "Alphonse Daudet, « La chèvre de M. Seguin », Lettres de mon moulin (1869)."
  },
  "6-H1": {
-  "titre": "La sortie au musée",
-  "html": "<p>Ce matin, la classe de 6ᵉ B est partie au musée. On a pris le bus à huit heures et les élèves ont chanté pendant tout le trajet.</p><p>Au musée, le guide a montré ses tableaux préférés. Il a expliqué comment les peintres travaillaient autrefois. Nora a demandé : « Est-ce qu’on peut dessiner ? » Le guide a accepté.</p><p>Les élèves ont sorti leurs crayons et ils ont commencé à dessiner. Leurs dessins sont restés au musée pour une exposition.</p>",
-  "source": "Texte écrit pour le Laboratoire de la langue."
+  "titre": "La Cigale et la Fourmi",
+  "html": "<p class=\"vers\">La cigale, ayant chanté<br>Tout l’été,<br>Se trouva fort dépourvue<br>Quand la bise fut venue :<br>Pas un seul petit morceau<br>De mouche ou de vermisseau.<br>Elle alla crier famine<br>Chez la fourmi, sa voisine,<br>La priant de lui prêter<br>Quelque grain pour subsister<br>Jusqu’à la saison nouvelle.<br>« Je vous paierai, lui dit-elle,<br>Avant l’aout, foi d’animal,<br>Intérêt et principal. »<br>La fourmi n’est pas prêteuse :<br>C’est là son moindre défaut.<br>« Que faisiez-vous au temps chaud ?<br>Dit-elle à cette emprunteuse.<br>— Nuit et jour à tout venant<br>Je chantais, ne vous déplaise.<br>— Vous chantiez ? j’en suis fort aise.<br>Eh bien ! dansez maintenant. »</p>",
+  "source": "Jean de La Fontaine, Fables, livre I (1668). Orthographe modernisée."
  },
  "6-L1": {
-  "titre": "Le premier jour",
-  "html": "<p>Le jour de la rentrée, Yanis avait la gorge serrée. Il ne connaissait personne dans ce nouveau collège immense.</p><p>Dans la cour, une fille souriante s’approcha : « Tu as l’air perdu. Tu cherches ta classe ? » Yanis hocha la tête. Elle l’accompagna jusqu’à la salle 12. « Ne t’inquiète pas, dit-elle, ici, personne ne va te manger ! » Yanis éclata de rire.</p><p>Le soir, il raconta tout à sa mère : « Finalement, ce collège, c’est du gâteau. »</p>",
-  "source": "Texte écrit pour le Laboratoire de la langue."
+  "titre": "Le Corbeau et le Renard",
+  "html": "<p class=\"vers\">Maitre Corbeau, sur un arbre perché,<br>Tenait en son bec un fromage.<br>Maitre Renard, par l’odeur alléché,<br>Lui tint à peu près ce langage :<br>« Hé ! bonjour, Monsieur du Corbeau.<br>Que vous êtes joli ! que vous me semblez beau !<br>Sans mentir, si votre ramage<br>Se rapporte à votre plumage,<br>Vous êtes le phénix des hôtes de ces bois. »<br>À ces mots le Corbeau ne se sent pas de joie ;<br>Et pour montrer sa belle voix,<br>Il ouvre un large bec, laisse tomber sa proie.<br>Le Renard s’en saisit, et dit : « Mon bon Monsieur,<br>Apprenez que tout flatteur<br>Vit aux dépens de celui qui l’écoute :<br>Cette leçon vaut bien un fromage, sans doute. »<br>Le Corbeau, honteux et confus,<br>Jura, mais un peu tard, qu’on ne l’y prendrait plus.</p>",
+  "source": "Jean de La Fontaine, Fables, livre I (1668). Orthographe modernisée."
  }
 };
   const D = {
@@ -11160,36 +11161,36 @@ window.NPARC = window.NPARC || {};
     "titre": "Dans le texte",
     "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
     "options": [
-     "impératif",
+     "indicatif",
      "conditionnel",
-     "indicatif"
+     "subjonctif"
     ],
     "items": [
      [
-      "<i>Grand-mère, <b>viens</b> voir !</i>",
-      "impératif",
-      "Pas de sujet : c’est un ordre, à l’impératif.",
-      null,
-      "cond-forme"
-     ],
-     [
-      "<i>Ne <b>touche</b> à rien.</i>",
-      "impératif",
-      "Pas de sujet : impératif à la forme négative.",
-      null,
-      "cond-forme"
-     ],
-     [
-      "<i>J’<b>aimerais</b> bien les relire avec toi.</i>",
-      "conditionnel",
-      "Terminaison <i>-rais</i> : conditionnel, pour un souhait poli.",
-      null,
-      "cond-forme"
-     ],
-     [
-      "<i>Il y <b>a</b> des lettres.</i>",
+      "<i>Il vint à elle une pauvre femme qui la <b>pria</b> de lui donner à boire.</i>",
       "indicatif",
-      "C’est un fait, au présent de l’indicatif.",
+      "Un fait raconté : passé simple de l’indicatif.",
+      null,
+      "cond-forme"
+     ],
+     [
+      "<i>…pour voir jusqu’où <b>irait</b> l’honnêteté de cette jeune fille.</i>",
+      "conditionnel",
+      "Terminaison <i>-rait</i> : conditionnel. Il dit ce qui pourrait arriver ensuite.",
+      null,
+      "cond-forme"
+     ],
+     [
+      "<i>…afin qu’elle <b>bût</b> plus aisément.</i>",
+      "subjonctif",
+      "Après <i>afin que</i> : subjonctif (ici imparfait du subjonctif).",
+      null,
+      "cond-forme"
+     ],
+     [
+      "<i>À chaque parole que vous <b>direz</b>…</i>",
+      "indicatif",
+      "Terminaison <i>-rez</i> : futur de l’indicatif, pas conditionnel (<i>-riez</i>).",
       null,
       "cond-forme"
      ]
@@ -11200,23 +11201,23 @@ window.NPARC = window.NPARC || {};
    {
     "kind": "transformer",
     "titre": "Réécrire le texte",
-    "consigne": "Récris la phrase du texte comme indiqué.",
+    "consigne": "Récris la phrase en faisant parler le personnage, à l’impératif.",
     "err": "imperatif-forme",
     "items": [
      {
-      "p": "<i>Viens voir !</i> → avec <i>vous</i>",
-      "r": "Venez voir !",
-      "x": "Impératif, 2ᵉ personne du pluriel : <i>venez</i>."
+      "p": "<i>Une pauvre femme la pria de lui donner à boire.</i> → « …",
+      "r": "Donnez-moi à boire.|Donnez-moi à boire, s’il vous plait.|Donne-moi à boire.",
+      "x": "Une prière directe : impératif, sans sujet."
      },
      {
-      "p": "<i>Ne touche à rien.</i> → avec <i>nous</i>",
-      "r": "Ne touchons à rien.",
-      "x": "Impératif, 1<sup>re</sup> personne du pluriel : <i>touchons</i>."
+      "p": "<i>Sa mère lui dit de rentrer vite.</i> → « …",
+      "r": "Rentrez vite !|Rentre vite !|Rentrez vite.|Rentre vite.",
+      "x": "Impératif : <i>rentre</i> ou <i>rentrez</i>."
      },
      {
-      "p": "<i>J’aimerais bien les relire.</i> → avec <i>nous</i>",
-      "r": "Nous aimerions bien les relire.",
-      "x": "Conditionnel : <i>-rions</i> avec <i>nous</i>."
+      "p": "<i>La fée lui demanda d’écouter.</i> → « …",
+      "r": "Écoutez !|Écoute !|Écoutez.|Écoute.",
+      "x": "Verbe en <i>-er</i> : <i>écoute</i>, sans <i>-s</i>."
      }
     ]
    },
@@ -11238,7 +11239,7 @@ window.NPARC = window.NPARC || {};
        "Le verbe est bien au futur ou au conditionnel.",
        "Je change de personne (<i>nous</i>) pour le prouver."
       ],
-      "x": "<i>Demain, je [relirai] ces lettres. Avec nous : nous relirons. C’est le futur.</i>"
+      "x": "<i>Demain, je [rentrerai] tôt. Avec nous : nous rentrerons. C’est le futur.</i>"
      }
     ]
    },
@@ -11251,7 +11252,7 @@ window.NPARC = window.NPARC || {};
     "items": [
      {
       "libre": true,
-      "p": "Un élève a écrit : « <i>Ne touche à rien</i> : il manque le <i>-s</i>, il faut écrire <i>touches</i>. »",
+      "p": "Un élève a écrit : « <i>Écoutes ma fille !</i> »",
       "q": "Explique son erreur et corrige-la.",
       "amorce": "Il s’est trompé parce que… À l’impératif… Donc…",
       "crit": [
@@ -11259,23 +11260,23 @@ window.NPARC = window.NPARC || {};
        "Je donne la règle de l’impératif des verbes en <i>-er</i>.",
        "Je donne la bonne forme."
       ],
-      "x": "<i>À l’impératif, les verbes en <b>-er</b> n’ont pas de <b>-s</b> à la 2ᵉ personne du singulier : <b>touche</b>, <b>regarde</b>.</i>"
+      "x": "<i>À l’impératif, les verbes en <b>-er</b> n’ont pas de <b>-s</b> à la 2ᵉ personne du singulier : <b>Écoute</b>, ma fille !</i>"
      }
     ]
    }
   ],
   "gamme": {
    "titre": "Continuer le texte",
-   "p": "Écris la suite du dialogue : la grand-mère lit une lettre et donne des conseils à Lina.",
+   "p": "Écris ce que la mère dit à sa fille ainée pour l’envoyer à son tour à la fontaine.",
    "q": "Emploie au moins deux verbes à l’impératif et un verbe au conditionnel. Mets-les entre crochets.",
-   "amorce": "— [Écoute] bien, dit la grand-mère…",
+   "amorce": "« [Va] à la fontaine, ma fille… »",
    "crit": [
-    "Mon dialogue continue le texte, avec des tirets.",
+    "Mon texte continue l’histoire.",
     "Il y a deux impératifs et un conditionnel entre crochets.",
     "Les impératifs des verbes en <i>-er</i> n’ont pas de <i>-s</i>.",
     "J’ai relu l’orthographe et la ponctuation."
    ],
-   "x": "<i>— [Écoute] bien, dit la grand-mère. [Assieds-toi] près de moi. Je [voudrais] te lire celle-ci.</i>",
+   "x": "<i>« [Va] à la fontaine, ma fille, et [donne] à boire à la pauvre femme. Je [voudrais] bien que tu aies le même don. »</i>",
    "crochets": true
   }
  },
@@ -11288,34 +11289,34 @@ window.NPARC = window.NPARC || {};
     "options": [
      "passé simple",
      "imparfait",
-     "passé composé"
+     "plus-que-parfait"
     ],
     "items": [
      [
-      "<i>Lina <b>monta</b> au grenier.</i>",
+      "<i>Elle <b>puisa</b> de l’eau au plus bel endroit de la fontaine.</i>",
       "passé simple",
-      "Une action ponctuelle du récit : passé simple.",
+      "Une action du récit : passé simple.",
       null,
       "ps-imparfait"
      ],
      [
-      "<i>Il <b>faisait</b> sombre.</i>",
+      "<i>Un jour qu’elle <b>était</b> à cette fontaine…</i>",
       "imparfait",
-      "Une description en arrière-plan : imparfait.",
+      "Le cadre de l’action : imparfait.",
       null,
       "ps-imparfait"
      ],
      [
-      "<i>Elles <b>s’assirent</b> sur le plancher.</i>",
+      "<i>C’était une fée qui <b>avait pris</b> la forme d’une pauvre femme.</i>",
+      "plus-que-parfait",
+      "Auxiliaire à l’imparfait + participe passé : une action antérieure.",
+      null,
+      "ps-imparfait"
+     ],
+     [
+      "<i>Sa mère la <b>gronda</b> de revenir si tard.</i>",
       "passé simple",
-      "Terminaison <i>-irent</i> : passé simple.",
-      null,
-      "ps-imparfait"
-     ],
-     [
-      "<i>Ces lettres, je les <b>ai écrites</b>.</i>",
-      "passé composé",
-      "Auxiliaire <i>avoir</i> + participe passé, dans un dialogue : passé composé.",
+      "Terminaison <i>-a</i> : passé simple.",
       null,
       "ps-imparfait"
      ]
@@ -11330,19 +11331,19 @@ window.NPARC = window.NPARC || {};
     "err": "ps-forme",
     "items": [
      {
-      "p": "<i>Elle poussa la vieille porte.</i> → <i>Ils…</i>",
-      "r": "Ils poussèrent la vieille porte.",
+      "p": "<i>Elle puisa de l’eau.</i> → <i>Elles…</i>",
+      "r": "Elles puisèrent de l’eau.",
       "x": "Passé simple, verbe en <i>-er</i> : <i>-èrent</i>."
      },
      {
-      "p": "<i>Elle aperçut une malle.</i> → <i>Ils…</i>",
-      "r": "Ils aperçurent une malle.",
-      "x": "Passé simple : <i>ils aperçurent</i>."
+      "p": "<i>Elle la lui présenta.</i> → <i>Elles…</i>",
+      "r": "Elles la lui présentèrent.",
+      "x": "Passé simple : <i>elles présentèrent</i>."
      },
      {
-      "p": "<i>Elles ouvrirent la première enveloppe.</i> → <i>Elle…</i>",
-      "r": "Elle ouvrit la première enveloppe.",
-      "x": "Passé simple : <i>elle ouvrit</i>."
+      "p": "<i>Cette fille arriva au logis.</i> → <i>Ces filles…</i>",
+      "r": "Ces filles arrivèrent au logis.",
+      "x": "Passé simple : <i>-èrent</i>."
      }
     ]
    },
@@ -11377,7 +11378,7 @@ window.NPARC = window.NPARC || {};
     "items": [
      {
       "libre": true,
-      "p": "Un élève a écrit : « <i>Il faisait sombre</i> est au passé simple, car c’est le passé. »",
+      "p": "Un élève a écrit : « Dans <i>Un jour qu’elle était à cette fontaine</i>, <i>était</i> est au passé simple, car l’histoire est au passé. »",
       "q": "Explique son erreur et corrige-la.",
       "amorce": "Il s’est trompé parce que… La terminaison… Donc…",
       "crit": [
@@ -11385,23 +11386,23 @@ window.NPARC = window.NPARC || {};
        "Je donne la terminaison qui prouve le temps.",
        "Je donne le bon temps et son rôle."
       ],
-      "x": "<i>La terminaison <b>-ait</b> est celle de l’<b>imparfait</b>. Le passé simple serait : il fit. Ici, c’est une description : imparfait.</i>"
+      "x": "<i>La terminaison <b>-ait</b> est celle de l’<b>imparfait</b>. Le passé simple serait : elle fut. Ici, c’est le cadre de l’action : imparfait.</i>"
      }
     ]
    }
   ],
   "gamme": {
    "titre": "Continuer le texte",
-   "p": "Écris la suite : ce que Lina et sa grand-mère trouvent dans la boite en fer.",
+   "p": "Raconte ce qui arrive quand la sœur ainée va à son tour à la fontaine.",
    "q": "Écris au passé : le passé simple pour les actions, l’imparfait pour les descriptions. Mets les verbes au passé simple entre crochets.",
-   "amorce": "Lina [ouvrit] la boite. Elle contenait…",
+   "amorce": "La sœur ainée [partit] en grognant…",
    "crit": [
     "Mon texte continue l’histoire.",
     "Les actions sont au passé simple, entre crochets.",
     "Les descriptions sont à l’imparfait.",
     "J’ai relu l’orthographe et la ponctuation."
    ],
-   "x": "<i>Lina [ouvrit] la boite. Elle contenait une photo jaunie. Sur la photo, une petite fille souriait. Lina la [reconnut] aussitôt.</i>",
+   "x": "<i>La sœur ainée [partit] en grognant. Elle portait le plus beau flacon de la maison. À la fontaine, elle [vit] une dame magnifiquement vêtue.</i>",
    "crochets": true
   }
  },
@@ -11417,30 +11418,30 @@ window.NPARC = window.NPARC || {};
     ],
     "items": [
      [
-      "<i>Elle <b>souleva</b> le couvercle.</i>",
+      "<i>Elle la lui <b>présenta</b>, soutenant toujours la cruche.</i>",
       "temps du récit",
       "Le narrateur raconte : passé simple.",
       null,
       "discours-recit"
      ],
      [
-      "<i>Il y <b>a</b> des lettres.</i>",
+      "<i>« Vous <b>êtes</b> si bonne et si honnête… »</i>",
       "temps du discours",
-      "Lina parle : présent du discours.",
+      "La fée parle : présent du discours.",
       null,
       "discours-recit"
      ],
      [
-      "<i>La vieille dame <b>monta</b> lentement l’escalier.</i>",
+      "<i>« Je vous <b>demande</b> pardon, ma mère. »</i>",
+      "temps du discours",
+      "La jeune fille parle : présent du discours.",
+      null,
+      "discours-recit"
+     ],
+     [
+      "<i>Il lui <b>sortit</b> de la bouche deux roses.</i>",
       "temps du récit",
       "Le narrateur raconte : passé simple.",
-      null,
-      "discours-recit"
-     ],
-     [
-      "<i>Je les <b>ai écrites</b> quand j’avais ton âge.</i>",
-      "temps du discours",
-      "La grand-mère parle : passé composé du discours.",
       null,
       "discours-recit"
      ]
@@ -11455,19 +11456,19 @@ window.NPARC = window.NPARC || {};
     "err": "discours-recit",
     "items": [
      {
-      "p": "<i>Lina aperçut une malle.</i> → Lina dit : « J’…",
-      "r": "J’aperçois une malle.|J’ai aperçu une malle.",
-      "x": "Dans le dialogue, on emploie le présent ou le passé composé."
+      "p": "<i>Elle puisa de l’eau.</i> → La jeune fille dit : « J’…",
+      "r": "J’ai puisé de l’eau.|Je puise de l’eau.",
+      "x": "Dans le dialogue : passé composé ou présent."
      },
      {
-      "p": "<i>La grand-mère monta l’escalier.</i> → La grand-mère dit : « Je…",
-      "r": "Je monte l’escalier.|Je suis montée l’escalier.|J’ai monté l’escalier.",
-      "x": "Dans le dialogue : <i>je monte</i> ou <i>j’ai monté</i>."
+      "p": "<i>Sa mère la gronda.</i> → La fille dit : « Ma mère…",
+      "r": "Ma mère m’a grondée.|Ma mère me gronde.|Ma mère m’a grondé.",
+      "x": "Dans le dialogue : passé composé."
      },
      {
-      "p": "<i>Elles ouvrirent l’enveloppe.</i> → Lina dit : « Nous…",
-      "r": "Nous ouvrons l’enveloppe.|Nous avons ouvert l’enveloppe.",
-      "x": "Dans le dialogue : présent ou passé composé."
+      "p": "<i>La fée lui fit un don.</i> → La fille dit : « Une fée…",
+      "r": "Une fée m’a fait un don.|Une fée me fait un don.",
+      "x": "Passé composé : <i>m’a fait</i>."
      }
     ]
    },
@@ -11489,7 +11490,7 @@ window.NPARC = window.NPARC || {};
        "Le narrateur emploie le passé simple, le personnage le passé composé.",
        "J’explique pourquoi."
       ],
-      "x": "<i>Le chat [renversa] le vase. — Le chat [a renversé] le vase ! cria Lina. Le narrateur raconte, Lina parle.</i>"
+      "x": "<i>Le chat [renversa] le vase. « Le chat [a renversé] le vase ! » cria Lina. Le narrateur raconte, Lina parle.</i>"
      }
     ]
    },
@@ -11502,7 +11503,7 @@ window.NPARC = window.NPARC || {};
     "items": [
      {
       "libre": true,
-      "p": "Un élève a écrit dans un dialogue : « — Hier, je trouvai une malle, dit Lina. »",
+      "p": "Un élève a écrit dans un dialogue : « Je vous demande pardon, je tardai à la fontaine », dit la jeune fille.",
       "q": "Explique son erreur et corrige la phrase.",
       "amorce": "Il s’est trompé parce que… Dans un dialogue… Donc…",
       "crit": [
@@ -11510,23 +11511,23 @@ window.NPARC = window.NPARC || {};
        "Je donne le temps qu’on emploie quand un personnage parle.",
        "Je récris la phrase."
       ],
-      "x": "<i>Quand un personnage parle, on emploie le <b>passé composé</b>, pas le passé simple : — Hier, j’<b>ai trouvé</b> une malle, dit Lina.</i>"
+      "x": "<i>Quand un personnage parle, on emploie le <b>passé composé</b>, pas le passé simple : « Je vous demande pardon, j’<b>ai tardé</b> à la fontaine. »</i>"
      }
     ]
    }
   ],
   "gamme": {
    "titre": "Continuer le texte",
-   "p": "Écris la suite : la grand-mère raconte à Lina un souvenir de son enfance.",
-   "q": "Le narrateur raconte au passé simple ; la grand-mère parle au passé composé et à l’imparfait. Mets les verbes du narrateur entre crochets.",
-   "amorce": "La grand-mère [sourit]. — Quand j’avais ton âge, j’ai…",
+   "p": "Écris la suite : la jeune fille raconte à sa mère sa rencontre à la fontaine.",
+   "q": "Le narrateur raconte au passé simple ; la jeune fille parle au passé composé. Mets les verbes du narrateur entre crochets.",
+   "amorce": "La jeune fille [raconta]… « Une pauvre femme m’a demandé…",
    "crit": [
     "Mon texte continue l’histoire.",
     "Le narrateur emploie le passé simple, entre crochets.",
-    "La grand-mère emploie le passé composé et l’imparfait.",
+    "La jeune fille emploie le passé composé.",
     "J’ai relu l’orthographe et la ponctuation."
    ],
-   "x": "<i>La grand-mère [sourit]. — Quand j’avais ton âge, j’ai caché cette boite ici. Je voulais la garder pour plus tard. Lina la [serra] dans ses bras.</i>",
+   "x": "<i>La jeune fille [raconta] tout. « Une pauvre femme m’a demandé à boire. Je lui ai donné de l’eau. » Sa mère l’[écouta] sans rien dire.</i>",
    "crochets": true
   }
  },
@@ -11542,30 +11543,30 @@ window.NPARC = window.NPARC || {};
     ],
     "items": [
      [
-      "<i>les étals <b>colorés</b></i>",
+      "<i>ses yeux <b>doux</b></i>",
       "adjectif épithète",
-      "<i>colorés</i> est un adjectif ; on peut le supprimer.",
+      "<i>doux</i> est un adjectif ; on peut le supprimer.",
       null,
       "expansion"
      ],
      [
-      "<i>les enfants <b>du quartier</b></i>",
+      "<i>sa barbiche <b>de sous-officier</b></i>",
       "complément du nom",
-      "Un groupe introduit par <i>du</i> (de + le) complète le nom <i>enfants</i>.",
+      "Un groupe introduit par <i>de</i> qui complète le nom <i>barbiche</i>.",
       null,
       "expansion"
      ],
      [
-      "<i>une odeur <b>de pain chaud</b></i>",
-      "complément du nom",
-      "Introduit par <i>de</i> : complément du nom <i>odeur</i>.",
-      null,
-      "expansion"
-     ],
-     [
-      "<i>des pêches <b>juteuses</b></i>",
+      "<i>ses sabots <b>noirs</b> et <b>luisants</b></i>",
       "adjectif épithète",
-      "<i>juteuses</i> est un adjectif accordé avec <i>pêches</i>.",
+      "Deux adjectifs accordés avec <i>sabots</i>.",
+      null,
+      "expansion"
+     ],
+     [
+      "<i>la petite chèvre <b>de M. Seguin</b></i>",
+      "complément du nom",
+      "Introduit par <i>de</i> : à qui est la chèvre.",
       null,
       "expansion"
      ]
@@ -11580,18 +11581,18 @@ window.NPARC = window.NPARC || {};
     "err": "gn-accord",
     "items": [
      {
-      "p": "<i>leurs étals colorés</i>",
-      "r": "son étal coloré|leur étal coloré",
-      "x": "Le nom au singulier : l’adjectif aussi."
+      "p": "<i>ses sabots noirs et luisants</i>",
+      "r": "son sabot noir et luisant",
+      "x": "Le nom au singulier : les adjectifs aussi."
      },
      {
-      "p": "<i>des tomates rouges</i>",
-      "r": "une tomate rouge",
-      "x": "<i>rouge</i> finit par <i>-e</i> au singulier."
+      "p": "<i>ses cornes zébrées</i>",
+      "r": "sa corne zébrée",
+      "x": "Féminin singulier : <i>zébrée</i>."
      },
      {
-      "p": "<i>les marchands fatigués</i>",
-      "r": "le marchand fatigué",
+      "p": "<i>ses longs poils blancs</i>",
+      "r": "son long poil blanc",
       "x": "Toute la chaine passe au singulier."
      }
     ]
@@ -11627,7 +11628,7 @@ window.NPARC = window.NPARC || {};
     "items": [
      {
       "libre": true,
-      "p": "Un élève a écrit : « <i>des pêches juteuse</i>, car <i>juteuse</i> est un adjectif et les adjectifs ne prennent pas de <i>s</i>. »",
+      "p": "Un élève a écrit : « <i>ses cornes zébré</i>, car <i>zébré</i> est un adjectif et les adjectifs ne s’accordent pas. »",
       "q": "Explique son erreur et corrige-la.",
       "amorce": "Il s’est trompé parce que… L’adjectif… Donc…",
       "crit": [
@@ -11635,23 +11636,23 @@ window.NPARC = window.NPARC || {};
        "Je dis avec quel nom l’adjectif s’accorde.",
        "J’écris la bonne forme."
       ],
-      "x": "<i>L’adjectif s’accorde avec le nom : <b>pêches</b> est au féminin pluriel, donc <b>juteuses</b>.</i>"
+      "x": "<i>L’adjectif s’accorde avec le nom : <b>cornes</b> est au féminin pluriel, donc <b>zébrées</b>.</i>"
      }
     ]
    }
   ],
   "gamme": {
    "titre": "Continuer le texte",
-   "p": "Décris un autre stand du marché en deux ou trois phrases.",
+   "p": "Décris un autre animal de la ferme de M. Seguin, à la manière de Daudet.",
    "q": "Emploie au moins deux adjectifs épithètes et un complément du nom. Mets-les entre crochets.",
-   "amorce": "Plus loin, un marchand [souriant] vend…",
+   "amorce": "Qu’il était beau, le vieux chien de M. Seguin, avec ses oreilles [tombantes]…",
    "crit": [
-    "Ma description continue le texte.",
+    "Ma description ressemble à celle du texte.",
     "Il y a deux adjectifs et un complément du nom entre crochets.",
     "Chaque adjectif est bien accordé.",
     "J’ai relu l’orthographe et la ponctuation."
    ],
-   "x": "<i>Plus loin, un marchand [souriant] vend des fromages [ronds]. L’odeur [du fromage] attire les curieux.</i>",
+   "x": "<i>Qu’il était beau, le vieux chien de M. Seguin, avec ses oreilles [tombantes], son museau [humide] et son collier [de cuir] !</i>",
    "crochets": true
   }
  },
@@ -11664,42 +11665,42 @@ window.NPARC = window.NPARC || {};
     "options": null,
     "items": [
      [
-      "<i>Les fruits frais du vieil Ahmed ___ les premiers clients.</i>",
-      "attirent",
-      "Le sujet est <i>Les fruits</i> (pluriel), pas <i>Ahmed</i>.",
+      "<i>ses longs poils blancs qui lui ___ une houppelande</i>",
+      "faisaient",
+      "<i>qui</i> reprend <i>ses longs poils</i> : pluriel.",
       [
-       "attire",
-       "attirent"
+       "faisait",
+       "faisaient"
       ],
       "sv-eloigne"
      ],
      [
-      "<i>Une odeur de pain chaud ___ de la boulangerie.</i>",
-      "vient",
-      "Le sujet est <i>Une odeur</i> (singulier).",
+      "<i>La chèvre se ___ très heureuse.</i>",
+      "trouvait",
+      "Le sujet est <i>La chèvre</i> : singulier.",
       [
-       "vient",
-       "viennent"
+       "trouvait",
+       "trouvaient"
       ],
       "sv-eloigne"
      ],
      [
-      "<i>Les enfants du quartier, qui adorent ce moment, ___ entre les stands.</i>",
-      "courent",
-      "Le sujet est <i>Les enfants</i>, séparé du verbe.",
+      "<i>M. Seguin ___ derrière sa maison un clos.</i>",
+      "avait",
+      "Le sujet est <i>M. Seguin</i> : singulier.",
       [
-       "court",
-       "courent"
+       "avait",
+       "avaient"
       ],
       "sv-eloigne"
      ],
      [
-      "<i>Les enfants, qui ___ ce moment…</i>",
-      "adorent",
-      "<i>qui</i> reprend <i>Les enfants</i> : pluriel.",
+      "<i>De temps en temps il ___ voir si elle était bien.</i>",
+      "venait",
+      "Le sujet est <i>il</i>.",
       [
-       "adore",
-       "adorent"
+       "venait",
+       "venaient"
       ],
       "sv-eloigne"
      ]
@@ -11714,19 +11715,19 @@ window.NPARC = window.NPARC || {};
     "err": "accord-sv",
     "items": [
      {
-      "p": "<i>Les marchands installent leurs étals.</i> → <i>Le marchand…</i>",
-      "r": "Le marchand installe son étal.|Le marchand installe ses étals.",
-      "x": "<i>Le marchand</i> : singulier, donc <i>installe</i>."
+      "p": "<i>La chèvre broutait l’herbe.</i> → <i>Les chèvres…</i>",
+      "r": "Les chèvres broutaient l’herbe.",
+      "x": "Sujet pluriel : <i>broutaient</i>."
      },
      {
-      "p": "<i>Une odeur de pain chaud vient de la boulangerie.</i> → <i>Des odeurs…</i>",
-      "r": "Des odeurs de pain chaud viennent de la boulangerie.",
-      "x": "Sujet pluriel : <i>viennent</i>."
+      "p": "<i>M. Seguin était ravi.</i> → <i>M. et Mme Seguin…</i>",
+      "r": "M. et Mme Seguin étaient ravis.",
+      "x": "Deux personnes : pluriel, <i>étaient ravis</i>."
      },
      {
-      "p": "<i>Les enfants du quartier courent.</i> → <i>L’enfant du quartier…</i>",
-      "r": "L’enfant du quartier court.",
-      "x": "Sujet singulier : <i>court</i>."
+      "p": "<i>Ses longs poils blancs lui faisaient une houppelande.</i> → <i>Son long poil blanc…</i>",
+      "r": "Son long poil blanc lui faisait une houppelande.",
+      "x": "Sujet singulier : <i>faisait</i>."
      }
     ]
    },
@@ -11748,7 +11749,7 @@ window.NPARC = window.NPARC || {};
        "Un autre nom est placé juste avant le verbe.",
        "J’encadre par <i>c’est… qui</i> pour trouver le vrai sujet."
       ],
-      "x": "<i>[Le panier] de pommes est lourd. Ce n’est pas les pommes qui sont lourdes, c’est le panier : le verbe est au singulier.</i>"
+      "x": "<i>[Le panier] de pommes est lourd. Ce ne sont pas les pommes qui sont lourdes, c’est le panier : le verbe est au singulier.</i>"
      }
     ]
    },
@@ -11761,31 +11762,31 @@ window.NPARC = window.NPARC || {};
     "items": [
      {
       "libre": true,
-      "p": "Un élève a écrit : « <i>Les fruits du vieil Ahmed attire les clients.</i> »",
+      "p": "Un élève a écrit : « <i>ses longs poils blancs qui lui faisait une houppelande</i> ».",
       "q": "Explique son erreur et corrige-la.",
-      "amorce": "Il s’est trompé parce que… Le sujet est… Donc…",
+      "amorce": "Il s’est trompé parce que… qui remplace… Donc…",
       "crit": [
        "Je dis ce qui est faux.",
-       "Je trouve le vrai sujet avec <i>c’est… qui</i>.",
+       "Je trouve ce que <i>qui</i> remplace.",
        "J’écris la bonne forme."
       ],
-      "x": "<i>Ce sont <b>les fruits</b> qui attirent, pas Ahmed. Le sujet est pluriel : <b>attirent</b>.</i>"
+      "x": "<i><b>qui</b> remplace <b>ses longs poils blancs</b> : ce sont les poils qui faisaient une houppelande. Pluriel : <b>faisaient</b>.</i>"
      }
     ]
    }
   ],
   "gamme": {
    "titre": "Continuer le texte",
-   "p": "Écris trois phrases sur la fin du marché.",
+   "p": "Écris trois phrases sur la vie de la chèvre dans le clos.",
    "q": "Dans chaque phrase, sépare le sujet du verbe par un complément du nom ou par <i>qui…</i>. Mets chaque sujet entre crochets.",
-   "amorce": "[Les clients du matin] repartent…",
+   "amorce": "[Les fleurs du clos], qui…",
    "crit": [
     "Mes phrases continuent le texte.",
     "Chaque sujet est séparé de son verbe, entre crochets.",
     "Chaque verbe est bien accordé.",
     "J’ai relu l’orthographe et la ponctuation."
    ],
-   "x": "<i>[Les clients du matin] repartent avec leurs sacs. [Le vieil Ahmed], qui est fatigué, s’assoit.</i>",
+   "x": "<i>[Les fleurs du clos], qui sentaient bon, attiraient la chèvre. [Le pieu de bois] la retenait.</i>",
    "crochets": true
   }
  },
@@ -11798,45 +11799,44 @@ window.NPARC = window.NPARC || {};
     "options": null,
     "items": [
      [
-      "<i>Madame Diallo est ___ tôt.</i>",
-      "arrivée",
-      "Avec <i>être</i>, on accorde avec le sujet : <i>Madame Diallo</i>, féminin.",
+      "<i>un clos ___ d’aubépines</i>",
+      "entouré",
+      "Le participe s’accorde avec <i>clos</i> : masculin singulier.",
       [
-       "arrivé",
-       "arrivée",
-       "arrivées"
+       "entouré",
+       "entourée",
+       "entourés"
       ],
       "pp-etre"
      ],
      [
-      "<i>Elle a ___ des tomates rouges.</i>",
-      "choisi",
-      "Avec <i>avoir</i>, le COD est placé après : pas d’accord.",
+      "<i>M. Seguin était ___.</i>",
+      "ravi",
+      "Avec <i>être</i>, accord avec <i>M. Seguin</i> : masculin singulier.",
       [
-       "choisi",
-       "choisie",
-       "choisies"
+       "ravi",
+       "ravie",
+       "ravis"
       ],
       "pp-etre"
      ],
      [
-      "<i>Ses deux filles sont ___ près du stand.</i>",
-      "restées",
-      "Avec <i>être</i> : féminin pluriel.",
+      "<i>Il l’attacha à un pieu.</i> Au passé composé : <i>Il l’a ___</i>",
+      "attachée",
+      "<i>l’</i> = la chèvre, COD placé avant <i>avoir</i> : on accorde.",
       [
-       "resté",
-       "restées",
-       "restés"
+       "attaché",
+       "attachée"
       ],
       "pp-etre"
      ],
      [
-      "<i>Les tomates qu’elle a ___…</i>",
-      "choisies",
-      "Le COD <i>qu’</i> (les tomates) est placé avant : on accorde.",
+      "<i>Il a ___ la chèvre à un pieu.</i>",
+      "attaché",
+      "Le COD <i>la chèvre</i> est placé après : pas d’accord.",
       [
-       "choisi",
-       "choisies"
+       "attaché",
+       "attachée"
       ],
       "pp-etre"
      ]
@@ -11848,22 +11848,22 @@ window.NPARC = window.NPARC || {};
     "kind": "transformer",
     "titre": "Réécrire le texte",
     "consigne": "Récris la phrase avec le sujet donné. Accorde le participe passé si besoin.",
-    "err": "pp-etre",
+    "err": "pp-avoir-cod",
     "items": [
      {
-      "p": "<i>Madame Diallo est arrivée tôt.</i> → <i>Monsieur Diallo…</i>",
-      "r": "Monsieur Diallo est arrivé tôt.",
-      "x": "Avec <i>être</i> : masculin singulier."
+      "p": "<i>M. Seguin était ravi.</i> → <i>Mme Seguin…</i>",
+      "r": "Mme Seguin était ravie.",
+      "x": "Avec <i>être</i> : féminin singulier."
      },
      {
-      "p": "<i>Ses deux filles sont restées.</i> → <i>Ses deux fils…</i>",
-      "r": "Ses deux fils sont restés.",
-      "x": "Avec <i>être</i> : masculin pluriel."
+      "p": "<i>un clos entouré d’aubépines</i> → <i>une prairie…</i>",
+      "r": "une prairie entourée d’aubépines",
+      "x": "Le participe s’accorde avec <i>prairie</i>."
      },
      {
-      "p": "<i>Elle a choisi des tomates.</i> → <i>Elles…</i>",
-      "r": "Elles ont choisi des tomates.",
-      "x": "Avec <i>avoir</i>, pas d’accord avec le sujet."
+      "p": "<i>Il attacha la chèvre.</i> → au passé composé, avec <i>l’</i>",
+      "r": "Il l’a attachée.",
+      "x": "COD <i>l’</i> placé avant : accord au féminin."
      }
     ]
    },
@@ -11885,7 +11885,7 @@ window.NPARC = window.NPARC || {};
        "Le sujet est féminin ou pluriel.",
        "J’explique la règle avec <i>avoir</i>."
       ],
-      "x": "<i>Les marchandes ont [vendu] leurs fruits. Avec avoir, on n’accorde pas avec le sujet.</i>"
+      "x": "<i>Les chèvres ont [brouté] l’herbe. Avec avoir, on n’accorde pas avec le sujet.</i>"
      }
     ]
    },
@@ -11898,7 +11898,7 @@ window.NPARC = window.NPARC || {};
     "items": [
      {
       "libre": true,
-      "p": "Un élève a écrit : « <i>Ses deux filles sont resté près du stand.</i> »",
+      "p": "Un élève a écrit : « <i>Mme Seguin était ravi.</i> »",
       "q": "Explique son erreur et corrige-la.",
       "amorce": "Il s’est trompé parce que… Avec être… Donc…",
       "crit": [
@@ -11906,23 +11906,23 @@ window.NPARC = window.NPARC || {};
        "Je donne la règle avec <i>être</i>.",
        "J’écris la bonne forme."
       ],
-      "x": "<i>Avec <b>être</b>, le participe passé s’accorde avec le sujet : <b>ses deux filles</b>, féminin pluriel, donc <b>restées</b>.</i>"
+      "x": "<i>Avec <b>être</b>, le participe passé s’accorde avec le sujet : <b>Mme Seguin</b>, féminin singulier, donc <b>ravie</b>.</i>"
      }
     ]
    }
   ],
   "gamme": {
    "titre": "Continuer le texte",
-   "p": "Raconte au passé composé ce que les deux filles ont fait au marché.",
+   "p": "Raconte au passé composé une journée de la chèvre dans le clos.",
    "q": "Emploie au moins deux verbes avec <i>être</i> et deux avec <i>avoir</i>. Mets les participes passés entre crochets.",
-   "amorce": "Les deux filles sont [allées]…",
+   "amorce": "Ce matin, la chèvre est [sortie]…",
    "crit": [
     "Mon texte continue l’histoire.",
     "Il y a deux verbes avec <i>être</i> et deux avec <i>avoir</i>.",
     "Les participes avec <i>être</i> sont accordés avec le sujet.",
     "J’ai relu l’orthographe et la ponctuation."
    ],
-   "x": "<i>Les deux filles sont [allées] au stand de fleurs. Elles ont [acheté] des roses. Puis elles sont [revenues] vers leur mère.</i>",
+   "x": "<i>Ce matin, la chèvre est [sortie] tôt. Elle a [brouté] l’herbe du clos. Puis elle est [restée] longtemps à regarder la montagne.</i>",
    "crochets": true
   }
  },
@@ -11935,44 +11935,46 @@ window.NPARC = window.NPARC || {};
     "options": null,
     "items": [
      [
-      "<i>La classe de 6ᵉ B ___ partie au musée.</i>",
+      "<i>Se trouva fort dépourvue / ___ la bise fut venue</i>",
+      "Quand",
+      "Il indique le moment : <i>lorsque</i>.",
+      [
+       "Quand",
+       "Quant",
+       "Qu’en"
+      ],
+      "homo-a"
+     ],
+     [
+      "<i>Elle alla crier famine / Chez la fourmi, ___ voisine</i>",
+      "sa",
+      "La voisine de la cigale : déterminant possessif.",
+      [
+       "sa",
+       "ça"
+      ],
+      "homo-a"
+     ],
+     [
+      "<i>La fourmi n’___ pas prêteuse.</i>",
       "est",
-      "On peut dire <i>était</i> : verbe <i>être</i>.",
+      "On peut dire <i>n’était pas</i> : verbe <i>être</i>.",
       [
-       "et",
-       "est"
+       "est",
+       "et"
       ],
-      "homo-on"
+      "homo-a"
      ],
      [
-      "<i>___ a pris le bus.</i>",
-      "On",
-      "On peut dire <i>il</i> : pronom <i>on</i>.",
+      "<i>C’est ___ son moindre défaut.</i>",
+      "là",
+      "Adverbe de lieu : on peut dire <i>ici</i>.",
       [
-       "On",
-       "Ont"
+       "la",
+       "l’a",
+       "là"
       ],
-      "homo-on"
-     ],
-     [
-      "<i>Les élèves ___ chanté.</i>",
-      "ont",
-      "On peut dire <i>avaient</i> : verbe <i>avoir</i>.",
-      [
-       "on",
-       "ont"
-      ],
-      "homo-on"
-     ],
-     [
-      "<i>Le guide a montré ___ tableaux préférés.</i>",
-      "ses",
-      "Les tableaux sont à lui : <i>les siens</i>.",
-      [
-       "ces",
-       "ses"
-      ],
-      "homo-on"
+      "homo-a"
      ]
     ]
    }
@@ -11985,18 +11987,18 @@ window.NPARC = window.NPARC || {};
     "err": "homo-on",
     "items": [
      {
-      "p": "<i>Le guide a montré ses tableaux.</i> → <i>Les guides…</i>",
-      "r": "Les guides ont montré leurs tableaux.",
-      "x": "<i>a</i> devient <i>ont</i> ; <i>ses</i> devient <i>leurs</i>."
-     },
-     {
-      "p": "<i>La classe est partie au musée.</i> → <i>Les classes…</i>",
-      "r": "Les classes sont parties au musée.",
+      "p": "<i>La fourmi n’est pas prêteuse.</i> → <i>Les fourmis…</i>",
+      "r": "Les fourmis ne sont pas prêteuses.",
       "x": "<i>est</i> devient <i>sont</i>."
      },
      {
-      "p": "<i>On a pris le bus.</i> → <i>Ils…</i>",
-      "r": "Ils ont pris le bus.",
+      "p": "<i>Elle alla chez sa voisine.</i> → <i>Elles…</i>",
+      "r": "Elles allèrent chez leur voisine.|Elles allèrent chez leurs voisines.",
+      "x": "<i>sa</i> devient <i>leur</i>."
+     },
+     {
+      "p": "<i>La cigale a chanté tout l’été.</i> → <i>Les cigales…</i>",
+      "r": "Les cigales ont chanté tout l’été.",
       "x": "<i>a</i> devient <i>ont</i>."
      }
     ]
@@ -12028,11 +12030,11 @@ window.NPARC = window.NPARC || {};
     "libre": true,
     "titre": "Corriger une copie",
     "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
-    "err": "homo-on",
+    "err": "homo-ces",
     "items": [
      {
       "libre": true,
-      "p": "Un élève a écrit : « <i>Les élèves on sorti leurs crayons.</i> »",
+      "p": "Un élève a écrit : « <i>C’est la son moindre défaut.</i> »",
       "q": "Explique son erreur et corrige-la.",
       "amorce": "Il s’est trompé parce que… Si on remplace par… Donc…",
       "crit": [
@@ -12040,23 +12042,23 @@ window.NPARC = window.NPARC || {};
        "Je fais la manipulation.",
        "J’écris la bonne forme."
       ],
-      "x": "<i>On peut dire : Les élèves <b>avaient</b> sorti. C’est le verbe <b>avoir</b> : <b>ont</b>.</i>"
+      "x": "<i>On peut dire : C’est <b>ici</b> son moindre défaut. C’est un adverbe de lieu : <b>là</b>, avec un accent.</i>"
      }
     ]
    }
   ],
   "gamme": {
    "titre": "Continuer le texte",
-   "p": "Raconte le retour de la classe en trois phrases.",
-   "q": "Emploie au moins <i>a</i> et <i>à</i>, <i>et</i> et <i>est</i>, <i>on</i> et <i>ont</i>. Mets ces mots entre crochets.",
-   "amorce": "[On] [est] rentrés…",
+   "p": "Écris en prose la suite de l’histoire : ce que fait la cigale après la réponse de la fourmi.",
+   "q": "Emploie au moins <i>a</i> et <i>à</i>, <i>et</i> et <i>est</i>, <i>sa</i> et <i>ça</i>. Mets ces mots entre crochets.",
+   "amorce": "La cigale [est] repartie…",
    "crit": [
     "Mon texte continue l’histoire.",
     "J’ai employé les six homophones, entre crochets.",
     "J’ai vérifié chacun par une manipulation.",
     "J’ai relu l’orthographe et la ponctuation."
    ],
-   "x": "<i>[On] [est] rentrés [à] cinq heures. Nora [a] dormi dans le bus [et] les autres [ont] chanté.</i>",
+   "x": "<i>La cigale [est] repartie [et] elle [a] frappé [à] la porte de [sa] cousine. « [Ça] ne fait rien, dit-elle, je chanterai pour toi. »</i>",
    "crochets": true
   }
  },
@@ -12069,42 +12071,44 @@ window.NPARC = window.NPARC || {};
     "options": null,
     "items": [
      [
-      "<i>Le guide a ___ comment les peintres travaillaient.</i>",
-      "expliqué",
-      "On peut dire <i>a vendu</i> : participe passé en <i>-é</i>.",
+      "<i>La cigale, ayant ___ / Tout l’été</i>",
+      "chanté",
+      "On peut dire <i>ayant vendu</i> : participe passé.",
       [
-       "expliqué",
-       "expliquer"
+       "chanté",
+       "chanter"
       ],
       "fin-e"
      ],
      [
-      "<i>Ils ont commencé à ___.</i>",
-      "dessiner",
-      "On peut dire <i>à vendre</i> : infinitif en <i>-er</i>.",
+      "<i>La priant de lui ___ / Quelque grain</i>",
+      "prêter",
+      "On peut dire <i>de lui vendre</i> : infinitif.",
       [
-       "dessiné",
-       "dessiner"
+       "prêté",
+       "prêter",
+       "prêtez"
       ],
       "fin-e"
      ],
      [
-      "<i>Est-ce qu’on peut ___ ?</i>",
-      "dessiner",
-      "Après <i>peut</i>, on peut dire <i>vendre</i> : infinitif.",
+      "<i>Eh bien ! ___ maintenant.</i>",
+      "dansez",
+      "La fourmi parle à la cigale avec <i>vous</i> : impératif, <i>-ez</i>.",
       [
-       "dessiné",
-       "dessiner"
+       "danser",
+       "dansé",
+       "dansez"
       ],
       "fin-e"
      ],
      [
-      "<i>ses tableaux ___</i>",
-      "préférés",
-      "Un adjectif ou participe accordé avec <i>tableaux</i> : <i>préférés</i>.",
+      "<i>Quelque grain pour ___</i>",
+      "subsister",
+      "On peut dire <i>pour vendre</i> : infinitif.",
       [
-       "préférer",
-       "préférés"
+       "subsisté",
+       "subsister"
       ],
       "fin-e"
      ]
@@ -12119,19 +12123,19 @@ window.NPARC = window.NPARC || {};
     "err": "fin-e",
     "items": [
      {
-      "p": "<i>Le guide a <u>accepté</u>.</i> (refuser)",
-      "r": "Le guide a refusé.",
-      "x": "<i>a vendu</i> : participe passé en <i>-é</i>."
+      "p": "<i>La cigale, ayant <u>chanté</u> tout l’été…</i> (jouer)",
+      "r": "La cigale, ayant joué tout l’été…|La cigale, ayant joué tout l’été",
+      "x": "<i>ayant vendu</i> : participe passé en <i>-é</i>."
      },
      {
-      "p": "<i>Ils ont commencé à <u>dessiner</u>.</i> (colorier)",
-      "r": "Ils ont commencé à colorier.",
-      "x": "<i>à vendre</i> : infinitif en <i>-er</i>."
+      "p": "<i>La priant de lui <u>prêter</u> quelque grain…</i> (donner)",
+      "r": "La priant de lui donner quelque grain…|La priant de lui donner quelque grain",
+      "x": "<i>de lui vendre</i> : infinitif en <i>-er</i>."
      },
      {
-      "p": "<i>Nora a <u>demandé</u>…</i> (crier)",
-      "r": "Nora a crié…|Nora a crié",
-      "x": "<i>a vendu</i> : participe passé."
+      "p": "<i>Eh bien ! <u>dansez</u> maintenant.</i> (chanter)",
+      "r": "Eh bien ! chantez maintenant.",
+      "x": "Impératif avec <i>vous</i> : <i>-ez</i>."
      }
     ]
    },
@@ -12166,7 +12170,7 @@ window.NPARC = window.NPARC || {};
     "items": [
      {
       "libre": true,
-      "p": "Un élève a écrit : « <i>Les élèves ont commencé à dessiné.</i> »",
+      "p": "Un élève a écrit : « <i>La cigale pria la fourmi de lui prêté du grain.</i> »",
       "q": "Explique son erreur et corrige-la.",
       "amorce": "Il s’est trompé parce que… Si on remplace par… Donc…",
       "crit": [
@@ -12174,23 +12178,23 @@ window.NPARC = window.NPARC || {};
        "Je remplace par <i>vendre</i> ou <i>vendu</i>.",
        "J’écris la bonne forme."
       ],
-      "x": "<i>On dit : commencé à <b>vendre</b>, pas à vendu. C’est l’infinitif : <b>dessiner</b>.</i>"
+      "x": "<i>On dit : de lui <b>vendre</b>, pas de lui vendu. C’est l’infinitif : <b>prêter</b>.</i>"
      }
     ]
    }
   ],
   "gamme": {
    "titre": "Continuer le texte",
-   "p": "Écris ce que Nora raconte à ses parents le soir.",
-   "q": "Emploie au moins deux infinitifs en <i>-er</i> et deux participes passés en <i>-é</i>. Mets-les entre crochets.",
-   "amorce": "« Nous avons [visité]… »",
+   "p": "Écris la réponse de la cigale à la fourmi, en prose.",
+   "q": "Emploie au moins deux infinitifs en <i>-er</i>, un participe passé en <i>-é</i> et un impératif en <i>-ez</i>. Mets-les entre crochets.",
+   "amorce": "« J’ai [chanté] pour vous… »",
    "crit": [
-    "Mon texte continue l’histoire.",
-    "Il y a deux infinitifs et deux participes passés entre crochets.",
+    "Ma réponse continue la fable.",
+    "Il y a deux infinitifs, un participe passé et un impératif entre crochets.",
     "J’ai vérifié chacun avec <i>vendre</i> / <i>vendu</i>.",
     "J’ai relu l’orthographe et la ponctuation."
    ],
-   "x": "<i>« Nous avons [visité] le musée. Le guide nous a [montré] des tableaux. Je voudrais y [retourner] pour [dessiner] encore. »</i>",
+   "x": "<i>« J’ai [chanté] pour vous tout l’été. [Écoutez] : je voudrais [manger] un peu et [rester] au chaud. »</i>",
    "crochets": true
   }
  },
@@ -12203,46 +12207,46 @@ window.NPARC = window.NPARC || {};
     "options": null,
     "items": [
      [
-      "<i>la <b>rentrée</b></i> : le préfixe <i>re-</i> veut dire…",
-      "de nouveau",
-      "On <i>rentre</i> de nouveau à l’école.",
+      "<i>tout <b>flatteur</b></i> : le mot est formé de…",
+      "flatter + -eur",
+      "Le suffixe <i>-eur</i> désigne celui qui fait l’action : celui qui flatte.",
       [
-       "de nouveau",
-       "contre",
-       "avant"
+       "flatter + -eur",
+       "flat + -teur",
+       "fleur + -at"
       ],
       "formation"
      ],
      [
-      "<i>une fille <b>souriante</b></i> : le mot vient de…",
-      "sourire",
-      "<i>souri-ante</i> : radical de <i>sourire</i> et suffixe <i>-ant</i>.",
+      "<i>le corbeau, <b>honteux</b></i> : le mot vient de…",
+      "honte",
+      "<i>honte</i> + suffixe <i>-eux</i> : qui a honte.",
       [
-       "sourire",
-       "sourd",
-       "souris"
+       "honte",
+       "hôte",
+       "haut"
       ],
       "formation"
      ],
      [
-      "<i>un collège <b>immense</b></i> : un mot de la même famille…",
-      "immensité",
-      "<i>immense</i>, <i>immensité</i> : même radical.",
+      "<i>son <b>plumage</b></i> : le suffixe <i>-age</i> veut dire…",
+      "l’ensemble des plumes",
+      "<i>plum-age</i> : toutes les plumes de l’oiseau.",
       [
-       "immensité",
-       "mesure",
-       "immobile"
+       "l’ensemble des plumes",
+       "une seule plume",
+       "celui qui plume"
       ],
       "formation"
      ],
      [
-      "<i>Il ne connaissait personne.</i> Le mot de la même famille que <i>connaissait</i> :",
-      "inconnu",
-      "<i>connaitre</i>, <i>inconnu</i> : même radical.",
+      "<i>par l’odeur <b>alléché</b></i> : un mot de la même famille…",
+      "lécher",
+      "<i>allécher</i> : donner envie, comme quand on se lèche les babines.",
       [
-       "inconnu",
-       "conte",
-       "naitre"
+       "lécher",
+       "aller",
+       "léger"
       ],
       "formation"
      ]
@@ -12257,19 +12261,19 @@ window.NPARC = window.NPARC || {};
     "err": "formation",
     "items": [
      {
-      "p": "<i>souriante</i> → le nom",
-      "r": "sourire|le sourire|un sourire",
-      "x": "<i>souriante</i> vient du nom et du verbe <i>sourire</i>."
+      "p": "<i>flatteur</i> → le nom de l’action",
+      "r": "flatterie|la flatterie|une flatterie",
+      "x": "Suffixe <i>-erie</i> : <i>flatterie</i>."
      },
      {
-      "p": "<i>connaissait</i> → l’adjectif contraire avec un préfixe",
-      "r": "inconnu",
-      "x": "<i>in-</i> + <i>connu</i>."
+      "p": "<i>honteux</i> → le contraire avec un préfixe",
+      "r": "éhonté|sans honte",
+      "x": "<i>é-</i> (privé de) : <i>éhonté</i>, qui n’a pas honte."
      },
      {
-      "p": "<i>immense</i> → le nom",
-      "r": "immensité|l’immensité",
-      "x": "Suffixe <i>-ité</i> : <i>immensité</i>."
+      "p": "<i>plumage</i> → le verbe",
+      "r": "plumer",
+      "x": "<i>plume</i> → <i>plumer</i>."
      }
     ]
    },
@@ -12304,7 +12308,7 @@ window.NPARC = window.NPARC || {};
     "items": [
      {
       "libre": true,
-      "p": "Un élève a écrit : « <i>souriante</i> est de la même famille que <i>souris</i>, car les deux commencent par <i>souri</i>. »",
+      "p": "Un élève a écrit : « <i>honteux</i> est de la même famille que <i>hôte</i>, car les deux commencent par <i>ho</i>. »",
       "q": "Explique son erreur et corrige-la.",
       "amorce": "Il s’est trompé parce que… Le sens… Donc…",
       "crit": [
@@ -12312,23 +12316,23 @@ window.NPARC = window.NPARC || {};
        "J’utilise le sens des mots.",
        "Je donne la bonne famille."
       ],
-      "x": "<i>Deux mots de la même famille ont un sens proche. <b>souriante</b> vient de <b>sourire</b> : la souris n’a rien à voir.</i>"
+      "x": "<i>Deux mots de la même famille ont un sens proche. <b>honteux</b> vient de <b>honte</b> : un hôte n’a rien à voir.</i>"
      }
     ]
    }
   ],
   "gamme": {
    "titre": "Continuer le texte",
-   "p": "Raconte le deuxième jour de Yanis au collège en trois phrases.",
+   "p": "Écris en prose ce que pense le corbeau après le départ du renard.",
    "q": "Emploie au moins deux mots formés avec un préfixe ou un suffixe. Mets-les entre crochets.",
-   "amorce": "Le lendemain, Yanis [retrouva]…",
+   "amorce": "Le corbeau, [malheureux]…",
    "crit": [
-    "Mon texte continue l’histoire.",
+    "Mon texte continue la fable.",
     "Il y a deux mots dérivés entre crochets.",
     "Je sais dire le radical de chaque mot.",
     "J’ai relu l’orthographe et la ponctuation."
    ],
-   "x": "<i>Le lendemain, Yanis [retrouva] la fille [souriante]. Elle s’appelait Inès et elle était très [bavarde].</i>",
+   "x": "<i>Le corbeau, [malheureux], regardait la [flatterie] du renard d’un autre œil. Il se promit d’être plus [méfiant].</i>",
    "crochets": true
   }
  },
@@ -12341,46 +12345,46 @@ window.NPARC = window.NPARC || {};
     "options": null,
     "items": [
      [
-      "<i>Dans la <b>cour</b>…</i> : ici, <i>cour</i> veut dire…",
-      "un espace dehors, au collège",
-      "Homonyme de <i>cours</i> (la leçon) et de <i>court</i> (petit).",
+      "<i>le phénix des <b>hôtes</b> de ces bois</i> : ici, <i>hôtes</i> veut dire…",
+      "habitants",
+      "Les animaux qui habitent les bois. Le mot a d’autres sens : celui qui reçoit, celui qui est reçu.",
       [
-       "un espace dehors, au collège",
-       "une leçon",
-       "petit"
+       "habitants",
+       "invités à diner",
+       "hôteliers"
       ],
       "polysemie"
      ],
      [
-      "<i>la gorge <b>serrée</b></i> : ici, <i>serrée</i> veut dire…",
-      "nouée par l’émotion",
-      "Sens figuré : il a peur, il est ému.",
+      "<i>votre <b>ramage</b></i> : ici, <i>ramage</i> veut dire…",
+      "le chant de l’oiseau",
+      "Le mot veut aussi dire un dessin de branches sur un tissu.",
       [
-       "nouée par l’émotion",
-       "attachée fort",
-       "étroite"
+       "le chant de l’oiseau",
+       "les branches",
+       "le plumage"
       ],
       "polysemie"
      ],
      [
-      "<i>collège</i>, <i>école</i>, <i>lycée</i> : le mot générique (hyperonyme) est…",
-      "établissement scolaire",
+      "<i>ces <b>bois</b></i> : ici, <i>bois</i> veut dire…",
+      "forêt",
+      "Polysémie : le bois est aussi une matière, et les bois du cerf.",
+      [
+       "forêt",
+       "matière",
+       "cornes du cerf"
+      ],
+      "polysemie"
+     ],
+     [
+      "<i>corbeau</i>, <i>renard</i> : le mot générique (hyperonyme) est…",
+      "animal",
       "Le mot le plus général qui les englobe.",
       [
-       "établissement scolaire",
-       "classe",
-       "cour"
-      ],
-      "polysemie"
-     ],
-     [
-      "<i>la <b>salle</b> 12</i> : un homonyme de <i>salle</i> est…",
-      "sale",
-      "<i>salle</i> / <i>sale</i> : même son, sens différent.",
-      [
-       "sale",
-       "salon",
-       "salir"
+       "animal",
+       "oiseau",
+       "fromage"
       ],
       "polysemie"
      ]
@@ -12395,19 +12399,19 @@ window.NPARC = window.NPARC || {};
     "err": "polysemie",
     "items": [
      {
-      "p": "<i>la gorge serrée</i> (sens propre de <i>serrer</i>)",
-      "r": "Il serre la main de son ami.|Je serre ma ceinture.|Il serre la vis.",
-      "x": "Au sens propre, <i>serrer</i> veut dire tenir fort."
+      "p": "<i>bois</i> (la matière)",
+      "r": "La table est en bois.|Ce jouet est en bois.|Il coupe du bois.",
+      "x": "<i>le bois</i> : la matière des arbres."
      },
      {
-      "p": "<i>la cour</i> (la cour du roi)",
-      "r": "Le roi réunit sa cour.|La cour du roi était nombreuse.",
-      "x": "<i>la cour</i> : les gens qui entourent un roi."
+      "p": "<i>hôte</i> (celui qui reçoit)",
+      "r": "Notre hôte nous a bien reçus.|L’hôte accueille ses invités.",
+      "x": "<i>l’hôte</i> : celui qui reçoit chez lui."
      },
      {
-      "p": "<i>perdu</i> (sens propre : avoir perdu un objet)",
-      "r": "J’ai perdu mes clés.|Il a perdu son stylo.",
-      "x": "Au sens propre : ne plus avoir un objet."
+      "p": "<i>bec</i> (familier : la bouche)",
+      "r": "Il n’a pas ouvert le bec.|Ferme ton bec !|Elle a un bec fin.",
+      "x": "Sens familier : la bouche d’une personne."
      }
     ]
    },
@@ -12442,31 +12446,31 @@ window.NPARC = window.NPARC || {};
     "items": [
      {
       "libre": true,
-      "p": "Un élève a écrit : « <i>Yanis avait la gorge serrée</i> veut dire que quelqu’un lui serrait le cou. »",
+      "p": "Un élève a écrit : « Dans <i>le phénix des hôtes de ces bois</i>, <i>hôtes</i> veut dire les invités d’une fête. »",
       "q": "Explique son erreur et corrige-la.",
-      "amorce": "Il s’est trompé parce que… Le sens figuré… Donc…",
+      "amorce": "Il s’est trompé parce que… Dans ce texte… Donc…",
       "crit": [
        "Je dis ce qui est faux.",
-       "Je distingue sens propre et sens figuré.",
+       "J’utilise le contexte.",
        "Je donne le bon sens."
       ],
-      "x": "<i>C’est un <b>sens figuré</b> : Yanis est ému, il a un peu peur. Personne ne lui serre le cou.</i>"
+      "x": "<i>Le mot <b>hôte</b> a plusieurs sens. Ici, le renard parle des animaux qui vivent dans les bois : <b>hôtes</b> veut dire <b>habitants</b>.</i>"
      }
     ]
    }
   ],
   "gamme": {
    "titre": "Continuer le texte",
-   "p": "Écris trois phrases où Yanis découvre le collège.",
-   "q": "Emploie un mot au sens figuré et un hyperonyme suivi de mots plus précis. Mets-les entre crochets.",
-   "amorce": "Yanis avait le cœur [léger]…",
+   "p": "Écris en prose la rencontre du renard avec un autre animal des bois.",
+   "q": "Emploie un mot polysémique pris dans le sens du texte et un hyperonyme suivi de mots plus précis. Mets-les entre crochets.",
+   "amorce": "Le renard rencontra un [oiseau]…",
    "crit": [
-    "Mon texte continue l’histoire.",
-    "Il y a un sens figuré et un hyperonyme entre crochets.",
+    "Mon texte continue la fable.",
+    "Il y a un mot polysémique et un hyperonyme entre crochets.",
     "Je sais expliquer chacun.",
     "J’ai relu l’orthographe et la ponctuation."
    ],
-   "x": "<i>Yanis avait le cœur [léger]. Dans le casier, il rangea ses [fournitures] : un cahier, une trousse et une règle.</i>",
+   "x": "<i>Le renard aperçut dans les [bois] un autre [oiseau] : un merle, qui tenait une cerise dans son bec.</i>",
    "crochets": true
   }
  },
@@ -12479,46 +12483,46 @@ window.NPARC = window.NPARC || {};
     "options": null,
     "items": [
      [
-      "<i>c’est du gâteau</i> veut dire…",
-      "c’est facile",
-      "Expression familière : c’est facile.",
+      "<i>le corbeau ne se sent pas de joie</i> veut dire…",
+      "il est fou de joie",
+      "Expression : il est tellement content qu’il perd la tête.",
       [
-       "c’est facile",
-       "c’est bon à manger",
-       "c’est sucré"
+       "il est fou de joie",
+       "il n’est pas content",
+       "il est malade"
       ],
       "expressions"
      ],
      [
-      "<i>avoir l’air perdu</i> veut dire…",
-      "sembler ne pas savoir où aller",
-      "<i>avoir l’air</i> : sembler.",
+      "<i>Tout flatteur vit aux dépens de celui qui l’écoute</i> veut dire…",
+      "le flatteur profite de celui qui l’écoute",
+      "<i>aux dépens de</i> : en faisant payer quelqu’un d’autre.",
       [
-       "sembler ne pas savoir où aller",
-       "avoir perdu son air",
-       "être en retard"
+       "le flatteur profite de celui qui l’écoute",
+       "le flatteur dépense son argent",
+       "le flatteur vit chez celui qui l’écoute"
       ],
       "expressions"
      ],
      [
-      "<i>personne ne va te manger</i> veut dire…",
-      "tu n’as rien à craindre",
-      "Sens figuré : il n’y a pas de danger.",
+      "<i>Vous êtes le phénix des hôtes de ces bois</i> veut dire…",
+      "vous êtes le meilleur",
+      "Le phénix est un oiseau unique et merveilleux : le plus beau.",
       [
-       "tu n’as rien à craindre",
-       "il n’y a pas de cantine",
-       "tu vas avoir faim"
+       "vous êtes le meilleur",
+       "vous êtes un oiseau de feu",
+       "vous êtes un invité"
       ],
       "expressions"
      ],
      [
-      "<i>Yanis éclata de rire.</i> Un synonyme de <i>éclata de rire</i> :",
-      "rit très fort",
-      "<i>éclater de rire</i> : rire tout à coup, très fort.",
+      "<i>On ne l’y prendrait plus</i> veut dire…",
+      "il ne se ferait plus avoir",
+      "Expression : il ne se laissera plus tromper.",
       [
-       "rit très fort",
-       "cassa quelque chose",
-       "pleura"
+       "il ne se ferait plus avoir",
+       "il ne prendrait plus de fromage",
+       "il ne monterait plus dans l’arbre"
       ],
       "expressions"
      ]
@@ -12533,19 +12537,19 @@ window.NPARC = window.NPARC || {};
     "err": "expressions",
     "items": [
      {
-      "p": "<i>Ce collège, c’est du gâteau.</i>",
-      "r": "Ce collège, c’est facile.|Ce collège est facile.",
-      "x": "<i>c’est du gâteau</i> = c’est facile."
+      "p": "<i>À ces mots le corbeau ne se sent pas de joie.</i>",
+      "r": "À ces mots le corbeau est fou de joie.|À ces mots le corbeau est très content.|À ces mots le corbeau est très heureux.",
+      "x": "<i>ne pas se sentir de joie</i> = être fou de joie."
      },
      {
-      "p": "<i>Tu as l’air perdu.</i>",
-      "r": "Tu sembles perdu.|Tu sembles ne pas savoir où aller.",
-      "x": "<i>avoir l’air</i> = sembler."
+      "p": "<i>Il jura qu’on ne l’y prendrait plus.</i>",
+      "r": "Il jura qu’il ne se ferait plus avoir.|Il jura qu’il ne se laisserait plus tromper.",
+      "x": "Il ne se laissera plus tromper."
      },
      {
-      "p": "<i>Personne ne va te manger !</i>",
-      "r": "Tu n’as rien à craindre !|N’aie pas peur !",
-      "x": "Sens figuré : il n’y a rien à craindre."
+      "p": "<i>Vous êtes le phénix des hôtes de ces bois.</i>",
+      "r": "Vous êtes le meilleur des habitants de ces bois.|Vous êtes le plus beau des animaux de ces bois.",
+      "x": "<i>le phénix</i> = le meilleur, le plus beau."
      }
     ]
    },
@@ -12576,35 +12580,35 @@ window.NPARC = window.NPARC || {};
     "libre": true,
     "titre": "Corriger une copie",
     "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
-    "err": "niveaux-langue",
+    "err": "expressions",
     "items": [
      {
       "libre": true,
-      "p": "Un élève a écrit : « <i>C’est du gâteau</i> est du langage soutenu. »",
+      "p": "Un élève a écrit : « <i>Le corbeau ne se sent pas de joie</i> veut dire qu’il est triste, car il y a <i>ne… pas</i>. »",
       "q": "Explique son erreur et corrige-la.",
-      "amorce": "Il s’est trompé parce que… Dans quelle situation… Donc…",
+      "amorce": "Il s’est trompé parce que… C’est une expression… Donc…",
       "crit": [
        "Je dis ce qui est faux.",
-       "Je donne le niveau de langue.",
-       "Je propose une phrase soutenue."
+       "Je dis qu’une expression ne se comprend pas mot à mot.",
+       "Je donne le bon sens."
       ],
-      "x": "<i>C’est une expression <b>familière</b>, qu’on dit entre amis. En langage soutenu : <b>c’est très facile</b>, <b>cela ne présente aucune difficulté</b>.</i>"
+      "x": "<i>C’est une expression : on ne la comprend pas mot à mot. <b>Ne pas se sentir de joie</b> veut dire être <b>fou de joie</b>.</i>"
      }
     ]
    }
   ],
   "gamme": {
    "titre": "Continuer le texte",
-   "p": "Écris le message que Yanis envoie le soir à un ami de l’école primaire.",
+   "p": "Écris en prose la morale de la fable avec tes mots, puis un exemple de la vie d’aujourd’hui.",
    "q": "Emploie au moins deux expressions imagées. Mets-les entre crochets.",
-   "amorce": "Salut ! Ce matin, j’avais [la gorge serrée]…",
+   "amorce": "Il ne faut pas croire ceux qui nous [passent de la pommade]…",
    "crit": [
-    "Mon message raconte la journée de Yanis.",
+    "Je redis la morale avec mes mots.",
     "Il y a deux expressions imagées entre crochets.",
     "Je sais expliquer chaque expression.",
     "J’ai relu l’orthographe et la ponctuation."
    ],
-   "x": "<i>Salut ! Ce matin, j’avais [la gorge serrée]. Mais une fille m’a aidé et finalement, [c’était du gâteau] !</i>",
+   "x": "<i>Il ne faut pas croire ceux qui nous [passent de la pommade]. Sinon, on finit par [se faire avoir].</i>",
    "crochets": true
   }
  }
