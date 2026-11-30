@@ -18,6 +18,10 @@ RewriteRule ^(.*)$ https://proflesage.fr/$1 [R=301,L]
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
+  # la barre latérale commune (Lire, Laboratoire, Mots nouveaux) : sinon Safari garde l’ancienne version un quart d’heure
+  <Files "classe-nav.js">
+    Header set Cache-Control "no-cache"
+  </Files>
 </IfModule>
 
 # Empêcher l’indexation du site et de ses fichiers
