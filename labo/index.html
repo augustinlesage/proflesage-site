@@ -31182,9 +31182,9 @@ const LABO = (function () {
     }).join('')}</ol></section>`).join('')}</div>
     ${st ? `<p class="small muted">Diagnostic${NB}: ${Object.keys(st).map(n => `${esc(n)} ${st[n] === 'acquis' ? 'acquis' : st[n] === 'fragile' ? 'fragile' : 'à travailler'}`).join(' · ')}</p>` : ''}
     ${p.sortie ? (() => { /* 30/11/2026 (Augustin) : l’examen de fin de parcours dans son propre cartouche, en bas du plan */
-      const pr = progres(pid), so = P.sortie && P.sortie[pid];
+      const so = P.sortie && P.sortie[pid];
       return `<div class="card fin-parcours"><div class="row"><a class="btn small" href="#sortie-${pid}">${so ? 'Refaire l’examen de fin de parcours' : 'Examen de fin de parcours'}</a></div>
-      <p class="small muted" style="margin-top:8px">${so ? `Examen passé le ${esc(so.date || '')}.` : pr.done >= pr.total ? `Tu as fini toutes les étapes${NB}: ${p.sortie.length} questions pour mesurer tes progrès.` : `Quand tu auras fini les ${pr.total} étapes${NB}: ${p.sortie.length} questions pour mesurer tes progrès.`}</p></div>`; })() : ''}`;
+      ${so ? `<p class="small muted" style="margin-top:8px">Examen passé le ${esc(so.date || '')}.</p>` : ''}</div>`; })() : ''}`;
   }
 
   let diagRep = null;
