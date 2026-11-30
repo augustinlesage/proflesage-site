@@ -754,6 +754,19 @@ ol.pas>li::before{content:counter(pas);position:absolute;left:0;top:-.05rem;widt
 ol.pas>li[hidden]{display:none}
 .pas-btns{margin:12px 0 0;align-items:center;gap:8px;flex-wrap:wrap}
 .pas-btns [hidden]{display:none}
+/* Progression panachée (30/11/2026) : temps numérotés, pastille de domaine sur chaque étape, sélecteur « Par progression · Par domaine » ;
+   domaine « Les accords » (m-ac) séparé du groupe nominal */
+.m-ac{--m:#a2456f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .m-ac{--m:#e597bb}}
+:root[data-theme="dark"] .m-ac{--m:#e597bb}
+.vue-plan{margin:0 0 12px;align-self:flex-start;width:max-content;max-width:100%}
+.tnum{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--ink);color:var(--sheet);font-size:.78rem;font-weight:700;flex:none}
+.stp .t .dchip{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:600;color:var(--m);white-space:nowrap}
+.dchip .mdot{width:8px;height:8px}
+.side-plan .mh .tnum{min-width:18px;height:18px;font-size:.7rem}
+.side-plan a .mdot{width:8px;height:8px;margin-top:.45em;align-self:flex-start}
+.side-plan a .st{flex:1;min-width:0}
+html.dys .dchip{color:var(--ink)}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
@@ -9977,6 +9990,61 @@ NPARC.n0 = {
 ;
 /* Emplacement pour de futurs parcours en préparation. Laboratoire de la langue, M. Lesage, enseignant de français, CC BY-NC-SA 4.0. */
 window.NPARC = window.NPARC || {};
+
+;
+/* Progression panachée des parcours (Augustin, 30/11/2026). Écrit pour le Laboratoire de la langue (M. Lesage, enseignant de français), licence CC BY-NC-SA 4.0.
+   Chaque parcours suit un ordre en « temps » qui mêlent les domaines (le verbe et son sujet, puis le groupe nominal, puis les compléments…),
+   d’après le programme de cycle 3 (BO n° 16, 2025), la progression en langue de 5ᵉ d’Éduscol et la progression spiralaire de B. Colau.
+   Les étapes gardent leur identifiant et leur place dans NPARC[pid].modules : la progression des élèves, les plans de travail,
+   les séries et les adresses #etape-pid-i ne changent pas. Seuls l’affichage et la navigation suivent l’ordre des temps.
+   - NPARC[pid].temps = [{ t: titre du temps, e: [identifiants des étapes, dans l’ordre] }]
+   - s.dom : domaine de l’étape quand il diffère de celui de son module (A = Les accords, domaine ajouté le 30/11/2026). */
+(function () {
+  const NP = window.NPARC || {};
+  const TEMPS = {
+    n0: [
+      { t: 'La phrase et le verbe', e: ['S-P3', 'S-P1', 'S-G1', 'S-V1'] },
+      { t: 'Le sujet et les homophones', e: ['S-P2', 'S-H1', 'S-H2'] },
+      { t: 'Le groupe nominal', e: ['S-G2', 'S-G3'] }
+    ],
+    n6: [
+      { t: 'Le verbe et son sujet', e: ['6-P1', '6-H2', '6-G2', '6-L1'] },
+      { t: 'Le groupe nominal', e: ['6-G1', '6-H1', '6-L2'] },
+      { t: 'Les compléments', e: ['6-P2', '6-P3', '6-V2', '6-G3'] },
+      { t: 'Raconter et dire', e: ['6-V3', '6-V1', '6-L3'] },
+      { t: 'La phrase complexe', e: ['6-P4'] }
+    ],
+    n5: [
+      { t: 'Le verbe et son sujet', e: ['5-V1', '5-P1', '5-G3', '5-L1'] },
+      { t: 'Le groupe nominal', e: ['5-G1', '5-H1', '5-H2'] },
+      { t: 'Les compléments et la voix', e: ['5-P2', '5-G2', '5-V2'] },
+      { t: 'Décrire et raconter', e: ['5-P3', '5-V3', '5-L2'] },
+      { t: 'Dire et rapporter', e: ['5-P4', '5-L3'] }
+    ],
+    n4: [
+      { t: 'Le verbe et son sujet', e: ['4-P1', '4-V1', '4-H2', '4-L1'] },
+      { t: 'Le groupe nominal', e: ['4-G1', '4-G3', '4-L2'] },
+      { t: 'La phrase complexe', e: ['4-G2', '4-P3', '4-V2', '4-P2'] },
+      { t: 'Rapporter et raconter', e: ['4-P4', '4-V3', '4-H1', '4-L3'] }
+    ],
+    n3: [
+      { t: 'Les fonctions', e: ['3-P1', '3-G1', '3-P2', '3-L1'] },
+      { t: 'Le verbe', e: ['3-V1', '3-V3', '3-H1'] },
+      { t: 'La phrase complexe', e: ['3-P3', '3-V2', '3-G3', '3-G2'] },
+      { t: 'Le texte et le brevet', e: ['3-P4', '3-L2', '3-L3', '3-H2'] }
+    ]
+  };
+  /* étapes rangées dans « Les accords » (orthographe grammaticale), séparé du « Groupe nominal » */
+  const ACCORDS = ['S-G3', '6-G2', '6-G3', '5-G2', '5-G3', '4-G3', '3-G2', '3-G3'];
+  Object.keys(TEMPS).forEach(pid => {
+    if (!NP[pid]) return;
+    NP[pid].temps = TEMPS[pid];
+    /* présentation : les temps et les six domaines */
+    const nT = ['', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six'][TEMPS[pid].length];
+    if (NP[pid].resume) NP[pid].resume = NP[pid].resume.replace(/réparties en cinq domaines\s?:\s[^.]*?le lexique/, `réparties en ${nT} temps, qui mêlent six domaines : la phrase, le groupe nominal, le verbe, les accords, l’orthographe et le lexique`);
+    (NP[pid].modules || []).forEach(m => m.steps.forEach(s => { if (ACCORDS.includes(s.id)) s.dom = 'A'; }));
+  });
+})();
 
 ;
 /* Lot B de l’audit (29/11/2026) — écrit pour le Laboratoire de la langue (M. Lesage, enseignant de français), licence CC BY-NC-SA 4.0.
@@ -30506,7 +30574,9 @@ const LABO = (function () {
     const parcItems = [];
     if (P && P2) {
       const pid = P.pidNiveau();
-      NP[pid].modules.forEach(m => { const pr = P.progresModule(pid, m); parcItems.push([`#parcours-${pid}`, `${niv(pid.slice(1))} · ${(P2.DOM[m.dom] || [m.titre || ''])[0]}`, pr.done ? `${pr.done}/${pr.total}` : `${m.steps.length} étape${m.steps.length > 1 ? 's' : ''}`]); });
+      /* progression panachée (30/11/2026) : les prochaines étapes du parcours, dans l’ordre de la progression, avec leur domaine */
+      if (P2.prochaines) P2.prochaines(pid, 4).forEach(x => parcItems.push([`#etape-${pid}-${x.i}`, x.s.titre.replace(/<[^>]+>/g, ''), (P2.DOM[x.d] || [''])[0]]));
+      else NP[pid].modules.forEach(m => { const pr = P.progresModule(pid, m); parcItems.push([`#parcours-${pid}`, `${niv(pid.slice(1))} · ${(P2.DOM[m.dom] || [m.titre || ''])[0]}`, pr.done ? `${pr.done}/${pr.total}` : `${m.steps.length} étape${m.steps.length > 1 ? 's' : ''}`]); });
       if (NP.n0 && String(S.niveau) === '6') parcItems.push(['#parcours-n0', NP.n0.titre, 'Bases du CM']);
       if (NP.nfle && !NP.nfle.enPreparation) parcItems.push(['#parcours-nfle', NP.nfle.titre, 'Allophones']);
     }
@@ -30666,7 +30736,8 @@ const LABO = (function () {
    ==================================================================== */
 (function (g) {
   const NB = ' ';
-  const DOM = { P: ['La phrase et ses fonctions', 'ph'], V: ['Le verbe', 'gv'], G: ['Le groupe nominal et les accords', 'gn'], H: ['Les homophones et l’orthographe', 'ho'], L: ['Le lexique', 'fm'] };
+  /* six domaines depuis le 30/11/2026 : « Les accords » (A) séparés du « Groupe nominal » (G) ; H devient « L’orthographe » */
+  const DOM = { P: ['La phrase et ses fonctions', 'ph'], G: ['Le groupe nominal', 'gn'], V: ['Le verbe', 'gv'], A: ['Les accords', 'ac'], H: ['L’orthographe', 'ho'], L: ['Le lexique', 'fm'] };
   /* types d’erreurs (libellé montré dans « Mes bilans ») */
   const ERR = {
     'nom-ou-verbe': 'Reconnaitre un nom ou un verbe',
@@ -30763,10 +30834,13 @@ const LABO = (function () {
     const poser = (t, pid, i) => { if (!t) return; const e = R.err[t] || (R.err[t] = {}); if (e[pid] == null) e[pid] = i; };
     ORDRE.forEach(pid => {
       const p = NP[pid]; if (!p || p.enPreparation) return;
-      const S = []; (p.modules || []).forEach(m => m.steps.forEach(s => S.push({ s, d: m.dom })));
+      const S = []; (p.modules || []).forEach(m => m.steps.forEach(s => S.push({ s, d: s.dom && DOM[s.dom] ? s.dom : m.dom })));
+      /* ordre de la progression panachée (parcours-donnees/progression.js) : indices de S */
+      const o = []; (p.temps || []).forEach(t => t.e.forEach(id => { const j = S.findIndex(x => x.s.id === id); if (j >= 0 && !o.includes(j)) o.push(j); }));
+      S.forEach((x, j) => { if (!o.includes(j)) o.push(j); });
       const A = AP[pid] || {};
       R.p[pid] = { t: p.titre, s: S.map(({ s, d }) => ({ id: s.id, t: s.titre, d, n: s.notions || [], c: !!(A[s.id] && A[s.id].c), x: !!(A[s.id] && A[s.id].d) })),
-        dg: (p.diagnostic || []).map(q => [q.n, q.r]), so: (p.sortie || []).map(q => [q.n, q.r]) };
+        o, dg: (p.diagnostic || []).map(q => [q.n, q.r]), so: (p.sortie || []).map(q => [q.n, q.r]) };
       S.forEach(({ s }, i) => {
         (s.manip || []).concat(s.exos || [], s.defi || []).forEach(e => typesExo(e).forEach(t => poser(t, pid, i)));
         if (s.reflexe) poser(s.reflexe.err, pid, i);
@@ -30854,8 +30928,10 @@ const LABO = (function () {
     erreurs.slice(0, 2).forEach(e => { if (!e.memo) return; const m = e.memo;
       ajoute({ t: `Relire le mémo «${NB}${m.t}${NB}»${m.c ? ' puis faire la série de consolidation' : ' et refaire les exercices'}`, why: 'erreur fréquente' + NB + ': ' + e.lib, href: m.c ? `#serie-${m.pid}-${m.i}-c` : `#etape-${m.pid}-${m.i}`, min: m.c ? 15 : 10 }); });
     if (P0) {
-      const aFaire = P0.s.findIndex(s => !(prog[k(main, s)] || {}).done && !s.n.every(n => st[n] === 'acquis'));
-      const i = aFaire >= 0 ? aFaire : P0.s.findIndex(s => !(prog[k(main, s)] || {}).done);
+      /* prochaine étape dans l’ordre de la progression (o), sinon dans l’ordre des modules */
+      const O = P0.o || P0.s.map((s, j) => j), trouve = f => { const j = O.find(j => f(P0.s[j])); return j == null ? -1 : j; };
+      const aFaire = trouve(s => !(prog[k(main, s)] || {}).done && !s.n.every(n => st[n] === 'acquis'));
+      const i = aFaire >= 0 ? aFaire : trouve(s => !(prog[k(main, s)] || {}).done);
       if (i >= 0) ajoute({ t: `Étape «${NB}${P0.s[i].t}${NB}»`, why: aFaire >= 0 ? 'prochaine étape du parcours' : 'pour finir le parcours', href: `#etape-${main}-${i}`, min: 20 });
       else if (P0.so.length && !sortie[main]) ajoute({ t: 'Faire le diagnostic de sortie', why: 'toutes les étapes sont faites', href: `#sortie-${main}`, min: 10 });
       P0.s.forEach((s, j) => { const x = prog[k(main, s)], y = prog[k(main, s) + ':d'];
@@ -31061,6 +31137,37 @@ const LABO = (function () {
   const key = (pid, s) => pid + ':' + s.id;
   const flat = pid => { const out = []; (NP[pid].modules || []).forEach(m => m.steps.forEach(s => out.push({ m, s }))); return out; };
   const fait = (pid, s) => P.prog[key(pid, s)] && P.prog[key(pid, s)].done;
+  /* Progression panachée (Augustin, 30/11/2026) : NPARC[pid].temps (parcours-donnees/progression.js) donne l’ordre des étapes
+     en « temps » qui mêlent les domaines ; les indices de flat() (adresses #etape-pid-i) ne changent pas.
+     s.dom : domaine de l’étape quand il diffère de celui du module (A = Les accords). */
+  const domDe = (m, s) => (s.dom && DOM[s.dom]) ? s.dom : m.dom;
+  const ordreP = pid => {
+    const f = flat(pid), T = NP[pid].temps; if (!T) return f.map((e, k) => k);
+    const ix = {}; f.forEach((e, k) => { ix[e.s.id] = k; });
+    const o = []; T.forEach(t => t.e.forEach(id => { if (ix[id] != null && !o.includes(ix[id])) o.push(ix[id]); }));
+    f.forEach((e, k) => { if (!o.includes(k)) o.push(k); });
+    return o;
+  };
+  const DOM_ORDRE = ['P', 'G', 'V', 'A', 'H', 'L'];
+  /* affichage du plan : « Par progression » (prog) ou « Par domaine » (dom), réglage de l’appareil */
+  const vuePlan = v => { try { if (v === undefined) return localStorage.getItem('labo.plan.vue') === 'dom' ? 'dom' : 'prog'; localStorage.setItem('labo.plan.vue', v); } catch (e) { } return v || 'prog'; };
+  /* groupes d’étapes à afficher : temps, domaines, ou modules (FLE, parcours sans temps) ; ix = indices de flat() */
+  function groupes(pid, tag) {
+    const p = NP[pid], f = flat(pid);
+    if (!p.temps) { let k = 0; return p.modules.map((m, mi) => ({ avant: etapeH(p, mi, tag), titre: DOM[m.dom][0], cl: 'm-' + DOM[m.dom][1], dot: true, ix: m.steps.map(() => k++) })); }
+    if (vuePlan() === 'dom') {
+      const g = {}; f.forEach((e, k) => { const d = domDe(e.m, e.s); (g[d] = g[d] || []).push(k); });
+      return DOM_ORDRE.concat(Object.keys(g).filter(d => !DOM_ORDRE.includes(d))).filter(d => g[d]).map(d => ({ avant: '', titre: DOM[d][0], cl: 'm-' + DOM[d][1], dot: true, ix: g[d] }));
+    }
+    const o = ordreP(pid), pos = {}; o.forEach((k, r) => { pos[k] = r; });
+    const T = p.temps.map((t, ti) => ({ avant: '', titre: t.t, num: ti + 1, cl: 'temps', ix: t.e.map(id => f.findIndex(e => e.s.id === id)).filter(k => k >= 0) }));
+    const vus = new Set(T.flatMap(t => t.ix)), reste = o.filter(k => !vus.has(k));
+    if (reste.length) T.push({ avant: '', titre: 'Autres étapes', num: T.length + 1, cl: 'temps', ix: reste });
+    return T;
+  }
+  /* pastille de domaine d’une étape (vue par progression) */
+  const pastille = (pid, k) => { const e = flat(pid)[k], d = domDe(e.m, e.s); return `<span class="dchip m-${DOM[d][1]}"><span class="mdot"></span>${DOM[d][0]}</span>`; };
+  const vueHTML = pid => NP[pid].temps ? `<div class="levels vue-plan" role="group" aria-label="Affichage du plan">${[['prog', 'Par progression'], ['dom', 'Par domaine']].map(([v, t]) => `<button type="button" data-x="plan-vue" data-v="${v}" aria-pressed="${vuePlan() === v}">${t}</button>`).join('')}</div>` : '';
   const progres = pid => { const f = flat(pid); return { done: f.filter(e => fait(pid, e.s)).length, total: f.length }; };
   const etoiles = (ok, total) => { const n = total ? Math.floor(5 * ok / total) : 0; return `<span class="etoiles" role="img" aria-label="${n} étoile${n > 1 ? 's' : ''} sur 5">${'★'.repeat(n)}<span class="v">${'☆'.repeat(5 - n)}</span></span>`; };
   const nomNotion = id => { const n = (window.NOTIONS_LABO || {})[id]; return n ? n.nom : id; };
@@ -31124,7 +31231,7 @@ const LABO = (function () {
   }
   /* ordre d’affichage du diagnostic : par étape du parcours (les indices des réponses ne changent pas) */
   function ordreDiag(pid, Q) {
-    const rang = {}; flat(pid).forEach(({ s }, k) => s.notions.forEach(n => { if (rang[n] == null) rang[n] = k; }));
+    const f = flat(pid), rang = {}; ordreP(pid).forEach((k, rg) => f[k].s.notions.forEach(n => { if (rang[n] == null) rang[n] = rg; }));
     return Q.map((q, i) => i).sort((a, b) => ((rang[Q[a].n] ?? 99) - (rang[Q[b].n] ?? 99)) || a - b);
   }
   function roles(pid) {
@@ -31136,15 +31243,21 @@ const LABO = (function () {
   const ROLE_T = { travail: ['à travailler', ''], verif: ['à consolider', 'verif'], acquis: ['déjà acquis', 'fac'] };
   const roleHTML = (r, s) => { const x = r && ROLE_T[r[s.id]]; return x ? `<span class="role-t ${x[1]}">${x[0]}</span>` : ''; };
   function premiereAFaire(pid) {
-    const f = flat(pid), r = roles(pid);
-    let i = r ? f.findIndex(e => r[e.s.id] !== 'acquis' && !fait(pid, e.s)) : -1;
-    if (i < 0) i = f.findIndex(e => !fait(pid, e.s));
-    return i < 0 ? 0 : i;
+    const f = flat(pid), r = roles(pid), o = ordreP(pid);
+    let i = r ? o.find(k => r[f[k].s.id] !== 'acquis' && !fait(pid, f[k].s)) : undefined;
+    if (i == null) i = o.find(k => !fait(pid, f[k].s));
+    return i == null ? (o[0] || 0) : i;
   }
+  /* étape suivante dans l’ordre de la progression (temps) */
   function suivante(pid, i) {
-    const f = flat(pid), r = roles(pid);
-    const j = f.findIndex((e, k) => k > i && !fait(pid, e.s) && (!r || r[e.s.id] !== 'acquis'));
-    return j >= 0 ? j : i < f.length - 1 ? i + 1 : null;
+    const f = flat(pid), r = roles(pid), o = ordreP(pid), p = o.indexOf(i);
+    const j = o.slice(p + 1).find(k => !fait(pid, f[k].s) && (!r || r[f[k].s.id] !== 'acquis'));
+    return j != null ? j : p >= 0 && p < o.length - 1 ? o[p + 1] : null;
+  }
+  /* pour l’accueil : les prochaines étapes, dans l’ordre de la progression */
+  function prochaines(pid, n) {
+    const f = flat(pid), o = ordreP(pid), d = o.indexOf(premiereAFaire(pid));
+    return o.slice(Math.max(d, 0)).filter(k => !fait(pid, f[k].s)).slice(0, n).map(k => ({ i: k, s: f[k].s, d: domDe(f[k].m, f[k].s) }));
   }
 
   /* ---------- Vues ---------- */
@@ -31169,16 +31282,16 @@ const LABO = (function () {
   function plan(pid) {
     const p = NP[pid];
     if (p.enPreparation) return `${crumbs(esc(p.titre))}<div class="page-h"><h2>${esc(p.titre)}</h2><p>${nb(p.resume)}</p></div><div class="card"><p>Ce parcours est en préparation. En attendant, les <a href="#memos">mémos</a> et les <a href="#entrainements">entrainements</a> restent ouverts.</p></div>`;
-    const r = roles(pid), d = diagFait(pid), st = statuts(pid);
-    let i = -1;
+    const r = roles(pid), d = diagFait(pid), st = statuts(pid), f = flat(pid);
     return `${crumbs(esc(p.titre))}
     <div class="page-h"><h2>${esc(p.titre)}</h2><p>${nb(p.resume)}</p></div>
     <div class="card"><div class="row">${d ? `<a class="btn small" href="#etape-${pid}-${premiereAFaire(pid)}">Suite de mon parcours →</a><a class="btn ghost small" href="#diag-${pid}">Refaire le diagnostic</a>` : `<a class="btn small" href="#diag-${pid}">Faire le diagnostic</a><a class="btn ghost small" href="#etape-${pid}-0">Commencer sans diagnostic</a>`}</div>
       ${d ? `<p class="small muted" style="margin-top:8px">Ton parcours personnalisé${NB}: d’abord les étapes « à travailler », puis celles « à consolider »${NB}; les notions déjà acquises restent ouvertes.</p>` : ''}</div>
-    <div class="plan">${p.modules.map((m, mi) => `${etapeH(p, mi, 'h2')}<section class="mod m-${DOM[m.dom][1]}"><h3><span class="mdot"></span>${DOM[m.dom][0]}</h3><ol>${m.steps.map(s => {
-      i++; const pr = P.prog[key(pid, s)];
+    ${vueHTML(pid)}
+    <div class="plan">${groupes(pid, 'h2').map(g => `${g.avant}<section class="mod ${g.cl}"><h3>${g.num ? `<span class="tnum">${g.num}</span>` : g.dot ? '<span class="mdot"></span>' : ''}${esc(g.titre)}</h3><ol>${g.ix.map(k => {
+      const s = f[k].s, pr = P.prog[key(pid, s)];
       const ok = pr && pr.done ? '✓ ' + etoiles(pr.score, pr.total) : '';
-      return `<li><a class="stp" href="#etape-${pid}-${i}"><span class="t"><b>${nb(s.titre)}</b><span>${nb(s.sub || '')}</span></span><span class="s">${roleHTML(r, s)}${ok}</span></a></li>`;
+      return `<li><a class="stp" href="#etape-${pid}-${k}"><span class="t"><b>${nb(s.titre)}</b><span>${g.num ? pastille(pid, k) + ' ' : ''}${nb(s.sub || '')}</span></span><span class="s">${roleHTML(r, s)}${ok}</span></a></li>`;
     }).join('')}</ol></section>`).join('')}</div>
     ${st ? `<p class="small muted">Diagnostic${NB}: ${Object.keys(st).map(n => `${esc(n)} ${st[n] === 'acquis' ? 'acquis' : st[n] === 'fragile' ? 'fragile' : 'à travailler'}`).join(' · ')}</p>` : ''}
     ${p.sortie ? (() => { /* 30/11/2026 (Augustin) : l’examen de fin de parcours dans son propre cartouche, en bas du plan */
@@ -31254,11 +31367,12 @@ const LABO = (function () {
     const lots = ((s.loin || {}).lots || []).map(id => lotPourNiveau(id, NIVP[pid] || S.niveau) || DECKS.find(d => d.id === id || d.base === id)).filter(Boolean);
     const ap = (AP[pid] || {})[s.id] || {};
     const loin = `<div class="conseils">${['c', 'd'].filter(c => ap[c]).map(c => `<a href="#serie-${pid}-${i}-${c}"><span>Série ${SERIE_T[c][0].toLowerCase()} · ${nItems(ap[c])} questions</span><span class="tag conseil">Approfondissement</span></a>`).join('')}${lots.map(d => `<a href="${LABO.lienLot(d.id)}"><span>${esc(d.nom)}</span><span class="tag conseil">Flashcards</span></a>`).join('')}<a href="#ceintures"><span>Passer la ceinture de ce domaine</span><span class="tag">Ceinture</span></a><a href="#memos"><span>Relire les mémos</span><span class="tag">Mémos</span></a></div>`;
-    let k = -1;
-    const side = `<div class="card side-plan${NP[pid].fle ? ' carte-fle' : ''}"><b>${esc(NP[pid].titre)}</b>${NP[pid].modules.map((mm, mi) => `${etapeH(NP[pid], mi, 'div')}<div class="mh m-${DOM[mm.dom][1]}"><span class="mdot"></span>${DOM[mm.dom][0]}</div>${mm.steps.map(ss => { k++; const pr = P.prog[key(pid, ss)]; return `<a href="#etape-${pid}-${k}" class="${k === i ? 'cur' : ''}"><span>${nb(ss.titre)}</span>${pr && pr.done ? '<span class="ok">✓</span>' : r && r[ss.id] === 'travail' ? '<span class="role-t">!</span>' : ''}</a>`; }).join('')}`).join('')}</div>`;
-    return `${crumbs(`<a href="#parcours-${pid}">${esc(NP[pid].titre)}</a>`, DOM[m.dom][0])}
-    <div class="layout-step"><div class="n-step m-${DOM[m.dom][1]}">
-      <div class="page-h"><div class="row"><span class="pill">${DOM[m.dom][0]}</span>${roleHTML(r, s)}</div><h2>${nb(s.titre)}</h2>${s.sub ? `<p>${nb(s.sub)}</p>` : ''}
+    const F = flat(pid);
+    const side = `<div class="card side-plan${NP[pid].fle ? ' carte-fle' : ''}"><b>${esc(NP[pid].titre)}</b>${groupes(pid, 'div').map(g => `${g.avant}<div class="mh ${g.cl}">${g.num ? `<span class="tnum">${g.num}</span>` : '<span class="mdot"></span>'}${esc(g.titre)}</div>${g.ix.map(k => { const ss = F[k].s, pr = P.prog[key(pid, ss)], dd = domDe(F[k].m, ss); return `<a href="#etape-${pid}-${k}" class="${k === i ? 'cur' : ''}${g.num ? ' m-' + DOM[dd][1] : ''}">${g.num ? '<span class="mdot" title="' + esc(DOM[dd][0]) + '"></span>' : ''}<span class="st">${nb(ss.titre)}</span>${pr && pr.done ? '<span class="ok">✓</span>' : r && r[ss.id] === 'travail' ? '<span class="role-t">!</span>' : ''}</a>`; }).join('')}`).join('')}</div>`;
+    const dm = domDe(m, s);
+    return `${crumbs(`<a href="#parcours-${pid}">${esc(NP[pid].titre)}</a>`, DOM[dm][0])}
+    <div class="layout-step"><div class="n-step m-${DOM[dm][1]}">
+      <div class="page-h"><div class="row"><span class="pill">${DOM[dm][0]}</span>${roleHTML(r, s)}</div><h2>${nb(s.titre)}</h2>${s.sub ? `<p>${nb(s.sub)}</p>` : ''}
         <p class="small muted">${s.notions.map(n => esc(n) + ' ' + nb(nomNotion(n))).join(' · ')}</p></div>
       ${cheminsHTML(pid, s, ch)}${ch === 'defi' ? `${sec('retenir', 'Retenir', ret)}${sec('exos', 'Contrôle', ctl)}<div id="resultat" hidden></div>${defi}${sec('reflexe', 'Réflexe', rf)}${sec('gamme', 'Gamme d’écriture', gm && tx + gm)}`
         : `${bases}${sec('rappel', 'Rappel', rappel)}${sec('observer', 'Observer et manipuler', obs)}${sec('retenir', 'Retenir', ret)}${sec('exos', 'S’exercer', ex)}<div id="resultat" hidden></div>${sec('reflexe', 'Réflexe', rf)}${defi}${sec('gamme', 'Gamme d’écriture', gm && tx + gm)}`}${sec('loin', 'Pour aller plus loin', loin)}
@@ -31480,14 +31594,15 @@ const LABO = (function () {
     const cons = approConseils(pid).slice(0, 6), d = diagFait(pid);
     const conseil = cons.length ? `<div class="conseils">${cons.map(x => `<a href="#serie-${pid}-${x.i}-${x.c}"><span><b>${nb(x.s.titre)}</b> · ${SERIE_T[x.c][0]}<span class="small muted ap-pq">${nb(x.pourquoi)}</span></span><span class="tag conseil">Conseillé</span></a>`).join('')}</div>`
       : `<p class="small muted">${d ? 'Aucune série à reprendre pour l’instant. Choisis un défi dans la liste.' : `Fais le <a href="#diag-${pid}">diagnostic du ${esc(p.titre.replace(/^Parcours /, 'parcours '))}</a>${NB}: les séries utiles pour toi apparaitront ici.`}</p>`;
-    let i = -1;
+    const f = flat(pid);
     const res = (s, c) => { const x = P.prog[skey(pid, s, c)]; return x ? ` <span class="ap-sc">${x.score}/${x.total}</span>` : ''; };
     return `<div class="page-h"><h2>Approfondissement</h2><p>Pour chaque étape du parcours, deux séries${NB}: une <b>consolidation</b> pour revoir la notion pas à pas, un <b>défi</b> pour aller plus loin. Les séries conseillées tiennent compte de ton diagnostic et de tes erreurs.</p></div>
     <div class="levels-row">${filtre}<span class="hint">${esc(p.titre)}</span></div>
     <section class="card ap-cons" aria-labelledby="ap-cons-h"><h3 id="ap-cons-h">Conseillé pour toi</h3>${conseil}</section>
-    <div class="plan">${p.modules.map((m, mi) => `${etapeH(p, mi, 'h2')}<section class="mod m-${DOM[m.dom][1]}"><h3><span class="mdot"></span>${DOM[m.dom][0]}</h3><ol>${m.steps.map(s => {
-      i++; const a = A[s.id]; if (!a) return '';
-      return `<li><div class="stp ap-l"><span class="t"><b>${nb(s.titre)}</b><span>${nb(s.sub || '')}</span></span><span class="ap-b">${['c', 'd'].filter(c => a[c]).map(c => `<a class="btn ${c === 'c' ? 'ghost ' : ''}small" href="#serie-${pid}-${i}-${c}">${SERIE_T[c][0]}${res(s, c)}</a>`).join('')}</span></div></li>`;
+    ${vueHTML(pid)}
+    <div class="plan">${groupes(pid, 'h2').map(g => `${g.avant}<section class="mod ${g.cl}"><h3>${g.num ? `<span class="tnum">${g.num}</span>` : g.dot ? '<span class="mdot"></span>' : ''}${esc(g.titre)}</h3><ol>${g.ix.map(i => {
+      const s = f[i].s, a = A[s.id]; if (!a) return '';
+      return `<li><div class="stp ap-l"><span class="t"><b>${nb(s.titre)}</b><span>${g.num ? pastille(pid, i) + ' ' : ''}${nb(s.sub || '')}</span></span><span class="ap-b">${['c', 'd'].filter(c => a[c]).map(c => `<a class="btn ${c === 'c' ? 'ghost ' : ''}small" href="#serie-${pid}-${i}-${c}">${SERIE_T[c][0]}${res(s, c)}</a>`).join('')}</span></div></li>`;
     }).join('')}</ol></section>`).join('')}</div>`;
   }
   function serie(pid, i, c) {
@@ -31498,8 +31613,8 @@ const LABO = (function () {
     T = { pid, i, s: { id: s.id, exos: L, notions: s.notions }, step: s, serie: c, main: { total: 0, n: 0, ok: 0, seen: {} }, rappel: { total: 0, n: 0, ok: 0, seen: {} }, bases: { total: 0, n: 0, ok: 0, seen: {} }, defi: { total: 0, n: 0, ok: 0, seen: {} } };
     const x = P.prog[skey(pid, s, c)];
     return `<nav class="crumbs" aria-label="Fil d’Ariane"><a href="#approfondissement">Approfondissement</a> › ${esc(NP[pid].titre)} › ${SERIE_T[c][0]}</nav>
-    <div class="n-step m-${DOM[m.dom][1]} ap-serie">
-      <div class="page-h"><div class="row"><span class="pill">${DOM[m.dom][0]}</span><span class="pill${c === 'd' ? ' warn' : ''}">${SERIE_T[c][0]}</span></div><h2>${nb(s.titre)}</h2>
+    <div class="n-step m-${DOM[domDe(m, s)][1]} ap-serie">
+      <div class="page-h"><div class="row"><span class="pill">${DOM[domDe(m, s)][0]}</span><span class="pill${c === 'd' ? ' warn' : ''}">${SERIE_T[c][0]}</span></div><h2>${nb(s.titre)}</h2>
         <p>${SERIE_T[c][0]} · ${nItems(L)} questions, ${SERIE_T[c][1]}.${x ? ` Dernier résultat${NB}: ${x.score}/${x.total}.` : ''}</p></div>
       ${s.retenir ? `<details class="card n-couche"><summary><b>Relire le mémo</b><span class="small muted">avant de commencer, si tu veux</span></summary><div class="cours memos n-ret">${nb(s.retenir)}</div></details>` : ''}
       ${L.map((e, ei) => exo(e, 'main', 'e' + ei)).join('')}
@@ -31522,7 +31637,7 @@ const LABO = (function () {
   function approAccueil(n) {
     const pid = 'n' + n; if (!AP[pid] || !NP[pid]) return [];
     const c = approConseils(pid).map(x => ['#serie-' + pid + '-' + x.i + '-' + x.c, plain(x.s.titre), SERIE_T[x.c][0], true]);
-    const f = flat(pid), autres = f.map(({ s }, i) => ['#serie-' + pid + '-' + i + '-c', plain(s.titre), 'Consolidation', false]).filter(a => !c.some(b => b[1] === a[1]));
+    const f = flat(pid), autres = ordreP(pid).map(i => ['#serie-' + pid + '-' + i + '-c', plain(f[i].s.titre), 'Consolidation', false]).filter(a => !c.some(b => b[1] === a[1]));
     return c.concat(autres).slice(0, 4);
   }
 
@@ -31647,6 +31762,7 @@ const LABO = (function () {
     if (a === 'refaire') { LABO.route(); window.scrollTo(0, 0); return; }
     if (a === 'chemin') { if (!T) return; P.chemins = Object.assign({}, P.chemins, { [key(T.pid, T.s)]: { c: b.dataset.c, t: Date.now() } }); save(); LABO.route(); window.scrollTo(0, 0); return; }
     if (a === 'ap-niv') { apPid = b.dataset.p; LABO.route(); return; }
+    if (a === 'plan-vue') { vuePlan(b.dataset.v); LABO.route(); return; }
     if (a === 'rf-go') {
       const src = T.s.reflexe.items; R = { items: shuffle(src.slice()).slice(0, 10), i: 0, ok: 0, faux: [], t0: Date.now(), libre: rfSansChrono() };
       R.tick = setInterval(() => { const t = document.getElementById('rf-t'); if (t) t.textContent = Math.round((Date.now() - R.t0) / 1000) + ' s'; else clearInterval(R.tick); }, 500);
@@ -31931,7 +32047,7 @@ const LABO = (function () {
   const fleFond = () => document.documentElement.classList.toggle('fle', /^#(parcours|diag|sortie|etape|serie)-nfle/.test(location.hash));
   window.addEventListener('hashchange', fleFond);
 
-  window.PARC2 = { travailHTML, cartes, flat, progres, roles, statuts, ERR, DOM, NP, approPage, approConseils, approAccueil };
+  window.PARC2 = { travailHTML, cartes, flat, progres, roles, statuts, ERR, DOM, NP, approPage, approConseils, approAccueil, prochaines, domDe };
   vues.parcours2 = h => {
     fleFond();
     const sm = h.match(/^serie-(n6|n5|n4|n3|nfle|n0)-(\d+)-([cd])$/); if (sm && NP[sm[1]]) { const k = chronoDe(sm[1], Number(sm[2]), sm[3]); if (k) chronoDebut(k); return serie(sm[1], Number(sm[2]), sm[3]); }
