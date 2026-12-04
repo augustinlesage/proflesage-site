@@ -808,6 +808,14 @@ html.dys .arr-nom,html.dys .compte-b,html.dys .compte-menu{border:2px solid var(
 .bg-it small{font-size:.72rem;color:var(--muted);line-height:1.2}
 .bg-it.off b{color:var(--muted);font-weight:600}
 .arr-aide{margin:0;color:var(--muted)}
+/* Mes bilans · Mes badges, toujours visibles à gauche du prénom (04/12/2026) : même dessin discret que les sous-onglets de l'Aide (.fcp-bar) */
+.compte-ong{flex:none;margin-left:auto;display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.compte-ong+.compte{margin-left:0}
+.compte-ong a{font-size:.8rem;line-height:1.2;text-decoration:none;color:var(--muted);padding:4px 11px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.compte-ong a:hover{color:var(--ink)}
+.compte-ong a[aria-current="page"]{background:var(--sheet);border-color:var(--line);color:var(--ink);font-weight:600}
+html.dys .compte-ong a{color:var(--ink);text-decoration:underline}
+html.dys .compte-ong a[aria-current="page"]{border:2px solid var(--ink);text-decoration:none}
 
 /* Espace professeur */
 /* en-tête : même disposition que le Laboratoire (onglets en pastilles, menu du compte au bout de la ligne), 23/11/2026 */
