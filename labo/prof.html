@@ -594,12 +594,13 @@ html:root.dys{--m-parcours:#1d1d1d;--m-approfondissement:#1d1d1d;--m-entrainemen
 html{scroll-padding-top:calc(var(--haut,0px) + 12px)}
 #labo.wrap{padding-top:0;padding-bottom:0;min-height:100vh;min-height:100dvh}
 #labo>main{flex:1 0 auto}
-#labo>header.top,#arrivee>header.top{position:relative;background:var(--sheet);padding-block:16px 14px;
-  box-shadow:0 0 0 100vmax var(--sheet);clip-path:inset(-100vmax -100vmax -3px)}
-#labo>header.top::after,#arrivee>header.top::after{content:"";position:absolute;left:-100vmax;right:-100vmax;bottom:-3px;height:3px;background:var(--mod-ligne)}
+#labo>header.top,#arrivee>header.top{position:relative;background:var(--sheet);padding-block:16px 14px;isolation:isolate}
+/* bandeau pleine largeur : un pseudo-élément plutôt qu'un clip-path, qui coupait le menu du prénom (04/12/2026) */
+#labo>header.top::before,#arrivee>header.top::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sheet);box-shadow:0 0 0 100vmax var(--sheet);clip-path:inset(0 -100vmax)}
+#labo>header.top::after,#arrivee>header.top::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--mod-ligne);box-shadow:0 0 0 100vmax var(--mod-ligne);clip-path:inset(0 -100vmax)}
 #arrivee.wrap{padding-top:0}
 #labo>header.top{position:sticky;top:0;z-index:30}
-@media (prefers-reduced-motion:no-preference){#labo>header.top::after{transition:background .2s}}
+@media (prefers-reduced-motion:no-preference){#labo>header.top::after{transition:background .2s,box-shadow .2s}}
 #labo>header.top .theme,#labo>header.top .dys-btn{background:var(--paper)}
 html.dys #labo>header.top .theme,html.dys #labo>header.top #plein{background:var(--sheet)}
 /* téléphone : entête plus compact une fois la page défilée */
@@ -619,7 +620,7 @@ html.dys #labo>header.top .theme,html.dys #labo>header.top #plein{background:var
 /* Pied de page */
 #labo>footer{position:relative;background:var(--pied);color:var(--muted);border-top:0;padding-block:18px calc(18px + env(safe-area-inset-bottom,0px));
   box-shadow:0 0 0 100vmax var(--pied);clip-path:inset(-1px -100vmax -100vmax);font-size:.82rem;align-items:center}
-#labo>footer::before{content:"";position:absolute;left:-100vmax;right:-100vmax;top:-1px;height:1px;background:var(--line)}
+#labo>footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--line);box-shadow:0 0 0 100vmax var(--line);clip-path:inset(0 -100vmax)}
 #labo>footer a{color:var(--ink);text-decoration-color:var(--clay);text-underline-offset:3px}
 #labo>footer>span:first-child{font-weight:600;color:var(--ink)}
 
