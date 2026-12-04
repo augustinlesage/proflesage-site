@@ -6,7 +6,7 @@
      déduit des différences entre deux sauvegardes : l'historique n'est jamais écrasé ;
    - l'import des données de l'ancien serveur Netlify, l'export complet (sauvegarde) et le tableau de bord.
    Données : fichiers JSON dans un dossier privé (hors du site si possible), jamais accessibles par le web.
-   Élèves : classe + prénom (+ code secret haché si activé). Ni nom, ni e-mail, ni adresse IP.
+   Élèves : prénom (identifiant) + code secret haché ; la classe est retrouvée par le serveur (04/12/2026). Ni nom, ni e-mail, ni adresse IP.
    Configuration : config.php (créé à la publication à partir des secrets GitHub) :
      return ['prof_mdp' => '…', 'code_connexion' => true];
    ===================================================================== */
@@ -232,6 +232,29 @@ function differences(array $avant, array $apres, string $ts): array {
 }
 
 /* ---------------------------- élèves ---------------------------- */
+/* élèves dont le prénom correspond à l'identifiant tapé : d'abord le prénom entier, sinon son premier mot (« Yanis » pour « Yanis B. ») */
+function candidats(string $id): array {
+  $exacts = []; $debut = [];
+  foreach (classes()['list'] as $c) foreach ($c['eleves'] as $e) {
+    if (norm($e['prenom']) === $id) $exacts[] = [$c, $e];
+    elseif (norm(preg_split('/\s+/u', trim((string) $e['prenom']))[0] ?? '') === $id) $debut[] = [$c, $e];
+  }
+  return $exacts ?: $debut;
+}
+/* ouvre la session d'un élève dont le code a été vérifié (ou qui crée son code à la première connexion) */
+function ouvrirSession(array $c, array $e, string $pin, bool $nouveau): array {
+  $cl = $c['id']; $el = $e['id'];
+  return avecVerrou("$cl-$el", function () use ($cl, $el, $c, $e, $pin, $nouveau) {
+    $rec = lireJ(recRel($cl, $el)) ?: ['etat' => ['labo' => new stdClass(), 'fc' => new stdClass()], 'cree' => maintenant(), 'pv' => 0];
+    if (avecCode() && codeBilansDe($rec, $el) === '') {
+      if (!$nouveau) repondre(['nouveau' => true, 'prenom' => $e['prenom']]);
+      $rec = array_merge($rec, ['bperso' => hBilans($el, $pin), 'pv' => $rec['pv'] ?? 0]);
+      ajouterJournal($cl, $el, [['ts' => maintenant(), 't' => 'code', 'quoi' => 'choisi par l’élève']]);
+    }
+    $rec['essais'] = 0; $rec['bloque'] = 0; $rec['vu'] = maintenant(); ecrireJ(recRel($cl, $el), $rec);
+    return ['jeton' => jeton($cl, $el, (int) ($rec['pv'] ?? 0)), 'etat' => etatPropre($rec['etat'] ?? []), 'prenom' => $e['prenom'], 'classe' => $c['nom'], 'cl' => $cl, 'el' => $el];
+  });
+}
 function eleve(string $action, array $body): void {
   if ($action === 'reglages') repondre(reglages());
   if ($action === 'classe') {
@@ -239,6 +262,38 @@ function eleve(string $action, array $body): void {
     $actifs = [];
     foreach (glob(chemin("eleves/{$c['id']}/*.json")) ?: [] as $f) { $r = json_decode((string) file_get_contents($f), true); $actifs[basename($f, '.json')] = codeBilansDe(is_array($r) ? $r : null, basename($f, '.json')) !== ''; }
     repondre(['id' => $c['id'], 'nom' => $c['nom'], 'code' => avecCode(), 'eleves' => array_map(fn($e) => ['id' => $e['id'], 'prenom' => $e['prenom'], 'actif' => avecCode() ? ($actifs[$e['id']] ?? (codeDefaut($e['id']) !== '')) : isset($actifs[$e['id']])], $c['eleves'])]);
+  }
+  /* Connexion par identifiant + code secret, sans code de classe (Augustin, 04/12/2026).
+     L'identifiant est le prénom tel qu'il est écrit dans la liste de la classe (accents, majuscules, espaces et points ignorés ;
+     « Yanis » suffit pour « Yanis B. » s'il n'y a pas d'autre Yanis exact). Deux élèves de classes différentes peuvent avoir le même
+     prénom : c'est alors le code secret qui les départage. Si ce n'est pas possible (même code, ou un homonyme sans code),
+     l'élève est invité à demander au professeur, qui rend les prénoms uniques dans « Classes et élèves » (une initiale, par exemple). */
+  if ($action === 'connexion-id') {
+    $id = norm($body['identifiant'] ?? ''); $pin = (string) ($body['pin'] ?? '');
+    if ($id === '' || strlen($id) > 60 || (avecCode() && !preg_match('/^\d{4}$/', $pin))) erreur('Demande incomplète.');
+    $cands = candidats($id);
+    if (!$cands) erreur('Cet identifiant n’est pas dans la liste. Tape ton prénom comme ton professeur l’a écrit, ou demande-lui.', 404);
+    $homonymes = 'Plusieurs élèves ont cet identifiant. Demande à ton professeur de le rendre unique (il peut ajouter l’initiale de ton nom).';
+    if (!avecCode()) { if (count($cands) > 1) erreur($homonymes, 409); [$c, $e] = $cands[0]; repondre(ouvrirSession($c, $e, '', false)); }
+    $now = microtime(true) * 1000; $bons = []; $sans = []; $avec = []; $bloques = 0;
+    foreach ($cands as [$c, $e]) {
+      $rec = lireJ(recRel($c['id'], $e['id'])) ?: [];
+      if (codeBilansDe($rec ?: null, $e['id']) === '') { $sans[] = [$c, $e]; continue; }
+      if (($rec['bloque'] ?? 0) > $now) { $bloques++; continue; }
+      $avec[] = [$c, $e];
+      if (codeJuste($rec, $c['id'], $e['id'], $pin)) $bons[] = [$c, $e];
+    }
+    if (count($bons) > 1) erreur($homonymes, 409);
+    if (count($bons) === 1) { [$c, $e] = $bons[0]; repondre(ouvrirSession($c, $e, $pin, false)); }
+    if (count($cands) === 1 && count($sans) === 1) { [$c, $e] = $sans[0]; repondre(ouvrirSession($c, $e, $pin, !empty($body['nouveau']))); }
+    if ($sans && count($cands) > 1) erreur($homonymes, 409);
+    foreach ($avec as [$c, $e]) avecVerrou("{$c['id']}-{$e['id']}", function () use ($c, $e, $now) {
+      $rel = recRel($c['id'], $e['id']); $rec = lireJ($rel) ?: ['etat' => ['labo' => new stdClass(), 'fc' => new stdClass()], 'cree' => maintenant(), 'pv' => 0];
+      $rec['essais'] = ($rec['essais'] ?? 0) + 1; if ($rec['essais'] >= 5) { $rec['bloque'] = $now + 600000; $rec['essais'] = 0; }
+      ecrireJ($rel, $rec);
+    });
+    if (!$avec && $bloques) erreur('Trop d’essais. Réessaie dans 10 min ou demande à ton professeur.', 429);
+    erreur('Identifiant ou code secret incorrect.', 403);
   }
   if ($action === 'connexion') {
     $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $pin = (string) ($body['pin'] ?? '');
