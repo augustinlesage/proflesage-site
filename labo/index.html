@@ -884,21 +884,19 @@ html.dys .arr-nom,html.dys .compte-b,html.dys .compte-menu{border:2px solid var(
 .bg-it small{font-size:.72rem;color:var(--muted);line-height:1.2}
 .bg-it.off b{color:var(--muted);font-weight:600}
 .arr-aide{margin:0;color:var(--muted)}
-/* Mes bilans · Mes badges, toujours visibles à gauche du prénom (04/12/2026) : même dessin discret que les sous-onglets de l'Aide (.fcp-bar) */
-.compte-ong{flex:none;margin-left:auto;display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
-.compte-ong+.compte{margin-left:0}
-.compte-ong a{font-size:.8rem;line-height:1.2;text-decoration:none;color:var(--muted);padding:4px 11px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+/* Mes bilans · Mes badges · Mon passeport : barre d'onglets discrète sous les onglets principaux (04/12/2026) */
+.compte-ong{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:-4px;padding-top:2px}
+.compte-ong a{font-size:.82rem;line-height:1.2;text-decoration:none;color:var(--muted);padding:3px 0 4px;border-bottom:2px solid transparent;white-space:nowrap}
 .compte-ong a:hover{color:var(--ink)}
-.compte-ong a[aria-current="page"]{background:var(--sheet);border-color:var(--line);color:var(--ink);font-weight:600}
+.compte-ong a[aria-current="page"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
 html.dys .compte-ong a{color:var(--ink);text-decoration:underline}
-html.dys .compte-ong a[aria-current="page"]{border:2px solid var(--ink);text-decoration:none}
-.compte-ong .ong-c{display:none}
+html.dys .compte-ong a[aria-current="page"]{text-decoration:none;border-bottom-width:3px}
 @media (max-width:720px){
   #labo .top-outils{width:100%}
-  .top-outils .compte-ong{margin-left:0;margin-right:auto}.top-outils .compte{margin-left:0}
-  .compte-ong .ong-l{display:none}.compte-ong .ong-c{display:inline}
-  .compte-ong a{padding:4px 9px}.top-outils .compte-b{padding:3px 10px}
-  .top-outils .compte-menu{right:auto;left:50%;transform:translateX(-50%)}
+  .top-outils .compte{margin-left:0;margin-right:auto}
+  .top-outils .compte-b{padding:3px 10px}
+  .top-outils .compte-menu{right:auto;left:0}
+  .compte-ong{margin-top:-6px;gap:2px 16px;padding-left:9px}
 }
 
 </style>
@@ -33611,22 +33609,24 @@ const LABO_SYNC = (function () {
   function entete() {
     const r = document.querySelector('#labo .top-right'); if (!r || document.getElementById('compte')) return;
     const html = compte
-      ? `<nav class="compte-ong" id="compte-ong" aria-label="Mon espace"><a href="#bilans"><span class="ong-l">Mes bilans</span><span class="ong-c">Bilans</span></a><a href="#badges"><span class="ong-l">Mes badges</span><span class="ong-c">Badges</span></a></nav><div class="compte" id="compte"><button type="button" class="compte-b" id="compte-b" aria-expanded="false"><span class="compte-n">${esc(compte.prenom)}</span><span class="compte-c">${esc(nomClasse(compte.classe))}</span></button>
+      ? `<div class="compte" id="compte"><button type="button" class="compte-b" id="compte-b" aria-expanded="false"><span class="compte-n">${esc(compte.prenom)}</span><span class="compte-c">${esc(nomClasse(compte.classe))}</span></button>
 <div class="compte-menu" id="compte-menu" hidden><p class="small"><span id="compte-etat"></span></p><button type="button" class="btn" id="compte-out">Ce n’est pas moi / Se déconnecter</button></div></div>`
       : `<div class="compte" id="compte"><button type="button" class="compte-b" id="compte-in"><span class="compte-n">Se connecter</span></button></div>`;
     r.insertAdjacentHTML('beforeend', html); /* au bout de la ligne des onglets, à droite (Augustin, 22/11/2026) */
-    /* téléphone (04/12/2026) : « Bilans · Badges » et le prénom remontent sur la ligne des boutons Dys, plein écran et thème */
+    /* « Mes bilans · Mes badges · Mon passeport » : barre d'onglets discrète sous les onglets principaux, toujours visible
+       (Augustin, 04/12/2026 : « une barre d'onglets discrète en dessous du menu principal », avec un renvoi au passeport) */
+    if (compte) r.insertAdjacentHTML('afterend', '<nav class="compte-ong" id="compte-ong" aria-label="Mon espace"><a href="#bilans">Mes bilans</a><a href="#badges">Mes badges</a><a href="#passeport">Mon passeport</a></nav>');
+    /* téléphone (04/12/2026) : le prénom remonte sur la ligne des boutons Dys, plein écran et thème */
     const mq = matchMedia('(max-width:720px)'), outils = document.querySelector('#labo .top-outils');
-    const placer = () => { const g = document.getElementById('compte-ong'), c = document.getElementById('compte'); if (!c) return;
-      if (mq.matches && outils) { outils.insertBefore(c, outils.firstChild); if (g) outils.insertBefore(g, c); } else { if (g) r.appendChild(g); r.appendChild(c); } };
+    const placer = () => { const c = document.getElementById('compte'); if (!c) return;
+      if (mq.matches && outils) outils.insertBefore(c, outils.firstChild); else r.appendChild(c); };
     placer(); if (mq.addEventListener) mq.addEventListener('change', placer); else if (mq.addListener) mq.addListener(placer);
     const m = document.getElementById('compte-menu');
     if (compte) {
       document.getElementById('compte-b').addEventListener('click', ev => { m.hidden = !m.hidden; ev.currentTarget.setAttribute('aria-expanded', String(!m.hidden)); });
       document.getElementById('compte-out').addEventListener('click', () => { envoyer(); setTimeout(() => deconnexion(false), 400); });
       document.addEventListener('click', ev => { if (!m.hidden && !ev.target.closest('#compte')) m.hidden = true; });
-      /* « Mes bilans · Mes badges » toujours visibles, en petits onglets à gauche du prénom (Augustin, 04/12/2026 :
-         « que le menu mes bilans mes badges ne s'affiche pas seulement au survol ») ; le menu du prénom garde la sauvegarde et la déconnexion */
+      /* le menu du prénom garde la sauvegarde et la déconnexion ; l'onglet de la page ouverte est marqué */
       const ong = document.getElementById('compte-ong');
       const marquer = () => ong.querySelectorAll('a').forEach(a => { if (a.getAttribute('href') === location.hash) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
       addEventListener('hashchange', marquer); marquer();

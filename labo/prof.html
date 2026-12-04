@@ -822,21 +822,19 @@ html.dys .arr-nom,html.dys .compte-b,html.dys .compte-menu{border:2px solid var(
 .bg-it small{font-size:.72rem;color:var(--muted);line-height:1.2}
 .bg-it.off b{color:var(--muted);font-weight:600}
 .arr-aide{margin:0;color:var(--muted)}
-/* Mes bilans · Mes badges, toujours visibles à gauche du prénom (04/12/2026) : même dessin discret que les sous-onglets de l'Aide (.fcp-bar) */
-.compte-ong{flex:none;margin-left:auto;display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
-.compte-ong+.compte{margin-left:0}
-.compte-ong a{font-size:.8rem;line-height:1.2;text-decoration:none;color:var(--muted);padding:4px 11px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+/* Mes bilans · Mes badges · Mon passeport : barre d'onglets discrète sous les onglets principaux (04/12/2026) */
+.compte-ong{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:-4px;padding-top:2px}
+.compte-ong a{font-size:.82rem;line-height:1.2;text-decoration:none;color:var(--muted);padding:3px 0 4px;border-bottom:2px solid transparent;white-space:nowrap}
 .compte-ong a:hover{color:var(--ink)}
-.compte-ong a[aria-current="page"]{background:var(--sheet);border-color:var(--line);color:var(--ink);font-weight:600}
+.compte-ong a[aria-current="page"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
 html.dys .compte-ong a{color:var(--ink);text-decoration:underline}
-html.dys .compte-ong a[aria-current="page"]{border:2px solid var(--ink);text-decoration:none}
-.compte-ong .ong-c{display:none}
+html.dys .compte-ong a[aria-current="page"]{text-decoration:none;border-bottom-width:3px}
 @media (max-width:720px){
   #labo .top-outils{width:100%}
-  .top-outils .compte-ong{margin-left:0;margin-right:auto}.top-outils .compte{margin-left:0}
-  .compte-ong .ong-l{display:none}.compte-ong .ong-c{display:inline}
-  .compte-ong a{padding:4px 9px}.top-outils .compte-b{padding:3px 10px}
-  .top-outils .compte-menu{right:auto;left:50%;transform:translateX(-50%)}
+  .top-outils .compte{margin-left:0;margin-right:auto}
+  .top-outils .compte-b{padding:3px 10px}
+  .top-outils .compte-menu{right:auto;left:0}
+  .compte-ong{margin-top:-6px;gap:2px 16px;padding-left:9px}
 }
 
 /* Espace professeur */
