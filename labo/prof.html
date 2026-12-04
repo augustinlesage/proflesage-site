@@ -611,18 +611,19 @@ html.dys #labo>header.top .theme,html.dys #labo>header.top #plein{background:var
   #labo>header.top.reduit .top-outils .theme,#labo>header.top.reduit .dys-btn{width:32px;height:32px}
   #labo>header.top.reduit nav.tabs a{padding:4px 10px;font-size:.82rem}
 }
-/* téléphone et fenêtre étroite (Augustin, 04/12/2026, choix B) : les six onglets sur une seule ligne, dans un rail discret
-   comme les sous-onglets de l'Aide ; la ligne défile au doigt et la rubrique en cours est mise en blanc dans sa couleur */
+/* téléphone et fenêtre étroite (Augustin, 04/12/2026, maquette A) : les six onglets sur une seule ligne de mots, sans cadres ;
+   la ligne défile au doigt et la rubrique en cours est soulignée de sa couleur */
 @media (max-width:720px){
   #labo .top-right{justify-content:flex-start}
-  #labo .top-right nav.tabs{position:relative;flex:0 1 auto;max-width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px;padding:3px;border-radius:999px;
-    background:color-mix(in srgb,var(--mod,var(--ink)) 10%,transparent)}
+  #labo .top-right nav.tabs{position:relative;flex:1 1 100%;max-width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0}
+  #labo .top-right{position:relative}
+  #labo .top-right.ong-suite::after{content:"";position:absolute;right:0;top:0;bottom:0;width:40px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--sheet))}
   #labo nav.tabs::-webkit-scrollbar{display:none}
-  #labo nav.tabs a{border:1px solid transparent;background:none;color:var(--muted);padding:4px 10px;font-size:.82rem;font-weight:500}
-  #labo nav.tabs a[aria-current="page"]{background:var(--sheet);border-color:var(--line);color:var(--c,var(--ink));font-weight:700}
-  #labo>header.top.reduit nav.tabs a{padding:3px 9px;font-size:.8rem}
-  html.dys #labo nav.tabs a{color:var(--ink)}
-  html.dys #labo nav.tabs a[aria-current="page"]{border:2px solid var(--ink)}
+  #labo nav.tabs a{border:0;border-radius:0;background:none;color:var(--muted);padding:8px 9px;font-size:.86rem;font-weight:600}
+  #labo nav.tabs a[aria-current="page"]{background:none;color:var(--c,var(--ink));box-shadow:inset 0 -3px 0 var(--c,var(--ink))}
+  #labo>header.top.reduit nav.tabs a{padding:5px 8px;font-size:.82rem}
+  html.dys #labo nav.tabs a{border:0;background:none;color:var(--ink)}
+  html.dys #labo nav.tabs a[aria-current="page"]{box-shadow:inset 0 -4px 0 var(--ink)}
 }
 /* les éléments figés de la page passent sous l'entête */
 #labo .memos-toc,#labo .layout-step aside{top:calc(var(--haut,0px) + 12px);max-height:calc(100vh - var(--haut,0px) - 24px)}
