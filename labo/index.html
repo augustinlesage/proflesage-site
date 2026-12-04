@@ -32931,7 +32931,7 @@ const LABO_TDB = (function () {
 <div class="row"><button class="btn ghost" type="button" data-x="tdb-maj">Actualiser</button><button class="btn ghost" type="button" data-x="tdb-csv">Télécharger le tableau (CSV)</button><button class="btn ghost" type="button" data-x="sauvegarde">Sauvegarde complète (JSON)</button><button class="btn ghost" type="button" data-x="importer">Importer une sauvegarde</button><button class="btn ghost" type="button" data-x="export-cahier" title="Badges et ceintures de toutes les classes, à importer dans le Cahier de suivi">Badges pour le Cahier (JSON)</button><button class="btn ghost" type="button" data-x="mcp-adresse" title="Adresse à ajouter une fois dans claude.ai : le Cahier de suivi lit alors les badges tout seul">Connecteur du Cahier</button></div><div id="p-mcp"></div></div>
 <div class="tb-tuiles">
 ${tuile('Élèves actifs', `${actifs7}${NNB}/${NNB}${c.eleves.length}`, '7 derniers jours')}
-${tuile('Temps de travail', duree(t7), '7 derniers jours, toute la classe')}
+${tuile('Temps de travail moyen', c.eleves.length ? duree(t7 / c.eleves.length) : '–', 'par élève, 7 derniers jours')}
 ${tuile('Séries terminées', s7, '7 derniers jours')}
 ${tuile('Réussite moyenne', moyR == null ? '–' : moyR + NNB + '%', 'séries comptées')}
 ${tuile('Ceintures réussies', nbC, nbAV ? `dont ${nbAV} à valider` : 'toutes validées')}
