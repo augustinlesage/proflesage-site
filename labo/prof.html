@@ -806,6 +806,7 @@ html.dys .arr-nom,html.dys .compte-b,html.dys .compte-menu{border:2px solid var(
 .bg-it b{font-size:.82rem;line-height:1.15}
 .bg-it small{font-size:.72rem;color:var(--muted);line-height:1.2}
 .bg-it.off b{color:var(--muted);font-weight:600}
+.arr-aide{margin:0;color:var(--muted)}
 
 /* Espace professeur */
 /* en-tête : même disposition que le Laboratoire (onglets en pastilles, menu du compte au bout de la ligne), 23/11/2026 */
@@ -903,6 +904,9 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.9em}
 .pl-el{list-style:none;padding:0;margin:8px 0;max-height:260px;overflow:auto}
 .pl-el li{margin:2px 0}
 .pl-bases{border-top:4px solid #c0563f}.pl-commun{border-top:4px solid #2f6f9f}.pl-defi{border-top:4px solid #2a7d4f}.pl-sans{border-top:4px solid #9aa0ad}
+.p-alerte{border-left:4px solid var(--brick)}
+.p-alerte p{margin:0 0 6px}
+.p-alerte p:last-child{margin:0}
 
 </style>
 </head>
@@ -2887,13 +2891,14 @@ ${aValider.map(({ x, v }) => `<tr><td>${esc(x.e.prenom)}</td><td>${esc((ECH.find
 
   function classes() {
     const c = CL.list.find(x => x.id === clSel);
-    cadre(`<div class="page-h"><h2>Classes et élèves</h2><p>Le code de classe est à donner aux élèves (au tableau, par exemple). Change-le quand tu veux${NB}: les élèves déjà connectés le restent.</p></div>
+    cadre(`<div class="page-h"><h2>Classes et élèves</h2><p>Les élèves se connectent avec leur <b>identifiant</b> (le prénom écrit ici) et leur code secret, sans code de classe. Le code de classe ne sert plus qu’à l’envoi d’un bilan depuis le site miroir des flashcards.</p></div>
+${homonymesHTML()}
 <div class="card"><div class="p-row">${selClasse()}<button class="btn ghost" type="button" data-x="ajout-classe">+ Nouvelle classe</button></div></div>
 ${c ? `<div class="card p-classe">
   <div class="p-row"><label class="field">Nom de la classe<input id="c-nom" value="${esc(c.nom)}"></label>
   <label class="field">Code de classe<input id="c-code" value="${esc(c.code)}" autocomplete="off"></label>
   <button class="btn ghost" type="button" data-x="code-auto">Proposer un code</button></div>
-  <div class="tw"><table><thead><tr><th>Prénom affiché</th><th>Compte</th><th>Dernière visite</th><th></th></tr></thead><tbody>
+  <div class="tw"><table><thead><tr><th>Prénom = identifiant</th><th>Compte</th><th>Dernière visite</th><th></th></tr></thead><tbody>
   ${c.eleves.map((e, i) => { const r = recDe(c.id, e.id); return `<tr><td><input class="p-in" data-i="${i}" value="${esc(e.prenom)}"></td>
     <td>${!r ? '<span class="muted">pas encore</span>' : r.bloque ? 'bloqué 10 min' : r.code ? 'actif, code secret créé' : 'actif'}</td><td>${r ? fr(r.vu) : ''}</td>
     <td><div class="p-acts">${r && r.bcode === 'perso' ? `<button class="btn ghost" type="button" data-x="reinit" data-el="${esc(e.id)}" title="Le code secret redevient la date de naissance (JJMM) envoyée par le Cahier de suivi">Code oublié</button>` : ''}${r ? `<button class="btn ghost danger" type="button" data-x="effacer" data-el="${esc(e.id)}">Effacer la progression</button>` : ''}<button class="btn ghost" type="button" data-x="retirer" data-i="${i}" title="Retirer de la liste">✕</button></div></td></tr>`; }).join('')}
@@ -2902,6 +2907,19 @@ ${c ? `<div class="card p-classe">
   <div class="row"><button class="btn" type="button" data-x="enregistrer">Enregistrer les classes</button>${c.eleves.length === 0 ? '<button class="btn ghost danger" type="button" data-x="suppr-classe">Supprimer la classe</button>' : ''}</div>
 </div>` : '<p>Aucune classe.</p>'}`);
     $('#p-cl') && $('#p-cl').addEventListener('change', e => { lireForm(); clSel = e.target.value; classes(); });
+  }
+  /* Identifiants en double (04/12/2026) : même prénom dans deux classes, comparé comme le serveur (accents, majuscules, espaces et points ignorés).
+     Le code secret départage les élèves, mais s’ils ont le même ou si l’un n’en a pas encore, aucun ne peut se connecter : on le signale. */
+  const normId = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^0-9a-z]/gi, '').toLowerCase();
+  function homonymes() {
+    const m = new Map();
+    for (const c of CL.list) for (const e of c.eleves) { const k = normId(e.prenom); if (!k) continue; if (!m.has(k)) m.set(k, []); m.get(k).push({ c, e }); }
+    return [...m.values()].filter(l => l.length > 1);
+  }
+  function homonymesHTML() {
+    const H = homonymes(); if (!H.length) return '';
+    return `<div class="card p-alerte"><p><b>Identifiants en double</b>${NB}: ${H.map(l => l.map(({ c, e }) => `${esc(e.prenom)} (${esc(c.nom)})`).join(' et ')).join(NB + '; ')}.</p>
+<p class="small">Ces élèves se connectent quand même si leurs codes secrets sont différents. Pour éviter toute confusion, ajoute l’initiale du nom à l’un des prénoms (par exemple <i>Yanis B.</i>), puis enregistre.</p></div>`;
   }
   function lireForm() {
     const c = CL.list.find(x => x.id === clSel); if (!c || !$('#c-nom')) return;
@@ -3079,7 +3097,8 @@ ${((x.bilan || {}).lots || []).length ? `<table><thead><tr><th>Lot</th><th>Score
       if (x === 'enregistrer') {
         const codes = CL.list.map(z => z.code.toLowerCase()).filter(Boolean);
         if (new Set(codes).size !== codes.length) return flash('Deux classes ont le même code.', true);
-        await appel('enregistrer-classes', { list: CL.list }); modif = false; return flash('Classes enregistrées.');
+        await appel('enregistrer-classes', { list: CL.list }); modif = false;
+        const H = homonymes(); classes(); return flash(H.length ? `Classes enregistrées. Attention${NB}: ${H.length} identifiant${H.length > 1 ? 's' : ''} en double (voir en haut).` : 'Classes enregistrées.');
       }
     } catch (err) { erreurAppel(err); }
   });
