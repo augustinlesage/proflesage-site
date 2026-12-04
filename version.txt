@@ -1,1 +1,1 @@
-2026-12-04T08:57Z labo : tableau de bord, temps de travail moyen par élève
+2026-12-04T09:03Z labo : temps de travail moyen par élève actif
