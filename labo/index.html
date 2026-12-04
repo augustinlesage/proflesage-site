@@ -884,8 +884,8 @@ html.dys .arr-nom,html.dys .compte-b,html.dys .compte-menu{border:2px solid var(
 .bg-it small{font-size:.72rem;color:var(--muted);line-height:1.2}
 .bg-it.off b{color:var(--muted);font-weight:600}
 .arr-aide{margin:0;color:var(--muted)}
-/* Mes bilans · Mes badges · Mon passeport : barre d'onglets discrète sous les onglets principaux (04/12/2026) */
-.compte-ong{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:-4px;padding-top:2px}
+/* Mes bilans · Mes badges · Mon passeport : barre d'onglets discrète sous l'entête, sous le trait de couleur (04/12/2026) */
+#labo>.compte-ong{display:flex;flex-wrap:wrap;gap:2px 18px;padding-top:2px;margin-bottom:-10px}
 .compte-ong a{font-size:.82rem;line-height:1.2;text-decoration:none;color:var(--muted);padding:3px 0 4px;border-bottom:2px solid transparent;white-space:nowrap}
 .compte-ong a:hover{color:var(--ink)}
 .compte-ong a[aria-current="page"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
@@ -896,7 +896,7 @@ html.dys .compte-ong a[aria-current="page"]{text-decoration:none;border-bottom-w
   .top-outils .compte{margin-left:0;margin-right:auto}
   .top-outils .compte-b{padding:3px 10px}
   .top-outils .compte-menu{right:auto;left:0}
-  .compte-ong{margin-top:-6px;gap:2px 16px;padding-left:9px}
+  #labo>.compte-ong{gap:2px 16px}
 }
 
 </style>
@@ -33613,9 +33613,10 @@ const LABO_SYNC = (function () {
 <div class="compte-menu" id="compte-menu" hidden><p class="small"><span id="compte-etat"></span></p><button type="button" class="btn" id="compte-out">Ce n’est pas moi / Se déconnecter</button></div></div>`
       : `<div class="compte" id="compte"><button type="button" class="compte-b" id="compte-in"><span class="compte-n">Se connecter</span></button></div>`;
     r.insertAdjacentHTML('beforeend', html); /* au bout de la ligne des onglets, à droite (Augustin, 22/11/2026) */
-    /* « Mes bilans · Mes badges · Mon passeport » : barre d'onglets discrète sous les onglets principaux, toujours visible
-       (Augustin, 04/12/2026 : « une barre d'onglets discrète en dessous du menu principal », avec un renvoi au passeport) */
-    if (compte) r.insertAdjacentHTML('afterend', '<nav class="compte-ong" id="compte-ong" aria-label="Mon espace"><a href="#bilans">Mes bilans</a><a href="#badges">Mes badges</a><a href="#passeport">Mon passeport</a></nav>');
+    /* « Mes bilans · Mes badges · Mon passeport » : barre d'onglets discrète sous l'entête, sous le trait de couleur, toujours visible
+       (Augustin, 04/12/2026 : « une barre d'onglets discrète en dessous du menu principal », avec un renvoi au passeport ; « sous la ligne ») */
+    const hd = r.closest('header');
+    if (compte && hd) hd.insertAdjacentHTML('afterend', '<nav class="compte-ong" id="compte-ong" aria-label="Mon espace"><a href="#bilans">Mes bilans</a><a href="#badges">Mes badges</a><a href="#passeport">Mon passeport</a></nav>');
     /* téléphone (04/12/2026) : le prénom remonte sur la ligne des boutons Dys, plein écran et thème */
     const mq = matchMedia('(max-width:720px)'), outils = document.querySelector('#labo .top-outils');
     const placer = () => { const c = document.getElementById('compte'); if (!c) return;

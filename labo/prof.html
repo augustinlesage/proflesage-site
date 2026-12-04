@@ -822,8 +822,8 @@ html.dys .arr-nom,html.dys .compte-b,html.dys .compte-menu{border:2px solid var(
 .bg-it small{font-size:.72rem;color:var(--muted);line-height:1.2}
 .bg-it.off b{color:var(--muted);font-weight:600}
 .arr-aide{margin:0;color:var(--muted)}
-/* Mes bilans · Mes badges · Mon passeport : barre d'onglets discrète sous les onglets principaux (04/12/2026) */
-.compte-ong{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:-4px;padding-top:2px}
+/* Mes bilans · Mes badges · Mon passeport : barre d'onglets discrète sous l'entête, sous le trait de couleur (04/12/2026) */
+#labo>.compte-ong{display:flex;flex-wrap:wrap;gap:2px 18px;padding-top:2px;margin-bottom:-10px}
 .compte-ong a{font-size:.82rem;line-height:1.2;text-decoration:none;color:var(--muted);padding:3px 0 4px;border-bottom:2px solid transparent;white-space:nowrap}
 .compte-ong a:hover{color:var(--ink)}
 .compte-ong a[aria-current="page"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
@@ -834,7 +834,7 @@ html.dys .compte-ong a[aria-current="page"]{text-decoration:none;border-bottom-w
   .top-outils .compte{margin-left:0;margin-right:auto}
   .top-outils .compte-b{padding:3px 10px}
   .top-outils .compte-menu{right:auto;left:0}
-  .compte-ong{margin-top:-6px;gap:2px 16px;padding-left:9px}
+  #labo>.compte-ong{gap:2px 16px}
 }
 
 /* Espace professeur */
