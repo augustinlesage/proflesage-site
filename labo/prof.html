@@ -611,6 +611,19 @@ html.dys #labo>header.top .theme,html.dys #labo>header.top #plein{background:var
   #labo>header.top.reduit .top-outils .theme,#labo>header.top.reduit .dys-btn{width:32px;height:32px}
   #labo>header.top.reduit nav.tabs a{padding:4px 10px;font-size:.82rem}
 }
+/* téléphone et fenêtre étroite (Augustin, 04/12/2026, choix B) : les six onglets sur une seule ligne, dans un rail discret
+   comme les sous-onglets de l'Aide ; la ligne défile au doigt et la rubrique en cours est mise en blanc dans sa couleur */
+@media (max-width:720px){
+  #labo .top-right{justify-content:flex-start}
+  #labo .top-right nav.tabs{position:relative;flex:0 1 auto;max-width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px;padding:3px;border-radius:999px;
+    background:color-mix(in srgb,var(--mod,var(--ink)) 10%,transparent)}
+  #labo nav.tabs::-webkit-scrollbar{display:none}
+  #labo nav.tabs a{border:1px solid transparent;background:none;color:var(--muted);padding:4px 10px;font-size:.82rem;font-weight:500}
+  #labo nav.tabs a[aria-current="page"]{background:var(--sheet);border-color:var(--line);color:var(--c,var(--ink));font-weight:700}
+  #labo>header.top.reduit nav.tabs a{padding:3px 9px;font-size:.8rem}
+  html.dys #labo nav.tabs a{color:var(--ink)}
+  html.dys #labo nav.tabs a[aria-current="page"]{border:2px solid var(--ink)}
+}
 /* les éléments figés de la page passent sous l'entête */
 #labo .memos-toc,#labo .layout-step aside{top:calc(var(--haut,0px) + 12px);max-height:calc(100vh - var(--haut,0px) - 24px)}
 @media (max-width:900px){#labo .memos-toc{top:var(--haut,0px);max-height:none}}
@@ -816,6 +829,14 @@ html.dys .arr-nom,html.dys .compte-b,html.dys .compte-menu{border:2px solid var(
 .compte-ong a[aria-current="page"]{background:var(--sheet);border-color:var(--line);color:var(--ink);font-weight:600}
 html.dys .compte-ong a{color:var(--ink);text-decoration:underline}
 html.dys .compte-ong a[aria-current="page"]{border:2px solid var(--ink);text-decoration:none}
+.compte-ong .ong-c{display:none}
+@media (max-width:720px){
+  #labo .top-outils{width:100%}
+  .top-outils .compte-ong{margin-left:0;margin-right:auto}.top-outils .compte{margin-left:0}
+  .compte-ong .ong-l{display:none}.compte-ong .ong-c{display:inline}
+  .compte-ong a{padding:4px 9px}.top-outils .compte-b{padding:3px 10px}
+  .top-outils .compte-menu{right:auto;left:50%;transform:translateX(-50%)}
+}
 
 /* Espace professeur */
 /* en-tête : même disposition que le Laboratoire (onglets en pastilles, menu du compte au bout de la ligne), 23/11/2026 */
