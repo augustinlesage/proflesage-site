@@ -836,6 +836,30 @@ html.dys .compte-ong a[aria-current="page"]{text-decoration:none;border-bottom-w
   .top-outils .compte-menu{right:auto;left:0}
   #labo>.compte-ong{gap:2px 16px}
 }
+/* « Mon comportement » (05/12/2026) : note de vie de classe par trimestre + historique daté envoyés par le Cahier de suivi */
+#mon-comport{--cp-pos:#2f7a4a;--cp-neg:var(--brick)}
+:root[data-theme="dark"] #mon-comport{--cp-pos:#6cc58b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #mon-comport{--cp-pos:#6cc58b}}
+.cpt-notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;max-width:700px}
+.cpt-note{display:flex;flex-direction:column;gap:2px;background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.cpt-note.cur{border-color:var(--clay);box-shadow:0 0 0 3px var(--acc-soft)}
+.cpt-t{font-size:.78rem;color:var(--muted);font-weight:600}
+.cpt-n{font-family:var(--font-display);font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.cpt-n small{font-size:.95rem;color:var(--muted);font-weight:600;margin-left:2px}
+.cpt-note>small{font-size:.75rem;color:var(--muted);line-height:1.3}
+.cpt-calc{color:var(--muted);max-width:700px;margin:10px 0 0}
+.cpt-f{margin:0 0 8px}
+.cpt-res{margin:0 0 4px}
+.cpt-pos,.cpt-hist tr.cpt-r-pos td.cpt-p b{color:var(--cp-pos)}
+.cpt-neg,.cpt-hist tr.cpt-r-neg td.cpt-p b{color:var(--cp-neg)}
+.cpt-hist table{max-width:700px}
+.cpt-hist td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:500;color:var(--muted)}
+.cpt-hist td.cpt-p,.cpt-hist th.cpt-p{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cpt-hist tr.cpt-r-tampon td.cpt-p{color:var(--sun-ink)}
+.cpt-ico{display:inline-block;vertical-align:-3px;margin-right:6px;color:var(--icon)}
+.cpt-maj{margin-top:14px}
+html.dys .cpt-note{border:2px solid var(--line);border-radius:10px}
+html.dys .cpt-pos,html.dys .cpt-neg,html.dys .cpt-hist td.cpt-p b{color:var(--ink)}
 
 /* Espace professeur */
 /* en-tête : même disposition que le Laboratoire (onglets en pastilles, menu du compte au bout de la ligne), 23/11/2026 */

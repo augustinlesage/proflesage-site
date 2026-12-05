@@ -324,13 +324,14 @@ function eleve(string $action, array $body): void {
       repondre(['jeton' => jeton($cl, $el, (int) ($rec['pv'] ?? 0)), 'etat' => etatPropre($rec['etat'] ?? []), 'prenom' => $e['prenom'], 'classe' => $c['nom']]);
     });
   }
-  if ($action === 'charger' || $action === 'sauver' || $action === 'journal' || $action === 'badges' || $action === 'travail') {
+  if ($action === 'charger' || $action === 'sauver' || $action === 'journal' || $action === 'badges' || $action === 'comportement' || $action === 'travail') {
     $j = lireJeton($body['jeton'] ?? ''); if (!$j) erreur('Session expirée : reconnecte-toi.', 401);
     avecVerrou("{$j['cl']}-{$j['el']}", function () use ($j, $action, $body) {
       $rec = lireJ(recRel($j['cl'], $j['el']));
       if (!$rec || (int) ($rec['pv'] ?? 0) !== $j['pv']) erreur('Session expirée : reconnecte-toi.', 401);
       if ($action === 'charger') repondre(['etat' => etatPropre($rec['etat'] ?? [])]);
       if ($action === 'badges') repondre(badgesEleve($j['cl'], $j['el']));
+      if ($action === 'comportement') { $K = lireJ('cahier-comport.json', []); repondre(['comport' => $K['eleves'][$j['el']] ?? null, 'date' => $K['date'] ?? null]); }
       if ($action === 'travail') repondre(['plans' => plansEleve($j['cl'], $j['el'])]);
       if ($action === 'journal') repondre(['journal' => array_slice(lireJournal($j['cl'], $j['el']), -500), 'bilans' => listeBilans($j['cl'], $j['el'])]);
       $txt = json_encode($body['etat'] ?? new stdClass()); if (strlen((string) $txt) > MAX_ETAT) erreur('Progression trop volumineuse.', 413);
@@ -737,11 +738,13 @@ function badgePropre($b, bool $tro): ?array {
 function recevoirBadgesCahier($args): array {
   $L = is_array($args['eleves'] ?? null) ? $args['eleves'] : null; if ($L === null) return ['ok' => false, 'erreur' => 'Liste « eleves » manquante.'];
   $connus = []; foreach (classes()['list'] as $c) foreach (($c['eleves'] ?? []) as $e) $connus[$e['id']] = 1;
-  $out = []; $ign = 0; $codes = lireJ('codes-bilans.json', []); $codes = is_array($codes) ? $codes : []; $avant = $codes;
+  $out = []; $comp = []; $avecComp = false; $ign = 0; $codes = lireJ('codes-bilans.json', []); $codes = is_array($codes) ? $codes : []; $avant = $codes;
   foreach (array_slice($L, 0, 2000) as $x) {
     $el = (string) ($x['el'] ?? ''); if (!isset($connus[$el])) { $ign++; continue; }
     /* code par défaut de « Mes bilans » (lot 6) : JJMM de la date de naissance, envoyé par le Cahier, jamais gardé en clair */
     if (preg_match('/^\d{4}$/', (string) ($x['code'] ?? ''))) $codes[$el] = hBilans($el, (string) $x['code']);
+    /* comportement (05/12/2026) : note de vie de classe par trimestre + historique daté, gardés à part dans cahier-comport.json */
+    if (array_key_exists('comport', $x)) { $avecComp = true; $k = comportPropre($x['comport']); if ($k) $comp[$el] = $k; }
     $out[$el] = ['n' => max(0, (int) ($x['n'] ?? 0)), 'dif' => max(0, (int) ($x['dif'] ?? 0)), 'pass' => max(0, (int) ($x['pass'] ?? 0)), 'actif' => !empty($x['actif']),
       'badges' => array_values(array_filter(array_map(fn($b) => badgePropre($b, false), array_slice((array) ($x['badges'] ?? []), 0, 300)))),
       'trophees' => array_values(array_filter(array_map(fn($b) => badgePropre($b, true), array_slice((array) ($x['trophees'] ?? []), 0, 50))))];
@@ -754,7 +757,33 @@ function recevoirBadgesCahier($args): array {
   else $cat = lireJ('cahier-badges.json', [])['catalogue'] ?? null;
   ecrireJ('cahier-badges.json', ['date' => maintenant(), 'eleves' => $out ?: new stdClass(), 'catalogue' => $cat]);
   if ($codes !== $avant) ecrireJ('codes-bilans.json', $codes ?: new stdClass());
-  return ['ok' => true, 'eleves' => count($out), 'ignores' => $ign, 'codes' => count(array_intersect_key($codes, $out))];
+  /* ancien Cahier (pas de « comport ») : on garde la copie précédente du comportement */
+  if ($avecComp) avecVerrou('cahier-comport', fn() => ecrireJ('cahier-comport.json', ['date' => maintenant(), 'eleves' => $comp ?: new stdClass()]));
+  return ['ok' => true, 'eleves' => count($out), 'ignores' => $ign, 'codes' => count(array_intersect_key($codes, $out)), 'comport' => $avecComp ? count($comp) : null];
+}
+/* « Mon comportement » (Augustin, 05/12/2026 : « un onglet Mon comportement avec un accès à la note de vie de classe (page comportement du
+   cahier de suivi) avec un historique daté des actions ») : envoyé par le Cahier avec les badges, champ « comport » de chaque élève :
+   { notes: [{t, note, figee, le, pts, badges}], calc: {depart, pt, tampon, passeport}, passeport, hist: [{date, t, lib, type, val, ico, emoji}] } */
+function comportPropre($k): ?array {
+  if (!is_array($k)) return null;
+  $num = fn($v, $a, $b) => is_numeric($v) ? max($a, min($b, round((float) $v, 2))) : null;
+  $jour = fn($v) => preg_match('/^\d{4}-\d\d-\d\d$/', (string) $v) ? (string) $v : '';
+  $notes = [];
+  foreach (array_slice((array) ($k['notes'] ?? []), 0, 3) as $n) {
+    if (!is_array($n)) continue; $t = (int) ($n['t'] ?? 0); if ($t < 1 || $t > 3) continue;
+    $notes[] = ['t' => $t, 'note' => $num($n['note'] ?? null, 0, 20), 'figee' => !empty($n['figee']), 'le' => $jour($n['le'] ?? ''),
+      'pts' => (int) $num($n['pts'] ?? 0, -999, 999), 'badges' => (int) $num($n['badges'] ?? 0, 0, 999)];
+  }
+  $c = is_array($k['calc'] ?? null) ? $k['calc'] : [];
+  $hist = [];
+  foreach (array_slice((array) ($k['hist'] ?? []), 0, 600) as $e) {
+    if (!is_array($e) || !preg_match('/^\d{4}-\d\d-\d\d(T[0-9:.]{5,12}Z?)?$/', (string) ($e['date'] ?? ''))) continue;
+    $type = in_array($e['type'] ?? '', ['pos', 'neg', 'tampon'], true) ? $e['type'] : (((float) ($e['val'] ?? 0)) < 0 ? 'neg' : 'pos');
+    $hist[] = ['date' => (string) $e['date'], 't' => max(0, min(3, (int) ($e['t'] ?? 0))), 'lib' => mb_substr(trim((string) ($e['lib'] ?? '')), 0, 80), 'type' => $type,
+      'val' => $type === 'tampon' ? 0 : (int) $num($e['val'] ?? 0, -99, 99), 'ico' => icoPropre($e['ico'] ?? ''), 'emoji' => mb_substr(trim((string) ($e['emoji'] ?? '')), 0, 8)];
+  }
+  return ['notes' => $notes, 'passeport' => !empty($k['passeport']), 'hist' => $hist,
+    'calc' => ['depart' => $num($c['depart'] ?? null, 0, 20), 'pt' => $num($c['pt'] ?? null, 0, 20), 'tampon' => $num($c['tampon'] ?? null, 0, 20), 'passeport' => $num($c['passeport'] ?? null, 0, 20)]];
 }
 /* Espace élève : badges du Laboratoire et des ceintures (calculés ici) + badges du Cahier */
 function badgesEleve(string $cl, string $el): array {
@@ -794,9 +823,10 @@ function mcpUn(array $q): ?array {
   $b = ['type' => 'object', 'properties' => ['id' => ['type' => 'string'], 'lib' => ['type' => 'string'], 'desc' => ['type' => 'string'], 'cat' => ['type' => 'string'], 'forme' => ['type' => 'string'], 'coul' => ['type' => 'string'],
     'ico' => ['type' => 'string', 'description' => 'Tracés SVG de l’icône (viewBox 24)'], 'emoji' => ['type' => 'string'], 'n' => ['type' => 'integer'], 'date' => ['type' => 'string', 'description' => 'YYYY-MM-DD']], 'required' => ['id', 'lib']];
   $envoi = ['name' => 'envoyer_badges_cahier', 'title' => 'Envoyer les badges du Cahier au Laboratoire',
-    'description' => "Remplace la copie des badges du Cahier de suivi gardée par le Laboratoire (badges obtenus et trophées de chaque élève, identifié par son id Laboratoire, et catalogue complet des badges), pour que chaque élève les voie dans son espace.",
+    'description' => "Remplace la copie des badges du Cahier de suivi gardée par le Laboratoire (badges obtenus et trophées de chaque élève, identifié par son id Laboratoire, catalogue complet des badges, et comportement : notes de vie de classe et historique daté), pour que chaque élève les voie dans son espace.",
     'inputSchema' => ['type' => 'object', 'properties' => ['eleves' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => ['el' => ['type' => 'string'], 'n' => ['type' => 'integer'], 'dif' => ['type' => 'integer'], 'pass' => ['type' => 'integer'], 'actif' => ['type' => 'boolean'], 'code' => ['type' => 'string', 'description' => 'Code par défaut de « Mes bilans » : 4 chiffres, JJMM de la date de naissance (gardé haché)'],
-      'badges' => ['type' => 'array', 'items' => $b], 'trophees' => ['type' => 'array', 'items' => $b]], 'required' => ['el']]],
+      'badges' => ['type' => 'array', 'items' => $b], 'trophees' => ['type' => 'array', 'items' => $b],
+      'comport' => ['type' => 'object', 'description' => 'Comportement de l’élève pour son onglet « Mon comportement » : notes de vie de classe par trimestre (notes [{t, note, figee, le YYYY-MM-DD, pts, badges}]), réglages du calcul (calc {depart, pt, tampon, passeport}), passeport (booléen) et historique daté (hist [{date ISO, t, lib, type pos|neg|tampon, val, ico, emoji}])']], 'required' => ['el']]],
       'catalogue' => ['type' => 'object', 'description' => 'Catalogue complet du Cahier (badges obtenus ou non), pour montrer en gris ceux qui restent à gagner',
         'properties' => ['cats' => ['type' => 'array', 'items' => ['type' => 'string']], 'badges' => ['type' => 'array', 'items' => $b], 'trophees' => ['type' => 'array', 'items' => $b]]]], 'required' => ['eleves']],
     'annotations' => ['title' => 'Envoyer les badges du Cahier au Laboratoire', 'readOnlyHint' => false, 'destructiveHint' => false, 'idempotentHint' => true, 'openWorldHint' => false]];
