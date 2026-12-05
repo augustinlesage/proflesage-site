@@ -574,7 +574,7 @@ footer.pied{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);co
   <div class="carte"><i data-ico="main"></i><h4>Les délégués</h4><p>Élus par la classe, ils la représentent au conseil de classe et font le lien avec les adultes.</p></div>
   <div class="carte"><i data-ico="cocher"></i><h4>Les responsabilités</h4><p>Chacun a un rôle dans la classe, qui change au cours de l’année.</p></div>
 </div>
-<p class="note-bas">Voir <a href="#p-ma-classe-vie-de-classe--sequences">le programme des heures de vie de classe</a> et <a href="#p-ma-classe-vie-de-classe--responsabilites">les responsabilités</a>.</p>
+<p class="note-bas" data-prof>Voir <a href="#p-ma-classe-vie-de-classe--sequences">le programme des heures de vie de classe</a> et <a href="#p-ma-classe-vie-de-classe--responsabilites">les responsabilités</a>.</p>
 </template>
 
 <template data-page="p-ma-classe-vie-de-classe--sequences">
@@ -793,8 +793,8 @@ var BADGES_CAHIER = {"cats":["Travail","Participation","Coopération","Responsab
 	- Légende | Le code de pictogrammes
 - Rentrée | Accueil et séquences de rentrée
 - Vie de classe | Délégués, professeur principal
-	- Séquences
-	- Responsabilités
+	- Séquences [prof]
+	- Responsabilités [prof]
 	- Orientation
 	- Ressources
 - Parents | Pronote, réunions des parents, sorties
@@ -1120,6 +1120,8 @@ function vuePage(v){
   if(!visible(it)) return '<h2 class="grand">'+esc(it.t)+'</h2><div class="vide"><b>Page réservée</b>'+(it.prof?'Cette page est réservée à l’enseignant.':'Connecte-toi pour voir cette page.')+'</div>'+pied();
   const r = it.rub;
   const ongl = it.enfants.filter(visible);
+  const cache = sous && it.enfants.find(e=>slug(e.t)===sous && !visible(e));
+  if(cache) return '<h2 class="grand">'+esc(cache.t)+'</h2><div class="vide"><b>Page réservée</b>Cette page est réservée à l’enseignant.</div>'+pied();
   const actif = ongl.find(e=>slug(e.t)===sous) || null;
   const qui = actif || it;
   let h = '<div data-g style="--g:var(--c-'+r.col+')">'+
@@ -1129,7 +1131,9 @@ function vuePage(v){
       ongl.map(e=>'<a href="#'+e.vue+'"'+(e===actif?' aria-current="page"':'')+'>'+esc(e.t)+'</a>').join("")+'</nav>';
   }
   const tpl = document.querySelector('template[data-page="'+qui.vue+'"]');
-  h += tpl ? '<div class="contenu">'+tpl.innerHTML+'</div></div>'
+  let corps = tpl ? tpl.innerHTML : "";
+  if(tpl && !PROF && tpl.content.querySelector("[data-prof]")){ const d = document.createElement("div"); d.appendChild(tpl.content.cloneNode(true)); d.querySelectorAll("[data-prof]").forEach(n=>n.remove()); corps = d.innerHTML; }
+  h += tpl ? '<div class="contenu">'+corps+'</div></div>'
            : '<div class="vide"><b>'+esc(qui.t)+'</b>'+(qui.d?esc(qui.d)+'<br>':'')+'En cours de construction.</div></div>';
   return h+pied();
 }
