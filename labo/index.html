@@ -907,6 +907,31 @@ html.dys .calli-defi{border-style:solid}
   html.calli-imprime body>*:not(#calli-print){display:none!important}
   html.calli-imprime #calli-print{display:block;color:#222;font:11pt/1.35 system-ui,sans-serif}
   html.calli-imprime,html.calli-imprime body{background:#fff!important}
+  #calli-print .cp-page{break-after:page;page-break-after:always}
+  #calli-print .cp-page:last-child{break-after:auto;page-break-after:auto}
+  #calli-print h1{font-size:24pt;margin:40mm 0 2mm}
+  #calli-print h2{font-size:15pt;margin:1mm 0 1mm}
+  #calli-print h4{font-size:10.5pt;margin:3mm 0 1mm}
+  #calli-print p{margin:1mm 0}
+  #calli-print ul,#calli-print ol{margin:1mm 0;padding-left:6mm}
+  #calli-print li{margin:.6mm 0}
+  #calli-print .cp-sous{font-size:13pt;color:#555;margin-bottom:10mm}
+  #calli-print .cp-et{font-size:9pt;color:#666;margin-top:3mm}
+  #calli-print .cp-but{font-style:italic;color:#444}
+  #calli-print .cp-cours{font-size:10.5pt}
+  #calli-print .cp-cur,#calli-print .cp-mots span{font-family:"Playwrite FR Moderne",cursive;font-size:13pt;line-height:2}
+  #calli-print .cp-mots{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm 8mm;margin:3mm 0}
+  #calli-print .cp-txt{margin:2mm 0}
+  #calli-print .cp-textes{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+  #calli-print .cp-textes .cp-cur{font-size:11pt;line-height:1.7}
+  #calli-print .cp-2{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:5mm;break-inside:avoid}
+  #calli-print .cp-defi{border:1px dashed #999;border-radius:3mm;padding:1mm 3mm}
+  #calli-print .cp-box{display:inline-block;width:3.6mm;height:3.6mm;border:1.2px solid #333;border-radius:.6mm;vertical-align:-.6mm;margin-right:1mm}
+  #calli-print .cp-tab{width:100%;border-collapse:collapse;margin:4mm 0;font-size:10pt}
+  #calli-print .cp-tab th,#calli-print .cp-tab td{border:1px solid #999;padding:1.6mm 2mm;text-align:left;height:6mm}
+  #calli-print .cp-fiche{position:relative;min-height:262mm}
+  #calli-print .cp-fiche>.cp-p,#calli-print .cp-couv>.cp-p{position:absolute;bottom:0;left:0;right:0}
+  #calli-print .cp-couv{position:relative;min-height:262mm}
   #calli-print .cp-h{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #999;padding-bottom:3mm;margin-bottom:2mm}
   #calli-print .cp-c{margin:0 0 2mm;font-size:9.5pt;color:#444}
   #calli-print .cp-p{margin:2mm 0 0;font-size:8pt;color:#777;text-align:center}
@@ -33119,17 +33144,59 @@ const ATELIER = (function () {
     return `<svg class="seyes" viewBox="0 0 ${l} ${h.toFixed(2)}" role="img" aria-label="${esc(lignes.filter(Boolean).join(' / ') || 'Lignes Seyès')}">${P.join('')}</svg>`;
   }
 
-  /* ---------- Feuille à imprimer : en-tête, puis pour chaque modèle une ligne modèle, une ligne à repasser, des lignes vides ---------- */
-  function feuille(st) {
+  /* ---------- Impression : une feuille d'entrainement, ou le livret complet de l'atelier ----------
+     (Augustin, 05/12/2026 : « permettre aussi de générer un PDF de l'atelier au complet pour l'imprimer et le donner à un élève »).
+     Le livret passe par l'impression du navigateur (« Enregistrer en PDF ») : couverture et suivi, puis pour chaque station
+     une fiche (consignes, version papier des exercices en ligne, bases et défi à cocher) et sa feuille Seyès ; corrigé à la fin. */
+  const PIED = '<p class="cp-p">Laboratoire de la langue · M. Lesage, enseignant de français · proflesage.fr/labo</p>';
+  const ENTETE = t => `<div class="cp-h"><div><b>Atelier de calligraphie</b> · ${esc(t)}</div><div>Prénom${NB}: ……………………… Date${NB}: ……/……/…………</div></div>`;
+  function feuilleHTML(st) {
     const u = st.u || 3, L = [];
     const mods = st.s === 'oeuvre' ? [] : (st.modeles || []);
     mods.forEach(m => { L.push(m, m, ''); });
     const rangs = Math.floor(222 / (4 * u)); /* une page A4 : en-tête + réglure de 222 mm au plus */
     while (L.length < rangs) L.push('');
-    const z = document.createElement('div'); z.id = 'calli-print';
-    z.innerHTML = `<div class="cp-h"><div><b>Atelier de calligraphie</b> · ${esc(st.t)}</div><div>Prénom${NB}: ……………………… Date${NB}: ……/……/…………</div></div>
+    return `<section class="cp-page">${ENTETE(st.t)}
       <p class="cp-c">${esc(st.but)} ${mods.length ? 'Pour chaque modèle' + NB + ': lis la première ligne, repasse la deuxième, puis écris seul sur la troisième et sur les lignes du bas.' : ''}</p>
-      ${seyes(L.slice(0, rangs), { u, rangs, gris: i => i < mods.length * 3 && i % 3 === 1 })}<p class="cp-p">Laboratoire de la langue · M. Lesage, enseignant de français · proflesage.fr/labo</p>`;
+      ${seyes(L.slice(0, rangs), { u, rangs, gris: i => i < mods.length * 3 && i % 3 === 1 })}${PIED}</section>`;
+  }
+  const BOITE = '<span class="cp-box"></span>';
+  const MOTS_PAPIER = ['cadeau', 'escargot', 'cigogne', 'bouquet', 'camarade', 'coquelicot', 'pirogue', 'tornade', 'moquette', 'algue', 'nougat', 'avocat'];
+  function papier(st) {
+    const P = s => `<p class="cp-cur">${esc(s)}</p>`;
+    if (st.outil === 'depart' || st.outil === 'arrivee') return `<h4>Le texte</h4>${seyes(HUGO, { u: 2.5 })}<p class="small">Victor Hugo, «${NB}Demain, dès l’aube…${NB}», <i>Les Contemplations</i>, 1856</p>
+      <p>Mon temps${NB}: …… min …… s &nbsp;&nbsp; Ma copie est${NB}: ${BOITE} difficile à lire ${BOITE} lisible avec effort ${BOITE} lisible ${BOITE} très lisible</p>
+      ${st.outil === 'arrivee' ? `<p>Au début${NB}: …… min …… s. Ce qui a changé${NB}: ………………………………………………………………………………</p>` : ''}`;
+    if (st.outil === 'sauts') return `<p>Recopie chaque mot sur ta feuille. Avant d’écrire, trace un petit trait <b>|</b> entre les lettres là où le crayon va sauter. Corrigé à la fin du livret.</p>
+      <div class="cp-mots">${MOTS_PAPIER.map(m => `<span>${esc(m)}</span>`).join('')}</div>`;
+    if (st.outil === 'flash') return `<p>Un adulte ou un camarade te montre un groupe de mots (séparés par / ) pendant cinq secondes, puis le cache${NB}: tu l’écris de mémoire. À la fin, corrige avec le texte.</p>
+      ${FLASH.map(t => `<div class="cp-txt">${P(t.g.join(' / '))}<p class="small">${esc(t.a)}, ${esc(t.o)}</p></div>`).join('')}`;
+    if (st.outil === 'vitesse') return `<h4>Les phrases</h4>${PHRASES.map(P).join('')}
+      <table class="cp-tab"><tr><th>Date</th><th>«${NB}plume${NB}» en une minute</th><th>Phrase chronométrée (temps)</th></tr>${'<tr><td></td><td></td><td></td></tr>'.repeat(5)}</table>`;
+    if (st.s === 'oeuvre') return `<h4>Les textes au choix</h4><div class="cp-textes">${TEXTES.map(t => `<div>${t.l.map(esc).map(l => `<span class="cp-cur">${l}</span>`).join('<br>')}<p class="small">${esc(t.a)}, <i>${esc(t.o)}</i>, ${t.y}</p></div>`).join('')}</div>`;
+    return '';
+  }
+  function ficheHTML(st, i) {
+    const feuilleOk = st.modeles !== undefined && st.outil !== 'sauts' && st.outil !== 'flash';
+    return `<section class="cp-page cp-fiche">${ENTETE('Station ' + (i + 1) + ' sur ' + ST.length)}
+      <p class="cp-et">Étape ${st.e + 1} · ${esc(ETAPES[st.e][0])}</p><h2>${esc(st.t)}</h2><p class="cp-but">${esc(st.but)}</p>
+      <div class="cp-cours">${st.cours.replace(/<p>Clique entre[\s\S]*?<\/p>/, '').replace(/<p>Ici, chaque groupe[\s\S]*?<\/p>/, '')}</div>${papier(st)}
+      ${feuilleOk ? '<p class="small">Feuille d’entrainement' + NB + ': page suivante.</p>' : ''}
+      <div class="cp-2"><div><h4>Bases</h4>${(st.outil === 'sauts' ? ['J’ai trouvé tous les sauts dans au moins 9 mots sur 12.'] : st.bases).map(b => `<p>${BOITE} ${esc(b)}</p>`).join('')}</div>
+      <div class="cp-defi"><h4>Défi</h4><p>${st.defi.t}</p><p>${BOITE} ${esc(st.defi.v)}</p></div></div>${PIED}</section>${feuilleOk ? feuilleHTML(st) : ''}`;
+  }
+  function livretHTML() {
+    const cle = MOTS_PAPIER.map(m => { let s = ''; [...m].forEach((c, j) => { s += (sautsDe(m).includes(j) ? ' | ' : '') + c; }); return s; });
+    return `<section class="cp-page cp-couv"><h1>Atelier de calligraphie</h1><p class="cp-sous">Belle écriture · livret de l’élève</p>
+      <p>Prénom${NB}: ……………………………… Classe${NB}: ……………… Commencé le${NB}: ……/……/…………</p>
+      <p>Une écriture lisible, régulière et assez rapide, ça s’apprend. Pour chaque station, lis la fiche, fais la feuille d’entrainement, puis coche les <b>bases</b>. Le <b>défi</b> est facultatif. Quand toutes les bases sont faites, montre ton livret à ton professeur${NB}: tu gagnes le badge «${NB}Belle écriture${NB}».</p>
+      <table class="cp-tab"><tr><th>Station</th><th>Bases</th><th>Défi</th><th>Date</th></tr>${ST.map((st, i) => `<tr><td>${i + 1}. ${esc(st.t)}</td><td>${BOITE}</td><td>${BOITE}</td><td></td></tr>`).join('')}</table>
+      <p class="small">Méthode inspirée de «${NB}Mes cahiers d’écriture${NB}» (Laurence Pierson, MDI)${NB}; consignes et exercices réécrits pour le collège. Modèles en police Playwrite FR Moderne (SIL OFL).</p>${PIED}</section>
+      ${ST.map(ficheHTML).join('')}
+      <section class="cp-page"><h2>Corrigé · Où le crayon saute-t-il${NB}?</h2><p>Le crayon saute avant a, c, d, g, o, q et après le q.</p><div class="cp-mots cp-cle">${cle.map(s => `<span>${esc(s)}</span>`).join('')}</div>${PIED}</section>`;
+  }
+  function imprimer(html) {
+    const z = document.createElement('div'); z.id = 'calli-print'; z.innerHTML = html;
     document.body.appendChild(z);
     document.documentElement.classList.add('calli-imprime');
     const fin = () => { document.documentElement.classList.remove('calli-imprime'); z.remove(); removeEventListener('afterprint', fin); };
@@ -33137,6 +33204,8 @@ const ATELIER = (function () {
     const go = () => { window.print(); setTimeout(() => { if (document.body.contains(z) && !matchMedia('print').matches) fin(); }, 1500); };
     document.fonts && document.fonts.load ? document.fonts.load(`10px ${POL}`).then(go, go) : go();
   }
+  const feuille = st => imprimer(feuilleHTML(st));
+  const livret = () => imprimer(livretHTML());
 
   /* ---------- Médaille du badge « Belle écriture » (même dessin que le Cahier de suivi) ---------- */
   const PEN = '<path d="M13 21h8"/><path d="m15 5 4 4"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>';
@@ -33167,7 +33236,7 @@ const ATELIER = (function () {
     <section class="card calli-badge"><span class="calli-med">${medaille(!!x.fini, 84)}</span><div><h3>Badge «${NB}Belle écriture${NB}»</h3>
       <p class="small">${x.fini ? `Atelier terminé le ${esc(x.fini)}. Le badge s’ajoute à ton Cahier de suivi et apparait dans «${NB}Mes badges${NB}».` : `Fais les bases des ${b.n} stations pour gagner le badge du Cahier de suivi. Les défis sont facultatifs${NB}: ils montrent jusqu’où tu es allé.`}</p>
       <div class="calli-prog"><span class="prog"><div style="width:${Math.round(b.ok / b.n * 100)}%"></div></span><span class="small">${b.ok} / ${b.n} stations · ${b.defis} défi${b.defis > 1 ? 's' : ''} réussi${b.defis > 1 ? 's' : ''}</span></div>
-      ${suiv ? `<a class="btn small" href="#atelier-ecriture-${suiv.s}">${b.ok ? 'Continuer' : 'Commencer'}${NB}: ${esc(suiv.t)} →</a>` : ''}</div></section>
+      <div class="row">${suiv ? `<a class="btn small" href="#atelier-ecriture-${suiv.s}">${b.ok ? 'Continuer' : 'Commencer'}${NB}: ${esc(suiv.t)} →</a>` : ''}<button class="btn ghost small" type="button" data-x="calli-livret">Imprimer tout l’atelier (livret PDF)</button></div></div></section>
     <div class="calli-etapes">${ETAPES.map((e, i) => `<section class="card calli-et"><h3><span class="tnum">${i + 1}</span>${esc(e[0])}</h3><p class="small muted">${esc(e[1])}</p><ol>${ST.filter(st => st.e === i).map(st => {
       const ok = basesFaites(st), d = defiFait(st);
       return `<li><a href="#atelier-ecriture-${st.s}"><span>${esc(st.t)}</span><span class="calli-etat">${ok ? '<span class="pill ok">Bases</span>' : '<span class="pill">À faire</span>'}${d ? ' <span class="pill warn">Défi</span>' : ''}</span></a></li>`; }).join('')}</ol></section>`).join('')}</div>
@@ -33316,6 +33385,7 @@ const ATELIER = (function () {
     const a = t.closest('[data-x]'); if (!a) return;
     const x = a.dataset.x;
     if (x === 'calli-print') return feuille(parId(a.dataset.st));
+    if (x === 'calli-livret') return livret();
     if (x === 'sauts-ok' && SA) { SA.score = SA.mots.filter((m, i) => { const b = sautsDe(m); return b.length === SA.rep[i].size && b.every(j => SA.rep[i].has(j)); }).length; SA.fini = true;
       const c = C(); c.rec.sauts = Math.max(+c.rec.sauts || 0, SA.score); if (SA.score === 8) c.d.sauts = c.d.sauts || today(); maj(); document.getElementById('calli-sauts').innerHTML = sautsHTML(); return; }
     if (x === 'sauts-new') { sautsNouveau(); return rerender(); }
@@ -33330,7 +33400,7 @@ const ATELIER = (function () {
     if (t.dataset.defi) { const c = C(); if (t.checked) c.d[t.dataset.defi] = today(); else delete c.d[t.dataset.defi]; maj(); return rerender(); }
   });
 
-  return { carte, accueilLigne, signale, bilan, ST, sautsDe, seyes };
+  return { carte, accueilLigne, signale, livretHTML, bilan, ST, sautsDe, seyes };
 })();
 window.ATELIER = ATELIER;
 

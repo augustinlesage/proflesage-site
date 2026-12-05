@@ -902,6 +902,31 @@ html.dys .calli-defi{border-style:solid}
   html.calli-imprime body>*:not(#calli-print){display:none!important}
   html.calli-imprime #calli-print{display:block;color:#222;font:11pt/1.35 system-ui,sans-serif}
   html.calli-imprime,html.calli-imprime body{background:#fff!important}
+  #calli-print .cp-page{break-after:page;page-break-after:always}
+  #calli-print .cp-page:last-child{break-after:auto;page-break-after:auto}
+  #calli-print h1{font-size:24pt;margin:40mm 0 2mm}
+  #calli-print h2{font-size:15pt;margin:1mm 0 1mm}
+  #calli-print h4{font-size:10.5pt;margin:3mm 0 1mm}
+  #calli-print p{margin:1mm 0}
+  #calli-print ul,#calli-print ol{margin:1mm 0;padding-left:6mm}
+  #calli-print li{margin:.6mm 0}
+  #calli-print .cp-sous{font-size:13pt;color:#555;margin-bottom:10mm}
+  #calli-print .cp-et{font-size:9pt;color:#666;margin-top:3mm}
+  #calli-print .cp-but{font-style:italic;color:#444}
+  #calli-print .cp-cours{font-size:10.5pt}
+  #calli-print .cp-cur,#calli-print .cp-mots span{font-family:"Playwrite FR Moderne",cursive;font-size:13pt;line-height:2}
+  #calli-print .cp-mots{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm 8mm;margin:3mm 0}
+  #calli-print .cp-txt{margin:2mm 0}
+  #calli-print .cp-textes{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+  #calli-print .cp-textes .cp-cur{font-size:11pt;line-height:1.7}
+  #calli-print .cp-2{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:5mm;break-inside:avoid}
+  #calli-print .cp-defi{border:1px dashed #999;border-radius:3mm;padding:1mm 3mm}
+  #calli-print .cp-box{display:inline-block;width:3.6mm;height:3.6mm;border:1.2px solid #333;border-radius:.6mm;vertical-align:-.6mm;margin-right:1mm}
+  #calli-print .cp-tab{width:100%;border-collapse:collapse;margin:4mm 0;font-size:10pt}
+  #calli-print .cp-tab th,#calli-print .cp-tab td{border:1px solid #999;padding:1.6mm 2mm;text-align:left;height:6mm}
+  #calli-print .cp-fiche{position:relative;min-height:262mm}
+  #calli-print .cp-fiche>.cp-p,#calli-print .cp-couv>.cp-p{position:absolute;bottom:0;left:0;right:0}
+  #calli-print .cp-couv{position:relative;min-height:262mm}
   #calli-print .cp-h{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #999;padding-bottom:3mm;margin-bottom:2mm}
   #calli-print .cp-c{margin:0 0 2mm;font-size:9.5pt;color:#444}
   #calli-print .cp-p{margin:2mm 0 0;font-size:8pt;color:#777;text-align:center}
