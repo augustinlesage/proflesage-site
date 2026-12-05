@@ -104,15 +104,17 @@ function b64u(string $b): string { return rtrim(strtr(base64_encode($b), '+/', '
 function signe(string $s): string { return b64u(hash_hmac('sha256', $s, secret(), true)); }
 function maintenant(): string { return gmdate('Y-m-d\TH:i:s.v\Z'); }
 /* réglages du professeur pour les élèves (24-25/11/2026) : lireCorrection = verso bloqué après une réponse fausse (activé par défaut),
-   lireSec = durée du blocage en secondes (1 à 30, 2 par défaut). Modifiés depuis l'onglet « Réglages » des flashcards version prof. */
+   lireSec = durée du blocage en secondes (1 à 30, 2 par défaut). Modifiés depuis l'onglet « Réglages » des flashcards version prof.
+   ecoute (05/12/2026) = bouton « Écouter » l'exemple du recto pendant les révisions (activé par défaut). */
 function reglages(): array {
   $r = lireJ('reglages.json', []); $r = is_array($r) ? $r : [];
   $s = (int) ($r['lireSec'] ?? 2);
-  return ['lireCorrection' => ($r['lireCorrection'] ?? true) !== false, 'lireSec' => ($s >= 1 && $s <= 30) ? $s : 2];
+  return ['lireCorrection' => ($r['lireCorrection'] ?? true) !== false, 'lireSec' => ($s >= 1 && $s <= 30) ? $s : 2, 'ecoute' => ($r['ecoute'] ?? true) !== false];
 }
 function majReglages(array $body): array {
   $neuf = [];
   if (array_key_exists('lireCorrection', $body)) { if (!is_bool($body['lireCorrection'])) erreur('Réglage invalide.'); $neuf['lireCorrection'] = $body['lireCorrection']; }
+  if (array_key_exists('ecoute', $body)) { if (!is_bool($body['ecoute'])) erreur('Réglage invalide.'); $neuf['ecoute'] = $body['ecoute']; }
   if (array_key_exists('lireSec', $body)) { $s = $body['lireSec']; if (!is_int($s) || $s < 1 || $s > 30) erreur('La durée doit être comprise entre 1 et 30 secondes.'); $neuf['lireSec'] = $s; }
   if ($neuf) avecVerrou('reglages', function () use ($neuf) { $r = lireJ('reglages.json', []); $r = is_array($r) ? $r : []; ecrireJ('reglages.json', array_merge($r, $neuf)); });
   return reglages();
