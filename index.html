@@ -200,9 +200,13 @@ a.tuile:hover{border-color:var(--g);transform:translateY(-2px)}
 .contenu .chapo{font-size:1.05rem;color:var(--ink);margin:0 0 16px;line-height:1.55}
 .contenu p{line-height:1.55}
 .contenu a{color:var(--g)}
-.sommaire{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px}
-.sommaire a{cursor:pointer;font-size:.85rem;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 11px}
-.sommaire a:hover{border-color:var(--g);color:var(--g)}
+.sommaire{position:sticky;top:8px;z-index:5;display:flex;flex-wrap:nowrap;gap:2px;margin:0 0 22px;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--g) 9%,var(--card));overflow-x:auto;scrollbar-width:none;max-width:100%;width:max-content;box-shadow:0 4px 14px -8px rgba(0,0,0,.25)}
+.sommaire::-webkit-scrollbar{display:none}
+@media(max-width:600px){.sommaire{top:62px}}
+.sommaire a{flex:none;white-space:nowrap;cursor:pointer;font-size:.88rem;text-decoration:none;color:var(--muted);padding:4px 13px;border-radius:999px;border:1px solid transparent}
+.sommaire a:hover{color:var(--ink)}
+.sommaire a[aria-current="true"]{background:var(--card);border-color:var(--line);color:var(--ink);font-weight:600}
+html.dys .sommaire a[aria-current="true"]{border:2px solid var(--line)}
 .bloc{margin:0 0 30px;scroll-margin-top:70px}
 .bloc h3,.titre-bloc{font:700 1.2rem var(--f-titre);color:var(--g);margin:0 0 10px;padding-bottom:4px;border-bottom:1px solid color-mix(in srgb,var(--g) 30%,transparent)}
 .titre-bloc{margin-top:24px}
@@ -1179,6 +1183,23 @@ function preparerContenu(z){
   if(!SUR_SITE) z.querySelectorAll('[href^="/"],[src^="/"],[poster^="/"]').forEach(e=>["href","src","poster"].forEach(a=>{ const v=e.getAttribute(a); if(v&&v.startsWith("/")) e.setAttribute(a, SITE+v); }));
   z.querySelectorAll(".contenu a[href^='http'],.contenu a[href*='/labo/']").forEach(a=>{ a.target="_blank"; a.rel="noopener"; });
   z.querySelectorAll("[data-ancre]").forEach(a=>{ a.href="#"; a.addEventListener("click",ev=>{ ev.preventDefault(); const c=document.getElementById(a.dataset.ancre); if(c) c.scrollIntoView({behavior:"smooth",block:"start"}); }); });
+  // Sommaire : barre segmentée (comme les onglets de Vie de classe) qui reste en haut de l’écran ; la partie lue est surlignée
+  z.querySelectorAll(".sommaire").forEach(nav=>{
+    const liens=[...nav.querySelectorAll("[data-ancre]")];
+    const marque=a=>{ if(a.getAttribute("aria-current")==="true") return; liens.forEach(x=>x.setAttribute("aria-current", x===a?"true":"false"));
+      if(nav.scrollWidth>nav.clientWidth) nav.scrollTo({left:a.offsetLeft-20,behavior:"smooth"}); };
+    let fige=0;
+    liens.forEach(a=>a.addEventListener("click",()=>{ marque(a); fige=Date.now()+900; }));
+    const suivre=()=>{
+      if(!nav.isConnected){ window.removeEventListener("scroll",suivre,true); return; }
+      if(Date.now()<fige) return;
+      let cur=liens[0];
+      liens.forEach(a=>{ const c=document.getElementById(a.dataset.ancre); if(c && c.getBoundingClientRect().top<=180) cur=a; });
+      marque(cur);
+    };
+    window.addEventListener("scroll",suivre,{capture:true,passive:true});
+    marque(liens[0]);
+  });
   z.querySelectorAll("[data-ouvre]").forEach(a=>{ a.href="#"; a.addEventListener("click",ev=>{ ev.preventDefault();
     const ouvert = a.getAttribute("aria-expanded")==="true";
     z.querySelectorAll("[data-ouvre]").forEach(x=>{ x.setAttribute("aria-expanded","false"); const s=document.getElementById(x.dataset.ouvre); if(s) s.hidden=true; });
