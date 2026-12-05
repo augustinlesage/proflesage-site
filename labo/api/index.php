@@ -782,7 +782,13 @@ function comportPropre($k): ?array {
     $hist[] = ['date' => (string) $e['date'], 't' => max(0, min(3, (int) ($e['t'] ?? 0))), 'lib' => mb_substr(trim((string) ($e['lib'] ?? '')), 0, 80), 'type' => $type,
       'val' => $type === 'tampon' ? 0 : (int) $num($e['val'] ?? 0, -99, 99), 'ico' => icoPropre($e['ico'] ?? ''), 'emoji' => mb_substr(trim((string) ($e['emoji'] ?? '')), 0, 8)];
   }
-  return ['notes' => $notes, 'passeport' => !empty($k['passeport']), 'hist' => $hist,
+  /* alertes de l'élève (05/12/2026) : choisies par le Cahier (LAB_ALERTES), texte court */
+  $al = [];
+  foreach (array_slice((array) ($k['alertes'] ?? []), 0, 40) as $a) {
+    if (!is_array($a)) continue; $txt = mb_substr(trim((string) ($a['txt'] ?? '')), 0, 200); if ($txt === '') continue;
+    $al[] = ['lab' => mb_substr(trim((string) ($a['lab'] ?? '')), 0, 40), 'txt' => $txt, 'date' => $jour($a['date'] ?? ''), 'cls' => ($a['cls'] ?? '') === 'sun' ? 'sun' : 'red'];
+  }
+  return ['notes' => $notes, 'passeport' => !empty($k['passeport']), 'hist' => $hist, 'alertes' => $al,
     'calc' => ['depart' => $num($c['depart'] ?? null, 0, 20), 'pt' => $num($c['pt'] ?? null, 0, 20), 'tampon' => $num($c['tampon'] ?? null, 0, 20), 'passeport' => $num($c['passeport'] ?? null, 0, 20)]];
 }
 /* Espace élève : badges du Laboratoire et des ceintures (calculés ici) + badges du Cahier */
@@ -826,7 +832,7 @@ function mcpUn(array $q): ?array {
     'description' => "Remplace la copie des badges du Cahier de suivi gardée par le Laboratoire (badges obtenus et trophées de chaque élève, identifié par son id Laboratoire, catalogue complet des badges, et comportement : notes de vie de classe et historique daté), pour que chaque élève les voie dans son espace.",
     'inputSchema' => ['type' => 'object', 'properties' => ['eleves' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => ['el' => ['type' => 'string'], 'n' => ['type' => 'integer'], 'dif' => ['type' => 'integer'], 'pass' => ['type' => 'integer'], 'actif' => ['type' => 'boolean'], 'code' => ['type' => 'string', 'description' => 'Code par défaut de « Mes bilans » : 4 chiffres, JJMM de la date de naissance (gardé haché)'],
       'badges' => ['type' => 'array', 'items' => $b], 'trophees' => ['type' => 'array', 'items' => $b],
-      'comport' => ['type' => 'object', 'description' => 'Comportement de l’élève pour son onglet « Mon comportement » : notes de vie de classe par trimestre (notes [{t, note, figee, le YYYY-MM-DD, pts, badges}]), réglages du calcul (calc {depart, pt, tampon, passeport}), passeport (booléen) et historique daté (hist [{date ISO, t, lib, type pos|neg|tampon, val, ico, emoji}])']], 'required' => ['el']]],
+      'comport' => ['type' => 'object', 'description' => 'Comportement de l’élève pour son onglet « Mon comportement » : notes de vie de classe par trimestre (notes [{t, note, figee, le YYYY-MM-DD, pts, badges}]), réglages du calcul (calc {depart, pt, tampon, passeport}), passeport (booléen) historique daté (hist [{date ISO, t, lib, type pos|neg|tampon, val, ico, emoji}]) et alertes de l’élève (alertes [{lab, txt, date YYYY-MM-DD, cls red|sun}])']], 'required' => ['el']]],
       'catalogue' => ['type' => 'object', 'description' => 'Catalogue complet du Cahier (badges obtenus ou non), pour montrer en gris ceux qui restent à gagner',
         'properties' => ['cats' => ['type' => 'array', 'items' => ['type' => 'string']], 'badges' => ['type' => 'array', 'items' => $b], 'trophees' => ['type' => 'array', 'items' => $b]]]], 'required' => ['eleves']],
     'annotations' => ['title' => 'Envoyer les badges du Cahier au Laboratoire', 'readOnlyHint' => false, 'destructiveHint' => false, 'idempotentHint' => true, 'openWorldHint' => false]];
