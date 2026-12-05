@@ -192,6 +192,7 @@ a.tuile:hover{border-color:var(--g);transform:translateY(-2px)}
 .onglets a{font-size:.88rem;text-decoration:none;color:var(--muted);padding:4px 13px;border-radius:999px;border:1px solid transparent}
 .onglets a:hover{color:var(--ink)}
 .onglets a[aria-current="page"]{background:var(--card);border-color:var(--line);color:var(--ink);font-weight:600}
+@media(max-width:600px){.onglets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.onglets::-webkit-scrollbar{display:none}.onglets a{flex:none;white-space:nowrap}}
 .vide{border:1px dashed var(--line);border-radius:14px;padding:28px 20px;text-align:center;color:var(--muted)}
 .vide b{display:block;color:var(--ink);font:700 1.05rem var(--f-titre);margin-bottom:4px}
 /* Contenus des pages (contenus.html) */
@@ -339,12 +340,8 @@ footer.pied{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);co
 <!-- Plan du site : copie exacte de « Plan du site.txt » (le fichier qu’Augustin retouche). -->
 <!-- Contenus des pages : contenus.html -->
 <!-- ===================== MA CLASSE › RÈGLES ===================== -->
-<template data-page="p-ma-classe-regles">
+<template data-page="p-ma-classe-regles" data-onglet="Les 15 règles">
 <p class="chapo">En classe, on apprend mieux quand chacun connait les règles et les respecte. Voici ce que l’on fait, et ce qui arrive quand on ne le fait pas.</p>
-<nav class="sommaire" aria-label="Sur cette page">
-  <a data-ancre="r-regles">Les 15 règles</a><a data-ancre="r-classe">Si je ne respecte pas les règles</a><a data-ancre="r-echelle">L’échelle des sanctions</a><a data-ancre="r-nvc">La note de vie de classe</a>
-</nav>
-
 <section class="bloc" id="r-regles">
   <h3>Les règles de la classe</h3>
   <ol class="regles">
@@ -366,6 +363,9 @@ footer.pied{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);co
   </ol>
 </section>
 
+</template>
+
+<template data-page="p-ma-classe-regles--si-je-ne-respecte-pas-les-regles">
 <section class="bloc" id="r-classe">
   <h3>Si je ne respecte pas les règles</h3>
   <p>En classe, les sanctions vont de la plus légère à la plus lourde.</p>
@@ -378,6 +378,9 @@ footer.pied{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);co
   <div class="cumul"><p><b>3 observations</b> = 1 heure de retenue</p><p><b>3 retards</b> = 1 heure de retenue</p></div>
 </section>
 
+</template>
+
+<template data-page="p-ma-classe-regles--l-echelle-des-sanctions">
 <section class="bloc" id="r-echelle">
   <h3>L’échelle des sanctions du collège</h3>
   <p class="tri-sommet">Mise en garde orale</p>
@@ -391,6 +394,9 @@ footer.pied{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);co
   </ol>
 </section>
 
+</template>
+
+<template data-page="p-ma-classe-regles--la-note-de-vie-de-classe">
 <section class="bloc" id="r-nvc">
   <h3>La note de vie de classe</h3>
   <p>Chaque trimestre, tu as une note de vie de classe. Tu commences à <b>10 sur 20</b>. Chaque point gagné ou perdu en cours la fait bouger d’<b>un demi-point</b>. La note reste entre 0 et 20 et elle est arrondie au demi-point.</p>
@@ -430,7 +436,7 @@ footer.pied{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);co
 
 <section class="bloc" id="bd-calcul">
   <h3>Ce que rapportent les badges</h3>
-  <p>Les badges de la classe comptent dans ta <a href="#p-ma-classe-regles">note de vie de classe</a>. Chaque badge ajoute <b>un demi-point</b>. Avec <b>10 badges</b>, ton passeport est complet : c’est <b>un point de plus</b>.</p>
+  <p>Les badges de la classe comptent dans ta <a href="#p-ma-classe-regles--la-note-de-vie-de-classe">note de vie de classe</a>. Chaque badge ajoute <b>un demi-point</b>. Avec <b>10 badges</b>, ton passeport est complet : c’est <b>un point de plus</b>.</p>
   <div class="calcul"><b>Ma note</b> = 10 + (mes points × 0,5) + (mes badges × 0,5) + (mes passeports complets × 1)</div>
   <p class="note-bas">Exemple : 6 points gagnés en cours et 10 badges, cela fait 10 + 3 + 5 + 1 = 19 sur 20. La note reste entre 0 et 20 et elle est arrondie au demi-point.</p>
 </section>
@@ -470,7 +476,7 @@ footer.pied{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);co
   <li>À la maison, garder un petit stock de feuilles, pochettes plastiques, colle et stylos.</li>
   <li>Vérifier son sac chaque soir avec l’emploi du temps.</li>
   <li>Ne pas oublier le matériel d’EPS les jours de sport.</li>
-  <li>Pas de matériel, c’est une sanction : un oubli fait perdre un point, donc un demi-point sur la <a href="#p-ma-classe-regles">note de vie de classe</a>.</li>
+  <li>Pas de matériel, c’est une sanction : un oubli fait perdre un point, donc un demi-point sur la <a href="#p-ma-classe-regles--la-note-de-vie-de-classe">note de vie de classe</a>.</li>
 </ul>
 </template>
 
@@ -531,7 +537,7 @@ footer.pied{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);co
 <p>L’école est obligatoire. Toute absence doit être justifiée le plus vite possible auprès de la vie scolaire, avec le carnet de correspondance.</p></section>
 
 <section class="bloc" id="re-reglement"><h3>Le règlement intérieur et les sanctions</h3>
-<p>3 retards ou 3 observations = 1 heure de retenue. À partir de 5 retards ou absences non justifiées, un avertissement est donné au conseil de classe. Le téléphone est interdit. Tout est détaillé sur la page <a href="#p-ma-classe-regles">Règles</a>, avec l’échelle des sanctions.</p></section>
+<p>3 retards ou 3 observations = 1 heure de retenue. À partir de 5 retards ou absences non justifiées, un avertissement est donné au conseil de classe. Le téléphone est interdit. Tout est détaillé sur la page <a href="#p-ma-classe-regles">Règles</a>, avec <a href="#p-ma-classe-regles--l-echelle-des-sanctions">l’échelle des sanctions</a>.</p></section>
 
 <section class="bloc" id="re-cantine"><h3>La bourse et la cantine</h3>
 <p>L’inscription à la cantine et la demande de bourse se font en ligne, avec le compte ÉduConnect. En cas de difficulté, on peut joindre le secrétariat d’intendance du collège. En cas de difficultés financières, le fonds social du collège peut aider, par l’assistante sociale.</p>
@@ -791,6 +797,9 @@ var BADGES_CAHIER = {"cats":["Travail","Participation","Coopération","Responsab
 - *Programme du jour | Le déroulé des dernières séances et la séance du jour en fonction de la classe
 - *Emploi du temps | Les heures de français et les salles
 - Règles | Ce qu’on fait, ce qu’on évite, les sanctions
+	- Si je ne respecte pas les règles
+	- L’échelle des sanctions
+	- La note de vie de classe
 - Badges | Présentation du fonctionnement
 - Cahier | Pages de garde, mots nouveaux, phrase du jour
 	- Matériel
@@ -1131,7 +1140,7 @@ function vuePage(v){
   let h = '<div data-g style="--g:var(--c-'+r.col+')">'+
     '<div class="page-h"><span class="puce">'+ic(ICO_RUB[r.t.toLowerCase()])+'</span><h2>'+esc(it.t)+'</h2></div>';
   if(ongl.length){
-    h += '<nav class="onglets" aria-label="Sous-pages"><a href="#'+it.vue+'"'+(actif?'':' aria-current="page"')+'>Présentation</a>'+
+    h += '<nav class="onglets" aria-label="Sous-pages"><a href="#'+it.vue+'"'+(actif?'':' aria-current="page"')+'>'+esc((document.querySelector('template[data-page="'+it.vue+'"]')||{dataset:{}}).dataset.onglet||"Présentation")+'</a>'+
       ongl.map(e=>'<a href="#'+e.vue+'"'+(e===actif?' aria-current="page"':'')+'>'+esc(e.t)+'</a>').join("")+'</nav>';
   }
   if(actif && actif.profContenu && !PROF) return h+'<div class="vide"><b>Contenu réservé</b>Le contenu de cet onglet est réservé à l’enseignant pour l’instant.</div></div>'+pied();
@@ -1183,6 +1192,7 @@ function preparerContenu(z){
   if(!SUR_SITE) z.querySelectorAll('[href^="/"],[src^="/"],[poster^="/"]').forEach(e=>["href","src","poster"].forEach(a=>{ const v=e.getAttribute(a); if(v&&v.startsWith("/")) e.setAttribute(a, SITE+v); }));
   z.querySelectorAll(".contenu a[href^='http'],.contenu a[href*='/labo/']").forEach(a=>{ a.target="_blank"; a.rel="noopener"; });
   z.querySelectorAll("[data-ancre]").forEach(a=>{ a.href="#"; a.addEventListener("click",ev=>{ ev.preventDefault(); const c=document.getElementById(a.dataset.ancre); if(c) c.scrollIntoView({behavior:"smooth",block:"start"}); }); });
+  z.querySelectorAll(".onglets").forEach(n=>{ const a=n.querySelector("[aria-current=page]"); if(a && n.scrollWidth>n.clientWidth) n.scrollLeft=a.offsetLeft-n.offsetLeft-20; });
   // Sommaire : barre segmentée (comme les onglets de Vie de classe) qui reste en haut de l’écran ; la partie lue est surlignée
   z.querySelectorAll(".sommaire").forEach(nav=>{
     const liens=[...nav.querySelectorAll("[data-ancre]")];
