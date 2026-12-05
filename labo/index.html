@@ -786,6 +786,53 @@ ol.pas>li[hidden]{display:none}
 .side-plan a .st{flex:1;min-width:0}
 html.dys .dchip{color:var(--ink)}
 
+/* ====================================================================
+   Mode Dys épuré (05/12/2026, Augustin : « simplifier au maximum la mise en page du mode dys, alléger les informations,
+   éviter les doubles colonnes, supprimer tout ce qui n’est pas essentiel »).
+   Une seule colonne étroite partout, sans encadrés décoratifs, étiquettes, numéros ni textes de présentation.
+   On garde : titres, consignes, exercices, boutons, écoute, progression, niveau.
+   ==================================================================== */
+/* bouton Dys actif : lisible (l'entête lui donnait le fond papier, texte invisible) */
+html.dys #labo>header.top .dys-btn{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+/* une colonne de lecture étroite */
+html.dys .wrap{max-width:760px;gap:22px}
+html.dys .intro,html.dys .rubriques,html.dys .grid2,html.dys .deck-list,html.dys .lot-grid,html.dys .layout-step,html.dys .memos-g,
+html.dys .bl-nots,html.dys .tri-cols,html.dys .arr-duo,html.dys .cpt-notes,html.dys .tb-tuiles{grid-template-columns:minmax(0,1fr)!important}
+html.dys .arr-duo{max-width:none}
+html.dys .scale{grid-template-columns:minmax(0,1fr)}
+html.dys .bl-doms li{grid-template-columns:1fr auto}html.dys .bl-dv{grid-column:1/-1;grid-row:2}
+/* entête : le titre seul, sans sous-titre ; pas de ligne d'onglets secondaires en double */
+html.dys .brand small{display:none}
+/* textes de présentation et décor */
+html.dys .eyebrow,html.dys .rub .role,html.dys .rub .num,html.dys .section-h p,html.dys .rub:not(#rub-ceintures) .tag,html.dys .intro .lead>p,html.dys #vue>.page-h>p,html.dys .exo-h .no,
+html.dys .page-h .pill,html.dys .page-h p.small,html.dys .n-sec-no,html.dys .mdot,html.dys .lot-meta,html.dys .chemins-t,
+html.dys .levels-row .hint,html.dys .bg-sous{display:none}
+html.dys .page-h p{max-width:none}
+/* accueil : « Ma suite » sans détail, les rubriques en simples listes de liens */
+html.dys .suite .step span:not(.dot){display:none}
+html.dys .rub,html.dys .suite{border:0;border-top:2px solid var(--ink);border-radius:0;background:transparent;padding:14px 0 0}
+html.dys .rub ul li{padding:8px 0}
+/* parcours : chaque carte réduite à son titre, son état et ses boutons */
+html.dys #vue .card>p.small:not(.muted){display:none}
+html.dys #vue .card>p.small.muted:first-of-type{display:none}
+html.dys #vue .card{box-shadow:none;background:transparent}
+/* étape : sans le plan du parcours à côté ; il reste accessible par le fil d'Ariane */
+html.dys .layout-step>aside{display:none}
+html.dys .n-sec{border:0;border-top:2px solid var(--ink);border-radius:0;background:transparent;box-shadow:none;padding-inline:0}
+html.dys .carte-fle{order:9}
+/* ceintures : sans le tableau récapitulatif des échelles (la liste en dessous dit la même chose) */
+html.dys .belts{display:none}
+html.dys .lrow{grid-template-columns:72px minmax(0,1fr) auto}
+html.dys .lrow .t>span{display:none}
+/* entrainements : sans sommaire flottant ni couvertures, une liste */
+html.dys .entr-g>.memos-toc{display:none}
+html.dys .lot-tile{padding:10px 14px}
+/* mémos : le sommaire passe au-dessus, sur une ligne qui revient à la ligne ; tableaux empilés (une seule colonne) */
+html.dys .memos-g>.memos-toc{position:static;flex-direction:row;flex-wrap:wrap;max-height:none;gap:6px;padding:0;border:0;background:transparent}
+html.dys .memos-g>.memos-toc b{display:none}
+html.dys .memos-g>.memos-toc button{border:2px solid var(--ink);border-radius:999px;padding:4px 12px}
+html.dys .memos .tw table,html.dys .memos .tw tbody,html.dys .memos .tw tr,html.dys .memos .tw td{display:block;width:auto}html.dys .memos .tw tr:first-child{display:none}html.dys .memos .tw tr{border-top:1px solid var(--line);padding:8px 10px}html.dys .memos .tw tr:nth-child(2){border-top:0}html.dys .memos .tw td{border:0!important;padding:2px 0;background:transparent!important}html.dys .memos .tw td[data-l]:not(:first-of-type)::before{content:attr(data-l);display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:4px}html.dys .memos .tw td:first-of-type{font-size:1rem}html.dys .memos .tw th.lgrp{display:block;width:auto;padding:6px 10px;text-align:left;border:0;border-bottom:1px solid var(--clay);margin:-8px -10px 8px}html.dys .memos .tw th.lgrp span{writing-mode:horizontal-tb;transform:none}html.dys .memos .tw tr.lgrp-debut{border-top:2px solid var(--clay)}html.dys .memos .tw tr.lgrp-debut>*{border-top:0}html.dys .memos .tw tr:nth-child(even){background:color-mix(in srgb,var(--soft) 22%,var(--sheet))}
+
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
 /* Réglages des élèves (25/11/2026) */
