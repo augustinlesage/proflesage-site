@@ -873,7 +873,6 @@ html.dys .cpt-al li{border:2px solid var(--ink);border-left-width:6px}
 #p-tabs[hidden],#p-compte[hidden]{display:none}
 .p-fc{display:inline-flex;align-items:center;gap:6px}
 .p-fc .ico{vertical-align:0}
-@media (max-width:720px){#p-tabs .sep{display:none}}
 #p-vue{display:flex;flex-direction:column;gap:16px;padding-bottom:40px}
 .p-login{display:flex;flex-direction:column;gap:14px;max-width:440px}
 .p-row{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end}
@@ -990,6 +989,27 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.9em}
 .p-notif-b{display:flex;justify-content:flex-end;margin-top:8px}
 .p-notif-b .btn{padding:4px 12px;font-size:.8rem}
 @media print{.p-notif{display:none}}
+/* ---------- Onglets de l'espace professeur : rail segmenté (maquette B), toutes tailles de fenêtre (Augustin, 05/12/2026) ----------
+   Une seule ligne qui défile si elle déborde ; l'onglet actif est une pastille claire dans le rail ; le menu « Professeur » rejoint
+   les boutons plein écran et thème en haut à droite. */
+.top-outils #p-compte{margin-left:0}
+.top-right{width:100%}
+#p-tabs{flex:1 1 100%;max-width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px;padding:4px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+#p-tabs::-webkit-scrollbar{display:none}
+#p-tabs a,#p-tabs a.aux{flex:none;white-space:nowrap;border:1px solid transparent;background:transparent;color:var(--muted);font-weight:500;padding:6px 14px}
+#p-tabs a:hover{border-color:transparent;color:var(--ink)}
+#p-tabs a[aria-current="page"]{background:var(--sheet);border-color:var(--line);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(20,24,40,.10)}
+:root[data-theme="dark"] #p-tabs a[aria-current="page"]{background:color-mix(in srgb,var(--ink) 16%,var(--sheet))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #p-tabs a[aria-current="page"]{background:color-mix(in srgb,var(--ink) 16%,var(--sheet))}}
+#p-tabs .sep{flex:none;align-self:stretch;margin:6px 4px}
+@media (max-width:720px){#p-tabs a,#p-tabs a.aux{padding:6px 12px;font-size:.88rem}.top-outils{width:100%}.top-outils #p-compte{margin-right:auto}.top-outils #p-compte .compte-b{padding:3px 10px}.top-outils .compte-menu{right:auto;left:0}}
+/* entête harmonisé avec le Laboratoire (Augustin, 05/12/2026) : bandeau blanc pleine largeur, figé en haut, filet de 3 px sous les onglets */
+body>.wrap{padding-top:0}
+.wrap>header.top{position:sticky;top:0;z-index:30;background:var(--sheet);padding-block:16px 14px;isolation:isolate;margin-bottom:6px}
+.wrap>header.top::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sheet);box-shadow:0 0 0 100vmax var(--sheet);clip-path:inset(0 -100vmax)}
+.wrap>header.top::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--ink);box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax)}
+.wrap>header.top .theme{background:var(--paper)}
+@media (max-width:720px){.wrap>header.top{padding-block:10px}}
 
 </style>
 </head>
@@ -998,13 +1018,13 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.9em}
   <header class="top">
     <a class="brand" href="/labo/" style="text-decoration:none"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg></div><div><h1>Laboratoire de la langue</h1><small>Espace professeur · M. Lesage</small></div></a>
     <div class="top-outils">
+        <div class="compte" id="p-compte" hidden><button type="button" class="compte-b" id="p-compte-b" aria-expanded="false"><span class="compte-n">Professeur</span><span class="compte-c">Espace enseignant</span></button>
+          <div class="compte-menu" id="p-compte-menu" hidden><a class="btn ghost" href="/labo/">Retour au Laboratoire</a><button type="button" class="btn" data-x="deconnexion">Se déconnecter</button></div></div>
       <button class="theme" id="plein" type="button" aria-label="Afficher en plein écran" title="Afficher en plein écran"></button>
       <button class="theme" id="theme" type="button" aria-label="Changer de thème" title="Mode clair ou sombre"></button>
     </div>
     <div class="top-right">
       <nav class="tabs" aria-label="Rubriques de l’espace professeur" id="p-tabs" hidden><a href="#" data-o="tdb">Tableau de bord</a><a href="#" data-o="plan">Plan de travail</a><a href="#" data-o="suivi">Suivi et notes</a><a href="#" data-o="bilans">Bilans reçus</a><a href="#" data-o="classes">Classes et élèves</a><a href="#" data-o="reglages">Réglages</a><span class="sep" aria-hidden="true"></span><a href="/labo/flashcards-prof/" class="aux p-fc" data-x="flashcards" title="Ouvrir les flashcards version professeur dans un nouvel onglet">Flashcards (version prof)<svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></nav>
-      <div class="compte" id="p-compte" hidden><button type="button" class="compte-b" id="p-compte-b" aria-expanded="false"><span class="compte-n">Professeur</span><span class="compte-c">Espace enseignant</span></button>
-        <div class="compte-menu" id="p-compte-menu" hidden><a class="btn ghost" href="/labo/">Retour au Laboratoire</a><button type="button" class="btn" data-x="deconnexion">Se déconnecter</button></div></div>
     </div>
   </header>
   <p class="p-msg" id="p-msg" role="status"></p>
@@ -2923,8 +2943,12 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
     $('#p-tabs').hidden = false; $('#p-compte').hidden = false; rendre();
     if (!veille) demarrerVeille();
   }
+  /* rail segmenté (maquette B, Augustin 05/12/2026) : l'onglet actif reste visible quand le rail défile */
+  function centrerOnglet() { const n = $('#p-tabs'), a = n && n.querySelector('[aria-current]'); if (!a || n.scrollWidth <= n.clientWidth) return; n.scrollLeft = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; }
+  window.addEventListener('resize', () => centrerOnglet());
   function rendre() {
     document.querySelectorAll('#p-tabs [data-o]').forEach(b => { if (b.dataset.o === onglet) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    centrerOnglet();
     if (onglet === 'classes') return classes();
     if (onglet === 'bilans') return bilans();
     if (onglet === 'reglages') return reglages();
@@ -3237,7 +3261,7 @@ ${groupes.length > MAX ? `<p class="p-notif-plus">et ${groupes.length - MAX} aut
       if (x === 'deconnexion') { arreterVeille(); RECUS = []; panneau(); mdp = ''; try { sessionStorage.removeItem('labo.prof'); } catch (e) { } fetch('/labo/flashcards-prof/?sortir=1').catch(() => { }); return connexion(); }
       if (x === 'notif-fermer') { RECUS = []; return panneau(); }
       if (x === 'notif-eleve') { const k = t.dataset.cl + '/' + t.dataset.el; RECUS = RECUS.filter(r => r.cl + '/' + r.el !== k); panneau();
-        if (onglet === 'classes') lireForm(); clSel = t.dataset.cl; onglet = 'tdb'; LABO_TDB.vider(); document.querySelectorAll('#p-tabs [data-o]').forEach(b => b.dataset.o === 'tdb' ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); return await LABO_TDB.eleve(ctx, t.dataset.el); }
+        if (onglet === 'classes') lireForm(); clSel = t.dataset.cl; onglet = 'tdb'; LABO_TDB.vider(); document.querySelectorAll('#p-tabs [data-o]').forEach(b => b.dataset.o === 'tdb' ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); centrerOnglet(); return await LABO_TDB.eleve(ctx, t.dataset.el); }
       if (x === 'notif-test') { RECUS = RECUS.concat([{ cl: clSel, el: '', prenom: 'Exemple', classe: (CL.list.find(z => z.id === clSel) || {}).nom || 'Classe', ev: { ts: new Date().toISOString(), t: 'bilan', lots: 3 } }]); return panneau(); }
       if (x === 'recharger') { await charger(); return flash('À jour.'); }
       if (x === 'tdb-eleve') return LABO_TDB.eleve(ctx, t.dataset.el);
