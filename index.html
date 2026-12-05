@@ -200,8 +200,10 @@ a.tuile:hover{border-color:var(--g);transform:translateY(-2px)}
 .contenu .chapo{font-size:1.05rem;color:var(--ink);margin:0 0 16px;line-height:1.55}
 .contenu p{line-height:1.55}
 .contenu a{color:var(--g)}
-.sommaire{display:inline-flex;flex-wrap:wrap;gap:2px;margin:0 0 22px;padding:3px;border-radius:18px;background:color-mix(in srgb,var(--g) 9%,transparent);max-width:100%}
-.sommaire a{cursor:pointer;font-size:.88rem;text-decoration:none;color:var(--muted);padding:4px 13px;border-radius:999px;border:1px solid transparent}
+.sommaire{position:sticky;top:8px;z-index:5;display:flex;flex-wrap:nowrap;gap:2px;margin:0 0 22px;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--g) 9%,var(--card));overflow-x:auto;scrollbar-width:none;max-width:100%;width:max-content;box-shadow:0 4px 14px -8px rgba(0,0,0,.25)}
+.sommaire::-webkit-scrollbar{display:none}
+@media(max-width:600px){.sommaire{top:62px}}
+.sommaire a{flex:none;white-space:nowrap;cursor:pointer;font-size:.88rem;text-decoration:none;color:var(--muted);padding:4px 13px;border-radius:999px;border:1px solid transparent}
 .sommaire a:hover{color:var(--ink)}
 .sommaire a[aria-current="true"]{background:var(--card);border-color:var(--line);color:var(--ink);font-weight:600}
 html.dys .sommaire a[aria-current="true"]{border:2px solid var(--line)}
@@ -1180,17 +1182,18 @@ function preparerContenu(z){
   if(!SUR_SITE) z.querySelectorAll('[href^="/"],[src^="/"],[poster^="/"]').forEach(e=>["href","src","poster"].forEach(a=>{ const v=e.getAttribute(a); if(v&&v.startsWith("/")) e.setAttribute(a, SITE+v); }));
   z.querySelectorAll(".contenu a[href^='http'],.contenu a[href*='/labo/']").forEach(a=>{ a.target="_blank"; a.rel="noopener"; });
   z.querySelectorAll("[data-ancre]").forEach(a=>{ a.href="#"; a.addEventListener("click",ev=>{ ev.preventDefault(); const c=document.getElementById(a.dataset.ancre); if(c) c.scrollIntoView({behavior:"smooth",block:"start"}); }); });
-  // Sommaire en sélecteur segmenté (comme les onglets de Vie de classe) : la partie lue est surlignée
+  // Sommaire : barre segmentée (comme les onglets de Vie de classe) qui reste en haut de l’écran ; la partie lue est surlignée
   z.querySelectorAll(".sommaire").forEach(nav=>{
     const liens=[...nav.querySelectorAll("[data-ancre]")];
-    const marque=a=>liens.forEach(x=>x.setAttribute("aria-current", x===a?"true":"false"));
+    const marque=a=>{ if(a.getAttribute("aria-current")==="true") return; liens.forEach(x=>x.setAttribute("aria-current", x===a?"true":"false"));
+      if(nav.scrollWidth>nav.clientWidth) nav.scrollTo({left:a.offsetLeft-20,behavior:"smooth"}); };
     let fige=0;
     liens.forEach(a=>a.addEventListener("click",()=>{ marque(a); fige=Date.now()+900; }));
     const suivre=()=>{
       if(!nav.isConnected){ window.removeEventListener("scroll",suivre,true); return; }
       if(Date.now()<fige) return;
       let cur=liens[0];
-      liens.forEach(a=>{ const c=document.getElementById(a.dataset.ancre); if(c && c.getBoundingClientRect().top<=140) cur=a; });
+      liens.forEach(a=>{ const c=document.getElementById(a.dataset.ancre); if(c && c.getBoundingClientRect().top<=180) cur=a; });
       marque(cur);
     };
     window.addEventListener("scroll",suivre,{capture:true,passive:true});
