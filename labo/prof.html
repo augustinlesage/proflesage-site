@@ -782,7 +782,6 @@ ol.pas>li[hidden]{display:none}
 .side-plan a .st{flex:1;min-width:0}
 html.dys .dchip{color:var(--ink)}
 
-
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
 .arr-card{display:flex;flex-direction:column;gap:12px;max-width:420px}
@@ -1012,6 +1011,16 @@ body>.wrap{padding-top:0}
 .wrap>header.top::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--ink);box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax)}
 .wrap>header.top .theme{background:var(--paper)}
 @media (max-width:720px){.wrap>header.top{padding-block:10px}}
+/* Tableau de bord : actualiser, exports, sauvegarde et Cahier dans un menu déroulant discret (Augustin, 05/12/2026) */
+.p-actions{position:relative;margin-left:auto;align-self:center}
+.p-actions>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;font-size:.85rem;font-weight:600;color:var(--muted);cursor:pointer}
+.p-actions>summary::-webkit-details-marker{display:none}
+.p-actions>summary:hover,.p-actions[open]>summary{color:var(--ink)}
+.p-actions[open]>summary .ico{transform:rotate(180deg)}
+.p-actions-m{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:260px;display:flex;flex-direction:column;padding:6px;background:var(--sheet);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(20,24,40,.14)}
+.p-act-i{font:inherit;font-size:.9rem;text-align:left;padding:8px 12px;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer}
+.p-act-i:hover,.p-act-i:focus-visible{background:var(--acc-soft)}
+@media (max-width:720px){.p-actions-m{right:auto;left:0}.p-actions{margin-left:0}}
 
 </style>
 </head>
@@ -2649,8 +2658,8 @@ const LABO_TDB = (function () {
     const domTest = {};
     for (const x of L) if (x.a && x.a.testDoms) for (const [d, st] of Object.entries(x.a.testDoms)) { const o = domTest[d] = domTest[d] || { solide: 0, consolider: 0, travailler: 0 }; if (o[st] != null) o[st]++; }
     ctx.cadre(`<div class="page-h"><h2>Tableau de bord</h2><p>Toute la progression enregistrée${NB}: séries de flashcards, test de positionnement, ceintures, parcours et bilans reçus. Clique sur un élève pour voir sa fiche.</p></div>
-<div class="card p-reg"><div class="p-row">${ctx.selClasse()}<span class="small muted">Mis à jour à ${new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span></div>
-<div class="row"><button class="btn ghost" type="button" data-x="tdb-maj">Actualiser</button><button class="btn ghost" type="button" data-x="tdb-csv">Télécharger le tableau (CSV)</button><button class="btn ghost" type="button" data-x="sauvegarde">Sauvegarde complète (JSON)</button><button class="btn ghost" type="button" data-x="importer">Importer une sauvegarde</button><button class="btn ghost" type="button" data-x="export-cahier" title="Badges et ceintures de toutes les classes, à importer dans le Cahier de suivi">Badges pour le Cahier (JSON)</button><button class="btn ghost" type="button" data-x="mcp-adresse" title="Adresse à ajouter une fois dans claude.ai : le Cahier de suivi lit alors les badges tout seul">Connecteur du Cahier</button></div><div id="p-mcp"></div></div>
+<div class="card p-reg"><div class="p-row">${ctx.selClasse()}<span class="small muted">Mis à jour à ${new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span><details class="p-actions"><summary class="btn ghost">Actions<svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="p-actions-m" role="menu"><button class="p-act-i" type="button" role="menuitem" data-x="tdb-maj">Actualiser</button><button class="p-act-i" type="button" role="menuitem" data-x="tdb-csv">Télécharger le tableau (CSV)</button><button class="p-act-i" type="button" role="menuitem" data-x="sauvegarde">Sauvegarde complète (JSON)</button><button class="p-act-i" type="button" role="menuitem" data-x="importer">Importer une sauvegarde</button><button class="p-act-i" type="button" role="menuitem" data-x="export-cahier" title="Badges et ceintures de toutes les classes, à importer dans le Cahier de suivi">Badges pour le Cahier (JSON)</button><button class="p-act-i" type="button" role="menuitem" data-x="mcp-adresse" title="Adresse à ajouter une fois dans claude.ai : le Cahier de suivi lit alors les badges tout seul">Connecteur du Cahier</button></div></details></div>
+<div id="p-mcp"></div></div>
 <div class="tb-tuiles">
 ${tuile('Élèves actifs', `${actifs7}${NNB}/${NNB}${c.eleves.length}`, '7 derniers jours')}
 ${tuile('Temps de travail moyen', actifs7 ? duree(t7 / actifs7) : '–', 'par élève actif, 7 derniers jours')}
@@ -3255,6 +3264,9 @@ ${groupes.length > MAX ? `<p class="p-notif-plus">et ${groupes.length - MAX} aut
   });
 
   /* ---------- actions ---------- */
+  /* menu « Actions » du tableau de bord : se ferme après un choix, un clic ailleurs ou Échap */
+  document.addEventListener('click', ev => { document.querySelectorAll('details.p-actions[open]').forEach(d => { if (!d.contains(ev.target) || ev.target.closest('.p-act-i')) d.open = false; }); }, true);
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') document.querySelectorAll('details.p-actions[open]').forEach(d => { d.open = false; d.querySelector('summary').focus(); }); });
   document.addEventListener('click', async ev => {
     const t = ev.target.closest('[data-o],[data-x]'); if (!t) return;
     if (t.tagName === 'A' && t.getAttribute('href') === '#') ev.preventDefault();
