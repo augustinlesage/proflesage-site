@@ -873,7 +873,6 @@ html.dys .cpt-al li{border:2px solid var(--ink);border-left-width:6px}
 #p-tabs[hidden],#p-compte[hidden]{display:none}
 .p-fc{display:inline-flex;align-items:center;gap:6px}
 .p-fc .ico{vertical-align:0}
-@media (max-width:720px){#p-tabs .sep{display:none}}
 #p-vue{display:flex;flex-direction:column;gap:16px;padding-bottom:40px}
 .p-login{display:flex;flex-direction:column;gap:14px;max-width:440px}
 .p-row{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end}
@@ -967,6 +966,50 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.9em}
 .p-alerte{border-left:4px solid var(--brick)}
 .p-alerte p{margin:0 0 6px}
 .p-alerte p:last-child{margin:0}
+/* ---------- Réglages : notification des nouveaux envois (05/12/2026) ---------- */
+.p-notif-reg h3{margin:0}
+.p-notif-opt{border:0;margin:0;padding:0 0 0 26px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.p-notif-opt[disabled]{opacity:.5}
+.p-notif-opt .field{max-width:260px}
+.p-notif-opt .field select{font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.p-notif-opt .p-check{padding-bottom:4px}
+.p-sous-t{margin:0 0 4px;font-size:.88rem;font-weight:600}
+.p-ind{margin:0 0 0 24px}
+.p-notif{position:fixed;right:16px;bottom:16px;z-index:50;width:min(360px,calc(100vw - 32px));background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--icon);border-radius:12px;box-shadow:0 8px 28px rgba(20,24,40,.18);padding:12px 14px;font-size:.88rem}
+.p-notif[hidden]{display:none}
+.p-notif-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.p-notif-x{border:0;background:transparent;color:var(--muted);cursor:pointer;padding:4px;border-radius:6px;display:grid;place-items:center}
+.p-notif-x:hover{background:var(--soft);color:var(--ink)}
+.p-notif ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;max-height:50vh;overflow:auto}
+.p-notif li a{display:flex;flex-direction:column;gap:1px;padding:7px 8px;border-radius:8px;color:inherit;text-decoration:none}
+.p-notif li a:hover,.p-notif li a:focus-visible{background:var(--acc-soft)}
+.p-notif-t{color:var(--ink)}
+.p-notif-d,.p-notif-plus{color:var(--muted);font-size:.8rem}
+.p-notif-plus{margin:4px 8px 0}
+.p-notif-b{display:flex;justify-content:flex-end;margin-top:8px}
+.p-notif-b .btn{padding:4px 12px;font-size:.8rem}
+@media print{.p-notif{display:none}}
+/* ---------- Onglets de l'espace professeur : rail segmenté (maquette B), toutes tailles de fenêtre (Augustin, 05/12/2026) ----------
+   Une seule ligne qui défile si elle déborde ; l'onglet actif est une pastille claire dans le rail ; le menu « Professeur » rejoint
+   les boutons plein écran et thème en haut à droite. */
+.top-outils #p-compte{margin-left:0}
+.top-right{width:100%}
+#p-tabs{flex:1 1 100%;max-width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px;padding:4px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+#p-tabs::-webkit-scrollbar{display:none}
+#p-tabs a,#p-tabs a.aux{flex:none;white-space:nowrap;border:1px solid transparent;background:transparent;color:var(--muted);font-weight:500;padding:6px 14px}
+#p-tabs a:hover{border-color:transparent;color:var(--ink)}
+#p-tabs a[aria-current="page"]{background:var(--sheet);border-color:var(--line);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(20,24,40,.10)}
+:root[data-theme="dark"] #p-tabs a[aria-current="page"]{background:color-mix(in srgb,var(--ink) 16%,var(--sheet))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #p-tabs a[aria-current="page"]{background:color-mix(in srgb,var(--ink) 16%,var(--sheet))}}
+#p-tabs .sep{flex:none;align-self:stretch;margin:6px 4px}
+@media (max-width:720px){#p-tabs a,#p-tabs a.aux{padding:6px 12px;font-size:.88rem}.top-outils{width:100%}.top-outils #p-compte{margin-right:auto}.top-outils #p-compte .compte-b{padding:3px 10px}.top-outils .compte-menu{right:auto;left:0}}
+/* entête harmonisé avec le Laboratoire (Augustin, 05/12/2026) : bandeau blanc pleine largeur, figé en haut, filet de 3 px sous les onglets */
+body>.wrap{padding-top:0}
+.wrap>header.top{position:sticky;top:0;z-index:30;background:var(--sheet);padding-block:16px 14px;isolation:isolate;margin-bottom:6px}
+.wrap>header.top::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sheet);box-shadow:0 0 0 100vmax var(--sheet);clip-path:inset(0 -100vmax)}
+.wrap>header.top::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--ink);box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax)}
+.wrap>header.top .theme{background:var(--paper)}
+@media (max-width:720px){.wrap>header.top{padding-block:10px}}
 
 </style>
 </head>
@@ -975,17 +1018,18 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.9em}
   <header class="top">
     <a class="brand" href="/labo/" style="text-decoration:none"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg></div><div><h1>Laboratoire de la langue</h1><small>Espace professeur · M. Lesage</small></div></a>
     <div class="top-outils">
+        <div class="compte" id="p-compte" hidden><button type="button" class="compte-b" id="p-compte-b" aria-expanded="false"><span class="compte-n">Professeur</span><span class="compte-c">Espace enseignant</span></button>
+          <div class="compte-menu" id="p-compte-menu" hidden><a class="btn ghost" href="/labo/">Retour au Laboratoire</a><button type="button" class="btn" data-x="deconnexion">Se déconnecter</button></div></div>
       <button class="theme" id="plein" type="button" aria-label="Afficher en plein écran" title="Afficher en plein écran"></button>
       <button class="theme" id="theme" type="button" aria-label="Changer de thème" title="Mode clair ou sombre"></button>
     </div>
     <div class="top-right">
-      <nav class="tabs" aria-label="Rubriques de l’espace professeur" id="p-tabs" hidden><a href="#" data-o="tdb">Tableau de bord</a><a href="#" data-o="plan">Plan de travail</a><a href="#" data-o="suivi">Suivi et notes</a><a href="#" data-o="bilans">Bilans reçus</a><a href="#" data-o="classes">Classes et élèves</a><span class="sep" aria-hidden="true"></span><a href="/labo/flashcards-prof/" class="aux p-fc" data-x="flashcards" title="Ouvrir les flashcards version professeur dans un nouvel onglet">Flashcards (version prof)<svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></nav>
-      <div class="compte" id="p-compte" hidden><button type="button" class="compte-b" id="p-compte-b" aria-expanded="false"><span class="compte-n">Professeur</span><span class="compte-c">Espace enseignant</span></button>
-        <div class="compte-menu" id="p-compte-menu" hidden><a class="btn ghost" href="/labo/">Retour au Laboratoire</a><button type="button" class="btn" data-x="deconnexion">Se déconnecter</button></div></div>
+      <nav class="tabs" aria-label="Rubriques de l’espace professeur" id="p-tabs" hidden><a href="#" data-o="tdb">Tableau de bord</a><a href="#" data-o="plan">Plan de travail</a><a href="#" data-o="suivi">Suivi et notes</a><a href="#" data-o="bilans">Bilans reçus</a><a href="#" data-o="classes">Classes et élèves</a><a href="#" data-o="reglages">Réglages</a><span class="sep" aria-hidden="true"></span><a href="/labo/flashcards-prof/" class="aux p-fc" data-x="flashcards" title="Ouvrir les flashcards version professeur dans un nouvel onglet">Flashcards (version prof)<svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></nav>
     </div>
   </header>
   <p class="p-msg" id="p-msg" role="status"></p>
   <main id="p-vue"></main>
+  <aside class="p-notif" id="p-notif" aria-live="polite" aria-label="Nouveaux envois des élèves" hidden></aside>
   <input type="file" id="p-import" accept=".json,application/json" hidden>
 </div>
 <script>
@@ -2811,7 +2855,7 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
       fiche((REFP()[PL.pid] || {}).t || '', etapeDe(PL.pid, PL.sid), t.dataset.ch, [...document.querySelectorAll(`input[data-gr="${t.dataset.gr}"]:checked`)].map(i => nom(i.value)));
     }
   }
-  return { plan, planAction, pourCahier, classe, eleve, lignesCSV, vider: () => { CACHE = { cl: '', data: null, A: null }; }, analyse, vueEleve, cache: () => CACHE };
+  return { plan, planAction, pourCahier, classe, eleve, lignesCSV, vider: () => { CACHE = { cl: '', data: null, A: null }; }, analyse, vueEleve, cache: () => CACHE, texte: (e, noms) => JOURNAL_TXT(e, noms || CACHE.noms || {}) };
 })();
 
 ;
@@ -2897,11 +2941,17 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
     CL = c; SUIVI = s.eleves; modif = false;
     if (!clSel || !CL.list.find(x => x.id === clSel)) clSel = (CL.list[0] || {}).id || '';
     $('#p-tabs').hidden = false; $('#p-compte').hidden = false; rendre();
+    if (!veille) demarrerVeille();
   }
+  /* rail segmenté (maquette B, Augustin 05/12/2026) : l'onglet actif reste visible quand le rail défile */
+  function centrerOnglet() { const n = $('#p-tabs'), a = n && n.querySelector('[aria-current]'); if (!a || n.scrollWidth <= n.clientWidth) return; n.scrollLeft = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; }
+  window.addEventListener('resize', () => centrerOnglet());
   function rendre() {
     document.querySelectorAll('#p-tabs [data-o]').forEach(b => { if (b.dataset.o === onglet) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    centrerOnglet();
     if (onglet === 'classes') return classes();
     if (onglet === 'bilans') return bilans();
+    if (onglet === 'reglages') return reglages();
     if (onglet === 'tdb') return LABO_TDB.classe(ctx).catch(err => erreurAppel(err));
     if (onglet === 'plan') return LABO_TDB.plan(ctx).catch(err => erreurAppel(err));
     return suivi();
@@ -3107,6 +3157,99 @@ ${((x.bilan || {}).lots || []).length ? `<table><thead><tr><th>Lot</th><th>Score
     document.addEventListener('click', ev => { if (!m.hidden && (!ev.target.closest('#p-compte') || ev.target.closest('[data-x]'))) fermer(); });
   })();
 
+  /* ---------- Réglages : notification des nouveaux envois des élèves (Augustin, 05/12/2026) ----------
+     Réglage propre à cet ordinateur (localStorage labo.prof.notif), désactivé par défaut. Tant que l'espace professeur est ouvert,
+     la page demande au serveur toutes les N secondes ce qui est arrivé depuis la dernière vérification (action nouveautes)
+     et l'affiche dans un encadré en bas à droite ; en option, une notification du navigateur quand l'onglet est en arrière-plan. */
+  const TYPES_N = [['bilan', 'Bilans envoyés depuis les flashcards'], ['explique', 'Textes écrits (J’explique, gammes d’écriture)'], ['etape', 'Étapes de parcours terminées et séries d’approfondissement'],
+    ['ceinture', 'Ceintures réussies (à valider)'], ['serie', 'Séries de flashcards terminées'], ['test', 'Tests de positionnement et diagnostics']];
+  const TYPE_DE = t => (t === 'diagnostic' ? 'test' : (t === 'exercice' || t === 'lecon') ? 'etape' : t);
+  let NOTIF = { actif: false, nav: false, sec: 60, types: {} };
+  try { Object.assign(NOTIF, JSON.parse(localStorage.getItem('labo.prof.notif')) || {}); } catch (e) { }
+  TYPES_N.forEach(([k]) => { if (typeof NOTIF.types[k] !== 'boolean') NOTIF.types[k] = true; });
+  const garderNotif = () => { try { localStorage.setItem('labo.prof.notif', JSON.stringify(NOTIF)); } catch (e) { } };
+  let veille = null, curseur = '', vus = new Set(), RECUS = [];
+  const TITRE = document.title;
+  const navOK = () => 'Notification' in window && Notification.permission === 'granted';
+  const heure = iso => { const d = new Date(iso); if (isNaN(d)) return ''; const h = d.getHours() + NB + 'h' + NB + p2(d.getMinutes()); return fr(iso) === aujourdhui() ? 'à ' + h : 'le ' + fr(iso) + ' à ' + h; };
+  function texteCourt(x) {
+    const e = x.ev;
+    if (e.t === 'explique') return (/:w\d/.test(e.id || '') ? 'a écrit une gamme d’écriture' : 'a écrit une explication (J’explique)');
+    const t = LABO_TDB.texte(e, DECKN).replace(/<[^>]+>/g, '');
+    return t.length > 110 ? t.slice(0, 108) + '…' : t;
+  }
+  function panneau() {
+    const z = $('#p-notif'); if (!z) return;
+    document.title = RECUS.length ? `(${RECUS.length}) ${TITRE}` : TITRE;
+    if (!RECUS.length) { z.hidden = true; z.innerHTML = ''; return; }
+    const G = new Map();
+    for (const x of RECUS) { const k = x.cl + '/' + x.el; if (!G.has(k)) G.set(k, []); G.get(k).push(x); }
+    const groupes = [...G.values()].sort((a, b) => b[b.length - 1].ev.ts.localeCompare(a[a.length - 1].ev.ts));
+    const MAX = 6;
+    z.innerHTML = `<div class="p-notif-h"><b>${RECUS.length > 1 ? RECUS.length + ' nouveaux envois' : '1 nouvel envoi'}</b><button type="button" class="p-notif-x" data-x="notif-fermer" aria-label="Fermer et marquer comme vu" title="Marquer comme vu">${svg('<path d="M18 6 6 18M6 6l12 12"/>')}</button></div>
+<ul>${groupes.slice(0, MAX).map(g => { const d = g[g.length - 1];
+  return `<li><a href="#" data-x="notif-eleve" data-cl="${esc(d.cl)}" data-el="${esc(d.el)}"><span class="p-notif-n"><b>${esc(d.prenom)}</b> · ${esc(d.classe)}${g.length > 1 ? ` · ${g.length} envois` : ''}</span><span class="p-notif-t">${esc(texteCourt(d))}</span><span class="p-notif-d">${esc(heure(d.ev.ts))}</span></a></li>`; }).join('')}</ul>
+${groupes.length > MAX ? `<p class="p-notif-plus">et ${groupes.length - MAX} autre${groupes.length - MAX > 1 ? 's' : ''} élève${groupes.length - MAX > 1 ? 's' : ''}</p>` : ''}
+<div class="p-notif-b"><button type="button" class="btn ghost" data-x="notif-fermer">Marquer comme vu</button></div>`;
+    z.hidden = false;
+  }
+  function notifNavigateur(nv) {
+    if (!NOTIF.nav || !navOK() || !document.hidden) return;
+    const noms = [...new Set(nv.map(x => x.prenom))];
+    try { const n = new Notification(`Laboratoire${NB}: ${nv.length > 1 ? nv.length + ' nouveaux envois' : '1 nouvel envoi'}`, { body: noms.slice(0, 5).join(', ') + (noms.length > 5 ? '…' : ''), tag: 'labo-envois' });
+      n.onclick = () => { window.focus(); n.close(); }; } catch (e) { }
+  }
+  async function verifier() {
+    if (!mdp || !NOTIF.actif) return;
+    /* on redemande les 10 dernières secondes pour ne rien perdre ; les doublons sont écartés ici */
+    const depuis = curseur ? new Date(Date.parse(curseur) - 10000).toISOString() : '';
+    let d; try { d = await appel('nouveautes', { depuis }); } catch (err) { if (err.status === 403) { arreterVeille(); mdp = ''; connexion(); } return; }
+    const nv = [];
+    for (const x of d.envois || []) {
+      const k = [x.cl, x.el, x.ev.ts, x.ev.t, x.ev.id || x.ev.cle || ''].join('|');
+      if (vus.has(k)) continue; vus.add(k);
+      if (curseur && NOTIF.types[TYPE_DE(x.ev.t)] !== false) nv.push(x);
+    }
+    curseur = d.maintenant || curseur;
+    if (vus.size > 2000) vus = new Set([...vus].slice(-1000));
+    if (!nv.length) return;
+    RECUS = RECUS.concat(nv).slice(-200); panneau(); notifNavigateur(nv);
+    LABO_TDB.vider(); /* le tableau de bord se recharge à la prochaine ouverture */
+  }
+  function demarrerVeille() {
+    arreterVeille(); if (!NOTIF.actif || !mdp) return;
+    curseur = ''; verifier(); veille = setInterval(verifier, Math.max(20, +NOTIF.sec || 60) * 1000);
+  }
+  function arreterVeille() { if (veille) clearInterval(veille); veille = null; }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && veille) verifier(); });
+
+  function reglages() {
+    const perm = 'Notification' in window ? Notification.permission : 'absent';
+    const etatNav = perm === 'absent' ? 'Ce navigateur ne propose pas de notifications.' : perm === 'denied' ? 'Les notifications sont bloquées pour ce site dans les réglages du navigateur.' : perm === 'granted' ? 'Autorisées sur cet ordinateur.' : 'Le navigateur demandera ton autorisation.';
+    cadre(`<div class="page-h"><h2>Réglages</h2><p>Réglages de l’espace professeur, enregistrés sur cet ordinateur.</p></div>
+<div class="card p-reg p-notif-reg"><h3>Nouveaux envois des élèves</h3>
+  <label class="p-check"><input type="checkbox" id="n-actif"${NOTIF.actif ? ' checked' : ''}> Afficher une notification lors de nouveaux envois des élèves sur le Laboratoire</label>
+  <fieldset class="p-notif-opt"${NOTIF.actif ? '' : ' disabled'}>
+    <p class="small muted">Tant que l’espace professeur est ouvert, un encadré apparait en bas à droite avec le prénom de l’élève et ce qu’il a envoyé. Un clic ouvre sa fiche.</p>
+    <label class="field">Vérifier<select id="n-sec">${[[30, 'toutes les 30 secondes'], [60, 'chaque minute'], [120, 'toutes les 2 minutes'], [300, 'toutes les 5 minutes']].map(([v, t]) => `<option value="${v}"${+NOTIF.sec === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+    <div><p class="p-sous-t">Envois à signaler</p>${TYPES_N.map(([k, t]) => `<label class="p-check"><input type="checkbox" data-n-type="${k}"${NOTIF.types[k] !== false ? ' checked' : ''}> ${t}</label>`).join('')}</div>
+    <div><label class="p-check"><input type="checkbox" id="n-nav"${NOTIF.nav && perm === 'granted' ? ' checked' : ''}${perm === 'absent' || perm === 'denied' ? ' disabled' : ''}> Aussi en notification du navigateur quand l’onglet est en arrière-plan</label><p class="small muted p-ind">${etatNav}</p></div>
+    <div class="row"><button class="btn ghost" type="button" data-x="notif-test">Tester l’affichage</button></div>
+  </fieldset>
+</div>
+<div class="card"><h3>Entrainements des élèves</h3><p class="small muted">Le blocage du verso après une réponse fausse («${NB}Il faut lire la correction${NB}») se règle dans les flashcards version prof, onglet Réglages.</p></div>`);
+  }
+  document.addEventListener('change', async ev => {
+    const t = ev.target; if (!t.closest || !t.closest('.p-notif-reg')) return;
+    if (t.id === 'n-actif') { NOTIF.actif = t.checked; garderNotif(); if (NOTIF.actif) demarrerVeille(); else { arreterVeille(); RECUS = []; panneau(); } reglages(); return flash(NOTIF.actif ? 'Notifications activées sur cet ordinateur.' : 'Notifications désactivées.'); }
+    if (t.id === 'n-sec') { NOTIF.sec = +t.value; garderNotif(); return demarrerVeille(); }
+    if (t.dataset.nType) { NOTIF.types[t.dataset.nType] = t.checked; return garderNotif(); }
+    if (t.id === 'n-nav') {
+      if (t.checked && !navOK()) { const r = await Notification.requestPermission().catch(() => 'denied'); if (r !== 'granted') { NOTIF.nav = false; garderNotif(); reglages(); return flash('Le navigateur n’a pas autorisé les notifications.', true); } }
+      NOTIF.nav = t.checked; garderNotif(); return reglages();
+    }
+  });
+
   /* ---------- actions ---------- */
   document.addEventListener('click', async ev => {
     const t = ev.target.closest('[data-o],[data-x]'); if (!t) return;
@@ -3115,7 +3258,11 @@ ${((x.bilan || {}).lots || []).length ? `<table><thead><tr><th>Lot</th><th>Score
     const x = t.dataset.x, c = CL.list.find(z => z.id === clSel);
     if (x === 'flashcards') { ev.preventDefault(); return ouvrirFlashcards(); }
     try {
-      if (x === 'deconnexion') { mdp = ''; try { sessionStorage.removeItem('labo.prof'); } catch (e) { } fetch('/labo/flashcards-prof/?sortir=1').catch(() => { }); return connexion(); }
+      if (x === 'deconnexion') { arreterVeille(); RECUS = []; panneau(); mdp = ''; try { sessionStorage.removeItem('labo.prof'); } catch (e) { } fetch('/labo/flashcards-prof/?sortir=1').catch(() => { }); return connexion(); }
+      if (x === 'notif-fermer') { RECUS = []; return panneau(); }
+      if (x === 'notif-eleve') { const k = t.dataset.cl + '/' + t.dataset.el; RECUS = RECUS.filter(r => r.cl + '/' + r.el !== k); panneau();
+        if (onglet === 'classes') lireForm(); clSel = t.dataset.cl; onglet = 'tdb'; LABO_TDB.vider(); document.querySelectorAll('#p-tabs [data-o]').forEach(b => b.dataset.o === 'tdb' ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); centrerOnglet(); return await LABO_TDB.eleve(ctx, t.dataset.el); }
+      if (x === 'notif-test') { RECUS = RECUS.concat([{ cl: clSel, el: '', prenom: 'Exemple', classe: (CL.list.find(z => z.id === clSel) || {}).nom || 'Classe', ev: { ts: new Date().toISOString(), t: 'bilan', lots: 3 } }]); return panneau(); }
       if (x === 'recharger') { await charger(); return flash('À jour.'); }
       if (x === 'tdb-eleve') return LABO_TDB.eleve(ctx, t.dataset.el);
       if (x === 'tdb-retour') return LABO_TDB.classe(ctx);
