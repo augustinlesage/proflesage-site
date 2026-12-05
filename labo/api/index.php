@@ -409,6 +409,29 @@ function prof(string $action, array $body): void {
       repondre(['plans' => $L]);
     });
   }
+  /* notification des nouveaux envois (Augustin, 05/12/2026) : événements du journal de toutes les classes postérieurs à « depuis ».
+     Sans « depuis », renvoie seulement l'heure du serveur (point de départ, rien d'ancien n'est signalé). */
+  if ($action === 'nouveautes') {
+    $now = maintenant(); $depuis = (string) ($body['depuis'] ?? '');
+    if (!preg_match('/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/', $depuis)) repondre(['maintenant' => $now, 'envois' => []]);
+    $seuil = strtotime($depuis) - 5; $noms = []; $out = [];
+    foreach (classes()['list'] as $c) foreach ($c['eleves'] as $e) $noms[$c['id']][$e['id']] = [$c['nom'], $e['prenom']];
+    foreach (glob(chemin('journal/*/*.jsonl')) ?: [] as $f) {
+      if (@filemtime($f) < $seuil) continue;
+      $cl = basename(dirname($f)); $el = basename($f, '.jsonl'); if (!isset($noms[$cl][$el])) continue;
+      $h = @fopen($f, 'rb'); if (!$h) continue; $t = (int) @filesize($f); if ($t > 65536) fseek($h, $t - 65536); $txt = (string) stream_get_contents($h); fclose($h);
+      foreach (explode("\n", $txt) as $l) {
+        $v = json_decode($l, true); if (!is_array($v) || !is_string($v['ts'] ?? null) || strcmp($v['ts'], $depuis) <= 0 || !empty($v['import'])) continue;
+        $ty = $v['t'] ?? '';
+        if ($ty === 'etape' && empty($v['done']) && !preg_match('/:[cd]$/', (string) ($v['id'] ?? ''))) continue;
+        if ($ty === 'ceinture' && ($v['etat'] ?? '') !== 'reussie') continue;
+        if (!in_array($ty, ['serie', 'test', 'ceinture', 'etape', 'diagnostic', 'explique', 'exercice', 'lecon', 'bilan'], true)) continue;
+        $out[] = ['cl' => $cl, 'el' => $el, 'classe' => $noms[$cl][$el][0], 'prenom' => $noms[$cl][$el][1], 'ev' => $v];
+      }
+    }
+    usort($out, fn($a, $b) => strcmp($a['ev']['ts'], $b['ev']['ts']));
+    repondre(['maintenant' => $now, 'envois' => array_slice($out, -100)]);
+  }
   if ($action === 'classes') repondre(classes());
   if ($action === 'reglages') repondre(majReglages($body));
   if ($action === 'enregistrer-classes') {
