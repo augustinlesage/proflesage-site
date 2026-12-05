@@ -33919,7 +33919,7 @@ ${erreursClasse(CACHE.data.eleves)}`);
     if (typeof LABO_BILANS === 'undefined' || !window.LABO_BILANS_REF) return '';
     const x = ((CACHE.data || {}).eleves || []).find(y => y.el === id); if (!x) return '';
     const L = (x.etat || {}).labo || {}, B = LABO_BILANS.calc(L.parcours, LABO_BILANS_REF, L.niveau);
-    return `<div class="card tb-bil-h"><h3>Mes bilans</h3><p class="small muted">La même vue que dans l’espace de l’élève (menu du prénom). Code secret${NB}: ${BCODE[x.bcode || '']}.${x.bcode === 'perso' ? ` <button class="btn ghost small" type="button" data-x="tdb-reinit-bilans" data-el="${esc(id)}">Code oublié</button>` : ''}</p></div>${LABO_BILANS.html(B, { prof: true })}`;
+    return `<div class="card tb-bil-h"><h3>Mes bilans</h3><p class="small muted">La même vue que dans l’espace personnel de l’élève. Code secret${NB}: ${BCODE[x.bcode || '']}.${x.bcode === 'perso' ? ` <button class="btn ghost small" type="button" data-x="tdb-reinit-bilans" data-el="${esc(id)}">Code oublié</button>` : ''}</p></div>${LABO_BILANS.html(B, { prof: true })}`;
   }
   function erreursClasse(L) {
     if (typeof LABO_BILANS === 'undefined' || !window.LABO_BILANS_REF) return '';
