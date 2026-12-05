@@ -574,7 +574,7 @@ footer.pied{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);co
   <div class="carte"><i data-ico="main"></i><h4>Les délégués</h4><p>Élus par la classe, ils la représentent au conseil de classe et font le lien avec les adultes.</p></div>
   <div class="carte"><i data-ico="cocher"></i><h4>Les responsabilités</h4><p>Chacun a un rôle dans la classe, qui change au cours de l’année.</p></div>
 </div>
-<p class="note-bas" data-prof>Voir <a href="#p-ma-classe-vie-de-classe--sequences">le programme des heures de vie de classe</a> et <a href="#p-ma-classe-vie-de-classe--responsabilites">les responsabilités</a>.</p>
+<p class="note-bas">Voir <a href="#p-ma-classe-vie-de-classe--sequences">le programme des heures de vie de classe</a> et <a href="#p-ma-classe-vie-de-classe--responsabilites">les responsabilités</a>.</p>
 </template>
 
 <template data-page="p-ma-classe-vie-de-classe--sequences">
@@ -793,8 +793,8 @@ var BADGES_CAHIER = {"cats":["Travail","Participation","Coopération","Responsab
 	- Légende | Le code de pictogrammes
 - Rentrée | Accueil et séquences de rentrée
 - Vie de classe | Délégués, professeur principal
-	- Séquences [prof]
-	- Responsabilités [prof]
+	- Séquences [contenu prof]
+	- Responsabilités [contenu prof]
 	- Orientation
 	- Ressources
 - Parents | Pronote, réunions des parents, sorties
@@ -923,7 +923,7 @@ const COULEURS = ["ardoise","bois","terracotta","violet","sarcelle","bleu","vert
 const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 
-/* Lecture du fichier texte : « # Rubrique | couleur », « - Page | description | lien », tabulation = sous-page, [prof], « > » = note */
+/* Lecture du fichier texte : « # Rubrique | couleur », « - Page | description | lien », tabulation = sous-page, [prof] (page cachée), [contenu prof] (onglet visible, contenu réservé), « > » = note */
 function lirePlan(txt){
   const rubs = []; let bas = null, rub = null, pile = [];
   for(const brute of txt.split(/\r?\n/)){
@@ -939,9 +939,9 @@ function lirePlan(txt){
     if(!rub || l.startsWith(">")) continue;
     if(l.startsWith("- ")){
       const parts = l.slice(2).split("|").map(s=>s.trim());
-      let t = parts[0], prof = /\[prof\]/i.test(t), connecte = t.startsWith("*");
-      t = t.replace(/^\*\s*/,"").replace(/\s*\[prof\]\s*/i,"").trim();
-      const it = {t, d:parts[1]||"", url:parts[2]||"", prof, connecte, enfants:[]};
+      let t = parts[0], prof = /\[prof\]/i.test(t), profContenu = /\[contenu prof\]/i.test(t), connecte = t.startsWith("*");
+      t = t.replace(/^\*\s*/,"").replace(/\s*\[(contenu )?prof\]\s*/i,"").trim();
+      const it = {t, d:parts[1]||"", url:parts[2]||"", prof, profContenu, connecte, enfants:[]};
       pile.length = Math.min(pile.length, ind);
       const parent = ind>0 ? pile[ind-1] : null;
       (parent ? parent.enfants : rub.items).push(it);
@@ -1083,7 +1083,7 @@ function ficheRub(r, detail){
     const enf = i.enfants.filter(e=>detail || visible(e));
     return '<li><i class="pt '+(h||(i.vue&&aContenu(i))?'on':'off')+'"></i><div>'+
       (h?'<a href="'+esc(h)+'"'+cible(i)+'>'+esc(i.t)+'</a>':'<a href="#'+i.vue+'" style="font-weight:400;text-decoration:none">'+esc(i.t)+'</a>')+
-      (i.prof?'<span class="prof">enseignant</span>':i.connecte?'<span class="cadenas">connexion</span>':'')+
+      (i.prof||i.profContenu?'<span class="prof">enseignant</span>':i.connecte?'<span class="cadenas">connexion</span>':'')+
       (detail && i.d?'<small>'+esc(i.d)+'</small>':'')+
       (detail && enf.length?'<ul>'+enf.map(ligne).join("")+'</ul>':'')+'</div></li>';
   };
@@ -1130,6 +1130,7 @@ function vuePage(v){
     h += '<nav class="onglets" aria-label="Sous-pages"><a href="#'+it.vue+'"'+(actif?'':' aria-current="page"')+'>Présentation</a>'+
       ongl.map(e=>'<a href="#'+e.vue+'"'+(e===actif?' aria-current="page"':'')+'>'+esc(e.t)+'</a>').join("")+'</nav>';
   }
+  if(actif && actif.profContenu && !PROF) return h+'<div class="vide"><b>Contenu réservé</b>Le contenu de cet onglet est réservé à l’enseignant pour l’instant.</div></div>'+pied();
   const tpl = document.querySelector('template[data-page="'+qui.vue+'"]');
   let corps = tpl ? tpl.innerHTML : "";
   if(tpl && !PROF && tpl.content.querySelector("[data-prof]")){ const d = document.createElement("div"); d.appendChild(tpl.content.cloneNode(true)); d.querySelectorAll("[data-prof]").forEach(n=>n.remove()); corps = d.innerHTML; }
