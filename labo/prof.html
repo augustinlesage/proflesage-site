@@ -829,6 +829,86 @@ html.dys .memos-g>.memos-toc b{display:none}
 html.dys .memos-g>.memos-toc button{border:2px solid var(--ink);border-radius:999px;padding:4px 12px}
 html.dys .memos .tw table,html.dys .memos .tw tbody,html.dys .memos .tw tr,html.dys .memos .tw td{display:block;width:auto}html.dys .memos .tw tr:first-child{display:none}html.dys .memos .tw tr{border-top:1px solid var(--line);padding:8px 10px}html.dys .memos .tw tr:nth-child(2){border-top:0}html.dys .memos .tw td{border:0!important;padding:2px 0;background:transparent!important}html.dys .memos .tw td[data-l]:not(:first-of-type)::before{content:attr(data-l);display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:4px}html.dys .memos .tw td:first-of-type{font-size:1rem}html.dys .memos .tw th.lgrp{display:block;width:auto;padding:6px 10px;text-align:left;border:0;border-bottom:1px solid var(--clay);margin:-8px -10px 8px}html.dys .memos .tw th.lgrp span{writing-mode:horizontal-tb;transform:none}html.dys .memos .tw tr.lgrp-debut{border-top:2px solid var(--clay)}html.dys .memos .tw tr.lgrp-debut>*{border-top:0}html.dys .memos .tw tr:nth-child(even){background:color-mix(in srgb,var(--soft) 22%,var(--sheet))}
 
+/* ---------- Atelier de calligraphie (05/12/2026) : atelier.js ---------- */
+.calli{display:flex;flex-direction:column;gap:16px}
+.calli h4{margin:12px 0 4px;font-size:.95rem}
+.calli-carte{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;margin:4px 0 2px}
+.calli-carte:hover{border-color:var(--mod)}
+.calli-ct{display:flex;flex-direction:column;gap:4px;min-width:0}
+.calli-ct .pill{align-self:flex-start}
+.calli-med{flex:none;display:flex;color:var(--icon)}
+.calli-med .bg-svg.verrou{opacity:.75}
+.calli-prog{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.calli-prog .prog{flex:1;min-width:120px;max-width:260px;height:8px;border-radius:999px;background:var(--soft);overflow:hidden;display:block}
+.calli-prog .prog>div{height:100%;background:var(--mod)}
+.calli-badge{display:flex;gap:16px;align-items:flex-start}
+.calli-badge>div{display:flex;flex-direction:column;gap:8px;min-width:0}
+.calli-badge h3{margin:0}
+.calli-etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.calli-et h3{display:flex;align-items:center;gap:8px}
+.calli-et .tnum{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--mod-soft);color:var(--mod);font-size:.82rem;font-weight:700}
+.calli-et ol{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.calli-et a{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 8px;border-radius:9px;text-decoration:none}
+.calli-et a:hover{background:var(--mod-soft)}
+.calli-etat{flex:none;white-space:nowrap}
+.calli-cours ul,.calli-cours ol{margin:4px 0 8px;padding-left:20px}
+.calli-cours li{margin:3px 0}
+.calli-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.calli-ck{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.calli-ck input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:var(--mod)}
+.calli-defi{border-style:dashed}
+.calli-nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+/* réglure Seyès */
+svg.seyes{display:block;width:100%;height:auto;background:#fff;border-radius:6px;margin:6px 0}
+.seyes .sy-l{stroke:#b9d3ee;stroke-width:.12}
+.seyes .sy-f{stroke:#7fa8d8;stroke-width:.22}
+.seyes .sy-v{stroke:#d7c3e6;stroke-width:.14}
+.seyes .sy-m{stroke:#e08a8a;stroke-width:.3}
+.seyes .sy-t{font-family:"Playwrite FR Moderne","Segoe Script",cursive;fill:#2b3350}
+.seyes .sy-g{fill:#b5bac6}
+/* outils */
+.calli-chrono{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
+.calli-chrono .cc-t{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.5rem;min-width:3.2em}
+.calli-lis{margin:6px 0}
+.calli-lis .pill{cursor:pointer;font:inherit;font-size:.8rem}
+.calli-cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.calli-cmp>div{background:var(--mod-soft);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column}
+.calli-cmp p{grid-column:1/-1;margin:0}
+.calli-nb{margin:6px 0 14px}
+.calli-nb input{width:5em;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);color:var(--ink);font:inherit}
+.calli-phrase{font-size:1.35rem;margin:6px 0 2px}
+button.lien{background:none;border:0;padding:0;color:var(--mod);text-decoration:underline;cursor:pointer;font-size:inherit}
+.calli-mot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:8px 0;border-bottom:1px solid var(--line)}
+.calli-mot .cm-mod{font-size:1.45rem;min-width:7.5em;color:var(--ink)}
+.calli-mot .cm-l{display:flex;align-items:center;font-size:1.25rem;font-weight:600;letter-spacing:.02em}
+.calli-mot .cm-g{width:22px;height:34px;margin:0 1px;border:1px dashed var(--line);border-radius:6px;background:transparent;cursor:pointer;padding:0;position:relative}
+.calli-mot .cm-g.on{background:var(--mod);border-color:var(--mod)}
+.calli-mot .cm-g.on::after{content:"";position:absolute;left:50%;top:6px;bottom:6px;border-left:2px solid var(--sheet)}
+.calli-mot.ok .cm-l{color:#2f6b3c}
+.calli-mot.ko .cm-l{color:var(--brick)}
+.calli-mot .cm-g.bon{border:2px solid #3b9a5a}
+.calli-mot .cm-g:disabled{cursor:default}
+.calli-fl-ch{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.calli-fl-z{min-height:86px;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--mod-soft);border-radius:12px;padding:16px;margin:8px 0;font-size:1.6rem}
+.calli-txt{font-size:1.2rem;line-height:1.8;margin:8px 0;padding:10px 14px;border-left:3px solid var(--mod);background:var(--paper);border-radius:0 8px 8px 0}
+.calli-textes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.calli-textes figure{margin:0;padding:12px 14px;background:var(--paper);border-radius:10px}
+.calli-textes blockquote{margin:0 0 6px;font-size:1.02rem;line-height:1.9}
+html.dys .calli-carte .calli-med,html.dys .calli-badge .calli-med{display:none}
+html.dys .calli-defi{border-style:solid}
+/* feuille à imprimer (Imprimer la feuille d'entrainement) */
+#calli-print{display:none}
+@media print{
+  html.calli-imprime body>*:not(#calli-print){display:none!important}
+  html.calli-imprime #calli-print{display:block;color:#222;font:11pt/1.35 system-ui,sans-serif}
+  html.calli-imprime,html.calli-imprime body{background:#fff!important}
+  #calli-print .cp-h{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #999;padding-bottom:3mm;margin-bottom:2mm}
+  #calli-print .cp-c{margin:0 0 2mm;font-size:9.5pt;color:#444}
+  #calli-print .cp-p{margin:2mm 0 0;font-size:8pt;color:#777;text-align:center}
+  #calli-print svg.seyes{width:180mm;margin:0 auto;break-inside:avoid;border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{size:A4;margin:12mm 15mm}
+}
+
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
 .arr-card{display:flex;flex-direction:column;gap:12px;max-width:420px}
@@ -1634,6 +1714,16 @@ const CONSEILS = {
     (Array.isArray(a) ? a : []).concat(Array.isArray(b) ? b : []).forEach(h => { if (!h || typeof h !== 'object') return; const c = [h.pid, h.k, h.date, h.ok].join('|'); if (!vu.has(c)) { vu.add(c); L.push(h); } });
     return L.sort((x, y) => jour(x.date) - jour(y.date)).slice(-30);
   }
+  /* atelier de calligraphie (05/12/2026) : cases, défis et stations réunis ; records : le plus grand ; date de fin : la première */
+  function calli(a, b) {
+    a = obj(a); b = obj(b); if (!Object.keys(a).length) return b; if (!Object.keys(b).length) return a;
+    const r = Object.assign({}, a, b, { c: Object.assign({}, obj(a.c), obj(b.c)), d: Object.assign({}, obj(b.d), obj(a.d)), f: Object.assign({}, obj(b.f), obj(a.f)), rec: Object.assign({}, obj(a.rec), obj(b.rec)) });
+    ['minute', 'phraseMax', 'sauts'].forEach(k => { const v = Math.max(+obj(a.rec)[k] || 0, +obj(b.rec)[k] || 0); if (v) r.rec[k] = v; });
+    if (a.fini || b.fini) r.fini = a.fini && b.fini ? (jour(a.fini) <= jour(b.fini) ? a.fini : b.fini) : a.fini || b.fini;
+    return r;
+  }
+  /* exercices et leçons : par clé, celui qui est terminé, sinon le plus récent */
+  function exos(a, b) { const r = Object.assign({}, obj(a)); for (const [k, s] of Object.entries(obj(b))) { const v = r[k]; if (!v || !(obj(v).done && !obj(s).done)) r[k] = s; } return r; }
   function fusion(A, B) {
     A = obj(A); B = obj(B);
     const la = obj(A.labo), lb = obj(B.labo), fa = obj(A.fc), fb = obj(B.fc);
@@ -1642,6 +1732,8 @@ const CONSEILS = {
       ceintures: ceintures(la.ceintures, lb.ceintures),
       parcours: Object.assign({}, pa, pb, { prog: prog(pa.prog, pb.prog), diag: Object.assign({}, obj(pa.diag), obj(pb.diag)), sortie: Object.assign({}, obj(pa.sortie), obj(pb.sortie)), err: errs(pa.err, pb.err), diagH: diagH(pa.diagH, pb.diagH), chrono: maxi(pa.chrono, pb.chrono), temps: maxi(pa.temps, pb.temps), textes: Object.assign({}, obj(pa.textes), obj(pb.textes)), last: pb.last || pa.last || null })
     });
+    if (la.calli || lb.calli) labo.calli = calli(la.calli, lb.calli);
+    if (la.exercices || lb.exercices) labo.exercices = exos(la.exercices, lb.exercices);
     const fc = Object.assign({}, fa, fb, { res: res(fa.res, fb.res) });
     if (fa.test && (!fb.test || jour(fa.test.date) > jour(fb.test.date))) fc.test = fa.test; /* le test le plus récent */
     return { labo, fc };

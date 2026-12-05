@@ -183,7 +183,19 @@ function fusion($A, $B): array {
   /* chronomètre des parcours (23/11/2026) : secondes par étape et par jour, le plus grand des deux */
   $maxi = function ($a, $b) { $r = objA($a); foreach (objA($b) as $k => $v) if (!isset($r[$k]) || (float) $r[$k] < (float) $v) $r[$k] = (float) $v; return $r ?: new stdClass(); };
   $labo['parcours'] = array_merge($pa, $pb, ['prog' => $P ?: new stdClass(), 'diag' => (array_merge(objA($pa['diag'] ?? []), objA($pb['diag'] ?? [])) ?: new stdClass()), 'sortie' => (array_merge(objA($pa['sortie'] ?? []), objA($pb['sortie'] ?? [])) ?: new stdClass()), 'err' => $E ?: new stdClass(), 'diagH' => array_slice($H, -30), 'chrono' => $maxi($pa['chrono'] ?? [], $pb['chrono'] ?? []), 'temps' => $maxi($pa['temps'] ?? [], $pb['temps'] ?? []), 'textes' => (array_merge(objA($pa['textes'] ?? []), objA($pb['textes'] ?? [])) ?: new stdClass()), 'last' => $pb['last'] ?? ($pa['last'] ?? null)]);
-  foreach (['exercices', 'lecons'] as $k) if (isset($la[$k]) || isset($lb[$k])) $labo[$k] = array_merge(objA($la[$k] ?? []), objA($lb[$k] ?? [])) ?: new stdClass();
+  foreach (['exercices', 'lecons'] as $k) if (isset($la[$k]) || isset($lb[$k])) { $r = objA($la[$k] ?? []);
+    foreach (objA($lb[$k] ?? []) as $i => $s) { $v = $r[$i] ?? null; if (!$v || !(!empty(objA($v)['done']) && empty(objA($s)['done']))) $r[$i] = $s; }
+    $labo[$k] = $r ?: new stdClass(); }
+  /* atelier de calligraphie (05/12/2026) : même réunion que merge.js calli() */
+  if (isset($la['calli']) || isset($lb['calli'])) { $a = objA($la['calli'] ?? []); $b = objA($lb['calli'] ?? []);
+    if (!$a || !$b) $labo['calli'] = ($a ?: $b) ?: new stdClass();
+    else { $r = array_merge($a, $b); $r['c'] = array_merge(objA($a['c'] ?? []), objA($b['c'] ?? [])) ?: new stdClass();
+      foreach (['d', 'f'] as $k) $r[$k] = array_merge(objA($b[$k] ?? []), objA($a[$k] ?? [])) ?: new stdClass();
+      $r['rec'] = array_merge(objA($a['rec'] ?? []), objA($b['rec'] ?? []));
+      foreach (['minute', 'phraseMax', 'sauts'] as $k) { $v = max((float) (objA($a['rec'] ?? [])[$k] ?? 0), (float) (objA($b['rec'] ?? [])[$k] ?? 0)); if ($v) $r['rec'][$k] = $v; }
+      $r['rec'] = $r['rec'] ?: new stdClass();
+      $x1 = $a['fini'] ?? ''; $x2 = $b['fini'] ?? ''; if ($x1 || $x2) $r['fini'] = $x1 && $x2 ? (jourFr($x1) <= jourFr($x2) ? $x1 : $x2) : ($x1 ?: $x2);
+      $labo['calli'] = $r; } }
   $R = objA($fa['res'] ?? []);
   foreach (objA($fb['res'] ?? []) as $k => $s) { $v = $R[$k] ?? null; if (!$v || plusRecent($s, $v)) $R[$k] = $s; }
   $fc = array_merge($fa, $fb); $fc['res'] = $R ?: new stdClass();
@@ -719,8 +731,10 @@ function eleveCahier(array $c, array $e, string $niv): array {
   if (!$t1 && !empty($etat['fc']['test']['date'])) $t1 = dateFrMidi($etat['fc']['test']['date']);
   $B = datesBadges($chrono, $cein, $niv, $t1);
   rsort($dates);
+  /* atelier de calligraphie terminé (05/12/2026) : le Cahier de suivi donne alors le badge « Belle écriture » (f-ecriture) */
+  $at = []; if (($d = dateFrMidi(objA($etat['labo']['calli'] ?? [])['fini'] ?? ''))) $at['calligraphie'] = jourCle($d);
   return ['cl' => $c['id'], 'classe' => $c['nom'], 'el' => $e['id'], 'prenom' => $e['prenom'],
-    'badges' => (object) array_map('jourCle', $B), 'ceintures' => (object) $ceintures,
+    'badges' => (object) array_map('jourCle', $B), 'ceintures' => (object) $ceintures, 'ateliers' => (object) $at,
     'stats' => ['temps' => (int) round($tempsTotal / 60), 'series' => $nOk, 'reussite' => $nC ? (int) round($sP / $nC) : null, 'derniere' => $dates ? jourCle($dates[0]) : '']];
 }
 function pourCahier(): array {
@@ -820,8 +834,20 @@ function comportPropre($k): ?array {
 function badgesEleve(string $cl, string $el): array {
   $c = classeParId($cl); $e = eleveDe($c, $el); if (!$c || !$e) return ['labo' => new stdClass(), 'cahier' => null];
   $niv = preg_match('/([3456])/', (string) $c['nom'], $m) ? $m[1] : '';
-  $x = eleveCahier($c, $e, $niv); $C = lireJ('cahier-badges.json', []);
-  return ['labo' => $x['badges'], 'stats' => $x['stats'], 'cahier' => $C['eleves'][$el] ?? null, 'cahierDate' => $C['date'] ?? null, 'cahierCatalogue' => $C['catalogue'] ?? null];
+  $x = eleveCahier($c, $e, $niv); $C = lireJ('cahier-badges.json', []); $moi = $C['eleves'][$el] ?? null;
+  /* atelier de calligraphie terminé : « Belle écriture » s'affiche tout de suite, avant que le Cahier ne l'enregistre */
+  $fin = ((array) $x['ateliers'])['calligraphie'] ?? '';
+  if ($fin) {
+    $moi = is_array($moi) ? $moi : ['n' => 0, 'dif' => 0, 'badges' => [], 'trophees' => []];
+    $deja = false; foreach (($moi['badges'] ?? []) as $b) if (($b['id'] ?? '') === 'f-ecriture') $deja = true;
+    if (!$deja) {
+      $modele = ['id' => 'f-ecriture', 'lib' => 'Belle écriture', 'desc' => 'Une écriture soignée et lisible', 'cat' => 'Français', 'forme' => 'hexagone', 'coul' => 'ciel',
+        'ico' => '<path d="M13 21h8"/><path d="m15 5 4 4"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>', 'emoji' => ''];
+      foreach ((($C['catalogue'] ?? [])['badges'] ?? []) as $b) if (($b['id'] ?? '') === 'f-ecriture') $modele = $b;
+      $moi['badges'][] = array_merge($modele, ['date' => $fin, 'n' => 1]); $moi['n'] = (int) ($moi['n'] ?? 0) + 1; $moi['dif'] = (int) ($moi['dif'] ?? 0) + 1;
+    }
+  }
+  return ['labo' => $x['badges'], 'stats' => $x['stats'], 'cahier' => $moi, 'cahierDate' => $C['date'] ?? null, 'cahierCatalogue' => $C['catalogue'] ?? null];
 }
 
 /* ---------------------------- connecteur MCP pour le Cahier de suivi ----------------------------
