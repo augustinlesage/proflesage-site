@@ -1481,6 +1481,8 @@ body.eleve{min-height:100%;-webkit-tap-highlight-color:transparent}
 .el-rtitle{min-width:0;flex:1;text-align:center;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .el-icon{border:1px solid var(--line);background:var(--panel);border-radius:999px;min-width:44px;height:44px;font-size:18px;cursor:pointer;padding:0 10px}
 .el-leg span{font-size:14px}
+.el-ecoute{display:inline-flex;align-items:center;justify-content:center;gap:2px;color:var(--icon)}.el-ecoute span{font-size:14px;color:var(--ink)}.el-ecoute[hidden]{display:none}
+.el-ecoute.lit{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}.el-ecoute.lit span{color:var(--acc-ink)} /* lecture en cours : un second appui arrête */
 .el-prog{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin:10px 0 4px}
 .el-prog>div{height:100%;width:0;background:var(--clay);transition:width .3s}
 .el-rcount{text-align:center;font-size:14px;color:var(--muted)}
@@ -1512,7 +1514,7 @@ body.eleve{min-height:100%;-webkit-tap-highlight-color:transparent}
   .el-tile{padding:8px;border-radius:12px}
   .el-thumb{min-height:80px}
   .el-tname{font-size:14px}
-  .el-leg span{display:none}
+  .el-leg span,.el-ecoute span{display:none}
   .el-big{font-size:16px;padding:12px 14px}
 }
 /* téléphone en portrait : les cartes paysage sont petites */
@@ -1939,6 +1941,7 @@ summary{cursor:pointer;font-weight:600}
 .study-card{width:100%;cursor:pointer;user-select:none}
 .study-bar{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
 .study-bar .spacer{flex:1}
+.st-ecoute{display:inline-flex;align-items:center;gap:6px}.st-ecoute[hidden]{display:none}.st-ecoute svg{color:var(--icon)}.st-ecoute.lit{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}.st-ecoute.lit svg{color:var(--acc-ink)}
 .study-verdict{min-height:30px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:15px}
 /* Réponses cliquables (prof + élèves) : choix du recto, puis correction */
 .fc-pick{cursor:pointer;outline:0 solid transparent;outline-offset:3px;border-radius:8px;transition:outline-color .12s,transform .12s,opacity .2s}
@@ -9022,7 +9025,7 @@ function openModal({ title, body, foot = '', wide = false, cls = '' }) {
   $('#modal-root').appendChild(m);
   return m;
 }
-function closeModal() { $('#modal-root').innerHTML = ''; document.onkeydown = null; }
+function closeModal() { $('#modal-root').innerHTML = ''; document.onkeydown = null; LIRE.stop(); }
 function confirmBox(msg, okLabel = 'Confirmer', danger = true) {
   return new Promise(res => {
     const m = openModal({ title: 'Confirmation', body: `<p>${msg}</p>`, foot: `<button class="btn" data-close>Annuler</button><button class="btn ${danger ? 'danger' : 'primary'}" id="cf-ok">${okLabel}</button>` });
@@ -9394,16 +9397,21 @@ async function regAppel(body) {
   return d;
 }
 function renderReglages(msg, bad) {
-  const NBs = '\u202f', g = regSrv || { lireCorrection: true, lireSec: 2 };
+  const NBs = '\u202f', g = regSrv || { lireCorrection: true, lireSec: 2, ecoute: true }, dis = REG_URL && regSrv ? '' : ' disabled';
   $('#main').innerHTML = `<div class="res-page reg-page">
     <div class="deck-head"><div class="deck-title"><div class="res-kicker">Réglages</div><h1>Réglages des élèves</h1><div class="muted">Ils s’appliquent à tous les élèves, dans les flashcards du Laboratoire (proflesage.fr).</div></div></div>
     <section class="res-group"><h2>Lire la correction</h2>
       <p class="muted">Après une réponse fausse (mauvais choix, mauvaise réponse écrite ou «${NBs}Je ne sais pas${NBs}»), la carte reste sur la correction avec le message «${NBs}Il faut lire la correction.${NBs}» avant de pouvoir passer à la suivante.</p>
       ${REG_URL ? '' : '<p class="warn-note">Ces réglages ne s’enregistrent que dans la version prof en ligne (Laboratoire, espace professeur, onglet «\u202fFlashcards (version prof)\u202f»).</p>'}
+      <div class="reg-form">
+        <label class="reg-check"><input type="checkbox" id="reg-lire" form="reg-form"${g.lireCorrection ? ' checked' : ''}${dis}> Bloquer la carte après une réponse fausse</label>
+        <label class="field reg-sec">Durée du blocage<span class="reg-inline"><input type="number" id="reg-sec" form="reg-form" min="1" max="30" step="1" value="${g.lireSec}"${dis}> secondes</span></label>
+      </div></section>
+    <section class="res-group"><h2>Écouter l’exemple</h2>
+      <p class="muted">Un bouton «${NBs}Écouter${NBs}» lit à voix haute l’exemple du recto (phrase, texte ou mot), avec la synthèse vocale de l’appareil. La réponse n’est jamais lue${NBs}; un trou est lu comme un silence. Pour les dictées, le texte est lu en entier, comme une dictée en classe.</p>
       <form class="reg-form" id="reg-form">
-        <label class="reg-check"><input type="checkbox" id="reg-lire"${g.lireCorrection ? ' checked' : ''}${REG_URL && regSrv ? '' : ' disabled'}> Bloquer la carte après une réponse fausse</label>
-        <label class="field reg-sec">Durée du blocage<span class="reg-inline"><input type="number" id="reg-sec" min="1" max="30" step="1" value="${g.lireSec}"${REG_URL && regSrv ? '' : ' disabled'}> secondes</span></label>
-        <div><button class="btn" type="submit"${REG_URL && regSrv ? '' : ' disabled'}>Enregistrer</button></div>
+        <label class="reg-check"><input type="checkbox" id="reg-ecoute"${g.ecoute !== false ? ' checked' : ''}${dis}> Afficher le bouton «${NBs}Écouter${NBs}» pendant les révisions</label>
+        <div><button class="btn" type="submit"${dis}>Enregistrer</button></div>
         <p class="reg-msg${bad ? ' bad' : ''}" id="reg-msg" role="status">${msg || ''}</p>
       </form></section>
   </div>`;
@@ -9411,7 +9419,7 @@ function renderReglages(msg, bad) {
     e.preventDefault();
     const sec = Math.round(+$('#reg-sec').value);
     if (!(sec >= 1 && sec <= 30)) return renderReglages('La durée doit être comprise entre 1 et 30\u202fsecondes.', true);
-    try { regSrv = await regAppel({ lireCorrection: $('#reg-lire').checked, lireSec: sec }); renderReglages('Enregistré. Les élèves l’auront à la prochaine ouverture d’un lot.'); }
+    try { regSrv = await regAppel({ lireCorrection: $('#reg-lire').checked, lireSec: sec, ecoute: $('#reg-ecoute').checked }); renderReglages('Enregistré. Les élèves l’auront à la prochaine ouverture d’un lot.'); }
     catch (err) { renderReglages(err.message, true); }
   });
   if (REG_URL && !regSrv) regAppel().then(d => { regSrv = d; if (showRes === 'reglages') renderReglages(); }).catch(err => { if (showRes === 'reglages') renderReglages(err.message, true); });
@@ -10541,9 +10549,70 @@ const CJ1 = (() => {
   return { able, draw, label, mark };
 })();
 
+/* ---------- Écouter le recto (05/12/2026, Augustin : « la synthèse vocale pour lire l’exemple au recto des cartes ») ----------
+   Synthèse vocale du navigateur, voix française, comme les boutons « Écouter » du Laboratoire. On ne lit que l’exemple du recto
+   (phrase, texte, mot, verbe et temps), jamais la réponse : consignes, étoiles, lettres des choix, sources et verso sont laissés de côté.
+   Un trou (… ou case vide) est lu comme un silence. Dictées : le texte complet est lu, comme une dictée en classe (le son ne dit pas
+   l’orthographe). Rien ne s’affiche si le navigateur ne sait pas lire ou si la carte n’a pas de texte (horloge, dominos, virelangues). */
+const LIRE = (() => {
+  const OK = typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
+  let voix = null, tour = 0, fin = null;
+  const choisir = () => { const v = OK ? speechSynthesis.getVoices() : []; voix = v.find(x => /^fr[-_]FR/i.test(x.lang)) || v.find(x => /^fr/i.test(x.lang)) || null; };
+  if (OK) { choisir(); if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', choisir); }
+  const TROU = '\u0001';
+  /* l’exemple, selon le modèle de carte (le premier trouvé et ceux qui ne sont pas dedans) */
+  const SEL = '.fc-q, .cj-q, .ps-tag, .ps-pers, .lia-p, .fn-phrase, .dc-txt, .su-res, .su-opts, .nd-phrase, .ap-phrase, .pp-phrase, .vp-phrase, .nl-phrase, .rw-txt, .vs-phrase, .bv-ctx, .bv-ext, .voc-q, .voc-w, .mem-txt, .dmf-mot';
+  const OTE = '.fn-l, .er-b, .fc-stars, .nd-stars, .fc-pick-mark, .ty-form, svg, [hidden], .dc-count, .bv-src';
+  function morceaux(fc, c, d) {
+    if (!fc) return [];
+    /* dictée (pas les variantes « passé simple » ni « quelle suite ») : le texte corrigé, lu d’un trait */
+    if (isDICT(d) && !d.dictKind && c && c.kind !== 'cover') { const t = document.createElement('div'); t.innerHTML = backHTML(c, d); fc = t.querySelector('.fc') || t; }
+    const els = [...fc.querySelectorAll(SEL)].filter((e, i, a) => !a.some(o => o !== e && o.contains(e)));
+    const parts = els.map(e => {
+      const x = e.cloneNode(true);
+      x.querySelectorAll(OTE).forEach(n => n.remove());
+      x.querySelectorAll('.dc-gap, input').forEach(n => n.replaceWith(TROU));
+      x.querySelectorAll('.su-l').forEach(n => { n.textContent = n.textContent + '. '; });
+      x.querySelectorAll('br, div, li, p, .su-opt').forEach(n => n.append(' '));
+      return x.textContent;
+    });
+    /* « … » est un trou, sauf dans les lots de vocabulaire (adeo… ut) ; « […] » (coupe dans une citation) n’est pas lu */
+    let t = parts.join('. ').replace(/[[(]\s*(?:…|\.{3})\s*[\])]/g, ' ');
+    if (!isVOC(d)) t = t.replace(/\.{2,}|…|_{2,}/g, TROU);
+    t = t.replace(/→/g, ' devient ').replace(/\s*\/\s*(?=\S)/g, ', ').replace(/\s*·\s*/g, ', ').replace(/[«»]/g, ' ').replace(/\s+/g, ' ').replace(/\s*,(\s*,)+/g, ',').replace(/\s+([,.])/g, '$1');
+    return t.split(TROU).map(s => s.replace(/^[\s.,;:]+(?=\S)/, '').replace(/\s*([.!?])\s*\./g, '$1').trim()).filter(s => /[\p{L}\p{N}]/u.test(s));
+  }
+  function stop() { tour++; if (OK) speechSynthesis.cancel(); if (fin) { const f = fin; fin = null; f(); } }
+  /* lit les morceaux un à un, avec un silence entre eux (le trou) ; quand = rappelé à la fin ou à l’arrêt */
+  function lire(m, quand, lent) {
+    stop(); if (!OK || !m.length) return quand && quand();
+    const t = ++tour; fin = quand || null; let i = 0;
+    const fini = () => { if (t !== tour) return; const f = fin; fin = null; if (f) f(); };
+    const suite = () => {
+      if (t !== tour) return; if (i >= m.length) return fini();
+      const u = new SpeechSynthesisUtterance(m[i++]); u.lang = 'fr-FR'; if (voix) u.voice = voix; u.rate = lent ? .8 : .9;
+      u.onend = () => { if (t === tour) setTimeout(suite, i < m.length ? 900 : 0); }; u.onerror = fini;
+      speechSynthesis.speak(u);
+    };
+    suite();
+  }
+  /* bouton : lit l’exemple de la carte affichée, un second clic arrête */
+  function bouton(b, fc, c, d) {
+    if (b.classList.contains('lit')) return stop();
+    const m = morceaux(fc, c, d); if (!m.length) return;
+    b.classList.add('lit'); b.setAttribute('aria-pressed', 'true');
+    lire(m, () => { b.classList.remove('lit'); b.setAttribute('aria-pressed', 'false'); }, isDICT(d) && !d.dictKind);
+  }
+  const peut = (fc, c, d) => OK && morceaux(fc, c, d).length > 0;
+  const ICO = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>';
+  if (OK) { window.addEventListener('hashchange', stop); window.addEventListener('pagehide', stop); }
+  return { OK, morceaux, lire, stop, bouton, peut, ICO };
+})();
+
 /* ---------- Mode révision ---------- */
 function study(d) {
-  let order = d.cards.map((_, i) => i), pos = 0, flipped = false;
+  let order = d.cards.map((_, i) => i), pos = 0, flipped = false, lu = null;
+  const rectoDe = c => { const t = document.createElement('div'); t.innerHTML = frontHTML(c, d); return t.querySelector('.fc'); };
   /* réponse écrite : bouton « Écrire la réponse » (lots où TY.able) ; lots QCM « Sans les choix » : toujours */
   let writeOn = TY.defaultOn(d); const canWrite = TY.able(d), fnWrite = isFN(d) && FN.isBlind(d);
   const picks = {}, missed = new Set(); let cur = null; /* réponses cliquées : rang choisi par carte, cartes ratées (à revoir) */
@@ -10554,10 +10623,12 @@ function study(d) {
     body: `<div class="study-area ${deckClass(d)}"><div class="study-card" id="st-card" title="Cliquer pour retourner"></div></div>
       <div class="study-type" id="st-type"></div>
       <div class="study-verdict" id="st-verdict" aria-live="polite"></div>
-      <div class="study-bar"><button class="btn" id="st-prev">← Précédente</button><button class="btn primary" id="st-flip">Retourner (Espace)</button><button class="btn" id="st-next">Suivante →</button><span class="spacer"></span><span id="st-count" class="muted"></span><button class="btn ghost" id="st-missed" hidden></button>${canWrite ? '<button class="btn ghost" id="st-write" aria-pressed="false" title="L’élève tape sa réponse avant de retourner la carte">Écrire la réponse</button>' : ''}${canOne ? '<button class="btn ghost" id="st-one" aria-pressed="false" title="Ne demander qu’une personne, tirée au hasard, au lieu de toute la conjugaison">Une seule personne</button>' : ''}<button class="btn ghost" id="st-shuffle">Mélanger</button></div>`
+      <div class="study-bar"><button class="btn" id="st-prev">← Précédente</button><button class="btn primary" id="st-flip">Retourner (Espace)</button><button class="btn" id="st-next">Suivante →</button>${LIRE.OK ? `<button class="btn ghost st-ecoute" id="st-ecoute" aria-pressed="false" title="Lire l’exemple du recto à voix haute (touche L)">${LIRE.ICO}Écouter</button>` : ''}<span class="spacer"></span><span id="st-count" class="muted"></span><button class="btn ghost" id="st-missed" hidden></button>${canWrite ? '<button class="btn ghost" id="st-write" aria-pressed="false" title="L’élève tape sa réponse avant de retourner la carte">Écrire la réponse</button>' : ''}${canOne ? '<button class="btn ghost" id="st-one" aria-pressed="false" title="Ne demander qu’une personne, tirée au hasard, au lieu de toute la conjugaison">Une seule personne</button>' : ''}<button class="btn ghost" id="st-shuffle">Mélanger</button></div>`
   });
   const draw = () => {
     const c = d.cards[order[pos]]; const box = $('#st-card', m);
+    if (lu !== c.id) { LIRE.stop(); lu = c.id; } /* nouvelle carte : la lecture en cours s’arrête */
+    const eb = $('#st-ecoute', m); if (eb) eb.hidden = !LIRE.peut(rectoDe(c), c, d);
     const kp = canOne && oneOn ? (c.id in pers ? pers[c.id] : (pers[c.id] = CJ1.draw(c))) : null;
     const writing = fnWrite || (canWrite && writeOn), spec = writing ? TY.spec(c, d, { k: kp }) : null, tb = $('#st-type', m);
     $('.study-area', m).classList.toggle('study-writing', !!spec);
@@ -10580,6 +10651,9 @@ function study(d) {
     const mb = $('#st-missed', m); mb.hidden = !missed.size; mb.textContent = `Revoir les ratées (${missed.size})`;
   };
   const go = dl => { pos = (pos + dl + order.length) % order.length; flipped = false; draw(); };
+  /* « Écouter » : l’exemple du recto, même quand le verso est affiché */
+  const ecouter = () => { const eb = $('#st-ecoute', m), c = d.cards[order[pos]]; if (eb && !eb.hidden) LIRE.bouton(eb, rectoDe(c), c, d); };
+  if ($('#st-ecoute', m)) $('#st-ecoute', m).onclick = ecouter;
   $('#st-card', m).onclick = e => {
     const c = d.cards[order[pos]], el = !flipped && picks[c.id] == null && e.target.closest('.fc-pick');
     if (el) {
@@ -10603,6 +10677,7 @@ function study(d) {
     /* deux choix, pas encore répondu : les flèches choisissent ; ensuite elles changent de carte */
     const ai = !flipped && cur && picks[d.cards[order[pos]].id] == null ? choiceArrow(cur.els, e.key) : -1;
     if (ai >= 0) { e.preventDefault(); cur.els[ai].click(); return; }
+    if ((e.key === 'l' || e.key === 'L') && !e.ctrlKey && !e.metaKey && !e.altKey && !(e.target && e.target.closest && e.target.closest('input, textarea'))) { e.preventDefault(); ecouter(); return; }
     if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flipped = !flipped; draw(); } else if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'Escape') closeModal();
     else if (!flipped && /^[abc123]$/i.test(e.key)) { const el = $$('.fc-pick', $('#st-card', m))['abc123'.indexOf(e.key.toLowerCase()) % 3]; if (el) el.click(); }
   };
@@ -11468,9 +11543,11 @@ window.addEventListener('resize', () => { });
   const KREG = 'flashcards.reglages';
   const REGL = (() => { try { return JSON.parse(localStorage.getItem(KREG) || '{}') || {}; } catch (_) { return {}; } })();
   const lireOn = () => REGL.lireCorrection !== false;
+  /* bouton « Écouter » l’exemple du recto (LIRE dans app.js, 05/12/2026) : réglage du professeur, activé par défaut */
+  const ecouteOn = () => REGL.ecoute !== false;
   const lireMs = () => { const n = +REGL.lireSec; return (n >= 1 && n <= 30 ? n : 2) * 1000; };
   if (AVEC_LABO) fetch(window.LABO_API + '/reglages', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })
-    .then(r => r.ok ? r.json() : null).then(d => { if (d && typeof d.lireCorrection === 'boolean') { REGL.lireCorrection = d.lireCorrection; REGL.lireSec = d.lireSec; try { localStorage.setItem(KREG, JSON.stringify(REGL)); } catch (_) { } } }).catch(() => { });
+    .then(r => r.ok ? r.json() : null).then(d => { if (d && typeof d.lireCorrection === 'boolean') { REGL.lireCorrection = d.lireCorrection; REGL.lireSec = d.lireSec; REGL.ecoute = d.ecoute !== false; try { localStorage.setItem(KREG, JSON.stringify(REGL)); } catch (_) { } } }).catch(() => { });
   /* ---------- Accueil : liste des lots ---------- */
   function home() {
     if (VERS_LABO) { location.href = '/labo/#entrainements'; return; }
@@ -11536,7 +11613,7 @@ window.addEventListener('resize', () => { });
     sess = { d, ecrit: ecritOn(d), one: oneOn(d), queue: pool.map(c => c.id), total: pool.length, done: 0, missed: new Set(), flipped: false, busy: false, partial: !ids && pool.length < d.cards.length, ms: 0, t: Date.now() };
     view = 'review'; showTop(false);
     main.innerHTML = `<div class="el-rev el-shape-${shapeOf(d)}">
-      <div class="el-rbar"><button class="el-icon" data-el="quit" title="Arrêter">✕</button><div class="el-rtitle">${nameOf(d)}</div><button class="el-icon el-leg" data-el="legend" title="Légende">ⓘ<span> Légende</span></button></div>
+      <div class="el-rbar"><button class="el-icon" data-el="quit" title="Arrêter">✕</button><div class="el-rtitle">${nameOf(d)}</div>${LIRE.OK && ecouteOn() ? `<button class="el-icon el-ecoute" data-el="ecouter" title="Écouter l’exemple" aria-label="Écouter l’exemple" aria-pressed="false" hidden>${LIRE.ICO}<span> Écouter</span></button>` : ''}<button class="el-icon el-leg" data-el="legend" title="Légende">ⓘ<span> Légende</span></button></div>
       <div class="el-prog" aria-hidden="true"><div id="el-bar"></div></div>
       <div class="el-rcount" id="el-count" aria-live="polite"></div>
       <div class="el-zone ${deckClass(d)}" id="el-zone"><div class="el-flip" id="el-flip"><div class="el-face el-f"></div><div class="el-face el-b"></div></div><div class="el-tag el-tag-ok">✓ Je savais</div><div class="el-tag el-tag-ko">↻ À revoir</div><div class="el-verdict" id="el-verdict" aria-live="assertive"></div></div>
@@ -11558,11 +11635,13 @@ window.addEventListener('resize', () => { });
     const f = $('#el-flip');
     f.classList.add('no-anim'); f.classList.remove('flipped'); f.style.transform = '';
     sess.flipped = false; sess.pick = null; sess.popped = false; sess.lock = 0;
+    LIRE.stop();
     $('.el-f', f).innerHTML = stage(frontHTML(c, sess.d), 1);
     $('.el-b', f).innerHTML = stage(backHTML(c, sess.d), 1);
     sess.k = sess.one ? CJ1.draw(c) : null; /* une seule personne : tirée à chaque passage de la carte */
     if (sess.k != null) CJ1.mark(f, c, sess.k);
     /* réponse écrite (TY dans app.js) : « Sans les choix » des QCM, ou « J’écris ma réponse » choisi sur la page du lot */
+    const ec = $('.el-ecoute', main); if (ec) ec.hidden = !LIRE.peut($('.el-f .fc', f), c, sess.d); /* rien à lire (horloge…) : pas de bouton */
     sess.typ = isFN(sess.d) || sess.ecrit ? TY.spec(c, sess.d, { k: sess.k }) : null;
     /* réponses cliquables : QCM, homophones… (choiceOf / choiceMark dans app.js) */
     sess.ch = sess.typ ? { els: [], ok: () => false, good: sess.typ.good, lbl: '' } : choiceMark($('.el-f .fc', f), c, sess.d, null);
@@ -11658,6 +11737,7 @@ window.addEventListener('resize', () => { });
   const duree = sec => { sec = Math.round(+sec || 0); if (sec < 60) return sec + NB + 's'; const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), x = sec % 60;
     return h ? `${h}${NB}h${NB}${String(m).padStart(2, '0')}${NB}min` : `${m}${NB}min${x ? NB + String(x).padStart(2, '0') + NB + 's' : ''}`; };
   function finish() {
+    LIRE.stop();
     tick();
     const s = sess, ok = s.total - s.missed.size, sec = Math.round(s.ms / 1000), old = prefs.res[s.d.id] || {};
     const cn = s.cnt || { clic: 0, ecrit: 0, honneur: 0 }, nr = cn.clic + cn.ecrit + cn.honneur;
@@ -12029,7 +12109,8 @@ window.addEventListener('resize', () => { });
       case 'ps-show': return prefs.test ? posShow(prefs.test, false) : posIntro();
       case 'start': { const d = (sess && sess.d && view !== 'deck') ? sess.d : deck; return start(d); }
       case 'retry': { const d = sess.d, ids = main._missed || []; start(d, ids); sess.retry = true; return; }
-      case 'quit': deck = sess.d; return deckPage(sess.d);
+      case 'quit': LIRE.stop(); deck = sess.d; return deckPage(sess.d);
+      case 'ecouter': return sess && LIRE.bouton(t, $('#el-flip .el-f .fc'), card(), sess.d);
       case 'legend': return legend();
       case 'flip': return flip();
       case 'idk': return choose(-1);
@@ -12151,7 +12232,7 @@ window.LABO_API='/labo/api';
 ;
 /* ====================================================================
    Sauvegarde en ligne (version Netlify seulement : window.LABO_API).
-   Page du Laboratoire : écran d'arrivée (code de classe → prénom → code secret),
+   Page du Laboratoire : écran d'arrivée (identifiant = prénom, et code secret ; plus de code de classe depuis le 04/12/2026),
    puis envoi de la progression à chaque enregistrement. Page des flashcards :
    envoi discret des scores (mode « satellite », sans écran).
    Dans l'artefact Claude, LABO_API n'existe pas : rien ne change.
@@ -12229,7 +12310,7 @@ const LABO_SYNC = (function () {
   }
 
   /* ---------- écran d'arrivée ---------- */
-  let ecran = null, classe = null, eleve = null, codeClasse = '';
+  let ecran = null, ident = '', pinTape = '';
   function cadre(html) {
     if (!ecran) {
       document.body.insertAdjacentHTML('afterbegin', '<div class="wrap" id="arrivee"><header class="top"><div class="brand"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg></div><div><h1>Laboratoire de la langue</h1><small>Français au collège · M. Lesage</small></div></div></header><main id="arr-vue"></main></div>');
@@ -12247,8 +12328,10 @@ const LABO_SYNC = (function () {
     /* connexion enseignant à côté de celle des élèves (Augustin, 23/11/2026) : même mot de passe que l'espace professeur */
     cadre(`<div class="page-h"><h2>Bienvenue${NB}!</h2><p>Connecte-toi pour retrouver ta progression, tes scores et tes ceintures sur n’importe quel ordinateur.</p></div>
 <div class="arr-duo">
-<form class="card arr-card"><h3>Élève</h3><label class="field">Code de ta classe<input id="arr-code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Il est donné par ton professeur"></label>
-<div class="row"><button class="btn" type="submit" data-a="classe">Continuer</button></div>
+<form class="card arr-card"><h3>Élève</h3><label class="field">Identifiant<input id="arr-id" autocomplete="username" autocapitalize="words" spellcheck="false" placeholder="Ton prénom"></label>
+<label class="field">Code secret<input id="arr-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="current-password"></label>
+<div class="row"><button class="btn" type="submit" data-a="entrer">Entrer</button></div>
+<p class="small arr-aide">Ton identifiant est ton prénom. Ton code secret a 4${NB}chiffres${NB}: au départ, c’est ton jour et ton mois de naissance (par exemple <b>0703</b> si tu es né ou née le 7${NB}mars), sauf si tu l’as changé. Code oublié${NB}? Ton professeur peut le remettre à zéro.</p>
 <p class="small arr-msg" id="arr-msg" role="alert">${exp ? 'Ta session a expiré' + NB + ': reconnecte-toi.' : ''}</p></form>
 <form class="card arr-card arr-prof"><h3>Enseignant</h3><label class="field">Mot de passe enseignant<input id="arr-mdp" type="password" autocomplete="current-password"></label>
 <div class="row"><button class="btn ghost" type="submit" data-a="prof">Entrer dans l’espace professeur</button></div>
@@ -12256,38 +12339,30 @@ const LABO_SYNC = (function () {
 </div>
 <p class="small arr-invite"><a href="#" data-a="invite">Continuer sans me connecter</a> (ta progression restera seulement sur cet ordinateur).</p>`);
   }
-  function etapePrenom() {
-    cadre(`<div class="page-h"><h2>${esc(classe.nom)}</h2><p>Qui es-tu${NB}?</p></div>
-<div class="arr-noms">${classe.eleves.map(e => `<button type="button" class="arr-nom" data-a="eleve" data-id="${esc(e.id)}">${esc(e.prenom)}</button>`).join('')}</div>
-<p class="small arr-msg" id="arr-msg" role="alert"></p>
-<p class="small"><a href="#" data-a="retour">← Changer de classe</a> · Ton prénom n’est pas dans la liste${NB}? Préviens ton professeur.</p>`);
-  }
-  function etapeCode(nouveau) {
-    cadre(`<div class="page-h"><h2>Bonjour ${esc(eleve.prenom)}${NB}!</h2><p>${nouveau
-      ? 'C’est ta première connexion. Choisis un <b>code secret de 4 chiffres</b> et retiens-le bien' + NB + ': il te servira à chaque connexion. Ne le dis à personne.'
-      : `Tape ton code secret de 4 chiffres. Au départ, c’est ton jour et ton mois de naissance (par exemple <b>0703</b> si tu es né ou née le 7 mars), sauf si tu l’as changé.`}</p></div>
-<form class="card arr-card"><label class="field">Code secret<input id="arr-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></label>
-${nouveau ? '<label class="field">Tape-le une deuxième fois<input id="arr-pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></label>' : ''}
-<div class="row"><button class="btn" type="submit" data-a="${nouveau ? 'creer' : 'pin'}">${nouveau ? 'Créer mon code' : 'Entrer'}</button></div>
+  /* première connexion d'un élève qui n'a pas encore de code secret (pas de date de naissance envoyée par le Cahier) */
+  function etapeNouveau(prenom) {
+    cadre(`<div class="page-h"><h2>Bonjour ${esc(prenom)}${NB}!</h2><p>C’est ta première connexion. Le code que tu viens de taper sera ton <b>code secret</b>${NB}: retiens-le bien, il te servira à chaque connexion. Ne le dis à personne.</p></div>
+<form class="card arr-card"><label class="field">Tape-le une deuxième fois<input id="arr-pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></label>
+<div class="row"><button class="btn" type="submit" data-a="creer">Créer mon code</button></div>
 <p class="small arr-msg" id="arr-msg" role="alert"></p></form>
-<p class="small"><a href="#" data-a="prenoms">← Ce n’est pas moi</a>${nouveau ? '' : ' · Code oublié' + NB + '? Ton professeur peut le remettre à zéro.'}</p>`);
+<p class="small"><a href="#" data-a="retour">← Ce n’est pas moi</a></p>`);
   }
 
   async function connexion(pin, nouveau) {
-    const d = await appel('connexion', { cl: classe.id, el: eleve.id, code: codeClasse, pin, nouveau });
-    if (d.nouveau) return etapeCode(true);
-    const id = classe.id + '/' + eleve.id, L = lire(KL) || {};
+    const d = await appel('connexion-id', { identifiant: ident, pin, nouveau });
+    if (d.nouveau) { pinTape = pin; return etapeNouveau(d.prenom || ident); }
+    const id = d.cl + '/' + d.el, L = lire(KL) || {};
     const local = { labo: L, fc: lire(KF) || {} };
     const vide = e => !Object.keys((e.labo || {}).ceintures || {}).length && !Object.keys(((e.labo || {}).parcours || {}).prog || {}).length && !Object.keys((e.fc || {}).res || {}).length;
     let etat;
     if (L._compte === id) etat = fusion(d.etat, local);              /* même élève : on garde le meilleur des deux */
     else if (!L._compte && vide(d.etat)) etat = fusion(d.etat, local); /* première connexion : on reprend ce qui a été fait sans compte */
     else etat = d.etat;                                               /* sinon (autre élève sur cet ordinateur) : seulement le serveur */
-    etat.labo = Object.assign({}, etat.labo, { _compte: id, prenom: eleve.prenom, theme: L.theme, dys: L.dys });
-    if (!etat.labo.niveau) { const m = /([3456])/.exec(classe.nom); if (m) etat.labo.niveau = m[1]; }
+    etat.labo = Object.assign({}, etat.labo, { _compte: id, prenom: d.prenom, theme: L.theme, dys: L.dys });
+    if (!etat.labo.niveau) { const m = /([3456])/.exec(d.classe || ''); if (m) etat.labo.niveau = m[1]; }
     etat.fc = Object.assign({}, etat.fc, { lv: etat.labo.niveau || (etat.fc || {}).lv, dys: L.dys });
     ecrire(KL, etat.labo); ecrire(KF, etat.fc);
-    ecrire(KC, { cl: classe.id, el: eleve.id, prenom: d.prenom, classe: d.classe, jeton: d.jeton });
+    ecrire(KC, { cl: d.cl, el: d.el, prenom: d.prenom, classe: d.classe, jeton: d.jeton });
     try { sessionStorage.removeItem('labo.invite'); } catch (e) { }
     await appel('sauver', { jeton: d.jeton, etat }).catch(() => { });
     const retour = new URLSearchParams(location.search).get('retour'); /* venu des flashcards : on y retourne */
@@ -12302,7 +12377,6 @@ ${nouveau ? '<label class="field">Tape-le une deuxième fois<input id="arr-pin2"
     try {
       if (a === 'invite') { try { sessionStorage.setItem('labo.invite', '1'); } catch (x) { } document.getElementById('arrivee').remove(); ecran = null; return demarrer(); }
       if (a === 'retour') return etapeClasse();
-      if (a === 'prenoms') return etapePrenom();
       if (a === 'prof') {
         const mdp = document.getElementById('arr-mdp').value, mp = t => { document.getElementById('arr-msg-prof').textContent = t; };
         if (!mdp) return mp('Tape le mot de passe enseignant.');
@@ -12313,39 +12387,52 @@ ${nouveau ? '<label class="field">Tape-le une deuxième fois<input id="arr-pin2"
         try { sessionStorage.setItem('labo.prof', mdp); } catch (x) { }
         location.href = 'prof.html'; return;
       }
-      if (a === 'classe') {
-        codeClasse = document.getElementById('arr-code').value.trim(); if (!codeClasse) return;
-        msg('Recherche…'); classe = await appel('classe', { code: codeClasse }); return etapePrenom();
-      }
-      if (a === 'eleve') {
-        eleve = classe.eleves.find(x => x.id === b.dataset.id);
-        if (!classe.code) { msg('Connexion…'); return await connexion('', false); } /* sans code secret */
-        return etapeCode(!eleve.actif);
-      }
-      if (a === 'pin' || a === 'creer') {
+      if (a === 'entrer') {
+        ident = document.getElementById('arr-id').value.trim();
         const p = document.getElementById('arr-pin').value.trim();
-        if (!/^\d{4}$/.test(p)) return msg('Le code secret, c’est 4 chiffres.');
-        if (a === 'creer' && p !== document.getElementById('arr-pin2').value.trim()) return msg('Les deux codes ne sont pas pareils. Recommence.');
-        msg('Connexion…'); return await connexion(p, a === 'creer');
+        if (!ident) return msg('Tape ton identifiant (ton prénom).');
+        if (!/^\d{4}$/.test(p)) return msg('Le code secret, c’est 4' + NB + 'chiffres.');
+        msg('Connexion…'); return await connexion(p, false);
+      }
+      if (a === 'creer') {
+        if (document.getElementById('arr-pin2').value.trim() !== pinTape) return msg('Les deux codes ne sont pas pareils. Recommence.');
+        msg('Connexion…'); return await connexion(pinTape, true);
       }
     } catch (err) { msg(err.status ? err.message : 'Pas de connexion à Internet. Réessaie.'); }
   }
 
   /* ---------- pastille de l'élève dans l'en-tête ---------- */
+  /* Nom de classe affiché « 6ᵉ 6 », « 6ᵉ 8 », « 5ᵉ LCA » (Augustin, 04/12/2026) ; le nom enregistré ne change pas.
+     « 6e6 », « 6e 6 », « 6ème6 », « 5eLCA », « 5e-lca »… ; tout autre nom est affiché tel quel. */
+  const nomClasse = n => {
+    const m = /^\s*([3-6])\s*(?:e|è|ème|eme|ᵉ)\s*[-_.\s]?\s*([0-9A-Za-zÀ-ÿ]+)\s*$/i.exec(String(n || ''));
+    return m ? m[1] + 'ᵉ\u00a0' + (/^[a-zà-ÿ]+$/i.test(m[2]) ? m[2].toUpperCase() : m[2]) : String(n || '');
+  };
   function entete() {
     const r = document.querySelector('#labo .top-right'); if (!r || document.getElementById('compte')) return;
     const html = compte
-      ? `<div class="compte" id="compte"><button type="button" class="compte-b" id="compte-b" aria-expanded="false"><span class="compte-n">${esc(compte.prenom)}</span><span class="compte-c">${esc(compte.classe)}</span></button>
-<div class="compte-menu" id="compte-menu" hidden><a class="btn ghost compte-badges" href="#bilans">Mes bilans</a><a class="btn ghost compte-badges" href="#badges">Mes badges</a><p class="small"><span id="compte-etat"></span></p><button type="button" class="btn" id="compte-out">Ce n’est pas moi / Se déconnecter</button></div></div>`
+      ? `<div class="compte" id="compte"><button type="button" class="compte-b" id="compte-b" aria-expanded="false"><span class="compte-n">${esc(compte.prenom)}</span><span class="compte-c">${esc(nomClasse(compte.classe))}</span></button>
+<div class="compte-menu" id="compte-menu" hidden><p class="small"><span id="compte-etat"></span></p><button type="button" class="btn" id="compte-out">Ce n’est pas moi / Se déconnecter</button></div></div>`
       : `<div class="compte" id="compte"><button type="button" class="compte-b" id="compte-in"><span class="compte-n">Se connecter</span></button></div>`;
     r.insertAdjacentHTML('beforeend', html); /* au bout de la ligne des onglets, à droite (Augustin, 22/11/2026) */
+    /* « Mes bilans · Mes badges · Mon passeport » : barre d'onglets discrète sous l'entête, sous le trait de couleur, toujours visible
+       (Augustin, 04/12/2026 : « une barre d'onglets discrète en dessous du menu principal », avec un renvoi au passeport ; « sous la ligne ») */
+    const hd = r.closest('header');
+    if (compte && hd) hd.insertAdjacentHTML('afterend', '<nav class="compte-ong" id="compte-ong" aria-label="Mon espace"><a href="#bilans">Mes bilans</a><a href="#badges">Mes badges</a><a href="#passeport">Mon passeport</a><a href="#comportement">Mon comportement</a></nav>');
+    /* téléphone (04/12/2026) : le prénom remonte sur la ligne des boutons Dys, plein écran et thème */
+    const mq = matchMedia('(max-width:720px)'), outils = document.querySelector('#labo .top-outils');
+    const placer = () => { const c = document.getElementById('compte'); if (!c) return;
+      if (mq.matches && outils) outils.insertBefore(c, outils.firstChild); else r.appendChild(c); };
+    placer(); if (mq.addEventListener) mq.addEventListener('change', placer); else if (mq.addListener) mq.addListener(placer);
     const m = document.getElementById('compte-menu');
     if (compte) {
       document.getElementById('compte-b').addEventListener('click', ev => { m.hidden = !m.hidden; ev.currentTarget.setAttribute('aria-expanded', String(!m.hidden)); });
       document.getElementById('compte-out').addEventListener('click', () => { envoyer(); setTimeout(() => deconnexion(false), 400); });
       document.addEventListener('click', ev => { if (!m.hidden && !ev.target.closest('#compte')) m.hidden = true; });
-      /* « Badges » sous le nom de l'élève (Augustin, 22/11/2026) : le menu se referme en ouvrant la page */
-      m.querySelectorAll('.compte-badges').forEach(a => a.addEventListener('click', () => { m.hidden = true; document.getElementById('compte-b').setAttribute('aria-expanded', 'false'); }));
+      /* le menu du prénom garde la sauvegarde et la déconnexion ; l'onglet de la page ouverte est marqué */
+      const ong = document.getElementById('compte-ong');
+      const marquer = () => ong.querySelectorAll('a').forEach(a => { if (a.getAttribute('href') === location.hash) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      addEventListener('hashchange', marquer); marquer();
       pastille();
     } else document.getElementById('compte-in').addEventListener('click', () => { try { sessionStorage.removeItem('labo.invite'); } catch (x) { } location.reload(); });
   }
@@ -12390,6 +12477,49 @@ ${nouveau ? '<label class="field">Tape-le une deuxième fois<input id="arr-pin2"
       h += grille(cats.flatMap(c => C.badges.filter(b => (b.cat || 'Badges') === c).map(b => it(b, true, b.date, b.n))).concat((C.trophees || []).map(b => it(b, true, '', 0))));
     } else h += `<h3 class="bg-h pp-h">Badges du Cahier de suivi</h3><p class="small">Pas encore de badge du Cahier de suivi ici. Ils apparaitront quand ton professeur t’en donnera.</p>`;
     z.innerHTML = `<p class="small pp-leg">Les badges en couleur sont obtenus${NB}; les gris sont encore à gagner.</p>` + h;
+  }
+  /* ---------- « Mon comportement » (labo.js vues.comportement) ----------
+     (Augustin, 05/12/2026 : « un onglet Mon comportement avec un accès à la note de vie de classe (page comportement du cahier de suivi)
+     avec un historique daté des actions »). Le Cahier de suivi envoie, avec les badges, la note de vie de classe de chaque trimestre
+     (enregistrée par le professeur, sinon calculée = provisoire) et tous les comportements notés, datés. */
+  const TRIMS = ['1<sup>er</sup> trimestre', '2<sup>e</sup> trimestre', '3<sup>e</sup> trimestre'];
+  const virg = n => String(n).replace('.', ',');
+  const sgn = v => v > 0 ? '+' + v : v < 0 ? '−' + (-v) : '0';
+  const jourFr = s => { s = String(s || ''); if (/T\d/.test(s)) { const d = new Date(s); if (!isNaN(d)) { const p = n => String(n).padStart(2, '0'); return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}`; } } return frJ(s); };
+  function comportHTML(K, maj, filtre) {
+    const notes = (K.notes || []).filter(n => n.note != null), cur = notes.length ? notes[notes.length - 1].t : 0, c = K.calc || {};
+    const carte = n => `<div class="cpt-note${n.t === cur ? ' cur' : ''}"><span class="cpt-t">${TRIMS[n.t - 1]}</span><b class="cpt-n">${esc(virg(n.note))}<small>/20</small></b>
+<small>${n.figee ? 'Note enregistrée le ' + esc(frJ(n.le)) : 'Note provisoire' + (n.t === cur ? ', elle bouge encore' : '')}</small>
+<small class="cpt-det">${sgn(n.pts)}${NB}point${Math.abs(n.pts) > 1 ? 's' : ''}${K.passeport ? ` · ${plur(n.badges, 'badge')}` : ''}</small></div>`;
+    /* alertes de l'élève envoyées par le Cahier (05/12/2026) : absences, retards, moyenne, documents de rentrée, stage */
+    const A = K.alertes || [];
+    let h = A.length ? `<h3 class="bg-h">Mes alertes <span>${A.length}</span></h3><ul class="cpt-al">${A.map(a => `<li class="cpt-al-${a.cls === 'sun' ? 'sun' : 'red'}"><span class="cpt-al-l">${esc(a.lab)}</span> ${esc(a.txt).replace(/^T([123]) : /, (m, t) => TRIMS[t - 1] + NB + ': ')}${a.date ? ` <small>(${esc(frJ(a.date))})</small>` : ''}</li>`).join('')}</ul>` : '';
+    h += notes.length ? `<h3 class="bg-h">Ma note de vie de classe</h3><div class="cpt-notes">${notes.map(carte).join('')}</div>` : '';
+    if (notes.length && c.depart != null) h += `<p class="small cpt-calc">Comment elle est calculée${NB}: tu pars de ${esc(virg(c.depart))}${NB}; chaque point gagné ou perdu compte ${esc(virg(c.pt))}${K.passeport && c.tampon ? `, chaque badge ajoute ${esc(virg(c.tampon))}` : ''}${K.passeport && c.passeport ? `, chaque passeport complet ajoute ${esc(virg(c.passeport))}` : ''}. La note reste entre 0 et 20, arrondie au demi-point.</p>`;
+    const H = K.hist || [], ts = [...new Set(H.map(e => e.t).filter(Boolean))].sort();
+    const L = filtre ? H.filter(e => e.t === filtre) : H;
+    const nb = t => L.filter(e => e.type === t).length;
+    h += `<h3 class="bg-h">Historique <span>${plur(L.length, 'action')}</span></h3>`;
+    if (!H.length) return h + `<p class="small">Rien n’a encore été noté.</p>` + majP(maj);
+    if (ts.length > 1) h += `<div class="filters cpt-f" role="group" aria-label="Trimestre"><button type="button" data-cpt="0" aria-pressed="${!filtre}">Toute l’année</button>${ts.map(t => `<button type="button" data-cpt="${t}" aria-pressed="${filtre === t}">${TRIMS[t - 1]}</button>`).join('')}</div>`;
+    h += `<p class="small cpt-res"><span class="cpt-pos">${nb('pos')}${NB}action${nb('pos') > 1 ? 's' : ''} positive${nb('pos') > 1 ? 's' : ''}</span> · <span class="cpt-neg">${nb('neg')}${NB}action${nb('neg') > 1 ? 's' : ''} à améliorer</span>${nb('tampon') ? ` · ${plur(nb('tampon'), 'badge')}` : ''}</p>`;
+    const ico = e => e.ico ? `<svg class="cpt-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${e.ico}</svg>` : e.emoji ? `<span class="cpt-ico" aria-hidden="true">${esc(e.emoji)}</span>` : '';
+    h += `<div class="tw cpt-hist"><table><tr><th>Date</th><th>Ce qui a été noté</th><th class="cpt-p">Points</th></tr>${L.map(e => `<tr class="cpt-r-${e.type}"><td>${esc(jourFr(e.date))}</td><td>${ico(e)}${esc(e.lib)}</td><td class="cpt-p">${e.type === 'tampon' ? 'Badge' : `<b>${sgn(e.val)}</b>`}</td></tr>`).join('')}</table></div>`;
+    return h + majP(maj);
+  }
+  const majP = maj => maj ? `<p class="small muted cpt-maj">Copie du cahier de suivi du ${esc(jourFr(maj))}.</p>` : '';
+  async function remplirComport() {
+    const z = document.getElementById('mon-comport'); if (!z || z.dataset.fait) return;
+    z.dataset.fait = '1';
+    z.innerHTML = '<p class="small">Chargement…</p>';
+    let d; try { d = await appel('comportement', { jeton: compte.jeton }); }
+    catch (err) { if (err.status === 401) return deconnexion(true); z.innerHTML = '<p class="small">Impossible de charger ton comportement pour le moment. Réessaie plus tard.</p>'; return; }
+    if (!document.body.contains(z)) return;
+    const K = d.comport;
+    if (!K) { z.innerHTML = '<p class="small">Rien pour l’instant. Ta note de vie de classe et ton historique apparaitront ici quand ton professeur les aura notés dans son cahier de suivi.</p>'; return; }
+    const voir = f => { z.innerHTML = comportHTML(K, d.date, f); };
+    z.addEventListener('click', ev => { const b = ev.target.closest('[data-cpt]'); if (b) voir(+b.dataset.cpt || 0); });
+    voir(0);
   }
   /* ---------- « Mes bilans » (lot 6, 23/11/2026) ----------
      Le code secret est demandé dès la connexion (23/11/2026) : la page s'affiche directement pour l'élève connecté, avec un lien
@@ -12441,6 +12571,11 @@ ${champ('bl-old', 'Code actuel')}${champ('bl-pin', 'Nouveau code')}${champ('bl-p
     } catch (e) { }
   }
   /* ---------- démarrage ---------- */
+  /* lot D2 : travail assigné par le professeur, montré en tête de l’accueil et dans le choix du chemin de l’étape */
+  async function travail() {
+    try { const d = await appel('travail', { jeton: compte.jeton }); window.LABO_TRAVAIL = d.plans || [];
+      if (window.LABO_TRAVAIL.length && document.querySelector('#vue .intro')) LABO.route(); } catch (e) { }
+  }
   function demarrer() {
     LABO.start(); entete();
     document.addEventListener('labo:vue', ev => { if (ev.detail === 'bilans') remplirBilans(); });
@@ -12448,12 +12583,14 @@ ${champ('bl-old', 'Code actuel')}${champ('bl-pin', 'Nouveau code')}${champ('bl-p
     if (!compte) return;
     document.addEventListener('labo:vue', ev => { if (ev.detail === 'badges') remplirBadges(); });
     if (location.hash === '#badges') remplirBadges();
+    document.addEventListener('labo:vue', ev => { if (ev.detail === 'comportement') remplirComport(); });
+    if (location.hash === '#comportement') remplirComport();
     window.addEventListener('labo-save', bientot);
     window.addEventListener('focus', bientot);
     window.addEventListener('pageshow', bientot);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') envoyer(true); });
     setInterval(envoyer, 15000);
-    appel('charger', { jeton: compte.jeton }).then(d => { appliquer(d.etat); pastille('ok'); envoyer(); })
+    appel('charger', { jeton: compte.jeton }).then(d => { appliquer(d.etat); pastille('ok'); envoyer(); travail(); })
       .catch(err => { if (err.status === 401) deconnexion(true); else pastille('horsligne'); });
   }
   function start() {
