@@ -248,6 +248,7 @@ html.dys .sommaire a[aria-current="true"]{border:2px solid var(--line)}
 @media (max-width:560px){.triangle{grid-template-columns:44px minmax(0,1fr) 22px;gap:4px 8px}.tri-b{font-size:1rem}.tri-qui{writing-mode:vertical-rl;transform:rotate(180deg);justify-content:center;font-size:.72rem;padding:0 4px 0 0;border-left:0;border-right:2px solid var(--line)}}
 .nvc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:8px 0}
 .nvc-col{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.nvc-badges{margin:22px 0 6px;font:700 1.05rem var(--f-titre);color:var(--g)}
 .nvc-col h4{display:flex;gap:8px;align-items:center;margin:0 0 6px;font:700 .98rem var(--f-titre)}
 .nvc-col.plus{--v:#4d8a4a}.nvc-col.moins{--v:#b2453b}
 :root[data-theme="dark"] .nvc-col.plus{--v:#8fca8a}:root[data-theme="dark"] .nvc-col.moins{--v:#ec8f86}
@@ -375,7 +376,7 @@ footer.pied{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);co
     <li style="--n:3"><b>Appel ou message à la famille</b><span>Pour trouver ensemble une solution.</span></li>
     <li style="--n:4"><b>Exclusion de cours et rapport d’incident</b><span>Transmis à la vie scolaire.</span></li>
   </ol>
-  <div class="cumul"><p><b>3 observations</b> = 1 heure de retenue</p><p><b>3 retards</b> = 1 heure de retenue</p></div>
+  <div class="cumul"><p><b>3 observations</b> = 1 heure de retenue</p><p><b>3 retards</b> = 1 heure de retenue</p><p><b>1 oubli de carnet</b> = 1 heure de retenue en fin de journée</p></div>
 </section>
 
 </template>
@@ -406,6 +407,10 @@ footer.pied{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);co
     <div class="nvc-col moins"><h4><i data-ico="moins"></i>Ce qui fait perdre des points</h4><ul>
       <li>Bavardage<b>−1</b></li><li>Perturbe la classe<b>−1</b></li><li>Oubli de matériel<b>−1</b></li><li>Ne travaille pas<b>−1</b></li><li>Manque de respect<b>−2</b></li><li>Triche<b>−2</b></li><li>Violence<b>−3</b></li></ul></div>
   </div>
+  <h4 class="nvc-badges">Ce que rapportent les badges</h4>
+  <p>Les <a href="#p-ma-classe-badges">badges de la classe</a> comptent aussi. Chaque badge ajoute <b>un demi-point</b>. Avec <b>10 badges</b>, ton passeport est complet : c’est <b>un point de plus</b>.</p>
+  <div class="calcul"><b>Ma note</b> = 10 + (mes points × 0,5) + (mes badges × 0,5) + (mes passeports complets × 1)</div>
+  <p class="note-bas">Exemple : 6 points gagnés en cours et 10 badges, cela fait 10 + 3 + 5 + 1 = 19 sur 20.</p>
 </section>
 
 </template>
@@ -418,7 +423,7 @@ footer.pied{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);co
   <a class="carte tuile-badge" data-ouvre="bd-labo" aria-expanded="false"><i data-ico="langue"></i><h4>Les badges du Laboratoire</h4><p>Gagnés en t’entrainant dans le Laboratoire de la langue : séries réussies, temps passé, régularité.</p><span class="btn">Voir les badges</span></a>
   <a class="carte tuile-badge" data-ouvre="bd-ceintures" aria-expanded="false"><i data-ico="ceinture"></i><h4>Les ceintures et les trophées</h4><p>Chaque ceinture valide un niveau dans une notion. Les trophées récompensent les ceintures gagnées.</p><span class="btn">Voir les trophées</span></a>
 </div>
-<p class="note-bas">Les badges en gris sont ceux qui restent à gagner. Pour voir en couleur ceux que tu as déjà, connecte-toi puis ouvre <b>Mes badges</b> dans le menu de ton prénom.</p>
+<p class="note-bas">Les badges en gris sont ceux qui restent à gagner. Pour voir en couleur ceux que tu as déjà, connecte-toi puis ouvre <b>Mes badges</b> dans ton espace personnel.</p>
 
 <section class="bloc vitrine-bloc" id="bd-classe" hidden>
   <h3>Les badges de la classe</h3>
@@ -434,12 +439,6 @@ footer.pied{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);co
   <div data-vitrine="ceintures"></div>
 </section>
 
-<section class="bloc" id="bd-calcul">
-  <h3>Ce que rapportent les badges</h3>
-  <p>Les badges de la classe comptent dans ta <a href="#p-ma-classe-regles--la-note-de-vie-de-classe">note de vie de classe</a>. Chaque badge ajoute <b>un demi-point</b>. Avec <b>10 badges</b>, ton passeport est complet : c’est <b>un point de plus</b>.</p>
-  <div class="calcul"><b>Ma note</b> = 10 + (mes points × 0,5) + (mes badges × 0,5) + (mes passeports complets × 1)</div>
-  <p class="note-bas">Exemple : 6 points gagnés en cours et 10 badges, cela fait 10 + 3 + 5 + 1 = 19 sur 20. La note reste entre 0 et 20 et elle est arrondie au demi-point.</p>
-</section>
 </template>
 
 <!-- ===================== MA CLASSE › CAHIER ===================== -->
@@ -537,7 +536,7 @@ footer.pied{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);co
 <p>L’école est obligatoire. Toute absence doit être justifiée le plus vite possible auprès de la vie scolaire, avec le carnet de correspondance.</p></section>
 
 <section class="bloc" id="re-reglement"><h3>Le règlement intérieur et les sanctions</h3>
-<p>3 retards ou 3 observations = 1 heure de retenue. À partir de 5 retards ou absences non justifiées, un avertissement est donné au conseil de classe. Le téléphone est interdit. Tout est détaillé sur la page <a href="#p-ma-classe-regles">Règles</a>, avec <a href="#p-ma-classe-regles--l-echelle-des-sanctions">l’échelle des sanctions</a>.</p></section>
+<p>3 retards ou 3 observations = 1 heure de retenue. Un oubli de carnet = 1 heure de retenue en fin de journée. À partir de 5 retards ou absences non justifiées, un avertissement est donné au conseil de classe. Le téléphone est interdit. Tout est détaillé sur la page <a href="#p-ma-classe-regles">Règles</a>, avec <a href="#p-ma-classe-regles--l-echelle-des-sanctions">l’échelle des sanctions</a>.</p></section>
 
 <section class="bloc" id="re-cantine"><h3>La bourse et la cantine</h3>
 <p>L’inscription à la cantine et la demande de bourse se font en ligne, avec le compte ÉduConnect. En cas de difficulté, on peut joindre le secrétariat d’intendance du collège. En cas de difficultés financières, le fonds social du collège peut aider, par l’assistante sociale.</p>
