@@ -922,6 +922,13 @@ html.dys .compte-ong a[aria-current="page"]{text-decoration:none;border-bottom-w
 .cpt-maj{margin-top:14px}
 html.dys .cpt-note{border:2px solid var(--line);border-radius:10px}
 html.dys .cpt-pos,html.dys .cpt-neg,html.dys .cpt-hist td.cpt-p b{color:var(--ink)}
+/* alertes de l'élève (05/12/2026) */
+.cpt-al{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-width:700px}
+.cpt-al li{background:var(--sheet);border:1px solid var(--line);border-left:4px solid var(--brick);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.cpt-al li.cpt-al-sun{border-left-color:var(--sun)}
+.cpt-al-l{display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:6px}
+.cpt-al small{color:var(--muted)}
+html.dys .cpt-al li{border:2px solid var(--ink);border-left-width:6px}
 
 </style>
 <div id="app"></div>
@@ -30934,7 +30941,7 @@ const LABO = (function () {
   vues.badges = h => h === 'badges' ? `<div class="page-h"><h2>Badges</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Tous les badges à gagner : en couleur ceux que tu as obtenus, en gris ceux qui restent.</p></div>
     <div id="pp-badges"><p class="empty">Connecte-toi au Laboratoire pour voir tes badges.</p></div>` : null;
   /* « Mon comportement » (Augustin, 05/12/2026) : note de vie de classe et historique daté, envoyés par le Cahier de suivi ; rempli par serveur/sync.js */
-  vues.comportement = h => h === 'comportement' ? `<div class="page-h"><h2>Mon comportement</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Ta note de vie de classe de chaque trimestre et tout ce qui a été noté en classe, jour par jour.</p></div>
+  vues.comportement = h => h === 'comportement' ? `<div class="page-h"><h2>Mon comportement</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Tes alertes, ta note de vie de classe de chaque trimestre et tout ce qui a été noté en classe, jour par jour.</p></div>
     <div id="mon-comport"><p class="empty">Connecte-toi au Laboratoire pour voir ton comportement.</p></div>` : null;
   /* « Mes bilans » (refonte des parcours, lot 6) : calcul et affichage dans bilans.js. Version en ligne : serveur/sync.js
      remplit #mes-bilans après le code à 4 chiffres (élève connecté) ; sans compte, la page montre directement les résultats de cet appareil. */
@@ -33717,7 +33724,10 @@ const LABO_SYNC = (function () {
     const carte = n => `<div class="cpt-note${n.t === cur ? ' cur' : ''}"><span class="cpt-t">${TRIMS[n.t - 1]}</span><b class="cpt-n">${esc(virg(n.note))}<small>/20</small></b>
 <small>${n.figee ? 'Note enregistrée le ' + esc(frJ(n.le)) : 'Note provisoire' + (n.t === cur ? ', elle bouge encore' : '')}</small>
 <small class="cpt-det">${sgn(n.pts)}${NB}point${Math.abs(n.pts) > 1 ? 's' : ''}${K.passeport ? ` · ${plur(n.badges, 'badge')}` : ''}</small></div>`;
-    let h = notes.length ? `<h3 class="bg-h">Ma note de vie de classe</h3><div class="cpt-notes">${notes.map(carte).join('')}</div>` : '';
+    /* alertes de l'élève envoyées par le Cahier (05/12/2026) : absences, retards, moyenne, documents de rentrée, stage */
+    const A = K.alertes || [];
+    let h = A.length ? `<h3 class="bg-h">Mes alertes <span>${A.length}</span></h3><ul class="cpt-al">${A.map(a => `<li class="cpt-al-${a.cls === 'sun' ? 'sun' : 'red'}"><span class="cpt-al-l">${esc(a.lab)}</span> ${esc(a.txt).replace(/^T([123]) : /, (m, t) => TRIMS[t - 1] + NB + ': ')}${a.date ? ` <small>(${esc(frJ(a.date))})</small>` : ''}</li>`).join('')}</ul>` : '';
+    h += notes.length ? `<h3 class="bg-h">Ma note de vie de classe</h3><div class="cpt-notes">${notes.map(carte).join('')}</div>` : '';
     if (notes.length && c.depart != null) h += `<p class="small cpt-calc">Comment elle est calculée${NB}: tu pars de ${esc(virg(c.depart))}${NB}; chaque point gagné ou perdu compte ${esc(virg(c.pt))}${K.passeport && c.tampon ? `, chaque badge ajoute ${esc(virg(c.tampon))}` : ''}${K.passeport && c.passeport ? `, chaque passeport complet ajoute ${esc(virg(c.passeport))}` : ''}. La note reste entre 0 et 20, arrondie au demi-point.</p>`;
     const H = K.hist || [], ts = [...new Set(H.map(e => e.t).filter(Boolean))].sort();
     const L = filtre ? H.filter(e => e.t === filtre) : H;
