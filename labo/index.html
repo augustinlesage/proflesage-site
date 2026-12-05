@@ -913,6 +913,7 @@ html.dys .calli-defi{border-style:solid}
   #calli-print svg.seyes{width:180mm;margin:0 auto;break-inside:avoid;border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   @page{size:A4;margin:12mm 15mm}
 }
+.calli-discret{margin:18px 0 0}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
@@ -31057,7 +31058,7 @@ const LABO = (function () {
     <div class="section-h"><h2 id="rub-h">Les quatre rubriques</h2><p>Pour la ${L}</p></div>
     <div class="rubriques">
       ${rub('parcours', 1, 'Parcours', 'Leçon progressive et mise à niveau' + NB + ': un diagnostic, des cours, des exercices, un bilan.', parcItems.slice(0, 6).map(i => li(i[0], i[1], i[2])).join(''), 'Tous les parcours', '#parcours')}
-      ${(() => { const A = (window.PARC2 ? window.PARC2.approAccueil(S.niveau) : []).slice(0, 5); if (window.ATELIER) A.push(ATELIER.accueilLigne()); return rub('approfondissement', 2, 'Approfondissement', 'Deux séries par étape du parcours, consolidation et défi, conseillées selon ton diagnostic et tes erreurs.', A.length ? A.map(a => li(a[0], a[1], a[2], a[3])).join('') : li('#approfondissement', 'Séries de la ' + L, 'Bientôt'), 'Toutes les séries', '#approfondissement'); })()}
+      ${(() => { const A = (window.PARC2 ? window.PARC2.approAccueil(S.niveau) : []).slice(0, 4); const AT = window.ATELIER && ATELIER.accueilLigne(); if (AT) A.unshift(AT); return rub('approfondissement', 2, 'Approfondissement', 'Deux séries par étape du parcours, consolidation et défi, conseillées selon ton diagnostic et tes erreurs.', A.length ? A.map(a => li(a[0], a[1], a[2], a[3])).join('') : li('#approfondissement', 'Séries de la ' + L, 'Bientôt'), 'Toutes les séries', '#approfondissement'); })()}
       ${rub('entrainements', 3, 'Entrainements', 'Les flashcards, pour acquérir les réflexes.', entr.map(d => li(lienLot(d.id), d.nom, th(d.rub || d.th), conseilles.includes(d.id))).join(''), `Les lots de ${L}`, '#entrainements')}
       ${rub('ceintures', 4, 'Ceintures', 'Certifier ce que tu sais, en grammaire, en conjugaison, en orthographe, en homophones et en vocabulaire.', C ? C.ECHELLES.map(e => li('#ceintures', e.nom + ' · ' + L, C.compte(e.id, S.niveau) + ' / 7')).join('') : '', 'Mon passeport de grammaire', '#passeport')}
     </div>
@@ -32053,14 +32054,15 @@ const LABO = (function () {
     const f = flat(pid);
     const res = (s, c) => { const x = P.prog[skey(pid, s, c)]; return x ? ` <span class="ap-sc">${x.score}/${x.total}</span>` : ''; };
     return `<div class="page-h"><h2>Approfondissement</h2><p>Pour chaque étape du parcours, deux séries${NB}: une <b>consolidation</b> pour revoir la notion pas à pas, un <b>défi</b> pour aller plus loin. Les séries conseillées tiennent compte de ton diagnostic et de tes erreurs.</p></div>
-    ${window.ATELIER ? ATELIER.carte() : ''}
+    ${window.ATELIER ? ATELIER.carte('haut') : ''}
     <div class="levels-row">${filtre}<span class="hint">${esc(p.titre)}</span></div>
     <section class="card ap-cons" aria-labelledby="ap-cons-h"><h3 id="ap-cons-h">Conseillé pour toi</h3>${conseil}</section>
     ${vueHTML(pid)}
     <div class="plan">${groupes(pid, 'h2').map(g => `${g.avant}<section class="mod ${g.cl}"><h3>${g.num ? `<span class="tnum">${g.num}</span>` : g.dot ? '<span class="mdot"></span>' : ''}${esc(g.titre)}</h3><ol>${g.ix.map(i => {
       const s = f[i].s, a = A[s.id]; if (!a) return '';
       return `<li><div class="stp ap-l"><span class="t"><b>${nb(s.titre)}</b><span>${g.num ? pastille(pid, i) + ' ' : ''}${nb(s.sub || '')}</span></span><span class="ap-b">${['c', 'd'].filter(c => a[c]).map(c => `<a class="btn ${c === 'c' ? 'ghost ' : ''}small" href="#serie-${pid}-${i}-${c}">${SERIE_T[c][0]}${res(s, c)}</a>`).join('')}</span></div></li>`;
-    }).join('')}</ol></section>`).join('')}</div>`;
+    }).join('')}</ol></section>`).join('')}</div>
+    ${window.ATELIER ? ATELIER.carte('bas') : ''}`;
   }
   function serie(pid, i, c) {
     const f = flat(pid), A = AP[pid];
@@ -33143,13 +33145,19 @@ const ATELIER = (function () {
     : `<svg class="bg-svg${ok ? '' : ' verrou'}" viewBox="0 0 24 24" width="${t / 2}" height="${t / 2}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PEN}</svg>`;
 
   /* ---------- Carte de l'Approfondissement et ligne de l'accueil ---------- */
-  function carte() {
+  /* Augustin, 05/12/2026 : « l'atelier n'est mis en évidence que pour les élèves signalés avec un problème de graphie dans le Cahier de suivi ».
+     S.graphie : envoyé par le Cahier (champ « Problèmes de graphie ? » = Oui), reçu à la connexion (sync.js). Les autres élèves gardent
+     un lien discret en bas de l'Approfondissement. */
+  const signale = () => S.graphie === true;
+  function carte(pos) {
     const b = bilan(), x = C();
-    return `<a class="card calli-carte" href="#atelier-ecriture"><span class="calli-med">${medaille(!!x.fini, 64)}</span><span class="calli-ct"><span class="pill">Atelier</span><b>Atelier de calligraphie</b>
+    if (pos === 'bas') return signale() ? '' : `<p class="small muted calli-discret">Pour soigner ton écriture${NB}: <a href="#atelier-ecriture">atelier de calligraphie</a>${b.ok ? ` (${x.fini ? 'terminé' : b.ok + '/' + b.n + ' stations'})` : ''}.</p>`;
+    if (!signale()) return '';
+    return `<a class="card calli-carte" href="#atelier-ecriture"><span class="calli-med">${medaille(!!x.fini, 64)}</span><span class="calli-ct"><span class="row"><span class="pill">Atelier</span><span class="tag conseil">Conseillé pour toi</span></span><b>Atelier de calligraphie</b>
       <span class="small muted">Posture, gestes, lettres, copie et vitesse, sur papier, avec des feuilles à imprimer. Termine les ${b.n} stations pour gagner le badge «${NB}Belle écriture${NB}».</span>
       <span class="calli-prog"><span class="prog"><div style="width:${Math.round(b.ok / b.n * 100)}%"></div></span><span class="small">${x.fini ? 'Terminé le ' + esc(x.fini) : b.ok + ' / ' + b.n + ' stations'}${b.defis ? ' · ' + b.defis + ' défi' + (b.defis > 1 ? 's' : '') : ''}</span></span></span></a>`;
   }
-  const accueilLigne = () => { const b = bilan(), x = C(); return ['#atelier-ecriture', 'Atelier de calligraphie', x.fini ? 'Terminé' : b.ok ? b.ok + '/' + b.n : 'Badge']; };
+  const accueilLigne = () => { if (!signale()) return null; const b = bilan(), x = C(); return ['#atelier-ecriture', 'Atelier de calligraphie', x.fini ? 'Terminé' : b.ok ? b.ok + '/' + b.n : 'Badge', !x.fini]; };
 
   /* ---------- Sommaire de l'atelier ---------- */
   function sommaire() {
@@ -34061,6 +34069,11 @@ const LABO_SYNC = (function () {
 
   /* Ce que le serveur sait en plus (ceinture validée par le professeur, autre navigateur) :
      on l'ajoute à l'état en mémoire SANS remplacer les objets (ceintures.js et parcours.js en gardent la référence). */
+  /* « Problèmes de graphie » du Cahier de suivi (05/12/2026) : met en évidence l'atelier de calligraphie (atelier.js) */
+  function graphie(d) {
+    if (!d || typeof d.graphie !== 'boolean' || typeof LABO === 'undefined' || !LABO.S) return;
+    if (LABO.S.graphie !== d.graphie) { LABO.S.graphie = d.graphie; ecrire(KL, LABO.S); if (document.getElementById('vue')) LABO.route(); }
+  }
   function appliquer(serveur) {
     if (!serveur) return;
     const m = fusion(etatLocal(), serveur);
@@ -34369,7 +34382,7 @@ ${champ('bl-old', 'Code actuel')}${champ('bl-pin', 'Nouveau code')}${champ('bl-p
     window.addEventListener('pageshow', bientot);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') envoyer(true); });
     setInterval(envoyer, 15000);
-    appel('charger', { jeton: compte.jeton }).then(d => { appliquer(d.etat); pastille('ok'); envoyer(); travail(); })
+    appel('charger', { jeton: compte.jeton }).then(d => { graphie(d); appliquer(d.etat); pastille('ok'); envoyer(); travail(); })
       .catch(err => { if (err.status === 401) deconnexion(true); else pastille('horsligne'); });
   }
   function start() {

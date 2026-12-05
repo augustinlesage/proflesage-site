@@ -343,7 +343,7 @@ function eleve(string $action, array $body): void {
     avecVerrou("{$j['cl']}-{$j['el']}", function () use ($j, $action, $body) {
       $rec = lireJ(recRel($j['cl'], $j['el']));
       if (!$rec || (int) ($rec['pv'] ?? 0) !== $j['pv']) erreur('Session expirée : reconnecte-toi.', 401);
-      if ($action === 'charger') repondre(['etat' => etatPropre($rec['etat'] ?? [])]);
+      if ($action === 'charger') { $g = (lireJ('cahier-badges.json', [])['eleves'] ?? [])[$j['el']]['graphie'] ?? null; repondre(['etat' => etatPropre($rec['etat'] ?? [])] + ($g === null ? [] : ['graphie' => (bool) $g])); }
       if ($action === 'badges') repondre(badgesEleve($j['cl'], $j['el']));
       if ($action === 'comportement') { $K = lireJ('cahier-comport.json', []); repondre(['comport' => $K['eleves'][$j['el']] ?? null, 'date' => $K['date'] ?? null]); }
       if ($action === 'travail') repondre(['plans' => plansEleve($j['cl'], $j['el'])]);
@@ -785,6 +785,7 @@ function recevoirBadgesCahier($args): array {
     /* comportement (05/12/2026) : note de vie de classe par trimestre + historique daté, gardés à part dans cahier-comport.json */
     if (array_key_exists('comport', $x)) { $avecComp = true; $k = comportPropre($x['comport']); if ($k) $comp[$el] = $k; }
     $out[$el] = ['n' => max(0, (int) ($x['n'] ?? 0)), 'dif' => max(0, (int) ($x['dif'] ?? 0)), 'pass' => max(0, (int) ($x['pass'] ?? 0)), 'actif' => !empty($x['actif']),
+      'graphie' => !empty($x['graphie']), /* « Problèmes de graphie ? » = Oui dans le Cahier (05/12/2026) : atelier de calligraphie mis en évidence */
       'badges' => array_values(array_filter(array_map(fn($b) => badgePropre($b, false), array_slice((array) ($x['badges'] ?? []), 0, 300)))),
       'trophees' => array_values(array_filter(array_map(fn($b) => badgePropre($b, true), array_slice((array) ($x['trophees'] ?? []), 0, 50))))];
   }
