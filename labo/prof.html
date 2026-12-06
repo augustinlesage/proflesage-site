@@ -1201,7 +1201,7 @@ html.dys .rl-ch small,html.dys .rl-tag{font-size:.85rem}
 .p-check{display:flex;align-items:center;gap:6px;font-size:.88rem;padding-bottom:8px}
 .p-reg{display:flex;flex-direction:column;gap:14px}
 .p-reg .row{display:flex;flex-wrap:wrap;gap:8px}
-.p-table th[scope=row]{background:transparent;font-size:.92rem;vertical-align:top}
+.p-table th[scope=row]{background:transparent;font-size:.92rem;vertical-align:top;border-bottom:0}
 .p-table td{vertical-align:top}
 .tw td.n{text-align:right;font-variant-numeric:tabular-nums}
 .p-in{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:4px 8px;width:100%;min-width:120px}
@@ -1394,6 +1394,13 @@ body>.wrap{padding-top:0}
 .p-table tbody.p-el th[rowspan]{vertical-align:top}
 .p-table tbody.p-el .p-sous summary{font-weight:600}
 .p-table tbody.p-el .p-sous details[open]{padding-bottom:8px}
+
+/* Notes › Synthèse (06/12/2026) */
+.p-synth th a{color:inherit;text-decoration:none}
+.p-synth th a:hover{text-decoration:underline}
+.p-synth .p-moy{background:var(--acc-soft)}
+.p-synth tfoot>tr>*{border-top:3px solid var(--clay);font-weight:700;background:var(--soft)}
+.p-synth tfoot th[scope=row]{font-size:.92rem}
 
 </style>
 </head>
@@ -3639,7 +3646,7 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
   let CL = { list: [] }, SUIVI = [], onglet = 'afaire', clSel = '', modif = false;
   /* espace réorganisé (Augustin, 06/12/2026) : cinq onglets, deux d'entre eux avec des sous-onglets ; dernière vue et dernière classe gardées sur cet ordinateur */
   const ONGLETS = ['afaire', 'eleves', 'travail', 'notes', 'gestion'];
-  const SOUS = { notes: 'ceintures', gestion: 'classes' };
+  const SOUS = { notes: 'synthese', gestion: 'classes' };
   try { const v = JSON.parse(localStorage.getItem('labo.prof.vue')) || {}; if (ONGLETS.includes(v.o)) onglet = v.o; Object.assign(SOUS, v.sous || {}); if (v.cl) clSel = v.cl; } catch (e) { }
   const garderVue = () => { try { localStorage.setItem('labo.prof.vue', JSON.stringify({ o: onglet, sous: SOUS, cl: clSel })); } catch (e) { } };
   let REG = { du: '', au: '', objectif: 10, validees: false };
@@ -3751,12 +3758,12 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
     centrerOnglet(); garderVue();
     if (onglet === 'eleves') return LABO_TDB.eleves(ctx).catch(err => erreurAppel(err));
     if (onglet === 'travail') return LABO_TDB.plan(ctx).catch(err => erreurAppel(err));
-    if (onglet === 'notes') return SOUS.notes === 'bilans' ? bilans().catch(err => erreurAppel(err)) : SOUS.notes === 'parcours' || SOUS.notes === 'appro' ? seances(SOUS.notes) : suivi();
+    if (onglet === 'notes') return SOUS.notes === 'bilans' ? bilans().catch(err => erreurAppel(err)) : SOUS.notes === 'parcours' || SOUS.notes === 'appro' ? seances(SOUS.notes) : SOUS.notes === 'synthese' ? synthese() : suivi();
     if (onglet === 'gestion') return SOUS.gestion === 'donnees' ? donnees() : SOUS.gestion === 'reglages' ? reglages() : classes();
     return LABO_TDB.aFaire(ctx).catch(err => erreurAppel(err));
   }
   /* sous-onglets (sélecteur segmenté, comme l'Aide du Laboratoire) */
-  const SOUS_T = { notes: [['parcours', 'Parcours'], ['appro', 'Approfondissement'], ['bilans', 'Entrainements'], ['ceintures', 'Ceintures']], gestion: [['classes', 'Classes et élèves'], ['donnees', 'Sauvegarde et Cahier'], ['reglages', 'Réglages']] };
+  const SOUS_T = { notes: [['synthese', 'Synthèse'], ['parcours', 'Parcours'], ['appro', 'Approfondissement'], ['bilans', 'Entrainements'], ['ceintures', 'Ceintures']], gestion: [['classes', 'Classes et élèves'], ['donnees', 'Sauvegarde et Cahier'], ['reglages', 'Réglages']] };
   const sousOnglets = o => `<nav class="fcp-bar p-sous-ong" aria-label="Sous-rubriques">${SOUS_T[o].map(([k, t]) => `<a href="#" data-o="${o}:${k}"${SOUS[o] === k ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
   /* la classe se choisit une seule fois, dans l'en-tête */
   function majClasses() {
@@ -3845,6 +3852,35 @@ ${S.map(x => `<tr><td>${esc(x.date)}</td><td>${esc(x.par)}</td><td>${esc(x.etape
       if (!detail) t.push([e.prenom, virg(moyNote(S))]);
       else for (const x of S) t.push([c.nom, e.prenom, x.date, x.par, x.etape, ...(appro ? [x.serie] : []), x.sc, x.n, x.aide || '', minutes(x.sec), virg(x.note)]); }
     telecharger(`${detail ? 'Séances' : 'Notes'} ${nom} ${c.nom} ${aujourdhui().replace(/\//g, '-')}.csv`, t);
+  }
+  /* Synthèse : toutes les notes proposées de chaque élève, une colonne par partie du Labo (Augustin, 06/12/2026) */
+  const PARTIES_N = [['parcours', 'Parcours'], ['appro', 'Approfondissement'], ['bilans', 'Entrainements'], ['ceintures', 'Ceintures']];
+  function notesEleve(c, e, M) {
+    const r = recDe(c.id, e.id), P = seancesDe(r, false), A = seancesDe(r, true), l = M[e.id], k = l ? noteDe(c.id, l) : null, b = r ? bilan(r) : null;
+    const N = { parcours: [moyNote(P), P.length, 'séance'], appro: [moyNote(A), A.length, 'série'], bilans: [k ? k.note : null, k ? k.lots.length : 0, 'lot'], ceintures: [b ? b.note : null, b ? b.essais.length : 0, 'test'] };
+    const v = PARTIES_N.map(([q]) => N[q][0]).filter(x => x != null);
+    return { N, moy: v.length ? Math.round(v.reduce((a, x) => a + x, 0) / v.length * 10) / 10 : null };
+  }
+  function synthese() {
+    const c = CL.list.find(x => x.id === clSel);
+    if (!c) return cadre('<p>Aucune classe.</p>');
+    const M = parEleve(clSel), L = c.eleves.map(e => Object.assign({ e }, notesEleve(c, e, M)));
+    const moyCol = f => { const v = L.map(f).filter(x => x != null); return v.length ? Math.round(v.reduce((a, x) => a + x, 0) / v.length * 10) / 10 : null; };
+    const cell = ([n, nb, u]) => n == null ? '<td class="n muted">–</td>' : `<td class="n"><b>${virg(n)}</b><br><span class="small muted">${nb}${NB}${u}${nb > 1 ? 's' : ''}</span></td>`;
+    cadre(`<div class="page-h"><h2>Notes</h2><div class="p-notes-h">${NOTES_INTRO()}${periodeHTML()}</div></div>
+${sousOnglets('notes')}
+<div class="card p-reg"><p class="small muted">Toutes les notes proposées de chaque élève pendant la période choisie, une colonne par partie du Labo (sous la note, le nombre de séances, séries, lots ou tests qui la composent). La moyenne est celle des parties où l’élève a une note${NB}; une partie sans travail ne compte pas. Le détail et le calcul de chaque note sont dans son onglet.</p>
+<div class="row"><button class="btn" type="button" data-x="csv-synthese">Télécharger le tableau (CSV)</button><button class="btn ghost" type="button" data-x="recharger">Actualiser</button></div></div>
+<div class="card tw p-table p-synth"><table><thead><tr><th>Prénom</th>${PARTIES_N.map(([k, t]) => `<th><a href="#" data-o="notes:${k}">${t}</a></th>`).join('')}<th>Moyenne</th></tr></thead><tbody>
+${L.map(({ e, N, moy }) => `<tr><th scope="row">${esc(e.prenom)}</th>${PARTIES_N.map(([k]) => cell(N[k])).join('')}<td class="n p-moy"><b>${moy == null ? '–' : virg(moy)}</b></td></tr>`).join('')}
+</tbody><tfoot><tr><th scope="row">Moyenne de la classe</th>${PARTIES_N.map(([k]) => { const m = moyCol(x => x.N[k][0]); return `<td class="n">${m == null ? '–' : virg(m)}</td>`; }).join('')}<td class="n p-moy">${(m => m == null ? '–' : virg(m))(moyCol(x => x.moy))}</td></tr></tfoot></table></div>`);
+    lierPeriode(synthese);
+  }
+  function csvSynthese() {
+    const c = CL.list.find(x => x.id === clSel); if (!c) return;
+    const M = parEleve(clSel), t = [['Classe', 'Prénom', ...PARTIES_N.flatMap(([, n]) => [n + ' /20', n + ' (nombre)']), 'Moyenne /20', 'Période', 'Export du']];
+    for (const e of c.eleves) { const { N, moy } = notesEleve(c, e, M); t.push([c.nom, e.prenom, ...PARTIES_N.flatMap(([k]) => [virg(N[k][0]), N[k][1] || '']), virg(moy), periodeTxt(), aujourdhui()]); }
+    telecharger(`Notes synthèse ${c.nom} ${aujourdhui().replace(/\//g, '-')}.csv`, t);
   }
   /* Période des notes (ceintures et Entrainements) : en tête de la page Notes, à droite du titre (Augustin, 06/12/2026) */
   /* « 1ᵉʳ trimestre » toujours (Augustin, 06/12/2026) : exposant Unicode dans <option>, qui n'accepte pas <sup> */
@@ -4217,6 +4253,7 @@ ${sousOnglets('gestion')}
         const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(d)], { type: 'application/json' })); a.download = `Laboratoire - badges pour le Cahier ${aujourdhui().replace(/\//g, '-')}.json`;
         document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); return flash(`Fichier prêt (${d.eleves.length} élèves) : importe-le dans le Cahier de suivi, Comportements › Badges.`); }
       if (x === 'csv-notes') return csvNotes();
+      if (x === 'csv-synthese') return csvSynthese();
       if (x === 'notes-seances' || x === 'csv-seances') return csvSeances(t.dataset.s, x === 'csv-seances');
       if (x === 'csv-ceintures') return csvCeintures();
       if (x === 'csv-bilans') return csvBilans(false);
