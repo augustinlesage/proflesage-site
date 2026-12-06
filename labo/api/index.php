@@ -338,13 +338,18 @@ function eleve(string $action, array $body): void {
       repondre(['jeton' => jeton($cl, $el, (int) ($rec['pv'] ?? 0)), 'etat' => etatPropre($rec['etat'] ?? []), 'prenom' => $e['prenom'], 'classe' => $c['nom']]);
     });
   }
-  if ($action === 'charger' || $action === 'sauver' || $action === 'journal' || $action === 'badges' || $action === 'comportement' || $action === 'travail') {
+  if ($action === 'charger' || $action === 'sauver' || $action === 'journal' || $action === 'badges' || $action === 'badges-vus' || $action === 'comportement' || $action === 'travail') {
     $j = lireJeton($body['jeton'] ?? ''); if (!$j) erreur('Session expirée : reconnecte-toi.', 401);
     avecVerrou("{$j['cl']}-{$j['el']}", function () use ($j, $action, $body) {
       $rec = lireJ(recRel($j['cl'], $j['el']));
       if (!$rec || (int) ($rec['pv'] ?? 0) !== $j['pv']) erreur('Session expirée : reconnecte-toi.', 401);
       if ($action === 'charger') { $g = (lireJ('cahier-badges.json', [])['eleves'] ?? [])[$j['el']]['graphie'] ?? null; repondre(['etat' => etatPropre($rec['etat'] ?? [])] + ($g === null ? [] : ['graphie' => (bool) $g])); }
-      if ($action === 'badges') repondre(badgesEleve($j['cl'], $j['el']));
+      /* notification « Nouveau badge » (Augustin, 06/12/2026) : bvus = badges déjà montrés à l'élève (null = jamais : rien n'est annoncé la première fois) */
+      if ($action === 'badges') repondre(badgesEleve($j['cl'], $j['el']) + ['vus' => isset($rec['bvus']) && is_array($rec['bvus']) ? $rec['bvus'] : null]);
+      if ($action === 'badges-vus') {
+        $ids = array_values(array_unique(array_filter(is_array($body['ids'] ?? null) ? $body['ids'] : [], fn($x) => is_string($x) && preg_match('/^[a-z]{1,2}:[A-Za-z0-9_-]{1,60}(#\d{1,4})?$/', $x))));
+        $rec['bvus'] = array_slice($ids, 0, 500); ecrireJ(recRel($j['cl'], $j['el']), $rec); repondre(['ok' => true]);
+      }
       if ($action === 'comportement') { $K = lireJ('cahier-comport.json', []); repondre(['comport' => $K['eleves'][$j['el']] ?? null, 'date' => $K['date'] ?? null]); }
       if ($action === 'travail') repondre(['plans' => plansEleve($j['cl'], $j['el'])]);
       if ($action === 'journal') repondre(['journal' => array_slice(lireJournal($j['cl'], $j['el']), -500), 'bilans' => listeBilans($j['cl'], $j['el'])]);
