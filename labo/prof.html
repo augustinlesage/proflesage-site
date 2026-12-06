@@ -3779,8 +3779,7 @@ ${compoHTML(c)}
 <div class="card"><div class="p-row"><span><b>${c ? esc(c.nom) : ''}</b></span><button class="btn ghost" type="button" data-x="ajout-classe">+ Nouvelle classe</button></div></div>
 ${c ? `<div class="card p-classe">
   <div class="p-row"><label class="field">Nom de la classe<input id="c-nom" value="${esc(c.nom)}"></label>
-  <label class="field">Code de classe<input id="c-code" value="${esc(c.code)}" autocomplete="off"></label>
-  <button class="btn ghost" type="button" data-x="code-auto">Proposer un code</button></div>
+</div>
   <div class="tw"><table><thead><tr><th>Prénom = identifiant</th><th>Compte</th><th>Dernière visite</th><th></th></tr></thead><tbody>
   ${c.eleves.map((e, i) => { const r = recDe(c.id, e.id); return `<tr><td><input class="p-in" data-i="${i}" value="${esc(e.prenom)}"></td>
     <td>${!r ? '<span class="muted">pas encore</span>' : r.bloque ? 'bloqué 10 min' : r.code ? 'actif, code secret créé' : 'actif'}${e.src === 'cahier' ? '<br><span class="small muted">ajouté par le Cahier</span>' : ''}</td><td>${r ? fr(r.vu) : ''}</td>
@@ -3815,7 +3814,7 @@ ${ab.length ? `<p class="small"><b>Dans cette classe mais pas dans le Cahier${NB
   }
   function lireForm() {
     const c = CL.list.find(x => x.id === clSel); if (!c || !$('#c-nom')) return;
-    c.nom = $('#c-nom').value.trim() || c.nom; c.code = $('#c-code').value.trim();
+    c.nom = $('#c-nom').value.trim() || c.nom; /* code de classe retiré le 06/12/2026 (Augustin) : la connexion se fait par prénom + code secret */
     document.querySelectorAll('.p-in').forEach(i => { c.eleves[+i.dataset.i].prenom = i.value.trim() || c.eleves[+i.dataset.i].prenom; });
   }
   const rid = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('');
