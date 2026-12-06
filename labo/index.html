@@ -33912,6 +33912,8 @@ const LABO = (function () {
     if (!T.libre) {
       const s = C[T.id] = C[T.id] || {};
       s.essais = (s.essais || 0) + 1;
+      /* 06/12/2026 (Augustin) : chaque essai compté est noté, réussi ou raté → historique des scores pour la note du trimestre (espace professeur) */
+      s.hist = (Array.isArray(s.hist) ? s.hist : []).concat([{ d: today(), sc: ok, n: T.qs.length, r: reussi ? 1 : 0 }]).slice(-40);
       if (reussi) { if (s.etat !== 'validee') { s.etat = 'reussie'; s.date = today(); s.score = ok; s.total = T.qs.length; s.code = codeDe(S.prenom, T.id, s.date, ok); } code = s.code; }
       else { s.echec = today(); }
       save();

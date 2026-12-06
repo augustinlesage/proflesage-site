@@ -166,7 +166,11 @@ function fusion($A, $B): array {
   $la = objA($A['labo'] ?? []); $lb = objA($B['labo'] ?? []); $fa = objA($A['fc'] ?? []); $fb = objA($B['fc'] ?? []);
   $C = objA($la['ceintures'] ?? []);
   foreach (objA($lb['ceintures'] ?? []) as $id => $s) { $v = $C[$id] ?? null;
-    if (!$v || rangC($s) > rangC($v) || (rangC($s) === rangC($v) && (float) ($s['score'] ?? 0) >= (float) ($v['score'] ?? 0))) $C[$id] = $s; }
+    $s = objA($s); $v = $v ? objA($v) : null;
+    /* historique des essais notés (06/12/2026) : réunion des deux côtés, sans doublon */
+    $H = []; foreach (array_merge(array_values((array) ($v['hist'] ?? [])), array_values((array) ($s['hist'] ?? []))) as $h) { $h = objA($h); $H[json_encode([$h['d'] ?? '', $h['sc'] ?? '', $h['n'] ?? '', $h['r'] ?? ''])] = $h; }
+    if (!$v || rangC($s) > rangC($v) || (rangC($s) === rangC($v) && (float) ($s['score'] ?? 0) >= (float) ($v['score'] ?? 0))) $C[$id] = $s;
+    if ($H) { usort($H, fn($a, $b) => jourFr($a['d'] ?? '') - jourFr($b['d'] ?? '')); $C[$id]['hist'] = array_slice(array_values($H), -40); } }
   $pa = objA($la['parcours'] ?? []); $pb = objA($lb['parcours'] ?? []);
   $P = objA($pa['prog'] ?? []);
   foreach (objA($pb['prog'] ?? []) as $k => $s) { $v = $P[$k] ?? null;
