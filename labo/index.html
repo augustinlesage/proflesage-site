@@ -1056,19 +1056,24 @@ html.dys .arr-nom,html.dys .compte-b,html.dys .compte-menu{border:2px solid var(
 .bg-it small{font-size:.72rem;color:var(--muted);line-height:1.2}
 .bg-it.off b{color:var(--muted);font-weight:600}
 .arr-aide{margin:0;color:var(--muted)}
-/* Mes bilans · Mes badges · Mon passeport : barre d'onglets discrète sous l'entête, sous le trait de couleur (04/12/2026) */
-#labo>.compte-ong{display:flex;flex-wrap:wrap;gap:2px 18px;padding-top:2px;margin-bottom:-10px}
-.compte-ong a{font-size:.82rem;line-height:1.2;text-decoration:none;color:var(--muted);padding:3px 0 4px;border-bottom:2px solid transparent;white-space:nowrap}
-.compte-ong a:hover{color:var(--ink)}
-.compte-ong a[aria-current="page"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
-html.dys .compte-ong a{color:var(--ink);text-decoration:underline}
-html.dys .compte-ong a[aria-current="page"]{text-decoration:none;border-bottom-width:3px}
+/* « Mon espace personnel » (06/12/2026) : les cinq pages de l'élève dans le menu du prénom ; barre segmentée en haut de ces pages seulement */
+.compte-titre{margin:0;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.compte-liens{display:flex;flex-direction:column;margin:-2px 0 2px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.compte-liens a{display:block;padding:6px 8px;margin:0 -8px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:.92rem}
+.compte-liens a:hover{background:var(--acc-soft)}
+.compte-liens a[aria-current="page"]{font-weight:700;background:var(--acc-soft)}
+html.dys .compte-liens a{text-decoration:underline}
+html.dys .compte-liens a[aria-current="page"]{text-decoration:none}
+.esp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 18px}
+.esp-bar .fcp-bar{margin:0}
+.esp-titre{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 @media (max-width:720px){
   #labo .top-outils{width:100%}
   .top-outils .compte{margin-left:0;margin-right:auto}
   .top-outils .compte-b{padding:3px 10px}
   .top-outils .compte-menu{right:auto;left:0}
-  #labo>.compte-ong{gap:2px 16px}
+  .esp-bar .fcp-bar{border-radius:16px}
+  .esp-bar .fcp-bar a{padding:4px 11px}
 }
 /* « Mon comportement » (05/12/2026) : note de vie de classe par trimestre + historique daté envoyés par le Cahier de suivi */
 #mon-comport{--cp-pos:#2f7a4a;--cp-neg:var(--brick)}
@@ -31872,15 +31877,16 @@ const LABO = (function () {
     ['accueil', 'Accueil'], ['parcours', 'Parcours'], ['approfondissement', 'Approfondissement'],
     ['entrainements', 'Entrainements'], ['ceintures', 'Ceintures'], ['memos', 'Aide'] /* « Aide » : Mémos + Notions (Augustin, 22/11/2026) */
   ];
+  /* « Mon espace personnel » (Augustin, 06/12/2026) : ouvert depuis le menu du prénom (serveur/sync.js), plus de barre sur l'accueil et les autres pages.
+     Sur ces pages seulement, une barre segmentée (comme Aide) permet de passer de l'une à l'autre. */
+  const ESPACE = [['bilans', 'Mes bilans'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement']];
+  const espaceBar = h => `<div class="esp-bar"><span class="esp-titre">Mon espace personnel</span><nav class="fcp-bar" aria-label="Mon espace personnel">${ESPACE.map(([e, t]) => `<a href="#${e}"${h === e ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div>`;
   function rubriqueDe(h) {
     if (!h || h === 'accueil') return 'accueil';
     if (h === 'memos' || h === 'notions' || h === 'homophones') return 'memos'; /* « Notions par niveau » : avec les Mémos (Augustin, 22/11/2026) */
     if (/^(parcours|diag|etape)/.test(h)) return 'parcours';
     if (/^atelier-ecriture/.test(h)) return 'approfondissement'; /* atelier de calligraphie (05/12/2026), dans l'Approfondissement */
-    if (h === 'badges') return 'badges'; /* onglet « Badges » (Augustin, 22/11/2026) */
-    if (h === 'bilans') return 'bilans'; /* « Mes bilans » (lot 6) */
-    if (h === 'comportement') return 'comportement'; /* « Mon comportement » (Augustin, 05/12/2026) */
-    if (h === 'erreurs') return 'erreurs'; /* « Mes erreurs » : fiche d'aide à la relecture (Augustin, 06/12/2026) */
+    if (ESPACE.some(([e]) => e === h)) return 'espace'; /* « Mon espace personnel » (Augustin, 06/12/2026) : bilans, erreurs, badges, passeport, comportement */
     if (/^(ceinture|test|passeport)/.test(h)) return 'ceintures';
     return h;
   }
@@ -31986,6 +31992,7 @@ const LABO = (function () {
     let html = null;
     for (const k of Object.keys(vues)) { const out = vues[k](h); if (out != null) { html = out; break; } }
     if (html == null) html = accueil();
+    if (r === 'espace') html = espaceBar(h) + html;
     v.innerHTML = html;
     document.dispatchEvent(new CustomEvent('labo:vue', { detail: h }));
   }
@@ -32184,7 +32191,7 @@ const LABO = (function () {
   });
 
   function start() { shell(); syncFlashcards(); route(); lotsEnLigne(); }
-  return { S, save, esc, NB, niv, today, shuffle, vues, route, start, lienLot, NIVEAUX, fcpBar, bilansHTML };
+  return { S, save, esc, NB, niv, today, shuffle, vues, route, start, lienLot, NIVEAUX, fcpBar, bilansHTML, ESPACE };
 })();
 
 ;
@@ -35665,17 +35672,17 @@ const LABO_SYNC = (function () {
     const m = /^\s*([3-6])\s*(?:e|è|ème|eme|ᵉ)\s*[-_.\s]?\s*([0-9A-Za-zÀ-ÿ]+)\s*$/i.exec(String(n || ''));
     return m ? m[1] + 'ᵉ\u00a0' + (/^[a-zà-ÿ]+$/i.test(m[2]) ? m[2].toUpperCase() : m[2]) : String(n || '');
   };
+  const ESPACE = (typeof LABO !== 'undefined' && LABO.ESPACE) || [['bilans', 'Mes bilans'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement']];
   function entete() {
     const r = document.querySelector('#labo .top-right'); if (!r || document.getElementById('compte')) return;
     const html = compte
       ? `<div class="compte" id="compte"><button type="button" class="compte-b" id="compte-b" aria-expanded="false"><span class="compte-n">${esc(compte.prenom)}</span><span class="compte-c">${esc(nomClasse(compte.classe))}</span></button>
-<div class="compte-menu" id="compte-menu" hidden><p class="small"><span id="compte-etat"></span></p><button type="button" class="btn" id="compte-out">Ce n’est pas moi / Se déconnecter</button></div></div>`
+<div class="compte-menu" id="compte-menu" hidden><p class="compte-titre">Mon espace personnel</p><nav class="compte-liens" id="compte-liens" aria-label="Mon espace personnel">${ESPACE.map(([h, t]) => `<a href="#${h}">${t}</a>`).join('')}</nav><p class="small"><span id="compte-etat"></span></p><button type="button" class="btn" id="compte-out">Ce n’est pas moi / Se déconnecter</button></div></div>`
       : `<div class="compte" id="compte"><button type="button" class="compte-b" id="compte-in"><span class="compte-n">Se connecter</span></button></div>`;
     r.insertAdjacentHTML('beforeend', html); /* au bout de la ligne des onglets, à droite (Augustin, 22/11/2026) */
-    /* « Mes bilans · Mes badges · Mon passeport » : barre d'onglets discrète sous l'entête, sous le trait de couleur, toujours visible
-       (Augustin, 04/12/2026 : « une barre d'onglets discrète en dessous du menu principal », avec un renvoi au passeport ; « sous la ligne ») */
-    const hd = r.closest('header');
-    if (compte && hd) hd.insertAdjacentHTML('afterend', '<nav class="compte-ong" id="compte-ong" aria-label="Mon espace"><a href="#bilans">Mes bilans</a><a href="#erreurs">Mes erreurs</a><a href="#badges">Mes badges</a><a href="#passeport">Mon passeport</a><a href="#comportement">Mon comportement</a></nav>');
+    /* « Mon espace personnel » (Augustin, 06/12/2026 : « ajouter un menu Mon espace personnel et migrer dedans Mes bilans, Mes erreurs, Mes badges,
+       Mon passeport, Mon comportement plutôt qu'ils s'affichent sur l'accueil ») : les cinq pages sont dans le menu du prénom ; la barre d'onglets
+       sous l'entête (04/12/2026) est retirée. Sur ces cinq pages, labo.js montre en haut la barre « Mon espace personnel » pour passer de l'une à l'autre. */
     /* téléphone (04/12/2026) : le prénom remonte sur la ligne des boutons Dys, plein écran et thème */
     const mq = matchMedia('(max-width:720px)'), outils = document.querySelector('#labo .top-outils');
     const placer = () => { const c = document.getElementById('compte'); if (!c) return;
@@ -35686,10 +35693,11 @@ const LABO_SYNC = (function () {
       document.getElementById('compte-b').addEventListener('click', ev => { m.hidden = !m.hidden; ev.currentTarget.setAttribute('aria-expanded', String(!m.hidden)); });
       document.getElementById('compte-out').addEventListener('click', () => { envoyer(); setTimeout(() => deconnexion(false), 400); });
       document.addEventListener('click', ev => { if (!m.hidden && !ev.target.closest('#compte')) m.hidden = true; });
-      /* le menu du prénom garde la sauvegarde et la déconnexion ; l'onglet de la page ouverte est marqué */
-      const ong = document.getElementById('compte-ong');
-      const marquer = () => ong.querySelectorAll('a').forEach(a => { if (a.getAttribute('href') === location.hash) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      /* la page ouverte est marquée dans le menu ; un choix referme le menu */
+      const liens = document.getElementById('compte-liens');
+      const marquer = () => liens.querySelectorAll('a').forEach(a => { if (a.getAttribute('href') === location.hash) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
       addEventListener('hashchange', marquer); marquer();
+      liens.addEventListener('click', ev => { if (ev.target.closest('a')) { m.hidden = true; document.getElementById('compte-b').setAttribute('aria-expanded', 'false'); } });
       pastille();
     } else document.getElementById('compte-in').addEventListener('click', () => { try { sessionStorage.removeItem('labo.invite'); } catch (x) { } location.reload(); });
   }
