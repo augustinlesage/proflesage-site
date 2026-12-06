@@ -1362,8 +1362,7 @@ body>.wrap{padding-top:0}
 .p-per-bloc p.small{max-width:40ch;text-align:right}
 /* Notes › Entrainements : chaque élève forme un bloc (sa ligne + ses lots), séparé nettement du suivant (06/12/2026) */
 .p-table tbody.p-el+tbody.p-el>tr:first-child>*{border-top:3px solid var(--clay)}
-.p-table tbody.p-el .p-sous td{padding-left:18px}
-.p-table tbody.p-el .p-sous details{border-left:3px solid var(--clay);padding-left:12px}
+.p-table tbody.p-el th[rowspan]{vertical-align:top}
 .p-table tbody.p-el .p-sous summary{font-weight:600}
 .p-table tbody.p-el .p-sous details[open]{padding-bottom:8px}
 
@@ -3903,8 +3902,8 @@ ${sousOnglets('notes')}
 <div class="card tw p-table"><table><thead><tr><th>Prénom</th><th>Note proposée</th><th>Dernier lot le</th><th>Lots</th><th>Réussite moyenne</th><th>Temps de travail</th><th>Points solides</th><th>Points fragiles</th></tr></thead>
 ${c.eleves.map(e => { const l = M[e.id]; if (!l) return `<tbody class="p-el"><tr><th scope="row">${esc(e.prenom)}</th><td colspan="7" class="muted">Aucun lot pendant la période</td></tr></tbody>`;
   const b = l[0], B = b.bilan || {}, k = noteDe(clSel, l);
-  return `<tbody class="p-el"><tr><th scope="row">${esc(e.prenom)}</th><td class="n"><b>${k ? LABO_BILAN.virgule(k.note) : ''}</b></td><td>${fr(b.recu)}</td><td class="n">${k ? k.lots.length : ''}${k && k.exclus.length ? `<br><span class="p-exclu">${exclusTxt(k).slice(3)}</span>` : ''}</td><td class="n">${pctTxt(k ? k.brut : null)}</td><td class="n">${k && k.tempsMesure ? dureeTxt(k.T) : ''}</td><td>${esc((B.solides || []).join(' · '))}</td><td>${esc((B.fragiles || []).join(' · '))}</td></tr>
-<tr class="p-sous"><td colspan="8"><details><summary>Lots de ${esc(e.prenom)} (${(B.lots || []).length})</summary>
+  return `<tbody class="p-el"><tr><th scope="row" rowspan="2">${esc(e.prenom)}</th><td class="n"><b>${k ? LABO_BILAN.virgule(k.note) : ''}</b></td><td>${fr(b.recu)}</td><td class="n">${k ? k.lots.length : ''}${k && k.exclus.length ? `<br><span class="p-exclu">${exclusTxt(k).slice(3)}</span>` : ''}</td><td class="n">${pctTxt(k ? k.brut : null)}</td><td class="n">${k && k.tempsMesure ? dureeTxt(k.T) : ''}</td><td>${esc((B.solides || []).join(' · '))}</td><td>${esc((B.fragiles || []).join(' · '))}</td></tr>
+<tr class="p-sous"><td colspan="7"><details><summary>Lots de ${esc(e.prenom)} (${(B.lots || []).length})</summary>
 ${l.map(x => `<div class="p-bil">
 ${((x.bilan || {}).lots || []).length ? `<table><thead><tr><th>Lot</th><th>Score</th><th>Réussite</th><th>Durée de la série</th><th>Temps total sur le lot</th><th>Fait le</th></tr></thead><tbody>${x.bilan.lots.map(lo => `<tr><td>${esc(lo.nom)}</td><td class="n">${esc(lo.ok)}/${esc(lo.n)}</td><td class="n">${pctTxt(lo.pct)}</td><td class="n">${dureeTxt(lo.sec)}</td><td class="n">${dureeTxt(lo.tot)}</td><td>${esc(lo.date)}</td></tr>`).join('')}</tbody></table>` : '<p class="small muted">Aucun lot.</p>'}</div>`).join('')}
 </details></td></tr></tbody>`; }).join('')}
