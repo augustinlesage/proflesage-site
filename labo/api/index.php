@@ -338,7 +338,7 @@ function eleve(string $action, array $body): void {
       repondre(['jeton' => jeton($cl, $el, (int) ($rec['pv'] ?? 0)), 'etat' => etatPropre($rec['etat'] ?? []), 'prenom' => $e['prenom'], 'classe' => $c['nom']]);
     });
   }
-  if ($action === 'charger' || $action === 'sauver' || $action === 'journal' || $action === 'badges' || $action === 'badges-vus' || $action === 'comportement' || $action === 'travail') {
+  if ($action === 'charger' || $action === 'sauver' || $action === 'journal' || $action === 'badges' || $action === 'badges-vus' || $action === 'comportement' || $action === 'travail' || $action === 'relecture' || $action === 'relecture-sauver') {
     $j = lireJeton($body['jeton'] ?? ''); if (!$j) erreur('Session expirée : reconnecte-toi.', 401);
     avecVerrou("{$j['cl']}-{$j['el']}", function () use ($j, $action, $body) {
       $rec = lireJ(recRel($j['cl'], $j['el']));
@@ -352,6 +352,9 @@ function eleve(string $action, array $body): void {
       }
       if ($action === 'comportement') { $K = lireJ('cahier-comport.json', []); repondre(['comport' => $K['eleves'][$j['el']] ?? null, 'date' => $K['date'] ?? null]); }
       if ($action === 'travail') repondre(['plans' => plansEleve($j['cl'], $j['el'])]);
+      /* « Mes erreurs » (06/12/2026) : fiche d'aide à la relecture */
+      if ($action === 'relecture') repondre(['relec' => lireJ(relRel($j['cl'], $j['el']))]);
+      if ($action === 'relecture-sauver') { $n = relecPropre($body['relec'] ?? [], lireJ(relRel($j['cl'], $j['el'])), false); ecrireJ(relRel($j['cl'], $j['el']), $n); repondre(['relec' => $n]); }
       if ($action === 'journal') repondre(['journal' => array_slice(lireJournal($j['cl'], $j['el']), -500), 'bilans' => listeBilans($j['cl'], $j['el'])]);
       $txt = json_encode($body['etat'] ?? new stdClass()); if (strlen((string) $txt) > MAX_ETAT) erreur('Progression trop volumineuse.', 413);
       $avant = etatPropreA($rec['etat'] ?? []);
@@ -394,6 +397,58 @@ function eleve(string $action, array $body): void {
   }
   erreur('Action inconnue.', 404);
 }
+/* ---------- « Mes erreurs » : fiche d'aide à la relecture (Augustin, 06/12/2026) ----------
+   relecture/<classe>/<élève>.json, à part de la progression (le professeur peut l'écrire avant la première connexion de l'élève).
+   { choix, items {id: e élève | l proposé par le Labo | p professeur}, perso {p1: libellé}, ctrl [{id, nom, date, de}], res {item: {contrôle: 1|2|3}} }
+   L'élève ne retire ni les items ni les contrôles ajoutés par le professeur. */
+function relRel(string $cl, string $el): string { return "relecture/$cl/$el.json"; }
+function relecVide(): array { return ['choix' => false, 'items' => new stdClass(), 'perso' => new stdClass(), 'ctrl' => [], 'res' => new stdClass()]; }
+function relecPropre($r, $avant, bool $prof): array {
+  $r = is_array($r) ? $r : []; $avant = is_array($avant) ? $avant : [];
+  $txt = fn($s, int $n) => mb_substr(trim((string) preg_replace('/\s+/u', ' ', strip_tags((string) $s))), 0, $n);
+  $perso = [];
+  if ($prof) { foreach (objA($r['perso'] ?? []) as $id => $lib) { $l = $txt($lib, 120); if (preg_match('/^p\d{1,3}$/', (string) $id) && $l !== '') $perso[(string) $id] = $l; } }
+  else $perso = objA($avant['perso'] ?? []);
+  $items = [];
+  foreach (objA($r['items'] ?? []) as $id => $v) {
+    $id = (string) $id; if (!preg_match('/^[a-z0-9-]{1,30}$/', $id) || (preg_match('/^p\d+$/', $id) && !isset($perso[$id]))) continue;
+    $v = in_array($v, ['e', 'l', 'p'], true) ? $v : 'e';
+    if (!$prof && $v === 'p' && (objA($avant['items'] ?? [])[$id] ?? '') !== 'p') $v = 'e';
+    $items[$id] = $v;
+  }
+  if (!$prof) foreach (objA($avant['items'] ?? []) as $id => $v) if ($v === 'p') $items[$id] = 'p';
+  $items = array_slice($items, 0, 40, true);
+  $ctrl = []; $ids = [];
+  $avC = []; foreach ((is_array($avant['ctrl'] ?? null) ? $avant['ctrl'] : []) as $c) if (is_array($c) && isset($c['id'])) $avC[(string) $c['id']] = $c;
+  foreach ((is_array($r['ctrl'] ?? null) ? $r['ctrl'] : []) as $c) {
+    if (!is_array($c)) continue;
+    $id = (string) ($c['id'] ?? ''); $nom = $txt($c['nom'] ?? '', 60); $d = (string) ($c['date'] ?? '');
+    if (!preg_match('/^c[a-z0-9]{1,16}$/', $id) || $nom === '' || !preg_match('/^\d{4}-\d\d-\d\d$/', $d) || isset($ids[$id])) continue;
+    $de = ($c['de'] ?? '') === 'p' ? 'p' : 'e'; if (!$prof && $de === 'p' && (($avC[$id]['de'] ?? '') !== 'p')) $de = 'e';
+    $ids[$id] = 1; $ctrl[] = ['id' => $id, 'nom' => $nom, 'date' => $d, 'de' => $de];
+  }
+  if (!$prof) foreach ($avC as $id => $c) if (($c['de'] ?? '') === 'p' && !isset($ids[$id])) { $ids[$id] = 1; $ctrl[] = $c; }
+  usort($ctrl, fn($a, $b) => strcmp($a['date'], $b['date'])); $ctrl = array_slice($ctrl, -40);
+  $res = [];
+  foreach (objA($r['res'] ?? []) as $id => $m) { if (!isset($items[(string) $id])) continue; foreach (objA($m) as $c => $v) if (isset($ids[(string) $c]) && in_array((int) $v, [1, 2, 3], true)) $res[(string) $id][(string) $c] = (int) $v; }
+  return ['choix' => true, 'items' => $items ?: new stdClass(), 'perso' => $perso ?: new stdClass(), 'ctrl' => $ctrl, 'res' => $res ?: new stdClass(), 'maj' => maintenant(), 'par' => $prof ? 'prof' : 'eleve'];
+}
+/* un contrôle ajouté pour toute la classe (même identifiant pour tous) ; rien n'est ajouté à qui a déjà ce nom à cette date */
+function relecControleClasse(string $cl, string $nom, string $date): int {
+  $c = classeParId($cl); if (!$c) erreur('Classe inconnue.', 404);
+  $id = 'c' . base_convert((string) (int) (microtime(true) * 1000), 10, 36); $n = 0;
+  foreach ($c['eleves'] as $e) { if (!okId($e['id'] ?? null)) continue; $el = $e['id'];
+    avecVerrou("$cl-$el", function () use ($cl, $el, $nom, $date, $id, &$n) {
+      $a = lireJ(relRel($cl, $el)); $a = is_array($a) ? $a : relecVide(); $a['ctrl'] = is_array($a['ctrl'] ?? null) ? $a['ctrl'] : [];
+      foreach ($a['ctrl'] as $x) if (($x['nom'] ?? '') === $nom && ($x['date'] ?? '') === $date) return;
+      $a['ctrl'][] = ['id' => $id, 'nom' => $nom, 'date' => $date, 'de' => 'p'];
+      usort($a['ctrl'], fn($p, $q) => strcmp((string) ($p['date'] ?? ''), (string) ($q['date'] ?? '')));
+      foreach (['items', 'perso', 'res'] as $k) if (empty($a[$k])) $a[$k] = new stdClass();
+      ecrireJ(relRel($cl, $el), $a); $n++;
+    });
+  }
+  return $n;
+}
 function listeBilans(string $cl, string $el): array {
   $out = [];
   foreach (glob(chemin("bilans/$cl/$el/*.json")) ?: [] as $f) { $r = json_decode((string) file_get_contents($f), true); if ($r) $out[] = ['cle' => "b/$cl/$el/" . basename($f, '.json'), 'el' => $el, 'recu' => $r['recu'] ?? '', 'bilan' => $r['bilan'] ?? null]; }
@@ -430,6 +485,19 @@ function prof(string $action, array $body): void {
   }
   /* notification des nouveaux envois (Augustin, 05/12/2026) : événements du journal de toutes les classes postérieurs à « depuis ».
      Sans « depuis », renvoie seulement l'heure du serveur (point de départ, rien d'ancien n'est signalé). */
+  /* « Mes erreurs » (06/12/2026) : le professeur lit et complète la fiche d'aide à la relecture d'un élève, ajoute un contrôle à toute la classe */
+  if ($action === 'relecture' || $action === 'relecture-sauver' || $action === 'relecture-controle') {
+    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
+    if ($action === 'relecture-controle') {
+      $nom = mb_substr(trim((string) preg_replace('/\s+/u', ' ', strip_tags((string) ($body['nom'] ?? '')))), 0, 60); $date = (string) ($body['date'] ?? '');
+      if ($nom === '' || !preg_match('/^\d{4}-\d\d-\d\d$/', $date)) erreur('Nom ou date du contrôle manquant.');
+      $n = relecControleClasse($cl, $nom, $date); repondre(['n' => $n, 'relec' => lireJ(relRel($cl, $el))]);
+    }
+    avecVerrou("$cl-$el", function () use ($action, $cl, $el, $body) {
+      if ($action === 'relecture') repondre(['relec' => lireJ(relRel($cl, $el))]);
+      $n = relecPropre($body['relec'] ?? [], lireJ(relRel($cl, $el)), true); ecrireJ(relRel($cl, $el), $n); repondre(['relec' => $n]);
+    });
+  }
   if ($action === 'nouveautes') {
     $now = maintenant(); $depuis = (string) ($body['depuis'] ?? '');
     if (!preg_match('/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/', $depuis)) repondre(['maintenant' => $now, 'envois' => []]);
@@ -533,7 +601,7 @@ function prof(string $action, array $body): void {
     $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
     avecVerrou("$cl-$el", function () use ($action, $cl, $el, $body) {
       if ($action === 'effacer') {
-        @unlink(chemin(recRel($cl, $el))); @unlink(chemin("journal/$cl/$el.jsonl"));
+        @unlink(chemin(recRel($cl, $el))); @unlink(chemin("journal/$cl/$el.jsonl")); @unlink(chemin(relRel($cl, $el)));
         foreach (glob(chemin("bilans/$cl/$el/*.json")) ?: [] as $f) @unlink($f); @rmdir(chemin("bilans/$cl/$el"));
         repondre(['ok' => true]);
       }
@@ -556,7 +624,8 @@ function prof(string $action, array $body): void {
       if ($r) { unset($r['pin'], $r['bperso']); $el[] = ['cl' => $cl, 'el' => $id, 'rec' => $r, 'journal' => lireJournal($cl, $id)]; } }
     $bi = []; foreach (glob(chemin('bilans/*/*/*.json')) ?: [] as $f) { $r = json_decode((string) file_get_contents($f), true);
       if ($r) $bi[] = ['cl' => basename(dirname($f, 2)), 'el' => basename(dirname($f)), 'ts' => basename($f, '.json'), 'recu' => $r['recu'] ?? '', 'bilan' => $r['bilan'] ?? null]; }
-    repondre(['format' => 'labo-sauvegarde-1', 'date' => maintenant(), 'classes' => classes(), 'eleves' => $el, 'bilans' => $bi, 'plans' => plans() ?: new stdClass()]);
+    $rl = []; foreach (glob(chemin('relecture/*/*.json')) ?: [] as $f) { $r = json_decode((string) file_get_contents($f), true); if ($r) $rl[] = ['cl' => basename(dirname($f)), 'el' => basename($f, '.json'), 'relec' => $r]; }
+    repondre(['format' => 'labo-sauvegarde-1', 'date' => maintenant(), 'classes' => classes(), 'eleves' => $el, 'bilans' => $bi, 'plans' => plans() ?: new stdClass(), 'relecture' => $rl]);
   }
   if ($action === 'importer') { importer($body); }
   if ($action === 'mcp-adresse') repondre(['url' => adresseMcp()]);
@@ -620,6 +689,9 @@ function importer(array $D): void {
     ecrireJ('classes.json', ['list' => array_values($par)]);
   }
   if (is_array($D['plans'] ?? null) && $D['plans'] && !plans()) ecrireJ('plans.json', $D['plans']); /* lot D2 : plans de travail */
+  /* « Mes erreurs » (06/12/2026) : fiches d'aide à la relecture, seulement pour les élèves qui n'en ont pas encore ici */
+  foreach ((is_array($D['relecture'] ?? null) ? $D['relecture'] : []) as $x) { $cl = $x['cl'] ?? ''; $el = $x['el'] ?? '';
+    if (okId($cl) && okId($el) && is_array($x['relec'] ?? null) && !is_file(chemin(relRel($cl, $el)))) ecrireJ(relRel($cl, $el), relecPropre($x['relec'], null, true)); }
   $BI = is_array($D['bilans'] ?? null) ? $D['bilans'] : []; usort($BI, fn($x, $y) => strcmp((string) ($x['recu'] ?? ''), (string) ($y['recu'] ?? '')));
   foreach ($BI as $b) {
     $cl = $b['cl'] ?? ''; $el = $b['el'] ?? ''; $ts = (string) ($b['ts'] ?? '');
