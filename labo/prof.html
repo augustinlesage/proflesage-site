@@ -1360,6 +1360,12 @@ body>.wrap{padding-top:0}
 .p-per-bloc{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
 .p-per-bloc .p-row{margin:0;align-items:flex-end}
 .p-per-bloc p.small{max-width:40ch;text-align:right}
+/* Notes › Entrainements : chaque élève forme un bloc (sa ligne + ses lots), séparé nettement du suivant (06/12/2026) */
+.p-table tbody.p-el+tbody.p-el>tr:first-child>*{border-top:3px solid var(--clay)}
+.p-table tbody.p-el .p-sous td{padding-left:18px}
+.p-table tbody.p-el .p-sous details{border-left:3px solid var(--clay);padding-left:12px}
+.p-table tbody.p-el .p-sous summary{font-weight:600}
+.p-table tbody.p-el .p-sous details[open]{padding-bottom:8px}
 
 </style>
 </head>
@@ -3894,15 +3900,15 @@ ${sousOnglets('notes')}
 <div class="card p-reg"><p class="small muted">Note proposée à partir des lots de flashcards que chaque élève connecté a travaillés dans l’onglet Entrainements du Labo, enregistrés automatiquement${NB}: temps de travail, réussite et choix des lots. Seuls les lots travaillés pendant la période choisie en haut de la page comptent${NB}; pour chaque lot, le résultat le plus récent compte et les lots faits trop vite sont exclus. <a href="#" data-o="gestion:reglages">Modifier le barème</a></p>
 <p class="small"><b>${recus} élève${recus > 1 ? 's' : ''} sur ${c.eleves.length}</b> ${recus > 1 ? 'ont' : 'a'} travaillé des lots pendant la période.</p>
 <div class="row"><button class="btn" type="button" data-x="pdf-bilans">Fiches des élèves (PDF)</button><button class="btn" type="button" data-x="notes-bilans">Télécharger les notes</button><button class="btn ghost" type="button" data-x="csv-bilans">Tableau (CSV)</button><button class="btn ghost" type="button" data-x="csv-bilans-lots">Détail par lot (CSV)</button><button class="btn ghost" type="button" data-x="bilans-maj">Actualiser</button></div></div>
-<div class="card tw p-table"><table><thead><tr><th>Prénom</th><th>Note proposée</th><th>Dernier lot le</th><th>Lots</th><th>Réussite moyenne</th><th>Temps de travail</th><th>Points solides</th><th>Points fragiles</th></tr></thead><tbody>
-${c.eleves.map(e => { const l = M[e.id]; if (!l) return `<tr><th scope="row">${esc(e.prenom)}</th><td colspan="7" class="muted">Aucun lot pendant la période</td></tr>`;
+<div class="card tw p-table"><table><thead><tr><th>Prénom</th><th>Note proposée</th><th>Dernier lot le</th><th>Lots</th><th>Réussite moyenne</th><th>Temps de travail</th><th>Points solides</th><th>Points fragiles</th></tr></thead>
+${c.eleves.map(e => { const l = M[e.id]; if (!l) return `<tbody class="p-el"><tr><th scope="row">${esc(e.prenom)}</th><td colspan="7" class="muted">Aucun lot pendant la période</td></tr></tbody>`;
   const b = l[0], B = b.bilan || {}, k = noteDe(clSel, l);
-  return `<tr><th scope="row">${esc(e.prenom)}</th><td class="n"><b>${k ? LABO_BILAN.virgule(k.note) : ''}</b></td><td>${fr(b.recu)}</td><td class="n">${k ? k.lots.length : ''}${k && k.exclus.length ? `<br><span class="p-exclu">${exclusTxt(k).slice(3)}</span>` : ''}</td><td class="n">${pctTxt(k ? k.brut : null)}</td><td class="n">${k && k.tempsMesure ? dureeTxt(k.T) : ''}</td><td>${esc((B.solides || []).join(' · '))}</td><td>${esc((B.fragiles || []).join(' · '))}</td></tr>
-<tr class="p-sous"><td colspan="8"><details><summary>Détail des lots (${(B.lots || []).length})</summary>
+  return `<tbody class="p-el"><tr><th scope="row">${esc(e.prenom)}</th><td class="n"><b>${k ? LABO_BILAN.virgule(k.note) : ''}</b></td><td>${fr(b.recu)}</td><td class="n">${k ? k.lots.length : ''}${k && k.exclus.length ? `<br><span class="p-exclu">${exclusTxt(k).slice(3)}</span>` : ''}</td><td class="n">${pctTxt(k ? k.brut : null)}</td><td class="n">${k && k.tempsMesure ? dureeTxt(k.T) : ''}</td><td>${esc((B.solides || []).join(' · '))}</td><td>${esc((B.fragiles || []).join(' · '))}</td></tr>
+<tr class="p-sous"><td colspan="8"><details><summary>Lots de ${esc(e.prenom)} (${(B.lots || []).length})</summary>
 ${l.map(x => `<div class="p-bil">
 ${((x.bilan || {}).lots || []).length ? `<table><thead><tr><th>Lot</th><th>Score</th><th>Réussite</th><th>Durée de la série</th><th>Temps total sur le lot</th><th>Fait le</th></tr></thead><tbody>${x.bilan.lots.map(lo => `<tr><td>${esc(lo.nom)}</td><td class="n">${esc(lo.ok)}/${esc(lo.n)}</td><td class="n">${pctTxt(lo.pct)}</td><td class="n">${dureeTxt(lo.sec)}</td><td class="n">${dureeTxt(lo.tot)}</td><td>${esc(lo.date)}</td></tr>`).join('')}</tbody></table>` : '<p class="small muted">Aucun lot.</p>'}</div>`).join('')}
-</details></td></tr>`; }).join('')}
-</tbody></table></div>`);
+</details></td></tr></tbody>`; }).join('')}
+</table></div>`);
     lierPeriode(() => bilans());
   }
   function csvBilans(lots) {
