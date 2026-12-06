@@ -1321,16 +1321,26 @@ body>.wrap{padding-top:0}
 .wrap>header.top::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--ink);box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax)}
 .wrap>header.top .theme{background:var(--paper)}
 @media (max-width:720px){.wrap>header.top{padding-block:10px}}
-/* Tableau de bord : actualiser, exports, sauvegarde et Cahier dans un menu déroulant discret (Augustin, 05/12/2026) */
-.p-actions{position:relative;margin-left:auto;align-self:center}
-.p-actions>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;font-size:.85rem;font-weight:600;color:var(--muted);cursor:pointer}
-.p-actions>summary::-webkit-details-marker{display:none}
-.p-actions>summary:hover,.p-actions[open]>summary{color:var(--ink)}
-.p-actions[open]>summary .ico{transform:rotate(180deg)}
-.p-actions-m{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:260px;display:flex;flex-direction:column;padding:6px;background:var(--sheet);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(20,24,40,.14)}
-.p-act-i{font:inherit;font-size:.9rem;text-align:left;padding:8px 12px;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer}
-.p-act-i:hover,.p-act-i:focus-visible{background:var(--acc-soft)}
-@media (max-width:720px){.p-actions-m{right:auto;left:0}.p-actions{margin-left:0}}
+/* ---------- Espace professeur réorganisé (Augustin, 06/12/2026) : cinq onglets, classe choisie une seule fois dans l'en-tête ---------- */
+.p-clsel{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
+.p-clsel[hidden]{display:none}
+.p-clsel select{font:inherit;font-size:.95rem;font-weight:700;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 10px;max-width:11em}
+.p-nb{display:inline-grid;place-items:center;min-width:1.35em;height:1.35em;margin-left:6px;padding:0 5px;border-radius:999px;background:var(--brick);color:#fff;font-size:.72rem;font-weight:700;line-height:1;vertical-align:1px}
+.p-nb[hidden]{display:none}
+.p-sous-ong{margin:0}
+.p-ind{margin:0}
+.p-maj{align-items:center;gap:10px;margin-top:-6px}
+.p-maj .btn.small,.tb-cols .btn.small{padding:3px 10px;font-size:.8rem}
+.tb-envois{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;font-size:.9rem}
+.tb-envois li{padding:6px 0;border-top:1px solid var(--line)}
+.tb-envois li:first-child{border-top:0}
+.tb-envois a{color:inherit}
+.tb-envois .tb-expl{display:block;margin-top:2px;color:var(--muted);font-style:italic;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.compte-menu .p-fc{justify-content:center}
+@media (max-width:720px){.top-outils .p-clsel{margin-right:auto}.top-outils .p-clsel+#p-compte{margin-right:0}}
+.tb-av li{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tb-plus{margin-top:8px}
+.tb-plus summary{cursor:pointer;font-size:.85rem;color:var(--muted)}
 
 </style>
 </head>
@@ -1339,13 +1349,14 @@ body>.wrap{padding-top:0}
   <header class="top">
     <a class="brand" href="/labo/" style="text-decoration:none"><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg></div><div><h1>Laboratoire de la langue</h1><small>Espace professeur · M. Lesage</small></div></a>
     <div class="top-outils">
+        <label class="p-clsel" id="p-classe" hidden><span>Classe</span><select id="p-cl"></select></label>
         <div class="compte" id="p-compte" hidden><button type="button" class="compte-b" id="p-compte-b" aria-expanded="false"><span class="compte-n">Professeur</span><span class="compte-c">Espace enseignant</span></button>
-          <div class="compte-menu" id="p-compte-menu" hidden><a class="btn ghost" href="/labo/">Retour au Laboratoire</a><button type="button" class="btn" data-x="deconnexion">Se déconnecter</button></div></div>
+          <div class="compte-menu" id="p-compte-menu" hidden><a class="btn ghost p-fc" href="/labo/flashcards-prof/" data-x="flashcards" title="Ouvrir les flashcards version professeur dans un nouvel onglet">Flashcards version prof<svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a><a class="btn ghost" href="/labo/">Retour au Laboratoire</a><button type="button" class="btn" data-x="deconnexion">Se déconnecter</button></div></div>
       <button class="theme" id="plein" type="button" aria-label="Afficher en plein écran" title="Afficher en plein écran"></button>
       <button class="theme" id="theme" type="button" aria-label="Changer de thème" title="Mode clair ou sombre"></button>
     </div>
     <div class="top-right">
-      <nav class="tabs" aria-label="Rubriques de l’espace professeur" id="p-tabs" hidden><a href="#" data-o="tdb">Tableau de bord</a><a href="#" data-o="plan">Plan de travail</a><a href="#" data-o="suivi">Ceintures et notes</a><a href="#" data-o="bilans">Bilans reçus</a><a href="#" data-o="classes">Classes et élèves</a><a href="#" data-o="reglages">Réglages</a><span class="sep" aria-hidden="true"></span><a href="/labo/flashcards-prof/" class="aux p-fc" data-x="flashcards" title="Ouvrir les flashcards version professeur dans un nouvel onglet">Flashcards (version prof)<svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></nav>
+      <nav class="tabs" aria-label="Rubriques de l’espace professeur" id="p-tabs" hidden><a href="#" data-o="afaire">À faire<span class="p-nb" hidden></span></a><a href="#" data-o="eleves">Élèves</a><a href="#" data-o="travail">Travail donné</a><a href="#" data-o="notes">Notes</a><a href="#" data-o="gestion">Gestion</a></nav>
     </div>
   </header>
   <p class="p-msg" id="p-msg" role="status"></p>
@@ -3258,11 +3269,24 @@ const LABO_TDB = (function () {
     CACHE = { cl: ctx.clSel, data, A, noms, c };
     return CACHE;
   }
-  async function classe(ctx, force) {
-    if (!ctx.clSel || !ctx.classe()) return ctx.cadre(`<div class="page-h"><h2>Tableau de bord</h2><p>Aucune classe pour l’instant. Importe une sauvegarde (par exemple les données de l’ancien serveur) ou crée une classe dans « Classes et élèves ».</p></div>
-<div class="card p-reg"><div class="row"><button class="btn" type="button" data-x="importer">Importer une sauvegarde</button><button class="btn ghost" type="button" data-o="classes">Créer une classe</button></div></div>`);
-    ctx.cadre('<p class="muted">Chargement du tableau de bord…</p>');
-    const { A, c } = await charger(ctx, force);
+  /* Espace professeur réorganisé (Augustin, 06/12/2026) : la classe se choisit dans l'en-tête ;
+     « À faire » = ce qui attend le professeur puis l'activité de la classe, « Élèves » = la liste et les fiches. */
+  const sansClasse = (ctx, titre) => ctx.cadre(`<div class="page-h"><h2>${titre}</h2><p>Aucune classe pour l’instant. Importe une sauvegarde (par exemple les données de l’ancien serveur) ou crée une classe dans Gestion › Classes et élèves.</p></div>
+<div class="card p-reg"><div class="row"><button class="btn" type="button" data-x="importer">Importer une sauvegarde</button><button class="btn ghost" type="button" data-o="gestion:classes">Créer une classe</button></div></div>`);
+  const majA = () => `<span class="small muted">Mis à jour à ${new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span>`;
+  const btnMaj = '<button class="btn ghost small" type="button" data-x="tdb-maj">Actualiser</button>';
+  /* envois récents des élèves (7 jours), lus dans leur historique : ce que le professeur peut avoir à regarder */
+  const ENVOI = e => e.t === 'bilan' || e.t === 'explique' || e.t === 'test' || e.t === 'diagnostic' || (e.t === 'ceinture' && e.etat !== 'validee') || (e.t === 'etape' && (e.done || /:[cd]$/.test(e.id || '')));
+  function envoisRecents(L, noms) {
+    const lim = Date.now() - 7 * JOUR, R = [];
+    for (const { e, a } of L) if (a) for (const ev of a.J) { const d = Date.parse(ev.ts); if (d >= lim && ENVOI(ev)) R.push({ e, ev, d }); }
+    return R.sort((p, q) => q.d - p.d);
+  }
+  const quand = d => { const x = new Date(d), h = p2(x.getHours()) + NNB + 'h' + NNB + p2(x.getMinutes()); return depuis(d) === 'aujourd’hui' ? 'aujourd’hui à ' + h : depuis(d) === 'hier' ? 'hier à ' + h : 'le ' + frD(x); };
+  async function aFaire(ctx, force) {
+    if (!ctx.clSel || !ctx.classe()) return sansClasse(ctx, 'À faire');
+    ctx.cadre('<p class="muted">Chargement…</p>');
+    const { A, c, noms } = await charger(ctx, force);
     const L = c.eleves.map(e => ({ e, a: A[e.id] }));
     const actifs7 = L.filter(x => x.a && x.a.derniere && x.a.derniere >= Date.now() - 7 * JOUR).length;
     const t7 = L.reduce((s, x) => s + (x.a ? x.a.temps7 : 0), 0), s7 = L.reduce((s, x) => s + (x.a ? x.a.series7 : 0), 0);
@@ -3278,9 +3302,18 @@ const LABO_TDB = (function () {
     /* domaines : test de positionnement de la classe */
     const domTest = {};
     for (const x of L) if (x.a && x.a.testDoms) for (const [d, st] of Object.entries(x.a.testDoms)) { const o = domTest[d] = domTest[d] || { solide: 0, consolider: 0, travailler: 0 }; if (o[st] != null) o[st]++; }
-    ctx.cadre(`<div class="page-h"><h2>Tableau de bord</h2><p>Toute la progression enregistrée${NB}: séries de flashcards, test de positionnement, ceintures, parcours et bilans reçus. Clique sur un élève pour voir sa fiche.</p></div>
-<div class="card p-reg"><div class="p-row">${ctx.selClasse()}<span class="small muted">Mis à jour à ${new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span><details class="p-actions"><summary class="btn ghost">Actions<svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="p-actions-m" role="menu"><button class="p-act-i" type="button" role="menuitem" data-x="tdb-maj">Actualiser</button><button class="p-act-i" type="button" role="menuitem" data-x="tdb-csv">Télécharger le tableau (CSV)</button><button class="p-act-i" type="button" role="menuitem" data-x="sauvegarde">Sauvegarde complète (JSON)</button><button class="p-act-i" type="button" role="menuitem" data-x="importer">Importer une sauvegarde</button><button class="p-act-i" type="button" role="menuitem" data-x="export-cahier" title="Badges et ceintures de toutes les classes, à importer dans le Cahier de suivi">Badges pour le Cahier (JSON)</button><button class="p-act-i" type="button" role="menuitem" data-x="mcp-adresse" title="Adresse à ajouter une fois dans claude.ai : le Cahier de suivi lit alors les badges tout seul">Connecteur du Cahier</button></div></details></div>
-<div id="p-mcp"></div></div>
+    const AV = L.flatMap(x => x.a ? x.a.aValider.map(v => ({ e: x.e, v })) : []).sort((p, q) => (q.v.s.date || '').split('/').reverse().join('').localeCompare((p.v.s.date || '').split('/').reverse().join('')));
+    const EN = envoisRecents(L, noms), MAXE = 12;
+    ctx.badge(AV.length);
+    ctx.cadre(`<div class="page-h"><h2>À faire</h2><p>Ce qui attend une action de ta part, puis l’activité de la classe. Clique sur un prénom pour ouvrir la fiche de l’élève.</p></div>
+<div class="p-row p-maj">${majA()}${btnMaj}</div>
+<div class="tb-cols">
+<div class="card"><h3>Ceintures à valider <span class="small muted">(${AV.length})</span></h3>${AV.length ? `<p class="small muted">Réussies par l’élève, pas encore validées. Vérifie le code de contrôle s’il te le montre, puis valide.</p><ul class="tb-envois tb-av">
+${AV.map(({ e, v }) => `<li><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc((ECH.find(z => z[0] === v.ech) || [, v.ech])[1])}, ${esc(v.nom)}${v.s.score != null ? ` (${esc(v.s.score)}/${esc(v.s.total)})` : ''}<br><span class="small muted">${v.s.date ? 'le ' + esc(v.s.date) : ''}${v.s.code ? ` · code <code>${esc(v.s.code)}</code>` : ''}</span></span><button class="btn ghost small" type="button" data-x="valider" data-el="${esc(e.id)}" data-b="${esc(v.id)}">Valider</button></li>`).join('')}</ul>` : '<p class="small muted">Aucune pour cette classe.</p>'}</div>
+<div class="card"><h3>Envois récents <span class="small muted">(7 derniers jours)</span></h3>${EN.length ? `<ul class="tb-envois">${EN.slice(0, MAXE).map(({ e, ev, d }) => `<li><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${JOURNAL_TXT(ev, noms)} <span class="small muted">· ${quand(d)}</span></li>`).join('')}</ul>${EN.length > MAXE ? `<p class="small muted">et ${EN.length - MAXE} autre${EN.length - MAXE > 1 ? 's' : ''} : voir l’historique dans chaque fiche.</p>` : ''}` : '<p class="small muted">Rien cette semaine.</p>'}</div>
+</div>
+<div class="card"><h3>Points de vigilance <span class="small muted">(${vigs.length})</span></h3>${vigs.length ? (() => { const V = vigs.sort((p, q) => q.v[0] - p.v[0]), li = ({ e, v }) => `<li class="tb-v g${v[0]}"><span class="tb-vi">${ico(v[1], 16)}</span><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc(v[2])}</span></li>`, MAXV = 6;
+  return `<ul class="tb-vlist">${V.slice(0, MAXV).map(li).join('')}</ul>${V.length > MAXV ? `<details class="tb-plus"><summary>Voir les ${V.length - MAXV} autres</summary><ul class="tb-vlist">${V.slice(MAXV).map(li).join('')}</ul></details>` : ''}`; })() : '<p class="small muted">Rien à signaler.</p>'}</div>
 <div class="tb-tuiles">
 ${tuile('Élèves actifs', `${actifs7}${NNB}/${NNB}${c.eleves.length}`, '7 derniers jours')}
 ${tuile('Temps de travail moyen', actifs7 ? duree(t7 / actifs7) : '–', 'par élève actif, 7 derniers jours')}
@@ -3290,6 +3323,19 @@ ${tuile('Ceintures réussies', nbC, nbAV ? `dont ${nbAV} à valider` : 'toutes v
 ${tuile('Points de vigilance', vigs.length, `${vigs.filter(v => v.v[0] >= 2).length} importants`)}
 </div>
 <div class="card"><h3>Activité de la classe</h3><p class="small muted">Minutes de travail par jour, sur les quatre dernières semaines.</p>${histo(mins, J28.map(frD), 'min', 'Minutes de travail par jour')}</div>
+<div class="tb-cols">
+<div class="card"><h3>Lots les plus difficiles</h3><p class="small muted">Réussite moyenne de la dernière série de chaque élève (au moins deux élèves).</p>${durs.length ? `<div class="tw"><table><thead><tr><th>Lot</th><th>Élèves</th><th>Réussite</th></tr></thead><tbody>${durs.map(p => `<tr><td>${esc(p.nom)}</td><td class="n">${p.el}</td><td>${barre(p.moy, 70)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">Pas encore assez de données.</p>'}
+${Object.keys(domTest).length ? `<h3 style="margin-top:18px">Test de positionnement de la classe</h3><div class="tw"><table><thead><tr><th>Domaine</th><th>Solide</th><th>À consolider</th><th>À travailler</th></tr></thead><tbody>${Object.entries(domTest).map(([d, o]) => `<tr><td>${esc(NOMDOM[d] || d)}</td><td class="n">${o.solide}</td><td class="n">${o.consolider}</td><td class="n"><b>${o.travailler}</b></td></tr>`).join('')}</tbody></table></div>` : ''}</div>
+</div>
+${erreursClasse(CACHE.data.eleves)}`);
+  }
+  async function eleves(ctx, force) {
+    if (!ctx.clSel || !ctx.classe()) return sansClasse(ctx, 'Élèves');
+    ctx.cadre('<p class="muted">Chargement…</p>');
+    const { A, c } = await charger(ctx, force);
+    const L = c.eleves.map(e => ({ e, a: A[e.id] }));
+    ctx.cadre(`<div class="page-h"><h2>Élèves</h2><p>Une ligne par élève, avec toute la progression enregistrée (flashcards, test de positionnement, ceintures, parcours, bilans). Clique sur un élève pour ouvrir sa fiche.</p></div>
+<div class="p-row p-maj">${majA()}${btnMaj}<button class="btn ghost small" type="button" data-x="tdb-csv">Télécharger le tableau (CSV)</button></div>
 <div class="card tw p-table tb-table"><table><thead><tr><th>Prénom</th><th>Dernière activité</th><th>Temps (7 j)</th><th>Temps total</th><th>Séries</th><th>Réussite</th><th>Tendance</th><th>Ceintures</th><th>Badges</th><th>Note proposée</th><th>Vigilance</th></tr></thead><tbody>
 ${L.map(({ e, a }) => { if (!a) return ''; const nbB = a.badges.filter(b => b.ok).length;
       return `<tr class="tb-ligne-el" data-x="tdb-eleve" data-el="${esc(e.id)}" tabindex="0"><th scope="row"><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}">${esc(e.prenom)}</a></th>
@@ -3298,15 +3344,9 @@ ${L.map(({ e, a }) => { if (!a) return ''; const nbB = a.badges.filter(b => b.ok
 <td>${barre(a.reussite)}</td><td>${tend(a.tendance)}</td><td class="n">${a.ceintures.length}${a.aValider.length ? `<br><span class="small muted">${a.aValider.length} à valider</span>` : ''}</td>
 <td class="n">${nbB}${NNB}/${NNB}${a.badges.length}</td><td class="n"><b>${a.k ? virgule(a.k.note) : '–'}</b></td>
 <td>${a.V.filter(v => v[0] >= 1).slice(0, 3).map(v => `<span class="tb-vchip g${v[0]}" title="${esc(v[2])}">${ico(v[1], 14)}</span>`).join('')}${a.V.filter(v => v[0] >= 1).length > 3 ? '<span class="small muted">…</span>' : ''}</td></tr>`; }).join('')}
-</tbody></table></div>
-<div class="tb-cols">
-<div class="card"><h3>Points de vigilance</h3>${vigs.length ? `<ul class="tb-vlist">${vigs.sort((p, q) => q.v[0] - p.v[0]).map(({ e, v }) => `<li class="tb-v g${v[0]}"><span class="tb-vi">${ico(v[1], 16)}</span><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc(v[2])}</span></li>`).join('')}</ul>` : '<p class="small muted">Rien à signaler.</p>'}</div>
-<div class="card"><h3>Lots les plus difficiles</h3><p class="small muted">Réussite moyenne de la dernière série de chaque élève (au moins deux élèves).</p>${durs.length ? `<div class="tw"><table><thead><tr><th>Lot</th><th>Élèves</th><th>Réussite</th></tr></thead><tbody>${durs.map(p => `<tr><td>${esc(p.nom)}</td><td class="n">${p.el}</td><td>${barre(p.moy, 70)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">Pas encore assez de données.</p>'}
-${Object.keys(domTest).length ? `<h3 style="margin-top:18px">Test de positionnement de la classe</h3><div class="tw"><table><thead><tr><th>Domaine</th><th>Solide</th><th>À consolider</th><th>À travailler</th></tr></thead><tbody>${Object.entries(domTest).map(([d, o]) => `<tr><td>${esc(NOMDOM[d] || d)}</td><td class="n">${o.solide}</td><td class="n">${o.consolider}</td><td class="n"><b>${o.travailler}</b></td></tr>`).join('')}</tbody></table></div>` : ''}</div>
-</div>
-${erreursClasse(CACHE.data.eleves)}`);
-    ctx.lierClasse();
+</tbody></table></div>`);
   }
+  const classe = aFaire;
 
   /* ---------- fiche élève ---------- */
   const JOURNAL_TXT = (e, noms) => {
@@ -3364,7 +3404,7 @@ ${erreursClasse(CACHE.data.eleves)}`);
     const { S12, minSem } = semaines12(a);
     const lots = Object.values(a.lots).sort((p, q) => (q.series[q.series.length - 1].d) - (p.series[p.series.length - 1].d));
     const k = a.k;
-    ctx.cadre(`<div class="tb-fh"><button class="btn ghost" type="button" data-x="tdb-retour">${ico('retour', 16)} Toute la classe</button>
+    ctx.cadre(`<div class="tb-fh"><button class="btn ghost" type="button" data-x="tdb-retour">${ico('retour', 16)} Tous les élèves</button>
 <div class="page-h"><h2>${esc(e.prenom)}</h2><p>${esc(c.nom)} · dernière activité${NB}: ${a.derniere ? frD(a.derniere) + ' (' + depuis(a.derniere) + ')' : 'jamais'}</p></div></div>
 <div class="tb-tuiles">
 ${tuile('Temps de travail', a.tempsTotal ? duree(a.tempsTotal) : '–', `${duree(a.temps7)} ces 7 derniers jours${a.tempsParcours ? ` · dont ${duree(a.tempsParcours)} dans les parcours` : ''}`)}
@@ -3448,7 +3488,7 @@ ${effacerJours(a, id)}
   }
   const faitDe = (x, pid, sid) => { const pr = ((((x && x.etat) || {}).labo || {}).parcours || {}).prog || {}; const r = pr[pid + ':' + sid]; return r && r.done ? r : null; };
   async function plan(ctx, force) {
-    if (!ctx.clSel || !ctx.classe()) return ctx.cadre('<div class="page-h"><h2>Plan de travail</h2><p>Crée d’abord une classe dans « Classes et élèves ».</p></div>');
+    if (!ctx.clSel || !ctx.classe()) return ctx.cadre('<div class="page-h"><h2>Travail donné</h2><p>Crée d’abord une classe dans Gestion › Classes et élèves.</p></div>');
     ctx.cadre('<p class="muted">Chargement…</p>');
     const { data, c } = await charger(ctx, force);
     if (force || PL.cl !== ctx.clSel || !PL.plans) { PL.plans = (await ctx.appel('plans', { cl: ctx.clSel })).plans; PL.cl = ctx.clSel; }
@@ -3465,13 +3505,11 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
     const ligne = q => { const s = etapeDe(q.pid, q.sid), faits = q.el.filter(id => faitDe(X[id], q.pid, q.sid)).length;
       return `<tr><td>${esc(frD(new Date(q.date)))}</td><td>${esc((R[q.pid] || {}).t || q.pid)}<br><b>${s ? esc(s.t.replace(/<[^>]+>/g, '')) : esc(q.sid)}</b></td><td>${CH[q.ch]}</td><td>${q.el.map(nom).join(', ')}</td><td class="n">${faits}${NNB}/${NNB}${q.el.length}</td>
 <td><div class="row"><button class="btn ghost small" type="button" data-x="plan-fiche" data-id="${esc(q.id)}">Fiche</button><button class="btn ghost small" type="button" data-x="plan-retirer" data-id="${esc(q.id)}">Retirer</button></div></td></tr>`; };
-    ctx.cadre(`<div class="page-h"><h2>Plan de travail</h2><p>Les groupes de besoin viennent du diagnostic de chaque élève. Assigne une étape et un chemin à un groupe${NB}: l’élève la voit en tête de son accueil («${NNB}Ton travail${NNB}»).</p></div>
-<div class="card p-reg"><div class="p-row">${ctx.selClasse()}
-<label class="field">Parcours<select id="pl-pid">${pids.map(k => `<option value="${k}"${k === PL.pid ? ' selected' : ''}>${esc(R[k].t)}</option>`).join('')}</select></label>
+    ctx.cadre(`<div class="page-h"><h2>Travail donné</h2><p>Les groupes de besoin viennent du diagnostic de chaque élève. Assigne une étape et un chemin à un groupe${NB}: l’élève la voit en tête de son accueil («${NNB}Ton travail${NNB}»).</p></div>
+<div class="card p-reg"><div class="p-row"><label class="field">Parcours<select id="pl-pid">${pids.map(k => `<option value="${k}"${k === PL.pid ? ' selected' : ''}>${esc(R[k].t)}</option>`).join('')}</select></label>
 <label class="field">Étape<select id="pl-sid">${p.s.map(s => `<option value="${esc(s.id)}"${s.id === PL.sid ? ' selected' : ''}>${esc(s.id)} · ${esc(s.t.replace(/<[^>]+>/g, ''))}</option>`).join('')}</select></label></div></div>
 <div class="pl-grs">${GR.map(col).join('')}</div>
 <div class="card tw p-table"><h3>Travail assigné</h3>${PL.plans.length ? `<table><thead><tr><th>Date</th><th>Étape</th><th>Chemin</th><th>Élèves</th><th>Faite</th><th></th></tr></thead><tbody>${PL.plans.slice().reverse().map(ligne).join('')}</tbody></table>` : '<p class="small muted">Rien pour l’instant.</p>'}</div>`);
-    ctx.lierClasse(plan);
     const sp = document.getElementById('pl-pid'), ss = document.getElementById('pl-sid');
     if (sp) sp.addEventListener('change', e => { PL.pid = e.target.value; PL.sid = ''; plan(ctx); });
     if (ss) ss.addEventListener('change', e => { PL.sid = e.target.value; plan(ctx); });
@@ -3499,7 +3537,7 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
       fiche((REFP()[PL.pid] || {}).t || '', etapeDe(PL.pid, PL.sid), t.dataset.ch, [...document.querySelectorAll(`input[data-gr="${t.dataset.gr}"]:checked`)].map(i => nom(i.value)));
     }
   }
-  return { plan, planAction, pourCahier, classe, eleve, lignesCSV, vider: () => { CACHE = { cl: '', data: null, A: null }; }, analyse, vueEleve, cache: () => CACHE, texte: (e, noms) => JOURNAL_TXT(e, noms || CACHE.noms || {}) };
+  return { plan, planAction, pourCahier, classe, aFaire, eleves, eleve, lignesCSV, vider: () => { CACHE = { cl: '', data: null, A: null }; }, analyse, vueEleve, cache: () => CACHE, texte: (e, noms) => JOURNAL_TXT(e, noms || CACHE.noms || {}) };
 })();
 
 ;
@@ -3520,7 +3558,12 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
   const { jour } = window.LABO_MERGE;
 
   let mdp = ''; try { mdp = sessionStorage.getItem('labo.prof') || ''; } catch (e) { }
-  let CL = { list: [] }, SUIVI = [], onglet = 'tdb', clSel = '', modif = false;
+  let CL = { list: [] }, SUIVI = [], onglet = 'afaire', clSel = '', modif = false;
+  /* espace réorganisé (Augustin, 06/12/2026) : cinq onglets, deux d'entre eux avec des sous-onglets ; dernière vue et dernière classe gardées sur cet ordinateur */
+  const ONGLETS = ['afaire', 'eleves', 'travail', 'notes', 'gestion'];
+  const SOUS = { notes: 'ceintures', gestion: 'classes' };
+  try { const v = JSON.parse(localStorage.getItem('labo.prof.vue')) || {}; if (ONGLETS.includes(v.o)) onglet = v.o; Object.assign(SOUS, v.sous || {}); if (v.cl) clSel = v.cl; } catch (e) { }
+  const garderVue = () => { try { localStorage.setItem('labo.prof.vue', JSON.stringify({ o: onglet, sous: SOUS, cl: clSel })); } catch (e) { } };
   let REG = { du: '', au: '', objectif: 10, validees: false };
   try { Object.assign(REG, JSON.parse(localStorage.getItem('labo.prof.reglages')) || {}); } catch (e) { }
   const garderReg = () => { try { localStorage.setItem('labo.prof.reglages', JSON.stringify(REG)); } catch (e) { } };
@@ -3568,7 +3611,7 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
   /* ---------- rendu ---------- */
   function cadre(html) { $('#p-vue').innerHTML = html; }
   function connexion() {
-    $('#p-tabs').hidden = true; $('#p-compte').hidden = true; $('#p-compte-menu').hidden = true;
+    $('#p-tabs').hidden = true; $('#p-compte').hidden = true; $('#p-compte-menu').hidden = true; $('#p-classe').hidden = true;
     cadre(`<form class="card p-login"><div class="page-h"><h2>Espace professeur</h2><p>Classes, codes, suivi des élèves et export des notes.</p></div>
 <label class="field">Mot de passe enseignant<input id="p-mdp" type="password" autocomplete="current-password"></label>
 <div class="row"><button class="btn" type="submit">Entrer</button></div><p class="p-msg bad" id="p-msg"></p></form>`);
@@ -3584,7 +3627,7 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
     for (const k in BIL) delete BIL[k];
     CL = c; SUIVI = s.eleves; modif = false;
     if (!clSel || !CL.list.find(x => x.id === clSel)) clSel = (CL.list[0] || {}).id || '';
-    $('#p-tabs').hidden = false; $('#p-compte').hidden = false; rendre();
+    $('#p-tabs').hidden = false; $('#p-compte').hidden = false; $('#p-classe').hidden = false; majClasses(); rendre();
     if (!veille) demarrerVeille();
   }
   /* ligne d'onglets (maquette A, Augustin 05/12/2026) : l'onglet actif reste visible quand la ligne défile ; fondu à droite s'il reste des onglets cachés */
@@ -3594,23 +3637,34 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
   document.addEventListener('scroll', e => { if (e.target && e.target.id === 'p-tabs') suiteOnglets(); }, true);
   function rendre() {
     document.querySelectorAll('#p-tabs [data-o]').forEach(b => { if (b.dataset.o === onglet) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-    centrerOnglet();
-    if (onglet === 'classes') return classes();
-    if (onglet === 'bilans') return bilans();
-    if (onglet === 'reglages') return reglages();
-    if (onglet === 'tdb') return LABO_TDB.classe(ctx).catch(err => erreurAppel(err));
-    if (onglet === 'plan') return LABO_TDB.plan(ctx).catch(err => erreurAppel(err));
-    return suivi();
+    centrerOnglet(); garderVue();
+    if (onglet === 'eleves') return LABO_TDB.eleves(ctx).catch(err => erreurAppel(err));
+    if (onglet === 'travail') return LABO_TDB.plan(ctx).catch(err => erreurAppel(err));
+    if (onglet === 'notes') return SOUS.notes === 'bilans' ? bilans().catch(err => erreurAppel(err)) : suivi();
+    if (onglet === 'gestion') return SOUS.gestion === 'donnees' ? donnees() : SOUS.gestion === 'reglages' ? reglages() : classes();
+    return LABO_TDB.aFaire(ctx).catch(err => erreurAppel(err));
   }
-  const selClasse = () => `<label class="field">Classe<select id="p-cl">${CL.list.map(c => `<option value="${esc(c.id)}"${c.id === clSel ? ' selected' : ''}>${esc(c.nom)}</option>`).join('')}</select></label>`;
+  /* sous-onglets (sélecteur segmenté, comme l'Aide du Laboratoire) */
+  const SOUS_T = { notes: [['ceintures', 'Ceintures'], ['bilans', 'Bilans de flashcards']], gestion: [['classes', 'Classes et élèves'], ['donnees', 'Sauvegarde et Cahier'], ['reglages', 'Réglages']] };
+  const sousOnglets = o => `<nav class="fcp-bar p-sous-ong" aria-label="Sous-rubriques">${SOUS_T[o].map(([k, t]) => `<a href="#" data-o="${o}:${k}"${SOUS[o] === k ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
+  /* la classe se choisit une seule fois, dans l'en-tête */
+  function majClasses() {
+    const s = $('#p-cl'); if (!s) return;
+    s.innerHTML = CL.list.map(c => `<option value="${esc(c.id)}"${c.id === clSel ? ' selected' : ''}>${esc(c.nom)}</option>`).join('');
+    $('#p-classe').hidden = !CL.list.length;
+  }
+  $('#p-cl').addEventListener('change', e => { if (onglet === 'gestion' && SOUS.gestion === 'classes') lireForm(); clSel = e.target.value; garderVue(); rendre(); });
+  /* nombre de ceintures à valider dans la classe, à côté de « À faire » */
+  function badgeAFaire(n) { const b = $('#p-tabs [data-o="afaire"] .p-nb'); if (b) { b.textContent = n || ''; b.hidden = !n; } }
+  const selClasse = () => '';
   /* contexte donné au tableau de bord (tdb.js) */
   const ctx = {
-    appel, cadre, selClasse, flash: (m, bad) => flash(m, bad),
+    appel, cadre, selClasse, badge: badgeAFaire, flash: (m, bad) => flash(m, bad),
     get clSel() { return clSel; },
     classe: () => CL.list.find(x => x.id === clSel),
     get BAR() { return BAR; },
     get niv() { return LABO_BILAN.nivClasse((CL.list.find(x => x.id === clSel) || {}).nom); },
-    lierClasse: fn => { const s = $('#p-cl'); if (s) s.addEventListener('change', e => { clSel = e.target.value; (fn ? fn(ctx) : LABO_TDB.classe(ctx)).catch(erreurAppel); }); }
+    lierClasse: () => { }
   };
   function erreurAppel(err) { if (err.status === 403) { mdp = ''; return connexion(); } flash(err.message, true); }
   const recDe = (cl, el) => SUIVI.find(r => r.cl === cl && r.el === el);
@@ -3622,34 +3676,31 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
 
   function suivi() {
     const L = lignes();
-    const aValider = L.flatMap(x => x.b ? x.b.aValider.map(v => ({ x, v })) : []);
-    cadre(`<div class="page-h"><h2>Ceintures et notes</h2><p>Une ligne par élève. La note compte les ceintures obtenues pendant la période choisie ; le tableau rappelle aussi l’activité (flashcards, étapes de parcours).</p></div>
+    const nbAV = L.reduce((n, x) => n + (x.b ? x.b.aValider.length : 0), 0);
+    cadre(`<div class="page-h"><h2>Notes</h2><p>Deux notes possibles${NB}: l’une compte les <b>ceintures</b> obtenues pendant la période choisie, l’autre est proposée à partir des <b>bilans de flashcards</b> envoyés par les élèves.</p></div>
+${sousOnglets('notes')}
 <div class="card p-reg">
-  <div class="p-row">${selClasse()}
+  <p class="small muted">Barème${NB}: ${esc(REG.objectif)} ceintures = 20/20${REG.validees ? ', ceintures validées seulement' : ''}. <a href="#" data-o="gestion:reglages">Modifier le barème</a>${nbAV ? ` · <a href="#" data-o="afaire">${nbAV} ceinture${nbAV > 1 ? 's' : ''} à valider</a>` : ''}</p>
+  <div class="p-row">
     <label class="field">Du<input type="date" id="r-du" value="${esc(REG.du)}"></label>
     <label class="field">Au<input type="date" id="r-au" value="${esc(REG.au)}"></label>
-    <label class="field">20/20 pour<span class="p-inline"><input type="number" id="r-obj" min="1" max="200" value="${esc(REG.objectif)}"> ceintures</span></label>
-    <label class="p-check"><input type="checkbox" id="r-val"${REG.validees ? ' checked' : ''}> Ne compter que les ceintures validées</label>
   </div>
   <div class="row"><button class="btn" type="button" data-x="csv-notes">Télécharger le tableau (CSV)</button><button class="btn ghost" type="button" data-x="csv-ceintures">Détail des ceintures (CSV)</button><button class="btn ghost" type="button" data-x="recharger">Actualiser</button></div>
 </div>
 <div class="card tw p-table"><table><thead><tr><th>Prénom</th><th>Note /20</th><th>Dernière visite</th><th>Ceintures (période)</th>${ECH.map(([, n]) => `<th>${n}</th>`).join('')}<th>Lots de flashcards</th><th>Réussite flashcards</th><th>Étapes de parcours</th></tr></thead><tbody>
 ${L.map(({ e, r, b }) => `<tr><th scope="row">${esc(e.prenom)}</th>${b ? `<td class="n"><b>${String(b.note).replace('.', ',')}</b></td><td>${fr(r.vu)}</td><td class="n">${b.comptees.length}</td>${ECH.map(([k]) => `<td>${b.haut[k] ? esc(b.haut[k].nom) : ''}</td>`).join('')}<td class="n">${b.lots.length}</td><td class="n">${b.moy == null ? '' : b.moy + ' %'}</td><td class="n">${b.prog}</td>` : `<td colspan="${ECH.length + 7}" class="muted">Pas encore connecté${e.prenom ? '' : ''}</td>`}</tr>`).join('')}
-</tbody></table></div>
-<div class="card"><h3>Ceintures à valider (${aValider.length})</h3>
-${aValider.length ? `<p class="small muted">Réussies par l’élève, pas encore validées. Vérifie le code de contrôle s’il te le montre, puis valide.</p><div class="tw"><table><thead><tr><th>Prénom</th><th>Ceinture</th><th>Réussie le</th><th>Score</th><th>Code</th><th></th></tr></thead><tbody>
-${aValider.map(({ x, v }) => `<tr><td>${esc(x.e.prenom)}</td><td>${esc((ECH.find(z => z[0] === v.ech) || [, v.ech])[1])} · ${esc(v.nom)}</td><td>${esc(v.s.date)}</td><td>${esc(v.s.score)}/${esc(v.s.total)}</td><td><code>${esc(v.s.code)}</code></td><td><button class="btn ghost" type="button" data-x="valider" data-el="${esc(x.e.id)}" data-b="${esc(v.id)}">Valider</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">Aucune pour cette classe.</p>'}
-</div>`);
-    const maj = () => { REG.du = $('#r-du').value; REG.au = $('#r-au').value; REG.objectif = +$('#r-obj').value || 10; REG.validees = $('#r-val').checked; garderReg(); suivi(); };
-    ['#r-du', '#r-au', '#r-obj', '#r-val'].forEach(s => $(s).addEventListener('change', maj));
-    $('#p-cl').addEventListener('change', e => { clSel = e.target.value; suivi(); });
+</tbody></table></div>`);
+    const maj = () => { REG.du = $('#r-du').value; REG.au = $('#r-au').value; garderReg(); suivi(); };
+    ['#r-du', '#r-au'].forEach(s => $(s).addEventListener('change', maj));
   }
 
   function classes() {
     const c = CL.list.find(x => x.id === clSel);
-    cadre(`<div class="page-h"><h2>Classes et élèves</h2><p>Les élèves se connectent avec leur <b>identifiant</b> (le prénom écrit ici) et leur code secret, sans code de classe. Le code de classe ne sert plus qu’à l’envoi d’un bilan depuis le site miroir des flashcards.</p></div>
+    cadre(`<div class="page-h"><h2>Gestion</h2><p>Les classes et les comptes des élèves, la sauvegarde des données et les réglages de l’espace professeur.</p></div>
+${sousOnglets('gestion')}
+<p class="small muted p-ind">Les élèves se connectent avec leur <b>identifiant</b> (le prénom écrit ici) et leur code secret, sans code de classe. Le code de classe ne sert plus qu’à l’envoi d’un bilan depuis le site miroir des flashcards. Pour modifier une autre classe, choisis-la en haut de la page.</p>
 ${homonymesHTML()}
-<div class="card"><div class="p-row">${selClasse()}<button class="btn ghost" type="button" data-x="ajout-classe">+ Nouvelle classe</button></div></div>
+<div class="card"><div class="p-row"><span><b>${c ? esc(c.nom) : ''}</b></span><button class="btn ghost" type="button" data-x="ajout-classe">+ Nouvelle classe</button></div></div>
 ${c ? `<div class="card p-classe">
   <div class="p-row"><label class="field">Nom de la classe<input id="c-nom" value="${esc(c.nom)}"></label>
   <label class="field">Code de classe<input id="c-code" value="${esc(c.code)}" autocomplete="off"></label>
@@ -3662,7 +3713,6 @@ ${c ? `<div class="card p-classe">
   <div class="p-row"><label class="field">Ajouter des élèves (un prénom par ligne)<textarea id="c-ajout" rows="3"></textarea></label><button class="btn ghost" type="button" data-x="ajouter">Ajouter</button></div>
   <div class="row"><button class="btn" type="button" data-x="enregistrer">Enregistrer les classes</button>${c.eleves.length === 0 ? '<button class="btn ghost danger" type="button" data-x="suppr-classe">Supprimer la classe</button>' : ''}</div>
 </div>` : '<p>Aucune classe.</p>'}`);
-    $('#p-cl') && $('#p-cl').addEventListener('change', e => { lireForm(); clSel = e.target.value; classes(); });
   }
   /* Identifiants en double (04/12/2026) : même prénom dans deux classes, comparé comme le serveur (accents, majuscules, espaces et points ignorés).
      Le code secret départage les élèves, mais s’ils ont le même ou si l’un n’en a pas encore, aucun ne peut se connecter : on le signale. */
@@ -3726,24 +3776,13 @@ ${c ? `<div class="card p-classe">
   const exclusTxt = k => k && k.exclus.length ? ` · ${k.exclus.length} exclu${k.exclus.length > 1 ? 's' : ''}` : '';
   async function bilans(force) {
     if (!clSel) return cadre('<p>Aucune classe.</p>');
-    if (force || !BIL[clSel]) { cadre('<p class="muted">Chargement des bilans…</p>'); BIL[clSel] = (await appel('bilans', { cl: clSel })).bilans; }
+    if (force || !BIL[clSel]) { cadre(`<div class="page-h"><h2>Notes</h2></div>${sousOnglets('notes')}<p class="muted">Chargement des bilans…</p>`); BIL[clSel] = (await appel('bilans', { cl: clSel })).bilans; }
     const c = CL.list.find(x => x.id === clSel), M = parEleve(clSel);
     const recus = c.eleves.filter(e => M[e.id]).length;
-    cadre(`<div class="page-h"><h2>Bilans reçus</h2><p>Envoyés par les élèves depuis l’appli flashcards en ligne (bouton « Envoyer mon bilan »). Tous les bilans d’un élève sont réunis (pour chaque lot, le résultat le plus récent)${NB}; les lots faits trop vite sont exclus de la note.</p></div>
-<div class="card p-reg"><div class="p-row">${selClasse()}<span class="small muted">${recus} élève${recus > 1 ? 's' : ''} sur ${c.eleves.length} ${recus > 1 ? 'ont' : 'a'} envoyé un bilan.</span></div>
-<details class="p-bar"${BAR.ouvert ? ' open' : ''}><summary>Barème de la note proposée</summary>
-<div class="p-row">
-<label class="field">Temps de travail<span class="p-inline"><input type="number" min="0" max="20" step="0.5" data-bar="pTemps" value="${BAR.pTemps}"> pts</span></label>
-<label class="field">Séance de référence<span class="p-inline"><input type="number" min="5" max="600" step="5" data-bar="cible" value="${BAR.cible}"> min</span></label>
-<label class="field">Performance globale<span class="p-inline"><input type="number" min="0" max="20" step="0.5" data-bar="pPerf" value="${BAR.pPerf}"> pts</span></label>
-<label class="field">Coefficient des lots vérifiés<span class="p-inline">×<input type="number" min="1" max="5" step="0.5" data-bar="coef" value="${BAR.coef}"></span></label>
-<label class="field">Cohérence des lots<span class="p-inline"><input type="number" min="0" max="20" step="0.5" data-bar="pCoh" value="${BAR.pCoh}"> pts</span></label>
-<label class="field">Test de positionnement fait<span class="p-inline"><input type="number" min="0" max="20" step="0.5" data-bar="pTest" value="${BAR.pTest}"> pts</span></label>
-<label class="field">Exclure les lots faits en moins de<span class="p-inline"><input type="number" min="0.5" max="10" step="0.5" data-bar="vMin" value="${BAR.vMin}"> s par carte</span></label>
-</div>
-<p class="small muted">Les points sont ramenés sur 20. Temps : plein quand l’élève a travaillé au moins la durée de la séance de référence. Performance : réussite moyenne, les lots à correction vérifiée (choix cliqué ou réponse écrite) comptant davantage que ceux « sur l’honneur ». Cohérence : lots du niveau de la classe ou conseillés par le test, et lots conseillés réellement faits. Les lots faits trop vite (seuil doublé en réponse écrite) ou aux chiffres impossibles sont exclus et barrés dans le PDF. Note arrondie au demi-point.</p>
-<div class="row"><button class="btn ghost" type="button" data-x="bar-defaut">Barème par défaut</button></div>
-</details>
+    cadre(`<div class="page-h"><h2>Notes</h2><p>Deux notes possibles${NB}: l’une compte les <b>ceintures</b> obtenues pendant la période choisie, l’autre est proposée à partir des <b>bilans de flashcards</b> envoyés par les élèves.</p></div>
+${sousOnglets('notes')}
+<div class="card p-reg"><p class="small muted">Bilans envoyés depuis l’appli flashcards en ligne (bouton «${NB}Envoyer mon bilan${NB}»). Pour chaque lot, le résultat le plus récent compte${NB}; les lots faits trop vite sont exclus de la note. <a href="#" data-o="gestion:reglages">Modifier le barème</a></p>
+<p class="small"><b>${recus} élève${recus > 1 ? 's' : ''} sur ${c.eleves.length}</b> ${recus > 1 ? 'ont' : 'a'} envoyé un bilan.</p>
 <div class="row"><button class="btn" type="button" data-x="pdf-bilans">Télécharger les bilans (PDF)</button><button class="btn" type="button" data-x="notes-bilans">Télécharger les notes</button><button class="btn ghost" type="button" data-x="csv-bilans">Télécharger les bilans (CSV)</button><button class="btn ghost" type="button" data-x="csv-bilans-lots">Détail par lot (CSV)</button><button class="btn ghost" type="button" data-x="bilans-maj">Actualiser</button></div></div>
 <div class="card tw p-table"><table><thead><tr><th>Prénom</th><th>Note proposée</th><th>Reçu le</th><th>Lots</th><th>Réussite moyenne</th><th>Temps de travail</th><th>Points solides</th><th>Points fragiles</th><th>Test de positionnement</th></tr></thead><tbody>
 ${c.eleves.map(e => { const l = M[e.id]; if (!l) return `<tr><th scope="row">${esc(e.prenom)}</th><td colspan="8" class="muted">Pas de bilan</td></tr>`;
@@ -3754,9 +3793,6 @@ ${l.map((x, i) => `<div class="p-bil"><p class="small"><b>${i === 0 ? 'Dernier b
 ${((x.bilan || {}).lots || []).length ? `<table><thead><tr><th>Lot</th><th>Score</th><th>Réussite</th><th>Durée de la série</th><th>Temps total sur le lot</th><th>Fait le</th></tr></thead><tbody>${x.bilan.lots.map(lo => `<tr><td>${esc(lo.nom)}</td><td class="n">${esc(lo.ok)}/${esc(lo.n)}</td><td class="n">${pctTxt(lo.pct)}</td><td class="n">${dureeTxt(lo.sec)}</td><td class="n">${dureeTxt(lo.tot)}</td><td>${esc(lo.date)}</td></tr>`).join('')}</tbody></table>` : '<p class="small muted">Aucun lot.</p>'}</div>`).join('')}
 </details></td></tr>`; }).join('')}
 </tbody></table></div>`);
-    $('#p-cl').addEventListener('change', e => { clSel = e.target.value; bilans(); });
-    document.querySelectorAll('[data-bar]').forEach(i => i.addEventListener('change', () => { const v = parseFloat(String(i.value).replace(',', '.')); if (!isNaN(v)) BAR[i.dataset.bar] = v; garderBar(); bilans(); }));
-    const pb = document.querySelector('.p-bar'); if (pb) pb.addEventListener('toggle', () => { BAR.ouvert = pb.open; garderBar(); });
   }
   function csvBilans(lots) {
     const c = CL.list.find(x => x.id === clSel); if (!c) return;
@@ -3869,10 +3905,39 @@ ${groupes.length > MAX ? `<p class="p-notif-plus">et ${groupes.length - MAX} aut
   function arreterVeille() { if (veille) clearInterval(veille); veille = null; }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && veille) verifier(); });
 
+  /* Gestion › Sauvegarde et Cahier : les actions d'administration, sorties du tableau de bord */
+  function donnees() {
+    cadre(`<div class="page-h"><h2>Gestion</h2><p>Les classes et les comptes des élèves, la sauvegarde des données et les réglages de l’espace professeur.</p></div>
+${sousOnglets('gestion')}
+<div class="card p-reg"><h3>Sauvegarde</h3><p class="small muted">Toutes les classes, toute la progression et tous les bilans, dans un seul fichier. Un import fusionne les données${NB}: rien de plus récent n’est remplacé.</p>
+<div class="row"><button class="btn" type="button" data-x="sauvegarde">Télécharger une sauvegarde complète (JSON)</button><button class="btn ghost" type="button" data-x="importer">Importer une sauvegarde</button></div></div>
+<div class="card p-reg"><h3>Cahier de suivi</h3><p class="small muted">Badges et ceintures de toutes les classes, pour le Cahier de suivi. Le connecteur évite l’import${NB}: une fois ajouté dans claude.ai, le Cahier relit les badges à chaque ouverture.</p>
+<div class="row"><button class="btn ghost" type="button" data-x="export-cahier">Badges pour le Cahier (JSON)</button><button class="btn ghost" type="button" data-x="mcp-adresse">Adresse du connecteur du Cahier</button></div><div id="p-mcp"></div></div>`);
+  }
   function reglages() {
     const perm = 'Notification' in window ? Notification.permission : 'absent';
     const etatNav = perm === 'absent' ? 'Ce navigateur ne propose pas de notifications.' : perm === 'denied' ? 'Les notifications sont bloquées pour ce site dans les réglages du navigateur.' : perm === 'granted' ? 'Autorisées sur cet ordinateur.' : 'Le navigateur demandera ton autorisation.';
-    cadre(`<div class="page-h"><h2>Réglages</h2><p>Réglages de l’espace professeur, enregistrés sur cet ordinateur.</p></div>
+    cadre(`<div class="page-h"><h2>Gestion</h2><p>Les classes et les comptes des élèves, la sauvegarde des données et les réglages de l’espace professeur.</p></div>
+${sousOnglets('gestion')}
+<p class="small muted p-ind">Les barèmes et les notifications sont enregistrés sur cet ordinateur${NB}; les items de la fiche d’aide à la relecture, sur le serveur pour tous les élèves.</p>
+<div class="card p-reg p-bareme"><h3>Barème de la note des ceintures</h3>
+  <div class="p-row"><label class="field">20/20 pour<span class="p-inline"><input type="number" id="r-obj" min="1" max="200" value="${esc(REG.objectif)}"> ceintures</span></label>
+  <label class="p-check"><input type="checkbox" id="r-val"${REG.validees ? ' checked' : ''}> Ne compter que les ceintures validées</label></div>
+  <p class="small muted">Note arrondie au demi-point, plafonnée à 20. La période se choisit dans Notes › Ceintures.</p>
+</div>
+<div class="card p-reg p-bareme"><h3>Barème de la note proposée (bilans de flashcards)</h3>
+<div class="p-row">
+<label class="field">Temps de travail<span class="p-inline"><input type="number" min="0" max="20" step="0.5" data-bar="pTemps" value="${BAR.pTemps}"> pts</span></label>
+<label class="field">Séance de référence<span class="p-inline"><input type="number" min="5" max="600" step="5" data-bar="cible" value="${BAR.cible}"> min</span></label>
+<label class="field">Performance globale<span class="p-inline"><input type="number" min="0" max="20" step="0.5" data-bar="pPerf" value="${BAR.pPerf}"> pts</span></label>
+<label class="field">Coefficient des lots vérifiés<span class="p-inline">×<input type="number" min="1" max="5" step="0.5" data-bar="coef" value="${BAR.coef}"></span></label>
+<label class="field">Cohérence des lots<span class="p-inline"><input type="number" min="0" max="20" step="0.5" data-bar="pCoh" value="${BAR.pCoh}"> pts</span></label>
+<label class="field">Test de positionnement fait<span class="p-inline"><input type="number" min="0" max="20" step="0.5" data-bar="pTest" value="${BAR.pTest}"> pts</span></label>
+<label class="field">Exclure les lots faits en moins de<span class="p-inline"><input type="number" min="0.5" max="10" step="0.5" data-bar="vMin" value="${BAR.vMin}"> s par carte</span></label>
+</div>
+<p class="small muted">Les points sont ramenés sur 20. Temps${NB}: plein quand l’élève a travaillé au moins la durée de la séance de référence. Performance${NB}: réussite moyenne, les lots à correction vérifiée (choix cliqué ou réponse écrite) comptant davantage que ceux «${NB}sur l’honneur${NB}». Cohérence${NB}: lots du niveau de la classe ou conseillés par le test, et lots conseillés réellement faits. Les lots faits trop vite (seuil doublé en réponse écrite) ou aux chiffres impossibles sont exclus et barrés dans le PDF. Note arrondie au demi-point.</p>
+<div class="row"><button class="btn ghost" type="button" data-x="bar-defaut">Barème par défaut</button></div>
+</div>
 <div class="card p-reg p-notif-reg"><h3>Nouveaux envois des élèves</h3>
   <label class="p-check"><input type="checkbox" id="n-actif"${NOTIF.actif ? ' checked' : ''}> Afficher une notification lors de nouveaux envois des élèves sur le Laboratoire</label>
   <fieldset class="p-notif-opt"${NOTIF.actif ? '' : ' disabled'}>
@@ -3885,6 +3950,9 @@ ${groupes.length > MAX ? `<p class="p-notif-plus">et ${groupes.length - MAX} aut
 </div>
 <div class="card"><h3>Entrainements des élèves</h3><p class="small muted">Le blocage du verso après une réponse fausse («${NB}Il faut lire la correction${NB}») se règle dans les flashcards version prof, onglet Réglages.</p></div>
 <div class="card" id="p-relec-items"><h3>Items de la fiche d’aide à la relecture</h3><div id="p-relec-z"><p class="small muted">Chargement…</p></div></div>`);
+    $('#r-obj').addEventListener('change', e => { REG.objectif = +e.target.value || 10; garderReg(); flash('Barème enregistré.'); });
+    $('#r-val').addEventListener('change', e => { REG.validees = e.target.checked; garderReg(); flash('Barème enregistré.'); });
+    document.querySelectorAll('[data-bar]').forEach(i => i.addEventListener('change', () => { const v = parseFloat(String(i.value).replace(',', '.')); if (!isNaN(v)) { BAR[i.dataset.bar] = v; garderBar(); flash('Barème enregistré.'); } }));
     /* « Mes erreurs » : texte des items modifiable, enregistré sur le serveur pour tous les élèves (Augustin, 06/12/2026) */
     const z = $('#p-relec-z');
     if (z && typeof LABO_RELEC !== 'undefined') appel('relecture-items').then(d => { if (document.body.contains(z)) LABO_RELEC.editeur(z, { cat: d.cat, sauver: c => appel('relecture-items-sauver', { cat: c }).then(x => x.cat) }); })
@@ -3902,30 +3970,28 @@ ${groupes.length > MAX ? `<p class="p-notif-plus">et ${groupes.length - MAX} aut
   });
 
   /* ---------- actions ---------- */
-  /* menu « Actions » du tableau de bord : se ferme après un choix, un clic ailleurs ou Échap */
-  document.addEventListener('click', ev => { document.querySelectorAll('details.p-actions[open]').forEach(d => { if (!d.contains(ev.target) || ev.target.closest('.p-act-i')) d.open = false; }); }, true);
-  document.addEventListener('keydown', ev => { if (ev.key === 'Escape') document.querySelectorAll('details.p-actions[open]').forEach(d => { d.open = false; d.querySelector('summary').focus(); }); });
   document.addEventListener('click', async ev => {
     const t = ev.target.closest('[data-o],[data-x]'); if (!t) return;
     if (t.tagName === 'A' && t.getAttribute('href') === '#') ev.preventDefault();
-    if (t.dataset.o) { if (onglet === 'classes') lireForm(); onglet = t.dataset.o; return rendre(); }
+    if (t.dataset.o) { if (onglet === 'gestion' && SOUS.gestion === 'classes') lireForm(); const [o, so] = t.dataset.o.split(':'); onglet = o; if (so) SOUS[o] = so; window.scrollTo(0, 0); return rendre(); }
     const x = t.dataset.x, c = CL.list.find(z => z.id === clSel);
     if (x === 'flashcards') { ev.preventDefault(); return ouvrirFlashcards(); }
     try {
       if (x === 'deconnexion') { arreterVeille(); RECUS = []; panneau(); mdp = ''; try { sessionStorage.removeItem('labo.prof'); } catch (e) { } fetch('/labo/flashcards-prof/?sortir=1').catch(() => { }); return connexion(); }
       if (x === 'notif-fermer') { RECUS = []; return panneau(); }
       if (x === 'notif-eleve') { const k = t.dataset.cl + '/' + t.dataset.el; RECUS = RECUS.filter(r => r.cl + '/' + r.el !== k); panneau();
-        if (onglet === 'classes') lireForm(); clSel = t.dataset.cl; onglet = 'tdb'; LABO_TDB.vider(); document.querySelectorAll('#p-tabs [data-o]').forEach(b => b.dataset.o === 'tdb' ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); centrerOnglet(); return await LABO_TDB.eleve(ctx, t.dataset.el); }
+        if (onglet === 'gestion' && SOUS.gestion === 'classes') lireForm(); clSel = t.dataset.cl; majClasses(); onglet = 'eleves'; garderVue(); LABO_TDB.vider(); document.querySelectorAll('#p-tabs [data-o]').forEach(b => b.dataset.o === 'eleves' ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); centrerOnglet(); return await LABO_TDB.eleve(ctx, t.dataset.el); }
       if (x === 'notif-test') { RECUS = RECUS.concat([{ cl: clSel, el: '', prenom: 'Exemple', classe: (CL.list.find(z => z.id === clSel) || {}).nom || 'Classe', ev: { ts: new Date().toISOString(), t: 'bilan', lots: 3 } }]); return panneau(); }
       if (x === 'recharger') { await charger(); return flash('À jour.'); }
-      if (x === 'tdb-eleve') return LABO_TDB.eleve(ctx, t.dataset.el);
-      if (x === 'tdb-retour') return LABO_TDB.classe(ctx);
+      if (x === 'tdb-eleve') { if (onglet !== 'eleves') { onglet = 'eleves'; garderVue(); document.querySelectorAll('#p-tabs [data-o]').forEach(b => b.dataset.o === 'eleves' ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); centrerOnglet(); } window.scrollTo(0, 0); return LABO_TDB.eleve(ctx, t.dataset.el); }
+      if (x === 'tdb-retour') { onglet = 'eleves'; return rendre(); }
       if (x === 'tdb-eff-jour') { const j = t.dataset.jour; if (!confirm(`Supprimer tout ce que cet élève a fait le ${j}${NB}? Cette suppression est définitive.`)) return;
         const r = await appel('effacer-jour', { cl: clSel, el: t.dataset.el, jour: j }); LABO_TDB.vider(); await LABO_TDB.eleve(ctx, t.dataset.el); return flash(`Journée du ${j} supprimée (${r.n} élément${r.n > 1 ? 's' : ''}).`); }
       if (x === 'reinit' || x === 'tdb-reinit-bilans') { if (!confirm('Code oublié : le code secret de cet élève redevient sa date de naissance (JJMM), si le Cahier de suivi l’a envoyée ; sinon il en choisira un nouveau à sa prochaine connexion. Continuer ?')) return;
         await appel('reinit-code', { cl: clSel, el: t.dataset.el }); if (x === 'tdb-reinit-bilans') { LABO_TDB.vider(); await LABO_TDB.eleve(ctx, t.dataset.el); } else await charger(); return flash('Code secret remis par défaut.'); }
       if (x && x.startsWith('plan-')) return await LABO_TDB.planAction(ctx, x, t);
       if (x === 'tdb-maj') { LABO_TDB.vider(); await charger(); return flash('À jour.'); }
+      if (x === 'flashcards-prof') return ouvrirFlashcards();
       if (x === 'tdb-csv') { const l = LABO_TDB.lignesCSV(ctx); if (l) telecharger(`Laboratoire - tableau de bord ${c ? c.nom : ''} ${aujourdhui().replace(/\//g, '-')}.csv`, l); return; }
       if (x === 'sauvegarde') { flash('Préparation de la sauvegarde…'); const d = await appel('exporter');
         const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(d)], { type: 'application/json' })); a.download = `Laboratoire - sauvegarde ${aujourdhui().replace(/\//g, '-')}.json`;
@@ -3941,7 +4007,7 @@ ${groupes.length > MAX ? `<p class="p-notif-plus">et ${groupes.length - MAX} aut
       if (x === 'csv-ceintures') return csvCeintures();
       if (x === 'csv-bilans') return csvBilans(false);
       if (x === 'pdf-bilans') { if (!c) return; if (!window.jspdf) return flash('Bibliothèque PDF absente.', true); LABO_BILAN.pdf(c, parEleve(clSel), BAR, `Bilans flashcards ${c.nom}.pdf`, fr); return flash('PDF créé.'); }
-      if (x === 'bar-defaut') { BAR = Object.assign({}, LABO_BILAN.DEF, { ouvert: true }); garderBar(); return bilans(); }
+      if (x === 'bar-defaut') { BAR = Object.assign({}, LABO_BILAN.DEF); garderBar(); reglages(); return flash('Barème par défaut rétabli.'); }
       if (x === 'csv-bilans-lots') return csvBilans(true);
       if (x === 'notes-bilans') return notesBilans();
       if (x === 'bilans-maj') { await bilans(true); return flash('À jour.'); }
@@ -3950,15 +4016,15 @@ ${groupes.length > MAX ? `<p class="p-notif-plus">et ${groupes.length - MAX} aut
 
       if (x === 'effacer') { if (!confirm('Effacer définitivement toute la progression de cet élève (ceintures, scores, code secret) ?')) return; await appel('effacer', { cl: clSel, el: t.dataset.el }); LABO_TDB.vider(); await charger(); return flash('Progression effacée.'); }
       lireForm();
-      if (x === 'ajout-classe') { const nom = prompt('Nom de la classe (par exemple 5ᵉ 3)'); if (!nom) return; const id = rid(); CL.list.push({ id, nom: nom.trim(), code: codeAuto(nom), eleves: [] }); clSel = id; modif = true; return classes(); }
+      if (x === 'ajout-classe') { const nom = prompt('Nom de la classe (par exemple 5ᵉ 3)'); if (!nom) return; const id = rid(); CL.list.push({ id, nom: nom.trim(), code: codeAuto(nom), eleves: [] }); clSel = id; modif = true; majClasses(); return classes(); }
       if (x === 'code-auto' && c) { c.code = codeAuto(c.nom); modif = true; return classes(); }
       if (x === 'ajouter' && c) { $('#c-ajout').value.split('\n').map(s => s.trim()).filter(Boolean).forEach(p => c.eleves.push({ id: rid(), prenom: p })); modif = true; return classes(); }
       if (x === 'retirer' && c) { const e = c.eleves[+t.dataset.i]; if (recDe(c.id, e.id) && !confirm(e.prenom + ' a déjà une progression. Le retirer de la liste ? (sa progression reste, tu peux l’effacer à part)')) return; c.eleves.splice(+t.dataset.i, 1); modif = true; return classes(); }
-      if (x === 'suppr-classe' && c) { CL.list = CL.list.filter(z => z !== c); clSel = (CL.list[0] || {}).id || ''; modif = true; return classes(); }
+      if (x === 'suppr-classe' && c) { CL.list = CL.list.filter(z => z !== c); clSel = (CL.list[0] || {}).id || ''; modif = true; majClasses(); return classes(); }
       if (x === 'enregistrer') {
         const codes = CL.list.map(z => z.code.toLowerCase()).filter(Boolean);
         if (new Set(codes).size !== codes.length) return flash('Deux classes ont le même code.', true);
-        await appel('enregistrer-classes', { list: CL.list }); modif = false;
+        await appel('enregistrer-classes', { list: CL.list }); modif = false; majClasses();
         const H = homonymes(); classes(); return flash(H.length ? `Classes enregistrées. Attention${NB}: ${H.length} identifiant${H.length > 1 ? 's' : ''} en double (voir en haut).` : 'Classes enregistrées.');
       }
     } catch (err) { erreurAppel(err); }
