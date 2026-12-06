@@ -537,13 +537,19 @@ function prof(string $action, array $body): void {
   }
   if ($action === 'classes') repondre(classes());
   if ($action === 'reglages') repondre(majReglages($body));
+  if ($action === 'composition') { $R = lireJ('cahier-classes.json', []); repondre(is_array($R) && $R ? $R : ['date' => null]); }
+  if ($action === 'trimestres') { /* fins des trimestres par classe, d'après le dernier envoi du Cahier de suivi (06/12/2026) */
+    $K = lireJ('cahier-comport.json', []); $E = is_array($K['eleves'] ?? null) ? $K['eleves'] : []; $out = [];
+    foreach (classes()['list'] as $c) foreach (($c['eleves'] ?? []) as $e) { $t = $E[$e['id']]['trim'] ?? null; if (is_array($t) && !empty($t[0])) { $out[$c['id']] = $t; break; } }
+    repondre(['classes' => $out ?: new stdClass(), 'date' => $K['date'] ?? null]);
+  }
   if ($action === 'enregistrer-classes') {
     $list = $body['list'] ?? null; $ok = is_array($list);
     if ($ok) foreach ($list as $c) { if (!okId($c['id'] ?? null) || !is_string($c['nom'] ?? null) || !is_array($c['eleves'] ?? null)) { $ok = false; break; }
       foreach ($c['eleves'] as $e) if (!okId($e['id'] ?? null) || !is_string($e['prenom'] ?? null)) { $ok = false; break 2; } }
     if (!$ok) erreur('Liste de classes invalide.');
     ecrireJ('classes.json', ['list' => array_map(fn($c) => ['id' => $c['id'], 'nom' => mb_substr($c['nom'], 0, 40), 'code' => mb_substr((string) ($c['code'] ?? ''), 0, 40),
-      'eleves' => array_map(fn($e) => ['id' => $e['id'], 'prenom' => mb_substr($e['prenom'], 0, 60)], $c['eleves'])], $list)]);
+      'eleves' => array_map(fn($e) => ['id' => $e['id'], 'prenom' => mb_substr($e['prenom'], 0, 60)] + (($e['src'] ?? '') === 'cahier' ? ['src' => 'cahier'] : []), $c['eleves'])], $list)]);
     repondre(['ok' => true]);
   }
   if ($action === 'suivi') {
@@ -868,8 +874,46 @@ function badgePropre($b, bool $tro): ?array {
     'ico' => icoPropre($b['ico'] ?? ''), 'emoji' => $t('emoji', 8), 'n' => max(1, min(999, (int) ($b['n'] ?? 1))),
     'date' => preg_match('/^\d{4}-\d\d-\d\d$/', (string) ($b['date'] ?? '')) ? $b['date'] : ''];
 }
+/* Composition des classes par le Cahier de suivi (Augustin, 06/12/2026 : « le cahier fait la composition des classes, avec la possibilité de
+   modification si besoin, par exemple pour des élèves en tutorat »). Le Cahier envoie ses classes et ses élèves (classes [{nom, eleves [{cid, el, prenom, ini, code}]}]) ;
+   le Laboratoire AJOUTE seulement ce qui manque : la classe (même nom, accents et espaces ignorés) et l'élève (id = cid, prénom rendu unique par l'initiale du nom).
+   Il ne retire, ne renomme et ne déplace jamais rien : les changements faits à la main dans l'espace professeur (élève en tutorat, prénom modifié) restent. */
+/* nom de classe comparé sans accents, espaces ni exposants : « 6ᵉ 6 », « 6e6 » et « 6ème 6 » sont la même classe */
+function cleClasse($s): string { return preg_replace('/^(\d)(?:eme|er|re|e)/', '$1', norm(str_replace(['ᵉ', 'ʳ', 'ᵈ'], ['e', 'r', 'd'], (string) $s))); }
+function composerClasses(array $CC, array &$codes): array {
+  $C = classes(); $ids = []; $noms = [];
+  foreach ($C['list'] as $c) foreach (($c['eleves'] ?? []) as $e) { $ids[$e['id']] = 1; $noms[norm($e['prenom'])] = 1; }
+  $ajouts = []; $absents = []; $nouvClasses = []; $vus = [];
+  foreach (array_slice($CC, 0, 20) as $k) {
+    $nom = mb_substr(trim((string) ($k['nom'] ?? '')), 0, 40); if ($nom === '' || !is_array($k['eleves'] ?? null)) continue;
+    $i = null; foreach ($C['list'] as $j => $c) if (cleClasse($c['nom']) === cleClasse($nom)) { $i = $j; break; }
+    if ($i === null) { $C['list'][] = ['id' => bin2hex(random_bytes(6)), 'nom' => $nom, 'code' => preg_replace('/[^0-9a-z]/i', '', norm($nom)) . '-' . bin2hex(random_bytes(2)), 'eleves' => []]; $i = count($C['list']) - 1; $nouvClasses[] = $nom; }
+    $cl = &$C['list'][$i]; $ici = []; foreach ($cl['eleves'] as $e) $ici[norm($e['prenom'])] = $e['id'];
+    foreach (array_slice($k['eleves'], 0, 60) as $x) {
+      $cid = (string) ($x['cid'] ?? ''); $el = (string) ($x['el'] ?? ''); $pr = mb_substr(trim((string) ($x['prenom'] ?? '')), 0, 50);
+      if (!okId($cid) || $pr === '') continue;
+      if (($el !== '' && isset($ids[$el])) || isset($ids[$cid])) { $vus[$el !== '' && isset($ids[$el]) ? $el : $cid] = 1; continue; }
+      if (isset($ici[norm($pr)])) { $vus[$ici[norm($pr)]] = 1; continue; } /* déjà là, saisi à la main : le Cahier le reliera par classe + prénom */
+      $p = $pr; $ini = mb_strtoupper(mb_substr(trim((string) ($x['ini'] ?? '')), 0, 1));
+      if (isset($noms[norm($p)]) && $ini !== '') $p .= ' ' . $ini . '.';
+      for ($n = 2; isset($noms[norm($p)]); $n++) $p = $pr . ' ' . $n;
+      $cl['eleves'][] = ['id' => $cid, 'prenom' => $p, 'src' => 'cahier']; $ids[$cid] = 1; $noms[norm($p)] = 1; $vus[$cid] = 1;
+      if (preg_match('/^\d{4}$/', (string) ($x['code'] ?? ''))) $codes[$cid] = hBilans($cid, (string) $x['code']);
+      $ajouts[] = ['cl' => $cl['id'], 'el' => $cid, 'prenom' => $p, 'classe' => $cl['nom']];
+    }
+    foreach ($cl['eleves'] as $e) if (!isset($vus[$e['id']])) $absents[] = ['cl' => $cl['id'], 'el' => $e['id'], 'prenom' => $e['prenom'], 'classe' => $cl['nom']];
+    unset($cl);
+  }
+  if ($ajouts || $nouvClasses) ecrireJ('classes.json', $C);
+  $R = lireJ('cahier-classes.json', []); $R = is_array($R) ? $R : [];
+  $hist = array_slice(array_merge($R['ajouts'] ?? [], array_map(fn($a) => $a + ['le' => maintenant()], $ajouts)), -200);
+  ecrireJ('cahier-classes.json', ['date' => maintenant(), 'classes' => array_values(array_map(fn($k) => (string) ($k['nom'] ?? ''), $CC)), 'ajouts' => $hist, 'absents' => $absents]);
+  return ['classes' => count($nouvClasses), 'eleves' => count($ajouts)];
+}
 function recevoirBadgesCahier($args): array {
   $L = is_array($args['eleves'] ?? null) ? $args['eleves'] : null; if ($L === null) return ['ok' => false, 'erreur' => 'Liste « eleves » manquante.'];
+  $compo = null; $codes0 = lireJ('codes-bilans.json', []); $codes0 = is_array($codes0) ? $codes0 : [];
+  if (is_array($args['classes'] ?? null)) { $c0 = $codes0; $compo = avecVerrou('classes', function () use ($args, &$codes0) { return composerClasses($args['classes'], $codes0); }); if ($codes0 !== $c0) ecrireJ('codes-bilans.json', $codes0 ?: new stdClass()); }
   $connus = []; foreach (classes()['list'] as $c) foreach (($c['eleves'] ?? []) as $e) $connus[$e['id']] = 1;
   $out = []; $comp = []; $avecComp = false; $ign = 0; $codes = lireJ('codes-bilans.json', []); $codes = is_array($codes) ? $codes : []; $avant = $codes;
   foreach (array_slice($L, 0, 2000) as $x) {
@@ -893,7 +937,7 @@ function recevoirBadgesCahier($args): array {
   if ($codes !== $avant) ecrireJ('codes-bilans.json', $codes ?: new stdClass());
   /* ancien Cahier (pas de « comport ») : on garde la copie précédente du comportement */
   if ($avecComp) avecVerrou('cahier-comport', fn() => ecrireJ('cahier-comport.json', ['date' => maintenant(), 'eleves' => $comp ?: new stdClass()]));
-  return ['ok' => true, 'eleves' => count($out), 'ignores' => $ign, 'codes' => count(array_intersect_key($codes, $out)), 'comport' => $avecComp ? count($comp) : null];
+  return ['ok' => true, 'eleves' => count($out), 'ignores' => $ign, 'codes' => count(array_intersect_key($codes, $out)), 'comport' => $avecComp ? count($comp) : null, 'composition' => $compo];
 }
 /* « Mon comportement » (Augustin, 05/12/2026 : « un onglet Mon comportement avec un accès à la note de vie de classe (page comportement du
    cahier de suivi) avec un historique daté des actions ») : envoyé par le Cahier avec les badges, champ « comport » de chaque élève :
@@ -922,7 +966,9 @@ function comportPropre($k): ?array {
     if (!is_array($a)) continue; $txt = mb_substr(trim((string) ($a['txt'] ?? '')), 0, 200); if ($txt === '') continue;
     $al[] = ['lab' => mb_substr(trim((string) ($a['lab'] ?? '')), 0, 40), 'txt' => $txt, 'date' => $jour($a['date'] ?? ''), 'cls' => ($a['cls'] ?? '') === 'sun' ? 'sun' : 'red'];
   }
-  return ['notes' => $notes, 'passeport' => !empty($k['passeport']), 'hist' => $hist, 'alertes' => $al,
+  /* fins des trimestres 1 et 2 de la classe, réglées dans l'Accueil du Cahier (06/12/2026) : notes de ceintures par trimestre */
+  $tr = array_map($jour, array_slice(array_values(is_array($k['trim'] ?? null) ? $k['trim'] : []), 0, 2));
+  return ['notes' => $notes, 'passeport' => !empty($k['passeport']), 'hist' => $hist, 'alertes' => $al, 'trim' => $tr,
     'calc' => ['depart' => $num($c['depart'] ?? null, 0, 20), 'pt' => $num($c['pt'] ?? null, 0, 20), 'tampon' => $num($c['tampon'] ?? null, 0, 20), 'passeport' => $num($c['passeport'] ?? null, 0, 20)]];
 }
 /* Espace élève : badges du Laboratoire et des ceintures (calculés ici) + badges du Cahier */
@@ -979,6 +1025,8 @@ function mcpUn(array $q): ?array {
     'inputSchema' => ['type' => 'object', 'properties' => ['eleves' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => ['el' => ['type' => 'string'], 'n' => ['type' => 'integer'], 'dif' => ['type' => 'integer'], 'pass' => ['type' => 'integer'], 'actif' => ['type' => 'boolean'], 'code' => ['type' => 'string', 'description' => 'Code par défaut de « Mes bilans » : 4 chiffres, JJMM de la date de naissance (gardé haché)'],
       'badges' => ['type' => 'array', 'items' => $b], 'trophees' => ['type' => 'array', 'items' => $b],
       'comport' => ['type' => 'object', 'description' => 'Comportement de l’élève pour son onglet « Mon comportement » : notes de vie de classe par trimestre (notes [{t, note, figee, le YYYY-MM-DD, pts, badges}]), réglages du calcul (calc {depart, pt, tampon, passeport}), passeport (booléen) historique daté (hist [{date ISO, t, lib, type pos|neg|tampon, val, ico, emoji}]) et alertes de l’élève (alertes [{lab, txt, date YYYY-MM-DD, cls red|sun}])']], 'required' => ['el']]],
+      'classes' => ['type' => 'array', 'description' => 'Composition des classes du Cahier : le Laboratoire ajoute les classes et les élèves qui lui manquent (jamais de retrait). cid = 12 premiers caractères hexadécimaux de sha256("labo:" + id du Cahier), el = id Laboratoire s’il est déjà relié, ini = initiale du nom, code = JJMM de naissance',
+        'items' => ['type' => 'object', 'properties' => ['nom' => ['type' => 'string'], 'eleves' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => ['cid' => ['type' => 'string'], 'el' => ['type' => 'string'], 'prenom' => ['type' => 'string'], 'ini' => ['type' => 'string'], 'code' => ['type' => 'string']], 'required' => ['cid', 'prenom']]]], 'required' => ['nom', 'eleves']]],
       'catalogue' => ['type' => 'object', 'description' => 'Catalogue complet du Cahier (badges obtenus ou non), pour montrer en gris ceux qui restent à gagner',
         'properties' => ['cats' => ['type' => 'array', 'items' => ['type' => 'string']], 'badges' => ['type' => 'array', 'items' => $b], 'trophees' => ['type' => 'array', 'items' => $b]]]], 'required' => ['eleves']],
     'annotations' => ['title' => 'Envoyer les badges du Cahier au Laboratoire', 'readOnlyHint' => false, 'destructiveHint' => false, 'idempotentHint' => true, 'openWorldHint' => false]];

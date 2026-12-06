@@ -1349,6 +1349,8 @@ body>.wrap{padding-top:0}
 .tb-part ul{list-style:none;margin:8px 0 0;padding:8px 0 0;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted);display:flex;flex-direction:column;gap:3px}
 .tb-part li b{color:var(--ink)}
 .tb-act{grid-template-columns:repeat(auto-fit,minmax(200px,260px));margin:10px 0 14px}
+.p-fc-sec+.p-fc-sec{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.p-fc-sec .p-row{margin-top:6px}
 
 </style>
 </head>
@@ -3613,7 +3615,21 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
   const p2 = n => String(n).padStart(2, '0');
   const fr = iso => { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? '' : p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + '/' + d.getFullYear(); };
   const deInput = v => v ? +v.replace(/-/g, '') : 0; /* yyyy-mm-dd → yyyymmdd */
-  const dansPeriode = d => { const j = jour(d); if (!j) return false; return (!REG.du || j >= deInput(REG.du)) && (!REG.au || j <= deInput(REG.au)); };
+  /* période de la note des ceintures (Augustin, 06/12/2026) : par défaut le trimestre en cours, avec les fins de trimestre
+     réglées dans le Cahier de suivi (envoyées par son connecteur) ; sinon l'année scolaire, ou des dates choisies */
+  let TRIM = {}, COMPO = {};
+  const isoJ = d => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+  const lendemain = iso => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + 1); return isoJ(d); };
+  function periode() {
+    const now = new Date(), y = now.getMonth() >= 7 ? now.getFullYear() : now.getFullYear() - 1;
+    const deb = y + '-09-01', fin = (y + 1) + '-08-31', T = TRIM[clSel] || [], [f1, f2] = T, auj = isoJ(now);
+    const B = f1 && f2 ? { t1: [deb, f1], t2: [lendemain(f1), f2], t3: [lendemain(f2), fin] } : null;
+    const cour = B ? (auj <= f1 ? 't1' : auj <= f2 ? 't2' : 't3') : '';
+    let k = REG.per || 'auto'; if (k === 'auto') k = cour || 'annee'; if (/^t[123]$/.test(k) && !B) k = 'annee';
+    const [du, au] = k === 'perso' ? [REG.du, REG.au] : k === 'annee' ? [deb, fin] : B[k];
+    return { k, du: du || '', au: au || '', cour, B };
+  }
+  const dansPeriode = d => { const j = jour(d); if (!j) return false; const P = periode(); return (!P.du || j >= deInput(P.du)) && (!P.au || j <= deInput(P.au)); };
   const aujourdhui = () => { const d = new Date(); return p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + '/' + d.getFullYear(); };
 
   /* ---------- calculs par élève ---------- */
@@ -3656,7 +3672,8 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
     });
   }
   async function charger() {
-    const [c, s] = await Promise.all([appel('classes'), appel('suivi')]);
+    const [c, s, tr, co] = await Promise.all([appel('classes'), appel('suivi'), appel('trimestres').catch(() => ({ classes: {} })), appel('composition').catch(() => ({}))]);
+    TRIM = tr.classes || {}; COMPO = co || {};
     for (const k in BIL) delete BIL[k];
     CL = c; SUIVI = s.eleves; modif = false;
     if (!clSel || !CL.list.find(x => x.id === clSel)) clSel = (CL.list[0] || {}).id || '';
@@ -3714,17 +3731,20 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
 ${sousOnglets('notes')}
 <div class="card p-reg">
   <p class="small muted">Barème${NB}: ${esc(REG.objectif)} ceintures = 20/20${REG.validees ? ', ceintures validées seulement' : ''}. <a href="#" data-o="gestion:reglages">Modifier le barème</a>${nbAV ? ` · <a href="#" data-o="afaire">${nbAV} ceinture${nbAV > 1 ? 's' : ''} à valider</a>` : ''}</p>
+  ${TRIM[clSel] ? '' : `<p class="small muted">Les dates des trimestres n’ont pas encore été envoyées par le Cahier de suivi${NB}: la note porte sur l’année scolaire. Elles arrivent à la prochaine ouverture du Cahier.</p>`}
   <div class="p-row">
-    <label class="field">Du<input type="date" id="r-du" value="${esc(REG.du)}"></label>
-    <label class="field">Au<input type="date" id="r-au" value="${esc(REG.au)}"></label>
+    ${(() => { const P = periode(), TN = { t1: '1ᵉʳ trimestre', t2: '2ᵉ trimestre', t3: '3ᵉ trimestre' }, sel = REG.per || 'auto';
+      const o = (v, t) => `<option value="${v}"${sel === v ? ' selected' : ''}>${t}</option>`;
+      return `<label class="field">Période<select id="r-per">${o('auto', P.cour ? `Trimestre en cours (${TN[P.cour]})` : 'Trimestre en cours')}${P.B ? o('t1', TN.t1) + o('t2', TN.t2) + o('t3', TN.t3) : ''}${o('annee', 'Toute l’année scolaire')}${o('perso', 'Dates choisies')}</select></label>
+${P.k === 'perso' ? `<label class="field">Du<input type="date" id="r-du" value="${esc(REG.du)}"></label><label class="field">Au<input type="date" id="r-au" value="${esc(REG.au)}"></label>` : `<span class="small muted p-per">${periodeTxt()}</span>`}`; })()}
   </div>
   <div class="row"><button class="btn" type="button" data-x="csv-notes">Télécharger le tableau (CSV)</button><button class="btn ghost" type="button" data-x="csv-ceintures">Détail des ceintures (CSV)</button><button class="btn ghost" type="button" data-x="recharger">Actualiser</button></div>
 </div>
 <div class="card tw p-table"><table><thead><tr><th>Prénom</th><th>Note /20</th><th>Dernière visite</th><th>Ceintures (période)</th>${ECH.map(([, n]) => `<th>${n}</th>`).join('')}<th>Lots de flashcards</th><th>Réussite flashcards</th><th>Étapes de parcours</th></tr></thead><tbody>
 ${L.map(({ e, r, b }) => `<tr><th scope="row">${esc(e.prenom)}</th>${b ? `<td class="n"><b>${String(b.note).replace('.', ',')}</b></td><td>${fr(r.vu)}</td><td class="n">${b.comptees.length}</td>${ECH.map(([k]) => `<td>${b.haut[k] ? esc(b.haut[k].nom) : ''}</td>`).join('')}<td class="n">${b.lots.length}</td><td class="n">${b.moy == null ? '' : b.moy + ' %'}</td><td class="n">${b.prog}</td>` : `<td colspan="${ECH.length + 7}" class="muted">Pas encore connecté${e.prenom ? '' : ''}</td>`}</tr>`).join('')}
 </tbody></table></div>`);
-    const maj = () => { REG.du = $('#r-du').value; REG.au = $('#r-au').value; garderReg(); suivi(); };
-    ['#r-du', '#r-au'].forEach(s => $(s).addEventListener('change', maj));
+    const maj = () => { REG.per = $('#r-per').value; if ($('#r-du')) { REG.du = $('#r-du').value; REG.au = $('#r-au').value; } garderReg(); suivi(); };
+    ['#r-per', '#r-du', '#r-au'].forEach(s => $(s) && $(s).addEventListener('change', maj));
   }
 
   function classes() {
@@ -3733,6 +3753,7 @@ ${L.map(({ e, r, b }) => `<tr><th scope="row">${esc(e.prenom)}</th>${b ? `<td cl
 ${sousOnglets('gestion')}
 <p class="small muted p-ind">Les élèves se connectent avec leur <b>identifiant</b> (le prénom écrit ici) et leur code secret, sans code de classe. Le code de classe ne sert plus qu’à l’envoi d’un bilan depuis le site miroir des flashcards. Pour modifier une autre classe, choisis-la en haut de la page.</p>
 ${homonymesHTML()}
+${compoHTML(c)}
 <div class="card"><div class="p-row"><span><b>${c ? esc(c.nom) : ''}</b></span><button class="btn ghost" type="button" data-x="ajout-classe">+ Nouvelle classe</button></div></div>
 ${c ? `<div class="card p-classe">
   <div class="p-row"><label class="field">Nom de la classe<input id="c-nom" value="${esc(c.nom)}"></label>
@@ -3740,12 +3761,22 @@ ${c ? `<div class="card p-classe">
   <button class="btn ghost" type="button" data-x="code-auto">Proposer un code</button></div>
   <div class="tw"><table><thead><tr><th>Prénom = identifiant</th><th>Compte</th><th>Dernière visite</th><th></th></tr></thead><tbody>
   ${c.eleves.map((e, i) => { const r = recDe(c.id, e.id); return `<tr><td><input class="p-in" data-i="${i}" value="${esc(e.prenom)}"></td>
-    <td>${!r ? '<span class="muted">pas encore</span>' : r.bloque ? 'bloqué 10 min' : r.code ? 'actif, code secret créé' : 'actif'}</td><td>${r ? fr(r.vu) : ''}</td>
+    <td>${!r ? '<span class="muted">pas encore</span>' : r.bloque ? 'bloqué 10 min' : r.code ? 'actif, code secret créé' : 'actif'}${e.src === 'cahier' ? '<br><span class="small muted">ajouté par le Cahier</span>' : ''}</td><td>${r ? fr(r.vu) : ''}</td>
     <td><div class="p-acts">${r && r.bcode === 'perso' ? `<button class="btn ghost" type="button" data-x="reinit" data-el="${esc(e.id)}" title="Le code secret redevient la date de naissance (JJMM) envoyée par le Cahier de suivi">Code oublié</button>` : ''}${r ? `<button class="btn ghost danger" type="button" data-x="effacer" data-el="${esc(e.id)}">Effacer la progression</button>` : ''}<button class="btn ghost" type="button" data-x="retirer" data-i="${i}" title="Retirer de la liste">✕</button></div></td></tr>`; }).join('')}
   </tbody></table></div>
   <div class="p-row"><label class="field">Ajouter des élèves (un prénom par ligne)<textarea id="c-ajout" rows="3"></textarea></label><button class="btn ghost" type="button" data-x="ajouter">Ajouter</button></div>
   <div class="row"><button class="btn" type="button" data-x="enregistrer">Enregistrer les classes</button>${c.eleves.length === 0 ? '<button class="btn ghost danger" type="button" data-x="suppr-classe">Supprimer la classe</button>' : ''}</div>
 </div>` : '<p>Aucune classe.</p>'}`);
+  }
+  /* Composition des classes par le Cahier de suivi (Augustin, 06/12/2026) : le Cahier ajoute les classes et les élèves qui manquent,
+     ne retire jamais personne ; les élèves présents ici mais pas dans le Cahier (tutorat, départ) sont signalés. */
+  function compoHTML(c) {
+    const K = COMPO || {};
+    if (!K.date) return `<div class="card p-reg"><h3>Composition par le Cahier de suivi</h3><p class="small muted">Le Cahier n’a pas encore envoyé ses classes. Elles arrivent à sa prochaine ouverture, par le connecteur «${NB}Laboratoire${NB}»${NB}: il ajoute les classes et les élèves qui manquent ici, sans jamais en retirer.</p></div>`;
+    const aj = (K.ajouts || []).filter(a => !c || a.cl === c.id).slice(-8).reverse(), ab = (K.absents || []).filter(a => c && a.cl === c.id);
+    return `<div class="card p-reg"><h3>Composition par le Cahier de suivi</h3><p class="small muted">Dernier envoi du Cahier le ${fr(K.date)} à ${new Date(K.date).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }).replace(':', NB + 'h' + NB)}. Le Cahier ajoute les classes et les élèves qui manquent${NB}; il ne retire, ne renomme et ne déplace jamais personne. Tu peux donc ajouter ici un élève en tutorat, ou retirer un élève parti.</p>
+${aj.length ? `<p class="small"><b>Ajoutés par le Cahier${NB}:</b> ${aj.map(a => `${esc(a.prenom)} <span class="muted">(${a.le ? fr(a.le) : ''})</span>`).join(', ')}.</p>` : ''}
+${ab.length ? `<p class="small"><b>Dans cette classe mais pas dans le Cahier${NB}:</b> ${ab.map(a => esc(a.prenom)).join(', ')}. <span class="muted">Élève en tutorat${NB}: rien à faire. Élève parti${NB}: retire-le avec ✕ puis enregistre.</span></p>` : ''}</div>`;
   }
   /* Identifiants en double (04/12/2026) : même prénom dans deux classes, comparé comme le serveur (accents, majuscules, espaces et points ignorés).
      Le code secret départage les élèves, mais s’ils ont le même ou si l’un n’en a pas encore, aucun ne peut se connecter : on le signale. */
@@ -3776,7 +3807,7 @@ ${c ? `<div class="card p-classe">
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv;charset=utf-8' })); a.download = nom;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
-  const periodeTxt = () => (REG.du ? 'du ' + REG.du.split('-').reverse().join('/') : '') + (REG.au ? ' au ' + REG.au.split('-').reverse().join('/') : '');
+  const periodeTxt = () => { const P = periode(); return (P.du ? 'du ' + P.du.split('-').reverse().join('/') : '') + (P.au ? ' au ' + P.au.split('-').reverse().join('/') : ''); };
   function csvNotes() {
     const c = CL.list.find(x => x.id === clSel); if (!c) return;
     const t = [['Classe', 'Prénom', 'Dernière visite', 'Ceintures comptées', ...ECH.map(([, n]) => n + ' (plus haute)'), 'Lots de flashcards', 'Réussite flashcards (%)', 'Étapes de parcours', 'Test de positionnement', 'Note /20', 'Barème', 'Export du']];
@@ -3947,16 +3978,30 @@ ${sousOnglets('gestion')}
 <div class="card p-reg"><h3>Cahier de suivi</h3><p class="small muted">Badges et ceintures de toutes les classes, pour le Cahier de suivi. Le connecteur évite l’import${NB}: une fois ajouté dans claude.ai, le Cahier relit les badges à chaque ouverture.</p>
 <div class="row"><button class="btn ghost" type="button" data-x="export-cahier">Badges pour le Cahier (JSON)</button><button class="btn ghost" type="button" data-x="mcp-adresse">Adresse du connecteur du Cahier</button></div><div id="p-mcp"></div></div>`);
   }
+  function flashReg(z, g) {
+    z.innerHTML = `<div class="p-fc-sec"><p class="p-sous-t">Lire la correction</p><p class="small muted">Après une réponse fausse (mauvais choix, mauvaise réponse écrite ou «${NB}Je ne sais pas${NB}»), la carte reste sur la correction avec le message «${NB}Il faut lire la correction.${NB}» avant de pouvoir passer à la suivante.</p>
+<div class="p-row"><label class="p-check"><input type="checkbox" id="f-lire"${g.lireCorrection !== false ? ' checked' : ''}> Bloquer la carte après une réponse fausse</label>
+<label class="field">Durée du blocage<span class="p-inline"><input type="number" id="f-sec" min="1" max="30" step="1" value="${esc(g.lireSec || 2)}"> secondes</span></label></div></div>
+<div class="p-fc-sec"><p class="p-sous-t">Écouter l’exemple</p><p class="small muted">Un bouton «${NB}Écouter${NB}» lit à voix haute l’exemple du recto (phrase, texte ou mot), avec la synthèse vocale de l’appareil. La réponse n’est jamais lue${NB}; un trou est lu comme un silence. Pour les dictées, le texte est lu en entier.</p>
+<label class="p-check"><input type="checkbox" id="f-ecoute"${g.ecoute !== false ? ' checked' : ''}> Afficher le bouton «${NB}Écouter${NB}» pendant les révisions</label></div>`;
+    const sauver = async () => {
+      const sec = Math.round(+$('#f-sec').value);
+      if (!(sec >= 1 && sec <= 30)) return flash('La durée doit être comprise entre 1 et 30' + NB + 'secondes.', true);
+      try { const r = await appel('reglages', { lireCorrection: $('#f-lire').checked, lireSec: sec, ecoute: $('#f-ecoute').checked }); flashReg(z, r); flash('Réglage enregistré pour tous les élèves.'); }
+      catch (err) { erreurAppel(err); }
+    };
+    ['#f-lire', '#f-sec', '#f-ecoute'].forEach(q => $(q).addEventListener('change', sauver));
+  }
   function reglages() {
     const perm = 'Notification' in window ? Notification.permission : 'absent';
     const etatNav = perm === 'absent' ? 'Ce navigateur ne propose pas de notifications.' : perm === 'denied' ? 'Les notifications sont bloquées pour ce site dans les réglages du navigateur.' : perm === 'granted' ? 'Autorisées sur cet ordinateur.' : 'Le navigateur demandera ton autorisation.';
     cadre(`<div class="page-h"><h2>Gestion</h2><p>Les classes et les comptes des élèves, la sauvegarde des données et les réglages de l’espace professeur.</p></div>
 ${sousOnglets('gestion')}
-<p class="small muted p-ind">Les barèmes et les notifications sont enregistrés sur cet ordinateur${NB}; les items de la fiche d’aide à la relecture, sur le serveur pour tous les élèves.</p>
+<p class="small muted p-ind">Les barèmes et les notifications sont enregistrés sur cet ordinateur${NB}; les réglages des flashcards et les items de la fiche d’aide à la relecture, sur le serveur pour tous les élèves.</p>
 <div class="card p-reg p-bareme"><h3>Barème de la note des ceintures</h3>
   <div class="p-row"><label class="field">20/20 pour<span class="p-inline"><input type="number" id="r-obj" min="1" max="200" value="${esc(REG.objectif)}"> ceintures</span></label>
   <label class="p-check"><input type="checkbox" id="r-val"${REG.validees ? ' checked' : ''}> Ne compter que les ceintures validées</label></div>
-  <p class="small muted">Note arrondie au demi-point, plafonnée à 20. La période se choisit dans Notes › Ceintures.</p>
+  <p class="small muted">Note arrondie au demi-point, plafonnée à 20. La période se choisit dans Notes › Ceintures${NB}: par défaut, le trimestre en cours, avec les dates des trimestres réglées dans le Cahier de suivi.</p>
 </div>
 <div class="card p-reg p-bareme"><h3>Barème de la note proposée (bilans de flashcards)</h3>
 <div class="p-row">
@@ -3981,11 +4026,14 @@ ${sousOnglets('gestion')}
     <div class="row"><button class="btn ghost" type="button" data-x="notif-test">Tester l’affichage</button></div>
   </fieldset>
 </div>
-<div class="card"><h3>Entrainements des élèves</h3><p class="small muted">Le blocage du verso après une réponse fausse («${NB}Il faut lire la correction${NB}») se règle dans les flashcards version prof, onglet Réglages.</p></div>
+<div class="card p-reg" id="p-fc-reg"><h3>Flashcards des élèves</h3><p class="small muted">Pour tous les élèves, dans les flashcards du Laboratoire. Ils ont le nouveau réglage à la prochaine ouverture d’un lot.</p><div id="p-fc-z"><p class="small muted">Chargement…</p></div></div>
 <div class="card" id="p-relec-items"><h3>Items de la fiche d’aide à la relecture</h3><div id="p-relec-z"><p class="small muted">Chargement…</p></div></div>`);
     $('#r-obj').addEventListener('change', e => { REG.objectif = +e.target.value || 10; garderReg(); flash('Barème enregistré.'); });
     $('#r-val').addEventListener('change', e => { REG.validees = e.target.checked; garderReg(); flash('Barème enregistré.'); });
     document.querySelectorAll('[data-bar]').forEach(i => i.addEventListener('change', () => { const v = parseFloat(String(i.value).replace(',', '.')); if (!isNaN(v)) { BAR[i.dataset.bar] = v; garderBar(); flash('Barème enregistré.'); } }));
+    /* réglages des flashcards des élèves (serveur, reglages.json), rapatriés de l'appli flashcards prof (Augustin, 06/12/2026) */
+    const fz = $('#p-fc-z');
+    if (fz) appel('reglages').then(g => { if (document.body.contains(fz)) flashReg(fz, g); }).catch(() => { fz.innerHTML = '<p class="small">Réglages indisponibles pour le moment.</p>'; });
     /* « Mes erreurs » : texte des items modifiable, enregistré sur le serveur pour tous les élèves (Augustin, 06/12/2026) */
     const z = $('#p-relec-z');
     if (z && typeof LABO_RELEC !== 'undefined') appel('relecture-items').then(d => { if (document.body.contains(z)) LABO_RELEC.editeur(z, { cat: d.cat, sauver: c => appel('relecture-items-sauver', { cat: c }).then(x => x.cat) }); })
