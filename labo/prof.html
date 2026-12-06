@@ -1363,11 +1363,27 @@ body>.wrap{padding-top:0}
 .p-cn{display:block;white-space:nowrap}
 .p-cn b{font-variant-numeric:tabular-nums;margin-left:2px}
 .p-rate{color:var(--err,#b25751)}
-/* période des notes à droite du titre « Notes » (06/12/2026) */
+/* période des notes : sur la ligne du paragraphe d'introduction de la page Notes, menu maison (06/12/2026) */
 .p-notes-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px}
+.p-notes-h>p{flex:1 1 380px}
 .p-per-bloc{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
-.p-per-bloc .p-row{margin:0;align-items:flex-end}
+.p-per-bloc>.field{display:flex;flex-direction:column;gap:4px;align-items:stretch}
+.p-per-bloc .p-per{display:block;text-align:right}
+.p-per-bloc .p-row{margin:0;align-items:flex-end;flex-wrap:nowrap;gap:8px;justify-content:flex-end}
+.p-per-bloc .p-row .field{min-width:0}
+.p-per-bloc .p-row input[type=date]{width:150px;min-width:0;padding-left:8px;padding-right:8px}
 .p-per-bloc p.small{max-width:40ch;text-align:right}
+.p-per-bloc .field>span{display:block}
+.p-dd{position:relative}
+.p-dd>summary{list-style:none;cursor:pointer;padding:9px 34px 9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);font:inherit;white-space:nowrap;position:relative}
+.p-dd>summary::-webkit-details-marker{display:none}
+.p-dd>summary::after{content:'';position:absolute;right:13px;top:50%;width:7px;height:7px;border:solid var(--muted);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg)}
+.p-dd[open]>summary{border-color:var(--clay)}
+.p-dd-l{position:absolute;right:0;top:calc(100% + 4px);z-index:30;min-width:100%;background:var(--sheet);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(30,35,50,.14);padding:4px;display:flex;flex-direction:column}
+.p-dd-l button{all:unset;cursor:pointer;padding:8px 12px;border-radius:6px;white-space:nowrap;color:var(--ink)}
+.p-dd-l button:hover,.p-dd-l button:focus-visible{background:var(--acc-soft)}
+.p-dd-l button[aria-selected=true]{font-weight:600}
+.p-dd sup{font-size:.68em;line-height:0}
 /* Notes › Entrainements : chaque élève forme un bloc (sa ligne + ses lots), séparé nettement du suivant (06/12/2026) */
 .p-table tbody.p-el+tbody.p-el>tr:first-child>*{border-top:3px solid var(--clay)}
 .p-table tbody.p-el th[rowspan]{vertical-align:top}
@@ -3767,7 +3783,7 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
   function suivi() {
     const L = lignes();
     const nbAV = L.reduce((n, x) => n + (x.b ? x.b.aValider.length : 0), 0);
-    cadre(`<div class="page-h"><div class="p-notes-h"><h2>Notes</h2>${periodeHTML()}</div><p>Deux notes possibles${NB}: l’une compte les <b>ceintures</b> obtenues pendant la période choisie, l’autre est proposée à partir des <b>lots de flashcards</b> travaillés dans les Entrainements.</p></div>
+    cadre(`<div class="page-h"><h2>Notes</h2><div class="p-notes-h"><p>Deux notes possibles${NB}: l’une compte les <b>ceintures</b> obtenues pendant la période choisie, l’autre est proposée à partir des <b>lots de flashcards</b> travaillés dans les Entrainements.</p>${periodeHTML()}</div></div>
 ${sousOnglets('notes')}
 <div class="card p-reg">
   <p class="small muted">Chaque test de ceinture est noté sur 20 d’après son score, qu’il soit réussi ou raté (6/10 donne 12, 10/10 donne 20). La note de la période est la moyenne de tous les tests passés pendant la période${REG.validees ? ' (ceintures réussies comptées une fois validées)' : ''}. <span class="p-rate">En rouge</span>${NB}: test raté. <a href="#" data-o="gestion:reglages">Modifier le barème</a>${nbAV ? ` · <a href="#" data-o="afaire">${nbAV} ceinture${nbAV > 1 ? 's' : ''} à valider</a>` : ''}</p>
@@ -3781,15 +3797,22 @@ ${L.map(({ e, r, b }) => `<tr><th scope="row">${esc(e.prenom)}</th>${b ? `<td cl
   /* Période des notes (ceintures et Entrainements) : en tête de la page Notes, à droite du titre (Augustin, 06/12/2026) */
   /* « 1ᵉʳ trimestre » toujours (Augustin, 06/12/2026) : exposant Unicode dans <option>, qui n'accepte pas <sup> */
   function periodeHTML() {
+    /* menu maison (et non <select>) : un <option> ne sait pas afficher 1<sup>er</sup> (Augustin, 06/12/2026) */
     const P = periode(), sel = REG.per || 'auto';
-    const o = (v, t) => `<option value="${v}"${sel === v ? ' selected' : ''}>${t}</option>`;
-    return `${(() => { const TN = { t1: '1ᵉʳ trimestre', t2: '2ᵉ trimestre', t3: '3ᵉ trimestre' }; return `<div class="p-per-bloc"><div class="p-row"><label class="field">Période<select id="r-per">${o('auto', P.cour ? `Trimestre en cours (${TN[P.cour]})` : 'Trimestre en cours')}${P.B ? o('t1', TN.t1) + o('t2', TN.t2) + o('t3', TN.t3) : ''}${o('annee', 'Toute l’année scolaire')}${o('perso', 'Dates choisies')}</select></label>
-${P.k === 'perso' ? `<label class="field">Du<input type="date" id="r-du" value="${esc(REG.du)}"></label><label class="field">Au<input type="date" id="r-au" value="${esc(REG.au)}"></label>` : `<span class="small muted p-per">${periodeTxt()}</span>`}</div>
-${TRIM[clSel] ? '' : `<p class="small muted">Dates des trimestres pas encore envoyées par le Cahier de suivi${NB}: elles arrivent à sa prochaine ouverture.</p>`}</div>`; })()}`;
+    const TN = { t1: '1<sup>er</sup> trimestre', t2: '2<sup>e</sup> trimestre', t3: '3<sup>e</sup> trimestre' };
+    const L = [['auto', P.cour ? `Trimestre en cours (${TN[P.cour]})` : 'Trimestre en cours'], ...(P.B ? [['t1', TN.t1], ['t2', TN.t2], ['t3', TN.t3]] : []), ['annee', 'Toute l’année scolaire'], ['perso', 'Dates choisies']];
+    const cour = (L.find(x => x[0] === sel) || L[0])[1];
+    return `<div class="p-per-bloc"><div class="field"><span>Période</span><details class="p-dd" id="r-per"><summary>${cour}</summary><div class="p-dd-l" role="listbox">${L.map(([v, t]) => `<button type="button" role="option" data-per="${v}"${v === sel ? ' aria-selected="true"' : ''}>${t}</button>`).join('')}</div></details>
+${P.k === 'perso' ? `<div class="p-row"><label class="field">Du<input type="date" id="r-du" value="${esc(REG.du)}"></label><label class="field">Au<input type="date" id="r-au" value="${esc(REG.au)}"></label></div>` : `<span class="small muted p-per">${periodeTxt()}</span>`}</div>
+${TRIM[clSel] ? '' : `<p class="small muted">Dates des trimestres pas encore envoyées par le Cahier de suivi${NB}: elles arrivent à sa prochaine ouverture.</p>`}</div>`;
   }
   function lierPeriode(rendu) {
-    const maj = () => { REG.per = $('#r-per').value; if ($('#r-du')) { REG.du = $('#r-du').value; REG.au = $('#r-au').value; } garderReg(); rendu(); };
-    ['#r-per', '#r-du', '#r-au'].forEach(s => $(s) && $(s).addEventListener('change', maj));
+    const fin = () => { garderReg(); rendu(); };
+    document.querySelectorAll('[data-per]').forEach(b => b.addEventListener('click', () => { REG.per = b.dataset.per; fin(); }));
+    ['#r-du', '#r-au'].forEach(s => $(s) && $(s).addEventListener('change', () => { REG.du = $('#r-du').value; REG.au = $('#r-au').value; fin(); }));
+    const dd = $('#r-per');
+    if (dd) { const ferme = e => { if (!dd.isConnected) return document.removeEventListener('click', ferme); if (!dd.contains(e.target)) dd.open = false; };
+      document.addEventListener('click', ferme); dd.addEventListener('keydown', e => { if (e.key === 'Escape') { dd.open = false; dd.querySelector('summary').focus(); } }); }
   }
 
   function classes() {
@@ -3902,7 +3925,7 @@ ${ab.length ? `<p class="small"><b>Dans cette classe mais pas dans le Cahier${NB
     if (force) await charger();
     const c = CL.list.find(x => x.id === clSel), M = parEleve(clSel);
     const recus = c.eleves.filter(e => M[e.id]).length;
-    cadre(`<div class="page-h"><div class="p-notes-h"><h2>Notes</h2>${periodeHTML()}</div><p>Deux notes possibles${NB}: l’une compte les <b>ceintures</b> obtenues pendant la période choisie, l’autre est proposée à partir des <b>lots de flashcards</b> travaillés dans les Entrainements.</p></div>
+    cadre(`<div class="page-h"><h2>Notes</h2><div class="p-notes-h"><p>Deux notes possibles${NB}: l’une compte les <b>ceintures</b> obtenues pendant la période choisie, l’autre est proposée à partir des <b>lots de flashcards</b> travaillés dans les Entrainements.</p>${periodeHTML()}</div></div>
 ${sousOnglets('notes')}
 <div class="card p-reg"><p class="small muted">Note proposée à partir des lots de flashcards que chaque élève connecté a travaillés dans l’onglet Entrainements du Labo, enregistrés automatiquement${NB}: temps de travail, réussite et choix des lots. Seuls les lots travaillés pendant la période choisie en haut de la page comptent${NB}; pour chaque lot, le résultat le plus récent compte et les lots faits trop vite sont exclus. <a href="#" data-o="gestion:reglages">Modifier le barème</a></p>
 <p class="small"><b>${recus} élève${recus > 1 ? 's' : ''} sur ${c.eleves.length}</b> ${recus > 1 ? 'ont' : 'a'} travaillé des lots pendant la période.</p>
