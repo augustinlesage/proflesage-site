@@ -519,6 +519,12 @@ function prof(string $action, array $body): void {
       $n = relecPropre($body['relec'] ?? [], lireJ(relRel($cl, $el)), true); ecrireJ(relRel($cl, $el), $n); repondre(['relec' => $n]);
     });
   }
+  /* onglet Élèves de l'espace professeur (07/12/2026) : « Mes badges » et « Mon comportement » tels que l'élève les voit */
+  if ($action === 'eleve-espace') {
+    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
+    $K = lireJ('cahier-comport.json', []);
+    repondre(['badges' => badgesEleve($cl, $el), 'comport' => $K['eleves'][$el] ?? null, 'date' => $K['date'] ?? null]);
+  }
   if ($action === 'nouveautes') {
     $now = maintenant(); $depuis = (string) ($body['depuis'] ?? '');
     if (!preg_match('/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/', $depuis)) repondre(['maintenant' => $now, 'envois' => []]);

@@ -1447,6 +1447,22 @@ body>.wrap{padding-top:0}
 .mb-classe .mb-det>.mb-h4:first-child,.mb-classe .tb-err-nu .mb-h4{margin-top:6px}
 .mb-classe .tb-svg+.tb-svg{margin-top:14px}
 .p-vers-tdb{margin-top:4px}
+/* onglet Élèves (07/12/2026) : choix de l'élève comme dans le Cahier de suivi (liste + flèches ‹ ›), pages de son espace personnel */
+.p-el-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:0 0 14px}
+.p-el-bar label.f{display:flex;flex-direction:column;gap:3px;font-size:.85rem;color:var(--muted);flex:0 1 300px;min-width:200px}
+.p-el-bar select{font:inherit;font-size:1rem;color:var(--ink);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--sheet)}
+.p-el-bar .fleches{display:flex;gap:4px;align-items:center}
+.p-el-bar .fleches .btn{font-size:1.35rem;line-height:1;padding:6px 10px;font-weight:400;border-color:transparent;background:transparent;color:var(--muted);box-shadow:none}
+.p-el-bar .fleches .btn:hover:not(:disabled){color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.p-el-bar .fleches .btn:disabled{opacity:.3}
+.p-el-bar .fl-rang{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums;min-width:3.2em;text-align:center}
+.p-el-outils{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.p-el-h{margin-bottom:10px}
+.p-esp-ong{margin:0 0 6px}
+.p-esp-note{margin:0 0 14px}
+.p-vue-el>.page-h h2{font-size:1.35rem}
+.fcp-bar a.p-prof-ong{margin-right:0;margin-left:9px}
+.fcp-bar a.p-prof-ong::after{right:auto;left:-7px}
 
 </style>
 </head>
@@ -3473,23 +3489,17 @@ ${AV.map(({ e, v }) => `<li><span><a href="#" data-x="tdb-eleve" data-el="${esc(
 ${LABO_MB.classe(L, { erreurs: erreursClasse(data.eleves, true), lots })}`);
     LABO_MB.lier(document.body);
   }
+  /* onglet Élèves (Augustin, 07/12/2026) : on arrive directement sur un élève, choisi dans une liste déroulante avec les flèches
+     ‹ › comme dans le Cahier de suivi ; pour chacun, les pages de son espace personnel puis le suivi du professeur */
+  let ELSEL = ''; try { ELSEL = localStorage.getItem('labo.prof.el') || ''; } catch (x) { }
   async function eleves(ctx, force) {
     if (!ctx.clSel || !ctx.classe()) return sansClasse(ctx, 'Élèves');
     ctx.cadre('<p class="muted">Chargement…</p>');
-    const { A, c } = await charger(ctx, force);
-    const L = c.eleves.map(e => ({ e, a: A[e.id] }));
-    ctx.cadre(`<div class="page-h"><h2>Élèves</h2><p>Une ligne par élève, avec toute la progression enregistrée (flashcards, test de positionnement, ceintures, parcours, bilans). Clique sur un élève pour ouvrir sa fiche.</p></div>
-<div class="p-row p-maj">${majA()}${btnMaj}<button class="btn ghost small" type="button" data-x="tdb-csv">Télécharger le tableau (CSV)</button></div>
-<div class="card tw p-table tb-table"><table><thead><tr><th>Prénom</th><th>Dernière activité</th><th>Temps (7 j)</th><th>Temps total</th><th>Séries</th><th>Réussite</th><th>Tendance</th><th>Ceintures</th><th>Badges</th><th>Note proposée</th><th>Vigilance</th></tr></thead><tbody>
-${L.map(({ e, a }) => { if (!a) return ''; const nbB = a.badges.filter(b => b.ok).length;
-      return `<tr class="tb-ligne-el" data-x="tdb-eleve" data-el="${esc(e.id)}" tabindex="0"><th scope="row"><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}">${esc(e.prenom)}</a></th>
-<td>${a.derniere ? `${frD(a.derniere)}<br><span class="small muted">${depuis(a.derniere)}</span>` : '<span class="muted">jamais</span>'}</td>
-<td class="n">${a.temps7 ? duree(a.temps7) : '–'}</td><td class="n">${a.tempsTotal ? duree(a.tempsTotal) : '–'}</td><td class="n">${a.valides.length}${a.series.length > a.valides.length ? `<br><span class="p-exclu">${a.series.length - a.valides.length} exclue${a.series.length - a.valides.length > 1 ? 's' : ''}</span>` : ''}</td>
-<td>${barre(a.reussite)}</td><td>${tend(a.tendance)}</td><td class="n">${a.ceintures.length}${a.aValider.length ? `<br><span class="small muted">${a.aValider.length} à valider</span>` : ''}</td>
-<td class="n">${nbB}${NNB}/${NNB}${a.badges.length}</td><td class="n"><b>${a.k ? virgule(a.k.note) : '–'}</b></td>
-<td>${a.V.filter(v => v[0] >= 1).slice(0, 3).map(v => `<span class="tb-vchip g${v[0]}" title="${esc(v[2])}">${ico(v[1], 14)}</span>`).join('')}${a.V.filter(v => v[0] >= 1).length > 3 ? '<span class="small muted">…</span>' : ''}</td></tr>`; }).join('')}
-</tbody></table></div>`);
+    const { c } = await charger(ctx, force);
+    if (!c.eleves.length) return ctx.cadre('<div class="page-h"><h2>Élèves</h2><p>Aucun élève dans cette classe. Ajoute-les dans Gestion › Classes et élèves.</p></div>');
+    return eleve(ctx, c.eleves.some(e => e.id === ELSEL) ? ELSEL : c.eleves[0].id);
   }
+
   const classe = aFaire;
 
   /* ---------- fiche élève ---------- */
@@ -3542,41 +3552,72 @@ ${L.map(({ e, a }) => { if (!a) return ''; const nbB = a.badges.filter(b => b.ok
 <section class="card bl-sec"><h3>Ma progression</h3><p class="small muted">Chaque point est une série de flashcards (survol${NB}: lot et score)${NB}; la ligne suit la moyenne de tes trois dernières séries. Les séries faites trop vite ne comptent pas.</p>${courbe(a.valides)}</section>
 <section class="card bl-sec"><h3>Mon temps de travail</h3><p class="small muted">Minutes de travail par semaine (flashcards, étapes des parcours et approfondissement), sur les douze dernières semaines.</p>${histo(minSem, S12.map(d => 'semaine du ' + frD(d)), 'min', 'Minutes de travail par semaine')}</section>`;
   }
-  async function eleve(ctx, id) {
-    if (typeof LABO_MB !== 'undefined') LABO_MB.lier(document.body); /* filtre de la courbe par partie */
-    const { A, c, noms } = await charger(ctx);
-    const e = c.eleves.find(x => x.id === id), a = A[id]; if (!e || !a) return classe(ctx);
-    const { S12, minSem } = semaines12(a);
+  const ESP = [['bilans', 'Mes bilans'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement'], ['prof', 'Suivi du professeur']];
+  let ESPSEL = 'bilans'; try { const v = localStorage.getItem('labo.prof.esp'); if (ESP.some(x => x[0] === v)) ESPSEL = v; } catch (x) { }
+  const COULB = { blanche: 'var(--b-blanche)', jaune: 'var(--b-jaune)', orange: 'var(--b-orange)', verte: 'var(--b-verte)', bleue: 'var(--b-bleue)', marron: 'var(--b-marron)', noire: 'var(--b-noire)', expert: 'var(--b-noire)' };
+  async function eleve(ctx, id, sous) {
+    if (sous) ESPSEL = sous;
+    const { A, c, noms, data } = await charger(ctx);
+    const e = c.eleves.find(x => x.id === id); if (!e) return eleves(ctx);
+    ELSEL = id; try { localStorage.setItem('labo.prof.el', id); localStorage.setItem('labo.prof.esp', ESPSEL); } catch (x) { }
+    const a = A[id] || null, x = ((data || {}).eleves || []).find(y => y.el === id) || {}, etat = x.etat || {};
+    const i = c.eleves.findIndex(y => y.id === id), N = c.eleves.length;
+    const fl = [[-1, '‹', 'Élève précédent'], [1, '›', 'Élève suivant']].map(([d, f, l]) => { const o = c.eleves[i + d];
+      return `<button type="button" class="btn ghost" data-x="tdb-eleve" data-el="${esc(o ? o.id : '')}" aria-label="${l}" title="${l}${o ? NB + ': ' + esc(o.prenom) : ''}"${o ? '' : ' disabled'}>${f}</button>`; });
+    const bar = `<div class="p-el-bar"><label class="f">Élève<select id="p-el-sel">${c.eleves.map(y => `<option value="${esc(y.id)}"${y.id === id ? ' selected' : ''}>${esc(y.prenom)}${A[y.id] ? '' : ' (jamais connecté)'}</option>`).join('')}</select></label>
+<div class="fleches" role="group" aria-label="Changer d’élève">${fl[0]}<span class="fl-rang" title="Rang de l’élève dans la liste">${i + 1}/${N}</span>${fl[1]}</div>
+<span class="p-el-outils">${majA()}${btnMaj}<button class="btn ghost small" type="button" data-x="tdb-csv">Tableau de la classe (CSV)</button></span></div>`;
+    const tete = `<div class="page-h p-el-h"><h2>${esc(e.prenom)}</h2><p>${esc(c.nom)} · dernière activité${NB}: ${a && a.derniere ? frD(a.derniere) + ' (' + depuis(a.derniere) + ')' : 'jamais'}${a && a.aValider.length ? ` · <b>${a.aValider.length} ceinture${a.aValider.length > 1 ? 's' : ''} à valider</b>` : ''}</p></div>
+<nav class="fcp-bar p-esp-ong" aria-label="Pages de l’élève">${ESP.map(([k, t]) => `<a href="#" data-x="tdb-esp" data-s="${k}"${k === 'prof' ? ' class="p-synth-ong p-prof-ong"' : ''}${k === ESPSEL ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
+${ESPSEL === 'prof' ? '' : '<p class="small muted p-esp-note">Ce que l’élève voit dans son espace personnel (les liens vers le Laboratoire sont désactivés ici).</p>'}`;
+    let corps = '';
+    if (ESPSEL === 'bilans') corps = a && typeof LABO_MB !== 'undefined' ? `<div class="p-vue-el">${LABO_MB.html(a, etat, { niveau: ctx.niv })}</div>` : vide(e);
+    else if (ESPSEL === 'erreurs') corps = `<div class="p-vue-el" id="tb-relec-z"><p class="small muted">Chargement…</p></div>`;
+    else if (ESPSEL === 'badges' || ESPSEL === 'comportement') corps = `<div class="p-vue-el" id="tb-esp-z"><p class="small muted">Chargement…</p></div>`;
+    else if (ESPSEL === 'passeport') corps = `<div class="p-vue-el">${passeport(a, id)}</div>`;
+    else corps = suivi(ctx, c, e, a, x, noms);
+    ctx.cadre(bar + tete + corps);
+    if (typeof LABO_MB !== 'undefined') LABO_MB.lier(document.body);
+    const sel = document.getElementById('p-el-sel'); if (sel) sel.addEventListener('change', () => eleve(ctx, sel.value));
+    if (ESPSEL === 'erreurs') relecProf(ctx, c, e);
+    if (ESPSEL === 'badges' || ESPSEL === 'comportement') espaceDistant(ctx, c, e, ESPSEL);
+  }
+  const vide = e => `<p class="card small muted">${esc(e.prenom)} ne s’est pas encore connecté au Laboratoire.</p>`;
+  /* « Mon passeport » : les ceintures réussies, comme ceintures.js vuePasseport() */
+  function passeport(a, id) {
+    const L = a ? a.ceintures.slice().sort((p, q) => p.ech.localeCompare(q.ech) || q.rang - p.rang) : [];
+    return `<div class="page-h"><h2>Mon passeport des ceintures</h2><p>Toutes ses ceintures réussies, avec leur date et leur code de contrôle.</p></div>
+${L.length ? `<div class="card passeport tw"><table><thead><tr><th>Ceinture</th><th>Échelle</th><th>Réussie le</th><th>Score</th><th>Code</th><th>État</th></tr></thead><tbody>${L.map(b => `<tr><td><div class="belt${b.coul === 'expert' ? ' expert' : ''}" style="--bc:${COULB[b.coul] || 'var(--b-noire)'}"><i></i><span>${esc(b.nom)}</span></div></td><td>${esc((ECH.find(z => z[0] === b.ech) || [, b.ech])[1])}</td><td>${esc(b.s.date || '')}</td><td class="n">${b.s.score != null ? `${b.s.score}/${b.s.total}` : ''}</td><td>${b.s.code ? `<span class="code" style="font-size:.9rem;padding:2px 8px">${esc(b.s.code)}</span>` : ''}</td><td>${b.s.etat === 'validee' ? `<span class="pill ok">Validée le ${esc(b.s.valide || '')}</span>` : `<span class="pill warn">À faire valider</span> <button class="btn ghost small" type="button" data-x="valider" data-el="${esc(id)}" data-b="${esc(b.id)}">Valider</button>`}</td></tr>`).join('')}</tbody></table></div>` : '<p class="card small muted">Pas encore de ceinture.</p>'}`;
+  }
+  /* « Mes badges » et « Mon comportement » : lus sur le serveur (badges du Cahier, comportement envoyé par le Cahier) */
+  async function espaceDistant(ctx, c, e, quoi) {
+    const z = document.getElementById('tb-esp-z'); if (!z) return;
+    let d; try { d = await ctx.appel('eleve-espace', { cl: c.id, el: e.id }); } catch (err) { z.innerHTML = '<p class="small">Indisponible pour le moment.</p>'; return; }
+    if (!document.body.contains(z) || typeof LABO_ESP === 'undefined') return;
+    if (quoi === 'badges') { z.innerHTML = `<div class="page-h"><h2>Mes badges</h2></div><div class="pp-badges">${LABO_ESP.badges(d.badges || {})}</div>`; return; }
+    const K = d.comport;
+    if (!K) { z.innerHTML = '<div class="page-h"><h2>Mon comportement</h2></div><p class="small">Rien pour l’instant. La note de vie de classe et l’historique apparaissent ici quand le Cahier de suivi les envoie.</p>'; return; }
+    const voir = f => { z.innerHTML = `<div class="page-h"><h2>Mon comportement</h2></div><div class="mon-comport">${LABO_ESP.comport(K, d.date, f)}</div>`; };
+    z.addEventListener('click', ev => { const b = ev.target.closest('[data-cpt]'); if (b) voir(+b.dataset.cpt || 0); });
+    voir(0);
+  }
+  /* Suivi du professeur : ce dont l'enseignant a besoin, que l'élève ne voit pas */
+  function suivi(ctx, c, e, a, x, noms) {
+    const id = e.id, notes = ctx.notesEleve ? ctx.notesEleve(id) : null;
+    const code = `<div class="card"><h3>Compte et code secret</h3><p class="small">${x.cree ? `Compte créé le ${frD(new Date(x.cree))}` : 'Pas encore de compte'}${x.vu ? ` · dernière visite le ${frD(new Date(x.vu))}` : ''}. Code secret${NB}: ${BCODE[x.bcode || '']}.</p>${x.bcode === 'perso' ? `<div class="row"><button class="btn ghost small" type="button" data-x="tdb-reinit-bilans" data-el="${esc(id)}">Code oublié</button></div>` : ''}</div>`;
+    const notesC = notes ? `<div class="card"><h3>Notes proposées <span class="small muted">(${esc(notes.periode)})</span></h3><div class="tb-tuiles">${notes.parts.map(([n, v, nb]) => tuile(n, v == null ? '–' : virgule(v) + NNB + '/' + NNB + '20', nb)).join('')}${tuile('Moyenne', notes.moy == null ? '–' : virgule(notes.moy) + NNB + '/' + NNB + '20', 'des parties notées')}</div><p class="small muted">Le détail et le calcul sont dans l’onglet <a href="#" data-o="notes:synthese">Notes</a>.</p></div>` : '';
+    if (!a) return `<div class="tb-cols">${code}${notesC}</div>`;
     const lots = Object.values(a.lots).sort((p, q) => (q.series[q.series.length - 1].d) - (p.series[p.series.length - 1].d));
-    const k = a.k;
-    ctx.cadre(`<div class="tb-fh"><button class="btn ghost" type="button" data-x="tdb-retour">${ico('retour', 16)} Tous les élèves</button>
-<div class="page-h"><h2>${esc(e.prenom)}</h2><p>${esc(c.nom)} · dernière activité${NB}: ${a.derniere ? frD(a.derniere) + ' (' + depuis(a.derniere) + ')' : 'jamais'}</p></div></div>
-<div class="tb-tuiles">
-${tuile('Temps de travail', a.tempsTotal ? duree(a.tempsTotal) : '–', `${duree(a.temps7)} ces 7 derniers jours${a.tempsParcours ? ` · dont ${duree(a.tempsParcours)} dans les parcours` : ''}`)}
-${tuile('Jours de travail', a.jours, `${a.valides.length} série${a.valides.length > 1 ? 's' : ''} comptée${a.valides.length > 1 ? 's' : ''}`)}
-${tuile('Réussite', a.reussite == null ? '–' : a.reussite + NNB + '%', a.tendance == null ? 'tendance : pas assez de séries' : `tendance ${a.tendance > 0 ? '+' : a.tendance < 0 ? '−' : ''}${Math.abs(a.tendance)} points`)}
-${tuile('Ceintures', a.ceintures.length, a.aValider.length ? `${a.aValider.length} à valider` : `${a.etapes} étape${a.etapes > 1 ? 's' : ''} de parcours`)}
-${tuile('Badges', `${a.badges.filter(b => b.ok).length}${NNB}/${NNB}${a.badges.length}`, '')}
-${tuile('Note proposée', k ? virgule(k.note) + NNB + '/' + NNB + '20' : '–', k ? 'barème des bilans' : '')}
-</div>
-${a.V.length ? `<div class="card"><h3>Points de vigilance</h3><ul class="tb-vlist">${a.V.map(vig).join('')}</ul></div>` : ''}
+    return `${a.V.length ? `<div class="card"><h3>Points de vigilance</h3><ul class="tb-vlist">${a.V.map(vig).join('')}</ul></div>` : ''}
+${notesC}
 ${typeof LABO_MB !== 'undefined' ? LABO_MB.fiche(a, (a.x || {}).etat, 'parties') : ''}
-${bilansEleve(id)}
-<div class="card" id="tb-relec"><h3>Fiche d’aide à la relecture</h3><p class="small muted">Ce que l’élève voit dans «${NB}Mes erreurs${NB}»${NB}: ses erreurs fréquentes, cochées par lui, proposées par le Labo ou ajoutées ici, et ses résultats contrôle par contrôle.</p><div id="tb-relec-z"><p class="small muted">Chargement…</p></div></div>
-${typeof LABO_MB !== 'undefined' ? LABO_MB.fiche(a, (a.x || {}).etat, 'graphiques') : `<div class="card"><h3>Progression</h3><p class="small muted">Chaque point est une série (survol${NB}: lot et score)${NB}; la ligne suit la moyenne des trois dernières séries. Les séries faites trop vite ne sont pas tracées.</p>${courbe(a.valides)}</div>
-<div class="card"><h3>Temps de travail par semaine</h3><p class="small muted">Minutes, sur les douze dernières semaines.</p>${histo(minSem, S12.map(d => 'semaine du ' + frD(d)), 'min', 'Minutes de travail par semaine')}</div>`}
-<div class="card"><h3>Badges</h3><p class="small muted">Les mêmes que dans le Cahier de suivi (catégories « Laboratoire » et « Ceintures »), avec leur date.</p>
-${['Laboratoire', 'Ceintures'].map(cat => { const l = a.badges.filter(b => b.cat === cat); return `<h4 class="bg-h">${cat === 'Ceintures' ? 'Trophées des ceintures' : 'Laboratoire'} <span>${l.filter(b => b.ok).length}/${l.length}</span></h4><div class="bg-grille">${l.map(b => `<div class="bg-it${b.ok ? '' : ' off'}" title="${esc(b.lib + ' : ' + b.desc)}">${LABO_BADGES.svg(b, { taille: 72, verrou: !b.ok })}<b>${esc(b.lib)}</b><small>${b.ok ? 'le ' + frD(b.date) : esc(b.desc)}</small></div>`).join('')}</div>`; }).join('')}</div>
-<div class="tb-cols">
-<div class="card"><h3>Ceintures</h3>${a.ceintures.length ? `<div class="tw"><table><thead><tr><th>Échelle</th><th>Ceinture</th><th>Réussie le</th><th>Score</th><th>État</th></tr></thead><tbody>${a.ceintures.sort((p, q) => p.ech.localeCompare(q.ech) || q.rang - p.rang).map(x => `<tr><td>${esc((ECH.find(z => z[0] === x.ech) || [, x.ech])[1])}</td><td>${esc(x.nom)}</td><td>${esc(x.s.date || '')}</td><td class="n">${x.s.score != null ? `${x.s.score}/${x.s.total}` : ''}</td><td>${x.s.etat === 'validee' ? 'validée' + (x.s.valide ? ' le ' + esc(x.s.valide) : '') : '<b>à valider</b>'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">Pas encore de ceinture.</p>'}</div>
-<div class="card"><h3>Test de positionnement</h3>${a.testDoms ? `<div class="tw"><table><thead><tr><th>Domaine</th><th>Résultat du test</th><th>Réussite dans les lots</th></tr></thead><tbody>${Object.entries(a.testDoms).map(([d, st]) => `<tr><td>${esc(NOMDOM[d] || d)}</td><td class="tb-st ${st}">${esc(STN[st] || st)}</td><td>${a.doms[d] ? barre(a.doms[d].moy, 60) + ` <span class="small muted">${a.doms[d].lots} lot${a.doms[d].lots > 1 ? 's' : ''}</span>` : '<span class="muted">aucun lot</span>'}</td></tr>`).join('')}</tbody></table></div>${a.tests.length > 1 ? `<p class="small muted">${a.tests.length} tests passés, le dernier le ${esc(a.tests[a.tests.length - 1].date || '')}.</p>` : ''}` : '<p class="small muted">Pas encore fait.</p>'}</div>
-</div>
-<div class="card tw"><h3>Lots travaillés</h3>${lots.length ? `<table><thead><tr><th>Lot</th><th>Domaine</th><th>Séries</th><th>Première</th><th>Dernière</th><th>Meilleure</th><th>Temps</th><th>Le</th></tr></thead><tbody>${lots.map(l => `<tr${l.valides ? '' : ' class="tb-exclu"'}><td>${l.suspects ? `<span class="tb-vchip g2" title="${l.suspects} série(s) trop rapide(s), non comptée(s)">${ico('zap', 13)}</span> ` : ''}${esc(l.nom)}</td><td>${esc(NOMDOM[l.dom])}</td><td class="n">${l.valides}${l.suspects ? ` <span class="p-exclu">+${l.suspects}</span>` : ''}</td><td class="n">${l.premier == null ? '–' : l.premier + NNB + '%'}</td><td>${barre(l.dernier, 60)}</td><td class="n">${l.valides ? l.best + NNB + '%' : '–'}</td><td class="n">${l.temps ? duree(l.temps) : '–'}</td><td>${esc(l.date)}</td></tr>`).join('')}</tbody></table>` : '<p class="small muted">Aucun lot terminé.</p>'}</div>
-${effacerJours(a, id)}
+${typeof LABO_MB !== 'undefined' ? LABO_MB.fiche(a, (a.x || {}).etat, 'graphiques') : ''}
+<div class="card"><h3>Ceintures</h3>${a.ceintures.length ? `<div class="tw"><table><thead><tr><th>Échelle</th><th>Ceinture</th><th>Réussie le</th><th>Score</th><th>Code</th><th>État</th></tr></thead><tbody>${a.ceintures.slice().sort((p, q) => p.ech.localeCompare(q.ech) || q.rang - p.rang).map(b => `<tr><td>${esc((ECH.find(z => z[0] === b.ech) || [, b.ech])[1])}</td><td>${esc(b.nom)}</td><td>${esc(b.s.date || '')}</td><td class="n">${b.s.score != null ? `${b.s.score}/${b.s.total}` : ''}</td><td>${b.s.code ? `<code>${esc(b.s.code)}</code>` : ''}</td><td>${b.s.etat === 'validee' ? 'validée' + (b.s.valide ? ' le ' + esc(b.s.valide) : '') : `<b>à valider</b> <button class="btn ghost small" type="button" data-x="valider" data-el="${esc(id)}" data-b="${esc(b.id)}">Valider</button>`}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">Pas encore de ceinture.</p>'}</div>
+<div class="card tw"><h3>Lots de flashcards travaillés</h3>${lots.length ? `<table><thead><tr><th>Lot</th><th>Domaine</th><th>Séries</th><th>Première</th><th>Dernière</th><th>Meilleure</th><th>Temps</th><th>Le</th></tr></thead><tbody>${lots.map(l => `<tr${l.valides ? '' : ' class="tb-exclu"'}><td>${l.suspects ? `<span class="tb-vchip g2" title="${l.suspects} série(s) trop rapide(s), non comptée(s)">${ico('zap', 13)}</span> ` : ''}${esc(l.nom)}</td><td>${esc(NOMDOM[l.dom] || '')}</td><td class="n">${l.valides}${l.suspects ? ` <span class="p-exclu">+${l.suspects}</span>` : ''}</td><td class="n">${l.premier == null ? '–' : l.premier + NNB + '%'}</td><td>${barre(l.dernier, 60)}</td><td class="n">${l.valides ? l.best + NNB + '%' : '–'}</td><td class="n">${l.temps ? duree(l.temps) : '–'}</td><td>${esc(l.date)}</td></tr>`).join('')}</tbody></table>` : '<p class="small muted">Aucun lot terminé.</p>'}</div>
+${code}
 <div class="card"><h3>Historique</h3><p class="small muted">Tout ce qui a été enregistré, du plus récent au plus ancien (${a.J.length} ligne${a.J.length > 1 ? 's' : ''}).</p>
-<ol class="tb-journal">${a.J.slice().reverse().slice(0, 300).map(ev => `<li><span class="tb-jd">${frD(new Date(ev.ts))}${ev.import ? '' : ' ' + new Date(ev.ts).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span><span>${JOURNAL_TXT(ev, noms)}</span></li>`).join('')}</ol></div>`);
-    window.scrollTo(0, 0);
-    relecProf(ctx, c, e);
+<ol class="tb-journal">${a.J.slice().reverse().slice(0, 300).map(ev => `<li><span class="tb-jd">${frD(new Date(ev.ts))}${ev.import ? '' : ' ' + new Date(ev.ts).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span><span>${JOURNAL_TXT(ev, noms)}</span></li>`).join('')}</ol></div>
+${effacerJours(a, id)}`;
   }
   /* « Mes erreurs » (Augustin, 06/12/2026) : le professeur complète la fiche d’aide à la relecture et met à jour les items (relecture.js) */
   async function relecProf(ctx, c, e) {
@@ -4035,6 +4076,74 @@ ${tab('parcours', detP)}${tab('approfondissement', detA)}${tab('entrainements', 
   return { html, classe, lier, exercices, tempsParties, barres, legende, fiche, classeJours };
 })();
 
+/* ====================================================================
+   Pages « Mes badges » et « Mon comportement » de l'espace personnel, partagées par l'espace élève (sync.js)
+   et par l'onglet Élèves de l'espace professeur (tdb.js), qui montre à l'enseignant ce que voit l'élève (07/12/2026).
+   LABO_ESP.badges(d) : d = réponse de l'action badges ; LABO_ESP.comport(K, maj, filtre) : K = comportement envoyé par le Cahier.
+   ==================================================================== */
+const LABO_ESP = (function () {
+  const NB = '\u202f';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const frJ = d => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; };
+  const plur = (n, m) => `${n}${NB}${m}${n > 1 ? 's' : ''}`;
+  function badges(d) {
+    const LB = typeof LABO_BADGES !== 'undefined' ? LABO_BADGES : null; if (!LB) return '';
+    const it = (b, ok, date, nb) => `<div class="bg-it${ok ? '' : ' off'}" title="${esc(b.lib + (b.desc ? ' : ' + b.desc : ''))}">${LB.svg(b, { taille: 76, verrou: !ok, nb: nb || 0 })}<b>${esc(b.lib)}</b><small>${ok && frJ(date) ? (nb > 1 ? `${nb} fois · ` : '') + 'le ' + esc(frJ(date)) : esc(b.desc || '')}</small></div>`;
+    const grille = l => `<div class="bg-grille">${l.join('')}</div>`;
+    const lab = d.labo || {}, C = d.cahier || null, K = d.cahierCatalogue || null;
+    const k1 = LB.LAB.filter(b => lab[b.id]).length, k2 = LB.LB.filter(b => lab[b.id]).length;
+    let h = `<h3 class="bg-h pp-h">Trophées des ceintures <span>${k2}/${LB.LB.length}</span></h3>` + grille(LB.LB.map(b => it(b, !!lab[b.id], lab[b.id])));
+    h += `<h3 class="bg-h pp-h">Badges du Laboratoire <span>${k1}/${LB.LAB.length}</span></h3>` + grille(LB.LAB.map(b => it(b, !!lab[b.id], lab[b.id])));
+    const eus = {}, tro = {};
+    ((C && C.badges) || []).forEach(b => { eus[b.id] = b; });
+    ((C && C.trophees) || []).forEach(b => { tro[b.id] = b; });
+    const resume = C ? ` · ${plur(C.n, 'badge')}${C.actif ? ` · ${plur(C.pass, 'passeport')} complet${C.pass > 1 ? 's' : ''}` : ''}` : '';
+    if (K && (K.badges || []).length) {
+      /* catalogue complet : obtenus en couleur, les autres en gris ; un badge obtenu absent du catalogue (supprimé depuis) reste affiché */
+      const liste = K.badges.concat(Object.values(eus).filter(b => !K.badges.some(x => x.id === b.id)));
+      const cats = [...new Set((K.cats || []).concat(liste.map(b => b.cat || 'Badges')))].filter(c => liste.some(b => (b.cat || 'Badges') === c));
+      h += `<h3 class="bg-h pp-h">Badges du Cahier de suivi <span>${Object.keys(eus).length}/${liste.length}${resume}</span></h3>`;
+      h += cats.map(c => { const l = liste.filter(b => (b.cat || 'Badges') === c), k = l.filter(b => eus[b.id]).length;
+        return `<h4 class="bg-h bg-sous">${esc(c)} <span>${k}/${l.length}</span></h4>` + grille(l.map(b => { const g = eus[b.id]; return g ? it(g, true, g.date, g.n) : it(b, false); })); }).join('');
+      const T = (K.trophees || []).length ? K.trophees : Object.values(tro);
+      if (T.length) h += `<h4 class="bg-h bg-sous">Trophées du Cahier <span>${T.filter(b => tro[b.id]).length}/${T.length}</span></h4>` + grille(T.map(b => it(tro[b.id] || b, !!tro[b.id], '', 0)));
+    } else if (C && (C.badges || []).length + (C.trophees || []).length) {
+      /* Cahier pas encore mis à jour (pas de catalogue) : seulement les badges obtenus */
+      const cats = [...new Set(C.badges.map(b => b.cat || 'Badges'))];
+      h += `<h3 class="bg-h pp-h">Badges du Cahier de suivi <span>${C.dif}${NB}différent${C.dif > 1 ? 's' : ''}${resume}</span></h3>`;
+      h += grille(cats.flatMap(c => C.badges.filter(b => (b.cat || 'Badges') === c).map(b => it(b, true, b.date, b.n))).concat((C.trophees || []).map(b => it(b, true, '', 0))));
+    } else h += `<h3 class="bg-h pp-h">Badges du Cahier de suivi</h3><p class="small">Pas encore de badge du Cahier de suivi ici. Ils apparaitront quand ton professeur t’en donnera.</p>`;
+    return `<p class="small pp-leg">Les badges en couleur sont obtenus${NB}; les gris sont encore à gagner.</p>` + h;
+  }
+  const TRIMS = ['1<sup>er</sup> trimestre', '2<sup>e</sup> trimestre', '3<sup>e</sup> trimestre'];
+  const virg = n => String(n).replace('.', ',');
+  const sgn = v => v > 0 ? '+' + v : v < 0 ? '−' + (-v) : '0';
+  const jourFr = s => { s = String(s || ''); if (/T\d/.test(s)) { const d = new Date(s); if (!isNaN(d)) { const p = n => String(n).padStart(2, '0'); return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}`; } } return frJ(s); };
+  function comport(K, maj, filtre) {
+    const notes = (K.notes || []).filter(n => n.note != null), cur = notes.length ? notes[notes.length - 1].t : 0, c = K.calc || {};
+    const carte = n => `<div class="cpt-note${n.t === cur ? ' cur' : ''}"><span class="cpt-t">${TRIMS[n.t - 1]}</span><b class="cpt-n">${esc(virg(n.note))}<small>/20</small></b>
+<small>${n.figee ? 'Note enregistrée le ' + esc(frJ(n.le)) : 'Note provisoire' + (n.t === cur ? ', elle bouge encore' : '')}</small>
+<small class="cpt-det">${sgn(n.pts)}${NB}point${Math.abs(n.pts) > 1 ? 's' : ''}${K.passeport ? ` · ${plur(n.badges, 'badge')}` : ''}</small></div>`;
+    /* alertes de l'élève envoyées par le Cahier (05/12/2026) : absences, retards, moyenne, documents de rentrée, stage */
+    const A = K.alertes || [];
+    let h = A.length ? `<h3 class="bg-h">Mes alertes <span>${A.length}</span></h3><ul class="cpt-al">${A.map(a => `<li class="cpt-al-${a.cls === 'sun' ? 'sun' : 'red'}"><span class="cpt-al-l">${esc(a.lab)}</span> ${esc(a.txt).replace(/^T([123]) : /, (m, t) => TRIMS[t - 1] + NB + ': ')}${a.date ? ` <small>(${esc(frJ(a.date))})</small>` : ''}</li>`).join('')}</ul>` : '';
+    h += notes.length ? `<h3 class="bg-h">Ma note de vie de classe</h3><div class="cpt-notes">${notes.map(carte).join('')}</div>` : '';
+    if (notes.length && c.depart != null) h += `<p class="small cpt-calc">Comment elle est calculée${NB}: tu pars de ${esc(virg(c.depart))}${NB}; chaque point gagné ou perdu compte ${esc(virg(c.pt))}${K.passeport && c.tampon ? `, chaque badge ajoute ${esc(virg(c.tampon))}` : ''}${K.passeport && c.passeport ? `, chaque passeport complet ajoute ${esc(virg(c.passeport))}` : ''}. La note reste entre 0 et 20, arrondie au demi-point.</p>`;
+    const H = K.hist || [], ts = [...new Set(H.map(e => e.t).filter(Boolean))].sort();
+    const L = filtre ? H.filter(e => e.t === filtre) : H;
+    const nb = t => L.filter(e => e.type === t).length;
+    h += `<h3 class="bg-h">Historique <span>${plur(L.length, 'action')}</span></h3>`;
+    if (!H.length) return h + `<p class="small">Rien n’a encore été noté.</p>` + majP(maj);
+    if (ts.length > 1) h += `<div class="filters cpt-f" role="group" aria-label="Trimestre"><button type="button" data-cpt="0" aria-pressed="${!filtre}">Toute l’année</button>${ts.map(t => `<button type="button" data-cpt="${t}" aria-pressed="${filtre === t}">${TRIMS[t - 1]}</button>`).join('')}</div>`;
+    h += `<p class="small cpt-res"><span class="cpt-pos">${nb('pos')}${NB}action${nb('pos') > 1 ? 's' : ''} positive${nb('pos') > 1 ? 's' : ''}</span> · <span class="cpt-neg">${nb('neg')}${NB}action${nb('neg') > 1 ? 's' : ''} à améliorer</span>${nb('tampon') ? ` · ${plur(nb('tampon'), 'badge')}` : ''}</p>`;
+    const ico = e => e.ico ? `<svg class="cpt-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${e.ico}</svg>` : e.emoji ? `<span class="cpt-ico" aria-hidden="true">${esc(e.emoji)}</span>` : '';
+    h += `<div class="tw cpt-hist"><table><tr><th>Date</th><th>Ce qui a été noté</th><th class="cpt-p">Points</th></tr>${L.map(e => `<tr class="cpt-r-${e.type}"><td>${esc(jourFr(e.date))}</td><td>${ico(e)}${esc(e.lib)}</td><td class="cpt-p">${e.type === 'tampon' ? 'Badge' : `<b>${sgn(e.val)}</b>`}</td></tr>`).join('')}</table></div>`;
+    return h + majP(maj);
+  }
+  const majP = maj => maj ? `<p class="small muted cpt-maj">Copie du cahier de suivi du ${esc(jourFr(maj))}.</p>` : '';
+  return { badges, comport };
+})();
+
 ;
 /* ====================================================================
    Espace professeur (prof.html, version Netlify) : classes et codes de classe,
@@ -4193,6 +4302,8 @@ ${tab('parcours', detP)}${tab('approfondissement', detA)}${tab('entrainements', 
     classe: () => CL.list.find(x => x.id === clSel),
     get BAR() { return BAR; },
     get niv() { return LABO_BILAN.nivClasse((CL.list.find(x => x.id === clSel) || {}).nom); },
+    notesEleve: id => { const c = CL.list.find(x => x.id === clSel), e = c && c.eleves.find(x => x.id === id); if (!e) return null; const { N, moy } = notesEleve(c, e, parEleve(clSel));
+      return { periode: periodeTxt(), moy, parts: PARTIES_N.map(([k, n]) => [n, N[k][0], N[k][1] ? `${N[k][1]}${NB}${N[k][2]}${N[k][1] > 1 ? 's' : ''}` : '']) }; },
     lierClasse: () => { }
   };
   function erreurAppel(err) { if (err.status === 403) { mdp = ''; return connexion(); } flash(err.message, true); }
@@ -4645,6 +4756,7 @@ ${sousOnglets('gestion')}
       if (x === 'recharger') { await charger(); return flash('À jour.'); }
       if (x === 'tdb-eleve') { if (onglet !== 'eleves') { onglet = 'eleves'; garderVue(); document.querySelectorAll('#p-tabs [data-o]').forEach(b => b.dataset.o === 'eleves' ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); centrerOnglet(); } window.scrollTo(0, 0); return LABO_TDB.eleve(ctx, t.dataset.el); }
       if (x === 'tdb-retour') { onglet = 'eleves'; return rendre(); }
+      if (x === 'tdb-esp') { const el = $('#p-el-sel'); return LABO_TDB.eleve(ctx, el ? el.value : '', t.dataset.s); }
       if (x === 'tdb-eff-jour') { const j = t.dataset.jour; if (!confirm(`Supprimer tout ce que cet élève a fait le ${j}${NB}? Cette suppression est définitive.`)) return;
         const r = await appel('effacer-jour', { cl: clSel, el: t.dataset.el, jour: j }); LABO_TDB.vider(); await LABO_TDB.eleve(ctx, t.dataset.el); return flash(`Journée du ${j} supprimée (${r.n} élément${r.n > 1 ? 's' : ''}).`); }
       if (x === 'reinit' || x === 'tdb-reinit-bilans') { if (!confirm('Code oublié : le code secret de cet élève redevient sa date de naissance (JJMM), si le Cahier de suivi l’a envoyée ; sinon il en choisira un nouveau à sa prochaine connexion. Continuer ?')) return;
@@ -4692,6 +4804,14 @@ ${sousOnglets('gestion')}
     } catch (err) { erreurAppel(err); }
   });
   /* une ligne d'élève du tableau de bord s'ouvre aussi au clavier */
+  /* onglet Élèves : flèches gauche et droite du clavier = élève précédent / suivant, comme dans le Cahier de suivi (sauf pendant une saisie) */
+  document.addEventListener('keydown', ev => {
+    if (onglet !== 'eleves' || (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    const t = ev.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    const b = document.querySelectorAll('.p-el-bar .fleches .btn')[ev.key === 'ArrowLeft' ? 0 : 1]; if (b && !b.disabled) { ev.preventDefault(); b.click(); }
+  });
+  /* pages de l'espace personnel montrées au professeur : les liens vers le Laboratoire (#parcours…, #ceinture…) ne mènent nulle part ici */
+  document.addEventListener('click', ev => { const a = ev.target.closest('.p-vue-el a[href^="#"]'); if (a && !a.dataset.mbTab && !a.dataset.x && !a.dataset.o) ev.preventDefault(); }, true);
   document.addEventListener('keydown', ev => { const t = ev.target; if ((ev.key === 'Enter' || ev.key === ' ') && t.matches && t.matches('tr[data-x="tdb-eleve"]')) { ev.preventDefault(); LABO_TDB.eleve(ctx, t.dataset.el); } });
   /* import d'une sauvegarde ou des données de l'ancien serveur : fusion, rien n'est écrasé par plus ancien */
   document.addEventListener('change', async ev => {
