@@ -1345,7 +1345,7 @@ body>.wrap{padding-top:0}
       <button class="theme" id="theme" type="button" aria-label="Changer de thème" title="Mode clair ou sombre"></button>
     </div>
     <div class="top-right">
-      <nav class="tabs" aria-label="Rubriques de l’espace professeur" id="p-tabs" hidden><a href="#" data-o="tdb">Tableau de bord</a><a href="#" data-o="plan">Plan de travail</a><a href="#" data-o="suivi">Suivi et notes</a><a href="#" data-o="bilans">Bilans reçus</a><a href="#" data-o="classes">Classes et élèves</a><a href="#" data-o="reglages">Réglages</a><span class="sep" aria-hidden="true"></span><a href="/labo/flashcards-prof/" class="aux p-fc" data-x="flashcards" title="Ouvrir les flashcards version professeur dans un nouvel onglet">Flashcards (version prof)<svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></nav>
+      <nav class="tabs" aria-label="Rubriques de l’espace professeur" id="p-tabs" hidden><a href="#" data-o="tdb">Tableau de bord</a><a href="#" data-o="plan">Plan de travail</a><a href="#" data-o="suivi">Ceintures et notes</a><a href="#" data-o="bilans">Bilans reçus</a><a href="#" data-o="classes">Classes et élèves</a><a href="#" data-o="reglages">Réglages</a><span class="sep" aria-hidden="true"></span><a href="/labo/flashcards-prof/" class="aux p-fc" data-x="flashcards" title="Ouvrir les flashcards version professeur dans un nouvel onglet">Flashcards (version prof)<svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></nav>
     </div>
   </header>
   <p class="p-msg" id="p-msg" role="status"></p>
@@ -3623,7 +3623,7 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
   function suivi() {
     const L = lignes();
     const aValider = L.flatMap(x => x.b ? x.b.aValider.map(v => ({ x, v })) : []);
-    cadre(`<div class="page-h"><h2>Suivi et notes</h2><p>Une ligne par élève. La note compte les ceintures obtenues pendant la période choisie.</p></div>
+    cadre(`<div class="page-h"><h2>Ceintures et notes</h2><p>Une ligne par élève. La note compte les ceintures obtenues pendant la période choisie ; le tableau rappelle aussi l’activité (flashcards, étapes de parcours).</p></div>
 <div class="card p-reg">
   <div class="p-row">${selClasse()}
     <label class="field">Du<input type="date" id="r-du" value="${esc(REG.du)}"></label>
