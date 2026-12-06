@@ -1112,6 +1112,120 @@ html.dys .cpt-al li{border:2px solid var(--ink);border-left-width:6px}
 @keyframes bgTourne{from{transform:rotateY(180deg) scale(.6)}to{transform:none}}
 @media (max-width:720px){.bg-notif{bottom:96px}}
 @media print{.bg-notif{display:none}}
+/* « Mes erreurs » : fiche d'aide à la relecture (relecture.js, 06/12/2026) ; espace élève et fiche élève de l'espace professeur */
+.rl{display:flex;flex-direction:column;gap:14px;--rl-ok:#2f7a4a}
+:root[data-theme="dark"] .rl{--rl-ok:#6cc58b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rl{--rl-ok:#6cc58b}}
+.rl-note{margin:0;padding:10px 14px;background:var(--acc-soft);border-radius:var(--r);font-size:.92rem}
+.rl-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:8px}
+.rl-h h3{margin:0}
+.rl-h h3 span,.rl-choix summary span{font-size:.8rem;font-weight:600;color:var(--muted);margin-left:6px}
+.rl-bt{display:flex;flex-wrap:wrap;gap:8px}
+.rl-liste{margin:0 0 8px;padding-left:20px}
+.rl-liste li{margin:3px 0}
+.rl-tab table{border-collapse:collapse;width:auto;min-width:min(100%,520px)}
+.rl-tab th,.rl-tab td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:middle}
+.rl-tab th.rl-it{text-align:left;font-weight:500;min-width:220px;max-width:380px;line-height:1.3}
+.rl-tab tbody th,.rl-tab tfoot th{background:var(--sheet);color:var(--ink);text-transform:none;letter-spacing:0;font-size:.9rem;font-weight:500;vertical-align:middle;border-bottom:0}
+.rl-tab tfoot th{font-weight:700;color:var(--muted)}
+.rl-tab td{font-weight:400;vertical-align:middle}
+.rl-tab thead th.rl-c span{text-transform:none;letter-spacing:0;font-size:.85rem}
+.rl-tab thead th{font-size:.8rem;color:var(--muted);font-weight:600;text-align:center}
+.rl-tab thead th.rl-it{font-weight:600}
+.rl-tab th.rl-c{position:relative;min-width:84px;padding-right:18px}
+.rl-tab th.rl-c span{display:block;color:var(--ink);font-weight:700;line-height:1.2}
+.rl-tab th.rl-c small{display:block;font-weight:500;font-variant-numeric:tabular-nums}
+.rl-sup{border:0;background:none;color:var(--muted);font-size:1rem;line-height:1;cursor:pointer;padding:2px 4px;border-radius:6px}
+.rl-sup:hover{color:var(--brick);background:var(--brick-soft)}
+.rl-tab th.rl-c .rl-sup{position:absolute;top:2px;right:0}
+.rl-cell{text-align:center}
+.rl-e{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px dashed var(--line);border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;vertical-align:middle}
+.rl-leg .rl-e{width:22px;height:22px;cursor:default;border-radius:6px}
+.rl-e:hover{border-color:var(--clay)}
+.rl-e.rl-x{border:1px solid var(--brick);background:var(--brick-soft);color:var(--brick)}
+.rl-e.rl-p{border:1px solid var(--sun-ink);background:var(--sun-soft);color:var(--sun-ink)}
+.rl-e.rl-ok{border:1px solid var(--rl-ok);background:color-mix(in srgb,var(--rl-ok) 14%,transparent);color:var(--rl-ok)}
+.rl-ev{font-size:.85rem;font-weight:600;white-space:nowrap;color:var(--muted);text-align:left}
+.rl-t-ok{color:var(--rl-ok)}.rl-t-p{color:var(--sun-ink)}.rl-t-x{color:var(--brick)}
+.rl-tab tfoot th,.rl-tab tfoot td{border-bottom:0;font-size:.85rem}
+.rl-pied{text-align:center;font-variant-numeric:tabular-nums}
+.rl-pied b{display:block}
+.rl-barre{display:block;height:5px;border-radius:3px;background:var(--soft);margin:3px auto 0;width:48px;overflow:hidden}
+.rl-barre i{display:block;height:100%;background:var(--rl-ok)}
+.rl-leg{margin:10px 0 0}
+.rl-ajout{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 14px;padding:12px 14px;margin:0 0 12px;background:var(--paper);border-radius:var(--r)}
+.rl-ajout .row{display:flex;gap:8px}
+.rl-cl{display:flex;align-items:center;gap:6px;font-size:.88rem;padding-bottom:9px}
+.rl-choix summary{cursor:pointer;list-style:revert}
+.rl-choix summary h3{display:inline;margin:0}
+.rl-choix[open] summary{margin-bottom:10px}
+.rl-prop{padding:8px 12px;background:var(--paper);border-radius:var(--r);margin:0 0 10px}
+.rl-prop p{margin:0;line-height:2}
+.rl-pp{border:1px solid var(--line);background:var(--sheet);border-radius:14px;text-align:left;line-height:1.35;margin:2px 0;padding:3px 11px;font:inherit;font-size:.84rem;cursor:pointer;color:var(--ink)}
+.rl-pp span{color:var(--muted)}
+.rl-pp:hover:not(:disabled){border-color:var(--clay)}
+.rl-g{margin:14px 0 6px;font-size:.92rem}
+.rl-items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:6px 14px}
+.rl-items li{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 8px;padding:6px 8px;border-radius:8px}
+.rl-items li:has(input:checked){background:var(--acc-soft)}
+.rl-ch{display:flex;gap:8px;align-items:flex-start;cursor:pointer;flex:1 1 100%}
+.rl-ch input{margin-top:3px;width:17px;height:17px;flex:none}
+.rl-ch span{display:flex;flex-direction:column;gap:1px}
+.rl-ch b{font-weight:600}
+.rl-ch small{color:var(--muted);font-size:.8rem;line-height:1.3}
+.rl-tag{font-size:.72rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:25px}
+.rl-tag.rl-labo{color:var(--icon);border-color:var(--clay)}
+.rl-perso{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-top:14px}
+.rl-perso .field{max-width:420px;flex:1 1 260px}
+.rl-etat{margin:0;min-height:1.2em}
+html.dys .rl-items{grid-template-columns:1fr}
+html.dys .rl-ch small,html.dys .rl-tag{font-size:.85rem}
+/* fiche imprimée : deux pages A4 au plus. Styles hors @media print pour que relecture.js mesure la fiche (largeur 182 mm) avant d'imprimer */
+#relec-print{display:none;width:182mm;color:#222;background:#fff;font:10.5pt/1.32 system-ui,-apple-system,"Segoe UI",sans-serif}
+#relec-print .rp-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:1.5px solid #333;padding-bottom:2mm;margin-bottom:3mm}
+#relec-print h1{font-size:18pt;margin:0;color:#222}
+#relec-print .rp-h p{margin:1mm 0 0;font-size:11pt}
+#relec-print .rp-d{color:#555;font-size:9.5pt!important}
+#relec-print .rp-intro{margin:0 0 3mm;font-size:10.5pt}
+#relec-print .rp-items{margin:0;padding:0;list-style:none;counter-reset:rp}
+#relec-print .rp-items li{display:flex;gap:3mm;padding:1.6mm 0;border-bottom:.5px solid #ccc;break-inside:avoid;counter-increment:rp}
+#relec-print .rp-items li>div::before{content:counter(rp) ". ";font-weight:700}
+#relec-print .rp-box{flex:none;width:4mm;height:4mm;border:1.2px solid #333;border-radius:.8mm;margin-top:.4mm}
+#relec-print .rp-items span{color:#333}
+#relec-print .rp-items em{display:block;font-style:normal;color:#555;font-size:9.5pt;margin-top:.4mm}
+#relec-print .rp-items em::before{content:"Exemple\202F: "}
+#relec-print.rp-serre{font-size:9.5pt;line-height:1.25}
+#relec-print.rp-serre .rp-items li{padding:1.1mm 0}
+#relec-print.rp-serre .rp-items em{font-size:8.8pt;margin-top:.2mm}
+#relec-print.rp-sans-ex .rp-items em{display:none}
+#relec-print .rp-prog{break-before:page;page-break-before:always}
+#relec-print h2{font-size:14pt;margin:0 0 3mm;color:#222}
+#relec-print .rp-tab{width:100%;border-collapse:collapse;font-size:9pt;table-layout:fixed}
+#relec-print .rp-tab th,#relec-print .rp-tab td{border:.8px solid #888;padding:1.3mm 1.4mm;text-align:center;vertical-align:middle;background:none;color:#222;text-transform:none;letter-spacing:0}
+#relec-print .rp-tab thead th{font-size:7.2pt;line-height:1.2;padding:1.3mm .6mm}
+#relec-print .rp-tab th:first-child,#relec-print .rp-tab td:first-child{text-align:left;width:48mm;padding:1.3mm 1.4mm}
+#relec-print .rp-tab th small{display:block;font-weight:400;color:#555;font-size:7pt}
+#relec-print .rp-tab tr{break-inside:avoid}
+#relec-print .rp-vide{color:#999;font-weight:400}
+#relec-print .rp-m{display:inline-flex;align-items:center;justify-content:center;width:5mm;height:5mm;border-radius:1mm;-webkit-print-color-adjust:exact;print-color-adjust:exact;vertical-align:middle}
+#relec-print .rp-x{color:#b25751;background:#f3dedc}
+#relec-print .rp-p{color:#7a5a12;background:#fbeecb}
+#relec-print .rp-ok{color:#2f7a4a;background:#dcefe2}
+#relec-print .rp-leg{font-size:9pt;color:#444;margin:2mm 0 0}
+#relec-print .rp-pied{margin:4mm 0 0;font-size:8pt;color:#777;text-align:center}
+@media print{
+  html.relec-imprime body>*:not(#relec-print){display:none!important}
+  html.relec-imprime,html.relec-imprime body{background:#fff!important;margin:0!important;padding:0!important}
+  html.relec-imprime #relec-print{display:block}
+  @page{size:A4;margin:12mm 14mm}
+}
+@media (max-width:720px){
+  .rl-tab th.rl-it{position:sticky;left:0;z-index:1;min-width:140px;max-width:170px;font-size:.84rem}
+  .rl-tab thead th.rl-it{font-size:.68rem}
+  .rl-bt .btn{padding:6px 12px;font-size:.84rem}
+  .rl .rl-sec{padding:12px}
+  .rl-tab th.rl-c{min-width:70px}
+}
 
 </style>
 <div id="app"></div>
@@ -31744,6 +31858,7 @@ const LABO = (function () {
     if (h === 'badges') return 'badges'; /* onglet « Badges » (Augustin, 22/11/2026) */
     if (h === 'bilans') return 'bilans'; /* « Mes bilans » (lot 6) */
     if (h === 'comportement') return 'comportement'; /* « Mon comportement » (Augustin, 05/12/2026) */
+    if (h === 'erreurs') return 'erreurs'; /* « Mes erreurs » : fiche d'aide à la relecture (Augustin, 06/12/2026) */
     if (/^(ceinture|test|passeport)/.test(h)) return 'ceintures';
     return h;
   }
@@ -31932,6 +32047,9 @@ const LABO = (function () {
   /* « Mon comportement » (Augustin, 05/12/2026) : note de vie de classe et historique daté, envoyés par le Cahier de suivi ; rempli par serveur/sync.js */
   vues.comportement = h => h === 'comportement' ? `<div class="page-h"><h2>Mon comportement</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Tes alertes, ta note de vie de classe de chaque trimestre et tout ce qui a été noté en classe, jour par jour.</p></div>
     <div id="mon-comport"><p class="empty">Connecte-toi au Laboratoire pour voir ton comportement.</p></div>` : null;
+  /* « Mes erreurs » (Augustin, 06/12/2026) : fiche d'aide à la relecture (serveur/relecture.js), remplie par serveur/sync.js */
+  vues.erreurs = h => h === 'erreurs' ? `<div class="page-h"><h2>Mes erreurs</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Les erreurs que tu fais le plus souvent, ta fiche d’aide à la relecture à imprimer et ta progression d’un contrôle à l’autre.</p></div>
+    <div id="mes-erreurs"><p class="empty">Connecte-toi au Laboratoire pour voir ta fiche.</p></div>` : null;
   /* « Mes bilans » (refonte des parcours, lot 6) : calcul et affichage dans bilans.js. Version en ligne : serveur/sync.js
      remplit #mes-bilans après le code à 4 chiffres (élève connecté) ; sans compte, la page montre directement les résultats de cet appareil. */
   const bilansHTML = () => window.LABO_BILANS ? LABO_BILANS.html(LABO_BILANS.calc(S.parcours, LABO_BILANS.ref(), S.niveau)) : '';
@@ -34496,6 +34614,234 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
 
 ;
 /* ====================================================================
+   « Mes erreurs » : fiche d’aide à la relecture (Augustin, 06/12/2026 : « dans l’espace personnel des élèves, ajout d’un onglet
+   Mes erreurs, avec la possibilité d’imprimer une fiche d’aide à la relecture qui tient en 2 pages maximum. Elle se construit après
+   avoir coché les fautes les plus fréquentes dans une liste d’items préparés par tes soins (et le labo propose une présélection
+   en fonction des erreurs déjà repérées pour chaque élève). En colonnes, les noms et dates des contrôles et la possibilité de voir
+   la progression. L’enseignant a accès à cette fiche pour pouvoir la compléter et mettre à jour les items concernés. »)
+   Commun à l’espace élève du Laboratoire (#erreurs, rempli par sync.js) et à la fiche élève de l’espace professeur (tdb.js).
+   - ITEMS : liste d’items de relecture, chacun relié aux types d’erreurs du Labo (ERR de bilans.js) pour la présélection
+   - LABO_RELEC.creer(z, o) : o = { prof, relec, err (S.parcours.err), prenom, classe, sauver(r) → Promise(r), pourClasse(c) → Promise(r) }
+   Données (serveur, relecture/<classe>/<élève>.json) : { choix, items {id: 'e' élève | 'l' proposé par le Labo | 'p' professeur},
+   perso {p1: libellé}, ctrl [{id, nom, date AAAA-MM-JJ, de}], res {item: {contrôle: 1 erreur encore là | 2 en progrès | 3 réussi}} }
+   ==================================================================== */
+(function (g) {
+  const NB = ' ';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const GROUPES = [['phr', 'Mes phrases'], ['tps', 'Les verbes et les temps'], ['acc', 'Les accords'], ['hom', 'Les homophones'], ['mot', 'Les mots'], ['cop', 'Ma copie'], ['perso', 'Ajoutés par le professeur']];
+  const ITEMS = [
+    {"id": "phr-courtes", "g": "phr", "lib": "Je fais des phrases courtes que je comprends.", "aide": "Une phrase, une idée. Si ma phrase a plusieurs « et » ou « qui », je la coupe en deux.", "ex": "<i>Il pleuvait et il est sorti et il a glissé.</i> → <i>Il pleuvait. Il est sorti et il a glissé.</i>", "err": ["propositions", "liaison-prop"]},
+    {"id": "phr-maj-point", "g": "phr", "lib": "Je commence chaque phrase par une majuscule et je la termine par un point.", "aide": "Je repère chaque point : le mot qui suit commence par une majuscule.", "ex": "<i>Le bus est en retard. Nous attendons.</i>", "err": ["ponct-phrase"]},
+    {"id": "phr-verbe", "g": "phr", "lib": "Chaque phrase a un verbe conjugué.", "aide": "Je cherche le verbe : je dis la phrase avec « hier » ou « demain », le mot qui change est le verbe.", "ex": "<i>Le matin, très tôt.</i> → <i>Le matin, je pars très tôt.</i>", "err": ["verbe-repere", "nom-ou-verbe"]},
+    {"id": "phr-sens", "g": "phr", "lib": "Je relis chaque phrase pour vérifier qu’elle a du sens.", "aide": "Je la lis à voix basse, comme si un autre élève l’avait écrite. S’il manque un mot, je l’ajoute.", "ex": "", "err": []},
+    {"id": "phr-repet", "g": "phr", "lib": "Je ne répète pas toujours le même mot.", "aide": "Je le remplace par un pronom (<i>il, elle, le, lui</i>) ou par un autre mot.", "ex": "<i>Le chien aboie. Le chien court.</i> → <i>Le chien aboie. Il court.</i>", "err": ["pronom-compl"]},
+    {"id": "phr-virgule", "g": "phr", "lib": "Je mets des virgules dans les énumérations.", "aide": "Entre les éléments d’une liste, une virgule ; avant le dernier, « et ».", "ex": "<i>Il range ses livres, ses cahiers et sa trousse.</i>", "err": ["ponct-virgule"]},
+    {"id": "phr-liens", "g": "phr", "lib": "Je relie mes idées avec des mots de liaison.", "aide": "J’utilise <i>d’abord, ensuite, enfin, mais, donc, car, pourtant</i>.", "ex": "<i>Il faisait froid, pourtant il est sorti sans manteau.</i>", "err": ["connecteurs"]},
+    {"id": "phr-dialogue", "g": "phr", "lib": "Je ponctue le dialogue.", "aide": "Deux-points et guillemets pour ouvrir ; un tiret à chaque fois que la personne qui parle change.", "ex": "<i>Il demanda : « Tu viens ? — Oui, j’arrive. »</i>", "err": ["ponctuation", "ponct-signes", "ponct-sens"]},
+    {"id": "phr-question", "g": "phr", "lib": "Je mets un point d’interrogation à la fin d’une question.", "aide": "Si ma phrase pose une question, elle finit par « ? ».", "ex": "<i>Où vas-tu ?</i>", "err": ["types-phrase"]},
+    {"id": "phr-negation", "g": "phr", "lib": "Je n’oublie pas le « ne » de la négation.", "aide": "Une négation a deux mots : <i>ne… pas, ne… plus, ne… jamais</i>.", "ex": "<i>Je sais pas.</i> → <i>Je ne sais pas.</i>", "err": ["negation"]},
+    {"id": "tps-consigne", "g": "tps", "lib": "J’écris au temps demandé par la consigne.", "aide": "Avant d’écrire, je souligne dans la consigne le temps demandé (présent, passé…).", "ex": "<i>Racontez au présent</i> → <i>il entre, il regarde…</i>", "err": []},
+    {"id": "tps-meme", "g": "tps", "lib": "Je garde le même temps du début à la fin.", "aide": "Je souligne tous mes verbes : ils doivent être au même temps, sauf dans les paroles des personnages.", "ex": "<i>Il entre et il regardait.</i> → <i>Il entre et il regarde.</i>", "err": ["discours-recit", "transposer", "reecriture"]},
+    {"id": "tps-present", "g": "tps", "lib": "Je vérifie les terminaisons du présent.", "aide": "<i>je</i> → -e ou -s ; <i>tu</i> → -s ; <i>il, elle</i> → -e, -t ou -d ; <i>ils, elles</i> → -nt.", "ex": "<i>je chante, tu chantes, il chante ; je finis, il finit</i>", "err": ["present-forme", "temps-forme", "valeur-present"]},
+    {"id": "tps-recit", "g": "tps", "lib": "Dans un récit au passé, je choisis entre passé simple et imparfait.", "aide": "Passé simple pour les actions qui font avancer l’histoire, imparfait pour décrire et pour les habitudes.", "ex": "<i>Il faisait nuit. Soudain, la porte s’ouvrit.</i>", "err": ["ps-imparfait", "aspect"]},
+    {"id": "tps-ps", "g": "tps", "lib": "Je vérifie les terminaisons du passé simple.", "aide": "<i>il chanta, ils chantèrent ; il finit, ils finirent ; il prit, ils prirent ; il vint, ils vinrent</i>.", "ex": "<i>Ils marchèrent longtemps.</i>", "err": ["ps-forme"]},
+    {"id": "tps-futur-cond", "g": "tps", "lib": "Je ne confonds pas le futur et le conditionnel.", "aide": "Je remplace par « nous » : <i>nous chanterons</i> (futur, -rai) ou <i>nous chanterions</i> (conditionnel, -rais).", "ex": "<i>Demain, je partirai. Si j’avais le temps, je partirais.</i>", "err": ["cond-futur", "cond-forme"]},
+    {"id": "tps-compose", "g": "tps", "lib": "Je forme bien les temps composés.", "aide": "Auxiliaire <i>être</i> ou <i>avoir</i> + participe passé.", "ex": "<i>Il est venu. Elle a pris le bus.</i>", "err": ["temps-compose", "aux-choix"]},
+    {"id": "tps-er-e", "g": "tps", "lib": "J’écris bien les verbes qui finissent par le son [e].", "aide": "Je remplace par <i>vendre</i> ou <i>vendu</i> : <i>vendre</i> → -er ; <i>vendu</i> → -é.", "ex": "<i>Il va manger</i> (il va vendre). <i>Il a mangé</i> (il a vendu).", "err": ["fin-e"]},
+    {"id": "acc-sv", "g": "acc", "lib": "J’accorde le verbe avec son sujet.", "aide": "Je cherche le sujet : « Qui est-ce qui… ? ». Sujet au pluriel → verbe au pluriel.", "ex": "<i>Les élèves travaillent.</i>", "err": ["accord-sv", "sujet-repere"]},
+    {"id": "acc-sv-loin", "g": "acc", "lib": "Je trouve le sujet même quand il est loin du verbe ou placé après lui.", "aide": "Je relie le verbe à son sujet par une flèche.", "ex": "<i>Les enfants de mon voisin jouent.</i>", "err": ["sv-eloigne", "sujet-inverse"]},
+    {"id": "acc-gn", "g": "acc", "lib": "J’accorde tous les mots du groupe nominal.", "aide": "Le déterminant, le nom et l’adjectif vont ensemble : je mets les -s et les -e.", "ex": "<i>les petites filles curieuses</i>", "err": ["gn-accord", "pluriel-fem", "determinant", "expansion"]},
+    {"id": "acc-attribut", "g": "acc", "lib": "J’accorde l’adjectif après <i>être</i> avec le sujet.", "aide": "<i>être, paraitre, sembler, devenir</i> : l’adjectif s’accorde avec le sujet.", "ex": "<i>Mes sœurs sont contentes.</i>", "err": ["attribut"]},
+    {"id": "acc-pp-etre", "g": "acc", "lib": "Avec <i>être</i>, j’accorde le participe passé avec le sujet.", "aide": "Je cherche le sujet et je mets -e ou -s si besoin.", "ex": "<i>Elles sont parties.</i>", "err": ["pp-etre"]},
+    {"id": "acc-pp-avoir", "g": "acc", "lib": "Avec <i>avoir</i>, je n’accorde pas le participe passé avec le sujet.", "aide": "Sauf si le COD est placé avant le verbe.", "ex": "<i>Elles ont mangé. Les pommes qu’elles ont mangées.</i>", "err": ["pp-avoir-sujet", "pp-avoir-cod", "pp-relatif"]},
+    {"id": "h-a", "g": "hom", "lib": "<i>a</i> ou <i>à</i>", "aide": "Je remplace par <i>avait</i> : si c’est possible, j’écris <i>a</i>.", "ex": "<i>Il a</i> (avait) <i>un vélo. Il va à l’école.</i>", "err": ["homo-a"]},
+    {"id": "h-et", "g": "hom", "lib": "<i>et</i> ou <i>est</i>", "aide": "Je remplace par <i>était</i> : si c’est possible, j’écris <i>est</i>.", "ex": "<i>Il est</i> (était) <i>grand et fort.</i>", "err": ["homo-et"]},
+    {"id": "h-son", "g": "hom", "lib": "<i>son</i> ou <i>sont</i>", "aide": "Je remplace par <i>étaient</i> : si c’est possible, j’écris <i>sont</i>.", "ex": "<i>Ils sont</i> (étaient) <i>avec son frère.</i>", "err": ["homo-son"]},
+    {"id": "h-on", "g": "hom", "lib": "<i>on</i> ou <i>ont</i>", "aide": "Je remplace par <i>avaient</i> : si c’est possible, j’écris <i>ont</i>.", "ex": "<i>Ils ont</i> (avaient) <i>faim. On mange.</i>", "err": ["homo-on"]},
+    {"id": "h-ces", "g": "hom", "lib": "<i>ces, ses, c’est, s’est</i>", "aide": "<i>ses</i> = les siens ; <i>ces</i> = ceux-là ; <i>c’est</i> = cela est ; <i>s’est</i> devant un participe passé.", "ex": "<i>Il prend ses clés. C’est l’heure. Il s’est levé.</i>", "err": ["homo-ces"]},
+    {"id": "h-ou", "g": "hom", "lib": "<i>ou</i> ou <i>où</i>", "aide": "Je remplace par <i>ou bien</i> : si c’est possible, pas d’accent. <i>Où</i> indique le lieu ou le moment.", "ex": "<i>Tu viens ou</i> (ou bien) <i>tu restes ? Où vas-tu ?</i>", "err": []},
+    {"id": "h-ce", "g": "hom", "lib": "<i>ce</i> ou <i>se</i>", "aide": "<i>se</i> va devant un verbe (<i>il se lave</i>) ; <i>ce</i> va devant un nom (<i>ce livre</i>).", "ex": "<i>Ce garçon se dépêche.</i>", "err": []},
+    {"id": "h-leur", "g": "hom", "lib": "<i>leur</i> ou <i>leurs</i>", "aide": "Devant un verbe, <i>leur</i> ne prend jamais de -s. Devant un nom au pluriel, <i>leurs</i>.", "ex": "<i>Je leur parle de leurs amis.</i>", "err": ["homo-leur"]},
+    {"id": "h-decomp", "g": "hom", "lib": "<i>sans / s’en, dans / d’en, quand / qu’en</i>", "aide": "Je regarde si le mot suivant est un verbe : <i>il s’en va</i>, <i>qu’en penses-tu</i>.", "ex": "<i>Il part sans parapluie. Il s’en va.</i>", "err": ["homo-decomp", "homo-rares"]},
+    {"id": "h-nom-verbe", "g": "hom", "lib": "Un nom ou un verbe qui se prononcent pareil", "aide": "Après <i>le, un</i> : un nom ; après <i>il, je</i> : un verbe.", "ex": "<i>le travail / il travaille ; un conseil / je conseille</i>", "err": ["nom-verbe"]},
+    {"id": "m-verifier", "g": "mot", "lib": "Je vérifie l’orthographe des mots dont je ne suis pas sûr.", "aide": "Je cherche dans le dictionnaire, dans le texte ou dans la consigne.", "ex": "", "err": ["dictee", "ortho-etym", "vocabulaire"]},
+    {"id": "m-recopier", "g": "mot", "lib": "Je recopie sans erreur les mots du texte et de la consigne.", "aide": "Les noms des personnages et les mots difficiles sont souvent déjà écrits dans le sujet.", "ex": "", "err": []},
+    {"id": "m-accents", "g": "mot", "lib": "Je mets les accents.", "aide": "<i>é</i> (été), <i>è</i> (père), <i>ê</i> (fête) : un accent oublié est une faute.", "ex": "<i>Il a été très fier de son frère.</i>", "err": []},
+    {"id": "m-maj-noms", "g": "mot", "lib": "Je mets une majuscule aux noms propres.", "aide": "Prénoms, noms de famille, villes, pays : majuscule.", "ex": "<i>Inès habite à Marseille, en France.</i>", "err": []},
+    {"id": "m-ecrit", "g": "mot", "lib": "J’écris comme à l’écrit, pas comme je parle.", "aide": "Je remplace les mots de l’oral par des mots de l’écrit.", "ex": "<i>ça</i> → <i>cela</i> ; <i>du coup</i> → <i>alors</i> ; <i>trop bien</i> → <i>très bien</i>", "err": ["niveaux-langue", "variation"]},
+    {"id": "m-sms", "g": "mot", "lib": "Je n’écris pas en abrégé.", "aide": "J’écris tous les mots en entier, sans langage SMS.", "ex": "<i>pk, tt, c</i> → <i>pourquoi, tout, c’est</i>", "err": []},
+    {"id": "m-separer", "g": "mot", "lib": "Je sépare bien les mots.", "aide": "J’écris l’apostrophe : <i>l’école</i>, <i>j’ai</i>, <i>c’est</i>.", "ex": "<i>lécole</i> → <i>l’école</i> ; <i>sa va</i> → <i>ça va</i>", "err": ["liaison-elision"]},
+    {"id": "m-precis", "g": "mot", "lib": "Je choisis des mots précis.", "aide": "Je remplace <i>faire, chose, dire, il y a</i> par un mot plus exact.", "ex": "<i>Il fait un gâteau</i> → <i>Il prépare un gâteau.</i>", "err": ["expressions", "formation"]},
+    {"id": "c-consigne", "g": "cop", "lib": "Je relis la consigne et je fais tout ce qui est demandé.", "aide": "Je souligne chaque chose demandée et je la coche quand elle est faite.", "ex": "", "err": []},
+    {"id": "c-phrase", "g": "cop", "lib": "Je réponds par une phrase complète.", "aide": "Je reprends les mots de la question dans ma réponse.", "ex": "<i>Pourquoi part-il ?</i> → <i>Il part parce que…</i>", "err": []},
+    {"id": "c-citer", "g": "cop", "lib": "Je cite le texte entre guillemets.", "aide": "Je recopie les mots exacts du texte et je mets des guillemets.", "ex": "<i>Le narrateur dit qu’il a « le cœur battant ».</i>", "err": []},
+    {"id": "c-paragraphes", "g": "cop", "lib": "Je fais des paragraphes.", "aide": "Quand je change d’idée, je vais à la ligne et je laisse un petit espace au début (alinéa).", "ex": "", "err": []},
+    {"id": "c-lisible", "g": "cop", "lib": "J’écris lisiblement et je soigne ma copie.", "aide": "Lettres bien formées, ratures propres : un trait à la règle.", "ex": "", "err": []},
+    {"id": "c-relire", "g": "cop", "lib": "Je garde du temps à la fin pour me relire.", "aide": "Cinq minutes à la fin, et je relis plusieurs fois : une seule chose à chaque fois.", "ex": "", "err": []}
+  ];
+  const PAR = Object.fromEntries(ITEMS.map(x => [x.id, x]));
+  const MAX = 15; /* au plus 15 items : la fiche imprimée tient en deux pages A4 */
+  const ETATS = { 1: ['x', 'Erreur encore là'], 2: ['p', 'En progrès'], 3: ['ok', 'Réussi'] };
+  const SVG = { x: '<path d="M7 7l10 10M17 7L7 17"/>', p: '<path d="M4 17l6-6 4 4 6-6"/><path d="M15 9h5v5"/>', ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>' };
+  const ico = (k, t) => `<svg viewBox="0 0 24 24" width="${t || 16}" height="${t || 16}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SVG[k]}</svg>`;
+  const jour = d => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; };
+  const auj = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+  const plain = s => String(s || '').replace(/<[^>]+>/g, '');
+
+  /* erreurs repérées dans le Labo (S.parcours.err : {type: {n, d, ex}}) → items proposés, les plus fréquents d’abord */
+  function propositions(err) {
+    const R = [];
+    ITEMS.forEach(it => { let n = 0, ex = ''; it.err.forEach(t => { const e = err && err[t]; if (e && e.n > 0) { n += e.n; if (!ex && e.ex) ex = e.ex; } }); if (n) R.push({ id: it.id, n, ex }); });
+    return R.sort((a, b) => b.n - a.n);
+  }
+  /* fiche jamais enregistrée : le Labo coche les erreurs repérées au moins deux fois (8 au plus) */
+  function normal(r, err) {
+    r = r && typeof r === 'object' ? JSON.parse(JSON.stringify(r)) : {};
+    ['items', 'perso', 'res'].forEach(k => { if (!r[k] || typeof r[k] !== 'object' || Array.isArray(r[k])) r[k] = {}; });
+    if (!Array.isArray(r.ctrl)) r.ctrl = [];
+    r.ctrl.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    if (!r.choix) { delete r.auto; propositions(err).filter(p => p.n >= 2).slice(0, 8).forEach(p => { if (!r.items[p.id]) { r.items[p.id] = 'l'; r.auto = true; } }); }
+    return r;
+  }
+  const item = (r, id) => PAR[id] || (r.perso[id] ? { id, g: 'perso', lib: esc(r.perso[id]), aide: '', ex: '' } : null);
+  const choisis = (r) => GROUPES.flatMap(([gr]) => (gr === 'perso' ? Object.keys(r.perso) : ITEMS.filter(x => x.g === gr).map(x => x.id)).filter(id => r.items[id]).map(id => item(r, id)).filter(Boolean));
+  /* évolution d’un item : les résultats notés, dans l’ordre des contrôles */
+  function evolution(r, id) {
+    const v = r.ctrl.map(c => (r.res[id] || {})[c.id]).filter(Boolean); if (!v.length) return ['', '–'];
+    const n = v.length, d = v[n - 1];
+    if (n >= 2 && v[n - 2] === 3 && d === 3) return ['ok', 'Acquis'];
+    if (n >= 2 && d > v[0]) return ['p', 'En progrès'];
+    if (n >= 2 && d < v[n - 2]) return ['x', 'À revoir'];
+    return [ETATS[d][0], ETATS[d][1]];
+  }
+
+  function creer(z, o) {
+    let r = normal(o.relec, o.err), ajout = false, minut = null, envoi = Promise.resolve();
+    const P = propositions(o.err), PN = Object.fromEntries(P.map(p => [p.id, p]));
+    const tu = !o.prof, tes = tu ? 'tes' : 'ses';
+    const etat = t => { const e = z.querySelector('.rl-etat'); if (e) e.textContent = t; };
+    function sauver(vite) {
+      r.choix = true; delete r.auto; etat('Enregistrement…');
+      clearTimeout(minut);
+      const go = () => { const copie = JSON.parse(JSON.stringify(r)); envoi = envoi.then(() => o.sauver(copie)).then(s => { if (s) { const a = r; r = normal(s, o.err); if (JSON.stringify(a) !== JSON.stringify(r)) rendre(); } etat('Enregistré.'); })
+        .catch(err => etat(err && err.status === 401 ? 'Session expirée : reconnecte-toi.' : 'Pas enregistré (connexion ?). Réessaie dans un instant.')); };
+      if (vite) go(); else minut = setTimeout(go, 600);
+    }
+    function tableau(L) {
+      const C = r.ctrl;
+      if (!L.length) return `<p class="empty">${tu ? 'Coche d’abord tes' : 'Cochez d’abord ses'} erreurs fréquentes dans la liste ci-dessous.</p>`;
+      if (!C.length) return `<ul class="rl-liste">${L.map(it => `<li>${it.lib}</li>`).join('')}</ul><p class="small muted">${tu ? 'Ajoute un contrôle pour suivre ta' : 'Ajoutez un contrôle pour suivre sa'} progression${NB}: une colonne par contrôle.</p>`;
+      const cell = (it, c) => { const v = (r.res[it.id] || {})[c.id] || 0, e = ETATS[v];
+        return `<td class="rl-cell"><button type="button" class="rl-e${e ? ' rl-' + e[0] : ''}" data-rl="cycle" data-i="${it.id}" data-c="${c.id}" aria-label="${esc(plain(it.lib) + ', ' + c.nom + ' : ' + (e ? e[1] : 'pas noté'))}" title="${e ? e[1] : 'Pas noté'}">${e ? ico(e[0]) : ''}</button></td>`; };
+      const pied = c => { const v = L.map(it => (r.res[it.id] || {})[c.id]).filter(Boolean), ok = v.filter(x => x === 3).length;
+        return `<td class="rl-pied">${v.length ? `<b>${ok}${NB}/${NB}${v.length}</b><span class="rl-barre"><i style="width:${Math.round(100 * ok / v.length)}%"></i></span>` : '<span class="muted">–</span>'}</td>`; };
+      return `<div class="tw rl-tab"><table><thead><tr><th class="rl-it">Ce que je vérifie</th>${C.map(c => `<th class="rl-c"><span>${esc(c.nom)}</span><small>${jour(c.date)}</small>${o.prof || c.de !== 'p' ? `<button type="button" class="rl-sup" data-rl="ctrl-suppr" data-c="${c.id}" aria-label="Retirer le contrôle ${esc(c.nom)}" title="Retirer ce contrôle">×</button>` : ''}</th>`).join('')}<th class="rl-ev">Évolution</th></tr></thead>
+<tbody>${L.map(it => { const [k, t] = evolution(r, it.id); return `<tr><th scope="row" class="rl-it">${it.lib}</th>${C.map(c => cell(it, c)).join('')}<td class="rl-ev${k ? ' rl-t-' + k : ''}">${t}</td></tr>`; }).join('')}</tbody>
+<tfoot><tr><th scope="row" class="rl-it">Réussis</th>${C.map(pied).join('')}<td></td></tr></tfoot></table></div>
+<p class="small muted rl-leg">${tu ? 'Clique' : 'Cliquez'} sur une case pour noter${NB}: ${[1, 2, 3].map(v => `<span class="rl-e rl-${ETATS[v][0]}">${ico(ETATS[v][0], 14)}</span> ${ETATS[v][1].toLowerCase()}`).join(' · ')}. Un item réussi à deux contrôles de suite est acquis.</p>`;
+    }
+    function formCtrl() {
+      return `<form class="rl-ajout" data-rl-form="ctrl"><label class="field">Nom du contrôle<input name="nom" required maxlength="60" list="rl-noms" placeholder="Rédaction, dictée…"></label>
+<datalist id="rl-noms"><option value="Rédaction"><option value="Dictée"><option value="Compréhension"><option value="Évaluation"><option value="Brevet blanc"></datalist>
+<label class="field">Date<input name="date" type="date" required value="${auj()}"></label>
+${o.prof && o.pourClasse ? `<label class="rl-cl"><input type="checkbox" name="classe" checked> Pour toute la classe${o.classe ? ' (' + esc(o.classe) + ')' : ''}</label>` : ''}
+<div class="row"><button class="btn" type="submit">Ajouter</button><button class="btn ghost" type="button" data-rl="ctrl-annuler">Annuler</button></div></form>`;
+    }
+    function choix(L) {
+      const n = L.length, plein = n >= MAX;
+      const ligne = it => { const v = r.items[it.id], verrou = tu && v === 'p', p = PN[it.id];
+        return `<li><label class="rl-ch${v ? ' on' : ''}"><input type="checkbox" data-rl="item" value="${it.id}"${v ? ' checked' : ''}${verrou || (!v && plein) ? ' disabled' : ''}>
+<span><b>${it.lib}</b>${it.aide ? `<small>${it.aide}</small>` : ''}</span></label>
+${v === 'p' && it.g !== 'perso' ? `<span class="rl-tag">ajouté par ${tu ? 'ton' : 'le'} professeur</span>` : ''}${p ? `<span class="rl-tag rl-labo" title="${esc(p.ex ? 'Par exemple : ' + plain(p.ex) : '')}">repérée dans le Labo · ${p.n}${NB}fois</span>` : ''}
+${o.prof && it.g === 'perso' ? `<button type="button" class="rl-sup" data-rl="perso-suppr" data-i="${it.id}" aria-label="Supprimer cet item" title="Supprimer cet item">×</button>` : ''}</li>`; };
+      const prop = P.filter(p => !r.items[p.id]).slice(0, 6);
+      return `<p class="small">${tu ? 'Coche les erreurs que tu fais le plus souvent' : 'Cochez les erreurs les plus fréquentes de l’élève'}${NB}: ${MAX} au plus, pour que la fiche tienne sur deux pages. <b>${n}${NB}/${NB}${MAX}</b></p>
+${prop.length ? `<div class="rl-prop"><p class="small"><b>Le Labo a aussi repéré${NB}:</b> ${prop.map(p => `<button type="button" class="rl-pp" data-rl="ajouter" data-i="${p.id}"${plein ? ' disabled' : ''}>${PAR[p.id].lib} <span>(${p.n}${NB}fois)</span></button>`).join(' ')}</p></div>` : ''}
+${GROUPES.map(([gr, nom]) => { const L2 = gr === 'perso' ? Object.keys(r.perso).map(id => item(r, id)) : ITEMS.filter(x => x.g === gr); if (!L2.length) return '';
+        return `<h4 class="rl-g">${gr === 'perso' && tu ? 'Ajoutés par ton professeur' : nom}</h4><ul class="rl-items">${L2.map(ligne).join('')}</ul>`; }).join('')}
+${o.prof ? `<form class="rl-perso" data-rl-form="perso"><label class="field">Ajouter un item pour cet élève<input name="lib" maxlength="120" required placeholder="Je…"></label><button class="btn ghost" type="submit">Ajouter</button></form>` : ''}`;
+    }
+    let ouvert = null;
+    function rendre() {
+      const L = choisis(r);
+      if (ouvert === null) ouvert = !L.length || !!r.auto;
+      const d0 = z.querySelector('details.rl-choix'); if (d0) ouvert = d0.open;
+      z.innerHTML = `<div class="rl">
+${r.auto ? `<p class="rl-note">Le Labo a coché pour ${tu ? 'toi' : 'cet élève'} les erreurs repérées dans ${tes} exercices. Vérifie la liste${tu ? '' : ' (rien n’est enregistré tant qu’elle n’est pas modifiée)'}.</p>` : ''}
+<section class="card rl-sec"><div class="rl-h"><h3>${tu ? 'Ma fiche' : 'Sa fiche'} de relecture <span>${L.length}${NB}item${L.length > 1 ? 's' : ''}</span></h3>
+<div class="row rl-bt"><button type="button" class="btn" data-rl="imprimer"${L.length ? '' : ' disabled'}>Imprimer la fiche</button><button type="button" class="btn ghost" data-rl="ctrl-form"${ajout ? ' hidden' : ''}>Ajouter un contrôle</button></div></div>
+${ajout ? formCtrl() : ''}${tableau(L)}</section>
+<details class="card rl-sec rl-choix"${ouvert ? ' open' : ''}><summary><h3>${tu ? 'Choisir mes erreurs fréquentes' : 'Choisir les erreurs fréquentes'}</h3></summary>${choix(L)}</details>
+<p class="small muted rl-etat" aria-live="polite"></p></div>`;
+    }
+    z.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-rl]'); if (!b || b.tagName === 'INPUT') return;
+      const a = b.dataset.rl;
+      if (a === 'cycle') { const m = r.res[b.dataset.i] || (r.res[b.dataset.i] = {}); const v = ((m[b.dataset.c] || 0) + 1) % 4; if (v) m[b.dataset.c] = v; else delete m[b.dataset.c]; rendre(); sauver(); }
+      if (a === 'ctrl-form') { ajout = true; rendre(); const i = z.querySelector('[data-rl-form="ctrl"] input[name="nom"]'); if (i) i.focus(); }
+      if (a === 'ctrl-annuler') { ajout = false; rendre(); }
+      if (a === 'ctrl-suppr') { const c = r.ctrl.find(x => x.id === b.dataset.c); if (!c || !confirm(`Retirer le contrôle « ${c.nom} » du ${jour(c.date)} et ses résultats${NB}?`)) return;
+        r.ctrl = r.ctrl.filter(x => x !== c); Object.values(r.res).forEach(m => delete m[c.id]); rendre(); sauver(true); }
+      if (a === 'ajouter') { if (choisis(r).length < MAX) { r.items[b.dataset.i] = tu ? 'e' : 'p'; rendre(); sauver(); } }
+      if (a === 'perso-suppr') { const id = b.dataset.i; delete r.perso[id]; delete r.items[id]; delete r.res[id]; rendre(); sauver(true); }
+      if (a === 'imprimer') imprimer(r, o);
+    });
+    z.addEventListener('change', ev => {
+      const c = ev.target.closest('input[data-rl="item"]'); if (!c) return;
+      if (c.checked) { if (choisis(r).length >= MAX) { c.checked = false; return; } r.items[c.value] = tu ? 'e' : 'p'; }
+      else { if (tu && r.items[c.value] === 'p') { c.checked = true; return; } delete r.items[c.value]; }
+      rendre(); sauver();
+    });
+    z.addEventListener('submit', async ev => {
+      const f = ev.target.closest('form[data-rl-form]'); if (!f) return; ev.preventDefault();
+      if (f.dataset.rlForm === 'perso') { const lib = f.lib.value.trim().slice(0, 120); if (!lib) return; if (choisis(r).length >= MAX) return etat(`La fiche a déjà ${MAX}${NB}items.`);
+        let k = 1; while (r.perso['p' + k]) k++; r.perso['p' + k] = lib; r.items['p' + k] = 'p'; rendre(); sauver(true); return; }
+      const nom = f.nom.value.trim().slice(0, 60), date = f.date.value; if (!nom || !/^\d{4}-\d\d-\d\d$/.test(date)) return;
+      if (f.classe && f.classe.checked) {
+        etat('Ajout à toute la classe…');
+        try { await envoi; const s = await o.pourClasse({ nom, date }); r = normal(s, o.err); ajout = false; rendre(); etat('Contrôle ajouté pour toute la classe.'); }
+        catch (e) { etat('Le contrôle n’a pas pu être ajouté. Réessaie.'); }
+        return;
+      }
+      r.ctrl.push({ id: 'c' + Date.now().toString(36), nom, date, de: tu ? 'e' : 'p' }); r.ctrl.sort((a, b) => a.date.localeCompare(b.date));
+      ajout = false; rendre(); sauver(true);
+    });
+    rendre();
+    return { relec: () => r };
+  }
+
+  /* ---------- fiche imprimée : deux pages A4 au plus (15 items, les 6 derniers contrôles) ---------- */
+  function imprimer(r, o) {
+    const L = choisis(r); if (!L.length) return;
+    const C = r.ctrl.slice(-6), vides = Math.max(0, 6 - C.length);
+    const marque = v => v ? `<span class="rp-m rp-${ETATS[v][0]}">${ico(ETATS[v][0], 13)}</span>` : '';
+    const z = document.createElement('div'); z.id = 'relec-print';
+    z.innerHTML = `<div class="rp-h"><div><h1>Ma fiche d’aide à la relecture</h1><p>${esc(o.prenom || '')}${o.classe ? ' · ' + esc(o.classe) : ''}</p></div><p class="rp-d">Fiche du ${jour(auj())}</p></div>
+<p class="rp-intro">Avant de rendre ma copie, je la relis plusieurs fois. À chaque relecture, je cherche <b>une seule</b> de ces erreurs, puis je coche sa case.</p>
+<ol class="rp-items">${L.map(it => `<li><span class="rp-box"></span><div><b>${it.lib}</b>${it.aide ? ` <span>${it.aide}</span>` : ''}${it.ex ? `<em>${it.ex}</em>` : ''}</div></li>`).join('')}</ol>
+<div class="rp-prog"><h2>Ma progression</h2>
+<table class="rp-tab"><thead><tr><th>Ce que je vérifie</th>${C.map(c => `<th>${esc(c.nom)}<small>${jour(c.date)}</small></th>`).join('')}${'<th class="rp-vide">Contrôle<small>le … / … / …</small></th>'.repeat(vides)}</tr></thead>
+<tbody>${L.map(it => `<tr><td>${it.lib}</td>${C.map(c => `<td class="rp-c">${marque((r.res[it.id] || {})[c.id])}</td>`).join('')}${'<td></td>'.repeat(vides)}</tr>`).join('')}</tbody></table>
+<p class="rp-leg">${[1, 2, 3].map(v => `${marque(v)} ${ETATS[v][1].toLowerCase()}`).join(' · ')}</p></div>
+<p class="rp-pied">Laboratoire de la langue · M. Lesage, enseignant de français</p>`;
+    document.body.appendChild(z);
+    /* tenir en deux pages : la liste sur la première (273 mm utiles), sinon texte resserré, puis sans les exemples */
+    z.style.cssText = 'display:block;position:absolute;left:-9999px;top:0';
+    const tient = () => { const t = z.getBoundingClientRect().top; return (z.querySelector('.rp-items').getBoundingClientRect().bottom - t) / (96 / 25.4) <= 266; };
+    if (!tient()) z.classList.add('rp-serre');
+    if (!tient()) z.classList.add('rp-sans-ex');
+    z.style.cssText = '';
+    document.documentElement.classList.add('relec-imprime');
+    const fin = () => { document.documentElement.classList.remove('relec-imprime'); z.remove(); removeEventListener('afterprint', fin); };
+    addEventListener('afterprint', fin);
+    setTimeout(() => window.print(), 50);
+  }
+
+  g.LABO_RELEC = { ITEMS, GROUPES, MAX, creer, propositions, normal, choisis, imprimer };
+})(window);
+
+;
+/* ====================================================================
    Tableau de bord du professeur (demande d'Augustin, 19/11/2026).
    Lit, pour une classe, l'état de chaque élève, son journal (une ligne par série, ceinture, test…)
    et ses bilans reçus. Tout est calculé dans la page : statistiques, progression, points de vigilance,
@@ -34852,6 +35198,7 @@ ${tuile('Note proposée', k ? virgule(k.note) + NNB + '/' + NNB + '20' : '–', 
 </div>
 ${a.V.length ? `<div class="card"><h3>Points de vigilance</h3><ul class="tb-vlist">${a.V.map(vig).join('')}</ul></div>` : ''}
 ${bilansEleve(id)}
+<div class="card" id="tb-relec"><h3>Fiche d’aide à la relecture</h3><p class="small muted">Ce que l’élève voit dans «${NB}Mes erreurs${NB}»${NB}: ses erreurs fréquentes, cochées par lui, proposées par le Labo ou ajoutées ici, et ses résultats contrôle par contrôle.</p><div id="tb-relec-z"><p class="small muted">Chargement…</p></div></div>
 <div class="card"><h3>Progression</h3><p class="small muted">Chaque point est une série (survol${NB}: lot et score)${NB}; la ligne suit la moyenne des trois dernières séries. Les séries faites trop vite ne sont pas tracées.</p>${courbe(a.valides)}</div>
 <div class="card"><h3>Temps de travail par semaine</h3><p class="small muted">Minutes, sur les douze dernières semaines.</p>${histo(minSem, S12.map(d => 'semaine du ' + frD(d)), 'min', 'Minutes de travail par semaine')}</div>
 <div class="card"><h3>Badges</h3><p class="small muted">Les mêmes que dans le Cahier de suivi (catégories « Laboratoire » et « Ceintures »), avec leur date.</p>
@@ -34865,6 +35212,17 @@ ${effacerJours(a, id)}
 <div class="card"><h3>Historique</h3><p class="small muted">Tout ce qui a été enregistré, du plus récent au plus ancien (${a.J.length} ligne${a.J.length > 1 ? 's' : ''}).</p>
 <ol class="tb-journal">${a.J.slice().reverse().slice(0, 300).map(ev => `<li><span class="tb-jd">${frD(new Date(ev.ts))}${ev.import ? '' : ' ' + new Date(ev.ts).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span><span>${JOURNAL_TXT(ev, noms)}</span></li>`).join('')}</ol></div>`);
     window.scrollTo(0, 0);
+    relecProf(ctx, c, e);
+  }
+  /* « Mes erreurs » (Augustin, 06/12/2026) : le professeur complète la fiche d’aide à la relecture et met à jour les items (relecture.js) */
+  async function relecProf(ctx, c, e) {
+    const z = document.getElementById('tb-relec-z'); if (!z || typeof LABO_RELEC === 'undefined') return;
+    let d; try { d = await ctx.appel('relecture', { cl: c.id, el: e.id }); } catch (err) { z.innerHTML = '<p class="small">Fiche indisponible pour le moment.</p>'; return; }
+    if (!document.body.contains(z)) return;
+    const x = ((CACHE.data || {}).eleves || []).find(y => y.el === e.id), P = ((((x || {}).etat || {}).labo || {}).parcours) || {};
+    LABO_RELEC.creer(z, { prof: true, relec: d.relec, err: P.err || {}, prenom: e.prenom, classe: c.nom,
+      sauver: r => ctx.appel('relecture-sauver', { cl: c.id, el: e.id, relec: r }).then(y => y.relec),
+      pourClasse: k => ctx.appel('relecture-controle', Object.assign({ cl: c.id, el: e.id }, k)).then(y => y.relec) });
   }
 
   /* ---------- export CSV du tableau de bord ---------- */
@@ -35162,7 +35520,7 @@ const LABO_SYNC = (function () {
     /* « Mes bilans · Mes badges · Mon passeport » : barre d'onglets discrète sous l'entête, sous le trait de couleur, toujours visible
        (Augustin, 04/12/2026 : « une barre d'onglets discrète en dessous du menu principal », avec un renvoi au passeport ; « sous la ligne ») */
     const hd = r.closest('header');
-    if (compte && hd) hd.insertAdjacentHTML('afterend', '<nav class="compte-ong" id="compte-ong" aria-label="Mon espace"><a href="#bilans">Mes bilans</a><a href="#badges">Mes badges</a><a href="#passeport">Mon passeport</a><a href="#comportement">Mon comportement</a></nav>');
+    if (compte && hd) hd.insertAdjacentHTML('afterend', '<nav class="compte-ong" id="compte-ong" aria-label="Mon espace"><a href="#bilans">Mes bilans</a><a href="#erreurs">Mes erreurs</a><a href="#badges">Mes badges</a><a href="#passeport">Mon passeport</a><a href="#comportement">Mon comportement</a></nav>');
     /* téléphone (04/12/2026) : le prénom remonte sur la ligne des boutons Dys, plein écran et thème */
     const mq = matchMedia('(max-width:720px)'), outils = document.querySelector('#labo .top-outils');
     const placer = () => { const c = document.getElementById('compte'); if (!c) return;
@@ -35306,6 +35664,19 @@ ${n > 1 ? `<div class="bg-notif-l">${bgAffiches.slice(-4).reverse().map(x => `<d
     z.addEventListener('click', ev => { const b = ev.target.closest('[data-cpt]'); if (b) voir(+b.dataset.cpt || 0); });
     voir(0);
   }
+  /* ---------- « Mes erreurs » (labo.js vues.erreurs ; Augustin, 06/12/2026) ----------
+     Fiche d'aide à la relecture (relecture.js) : items cochés, présélection d'après les erreurs du Labo (S.parcours.err), contrôles en colonnes. */
+  async function remplirErreurs() {
+    const z = document.getElementById('mes-erreurs'); if (!z || z.dataset.fait || typeof LABO_RELEC === 'undefined') return;
+    z.dataset.fait = '1';
+    z.innerHTML = '<p class="small">Chargement…</p>';
+    let d; try { d = await appel('relecture', { jeton: compte.jeton }); }
+    catch (err) { if (err.status === 401) return deconnexion(true); delete z.dataset.fait; z.innerHTML = '<p class="small">Impossible de charger ta fiche pour le moment. Réessaie plus tard.</p>'; return; }
+    if (!document.body.contains(z)) return;
+    const S = (typeof LABO !== 'undefined' && LABO.S) || lire(KL) || {};
+    LABO_RELEC.creer(z, { relec: d.relec, err: (S.parcours || {}).err || {}, prenom: compte.prenom, classe: nomClasse(compte.classe),
+      sauver: r => appel('relecture-sauver', { jeton: compte.jeton, relec: r }).then(x => x.relec) });
+  }
   /* ---------- « Mes bilans » (lot 6, 23/11/2026) ----------
      Le code secret est demandé dès la connexion (23/11/2026) : la page s'affiche directement pour l'élève connecté, avec un lien
      pour changer son code (ancien code + nouveau). Sans compte : résultats de cet ordinateur. Contenu calculé par bilans.js. */
@@ -35369,6 +35740,8 @@ ${champ('bl-old', 'Code actuel')}${champ('bl-pin', 'Nouveau code')}${champ('bl-p
     document.addEventListener('labo:vue', ev => { if (ev.detail === 'badges') remplirBadges(); });
     if (location.hash === '#badges') remplirBadges();
     document.addEventListener('labo:vue', ev => { if (ev.detail === 'comportement') remplirComport(); });
+    document.addEventListener('labo:vue', ev => { if (ev.detail === 'erreurs') remplirErreurs(); });
+    if (location.hash === '#erreurs') remplirErreurs();
     if (location.hash === '#comportement') remplirComport();
     window.addEventListener('labo-save', bientot);
     window.addEventListener('labo-save', badgesBientot);
