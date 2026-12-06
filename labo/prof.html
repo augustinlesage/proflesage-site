@@ -1385,7 +1385,12 @@ body>.wrap{padding-top:0}
 .p-dd-l button[aria-selected=true]{font-weight:600}
 .p-dd sup{font-size:.68em;line-height:0}
 /* Notes › Entrainements : chaque élève forme un bloc (sa ligne + ses lots), séparé nettement du suivant (06/12/2026) */
-.p-table tbody.p-el+tbody.p-el>tr:first-child>*{border-top:3px solid var(--clay)}
+/* séparateur entre élèves : même épaisseur sur toute la largeur (Augustin, 06/12/2026) ; un trait dessiné par-dessus les bordures
+   verticales des cellules, au lieu d'une bordure qui se raccorde en biseau à la colonne du prénom */
+.p-table tbody.p-el>tr>th[scope=row]{border-bottom:0}
+.p-table tbody.p-el+tbody.p-el>tr:first-child>*{border-top:0;position:relative}
+.p-table tbody.p-el+tbody.p-el>tr:first-child>*::before{content:'';position:absolute;left:-1px;right:0;top:0;height:3px;background:var(--clay);pointer-events:none}
+.p-table tbody.p-el+tbody.p-el>tr:first-child>*{padding-top:calc(6px + 3px)}
 .p-table tbody.p-el th[rowspan]{vertical-align:top}
 .p-table tbody.p-el .p-sous summary{font-weight:600}
 .p-table tbody.p-el .p-sous details[open]{padding-bottom:8px}
