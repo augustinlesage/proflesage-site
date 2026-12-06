@@ -957,6 +957,35 @@ html.dys .calli-defi{border-style:solid}
   @page{size:A4;margin:12mm 15mm}
 }
 .plan+.calli-carte{margin-top:18px}
+/* « Mes bilans » refait (06/12/2026) : les quatre parties du Labo à égalité (serveur/mes-bilans.js) */
+.mes-bilans{display:grid;gap:16px}
+.mb-bravo{border-left:5px solid var(--m-entrainements)}.mb-bravo p{margin:0;font-size:1.05rem;line-height:1.5}
+.mb-h{margin:8px 0 -4px;font-size:1.1rem}
+.mb-parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:960px){.mb-parts{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:520px){.mb-parts{grid-template-columns:minmax(0,1fr)}}
+.mb-part{min-width:0;display:flex;flex-direction:column;gap:3px;padding:14px 16px;border-radius:var(--r,14px);border:1px solid var(--line);border-top:5px solid var(--pc);background:var(--sheet)}
+.mb-ph{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.mb-pt{font-weight:700;color:var(--pc)}
+.mb-sem{font-size:.78rem;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--ps);color:var(--pc);white-space:nowrap}.mb-sem.zero{background:none;color:var(--muted);font-weight:500}
+.mb-pv{font-size:1.9rem;line-height:1.1;margin-top:4px}.mb-ps{font-size:.88rem;color:var(--muted)}
+.mb-bar{height:8px;border-radius:9px;background:var(--ps);margin:6px 0 2px;overflow:hidden}.mb-bar span{display:block;height:100%;background:var(--pc);border-radius:9px}
+.mb-part ul{list-style:none;padding:0;margin:6px 0 8px;font-size:.88rem;display:grid;gap:3px}
+.mb-go{margin-top:auto;font-weight:600;color:var(--pc)}
+.mb-plan{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.mb-plan li{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:8px 12px;border-radius:10px;border-left:4px solid var(--pc);background:var(--ps)}
+.mb-plan-c .mb-plan li{padding-right:12px}
+.mb-tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--pc);margin-right:4px}
+.mb-min{font-size:.85rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.mb-leg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}
+.mb-leg span,.mb-leg button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.85rem;padding:3px 10px;border:1px solid var(--line);border-radius:99px;background:var(--sheet);color:inherit}
+.mb-leg button{cursor:pointer}.mb-leg button.on{border-color:var(--pc,var(--ink));box-shadow:inset 0 0 0 1px var(--pc,var(--ink));font-weight:600}
+.mb-leg i{width:10px;height:10px;border-radius:50%;background:var(--pc)}.mb-leg i.los{border-radius:2px;transform:rotate(45deg)}
+.mb-m{fill:var(--pc);stroke:var(--sheet);stroke-width:1.5}
+.mb-pt:focus .mb-m,.mb-pt:hover .mb-m{stroke:var(--ink);stroke-width:2}
+.mb-peu{margin:12px 0 4px}
+.mb-ong{margin:8px 0 12px}
+.mb-det .bl-sec{border:0;padding:0;margin:0 0 16px;background:none;box-shadow:none}.mb-det .bl-sec h3{font-size:1rem}
+.mb-det .bilans{display:block}
+html.dys .mb-parts{grid-template-columns:minmax(0,1fr)!important}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
@@ -32086,7 +32115,7 @@ const LABO = (function () {
   /* « Mes bilans » (refonte des parcours, lot 6) : calcul et affichage dans bilans.js. Version en ligne : serveur/sync.js
      remplit #mes-bilans après le code à 4 chiffres (élève connecté) ; sans compte, la page montre directement les résultats de cet appareil. */
   const bilansHTML = () => window.LABO_BILANS ? LABO_BILANS.html(LABO_BILANS.calc(S.parcours, LABO_BILANS.ref(), S.niveau)) : '';
-  vues.bilans = h => h === 'bilans' ? `<div class="page-h"><h2>Mes bilans</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Où tu en es${NB}: un plan pour ton prochain entrainement, ta progression et ton temps de travail, ta réussite par domaine, tes notions, tes erreurs récurrentes et tes diagnostics.</p></div>
+  vues.bilans = h => h === 'bilans' ? `<div class="page-h"><h2>Mes bilans</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Où tu en es dans les quatre parties du Labo${NB}: Parcours, Approfondissement, Entrainements et Ceintures.</p></div>
     <div id="mes-bilans">${window.LABO_API ? '<p class="small muted">Chargement…</p>' : bilansHTML()}</div>` : null;
   vues.appro = h => h === 'approfondissement' && window.PARC2 ? window.PARC2.approPage() : null;
 
@@ -32191,7 +32220,7 @@ const LABO = (function () {
   });
 
   function start() { shell(); syncFlashcards(); route(); lotsEnLigne(); }
-  return { S, save, esc, NB, niv, today, shuffle, vues, route, start, lienLot, NIVEAUX, fcpBar, bilansHTML, ESPACE };
+  return { S, save, esc, NB, niv, today, shuffle, vues, route, start, lienLot, NIVEAUX, fcpBar, bilansHTML, ESPACE, lotsConseillesNiveau };
 })();
 
 ;
@@ -32421,7 +32450,7 @@ const LABO = (function () {
     const lien = (href, txt) => prof ? txt : `<a href="${href}">${txt}</a>`;
     const T = prof ? { dom: 'Réussite par domaine', no: 'Notions', er: 'Erreurs récurrentes', dg: 'Diagnostics', pl: 'Pour son prochain entrainement' }
       : { dom: 'Ma réussite par domaine', no: 'Mes notions', er: 'Mes erreurs récurrentes', dg: 'Mes diagnostics', pl: 'Pour ton prochain entrainement' };
-    if (B.vide) return `<div class="card bl-vide"><p>${prof ? 'Pas encore de résultat dans les parcours.' : `Tu n’as pas encore de résultat dans les parcours. Commence par le ${lien('#diag-' + B.main, 'diagnostic de ton parcours')}${NB}: tes bilans se rempliront au fil de ton travail.`}</p></div>`;
+    if (B.vide && !o.seul) return `<div class="card bl-vide"><p>${prof ? 'Pas encore de résultat dans les parcours.' : `Tu n’as pas encore de résultat dans les parcours. Commence par le ${lien('#diag-' + B.main, 'diagnostic de ton parcours')}${NB}: tes bilans se rempliront au fil de ton travail.`}</p></div>`;
     const doms = `<section class="card bl-sec"><h3>${T.dom}</h3><p class="small muted">Moyenne des étapes terminées et des séries d’approfondissement${B.actifs.length > 1 ? ', tous parcours confondus' : ''}.</p>
       <ul class="bl-doms">${B.doms.map(d => `<li class="m-${d.cl}"><span class="bl-dn"><span class="mdot"></span>${esc(d.nom)}</span><span class="bl-dv">${barre(d.moy)}</span><span class="small muted bl-df">${d.faites}/${d.total} étape${d.total > 1 ? 's' : ''}</span></li>`).join('')}</ul></section>`;
     const nT = B.notions.acquis.length + B.notions.fragile.length + B.notions.travail.length;
@@ -32432,6 +32461,8 @@ const LABO = (function () {
       : `<p class="small muted">${prof ? 'Aucun diagnostic.' : 'Aucun diagnostic pour l’instant.'}</p>`}</section>`;
     const tot = B.plan.reduce((a, x) => a + x.min, 0);
     const plan = `<section class="card bl-sec bl-plan"><h3>${T.pl}</h3>${B.plan.length ? `<p class="small muted">Environ ${tot}${NB}minutes${B.mainT ? ', ' + esc(B.mainT.replace(/^Parcours /, 'parcours ')) : ''}.</p><ol>${B.plan.map(x => `<li><span>${prof ? nb(x.t) : `<a href="${x.href}">${nb(x.t)}</a>`}<span class="small muted"> · ${nb(x.why)}</span></span><span class="bl-min">${x.min}${NB}min</span></li>`).join('')}</ol>` : `<p class="small muted">Tout est fait${NB}! ${prof ? '' : `Choisis un défi dans ${lien('#approfondissement', 'Approfondissement')}.`}</p>`}</section>`;
+    /* o.seul : seulement certaines sections (détail « Parcours » de la page Mes bilans refaite, serveur/mes-bilans.js) */
+    if (o.seul) { const S = { plan, doms, notions, erreurs, diags }; return `<div class="bilans">${o.seul.map(x => S[x] || '').join('')}</div>`; }
     return `<div class="bilans">${plan}${doms}${notions}${erreurs}${diags}</div>`;
   }
 
@@ -33901,6 +33932,22 @@ const LABO = (function () {
     </div>`;
   }
 
+  /* Chronomètre des tests (Augustin, 06/12/2026, pour « Mon temps de travail » de Mes bilans) : même règle que les parcours
+     (parcours2.js) : entre deux actions, au plus 2 minutes comptées ; onglet caché = arrêté. S.tempsC['AAAA-MM-JJ'] = secondes par jour. */
+  S.tempsC = S.tempsC && typeof S.tempsC === 'object' ? S.tempsC : {};
+  const CH = { on: false, t: 0, acc: 0, sauve: 0 };
+  const jourCle = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  function chronoTic(fin) {
+    if (!CH.on) return;
+    const now = Date.now(); CH.acc += Math.max(0, Math.min(now - CH.t, fin ? 60000 : 120000)) / 1000; CH.t = now;
+    if (CH.acc >= 1 && (fin || now - CH.sauve > 30000)) { const s = Math.round(CH.acc), j = jourCle(); CH.acc -= s; CH.sauve = now; S.tempsC[j] = (+S.tempsC[j] || 0) + s; save(); }
+  }
+  function chrono(on) { chronoTic(true); CH.on = on; CH.t = Date.now(); CH.acc = 0; }
+  ['click', 'keydown', 'input', 'pointerdown'].forEach(n => document.addEventListener(n, () => chronoTic(false), true));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') chronoTic(true); else if (CH.on) CH.t = Date.now(); });
+  window.addEventListener('pagehide', () => chronoTic(true));
+  document.addEventListener('labo:vue', ev => { const on = /^test-/.test(ev.detail || ''); if (on !== CH.on) chrono(on); });
+
   /* Test en cours (gardé en mémoire tant que la page reste ouverte) */
   let T = null;
   function vueTest(id, libre) {
@@ -33930,7 +33977,7 @@ const LABO = (function () {
     fin();
   }
   function fin() {
-    const b = ceinture(T.id); T.fini = true;
+    const b = ceinture(T.id); T.fini = true; chrono(false);
     const ok = T.rep.filter(r => r.ok).length, reussi = ok >= b.seuil;
     let code = '';
     if (!T.libre) {
@@ -34509,6 +34556,7 @@ window.LABO_API='/labo/api';
     });
     if (la.calli || lb.calli) labo.calli = calli(la.calli, lb.calli);
     if (la.exercices || lb.exercices) labo.exercices = exos(la.exercices, lb.exercices);
+    if (la.tempsC || lb.tempsC) labo.tempsC = maxi(la.tempsC, lb.tempsC); /* chronomètre des ceintures (06/12/2026) */
     const fc = Object.assign({}, fa, fb, { res: res(fa.res, fb.res) });
     if (fa.test && (!fb.test || jour(fa.test.date) > jour(fb.test.date))) fc.test = fa.test; /* le test le plus récent */
     return { labo, fc };
@@ -35054,6 +35102,9 @@ const LABO_TDB = (function () {
     /* temps chronométré dans les parcours et l’approfondissement (23/11/2026), par jour */
     let tempsParcours = 0;
     for (const [k, v] of Object.entries((((etat.labo || {}).parcours || {}).temps) || {})) { const s = +v || 0; if (!s || !/^\d{4}-\d\d-\d\d$/.test(k)) continue; tempsParcours += s; tempsTotal += s; tempsJour[k] = (tempsJour[k] || 0) + s; jours.add(k); }
+    /* temps chronométré dans les tests de ceinture (06/12/2026) */
+    let tempsCeintures = 0;
+    for (const [k, v] of Object.entries((etat.labo || {}).tempsC || {})) { const s = +v || 0; if (!s || !/^\d{4}-\d\d-\d\d$/.test(k)) continue; tempsCeintures += s; tempsTotal += s; tempsJour[k] = (tempsJour[k] || 0) + s; jours.add(k); }
     const valides = series.filter(s => !s.raison);
     const moyP = L => { const n = L.reduce((a, s) => a + s.n, 0); return n ? Math.round(L.reduce((a, s) => a + s.pct * s.n, 0) / n) : null; };
     const reussite = moyP(valides);
@@ -35121,7 +35172,7 @@ const LABO_TDB = (function () {
     const aValider = ceintures.filter(c => c.s.etat === 'reussie');
     if (aValider.length) V.push([0, 'award', `${aValider.length} ceinture${aValider.length > 1 ? 's' : ''} à valider`]);
     V.sort((a, b) => b[0] - a[0]);
-    return { chrono, x, J, series, valides, reussite, tendance, derniere, tempsTotal, tempsParcours, temps7, series7, jours: jours.size, tempsJour, lots, doms, testDoms, tests, test,
+    return { chrono, x, J, series, valides, reussite, tendance, derniere, tempsTotal, tempsParcours, tempsCeintures, temps7, series7, jours: jours.size, tempsJour, lots, doms, testDoms, tests, test,
       ceintures, hautes, etapes, exercices, lecons, badges: B, k, V, aValider };
   }
 
@@ -35488,6 +35539,255 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
 
 ;
 /* ====================================================================
+   « Mes bilans » de l'espace élève, refait le 06/12/2026 (Augustin : « accorder la même place aux 4 parties du Labo,
+   pas seulement aux entrainements ; Ma progression doit prendre en compte tous les exercices »).
+   Les quatre parties : Parcours (étapes), Approfondissement (séries de consolidation et défis), Entrainements (séries de
+   flashcards), Ceintures (essais comptés). Couleurs : celles des modules du Laboratoire (--m-*), comme les cartes
+   « Les quatre parties du Labo » de l'espace professeur (tdb.js, parties()).
+   Utilisé par sync.js : LABO_MB.html(a, etat, ctx) où a = LABO_TDB.analyse(...) (journal du serveur),
+   etat = { labo, fc } (état de l'élève), ctx = { niveau, lots: LABO.lotsConseillesNiveau(), lienLot, prochaine };
+   LABO_MB.lier(zone) branche les onglets et les filtres.
+   ==================================================================== */
+const LABO_MB = (function () {
+  const NB = ' ', NNB = ' ';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const p2 = n => String(n).padStart(2, '0');
+  const frD = d => p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + '/' + d.getFullYear();
+  const cleJour = d => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+  const deFr = s => { const m = /^(\d\d)\/(\d\d)\/(\d{4})/.exec(s || ''); return m ? new Date(+m[3], +m[2] - 1, +m[1], 12) : null; };
+  const JOUR = 864e5;
+  const duree = sec => { sec = Math.round(+sec || 0); if (sec < 60) return sec ? sec + NNB + 's' : '0' + NNB + 'min'; const h = Math.floor(sec / 3600), m = Math.round(sec % 3600 / 60);
+    return h ? `${h}${NNB}h${NNB}${p2(m === 60 ? 59 : m)}` : `${Math.round(sec / 60)}${NNB}min`; };
+  const pl = (n, s, p) => n + NNB + (n > 1 ? (p || s + 's') : s);
+  const pc = v => v == null ? '–' : v + NNB + '%';
+  const moy = l => l.length ? Math.round(l.reduce((s, v) => s + v, 0) / l.length) : null;
+  const nb = s => String(s == null ? '' : s).replace(/ ([:;!?])/g, NB + '$1');
+  const PARTS = [['parcours', 'Parcours'], ['approfondissement', 'Approfondissement'], ['entrainements', 'Entrainements'], ['ceintures', 'Ceintures']];
+  const NOMPART = Object.fromEntries(PARTS);
+  const ECH = { grammaire: 'grammaire', conjugaison: 'conjugaison', orthographe: 'orthographe', homophones: 'homophones', vocabulaire: 'vocabulaire' };
+  const COUL = ['blanche', 'jaune', 'orange', 'verte', 'bleue', 'marron', 'noire'];
+  function ceinture(id) {
+    let m = /^(\w+)-([3456])-(\w+)$/.exec(id);
+    if (m) return { ech: m[1], rang: (7 - +m[2]) * 10 + COUL.indexOf(m[3]), nom: `${m[3]} ${m[2]}ᵉ`, long: `Ceinture ${m[3]} ${m[2]}ᵉ · ${ECH[m[1]] || m[1]}` };
+    m = /^(\w+)-expert$/.exec(id);
+    if (m) return { ech: m[1], rang: 99, nom: 'expert', long: `Ceinture expert · ${ECH[m[1]] || m[1]}` };
+    return { ech: '', rang: 0, nom: id, long: 'Ceinture ' + id };
+  }
+  const obj = x => x && typeof x === 'object' ? x : {};
+  /* étape d'un parcours : « n6:6-G2 » ou « n6:6-G2:c » → { pid, i, t, serie } */
+  function etapeDe(R, cle) {
+    const m = /^([^:]+):(.+?)(?::([cd]))?$/.exec(cle || ''); if (!m) return null;
+    const p = R && R.p[m[1]]; const i = p ? p.s.findIndex(s => s.id === m[2]) : -1;
+    return { pid: m[1], sid: m[2], i, t: i >= 0 ? p.s[i].t : m[2], serie: m[3] || '' };
+  }
+
+  /* ---------- tous les exercices terminés, dans les quatre parties ---------- */
+  function exercices(a, etat, R) {
+    const L = [], vu = {}, dans = new Set();
+    const P = obj(obj(etat.labo).parcours), prog = obj(P.prog);
+    for (const e of a.J) {
+      if (e.t !== 'etape' || !e.total) continue;
+      const ap = /:[cd]$/.test(e.id || ''); if (!ap && !e.done) continue;
+      dans.add(e.id);
+      const sig = e.score + '/' + e.total; if (vu[e.id] === sig) continue; vu[e.id] = sig;
+      const et = etapeDe(R, e.id);
+      L.push({ p: ap ? 'approfondissement' : 'parcours', pct: Math.round(+e.score / +e.total * 100), d: new Date(e.ts), cle: e.id,
+        lib: et ? (ap ? (et.serie === 'd' ? 'Défi' : 'Consolidation') + ' «' + NB + et.t + NB + '»' : 'Étape «' + NB + et.t + NB + '»') : e.id, sc: `${e.score}/${e.total}` });
+    }
+    /* résultats sans trace dans le journal (cet appareil sans compte, anciennes données) */
+    for (const [k, x] of Object.entries(prog)) {
+      if (dans.has(k) || !x || !x.total) continue; const ap = /:[cd]$/.test(k); if (!ap && !x.done) continue;
+      const d = deFr(x.date); if (!d) continue; const et = etapeDe(R, k);
+      L.push({ p: ap ? 'approfondissement' : 'parcours', pct: Math.round(+x.score / +x.total * 100), d, cle: k,
+        lib: et ? (ap ? (et.serie === 'd' ? 'Défi' : 'Consolidation') + ' «' + NB + et.t + NB + '»' : 'Étape «' + NB + et.t + NB + '»') : k, sc: `${x.score}/${x.total}` });
+    }
+    for (const s of a.valides) L.push({ p: 'entrainements', pct: s.pct, d: s.d, lib: 'Lot «' + NB + s.nom + NB + '»', sc: `${s.ok}/${s.n}` });
+    for (const [id, s] of Object.entries(obj(obj(etat.labo).ceintures))) {
+      if (!s) continue; const c = ceinture(id);
+      const H = Array.isArray(s.hist) ? s.hist : [];
+      for (const h of H) { const d = deFr(h.d); if (d && h.n) L.push({ p: 'ceintures', pct: Math.round(+h.sc / +h.n * 100), d, lib: c.long + (h.r ? ' (réussie)' : ''), sc: `${h.sc}/${h.n}`, id }); }
+      if (!H.length && s.score != null && s.total && deFr(s.date)) L.push({ p: 'ceintures', pct: Math.round(+s.score / +s.total * 100), d: deFr(s.date), lib: c.long + ' (réussie)', sc: `${s.score}/${s.total}`, id });
+    }
+    return L.sort((x, y) => x.d - y.d);
+  }
+
+  /* ---------- temps par jour et par partie (secondes) : [parcours, approfondissement, entrainements, ceintures] ---------- */
+  function tempsParties(a, etat) {
+    const T = {}, add = (k, i, s) => { if (s > 0) (T[k] = T[k] || [0, 0, 0, 0])[i] += s; };
+    for (const c of a.chrono) if (c.t) add(cleJour(c.d), 2, c.t);
+    /* approfondissement : différences du chronomètre de chaque série, jour par jour (journal) */
+    const ap = {}, der = {};
+    for (const e of a.J) if (e.t === 'etape' && e.sec != null) { const d = +e.sec - (der[e.id] || 0); der[e.id] = +e.sec; if (d > 0 && /:[cd]$/.test(e.id)) { const k = cleJour(new Date(e.ts)); ap[k] = (ap[k] || 0) + d; } }
+    for (const [k, v] of Object.entries(obj(obj(obj(etat.labo).parcours).temps))) { const s = +v || 0; if (!s || !/^\d{4}-\d\d-\d\d$/.test(k)) continue; const x = Math.min(ap[k] || 0, s); add(k, 1, x); add(k, 0, s - x); }
+    for (const [k, v] of Object.entries(obj(obj(etat.labo).tempsC))) if (/^\d{4}-\d\d-\d\d$/.test(k)) add(k, 3, +v || 0);
+    return T;
+  }
+
+  /* ---------- graphiques ---------- */
+  function courbe(L, tout) {
+    const W = 720, H = 180, g = 34, n = L.length;
+    if (n < 2) return `<p class="small muted mb-peu">${n ? 'Un seul exercice pour l’instant' + NB + ': il en faut deux pour tracer la courbe.' : tout ? 'Termine deux exercices et ta courbe apparaitra ici.' : 'Rien dans cette partie pour l’instant.'}</p>`;
+    const X = i => g + 10 + i * (W - g - 20) / (n - 1), Y = p => 10 + (100 - p) / 100 * (H - 20);
+    let s = `<svg class="tb-svg mb-svg" viewBox="0 0 ${W} ${H + 18}" role="img" aria-label="Réussite de chaque exercice">`;
+    for (const v of [0, 50, 100]) s += `<line x1="${g}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" class="tb-grid"/><text x="${g - 4}" y="${Y(v) + 4}" class="tb-ax" text-anchor="end">${v}${NNB}%</text>`;
+    const lisse = L.map((x, i) => { const z = L.slice(Math.max(0, i - 4), i + 1); return [X(i), Y(z.reduce((p, q) => p + q.pct, 0) / z.length)]; });
+    s += `<path d="M${lisse.map(p => p.map(v => Math.round(v * 10) / 10).join(',')).join(' L')}" class="tb-ligne"/>`;
+    L.forEach((x, i) => {
+      const cx = X(i), cy = Y(x.pct), t = `<title>${esc(frD(x.d))} · ${NOMPART[x.p]} · ${esc(x.lib.replace(/<[^>]+>/g, ''))}${NB}: ${esc(x.sc)} (${x.pct}${NNB}%)</title>`;
+      s += `<g class="mb-pt" tabindex="0"><circle cx="${cx}" cy="${cy}" r="10" class="tb-hit"/>${x.p === 'ceintures'
+        ? `<rect x="${cx - 5}" y="${cy - 5}" width="10" height="10" rx="2" transform="rotate(45 ${cx} ${cy})" class="mb-m" style="--pc:var(--m-${x.p})"/>`
+        : `<circle cx="${cx}" cy="${cy}" r="5" class="mb-m" style="--pc:var(--m-${x.p})"/>`}${t}</g>`;
+    });
+    for (const i of [...new Set([0, Math.floor((n - 1) / 2), n - 1])]) s += `<text x="${X(i)}" y="${H + 14}" class="tb-ax" text-anchor="middle">${frD(L[i].d).slice(0, 5)}</text>`;
+    return s + '</svg>';
+  }
+  function histoParties(T) {
+    const W = 720, H = 140, g = 34, S12 = [], d0 = new Date(); d0.setHours(12, 0, 0, 0); d0.setDate(d0.getDate() - ((d0.getDay() + 6) % 7));
+    for (let i = 11; i >= 0; i--) S12.push(new Date(d0 - i * 7 * JOUR));
+    const V = S12.map(d => { const v = [0, 0, 0, 0]; for (let j = 0; j < 7; j++) { const x = T[cleJour(new Date(+d + j * JOUR))]; if (x) x.forEach((s, k) => { v[k] += s; }); } return v.map(s => Math.round(s / 60)); });
+    const max = Math.max(10, ...V.map(v => v.reduce((a, b) => a + b, 0))), pas = (W - g - 6) / 12, bw = Math.max(4, pas - 10);
+    let s = `<svg class="tb-svg" viewBox="0 0 ${W} ${H + 18}" role="img" aria-label="Minutes de travail par semaine et par partie">`;
+    for (const v of [0, Math.round(max / 2), max]) { const y = H - v / max * (H - 10); s += `<line x1="${g}" x2="${W}" y1="${y}" y2="${y}" class="tb-grid"/><text x="${g - 4}" y="${y + 4}" class="tb-ax" text-anchor="end">${v}</text>`; }
+    V.forEach((v, i) => {
+      const x = g + 6 + i * pas; let y = H;
+      const tot = v.reduce((a, b) => a + b, 0);
+      s += `<g class="tb-bar" tabindex="0"><rect x="${x}" y="0" width="${pas}" height="${H}" class="tb-hit"/>`;
+      v.forEach((m, k) => { const h = m / max * (H - 10); if (h > 0) { s += `<rect x="${x}" y="${y - h}" width="${bw}" height="${h}" class="mb-m" style="--pc:var(--m-${PARTS[k][0]})"/>`; y -= h; } });
+      s += `<title>Semaine du ${frD(S12[i])}${NB}: ${tot}${NNB}min${tot ? ' (' + PARTS.map(([, n], k) => v[k] ? n + ' ' + v[k] + NNB + 'min' : '').filter(Boolean).join(', ') + ')' : ''}</title></g>`;
+      if (i % 3 === 0 || i === 11) s += `<text x="${x + bw / 2}" y="${H + 14}" class="tb-ax" text-anchor="middle">${frD(S12[i]).slice(0, 5)}</text>`;
+    });
+    return s + '</svg>';
+  }
+  const legende = (filtre, sans) => `<div class="mb-leg"${filtre ? ' role="group" aria-label="Choisir une partie"' : ''}>${filtre ? '<button type="button" class="on" data-mb-f="tout" aria-pressed="true">Tout</button>' : ''}${PARTS.filter(([k]) => !(sans || []).includes(k)).map(([k, n]) => filtre
+    ? `<button type="button" data-mb-f="${k}" aria-pressed="false" style="--pc:var(--m-${k})"><i${k === 'ceintures' ? ' class="los"' : ''}></i>${n}</button>`
+    : `<span style="--pc:var(--m-${k})"><i></i>${n}</span>`).join('')}</div>`;
+
+  /* ---------- la page ---------- */
+  function html(a, etat, ctx) {
+    ctx = ctx || {};
+    const B = typeof LABO_BILANS !== 'undefined' ? LABO_BILANS.calc(obj(obj(etat.labo).parcours), LABO_BILANS.ref(), ctx.niveau) : null;
+    const R = typeof LABO_BILANS !== 'undefined' ? LABO_BILANS.ref() : null;
+    const P = obj(obj(etat.labo).parcours), prog = obj(P.prog);
+    const EX = exercices(a, etat, R), T = tempsParties(a, etat);
+    const lim = Date.now() - 7 * JOUR, sem = EX.filter(x => +x.d >= lim);
+    const dePart = (L, k) => L.filter(x => x.p === k);
+    const t7 = Object.entries(T).filter(([k]) => new Date(k + 'T12:00') >= lim).reduce((s, [, v]) => s + v.reduce((p, q) => p + q, 0), 0);
+    const tTot = Object.values(T).reduce((s, v) => s + v.reduce((p, q) => p + q, 0), 0);
+    const jours = new Set(Object.keys(T).concat(EX.map(x => cleJour(x.d))));
+    const j7 = [...jours].filter(k => new Date(k + 'T12:00') >= lim).length;
+    const premier = [...jours].sort()[0];
+
+    /* --- Parcours --- */
+    const main = B ? B.main : 'n' + (ctx.niveau || '6'), RP = R && R.p[main];
+    const etFaites = RP ? RP.s.filter(s => (prog[main + ':' + s.id] || {}).done).length : 0, etTot = RP ? RP.s.length : 0;
+    const scP = Object.entries(prog).filter(([k, x]) => !/:[cd]$/.test(k) && x && x.done && x.total).map(([, x]) => x.score / x.total * 100);
+    const dg = obj(P.diag)[main];
+    /* --- Approfondissement --- */
+    const AP = Object.entries(prog).filter(([k, x]) => /:[cd]$/.test(k) && x && x.total);
+    const defis = AP.filter(([k]) => /:d$/.test(k)).length;
+    /* --- Entrainements --- */
+    const lots = Object.values(a.lots).filter(l => l.valides);
+    const meilleur = lots.slice().sort((p, q) => q.best - p.best || q.valides - p.valides)[0];
+    /* --- Ceintures --- */
+    const C = obj(obj(etat.labo).ceintures);
+    const obt = Object.entries(C).filter(([, s]) => s && (s.etat === 'reussie' || s.etat === 'validee')).map(([id, s]) => Object.assign({ id, s }, ceinture(id)));
+    const haute = obt.slice().sort((p, q) => q.rang - p.rang)[0];
+    const aValider = obt.filter(c => c.s.etat === 'reussie').length;
+    const essais = dePart(EX, 'ceintures').length;
+
+    const plus = k => { const n = dePart(sem, k).length; return n ? `+${n} cette semaine` : 'rien cette semaine'; };
+    const carte = (k, val, sous, barre, lignes, lien, href) => `<div class="mb-part" style="--pc:var(--m-${k});--ps:var(--m-${k}-soft)">
+<div class="mb-ph"><span class="mb-pt">${NOMPART[k]}</span><span class="mb-sem${dePart(sem, k).length ? '' : ' zero'}">${plus(k)}</span></div>
+<b class="mb-pv">${val}</b><span class="mb-ps">${sous}</span>${barre != null ? `<span class="mb-bar" aria-hidden="true"><span style="width:${Math.max(2, barre)}%"></span></span>` : ''}
+<ul>${lignes.filter(Boolean).map(l => `<li>${l}</li>`).join('')}</ul><a class="mb-go" href="${href}">${lien}</a></div>`;
+    const cartes = `<h3 class="mb-h">Mes quatre parties du Labo</h3><div class="mb-parts">
+${carte('parcours', `${etFaites}${NNB}/${NNB}${etTot}`, `étape${etTot > 1 ? 's' : ''} terminée${etTot > 1 ? 's' : ''}${B && B.mainT ? ' · ' + esc(B.mainT.replace(/^Parcours /, 'parcours ')) : ''}`, etTot ? Math.round(etFaites / etTot * 100) : 0,
+  [scP.length ? `Réussite${NB}: <b>${pc(moy(scP))}</b>` : '', dg && dg.date ? `Diagnostic d’entrée fait le ${esc(dg.date)}` : `<a href="#diag-${esc(main)}">Fais le diagnostic</a> pour savoir par où commencer.`],
+  etFaites ? 'Continuer le parcours' : 'Commencer le parcours', '#parcours-' + main)}
+${carte('approfondissement', AP.length, `série${AP.length > 1 ? 's' : ''} faite${AP.length > 1 ? 's' : ''}`, null,
+  AP.length ? [`${pl(defis, 'défi')} et ${pl(AP.length - defis, 'consolidation')}`, `Réussite${NB}: <b>${pc(moy(AP.map(([, x]) => x.score / x.total * 100)))}</b>`] : [`Deux séries par étape${NB}: une pour consolider, une pour aller plus loin.`],
+  'Voir les séries conseillées', '#approfondissement')}
+${carte('entrainements', a.valides.length, `série${a.valides.length > 1 ? 's' : ''} de flashcards${lots.length ? ', sur ' + pl(lots.length, 'lot') : ''}`, null,
+  a.valides.length ? [`Réussite${NB}: <b>${pc(a.reussite)}</b>`, meilleur ? `Ton meilleur lot${NB}: ${esc(meilleur.nom)} (${meilleur.best}${NNB}%)` : ''] : ['Les flashcards, pour acquérir les réflexes.'],
+  'Voir les lots conseillés', '#entrainements')}
+${carte('ceintures', obt.length, `ceinture${obt.length > 1 ? 's' : ''} obtenue${obt.length > 1 ? 's' : ''}`, null,
+  [haute ? `La plus haute${NB}: ${esc(haute.nom)} en ${esc(ECH[haute.ech] || haute.ech)}` : essais ? '' : 'Chaque ceinture réussie te fait monter d’un cran.', essais ? pl(essais, 'essai compté', 'essais comptés') : '', aValider ? `${aValider} à faire valider par M.${NB}Lesage` : ''],
+  'Passer une ceinture', '#ceintures')}
+</div>`;
+
+    /* --- plan : une activité par partie --- */
+    const PL = [];
+    const bp = B ? B.plan : [];
+    const p1 = bp.find(x => !/^#serie-/.test(x.href)); if (p1) PL.push(['parcours', p1.t, p1.why, p1.href, p1.min]);
+    const a1 = bp.find(x => /^#serie-/.test(x.href)); if (a1) PL.push(['approfondissement', a1.t, a1.why, a1.href, a1.min]);
+    else if (ctx.appro) PL.push(['approfondissement', ctx.appro.t, ctx.appro.why, ctx.appro.href, 10]);
+    if (ctx.lot) { const l = a.lots[ctx.lot.id]; PL.push(['entrainements', 'Lot «' + NB + ctx.lot.nom + NB + '»', (ctx.lot.conseille ? 'conseillé par ton parcours' : 'un lot de ton niveau') + (l && l.dernier != null ? `, dernière série à ${l.dernier}${NNB}%` : ''), ctx.lot.href, 10]); }
+    if (ctx.ceinture) PL.push(['ceintures', 'Ceinture ' + ctx.ceinture.nom, haute ? `tu as déjà la ${haute.nom} en ${ECH[haute.ech] || haute.ech}` : 'ta première ceinture', ctx.ceinture.href, 10]);
+    const tot = PL.reduce((s, x) => s + x[4], 0);
+    const plan = `<section class="card bl-sec bl-plan mb-plan-c"><h3>Pour ton prochain entrainement</h3>${PL.length ? `<p class="small muted">Environ ${tot}${NNB}minutes, une activité dans chaque partie du Labo. Commence par celle que tu veux.</p>
+<ol class="mb-plan">${PL.map(([k, t, w, h, m]) => `<li style="--pc:var(--m-${k});--ps:var(--m-${k}-soft)"><span><span class="mb-tag">${NOMPART[k]}</span> <a href="${h}">${nb(t)}</a><span class="small muted"> · ${nb(w)}</span></span><span class="mb-min">${m}${NNB}min</span></li>`).join('')}</ol>` : '<p class="small muted">Tout est fait. Bravo' + NB + '!</p>'}</section>`;
+
+    /* --- mot de la semaine --- */
+    const nbParts = new Set(sem.map(x => x.p)).size;
+    const rec = EX.slice(-10), av = EX.slice(-20, -10);
+    const tend = rec.length >= 5 && av.length >= 5 ? moy(rec.map(x => x.pct)) - moy(av.map(x => x.pct)) : null;
+    const go = PL[0] ? `<a href="${PL[0][3]}">${nb(PL[0][1])}</a>` : '<a href="#parcours">ton parcours</a>';
+    const bravo = !EX.length && !tTot ? `<b>Bienvenue dans tes bilans${NB}!</b> Ils se rempliront dès ton premier exercice, dans n’importe quelle partie du Labo. Pour commencer${NB}: ${go}.`
+      : !sem.length && !t7 ? `<b>Tu n’as pas travaillé dans le Labo ces 7 derniers jours.</b> Dix minutes suffisent pour reprendre${NB}: ${go}.`
+      : `<b>Cette semaine, tu as travaillé ${duree(t7)} sur ${pl(j7, 'jour')}.</b> Tu as terminé ${pl(sem.length, 'exercice')}${nbParts === 4 ? ', dans les quatre parties du Labo' : nbParts > 1 ? `, dans ${nbParts} parties du Labo` : sem.length ? ' en ' + NOMPART[sem[0].p] : ''}. ${tend != null && tend >= 5 ? 'Tes résultats progressent' + NB + ': bravo' + NB + '!' : 'Continue comme ça' + NB + '!'}`;
+
+    /* --- tuiles --- */
+    const tuile = (lbl, val, sous) => `<div class="tb-tuile"><span class="tb-tl">${lbl}</span><b class="tb-tv">${val}</b>${sous ? `<span class="tb-ts">${sous}</span>` : ''}</div>`;
+    const detail = [[dePart(EX, 'parcours').length, 'étape'], [dePart(EX, 'approfondissement').length, 'série d’approfondissement', 'séries d’approfondissement'], [dePart(EX, 'entrainements').length, 'série de flashcards', 'séries de flashcards'], [essais, 'essai de ceinture', 'essais de ceinture']].filter(x => x[0]).map(x => pl(...x)).join(', ');
+    const tuiles = `<div class="tb-tuiles mb-tuiles">${tuile('Temps de travail', tTot ? duree(tTot) : '–', `${duree(t7)} ces 7 derniers jours`)}${tuile('Jours de travail', jours.size, premier ? 'depuis le ' + frD(new Date(premier + 'T12:00')) : '')}${tuile('Exercices terminés', EX.length, detail)}${tuile('Réussite', pc(moy(EX.map(x => x.pct))), tend == null ? 'sur tous tes exercices' : `${tend > 0 ? '+' : tend < 0 ? '−' : ''}${Math.abs(tend)} points sur tes 10 derniers exercices`)}</div>`;
+
+    /* --- Ma progression (filtrable par partie) --- */
+    const prog2 = `<section class="card bl-sec mb-prog" data-f="tout"><h3>Ma progression</h3><p class="small muted">Chaque point est un exercice terminé${NB}: étape, série d’approfondissement, série de flashcards ou essai de ceinture (survol${NB}: quoi, quand, score). La ligne suit la moyenne de tes cinq derniers exercices. Les séries de flashcards faites trop vite ne comptent pas.</p>
+${legende(true)}<div class="mb-c" data-c="tout">${courbe(EX, true)}</div>${PARTS.map(([k]) => `<div class="mb-c" data-c="${k}" hidden>${courbe(dePart(EX, k))}</div>`).join('')}</section>`;
+    const tps = `<section class="card bl-sec"><h3>Mon temps de travail</h3><p class="small muted">Minutes par semaine, partie par partie, sur les douze dernières semaines.</p>${legende(false)}${histoParties(T)}</section>`;
+
+    /* --- détail par partie --- */
+    const tab = (k, contenu) => `<div class="mb-det" data-t="${k}"${k === 'parcours' ? '' : ' hidden'}>${contenu}</div>`;
+    const detP = B ? LABO_BILANS.html(B, { seul: ['doms', 'notions', 'diags'] }) + `<p class="small muted">Tes erreurs qui reviennent souvent sont dans <a href="#erreurs">Mes erreurs</a>, avec le mémo qui explique la règle.</p>` : '';
+    const detA = AP.length ? `<div class="tw"><table class="bl-tab"><thead><tr><th>Date</th><th>Étape</th><th>Série</th><th>Meilleur score</th><th></th></tr></thead><tbody>${AP.map(([k, x]) => ({ k, x, e: etapeDe(R, k), d: deFr(x.date) })).sort((p, q) => (q.d || 0) - (p.d || 0)).map(({ k, x, e }) =>
+      `<tr><td>${esc(x.date || '')}</td><td>${esc(e ? e.t : k)} <span class="small muted">(${esc(LABO_BILANS.NOMP[e && e.pid] || '')})</span></td><td>${e && e.serie === 'd' ? 'défi' : 'consolidation'}</td><td class="n">${x.score}/${x.total} <span class="muted small">(${Math.round(x.score / x.total * 100)}${NNB}%)</span></td><td>${e && e.i >= 0 ? `<a href="#serie-${esc(e.pid)}-${e.i}-${e.serie}">Refaire</a>` : ''}</td></tr>`).join('')}</tbody></table></div>`
+      : `<p class="small muted">Aucune série pour l’instant. Les séries conseillées pour toi sont dans <a href="#approfondissement">Approfondissement</a>.</p>`;
+    const detE = lots.length ? `<div class="tw"><table class="bl-tab"><thead><tr><th>Lot</th><th>Séries</th><th>Première</th><th>Dernière</th><th>Meilleure</th><th>Dernière fois</th></tr></thead><tbody>${lots.sort((p, q) => q.series[q.series.length - 1].d - p.series[p.series.length - 1].d).map(l =>
+      `<tr><td>${ctx.lienLot ? `<a href="${esc(ctx.lienLot(l.id))}">${esc(l.nom)}</a>` : esc(l.nom)}</td><td class="n">${l.valides}</td><td class="n">${l.premier}${NNB}%</td><td class="n">${l.dernier}${NNB}%</td><td class="n"><b>${l.best}${NNB}%</b></td><td>${esc(l.date || '')}</td></tr>`).join('')}</tbody></table></div>`
+      : `<p class="small muted">Aucune série de flashcards pour l’instant. Les lots conseillés sont en haut des <a href="#entrainements">Entrainements</a>.</p>`;
+    const CL = Object.entries(C).filter(([id, s]) => s && !id.startsWith('__') && (s.etat || (s.hist && s.hist.length) || s.essais)).map(([id, s]) => Object.assign({ id, s }, ceinture(id))).sort((p, q) => p.ech.localeCompare(q.ech) || q.rang - p.rang);
+    const detC = CL.length ? `<div class="tw"><table class="bl-tab"><thead><tr><th>Ceinture</th><th>Essais</th><th>Meilleur score</th><th>État</th></tr></thead><tbody>${CL.map(c => { const H = Array.isArray(c.s.hist) ? c.s.hist : [], best = H.reduce((m, h) => h.n && h.sc / h.n > m.v ? { v: h.sc / h.n, t: `${h.sc}/${h.n}` } : m, { v: -1, t: c.s.score != null ? `${c.s.score}/${c.s.total}` : '–' });
+      return `<tr><td><a href="#ceinture-${esc(c.id)}">${esc(c.long.replace(/^Ceinture /, ''))}</a></td><td class="n">${H.length || c.s.essais || 1}</td><td class="n">${esc(best.t)}</td><td>${c.s.etat === 'validee' ? 'validée par M.' + NB + 'Lesage' : c.s.etat === 'reussie' ? `réussie le ${esc(c.s.date || '')}, <b>à faire valider</b>` : 'pas encore réussie'}</td></tr>`; }).join('')}</tbody></table></div>`
+      : `<p class="small muted">Aucun essai pour l’instant. Choisis ta première ceinture dans <a href="#ceintures">Ceintures</a>.</p>`;
+    const det = `<section class="card bl-sec mb-detail"><h3>Le détail, partie par partie</h3>
+<nav class="fcp-bar mb-ong" aria-label="Choisir une partie">${PARTS.map(([k, n], i) => `<a href="#bilans" data-mb-tab="${k}"${i ? '' : ' aria-current="page"'}>${n}</a>`).join('')}</nav>
+${tab('parcours', detP)}${tab('approfondissement', detA)}${tab('entrainements', detE)}${tab('ceintures', detC)}</section>`;
+
+    return `<div class="mes-bilans"><section class="card bl-sec mb-bravo"><p>${bravo}</p></section>${cartes}${plan}${tuiles}${prog2}${tps}${det}</div>`;
+  }
+
+  /* onglets du détail et filtre de « Ma progression » */
+  function lier(z) {
+    if (!z || z.dataset.mbLie) return; z.dataset.mbLie = '1';
+    z.addEventListener('click', ev => {
+      const f = ev.target.closest('[data-mb-f]');
+      if (f) { const s = f.closest('.mb-prog'), k = f.dataset.mbF; s.dataset.f = k;
+        s.querySelectorAll('[data-mb-f]').forEach(b => { const on = b === f; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        s.querySelectorAll('.mb-c').forEach(c => { c.hidden = c.dataset.c !== k; }); return; }
+      const t = ev.target.closest('[data-mb-tab]');
+      if (t) { ev.preventDefault(); const s = t.closest('.mb-detail'), k = t.dataset.mbTab;
+        s.querySelectorAll('[data-mb-tab]').forEach(a => { if (a === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+        s.querySelectorAll('.mb-det').forEach(d => { d.hidden = d.dataset.t !== k; });
+        try { sessionStorage.setItem('labo.mb.tab', k); } catch (e) { } }
+    });
+    let k = null; try { k = sessionStorage.getItem('labo.mb.tab'); } catch (e) { }
+    const a = k && z.querySelector(`[data-mb-tab="${k}"]`); if (a) a.click();
+  }
+  return { html, lier, exercices, tempsParties };
+})();
+
+;
+/* ====================================================================
    Sauvegarde en ligne (version Netlify seulement : window.LABO_API).
    Page du Laboratoire : écran d'arrivée (identifiant = prénom, et code secret ; plus de code de classe depuis le 04/12/2026),
    puis envoi de la progression à chaque enregistrement. Page des flashcards :
@@ -35843,11 +36143,27 @@ ${n > 1 ? `<div class="bg-notif-l">${bgAffiches.slice(-4).reverse().map(x => `<d
   /* ---------- « Mes bilans » (lot 6, 23/11/2026) ----------
      Le code secret est demandé dès la connexion (23/11/2026) : la page s'affiche directement pour l'élève connecté, avec un lien
      pour changer son code (ancien code + nouveau). Sans compte : résultats de cet ordinateur. Contenu calculé par bilans.js. */
+  /* page refaite le 06/12/2026 (Augustin) : les quatre parties du Labo à égalité, calcul et affichage dans mes-bilans.js */
+  let JOURNAL = null;
+  function bilansPage() {
+    const L = lire(KL) || {}, etat = etatLocal();
+    if (typeof LABO_MB === 'undefined' || typeof LABO_TDB === 'undefined') return LABO.bilansHTML();
+    try {
+      const a = LABO_TDB.analyse({ journal: JOURNAL || [], etat, bilans: [] }, { BAR: {}, niv: L.niveau || '6' }, {});
+      const LC = LABO.lotsConseillesNiveau ? LABO.lotsConseillesNiveau() : { entr: [], conseilles: [] };
+      const lot = LC.entr.find(d => LC.conseilles.includes(d.id)) || LC.entr[0];
+      const pc = window.CEINT && CEINT.prochaine ? CEINT.prochaine(L.niveau || '6') : null;
+      const ap = window.PARC2 && PARC2.approAccueil ? (PARC2.approAccueil(L.niveau || '6') || [])[0] : null;
+      return LABO_MB.html(a, etat, { niveau: L.niveau || '6', lienLot: LABO.lienLot,
+        lot: lot ? { id: lot.id, nom: lot.nom, href: LABO.lienLot(lot.id), conseille: LC.conseilles.includes(lot.id) } : null,
+        ceinture: pc ? { nom: pc.nomComplet, href: '#ceinture-' + pc.id } : null,
+        appro: ap ? { href: ap[0], t: `${ap[2]} «${NB}${String(ap[1]).replace(/<[^>]+>/g, '')}${NB}»`, why: ap[3] ? 'conseillée d’après ton parcours' : 'pour consolider ce que tu as appris' } : null });
+    } catch (e) { console.error(e); return LABO.bilansHTML(); }
+  }
   function bilansAfficher(z, m) {
-    const prog = z.querySelector('#bl-prog');
-    z.innerHTML = (m ? `<p class="small bl-msg-ok" role="status">${esc(m)}</p>` : '') + LABO.bilansHTML()
+    z.innerHTML = (m ? `<p class="small bl-msg-ok" role="status">${esc(m)}</p>` : '') + bilansPage()
       + (compte ? `<p class="small bl-outils"><a href="#" data-bl="changer">Changer mon code secret</a></p>` : '');
-    const p = z.querySelector('.bl-plan'); if (prog && p) p.after(prog);
+    delete z.dataset.mbLie; if (typeof LABO_MB !== 'undefined') LABO_MB.lier(z);
   }
   function bilansForm(z, m) {
     const champ = (id, lib) => `<label class="field">${lib}<input id="${id}" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></label>`;
@@ -35866,28 +36182,20 @@ ${champ('bl-old', 'Code actuel')}${champ('bl-pin', 'Nouveau code')}${champ('bl-p
     try { await appel('changer-code', { jeton: compte.jeton, ancien: a, code: c }); bilansAfficher(z, 'Ton code secret est changé. Retiens-le bien.'); }
     catch (err) { if (err.status === 401) return deconnexion(true); msg(err.status ? err.message : 'Pas de connexion à Internet. Réessaie.'); }
   }
-  function remplirBilans() {
+  async function remplirBilans() {
     const z = document.getElementById('mes-bilans'); if (!z || z.dataset.pret) return;
     z.dataset.pret = '1';
-    if (!compte) { z.innerHTML = '<p class="small muted">Tu n’es pas connecté' + NB + ': voici les résultats enregistrés sur cet ordinateur.</p>' + LABO.bilansHTML(); return; }
+    if (!compte) { JOURNAL = []; z.innerHTML = '<p class="small muted">Tu n’es pas connecté' + NB + ': voici les résultats enregistrés sur cet ordinateur.</p>' + bilansPage(); if (typeof LABO_MB !== 'undefined') LABO_MB.lier(z); return; }
     z.addEventListener('submit', ev => { const f = ev.target.closest('form[data-bl-form]'); if (!f) return; ev.preventDefault(); bilansEnvoi(z, f); });
     z.addEventListener('click', ev => {
       const a = ev.target.closest('[data-bl]'); if (!a) return; ev.preventDefault();
       if (a.dataset.bl === 'changer') return bilansForm(z);
       if (a.dataset.bl === 'annuler') return bilansAfficher(z);
     });
-    bilansAfficher(z);
-    progressionEleve();
-  }
-  /* « Ma progression » et « Mon temps de travail » (Augustin, 23/11/2026) : calculés comme dans la fiche élève (tdb.js), à partir du journal */
-  async function progressionEleve() {
-    if (typeof LABO_TDB === 'undefined') return;
-    let d; try { d = await appel('journal', { jeton: compte.jeton }); } catch (err) { if (err.status === 401) deconnexion(true); return; }
-    const z = document.getElementById('mes-bilans'), p = z && z.querySelector('.bl-plan'); if (!p) return;
-    try {
-      const L = lire(KL) || {}, a = LABO_TDB.analyse({ journal: d.journal || [], etat: etatLocal(), bilans: [] }, { BAR: {}, niv: L.niveau || '6' }, {});
-      p.insertAdjacentHTML('afterend', `<div class="bl-prog" id="bl-prog">${LABO_TDB.vueEleve(a)}</div>`);
-    } catch (e) { }
+    /* le journal du serveur donne chaque exercice avec sa date (« Ma progression », temps par partie) */
+    try { const d = await appel('journal', { jeton: compte.jeton }); JOURNAL = d.journal || []; }
+    catch (err) { if (err.status === 401) return deconnexion(true); JOURNAL = []; }
+    if (document.body.contains(z)) bilansAfficher(z);
   }
   /* ---------- démarrage ---------- */
   /* lot D2 : travail assigné par le professeur, montré en tête de l’accueil et dans le choix du chemin de l’étape */

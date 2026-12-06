@@ -952,6 +952,35 @@ html.dys .calli-defi{border-style:solid}
   @page{size:A4;margin:12mm 15mm}
 }
 .plan+.calli-carte{margin-top:18px}
+/* « Mes bilans » refait (06/12/2026) : les quatre parties du Labo à égalité (serveur/mes-bilans.js) */
+.mes-bilans{display:grid;gap:16px}
+.mb-bravo{border-left:5px solid var(--m-entrainements)}.mb-bravo p{margin:0;font-size:1.05rem;line-height:1.5}
+.mb-h{margin:8px 0 -4px;font-size:1.1rem}
+.mb-parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:960px){.mb-parts{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:520px){.mb-parts{grid-template-columns:minmax(0,1fr)}}
+.mb-part{min-width:0;display:flex;flex-direction:column;gap:3px;padding:14px 16px;border-radius:var(--r,14px);border:1px solid var(--line);border-top:5px solid var(--pc);background:var(--sheet)}
+.mb-ph{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.mb-pt{font-weight:700;color:var(--pc)}
+.mb-sem{font-size:.78rem;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--ps);color:var(--pc);white-space:nowrap}.mb-sem.zero{background:none;color:var(--muted);font-weight:500}
+.mb-pv{font-size:1.9rem;line-height:1.1;margin-top:4px}.mb-ps{font-size:.88rem;color:var(--muted)}
+.mb-bar{height:8px;border-radius:9px;background:var(--ps);margin:6px 0 2px;overflow:hidden}.mb-bar span{display:block;height:100%;background:var(--pc);border-radius:9px}
+.mb-part ul{list-style:none;padding:0;margin:6px 0 8px;font-size:.88rem;display:grid;gap:3px}
+.mb-go{margin-top:auto;font-weight:600;color:var(--pc)}
+.mb-plan{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.mb-plan li{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:8px 12px;border-radius:10px;border-left:4px solid var(--pc);background:var(--ps)}
+.mb-plan-c .mb-plan li{padding-right:12px}
+.mb-tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--pc);margin-right:4px}
+.mb-min{font-size:.85rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.mb-leg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}
+.mb-leg span,.mb-leg button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.85rem;padding:3px 10px;border:1px solid var(--line);border-radius:99px;background:var(--sheet);color:inherit}
+.mb-leg button{cursor:pointer}.mb-leg button.on{border-color:var(--pc,var(--ink));box-shadow:inset 0 0 0 1px var(--pc,var(--ink));font-weight:600}
+.mb-leg i{width:10px;height:10px;border-radius:50%;background:var(--pc)}.mb-leg i.los{border-radius:2px;transform:rotate(45deg)}
+.mb-m{fill:var(--pc);stroke:var(--sheet);stroke-width:1.5}
+.mb-pt:focus .mb-m,.mb-pt:hover .mb-m{stroke:var(--ink);stroke-width:2}
+.mb-peu{margin:12px 0 4px}
+.mb-ong{margin:8px 0 12px}
+.mb-det .bl-sec{border:0;padding:0;margin:0 0 16px;background:none;box-shadow:none}.mb-det .bl-sec h3{font-size:1rem}
+.mb-det .bilans{display:block}
+html.dys .mb-parts{grid-template-columns:minmax(0,1fr)!important}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
@@ -1997,6 +2026,7 @@ const CONSEILS = {
     });
     if (la.calli || lb.calli) labo.calli = calli(la.calli, lb.calli);
     if (la.exercices || lb.exercices) labo.exercices = exos(la.exercices, lb.exercices);
+    if (la.tempsC || lb.tempsC) labo.tempsC = maxi(la.tempsC, lb.tempsC); /* chronomètre des ceintures (06/12/2026) */
     const fc = Object.assign({}, fa, fb, { res: res(fa.res, fb.res) });
     if (fa.test && (!fb.test || jour(fa.test.date) > jour(fb.test.date))) fc.test = fa.test; /* le test le plus récent */
     return { labo, fc };
@@ -2770,7 +2800,7 @@ window.LABO_BILANS_REF={"p":{"n6":{"t":"Parcours 6ᵉ","s":[{"id":"6-P1","t":"Ve
     const lien = (href, txt) => prof ? txt : `<a href="${href}">${txt}</a>`;
     const T = prof ? { dom: 'Réussite par domaine', no: 'Notions', er: 'Erreurs récurrentes', dg: 'Diagnostics', pl: 'Pour son prochain entrainement' }
       : { dom: 'Ma réussite par domaine', no: 'Mes notions', er: 'Mes erreurs récurrentes', dg: 'Mes diagnostics', pl: 'Pour ton prochain entrainement' };
-    if (B.vide) return `<div class="card bl-vide"><p>${prof ? 'Pas encore de résultat dans les parcours.' : `Tu n’as pas encore de résultat dans les parcours. Commence par le ${lien('#diag-' + B.main, 'diagnostic de ton parcours')}${NB}: tes bilans se rempliront au fil de ton travail.`}</p></div>`;
+    if (B.vide && !o.seul) return `<div class="card bl-vide"><p>${prof ? 'Pas encore de résultat dans les parcours.' : `Tu n’as pas encore de résultat dans les parcours. Commence par le ${lien('#diag-' + B.main, 'diagnostic de ton parcours')}${NB}: tes bilans se rempliront au fil de ton travail.`}</p></div>`;
     const doms = `<section class="card bl-sec"><h3>${T.dom}</h3><p class="small muted">Moyenne des étapes terminées et des séries d’approfondissement${B.actifs.length > 1 ? ', tous parcours confondus' : ''}.</p>
       <ul class="bl-doms">${B.doms.map(d => `<li class="m-${d.cl}"><span class="bl-dn"><span class="mdot"></span>${esc(d.nom)}</span><span class="bl-dv">${barre(d.moy)}</span><span class="small muted bl-df">${d.faites}/${d.total} étape${d.total > 1 ? 's' : ''}</span></li>`).join('')}</ul></section>`;
     const nT = B.notions.acquis.length + B.notions.fragile.length + B.notions.travail.length;
@@ -2781,6 +2811,8 @@ window.LABO_BILANS_REF={"p":{"n6":{"t":"Parcours 6ᵉ","s":[{"id":"6-P1","t":"Ve
       : `<p class="small muted">${prof ? 'Aucun diagnostic.' : 'Aucun diagnostic pour l’instant.'}</p>`}</section>`;
     const tot = B.plan.reduce((a, x) => a + x.min, 0);
     const plan = `<section class="card bl-sec bl-plan"><h3>${T.pl}</h3>${B.plan.length ? `<p class="small muted">Environ ${tot}${NB}minutes${B.mainT ? ', ' + esc(B.mainT.replace(/^Parcours /, 'parcours ')) : ''}.</p><ol>${B.plan.map(x => `<li><span>${prof ? nb(x.t) : `<a href="${x.href}">${nb(x.t)}</a>`}<span class="small muted"> · ${nb(x.why)}</span></span><span class="bl-min">${x.min}${NB}min</span></li>`).join('')}</ol>` : `<p class="small muted">Tout est fait${NB}! ${prof ? '' : `Choisis un défi dans ${lien('#approfondissement', 'Approfondissement')}.`}</p>`}</section>`;
+    /* o.seul : seulement certaines sections (détail « Parcours » de la page Mes bilans refaite, serveur/mes-bilans.js) */
+    if (o.seul) { const S = { plan, doms, notions, erreurs, diags }; return `<div class="bilans">${o.seul.map(x => S[x] || '').join('')}</div>`; }
     return `<div class="bilans">${plan}${doms}${notions}${erreurs}${diags}</div>`;
   }
 
@@ -3202,6 +3234,9 @@ const LABO_TDB = (function () {
     /* temps chronométré dans les parcours et l’approfondissement (23/11/2026), par jour */
     let tempsParcours = 0;
     for (const [k, v] of Object.entries((((etat.labo || {}).parcours || {}).temps) || {})) { const s = +v || 0; if (!s || !/^\d{4}-\d\d-\d\d$/.test(k)) continue; tempsParcours += s; tempsTotal += s; tempsJour[k] = (tempsJour[k] || 0) + s; jours.add(k); }
+    /* temps chronométré dans les tests de ceinture (06/12/2026) */
+    let tempsCeintures = 0;
+    for (const [k, v] of Object.entries((etat.labo || {}).tempsC || {})) { const s = +v || 0; if (!s || !/^\d{4}-\d\d-\d\d$/.test(k)) continue; tempsCeintures += s; tempsTotal += s; tempsJour[k] = (tempsJour[k] || 0) + s; jours.add(k); }
     const valides = series.filter(s => !s.raison);
     const moyP = L => { const n = L.reduce((a, s) => a + s.n, 0); return n ? Math.round(L.reduce((a, s) => a + s.pct * s.n, 0) / n) : null; };
     const reussite = moyP(valides);
@@ -3269,7 +3304,7 @@ const LABO_TDB = (function () {
     const aValider = ceintures.filter(c => c.s.etat === 'reussie');
     if (aValider.length) V.push([0, 'award', `${aValider.length} ceinture${aValider.length > 1 ? 's' : ''} à valider`]);
     V.sort((a, b) => b[0] - a[0]);
-    return { chrono, x, J, series, valides, reussite, tendance, derniere, tempsTotal, tempsParcours, temps7, series7, jours: jours.size, tempsJour, lots, doms, testDoms, tests, test,
+    return { chrono, x, J, series, valides, reussite, tendance, derniere, tempsTotal, tempsParcours, tempsCeintures, temps7, series7, jours: jours.size, tempsJour, lots, doms, testDoms, tests, test,
       ceintures, hautes, etapes, exercices, lecons, badges: B, k, V, aValider };
   }
 

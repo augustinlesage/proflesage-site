@@ -187,6 +187,7 @@ function fusion($A, $B): array {
   /* chronomètre des parcours (23/11/2026) : secondes par étape et par jour, le plus grand des deux */
   $maxi = function ($a, $b) { $r = objA($a); foreach (objA($b) as $k => $v) if (!isset($r[$k]) || (float) $r[$k] < (float) $v) $r[$k] = (float) $v; return $r ?: new stdClass(); };
   $labo['parcours'] = array_merge($pa, $pb, ['prog' => $P ?: new stdClass(), 'diag' => (array_merge(objA($pa['diag'] ?? []), objA($pb['diag'] ?? [])) ?: new stdClass()), 'sortie' => (array_merge(objA($pa['sortie'] ?? []), objA($pb['sortie'] ?? [])) ?: new stdClass()), 'err' => $E ?: new stdClass(), 'diagH' => array_slice($H, -30), 'chrono' => $maxi($pa['chrono'] ?? [], $pb['chrono'] ?? []), 'temps' => $maxi($pa['temps'] ?? [], $pb['temps'] ?? []), 'textes' => (array_merge(objA($pa['textes'] ?? []), objA($pb['textes'] ?? [])) ?: new stdClass()), 'last' => $pb['last'] ?? ($pa['last'] ?? null)]);
+  if (isset($la['tempsC']) || isset($lb['tempsC'])) $labo['tempsC'] = $maxi($la['tempsC'] ?? [], $lb['tempsC'] ?? []); /* chronomètre des ceintures (06/12/2026) */
   foreach (['exercices', 'lecons'] as $k) if (isset($la[$k]) || isset($lb[$k])) { $r = objA($la[$k] ?? []);
     foreach (objA($lb[$k] ?? []) as $i => $s) { $v = $r[$i] ?? null; if (!$v || !(!empty(objA($v)['done']) && empty(objA($s)['done']))) $r[$i] = $s; }
     $labo[$k] = $r ?: new stdClass(); }
@@ -608,6 +609,7 @@ function prof(string $action, array $body): void {
         if (isset($F['res'])) $F['res'] = $filtre($F['res']);
         if ($du($F['test'] ?? null)) { unset($F['test']); $n++; }
         if (isset($L['ceintures'])) $L['ceintures'] = $filtre($L['ceintures']);
+        if (isset($L['tempsC']) && is_array($L['tempsC']) && isset($L['tempsC'][$cle])) { unset($L['tempsC'][$cle]); $n++; if (!$L['tempsC']) $L['tempsC'] = new stdClass(); }
         foreach (['exercices', 'lecons'] as $k) if (isset($L[$k])) $L[$k] = $filtre($L[$k]);
         if (isset($L['parcours']) && is_array($L['parcours'])) {
           $P = $L['parcours'];
