@@ -3740,8 +3740,8 @@ ${P.k === 'perso' ? `<label class="field">Du<input type="date" id="r-du" value="
   </div>
   <div class="row"><button class="btn" type="button" data-x="csv-notes">Télécharger le tableau (CSV)</button><button class="btn ghost" type="button" data-x="csv-ceintures">Détail des ceintures (CSV)</button><button class="btn ghost" type="button" data-x="recharger">Actualiser</button></div>
 </div>
-<div class="card tw p-table"><table><thead><tr><th>Prénom</th><th>Note /20</th><th>Dernière visite</th><th>Ceintures (période)</th>${ECH.map(([, n]) => `<th>${n}</th>`).join('')}<th>Lots de flashcards</th><th>Réussite flashcards</th><th>Étapes de parcours</th></tr></thead><tbody>
-${L.map(({ e, r, b }) => `<tr><th scope="row">${esc(e.prenom)}</th>${b ? `<td class="n"><b>${String(b.note).replace('.', ',')}</b></td><td>${fr(r.vu)}</td><td class="n">${b.comptees.length}</td>${ECH.map(([k]) => `<td>${b.haut[k] ? esc(b.haut[k].nom) : ''}</td>`).join('')}<td class="n">${b.lots.length}</td><td class="n">${b.moy == null ? '' : b.moy + ' %'}</td><td class="n">${b.prog}</td>` : `<td colspan="${ECH.length + 7}" class="muted">Pas encore connecté${e.prenom ? '' : ''}</td>`}</tr>`).join('')}
+<div class="card tw p-table"><table><thead><tr><th>Prénom</th><th>Note /20</th><th>Dernière visite</th><th>Ceintures (période)</th>${ECH.map(([, n]) => `<th>${n}</th>`).join('')}</tr></thead><tbody>
+${L.map(({ e, r, b }) => `<tr><th scope="row">${esc(e.prenom)}</th>${b ? `<td class="n"><b>${String(b.note).replace('.', ',')}</b></td><td>${fr(r.vu)}</td><td class="n">${b.comptees.length}</td>${ECH.map(([k]) => `<td>${b.haut[k] ? esc(b.haut[k].nom) : ''}</td>`).join('')}` : `<td colspan="${ECH.length + 3}" class="muted">Pas encore connecté${e.prenom ? '' : ''}</td>`}</tr>`).join('')}
 </tbody></table></div>`);
     const maj = () => { REG.per = $('#r-per').value; if ($('#r-du')) { REG.du = $('#r-du').value; REG.au = $('#r-au').value; } garderReg(); suivi(); };
     ['#r-per', '#r-du', '#r-au'].forEach(s => $(s) && $(s).addEventListener('change', maj));
@@ -3810,9 +3810,9 @@ ${ab.length ? `<p class="small"><b>Dans cette classe mais pas dans le Cahier${NB
   const periodeTxt = () => { const P = periode(); return (P.du ? 'du ' + P.du.split('-').reverse().join('/') : '') + (P.au ? ' au ' + P.au.split('-').reverse().join('/') : ''); };
   function csvNotes() {
     const c = CL.list.find(x => x.id === clSel); if (!c) return;
-    const t = [['Classe', 'Prénom', 'Dernière visite', 'Ceintures comptées', ...ECH.map(([, n]) => n + ' (plus haute)'), 'Lots de flashcards', 'Réussite flashcards (%)', 'Étapes de parcours', 'Test de positionnement', 'Note /20', 'Barème', 'Export du']];
+    const t = [['Classe', 'Prénom', 'Dernière visite', 'Ceintures comptées', ...ECH.map(([, n]) => n + ' (plus haute)'), 'Test de positionnement', 'Note /20', 'Barème', 'Export du']];
     const bar = `${REG.objectif} ceintures = 20/20${REG.validees ? ', validées seulement' : ''}${periodeTxt() ? ', ' + periodeTxt() : ''}`;
-    for (const { e, r, b } of lignes()) t.push(b ? [c.nom, e.prenom, fr(r.vu), b.comptees.length, ...ECH.map(([k]) => b.haut[k] ? b.haut[k].nom : ''), b.lots.length, b.moy == null ? '' : b.moy, b.prog, testTxt(b.test), String(b.note).replace('.', ','), bar, aujourdhui()]
+    for (const { e, r, b } of lignes()) t.push(b ? [c.nom, e.prenom, fr(r.vu), b.comptees.length, ...ECH.map(([k]) => b.haut[k] ? b.haut[k].nom : ''), testTxt(b.test), String(b.note).replace('.', ','), bar, aujourdhui()]
       : [c.nom, e.prenom, '', '', ...ECH.map(() => ''), '', '', '', '', '', bar, aujourdhui()]);
     telecharger(`Laboratoire - notes ${c.nom}.csv`, t);
   }
