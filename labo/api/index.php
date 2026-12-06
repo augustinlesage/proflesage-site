@@ -537,6 +537,11 @@ function prof(string $action, array $body): void {
   }
   if ($action === 'classes') repondre(classes());
   if ($action === 'reglages') repondre(majReglages($body));
+  if ($action === 'trimestres') { /* fins des trimestres par classe, d'après le dernier envoi du Cahier de suivi (06/12/2026) */
+    $K = lireJ('cahier-comport.json', []); $E = is_array($K['eleves'] ?? null) ? $K['eleves'] : []; $out = [];
+    foreach (classes()['list'] as $c) foreach (($c['eleves'] ?? []) as $e) { $t = $E[$e['id']]['trim'] ?? null; if (is_array($t) && !empty($t[0])) { $out[$c['id']] = $t; break; } }
+    repondre(['classes' => $out ?: new stdClass(), 'date' => $K['date'] ?? null]);
+  }
   if ($action === 'enregistrer-classes') {
     $list = $body['list'] ?? null; $ok = is_array($list);
     if ($ok) foreach ($list as $c) { if (!okId($c['id'] ?? null) || !is_string($c['nom'] ?? null) || !is_array($c['eleves'] ?? null)) { $ok = false; break; }
@@ -922,7 +927,9 @@ function comportPropre($k): ?array {
     if (!is_array($a)) continue; $txt = mb_substr(trim((string) ($a['txt'] ?? '')), 0, 200); if ($txt === '') continue;
     $al[] = ['lab' => mb_substr(trim((string) ($a['lab'] ?? '')), 0, 40), 'txt' => $txt, 'date' => $jour($a['date'] ?? ''), 'cls' => ($a['cls'] ?? '') === 'sun' ? 'sun' : 'red'];
   }
-  return ['notes' => $notes, 'passeport' => !empty($k['passeport']), 'hist' => $hist, 'alertes' => $al,
+  /* fins des trimestres 1 et 2 de la classe, réglées dans l'Accueil du Cahier (06/12/2026) : notes de ceintures par trimestre */
+  $tr = array_map($jour, array_slice(array_values(is_array($k['trim'] ?? null) ? $k['trim'] : []), 0, 2));
+  return ['notes' => $notes, 'passeport' => !empty($k['passeport']), 'hist' => $hist, 'alertes' => $al, 'trim' => $tr,
     'calc' => ['depart' => $num($c['depart'] ?? null, 0, 20), 'pt' => $num($c['pt'] ?? null, 0, 20), 'tampon' => $num($c['tampon'] ?? null, 0, 20), 'passeport' => $num($c['passeport'] ?? null, 0, 20)]];
 }
 /* Espace élève : badges du Laboratoire et des ceintures (calculés ici) + badges du Cahier */
