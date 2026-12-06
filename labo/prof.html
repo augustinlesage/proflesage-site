@@ -3617,7 +3617,7 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
   const deInput = v => v ? +v.replace(/-/g, '') : 0; /* yyyy-mm-dd → yyyymmdd */
   /* période de la note des ceintures (Augustin, 06/12/2026) : par défaut le trimestre en cours, avec les fins de trimestre
      réglées dans le Cahier de suivi (envoyées par son connecteur) ; sinon l'année scolaire, ou des dates choisies */
-  let TRIM = {};
+  let TRIM = {}, COMPO = {};
   const isoJ = d => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
   const lendemain = iso => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + 1); return isoJ(d); };
   function periode() {
@@ -3672,8 +3672,8 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
     });
   }
   async function charger() {
-    const [c, s, tr] = await Promise.all([appel('classes'), appel('suivi'), appel('trimestres').catch(() => ({ classes: {} }))]);
-    TRIM = tr.classes || {};
+    const [c, s, tr, co] = await Promise.all([appel('classes'), appel('suivi'), appel('trimestres').catch(() => ({ classes: {} })), appel('composition').catch(() => ({}))]);
+    TRIM = tr.classes || {}; COMPO = co || {};
     for (const k in BIL) delete BIL[k];
     CL = c; SUIVI = s.eleves; modif = false;
     if (!clSel || !CL.list.find(x => x.id === clSel)) clSel = (CL.list[0] || {}).id || '';
@@ -3753,6 +3753,7 @@ ${L.map(({ e, r, b }) => `<tr><th scope="row">${esc(e.prenom)}</th>${b ? `<td cl
 ${sousOnglets('gestion')}
 <p class="small muted p-ind">Les élèves se connectent avec leur <b>identifiant</b> (le prénom écrit ici) et leur code secret, sans code de classe. Le code de classe ne sert plus qu’à l’envoi d’un bilan depuis le site miroir des flashcards. Pour modifier une autre classe, choisis-la en haut de la page.</p>
 ${homonymesHTML()}
+${compoHTML(c)}
 <div class="card"><div class="p-row"><span><b>${c ? esc(c.nom) : ''}</b></span><button class="btn ghost" type="button" data-x="ajout-classe">+ Nouvelle classe</button></div></div>
 ${c ? `<div class="card p-classe">
   <div class="p-row"><label class="field">Nom de la classe<input id="c-nom" value="${esc(c.nom)}"></label>
@@ -3760,12 +3761,22 @@ ${c ? `<div class="card p-classe">
   <button class="btn ghost" type="button" data-x="code-auto">Proposer un code</button></div>
   <div class="tw"><table><thead><tr><th>Prénom = identifiant</th><th>Compte</th><th>Dernière visite</th><th></th></tr></thead><tbody>
   ${c.eleves.map((e, i) => { const r = recDe(c.id, e.id); return `<tr><td><input class="p-in" data-i="${i}" value="${esc(e.prenom)}"></td>
-    <td>${!r ? '<span class="muted">pas encore</span>' : r.bloque ? 'bloqué 10 min' : r.code ? 'actif, code secret créé' : 'actif'}</td><td>${r ? fr(r.vu) : ''}</td>
+    <td>${!r ? '<span class="muted">pas encore</span>' : r.bloque ? 'bloqué 10 min' : r.code ? 'actif, code secret créé' : 'actif'}${e.src === 'cahier' ? '<br><span class="small muted">ajouté par le Cahier</span>' : ''}</td><td>${r ? fr(r.vu) : ''}</td>
     <td><div class="p-acts">${r && r.bcode === 'perso' ? `<button class="btn ghost" type="button" data-x="reinit" data-el="${esc(e.id)}" title="Le code secret redevient la date de naissance (JJMM) envoyée par le Cahier de suivi">Code oublié</button>` : ''}${r ? `<button class="btn ghost danger" type="button" data-x="effacer" data-el="${esc(e.id)}">Effacer la progression</button>` : ''}<button class="btn ghost" type="button" data-x="retirer" data-i="${i}" title="Retirer de la liste">✕</button></div></td></tr>`; }).join('')}
   </tbody></table></div>
   <div class="p-row"><label class="field">Ajouter des élèves (un prénom par ligne)<textarea id="c-ajout" rows="3"></textarea></label><button class="btn ghost" type="button" data-x="ajouter">Ajouter</button></div>
   <div class="row"><button class="btn" type="button" data-x="enregistrer">Enregistrer les classes</button>${c.eleves.length === 0 ? '<button class="btn ghost danger" type="button" data-x="suppr-classe">Supprimer la classe</button>' : ''}</div>
 </div>` : '<p>Aucune classe.</p>'}`);
+  }
+  /* Composition des classes par le Cahier de suivi (Augustin, 06/12/2026) : le Cahier ajoute les classes et les élèves qui manquent,
+     ne retire jamais personne ; les élèves présents ici mais pas dans le Cahier (tutorat, départ) sont signalés. */
+  function compoHTML(c) {
+    const K = COMPO || {};
+    if (!K.date) return `<div class="card p-reg"><h3>Composition par le Cahier de suivi</h3><p class="small muted">Le Cahier n’a pas encore envoyé ses classes. Elles arrivent à sa prochaine ouverture, par le connecteur «${NB}Laboratoire${NB}»${NB}: il ajoute les classes et les élèves qui manquent ici, sans jamais en retirer.</p></div>`;
+    const aj = (K.ajouts || []).filter(a => !c || a.cl === c.id).slice(-8).reverse(), ab = (K.absents || []).filter(a => c && a.cl === c.id);
+    return `<div class="card p-reg"><h3>Composition par le Cahier de suivi</h3><p class="small muted">Dernier envoi du Cahier le ${fr(K.date)} à ${new Date(K.date).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }).replace(':', NB + 'h' + NB)}. Le Cahier ajoute les classes et les élèves qui manquent${NB}; il ne retire, ne renomme et ne déplace jamais personne. Tu peux donc ajouter ici un élève en tutorat, ou retirer un élève parti.</p>
+${aj.length ? `<p class="small"><b>Ajoutés par le Cahier${NB}:</b> ${aj.map(a => `${esc(a.prenom)} <span class="muted">(${a.le ? fr(a.le) : ''})</span>`).join(', ')}.</p>` : ''}
+${ab.length ? `<p class="small"><b>Dans cette classe mais pas dans le Cahier${NB}:</b> ${ab.map(a => esc(a.prenom)).join(', ')}. <span class="muted">Élève en tutorat${NB}: rien à faire. Élève parti${NB}: retire-le avec ✕ puis enregistre.</span></p>` : ''}</div>`;
   }
   /* Identifiants en double (04/12/2026) : même prénom dans deux classes, comparé comme le serveur (accents, majuscules, espaces et points ignorés).
      Le code secret départage les élèves, mais s’ils ont le même ou si l’un n’en a pas encore, aucun ne peut se connecter : on le signale. */
