@@ -1349,6 +1349,8 @@ body>.wrap{padding-top:0}
 .tb-part ul{list-style:none;margin:8px 0 0;padding:8px 0 0;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted);display:flex;flex-direction:column;gap:3px}
 .tb-part li b{color:var(--ink)}
 .tb-act{grid-template-columns:repeat(auto-fit,minmax(200px,260px));margin:10px 0 14px}
+.p-fc-sec+.p-fc-sec{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.p-fc-sec .p-row{margin-top:6px}
 
 </style>
 </head>
@@ -3947,12 +3949,26 @@ ${sousOnglets('gestion')}
 <div class="card p-reg"><h3>Cahier de suivi</h3><p class="small muted">Badges et ceintures de toutes les classes, pour le Cahier de suivi. Le connecteur évite l’import${NB}: une fois ajouté dans claude.ai, le Cahier relit les badges à chaque ouverture.</p>
 <div class="row"><button class="btn ghost" type="button" data-x="export-cahier">Badges pour le Cahier (JSON)</button><button class="btn ghost" type="button" data-x="mcp-adresse">Adresse du connecteur du Cahier</button></div><div id="p-mcp"></div></div>`);
   }
+  function flashReg(z, g) {
+    z.innerHTML = `<div class="p-fc-sec"><p class="p-sous-t">Lire la correction</p><p class="small muted">Après une réponse fausse (mauvais choix, mauvaise réponse écrite ou «${NB}Je ne sais pas${NB}»), la carte reste sur la correction avec le message «${NB}Il faut lire la correction.${NB}» avant de pouvoir passer à la suivante.</p>
+<div class="p-row"><label class="p-check"><input type="checkbox" id="f-lire"${g.lireCorrection !== false ? ' checked' : ''}> Bloquer la carte après une réponse fausse</label>
+<label class="field">Durée du blocage<span class="p-inline"><input type="number" id="f-sec" min="1" max="30" step="1" value="${esc(g.lireSec || 2)}"> secondes</span></label></div></div>
+<div class="p-fc-sec"><p class="p-sous-t">Écouter l’exemple</p><p class="small muted">Un bouton «${NB}Écouter${NB}» lit à voix haute l’exemple du recto (phrase, texte ou mot), avec la synthèse vocale de l’appareil. La réponse n’est jamais lue${NB}; un trou est lu comme un silence. Pour les dictées, le texte est lu en entier.</p>
+<label class="p-check"><input type="checkbox" id="f-ecoute"${g.ecoute !== false ? ' checked' : ''}> Afficher le bouton «${NB}Écouter${NB}» pendant les révisions</label></div>`;
+    const sauver = async () => {
+      const sec = Math.round(+$('#f-sec').value);
+      if (!(sec >= 1 && sec <= 30)) return flash('La durée doit être comprise entre 1 et 30' + NB + 'secondes.', true);
+      try { const r = await appel('reglages', { lireCorrection: $('#f-lire').checked, lireSec: sec, ecoute: $('#f-ecoute').checked }); flashReg(z, r); flash('Réglage enregistré pour tous les élèves.'); }
+      catch (err) { erreurAppel(err); }
+    };
+    ['#f-lire', '#f-sec', '#f-ecoute'].forEach(q => $(q).addEventListener('change', sauver));
+  }
   function reglages() {
     const perm = 'Notification' in window ? Notification.permission : 'absent';
     const etatNav = perm === 'absent' ? 'Ce navigateur ne propose pas de notifications.' : perm === 'denied' ? 'Les notifications sont bloquées pour ce site dans les réglages du navigateur.' : perm === 'granted' ? 'Autorisées sur cet ordinateur.' : 'Le navigateur demandera ton autorisation.';
     cadre(`<div class="page-h"><h2>Gestion</h2><p>Les classes et les comptes des élèves, la sauvegarde des données et les réglages de l’espace professeur.</p></div>
 ${sousOnglets('gestion')}
-<p class="small muted p-ind">Les barèmes et les notifications sont enregistrés sur cet ordinateur${NB}; les items de la fiche d’aide à la relecture, sur le serveur pour tous les élèves.</p>
+<p class="small muted p-ind">Les barèmes et les notifications sont enregistrés sur cet ordinateur${NB}; les réglages des flashcards et les items de la fiche d’aide à la relecture, sur le serveur pour tous les élèves.</p>
 <div class="card p-reg p-bareme"><h3>Barème de la note des ceintures</h3>
   <div class="p-row"><label class="field">20/20 pour<span class="p-inline"><input type="number" id="r-obj" min="1" max="200" value="${esc(REG.objectif)}"> ceintures</span></label>
   <label class="p-check"><input type="checkbox" id="r-val"${REG.validees ? ' checked' : ''}> Ne compter que les ceintures validées</label></div>
@@ -3981,11 +3997,14 @@ ${sousOnglets('gestion')}
     <div class="row"><button class="btn ghost" type="button" data-x="notif-test">Tester l’affichage</button></div>
   </fieldset>
 </div>
-<div class="card"><h3>Entrainements des élèves</h3><p class="small muted">Le blocage du verso après une réponse fausse («${NB}Il faut lire la correction${NB}») se règle dans les flashcards version prof, onglet Réglages.</p></div>
+<div class="card p-reg" id="p-fc-reg"><h3>Flashcards des élèves</h3><p class="small muted">Pour tous les élèves, dans les flashcards du Laboratoire. Ils ont le nouveau réglage à la prochaine ouverture d’un lot.</p><div id="p-fc-z"><p class="small muted">Chargement…</p></div></div>
 <div class="card" id="p-relec-items"><h3>Items de la fiche d’aide à la relecture</h3><div id="p-relec-z"><p class="small muted">Chargement…</p></div></div>`);
     $('#r-obj').addEventListener('change', e => { REG.objectif = +e.target.value || 10; garderReg(); flash('Barème enregistré.'); });
     $('#r-val').addEventListener('change', e => { REG.validees = e.target.checked; garderReg(); flash('Barème enregistré.'); });
     document.querySelectorAll('[data-bar]').forEach(i => i.addEventListener('change', () => { const v = parseFloat(String(i.value).replace(',', '.')); if (!isNaN(v)) { BAR[i.dataset.bar] = v; garderBar(); flash('Barème enregistré.'); } }));
+    /* réglages des flashcards des élèves (serveur, reglages.json), rapatriés de l'appli flashcards prof (Augustin, 06/12/2026) */
+    const fz = $('#p-fc-z');
+    if (fz) appel('reglages').then(g => { if (document.body.contains(fz)) flashReg(fz, g); }).catch(() => { fz.innerHTML = '<p class="small">Réglages indisponibles pour le moment.</p>'; });
     /* « Mes erreurs » : texte des items modifiable, enregistré sur le serveur pour tous les élèves (Augustin, 06/12/2026) */
     const z = $('#p-relec-z');
     if (z && typeof LABO_RELEC !== 'undefined') appel('relecture-items').then(d => { if (document.body.contains(z)) LABO_RELEC.editeur(z, { cat: d.cat, sauver: c => appel('relecture-items-sauver', { cat: c }).then(x => x.cat) }); })
