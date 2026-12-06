@@ -1441,6 +1441,12 @@ body>.wrap{padding-top:0}
 .fcp-bar a.p-synth-ong{font-weight:700;color:var(--icon);position:relative;margin-right:9px}
 .fcp-bar a.p-synth-ong::after{content:'';position:absolute;right:-7px;top:20%;bottom:20%;width:1px;background:var(--clay)}
 .fcp-bar a.p-synth-ong[aria-current="page"]{color:var(--sheet);background:var(--acc);border-color:var(--acc)}
+/* Tableau de bord de la classe (06/12/2026) : la vue « Mes bilans » de l'élève, à l'échelle de la classe */
+.mb-classe .mb-h-s{margin:-6px 0 10px}
+.mb-classe .mb-h4{margin:18px 0 6px;font-size:.95rem}
+.mb-classe .mb-det>.mb-h4:first-child,.mb-classe .tb-err-nu .mb-h4{margin-top:6px}
+.mb-classe .tb-svg+.tb-svg{margin-top:14px}
+.p-vers-tdb{margin-top:4px}
 
 </style>
 </head>
@@ -1456,7 +1462,7 @@ body>.wrap{padding-top:0}
       <button class="theme" id="theme" type="button" aria-label="Changer de thème" title="Mode clair ou sombre"></button>
     </div>
     <div class="top-right">
-      <nav class="tabs" aria-label="Rubriques de l’espace professeur" id="p-tabs" hidden><a href="#" data-o="afaire">À faire<span class="p-nb" hidden></span></a><a href="#" data-o="eleves">Élèves</a><a href="#" data-o="travail">Travail donné</a><a href="#" data-o="notes">Notes</a><a href="#" data-o="gestion">Gestion</a></nav>
+      <nav class="tabs" aria-label="Rubriques de l’espace professeur" id="p-tabs" hidden><a href="#" data-o="afaire">À faire<span class="p-nb" hidden></span></a><a href="#" data-o="tdb">Tableau de bord</a><a href="#" data-o="eleves">Élèves</a><a href="#" data-o="travail">Travail donné</a><a href="#" data-o="notes">Notes</a><a href="#" data-o="gestion">Gestion</a></nav>
     </div>
   </header>
   <p class="p-msg" id="p-msg" role="status"></p>
@@ -3440,7 +3446,7 @@ ${part('ceintures', 'Ceintures', C.r, `ceinture${C.r > 1 ? 's' : ''} réussie${C
     const AV = L.flatMap(x => x.a ? x.a.aValider.map(v => ({ e: x.e, v })) : []).sort((p, q) => (q.v.s.date || '').split('/').reverse().join('').localeCompare((p.v.s.date || '').split('/').reverse().join('')));
     const EN = envoisRecents(L, noms), MAXE = 12;
     ctx.badge(AV.length);
-    ctx.cadre(`<div class="page-h"><h2>À faire</h2><p>Ce qui attend une action de ta part, puis l’activité de la classe. Clique sur un prénom pour ouvrir la fiche de l’élève.</p></div>
+    ctx.cadre(`<div class="page-h"><h2>À faire</h2><p>Ce qui attend une action de ta part${NB}: ceintures à valider, travaux envoyés par les élèves et points de vigilance. Clique sur un prénom pour ouvrir la fiche de l’élève.</p></div>
 <div class="p-row p-maj">${majA()}${btnMaj}</div>
 <div class="tb-cols">
 <div class="card"><h3>Ceintures à valider <span class="small muted">(${AV.length})</span></h3>${AV.length ? `<p class="small muted">Réussies par l’élève, pas encore validées. Vérifie le code de contrôle s’il te le montre, puis valide.</p><ul class="tb-envois tb-av">
@@ -3449,16 +3455,23 @@ ${AV.map(({ e, v }) => `<li><span><a href="#" data-x="tdb-eleve" data-el="${esc(
 </div>
 <div class="card"><h3>Points de vigilance <span class="small muted">(${vigs.length})</span></h3>${vigs.length ? (() => { const V = vigs.sort((p, q) => q.v[0] - p.v[0]), li = ({ e, v }) => `<li class="tb-v g${v[0]}"><span class="tb-vi">${ico(v[1], 16)}</span><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc(v[2])}</span></li>`, MAXV = 6;
   return `<ul class="tb-vlist">${V.slice(0, MAXV).map(li).join('')}</ul>${V.length > MAXV ? `<details class="tb-plus"><summary>Voir les ${V.length - MAXV} autres</summary><ul class="tb-vlist">${V.slice(MAXV).map(li).join('')}</ul></details>` : ''}`; })() : '<p class="small muted">Rien à signaler.</p>'}</div>
-${parties(L, c)}
-<div class="card"><h3>Activité de la classe</h3><div class="tb-tuiles tb-act">
-${tuile('Élèves actifs', `${actifs7}${NNB}/${NNB}${c.eleves.length}`, '7 derniers jours')}
-${tuile('Temps de travail moyen', actifs7 ? duree(t7 / actifs7) : '–', 'par élève actif, 7 derniers jours')}
-</div><p class="small muted">Minutes de travail de toute la classe par jour, partie par partie, sur les quatre dernières semaines.</p>${typeof LABO_MB !== 'undefined' ? LABO_MB.classeJours(L.filter(x => x.a).map(x => ({ a: x.a, etat: x.a.x.etat })), 28) : histo(mins, J28.map(frD), 'min', 'Minutes de travail par jour')}</div>
-<div class="tb-cols">
-<div class="card"><h3>Lots les plus difficiles</h3><p class="small muted">Réussite moyenne de la dernière série de chaque élève (au moins deux élèves).</p>${durs.length ? `<div class="tw"><table><thead><tr><th>Lot</th><th>Élèves</th><th>Réussite</th></tr></thead><tbody>${durs.map(p => `<tr><td>${esc(p.nom)}</td><td class="n">${p.el}</td><td>${barre(p.moy, 70)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">Pas encore assez de données.</p>'}
-${Object.keys(domTest).length ? `<h3 style="margin-top:18px">Test de positionnement de la classe</h3><div class="tw"><table><thead><tr><th>Domaine</th><th>Solide</th><th>À consolider</th><th>À travailler</th></tr></thead><tbody>${Object.entries(domTest).map(([d, o]) => `<tr><td>${esc(NOMDOM[d] || d)}</td><td class="n">${o.solide}</td><td class="n">${o.consolider}</td><td class="n"><b>${o.travailler}</b></td></tr>`).join('')}</tbody></table></div>` : ''}</div>
-</div>
-${erreursClasse(CACHE.data.eleves)}`);
+<p class="small muted p-vers-tdb">L’activité de la classe, partie par partie, est dans le <a href="#" data-o="tdb">Tableau de bord</a>.</p>`);
+  }
+  /* Tableau de bord (Augustin, 06/12/2026) : le bilan de l'espace personnel d'un élève (Mes bilans), à l'échelle de la classe */
+  async function tableau(ctx, force) {
+    if (!ctx.clSel || !ctx.classe()) return sansClasse(ctx, 'Tableau de bord');
+    ctx.cadre('<p class="muted">Chargement…</p>');
+    const { A, c, data } = await charger(ctx, force);
+    const X = {}; for (const x of data.eleves) X[x.el] = x;
+    const L = c.eleves.map(e => ({ e, a: A[e.id] || null, etat: (X[e.id] || {}).etat || {} }));
+    const parLot = {};
+    for (const x of L) if (x.a) for (const l of Object.values(x.a.lots)) if (l.dernier != null) { const p = parLot[l.id] = parLot[l.id] || { nom: l.nom, el: 0, s: 0 }; p.el++; p.s += l.dernier; }
+    const durs = Object.values(parLot).filter(p => p.el >= 2).map(p => Object.assign(p, { moy: Math.round(p.s / p.el) })).sort((a, b) => a.moy - b.moy).slice(0, 8);
+    const lots = durs.length ? `<h4 class="mb-h4">Lots les plus difficiles</h4><p class="small muted">Réussite moyenne de la dernière série de chaque élève (au moins deux élèves).</p><div class="tw"><table><thead><tr><th>Lot</th><th>Élèves</th><th>Réussite</th></tr></thead><tbody>${durs.map(p => `<tr><td>${esc(p.nom)}</td><td class="n">${p.el}</td><td>${barre(p.moy, 70)}</td></tr>`).join('')}</tbody></table></div>` : '';
+    ctx.cadre(`<div class="page-h"><h2>Tableau de bord</h2><p>Le bilan de la classe ${esc(c.nom)}, construit comme «${NNB}Mes bilans${NNB}» dans l’espace personnel de chaque élève${NB}: les quatre parties du Labo, la progression, le temps de travail et le détail partie par partie.</p></div>
+<div class="p-row p-maj">${majA()}${btnMaj}</div>
+${LABO_MB.classe(L, { erreurs: erreursClasse(data.eleves, true), lots })}`);
+    LABO_MB.lier(document.body);
   }
   async function eleves(ctx, force) {
     if (!ctx.clSel || !ctx.classe()) return sansClasse(ctx, 'Élèves');
@@ -3502,10 +3515,10 @@ ${L.map(({ e, a }) => { if (!a) return ''; const nbB = a.badges.filter(b => b.ok
     const L = (x.etat || {}).labo || {}, B = LABO_BILANS.calc(L.parcours, LABO_BILANS_REF, L.niveau);
     return `<div class="card tb-bil-h"><h3>Mes bilans</h3><p class="small muted">La même vue que dans l’espace personnel de l’élève. Code secret${NB}: ${BCODE[x.bcode || '']}.${x.bcode === 'perso' ? ` <button class="btn ghost small" type="button" data-x="tdb-reinit-bilans" data-el="${esc(id)}">Code oublié</button>` : ''}</p></div>${LABO_BILANS.html(B, { prof: true })}`;
   }
-  function erreursClasse(L) {
+  function erreursClasse(L, nu) {
     if (typeof LABO_BILANS === 'undefined' || !window.LABO_BILANS_REF) return '';
     const E = LABO_BILANS.classe(L.map(x => (((x.etat || {}).labo || {}).parcours) || {}), LABO_BILANS_REF).slice(0, 10);
-    return `<div class="card"><h3>Erreurs récurrentes de la classe</h3><p class="small muted">Dans les parcours${NB}: types d’erreurs faits au moins deux fois par un élève, avec le dernier exemple et l’étape dont le mémo explique la règle.</p>${E.length ? `<div class="tw"><table><thead><tr><th>Erreur</th><th>Élèves concernés</th><th>Erreurs</th><th>Dernier exemple</th><th>Mémo</th></tr></thead><tbody>${E.map(e => `<tr><td><b>${e.lib}</b></td><td class="n">${e.rec}${e.eleves > e.rec ? ` <span class="small muted">(+${e.eleves - e.rec} une fois)</span>` : ''}</td><td class="n">${e.n}</td><td><i>${esc(e.ex)}</i></td><td>${e.memo}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">Pas encore d’erreur répétée.</p>'}</div>`;
+    return `<div class="${nu ? 'tb-err-nu' : 'card'}">${nu ? '<h4 class="mb-h4">' : '<h3>'}Erreurs récurrentes de la classe${nu ? '</h4>' : '</h3>'}<p class="small muted">Dans les parcours${NB}: types d’erreurs faits au moins deux fois par un élève, avec le dernier exemple et l’étape dont le mémo explique la règle.</p>${E.length ? `<div class="tw"><table><thead><tr><th>Erreur</th><th>Élèves concernés</th><th>Erreurs</th><th>Dernier exemple</th><th>Mémo</th></tr></thead><tbody>${E.map(e => `<tr><td><b>${e.lib}</b></td><td class="n">${e.rec}${e.eleves > e.rec ? ` <span class="small muted">(+${e.eleves - e.rec} une fois)</span>` : ''}</td><td class="n">${e.n}</td><td><i>${esc(e.ex)}</i></td><td>${e.memo}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">Pas encore d’erreur répétée.</p>'}</div>`;
   }
   /* supprimer les données d'une journée (Augustin, 23/11/2026) : une ligne par jour d'activité, du plus récent au plus ancien */
   function effacerJours(a, id) {
@@ -3670,7 +3683,7 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
       fiche((REFP()[PL.pid] || {}).t || '', etapeDe(PL.pid, PL.sid), t.dataset.ch, [...document.querySelectorAll(`input[data-gr="${t.dataset.gr}"]:checked`)].map(i => nom(i.value)));
     }
   }
-  return { plan, planAction, pourCahier, classe, aFaire, eleves, eleve, lignesCSV, vider: () => { CACHE = { cl: '', data: null, A: null }; }, analyse, vueEleve, cache: () => CACHE, texte: (e, noms) => JOURNAL_TXT(e, noms || CACHE.noms || {}) };
+  return { plan, planAction, pourCahier, classe, aFaire, tableau, eleves, eleve, lignesCSV, vider: () => { CACHE = { cl: '', data: null, A: null }; }, analyse, vueEleve, cache: () => CACHE, texte: (e, noms) => JOURNAL_TXT(e, noms || CACHE.noms || {}) };
 })();
 
 ;
@@ -3944,7 +3957,82 @@ ${legende(true)}<div class="mb-c" data-c="tout">${courbe(EX, 'prof')}</div>${PAR
     for (const { a, etat } of liste) for (const [k, v] of Object.entries(tempsParties(a, etat || {}))) { const x = S[k] = S[k] || [0, 0, 0, 0]; v.forEach((s, i) => { x[i] += s; }); }
     return legende(false) + barres(S, 'jour', n || 28);
   }
-  return { html, lier, exercices, tempsParties, barres, legende, fiche, classeJours };
+
+  /* espace professeur, onglet « Tableau de bord » (Augustin, 06/12/2026 : « identique au bilan de l'espace personnel d'un élève,
+     mais à l'échelle de la classe ») : mêmes blocs que html(), calculés sur tous les élèves.
+     liste = [{ e: {id, prenom}, a: analyse du journal ou null, etat }] ; o = { erreurs: html des erreurs récurrentes, lots: lots difficiles } */
+  function classe(liste, o) {
+    o = o || {};
+    const R = typeof LABO_BILANS !== 'undefined' ? LABO_BILANS.ref() : null, N = liste.length, lim = Date.now() - 7 * JOUR;
+    const EL = liste.map(x => { const etat = x.etat || {}; const EX = x.a ? exercices(x.a, etat, R) : []; return Object.assign({}, x, { etat, EX, T: x.a ? tempsParties(x.a, etat) : {} }); });
+    const EX = EL.flatMap(x => x.EX.map(y => Object.assign({ el: x.e.prenom }, y))).sort((p, q) => p.d - q.d);
+    const T = {}; for (const x of EL) for (const [k, v] of Object.entries(x.T)) { const t = T[k] = T[k] || [0, 0, 0, 0]; v.forEach((s, i) => { t[i] += s; }); }
+    const sem = EX.filter(x => +x.d >= lim), dePart = (L, k) => L.filter(x => x.p === k);
+    const somme = v => v.reduce((p, q) => p + q, 0);
+    const t7 = Object.entries(T).filter(([k]) => new Date(k + 'T12:00') >= lim).reduce((s, [, v]) => s + somme(v), 0), tTot = Object.values(T).reduce((s, v) => s + somme(v), 0);
+    const actif = x => x.EX.some(y => +y.d >= lim) || Object.entries(x.T).some(([k, v]) => new Date(k + 'T12:00') >= lim && somme(v) > 0);
+    const actifs = EL.filter(actif).length, jours7 = new Set(Object.entries(T).filter(([k, v]) => new Date(k + 'T12:00') >= lim && somme(v) > 0).map(([k]) => k)).size;
+    const elDe = (L, k) => new Set(dePart(L, k).map(x => x.el)).size;
+    const el = n => `${n}${NNB}/${NNB}${N} élève${N > 1 ? 's' : ''}`;
+
+    /* --- mot de la semaine --- */
+    const nbParts = new Set(sem.map(x => x.p)).size, rec = sem, av = EX.filter(x => +x.d < lim && +x.d >= lim - 7 * JOUR);
+    const tend = rec.length >= 5 && av.length >= 5 ? moy(rec.map(x => x.pct)) - moy(av.map(x => x.pct)) : null;
+    const bravo = !EX.length && !tTot ? '<b>Aucune activité pour l’instant.</b> Le tableau de bord se remplit dès le premier exercice d’un élève, dans n’importe quelle partie du Labo.'
+      : !sem.length && !t7 ? '<b>Personne n’a travaillé dans le Labo ces 7 derniers jours.</b>'
+      : `<b>Cette semaine, ${el(actifs)} ${actifs > 1 ? 'ont' : 'a'} travaillé, ${duree(t7)} en tout sur ${pl(jours7, 'jour')}.</b> La classe a terminé ${pl(sem.length, 'exercice')}${nbParts === 4 ? ', dans les quatre parties du Labo' : nbParts > 1 ? `, dans ${nbParts} parties du Labo` : sem.length ? ' en ' + NOMPART[sem[0].p] : ''}.${tend != null ? ` Réussite ${tend >= 0 ? 'en hausse' : 'en baisse'} de ${Math.abs(tend)}${NNB}points par rapport à la semaine précédente.` : ''}`;
+
+    /* --- les quatre parties --- */
+    const diag = EL.filter(x => Object.keys(obj(obj(obj(x.etat.labo).parcours).diag)).length).length;
+    const obt = EL.flatMap(x => Object.entries(obj(obj(x.etat.labo).ceintures)).filter(([, c]) => c && (c.etat === 'reussie' || c.etat === 'validee')).map(([id, c]) => ({ x, id, c })));
+    const aValider = obt.filter(z => z.c.etat === 'reussie').length;
+    const lotsT = new Set(EL.flatMap(x => x.a ? Object.values(x.a.lots).filter(l => l.valides).map(l => l.id) : [])).size;
+    const plus = k => { const n = dePart(sem, k).length; return n ? `+${n} cette semaine` : 'rien cette semaine'; };
+    const carte = (k, val, sous, lignes) => `<div class="mb-part" style="--pc:var(--m-${k});--ps:var(--m-${k}-soft)">
+<div class="mb-ph"><span class="mb-pt">${NOMPART[k]}</span><span class="mb-sem${dePart(sem, k).length ? '' : ' zero'}">${plus(k)}</span></div>
+<b class="mb-pv">${val}</b><span class="mb-ps">${sous}</span><span class="mb-bar" aria-hidden="true"><span style="width:${Math.max(2, N ? Math.round(elDe(EX, k) / N * 100) : 0)}%"></span></span>
+<ul>${lignes.filter(Boolean).map(l => `<li>${l}</li>`).join('')}</ul></div>`;
+    const nP = dePart(EX, 'parcours').length, nA = dePart(EX, 'approfondissement').length, nE = dePart(EX, 'entrainements').length, nC = dePart(EX, 'ceintures').length;
+    const defis = dePart(EX, 'approfondissement').filter(x => /:d$/.test(x.cle || '')).length;
+    const cartes = `<h3 class="mb-h">Les quatre parties du Labo</h3><p class="small muted mb-h-s">La barre montre la part des élèves qui ont déjà travaillé dans la partie.</p><div class="mb-parts">
+${carte('parcours', nP, `étape${nP > 1 ? 's' : ''} terminée${nP > 1 ? 's' : ''}`, [`${el(elDe(EX, 'parcours'))} au travail`, nP ? `Réussite${NB}: <b>${pc(moy(dePart(EX, 'parcours').map(x => x.pct)))}</b>` : '', `Diagnostic d’entrée fait${NB}: ${el(diag)}`])}
+${carte('approfondissement', nA, `série${nA > 1 ? 's' : ''} faite${nA > 1 ? 's' : ''}`, [`${el(elDe(EX, 'approfondissement'))} au travail`, nA ? `${pl(defis, 'défi')} et ${pl(nA - defis, 'consolidation')}` : '', nA ? `Réussite${NB}: <b>${pc(moy(dePart(EX, 'approfondissement').map(x => x.pct)))}</b>` : ''])}
+${carte('entrainements', nE, `série${nE > 1 ? 's' : ''} de flashcards${lotsT ? ', sur ' + pl(lotsT, 'lot') : ''}`, [`${el(elDe(EX, 'entrainements'))} au travail`, nE ? `Réussite${NB}: <b>${pc(moy(dePart(EX, 'entrainements').map(x => x.pct)))}</b>` : ''])}
+${carte('ceintures', obt.length, `ceinture${obt.length > 1 ? 's' : ''} obtenue${obt.length > 1 ? 's' : ''}`, [`${el(new Set(obt.map(z => z.x.e.id)).size)} avec au moins une ceinture`, nC ? pl(nC, 'essai compté', 'essais comptés') : '', aValider ? `<b>${aValider} à valider</b>` : 'aucune à valider'])}
+</div>`;
+
+    /* --- tuiles --- */
+    const tuile = (lbl, val, sous) => `<div class="tb-tuile"><span class="tb-tl">${lbl}</span><b class="tb-tv">${val}</b>${sous ? `<span class="tb-ts">${sous}</span>` : ''}</div>`;
+    const detail = [[nP, 'étape'], [nA, 'série d’approfondissement', 'séries d’approfondissement'], [nE, 'série de flashcards', 'séries de flashcards'], [nC, 'essai de ceinture', 'essais de ceinture']].filter(x => x[0]).map(x => pl(...x)).join(', ');
+    const tuiles = `<div class="tb-tuiles mb-tuiles">${tuile('Élèves actifs', `${actifs}${NNB}/${NNB}${N}`, '7 derniers jours')}${tuile('Temps de travail', tTot ? duree(tTot) : '–', `${duree(t7)} ces 7 derniers jours${actifs ? `, ${duree(t7 / actifs)} par élève actif` : ''}`)}${tuile('Exercices terminés', EX.length, detail)}${tuile('Réussite', pc(moy(EX.map(x => x.pct))), tend == null ? 'sur tous les exercices de la classe' : `${tend > 0 ? '+' : tend < 0 ? '−' : ''}${Math.abs(tend)} points cette semaine`)}</div>`;
+
+    /* --- progression : un point par jour et par partie (moyenne des exercices de la classe) --- */
+    const parJour = L => { const m = new Map(); for (const x of L) { const k = x.p + '|' + cleJour(x.d); if (!m.has(k)) m.set(k, { p: x.p, d: new Date(cleJour(x.d) + 'T12:00'), v: [], el: new Set() }); const z = m.get(k); z.v.push(x.pct); z.el.add(x.el); }
+      return [...m.values()].map(z => ({ p: z.p, d: z.d, pct: moy(z.v), lib: `${pl(z.v.length, 'exercice')}, ${pl(z.el.size, 'élève')}`, sc: 'moyenne' })).sort((a, b) => a.d - b.d || a.p.localeCompare(b.p)); };
+    const prog2 = `<section class="card bl-sec mb-prog" data-f="tout"><h3>Progression de la classe</h3><p class="small muted">Chaque point est la réussite moyenne des exercices terminés un jour donné dans une partie (survol${NB}: nombre d’exercices et d’élèves). La ligne suit la moyenne des cinq derniers points. Les séries de flashcards faites trop vite ne comptent pas.</p>
+${legende(true)}<div class="mb-c" data-c="tout">${courbe(parJour(EX), 'prof')}</div>${PARTS.map(([k]) => `<div class="mb-c" data-c="${k}" hidden>${courbe(parJour(dePart(EX, k)))}</div>`).join('')}</section>`;
+    const tps = `<section class="card bl-sec"><h3>Temps de travail de la classe</h3><p class="small muted">Minutes de toute la classe, partie par partie${NB}: par semaine sur les douze dernières semaines, puis par jour sur les quatre dernières.</p>${legende(false)}${barres(T, 'semaine', 12)}${barres(T, 'jour', 28)}</section>`;
+
+    /* --- détail partie par partie --- */
+    const tab = (k, contenu) => `<div class="mb-det" data-t="${k}"${k === 'parcours' ? '' : ' hidden'}>${contenu}</div>`;
+    const parCle = (L, cle) => { const m = new Map(); for (const x of L) { const k = cle(x); if (!m.has(k)) m.set(k, { k, lib: x.lib, el: new Set(), v: [], d: x.d }); const z = m.get(k); z.el.add(x.el); z.v.push(x.pct); if (x.d > z.d) z.d = x.d; } return [...m.values()]; };
+    const table = (L, titre, vide) => L.length ? `<div class="tw"><table class="bl-tab"><thead><tr><th>${titre}</th><th>Élèves</th><th>Fois</th><th>Réussite moyenne</th><th>Dernière fois</th></tr></thead><tbody>${L.map(z => `<tr><td>${z.lib}</td><td class="n">${z.el.size}</td><td class="n">${z.v.length}</td><td class="n"><b>${pc(moy(z.v))}</b></td><td>${frD(z.d)}</td></tr>`).join('')}</tbody></table></div>` : `<p class="small muted">${vide}</p>`;
+    const tri = L => L.sort((p, q) => moy(p.v) - moy(q.v));
+    const ord = s => s.replace(/«\s?/, '').replace(/\s?»/, '');
+    const detP = (o.erreurs || '') + `<h4 class="mb-h4">Étapes terminées, de la moins réussie à la mieux réussie</h4>` + table(tri(parCle(dePart(EX, 'parcours'), x => x.cle)).map(z => Object.assign(z, { lib: esc(ord(z.lib.replace(/^Étape /, ''))) })), 'Étape', 'Aucune étape terminée pour l’instant.');
+    const detA = table(tri(parCle(dePart(EX, 'approfondissement'), x => x.cle)).map(z => Object.assign(z, { lib: esc(ord(z.lib)) })), 'Série', 'Aucune série d’approfondissement pour l’instant.');
+    const detE = (o.lots || '') + `<h4 class="mb-h4">Tous les lots travaillés</h4>` + table(parCle(dePart(EX, 'entrainements'), x => x.lib).sort((p, q) => q.v.length - p.v.length).map(z => Object.assign(z, { lib: esc(ord(z.lib.replace(/^Lot /, ''))) })), 'Lot', 'Aucune série de flashcards pour l’instant.');
+    const CE = {}; for (const x of EL) for (const [id, c] of Object.entries(obj(obj(x.etat.labo).ceintures))) { if (!c || id.startsWith('__')) continue; const z = CE[id] = CE[id] || Object.assign({ id, ok: 0, av: 0, el: 0, ess: 0, v: [] }, ceinture(id)); const H = Array.isArray(c.hist) ? c.hist : [];
+      if (!(c.etat || H.length)) continue; z.el++; z.ess += H.length || (c.etat ? 1 : 0); H.forEach(h => { if (h.n) z.v.push(Math.round(h.sc / h.n * 100)); }); if (!H.length && c.total) z.v.push(Math.round(c.score / c.total * 100));
+      if (c.etat === 'reussie' || c.etat === 'validee') z.ok++; if (c.etat === 'reussie') z.av++; }
+    const CL = Object.values(CE).filter(z => z.el).sort((p, q) => p.ech.localeCompare(q.ech) || q.rang - p.rang);
+    const detC = CL.length ? `<div class="tw"><table class="bl-tab"><thead><tr><th>Ceinture</th><th>Élèves qui l’ont tentée</th><th>Essais</th><th>Réussite moyenne</th><th>Obtenue</th><th>À valider</th></tr></thead><tbody>${CL.map(z => `<tr><td>${esc(z.long.replace(/^Ceinture /, ''))}</td><td class="n">${z.el}</td><td class="n">${z.ess}</td><td class="n">${pc(moy(z.v))}</td><td class="n"><b>${z.ok}</b></td><td class="n">${z.av || ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">Aucun essai de ceinture pour l’instant.</p>';
+    const det = `<section class="card bl-sec mb-detail"><h3>Le détail, partie par partie</h3>
+<nav class="fcp-bar mb-ong" aria-label="Choisir une partie">${PARTS.map(([k, n], i) => `<a href="#" data-mb-tab="${k}"${i ? '' : ' aria-current="page"'}>${n}</a>`).join('')}</nav>
+${tab('parcours', detP)}${tab('approfondissement', detA)}${tab('entrainements', detE)}${tab('ceintures', detC)}</section>`;
+    return `<div class="mes-bilans mb-classe"><section class="card bl-sec mb-bravo"><p>${bravo}</p></section>${cartes}${tuiles}${prog2}${tps}${det}</div>`;
+  }
+  return { html, classe, lier, exercices, tempsParties, barres, legende, fiche, classeJours };
 })();
 
 ;
@@ -3967,7 +4055,7 @@ ${legende(true)}<div class="mb-c" data-c="tout">${courbe(EX, 'prof')}</div>${PAR
   let mdp = ''; try { mdp = sessionStorage.getItem('labo.prof') || ''; } catch (e) { }
   let CL = { list: [] }, SUIVI = [], onglet = 'afaire', clSel = '', modif = false;
   /* espace réorganisé (Augustin, 06/12/2026) : cinq onglets, deux d'entre eux avec des sous-onglets ; dernière vue et dernière classe gardées sur cet ordinateur */
-  const ONGLETS = ['afaire', 'eleves', 'travail', 'notes', 'gestion'];
+  const ONGLETS = ['afaire', 'tdb', 'eleves', 'travail', 'notes', 'gestion'];
   const SOUS = { notes: 'synthese', gestion: 'classes' };
   try { const v = JSON.parse(localStorage.getItem('labo.prof.vue')) || {}; if (ONGLETS.includes(v.o)) onglet = v.o; Object.assign(SOUS, v.sous || {}); if (v.cl) clSel = v.cl; } catch (e) { }
   const garderVue = () => { try { localStorage.setItem('labo.prof.vue', JSON.stringify({ o: onglet, sous: SOUS, cl: clSel })); } catch (e) { } };
@@ -4078,6 +4166,7 @@ ${legende(true)}<div class="mb-c" data-c="tout">${courbe(EX, 'prof')}</div>${PAR
   function rendre() {
     document.querySelectorAll('#p-tabs [data-o]').forEach(b => { if (b.dataset.o === onglet) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     centrerOnglet(); garderVue();
+    if (onglet === 'tdb') return LABO_TDB.tableau(ctx).catch(err => erreurAppel(err));
     if (onglet === 'eleves') return LABO_TDB.eleves(ctx).catch(err => erreurAppel(err));
     if (onglet === 'travail') return LABO_TDB.plan(ctx).catch(err => erreurAppel(err));
     if (onglet === 'notes') return SOUS.notes === 'bilans' ? bilans().catch(err => erreurAppel(err)) : SOUS.notes === 'parcours' || SOUS.notes === 'appro' ? seances(SOUS.notes) : SOUS.notes === 'synthese' ? synthese() : suivi();
