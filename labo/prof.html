@@ -1351,6 +1351,9 @@ body>.wrap{padding-top:0}
 .tb-act{grid-template-columns:repeat(auto-fit,minmax(200px,260px));margin:10px 0 14px}
 .p-fc-sec+.p-fc-sec{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .p-fc-sec .p-row{margin-top:6px}
+/* notes de ceintures : une ligne par ceinture avec sa note (06/12/2026) */
+.p-cn{display:block;white-space:nowrap}
+.p-cn b{font-variant-numeric:tabular-nums;margin-left:2px}
 
 </style>
 </head>
@@ -3640,6 +3643,10 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
     if (m) return { ech: m[1], niv: '', coul: 'expert', rang: 99, nom: 'Expert' };
     return { ech: '?', niv: '', coul: '', rang: 0, nom: id };
   }
+  const noteCeinture = s => s && +s.total ? Math.round(+s.score / +s.total * 20 * 2) / 2 : null;
+  const virg = v => v == null ? '' : String(v).replace('.', ',');
+  const ceintTxt = c => c.nom + (c.note != null ? NB + ': ' + virg(c.note) : '');
+  const parEch = (b, k) => b.comptees.filter(c => c.ech === k).sort((p, q) => p.rang - q.rang);
   function bilan(r) {
     const C = (r.etat.labo || {}).ceintures || {}, res = (r.etat.fc || {}).res || {};
     const ceintures = Object.entries(C).filter(([, s]) => s && (s.etat === 'reussie' || s.etat === 'validee')).map(([id, s]) => Object.assign({ id, s }, decrire(id)));
@@ -3648,7 +3655,10 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
     for (const c of ceintures) if (!haut[c.ech] || c.rang > haut[c.ech].rang) haut[c.ech] = c;
     const lots = Object.entries(res).filter(([, x]) => x && x.n && dansPeriode(x.date));
     const moy = lots.length ? Math.round(lots.reduce((a, [, x]) => a + x.ok / x.n, 0) / lots.length * 100) : null;
-    const note = Math.min(20, Math.round(comptees.length / Math.max(1, +REG.objectif || 10) * 20 * 2) / 2);
+    /* 06/12/2026 (Augustin) : chaque ceinture a sa note (score du test ramené sur 20), la note de la période est leur moyenne */
+    for (const c of ceintures) c.note = noteCeinture(c.s);
+    const notees = comptees.filter(c => c.note != null);
+    const note = notees.length ? Math.round(notees.reduce((a, c) => a + c.note, 0) / notees.length * 10) / 10 : null;
     const test = (r.etat.fc || {}).test;
     const prog = Object.values(((r.etat.labo || {}).parcours || {}).prog || {}).filter(x => x && x.done).length;
     return { ceintures, comptees, haut, lots, moy, note, test, prog, aValider: ceintures.filter(c => c.s.etat === 'reussie') };
@@ -3730,7 +3740,7 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
     cadre(`<div class="page-h"><h2>Notes</h2><p>Deux notes possibles${NB}: l’une compte les <b>ceintures</b> obtenues pendant la période choisie, l’autre est proposée à partir des <b>bilans de flashcards</b> envoyés par les élèves.</p></div>
 ${sousOnglets('notes')}
 <div class="card p-reg">
-  <p class="small muted">Barème${NB}: ${esc(REG.objectif)} ceintures = 20/20${REG.validees ? ', ceintures validées seulement' : ''}. <a href="#" data-o="gestion:reglages">Modifier le barème</a>${nbAV ? ` · <a href="#" data-o="afaire">${nbAV} ceinture${nbAV > 1 ? 's' : ''} à valider</a>` : ''}</p>
+  <p class="small muted">Chaque ceinture réussie est notée sur 20 d’après le score de son test (8/10 donne 16, 10/10 donne 20). La note de la période est la moyenne des ceintures obtenues pendant la période${REG.validees ? ', validées seulement' : ''}. <a href="#" data-o="gestion:reglages">Modifier le barème</a>${nbAV ? ` · <a href="#" data-o="afaire">${nbAV} ceinture${nbAV > 1 ? 's' : ''} à valider</a>` : ''}</p>
   ${TRIM[clSel] ? '' : `<p class="small muted">Les dates des trimestres n’ont pas encore été envoyées par le Cahier de suivi${NB}: la note porte sur l’année scolaire. Elles arrivent à la prochaine ouverture du Cahier.</p>`}
   <div class="p-row">
     ${(() => { const P = periode(), TN = { t1: '1ᵉʳ trimestre', t2: '2ᵉ trimestre', t3: '3ᵉ trimestre' }, sel = REG.per || 'auto';
@@ -3740,8 +3750,8 @@ ${P.k === 'perso' ? `<label class="field">Du<input type="date" id="r-du" value="
   </div>
   <div class="row"><button class="btn" type="button" data-x="csv-notes">Télécharger le tableau (CSV)</button><button class="btn ghost" type="button" data-x="csv-ceintures">Détail des ceintures (CSV)</button><button class="btn ghost" type="button" data-x="recharger">Actualiser</button></div>
 </div>
-<div class="card tw p-table"><table><thead><tr><th>Prénom</th><th>Note /20</th><th>Dernière visite</th><th>Ceintures (période)</th>${ECH.map(([, n]) => `<th>${n}</th>`).join('')}</tr></thead><tbody>
-${L.map(({ e, r, b }) => `<tr><th scope="row">${esc(e.prenom)}</th>${b ? `<td class="n"><b>${String(b.note).replace('.', ',')}</b></td><td>${fr(r.vu)}</td><td class="n">${b.comptees.length}</td>${ECH.map(([k]) => `<td>${b.haut[k] ? esc(b.haut[k].nom) : ''}</td>`).join('')}` : `<td colspan="${ECH.length + 3}" class="muted">Pas encore connecté${e.prenom ? '' : ''}</td>`}</tr>`).join('')}
+<div class="card tw p-table"><table><thead><tr><th>Prénom</th><th>Note de la période /20</th><th>Dernière visite</th><th>Ceintures (période)</th>${ECH.map(([, n]) => `<th>${n}</th>`).join('')}</tr></thead><tbody>
+${L.map(({ e, r, b }) => `<tr><th scope="row">${esc(e.prenom)}</th>${b ? `<td class="n"><b>${b.note == null ? '–' : virg(b.note)}</b></td><td>${fr(r.vu)}</td><td class="n">${b.comptees.length}</td>${ECH.map(([k]) => `<td>${parEch(b, k).map(c => `<span class="p-cn">${esc(c.nom)} <b>${virg(c.note)}</b></span>`).join('')}</td>`).join('')}` : `<td colspan="${ECH.length + 3}" class="muted">Pas encore connecté${e.prenom ? '' : ''}</td>`}</tr>`).join('')}
 </tbody></table></div>`);
     const maj = () => { REG.per = $('#r-per').value; if ($('#r-du')) { REG.du = $('#r-du').value; REG.au = $('#r-au').value; } garderReg(); suivi(); };
     ['#r-per', '#r-du', '#r-au'].forEach(s => $(s) && $(s).addEventListener('change', maj));
@@ -3810,9 +3820,9 @@ ${ab.length ? `<p class="small"><b>Dans cette classe mais pas dans le Cahier${NB
   const periodeTxt = () => { const P = periode(); return (P.du ? 'du ' + P.du.split('-').reverse().join('/') : '') + (P.au ? ' au ' + P.au.split('-').reverse().join('/') : ''); };
   function csvNotes() {
     const c = CL.list.find(x => x.id === clSel); if (!c) return;
-    const t = [['Classe', 'Prénom', 'Dernière visite', 'Ceintures comptées', ...ECH.map(([, n]) => n + ' (plus haute)'), 'Test de positionnement', 'Note /20', 'Barème', 'Export du']];
-    const bar = `${REG.objectif} ceintures = 20/20${REG.validees ? ', validées seulement' : ''}${periodeTxt() ? ', ' + periodeTxt() : ''}`;
-    for (const { e, r, b } of lignes()) t.push(b ? [c.nom, e.prenom, fr(r.vu), b.comptees.length, ...ECH.map(([k]) => b.haut[k] ? b.haut[k].nom : ''), testTxt(b.test), String(b.note).replace('.', ','), bar, aujourdhui()]
+    const t = [['Classe', 'Prénom', 'Dernière visite', 'Ceintures comptées', ...ECH.map(([, n]) => n + ' (ceintures et notes)'), 'Test de positionnement', 'Note de la période /20', 'Barème', 'Export du']];
+    const bar = `moyenne des notes des ceintures${REG.validees ? ' validées' : ''}${periodeTxt() ? ', ' + periodeTxt() : ''}`;
+    for (const { e, r, b } of lignes()) t.push(b ? [c.nom, e.prenom, fr(r.vu), b.comptees.length, ...ECH.map(([k]) => parEch(b, k).map(ceintTxt).join(' · ')), testTxt(b.test), virg(b.note), bar, aujourdhui()]
       : [c.nom, e.prenom, '', '', ...ECH.map(() => ''), '', '', '', '', '', bar, aujourdhui()]);
     telecharger(`Laboratoire - notes ${c.nom}.csv`, t);
   }
@@ -3881,9 +3891,9 @@ ${((x.bilan || {}).lots || []).length ? `<table><thead><tr><th>Lot</th><th>Score
   }
   function csvCeintures() {
     const c = CL.list.find(x => x.id === clSel); if (!c) return;
-    const t = [['Classe', 'Prénom', 'Échelle', 'Niveau', 'Ceinture', 'Réussie le', 'Score', 'Sur', 'Code de contrôle', 'Validée le', 'Dans la période']];
+    const t = [['Classe', 'Prénom', 'Échelle', 'Niveau', 'Ceinture', 'Réussie le', 'Score', 'Sur', 'Note /20', 'Code de contrôle', 'Validée le', 'Dans la période']];
     for (const { e, b } of lignes()) if (b) for (const x of b.ceintures.sort((p, q) => jour(p.s.date) - jour(q.s.date)))
-      t.push([c.nom, e.prenom, (ECH.find(z => z[0] === x.ech) || [, x.ech])[1], x.niv ? x.niv + 'ᵉ' : 'tous', COULN[x.coul] || x.coul, x.s.date, x.s.score, x.s.total, x.s.code, x.s.valide || '', dansPeriode(x.s.date) ? 'oui' : 'non']);
+      t.push([c.nom, e.prenom, (ECH.find(z => z[0] === x.ech) || [, x.ech])[1], x.niv ? x.niv + 'ᵉ' : 'tous', COULN[x.coul] || x.coul, x.s.date, x.s.score, x.s.total, virg(x.note), x.s.code, x.s.valide || '', dansPeriode(x.s.date) ? 'oui' : 'non']);
     telecharger(`Laboratoire - ceintures ${c.nom}.csv`, t);
   }
 
@@ -3999,9 +4009,8 @@ ${sousOnglets('gestion')}
 ${sousOnglets('gestion')}
 <p class="small muted p-ind">Les barèmes et les notifications sont enregistrés sur cet ordinateur${NB}; les réglages des flashcards et les items de la fiche d’aide à la relecture, sur le serveur pour tous les élèves.</p>
 <div class="card p-reg p-bareme"><h3>Barème de la note des ceintures</h3>
-  <div class="p-row"><label class="field">20/20 pour<span class="p-inline"><input type="number" id="r-obj" min="1" max="200" value="${esc(REG.objectif)}"> ceintures</span></label>
-  <label class="p-check"><input type="checkbox" id="r-val"${REG.validees ? ' checked' : ''}> Ne compter que les ceintures validées</label></div>
-  <p class="small muted">Note arrondie au demi-point, plafonnée à 20. La période se choisit dans Notes › Ceintures${NB}: par défaut, le trimestre en cours, avec les dates des trimestres réglées dans le Cahier de suivi.</p>
+  <div class="p-row"><label class="p-check"><input type="checkbox" id="r-val"${REG.validees ? ' checked' : ''}> Ne compter que les ceintures validées</label></div>
+  <p class="small muted">Chaque ceinture réussie est notée sur 20 d’après le score de son test, arrondi au demi-point (8/10 donne 16, 10/10 donne 20). La note de la période est la moyenne de ces notes, au dixième. La période se choisit dans Notes › Ceintures${NB}: par défaut, le trimestre en cours, avec les dates des trimestres réglées dans le Cahier de suivi.</p>
 </div>
 <div class="card p-reg p-bareme"><h3>Barème de la note proposée (bilans de flashcards)</h3>
 <div class="p-row">
@@ -4028,7 +4037,6 @@ ${sousOnglets('gestion')}
 </div>
 <div class="card p-reg" id="p-fc-reg"><h3>Flashcards des élèves</h3><p class="small muted">Pour tous les élèves, dans les flashcards du Laboratoire. Ils ont le nouveau réglage à la prochaine ouverture d’un lot.</p><div id="p-fc-z"><p class="small muted">Chargement…</p></div></div>
 <div class="card" id="p-relec-items"><h3>Items de la fiche d’aide à la relecture</h3><div id="p-relec-z"><p class="small muted">Chargement…</p></div></div>`);
-    $('#r-obj').addEventListener('change', e => { REG.objectif = +e.target.value || 10; garderReg(); flash('Barème enregistré.'); });
     $('#r-val').addEventListener('change', e => { REG.validees = e.target.checked; garderReg(); flash('Barème enregistré.'); });
     document.querySelectorAll('[data-bar]').forEach(i => i.addEventListener('change', () => { const v = parseFloat(String(i.value).replace(',', '.')); if (!isNaN(v)) { BAR[i.dataset.bar] = v; garderBar(); flash('Barème enregistré.'); } }));
     /* réglages des flashcards des élèves (serveur, reglages.json), rapatriés de l'appli flashcards prof (Augustin, 06/12/2026) */
