@@ -986,6 +986,8 @@ html.dys .calli-defi{border-style:solid}
 .mb-det .bl-sec{border:0;padding:0;margin:0 0 16px;background:none;box-shadow:none}.mb-det .bl-sec h3{font-size:1rem}
 .mb-det .bilans{display:block}
 html.dys .mb-parts{grid-template-columns:minmax(0,1fr)!important}
+.mb-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pc);margin-right:8px;vertical-align:middle}
+.mb-tparts td.n{text-align:right;white-space:nowrap}.mb-tparts td:first-child{border-left:4px solid var(--pc)}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
@@ -35319,7 +35321,7 @@ ${parties(L, c)}
 <div class="card"><h3>Activité de la classe</h3><div class="tb-tuiles tb-act">
 ${tuile('Élèves actifs', `${actifs7}${NNB}/${NNB}${c.eleves.length}`, '7 derniers jours')}
 ${tuile('Temps de travail moyen', actifs7 ? duree(t7 / actifs7) : '–', 'par élève actif, 7 derniers jours')}
-</div><p class="small muted">Minutes de travail par jour, sur les quatre dernières semaines.</p>${histo(mins, J28.map(frD), 'min', 'Minutes de travail par jour')}</div>
+</div><p class="small muted">Minutes de travail de toute la classe par jour, partie par partie, sur les quatre dernières semaines.</p>${typeof LABO_MB !== 'undefined' ? LABO_MB.classeJours(L.filter(x => x.a).map(x => ({ a: x.a, etat: x.a.x.etat })), 28) : histo(mins, J28.map(frD), 'min', 'Minutes de travail par jour')}</div>
 <div class="tb-cols">
 <div class="card"><h3>Lots les plus difficiles</h3><p class="small muted">Réussite moyenne de la dernière série de chaque élève (au moins deux élèves).</p>${durs.length ? `<div class="tw"><table><thead><tr><th>Lot</th><th>Élèves</th><th>Réussite</th></tr></thead><tbody>${durs.map(p => `<tr><td>${esc(p.nom)}</td><td class="n">${p.el}</td><td>${barre(p.moy, 70)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">Pas encore assez de données.</p>'}
 ${Object.keys(domTest).length ? `<h3 style="margin-top:18px">Test de positionnement de la classe</h3><div class="tw"><table><thead><tr><th>Domaine</th><th>Solide</th><th>À consolider</th><th>À travailler</th></tr></thead><tbody>${Object.entries(domTest).map(([d, o]) => `<tr><td>${esc(NOMDOM[d] || d)}</td><td class="n">${o.solide}</td><td class="n">${o.consolider}</td><td class="n"><b>${o.travailler}</b></td></tr>`).join('')}</tbody></table></div>` : ''}</div>
@@ -35396,6 +35398,7 @@ ${L.map(({ e, a }) => { if (!a) return ''; const nbB = a.badges.filter(b => b.ok
 <section class="card bl-sec"><h3>Mon temps de travail</h3><p class="small muted">Minutes de travail par semaine (flashcards, étapes des parcours et approfondissement), sur les douze dernières semaines.</p>${histo(minSem, S12.map(d => 'semaine du ' + frD(d)), 'min', 'Minutes de travail par semaine')}</section>`;
   }
   async function eleve(ctx, id) {
+    if (typeof LABO_MB !== 'undefined') LABO_MB.lier(document.body); /* filtre de la courbe par partie */
     const { A, c, noms } = await charger(ctx);
     const e = c.eleves.find(x => x.id === id), a = A[id]; if (!e || !a) return classe(ctx);
     const { S12, minSem } = semaines12(a);
@@ -35412,10 +35415,11 @@ ${tuile('Badges', `${a.badges.filter(b => b.ok).length}${NNB}/${NNB}${a.badges.l
 ${tuile('Note proposée', k ? virgule(k.note) + NNB + '/' + NNB + '20' : '–', k ? 'barème des bilans' : '')}
 </div>
 ${a.V.length ? `<div class="card"><h3>Points de vigilance</h3><ul class="tb-vlist">${a.V.map(vig).join('')}</ul></div>` : ''}
+${typeof LABO_MB !== 'undefined' ? LABO_MB.fiche(a, (a.x || {}).etat, 'parties') : ''}
 ${bilansEleve(id)}
 <div class="card" id="tb-relec"><h3>Fiche d’aide à la relecture</h3><p class="small muted">Ce que l’élève voit dans «${NB}Mes erreurs${NB}»${NB}: ses erreurs fréquentes, cochées par lui, proposées par le Labo ou ajoutées ici, et ses résultats contrôle par contrôle.</p><div id="tb-relec-z"><p class="small muted">Chargement…</p></div></div>
-<div class="card"><h3>Progression</h3><p class="small muted">Chaque point est une série (survol${NB}: lot et score)${NB}; la ligne suit la moyenne des trois dernières séries. Les séries faites trop vite ne sont pas tracées.</p>${courbe(a.valides)}</div>
-<div class="card"><h3>Temps de travail par semaine</h3><p class="small muted">Minutes, sur les douze dernières semaines.</p>${histo(minSem, S12.map(d => 'semaine du ' + frD(d)), 'min', 'Minutes de travail par semaine')}</div>
+${typeof LABO_MB !== 'undefined' ? LABO_MB.fiche(a, (a.x || {}).etat, 'graphiques') : `<div class="card"><h3>Progression</h3><p class="small muted">Chaque point est une série (survol${NB}: lot et score)${NB}; la ligne suit la moyenne des trois dernières séries. Les séries faites trop vite ne sont pas tracées.</p>${courbe(a.valides)}</div>
+<div class="card"><h3>Temps de travail par semaine</h3><p class="small muted">Minutes, sur les douze dernières semaines.</p>${histo(minSem, S12.map(d => 'semaine du ' + frD(d)), 'min', 'Minutes de travail par semaine')}</div>`}
 <div class="card"><h3>Badges</h3><p class="small muted">Les mêmes que dans le Cahier de suivi (catégories « Laboratoire » et « Ceintures »), avec leur date.</p>
 ${['Laboratoire', 'Ceintures'].map(cat => { const l = a.badges.filter(b => b.cat === cat); return `<h4 class="bg-h">${cat === 'Ceintures' ? 'Trophées des ceintures' : 'Laboratoire'} <span>${l.filter(b => b.ok).length}/${l.length}</span></h4><div class="bg-grille">${l.map(b => `<div class="bg-it${b.ok ? '' : ' off'}" title="${esc(b.lib + ' : ' + b.desc)}">${LABO_BADGES.svg(b, { taille: 72, verrou: !b.ok })}<b>${esc(b.lib)}</b><small>${b.ok ? 'le ' + frD(b.date) : esc(b.desc)}</small></div>`).join('')}</div>`; }).join('')}</div>
 <div class="tb-cols">
@@ -35626,7 +35630,7 @@ const LABO_MB = (function () {
   /* ---------- graphiques ---------- */
   function courbe(L, tout) {
     const W = 720, H = 180, g = 34, n = L.length;
-    if (n < 2) return `<p class="small muted mb-peu">${n ? 'Un seul exercice pour l’instant' + NB + ': il en faut deux pour tracer la courbe.' : tout ? 'Termine deux exercices et ta courbe apparaitra ici.' : 'Rien dans cette partie pour l’instant.'}</p>`;
+    if (n < 2) return `<p class="small muted mb-peu">${n ? 'Un seul exercice pour l’instant' + NB + ': il en faut deux pour tracer la courbe.' : tout === 'prof' ? 'Pas encore deux exercices terminés.' : tout ? 'Termine deux exercices et ta courbe apparaitra ici.' : 'Rien dans cette partie pour l’instant.'}</p>`;
     const X = i => g + 10 + i * (W - g - 20) / (n - 1), Y = p => 10 + (100 - p) / 100 * (H - 20);
     let s = `<svg class="tb-svg mb-svg" viewBox="0 0 ${W} ${H + 18}" role="img" aria-label="Réussite de chaque exercice">`;
     for (const v of [0, 50, 100]) s += `<line x1="${g}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" class="tb-grid"/><text x="${g - 4}" y="${Y(v) + 4}" class="tb-ax" text-anchor="end">${v}${NNB}%</text>`;
@@ -35641,23 +35645,28 @@ const LABO_MB = (function () {
     for (const i of [...new Set([0, Math.floor((n - 1) / 2), n - 1])]) s += `<text x="${X(i)}" y="${H + 14}" class="tb-ax" text-anchor="middle">${frD(L[i].d).slice(0, 5)}</text>`;
     return s + '</svg>';
   }
-  function histoParties(T) {
-    const W = 720, H = 140, g = 34, S12 = [], d0 = new Date(); d0.setHours(12, 0, 0, 0); d0.setDate(d0.getDate() - ((d0.getDay() + 6) % 7));
-    for (let i = 11; i >= 0; i--) S12.push(new Date(d0 - i * 7 * JOUR));
-    const V = S12.map(d => { const v = [0, 0, 0, 0]; for (let j = 0; j < 7; j++) { const x = T[cleJour(new Date(+d + j * JOUR))]; if (x) x.forEach((s, k) => { v[k] += s; }); } return v.map(s => Math.round(s / 60)); });
-    const max = Math.max(10, ...V.map(v => v.reduce((a, b) => a + b, 0))), pas = (W - g - 6) / 12, bw = Math.max(4, pas - 10);
-    let s = `<svg class="tb-svg" viewBox="0 0 ${W} ${H + 18}" role="img" aria-label="Minutes de travail par semaine et par partie">`;
+  /* barres empilées par partie : par semaine (12 dernières) ou par jour (n derniers) ; T = tempsParties() d'un élève ou somme de la classe */
+  function barres(T, par, n, div) {
+    par = par || 'semaine'; n = n || 12; div = div || 1;
+    const W = 720, H = 140, g = 34, B = [], d0 = new Date(); d0.setHours(12, 0, 0, 0);
+    if (par === 'semaine') { d0.setDate(d0.getDate() - ((d0.getDay() + 6) % 7)); for (let i = n - 1; i >= 0; i--) B.push({ d: new Date(d0 - i * 7 * JOUR), j: 7 }); }
+    else for (let i = n - 1; i >= 0; i--) B.push({ d: new Date(d0 - i * JOUR), j: 1 });
+    const V = B.map(({ d, j }) => { const v = [0, 0, 0, 0]; for (let k = 0; k < j; k++) { const x = T[cleJour(new Date(+d + k * JOUR))]; if (x) x.forEach((s, q) => { v[q] += s; }); } return v.map(s => Math.round(s / 60 / div)); });
+    const max = Math.max(10, ...V.map(v => v.reduce((a, b) => a + b, 0))), pas = (W - g - 6) / n, bw = Math.max(3, pas - (n > 14 ? 3 : 10));
+    let s = `<svg class="tb-svg" viewBox="0 0 ${W} ${H + 18}" role="img" aria-label="Minutes de travail par ${par} et par partie">`;
     for (const v of [0, Math.round(max / 2), max]) { const y = H - v / max * (H - 10); s += `<line x1="${g}" x2="${W}" y1="${y}" y2="${y}" class="tb-grid"/><text x="${g - 4}" y="${y + 4}" class="tb-ax" text-anchor="end">${v}</text>`; }
+    const pasLab = par === 'semaine' ? 3 : 7;
     V.forEach((v, i) => {
       const x = g + 6 + i * pas; let y = H;
       const tot = v.reduce((a, b) => a + b, 0);
       s += `<g class="tb-bar" tabindex="0"><rect x="${x}" y="0" width="${pas}" height="${H}" class="tb-hit"/>`;
       v.forEach((m, k) => { const h = m / max * (H - 10); if (h > 0) { s += `<rect x="${x}" y="${y - h}" width="${bw}" height="${h}" class="mb-m" style="--pc:var(--m-${PARTS[k][0]})"/>`; y -= h; } });
-      s += `<title>Semaine du ${frD(S12[i])}${NB}: ${tot}${NNB}min${tot ? ' (' + PARTS.map(([, n], k) => v[k] ? n + ' ' + v[k] + NNB + 'min' : '').filter(Boolean).join(', ') + ')' : ''}</title></g>`;
-      if (i % 3 === 0 || i === 11) s += `<text x="${x + bw / 2}" y="${H + 14}" class="tb-ax" text-anchor="middle">${frD(S12[i]).slice(0, 5)}</text>`;
+      s += `<title>${par === 'semaine' ? 'Semaine du ' : 'Le '}${frD(B[i].d)}${NB}: ${tot}${NNB}min${tot ? ' (' + PARTS.map(([, nm], k) => v[k] ? nm + ' ' + v[k] + NNB + 'min' : '').filter(Boolean).join(', ') + ')' : ''}</title></g>`;
+      if (i % pasLab === 0 || i === n - 1) s += `<text x="${x + bw / 2}" y="${H + 14}" class="tb-ax" text-anchor="middle">${frD(B[i].d).slice(0, 5)}</text>`;
     });
     return s + '</svg>';
   }
+  const histoParties = T => barres(T, 'semaine', 12);
   const legende = (filtre, sans) => `<div class="mb-leg"${filtre ? ' role="group" aria-label="Choisir une partie"' : ''}>${filtre ? '<button type="button" class="on" data-mb-f="tout" aria-pressed="true">Tout</button>' : ''}${PARTS.filter(([k]) => !(sans || []).includes(k)).map(([k, n]) => filtre
     ? `<button type="button" data-mb-f="${k}" aria-pressed="false" style="--pc:var(--m-${k})"><i${k === 'ceintures' ? ' class="los"' : ''}></i>${n}</button>`
     : `<span style="--pc:var(--m-${k})"><i></i>${n}</span>`).join('')}</div>`;
@@ -35783,7 +35792,27 @@ ${tab('parcours', detP)}${tab('approfondissement', detA)}${tab('entrainements', 
     let k = null; try { k = sessionStorage.getItem('labo.mb.tab'); } catch (e) { }
     const a = k && z.querySelector(`[data-mb-tab="${k}"]`); if (a) a.click();
   }
-  return { html, lier, exercices, tempsParties };
+  /* espace professeur (fiche élève) : un tableau par partie, la courbe de tous les exercices (filtrable) et le temps par semaine */
+  function fiche(a, etat, quoi) {
+    const R = typeof LABO_BILANS !== 'undefined' ? LABO_BILANS.ref() : null;
+    etat = etat || {}; const EX = exercices(a, etat, R), T = tempsParties(a, etat), lim = Date.now() - 7 * JOUR;
+    const tps = k => Object.entries(T).reduce((s, [, v]) => s + v[k], 0), tps7 = k => Object.entries(T).filter(([d]) => new Date(d + 'T12:00') >= lim).reduce((s, [, v]) => s + v[k], 0);
+    const lignes = PARTS.map(([k, n], i) => { const L = EX.filter(x => x.p === k), r = L.slice(-5);
+      return `<tr style="--pc:var(--m-${k})"><td><span class="mb-dot"></span><b>${n}</b></td><td class="n">${L.length}</td><td class="n">${L.filter(x => +x.d >= lim).length}</td><td class="n">${pc(moy(L.map(x => x.pct)))}</td><td class="n">${pc(moy(r.map(x => x.pct)))}</td><td class="n">${tps(i) ? duree(tps(i)) : '–'}</td><td class="n">${tps7(i) ? duree(tps7(i)) : '–'}</td><td>${L.length ? esc(frD(L[L.length - 1].d)) : '–'}</td></tr>`; }).join('');
+    const tab = `<div class="card"><h3>Les quatre parties du Labo</h3><p class="small muted">Exercices terminés${NB}: étapes, séries d’approfondissement, séries de flashcards comptées, essais de ceinture.</p>
+<div class="tw"><table class="mb-tparts"><thead><tr><th>Partie</th><th>Exercices</th><th>7 derniers jours</th><th>Réussite</th><th>5 derniers</th><th>Temps</th><th>Temps 7 jours</th><th>Dernier</th></tr></thead><tbody>${lignes}</tbody></table></div></div>`;
+    if (quoi === 'parties') return tab;
+    return `<div class="card mb-prog" data-f="tout"><h3>Progression</h3><p class="small muted">Chaque point est un exercice terminé, coloré selon la partie (survol${NB}: quoi, quand, score)${NB}; la ligne suit la moyenne des cinq derniers. Les séries de flashcards faites trop vite ne sont pas tracées.</p>
+${legende(true)}<div class="mb-c" data-c="tout">${courbe(EX, 'prof')}</div>${PARTS.map(([k]) => `<div class="mb-c" data-c="${k}" hidden>${courbe(EX.filter(x => x.p === k))}</div>`).join('')}</div>
+<div class="card"><h3>Temps de travail par semaine</h3><p class="small muted">Minutes, partie par partie, sur les douze dernières semaines.</p>${legende(false)}${barres(T, 'semaine', 12)}</div>`;
+  }
+  /* espace professeur (À faire › Activité de la classe) : minutes par jour de toute la classe, par partie */
+  function classeJours(liste, n) {
+    const S = {};
+    for (const { a, etat } of liste) for (const [k, v] of Object.entries(tempsParties(a, etat || {}))) { const x = S[k] = S[k] || [0, 0, 0, 0]; v.forEach((s, i) => { x[i] += s; }); }
+    return legende(false) + barres(S, 'jour', n || 28);
+  }
+  return { html, lier, exercices, tempsParties, barres, legende, fiche, classeJours };
 })();
 
 ;
