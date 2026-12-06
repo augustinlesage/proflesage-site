@@ -1226,6 +1226,20 @@ html.dys .rl-ch small,html.dys .rl-tag{font-size:.85rem}
   .rl .rl-sec{padding:12px}
   .rl-tab th.rl-c{min-width:70px}
 }
+/* éditeur des items (espace professeur › Réglages) */
+.rl-ed-g{border-top:1px solid var(--line);padding:8px 0}
+.rl-ed-g summary{cursor:pointer;padding:4px 0}
+.rl-ed-g[open] summary{margin-bottom:8px}
+.rl-ed{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1.1fr);gap:6px 12px;padding:10px 12px;margin:0 0 8px;background:var(--paper);border-radius:var(--r)}
+.rl-ed .field{max-width:none}
+.rl-ed textarea{font:inherit;font-size:.95rem;color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:7px 10px;resize:vertical}
+.rl-ed input[data-k]:not([type="checkbox"]){background:var(--sheet)}
+.rl-ed-lib input{font-weight:600}
+.rl-ed-b{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.rl-ed-b .rl-tag{margin-left:0}
+.rl-ed.cache{opacity:.6}
+.rl-ed-save{position:sticky;bottom:0;background:var(--sheet);padding:10px 0;display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);margin-top:8px}
+@media (max-width:900px){.rl-ed{grid-template-columns:1fr}}
 
 </style>
 <div id="app"></div>
@@ -34629,7 +34643,7 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
   const NB = ' ';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const GROUPES = [['phr', 'Mes phrases'], ['tps', 'Les verbes et les temps'], ['acc', 'Les accords'], ['hom', 'Les homophones'], ['mot', 'Les mots'], ['cop', 'Ma copie'], ['perso', 'Ajoutés par le professeur']];
-  const ITEMS = [
+  const BASE = [
     {"id": "phr-courtes", "g": "phr", "lib": "Je fais des phrases courtes que je comprends.", "aide": "Une phrase, une idée. Si ma phrase a plusieurs « et » ou « qui », je la coupe en deux.", "ex": "<i>Il pleuvait et il est sorti et il a glissé.</i> → <i>Il pleuvait. Il est sorti et il a glissé.</i>", "err": ["propositions", "liaison-prop"]},
     {"id": "phr-maj-point", "g": "phr", "lib": "Je commence chaque phrase par une majuscule et je la termine par un point.", "aide": "Je repère chaque point : le mot qui suit commence par une majuscule.", "ex": "<i>Le bus est en retard. Nous attendons.</i>", "err": ["ponct-phrase"]},
     {"id": "phr-verbe", "g": "phr", "lib": "Chaque phrase a un verbe conjugué.", "aide": "Je cherche le verbe : je dis la phrase avec « hier » ou « demain », le mot qui change est le verbe.", "ex": "<i>Le matin, très tôt.</i> → <i>Le matin, je pars très tôt.</i>", "err": ["verbe-repere", "nom-ou-verbe"]},
@@ -34679,7 +34693,19 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
     {"id": "c-lisible", "g": "cop", "lib": "J’écris lisiblement et je soigne ma copie.", "aide": "Lettres bien formées, ratures propres : un trait à la règle.", "ex": "", "err": []},
     {"id": "c-relire", "g": "cop", "lib": "Je garde du temps à la fin pour me relire.", "aide": "Cinq minutes à la fin, et je relis plusieurs fois : une seule chose à chaque fois.", "ex": "", "err": []}
   ];
-  const PAR = Object.fromEntries(ITEMS.map(x => [x.id, x]));
+  /* Items modifiables par le professeur (Réglages, 06/12/2026) : relecture-items.json = { mod {id: {lib, aide, ex}}, cache [ids], ajouts [{id, g, lib, aide, ex}] }.
+     Texte saisi : *mots* en italique ; le reste est échappé. */
+  const versHTML = s => esc(s).replace(/\*([^*]+)\*/g, '<i>$1</i>');
+  const versTexte = h => String(h || '').replace(/<\/?i>/g, '*').replace(/<[^>]+>/g, '');
+  let ITEMS = BASE, PAR = {};
+  function catalogue(cat) {
+    cat = cat && typeof cat === 'object' ? cat : {};
+    const mod = cat.mod && typeof cat.mod === 'object' ? cat.mod : {}, cache = Array.isArray(cat.cache) ? cat.cache : [], aj = Array.isArray(cat.ajouts) ? cat.ajouts : [];
+    ITEMS = BASE.map(it => { const x = Object.assign({}, it), m = mod[it.id]; if (m) ['lib', 'aide', 'ex'].forEach(k => { if (typeof m[k] === 'string') x[k] = versHTML(m[k]); }); if (cache.includes(it.id)) x.cache = true; return x; })
+      .concat(aj.filter(a => a && a.id && a.lib).map(a => ({ id: a.id, g: a.g, lib: versHTML(a.lib), aide: versHTML(a.aide || ''), ex: versHTML(a.ex || ''), err: [], ajout: true, cache: cache.includes(a.id) })));
+    PAR = Object.fromEntries(ITEMS.map(x => [x.id, x]));
+  }
+  catalogue(null);
   const MAX = 15; /* au plus 15 items : la fiche imprimée tient en deux pages A4 */
   const ETATS = { 1: ['x', 'Erreur encore là'], 2: ['p', 'En progrès'], 3: ['ok', 'Réussi'] };
   const SVG = { x: '<path d="M7 7l10 10M17 7L7 17"/>', p: '<path d="M4 17l6-6 4 4 6-6"/><path d="M15 9h5v5"/>', ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>' };
@@ -34691,7 +34717,7 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
   /* erreurs repérées dans le Labo (S.parcours.err : {type: {n, d, ex}}) → items proposés, les plus fréquents d’abord */
   function propositions(err) {
     const R = [];
-    ITEMS.forEach(it => { let n = 0, ex = ''; it.err.forEach(t => { const e = err && err[t]; if (e && e.n > 0) { n += e.n; if (!ex && e.ex) ex = e.ex; } }); if (n) R.push({ id: it.id, n, ex }); });
+    ITEMS.forEach(it => { if (it.cache) return; let n = 0, ex = ''; it.err.forEach(t => { const e = err && err[t]; if (e && e.n > 0) { n += e.n; if (!ex && e.ex) ex = e.ex; } }); if (n) R.push({ id: it.id, n, ex }); });
     return R.sort((a, b) => b.n - a.n);
   }
   /* fiche jamais enregistrée : le Labo coche les erreurs repérées au moins deux fois (8 au plus) */
@@ -34716,6 +34742,7 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
   }
 
   function creer(z, o) {
+    if ('cat' in o) catalogue(o.cat);
     let r = normal(o.relec, o.err), ajout = false, minut = null, envoi = Promise.resolve();
     const P = propositions(o.err), PN = Object.fromEntries(P.map(p => [p.id, p]));
     const tu = !o.prof, tes = tu ? 'tes' : 'ses';
@@ -34757,7 +34784,7 @@ ${o.prof && it.g === 'perso' ? `<button type="button" class="rl-sup" data-rl="pe
       const prop = P.filter(p => !r.items[p.id]).slice(0, 6);
       return `<p class="small">${tu ? 'Coche les erreurs que tu fais le plus souvent' : 'Cochez les erreurs les plus fréquentes de l’élève'}${NB}: ${MAX} au plus, pour que la fiche tienne sur deux pages. <b>${n}${NB}/${NB}${MAX}</b></p>
 ${prop.length ? `<div class="rl-prop"><p class="small"><b>Le Labo a aussi repéré${NB}:</b> ${prop.map(p => `<button type="button" class="rl-pp" data-rl="ajouter" data-i="${p.id}"${plein ? ' disabled' : ''}>${PAR[p.id].lib} <span>(${p.n}${NB}fois)</span></button>`).join(' ')}</p></div>` : ''}
-${GROUPES.map(([gr, nom]) => { const L2 = gr === 'perso' ? Object.keys(r.perso).map(id => item(r, id)) : ITEMS.filter(x => x.g === gr); if (!L2.length) return '';
+${GROUPES.map(([gr, nom]) => { const L2 = gr === 'perso' ? Object.keys(r.perso).map(id => item(r, id)) : ITEMS.filter(x => x.g === gr && (!x.cache || r.items[x.id])); if (!L2.length) return '';
         return `<h4 class="rl-g">${gr === 'perso' && tu ? 'Ajoutés par ton professeur' : nom}</h4><ul class="rl-items">${L2.map(ligne).join('')}</ul>`; }).join('')}
 ${o.prof ? `<form class="rl-perso" data-rl-form="perso"><label class="field">Ajouter un item pour cet élève<input name="lib" maxlength="120" required placeholder="Je…"></label><button class="btn ghost" type="submit">Ajouter</button></form>` : ''}`;
     }
@@ -34837,7 +34864,64 @@ ${ajout ? formCtrl() : ''}${tableau(L)}</section>
     setTimeout(() => window.print(), 50);
   }
 
-  g.LABO_RELEC = { ITEMS, GROUPES, MAX, creer, propositions, normal, choisis, imprimer };
+  /* ---------- éditeur des items (espace professeur › Réglages ; Augustin, 06/12/2026 : « ajoute le réglage ») ---------- */
+  const typo = s => String(s || '').replace(/\s+/g, ' ').trim().replace(/[ \u00a0\u202f]*([:;!?»])/g, (m, c, i) => i ? '\u202f' + c : c).replace(/«[ \u00a0\u202f]*/g, '«\u202f');
+  function editeur(z, o) {
+    const propre = c => { c = c && typeof c === 'object' && !Array.isArray(c) ? JSON.parse(JSON.stringify(c)) : {};
+      if (!c.mod || typeof c.mod !== 'object' || Array.isArray(c.mod)) c.mod = {}; ['cache', 'ajouts'].forEach(k => { if (!Array.isArray(c[k])) c[k] = []; }); return c; };
+    let cat = propre(o.cat), ouverts = new Set(), sale = false;
+    const etat = t => { const e = z.querySelector('.rl-ed-etat'); if (e) e.textContent = t; };
+    const val = (it, k) => { const m = cat.mod[it.id]; return m && typeof m[k] === 'string' ? m[k] : versTexte(it[k]); };
+    const ligne = (it, aj) => { const modif = !aj && cat.mod[it.id], cache = cat.cache.includes(it.id);
+      return `<div class="rl-ed${cache ? ' cache' : ''}" data-id="${it.id}">
+<label class="field rl-ed-lib">Item<input data-k="lib" maxlength="160" value="${esc(aj ? it.lib : val(it, 'lib'))}"></label>
+<label class="field">Astuce<textarea data-k="aide" rows="2" maxlength="300">${esc(aj ? it.aide : val(it, 'aide'))}</textarea></label>
+<label class="field">Exemple<input data-k="ex" maxlength="300" value="${esc(aj ? it.ex : val(it, 'ex'))}"></label>
+<div class="rl-ed-b"><label class="p-check"><input type="checkbox" data-k="cache"${cache ? ' checked' : ''}> Masquer (ne plus le proposer aux élèves)</label>
+${modif ? '<button type="button" class="btn ghost small" data-ed="retablir">Rétablir le texte d’origine</button>' : ''}${aj ? '<button type="button" class="btn ghost small" data-ed="suppr">Supprimer cet item</button>' : ''}${modif ? '<span class="rl-tag">modifié</span>' : ''}${aj ? '<span class="rl-tag">ajouté</span>' : ''}</div></div>`; };
+    function lire() {
+      z.querySelectorAll('.rl-ed[data-id]').forEach(d => {
+        const id = d.dataset.id, v = k => typo(d.querySelector(`[data-k="${k}"]`).value), aj = cat.ajouts.find(a => a.id === id);
+        const c = d.querySelector('[data-k="cache"]').checked; cat.cache = cat.cache.filter(x => x !== id); if (c) cat.cache.push(id);
+        if (aj) { aj.lib = v('lib'); aj.aide = v('aide'); aj.ex = v('ex'); return; }
+        const b = BASE.find(x => x.id === id); if (!b) return; const m = {};
+        ['lib', 'aide', 'ex'].forEach(k => { const t = v(k); if (t !== versTexte(b[k])) m[k] = t; });
+        if (Object.keys(m).length) cat.mod[id] = m; else delete cat.mod[id];
+      });
+      z.querySelectorAll('details.rl-ed-g').forEach(d => { if (d.open) ouverts.add(d.dataset.g); else ouverts.delete(d.dataset.g); });
+    }
+    function rendre() {
+      const nb = Object.keys(cat.mod).length, nc = cat.cache.length, na = cat.ajouts.length;
+      z.innerHTML = `<p class="small muted">Les élèves choisissent leurs erreurs fréquentes dans cette liste (onglet «${NB}Mes erreurs${NB}»). Un changement vaut pour toutes les fiches, même celles déjà remplies. Pour l’italique, écris le mot entre astérisques${NB}: *avait*.</p>
+<p class="small">${nb} item${nb > 1 ? 's' : ''} modifié${nb > 1 ? 's' : ''} · ${nc} masqué${nc > 1 ? 's' : ''} · ${na} ajouté${na > 1 ? 's' : ''}</p>
+${GROUPES.filter(([gr]) => gr !== 'perso').map(([gr, nom]) => { const L = BASE.filter(x => x.g === gr), A = cat.ajouts.filter(a => a.g === gr);
+        return `<details class="rl-ed-g" data-g="${gr}"${ouverts.has(gr) ? ' open' : ''}><summary><b>${nom}</b> <span class="small muted">${L.length + A.length} items</span></summary>
+${L.map(it => ligne(it, false)).join('')}${A.map(a => ligne(a, true)).join('')}
+<button type="button" class="btn ghost small" data-ed="ajouter" data-g="${gr}">Ajouter un item dans ce groupe</button></details>`; }).join('')}
+<div class="row rl-ed-save"><button type="button" class="btn" data-ed="enregistrer">Enregistrer les items</button><span class="small muted rl-ed-etat" aria-live="polite"></span></div>`;
+    }
+    z.addEventListener('input', () => { sale = true; etat('Modifications non enregistrées.'); });
+    z.addEventListener('change', () => { sale = true; etat('Modifications non enregistrées.'); });
+    z.addEventListener('click', async ev => {
+      const b = ev.target.closest('[data-ed]'); if (!b) return;
+      const a = b.dataset.ed, id = (b.closest('.rl-ed') || {}).dataset ? (b.closest('.rl-ed') || { dataset: {} }).dataset.id : '';
+      lire();
+      if (a === 'retablir') { delete cat.mod[id]; sale = true; rendre(); etat('Texte d’origine rétabli (pas encore enregistré).'); }
+      if (a === 'suppr') { if (!confirm('Supprimer cet item ? Il disparaitra aussi des fiches qui l’avaient coché.')) return; cat.ajouts = cat.ajouts.filter(x => x.id !== id); cat.cache = cat.cache.filter(x => x !== id); sale = true; rendre(); }
+      if (a === 'ajouter') { let k = 1; while (cat.ajouts.some(x => x.id === 'a' + k)) k++; cat.ajouts.push({ id: 'a' + k, g: b.dataset.g, lib: 'Je…', aide: '', ex: '' }); ouverts.add(b.dataset.g); sale = true; rendre();
+        const d = z.querySelector(`.rl-ed[data-id="a${k}"] input[data-k="lib"]`); if (d) { d.focus(); d.select(); } }
+      if (a === 'enregistrer') {
+        cat.ajouts = cat.ajouts.filter(x => x.lib && x.lib !== 'Je…');
+        etat('Enregistrement…');
+        try { cat = propre(await o.sauver(cat)); sale = false; rendre(); etat('Items enregistrés.'); }
+        catch (e) { etat('Pas enregistré. Réessaie.'); }
+      }
+    });
+    addEventListener('beforeunload', ev => { if (sale && document.body.contains(z)) { ev.preventDefault(); ev.returnValue = ''; } });
+    rendre();
+  }
+
+  g.LABO_RELEC = { BASE, GROUPES, MAX, creer, editeur, catalogue, propositions, normal, choisis, imprimer, items: () => ITEMS };
 })(window);
 
 ;
@@ -35080,11 +35164,53 @@ const LABO_TDB = (function () {
     CACHE = { cl: ctx.clSel, data, A, noms, c };
     return CACHE;
   }
-  async function classe(ctx, force) {
-    if (!ctx.clSel || !ctx.classe()) return ctx.cadre(`<div class="page-h"><h2>Tableau de bord</h2><p>Aucune classe pour l’instant. Importe une sauvegarde (par exemple les données de l’ancien serveur) ou crée une classe dans « Classes et élèves ».</p></div>
-<div class="card p-reg"><div class="row"><button class="btn" type="button" data-x="importer">Importer une sauvegarde</button><button class="btn ghost" type="button" data-o="classes">Créer une classe</button></div></div>`);
-    ctx.cadre('<p class="muted">Chargement du tableau de bord…</p>');
-    const { A, c } = await charger(ctx, force);
+  /* Espace professeur réorganisé (Augustin, 06/12/2026) : la classe se choisit dans l'en-tête ;
+     « À faire » = ce qui attend le professeur puis l'activité de la classe, « Élèves » = la liste et les fiches. */
+  const sansClasse = (ctx, titre) => ctx.cadre(`<div class="page-h"><h2>${titre}</h2><p>Aucune classe pour l’instant. Importe une sauvegarde (par exemple les données de l’ancien serveur) ou crée une classe dans Gestion › Classes et élèves.</p></div>
+<div class="card p-reg"><div class="row"><button class="btn" type="button" data-x="importer">Importer une sauvegarde</button><button class="btn ghost" type="button" data-o="gestion:classes">Créer une classe</button></div></div>`);
+  const majA = () => `<span class="small muted">Mis à jour à ${new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span>`;
+  const btnMaj = '<button class="btn ghost small" type="button" data-x="tdb-maj">Actualiser</button>';
+  /* envois récents des élèves (7 jours), lus dans leur historique : ce que le professeur peut avoir à regarder */
+  const ENVOI = e => e.t === 'bilan' || e.t === 'explique' || e.t === 'test' || e.t === 'diagnostic' || (e.t === 'ceinture' && e.etat !== 'validee') || (e.t === 'etape' && (e.done || /:[cd]$/.test(e.id || '')));
+  function envoisRecents(L, noms) {
+    const lim = Date.now() - 7 * JOUR, R = [];
+    for (const { e, a } of L) if (a) for (const ev of a.J) { const d = Date.parse(ev.ts); if (d >= lim && ENVOI(ev)) R.push({ e, ev, d }); }
+    return R.sort((p, q) => q.d - p.d);
+  }
+  const quand = d => { const x = new Date(d), h = p2(x.getHours()) + NNB + 'h' + NNB + p2(x.getMinutes()); return depuis(d) === 'aujourd’hui' ? 'aujourd’hui à ' + h : depuis(d) === 'hier' ? 'hier à ' + h : 'le ' + frD(x); };
+  /* Les quatre parties du Labo (Augustin, 06/12/2026) : Parcours, Approfondissement, Entrainements, Ceintures,
+     chacune avec ses chiffres des 7 derniers jours ; les couleurs sont celles des modules du Laboratoire. */
+  const APPRO = e => /:[cd]$/.test(e.id || '');
+  function parties(L, c) {
+    const lim = Date.now() - 7 * JOUR, rec = e => Date.parse(e.ts) >= lim, N = c.eleves.length;
+    const moy = l => l.length ? Math.round(l.reduce((s, v) => s + v, 0) / l.length) : null;
+    const pc = v => v == null ? '–' : v + NNB + '%';
+    const el = (n, quoi) => `${n}${NNB}/${NNB}${N} élève${N > 1 ? 's' : ''} ${quoi}`;
+    const P = { et: 0, el: 0, diag: 0, sc: [], sec: 0 }, A = { s: 0, defi: 0, el: 0, sc: [] }, E = { s: 0, el: 0, sc: [], ex: 0 }, C = { r: 0, el: 0, av: 0 };
+    for (const { a } of L) { if (!a) continue;
+      let p = 0, ap = 0;
+      for (const e of a.J) { if (!rec(e)) continue;
+        if (e.t === 'etape' && APPRO(e)) { A.s++; ap++; if (/:d$/.test(e.id)) A.defi++; if (e.total) A.sc.push(e.score / e.total * 100); }
+        else if (e.t === 'etape' && e.done) { P.et++; p++; P.sec += +e.sec || 0; if (e.total) P.sc.push(e.score / e.total * 100); }
+        else if (e.t === 'diagnostic') { P.diag++; p++; }
+        else if (e.t === 'ceinture' && e.etat !== 'validee') C.r++; }
+      if (p) P.el++; if (ap) A.el++;
+      const s7 = a.series.filter(x => x.d >= lim); E.ex += s7.filter(x => x.raison).length;
+      const v7 = s7.filter(x => !x.raison); E.s += v7.length; if (v7.length) E.el++; v7.forEach(x => E.sc.push(x.pct));
+      C.av += a.aValider.length; if (a.ceintures.length) C.el++; }
+    const part = (cle, titre, val, lbl, lignes) => `<div class="tb-part" style="--pc:var(--m-${cle})"><span class="tb-tl">${titre}</span><b class="tb-tv">${val}</b><span class="tb-ts">${lbl}</span><ul>${lignes.filter(Boolean).map(l => `<li>${l}</li>`).join('')}</ul></div>`;
+    return `<div class="card tb-parts-c"><h3>Les quatre parties du Labo <span class="small muted">(7 derniers jours)</span></h3>
+<div class="tb-parts">
+${part('parcours', 'Parcours', P.et, `étape${P.et > 1 ? 's' : ''} terminée${P.et > 1 ? 's' : ''}`, [el(P.el, 'au travail'), `réussite moyenne${NB}: ${pc(moy(P.sc))}`, P.diag ? `${P.diag} diagnostic${P.diag > 1 ? 's' : ''} fait${P.diag > 1 ? 's' : ''}` : '', P.sec ? `${duree(P.sec)} dans les étapes` : ''])}
+${part('approfondissement', 'Approfondissement', A.s, `série${A.s > 1 ? 's' : ''} faite${A.s > 1 ? 's' : ''}`, [el(A.el, 'au travail'), `dont ${A.defi} défi${A.defi > 1 ? 's' : ''}, ${A.s - A.defi} de consolidation`, `réussite moyenne${NB}: ${pc(moy(A.sc))}`])}
+${part('entrainements', 'Entrainements', E.s, `série${E.s > 1 ? 's' : ''} de flashcards`, [el(E.el, 'au travail'), `réussite moyenne${NB}: ${pc(moy(E.sc))}`, E.ex ? `${E.ex} série${E.ex > 1 ? 's' : ''} trop rapide${E.ex > 1 ? 's' : ''}, non comptée${E.ex > 1 ? 's' : ''}` : ''])}
+${part('ceintures', 'Ceintures', C.r, `ceinture${C.r > 1 ? 's' : ''} réussie${C.r > 1 ? 's' : ''}`, [C.av ? `<b>${C.av} à valider</b>` : 'aucune à valider', el(C.el, 'avec au moins une ceinture')])}
+</div></div>`;
+  }
+  async function aFaire(ctx, force) {
+    if (!ctx.clSel || !ctx.classe()) return sansClasse(ctx, 'À faire');
+    ctx.cadre('<p class="muted">Chargement…</p>');
+    const { A, c, noms } = await charger(ctx, force);
     const L = c.eleves.map(e => ({ e, a: A[e.id] }));
     const actifs7 = L.filter(x => x.a && x.a.derniere && x.a.derniere >= Date.now() - 7 * JOUR).length;
     const t7 = L.reduce((s, x) => s + (x.a ? x.a.temps7 : 0), 0), s7 = L.reduce((s, x) => s + (x.a ? x.a.series7 : 0), 0);
@@ -35100,18 +35226,36 @@ const LABO_TDB = (function () {
     /* domaines : test de positionnement de la classe */
     const domTest = {};
     for (const x of L) if (x.a && x.a.testDoms) for (const [d, st] of Object.entries(x.a.testDoms)) { const o = domTest[d] = domTest[d] || { solide: 0, consolider: 0, travailler: 0 }; if (o[st] != null) o[st]++; }
-    ctx.cadre(`<div class="page-h"><h2>Tableau de bord</h2><p>Toute la progression enregistrée${NB}: séries de flashcards, test de positionnement, ceintures, parcours et bilans reçus. Clique sur un élève pour voir sa fiche.</p></div>
-<div class="card p-reg"><div class="p-row">${ctx.selClasse()}<span class="small muted">Mis à jour à ${new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span><details class="p-actions"><summary class="btn ghost">Actions<svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="p-actions-m" role="menu"><button class="p-act-i" type="button" role="menuitem" data-x="tdb-maj">Actualiser</button><button class="p-act-i" type="button" role="menuitem" data-x="tdb-csv">Télécharger le tableau (CSV)</button><button class="p-act-i" type="button" role="menuitem" data-x="sauvegarde">Sauvegarde complète (JSON)</button><button class="p-act-i" type="button" role="menuitem" data-x="importer">Importer une sauvegarde</button><button class="p-act-i" type="button" role="menuitem" data-x="export-cahier" title="Badges et ceintures de toutes les classes, à importer dans le Cahier de suivi">Badges pour le Cahier (JSON)</button><button class="p-act-i" type="button" role="menuitem" data-x="mcp-adresse" title="Adresse à ajouter une fois dans claude.ai : le Cahier de suivi lit alors les badges tout seul">Connecteur du Cahier</button></div></details></div>
-<div id="p-mcp"></div></div>
-<div class="tb-tuiles">
+    const AV = L.flatMap(x => x.a ? x.a.aValider.map(v => ({ e: x.e, v })) : []).sort((p, q) => (q.v.s.date || '').split('/').reverse().join('').localeCompare((p.v.s.date || '').split('/').reverse().join('')));
+    const EN = envoisRecents(L, noms), MAXE = 12;
+    ctx.badge(AV.length);
+    ctx.cadre(`<div class="page-h"><h2>À faire</h2><p>Ce qui attend une action de ta part, puis l’activité de la classe. Clique sur un prénom pour ouvrir la fiche de l’élève.</p></div>
+<div class="p-row p-maj">${majA()}${btnMaj}</div>
+<div class="tb-cols">
+<div class="card"><h3>Ceintures à valider <span class="small muted">(${AV.length})</span></h3>${AV.length ? `<p class="small muted">Réussies par l’élève, pas encore validées. Vérifie le code de contrôle s’il te le montre, puis valide.</p><ul class="tb-envois tb-av">
+${AV.map(({ e, v }) => `<li><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc((ECH.find(z => z[0] === v.ech) || [, v.ech])[1])}, ${esc(v.nom)}${v.s.score != null ? ` (${esc(v.s.score)}/${esc(v.s.total)})` : ''}<br><span class="small muted">${v.s.date ? 'le ' + esc(v.s.date) : ''}${v.s.code ? ` · code <code>${esc(v.s.code)}</code>` : ''}</span></span><button class="btn ghost small" type="button" data-x="valider" data-el="${esc(e.id)}" data-b="${esc(v.id)}">Valider</button></li>`).join('')}</ul>` : '<p class="small muted">Aucune pour cette classe.</p>'}</div>
+<div class="card"><h3>Envois récents <span class="small muted">(7 derniers jours)</span></h3>${EN.length ? `<ul class="tb-envois">${EN.slice(0, MAXE).map(({ e, ev, d }) => `<li><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${JOURNAL_TXT(ev, noms)} <span class="small muted">· ${quand(d)}</span></li>`).join('')}</ul>${EN.length > MAXE ? `<p class="small muted">et ${EN.length - MAXE} autre${EN.length - MAXE > 1 ? 's' : ''} : voir l’historique dans chaque fiche.</p>` : ''}` : '<p class="small muted">Rien cette semaine.</p>'}</div>
+</div>
+<div class="card"><h3>Points de vigilance <span class="small muted">(${vigs.length})</span></h3>${vigs.length ? (() => { const V = vigs.sort((p, q) => q.v[0] - p.v[0]), li = ({ e, v }) => `<li class="tb-v g${v[0]}"><span class="tb-vi">${ico(v[1], 16)}</span><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc(v[2])}</span></li>`, MAXV = 6;
+  return `<ul class="tb-vlist">${V.slice(0, MAXV).map(li).join('')}</ul>${V.length > MAXV ? `<details class="tb-plus"><summary>Voir les ${V.length - MAXV} autres</summary><ul class="tb-vlist">${V.slice(MAXV).map(li).join('')}</ul></details>` : ''}`; })() : '<p class="small muted">Rien à signaler.</p>'}</div>
+${parties(L, c)}
+<div class="card"><h3>Activité de la classe</h3><div class="tb-tuiles tb-act">
 ${tuile('Élèves actifs', `${actifs7}${NNB}/${NNB}${c.eleves.length}`, '7 derniers jours')}
 ${tuile('Temps de travail moyen', actifs7 ? duree(t7 / actifs7) : '–', 'par élève actif, 7 derniers jours')}
-${tuile('Séries terminées', s7, '7 derniers jours')}
-${tuile('Réussite moyenne', moyR == null ? '–' : moyR + NNB + '%', 'séries comptées')}
-${tuile('Ceintures réussies', nbC, nbAV ? `dont ${nbAV} à valider` : 'toutes validées')}
-${tuile('Points de vigilance', vigs.length, `${vigs.filter(v => v.v[0] >= 2).length} importants`)}
+</div><p class="small muted">Minutes de travail par jour, sur les quatre dernières semaines.</p>${histo(mins, J28.map(frD), 'min', 'Minutes de travail par jour')}</div>
+<div class="tb-cols">
+<div class="card"><h3>Lots les plus difficiles</h3><p class="small muted">Réussite moyenne de la dernière série de chaque élève (au moins deux élèves).</p>${durs.length ? `<div class="tw"><table><thead><tr><th>Lot</th><th>Élèves</th><th>Réussite</th></tr></thead><tbody>${durs.map(p => `<tr><td>${esc(p.nom)}</td><td class="n">${p.el}</td><td>${barre(p.moy, 70)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">Pas encore assez de données.</p>'}
+${Object.keys(domTest).length ? `<h3 style="margin-top:18px">Test de positionnement de la classe</h3><div class="tw"><table><thead><tr><th>Domaine</th><th>Solide</th><th>À consolider</th><th>À travailler</th></tr></thead><tbody>${Object.entries(domTest).map(([d, o]) => `<tr><td>${esc(NOMDOM[d] || d)}</td><td class="n">${o.solide}</td><td class="n">${o.consolider}</td><td class="n"><b>${o.travailler}</b></td></tr>`).join('')}</tbody></table></div>` : ''}</div>
 </div>
-<div class="card"><h3>Activité de la classe</h3><p class="small muted">Minutes de travail par jour, sur les quatre dernières semaines.</p>${histo(mins, J28.map(frD), 'min', 'Minutes de travail par jour')}</div>
+${erreursClasse(CACHE.data.eleves)}`);
+  }
+  async function eleves(ctx, force) {
+    if (!ctx.clSel || !ctx.classe()) return sansClasse(ctx, 'Élèves');
+    ctx.cadre('<p class="muted">Chargement…</p>');
+    const { A, c } = await charger(ctx, force);
+    const L = c.eleves.map(e => ({ e, a: A[e.id] }));
+    ctx.cadre(`<div class="page-h"><h2>Élèves</h2><p>Une ligne par élève, avec toute la progression enregistrée (flashcards, test de positionnement, ceintures, parcours, bilans). Clique sur un élève pour ouvrir sa fiche.</p></div>
+<div class="p-row p-maj">${majA()}${btnMaj}<button class="btn ghost small" type="button" data-x="tdb-csv">Télécharger le tableau (CSV)</button></div>
 <div class="card tw p-table tb-table"><table><thead><tr><th>Prénom</th><th>Dernière activité</th><th>Temps (7 j)</th><th>Temps total</th><th>Séries</th><th>Réussite</th><th>Tendance</th><th>Ceintures</th><th>Badges</th><th>Note proposée</th><th>Vigilance</th></tr></thead><tbody>
 ${L.map(({ e, a }) => { if (!a) return ''; const nbB = a.badges.filter(b => b.ok).length;
       return `<tr class="tb-ligne-el" data-x="tdb-eleve" data-el="${esc(e.id)}" tabindex="0"><th scope="row"><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}">${esc(e.prenom)}</a></th>
@@ -35120,15 +35264,9 @@ ${L.map(({ e, a }) => { if (!a) return ''; const nbB = a.badges.filter(b => b.ok
 <td>${barre(a.reussite)}</td><td>${tend(a.tendance)}</td><td class="n">${a.ceintures.length}${a.aValider.length ? `<br><span class="small muted">${a.aValider.length} à valider</span>` : ''}</td>
 <td class="n">${nbB}${NNB}/${NNB}${a.badges.length}</td><td class="n"><b>${a.k ? virgule(a.k.note) : '–'}</b></td>
 <td>${a.V.filter(v => v[0] >= 1).slice(0, 3).map(v => `<span class="tb-vchip g${v[0]}" title="${esc(v[2])}">${ico(v[1], 14)}</span>`).join('')}${a.V.filter(v => v[0] >= 1).length > 3 ? '<span class="small muted">…</span>' : ''}</td></tr>`; }).join('')}
-</tbody></table></div>
-<div class="tb-cols">
-<div class="card"><h3>Points de vigilance</h3>${vigs.length ? `<ul class="tb-vlist">${vigs.sort((p, q) => q.v[0] - p.v[0]).map(({ e, v }) => `<li class="tb-v g${v[0]}"><span class="tb-vi">${ico(v[1], 16)}</span><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc(v[2])}</span></li>`).join('')}</ul>` : '<p class="small muted">Rien à signaler.</p>'}</div>
-<div class="card"><h3>Lots les plus difficiles</h3><p class="small muted">Réussite moyenne de la dernière série de chaque élève (au moins deux élèves).</p>${durs.length ? `<div class="tw"><table><thead><tr><th>Lot</th><th>Élèves</th><th>Réussite</th></tr></thead><tbody>${durs.map(p => `<tr><td>${esc(p.nom)}</td><td class="n">${p.el}</td><td>${barre(p.moy, 70)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">Pas encore assez de données.</p>'}
-${Object.keys(domTest).length ? `<h3 style="margin-top:18px">Test de positionnement de la classe</h3><div class="tw"><table><thead><tr><th>Domaine</th><th>Solide</th><th>À consolider</th><th>À travailler</th></tr></thead><tbody>${Object.entries(domTest).map(([d, o]) => `<tr><td>${esc(NOMDOM[d] || d)}</td><td class="n">${o.solide}</td><td class="n">${o.consolider}</td><td class="n"><b>${o.travailler}</b></td></tr>`).join('')}</tbody></table></div>` : ''}</div>
-</div>
-${erreursClasse(CACHE.data.eleves)}`);
-    ctx.lierClasse();
+</tbody></table></div>`);
   }
+  const classe = aFaire;
 
   /* ---------- fiche élève ---------- */
   const JOURNAL_TXT = (e, noms) => {
@@ -35186,7 +35324,7 @@ ${erreursClasse(CACHE.data.eleves)}`);
     const { S12, minSem } = semaines12(a);
     const lots = Object.values(a.lots).sort((p, q) => (q.series[q.series.length - 1].d) - (p.series[p.series.length - 1].d));
     const k = a.k;
-    ctx.cadre(`<div class="tb-fh"><button class="btn ghost" type="button" data-x="tdb-retour">${ico('retour', 16)} Toute la classe</button>
+    ctx.cadre(`<div class="tb-fh"><button class="btn ghost" type="button" data-x="tdb-retour">${ico('retour', 16)} Tous les élèves</button>
 <div class="page-h"><h2>${esc(e.prenom)}</h2><p>${esc(c.nom)} · dernière activité${NB}: ${a.derniere ? frD(a.derniere) + ' (' + depuis(a.derniere) + ')' : 'jamais'}</p></div></div>
 <div class="tb-tuiles">
 ${tuile('Temps de travail', a.tempsTotal ? duree(a.tempsTotal) : '–', `${duree(a.temps7)} ces 7 derniers jours${a.tempsParcours ? ` · dont ${duree(a.tempsParcours)} dans les parcours` : ''}`)}
@@ -35220,7 +35358,7 @@ ${effacerJours(a, id)}
     let d; try { d = await ctx.appel('relecture', { cl: c.id, el: e.id }); } catch (err) { z.innerHTML = '<p class="small">Fiche indisponible pour le moment.</p>'; return; }
     if (!document.body.contains(z)) return;
     const x = ((CACHE.data || {}).eleves || []).find(y => y.el === e.id), P = ((((x || {}).etat || {}).labo || {}).parcours) || {};
-    LABO_RELEC.creer(z, { prof: true, relec: d.relec, err: P.err || {}, prenom: e.prenom, classe: c.nom,
+    LABO_RELEC.creer(z, { prof: true, cat: d.cat, relec: d.relec, err: P.err || {}, prenom: e.prenom, classe: c.nom,
       sauver: r => ctx.appel('relecture-sauver', { cl: c.id, el: e.id, relec: r }).then(y => y.relec),
       pourClasse: k => ctx.appel('relecture-controle', Object.assign({ cl: c.id, el: e.id }, k)).then(y => y.relec) });
   }
@@ -35270,7 +35408,7 @@ ${effacerJours(a, id)}
   }
   const faitDe = (x, pid, sid) => { const pr = ((((x && x.etat) || {}).labo || {}).parcours || {}).prog || {}; const r = pr[pid + ':' + sid]; return r && r.done ? r : null; };
   async function plan(ctx, force) {
-    if (!ctx.clSel || !ctx.classe()) return ctx.cadre('<div class="page-h"><h2>Plan de travail</h2><p>Crée d’abord une classe dans « Classes et élèves ».</p></div>');
+    if (!ctx.clSel || !ctx.classe()) return ctx.cadre('<div class="page-h"><h2>Travail donné</h2><p>Crée d’abord une classe dans Gestion › Classes et élèves.</p></div>');
     ctx.cadre('<p class="muted">Chargement…</p>');
     const { data, c } = await charger(ctx, force);
     if (force || PL.cl !== ctx.clSel || !PL.plans) { PL.plans = (await ctx.appel('plans', { cl: ctx.clSel })).plans; PL.cl = ctx.clSel; }
@@ -35287,13 +35425,11 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
     const ligne = q => { const s = etapeDe(q.pid, q.sid), faits = q.el.filter(id => faitDe(X[id], q.pid, q.sid)).length;
       return `<tr><td>${esc(frD(new Date(q.date)))}</td><td>${esc((R[q.pid] || {}).t || q.pid)}<br><b>${s ? esc(s.t.replace(/<[^>]+>/g, '')) : esc(q.sid)}</b></td><td>${CH[q.ch]}</td><td>${q.el.map(nom).join(', ')}</td><td class="n">${faits}${NNB}/${NNB}${q.el.length}</td>
 <td><div class="row"><button class="btn ghost small" type="button" data-x="plan-fiche" data-id="${esc(q.id)}">Fiche</button><button class="btn ghost small" type="button" data-x="plan-retirer" data-id="${esc(q.id)}">Retirer</button></div></td></tr>`; };
-    ctx.cadre(`<div class="page-h"><h2>Plan de travail</h2><p>Les groupes de besoin viennent du diagnostic de chaque élève. Assigne une étape et un chemin à un groupe${NB}: l’élève la voit en tête de son accueil («${NNB}Ton travail${NNB}»).</p></div>
-<div class="card p-reg"><div class="p-row">${ctx.selClasse()}
-<label class="field">Parcours<select id="pl-pid">${pids.map(k => `<option value="${k}"${k === PL.pid ? ' selected' : ''}>${esc(R[k].t)}</option>`).join('')}</select></label>
+    ctx.cadre(`<div class="page-h"><h2>Travail donné</h2><p>Les groupes de besoin viennent du diagnostic de chaque élève. Assigne une étape et un chemin à un groupe${NB}: l’élève la voit en tête de son accueil («${NNB}Ton travail${NNB}»).</p></div>
+<div class="card p-reg"><div class="p-row"><label class="field">Parcours<select id="pl-pid">${pids.map(k => `<option value="${k}"${k === PL.pid ? ' selected' : ''}>${esc(R[k].t)}</option>`).join('')}</select></label>
 <label class="field">Étape<select id="pl-sid">${p.s.map(s => `<option value="${esc(s.id)}"${s.id === PL.sid ? ' selected' : ''}>${esc(s.id)} · ${esc(s.t.replace(/<[^>]+>/g, ''))}</option>`).join('')}</select></label></div></div>
 <div class="pl-grs">${GR.map(col).join('')}</div>
 <div class="card tw p-table"><h3>Travail assigné</h3>${PL.plans.length ? `<table><thead><tr><th>Date</th><th>Étape</th><th>Chemin</th><th>Élèves</th><th>Faite</th><th></th></tr></thead><tbody>${PL.plans.slice().reverse().map(ligne).join('')}</tbody></table>` : '<p class="small muted">Rien pour l’instant.</p>'}</div>`);
-    ctx.lierClasse(plan);
     const sp = document.getElementById('pl-pid'), ss = document.getElementById('pl-sid');
     if (sp) sp.addEventListener('change', e => { PL.pid = e.target.value; PL.sid = ''; plan(ctx); });
     if (ss) ss.addEventListener('change', e => { PL.sid = e.target.value; plan(ctx); });
@@ -35321,7 +35457,7 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
       fiche((REFP()[PL.pid] || {}).t || '', etapeDe(PL.pid, PL.sid), t.dataset.ch, [...document.querySelectorAll(`input[data-gr="${t.dataset.gr}"]:checked`)].map(i => nom(i.value)));
     }
   }
-  return { plan, planAction, pourCahier, classe, eleve, lignesCSV, vider: () => { CACHE = { cl: '', data: null, A: null }; }, analyse, vueEleve, cache: () => CACHE, texte: (e, noms) => JOURNAL_TXT(e, noms || CACHE.noms || {}) };
+  return { plan, planAction, pourCahier, classe, aFaire, eleves, eleve, lignesCSV, vider: () => { CACHE = { cl: '', data: null, A: null }; }, analyse, vueEleve, cache: () => CACHE, texte: (e, noms) => JOURNAL_TXT(e, noms || CACHE.noms || {}) };
 })();
 
 ;
@@ -35674,7 +35810,7 @@ ${n > 1 ? `<div class="bg-notif-l">${bgAffiches.slice(-4).reverse().map(x => `<d
     catch (err) { if (err.status === 401) return deconnexion(true); delete z.dataset.fait; z.innerHTML = '<p class="small">Impossible de charger ta fiche pour le moment. Réessaie plus tard.</p>'; return; }
     if (!document.body.contains(z)) return;
     const S = (typeof LABO !== 'undefined' && LABO.S) || lire(KL) || {};
-    LABO_RELEC.creer(z, { relec: d.relec, err: (S.parcours || {}).err || {}, prenom: compte.prenom, classe: nomClasse(compte.classe),
+    LABO_RELEC.creer(z, { cat: d.cat, relec: d.relec, err: (S.parcours || {}).err || {}, prenom: compte.prenom, classe: nomClasse(compte.classe),
       sauver: r => appel('relecture-sauver', { jeton: compte.jeton, relec: r }).then(x => x.relec) });
   }
   /* ---------- « Mes bilans » (lot 6, 23/11/2026) ----------
