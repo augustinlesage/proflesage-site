@@ -9380,52 +9380,10 @@ function renderSidebar() {
     <button class="btn block ghost" id="btn-csv-all">Exporter tout en CSV</button>
     <button class="btn block ghost" id="btn-backup">Sauvegarde complète (.json)</button>
     <button class="btn block ghost" id="btn-restore">Restaurer une sauvegarde</button>
-    <div class="side-sep"></div>
-    <button class="btn block ${showRes === 'reglages' ? '' : 'ghost'}" id="btn-reglages">Réglages</button>
     ${storageOk ? '' : '<p class="warn-note">L’enregistrement automatique ne fonctionne pas dans ce navigateur : pensez à faire une sauvegarde.</p>'}`;
 }
-/* ---------- Réglages des élèves (25/11/2026, Augustin) ----------
-   « Il faut lire la correction » : après une réponse fausse, la carte reste sur la correction N secondes chez les élèves (eleve.js).
-   Enregistré sur le serveur du Laboratoire (labo-donnees/reglages.json) par index.php de /labo/flashcards-prof/ (cookie enseignant).
-   Hors de proflesage.fr (artefact, fichier local) : page affichée en lecture seule. */
-const REG_URL = /^\/labo\/flashcards-prof\//.test(location.pathname) ? location.pathname.replace(/[^/]*$/, '') + '?reglages' : null;
-let regSrv = null;
-async function regAppel(body) {
-  const r = await fetch(REG_URL, { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}) });
-  const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(d.erreur || 'Erreur du serveur.');
-  return d;
-}
-function renderReglages(msg, bad) {
-  const NBs = '\u202f', g = regSrv || { lireCorrection: true, lireSec: 2, ecoute: true }, dis = REG_URL && regSrv ? '' : ' disabled';
-  $('#main').innerHTML = `<div class="res-page reg-page">
-    <div class="deck-head"><div class="deck-title"><div class="res-kicker">Réglages</div><h1>Réglages des élèves</h1><div class="muted">Ils s’appliquent à tous les élèves, dans les flashcards du Laboratoire (proflesage.fr).</div></div></div>
-    <section class="res-group"><h2>Lire la correction</h2>
-      <p class="muted">Après une réponse fausse (mauvais choix, mauvaise réponse écrite ou «${NBs}Je ne sais pas${NBs}»), la carte reste sur la correction avec le message «${NBs}Il faut lire la correction.${NBs}» avant de pouvoir passer à la suivante.</p>
-      ${REG_URL ? '' : '<p class="warn-note">Ces réglages ne s’enregistrent que dans la version prof en ligne (Laboratoire, espace professeur, onglet «\u202fFlashcards (version prof)\u202f»).</p>'}
-      <div class="reg-form">
-        <label class="reg-check"><input type="checkbox" id="reg-lire" form="reg-form"${g.lireCorrection ? ' checked' : ''}${dis}> Bloquer la carte après une réponse fausse</label>
-        <label class="field reg-sec">Durée du blocage<span class="reg-inline"><input type="number" id="reg-sec" form="reg-form" min="1" max="30" step="1" value="${g.lireSec}"${dis}> secondes</span></label>
-      </div></section>
-    <section class="res-group"><h2>Écouter l’exemple</h2>
-      <p class="muted">Un bouton «${NBs}Écouter${NBs}» lit à voix haute l’exemple du recto (phrase, texte ou mot), avec la synthèse vocale de l’appareil. La réponse n’est jamais lue${NBs}; un trou est lu comme un silence. Pour les dictées, le texte est lu en entier, comme une dictée en classe.</p>
-      <form class="reg-form" id="reg-form">
-        <label class="reg-check"><input type="checkbox" id="reg-ecoute"${g.ecoute !== false ? ' checked' : ''}${dis}> Afficher le bouton «${NBs}Écouter${NBs}» pendant les révisions</label>
-        <div><button class="btn" type="submit"${dis}>Enregistrer</button></div>
-        <p class="reg-msg${bad ? ' bad' : ''}" id="reg-msg" role="status">${msg || ''}</p>
-      </form></section>
-  </div>`;
-  $('#reg-form').addEventListener('submit', async e => {
-    e.preventDefault();
-    const sec = Math.round(+$('#reg-sec').value);
-    if (!(sec >= 1 && sec <= 30)) return renderReglages('La durée doit être comprise entre 1 et 30\u202fsecondes.', true);
-    try { regSrv = await regAppel({ lireCorrection: $('#reg-lire').checked, lireSec: sec, ecoute: $('#reg-ecoute').checked }); renderReglages('Enregistré. Les élèves l’auront à la prochaine ouverture d’un lot.'); }
-    catch (err) { renderReglages(err.message, true); }
-  });
-  if (REG_URL && !regSrv) regAppel().then(d => { regSrv = d; if (showRes === 'reglages') renderReglages(); }).catch(err => { if (showRes === 'reglages') renderReglages(err.message, true); });
-}
+/* Réglages des élèves (lire la correction, Écouter) : depuis le 06/12/2026, dans l’espace professeur du Laboratoire, Gestion › Réglages (Augustin). */
 function renderMain() {
-  if (showRes === 'reglages') return renderReglages();
   if (showRes === 'about') return renderAbout();
   if (showRes === 'notions') return renderNotions();
   if (showRes) return renderRessources();
@@ -9543,7 +9501,6 @@ document.addEventListener('click', async e => {
   const resFile = e.target.closest('[data-res-file]');
   if (resFile) { e.preventDefault(); const b64 = RES_FILES[resFile.dataset.resFile]; if (b64 && /^a\//.test(b64)) { const l = document.createElement('a'); l.href = b64; l.download = resFile.dataset.resName || ''; document.body.appendChild(l); l.click(); l.remove(); return; } if (b64) { const bin = atob(b64), u8 = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k); download(new Blob([u8], { type: 'application/pdf' }), resFile.dataset.resName); } return; }
   if (e.target.closest('#btn-notions')) { showRes = 'notions'; nvLevel = null; render(); $('#main').scrollTop = 0; window.scrollTo(0, 0); return; }
-  if (e.target.closest('#btn-reglages')) { showRes = 'reglages'; render(); $('#main').scrollTop = 0; window.scrollTo(0, 0); return; }
   if (e.target.closest('#btn-about')) { showRes = 'about'; render(); $('#main').scrollTop = 0; window.scrollTo(0, 0); return; }
   if (e.target.closest('#btn-res, #btn-res-2')) { showRes = true; render(); $('#main').scrollTop = 0; window.scrollTo(0, 0); return; }
   if (e.target.closest('#btn-new-deck')) return deckSettings(null);
@@ -10590,9 +10547,11 @@ const LIRE = (() => {
     const fini = () => { if (t !== tour) return; const f = fin; fin = null; if (f) f(); };
     const suite = () => {
       if (t !== tour) return; if (i >= m.length) return fini();
-      const u = new SpeechSynthesisUtterance(m[i++]); u.lang = 'fr-FR'; if (voix) u.voice = voix; u.rate = lent ? .8 : .9;
-      u.onend = () => { if (t === tour) setTimeout(suite, i < m.length ? 900 : 0); }; u.onerror = fini;
-      speechSynthesis.speak(u);
+      try {
+        const u = new SpeechSynthesisUtterance(m[i++]); u.lang = 'fr-FR'; if (voix) u.voice = voix; u.rate = lent ? .8 : .9;
+        u.onend = () => { if (t === tour) setTimeout(suite, i < m.length ? 900 : 0); }; u.onerror = fini;
+        speechSynthesis.speak(u);
+      } catch (_) { fini(); }
     };
     suite();
   }
@@ -12025,6 +11984,8 @@ window.addEventListener('resize', () => { });
     const m = prefs.bilan, c = compteLabo();
     if (c) return `<div class="ps-banner bi-banner bi-compte"><span class="ps-bicon">${FC_ICO('check', 24)}</span><span><b>${esc(c.prenom)} · ${esc(c.classe)}</b><br><span class="ps-bsub">Ta progression est sauvegardée automatiquement. <a href="/labo/">Ce n’est pas toi${NB}?</a></span></span></div>`;
     const lien = window.LABO_API ? `<a class="ps-banner bi-banner" href="/labo/?retour=${encodeURIComponent(location.pathname)}"><span class="ps-bicon">${FC_ICO('user', 24)}</span><span><b>Me connecter</b><br><span class="ps-bsub">Choisis ta classe et ton prénom${NB}: ta progression sera sauvegardée et ton professeur la verra.</span></span></a>` : '';
+    /* sur proflesage.fr (LABO_API) : seulement « Me connecter » ; l'envoi par code de classe ne reste que hors du site (06/12/2026, Augustin) */
+    if (window.LABO_API) return lien;
     return lien + `<button class="ps-banner bi-banner" data-el="bi-intro"><span class="ps-bicon">${FC_ICO('send', 24)}</span><span><b>Envoyer mon bilan à mon professeur</b><br><span class="ps-bsub">${m && m.date ? 'Dernier envoi le ' + esc(m.date) + '.' : 'Tes scores, ton test et tes points solides ou fragiles.'}</span></span></button>`;
   }
   function biCalc() {
@@ -12214,6 +12175,16 @@ window.LABO_API='/labo/api';
     (Array.isArray(a) ? a : []).concat(Array.isArray(b) ? b : []).forEach(h => { if (!h || typeof h !== 'object') return; const c = [h.pid, h.k, h.date, h.ok].join('|'); if (!vu.has(c)) { vu.add(c); L.push(h); } });
     return L.sort((x, y) => jour(x.date) - jour(y.date)).slice(-30);
   }
+  /* atelier de calligraphie (05/12/2026) : cases, défis et stations réunis ; records : le plus grand ; date de fin : la première */
+  function calli(a, b) {
+    a = obj(a); b = obj(b); if (!Object.keys(a).length) return b; if (!Object.keys(b).length) return a;
+    const r = Object.assign({}, a, b, { c: Object.assign({}, obj(a.c), obj(b.c)), d: Object.assign({}, obj(b.d), obj(a.d)), f: Object.assign({}, obj(b.f), obj(a.f)), rec: Object.assign({}, obj(a.rec), obj(b.rec)) });
+    ['minute', 'phraseMax', 'sauts'].forEach(k => { const v = Math.max(+obj(a.rec)[k] || 0, +obj(b.rec)[k] || 0); if (v) r.rec[k] = v; });
+    if (a.fini || b.fini) r.fini = a.fini && b.fini ? (jour(a.fini) <= jour(b.fini) ? a.fini : b.fini) : a.fini || b.fini;
+    return r;
+  }
+  /* exercices et leçons : par clé, celui qui est terminé, sinon le plus récent */
+  function exos(a, b) { const r = Object.assign({}, obj(a)); for (const [k, s] of Object.entries(obj(b))) { const v = r[k]; if (!v || !(obj(v).done && !obj(s).done)) r[k] = s; } return r; }
   function fusion(A, B) {
     A = obj(A); B = obj(B);
     const la = obj(A.labo), lb = obj(B.labo), fa = obj(A.fc), fb = obj(B.fc);
@@ -12222,6 +12193,8 @@ window.LABO_API='/labo/api';
       ceintures: ceintures(la.ceintures, lb.ceintures),
       parcours: Object.assign({}, pa, pb, { prog: prog(pa.prog, pb.prog), diag: Object.assign({}, obj(pa.diag), obj(pb.diag)), sortie: Object.assign({}, obj(pa.sortie), obj(pb.sortie)), err: errs(pa.err, pb.err), diagH: diagH(pa.diagH, pb.diagH), chrono: maxi(pa.chrono, pb.chrono), temps: maxi(pa.temps, pb.temps), textes: Object.assign({}, obj(pa.textes), obj(pb.textes)), last: pb.last || pa.last || null })
     });
+    if (la.calli || lb.calli) labo.calli = calli(la.calli, lb.calli);
+    if (la.exercices || lb.exercices) labo.exercices = exos(la.exercices, lb.exercices);
     const fc = Object.assign({}, fa, fb, { res: res(fa.res, fb.res) });
     if (fa.test && (!fb.test || jour(fa.test.date) > jour(fb.test.date))) fc.test = fa.test; /* le test le plus récent */
     return { labo, fc };
@@ -12284,6 +12257,11 @@ const LABO_SYNC = (function () {
 
   /* Ce que le serveur sait en plus (ceinture validée par le professeur, autre navigateur) :
      on l'ajoute à l'état en mémoire SANS remplacer les objets (ceintures.js et parcours.js en gardent la référence). */
+  /* « Problèmes de graphie » du Cahier de suivi (05/12/2026) : met en évidence l'atelier de calligraphie (atelier.js) */
+  function graphie(d) {
+    if (!d || typeof d.graphie !== 'boolean' || typeof LABO === 'undefined' || !LABO.S) return;
+    if (LABO.S.graphie !== d.graphie) { LABO.S.graphie = d.graphie; ecrire(KL, LABO.S); if (document.getElementById('vue')) LABO.route(); }
+  }
   function appliquer(serveur) {
     if (!serveur) return;
     const m = fusion(etatLocal(), serveur);
@@ -12292,6 +12270,8 @@ const LABO_SYNC = (function () {
       const S = LABO.S;
       Object.assign(S.ceintures, m.labo.ceintures || {});
       if (m.labo.parcours) { const q = m.labo.parcours; Object.assign(S.parcours.prog, q.prog || {}); Object.assign(S.parcours.diag, q.diag || {}); S.parcours.sortie = q.sortie || {}; S.parcours.err = q.err || {}; S.parcours.diagH = q.diagH || []; S.parcours.chrono = Object.assign(S.parcours.chrono || {}, q.chrono || {}); S.parcours.temps = Object.assign(S.parcours.temps || {}, q.temps || {}); }
+      if (m.labo.calli) S.calli = m.labo.calli; /* atelier de calligraphie (05/12/2026) */
+      if (m.labo.exercices) S.exercices = m.labo.exercices;
       ecrire(KL, S);
     } else ecrire(KL, m.labo);
     ecrire(KF, Object.assign(lire(KF) || {}, { res: m.fc.res, test: m.fc.test }));
@@ -12418,7 +12398,7 @@ const LABO_SYNC = (function () {
     /* « Mes bilans · Mes badges · Mon passeport » : barre d'onglets discrète sous l'entête, sous le trait de couleur, toujours visible
        (Augustin, 04/12/2026 : « une barre d'onglets discrète en dessous du menu principal », avec un renvoi au passeport ; « sous la ligne ») */
     const hd = r.closest('header');
-    if (compte && hd) hd.insertAdjacentHTML('afterend', '<nav class="compte-ong" id="compte-ong" aria-label="Mon espace"><a href="#bilans">Mes bilans</a><a href="#badges">Mes badges</a><a href="#passeport">Mon passeport</a><a href="#comportement">Mon comportement</a></nav>');
+    if (compte && hd) hd.insertAdjacentHTML('afterend', '<nav class="compte-ong" id="compte-ong" aria-label="Mon espace"><a href="#bilans">Mes bilans</a><a href="#erreurs">Mes erreurs</a><a href="#badges">Mes badges</a><a href="#passeport">Mon passeport</a><a href="#comportement">Mon comportement</a></nav>');
     /* téléphone (04/12/2026) : le prénom remonte sur la ligne des boutons Dys, plein écran et thème */
     const mq = matchMedia('(max-width:720px)'), outils = document.querySelector('#labo .top-outils');
     const placer = () => { const c = document.getElementById('compte'); if (!c) return;
@@ -12478,6 +12458,47 @@ const LABO_SYNC = (function () {
     } else h += `<h3 class="bg-h pp-h">Badges du Cahier de suivi</h3><p class="small">Pas encore de badge du Cahier de suivi ici. Ils apparaitront quand ton professeur t’en donnera.</p>`;
     z.innerHTML = `<p class="small pp-leg">Les badges en couleur sont obtenus${NB}; les gris sont encore à gagner.</p>` + h;
   }
+  /* ---------- notification « Nouveau badge » (Augustin, 06/12/2026 : « une notification pour les élèves lorsqu’ils gagnent un badge ») ----------
+     Après un enregistrement (au plus toutes les 20 s) et à l'ouverture, on compare les badges obtenus (Laboratoire, trophées des ceintures,
+     badges et trophées du Cahier de suivi) à ceux déjà montrés, gardés par le serveur (bvus) pour valoir sur tous les appareils.
+     La toute première fois, rien n'est annoncé : les badges déjà obtenus sont seulement notés comme vus. */
+  const CLE_OK = /^[a-z]{1,2}:[A-Za-z0-9_-]{1,60}(#\d{1,4})?$/;
+  let bgDernier = 0, bgMinut = null, bgEnCours = false, bgAffiches = [];
+  function clesBadges(d) {
+    const L = [], lab = d.labo || {}, C = d.cahier || {};
+    const LB = typeof LABO_BADGES !== 'undefined' ? LABO_BADGES : null;
+    if (LB) LB.TOUS.forEach(b => { if (lab[b.id]) L.push({ k: 'l:' + b.id, b, cahier: false }); });
+    (C.badges || []).forEach(b => L.push({ k: 'c:' + b.id + (b.n > 1 ? '#' + b.n : ''), b, cahier: true, n: b.n || 1 }));
+    (C.trophees || []).forEach(b => L.push({ k: 't:' + b.id, b, cahier: true, tro: true }));
+    return L.filter(x => CLE_OK.test(x.k));
+  }
+  async function verifierBadges() {
+    if (!compte || bgEnCours || typeof LABO_BADGES === 'undefined') return;
+    bgEnCours = true; bgDernier = Date.now();
+    try {
+      const d = await appel('badges', { jeton: compte.jeton });
+      const L = clesBadges(d), vus = Array.isArray(d.vus) ? new Set(d.vus) : null;
+      const nv = vus ? L.filter(x => !vus.has(x.k)) : [];
+      if (!vus || nv.length) await appel('badges-vus', { jeton: compte.jeton, ids: L.map(x => x.k) });
+      if (nv.length) { const z = document.getElementById('pp-badges'); if (z) { delete z.dataset.fait; if (location.hash === '#badges') remplirBadges(); } annoncerBadges(nv); }
+    } catch (err) { if (err.status === 401) deconnexion(true); }
+    finally { bgEnCours = false; }
+  }
+  const badgesBientot = () => { if (bgMinut) return; bgMinut = setTimeout(() => { bgMinut = null; verifierBadges(); }, Math.max(4000, 20000 - (Date.now() - bgDernier))); };
+  function annoncerBadges(nv) {
+    bgAffiches = bgAffiches.concat(nv).slice(-12);
+    let z = document.getElementById('bg-notif');
+    if (!z) { z = document.createElement('aside'); z.id = 'bg-notif'; z.className = 'bg-notif'; z.setAttribute('role', 'status'); z.setAttribute('aria-live', 'polite'); document.body.appendChild(z);
+      z.addEventListener('click', ev => { const t = ev.target.closest('[data-bg]'); if (!t) return; if (t.dataset.bg === 'voir') location.hash = '#badges'; bgAffiches = []; z.hidden = true; }); }
+    const n = bgAffiches.length, un = bgAffiches[n - 1], LB = LABO_BADGES;
+    const sous = x => x.tro ? 'Trophée du Cahier de suivi' : x.cahier ? `${x.b.desc || 'Badge du Cahier de suivi'}${x.n > 1 ? ` (${x.n}${NB}fois)` : ''}` : (x.b.desc || '');
+    z.innerHTML = `<button type="button" class="bg-notif-x" data-bg="fermer" aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+<p class="bg-notif-t">${n > 1 ? `${n}${NB}nouveaux badges${NB}!` : `Nouveau badge${NB}!`}</p>
+${n > 1 ? `<div class="bg-notif-l">${bgAffiches.slice(-4).reverse().map(x => `<div class="bg-notif-i">${LB.svg(x.b, { taille: 52 })}<span><b>${esc(x.b.lib)}</b><small>${esc(sous(x))}</small></span></div>`).join('')}${n > 4 ? `<p class="small">et ${n - 4}${NB}autre${n - 4 > 1 ? 's' : ''}</p>` : ''}</div>`
+  : `<div class="bg-notif-un">${LB.svg(un.b, { taille: 84 })}<b>${esc(un.b.lib)}</b><small>${esc(sous(un))}</small></div>`}
+<button type="button" class="btn bg-notif-b" data-bg="voir">Voir mes badges</button>`;
+    z.hidden = false; z.classList.remove('pop'); void z.offsetWidth; z.classList.add('pop');
+  }
   /* ---------- « Mon comportement » (labo.js vues.comportement) ----------
      (Augustin, 05/12/2026 : « un onglet Mon comportement avec un accès à la note de vie de classe (page comportement du cahier de suivi)
      avec un historique daté des actions »). Le Cahier de suivi envoie, avec les badges, la note de vie de classe de chaque trimestre
@@ -12520,6 +12541,19 @@ const LABO_SYNC = (function () {
     const voir = f => { z.innerHTML = comportHTML(K, d.date, f); };
     z.addEventListener('click', ev => { const b = ev.target.closest('[data-cpt]'); if (b) voir(+b.dataset.cpt || 0); });
     voir(0);
+  }
+  /* ---------- « Mes erreurs » (labo.js vues.erreurs ; Augustin, 06/12/2026) ----------
+     Fiche d'aide à la relecture (relecture.js) : items cochés, présélection d'après les erreurs du Labo (S.parcours.err), contrôles en colonnes. */
+  async function remplirErreurs() {
+    const z = document.getElementById('mes-erreurs'); if (!z || z.dataset.fait || typeof LABO_RELEC === 'undefined') return;
+    z.dataset.fait = '1';
+    z.innerHTML = '<p class="small">Chargement…</p>';
+    let d; try { d = await appel('relecture', { jeton: compte.jeton }); }
+    catch (err) { if (err.status === 401) return deconnexion(true); delete z.dataset.fait; z.innerHTML = '<p class="small">Impossible de charger ta fiche pour le moment. Réessaie plus tard.</p>'; return; }
+    if (!document.body.contains(z)) return;
+    const S = (typeof LABO !== 'undefined' && LABO.S) || lire(KL) || {};
+    LABO_RELEC.creer(z, { cat: d.cat, relec: d.relec, err: (S.parcours || {}).err || {}, prenom: compte.prenom, classe: nomClasse(compte.classe),
+      sauver: r => appel('relecture-sauver', { jeton: compte.jeton, relec: r }).then(x => x.relec) });
   }
   /* ---------- « Mes bilans » (lot 6, 23/11/2026) ----------
      Le code secret est demandé dès la connexion (23/11/2026) : la page s'affiche directement pour l'élève connecté, avec un lien
@@ -12584,13 +12618,16 @@ ${champ('bl-old', 'Code actuel')}${champ('bl-pin', 'Nouveau code')}${champ('bl-p
     document.addEventListener('labo:vue', ev => { if (ev.detail === 'badges') remplirBadges(); });
     if (location.hash === '#badges') remplirBadges();
     document.addEventListener('labo:vue', ev => { if (ev.detail === 'comportement') remplirComport(); });
+    document.addEventListener('labo:vue', ev => { if (ev.detail === 'erreurs') remplirErreurs(); });
+    if (location.hash === '#erreurs') remplirErreurs();
     if (location.hash === '#comportement') remplirComport();
     window.addEventListener('labo-save', bientot);
+    window.addEventListener('labo-save', badgesBientot);
     window.addEventListener('focus', bientot);
     window.addEventListener('pageshow', bientot);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') envoyer(true); });
     setInterval(envoyer, 15000);
-    appel('charger', { jeton: compte.jeton }).then(d => { appliquer(d.etat); pastille('ok'); envoyer(); travail(); })
+    appel('charger', { jeton: compte.jeton }).then(d => { graphie(d); appliquer(d.etat); pastille('ok'); envoyer(); travail(); setTimeout(verifierBadges, 2500); })
       .catch(err => { if (err.status === 401) deconnexion(true); else pastille('horsligne'); });
   }
   function start() {

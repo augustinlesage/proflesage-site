@@ -2080,7 +2080,7 @@ const LABO_BILAN = (function () {
     const minLot = l => Math.max(3, Math.round((l.sec != null && +l.sec > 0 ? +l.sec : (+l.n || 20) * 8) / 60));
     const deja = new Set();
     const ajoute = (titre, detail, min, id) => { if (id && deja.has(id)) return; if (id) deja.add(id); prog.push({ titre, detail, min }); };
-    if (!B.test || !B.test.doms) ajoute('Fais le test de positionnement', 'Il te dit quels lots travailler en priorité.', 10, 'test');
+    /* plus de test de positionnement dans le Labo (06/12/2026) : le diagnostic se fait au début des parcours */
     for (const l of exclus) ajoute(`Refais ${guill(l.nom)} calmement`, 'Il n’a pas été compté : prends le temps de lire chaque carte avant de répondre.', minLot(l), l.id);
     for (const l of lots.filter(l => l.pct < 60).sort((a, b) => a.pct - b.pct))
       ajoute(`Reprends ${guill(l.nom)}`, `${l.pct}${NB}% la dernière fois. Refais-le en entier, puis seulement les cartes ratées${l.mode === 'honneur' ? ', en choisissant la réponse ou en l’écrivant si le lot le propose' : ''}.`, minLot(l), l.id);
@@ -2103,7 +2103,7 @@ const LABO_BILAN = (function () {
     let tot = 0; const P = [];
     for (const p of prog) { if (P.length >= 5 || (P.length >= 2 && tot + p.min > +R.cible * 1.15)) break; P.push(p); tot += p.min; }
     /* points d'attention */
-    if (!lots.length && !exclus.length) att.push('Aucun lot terminé dans ce bilan : va jusqu’au bout d’une série avant d’envoyer ton bilan.');
+    if (!lots.length && !exclus.length) att.push('Aucun lot terminé pendant la période : va jusqu’au bout d’une série.');
     if (exclus.length && !lots.length) att.push(`${exclus.length} lot${exclus.length > 1 ? 's n’ont' : ' n’a'} pas été compté${exclus.length > 1 ? 's' : ''}, car ${exclus.length > 1 ? 'ils ont été faits' : 'il a été fait'} trop vite ou ${exclus.length > 1 ? 'leurs' : 'ses'} chiffres sont impossibles.`);
     if (k.tempsMesure && lots.length && k.temps < 1) {
       const reste = Math.max(5, Math.round(+R.cible - k.T / 60));
@@ -2206,11 +2206,11 @@ const LABO_BILAN = (function () {
     for (const l of lignes) { if (y > 280) { doc.addPage(); y = opts.suite ? opts.suite(doc) : 20; st(); } doc.text(l, x0, y); y += (opts.taille || 9.3) * 0.44; }
     return y;
   }
-  const baremeTxt = R => `Barème : temps ${virgule(R.pTemps)}, performance ${virgule(R.pPerf)}, cohérence ${virgule(R.pCoh)}, test de positionnement ${virgule(R.pTest)} (ramené sur 20) · séance de référence ${R.cible}${NB}min · coefficient ${virgule(R.coef)} pour les lots à correction vérifiée · lots exclus sous ${virgule(R.vMin)}${NB}s par carte (le double en réponse écrite).`;
+  const baremeTxt = R => `Barème : temps ${virgule(R.pTemps)}, performance ${virgule(R.pPerf)}, cohérence ${virgule(R.pCoh)}${+R.pTest ? ', test de positionnement ' + virgule(R.pTest) : ''} (ramené sur 20) · séance de référence ${R.cible}${NB}min · coefficient ${virgule(R.coef)} pour les lots à correction vérifiée · lots exclus sous ${virgule(R.vMin)}${NB}s par carte (le double en réponse écrite).`;
 
   function pageEleve(doc, classe, e, k) {
     const B = k.B, titre = e.prenom, suiteT = d => entete(d, `${e.prenom} (suite)`, classe.nom);
-    const sous = `${classe.nom} · bilan du ${B.dernierRecuFr}${B.nbBilans > 1 ? ` · ${B.nbBilans} bilans envoyés depuis le ${B.premierFr}` : ''}`;
+    const sous = `${classe.nom} · lots de flashcards travaillés, dernier le ${B.dernierRecuFr}`;
     let y = entete(doc, titre, sous);
     /* bandeau : note + 4 critères avec barres */
     const hB = 28, xN = M, wN = 42;
@@ -2223,10 +2223,10 @@ const LABO_BILAN = (function () {
       police(doc, 'bold', 7.5, d > 0 ? C.ok : d < 0 ? C.ko : C.muted); doc.text(d ? `${signe(d)} depuis le ${k.evol.dateFr}` : `stable depuis le ${k.evol.dateFr}`, xN + wN / 2, y + hB + 4, { align: 'center' });
     }
     doc.setFillColor(...C.soft); doc.roundedRect(xN + wN + 3, y, X2 - xN - wN - 3, hB, 2.5, 2.5, 'F');
-    const crit = [['Temps de travail', 'temps', k.tempsMesure ? `${duree(k.T)} sur ${k.R.cible}${NB}min` : k.lots.length ? 'non mesuré (bilan ancien)' : 'aucun lot compté'],
+    const crit = [['Temps de travail', 'temps', k.tempsMesure ? `${duree(k.T)} sur ${k.R.cible}${NB}min` : k.lots.length ? 'non mesuré' : 'aucun lot compté'],
       ['Réussite', 'perf', k.lots.length ? `${Math.round(k.perf * 100)}${NB}% (lots vérifiés ×${virgule(k.R.coef)})` : '–'],
       ['Choix des lots', 'coh', k.reco.size ? `${k.recoFaits.length} lot${k.recoFaits.length > 1 ? 's' : ''} conseillé${k.recoFaits.length > 1 ? 's' : ''} sur ${k.reco.size}` : 'niveau des lots'],
-      ['Test de positionnement', 'test', k.parts.test ? 'fait' : 'pas encore fait']];
+      ...(k.max.test ? [['Test de positionnement', 'test', k.parts.test ? 'fait' : 'pas encore fait']] : [])];
     const x0 = xN + wN + 8, cwc = (X2 - x0 - 4) / 2;
     crit.forEach(([lbl, id, det], i) => {
       const cx = x0 + (i % 2) * cwc, cy = y + 6.5 + Math.floor(i / 2) * 12.5, bw = cwc - 8, p = k.max[id] ? k.pts[id] / k.max[id] : 0;
@@ -2264,12 +2264,12 @@ const LABO_BILAN = (function () {
     }
     /* positionnement */
     const t = B.test;
-    y = sectionTitre(doc, y, 'Test de positionnement', t && t.doms ? `fait le ${t.date || '?'}${t.cls ? ' en ' + t.cls + 'ᵉ' : ''}` : '');
     if (t && t.doms) {
+      y = sectionTitre(doc, y, 'Test de positionnement', `fait le ${t.date || '?'}${t.cls ? ' en ' + t.cls + 'ᵉ' : ''}`);
       y = tableau(doc, y + 1, [{ t: 'Domaine', w: 44 }, { t: 'Résultat', w: 28 }, { t: 'Bonnes réponses', w: 26, align: 'right' }, { t: 'Lots conseillés', w: X2 - M - 98 }],
         Object.values(t.doms).map(d => [d.label, { t: STN[d.status] || d.status, gras: true, coul: d.status === 'solide' ? C.ok : d.status === 'travailler' ? C.ko : C.mid }, `${d.ok}/${d.n}`, (d.decks || []).map(x => x.nom).join(', ')]), { suite: suiteT });
-    } else { y = paragraphe(doc, y, 'Pas encore fait.', { coul: C.muted }); }
-    y += 3;
+      y += 3;
+    }
     /* lots */
     if (y > BAS - 20) { doc.addPage(); y = suiteT(doc); }
     y = sectionTitre(doc, y, 'Lots travaillés', B.nbBilans > 1 ? 'tous tes bilans réunis : le résultat le plus récent de chaque lot' : '');
@@ -2324,12 +2324,12 @@ const LABO_BILAN = (function () {
     });
     const avec = lignes.filter(x => x.k);
     /* page 1 : synthèse pour le professeur */
-    let y = entete(doc, `Bilans des flashcards · ${classe.nom}`, `${avec.length} élève${avec.length > 1 ? 's' : ''} sur ${classe.eleves.length} ${avec.length > 1 ? 'ont' : 'a'} envoyé un bilan · PDF du ${fr(new Date().toISOString())}`, 'Laboratoire de la langue · Synthèse pour le professeur');
-    y = tableau(doc, y, [{ t: 'Prénom', w: 34 }, { t: 'Note proposée', w: 22, align: 'right' }, { t: 'Évolution', w: 16, align: 'right' }, { t: 'Temps', w: 18, align: 'right' }, { t: 'Réussite moyenne', w: 32 }, { t: 'Lots', w: 24 }, { t: 'Test', w: 11 }, { t: 'Bilans', w: X2 - M - 157, align: 'right' }],
+    let y = entete(doc, `Bilans des flashcards · ${classe.nom}`, `${avec.length} élève${avec.length > 1 ? 's' : ''} sur ${classe.eleves.length} ${avec.length > 1 ? 'ont' : 'a'} travaillé des lots · PDF du ${fr(new Date().toISOString())}`, 'Laboratoire de la langue · Synthèse pour le professeur');
+    y = tableau(doc, y, [{ t: 'Prénom', w: 34 }, { t: 'Note proposée', w: 22, align: 'right' }, { t: 'Évolution', w: 16, align: 'right' }, { t: 'Temps', w: 18, align: 'right' }, { t: 'Réussite moyenne', w: 32 }, { t: 'Lots', w: 24 }, { t: 'Dernier lot', w: X2 - M - 146, align: 'right' }],
       lignes.map(x => x.k ? [{ t: x.e.prenom, gras: true }, { t: virgule(x.k.note) + ' / 20', gras: true }, x.k.evol ? { t: signe(x.k.evol.dNote) || '=', coul: x.k.evol.dNote > 0 ? C.ok : x.k.evol.dNote < 0 ? C.ko : C.muted } : '',
         x.k.tempsMesure ? dureeCourt(x.k.T) : '–', x.k.brut == null ? '–' : { barre: x.k.brut },
-        x.k.exclus.length ? { t: `${x.k.lots.length} · ${x.k.exclus.length} exclu${x.k.exclus.length > 1 ? 's' : ''}`, danger: true } : String(x.k.lots.length), x.k.parts.test ? 'fait' : '–', `${x.k.B.nbBilans} · ${fr(x.b.recu).slice(0, 5)}`]
-        : [{ t: x.e.prenom, gras: true }, { t: 'pas de bilan', coul: C.faint }, '', '', '', '', '', '']),
+        x.k.exclus.length ? { t: `${x.k.lots.length} · ${x.k.exclus.length} exclu${x.k.exclus.length > 1 ? 's' : ''}`, danger: true } : String(x.k.lots.length), fr(x.b.recu)]
+        : [{ t: x.e.prenom, gras: true }, { t: 'aucun lot', coul: C.faint }, '', '', '', '', '']),
       { suite: d => entete(d, `Bilans des flashcards · ${classe.nom} (suite)`, '', 'Laboratoire de la langue · Synthèse pour le professeur') });
     if (avec.length) {
       const notes = avec.map(x => x.k.note), moy = notes.reduce((a, b) => a + b, 0) / notes.length, Ts = avec.filter(x => x.k.tempsMesure && x.k.T > 0).map(x => x.k.T).sort((a, b) => a - b), med = Ts.length ? Ts[Math.floor(Ts.length / 2)] : null;
@@ -2339,7 +2339,7 @@ const LABO_BILAN = (function () {
       if (nbEx) { danger(doc, M, y + 0.4, 3); y = paragraphe(doc, y, `${nbEx} élève${nbEx > 1 ? 's ont' : ' a'} des lots exclus (faits trop vite ou chiffres impossibles) : ils sont barrés sur leur fiche.`, { retrait: 4.4, taille: 8.8, coul: C.ko }) + 2; }
     }
     y = paragraphe(doc, y + 1, baremeTxt(R), { taille: 8.3, coul: C.muted }) + 1.5;
-    paragraphe(doc, y, 'Ensuite, une fiche par élève, rédigée pour lui : sa note et son détail, son évolution depuis le bilan précédent, son test de positionnement, ses lots (tous ses bilans réunis : pour chaque lot, le résultat le plus récent) et un programme pour son prochain entrainement.', { taille: 8.3, coul: C.muted });
+    paragraphe(doc, y, 'Ensuite, une fiche par élève, rédigée pour lui : sa note et son détail, ses lots travaillés dans les Entrainements pendant la période (pour chaque lot, le résultat le plus récent) et un programme pour son prochain entrainement.', { taille: 8.3, coul: C.muted });
     for (let p = 1; p <= doc.getNumberOfPages(); p++) { doc.setPage(p); pied(doc, `Laboratoire de la langue · ${classe.nom}`, p); }
     for (const x of avec) {
       doc.addPage(); const p0 = doc.getNumberOfPages(); pageEleve(doc, classe, x.e, x.k);
@@ -3717,7 +3717,7 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
     return LABO_TDB.aFaire(ctx).catch(err => erreurAppel(err));
   }
   /* sous-onglets (sélecteur segmenté, comme l'Aide du Laboratoire) */
-  const SOUS_T = { notes: [['ceintures', 'Ceintures'], ['bilans', 'Bilans de flashcards']], gestion: [['classes', 'Classes et élèves'], ['donnees', 'Sauvegarde et Cahier'], ['reglages', 'Réglages']] };
+  const SOUS_T = { notes: [['ceintures', 'Ceintures'], ['bilans', 'Entrainements']], gestion: [['classes', 'Classes et élèves'], ['donnees', 'Sauvegarde et Cahier'], ['reglages', 'Réglages']] };
   const sousOnglets = o => `<nav class="fcp-bar p-sous-ong" aria-label="Sous-rubriques">${SOUS_T[o].map(([k, t]) => `<a href="#" data-o="${o}:${k}"${SOUS[o] === k ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
   /* la classe se choisit une seule fois, dans l'en-tête */
   function majClasses() {
@@ -3749,7 +3749,7 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
   function suivi() {
     const L = lignes();
     const nbAV = L.reduce((n, x) => n + (x.b ? x.b.aValider.length : 0), 0);
-    cadre(`<div class="page-h"><h2>Notes</h2><p>Deux notes possibles${NB}: l’une compte les <b>ceintures</b> obtenues pendant la période choisie, l’autre est proposée à partir des <b>bilans de flashcards</b> envoyés par les élèves.</p></div>
+    cadre(`<div class="page-h"><h2>Notes</h2><p>Deux notes possibles${NB}: l’une compte les <b>ceintures</b> obtenues pendant la période choisie, l’autre est proposée à partir des <b>lots de flashcards</b> travaillés dans les Entrainements.</p></div>
 ${sousOnglets('notes')}
 <div class="card p-reg">
   <p class="small muted">Chaque test de ceinture est noté sur 20 d’après son score, qu’il soit réussi ou raté (6/10 donne 12, 10/10 donne 20). La note de la période est la moyenne de tous les tests passés pendant la période${REG.validees ? ' (ceintures réussies comptées une fois validées)' : ''}. <span class="p-rate">En rouge</span>${NB}: test raté. <a href="#" data-o="gestion:reglages">Modifier le barème</a>${nbAV ? ` · <a href="#" data-o="afaire">${nbAV} ceinture${nbAV > 1 ? 's' : ''} à valider</a>` : ''}</p>
@@ -3779,13 +3779,13 @@ ${compoHTML(c)}
 <div class="card"><div class="p-row"><span><b>${c ? esc(c.nom) : ''}</b></span><button class="btn ghost" type="button" data-x="ajout-classe">+ Nouvelle classe</button></div></div>
 ${c ? `<div class="card p-classe">
   <div class="p-row"><label class="field">Nom de la classe<input id="c-nom" value="${esc(c.nom)}"></label>
-  <label class="field">Code de classe<input id="c-code" value="${esc(c.code)}" autocomplete="off"></label>
-  <button class="btn ghost" type="button" data-x="code-auto">Proposer un code</button></div>
+</div>
   <div class="tw"><table><thead><tr><th>Prénom = identifiant</th><th>Compte</th><th>Dernière visite</th><th></th></tr></thead><tbody>
   ${c.eleves.map((e, i) => { const r = recDe(c.id, e.id); return `<tr><td><input class="p-in" data-i="${i}" value="${esc(e.prenom)}"></td>
     <td>${!r ? '<span class="muted">pas encore</span>' : r.bloque ? 'bloqué 10 min' : r.code ? 'actif, code secret créé' : 'actif'}${e.src === 'cahier' ? '<br><span class="small muted">ajouté par le Cahier</span>' : ''}</td><td>${r ? fr(r.vu) : ''}</td>
     <td><div class="p-acts">${r && r.bcode === 'perso' ? `<button class="btn ghost" type="button" data-x="reinit" data-el="${esc(e.id)}" title="Le code secret redevient la date de naissance (JJMM) envoyée par le Cahier de suivi">Code oublié</button>` : ''}${r ? `<button class="btn ghost danger" type="button" data-x="effacer" data-el="${esc(e.id)}">Effacer la progression</button>` : ''}<button class="btn ghost" type="button" data-x="retirer" data-i="${i}" title="Retirer de la liste">✕</button></div></td></tr>`; }).join('')}
   </tbody></table></div>
+  <p class="small muted p-codes">Connexion des élèves${NB}: prénom (identifiant) et code secret à 4${NB}chiffres. Le code secret est enregistré chiffré, comme un mot de passe${NB}: personne ne peut le lire, pas même le professeur. Par défaut, c’est la date de naissance de l’élève (jour et mois, par exemple 0703), envoyée par le Cahier de suivi${NB}; l’élève peut ensuite choisir le sien dans son espace. S’il l’oublie, le bouton «${NB}Code oublié${NB}» de sa ligne (ou de sa fiche) remet la date de naissance.</p>
   <div class="p-row"><label class="field">Ajouter des élèves (un prénom par ligne)<textarea id="c-ajout" rows="3"></textarea></label><button class="btn ghost" type="button" data-x="ajouter">Ajouter</button></div>
   <div class="row"><button class="btn" type="button" data-x="enregistrer">Enregistrer les classes</button>${c.eleves.length === 0 ? '<button class="btn ghost danger" type="button" data-x="suppr-classe">Supprimer la classe</button>' : ''}</div>
 </div>` : '<p>Aucune classe.</p>'}`);
@@ -3815,7 +3815,7 @@ ${ab.length ? `<p class="small"><b>Dans cette classe mais pas dans le Cahier${NB
   }
   function lireForm() {
     const c = CL.list.find(x => x.id === clSel); if (!c || !$('#c-nom')) return;
-    c.nom = $('#c-nom').value.trim() || c.nom; c.code = $('#c-code').value.trim();
+    c.nom = $('#c-nom').value.trim() || c.nom; /* code de classe retiré le 06/12/2026 (Augustin) : la connexion se fait par prénom + code secret */
     document.querySelectorAll('.p-in').forEach(i => { c.eleves[+i.dataset.i].prenom = i.value.trim() || c.eleves[+i.dataset.i].prenom; });
   }
   const rid = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => b.toString(16).padStart(2, '0')).join('');
@@ -3841,10 +3841,23 @@ ${ab.length ? `<p class="small"><b>Dans cette classe mais pas dans le Cahier${NB
   /* ---------- Bilans envoyés depuis l'appli flashcards en ligne ---------- */
   const BIL = {}; /* classe → liste des bilans reçus */
   const pctTxt = v => v == null ? '' : v + NB + '%';
+  /* 06/12/2026 (Augustin) : plus de bouton « Envoyer mon bilan » ni de test de positionnement. La note proposée se calcule sur les séries
+     de flashcards faites dans l'onglet Entrainements du Labo, enregistrées dans le compte de chaque élève (etat.fc.res, qui contient aussi
+     les anciens bilans intégrés), limitées à la période choisie dans Notes › Ceintures. Un « bilan » par élève, construit ici. */
+  const LOTS_IDX = (() => { const m = {}; for (const l of ((window.LABO_LOTS || {}).lots || [])) m[l.id] = l; return m; })();
+  const infoLot = id => LOTS_IDX[id] || LOTS_IDX[String(id).replace(/-\d+$/, '')] || null;
   function parEleve(cl) {
-    const m = {};
-    for (const b of (BIL[cl] || [])) (m[b.el] = m[b.el] || []).push(b);
-    for (const k in m) m[k].sort((a, b) => (b.recu || '').localeCompare(a.recu || ''));
+    const m = {}, c = CL.list.find(x => x.id === cl); if (!c) return m;
+    for (const e of c.eleves) {
+      const r = recDe(cl, e.id), res = ((r && r.etat && r.etat.fc) || {}).res || {};
+      const lots = Object.entries(res).filter(([, x]) => x && +x.n && dansPeriode(x.date)).map(([id, x]) => { const L = infoLot(id) || {};
+        return Object.assign({}, x, { id, nom: L.nom || id, pct: Math.round(+x.ok / +x.n * 100), niv: L.niv || [], cartes: L.n || null }); });
+      if (!lots.length) continue;
+      const der = lots.reduce((a, x) => jour(x.date) > jour(a) ? x.date : a, lots[0].date);
+      const B = { date: der, niveau: '', lots, test: null,
+        solides: lots.filter(l => l.pct >= 80).map(l => l.nom), enCours: lots.filter(l => l.pct >= 60 && l.pct < 80).map(l => l.nom), fragiles: lots.filter(l => l.pct < 60).map(l => l.nom) };
+      m[e.id] = [{ el: e.id, recu: der ? der.split('/').reverse().join('-') : '', bilan: B }];
+    }
     return m;
   }
   const dureeTxt = sec => { if (sec == null || sec === '') return ''; sec = Math.round(+sec); if (sec < 60) return sec + NB + 's'; const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), x = sec % 60;
@@ -3856,26 +3869,27 @@ ${ab.length ? `<p class="small"><b>Dans cette classe mais pas dans le Cahier${NB
   /* Barème de la note proposée (bilan-pdf.js), gardé sur cet ordinateur */
   let BAR = Object.assign({}, LABO_BILAN.DEF);
   try { const x = JSON.parse(localStorage.getItem('labo.prof.bareme')) || {}; if (x.vMin == null) delete x.coef; /* ancien barème : coefficient 2 remplacé par 1,5 (15/11/2026) */ Object.assign(BAR, x); } catch (e) { }
+  BAR.pTest = 0; /* plus de test de positionnement (06/12/2026) */
   const garderBar = () => { try { localStorage.setItem('labo.prof.bareme', JSON.stringify(BAR)); } catch (e) { } };
   /* note calculée sur tous les bilans de l'élève (liste du plus récent au plus ancien) : lots fusionnés, lots incohérents exclus */
   const noteDe = (cl, l) => LABO_BILAN.calcEleve(l, LABO_BILAN.nivClasse((CL.list.find(x => x.id === cl) || {}).nom), BAR);
   const exclusTxt = k => k && k.exclus.length ? ` · ${k.exclus.length} exclu${k.exclus.length > 1 ? 's' : ''}` : '';
   async function bilans(force) {
     if (!clSel) return cadre('<p>Aucune classe.</p>');
-    if (force || !BIL[clSel]) { cadre(`<div class="page-h"><h2>Notes</h2></div>${sousOnglets('notes')}<p class="muted">Chargement des bilans…</p>`); BIL[clSel] = (await appel('bilans', { cl: clSel })).bilans; }
+    if (force) await charger();
     const c = CL.list.find(x => x.id === clSel), M = parEleve(clSel);
     const recus = c.eleves.filter(e => M[e.id]).length;
-    cadre(`<div class="page-h"><h2>Notes</h2><p>Deux notes possibles${NB}: l’une compte les <b>ceintures</b> obtenues pendant la période choisie, l’autre est proposée à partir des <b>bilans de flashcards</b> envoyés par les élèves.</p></div>
+    cadre(`<div class="page-h"><h2>Notes</h2><p>Deux notes possibles${NB}: l’une compte les <b>ceintures</b> obtenues pendant la période choisie, l’autre est proposée à partir des <b>lots de flashcards</b> travaillés dans les Entrainements.</p></div>
 ${sousOnglets('notes')}
-<div class="card p-reg"><p class="small muted">Bilans envoyés depuis l’appli flashcards en ligne (bouton «${NB}Envoyer mon bilan${NB}»). Pour chaque lot, le résultat le plus récent compte${NB}; les lots faits trop vite sont exclus de la note. <a href="#" data-o="gestion:reglages">Modifier le barème</a></p>
-<p class="small"><b>${recus} élève${recus > 1 ? 's' : ''} sur ${c.eleves.length}</b> ${recus > 1 ? 'ont' : 'a'} envoyé un bilan.</p>
-<div class="row"><button class="btn" type="button" data-x="pdf-bilans">Télécharger les bilans (PDF)</button><button class="btn" type="button" data-x="notes-bilans">Télécharger les notes</button><button class="btn ghost" type="button" data-x="csv-bilans">Télécharger les bilans (CSV)</button><button class="btn ghost" type="button" data-x="csv-bilans-lots">Détail par lot (CSV)</button><button class="btn ghost" type="button" data-x="bilans-maj">Actualiser</button></div></div>
-<div class="card tw p-table"><table><thead><tr><th>Prénom</th><th>Note proposée</th><th>Reçu le</th><th>Lots</th><th>Réussite moyenne</th><th>Temps de travail</th><th>Points solides</th><th>Points fragiles</th><th>Test de positionnement</th></tr></thead><tbody>
-${c.eleves.map(e => { const l = M[e.id]; if (!l) return `<tr><th scope="row">${esc(e.prenom)}</th><td colspan="8" class="muted">Pas de bilan</td></tr>`;
+<div class="card p-reg"><p class="small muted">Note proposée à partir des lots de flashcards que chaque élève connecté a travaillés dans l’onglet Entrainements du Labo, enregistrés automatiquement${NB}: temps de travail, réussite et choix des lots. Seuls les lots travaillés pendant la période choisie dans Notes › Ceintures comptent (${esc(periodeTxt() || 'toute l’année')})${NB}; pour chaque lot, le résultat le plus récent compte et les lots faits trop vite sont exclus. <a href="#" data-o="gestion:reglages">Modifier le barème</a></p>
+<p class="small"><b>${recus} élève${recus > 1 ? 's' : ''} sur ${c.eleves.length}</b> ${recus > 1 ? 'ont' : 'a'} travaillé des lots pendant la période.</p>
+<div class="row"><button class="btn" type="button" data-x="pdf-bilans">Fiches des élèves (PDF)</button><button class="btn" type="button" data-x="notes-bilans">Télécharger les notes</button><button class="btn ghost" type="button" data-x="csv-bilans">Tableau (CSV)</button><button class="btn ghost" type="button" data-x="csv-bilans-lots">Détail par lot (CSV)</button><button class="btn ghost" type="button" data-x="bilans-maj">Actualiser</button></div></div>
+<div class="card tw p-table"><table><thead><tr><th>Prénom</th><th>Note proposée</th><th>Dernier lot le</th><th>Lots</th><th>Réussite moyenne</th><th>Temps de travail</th><th>Points solides</th><th>Points fragiles</th></tr></thead><tbody>
+${c.eleves.map(e => { const l = M[e.id]; if (!l) return `<tr><th scope="row">${esc(e.prenom)}</th><td colspan="7" class="muted">Aucun lot pendant la période</td></tr>`;
   const b = l[0], B = b.bilan || {}, k = noteDe(clSel, l);
-  return `<tr><th scope="row">${esc(e.prenom)}</th><td class="n"><b>${k ? LABO_BILAN.virgule(k.note) : ''}</b></td><td>${fr(b.recu)}</td><td class="n">${k ? k.lots.length : ''}${k && k.exclus.length ? `<br><span class="p-exclu">${exclusTxt(k).slice(3)}</span>` : ''}</td><td class="n">${pctTxt(k ? k.brut : null)}</td><td class="n">${k && k.tempsMesure ? dureeTxt(k.T) : ''}</td><td>${esc((B.solides || []).join(' · '))}</td><td>${esc((B.fragiles || []).join(' · '))}</td><td>${esc(testBilan(b))}</td></tr>
-<tr class="p-sous"><td colspan="9"><details><summary>Détail (${l.length} bilan${l.length > 1 ? 's' : ''} reçu${l.length > 1 ? 's' : ''})</summary>
-${l.map((x, i) => `<div class="p-bil"><p class="small"><b>${i === 0 ? 'Dernier bilan' : 'Bilan'} du ${fr(x.recu)}</b>${(x.bilan || {}).niveau ? ' · niveau choisi : ' + esc(x.bilan.niveau) + 'ᵉ' : ''} <button class="btn ghost danger" type="button" data-x="effacer-bilan" data-cle="${esc(x.cle)}">Supprimer</button></p>
+  return `<tr><th scope="row">${esc(e.prenom)}</th><td class="n"><b>${k ? LABO_BILAN.virgule(k.note) : ''}</b></td><td>${fr(b.recu)}</td><td class="n">${k ? k.lots.length : ''}${k && k.exclus.length ? `<br><span class="p-exclu">${exclusTxt(k).slice(3)}</span>` : ''}</td><td class="n">${pctTxt(k ? k.brut : null)}</td><td class="n">${k && k.tempsMesure ? dureeTxt(k.T) : ''}</td><td>${esc((B.solides || []).join(' · '))}</td><td>${esc((B.fragiles || []).join(' · '))}</td></tr>
+<tr class="p-sous"><td colspan="8"><details><summary>Détail des lots (${(B.lots || []).length})</summary>
+${l.map(x => `<div class="p-bil">
 ${((x.bilan || {}).lots || []).length ? `<table><thead><tr><th>Lot</th><th>Score</th><th>Réussite</th><th>Durée de la série</th><th>Temps total sur le lot</th><th>Fait le</th></tr></thead><tbody>${x.bilan.lots.map(lo => `<tr><td>${esc(lo.nom)}</td><td class="n">${esc(lo.ok)}/${esc(lo.n)}</td><td class="n">${pctTxt(lo.pct)}</td><td class="n">${dureeTxt(lo.sec)}</td><td class="n">${dureeTxt(lo.tot)}</td><td>${esc(lo.date)}</td></tr>`).join('')}</tbody></table>` : '<p class="small muted">Aucun lot.</p>'}</div>`).join('')}
 </details></td></tr>`; }).join('')}
 </tbody></table></div>`);
@@ -3884,11 +3898,11 @@ ${((x.bilan || {}).lots || []).length ? `<table><thead><tr><th>Lot</th><th>Score
     const c = CL.list.find(x => x.id === clSel); if (!c) return;
     const M = parEleve(clSel), t = [];
     if (!lots) {
-      t.push(['Classe', 'Prénom', 'Note proposée', 'Dernier bilan reçu le', 'Lots comptés', 'Lots exclus', 'Réussite moyenne (%)', 'Temps de travail (min)', 'Points solides', 'En cours', 'Points fragiles', 'Test de positionnement', 'Bilans reçus']);
-      for (const e of c.eleves) { const l = M[e.id]; if (!l) { t.push([c.nom, e.prenom, '', '', '', '', '', '', '', '', '', '', 0]); continue; }
-        const B = l[0].bilan || {}, k = noteDe(clSel, l); t.push([c.nom, e.prenom, k ? LABO_BILAN.virgule(k.note) : '', fr(l[0].recu), k ? k.lots.length : '', k ? k.exclus.length : '', k && k.brut != null ? k.brut : '', k && k.tempsMesure ? minutes(k.T) : '', (B.solides || []).join(' · '), (B.enCours || []).join(' · '), (B.fragiles || []).join(' · '), testBilan(l[0]), l.length]); }
+      t.push(['Classe', 'Prénom', 'Note proposée', 'Dernier lot le', 'Lots comptés', 'Lots exclus', 'Réussite moyenne (%)', 'Temps de travail (min)', 'Points solides', 'En cours', 'Points fragiles', 'Période']);
+      for (const e of c.eleves) { const l = M[e.id]; if (!l) { t.push([c.nom, e.prenom, '', '', '', '', '', '', '', '', '', periodeTxt()]); continue; }
+        const B = l[0].bilan || {}, k = noteDe(clSel, l); t.push([c.nom, e.prenom, k ? LABO_BILAN.virgule(k.note) : '', fr(l[0].recu), k ? k.lots.length : '', k ? k.exclus.length : '', k && k.brut != null ? k.brut : '', k && k.tempsMesure ? minutes(k.T) : '', (B.solides || []).join(' · '), (B.enCours || []).join(' · '), (B.fragiles || []).join(' · '), periodeTxt()]); }
     } else {
-      t.push(['Classe', 'Prénom', 'Bilan reçu le', 'Lot', 'Bonnes réponses', 'Cartes', 'Réussite (%)', 'Meilleure réussite (%)', 'Séries', 'Correction', 'Niveau du lot', 'Durée de la série (min)', 'Temps total sur le lot (min)', 'Lot fait le', 'Compté dans la note']);
+      t.push(['Classe', 'Prénom', 'Dernier lot le', 'Lot', 'Bonnes réponses', 'Cartes', 'Réussite (%)', 'Meilleure réussite (%)', 'Séries', 'Correction', 'Niveau du lot', 'Durée de la série (min)', 'Temps total sur le lot (min)', 'Lot fait le', 'Compté dans la note']);
       for (const e of c.eleves) { const l = M[e.id]; if (!l) continue; const k = noteDe(clSel, l); if (!k) continue; for (const lo of k.lots.concat(k.exclus)) t.push([c.nom, e.prenom, fr(l[0].recu), lo.nom, lo.ok, lo.n, lo.pct, lo.best ?? '', lo.nb ?? '', ({ clic: 'vérifiée (clic)', ecrit: 'vérifiée (écrit)', honneur: 'sur l’honneur' })[lo.mode] || '', (lo.niv || []).map(n => n + 'ᵉ').join(' '), minutes(lo.sec), minutes(lo.tot), lo.date, lo.raison ? 'non : ' + lo.raison : 'oui']); }
     }
     telecharger(`Laboratoire - bilans flashcards ${c.nom}${lots ? ' (détail)' : ''}.csv`, t);
@@ -4024,17 +4038,16 @@ ${sousOnglets('gestion')}
   <div class="p-row"><label class="p-check"><input type="checkbox" id="r-val"${REG.validees ? ' checked' : ''}> Ne compter que les ceintures validées</label></div>
   <p class="small muted">Chaque test de ceinture, réussi ou raté, est noté sur 20 d’après son score, arrondi au demi-point (6/10 donne 12, 10/10 donne 20). La note de la période est la moyenne de ces notes, au dixième. Les essais ratés sont notés depuis le 06/12/2026. La période se choisit dans Notes › Ceintures${NB}: par défaut, le trimestre en cours, avec les dates des trimestres réglées dans le Cahier de suivi.</p>
 </div>
-<div class="card p-reg p-bareme"><h3>Barème de la note proposée (bilans de flashcards)</h3>
+<div class="card p-reg p-bareme"><h3>Barème de la note proposée (lots de flashcards)</h3>
 <div class="p-row">
 <label class="field">Temps de travail<span class="p-inline"><input type="number" min="0" max="20" step="0.5" data-bar="pTemps" value="${BAR.pTemps}"> pts</span></label>
 <label class="field">Séance de référence<span class="p-inline"><input type="number" min="5" max="600" step="5" data-bar="cible" value="${BAR.cible}"> min</span></label>
 <label class="field">Performance globale<span class="p-inline"><input type="number" min="0" max="20" step="0.5" data-bar="pPerf" value="${BAR.pPerf}"> pts</span></label>
 <label class="field">Coefficient des lots vérifiés<span class="p-inline">×<input type="number" min="1" max="5" step="0.5" data-bar="coef" value="${BAR.coef}"></span></label>
 <label class="field">Cohérence des lots<span class="p-inline"><input type="number" min="0" max="20" step="0.5" data-bar="pCoh" value="${BAR.pCoh}"> pts</span></label>
-<label class="field">Test de positionnement fait<span class="p-inline"><input type="number" min="0" max="20" step="0.5" data-bar="pTest" value="${BAR.pTest}"> pts</span></label>
 <label class="field">Exclure les lots faits en moins de<span class="p-inline"><input type="number" min="0.5" max="10" step="0.5" data-bar="vMin" value="${BAR.vMin}"> s par carte</span></label>
 </div>
-<p class="small muted">Les points sont ramenés sur 20. Temps${NB}: plein quand l’élève a travaillé au moins la durée de la séance de référence. Performance${NB}: réussite moyenne, les lots à correction vérifiée (choix cliqué ou réponse écrite) comptant davantage que ceux «${NB}sur l’honneur${NB}». Cohérence${NB}: lots du niveau de la classe ou conseillés par le test, et lots conseillés réellement faits. Les lots faits trop vite (seuil doublé en réponse écrite) ou aux chiffres impossibles sont exclus et barrés dans le PDF. Note arrondie au demi-point.</p>
+<p class="small muted">Les points sont ramenés sur 20. Temps${NB}: plein quand l’élève a travaillé au moins la durée de la séance de référence. Performance${NB}: réussite moyenne, les lots à correction vérifiée (choix cliqué ou réponse écrite) comptant davantage que ceux «${NB}sur l’honneur${NB}». Cohérence${NB}: lots du niveau de la classe. Seuls les lots travaillés pendant la période choisie dans Notes › Ceintures comptent. Les lots faits trop vite (seuil doublé en réponse écrite) ou aux chiffres impossibles sont exclus et barrés dans le PDF. Note arrondie au demi-point.</p>
 <div class="row"><button class="btn ghost" type="button" data-x="bar-defaut">Barème par défaut</button></div>
 </div>
 <div class="card p-reg p-notif-reg"><h3>Nouveaux envois des élèves</h3>
@@ -4108,7 +4121,7 @@ ${sousOnglets('gestion')}
       if (x === 'csv-ceintures') return csvCeintures();
       if (x === 'csv-bilans') return csvBilans(false);
       if (x === 'pdf-bilans') { if (!c) return; if (!window.jspdf) return flash('Bibliothèque PDF absente.', true); LABO_BILAN.pdf(c, parEleve(clSel), BAR, `Bilans flashcards ${c.nom}.pdf`, fr); return flash('PDF créé.'); }
-      if (x === 'bar-defaut') { BAR = Object.assign({}, LABO_BILAN.DEF); garderBar(); reglages(); return flash('Barème par défaut rétabli.'); }
+      if (x === 'bar-defaut') { BAR = Object.assign({}, LABO_BILAN.DEF, { pTest: 0 }); garderBar(); reglages(); return flash('Barème par défaut rétabli.'); }
       if (x === 'csv-bilans-lots') return csvBilans(true);
       if (x === 'notes-bilans') return notesBilans();
       if (x === 'bilans-maj') { await bilans(true); return flash('À jour.'); }
