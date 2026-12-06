@@ -34106,7 +34106,7 @@ const ATELIER = (function () {
         <h4>La posture</h4><ul><li>Les deux pieds à plat, le dos droit, les avant-bras posés sur la table.</li>
         <li>La main qui n’écrit pas tient la feuille.</li>
         <li>La feuille est un peu tournée${NB}: vers la gauche si tu écris de la main droite, vers la droite si tu écris de la main gauche. Ta main reste <b>sous la ligne</b> d’écriture.</li></ul>
-        <h4>La prise du crayon</h4><ul><li>Le crayon est pincé entre le pouce et l’index, à deux ou trois centimètres de la pointe, et repose sur le majeur.</li>
+        <h4>La prise du crayon</h4><p>Pour écrire, l’idéal est un stylo plume de bonne qualité, comme le Lamy ABC.</p><ul><li>Le crayon est pincé entre le pouce et l’index, à deux ou trois centimètres de la pointe, et repose sur le majeur.</li>
         <li>Le crayon suit la direction de l’avant-bras. Le poignet ne se plie pas.</li>
         <li>Tu tiens le crayon <b>sans serrer</b>${NB}: tes ongles ne blanchissent pas.</li></ul>`,
       modeles: ['ellellellellellellelle', 'mmmmmmmmmmmmmmmmmmm'], u: 3,
@@ -34280,6 +34280,7 @@ const ATELIER = (function () {
     return `<section class="cp-page cp-couv"><h1>Atelier de calligraphie</h1><p class="cp-sous">Belle écriture · livret de l’élève</p>
       <p>Prénom${NB}: ……………………………… Classe${NB}: ……………… Commencé le${NB}: ……/……/…………</p>
       <p>Une écriture lisible, régulière et assez rapide, ça s’apprend. Pour chaque station, lis la fiche, fais la feuille d’entrainement, puis coche les <b>bases</b>. Le <b>défi</b> est facultatif. Quand toutes les bases sont faites, montre ton livret à ton professeur${NB}: tu gagnes le badge «${NB}Belle écriture${NB}».</p>
+      <p><b>Le bon outil</b>${NB}: équipe-toi d’un stylo plume de bonne qualité, comme le Lamy ABC. La plume glisse sans qu’on appuie${NB}: la main se fatigue moins et les lettres sont plus régulières.</p>
       <table class="cp-tab"><tr><th>Station</th><th>Bases</th><th>Défi</th><th>Date</th></tr>${ST.map((st, i) => `<tr><td>${i + 1}. ${esc(st.t)}</td><td>${BOITE}</td><td>${BOITE}</td><td></td></tr>`).join('')}</table>
       <p class="small">Méthode inspirée de «${NB}Mes cahiers d’écriture${NB}» (Laurence Pierson, MDI)${NB}; consignes et exercices réécrits pour le collège. Modèles en police Playwrite FR Moderne (SIL OFL).</p>${PIED}</section>
       ${ST.map(ficheHTML).join('')}
@@ -34322,7 +34323,7 @@ const ATELIER = (function () {
     const b = bilan(), x = C();
     const suiv = ST.find(st => !basesFaites(st));
     return `<nav class="crumbs" aria-label="Fil d’Ariane"><a href="#approfondissement">Approfondissement</a> › Atelier de calligraphie</nav>
-    <div class="page-h"><h2>Atelier de calligraphie</h2><p>Une écriture lisible, régulière et assez rapide, ça s’apprend. L’atelier se fait <b>sur papier</b>${NB}: chaque station explique le geste, propose une feuille Seyès à imprimer, puis des <b>bases</b> à cocher et un <b>défi</b> pour aller plus loin.</p></div>
+    <div class="page-h"><h2>Atelier de calligraphie</h2><p>Une écriture lisible, régulière et assez rapide, ça s’apprend. L’atelier se fait <b>sur papier</b>${NB}: chaque station explique le geste, propose une feuille Seyès à imprimer, puis des <b>bases</b> à cocher et un <b>défi</b> pour aller plus loin.</p><p><b>Le bon outil</b>${NB}: équipe-toi d’un stylo plume de bonne qualité, comme le Lamy ABC. La plume glisse sans qu’on appuie${NB}: la main se fatigue moins et les lettres sont plus régulières.</p></div>
     <section class="card calli-badge"><span class="calli-med">${medaille(!!x.fini, 84)}</span><div><h3>Badge «${NB}Belle écriture${NB}»</h3>
       <p class="small">${x.fini ? `Atelier terminé le ${esc(x.fini)}. Le badge s’ajoute à ton Cahier de suivi et apparait dans «${NB}Mes badges${NB}».` : `Fais les bases des ${b.n} stations pour gagner le badge du Cahier de suivi. Les défis sont facultatifs${NB}: ils montrent jusqu’où tu es allé.`}</p>
       <div class="calli-prog"><span class="prog"><div style="width:${Math.round(b.ok / b.n * 100)}%"></div></span><span class="small">${b.ok} / ${b.n} stations · ${b.defis} défi${b.defis > 1 ? 's' : ''} réussi${b.defis > 1 ? 's' : ''}</span></div>
