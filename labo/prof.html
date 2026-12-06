@@ -375,6 +375,14 @@ html.dys .etoiles{color:var(--ink)}
 .memos-toc button:focus-visible{outline:2px solid var(--clay)}
 .memos section,.entr-rubs>section{scroll-margin-top:12px}
 .entr-g{margin-top:14px}
+/* Entrainements : bloc « Lots conseillés » (style de la tuile n° 3 de l'accueil, 06/12/2026) */
+.lots-conseils{--c:var(--m-entrainements);border-top:3px solid var(--c);margin:0 0 18px}
+.lots-conseils h3{color:var(--ink)}
+.lots-conseils ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:32px}
+.lots-conseils li:first-child{border-top:1px solid var(--line)}
+.lots-conseils li a:hover{text-decoration-color:var(--c)}
+@media (max-width:720px){.lots-conseils ul{display:flex}.lots-conseils li:first-child{border-top:0}}
+html.dys .lots-conseils{border-top-width:2px}
 .memos-toc .toc-n{margin-left:6px;font-size:.74rem;color:var(--muted);font-weight:400}
 @media (max-width:900px){.memos-g{grid-template-columns:minmax(0,1fr)}.memos-toc{top:0;z-index:5;flex-direction:row;overflow-x:auto;max-height:none;padding:8px;border-radius:12px;gap:4px}.memos-toc b{display:none}.memos-toc button{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 10px}.memos section,.entr-rubs>section{scroll-margin-top:64px}}
 .manip{display:inline-flex;align-items:center;gap:8px}
