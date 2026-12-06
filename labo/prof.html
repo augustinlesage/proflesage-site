@@ -1348,6 +1348,7 @@ body>.wrap{padding-top:0}
 .tb-part .tb-tv{font-size:1.7rem;line-height:1.15}
 .tb-part ul{list-style:none;margin:8px 0 0;padding:8px 0 0;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted);display:flex;flex-direction:column;gap:3px}
 .tb-part li b{color:var(--ink)}
+.tb-act{grid-template-columns:repeat(auto-fit,minmax(200px,260px));margin:10px 0 14px}
 
 </style>
 </head>
@@ -3299,9 +3300,7 @@ const LABO_TDB = (function () {
     const pc = v => v == null ? '–' : v + NNB + '%';
     const el = (n, quoi) => `${n}${NNB}/${NNB}${N} élève${N > 1 ? 's' : ''} ${quoi}`;
     const P = { et: 0, el: 0, diag: 0, sc: [], sec: 0 }, A = { s: 0, defi: 0, el: 0, sc: [] }, E = { s: 0, el: 0, sc: [], ex: 0 }, C = { r: 0, el: 0, av: 0 };
-    let actifs = 0, temps = 0;
     for (const { a } of L) { if (!a) continue;
-      if (a.derniere && a.derniere >= lim) { actifs++; temps += a.temps7; }
       let p = 0, ap = 0;
       for (const e of a.J) { if (!rec(e)) continue;
         if (e.t === 'etape' && APPRO(e)) { A.s++; ap++; if (/:d$/.test(e.id)) A.defi++; if (e.total) A.sc.push(e.score / e.total * 100); }
@@ -3313,7 +3312,7 @@ const LABO_TDB = (function () {
       const v7 = s7.filter(x => !x.raison); E.s += v7.length; if (v7.length) E.el++; v7.forEach(x => E.sc.push(x.pct));
       C.av += a.aValider.length; if (a.ceintures.length) C.el++; }
     const part = (cle, titre, val, lbl, lignes) => `<div class="tb-part" style="--pc:var(--m-${cle})"><span class="tb-tl">${titre}</span><b class="tb-tv">${val}</b><span class="tb-ts">${lbl}</span><ul>${lignes.filter(Boolean).map(l => `<li>${l}</li>`).join('')}</ul></div>`;
-    return `<div class="card tb-parts-c"><h3>Les quatre parties du Labo <span class="small muted">(7 derniers jours)</span></h3><p class="small muted">${el(actifs, 'actifs')} · temps de travail moyen${NB}: ${actifs ? duree(temps / actifs) : '–'} par élève actif.</p>
+    return `<div class="card tb-parts-c"><h3>Les quatre parties du Labo <span class="small muted">(7 derniers jours)</span></h3>
 <div class="tb-parts">
 ${part('parcours', 'Parcours', P.et, `étape${P.et > 1 ? 's' : ''} terminée${P.et > 1 ? 's' : ''}`, [el(P.el, 'au travail'), `réussite moyenne${NB}: ${pc(moy(P.sc))}`, P.diag ? `${P.diag} diagnostic${P.diag > 1 ? 's' : ''} fait${P.diag > 1 ? 's' : ''}` : '', P.sec ? `${duree(P.sec)} dans les étapes` : ''])}
 ${part('approfondissement', 'Approfondissement', A.s, `série${A.s > 1 ? 's' : ''} faite${A.s > 1 ? 's' : ''}`, [el(A.el, 'au travail'), `dont ${A.defi} défi${A.defi > 1 ? 's' : ''}, ${A.s - A.defi} de consolidation`, `réussite moyenne${NB}: ${pc(moy(A.sc))}`])}
@@ -3353,7 +3352,10 @@ ${AV.map(({ e, v }) => `<li><span><a href="#" data-x="tdb-eleve" data-el="${esc(
 <div class="card"><h3>Points de vigilance <span class="small muted">(${vigs.length})</span></h3>${vigs.length ? (() => { const V = vigs.sort((p, q) => q.v[0] - p.v[0]), li = ({ e, v }) => `<li class="tb-v g${v[0]}"><span class="tb-vi">${ico(v[1], 16)}</span><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc(v[2])}</span></li>`, MAXV = 6;
   return `<ul class="tb-vlist">${V.slice(0, MAXV).map(li).join('')}</ul>${V.length > MAXV ? `<details class="tb-plus"><summary>Voir les ${V.length - MAXV} autres</summary><ul class="tb-vlist">${V.slice(MAXV).map(li).join('')}</ul></details>` : ''}`; })() : '<p class="small muted">Rien à signaler.</p>'}</div>
 ${parties(L, c)}
-<div class="card"><h3>Activité de la classe</h3><p class="small muted">Minutes de travail par jour, sur les quatre dernières semaines.</p>${histo(mins, J28.map(frD), 'min', 'Minutes de travail par jour')}</div>
+<div class="card"><h3>Activité de la classe</h3><div class="tb-tuiles tb-act">
+${tuile('Élèves actifs', `${actifs7}${NNB}/${NNB}${c.eleves.length}`, '7 derniers jours')}
+${tuile('Temps de travail moyen', actifs7 ? duree(t7 / actifs7) : '–', 'par élève actif, 7 derniers jours')}
+</div><p class="small muted">Minutes de travail par jour, sur les quatre dernières semaines.</p>${histo(mins, J28.map(frD), 'min', 'Minutes de travail par jour')}</div>
 <div class="tb-cols">
 <div class="card"><h3>Lots les plus difficiles</h3><p class="small muted">Réussite moyenne de la dernière série de chaque élève (au moins deux élèves).</p>${durs.length ? `<div class="tw"><table><thead><tr><th>Lot</th><th>Élèves</th><th>Réussite</th></tr></thead><tbody>${durs.map(p => `<tr><td>${esc(p.nom)}</td><td class="n">${p.el}</td><td>${barre(p.moy, 70)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">Pas encore assez de données.</p>'}
 ${Object.keys(domTest).length ? `<h3 style="margin-top:18px">Test de positionnement de la classe</h3><div class="tw"><table><thead><tr><th>Domaine</th><th>Solide</th><th>À consolider</th><th>À travailler</th></tr></thead><tbody>${Object.entries(domTest).map(([d, o]) => `<tr><td>${esc(NOMDOM[d] || d)}</td><td class="n">${o.solide}</td><td class="n">${o.consolider}</td><td class="n"><b>${o.travailler}</b></td></tr>`).join('')}</tbody></table></div>` : ''}</div>
