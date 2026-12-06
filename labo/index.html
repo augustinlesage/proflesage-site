@@ -35335,15 +35335,54 @@ ${AV.map(({ e, v }) => `<li><span><a href="#" data-x="tdb-eleve" data-el="${esc(
 ${LABO_MB.classe(L, { erreurs: erreursClasse(data.eleves, true), lots })}`);
     LABO_MB.lier(document.body);
   }
-  /* onglet Élèves (Augustin, 07/12/2026) : on arrive directement sur un élève, choisi dans une liste déroulante avec les flèches
-     ‹ › comme dans le Cahier de suivi ; pour chacun, les pages de son espace personnel puis le suivi du professeur */
+  /* onglet Élèves (Augustin, 07/12/2026) : à l'entrée, le tableau de toute la classe ; chaque élève se choisit dans la liste
+     déroulante avec les flèches ‹ › comme dans le Cahier de suivi ; pour chacun, les pages de son espace personnel puis le suivi du professeur */
   let ELSEL = ''; try { ELSEL = localStorage.getItem('labo.prof.el') || ''; } catch (x) { }
+  function barreEleves(c, A, id) {
+    const i = c.eleves.findIndex(y => y.id === id), N = c.eleves.length;
+    const fl = [[-1, '‹', 'Élève précédent'], [1, '›', 'Élève suivant']].map(([d, f, l]) => { const j = i + d, o = j === -1 ? { id: '', prenom: '' } : c.eleves[j];
+      return `<button type="button" class="btn ghost" data-x="tdb-eleve" data-el="${esc(o ? o.id : '')}" aria-label="${l}" title="${o ? (j === -1 ? 'Toute la classe' : l + NB + ': ' + esc(o.prenom)) : l}"${o && i + d >= -1 && !(i === -1 && d === -1) ? '' : ' disabled'}>${f}</button>`; });
+    return `<div class="p-el-bar"><label class="f">Élève<select id="p-el-sel"><option value=""${id ? '' : ' selected'}>Toute la classe</option>${c.eleves.map(y => `<option value="${esc(y.id)}"${y.id === id ? ' selected' : ''}>${esc(y.prenom)}${A[y.id] ? '' : ' (jamais connecté)'}</option>`).join('')}</select></label>
+<div class="fleches" role="group" aria-label="Changer d’élève">${fl[0]}<span class="fl-rang" title="Rang de l’élève dans la liste">${id ? `${i + 1}/${N}` : `${N}${NB}élève${N > 1 ? 's' : ''}`}</span>${fl[1]}</div>
+<span class="p-el-outils">${majA()}${btnMaj}<button class="btn ghost small" type="button" data-x="tdb-csv">Tableau de la classe (CSV)</button></span></div>`;
+  }
+  function lierSel(ctx) { const sel = document.getElementById('p-el-sel'); if (sel) sel.addEventListener('change', () => eleve(ctx, sel.value)); }
   async function eleves(ctx, force) {
     if (!ctx.clSel || !ctx.classe()) return sansClasse(ctx, 'Élèves');
     ctx.cadre('<p class="muted">Chargement…</p>');
-    const { c } = await charger(ctx, force);
+    const { A, c, data } = await charger(ctx, force);
     if (!c.eleves.length) return ctx.cadre('<div class="page-h"><h2>Élèves</h2><p>Aucun élève dans cette classe. Ajoute-les dans Gestion › Classes et élèves.</p></div>');
-    return eleve(ctx, c.eleves.some(e => e.id === ELSEL) ? ELSEL : c.eleves[0].id);
+    ELSEL = ''; try { localStorage.setItem('labo.prof.el', ''); } catch (x) { }
+    const X = {}; ((data || {}).eleves || []).forEach(x => { X[x.el] = x; });
+    const MB = typeof LABO_MB !== 'undefined' ? LABO_MB : null, PARTS = MB ? MB.PARTS : [];
+    const L = c.eleves.map(e => { const a = A[e.id] || null, x = X[e.id] || {}; return { e, a, x, P: a && MB ? MB.resume(a, x.etat) : null, notes: ctx.notesEleve ? ctx.notesEleve(e.id) : null }; });
+    const actifs = L.filter(l => l.a && l.a.derniere), lim7 = Date.now() - 7 * JOUR, nAct7 = actifs.filter(l => l.a.derniere && +l.a.derniere >= lim7).length;
+    const moyN = v => { v = v.filter(z => z != null); return v.length ? Math.round(v.reduce((s, z) => s + z, 0) / v.length * 10) / 10 : null; };
+    const moyE = v => { v = v.filter(z => z != null); return v.length ? Math.round(v.reduce((s, z) => s + z, 0) / v.length) : null; };
+    const partCell = (q, extra) => !q || !q.n ? `<td class="p-pc muted">–${extra || ''}</td>` : `<td class="p-pc"><b>${q.n}</b>${NB}<span class="small">ex.</span> · ${q.pct == null ? '–' : q.pct + NNB + '%'}<br><span class="small muted">${q.n7 ? `+${q.n7} en 7${NNB}j` : '0 en 7' + NNB + 'j'}</span>${extra || ''}</td>`;
+    const ceintX = a => !a || !a.ceintures.length ? '' : `<br><span class="small">${a.ceintures.length} réussie${a.ceintures.length > 1 ? 's' : ''}</span>${a.aValider.length ? `<br><b class="small p-av">${a.aValider.length} à valider</b>` : ''}`;
+    const lignes = L.map(({ e, a, x, P, notes }) => {
+      const tete = `<th scope="row"><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}">${esc(e.prenom)}</a></th>`;
+      if (!a || !a.derniere) return `<tr class="tb-ligne-el p-jamais" data-x="tdb-eleve" data-el="${esc(e.id)}" tabindex="0">${tete}<td colspan="${5 + PARTS.length}" class="muted small">${x.cree ? 'Compte créé, aucun travail enregistré.' : 'Jamais connecté au Laboratoire.'}</td></tr>`;
+      const vg = a.V.filter(v => v[0] >= 1), nbB = a.badges.filter(b => b.ok).length;
+      return `<tr class="tb-ligne-el" data-x="tdb-eleve" data-el="${esc(e.id)}" tabindex="0">${tete}
+<td>${a.derniere ? `${frD(a.derniere)}<br><span class="small muted">${depuis(a.derniere)}</span>` : '<span class="muted">jamais</span>'}</td>
+<td class="n">${a.tempsTotal ? duree(a.tempsTotal) : '–'}<br><span class="small muted">${a.temps7 ? duree(a.temps7) : '0'} en 7${NNB}j</span></td>
+${PARTS.map(([k], i) => partCell(P && P[i], k === 'ceintures' ? ceintX(a) : '')).join('')}
+<td class="n p-moy">${notes && notes.moy != null ? `<b>${virgule(notes.moy)}</b>` : '<span class="muted">–</span>'}</td><td class="n">${nbB}</td>
+<td>${vg.slice(0, 3).map(v => `<span class="tb-vchip g${v[0]}" title="${esc(v[2])}">${ico(v[1], 14)}</span>`).join('')}${vg.length > 3 ? '<span class="small muted">…</span>' : ''}${vg.length ? '' : '<span class="muted">–</span>'}</td></tr>`; }).join('');
+    const mNote = moyN(L.map(l => l.notes && l.notes.moy));
+    const pied = `<tr><th scope="row">Classe</th><td class="small p-nw">${actifs.length}/${L.length} connecté${actifs.length > 1 ? 's' : ''}<br><span class="muted">${nAct7} actif${nAct7 > 1 ? 's' : ''} en 7${NNB}j</span></td>
+<td class="n small">moyenne<br>${actifs.length ? duree(Math.round(actifs.reduce((s, l) => s + l.a.tempsTotal, 0) / actifs.length)) : '–'}</td>
+${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q && q.n), m = moyE(Q.map(q => q.pct)); return `<td class="p-pc small">${Q.length ? `<b>${Q.reduce((s, q) => s + q.n, 0)}</b> ex. · ${m == null ? '–' : m + NNB + '%'}<br><span class="muted">${Q.length} élève${Q.length > 1 ? 's' : ''}</span>` : '–'}</td>`; }).join('')}
+<td class="n p-moy">${mNote == null ? '–' : `<b>${virgule(mNote)}</b>`}</td><td class="n small">${actifs.length ? virgule(Math.round(actifs.reduce((s, l) => s + l.a.badges.filter(b => b.ok).length, 0) / actifs.length * 10) / 10) : '–'}</td><td></td></tr>`;
+    const per = (L.find(l => l.notes) || {}).notes;
+    ctx.cadre(`${barreEleves(c, A, '')}<div class="page-h"><h2>Toute la classe</h2><p>${esc(c.nom)} · une ligne par élève avec l’essentiel de chaque partie du Labo${NB}: exercices terminés, réussite, travail de la semaine et temps. Clique sur un élève, ou utilise la liste et les flèches, pour ouvrir son espace personnel et son suivi.</p></div>
+<div class="card tw p-table tb-table p-classe-el"><table><thead><tr><th>Prénom</th><th>Dernière activité</th><th>Temps</th>${PARTS.map(([k, n]) => `<th class="p-ph" style="--pc:var(--m-${k})"><span class="mb-dot"></span>${n}</th>`).join('')}<th title="${per ? esc(per.periode) : ''}">Note</th><th>Badges</th><th>Vigilance</th></tr>
+</thead>
+<tbody>${lignes}</tbody><tfoot>${pied}</tfoot></table></div>
+<p class="small muted">Pour chaque partie${NB}: nombre d’exercices terminés (étapes, séries d’approfondissement, séries de flashcards comptées, essais de ceinture), réussite moyenne, et sous ces chiffres le nombre fait ces 7 derniers jours. Temps${NB}: total, et sous lui celui des 7 derniers jours. Note${NB}: moyenne proposée ${per ? `pour la période «${NNB}${esc(per.periode)}${NNB}»` : 'sur la période'} (détail dans <a href="#" data-o="notes:synthese">Notes › Synthèse</a>). Survole une pastille de vigilance pour lire l’alerte.</p>`);
+    lierSel(ctx);
   }
 
   const classe = aFaire;
@@ -35407,12 +35446,7 @@ ${LABO_MB.classe(L, { erreurs: erreursClasse(data.eleves, true), lots })}`);
     const e = c.eleves.find(x => x.id === id); if (!e) return eleves(ctx);
     ELSEL = id; try { localStorage.setItem('labo.prof.el', id); localStorage.setItem('labo.prof.esp', ESPSEL); } catch (x) { }
     const a = A[id] || null, x = ((data || {}).eleves || []).find(y => y.el === id) || {}, etat = x.etat || {};
-    const i = c.eleves.findIndex(y => y.id === id), N = c.eleves.length;
-    const fl = [[-1, '‹', 'Élève précédent'], [1, '›', 'Élève suivant']].map(([d, f, l]) => { const o = c.eleves[i + d];
-      return `<button type="button" class="btn ghost" data-x="tdb-eleve" data-el="${esc(o ? o.id : '')}" aria-label="${l}" title="${l}${o ? NB + ': ' + esc(o.prenom) : ''}"${o ? '' : ' disabled'}>${f}</button>`; });
-    const bar = `<div class="p-el-bar"><label class="f">Élève<select id="p-el-sel">${c.eleves.map(y => `<option value="${esc(y.id)}"${y.id === id ? ' selected' : ''}>${esc(y.prenom)}${A[y.id] ? '' : ' (jamais connecté)'}</option>`).join('')}</select></label>
-<div class="fleches" role="group" aria-label="Changer d’élève">${fl[0]}<span class="fl-rang" title="Rang de l’élève dans la liste">${i + 1}/${N}</span>${fl[1]}</div>
-<span class="p-el-outils">${majA()}${btnMaj}<button class="btn ghost small" type="button" data-x="tdb-csv">Tableau de la classe (CSV)</button></span></div>`;
+    const bar = barreEleves(c, A, id);
     const tete = `<div class="page-h p-el-h"><h2>${esc(e.prenom)}</h2><p>${esc(c.nom)} · dernière activité${NB}: ${a && a.derniere ? frD(a.derniere) + ' (' + depuis(a.derniere) + ')' : 'jamais'}${a && a.aValider.length ? ` · <b>${a.aValider.length} ceinture${a.aValider.length > 1 ? 's' : ''} à valider</b>` : ''}</p></div>
 <nav class="fcp-bar p-esp-ong" aria-label="Pages de l’élève">${ESP.map(([k, t]) => `<a href="#" data-x="tdb-esp" data-s="${k}"${k === 'prof' ? ' class="p-synth-ong p-prof-ong"' : ''}${k === ESPSEL ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
 ${ESPSEL === 'prof' ? '' : '<p class="small muted p-esp-note">Ce que l’élève voit dans son espace personnel (les liens vers le Laboratoire sont désactivés ici).</p>'}`;
@@ -35424,7 +35458,7 @@ ${ESPSEL === 'prof' ? '' : '<p class="small muted p-esp-note">Ce que l’élève
     else corps = suivi(ctx, c, e, a, x, noms);
     ctx.cadre(bar + tete + corps);
     if (typeof LABO_MB !== 'undefined') LABO_MB.lier(document.body);
-    const sel = document.getElementById('p-el-sel'); if (sel) sel.addEventListener('change', () => eleve(ctx, sel.value));
+    lierSel(ctx);
     if (ESPSEL === 'erreurs') relecProf(ctx, c, e);
     if (ESPSEL === 'badges' || ESPSEL === 'comportement') espaceDistant(ctx, c, e, ESPSEL);
   }
@@ -35452,7 +35486,7 @@ ${L.length ? `<div class="card passeport tw"><table><thead><tr><th>Ceinture</th>
     const id = e.id, notes = ctx.notesEleve ? ctx.notesEleve(id) : null;
     const code = `<div class="card"><h3>Compte et code secret</h3><p class="small">${x.cree ? `Compte créé le ${frD(new Date(x.cree))}` : 'Pas encore de compte'}${x.vu ? ` · dernière visite le ${frD(new Date(x.vu))}` : ''}. Code secret${NB}: ${BCODE[x.bcode || '']}.</p>${x.bcode === 'perso' ? `<div class="row"><button class="btn ghost small" type="button" data-x="tdb-reinit-bilans" data-el="${esc(id)}">Code oublié</button></div>` : ''}</div>`;
     const notesC = notes ? `<div class="card"><h3>Notes proposées <span class="small muted">(${esc(notes.periode)})</span></h3><div class="tb-tuiles">${notes.parts.map(([n, v, nb]) => tuile(n, v == null ? '–' : virgule(v) + NNB + '/' + NNB + '20', nb)).join('')}${tuile('Moyenne', notes.moy == null ? '–' : virgule(notes.moy) + NNB + '/' + NNB + '20', 'des parties notées')}</div><p class="small muted">Le détail et le calcul sont dans l’onglet <a href="#" data-o="notes:synthese">Notes</a>.</p></div>` : '';
-    if (!a) return `<div class="tb-cols">${code}${notesC}</div>`;
+    if (!a || !a.derniere) return `<div class="tb-cols">${code}${notesC}</div>`;
     const lots = Object.values(a.lots).sort((p, q) => (q.series[q.series.length - 1].d) - (p.series[p.series.length - 1].d));
     return `${a.V.length ? `<div class="card"><h3>Points de vigilance</h3><ul class="tb-vlist">${a.V.map(vig).join('')}</ul></div>` : ''}
 ${notesC}
@@ -35838,6 +35872,14 @@ ${tab('parcours', detP)}${tab('approfondissement', detA)}${tab('entrainements', 
 ${legende(true)}<div class="mb-c" data-c="tout">${courbe(EX, 'prof')}</div>${PARTS.map(([k]) => `<div class="mb-c" data-c="${k}" hidden>${courbe(EX.filter(x => x.p === k))}</div>`).join('')}</div>
 <div class="card"><h3>Temps de travail par semaine</h3><p class="small muted">Minutes, partie par partie, sur les douze dernières semaines.</p>${legende(false)}${barres(T, 'semaine', 12)}</div>`;
   }
+  /* espace professeur, onglet Élèves › Toute la classe : les chiffres de chaque partie pour un élève */
+  function resume(a, etat) {
+    const R = typeof LABO_BILANS !== 'undefined' ? LABO_BILANS.ref() : null;
+    etat = etat || {}; const EX = exercices(a, etat, R), T = tempsParties(a, etat), lim = Date.now() - 7 * JOUR;
+    return PARTS.map(([k], i) => { const L = EX.filter(x => x.p === k);
+      return { k, n: L.length, n7: L.filter(x => +x.d >= lim).length, pct: moy(L.map(x => x.pct)), tps: Object.values(T).reduce((s, v) => s + v[i], 0),
+        tps7: Object.entries(T).filter(([d]) => new Date(d + 'T12:00') >= lim).reduce((s, [, v]) => s + v[i], 0) }; });
+  }
   /* espace professeur (À faire › Activité de la classe) : minutes par jour de toute la classe, par partie */
   function classeJours(liste, n) {
     const S = {};
@@ -35919,7 +35961,7 @@ ${legende(true)}<div class="mb-c" data-c="tout">${courbe(parJour(EX), 'prof')}</
 ${tab('parcours', detP)}${tab('approfondissement', detA)}${tab('entrainements', detE)}${tab('ceintures', detC)}</section>`;
     return `<div class="mes-bilans mb-classe"><section class="card bl-sec mb-bravo"><p>${bravo}</p></section>${cartes}${tuiles}${prog2}${tps}${det}</div>`;
   }
-  return { html, classe, lier, exercices, tempsParties, barres, legende, fiche, classeJours };
+  return { html, classe, lier, exercices, tempsParties, barres, legende, fiche, classeJours, resume, PARTS };
 })();
 
 /* ====================================================================
