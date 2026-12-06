@@ -3717,7 +3717,7 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
     return LABO_TDB.aFaire(ctx).catch(err => erreurAppel(err));
   }
   /* sous-onglets (sélecteur segmenté, comme l'Aide du Laboratoire) */
-  const SOUS_T = { notes: [['ceintures', 'Ceintures'], ['bilans', 'Lots de flashcards']], gestion: [['classes', 'Classes et élèves'], ['donnees', 'Sauvegarde et Cahier'], ['reglages', 'Réglages']] };
+  const SOUS_T = { notes: [['ceintures', 'Ceintures'], ['bilans', 'Entrainements']], gestion: [['classes', 'Classes et élèves'], ['donnees', 'Sauvegarde et Cahier'], ['reglages', 'Réglages']] };
   const sousOnglets = o => `<nav class="fcp-bar p-sous-ong" aria-label="Sous-rubriques">${SOUS_T[o].map(([k, t]) => `<a href="#" data-o="${o}:${k}"${SOUS[o] === k ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`;
   /* la classe se choisit une seule fois, dans l'en-tête */
   function majClasses() {
