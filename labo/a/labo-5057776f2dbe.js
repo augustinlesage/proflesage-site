@@ -424,9 +424,9 @@ NPARC.n6 = {
         ['Dans <i>Ma sœur lit un roman.</i>, qui fait l’action ?', 'Ma sœur', '<i>C’est ma sœur qui lit</i>.', ['Ma sœur', 'un roman'], 'sujet-repere'],
         ['Le verbe conjugué s’accorde avec…', 'son sujet', 'Le verbe prend la personne et le nombre de son sujet.', ['son sujet', 'le mot placé juste avant', 'le COD'], 'sujet-repere']
       ],
-      rappelVers: 'Si tu as manqué une question, relis le mémo « Le verbe et son sujet » dans les Mémos.',
+      rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « Le verbe et son sujet » dans les Mémos.',
       bases: {
-        cours: '<p>Une <b>phrase</b> commence par une majuscule et finit par un point. Elle a un sens.</p><p>Le <b>verbe</b> dit ce qui se passe : une action (<i>courir, manger</i>) ou un état (<i>être, sembler</i>).</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Le chat dort.</i></p><ol><li>Je change le moment : <i>Hier, le chat <b>dormait</b>.</i> Le mot qui change, c’est <i>dort</i>.</li><li>J’entoure avec <i>ne… pas</i> : <i>Le chat <b>ne</b> dort <b>pas</b>.</i> Ça marche.</li><li>Donc <i>dort</i> est le <em class="fx">verbe conjugué</em>.</li></ol></div><p>Le <b>sujet</b> dit <b>qui</b> fait l’action. Je demande : <i>Qui est-ce qui dort ?</i> Réponse : <i>le chat</i>. C’est le <em class="fx">sujet</em>.</p>',
+        cours: '<p>Une <b>phrase</b> commence par une majuscule et finit par un point. Elle a un sens.</p><p>Le <b>verbe</b> dit ce qui se passe : une action (<i>courir, manger</i>) ou un état (<i>être, sembler</i>).</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Le chat dort.</i></p><ol><li>Je change le moment : <i>Hier, le chat <b>dormait</b>.</i> Le mot qui change, c’est <i>dort</i>.</li><li>J’entoure avec <i>ne… pas</i> : <i>Le chat <b>ne</b> dort <b>pas</b>.</i> Ça marche.</li><li>Donc <i>dort</i> est le <em class="fx">verbe conjugué</em>.</li></ol></div><p>Le <b>sujet</b> dit <b>qui</b> fait l’action. Je demande : <i>Qui est-ce qui dort ?</i> Réponse : <i>le chat</i>. C’est le <em class="fx">sujet</em>.</p>',
         items: [
           ['Dans <i>Le bébé pleure.</i>, quel mot dit ce qui se passe ?', 'pleure', 'Hier, le bébé <i>pleurait</i> : c’est ce mot qui change.', ['bébé', 'pleure'], 'verbe-repere'],
           ['Dans <i>Nous mangeons.</i>, quel mot change si on parle d’hier ?', 'mangeons', 'Hier, nous <i>mangions</i>.', ['Nous', 'mangeons'], 'verbe-repere'],
@@ -450,20 +450,20 @@ NPARC.n6 = {
       ],
       observer: { obs: '<p>Compare ces trois phrases.</p><ul><li><i>Les enfants <b>jouent</b> dans la cour.</i></li><li><i>Les enfants ne <b>jouent</b> pas dans la cour.</i></li><li><i>Hier, les enfants <b>jouaient</b> dans la cour.</i></li></ul>', regle: '<ul><li>Un seul mot se laisse <b>encadrer par <i>ne… pas</i></b>.</li><li>Ce mot <b>change quand on change le temps</b>.</li><li>C’est le <b>verbe conjugué</b>.</li></ul>' },
       manip: [
-        { kind: 'cadre', cadre: ['ne', 'pas'], titre: 'Encadrer par ne… pas', consigne: 'Touche un groupe : la phrase s’affiche avec <i>ne… pas</i> autour. Garde le groupe qui donne une phrase correcte.', err: 'verbe-repere',
+        { kind: 'cadre', cadre: ['ne', 'pas'], titre: 'Encadrer le verbe conjugué par <i>ne… pas</i>', consigne: 'Touche un groupe : la phrase s’affiche avec <i>ne… pas</i> autour. Garde le groupe qui donne une phrase correcte.', err: 'verbe-repere',
           items: [
             { p: 'Le facteur / apporte / une lettre.', r: 1, t: 'Le facteur n’apporte pas une lettre.', x: '<i>apporte</i> est le verbe conjugué.' },
             { p: 'Chaque matin, / mon frère / promène / le chien.', r: 2, t: 'Chaque matin, mon frère ne promène pas le chien.', x: '<i>promène</i> est le verbe conjugué ; <i>chaque matin</i> est un complément.' },
             { p: 'La pluie / tombe / sur les toits.', r: 1, t: 'La pluie ne tombe pas sur les toits.', x: '<i>tombe</i> est le verbe conjugué.' }
           ] },
-        { kind: 'cadre', cadre: ['C’est', 'qui'], titre: 'Encadrer par c’est… qui', consigne: 'Touche le groupe que l’on peut encadrer par <i>c’est… qui</i> (ou <i>ce sont… qui</i>) : c’est le sujet.', err: 'sujet-repere',
+        { kind: 'cadre', cadre: ['C’est', 'qui'], titre: 'Encadrer le sujet par <i>c’est… qui</i>', consigne: 'Touche le groupe que l’on peut encadrer par <i>c’est… qui</i> (ou <i>ce sont… qui</i>) : c’est le sujet.', err: 'sujet-repere',
           items: [
             { p: 'Le chat / dort / sur le canapé.', r: 0, t: 'C’est le chat qui dort sur le canapé.', x: 'Le sujet est <i>le chat</i>.' },
             { p: 'Dans la forêt / vivait / un vieux loup.', r: 2, t: 'C’est un vieux loup qui vivait dans la forêt.', x: 'Le sujet <i>un vieux loup</i> est placé après le verbe : on dit qu’il est inversé.', err: 'sujet-inverse' },
             { p: 'Léa et Tom / préparent / le gouter.', r: 0, t: 'Ce sont Léa et Tom qui préparent le gouter.', x: 'Le sujet est formé de deux noms : le verbe est au pluriel.' }
           ] }
       ],
-      retenir: '<p>Le <b>verbe conjugué</b> est le mot qui <em class="fx">change quand on change le temps</em> et qui <em class="fx">se laisse encadrer par <i>ne… pas</i></em> : <i>il <b>parle</b> → il ne <b>parle</b> pas → il <b>parlait</b></i>.</p><p>Le <b>sujet</b> est le groupe que l’on peut <em class="fx">encadrer par <i>c’est… qui</i></em> : <i>C’est <b>le chat</b> qui dort.</i> Le verbe s’accorde avec lui.</p><ul><li>Il peut être placé après le verbe : <i>Dans la forêt vivait <b>un vieux loup</b>.</i></li><li>Il peut être formé de plusieurs groupes : <i><b>Léa et Tom</b> préparent le gouter.</i></li><li>Il peut être un pronom : <i><b>Elle</b> chante.</i></li></ul>',
+      retenir: '<p>Le <b class="notion">verbe conjugué</b> est le mot qui <em class="fx">change quand on change le temps</em> et qui <em class="fx">se laisse encadrer par <i>ne… pas</i></em> :</p><div class="fleches"><i>il <b>parle</b></i><span><i>→ il ne <b>parle</b> pas</i><i>→ il <b>parlait</b></i></span></div><p>Le <b class="notion">sujet</b> est le groupe que l’on peut <em class="fx">encadrer par <i>c’est… qui</i></em> : <i>C’est <b>le chat</b> qui dort.</i> Le verbe s’accorde avec lui.</p><ul><li>Il peut être placé après le verbe : <i>Dans la forêt vivait <b>un vieux loup</b>.</i></li><li>Il peut être formé de plusieurs groupes : <i><b>Léa et Tom</b> préparent le gouter.</i></li><li>Il peut être un pronom : <i><b>Elle</b> chante.</i></li></ul>',
       exos: [
         { kind: 'etiqueter', titre: 'Verbe, sujet ou autre ?', consigne: 'Glisse les étiquettes sur chaque groupe.', labels: ['sujet', 'verbe conjugué', 'autre'], err: 'sujet-repere',
           items: [
@@ -492,7 +492,7 @@ NPARC.n6 = {
     { dom: 'V', steps: [{
       id: '6-V1', titre: 'Impératif et conditionnel présents', sub: 'Donner un ordre sans sujet ; imaginer avec le conditionnel.', notions: ['V08', 'V09'],
       bases: {
-        cours: '<p>Un verbe change selon le <b>moment</b> (hier, aujourd’hui, demain) et selon la <b>personne</b> (<i>je, tu, il…</i>). Ces formes s’appellent des <b>temps</b>.</p><p>L’<b>impératif</b> sert à donner un <b>ordre</b> ou un conseil. Il n’y a <em class="fx">pas de sujet</em> : <i>Ferme la porte !</i></p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Tu fermes la porte.</i></p><ol><li>J’enlève le sujet <i>tu</i> : <i>fermes la porte</i>.</li><li>Pour les verbes en <i>-er</i>, j’enlève aussi le <i>-s</i> : <i>ferme la porte</i>.</li><li>J’ajoute une majuscule et un point d’exclamation : <i>Ferme la porte !</i></li></ol></div><p>Le <b>conditionnel</b> sert à <b>imaginer</b> ou à demander poliment : <i>Je voudrais un verre d’eau.</i> Il finit par <i>-rais, -rait, -rions, -riez, -raient</i>.</p>',
+        cours: '<p>Un verbe change selon le <b>moment</b> (hier, aujourd’hui, demain) et selon la <b>personne</b> (<i>je, tu, il…</i>). Ces formes s’appellent des <b>temps</b>.</p><p>L’<b>impératif</b> sert à donner un <b>ordre</b> ou un conseil. Il n’y a <em class="fx">pas de sujet</em> : <i>Ferme la porte !</i></p><div class="ex-resolu"><p><b>Exemple.</b> <i>Tu fermes la porte.</i></p><ol><li>J’enlève le sujet <i>tu</i> : <i>fermes la porte</i>.</li><li>Pour les verbes en <i>-er</i>, j’enlève aussi le <i>-s</i> : <i>ferme la porte</i>.</li><li>J’ajoute une majuscule et un point d’exclamation : <i>Ferme la porte !</i></li></ol></div><p>Le <b>conditionnel</b> sert à <b>imaginer</b> ou à demander poliment : <i>Je voudrais un verre d’eau.</i> Il finit par <i>-rais, -rait, -rions, -riez, -raient</i>.</p>',
         items: [
           ['Quelle phrase donne un ordre ?', 'Range ta chambre !', 'Pas de sujet, un ordre : c’est l’impératif.', ['Tu ranges ta chambre.', 'Range ta chambre !'], 'imperatif-forme'],
           ['Dans <i>Mange ta soupe !</i>, y a-t-il un sujet ?', 'non', 'À l’impératif, on ne dit pas qui fait l’action : il n’y a pas de sujet.', ['oui', 'non'], 'imperatif-forme'],
@@ -553,7 +553,7 @@ NPARC.n6 = {
     { dom: 'G', steps: [{
       id: '6-G3', titre: 'Le participe passé avec <i>être</i> et avec <i>avoir</i>', sub: 'Chercher le mot qui commande l’accord : la flèche le montre.', notions: ['G14', 'G15'],
       bases: {
-        cours: '<p>Un <b>temps composé</b> s’écrit avec deux mots : un <b>auxiliaire</b> (<i>être</i> ou <i>avoir</i>) et un <b>participe passé</b> : <i>il <b>est</b> parti</i>, <i>il <b>a</b> mangé</i>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Les filles sont parties.</i></p><ol><li>Je cherche l’auxiliaire : <i>sont</i>, c’est le verbe <i>être</i>.</li><li>Avec <i>être</i>, je demande : <i>Qui est-ce qui est parti ?</i> <i>les filles</i>.</li><li><i>les filles</i> : féminin pluriel. J’ajoute <i>-e</i> et <i>-s</i> : <i>parties</i>.</li></ol></div><p>Avec <i>être</i>, le participe passé <em class="fx">s’accorde avec le sujet</em>. Avec <i>avoir</i>, il <em class="fx">ne s’accorde pas avec le sujet</em> : <i>Elles ont mangé.</i></p>',
+        cours: '<p>Un <b>temps composé</b> s’écrit avec deux mots : un <b>auxiliaire</b> (<i>être</i> ou <i>avoir</i>) et un <b>participe passé</b> : <i>il <b>est</b> parti</i>, <i>il <b>a</b> mangé</i>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Les filles sont parties.</i></p><ol><li>Je cherche l’auxiliaire : <i>sont</i>, c’est le verbe <i>être</i>.</li><li>Avec <i>être</i>, je demande : <i>Qui est-ce qui est parti ?</i> <i>les filles</i>.</li><li><i>les filles</i> : féminin pluriel. J’ajoute <i>-e</i> et <i>-s</i> : <i>parties</i>.</li></ol></div><p>Avec <i>être</i>, le participe passé <em class="fx">s’accorde avec le sujet</em>. Avec <i>avoir</i>, il <em class="fx">ne s’accorde pas avec le sujet</em> : <i>Elles ont mangé.</i></p>',
         items: [
           ['Dans <i>Il est tombé.</i>, quel est l’auxiliaire ?', 'est', '<i>est</i> vient du verbe <i>être</i> ; <i>tombé</i> est le participe passé.', ['est', 'tombé'], 'pp-etre'],
           ['Dans <i>Nous avons joué.</i>, quel est l’auxiliaire ?', 'avons', '<i>avons</i> vient du verbe <i>avoir</i>.', ['avons', 'joué'], 'pp-avoir-sujet'],
@@ -609,7 +609,7 @@ NPARC.n6 = {
     { dom: 'H', steps: [{
       id: '6-H1', titre: 'Les homophones grammaticaux', sub: 'Remplacer pour choisir : a / à, et / est, son / sont, on / ont, ses / ces, leur / leurs.', notions: ['H01', 'H02', 'H04'],
       bases: {
-        cours: '<p>Certains mots <b>se prononcent pareil</b> mais <b>s’écrivent différemment</b> : ce sont des <b>homophones</b>. Pour choisir, je <em class="fx">remplace le mot par un autre</em> et j’écoute si la phrase reste correcte.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Léo ___ un chien.</i> (<i>a</i> ou <i>à</i> ?)</p><ol><li>J’essaie <i>avait</i> : <i>Léo avait un chien.</i> Ça marche.</li><li>Donc c’est le verbe <i>avoir</i> : j’écris <i>a</i>, sans accent.</li><li>Si <i>avait</i> ne marche pas (<i>Je vais avait Paris</i>), j’écris <i>à</i>.</li></ol></div><ul><li><i>est</i> : je peux dire <i>était</i>. <i>et</i> : je peux dire <i>et puis</i>.</li><li><i>sont</i> : je peux dire <i>étaient</i>. <i>son</i> : je peux dire <i>mon</i>.</li><li><i>ont</i> : je peux dire <i>avaient</i>. <i>on</i> : je peux dire <i>il</i>.</li></ul>',
+        cours: '<p>Certains mots <b>se prononcent pareil</b> mais <b>s’écrivent différemment</b> : ce sont des <b>homophones</b>. Pour choisir, je <em class="fx">remplace le mot par un autre</em> et j’écoute si la phrase reste correcte.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Léo ___ un chien.</i> (<i>a</i> ou <i>à</i> ?)</p><ol><li>J’essaie <i>avait</i> : <i>Léo avait un chien.</i> Ça marche.</li><li>Donc c’est le verbe <i>avoir</i> : j’écris <i>a</i>, sans accent.</li><li>Si <i>avait</i> ne marche pas (<i>Je vais avait Paris</i>), j’écris <i>à</i>.</li></ol></div><ul><li><i>est</i> : je peux dire <i>était</i>. <i>et</i> : je peux dire <i>et puis</i>.</li><li><i>sont</i> : je peux dire <i>étaient</i>. <i>son</i> : je peux dire <i>mon</i>.</li><li><i>ont</i> : je peux dire <i>avaient</i>. <i>on</i> : je peux dire <i>il</i>.</li></ul>',
         items: [
           ['<i>Je vais ___ la piscine.</i> Peut-on dire <i>Je vais avait la piscine</i> ?', 'non', 'Ça ne veut rien dire : on écrit donc <i>à</i>.', ['oui', 'non'], 'homo-a'],
           ['<i>Il ___ faim.</i> Peut-on dire <i>Il avait faim</i> ?', 'oui', 'Ça marche : on écrit donc <i>a</i>, le verbe <i>avoir</i>.', ['oui', 'non'], 'homo-a'],
@@ -666,7 +666,7 @@ NPARC.n6 = {
     { dom: 'L', steps: [{
       id: '6-L2', titre: 'Polysémie, homonymes, hyperonymes', sub: 'Un mot, plusieurs sens ; des mots qui se ressemblent ; des mots qui en englobent d’autres.', notions: ['L06', 'L07', 'L08'],
       bases: {
-        cours: '<p>Un mot peut avoir <b>plusieurs sens</b>. C’est la <b>phrase</b> autour qui dit quel sens choisir.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Je range une feuille dans mon classeur.</i></p><ol><li>Le mot <i>feuille</i> peut vouloir dire : la feuille d’un arbre, ou une feuille de papier.</li><li>Je regarde les autres mots de la phrase : <i>classeur</i>.</li><li>Donc ici, c’est une <em class="fx">feuille de papier</em>.</li></ol></div><p>Un mot <b>général</b> peut en englober d’autres : <i>fruit</i> englobe <i>pomme, banane, cerise</i>. On dit que <i>fruit</i> est un <b>hyperonyme</b>.</p>',
+        cours: '<p>Un mot peut avoir <b>plusieurs sens</b>. C’est la <b>phrase</b> autour qui dit quel sens choisir.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Je range une feuille dans mon classeur.</i></p><ol><li>Le mot <i>feuille</i> peut vouloir dire : la feuille d’un arbre, ou une feuille de papier.</li><li>Je regarde les autres mots de la phrase : <i>classeur</i>.</li><li>Donc ici, c’est une <em class="fx">feuille de papier</em>.</li></ol></div><p>Un mot <b>général</b> peut en englober d’autres : <i>fruit</i> englobe <i>pomme, banane, cerise</i>. On dit que <i>fruit</i> est un <b>hyperonyme</b>.</p>',
         items: [
           ['Dans <i>La souris de l’ordinateur ne marche plus.</i>, la souris est :', 'un objet', 'Le mot <i>ordinateur</i> aide : c’est l’objet qu’on tient dans la main.', ['un animal', 'un objet'], 'polysemie'],
           ['Dans <i>Il boit un verre d’eau.</i>, le mot <i>verre</i> veut dire :', 'un récipient', 'On boit dans un verre : c’est le récipient, pas la matière.', ['un récipient', 'une matière'], 'polysemie'],
@@ -733,7 +733,7 @@ NPARC.n6 = {
   ADD.P.push({
     id: '6-P2', titre: 'COD, COI, attribut du sujet', sub: 'Remplacer le complément par un pronom pour savoir s’il est direct ou indirect ; reconnaitre l’attribut après un verbe d’état.', notions: ['P07', 'P08'],
     bases: {
-      cours: '<p>Après le verbe, il y a souvent un groupe qui <b>complète</b> le verbe : <i>Je mange <b>une pomme</b>.</i> Pour savoir quel complément c’est, on le <b>remplace par un pronom</b>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Léa regarde la télé.</i></p><ol><li>Je trouve le verbe : <i>regarde</i>.</li><li>Je remplace <i>la télé</i> par un pronom : <i>Léa <b>la</b> regarde.</i></li><li>Le pronom est <i>le, la, l’</i> ou <i>les</i> : c’est un <em class="fx">COD</em>, complément d’objet <b>direct</b>. Le verbe se construit sans préposition : <i>regarder quelque chose</i>.</li></ol></div><p>Si le pronom est <i>lui</i> ou <i>leur</i> (<i>Léa parle à sa sœur → Léa <b>lui</b> parle</i>), c’est un <em class="fx">COI</em>, complément d’objet <b>indirect</b> : le verbe se construit avec <i>à</i> (<i>parler à quelqu’un</i>).</p><p>Après <i>être, sembler, devenir, paraitre, rester</i>, le groupe dit <b>comment est le sujet</b> : <i>Léa est <b>contente</b>.</i> C’est un <b>attribut du sujet</b>.</p>',
+      cours: '<p>Après le verbe, il y a souvent un groupe qui <b>complète</b> le verbe : <i>Je mange <b>une pomme</b>.</i> Pour savoir quel complément c’est, on le <b>remplace par un pronom</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Léa regarde la télé.</i></p><ol><li>Je trouve le verbe : <i>regarde</i>.</li><li>Je remplace <i>la télé</i> par un pronom : <i>Léa <b>la</b> regarde.</i></li><li>Le pronom est <i>le, la, l’</i> ou <i>les</i> : c’est un <em class="fx">COD</em>, complément d’objet <b>direct</b>. Le verbe se construit sans préposition : <i>regarder quelque chose</i>.</li></ol></div><p>Si le pronom est <i>lui</i> ou <i>leur</i> (<i>Léa parle à sa sœur → Léa <b>lui</b> parle</i>), c’est un <em class="fx">COI</em>, complément d’objet <b>indirect</b> : le verbe se construit avec <i>à</i> (<i>parler à quelqu’un</i>).</p><p>Après <i>être, sembler, devenir, paraitre, rester</i>, le groupe dit <b>comment est le sujet</b> : <i>Léa est <b>contente</b>.</i> C’est un <b>attribut du sujet</b>.</p>',
       items: [
         ['<i>Tom lit un livre.</i> On remplace <i>un livre</i> par un pronom :', 'Tom le lit.', '<i>un livre</i> devient <i>le</i> : c’est un complément direct, un COD.', ['Tom le lit.', 'Tom lui lit.'], 'pronom-compl'],
         ['<i>Il écrit une lettre.</i> Le groupe <i>une lettre</i> est :', 'COD', '<i>Il <b>l’</b>écrit.</i> Le pronom <i>l’</i> remplace un complément direct.', ['COD', 'COI'], 'cod-coi'],
@@ -760,7 +760,7 @@ NPARC.n6 = {
       ['Dans <i>Tom parle à son frère.</i>, le complément du verbe commence par…', 'une préposition', '<i>à</i> est une préposition.', ['une préposition', 'un déterminant', 'un adverbe'], 'cod-coi'],
       ['Dans <i>Le chat semble fatigué.</i>, le mot <i>fatigué</i> donne une information sur…', 'le sujet', 'C’est le chat qui est fatigué.', ['le sujet', 'le verbe', 'un lieu'], 'attribut']
     ],
-    rappelVers: 'Si tu as manqué une question, relis le mémo « Les fonctions autour du verbe » dans les Mémos.',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « Les fonctions autour du verbe » dans les Mémos.',
     observer: { obs: '<p>Compare.</p><ul><li><i>Léa mange <b>une pomme</b>.</i> → <i>Léa <b>la</b> mange.</i></li><li><i>Tom parle <b>à son frère</b>.</i> → <i>Tom <b>lui</b> parle.</i></li><li><i>Le chat semble <b>fatigué</b>.</i> → <i>Le chat <b>est</b> fatigué.</i></li></ul>', regle: '<ul><li>Le complément qui suit <b>directement</b> le verbe se remplace par <b><i>le, la, les</i></b> : c’est le <b>COD</b>.</li><li>Le complément que le verbe construit <b>avec une préposition</b> (<i>parler à quelqu’un</i>, <i>avoir besoin de quelque chose</i>) se remplace par <b><i>lui, leur, en, y</i></b> : c’est le <b>COI</b>.</li><li>On peut remplacer <i>sembler</i> par <b><i>être</i></b> : <i>fatigué</i> est <b>attribut du sujet</b>.</li></ul>' },
     manip: [
       { kind: 'transformer', titre: 'Remplacer par un pronom', consigne: 'Récris la phrase en remplaçant le groupe souligné par un pronom : <i>le, la, l’, les, lui</i> ou <i>leur</i>.', err: 'pronom-compl',
@@ -795,7 +795,7 @@ NPARC.n6 = {
   }, {
     id: '6-P3', titre: 'CC de temps, de lieu, de cause', sub: 'Déplacer et supprimer pour reconnaitre le complément circonstanciel, puis trouver son sens.', notions: ['P10'],
     bases: {
-      cours: '<p>Certains groupes disent <b>quand</b>, <b>où</b> ou <b>pourquoi</b> se passe l’action. Ce sont des <b>compléments circonstanciels</b> (CC).</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Ce matin, Inès joue dans le parc.</i></p><ol><li>Je pose les questions : <i>Quand ?</i> <i>ce matin</i>. <i>Où ?</i> <i>dans le parc</i>.</li><li>J’essaie de les enlever : <i>Inès joue.</i> La phrase marche encore.</li><li>J’essaie de les déplacer : <i>Dans le parc, Inès joue ce matin.</i> Ça marche aussi.</li><li>On peut les <em class="fx">supprimer et les déplacer</em> : ce sont des CC.</li></ol></div>',
+      cours: '<p>Certains groupes disent <b>quand</b>, <b>où</b> ou <b>pourquoi</b> se passe l’action. Ce sont des <b>compléments circonstanciels</b> (CC).</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Ce matin, Inès joue dans le parc.</i></p><ol><li>Je pose les questions : <i>Quand ?</i> <i>ce matin</i>. <i>Où ?</i> <i>dans le parc</i>.</li><li>J’essaie de les enlever : <i>Inès joue.</i> La phrase marche encore.</li><li>J’essaie de les déplacer : <i>Dans le parc, Inès joue ce matin.</i> Ça marche aussi.</li><li>On peut les <em class="fx">supprimer et les déplacer</em> : ce sont des CC.</li></ol></div>',
       items: [
         ['<i>Demain, nous partirons.</i> Quel groupe dit quand ?', 'Demain', '<i>Quand partirons-nous ?</i> <i>Demain</i>.', ['Demain', 'nous'], 'cc-repere'],
         ['<i>Le chat dort sous la table.</i> Quel groupe dit où ?', 'sous la table', '<i>Où dort le chat ?</i> <i>sous la table</i>.', ['Le chat', 'sous la table'], 'cc-repere'],
@@ -822,7 +822,7 @@ NPARC.n6 = {
       ['Dans <i>Hier, nous avons joué au parc.</i>, quel groupe indique où ?', 'au parc', '<i>au parc</i> répond à la question <i>où ?</i>', ['Hier', 'avons joué', 'au parc'], 'cc-type'],
       ['Peut-on écrire <i>Nous avons joué au parc hier.</i> ?', 'oui', '<i>hier</i> se déplace sans problème.', ['oui', 'non'], 'cc-repere']
     ],
-    rappelVers: 'Si tu as manqué une question, relis le mémo « Les fonctions autour du verbe » dans les Mémos.',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « Les fonctions autour du verbe » dans les Mémos.',
     observer: { obs: '<p>Compare.</p><ul><li><i><b>Ce matin</b>, Lina a pris le bus.</i></li><li><i>Lina a pris le bus <b>ce matin</b>.</i></li><li><i>Lina a pris le bus.</i></li></ul>', regle: '<ul><li>Le groupe <i>ce matin</i> <b>se déplace</b> et <b>se supprime</b> : la phrase reste correcte.</li><li>C’est un <b>complément circonstanciel</b>, ici <b>de temps</b>.</li></ul>' },
     manip: [
       { kind: 'transformer', titre: 'Déplacer le complément', consigne: 'Récris la phrase en plaçant le complément circonstanciel au début, suivi d’une virgule.', err: 'cc-repere',
@@ -870,7 +870,7 @@ NPARC.n6 = {
   }, {
     id: '6-P4', titre: 'La phrase complexe', sub: 'Compter les verbes conjugués ; relier les propositions par juxtaposition, coordination ou subordination.', notions: ['P14', 'P15', 'P16', 'P19', 'P24'],
     bases: {
-      cours: '<p>Une phrase peut avoir <b>un seul</b> verbe conjugué : <i>Le chien aboie.</i> C’est une phrase <b>simple</b>.</p><p>Elle peut en avoir <b>plusieurs</b> : <i>Le chien aboie et le chat s’enfuit.</i> C’est une phrase <b>complexe</b>. Chaque morceau qui a un verbe conjugué s’appelle une <b>proposition</b>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Il pleut, je reste à la maison.</i></p><ol><li>Je cherche les verbes conjugués : <i>pleut</i>, <i>reste</i>.</li><li>Il y a 2 verbes conjugués : il y a <em class="fx">2 propositions</em>.</li><li>Elles sont séparées par une virgule, sans mot pour les relier : elles sont <b>juxtaposées</b>.</li></ol></div><p>Avec <i>mais, ou, et, donc, or, ni, car</i>, elles sont <b>coordonnées</b>. Avec <i>qui, que, quand, parce que…</i>, l’une est <b>subordonnée</b> à l’autre.</p>',
+      cours: '<p>Une phrase peut avoir <b>un seul</b> verbe conjugué : <i>Le chien aboie.</i> C’est une phrase <b>simple</b>.</p><p>Elle peut en avoir <b>plusieurs</b> : <i>Le chien aboie et le chat s’enfuit.</i> C’est une phrase <b>complexe</b>. Chaque morceau qui a un verbe conjugué s’appelle une <b>proposition</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Il pleut, je reste à la maison.</i></p><ol><li>Je cherche les verbes conjugués : <i>pleut</i>, <i>reste</i>.</li><li>Il y a 2 verbes conjugués : il y a <em class="fx">2 propositions</em>.</li><li>Elles sont séparées par une virgule, sans mot pour les relier : elles sont <b>juxtaposées</b>.</li></ol></div><p>Avec <i>mais, ou, et, donc, or, ni, car</i>, elles sont <b>coordonnées</b>. Avec <i>qui, que, quand, parce que…</i>, l’une est <b>subordonnée</b> à l’autre.</p>',
       items: [
         ['Combien de verbes conjugués dans <i>Je mange.</i> ?', '1', '<i>mange</i> : un seul verbe conjugué, une seule proposition.', ['1', '2'], 'propositions'],
         ['Combien de verbes conjugués dans <i>Je lis et tu dessines.</i> ?', '2', '<i>lis</i> et <i>dessines</i> : deux verbes conjugués.', ['1', '2', '3'], 'propositions'],
@@ -897,7 +897,7 @@ NPARC.n6 = {
       ['Quel mot est une conjonction de coordination ?', 'mais', 'Les conjonctions de coordination : <i>mais, ou, et, donc, or, ni, car</i>.', ['mais', 'quand', 'très'], 'conj-coord'],
       ['Une phrase qui n’a qu’un seul verbe conjugué est…', 'une phrase simple', 'Un verbe conjugué, une proposition : phrase simple.', ['une phrase simple', 'une phrase complexe'], 'propositions']
     ],
-    rappelVers: 'Si tu as manqué une question, relis le mémo « La phrase » dans les Mémos.',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « La phrase » dans les Mémos.',
     observer: { obs: '<p>Compare.</p><ul><li><i>Il pleut. Nous restons à la maison.</i></li><li><i>Il pleut, nous restons à la maison.</i></li><li><i>Il pleut, <b>donc</b> nous restons à la maison.</i></li><li><i>Nous restons à la maison <b>parce qu’</b>il pleut.</i></li></ul>', regle: '<ul><li>Les trois dernières phrases ont <b>deux verbes conjugués</b> : ce sont des <b>phrases complexes</b>.</li><li>Les deux propositions sont reliées par <b>une virgule</b>, par <b><i>donc</i></b> ou par <b><i>parce que</i></b>.</li></ul>' },
     manip: [
       { kind: 'transformer', titre: 'Relier deux propositions', consigne: 'Fais une seule phrase avec le mot indiqué.', err: 'liaison-prop',
@@ -938,7 +938,7 @@ NPARC.n6 = {
   ADD.V.push({
     id: '6-V2', titre: 'Le passé simple ; rappel des temps composés', sub: 'Changer de personne pour trouver la terminaison ; choisir l’auxiliaire des temps composés.', notions: ['V05', 'V06'],
     bases: {
-      cours: '<p>Pour raconter une histoire au passé, on utilise souvent deux temps : l’<b>imparfait</b> (<i>il marchait</i>) et le <b>passé simple</b> (<i>il marcha</i>). Le passé simple dit une <b>action courte</b>, qui fait avancer l’histoire.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>chanter</i> au passé simple, avec <i>il</i></p><ol><li><i>chanter</i> finit par <i>-er</i>.</li><li>Pour les verbes en <i>-er</i>, avec <i>il</i>, la terminaison est <em class="fx">-a</em>.</li><li>J’écris : <i>il chanta</i>.</li></ol></div><p>Verbes en <i>-er</i> : <i>je chantai, tu chantas, il chanta, nous chantâmes, vous chantâtes, ils chantèrent</i>.</p>',
+      cours: '<p>Pour raconter une histoire au passé, on utilise souvent deux temps : l’<b>imparfait</b> (<i>il marchait</i>) et le <b>passé simple</b> (<i>il marcha</i>). Le passé simple dit une <b>action courte</b>, qui fait avancer l’histoire.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>chanter</i> au passé simple, avec <i>il</i></p><ol><li><i>chanter</i> finit par <i>-er</i>.</li><li>Pour les verbes en <i>-er</i>, avec <i>il</i>, la terminaison est <em class="fx">-a</em>.</li><li>J’écris : <i>il chanta</i>.</li></ol></div><p>Verbes en <i>-er</i> : <i>je chantai, tu chantas, il chanta, nous chantâmes, vous chantâtes, ils chantèrent</i>.</p>',
       items: [
         ['<i>Il ___ la porte.</i> (fermer, au passé simple)', 'ferma', 'Verbe en <i>-er</i>, avec <i>il</i> : <i>-a</i>.', ['fermait', 'ferma'], 'ps-forme'],
         ['Quel verbe est au passé simple ?', 'il parla', '<i>parla</i> : terminaison <i>-a</i> des verbes en <i>-er</i>. <i>parlait</i> est à l’imparfait.', ['il parlait', 'il parla', 'il parle'], 'ps-imparfait'],
@@ -965,7 +965,7 @@ NPARC.n6 = {
       ['Le passé composé est formé…', 'd’un auxiliaire et d’un participe passé', '<i>j’ai chanté</i>, <i>je suis venu</i>.', ['d’un auxiliaire et d’un participe passé', 'd’un seul mot'], 'temps-compose'],
       ['À quel temps est le verbe dans <i>Il marchait lentement.</i> ?', 'imparfait', 'Terminaison <i>-ait</i> : imparfait.', ['imparfait', 'passé simple', 'présent'], 'ps-imparfait']
     ],
-    rappelVers: 'Si tu as manqué une question, relis le mémo « Les marques du temps » dans les Mémos.',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « Les marques du temps » dans les Mémos.',
     observer: { obs: '<p>Compare.</p><ul><li><i>Le loup <b>arriva</b> devant la maison. Il <b>frappa</b> à la porte.</i></li><li><i>Le loup <b>est arrivé</b> devant la maison. Il <b>a frappé</b> à la porte.</i></li></ul><p>Change de personne : <i>il frappa → ils frappèrent</i> ; <i>il finit → ils finirent</i> ; <i>il prit → ils prirent</i>.</p>', regle: '<ul><li>Le <b>passé simple</b> tient en <b>un seul mot</b>.</li><li>Le <b>passé composé</b> en a <b>deux</b> : l’auxiliaire <i>avoir</i> ou <i>être</i> au présent, puis le participe passé.</li></ul>' },
     manip: [
       { kind: 'input', titre: 'Changer de personne', consigne: 'Écris le verbe au passé simple, à la personne demandée.', err: 'ps-forme',
@@ -1009,7 +1009,7 @@ NPARC.n6 = {
   }, {
     id: '6-V3', titre: 'Temps du discours, temps du récit', sub: 'Reconnaitre les deux systèmes de temps ; transposer un récit au présent.', notions: ['V15', 'V18'],
     bases: {
-      cours: '<p>On peut parler <b>au moment présent</b>, à quelqu’un, ou raconter une <b>histoire passée</b>, coupée du moment où l’on parle.</p><ul><li>Quand on parle maintenant : <b>présent</b>, <b>passé composé</b>, <b>futur</b>. Ce sont les temps du <b>discours</b> : <i>Hier, j’ai vu un film. Demain, j’irai au cinéma.</i></li><li>Dans un conte, un roman : <b>passé simple</b> et <b>imparfait</b>. Ce sont les temps du <b>récit</b> : <i>Il était une fois un roi qui vivait seul.</i></li></ul><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Le loup entra et vit la fillette.</i></p><ol><li>Je trouve les verbes : <i>entra</i>, <i>vit</i>.</li><li>Ce sont des verbes au <b>passé simple</b>.</li><li>Donc la phrase appartient au <em class="fx">récit</em>.</li></ol></div>',
+      cours: '<p>On peut parler <b>au moment présent</b>, à quelqu’un, ou raconter une <b>histoire passée</b>, coupée du moment où l’on parle.</p><ul><li>Quand on parle maintenant : <b>présent</b>, <b>passé composé</b>, <b>futur</b>. Ce sont les temps du <b>discours</b> : <i>Hier, j’ai vu un film. Demain, j’irai au cinéma.</i></li><li>Dans un conte, un roman : <b>passé simple</b> et <b>imparfait</b>. Ce sont les temps du <b>récit</b> : <i>Il était une fois un roi qui vivait seul.</i></li></ul><div class="ex-resolu"><p><b>Exemple.</b> <i>Le loup entra et vit la fillette.</i></p><ol><li>Je trouve les verbes : <i>entra</i>, <i>vit</i>.</li><li>Ce sont des verbes au <b>passé simple</b>.</li><li>Donc la phrase appartient au <em class="fx">récit</em>.</li></ol></div>',
       items: [
         ['<i>Il était une fois une princesse.</i> C’est :', 'un récit', 'Imparfait, début de conte : c’est un récit.', ['un récit', 'un discours'], 'discours-recit'],
         ['<i>Demain, je viendrai te voir.</i> Le verbe est au :', 'futur', '<i>viendrai</i> est au futur : on parle maintenant, à quelqu’un.', ['futur', 'passé simple'], 'discours-recit'],
@@ -1036,7 +1036,7 @@ NPARC.n6 = {
       ['Dans <i>« Je viendrai demain. »</i>, à quel temps est le verbe ?', 'futur', '<i>viendrai</i> : futur.', ['futur', 'conditionnel', 'passé simple'], 'discours-recit'],
       ['Transposer un texte au présent, c’est…', 'changer le temps des verbes', 'On garde le sens et on change le temps.', ['changer le temps des verbes', 'changer les personnages'], 'transposer']
     ],
-    rappelVers: 'Si tu as manqué une question, relis le mémo « La concordance des temps » dans les Mémos.',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « La concordance des temps » dans les Mémos.',
     observer: { obs: '<p>Compare.</p><ul><li>Récit : <i>Le soleil <b>se couchait</b>. Soudain, un cri <b>retentit</b>.</i></li><li>Discours : <i>« Je <b>suis</b> fatigué. J’<b>ai couru</b> toute la journée. Demain, je <b>dormirai</b> tard. »</i></li></ul>', regle: '<ul><li>Le <b>récit</b> raconte avec le <b>passé simple</b> et l’<b>imparfait</b>, sans lien avec le moment où l’on parle.</li><li>Le <b>discours</b> part de ce moment : <b>présent, passé composé, futur</b>.</li></ul>' },
     manip: [
       { kind: 'transformer', titre: 'Transposer au présent', consigne: 'Récris la phrase au présent.', err: 'transposer',
@@ -1071,7 +1071,7 @@ NPARC.n6 = {
   ADD.G.push({
     id: '6-G1', titre: 'Le GN, ses expansions et sa chaine d’accords', sub: 'Changer le nombre du nom noyau pour voir ce qui s’accorde avec lui.', notions: ['G04', 'G10', 'G11'],
     bases: {
-      cours: '<p>Un <b>nom</b> désigne une personne, un animal, une chose : <i>chat, maison, Léa</i>. Devant le nom, il y a souvent un <b>déterminant</b> : <i>le, la, les, un, une, des, mon…</i> Le déterminant, le nom et les adjectifs forment un <b>groupe nominal</b> : <i>un petit chat</i>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>une petite souris grise</i>, au pluriel</p><ol><li>Le nom est <i>souris</i>. Je le mets au pluriel : <i>des souris</i> (il finit déjà par <i>-s</i>).</li><li>Tous les mots qui l’accompagnent changent aussi : <i>des petites souris grises</i>.</li><li>Le nom <em class="fx">commande l’accord</em> du déterminant et des adjectifs.</li></ol></div>',
+      cours: '<p>Un <b>nom</b> désigne une personne, un animal, une chose : <i>chat, maison, Léa</i>. Devant le nom, il y a souvent un <b>déterminant</b> : <i>le, la, les, un, une, des, mon…</i> Le déterminant, le nom et les adjectifs forment un <b>groupe nominal</b> : <i>un petit chat</i>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>une petite souris grise</i>, au pluriel</p><ol><li>Le nom est <i>souris</i>. Je le mets au pluriel : <i>des souris</i> (il finit déjà par <i>-s</i>).</li><li>Tous les mots qui l’accompagnent changent aussi : <i>des petites souris grises</i>.</li><li>Le nom <em class="fx">commande l’accord</em> du déterminant et des adjectifs.</li></ol></div>',
       items: [
         ['Dans <i>le grand arbre</i>, quel est le nom ?', 'arbre', '<i>arbre</i> désigne une chose ; <i>le</i> est le déterminant, <i>grand</i> l’adjectif.', ['le', 'grand', 'arbre'], 'expansion'],
         ['Dans <i>une robe rouge</i>, quel mot est l’adjectif ?', 'rouge', '<i>rouge</i> dit comment est la robe.', ['une', 'robe', 'rouge'], 'expansion'],
@@ -1098,7 +1098,7 @@ NPARC.n6 = {
       ['Quel est le pluriel de <i>un cheval</i> ?', 'des chevaux', 'Les noms en <i>-al</i> font en général <i>-aux</i>.', ['des chevals', 'des chevaux'], 'pluriel-fem'],
       ['<i>une robe ___</i>', 'bleue', 'L’adjectif s’accorde avec le nom <i>robe</i> (féminin).', ['bleu', 'bleue'], 'gn-accord']
     ],
-    rappelVers: 'Si tu as manqué une question, relis le mémo « Les fonctions dans le groupe nominal » dans les Mémos.',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « Les fonctions dans le groupe nominal » dans les Mémos.',
     observer: { obs: '<p>Compare.</p><ul><li><i>un <b>petit</b> chat <b>gris</b> → des <b>petits</b> chats <b>gris</b> → une <b>petite</b> chatte <b>grise</b></i></li><li><i>un chat <b>de gouttière</b> → des chats <b>de gouttière</b></i></li></ul>', regle: '<ul><li>Quand le <b>nom noyau</b> change de genre ou de nombre, le <b>déterminant</b> et les <b>adjectifs</b> changent avec lui.</li><li>Le <b>complément du nom</b>, lui, <b>ne bouge pas</b>.</li></ul>' },
     manip: [
       { kind: 'transformer', titre: 'Passer au pluriel', consigne: 'Récris le groupe nominal au pluriel.', err: 'gn-accord',
@@ -1132,7 +1132,7 @@ NPARC.n6 = {
   }, {
     id: '6-G2', titre: 'Accord sujet-verbe', sub: 'Chercher le noyau du sujet, même éloigné ou placé après le verbe : la flèche le montre.', notions: ['G12'],
     bases: {
-      cours: '<p>Le verbe <b>change de terminaison</b> selon son sujet : <i>il chante</i>, <i>ils chantent</i>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Les oiseaux (chanter) dans l’arbre.</i></p><ol><li>Je demande : <i>Qui est-ce qui chante ?</i> <i>les oiseaux</i>.</li><li><i>les oiseaux</i>, c’est comme <i>ils</i> : pluriel.</li><li>Avec <i>ils</i>, le verbe finit par <em class="fx">-ent</em> : <i>Les oiseaux chantent.</i></li></ol></div><p>Attention : on n’entend pas toujours la différence. <i>il chante</i> et <i>ils chantent</i> se prononcent pareil.</p>',
+      cours: '<p>Le verbe <b>change de terminaison</b> selon son sujet : <i>il chante</i>, <i>ils chantent</i>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Les oiseaux (chanter) dans l’arbre.</i></p><ol><li>Je demande : <i>Qui est-ce qui chante ?</i> <i>les oiseaux</i>.</li><li><i>les oiseaux</i>, c’est comme <i>ils</i> : pluriel.</li><li>Avec <i>ils</i>, le verbe finit par <em class="fx">-ent</em> : <i>Les oiseaux chantent.</i></li></ol></div><p>Attention : on n’entend pas toujours la différence. <i>il chante</i> et <i>ils chantent</i> se prononcent pareil.</p>',
       items: [
         ['<i>Le bébé ___.</i>', 'dort', 'Un seul bébé : <i>il dort</i>.', ['dort', 'dorment'], 'accord-sv'],
         ['<i>Mes parents ___.</i> (travailler)', 'travaillent', '<i>mes parents</i> = <i>ils</i> : <i>-ent</i>.', ['travaille', 'travaillent'], 'accord-sv'],
@@ -1159,7 +1159,7 @@ NPARC.n6 = {
       ['<i>Tu ___ vite.</i>', 'cours', '2ᵉ personne du singulier : <i>-s</i>.', ['cour', 'cours', 'court'], 'accord-sv'],
       ['Pour trouver le sujet, on encadre le groupe par…', 'c’est… qui', '<i>C’est le chien qui aboie.</i>', ['c’est… qui', 'ne… pas'], 'sujet-repere']
     ],
-    rappelVers: 'Si tu as manqué une question, relis le mémo « Les accords difficiles » dans les Mémos.',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « Les accords difficiles » dans les Mémos.',
     observer: { obs: '<p>Compare.</p><ul><li><i>Le <b>chien</b> de mes voisins <b>aboie</b>.</i></li><li><i>Les <b>chiens</b> de mon voisin <b>aboient</b>.</i></li><li><i>Dans le jardin <b>jouent</b> les <b>enfants</b>.</i></li><li><i><b>Léa et Tom</b> <b>partent</b>.</i></li></ul>', regle: '<ul><li>Le verbe s’accorde avec le <b>noyau du sujet</b>, même quand un autre nom est placé juste avant le verbe.</li><li>Il s’accorde aussi quand le sujet est <b>placé après</b> lui.</li><li><b>Deux sujets coordonnés</b> donnent un <b>pluriel</b>.</li></ul>' },
     manip: [
       { kind: 'fleche', pasAccord: false, titre: 'La flèche d’accord', consigne: 'Touche le mot qui commande l’accord du verbe, puis choisis la forme du verbe.', err: 'accord-sv',
@@ -1195,7 +1195,7 @@ NPARC.n6 = {
   ADD.H.push({
     id: '6-H2', titre: 'Fins de verbes en [e] ; nom ou verbe', sub: 'Remplacer par <i>vendre</i> ou <i>vendu</i> pour choisir entre <i>-er</i> et <i>-é</i> ; distinguer <i>le travail</i> et <i>il travaille</i>.', notions: ['H03', 'H07'],
     bases: {
-      cours: '<p>Beaucoup de verbes finissent par le son [e] : <i>chanter, chanté, chantez</i>. On entend pareil, mais ça ne s’écrit pas pareil.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Je vais ___ une pomme.</i> (<i>manger</i> ou <i>mangé</i> ?)</p><ol><li>J’essaie <i>vendre</i> : <i>Je vais vendre une pomme.</i> Ça marche.</li><li>J’essaie <i>vendu</i> : <i>Je vais vendu une pomme.</i> Ça ne marche pas.</li><li><i>vendre</i> marche : c’est l’<em class="fx">infinitif</em>, j’écris <i>manger</i>.</li></ol></div><p>Si c’est <i>vendu</i> qui marche, c’est le <b>participe passé</b> : j’écris <i>-é</i>.</p>',
+      cours: '<p>Beaucoup de verbes finissent par le son [e] : <i>chanter, chanté, chantez</i>. On entend pareil, mais ça ne s’écrit pas pareil.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Je vais ___ une pomme.</i> (<i>manger</i> ou <i>mangé</i> ?)</p><ol><li>J’essaie <i>vendre</i> : <i>Je vais vendre une pomme.</i> Ça marche.</li><li>J’essaie <i>vendu</i> : <i>Je vais vendu une pomme.</i> Ça ne marche pas.</li><li><i>vendre</i> marche : c’est l’<em class="fx">infinitif</em>, j’écris <i>manger</i>.</li></ol></div><p>Si c’est <i>vendu</i> qui marche, c’est le <b>participe passé</b> : j’écris <i>-é</i>.</p>',
       items: [
         ['<i>J’ai ___ mes devoirs.</i> On essaie : <i>J’ai vendre</i> ne va pas ; <i>J’ai vendu</i> va. Donc :', 'terminé', '<i>vendu</i> marche : participe passé en <i>-é</i>.', ['terminer', 'terminé'], 'fin-e'],
         ['<i>Il faut ___ la table.</i> On essaie : <i>Il faut vendre</i> va ; <i>Il faut vendu</i> ne va pas. Donc :', 'ranger', '<i>vendre</i> marche : infinitif en <i>-er</i>.', ['ranger', 'rangé'], 'fin-e'],
@@ -1222,7 +1222,7 @@ NPARC.n6 = {
       ['<i>La porte est ___.</i>', 'fermée', '<i>La porte est vendue</i> : participe passé, accordé avec <i>la porte</i>.', ['fermer', 'fermée'], 'fin-e'],
       ['<i>Vous ___ trop vite.</i>', 'parlez', 'Avec <i>vous</i>, la terminaison est <i>-ez</i>.', ['parlez', 'parler', 'parlé'], 'fin-e']
     ],
-    rappelVers: 'Si tu as manqué une question, relis le mémo « Les manipulations » dans les Mémos.',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « Les manipulations » dans les Mémos.',
     observer: { obs: '<p>Remplace par <i>vendre</i> ou par <i>vendu</i>.</p><ul><li><i>Je vais <b>manger</b>. → Je vais <b>vendre</b>.</i></li><li><i>J’ai <b>mangé</b>. → J’ai <b>vendu</b>.</i></li></ul>', regle: '<ul><li>Si <b><i>vendre</i></b> convient, c’est l’<b>infinitif en <i>-er</i></b>.</li><li>Si <b><i>vendu</i></b> convient, c’est le <b>participe passé en <i>-é</i></b>, qui peut s’accorder.</li></ul>' },
     manip: [
       { kind: 'essai', titre: 'Remplacer pour choisir', consigne: 'Essaie chaque remplacement proposé : celui qui donne une phrase correcte t’indique la bonne terminaison. Puis choisis.', err: 'fin-e',
@@ -1255,7 +1255,7 @@ NPARC.n6 = {
   ADD.L.push({
     id: '6-L1', titre: 'Former les mots ; l’étymologie', sub: 'Décomposer un mot en préfixe, radical et suffixe ; deviner le sens grâce aux racines grecques et latines.', notions: ['L01', 'L03'],
     bases: {
-      cours: '<p>Beaucoup de mots sont faits de <b>morceaux</b>. Le morceau principal s’appelle le <b>radical</b>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>incroyable</i></p><ol><li>Je cherche un mot connu dedans : <i>croire</i>, radical <i>croy-</i>.</li><li>Devant, il y a <i>in-</i> : il veut dire <em class="fx">« pas »</em>. C’est un <b>préfixe</b>.</li><li>Derrière, il y a <i>-able</i> : « que l’on peut ». C’est un <b>suffixe</b>.</li><li><i>incroyable</i> = que l’on ne peut pas croire.</li></ol></div>',
+      cours: '<p>Beaucoup de mots sont faits de <b>morceaux</b>. Le morceau principal s’appelle le <b>radical</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>incroyable</i></p><ol><li>Je cherche un mot connu dedans : <i>croire</i>, radical <i>croy-</i>.</li><li>Devant, il y a <i>in-</i> : il veut dire <em class="fx">« pas »</em>. C’est un <b>préfixe</b>.</li><li>Derrière, il y a <i>-able</i> : « que l’on peut ». C’est un <b>suffixe</b>.</li><li><i>incroyable</i> = que l’on ne peut pas croire.</li></ol></div>',
       items: [
         ['Dans <i>refaire</i>, quel morceau veut dire « encore une fois » ?', 're-', '<i>re-</i> est un préfixe : <i>refaire</i>, c’est faire encore une fois.', ['re-', 'faire'], 'formation'],
         ['Quel mot appartient à la famille de <i>dent</i> ?', 'dentiste', '<i>dentiste</i> contient le radical <i>dent</i> ; <i>danse</i> se prononce presque pareil, mais n’a rien à voir.', ['dentiste', 'danse'], 'formation'],
@@ -1282,7 +1282,7 @@ NPARC.n6 = {
       ['Quel mot est de la même famille que <i>terre</i> ?', 'terrain', '<i>terrain</i> a le même radical et un sens proche.', ['terrain', 'tirer', 'taire'], 'formation'],
       ['Le mot <i>géographie</i> vient…', 'du grec', '<i>gê</i> : la terre ; <i>graphein</i> : écrire.', ['du grec', 'de l’anglais'], 'etymologie']
     ],
-    rappelVers: 'Si tu as manqué une question, relis le mémo « La formation des mots » dans les Mémos.',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « La formation des mots » dans les Mémos.',
     observer: { obs: '<p>Compare.</p><ul><li><i><b>dé</b>coll<b>age</b></i> : préfixe <i>dé-</i> + radical <i>coll</i> + suffixe <i>-age</i>.</li><li><i>un <b>porte-monnaie</b></i> : deux mots réunis.</li><li><i><b>télé</b>phone</i> : <i>télé</i> (loin) + <i>phone</i> (la voix), deux racines grecques.</li></ul>', regle: '<ul><li>Un <b>mot dérivé</b> se forme avec un <b>radical</b>, un <b>préfixe</b> placé avant et un <b>suffixe</b> placé après.</li><li>Un <b>mot composé</b> réunit plusieurs mots.</li><li>Les <b>racines grecques et latines</b> aident à deviner le sens.</li></ul>' },
     manip: [
       { kind: 'etiqueter', titre: 'Décomposer le mot', consigne: 'Glisse les étiquettes sur chaque partie du mot.', labels: ['préfixe', 'radical', 'suffixe'], err: 'formation',
@@ -1317,7 +1317,7 @@ NPARC.n6 = {
   }, {
     id: '6-L3', titre: 'Expressions et vocabulaire', sub: 'Comprendre une expression figée par l’ensemble, pas mot à mot ; choisir le mot le plus précis.', notions: ['L11', 'L16'],
     bases: {
-      cours: '<p>Une <b>expression</b> est un groupe de mots qui a un sens <b>tous ensemble</b>. Il ne faut pas la comprendre mot à mot.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Il pleut des cordes.</i></p><ol><li>Mot à mot : des cordes tombent du ciel. C’est impossible.</li><li>Je cherche le sens <em class="fx">de toute l’expression</em> : il pleut très fort.</li></ol></div><p>Pour bien écrire, je choisis aussi le <b>mot précis</b> : au lieu de <i>dire</i>, je peux écrire <i>crier, chuchoter, répondre</i>.</p>',
+      cours: '<p>Une <b>expression</b> est un groupe de mots qui a un sens <b>tous ensemble</b>. Il ne faut pas la comprendre mot à mot.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Il pleut des cordes.</i></p><ol><li>Mot à mot : des cordes tombent du ciel. C’est impossible.</li><li>Je cherche le sens <em class="fx">de toute l’expression</em> : il pleut très fort.</li></ol></div><p>Pour bien écrire, je choisis aussi le <b>mot précis</b> : au lieu de <i>dire</i>, je peux écrire <i>crier, chuchoter, répondre</i>.</p>',
       items: [
         ['<i>Avoir un chat dans la gorge</i> veut dire :', 'avoir la voix enrouée', 'On ne peut plus parler normalement, comme si quelque chose bloquait la gorge.', ['avoir un animal', 'avoir la voix enrouée'], 'expressions'],
         ['<i>Donner sa langue au chat</i> veut dire :', 'renoncer à trouver la réponse', 'On abandonne la devinette.', ['renoncer à trouver la réponse', 'donner à manger au chat'], 'expressions'],
@@ -1344,7 +1344,7 @@ NPARC.n6 = {
       ['Quel est un synonyme de <i>effrayé</i> ?', 'apeuré', '<i>effrayé</i> et <i>apeuré</i> : qui a peur.', ['apeuré', 'fatigué', 'pressé'], 'vocabulaire'],
       ['<i>Il pleut des cordes</i> veut dire qu’il pleut…', 'très fort', 'Image de la pluie qui tombe en traits épais.', ['très fort', 'un peu'], 'expressions']
     ],
-    rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Expressions » dans les Entrainements.',
+    rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Expressions » dans les Entrainements.',
     observer: { obs: '<p>Compare.</p><ul><li><i>Il a <b>donné sa langue au chat</b>.</i> : il renonce à trouver la réponse.</li><li><i>Il a donné un poisson au chat.</i> : sens habituel.</li></ul>', regle: '<ul><li>Dans une <b>expression figée</b>, on comprend <b>l’ensemble</b>, pas chaque mot.</li><li>On <b>ne peut pas en changer les mots</b> : <i>donner sa langue au chien</i> ne se dit pas.</li></ul>' },
     manip: [
       { kind: 'choice', titre: 'Expliquer l’expression', consigne: 'Choisis le sens de l’expression.',
@@ -1472,7 +1472,7 @@ NPARC.n5 = {
     { dom: 'P', steps: [{
       id: '5-P1', titre: 'Sujet séparé du verbe ; COD et COI pronoms', sub: 'Encadrer par <i>c’est… qui</i> pour trouver le sujet, même séparé du verbe ; remplacer les compléments par un pronom.', notions: ['P02', 'P07', 'G07'],
       bases: {
-        cours: '<p>Le <b>sujet</b> dit <b>qui</b> fait l’action. Je le trouve en encadrant par <i>c’est… qui</i>.</p><p>Un <b>pronom</b> est un petit mot qui remplace un groupe de mots pour ne pas le répéter : <i>Je vois <b>Léa</b>. Je <b>la</b> vois.</i></p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Mes amis la regardent.</i></p><ol><li>Je cherche le verbe : <i>regardent</i>.</li><li>Je demande : <i>Qui est-ce qui regarde ?</i> <i>mes amis</i>. C’est le sujet.</li><li><i>la</i> est juste devant le verbe, mais ce n’est <em class="fx">pas le sujet</em> : il remplace la personne qu’on regarde.</li></ol></div>',
+        cours: '<p>Le <b>sujet</b> dit <b>qui</b> fait l’action. Je le trouve en encadrant par <i>c’est… qui</i>.</p><p>Un <b>pronom</b> est un petit mot qui remplace un groupe de mots pour ne pas le répéter : <i>Je vois <b>Léa</b>. Je <b>la</b> vois.</i></p><div class="ex-resolu"><p><b>Exemple.</b> <i>Mes amis la regardent.</i></p><ol><li>Je cherche le verbe : <i>regardent</i>.</li><li>Je demande : <i>Qui est-ce qui regarde ?</i> <i>mes amis</i>. C’est le sujet.</li><li><i>la</i> est juste devant le verbe, mais ce n’est <em class="fx">pas le sujet</em> : il remplace la personne qu’on regarde.</li></ol></div>',
         items: [
           ['<i>Tom le mange.</i> Qui est-ce qui mange ?', 'Tom', '<i>C’est Tom qui mange.</i> <i>le</i> remplace ce qu’il mange.', ['Tom', 'le'], 'sujet-repere'],
           ['<i>Je vois Léa.</i> On remplace <i>Léa</i> par :', 'la', '<i>Je la vois.</i>', ['la', 'le', 'les'], 'pronom-compl'],
@@ -1499,7 +1499,7 @@ NPARC.n5 = {
         ['Dans <i>Je regarde le film.</i>, <i>le film</i> est…', 'COD', '<i>Je regarde quoi ?</i> <i>le film</i>, sans préposition.', ['COD', 'COI'], 'cod-coi'],
         ['<i>Paul parle à sa sœur.</i> Quel pronom remplace <i>à sa sœur</i> ?', 'lui', '<i>Paul lui parle.</i>', ['la', 'lui', 'leur'], 'pronom-compl']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Les fonctions grammaticales — 5ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les fonctions grammaticales — 5ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Mes <b>amis</b>, chaque samedi, <b>jouent</b> au foot.</i></li><li><i>Mes amis <b>la</b> regardent.</i></li><li><i>Mes amis <b>leur</b> parlent.</i></li></ul>', regle: '<ul><li>Le sujet peut être <b>séparé du verbe</b> par un complément ou par un pronom.</li><li>Les pronoms placés juste devant le verbe (<i>la, leur</i>) ne sont pas le sujet : ce sont des <b>compléments</b>.</li><li>Pour trouver le sujet, on <b>encadre par <i>c’est… qui</i></b>.</li></ul>' },
       manip: [
         { kind: 'cadre', cadre: ['C’est', 'qui'], titre: 'Encadrer par c’est… qui', consigne: 'Touche le groupe sujet : la phrase s’affiche avec <i>c’est… qui</i> (ou <i>ce sont… qui</i>) autour. Garde celui qui donne une phrase correcte.', err: 'sujet-repere',
@@ -1533,7 +1533,7 @@ NPARC.n5 = {
     }, {
       id: '5-P2', titre: 'CC de moyen, de manière, de but', sub: 'Déplacer et supprimer pour reconnaitre le complément circonstanciel, puis trouver son sens : avec quoi ? comment ? dans quel but ?', notions: ['P11'],
       bases: {
-        cours: '<p>Une phrase peut dire <b>comment</b> on fait quelque chose, <b>avec quoi</b>, et <b>pour quoi faire</b>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Pour aller à l’école, Sami roule à vélo prudemment.</i></p><ol><li>Avec quoi roule-t-il ? <i>à vélo</i> : c’est le <b>moyen</b>.</li><li>Comment roule-t-il ? <i>prudemment</i> : c’est la <b>manière</b>.</li><li>Pour quoi faire ? <i>pour aller à l’école</i> : c’est le <b>but</b>.</li><li>Je peux <em class="fx">enlever</em> ces trois groupes : <i>Sami roule.</i> Ce sont des compléments circonstanciels.</li></ol></div>',
+        cours: '<p>Une phrase peut dire <b>comment</b> on fait quelque chose, <b>avec quoi</b>, et <b>pour quoi faire</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Pour aller à l’école, Sami roule à vélo prudemment.</i></p><ol><li>Avec quoi roule-t-il ? <i>à vélo</i> : c’est le <b>moyen</b>.</li><li>Comment roule-t-il ? <i>prudemment</i> : c’est la <b>manière</b>.</li><li>Pour quoi faire ? <i>pour aller à l’école</i> : c’est le <b>but</b>.</li><li>Je peux <em class="fx">enlever</em> ces trois groupes : <i>Sami roule.</i> Ce sont des compléments circonstanciels.</li></ol></div>',
         items: [
           ['<i>Il écrit avec un crayon.</i> Avec quoi écrit-il ?', 'avec un crayon', 'C’est le moyen, l’outil.', ['Il', 'avec un crayon'], 'cc-type'],
           ['<i>Elle parle doucement.</i> Comment parle-t-elle ?', 'doucement', 'C’est la manière.', ['Elle', 'doucement'], 'cc-type'],
@@ -1560,7 +1560,7 @@ NPARC.n5 = {
         ['Un complément circonstanciel peut souvent être…', 'déplacé et supprimé', 'C’est le test du CC.', ['déplacé et supprimé', 'remplacé par le, la, les'], 'cc-repere'],
         ['Dans <i>Il est absent à cause de la grippe.</i>, le CC exprime…', 'la cause', '<i>Pourquoi ?</i> <i>à cause de la grippe</i>.', ['le temps', 'la cause'], 'cc-type']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Les fonctions grammaticales — 5ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les fonctions grammaticales — 5ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Observe les groupes en gras.</p><ul><li><i>Il ouvre la boite <b>avec un couteau</b>.</i> (avec quoi ?)</li><li><i>Il ouvre la boite <b>avec précaution</b>.</i> (comment ?)</li><li><i>Il ouvre la boite <b>pour voir le cadeau</b>.</i> (dans quel but ?)</li></ul>', regle: '<ul><li>Ces trois groupes <b>se déplacent</b> et <b>se suppriment</b> : ce sont des <b>compléments circonstanciels</b>.</li><li>Ils expriment le <b>moyen</b> (l’outil), la <b>manière</b> (la façon de faire) et le <b>but</b> (ce que l’on veut obtenir).</li><li>La même préposition (<i>avec</i>) peut introduire des sens différents : c’est <b>le sens qui compte</b>.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Moyen, manière ou but ?', consigne: 'Glisse les étiquettes sur chaque complément circonstanciel.', labels: ['moyen', 'manière', 'but'], err: 'cc-type',
@@ -1593,7 +1593,7 @@ NPARC.n5 = {
     }, {
       id: '5-P3', titre: 'La subordonnée relative', sub: 'Repérer le pronom relatif et son antécédent ; relier deux phrases pour ne pas répéter un nom.', notions: ['P17'],
       bases: {
-        cours: '<p>Un <b>nom</b> peut être précisé par un adjectif : <i>un chat <b>noir</b></i>. Il peut aussi être précisé par tout un morceau de phrase avec un verbe : <i>un chat <b>qui dort</b></i>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>J’ai un ami. Cet ami parle chinois.</i></p><ol><li>Le mot <i>ami</i> est répété deux fois.</li><li>Je remplace le deuxième <i>cet ami</i> par <em class="fx">qui</em> : <i>qui parle chinois</i>.</li><li>J’accroche ce morceau juste après <i>ami</i> : <i>J’ai un ami qui parle chinois.</i></li></ol></div><p><i>qui parle chinois</i> est une <b>proposition relative</b>. Le nom qu’elle précise (<i>ami</i>) s’appelle l’<b>antécédent</b>.</p>',
+        cours: '<p>Un <b>nom</b> peut être précisé par un adjectif : <i>un chat <b>noir</b></i>. Il peut aussi être précisé par tout un morceau de phrase avec un verbe : <i>un chat <b>qui dort</b></i>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>J’ai un ami. Cet ami parle chinois.</i></p><ol><li>Le mot <i>ami</i> est répété deux fois.</li><li>Je remplace le deuxième <i>cet ami</i> par <em class="fx">qui</em> : <i>qui parle chinois</i>.</li><li>J’accroche ce morceau juste après <i>ami</i> : <i>J’ai un ami qui parle chinois.</i></li></ol></div><p><i>qui parle chinois</i> est une <b>proposition relative</b>. Le nom qu’elle précise (<i>ami</i>) s’appelle l’<b>antécédent</b>.</p>',
         items: [
           ['Dans <i>Le chien qui aboie est à moi.</i>, quel nom est précisé par <i>qui aboie</i> ?', 'chien', 'Quel chien ? Celui <i>qui aboie</i>.', ['chien', 'moi'], 'relative'],
           ['<i>J’ai une sœur. Ma sœur danse.</i> devient :', 'J’ai une sœur qui danse.', '<i>qui</i> remplace <i>ma sœur</i>.', ['J’ai une sœur qui danse.', 'J’ai une sœur, ma sœur danse.'], 'relative'],
@@ -1620,7 +1620,7 @@ NPARC.n5 = {
         ['Dans <i>un chat noir</i>, <i>noir</i> est…', 'un adjectif', '<i>noir</i> précise le nom <i>chat</i>.', ['un nom', 'un adjectif', 'un verbe'], 'expansion'],
         ['Une proposition contient…', 'un verbe conjugué', 'Une proposition : un verbe conjugué et les mots qui l’accompagnent.', ['un verbe conjugué', 'seulement un nom'], 'propositions']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Propositions — coordination et subordination » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Propositions — coordination et subordination » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>J’ai lu un livre <b>passionnant</b>.</i></li><li><i>J’ai lu un livre <b>qui m’a passionné</b>.</i></li><li><i>J’ai lu le livre <b>que tu m’as prêté</b>.</i></li></ul>', regle: '<ul><li>Le groupe <i>qui m’a passionné</i> joue le même rôle que l’adjectif <i>passionnant</i> : il <b>précise un nom</b>.</li><li>C’est une proposition <b>subordonnée relative</b>.</li><li>Elle commence par un <b>pronom relatif</b> (<i>qui, que</i>…) qui reprend le nom qu’elle complète, son <b>antécédent</b> (<i>livre</i>).</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Antécédent et pronom relatif', consigne: 'Glisse les étiquettes sur chaque groupe.', labels: ['antécédent', 'pronom relatif', 'autre'], err: 'relative',
@@ -1653,7 +1653,7 @@ NPARC.n5 = {
     }, {
       id: '5-P4', titre: 'Énonciation, discours direct, ponctuation', sub: 'Savoir qui parle, à qui, où et quand ; ponctuer un dialogue ; voir comment la virgule change le sens.', notions: ['P25', 'P26', 'P06'],
       bases: {
-        cours: '<p>Quand quelqu’un parle, les mots <i>je, ici, demain</i> changent de sens selon <b>qui</b> parle, <b>où</b> et <b>quand</b>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Je suis ici.</i></p><ol><li>Si Léa le dit dans la cour, <i>je</i> = Léa et <i>ici</i> = la cour.</li><li>Si Tom le dit chez lui, <i>je</i> = Tom et <i>ici</i> = chez Tom.</li><li>Le sens dépend de la <em class="fx">situation</em> : qui parle, où, quand.</li></ol></div><p>Pour écrire un dialogue, on met les paroles entre <b>guillemets</b> « … » et un <b>tiret</b> quand une autre personne parle.</p>',
+        cours: '<p>Quand quelqu’un parle, les mots <i>je, ici, demain</i> changent de sens selon <b>qui</b> parle, <b>où</b> et <b>quand</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Je suis ici.</i></p><ol><li>Si Léa le dit dans la cour, <i>je</i> = Léa et <i>ici</i> = la cour.</li><li>Si Tom le dit chez lui, <i>je</i> = Tom et <i>ici</i> = chez Tom.</li><li>Le sens dépend de la <em class="fx">situation</em> : qui parle, où, quand.</li></ol></div><p>Pour écrire un dialogue, on met les paroles entre <b>guillemets</b> « … » et un <b>tiret</b> quand une autre personne parle.</p>',
         items: [
           ['Dans <i>« J’ai faim », dit Tom.</i>, qui a faim ?', 'Tom', 'Tom parle : <i>je</i>, c’est Tom.', ['Tom', 'le lecteur'], 'enonciation'],
           ['Quels signes montrent les paroles de quelqu’un ?', '« … »', 'Les guillemets encadrent les paroles.', ['« … »', '( … )'], 'ponctuation'],
@@ -1680,7 +1680,7 @@ NPARC.n5 = {
         ['Quels signes encadrent les paroles rapportées ?', 'les guillemets', '« … »', ['les guillemets', 'les parenthèses'], 'ponctuation'],
         ['Dans <i>Je viendrai demain.</i>, qui va venir ?', 'celui qui parle', '<i>je</i> désigne celui qui parle.', ['celui qui parle', 'une autre personne'], 'enonciation']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « La phrase — types, formes, propositions — 5ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « La phrase — types, formes, propositions — 5ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>« <b>Je</b> pars <b>demain</b> d’<b>ici</b> », dit Léa.</i></li><li><i>Léa partit <b>le lendemain</b> de <b>cette ville</b>.</i></li><li><i>Léa, mange !</i> / <i>Léa mange.</i></li></ul>', regle: '<ul><li>Les mots <i>je, demain, ici</i> n’ont de sens que si l’on sait <b>qui parle, quand et où</b> : c’est la <b>situation d’énonciation</b>.</li><li>Dans un <b>récit</b> coupé de cette situation, on écrit <i>le lendemain, cette ville</i>.</li><li>La <b>ponctuation</b> change aussi le sens : la virgule de <i>Léa, mange !</i> montre qu’on s’adresse à Léa.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Ancré dans la situation ou non ?', consigne: 'Glisse les étiquettes sur chaque phrase : faut-il savoir qui parle, où et quand pour la comprendre ?', labels: ['ancré dans la situation', 'coupé de la situation'], err: 'enonciation',
@@ -1712,7 +1712,7 @@ NPARC.n5 = {
     { dom: 'V', steps: [{
       id: '5-V1', titre: 'Former les temps ; futur antérieur et passé antérieur', sub: 'Découper une forme verbale ; passer d’un temps simple au temps composé qui lui correspond.', notions: ['V01', 'V07'],
       bases: {
-        cours: '<p>Un verbe conjugué se coupe en morceaux. Le début, le <b>radical</b>, dit de quel verbe il s’agit. La fin dit <b>quand</b> (le temps) et <b>qui</b> (la personne).</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>nous chanterons</i></p><ol><li>Le radical : <i>chant-</i>, comme dans <i>chanter, chanson</i>.</li><li><i>-er-</i> dit que c’est le <b>futur</b>.</li><li><i>-ons</i> dit que c’est <b>nous</b>.</li></ol></div><p>Un <b>temps composé</b> a deux mots : <i>avoir</i> ou <i>être</i>, puis le participe passé : <i>j’<b>ai</b> chanté</i>.</p>',
+        cours: '<p>Un verbe conjugué se coupe en morceaux. Le début, le <b>radical</b>, dit de quel verbe il s’agit. La fin dit <b>quand</b> (le temps) et <b>qui</b> (la personne).</p><div class="ex-resolu"><p><b>Exemple.</b> <i>nous chanterons</i></p><ol><li>Le radical : <i>chant-</i>, comme dans <i>chanter, chanson</i>.</li><li><i>-er-</i> dit que c’est le <b>futur</b>.</li><li><i>-ons</i> dit que c’est <b>nous</b>.</li></ol></div><p>Un <b>temps composé</b> a deux mots : <i>avoir</i> ou <i>être</i>, puis le participe passé : <i>j’<b>ai</b> chanté</i>.</p>',
         items: [
           ['Dans <i>tu joues</i>, quel morceau dit que c’est <i>tu</i> ?', '-s', 'Avec <i>tu</i>, la terminaison est presque toujours <i>-s</i>.', ['jou-', '-s'], 'temps-forme'],
           ['<i>je mangerai</i> est au :', 'futur', '<i>Demain, je mangerai.</i>', ['passé', 'futur'], 'temps-forme'],
@@ -1739,7 +1739,7 @@ NPARC.n5 = {
         ['Le passé composé se forme avec…', 'un auxiliaire et un participe passé', '<i>j’ai chanté</i>, <i>je suis venu</i>.', ['un auxiliaire et un participe passé', 'un radical et -rai'], 'temps-compose'],
         ['<i>finir</i> appartient au…', '2<sup>e</sup> groupe', '<i>nous finissons</i> : 2<sup>e</sup> groupe.', ['1<sup>er</sup> groupe', '2<sup>e</sup> groupe', '3<sup>e</sup> groupe'], 'temps-forme']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Conjugaisons — 5ᵉ-4ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Conjugaisons — 5ᵉ-4ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Observe.</p><ul><li><i>nous chant<b>er</b><b>ons</b></i> : radical, marque du futur, marque de personne.</li><li><i>nous chant<b>i</b><b>ons</b></i> : radical, marque de l’imparfait, marque de personne.</li><li><i>nous <b>aurons</b> chanté</i> ; <i>nous <b>eûmes</b> chanté</i></li></ul>', regle: '<ul><li>Une forme verbale se découpe en <b>radical</b>, <b>marque de temps</b> et <b>marque de personne</b>.</li><li>Chaque temps simple a un <b>temps composé</b> : l’auxiliaire conjugué à ce temps simple, puis le participe passé.</li><li>Le futur donne le <b>futur antérieur</b> ; le passé simple donne le <b>passé antérieur</b>.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Découper la forme verbale', consigne: 'Glisse les étiquettes sur chaque morceau de la forme verbale.', labels: ['radical', 'marque de temps', 'marque de personne'], err: 'temps-forme',
@@ -1773,7 +1773,7 @@ NPARC.n5 = {
     }, {
       id: '5-V2', titre: 'Subjonctif présent et conditionnel', sub: 'Repérer le subjonctif avec <i>il faut que…</i> ; distinguer ce qui est souhaité, imaginé ou certain.', notions: ['V11', 'V09'],
       bases: {
-        cours: '<p>Un verbe peut dire une chose <b>sûre</b> : <i>Tu viens.</i> Il peut dire une chose <b>souhaitée</b> : <i>Il faut que tu viennes.</i> Ou une chose <b>imaginée</b> : <i>Tu viendrais si tu pouvais.</i></p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Il faut que tu (finir) ton travail.</i></p><ol><li>Après <i>il faut que</i>, le verbe se met au <b>subjonctif</b>.</li><li>Je pars de <i>ils finissent</i> : radical <i>finiss-</i>.</li><li>J’ajoute <i>-es</i> pour <i>tu</i> : <em class="fx">que tu finisses</em>.</li></ol></div>',
+        cours: '<p>Un verbe peut dire une chose <b>sûre</b> : <i>Tu viens.</i> Il peut dire une chose <b>souhaitée</b> : <i>Il faut que tu viennes.</i> Ou une chose <b>imaginée</b> : <i>Tu viendrais si tu pouvais.</i></p><div class="ex-resolu"><p><b>Exemple.</b> <i>Il faut que tu (finir) ton travail.</i></p><ol><li>Après <i>il faut que</i>, le verbe se met au <b>subjonctif</b>.</li><li>Je pars de <i>ils finissent</i> : radical <i>finiss-</i>.</li><li>J’ajoute <i>-es</i> pour <i>tu</i> : <em class="fx">que tu finisses</em>.</li></ol></div>',
         items: [
           ['Après <i>il faut que</i>, on met le verbe au :', 'subjonctif', '<i>Il faut que tu viennes.</i>', ['subjonctif', 'futur'], 'subj-forme'],
           ['Quelle phrase imagine quelque chose ?', 'Je volerais si j’avais des ailes.', 'Conditionnel : on imagine.', ['Je vole.', 'Je volerais si j’avais des ailes.'], 'cond-futur'],
@@ -1800,7 +1800,7 @@ NPARC.n5 = {
         ['Le conditionnel présent se termine par…', '-rais, -rait, -rions…', 'Radical du futur et terminaisons de l’imparfait.', ['-rai, -ras, -ra…', '-rais, -rait, -rions…'], 'cond-forme'],
         ['L’impératif sert à…', 'donner un ordre', '<i>Viens !</i>', ['donner un ordre', 'raconter'], 'imperatif-forme']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Futur ou conditionnel ? » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Futur ou conditionnel ? » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Je sais que tu <b>viens</b>.</i> (c’est sûr)</li><li><i>Il faut que tu <b>viennes</b>.</i> (c’est souhaité, pas encore réel)</li><li><i>Tu <b>viendrais</b> si tu pouvais.</i> (c’est imaginé)</li></ul>', regle: '<ul><li>L’<b>indicatif</b> présente un fait <b>certain</b>.</li><li>Le <b>subjonctif</b> présente une action <b>envisagée</b> (souhait, ordre, obligation) : on le repère avec la manipulation <i>il faut que…</i></li><li>Le <b>conditionnel</b> présente une action <b>imaginée</b>, qui dépend d’une condition.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Il faut que…', consigne: 'Récris la phrase en commençant par <i>Il faut que</i>.', err: 'subj-forme',
@@ -1835,7 +1835,7 @@ NPARC.n5 = {
     }, {
       id: '5-V3', titre: 'Valeurs du présent ; premier plan et arrière-plan', sub: 'Remplacer par un autre temps pour trouver la valeur du présent ; distinguer l’action et le décor dans un récit.', notions: ['V16', 'V17', 'V18'],
       bases: {
-        cours: '<p>Le <b>présent</b> ne parle pas seulement de maintenant. Il peut dire ce qui est <b>toujours vrai</b> ou ce qu’on fait <b>tous les jours</b>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Le lundi, je mange à la cantine.</i></p><ol><li>Est-ce que je mange en ce moment ? Pas forcément.</li><li><i>Le lundi</i> veut dire : chaque lundi.</li><li>Le présent dit ici une <em class="fx">habitude</em>.</li></ol></div><p>Dans une histoire au passé, l’<b>imparfait</b> décrit le décor (<i>Il faisait froid.</i>) et le <b>passé simple</b> raconte les actions (<i>Il entra.</i>).</p>',
+        cours: '<p>Le <b>présent</b> ne parle pas seulement de maintenant. Il peut dire ce qui est <b>toujours vrai</b> ou ce qu’on fait <b>tous les jours</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Le lundi, je mange à la cantine.</i></p><ol><li>Est-ce que je mange en ce moment ? Pas forcément.</li><li><i>Le lundi</i> veut dire : chaque lundi.</li><li>Le présent dit ici une <em class="fx">habitude</em>.</li></ol></div><p>Dans une histoire au passé, l’<b>imparfait</b> décrit le décor (<i>Il faisait froid.</i>) et le <b>passé simple</b> raconte les actions (<i>Il entra.</i>).</p>',
         items: [
           ['<i>Le feu brule.</i> C’est :', 'toujours vrai', 'Le feu brule toujours.', ['toujours vrai', 'une habitude'], 'valeur-present'],
           ['<i>Chaque matin, je me lève à 7 h.</i> C’est :', 'une habitude', '<i>chaque matin</i> : ça se répète.', ['toujours vrai', 'une habitude'], 'valeur-present'],
@@ -1862,7 +1862,7 @@ NPARC.n5 = {
         ['Quels temps utilise-t-on dans un récit au passé ?', 'passé simple et imparfait', 'Ce sont les temps du récit.', ['passé simple et imparfait', 'présent et futur'], 'discours-recit'],
         ['<i>Je mange une pomme.</i> Le verbe est au…', 'présent', '<i>je mange</i> : présent.', ['présent', 'futur'], 'valeur-present']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Temps et valeurs » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Temps et valeurs » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>En ce moment, je <b>lis</b>.</i></li><li><i>Le soleil <b>se lève</b> à l’est.</i></li><li><i>Tous les mardis, je <b>joue</b> au foot.</i></li><li><i>Il marchait dans la nuit. Soudain, un loup surgit… Il <b>court</b>, il <b>court</b> !</i></li></ul>', regle: '<ul><li>Le présent peut dire ce qui est <b>toujours vrai</b>, ce qui se <b>répète</b>, ou rendre un récit plus <b>vivant</b>.</li><li>Dans un récit au passé, le <b>passé simple</b> fait avancer l’action (<b>premier plan</b>).</li><li>L’<b>imparfait</b> installe le décor (<b>arrière-plan</b>).</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Quelle valeur du présent ?', consigne: 'Glisse les étiquettes sur chaque phrase. Aide-toi en remplaçant par l’imparfait ou le passé simple.', labels: ['moment présent', 'vérité générale', 'habitude', 'présent de narration'], err: 'valeur-present',
@@ -1894,7 +1894,7 @@ NPARC.n5 = {
     { dom: 'G', steps: [{
       id: '5-G1', titre: 'Les déterminants', sub: 'Remplacer par un article pour reconnaitre un déterminant ; distinguer partitif, possessif, démonstratif, interrogatif, indéfini, numéral.', notions: ['G03'],
       bases: {
-        cours: '<p>Un <b>déterminant</b> est un petit mot placé <b>devant un nom</b> : <i><b>le</b> chat, <b>une</b> pomme, <b>mes</b> amis</i>. Il dit si le nom est masculin ou féminin, singulier ou pluriel.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Je vois ce chien.</i></p><ol><li>Je cherche le nom : <i>chien</i>.</li><li>Le petit mot juste devant est <i>ce</i>.</li><li><i>ce</i> sert à <b>montrer</b> : c’est un <em class="fx">déterminant démonstratif</em>.</li></ol></div><p>Pour savoir si un mot est un déterminant, j’essaie de le remplacer par <i>le</i> ou <i>un</i> : <i><b>le</b> chien</i>. Si ça marche, c’est un déterminant.</p>',
+        cours: '<p>Un <b>déterminant</b> est un petit mot placé <b>devant un nom</b> : <i><b>le</b> chat, <b>une</b> pomme, <b>mes</b> amis</i>. Il dit si le nom est masculin ou féminin, singulier ou pluriel.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Je vois ce chien.</i></p><ol><li>Je cherche le nom : <i>chien</i>.</li><li>Le petit mot juste devant est <i>ce</i>.</li><li><i>ce</i> sert à <b>montrer</b> : c’est un <em class="fx">déterminant démonstratif</em>.</li></ol></div><p>Pour savoir si un mot est un déterminant, j’essaie de le remplacer par <i>le</i> ou <i>un</i> : <i><b>le</b> chien</i>. Si ça marche, c’est un déterminant.</p>',
         items: [
           ['Dans <i>une maison</i>, quel mot est le déterminant ?', 'une', 'Il est devant le nom <i>maison</i>.', ['une', 'maison'], 'determinant'],
           ['<i>mon livre</i> veut dire :', 'le livre à moi', '<i>mon</i> est un déterminant possessif.', ['le livre à moi', 'ce livre-là'], 'determinant'],
@@ -1921,7 +1921,7 @@ NPARC.n5 = {
         ['<i>mon, ton, son</i> sont des déterminants…', 'possessifs', 'Ils indiquent à qui appartient la chose.', ['possessifs', 'démonstratifs'], 'determinant'],
         ['<i>ce, cet, cette, ces</i> sont des déterminants…', 'démonstratifs', 'Ils montrent.', ['possessifs', 'démonstratifs'], 'determinant']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Natures de mots — 5ᵉ-3ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Natures de mots — 5ᵉ-3ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Observe les mots en gras.</p><ul><li><i>Je bois <b>du</b> lait, <b>de la</b> soupe, <b>de l’</b>eau.</i></li><li><i><b>Quel</b> livre lis-tu ? <b>Quelle</b> chance !</i></li><li><i><b>Trois</b> élèves, <b>plusieurs</b> élèves, <b>chaque</b> élève, <b>aucun</b> élève.</i></li></ul>', regle: '<ul><li>Tous ces mots se placent <b>devant un nom</b> et peuvent être remplacés par un article (<i>le, un</i>) : ce sont des <b>déterminants</b>.</li><li><i>du, de la</i> désignent une <b>quantité qu’on ne compte pas</b> (articles partitifs).</li><li><i>quel</i> <b>interroge</b> ou <b>s’exclame</b>. <i>trois, plusieurs, chaque, aucun</i> indiquent un <b>nombre</b> ou une <b>quantité</b>.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Quelle sorte de déterminant ?', consigne: 'Glisse les étiquettes sur chaque déterminant.', labels: ['article', 'possessif', 'démonstratif', 'interrogatif ou exclamatif', 'indéfini', 'numéral'], err: 'determinant',
@@ -1955,7 +1955,7 @@ NPARC.n5 = {
     }, {
       id: '5-G2', titre: 'Voix passive et participe passé avec <i>être</i>', sub: 'Passer de la voix active à la voix passive ; accorder le participe avec le sujet.', notions: ['V21', 'G14'],
       bases: {
-        cours: '<p>Dans une phrase, il y a souvent quelqu’un qui <b>fait</b> l’action et quelque chose ou quelqu’un qui la <b>reçoit</b>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Le chat attrape la souris.</i></p><ol><li>Qui fait l’action ? <i>le chat</i>. Qui la reçoit ? <i>la souris</i>.</li><li>Je peux retourner la phrase : <i>La souris est attrapée par le chat.</i></li><li>Maintenant, le sujet (<i>la souris</i>) <em class="fx">subit</em> l’action : c’est la <b>voix passive</b>.</li></ol></div><p>À la voix passive, on utilise <i>être</i>, et le participe s’accorde avec le sujet : <i>la souris est attrapé<b>e</b></i>.</p>',
+        cours: '<p>Dans une phrase, il y a souvent quelqu’un qui <b>fait</b> l’action et quelque chose ou quelqu’un qui la <b>reçoit</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Le chat attrape la souris.</i></p><ol><li>Qui fait l’action ? <i>le chat</i>. Qui la reçoit ? <i>la souris</i>.</li><li>Je peux retourner la phrase : <i>La souris est attrapée par le chat.</i></li><li>Maintenant, le sujet (<i>la souris</i>) <em class="fx">subit</em> l’action : c’est la <b>voix passive</b>.</li></ol></div><p>À la voix passive, on utilise <i>être</i>, et le participe s’accorde avec le sujet : <i>la souris est attrapé<b>e</b></i>.</p>',
         items: [
           ['<i>Le ballon est lancé par Sami.</i> Qui lance ?', 'Sami', '<i>par Sami</i> : c’est lui qui fait l’action.', ['le ballon', 'Sami'], 'voix-passive'],
           ['<i>La porte est ouverte par Léa.</i> Qui subit l’action ?', 'la porte', 'La porte ne fait rien : elle est ouverte.', ['la porte', 'Léa'], 'voix-passive'],
@@ -1982,7 +1982,7 @@ NPARC.n5 = {
         ['Dans <i>Le chat mange la souris.</i>, qui fait l’action ?', 'le chat', '<i>le chat</i> est sujet et fait l’action.', ['le chat', 'la souris'], 'sujet-repere'],
         ['Dans <i>Le chat mange la souris.</i>, <i>la souris</i> est…', 'COD', '<i>mange quoi ?</i> <i>la souris</i>.', ['sujet', 'COD'], 'cod-coi']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Accords du participe passé — 5ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Accords du participe passé — 5ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i><b>Le chat</b> attrape <b>la souris</b>.</i></li><li><i><b>La souris</b> est attrapée <b>par le chat</b>.</i></li></ul>', regle: '<ul><li>Dans la première phrase, le sujet <b>fait</b> l’action : c’est la <b>voix active</b>.</li><li>Dans la seconde, le sujet <b>subit</b> l’action : c’est la <b>voix passive</b>. Le COD est devenu sujet.</li><li>Celui qui fait l’action est introduit par <i>par</i> : c’est le <b>complément d’agent</b>.</li><li>Le verbe passif se construit avec <b><i>être</i> + participe passé</b>, accordé avec le sujet.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Passer à la voix passive', consigne: 'Récris la phrase à la voix passive : le COD devient sujet, le sujet devient complément d’agent.', err: 'voix-passive',
@@ -2015,7 +2015,7 @@ NPARC.n5 = {
     }, {
       id: '5-G3', titre: 'Participe passé avec <i>avoir</i> ; accord sujet-verbe', sub: 'Chercher le COD et sa place : la flèche montre l’accord ; trouver le noyau du sujet.', notions: ['G15', 'G12'],
       bases: {
-        cours: '<p>Le <b>participe passé</b> est le deuxième mot d’un temps composé : <i>j’ai <b>mangé</b>, elle est <b>partie</b></i>.</p><p>Avec <i>avoir</i>, en général, on <b>n’accorde pas</b> : <i>Elles ont mangé.</i></p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>La tarte ? Je l’ai (manger).</i></p><ol><li>Avec <i>avoir</i>, je cherche ce qu’on a mangé : <i>l’</i>, qui veut dire <i>la tarte</i>.</li><li><i>l’</i> est placé <em class="fx">avant</em> <i>ai</i>.</li><li>Quand ce mot est avant, j’accorde : <i>la tarte</i> est féminin, j’écris <i>mangée</i>.</li></ol></div>',
+        cours: '<p>Le <b>participe passé</b> est le deuxième mot d’un temps composé : <i>j’ai <b>mangé</b>, elle est <b>partie</b></i>.</p><p>Avec <i>avoir</i>, en général, on <b>n’accorde pas</b> : <i>Elles ont mangé.</i></p><div class="ex-resolu"><p><b>Exemple.</b> <i>La tarte ? Je l’ai (manger).</i></p><ol><li>Avec <i>avoir</i>, je cherche ce qu’on a mangé : <i>l’</i>, qui veut dire <i>la tarte</i>.</li><li><i>l’</i> est placé <em class="fx">avant</em> <i>ai</i>.</li><li>Quand ce mot est avant, j’accorde : <i>la tarte</i> est féminin, j’écris <i>mangée</i>.</li></ol></div>',
         items: [
           ['<i>Nous avons ___.</i> (jouer)', 'joué', 'Avec <i>avoir</i>, pas d’accord avec <i>nous</i>.', ['joué', 'joués'], 'pp-avoir-sujet'],
           ['<i>Elles ont ___ un gâteau.</i>', 'fait', 'Pas d’accord avec <i>elles</i>.', ['fait', 'faites'], 'pp-avoir-sujet'],
@@ -2042,7 +2042,7 @@ NPARC.n5 = {
         ['<i>Elles sont ___.</i>', 'venues', 'Avec <i>être</i>, accord avec le sujet.', ['venu', 'venues'], 'pp-etre'],
         ['<i>Les chiens du voisin ___.</i>', 'aboient', 'Noyau du sujet : <i>chiens</i>.', ['aboie', 'aboient'], 'sv-eloigne']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Accords du participe passé — 5ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Accords du participe passé — 5ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>J’ai mangé <b>la pomme</b>.</i></li><li><i>La pomme ? Je <b>l’</b>ai mangé<b>e</b>.</i></li><li><i>Ces pommes, je <b>les</b> ai mangé<b>es</b>.</i></li></ul>', regle: '<ul><li>Avec <b><i>avoir</i></b>, le participe passé ne s’accorde <b>jamais avec le sujet</b>.</li><li>Il s’accorde avec le <b>COD</b>, mais seulement quand le COD est placé <b>avant</b> le verbe.</li><li>C’est le cas quand le COD est un <b>pronom</b> (<i>l’, la, les</i>).</li></ul>' },
       manip: [
         { kind: 'fleche', titre: 'Tracer la flèche de l’accord', consigne: 'Touche le mot qui commande l’accord du participe (ou « Pas d’accord »), puis choisis la forme.',
@@ -2076,7 +2076,7 @@ NPARC.n5 = {
     { dom: 'H', steps: [{
       id: '5-H1', titre: 'Homophones : décomposer pour choisir', sub: 'Décomposer <i>s’en, d’en, qu’en, n’y, s’y</i> ; remplacer <i>sans</i> par <i>avec</i>, <i>quand</i> par <i>lorsque</i>.', notions: ['H05'],
       bases: {
-        cours: '<p>Certains mots se disent pareil mais s’écrivent différemment. L’<b>apostrophe</b> montre qu’il y a <b>deux petits mots</b> collés : <i>s’en</i> = <i>se</i> + <i>en</i>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Il ___ va.</i> (<i>sans</i> ou <i>s’en</i> ?)</p><ol><li>J’essaie <i>avec</i> : <i>Il avec va.</i> Ça ne veut rien dire.</li><li>J’essaie de parler de moi : <i>Je m’en vais.</i> Ça marche : le mot change avec la personne.</li><li>C’est donc <em class="fx">s’en</em>, avec une apostrophe.</li></ol></div><p><i>sans</i> est le contraire de <i>avec</i> : <i>un thé <b>sans</b> sucre / <b>avec</b> du sucre</i>.</p>',
+        cours: '<p>Certains mots se disent pareil mais s’écrivent différemment. L’<b>apostrophe</b> montre qu’il y a <b>deux petits mots</b> collés : <i>s’en</i> = <i>se</i> + <i>en</i>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Il ___ va.</i> (<i>sans</i> ou <i>s’en</i> ?)</p><ol><li>J’essaie <i>avec</i> : <i>Il avec va.</i> Ça ne veut rien dire.</li><li>J’essaie de parler de moi : <i>Je m’en vais.</i> Ça marche : le mot change avec la personne.</li><li>C’est donc <em class="fx">s’en</em>, avec une apostrophe.</li></ol></div><p><i>sans</i> est le contraire de <i>avec</i> : <i>un thé <b>sans</b> sucre / <b>avec</b> du sucre</i>.</p>',
         items: [
           ['<i>Un gâteau ___ chocolat.</i> On essaie : <i>avec du chocolat</i> se comprend. Donc :', 'sans', 'Contraire de <i>avec</i> : <i>sans</i>.', ['sans', 's’en'], 'homo-decomp'],
           ['<i>Elle ___ va.</i> On essaie : <i>Elle avec va</i> ne va pas ; <i>Je m’en vais</i> va. Donc :', 's’en', 'On peut changer de personne : <i>s’en</i>.', ['sans', 's’en'], 'homo-decomp'],
@@ -2103,7 +2103,7 @@ NPARC.n5 = {
         ['<i>Il part ___ son sac.</i>', 'sans', 'Contraire de <i>avec</i>.', ['sans', 's’en'], 'homo-decomp'],
         ['<i>Il ___ oublié son sac.</i>', 'a', 'On peut dire <i>il avait oublié</i>.', ['a', 'à'], 'homo-a']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Homophones (série 4) » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Homophones (série 4) » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Il part <b>sans</b> moi.</i> On peut dire : <i>Il part <b>avec</b> moi.</i></li><li><i>Il <b>s’en</b> va.</i> On peut dire : <i>Je <b>m’en</b> vais.</i></li><li><i>Il est <b>dans</b> la cour.</i> / <i>Il vient <b>d’en</b> bas.</i></li></ul>', regle: '<ul><li>Les formes avec apostrophe se <b>décomposent</b> en deux mots : <i>s’en</i> = <i>se</i> + <i>en</i> ; <i>d’en</i> = <i>de</i> + <i>en</i> ; <i>qu’en</i> = <i>que</i> + <i>en</i> ; <i>n’y</i> = <i>ne</i> + <i>y</i> ; <i>s’y</i> = <i>se</i> + <i>y</i>.</li><li>Si l’on peut <b>changer de personne</b> (<i>s’en</i>, <i>m’en</i>), c’est la forme décomposée.</li></ul>' },
       manip: [
         { kind: 'essai', titre: 'Remplacer pour choisir', consigne: 'Essaie le remplacement proposé : s’il donne une phrase correcte, c’est le mot simple ; sinon, c’est la forme décomposée. Puis choisis.', err: 'homo-decomp',
@@ -2133,7 +2133,7 @@ NPARC.n5 = {
     }, {
       id: '5-H2', titre: 'Orthographe par l’étymologie ; genre des noms', sub: 'Retrouver la racine grecque pour écrire <i>ph, th, y, ch</i> ; vérifier le genre d’un nom avec un adjectif.', notions: ['H10', 'H11'],
       bases: {
-        cours: '<p>Certains mots ont des lettres qu’on n’entend pas ou qui s’écrivent bizarrement. Souvent, c’est parce qu’ils viennent d’une <b>langue ancienne</b>, comme le grec.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>la ___oto</i> (<i>f</i> ou <i>ph</i> ?)</p><ol><li><i>photo</i> vient du grec <i>phôs</i>, la lumière.</li><li>En grec, ce son s’écrivait avec la lettre <i>phi</i>.</li><li>En français, on l’écrit <em class="fx">ph</em> : <i>photo, photographie</i>.</li></ol></div><p>Pour savoir si un nom est masculin ou féminin, je dis <i>un</i> ou <i>une</i> devant, avec un adjectif : <i>un orage violent</i>.</p>',
+        cours: '<p>Certains mots ont des lettres qu’on n’entend pas ou qui s’écrivent bizarrement. Souvent, c’est parce qu’ils viennent d’une <b>langue ancienne</b>, comme le grec.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>la ___oto</i> (<i>f</i> ou <i>ph</i> ?)</p><ol><li><i>photo</i> vient du grec <i>phôs</i>, la lumière.</li><li>En grec, ce son s’écrivait avec la lettre <i>phi</i>.</li><li>En français, on l’écrit <em class="fx">ph</em> : <i>photo, photographie</i>.</li></ol></div><p>Pour savoir si un nom est masculin ou féminin, je dis <i>un</i> ou <i>une</i> devant, avec un adjectif : <i>un orage violent</i>.</p>',
         items: [
           ['Quel mot est bien écrit ?', 'téléphone', '<i>phone</i> vient du grec : la voix.', ['téléfone', 'téléphone'], 'ortho-etym'],
           ['Quel mot est bien écrit ?', 'théâtre', 'Le <i>th</i> vient du grec.', ['téâtre', 'théâtre'], 'ortho-etym'],
@@ -2160,7 +2160,7 @@ NPARC.n5 = {
         ['Pour trouver la lettre muette de <i>gran_</i>, je pense à…', 'grande', '<i>grande</i> fait entendre le <i>d</i>.', ['grande', 'gras'], 'ortho-etym'],
         ['Quel mot est bien écrit ?', 'pharmacie', '<i>ph</i> vient du grec.', ['farmacie', 'pharmacie'], 'ortho-etym']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Vocabulaire — Un ou une ? Le genre des noms » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Vocabulaire — Un ou une ? Le genre des noms » dans les Entrainements.',
       observer: { obs: '<p>Observe.</p><ul><li><i><b>ph</b>otographie, <b>th</b>éâtre, s<b>y</b>mbole, <b>ch</b>orale, <b>h</b>ippopotame</i></li><li><i><b>un</b> espace, <b>une</b> espèce ; <b>un</b> pétale, <b>une</b> épithète</i></li></ul>', regle: '<ul><li>Les mots venus du <b>grec</b> gardent souvent des lettres qui rappellent leur origine : <i>ph</i> (prononcé [f]), <i>th</i>, <i>y</i>, <i>ch</i> prononcé [k], <i>h</i>.</li><li>Certains noms ont un <b>genre trompeur</b> : on le vérifie avec <b><i>un</i> ou <i>une</i> et un adjectif</b> qui s’entend (<i>un espace <b>vaste</b></i>).</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Masculin ou féminin ?', consigne: 'Glisse les étiquettes sur chaque nom. Essaie dans ta tête avec un adjectif : <i>un … vaste</i> ou <i>une … vaste</i> ?', labels: ['masculin', 'féminin'], err: 'genre-nom',
@@ -2194,7 +2194,7 @@ NPARC.n5 = {
     { dom: 'L', steps: [{
       id: '5-L1', titre: 'Racines latines et grecques', sub: 'Découper un mot en racines pour deviner son sens.', notions: ['L03'],
       bases: {
-        cours: '<p>Beaucoup de mots sont fabriqués avec des morceaux venus du <b>latin</b> ou du <b>grec</b>, des langues très anciennes. Chaque morceau a un sens.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>télescope</i></p><ol><li>Je coupe le mot : <i>télé</i> + <i>scope</i>.</li><li><i>télé</i> veut dire <b>loin</b> (comme dans <i>téléphone</i>).</li><li><i>scope</i> veut dire <b>regarder</b>.</li><li>Un télescope, c’est un appareil pour <em class="fx">regarder loin</em>.</li></ol></div>',
+        cours: '<p>Beaucoup de mots sont fabriqués avec des morceaux venus du <b>latin</b> ou du <b>grec</b>, des langues très anciennes. Chaque morceau a un sens.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>télescope</i></p><ol><li>Je coupe le mot : <i>télé</i> + <i>scope</i>.</li><li><i>télé</i> veut dire <b>loin</b> (comme dans <i>téléphone</i>).</li><li><i>scope</i> veut dire <b>regarder</b>.</li><li>Un télescope, c’est un appareil pour <em class="fx">regarder loin</em>.</li></ol></div>',
         items: [
           ['<i>télé</i> veut dire :', 'loin', '<i>téléphone</i> : parler de loin.', ['loin', 'près'], 'etymologie'],
           ['<i>aqua</i> veut dire :', 'l’eau', '<i>aquarium</i> : là où il y a de l’eau.', ['l’eau', 'le feu'], 'etymologie'],
@@ -2221,7 +2221,7 @@ NPARC.n5 = {
         ['Le préfixe <i>re-</i> veut dire…', 'à nouveau', '<i>refaire</i> : faire à nouveau.', ['à nouveau', 'avant'], 'formation'],
         ['Dans <i>géographie</i>, <i>géo</i> veut dire…', 'la terre', '<i>géo</i> : la terre.', ['la terre', 'l’eau'], 'etymologie']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « L’étymologie » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « L’étymologie » dans les Entrainements.',
       observer: { obs: '<p>Observe les familles.</p><ul><li><i><b>aqua</b>rium, <b>aqua</b>tique, <b>aqu</b>educ</i> (latin <i>aqua</i>, l’eau)</li><li><i><b>hydr</b>avion, dés<b>hydr</b>até, <b>hydr</b>ater</i> (grec <i>hudôr</i>, l’eau)</li><li><i><b>bio</b>logie, <b>bio</b>graphie, anti<b>bio</b>tique</i> (grec <i>bios</i>, la vie)</li></ul>', regle: '<ul><li>Beaucoup de mots savants sont construits sur des <b>racines</b> latines ou grecques.</li><li>Une même idée peut avoir une racine latine et une racine grecque (<i>aqua</i>, <i>hudôr</i>).</li><li>Connaitre quelques racines permet de <b>deviner le sens</b> d’un mot inconnu.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Grec ou latin ?', consigne: 'Glisse les étiquettes sur chaque racine.', labels: ['racine grecque', 'racine latine'], err: 'etymologie',
@@ -2253,7 +2253,7 @@ NPARC.n5 = {
     }, {
       id: '5-L2', titre: 'Champ lexical ; figures de style', sub: 'Relever les mots d’un même thème ; reconnaitre comparaison, métaphore et personnification en cherchant l’outil.', notions: ['L09', 'L14'],
       bases: {
-        cours: '<p>Dans un texte, plusieurs mots peuvent parler du <b>même thème</b> : <i>ballon, but, arbitre</i> parlent de football.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Tom est fort comme un lion.</i></p><ol><li>On rapproche <i>Tom</i> et <i>un lion</i>.</li><li>Le petit mot <i>comme</i> relie les deux.</li><li>C’est une <em class="fx">comparaison</em> : Tom est fort, un peu comme un lion.</li></ol></div><p>Sans <i>comme</i> (<i>Tom est un lion</i>), c’est une <b>métaphore</b>.</p>',
+        cours: '<p>Dans un texte, plusieurs mots peuvent parler du <b>même thème</b> : <i>ballon, but, arbitre</i> parlent de football.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Tom est fort comme un lion.</i></p><ol><li>On rapproche <i>Tom</i> et <i>un lion</i>.</li><li>Le petit mot <i>comme</i> relie les deux.</li><li>C’est une <em class="fx">comparaison</em> : Tom est fort, un peu comme un lion.</li></ol></div><p>Sans <i>comme</i> (<i>Tom est un lion</i>), c’est une <b>métaphore</b>.</p>',
         items: [
           ['<i>neige, froid, bonnet</i> parlent :', 'de l’hiver', 'Le même thème : l’hiver.', ['de l’hiver', 'de la plage'], 'champ-lexical'],
           ['Dans <i>Elle chante comme un oiseau.</i>, quel mot sert à comparer ?', 'comme', '<i>comme</i> relie <i>elle</i> et <i>un oiseau</i>.', ['chante', 'comme'], 'figures'],
@@ -2280,7 +2280,7 @@ NPARC.n5 = {
         ['<i>Il a un cœur de pierre.</i> Le mot <i>pierre</i> est employé…', 'au sens figuré', 'Son cœur n’est pas en pierre : il est dur.', ['au sens propre', 'au sens figuré'], 'polysemie'],
         ['Un synonyme de <i>peur</i> :', 'crainte', 'Sens proche.', ['crainte', 'courage'], 'vocabulaire']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Figures de style » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Figures de style » dans les Entrainements.',
       observer: { obs: '<p>Observe.</p><ul><li><i>Les <b>vagues</b> se brisaient sur le <b>sable</b> ; les <b>mouettes</b> criaient au-dessus du <b>port</b>.</i></li><li><i>Ses yeux brillaient <b>comme</b> des étoiles.</i> / <i>Ses yeux étaient des étoiles.</i></li><li><i>Le vent <b>hurlait</b> dans la nuit.</i></li></ul>', regle: '<ul><li>Les mots <i>vagues, sable, mouettes, port</i> renvoient au même thème, la mer : ils forment un <b>champ lexical</b>.</li><li>Les autres phrases sont des <b>figures de style</b> : une <b>comparaison</b> (avec <i>comme</i>), une <b>métaphore</b> (sans outil), une <b>personnification</b> (le vent agit comme une personne).</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Quelle figure ?', consigne: 'Glisse les étiquettes sur chaque phrase. Cherche d’abord un outil de comparaison.', labels: ['comparaison', 'métaphore', 'personnification'], err: 'figures',
@@ -2312,7 +2312,7 @@ NPARC.n5 = {
     }, {
       id: '5-L3', titre: 'Niveaux de langue ; liaison et élision', sub: 'Transposer d’un niveau de langue à l’autre ; lire à voix haute pour marquer la liaison ; élider devant une voyelle.', notions: ['L12', 'L15'],
       bases: {
-        cours: '<p>On ne parle pas de la même façon à un copain et à la directrice. Le choix des mots s’appelle le <b>niveau de langue</b>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Je suis crevé.</i></p><ol><li>Je le dirais à un copain : c’est <b>familier</b>.</li><li>À la directrice, je dirais : <i>Je suis fatigué.</i> C’est <b>courant</b>.</li><li>Dans un livre, on pourrait lire : <i>Je suis épuisé.</i> C’est plus <em class="fx">soutenu</em>.</li></ol></div><p>À l’écrit, devant une voyelle, <i>le</i> et <i>la</i> deviennent <i>l’</i> : <i>l’arbre, l’école</i>. C’est l’<b>élision</b>.</p>',
+        cours: '<p>On ne parle pas de la même façon à un copain et à la directrice. Le choix des mots s’appelle le <b>niveau de langue</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Je suis crevé.</i></p><ol><li>Je le dirais à un copain : c’est <b>familier</b>.</li><li>À la directrice, je dirais : <i>Je suis fatigué.</i> C’est <b>courant</b>.</li><li>Dans un livre, on pourrait lire : <i>Je suis épuisé.</i> C’est plus <em class="fx">soutenu</em>.</li></ol></div><p>À l’écrit, devant une voyelle, <i>le</i> et <i>la</i> deviennent <i>l’</i> : <i>l’arbre, l’école</i>. C’est l’<b>élision</b>.</p>',
         items: [
           ['À la directrice, je dis :', 'Bonjour madame.', 'C’est poli : niveau courant.', ['Salut !', 'Bonjour madame.'], 'niveaux-langue'],
           ['<i>un pote</i>, c’est :', 'familier', 'On dit <i>un ami</i> en langue courante.', ['familier', 'courant'], 'niveaux-langue'],
@@ -2339,7 +2339,7 @@ NPARC.n5 = {
         ['Dans <i>l’école</i>, l’apostrophe remplace…', 'le a de la', '<i>la école</i> devient <i>l’école</i>.', ['le a de la', 'une virgule'], 'liaison-elision'],
         ['Synonyme courant de <i>se vêtir</i> :', 's’habiller', '<i>se vêtir</i> est soutenu.', ['s’habiller', 'se fringuer'], 'niveaux-langue']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Niveaux de langue » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Niveaux de langue » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>J’ai pas pigé.</i> / <i>Je n’ai pas compris.</i> / <i>Je n’ai point saisi.</i></li><li><i>les‿amis</i> (on entend [z]) / <i>les / héros</i> (pas de liaison)</li><li><i>l’arbre</i>, <i>j’arrive</i>, <i>qu’il</i></li></ul>', regle: '<ul><li>On peut dire la même chose à trois <b>niveaux de langue</b> : <b>familier</b> (entre amis, surtout à l’oral), <b>courant</b> (à l’école, avec tout le monde), <b>soutenu</b> (dans les livres, les discours).</li><li>À l’oral, la <b>liaison</b> fait prononcer une consonne finale muette devant une voyelle.</li><li>À l’écrit, l’<b>élision</b> remplace une voyelle par une <b>apostrophe</b> devant une voyelle ou un <i>h</i> muet.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Familier, courant ou soutenu ?', consigne: 'Glisse les étiquettes sur chaque mot ou phrase.', labels: ['familier', 'courant', 'soutenu'], err: 'niveaux-langue',
@@ -2427,7 +2427,7 @@ NPARC.n4 = {
     { dom: 'P', steps: [{
       id: '4-P1', titre: 'Sujet éloigné ; forme impersonnelle', sub: 'Retrouver le sujet même loin du verbe ; reconnaitre le <i>il</i> qui ne désigne personne.', notions: ['P02', 'P05'],
       bases: {
-        cours: '<p>Le <b>sujet</b> dit <b>qui</b> fait l’action. Je le trouve en encadrant par <i>c’est… qui</i>. Dans un groupe sujet long, un seul mot commande l’accord : le <b>nom noyau</b>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Les clés de ma voisine ___ sur la table.</i></p><ol><li>Je cherche qui est sur la table : <i>les clés de ma voisine</i>.</li><li>Le noyau est <i>clés</i> : c’est lui qui est sur la table, pas la voisine.</li><li><i>clés</i> est au pluriel : <em class="fx">les clés sont</em>.</li></ol></div>',
+        cours: '<p>Le <b>sujet</b> dit <b>qui</b> fait l’action. Je le trouve en encadrant par <i>c’est… qui</i>. Dans un groupe sujet long, un seul mot commande l’accord : le <b>nom noyau</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Les clés de ma voisine ___ sur la table.</i></p><ol><li>Je cherche qui est sur la table : <i>les clés de ma voisine</i>.</li><li>Le noyau est <i>clés</i> : c’est lui qui est sur la table, pas la voisine.</li><li><i>clés</i> est au pluriel : <em class="fx">les clés sont</em>.</li></ol></div>',
         items: [
           ['<i>Le livre de mes frères ___ neuf.</i>', 'est', 'Le noyau est <i>livre</i>, au singulier.', ['est', 'sont'], 'sv-eloigne'],
           ['<i>Les amis de Léa ___ là.</i>', 'sont', 'Le noyau est <i>amis</i>, au pluriel.', ['est', 'sont'], 'sv-eloigne'],
@@ -2454,7 +2454,7 @@ NPARC.n4 = {
         ['<i>Dans la forêt vivent des loups.</i> Sujet de <i>vivent</i> :', 'des loups', 'Sujet inversé : <i>ce sont des loups qui vivent dans la forêt</i>.', ['la forêt', 'des loups'], 'sujet-inverse'],
         ['<i>Toi et moi ___ partir.</i>', 'allons', '<i>toi et moi</i> = <i>nous</i>.', ['allez', 'allons', 'vont'], 'accord-sv']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Verbe conjugué et sujet » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Verbe conjugué et sujet » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i><b>Les enfants</b> de la voisine qui habite au troisième étage <b>jouent</b> dehors.</i></li><li><i><b>Il</b> pleut.</i> <i><b>Il</b> faut partir.</i> <i><b>Il</b> est arrivé un accident.</i></li></ul>', regle: '<ul><li>Le sujet peut être <b>éloigné du verbe</b> par un complément du nom ou une relative : on cherche son <b>noyau</b>.</li><li>Dans la <b>forme impersonnelle</b>, <i>il</i> ne désigne personne : on <b>ne peut pas le remplacer par un nom</b>.</li><li>Le verbe reste au <b>singulier</b>.</li></ul>' },
       manip: [
         { kind: 'cadre', cadre: ['C’est', 'qui'], titre: 'Encadrer par c’est… qui', consigne: 'Touche le groupe sujet : la phrase s’affiche avec <i>c’est… qui</i> (ou <i>ce sont… qui</i>) autour. Garde celui qui donne une phrase correcte.', err: 'sv-eloigne',
@@ -2488,7 +2488,7 @@ NPARC.n4 = {
     }, {
       id: '4-P2', titre: 'CC de conséquence ; connecteurs', sub: 'Reconnaitre la conséquence et la distinguer de la cause ; choisir le connecteur qui exprime le bon lien.', notions: ['P12', 'P30'],
       bases: {
-        cours: '<p>La <b>cause</b>, c’est <b>pourquoi</b> une chose arrive. La <b>conséquence</b>, c’est <b>ce qui arrive ensuite</b>, le résultat.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Il a raté le bus, donc il est arrivé en retard.</i></p><ol><li>Qu’est-ce qui s’est passé en premier ? <i>Il a raté le bus</i> : c’est la cause.</li><li>Quel est le résultat ? <i>il est arrivé en retard</i> : c’est la conséquence.</li><li><em class="fx">donc</em> annonce la conséquence ; <i>parce que</i> annonce la cause.</li></ol></div>',
+        cours: '<p>La <b>cause</b>, c’est <b>pourquoi</b> une chose arrive. La <b>conséquence</b>, c’est <b>ce qui arrive ensuite</b>, le résultat.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Il a raté le bus, donc il est arrivé en retard.</i></p><ol><li>Qu’est-ce qui s’est passé en premier ? <i>Il a raté le bus</i> : c’est la cause.</li><li>Quel est le résultat ? <i>il est arrivé en retard</i> : c’est la conséquence.</li><li><em class="fx">donc</em> annonce la conséquence ; <i>parce que</i> annonce la cause.</li></ol></div>',
         items: [
           ['<i>Il pleut, donc je prends un parapluie.</i> Que dit <i>je prends un parapluie</i> ?', 'la conséquence', 'C’est le résultat de la pluie.', ['la cause', 'la conséquence'], 'cc-type'],
           ['<i>Je prends un parapluie parce qu’il pleut.</i> Que dit <i>parce qu’il pleut</i> ?', 'la cause', 'C’est la raison.', ['la cause', 'la conséquence'], 'cc-type'],
@@ -2515,7 +2515,7 @@ NPARC.n4 = {
         ['Peut-on supprimer un complément circonstanciel ?', 'oui, en général', 'Il est souvent supprimable et déplaçable.', ['oui, en général', 'jamais'], 'cc-repere'],
         ['Quel mot introduit une cause ?', 'car', '<i>car</i> : la raison.', ['car', 'donc', 'mais'], 'connecteurs']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Les connecteurs logiques » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les connecteurs logiques » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Il a neigé toute la nuit, <b>si bien que</b> les routes sont fermées.</i></li><li><i>Les routes sont fermées <b>parce qu’</b>il a neigé toute la nuit.</i></li></ul>', regle: '<ul><li>Les deux phrases disent la même chose, mais l’ordre est inversé.</li><li>La <b>conséquence</b> peut être exprimée par une <b>subordonnée</b> (<i>si bien que, de sorte que, si… que, tellement… que</i>).</li><li>Elle peut aussi l’être par un <b>connecteur</b> (<i>donc, c’est pourquoi, par conséquent</i>).</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Reformuler avec donc', consigne: 'Récris la phrase en exprimant la conséquence avec <i>donc</i>.', err: 'cc-type',
@@ -2548,7 +2548,7 @@ NPARC.n4 = {
     }, {
       id: '4-P3', titre: 'Complétive, interrogative indirecte', sub: 'Remplacer la subordonnée par <i>cela</i> ; transformer une question directe en question indirecte.', notions: ['P16', 'P18', 'P20'],
       bases: {
-        cours: '<p>Une phrase complexe contient plusieurs verbes conjugués, donc plusieurs <b>propositions</b>. La <b>subordonnée</b> dépend de la <b>principale</b> : si on la supprime, la principale reste.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Je sais que tu viendras.</i></p><ol><li>Deux verbes conjugués : <i>sais</i> et <i>viendras</i>. Deux propositions.</li><li><i>que tu viendras</i> commence par <i>que</i> et dépend de <i>Je sais</i>.</li><li>Je peux la remplacer par <em class="fx">cela</em> : <i>Je sais cela.</i> C’est une complétive.</li></ol></div>',
+        cours: '<p>Une phrase complexe contient plusieurs verbes conjugués, donc plusieurs <b>propositions</b>. La <b>subordonnée</b> dépend de la <b>principale</b> : si on la supprime, la principale reste.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Je sais que tu viendras.</i></p><ol><li>Deux verbes conjugués : <i>sais</i> et <i>viendras</i>. Deux propositions.</li><li><i>que tu viendras</i> commence par <i>que</i> et dépend de <i>Je sais</i>.</li><li>Je peux la remplacer par <em class="fx">cela</em> : <i>Je sais cela.</i> C’est une complétive.</li></ol></div>',
         items: [
           ['Combien de verbes conjugués dans <i>Je crois que tu mens.</i> ?', '2', '<i>crois</i>, <i>mens</i>.', ['1', '2', '3'], 'propositions'],
           ['<i>Je veux que tu restes.</i> On peut dire :', 'Je veux cela.', '<i>que tu restes</i> = <i>cela</i>.', ['Je veux cela.', 'Je cela veux.'], 'completive'],
@@ -2575,7 +2575,7 @@ NPARC.n4 = {
         ['<i>Le chat qui dort est à moi.</i> <i>qui dort</i> est…', 'une relative', '<i>qui</i> reprend <i>le chat</i>.', ['une relative', 'une principale'], 'relative'],
         ['<i>Il sort parce qu’il fait beau.</i> La principale est…', 'Il sort', 'On peut supprimer <i>parce qu’il fait beau</i>.', ['Il sort', 'parce qu’il fait beau'], 'propositions']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Les propositions — crochets » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les propositions — crochets » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>J’espère <b>que tu viendras</b>.</i> → <i>J’espère <b>cela</b>.</i></li><li><i>« <b>Viendras-tu ?</b> » demande-t-il.</i> → <i>Il demande <b>si tu viendras</b>.</i></li><li><i>Le film <b>que tu as choisi</b> est long.</i></li></ul>', regle: '<ul><li>La <b>complétive</b> commence par la conjonction <i>que</i> et complète le verbe : on la <b>remplace par <i>cela</i></b>.</li><li>L’<b>interrogative indirecte</b> rapporte une question <b>sans point d’interrogation</b>.</li><li>La <b>relative</b>, elle, complète un <b>nom</b> (l’antécédent).</li></ul>' },
       manip: [
         { kind: 'choice', titre: 'Remplacer par cela', consigne: 'Essaie de remplacer la subordonnée par <i>cela</i>. Si c’est possible, c’est une complétive ; si elle complète un nom, c’est une relative.', err: 'completive',
@@ -2610,7 +2610,7 @@ NPARC.n4 = {
     }, {
       id: '4-P4', titre: 'Discours indirect et concordance des temps', sub: 'Passer du discours direct au discours indirect : changer les personnes, les temps et les indicateurs de temps.', notions: ['P27'],
       bases: {
-        cours: '<p>Au <b>discours direct</b>, on cite les paroles exactes, entre guillemets. Au <b>discours indirect</b>, on les rapporte avec <i>que</i>, sans guillemets : les pronoms changent.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Léa dit : « Je suis fatiguée. »</i></p><ol><li>J’enlève les deux-points et les guillemets ; j’ajoute <i>que</i> : <i>Léa dit que…</i></li><li>Qui est <i>je</i> ? Léa. Donc <i>je</i> devient <em class="fx">elle</em>.</li><li><i>Léa dit qu’elle est fatiguée.</i></li></ol></div>',
+        cours: '<p>Au <b>discours direct</b>, on cite les paroles exactes, entre guillemets. Au <b>discours indirect</b>, on les rapporte avec <i>que</i>, sans guillemets : les pronoms changent.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Léa dit : « Je suis fatiguée. »</i></p><ol><li>J’enlève les deux-points et les guillemets ; j’ajoute <i>que</i> : <i>Léa dit que…</i></li><li>Qui est <i>je</i> ? Léa. Donc <i>je</i> devient <em class="fx">elle</em>.</li><li><i>Léa dit qu’elle est fatiguée.</i></li></ol></div>',
         items: [
           ['<i>Tom dit : « J’ai faim. »</i> → <i>Tom dit ___ a faim.</i>', 'qu’il', '<i>je</i> = Tom : <i>il</i>.', ['que je', 'qu’il', 'que tu'], 'discours-indirect'],
           ['Au discours indirect, on garde les guillemets ?', 'non', 'Plus de guillemets ni de deux-points.', ['oui', 'non'], 'discours-indirect'],
@@ -2637,7 +2637,7 @@ NPARC.n4 = {
         ['Dans une lettre, <i>demain</i> dépend…', 'du moment où l’on écrit', 'C’est un indicateur lié à la situation d’énonciation.', ['du moment où l’on écrit', 'd’une date du récit'], 'enonciation'],
         ['<i>Je finissais</i> est à…', 'l’imparfait', 'Terminaison <i>-ais</i>.', ['l’imparfait', 'le passé simple', 'le futur'], 'temps-forme']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Le discours rapporté » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Le discours rapporté » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Il a dit : « <b>Je pars demain</b>. »</i></li><li><i>Il a dit <b>qu’il partait le lendemain</b>.</i></li></ul>', regle: '<ul><li>Quand le verbe introducteur est <b>au passé</b>, les temps reculent d’un cran : c’est la <b>concordance des temps</b>.</li><li>Les <b>indicateurs de temps et de lieu</b> changent aussi, car on n’est plus dans la situation de celui qui parle.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Les temps reculent', consigne: 'Le verbe introducteur est au passé. Glisse sur chaque temps du discours direct le temps qu’il prend au discours indirect.', labels: ['imparfait', 'plus-que-parfait', 'conditionnel présent', 'ne change pas'], err: 'discours-indirect',
@@ -2674,7 +2674,7 @@ NPARC.n4 = {
     { dom: 'V', steps: [{
       id: '4-V1', titre: 'Conditionnel passé, subjonctif passé, modes impersonnels', sub: 'Former les temps composés du conditionnel et du subjonctif ; reconnaitre infinitif, participe et gérondif.', notions: ['V10', 'V12', 'V14'],
       bases: {
-        cours: '<p>Un <b>temps composé</b> se forme avec l’auxiliaire <i>avoir</i> ou <i>être</i> + le participe passé. Le temps de l’auxiliaire donne le nom du temps composé.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>j’aurais mangé</i></p><ol><li>L’auxiliaire est <i>aurais</i> : c’est <i>avoir</i> au conditionnel présent.</li><li>Le participe passé est <i>mangé</i>.</li><li>Auxiliaire au conditionnel + participe : <em class="fx">conditionnel passé</em>.</li></ol></div>',
+        cours: '<p>Un <b>temps composé</b> se forme avec l’auxiliaire <i>avoir</i> ou <i>être</i> + le participe passé. Le temps de l’auxiliaire donne le nom du temps composé.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>j’aurais mangé</i></p><ol><li>L’auxiliaire est <i>aurais</i> : c’est <i>avoir</i> au conditionnel présent.</li><li>Le participe passé est <i>mangé</i>.</li><li>Auxiliaire au conditionnel + participe : <em class="fx">conditionnel passé</em>.</li></ol></div>',
         items: [
           ['<i>j’aurais</i> est le verbe <i>avoir</i> au…', 'conditionnel présent', 'Terminaison <i>-ais</i> sur le radical du futur <i>aur-</i>.', ['futur', 'conditionnel présent', 'imparfait'], 'cond-passe'],
           ['<i>que tu aies</i> est le verbe <i>avoir</i> au…', 'subjonctif présent', 'Après <i>que</i> : subjonctif.', ['indicatif présent', 'subjonctif présent'], 'subj-forme'],
@@ -2701,7 +2701,7 @@ NPARC.n4 = {
         ['<i>Il faut que tu ___.</i> (venir)', 'viennes', 'Subjonctif présent.', ['viens', 'viennes'], 'subj-forme'],
         ['<i>j’avais chanté</i> est au…', 'plus-que-parfait', 'Auxiliaire à l’imparfait + participe.', ['passé composé', 'plus-que-parfait'], 'temps-compose']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Conjugaison des modes » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Conjugaison des modes » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>je mangerais</i> → <i>j’<b>aurais</b> mangé</i></li><li><i>que je mange</i> → <i>que j’<b>aie</b> mangé</i></li><li><i>manger</i> · <i>mangeant</i> · <i>en mangeant</i> · <i>mangé</i></li></ul>', regle: '<ul><li>Le <b>conditionnel passé</b> et le <b>subjonctif passé</b> se forment avec l’auxiliaire au <b>conditionnel présent</b> ou au <b>subjonctif présent</b>.</li><li>L’infinitif, le participe et le gérondif sont des <b>modes impersonnels</b> : ils ne changent pas selon la personne.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Du présent au passé', consigne: 'Mets le verbe au temps composé correspondant (même mode).', err: 'cond-passe',
@@ -2734,7 +2734,7 @@ NPARC.n4 = {
     }, {
       id: '4-V2', titre: 'Emplois du conditionnel et du subjonctif', sub: 'Trouver ce qu’exprime le conditionnel (hypothèse, futur dans le passé, politesse, information non vérifiée) ; savoir quand employer le subjonctif.', notions: ['V18', 'V20'],
       bases: {
-        cours: '<p>Le <b>conditionnel</b> sert à parler de ce qui est <b>imaginé</b> ou <b>pas certain</b>. Le <b>subjonctif</b> sert après des verbes de <b>souhait, d’ordre ou de doute</b>, et après certaines conjonctions.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Si j’étais riche, j’___ (acheter) une maison.</i></p><ol><li>Je repère <i>si</i> + imparfait : <i>si j’étais</i>.</li><li>La suite est une hypothèse : on met le conditionnel.</li><li><em class="fx">si + imparfait → conditionnel</em> : <i>j’achèterais</i>. Jamais de conditionnel après <i>si</i>.</li></ol></div>',
+        cours: '<p>Le <b>conditionnel</b> sert à parler de ce qui est <b>imaginé</b> ou <b>pas certain</b>. Le <b>subjonctif</b> sert après des verbes de <b>souhait, d’ordre ou de doute</b>, et après certaines conjonctions.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Si j’étais riche, j’___ (acheter) une maison.</i></p><ol><li>Je repère <i>si</i> + imparfait : <i>si j’étais</i>.</li><li>La suite est une hypothèse : on met le conditionnel.</li><li><em class="fx">si + imparfait → conditionnel</em> : <i>j’achèterais</i>. Jamais de conditionnel après <i>si</i>.</li></ol></div>',
         items: [
           ['<i>Si j’___ le temps, je viendrais.</i>', 'avais', 'Après <i>si</i> : imparfait, jamais le conditionnel.', ['aurais', 'avais'], 'cond-futur'],
           ['<i>Je voudrais un verre d’eau.</i> Le conditionnel exprime…', 'la politesse', 'Il adoucit la demande.', ['la politesse', 'un ordre'], 'emplois-modes'],
@@ -2761,7 +2761,7 @@ NPARC.n4 = {
         ['<i>Il faut que nous ___.</i> (partir)', 'partions', 'Subjonctif présent.', ['partons', 'partions'], 'subj-forme'],
         ['Le subjonctif s’emploie souvent après…', 'que', '<i>il faut que, je veux que</i>.', ['que', 'si', 'quand'], 'subj-forme']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Futur ou conditionnel ? » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Futur ou conditionnel ? » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Je <b>crois</b> qu’il <b>viendra</b>.</i> · <i>Je <b>doute</b> qu’il <b>vienne</b>.</i></li><li><i>Il <b>dit</b> qu’il <b>viendra</b>.</i> · <i>Il <b>disait</b> qu’il <b>viendrait</b>.</i></li></ul>', regle: '<ul><li>Le mode dépend du sens : ce qui est <b>certain</b> se met à l’<b>indicatif</b>, ce qui est <b>souhaité ou douteux</b> au <b>subjonctif</b>.</li><li>Le <b>conditionnel</b> exprime l’<b>imaginaire</b>, l’<b>incertain</b>, la <b>politesse</b>, ou le <b>futur vu du passé</b>.</li></ul>' },
       manip: [
         { kind: 'essai', titre: 'Remplacer par je veux que ou je sais que', consigne: 'Essaie de remplacer le verbe principal par <i>je veux que</i> ou <i>je sais que</i> selon le cas, puis choisis le mode.', err: 'emplois-modes',
@@ -2794,7 +2794,7 @@ NPARC.n4 = {
     }, {
       id: '4-V3', titre: 'Aspect ; construire la voix passive', sub: 'Voir si l’action est en cours ou terminée ; passer de la voix active à la voix passive à tous les temps.', notions: ['V19', 'V21'],
       bases: {
-        cours: '<p>Un verbe ne dit pas seulement <b>quand</b> se passe l’action : il dit aussi si elle est <b>en cours</b> ou <b>terminée</b>. C’est l’<b>aspect</b>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Je mange.</i> / <i>J’ai mangé.</i></p><ol><li><i>Je mange</i> : l’action est en train de se faire.</li><li><i>J’ai mangé</i> : l’action est finie, j’ai le ventre plein.</li><li>Le <em class="fx">temps composé</em> montre l’action <b>accomplie</b> (terminée).</li></ol></div>',
+        cours: '<p>Un verbe ne dit pas seulement <b>quand</b> se passe l’action : il dit aussi si elle est <b>en cours</b> ou <b>terminée</b>. C’est l’<b>aspect</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Je mange.</i> / <i>J’ai mangé.</i></p><ol><li><i>Je mange</i> : l’action est en train de se faire.</li><li><i>J’ai mangé</i> : l’action est finie, j’ai le ventre plein.</li><li>Le <em class="fx">temps composé</em> montre l’action <b>accomplie</b> (terminée).</li></ol></div>',
         items: [
           ['<i>Elle a fini ses devoirs.</i> L’action est…', 'terminée', 'Temps composé : action accomplie.', ['en cours', 'terminée'], 'aspect'],
           ['<i>Elle finit ses devoirs.</i> L’action est…', 'en cours', 'Temps simple : action en train de se faire.', ['en cours', 'terminée'], 'aspect'],
@@ -2821,7 +2821,7 @@ NPARC.n4 = {
         ['<i>j’ai couru</i> est au…', 'passé composé', 'Auxiliaire au présent + participe.', ['passé composé', 'imparfait'], 'temps-compose'],
         ['<i>Les portes sont ___ à 8 h.</i>', 'ouvertes', 'Accord avec <i>les portes</i>.', ['ouvert', 'ouverts', 'ouvertes'], 'pp-etre']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Voix active et voix passive » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Voix active et voix passive » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Le vent <b>arrache</b> les tuiles.</i> → <i>Les tuiles <b>sont arrachées</b> par le vent.</i></li><li><i>Le vent <b>a arraché</b> les tuiles.</i> → <i>Les tuiles <b>ont été arrachées</b> par le vent.</i></li></ul>', regle: '<ul><li>À la voix passive, le <b>COD devient sujet</b>, le <b>sujet devient complément d’agent</b>.</li><li>Le verbe <i>être</i> prend le <b>temps du verbe actif</b>, puis on ajoute le <b>participe passé</b>, accordé avec le nouveau sujet.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Passer à la voix passive', consigne: 'Récris la phrase à la voix passive, au même temps.', err: 'voix-passive',
@@ -2857,7 +2857,7 @@ NPARC.n4 = {
     { dom: 'G', steps: [{
       id: '4-G1', titre: 'Apposition ; degrés de l’adjectif', sub: 'Distinguer l’apposition de l’épithète et du complément du nom ; former le comparatif et le superlatif.', notions: ['G05', 'G06'],
       bases: {
-        cours: '<p>Un <b>adjectif épithète</b> est collé au nom : <i>un chat <b>noir</b></i>. Un groupe <b>apposé</b> est séparé du nom par une <b>virgule</b> et désigne la même chose que lui.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Mon voisin, grand sportif, court chaque matin.</i></p><ol><li>Le groupe <i>grand sportif</i> est entre virgules.</li><li>Mon voisin <b>est</b> un grand sportif : les deux désignent la même personne.</li><li>C’est une <em class="fx">apposition</em>. On peut la supprimer : <i>Mon voisin court chaque matin.</i></li></ol></div>',
+        cours: '<p>Un <b>adjectif épithète</b> est collé au nom : <i>un chat <b>noir</b></i>. Un groupe <b>apposé</b> est séparé du nom par une <b>virgule</b> et désigne la même chose que lui.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Mon voisin, grand sportif, court chaque matin.</i></p><ol><li>Le groupe <i>grand sportif</i> est entre virgules.</li><li>Mon voisin <b>est</b> un grand sportif : les deux désignent la même personne.</li><li>C’est une <em class="fx">apposition</em>. On peut la supprimer : <i>Mon voisin court chaque matin.</i></li></ol></div>',
         items: [
           ['<i>Une robe rouge.</i> <i>rouge</i> est…', 'épithète', 'Collé au nom, sans virgule.', ['épithète', 'apposé'], 'apposition'],
           ['<i>Fatigué, Paul s’assoit.</i> <i>Fatigué</i> est…', 'apposé', 'Séparé par une virgule, il se rapporte à <i>Paul</i>.', ['épithète', 'apposé'], 'apposition'],
@@ -2884,7 +2884,7 @@ NPARC.n4 = {
         ['Dans <i>Ce vélo est neuf.</i>, <i>neuf</i> est…', 'attribut du sujet', 'Relié au sujet par <i>être</i>.', ['épithète', 'attribut du sujet'], 'attribut'],
         ['Dans <i>la porte du garage</i>, <i>du garage</i> est…', 'complément du nom', 'Il complète le nom <i>porte</i>.', ['complément du nom', 'COD'], 'expansion']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Les fonctions grammaticales » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les fonctions grammaticales » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Le <b>vieux</b> marin raconte.</i></li><li><i>Le marin, <b>vieil homme bavard</b>, raconte.</i></li><li><i><b>Épuisé</b>, le marin s’endort.</i></li></ul>', regle: '<ul><li>Le groupe <b>apposé</b> est détaché par une virgule ; on peut souvent le <b>déplacer</b> et le <b>supprimer</b>.</li><li>Il apporte une précision sur le nom, comme une parenthèse.</li><li>On peut mettre <b><i>être</i></b> entre les deux : <i>le marin <b>est</b> un vieil homme</i>.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Épithète, apposition ou complément du nom ?', consigne: 'Glisse les étiquettes sur chaque groupe.', labels: ['épithète', 'apposition', 'complément du nom'], err: 'apposition',
@@ -2918,7 +2918,7 @@ NPARC.n4 = {
     }, {
       id: '4-G2', titre: 'Pronoms démonstratifs et possessifs ; prépositions et conjonctions', sub: 'Remplacer un GN par <i>celui-ci</i> ou <i>le mien</i> ; distinguer préposition, conjonction de coordination et conjonction de subordination.', notions: ['G08', 'P23', 'P24'],
       bases: {
-        cours: '<p>Un <b>pronom</b> remplace un nom pour éviter de le répéter. Le pronom <b>possessif</b> dit à qui est la chose : <i>le mien</i>. Le pronom <b>démonstratif</b> montre : <i>celui-ci</i>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Ton sac est bleu ; mon sac est rouge.</i></p><ol><li>Je veux éviter de répéter <i>mon sac</i>.</li><li><i>mon sac</i> est masculin singulier et il est à moi.</li><li>Je le remplace par <em class="fx">le mien</em> : <i>Ton sac est bleu ; le mien est rouge.</i></li></ol></div>',
+        cours: '<p>Un <b>pronom</b> remplace un nom pour éviter de le répéter. Le pronom <b>possessif</b> dit à qui est la chose : <i>le mien</i>. Le pronom <b>démonstratif</b> montre : <i>celui-ci</i>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Ton sac est bleu ; mon sac est rouge.</i></p><ol><li>Je veux éviter de répéter <i>mon sac</i>.</li><li><i>mon sac</i> est masculin singulier et il est à moi.</li><li>Je le remplace par <em class="fx">le mien</em> : <i>Ton sac est bleu ; le mien est rouge.</i></li></ol></div>',
         items: [
           ['<i>ma trousse</i> → ', 'la mienne', 'Féminin singulier, à moi.', ['le mien', 'la mienne', 'les miennes'], 'pronoms-demo-poss'],
           ['<i>tes livres</i> → ', 'les tiens', 'Masculin pluriel, à toi.', ['le tien', 'les tiens', 'les tiennes'], 'pronoms-demo-poss'],
@@ -2945,7 +2945,7 @@ NPARC.n4 = {
         ['Quelle liste contient des conjonctions de coordination ?', 'mais, ou, et, donc, or, ni, car', 'Moyen mnémotechnique : <i>Mais où est donc Ornicar ?</i>', ['mais, ou, et, donc, or, ni, car', 'à, de, pour, sans, avec'], 'conj-coord'],
         ['Dans <i>Il part sans son sac.</i>, <i>sans</i> est…', 'une préposition', 'Il introduit le GN <i>son sac</i>.', ['une préposition', 'un adverbe'], 'prep-conj']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Natures de mots » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Natures de mots » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i><b>Mon</b> stylo est cassé ; prête-moi <b>le tien</b>.</i></li><li><i><b>Ce</b> film-ci est drôle ; <b>celui-là</b> est triste.</i></li><li><i>Il sort <b>après</b> le repas.</i> · <i>Il sort <b>après qu’</b>il a mangé.</i> · <i>Il sort, <b>car</b> il fait beau.</i></li></ul>', regle: '<ul><li>Le <b>déterminant</b> est devant un nom ; le <b>pronom</b> remplace le GN entier.</li><li>La <b>préposition</b> introduit un groupe nominal ou un infinitif.</li><li>La <b>conjonction de subordination</b> introduit une proposition subordonnée ; la <b>conjonction de coordination</b> relie deux éléments de même niveau.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Remplacer le GN', consigne: 'Récris la phrase en remplaçant le groupe souligné par un pronom possessif ou démonstratif.', err: 'pronoms-demo-poss',
@@ -2979,7 +2979,7 @@ NPARC.n4 = {
     }, {
       id: '4-G3', titre: 'Participe passé avec avoir ; GN complexe', sub: 'Chercher le COD et sa place pour accorder le participe ; accorder tous les mots d’un GN long ; pluriels et féminins particuliers.', notions: ['G15', 'G10', 'G11'],
       bases: {
-        cours: '<p>Avec <i>avoir</i>, le participe passé <b>ne s’accorde pas avec le sujet</b>. Il s’accorde seulement avec le <b>COD placé avant</b> le verbe.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Les fleurs que j’ai ___ sont fanées.</i> (cueillir)</p><ol><li>J’ai cueilli quoi ? <i>que</i>, qui reprend <i>les fleurs</i> : c’est le COD.</li><li>Il est placé <b>avant</b> le verbe.</li><li>Donc j’accorde avec <i>les fleurs</i> : <em class="fx">cueillies</em>, féminin pluriel.</li></ol></div>',
+        cours: '<p>Avec <i>avoir</i>, le participe passé <b>ne s’accorde pas avec le sujet</b>. Il s’accorde seulement avec le <b>COD placé avant</b> le verbe.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Les fleurs que j’ai ___ sont fanées.</i> (cueillir)</p><ol><li>J’ai cueilli quoi ? <i>que</i>, qui reprend <i>les fleurs</i> : c’est le COD.</li><li>Il est placé <b>avant</b> le verbe.</li><li>Donc j’accorde avec <i>les fleurs</i> : <em class="fx">cueillies</em>, féminin pluriel.</li></ol></div>',
         items: [
           ['<i>Elles ont ___.</i> (chanter)', 'chanté', 'Pas de COD : pas d’accord avec <i>elles</i>.', ['chanté', 'chantées'], 'pp-avoir-sujet'],
           ['<i>J’ai lu ces livres.</i> Le COD est placé…', 'après', '<i>ces livres</i> est après le verbe : pas d’accord.', ['avant', 'après'], 'pp-avoir-cod'],
@@ -3006,7 +3006,7 @@ NPARC.n4 = {
         ['<i>Ils ont ___ une pizza.</i> (manger)', 'mangé', 'COD après : pas d’accord.', ['mangé', 'mangés'], 'pp-avoir-sujet'],
         ['<i>des yeux ___</i> (bleu)', 'bleus', 'Adjectif de couleur simple : accord.', ['bleu', 'bleus'], 'pluriel-fem']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Accords du participe passé — 4ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Accords du participe passé — 4ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>J’ai <b>vu</b> tes sœurs.</i></li><li><i>Tes sœurs, je les ai <b>vues</b>.</i></li><li><i>Les sœurs que j’ai <b>vues</b>…</i></li></ul>', regle: '<ul><li>Avec <b><i>avoir</i></b>, la flèche de l’accord part du participe vers le <b>COD</b>.</li><li>Si le COD est placé <b>avant</b> (pronom <i>le, la, les, l’</i>, relatif <i>que</i>, question), on <b>accorde</b>.</li><li>S’il est après ou s’il n’y en a pas, le participe reste au <b>masculin singulier</b>.</li></ul>' },
       manip: [
         { kind: 'fleche', titre: 'Tracer la flèche de l’accord', consigne: 'Touche le mot qui commande l’accord du participe (ou « Pas d’accord »), puis choisis la forme.',
@@ -3041,7 +3041,7 @@ NPARC.n4 = {
     { dom: 'H', steps: [{
       id: '4-H1', titre: 'Homophones rares', sub: 'Choisir entre <i>quel que</i> et <i>quelque</i>, <i>quoique</i> et <i>quoi que</i>, <i>plutôt</i> et <i>plus tôt</i>, <i>du</i> et <i>dû</i>, <i>davantage</i> et <i>d’avantage</i>.', notions: ['H06'],
       bases: {
-        cours: '<p>Des mots qui se prononcent pareil mais s’écrivent autrement : on les distingue en les <b>remplaçant</b>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Je suis venu ___ que prévu.</i> (plutôt / plus tôt)</p><ol><li>J’essaie de remplacer par <i>plus tard</i> : <i>Je suis venu plus tard que prévu.</i> Ça marche.</li><li>C’est le contraire de <i>plus tard</i> : il s’agit du temps.</li><li>J’écris en deux mots : <em class="fx">plus tôt</em>.</li></ol></div>',
+        cours: '<p>Des mots qui se prononcent pareil mais s’écrivent autrement : on les distingue en les <b>remplaçant</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Je suis venu ___ que prévu.</i> (plutôt / plus tôt)</p><ol><li>J’essaie de remplacer par <i>plus tard</i> : <i>Je suis venu plus tard que prévu.</i> Ça marche.</li><li>C’est le contraire de <i>plus tard</i> : il s’agit du temps.</li><li>J’écris en deux mots : <em class="fx">plus tôt</em>.</li></ol></div>',
         items: [
           ['<i>Il est arrivé ___ que moi.</i>', 'plus tôt', 'On peut dire <i>plus tard que moi</i>.', ['plutôt', 'plus tôt'], 'homo-rares'],
           ['<i>Je préfère ___ le thé.</i>', 'plutôt', 'Préférence : <i>de préférence</i>.', ['plutôt', 'plus tôt'], 'homo-rares'],
@@ -3068,7 +3068,7 @@ NPARC.n4 = {
         ['<i>___ partira-t-il ?</i>', 'Quand', 'Le temps : <i>à quel moment</i>.', ['Quand', 'Quant', 'Qu’en'], 'homo-decomp'],
         ['<i>Je ne sais pas ___ il est.</i>', 'où', 'Le lieu.', ['ou', 'où'], 'homo-decomp']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Homophones — série 5 » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Homophones — série 5 » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i><b>Quoiqu’</b>il pleuve, je sors.</i> = <i>Bien qu’il pleuve…</i></li><li><i><b>Quoi qu’</b>il dise, je sors.</i> = <i>Quelle que soit la chose qu’il dise…</i></li><li><i>Il a <b>davantage</b> d’amis.</i> · <i>Cela n’a rien <b>d’avantageux</b>.</i></li></ul>', regle: '<ul><li>On choisit la bonne forme en la <b>remplaçant</b> : <i>bien que</i> pour <i>quoique</i>, <i>plus tard</i> pour <i>plus tôt</i>, <i>plus</i> pour <i>davantage</i>.</li><li>Si le remplacement fonctionne, on a trouvé.</li></ul>' },
       manip: [
         { kind: 'essai', titre: 'Remplacer pour choisir', consigne: 'Essaie les deux remplacements proposés, puis choisis la forme qui convient.', err: 'homo-rares',
@@ -3096,7 +3096,7 @@ NPARC.n4 = {
     }, {
       id: '4-H2', titre: 'Écrire par l’étymologie', sub: 'Retrouver la racine grecque ou latine pour écrire <i>ph</i>, <i>th</i>, <i>y</i>, <i>h</i> et les lettres muettes.', notions: ['H11'],
       bases: {
-        cours: '<p>Beaucoup de mots français viennent du <b>grec</b> ou du <b>latin</b>. Leur origine explique des lettres étonnantes : <i>ph</i>, <i>th</i>, <i>y</i>, <i>h</i>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>une ___otographie</i> (f ou ph ?)</p><ol><li>Je cherche un mot de la même famille : <i>photo</i>, <i>photocopie</i>.</li><li>La racine grecque <i>phôs, phôtos</i> veut dire « lumière ».</li><li>Les mots grecs s’écrivent souvent avec <em class="fx">ph</em> : <i>photographie</i>.</li></ol></div>',
+        cours: '<p>Beaucoup de mots français viennent du <b>grec</b> ou du <b>latin</b>. Leur origine explique des lettres étonnantes : <i>ph</i>, <i>th</i>, <i>y</i>, <i>h</i>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>une ___otographie</i> (f ou ph ?)</p><ol><li>Je cherche un mot de la même famille : <i>photo</i>, <i>photocopie</i>.</li><li>La racine grecque <i>phôs, phôtos</i> veut dire « lumière ».</li><li>Les mots grecs s’écrivent souvent avec <em class="fx">ph</em> : <i>photographie</i>.</li></ol></div>',
         items: [
           ['Quel mot est bien écrit ?', 'téléphone', 'Grec <i>phônê</i> : la voix.', ['téléfone', 'téléphone'], 'ortho-etym'],
           ['Quel mot est bien écrit ?', 'théâtre', 'Grec <i>theatron</i>.', ['téâtre', 'théâtre'], 'ortho-etym'],
@@ -3123,7 +3123,7 @@ NPARC.n4 = {
         ['<i>géo-</i> veut dire…', 'la terre', '<i>géographie</i>.', ['la terre', 'l’eau'], 'etymologie'],
         ['Le <i>t</i> de <i>chat</i> se justifie par…', 'chaton', 'Un dérivé fait entendre la lettre muette.', ['chaton', 'chant'], 'fin-e']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Les mots venus du grec et du latin » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les mots venus du grec et du latin » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i><b>ph</b>armacie, <b>ph</b>oque, <b>ph</b>rase</i></li><li><i><b>th</b>éâtre, ma<b>th</b>ématiques, ry<b>th</b>me</i></li><li><i>s<b>y</b>mbole, h<b>y</b>giène, c<b>y</b>gne</i></li><li><i>temps → <b>temp</b>orel ; corps → <b>corp</b>orel</i></li></ul>', regle: '<ul><li>Les lettres <i>ph</i>, <i>th</i>, <i>rh</i>, <i>ch</i> (prononcé [k]) et <i>y</i> signalent souvent un mot d’origine <b>grecque</b>.</li><li>Les <b>lettres muettes</b> s’expliquent souvent par le <b>latin</b> : on les retrouve dans un mot savant de la <b>même famille</b>.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Retrouver la racine', consigne: 'Glisse sur chaque mot le sens de sa racine grecque.', labels: ['lumière', 'voix, son', 'eau', 'écrire'], err: 'ortho-etym',
@@ -3157,7 +3157,7 @@ NPARC.n4 = {
     { dom: 'L', steps: [{
       id: '4-L1', titre: 'Dérivation et changement de classe ; néologismes, emprunts', sub: 'Former un mot d’une autre classe avec un suffixe ; retrouver la langue d’origine d’un emprunt ; comprendre comment naissent les mots nouveaux.', notions: ['L01', 'L04'],
       bases: {
-        cours: '<p>Avec un <b>suffixe</b>, on peut changer la <b>classe</b> d’un mot : un adjectif devient un nom, un verbe devient un nom…</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>rapide</i> → ?</p><ol><li><i>rapide</i> est un adjectif.</li><li>J’ajoute le suffixe <i>-ment</i> : <i>rapidement</i>, un adverbe.</li><li>J’ajoute le suffixe <i>-ité</i> : <i>rapidité</i>, un nom. Le <em class="fx">radical</em> reste le même.</li></ol></div>',
+        cours: '<p>Avec un <b>suffixe</b>, on peut changer la <b>classe</b> d’un mot : un adjectif devient un nom, un verbe devient un nom…</p><div class="ex-resolu"><p><b>Exemple.</b> <i>rapide</i> → ?</p><ol><li><i>rapide</i> est un adjectif.</li><li>J’ajoute le suffixe <i>-ment</i> : <i>rapidement</i>, un adverbe.</li><li>J’ajoute le suffixe <i>-ité</i> : <i>rapidité</i>, un nom. Le <em class="fx">radical</em> reste le même.</li></ol></div>',
         items: [
           ['<i>doux</i> → <i>la douceur</i>. On passe d’un adjectif à…', 'un nom', 'Suffixe <i>-eur</i>.', ['un nom', 'un verbe'], 'formation'],
           ['<i>laver</i> → <i>le lavage</i>. On passe d’un verbe à…', 'un nom', 'Suffixe <i>-age</i>.', ['un nom', 'un adjectif'], 'formation'],
@@ -3184,7 +3184,7 @@ NPARC.n4 = {
         ['<i>pomme de terre</i> est un mot…', 'composé', 'Plusieurs mots forment un seul nom.', ['dérivé', 'composé'], 'formation'],
         ['<i>chanteur</i> et <i>chanson</i> sont de la même…', 'famille', 'Même radical <i>chant-</i>.', ['famille', 'classe'], 'formation']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « La formation des mots » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « La formation des mots » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>fort</i> (adjectif) → <i>fortement</i> (adverbe) → <i>fortifier</i> (verbe) → <i>la force</i> (nom)</li><li><i>un sandwich, un yaourt, une algèbre, un chocolat</i></li><li><i>un émoji, un texto, divulgâcher</i></li></ul>', regle: '<ul><li>La <b>dérivation</b> permet de <b>changer la classe</b> d’un mot.</li><li>Le français a <b>emprunté</b> des mots à d’autres langues (anglais, arabe, italien, turc, nahuatl…).</li><li>Il en crée sans cesse de nouveaux : les <b>néologismes</b>.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Changer de classe', consigne: 'Glisse sur chaque mot dérivé sa classe grammaticale.', labels: ['nom', 'verbe', 'adjectif', 'adverbe'], err: 'formation',
@@ -3215,7 +3215,7 @@ NPARC.n4 = {
     }, {
       id: '4-L2', titre: 'Intensité et généralité ; paronymes', sub: 'Ranger les mots du plus faible au plus fort, du plus général au plus précis ; ne pas confondre les mots qui se ressemblent.', notions: ['L10', 'L06'],
       bases: {
-        cours: '<p>Des mots de sens proche n’ont pas la même <b>force</b> : <i>content, heureux, ravi</i>. D’autres vont du plus <b>général</b> au plus <b>précis</b> : <i>animal, chien, caniche</i>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> Ranger <i>énorme, grand, gigantesque</i>.</p><ol><li>Le plus faible : <i>grand</i>.</li><li>Plus fort : <i>énorme</i>.</li><li>Le plus fort : <i>gigantesque</i>. On range par <em class="fx">intensité croissante</em> : <i>grand, énorme, gigantesque</i>.</li></ol></div>',
+        cours: '<p>Des mots de sens proche n’ont pas la même <b>force</b> : <i>content, heureux, ravi</i>. D’autres vont du plus <b>général</b> au plus <b>précis</b> : <i>animal, chien, caniche</i>.</p><div class="ex-resolu"><p><b>Exemple.</b> Ranger <i>énorme, grand, gigantesque</i>.</p><ol><li>Le plus faible : <i>grand</i>.</li><li>Plus fort : <i>énorme</i>.</li><li>Le plus fort : <i>gigantesque</i>. On range par <em class="fx">intensité croissante</em> : <i>grand, énorme, gigantesque</i>.</li></ol></div>',
         items: [
           ['Le plus fort :', 'terrifié', '<i>inquiet &lt; effrayé &lt; terrifié</i>.', ['inquiet', 'effrayé', 'terrifié'], 'intensite'],
           ['Le plus faible :', 'tiède', '<i>tiède &lt; chaud &lt; brulant</i>.', ['tiède', 'chaud', 'brulant'], 'intensite'],
@@ -3242,7 +3242,7 @@ NPARC.n4 = {
         ['<i>avocat</i> (fruit) et <i>avocat</i> (métier) sont…', 'des homonymes', 'Même forme, sens différents.', ['des synonymes', 'des homonymes'], 'homonymes'],
         ['<i>outil</i> est un mot plus général que…', 'marteau', 'Un marteau est un outil.', ['marteau', 'objet'], 'hyper']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Relations entre les mots » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Relations entre les mots » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Il est <b>fatigué</b>. Il est <b>épuisé</b>. Il est <b>exténué</b>.</i></li><li><i>Le volcan entre en <b>éruption</b>.</i> · <i>Les fans font <b>irruption</b> sur scène.</i></li></ul>', regle: '<ul><li>Choisir le mot juste, c’est choisir sa <b>force</b> (intensité) et sa <b>précision</b> (généralité).</li><li>Les <b>paronymes</b> sont des mots presque identiques à l’oral ou à l’écrit, mais de <b>sens différent</b> : on les confond facilement.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Ranger par intensité', consigne: 'Glisse les étiquettes du plus faible (1) au plus fort (4).', labels: ['1', '2', '3', '4'], err: 'intensite',
@@ -3276,7 +3276,7 @@ NPARC.n4 = {
     }, {
       id: '4-L3', titre: 'Niveaux de langue, variation, figures', sub: 'Changer de niveau de langue ; comparer des façons de dire selon les lieux et les époques ; reconnaitre les figures d’insistance et d’atténuation.', notions: ['L12', 'L13', 'L14'],
       bases: {
-        cours: '<p>On ne parle pas de la même façon à un copain, à un professeur ou dans un discours. On change de <b>niveau de langue</b>. Le français change aussi selon les <b>pays</b> et les <b>époques</b>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Je suis crevé.</i></p><ol><li><i>crevé</i>, c’est du langage familier, entre amis.</li><li>En langue courante : <i>Je suis fatigué.</i></li><li>En langue soutenue : <i>Je suis épuisé.</i> Le <em class="fx">sens reste le même</em>, c’est la situation qui change.</li></ol></div>',
+        cours: '<p>On ne parle pas de la même façon à un copain, à un professeur ou dans un discours. On change de <b>niveau de langue</b>. Le français change aussi selon les <b>pays</b> et les <b>époques</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Je suis crevé.</i></p><ol><li><i>crevé</i>, c’est du langage familier, entre amis.</li><li>En langue courante : <i>Je suis fatigué.</i></li><li>En langue soutenue : <i>Je suis épuisé.</i> Le <em class="fx">sens reste le même</em>, c’est la situation qui change.</li></ol></div>',
         items: [
           ['<i>une bagnole</i> :', 'familier', 'Courant : <i>une voiture</i>.', ['familier', 'courant', 'soutenu'], 'niveaux-langue'],
           ['<i>un ouvrage</i> (pour un livre) :', 'soutenu', 'Courant : <i>un livre</i> ; familier : <i>un bouquin</i>.', ['familier', 'courant', 'soutenu'], 'niveaux-langue'],
@@ -3303,7 +3303,7 @@ NPARC.n4 = {
         ['<i>le boulot</i> :', 'familier', 'Courant : <i>le travail</i>.', ['familier', 'courant', 'soutenu'], 'niveaux-langue'],
         ['<i>La lune nous sourit.</i> C’est…', 'une personnification', 'La lune agit comme une personne.', ['une personnification', 'une comparaison'], 'figures']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Figures de style » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Figures de style » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Je t’ai dit cent fois de ranger !</i></li><li><i>Ce n’est pas très malin.</i></li><li><i>Il est parti pour un monde meilleur.</i></li><li><i>Faire la file</i> (Belgique) · <i>faire la queue</i> (France)</li></ul>', regle: '<ul><li>L’<b>hyperbole</b> exagère, la <b>litote</b> dit moins pour suggérer plus, l’<b>euphémisme</b> adoucit une réalité pénible.</li><li>La langue <b>varie</b> selon les lieux, les époques et les situations : aucune façon de dire n’est fautive en soi, elle est <b>adaptée ou non</b>.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Changer de niveau de langue', consigne: 'Récris la phrase en langue courante.', err: 'niveaux-langue',
@@ -3389,7 +3389,7 @@ NPARC.n3 = {
     { dom: 'P', steps: [{
       id: '3-P1', titre: 'Attribut du COD ; pronoms en et y', sub: 'Reconnaitre l’attribut du COD avec le test <i>COD + être + attribut</i> ; remplacer un complément par <i>en</i> ou <i>y</i>.', notions: ['P09', 'G07'],
       bases: {
-        cours: '<p>L’<b>attribut du sujet</b> dit comment est le sujet, avec <i>être</i> : <i>Ce film <b>est</b> ennuyeux.</i> L’<b>attribut du COD</b> dit comment on juge ou on rend le COD : <i>Je trouve ce film ennuyeux.</i></p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Ils ont élu Léa déléguée.</i></p><ol><li>Le COD : ils ont élu qui ? <i>Léa</i>.</li><li>Je teste : <i>Ils ont élu Léa ; Léa <b>est</b> déléguée.</i> Ça marche.</li><li><i>déléguée</i> est donc <em class="fx">attribut du COD</em>.</li></ol></div>',
+        cours: '<p>L’<b>attribut du sujet</b> dit comment est le sujet, avec <i>être</i> : <i>Ce film <b>est</b> ennuyeux.</i> L’<b>attribut du COD</b> dit comment on juge ou on rend le COD : <i>Je trouve ce film ennuyeux.</i></p><div class="ex-resolu"><p><b>Exemple.</b> <i>Ils ont élu Léa déléguée.</i></p><ol><li>Le COD : ils ont élu qui ? <i>Léa</i>.</li><li>Je teste : <i>Ils ont élu Léa ; Léa <b>est</b> déléguée.</i> Ça marche.</li><li><i>déléguée</i> est donc <em class="fx">attribut du COD</em>.</li></ol></div>',
         items: [
           ['<i>Mon frère est malade.</i> <i>malade</i> est…', 'attribut du sujet', 'Relié au sujet par <i>est</i>.', ['attribut du sujet', 'attribut du COD'], 'attribut'],
           ['<i>Je rends ma copie propre.</i> Test : <i>ma copie est propre</i>. <i>propre</i> est…', 'attribut du COD', 'Il dit comment est le COD <i>ma copie</i>.', ['épithète', 'attribut du COD'], 'attribut-cod'],
@@ -3416,7 +3416,7 @@ NPARC.n3 = {
         ['<i>Je parle à mes amis.</i> → <i>Je ___ parle.</i>', 'leur', 'COI de personnes : <i>leur</i>.', ['les', 'leur', 'lui'], 'pronom-compl'],
         ['<i>Il regarde la mer.</i> <i>la mer</i> est…', 'COD', 'Regarde quoi ? sans préposition.', ['COD', 'COI', 'CC de lieu'], 'cod-coi']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Les fonctions grammaticales » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les fonctions grammaticales » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Ce plat est <b>délicieux</b>.</i></li><li><i>Je trouve ce plat <b>délicieux</b>.</i> → <i>Je <b>le</b> trouve délicieux.</i></li><li><i>J’ai gouté un plat <b>délicieux</b>.</i> → <i>Je <b>l’</b>ai gouté.</i></li></ul>', regle: '<ul><li>L’<b>attribut du COD</b> reste quand on remplace le COD par un pronom ; l’<b>épithète</b> disparait avec lui.</li><li>On le vérifie en écrivant <b><i>COD + être + attribut</i></b> : <i>ce plat est délicieux</i>.</li><li>Verbes fréquents : <i>trouver, juger, rendre, croire, nommer, élire, appeler, considérer comme, traiter de</i>.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'COD + être + attribut', consigne: 'Récris la phrase avec <i>que</i> + COD + <i>être</i> + attribut, quand c’est possible.', err: 'attribut-cod',
@@ -3448,7 +3448,7 @@ NPARC.n3 = {
     }, {
       id: '3-P2', titre: 'Tous les compléments circonstanciels', sub: 'Reconnaitre tous les sens des CC ; reformuler la concession avec <i>bien que</i>, la condition avec <i>si</i>, la comparaison avec <i>comme</i>.', notions: ['P13'],
       bases: {
-        cours: '<p>Le <b>complément circonstanciel</b> précise les circonstances : quand, où, comment, pourquoi… On peut en général le <b>déplacer</b> et le <b>supprimer</b>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Malgré la pluie, nous sommes sortis.</i></p><ol><li>Je supprime : <i>Nous sommes sortis.</i> La phrase reste correcte : c’est un CC.</li><li>Je reformule avec <i>bien que</i> : <i>Bien qu’il pleuve, nous sommes sortis.</i></li><li>La pluie aurait dû nous empêcher de sortir : c’est la <em class="fx">concession</em>, une opposition.</li></ol></div>',
+        cours: '<p>Le <b>complément circonstanciel</b> précise les circonstances : quand, où, comment, pourquoi… On peut en général le <b>déplacer</b> et le <b>supprimer</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Malgré la pluie, nous sommes sortis.</i></p><ol><li>Je supprime : <i>Nous sommes sortis.</i> La phrase reste correcte : c’est un CC.</li><li>Je reformule avec <i>bien que</i> : <i>Bien qu’il pleuve, nous sommes sortis.</i></li><li>La pluie aurait dû nous empêcher de sortir : c’est la <em class="fx">concession</em>, une opposition.</li></ol></div>',
         items: [
           ['<i>Demain, je pars.</i> Le CC exprime…', 'le temps', 'Quand ?', ['le temps', 'le lieu'], 'cc-type'],
           ['<i>Il crie de joie.</i> Le CC exprime…', 'la cause', 'Pourquoi crie-t-il ?', ['la cause', 'le but'], 'cc-type'],
@@ -3475,7 +3475,7 @@ NPARC.n3 = {
         ['<i>Pour réussir, il travaille.</i> Le CC exprime…', 'le but', 'Dans quel but ?', ['la cause', 'le but'], 'cc-type'],
         ['<i>Il a tant ri qu’il pleure.</i> La subordonnée exprime…', 'la conséquence', '<i>tant… que</i>.', ['la cause', 'la conséquence'], 'cc-type']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Les connecteurs logiques » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les connecteurs logiques » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i><b>Malgré le froid</b>, il se baigne.</i> = <i><b>Bien qu’il fasse froid</b>, il se baigne.</i></li><li><i><b>En cas de pluie</b>, le match sera reporté.</i> = <i><b>S’il pleut</b>, le match sera reporté.</i></li><li><i>Il chante <b>comme un rossignol</b>.</i></li></ul>', regle: '<ul><li>Un même sens peut être exprimé par un <b>groupe nominal</b>, un <b>infinitif</b>, un <b>gérondif</b> ou une <b>subordonnée</b>.</li><li>Pour trouver le sens, on <b>reformule</b> : <i>bien que</i> pour la <b>concession</b>, <i>si</i> pour la <b>condition</b>, <i>comme</i> pour la <b>comparaison</b>.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Le sens des CC', consigne: 'Glisse les étiquettes sur chaque complément circonstanciel.', labels: ['concession', 'condition', 'comparaison', 'cause'], err: 'cc-type',
@@ -3508,7 +3508,7 @@ NPARC.n3 = {
     }, {
       id: '3-P3', titre: 'Fonction des subordonnées ; infinitive et participiale', sub: 'Donner la fonction d’une subordonnée et du pronom relatif ; reconnaitre l’infinitive et la participiale à leur sujet propre.', notions: ['P17', 'P19', 'P21'],
       bases: {
-        cours: '<p>Chaque subordonnée a une <b>fonction</b>, comme un groupe de mots : on la trouve en la <b>remplaçant</b> par un mot simple.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Je sais que tu viendras.</i></p><ol><li>Je remplace la subordonnée par <i>cela</i> : <i>Je sais cela.</i></li><li><i>cela</i> est le COD de <i>sais</i>.</li><li>La subordonnée complétive est donc <em class="fx">COD du verbe</em> <i>sais</i>.</li></ol></div>',
+        cours: '<p>Chaque subordonnée a une <b>fonction</b>, comme un groupe de mots : on la trouve en la <b>remplaçant</b> par un mot simple.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Je sais que tu viendras.</i></p><ol><li>Je remplace la subordonnée par <i>cela</i> : <i>Je sais cela.</i></li><li><i>cela</i> est le COD de <i>sais</i>.</li><li>La subordonnée complétive est donc <em class="fx">COD du verbe</em> <i>sais</i>.</li></ol></div>',
         items: [
           ['<i>Je crois qu’il ment.</i> → <i>Je crois cela.</i> La subordonnée est…', 'COD', '<i>cela</i> est COD.', ['sujet', 'COD', 'CC'], 'fonction-sub'],
           ['<i>Quand il pleut, je lis.</i> → <i>Le dimanche, je lis.</i> La subordonnée est…', 'CC de temps', 'Elle se déplace et se supprime.', ['COD', 'CC de temps'], 'fonction-sub'],
@@ -3535,7 +3535,7 @@ NPARC.n3 = {
         ['<i>Il demande où tu vas.</i> La subordonnée est…', 'interrogative indirecte', 'Une question rapportée.', ['relative', 'interrogative indirecte'], 'interro-indirecte'],
         ['Combien de propositions dans <i>Je lis pendant qu’il dort.</i> ?', '2', 'Deux verbes conjugués.', ['1', '2'], 'propositions']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Analyser les propositions » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Analyser les propositions » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>J’entends <b>que les oiseaux chantent</b>.</i> · <i>J’entends <b>les oiseaux chanter</b>.</i></li><li><i><b>Quand le soleil fut couché</b>, nous rentrâmes.</i> · <i><b>Le soleil couché</b>, nous rentrâmes.</i></li></ul>', regle: '<ul><li>La <b>subordonnée infinitive</b> (<i>les oiseaux chanter</i>) et la <b>participiale</b> (<i>le soleil couché</i>) ont un <b>verbe non conjugué</b>.</li><li>Elles ont un <b>sujet propre</b>, différent de celui de la principale.</li><li>On peut les remplacer par une <b>subordonnée conjonctive</b>.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Fonction de la subordonnée', consigne: 'Glisse sur chaque subordonnée sa fonction.', labels: ['COD', 'CC', 'complément de l’antécédent', 'sujet'], err: 'fonction-sub',
@@ -3567,7 +3567,7 @@ NPARC.n3 = {
     }, {
       id: '3-P4', titre: 'Discours indirect libre ; modalisation', sub: 'Repérer le discours indirect libre, mélange d’indirect et de direct ; repérer les mots qui disent le degré de certitude de celui qui parle.', notions: ['P28', 'P31'],
       bases: {
-        cours: '<p>On peut rapporter les paroles ou les pensées d’un personnage de trois façons : au <b>discours direct</b>, au <b>discours indirect</b>, au <b>discours indirect libre</b>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Elle ouvrit la lettre. Quelle surprise ! Il revenait enfin !</i></p><ol><li>Pas de guillemets, pas de verbe introducteur comme <i>elle pensa que</i> : ce n’est ni du direct ni de l’indirect.</li><li>Mais on entend la pensée du personnage : exclamations, <i>enfin</i>.</li><li>Les temps et la personne sont ceux du récit (<i>il revenait</i>) : c’est le <em class="fx">discours indirect libre</em>.</li></ol></div>',
+        cours: '<p>On peut rapporter les paroles ou les pensées d’un personnage de trois façons : au <b>discours direct</b>, au <b>discours indirect</b>, au <b>discours indirect libre</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Elle ouvrit la lettre. Quelle surprise ! Il revenait enfin !</i></p><ol><li>Pas de guillemets, pas de verbe introducteur comme <i>elle pensa que</i> : ce n’est ni du direct ni de l’indirect.</li><li>Mais on entend la pensée du personnage : exclamations, <i>enfin</i>.</li><li>Les temps et la personne sont ceux du récit (<i>il revenait</i>) : c’est le <em class="fx">discours indirect libre</em>.</li></ol></div>',
         items: [
           ['<i>Il dit : « Je pars. »</i> est au discours…', 'direct', 'Guillemets.', ['direct', 'indirect', 'indirect libre'], 'dil'],
           ['<i>Il dit qu’il part.</i> est au discours…', 'indirect', 'Verbe introducteur + <i>que</i>.', ['direct', 'indirect', 'indirect libre'], 'dil'],
@@ -3594,7 +3594,7 @@ NPARC.n3 = {
         ['<i>Le voleur serait en fuite.</i> Le conditionnel exprime…', 'une information non vérifiée', 'Le journaliste ne garantit pas le fait.', ['une information non vérifiée', 'un futur'], 'emplois-modes'],
         ['Dans une lettre, <i>maintenant</i> renvoie au moment…', 'où l’on écrit', 'Indicateur lié à l’énonciation.', ['où l’on écrit', 'du récit'], 'enonciation']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Le discours rapporté » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Le discours rapporté » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Il pensa : « <b>Je</b> partirai <b>demain</b> ! »</i></li><li><i>Il pensa qu’<b>il</b> partirait <b>le lendemain</b>.</i></li><li><i>Il regarda le ciel. <b>Il</b> partirait <b>demain</b> !</i></li></ul>', regle: '<ul><li>Le <b>discours indirect libre</b> garde la <b>personne et les temps du récit</b> (comme l’indirect).</li><li>Il garde aussi les <b>exclamations, les questions et les indicateurs</b> du personnage (comme le direct), <b>sans verbe introducteur</b>.</li><li>Il fait entendre la <b>voix intérieure</b> du personnage.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Direct, indirect ou indirect libre ?', consigne: 'Glisse les étiquettes sur chaque passage.', labels: ['direct', 'indirect', 'indirect libre'], err: 'dil',
@@ -3626,7 +3626,7 @@ NPARC.n3 = {
     { dom: 'V', steps: [{
       id: '3-V1', titre: 'Subjonctif imparfait et plus-que-parfait ; tous les modes', sub: 'Reconnaitre le subjonctif imparfait et plus-que-parfait dans un texte littéraire ; identifier le mode et le temps de n’importe quelle forme.', notions: ['V13', 'V01'],
       bases: {
-        cours: '<p>Une forme verbale se découpe : <b>radical</b> + <b>marque de temps</b> + <b>marque de personne</b>. Le verbe a plusieurs <b>modes</b> : indicatif, subjonctif, conditionnel, impératif, et les modes impersonnels.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>nous chanterions</i></p><ol><li>Le radical : <i>chant-</i>.</li><li>La marque de temps : <i>-er-</i> (du futur) + <i>-i-</i> (de l’imparfait).</li><li>La marque de personne : <i>-ons</i>. Futur + imparfait = <em class="fx">conditionnel présent</em>.</li></ol></div>',
+        cours: '<p>Une forme verbale se découpe : <b>radical</b> + <b>marque de temps</b> + <b>marque de personne</b>. Le verbe a plusieurs <b>modes</b> : indicatif, subjonctif, conditionnel, impératif, et les modes impersonnels.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>nous chanterions</i></p><ol><li>Le radical : <i>chant-</i>.</li><li>La marque de temps : <i>-er-</i> (du futur) + <i>-i-</i> (de l’imparfait).</li><li>La marque de personne : <i>-ons</i>. Futur + imparfait = <em class="fx">conditionnel présent</em>.</li></ol></div>',
         items: [
           ['<i>chantez !</i> est à…', 'l’impératif', 'Un ordre, sans sujet.', ['l’indicatif', 'l’impératif'], 'temps-forme'],
           ['<i>que je chante</i> est au…', 'subjonctif', 'Après <i>que</i>.', ['subjonctif', 'conditionnel'], 'temps-forme'],
@@ -3653,7 +3653,7 @@ NPARC.n3 = {
         ['<i>que nous ayons fini</i> est au…', 'subjonctif passé', 'Auxiliaire au subjonctif + participe.', ['subjonctif passé', 'passé composé'], 'subj-forme'],
         ['<i>en lisant</i> est…', 'un gérondif', '<i>en</i> + participe présent.', ['un participe', 'un gérondif'], 'modes-impersonnels']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Conjugaison des modes » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Conjugaison des modes » dans les Entrainements.',
       observer: { obs: '<p>Compare, dans un texte littéraire.</p><ul><li><i>Il <b>fut</b> heureux.</i> (passé simple) · <i>Il fallait qu’il <b>fût</b> heureux.</i> (subjonctif imparfait)</li><li><i>Il <b>chanta</b>.</i> · <i>Je voulais qu’il <b>chantât</b>.</i></li><li><i>Il <b>eut</b> fini.</i> (passé antérieur) · <i>Il <b>eût</b> fallu partir.</i> (subjonctif plus-que-parfait)</li></ul>', regle: '<ul><li>Le <b>subjonctif imparfait</b> se forme sur le <b>passé simple</b>.</li><li>On reconnait la 3ᵉ personne du singulier à son <b>accent circonflexe</b> (<i>fût, eût, chantât, vînt</i>) et les autres personnes à <b><i>-ss-</i></b> (<i>que nous chantassions</i>).</li><li>Il appartient à la langue <b>soutenue et littéraire</b> ; on le remplace aujourd’hui par le subjonctif présent.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Mode et temps', consigne: 'Glisse les étiquettes sur chaque forme verbale.', labels: ['indicatif passé simple', 'subjonctif imparfait', 'conditionnel présent', 'subjonctif présent'], err: 'subj-imparfait',
@@ -3686,7 +3686,7 @@ NPARC.n3 = {
     }, {
       id: '3-V2', titre: 'Subjonctif après conjonction ; aspect', sub: 'Choisir le mode après chaque conjonction ; distinguer action bornée et non bornée, accomplie et non accomplie.', notions: ['V20', 'V19'],
       bases: {
-        cours: '<p>Après certaines <b>conjonctions</b>, on met toujours le <b>subjonctif</b> : <i>bien que, pour que, afin que, avant que, sans que, à moins que</i>. Après d’autres, l’<b>indicatif</b> : <i>parce que, quand, pendant que, après que</i>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Je t’appelle pour que tu ___ (venir).</i></p><ol><li>Je repère la conjonction : <i>pour que</i>.</li><li>Elle exprime le but, quelque chose de seulement souhaité.</li><li>Donc <em class="fx">subjonctif</em> : <i>pour que tu viennes</i>.</li></ol></div>',
+        cours: '<p>Après certaines <b>conjonctions</b>, on met toujours le <b>subjonctif</b> : <i>bien que, pour que, afin que, avant que, sans que, à moins que</i>. Après d’autres, l’<b>indicatif</b> : <i>parce que, quand, pendant que, après que</i>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Je t’appelle pour que tu ___ (venir).</i></p><ol><li>Je repère la conjonction : <i>pour que</i>.</li><li>Elle exprime le but, quelque chose de seulement souhaité.</li><li>Donc <em class="fx">subjonctif</em> : <i>pour que tu viennes</i>.</li></ol></div>',
         items: [
           ['<i>Bien qu’il ___ froid, je sors.</i>', 'fasse', '<i>bien que</i> + subjonctif.', ['fait', 'fasse'], 'emplois-modes'],
           ['<i>Parce qu’il ___ froid, je reste.</i>', 'fait', '<i>parce que</i> + indicatif.', ['fait', 'fasse'], 'emplois-modes'],
@@ -3713,7 +3713,7 @@ NPARC.n3 = {
         ['<i>Il a fini.</i> L’action est…', 'accomplie', 'Temps composé : action terminée.', ['accomplie', 'non accomplie'], 'aspect'],
         ['<i>Il dormait quand on sonna.</i> <i>dormait</i> est…', 'l’arrière-plan', 'Imparfait : action longue en arrière-plan.', ['le premier plan', 'l’arrière-plan'], 'ps-imparfait']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Temps et valeurs » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Temps et valeurs » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Il est parti <b>parce qu’</b>il <b>était</b> fatigué.</i> · <i>Il est parti <b>bien qu’</b>il <b>soit</b> en forme.</i></li><li><i>Il <b>nageait</b> dans le lac.</i> · <i>Il <b>nagea</b> jusqu’à l’ile.</i></li></ul>', regle: '<ul><li>Les conjonctions qui présentent un fait comme <b>réel</b> (cause, temps) sont suivies de l’<b>indicatif</b>.</li><li>Celles qui présentent un fait comme <b>envisagé</b> (but, concession, condition, crainte, antériorité) sont suivies du <b>subjonctif</b>.</li><li>L’<b>aspect</b> dit si l’action est vue avec ses limites (<b>bornée</b>) ou dans son déroulement (<b>non bornée</b>).</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Indicatif ou subjonctif ?', consigne: 'Glisse sur chaque conjonction le mode qui la suit.', labels: ['indicatif', 'subjonctif'], err: 'emplois-modes',
@@ -3747,7 +3747,7 @@ NPARC.n3 = {
     }, {
       id: '3-V3', titre: 'Voix passive : effets de sens ; réécriture du brevet', sub: 'Comprendre pourquoi un auteur choisit la voix passive ; réussir les transformations de la réécriture : temps, personne, nombre.', notions: ['V21', 'V18'],
       bases: {
-        cours: '<p>À la <b>réécriture du brevet</b>, on te demande de transformer un passage : changer le temps, la personne ou le nombre. Il faut repérer <b>tous les mots qui changent</b> en même temps.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> Réécris au pluriel : <i>Elle est partie, elle était heureuse.</i></p><ol><li>Je change le sujet : <i>elle</i> → <i>elles</i>.</li><li>Je change les verbes : <i>est</i> → <i>sont</i>, <i>était</i> → <i>étaient</i>.</li><li>Je vérifie les accords : <i>parties</i>, <i>heureuses</i>. <em class="fx">Chaque mot lié au sujet change.</em></li></ol></div>',
+        cours: '<p>À la <b>réécriture du brevet</b>, on te demande de transformer un passage : changer le temps, la personne ou le nombre. Il faut repérer <b>tous les mots qui changent</b> en même temps.</p><div class="ex-resolu"><p><b>Exemple.</b> Réécris au pluriel : <i>Elle est partie, elle était heureuse.</i></p><ol><li>Je change le sujet : <i>elle</i> → <i>elles</i>.</li><li>Je change les verbes : <i>est</i> → <i>sont</i>, <i>était</i> → <i>étaient</i>.</li><li>Je vérifie les accords : <i>parties</i>, <i>heureuses</i>. <em class="fx">Chaque mot lié au sujet change.</em></li></ol></div>',
         items: [
           ['Au pluriel : <i>il mange</i> →', 'ils mangent', 'Sujet et verbe changent ensemble.', ['ils mange', 'ils mangent'], 'reecriture'],
           ['Au passé : <i>Je sais qu’il viendra.</i> →', 'Je savais qu’il viendrait.', 'Futur → conditionnel.', ['Je savais qu’il viendra.', 'Je savais qu’il viendrait.'], 'reecriture'],
@@ -3774,7 +3774,7 @@ NPARC.n3 = {
         ['<i>Je finirai</i> ou <i>je finirais</i> : lequel est au conditionnel ?', 'je finirais', '<i>-ais</i>.', ['je finirai', 'je finirais'], 'cond-futur'],
         ['Au discours indirect au passé, le présent devient…', 'l’imparfait', 'Concordance des temps.', ['l’imparfait', 'le futur'], 'discours-indirect']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Réécritures » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Réécritures » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Un chauffard a renversé un piéton.</i></li><li><i>Un piéton a été renversé par un chauffard.</i></li><li><i>Un piéton a été renversé.</i></li></ul>', regle: '<ul><li>La <b>voix passive</b> met le <b>patient</b> (celui qui subit) au premier plan, en tête de phrase.</li><li>Elle permet de <b>taire l’agent</b> : parce qu’on ne le connait pas, qu’il est évident, ou qu’on veut le laisser dans l’ombre.</li><li>Dans un récit, elle peut aussi montrer un personnage <b>impuissant</b>.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Réécriture : changer le temps', consigne: 'Réécris au passé (imparfait et passé simple, ou conditionnel pour le futur dans le passé).', err: 'reecriture',
@@ -3806,7 +3806,7 @@ NPARC.n3 = {
     { dom: 'G', steps: [{
       id: '3-G1', titre: 'Pronoms indéfinis et interrogatifs', sub: 'Remplacer un GN par un pronom indéfini ou interrogatif ; ne pas le confondre avec le déterminant ; accorder le verbe.', notions: ['G09'],
       bases: {
-        cours: '<p>Un <b>pronom indéfini</b> désigne des personnes ou des choses de façon vague : <i>quelqu’un, personne, rien, chacun, plusieurs, certains, tout, on</i>. Un <b>pronom interrogatif</b> sert à poser une question : <i>qui, que, quoi, lequel</i>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Chaque élève a un casier.</i> / <i>Chacun a un casier.</i></p><ol><li><i>Chaque</i> est devant le nom <i>élève</i> : c’est un déterminant.</li><li><i>Chacun</i> est tout seul, il remplace <i>chaque élève</i> : c’est un <em class="fx">pronom</em>.</li><li>Les deux sont au singulier : le verbe aussi (<i>a</i>).</li></ol></div>',
+        cours: '<p>Un <b>pronom indéfini</b> désigne des personnes ou des choses de façon vague : <i>quelqu’un, personne, rien, chacun, plusieurs, certains, tout, on</i>. Un <b>pronom interrogatif</b> sert à poser une question : <i>qui, que, quoi, lequel</i>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Chaque élève a un casier.</i> / <i>Chacun a un casier.</i></p><ol><li><i>Chaque</i> est devant le nom <i>élève</i> : c’est un déterminant.</li><li><i>Chacun</i> est tout seul, il remplace <i>chaque élève</i> : c’est un <em class="fx">pronom</em>.</li><li>Les deux sont au singulier : le verbe aussi (<i>a</i>).</li></ol></div>',
         items: [
           ['<i>Quelqu’un frappe.</i> <i>Quelqu’un</i> est…', 'un pronom indéfini', 'Il désigne une personne qu’on ne connait pas.', ['un pronom indéfini', 'un nom'], 'pronoms-indef-inter'],
           ['<i>Qui est là ?</i> <i>Qui</i> est…', 'un pronom interrogatif', 'Il pose une question.', ['un pronom relatif', 'un pronom interrogatif'], 'pronoms-indef-inter'],
@@ -3833,7 +3833,7 @@ NPARC.n3 = {
         ['Dans <i>Quel livre lis-tu ?</i>, <i>Quel</i> est…', 'un déterminant interrogatif', 'Il est devant le nom <i>livre</i>.', ['un déterminant interrogatif', 'un pronom interrogatif'], 'determinant'],
         ['<i>Le garçon qui chante</i> : <i>qui</i> est…', 'un pronom relatif', 'Il a un antécédent : <i>le garçon</i>.', ['un pronom relatif', 'un pronom interrogatif'], 'relative']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Natures de mots » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Natures de mots » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i><b>Plusieurs</b> élèves sont partis.</i> · <i><b>Plusieurs</b> sont partis.</i></li><li><i><b>Aucun</b> bruit ne venait.</i> · <i><b>Aucun</b> ne venait.</i></li><li><i><b>Quel</b> livre veux-tu ?</i> · <i><b>Lequel</b> veux-tu ?</i></li></ul>', regle: '<ul><li>Beaucoup de mots sont tantôt <b>déterminants</b> (devant un nom), tantôt <b>pronoms</b> (seuls, à la place d’un GN).</li><li>Pour savoir, je regarde s’il y a un <b>nom juste après</b>.</li><li>Le pronom interrogatif <i>lequel</i> s’accorde avec le nom qu’il remplace.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Remplacer le GN', consigne: 'Récris la phrase en remplaçant le GN souligné par un pronom indéfini.', err: 'pronoms-indef-inter',
@@ -3865,7 +3865,7 @@ NPARC.n3 = {
     }, {
       id: '3-G2', titre: 'Participe passé avec avoir : le COD pronom relatif', sub: 'Remonter du participe au pronom relatif <i>que</i>, puis à son antécédent, pour accorder ; éviter les pièges.', notions: ['G16'],
       bases: {
-        cours: '<p>Dans une relative, le pronom <i>que</i> est souvent le <b>COD placé avant</b> le verbe. Pour accorder le participe passé, je remonte de <i>que</i> à son <b>antécédent</b>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Les photos que tu as ___ sont floues.</i> (prendre)</p><ol><li>Tu as pris quoi ? <i>que</i>. C’est le COD, placé avant.</li><li><i>que</i> reprend l’antécédent <i>les photos</i>.</li><li><i>les photos</i> : féminin pluriel. J’écris <em class="fx">prises</em>.</li></ol></div>',
+        cours: '<p>Dans une relative, le pronom <i>que</i> est souvent le <b>COD placé avant</b> le verbe. Pour accorder le participe passé, je remonte de <i>que</i> à son <b>antécédent</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Les photos que tu as ___ sont floues.</i> (prendre)</p><ol><li>Tu as pris quoi ? <i>que</i>. C’est le COD, placé avant.</li><li><i>que</i> reprend l’antécédent <i>les photos</i>.</li><li><i>les photos</i> : féminin pluriel. J’écris <em class="fx">prises</em>.</li></ol></div>',
         items: [
           ['<i>Le gâteau que j’ai ___</i> (faire)', 'fait', '<i>que</i> = le gâteau, masculin singulier.', ['fait', 'faite', 'faits'], 'pp-relatif'],
           ['<i>La robe que j’ai ___</i> (acheter)', 'achetée', '<i>que</i> = la robe, féminin singulier.', ['acheté', 'achetée'], 'pp-relatif'],
@@ -3892,7 +3892,7 @@ NPARC.n3 = {
         ['<i>Ces lettres, je les ai ___.</i> (lire)', 'lues', '<i>les</i> = ces lettres.', ['lu', 'lues'], 'pp-avoir-cod'],
         ['<i>Elles sont ___.</i> (venir)', 'venues', 'Avec <i>être</i>, accord avec le sujet.', ['venu', 'venues'], 'pp-etre']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Accords du participe passé » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Accords du participe passé » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>J’ai <b>visité</b> ces villes.</i></li><li><i>Les villes <b>que</b> j’ai <b>visitées</b>…</i></li><li><i>Les heures <b>que</b> j’ai <b>dormi</b>…</i></li></ul>', regle: '<ul><li>On accorde seulement si <i>que</i> est vraiment le <b>COD</b> du participe.</li><li>Pour le vérifier, je remplace <i>que</i> par son antécédent, puis par <i>les</i> : <i>J’ai visité <b>les villes</b></i> → <i>Je <b>les</b> ai visitées</i>. Ça marche : c’est un <b>COD</b>, j’accorde.</li><li>Avec <i>dormir</i>, on ne peut pas dire <i>Je les ai dormies</i>. On dit <i>J’ai dormi <b>pendant</b> des heures</i> : c’est un <b>complément de durée</b>, pas d’accord.</li></ul>' },
       manip: [
         { kind: 'fleche', titre: 'Remonter à l’antécédent', consigne: 'Touche le mot qui commande l’accord du participe (ou « Pas d’accord »), puis choisis la forme.',
@@ -3927,7 +3927,7 @@ NPARC.n3 = {
     }, {
       id: '3-G3', titre: 'Accords avec relative et apposition', sub: 'Accorder le verbe de la relative avec l’antécédent ; accorder l’apposition avec le nom ou le pronom qu’elle complète.', notions: ['G10', 'G05'],
       bases: {
-        cours: '<p>Dans <i>C’est moi qui…</i>, le pronom relatif <i>qui</i> est sujet ; il prend la <b>personne de son antécédent</b>. L’<b>apposition</b> (adjectif ou participe détaché) s’accorde avec le nom qu’elle complète.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>C’est toi qui ___ (avoir) raison.</i></p><ol><li>Le sujet de <i>avoir</i> est <i>qui</i>.</li><li><i>qui</i> reprend <i>toi</i> : 2ᵉ personne du singulier.</li><li>J’écris <em class="fx">as</em> : <i>C’est toi qui as raison.</i></li></ol></div>',
+        cours: '<p>Dans <i>C’est moi qui…</i>, le pronom relatif <i>qui</i> est sujet ; il prend la <b>personne de son antécédent</b>. L’<b>apposition</b> (adjectif ou participe détaché) s’accorde avec le nom qu’elle complète.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>C’est toi qui ___ (avoir) raison.</i></p><ol><li>Le sujet de <i>avoir</i> est <i>qui</i>.</li><li><i>qui</i> reprend <i>toi</i> : 2ᵉ personne du singulier.</li><li>J’écris <em class="fx">as</em> : <i>C’est toi qui as raison.</i></li></ol></div>',
         items: [
           ['<i>C’est moi qui ___ gagné.</i>', 'ai', '<i>qui</i> = moi : 1<sup>re</sup> personne.', ['a', 'ai'], 'accord-sv'],
           ['<i>C’est vous qui ___ en retard.</i>', 'êtes', '<i>qui</i> = vous.', ['est', 'êtes', 'sont'], 'accord-sv'],
@@ -3954,7 +3954,7 @@ NPARC.n3 = {
         ['Dans <i>Paris, capitale de la France,</i>, <i>capitale de la France</i> est…', 'apposé', 'Même réalité que Paris.', ['épithète', 'apposé'], 'apposition'],
         ['<i>des jupes ___</i> (court)', 'courtes', 'Adjectif épithète accordé.', ['court', 'courtes'], 'gn-accord']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Où est l’erreur ? Expert » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Où est l’erreur ? Expert » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>C’est <b>moi</b> qui <b>suis</b> en retard.</i> · <i>C’est <b>lui</b> qui <b>est</b> en retard.</i></li><li><i><b>Déçus</b>, les joueurs rentrèrent.</i> · <i><b>Déçues</b>, les joueuses rentrèrent.</i></li></ul>', regle: '<ul><li>Le verbe de la relative s’accorde avec le pronom <i>qui</i>, donc avec son <b>antécédent</b>.</li><li>L’<b>apposition</b> s’accorde en genre et en nombre avec le <b>nom ou le pronom</b> qu’elle complète, même si elle en est éloignée.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Changer l’antécédent', consigne: 'Récris la phrase avec l’antécédent donné.', err: 'accord-sv',
@@ -3988,7 +3988,7 @@ NPARC.n3 = {
     { dom: 'H', steps: [{
       id: '3-H1', titre: 'Homophones experts', sub: '<i>quelque</i> adverbe ou déterminant, <i>quel que</i>, <i>quelquefois</i> ou <i>quelques fois</i>, <i>quoique</i> ou <i>quoi que</i>, <i>dû, due, dus</i>, <i>davantage</i> ou <i>d’avantage</i>.', notions: ['H06'],
       bases: {
-        cours: '<p>Pour les homophones difficiles, on <b>remplace</b> le mot par un autre de même sens : si la phrase reste correcte, on a la bonne forme.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Il y avait ___ trente élèves.</i></p><ol><li>J’essaie <i>environ</i> : <i>Il y avait environ trente élèves.</i> Ça marche.</li><li><i>quelque</i> veut ici dire <i>environ</i> : c’est un adverbe.</li><li>L’adverbe est invariable : <em class="fx">quelque trente élèves</em>, sans <i>s</i>.</li></ol></div>',
+        cours: '<p>Pour les homophones difficiles, on <b>remplace</b> le mot par un autre de même sens : si la phrase reste correcte, on a la bonne forme.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Il y avait ___ trente élèves.</i></p><ol><li>J’essaie <i>environ</i> : <i>Il y avait environ trente élèves.</i> Ça marche.</li><li><i>quelque</i> veut ici dire <i>environ</i> : c’est un adverbe.</li><li>L’adverbe est invariable : <em class="fx">quelque trente élèves</em>, sans <i>s</i>.</li></ol></div>',
         items: [
           ['<i>J’ai ___ amis à Lyon.</i>', 'quelques', 'Devant un nom pluriel : déterminant accordé.', ['quelque', 'quelques'], 'homo-rares'],
           ['<i>Il pèse ___ cinquante kilos.</i> (environ)', 'quelque', 'Adverbe = environ : invariable.', ['quelque', 'quelques'], 'homo-rares'],
@@ -4015,7 +4015,7 @@ NPARC.n3 = {
         ['<i>Viens ___ demain.</i>', 'plus tôt', '≠ plus tard.', ['plutôt', 'plus tôt'], 'homo-rares'],
         ['<i>Il a ___ partir.</i>', 'dû', 'Participe de <i>devoir</i>.', ['du', 'dû'], 'homo-rares']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Homophones — série 5 » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Homophones — série 5 » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i><b>quelques</b> livres</i> (déterminant) · <i><b>quelque</b> cent livres</i> (adverbe : environ) · <i><b>quelque</b> grands qu’ils soient</i> (adverbe : si)</li><li><i><b>Quels que</b> soient tes livres…</i> (<i>quel</i> + <i>que</i>, devant <i>être</i>)</li></ul>', regle: '<ul><li><i>quelque</i> s’accorde quand il est <b>déterminant</b> devant un nom.</li><li>Il est <b>invariable</b> quand il signifie <i>environ</i> (devant un nombre) ou <i>si</i> (devant un adjectif).</li><li>Devant le verbe <i>être</i>, on écrit <b><i>quel que</i> en deux mots</b>, et <i>quel</i> s’accorde avec le sujet.</li></ul>' },
       manip: [
         { kind: 'essai', titre: 'Remplacer pour choisir', consigne: 'Essaie les deux remplacements, puis choisis la forme qui convient.', err: 'homo-rares',
@@ -4043,7 +4043,7 @@ NPARC.n3 = {
     }, {
       id: '3-H2', titre: 'Écrire par l’étymologie ; la dictée du brevet', sub: 'S’appuyer sur la racine pour écrire un mot ; maitriser consonnes doubles et accents ; connaitre les graphies admises par les rectifications de 1990.', notions: ['H11', 'H09'],
       bases: {
-        cours: '<p>À la <b>dictée du brevet</b>, on perd surtout des points sur les <b>accords</b>, les <b>homophones</b>, les <b>consonnes doubles</b> et les <b>accents</b>. Une famille de mots aide souvent à choisir.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>a___eler</i> (un p ou deux ?)</p><ol><li>Je cherche la famille : <i>appel</i>, <i>rappeler</i>.</li><li>Après le <i>a-</i> initial, la consonne est souvent doublée : <i>apporter, attendre, accrocher</i>.</li><li>J’écris <em class="fx">appeler</em>.</li></ol></div>',
+        cours: '<p>À la <b>dictée du brevet</b>, on perd surtout des points sur les <b>accords</b>, les <b>homophones</b>, les <b>consonnes doubles</b> et les <b>accents</b>. Une famille de mots aide souvent à choisir.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>a___eler</i> (un p ou deux ?)</p><ol><li>Je cherche la famille : <i>appel</i>, <i>rappeler</i>.</li><li>Après le <i>a-</i> initial, la consonne est souvent doublée : <i>apporter, attendre, accrocher</i>.</li><li>J’écris <em class="fx">appeler</em>.</li></ol></div>',
         items: [
           ['Quel mot est bien écrit ?', 'attraper', '<i>a-</i> + consonne doublée.', ['atraper', 'attraper'], 'dictee'],
           ['Quel mot est bien écrit ?', 'arriver', 'Consonne doublée après <i>a-</i>.', ['ariver', 'arriver'], 'dictee'],
@@ -4070,7 +4070,7 @@ NPARC.n3 = {
         ['Le <i>p</i> de <i>temps</i> se justifie par…', 'temporel', 'Mot savant de la même famille.', ['temporel', 'tempête'], 'ortho-etym'],
         ['<i>Les fleurs que j’ai ___</i> (cueillir)', 'cueillies', 'COD placé avant.', ['cueilli', 'cueillies'], 'pp-avoir-cod']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Dictées » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Dictées » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>a<b>pp</b>orter, a<b>tt</b>endre, a<b>cc</b>ourir</i> · mais <i>a<b>p</b>ercevoir</i></li><li><i>je c<b>è</b>de</i> · <i>un év<b>è</b>nement</i> · <i>il c<b>è</b>dera</i></li><li><i>ognon</i> ou <i>oignon</i> · <i>nénufar</i> ou <i>nénuphar</i></li></ul>', regle: '<ul><li>Les <b>rectifications de 1990</b> ont rendu l’orthographe plus régulière : accent grave devant une syllabe muette (<i>évènement, il cèdera</i>), pas d’accent circonflexe sur <i>i</i> et <i>u</i> (<i>connaitre, gout</i>), traits d’union dans les nombres, pluriel régulier des mots composés.</li><li><b>Les deux graphies sont admises</b> : à la dictée du brevet, aucune n’est comptée fausse.</li></ul>' },
       manip: [
         { kind: 'choice', titre: 'Retrouver la famille', consigne: 'Cherche un mot de la même famille pour choisir la bonne graphie.', err: 'ortho-etym',
@@ -4104,7 +4104,7 @@ NPARC.n3 = {
     { dom: 'L', steps: [{
       id: '3-L1', titre: 'Racines et emprunts', sub: 'Deviner le sens d’un mot savant par ses racines grecques et latines ; retrouver la langue d’origine d’un emprunt.', notions: ['L03', 'L04'],
       bases: {
-        cours: '<p>Beaucoup de mots savants sont faits de <b>racines</b> grecques ou latines. Si je connais les racines, je devine le sens.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>la démocratie</i></p><ol><li>Je découpe : <i>démo-</i> + <i>-cratie</i>.</li><li><i>dêmos</i> = le peuple ; <i>kratos</i> = le pouvoir.</li><li>La démocratie est donc le <em class="fx">pouvoir du peuple</em>.</li></ol></div>',
+        cours: '<p>Beaucoup de mots savants sont faits de <b>racines</b> grecques ou latines. Si je connais les racines, je devine le sens.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>la démocratie</i></p><ol><li>Je découpe : <i>démo-</i> + <i>-cratie</i>.</li><li><i>dêmos</i> = le peuple ; <i>kratos</i> = le pouvoir.</li><li>La démocratie est donc le <em class="fx">pouvoir du peuple</em>.</li></ol></div>',
         items: [
           ['<i>-logie</i> veut dire…', 'l’étude, la science', '<i>biologie</i> : étude de la vie.', ['l’étude, la science', 'la peur'], 'etymologie'],
           ['<i>aqua-</i> veut dire…', 'l’eau', '<i>aquarium, aquatique</i>.', ['l’eau', 'l’air'], 'etymologie'],
@@ -4131,7 +4131,7 @@ NPARC.n3 = {
         ['Le mot <i>algèbre</i> vient…', 'de l’arabe', '<i>al-jabr</i>.', ['de l’arabe', 'du grec'], 'emprunts'],
         ['<i>géo-</i> veut dire…', 'la terre', '<i>géographie</i>.', ['la terre', 'le ciel'], 'etymologie']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Vocabulaire latin — 3ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Vocabulaire latin — 3ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i><b>bien</b>veillant / <b>mal</b>veillant</i> (latin <i>bene, male</i>)</li><li><i><b>philo</b>sophe / <b>anthropo</b>logie / <b>phil</b>anthrope</i> (grec)</li><li><i>sieste</i> (espagnol), <i>concert</i> (italien), <i>hamster</i> (allemand), <i>sucre</i> (arabe), <i>week-end</i> (anglais)</li></ul>', regle: '<ul><li>Les <b>racines</b> se combinent comme des briques : en connaissant une vingtaine de racines, on comprend des centaines de mots savants.</li><li>Les <b>emprunts</b> racontent l’histoire : l’<b>italien</b> à la Renaissance (art, banque), l’<b>arabe</b> au Moyen Âge (sciences), l’<b>anglais</b> aujourd’hui (sport, technique).</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Le sens des racines', consigne: 'Glisse sur chaque mot le sens d’une de ses racines.', labels: ['ami, aimer', 'être humain', 'tuer', 'pouvoir'], err: 'etymologie',
@@ -4162,7 +4162,7 @@ NPARC.n3 = {
     }, {
       id: '3-L2', titre: 'Nuances de sens ; expressions', sub: 'Distinguer sens propre et sens figuré en changeant le contexte ; expliquer et réemployer une expression figée.', notions: ['L07', 'L11'],
       bases: {
-        cours: '<p>Un mot a souvent plusieurs <b>sens</b>. Le <b>sens propre</b> est le sens concret, premier. Le <b>sens figuré</b> est une image tirée du sens propre.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Il a un cœur de pierre.</i></p><ol><li>Au sens propre, une pierre est dure et froide.</li><li>Ici, son cœur n’est pas vraiment en pierre : il est dur, sans pitié.</li><li><i>de pierre</i> est employé au <em class="fx">sens figuré</em>.</li></ol></div>',
+        cours: '<p>Un mot a souvent plusieurs <b>sens</b>. Le <b>sens propre</b> est le sens concret, premier. Le <b>sens figuré</b> est une image tirée du sens propre.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Il a un cœur de pierre.</i></p><ol><li>Au sens propre, une pierre est dure et froide.</li><li>Ici, son cœur n’est pas vraiment en pierre : il est dur, sans pitié.</li><li><i>de pierre</i> est employé au <em class="fx">sens figuré</em>.</li></ol></div>',
         items: [
           ['<i>une vague de froid</i> : <i>vague</i> est au sens…', 'figuré', 'Ce n’est pas de l’eau : un froid qui arrive d’un coup.', ['propre', 'figuré'], 'sens-figure'],
           ['<i>une vague de la mer</i> : <i>vague</i> est au sens…', 'propre', 'Sens concret.', ['propre', 'figuré'], 'sens-figure'],
@@ -4189,7 +4189,7 @@ NPARC.n3 = {
         ['<i>Il pleut des cordes.</i> est…', 'une expression', 'Il pleut très fort.', ['une expression', 'un fait réel'], 'expressions'],
         ['Un synonyme de <i>rapide</i> :', 'véloce', 'Sens proche.', ['véloce', 'lent'], 'vocabulaire']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Sens propre et sens figuré » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Sens propre et sens figuré » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Le lion <b>dévore</b> la gazelle.</i> · <i>Elle <b>dévore</b> les romans.</i></li><li><i>Une <b>tempête</b> sur la mer.</i> · <i>Une <b>tempête</b> d’applaudissements.</i></li><li><i>Couter les yeux de la tête.</i></li></ul>', regle: '<ul><li>Pour savoir si un mot est au sens <b>propre</b> ou <b>figuré</b>, on change le <b>contexte</b> : si le sens concret n’est plus possible, c’est le figuré.</li><li>Une <b>expression figée</b> ne se comprend pas mot à mot : on l’explique par une autre formule, puis on la réemploie.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Propre ou figuré ?', consigne: 'Glisse les étiquettes sur chaque emploi du mot.', labels: ['sens propre', 'sens figuré'], err: 'sens-figure',
@@ -4222,7 +4222,7 @@ NPARC.n3 = {
     }, {
       id: '3-L3', titre: 'Variation, niveaux de langue, figures', sub: 'Analyser le niveau de langue d’un texte ; comparer des façons de dire ; reconnaitre et interpréter les figures de style au brevet.', notions: ['L12', 'L13', 'L14'],
       bases: {
-        cours: '<p>Au brevet, il faut <b>nommer</b> une figure de style et dire son <b>effet</b>. Une figure est une façon particulière de dire, pour frapper le lecteur.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Paris est tout petit pour ceux qui s’aiment d’un aussi grand amour.</i> (Prévert)</p><ol><li>Je repère deux mots opposés : <i>petit</i> / <i>grand</i>.</li><li>Ils sont placés dans deux parties de la phrase : c’est une <b>antithèse</b>.</li><li>L’effet : l’opposition <em class="fx">met en valeur</em> la force de l’amour.</li></ol></div>',
+        cours: '<p>Au brevet, il faut <b>nommer</b> une figure de style et dire son <b>effet</b>. Une figure est une façon particulière de dire, pour frapper le lecteur.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Paris est tout petit pour ceux qui s’aiment d’un aussi grand amour.</i> (Prévert)</p><ol><li>Je repère deux mots opposés : <i>petit</i> / <i>grand</i>.</li><li>Ils sont placés dans deux parties de la phrase : c’est une <b>antithèse</b>.</li><li>L’effet : l’opposition <em class="fx">met en valeur</em> la force de l’amour.</li></ol></div>',
         items: [
           ['<i>Je vis, je meurs.</i> (Louise Labé) Deux idées opposées :', 'une antithèse', 'Opposition de deux termes.', ['une antithèse', 'une comparaison'], 'figures'],
           ['<i>Va, cours, vole, et nous venge.</i> (Corneille) Les verbes vont du plus faible au plus fort :', 'une gradation', 'Progression.', ['une gradation', 'une litote'], 'figures'],
@@ -4249,7 +4249,7 @@ NPARC.n3 = {
         ['<i>Ce n’est pas bête.</i> (c’est intelligent) est…', 'une litote', 'Dire moins pour suggérer plus.', ['une hyperbole', 'une litote'], 'figures'],
         ['<i>Septante</i>, en Belgique, veut dire…', '70', 'Variation selon les lieux.', ['70', '700'], 'variation']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Figures de style » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Figures de style » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Je suis crevé.</i> · <i>Je suis fatigué.</i> · <i>Je suis harassé.</i></li><li><i>Il y avait <b>mille</b> bruits, <b>mille</b> cris, <b>mille</b> voix.</i></li><li><i>Le jour et la nuit</i> · <i>une douce violence</i></li></ul>', regle: '<ul><li>Au brevet, une analyse complète tient en trois temps : <b>repérer</b> la figure (citer les mots), la <b>nommer</b>, puis dire son <b>effet</b> sur le lecteur (insister, opposer, émouvoir, faire sourire…).</li><li>Le <b>niveau de langue</b> s’analyse de la même façon : relever des mots, nommer le niveau, dire ce qu’il apprend sur le personnage ou la situation.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Nommer la figure', consigne: 'Glisse les étiquettes sur chaque citation.', labels: ['antithèse', 'oxymore', 'anaphore', 'gradation'], err: 'figures',
@@ -4335,7 +4335,7 @@ NPARC.nfle = {
     { etape: 'A1', dom: 'P', steps: [{
       id: 'F-A1-1', titre: 'Dire, demander, ordonner', sub: 'Au collège : se présenter, poser une question au professeur, comprendre un ordre.', notions: ['P03', 'P01'],
       bases: {
-        cours: '<p>Une <b>phrase</b> commence par une <b>majuscule</b> et finit par un <b>point</b>.</p><ul><li><i>Je m’appelle Amina<b>.</b></i> : je dis quelque chose.</li><li><i>Tu t’appelles comment<b> ?</b></i> : je demande.</li><li><i>Assieds-toi<b> !</b></i> : je donne un ordre.</li></ul><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Tu as un stylo</i></p><ol><li>Est-ce que je demande quelque chose ? Oui.</li><li>Alors je mets un <em class="fx">point d’interrogation</em> : <i>Tu as un stylo ?</i></li></ol></div>',
+        cours: '<p>Une <b>phrase</b> commence par une <b>majuscule</b> et finit par un <b>point</b>.</p><ul><li><i>Je m’appelle Amina<b>.</b></i> : je dis quelque chose.</li><li><i>Tu t’appelles comment<b> ?</b></i> : je demande.</li><li><i>Assieds-toi<b> !</b></i> : je donne un ordre.</li></ul><div class="ex-resolu"><p><b>Exemple.</b> <i>Tu as un stylo</i></p><ol><li>Est-ce que je demande quelque chose ? Oui.</li><li>Alors je mets un <em class="fx">point d’interrogation</em> : <i>Tu as un stylo ?</i></li></ol></div>',
         items: [
           ['<i>Je m’appelle Yanis.</i> Je…', 'dis quelque chose', 'Point final : je dis quelque chose.', ['dis quelque chose', 'demande quelque chose'], 'types-phrase'],
           ['<i>Tu as quel âge ?</i> Je…', 'demande quelque chose', 'Point d’interrogation : je demande.', ['dis quelque chose', 'demande quelque chose'], 'types-phrase'],
@@ -4362,7 +4362,7 @@ NPARC.nfle = {
         ['Quel est le verbe dans <i>Je parle français.</i> ?', 'parle', 'On peut dire <i>je parlais</i> : c’est le verbe.', ['Je', 'parle', 'français'], 'verbe-repere'],
         ['<i>Comment tu t’appelles ?</i> se termine par…', 'un point d’interrogation', 'C’est une question.', ['un point', 'un point d’interrogation'], 'types-phrase']
       ],
-      rappelVers: 'Si tu as manqué une question, demande de l’aide au professeur ou ouvre les flashcards « La phrase — 6ᵉ ».',
+      rappelVers: 'Si tu as fait une erreur sur une question, demande de l’aide au professeur ou ouvre les flashcards « La phrase — 6ᵉ ».',
       observer: { obs: '<p>Écoute et compare.</p><ul><li><i>Tu as un stylo<b>.</b></i></li><li><i>Tu as un stylo<b> ?</b></i> · <i><b>Est-ce que</b> tu as un stylo ?</i> · <i>As-tu un stylo ?</i></li><li><i>Prends un stylo<b> !</b></i></li></ul>', regle: '<ul><li>Il y a trois façons de poser la même question : avec l’<b>intonation</b> (la voix monte), avec <b><i>est-ce que</i></b>, ou en <b>inversant le sujet et le verbe</b>.</li><li>Pour un ordre, on <b>enlève le sujet</b> : c’est l’<b>impératif</b>.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Transformer en question', consigne: 'Écris la question avec <i>est-ce que</i>.', err: 'types-phrase',
@@ -4394,7 +4394,7 @@ NPARC.nfle = {
     }, {
       id: 'F-A1-2', titre: 'Dire non : la négation', sub: 'À la cantine et en classe : dire ce qu’on n’aime pas, ce qu’on n’a pas, ce qu’on ne comprend pas.', notions: ['P04'],
       bases: {
-        cours: '<p>Pour dire <b>non</b>, on met <b>ne</b> avant le verbe et <b>pas</b> après le verbe. Le verbe est au milieu, comme dans un sandwich.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>J’aime les carottes.</i> → non</p><ol><li>Le verbe : <i>aime</i>.</li><li>Je mets <i>ne</i> avant, <i>pas</i> après : <i>Je ne aime pas</i>.</li><li>Devant une voyelle, <i>ne</i> devient <em class="fx">n’</em> : <i>Je n’aime pas les carottes.</i></li></ol></div>',
+        cours: '<p>Pour dire <b>non</b>, on met <b>ne</b> avant le verbe et <b>pas</b> après le verbe. Le verbe est au milieu, comme dans un sandwich.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>J’aime les carottes.</i> → non</p><ol><li>Le verbe : <i>aime</i>.</li><li>Je mets <i>ne</i> avant, <i>pas</i> après : <i>Je ne aime pas</i>.</li><li>Devant une voyelle, <i>ne</i> devient <em class="fx">n’</em> : <i>Je n’aime pas les carottes.</i></li></ol></div>',
         items: [
           ['<i>Je parle chinois.</i> → non :', 'Je ne parle pas chinois.', '<i>ne</i> + verbe + <i>pas</i>.', ['Je ne parle pas chinois.', 'Je parle ne pas chinois.'], 'negation'],
           ['<i>Il est malade.</i> → non :', 'Il n’est pas malade.', '<i>ne</i> devient <i>n’</i> devant <i>est</i>.', ['Il ne est pas malade.', 'Il n’est pas malade.'], 'negation'],
@@ -4421,7 +4421,7 @@ NPARC.nfle = {
         ['<i>Tu as faim ?</i> — Réponse négative :', 'Non, je n’ai pas faim.', '<i>ne… pas</i> autour de <i>ai</i>.', ['Oui, j’ai faim.', 'Non, je n’ai pas faim.'], 'negation'],
         ['Devant une voyelle, <i>ne</i> devient…', 'n’', '<i>Je n’aime pas.</i>', ['n’', 'ne pas'], 'liaison-elision']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « La phrase — 6ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « La phrase — 6ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>J’aime le chocolat.</i> → <i>Je <b>n’</b>aime <b>pas</b> le chocolat.</i></li><li><i>J’ai un chat.</i> → <i>Je <b>n’</b>ai <b>pas de</b> chat.</i></li><li><i>Je mange encore.</i> → <i>Je <b>ne</b> mange <b>plus</b>.</i></li></ul>', regle: '<ul><li>La négation a <b>deux parties</b> : <i>ne</i> avant le verbe, <i>pas</i> (ou <i>plus, jamais, rien, personne</i>) après.</li><li>À l’oral, on oublie souvent le <i>ne</i> (<i>J’aime pas</i>) ; à l’écrit, il faut <b>toujours l’écrire</b>.</li></ul>' },
       manip: [
         { kind: 'cadre', cadre: ['ne', 'pas'], titre: 'Encadrer le verbe par ne… pas', consigne: 'Touche le verbe : la phrase s’affiche avec <b>ne… pas</b> autour. Garde la phrase correcte.', err: 'negation',
@@ -4455,7 +4455,7 @@ NPARC.nfle = {
     { etape: 'A1', dom: 'V', steps: [{
       id: 'F-A1-3', titre: 'Le présent : être, avoir, aller, faire et les verbes en -er', sub: 'Se présenter et parler de sa journée : <i>je suis, j’ai, je vais, je fais, je parle</i>.', notions: ['V02', 'V01'],
       bases: {
-        cours: '<p>Le <b>présent</b> sert à parler de maintenant ou de tous les jours. Quatre verbes sont très importants : <i>être, avoir, aller, faire</i>. On les apprend par cœur.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Nous ___ (être) en 6ᵉ.</i></p><ol><li>Le sujet est <i>nous</i>.</li><li>Je cherche <i>être</i> avec <i>nous</i> dans le tableau : <i>nous sommes</i>.</li><li>J’écris : <em class="fx">Nous sommes en 6ᵉ.</em></li></ol></div><div class="tw"><table><tr><th></th><th>être</th><th>avoir</th><th>aller</th><th>faire</th></tr><tr><td>je</td><td>suis</td><td>ai</td><td>vais</td><td>fais</td></tr><tr><td>tu</td><td>es</td><td>as</td><td>vas</td><td>fais</td></tr><tr><td>il, elle, on</td><td>est</td><td>a</td><td>va</td><td>fait</td></tr><tr><td>nous</td><td>sommes</td><td>avons</td><td>allons</td><td>faisons</td></tr><tr><td>vous</td><td>êtes</td><td>avez</td><td>allez</td><td>faites</td></tr><tr><td>ils, elles</td><td>sont</td><td>ont</td><td>vont</td><td>font</td></tr></table></div>',
+        cours: '<p>Le <b>présent</b> sert à parler de maintenant ou de tous les jours. Quatre verbes sont très importants : <i>être, avoir, aller, faire</i>. On les apprend par cœur.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Nous ___ (être) en 6ᵉ.</i></p><ol><li>Le sujet est <i>nous</i>.</li><li>Je cherche <i>être</i> avec <i>nous</i> dans le tableau : <i>nous sommes</i>.</li><li>J’écris : <em class="fx">Nous sommes en 6ᵉ.</em></li></ol></div><div class="tw"><table><tr><th></th><th>être</th><th>avoir</th><th>aller</th><th>faire</th></tr><tr><td>je</td><td>suis</td><td>ai</td><td>vais</td><td>fais</td></tr><tr><td>tu</td><td>es</td><td>as</td><td>vas</td><td>fais</td></tr><tr><td>il, elle, on</td><td>est</td><td>a</td><td>va</td><td>fait</td></tr><tr><td>nous</td><td>sommes</td><td>avons</td><td>allons</td><td>faisons</td></tr><tr><td>vous</td><td>êtes</td><td>avez</td><td>allez</td><td>faites</td></tr><tr><td>ils, elles</td><td>sont</td><td>ont</td><td>vont</td><td>font</td></tr></table></div>',
         items: [
           ['<i>Je ___ Moussa.</i> (être)', 'suis', '<i>je suis</i>.', ['suis', 'sommes', 'sont'], 'present-forme'],
           ['<i>Tu ___ douze ans.</i> (avoir)', 'as', '<i>tu as</i>.', ['ai', 'as', 'a'], 'present-forme'],
@@ -4482,7 +4482,7 @@ NPARC.nfle = {
         ['<i>il</i> et <i>elle</i> remplacent…', 'une personne', 'Une seule personne : <i>il, elle</i>.', ['une personne', 'plusieurs personnes'], 'sujet-repere'],
         ['<i>nous</i> veut dire…', 'moi et d’autres personnes', '<i>nous</i> = moi + toi, ou moi + eux.', ['moi et d’autres personnes', 'toi seulement'], 'sujet-repere']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Conjugaisons — 6ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Conjugaisons — 6ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Regarde les terminaisons du verbe <i>parler</i>.</p><ul><li><i>je parl<b>e</b>, tu parl<b>es</b>, il parl<b>e</b></i></li><li><i>nous parl<b>ons</b>, vous parl<b>ez</b>, ils parl<b>ent</b></i></li></ul>', regle: '<ul><li>Les verbes en <b>-er</b> (<i>parler, aimer, jouer, manger</i>) ont tous les mêmes terminaisons : <b>-e, -es, -e, -ons, -ez, -ent</b>.</li><li>Attention : <i>-es</i> et <i>-ent</i> <b>ne s’entendent pas</b>. <i>il parle</i> et <i>ils parlent</i> se prononcent pareil.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Radical et terminaison', consigne: 'Glisse les étiquettes sur chaque morceau du verbe.', labels: ['sujet', 'radical', 'terminaison'], err: 'present-forme',
@@ -4516,7 +4516,7 @@ NPARC.nfle = {
     { etape: 'A1', dom: 'G', steps: [{
       id: 'F-A1-4', titre: 'Le nom et les articles : un, le, du', sub: 'Faire les courses, parler de la cantine : masculin ou féminin, singulier ou pluriel, et l’article partitif.', notions: ['G01', 'G02', 'G03'],
       bases: {
-        cours: '<p>En français, chaque nom est <b>masculin</b> ou <b>féminin</b>. On l’apprend avec son article : <i><b>un</b> livre</i> (masculin), <i><b>une</b> table</i> (féminin).</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>___ trousse</i></p><ol><li>Je cherche dans ma mémoire ou dans le dictionnaire : <i>trousse</i>, nom féminin.</li><li>Féminin : <i>une</i> ou <i>la</i>.</li><li>J’écris <em class="fx">une trousse</em>.</li></ol></div><div class="tw"><table><tr><th></th><th>masculin</th><th>féminin</th><th>pluriel</th></tr><tr><td>un objet parmi d’autres</td><td><i>un</i></td><td><i>une</i></td><td><i>des</i></td></tr><tr><td>un objet connu</td><td><i>le, l’</i></td><td><i>la, l’</i></td><td><i>les</i></td></tr></table></div>',
+        cours: '<p>En français, chaque nom est <b>masculin</b> ou <b>féminin</b>. On l’apprend avec son article : <i><b>un</b> livre</i> (masculin), <i><b>une</b> table</i> (féminin).</p><div class="ex-resolu"><p><b>Exemple.</b> <i>___ trousse</i></p><ol><li>Je cherche dans ma mémoire ou dans le dictionnaire : <i>trousse</i>, nom féminin.</li><li>Féminin : <i>une</i> ou <i>la</i>.</li><li>J’écris <em class="fx">une trousse</em>.</li></ol></div><div class="tw"><table><tr><th></th><th>masculin</th><th>féminin</th><th>pluriel</th></tr><tr><td>un objet parmi d’autres</td><td><i>un</i></td><td><i>une</i></td><td><i>des</i></td></tr><tr><td>un objet connu</td><td><i>le, l’</i></td><td><i>la, l’</i></td><td><i>les</i></td></tr></table></div>',
         items: [
           ['___ stylo', 'un', 'Masculin.', ['un', 'une'], 'article'],
           ['___ chaise', 'une', 'Féminin.', ['un', 'une'], 'article'],
@@ -4543,7 +4543,7 @@ NPARC.nfle = {
         ['<i>les livres</i> est…', 'pluriel', 'Plusieurs livres.', ['singulier', 'pluriel'], 'pluriel-fem'],
         ['Le pluriel de <i>une fleur</i> :', 'des fleurs', '<i>des</i> + <i>-s</i>.', ['des fleur', 'des fleurs'], 'pluriel-fem']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Genre des noms » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Genre des noms » dans les Entrainements.',
       observer: { obs: '<p>À la cantine, compare.</p><ul><li><i>J’aime <b>le</b> pain.</i> (le pain en général)</li><li><i>Je mange <b>du</b> pain.</i> (un peu de pain)</li><li><i>Je mange <b>un</b> croissant.</i> (un croissant, on peut compter)</li></ul>', regle: '<ul><li>Avec ce qu’on <b>ne peut pas compter</b> (<i>pain, eau, riz, confiture</i>), on emploie l’<b>article partitif</b> : <i>du, de la, de l’</i>.</li><li>Avec ce qu’on <b>compte</b>, <i>un, une, des</i>.</li><li>Après <i>aimer, adorer, détester</i>, on emploie <b><i>le, la, les</i></b>.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Masculin ou féminin ?', consigne: 'Glisse les étiquettes sur chaque nom.', labels: ['masculin', 'féminin'], err: 'genre-nom',
@@ -4576,7 +4576,7 @@ NPARC.nfle = {
     }, {
       id: 'F-A1-5', titre: 'Les accords : décrire quelqu’un', sub: 'Décrire un camarade ou un objet : l’adjectif et le verbe changent avec le nom.', notions: ['G10', 'G12'],
       bases: {
-        cours: '<p>L’<b>adjectif</b> dit comment est quelque chose : <i>grand, petit, noir</i>. Il change avec le nom : on ajoute <b>-e</b> au féminin, <b>-s</b> au pluriel.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>une robe ___</i> (vert)</p><ol><li>Le nom <i>robe</i> est féminin singulier.</li><li>J’ajoute <i>-e</i> pour le féminin.</li><li>J’écris <em class="fx">une robe verte</em>.</li></ol></div>',
+        cours: '<p>L’<b>adjectif</b> dit comment est quelque chose : <i>grand, petit, noir</i>. Il change avec le nom : on ajoute <b>-e</b> au féminin, <b>-s</b> au pluriel.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>une robe ___</i> (vert)</p><ol><li>Le nom <i>robe</i> est féminin singulier.</li><li>J’ajoute <i>-e</i> pour le féminin.</li><li>J’écris <em class="fx">une robe verte</em>.</li></ol></div>',
         items: [
           ['<i>un garçon ___</i> (grand)', 'grand', 'Masculin singulier : rien à ajouter.', ['grand', 'grande'], 'gn-accord'],
           ['<i>une fille ___</i> (grand)', 'grande', 'Féminin : <i>-e</i>.', ['grand', 'grande'], 'gn-accord'],
@@ -4603,7 +4603,7 @@ NPARC.nfle = {
         ['<i>Ils ___ contents.</i>', 'sont', '<i>être</i> : <i>ils sont</i>.', ['est', 'sont'], 'present-forme'],
         ['Le pluriel de <i>un cheval</i> :', 'des chevaux', '<i>-al</i> → <i>-aux</i>.', ['des chevals', 'des chevaux'], 'pluriel-fem']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Pluriels et féminins » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Pluriels et féminins » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Mon ami est grand<b></b>. Mon amie est grand<b>e</b>.</i></li><li><i>Mes amis sont grand<b>s</b>. Mes amies sont grand<b>es</b>.</i></li></ul>', regle: '<ul><li>Le <b>nom commande</b>.</li><li>L’adjectif et le verbe <b>s’accordent</b> avec lui : ils prennent son <b>genre</b> et son <b>nombre</b>.</li><li>Souvent, on n’entend pas la différence : il faut penser à écrire les <b>lettres muettes</b>.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Changer le nom', consigne: 'Récris le groupe avec le nouveau nom : l’adjectif change.', err: 'gn-accord',
@@ -4637,7 +4637,7 @@ NPARC.nfle = {
     { etape: 'A1', dom: 'L', steps: [{
       id: 'F-A1-6', titre: 'L’oral et l’écrit : élision et liaison', sub: 'Lire à voix haute et écrire ce qu’on entend : <i>l’école, j’ai, les_amis</i>.', notions: ['L15'],
       bases: {
-        cours: '<p>Devant un mot qui commence par une <b>voyelle</b> (<i>a, e, i, o, u</i>) ou un <b>h</b> muet, certains petits mots perdent leur voyelle et prennent une <b>apostrophe</b> : c’est l’<b>élision</b>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>le + arbre</i></p><ol><li><i>arbre</i> commence par une voyelle : <i>a</i>.</li><li><i>le</i> perd son <i>e</i>.</li><li>J’écris <em class="fx">l’arbre</em>.</li></ol></div>',
+        cours: '<p>Devant un mot qui commence par une <b>voyelle</b> (<i>a, e, i, o, u</i>) ou un <b>h</b> muet, certains petits mots perdent leur voyelle et prennent une <b>apostrophe</b> : c’est l’<b>élision</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>le + arbre</i></p><ol><li><i>arbre</i> commence par une voyelle : <i>a</i>.</li><li><i>le</i> perd son <i>e</i>.</li><li>J’écris <em class="fx">l’arbre</em>.</li></ol></div>',
         items: [
           ['<i>le + ami</i> →', 'l’ami', 'Voyelle : élision.', ['le ami', 'l’ami'], 'liaison-elision'],
           ['<i>je + habite</i> →', 'j’habite', '<i>h</i> muet : élision.', ['je habite', 'j’habite'], 'liaison-elision'],
@@ -4664,7 +4664,7 @@ NPARC.nfle = {
         ['<i>l’</i> remplace…', 'le ou la', '<i>l’école</i> (la), <i>l’ami</i> (le).', ['le ou la', 'les'], 'article'],
         ['<i>J’ai</i> =', 'je + ai', 'Élision de <i>je</i>.', ['je + ai', 'j + ai'], 'liaison-elision']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Les liaisons » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les liaisons » dans les Entrainements.',
       observer: { obs: '<p>Lis à voix haute.</p><ul><li><i><b>l’</b>école, <b>j’</b>aime, <b>n’</b>oublie pas, <b>qu’</b>il, <b>d’</b>accord</i></li><li><i>les_enfants, nous_avons, un_ami</i> : on entend [z] ou [n].</li><li><i>le / hibou</i> : pas de liaison.</li></ul>', regle: '<ul><li>L’<b>élision</b> se voit à l’écrit : on remplace une voyelle par une <b>apostrophe</b> (<i>le, la, je, me, te, se, ne, de, que</i>).</li><li>La <b>liaison</b> s’entend à l’oral seulement : une consonne muette se prononce devant une voyelle (<i>les_amis</i>).</li></ul>' },
       manip: [
         { kind: 'choice', titre: 'Avec ou sans apostrophe ?', consigne: 'Choisis la forme écrite correcte.', err: 'liaison-elision',
@@ -4698,7 +4698,7 @@ NPARC.nfle = {
     { etape: 'A2', dom: 'V', steps: [{
       id: 'F-A2-1', titre: 'Raconter : le passé composé', sub: 'Lundi matin, raconter son weekend : <i>j’ai joué, je suis allé</i>. Choisir <i>avoir</i> ou <i>être</i>.', notions: ['V06', 'G14'],
       bases: {
-        cours: '<p>Pour raconter une action finie, on emploie le <b>passé composé</b> : <b>avoir</b> ou <b>être</b> au présent + le <b>participe passé</b>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Samedi, je ___ (regarder) un film.</i></p><ol><li>La plupart des verbes prennent <i>avoir</i> : <i>j’ai</i>.</li><li>Le participe de <i>regarder</i> : <i>regardé</i> (les verbes en <i>-er</i> font <i>-é</i>).</li><li>J’écris <em class="fx">j’ai regardé</em>.</li></ol></div>',
+        cours: '<p>Pour raconter une action finie, on emploie le <b>passé composé</b> : <b>avoir</b> ou <b>être</b> au présent + le <b>participe passé</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Samedi, je ___ (regarder) un film.</i></p><ol><li>La plupart des verbes prennent <i>avoir</i> : <i>j’ai</i>.</li><li>Le participe de <i>regarder</i> : <i>regardé</i> (les verbes en <i>-er</i> font <i>-é</i>).</li><li>J’écris <em class="fx">j’ai regardé</em>.</li></ol></div>',
         items: [
           ['<i>Hier, ___ joué au foot.</i>', 'j’ai', 'Avec <i>avoir</i>.', ['j’ai', 'je suis'], 'aux-choix'],
           ['Le participe de <i>manger</i> :', 'mangé', 'Verbe en <i>-er</i> : <i>-é</i>.', ['manger', 'mangé'], 'temps-compose'],
@@ -4725,7 +4725,7 @@ NPARC.nfle = {
         ['<i>ils sont</i> est le verbe…', 'être', 'Présent de <i>être</i>.', ['avoir', 'être'], 'present-forme'],
         ['<i>Hier</i>, c’est…', 'le passé', 'Le jour d’avant.', ['le passé', 'le futur'], 'temps-forme']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Auxiliaire être ou avoir ? » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Auxiliaire être ou avoir ? » dans les Entrainements.',
       observer: { obs: '<p>Lundi matin, Lina raconte.</p><ul><li><i>Samedi, j’<b>ai joué</b> au basket. J’<b>ai mangé</b> chez ma tante.</i></li><li><i>Dimanche, je <b>suis allée</b> au marché. Je <b>suis rentrée</b> tard.</i></li></ul>', regle: '<ul><li>La plupart des verbes se conjuguent avec <b>avoir</b>.</li><li>Quelques verbes de mouvement (<i>aller, venir, arriver, partir, entrer, sortir, monter, descendre, tomber, rester, naitre, mourir</i>) et tous les verbes avec <i>se</i> prennent <b>être</b>.</li><li>Avec <i>être</i>, le participe <b>s’accorde avec le sujet</b> (<i>je suis allée</i>, Lina est une fille).</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Raconter au passé', consigne: 'Récris la phrase au passé composé.', err: 'temps-compose',
@@ -4758,7 +4758,7 @@ NPARC.nfle = {
     }, {
       id: 'F-A2-2', titre: 'Décrire le passé, faire des projets, comprendre une consigne', sub: 'L’imparfait (<i>quand j’étais petit</i>), le futur proche et le futur (<i>je vais partir, je partirai</i>), l’impératif des consignes (<i>lisez, soulignez</i>).', notions: ['V03', 'V04', 'V08'],
       bases: {
-        cours: '<p>Trois temps utiles :</p><ul><li><b>Imparfait</b> : décrire le passé, les habitudes. <i>Quand j’étais petit, j’habitais au Mali.</i></li><li><b>Futur proche</b> : <i>aller</i> + infinitif. <i>Demain, je vais jouer.</i></li><li><b>Impératif</b> : donner un ordre, sans sujet. <i>Lisez le texte.</i></li></ul><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Ce soir, je ___ (regarder) un film.</i> (futur proche)</p><ol><li>Le futur proche, c’est <i>aller</i> au présent + l’infinitif.</li><li><i>je</i> + <i>aller</i> : <i>je vais</i>.</li><li>J’écris <em class="fx">je vais regarder</em>.</li></ol></div>',
+        cours: '<p>Trois temps utiles :</p><ul><li><b>Imparfait</b> : décrire le passé, les habitudes. <i>Quand j’étais petit, j’habitais au Mali.</i></li><li><b>Futur proche</b> : <i>aller</i> + infinitif. <i>Demain, je vais jouer.</i></li><li><b>Impératif</b> : donner un ordre, sans sujet. <i>Lisez le texte.</i></li></ul><div class="ex-resolu"><p><b>Exemple.</b> <i>Ce soir, je ___ (regarder) un film.</i> (futur proche)</p><ol><li>Le futur proche, c’est <i>aller</i> au présent + l’infinitif.</li><li><i>je</i> + <i>aller</i> : <i>je vais</i>.</li><li>J’écris <em class="fx">je vais regarder</em>.</li></ol></div>',
         items: [
           ['<i>Demain, nous ___ partir.</i> (futur proche)', 'allons', '<i>aller</i> au présent.', ['allons', 'avons'], 'futur-proche'],
           ['<i>Avant, j’___ à Alger.</i> (habiter, imparfait)', 'habitais', 'Imparfait : <i>-ais</i>.', ['habite', 'habitais'], 'temps-forme'],
@@ -4785,7 +4785,7 @@ NPARC.nfle = {
         ['<i>Hier, j’ai joué.</i> est au…', 'passé composé', '<i>avoir</i> + participe.', ['passé composé', 'présent'], 'temps-compose'],
         ['Un ordre se termine souvent par…', 'un point d’exclamation ou un point', '<i>Viens ! Lisez le texte.</i>', ['un point d’exclamation ou un point', 'un point d’interrogation'], 'types-phrase']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Futur ou conditionnel ? » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Futur ou conditionnel ? » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Quand j’étais petit, je <b>jouais</b> dans la cour.</i> (habitude du passé)</li><li><i>Ce soir, je <b>vais jouer</b>. · Plus tard, je <b>jouerai</b> dans une équipe.</i> (futur)</li><li><i><b>Lisez</b> le texte, puis <b>répondez</b> aux questions.</i> (consigne)</li></ul>', regle: '<ul><li>L’<b>imparfait</b> a toujours les mêmes terminaisons : <i>-ais, -ais, -ait, -ions, -iez, -aient</i>.</li><li>Le <b>futur proche</b> parle d’un futur très proche ; le <b>futur simple</b> (<i>-rai, -ras, -ra…</i>) d’un futur plus lointain.</li><li>Les <b>consignes</b> sont à l’<b>impératif</b>.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Les verbes des consignes', consigne: 'Glisse sur chaque consigne ce qu’il faut faire.', labels: ['écrire', 'trouver', 'trier', 'expliquer'], err: 'consignes',
@@ -4818,7 +4818,7 @@ NPARC.nfle = {
     { etape: 'A2', dom: 'G', steps: [{
       id: 'F-A2-3', titre: 'Ne pas répéter : les pronoms le, la, lui, leur, en, y', sub: 'Dans une conversation : <i>Tu as vu Sami ? — Oui, je l’ai vu. Je lui parle.</i>', notions: ['G07', 'P07'],
       bases: {
-        cours: '<p>Pour ne pas répéter un mot, on le remplace par un <b>pronom</b>, placé <b>devant le verbe</b>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Tu connais Léa ? — Oui, je connais Léa.</i></p><ol><li>Je ne veux pas répéter <i>Léa</i>.</li><li><i>Léa</i> est une fille : <i>la</i>.</li><li>Je mets <i>la</i> devant le verbe : <em class="fx">Oui, je la connais.</em></li></ol></div>',
+        cours: '<p>Pour ne pas répéter un mot, on le remplace par un <b>pronom</b>, placé <b>devant le verbe</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Tu connais Léa ? — Oui, je connais Léa.</i></p><ol><li>Je ne veux pas répéter <i>Léa</i>.</li><li><i>Léa</i> est une fille : <i>la</i>.</li><li>Je mets <i>la</i> devant le verbe : <em class="fx">Oui, je la connais.</em></li></ol></div>',
         items: [
           ['<i>Je vois Paul.</i> → <i>Je ___ vois.</i>', 'le', 'Un garçon : <i>le</i>.', ['le', 'la', 'les'], 'pronom-compl'],
           ['<i>Je vois mes amis.</i> → <i>Je ___ vois.</i>', 'les', 'Plusieurs : <i>les</i>.', ['le', 'la', 'les'], 'pronom-compl'],
@@ -4845,7 +4845,7 @@ NPARC.nfle = {
         ['<i>il</i> remplace…', 'un garçon ou une chose masculine', '<i>il</i> : masculin singulier.', ['un garçon ou une chose masculine', 'une fille'], 'sujet-repere'],
         ['<i>Il parle à sa mère.</i> Il parle à qui ?', 'à sa mère', 'C’est le COI.', ['à sa mère', 'Il'], 'cod-coi']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Reprises pronominales — 6ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Reprises pronominales — 6ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Écoute la conversation.</p><ul><li><i>— Tu as ton livre ? — Oui, je <b>l’</b>ai.</i></li><li><i>— Tu as parlé au professeur ? — Oui, je <b>lui</b> ai parlé.</i></li><li><i>— Tu vas au CDI ? — Oui, j’<b>y</b> vais.</i> · <i>— Tu as des feutres ? — Oui, j’<b>en</b> ai.</i></li></ul>', regle: '<ul><li>Sans <i>à</i> : <b>le, la, l’, les</b>.</li><li>Avec <i>à</i> + une personne : <b>lui, leur</b>.</li><li>Avec <i>à</i> + un lieu ou une chose : <b>y</b>.</li><li>Une quantité (<i>du, des, un peu de</i>) : <b>en</b>.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Remplacer par un pronom', consigne: 'Récris la réponse avec un pronom.', err: 'pronom-compl',
@@ -4874,7 +4874,7 @@ NPARC.nfle = {
     { etape: 'A2', dom: 'H', steps: [{
       id: 'F-A2-4', titre: 'Les homophones : a / à, et / est, on / ont, son / sont', sub: 'Écrire un message sans faute : des mots qui se prononcent pareil mais s’écrivent autrement.', notions: ['H01', 'H03'],
       bases: {
-        cours: '<p>Certains mots se prononcent <b>pareil</b> mais ne s’écrivent pas pareil. Pour choisir, je <b>remplace</b> par un autre mot.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Il ___ un chat.</i> (a ou à ?)</p><ol><li>J’essaie de remplacer par <i>avait</i> : <i>Il avait un chat.</i> Ça marche.</li><li>C’est donc le verbe <i>avoir</i>.</li><li>J’écris <em class="fx">a</em>, sans accent.</li></ol></div>',
+        cours: '<p>Certains mots se prononcent <b>pareil</b> mais ne s’écrivent pas pareil. Pour choisir, je <b>remplace</b> par un autre mot.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Il ___ un chat.</i> (a ou à ?)</p><ol><li>J’essaie de remplacer par <i>avait</i> : <i>Il avait un chat.</i> Ça marche.</li><li>C’est donc le verbe <i>avoir</i>.</li><li>J’écris <em class="fx">a</em>, sans accent.</li></ol></div>',
         items: [
           ['<i>Je vais ___ Paris.</i>', 'à', '<i>Je vais avait Paris</i> : impossible.', ['a', 'à'], 'homo-a'],
           ['<i>Elle ___ gentille.</i>', 'est', 'On peut dire <i>était</i>.', ['et', 'est'], 'homo-et'],
@@ -4901,7 +4901,7 @@ NPARC.nfle = {
         ['<i>il est</i> est le verbe…', 'être', 'Présent de <i>être</i>.', ['avoir', 'être'], 'present-forme'],
         ['<i>son livre</i> : <i>son</i> veut dire…', 'à lui ou à elle', 'Déterminant possessif.', ['à lui ou à elle', 'ils sont'], 'homo-son']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Homophones » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Homophones » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Il <b>a</b> un vélo.</i> (avait) · <i>Il va <b>à</b> l’école.</i></li><li><i>Elle <b>est</b> là.</i> (était) · <i>Paul <b>et</b> Léa.</i> (et puis)</li><li><i>Ils <b>ont</b> faim.</i> (avaient) · <i><b>On</b> mange.</i> (il)</li><li><i>Ils <b>sont</b> là.</i> (étaient) · <i><b>son</b> sac</i> (mon)</li></ul>', regle: '<ul><li>Le <b>remplacement</b> donne la réponse : si on peut mettre le verbe à l’<b>imparfait</b> (<i>avait, était, avaient, étaient</i>), c’est le verbe.</li><li>Sinon, c’est l’autre mot.</li></ul>' },
       manip: [
         { kind: 'essai', titre: 'Remplacer pour choisir', consigne: 'Essaie les deux remplacements, puis choisis.', err: 'homo-a',
@@ -4930,7 +4930,7 @@ NPARC.nfle = {
     { etape: 'A2', dom: 'L', steps: [{
       id: 'F-A2-5', titre: 'Apprendre des mots : synonymes, contraires, familles', sub: 'Enrichir son vocabulaire : trouver un mot de même sens, un contraire, un mot plus général, un mot de la même famille.', notions: ['L05', 'L02', 'L08'],
       bases: {
-        cours: '<p>Pour apprendre un mot nouveau, je le relie à des mots que je connais :</p><ul><li>un <b>synonyme</b> : même sens (<i>content = joyeux</i>) ;</li><li>un <b>contraire</b> : sens opposé (<i>grand / petit</i>) ;</li><li>un mot de la même <b>famille</b> : même radical (<i>jardin, jardiner, jardinier</i>).</li></ul><div class="ex-resolu"><p><b>Exemple résolu.</b> Le contraire de <i>ouvrir</i></p><ol><li><i>ouvrir</i> : la porte n’est plus fermée.</li><li>Le contraire, c’est faire l’action inverse.</li><li>J’écris <em class="fx">fermer</em>.</li></ol></div>',
+        cours: '<p>Pour apprendre un mot nouveau, je le relie à des mots que je connais :</p><ul><li>un <b>synonyme</b> : même sens (<i>content = joyeux</i>) ;</li><li>un <b>contraire</b> : sens opposé (<i>grand / petit</i>) ;</li><li>un mot de la même <b>famille</b> : même radical (<i>jardin, jardiner, jardinier</i>).</li></ul><div class="ex-resolu"><p><b>Exemple.</b> Le contraire de <i>ouvrir</i></p><ol><li><i>ouvrir</i> : la porte n’est plus fermée.</li><li>Le contraire, c’est faire l’action inverse.</li><li>J’écris <em class="fx">fermer</em>.</li></ol></div>',
         items: [
           ['Synonyme de <i>rapide</i> :', 'vite', 'Même sens.', ['lent', 'vite'], 'vocabulaire'],
           ['Contraire de <i>chaud</i> :', 'froid', 'Sens opposé.', ['froid', 'tiède'], 'vocabulaire'],
@@ -4957,7 +4957,7 @@ NPARC.nfle = {
         ['<i>chien, chat, lapin</i> sont des…', 'animaux', 'Le mot général.', ['animaux', 'objets'], 'hyper'],
         ['Contraire de <i>oui</i> :', 'non', 'Sens opposé.', ['non', 'si'], 'vocabulaire']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Vocabulaire — 6ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Vocabulaire — 6ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Regarde ces mots.</p><ul><li><i><b>dent</b>, <b>dent</b>iste, <b>dent</b>ifrice</i> : une famille.</li><li><i>joli = beau</i> : synonymes. · <i>joli / laid</i> : contraires.</li><li><i>véhicule</i> → <i>voiture, bus, vélo</i> : un mot général et des mots précis.</li></ul>', regle: '<ul><li>Les mots vont en <b>réseaux</b> : apprendre un mot avec sa <b>famille</b>, un <b>synonyme</b> et un <b>contraire</b>, c’est en apprendre quatre d’un coup.</li><li>Les <b>préfixes</b> <i>in-, im-, dé-, mal-</i> forment souvent des <b>contraires</b>.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Synonyme, contraire ou même famille ?', consigne: 'Glisse les étiquettes sur chaque paire.', labels: ['synonymes', 'contraires', 'même famille'], err: 'vocabulaire',
@@ -4988,7 +4988,7 @@ NPARC.nfle = {
     { etape: 'B1', dom: 'P', steps: [{
       id: 'F-B1-1', titre: 'Expliquer : phrases complexes et connecteurs', sub: 'Expliquer et justifier en classe : relier deux idées avec <i>qui, que, quand, parce que, mais, donc</i>.', notions: ['P16', 'P17', 'P30'],
       bases: {
-        cours: '<p>Pour expliquer, on relie deux phrases en une seule, avec un <b>petit mot de liaison</b>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Je reste à la maison. Je suis malade.</i></p><ol><li>Pourquoi je reste ? Parce que je suis malade : c’est la cause.</li><li>Le mot de la cause : <i>parce que</i>.</li><li>J’écris <em class="fx">Je reste à la maison parce que je suis malade.</em></li></ol></div>',
+        cours: '<p>Pour expliquer, on relie deux phrases en une seule, avec un <b>petit mot de liaison</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Je reste à la maison. Je suis malade.</i></p><ol><li>Pourquoi je reste ? Parce que je suis malade : c’est la cause.</li><li>Le mot de la cause : <i>parce que</i>.</li><li>J’écris <em class="fx">Je reste à la maison parce que je suis malade.</em></li></ol></div>',
         items: [
           ['<i>Il pleut, ___ je prends un parapluie.</i>', 'donc', 'La conséquence.', ['donc', 'mais'], 'connecteurs'],
           ['<i>J’aime le foot ___ je ne joue pas bien.</i>', 'mais', 'Une opposition.', ['donc', 'mais'], 'connecteurs'],
@@ -5015,7 +5015,7 @@ NPARC.nfle = {
         ['<i>et</i> sert à…', 'ajouter', '<i>toi et moi</i>.', ['ajouter', 'opposer'], 'conj-coord'],
         ['<i>pourquoi ?</i> demande…', 'la cause', 'On répond <i>parce que</i>.', ['la cause', 'le lieu'], 'cc-type']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Les connecteurs logiques — 6ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les connecteurs logiques — 6ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>J’ai un frère. Mon frère joue au rugby.</i> → <i>J’ai un frère <b>qui</b> joue au rugby.</i></li><li><i>Je suis en retard. Le bus n’est pas venu.</i> → <i>Je suis en retard <b>parce que</b> le bus n’est pas venu.</i></li></ul>', regle: '<ul><li>Une <b>phrase complexe</b> a <b>plusieurs verbes conjugués</b>.</li><li>Les mots de liaison disent le <b>lien</b> entre les idées : la <b>cause</b> (<i>parce que, car</i>), la <b>conséquence</b> (<i>donc</i>), l’<b>opposition</b> (<i>mais</i>), le <b>temps</b> (<i>quand</i>).</li><li><i>qui, que, où</i> évitent de <b>répéter un nom</b>.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Relier deux phrases', consigne: 'Écris une seule phrase avec le mot donné.', err: 'connecteurs',
@@ -5047,7 +5047,7 @@ NPARC.nfle = {
     }, {
       id: 'F-B1-2', titre: 'Rapporter des paroles ; comprendre une consigne', sub: 'Répéter ce qu’a dit le professeur, écrire un dialogue, comprendre qui parle dans un texte.', notions: ['P26', 'P27', 'P25'],
       bases: {
-        cours: '<p>Pour <b>répéter</b> les paroles de quelqu’un, on peut les citer entre <b>guillemets</b> ou les <b>raconter</b> avec <i>que</i>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> Le professeur dit : <i>« Le contrôle est lundi. »</i></p><ol><li>Je raconte à mes parents : <i>Le professeur dit que…</i></li><li>J’enlève les guillemets.</li><li>J’écris <em class="fx">Le professeur dit que le contrôle est lundi.</em></li></ol></div>',
+        cours: '<p>Pour <b>répéter</b> les paroles de quelqu’un, on peut les citer entre <b>guillemets</b> ou les <b>raconter</b> avec <i>que</i>.</p><div class="ex-resolu"><p><b>Exemple.</b> Le professeur dit : <i>« Le contrôle est lundi. »</i></p><ol><li>Je raconte à mes parents : <i>Le professeur dit que…</i></li><li>J’enlève les guillemets.</li><li>J’écris <em class="fx">Le professeur dit que le contrôle est lundi.</em></li></ol></div>',
         items: [
           ['<i>Léa dit : « J’ai faim. »</i> Qui a faim ?', 'Léa', '<i>je</i> = celle qui parle : Léa.', ['Léa', 'moi'], 'enonciation'],
           ['Les paroles exactes sont entre…', 'guillemets', '« … »', ['guillemets', 'parenthèses'], 'ponctuation'],
@@ -5074,7 +5074,7 @@ NPARC.nfle = {
         ['<i>tu</i> désigne…', 'celui qui écoute', 'La personne à qui l’on parle.', ['celui qui parle', 'celui qui écoute'], 'enonciation'],
         ['<i>Fermez la porte.</i> est…', 'un ordre', 'Impératif.', ['une question', 'un ordre'], 'types-phrase']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Le discours rapporté » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Le discours rapporté » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Le professeur dit : « <b>Rangez</b> vos affaires. »</i> → <i>Le professeur nous dit <b>de ranger</b> nos affaires.</i></li><li><i>Le professeur demande : « <b>Qui</b> a fini ? »</i> → <i>Le professeur demande <b>qui</b> a fini.</i></li><li><i>— Bonjour ! dit Ali.<br>— Salut ! répond Nina.</i></li></ul>', regle: '<ul><li>Au <b>discours direct</b>, on cite les paroles exactes : deux-points, guillemets, tirets dans un dialogue.</li><li>Au <b>discours indirect</b>, on les raconte : <i>dire que, demander si, dire de</i> + infinitif ; les <b>pronoms changent</b> (<i>je → il, vous → nous</i>).</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Répéter ce qu’a dit le professeur', consigne: 'Rapporte les paroles au discours indirect, en commençant comme indiqué.', err: 'discours-indirect',
@@ -5106,7 +5106,7 @@ NPARC.nfle = {
     { etape: 'B1', dom: 'V', steps: [{
       id: 'F-B1-3', titre: 'Être poli, souhaiter : le conditionnel et le subjonctif', sub: 'Demander poliment (<i>je voudrais</i>), imaginer (<i>si j’étais…</i>), dire ce qu’il faut faire (<i>il faut que tu viennes</i>).', notions: ['V09', 'V11'],
       bases: {
-        cours: '<p>Le <b>conditionnel</b> sert à être poli et à imaginer : <i>Je <b>voudrais</b> un renseignement. Si j’étais riche, je <b>voyagerais</b>.</i> Le <b>subjonctif</b> vient après <i>il faut que</i>, <i>je veux que</i> : <i>Il faut que tu <b>viennes</b>.</i></p><div class="ex-resolu"><p><b>Exemple résolu.</b> Au secrétariat : <i>Je veux un certificat.</i> → plus poli</p><ol><li><i>Je veux</i> est un peu brutal.</li><li>Je mets <i>vouloir</i> au conditionnel : <i>je voudrais</i>.</li><li>J’écris <em class="fx">Je voudrais un certificat, s’il vous plait.</em></li></ol></div>',
+        cours: '<p>Le <b>conditionnel</b> sert à être poli et à imaginer : <i>Je <b>voudrais</b> un renseignement. Si j’étais riche, je <b>voyagerais</b>.</i> Le <b>subjonctif</b> vient après <i>il faut que</i>, <i>je veux que</i> : <i>Il faut que tu <b>viennes</b>.</i></p><div class="ex-resolu"><p><b>Exemple.</b> Au secrétariat : <i>Je veux un certificat.</i> → plus poli</p><ol><li><i>Je veux</i> est un peu brutal.</li><li>Je mets <i>vouloir</i> au conditionnel : <i>je voudrais</i>.</li><li>J’écris <em class="fx">Je voudrais un certificat, s’il vous plait.</em></li></ol></div>',
         items: [
           ['Le plus poli :', 'Pourriez-vous m’aider ?', 'Conditionnel de <i>pouvoir</i>.', ['Aidez-moi.', 'Pourriez-vous m’aider ?'], 'cond-forme'],
           ['<i>Je ___ un verre d’eau.</i> (poli)', 'voudrais', 'Conditionnel.', ['veux', 'voudrais'], 'cond-forme'],
@@ -5133,7 +5133,7 @@ NPARC.nfle = {
         ['<i>je jouais</i> est à…', 'l’imparfait', 'Terminaison <i>-ais</i>.', ['l’imparfait', 'au futur'], 'temps-forme'],
         ['Pour être poli, on dit…', 's’il vous plait', 'Formule de politesse.', ['s’il vous plait', 'vite'], 'niveaux-langue']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Conjugaison des modes » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Conjugaison des modes » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Je <b>veux</b> sortir.</i> · <i>Je <b>voudrais</b> sortir, s’il vous plait.</i></li><li><i>Je <b>jouerai</b> demain.</i> (futur, c’est sûr) · <i>Si j’avais le temps, je <b>jouerais</b>.</i> (imaginé)</li><li><i>Tu <b>fais</b> tes devoirs.</i> · <i>Il faut que tu <b>fasses</b> tes devoirs.</i></li></ul>', regle: '<ul><li>Le <b>conditionnel</b> = <b>radical du futur</b> + <b>terminaisons de l’imparfait</b> (<i>-ais, -ais, -ait, -ions, -iez, -aient</i>). Il rend une demande plus <b>polie</b> et exprime ce qu’on <b>imagine</b>.</li><li>Le <b>subjonctif</b> exprime ce qu’on <b>veut</b>, ce qu’il <b>faut</b> faire ; il suit <i>que</i>.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Demander poliment', consigne: 'Récris la demande au conditionnel, pour être poli.', err: 'cond-forme',
@@ -5168,7 +5168,7 @@ NPARC.nfle = {
     { etape: 'B1', dom: 'L', steps: [{
       id: 'F-B1-4', titre: 'Comprendre les textes : sens figuré, expressions, niveaux de langue', sub: 'Comprendre un mot qui a plusieurs sens, une expression imagée, et savoir comment parler selon la personne.', notions: ['L07', 'L11', 'L12'],
       bases: {
-        cours: '<p>Un mot peut avoir <b>plusieurs sens</b>. Une <b>expression</b> ne se comprend pas mot à mot. Et on ne parle pas pareil à un ami et au directeur.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>J’ai un chat dans la gorge.</i></p><ol><li>Il n’y a pas vraiment d’animal dans ma gorge.</li><li>C’est une image : ma voix est bizarre, je tousse un peu.</li><li>C’est une <em class="fx">expression</em> : on la comprend en entier, pas mot à mot.</li></ol></div>',
+        cours: '<p>Un mot peut avoir <b>plusieurs sens</b>. Une <b>expression</b> ne se comprend pas mot à mot. Et on ne parle pas pareil à un ami et au directeur.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>J’ai un chat dans la gorge.</i></p><ol><li>Il n’y a pas vraiment d’animal dans ma gorge.</li><li>C’est une image : ma voix est bizarre, je tousse un peu.</li><li>C’est une <em class="fx">expression</em> : on la comprend en entier, pas mot à mot.</li></ol></div>',
         items: [
           ['<i>Il pleut des cordes</i> veut dire :', 'il pleut très fort', 'Expression imagée.', ['il pleut très fort', 'il tombe des cordes'], 'expressions'],
           ['<i>Avoir le cafard</i> veut dire :', 'être triste', 'Expression familière.', ['être triste', 'avoir un insecte'], 'expressions'],
@@ -5195,7 +5195,7 @@ NPARC.nfle = {
         ['<i>une souris</i> peut être…', 'un animal ou un objet', 'Un mot, deux sens.', ['un animal ou un objet', 'seulement un animal'], 'polysemie'],
         ['On vouvoie…', 'un adulte qu’on ne connait pas', 'Par politesse.', ['un adulte qu’on ne connait pas', 'son petit frère'], 'niveaux-langue']
       ],
-      rappelVers: 'Si tu as manqué une question, ouvre les flashcards « Expressions » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Expressions » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Le lion <b>dévore</b> sa proie.</i> (il mange) · <i>Elle <b>dévore</b> les livres.</i> (elle lit beaucoup)</li><li><i>Je suis <b>crevé</b>.</i> (familier) · <i>Je suis <b>fatigué</b>.</i> (courant) · <i>Je suis <b>épuisé</b>.</i> (soutenu)</li><li>Au Québec : <i>la fin de semaine</i> ; en France : <i>le weekend</i>.</li></ul>', regle: '<ul><li>Le <b>sens propre</b> est le sens concret ; le <b>sens figuré</b> est une image.</li><li>Le <b>niveau de langue</b> change selon la personne à qui l’on parle : <b>familier</b> (amis), <b>courant</b> (tout le monde), <b>soutenu</b> (écrit, discours).</li><li>Le français est aussi différent selon les pays : toutes ces façons de parler sont du français.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Familier, courant ou soutenu ?', consigne: 'Glisse les étiquettes sur chaque mot.', labels: ['familier', 'courant', 'soutenu'], err: 'niveaux-langue',
@@ -5569,7 +5569,7 @@ NPARC.n0 = {
       "P01"
      ],
      "bases": {
-      "cours": "<p>Le <b>verbe conjugué</b> change quand on change le moment.</p><ul><li><i>Aujourd’hui, Léo <b>mange</b>.</i></li><li><i>Hier, Léo <b>mangeait</b>.</i></li><li><i>Demain, Léo <b>mangera</b>.</i></li></ul><div class=\"ex-resolu\"><p><b>Exemple résolu.</b> <i>Le chat dort sur le lit.</i></p><ol><li>Je commence par <i>Hier</i> : <i>Hier, le chat dormait sur le lit.</i></li><li>Le mot qui a changé, c’est <em class=\"fx\">dort</em> : c’est le verbe.</li></ol></div>",
+      "cours": "<p>Le <b>verbe conjugué</b> change quand on change le moment.</p><ul><li><i>Aujourd’hui, Léo <b>mange</b>.</i></li><li><i>Hier, Léo <b>mangeait</b>.</i></li><li><i>Demain, Léo <b>mangera</b>.</i></li></ul><div class=\"ex-resolu\"><p><b>Exemple.</b> <i>Le chat dort sur le lit.</i></p><ol><li>Je commence par <i>Hier</i> : <i>Hier, le chat dormait sur le lit.</i></li><li>Le mot qui a changé, c’est <em class=\"fx\">dort</em> : c’est le verbe.</li></ol></div>",
       "items": [
        [
         "<i>Nina chante.</i> Le verbe est :",
@@ -5647,7 +5647,7 @@ NPARC.n0 = {
        ]
       ]
      ],
-     "rappelVers": "Si tu as manqué une question, ouvre le mémo « Les manipulations ».",
+     "rappelVers": "Si tu as fait une erreur sur une question, ouvre le mémo « Les manipulations ».",
      "observer": {
       "obs": "<p>Compare les trois phrases.</p><ul><li><i>Aujourd’hui, les élèves <b>travaillent</b>.</i></li><li><i>Hier, les élèves <b>travaillaient</b>.</i></li><li><i>Les élèves <b>ne</b> travaillent <b>pas</b>.</i></li></ul>",
       "regle": "<ul><li>Le <b>verbe conjugué</b> est le mot qui <b>change quand on change le moment</b> (<i>hier, demain</i>).</li><li>On peut aussi l’<b>encadrer</b> par <b><i>ne… pas</i></b>.</li></ul>"
@@ -5974,7 +5974,7 @@ NPARC.n0 = {
       "P02"
      ],
      "bases": {
-      "cours": "<p>Le <b>sujet</b> dit <b>qui</b> fait l’action du verbe. On le trouve en l’encadrant par <b><i>c’est… qui</i></b>.</p><div class=\"ex-resolu\"><p><b>Exemple résolu.</b> <i>Le chien aboie.</i></p><ol><li>Je trouve le verbe : <i>aboie</i>.</li><li>J’encadre : <i><b>C’est</b> le chien <b>qui</b> aboie.</i></li><li>Le sujet est <em class=\"fx\">le chien</em>.</li></ol></div>",
+      "cours": "<p>Le <b>sujet</b> dit <b>qui</b> fait l’action du verbe. On le trouve en l’encadrant par <b><i>c’est… qui</i></b>.</p><div class=\"ex-resolu\"><p><b>Exemple.</b> <i>Le chien aboie.</i></p><ol><li>Je trouve le verbe : <i>aboie</i>.</li><li>J’encadre : <i><b>C’est</b> le chien <b>qui</b> aboie.</i></li><li>Le sujet est <em class=\"fx\">le chien</em>.</li></ol></div>",
       "items": [
        [
         "<i>Tom joue au foot.</i> Le sujet est :",
@@ -6047,7 +6047,7 @@ NPARC.n0 = {
        ]
       ]
      ],
-     "rappelVers": "Si tu as manqué une question, refais l’étape « Le verbe conjugué ».",
+     "rappelVers": "Si tu as fait une erreur sur une question, refais l’étape « Le verbe conjugué ».",
      "observer": {
       "obs": "<ul><li><i><b>C’est</b> Inès <b>qui</b> dessine.</i></li><li><i><b>Ce sont</b> mes cousins <b>qui</b> arrivent.</i></li><li><i>Inès dessine → <b>Elle</b> dessine.</i></li></ul>",
       "regle": "<ul><li>Le <b>sujet</b> se trouve en l’<b>encadrant</b> par <b><i>c’est… qui</i></b> (ou <i>ce sont… qui</i>).</li><li>On peut le <b>remplacer</b> par un pronom : <i>il, elle, ils, elles</i>.</li></ul>"
@@ -6366,7 +6366,7 @@ NPARC.n0 = {
       "P03"
      ],
      "bases": {
-      "cours": "<p>Une <b>phrase</b> commence par une <b>majuscule</b> et finit par un <b>point</b>.</p><ul><li><b>.</b> je dis quelque chose : <i>Il pleut.</i></li><li><b>?</b> je pose une question : <i>Il pleut ?</i></li><li><b>!</b> je m’exclame ou je donne un ordre : <i>Viens !</i></li></ul><div class=\"ex-resolu\"><p><b>Exemple résolu.</b> <i>tu viens avec nous</i></p><ol><li>Je demande quelque chose : je mets un <em class=\"fx\">?</em></li><li>J’ajoute la majuscule : <i><b>T</b>u viens avec nous ?</i></li></ol></div>",
+      "cours": "<p>Une <b>phrase</b> commence par une <b>majuscule</b> et finit par un <b>point</b>.</p><ul><li><b>.</b> je dis quelque chose : <i>Il pleut.</i></li><li><b>?</b> je pose une question : <i>Il pleut ?</i></li><li><b>!</b> je m’exclame ou je donne un ordre : <i>Viens !</i></li></ul><div class=\"ex-resolu\"><p><b>Exemple.</b> <i>tu viens avec nous</i></p><ol><li>Je demande quelque chose : je mets un <em class=\"fx\">?</em></li><li>J’ajoute la majuscule : <i><b>T</b>u viens avec nous ?</i></li></ol></div>",
       "items": [
        [
         "<i>Quelle heure est-il</i> se termine par :",
@@ -6439,7 +6439,7 @@ NPARC.n0 = {
        ]
       ]
      ],
-     "rappelVers": "Si tu as manqué une question, refais les étapes sur le verbe et le sujet.",
+     "rappelVers": "Si tu as fait une erreur sur une question, refais les étapes sur le verbe et le sujet.",
      "observer": {
       "obs": "<ul><li><i>Tu as faim<b>.</b></i></li><li><i>Tu as faim<b> ?</b></i> · <i><b>Est-ce que</b> tu as faim ?</i></li><li><i>Mange<b> !</b></i></li></ul>",
       "regle": "<ul><li>Le <b>point final</b> dit le type de phrase : <b>.</b> je dis, <b>?</b> je demande, <b>!</b> je m’exclame ou j’ordonne.</li><li>Dans un ordre, il n’y a <b>pas de sujet</b> : <i>Mange !</i></li></ul>"
@@ -6726,7 +6726,7 @@ NPARC.n0 = {
       "G01"
      ],
      "bases": {
-      "cours": "<p>Un même mot peut être un <b>nom</b> ou un <b>verbe</b>.</p><ul><li><i><b>la</b> danse</i> : on peut mettre <b>un déterminant</b> devant, c’est un <b>nom</b>.</li><li><i><b>elle</b> danse</i> : on peut mettre <b>un sujet</b> devant et changer le moment (<i>elle dansait</i>), c’est un <b>verbe</b>.</li></ul><div class=\"ex-resolu\"><p><b>Exemple résolu.</b> <i>Le nageur nage vite.</i></p><ol><li><i>le nageur</i> : un déterminant devant, c’est un <em class=\"fx\">nom</em>.</li><li><i>nage</i> : hier, il <i>nageait</i>, c’est un <em class=\"fx\">verbe</em>.</li></ol></div>",
+      "cours": "<p>Un même mot peut être un <b>nom</b> ou un <b>verbe</b>.</p><ul><li><i><b>la</b> danse</i> : on peut mettre <b>un déterminant</b> devant, c’est un <b>nom</b>.</li><li><i><b>elle</b> danse</i> : on peut mettre <b>un sujet</b> devant et changer le moment (<i>elle dansait</i>), c’est un <b>verbe</b>.</li></ul><div class=\"ex-resolu\"><p><b>Exemple.</b> <i>Le nageur nage vite.</i></p><ol><li><i>le nageur</i> : un déterminant devant, c’est un <em class=\"fx\">nom</em>.</li><li><i>nage</i> : hier, il <i>nageait</i>, c’est un <em class=\"fx\">verbe</em>.</li></ol></div>",
       "items": [
        [
         "<i>une table</i> : <i>table</i> est…",
@@ -6800,7 +6800,7 @@ NPARC.n0 = {
        ]
       ]
      ],
-     "rappelVers": "Si tu as manqué une question, refais l’étape « Le verbe conjugué ».",
+     "rappelVers": "Si tu as fait une erreur sur une question, refais l’étape « Le verbe conjugué ».",
      "observer": {
       "obs": "<ul><li><i><b>La</b> marche est longue.</i> · <i><b>Je</b> marche vite.</i></li><li><i><b>Un</b> livre.</i> · <i><b>Je</b> livre des pizzas.</i></li></ul>",
       "regle": "<ul><li>Si je peux mettre <b><i>le, la, un, une</i></b> devant, c’est un <b>nom</b>.</li><li>Si je peux mettre <b><i>je, il, nous</i></b> devant et <b>changer le moment</b>, c’est un <b>verbe</b>.</li></ul>"
@@ -7087,7 +7087,7 @@ NPARC.n0 = {
       "G02"
      ],
      "bases": {
-      "cours": "<p>Le <b>déterminant</b> est le petit mot placé <b>devant le nom</b>. Il dit si le nom est <b>masculin ou féminin</b>, <b>singulier ou pluriel</b>.</p><ul><li><i><b>le</b> chat, <b>un</b> chat, <b>mon</b> chat, <b>ce</b> chat</i></li><li><i><b>la</b> table, <b>une</b> table, <b>ma</b> table</i></li><li><i><b>les</b> chats, <b>des</b> tables, <b>ces</b> livres</i></li></ul><div class=\"ex-resolu\"><p><b>Exemple résolu.</b> <i>___ fleurs sont belles.</i></p><ol><li>Le nom <i>fleurs</i> est au <em class=\"fx\">pluriel</em> (avec un <i>s</i>).</li><li>Je choisis un déterminant pluriel : <i><b>Les</b> fleurs sont belles.</i></li></ol></div>",
+      "cours": "<p>Le <b>déterminant</b> est le petit mot placé <b>devant le nom</b>. Il dit si le nom est <b>masculin ou féminin</b>, <b>singulier ou pluriel</b>.</p><ul><li><i><b>le</b> chat, <b>un</b> chat, <b>mon</b> chat, <b>ce</b> chat</i></li><li><i><b>la</b> table, <b>une</b> table, <b>ma</b> table</i></li><li><i><b>les</b> chats, <b>des</b> tables, <b>ces</b> livres</i></li></ul><div class=\"ex-resolu\"><p><b>Exemple.</b> <i>___ fleurs sont belles.</i></p><ol><li>Le nom <i>fleurs</i> est au <em class=\"fx\">pluriel</em> (avec un <i>s</i>).</li><li>Je choisis un déterminant pluriel : <i><b>Les</b> fleurs sont belles.</i></li></ol></div>",
       "items": [
        [
         "___ vélo",
@@ -7160,7 +7160,7 @@ NPARC.n0 = {
        ]
       ]
      ],
-     "rappelVers": "Si tu as manqué une question, refais l’étape « Nom ou verbe ? ».",
+     "rappelVers": "Si tu as fait une erreur sur une question, refais l’étape « Nom ou verbe ? ».",
      "observer": {
       "obs": "<ul><li><i><b>le</b> sac → <b>mon</b> sac → <b>ce</b> sac → <b>un</b> sac</i></li><li><i><b>la</b> trousse → <b>ma</b> trousse → <b>cette</b> trousse</i></li><li><i><b>les</b> cahiers → <b>mes</b> cahiers → <b>ces</b> cahiers</i></li></ul>",
       "regle": "<ul><li>Le déterminant se <b>remplace</b> par un autre déterminant : <i>le, mon, ce, un</i>.</li><li>Il a le <b>même genre</b> et le <b>même nombre</b> que le nom : <i><b>ma</b> trousse</i>, <i><b>mes</b> cahiers</i>.</li></ul>"
@@ -7484,7 +7484,7 @@ NPARC.n0 = {
       "G10"
      ],
      "bases": {
-      "cours": "<p>Dans le <b>groupe nominal</b>, le nom donne son <b>genre</b> et son <b>nombre</b> au déterminant et à l’adjectif.</p><ul><li><i>un pull noir</i> → <i>une robe noir<b>e</b></i> (féminin : <b>-e</b>)</li><li><i>un pull noir</i> → <i>des pull<b>s</b> noir<b>s</b></i> (pluriel : <b>-s</b>)</li></ul><div class=\"ex-resolu\"><p><b>Exemple résolu.</b> <i>des robes ___</i> (vert)</p><ol><li>Le nom <i>robes</i> est <em class=\"fx\">féminin pluriel</em>.</li><li>J’ajoute <i>-e</i> et <i>-s</i> : <i>des robes vert<b>es</b></i>.</li></ol></div>",
+      "cours": "<p>Dans le <b>groupe nominal</b>, le nom donne son <b>genre</b> et son <b>nombre</b> au déterminant et à l’adjectif.</p><ul><li><i>un pull noir</i> → <i>une robe noir<b>e</b></i> (féminin : <b>-e</b>)</li><li><i>un pull noir</i> → <i>des pull<b>s</b> noir<b>s</b></i> (pluriel : <b>-s</b>)</li></ul><div class=\"ex-resolu\"><p><b>Exemple.</b> <i>des robes ___</i> (vert)</p><ol><li>Le nom <i>robes</i> est <em class=\"fx\">féminin pluriel</em>.</li><li>J’ajoute <i>-e</i> et <i>-s</i> : <i>des robes vert<b>es</b></i>.</li></ol></div>",
       "items": [
        [
         "<i>une jupe ___</i> (bleu)",
@@ -7557,7 +7557,7 @@ NPARC.n0 = {
        ]
       ]
      ],
-     "rappelVers": "Si tu as manqué une question, refais l’étape « Le déterminant ».",
+     "rappelVers": "Si tu as fait une erreur sur une question, refais l’étape « Le déterminant ».",
      "observer": {
       "obs": "<ul><li><i>un grand jardin</i></li><li><i>une grand<b>e</b> maison</i></li><li><i>de<b>s</b> grand<b>s</b> jardin<b>s</b></i></li><li><i>de<b>s</b> grand<b>es</b> maison<b>s</b></i></li></ul>",
       "regle": "<ul><li>Le <b>nom</b> commande : il donne son <b>genre</b> et son <b>nombre</b>.</li><li>Le <b>déterminant</b> et l’<b>adjectif</b> s’accordent : <b>-e</b> au féminin, <b>-s</b> au pluriel.</li></ul>"
@@ -7912,7 +7912,7 @@ NPARC.n0 = {
       "V02"
      ],
      "bases": {
-      "cours": "<p>Les verbes les plus fréquents changent beaucoup au présent. Il faut les savoir par cœur.</p><div class=\"tw\"><table><tr><th></th><th>être</th><th>avoir</th><th>aller</th><th>faire</th></tr><tr><td>je</td><td>suis</td><td>ai (<i>j’ai</i>)</td><td>vais</td><td>fais</td></tr><tr><td>tu</td><td>es</td><td>as</td><td>vas</td><td>fais</td></tr><tr><td>il, elle</td><td>est</td><td>a</td><td>va</td><td>fait</td></tr><tr><td>nous</td><td>sommes</td><td>avons</td><td>allons</td><td>faisons</td></tr><tr><td>vous</td><td>êtes</td><td>avez</td><td>allez</td><td>faites</td></tr><tr><td>ils, elles</td><td>sont</td><td>ont</td><td>vont</td><td>font</td></tr></table></div><div class=\"ex-resolu\"><p><b>Exemple résolu.</b> <i>Nous ___ contents.</i> (être)</p><ol><li>Le sujet est <i>nous</i>.</li><li>Je récite : <i>nous <b>sommes</b></i>. → <i>Nous sommes contents.</i></li></ol></div>",
+      "cours": "<p>Les verbes les plus fréquents changent beaucoup au présent. Il faut les savoir par cœur.</p><div class=\"tw\"><table><tr><th></th><th>être</th><th>avoir</th><th>aller</th><th>faire</th></tr><tr><td>je</td><td>suis</td><td>ai (<i>j’ai</i>)</td><td>vais</td><td>fais</td></tr><tr><td>tu</td><td>es</td><td>as</td><td>vas</td><td>fais</td></tr><tr><td>il, elle</td><td>est</td><td>a</td><td>va</td><td>fait</td></tr><tr><td>nous</td><td>sommes</td><td>avons</td><td>allons</td><td>faisons</td></tr><tr><td>vous</td><td>êtes</td><td>avez</td><td>allez</td><td>faites</td></tr><tr><td>ils, elles</td><td>sont</td><td>ont</td><td>vont</td><td>font</td></tr></table></div><div class=\"ex-resolu\"><p><b>Exemple.</b> <i>Nous ___ contents.</i> (être)</p><ol><li>Le sujet est <i>nous</i>.</li><li>Je récite : <i>nous <b>sommes</b></i>. → <i>Nous sommes contents.</i></li></ol></div>",
       "items": [
        [
         "<i>Tu ___ un chat.</i> (avoir)",
@@ -7986,7 +7986,7 @@ NPARC.n0 = {
        ]
       ]
      ],
-     "rappelVers": "Si tu as manqué une question, refais l’étape « Le sujet du verbe ».",
+     "rappelVers": "Si tu as fait une erreur sur une question, refais l’étape « Le sujet du verbe ».",
      "observer": {
       "obs": "<ul><li><i>je chant<b>e</b>, tu chant<b>es</b>, il chant<b>e</b></i></li><li><i>nous chant<b>ons</b>, vous chant<b>ez</b>, ils chant<b>ent</b></i></li><li><i>je <b>dis</b>, nous <b>disons</b>, vous <b>dites</b> · je <b>viens</b>, ils <b>viennent</b></i></li></ul>",
       "regle": "<ul><li>Les verbes en <b>-er</b> : <b>-e, -es, -e, -ons, -ez, -ent</b>.</li><li>La <b>terminaison</b> dépend du <b>sujet</b> : je cherche d’abord le sujet.</li><li><i>être, avoir, aller, faire, dire, venir</i> sont <b>irréguliers</b> : on les apprend par cœur.</li></ul>"
@@ -8338,7 +8338,7 @@ NPARC.n0 = {
       "H01"
      ],
      "bases": {
-      "cours": "<p><b><i>a</i></b> est le verbe <i>avoir</i>. <b><i>à</i></b> est un petit mot qui ne change pas.</p><ul><li>Si je peux dire <b><i>avait</i></b>, j’écris <b><i>a</i></b> : <i>Il <b>a</b> un vélo</i> → <i>Il avait un vélo</i>.</li><li>Sinon, j’écris <b><i>à</i></b> : <i>Il va <b>à</b> l’école</i> (on ne peut pas dire <i>il va avait l’école</i>).</li></ul><div class=\"ex-resolu\"><p><b>Exemple résolu.</b> <i>Elle ___ faim.</i></p><ol><li>J’essaie : <i>Elle avait faim.</i> Ça marche.</li><li>J’écris <em class=\"fx\">a</em> sans accent : <i>Elle a faim.</i></li></ol></div>",
+      "cours": "<p><b><i>a</i></b> est le verbe <i>avoir</i>. <b><i>à</i></b> est un petit mot qui ne change pas.</p><ul><li>Si je peux dire <b><i>avait</i></b>, j’écris <b><i>a</i></b> : <i>Il <b>a</b> un vélo</i> → <i>Il avait un vélo</i>.</li><li>Sinon, j’écris <b><i>à</i></b> : <i>Il va <b>à</b> l’école</i> (on ne peut pas dire <i>il va avait l’école</i>).</li></ul><div class=\"ex-resolu\"><p><b>Exemple.</b> <i>Elle ___ faim.</i></p><ol><li>J’essaie : <i>Elle avait faim.</i> Ça marche.</li><li>J’écris <em class=\"fx\">a</em> sans accent : <i>Elle a faim.</i></li></ol></div>",
       "items": [
        [
         "<i>Lina ___ un chat.</i>",
@@ -8412,7 +8412,7 @@ NPARC.n0 = {
        ]
       ]
      ],
-     "rappelVers": "Si tu as manqué une question, refais l’étape « Le présent des verbes fréquents ».",
+     "rappelVers": "Si tu as fait une erreur sur une question, refais l’étape « Le présent des verbes fréquents ».",
      "observer": {
       "obs": "<ul><li><i>Sami <b>a</b> une trottinette.</i> → <i>Sami <b>avait</b> une trottinette.</i></li><li><i>Sami va <b>à</b> la plage.</i> → <i>Sami va <s>avait</s> la plage.</i> Impossible.</li></ul>",
       "regle": "<ul><li>Je <b>remplace</b> par <b><i>avait</i></b>.</li><li>Si la phrase marche : <b><i>a</i></b> (verbe <i>avoir</i>). Sinon : <b><i>à</i></b> avec un accent.</li></ul>"
@@ -8730,7 +8730,7 @@ NPARC.n0 = {
       "H01"
      ],
      "bases": {
-      "cours": "<p><b><i>est</i></b> est le verbe <i>être</i>. <b><i>et</i></b> relie deux mots ou deux groupes.</p><ul><li>Si je peux dire <b><i>était</i></b>, j’écris <b><i>est</i></b> : <i>Le ciel <b>est</b> bleu</i> → <i>Le ciel était bleu</i>.</li><li>Si je peux dire <b><i>et puis</i></b>, j’écris <b><i>et</i></b> : <i>du pain <b>et</b> du lait</i>.</li></ul><div class=\"ex-resolu\"><p><b>Exemple résolu.</b> <i>Mon chat ___ noir ___ blanc.</i></p><ol><li>Premier mot : <i>Mon chat était noir</i>. Ça marche : <em class=\"fx\">est</em>.</li><li>Deuxième mot : <i>noir et puis blanc</i>. Ça marche : <em class=\"fx\">et</em>.</li></ol></div>",
+      "cours": "<p><b><i>est</i></b> est le verbe <i>être</i>. <b><i>et</i></b> relie deux mots ou deux groupes.</p><ul><li>Si je peux dire <b><i>était</i></b>, j’écris <b><i>est</i></b> : <i>Le ciel <b>est</b> bleu</i> → <i>Le ciel était bleu</i>.</li><li>Si je peux dire <b><i>et puis</i></b>, j’écris <b><i>et</i></b> : <i>du pain <b>et</b> du lait</i>.</li></ul><div class=\"ex-resolu\"><p><b>Exemple.</b> <i>Mon chat ___ noir ___ blanc.</i></p><ol><li>Premier mot : <i>Mon chat était noir</i>. Ça marche : <em class=\"fx\">est</em>.</li><li>Deuxième mot : <i>noir et puis blanc</i>. Ça marche : <em class=\"fx\">et</em>.</li></ol></div>",
       "items": [
        [
         "<i>La soupe ___ chaude.</i>",
@@ -8803,7 +8803,7 @@ NPARC.n0 = {
        ]
       ]
      ],
-     "rappelVers": "Si tu as manqué une question, refais l’étape « a ou à ? ».",
+     "rappelVers": "Si tu as fait une erreur sur une question, refais l’étape « a ou à ? ».",
      "observer": {
       "obs": "<ul><li><i>La mer <b>est</b> calme.</i> → <i>La mer <b>était</b> calme.</i></li><li><i>Le sel <b>et</b> le poivre.</i> → <i>Le sel <b>et puis</b> le poivre.</i></li></ul>",
       "regle": "<ul><li>Je <b>remplace</b> par <b><i>était</i></b> : si ça marche, j’écris <b><i>est</i></b> (verbe <i>être</i>).</li><li>Si je peux dire <b><i>et puis</i></b>, j’écris <b><i>et</i></b>.</li></ul>"
@@ -9134,7 +9134,7 @@ NPARC.n0 = {
   const E6 = {
     id: '6-P5', titre: 'Des phrases courtes et bien ponctuées', sub: 'Une idée, une phrase : mettre les points ; séparer par des virgules les éléments d’une énumération et deux propositions juxtaposées ; rétablir la ponctuation d’un texte court.', notions: ['P06', 'P15'],
     bases: {
-      cours: '<p>Une <b>phrase</b> commence par une <b>majuscule</b> et se termine par un <b>point</b>. Quand une phrase est trop longue, on la coupe : <b>une idée, une phrase</b>.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>le chat entre il saute sur la table il mange le poisson</i></p><ol><li>Je cherche les verbes conjugués : <i>entre</i>, <i>saute</i>, <i>mange</i>. Il y a trois idées.</li><li>Je mets un <b>point</b> après chaque idée et une <b>majuscule</b> au début de chaque phrase.</li><li><i>Le chat entre. Il saute sur la table. Il mange le poisson.</i> Je relis à voix haute : <em class="fx">la voix descend à chaque point</em>.</li></ol></div>',
+      cours: '<p>Une <b>phrase</b> commence par une <b>majuscule</b> et se termine par un <b>point</b>. Quand une phrase est trop longue, on la coupe : <b>une idée, une phrase</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>le chat entre il saute sur la table il mange le poisson</i></p><ol><li>Je cherche les verbes conjugués : <i>entre</i>, <i>saute</i>, <i>mange</i>. Il y a trois idées.</li><li>Je mets un <b>point</b> après chaque idée et une <b>majuscule</b> au début de chaque phrase.</li><li><i>Le chat entre. Il saute sur la table. Il mange le poisson.</i> Je relis à voix haute : <em class="fx">la voix descend à chaque point</em>.</li></ol></div>',
       items: [
         ['Une phrase commence par…', 'une majuscule', 'Et elle se termine par un point.', ['une majuscule', 'une virgule'], 'ponct-phrase'],
         ['Combien de phrases dans <i>Il pleut. Je reste à la maison.</i> ?', '2', 'Deux points, deux phrases.', ['1', '2'], 'ponct-phrase'],
@@ -9161,7 +9161,7 @@ NPARC.n0 = {
       ['<i>Où vas-tu ___</i>', '?', 'C’est une question.', ['.', '?', '!'], 'ponct-signes'],
       ['Dans <i>Je lis, tu dessines.</i>, les deux propositions sont…', 'juxtaposées', 'Une virgule les sépare, sans mot de liaison.', ['juxtaposées', 'coordonnées'], 'liaison-prop']
     ],
-    rappelVers: 'Si tu as manqué une question, relis l’étape « La phrase complexe ».',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis l’étape « La phrase complexe ».',
     observer: {
       obs: '<p>Compare ces deux textes.</p><ul><li>Un élève a écrit : <i>Poil de Carotte n’aime pas les amis de la maison et ils le dérangent et ils lui prennent son lit et ils l’obligent à coucher avec sa mère.</i></li><li>Jules Renard a écrit : <i>Poil de Carotte n’aime pas les amis de la maison. Ils le dérangent, lui prennent son lit et l’obligent à coucher avec sa mère.</i></li></ul>',
       regle: '<ul><li>Une <b>phrase</b> dit une idée : elle commence par une <b>majuscule</b> et se termine par un <b>point</b> (<b>.</b> <b>?</b> <b>!</b>).</li><li>Pour éviter les « et… et… et… », on <b>coupe</b> : une idée, une phrase.</li><li>La <b>virgule</b> sépare deux propositions <b>juxtaposées</b> qui vont ensemble, ou les éléments d’une <b>énumération</b>.</li></ul>',
@@ -9208,7 +9208,7 @@ NPARC.n0 = {
   const E4 = {
     id: '4-P5', titre: 'La ponctuation : rôle des signes et effets de sens', sub: 'Analyser le rôle des signes (virgule, point-virgule, deux-points, points de suspension) et voir comment un signe change le sens de la phrase.', notions: ['P06'],
     bases: {
-      cours: '<p>La <b>virgule</b> sépare les éléments d’une énumération et les propositions juxtaposées. Elle <b>détache</b> aussi un groupe qu’on peut déplacer ou supprimer.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>Paul, mon voisin, est venu.</i></p><ol><li>Je supprime le groupe entre virgules : <i>Paul est venu.</i> La phrase reste correcte.</li><li><i>mon voisin</i> désigne Paul : c’est une <b>apposition</b>, encadrée par deux virgules.</li><li>Si j’enlève la seconde virgule (<i>Paul, mon voisin est venu.</i>), <em class="fx">le sens change</em> : on parle à Paul.</li></ol></div>',
+      cours: '<p>La <b>virgule</b> sépare les éléments d’une énumération et les propositions juxtaposées. Elle <b>détache</b> aussi un groupe qu’on peut déplacer ou supprimer.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Paul, mon voisin, est venu.</i></p><ol><li>Je supprime le groupe entre virgules : <i>Paul est venu.</i> La phrase reste correcte.</li><li><i>mon voisin</i> désigne Paul : c’est une <b>apposition</b>, encadrée par deux virgules.</li><li>Si j’enlève la seconde virgule (<i>Paul, mon voisin est venu.</i>), <em class="fx">le sens change</em> : on parle à Paul.</li></ol></div>',
       items: [
         ['Dans une énumération, on met une virgule…', 'entre les éléments', 'Sauf devant le dernier <i>et</i>.', ['entre les éléments', 'devant chaque <i>et</i>'], 'ponct-virgule'],
         ['<i>Il pleut ; nous restons.</i> Le point-virgule sépare…', 'deux propositions', 'Deux verbes conjugués : deux propositions juxtaposées.', ['deux propositions', 'deux phrases'], 'ponct-signes'],
@@ -9235,7 +9235,7 @@ NPARC.n0 = {
       ['Au discours direct, les paroles sont entre…', 'guillemets', '« … »', ['guillemets', 'parenthèses'], 'ponctuation'],
       ['<i>Mon frère, élève de 4ᵉ, adore lire.</i> : <i>élève de 4ᵉ</i> est…', 'une apposition', 'Il désigne la même personne que <i>mon frère</i>.', ['une apposition', 'le sujet', 'un COD'], 'ponct-virgule']
     ],
-    rappelVers: 'Si tu as manqué une question, relis l’étape 5ᵉ « Énonciation, discours direct, ponctuation ».',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis l’étape 5ᵉ « Énonciation, discours direct, ponctuation ».',
     observer: {
       obs: '<p>Compare.</p><ul><li><i>Il est mort naturellement.</i></li><li><i>Il est mort, naturellement.</i></li></ul><ul><li><i>Paul, mon voisin, est venu.</i></li><li><i>Paul, mon voisin est venu.</i></li></ul>',
       regle: '<ul><li>La ponctuation n’est pas un décor : elle <b>organise la phrase</b> et peut en <b>changer le sens</b>.</li><li>Détaché par une virgule, <i>naturellement</i> devient un <b>commentaire</b> de celui qui parle (« bien sûr ») ; sans virgule, il dit <b>comment</b> il est mort (de mort naturelle).</li><li><i>Paul, mon voisin, est venu</i> : <i>mon voisin</i> est une <b>apposition</b>. <i>Paul, mon voisin est venu</i> : on parle à Paul (<b>apostrophe</b>).</li></ul>',
@@ -9283,7 +9283,7 @@ NPARC.n0 = {
   const E3 = {
     id: '3-P5', titre: 'Ponctuer un texte et justifier ses choix', sub: 'Le rôle de tous les signes (y compris parenthèses, tirets, guillemets) ; rétablir la ponctuation d’un texte long ; choisir la ponctuation selon l’effet voulu.', notions: ['P06'],
     bases: {
-      cours: '<p>Pour ponctuer un texte, je pars des <b>verbes conjugués</b> : chaque verbe conjugué est le noyau d’une proposition.</p><div class="ex-resolu"><p><b>Exemple résolu.</b> <i>on m’interroge je nie d’avoir touché le peigne</i> (Rousseau)</p><ol><li>Deux verbes conjugués : <i>interroge</i>, <i>nie</i>. Deux propositions, sans mot de liaison.</li><li>Quel lien ? On l’interroge, <b>alors</b> il nie : une réaction, une conséquence.</li><li>Les <b>deux-points</b> disent ce lien sans mot de liaison : <i>On m’interroge : je nie d’avoir touché le peigne.</i> <em class="fx">Le signe remplace le mot de liaison</em>.</li></ol></div>',
+      cours: '<p>Pour ponctuer un texte, je pars des <b>verbes conjugués</b> : chaque verbe conjugué est le noyau d’une proposition.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>on m’interroge je nie d’avoir touché le peigne</i> (Rousseau)</p><ol><li>Deux verbes conjugués : <i>interroge</i>, <i>nie</i>. Deux propositions, sans mot de liaison.</li><li>Quel lien ? On l’interroge, <b>alors</b> il nie : une réaction, une conséquence.</li><li>Les <b>deux-points</b> disent ce lien sans mot de liaison : <i>On m’interroge : je nie d’avoir touché le peigne.</i> <em class="fx">Le signe remplace le mot de liaison</em>.</li></ol></div>',
       items: [
         ['Combien de propositions dans <i>Il vint ; elle partit.</i> ?', '2', 'Deux verbes conjugués.', ['1', '2'], 'propositions'],
         ['<i>Il était malade : il n’est pas venu.</i> Les deux-points expriment…', 'une cause', 'Il n’est pas venu <b>parce qu’</b>il était malade.', ['une cause', 'une opposition'], 'ponct-signes'],
@@ -9310,7 +9310,7 @@ NPARC.n0 = {
       ['<i>Il est mort, naturellement.</i> : <i>naturellement</i> veut dire…', 'bien sûr', 'Détaché par la virgule, l’adverbe commente la phrase.', ['bien sûr', 'de mort naturelle'], 'ponct-sens'],
       ['Le discours indirect libre a-t-il des guillemets ?', 'non', 'Ni guillemets ni verbe introducteur.', ['oui', 'non'], 'ponctuation']
     ],
-    rappelVers: 'Si tu as manqué une question, relis l’étape 4ᵉ « La ponctuation : rôle des signes et effets de sens ».',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis l’étape 4ᵉ « La ponctuation : rôle des signes et effets de sens ».',
     observer: {
       obs: '<p>Lis cette phrase de Rousseau, sans puis avec sa ponctuation.</p><ul><li><i>M. et mademoiselle Lambercier se réunissent m’exhortent me pressent me menacent je persiste avec opiniâtreté mais la conviction était trop forte […]</i></li><li><i>M. et mademoiselle Lambercier se réunissent, m’exhortent, me pressent, me menacent : je persiste avec opiniâtreté ; mais la conviction était trop forte […].</i></li></ul>',
       regle: '<ul><li>Les <b>virgules</b> de l’énumération accumulent les verbes : la pression monte sur l’enfant.</li><li>Les <b>deux-points</b> disent un lien sans mot de liaison : ici, la <b>réaction</b> de l’enfant.</li><li>Le <b>point-virgule</b> sépare deux propositions liées : plus fort qu’une virgule, moins fort qu’un point.</li></ul>',
@@ -9936,11 +9936,11 @@ window.NPARC = window.NPARC || {};
   const G = {
     /* ---------- 6ᵉ ---------- */
     '6-P1': [
-      { p: 'Le chien aboie dans la cour.', essais: [['ne… pas', 'Le chien n’aboie pas dans la cour.'], ['hier', 'Hier, le chien aboyait dans la cour.']], pas: [
-        { q: 'Touche « Essayer » : encadre avec <i>ne… pas</i>, puis change le moment avec <i>hier</i>. Quel mot est encadré et change ?', o: ['chien', 'aboie', 'cour'], r: 'aboie', aide: 'Le mot entre <i>n’</i> et <i>pas</i> est aussi celui qui devient <i>aboyait</i>.' },
+      { p: 'Le chien aboie dans la cour.', essais: [['ne… pas', 'Le chien n’aboie pas dans la cour.', 'Ajouter <i>ne… pas</i>'], ['hier', 'Hier, le chien aboyait dans la cour.', 'Commencer par <i>Hier,</i>']], pas: [
+        { q: 'Essaye d’ajouter <i>ne… pas</i> à la phrase, puis change son temps en commençant par <i>Hier,</i>… Quel mot est encadré et change ?', o: ['chien', 'aboie', 'cour'], r: 'aboie', aide: 'Le mot entre <i>n’</i> et <i>pas</i> est aussi celui qui devient <i>aboyait</i>.' },
         { q: '<i>aboie</i> est donc…', o: ['le verbe conjugué', 'le sujet'], r: 'le verbe conjugué', aide: 'Le mot qui change avec le temps, c’est le verbe.' },
         { q: 'Qui est-ce qui aboie ?', o: ['le chien', 'la cour'], r: 'le chien', aide: 'Dis : <i>C’est … qui aboie.</i>' }] },
-      { p: 'Mes cousins arrivent à la gare.', essais: [['ne… pas', 'Mes cousins n’arrivent pas à la gare.'], ['hier', 'Hier, mes cousins arrivaient à la gare.']], pas: [
+      { p: 'Mes cousins arrivent à la gare.', essais: [['ne… pas', 'Mes cousins n’arrivent pas à la gare.', 'Ajouter <i>ne… pas</i>'], ['hier', 'Hier, mes cousins arrivaient à la gare.', 'Commencer par <i>Hier,</i>']], pas: [
         { q: 'Essaie les deux manipulations. Quel est le verbe conjugué ?', o: ['cousins', 'arrivent', 'gare'], r: 'arrivent' },
         { q: 'Quel est son sujet ?', o: ['mes cousins', 'la gare'], r: 'mes cousins', aide: 'Dis : <i>Ce sont … qui arrivent.</i>' }] },
       { p: 'Ma sœur range sa chambre.', pas: [
@@ -10165,7 +10165,7 @@ window.NPARC = window.NPARC || {};
   Object.keys(G).forEach(function (id) {
     const s = ETAPES[id];
     if (!s || !s.bases || s.bases.guide) return;
-    s.bases.guide = [{ kind: 'guide', titre: 'Je manipule pas à pas', consigne: 'Une chose à la fois. Le coup de pouce disparait peu à peu : à la fin, tu fais seul.', err: errDe(s), items: G[id] }];
+    s.bases.guide = [{ kind: 'guide', titre: 'Je manipule pas à pas', info: 'Une chose à la fois. Le coup de pouce disparait peu à peu : à la fin, tu fais seul.', err: errDe(s), items: G[id] }];
   });
 })();
 
@@ -31414,11 +31414,17 @@ const LABO = (function () {
   if (TTS) { choisirVoix(); if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', choisirVoix); }
   /* mise en page des cours « bases » : variante A (méthode numérotée visible) quand l’exemple résolu a 2 étapes,
      variante D (une étape à la fois, l’élève avance) dès 3 étapes. */
+  /* relecture d’Augustin (07/12/2026) : dans l’exemple, la phrase et les formes qu’on en tire sont surlignées ;
+     restent sans surlignage les morceaux de mots (-er, chant-) et les outils de manipulation (ne… pas, c’est… qui) */
+  const surligner = h => h.replace(/<div class="ex-resolu">[\s\S]*?<\/div>/g, z => z.replace(/<i(?: class="phr")?>((?:(?!<\/i>)[\s\S])*?)<\/i>/g, (t, c) => {
+    const x = c.replace(/<[^>]+>/g, '').trim();
+    return /^-|-$/.test(x) || /^\S+…\s\S+$/.test(x) ? t : `<i class="surl">${c}</i>`;
+  }));
   const pasAPas = h => h.replace(/(<div class="ex-resolu">[\s\S]*?)<ol>([\s\S]*?)<\/ol>/g, (t, avant, l) => {
     if (/<[ou]l[\s>]/.test(l)) return t;
     const li = l.match(/<li>[\s\S]*?<\/li>/g) || [];
     if (li.length < 3) return `${avant}<ol class="pas">${l}</ol>`;
-    return `${avant}<ol class="pas pas-d" aria-live="polite">${li.map((x, k) => k ? x.replace('<li>', '<li hidden>') : x).join('')}</ol><div class="row pas-btns"><button type="button" class="btn small" data-x="pas-suite">Étape suivante</button><button type="button" class="btn ghost small" data-x="pas-reprendre" hidden>Recommencer</button><span class="small muted pas-cpt">Étape 1 sur ${li.length}</span></div>`;
+    return `${avant}<ol class="pas pas-d" aria-live="polite">${li.map((x, k) => k ? x.replace('<li>', '<li hidden>') : x).join('')}</ol><div class="row pas-btns"><span class="small muted pas-cpt">Étape 1 sur ${li.length}</span><span class="pas-b"><button type="button" class="btn ghost small" data-x="pas-reprendre" hidden>Recommencer</button><button type="button" class="btn small" data-x="pas-suite">Étape suivante</button></span></div>`;
   });
   const EC = TTS ? `<button type="button" class="ecoute" data-x="ecouter" aria-label="Écouter" title="Écouter" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button>` : '';
   /* texte lu : la question (ou le cours) puis les réponses proposées ; les trous sont lus « blanc » */
@@ -31599,7 +31605,7 @@ const LABO = (function () {
   function cheminsHTML(pid, s, ch) {
     const c = cheminConseil(pid, s), r = roles(pid), a = assigne(pid, s);
     const marque = k => a && k === a.ch ? '<span class="chemin-cons">demandé</span>' : !a && r && k === c ? '<span class="chemin-cons">conseillé</span>' : '';
-    return `<div class="chemins"><div class="chemins-b" role="group" aria-label="Mon chemin"><span class="small muted">Mon chemin${NB}:</span>${Object.keys(CHEMINS).map(k => `<button type="button" class="chemin c-${k}" data-x="chemin" data-c="${k}" aria-pressed="${k === ch}">${CHEMINS[k][0]}${marque(k)}</button>`).join('')}</div><p class="small muted chemins-t">${nb(CHEMINS[ch][1])}</p></div>`;
+    return `<div class="chemins"><div class="chemins-b" role="group" aria-label="Mon chemin"><span class="small muted">Mon chemin${NB}:</span>${Object.keys(CHEMINS).map(k => `<button type="button" class="chemin c-${k}" data-x="chemin" data-c="${k}" aria-pressed="${k === ch}">${CHEMINS[k][0]}${marque(k)}</button>`).join('')}<span class="small muted chemins-t">${nb(CHEMINS[ch][1])}</span></div></div>`;
   }
   function etape(pid, i) {
     const f = flat(pid); if (!f[i]) return plan(pid);
@@ -31610,7 +31616,7 @@ const LABO = (function () {
     const r = roles(pid);
     let no = 0; /* numéros des sections affichées, dans l’ordre du chemin */
     const sec = (id, titre, html) => html ? `<section class="n-sec" id="sec-${id}"><h3 class="n-sec-h"><span class="n-sec-no">${++no}</span>${titre}</h3>${html}</section>` : '';
-    const rappel = s.rappel && s.rappel.length ? exo({ kind: 'choice', titre: 'Ce que tu sais déjà', consigne: 'Trois questions sur ce que tu as appris avant. Si tu en manques, relis le mémo indiqué avant de continuer.', items: s.rappel }, 'rappel', 0) + (s.rappelVers ? `<p class="small muted">${nb(s.rappelVers)}</p>` : '') : '';
+    const rappel = s.rappel && s.rappel.length ? exo({ kind: 'choice', titre: '', items: s.rappel }, 'rappel', 0) + (s.rappelVers ? `<p class="small muted">${nb(s.rappelVers)}</p>` : '') : '';
     const O = s.observer, obs = ch === 'defi' ? '' : (O ? (typeof O === 'string' ? `<div class="cours n-obs">${nb(O)}</div>` : `<div class="cart cart-obs cours"><span class="cart-l">J’observe</span>${EC}${nb(O.obs)}</div>${O.hyp ? hypHTML(O.hyp) : ''}<div class="cart cart-regle cours"${O.hyp ? ' hidden' : ''}><span class="cart-l">Je déduis la règle</span>${EC}${nb(O.regle)}</div>`) : '') + (s.manip || []).map((e, ei) => exo(e, 'main', 'm' + ei)).join('');
     const ret = s.retenir ? `<div class="cours memos n-ret">${EC}${nb(s.retenir)}</div>` : '';
     const ex = ch === 'defi' ? '' : (s.exos || []).map((e, ei) => exo(ch === 'bases' ? moitie(e) : e, 'main', 'e' + ei)).join('');
@@ -31623,7 +31629,7 @@ const LABO = (function () {
     const gm = s.gamme ? exo(Object.assign({ kind: 'explique', libre: true, titre: s.gamme.titre || 'J’écris', consigne: 'Une courte production pour utiliser ce que tu as appris. Elle est envoyée à ton professeur.' }, { items: [Object.assign({ libre: true, gamme: true }, s.gamme)] }), 'gamme', 'w0') : '';
     /* deux couches pour les classes hétérogènes : reprendre les bases du cycle 3 / aller plus loin */
     const role = r && r[s.id];
-    const bases = s.bases ? `<details class="card n-couche n-bases"${ch === 'bases' ? ' open' : ''}><summary><b>Je reprends les bases</b><span class="small muted">${ch === 'bases' ? 'ton chemin commence ici' : 'si tu veux tout reprendre depuis le début'}</span></summary><div class="cours cours-bases">${EC}${pasAPas(nb(s.bases.cours))}</div>${(s.bases.guide || []).map((g, gi) => exo(g, 'bases', 'g' + gi)).join('')}${exo({ kind: 'choice', titre: 'Pour vérifier', consigne: 'Des questions très simples, une chose à la fois.', items: s.bases.items }, 'bases', 'b0')}</details>` : '';
+    const bases = s.bases ? `<details class="card n-couche n-bases"${ch === 'bases' ? ' open' : ''}><summary><b>Je reprends les bases</b><span class="small muted">${ch === 'bases' ? 'ton chemin commence ici' : 'si tu penses en avoir besoin'}</span></summary><div class="exo-h"><span class="no">Connaissances</span><h3>Je relis la leçon</h3></div><div class="cours cours-bases">${EC}${pasAPas(surligner(nb(s.bases.cours)))}</div>${(s.bases.guide || []).map((g, gi) => exo(g, 'bases', 'g' + gi)).join('')}${exo({ kind: 'choice', titre: 'Je vérifie que j’ai compris', info: 'Des questions très simples, une chose à la fois.', items: s.bases.items }, 'bases', 'b0')}</details>` : '';
     const defi = s.defi ? `<details class="card n-couche n-defi" id="n-defi"${ch === 'defi' ? ' open' + ((P.prog[key(pid, s)] || {}).ctl ? '' : ' hidden') : ''}><summary><b>Défi</b><span class="small muted">${ch === 'defi' ? 'ton chemin${NB}: tu as réussi le contrôle' : 'pour aller plus loin, quand tu as fini'}</span></summary>${s.defi.map((x, xi) => exo(x, 'defi', 'd' + xi)).join('')}</details>` : '';
     const lots = ((s.loin || {}).lots || []).map(id => lotPourNiveau(id, NIVP[pid] || S.niveau) || DECKS.find(d => d.id === id || d.base === id)).filter(Boolean);
     const ap = (AP[pid] || {})[s.id] || {};
@@ -31633,10 +31639,9 @@ const LABO = (function () {
     const dm = domDe(m, s);
     return `${crumbs(`<a href="#parcours-${pid}">${esc(NP[pid].titre)}</a>`, DOM[dm][0])}
     <div class="layout-step"><div class="n-step m-${DOM[dm][1]}">
-      <div class="page-h"><div class="row"><span class="pill">${DOM[dm][0]}</span>${roleHTML(r, s)}</div><h2>${nb(s.titre)}</h2>${s.sub ? `<p>${nb(s.sub)}</p>` : ''}
-        <p class="small muted">${s.notions.map(n => esc(n) + ' ' + nb(nomNotion(n))).join(' · ')}</p></div>
+      <div class="page-h"><div class="row"><span class="pill">${DOM[dm][0]}</span>${roleHTML(r, s)}</div><h2>${nb(s.titre)}</h2>${s.sub ? `<p>${nb(s.sub)}</p>` : ''}</div>
       ${cheminsHTML(pid, s, ch)}${ch === 'defi' ? `${sec('retenir', 'Retenir', ret)}${sec('exos', 'Contrôle', ctl)}<div id="resultat" hidden></div>${defi}${sec('reflexe', 'Réflexe', rf)}${sec('gamme', 'Gamme d’écriture', gm && tx + gm)}`
-        : `${bases}${sec('rappel', 'Rappel', rappel)}${sec('observer', 'Observer et manipuler', obs)}${sec('retenir', 'Retenir', ret)}${sec('exos', 'S’exercer', ex)}<div id="resultat" hidden></div>${sec('reflexe', 'Réflexe', rf)}${defi}${sec('gamme', 'Gamme d’écriture', gm && tx + gm)}`}${sec('loin', 'Pour aller plus loin', loin)}
+        : `${bases}${sec('rappel', 'Rappel de ce que tu sais déjà', rappel)}${sec('observer', 'Observer et manipuler', obs)}${sec('retenir', 'Retenir', ret)}${sec('exos', 'S’exercer', ex)}<div id="resultat" hidden></div>${sec('reflexe', 'Réflexe', rf)}${defi}${sec('gamme', 'Gamme d’écriture', gm && tx + gm)}`}${sec('loin', 'Pour aller plus loin', loin)}
     </div><aside>${side}</aside></div>`;
   }
 
@@ -31657,17 +31662,19 @@ const LABO = (function () {
   const methode = err => `<span class="methode"><b>Méthode${NB}:</b> ${nb((window.LABO_METHODE || {})[err] || 'Relis la partie « Retenir », puis refais la manipulation de l’étape.')}</span> `;
   const aide = (t, item) => { const C = T && T[t]; if (!C || item.dataset.aideOk) return; item.dataset.aideOk = 1; C.aide = (C.aide || 0) + 1; (C.aides = C.aides || []).push(item.dataset.k); retenirEtape(); if (t === 'main' && C.n === C.total) terminer(); /* résultat déjà affiché : on le met à jour */ };
 
+  /* relecture d’Augustin (07/12/2026) : les consignes de méthode vont dans un (i) à côté du titre, sans lecture à voix haute */
+  const infoHTML = t => `<span class="info" tabindex="0" role="note" aria-label="${esc(String(t).replace(/<[^>]+>/g, ''))}">i<span class="info-b">${nb(t)}</span></span>`;
   /* un exercice ; t = 'main' ou 'rappel' (compté à part) ; id = identifiant dans l’étape */
   function exo(e, t, id) {
     const C = T[t];
-    const head = `<div class="exo-h">${t === 'rappel' ? '' : `<span class="no">${t === 'gamme' ? 'Écriture' : e.libre && e.kind === 'explique' ? 'Production' : e.kind === 'choice' || e.kind === 'input' || e.kind === 'ponctuer' ? 'Exercice' : 'Manipulation'}</span>`}<h3>${nb(e.titre)}</h3></div>${e.consigne ? `<p class="consigne">${nb(e.consigne)}${EC}</p>` : ''}`;
+    const head = `<div class="exo-h">${t === 'rappel' ? '' : `<span class="no">${t === 'gamme' ? 'Écriture' : e.libre && e.kind === 'explique' ? 'Production' : e.kind === 'choice' || e.kind === 'input' || e.kind === 'ponctuer' ? 'Exercice' : 'Manipulation'}</span>`}${e.titre ? `<h3>${nb(e.titre)}</h3>` : ''}${e.info ? infoHTML(e.info) : ''}</div>${e.consigne ? `<p class="consigne">${nb(e.consigne)}${EC}</p>` : ''}`;
     const it = (ii, inner) => { C.total++; return `<div class="item" data-t="${t}" data-k="${id}-${ii}"><p class="q"><span class="n">${ii + 1}.</span>${EC}${inner}</div>`; };
     const grp = (g, ii, cls) => g.map((x, gi) => `<button type="button" class="grp ${cls || ''}" data-x="grp" data-g="${gi}">${nb(x)}</button>`).join('');
     let items = '';
     if (e.kind === 'choice') items = e.items.map((x, ii) => it(ii, `<span>${fmt(x[0])}</span></p><div class="opts">${(x[3] || e.options).map(o => `<button type="button" class="opt" data-x="choix" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><div class="fb" hidden></div>`)).join('');
     else if (e.kind === 'input') items = e.items.map((x, ii) => { const parts = x[0].split('___'), w = Math.max(10, x[1].split('|')[0].length + 3); return it(ii, `<span>${fmt(parts[0])}<input class="blank" style="width:${w}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Réponse ${ii + 1}">${fmt(parts[1] || '')}</span></p><div class="row acts"><button type="button" class="btn small" data-x="verif">Vérifier</button></div><div class="fb" hidden></div>`); }).join('');
     else if (e.kind === 'transformer') items = e.items.map((x, ii) => it(ii, `<span>${fmt(x.p)}</span></p><input class="blank long" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Phrase transformée ${ii + 1}"><div class="row acts"><button type="button" class="btn small" data-x="verif">Vérifier</button></div><div class="fb" hidden></div>`)).join('');
-    else if (e.kind === 'cadre') items = e.items.map((x, ii) => it(ii, `</p><div class="grps">${grp(x.p.split(' / '), ii)}</div><p class="essai" aria-live="polite"></p><div class="row acts"><button type="button" class="btn small" data-x="cadre-ok" disabled>Valider ce groupe</button></div><div class="fb" hidden></div>`)).join('');
+    else if (e.kind === 'cadre') items = e.items.map((x, ii) => it(ii, `<span class="grps">${grp(x.p.split(' / '), ii)}</span></p><p class="essai" aria-live="polite"></p><div class="row acts"><button type="button" class="btn small" data-x="cadre-ok" disabled>Valider cette phrase</button></div><div class="fb" hidden></div>`)).join('');
     else if (e.kind === 'etiqueter') items = e.items.map((x, ii) => it(ii, `</p><div class="etq-banc" role="group" aria-label="Étiquettes">${e.labels.map(l => `<button type="button" class="etq-lab" data-x="etq-lab" data-v="${esc(l)}">${nb(l)}</button>`).join('')}</div><div class="etiq">${x.g.map((g, gi) => `<div class="etq"><span>${nb(g)}</span><button type="button" class="etq-slot" data-x="etq-slot" data-g="${gi}" aria-label="Étiquette de « ${esc(plain(g))} »">dépose ici</button></div>`).join('')}</div><div class="row acts"><button type="button" class="btn small" data-x="etq-ok">Valider</button></div><div class="fb" hidden></div>`)).join('');
     else if (e.kind === 'fleche') items = e.items.map((x, ii) => it(ii, `</p><div class="grps fl">${x.g.map((g, gi) => gi === x.pp ? `<span class="grp pp" data-g="${gi}">…</span>` : `<button type="button" class="grp" data-x="fl-cible" data-g="${gi}">${nb(g)}</button>`).join('')}<svg class="fl-svg" aria-hidden="true"></svg></div>${e.pasAccord === false ? '' : `<div class="row"><button type="button" class="btn ghost small" data-x="fl-cible" data-g="-1">Pas d’accord</button></div>`}<div class="opts" hidden>${x.o.map(o => `<button type="button" class="opt" data-x="fl-forme" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><div class="fb" hidden></div>`)).join('');
     else if (e.kind === 'essai') items = e.items.map((x, ii) => { if (x.trous) return it(ii, essaiTrous(x)); const ess = [].concat(x.essais || x.essai || e.essai); return it(ii, `<span class="phr">${fmt(x.p.replace(/___/g, '<span class="trou">___</span>'))}</span></p><div class="row">${x.nous ? `<button type="button" class="btn ghost small" data-x="essai-nous">Essayer avec <i>nous</i></button>` : `<button type="button" class="btn ghost small" data-x="essai" data-w="${esc(ess.join('|'))}" data-i="0">Essayer avec <i>${esc(ess[0])}</i></button>`}</div><p class="essai" aria-live="polite"></p><div class="opts">${x.o.map(o => `<button type="button" class="opt" data-x="choix" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><div class="fb" hidden></div>`); }).join('');
@@ -31787,9 +31794,11 @@ const LABO = (function () {
       <div class="row acts"><span class="small muted ex-cpt">${deja ? 'Envoyé le ' + esc(deja.d) : '0 / 500'}</span>${deja ? `<button type="button" class="btn ghost small" data-x="ex-modif">Modifier</button>` : `<button type="button" class="btn small" data-x="ex-env">Envoyer à mon professeur</button>`}</div>
       <div class="ex-auto"${deja ? '' : ' hidden'}><p class="small"><b>${x.gamme ? 'Je relis ma production.' : 'Je relis mon explication.'}</b></p>${(x.crit || []).map(c => `<label class="ex-c"><input type="checkbox"> ${nb(c)}</label>`).join('')}</div><div class="fb" hidden></div>`;
   }
+  /* libellé du bouton d’essai : [mot, phrase obtenue, libellé complet facultatif] */
+  const essLib = e => e[2] ? nb(e[2]) : `Essayer avec <i>${esc(e[0])}</i>`;
   function guideHTML(x) {
     const ess = x.essais || [];
-    return `<span>${fmt(x.p)}</span></p>${ess.length ? `<div class="row"><button type="button" class="btn ghost small" data-x="g-essai" data-i="0">Essayer avec <i>${esc(ess[0][0])}</i></button></div><p class="essai" aria-live="polite"></p>` : ''}
+    return `<span class="g-phr"><i class="phr">${fmt(x.p)}</i>${ess.length ? `<button type="button" class="btn small" data-x="g-essai" data-i="0">${essLib(ess[0])}</button>` : ''}</span></p>${ess.length ? `<p class="essai" aria-live="polite"></p>` : ''}
       ${x.pas.map((p, j) => `<div class="g-pas" data-j="${j}"${j ? ' hidden' : ''}><p class="g-q"><span class="g-n">${j + 1}</span><span>${nb(p.q)}</span></p>${p.aide ? `<p class="g-aide small"><b>Coup de pouce${NB}:</b> ${nb(p.aide)}</p>` : ''}<div class="opts">${p.o.map(o => `<button type="button" class="opt" data-x="g-rep" data-j="${j}" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><p class="g-fb small" hidden></p></div>`).join('')}<div class="fb" hidden></div>`;
   }
   /* essai à plusieurs trous : pour chaque trou, un bouton Essayer et sa paire d’homophones */
@@ -32281,7 +32290,7 @@ const LABO = (function () {
     }
     if (a === 'ex-modif') { const ta = item.querySelector('.ex-txt'); ta.disabled = false; item.querySelectorAll('[data-x="ex-cr"]').forEach(c => { c.disabled = false; }); ta.focus(); b.outerHTML = '<button type="button" class="btn small" data-x="ex-env">Envoyer à mon professeur</button>'; }
     /* ----- lot C : manipulation pas à pas (bases) ----- */
-    if (a === 'g-essai') { const ess = x.essais, i = +b.dataset.i || 0; item.querySelector('.essai').innerHTML = 'Essai' + NB + ': <i>' + nb(ess[i][1]) + '</i>'; if (ess.length > 1) { const n = (i + 1) % ess.length; b.dataset.i = n; b.innerHTML = `Essayer avec <i>${esc(ess[n][0])}</i>`; } }
+    if (a === 'g-essai') { const ess = x.essais, i = +b.dataset.i || 0; item.querySelector('.essai').innerHTML = 'Essai' + NB + ': <i>' + nb(ess[i][1]) + '</i>'; if (ess.length > 1) { const n = (i + 1) % ess.length; b.dataset.i = n; b.innerHTML = essLib(ess[n]); } }
     if (a === 'g-rep') {
       const j = +b.dataset.j, p = x.pas[j], box = b.closest('.g-pas'), f = box.querySelector('.g-fb'), ok = b.dataset.v === p.r;
       if (box.dataset.fini) return;
