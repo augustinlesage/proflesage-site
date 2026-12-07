@@ -1437,10 +1437,41 @@
 @font-face{font-family:"OpenDyslexic";font-style:normal;font-weight:700;font-display:swap;src:url(a/30f75b04d8a6.woff) format("woff")}
 @font-face{font-family:"OpenDyslexic";font-style:italic;font-weight:400;font-display:swap;src:url(a/ecff0dbfa648.woff) format("woff")}
 /* Version élève (build.py --eleve) */
+/* En-tête du Laboratoire (07/12/2026) : bande blanche collante, fiole terracotta, onglets du Labo, filet vert des Entrainements */
+.el-top{--labo:#b25751;--labo-soft:rgba(178,87,81,.12);--m-parcours:#35609e;--m-approfondissement:#6d4f9a;--m-entrainements:#2a7356;--m-ceintures:#8a6414;
+  position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:3px solid var(--m-entrainements)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .el-top{--labo:#e08a83;--labo-soft:rgba(224,138,131,.16);--m-parcours:#93b4e6;--m-approfondissement:#bea6e0;--m-entrainements:#84cfab;--m-ceintures:#e2bb62}}
+:root[data-theme="dark"] .el-top{--labo:#e08a83;--labo-soft:rgba(224,138,131,.16);--m-parcours:#93b4e6;--m-approfondissement:#bea6e0;--m-entrainements:#84cfab;--m-ceintures:#e2bb62}
+.el-top-in{max-width:1180px;margin:0 auto;padding:14px 16px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.el-brand{display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;color:var(--ink);text-decoration:none;cursor:pointer;text-align:left;min-width:0}
+.el-mark{width:42px;height:42px;flex:none;border-radius:12px;border:2px solid var(--labo);background:var(--labo-soft);color:var(--labo);display:flex;align-items:center;justify-content:center}
+.el-mark svg{display:block}
+.el-titre{min-width:0}
+.el-nom{display:block;font-family:var(--font-display);font-weight:700;font-size:1.55rem;line-height:1.15;color:var(--ink)}
+.el-sub{display:block;color:var(--muted);font-family:var(--font-ui);font-weight:400;font-size:.82rem;margin-top:2px}
+.el-top .fc-outils .fc-sep{display:none}
+.el-tabs{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px}
+.el-tabs a{--c:var(--ink);text-decoration:none;font-weight:600;font-size:.9rem;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);white-space:nowrap}
+.el-tabs a.aux{background:var(--soft)}
+.el-tabs a[data-r="parcours"]{--c:var(--m-parcours)}.el-tabs a[data-r="approfondissement"]{--c:var(--m-approfondissement)}
+.el-tabs a[data-r="entrainements"]{--c:var(--m-entrainements)}.el-tabs a[data-r="ceintures"]{--c:var(--m-ceintures)}
+.el-tabs a:not(.aux){border-color:var(--c)}
+.el-tabs a:hover{border-color:var(--c,var(--clay))}
+.el-tabs a[aria-current="page"]{background:var(--c);border-color:var(--c);color:var(--panel)}
+@media (prefers-reduced-motion:no-preference){.el-tabs a{transition:background .15s,border-color .15s,color .15s}}
+/* téléphone : onglets soulignés qui défilent, comme dans le Laboratoire */
+@media (max-width:440px){.el-mark{display:none}}
+@media (max-width:720px){
+  .el-top-in{padding:10px 16px 0;gap:8px 12px}
+  .el-nom{font-size:1.2rem}
+  .el-mark{width:36px;height:36px;border-radius:10px}.el-mark svg{width:20px;height:20px}
+  .el-brand{flex:1 1 0}.el-top .fc-outils{gap:6px}.el-top .fc-rond,.el-top .el-dys{width:34px;height:34px}
+  .el-tabs{position:relative;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0;margin:0 -16px;padding:0 8px}
+  .el-tabs::-webkit-scrollbar{display:none}
+  .el-tabs a{border:0;border-radius:0;background:none!important;color:var(--muted);padding:8px 9px;font-size:.86rem}
+  .el-tabs a[aria-current="page"]{color:var(--c);box-shadow:inset 0 -3px 0 var(--c)}
+}
 body.eleve{min-height:100%;-webkit-tap-highlight-color:transparent}
-.el-top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.el-brand{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;font-family:var(--font-display);font-weight:700;font-size:20px;line-height:1.15;cursor:pointer;text-align:left;min-width:0}
-.el-sub{display:block;color:var(--muted);font-family:var(--font-ui);font-weight:400;font-size:12px}
 .el-hero h1,.el-dhead h1,.el-done h1,.ps-wrap h1,.el-cat{font-family:var(--font-display)}
 #el-main{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
 .el-hero h1{margin:6px 0 12px;font-size:26px}
@@ -1587,7 +1618,11 @@ body.dys .fc-sep{background:var(--ink);opacity:1;width:2px}
 body.dys{color-scheme:light;--clay:#c9c3b3;--acc:#1d1d1d;--acc-ink:#fffdf7;--icon:#1d1d1d;--font-ui:"OpenDyslexic",Verdana,Arial,sans-serif;--font-display:"OpenDyslexic",Verdana,Arial,sans-serif;--bg:#fbf8ef;--panel:#fffdf7;--ink:#1d1d1d;--muted:#4a4a4a;--line:#c9c3b3;--soft:#efeadc;--brand:#1d1d1d;--brand-ink:#fffdf5;--shadow:none;
   background:var(--bg);color:var(--ink);font-family:"OpenDyslexic",Verdana,Arial,sans-serif;line-height:1.6;letter-spacing:.01em;word-spacing:.08em}
 body.dys button,body.dys input{font-family:inherit;letter-spacing:inherit;word-spacing:inherit}
-body.dys .el-top{border-bottom:2px solid var(--line)}
+body.dys .el-top{--m-parcours:#1d1d1d;--m-approfondissement:#1d1d1d;--m-entrainements:#1d1d1d;--m-ceintures:#1d1d1d;border-bottom:3px solid var(--ink)}
+body.dys .el-mark,body.dys .el-sub{display:none}
+body.dys .el-tabs a{border:2px solid var(--ink);background:var(--panel);color:var(--ink)}
+body.dys .el-tabs a[aria-current="page"]{background:var(--ink);color:var(--panel)}
+@media (max-width:720px){body.dys .el-tabs a{border:0;color:var(--ink)}body.dys .el-tabs a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 -4px 0 var(--ink)}}
 
 body.dys .el-hero h1,body.dys .el-dhead h1,body.dys .ps-wrap h1,body.dys .el-done h1{font-size:24px;line-height:1.4}
 body.dys .el-cat{letter-spacing:.08em;color:var(--ink)}
@@ -11472,9 +11507,22 @@ window.addEventListener('resize', () => { });
   /* On ne vide pas <body> : une fois publiée, la page est placée dans le <body> de l'hôte avec toutes ses feuilles de style */
   document.body.classList.add('eleve');
   ['header.top', '.layout', '#render-holder'].forEach(sel => { const el = $(sel); if (el) el.remove(); });
-  document.body.insertAdjacentHTML('afterbegin', `<header class="el-top" id="el-top"><button class="el-brand" data-el="home"><span>Révisions<small class="el-sub">Flashcards de français</small></span></button><div class="fc-outils">${FC_OUTILS.html('<button class="el-dys" id="el-dys" data-el="dys" type="button" aria-pressed="false">Dys</button>')}</div></header>
+  /* En-tête du Laboratoire (07/12/2026, Augustin : « Révisions · Flashcards de français » n'était plus d'actualité) :
+     les flashcards sont les Entrainements du Laboratoire, on reprend donc sa fiole, son titre et ses onglets (liens vers /labo/),
+     « Entrainements » allumé en vert. Sans Laboratoire (miroir Netlify), même titre, sans les onglets. */
+  const LABO_ICI = !!window.LABO_API;
+  const FIOLE = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>';
+  const ONGLETS = [['accueil', 'Accueil', 'aux'], ['parcours', 'Parcours'], ['approfondissement', 'Approfondissement'], ['entrainements', 'Entrainements'], ['ceintures', 'Ceintures'], ['memos', 'Aide', 'aux']];
+  const marque = `<span class="el-mark" aria-hidden="true">${FIOLE}</span><span class="el-titre"><span class="el-nom">Laboratoire de la langue</span><small class="el-sub">Français au collège · M. Lesage</small></span>`;
+  document.body.insertAdjacentHTML('afterbegin', `<header class="el-top el-labo" id="el-top"><div class="el-top-in">
+    ${LABO_ICI ? `<a class="el-brand" href="/labo/#accueil" title="Retour au Laboratoire">${marque}</a>` : `<button class="el-brand" data-el="home" type="button">${marque}</button>`}
+    <div class="fc-outils">${FC_OUTILS.html('<button class="el-dys" id="el-dys" data-el="dys" type="button" aria-pressed="false">Dys</button>')}</div>
+    ${LABO_ICI ? `<nav class="el-tabs" aria-label="Rubriques du Laboratoire">${ONGLETS.map(([r, n, c]) => `<a href="/labo/#${r}" data-r="${r}"${c ? ` class="${c}"` : ''}${r === 'entrainements' ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>` : ''}
+  </div></header>
     <main id="el-main"></main>`);
   const main = $('#el-main');
+  /* téléphone : l'onglet Entrainements visible dans la barre qui défile */
+  { const n = $('#el-top .el-tabs'), a = n && $('a[aria-current]', n); if (a && n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; }
   /* Mode dys : police OpenDyslexic, texte espacé, cartes sans décor ni couleurs (eleve.css, body.dys) */
   const applyDys = () => { document.body.classList.toggle('dys', !!prefs.dys); const b = $('#el-dys'); if (!b) return;
     b.setAttribute('aria-pressed', prefs.dys ? 'true' : 'false');
@@ -11487,7 +11535,8 @@ window.addEventListener('resize', () => { });
      pendant la révision l’en-tête est masqué, on les déplace donc dans la barre de révision, puis on les remet dans l’en-tête
      AVANT que main ne soit réécrit (sinon ils seraient détruits avec la vue). */
   const outils = $('#el-top .fc-outils');
-  const showTop = on => { const t = $('#el-top'); t.hidden = !on; if (outils.parentNode !== t) t.appendChild(outils); };
+  const topIn = $('#el-top .el-top-in'), topNav = $('#el-top .el-tabs');
+  const showTop = on => { const t = $('#el-top'); t.hidden = !on; if (outils.parentNode !== topIn) topIn.insertBefore(outils, topNav); };
   let view = 'home', deck = null, sess = null;
 
   /* Sur proflesage.fr (23/11/2026, Augustin) : l'accueil des flashcards est remplacé par les Entrainements du Laboratoire.
@@ -12185,16 +12234,19 @@ window.LABO_API='/labo/api';
   }
   /* exercices et leçons : par clé, celui qui est terminé, sinon le plus récent */
   function exos(a, b) { const r = Object.assign({}, obj(a)); for (const [k, s] of Object.entries(obj(b))) { const v = r[k]; if (!v || !(obj(v).done && !obj(s).done)) r[k] = s; } return r; }
+  /* progression en cours (07/12/2026) : par clé, la plus récente ; plus de 30 jours : oubliée */
+  function encours(a, b) { const r = {}, lim = Date.now() - 30 * 864e5; for (const m of [obj(a), obj(b)]) for (const [k, v] of Object.entries(m)) { const t = +obj(v).ts || 0; if (t > lim && (!r[k] || (+r[k].ts || 0) <= t)) r[k] = v; } return r; }
   function fusion(A, B) {
     A = obj(A); B = obj(B);
     const la = obj(A.labo), lb = obj(B.labo), fa = obj(A.fc), fb = obj(B.fc);
     const pa = obj(la.parcours), pb = obj(lb.parcours);
     const labo = Object.assign({}, la, lb, {
       ceintures: ceintures(la.ceintures, lb.ceintures),
-      parcours: Object.assign({}, pa, pb, { prog: prog(pa.prog, pb.prog), diag: Object.assign({}, obj(pa.diag), obj(pb.diag)), sortie: Object.assign({}, obj(pa.sortie), obj(pb.sortie)), err: errs(pa.err, pb.err), diagH: diagH(pa.diagH, pb.diagH), chrono: maxi(pa.chrono, pb.chrono), temps: maxi(pa.temps, pb.temps), textes: Object.assign({}, obj(pa.textes), obj(pb.textes)), last: pb.last || pa.last || null })
+      parcours: Object.assign({}, pa, pb, { prog: prog(pa.prog, pb.prog), diag: Object.assign({}, obj(pa.diag), obj(pb.diag)), sortie: Object.assign({}, obj(pa.sortie), obj(pb.sortie)), err: errs(pa.err, pb.err), diagH: diagH(pa.diagH, pb.diagH), chrono: maxi(pa.chrono, pb.chrono), temps: maxi(pa.temps, pb.temps), textes: Object.assign({}, obj(pa.textes), obj(pb.textes)), last: pb.last || pa.last || null, encours: encours(pa.encours, pb.encours) })
     });
     if (la.calli || lb.calli) labo.calli = calli(la.calli, lb.calli);
     if (la.exercices || lb.exercices) labo.exercices = exos(la.exercices, lb.exercices);
+    if (la.tempsC || lb.tempsC) labo.tempsC = maxi(la.tempsC, lb.tempsC); /* chronomètre des ceintures (06/12/2026) */
     const fc = Object.assign({}, fa, fb, { res: res(fa.res, fb.res) });
     if (fa.test && (!fb.test || jour(fa.test.date) > jour(fb.test.date))) fc.test = fa.test; /* le test le plus récent */
     return { labo, fc };
@@ -12222,7 +12274,9 @@ const LABO_SYNC = (function () {
   const etatLocal = () => ({ labo: lire(KL) || {}, fc: lire(KF) || {} });
 
   async function appel(action, body, keepalive) {
-    const r = await fetch(API + '/' + action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}), keepalive: !!keepalive });
+    /* keepalive (envoi quand l'onglet se ferme) : refusé par les navigateurs au-delà de 64 Ko ; une progression plus lourde part en envoi normal (audit 07/12/2026) */
+    const txt = JSON.stringify(body || {});
+    const r = await fetch(API + '/' + action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: txt, keepalive: !!keepalive && new TextEncoder().encode(txt).length < 60000 });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { const e = new Error(d.erreur || 'Erreur réseau'); e.status = r.status; throw e; }
     return d;
@@ -12269,7 +12323,8 @@ const LABO_SYNC = (function () {
     if (typeof LABO !== 'undefined' && LABO.S) {
       const S = LABO.S;
       Object.assign(S.ceintures, m.labo.ceintures || {});
-      if (m.labo.parcours) { const q = m.labo.parcours; Object.assign(S.parcours.prog, q.prog || {}); Object.assign(S.parcours.diag, q.diag || {}); S.parcours.sortie = q.sortie || {}; S.parcours.err = q.err || {}; S.parcours.diagH = q.diagH || []; S.parcours.chrono = Object.assign(S.parcours.chrono || {}, q.chrono || {}); S.parcours.temps = Object.assign(S.parcours.temps || {}, q.temps || {}); }
+      if (m.labo.parcours) { const q = m.labo.parcours, P = S.parcours, plat = o => o && typeof o === 'object' && !Array.isArray(o); /* une liste [] à la place d'un objet perdait les diagnostics et le temps (07/12/2026) */
+        ['prog', 'diag', 'chrono', 'temps'].forEach(k => { if (!plat(P[k])) P[k] = Object.assign({}, P[k]); }); Object.assign(S.parcours.prog, q.prog || {}); Object.assign(S.parcours.diag, q.diag || {}); S.parcours.sortie = q.sortie || {}; S.parcours.err = q.err || {}; S.parcours.diagH = q.diagH || []; S.parcours.chrono = Object.assign(S.parcours.chrono || {}, q.chrono || {}); S.parcours.temps = Object.assign(S.parcours.temps || {}, q.temps || {}); if (q.encours) S.parcours.encours = q.encours; }
       if (m.labo.calli) S.calli = m.labo.calli; /* atelier de calligraphie (05/12/2026) */
       if (m.labo.exercices) S.exercices = m.labo.exercices;
       ecrire(KL, S);
@@ -12337,7 +12392,7 @@ const LABO_SYNC = (function () {
     let etat;
     if (L._compte === id) etat = fusion(d.etat, local);              /* même élève : on garde le meilleur des deux */
     else if (!L._compte && vide(d.etat)) etat = fusion(d.etat, local); /* première connexion : on reprend ce qui a été fait sans compte */
-    else etat = d.etat;                                               /* sinon (autre élève sur cet ordinateur) : seulement le serveur */
+    else etat = fusion(d.etat, {});                                   /* sinon (autre élève sur cet ordinateur) : seulement le serveur */
     etat.labo = Object.assign({}, etat.labo, { _compte: id, prenom: d.prenom, theme: L.theme, dys: L.dys });
     if (!etat.labo.niveau) { const m = /([3456])/.exec(d.classe || ''); if (m) etat.labo.niveau = m[1]; }
     etat.fc = Object.assign({}, etat.fc, { lv: etat.labo.niveau || (etat.fc || {}).lv, dys: L.dys });
@@ -12388,17 +12443,17 @@ const LABO_SYNC = (function () {
     const m = /^\s*([3-6])\s*(?:e|è|ème|eme|ᵉ)\s*[-_.\s]?\s*([0-9A-Za-zÀ-ÿ]+)\s*$/i.exec(String(n || ''));
     return m ? m[1] + 'ᵉ\u00a0' + (/^[a-zà-ÿ]+$/i.test(m[2]) ? m[2].toUpperCase() : m[2]) : String(n || '');
   };
+  const ESPACE = (typeof LABO !== 'undefined' && LABO.ESPACE) || [['bilans', 'Mes bilans'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement']];
   function entete() {
     const r = document.querySelector('#labo .top-right'); if (!r || document.getElementById('compte')) return;
     const html = compte
       ? `<div class="compte" id="compte"><button type="button" class="compte-b" id="compte-b" aria-expanded="false"><span class="compte-n">${esc(compte.prenom)}</span><span class="compte-c">${esc(nomClasse(compte.classe))}</span></button>
-<div class="compte-menu" id="compte-menu" hidden><p class="small"><span id="compte-etat"></span></p><button type="button" class="btn" id="compte-out">Ce n’est pas moi / Se déconnecter</button></div></div>`
+<div class="compte-menu" id="compte-menu" hidden><p class="compte-titre">Mon espace personnel</p><nav class="compte-liens" id="compte-liens" aria-label="Mon espace personnel">${ESPACE.map(([h, t]) => `<a href="#${h}">${t}</a>`).join('')}</nav><p class="small"><span id="compte-etat"></span></p><button type="button" class="btn" id="compte-out">Ce n’est pas moi / Se déconnecter</button></div></div>`
       : `<div class="compte" id="compte"><button type="button" class="compte-b" id="compte-in"><span class="compte-n">Se connecter</span></button></div>`;
     r.insertAdjacentHTML('beforeend', html); /* au bout de la ligne des onglets, à droite (Augustin, 22/11/2026) */
-    /* « Mes bilans · Mes badges · Mon passeport » : barre d'onglets discrète sous l'entête, sous le trait de couleur, toujours visible
-       (Augustin, 04/12/2026 : « une barre d'onglets discrète en dessous du menu principal », avec un renvoi au passeport ; « sous la ligne ») */
-    const hd = r.closest('header');
-    if (compte && hd) hd.insertAdjacentHTML('afterend', '<nav class="compte-ong" id="compte-ong" aria-label="Mon espace"><a href="#bilans">Mes bilans</a><a href="#erreurs">Mes erreurs</a><a href="#badges">Mes badges</a><a href="#passeport">Mon passeport</a><a href="#comportement">Mon comportement</a></nav>');
+    /* « Mon espace personnel » (Augustin, 06/12/2026 : « ajouter un menu Mon espace personnel et migrer dedans Mes bilans, Mes erreurs, Mes badges,
+       Mon passeport, Mon comportement plutôt qu'ils s'affichent sur l'accueil ») : les cinq pages sont dans le menu du prénom ; la barre d'onglets
+       sous l'entête (04/12/2026) est retirée. Sur ces cinq pages, labo.js montre en haut la barre « Mon espace personnel » pour passer de l'une à l'autre. */
     /* téléphone (04/12/2026) : le prénom remonte sur la ligne des boutons Dys, plein écran et thème */
     const mq = matchMedia('(max-width:720px)'), outils = document.querySelector('#labo .top-outils');
     const placer = () => { const c = document.getElementById('compte'); if (!c) return;
@@ -12409,10 +12464,11 @@ const LABO_SYNC = (function () {
       document.getElementById('compte-b').addEventListener('click', ev => { m.hidden = !m.hidden; ev.currentTarget.setAttribute('aria-expanded', String(!m.hidden)); });
       document.getElementById('compte-out').addEventListener('click', () => { envoyer(); setTimeout(() => deconnexion(false), 400); });
       document.addEventListener('click', ev => { if (!m.hidden && !ev.target.closest('#compte')) m.hidden = true; });
-      /* le menu du prénom garde la sauvegarde et la déconnexion ; l'onglet de la page ouverte est marqué */
-      const ong = document.getElementById('compte-ong');
-      const marquer = () => ong.querySelectorAll('a').forEach(a => { if (a.getAttribute('href') === location.hash) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      /* la page ouverte est marquée dans le menu ; un choix referme le menu */
+      const liens = document.getElementById('compte-liens');
+      const marquer = () => liens.querySelectorAll('a').forEach(a => { if (a.getAttribute('href') === location.hash) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
       addEventListener('hashchange', marquer); marquer();
+      liens.addEventListener('click', ev => { if (ev.target.closest('a')) { m.hidden = true; document.getElementById('compte-b').setAttribute('aria-expanded', 'false'); } });
       pastille();
     } else document.getElementById('compte-in').addEventListener('click', () => { try { sessionStorage.removeItem('labo.invite'); } catch (x) { } location.reload(); });
   }
@@ -12431,32 +12487,7 @@ const LABO_SYNC = (function () {
     let d; try { d = await appel('badges', { jeton: compte.jeton }); }
     catch (err) { if (err.status === 401) return deconnexion(true); z.innerHTML = '<p class="small">Impossible de charger tes badges pour le moment. Réessaie plus tard.</p>'; return; }
     if (!document.body.contains(z)) return;
-    const it = (b, ok, date, nb) => `<div class="bg-it${ok ? '' : ' off'}" title="${esc(b.lib + (b.desc ? ' : ' + b.desc : ''))}">${LB.svg(b, { taille: 76, verrou: !ok, nb: nb || 0 })}<b>${esc(b.lib)}</b><small>${ok && frJ(date) ? (nb > 1 ? `${nb} fois · ` : '') + 'le ' + esc(frJ(date)) : esc(b.desc || '')}</small></div>`;
-    const grille = l => `<div class="bg-grille">${l.join('')}</div>`;
-    const lab = d.labo || {}, C = d.cahier || null, K = d.cahierCatalogue || null;
-    const k1 = LB.LAB.filter(b => lab[b.id]).length, k2 = LB.LB.filter(b => lab[b.id]).length;
-    let h = `<h3 class="bg-h pp-h">Trophées des ceintures <span>${k2}/${LB.LB.length}</span></h3>` + grille(LB.LB.map(b => it(b, !!lab[b.id], lab[b.id])));
-    h += `<h3 class="bg-h pp-h">Badges du Laboratoire <span>${k1}/${LB.LAB.length}</span></h3>` + grille(LB.LAB.map(b => it(b, !!lab[b.id], lab[b.id])));
-    const eus = {}, tro = {};
-    ((C && C.badges) || []).forEach(b => { eus[b.id] = b; });
-    ((C && C.trophees) || []).forEach(b => { tro[b.id] = b; });
-    const resume = C ? ` · ${plur(C.n, 'badge')}${C.actif ? ` · ${plur(C.pass, 'passeport')} complet${C.pass > 1 ? 's' : ''}` : ''}` : '';
-    if (K && (K.badges || []).length) {
-      /* catalogue complet : obtenus en couleur, les autres en gris ; un badge obtenu absent du catalogue (supprimé depuis) reste affiché */
-      const liste = K.badges.concat(Object.values(eus).filter(b => !K.badges.some(x => x.id === b.id)));
-      const cats = [...new Set((K.cats || []).concat(liste.map(b => b.cat || 'Badges')))].filter(c => liste.some(b => (b.cat || 'Badges') === c));
-      h += `<h3 class="bg-h pp-h">Badges du Cahier de suivi <span>${Object.keys(eus).length}/${liste.length}${resume}</span></h3>`;
-      h += cats.map(c => { const l = liste.filter(b => (b.cat || 'Badges') === c), k = l.filter(b => eus[b.id]).length;
-        return `<h4 class="bg-h bg-sous">${esc(c)} <span>${k}/${l.length}</span></h4>` + grille(l.map(b => { const g = eus[b.id]; return g ? it(g, true, g.date, g.n) : it(b, false); })); }).join('');
-      const T = (K.trophees || []).length ? K.trophees : Object.values(tro);
-      if (T.length) h += `<h4 class="bg-h bg-sous">Trophées du Cahier <span>${T.filter(b => tro[b.id]).length}/${T.length}</span></h4>` + grille(T.map(b => it(tro[b.id] || b, !!tro[b.id], '', 0)));
-    } else if (C && (C.badges || []).length + (C.trophees || []).length) {
-      /* Cahier pas encore mis à jour (pas de catalogue) : seulement les badges obtenus */
-      const cats = [...new Set(C.badges.map(b => b.cat || 'Badges'))];
-      h += `<h3 class="bg-h pp-h">Badges du Cahier de suivi <span>${C.dif}${NB}différent${C.dif > 1 ? 's' : ''}${resume}</span></h3>`;
-      h += grille(cats.flatMap(c => C.badges.filter(b => (b.cat || 'Badges') === c).map(b => it(b, true, b.date, b.n))).concat((C.trophees || []).map(b => it(b, true, '', 0))));
-    } else h += `<h3 class="bg-h pp-h">Badges du Cahier de suivi</h3><p class="small">Pas encore de badge du Cahier de suivi ici. Ils apparaitront quand ton professeur t’en donnera.</p>`;
-    z.innerHTML = `<p class="small pp-leg">Les badges en couleur sont obtenus${NB}; les gris sont encore à gagner.</p>` + h;
+    z.innerHTML = LABO_ESP.badges(d);
   }
   /* ---------- notification « Nouveau badge » (Augustin, 06/12/2026 : « une notification pour les élèves lorsqu’ils gagnent un badge ») ----------
      Après un enregistrement (au plus toutes les 20 s) et à l'ouverture, on compare les badges obtenus (Laboratoire, trophées des ceintures,
@@ -12507,28 +12538,7 @@ ${n > 1 ? `<div class="bg-notif-l">${bgAffiches.slice(-4).reverse().map(x => `<d
   const virg = n => String(n).replace('.', ',');
   const sgn = v => v > 0 ? '+' + v : v < 0 ? '−' + (-v) : '0';
   const jourFr = s => { s = String(s || ''); if (/T\d/.test(s)) { const d = new Date(s); if (!isNaN(d)) { const p = n => String(n).padStart(2, '0'); return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}`; } } return frJ(s); };
-  function comportHTML(K, maj, filtre) {
-    const notes = (K.notes || []).filter(n => n.note != null), cur = notes.length ? notes[notes.length - 1].t : 0, c = K.calc || {};
-    const carte = n => `<div class="cpt-note${n.t === cur ? ' cur' : ''}"><span class="cpt-t">${TRIMS[n.t - 1]}</span><b class="cpt-n">${esc(virg(n.note))}<small>/20</small></b>
-<small>${n.figee ? 'Note enregistrée le ' + esc(frJ(n.le)) : 'Note provisoire' + (n.t === cur ? ', elle bouge encore' : '')}</small>
-<small class="cpt-det">${sgn(n.pts)}${NB}point${Math.abs(n.pts) > 1 ? 's' : ''}${K.passeport ? ` · ${plur(n.badges, 'badge')}` : ''}</small></div>`;
-    /* alertes de l'élève envoyées par le Cahier (05/12/2026) : absences, retards, moyenne, documents de rentrée, stage */
-    const A = K.alertes || [];
-    let h = A.length ? `<h3 class="bg-h">Mes alertes <span>${A.length}</span></h3><ul class="cpt-al">${A.map(a => `<li class="cpt-al-${a.cls === 'sun' ? 'sun' : 'red'}"><span class="cpt-al-l">${esc(a.lab)}</span> ${esc(a.txt).replace(/^T([123]) : /, (m, t) => TRIMS[t - 1] + NB + ': ')}${a.date ? ` <small>(${esc(frJ(a.date))})</small>` : ''}</li>`).join('')}</ul>` : '';
-    h += notes.length ? `<h3 class="bg-h">Ma note de vie de classe</h3><div class="cpt-notes">${notes.map(carte).join('')}</div>` : '';
-    if (notes.length && c.depart != null) h += `<p class="small cpt-calc">Comment elle est calculée${NB}: tu pars de ${esc(virg(c.depart))}${NB}; chaque point gagné ou perdu compte ${esc(virg(c.pt))}${K.passeport && c.tampon ? `, chaque badge ajoute ${esc(virg(c.tampon))}` : ''}${K.passeport && c.passeport ? `, chaque passeport complet ajoute ${esc(virg(c.passeport))}` : ''}. La note reste entre 0 et 20, arrondie au demi-point.</p>`;
-    const H = K.hist || [], ts = [...new Set(H.map(e => e.t).filter(Boolean))].sort();
-    const L = filtre ? H.filter(e => e.t === filtre) : H;
-    const nb = t => L.filter(e => e.type === t).length;
-    h += `<h3 class="bg-h">Historique <span>${plur(L.length, 'action')}</span></h3>`;
-    if (!H.length) return h + `<p class="small">Rien n’a encore été noté.</p>` + majP(maj);
-    if (ts.length > 1) h += `<div class="filters cpt-f" role="group" aria-label="Trimestre"><button type="button" data-cpt="0" aria-pressed="${!filtre}">Toute l’année</button>${ts.map(t => `<button type="button" data-cpt="${t}" aria-pressed="${filtre === t}">${TRIMS[t - 1]}</button>`).join('')}</div>`;
-    h += `<p class="small cpt-res"><span class="cpt-pos">${nb('pos')}${NB}action${nb('pos') > 1 ? 's' : ''} positive${nb('pos') > 1 ? 's' : ''}</span> · <span class="cpt-neg">${nb('neg')}${NB}action${nb('neg') > 1 ? 's' : ''} à améliorer</span>${nb('tampon') ? ` · ${plur(nb('tampon'), 'badge')}` : ''}</p>`;
-    const ico = e => e.ico ? `<svg class="cpt-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${e.ico}</svg>` : e.emoji ? `<span class="cpt-ico" aria-hidden="true">${esc(e.emoji)}</span>` : '';
-    h += `<div class="tw cpt-hist"><table><tr><th>Date</th><th>Ce qui a été noté</th><th class="cpt-p">Points</th></tr>${L.map(e => `<tr class="cpt-r-${e.type}"><td>${esc(jourFr(e.date))}</td><td>${ico(e)}${esc(e.lib)}</td><td class="cpt-p">${e.type === 'tampon' ? 'Badge' : `<b>${sgn(e.val)}</b>`}</td></tr>`).join('')}</table></div>`;
-    return h + majP(maj);
-  }
-  const majP = maj => maj ? `<p class="small muted cpt-maj">Copie du cahier de suivi du ${esc(jourFr(maj))}.</p>` : '';
+  const comportHTML = (K, maj, filtre) => LABO_ESP.comport(K, maj, filtre);
   async function remplirComport() {
     const z = document.getElementById('mon-comport'); if (!z || z.dataset.fait) return;
     z.dataset.fait = '1';
@@ -12558,11 +12568,27 @@ ${n > 1 ? `<div class="bg-notif-l">${bgAffiches.slice(-4).reverse().map(x => `<d
   /* ---------- « Mes bilans » (lot 6, 23/11/2026) ----------
      Le code secret est demandé dès la connexion (23/11/2026) : la page s'affiche directement pour l'élève connecté, avec un lien
      pour changer son code (ancien code + nouveau). Sans compte : résultats de cet ordinateur. Contenu calculé par bilans.js. */
+  /* page refaite le 06/12/2026 (Augustin) : les quatre parties du Labo à égalité, calcul et affichage dans mes-bilans.js */
+  let JOURNAL = null;
+  function bilansPage() {
+    const L = lire(KL) || {}, etat = etatLocal();
+    if (typeof LABO_MB === 'undefined' || typeof LABO_TDB === 'undefined') return LABO.bilansHTML();
+    try {
+      const a = LABO_TDB.analyse({ journal: JOURNAL || [], etat, bilans: [] }, { BAR: {}, niv: L.niveau || '6' }, {});
+      const LC = LABO.lotsConseillesNiveau ? LABO.lotsConseillesNiveau() : { entr: [], conseilles: [] };
+      const lot = LC.entr.find(d => LC.conseilles.includes(d.id)) || LC.entr[0];
+      const pc = window.CEINT && CEINT.prochaine ? CEINT.prochaine(L.niveau || '6') : null;
+      const ap = window.PARC2 && PARC2.approAccueil ? (PARC2.approAccueil(L.niveau || '6') || [])[0] : null;
+      return LABO_MB.html(a, etat, { niveau: L.niveau || '6', lienLot: LABO.lienLot,
+        lot: lot ? { id: lot.id, nom: lot.nom, href: LABO.lienLot(lot.id), conseille: LC.conseilles.includes(lot.id) } : null,
+        ceinture: pc ? { nom: pc.nomComplet, href: '#ceinture-' + pc.id } : null,
+        appro: ap ? { href: ap[0], t: `${ap[2]} «${NB}${String(ap[1]).replace(/<[^>]+>/g, '')}${NB}»`, why: ap[3] ? 'conseillée d’après ton parcours' : 'pour consolider ce que tu as appris' } : null });
+    } catch (e) { console.error(e); return LABO.bilansHTML(); }
+  }
   function bilansAfficher(z, m) {
-    const prog = z.querySelector('#bl-prog');
-    z.innerHTML = (m ? `<p class="small bl-msg-ok" role="status">${esc(m)}</p>` : '') + LABO.bilansHTML()
+    z.innerHTML = (m ? `<p class="small bl-msg-ok" role="status">${esc(m)}</p>` : '') + bilansPage()
       + (compte ? `<p class="small bl-outils"><a href="#" data-bl="changer">Changer mon code secret</a></p>` : '');
-    const p = z.querySelector('.bl-plan'); if (prog && p) p.after(prog);
+    delete z.dataset.mbLie; if (typeof LABO_MB !== 'undefined') LABO_MB.lier(z);
   }
   function bilansForm(z, m) {
     const champ = (id, lib) => `<label class="field">${lib}<input id="${id}" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></label>`;
@@ -12581,28 +12607,20 @@ ${champ('bl-old', 'Code actuel')}${champ('bl-pin', 'Nouveau code')}${champ('bl-p
     try { await appel('changer-code', { jeton: compte.jeton, ancien: a, code: c }); bilansAfficher(z, 'Ton code secret est changé. Retiens-le bien.'); }
     catch (err) { if (err.status === 401) return deconnexion(true); msg(err.status ? err.message : 'Pas de connexion à Internet. Réessaie.'); }
   }
-  function remplirBilans() {
+  async function remplirBilans() {
     const z = document.getElementById('mes-bilans'); if (!z || z.dataset.pret) return;
     z.dataset.pret = '1';
-    if (!compte) { z.innerHTML = '<p class="small muted">Tu n’es pas connecté' + NB + ': voici les résultats enregistrés sur cet ordinateur.</p>' + LABO.bilansHTML(); return; }
+    if (!compte) { JOURNAL = []; z.innerHTML = '<p class="small muted">Tu n’es pas connecté' + NB + ': voici les résultats enregistrés sur cet ordinateur.</p>' + bilansPage(); if (typeof LABO_MB !== 'undefined') LABO_MB.lier(z); return; }
     z.addEventListener('submit', ev => { const f = ev.target.closest('form[data-bl-form]'); if (!f) return; ev.preventDefault(); bilansEnvoi(z, f); });
     z.addEventListener('click', ev => {
       const a = ev.target.closest('[data-bl]'); if (!a) return; ev.preventDefault();
       if (a.dataset.bl === 'changer') return bilansForm(z);
       if (a.dataset.bl === 'annuler') return bilansAfficher(z);
     });
-    bilansAfficher(z);
-    progressionEleve();
-  }
-  /* « Ma progression » et « Mon temps de travail » (Augustin, 23/11/2026) : calculés comme dans la fiche élève (tdb.js), à partir du journal */
-  async function progressionEleve() {
-    if (typeof LABO_TDB === 'undefined') return;
-    let d; try { d = await appel('journal', { jeton: compte.jeton }); } catch (err) { if (err.status === 401) deconnexion(true); return; }
-    const z = document.getElementById('mes-bilans'), p = z && z.querySelector('.bl-plan'); if (!p) return;
-    try {
-      const L = lire(KL) || {}, a = LABO_TDB.analyse({ journal: d.journal || [], etat: etatLocal(), bilans: [] }, { BAR: {}, niv: L.niveau || '6' }, {});
-      p.insertAdjacentHTML('afterend', `<div class="bl-prog" id="bl-prog">${LABO_TDB.vueEleve(a)}</div>`);
-    } catch (e) { }
+    /* le journal du serveur donne chaque exercice avec sa date (« Ma progression », temps par partie) */
+    try { const d = await appel('journal', { jeton: compte.jeton }); JOURNAL = d.journal || []; }
+    catch (err) { if (err.status === 401) return deconnexion(true); JOURNAL = []; }
+    if (document.body.contains(z)) bilansAfficher(z);
   }
   /* ---------- démarrage ---------- */
   /* lot D2 : travail assigné par le professeur, montré en tête de l’accueil et dans le choix du chemin de l’étape */
