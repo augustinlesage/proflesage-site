@@ -33434,7 +33434,7 @@ const LABO = (function () {
   /* FLE : les modules sont groupés par étape du CECRL (A1, A2, B1) */
   const ETAPES = { A1: 'Étape A1 · Se présenter et vivre la classe', A2: 'Étape A2 · Raconter et décrire', B1: 'Étape B1 · Expliquer et comprendre les textes de l’école' };
   const etapeH = (p, mi, tag) => { const e = p.modules[mi].etape; return e && (mi === 0 || p.modules[mi - 1].etape !== e) ? `<${tag} class="etape-fle">${esc(ETAPES[e] || 'Étape ' + e)}</${tag}>` : ''; };
-  function plan(pid) {
+  function plan(pid) { /* 07/12/2026 (Augustin) : plus de ligne « Diagnostic : P01… » sous le plan, les pastilles des étapes suffisent */
     const p = NP[pid];
     if (p.enPreparation) return `${crumbs(esc(p.titre))}<div class="page-h"><h2>${esc(p.titre)}</h2><p>${nb(p.resume)}</p></div><div class="card"><p>Ce parcours est en préparation. En attendant, les <a href="#memos">mémos</a> et les <a href="#entrainements">entrainements</a> restent ouverts.</p></div>`;
     const r = roles(pid), d = diagFait(pid), st = statuts(pid), f = flat(pid);
@@ -33448,7 +33448,6 @@ const LABO = (function () {
       const ok = pr && pr.done ? '✓ ' + etoiles(pr.score, pr.total) : '';
       return `<li><a class="stp" href="#etape-${pid}-${k}"><span class="t"><b>${nb(s.titre)}</b><span>${g.num ? pastille(pid, k) + ' ' : ''}${nb(s.sub || '')}</span></span><span class="s">${roleHTML(r, s)}${ok}</span></a></li>`;
     }).join('')}</ol></section>`).join('')}</div>
-    ${st ? `<p class="small muted">Diagnostic${NB}: ${Object.keys(st).map(n => `${esc(n)} ${st[n] === 'acquis' ? 'acquis' : st[n] === 'fragile' ? 'fragile' : 'à travailler'}`).join(' · ')}</p>` : ''}
     ${p.sortie ? (() => { /* 30/11/2026 (Augustin) : l’examen de fin de parcours dans son propre cartouche, en bas du plan */
       const so = P.sortie && P.sortie[pid];
       return `<div class="card fin-parcours"><div class="row"><a class="btn small" href="#sortie-${pid}">${so ? 'Refaire l’examen de fin de parcours' : 'Examen de fin de parcours'}</a></div>
