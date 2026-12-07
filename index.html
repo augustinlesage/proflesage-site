@@ -417,6 +417,16 @@ html.diaporama .diapo-nav{position:sticky;bottom:0;background:var(--paper);paddi
 .ab-legende .ab-lettre{font-size:.8rem}
 .ab-cle{display:inline-block;width:1.1em;height:1.1em;border-radius:4px;border:1px solid var(--line);margin-left:8px}
 @media print{.ab-cal{grid-template-columns:repeat(11,1fr);overflow:visible}}
+/* Rentrée : Pronote et WebCollège */
+.appli{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start}
+.appli>img{width:64px;height:64px;border-radius:16px;box-shadow:0 1px 3px rgb(0 0 0/.15)}
+.appli h4{margin:0}
+.appli .appli-sous{margin:0 0 6px;font-size:.85rem;color:var(--muted)}
+.appli .puces{margin:0}
+.connexion{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+.connexion .illus{margin:0}
+.etapes-col{grid-template-columns:1fr;margin:0}
+@media (max-width:700px){.connexion{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -646,21 +656,21 @@ html.diaporama .diapo-nav{position:sticky;bottom:0;background:var(--paper);paddi
 </template>
 
 <template data-page="p-ma-classe-rentree--pronote-et-webcollege">
-<section class="bloc" id="re-pronote"><h3>Pronote et WebCollège</h3>
-<ol class="etapes">
-  <li><b>Créer son compte ÉduConnect</b><span>sur <a href="https://teleservices.education.gouv.fr/" target="_blank" rel="noopener">teleservices.education.gouv.fr</a></span></li>
-  <li><b>Télécharger deux applications</b><span><i>Pronote</i> et <i>Skolengo</i> (WebCollège)</span></li>
-  <li><b>Se connecter</b><span>aux deux avec le même compte ÉduConnect</span></li>
+<section class="bloc" id="re-pronote"><h3>Deux applications pour suivre la scolarité</h3>
+<div class="deux appli-deux">
+  <div class="carte appli"><img src="/ma-classe/rentree/pronote.webp" alt="" width="240" height="240"><div><h4>Pronote</h4><p class="appli-sous">La vie scolaire</p><ul class="puces"><li>L’emploi du temps</li><li>Les notes, les absences et les retards</li><li>Les sanctions</li><li>Les bulletins</li></ul></div></div>
+  <div class="carte appli"><img src="/ma-classe/rentree/skolengo.webp" alt="" width="240" height="240"><div><h4>WebCollège</h4><p class="appli-sous">Application <i>Skolengo</i></p><ul class="puces"><li>L’espace numérique de travail (ENT)</li><li>Le cahier de texte&#8239;: le travail fait dans chaque cours et le travail à faire</li><li>La messagerie officielle</li></ul></div></div>
+</div></section>
+<section class="bloc"><h3>Se connecter en trois étapes</h3>
+<div class="connexion">
+<ol class="etapes etapes-col">
+  <li><b>Créer son compte ÉduConnect</b><span>sur <a href="https://teleservices.education.gouv.fr/" target="_blank" rel="noopener">teleservices.education.gouv.fr</a>, profil «&#8239;Responsable d’élève&#8239;», puis «&#8239;Je n’ai pas de compte&#8239;»</span></li>
+  <li><b>Télécharger les deux applications</b><span><i>Pronote</i> et <i>Skolengo</i></span></li>
+  <li><b>Se connecter aux deux</b><span>avec le même compte ÉduConnect</span></li>
 </ol>
-<div class="deux illus-deux">
-  <figure class="illus"><img src="/ma-classe/rentree/educonnect.webp" alt="Le site ÉduConnect : choisir le profil « Responsable d’élève », puis « Je n’ai pas de compte » pour activer son compte par SMS ou par mail" width="1400" height="729" loading="lazy"><figcaption>ÉduConnect&#8239;: profil «&#8239;Responsable d’élève&#8239;», puis «&#8239;Je n’ai pas de compte&#8239;».</figcaption></figure>
-  <figure class="illus"><img src="/ma-classe/rentree/applis.webp" alt="Les icônes des applications Pronote (papillon jaune sur fond vert) et Skolengo (anneau bleu et jaune)" width="1000" height="418" loading="lazy"><figcaption>Les deux applications&#8239;: Pronote et Skolengo (WebCollège).</figcaption></figure>
+<figure class="illus"><img src="/ma-classe/rentree/educonnect.webp" alt="Le site ÉduConnect : choisir le profil « Responsable d’élève », puis « Je n’ai pas de compte » pour activer son compte par SMS ou par mail" width="1400" height="729" loading="lazy"><figcaption>L’écran d’ÉduConnect, à l’étape&#8239;1.</figcaption></figure>
 </div>
-<div class="deux">
-  <div class="carte"><h4>Pronote</h4><ul class="puces"><li>L’emploi du temps</li><li>Les notes, les absences et les retards</li><li>Les sanctions</li><li>Les bulletins</li></ul></div>
-  <div class="carte"><h4>WebCollège</h4><ul class="puces"><li>L’espace numérique de travail (ENT)</li><li>Le cahier de texte&#8239;: le travail fait dans chaque cours et le travail à faire</li><li>La messagerie officielle</li></ul></div>
-</div>
-<p class="note-bas">Une vidéo explique comment utiliser Pronote&#8239;: <a href="#p-ma-classe-parents--tutoriel-pronote">Tutoriel Pronote</a>.</p></section>
+<p class="note-bas">Une vidéo explique comment utiliser Pronote&nbsp;: <a href="#p-ma-classe-parents--tutoriel-pronote">Tutoriel Pronote</a>.</p></section>
 </template>
 
 <template data-page="p-ma-classe-rentree--le-carnet">
