@@ -215,7 +215,8 @@ function typerLabo(array $l): array {
   if (array_key_exists('parcours', $l)) {
     $p = is_array($l['parcours']) ? objA($l['parcours']) : [];
     if (array_key_exists('prog', $p)) $p['prog'] = typerCarte($p['prog'], fn($s) => typer($s, ['score', 'total'], ['date', 'serie'], ['done']));
-    foreach (['diag', 'sortie'] as $k) if (array_key_exists($k, $p)) $p[$k] = typerCarte($p[$k], fn($s) => typer($s, ['score', 'total', 'ok', 'n'], ['date']));
+    foreach (['diag', 'sortie'] as $k) if (array_key_exists($k, $p)) $p[$k] = typerCarte($p[$k], function ($s) { $s = typer($s, ['score', 'total', 'ok', 'n'], ['date']);
+      if (isset($s['ver'])) $s['ver'] = is_array($s['ver']) ? array_map(fn($v) => $v ? 1 : 0, array_values($s['ver'])) : []; return $s; });
     if (array_key_exists('err', $p)) $p['err'] = typerCarte($p['err'], fn($s) => typer($s, ['n'], ['d', 'ex']));
     if (array_key_exists('textes', $p)) $p['textes'] = typerCarte($p['textes'], fn($s) => typer($s, [], ['t', 'q', 'd']));
     foreach (['chrono', 'temps'] as $k) if (array_key_exists($k, $p)) $p[$k] = typerNombres($p[$k]);
@@ -223,12 +224,13 @@ function typerLabo(array $l): array {
     if (array_key_exists('encours', $p)) $p['encours'] = typerCarte($p['encours'], function ($e) { /* progression en cours (07/12/2026) */
       $e = typer($e, ['ts', 'fin']);
       if (isset($e['r'])) $e['r'] = is_array($e['r']) ? array_map(fn($v) => is_string($v) ? sur($v) : null, array_values($e['r'])) : [];
+      if (isset($e['ver'])) $e['ver'] = is_array($e['ver']) ? array_map(fn($v) => $v ? 1 : 0, array_values($e['ver'])) : []; /* versions des questions du diagnostic */
       foreach (['s', 'a'] as $q) if (isset($e[$q])) { $m = [];
         foreach (objA(is_array($e[$q]) ? $e[$q] : []) as $t => $v) { if (!cleSure($t) || !is_array($v)) continue;
           if ($q === 's') { $x = []; foreach (objA($v) as $k => $b) if (cleSure($k) && is_bool($b)) $x[$k] = $b; $m[$t] = $x ?: new stdClass(); }
           else $m[$t] = array_values(array_filter(array_map(fn($k) => is_string($k) && cleSure($k) ? $k : null, array_values($v)))); }
         $e[$q] = $m ?: new stdClass(); }
-      return array_intersect_key($e, array_flip(['ts', 'fin', 'r', 's', 'a'])); });
+      return array_intersect_key($e, array_flip(['ts', 'fin', 'r', 'ver', 's', 'a'])); });
     if (array_key_exists('last', $p) && !is_string($p['last']) && $p['last'] !== null) unset($p['last']); elseif (is_string($p['last'] ?? null)) $p['last'] = sur($p['last']);
     $l['parcours'] = $p ?: new stdClass();
   }
