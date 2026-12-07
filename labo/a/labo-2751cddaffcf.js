@@ -33531,7 +33531,7 @@ const LABO = (function () {
   function cheminsHTML(pid, s, ch) {
     const c = cheminConseil(pid, s), r = roles(pid), a = assigne(pid, s);
     const marque = k => a && k === a.ch ? '<span class="chemin-cons">demandé</span>' : !a && r && k === c ? '<span class="chemin-cons">conseillé</span>' : '';
-    return `<div class="chemins"><div class="chemins-b" role="group" aria-label="Mon chemin"><span class="small muted">Mon chemin${NB}:</span>${Object.keys(CHEMINS).map(k => `<button type="button" class="chemin c-${k}" data-x="chemin" data-c="${k}" aria-pressed="${k === ch}">${CHEMINS[k][0]}${marque(k)}</button>`).join('')}<span class="small muted chemins-t">${nb(CHEMINS[ch][1])}</span></div></div>`;
+    return `<div class="chemins"><div class="chemins-b" role="group" aria-label="Mon chemin"><span class="small muted">Mon chemin${NB}:</span>${Object.keys(CHEMINS).map(k => `<button type="button" class="chemin c-${k}" data-x="chemin" data-c="${k}" aria-pressed="${k === ch}">${CHEMINS[k][0]}${marque(k)}</button>`).join('')}${infoHTML(CHEMINS[ch][1])}</div></div>`;
   }
   function etape(pid, i) {
     const f = flat(pid); if (!f[i]) return plan(pid);
@@ -33542,7 +33542,7 @@ const LABO = (function () {
     const r = roles(pid);
     let no = 0; /* numéros des sections affichées, dans l’ordre du chemin */
     const sec = (id, titre, html) => html ? `<section class="n-sec" id="sec-${id}"><h3 class="n-sec-h"><span class="n-sec-no">${++no}</span>${titre}</h3>${html}</section>` : '';
-    const rappel = s.rappel && s.rappel.length ? exo({ kind: 'choice', titre: '', items: s.rappel }, 'rappel', 0) + (s.rappelVers ? `<p class="small muted">${nb(s.rappelVers)}</p>` : '') : '';
+    const rappel = s.rappel && s.rappel.length ? exo({ kind: 'choice', titre: '', items: s.rappel }, 'rappel', 0) + (s.rappelVers ? `<p class="small muted">${nb(s.rappelVers).replace(/(^|[^>\w])Mémos\b/, '$1<a href="#memos">Mémos</a>')}</p>` : '') : '';
     const O = s.observer, obs = ch === 'defi' ? '' : (O ? (typeof O === 'string' ? `<div class="cours n-obs">${nb(O)}</div>` : `<div class="cart cart-obs cours"><span class="cart-l">J’observe</span>${EC}${nb(O.obs)}</div>${O.hyp ? hypHTML(O.hyp) : ''}<div class="cart cart-regle cours"${O.hyp ? ' hidden' : ''}><span class="cart-l">Je déduis la règle</span>${EC}${nb(O.regle)}</div>`) : '') + (s.manip || []).map((e, ei) => exo(e, 'main', 'm' + ei)).join('');
     const ret = s.retenir ? `<div class="cours memos n-ret">${EC}${nb(s.retenir)}</div>` : '';
     const ex = ch === 'defi' ? '' : (s.exos || []).map((e, ei) => exo(ch === 'bases' ? moitie(e) : e, 'main', 'e' + ei)).join('');
@@ -33593,7 +33593,7 @@ const LABO = (function () {
   /* un exercice ; t = 'main' ou 'rappel' (compté à part) ; id = identifiant dans l’étape */
   function exo(e, t, id) {
     const C = T[t];
-    const head = `<div class="exo-h">${t === 'rappel' ? '' : `<span class="no">${t === 'gamme' ? 'Écriture' : e.libre && e.kind === 'explique' ? 'Production' : e.kind === 'choice' || e.kind === 'input' || e.kind === 'ponctuer' ? 'Exercice' : 'Manipulation'}</span>`}${e.titre ? `<h3>${nb(e.titre)}</h3>` : ''}${e.info ? infoHTML(e.info) : ''}</div>${e.consigne ? `<p class="consigne">${nb(e.consigne)}${EC}</p>` : ''}`;
+    const head = `<div class="exo-h">${t === 'rappel' ? '' : `<span class="no">${t === 'gamme' ? 'Écriture' : e.libre && e.kind === 'explique' ? 'Production' : e.kind === 'choice' || e.kind === 'input' || e.kind === 'ponctuer' ? 'Exercice' : 'Manipulation'}</span>`}${e.titre ? `<h3>${nb(e.titre)}</h3>` : ''}${e.info ? infoHTML(e.info) : ''}</div>${e.consigne ? `<p class="consigne">${nb(e.consigne)}</p>` : ''}`;
     const it = (ii, inner) => { C.total++; return `<div class="item" data-t="${t}" data-k="${id}-${ii}"><p class="q"><span class="n">${ii + 1}.</span>${EC}${inner}</div>`; };
     const grp = (g, ii, cls) => g.map((x, gi) => `<button type="button" class="grp ${cls || ''}" data-x="grp" data-g="${gi}">${nb(x)}</button>`).join('');
     let items = '';
@@ -33786,7 +33786,7 @@ const LABO = (function () {
     const base = s.reflexe.cible || 40, ch = T && T.ch;
     return ch === 'bases' ? Math.round(base * 1.5) : ch === 'defi' ? Math.round(base * .75) : base;
   }
-  const rfConsigne = s => `${nb(s.reflexe.consigne)} ${rfSansChrono() ? `Dix questions, à ton rythme${NB}: vise 10/10.` : `Dix questions, le plus vite possible${NB}: vise 10/10 en moins de ${rfCible(s)} secondes.`}`;
+  const rfConsigne = s => `${nb(s.reflexe.consigne)}<br>${rfSansChrono() ? `Dix questions, à ton rythme${NB}: vise 10/10.` : `Dix questions, le plus vite possible${NB}: vise 10/10 en moins de ${rfCible(s)} secondes.`}`;
   function reflexeHTML(s) {
     const pr = P.prog[key(T.pid, s)] || {}, b = pr.reflexe;
     return `<p class="consigne" id="rf-consigne">${rfConsigne(s)}</p>
