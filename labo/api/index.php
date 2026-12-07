@@ -220,6 +220,15 @@ function typerLabo(array $l): array {
     if (array_key_exists('textes', $p)) $p['textes'] = typerCarte($p['textes'], fn($s) => typer($s, [], ['t', 'q', 'd']));
     foreach (['chrono', 'temps'] as $k) if (array_key_exists($k, $p)) $p[$k] = typerNombres($p[$k]);
     if (array_key_exists('diagH', $p)) $p['diagH'] = typerListe($p['diagH'], fn($h) => typer($h, ['ok', 'n'], ['pid', 'k', 'date']));
+    if (array_key_exists('encours', $p)) $p['encours'] = typerCarte($p['encours'], function ($e) { /* progression en cours (07/12/2026) */
+      $e = typer($e, ['ts', 'fin']);
+      if (isset($e['r'])) $e['r'] = is_array($e['r']) ? array_map(fn($v) => is_string($v) ? sur($v) : null, array_values($e['r'])) : [];
+      foreach (['s', 'a'] as $q) if (isset($e[$q])) { $m = [];
+        foreach (objA(is_array($e[$q]) ? $e[$q] : []) as $t => $v) { if (!cleSure($t) || !is_array($v)) continue;
+          if ($q === 's') { $x = []; foreach (objA($v) as $k => $b) if (cleSure($k) && is_bool($b)) $x[$k] = $b; $m[$t] = $x ?: new stdClass(); }
+          else $m[$t] = array_values(array_filter(array_map(fn($k) => is_string($k) && cleSure($k) ? $k : null, array_values($v)))); }
+        $e[$q] = $m ?: new stdClass(); }
+      return array_intersect_key($e, array_flip(['ts', 'fin', 'r', 's', 'a'])); });
     if (array_key_exists('last', $p) && !is_string($p['last']) && $p['last'] !== null) unset($p['last']); elseif (is_string($p['last'] ?? null)) $p['last'] = sur($p['last']);
     $l['parcours'] = $p ?: new stdClass();
   }
@@ -263,7 +272,11 @@ function fusion($A, $B): array {
   usort($H, fn($x, $y) => jourFr($x['date'] ?? '') <=> jourFr($y['date'] ?? ''));
   /* chronomètre des parcours (23/11/2026) : secondes par étape et par jour, le plus grand des deux */
   $maxi = function ($a, $b) { $r = objA($a); foreach (objA($b) as $k => $v) if (!isset($r[$k]) || (float) $r[$k] < (float) $v) $r[$k] = (float) $v; return $r ?: new stdClass(); };
-  $labo['parcours'] = array_merge($pa, $pb, ['prog' => $P ?: new stdClass(), 'diag' => (array_merge(objA($pa['diag'] ?? []), objA($pb['diag'] ?? [])) ?: new stdClass()), 'sortie' => (array_merge(objA($pa['sortie'] ?? []), objA($pb['sortie'] ?? [])) ?: new stdClass()), 'err' => $E ?: new stdClass(), 'diagH' => array_slice($H, -30), 'chrono' => $maxi($pa['chrono'] ?? [], $pb['chrono'] ?? []), 'temps' => $maxi($pa['temps'] ?? [], $pb['temps'] ?? []), 'textes' => (array_merge(objA($pa['textes'] ?? []), objA($pb['textes'] ?? [])) ?: new stdClass()), 'last' => $pb['last'] ?? ($pa['last'] ?? null)]);
+  /* progression en cours (07/12/2026) : par clé, la plus récente ; plus de 30 jours : oubliée */
+  $encours = function ($a, $b) { $r = []; $lim = (time() - 30 * 86400) * 1000;
+    foreach ([objA($a), objA($b)] as $m) foreach ($m as $k => $v) { $t = (float) (is_array($v) ? ($v['ts'] ?? 0) : 0); if ($t > $lim && (!isset($r[$k]) || (float) ($r[$k]['ts'] ?? 0) <= $t)) $r[$k] = $v; }
+    return $r ?: new stdClass(); };
+  $labo['parcours'] = array_merge($pa, $pb, ['prog' => $P ?: new stdClass(), 'diag' => (array_merge(objA($pa['diag'] ?? []), objA($pb['diag'] ?? [])) ?: new stdClass()), 'sortie' => (array_merge(objA($pa['sortie'] ?? []), objA($pb['sortie'] ?? [])) ?: new stdClass()), 'err' => $E ?: new stdClass(), 'diagH' => array_slice($H, -30), 'chrono' => $maxi($pa['chrono'] ?? [], $pb['chrono'] ?? []), 'temps' => $maxi($pa['temps'] ?? [], $pb['temps'] ?? []), 'textes' => (array_merge(objA($pa['textes'] ?? []), objA($pb['textes'] ?? [])) ?: new stdClass()), 'last' => $pb['last'] ?? ($pa['last'] ?? null), 'encours' => $encours($pa['encours'] ?? [], $pb['encours'] ?? [])]);
   if (isset($la['tempsC']) || isset($lb['tempsC'])) $labo['tempsC'] = $maxi($la['tempsC'] ?? [], $lb['tempsC'] ?? []); /* chronomètre des ceintures (06/12/2026) */
   foreach (['exercices', 'lecons'] as $k) if (isset($la[$k]) || isset($lb[$k])) { $r = objA($la[$k] ?? []);
     foreach (objA($lb[$k] ?? []) as $i => $s) { $v = $r[$i] ?? null; if (!$v || !(!empty(objA($v)['done']) && empty(objA($s)['done']))) $r[$i] = $s; }

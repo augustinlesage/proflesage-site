@@ -31627,7 +31627,7 @@ const LABO = (function () {
   }
   /* lot B : rappel de méthode après une erreur (jamais la réponse) ; parcours-donnees/lot-b.js */
   const methode = err => `<span class="methode"><b>Méthode${NB}:</b> ${nb((window.LABO_METHODE || {})[err] || 'Relis la partie « Retenir », puis refais la manipulation de l’étape.')}</span> `;
-  const aide = (t, item) => { const C = T && T[t]; if (!C || item.dataset.aideOk) return; item.dataset.aideOk = 1; C.aide = (C.aide || 0) + 1; if (t === 'main' && C.n === C.total) terminer(); /* résultat déjà affiché : on le met à jour */ };
+  const aide = (t, item) => { const C = T && T[t]; if (!C || item.dataset.aideOk) return; item.dataset.aideOk = 1; C.aide = (C.aide || 0) + 1; (C.aides = C.aides || []).push(item.dataset.k); retenirEtape(); if (t === 'main' && C.n === C.total) terminer(); /* résultat déjà affiché : on le met à jour */ };
 
   /* un exercice ; t = 'main' ou 'rappel' (compté à part) ; id = identifiant dans l’étape */
   function exo(e, t, id) {
@@ -31784,11 +31784,13 @@ const LABO = (function () {
   function noter(t, k, ok, err, ex) {
     const C = T && T[t]; if (!C || C.seen[k] !== undefined) return;
     C.seen[k] = ok; C.n++; if (ok) C.ok++;
-    if (!ok) { logErr(err, ex); save(); }
+    if (!ok) logErr(err, ex);
+    retenirEtape(); /* progression en cours (07/12/2026) : enregistrée à chaque réponse */
     if (t === 'rappel' && C.n === C.total && C.ok < C.total) document.getElementById('sec-rappel').insertAdjacentHTML('beforeend', `<p class="fb ko">Relis le mémo ou l’étape du niveau précédent avant de continuer${NB}: la suite s’appuie dessus.</p>`);
     if (t === 'main' && C.n === C.total) terminer();
   }
   function terminer() {
+    finEncours(cleT());
     if (T.serie) return serieFin();
     const { pid, i, s } = T, M = T.main;
     const pr = P.prog[key(pid, s)] || {};
@@ -31992,6 +31994,7 @@ const LABO = (function () {
     const b = ev.target.closest('[data-x]'); if (!b || !b.closest('#vue')) return;
     const a = b.dataset.x;
     if (a === 'ecouter') { lire(b); return; }
+    if (a === 'n-recommencer') { const k = b.dataset.k; if (k) { P.encours[k] = { ts: Date.now(), fin: 1 }; save(); } if (typeof LABO !== 'undefined' && LABO.route) LABO.route(); return; }
     if (a === 'pas-suite' || a === 'pas-reprendre') {
       const z = b.closest('.ex-resolu'), L = [...z.querySelectorAll('.pas-d > li')];
       let i = a === 'pas-reprendre' ? 0 : Math.min(L.findIndex(x => x.hidden) < 0 ? L.length - 1 : L.findIndex(x => x.hidden), L.length - 1);
@@ -32014,12 +32017,14 @@ const LABO = (function () {
     if (a === 'd-rep') {
       const q = b.closest('.diag-q'), i = Number(q.dataset.i); if (q.dataset.done) return;
       q.querySelectorAll('.opt').forEach(o => o.classList.toggle('ok', o === b)); diagRep[i] = b.dataset.v;
+      { const box = document.getElementById('n-diag'); P.encours[cleDiag(box)] = { ts: Date.now(), r: diagRep.slice() }; save(); }
       const reste = diagRep.filter(x => x == null).length;
       document.getElementById('n-d-reste').textContent = reste ? `${reste} question${reste > 1 ? 's' : ''} sans réponse` : 'Toutes les questions ont une réponse.';
       document.getElementById('n-d-ok').disabled = !!reste; return;
     }
     if (a === 'd-ok') {
       const box = document.getElementById('n-diag'), pid = box.dataset.pid, p = NP[pid], sortie = !!box.dataset.sortie, L = sortie ? p.sortie : p.diagnostic;
+      P.encours[cleDiag(box)] = { ts: Date.now(), fin: 1 };
       if (sortie) { P.sortie = P.sortie || {}; P.sortie[pid] = { rep: diagRep.slice(), date: today() }; } else P.diag[pid] = { rep: diagRep.slice(), date: today() };
       { const h = window.LABO_BILANS.resumeDiag(window.LABO_BILANS.ref(), pid, sortie, diagRep, today()); if (h) P.diagH = (Array.isArray(P.diagH) ? P.diagH : []).concat(h).slice(-30); } /* « Mes bilans » : historique */
       let ok = 0;
@@ -32300,6 +32305,60 @@ const LABO = (function () {
     }
     if (ev.key === 'Enter' && ev.target.classList && ev.target.classList.contains('blank')) { const it = ev.target.closest('.item'); const btn = it && it.querySelector('[data-x="verif"]'); if (btn) { ev.preventDefault(); btn.click(); } }
   });
+
+  /* ---------- progression en cours (Augustin, 07/12/2026 : « sauvegarde la progression en cours ») ----------
+     Une étape, une série ou un diagnostic interrompu (fin de l’heure, autre ordinateur) reprend là où l’élève s’était arrêté.
+     P.encours[clé] = { ts, s: { main: { 'e0-1': true, … }, rappel: … }, a: { main: ['e0-2'] } } pour une étape (clé de P.prog) ou une série ;
+     { ts, r: [réponses] } pour un diagnostic (diag:pid, sortie:pid) ; { ts, fin: 1 } une fois terminé ou recommencé
+     (la fusion garde le plus récent : un ordinateur qui n’a pas vu la fin ne fait pas revenir l’ancienne progression). Gardé 30 jours. */
+  {
+    const vieux = Date.now() - 30 * 864e5, E = P.encours;
+    P.encours = {};
+    if (E && typeof E === 'object' && !Array.isArray(E)) for (const [k, v] of Object.entries(E)) if (v && typeof v === 'object' && +v.ts > vieux) P.encours[k] = v;
+  }
+  function cleT() { return T ? (T.serie ? skey(T.pid, T.step, T.serie) : key(T.pid, T.s)) : null; }
+  function cleDiag(box) { return (box && box.dataset.sortie ? 'sortie:' : 'diag:') + (box ? box.dataset.pid : ''); }
+  function finEncours(k) { if (k && P.encours[k] && !P.encours[k].fin) { P.encours[k] = { ts: Date.now(), fin: 1 }; save(); } }
+  function retenirEtape() {
+    const k = cleT(); if (!k) return;
+    const s = {}, a = {};
+    for (const t of ['main', 'rappel', 'bases', 'defi', 'gamme']) { const C = T[t]; if (!C) continue; if (Object.keys(C.seen).length) s[t] = Object.assign({}, C.seen); if (C.aides && C.aides.length) a[t] = C.aides.slice(); }
+    P.encours[k] = { ts: Date.now(), s, a }; save();
+  }
+  const repriseHTML = (k, txt) => `<div class="card n-reprise" role="status"><p><b>Tu reprends où tu en étais.</b> ${txt}</p><button type="button" class="btn ghost small" data-x="n-recommencer" data-k="${esc(k)}">Tout recommencer</button></div>`;
+  function reprendre() {
+    const k = cleT(), e = k && P.encours[k]; if (!e || e.fin || !e.s || typeof e.s !== 'object') return;
+    const A = e.a && typeof e.a === 'object' ? e.a : {};
+    let n = 0;
+    document.querySelectorAll('#vue .item[data-t][data-k]').forEach(item => {
+      const t = item.dataset.t, kk = item.dataset.k, C = T[t], S0 = e.s[t];
+      if (!C || !S0 || typeof S0[kk] !== 'boolean' || C.seen[kk] !== undefined) return;
+      const ok = S0[kk]; C.seen[kk] = ok; C.n++; if (ok) C.ok++; n++;
+      if (Array.isArray(A[t]) && A[t].includes(kk)) { C.aide = (C.aide || 0) + 1; (C.aides = C.aides || []).push(kk); item.dataset.aideOk = 1; }
+      item.dataset.fini = 1; item.dataset.done = 1; item.classList.add('n-deja');
+      item.querySelectorAll('button, input, textarea, select').forEach(x => { x.disabled = true; });
+      fb(item, ok, `<strong>Déjà fait.</strong> ${ok ? 'Juste du premier coup.' : 'Pas juste du premier coup.'}`);
+    });
+    if (!n) return;
+    const h = document.querySelector('#vue .page-h'); if (h) h.insertAdjacentHTML('afterend', repriseHTML(k, n > 1 ? `${n} exercices déjà faits sont gardés.` : 'Un exercice déjà fait est gardé.'));
+    if (T.main.total && T.main.n === T.main.total) terminer();
+  }
+  function reprendreDiag() {
+    const box = document.getElementById('n-diag'); if (!box || !diagRep) return;
+    const k = cleDiag(box), e = P.encours[k]; if (!e || e.fin || !Array.isArray(e.r) || e.r.length !== diagRep.length) return;
+    let n = 0;
+    box.querySelectorAll('.diag-q').forEach(q => {
+      const i = +q.dataset.i, v = e.r[i]; if (typeof v !== 'string') return;
+      const b = [...q.querySelectorAll('.opt')].find(o => o.dataset.v === v); if (!b) return;
+      diagRep[i] = v; b.classList.add('ok'); n++;
+    });
+    if (!n) return;
+    const reste = diagRep.filter(x => x == null).length;
+    document.getElementById('n-d-reste').textContent = reste ? `${reste} question${reste > 1 ? 's' : ''} sans réponse` : 'Toutes les questions ont une réponse.';
+    document.getElementById('n-d-ok').disabled = !!reste;
+    const h = document.querySelector('#vue .page-h'); if (h) h.insertAdjacentHTML('afterend', repriseHTML(k, n > 1 ? `Tes ${n} réponses sont gardées.` : 'Ta réponse est gardée.'));
+  }
+  document.addEventListener('labo:vue', ev => { const h = ev.detail || ''; if (/^(etape|serie)-/.test(h) && T) reprendre(); else if (/^(diag|sortie)-/.test(h)) reprendreDiag(); });
 
   /* ---------- chronomètre (Augustin, 23/11/2026 : « chronomètre les étapes de parcours et exercices d’approfondissement ») ----------
      Temps actif sur une étape, une série d’approfondissement ou un diagnostic : entre deux actions (clic, touche, défilement),
@@ -33274,13 +33333,15 @@ window.LABO_API='/labo/api';
   }
   /* exercices et leçons : par clé, celui qui est terminé, sinon le plus récent */
   function exos(a, b) { const r = Object.assign({}, obj(a)); for (const [k, s] of Object.entries(obj(b))) { const v = r[k]; if (!v || !(obj(v).done && !obj(s).done)) r[k] = s; } return r; }
+  /* progression en cours (07/12/2026) : par clé, la plus récente ; plus de 30 jours : oubliée */
+  function encours(a, b) { const r = {}, lim = Date.now() - 30 * 864e5; for (const m of [obj(a), obj(b)]) for (const [k, v] of Object.entries(m)) { const t = +obj(v).ts || 0; if (t > lim && (!r[k] || (+r[k].ts || 0) <= t)) r[k] = v; } return r; }
   function fusion(A, B) {
     A = obj(A); B = obj(B);
     const la = obj(A.labo), lb = obj(B.labo), fa = obj(A.fc), fb = obj(B.fc);
     const pa = obj(la.parcours), pb = obj(lb.parcours);
     const labo = Object.assign({}, la, lb, {
       ceintures: ceintures(la.ceintures, lb.ceintures),
-      parcours: Object.assign({}, pa, pb, { prog: prog(pa.prog, pb.prog), diag: Object.assign({}, obj(pa.diag), obj(pb.diag)), sortie: Object.assign({}, obj(pa.sortie), obj(pb.sortie)), err: errs(pa.err, pb.err), diagH: diagH(pa.diagH, pb.diagH), chrono: maxi(pa.chrono, pb.chrono), temps: maxi(pa.temps, pb.temps), textes: Object.assign({}, obj(pa.textes), obj(pb.textes)), last: pb.last || pa.last || null })
+      parcours: Object.assign({}, pa, pb, { prog: prog(pa.prog, pb.prog), diag: Object.assign({}, obj(pa.diag), obj(pb.diag)), sortie: Object.assign({}, obj(pa.sortie), obj(pb.sortie)), err: errs(pa.err, pb.err), diagH: diagH(pa.diagH, pb.diagH), chrono: maxi(pa.chrono, pb.chrono), temps: maxi(pa.temps, pb.temps), textes: Object.assign({}, obj(pa.textes), obj(pb.textes)), last: pb.last || pa.last || null, encours: encours(pa.encours, pb.encours) })
     });
     if (la.calli || lb.calli) labo.calli = calli(la.calli, lb.calli);
     if (la.exercices || lb.exercices) labo.exercices = exos(la.exercices, lb.exercices);
@@ -34846,7 +34907,7 @@ const LABO_SYNC = (function () {
       const S = LABO.S;
       Object.assign(S.ceintures, m.labo.ceintures || {});
       if (m.labo.parcours) { const q = m.labo.parcours, P = S.parcours, plat = o => o && typeof o === 'object' && !Array.isArray(o); /* une liste [] à la place d'un objet perdait les diagnostics et le temps (07/12/2026) */
-        ['prog', 'diag', 'chrono', 'temps'].forEach(k => { if (!plat(P[k])) P[k] = Object.assign({}, P[k]); }); Object.assign(S.parcours.prog, q.prog || {}); Object.assign(S.parcours.diag, q.diag || {}); S.parcours.sortie = q.sortie || {}; S.parcours.err = q.err || {}; S.parcours.diagH = q.diagH || []; S.parcours.chrono = Object.assign(S.parcours.chrono || {}, q.chrono || {}); S.parcours.temps = Object.assign(S.parcours.temps || {}, q.temps || {}); }
+        ['prog', 'diag', 'chrono', 'temps'].forEach(k => { if (!plat(P[k])) P[k] = Object.assign({}, P[k]); }); Object.assign(S.parcours.prog, q.prog || {}); Object.assign(S.parcours.diag, q.diag || {}); S.parcours.sortie = q.sortie || {}; S.parcours.err = q.err || {}; S.parcours.diagH = q.diagH || []; S.parcours.chrono = Object.assign(S.parcours.chrono || {}, q.chrono || {}); S.parcours.temps = Object.assign(S.parcours.temps || {}, q.temps || {}); if (q.encours) S.parcours.encours = q.encours; }
       if (m.labo.calli) S.calli = m.labo.calli; /* atelier de calligraphie (05/12/2026) */
       if (m.labo.exercices) S.exercices = m.labo.exercices;
       ecrire(KL, S);
