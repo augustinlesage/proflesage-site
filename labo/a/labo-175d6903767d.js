@@ -32554,8 +32554,8 @@ const LABO = (function () {
   function rubriqueDe(h) {
     if (!h || h === 'accueil') return 'accueil';
     if (h === 'memos' || h === 'notions' || h === 'homophones') return 'memos'; /* « Notions par niveau » : avec les Mémos (Augustin, 22/11/2026) */
-    if (/^(parcours|diag|etape)/.test(h)) return 'parcours';
-    if (/^atelier-ecriture/.test(h)) return 'approfondissement'; /* atelier de calligraphie (05/12/2026), dans l'Approfondissement */
+    if (/^(parcours|diag|etape|sortie)/.test(h)) return 'parcours'; /* sortie- : examen de fin de parcours */
+    if (/^(serie|atelier-ecriture)/.test(h)) return 'approfondissement'; /* séries consolidation/défi (Augustin, 07/12/2026 : l'onglet reste coloré) et atelier de calligraphie (05/12/2026) */
     if (ESPACE.some(([e]) => e === h)) return 'espace'; /* « Mon espace personnel » (Augustin, 06/12/2026) : bilans, erreurs, badges, passeport, comportement */
     if (/^(ceinture|test|passeport)/.test(h)) return 'ceintures';
     return h;
