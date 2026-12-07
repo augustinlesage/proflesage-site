@@ -2142,8 +2142,8 @@ ${ESPSEL === 'prof' ? '' : '<p class="small muted p-esp-note">Ce que l’élève
   /* « Mon passeport » : les ceintures réussies, comme ceintures.js vuePasseport() */
   function passeport(a, id) {
     const L = a ? a.ceintures.slice().sort((p, q) => p.ech.localeCompare(q.ech) || q.rang - p.rang) : [];
-    return `<div class="page-h"><h2>Mon passeport des ceintures</h2><p>Toutes ses ceintures réussies, avec leur date et leur code de contrôle.</p></div>
-${L.length ? `<div class="card passeport tw"><table><thead><tr><th>Ceinture</th><th>Échelle</th><th>Réussie le</th><th>Score</th><th>Code</th><th>État</th></tr></thead><tbody>${L.map(b => `<tr><td><div class="belt${b.coul === 'expert' ? ' expert' : ''}" style="--bc:${COULB[b.coul] || 'var(--b-noire)'}"><i></i><span>${esc(b.nom)}</span></div></td><td>${esc((ECH.find(z => z[0] === b.ech) || [, b.ech])[1])}</td><td>${esc(b.s.date || '')}</td><td class="n">${b.s.score != null ? `${b.s.score}/${b.s.total}` : ''}</td><td>${b.s.code ? `<span class="code" style="font-size:.9rem;padding:2px 8px">${esc(b.s.code)}</span>` : ''}</td><td>${b.s.etat === 'validee' ? `<span class="pill ok">Validée le ${esc(b.s.valide || '')}</span>` : `<span class="pill warn">À faire valider</span> <button class="btn ghost small" type="button" data-x="valider" data-el="${esc(id)}" data-b="${esc(b.id)}">Valider</button>`}</td></tr>`).join('')}</tbody></table></div>` : '<p class="card small muted">Pas encore de ceinture.</p>'}`;
+    return `<div class="page-h"><h2>Mon passeport des ceintures</h2><p>Toutes ses ceintures réussies, avec leur date et leur score.</p></div>
+${L.length ? `<div class="card passeport tw"><table><thead><tr><th>Ceinture</th><th>Échelle</th><th>Réussie le</th><th>Score</th><th>État</th></tr></thead><tbody>${L.map(b => `<tr><td><div class="belt${b.coul === 'expert' ? ' expert' : ''}" style="--bc:${COULB[b.coul] || 'var(--b-noire)'}"><i></i><span>${esc(b.nom)}</span></div></td><td>${esc((ECH.find(z => z[0] === b.ech) || [, b.ech])[1])}</td><td>${esc(b.s.date || '')}</td><td class="n">${b.s.score != null ? `${b.s.score}/${b.s.total}` : ''}</td><td>${b.s.etat === 'validee' ? `<span class="pill ok">Validée le ${esc(b.s.valide || '')}</span>` : `<span class="pill warn">À faire valider</span> <button class="btn ghost small" type="button" data-x="valider" data-el="${esc(id)}" data-b="${esc(b.id)}">Valider</button>`}</td></tr>`).join('')}</tbody></table></div>` : '<p class="card small muted">Pas encore de ceinture.</p>'}`;
   }
   /* « Mes badges » et « Mon comportement » : lus sur le serveur (badges du Cahier, comportement envoyé par le Cahier) */
   async function espaceDistant(ctx, c, e, quoi) {
@@ -2168,7 +2168,7 @@ ${L.length ? `<div class="card passeport tw"><table><thead><tr><th>Ceinture</th>
 ${notesC}
 ${typeof LABO_MB !== 'undefined' ? LABO_MB.fiche(a, (a.x || {}).etat, 'parties') : ''}
 ${typeof LABO_MB !== 'undefined' ? LABO_MB.fiche(a, (a.x || {}).etat, 'graphiques') : ''}
-<div class="card"><h3>Ceintures</h3>${a.ceintures.length ? `<div class="tw"><table><thead><tr><th>Échelle</th><th>Ceinture</th><th>Réussie le</th><th>Score</th><th>Code</th><th>État</th></tr></thead><tbody>${a.ceintures.slice().sort((p, q) => p.ech.localeCompare(q.ech) || q.rang - p.rang).map(b => `<tr><td>${esc((ECH.find(z => z[0] === b.ech) || [, b.ech])[1])}</td><td>${esc(b.nom)}</td><td>${esc(b.s.date || '')}</td><td class="n">${b.s.score != null ? `${b.s.score}/${b.s.total}` : ''}</td><td>${b.s.code ? `<code>${esc(b.s.code)}</code>` : ''}</td><td>${b.s.etat === 'validee' ? 'validée' + (b.s.valide ? ' le ' + esc(b.s.valide) : '') : `<b>à valider</b> <button class="btn ghost small" type="button" data-x="valider" data-el="${esc(id)}" data-b="${esc(b.id)}">Valider</button>`}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">Pas encore de ceinture.</p>'}</div>
+<div class="card"><h3>Ceintures</h3>${a.ceintures.length ? `<div class="tw"><table><thead><tr><th>Échelle</th><th>Ceinture</th><th>Réussie le</th><th>Score</th><th>État</th></tr></thead><tbody>${a.ceintures.slice().sort((p, q) => p.ech.localeCompare(q.ech) || q.rang - p.rang).map(b => `<tr><td>${esc((ECH.find(z => z[0] === b.ech) || [, b.ech])[1])}</td><td>${esc(b.nom)}</td><td>${esc(b.s.date || '')}</td><td class="n">${b.s.score != null ? `${b.s.score}/${b.s.total}` : ''}</td><td>${b.s.etat === 'validee' ? 'validée' + (b.s.valide ? ' le ' + esc(b.s.valide) : '') : `<b>à valider</b> <button class="btn ghost small" type="button" data-x="valider" data-el="${esc(id)}" data-b="${esc(b.id)}">Valider</button>`}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">Pas encore de ceinture.</p>'}</div>
 <div class="card tw"><h3>Lots de flashcards travaillés</h3>${lots.length ? `<table><thead><tr><th>Lot</th><th>Domaine</th><th>Séries</th><th>Première</th><th>Dernière</th><th>Meilleure</th><th>Temps</th><th>Le</th></tr></thead><tbody>${lots.map(l => `<tr${l.valides ? '' : ' class="tb-exclu"'}><td>${l.suspects ? `<span class="tb-vchip g2" title="${l.suspects} série(s) trop rapide(s), non comptée(s)">${ico('zap', 13)}</span> ` : ''}${esc(l.nom)}</td><td>${esc(NOMDOM[l.dom] || '')}</td><td class="n">${l.valides}${l.suspects ? ` <span class="p-exclu">+${l.suspects}</span>` : ''}</td><td class="n">${l.premier == null ? '–' : l.premier + NNB + '%'}</td><td>${barre(l.dernier, 60)}</td><td class="n">${l.valides ? l.best + NNB + '%' : '–'}</td><td class="n">${l.temps ? duree(l.temps) : '–'}</td><td>${esc(l.date)}</td></tr>`).join('')}</tbody></table>` : '<p class="small muted">Aucun lot terminé.</p>'}</div>
 ${code}
 <div class="card"><h3>Historique</h3><p class="small muted">Tout ce qui a été enregistré, du plus récent au plus ancien (${a.J.length} ligne${a.J.length > 1 ? 's' : ''}).</p>
@@ -2209,7 +2209,7 @@ ${effacerJours(a, id)}`;
         const C = ((x.etat || {}).labo || {}).ceintures || {};
         out.eleves.push({ cl: c.id, classe: c.nom, el: x.el, prenom: e.prenom,
           badges: Object.fromEntries(a.badges.filter(b => b.ok).map(b => [b.id, iso(b.date)])),
-          ceintures: Object.fromEntries(Object.entries(C).filter(([, v]) => v && (v.etat === 'reussie' || v.etat === 'validee')).map(([k, v]) => [k, { etat: v.etat, score: v.score, total: v.total, date: v.date, code: v.code || '', valide: v.valide || '' }])),
+          ceintures: Object.fromEntries(Object.entries(C).filter(([, v]) => v && (v.etat === 'reussie' || v.etat === 'validee')).map(([k, v]) => [k, { etat: v.etat, score: v.score, total: v.total, date: v.date, valide: v.valide || '' }])),
           stats: { temps: Math.round(a.tempsTotal / 60), series: a.valides.length, reussite: a.reussite, derniere: iso(a.derniere) } });
       }
     }
@@ -3148,9 +3148,9 @@ ${((x.bilan || {}).lots || []).length ? `<table><thead><tr><th>Lot</th><th>Score
   }
   function csvCeintures() {
     const c = CL.list.find(x => x.id === clSel); if (!c) return;
-    const t = [['Classe', 'Prénom', 'Échelle', 'Niveau', 'Ceinture', 'Date du test', 'Résultat', 'Score', 'Sur', 'Note /20', 'Code de contrôle', 'Validée le', 'Dans la période']];
+    const t = [['Classe', 'Prénom', 'Échelle', 'Niveau', 'Ceinture', 'Date du test', 'Résultat', 'Score', 'Sur', 'Note /20', 'Validée le', 'Dans la période']];
     for (const { e, b } of lignes()) if (b) for (const x of b.tous)
-      t.push([c.nom, e.prenom, (ECH.find(z => z[0] === x.ech) || [, x.ech])[1], x.niv ? x.niv + 'ᵉ' : 'tous', COULN[x.coul] || x.coul, x.date, x.ok ? 'réussi' : 'raté', x.sc, x.n, virg(x.note), x.ok ? x.s.code || '' : '', x.ok ? x.s.valide || '' : '', dansPeriode(x.date) ? 'oui' : 'non']);
+      t.push([c.nom, e.prenom, (ECH.find(z => z[0] === x.ech) || [, x.ech])[1], x.niv ? x.niv + 'ᵉ' : 'tous', COULN[x.coul] || x.coul, x.date, x.ok ? 'réussi' : 'raté', x.sc, x.n, virg(x.note), x.ok ? x.s.valide || '' : '', dansPeriode(x.date) ? 'oui' : 'non']);
     telecharger(`Laboratoire - ceintures ${c.nom}.csv`, t);
   }
 
