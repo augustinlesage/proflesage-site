@@ -426,7 +426,7 @@ NPARC.n6 = {
       ],
       rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « Le verbe et son sujet » dans les Mémos.',
       bases: {
-        cours: '<p>Une <b>phrase</b> commence par une majuscule et finit par un point. Elle a un sens.</p><p>Le <b>verbe</b> dit ce qui se passe : une action (<i>courir, manger</i>) ou un état (<i>être, sembler</i>).</p><div class="ex-resolu"><p><b>Exemple.</b> <i class="surl">Le chat dort.</i></p><ol><li>Je change le moment : <i class="surl">Hier, le chat <b>dormait</b>.</i> Le mot qui change, c’est <i class="surl">dort</i>.</li><li>J’entoure avec <i>ne… pas</i> : <i class="surl">Le chat <b>ne</b> dort <b>pas</b>.</i> Ça marche.</li><li>Donc <i class="surl">dort</i> est le <em class="fx">verbe conjugué</em>.</li></ol></div><p>Le <b>sujet</b> dit <b>qui</b> fait l’action. Je demande : <i>Qui est-ce qui dort ?</i> Réponse : <i>le chat</i>. C’est le <em class="fx">sujet</em>.</p>',
+        cours: '<p>Une <b>phrase</b> commence par une majuscule et finit par un point. Elle a un sens.</p><p>Le <b>verbe</b> dit ce qui se passe : une action (<i>courir, manger</i>) ou un état (<i>être, sembler</i>).</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Le chat dort.</i></p><ol><li>Je change le moment : <i>Hier, le chat <b>dormait</b>.</i> Le mot qui change, c’est <i>dort</i>.</li><li>J’entoure avec <i>ne… pas</i> : <i>Le chat <b>ne</b> dort <b>pas</b>.</i> Ça marche.</li><li>Donc <i>dort</i> est le <em class="fx">verbe conjugué</em>.</li></ol></div><p>Le <b>sujet</b> dit <b>qui</b> fait l’action. Je demande : <i>Qui est-ce qui dort ?</i> Réponse : <i>le chat</i>. C’est le <em class="fx">sujet</em>.</p>',
         items: [
           ['Dans <i>Le bébé pleure.</i>, quel mot dit ce qui se passe ?', 'pleure', 'Hier, le bébé <i>pleurait</i> : c’est ce mot qui change.', ['bébé', 'pleure'], 'verbe-repere'],
           ['Dans <i>Nous mangeons.</i>, quel mot change si on parle d’hier ?', 'mangeons', 'Hier, nous <i>mangions</i>.', ['Nous', 'mangeons'], 'verbe-repere'],
@@ -31414,6 +31414,12 @@ const LABO = (function () {
   if (TTS) { choisirVoix(); if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', choisirVoix); }
   /* mise en page des cours « bases » : variante A (méthode numérotée visible) quand l’exemple résolu a 2 étapes,
      variante D (une étape à la fois, l’élève avance) dès 3 étapes. */
+  /* relecture d’Augustin (07/12/2026) : dans l’exemple, la phrase et les formes qu’on en tire sont surlignées ;
+     restent sans surlignage les morceaux de mots (-er, chant-) et les outils de manipulation (ne… pas, c’est… qui) */
+  const surligner = h => h.replace(/<div class="ex-resolu">[\s\S]*?<\/div>/g, z => z.replace(/<i(?: class="phr")?>((?:(?!<\/i>)[\s\S])*?)<\/i>/g, (t, c) => {
+    const x = c.replace(/<[^>]+>/g, '').trim();
+    return /^-|-$/.test(x) || /^\S+…\s\S+$/.test(x) ? t : `<i class="surl">${c}</i>`;
+  }));
   const pasAPas = h => h.replace(/(<div class="ex-resolu">[\s\S]*?)<ol>([\s\S]*?)<\/ol>/g, (t, avant, l) => {
     if (/<[ou]l[\s>]/.test(l)) return t;
     const li = l.match(/<li>[\s\S]*?<\/li>/g) || [];
@@ -31623,7 +31629,7 @@ const LABO = (function () {
     const gm = s.gamme ? exo(Object.assign({ kind: 'explique', libre: true, titre: s.gamme.titre || 'J’écris', consigne: 'Une courte production pour utiliser ce que tu as appris. Elle est envoyée à ton professeur.' }, { items: [Object.assign({ libre: true, gamme: true }, s.gamme)] }), 'gamme', 'w0') : '';
     /* deux couches pour les classes hétérogènes : reprendre les bases du cycle 3 / aller plus loin */
     const role = r && r[s.id];
-    const bases = s.bases ? `<details class="card n-couche n-bases"${ch === 'bases' ? ' open' : ''}><summary><b>Je reprends les bases</b><span class="small muted">${ch === 'bases' ? 'ton chemin commence ici' : 'si tu penses en avoir besoin'}</span></summary><div class="exo-h"><span class="no">Leçon</span><h3>Je relis la leçon</h3></div><div class="cours cours-bases">${EC}${pasAPas(nb(s.bases.cours))}</div>${(s.bases.guide || []).map((g, gi) => exo(g, 'bases', 'g' + gi)).join('')}${exo({ kind: 'choice', titre: 'Je vérifie que j’ai compris', info: 'Des questions très simples, une chose à la fois.', items: s.bases.items }, 'bases', 'b0')}</details>` : '';
+    const bases = s.bases ? `<details class="card n-couche n-bases"${ch === 'bases' ? ' open' : ''}><summary><b>Je reprends les bases</b><span class="small muted">${ch === 'bases' ? 'ton chemin commence ici' : 'si tu penses en avoir besoin'}</span></summary><div class="exo-h"><span class="no">Connaissances</span><h3>Je relis la leçon</h3></div><div class="cours cours-bases">${EC}${pasAPas(surligner(nb(s.bases.cours)))}</div>${(s.bases.guide || []).map((g, gi) => exo(g, 'bases', 'g' + gi)).join('')}${exo({ kind: 'choice', titre: 'Je vérifie que j’ai compris', info: 'Des questions très simples, une chose à la fois.', items: s.bases.items }, 'bases', 'b0')}</details>` : '';
     const defi = s.defi ? `<details class="card n-couche n-defi" id="n-defi"${ch === 'defi' ? ' open' + ((P.prog[key(pid, s)] || {}).ctl ? '' : ' hidden') : ''}><summary><b>Défi</b><span class="small muted">${ch === 'defi' ? 'ton chemin${NB}: tu as réussi le contrôle' : 'pour aller plus loin, quand tu as fini'}</span></summary>${s.defi.map((x, xi) => exo(x, 'defi', 'd' + xi)).join('')}</details>` : '';
     const lots = ((s.loin || {}).lots || []).map(id => lotPourNiveau(id, NIVP[pid] || S.niveau) || DECKS.find(d => d.id === id || d.base === id)).filter(Boolean);
     const ap = (AP[pid] || {})[s.id] || {};

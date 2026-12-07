@@ -1000,12 +1000,14 @@ html.dys .mb-parts{grid-template-columns:minmax(0,1fr)!important}
 html.dys .surl,html.dys .g-phr i.phr{background:none;text-decoration:underline;text-decoration-thickness:2px}
 .g-phr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .item .q>.grps{flex:1}
-.info{position:relative;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--m,var(--icon));color:var(--m,var(--icon));font:italic 700 12px/1 Georgia,serif;cursor:help;align-self:center;flex:none}
+.info{position:relative;display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid var(--line);color:var(--muted);font:italic 600 10px/1 Georgia,serif;cursor:help;align-self:center;flex:none;opacity:.75}
+.info:hover,.info:focus-visible{opacity:1;border-color:var(--muted)}
 .info-b{display:none;position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);width:max-content;max-width:280px;background:var(--ink);color:var(--sheet);font-family:var(--font-ui);font-size:.86rem;line-height:1.45;font-weight:400;font-style:normal;padding:8px 11px;border-radius:8px;z-index:20;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .info:hover .info-b,.info:focus .info-b,.info:focus-visible .info-b{display:block}
 .fleches{display:inline-grid;grid-template-columns:auto auto;gap:0 .5em;margin:0 0 10px 1em}
 .fleches>span{display:flex;flex-direction:column}
-.n-ret .notion,.cours .notion{color:var(--m,var(--icon))}
+.n-ret b,.n-ret .notion,.cours .notion{color:var(--m,var(--icon))}
+.n-ret i b{color:inherit}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
