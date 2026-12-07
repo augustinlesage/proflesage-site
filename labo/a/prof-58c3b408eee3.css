@@ -979,6 +979,14 @@ html.dys .mb-parts{grid-template-columns:minmax(0,1fr)!important}
 .n-reprise{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;border-left:4px solid var(--c,var(--acc))}
 .n-reprise p{margin:0}
 .item.n-deja{opacity:.75}
+/* diagnostic une question à la fois (07/12/2026) */
+.n-d-nav{margin-top:12px}
+.n-d-prog{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.n-d-barre{flex:1;max-width:320px;height:6px;border-radius:3px;background:var(--line,#e2e8f0);overflow:hidden}
+.n-d-barre>span{display:block;height:100%;background:var(--c,var(--acc));transition:width .2s}
+.n-d-revoir{margin:20px 0 8px}
+#n-diag .diag-q[hidden]{display:none}
+.n-d-nav [hidden]{display:none}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}

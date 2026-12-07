@@ -2037,27 +2037,36 @@ ${LABO_MB.classe(L, { erreurs: erreursClasse(data.eleves, true), lots })}`);
     const moyE = v => { v = v.filter(z => z != null); return v.length ? Math.round(v.reduce((s, z) => s + z, 0) / v.length) : null; };
     const partCell = (q, extra) => !q || !q.n ? `<td class="p-pc muted">–${extra || ''}</td>` : `<td class="p-pc"><b>${q.n}</b>${NB}<span class="small">ex.</span> · ${q.pct == null ? '–' : q.pct + NNB + '%'}<br><span class="small muted">${q.n7 ? `+${q.n7} en 7${NNB}j` : '0 en 7' + NNB + 'j'}</span>${extra || ''}</td>`;
     const ceintX = a => !a || !a.ceintures.length ? '' : `<br><span class="small">${a.ceintures.length} réussie${a.ceintures.length > 1 ? 's' : ''}</span>${a.aValider.length ? `<br><b class="small p-av">${a.aValider.length} à valider</b>` : ''}`;
-    const lignes = L.map(({ e, a, x, P, notes }) => {
+    /* colonne Diagnostic (Augustin, 07/12/2026) : le dernier diagnostic d’entrée (historique diagH), sinon « fait » */
+    const NOMP = (typeof LABO_BILANS !== 'undefined' && LABO_BILANS.NOMP) || {};
+    const diagDe = etat => { const P = ((etat || {}).labo || {}).parcours || {}, H = (Array.isArray(P.diagH) ? P.diagH : []).filter(h => h && h.k !== 's' && +h.n);
+      if (H.length) { const h = H[H.length - 1]; return { ok: +h.ok || 0, n: +h.n, pid: h.pid, date: h.date, t: h.t }; }
+      const D = P.diag && typeof P.diag === 'object' && !Array.isArray(P.diag) ? Object.entries(P.diag) : []; return D.length ? { pid: D[D.length - 1][0], date: (D[D.length - 1][1] || {}).date } : null; };
+    const diagCell = d => !d ? '<td class="muted">–</td>' : `<td class="p-nw">${d.n ? `<b>${d.ok}/${d.n}</b> · ${Math.round(d.ok / d.n * 100)}${NNB}%` : '<b>fait</b>'}<br><span class="small muted">${esc(NOMP[d.pid] || d.pid || '')}${d.date ? ', le ' + esc(String(d.date).slice(0, 5)) : ''}</span>${d.t != null ? `<br><span class="small">${+d.t} à travailler</span>` : ''}</td>`;
+    const DG = L.map(l => diagDe(l.x.etat)), DGn = DG.filter(d => d && d.n);
+    const lignes = L.map(({ e, a, x, P, notes }, li) => {
       const tete = `<th scope="row"><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}">${esc(e.prenom)}</a></th>`;
-      if (!a || !a.derniere) return `<tr class="tb-ligne-el p-jamais" data-x="tdb-eleve" data-el="${esc(e.id)}" tabindex="0">${tete}<td colspan="${5 + PARTS.length}" class="muted small">${x.cree ? 'Compte créé, aucun travail enregistré.' : 'Jamais connecté au Laboratoire.'}</td></tr>`;
+      if (!a || !a.derniere) return `<tr class="tb-ligne-el p-jamais" data-x="tdb-eleve" data-el="${esc(e.id)}" tabindex="0">${tete}<td colspan="${6 + PARTS.length}" class="muted small">${x.cree ? 'Compte créé, aucun travail enregistré.' : 'Jamais connecté au Laboratoire.'}</td></tr>`;
       const vg = a.V.filter(v => v[0] >= 1), nbB = a.badges.filter(b => b.ok).length;
       return `<tr class="tb-ligne-el" data-x="tdb-eleve" data-el="${esc(e.id)}" tabindex="0">${tete}
 <td>${a.derniere ? `${frD(a.derniere)}<br><span class="small muted">${depuis(a.derniere)}</span>` : '<span class="muted">jamais</span>'}</td>
 <td class="n">${a.tempsTotal ? duree(a.tempsTotal) : '–'}<br><span class="small muted">${a.temps7 ? duree(a.temps7) : '0'} en 7${NNB}j</span></td>
+${diagCell(DG[li])}
 ${PARTS.map(([k], i) => partCell(P && P[i], k === 'ceintures' ? ceintX(a) : '')).join('')}
 <td class="n p-moy">${notes && notes.moy != null ? `<b>${virgule(notes.moy)}</b>` : '<span class="muted">–</span>'}</td><td class="n">${nbB}</td>
 <td>${vg.slice(0, 3).map(v => `<span class="tb-vchip g${v[0]}" title="${esc(v[2])}">${ico(v[1], 14)}</span>`).join('')}${vg.length > 3 ? '<span class="small muted">…</span>' : ''}${vg.length ? '' : '<span class="muted">–</span>'}</td></tr>`; }).join('');
     const mNote = moyN(L.map(l => l.notes && l.notes.moy));
     const pied = `<tr><th scope="row">Classe</th><td class="small p-nw">${actifs.length}/${L.length} connecté${actifs.length > 1 ? 's' : ''}<br><span class="muted">${nAct7} actif${nAct7 > 1 ? 's' : ''} en 7${NNB}j</span></td>
 <td class="n small">moyenne<br>${actifs.length ? duree(Math.round(actifs.reduce((s, l) => s + l.a.tempsTotal, 0) / actifs.length)) : '–'}</td>
+<td class="small p-nw">${DG.filter(Boolean).length}/${L.length} fait${DG.filter(Boolean).length > 1 ? 's' : ''}${DGn.length ? `<br><span class="muted">moyenne ${moyE(DGn.map(d => Math.round(d.ok / d.n * 100)))}${NNB}%</span>` : ''}</td>
 ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q && q.n), m = moyE(Q.map(q => q.pct)); return `<td class="p-pc small">${Q.length ? `<b>${Q.reduce((s, q) => s + q.n, 0)}</b> ex. · ${m == null ? '–' : m + NNB + '%'}<br><span class="muted">${Q.length} élève${Q.length > 1 ? 's' : ''}</span>` : '–'}</td>`; }).join('')}
 <td class="n p-moy">${mNote == null ? '–' : `<b>${virgule(mNote)}</b>`}</td><td class="n small">${actifs.length ? virgule(Math.round(actifs.reduce((s, l) => s + l.a.badges.filter(b => b.ok).length, 0) / actifs.length * 10) / 10) : '–'}</td><td></td></tr>`;
     const per = (L.find(l => l.notes) || {}).notes;
     ctx.cadre(`${barreEleves(c, A, '')}<div class="page-h"><h2>Toute la classe</h2><p>${esc(c.nom)} · une ligne par élève avec l’essentiel de chaque partie du Labo${NB}: exercices terminés, réussite, travail de la semaine et temps. Clique sur un élève, ou utilise la liste et les flèches, pour ouvrir son espace personnel et son suivi.</p></div>
-<div class="card tw p-table tb-table p-classe-el"><table><thead><tr><th>Prénom</th><th>Dernière activité</th><th>Temps</th>${PARTS.map(([k, n]) => `<th class="p-ph" style="--pc:var(--m-${k})"><span class="mb-dot"></span>${n}</th>`).join('')}<th title="${per ? esc(per.periode) : ''}">Note</th><th>Badges</th><th>Vigilance</th></tr>
+<div class="card tw p-table tb-table p-classe-el"><table><thead><tr><th>Prénom</th><th>Dernière activité</th><th>Temps</th><th>Diagnostic</th>${PARTS.map(([k, n]) => `<th class="p-ph" style="--pc:var(--m-${k})"><span class="mb-dot"></span>${n}</th>`).join('')}<th title="${per ? esc(per.periode) : ''}">Note</th><th>Badges</th><th>Vigilance</th></tr>
 </thead>
 <tbody>${lignes}</tbody><tfoot>${pied}</tfoot></table></div>
-<p class="small muted">Pour chaque partie${NB}: nombre d’exercices terminés (étapes, séries d’approfondissement, séries de flashcards comptées, essais de ceinture), réussite moyenne, et sous ces chiffres le nombre fait ces 7 derniers jours. Temps${NB}: total, et sous lui celui des 7 derniers jours. Note${NB}: moyenne proposée ${per ? `pour la période «${NNB}${esc(per.periode)}${NNB}»` : 'sur la période'} (détail dans <a href="#" data-o="notes:synthese">Notes › Synthèse</a>). Survole une pastille de vigilance pour lire l’alerte.</p>`);
+<p class="small muted">Pour chaque partie${NB}: nombre d’exercices terminés (étapes, séries d’approfondissement, séries de flashcards comptées, essais de ceinture), réussite moyenne, et sous ces chiffres le nombre fait ces 7 derniers jours. Temps${NB}: total, et sous lui celui des 7 derniers jours. Diagnostic${NB}: score du dernier diagnostic d’entrée, son parcours, sa date et le nombre de notions à travailler. Note${NB}: moyenne proposée ${per ? `pour la période «${NNB}${esc(per.periode)}${NNB}»` : 'sur la période'} (détail dans <a href="#" data-o="notes:synthese">Notes › Synthèse</a>). Survole une pastille de vigilance pour lire l’alerte.</p>`);
     lierSel(ctx);
   }
 
