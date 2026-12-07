@@ -34405,6 +34405,15 @@ const LABO_MB = (function () {
       L.push({ p: ap ? 'approfondissement' : 'parcours', pct: Math.round(+x.score / +x.total * 100), d, cle: k,
         lib: et ? (ap ? (et.serie === 'd' ? 'Défi' : 'Consolidation') + ' «' + NB + et.t + NB + '»' : 'Étape «' + NB + et.t + NB + '»') : k, sc: `${x.score}/${x.total}` });
     }
+    /* diagnostics d'entrée et examens de fin de parcours (07/12/2026 : ils comptent dans la partie Parcours) ; diagH est l'historique résumé */
+    const NP = typeof LABO_BILANS !== 'undefined' && LABO_BILANS.NOMP || {}, vuD = {};
+    for (const h of Array.isArray(P.diagH) ? P.diagH : []) {
+      if (!h || !h.n || !h.pid) continue; const d = deFr(h.date); if (!d) continue;
+      const cle = h.pid + ':' + (h.k === 's' ? 's' : 'd') + ':' + h.date; if (vuD[cle]) continue; vuD[cle] = 1;
+      const ev = a.J.find(e => e.t === 'diagnostic' && e.id === h.pid && e.date === h.date && e.ts);
+      L.push({ p: 'parcours', dg: 1, pct: Math.round(+h.ok / +h.n * 100) || 0, d: ev ? new Date(ev.ts) : d, cle,
+        lib: (h.k === 's' ? 'Examen de fin de parcours' : 'Diagnostic') + (NP[h.pid] ? ' (parcours ' + NP[h.pid] + ')' : ''), sc: `${+h.ok || 0}/${h.n}` });
+    }
     for (const s of a.valides) L.push({ p: 'entrainements', pct: s.pct, d: s.d, lib: 'Lot «' + NB + s.nom + NB + '»', sc: `${s.ok}/${s.n}` });
     for (const [id, s] of Object.entries(obj(obj(etat.labo).ceintures))) {
       if (!s) continue; const c = ceinture(id);
@@ -34548,7 +34557,7 @@ ${carte('ceintures', obt.length, `ceinture${obt.length > 1 ? 's' : ''} obtenue${
 
     /* --- tuiles --- */
     const tuile = (lbl, val, sous) => `<div class="tb-tuile"><span class="tb-tl">${lbl}</span><b class="tb-tv">${val}</b>${sous ? `<span class="tb-ts">${sous}</span>` : ''}</div>`;
-    const detail = [[dePart(EX, 'parcours').length, 'étape'], [dePart(EX, 'approfondissement').length, 'série d’approfondissement', 'séries d’approfondissement'], [dePart(EX, 'entrainements').length, 'série de flashcards', 'séries de flashcards'], [essais, 'essai de ceinture', 'essais de ceinture']].filter(x => x[0]).map(x => pl(...x)).join(', ');
+    const detail = [[dePart(EX, 'parcours').filter(x => !x.dg).length, 'étape'], [EX.filter(x => x.dg).length, 'diagnostic'], [dePart(EX, 'approfondissement').length, 'série d’approfondissement', 'séries d’approfondissement'], [dePart(EX, 'entrainements').length, 'série de flashcards', 'séries de flashcards'], [essais, 'essai de ceinture', 'essais de ceinture']].filter(x => x[0]).map(x => pl(...x)).join(', ');
     const tuiles = `<div class="tb-tuiles mb-tuiles">${tuile('Temps de travail', tTot ? duree(tTot) : '–', `${duree(t7)} ces 7 derniers jours`)}${tuile('Jours de travail', jours.size, premier ? 'depuis le ' + frD(new Date(premier + 'T12:00')) : '')}${tuile('Exercices terminés', EX.length, detail)}${tuile('Réussite', pc(moy(EX.map(x => x.pct))), tend == null ? 'sur tous tes exercices' : `${tend > 0 ? '+' : tend < 0 ? '−' : ''}${Math.abs(tend)} points sur tes 10 derniers exercices`)}</div>`;
 
     /* --- Ma progression (filtrable par partie) --- */
@@ -34647,7 +34656,7 @@ ${legende(true)}<div class="mb-c" data-c="tout">${courbe(EX, 'prof')}</div>${PAR
       : `<b>Cette semaine, ${el(actifs)} ${actifs > 1 ? 'ont' : 'a'} travaillé, ${duree(t7)} en tout sur ${pl(jours7, 'jour')}.</b> La classe a terminé ${pl(sem.length, 'exercice')}${nbParts === 4 ? ', dans les quatre parties du Labo' : nbParts > 1 ? `, dans ${nbParts} parties du Labo` : sem.length ? ' en ' + NOMPART[sem[0].p] : ''}.${tend != null ? ` Réussite ${tend >= 0 ? 'en hausse' : 'en baisse'} de ${Math.abs(tend)}${NNB}points par rapport à la semaine précédente.` : ''}`;
 
     /* --- les quatre parties --- */
-    const diag = EL.filter(x => Object.keys(obj(obj(obj(x.etat.labo).parcours).diag)).length).length;
+    const diag = EL.filter(x => { const P = obj(obj(x.etat.labo).parcours); return Object.keys(obj(P.diag)).length || (Array.isArray(P.diagH) && P.diagH.some(h => h && h.k !== 's')); }).length;
     const obt = EL.flatMap(x => Object.entries(obj(obj(x.etat.labo).ceintures)).filter(([, c]) => c && (c.etat === 'reussie' || c.etat === 'validee')).map(([id, c]) => ({ x, id, c })));
     const aValider = obt.filter(z => z.c.etat === 'reussie').length;
     const lotsT = new Set(EL.flatMap(x => x.a ? Object.values(x.a.lots).filter(l => l.valides).map(l => l.id) : [])).size;
@@ -34656,7 +34665,7 @@ ${legende(true)}<div class="mb-c" data-c="tout">${courbe(EX, 'prof')}</div>${PAR
 <div class="mb-ph"><span class="mb-pt">${NOMPART[k]}</span><span class="mb-sem${dePart(sem, k).length ? '' : ' zero'}">${plus(k)}</span></div>
 <b class="mb-pv">${val}</b><span class="mb-ps">${sous}</span><span class="mb-bar" aria-hidden="true"><span style="width:${Math.max(2, N ? Math.round(elDe(EX, k) / N * 100) : 0)}%"></span></span>
 <ul>${lignes.filter(Boolean).map(l => `<li>${l}</li>`).join('')}</ul></div>`;
-    const nP = dePart(EX, 'parcours').length, nA = dePart(EX, 'approfondissement').length, nE = dePart(EX, 'entrainements').length, nC = dePart(EX, 'ceintures').length;
+    const nP = dePart(EX, 'parcours').filter(x => !x.dg).length, nA = dePart(EX, 'approfondissement').length, nE = dePart(EX, 'entrainements').length, nC = dePart(EX, 'ceintures').length;
     const defis = dePart(EX, 'approfondissement').filter(x => /:d$/.test(x.cle || '')).length;
     const cartes = `<h3 class="mb-h">Les quatre parties du Labo</h3><p class="small muted mb-h-s">La barre montre la part des élèves qui ont déjà travaillé dans la partie.</p><div class="mb-parts">
 ${carte('parcours', nP, `étape${nP > 1 ? 's' : ''} terminée${nP > 1 ? 's' : ''}`, [`${el(elDe(EX, 'parcours'))} au travail`, nP ? `Réussite${NB}: <b>${pc(moy(dePart(EX, 'parcours').map(x => x.pct)))}</b>` : '', `Diagnostic d’entrée fait${NB}: ${el(diag)}`])}
@@ -34683,7 +34692,7 @@ ${legende(true)}<div class="mb-c" data-c="tout">${courbe(parJour(EX), 'prof')}</
     const table = (L, titre, vide) => L.length ? `<div class="tw"><table class="bl-tab"><thead><tr><th>${titre}</th><th>Élèves</th><th>Fois</th><th>Réussite moyenne</th><th>Dernière fois</th></tr></thead><tbody>${L.map(z => `<tr><td>${z.lib}</td><td class="n">${z.el.size}</td><td class="n">${z.v.length}</td><td class="n"><b>${pc(moy(z.v))}</b></td><td>${frD(z.d)}</td></tr>`).join('')}</tbody></table></div>` : `<p class="small muted">${vide}</p>`;
     const tri = L => L.sort((p, q) => moy(p.v) - moy(q.v));
     const ord = s => s.replace(/«\s?/, '').replace(/\s?»/, '');
-    const detP = (o.erreurs || '') + `<h4 class="mb-h4">Étapes terminées, de la moins réussie à la mieux réussie</h4>` + table(tri(parCle(dePart(EX, 'parcours'), x => x.cle)).map(z => Object.assign(z, { lib: esc(ord(z.lib.replace(/^Étape /, ''))) })), 'Étape', 'Aucune étape terminée pour l’instant.');
+    const detP = (o.erreurs || '') + `<h4 class="mb-h4">Étapes terminées, de la moins réussie à la mieux réussie</h4>` + table(tri(parCle(dePart(EX, 'parcours').filter(x => !x.dg), x => x.cle)).map(z => Object.assign(z, { lib: esc(ord(z.lib.replace(/^Étape /, ''))) })), 'Étape', 'Aucune étape terminée pour l’instant.');
     const detA = table(tri(parCle(dePart(EX, 'approfondissement'), x => x.cle)).map(z => Object.assign(z, { lib: esc(ord(z.lib)) })), 'Série', 'Aucune série d’approfondissement pour l’instant.');
     const detE = (o.lots || '') + `<h4 class="mb-h4">Tous les lots travaillés</h4>` + table(parCle(dePart(EX, 'entrainements'), x => x.lib).sort((p, q) => q.v.length - p.v.length).map(z => Object.assign(z, { lib: esc(ord(z.lib.replace(/^Lot /, ''))) })), 'Lot', 'Aucune série de flashcards pour l’instant.');
     const CE = {}; for (const x of EL) for (const [id, c] of Object.entries(obj(obj(x.etat.labo).ceintures))) { if (!c || id.startsWith('__')) continue; const z = CE[id] = CE[id] || Object.assign({ id, ok: 0, av: 0, el: 0, ess: 0, v: [] }, ceinture(id)); const H = Array.isArray(c.hist) ? c.hist : [];
@@ -34836,7 +34845,8 @@ const LABO_SYNC = (function () {
     if (typeof LABO !== 'undefined' && LABO.S) {
       const S = LABO.S;
       Object.assign(S.ceintures, m.labo.ceintures || {});
-      if (m.labo.parcours) { const q = m.labo.parcours; Object.assign(S.parcours.prog, q.prog || {}); Object.assign(S.parcours.diag, q.diag || {}); S.parcours.sortie = q.sortie || {}; S.parcours.err = q.err || {}; S.parcours.diagH = q.diagH || []; S.parcours.chrono = Object.assign(S.parcours.chrono || {}, q.chrono || {}); S.parcours.temps = Object.assign(S.parcours.temps || {}, q.temps || {}); }
+      if (m.labo.parcours) { const q = m.labo.parcours, P = S.parcours, plat = o => o && typeof o === 'object' && !Array.isArray(o); /* une liste [] à la place d'un objet perdait les diagnostics et le temps (07/12/2026) */
+        ['prog', 'diag', 'chrono', 'temps'].forEach(k => { if (!plat(P[k])) P[k] = Object.assign({}, P[k]); }); Object.assign(S.parcours.prog, q.prog || {}); Object.assign(S.parcours.diag, q.diag || {}); S.parcours.sortie = q.sortie || {}; S.parcours.err = q.err || {}; S.parcours.diagH = q.diagH || []; S.parcours.chrono = Object.assign(S.parcours.chrono || {}, q.chrono || {}); S.parcours.temps = Object.assign(S.parcours.temps || {}, q.temps || {}); }
       if (m.labo.calli) S.calli = m.labo.calli; /* atelier de calligraphie (05/12/2026) */
       if (m.labo.exercices) S.exercices = m.labo.exercices;
       ecrire(KL, S);
@@ -34904,7 +34914,7 @@ const LABO_SYNC = (function () {
     let etat;
     if (L._compte === id) etat = fusion(d.etat, local);              /* même élève : on garde le meilleur des deux */
     else if (!L._compte && vide(d.etat)) etat = fusion(d.etat, local); /* première connexion : on reprend ce qui a été fait sans compte */
-    else etat = d.etat;                                               /* sinon (autre élève sur cet ordinateur) : seulement le serveur */
+    else etat = fusion(d.etat, {});                                   /* sinon (autre élève sur cet ordinateur) : seulement le serveur */
     etat.labo = Object.assign({}, etat.labo, { _compte: id, prenom: d.prenom, theme: L.theme, dys: L.dys });
     if (!etat.labo.niveau) { const m = /([3456])/.exec(d.classe || ''); if (m) etat.labo.niveau = m[1]; }
     etat.fc = Object.assign({}, etat.fc, { lv: etat.labo.niveau || (etat.fc || {}).lv, dys: L.dys });

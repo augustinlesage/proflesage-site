@@ -187,12 +187,11 @@ function typer(array $o, array $nums, array $strs = [], array $bools = []): arra
 }
 /* objet { clé: entrée } : chaque entrée doit être un objet (sinon retirée), puis $f la remet en forme */
 function typerCarte($m, callable $f) {
-  if (!is_array($m)) return new stdClass();
-  if (!$m) return $m;
+  if (!is_array($m) || !$m) return new stdClass(); /* toujours un objet {} : une liste [] vide faisait perdre les diagnostics et le temps des parcours (07/12/2026) */
   $r = []; foreach (objA($m) as $k => $v) if (is_array($v) && cleSure($k)) $r[$k] = $f(objA($v));
   return $r ?: new stdClass();
 }
-function typerNombres($m) { if (!is_array($m)) return new stdClass(); if (!$m) return $m; $r = []; foreach (objA($m) as $k => $v) { $x = nbOk($v); if ($x !== null && cleSure($k)) $r[$k] = $x; } return $r ?: new stdClass(); }
+function typerNombres($m) { if (!is_array($m) || !$m) return new stdClass(); $r = []; foreach (objA($m) as $k => $v) { $x = nbOk($v); if ($x !== null && cleSure($k)) $r[$k] = $x; } return $r ?: new stdClass(); }
 function typerNiv(array $o): array { if (isset($o['niv'])) { if (is_array($o['niv'])) $o['niv'] = array_values(array_map('sur', array_filter($o['niv'], 'is_string'))); else unset($o['niv']); } return $o; }
 function typerDoms($d) { $r = []; foreach (objA($d) as $k => $v) { if (!cleSure($k)) continue; if (is_string($v)) $r[$k] = sur($v); elseif (is_array($v)) { $x = typer(objA($v), ['ok', 'n'], ['status', 'label'], ['avance']);
   foreach (['decks', 'defi'] as $q) if (isset($x[$q])) $x[$q] = typerListe($x[$q], fn($y) => typer($y, [], ['id', 'nom'])); $r[$k] = $x; } } return $r ?: new stdClass(); }
