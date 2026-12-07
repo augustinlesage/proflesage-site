@@ -332,7 +332,7 @@ footer.pied{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);co
 .diapo-titre p{font:600 1.1rem var(--f-titre)}
 .diapo-fin img{max-width:900px}
 .scene{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:start}
-.scene>img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.scene>img{width:100%;height:auto}
 @media(max-width:700px){.scene{grid-template-columns:1fr}.scene>img{max-width:260px}}
 .illus{margin:12px 0 16px}.illus img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff}
 .illus figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
@@ -387,6 +387,33 @@ html.diaporama .col{zoom:1.2;max-width:1180px;margin:0 auto}
 @media(min-width:2300px){html.diaporama .col{zoom:2}}
 html.diaporama .onglets.long{top:0}
 html.diaporama .diapo-nav{position:sticky;bottom:0;background:var(--paper);padding-bottom:10px}
+/* Semaine A / semaine B : module et calendrier de l’année */
+.ab-lettre{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:7px;font:800 .95em var(--f-titre);color:#fff;background:var(--c-terracotta);flex:none}
+.ab-lettre.ab-b{background:var(--c-bleu)}
+.ab-module{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 14px}
+.ab-module .ab-lettre{font-size:1.7rem;width:1.7em;height:1.7em;border-radius:12px}
+.ab-module b{display:block;font:700 1.05rem var(--f-titre)}
+.ab-module span:not(.ab-lettre){font-size:.92rem;color:var(--muted)}
+.ab-module.ab-repos .ab-lettre{opacity:.75}
+.ab-cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px 6px;font-size:.78rem}
+.ab-mois{display:flex;flex-direction:column;gap:1px;min-width:0}
+.ab-nom{margin:0 0 3px;padding:3px 6px;border-radius:7px;background:color-mix(in srgb,var(--g) 14%,var(--card));font:700 .85rem var(--f-titre);text-align:center;text-transform:capitalize}
+.ab-j{display:flex;align-items:center;gap:4px;margin:0;height:21px;padding:0 4px 0 5px;border-left:3px solid transparent;border-radius:3px;background:var(--card);white-space:nowrap}
+.ab-j.ab-a{border-left-color:var(--c-terracotta)}
+.ab-j.ab-b{border-left-color:var(--c-bleu)}
+.ab-jj{width:1em;color:var(--muted)}
+.ab-n{width:1.4em;text-align:right;font-variant-numeric:tabular-nums}
+.ab-note{flex:1;overflow:hidden;text-overflow:ellipsis;font-size:.68rem;color:var(--muted)}
+.ab-j .ab-lettre{width:1.45em;height:1.45em;border-radius:5px;font-size:.8rem}
+.ab-we{background:color-mix(in srgb,var(--ink) 6%,var(--card))}
+.ab-vac,.ab-cle.ab-vac{background:color-mix(in srgb,var(--c-ardoise) 15%,var(--card))}
+.ab-ferie,.ab-cle.ab-ferie{background:color-mix(in srgb,var(--c-prune) 22%,var(--card))}
+.ab-ferie .ab-note{color:var(--ink)}
+.ab-auj{outline:2px solid var(--ink);outline-offset:-1px;font-weight:700}
+.ab-legende{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.ab-legende .ab-lettre{font-size:.8rem}
+.ab-cle{display:inline-block;width:1.1em;height:1.1em;border-radius:4px;border:1px solid var(--line);margin-left:8px}
+@media print{.ab-cal{grid-template-columns:repeat(6,1fr)}}
 </style>
 </head>
 <body>
@@ -595,7 +622,7 @@ html.diaporama .diapo-nav{position:sticky;bottom:0;background:var(--paper);paddi
 <section class="bloc" id="re-pp"><h3>Quel est le rôle du professeur principal&#8239;?</h3>
 <div class="cartes3">
   <div class="carte"><i data-ico="groupe"></i><h4>L’équipe</h4><p>Il coordonne l’équipe pédagogique.</p></div>
-  <div class="carte"><i data-ico="oeil"></i><h4>Chaque élève</h4><p>Il suit chaque élève, avec le CPE.</p></div>
+  <div class="carte"><i data-ico="oeil"></i><h4>Chaque élève</h4><p>Il suit la scolarité de chaque élève, avec l’aide de la CPE.</p></div>
   <div class="carte"><i data-ico="message"></i><h4>Les familles</h4><p>C’est l’interlocuteur privilégié des familles.</p></div>
 </div></section>
 <div class="scene"><img src="/ma-classe/rentree/prof.webp" alt="Illustration : un professeur debout dans une salle de classe" width="880" height="780"><div>
@@ -608,11 +635,12 @@ html.diaporama .diapo-nav{position:sticky;bottom:0;background:var(--paper);paddi
 
 <template data-page="p-ma-classe-rentree--l-emploi-du-temps">
 <section class="bloc" id="re-edt"><h3>L’emploi du temps</h3>
+<div data-semaine-ab></div>
 <div class="deux">
   <div class="carte"><h4>Semaine A et semaine B</h4><p>L’emploi du temps change d’une semaine sur l’autre. Les heures de retenue ont lieu sur un créneau fixe, indiqué sur l’emploi du temps.</p></div>
   <div class="carte"><h4>Pronote fait foi</h4><p>Toutes les modifications (absences, changements de salle, heures de vie de classe…) sont mises à jour sur Pronote le plus tôt possible. <b>C’est l’emploi du temps de Pronote qui fait foi.</b></p></div>
 </div>
-<figure class="illus"><img src="/ma-classe/rentree/calendrier-a-b.webp" alt="Le calendrier de l’année, de septembre à juillet : chaque semaine porte la lettre A ou B" width="1400" height="772" loading="lazy"><figcaption>Le calendrier de l’année&#8239;: chaque semaine est une semaine A ou une semaine B.</figcaption></figure></section>
+<figure class="illus"><div data-calendrier-ab></div><figcaption>Le calendrier de l’année : chaque semaine est une semaine A ou une semaine B.</figcaption></figure></section>
 </template>
 
 <template data-page="p-ma-classe-rentree--pronote-et-webcollege">
@@ -1441,9 +1469,112 @@ function remplirVitrines(z){
   });
 }
 
+/* Semaine A / semaine B : calendrier de l’année et semaine en cours (zone C, académie de Créteil).
+   Pour une nouvelle année : changer ANNEE_AB (rentrée, fin des cours, vacances, jours fériés).
+   Les semaines de cours alternent A puis B à partir de la semaine de la rentrée ; les semaines de vacances ne comptent pas. */
+const ANNEE_AB = {
+  rentree: "2026-09-01", premiere: "A", finCours: "2027-07-03", fin: "2027-07-31",
+  vacances: [
+    ["2026-10-17","2026-11-01","Vacances de la Toussaint"],
+    ["2026-12-19","2027-01-03","Vacances de Noël"],
+    ["2027-02-06","2027-02-21","Vacances d’hiver"],
+    ["2027-04-03","2027-04-18","Vacances de printemps"],
+    ["2027-05-06","2027-05-09","Pont de l’Ascension"]
+  ],
+  feries: {"2026-11-01":"Toussaint","2026-11-11":"Armistice 1918","2026-12-25":"Noël","2027-01-01":"Jour de l’An","2027-03-28":"Pâques","2027-03-29":"Lundi de Pâques","2027-05-01":"Fête du travail","2027-05-06":"Ascension","2027-05-08":"Victoire 1945","2027-05-16":"Pentecôte","2027-05-17":"Lundi de Pentecôte","2027-07-14":"Fête nationale"}
+};
+const SemAB = (function(){
+  const A = ANNEE_AB, JOUR = 864e5;
+  const d = s => new Date(s+"T12:00:00Z");
+  const iso = t => new Date(t).toISOString().slice(0,10);
+  const lundi = t => t - ((new Date(t).getUTCDay()+6)%7)*JOUR;
+  const enVacances = s => A.vacances.find(v => s>=v[0] && s<=v[1]);
+  // Lettre de chaque semaine de cours, repérée par son lundi
+  const lettres = {};
+  let l = A.premiere;
+  for(let t=lundi(+d(A.rentree)); t<=+d(A.finCours); t+=7*JOUR){
+    let cours = false;
+    for(let j=0;j<5;j++){ const s=iso(t+j*JOUR); if(s>=A.rentree && s<=A.finCours && !enVacances(s) && !A.feries[s]){ cours=true; break; } }
+    if(!cours) continue;
+    lettres[iso(t)] = l; l = l==="A" ? "B" : "A";
+  }
+  const lettre = s => lettres[iso(lundi(+d(s)))] || null;
+  const aujourdhui = () => new Intl.DateTimeFormat("fr-CA",{timeZone:"Europe/Paris"}).format(new Date());
+  const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+  const JOURS = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+  const dateLongue = s => { const x=d(s); return JOURS[x.getUTCDay()]+" "+(x.getUTCDate()===1?"1er":x.getUTCDate())+" "+MOIS[x.getUTCMonth()]; };
+  const NB = " ";
+  const pastille = c => '<span class="ab-lettre ab-'+c.toLowerCase()+'">'+c+'</span>';
+
+  // Petit module « Cette semaine »
+  function module(){
+    const s = aujourdhui(), x = +d(s), wd = d(s).getUTCDay();
+    let titre, lt, detail;
+    if(s < A.rentree){ lt = A.premiere; titre = "Semaine de la rentrée"; detail = "Rentrée le "+dateLongue(A.rentree)+"."; }
+    else if(s > A.finCours){ return '<div class="ab-module ab-repos"><b>Bonnes vacances\u202f!</b><span>Le calendrier de l’année prochaine arrive à la rentrée.</span></div>'; }
+    else {
+      const v = enVacances(s);
+      // Le week-end et pendant les vacances, on annonce la semaine de cours suivante
+      let t = lundi(x); if(wd===0 || wd===6 || v) t += 7*JOUR;
+      while(!lettres[iso(t)] && t <= +d(A.finCours)) t += 7*JOUR;
+      lt = lettres[iso(t)];
+      if(!lt) return "";
+      const reprise = iso(t);
+      if(v) return '<div class="ab-module ab-repos">'+pastille(lt)+'<div><b>'+v[2]+'</b><span>Reprise le '+dateLongue(reprise)+', en semaine'+NB+lt+'.</span></div></div>';
+      else if(t !== lundi(x)){ titre = "Semaine prochaine"; detail = "À partir du "+dateLongue(reprise)+"."; }
+      else { titre = "Cette semaine"; const v1 = iso(t+4*JOUR), memeMois = v1.slice(5,7)===iso(t).slice(5,7);
+        detail = "Du "+(memeMois ? dateLongue(iso(t)).replace(/ [a-zéû]+$/,"") : dateLongue(iso(t)))+" au "+dateLongue(v1)+"."; }
+    }
+    return '<div class="ab-module">'+pastille(lt)+'<div><b>'+titre+NB+': semaine'+NB+lt+'</b><span>'+detail+'</span></div></div>';
+  }
+
+  // Calendrier de l’année : une colonne par mois, une ligne par jour
+  function calendrier(){
+    const auj = aujourdhui(), LJ = ["D","L","M","M","J","V","S"];
+    const debut = d(A.rentree), fin = d(A.fin);
+    let h = '<div class="ab-cal" role="table" aria-label="Calendrier de l’année : semaines A et B">';
+    for(let m = new Date(Date.UTC(debut.getUTCFullYear(), debut.getUTCMonth(), 1, 12)); m <= fin; m = new Date(Date.UTC(m.getUTCFullYear(), m.getUTCMonth()+1, 1, 12))){
+      h += '<div class="ab-mois" role="rowgroup"><p class="ab-nom" role="row"><span role="columnheader">'+MOIS[m.getUTCMonth()]+'</span></p>';
+      for(let t=+m; new Date(t).getUTCMonth()===m.getUTCMonth(); t+=JOUR){
+        const s = iso(t), wd = new Date(t).getUTCDay(), lt = lettre(s);
+        const hors = s < A.rentree || s > A.finCours, v = enVacances(s), f = A.feries[s];
+        const cls = ["ab-j"];
+        if(wd===0 || wd===6) cls.push("ab-we");
+        if(v || hors) cls.push("ab-vac");
+        if(f) cls.push("ab-ferie");
+        if(!hors && !v && lt) cls.push("ab-"+lt.toLowerCase());
+        if(s===auj) cls.push("ab-auj");
+        // La lettre s’affiche le premier jour de cours de la semaine dans le mois
+        let marque = "";
+        if(lt && !hors && !v && wd>=1 && wd<=5 && !f){
+          let premier = true;
+          for(let k=t-JOUR; (new Date(k).getUTCDay()+6)%7 < (wd+6)%7 && new Date(k).getUTCMonth()===m.getUTCMonth(); k-=JOUR){ const sk=iso(k); if(!A.feries[sk] && !enVacances(sk) && sk>=A.rentree){ premier=false; break; } }
+          if(premier) marque = pastille(lt);
+        }
+        const note = s===A.rentree ? "Rentrée" : s===A.finCours ? "Fin des cours" : (f||"");
+        h += '<p class="'+cls.join(" ")+'" role="row"'+(s===auj?' aria-current="date"':'')+'><span class="ab-jj">'+LJ[wd]+'</span><span class="ab-n">'+new Date(t).getUTCDate()+'</span><span class="ab-note">'+note+'</span>'+marque+'</p>';
+      }
+      h += '</div>';
+    }
+    h += '</div><p class="ab-legende">'+pastille("A")+' semaine'+NB+'A '+pastille("B")+' semaine'+NB+'B <span class="ab-cle ab-vac"></span> vacances <span class="ab-cle ab-ferie"></span> jour férié</p>';
+    return h;
+  }
+
+  function remplir(z){
+    z.querySelectorAll("[data-semaine-ab]").forEach(e=>{ e.innerHTML = module(); });
+    z.querySelectorAll("[data-calendrier-ab]").forEach(e=>{
+      e.innerHTML = calendrier();
+      const a = e.querySelector(".ab-auj"), c = e.querySelector(".ab-cal");
+      if(a && c && c.scrollWidth > c.clientWidth) c.scrollLeft = a.parentElement.offsetLeft - c.offsetLeft - 20;
+    });
+  }
+  return {lettre, lettres, module, calendrier, remplir};
+})();
+
 /* Après affichage d'un contenu : icônes, liens vers proflesage.fr dans l'aperçu, sommaire, filtres à puces */
 function preparerContenu(z){
   remplirVitrines(z);
+  SemAB.remplir(z);
   z.querySelectorAll("i[data-ico]").forEach(i=>{ i.outerHTML = ic(i.dataset.ico); });
   if(!SUR_SITE) z.querySelectorAll('[href^="/"],[src^="/"],[poster^="/"]').forEach(e=>["href","src","poster"].forEach(a=>{ const v=e.getAttribute(a); if(v&&v.startsWith("/")) e.setAttribute(a, SITE+v); }));
   z.querySelectorAll(".contenu a[href^='http'],.contenu a[href*='/labo/']").forEach(a=>{ a.target="_blank"; a.rel="noopener"; });
