@@ -9548,7 +9548,7 @@ window.NPARC = window.NPARC || {};
       { n: 'G12', q: 'Dans la classe ___ les élèves.', r: 'entrent', o: ['entre', 'entrent'], x: 'Le sujet <i>les élèves</i> est placé après le verbe : <i>ce sont les élèves qui entrent</i>.', err: 'sv-eloigne' },
       { n: 'H07', q: 'Ils ___ leurs devoirs le soir.', r: 'travaillent', o: ['travail', 'travaille', 'travaillent'], x: 'C’est le verbe, conjugué avec <i>ils</i> : on ajoute <i>-ent</i>.', err: 'nom-verbe' },
       { n: 'L03', q: 'Le mot <i>bibliothèque</i> contient la racine grecque <i>biblio</i>, qui veut dire…', r: 'livre', o: ['livre', 'eau', 'loin'], x: 'Une bibliothèque est un lieu où l’on range des livres.', err: 'etymologie' },
-      { n: 'L16', q: 'Quel verbe est le plus précis dans <i>Le chat ___ la souris.</i> ?', r: 'guette', o: ['fait', 'a', 'guette'], x: '<i>guetter</i> dit exactement ce que fait le chat ; <i>faire</i> et <i>avoir</i> sont trop vagues.', err: 'vocabulaire' }
+      { n: 'L16', q: 'Quel verbe est le plus précis dans <i>Le chat ___ la souris.</i> ?', r: 'guette', o: ['voit', 'regarde', 'guette'], x: '<i>guetter</i>, c’est regarder avec attention en attendant le bon moment pour attraper : c’est le verbe le plus précis ; <i>voir</i> et <i>regarder</i> disent moins bien ce que fait le chat.', err: 'vocabulaire' }
     ],
     n5: [
       { n: 'P11', q: 'Dans <i>Il travaille pour réussir.</i>, le complément circonstanciel exprime…', r: 'le but', o: ['le moyen', 'la manière', 'le but'], x: '<i>pour réussir</i> dit dans quel but il travaille.', err: 'cc-type' },
@@ -31365,6 +31365,8 @@ const LABO = (function () {
   const nb = s => nb0(s).replace(/<i>([A-ZÀÂÉÈÊÎÔÛÇ«](?:(?!<\/i>).)*?[.!?…])<\/i>/g, '<i class="phr">$1</i>');
   const fmt = s => nb(String(s).replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>'));
   const plain = s => String(s).replace(/<[^>]+>/g, '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+  /* point après une réponse citée, sauf si elle finit déjà par une ponctuation (« … sur la table.. », Augustin 07/12/2026) */
+  const pt = s => /[.!?…]$/.test(plain(s)) ? '' : '.';
   const norm = s => String(s).normalize('NFC').toLowerCase().replace(/[’`´]/g, "'").replace(/[  ]/g, ' ').replace(/\s+/g, ' ').replace(/^[\s.,;:!?«»"]+|[\s.,;:!?«»"]+$/g, '').trim();
   const key = (pid, s) => pid + ':' + s.id;
   const flat = pid => { const out = []; (NP[pid].modules || []).forEach(m => m.steps.forEach(s => out.push({ m, s }))); return out; };
@@ -32032,7 +32034,7 @@ const LABO = (function () {
         const i = +q.dataset.i, Q = L[i], juste = diagRep[i] === Q.r; if (juste) ok++; else if (diagRep[i] !== NSP) logErr(Q.err, Q.q);
         q.dataset.done = 1;
         q.querySelectorAll('.opt').forEach(o => { o.disabled = true; o.classList.remove('ok'); if (o.dataset.v === Q.r) o.classList.add('ok'); else if (o.dataset.v === diagRep[i]) o.classList.add('ko'); });
-        fb(q, juste, `<strong>${juste ? 'Juste.' : diagRep[i] === NSP ? 'À apprendre.' : 'Non.'}</strong> ${juste ? '' : `Réponse attendue${NB}: <b>${Q.r}</b>. `}${Q.x || ''}`);
+        fb(q, juste, `<strong>${juste ? 'Juste.' : diagRep[i] === NSP ? 'À apprendre.' : 'Non.'}</strong> ${juste ? '' : `Réponse attendue${NB}: <b>${Q.r}</b>${pt(Q.r)} `}${Q.x || ''}`);
       });
       save(); b.remove(); document.getElementById('n-d-reste').textContent = '';
       if (sortie) {
@@ -32075,7 +32077,7 @@ const LABO = (function () {
       if (!ok) b.classList.add('ko');
       if (ok && deux) aide(t, item);
       if (e.kind === 'essai') { const tr = item.querySelectorAll('.trou'), rr = tr.length > 1 ? r.split(' / ') : [r]; tr.forEach((s, j) => { s.textContent = rr[j] || r; }); }
-      fb(item, ok, `<strong>${ok ? (deux ? 'Juste, avec l’aide.' : 'Juste.') : 'Non.'}</strong> ${ok ? '' : `${deux ? '' : methode(err)}Réponse attendue${NB}: <b>${r}</b>. `}${expl || ''}`);
+      fb(item, ok, `<strong>${ok ? (deux ? 'Juste, avec l’aide.' : 'Juste.') : 'Non.'}</strong> ${ok ? '' : `${deux ? '' : methode(err)}Réponse attendue${NB}: <b>${r}</b>${pt(r)} `}${expl || ''}`);
       noter(t, k, ok, err, Array.isArray(x) ? x[0] : x.p);
     }
     if (a === 'essai-t') {
@@ -32094,7 +32096,7 @@ const LABO = (function () {
       const res = x.trous.map((_, jj) => item.dataset['t' + jj]);
       if (res.every(Boolean)) {
         const tout = res.every(v => v === 'ok');
-        fb(item, tout, `<strong>${tout ? 'Juste.' : 'Pas tout à fait.'}</strong> ${tout ? '' : `Réponse attendue${NB}: <b>${x.trous.map(z => z.r).join(' / ')}</b>. `}${x.x || ''}`);
+        fb(item, tout, `<strong>${tout ? 'Juste.' : 'Pas tout à fait.'}</strong> ${tout ? '' : `Réponse attendue${NB}: <b>${x.trous.map(z => z.r).join(' / ')}</b>${pt(x.trous.map(z => z.r).join(' / '))} `}${x.x || ''}`);
         noter(t, k, tout, err, x.p);
       }
     }
@@ -32153,7 +32155,7 @@ const LABO = (function () {
       item.querySelectorAll('[data-x="fl-cible"]').forEach(g => g.disabled = true);
       item.querySelector('.grp.pp').textContent = x.r;
       fleche(item, x.cible, x.pp);
-      fb(item, ok, `<strong>${ok ? 'Juste.' : 'Non.'}</strong> ${cibleOk ? '' : x.cible < 0 ? 'Ici, le participe ne s’accorde pas. ' : `L’accord se fait avec <b>${nb(x.g[x.cible])}</b>. `}${formeOk ? '' : `Forme attendue${NB}: <b>${x.r}</b>. `}${ok ? '' : methode(err)}${x.x || ''}`);
+      fb(item, ok, `<strong>${ok ? 'Juste.' : 'Non.'}</strong> ${cibleOk ? '' : x.cible < 0 ? 'Ici, le participe ne s’accorde pas. ' : `L’accord se fait avec <b>${nb(x.g[x.cible])}</b>. `}${formeOk ? '' : `Forme attendue${NB}: <b>${x.r}</b>${pt(x.r)} `}${ok ? '' : methode(err)}${x.x || ''}`);
       noter(t, k, ok, err, x.g.map((g, j) => j === x.pp ? x.r : g).join(' '));
     }
     /* ----- lot C : trier ----- */
@@ -32230,7 +32232,7 @@ const LABO = (function () {
       item.querySelectorAll('[data-x="ex"]').forEach(o => { o.disabled = true; });
       const p0 = x.preuve[0];
       if (ok && deux) aide(t, item);
-      fb(item, ok, `<strong>${ok ? (deux ? 'Juste, avec l’aide.' : 'Explication juste.') : 'Pas tout à fait.'}</strong> ${ok ? '' : `Une explication juste${NB}: J’ai essayé de <b>${e.manips[p0]}</b>${NB}: <i>${x.t[p0]}</i> La phrase <b>${x.v[p0] ? EX_R[0] : EX_R[1]}</b>, donc c’est <b>${x.r}</b>. `}${x.x || ''}`);
+      fb(item, ok, `<strong>${ok ? (deux ? 'Juste, avec l’aide.' : 'Explication juste.') : 'Pas tout à fait.'}</strong> ${ok ? '' : `Une explication juste${NB}: J’ai essayé de <b>${e.manips[p0]}</b>${NB}: <i>${x.t[p0]}</i> La phrase <b>${x.v[p0] ? EX_R[0] : EX_R[1]}</b>, donc c’est <b>${x.r}</b>${pt(x.r)} `}${x.x || ''}`);
       if (!deux) noter(t, k, ok, err, x.p);
     }
     /* crochets sans clavier : entoure la sélection, ou place [ ] au curseur */
