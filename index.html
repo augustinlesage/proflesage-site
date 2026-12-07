@@ -326,6 +326,67 @@ footer.pied{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);co
   .tableau{padding:24px 20px 26px;border-width:8px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Rentrée : page projetée devant les parents (diaporama aux flèches du clavier, mode Présenter) */
+.diapo-titre h1{font-size:clamp(2rem,5vw,3.4rem)}
+.diapo-titre p{font:600 1.1rem var(--f-titre)}
+.diapo-fin img{max-width:900px}
+.scene{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:start}
+.scene>img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+@media(max-width:700px){.scene{grid-template-columns:1fr}.scene>img{max-width:260px}}
+.illus{margin:12px 0 16px}.illus img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff}
+.illus figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
+.illus-deux{align-items:start}
+.sonneries{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.sonneries table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.sonneries caption{text-align:left;font:700 1rem var(--f-titre);color:var(--g);padding:0 0 6px 4px}
+.sonneries th,.sonneries td{padding:6px 12px;border-top:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+.sonneries th{font-weight:600;white-space:nowrap}.sonneries td{white-space:nowrap}
+.sonneries tr:first-child>*:first-child{border-top-left-radius:13px}.sonneries tr:first-child>*:last-child{border-top-right-radius:13px}.sonneries tr:last-child>*:first-child{border-bottom-left-radius:13px}.sonneries tr:last-child>*:last-child{border-bottom-right-radius:13px}
+.sonneries tr:first-child th,.sonneries tr:first-child td{border-top:0}
+.sonneries .pause{background:color-mix(in srgb,var(--g) 8%,transparent)}.sonneries .pause td{font-weight:600}
+.sonneries .lecture{background:color-mix(in srgb,var(--sun) 30%,transparent)}.sonneries .lecture td{font-weight:700}
+.carte.livre img{float:right;width:96px;height:auto;margin:0 0 6px 12px;border-radius:4px;box-shadow:0 2px 8px rgb(0 0 0 / .15)}
+.carte.livre{display:flow-root}
+html.diaporama .scene{grid-template-columns:minmax(0,260px) minmax(0,1fr)}
+html.diaporama .illus img{max-height:44vh;width:auto;max-width:100%}
+html.diaporama .diapo-fin img{max-height:48vh}
+html.diaporama main{padding-block:8px 0}
+.phrase-cle{font:700 1.5rem var(--f-titre);color:var(--g);margin:0 0 10px}
+.chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 16px}
+.chiffres>div{background:color-mix(in srgb,var(--g) 8%,var(--card));border:1px solid color-mix(in srgb,var(--g) 25%,transparent);border-radius:14px;padding:14px 16px;display:grid;gap:4px;align-content:start}
+.chiffres b{font:700 1.9rem/1.1 var(--f-titre);color:var(--g)}
+.chiffres span{font-size:.92rem;line-height:1.4}
+.etapes{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:et}
+.etapes li{counter-increment:et;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.etapes li::before{content:counter(et);grid-row:span 2;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:700 1rem var(--f-titre);color:#fff;background:var(--g)}
+.etapes b{font-family:var(--f-titre)}.etapes span{overflow-wrap:anywhere}.etapes span{font-size:.9rem;color:var(--muted)}
+.frise{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px solid color-mix(in srgb,var(--g) 35%,transparent);display:grid;gap:12px}
+.frise li{position:relative;display:grid;gap:2px}
+.frise li::before{content:"";position:absolute;left:-33px;top:.35em;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--g)}
+.frise b{font:700 1.05rem var(--f-titre)}.frise span{color:var(--muted);font-size:.92rem}
+.diapo-nav{display:flex;align-items:center;gap:10px;margin:26px 0 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.diapo-nav a,.diapo-nav button{display:inline-flex;align-items:center;gap:6px;font:600 .9rem var(--f-texte);color:var(--ink);text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.diapo-nav a:hover,.diapo-nav button:hover{border-color:var(--g)}
+.diapo-nav [aria-disabled="true"]{visibility:hidden}
+.diapo-nav .num{margin:0 auto;font-variant-numeric:tabular-nums}
+.diapo-nav .aide{font-size:.8rem}
+.diapo-nav svg.i{width:16px;height:16px}
+.diapo-nav .num{white-space:nowrap}
+@media(max-width:700px){.diapo-nav .aide,.diapo-nav [data-presenter]{display:none}}
+@media(hover:none){.diapo-nav .aide{display:none}}
+.diapo-nav .prec svg.i{transform:rotate(180deg)}
+html.diaporama .side,html.diaporama .haut,html.diaporama .outils,html.diaporama .pied,html.diaporama .diapo-nav .aide{display:none!important}
+html.diaporama .app{display:block}
+html.diaporama .contenu{max-width:none}
+html.diaporama .col{padding:2vh 2vw 1vh}
+/* tout grossit d’un bloc pour la projection, selon la largeur de l’écran */
+html.diaporama .col{zoom:1.2;max-width:1180px;margin:0 auto}
+@media(min-width:1400px){html.diaporama .col{zoom:1.35}}
+@media(min-width:1800px){html.diaporama .col{zoom:1.6}}
+@media(min-width:2300px){html.diaporama .col{zoom:2}}
+html.diaporama .onglets.long{top:0}
+html.diaporama .diapo-nav{position:sticky;bottom:0;background:var(--paper);padding-bottom:10px}
 </style>
 </head>
 <body>
@@ -521,96 +582,221 @@ footer.pied{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);co
 </template>
 
 <!-- ===================== MA CLASSE › RENTRÉE ===================== -->
-<template data-page="p-ma-classe-rentree" data-onglet="Sommaire">
-<p class="chapo">Tout ce qu’il faut savoir pour bien commencer l’année en 6ᵉ, d’après la réunion de rentrée des parents.</p>
+<!-- Reprise de la présentation Canva « PP | 6ᵉ | Réunion des parents ». Page projetée au tableau : data-diaporama = flèches du clavier et mode Présenter. -->
+<template data-page="p-ma-classe-rentree" data-onglet="Sommaire" data-diaporama>
+<section class="tableau diapo-titre"><div class="date">Réunion des parents · 6ᵉ</div>
+<h1>Bienvenue au collège</h1>
+<p>M.&nbsp;Lesage, enseignant de français, professeur principal</p>
+<div class="craies" aria-hidden="true"><i></i><i></i><i></i></div></section>
+<p class="chapo" style="margin-top:18px">Tout ce qu’il faut savoir pour bien commencer l’année en 6ᵉ, d’après la réunion de rentrée des parents. Voici le programme du jour.</p>
 </template>
 
 <template data-page="p-ma-classe-rentree--le-professeur-principal">
-<section class="bloc" id="re-pp"><h3>Le rôle du professeur principal</h3>
-<ul class="puces"><li>Il coordonne l’équipe pédagogique.</li><li>Il suit chaque élève, avec le CPE.</li><li>C’est l’interlocuteur privilégié des familles. On le contacte par Pronote ou par WebCollège.</li></ul></section>
+<section class="bloc" id="re-pp"><h3>Quel est le rôle du professeur principal&#8239;?</h3>
+<div class="cartes3">
+  <div class="carte"><i data-ico="groupe"></i><h4>L’équipe</h4><p>Il coordonne l’équipe pédagogique.</p></div>
+  <div class="carte"><i data-ico="oeil"></i><h4>Chaque élève</h4><p>Il suit chaque élève, avec le CPE.</p></div>
+  <div class="carte"><i data-ico="message"></i><h4>Les familles</h4><p>C’est l’interlocuteur privilégié des familles.</p></div>
+</div></section>
+<div class="scene"><img src="/ma-classe/rentree/prof.webp" alt="Illustration : un professeur debout dans une salle de classe" width="880" height="780"><div>
+<section class="bloc"><h3>Me contacter</h3>
+<div class="deux">
+  <div class="carte"><h4>Par écrit</h4><p>Par Pronote, par WebCollège ou par WhatsApp.</p></div>
+  <div class="carte"><h4>Au collège</h4><p>Tous les jours, sauf le vendredi, en salle B11.</p></div>
+</div></section></div></div>
 </template>
 
 <template data-page="p-ma-classe-rentree--l-emploi-du-temps">
 <section class="bloc" id="re-edt"><h3>L’emploi du temps</h3>
-<p>Il y a une semaine A et une semaine B. Toutes les modifications (absences, changements de salle, heures de vie de classe…) sont mises à jour sur Pronote le plus tôt possible. <b>C’est l’emploi du temps de Pronote qui fait foi.</b></p></section>
+<div class="deux">
+  <div class="carte"><h4>Semaine A et semaine B</h4><p>L’emploi du temps change d’une semaine sur l’autre. Les heures de retenue ont lieu sur un créneau fixe, indiqué sur l’emploi du temps.</p></div>
+  <div class="carte"><h4>Pronote fait foi</h4><p>Toutes les modifications (absences, changements de salle, heures de vie de classe…) sont mises à jour sur Pronote le plus tôt possible. <b>C’est l’emploi du temps de Pronote qui fait foi.</b></p></div>
+</div>
+<figure class="illus"><img src="/ma-classe/rentree/calendrier-a-b.webp" alt="Le calendrier de l’année, de septembre à juillet : chaque semaine porte la lettre A ou B" width="1400" height="772" loading="lazy"><figcaption>Le calendrier de l’année&#8239;: chaque semaine est une semaine A ou une semaine B.</figcaption></figure></section>
 </template>
 
 <template data-page="p-ma-classe-rentree--pronote-et-webcollege">
 <section class="bloc" id="re-pronote"><h3>Pronote et WebCollège</h3>
-<p>Deux applications à télécharger, <b>Pronote</b> et <b>Skolengo</b> (WebCollège). On s’y connecte avec son compte <b>ÉduConnect</b>, à créer sur <a href="https://teleservices.education.gouv.fr/" target="_blank" rel="noopener">teleservices.education.gouv.fr</a>.</p>
+<ol class="etapes">
+  <li><b>Créer son compte ÉduConnect</b><span>sur <a href="https://teleservices.education.gouv.fr/" target="_blank" rel="noopener">teleservices.education.gouv.fr</a></span></li>
+  <li><b>Télécharger deux applications</b><span><i>Pronote</i> et <i>Skolengo</i> (WebCollège)</span></li>
+  <li><b>Se connecter</b><span>aux deux avec le même compte ÉduConnect</span></li>
+</ol>
+<div class="deux illus-deux">
+  <figure class="illus"><img src="/ma-classe/rentree/educonnect.webp" alt="Le site ÉduConnect : choisir le profil « Responsable d’élève », puis « Je n’ai pas de compte » pour activer son compte par SMS ou par mail" width="1400" height="729" loading="lazy"><figcaption>ÉduConnect&#8239;: profil «&#8239;Responsable d’élève&#8239;», puis «&#8239;Je n’ai pas de compte&#8239;».</figcaption></figure>
+  <figure class="illus"><img src="/ma-classe/rentree/applis.webp" alt="Les icônes des applications Pronote (papillon jaune sur fond vert) et Skolengo (anneau bleu et jaune)" width="1000" height="418" loading="lazy"><figcaption>Les deux applications&#8239;: Pronote et Skolengo (WebCollège).</figcaption></figure>
+</div>
 <div class="deux">
   <div class="carte"><h4>Pronote</h4><ul class="puces"><li>L’emploi du temps</li><li>Les notes, les absences et les retards</li><li>Les sanctions</li><li>Les bulletins</li></ul></div>
-  <div class="carte"><h4>WebCollège</h4><ul class="puces"><li>L’espace numérique de travail (ENT)</li><li>Le cahier de texte : le travail fait en cours et le travail à faire</li><li>La messagerie officielle</li></ul></div>
+  <div class="carte"><h4>WebCollège</h4><ul class="puces"><li>L’espace numérique de travail (ENT)</li><li>Le cahier de texte&#8239;: le travail fait dans chaque cours et le travail à faire</li><li>La messagerie officielle</li></ul></div>
 </div>
-<p class="note-bas">Une vidéo explique comment utiliser Pronote : <a href="#p-ma-classe-parents--tutoriel-pronote">Tutoriel Pronote</a>.</p></section>
+<p class="note-bas">Une vidéo explique comment utiliser Pronote&#8239;: <a href="#p-ma-classe-parents--tutoriel-pronote">Tutoriel Pronote</a>.</p></section>
 </template>
 
 <template data-page="p-ma-classe-rentree--le-carnet">
 <section class="bloc" id="re-carnet"><h3>Le carnet de correspondance</h3>
-<p>L’élève doit l’avoir <b>en permanence</b> avec lui. Chaque observation, retard ou absence doit être signé par les parents. En cas de perte, il faut en racheter un à la vie scolaire (5 €).</p></section>
+<div class="cartes3">
+  <div class="carte"><i data-ico="cartable"></i><h4>Toujours sur soi</h4><p>L’élève doit l’avoir <b>en permanence</b> avec lui.</p></div>
+  <div class="carte"><i data-ico="crayon"></i><h4>Signé</h4><p>Chaque observation, retard ou absence doit être signé par les parents.</p></div>
+  <div class="carte"><i data-ico="info"></i><h4>En cas de perte</h4><p>Il faut en racheter un à la vie scolaire (5&nbsp;€).</p></div>
+</div></section>
 </template>
 
 <template data-page="p-ma-classe-rentree--retards-et-absences">
 <section class="bloc" id="re-absences"><h3>Les retards et les absences</h3>
-<p>L’école est obligatoire. Toute absence doit être justifiée le plus vite possible auprès de la vie scolaire, avec le carnet de correspondance.</p></section>
+<p class="phrase-cle">L’école est obligatoire.</p>
+<p>Toute absence doit être justifiée le plus rapidement possible auprès de la vie scolaire, avec le carnet de correspondance.</p></section>
+<section class="bloc"><h3>Les sonneries</h3>
+<div class="sonneries">
+<table><caption>Le matin</caption><tbody>
+<tr class="pause"><th>7&nbsp;h&nbsp;45</th><td>Ouverture de la grille</td></tr>
+<tr><th>7&nbsp;h&nbsp;55 – 8&nbsp;h&nbsp;50</th><td>M1</td></tr>
+<tr><th>8&nbsp;h&nbsp;50 – 9&nbsp;h&nbsp;45</th><td>M2</td></tr>
+<tr class="pause"><th>9&nbsp;h&nbsp;45 – 10&nbsp;h</th><td>Récréation</td></tr>
+<tr class="lecture"><th>10&nbsp;h – 10&nbsp;h&nbsp;15</th><td>Quart d’heure lecture</td></tr>
+<tr><th>10&nbsp;h&nbsp;15 – 11&nbsp;h&nbsp;05</th><td>M3</td></tr>
+<tr><th>11&nbsp;h&nbsp;05 – 12&nbsp;h</th><td>M4</td></tr>
+</tbody></table>
+<table><caption>L’après-midi</caption><tbody>
+<tr class="pause"><th>13&nbsp;h&nbsp;15</th><td>Ouverture de la grille</td></tr>
+<tr><th>13&nbsp;h&nbsp;25 – 14&nbsp;h&nbsp;25</th><td>S1</td></tr>
+<tr><th>14&nbsp;h&nbsp;25 – 15&nbsp;h&nbsp;20</th><td>S2</td></tr>
+<tr class="pause"><th>15&nbsp;h&nbsp;20 – 15&nbsp;h&nbsp;35</th><td>Récréation</td></tr>
+<tr><th>15&nbsp;h&nbsp;35 – 16&nbsp;h&nbsp;30</th><td>S3</td></tr>
+<tr><th>16&nbsp;h&nbsp;30 – 17&nbsp;h&nbsp;25</th><td>S4</td></tr>
+</tbody></table>
+</div></section>
 </template>
 
 <template data-page="p-ma-classe-rentree--le-reglement">
-<section class="bloc" id="re-reglement"><h3>Le règlement intérieur et les sanctions</h3>
-<p>3 retards ou 3 observations = 1 heure de retenue. Un oubli de carnet = 1 heure de retenue en fin de journée. À partir de 5 retards ou absences non justifiées, un avertissement est donné au conseil de classe. Le téléphone est interdit. Tout est détaillé sur la page <a href="#p-ma-classe-regles">Règles</a>, avec <a href="#p-ma-classe-regles--l-echelle-des-sanctions">l’échelle des sanctions</a>.</p></section>
+<section class="bloc" id="re-reglement"><h3>Le règlement intérieur</h3>
+<div class="chiffres">
+  <div><b>3 retards</b><span>= 1&nbsp;heure de retenue</span></div>
+  <div><b>3 observations</b><span>= 1&nbsp;heure de retenue</span></div>
+  <div><b>5 retards</b><span>ou absences non justifiées = un avertissement au conseil de classe, automatiquement</span></div>
+</div>
+<ul class="puces">
+  <li><b>Le téléphone portable est interdit.</b> Il est confisqué, et ce sont les responsables de l’élève qui le récupèrent auprès de la direction.</li>
+  <li>Les couvre-chefs sont interdits dans les bâtiments du collège.</li>
+  <li>Seules les chaussures fermées sont autorisées.</li>
+  <li>Les élèves doivent venir avec un sac de cours qui contient toutes les affaires nécessaires.</li>
+</ul>
+<p class="note-bas">Tout est détaillé sur la page <a href="#p-ma-classe-regles">Règles</a>, avec <a href="#p-ma-classe-regles--l-echelle-des-sanctions">l’échelle des sanctions</a>.</p></section>
 </template>
 
 <template data-page="p-ma-classe-rentree--bourse-et-cantine">
 <section class="bloc" id="re-cantine"><h3>La bourse et la cantine</h3>
-<p>L’inscription à la cantine et la demande de bourse se font en ligne, avec le compte ÉduConnect. En cas de difficulté, on peut joindre le secrétariat d’intendance du collège. En cas de difficultés financières, le fonds social du collège peut aider, par l’assistante sociale.</p>
-<p>Si l’enfant ne mange pas un jour où il est inscrit, il remplit un billet d’absence à la demi-pension dans son carnet et le montre à l’intendance. S’il veut manger un jour où il n’est pas inscrit, on modifie l’inscription en ligne, ou il passe le matin à l’intendance.</p></section>
+<div class="deux">
+  <div class="carte"><h4>S’inscrire, demander une bourse</h4><p>Tout se fait en ligne, avec le compte ÉduConnect&#8239;: <a href="https://restocollege.seinesaintdenis.fr" target="_blank" rel="noopener">restocollege.seinesaintdenis.fr</a> et <a href="https://educonnect.education.gouv.fr" target="_blank" rel="noopener">educonnect.education.gouv.fr</a>. En cas de difficulté, on joint le secrétariat d’intendance du collège.</p></div>
+  <div class="carte"><h4>Des difficultés financières&#8239;?</h4><p>N’hésitez pas à recourir au fonds social du collège, par l’assistante sociale.</p></div>
+</div>
+<div class="deux">
+  <div class="carte"><h4>Il ne mange pas un jour où il est inscrit</h4><p>Il remplit un billet d’absence à la demi-pension dans son carnet et le montre au bureau de l’intendance.</p></div>
+  <div class="carte"><h4>Il veut manger un jour où il n’est pas inscrit</h4><p>On modifie l’inscription sur restocollege, ou il passe le matin à l’intendance.</p></div>
+</div></section>
+</template>
+
+<template data-page="p-ma-classe-rentree--les-cours-de-cham">
+<section class="bloc" id="re-cham"><h3>Les cours de CHAM</h3>
+<ul class="puces">
+  <li>Début des cours&#8239;: le lundi 14 septembre.</li>
+  <li>Tant que le conservatoire est en travaux, tous les cours ont lieu au collège (au moins jusqu’en novembre). L’emploi du temps pourra changer ensuite.</li>
+  <li>Les élèves vont au conservatoire seuls ou accompagnés par les AED.</li>
+  <li>Trois représentations dans l’année.</li>
+  <li>Une professeure référente suit les élèves de CHAM.</li>
+</ul></section>
 </template>
 
 <template data-page="p-ma-classe-rentree--les-temps-forts">
 <section class="bloc" id="re-temps"><h3>Les temps forts de la 6ᵉ</h3>
-<ul class="etiquettes"><li>Les évaluations nationales (2 h de français, 1 h de mathématiques)</li><li>Le test de fluence</li><li>La visite médicale</li><li>Les remises de bulletin</li><li>La sortie au Salon du livre</li><li>La sortie au théâtre</li></ul></section>
+<ol class="frise">
+  <li><b>Les évaluations nationales</b><span>15 et 16 septembre&#8239;: 2&nbsp;h de français, 1&nbsp;h de mathématiques</span></li>
+  <li><b>Le test de fluence</b><span>la lecture à voix haute</span></li>
+  <li><b>La visite médicale</b></li>
+  <li><b>Les remises de bulletin</b><span>au 1<sup>er</sup> et au 2<sup>e</sup> trimestre</span></li>
+  <li><b>La sortie au Salon du livre de Montreuil</b></li>
+  <li><b>La sortie au théâtre</b></li>
+</ol></section>
 </template>
 
 <template data-page="p-ma-classe-rentree--le-quart-d-heure-lecture">
 <section class="bloc" id="re-lecture"><h3>Le quart d’heure lecture</h3>
-<p>Chaque jour, après la récréation de 10 heures, toute la classe lit pendant 15 minutes.</p>
-<ul class="puces"><li>Le but : développer le plaisir de lire, sans note.</li><li>À la maison aussi, on laisse l’enfant choisir librement ses lectures et on encourage sa curiosité.</li><li>Des livres sont disponibles au CDI et dans la salle de classe. Les médiathèques municipales sont gratuites.</li></ul></section>
+<div class="chiffres">
+  <div><b>15 minutes</b><span>de lecture chaque jour, toute la classe, après la récréation de 10&nbsp;heures</span></div>
+</div>
+<ul class="puces">
+  <li>Le but&#8239;: développer le plaisir de lire, sans note.</li>
+  <li>À la maison aussi, on laisse l’enfant choisir librement ses lectures et on encourage sa curiosité.</li>
+  <li>Des livres sont disponibles au CDI et dans ma salle. Les médiathèques de Saint-Denis sont gratuites.</li>
+</ul>
+<p class="note-bas">Pour aller plus loin&#8239;: «&#8239;PISA 2025&#8239;: le décrochage inédit des résultats des élèves en France&#8239;», <a href="https://www.lemonde.fr/societe/article/2026/09/08/pisa-2025-le-decrochage-inedit-des-resultats-des-eleves-en-france-comme-dans-l-ensemble-de-l-ocde_6768129_3224.html" target="_blank" rel="noopener"><i>Le Monde</i>, 08/09/2026</a>. Des idées de lectures sur <a href="/lire/">Lire au collège</a>.</p></section>
 </template>
 
 <template data-page="p-ma-classe-rentree--le-materiel">
 <section class="bloc" id="re-materiel"><h3>Le matériel</h3>
-<p>Le but est de rendre l’enfant responsable. Gardez un stock de matériel à la maison et vérifiez son sac régulièrement, le temps que les bonnes habitudes s’installent. Pas de matériel, c’est une sanction. Attention au matériel d’EPS. La liste est sur la page <a href="#p-ma-classe-cahier--materiel">Cahier › Matériel</a>.</p>
-<div class="stylo-outil" style="display:flow-root;margin:.4em 0 .8em"><img src="/ma-classe/stylo-plume-lamy-abc.png" alt="Un stylo plume Lamy ABC, corps en bois clair, section et capuchon rouges" width="230" height="230" loading="lazy" style="float:left;width:230px;max-width:45%;height:auto;margin:0 .3em 0 0;shape-outside:polygon(0 0,100% 0,100% 14%,16% 100%,0 100%);shape-margin:8px"><p style="margin:0;text-indent:0;padding-top:70px">Pour écrire, équipez votre enfant d’un <b>stylo plume de bonne qualité</b>, comme le Lamy ABC. La plume glisse sans qu’on appuie : la main se fatigue moins et l’écriture devient plus régulière.</p></div></section>
+<ul class="puces">
+  <li><b>Un objectif&#8239;: rendre l’enfant responsable.</b></li>
+  <li>Gardez un stock à la maison&#8239;: feuilles, pochettes plastiques, colle, stylos…</li>
+  <li>Vérifiez son sac régulièrement, le temps que les bonnes habitudes s’installent.</li>
+  <li>Pas de matériel, c’est une sanction. Attention au matériel d’EPS.</li>
+</ul>
+<p class="note-bas">La liste est sur la page <a href="#p-ma-classe-cahier--materiel">Cahier › Matériel</a>.</p>
+<div class="stylo-outil" style="display:flow-root;margin:.4em 0 .8em"><img src="/ma-classe/stylo-plume-lamy-abc.png" alt="Un stylo plume Lamy ABC, corps en bois clair, section et capuchon rouges" width="230" height="230" loading="lazy" style="float:left;width:230px;max-width:45%;height:auto;margin:0 .3em 0 0;shape-outside:polygon(0 0,100% 0,100% 14%,16% 100%,0 100%);shape-margin:8px"><p style="margin:0;text-indent:0;padding-top:70px">Pour écrire, équipez votre enfant d’un <b>stylo plume de bonne qualité</b>, comme le Lamy ABC. La plume glisse sans qu’on appuie&#8239;: la main se fatigue moins et l’écriture devient plus régulière.</p></div></section>
 </template>
 
 <template data-page="p-ma-classe-rentree--le-rythme-de-travail">
 <section class="bloc" id="re-rythme"><h3>Le rythme de travail</h3>
+<div class="chiffres">
+  <div><b>33&nbsp;h</b><span>de cours par semaine</span></div>
+  <div><b>7&nbsp;h&nbsp;45</b><span>le début des cours, tous les jours</span></div>
+  <div><b>11</b><span>matières différentes</span></div>
+  <div><b>15&nbsp;min</b><span>de travail par jour et par matière fondamentale, au moins</span></div>
+</div>
 <ul class="puces">
-  <li><b>Un rythme intense</b> : 33 heures de cours par semaine, des journées qui commencent tôt, deux journées de 8 heures.</li>
-  <li><b>Une charge de travail importante</b> : 11 matières, des leçons à apprendre, des exercices à faire.</li>
-  <li><b>Un travail régulier</b> : au moins 15 minutes par jour et par matière principale, pour anticiper les évaluations.</li>
-  <li><b>Un cadre de travail à la maison</b> : un horaire régulier, un endroit calme, des pauses, des encouragements.</li>
-  <li><b>Le sommeil</b> : l’adolescence fatigue. Pas d’écrans le soir.</li>
-</ul>
-<p>Il y a toujours du travail à faire : lire, réviser une leçon 5 minutes, refaire des exercices 5 minutes pour s’entrainer.</p></section>
+  <li><b>Un rythme intense</b>&#8239;: deux journées avec 8&nbsp;heures de cours.</li>
+  <li><b>Une charge de travail importante</b>&#8239;: des leçons à apprendre régulièrement, des exercices à faire.</li>
+  <li><b>Un travail régulier et quotidien</b>, pour anticiper les évaluations et les moments où elles se multiplient, comme en fin de trimestre.</li>
+  <li><b>Un cadre de travail à la maison</b>&#8239;: un horaire régulier, un endroit calme, des pauses, des encouragements.</li>
+  <li><b>L’adolescence</b> est un moment difficile, qui fatigue. On prend soin du sommeil&#8239;: pas d’écrans le soir.</li>
+</ul></section>
+<section class="bloc"><h3>Il y a toujours du travail à faire</h3>
+<div class="cartes3">
+  <div class="carte"><i data-ico="lire"></i><h4>Lire</h4><p>Un livre choisi, un article, une BD.</p></div>
+  <div class="carte"><i data-ico="livre"></i><h4>5&nbsp;minutes de leçon</h4><p>Relire et réviser une leçon.</p></div>
+  <div class="carte"><i data-ico="crayon"></i><h4>5&nbsp;minutes d’exercices</h4><p>Refaire des exercices pour s’entrainer.</p></div>
+</div></section>
 </template>
 
 <template data-page="p-ma-classe-rentree--devoirs-faits">
-<section class="bloc" id="re-devoirs"><h3>Le dispositif « Devoirs faits »</h3>
-<p>Une aide proposée chaque trimestre aux élèves qui en ont besoin, notamment s’ils ont du mal à travailler chez eux : une heure de plus au collège, avec un adulte du collège.</p></section>
+<section class="bloc" id="re-devoirs"><h3>Le dispositif «&#8239;Devoirs faits&#8239;»</h3>
+<div class="chiffres">
+  <div><b>1&nbsp;h</b><span>de plus au collège, avec un adulte du collège</span></div>
+</div>
+<p>Une aide proposée chaque trimestre aux élèves qui en ont besoin, notamment s’ils ont du mal à travailler chez eux.</p></section>
 </template>
 
 <template data-page="p-ma-classe-rentree--l-ecriture">
-<section class="bloc" id="re-graphie"><h3>Que faire en cas de difficulté d’écriture ?</h3>
-<p>Il existe des cahiers d’exercices à faire un peu chaque jour. Deux sont adaptés à la 6ᵉ :</p>
-<ul class="puces"><li><i>Les cahiers d’écriture — Remédiation collège</i>, Hatier.</li><li><i>Cahier pour consolider son écriture dès la 6ᵉ</i>, Bordas.</li></ul></section>
+<section class="bloc" id="re-graphie"><h3>Que faire en cas de difficulté d’écriture&#8239;?</h3>
+<p>Il existe des cahiers d’exercices à faire un peu chaque jour. Deux sont adaptés à la 6ᵉ&#8239;:</p>
+<div class="deux">
+  <div class="carte livre"><img src="/ma-classe/rentree/cahier-hatier.webp" alt="Couverture du cahier Les cahiers d’écriture, Remédiation collège, Hatier" width="340" height="425" loading="lazy"><h4><i>Les cahiers d’écriture</i> — Remédiation collège</h4><p>Hatier, 2015, cahier de l’élève. ISBN 978-2-218-98590-4. Environ 5,30&nbsp;€.</p></div>
+  <div class="carte livre"><img src="/ma-classe/rentree/cahier-bordas.webp" alt="Couverture du Cahier pour consolider son écriture, Bordas" width="340" height="425" loading="lazy"><h4><i>Cahier pour consolider son écriture</i></h4><p>Guide pratique d’amélioration de l’écriture dès la 6ᵉ, Bordas. ISBN 978-2-04-740734-9. Environ 5,99&nbsp;€.</p></div>
+</div></section>
 </template>
 
 <template data-page="p-ma-classe-rentree--ecrans-et-reseaux-sociaux">
 <section class="bloc" id="re-ecrans"><h3>Le téléphone et les réseaux sociaux</h3>
-<p>Les élèves passent en moyenne 4 heures par jour devant un écran.</p>
-<ul class="puces"><li>Limiter le téléphone en journée et en parler avec son enfant.</li><li>Interdire les écrans le soir.</li><li>Discuter de ce qu’il voit et lit sur les réseaux.</li><li>Rester vigilant : les réseaux sociaux sont le premier lieu du harcèlement entre adolescents. Au moindre doute, contacter les CPE.</li><li>L’âge légal pour s’inscrire sur un réseau social est de 13 ou 15 ans selon les cas.</li><li>Montrer l’exemple.</li></ul>
-<p class="chapo" style="margin-top:14px">Le but de l’école, c’est aussi le bonheur et l’épanouissement des élèves.</p></section>
+<div class="chiffres">
+  <div><b>4&nbsp;h</b><span>d’écran par jour en moyenne pour les élèves en France</span></div>
+  <div><b>13 ou 15&nbsp;ans</b><span>l’âge légal pour s’inscrire sur un réseau social, selon les cas</span></div>
+</div>
+<ul class="puces"><li>Limiter le téléphone au maximum en journée, et en parler avec son enfant.</li><li>Interdire les écrans le soir.</li><li>Discuter avec lui de ce qu’il voit et lit sur les réseaux.</li><li>Rester vigilant&#8239;: les réseaux sociaux sont le premier lieu du harcèlement entre adolescents. Au moindre doute, contacter les CPE.</li><li>Montrons l’exemple.</li></ul>
+<p class="note-bas">Pour aller plus loin&#8239;: «&#8239;L’Anses alerte sur les risques des réseaux sociaux sur la santé des adolescents&#8239;», <a href="https://www.lemonde.fr/sciences/article/2026/01/13/l-anses-alerte-sur-les-risques-des-reseaux-sociaux-sur-la-sante-des-adolescents_6661615_1650684.html" target="_blank" rel="noopener"><i>Le Monde</i>, 13/01/2026</a>.</p></section>
+</template>
+
+<template data-page="p-ma-classe-rentree--des-questions">
+<section class="bloc" id="re-questions"><p class="phrase-cle">Le but de l’école, c’est aussi le bonheur et l’épanouissement des élèves.</p>
+<figure class="illus diapo-fin"><img src="/ma-classe/rentree/des-questions.webp" alt="Un tableau vert sur lequel est écrit : Des questions ?" width="1400" height="787" loading="lazy"></figure></section>
 </template>
 
 <!-- ===================== MA CLASSE › VIE DE CLASSE ===================== -->
@@ -849,6 +1035,7 @@ var BADGES_CAHIER = {"cats":["Travail","Participation","Coopération","Responsab
 	- Retards et absences
 	- Le règlement
 	- Bourse et cantine
+	- Les cours de CHAM
 	- Les temps forts
 	- Le quart d’heure lecture
 	- Le matériel
@@ -856,6 +1043,7 @@ var BADGES_CAHIER = {"cats":["Travail","Participation","Coopération","Responsab
 	- Devoirs faits
 	- L’écriture
 	- Écrans et réseaux sociaux
+	- Des questions ?
 - Vie de classe | Délégués, professeur principal
 	- Séquences [contenu prof]
 	- Responsabilités [contenu prof]
@@ -1180,6 +1368,7 @@ function vuePlan(){
     '<div class="fiches">'+PLAN.map(r=>ficheRub(r,true)).join("")+'</div>'+pied();
 }
 
+let DIAPOS = null; // page en diaporama (Rentrée) : suite des vues et position
 const ONGLETS_SOMMAIRE = 7; // à partir de 7 sous-onglets : sommaire numéroté sur la page d’entrée, barre d’onglets dans les sous-pages
 function vuePage(v){
   const [base, sous] = v.split("--");
@@ -1203,6 +1392,17 @@ function vuePage(v){
   let corps = tpl ? tpl.innerHTML : "";
   if(tpl && !PROF && tpl.content.querySelector("[data-prof]")){ const d = document.createElement("div"); d.appendChild(tpl.content.cloneNode(true)); d.querySelectorAll("[data-prof]").forEach(n=>n.remove()); corps = d.innerHTML; }
   if(long && !actif) corps += '<nav class="som-num" aria-label="Sommaire"><p>Sommaire</p><ol>'+ongl.map(e=>'<li><a href="#'+e.vue+'">'+esc(e.t)+'</a></li>').join("")+'</ol></nav>';
+  const tpl0 = document.querySelector('template[data-page="'+it.vue+'"]');
+  DIAPOS = null;
+  if(tpl0 && tpl0.hasAttribute("data-diaporama")){
+    const seq = [it.vue].concat(ongl.map(e=>e.vue)), k = seq.indexOf(qui.vue);
+    DIAPOS = {seq, k};
+    corps += '<nav class="diapo-nav" aria-label="Diaporama">'+
+      '<a class="prec" href="#'+(seq[k-1]||"")+'"'+(k>0?'':' aria-disabled="true" tabindex="-1"')+'>'+ic("fleche")+'Précédent</a>'+
+      '<span class="num">'+(k+1)+' / '+seq.length+'</span><span class="aide">Flèches du clavier pour avancer</span>'+
+      '<button type="button" data-presenter>'+(document.documentElement.classList.contains("diaporama")?"Quitter la présentation":"Présenter")+'</button>'+
+      '<a class="suiv" href="#'+(seq[k+1]||"")+'"'+(k<seq.length-1?'':' aria-disabled="true" tabindex="-1"')+'>Suivant'+ic("fleche")+'</a></nav>';
+  }
   h += tpl ? '<div class="contenu">'+corps+'</div></div>'
            : '<div class="vide"><b>'+esc(qui.t)+'</b>'+(qui.d?esc(qui.d)+'<br>':'')+'En cours de construction.</div></div>';
   return h+pied();
@@ -1289,6 +1489,7 @@ function afficher(){
   document.querySelectorAll("[data-vue]").forEach(a=>{ if(a.dataset.vue===cle) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   if(page){ const d=document.querySelector('details.grp[data-id="'+page.rub.id+'"]'); if(d) d.open=true; }
   document.title = (page ? page.t+" · " : TITRES[v] ? TITRES[v]+" · " : "") + "La classe de M. Lesage";
+  if(!DIAPOS) document.documentElement.classList.remove("diaporama");
   fermerMenu();
   window.scrollTo(0,0);
 }
@@ -1363,6 +1564,33 @@ function construireCompte(){
   });
 }
 construireCompte();
+
+
+/* Diaporama (page Rentrée projetée au tableau) : ← → ou Page précédente / suivante (télécommandes) changent de partie ;
+   ↓ ↑ font défiler la partie puis passent à la suivante / précédente arrivées en bas / en haut ; Échap quitte la présentation. */
+function allerDiapo(d){ if(!DIAPOS) return false; const v = DIAPOS.seq[DIAPOS.k+d]; if(!v) return false; location.hash = "#"+v; return true; }
+function presenter(on){
+  const H = document.documentElement; H.classList.toggle("diaporama", on);
+  if(on && document.fullscreenEnabled && !document.fullscreenElement) H.requestFullscreen().catch(()=>{});
+  if(!on && document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+  document.querySelectorAll("[data-presenter]").forEach(b=>b.textContent = on ? "Quitter la présentation" : "Présenter");
+}
+document.addEventListener("click", ev=>{ const b = ev.target.closest("[data-presenter]"); if(b) presenter(!document.documentElement.classList.contains("diaporama")); });
+document.addEventListener("fullscreenchange", ()=>{ if(!document.fullscreenElement && document.documentElement.classList.contains("diaporama")) presenter(false); });
+document.addEventListener("keydown", ev=>{
+  if(!DIAPOS || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+  if(ev.target.closest && ev.target.closest("input,textarea,select,[contenteditable]")) return;
+  const bas = innerHeight + scrollY >= document.documentElement.scrollHeight - 4, haut = scrollY <= 2;
+  let d = 0;
+  if(ev.key==="ArrowRight" || ev.key==="PageDown") d = 1;
+  else if(ev.key==="ArrowLeft" || ev.key==="PageUp") d = -1;
+  else if(ev.key==="ArrowDown" && bas) d = 1;
+  else if(ev.key==="ArrowUp" && haut) d = -1;
+  else if(ev.key==="Home"){ ev.preventDefault(); location.hash = "#"+DIAPOS.seq[0]; return; }
+  else if(ev.key==="End"){ ev.preventDefault(); location.hash = "#"+DIAPOS.seq[DIAPOS.seq.length-1]; return; }
+  else if(ev.key==="Escape" && document.documentElement.classList.contains("diaporama")){ presenter(false); return; }
+  if(d && allerDiapo(d)) ev.preventDefault();
+});
 
 construireNav();
 initRail();
