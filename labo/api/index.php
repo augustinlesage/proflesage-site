@@ -947,7 +947,7 @@ function eleveCahier(array $c, array $e, string $niv): array {
   foreach ($C as $id => $s) {
     if (!is_array($s) || !in_array($s['etat'] ?? '', ['reussie', 'validee'], true)) continue;
     $cein[] = ['id' => (string) $id, 's' => $s] + ceintureInfo((string) $id);
-    $ceintures[(string) $id] = ['etat' => $s['etat'], 'score' => $s['score'] ?? null, 'total' => $s['total'] ?? null, 'date' => $s['date'] ?? null, 'code' => $s['code'] ?? '', 'valide' => $s['valide'] ?? ''];
+    $ceintures[(string) $id] = ['etat' => $s['etat'], 'score' => $s['score'] ?? null, 'total' => $s['total'] ?? null, 'date' => $s['date'] ?? null, 'valide' => $s['valide'] ?? ''];
   }
   $t1 = null; foreach ($J as $x) if (($x['t'] ?? '') === 'test') { $t1 = dateTs($x['ts'] ?? null); break; }
   if (!$t1 && !empty($etat['fc']['test']['date'])) $t1 = dateFrMidi($etat['fc']['test']['date']);

@@ -32412,7 +32412,8 @@ const LABO = (function () {
    Test : 10 questions tirées au hasard, réussi à 8/10 ; noire et Expert : 20 questions, 16/20.
    Questions : conjugaison 6ᵉ fabriquée à partir des tables ; toutes les autres ceintures tirent leurs questions des parcours,
    de l’approfondissement et des cartes des flashcards (banque plus bas, 26/11/2026).
-   Une ceinture réussie donne un code de contrôle ; le professeur la valide sur l'appareil.
+   Une ceinture réussie est validée par le professeur dans son espace (À faire) ; elle part ensuite seule vers le Cahier de suivi.
+   Plus de code de contrôle ni de code professeur sur l’appareil (Augustin, 07/12/2026).
    ==================================================================== */
 (function () {
   const { S, save, esc, NB, vues, niv, today, shuffle } = LABO;
@@ -32655,13 +32656,6 @@ const LABO = (function () {
   /* pour la vérification à la construction : nombre de questions disponibles par ceinture */
   window.CEINT_POOLS = () => { const r = {}; for (const ech of Object.keys(SRC)) for (const v of ['6', '5', '4', '3']) (SRC[ech][v] || []).forEach((_, k) => { r[`${ech}-${v}-${COULEURS[k][0]}`] = poolDe(ech, +v, k).length; }); return r; };
 
-  /* ===================== Codes ===================== */
-  const hash = s => { let h = 2166136261; for (const ch of String(s)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } return h >>> 0; };
-  const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  const codeDe = (prenom, id, date, score) => { let h = hash([prenom.trim().toLowerCase(), id, date, score].join('|')), out = ''; for (let i = 0; i < 6; i++) { out += ALPHA[h % 32]; h = (Math.floor(h / 32) ^ hash(out + i)) >>> 0; } return out; };
-  /* Code professeur pour valider une ceinture sur l'appareil de l'élève (provisoire : 1234, à changer) */
-  const PIN_HASH = hash('labo:1234');
-
   /* ===================== Affichage ===================== */
   /* Ceinture Expert : une ceinture de champion de boxe dorée (sangle, plaques latérales, grande plaque centrale) */
   const BOXE = `<svg class="boxe" viewBox="0 0 64 30" width="64" height="30" aria-hidden="true"><defs><linearGradient id="or-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b8"/><stop offset=".35" stop-color="#f2c94c"/><stop offset=".7" stop-color="#b8861b"/><stop offset="1" stop-color="#ffe680"/></linearGradient><linearGradient id="or-s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b93a"/><stop offset=".5" stop-color="#c9971f"/><stop offset="1" stop-color="#9c7012"/></linearGradient><clipPath id="boxe-c"><rect x="1" y="9" width="62" height="12" rx="4"/><rect x="6" y="7.5" width="9" height="15" rx="2.5"/><rect x="49" y="7.5" width="9" height="15" rx="2.5"/><ellipse cx="32" cy="15" rx="14" ry="13.5"/></clipPath></defs>
@@ -32713,8 +32707,7 @@ const LABO = (function () {
         ${!dispo(id) ? '<p class="small muted">Le test de cette ceinture n’est pas encore prêt.</p>'
           : echecAuj ? `<p class="small">Tu as déjà passé ce test aujourd’hui. Entraine-toi, puis retente demain.</p><a class="btn ghost" href="#test-${id}-libre">M’entrainer sans compter</a>`
           : `<div class="row"><a class="btn" href="#test-${id}">${obtenue(id) ? 'Repasser le test' : 'Passer le test'}</a><a class="btn ghost" href="#test-${id}-libre">M’entrainer sans compter</a></div>`}
-        ${s.etat === 'reussie' ? `<div style="margin-top:12px"><p class="small">Montre ce code à ton professeur${NB}:</p><span class="code">${esc(s.code)}</span>
-          <div class="row" style="margin-top:10px"><label class="field">Code du professeur<input type="password" id="pin" inputmode="numeric" autocomplete="off"></label><button class="btn small" type="button" data-c="valider" data-id="${id}">Valider la ceinture</button></div><p class="small" id="pin-msg"></p></div>` : ''}
+        ${s.etat === 'reussie' ? `<p class="small" style="margin-top:12px">Ton professeur la validera dans son espace.</p>` : ''}
       </div>
       <div class="card"><h3>Pour se préparer</h3>${lots.length ? `<div class="conseils">${lots.map(d => `<a href="${LABO.lienLot(d.id)}"><span>${esc(d.nom)}</span><span class="tag">Flashcards</span></a>`).join('')}</div>` : '<p class="small muted">Les entrainements de cette ceinture arrivent bientôt.</p>'}
         ${b.e.id === 'conjugaison' && b.niveau === '6' ? `<p class="small" style="margin-top:10px">Et les étapes « Le verbe » du <a href="#parcours-n6">parcours 6ᵉ</a>.</p>` : ''}</div>
@@ -32741,9 +32734,6 @@ const LABO = (function () {
   let T = null;
   function vueTest(id, libre) {
     const b = ceinture(id); if (!b || !dispo(id)) return vueCeinture(id);
-    if (!libre && !S.prenom) return `<nav class="crumbs"><a href="#ceintures">Ceintures</a> › <a href="#ceinture-${id}">Ceinture ${esc(b.nomComplet)}</a></nav>
-      <div class="card"><h3>Avant de commencer</h3><p class="small">Ton prénom sert à fabriquer le code de contrôle que tu montreras à ton professeur. Il reste sur cet appareil.</p>
-      <div class="row"><label class="field">Ton prénom<input id="prenom" autocomplete="given-name"></label><button class="btn" type="button" data-c="prenom" data-id="${id}">Commencer le test</button></div></div>`;
     if (!T || T.id !== id || T.libre !== !!libre || T.fini) T = { id, libre: !!libre, qs: BANQUES[id](b.n), i: 0, rep: [], fini: false };
     return questionHTML(b);
   }
@@ -32768,13 +32758,12 @@ const LABO = (function () {
   function fin() {
     const b = ceinture(T.id); T.fini = true; chrono(false);
     const ok = T.rep.filter(r => r.ok).length, reussi = ok >= b.seuil;
-    let code = '';
     if (!T.libre) {
       const s = C[T.id] = C[T.id] || {};
       s.essais = (s.essais || 0) + 1;
       /* 06/12/2026 (Augustin) : chaque essai compté est noté, réussi ou raté → historique des scores pour la note du trimestre (espace professeur) */
       s.hist = (Array.isArray(s.hist) ? s.hist : []).concat([{ d: today(), sc: ok, n: T.qs.length, r: reussi ? 1 : 0 }]).slice(-40);
-      if (reussi) { if (s.etat !== 'validee') { s.etat = 'reussie'; s.date = today(); s.score = ok; s.total = T.qs.length; s.code = codeDe(S.prenom, T.id, s.date, ok); } code = s.code; }
+      if (reussi) { if (s.etat !== 'validee') { s.etat = 'reussie'; s.date = today(); s.score = ok; s.total = T.qs.length; delete s.code; } }
       else { s.echec = today(); }
       save();
     }
@@ -32782,7 +32771,7 @@ const LABO = (function () {
     document.getElementById('vue').innerHTML = `<nav class="crumbs"><a href="#ceintures">Ceintures</a> › <a href="#ceinture-${T.id}">Ceinture ${esc(b.nomComplet)}</a></nav>
     <div class="result"><span class="big">${ok} / ${T.qs.length}</span>
       <p style="margin:0">${T.libre ? (reussi ? 'Tu es prêt pour le vrai test.' : `Il faut ${b.seuil} bonnes réponses pour réussir. Relis les corrections et entraine-toi encore.`)
-        : reussi ? `Bravo, tu as réussi la ceinture ${esc(b.nomComplet)}${NB}! Montre ce code à ton professeur pour la faire valider${NB}: <span class="code">${esc(code)}</span>`
+        : reussi ? `Bravo, tu as réussi la ceinture ${esc(b.nomComplet)}${NB}! Ton professeur la validera dans son espace.`
         : `Il faut ${b.seuil} bonnes réponses pour obtenir la ceinture. Relis les corrections, entraine-toi, et retente demain.`}</p>
       <div class="row"><a class="btn" href="#ceinture-${T.id}">Retour à la ceinture</a>${reussi && !T.libre ? '<a class="btn ghost" href="#ceintures">Toutes mes ceintures</a>' : `<a class="btn ghost" href="#test-${T.id}-libre">M’entrainer encore</a>`}</div></div>
     ${erreurs.length ? `<section><div class="section-h"><h2>Les corrections</h2></div><div class="exo">${erreurs.map(([q, r]) => `<div class="item"><p class="q">${q.q}${q.avant ? ` <b>${esc(q.avant)}…</b>` : ''}</p><div class="fb ko"><b>Ta réponse${NB}:</b> ${esc(r.v || '(vide)')} · <b>Réponse attendue${NB}:</b> ${esc(q.rep.join(' / '))}<br>${q.expl}</div></div>`).join('')}</div></section>` : ''}`;
@@ -32792,29 +32781,15 @@ const LABO = (function () {
   function vuePasseport() {
     const lignes = Object.keys(C).filter(id => obtenue(id) && ceinture(id)).map(id => [ceinture(id), C[id]]);
     return `<nav class="crumbs"><a href="#ceintures">Ceintures</a> › Passeport</nav>
-    <div class="page-h"><h2>Mon passeport des ceintures</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Toutes tes ceintures réussies, avec leur date et leur code de contrôle.</p></div>
-    ${lignes.length ? `<div class="card passeport tw"><table><thead><tr><th>Ceinture</th><th>Échelle</th><th>Réussie le</th><th>Score</th><th>Code</th><th>État</th></tr></thead><tbody>${lignes.map(([b, s]) => `<tr><td>${beltHTML(b.c, b.k === 7 ? 'expert' : '', '', b.nom + (b.niveau ? ' ' + niv(b.niveau) : ''))}</td><td>${esc(b.e.nom)}</td><td class="num">${esc(s.date)}</td><td class="num">${s.score}/${s.total}</td><td><span class="code" style="font-size:.9rem;padding:2px 8px">${esc(s.code)}</span></td><td>${s.etat === 'validee' ? `<span class="pill ok">Validée le ${esc(s.valide)}</span>` : '<span class="pill warn">À faire valider</span>'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">Pas encore de ceinture. <a href="#ceintures">Choisis ta première ceinture.</a></p>'}
-    <details class="card"><summary><b>Professeur${NB}: vérifier un code</b></summary>
-      <p class="small muted">Recalcule le code à partir du prénom, de la ceinture, de la date et du score.</p>
-      <div class="row"><label class="field">Prénom<input id="v-prenom"></label><label class="field">Ceinture<select id="v-id" style="font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink)">${Object.keys(BANQUES).map(id => `<option value="${id}">${esc(ceinture(id).nomComplet)}</option>`).join('')}</select></label><label class="field">Date (jj/mm/aaaa)<input id="v-date" placeholder="${today()}"></label><label class="field">Score<input id="v-score" inputmode="numeric" placeholder="9"></label><label class="field">Code<input id="v-code"></label><button class="btn small" type="button" data-c="verifier">Vérifier</button></div><p class="small" id="v-msg"></p></details>`;
+    <div class="page-h"><h2>Mon passeport des ceintures</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Toutes tes ceintures réussies, avec leur date et leur score.</p></div>
+    ${lignes.length ? `<div class="card passeport tw"><table><thead><tr><th>Ceinture</th><th>Échelle</th><th>Réussie le</th><th>Score</th><th>État</th></tr></thead><tbody>${lignes.map(([b, s]) => `<tr><td>${beltHTML(b.c, b.k === 7 ? 'expert' : '', '', b.nom + (b.niveau ? ' ' + niv(b.niveau) : ''))}</td><td>${esc(b.e.nom)}</td><td class="num">${esc(s.date)}</td><td class="num">${s.score}/${s.total}</td><td>${s.etat === 'validee' ? `<span class="pill ok">Validée le ${esc(s.valide)}</span>` : '<span class="pill warn">À faire valider</span>'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">Pas encore de ceinture. <a href="#ceintures">Choisis ta première ceinture.</a></p>'}`;
   }
 
   document.addEventListener('click', ev => {
     const b = ev.target.closest('[data-c]'); if (!b || !b.closest('#vue')) return;
     const a = b.dataset.c;
-    if (a === 'prenom') { const v = document.getElementById('prenom').value.trim(); if (!v) return; S.prenom = v; save(); LABO.route(); }
     if (a === 'rep') repondre(b.dataset.v);
     if (a === 'rep-saisie') { const v = document.getElementById('tq-in').value; if (!v.trim()) return; repondre(v); }
-    if (a === 'valider') {
-      const pin = document.getElementById('pin').value, id = b.dataset.id;
-      if (hash('labo:' + pin) !== PIN_HASH) { document.getElementById('pin-msg').textContent = 'Code incorrect.'; return; }
-      C[id].etat = 'validee'; C[id].valide = today(); save(); LABO.route();
-    }
-    if (a === 'verifier') {
-      const g = x => document.getElementById(x).value.trim();
-      const ok = codeDe(g('v-prenom'), g('v-id'), g('v-date'), Number(g('v-score'))) === g('v-code').toUpperCase();
-      document.getElementById('v-msg').textContent = ok ? 'Code valide.' : 'Ce code ne correspond pas.';
-    }
   });
   document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'tq-in') { ev.preventDefault(); const v = ev.target.value; if (v.trim()) repondre(v); } });
 
@@ -34263,8 +34238,8 @@ ${ESPSEL === 'prof' ? '' : '<p class="small muted p-esp-note">Ce que l’élève
   /* « Mon passeport » : les ceintures réussies, comme ceintures.js vuePasseport() */
   function passeport(a, id) {
     const L = a ? a.ceintures.slice().sort((p, q) => p.ech.localeCompare(q.ech) || q.rang - p.rang) : [];
-    return `<div class="page-h"><h2>Mon passeport des ceintures</h2><p>Toutes ses ceintures réussies, avec leur date et leur code de contrôle.</p></div>
-${L.length ? `<div class="card passeport tw"><table><thead><tr><th>Ceinture</th><th>Échelle</th><th>Réussie le</th><th>Score</th><th>Code</th><th>État</th></tr></thead><tbody>${L.map(b => `<tr><td><div class="belt${b.coul === 'expert' ? ' expert' : ''}" style="--bc:${COULB[b.coul] || 'var(--b-noire)'}"><i></i><span>${esc(b.nom)}</span></div></td><td>${esc((ECH.find(z => z[0] === b.ech) || [, b.ech])[1])}</td><td>${esc(b.s.date || '')}</td><td class="n">${b.s.score != null ? `${b.s.score}/${b.s.total}` : ''}</td><td>${b.s.code ? `<span class="code" style="font-size:.9rem;padding:2px 8px">${esc(b.s.code)}</span>` : ''}</td><td>${b.s.etat === 'validee' ? `<span class="pill ok">Validée le ${esc(b.s.valide || '')}</span>` : `<span class="pill warn">À faire valider</span> <button class="btn ghost small" type="button" data-x="valider" data-el="${esc(id)}" data-b="${esc(b.id)}">Valider</button>`}</td></tr>`).join('')}</tbody></table></div>` : '<p class="card small muted">Pas encore de ceinture.</p>'}`;
+    return `<div class="page-h"><h2>Mon passeport des ceintures</h2><p>Toutes ses ceintures réussies, avec leur date et leur score.</p></div>
+${L.length ? `<div class="card passeport tw"><table><thead><tr><th>Ceinture</th><th>Échelle</th><th>Réussie le</th><th>Score</th><th>État</th></tr></thead><tbody>${L.map(b => `<tr><td><div class="belt${b.coul === 'expert' ? ' expert' : ''}" style="--bc:${COULB[b.coul] || 'var(--b-noire)'}"><i></i><span>${esc(b.nom)}</span></div></td><td>${esc((ECH.find(z => z[0] === b.ech) || [, b.ech])[1])}</td><td>${esc(b.s.date || '')}</td><td class="n">${b.s.score != null ? `${b.s.score}/${b.s.total}` : ''}</td><td>${b.s.etat === 'validee' ? `<span class="pill ok">Validée le ${esc(b.s.valide || '')}</span>` : `<span class="pill warn">À faire valider</span> <button class="btn ghost small" type="button" data-x="valider" data-el="${esc(id)}" data-b="${esc(b.id)}">Valider</button>`}</td></tr>`).join('')}</tbody></table></div>` : '<p class="card small muted">Pas encore de ceinture.</p>'}`;
   }
   /* « Mes badges » et « Mon comportement » : lus sur le serveur (badges du Cahier, comportement envoyé par le Cahier) */
   async function espaceDistant(ctx, c, e, quoi) {
@@ -34289,7 +34264,7 @@ ${L.length ? `<div class="card passeport tw"><table><thead><tr><th>Ceinture</th>
 ${notesC}
 ${typeof LABO_MB !== 'undefined' ? LABO_MB.fiche(a, (a.x || {}).etat, 'parties') : ''}
 ${typeof LABO_MB !== 'undefined' ? LABO_MB.fiche(a, (a.x || {}).etat, 'graphiques') : ''}
-<div class="card"><h3>Ceintures</h3>${a.ceintures.length ? `<div class="tw"><table><thead><tr><th>Échelle</th><th>Ceinture</th><th>Réussie le</th><th>Score</th><th>Code</th><th>État</th></tr></thead><tbody>${a.ceintures.slice().sort((p, q) => p.ech.localeCompare(q.ech) || q.rang - p.rang).map(b => `<tr><td>${esc((ECH.find(z => z[0] === b.ech) || [, b.ech])[1])}</td><td>${esc(b.nom)}</td><td>${esc(b.s.date || '')}</td><td class="n">${b.s.score != null ? `${b.s.score}/${b.s.total}` : ''}</td><td>${b.s.code ? `<code>${esc(b.s.code)}</code>` : ''}</td><td>${b.s.etat === 'validee' ? 'validée' + (b.s.valide ? ' le ' + esc(b.s.valide) : '') : `<b>à valider</b> <button class="btn ghost small" type="button" data-x="valider" data-el="${esc(id)}" data-b="${esc(b.id)}">Valider</button>`}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">Pas encore de ceinture.</p>'}</div>
+<div class="card"><h3>Ceintures</h3>${a.ceintures.length ? `<div class="tw"><table><thead><tr><th>Échelle</th><th>Ceinture</th><th>Réussie le</th><th>Score</th><th>État</th></tr></thead><tbody>${a.ceintures.slice().sort((p, q) => p.ech.localeCompare(q.ech) || q.rang - p.rang).map(b => `<tr><td>${esc((ECH.find(z => z[0] === b.ech) || [, b.ech])[1])}</td><td>${esc(b.nom)}</td><td>${esc(b.s.date || '')}</td><td class="n">${b.s.score != null ? `${b.s.score}/${b.s.total}` : ''}</td><td>${b.s.etat === 'validee' ? 'validée' + (b.s.valide ? ' le ' + esc(b.s.valide) : '') : `<b>à valider</b> <button class="btn ghost small" type="button" data-x="valider" data-el="${esc(id)}" data-b="${esc(b.id)}">Valider</button>`}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">Pas encore de ceinture.</p>'}</div>
 <div class="card tw"><h3>Lots de flashcards travaillés</h3>${lots.length ? `<table><thead><tr><th>Lot</th><th>Domaine</th><th>Séries</th><th>Première</th><th>Dernière</th><th>Meilleure</th><th>Temps</th><th>Le</th></tr></thead><tbody>${lots.map(l => `<tr${l.valides ? '' : ' class="tb-exclu"'}><td>${l.suspects ? `<span class="tb-vchip g2" title="${l.suspects} série(s) trop rapide(s), non comptée(s)">${ico('zap', 13)}</span> ` : ''}${esc(l.nom)}</td><td>${esc(NOMDOM[l.dom] || '')}</td><td class="n">${l.valides}${l.suspects ? ` <span class="p-exclu">+${l.suspects}</span>` : ''}</td><td class="n">${l.premier == null ? '–' : l.premier + NNB + '%'}</td><td>${barre(l.dernier, 60)}</td><td class="n">${l.valides ? l.best + NNB + '%' : '–'}</td><td class="n">${l.temps ? duree(l.temps) : '–'}</td><td>${esc(l.date)}</td></tr>`).join('')}</tbody></table>` : '<p class="small muted">Aucun lot terminé.</p>'}</div>
 ${code}
 <div class="card"><h3>Historique</h3><p class="small muted">Tout ce qui a été enregistré, du plus récent au plus ancien (${a.J.length} ligne${a.J.length > 1 ? 's' : ''}).</p>
@@ -34330,7 +34305,7 @@ ${effacerJours(a, id)}`;
         const C = ((x.etat || {}).labo || {}).ceintures || {};
         out.eleves.push({ cl: c.id, classe: c.nom, el: x.el, prenom: e.prenom,
           badges: Object.fromEntries(a.badges.filter(b => b.ok).map(b => [b.id, iso(b.date)])),
-          ceintures: Object.fromEntries(Object.entries(C).filter(([, v]) => v && (v.etat === 'reussie' || v.etat === 'validee')).map(([k, v]) => [k, { etat: v.etat, score: v.score, total: v.total, date: v.date, code: v.code || '', valide: v.valide || '' }])),
+          ceintures: Object.fromEntries(Object.entries(C).filter(([, v]) => v && (v.etat === 'reussie' || v.etat === 'validee')).map(([k, v]) => [k, { etat: v.etat, score: v.score, total: v.total, date: v.date, valide: v.valide || '' }])),
           stats: { temps: Math.round(a.tempsTotal / 60), series: a.valides.length, reussite: a.reussite, derniere: iso(a.derniere) } });
       }
     }
