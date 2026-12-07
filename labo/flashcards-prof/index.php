@@ -40,8 +40,12 @@ if (isset($_GET['reglages'])) {
   catch (Throwable $e) { error_log('fcprof reglages: ' . $e->getMessage()); erreur('Erreur du serveur.', 500); }
 }
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
-  $donne = (string) ($_POST['mdp'] ?? '');
-  if (!hash_equals(hash('sha256', $mdp), hash('sha256', $donne))) { usleep(400000); refus('Mot de passe enseignant incorrect. Connectez-vous d’abord à l’espace professeur, puis cliquez sur « Flashcards (version prof) ».'); }
+  /* même protection que l'espace professeur : 10 essais faux bloquent 15 min (audit 07/12/2026) */
+  define('LABO_SANS_AIGUILLAGE', true);
+  require __DIR__ . '/../api/index.php';
+  $juste = mdpProfJuste((string) ($_POST['mdp'] ?? ''));
+  if ($juste === null) { usleep(400000); refus('Trop d’essais de mot de passe : réessayez dans 15 minutes.', 429); }
+  if (!$juste) { usleep(400000); refus('Mot de passe enseignant incorrect. Connectez-vous d’abord à l’espace professeur, puis cliquez sur « Flashcards (version prof) ».'); }
   $exp = time() + DUREE;
   poser($exp . '.' . signeFc($mdp, $exp), $exp, $chemin);
   header('Location: ' . $chemin, true, 303); exit;
