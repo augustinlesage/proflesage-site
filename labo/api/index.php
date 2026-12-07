@@ -75,8 +75,15 @@ function ajouterJournal(string $cl, string $el, array $evts): void {
 }
 function lireJournal(string $cl, string $el): array {
   $f = chemin("journal/$cl/$el.jsonl"); if (!is_file($f)) return [];
-  $out = []; foreach (file($f, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $l) { $v = json_decode($l, true); if (is_array($v)) $out[] = $v; }
+  $out = []; foreach (file($f, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $l) { $v = json_decode($l, true); if (is_array($v) && is_string($v['ts'] ?? null)) $out[] = evenementPropre($v); }
   return $out;
+}
+/* ligne du journal relue avec les bons types (audit 07/12/2026) : voir typer() */
+function evenementPropre(array $e): array {
+  $e = typer(objA($e), ['ok', 'n', 'sec', 'tot', 'nb', 'best', 'score', 'total', 'lots', 'val'], ['ts', 't', 'id', 'date', 'mode', 'nom', 'etat', 'txt', 'q', 'cls', 'cle', 'quoi', 'valide']);
+  $e = typerNiv($e);
+  if (isset($e['doms'])) { $d = typerDoms($e['doms']); $e['doms'] = is_array($d) ? array_filter($d, 'is_string') ?: new stdClass() : $d; }
+  return $e;
 }
 /* verrou par élève pour les lectures-modifications-écritures */
 function avecVerrou(string $nom, callable $fn) {
@@ -140,6 +147,14 @@ function codeJuste(array $rec, string $cl, string $el, string $code): bool {
   if (!empty($rec['pin'])) { $k = "$cl/$el"; return strpos((string) $rec['pin'], '$') === 0 ? password_verify(secret() . $k . $code, $rec['pin']) : hash_equals((string) $rec['pin'], hash('sha256', secret() . "e/$k" . $code)); }
   $d = codeDefaut($el); return $d !== '' && hash_equals($d, hBilans($el, $code));
 }
+/* Code secret faux : 5 essais, puis blocage. Le blocage double à chaque série de 5 essais faux (10, 20, 40 min, puis 1 h au plus),
+   pour qu'un code de 4 chiffres ne puisse pas être trouvé en essayant toutes les dates de naissance (audit 07/12/2026).
+   Remis à zéro à la première connexion réussie, ou par le professeur (« Code oublié »). */
+function echecCode(array &$rec, float $now): void {
+  $rec['essais'] = ($rec['essais'] ?? 0) + 1;
+  if ($rec['essais'] >= 5) { $rec['blocs'] = (int) ($rec['blocs'] ?? 0) + 1; $rec['bloque'] = $now + min(3600000, 600000 * 2 ** min(6, $rec['blocs'] - 1)); $rec['essais'] = 0; }
+}
+const MSG_BLOQUE = 'Trop d’essais. Réessaie dans %d min ou demande à ton professeur.';
 function lireJeton($t): ?array {
   /* k1 : jetons donnés après le code secret (23/11/2026) ; les jetons plus anciens, donnés sans code, ne servent plus */
   $p = explode('.', (string) $t); if (count($p) !== 6 || $p[0] !== 'k1') return null;
@@ -149,7 +164,70 @@ function lireJeton($t): ?array {
 }
 function etatPropre($e): array {
   $e = is_array($e) ? $e : [];
-  return ['labo' => (isset($e['labo']) && is_array($e['labo'])) ? $e['labo'] : new stdClass(), 'fc' => (isset($e['fc']) && is_array($e['fc'])) ? $e['fc'] : new stdClass()];
+  return ['labo' => (isset($e['labo']) && is_array($e['labo'])) ? typerLabo($e['labo']) : new stdClass(), 'fc' => (isset($e['fc']) && is_array($e['fc'])) ? typerFc($e['fc']) : new stdClass()];
+}
+/* ---------- types des données envoyées par les élèves (audit 07/12/2026) ----------
+   Une progression abimée ou trafiquée (un texte à la place d'un nombre, une liste à la place d'un objet…) faisait planter
+   le tableau de bord de toute la classe. Les champs lus par les pages (nombres, dates, noms) sont remis au bon type,
+   les entrées illisibles sont retirées ; tout le reste est gardé tel quel. Appliqué à l'arrivée et à la lecture. */
+/* Les noms, identifiants et états envoyés par un élève ne peuvent pas contenir de balise : < > " ` sont retirés
+   (un élève qui trafiquait sa progression pouvait faire exécuter du code dans l'espace professeur). Textes libres (t, q, txt) : gardés, échappés à l'affichage. */
+const TEXTES_LIBRES = ['t', 'q', 'txt'];
+function sur(string $s): string { return str_replace(['<', '>', '"', '`'], '', $s); }
+function cleSure($k): bool { $k = (string) $k; return $k !== '' && strlen($k) <= 160 && !preg_match('/[<>"`\x00-\x1f]/', $k); }
+function nbOk($v) { if (is_int($v) || (is_float($v) && is_finite($v))) return $v; if (is_string($v) && is_numeric($v) && strlen($v) < 30) return $v + 0; return null; }
+function typer(array $o, array $nums, array $strs = [], array $bools = []): array {
+  foreach ($nums as $k) if (isset($o[$k])) { $v = nbOk($o[$k]); if ($v === null) unset($o[$k]); else $o[$k] = $v; }
+  foreach ($strs as $k) if (isset($o[$k])) {
+    if (!is_string($o[$k])) { if (is_int($o[$k]) || is_float($o[$k])) $o[$k] = (string) $o[$k]; else { unset($o[$k]); continue; } }
+    if (!in_array($k, TEXTES_LIBRES, true)) $o[$k] = sur($o[$k]);
+  }
+  foreach ($bools as $k) if (isset($o[$k]) && !is_bool($o[$k])) $o[$k] = !empty($o[$k]);
+  return $o;
+}
+/* objet { clé: entrée } : chaque entrée doit être un objet (sinon retirée), puis $f la remet en forme */
+function typerCarte($m, callable $f) {
+  if (!is_array($m)) return new stdClass();
+  if (!$m) return $m;
+  $r = []; foreach (objA($m) as $k => $v) if (is_array($v) && cleSure($k)) $r[$k] = $f(objA($v));
+  return $r ?: new stdClass();
+}
+function typerNombres($m) { if (!is_array($m)) return new stdClass(); if (!$m) return $m; $r = []; foreach (objA($m) as $k => $v) { $x = nbOk($v); if ($x !== null && cleSure($k)) $r[$k] = $x; } return $r ?: new stdClass(); }
+function typerNiv(array $o): array { if (isset($o['niv'])) { if (is_array($o['niv'])) $o['niv'] = array_values(array_map('sur', array_filter($o['niv'], 'is_string'))); else unset($o['niv']); } return $o; }
+function typerDoms($d) { $r = []; foreach (objA($d) as $k => $v) { if (!cleSure($k)) continue; if (is_string($v)) $r[$k] = sur($v); elseif (is_array($v)) { $x = typer(objA($v), ['ok', 'n'], ['status', 'label'], ['avance']);
+  foreach (['decks', 'defi'] as $q) if (isset($x[$q])) $x[$q] = typerListe($x[$q], fn($y) => typer($y, [], ['id', 'nom'])); $r[$k] = $x; } } return $r ?: new stdClass(); }
+function typerListe($l, callable $f): array { $r = []; foreach (is_array($l) ? array_values($l) : [] as $v) if (is_array($v)) $r[] = $f(objA($v)); return $r; }
+function typerFc(array $fc): array {
+  if (array_key_exists('res', $fc)) $fc['res'] = typerCarte($fc['res'], function ($s) {
+    return typerNiv(typer($s, ['ok', 'n', 'sec', 'tot', 'val', 'nb', 'best'], ['date', 'mode', 'nom'])); });
+  if (array_key_exists('test', $fc)) {
+    if (!is_array($fc['test'])) unset($fc['test']);
+    else { $t = typer(objA($fc['test']), [], ['date', 'cls']);
+      if (isset($t['doms'])) $t['doms'] = typerDoms($t['doms']);
+      $fc['test'] = $t; }
+  }
+  return $fc;
+}
+function typerLabo(array $l): array {
+  if (array_key_exists('ceintures', $l)) $l['ceintures'] = typerCarte($l['ceintures'], function ($s) {
+    $s = typer($s, ['score', 'total'], ['etat', 'date', 'valide', 'code', 'nom']);
+    if (isset($s['hist'])) $s['hist'] = typerListe($s['hist'], fn($h) => typer($h, ['sc', 'n', 'r'], ['d']));
+    return $s; });
+  if (array_key_exists('parcours', $l)) {
+    $p = is_array($l['parcours']) ? objA($l['parcours']) : [];
+    if (array_key_exists('prog', $p)) $p['prog'] = typerCarte($p['prog'], fn($s) => typer($s, ['score', 'total'], ['date', 'serie'], ['done']));
+    foreach (['diag', 'sortie'] as $k) if (array_key_exists($k, $p)) $p[$k] = typerCarte($p[$k], fn($s) => typer($s, ['score', 'total', 'ok', 'n'], ['date']));
+    if (array_key_exists('err', $p)) $p['err'] = typerCarte($p['err'], fn($s) => typer($s, ['n'], ['d', 'ex']));
+    if (array_key_exists('textes', $p)) $p['textes'] = typerCarte($p['textes'], fn($s) => typer($s, [], ['t', 'q', 'd']));
+    foreach (['chrono', 'temps'] as $k) if (array_key_exists($k, $p)) $p[$k] = typerNombres($p[$k]);
+    if (array_key_exists('diagH', $p)) $p['diagH'] = typerListe($p['diagH'], fn($h) => typer($h, ['ok', 'n'], ['pid', 'k', 'date']));
+    if (array_key_exists('last', $p) && !is_string($p['last']) && $p['last'] !== null) unset($p['last']); elseif (is_string($p['last'] ?? null)) $p['last'] = sur($p['last']);
+    $l['parcours'] = $p ?: new stdClass();
+  }
+  foreach (['exercices', 'lecons'] as $k) if (array_key_exists($k, $l)) $l[$k] = typerCarte($l[$k], fn($s) => typer($s, ['ok', 'n', 'score', 'total', 'sec'], ['date', 'niveau'], ['done']));
+  if (array_key_exists('tempsC', $l)) $l['tempsC'] = typerNombres($l['tempsC']);
+  if (array_key_exists('calli', $l) && !is_array($l['calli'])) unset($l['calli']);
+  return $l;
 }
 function etatPropreA($e): array { $p = etatPropre($e); return ['labo' => (array) $p['labo'], 'fc' => (array) $p['fc']]; }
 
@@ -270,7 +348,7 @@ function ouvrirSession(array $c, array $e, string $pin, bool $nouveau): array {
       $rec = array_merge($rec, ['bperso' => hBilans($el, $pin), 'pv' => $rec['pv'] ?? 0]);
       ajouterJournal($cl, $el, [['ts' => maintenant(), 't' => 'code', 'quoi' => 'choisi par l’élève']]);
     }
-    $rec['essais'] = 0; $rec['bloque'] = 0; $rec['vu'] = maintenant(); ecrireJ(recRel($cl, $el), $rec);
+    $rec['essais'] = 0; $rec['bloque'] = 0; unset($rec['blocs']); $rec['vu'] = maintenant(); ecrireJ(recRel($cl, $el), $rec);
     return ['jeton' => jeton($cl, $el, (int) ($rec['pv'] ?? 0)), 'etat' => etatPropre($rec['etat'] ?? []), 'prenom' => $e['prenom'], 'classe' => $c['nom'], 'cl' => $cl, 'el' => $el];
   });
 }
@@ -294,11 +372,11 @@ function eleve(string $action, array $body): void {
     if (!$cands) erreur('Cet identifiant n’est pas dans la liste. Tape ton prénom comme ton professeur l’a écrit, ou demande-lui.', 404);
     $homonymes = 'Plusieurs élèves ont cet identifiant. Demande à ton professeur de le rendre unique (il peut ajouter l’initiale de ton nom).';
     if (!avecCode()) { if (count($cands) > 1) erreur($homonymes, 409); [$c, $e] = $cands[0]; repondre(ouvrirSession($c, $e, '', false)); }
-    $now = microtime(true) * 1000; $bons = []; $sans = []; $avec = []; $bloques = 0;
+    $now = microtime(true) * 1000; $bons = []; $sans = []; $avec = []; $bloques = 0; $finBlocage = 0;
     foreach ($cands as [$c, $e]) {
       $rec = lireJ(recRel($c['id'], $e['id'])) ?: [];
       if (codeBilansDe($rec ?: null, $e['id']) === '') { $sans[] = [$c, $e]; continue; }
-      if (($rec['bloque'] ?? 0) > $now) { $bloques++; continue; }
+      if (($rec['bloque'] ?? 0) > $now) { $bloques++; $finBlocage = max($finBlocage, (float) $rec['bloque']); continue; }
       $avec[] = [$c, $e];
       if (codeJuste($rec, $c['id'], $e['id'], $pin)) $bons[] = [$c, $e];
     }
@@ -308,10 +386,10 @@ function eleve(string $action, array $body): void {
     if ($sans && count($cands) > 1) erreur($homonymes, 409);
     foreach ($avec as [$c, $e]) avecVerrou("{$c['id']}-{$e['id']}", function () use ($c, $e, $now) {
       $rel = recRel($c['id'], $e['id']); $rec = lireJ($rel) ?: ['etat' => ['labo' => new stdClass(), 'fc' => new stdClass()], 'cree' => maintenant(), 'pv' => 0];
-      $rec['essais'] = ($rec['essais'] ?? 0) + 1; if ($rec['essais'] >= 5) { $rec['bloque'] = $now + 600000; $rec['essais'] = 0; }
+      echecCode($rec, $now);
       ecrireJ($rel, $rec);
     });
-    if (!$avec && $bloques) erreur('Trop d’essais. Réessaie dans 10 min ou demande à ton professeur.', 429);
+    if (!$avec && $bloques) erreur(sprintf(MSG_BLOQUE, ceil(($finBlocage - $now) / 60000)), 429);
     erreur('Identifiant ou code secret incorrect.', 403);
   }
   if ($action === 'connexion') {
@@ -330,14 +408,13 @@ function eleve(string $action, array $body): void {
         ajouterJournal($cl, $el, [['ts' => maintenant(), 't' => 'code', 'quoi' => 'choisi par l’élève']]);
       } else {
         $rec = $rec ?: ['etat' => ['labo' => new stdClass(), 'fc' => new stdClass()], 'cree' => maintenant(), 'pv' => 0];
-        if (($rec['bloque'] ?? 0) > $now) erreur('Trop d’essais. Réessaie dans ' . ceil(($rec['bloque'] - $now) / 60000) . ' min ou demande à ton professeur.', 429);
+        if (($rec['bloque'] ?? 0) > $now) erreur(sprintf(MSG_BLOQUE, ceil(($rec['bloque'] - $now) / 60000)), 429);
         if (!codeJuste($rec, $cl, $el, $pin)) {
-          $rec['essais'] = ($rec['essais'] ?? 0) + 1;
-          if ($rec['essais'] >= 5) { $rec['bloque'] = $now + 600000; $rec['essais'] = 0; }
+          echecCode($rec, $now);
           if (!empty($rec['etat']) || is_file(chemin(recRel($cl, $el)))) ecrireJ(recRel($cl, $el), $rec);
           erreur('Code secret incorrect.', 403);
         }
-        $rec['essais'] = 0; $rec['bloque'] = 0;
+        $rec['essais'] = 0; $rec['bloque'] = 0; unset($rec['blocs']);
       }
       $rec['vu'] = maintenant(); ecrireJ(recRel($cl, $el), $rec);
       repondre(['jeton' => jeton($cl, $el, (int) ($rec['pv'] ?? 0)), 'etat' => etatPropre($rec['etat'] ?? []), 'prenom' => $e['prenom'], 'classe' => $c['nom']]);
@@ -378,9 +455,9 @@ function eleve(string $action, array $body): void {
     avecVerrou("{$j['cl']}-{$j['el']}", function () use ($j, $ancien, $code) {
       $cl = $j['cl']; $el = $j['el']; $rec = lireJ(recRel($cl, $el)); $now = microtime(true) * 1000;
       if (!$rec || (int) ($rec['pv'] ?? 0) !== $j['pv']) erreur('Session expirée : reconnecte-toi.', 401);
-      if (($rec['bloque'] ?? 0) > $now) erreur('Trop d’essais. Réessaie dans ' . ceil(($rec['bloque'] - $now) / 60000) . ' min ou demande à ton professeur.', 429);
+      if (($rec['bloque'] ?? 0) > $now) erreur(sprintf(MSG_BLOQUE, ceil(($rec['bloque'] - $now) / 60000)), 429);
       if (codeBilansDe($rec, $el) !== '' && !codeJuste($rec, $cl, $el, $ancien)) {
-        $rec['essais'] = ($rec['essais'] ?? 0) + 1; if ($rec['essais'] >= 5) { $rec['bloque'] = $now + 600000; $rec['essais'] = 0; }
+        echecCode($rec, $now);
         ecrireJ(recRel($cl, $el), $rec); erreur('Ton code actuel n’est pas le bon.', 403);
       }
       $rec['bperso'] = hBilans($el, $code); unset($rec['pin']); $rec['essais'] = 0; $rec['bloque'] = 0;
@@ -393,6 +470,7 @@ function eleve(string $action, array $body): void {
     if (!$e) erreur('Élève inconnu.', 404);
     $b = $body['bilan'] ?? null;
     if (!is_array($b) || strlen((string) json_encode($b)) > MAX_BILAN) erreur('Bilan invalide.');
+    $b = bilanPropre($b);
     $ts = (string) (int) round(microtime(true) * 1000);
     ecrireJ("bilans/{$c['id']}/{$e['id']}/$ts.json", ['recu' => maintenant(), 'bilan' => $b]);
     integrerBilan($c['id'], $e['id'], $b, maintenant(), [['ts' => maintenant(), 't' => 'bilan', 'cle' => $ts, 'lots' => count($b['lots'] ?? [])], ['ts' => maintenant(), 't' => 'bilan-integre', 'cle' => $ts, 'import' => 1]]);
@@ -470,7 +548,7 @@ function relecControleClasse(string $cl, string $nom, string $date): int {
 }
 function listeBilans(string $cl, string $el): array {
   $out = [];
-  foreach (glob(chemin("bilans/$cl/$el/*.json")) ?: [] as $f) { $r = json_decode((string) file_get_contents($f), true); if ($r) $out[] = ['cle' => "b/$cl/$el/" . basename($f, '.json'), 'el' => $el, 'recu' => $r['recu'] ?? '', 'bilan' => $r['bilan'] ?? null]; }
+  foreach (glob(chemin("bilans/$cl/$el/*.json")) ?: [] as $f) { $r = json_decode((string) file_get_contents($f), true); if (is_array($r)) $out[] = ['cle' => "b/$cl/$el/" . basename($f, '.json'), 'el' => $el, 'recu' => is_string($r['recu'] ?? null) ? $r['recu'] : '', 'bilan' => is_array($r['bilan'] ?? null) ? bilanPropre($r['bilan']) : null]; }
   return $out;
 }
 
@@ -640,7 +718,7 @@ function prof(string $action, array $body): void {
         repondre(['ok' => true]);
       }
       $r = lireJ(recRel($cl, $el)); if (!$r) erreur('Élève sans progression.', 404);
-      if ($action === 'reinit-code' || $action === 'reinit-bilans') { unset($r['pin'], $r['bperso']); $r['pv'] = ($r['pv'] ?? 0) + 1; $r['essais'] = 0; $r['bloque'] = 0;
+      if ($action === 'reinit-code' || $action === 'reinit-bilans') { unset($r['pin'], $r['bperso']); $r['pv'] = ($r['pv'] ?? 0) + 1; $r['essais'] = 0; $r['bloque'] = 0; unset($r['blocs']);
         ajouterJournal($cl, $el, [['ts' => maintenant(), 't' => 'code', 'quoi' => codeDefaut($el) !== '' ? 'remis par défaut (date de naissance)' : 'remis à zéro']]); }
       else {
         $avant = etatPropreA($r['etat'] ?? []);
@@ -672,8 +750,25 @@ function tsDeFr($d, string $repli): string { return preg_match('/^(\d\d)\/(\d\d)
 /* Un bilan reçu (envoyé par l'élève sans connexion, ou importé) alimente aussi le journal (séries, test) et la progression
    de l'élève, sinon le tableau de bord afficherait « Aucune série terminée ». Sans doublon : une série déjà présente
    (même lot, date, score) n'est pas réécrite. Renvoie le nombre de lignes ajoutées au journal. */
+/* Bilan envoyé depuis les flashcards : lots = [{ id, nom, ok, n, date, sec, tot, mode, val, nb, best, niv }], test = { date, cls, doms }.
+   Remis en forme (audit 07/12/2026) : un bilan abimé ou trafiqué faisait planter le tableau de bord de la classe à chaque ouverture. */
+function bilanPropre(array $b): array {
+  $b = typer(objA($b), [], ['date', 'niveau', 'prenom', 'classe']);
+  if (array_key_exists('lots', $b)) {
+    $L = [];
+    foreach (is_array($b['lots']) ? array_values($b['lots']) : [] as $l) {
+      if (!is_array($l)) continue; $l = objA($l);
+      if (isset($l['id']) && is_int($l['id'])) $l['id'] = (string) $l['id'];
+      if (!is_string($l['id'] ?? null) || !cleSure($l['id'])) continue;
+      $L[] = typerNiv(typer($l, ['ok', 'n', 'pct', 'sec', 'tot', 'val', 'nb', 'best', 'cartes'], ['date', 'mode', 'nom']));
+    }
+    $b['lots'] = $L;
+  }
+  if (array_key_exists('test', $b)) { $t = typerFc(['test' => $b['test']]); if (isset($t['test'])) $b['test'] = $t['test']; else unset($b['test']); }
+  return $b;
+}
 function integrerBilan(string $cl, string $el, array $bilan, string $recu, array $evs = []): int {
-  $recu = $recu ?: maintenant();
+  $recu = $recu ?: maintenant(); $bilan = bilanPropre($bilan);
   return avecVerrou("$cl-$el", function () use ($cl, $el, $bilan, $recu, $evs) {
     $deja = []; foreach (lireJournal($cl, $el) as $e) { $t = $e['t'] ?? '';
       if ($t === 'serie') $deja[($e['id'] ?? '') . '|' . ($e['date'] ?? '') . '|' . ($e['ok'] ?? '') . '|' . ($e['n'] ?? '')] = 1;
@@ -707,7 +802,9 @@ function reparerBilans(string $cl, string $el): void {
   $fs = glob("$f/*.json") ?: []; sort($fs);
   foreach ($fs as $g) { $cle = basename($g, '.json'); if (isset($faits[$cle])) continue;
     $r = json_decode((string) file_get_contents($g), true);
-    if (is_array($r) && is_array($r['bilan'] ?? null)) integrerBilan($cl, $el, $r['bilan'], (string) ($r['recu'] ?? ''), [['ts' => ($r['recu'] ?? '') ?: maintenant(), 't' => 'bilan-integre', 'cle' => $cle, 'import' => 1]]);
+    $recu = is_string($r['recu'] ?? null) ? $r['recu'] : '';
+    try { if (is_array($r) && is_array($r['bilan'] ?? null)) integrerBilan($cl, $el, $r['bilan'], $recu, [['ts' => $recu ?: maintenant(), 't' => 'bilan-integre', 'cle' => $cle, 'import' => 1]]); }
+    catch (Throwable $e) { error_log("labo: bilan illisible $cl/$el/$cle : " . $e->getMessage()); ajouterJournal($cl, $el, [['ts' => maintenant(), 't' => 'bilan-integre', 'cle' => $cle, 'import' => 1, 'illisible' => 1]]); }
   }
 }
 function importer(array $D): void {
@@ -732,8 +829,9 @@ function importer(array $D): void {
     $cl = $b['cl'] ?? ''; $el = $b['el'] ?? ''; $ts = (string) ($b['ts'] ?? '');
     if (!okId($cl) || !okId($el) || !preg_match('/^\d+$/', $ts) || !is_array($b['bilan'] ?? null)) continue;
     $rel = "bilans/$cl/$el/$ts.json"; if (is_file(chemin($rel))) continue;
-    ecrireJ($rel, ['recu' => $b['recu'] ?? '', 'bilan' => $b['bilan']]); $n['bilans']++;
-    $n['journal'] += integrerBilan($cl, $el, $b['bilan'], $b['recu'] ?? '', [['ts' => $b['recu'] ?: maintenant(), 't' => 'bilan', 'cle' => $ts, 'lots' => count($b['bilan']['lots'] ?? []), 'import' => 1], ['ts' => $b['recu'] ?: maintenant(), 't' => 'bilan-integre', 'cle' => $ts, 'import' => 1]]);
+    $recu = is_string($b['recu'] ?? null) ? $b['recu'] : ''; $bb = bilanPropre($b['bilan']);
+    ecrireJ($rel, ['recu' => $recu, 'bilan' => $bb]); $n['bilans']++;
+    $n['journal'] += integrerBilan($cl, $el, $bb, $recu, [['ts' => $recu ?: maintenant(), 't' => 'bilan', 'cle' => $ts, 'lots' => count($bb['lots'] ?? []), 'import' => 1], ['ts' => $recu ?: maintenant(), 't' => 'bilan-integre', 'cle' => $ts, 'import' => 1]]);
   }
   foreach (($D['eleves'] ?? []) as $x) {
     $cl = $x['cl'] ?? ''; $el = $x['el'] ?? ''; if (!okId($cl) || !okId($el)) continue;
@@ -1059,6 +1157,26 @@ function mcpUn(array $q): ?array {
   }
 }
 
+/* Mot de passe enseignant (audit 07/12/2026) : 10 essais faux depuis une même connexion internet bloquent cette connexion 15 min,
+   pour qu'on ne puisse pas essayer des milliers de mots de passe. L'adresse n'est gardée que hachée (illisible), au plus 1 h.
+   Renvoie true (juste), false (faux) ou null (bloqué). */
+function mdpProfJuste(string $donne): ?bool {
+  $mdp = (string) (config()['prof_mdp'] ?? ''); if ($mdp === '') return false;
+  $ok = hash_equals(hash('sha256', $mdp), hash('sha256', $donne));
+  $ip = substr(hash_hmac('sha256', 'ip/' . ($_SERVER['REMOTE_ADDR'] ?? ''), secret()), 0, 20);
+  $f = chemin('essais-prof.json');
+  if ($ok && !is_file($f)) return true;
+  return avecVerrou('essais-prof', function () use ($ok, $ip) {
+    $E = lireJ('essais-prof.json', []); $E = is_array($E) ? $E : []; $now = time(); $avant = $E;
+    foreach ($E as $k => $x) if (!is_array($x) || (int) ($x['t'] ?? 0) < $now - 3600) unset($E[$k]);
+    $x = $E[$ip] ?? ['n' => 0, 't' => $now, 'b' => 0]; $r = $ok;
+    if ((int) ($x['b'] ?? 0) > $now) $r = null;
+    elseif ($ok) unset($E[$ip]);
+    else { $x['n'] = (int) $x['n'] + 1; $x['t'] = $now; if ($x['n'] >= 10) { $x['b'] = $now + 900; $x['n'] = 0; } $E[$ip] = $x; }
+    if ($E !== $avant) { if ($E) ecrireJ('essais-prof.json', $E); else @unlink(chemin('essais-prof.json')); }
+    return $r;
+  });
+}
 /* ---------------------------- aiguillage ---------------------------- */
 function traiter(): void {
   $o = $_SERVER['HTTP_ORIGIN'] ?? '';
@@ -1074,9 +1192,9 @@ function traiter(): void {
   $body = json_decode($brut, true); if (!is_array($body)) $body = [];
   try {
     if (strpos($action, 'prof/') === 0) {
-      $mdp = (string) (config()['prof_mdp'] ?? '');
-      $donne = (string) ($_SERVER['HTTP_X_PROF'] ?? '');
-      if ($mdp === '' || !hash_equals(hash('sha256', $mdp), hash('sha256', $donne))) { usleep(400000); erreur('Mot de passe enseignant incorrect.', 403); }
+      $juste = mdpProfJuste((string) ($_SERVER['HTTP_X_PROF'] ?? ''));
+      if ($juste === null) { usleep(400000); erreur('Trop d’essais de mot de passe : réessayez dans 15 min.', 429); }
+      if (!$juste) { usleep(400000); erreur('Mot de passe enseignant incorrect.', 403); }
       prof(substr($action, 5), $body);
     }
     eleve($action, $body);
