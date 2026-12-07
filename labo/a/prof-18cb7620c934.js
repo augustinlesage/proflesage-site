@@ -552,13 +552,15 @@ const CONSEILS = {
   }
   /* exercices et leçons : par clé, celui qui est terminé, sinon le plus récent */
   function exos(a, b) { const r = Object.assign({}, obj(a)); for (const [k, s] of Object.entries(obj(b))) { const v = r[k]; if (!v || !(obj(v).done && !obj(s).done)) r[k] = s; } return r; }
+  /* progression en cours (07/12/2026) : par clé, la plus récente ; plus de 30 jours : oubliée */
+  function encours(a, b) { const r = {}, lim = Date.now() - 30 * 864e5; for (const m of [obj(a), obj(b)]) for (const [k, v] of Object.entries(m)) { const t = +obj(v).ts || 0; if (t > lim && (!r[k] || (+r[k].ts || 0) <= t)) r[k] = v; } return r; }
   function fusion(A, B) {
     A = obj(A); B = obj(B);
     const la = obj(A.labo), lb = obj(B.labo), fa = obj(A.fc), fb = obj(B.fc);
     const pa = obj(la.parcours), pb = obj(lb.parcours);
     const labo = Object.assign({}, la, lb, {
       ceintures: ceintures(la.ceintures, lb.ceintures),
-      parcours: Object.assign({}, pa, pb, { prog: prog(pa.prog, pb.prog), diag: Object.assign({}, obj(pa.diag), obj(pb.diag)), sortie: Object.assign({}, obj(pa.sortie), obj(pb.sortie)), err: errs(pa.err, pb.err), diagH: diagH(pa.diagH, pb.diagH), chrono: maxi(pa.chrono, pb.chrono), temps: maxi(pa.temps, pb.temps), textes: Object.assign({}, obj(pa.textes), obj(pb.textes)), last: pb.last || pa.last || null })
+      parcours: Object.assign({}, pa, pb, { prog: prog(pa.prog, pb.prog), diag: Object.assign({}, obj(pa.diag), obj(pb.diag)), sortie: Object.assign({}, obj(pa.sortie), obj(pb.sortie)), err: errs(pa.err, pb.err), diagH: diagH(pa.diagH, pb.diagH), chrono: maxi(pa.chrono, pb.chrono), temps: maxi(pa.temps, pb.temps), textes: Object.assign({}, obj(pa.textes), obj(pb.textes)), last: pb.last || pa.last || null, encours: encours(pa.encours, pb.encours) })
     });
     if (la.calli || lb.calli) labo.calli = calli(la.calli, lb.calli);
     if (la.exercices || lb.exercices) labo.exercices = exos(la.exercices, lb.exercices);

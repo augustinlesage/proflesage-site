@@ -975,6 +975,10 @@ html.dys .calli-defi{border-style:solid}
 html.dys .mb-parts{grid-template-columns:minmax(0,1fr)!important}
 .mb-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pc);margin-right:8px;vertical-align:middle}
 .mb-tparts td.n{text-align:right;white-space:nowrap}.mb-tparts td:first-child{border-left:4px solid var(--pc)}
+/* progression en cours reprise (07/12/2026) */
+.n-reprise{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;border-left:4px solid var(--c,var(--acc))}
+.n-reprise p{margin:0}
+.item.n-deja{opacity:.75}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
