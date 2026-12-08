@@ -733,7 +733,7 @@ NPARC.n6 = {
   ADD.P.push({
     id: '6-P2', titre: 'COD, COI, attribut du sujet', sub: 'Remplacer le complément par un pronom pour savoir s’il est direct ou indirect ; reconnaitre l’attribut après un verbe d’état.', notions: ['P07', 'P08'],
     bases: {
-      cours: '<p>Après le verbe, il y a souvent un groupe qui <b>complète</b> le verbe : <i>Je mange <b>une pomme</b>.</i> Pour savoir quel complément c’est, on le <b>remplace par un pronom</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Léa regarde la télé.</i></p><ol><li>Je trouve le verbe : <i>regarde</i>.</li><li>Je remplace <i>la télé</i> par un pronom : <i>Léa <b>la</b> regarde.</i></li><li>Le pronom est <i>le, la, l’</i> ou <i>les</i> : c’est un <em class="fx">COD</em>, complément d’objet <b>direct</b>. Le verbe se construit sans préposition : <i>regarder quelque chose</i>.</li></ol></div><p>Si le pronom est <i>lui</i> ou <i>leur</i> (<i>Léa parle à sa sœur → Léa <b>lui</b> parle</i>), c’est un <em class="fx">COI</em>, complément d’objet <b>indirect</b> : le verbe se construit avec <i>à</i> (<i>parler à quelqu’un</i>).</p><p>Après <i>être, sembler, devenir, paraitre, rester</i>, le groupe dit <b>comment est le sujet</b> : <i>Léa est <b>contente</b>.</i> C’est un <b>attribut du sujet</b>.</p>',
+      cours: '<p>Après le verbe, il y a souvent un groupe qui <b>complète</b> le verbe :</p><p class="ex-ligne"><i>Je <span class="arc"><b>mange</b> <b>une pomme</b></span>.</i></p><ul class="fl-puces"><li><p>Pour savoir quel complément c’est, on le <b>remplace par un pronom</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Léa regarde la télé.</i></p><ol><li>Je trouve le verbe : <i>regarde</i>.</li><li>Je remplace <i>la télé</i> par un pronom : <i>Léa <b>la</b> regarde.</i></li><li>Le pronom est <i>le, la, l’</i> ou <i>les</i> : c’est un <em class="fx">COD</em>, complément d’objet <b>direct</b>. Le verbe se construit sans préposition : <i>regarder quelque chose</i>.</li></ol></div></li><li><p>Si le pronom est <i>lui</i> ou <i>leur</i>, c’est un <em class="fx">COI</em>, complément d’objet <b>indirect</b> :</p><p class="ex-ligne"><i>Léa parle à sa sœur → Léa <b>lui</b> parle.</i></p><p>Le verbe se construit avec <i>à</i> : <i>parler à quelqu’un</i>.</p></li><li><p>Après <i>être, sembler, devenir, paraitre, rester</i>, le groupe dit <b>comment est le sujet</b> :</p><p class="ex-ligne"><i>Léa est <b>contente</b>.</i></p><p>C’est un <b>attribut du sujet</b>.</p></li></ul>',
       items: [
         ['<i>Tom lit un livre.</i> On remplace <i>un livre</i> par un pronom :', 'Tom le lit.', '<i>un livre</i> devient <i>le</i> : c’est un complément direct, un COD.', ['Tom le lit.', 'Tom lui lit.'], 'pronom-compl'],
         ['<i>Il écrit une lettre.</i> Le groupe <i>une lettre</i> est :', 'COD', '<i>Il <b>l’</b>écrit.</i> Le pronom <i>l’</i> remplace un complément direct.', ['COD', 'COI'], 'cod-coi'],
@@ -11743,7 +11743,7 @@ window.DIAG_VAR = {
   };
   Object.keys(TRI).forEach(function (id) {
     const s = ETAPES[id], d = TRI[id]; if (!s) return;
-    s.manip = [{ kind: 'trier', titre: 'Trier un corpus', consigne: 'Touche un élément, puis touche sa colonne (ou fais-le glisser). Quand tout est rangé, valide, puis dis quel critère tu as utilisé.', cols: d.cols, err: errDe(s), items: [{ q: d.q, c: d.c, crit: d.crit, x: d.x }] }].concat(s.manip || []);
+    s.manip = [{ kind: 'trier', titre: 'Trier un corpus', info: 'Touche un élément, puis touche sa colonne (ou fais-le glisser). Quand tout est rangé, valide, puis dis quel critère tu as utilisé.', cols: d.cols, err: errDe(s), items: [{ q: d.q, c: d.c, crit: d.crit, x: d.x }] }].concat(s.manip || []);
   });
 
   /* ---------- 2. Manipuler librement : g = groupes ; s, d, r = phrases justes obtenues ([phrase, false] : obtenue mais fausse) ---------- */
@@ -11814,15 +11814,15 @@ window.DIAG_VAR = {
     const s = ETAPES[id], d = MANIP[id], e = EXPL[id]; if (!s) return;
     const err = errDe(s);
     const items = d.items.map(function (x) { return Object.assign({ fin: '.', p: x.g.map(function (g) { return g.t; }).join(' ') + '.' }, x); });
-    s.manip = (s.manip || []).concat([{ kind: 'manipuler', titre: 'Manipuler librement', consigne: 'Supprime, déplace ou remplace un groupe, puis juge la phrase obtenue. Les manipulations t’aident à répondre.', pron: d.pron, err: err, items: items }]);
+    s.manip = (s.manip || []).concat([{ kind: 'manipuler', titre: 'Manipuler librement', info: 'Supprime, déplace ou remplace un groupe, puis juge la phrase obtenue. Les manipulations t’aident à répondre.', pron: d.pron, err: err, items: items }]);
     if (!e) return;
-    s.manip.push({ kind: 'explique', titre: 'J’explique', consigne: 'Construis ton explication en trois temps : la manipulation, ce que devient la phrase, ta conclusion.', manips: e.manips, err: err, items: e.items });
+    s.manip.push({ kind: 'explique', titre: 'J’explique', info: 'Construis ton explication en trois temps : la manipulation, ce que devient la phrase, ta conclusion.', manips: e.manips, err: err, items: e.items });
     s.defi = (s.defi || []).concat([{ kind: 'explique', libre: true, titre: 'J’explique par écrit', consigne: 'Écris ton explication avec tes mots. Elle est envoyée à ton professeur.', err: err, items: [Object.assign({ libre: true, amorce: AMORCE, crit: CRIT }, e.libre)] }]);
   });
 
   /* ---------- 4. Manipulation pas à pas dans les bases (modèle sur 6-P2, à valider avant les autres étapes) ---------- */
   const s62 = ETAPES['6-P2'];
-  if (s62 && s62.bases) s62.bases.guide = [{ kind: 'guide', titre: 'Je manipule pas à pas', consigne: 'Une chose à la fois. Le coup de pouce disparait peu à peu : à la fin, tu fais seul.', err: 'cod-coi', items: [
+  if (s62 && s62.bases) s62.bases.guide = [{ kind: 'guide', titre: 'Je manipule pas à pas', info: 'Une chose à la fois. Le coup de pouce disparait peu à peu : à la fin, tu fais seul.', err: 'cod-coi', items: [
     { p: 'Tom lit **un roman**.', essais: [['le', 'Tom le lit.'], ['lui', 'Tom lui lit.']], pas: [
       { q: 'Trouve le verbe conjugué.', o: ['Tom', 'lit', 'roman'], r: 'lit', aide: 'Le verbe change quand on change le temps : hier, Tom <b>lisait</b>.' },
       { q: 'Touche « Essayer » pour remplacer le groupe en gras par <i>le</i>, puis par <i>lui</i>. Quelle phrase est correcte ?', o: ['Tom le lit.', 'Tom lui lit.'], r: 'Tom le lit.', aide: 'Lis les deux phrases à voix basse. Une seule se dit en français.' },

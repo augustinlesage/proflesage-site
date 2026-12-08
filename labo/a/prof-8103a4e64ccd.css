@@ -1030,6 +1030,15 @@ html.dys .surl,html.dys .g-phr i.phr{background:none;text-decoration:underline;t
 .plume{display:inline-flex;align-items:center;color:var(--m,var(--icon));margin-left:6px;vertical-align:-2px}
 .gamme-ok{display:flex;align-items:center;gap:4px;margin:0 0 10px;font-size:.92rem;color:var(--ink)}
 .gamme-ok .plume{margin:0 4px 0 0}
+/* relecture L2 (08/12/2026) : exemple seul sur sa ligne, flèche courbe du verbe vers son complément, puces → pour hiérarchiser */
+.card p.ex-ligne,p.ex-ligne{margin:4px 0 12px 1.2em}
+.arc{position:relative;display:inline-block;padding-top:.85em}
+.arc::before{content:"";position:absolute;left:1.4em;right:2.6em;top:.2em;height:.65em;border:2px solid var(--m,var(--brick));border-bottom:0;border-radius:.7em .7em 0 0}
+.arc::after{content:"";position:absolute;right:calc(2.6em - 5px);top:.78em;border:5px solid transparent;border-top:7px solid var(--m,var(--brick));border-bottom:0}
+ul.fl-puces{list-style:none;padding-left:0;margin:10px 0}
+ul.fl-puces>li{position:relative;padding-left:1.6em;margin:0 0 12px}
+ul.fl-puces>li::before{content:"→";position:absolute;left:0;top:0;color:var(--m,var(--brick));font-weight:700}
+ul.fl-puces>li>p{margin:0 0 6px}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
