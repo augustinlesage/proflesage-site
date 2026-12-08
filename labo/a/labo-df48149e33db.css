@@ -256,7 +256,10 @@ html.dys .lot-tile{border:2px solid var(--line);border-radius:10px}
 .role-t{font-size:.7rem;padding:1px 7px;border-radius:999px;background:var(--brick-soft);color:var(--brick);font-weight:700;white-space:nowrap}
 .role-t.verif{background:var(--sage-soft);color:var(--muted)}
 .role-t.encours{background:transparent;border:1px solid currentColor;color:var(--c,var(--acc))}
-.plan-prog{margin:12px 0 0}.plan-prog .n-d-barre{max-width:420px;height:8px;border-radius:4px}
+.fin-parcours.verrou .btn{opacity:.45;cursor:not-allowed;pointer-events:none}
+.plan-prog{margin:20px 0 0}.plan-prog .n-d-barre{max-width:420px;height:8px;border-radius:4px}
+/* dégradé orange → vert sur toute la longueur de la barre : la partie remplie montre la couleur atteinte (Augustin, 08/12/2026) */
+.plan-prog .n-d-barre>span{background:linear-gradient(90deg,#e0702a,#d1aa15 50%,#3b9a5a);background-repeat:no-repeat}
 .role-t.fac{background:transparent;border:1px dashed var(--line);color:var(--muted);font-weight:500}
 .side-plan .role-t{flex:none;align-self:flex-start;line-height:1.5}
 
