@@ -1012,6 +1012,9 @@ html.dys .surl,html.dys .g-phr i.phr{background:none;text-decoration:underline;t
 .n-ret b,.n-ret .notion,.cours .notion{color:var(--m,var(--icon))}
 .n-ret i b{color:inherit}
 .g-fb{width:fit-content;max-width:100%}
+.plume{display:inline-flex;align-items:center;color:var(--m,var(--icon));margin-left:6px;vertical-align:-2px}
+.gamme-ok{display:flex;align-items:center;gap:4px;margin:0 0 10px;font-size:.92rem;color:var(--ink)}
+.gamme-ok .plume{margin:0 4px 0 0}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
