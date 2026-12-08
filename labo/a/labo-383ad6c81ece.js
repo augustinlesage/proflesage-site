@@ -33446,7 +33446,7 @@ const LABO = (function () {
     <div class="plan">${groupes(pid, 'h2').map(g => `${g.avant}<section class="mod ${g.cl}"><h3>${g.num ? `<span class="tnum">${g.num}</span>` : g.dot ? '<span class="mdot"></span>' : ''}${esc(g.titre)}</h3><ol>${g.ix.map(k => {
       const s = f[k].s, pr = P.prog[key(pid, s)];
       const ok = pr && pr.done ? '✓ ' + etoiles(pr.score, pr.total) : '';
-      return `<li><a class="stp" href="#etape-${pid}-${k}"><span class="t"><b>${nb(s.titre)}</b><span>${g.num ? pastille(pid, k) + ' ' : ''}${nb(s.sub || '')}</span></span><span class="s">${roleHTML(r, s)}${ok}</span></a></li>`;
+      return `<li><a class="stp" href="#etape-${pid}-${k}"><span class="t"><b>${nb(s.titre)}</b><span>${g.num ? pastille(pid, k) + ' ' : ''}${nb(s.sub || '')}</span></span><span class="s">${roleHTML(r, s)}${ok}${plume(pid, s)}</span></a></li>`;
     }).join('')}</ol></section>`).join('')}</div>
     ${p.sortie ? (() => { /* 30/11/2026 (Augustin) : l’examen de fin de parcours dans son propre cartouche, en bas du plan */
       const so = P.sortie && P.sortie[pid];
@@ -33551,7 +33551,8 @@ const LABO = (function () {
     /* lot D3 : texte support du module (m.texte) et gamme d’écriture en fin d’étape (s.gamme, non notée, lue par l’enseignant) */
     /* texte du module : seulement dans la gamme d’écriture, qui s’appuie dessus (retour d’Augustin, 29/11/2026) */
     const tx = m.texte && s.gamme ? `<details class="n-texte" open><summary><b>Le texte</b><span class="small muted">${nb(m.texte.titre)}</span></summary><div class="cours n-texte-c">${EC}${nb(m.texte.html)}<p class="small muted n-texte-s">${nb(m.texte.source)}</p></div></details>` : '';
-    const gm = s.gamme ? exo(Object.assign({ kind: 'explique', libre: true, titre: s.gamme.titre || 'J’écris', consigne: 'Une courte production pour utiliser ce que tu as appris. Elle est envoyée à ton professeur.' }, { items: [Object.assign({ libre: true, gamme: true }, s.gamme)] }), 'gamme', 'w0') : '';
+    const gv = s.gamme ? gammeOK(pid, s) : null;
+    const gm = s.gamme ? (gv ? `<p class="gamme-ok"><span class="plume">${PLUME}</span> Ton professeur a validé ta gamme le ${esc(gv)}${NB}: une plume de plus${NB}!</p>` : '') + exo(Object.assign({ kind: 'explique', libre: true, titre: s.gamme.titre || 'J’écris', consigne: 'Une courte production pour utiliser ce que tu as appris. Elle est envoyée à ton professeur.' }, { items: [Object.assign({ libre: true, gamme: true }, s.gamme)] }), 'gamme', 'w0') : '';
     /* deux couches pour les classes hétérogènes : reprendre les bases du cycle 3 / aller plus loin */
     const role = r && r[s.id];
     const bases = s.bases ? `<details class="card n-couche n-bases"${ch === 'bases' ? ' open' : ''}><summary><b>Je reprends les bases</b><span class="small muted">${ch === 'bases' ? 'ton chemin commence ici' : 'si tu penses en avoir besoin'}</span></summary><div class="exo-h"><span class="no">Connaissances</span><h3>Je relis la leçon</h3></div><div class="cours cours-bases">${EC}${pasAPas(surligner(nb(s.bases.cours)))}</div>${(s.bases.guide || []).map((g, gi) => exo(g, 'bases', 'g' + gi)).join('')}${exo({ kind: 'choice', titre: 'Je vérifie que j’ai compris', info: 'Des questions très simples, une chose à la fois.', items: s.bases.items }, 'bases', 'b0')}</details>` : '';
@@ -33560,7 +33561,7 @@ const LABO = (function () {
     const ap = (AP[pid] || {})[s.id] || {};
     const loin = `<div class="conseils">${['c', 'd'].filter(c => ap[c]).map(c => `<a href="#serie-${pid}-${i}-${c}"><span>Série ${SERIE_T[c][0].toLowerCase()} · ${nItems(ap[c])} questions</span><span class="tag conseil">Approfondissement</span></a>`).join('')}${lots.map(d => `<a href="${LABO.lienLot(d.id)}"><span>${esc(d.nom)}</span><span class="tag conseil">Flashcards</span></a>`).join('')}<a href="#ceintures"><span>Passer la ceinture de ce domaine</span><span class="tag">Ceinture</span></a><a href="#memos"><span>Relire les mémos</span><span class="tag">Mémos</span></a></div>`;
     const F = flat(pid);
-    const side = `<div class="card side-plan${NP[pid].fle ? ' carte-fle' : ''}"><b>${esc(NP[pid].titre)}</b>${groupes(pid, 'div').map(g => `${g.avant}<div class="mh ${g.cl}">${g.num ? `<span class="tnum">${g.num}</span>` : '<span class="mdot"></span>'}${esc(g.titre)}</div>${g.ix.map(k => { const ss = F[k].s, pr = P.prog[key(pid, ss)], dd = domDe(F[k].m, ss); return `<a href="#etape-${pid}-${k}" class="${k === i ? 'cur' : ''}${g.num ? ' m-' + DOM[dd][1] : ''}">${g.num ? '<span class="mdot" title="' + esc(DOM[dd][0]) + '"></span>' : ''}<span class="st">${nb(ss.titre)}</span>${pr && pr.done ? '<span class="ok">✓</span>' : r && r[ss.id] === 'travail' ? '<span class="role-t">!</span>' : ''}</a>`; }).join('')}`).join('')}</div>`;
+    const side = `<div class="card side-plan${NP[pid].fle ? ' carte-fle' : ''}"><b>${esc(NP[pid].titre)}</b>${groupes(pid, 'div').map(g => `${g.avant}<div class="mh ${g.cl}">${g.num ? `<span class="tnum">${g.num}</span>` : '<span class="mdot"></span>'}${esc(g.titre)}</div>${g.ix.map(k => { const ss = F[k].s, pr = P.prog[key(pid, ss)], dd = domDe(F[k].m, ss); return `<a href="#etape-${pid}-${k}" class="${k === i ? 'cur' : ''}${g.num ? ' m-' + DOM[dd][1] : ''}">${g.num ? '<span class="mdot" title="' + esc(DOM[dd][0]) + '"></span>' : ''}<span class="st">${nb(ss.titre)}</span>${plume(pid, ss)}${pr && pr.done ? '<span class="ok">✓</span>' : r && r[ss.id] === 'travail' ? '<span class="role-t">!</span>' : ''}</a>`; }).join('')}`).join('')}</div>`;
     const dm = domDe(m, s);
     return `${crumbs(`<a href="#parcours-${pid}">${esc(NP[pid].titre)}</a>`, DOM[dm][0])}
     <div class="layout-step"><div class="n-step m-${DOM[dm][1]}">
@@ -33588,6 +33589,10 @@ const LABO = (function () {
   const aide = (t, item) => { const C = T && T[t]; if (!C || item.dataset.aideOk) return; item.dataset.aideOk = 1; C.aide = (C.aide || 0) + 1; (C.aides = C.aides || []).push(item.dataset.k); retenirEtape(); if (t === 'main' && C.n === C.total) terminer(); /* résultat déjà affiché : on le met à jour */ };
 
   /* relecture d’Augustin (07/12/2026) : les consignes de méthode vont dans un (i) à côté du titre, sans lecture à voix haute */
+  /* plume : gamme d'écriture validée par le professeur (07/12/2026, window.LABO_GAMMES rempli par serveur/sync.js) */
+  const gammeOK = (pid, s) => ((window.LABO_GAMMES || {})[pid + ':' + s.id + ':w0']) || null;
+  const PLUME = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg>`;
+  const plume = (pid, s) => { const d = gammeOK(pid, s); return d ? `<span class="plume" title="Gamme d’écriture validée par ton professeur le ${esc(d)}" role="img" aria-label="Gamme d’écriture validée">${PLUME}</span>` : ''; };
   const infoHTML = t => `<span class="info" tabindex="0" role="note" aria-label="${esc(String(t).replace(/<[^>]+>/g, ''))}">i<span class="info-b">${nb(t)}</span></span>`;
   /* un exercice ; t = 'main' ou 'rappel' (compté à part) ; id = identifiant dans l’étape */
   function exo(e, t, id) {
@@ -35359,7 +35364,7 @@ window.LABO_API='/labo/api';
    Toute modification du catalogue se reporte dans le Cahier (LAB_BADGES, LB_TROPHEES).
    ==================================================================== */
 const LABO_BADGES = (function () {
-  const ICO = {"check": "<path d=\"M20 6 9 17l-5-5\"/>", "library": "<path d=\"m16 6 4 14\" /> <path d=\"M12 6v14\" /> <path d=\"M8 8v12\" /> <path d=\"M4 4v16\" />", "list-checks": "<path d=\"M13 5h8\"/> <path d=\"M13 12h8\"/> <path d=\"M13 19h8\"/> <path d=\"m3 17 2 2 4-4\"/> <path d=\"m3 7 2 2 4-4\"/>", "flame": "<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M12 6v6l4 2\"/>", "hourglass": "<path d=\"M5 22h14\"/> <path d=\"M5 2h14\"/> <path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\"/> <path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\"/>", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>", "feather": "<path d=\"M14.086 18.412A2 2 0 0112.67 19H5v-7.672a2 2 0 01.586-1.414L11.75 3.75a6 6 0 118.49 8.49z\"/> <path d=\"M16 8 2 22\"/> <path d=\"M17.488 15H9\"/>", "sprout": "<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\"/> <path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\"/> <path d=\"M5 21h14\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"/>", "award": "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/> <circle cx=\"12\" cy=\"8\" r=\"6\"/>", "gem": "<path d=\"M10.5 3 8 9l4 13 4-13-2.5-6\"/> <path d=\"M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z\"/> <path d=\"M2 9h20\"/>", "rainbow": "<path d=\"M22 17a10 10 0 0 0-20 0\"/> <path d=\"M6 17a6 6 0 0 1 12 0\"/> <path d=\"M10 17a2 2 0 0 1 4 0\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <circle cx=\"12\" cy=\"12\" r=\"6\"/> <circle cx=\"12\" cy=\"12\" r=\"2\"/>", "rocket": "<path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\"/> <path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09\"/> <path d=\"M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z\"/> <path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05\"/>", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/> <path d=\"m9 12 2 2 4-4\"/>", "mountain": "<path d=\"m8 3 4 8 5-5 5 15H2L8 3z\"/>", "trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\"/> <path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\"/> <path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\"/> <path d=\"M4 22h16\"/> <path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/> <path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\"/>", "crown": "<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\"/> <path d=\"M5 21h14\"/>", "footprints": "<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\"/> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\"/> <path d=\"M16 17h4\"/> <path d=\"M4 13h4\"/>", "milestone": "<path d=\"M12 13v8\"/> <path d=\"M12 3v3\"/> <path d=\"M18.172 6a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z\"/>", "map": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"/> <path d=\"M15 5.764v15\"/> <path d=\"M9 3.236v15\"/>", "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/> <path d=\"M22 10v6\"/> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>", "trending-up": "<path d=\"M16 7h6v6\"/> <path d=\"m22 7-8.5 8.5-5-5L2 17\"/>", "dumbbell": "<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\"/> <path d=\"m2.5 21.5 1.4-1.4\"/> <path d=\"m20.1 3.9 1.4-1.4\"/> <path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\"/> <path d=\"m9.6 14.4 4.8-4.8\"/>", "zap": "<path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\"/>"};
+  const ICO = {"pen-line": "<path d=\"M13 21h8\"/> <path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "library": "<path d=\"m16 6 4 14\" /> <path d=\"M12 6v14\" /> <path d=\"M8 8v12\" /> <path d=\"M4 4v16\" />", "list-checks": "<path d=\"M13 5h8\"/> <path d=\"M13 12h8\"/> <path d=\"M13 19h8\"/> <path d=\"m3 17 2 2 4-4\"/> <path d=\"m3 7 2 2 4-4\"/>", "flame": "<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M12 6v6l4 2\"/>", "hourglass": "<path d=\"M5 22h14\"/> <path d=\"M5 2h14\"/> <path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\"/> <path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\"/>", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>", "feather": "<path d=\"M14.086 18.412A2 2 0 0112.67 19H5v-7.672a2 2 0 01.586-1.414L11.75 3.75a6 6 0 118.49 8.49z\"/> <path d=\"M16 8 2 22\"/> <path d=\"M17.488 15H9\"/>", "sprout": "<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\"/> <path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\"/> <path d=\"M5 21h14\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"/>", "award": "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/> <circle cx=\"12\" cy=\"8\" r=\"6\"/>", "gem": "<path d=\"M10.5 3 8 9l4 13 4-13-2.5-6\"/> <path d=\"M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z\"/> <path d=\"M2 9h20\"/>", "rainbow": "<path d=\"M22 17a10 10 0 0 0-20 0\"/> <path d=\"M6 17a6 6 0 0 1 12 0\"/> <path d=\"M10 17a2 2 0 0 1 4 0\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <circle cx=\"12\" cy=\"12\" r=\"6\"/> <circle cx=\"12\" cy=\"12\" r=\"2\"/>", "rocket": "<path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\"/> <path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09\"/> <path d=\"M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z\"/> <path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05\"/>", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/> <path d=\"m9 12 2 2 4-4\"/>", "mountain": "<path d=\"m8 3 4 8 5-5 5 15H2L8 3z\"/>", "trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\"/> <path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\"/> <path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\"/> <path d=\"M4 22h16\"/> <path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/> <path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\"/>", "crown": "<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\"/> <path d=\"M5 21h14\"/>", "footprints": "<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\"/> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\"/> <path d=\"M16 17h4\"/> <path d=\"M4 13h4\"/>", "milestone": "<path d=\"M12 13v8\"/> <path d=\"M12 3v3\"/> <path d=\"M18.172 6a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z\"/>", "map": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"/> <path d=\"M15 5.764v15\"/> <path d=\"M9 3.236v15\"/>", "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/> <path d=\"M22 10v6\"/> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>", "trending-up": "<path d=\"M16 7h6v6\"/> <path d=\"m22 7-8.5 8.5-5-5L2 17\"/>", "dumbbell": "<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\"/> <path d=\"m2.5 21.5 1.4-1.4\"/> <path d=\"m20.1 3.9 1.4-1.4\"/> <path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\"/> <path d=\"m9.6 14.4 4.8-4.8\"/>", "zap": "<path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\"/>"};
   const BG_COUL = { // [clair, face, bord, encre] : copie du Cahier
     or: ["#fff1c2", "#f4c95a", "#c98d14", "#6b4300"], argent: ["#f4f6f9", "#cfd5de", "#8c96a5", "#3a414d"], bronze: ["#ffe4cc", "#eeaa72", "#b86a2c", "#5c2e0c"],
     rouge: ["#ffe0da", "#f59484", "#d14b38", "#6e1b10"], orange: ["#ffe8d2", "#f9a866", "#e0702a", "#6b3005"], jaune: ["#fff6c6", "#f6d955", "#d1aa15", "#5a4600"],
@@ -35388,7 +35393,8 @@ const LABO_BADGES = (function () {
     ["lp-examen", "Examen réussi", "Réussir l’examen de fin de parcours à 80 % ou plus", "graduation-cap", "etoile", "or"],
     ["lp-progres", "Belle progression", "Gagner 20 points entre le diagnostic d’entrée et l’examen de fin de parcours", "trending-up", "losange", "violet"],
     ["lp-conso", "Consolidation", "Terminer 5 séries de consolidation de l’Approfondissement", "dumbbell", "carre", "orange"],
-    ["lp-defi", "Défi relevé", "Réussir un défi de l’Approfondissement à 80 % ou plus", "zap", "etoile", "rouge"]
+    ["lp-defi", "Défi relevé", "Réussir un défi de l’Approfondissement à 80 % ou plus", "zap", "etoile", "rouge"],
+    ["lp-gammes", "Cinq gammes", "Faire valider 5 gammes d’écriture par le professeur", "pen-line", "bouclier", "rose"]
   ].map(([id, lib, desc, ic, forme, coul]) => ({ id, lib, desc, ic, forme, coul, cat: "Parcours" }));
   const LB = [
     ["lb-1", "Première ceinture", "Obtenir une première ceinture du Laboratoire", "award", "cercle", "bronze"],
@@ -35455,12 +35461,13 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
      chrono : événements dans l'ordre { d: Date, t: secondes comptées, serie: {id, pct, n, mode} | null }
      ceintures : [{ id, ech, niv, coul, s: {score, total, date dd/MM/yyyy} }], niv : niveau de la classe ('6'…'3')
      test : date (Date) de l’ancien test de positionnement des flashcards, ou null (il garde « Positionné » à ceux qui l’ont eu) ;
-     P : S.parcours de l’élève (diag, sortie, prog, diagH), REF : LABO_BILANS.ref() (étapes et réponses de chaque parcours).
+     P : S.parcours de l’élève (diag, sortie, prog, diagH), REF : LABO_BILANS.ref() (étapes et réponses de chaque parcours),
+     G : gammes d’écriture validées par le professeur { id: date dd/MM/yyyy } (5 → « Cinq gammes »).
      Résultat : { id: Date } (badges obtenus seulement) */
   const deFr = s => { const m = /^(\d\d)\/(\d\d)\/(\d{4})/.exec(s || ''); return m ? new Date(+m[3], +m[2] - 1, +m[1], 12) : null; };
   const cle = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const COUL = ['blanche', 'jaune', 'orange', 'verte', 'bleue', 'marron', 'noire'];
-  function dates(chrono, ceintures, niv, test, P, REF) {
+  function dates(chrono, ceintures, niv, test, P, REF, G) {
     const R = {}, pose = (id, d) => { if (!R[id] && d) R[id] = d; };
     const lots = new Set(), jours = new Set(), sem = new Set(), bas = {};
     let temps = 0, ecrites = 0;
@@ -35479,6 +35486,8 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
       if (s.pct < 60) bas[s.id] = true; else if (s.pct >= 80 && bas[s.id]) pose('lab-progres', e.d);
     }
     pose('lab-test', test);
+    const GD = Object.values(G && typeof G === 'object' ? G : {}).map(deFr).filter(Boolean).sort((a, b) => a - b);
+    if (GD.length >= 5) pose('lp-gammes', GD[4]);
     const BP = parcours(P, REF); for (const id in BP) if (!R[id] || BP[id] < R[id]) R[id] = BP[id];
     const C = ceintures.map(c => Object.assign({ d: deFr(c.s.date) || new Date() }, c)).sort((a, b) => a.d - b.d);
     const par = {}, nc = +niv || 0;
@@ -35978,7 +35987,7 @@ const LABO_TDB = (function () {
     const exercices = J.filter(e => e.t === 'exercice').length, lecons = J.filter(e => e.t === 'lecon').length;
     /* badges : même catalogue et mêmes médailles que le Cahier de suivi (badges.js), avec la date d'obtention */
     const t1 = tests.length ? new Date(tests[0].ts) : (test && test.date ? deFr(test.date) : null);
-    const DBB = LABO_BADGES.dates(chrono, ceintures, ctx.niv, t1, (etat.labo || {}).parcours, typeof LABO_BILANS !== 'undefined' ? LABO_BILANS.ref() : null);
+    const DBB = LABO_BADGES.dates(chrono, ceintures, ctx.niv, t1, (etat.labo || {}).parcours, typeof LABO_BILANS !== 'undefined' ? LABO_BILANS.ref() : null, x.gammes);
     const B = LABO_BADGES.TOUS.map(b => Object.assign({}, b, { ok: !!DBB[b.id], date: DBB[b.id] || null, aide: b.desc, nom: b.lib }));
     /* note proposée : même calcul que les bilans, à partir de la progression enregistrée et des bilans reçus */
     let k = null;
@@ -36007,10 +36016,15 @@ const LABO_TDB = (function () {
     if (valides.length >= 5 && hon / valides.length >= 0.7) V.push([1, 'info', `Surtout «${NNB}sur l’honneur${NNB}» (${hon} séries sur ${valides.length})`]);
     if (series.length && cible && temps7 < cible * 60 / 3 && jSans != null && jSans < 7) V.push([1, 'clock', `Peu de temps cette semaine (${duree(temps7)})`]);
     const aValider = ceintures.filter(c => c.s.etat === 'reussie');
+    /* gammes d'écriture envoyées (dernier texte de chaque gamme) et validées par le professeur (07/12/2026) */
+    const GV = x.gammes || {}, GM = {};
+    for (const e of J) if (e.t === 'explique' && /:w\d+$/.test(e.id || '')) GM[e.id] = e;
+    const gammes = Object.values(GM).map(e => ({ id: e.id, txt: e.txt || '', q: e.q || '', ts: e.ts, valide: GV[e.id] || null }));
+    const gammesAV = gammes.filter(g => !g.valide);
     if (aValider.length) V.push([0, 'award', `${aValider.length} ceinture${aValider.length > 1 ? 's' : ''} à valider`]);
     V.sort((a, b) => b[0] - a[0]);
     return { chrono, x, J, series, valides, reussite, tendance, derniere, tempsTotal, tempsParcours, tempsCeintures, temps7, series7, jours: jours.size, tempsJour, lots, doms, testDoms, tests, test,
-      ceintures, hautes, etapes, exercices, lecons, badges: B, k, V, aValider };
+      ceintures, hautes, etapes, exercices, lecons, badges: B, k, V, aValider, gammes, gammesAV };
   }
 
   /* ---------- petits éléments graphiques ---------- */
@@ -36168,14 +36182,18 @@ ${seuls.length ? `<ul class="tb-envois">${seuls.map(([id, f]) => `<li><span><b>$
     for (const x of L) if (x.a && x.a.testDoms) for (const [d, st] of Object.entries(x.a.testDoms)) { const o = domTest[d] = domTest[d] || { solide: 0, consolider: 0, travailler: 0 }; if (o[st] != null) o[st]++; }
     const AV = L.flatMap(x => x.a ? x.a.aValider.map(v => ({ e: x.e, v })) : []).sort((p, q) => (q.v.s.date || '').split('/').reverse().join('').localeCompare((p.v.s.date || '').split('/').reverse().join('')));
     const EN = envoisRecents(L, noms), MAXE = 12;
+    const GA = L.flatMap(x => x.a ? x.a.gammesAV.map(g => ({ e: x.e, g })) : []).sort((p, q) => (q.g.ts || '').localeCompare(p.g.ts || ''));
+    const etapeNom = id => { const m = /^([^:]+):([^:]+)/.exec(id || ''), p = ((window.LABO_BILANS_REF || {}).p || {})[m && m[1]] || {}, s = (p.s || []).find(y => y.id === (m && m[2])); return s ? s.t : (m ? m[2] : id); };
     const [SE, RG] = await Promise.all([ctx.appel('seances').catch(() => null), ctx.appel('reglages').catch(() => null)]);
-    ctx.badge(AV.length);
+    ctx.badge(AV.length + GA.length);
     ctx.cadre(`<div class="page-h"><h2>À faire</h2><p>Ce qui attend une action de ta part${NB}: ceintures à valider, travaux envoyés par les élèves et points de vigilance. Clique sur un prénom pour ouvrir la fiche de l’élève.</p></div>
 <div class="p-row p-maj">${majA()}${btnMaj}</div>
 ${seanceHTML(c, SE, RG)}
 <div class="tb-cols">
 <div class="card"><h3>Ceintures à valider <span class="small muted">(${AV.length})</span></h3>${AV.length ? `<p class="small muted">Réussies par l’élève, pas encore validées.</p><ul class="tb-envois tb-av">
 ${AV.map(({ e, v }) => `<li><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc((ECH.find(z => z[0] === v.ech) || [, v.ech])[1])}, ${esc(v.nom)}${v.s.score != null ? ` (${esc(v.s.score)}/${esc(v.s.total)})` : ''}<br><span class="small muted">${v.s.date ? 'le ' + esc(v.s.date) : ''}${v.s.code ? ` · code <code>${esc(v.s.code)}</code>` : ''}</span></span><button class="btn ghost small" type="button" data-x="valider" data-el="${esc(e.id)}" data-b="${esc(v.id)}">Valider</button></li>`).join('')}</ul>` : '<p class="small muted">Aucune pour cette classe.</p>'}</div>
+<div class="card"><h3>Gammes d’écriture à valider <span class="small muted">(${GA.length})</span></h3>${GA.length ? `<p class="small muted">Valider une gamme donne une plume à l’élève sur l’étape, compte pour son badge et ajoute 0,5 point à sa note Parcours (au plus +2 par période).</p><ul class="tb-envois tb-av tb-gammes">
+${GA.map(({ e, g }) => `<li><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc(etapeNom(g.id)).replace(/&lt;(\/?)i&gt;/g, '<$1i>')} <span class="small muted">· ${quand(new Date(g.ts))}</span><br><span class="tb-expl">«${NNB}${esc(g.txt)}${NNB}»</span></span><button class="btn ghost small" type="button" data-x="valider-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Valider</button></li>`).join('')}</ul>` : '<p class="small muted">Aucune pour cette classe.</p>'}</div>
 <div class="card"><h3>Envois récents <span class="small muted">(7 derniers jours)</span></h3>${EN.length ? `<ul class="tb-envois">${EN.slice(0, MAXE).map(({ e, ev, d }) => `<li><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${JOURNAL_TXT(ev, noms)} <span class="small muted">· ${quand(d)}</span></li>`).join('')}</ul>${EN.length > MAXE ? `<p class="small muted">et ${EN.length - MAXE} autre${EN.length - MAXE > 1 ? 's' : ''} : voir l’historique dans chaque fiche.</p>` : ''}` : '<p class="small muted">Rien cette semaine.</p>'}</div>
 </div>
 <div class="card"><h3>Points de vigilance <span class="small muted">(${vigs.length})</span></h3>${vigs.length ? (() => { const V = vigs.sort((p, q) => q.v[0] - p.v[0]), li = ({ e, v }) => `<li class="tb-v g${v[0]}"><span class="tb-vi">${ico(v[1], 16)}</span><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc(v[2])}</span></li>`, MAXV = 6;
@@ -36268,6 +36286,7 @@ ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q &
     if (e.t === 'etape') { const c = /:([cd])$/.exec(e.id || ''); return `${c ? `Approfondissement${NB}: série ${c[1] === 'c' ? 'de consolidation' : 'défi'}` : `Parcours${NB}: étape ${e.done ? 'terminée' : 'commencée'}`}${e.score != null ? ` (${e.score}/${e.total})` : ''}${e.sec ? ', ' + duree(e.sec) : ''}`; }
     if (e.t === 'diagnostic') return 'Parcours' + NB + ': diagnostic fait';
     if (e.t === 'explique') return `${/:w\d/.test(e.id || '') ? 'Gamme d’écriture' : 'J’explique'}${NB}: ${e.q ? `<i>${esc(e.q)}</i> ` : ''}<span class="tb-expl">«${NNB}${esc(e.txt || '')}${NNB}»</span>`;
+    if (e.t === 'gamme') return e.ok ? 'Gamme d’écriture validée par le professeur' : 'Validation de la gamme d’écriture retirée';
     if (e.t === 'exercice') return `Exercice «${NNB}${esc(e.id)}${NNB}»${e.ok != null ? `${NB}: ${e.ok}/${e.n}` : ''}`;
     if (e.t === 'lecon') return `Leçon «${NNB}${esc(e.id)}${NNB}»${e.done ? ' terminée' : ''}`;
     if (e.t === 'bilan') return `Bilan envoyé (${e.lots} lot${e.lots > 1 ? 's' : ''})`;
@@ -36973,6 +36992,14 @@ const LABO_SYNC = (function () {
 
   /* Ce que le serveur sait en plus (ceinture validée par le professeur, autre navigateur) :
      on l'ajoute à l'état en mémoire SANS remplacer les objets (ceintures.js et parcours.js en gardent la référence). */
+  /* gammes d'écriture validées par le professeur (07/12/2026) : { "pid:étape:w0": "jj/mm/aaaa" }, plume sur l'étape (parcours2.js) */
+  try { if (compte) window.LABO_GAMMES = JSON.parse(localStorage.getItem('labo.gammes') || '{}'); } catch (e) { }
+  function gammes(d) {
+    if (!d || !d.gammes || typeof d.gammes !== 'object') return;
+    const n = JSON.stringify(d.gammes); let a = null; try { a = localStorage.getItem('labo.gammes'); localStorage.setItem('labo.gammes', n); } catch (e) { }
+    window.LABO_GAMMES = d.gammes;
+    if (a !== n && typeof LABO !== 'undefined' && document.getElementById('vue') && !/^#(etape|serie|diag|sortie)-/.test(location.hash)) LABO.route();
+  }
   /* « Problèmes de graphie » du Cahier de suivi (05/12/2026) : met en évidence l'atelier de calligraphie (atelier.js) */
   function graphie(d) {
     if (!d || typeof d.graphie !== 'boolean' || typeof LABO === 'undefined' || !LABO.S) return;
@@ -36999,7 +37026,7 @@ const LABO_SYNC = (function () {
   /* ---------- déconnexion : on vide la progression de ce navigateur ---------- */
   function deconnexion(expire) {
     const L = lire(KL) || {}, F = lire(KF) || {};
-    localStorage.removeItem(KC);
+    localStorage.removeItem(KC); try { localStorage.removeItem('labo.gammes'); } catch (e) { } window.LABO_GAMMES = {};
     ecrire(KL, { theme: L.theme, dys: L.dys, niveau: L.niveau });
     ecrire(KF, { lv: F.lv, dys: F.dys });
     try { sessionStorage.removeItem('labo.invite'); if (expire) sessionStorage.setItem('labo.expire', '1'); } catch (e) { }
@@ -37307,7 +37334,7 @@ ${champ('bl-old', 'Code actuel')}${champ('bl-pin', 'Nouveau code')}${champ('bl-p
     window.addEventListener('pageshow', bientot);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') envoyer(true); });
     setInterval(envoyer, 15000);
-    appel('charger', { jeton: compte.jeton }).then(d => { graphie(d); appliquer(d.etat); pastille('ok'); envoyer(); travail(); setTimeout(verifierBadges, 2500); })
+    appel('charger', { jeton: compte.jeton }).then(d => { graphie(d); gammes(d); appliquer(d.etat); pastille('ok'); envoyer(); travail(); setTimeout(verifierBadges, 2500); })
       .catch(err => { if (err.status === 401) deconnexion(true); else pastille('horsligne'); });
   }
   function start() {
