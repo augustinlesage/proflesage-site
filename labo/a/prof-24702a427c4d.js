@@ -1898,7 +1898,8 @@ const LABO_TDB = (function () {
     /* gammes d'écriture envoyées (dernier texte de chaque gamme) et validées par le professeur (07/12/2026) */
     const GV = x.gammes || {}, GM = {};
     for (const e of J) if (e.t === 'explique' && /:w\d+$/.test(e.id || '')) GM[e.id] = e;
-    const gammes = Object.values(GM).map(e => ({ id: e.id, txt: e.txt || '', q: e.q || '', ts: e.ts, valide: GV[e.id] || null }));
+    const GMOT = x.gammesMot || {};
+    const gammes = Object.values(GM).map(e => ({ id: e.id, txt: e.txt || '', q: e.q || '', ts: e.ts, valide: GV[e.id] || null, mot: GMOT[e.id] || null }));
     const gammesAV = gammes.filter(g => !g.valide);
     if (aValider.length) V.push([0, 'award', `${aValider.length} ceinture${aValider.length > 1 ? 's' : ''} à valider`]);
     V.sort((a, b) => b[0] - a[0]);
@@ -2040,6 +2041,22 @@ ${seuls.length ? `<ul class="tb-envois">${seuls.map(([id, f]) => `<li><span><b>$
 <details class="tb-plus"><summary>Ouvrir pour un seul élève</summary><p class="small muted">Pour un élève absent ou qui rattrape un test, par exemple au CDI. Même durée que ci-dessus.</p>
 <div class="p-row"><label class="field">Élève<select id="p-seance-el"><option value="">Choisir…</option>${c.eleves.map(e => `<option value="${esc(e.id)}">${esc(e.prenom)}</option>`).join('')}</select></label>${fin ? duree : ''}<button class="btn ghost" type="button" data-x="seance-el">Ouvrir pour cet élève</button></div></details></div>`;
   }
+  /* nom de l'étape d'une gamme ou d'une explication (pid:étape:…) */
+  const etapeNom = id => { const m = /^([^:]+):([^:]+)/.exec(id || ''), p = ((window.LABO_BILANS_REF || {}).p || {})[m && m[1]] || {}, s = (p.s || []).find(y => y.id === (m && m[2])); return s ? s.t : (m ? m[2] : id); };
+  const etapeNomH = id => esc(etapeNom(id)).replace(/&lt;(\/?)i&gt;/g, '<$1i>');
+  /* Une gamme d'écriture à lire, valider, annoter ou faire reprendre (Augustin, 08/12/2026 : « quand je reçois une gamme,
+     je ne sais pas comment j'y accède et comment je la corrige/valide ») : même bloc dans À faire, Historique et la fiche de l'élève */
+  function gammeHTML(e, g, avecNom) {
+    const m = g.mot, rep = m && m.r && (!g.ts || !m.d || Date.parse(g.ts) <= Date.parse(m.d.split('/').reverse().join('-') + 'T23:59:59'));
+    const etat = g.valide ? `<span class="tb-g-etat ok">Validée le ${esc(g.valide)}</span>` : rep ? '<span class="tb-g-etat rep">À reprendre</span>' : '<span class="tb-g-etat av">À valider</span>';
+    return `<li class="tb-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}"><div class="tb-g-h">${avecNom === false ? '' : `<a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · `}${etapeNomH(g.id)} <span class="small muted">· ${g.ts ? quand(new Date(g.ts)) : ''}</span> ${etat}</div>
+${g.q ? `<p class="small muted tb-g-q">${esc(g.q)}</p>` : ''}<div class="tb-g-txt">${esc(g.txt) || '<i class="muted">(texte vide)</i>'}</div>
+${m && (m.t || m.r) ? `<p class="tb-g-mot"><b>Ton mot${m.d ? ' du ' + esc(m.d) : ''}${NB}:</b> ${esc(m.t || '')}${m.r ? ' <span class="small muted">(gamme à reprendre)</span>' : ''}</p>` : ''}
+<div class="row tb-g-b">${g.valide ? `<button class="btn ghost small" type="button" data-x="valider-gamme" data-retirer="1" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Retirer la validation</button>` : `<button class="btn small" type="button" data-x="valider-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Valider</button>`}<button class="btn ghost small" type="button" data-x="gamme-mot-ouvrir">${m && m.t ? 'Modifier mon mot' : 'Écrire un mot à l’élève'}</button></div>
+<div class="tb-g-form" hidden><label class="field">Ton mot à l’élève <span class="small muted">(il le lit sous sa gamme)</span><textarea rows="3" maxlength="1000">${esc((m && m.t) || '')}</textarea></label>
+<label class="tb-g-rep"><input type="checkbox"${m && m.r ? ' checked' : ''}> Lui demander de reprendre sa gamme</label>
+<div class="row"><button class="btn small" type="button" data-x="mot-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Envoyer le mot</button>${m ? `<button class="btn ghost small" type="button" data-x="mot-gamme" data-effacer="1" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Effacer le mot</button>` : ''}</div></div></li>`;
+  }
   async function aFaire(ctx, force) {
     if (!ctx.clSel || !ctx.classe()) return sansClasse(ctx, 'À faire');
     ctx.cadre('<p class="muted">Chargement…</p>');
@@ -2060,9 +2077,8 @@ ${seuls.length ? `<ul class="tb-envois">${seuls.map(([id, f]) => `<li><span><b>$
     const domTest = {};
     for (const x of L) if (x.a && x.a.testDoms) for (const [d, st] of Object.entries(x.a.testDoms)) { const o = domTest[d] = domTest[d] || { solide: 0, consolider: 0, travailler: 0 }; if (o[st] != null) o[st]++; }
     const AV = L.flatMap(x => x.a ? x.a.aValider.map(v => ({ e: x.e, v })) : []).sort((p, q) => (q.v.s.date || '').split('/').reverse().join('').localeCompare((p.v.s.date || '').split('/').reverse().join('')));
-    const EN = envoisRecents(L, noms), MAXE = 12;
+    const EN = envoisRecents(L, noms);
     const GA = L.flatMap(x => x.a ? x.a.gammesAV.map(g => ({ e: x.e, g })) : []).sort((p, q) => (q.g.ts || '').localeCompare(p.g.ts || ''));
-    const etapeNom = id => { const m = /^([^:]+):([^:]+)/.exec(id || ''), p = ((window.LABO_BILANS_REF || {}).p || {})[m && m[1]] || {}, s = (p.s || []).find(y => y.id === (m && m[2])); return s ? s.t : (m ? m[2] : id); };
     const [SE, RG] = await Promise.all([ctx.appel('seances').catch(() => null), ctx.appel('reglages').catch(() => null)]);
     ctx.badge(AV.length + GA.length);
     ctx.cadre(`<div class="page-h"><h2>À faire</h2><p>Ce qui attend une action de ta part${NB}: ceintures à valider, travaux envoyés par les élèves et points de vigilance. Clique sur un prénom pour ouvrir la fiche de l’élève.</p></div>
@@ -2071,14 +2087,66 @@ ${seanceHTML(c, SE, RG)}
 <div class="tb-cols">
 <div class="card"><h3>Ceintures à valider <span class="small muted">(${AV.length})</span></h3>${AV.length ? `<p class="small muted">Réussies par l’élève, pas encore validées.</p><ul class="tb-envois tb-av">
 ${AV.map(({ e, v }) => `<li><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc((ECH.find(z => z[0] === v.ech) || [, v.ech])[1])}, ${esc(v.nom)}${v.s.score != null ? ` (${esc(v.s.score)}/${esc(v.s.total)})` : ''}<br><span class="small muted">${v.s.date ? 'le ' + esc(v.s.date) : ''}${v.s.code ? ` · code <code>${esc(v.s.code)}</code>` : ''}</span></span><button class="btn ghost small" type="button" data-x="valider" data-el="${esc(e.id)}" data-b="${esc(v.id)}">Valider</button></li>`).join('')}</ul>` : '<p class="small muted">Aucune pour cette classe.</p>'}</div>
-<div class="card"><h3>Gammes d’écriture à valider <span class="small muted">(${GA.length})</span></h3>${GA.length ? `<p class="small muted">Valider une gamme donne une plume à l’élève sur l’étape, compte pour son badge et ajoute 0,5 point à sa note Parcours (au plus +2 par période).</p><ul class="tb-envois tb-av tb-gammes">
-${GA.map(({ e, g }) => `<li><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc(etapeNom(g.id)).replace(/&lt;(\/?)i&gt;/g, '<$1i>')} <span class="small muted">· ${quand(new Date(g.ts))}</span><br><span class="tb-expl">«${NNB}${esc(g.txt)}${NNB}»</span></span><button class="btn ghost small" type="button" data-x="valider-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Valider</button></li>`).join('')}</ul>` : '<p class="small muted">Aucune pour cette classe.</p>'}</div>
-<div class="card"><h3>Envois récents <span class="small muted">(7 derniers jours)</span></h3>${EN.length ? `<ul class="tb-envois">${EN.slice(0, MAXE).map(({ e, ev, d }) => `<li><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${JOURNAL_TXT(ev, noms)} <span class="small muted">· ${quand(d)}</span></li>`).join('')}</ul>${EN.length > MAXE ? `<p class="small muted">et ${EN.length - MAXE} autre${EN.length - MAXE > 1 ? 's' : ''} : voir l’historique dans chaque fiche.</p>` : ''}` : '<p class="small muted">Rien cette semaine.</p>'}</div>
+<div class="card"><h3>Gammes d’écriture à valider <span class="small muted">(${GA.length})</span></h3>${GA.length ? `<p class="small muted">Lis le texte, puis valide-le ou écris un mot à l’élève (il le lit sous sa gamme, et tu peux lui demander de la reprendre). Valider donne une plume à l’élève sur l’étape, compte pour son badge et ajoute 0,5 point à sa note Parcours (au plus +2 par période).</p><ul class="tb-gammes">
+${GA.map(({ e, g }) => gammeHTML(e, g)).join('')}</ul>` : '<p class="small muted">Aucune pour cette classe.</p>'}</div>
+<div class="card"><h3>Envois récents <span class="small muted">(7 derniers jours, ${EN.length})</span></h3>${EN.length ? `<ul class="tb-envois tb-envois-tous">${EN.map(({ e, ev, d }) => `<li><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${JOURNAL_TXT(ev, noms)} <span class="small muted">· ${quand(d)}</span></li>`).join('')}</ul>` : '<p class="small muted">Rien cette semaine.</p>'}<p class="small"><a href="#" data-o="historique">Tout l’historique de la classe →</a></p></div>
 </div>
 <div class="card"><h3>Points de vigilance <span class="small muted">(${vigs.length})</span></h3>${vigs.length ? (() => { const V = vigs.sort((p, q) => q.v[0] - p.v[0]), li = ({ e, v }) => `<li class="tb-v g${v[0]}"><span class="tb-vi">${ico(v[1], 16)}</span><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc(v[2])}</span></li>`, MAXV = 6;
   return `<ul class="tb-vlist">${V.slice(0, MAXV).map(li).join('')}</ul>${V.length > MAXV ? `<details class="tb-plus"><summary>Voir les ${V.length - MAXV} autres</summary><ul class="tb-vlist">${V.slice(MAXV).map(li).join('')}</ul></details>` : ''}`; })() : '<p class="small muted">Rien à signaler.</p>'}</div>
 <p class="small muted p-vers-tdb">L’activité de la classe, partie par partie, est dans le <a href="#" data-o="tdb">Tableau de bord</a>.</p>`);
   }
+  /* Historique de la classe (Augustin, 08/12/2026 : « voir tous les envois récents sans devoir aller dans chaque fiche ;
+     un onglet Historique avec toutes les actions ») : le journal de tous les élèves, du plus récent au plus ancien, par jour */
+  const HIS_T = [['tout', 'Tout'], ['ecrits', 'Textes écrits'], ['gammes', 'Gammes d’écriture'], ['parcours', 'Parcours'], ['appro', 'Approfondissement'], ['flash', 'Entrainements'], ['ceintures', 'Ceintures'], ['prof', 'Actions du professeur']];
+  const HIS_F = {
+    tout: () => true,
+    ecrits: e => e.t === 'explique',
+    gammes: e => (e.t === 'explique' && /:w\d+$/.test(e.id || '')) || e.t === 'gamme' || e.t === 'gamme-mot',
+    parcours: e => (e.t === 'etape' && !APPRO(e)) || e.t === 'diagnostic',
+    appro: e => e.t === 'etape' && APPRO(e),
+    flash: e => e.t === 'serie' || e.t === 'bilan' || e.t === 'test',
+    ceintures: e => e.t === 'ceinture',
+    prof: e => e.t === 'gamme' || e.t === 'gamme-mot' || e.t === 'code'
+  };
+  const HIS_P = [[1, 'Aujourd’hui'], [7, '7 derniers jours'], [30, '30 derniers jours'], [0, 'Depuis le début']];
+  let HIS = { t: 'tout', el: '', j: 7, n: 200 };
+  try { Object.assign(HIS, JSON.parse(localStorage.getItem('labo.prof.his') || '{}'), { n: 200 }); } catch (e) { }
+  /* jour du calendrier (et non 24 h glissantes) : aujourd’hui, hier, il y a n jours */
+  const relJour = x => { const a = new Date(x), b = new Date(); a.setHours(0, 0, 0, 0); b.setHours(0, 0, 0, 0); const n = Math.round((b - a) / JOUR); return n === 0 ? ' · aujourd’hui' : n === 1 ? ' · hier' : n < 7 ? ` · il y a ${n}${NNB}jours` : ''; };
+  const JOURS_N = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  async function historique(ctx, force) {
+    if (!ctx.clSel || !ctx.classe()) return sansClasse(ctx, 'Historique');
+    ctx.cadre('<p class="muted">Chargement…</p>');
+    const { A, c, noms } = await charger(ctx, force);
+    if (HIS.el && !c.eleves.some(e => e.id === HIS.el)) HIS.el = '';
+    const debut = HIS.j ? (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime() - (HIS.j - 1) * JOUR; })() : 0;
+    const f = HIS_F[HIS.t] || HIS_F.tout, R = [];
+    for (const e of c.eleves) { if (HIS.el && e.id !== HIS.el) continue; const a = A[e.id]; if (!a) continue;
+      const G = {}; a.gammes.forEach(g => { G[g.id] = g; });
+      for (const ev of a.J) { const d = Date.parse(ev.ts); if (!(d >= debut) || !f(ev)) continue; R.push({ e, ev, d, g: G[ev.id] }); } }
+    R.sort((p, q) => q.d - p.d);
+    const V = R.slice(0, HIS.n);
+    let jour = '', h = '';
+    for (const { e, ev, d, g } of V) {
+      const x = new Date(d), k = frD(x);
+      if (k !== jour) { h += `${jour ? '</ol>' : ''}<h3 class="tb-his-j">${JOURS_N[x.getDay()]} ${k}<span class="small muted">${relJour(x)}</span></h3><ol class="tb-journal tb-his">`; jour = k; }
+      const hr = ev.import ? '' : p2(x.getHours()) + NNB + 'h' + NNB + p2(x.getMinutes());
+      /* une gamme envoyée : le bloc complet (texte, valider, mot), seulement pour son dernier envoi */
+      if (ev.t === 'explique' && g && g.ts === ev.ts) h += `<li class="tb-his-g"><span class="tb-jd">${hr}</span><ul class="tb-gammes">${gammeHTML(e, g)}</ul></li>`;
+      else h += `<li><span class="tb-jd">${hr}</span><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${JOURNAL_TXT(ev, noms)}</span></li>`;
+    }
+    if (jour) h += '</ol>';
+    const opt = (L, v) => L.map(([k, t]) => `<option value="${esc(k)}"${String(k) === String(v) ? ' selected' : ''}>${t}</option>`).join('');
+    ctx.cadre(`<div class="page-h"><h2>Historique</h2><p>Tout ce que les élèves de ${esc(c.nom)} ont fait et envoyé, du plus récent au plus ancien, et tes propres actions. Les gammes d’écriture se lisent, se valident et s’annotent directement ici.</p></div>
+<div class="card p-reg tb-his-f"><div class="p-row"><label class="field">Quoi<select data-his="t">${opt(HIS_T, HIS.t)}</select></label><label class="field">Élève<select data-his="el"><option value="">Toute la classe</option>${c.eleves.map(e => `<option value="${esc(e.id)}"${e.id === HIS.el ? ' selected' : ''}>${esc(e.prenom)}</option>`).join('')}</select></label><label class="field">Période<select data-his="j">${opt(HIS_P, HIS.j)}</select></label>${btnMaj}</div>
+<p class="small muted">${R.length} ligne${R.length > 1 ? 's' : ''}${R.length > V.length ? `, les ${V.length} plus récentes affichées` : ''}. ${majA()}</p></div>
+<div class="card">${h || '<p class="small muted">Rien pour cette période.</p>'}${R.length > V.length ? `<div class="row"><button class="btn ghost" type="button" data-x="his-plus">Afficher 200 lignes de plus</button></div>` : ''}</div>`);
+    const z = document.querySelector('.tb-his-f');
+    if (z) z.addEventListener('change', ev => { const t = ev.target.closest('[data-his]'); if (!t) return; HIS[t.dataset.his] = t.dataset.his === 'j' ? +t.value : t.value; HIS.n = 200; garderHis(); historique(ctx); });
+    const plus = document.querySelector('[data-x="his-plus"]');
+    if (plus) plus.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); HIS.n += 200; historique(ctx); });
+  }
+  const garderHis = () => { try { localStorage.setItem('labo.prof.his', JSON.stringify({ t: HIS.t, el: HIS.el, j: HIS.j })); } catch (e) { } };
   /* Tableau de bord (Augustin, 06/12/2026) : le bilan de l'espace personnel d'un élève (Mes bilans), à l'échelle de la classe */
   async function tableau(ctx, force) {
     if (!ctx.clSel || !ctx.classe()) return sansClasse(ctx, 'Tableau de bord');
@@ -2166,6 +2234,7 @@ ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q &
     if (e.t === 'diagnostic') return 'Parcours' + NB + ': diagnostic fait';
     if (e.t === 'explique') return `${/:w\d/.test(e.id || '') ? 'Gamme d’écriture' : 'J’explique'}${NB}: ${e.q ? `<i>${esc(e.q)}</i> ` : ''}<span class="tb-expl">«${NNB}${esc(e.txt || '')}${NNB}»</span>`;
     if (e.t === 'gamme') return e.ok ? 'Gamme d’écriture validée par le professeur' : 'Validation de la gamme d’écriture retirée';
+    if (e.t === 'gamme-mot') return `Mot du professeur sur la gamme d’écriture${e.ok ? '' : ' (à reprendre)'}${e.txt ? `${NB}: <span class="tb-expl">«${NNB}${esc(e.txt)}${NNB}»</span>` : ''}`;
     if (e.t === 'exercice') return `Exercice «${NNB}${esc(e.id)}${NNB}»${e.ok != null ? `${NB}: ${e.ok}/${e.n}` : ''}`;
     if (e.t === 'lecon') return `Leçon «${NNB}${esc(e.id)}${NNB}»${e.done ? ' terminée' : ''}`;
     if (e.t === 'bilan') return `Bilan envoyé (${e.lots} lot${e.lots > 1 ? 's' : ''})`;
@@ -2267,7 +2336,9 @@ ${L.length ? `<div class="card passeport tw"><table><thead><tr><th>Ceinture</th>
     const notesC = notes ? `<div class="card"><h3>Notes proposées <span class="small muted">(${esc(notes.periode)})</span></h3><div class="tb-tuiles">${notes.parts.map(([n, v, nb]) => tuile(n, v == null ? '–' : virgule(v) + NNB + '/' + NNB + '20', nb)).join('')}${tuile('Moyenne', notes.moy == null ? '–' : virgule(notes.moy) + NNB + '/' + NNB + '20', 'des parties notées')}</div><p class="small muted">Le détail et le calcul sont dans l’onglet <a href="#" data-o="notes:synthese">Notes</a>.</p></div>` : '';
     if (!a || !a.derniere) return `<div class="tb-cols">${code}${notesC}</div>`;
     const lots = Object.values(a.lots).sort((p, q) => (q.series[q.series.length - 1].d) - (p.series[p.series.length - 1].d));
-    return `${a.V.length ? `<div class="card"><h3>Points de vigilance</h3><ul class="tb-vlist">${a.V.map(vig).join('')}</ul></div>` : ''}
+    const GS = a.gammes.slice().sort((p, q) => (q.ts || '').localeCompare(p.ts || ''));
+    const gam = GS.length ? `<div class="card" id="tb-gammes-el"><h3>Gammes d’écriture <span class="small muted">(${GS.length}, dont ${GS.filter(g => !g.valide).length} à valider)</span></h3><ul class="tb-gammes">${GS.map(g => gammeHTML(e, g, false)).join('')}</ul></div>` : '';
+    return `${gam}${a.V.length ? `<div class="card"><h3>Points de vigilance</h3><ul class="tb-vlist">${a.V.map(vig).join('')}</ul></div>` : ''}
 ${notesC}
 ${typeof LABO_MB !== 'undefined' ? LABO_MB.fiche(a, (a.x || {}).etat, 'parties') : ''}
 ${typeof LABO_MB !== 'undefined' ? LABO_MB.fiche(a, (a.x || {}).etat, 'graphiques') : ''}
@@ -2384,7 +2455,7 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
       fiche((REFP()[PL.pid] || {}).t || '', etapeDe(PL.pid, PL.sid), t.dataset.ch, [...document.querySelectorAll(`input[data-gr="${t.dataset.gr}"]:checked`)].map(i => nom(i.value)));
     }
   }
-  return { plan, planAction, pourCahier, classe, aFaire, tableau, eleves, eleve, lignesCSV, vider: () => { CACHE = { cl: '', data: null, A: null }; }, analyse, vueEleve, cache: () => CACHE, texte: (e, noms) => JOURNAL_TXT(e, noms || CACHE.noms || {}) };
+  return { plan, planAction, pourCahier, classe, aFaire, tableau, historique, eleves, eleve, lignesCSV, vider: () => { CACHE = { cl: '', data: null, A: null }; }, analyse, vueEleve, cache: () => CACHE, texte: (e, noms) => JOURNAL_TXT(e, noms || CACHE.noms || {}) };
 })();
 
 ;
@@ -2844,7 +2915,7 @@ const LABO_ESP = (function () {
   let mdp = ''; try { mdp = sessionStorage.getItem('labo.prof') || ''; } catch (e) { }
   let CL = { list: [] }, SUIVI = [], onglet = 'afaire', clSel = '', modif = false;
   /* espace réorganisé (Augustin, 06/12/2026) : cinq onglets, deux d'entre eux avec des sous-onglets ; dernière vue et dernière classe gardées sur cet ordinateur */
-  const ONGLETS = ['afaire', 'tdb', 'eleves', 'travail', 'notes', 'gestion'];
+  const ONGLETS = ['afaire', 'tdb', 'historique', 'eleves', 'travail', 'notes', 'gestion'];
   const SOUS = { notes: 'synthese', gestion: 'classes' };
   try { const v = JSON.parse(localStorage.getItem('labo.prof.vue')) || {}; if (ONGLETS.includes(v.o)) onglet = v.o; Object.assign(SOUS, v.sous || {}); if (v.cl) clSel = v.cl; } catch (e) { }
   const garderVue = () => { try { localStorage.setItem('labo.prof.vue', JSON.stringify({ o: onglet, sous: SOUS, cl: clSel })); } catch (e) { } };
@@ -2956,6 +3027,7 @@ const LABO_ESP = (function () {
     document.querySelectorAll('#p-tabs [data-o]').forEach(b => { if (b.dataset.o === onglet) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     centrerOnglet(); garderVue();
     if (onglet === 'tdb') return LABO_TDB.tableau(ctx).catch(err => erreurAppel(err));
+    if (onglet === 'historique') return LABO_TDB.historique(ctx).catch(err => erreurAppel(err));
     if (onglet === 'eleves') return LABO_TDB.eleves(ctx).catch(err => erreurAppel(err));
     if (onglet === 'travail') return LABO_TDB.plan(ctx).catch(err => erreurAppel(err));
     if (onglet === 'notes') return SOUS.notes === 'bilans' ? bilans().catch(err => erreurAppel(err)) : SOUS.notes === 'parcours' || SOUS.notes === 'appro' ? seances(SOUS.notes) : SOUS.notes === 'synthese' ? synthese() : suivi();
@@ -3450,8 +3522,9 @@ ${sousOnglets('gestion')}
     try {
       if (x === 'deconnexion') { arreterVeille(); RECUS = []; panneau(); mdp = ''; try { sessionStorage.removeItem('labo.prof'); } catch (e) { } fetch('/labo/flashcards-prof/?sortir=1').catch(() => { }); return connexion(); }
       if (x === 'notif-fermer') { RECUS = []; return panneau(); }
-      if (x === 'notif-eleve') { const k = t.dataset.cl + '/' + t.dataset.el; RECUS = RECUS.filter(r => r.cl + '/' + r.el !== k); panneau();
-        if (onglet === 'gestion' && SOUS.gestion === 'classes') lireForm(); clSel = t.dataset.cl; majClasses(); onglet = 'eleves'; garderVue(); LABO_TDB.vider(); document.querySelectorAll('#p-tabs [data-o]').forEach(b => b.dataset.o === 'eleves' ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); centrerOnglet(); return await LABO_TDB.eleve(ctx, t.dataset.el); }
+      if (x === 'notif-eleve') { const k = t.dataset.cl + '/' + t.dataset.el, gam = RECUS.some(r => r.cl + '/' + r.el === k && r.ev && r.ev.t === 'explique' && /:w\d+$/.test(r.ev.id || '')); RECUS = RECUS.filter(r => r.cl + '/' + r.el !== k); panneau();
+        if (onglet === 'gestion' && SOUS.gestion === 'classes') lireForm(); clSel = t.dataset.cl; majClasses(); onglet = 'eleves'; garderVue(); LABO_TDB.vider(); document.querySelectorAll('#p-tabs [data-o]').forEach(b => b.dataset.o === 'eleves' ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); centrerOnglet(); /* une gamme reçue : la fiche s'ouvre sur « Suivi du professeur », où elle se lit et se valide (08/12/2026) */
+        await LABO_TDB.eleve(ctx, t.dataset.el, gam ? 'prof' : undefined); if (gam) { const g = document.getElementById('tb-gammes-el'); if (g) g.scrollIntoView({ block: 'start' }); } return; }
       if (x === 'notif-test') { RECUS = RECUS.concat([{ cl: clSel, el: '', prenom: 'Exemple', classe: (CL.list.find(z => z.id === clSel) || {}).nom || 'Classe', ev: { ts: new Date().toISOString(), t: 'bilan', lots: 3 } }]); return panneau(); }
       if (x === 'recharger') { await charger(); return flash('À jour.'); }
       if (x === 'tdb-eleve') { if (onglet !== 'eleves') { onglet = 'eleves'; garderVue(); document.querySelectorAll('#p-tabs [data-o]').forEach(b => b.dataset.o === 'eleves' ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); centrerOnglet(); } window.scrollTo(0, 0); return LABO_TDB.eleve(ctx, t.dataset.el); }
@@ -3487,7 +3560,17 @@ ${sousOnglets('gestion')}
       if (x === 'notes-bilans') return notesBilans();
       if (x === 'bilans-maj') { await bilans(true); return flash('À jour.'); }
       if (x === 'effacer-bilan') { if (!confirm('Supprimer ce bilan ?')) return; await appel('effacer-bilan', { cle: t.dataset.cle }); await bilans(true); return flash('Bilan supprimé.'); }
-      if (x === 'valider-gamme') { await appel('valider-gamme', { cl: clSel, el: t.dataset.el, id: t.dataset.g, date: aujourdhui() }); LABO_TDB.vider(); await charger(); return flash('Gamme validée.'); }
+      if (x === 'valider-gamme') { /* la page se redessine : on garde la position */
+        const y = window.scrollY, ret = !!t.dataset.retirer;
+        await appel('valider-gamme', { cl: clSel, el: t.dataset.el, id: t.dataset.g, date: aujourdhui(), retirer: ret }); LABO_TDB.vider(); await charger(); setTimeout(() => window.scrollTo(0, y), 60);
+        return flash(ret ? 'Validation retirée.' : 'Gamme validée.'); }
+      if (x === 'gamme-mot-ouvrir') { const li = t.closest('.tb-gamme'), f = li && li.querySelector('.tb-g-form'); if (f) { f.hidden = !f.hidden; if (!f.hidden) f.querySelector('textarea').focus(); } return; }
+      if (x === 'mot-gamme') { /* mot du professeur sur une gamme, éventuellement « à reprendre » (08/12/2026) */
+        const li = t.closest('.tb-gamme'), eff = !!t.dataset.effacer, txt = eff ? '' : li.querySelector('textarea').value.trim(), rep = !eff && li.querySelector('.tb-g-rep input').checked;
+        if (!eff && !txt && !rep) return flash('Écris un mot ou coche « Lui demander de reprendre sa gamme ».', true);
+        const y = window.scrollY;
+        await appel('mot-gamme', { cl: clSel, el: t.dataset.el, id: t.dataset.g, t: txt, reprendre: rep }); LABO_TDB.vider(); await charger(); setTimeout(() => window.scrollTo(0, y), 60);
+        return flash(eff ? 'Mot effacé.' : rep ? 'Mot envoyé, l’élève doit reprendre sa gamme.' : 'Mot envoyé à l’élève.'); }
       if (x === 'seance' || x === 'seance-el') { /* séance de ceintures (07/12/2026) : minutes = 0 ferme */
         const el = x === 'seance-el' ? ($('#p-seance-el') || {}).value || '' : t.dataset.el || '';
         if (x === 'seance-el' && !el) return flash('Choisis un élève.', true);

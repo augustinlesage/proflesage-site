@@ -1043,6 +1043,12 @@ ul.fl-puces>li{position:relative;padding-left:1.6em;margin:0 0 12px}
 ul.fl-puces>li::before{content:"→";position:absolute;left:0;top:0;color:var(--m,var(--brick));font-weight:700}
 ul.fl-puces>li>p{margin:0 0 6px}
 
+/* mot du professeur sur une gamme d'écriture (08/12/2026) */
+.gamme-mot{margin:0 0 12px;padding:10px 14px;border-left:4px solid var(--m,var(--ink));border-radius:8px;background:var(--soft,rgba(0,0,0,.04))}
+.gamme-mot p{margin:0 0 4px}.gamme-mot p:last-child{margin-bottom:0}
+.gamme-mot-t{white-space:pre-wrap}
+.gamme-mot.reprendre{border-left-color:#b25751}
+
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
 /* Réglages des élèves (25/11/2026) */

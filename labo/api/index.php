@@ -80,6 +80,7 @@ function lireJournal(string $cl, string $el): array {
 }
 /* ligne du journal relue avec les bons types (audit 07/12/2026) : voir typer() */
 function evenementPropre(array $e): array {
+  if (is_bool($e['ok'] ?? null)) $e['ok'] = (int) $e['ok']; /* événements « gamme » écrits avec ok booléen : gardés (08/12/2026) */
   $e = typer(objA($e), ['ok', 'n', 'sec', 'tot', 'nb', 'best', 'score', 'total', 'lots', 'val'], ['ts', 't', 'id', 'date', 'mode', 'nom', 'etat', 'txt', 'q', 'cls', 'cle', 'quoi', 'valide']);
   $e = typerNiv($e);
   if (isset($e['doms'])) { $d = typerDoms($e['doms']); $e['doms'] = is_array($d) ? array_filter($d, 'is_string') ?: new stdClass() : $d; }
@@ -478,7 +479,7 @@ function eleve(string $action, array $body): void {
     avecVerrou("{$j['cl']}-{$j['el']}", function () use ($j, $action, $body) {
       $rec = lireJ(recRel($j['cl'], $j['el']));
       if (!$rec || (int) ($rec['pv'] ?? 0) !== $j['pv']) erreur('Session expirée : reconnecte-toi.', 401);
-      if ($action === 'charger') { $g = (lireJ('cahier-badges.json', [])['eleves'] ?? [])[$j['el']]['graphie'] ?? null; repondre(['etat' => etatPropre($rec['etat'] ?? []), 'gammes' => gammesDe($rec), 'diagOK' => diagOKDe($rec)] + ($g === null ? [] : ['graphie' => (bool) $g])); }
+      if ($action === 'charger') { $g = (lireJ('cahier-badges.json', [])['eleves'] ?? [])[$j['el']]['graphie'] ?? null; repondre(['etat' => etatPropre($rec['etat'] ?? []), 'gammes' => gammesDe($rec), 'gammesMot' => gammesMotDe($rec), 'diagOK' => diagOKDe($rec)] + ($g === null ? [] : ['graphie' => (bool) $g])); }
       /* notification « Nouveau badge » (Augustin, 06/12/2026) : bvus = badges déjà montrés à l'élève (null = jamais : rien n'est annoncé la première fois) */
       if ($action === 'badges') repondre(badgesEleve($j['cl'], $j['el']) + ['vus' => isset($rec['bvus']) && is_array($rec['bvus']) ? $rec['bvus'] : null]);
       if ($action === 'badges-vus') {
@@ -632,6 +633,8 @@ function plansEleve(string $cl, string $el): array {
    Gardée dans la fiche de l'élève, hors de son état synchronisé : $r['gammes'] = { "pid:étape:w0": "jj/mm/aaaa" }. */
 function diagOKDe($r) { $g = is_array($r['diagOK'] ?? null) ? $r['diagOK'] : []; return $g ?: new stdClass(); }
 function gammesDe($r) { $g = is_array($r['gammes'] ?? null) ? $r['gammes'] : []; return $g ?: new stdClass(); }
+/* mot du professeur sur une gamme (08/12/2026) : $r['gammesMot'] = { "pid:étape:w0": { t: texte, d: "jj/mm/aaaa", r: 1 si à reprendre } } */
+function gammesMotDe($r) { $g = is_array($r['gammesMot'] ?? null) ? $r['gammesMot'] : []; return $g ?: new stdClass(); }
 function prof(string $action, array $body): void {
   /* autoriser un élève à refaire le diagnostic d'entrée d'un parcours (08/12/2026) ; retirer = annuler */
   if ($action === 'diag-refaire') {
@@ -643,6 +646,19 @@ function prof(string $action, array $body): void {
       if (!empty($body['retirer'])) unset($g[$pid]); else $g[$pid] = maintenant();
       $r['diagOK'] = $g; if (!$g) unset($r['diagOK']); ecrireJ(recRel($cl, $el), $r);
       repondre(['ok' => true, 'diagOK' => diagOKDe($r)]);
+    });
+  }
+  if ($action === 'mot-gamme') {
+    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $id = (string) ($body['id'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
+    if (!preg_match('/^n[a-z0-9]{1,6}:[A-Za-z0-9-]{1,12}:w\d{1,2}$/', $id)) erreur('Gamme inconnue.');
+    $t = trim(mb_substr((string) ($body['t'] ?? ''), 0, 1000)); $rep = !empty($body['reprendre']);
+    avecVerrou("$cl-$el", function () use ($cl, $el, $id, $t, $rep) {
+      $r = lireJ(recRel($cl, $el)); if (!$r) erreur('Élève sans progression.', 404);
+      $g = is_array($r['gammesMot'] ?? null) ? $r['gammesMot'] : [];
+      if ($t === '' && !$rep) unset($g[$id]); else $g[$id] = ['t' => $t, 'd' => date('d/m/Y')] + ($rep ? ['r' => 1] : []);
+      $r['gammesMot'] = $g; if (!$g) unset($r['gammesMot']); ecrireJ(recRel($cl, $el), $r);
+      ajouterJournal($cl, $el, [['ts' => maintenant(), 't' => 'gamme-mot', 'id' => $id, 'txt' => mb_substr($t, 0, 500), 'ok' => !$rep]]);
+      repondre(['ok' => true, 'gammesMot' => gammesMotDe($r)]);
     });
   }
   if ($action === 'valider-gamme') {
@@ -775,7 +791,7 @@ function prof(string $action, array $body): void {
       reparerBilans($cl, $e['id']);
       $r = lireJ(recRel($cl, $e['id']));
       $out[] = ['el' => $e['id'], 'etat' => $r ? etatPropre($r['etat'] ?? []) : null, 'cree' => $r['cree'] ?? null, 'vu' => $r['vu'] ?? null, 'maj' => $r['maj'] ?? null, 'code' => codeBilansDe($r, $e['id']) !== '', 'bcode' => codeBilansDe($r, $e['id']),
-        'journal' => lireJournal($cl, $e['id']), 'bilans' => listeBilans($cl, $e['id']), 'gammes' => $r ? gammesDe($r) : new stdClass(), 'diagOK' => $r ? diagOKDe($r) : new stdClass()];
+        'journal' => lireJournal($cl, $e['id']), 'bilans' => listeBilans($cl, $e['id']), 'gammes' => $r ? gammesDe($r) : new stdClass(), 'gammesMot' => $r ? gammesMotDe($r) : new stdClass(), 'diagOK' => $r ? diagOKDe($r) : new stdClass()];
     }
     repondre(['eleves' => $out, 'maintenant' => maintenant()]);
   }

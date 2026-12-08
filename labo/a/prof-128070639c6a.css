@@ -1040,6 +1040,12 @@ ul.fl-puces>li{position:relative;padding-left:1.6em;margin:0 0 12px}
 ul.fl-puces>li::before{content:"→";position:absolute;left:0;top:0;color:var(--m,var(--brick));font-weight:700}
 ul.fl-puces>li>p{margin:0 0 6px}
 
+/* mot du professeur sur une gamme d'écriture (08/12/2026) */
+.gamme-mot{margin:0 0 12px;padding:10px 14px;border-left:4px solid var(--m,var(--ink));border-radius:8px;background:var(--soft,rgba(0,0,0,.04))}
+.gamme-mot p{margin:0 0 4px}.gamme-mot p:last-child{margin-bottom:0}
+.gamme-mot-t{white-space:pre-wrap}
+.gamme-mot.reprendre{border-left-color:#b25751}
+
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
 .arr-card{display:flex;flex-direction:column;gap:12px;max-width:420px}
@@ -1535,4 +1541,30 @@ body>.wrap{padding-top:0}
 .p-seance.ouverte{border-left:4px solid var(--m-ceintures, var(--ink))}
 .p-seance .p-row{align-items:flex-end;gap:12px;flex-wrap:wrap}
 .p-seance details{margin-top:10px}
+/* gammes d'écriture : lire, valider, écrire un mot (08/12/2026) ; historique de la classe */
+.tb-gammes{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.tb-gamme{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--sheet);font-size:.92rem}
+.tb-gamme a{color:inherit}
+.tb-g-h{line-height:1.5}
+.tb-g-q{margin:4px 0 0}
+.tb-g-txt{margin:6px 0 0;padding:8px 10px;border-left:3px solid var(--clay);background:var(--paper);border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.tb-g-mot{margin:6px 0 0;font-size:.88rem}
+.tb-g-b{margin-top:8px;gap:6px}
+.tb-g-form{margin-top:8px}
+.tb-g-form textarea{width:100%;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);resize:vertical}
+.tb-g-rep{display:flex;gap:6px;align-items:center;margin:6px 0;font-size:.88rem}
+.tb-g-etat{display:inline-block;margin-left:4px;padding:0 8px;border-radius:999px;font-size:.78rem;font-weight:600;vertical-align:1px}
+.tb-g-etat.ok{background:color-mix(in srgb,var(--tb-ok) 18%,transparent);color:var(--ink)}
+.tb-g-etat.av{background:var(--acc-soft);color:var(--ink)}
+.tb-g-etat.rep{background:color-mix(in srgb,var(--tb-ko) 18%,transparent);color:var(--ink)}
+.tb-envois-tous{max-height:460px;overflow:auto}
+.tb-envois-tous .tb-expl{white-space:normal}
+.tb-his{max-height:none}
+.tb-his-j{margin:16px 0 2px;font-size:1rem;text-transform:capitalize}
+.tb-his-j:first-child{margin-top:0}
+.tb-his-j .small{text-transform:none;font-weight:400}
+.tb-his li>span:last-child{min-width:0}
+.tb-his .tb-expl{color:var(--muted);font-style:italic}
+.tb-his-g .tb-gammes{flex:1;min-width:0;margin:0}
+.tb-journal li.tb-gamme{display:block;padding:10px 12px;border:1px solid var(--line)}
 
