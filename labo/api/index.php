@@ -948,7 +948,43 @@ function ceintureInfo(string $id): array {
   if (preg_match('/^(\w+)-expert$/', $id, $m)) return ['ech' => $m[1], 'niv' => '', 'coul' => 'expert'];
   return ['ech' => '?', 'niv' => '', 'coul' => ''];
 }
-function datesBadges(array $chrono, array $ceintures, string $niv, ?DateTimeImmutable $test): array {
+/* badges des parcours et « Positionné » = diagnostic d'entrée (07/12/2026) : même calcul que badges.js (parcours) ;
+   parcours-ref.json (écrit par build_ovh.py) donne les étapes et les réponses attendues des diagnostics de chaque parcours. */
+function refParcours(): array { static $R = null; if ($R === null) { $R = json_decode((string) @file_get_contents(__DIR__ . '/parcours-ref.json'), true); if (!is_array($R)) $R = []; } return $R; }
+function badgesParcours(array $P): array {
+  $B = []; $pose = function (string $id, $d) use (&$B) { if ($d && (!isset($B[$id]) || $d < $B[$id])) $B[$id] = $d; };
+  $REF = refParcours(); $prog = objA($P['prog'] ?? []);
+  $juste = function ($rep, $Q) { if (!is_array($rep) || !$Q) return null; $n = 0; foreach ($Q as $i => $r) if (($rep[$i] ?? null) === $r) $n++; return $n; };
+  $passes = [];
+  foreach ((is_array($P['diagH'] ?? null) ? $P['diagH'] : []) as $h) if (is_array($h) && ($d = dateFrMidi($h['date'] ?? '')))
+    $passes[] = ['pid' => (string) ($h['pid'] ?? ''), 'k' => (string) ($h['k'] ?? ''), 'd' => $d, 'pct' => +($h['n'] ?? 0) ? +($h['ok'] ?? 0) / +$h['n'] : null];
+  foreach (['d' => 'diag', 's' => 'sortie'] as $k => $c) foreach (objA($P[$c] ?? []) as $pid => $x) { $x = objA($x); if (!($d = dateFrMidi($x['date'] ?? ''))) continue;
+    $Q = $REF[$pid][$k === 'd' ? 'dg' : 'so'] ?? []; $ok = $juste($x['rep'] ?? null, $Q);
+    $passes[] = ['pid' => (string) $pid, 'k' => $k, 'd' => $d, 'pct' => $ok !== null ? $ok / count($Q) : null]; }
+  usort($passes, fn($a, $b) => $a['d'] <=> $b['d']);
+  foreach ($passes as $x) if ($x['k'] === 'd') $pose('lab-test', $x['d']);
+  foreach ($passes as $x) if ($x['k'] === 's') {
+    if ($x['pct'] !== null && $x['pct'] >= .8) $pose('lp-examen', $x['d']);
+    foreach ($passes as $y) if ($y['k'] === 'd' && $y['pid'] === $x['pid'] && $y['pct'] !== null && $y['d'] <= $x['d']) { if ($x['pct'] !== null && $x['pct'] - $y['pct'] >= .2 - 1e-9) $pose('lp-progres', $x['d']); break; }
+  }
+  $fin = []; $cons = []; $parP = [];
+  foreach ($prog as $k => $x) { $x = objA($x); if (!preg_match('/^([^:]+):(.+?)(?::([cd]))?$/', (string) $k, $m) || !($d = dateFrMidi($x['date'] ?? ''))) continue;
+    $c = $m[3] ?? '';
+    if ($c === '' && !empty($x['done'])) { $fin[] = $d; $parP[$m[1]][] = [$m[2], $d]; }
+    elseif ($c === 'c' && +($x['total'] ?? 0)) $cons[] = $d;
+    elseif ($c === 'd' && +($x['total'] ?? 0) && +($x['score'] ?? 0) / +$x['total'] >= .8) $pose('lp-defi', $d); }
+  sort($fin); sort($cons);
+  if ($fin) $pose('lp-etape', $fin[0]);
+  if (count($fin) >= 10) $pose('lp-10', $fin[9]);
+  if (count($cons) >= 5) $pose('lp-conso', $cons[4]);
+  foreach ($parP as $pid => $L) { $S = $REF[$pid]['s'] ?? []; if (!$S) continue;
+    $L = array_values(array_map(fn($x) => $x[1], array_filter($L, fn($x) => in_array($x[0], $S, true)))); sort($L);
+    $moitie = (int) ceil(count($S) / 2);
+    if (count($L) >= $moitie) $pose('lp-moitie', $L[$moitie - 1]);
+    if (count($L) >= count($S)) $pose('lp-fini', $L[count($S) - 1]); }
+  return $B;
+}
+function datesBadges(array $chrono, array $ceintures, string $niv, ?DateTimeImmutable $test, array $P = []): array {
   $R = []; $pose = function (string $id, $d) use (&$R) { if (!isset($R[$id]) && $d) $R[$id] = $d; };
   $lots = []; $jours = []; $sem = []; $bas = []; $temps = 0; $ecrites = 0;
   foreach ($chrono as $e) {
@@ -966,6 +1002,7 @@ function datesBadges(array $chrono, array $ceintures, string $niv, ?DateTimeImmu
     if ($s['pct'] < 60) $bas[$s['id']] = true; elseif ($s['pct'] >= 80 && !empty($bas[$s['id']])) $pose('lab-progres', $e['d']);
   }
   $pose('lab-test', $test);
+  foreach (badgesParcours($P) as $id => $d) if (!isset($R[$id]) || $d < $R[$id]) $R[$id] = $d;
   $C = array_map(fn($c) => $c + ['d' => dateFrMidi($c['s']['date'] ?? '') ?: new DateTimeImmutable('now', new DateTimeZone('Europe/Paris'))], $ceintures);
   usort($C, fn($a, $b) => $a['d'] <=> $b['d']);
   $par = []; $nc = (int) $niv;
@@ -1018,7 +1055,7 @@ function eleveCahier(array $c, array $e, string $niv): array {
   }
   $t1 = null; foreach ($J as $x) if (($x['t'] ?? '') === 'test') { $t1 = dateTs($x['ts'] ?? null); break; }
   if (!$t1 && !empty($etat['fc']['test']['date'])) $t1 = dateFrMidi($etat['fc']['test']['date']);
-  $B = datesBadges($chrono, $cein, $niv, $t1);
+  $B = datesBadges($chrono, $cein, $niv, $t1, objA($etat['labo']['parcours'] ?? []));
   rsort($dates);
   /* atelier de calligraphie terminé (05/12/2026) : le Cahier de suivi donne alors le badge « Belle écriture » (f-ecriture) */
   $at = []; if (($d = dateFrMidi(objA($etat['labo']['calli'] ?? [])['fini'] ?? ''))) $at['calligraphie'] = jourCle($d);
