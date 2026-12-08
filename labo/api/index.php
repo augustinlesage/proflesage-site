@@ -439,7 +439,7 @@ function eleve(string $action, array $body): void {
     avecVerrou("{$j['cl']}-{$j['el']}", function () use ($j, $action, $body) {
       $rec = lireJ(recRel($j['cl'], $j['el']));
       if (!$rec || (int) ($rec['pv'] ?? 0) !== $j['pv']) erreur('Session expirée : reconnecte-toi.', 401);
-      if ($action === 'charger') { $g = (lireJ('cahier-badges.json', [])['eleves'] ?? [])[$j['el']]['graphie'] ?? null; repondre(['etat' => etatPropre($rec['etat'] ?? [])] + ($g === null ? [] : ['graphie' => (bool) $g])); }
+      if ($action === 'charger') { $g = (lireJ('cahier-badges.json', [])['eleves'] ?? [])[$j['el']]['graphie'] ?? null; repondre(['etat' => etatPropre($rec['etat'] ?? []), 'gammes' => gammesDe($rec)] + ($g === null ? [] : ['graphie' => (bool) $g])); }
       /* notification « Nouveau badge » (Augustin, 06/12/2026) : bvus = badges déjà montrés à l'élève (null = jamais : rien n'est annoncé la première fois) */
       if ($action === 'badges') repondre(badgesEleve($j['cl'], $j['el']) + ['vus' => isset($rec['bvus']) && is_array($rec['bvus']) ? $rec['bvus'] : null]);
       if ($action === 'badges-vus') {
@@ -574,7 +574,23 @@ function plansClasse(string $cl): array { $p = plans(); return array_values(is_a
 function plansEleve(string $cl, string $el): array {
   return array_values(array_map(fn($x) => array_intersect_key($x, array_flip(['id', 'pid', 'sid', 'ch', 'date'])), array_filter(plansClasse($cl), fn($x) => in_array($el, $x['el'] ?? [], true))));
 }
+/* Gamme d'écriture validée par le professeur (Augustin, 07/12/2026) : plume sur l'étape, badge, bonus de +0,5 sur la note Parcours (au plus +2 par période).
+   Gardée dans la fiche de l'élève, hors de son état synchronisé : $r['gammes'] = { "pid:étape:w0": "jj/mm/aaaa" }. */
+function gammesDe($r) { $g = is_array($r['gammes'] ?? null) ? $r['gammes'] : []; return $g ?: new stdClass(); }
 function prof(string $action, array $body): void {
+  if ($action === 'valider-gamme') {
+    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $id = (string) ($body['id'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
+    if (!preg_match('/^n[a-z0-9]{1,6}:[A-Za-z0-9-]{1,12}:w\d{1,2}$/', $id)) erreur('Gamme inconnue.');
+    $date = (string) ($body['date'] ?? ''); if (!preg_match('#^\d{2}/\d{2}/\d{4}$#', $date)) $date = date('d/m/Y');
+    avecVerrou("$cl-$el", function () use ($cl, $el, $id, $date, $body) {
+      $r = lireJ(recRel($cl, $el)); if (!$r) erreur('Élève sans progression.', 404);
+      $g = is_array($r['gammes'] ?? null) ? $r['gammes'] : [];
+      if (!empty($body['retirer'])) unset($g[$id]); else $g[$id] = $date;
+      $r['gammes'] = $g; ecrireJ(recRel($cl, $el), $r);
+      ajouterJournal($cl, $el, [['ts' => maintenant(), 't' => 'gamme', 'id' => $id, 'ok' => empty($body['retirer'])]]);
+      repondre(['ok' => true, 'gammes' => gammesDe($r)]);
+    });
+  }
   if ($action === 'plans') { if (!okId($body['cl'] ?? null)) erreur('Classe inconnue.'); repondre(['plans' => plansClasse($body['cl'])]); }
   if ($action === 'plan-ajouter' || $action === 'plan-retirer') {
     $cl = $body['cl'] ?? null; if (!okId($cl) || !classeParId($cl)) erreur('Classe inconnue.');
@@ -661,7 +677,7 @@ function prof(string $action, array $body): void {
       $cl = basename(dirname($f)); $el = basename($f, '.json');
       if (!empty($body['cl']) && $body['cl'] !== $cl) continue;
       $r = json_decode((string) file_get_contents($f), true); if (!$r) continue;
-      $out[] = ['cl' => $cl, 'el' => $el, 'etat' => etatPropre($r['etat'] ?? []), 'cree' => $r['cree'] ?? null, 'maj' => $r['maj'] ?? null, 'vu' => $r['vu'] ?? null, 'code' => codeBilansDe($r, $el) !== '', 'bcode' => codeBilansDe($r, $el), 'bloque' => ($r['bloque'] ?? 0) > microtime(true) * 1000];
+      $out[] = ['cl' => $cl, 'el' => $el, 'etat' => etatPropre($r['etat'] ?? []), 'cree' => $r['cree'] ?? null, 'maj' => $r['maj'] ?? null, 'vu' => $r['vu'] ?? null, 'code' => codeBilansDe($r, $el) !== '', 'bcode' => codeBilansDe($r, $el), 'bloque' => ($r['bloque'] ?? 0) > microtime(true) * 1000, 'gammes' => gammesDe($r)];
     }
     repondre(['eleves' => $out]);
   }
@@ -678,7 +694,7 @@ function prof(string $action, array $body): void {
       reparerBilans($cl, $e['id']);
       $r = lireJ(recRel($cl, $e['id']));
       $out[] = ['el' => $e['id'], 'etat' => $r ? etatPropre($r['etat'] ?? []) : null, 'cree' => $r['cree'] ?? null, 'vu' => $r['vu'] ?? null, 'maj' => $r['maj'] ?? null, 'code' => codeBilansDe($r, $e['id']) !== '', 'bcode' => codeBilansDe($r, $e['id']),
-        'journal' => lireJournal($cl, $e['id']), 'bilans' => listeBilans($cl, $e['id'])];
+        'journal' => lireJournal($cl, $e['id']), 'bilans' => listeBilans($cl, $e['id']), 'gammes' => $r ? gammesDe($r) : new stdClass()];
     }
     repondre(['eleves' => $out, 'maintenant' => maintenant()]);
   }
@@ -919,7 +935,7 @@ function badgesParcours(array $P): array {
     if (count($L) >= count($S)) $pose('lp-fini', $L[count($S) - 1]); }
   return $B;
 }
-function datesBadges(array $chrono, array $ceintures, string $niv, ?DateTimeImmutable $test, array $P = []): array {
+function datesBadges(array $chrono, array $ceintures, string $niv, ?DateTimeImmutable $test, array $P = [], array $G = []): array {
   $R = []; $pose = function (string $id, $d) use (&$R) { if (!isset($R[$id]) && $d) $R[$id] = $d; };
   $lots = []; $jours = []; $sem = []; $bas = []; $temps = 0; $ecrites = 0;
   foreach ($chrono as $e) {
@@ -937,6 +953,8 @@ function datesBadges(array $chrono, array $ceintures, string $niv, ?DateTimeImmu
     if ($s['pct'] < 60) $bas[$s['id']] = true; elseif ($s['pct'] >= 80 && !empty($bas[$s['id']])) $pose('lab-progres', $e['d']);
   }
   $pose('lab-test', $test);
+  /* « Cinq gammes » : 5 gammes d'écriture validées par le professeur (08/12/2026) */
+  $GD = array_values(array_filter(array_map('dateFrMidi', $G))); sort($GD); if (count($GD) >= 5) $pose('lp-gammes', $GD[4]);
   foreach (badgesParcours($P) as $id => $d) if (!isset($R[$id]) || $d < $R[$id]) $R[$id] = $d;
   $C = array_map(fn($c) => $c + ['d' => dateFrMidi($c['s']['date'] ?? '') ?: new DateTimeImmutable('now', new DateTimeZone('Europe/Paris'))], $ceintures);
   usort($C, fn($a, $b) => $a['d'] <=> $b['d']);
@@ -990,7 +1008,7 @@ function eleveCahier(array $c, array $e, string $niv): array {
   }
   $t1 = null; foreach ($J as $x) if (($x['t'] ?? '') === 'test') { $t1 = dateTs($x['ts'] ?? null); break; }
   if (!$t1 && !empty($etat['fc']['test']['date'])) $t1 = dateFrMidi($etat['fc']['test']['date']);
-  $B = datesBadges($chrono, $cein, $niv, $t1, objA($etat['labo']['parcours'] ?? []));
+  $B = datesBadges($chrono, $cein, $niv, $t1, objA($etat['labo']['parcours'] ?? []), is_array($r['gammes'] ?? null) ? $r['gammes'] : []);
   rsort($dates);
   /* atelier de calligraphie terminé (05/12/2026) : le Cahier de suivi donne alors le badge « Belle écriture » (f-ecriture) */
   $at = []; if (($d = dateFrMidi(objA($etat['labo']['calli'] ?? [])['fini'] ?? ''))) $at['calligraphie'] = jourCle($d);
