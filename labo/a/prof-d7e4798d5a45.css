@@ -1050,6 +1050,7 @@ ul.fl-puces>li>p{margin:0 0 6px}
 .cle-box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:6px 0 14px}
 .card p.cle,.cle-box p.cle{font-size:1.1em;margin:0 0 14px}
 .cle-box ol.pas{gap:12px}
+.cours-bases .cle-box .ex-resolu{background:none;padding:0;margin:0}
 .cle-sous{background:var(--sheet);border-radius:10px;padding:10px 14px;margin-top:14px}
 .etiq{display:inline-block;padding:0 8px;border-radius:6px;font-weight:600;font-style:normal;line-height:1.6}
 .etiq.cod{background:#dce7f8;color:#2b5590}.etiq.coi{background:#fbe5d0;color:#8f4c15}.etiq.attr{background:#dbefe1;color:#2a6b3e}
