@@ -34502,10 +34502,10 @@ const LABO = (function () {
     const g = s.gamme, tx = m.texte;
     const gamme = opt.gamme && g ? S('Gamme d’écriture', `${tx ? `<div class="cadre texte"><p class="lab">${fmt(tx.titre)}</p>${fmt(tx.html)}<p class="src">${fmt(tx.source)}</p></div>` : ''}${X(Object.assign({ kind: 'explique', libre: true, titre: g.titre || 'J’écris' }, { items: [Object.assign({}, g)] }), 'gamme').replace('<div class="lignes">' + '<span></span>'.repeat(5), '<div class="lignes">' + '<span></span>'.repeat(10))}`) : '';
     const fiche = `<article class="fiche m-${d[1]}">
-      <header><p class="sur"><span>Laboratoire de la langue · ${esc(p.titre)} · ${esc(d[0])}</span><span class="auteur">M. Lesage, enseignant de français</span></p><h2>${fmt(s.titre)}</h2>${s.sub ? `<p class="sub">${fmt(s.sub)}</p>` : ''}
+      <header><p class="sur"><span>Laboratoire de la langue · ${esc(p.titre)} · ${esc(d[0])}</span><span class="auteur">M. Lesage</span></p><h2>${fmt(s.titre)}</h2>${s.sub ? `<p class="sub">${fmt(s.sub)}</p>` : ''}
         <p class="nom"><span>Prénom${NB}: </span><span>Classe${NB}: </span><span>Date${NB}: </span></p></header>
       ${bases}${rappel}${observer}${retenir}${exos}${reflexe}${defi}${gamme}</article>`;
-    const corrige = `<article class="corrige"><header><p class="sur"><span>Corrigé · ${esc(p.titre)}</span><span class="auteur">M. Lesage, enseignant de français</span></p><h2>${fmt(s.titre)}</h2></header>${cor.map(c => c[1]).join('')}</article>`;
+    const corrige = `<article class="corrige"><header><p class="sur"><span>Corrigé · ${esc(p.titre)}</span><span class="auteur">M. Lesage</span></p><h2>${fmt(s.titre)}</h2></header>${cor.map(c => c[1]).join('')}</article>`;
     return { fiche, corrige };
   }
 
