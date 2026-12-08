@@ -1033,8 +1033,8 @@ html.dys .surl,html.dys .g-phr i.phr{background:none;text-decoration:underline;t
 /* relecture L2 (08/12/2026) : exemple seul sur sa ligne, flèche courbe du verbe vers son complément, puces → pour hiérarchiser */
 .card p.ex-ligne,p.ex-ligne{margin:4px 0 12px 1.2em}
 .arc{position:relative;display:inline-block;padding-top:.85em}
-.arc::before{content:"";position:absolute;left:1.4em;right:2.6em;top:.2em;height:.65em;border:2px solid var(--m,var(--brick));border-bottom:0;border-radius:.7em .7em 0 0}
-.arc::after{content:"";position:absolute;right:calc(2.6em - 5px);top:.78em;border:5px solid transparent;border-top:7px solid var(--m,var(--brick));border-bottom:0}
+.arc::before{content:"";position:absolute;left:var(--l,1.4em);right:var(--r,2.6em);top:.2em;height:.65em;border:2px solid var(--m,var(--brick));border-bottom:0;border-radius:.7em .7em 0 0}
+.arc::after{content:"";position:absolute;right:calc(var(--r,2.6em) - 5px);top:.78em;border:5px solid transparent;border-top:7px solid var(--m,var(--brick));border-bottom:0}
 ul.fl-puces{list-style:none;padding-left:0;margin:10px 0}
 ul.fl-puces>li{position:relative;padding-left:1.6em;margin:0 0 12px}
 ul.fl-puces>li::before{content:"→";position:absolute;left:0;top:0;color:var(--m,var(--brick));font-weight:700}
