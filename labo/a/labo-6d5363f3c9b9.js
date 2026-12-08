@@ -34412,7 +34412,7 @@ const LABO = (function () {
   const consigne = (e, papier) => { const c = e.consigne && !ecran(e.consigne) ? e.consigne : papier; return c ? `<p class="cons">${fmt(c)}</p>` : ''; };
   const cases = o => !Array.isArray(o) ? lignes(1) : `<span class="opts">${o.map(x => `<span class="opt"><span class="case"></span>${fmt(x)}</span>`).join('')}</span>`;
   const trou = '<span class="trou"></span>';
-  const lignes = n => `<div class="lignes" style="height:${n * 9}mm"></div>`;
+  const lignes = n => `<div class="lignes">${'<span></span>'.repeat(n)}</div>`; /* vrais traits : un dégradé répété s’affichait en blocs de couleur dans certains lecteurs PDF (Aperçu, 08/12/2026) */
   const rep = r => String(r).split('|').map(fmt).join(' ou ');
 
   /* ---------- un exercice : [html de la fiche, html du corrigé] ---------- */
@@ -34500,7 +34500,7 @@ const LABO = (function () {
     const reflexe = rf && rf.items && rf.items.length ? S('Réflexe', X({ kind: 'choice', titre: '', consigne: rf.consigne, options: rf.options, items: rf.items.slice(0, 10).map(x => [x[0], x[1], '']) }, 'reflexe', 'Réflexe')) : '';
     const defi = opt.defi && s.defi && s.defi.length ? S('Défi', s.defi.map(e => X(e, 'defi')).join('')) : '';
     const g = s.gamme, tx = m.texte;
-    const gamme = opt.gamme && g ? S('Gamme d’écriture', `${tx ? `<div class="cadre texte"><p class="lab">${fmt(tx.titre)}</p>${fmt(tx.html)}<p class="src">${fmt(tx.source)}</p></div>` : ''}${X(Object.assign({ kind: 'explique', libre: true, titre: g.titre || 'J’écris' }, { items: [Object.assign({}, g)] }), 'gamme').replace('style="height:45mm"', 'style="height:90mm"')}`) : '';
+    const gamme = opt.gamme && g ? S('Gamme d’écriture', `${tx ? `<div class="cadre texte"><p class="lab">${fmt(tx.titre)}</p>${fmt(tx.html)}<p class="src">${fmt(tx.source)}</p></div>` : ''}${X(Object.assign({ kind: 'explique', libre: true, titre: g.titre || 'J’écris' }, { items: [Object.assign({}, g)] }), 'gamme').replace('<div class="lignes">' + '<span></span>'.repeat(5), '<div class="lignes">' + '<span></span>'.repeat(10))}`) : '';
     const fiche = `<article class="fiche m-${d[1]}">
       <header><p class="sur">Laboratoire de la langue · ${esc(p.titre)} · ${esc(d[0])}</p><h2>${fmt(s.titre)}</h2>${s.sub ? `<p class="sub">${fmt(s.sub)}</p>` : ''}
         <p class="nom"><span>Prénom${NB}: </span><span>Classe${NB}: </span><span>Date${NB}: </span></p></header>
@@ -34540,7 +34540,7 @@ const LABO = (function () {
   .opt { display: inline-flex; align-items: baseline; gap: 6px; } .opt.bloc { display: flex; margin: 2px 0; }
   .case { flex: none; display: inline-block; width: 3.2mm; height: 3.2mm; border: 1.2px solid #4a5563; border-radius: 1px; transform: translateY(.4mm); }
   .trou { display: inline-block; min-width: 30mm; border-bottom: 1.2px dotted #4a5563; height: 1em; vertical-align: baseline; }
-  .lignes { margin: 3px 0 4px; background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(9mm - 1px), #b8c0cc calc(9mm - 1px), #b8c0cc 9mm); }
+  .lignes { margin: 3px 0 4px; } .lignes span { display: block; height: 9mm; border-bottom: 0.8pt solid #9aa3b0; }
   .grp { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 2px 0; } .grp span { padding: 1px 7px; border: 1px solid #b8c0cc; border-radius: 4px; }
   .grp .pp { border-style: dashed; color: #3c4655; }
   .etq span { display: inline-block; margin: 0 4px; padding: 0 7px; border: 1px solid #b8c0cc; border-radius: 10px; font-size: 10.5pt; }
