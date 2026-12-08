@@ -187,6 +187,8 @@ footer a{color:var(--muted)}
 .pill.on{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
 .pill.ok{background:rgba(79,154,94,.16);color:#2f6b3c;border-color:transparent;font-weight:700}
 .pill.warn{background:var(--sun-soft);color:var(--sun-ink);border-color:transparent;font-weight:700}
+.pill.lock{border-style:dashed}
+.lrow.lock .belt{opacity:.55}
 .pill.ko{background:var(--brick-soft);color:var(--brick);border-color:transparent;font-weight:700}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill.ok{color:#9fd8ab}}
 :root[data-theme="dark"] .pill.ok{color:#9fd8ab}
@@ -1504,4 +1506,8 @@ body>.wrap{padding-top:0}
 .p-classe-el .p-av{color:var(--warn,#b45309)}
 .p-classe-el tr.p-jamais th a{font-weight:400;color:var(--muted)}
 .p-classe-el tfoot td,.p-classe-el tfoot th{border-top:3px solid var(--clay);background:color-mix(in srgb,var(--ink) 3%,transparent)}
+/* Séance de ceintures dans À faire (07/12/2026) */
+.p-seance.ouverte{border-left:4px solid var(--m-ceintures, var(--ink))}
+.p-seance .p-row{align-items:flex-end;gap:12px;flex-wrap:wrap}
+.p-seance details{margin-top:10px}
 

@@ -116,15 +116,54 @@ function maintenant(): string { return gmdate('Y-m-d\TH:i:s.v\Z'); }
 function reglages(): array {
   $r = lireJ('reglages.json', []); $r = is_array($r) ? $r : [];
   $s = (int) ($r['lireSec'] ?? 2);
-  return ['lireCorrection' => ($r['lireCorrection'] ?? true) !== false, 'lireSec' => ($s >= 1 && $s <= 30) ? $s : 2, 'ecoute' => ($r['ecoute'] ?? true) !== false];
+  $o = $r['ceintOrdre'] ?? 'strict';
+  return ['lireCorrection' => ($r['lireCorrection'] ?? true) !== false, 'lireSec' => ($s >= 1 && $s <= 30) ? $s : 2, 'ecoute' => ($r['ecoute'] ?? true) !== false,
+    'ceintSeance' => ($r['ceintSeance'] ?? true) !== false, 'ceintOrdre' => in_array($o, ['strict', 'noire', 'libre'], true) ? $o : 'strict'];
 }
 function majReglages(array $body): array {
   $neuf = [];
   if (array_key_exists('lireCorrection', $body)) { if (!is_bool($body['lireCorrection'])) erreur('Réglage invalide.'); $neuf['lireCorrection'] = $body['lireCorrection']; }
   if (array_key_exists('ecoute', $body)) { if (!is_bool($body['ecoute'])) erreur('Réglage invalide.'); $neuf['ecoute'] = $body['ecoute']; }
+  if (array_key_exists('ceintSeance', $body)) { if (!is_bool($body['ceintSeance'])) erreur('Réglage invalide.'); $neuf['ceintSeance'] = $body['ceintSeance']; }
+  if (array_key_exists('ceintOrdre', $body)) { if (!in_array($body['ceintOrdre'], ['strict', 'noire', 'libre'], true)) erreur('Réglage invalide.'); $neuf['ceintOrdre'] = $body['ceintOrdre']; }
   if (array_key_exists('lireSec', $body)) { $s = $body['lireSec']; if (!is_int($s) || $s < 1 || $s > 30) erreur('La durée doit être comprise entre 1 et 30 secondes.'); $neuf['lireSec'] = $s; }
   if ($neuf) avecVerrou('reglages', function () use ($neuf) { $r = lireJ('reglages.json', []); $r = is_array($r) ? $r : []; ecrireJ('reglages.json', array_merge($r, $neuf)); });
   return reglages();
+}
+/* Séances de ceintures (Augustin, 07/12/2026 : « seul l'enseignant ouvre le passage d'une ceinture, pour éviter que les élèves les passent chez eux ») :
+   le professeur ouvre les tests pour une classe, ou pour un seul élève, pendant une durée limitée (À faire). Hors séance, l'élève peut seulement
+   s'entrainer sans compter. Au début d'un test compté, le serveur donne un ticket (rec.ticketsC[id] = fin de validité) ; à l'enregistrement,
+   un nouvel essai de ceinture sans ticket est ignoré (voir filtrerCeintures). Réglage ceintSeance = false : tests ouverts en permanence, comme avant. */
+function seancesC(): array {
+  $S = lireJ('seances-ceintures.json', []); $S = is_array($S) ? $S : []; $now = time(); $out = ['cl' => [], 'el' => []];
+  foreach (['cl', 'el'] as $k) foreach ((is_array($S[$k] ?? null) ? $S[$k] : []) as $id => $fin) if (is_string($fin) && strtotime($fin) > $now) $out[$k][$id] = $fin;
+  return $out;
+}
+/* fin de la séance ouverte pour cet élève (la plus tardive entre la classe et l'élève seul), ou null */
+function seanceDe(string $cl, string $el): ?string {
+  $S = seancesC(); $f = array_filter([$S['cl'][$cl] ?? null, $S['el']["$cl/$el"] ?? null]);
+  if (!$f) return null; usort($f, fn($a, $b) => strtotime($b) <=> strtotime($a)); return $f[0];
+}
+function isoDans(int $sec): string { return gmdate('Y-m-d\TH:i:s.000\Z', time() + $sec); }
+function ticketValide(array $rec, string $id): bool { $t = $rec['ticketsC'][$id] ?? null; return is_string($t) && strtotime($t) > time(); }
+/* garde côté serveur : les essais de ceinture comptés qui arrivent sans ticket valide sont remplacés par ce que le serveur sait déjà */
+function cleHist($h): string { $h = objA($h); return json_encode([$h['d'] ?? '', $h['sc'] ?? '', $h['n'] ?? '', $h['r'] ?? '']); }
+function filtrerCeintures(array &$rec, array $avant, array $neuf): array {
+  if (!reglages()['ceintSeance']) return $neuf;
+  $Ca = objA(($avant['labo'] ?? [])['ceintures'] ?? []); $Cn = objA(($neuf['labo'] ?? [])['ceintures'] ?? []);
+  if (!$Cn) return $neuf;
+  foreach ($Cn as $id => $s) {
+    $s = objA($s); $v = isset($Ca[$id]) ? objA($Ca[$id]) : null;
+    $connus = []; foreach ((array) ($v['hist'] ?? []) as $h) $connus[cleHist($h)] = 1;
+    $nouveau = false; foreach ((array) ($s['hist'] ?? []) as $h) if (!isset($connus[cleHist($h)])) { $nouveau = true; break; }
+    if (!$nouveau && rangC($s) === 2 && rangC($v) < 2) $nouveau = true;
+    if (!$nouveau && rangC($s) === 2 && rangC($v) === 2 && (($s['date'] ?? '') !== ($v['date'] ?? '') || (float) ($s['score'] ?? 0) > (float) ($v['score'] ?? 0))) $nouveau = true;
+    if (!$nouveau) continue;
+    if (ticketValide($rec, (string) $id)) { unset($rec['ticketsC'][$id]); continue; }
+    if ($v) $Cn[$id] = $v; else unset($Cn[$id]);
+  }
+  $neuf['labo']['ceintures'] = $Cn ?: new stdClass();
+  return $neuf;
 }
 function classes(): array { $c = lireJ('classes.json', null); return is_array($c) && isset($c['list']) ? $c : ['list' => []]; }
 function classeParCode($code): ?array { foreach (classes()['list'] as $c) if (!empty($c['code']) && norm($c['code']) === norm($code)) return $c; return null; }
@@ -434,7 +473,7 @@ function eleve(string $action, array $body): void {
       repondre(['jeton' => jeton($cl, $el, (int) ($rec['pv'] ?? 0)), 'etat' => etatPropre($rec['etat'] ?? []), 'prenom' => $e['prenom'], 'classe' => $c['nom']]);
     });
   }
-  if ($action === 'charger' || $action === 'sauver' || $action === 'journal' || $action === 'badges' || $action === 'badges-vus' || $action === 'comportement' || $action === 'travail' || $action === 'relecture' || $action === 'relecture-sauver') {
+  if ($action === 'charger' || $action === 'sauver' || $action === 'ceintures-statut' || $action === 'ceinture-debut' || $action === 'journal' || $action === 'badges' || $action === 'badges-vus' || $action === 'comportement' || $action === 'travail' || $action === 'relecture' || $action === 'relecture-sauver') {
     $j = lireJeton($body['jeton'] ?? ''); if (!$j) erreur('Session expirée : reconnecte-toi.', 401);
     avecVerrou("{$j['cl']}-{$j['el']}", function () use ($j, $action, $body) {
       $rec = lireJ(recRel($j['cl'], $j['el']));
@@ -452,9 +491,21 @@ function eleve(string $action, array $body): void {
       if ($action === 'relecture') repondre(['relec' => lireJ(relRel($j['cl'], $j['el'])), 'cat' => relecCatalogue()]);
       if ($action === 'relecture-sauver') { $n = relecPropre($body['relec'] ?? [], lireJ(relRel($j['cl'], $j['el'])), false); ecrireJ(relRel($j['cl'], $j['el']), $n); repondre(['relec' => $n]); }
       if ($action === 'journal') repondre(['journal' => array_slice(lireJournal($j['cl'], $j['el']), -500), 'bilans' => listeBilans($j['cl'], $j['el'])]);
+      /* séances de ceintures (07/12/2026) : état de la séance pour cet élève, puis ticket au début d'un test compté */
+      if ($action === 'ceintures-statut' || $action === 'ceinture-debut') {
+        $g = reglages(); $fin = $g['ceintSeance'] ? seanceDe($j['cl'], $j['el']) : null;
+        $c = classeParId($j['cl']); $niv = preg_match('/[3-6]/', (string) ($c['nom'] ?? ''), $m) ? $m[0] : '';
+        $st = ['seance' => $g['ceintSeance'], 'ouvert' => !$g['ceintSeance'] || $fin !== null, 'fin' => $fin, 'ordre' => $g['ceintOrdre'], 'niv' => $niv, 'maintenant' => maintenant()];
+        if ($action === 'ceintures-statut') repondre($st);
+        $id = (string) ($body['id'] ?? ''); if (!preg_match('/^[a-z]{1,20}-([3-6]-[a-z]{1,10}|expert)$/', $id)) erreur('Ceinture inconnue.');
+        if (!$st['ouvert']) erreur('Le test n’est pas ouvert : ton professeur ouvre les ceintures en classe.', 403);
+        $rec['ticketsC'] = array_filter(is_array($rec['ticketsC'] ?? null) ? $rec['ticketsC'] : [], fn($t) => is_string($t) && strtotime($t) > time());
+        $rec['ticketsC'][$id] = isoDans(90 * 60); /* le temps de finir le test, même si la séance se ferme entretemps */
+        ecrireJ(recRel($j['cl'], $j['el']), $rec); repondre($st + ['ticket' => true]);
+      }
       $txt = json_encode($body['etat'] ?? new stdClass()); if (strlen((string) $txt) > MAX_ETAT) erreur('Progression trop volumineuse.', 413);
       $avant = etatPropreA($rec['etat'] ?? []);
-      $apres = fusion($avant, etatPropreA($body['etat'] ?? []));
+      $apres = fusion($avant, filtrerCeintures($rec, $avant, etatPropreA($body['etat'] ?? [])));
       ajouterJournal($j['cl'], $j['el'], differences($avant, $apres, maintenant()));
       $rec['etat'] = $apres; $rec['maj'] = $rec['vu'] = maintenant();
       ecrireJ(recRel($j['cl'], $j['el']), $rec);
@@ -653,6 +704,20 @@ function prof(string $action, array $body): void {
     }
     usort($out, fn($a, $b) => strcmp($a['ev']['ts'], $b['ev']['ts']));
     repondre(['maintenant' => $now, 'envois' => array_slice($out, -100)]);
+  }
+  if ($action === 'seances') repondre(seancesC() + ['maintenant' => maintenant()]);
+  if ($action === 'seance') { /* ouvrir (minutes > 0) ou fermer (0) la séance de ceintures d'une classe ou d'un élève */
+    $cl = $body['cl'] ?? ''; $el = (string) ($body['el'] ?? ''); $min = $body['minutes'] ?? 0;
+    if (!okId($cl) || !($c = classeParId($cl))) erreur('Classe inconnue.');
+    if ($el !== '' && !in_array($el, array_column($c['eleves'], 'id'), true)) erreur('Élève inconnu.');
+    if (!is_int($min) || $min < 0 || $min > 600) erreur('Durée invalide.');
+    avecVerrou('seances-ceintures', function () use ($cl, $el, $min) {
+      $S = seancesC(); $k = $el === '' ? 'cl' : 'el'; $id = $el === '' ? $cl : "$cl/$el";
+      if ($min > 0) $S[$k][$id] = isoDans($min * 60); else unset($S[$k][$id]);
+      if ($el === '' && $min === 0) foreach (array_keys($S['el']) as $x) if (strpos($x, "$cl/") === 0) unset($S['el'][$x]); /* fermer la classe ferme aussi les élèves seuls */
+      ecrireJ('seances-ceintures.json', ['cl' => $S['cl'] ?: new stdClass(), 'el' => $S['el'] ?: new stdClass()]);
+    });
+    repondre(seancesC() + ['maintenant' => maintenant()]);
   }
   if ($action === 'classes') repondre(classes());
   if ($action === 'reglages') repondre(majReglages($body));
