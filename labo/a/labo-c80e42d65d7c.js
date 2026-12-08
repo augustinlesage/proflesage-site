@@ -33285,6 +33285,8 @@ const LABO = (function () {
   const key = (pid, s) => pid + ':' + s.id;
   const flat = pid => { const out = []; (NP[pid].modules || []).forEach(m => m.steps.forEach(s => out.push({ m, s }))); return out; };
   const fait = (pid, s) => P.prog[key(pid, s)] && P.prog[key(pid, s)].done;
+  /* étape commencée, pas terminée (08/12/2026) : un résultat partiel enregistré, ou des réponses gardées en cours */
+  const enCours = (pid, s) => { const k = key(pid, s), e = P.encours && P.encours[k]; return !fait(pid, s) && (!!P.prog[k] || !!(e && !e.fin)); };
   /* Progression panachée (Augustin, 30/11/2026) : NPARC[pid].temps (parcours-donnees/progression.js) donne l’ordre des étapes
      en « temps » qui mêlent les domaines ; les indices de flat() (adresses #etape-pid-i) ne changent pas.
      s.dom : domaine de l’étape quand il diffère de celui du module (A = Les accords). */
@@ -33441,12 +33443,15 @@ const LABO = (function () {
     return `${crumbs(esc(p.titre))}
     <div class="page-h"><h2>${esc(p.titre)}</h2><p>${nb(p.resume)}</p></div>
     <div class="card"><div class="row">${d ? `<a class="btn small" href="#etape-${pid}-${premiereAFaire(pid)}">Suite de mon parcours →</a><a class="btn ghost small" href="#diag-${pid}">Refaire le diagnostic</a>` : `<a class="btn small" href="#diag-${pid}">Faire le diagnostic</a><a class="btn ghost small" href="#etape-${pid}-0">Commencer sans diagnostic</a>`}</div>
+      ${(() => { /* 08/12/2026 (Augustin) : barre de progression globale du parcours */
+        const n = f.length, x = f.filter(({ s }) => fait(pid, s)).length;
+        return `<div class="n-d-prog plan-prog"><span class="small"><b>${x}</b> étape${x > 1 ? 's' : ''} terminée${x > 1 ? 's' : ''} sur ${n}</span><span class="n-d-barre" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${x}" aria-label="Étapes terminées"><span style="width:${n ? Math.round(x / n * 100) : 0}%"></span></span></div>`; })()}
       ${d ? `<p class="small muted" style="margin-top:8px">Ton parcours personnalisé${NB}: d’abord les étapes « à travailler », puis celles « à consolider »${NB}; les notions déjà acquises restent ouvertes.</p>` : ''}</div>
     ${vueHTML(pid)}
     <div class="plan">${groupes(pid, 'h2').map(g => `${g.avant}<section class="mod ${g.cl}"><h3>${g.num ? `<span class="tnum">${g.num}</span>` : g.dot ? '<span class="mdot"></span>' : ''}${esc(g.titre)}</h3><ol>${g.ix.map(k => {
       const s = f[k].s, pr = P.prog[key(pid, s)];
       const ok = pr && pr.done ? '✓ ' + etoiles(pr.score, pr.total) : '';
-      return `<li><a class="stp" href="#etape-${pid}-${k}"><span class="t"><b>${nb(s.titre)}</b><span>${g.num ? pastille(pid, k) + ' ' : ''}${nb(s.sub || '')}</span></span><span class="s">${fait(pid, s) ? '' : roleHTML(r, s)}${ok}${plume(pid, s)}</span></a></li>`;
+      return `<li><a class="stp" href="#etape-${pid}-${k}"><span class="t"><b>${nb(s.titre)}</b><span>${g.num ? pastille(pid, k) + ' ' : ''}${nb(s.sub || '')}</span></span><span class="s">${fait(pid, s) ? '' : enCours(pid, s) ? '<span class="role-t encours">en cours</span>' : roleHTML(r, s)}${ok}${plume(pid, s)}</span></a></li>`;
     }).join('')}</ol></section>`).join('')}</div>
     ${p.sortie ? (() => { /* 30/11/2026 (Augustin) : l’examen de fin de parcours dans son propre cartouche, en bas du plan */
       const so = P.sortie && P.sortie[pid];
