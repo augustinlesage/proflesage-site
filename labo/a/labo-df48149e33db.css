@@ -255,6 +255,11 @@ html.dys .lot-tile{border:2px solid var(--line);border-radius:10px}
 .side-plan a .ok{color:#2f8f4f}
 .role-t{font-size:.7rem;padding:1px 7px;border-radius:999px;background:var(--brick-soft);color:var(--brick);font-weight:700;white-space:nowrap}
 .role-t.verif{background:var(--sage-soft);color:var(--muted)}
+.role-t.encours{background:transparent;border:1px solid currentColor;color:var(--c,var(--acc))}
+.fin-parcours.verrou .btn{opacity:.45;cursor:not-allowed;pointer-events:none}
+.plan-prog{margin:20px 0 0}.plan-prog .n-d-barre{max-width:420px;height:8px;border-radius:4px}
+/* dégradé orange → vert sur toute la longueur de la barre : la partie remplie montre la couleur atteinte (Augustin, 08/12/2026) */
+.plan-prog .n-d-barre>span{background:linear-gradient(90deg,#e0702a,#d1aa15 50%,#3b9a5a);background-repeat:no-repeat}
 .role-t.fac{background:transparent;border:1px dashed var(--line);color:var(--muted);font-weight:500}
 .side-plan .role-t{flex:none;align-self:flex-start;line-height:1.5}
 
@@ -470,6 +475,16 @@ html.dys{--ct:#1d1d1d}
 .pc-sig.rien{font-size:14px;font-weight:500;color:var(--muted)}
 .pc-sig:hover:not(:disabled),.pc-sig:focus-visible{border-color:var(--icon)}.pc-sig:disabled{opacity:.5;cursor:default}
 .blank.long{width:100%;max-width:560px;margin:4px 0}
+/* relecture L1, 3ᵉ passage (08/12/2026) : boutons d’action à droite, Vérifier sur la ligne quand c’est possible, compteur dans le champ */
+.exo .item .row.acts,#rf .rf-lancer{justify-content:flex-end}
+.item .q-acts{margin-left:auto;display:flex;gap:8px;flex-shrink:0;align-self:center}
+@media (max-width:600px){.item .q:has(.q-acts){flex-wrap:wrap}.item .q:has(.q-acts)>span:not(.n):not(.q-acts){flex:1 1 0;min-width:0}.item .q-acts{flex-basis:100%;justify-content:flex-end;flex-wrap:wrap}}
+.item .ligne-rep{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.item .ligne-rep .blank.long{flex:1 1 320px;max-width:none}
+.item .ligne-rep .row.acts{margin-left:auto}
+.ex-zone{position:relative}
+.ex-zone .ex-txt{padding-bottom:26px;display:block}
+.ex-zone .ex-cpt{position:absolute;right:24px;bottom:7px;pointer-events:none;font-size:12px}
 .trou{font-weight:700}
 .rf-box{border:1px solid var(--line);border-radius:var(--r);padding:14px;background:var(--paper);max-width:520px}
 .rf-top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
@@ -743,7 +758,7 @@ header.top h1{color:var(--ink)}
 .g-q{margin:0 0 6px;display:flex;gap:8px;align-items:baseline}
 .g-n{flex:none;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:.78rem;font-weight:800;border:2px solid var(--clay)}
 .g-aide{margin:0 0 6px;background:var(--acc-soft);border-left:3px solid var(--icon);border-radius:6px;padding:4px 8px;width:fit-content;max-width:100%}
-.g-fb{margin:6px 0 0;border-radius:8px;padding:4px 8px}.g-fb.ok{background:rgba(79,154,94,.12)}.g-fb.ko{background:var(--brick-soft)}
+.g-fb{margin:14px 0 0;border-radius:8px;padding:4px 8px}.g-fb.ok{background:rgba(79,154,94,.12)}.g-fb.ko{background:var(--brick-soft)}
 html.dys .tri-carte,html.dys .tri-col,html.dys .tri-banc{border-width:2px}
 html.dys .tri-carte.ok,html.dys .opt.sel{border-width:3px;background:var(--sheet)}
 /* lot D1 : trois chemins par étape */
@@ -1014,6 +1029,7 @@ html.dys .surl,html.dys .g-phr i.phr{background:none;text-decoration:underline;t
 .n-ret b,.n-ret .notion,.cours .notion{color:var(--m,var(--icon))}
 .n-ret i b{color:inherit}
 .g-fb{width:fit-content;max-width:100%}
+.g-pas p.g-fb{margin-top:14px}
 .plume{display:inline-flex;align-items:center;color:var(--m,var(--icon));margin-left:6px;vertical-align:-2px}
 .gamme-ok{display:flex;align-items:center;gap:4px;margin:0 0 10px;font-size:.92rem;color:var(--ink)}
 .gamme-ok .plume{margin:0 4px 0 0}

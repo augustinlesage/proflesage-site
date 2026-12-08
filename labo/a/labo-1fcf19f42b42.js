@@ -33285,6 +33285,14 @@ const LABO = (function () {
   const key = (pid, s) => pid + ':' + s.id;
   const flat = pid => { const out = []; (NP[pid].modules || []).forEach(m => m.steps.forEach(s => out.push({ m, s }))); return out; };
   const fait = (pid, s) => P.prog[key(pid, s)] && P.prog[key(pid, s)].done;
+  /* diagnostic d’entrée fait une seule fois (Augustin, 08/12/2026) : on ne le propose plus ; le professeur peut autoriser
+     l’élève à le refaire (fiche élève › Diagnostics), window.LABO_DIAG_OK = { pid: date ISO } envoyé par le serveur, effacé dès le diagnostic suivant */
+  const diagRefaire = pid => { const ok = (window.LABO_DIAG_OK || {})[pid], d = P.diag[pid]; return !!ok && !(d && d.ts && d.ts > Date.parse(ok)); };
+  const diagBloque = pid => !!diagFait(pid) && !diagRefaire(pid);
+  /* examen de fin de parcours : seulement quand toutes les étapes sont terminées (Augustin, 08/12/2026) */
+  const toutFait = pid => flat(pid).every(({ s }) => fait(pid, s));
+  /* étape commencée, pas terminée (08/12/2026) : un résultat partiel enregistré, ou des réponses gardées en cours */
+  const enCours = (pid, s) => { const k = key(pid, s), e = P.encours && P.encours[k]; return !fait(pid, s) && (!!P.prog[k] || !!(e && !e.fin)); };
   /* Progression panachée (Augustin, 30/11/2026) : NPARC[pid].temps (parcours-donnees/progression.js) donne l’ordre des étapes
      en « temps » qui mêlent les domaines ; les indices de flat() (adresses #etape-pid-i) ne changent pas.
      s.dom : domaine de l’étape quand il diffère de celui du module (A = Les accords). */
@@ -33440,20 +33448,31 @@ const LABO = (function () {
     const r = roles(pid), d = diagFait(pid), st = statuts(pid), f = flat(pid);
     return `${crumbs(esc(p.titre))}
     <div class="page-h"><h2>${esc(p.titre)}</h2><p>${nb(p.resume)}</p></div>
-    <div class="card"><div class="row">${d ? `<a class="btn small" href="#etape-${pid}-${premiereAFaire(pid)}">Suite de mon parcours →</a><a class="btn ghost small" href="#diag-${pid}">Refaire le diagnostic</a>` : `<a class="btn small" href="#diag-${pid}">Faire le diagnostic</a><a class="btn ghost small" href="#etape-${pid}-0">Commencer sans diagnostic</a>`}</div>
+    <div class="card"><div class="row">${d ? `<a class="btn small" href="#etape-${pid}-${premiereAFaire(pid)}">Suite de mon parcours →</a>${diagRefaire(pid) ? `<a class="btn ghost small" href="#diag-${pid}">Refaire le diagnostic</a>` : ''}` : `<a class="btn small" href="#diag-${pid}">Faire le diagnostic</a><a class="btn ghost small" href="#etape-${pid}-0">Commencer sans diagnostic</a>`}</div>
+      ${(() => { /* 08/12/2026 (Augustin) : barre de progression globale du parcours */
+        const n = f.length, x = f.filter(({ s }) => fait(pid, s)).length;
+        return `<div class="n-d-prog plan-prog"><span class="small"><b>${x}</b> étape${x > 1 ? 's' : ''} terminée${x > 1 ? 's' : ''} sur ${n}</span><span class="n-d-barre" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${x}" aria-label="Étapes terminées"><span style="width:${n ? Math.round(x / n * 100) : 0}%;background-size:${x ? Math.round(n / x * 10000) / 100 : 100}% 100%"></span></span></div>`; })()}
       ${d ? `<p class="small muted" style="margin-top:8px">Ton parcours personnalisé${NB}: d’abord les étapes « à travailler », puis celles « à consolider »${NB}; les notions déjà acquises restent ouvertes.</p>` : ''}</div>
     ${vueHTML(pid)}
     <div class="plan">${groupes(pid, 'h2').map(g => `${g.avant}<section class="mod ${g.cl}"><h3>${g.num ? `<span class="tnum">${g.num}</span>` : g.dot ? '<span class="mdot"></span>' : ''}${esc(g.titre)}</h3><ol>${g.ix.map(k => {
       const s = f[k].s, pr = P.prog[key(pid, s)];
       const ok = pr && pr.done ? '✓ ' + etoiles(pr.score, pr.total) : '';
-      return `<li><a class="stp" href="#etape-${pid}-${k}"><span class="t"><b>${nb(s.titre)}</b><span>${g.num ? pastille(pid, k) + ' ' : ''}${nb(s.sub || '')}</span></span><span class="s">${roleHTML(r, s)}${ok}${plume(pid, s)}</span></a></li>`;
+      return `<li><a class="stp" href="#etape-${pid}-${k}"><span class="t"><b>${nb(s.titre)}</b><span>${g.num ? pastille(pid, k) + ' ' : ''}${nb(s.sub || '')}</span></span><span class="s">${fait(pid, s) ? '' : enCours(pid, s) ? '<span class="role-t encours">en cours</span>' : roleHTML(r, s)}${ok}${plume(pid, s)}</span></a></li>`;
     }).join('')}</ol></section>`).join('')}</div>
     ${p.sortie ? (() => { /* 30/11/2026 (Augustin) : l’examen de fin de parcours dans son propre cartouche, en bas du plan */
       const so = P.sortie && P.sortie[pid];
+      if (!toutFait(pid) && !so) return `<div class="card fin-parcours verrou"><div class="row"><span class="btn small" aria-disabled="true">Examen de fin de parcours</span><span class="small muted">Il s’ouvrira quand toutes les étapes du parcours seront terminées.</span></div></div>`;
       return `<div class="card fin-parcours"><div class="row"><a class="btn small" href="#sortie-${pid}">${so ? 'Refaire l’examen de fin de parcours' : 'Examen de fin de parcours'}</a></div>
       ${so ? `<p class="small muted" style="margin-top:8px">Examen passé le ${esc(so.date || '')}.</p>` : ''}</div>`; })() : ''}`;
   }
 
+  function diagFerme(pid) {
+    const p = NP[pid], d = P.diag[pid];
+    return `${crumbs(`<a href="#parcours-${pid}">${esc(p.titre)}</a>`, 'Diagnostic')}
+    <div class="page-h"><h2>Diagnostic · ${esc(p.titre)}</h2></div>
+    <div class="card"><p>Ton diagnostic est déjà enregistré${d && d.date ? ` (fait le ${esc(d.date)})` : ''}. S’il faut le refaire, demande à ton professeur${NB}: il peut te l’ouvrir à nouveau.</p>
+    <div class="row"><a class="btn small" href="#parcours-${pid}">Revenir à mon parcours</a></div></div>`;
+  }
   let diagRep = null;
   /* deux versions de chaque question du diagnostic d’entrée (Augustin, 07/12/2026 : « pour que les élèves n’aient pas les mêmes
      questions s’ils refont le diagnostic ou s’ils le font en même temps côte à côte ») : parcours-donnees/diag-variantes.js.
@@ -33552,7 +33571,7 @@ const LABO = (function () {
     /* texte du module : seulement dans la gamme d’écriture, qui s’appuie dessus (retour d’Augustin, 29/11/2026) */
     const tx = m.texte && s.gamme ? `<details class="n-texte" open><summary><b>Le texte</b><span class="small muted">${nb(m.texte.titre)}</span></summary><div class="cours n-texte-c">${EC}${nb(m.texte.html)}<p class="small muted n-texte-s">${nb(m.texte.source)}</p></div></details>` : '';
     const gv = s.gamme ? gammeOK(pid, s) : null;
-    const gm = s.gamme ? (gv ? `<p class="gamme-ok"><span class="plume">${PLUME}</span> Ton professeur a validé ta gamme le ${esc(gv)}${NB}: une plume de plus${NB}!</p>` : '') + exo(Object.assign({ kind: 'explique', libre: true, titre: s.gamme.titre || 'J’écris', consigne: 'Une courte production pour utiliser ce que tu as appris. Elle est envoyée à ton professeur.' }, { items: [Object.assign({ libre: true, gamme: true }, s.gamme)] }), 'gamme', 'w0') : '';
+    const gm = s.gamme ? (gv ? `<p class="gamme-ok"><span class="plume">${PLUME}</span> Ton professeur a validé ta gamme le ${esc(gv)}${NB}: une plume de plus${NB}!</p>` : '') + exo(Object.assign({ kind: 'explique', libre: true, titre: s.gamme.titre || 'J’écris', info: 'Une courte production pour utiliser ce que tu as appris. Elle est envoyée à ton professeur.' }, { items: [Object.assign({ libre: true, gamme: true }, s.gamme)] }), 'gamme', 'w0') : '';
     /* deux couches pour les classes hétérogènes : reprendre les bases du cycle 3 / aller plus loin */
     const role = r && r[s.id];
     const bases = s.bases ? `<details class="card n-couche n-bases"${ch === 'bases' ? ' open' : ''}><summary><b>Je reprends les bases</b><span class="small muted">${ch === 'bases' ? 'ton chemin commence ici' : 'si tu penses en avoir besoin'}</span></summary><div class="exo-h"><span class="no">Connaissances</span><h3>Je relis la leçon</h3></div><div class="cours cours-bases">${EC}${pasAPas(surligner(nb(s.bases.cours)))}</div>${(s.bases.guide || []).map((g, gi) => exo(g, 'bases', 'g' + gi)).join('')}${exo({ kind: 'choice', titre: 'Je vérifie que j’ai compris', info: 'Des questions très simples, une chose à la fois.', items: s.bases.items }, 'bases', 'b0')}</details>` : '';
@@ -33565,7 +33584,7 @@ const LABO = (function () {
     const dm = domDe(m, s);
     return `${crumbs(`<a href="#parcours-${pid}">${esc(NP[pid].titre)}</a>`, DOM[dm][0])}
     <div class="layout-step"><div class="n-step m-${DOM[dm][1]}">
-      <div class="page-h"><div class="row"><span class="pill">${DOM[dm][0]}</span>${roleHTML(r, s)}</div><h2>${nb(s.titre)}</h2>${s.sub ? `<p>${nb(s.sub)}</p>` : ''}</div>
+      <div class="page-h"><div class="row"><span class="pill">${DOM[dm][0]}</span>${fait(pid, s) ? '' : roleHTML(r, s)}</div><h2>${nb(s.titre)}</h2>${s.sub ? `<p>${nb(s.sub)}</p>` : ''}</div>
       ${cheminsHTML(pid, s, ch)}${ch === 'defi' ? `${sec('retenir', 'Retenir', ret)}${sec('exos', 'Contrôle', ctl)}<div id="resultat" hidden></div>${defi}${sec('reflexe', 'Réflexe', rf)}${sec('gamme', 'Gamme d’écriture', gm && tx + gm)}`
         : `${bases}${sec('rappel', 'Rappel de ce que tu sais déjà', rappel)}${sec('observer', 'Observer et manipuler', obs)}${sec('retenir', 'Retenir', ret)}${sec('exos', 'S’exercer', ex)}<div id="resultat" hidden></div>${sec('reflexe', 'Réflexe', rf)}${defi}${sec('gamme', 'Gamme d’écriture', gm && tx + gm)}`}${sec('loin', 'Pour aller plus loin', loin)}
     </div><aside>${side}</aside></div>`;
@@ -33602,8 +33621,8 @@ const LABO = (function () {
     const grp = (g, ii, cls) => g.map((x, gi) => `<button type="button" class="grp ${cls || ''}" data-x="grp" data-g="${gi}">${nb(x)}</button>`).join('');
     let items = '';
     if (e.kind === 'choice') items = e.items.map((x, ii) => it(ii, `<span>${fmt(x[0])}</span></p><div class="opts">${(x[3] || e.options).map(o => `<button type="button" class="opt" data-x="choix" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><div class="fb" hidden></div>`)).join('');
-    else if (e.kind === 'input') items = e.items.map((x, ii) => { const parts = x[0].split('___'), w = Math.max(10, x[1].split('|')[0].length + 3); return it(ii, `<span>${fmt(parts[0])}<input class="blank" style="width:${w}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Réponse ${ii + 1}">${fmt(parts[1] || '')}</span></p><div class="row acts"><button type="button" class="btn small" data-x="verif">Vérifier</button></div><div class="fb" hidden></div>`); }).join('');
-    else if (e.kind === 'transformer') items = e.items.map((x, ii) => it(ii, `<span>${fmt(x.p)}</span></p><input class="blank long" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Phrase transformée ${ii + 1}"><div class="row acts"><button type="button" class="btn small" data-x="verif">Vérifier</button></div><div class="fb" hidden></div>`)).join('');
+    else if (e.kind === 'input') items = e.items.map((x, ii) => { const parts = x[0].split('___'), w = Math.max(10, x[1].split('|')[0].length + 3); return it(ii, `<span>${fmt(parts[0])}<input class="blank" style="width:${w}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Réponse ${ii + 1}">${fmt(parts[1] || '')}</span><span class="acts q-acts"><button type="button" class="btn small" data-x="verif">Vérifier</button></span></p><div class="fb" hidden></div>`); }).join('');
+    else if (e.kind === 'transformer') items = e.items.map((x, ii) => it(ii, `<span>${fmt(x.p)}</span></p><div class="ligne-rep"><input class="blank long" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Phrase transformée ${ii + 1}"><div class="row acts"><button type="button" class="btn small" data-x="verif">Vérifier</button></div></div><div class="fb" hidden></div>`)).join('');
     else if (e.kind === 'cadre') items = e.items.map((x, ii) => it(ii, `<span class="grps">${grp(x.p.split(' / '), ii)}</span></p><p class="essai" aria-live="polite"></p><div class="row acts"><button type="button" class="btn small" data-x="cadre-ok" disabled>Valider cette phrase</button></div><div class="fb" hidden></div>`)).join('');
     else if (e.kind === 'etiqueter') items = e.items.map((x, ii) => it(ii, `</p><div class="etq-banc" role="group" aria-label="Étiquettes">${e.labels.map(l => `<button type="button" class="etq-lab" data-x="etq-lab" data-v="${esc(l)}">${nb(l)}</button>`).join('')}</div><div class="etiq">${x.g.map((g, gi) => `<div class="etq"><span>${nb(g)}</span><button type="button" class="etq-slot" data-x="etq-slot" data-g="${gi}" aria-label="Étiquette de « ${esc(plain(g))} »">dépose ici</button></div>`).join('')}</div><div class="row acts"><button type="button" class="btn small" data-x="etq-ok">Valider</button></div><div class="fb" hidden></div>`)).join('');
     else if (e.kind === 'fleche') items = e.items.map((x, ii) => it(ii, `</p><div class="grps fl">${x.g.map((g, gi) => gi === x.pp ? `<span class="grp pp" data-g="${gi}">…</span>` : `<button type="button" class="grp" data-x="fl-cible" data-g="${gi}">${nb(g)}</button>`).join('')}<svg class="fl-svg" aria-hidden="true"></svg></div>${e.pasAccord === false ? '' : `<div class="row"><button type="button" class="btn ghost small" data-x="fl-cible" data-g="-1">Pas d’accord</button></div>`}<div class="opts" hidden>${x.o.map(o => `<button type="button" class="opt" data-x="fl-forme" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><div class="fb" hidden></div>`)).join('');
@@ -33719,9 +33738,9 @@ const LABO = (function () {
   function exLibreHTML(x, t, k) {
     const deja = (P.textes || {})[exCle(k)];
     return `<span>${fmt(x.p)}</span></p>${x.q ? `<p class="ex-qq">${nb(x.q)}</p>` : ''}
-      <textarea class="ex-txt" maxlength="500" rows="4" placeholder="${esc(x.amorce || 'J’ai essayé de… La phrase… Donc…')}" aria-label="${x.gamme ? 'Ma production' : 'Mon explication'}"${deja ? ' disabled' : ''}>${deja ? esc(deja.t) : ''}</textarea>
-      ${x.crochets ? `<div class="row ex-outils"><button type="button" class="btn ghost small" data-x="ex-cr"${deja ? ' disabled' : ''}>[ ] Mettre entre crochets</button><span class="small muted">Sélectionne un groupe de mots, puis clique.</span></div>` : ''}
-      <div class="row acts"><span class="small muted ex-cpt">${deja ? 'Envoyé le ' + esc(deja.d) : '0 / 500'}</span>${deja ? `<button type="button" class="btn ghost small" data-x="ex-modif">Modifier</button>` : `<button type="button" class="btn small" data-x="ex-env">Envoyer à mon professeur</button>`}</div>
+      <div class="ex-zone"><textarea class="ex-txt" maxlength="500" rows="4" placeholder="${esc(x.amorce || 'J’ai essayé de… La phrase… Donc…')}" aria-label="${x.gamme ? 'Ma production' : 'Mon explication'}"${deja ? ' disabled' : ''}>${deja ? esc(deja.t) : ''}</textarea><span class="small muted ex-cpt" aria-live="polite">${deja ? 'Envoyé le ' + esc(deja.d) : '0 / 500'}</span></div>
+      ${x.crochets ? `<div class="row ex-outils"><span class="small muted">Sélectionne un groupe de mots, puis clique sur</span><button type="button" class="btn ghost small" data-x="ex-cr"${deja ? ' disabled' : ''}>[ ] Mettre entre crochets</button></div>` : ''}
+      <div class="row acts">${deja ? `<button type="button" class="btn ghost small" data-x="ex-modif">Modifier</button>` : `<button type="button" class="btn small" data-x="ex-env">Envoyer à mon professeur</button>`}</div>
       <div class="ex-auto"${deja ? '' : ' hidden'}><p class="small"><b>${x.gamme ? 'Je relis ma production.' : 'Je relis mon explication.'}</b></p>${(x.crit || []).map(c => `<label class="ex-c"><input type="checkbox"> ${nb(c)}</label>`).join('')}</div><div class="fb" hidden></div>`;
   }
   /* libellé du bouton d’essai : [mot, phrase obtenue, libellé complet facultatif] */
@@ -33795,7 +33814,7 @@ const LABO = (function () {
     const pr = P.prog[key(T.pid, s)] || {}, b = pr.reflexe;
     return `<p class="consigne" id="rf-consigne">${rfConsigne(s)}</p>
       <label class="small rf-chrono"><input type="checkbox" data-x="rf-chrono"${rfSansChrono() ? ' checked' : ''}> Sans chronomètre</label>
-      ${b ? `<p class="small muted">Ton meilleur score${NB}: ${b[0]}/10 en ${b[1]} s.</p>` : ''}<div id="rf"><button type="button" class="btn" data-x="rf-go">Lancer la série</button></div>`;
+      ${b ? `<p class="small muted">Ton meilleur score${NB}: ${b[0]}/10 en ${b[1]} s.</p>` : ''}<div id="rf"><div class="row acts rf-lancer"><button type="button" class="btn" data-x="rf-go">Lancer la série</button></div></div>`;
   }
   function rfQuestion() {
     const q = R.items[R.i];
@@ -33992,7 +34011,7 @@ const LABO = (function () {
       const box = document.getElementById('n-diag'), pid = box.dataset.pid, p = NP[pid], sortie = !!box.dataset.sortie, L = sortie ? p.sortie : p.diagnostic;
       P.encours[cleDiag(box)] = { ts: Date.now(), fin: 1 };
       const repN = L.map((q, i) => diagNorm(L, i)), ver = diagVer.some(Boolean) ? { ver: diagVer.slice() } : {};
-      if (sortie) { P.sortie = P.sortie || {}; P.sortie[pid] = Object.assign({ rep: repN, date: today() }, ver); } else P.diag[pid] = Object.assign({ rep: repN, date: today() }, ver);
+      if (sortie) { P.sortie = P.sortie || {}; P.sortie[pid] = Object.assign({ rep: repN, date: today() }, ver); } else P.diag[pid] = Object.assign({ rep: repN, date: today(), ts: Date.now() }, ver);
       { const h = window.LABO_BILANS.resumeDiag(window.LABO_BILANS.ref(), pid, sortie, repN, today()); if (h) P.diagH = (Array.isArray(P.diagH) ? P.diagH : []).concat(h).slice(-30); } /* « Mes bilans » : historique */
       let ok = 0;
       document.querySelectorAll('.diag-q').forEach(q => {
@@ -34361,7 +34380,8 @@ const LABO = (function () {
     const m = h.match(/^(parcours|diag|sortie|etape)-(n6|n5|n4|n3|nfle|n0)(?:-(\d+))?$/); if (!m || !NP[m[2]]) return null;
     if (m[1] === 'parcours') return plan(m[2]);
     if (NP[m[2]].enPreparation) return plan(m[2]);
-    if (m[1] === 'diag') { chronoDebut('diag:' + m[2]); return diag(m[2]); }
+    if (m[1] === 'diag') { if (NP[m[2]] && diagBloque(m[2])) return diagFerme(m[2]); chronoDebut('diag:' + m[2]); return diag(m[2]); }
+    if (m[1] === 'sortie' && NP[m[2]] && NP[m[2]].sortie && !toutFait(m[2]) && !(P.sortie && P.sortie[m[2]])) return plan(m[2]);
     if (m[1] === 'sortie') { if (NP[m[2]].sortie) chronoDebut('sortie:' + m[2]); return NP[m[2]].sortie ? diag(m[2], true) : plan(m[2]); }
     { const k = chronoDe(m[2], Number(m[3] || 0)); if (k) chronoDebut(k); }
     return etape(m[2], Number(m[3] || 0));
@@ -36306,6 +36326,15 @@ ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q &
     const E = LABO_BILANS.classe(L.map(x => (((x.etat || {}).labo || {}).parcours) || {}), LABO_BILANS_REF).slice(0, 10);
     return `<div class="${nu ? 'tb-err-nu' : 'card'}">${nu ? '<h4 class="mb-h4">' : '<h3>'}Erreurs récurrentes de la classe${nu ? '</h4>' : '</h3>'}<p class="small muted">Dans les parcours${NB}: types d’erreurs faits au moins deux fois par un élève, avec le dernier exemple et l’étape dont le mémo explique la règle.</p>${E.length ? `<div class="tw"><table><thead><tr><th>Erreur</th><th>Élèves concernés</th><th>Erreurs</th><th>Dernier exemple</th><th>Mémo</th></tr></thead><tbody>${E.map(e => `<tr><td><b>${e.lib}</b></td><td class="n">${e.rec}${e.eleves > e.rec ? ` <span class="small muted">(+${e.eleves - e.rec} une fois)</span>` : ''}</td><td class="n">${e.n}</td><td><i>${esc(e.ex)}</i></td><td>${e.memo}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">Pas encore d’erreur répétée.</p>'}</div>`;
   }
+  /* diagnostics d'entrée (Augustin, 08/12/2026) : l'élève ne peut plus refaire un diagnostic enregistré ; le professeur peut le rouvrir */
+  function diagnostics(a, id) {
+    const x = a.x || {}, D = ((((x.etat || {}).labo || {}).parcours || {}).diag) || {}, OK = x.diagOK || {}, REF = (window.LABO_BILANS_REF || {}).p || {};
+    const L = Object.keys(D).filter(pid => D[pid] && Array.isArray(D[pid].rep) && D[pid].rep.length);
+    if (!L.length) return '';
+    return `<div class="card"><h3>Diagnostics d’entrée</h3><p class="small muted">Un diagnostic enregistré n’est plus proposé à l’élève. S’il doit le refaire (diagnostic fait trop vite, mal enregistré…), rouvre-le${NB}: l’autorisation sert une fois.</p>
+<ul class="tb-envois tb-av">${L.map(pid => { const d = D[pid], ok = OK[pid] && !(d.ts && d.ts > Date.parse(OK[pid]));
+      return `<li><span>${esc((REF[pid] || {}).t || pid)} <span class="small muted">· fait le ${esc(d.date || '?')}${ok ? ' · peut le refaire' : ''}</span></span>${ok ? `<button class="btn ghost small" type="button" data-x="diag-refaire" data-el="${esc(id)}" data-pid="${esc(pid)}" data-retirer="1">Annuler</button>` : `<button class="btn ghost small" type="button" data-x="diag-refaire" data-el="${esc(id)}" data-pid="${esc(pid)}">Autoriser à le refaire</button>`}</li>`; }).join('')}</ul></div>`;
+  }
   /* supprimer les données d'une journée (Augustin, 23/11/2026) : une ligne par jour d'activité, du plus récent au plus ancien */
   function effacerJours(a, id) {
     const J = {}; a.J.filter(e => !e.import).forEach(e => { const d = frD(new Date(e.ts)); (J[d] = J[d] || []).push(e); });
@@ -36388,6 +36417,7 @@ ${typeof LABO_MB !== 'undefined' ? LABO_MB.fiche(a, (a.x || {}).etat, 'graphique
 ${code}
 <div class="card"><h3>Historique</h3><p class="small muted">Tout ce qui a été enregistré, du plus récent au plus ancien (${a.J.length} ligne${a.J.length > 1 ? 's' : ''}).</p>
 <ol class="tb-journal">${a.J.slice().reverse().slice(0, 300).map(ev => `<li><span class="tb-jd">${frD(new Date(ev.ts))}${ev.import ? '' : ' ' + new Date(ev.ts).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span><span>${JOURNAL_TXT(ev, noms)}</span></li>`).join('')}</ol></div>
+${diagnostics(a, id)}
 ${effacerJours(a, id)}`;
   }
   /* « Mes erreurs » (Augustin, 06/12/2026) : le professeur complète la fiche d’aide à la relecture et met à jour les items (relecture.js) */
@@ -37000,6 +37030,14 @@ const LABO_SYNC = (function () {
     window.LABO_GAMMES = d.gammes;
     if (a !== n && typeof LABO !== 'undefined' && document.getElementById('vue') && !/^#(etape|serie|diag|sortie)-/.test(location.hash)) LABO.route();
   }
+  /* diagnostic d'entrée rouvert par le professeur (08/12/2026) : { pid: date ISO } (parcours2.js diagRefaire) */
+  try { if (compte) window.LABO_DIAG_OK = JSON.parse(localStorage.getItem('labo.diagok') || '{}'); } catch (e) { }
+  function diagOK(d) {
+    if (!d || !d.diagOK || typeof d.diagOK !== 'object') return;
+    const n = JSON.stringify(d.diagOK); let a = null; try { a = localStorage.getItem('labo.diagok'); localStorage.setItem('labo.diagok', n); } catch (e) { }
+    window.LABO_DIAG_OK = d.diagOK;
+    if (a !== n && typeof LABO !== 'undefined' && document.getElementById('vue') && /^#(parcours|diag)-/.test(location.hash)) LABO.route();
+  }
   /* « Problèmes de graphie » du Cahier de suivi (05/12/2026) : met en évidence l'atelier de calligraphie (atelier.js) */
   function graphie(d) {
     if (!d || typeof d.graphie !== 'boolean' || typeof LABO === 'undefined' || !LABO.S) return;
@@ -37026,7 +37064,7 @@ const LABO_SYNC = (function () {
   /* ---------- déconnexion : on vide la progression de ce navigateur ---------- */
   function deconnexion(expire) {
     const L = lire(KL) || {}, F = lire(KF) || {};
-    localStorage.removeItem(KC); try { localStorage.removeItem('labo.gammes'); } catch (e) { } window.LABO_GAMMES = {};
+    localStorage.removeItem(KC); try { localStorage.removeItem('labo.gammes'); localStorage.removeItem('labo.diagok'); } catch (e) { } window.LABO_GAMMES = {}; window.LABO_DIAG_OK = {};
     ecrire(KL, { theme: L.theme, dys: L.dys, niveau: L.niveau });
     ecrire(KF, { lv: F.lv, dys: F.dys });
     try { sessionStorage.removeItem('labo.invite'); if (expire) sessionStorage.setItem('labo.expire', '1'); } catch (e) { }
@@ -37334,7 +37372,7 @@ ${champ('bl-old', 'Code actuel')}${champ('bl-pin', 'Nouveau code')}${champ('bl-p
     window.addEventListener('pageshow', bientot);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') envoyer(true); });
     setInterval(envoyer, 15000);
-    appel('charger', { jeton: compte.jeton }).then(d => { graphie(d); gammes(d); appliquer(d.etat); pastille('ok'); envoyer(); travail(); setTimeout(verifierBadges, 2500); })
+    appel('charger', { jeton: compte.jeton }).then(d => { graphie(d); gammes(d); diagOK(d); appliquer(d.etat); pastille('ok'); envoyer(); travail(); setTimeout(verifierBadges, 2500); })
       .catch(err => { if (err.status === 401) deconnexion(true); else pastille('horsligne'); });
   }
   function start() {

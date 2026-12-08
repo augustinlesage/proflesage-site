@@ -478,7 +478,7 @@ function eleve(string $action, array $body): void {
     avecVerrou("{$j['cl']}-{$j['el']}", function () use ($j, $action, $body) {
       $rec = lireJ(recRel($j['cl'], $j['el']));
       if (!$rec || (int) ($rec['pv'] ?? 0) !== $j['pv']) erreur('Session expirée : reconnecte-toi.', 401);
-      if ($action === 'charger') { $g = (lireJ('cahier-badges.json', [])['eleves'] ?? [])[$j['el']]['graphie'] ?? null; repondre(['etat' => etatPropre($rec['etat'] ?? []), 'gammes' => gammesDe($rec)] + ($g === null ? [] : ['graphie' => (bool) $g])); }
+      if ($action === 'charger') { $g = (lireJ('cahier-badges.json', [])['eleves'] ?? [])[$j['el']]['graphie'] ?? null; repondre(['etat' => etatPropre($rec['etat'] ?? []), 'gammes' => gammesDe($rec), 'diagOK' => diagOKDe($rec)] + ($g === null ? [] : ['graphie' => (bool) $g])); }
       /* notification « Nouveau badge » (Augustin, 06/12/2026) : bvus = badges déjà montrés à l'élève (null = jamais : rien n'est annoncé la première fois) */
       if ($action === 'badges') repondre(badgesEleve($j['cl'], $j['el']) + ['vus' => isset($rec['bvus']) && is_array($rec['bvus']) ? $rec['bvus'] : null]);
       if ($action === 'badges-vus') {
@@ -507,6 +507,9 @@ function eleve(string $action, array $body): void {
       $avant = etatPropreA($rec['etat'] ?? []);
       $apres = fusion($avant, filtrerCeintures($rec, $avant, etatPropreA($body['etat'] ?? [])));
       ajouterJournal($j['cl'], $j['el'], differences($avant, $apres, maintenant()));
+      /* un nouveau diagnostic d'entrée referme l'autorisation donnée par le professeur (08/12/2026) */
+      if (!empty($rec['diagOK']) && is_array($rec['diagOK'])) { $da = objA((($avant['labo'] ?? [])['parcours'] ?? [])['diag'] ?? []); $db = objA((($apres['labo'] ?? [])['parcours'] ?? [])['diag'] ?? []);
+        foreach (array_keys($rec['diagOK']) as $pid) if (isset($db[$pid]) && json_encode($db[$pid]) !== json_encode($da[$pid] ?? null)) unset($rec['diagOK'][$pid]); }
       $rec['etat'] = $apres; $rec['maj'] = $rec['vu'] = maintenant();
       ecrireJ(recRel($j['cl'], $j['el']), $rec);
       repondre(['ok' => true, 'etat' => etatPropre($apres)]);
@@ -627,8 +630,21 @@ function plansEleve(string $cl, string $el): array {
 }
 /* Gamme d'écriture validée par le professeur (Augustin, 07/12/2026) : plume sur l'étape, badge, bonus de +0,5 sur la note Parcours (au plus +2 par période).
    Gardée dans la fiche de l'élève, hors de son état synchronisé : $r['gammes'] = { "pid:étape:w0": "jj/mm/aaaa" }. */
+function diagOKDe($r) { $g = is_array($r['diagOK'] ?? null) ? $r['diagOK'] : []; return $g ?: new stdClass(); }
 function gammesDe($r) { $g = is_array($r['gammes'] ?? null) ? $r['gammes'] : []; return $g ?: new stdClass(); }
 function prof(string $action, array $body): void {
+  /* autoriser un élève à refaire le diagnostic d'entrée d'un parcours (08/12/2026) ; retirer = annuler */
+  if ($action === 'diag-refaire') {
+    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $pid = (string) ($body['pid'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
+    if (!preg_match('/^n[a-z0-9]{1,6}$/', $pid)) erreur('Parcours inconnu.');
+    avecVerrou("$cl-$el", function () use ($cl, $el, $pid, $body) {
+      $r = lireJ(recRel($cl, $el)); if (!$r) erreur('Élève sans progression.', 404);
+      $g = is_array($r['diagOK'] ?? null) ? $r['diagOK'] : [];
+      if (!empty($body['retirer'])) unset($g[$pid]); else $g[$pid] = maintenant();
+      $r['diagOK'] = $g; if (!$g) unset($r['diagOK']); ecrireJ(recRel($cl, $el), $r);
+      repondre(['ok' => true, 'diagOK' => diagOKDe($r)]);
+    });
+  }
   if ($action === 'valider-gamme') {
     $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $id = (string) ($body['id'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
     if (!preg_match('/^n[a-z0-9]{1,6}:[A-Za-z0-9-]{1,12}:w\d{1,2}$/', $id)) erreur('Gamme inconnue.');
@@ -759,7 +775,7 @@ function prof(string $action, array $body): void {
       reparerBilans($cl, $e['id']);
       $r = lireJ(recRel($cl, $e['id']));
       $out[] = ['el' => $e['id'], 'etat' => $r ? etatPropre($r['etat'] ?? []) : null, 'cree' => $r['cree'] ?? null, 'vu' => $r['vu'] ?? null, 'maj' => $r['maj'] ?? null, 'code' => codeBilansDe($r, $e['id']) !== '', 'bcode' => codeBilansDe($r, $e['id']),
-        'journal' => lireJournal($cl, $e['id']), 'bilans' => listeBilans($cl, $e['id']), 'gammes' => $r ? gammesDe($r) : new stdClass()];
+        'journal' => lireJournal($cl, $e['id']), 'bilans' => listeBilans($cl, $e['id']), 'gammes' => $r ? gammesDe($r) : new stdClass(), 'diagOK' => $r ? diagOKDe($r) : new stdClass()];
     }
     repondre(['eleves' => $out, 'maintenant' => maintenant()]);
   }

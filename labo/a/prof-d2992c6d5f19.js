@@ -2185,6 +2185,15 @@ ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q &
     const E = LABO_BILANS.classe(L.map(x => (((x.etat || {}).labo || {}).parcours) || {}), LABO_BILANS_REF).slice(0, 10);
     return `<div class="${nu ? 'tb-err-nu' : 'card'}">${nu ? '<h4 class="mb-h4">' : '<h3>'}Erreurs récurrentes de la classe${nu ? '</h4>' : '</h3>'}<p class="small muted">Dans les parcours${NB}: types d’erreurs faits au moins deux fois par un élève, avec le dernier exemple et l’étape dont le mémo explique la règle.</p>${E.length ? `<div class="tw"><table><thead><tr><th>Erreur</th><th>Élèves concernés</th><th>Erreurs</th><th>Dernier exemple</th><th>Mémo</th></tr></thead><tbody>${E.map(e => `<tr><td><b>${e.lib}</b></td><td class="n">${e.rec}${e.eleves > e.rec ? ` <span class="small muted">(+${e.eleves - e.rec} une fois)</span>` : ''}</td><td class="n">${e.n}</td><td><i>${esc(e.ex)}</i></td><td>${e.memo}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">Pas encore d’erreur répétée.</p>'}</div>`;
   }
+  /* diagnostics d'entrée (Augustin, 08/12/2026) : l'élève ne peut plus refaire un diagnostic enregistré ; le professeur peut le rouvrir */
+  function diagnostics(a, id) {
+    const x = a.x || {}, D = ((((x.etat || {}).labo || {}).parcours || {}).diag) || {}, OK = x.diagOK || {}, REF = (window.LABO_BILANS_REF || {}).p || {};
+    const L = Object.keys(D).filter(pid => D[pid] && Array.isArray(D[pid].rep) && D[pid].rep.length);
+    if (!L.length) return '';
+    return `<div class="card"><h3>Diagnostics d’entrée</h3><p class="small muted">Un diagnostic enregistré n’est plus proposé à l’élève. S’il doit le refaire (diagnostic fait trop vite, mal enregistré…), rouvre-le${NB}: l’autorisation sert une fois.</p>
+<ul class="tb-envois tb-av">${L.map(pid => { const d = D[pid], ok = OK[pid] && !(d.ts && d.ts > Date.parse(OK[pid]));
+      return `<li><span>${esc((REF[pid] || {}).t || pid)} <span class="small muted">· fait le ${esc(d.date || '?')}${ok ? ' · peut le refaire' : ''}</span></span>${ok ? `<button class="btn ghost small" type="button" data-x="diag-refaire" data-el="${esc(id)}" data-pid="${esc(pid)}" data-retirer="1">Annuler</button>` : `<button class="btn ghost small" type="button" data-x="diag-refaire" data-el="${esc(id)}" data-pid="${esc(pid)}">Autoriser à le refaire</button>`}</li>`; }).join('')}</ul></div>`;
+  }
   /* supprimer les données d'une journée (Augustin, 23/11/2026) : une ligne par jour d'activité, du plus récent au plus ancien */
   function effacerJours(a, id) {
     const J = {}; a.J.filter(e => !e.import).forEach(e => { const d = frD(new Date(e.ts)); (J[d] = J[d] || []).push(e); });
@@ -2267,6 +2276,7 @@ ${typeof LABO_MB !== 'undefined' ? LABO_MB.fiche(a, (a.x || {}).etat, 'graphique
 ${code}
 <div class="card"><h3>Historique</h3><p class="small muted">Tout ce qui a été enregistré, du plus récent au plus ancien (${a.J.length} ligne${a.J.length > 1 ? 's' : ''}).</p>
 <ol class="tb-journal">${a.J.slice().reverse().slice(0, 300).map(ev => `<li><span class="tb-jd">${frD(new Date(ev.ts))}${ev.import ? '' : ' ' + new Date(ev.ts).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span><span>${JOURNAL_TXT(ev, noms)}</span></li>`).join('')}</ol></div>
+${diagnostics(a, id)}
 ${effacerJours(a, id)}`;
   }
   /* « Mes erreurs » (Augustin, 06/12/2026) : le professeur complète la fiche d’aide à la relecture et met à jour les items (relecture.js) */
@@ -3451,6 +3461,7 @@ ${sousOnglets('gestion')}
         const r = await appel('effacer-jour', { cl: clSel, el: t.dataset.el, jour: j }); LABO_TDB.vider(); await LABO_TDB.eleve(ctx, t.dataset.el); return flash(`Journée du ${j} supprimée (${r.n} élément${r.n > 1 ? 's' : ''}).`); }
       if (x === 'reinit' || x === 'tdb-reinit-bilans') { if (!confirm('Code oublié : le code secret de cet élève redevient sa date de naissance (JJMM), si le Cahier de suivi l’a envoyée ; sinon il en choisira un nouveau à sa prochaine connexion. Continuer ?')) return;
         await appel('reinit-code', { cl: clSel, el: t.dataset.el }); if (x === 'tdb-reinit-bilans') { LABO_TDB.vider(); await LABO_TDB.eleve(ctx, t.dataset.el); } else await charger(); return flash('Code secret remis par défaut.'); }
+      if (x === 'diag-refaire') { const ret = !!t.dataset.retirer; await appel('diag-refaire', { cl: clSel, el: t.dataset.el, pid: t.dataset.pid, retirer: ret }); LABO_TDB.vider(); await LABO_TDB.eleve(ctx, t.dataset.el); return flash(ret ? 'Autorisation annulée.' : 'L’élève peut refaire ce diagnostic une fois.'); }
       if (x && x.startsWith('plan-')) return await LABO_TDB.planAction(ctx, x, t);
       if (x === 'tdb-maj') { LABO_TDB.vider(); await charger(); return flash('À jour.'); }
       if (x === 'flashcards-prof') return ouvrirFlashcards();
