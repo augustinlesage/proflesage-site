@@ -34502,10 +34502,10 @@ const LABO = (function () {
     const g = s.gamme, tx = m.texte;
     const gamme = opt.gamme && g ? S('Gamme d’écriture', `${tx ? `<div class="cadre texte"><p class="lab">${fmt(tx.titre)}</p>${fmt(tx.html)}<p class="src">${fmt(tx.source)}</p></div>` : ''}${X(Object.assign({ kind: 'explique', libre: true, titre: g.titre || 'J’écris' }, { items: [Object.assign({}, g)] }), 'gamme').replace('<div class="lignes">' + '<span></span>'.repeat(5), '<div class="lignes">' + '<span></span>'.repeat(10))}`) : '';
     const fiche = `<article class="fiche m-${d[1]}">
-      <header><p class="sur">Laboratoire de la langue · ${esc(p.titre)} · ${esc(d[0])}</p><h2>${fmt(s.titre)}</h2>${s.sub ? `<p class="sub">${fmt(s.sub)}</p>` : ''}
+      <header><p class="sur"><span>Laboratoire de la langue · ${esc(p.titre)} · ${esc(d[0])}</span><span class="auteur">M. Lesage</span></p><h2>${fmt(s.titre)}</h2>${s.sub ? `<p class="sub">${fmt(s.sub)}</p>` : ''}
         <p class="nom"><span>Prénom${NB}: </span><span>Classe${NB}: </span><span>Date${NB}: </span></p></header>
       ${bases}${rappel}${observer}${retenir}${exos}${reflexe}${defi}${gamme}</article>`;
-    const corrige = `<article class="corrige"><header><p class="sur">Corrigé · ${esc(p.titre)}</p><h2>${fmt(s.titre)}</h2></header>${cor.map(c => c[1]).join('')}</article>`;
+    const corrige = `<article class="corrige"><header><p class="sur"><span>Corrigé · ${esc(p.titre)}</span><span class="auteur">M. Lesage</span></p><h2>${fmt(s.titre)}</h2></header>${cor.map(c => c[1]).join('')}</article>`;
     return { fiche, corrige };
   }
 
@@ -34524,6 +34524,7 @@ const LABO = (function () {
   article { background: #fff; padding: 14mm; margin-bottom: 18px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
   article + article { break-before: page; }
   header { border-bottom: 2px solid var(--c, #2f4f73); padding-bottom: 6px; margin-bottom: 10px; }
+  .sur { display: flex; justify-content: space-between; gap: 10px; } .sur .auteur { flex: none; white-space: nowrap; text-transform: none; letter-spacing: 0; font-style: italic; }
   .sur { margin: 0; font-size: 9.5pt; color: #5b6675; text-transform: uppercase; letter-spacing: .04em; }
   h2 { margin: 2px 0 2px; font-size: 19pt; line-height: 1.15; color: var(--c, #2f4f73); }
   .sub { margin: 0 0 6px; color: #3c4655; }
