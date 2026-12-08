@@ -733,7 +733,7 @@ NPARC.n6 = {
   ADD.P.push({
     id: '6-P2', titre: 'COD, COI, attribut du sujet', sub: 'Remplacer le complément par un pronom pour savoir s’il est direct ou indirect ; reconnaitre l’attribut après un verbe d’état.', notions: ['P07', 'P08'],
     bases: {
-      cours: '<p>Après le verbe, il y a souvent un groupe qui <b>complète</b> le verbe :</p><p class="ex-ligne"><i>Je <span class="arc"><b>mange</b> <b>une pomme</b></span>.</i></p><div class="cle-box"><p class="cle">Pour savoir quel complément suit le verbe, je le <b>remplace par un pronom</b>.</p><div class="ex-resolu"><ol><li>Je trouve le verbe : <i>Léa <b>regarde</b> la télé.</i></li><li>Je remplace le groupe par un pronom : <i>Léa <b>la</b> regarde.</i></li><li>Je lis le pronom :<br><i>le, la, les</i> → <span class="etiq cod">COD</span> · <i>lui, leur</i> → <span class="etiq coi">COI</span></li></ol></div><div class="cle-sous">Après <i>être, sembler, devenir, paraitre, rester</i>, le groupe dit comment est le sujet : <i>Léa est <span class="t-attr">contente</span>.</i> → <span class="etiq attr">attribut du sujet</span></div></div>',
+      cours: '<p>Après le verbe, il y a souvent un groupe qui <b>complète</b> le verbe :</p><p class="ex-ligne"><i>Je <span class="arc"><b>mange</b> <b>une pomme</b></span>.</i></p><div class="cle-box"><p class="cle">Pour savoir quel complément suit le verbe, je le <b>remplace par un pronom</b>.</p><div class="ex-resolu"><ol><li>Je trouve le verbe : <i>Léa <b>regarde</b> la télé.</i></li><li>Je remplace le groupe par un pronom : <i>Léa <b>la</b> regarde.</i></li><li>Je lis le pronom :<br><i>le, la, les</i> → <span class="etiq cod">COD</span> · <i>lui, leur</i> → <span class="etiq coi">COI</span></li></ol></div><div class="cle-sous apres-pas" hidden>Après <i>être, sembler, devenir, paraitre, rester</i>, le groupe dit comment est le sujet : <i>Léa est <span class="t-attr">contente</span>.</i> → <span class="etiq attr">attribut du sujet</span></div></div>',
       items: [
         ['<i>Tom lit un livre.</i> On remplace <i>un livre</i> par un pronom :', 'Tom le lit.', '<i>un livre</i> devient <i>le</i> : c’est un complément direct, un COD.', ['Tom le lit.', 'Tom lui lit.'], 'pronom-compl'],
         ['<i>Il écrit une lettre.</i> Le groupe <i>une lettre</i> est :', 'COD', '<i>Il <b>l’</b>écrit.</i> Le pronom <i>l’</i> remplace un complément direct.', ['COD', 'COI'], 'cod-coi'],
@@ -34004,6 +34004,8 @@ const LABO = (function () {
       s2.disabled = fin; s2.textContent = fin ? 'Fini' : 'Étape suivante';
       z.querySelector('[data-x="pas-reprendre"]').hidden = i === 0;
       z.querySelector('.pas-cpt').textContent = `Étape ${i + 1} sur ${L.length}`;
+      /* bulle .apres-pas : visible seulement quand toutes les étapes sont faites (Augustin, 08/12/2026) */
+      const bx = z.closest('.cle-box'); if (bx) bx.querySelectorAll('.apres-pas').forEach(x => { x.hidden = !fin; });
       return;
     }
     if (a === 'hyp') {
