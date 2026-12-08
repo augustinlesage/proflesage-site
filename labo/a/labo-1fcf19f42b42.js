@@ -33461,8 +33461,7 @@ const LABO = (function () {
     }).join('')}</ol></section>`).join('')}</div>
     ${p.sortie ? (() => { /* 30/11/2026 (Augustin) : l’examen de fin de parcours dans son propre cartouche, en bas du plan */
       const so = P.sortie && P.sortie[pid];
-      if (!toutFait(pid) && !so) return `<div class="card fin-parcours verrou"><div class="row"><span class="btn small" aria-disabled="true">Examen de fin de parcours</span></div>
-      <p class="small muted" style="margin-top:8px">Il s’ouvrira quand toutes les étapes du parcours seront terminées.</p></div>`;
+      if (!toutFait(pid) && !so) return `<div class="card fin-parcours verrou"><div class="row"><span class="btn small" aria-disabled="true">Examen de fin de parcours</span><span class="small muted">Il s’ouvrira quand toutes les étapes du parcours seront terminées.</span></div></div>`;
       return `<div class="card fin-parcours"><div class="row"><a class="btn small" href="#sortie-${pid}">${so ? 'Refaire l’examen de fin de parcours' : 'Examen de fin de parcours'}</a></div>
       ${so ? `<p class="small muted" style="margin-top:8px">Examen passé le ${esc(so.date || '')}.</p>` : ''}</div>`; })() : ''}`;
   }
