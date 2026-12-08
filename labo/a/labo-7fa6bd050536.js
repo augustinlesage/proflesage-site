@@ -33448,7 +33448,7 @@ const LABO = (function () {
     const r = roles(pid), d = diagFait(pid), st = statuts(pid), f = flat(pid);
     return `${crumbs(esc(p.titre))}
     <div class="page-h"><h2>${esc(p.titre)}</h2><p>${nb(p.resume)}</p></div>
-    <div class="card"><div class="row">${d ? `<a class="btn small" href="#etape-${pid}-${premiereAFaire(pid)}">Suite de mon parcours →</a>${diagRefaire(pid) ? `<a class="btn ghost small" href="#diag-${pid}">Refaire le diagnostic</a>` : ''}` : `<a class="btn small" href="#diag-${pid}">Faire le diagnostic</a><a class="btn ghost small" href="#etape-${pid}-0">Commencer sans diagnostic</a>`}</div>
+    <div class="card"><div class="row">${d ? `<a class="btn small" href="#etape-${pid}-${premiereAFaire(pid)}">Suite de mon parcours →</a>${diagRefaire(pid) ? `<a class="btn ghost small" href="#diag-${pid}">Refaire le diagnostic</a>` : ''}` : `<a class="btn small" href="#diag-${pid}">Faire le diagnostic</a><a class="btn ghost small" href="#etape-${pid}-0">Commencer sans diagnostic</a>`}${window.LABO_FICHE ? LABO_FICHE.bouton(pid) : ''}</div>
       ${(() => { /* 08/12/2026 (Augustin) : barre de progression globale du parcours */
         const n = f.length, x = f.filter(({ s }) => fait(pid, s)).length;
         return `<div class="n-d-prog plan-prog"><span class="small"><b>${x}</b> étape${x > 1 ? 's' : ''} terminée${x > 1 ? 's' : ''} sur ${n}</span><span class="n-d-barre" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${x}" aria-label="Étapes terminées"><span style="width:${n ? Math.round(x / n * 100) : 0}%;background-size:${x ? Math.round(n / x * 10000) / 100 : 100}% 100%"></span></span></div>`; })()}
@@ -33584,7 +33584,7 @@ const LABO = (function () {
     const dm = domDe(m, s);
     return `${crumbs(`<a href="#parcours-${pid}">${esc(NP[pid].titre)}</a>`, DOM[dm][0])}
     <div class="layout-step"><div class="n-step m-${DOM[dm][1]}">
-      <div class="page-h"><div class="row"><span class="pill">${DOM[dm][0]}</span>${fait(pid, s) ? '' : roleHTML(r, s)}</div><h2>${nb(s.titre)}</h2>${s.sub ? `<p>${nb(s.sub)}</p>` : ''}</div>
+      <div class="page-h"><div class="row"><span class="pill">${DOM[dm][0]}</span>${fait(pid, s) ? '' : roleHTML(r, s)}${window.LABO_FICHE ? LABO_FICHE.bouton(pid, i) : ''}</div><h2>${nb(s.titre)}</h2>${s.sub ? `<p>${nb(s.sub)}</p>` : ''}</div>
       ${cheminsHTML(pid, s, ch)}${ch === 'defi' ? `${sec('retenir', 'Retenir', ret)}${sec('exos', 'Contrôle', ctl)}<div id="resultat" hidden></div>${defi}${sec('reflexe', 'Réflexe', rf)}${sec('gamme', 'Gamme d’écriture', gm && tx + gm)}`
         : `${bases}${sec('rappel', 'Rappel de ce que tu sais déjà', rappel)}${sec('observer', 'Observer et manipuler', obs)}${sec('retenir', 'Retenir', ret)}${sec('exos', 'S’exercer', ex)}<div id="resultat" hidden></div>${sec('reflexe', 'Réflexe', rf)}${defi}${sec('gamme', 'Gamme d’écriture', gm && tx + gm)}`}${sec('loin', 'Pour aller plus loin', loin)}
     </div><aside>${side}</aside></div>`;
@@ -34386,6 +34386,217 @@ const LABO = (function () {
     { const k = chronoDe(m[2], Number(m[3] || 0)); if (k) chronoDebut(k); }
     return etape(m[2], Number(m[3] || 0));
   };
+})();
+
+;
+/* ====================================================================
+   Fiches imprimables des étapes du parcours (Augustin, 08/12/2026 : « dans la version prof, ajouter dans chaque
+   étape un bouton Imprimer qui génère un PDF propre à distribuer en classe ; dans le plan, un bouton imprimer pour
+   toutes les étapes d’un coup »).
+   - Version professeur : le professeur connecté (sessionStorage labo.prof, posé par l’espace professeur) ouvre le
+     Laboratoire sans compte élève ; les boutons « Imprimer » n’apparaissent que pour lui.
+   - La fiche est construite à partir des données de l’étape (NPARC), pas de la page : chaque exercice interactif
+     devient un exercice papier (cases à cocher, pointillés, lignes d’écriture, tableaux à remplir).
+   - Elle s’ouvre dans un nouvel onglet : aperçu, choix des parties (bases, défi, gamme, corrigé), puis
+     « Imprimer ou enregistrer en PDF » (boite d’impression du navigateur).
+   ==================================================================== */
+(function () {
+  const NB = ' ';
+  const prof = () => { try { return !!sessionStorage.getItem('labo.prof'); } catch (e) { return false; } };
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  /* textes des données : HTML maitrisé (italiques, gras, listes) ; **mot** = mot mis en évidence */
+  const fmt = s => String(s == null ? '' : s).replace(/\*\*(.+?)\*\*/g, '<b class="ev">$1</b>').replace(/ ([:;!?»])/g, NB + '$1').replace(/« /g, '«' + NB);
+  const plain = s => String(s == null ? '' : s).replace(/<[^>]+>/g, '').replace(/\*\*/g, '');
+  /* consignes écrites pour l’écran (« Touche », « Glisse », « bouton ») : remplacées par une consigne papier */
+  const ecran = s => /\b(touche|touches|glisse|clique|bouton|valide|envoyée?s?)\b/i.test(plain(s));
+  const consigne = (e, papier) => { const c = e.consigne && !ecran(e.consigne) ? e.consigne : papier; return c ? `<p class="cons">${fmt(c)}</p>` : ''; };
+  const cases = o => !Array.isArray(o) ? lignes(1) : `<span class="opts">${o.map(x => `<span class="opt"><span class="case"></span>${fmt(x)}</span>`).join('')}</span>`;
+  const trou = '<span class="trou"></span>';
+  const lignes = n => `<div class="lignes" style="height:${n * 9}mm"></div>`;
+  const rep = r => String(r).split('|').map(fmt).join(' ou ');
+
+  /* ---------- un exercice : [html de la fiche, html du corrigé] ---------- */
+  function exo(e, num, nom) {
+    const it = e.items || [], k = e.kind;
+    const T = (e.titre ? `<h4><span class="no">${num}</span>${fmt(e.titre)}</h4>` : '');
+    let F = '', C = [];
+    const li = (h, i) => `<li>${h}</li>`;
+    if (k === 'choice') {
+      F = consigne(e, 'Coche la bonne réponse.') + `<ol class="items">${it.map((x, i) => li(`<span class="q">${fmt(x[0])}</span>${(x[3] || e.options) ? cases(x[3] || e.options) : lignes(1)}`)).join('')}</ol>`;
+      C = it.map(x => [x[1], x[2]]);
+    } else if (k === 'input') {
+      F = consigne(e, 'Complète.') + `<ol class="items">${it.map(x => li(fmt(x[0]).replace(/_{3,}/g, trou))).join('')}</ol>`;
+      C = it.map(x => [rep(x[1]), x[2], 1]);
+    } else if (k === 'transformer') {
+      F = consigne(e, 'Récris la phrase.') + `<ol class="items">${it.map(x => li(`${fmt(x.p)}${lignes(x.r && plain(x.r).length > 70 ? 2 : 1)}`)).join('')}</ol>`;
+      C = it.map(x => [x.r, x.x]);
+    } else if (k === 'cadre') {
+      const c = e.cadre || ['ne', 'pas'];
+      F = consigne(e, `Essaie d’encadrer chaque groupe par <i>${c[0]}… ${c[1]}</i>. Entoure le groupe qui donne une phrase correcte, puis récris cette phrase.`) +
+        `<ol class="items">${it.map(x => li(`<span class="grp">${x.p.split(' / ').map(g => `<span>${fmt(g)}</span>`).join('')}</span>${lignes(1)}`)).join('')}</ol>`;
+      C = it.map(x => [x.t || x.p.split(' / ')[[].concat(x.r)[0]], x.x]);
+    } else if (k === 'etiqueter') {
+      F = consigne(e, 'Écris sous chaque groupe l’étiquette qui convient.') + (e.labels ? `<p class="etq">Étiquettes${NB}: ${e.labels.map(l => `<span>${fmt(l)}</span>`).join('')}</p>` : '') +
+        `<ol class="items">${it.map(x => li(`<table class="t-etq"><tr>${x.g.map(g => `<td>${fmt(g)}</td>`).join('')}</tr><tr>${x.g.map(() => '<td class="vide"></td>').join('')}</tr></table>`)).join('')}</ol>`;
+      C = it.map(x => [x.g.map((g, i) => `${fmt(g)} = <b>${fmt(x.l[i])}</b>`).join(' · '), x.x, 1]);
+    } else if (k === 'trier') {
+      F = it.map(x => '<div class="bloc-tri">' + consigne(e, 'Range chaque phrase dans la bonne colonne en écrivant son numéro, puis coche le critère qui t’a permis de trier.') +
+        `<ol class="items tri">${x.c.map(c => `<li>${fmt(c[0])}</li>`).join('')}</ol><table class="t-tri"><tr>${e.cols.map(c => `<th>${fmt(c)}</th>`).join('')}</tr><tr>${e.cols.map(() => '<td></td>').join('')}</tr></table>` +
+        (x.crit ? `<p class="q">Quel critère as-tu utilisé${NB}?</p>${cases(x.crit.o)}` : '') + '</div>').join('');
+      C = it.map(x => [e.cols.map((c, j) => `${fmt(c)}${NB}: ${x.c.map((y, i) => y[1] === j ? i + 1 : 0).filter(Boolean).join(', ')}`).join(' · ') + (x.crit ? ` · critère${NB}: ${fmt(x.crit.o[x.crit.r])}` : ''), x.x, 1]);
+    } else if (k === 'manipuler') {
+      F = consigne(e, `Supprime, déplace ou remplace les groupes${e.pron ? ` (par ${e.pron.map(p => `<i>${p}</i>`).join(', ')})` : ''}, puis réponds.`) +
+        `<ol class="items">${it.map(x => li(`<span class="grp">${x.g.map(g => `<span>${fmt(g.t)}</span>`).join('')}</span><span class="q">${fmt(x.q)}</span>${cases(x.g.map(g => g.t))}`)).join('')}</ol>`;
+      C = it.map(x => [x.r, x.x]);
+    } else if (k === 'essai') {
+      const essais = x => [].concat(x.essai || [], x.essais || []).map(m => `<i>${fmt(m)}</i>`).join(', ');
+      F = consigne(e, 'Fais l’essai proposé, puis coche le mot qui convient.') + `<ol class="items">${it.map(x => {
+        let n = 0; const p = x.trous ? fmt(x.p).replace(/_{3,}/g, () => `<sup>${++n}</sup>${trou}`) : fmt(x.p).replace(/_{3,}/g, trou);
+        const ess = essais(x) ? ` <span class="aide">(essaie avec ${essais(x)})</span>` : '';
+        const nous = x.nous ? ` <span class="aide">(essaie${NB}: <i>${fmt(x.nous).replace(/_{3,}/g, '…')}</i>)</span>` : '';
+        const ch = x.trous ? x.trous.map((t, ti) => `<span class="trou-o"><sup>${ti + 1}</sup>${cases(t.o)}${t.essais ? ` <span class="aide">(essaie avec ${t.essais.map(m => `<i>${fmt(m)}</i>`).join(', ')})</span>` : ''}</span>`).join('') : cases(x.o);
+        return li(p + ess + nous + ch); }).join('')}</ol>`;
+      C = it.map(x => [x.trous ? x.trous.map(t => t.r).join(' · ') : x.r, x.x]);
+    } else if (k === 'fleche') {
+      const pp = /participe/i.test(plain(e.titre + ' ' + (e.consigne || '')));
+      F = consigne(e, `Trace une flèche du mot qui commande l’accord vers ${pp ? 'le participe' : 'le verbe'}, puis entoure la bonne forme.`) +
+        `<ol class="items">${it.map(x => li(`<span class="grp">${x.g.map((g, i) => i === x.pp ? `<span class="pp">${x.o.map(fmt).join(' / ')}</span>` : `<span>${fmt(g)}</span>`).join('')}</span>`)).join('')}</ol>`;
+      C = it.map(x => [x.r + (x.cible >= 0 ? ` (accord avec <i>${fmt(x.g[x.cible])}</i>)` : ' (pas d’accord)'), x.x]);
+    } else if (k === 'ponctuer') {
+      F = consigne(e, 'Écris dans chaque case le signe qui convient, ou laisse-la vide.') + `<ol class="items">${it.map(x => li(`<span class="ponct">${fmt(x.p.replace(/\[[^\]]*\]/g, '\u0001')).replace(/\u0001/g, '<span class="pc"></span>')}</span>`)).join('')}</ol>`;
+      C = it.map(x => [fmt(x.p.replace(/\[([^\]]*)\]/g, (t, s) => s ? `<b>${s}</b>` : '')), x.x, 1]);
+    } else if (k === 'guide') {
+      F = consigne(e, 'Réponds aux questions une par une.') + it.map(x => `<p class="ph">${fmt(x.p)}</p>${x.essais && x.essais.length ? `<p class="aide">Essais${NB}: ${x.essais.map(s => `<i>${fmt(s[1])}</i>`).join(' · ')}</p>` : ''}<ol class="items">${(x.pas || []).map(p => li(`<span class="q">${fmt(p.q)}</span>${cases(p.o)}`)).join('')}</ol>`).join('');
+      C = [].concat(...it.map(x => (x.pas || []).map(p => [p.r, ''])));
+    } else if (k === 'explique' || e.libre) {
+      F = it.map(x => `${consigne(e, '')}<p class="q">${fmt(x.p)}</p>${x.q ? `<p class="q">${fmt(String(x.q).replace(/ avec le bouton/g, ''))}</p>` : ''}${x.amorce ? `<p class="aide">Pour commencer${NB}: <i>${fmt(x.amorce)}</i></p>` : ''}${lignes(5)}${x.crit ? `<p class="aide">Je vérifie${NB}:</p>${x.crit.map(c => `<span class="opt bloc"><span class="case"></span>${fmt(c)}</span>`).join('')}` : ''}`).join('');
+      C = it.map(x => [x.x ? 'Exemple de réponse' + NB + ': ' + x.x : '', '', 1]);
+    } else {
+      F = consigne(e, '') + `<ol class="items">${it.map(x => li(fmt(Array.isArray(x) ? x[0] : x.p || x.q || ''))).join('')}</ol>`;
+      C = it.map(x => [Array.isArray(x) ? x[1] : x.r || '', Array.isArray(x) ? x[2] : x.x]);
+    }
+    const cor = `<div class="cor-exo"><h5><span class="no">${num}</span>${fmt(e.titre || nom || '')}</h5><ol class="items">${C.map(([r, x, brut]) => `<li>${brut ? fmt(r) : `<b>${fmt(r)}</b>`}${x ? ` <span class="x">${fmt(x)}</span>` : ''}</li>`).join('')}</ol></div>`;
+    return [`<div class="exo">${T}${F}</div>`, cor];
+  }
+
+  /* ---------- une étape ---------- */
+  function etape(pid, i, opt) {
+    const P2 = window.PARC2, p = P2.NP[pid], f = P2.flat(pid)[i]; if (!f) return '';
+    const { m, s } = f, d = P2.DOM[P2.domDe(m, s)] || ['', ''];
+    let n = 0, sec = 0; const cor = [];
+    const S = (titre, h) => h ? `<section><h3><span class="sn">${++sec}</span>${titre}</h3>${h}</section>` : '';
+    const X = (e, ou, nom) => { const [h, c] = exo(e, ++n, nom); cor.push([ou, c]); return h; };
+    const choix = (titre, items) => ({ kind: 'choice', titre, items });
+    const O = s.observer;
+    const obs = O ? (typeof O === 'string' ? `<div class="cadre">${fmt(O)}</div>` : `<div class="cadre"><span class="lab">J’observe</span>${fmt(O.obs)}</div>` +
+      (O.hyp ? `<p class="q">${fmt(O.hyp.q)}</p>${O.hyp.o.map(o => `<span class="opt bloc"><span class="case"></span>${fmt(o)}</span>`).join('')}` : `<p class="q">Je déduis la règle${NB}:</p>${lignes(3)}`)) : '';
+    if (O && typeof O !== 'string') cor.push(['observer', `<div class="cor-exo"><h5>Je déduis la règle</h5>${fmt(O.regle)}</div>`]);
+    const bases = opt.bases && s.bases ? S('Je reprends les bases', `<div class="cadre lecon">${fmt(s.bases.cours)}</div>${(s.bases.guide || []).map(g => X(g, 'bases')).join('')}${s.bases.items && s.bases.items.length ? X(choix('Je vérifie que j’ai compris', s.bases.items), 'bases') : ''}`) : '';
+    const rappel = s.rappel && s.rappel.length ? S('Rappel de ce que tu sais déjà', X(choix('', s.rappel), 'rappel', 'Rappel')) : '';
+    const observer = S('Observer et manipuler', obs + (s.manip || []).map(e => X(e, 'manip')).join(''));
+    const retenir = s.retenir ? S('Retenir', `<div class="cadre lecon">${fmt(s.retenir)}</div>`) : '';
+    const exos = S('S’exercer', (s.exos || []).map(e => X(e, 'exos')).join(''));
+    const rf = s.reflexe;
+    const reflexe = rf && rf.items && rf.items.length ? S('Réflexe', X({ kind: 'choice', titre: '', consigne: rf.consigne, options: rf.options, items: rf.items.slice(0, 10).map(x => [x[0], x[1], '']) }, 'reflexe', 'Réflexe')) : '';
+    const defi = opt.defi && s.defi && s.defi.length ? S('Défi', s.defi.map(e => X(e, 'defi')).join('')) : '';
+    const g = s.gamme, tx = m.texte;
+    const gamme = opt.gamme && g ? S('Gamme d’écriture', `${tx ? `<div class="cadre texte"><p class="lab">${fmt(tx.titre)}</p>${fmt(tx.html)}<p class="src">${fmt(tx.source)}</p></div>` : ''}${X(Object.assign({ kind: 'explique', libre: true, titre: g.titre || 'J’écris' }, { items: [Object.assign({}, g)] }), 'gamme').replace('style="height:45mm"', 'style="height:90mm"')}`) : '';
+    const fiche = `<article class="fiche m-${d[1]}">
+      <header><p class="sur">Laboratoire de la langue · ${esc(p.titre)} · ${esc(d[0])}</p><h2>${fmt(s.titre)}</h2>${s.sub ? `<p class="sub">${fmt(s.sub)}</p>` : ''}
+        <p class="nom"><span>Prénom${NB}: </span><span>Classe${NB}: </span><span>Date${NB}: </span></p></header>
+      ${bases}${rappel}${observer}${retenir}${exos}${reflexe}${defi}${gamme}</article>`;
+    const corrige = `<article class="corrige"><header><p class="sur">Corrigé · ${esc(p.titre)}</p><h2>${fmt(s.titre)}</h2></header>${cor.map(c => c[1]).join('')}</article>`;
+    return { fiche, corrige };
+  }
+
+  /* ---------- la page d’impression (nouvel onglet) ---------- */
+  const ST = 'sty' + 'le'; /* ni balise style ni head/body écrites en clair : build_ovh.py insère sync.css et la barre du site à leur première occurrence */
+  const CSS = `
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font: 11.5pt/1.45 "Source Sans 3", "Source Sans Pro", Arial, sans-serif; color: #1d2430; background: #e9edf2; }
+  .barre { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding: 10px 18px; background: #fff; border-bottom: 1px solid #d5dbe3; font-size: 14px; }
+  .barre b { margin-right: 6px; } .barre label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  .barre button { font: inherit; font-weight: 600; padding: 7px 14px; border-radius: 8px; border: 0; background: #2f4f73; color: #fff; cursor: pointer; margin-left: auto; }
+  .barre .n { color: #5b6675; }
+  .pages { max-width: 210mm; margin: 18px auto; }
+  article { background: #fff; padding: 14mm; margin-bottom: 18px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  article + article { break-before: page; }
+  header { border-bottom: 2px solid var(--c, #2f4f73); padding-bottom: 6px; margin-bottom: 10px; }
+  .sur { margin: 0; font-size: 9.5pt; color: #5b6675; text-transform: uppercase; letter-spacing: .04em; }
+  h2 { margin: 2px 0 2px; font-size: 19pt; line-height: 1.15; color: var(--c, #2f4f73); }
+  .sub { margin: 0 0 6px; color: #3c4655; }
+  .nom { display: flex; gap: 10mm; margin: 6px 0 0; font-size: 10.5pt; } .nom span { flex: 1; border-bottom: 1px dotted #8a94a3; padding-bottom: 2px; } .nom span:first-child { flex: 2; }
+  section { margin-top: 10px; }
+  h3 { display: flex; align-items: center; gap: 8px; margin: 12px 0 6px; font-size: 13.5pt; color: var(--c, #2f4f73); break-after: avoid; }
+  .sn { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--c, #2f4f73); color: #fff; font-size: 10.5pt; }
+  h4 { margin: 10px 0 3px; font-size: 11.5pt; break-after: avoid; } h4 .no, h5 .no { display: inline-block; min-width: 20px; margin-right: 6px; padding: 0 5px; border: 1.5px solid var(--c, #2f4f73); border-radius: 5px; text-align: center; color: var(--c, #2f4f73); font-size: 9.5pt; }
+  .cons { margin: 0 0 5px; font-style: italic; color: #3c4655; }
+  .exo h4, .exo .cons { break-after: avoid; }
+  ol.items { margin: 0 0 4px; padding-left: 22px; } ol.items > li { margin: 0 0 7px; break-inside: avoid; }
+  .q { display: block; }
+  .opts { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 2px; }
+  .opt { display: inline-flex; align-items: baseline; gap: 6px; } .opt.bloc { display: flex; margin: 2px 0; }
+  .case { flex: none; display: inline-block; width: 3.2mm; height: 3.2mm; border: 1.2px solid #4a5563; border-radius: 1px; transform: translateY(.4mm); }
+  .trou { display: inline-block; min-width: 30mm; border-bottom: 1.2px dotted #4a5563; height: 1em; vertical-align: baseline; }
+  .lignes { margin: 3px 0 4px; background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(9mm - 1px), #b8c0cc calc(9mm - 1px), #b8c0cc 9mm); }
+  .grp { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 2px 0; } .grp span { padding: 1px 7px; border: 1px solid #b8c0cc; border-radius: 4px; }
+  .grp .pp { border-style: dashed; color: #3c4655; }
+  .etq span { display: inline-block; margin: 0 4px; padding: 0 7px; border: 1px solid #b8c0cc; border-radius: 10px; font-size: 10.5pt; }
+  .bloc-tri, table, .grp, .t-etq { break-inside: avoid; }
+  table { border-collapse: collapse; margin: 3px 0 6px; } td, th { border: 1px solid #b8c0cc; padding: 4px 8px; text-align: center; }
+  .t-etq td.vide { height: 8mm; } .t-tri { width: 100%; } .t-tri td { height: 22mm; width: 50%; }
+  ol.tri li { margin-bottom: 2px; }
+  .ponct { line-height: 2; } .pc { display: inline-block; width: 4.5mm; height: 5mm; margin: 0 1px; border: 1.2px solid #4a5563; border-radius: 1px; vertical-align: -1mm; }
+  .trou-o { display: flex; gap: 6px; align-items: baseline; } .trou-o sup { font-weight: 700; }
+  .aide { font-size: 10.5pt; color: #3c4655; } .ph { margin: 6px 0 2px; font-weight: 600; }
+  .cadre { margin: 4px 0 8px; padding: 7px 11px; border: 1.2px solid #b8c0cc; border-radius: 6px; break-inside: avoid; }
+  .cadre.lecon { border-color: var(--c, #2f4f73); border-left-width: 4px; }
+  .cadre p { margin: 3px 0; } .cadre ul, .cadre ol { margin: 3px 0; padding-left: 20px; }
+  .lab { display: block; font-weight: 700; color: var(--c, #2f4f73); font-size: 10.5pt; text-transform: uppercase; letter-spacing: .04em; }
+  .texte .src, .src { font-size: 9.5pt; color: #5b6675; }
+  .fleches { display: flex; align-items: center; gap: 10px; } .fleches > span { display: flex; flex-direction: column; }
+  .ev, b.ev { background: #fff1a8; font-weight: 700; padding: 0 2px; }
+  em.fx { font-style: normal; font-weight: 700; }
+  b.notion { color: var(--c, #2f4f73); }
+  .ex-resolu { margin: 5px 0; padding: 5px 9px; background: #f3f5f8; border-radius: 5px; }
+  .corrige h5 { margin: 9px 0 3px; font-size: 11pt; } .cor-exo { break-inside: avoid; } .corrige .x { color: #3c4655; font-size: 10.5pt; }
+  .corrige ol.items > li { margin-bottom: 3px; }
+  .m-ph { --c: #3f6fb5; } .m-gn { --c: #2f7d6d; } .m-gv { --c: #b25751; } .m-ac { --c: #a2456f; } .m-ho { --c: #8a5a14; } .m-fm { --c: #7a5c99; }
+  @media print { body { background: #fff; } .barre { display: none; } .pages { margin: 0; max-width: none; } article { box-shadow: none; padding: 0; margin: 0; } }
+  `;
+
+  function ouvrir(pid, liste, titre) {
+    const w = window.open('', '_blank'); if (!w) { alert('Autorise l’ouverture des fenêtres pour imprimer la fiche.'); return; }
+    let opt = { bases: false, defi: true, gamme: true, corrige: true }; try { Object.assign(opt, JSON.parse(localStorage.getItem('labo.fiche') || '{}')); } catch (e) { }
+    const D = w.document;
+    D.open(); D.write(`<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>${esc(titre)}</title><${ST}>${CSS}</${ST}>
+      <div class="barre"><b>${esc(titre)}</b>
+        <label><input type="checkbox" data-o="bases">Je reprends les bases</label><label><input type="checkbox" data-o="defi">Défi</label>
+        <label><input type="checkbox" data-o="gamme">Gamme d’écriture</label><label><input type="checkbox" data-o="corrige">Corrigé (pages à part)</label>
+        <span class="n"></span><button type="button" id="imp">Imprimer ou enregistrer en PDF</button></div><div class="pages"></div>`); D.close();
+    const rendre = () => {
+      const R = liste.map(i => etape(pid, i, opt));
+      D.querySelector('.pages').innerHTML = R.map(r => r.fiche).join('') + (opt.corrige ? R.map(r => r.corrige).join('') : '');
+      D.querySelector('.n').textContent = liste.length > 1 ? liste.length + ' étapes' : '';
+    };
+    D.querySelectorAll('[data-o]').forEach(c => { c.checked = !!opt[c.dataset.o]; c.addEventListener('change', () => { opt[c.dataset.o] = c.checked; try { localStorage.setItem('labo.fiche', JSON.stringify(opt)); } catch (e) { } rendre(); }); });
+    D.getElementById('imp').addEventListener('click', () => w.print());
+    rendre(); w.focus();
+  }
+
+  /* bouton « Imprimer » (étape : data-fiche="pid:i" ; plan : data-fiche="pid") */
+  const ICO = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>';
+  const bouton = (pid, i) => prof() ? `<button type="button" class="btn ghost small btn-fiche" data-fiche="${esc(pid + (i == null ? '' : ':' + i))}" title="${i == null ? 'Fiches imprimables de toutes les étapes du parcours' : 'Fiche imprimable de cette étape, à distribuer en classe'}">${ICO}${NB}${i == null ? 'Imprimer toutes les étapes' : 'Imprimer'}</button>` : '';
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-fiche]'); if (!b) return;
+    const [pid, i] = b.dataset.fiche.split(':'), P2 = window.PARC2; if (!P2 || !P2.NP[pid]) return;
+    const f = P2.flat(pid), p = P2.NP[pid];
+    if (i != null) ouvrir(pid, [+i], plain(f[+i].s.titre) + ' · fiche');
+    else ouvrir(pid, f.map((x, k) => k), p.titre + ' · toutes les étapes');
+  });
+  window.LABO_FICHE = { prof, bouton, etape };
 })();
 
 ;
@@ -37176,6 +37387,7 @@ const LABO_SYNC = (function () {
     const html = compte
       ? `<div class="compte" id="compte"><button type="button" class="compte-b" id="compte-b" aria-expanded="false"><span class="compte-n">${esc(compte.prenom)}</span><span class="compte-c">${esc(nomClasse(compte.classe))}</span></button>
 <div class="compte-menu" id="compte-menu" hidden><p class="compte-titre">Mon espace personnel</p><nav class="compte-liens" id="compte-liens" aria-label="Mon espace personnel">${ESPACE.map(([h, t]) => `<a href="#${h}">${t}</a>`).join('')}</nav><p class="small"><span id="compte-etat"></span></p><button type="button" class="btn" id="compte-out">Ce n’est pas moi / Se déconnecter</button></div></div>`
+      : document.documentElement.classList.contains('labo-prof') ? `<div class="compte" id="compte"><a class="compte-b" href="prof.html" title="Version professeur du Laboratoire"><span class="compte-n">Professeur</span></a></div>`
       : `<div class="compte" id="compte"><button type="button" class="compte-b" id="compte-in"><span class="compte-n">Se connecter</span></button></div>`;
     r.insertAdjacentHTML('beforeend', html); /* au bout de la ligne des onglets, à droite (Augustin, 22/11/2026) */
     /* « Mon espace personnel » (Augustin, 06/12/2026 : « ajouter un menu Mon espace personnel et migrer dedans Mes bilans, Mes erreurs, Mes badges,
@@ -37197,7 +37409,7 @@ const LABO_SYNC = (function () {
       addEventListener('hashchange', marquer); marquer();
       liens.addEventListener('click', ev => { if (ev.target.closest('a')) { m.hidden = true; document.getElementById('compte-b').setAttribute('aria-expanded', 'false'); } });
       pastille();
-    } else document.getElementById('compte-in').addEventListener('click', () => { try { sessionStorage.removeItem('labo.invite'); } catch (x) { } location.reload(); });
+    } else if (document.getElementById('compte-in')) document.getElementById('compte-in').addEventListener('click', () => { try { sessionStorage.removeItem('labo.invite'); } catch (x) { } location.reload(); });
   }
 
   /* ---------- onglet « Badges » (labo.js vues.badges) : badges du Laboratoire, trophées des ceintures et badges du Cahier de suivi ----------
@@ -37378,7 +37590,10 @@ ${champ('bl-old', 'Code actuel')}${champ('bl-pin', 'Nouveau code')}${champ('bl-p
   function start() {
     if (!API) return LABO.start();
     let invite = false; try { invite = sessionStorage.getItem('labo.invite') === '1'; } catch (e) { }
-    if (compte || invite) return demarrer();
+    /* version professeur (08/12/2026) : le professeur connecté à l’espace professeur parcourt le Laboratoire sans compte élève (boutons « Imprimer », fiche.js) */
+    let prof = false; try { prof = !!sessionStorage.getItem('labo.prof'); } catch (e) { }
+    if (prof) document.documentElement.classList.add('labo-prof');
+    if (compte || invite || prof) return demarrer();
     const L = lire(KL) || {};
     if (L.dys) document.documentElement.classList.add('dys');
     if (L.theme) document.documentElement.setAttribute('data-theme', L.theme);
