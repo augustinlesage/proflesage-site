@@ -33720,7 +33720,7 @@ const LABO = (function () {
     const deja = (P.textes || {})[exCle(k)];
     return `<span>${fmt(x.p)}</span></p>${x.q ? `<p class="ex-qq">${nb(x.q)}</p>` : ''}
       <div class="ex-zone"><textarea class="ex-txt" maxlength="500" rows="4" placeholder="${esc(x.amorce || 'J’ai essayé de… La phrase… Donc…')}" aria-label="${x.gamme ? 'Ma production' : 'Mon explication'}"${deja ? ' disabled' : ''}>${deja ? esc(deja.t) : ''}</textarea><span class="small muted ex-cpt" aria-live="polite">${deja ? 'Envoyé le ' + esc(deja.d) : '0 / 500'}</span></div>
-      ${x.crochets ? `<div class="row ex-outils"><button type="button" class="btn ghost small" data-x="ex-cr"${deja ? ' disabled' : ''}>[ ] Mettre entre crochets</button><span class="small muted">Sélectionne un groupe de mots, puis clique.</span></div>` : ''}
+      ${x.crochets ? `<div class="row ex-outils"><span class="small muted">Sélectionne un groupe de mots, puis clique sur</span><button type="button" class="btn ghost small" data-x="ex-cr"${deja ? ' disabled' : ''}>[ ] Mettre entre crochets</button></div>` : ''}
       <div class="row acts">${deja ? `<button type="button" class="btn ghost small" data-x="ex-modif">Modifier</button>` : `<button type="button" class="btn small" data-x="ex-env">Envoyer à mon professeur</button>`}</div>
       <div class="ex-auto"${deja ? '' : ' hidden'}><p class="small"><b>${x.gamme ? 'Je relis ma production.' : 'Je relis mon explication.'}</b></p>${(x.crit || []).map(c => `<label class="ex-c"><input type="checkbox"> ${nb(c)}</label>`).join('')}</div><div class="fb" hidden></div>`;
   }
