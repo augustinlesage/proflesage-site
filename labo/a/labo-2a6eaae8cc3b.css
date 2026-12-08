@@ -753,7 +753,7 @@ header.top h1{color:var(--ink)}
 .g-q{margin:0 0 6px;display:flex;gap:8px;align-items:baseline}
 .g-n{flex:none;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:.78rem;font-weight:800;border:2px solid var(--clay)}
 .g-aide{margin:0 0 6px;background:var(--acc-soft);border-left:3px solid var(--icon);border-radius:6px;padding:4px 8px;width:fit-content;max-width:100%}
-.g-fb{margin:6px 0 0;border-radius:8px;padding:4px 8px}.g-fb.ok{background:rgba(79,154,94,.12)}.g-fb.ko{background:var(--brick-soft)}
+.g-fb{margin:14px 0 0;border-radius:8px;padding:4px 8px}.g-fb.ok{background:rgba(79,154,94,.12)}.g-fb.ko{background:var(--brick-soft)}
 html.dys .tri-carte,html.dys .tri-col,html.dys .tri-banc{border-width:2px}
 html.dys .tri-carte.ok,html.dys .opt.sel{border-width:3px;background:var(--sheet)}
 /* lot D1 : trois chemins par étape */
@@ -1024,6 +1024,7 @@ html.dys .surl,html.dys .g-phr i.phr{background:none;text-decoration:underline;t
 .n-ret b,.n-ret .notion,.cours .notion{color:var(--m,var(--icon))}
 .n-ret i b{color:inherit}
 .g-fb{width:fit-content;max-width:100%}
+.g-pas p.g-fb{margin-top:14px}
 .plume{display:inline-flex;align-items:center;color:var(--m,var(--icon));margin-left:6px;vertical-align:-2px}
 .gamme-ok{display:flex;align-items:center;gap:4px;margin:0 0 10px;font-size:.92rem;color:var(--ink)}
 .gamme-ok .plume{margin:0 4px 0 0}
