@@ -34373,6 +34373,9 @@ const LABO = (function () {
    de l’approfondissement et des cartes des flashcards (banque plus bas, 26/11/2026).
    Une ceinture réussie est validée par le professeur dans son espace (À faire) ; elle part ensuite seule vers le Cahier de suivi.
    Plus de code de contrôle ni de code professeur sur l’appareil (Augustin, 07/12/2026).
+   Séances et progression (Augustin, 07/12/2026) : un test compté ne se passe que pendant une séance ouverte par le professeur
+   (À faire, pour la classe ou pour un élève) ; le serveur donne un ticket au début du test et ignore un essai arrivé sans ticket.
+   Les ceintures se passent dans l’ordre (réglage du professeur : strict, noire seulement verrouillée, ou libre).
    ==================================================================== */
 (function () {
   const { S, save, esc, NB, vues, niv, today, shuffle } = LABO;
@@ -34427,6 +34430,47 @@ const LABO = (function () {
   const obtenue = id => etat(id) === 'reussie' || etat(id) === 'validee';
   const compte = (e, n) => ids(e, n).filter(obtenue).length;
   const dispo = id => !!BANQUES[id];
+  /* ---------- Séance ouverte par le professeur + progression graduelle (07/12/2026) ---------- */
+  const API = () => !!window.LABO_API; /* défini après ce fichier par build_ovh.py */
+  const ST = { charge: 0, seance: true, ouvert: false, fin: null, ordre: 'strict', niv: '', connexion: false, erreur: '' };
+  const TICKETS = {};
+  const nivEleve = () => ST.niv || S.niveau;
+  function majStatut(r) { if (!r) return; Object.assign(ST, { seance: !!r.seance, ouvert: !!r.ouvert, fin: r.fin || null, ordre: r.ordre || 'strict', niv: r.niv || '', connexion: false, erreur: '', charge: Date.now() }); }
+  let enCharge = null;
+  function chargerStatut(force) {
+    if (!API()) { if (!ST.charge) { Object.assign(ST, { seance: false, ouvert: true, charge: 1 }); LABO.route(); } return; }
+    if (enCharge || (!force && Date.now() - ST.charge < 20000)) return;
+    const avant = JSON.stringify(ST);
+    enCharge = LABO_SYNC.ceintures('ceintures-statut').then(majStatut)
+      .catch(err => { ST.charge = Date.now(); if (err.connexion) { ST.connexion = true; ST.ouvert = false; } else ST.erreur = 'Impossible de joindre le site pour le moment.'; })
+      .finally(() => { enCharge = null; const h = location.hash.slice(1); if ((JSON.stringify(Object.assign({}, ST, { charge: 0 })) !== JSON.stringify(Object.assign(JSON.parse(avant), { charge: 0 })) || force) && /^(ceintures|ceinture-|test-)/.test(h)) LABO.route(); });
+  }
+  document.addEventListener('labo:vue', ev => { if (/^(ceintures|ceinture-|test-)/.test(ev.detail || '')) chargerStatut(); });
+  const heure = iso => { const d = new Date(iso); return d.getHours() + NB + 'h' + NB + String(d.getMinutes()).padStart(2, '0'); };
+  /* ceinture qu’il faut réussir avant celle-ci, ou null. Réussie suffit (pas besoin d’attendre la validation du professeur).
+     strict : chaque couleur demande la précédente ; noire : les six couleurs du niveau ; Expert : la noire du niveau de l’élève ;
+     la blanche d’un niveau au-dessus du sien demande la noire du niveau précédent. « noire » : seules ces trois dernières règles. */
+  function manque(id) {
+    const b = ceinture(id); if (!b || ST.ordre === 'libre' || obtenue(id)) return null;
+    const pas = x => (obtenue(x) || !dispo(x)) ? null : x;
+    if (b.k === 7) return pas(`${b.e.id}-${nivEleve()}-noire`);
+    const l = ids(b.e.id, b.niveau);
+    if (b.k === 6) return l.slice(0, 6).find(x => pas(x)) || null;
+    if (b.k === 0) return +b.niveau > +nivEleve() ? pas(`${b.e.id}-${+b.niveau - 1}-noire`) : null;
+    return ST.ordre === 'strict' ? pas(l[b.k - 1]) : null;
+  }
+  async function debut(id, btn) {
+    const aller = () => { if (location.hash === '#test-' + id) LABO.route(); else location.hash = '#test-' + id; };
+    if (!API()) { TICKETS[id] = 1; return aller(); }
+    if (btn) btn.disabled = true;
+    try { majStatut(await LABO_SYNC.ceintures('ceinture-debut', { id })); TICKETS[id] = 1; aller(); }
+    catch (err) {
+      ST.charge = Date.now();
+      if (err.connexion) { ST.connexion = true; ST.ouvert = false; } else if (err.status === 403) { ST.ouvert = false; ST.fin = null; } else ST.erreur = 'Impossible de joindre le site pour le moment. Réessaie dans un instant.';
+      LABO.route();
+    }
+  }
+
   function prochaine(n) {
     let best = null;
     for (const e of ['conjugaison', 'grammaire', 'orthographe', 'homophones', 'vocabulaire']) {
@@ -34635,19 +34679,26 @@ const LABO = (function () {
   }
   function statutHTML(id) {
     const s = C[id];
-    if (!s || !s.etat) return dispo(id) ? '<span class="pill">À passer</span>' : '<span class="pill">Bientôt</span>';
+    if (!s || !s.etat) return !dispo(id) ? '<span class="pill">Bientôt</span>' : manque(id) ? '<span class="pill lock">Verrouillée</span>' : '<span class="pill">À passer</span>';
     if (s.etat === 'validee') return `<span class="pill ok">Validée le ${esc(s.valide)}</span>`;
     return `<span class="pill warn">Réussie le ${esc(s.date)} · à faire valider</span>`;
   }
   function vueEchelles() {
-    return `<div class="page-h"><h2>Ceintures</h2><p>Cinq échelles pour certifier ce que tu sais. Chaque niveau a sept ceintures${NB}: six notions, de la blanche à la marron, puis la noire, qui fait le bilan du niveau. La ceinture Expert, au bout de chaque échelle, mélange les quatre niveaux${NB}: elle est ouverte à tous, dès la 6ᵉ.</p></div>
+    return `<div class="page-h"><h2>Ceintures</h2><p>Cinq échelles pour certifier ce que tu sais. Chaque niveau a sept ceintures${NB}: six notions, de la blanche à la marron, puis la noire, qui fait le bilan du niveau. La ceinture Expert, au bout de chaque échelle, mélange les quatre niveaux.</p>
+    <p>${regleTxt()}</p></div>
     <div class="levels-row">${'<div class="levels" role="group" aria-label="Niveau">' + LABO.NIVEAUX.map(x => `<button type="button" data-niv="${x}" aria-pressed="${S.niveau === x}">${niv(x)}</button>`).join('') + '</div>'}<a class="btn ghost small" href="#passeport">Mon passeport</a></div>
     ${pistes(S.niveau)}
     ${ECHELLES.map(e => `<section><div class="section-h"><h2>${e.nom} · ${niv(S.niveau)}</h2><p>${e.sub}</p></div><div class="ladder">${ids(e.id, S.niveau).concat(e.id + '-expert').map(id => {
       const b = ceinture(id);
-      return `<a class="lrow${dispo(id) ? '' : ' soon'}" href="#ceinture-${id}">${beltHTML(b.c, b.k === 7 ? 'expert' : '', '', b.nom)}<span class="t"><b>${esc(b.notions)}</b><span>${b.n} questions · réussie à ${b.seuil}/${b.n}</span></span><span class="st">${statutHTML(id)}</span></a>`;
+      return `<a class="lrow${dispo(id) ? manque(id) ? ' lock' : '' : ' soon'}" href="#ceinture-${id}">${beltHTML(b.c, b.k === 7 ? 'expert' : '', '', b.nom)}<span class="t"><b>${esc(b.notions)}</b><span>${b.n} questions · réussie à ${b.seuil}/${b.n}</span></span><span class="st">${statutHTML(id)}</span></a>`;
     }).join('')}</div></section>`).join('')}
-    <p class="small muted">Pour l’instant, seules les ceintures de conjugaison de 6ᵉ ont leurs tests. Les autres arrivent une par une.</p>`;
+`;
+  }
+  function regleTxt() {
+    const ordre = ST.ordre === 'libre' ? '' : ST.ordre === 'noire' ? `La noire demande les six autres ceintures du niveau, et l’Expert la noire de ta classe (${niv(nivEleve())}).`
+      : `On les passe dans l’ordre${NB}: chaque ceinture réussie ouvre la suivante, la noire demande les six autres, et l’Expert la noire de ta classe (${niv(nivEleve())}).`;
+    const seance = !ST.seance ? '' : ST.ouvert && ST.fin ? `<b>Les tests sont ouverts jusqu’à ${heure(ST.fin)}.</b>` : 'Les tests se passent en classe, quand ton professeur les ouvre. Le reste du temps, tu peux t’entrainer sans compter.';
+    return [ordre, seance].filter(Boolean).join(' ');
   }
   function lotsPour(b) {
     const n = b.niveau || S.niveau;
@@ -34656,7 +34707,8 @@ const LABO = (function () {
   function vueCeinture(id) {
     const b = ceinture(id); if (!b) return null;
     const s = C[id] || {};
-    const echecAuj = s.echec === today() && !obtenue(id);
+    const echecAuj = s.echec === today() && !obtenue(id), avant = manque(id), bAvant = avant && ceinture(avant);
+    const libre = `<a class="btn ghost" href="#test-${id}-libre">M’entrainer sans compter</a>`;
     const lots = lotsPour(b);
     return `<nav class="crumbs"><a href="#ceintures">Ceintures</a> › ${esc(b.e.nom)}${b.niveau ? ' · ' + niv(b.niveau) : ''}</nav>
     <div class="row" style="gap:16px;align-items:center">${beltHTML(b.c, b.k === 7 ? 'expert' : '', '', '')}<div class="page-h"><h2>Ceinture ${esc(b.nomComplet)}</h2><p>${esc(b.notions)}</p></div></div>
@@ -34664,8 +34716,12 @@ const LABO = (function () {
       <div class="card"><h3>Le test</h3><p class="small">${b.n} questions tirées au hasard, sans chrono. La ceinture est réussie à <b>${b.seuil} sur ${b.n}</b>. Les corrections s’affichent à la fin.</p>
         <p>${statutHTML(id)}</p>
         ${!dispo(id) ? '<p class="small muted">Le test de cette ceinture n’est pas encore prêt.</p>'
-          : echecAuj ? `<p class="small">Tu as déjà passé ce test aujourd’hui. Entraine-toi, puis retente demain.</p><a class="btn ghost" href="#test-${id}-libre">M’entrainer sans compter</a>`
-          : `<div class="row"><a class="btn" href="#test-${id}">${obtenue(id) ? 'Repasser le test' : 'Passer le test'}</a><a class="btn ghost" href="#test-${id}-libre">M’entrainer sans compter</a></div>`}
+          : bAvant ? `<p class="small">Pour ouvrir ce test, réussis d’abord la <a href="#ceinture-${avant}">ceinture ${esc(bAvant.nomComplet)}</a>.</p>${libre}`
+          : echecAuj ? `<p class="small">Tu as déjà passé ce test aujourd’hui. Entraine-toi, puis retente demain.</p>${libre}`
+          : ST.connexion ? `<p class="small">Connecte-toi avec ton identifiant pour passer le test. Tu peux déjà t’entrainer.</p>${libre}`
+          : !ST.ouvert ? `<p class="small">Le test se passe en classe${NB}: ton professeur l’ouvre au début de la séance. En attendant, entraine-toi sans compter.</p><div class="row">${libre}<button type="button" class="btn ghost" data-c="statut">Le test est-il ouvert${NB}?</button></div>`
+          : `<div class="row"><button type="button" class="btn" data-c="debut" data-id="${id}">${obtenue(id) ? 'Repasser le test' : 'Passer le test'}</button>${libre}</div>${ST.fin ? `<p class="small muted" style="margin-top:10px">Tests ouverts jusqu’à ${heure(ST.fin)}.</p>` : ''}`}
+        ${ST.erreur ? `<p class="small" role="alert" style="color:var(--brick)">${esc(ST.erreur)}</p>` : ''}
         ${s.etat === 'reussie' ? `<p class="small" style="margin-top:12px">Ton professeur la validera dans son espace.</p>` : ''}
       </div>
       <div class="card"><h3>Pour se préparer</h3>${lots.length ? `<div class="conseils">${lots.map(d => `<a href="${LABO.lienLot(d.id)}"><span>${esc(d.nom)}</span><span class="tag">Flashcards</span></a>`).join('')}</div>` : '<p class="small muted">Les entrainements de cette ceinture arrivent bientôt.</p>'}
@@ -34693,6 +34749,8 @@ const LABO = (function () {
   let T = null;
   function vueTest(id, libre) {
     const b = ceinture(id); if (!b || !dispo(id)) return vueCeinture(id);
+    const enCours = T && T.id === id && !T.libre && !T.fini;
+    if (!libre && !enCours && (!TICKETS[id] || manque(id))) return vueCeinture(id); /* test compté : seulement par le bouton, pendant une séance */
     if (!T || T.id !== id || T.libre !== !!libre || T.fini) T = { id, libre: !!libre, qs: BANQUES[id](b.n), i: 0, rep: [], fini: false };
     return questionHTML(b);
   }
@@ -34718,6 +34776,7 @@ const LABO = (function () {
     const b = ceinture(T.id); T.fini = true; chrono(false);
     const ok = T.rep.filter(r => r.ok).length, reussi = ok >= b.seuil;
     if (!T.libre) {
+      delete TICKETS[T.id];
       const s = C[T.id] = C[T.id] || {};
       s.essais = (s.essais || 0) + 1;
       /* 06/12/2026 (Augustin) : chaque essai compté est noté, réussi ou raté → historique des scores pour la note du trimestre (espace professeur) */
@@ -34748,6 +34807,8 @@ const LABO = (function () {
     const b = ev.target.closest('[data-c]'); if (!b || !b.closest('#vue')) return;
     const a = b.dataset.c;
     if (a === 'rep') repondre(b.dataset.v);
+    if (a === 'debut') debut(b.dataset.id, b);
+    if (a === 'statut') { ST.erreur = ''; chargerStatut(true); }
     if (a === 'rep-saisie') { const v = document.getElementById('tq-in').value; if (!v.trim()) return; repondre(v); }
   });
   document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'tq-in') { ev.preventDefault(); const v = ev.target.value; if (v.trim()) repondre(v); } });
@@ -36017,6 +36078,24 @@ ${part('entrainements', 'Entrainements', E.s, `série${E.s > 1 ? 's' : ''} de fl
 ${part('ceintures', 'Ceintures', C.r, `ceinture${C.r > 1 ? 's' : ''} réussie${C.r > 1 ? 's' : ''}`, [C.av ? `<b>${C.av} à valider</b>` : 'aucune à valider', el(C.el, 'avec au moins une ceinture')])}
 </div></div>`;
   }
+  /* Séance de ceintures (Augustin, 07/12/2026) : les tests ne s'ouvrent que quand le professeur le décide, pour la classe ou pour un élève */
+  function seanceHTML(c, SE, RG) {
+    if (!SE || !RG) return '<div class="card p-seance"><h3>Séance de ceintures</h3><p class="small muted">État indisponible pour le moment.</p></div>';
+    if (RG.ceintSeance === false) return `<div class="card p-seance"><h3>Séance de ceintures</h3><p class="small muted">Les tests de ceintures sont ouverts en permanence. Pour qu’ils ne s’ouvrent qu’en classe, coche le réglage dans <a href="#" data-o="gestion:reglages">Gestion › Réglages</a>.</p></div>`;
+    const h = iso => { const d = new Date(iso); return d.getHours() + NB + 'h' + NB + String(d.getMinutes()).padStart(2, '0'); };
+    const reste = iso => Math.max(1, Math.round((new Date(iso) - Date.now()) / 60000));
+    const fin = (SE.cl || {})[c.id], nom = id => (c.eleves.find(e => e.id === id) || {}).prenom;
+    const seuls = Object.entries(SE.el || {}).filter(([k]) => k.startsWith(c.id + '/') && nom(k.slice(c.id.length + 1))).map(([k, f]) => [k.slice(c.id.length + 1), f]);
+    const duree = `<label class="field">Durée<select id="p-seance-duree">${[[30, '30 min'], [55, '55 min'], [90, '1 h 30'], [120, '2 h'], [240, '4 h']].map(([v, t]) => `<option value="${v}"${v === 55 ? ' selected' : ''}>${t.replace(' ', NB)}</option>`).join('')}</select></label>`;
+    return `<div class="card p-seance${fin ? ' ouverte' : ''}"><h3>Séance de ceintures</h3>
+${fin ? `<p><b>Tests ouverts pour ${esc(c.nom)} jusqu’à ${h(fin)}</b> <span class="small muted">(encore ${reste(fin)}${NB}min)</span>. Les élèves connectés peuvent passer les tests${NB}; ailleurs, seulement s’entrainer.</p>
+<div class="row"><button class="btn ghost" type="button" data-x="seance" data-min="${reste(fin) + 15}">Prolonger de 15${NB}min</button><button class="btn" type="button" data-x="seance" data-min="0">Fermer les tests</button></div>`
+  : `<p class="small muted">Fermée${NB}: les élèves de ${esc(c.nom)} peuvent s’entrainer sans compter, mais pas passer de test. Ouvre les tests au début de l’heure${NB}; ils se ferment seuls à la fin de la durée choisie.</p>
+<div class="p-row p-seance-ouvrir">${duree}<button class="btn" type="button" data-x="seance">Ouvrir les tests pour la classe</button></div>`}
+${seuls.length ? `<ul class="tb-envois">${seuls.map(([id, f]) => `<li><span><b>${esc(nom(id))}</b>${NB}: tests ouverts pour cet élève jusqu’à ${h(f)}</span><button class="btn ghost small" type="button" data-x="seance" data-el="${esc(id)}" data-min="0">Fermer</button></li>`).join('')}</ul>` : ''}
+<details class="tb-plus"><summary>Ouvrir pour un seul élève</summary><p class="small muted">Pour un élève absent ou qui rattrape un test, par exemple au CDI. Même durée que ci-dessus.</p>
+<div class="p-row"><label class="field">Élève<select id="p-seance-el"><option value="">Choisir…</option>${c.eleves.map(e => `<option value="${esc(e.id)}">${esc(e.prenom)}</option>`).join('')}</select></label>${fin ? duree : ''}<button class="btn ghost" type="button" data-x="seance-el">Ouvrir pour cet élève</button></div></details></div>`;
+  }
   async function aFaire(ctx, force) {
     if (!ctx.clSel || !ctx.classe()) return sansClasse(ctx, 'À faire');
     ctx.cadre('<p class="muted">Chargement…</p>');
@@ -36038,11 +36117,13 @@ ${part('ceintures', 'Ceintures', C.r, `ceinture${C.r > 1 ? 's' : ''} réussie${C
     for (const x of L) if (x.a && x.a.testDoms) for (const [d, st] of Object.entries(x.a.testDoms)) { const o = domTest[d] = domTest[d] || { solide: 0, consolider: 0, travailler: 0 }; if (o[st] != null) o[st]++; }
     const AV = L.flatMap(x => x.a ? x.a.aValider.map(v => ({ e: x.e, v })) : []).sort((p, q) => (q.v.s.date || '').split('/').reverse().join('').localeCompare((p.v.s.date || '').split('/').reverse().join('')));
     const EN = envoisRecents(L, noms), MAXE = 12;
+    const [SE, RG] = await Promise.all([ctx.appel('seances').catch(() => null), ctx.appel('reglages').catch(() => null)]);
     ctx.badge(AV.length);
     ctx.cadre(`<div class="page-h"><h2>À faire</h2><p>Ce qui attend une action de ta part${NB}: ceintures à valider, travaux envoyés par les élèves et points de vigilance. Clique sur un prénom pour ouvrir la fiche de l’élève.</p></div>
 <div class="p-row p-maj">${majA()}${btnMaj}</div>
+${seanceHTML(c, SE, RG)}
 <div class="tb-cols">
-<div class="card"><h3>Ceintures à valider <span class="small muted">(${AV.length})</span></h3>${AV.length ? `<p class="small muted">Réussies par l’élève, pas encore validées. Vérifie le code de contrôle s’il te le montre, puis valide.</p><ul class="tb-envois tb-av">
+<div class="card"><h3>Ceintures à valider <span class="small muted">(${AV.length})</span></h3>${AV.length ? `<p class="small muted">Réussies par l’élève, pas encore validées.</p><ul class="tb-envois tb-av">
 ${AV.map(({ e, v }) => `<li><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc((ECH.find(z => z[0] === v.ech) || [, v.ech])[1])}, ${esc(v.nom)}${v.s.score != null ? ` (${esc(v.s.score)}/${esc(v.s.total)})` : ''}<br><span class="small muted">${v.s.date ? 'le ' + esc(v.s.date) : ''}${v.s.code ? ` · code <code>${esc(v.s.code)}</code>` : ''}</span></span><button class="btn ghost small" type="button" data-x="valider" data-el="${esc(e.id)}" data-b="${esc(v.id)}">Valider</button></li>`).join('')}</ul>` : '<p class="small muted">Aucune pour cette classe.</p>'}</div>
 <div class="card"><h3>Envois récents <span class="small muted">(7 derniers jours)</span></h3>${EN.length ? `<ul class="tb-envois">${EN.slice(0, MAXE).map(({ e, ev, d }) => `<li><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${JOURNAL_TXT(ev, noms)} <span class="small muted">· ${quand(d)}</span></li>`).join('')}</ul>${EN.length > MAXE ? `<p class="small muted">et ${EN.length - MAXE} autre${EN.length - MAXE > 1 ? 's' : ''} : voir l’historique dans chaque fiche.</p>` : ''}` : '<p class="small muted">Rien cette semaine.</p>'}</div>
 </div>
@@ -37200,7 +37281,15 @@ ${champ('bl-old', 'Code actuel')}${champ('bl-pin', 'Nouveau code')}${champ('bl-p
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') envoyer(true); });
     window.addEventListener('pagehide', () => envoyer(true));
   }
-  return { start, satellite, deconnexion };
+  /* Séances de ceintures (Augustin, 07/12/2026) : état de la séance ouverte par le professeur, ticket au début d'un test compté.
+     Sans serveur (artefact) : null, tout reste ouvert comme avant. Élève non connecté : erreur « connexion ». */
+  async function ceintures(action, body) {
+    if (!API) return null;
+    if (!compte) { const e = new Error('Connecte-toi pour passer les tests des ceintures.'); e.connexion = true; throw e; }
+    try { return await appel(action, Object.assign({ jeton: compte.jeton }, body || {})); }
+    catch (err) { if (err.status === 401) { pastille('expire'); deconnexion(true); } throw err; }
+  }
+  return { start, satellite, deconnexion, ceintures };
 })();
 
 LABO_SYNC.start();

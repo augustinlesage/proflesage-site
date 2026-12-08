@@ -1962,6 +1962,24 @@ ${part('entrainements', 'Entrainements', E.s, `série${E.s > 1 ? 's' : ''} de fl
 ${part('ceintures', 'Ceintures', C.r, `ceinture${C.r > 1 ? 's' : ''} réussie${C.r > 1 ? 's' : ''}`, [C.av ? `<b>${C.av} à valider</b>` : 'aucune à valider', el(C.el, 'avec au moins une ceinture')])}
 </div></div>`;
   }
+  /* Séance de ceintures (Augustin, 07/12/2026) : les tests ne s'ouvrent que quand le professeur le décide, pour la classe ou pour un élève */
+  function seanceHTML(c, SE, RG) {
+    if (!SE || !RG) return '<div class="card p-seance"><h3>Séance de ceintures</h3><p class="small muted">État indisponible pour le moment.</p></div>';
+    if (RG.ceintSeance === false) return `<div class="card p-seance"><h3>Séance de ceintures</h3><p class="small muted">Les tests de ceintures sont ouverts en permanence. Pour qu’ils ne s’ouvrent qu’en classe, coche le réglage dans <a href="#" data-o="gestion:reglages">Gestion › Réglages</a>.</p></div>`;
+    const h = iso => { const d = new Date(iso); return d.getHours() + NB + 'h' + NB + String(d.getMinutes()).padStart(2, '0'); };
+    const reste = iso => Math.max(1, Math.round((new Date(iso) - Date.now()) / 60000));
+    const fin = (SE.cl || {})[c.id], nom = id => (c.eleves.find(e => e.id === id) || {}).prenom;
+    const seuls = Object.entries(SE.el || {}).filter(([k]) => k.startsWith(c.id + '/') && nom(k.slice(c.id.length + 1))).map(([k, f]) => [k.slice(c.id.length + 1), f]);
+    const duree = `<label class="field">Durée<select id="p-seance-duree">${[[30, '30 min'], [55, '55 min'], [90, '1 h 30'], [120, '2 h'], [240, '4 h']].map(([v, t]) => `<option value="${v}"${v === 55 ? ' selected' : ''}>${t.replace(' ', NB)}</option>`).join('')}</select></label>`;
+    return `<div class="card p-seance${fin ? ' ouverte' : ''}"><h3>Séance de ceintures</h3>
+${fin ? `<p><b>Tests ouverts pour ${esc(c.nom)} jusqu’à ${h(fin)}</b> <span class="small muted">(encore ${reste(fin)}${NB}min)</span>. Les élèves connectés peuvent passer les tests${NB}; ailleurs, seulement s’entrainer.</p>
+<div class="row"><button class="btn ghost" type="button" data-x="seance" data-min="${reste(fin) + 15}">Prolonger de 15${NB}min</button><button class="btn" type="button" data-x="seance" data-min="0">Fermer les tests</button></div>`
+  : `<p class="small muted">Fermée${NB}: les élèves de ${esc(c.nom)} peuvent s’entrainer sans compter, mais pas passer de test. Ouvre les tests au début de l’heure${NB}; ils se ferment seuls à la fin de la durée choisie.</p>
+<div class="p-row p-seance-ouvrir">${duree}<button class="btn" type="button" data-x="seance">Ouvrir les tests pour la classe</button></div>`}
+${seuls.length ? `<ul class="tb-envois">${seuls.map(([id, f]) => `<li><span><b>${esc(nom(id))}</b>${NB}: tests ouverts pour cet élève jusqu’à ${h(f)}</span><button class="btn ghost small" type="button" data-x="seance" data-el="${esc(id)}" data-min="0">Fermer</button></li>`).join('')}</ul>` : ''}
+<details class="tb-plus"><summary>Ouvrir pour un seul élève</summary><p class="small muted">Pour un élève absent ou qui rattrape un test, par exemple au CDI. Même durée que ci-dessus.</p>
+<div class="p-row"><label class="field">Élève<select id="p-seance-el"><option value="">Choisir…</option>${c.eleves.map(e => `<option value="${esc(e.id)}">${esc(e.prenom)}</option>`).join('')}</select></label>${fin ? duree : ''}<button class="btn ghost" type="button" data-x="seance-el">Ouvrir pour cet élève</button></div></details></div>`;
+  }
   async function aFaire(ctx, force) {
     if (!ctx.clSel || !ctx.classe()) return sansClasse(ctx, 'À faire');
     ctx.cadre('<p class="muted">Chargement…</p>');
@@ -1983,11 +2001,13 @@ ${part('ceintures', 'Ceintures', C.r, `ceinture${C.r > 1 ? 's' : ''} réussie${C
     for (const x of L) if (x.a && x.a.testDoms) for (const [d, st] of Object.entries(x.a.testDoms)) { const o = domTest[d] = domTest[d] || { solide: 0, consolider: 0, travailler: 0 }; if (o[st] != null) o[st]++; }
     const AV = L.flatMap(x => x.a ? x.a.aValider.map(v => ({ e: x.e, v })) : []).sort((p, q) => (q.v.s.date || '').split('/').reverse().join('').localeCompare((p.v.s.date || '').split('/').reverse().join('')));
     const EN = envoisRecents(L, noms), MAXE = 12;
+    const [SE, RG] = await Promise.all([ctx.appel('seances').catch(() => null), ctx.appel('reglages').catch(() => null)]);
     ctx.badge(AV.length);
     ctx.cadre(`<div class="page-h"><h2>À faire</h2><p>Ce qui attend une action de ta part${NB}: ceintures à valider, travaux envoyés par les élèves et points de vigilance. Clique sur un prénom pour ouvrir la fiche de l’élève.</p></div>
 <div class="p-row p-maj">${majA()}${btnMaj}</div>
+${seanceHTML(c, SE, RG)}
 <div class="tb-cols">
-<div class="card"><h3>Ceintures à valider <span class="small muted">(${AV.length})</span></h3>${AV.length ? `<p class="small muted">Réussies par l’élève, pas encore validées. Vérifie le code de contrôle s’il te le montre, puis valide.</p><ul class="tb-envois tb-av">
+<div class="card"><h3>Ceintures à valider <span class="small muted">(${AV.length})</span></h3>${AV.length ? `<p class="small muted">Réussies par l’élève, pas encore validées.</p><ul class="tb-envois tb-av">
 ${AV.map(({ e, v }) => `<li><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc((ECH.find(z => z[0] === v.ech) || [, v.ech])[1])}, ${esc(v.nom)}${v.s.score != null ? ` (${esc(v.s.score)}/${esc(v.s.total)})` : ''}<br><span class="small muted">${v.s.date ? 'le ' + esc(v.s.date) : ''}${v.s.code ? ` · code <code>${esc(v.s.code)}</code>` : ''}</span></span><button class="btn ghost small" type="button" data-x="valider" data-el="${esc(e.id)}" data-b="${esc(v.id)}">Valider</button></li>`).join('')}</ul>` : '<p class="small muted">Aucune pour cette classe.</p>'}</div>
 <div class="card"><h3>Envois récents <span class="small muted">(7 derniers jours)</span></h3>${EN.length ? `<ul class="tb-envois">${EN.slice(0, MAXE).map(({ e, ev, d }) => `<li><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${JOURNAL_TXT(ev, noms)} <span class="small muted">· ${quand(d)}</span></li>`).join('')}</ul>${EN.length > MAXE ? `<p class="small muted">et ${EN.length - MAXE} autre${EN.length - MAXE > 1 ? 's' : ''} : voir l’historique dans chaque fiche.</p>` : ''}` : '<p class="small muted">Rien cette semaine.</p>'}</div>
 </div>
@@ -3254,6 +3274,21 @@ ${sousOnglets('gestion')}
 <div class="card p-reg"><h3>Cahier de suivi</h3><p class="small muted">Badges et ceintures de toutes les classes, pour le Cahier de suivi. Le connecteur évite l’import${NB}: une fois ajouté dans claude.ai, le Cahier relit les badges à chaque ouverture.</p>
 <div class="row"><button class="btn ghost" type="button" data-x="export-cahier">Badges pour le Cahier (JSON)</button><button class="btn ghost" type="button" data-x="mcp-adresse">Adresse du connecteur du Cahier</button></div><div id="p-mcp"></div></div>`);
   }
+  /* Ceintures (Augustin, 07/12/2026) : tests ouverts seulement pendant une séance (À faire), et progression graduelle */
+  const ORDRES = [['strict', 'Dans l’ordre', 'chaque ceinture demande la précédente (blanche, jaune, orange…), la noire demande les six autres, l’Expert la noire du niveau de la classe.'],
+    ['noire', 'Noire verrouillée', 'les six couleurs se passent dans n’importe quel ordre, mais la noire demande les six, et l’Expert la noire du niveau de la classe.'],
+    ['libre', 'Libre', 'toutes les ceintures sont ouvertes, comme avant le 07/12/2026.']];
+  function ceintReg(z, g) {
+    z.innerHTML = `<div class="p-fc-sec"><p class="p-sous-t">Séances</p><label class="p-check"><input type="checkbox" id="c-seance"${g.ceintSeance !== false ? ' checked' : ''}> Les tests ne s’ouvrent que pendant une séance lancée dans «${NB}À faire${NB}» (pour la classe ou pour un élève)</label>
+<p class="small muted">Hors séance, à la maison par exemple, l’élève peut seulement s’entrainer sans compter. Décoché${NB}: les tests sont ouverts en permanence.</p></div>
+<div class="p-fc-sec"><p class="p-sous-t">Progression</p>${ORDRES.map(([k, t, d]) => `<label class="p-check"><input type="radio" name="c-ordre" value="${k}"${(g.ceintOrdre || 'strict') === k ? ' checked' : ''}> <b>${t}</b>${NB}: ${d}</label>`).join('')}
+<p class="small muted">Une ceinture réussie suffit pour ouvrir la suivante, sans attendre ta validation. Les ceintures déjà obtenues restent acquises.</p></div>`;
+    const sauver = async () => {
+      try { const r = await appel('reglages', { ceintSeance: $('#c-seance').checked, ceintOrdre: (z.querySelector('[name=c-ordre]:checked') || {}).value || 'strict' }); ceintReg(z, r); flash('Réglage enregistré pour tous les élèves.'); }
+      catch (err) { erreurAppel(err); }
+    };
+    z.querySelectorAll('input').forEach(i => i.addEventListener('change', sauver));
+  }
   function flashReg(z, g) {
     z.innerHTML = `<div class="p-fc-sec"><p class="p-sous-t">Lire la correction</p><p class="small muted">Après une réponse fausse (mauvais choix, mauvaise réponse écrite ou «${NB}Je ne sais pas${NB}»), la carte reste sur la correction avec le message «${NB}Il faut lire la correction.${NB}» avant de pouvoir passer à la suivante.</p>
 <div class="p-row"><label class="p-check"><input type="checkbox" id="f-lire"${g.lireCorrection !== false ? ' checked' : ''}> Bloquer la carte après une réponse fausse</label>
@@ -3300,13 +3335,15 @@ ${sousOnglets('gestion')}
     <div class="row"><button class="btn ghost" type="button" data-x="notif-test">Tester l’affichage</button></div>
   </fieldset>
 </div>
+<div class="card p-reg" id="p-ce-reg"><h3>Ceintures des élèves</h3><p class="small muted">Pour tous les élèves et toutes les classes. Les entrainements «${NB}sans compter${NB}» restent toujours ouverts.</p><div id="p-ce-z"><p class="small muted">Chargement…</p></div></div>
 <div class="card p-reg" id="p-fc-reg"><h3>Flashcards des élèves</h3><p class="small muted">Pour tous les élèves, dans les flashcards du Laboratoire. Ils ont le nouveau réglage à la prochaine ouverture d’un lot.</p><div id="p-fc-z"><p class="small muted">Chargement…</p></div></div>
 <div class="card" id="p-relec-items"><h3>Items de la fiche d’aide à la relecture</h3><div id="p-relec-z"><p class="small muted">Chargement…</p></div></div>`);
     $('#r-val').addEventListener('change', e => { REG.validees = e.target.checked; garderReg(); flash('Barème enregistré.'); });
     document.querySelectorAll('[data-bar]').forEach(i => i.addEventListener('change', () => { const v = parseFloat(String(i.value).replace(',', '.')); if (!isNaN(v)) { BAR[i.dataset.bar] = v; garderBar(); flash('Barème enregistré.'); } }));
     /* réglages des flashcards des élèves (serveur, reglages.json), rapatriés de l'appli flashcards prof (Augustin, 06/12/2026) */
     const fz = $('#p-fc-z');
-    if (fz) appel('reglages').then(g => { if (document.body.contains(fz)) flashReg(fz, g); }).catch(() => { fz.innerHTML = '<p class="small">Réglages indisponibles pour le moment.</p>'; });
+    const cz = $('#p-ce-z');
+    if (fz) appel('reglages').then(g => { if (document.body.contains(fz)) flashReg(fz, g); if (cz && document.body.contains(cz)) ceintReg(cz, g); }).catch(() => { fz.innerHTML = cz.innerHTML = '<p class="small">Réglages indisponibles pour le moment.</p>'; });
     /* « Mes erreurs » : texte des items modifiable, enregistré sur le serveur pour tous les élèves (Augustin, 06/12/2026) */
     const z = $('#p-relec-z');
     if (z && typeof LABO_RELEC !== 'undefined') appel('relecture-items').then(d => { if (document.body.contains(z)) LABO_RELEC.editeur(z, { cat: d.cat, sauver: c => appel('relecture-items-sauver', { cat: c }).then(x => x.cat) }); })
@@ -3369,6 +3406,13 @@ ${sousOnglets('gestion')}
       if (x === 'notes-bilans') return notesBilans();
       if (x === 'bilans-maj') { await bilans(true); return flash('À jour.'); }
       if (x === 'effacer-bilan') { if (!confirm('Supprimer ce bilan ?')) return; await appel('effacer-bilan', { cle: t.dataset.cle }); await bilans(true); return flash('Bilan supprimé.'); }
+      if (x === 'seance' || x === 'seance-el') { /* séance de ceintures (07/12/2026) : minutes = 0 ferme */
+        const el = x === 'seance-el' ? ($('#p-seance-el') || {}).value || '' : t.dataset.el || '';
+        if (x === 'seance-el' && !el) return flash('Choisis un élève.', true);
+        const min = t.dataset.min != null ? +t.dataset.min : +(($('#p-seance-duree') || {}).value || 55);
+        await appel('seance', { cl: clSel, el, minutes: min }); await LABO_TDB.aFaire(ctx);
+        return flash(min ? (el ? 'Tests ouverts pour cet élève.' : 'Tests ouverts pour la classe.') : 'Tests fermés.');
+      }
       if (x === 'valider') { await appel('valider', { cl: clSel, el: t.dataset.el, ceinture: t.dataset.b, date: aujourdhui() }); LABO_TDB.vider(); await charger(); return flash('Ceinture validée.'); }
 
       if (x === 'effacer') { if (!confirm('Effacer définitivement toute la progression de cet élève (ceintures, scores, code secret) ?')) return; await appel('effacer', { cl: clSel, el: t.dataset.el }); LABO_TDB.vider(); await charger(); return flash('Progression effacée.'); }

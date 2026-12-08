@@ -190,6 +190,8 @@ footer a{color:var(--muted)}
 .pill.on{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
 .pill.ok{background:rgba(79,154,94,.16);color:#2f6b3c;border-color:transparent;font-weight:700}
 .pill.warn{background:var(--sun-soft);color:var(--sun-ink);border-color:transparent;font-weight:700}
+.pill.lock{border-style:dashed}
+.lrow.lock .belt{opacity:.55}
 .pill.ko{background:var(--brick-soft);color:var(--brick);border-color:transparent;font-weight:700}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill.ok{color:#9fd8ab}}
 :root[data-theme="dark"] .pill.ok{color:#9fd8ab}
