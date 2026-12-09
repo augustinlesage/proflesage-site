@@ -1049,6 +1049,23 @@ ul.fl-puces>li>p{margin:0 0 6px}
 .gamme-mot-t{white-space:pre-wrap}
 .gamme-mot.reprendre{border-left-color:#b25751}
 
+/* relecture leçon 2, variante A (Augustin, 08/12/2026) : une phrase-clé, la méthode numérotée, des étiquettes colorées */
+.cle-box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:6px 0 14px}
+.card p.cle,.cle-box p.cle{font-size:1.1em;margin:0 0 14px}
+.cle-box ol.pas{gap:12px}
+.cours-bases .cle-box .ex-resolu{background:none;padding:0;margin:0}
+.cle-sous{background:var(--sheet);border-radius:10px;padding:10px 14px;margin-top:14px}
+.etiq{display:inline-block;padding:0 8px;border-radius:6px;font-weight:600;font-style:normal;line-height:1.6}
+.etiq.c1,.etiq.cod{background:#dce7f8;color:#2b5590}.etiq.c2,.etiq.coi{background:#fbe5d0;color:#8f4c15}.etiq.c3,.etiq.attr{background:#dbefe1;color:#2a6b3e}
+.t-attr{color:#2a6b3e;font-weight:600}
+:root[data-theme="dark"] .etiq.c1,:root[data-theme="dark"] .etiq.cod{background:#1f3352;color:#a8c6f2}:root[data-theme="dark"] .etiq.c2,:root[data-theme="dark"] .etiq.coi{background:#4a3018;color:#f2bf8c}:root[data-theme="dark"] .etiq.c3,:root[data-theme="dark"] .etiq.attr{background:#1d3d29;color:#97d8aa}:root[data-theme="dark"] .t-attr{color:#97d8aa}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .etiq.c1,:root:not([data-theme="light"]) .etiq.cod{background:#1f3352;color:#a8c6f2}:root:not([data-theme="light"]) .etiq.c2,:root:not([data-theme="light"]) .etiq.coi{background:#4a3018;color:#f2bf8c}:root:not([data-theme="light"]) .etiq.c3,:root:not([data-theme="light"]) .etiq.attr{background:#1d3d29;color:#97d8aa}:root:not([data-theme="light"]) .t-attr{color:#97d8aa}}
+
+.cle-box+.cle-box{margin-top:10px}
+.cle-box .ex-ligne{margin:4px 0 12px 0}
+.cle-sous ul.fl-puces{margin:0}.cle-sous ul.fl-puces>li:last-child{margin-bottom:0}
+@media print{.apres-pas[hidden]{display:block!important}}
+
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
 /* Réglages des élèves (25/11/2026) */
