@@ -1097,6 +1097,14 @@ b.ent{border:1.5px solid currentColor;border-radius:999px;padding:0 5px}
 table.conj .sl{padding:0 1px;border-radius:2px}
 @media (max-width:600px){.rel{grid-template-columns:minmax(0,1fr) 34px max-content}.rel-lab{padding:6px 8px}}
 
+/* 2ᵉ passe L5–L8 (09/12/2026) : tableaux centrés, bulle « Précision », exemple d’étiquettes centré */
+.tw:has(>table.conj),.tw:has(>table.tc){display:flex;justify-content:center}table.conj,table.tc{margin-left:auto;margin-right:auto}
+th sup{text-transform:none}
+.ex-etq{justify-content:center;margin-left:0;margin-right:0}
+table.tc .ex-etq{justify-content:flex-start;margin:4px 0}table.tc .mot>i{font-size:1em}
+.cle-sous.prec{position:relative;padding-top:22px;margin-top:16px}
+.prec-l{position:absolute;top:-9px;left:12px;font:600 11px/1 var(--font-ui);letter-spacing:.06em;text-transform:uppercase;background:var(--sun-soft);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 7px}
+
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
 .arr-card{display:flex;flex-direction:column;gap:12px;max-width:420px}
