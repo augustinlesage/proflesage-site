@@ -35589,7 +35589,7 @@ const LABO = (function () {
       F = consigne(e, 'Réponds aux questions une par une.') + it.map(x => `<p class="ph">${fmt(x.p)}</p>${x.essais && x.essais.length ? `<p class="aide">Essais${NB}: ${x.essais.map(s => `<i>${fmt(s[1])}</i>`).join(' · ')}</p>` : ''}<ol class="items">${(x.pas || []).map(p => li(`<span class="q">${fmt(p.q)}</span>${cases(p.o)}`)).join('')}</ol>`).join('');
       C = [].concat(...it.map(x => (x.pas || []).map(p => [p.r, ''])));
     } else if (k === 'explique' || e.libre) {
-      F = it.map(x => `${consigne(e, '')}<p class="q">${fmt(x.p)}</p>${x.q ? `<p class="q">${fmt(String(x.q).replace(/ avec le bouton/g, ''))}</p>` : ''}${x.amorce ? `<p class="aide">Pour commencer${NB}: <i>${fmt(x.amorce)}</i></p>` : ''}${lignes(5)}${x.crit ? `<p class="aide">Je vérifie${NB}:</p>${x.crit.map(c => `<span class="opt bloc"><span class="case"></span>${fmt(c)}</span>`).join('')}` : ''}`).join('');
+      F = it.map(x => `${consigne(e, '')}<p class="q">${fmt(x.p)}</p>${x.q ? `<p class="q">${fmt(String(x.q).replace(/ avec le bouton/g, ''))}</p>` : ''}${x.amorce ? `<p class="aide">Pour commencer${NB}: <i>${fmt(x.amorce)}</i></p>` : ''}${lignes(5)}${x.crit ? `<div class="verif"><p class="aide">Je vérifie${NB}:</p>${x.crit.map(c => `<span class="opt bloc"><span class="case"></span>${fmt(c)}</span>`).join('')}</div>` : ''}`).join('');
       C = it.map(x => [x.x ? 'Exemple de réponse' + NB + ': ' + x.x : '', '', 1]);
     } else {
       F = consigne(e, '') + `<ol class="items">${it.map(x => li(fmt(Array.isArray(x) ? x[0] : x.p || x.q || ''))).join('')}</ol>`;
@@ -35599,7 +35599,14 @@ const LABO = (function () {
     /* deux colonnes (Augustin, 09/12/2026) : les exercices à tableau, à écriture longue ou aux phrases très longues gardent toute la largeur */
     const long = it.some(x => plain(Array.isArray(x) ? x[0] : (x && (x.p || x.q)) || '').length > 150);
     const large = k === 'trier' || k === 'explique' || e.libre || (k === 'etiqueter' && it.some(x => x.g && x.g.length > 4)) || long;
-    return [`<div class="exo${large ? ' large' : ''}">${T}${F}</div>`, cor];
+    /* titre + consigne + première question dans un bloc insécable : jamais seuls en bas de colonne ou de page (Augustin, 09/12/2026) */
+    const m1 = F.match(/^([\s\S]*?)<ol class="items( tri)?">(<li>[\s\S]*?<\/li>)([\s\S]*)$/);
+    if (k === 'trier') F = T + F;
+    else if (m1 && !m1[1].includes('<li>') && !m1[1].includes('<div')) {
+      const suite = m1[4].startsWith('</ol>') ? m1[4].slice(5) : `<ol class="items${m1[2] || ''} suite" start="2">${m1[4]}`;
+      F = `<div class="debut">${T}${m1[1]}<ol class="items${m1[2] || ''}">${m1[3]}</ol></div>${suite}`;
+    } else F = `<div class="debut">${T}${F.match(/^<p class="cons">[\s\S]*?<\/p>/) ? F.match(/^<p class="cons">[\s\S]*?<\/p>/)[0] : ''}</div>${F.replace(/^<p class="cons">[\s\S]*?<\/p>/, '')}`;
+    return [`<div class="exo${large ? ' large' : ''}">${F}</div>`, cor];
   }
 
   /* ---------- une étape ---------- */
@@ -35615,7 +35622,7 @@ const LABO = (function () {
     const choix = (titre, items) => ({ kind: 'choice', titre, items });
     const O = s.observer;
     const obs = O ? (typeof O === 'string' ? `<div class="cadre">${fmt(O)}</div>` : `<div class="cadre"><span class="lab">J’observe</span>${fmt(O.obs)}</div>` +
-      (O.hyp ? `<p class="q">${fmt(O.hyp.q)}</p>${O.hyp.o.map(o => `<span class="opt bloc"><span class="case"></span>${fmt(o)}</span>`).join('')}` : `<p class="q">Je déduis la règle${NB}:</p>${lignes(3)}`)) : '';
+      (O.hyp ? `<div class="hyp"><p class="q">${fmt(O.hyp.q)}</p>${O.hyp.o.map(o => `<span class="opt bloc"><span class="case"></span>${fmt(o)}</span>`).join('')}</div>` : `<p class="q">Je déduis la règle${NB}:</p>${lignes(3)}`)) : '';
     if (O && typeof O !== 'string') cor.push(['observer', `<div class="cor-exo"><h5>Je déduis la règle</h5>${fmt(O.regle)}</div>`]);
     const bases = opt.bases && s.bases ? S('Je reprends les bases', `<div class="cadre lecon">${fmt(s.bases.cours)}</div>${(s.bases.guide || []).map(g => X(g, 'bases')).join('')}${s.bases.items && s.bases.items.length ? X(choix('Je vérifie que j’ai compris', s.bases.items), 'bases') : ''}`) : '';
     const rappel = s.rappel && s.rappel.length ? S('Rappel de ce que tu sais déjà', C2([X(choix('', s.rappel), 'rappel', 'Rappel')])) : '';
@@ -35663,6 +35670,8 @@ const LABO = (function () {
   .exo h4, .exo .cons { break-after: avoid; }
   ol.items { margin: 0 0 4px; padding-left: 22px; } ol.items > li { margin: 0 0 7px; break-inside: avoid; }
   .q { display: block; }
+  p.q { margin: 6px 0 3px; } .hyp { margin: 0 0 10px; break-inside: avoid; } .verif { break-inside: avoid; } .verif .aide { margin: 4px 0 2px; }
+  .debut { break-inside: avoid; } .debut > ol.items { margin-bottom: 0; } .debut > ol.items > li:last-child { margin-bottom: 7px; } ol.items.suite { margin-top: 0; }
   .cols { column-count: 2; column-gap: 9mm; column-rule: 0.6pt solid #dde2e9; margin-top: 2px; }
   .cols .exo { break-inside: auto; } .cols .exo + .exo { margin-top: 10px; } .cols h4:first-child { margin-top: 0; }
   .cols .trou { min-width: 22mm; } .cols .opts { gap: 2px 12px; }
