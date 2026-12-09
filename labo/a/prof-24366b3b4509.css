@@ -1063,6 +1063,9 @@ ul.fl-puces>li>p{margin:0 0 6px}
 .cle-sous ul.fl-puces{margin:0}.cle-sous ul.fl-puces>li:last-child{margin-bottom:0}
 @media print{.apres-pas[hidden]{display:block!important}}
 
+/* (i) du Défi, en haut à droite (Augustin, 09/12/2026) */
+.n-defi>summary>.info{margin-left:auto;align-self:center}.n-defi>summary>.info .info-b{left:auto;right:-6px;transform:none}
+
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
 .arr-card{display:flex;flex-direction:column;gap:12px;max-width:420px}
