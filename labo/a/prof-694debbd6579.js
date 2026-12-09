@@ -1902,7 +1902,9 @@ const LABO_TDB = (function () {
     const TX = (((x.etat || {}).labo || {}).parcours || {}).textes || {};
     const GMOT = x.gammesMot || {};
     const gammes = Object.values(GM).map(e => ({ id: e.id, txt: e.txt || '', q: e.q || '', ts: e.ts, valide: GV[e.id] || null, mot: GMOT[e.id] || null, c: Array.isArray((TX[e.idT] || {}).c) ? TX[e.idT].c : [] }));
-    const gammesAV = gammes.filter(g => !g.valide);
+    /* une gamme « à reprendre » sort de « à valider » tant que l'élève ne l'a pas renvoyée (Augustin, 09/12/2026) */
+    gammes.forEach(g => { g.rep = aReprendre(g); });
+    const gammesAV = gammes.filter(g => !g.valide && !g.rep);
     if (aValider.length) V.push([0, 'award', `${aValider.length} ceinture${aValider.length > 1 ? 's' : ''} à valider`]);
     V.sort((a, b) => b[0] - a[0]);
     return { chrono, x, J, series, valides, reussite, tendance, derniere, tempsTotal, tempsParcours, tempsCeintures, temps7, series7, jours: jours.size, tempsJour, lots, doms, testDoms, tests, test,
@@ -2050,31 +2052,57 @@ ${seuls.length ? `<ul class="tb-envois">${seuls.map(([id, f]) => `<li><span><b>$
   const etapeNomH = id => esc(etapeNom(id)).replace(/&lt;(\/?)i&gt;/g, '<$1i>');
   /* Une gamme d'écriture à lire, valider, annoter ou faire reprendre (Augustin, 08/12/2026 : « quand je reçois une gamme,
      je ne sais pas comment j'y accède et comment je la corrige/valide ») : même bloc dans À faire, Historique et la fiche de l'élève */
+  /* « à reprendre » : mot avec r, et pas de nouvel envoi depuis (heure exacte du mot si connue, sinon fin du jour du mot) */
+  const aReprendre = g => { const m = g.mot; if (!m || !m.r) return false; if (!g.ts) return true; const t = m.ts ? Date.parse(m.ts) : m.d ? Date.parse(m.d.split('/').reverse().join('-') + 'T23:59:59') : NaN; return isNaN(t) || Date.parse(g.ts) <= t; };
   /* consigne complète de la gamme (titre, consigne, contrainte, critères de relecture de l'élève), tirée des données des parcours (09/12/2026) */
-  /* mode révision (09/12/2026, Augustin : « si je supprime un caractère il s'affiche en rouge barré, si j'ajoute ça se note en rouge ») :
-     comparaison caractère par caractère (plus longue sous-suite commune), puis regroupement des petits morceaux pour rester lisible */
+  /* mode révision (09/12/2026, Augustin : « si je supprime un caractère il s'affiche en rouge barré, si j'ajoute ça se note en rouge ») ;
+     revu le soir même (« revois le module de révision ») : comparaison MOT PAR MOT, puis, seulement quand un mot en remplace un autre
+     qui lui ressemble (chemain → chemin), détail lettre par lettre. Les ajouts et suppressions plus longs restent d'un seul bloc. */
+  const lcs = (A, B, eq) => { const n = A.length, m = B.length, w = m + 1, L = new Uint16Array((n + 1) * w);
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i * w + j] = eq(A[i], B[j]) ? L[(i + 1) * w + j + 1] + 1 : Math.max(L[(i + 1) * w + j], L[i * w + j + 1]);
+    const ops = []; let i = 0, j = 0;
+    while (i < n && j < m) { if (eq(A[i], B[j])) { ops.push([0, A[i]]); i++; j++; } else if (L[(i + 1) * w + j] >= L[i * w + j + 1]) ops.push([-1, A[i++]]); else ops.push([1, B[j++]]); }
+    while (i < n) ops.push([-1, A[i++]]); while (j < m) ops.push([1, B[j++]]);
+    return { ops, n: L[0] }; };
+  const jetons = s => String(s || '').match(/\s+|[\p{L}\p{N}]+|[^\s\p{L}\p{N}]/gu) || [];
+  const proche = (a, b) => { const n = lcs([...a], [...b], (x, y) => x === y).n; return n >= Math.max(a.length, b.length) / 2; };
   function diffTexte(a, b) {
-    a = String(a || ''); b = String(b || '');
-    let p = 0; while (p < a.length && p < b.length && a[p] === b[p]) p++;
-    let q = 0; while (q < a.length - p && q < b.length - p && a[a.length - 1 - q] === b[b.length - 1 - q]) q++;
-    const A = a.slice(p, a.length - q), B = b.slice(p, b.length - q), n = A.length, m = B.length, w = m + 1;
-    const L = new Uint16Array((n + 1) * w);
-    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i * w + j] = A[i] === B[j] ? L[(i + 1) * w + j + 1] + 1 : Math.max(L[(i + 1) * w + j], L[i * w + j + 1]);
-    const ops = [], push = (t, c) => { const l = ops[ops.length - 1]; if (l && l[0] === t) l[1] += c; else ops.push([t, c]); };
-    if (p) push(0, a.slice(0, p));
-    let i = 0, j = 0;
-    while (i < n && j < m) { if (A[i] === B[j]) { push(0, A[i]); i++; j++; } else if (L[(i + 1) * w + j] >= L[i * w + j + 1]) { push(-1, A[i]); i++; } else { push(1, B[j]); j++; } }
-    while (i < n) push(-1, A[i++]); while (j < m) push(1, B[j++]);
-    if (q) push(0, a.slice(a.length - q));
-    /* un ou deux caractères communs coincés entre deux changements, dans un même mot : on les compte dans le changement */
-    const R = [];
-    ops.forEach((o, k) => { if (o[0] === 0 && o[1].length <= 2 && !/\s/.test(o[1]) && k > 0 && k < ops.length - 1) { R.push([-1, o[1]], [1, o[1]]); } else R.push(o.slice()); });
-    const out = []; let del = '', ins = '';
-    const vider = () => { if (del) out.push([-1, del]); if (ins) out.push([1, ins]); del = ins = ''; };
-    R.forEach(([t, c]) => { if (t === -1) del += c; else if (t === 1) ins += c; else { vider(); out.push([0, c]); } }); vider();
+    const { ops } = lcs(jetons(a), jetons(b), (x, y) => x === y);
+    /* blocs de changement : suppressions D et ajouts I entre deux parties communes ; un simple espace commun entre deux blocs est absorbé */
+    const blocs = []; let cur = null;
+    ops.forEach(([t, x], k) => {
+      if (t === 0) {
+        const suite = ops.slice(k + 1).find(o => o[0] !== 0 || !/^\s+$/.test(o[1]));
+        if (cur && /^\s+$/.test(x) && suite && suite[0] !== 0) { cur.D.push(x); cur.I.push(x); return; }
+        cur = null; blocs.push([0, x]); return;
+      }
+      if (!cur) { cur = { D: [], I: [] }; blocs.push(cur); }
+      (t < 0 ? cur.D : cur.I).push(x);
+    });
+    const out = [], add = (t, c) => { if (!c) return; const l = out[out.length - 1]; if (l && l[0] === t) l[1] += c; else out.push([t, c]); };
+    /* deux mots voisins : début et fin communs gardés, seul le milieu est barré puis ajouté (chemain → chem·a·in, arriver → arriv·er/ée) */
+    const lettres = (d, i) => { let p = 0; while (p < d.length && p < i.length && d[p] === i[p]) p++;
+      let q = 0; while (q < d.length - p && q < i.length - p && d[d.length - 1 - q] === i[i.length - 1 - q]) q++;
+      add(0, d.slice(0, p)); add(-1, d.slice(p, d.length - q)); add(1, i.slice(p, i.length - q)); add(0, d.slice(d.length - q)); };
+    /* dans un bloc, on apparie les mots qui se ressemblent (même mot à la majuscule près d'abord, puis mot voisin) : détail lettre par lettre ;
+       le reste est enlevé puis ajouté d'un seul tenant */
+    const score = (x, y) => x === y ? 3 : /[\p{L}\p{N}]/u.test(x) && /[\p{L}\p{N}]/u.test(y) ? (x.toLowerCase() === y.toLowerCase() ? 3 : proche(x, y) ? 2 : 0) : 0;
+    for (const z of blocs) {
+      if (Array.isArray(z)) { add(0, z[1]); continue; }
+      const D = z.D, I = z.I, n = D.length, m = I.length, w = m + 1, W = new Float32Array((n + 1) * w);
+      for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) { const s = score(D[i], I[j]); W[i * w + j] = Math.max(W[(i + 1) * w + j], W[i * w + j + 1], s ? s + W[(i + 1) * w + j + 1] : 0); }
+      let i = 0, j = 0, dd = '', ii = '';
+      const vider = () => { add(-1, dd); add(1, ii); dd = ii = ''; };
+      while (i < n && j < m) {
+        const s = score(D[i], I[j]);
+        if (s && W[i * w + j] === s + W[(i + 1) * w + j + 1]) { vider(); if (D[i] === I[j]) add(0, D[i]); else lettres(D[i], I[j]); i++; j++; }
+        else if (W[(i + 1) * w + j] >= W[i * w + j + 1]) dd += D[i++]; else ii += I[j++];
+      }
+      while (i < n) dd += D[i++]; while (j < m) ii += I[j++]; vider();
+    }
     return out;
   }
-  const diffHTML = (a, b) => diffTexte(a, b).map(([t, c]) => t === 0 ? esc(c) : t < 0 ? `<del class="rv-del">${esc(c)}</del>` : `<ins class="rv-ins">${esc(c).replace(/ /g, '&nbsp;')}</ins>`).join('');
+  const diffHTML = (a, b) => diffTexte(a, b).map(([t, c]) => t === 0 ? esc(c) : t < 0 ? `<del class="rv-del${/^\s+$/.test(c) ? ' rv-esp' : ''}" title="${/^\s+$/.test(c) ? 'espace enlevée' : ''}">${/^\s+$/.test(c) ? '\u2423' : esc(c)}</del>` : `<ins class="rv-ins">${esc(c).replace(/ /g, '&nbsp;')}</ins>`).join('');
   const RV_LEG = '<span class="small muted rv-leg"><del class="rv-del">barré</del>' + NB + ': enlevé · <ins class="rv-ins">en rouge</ins>' + NB + ': ajouté</span>';
   /* critères : cases de l'élève et avis du professeur, qu'il coche ou décoche ; l'élève voit cet avis sur sa liste (09/12/2026) */
   function critProf(g, crit) {
@@ -2089,7 +2117,7 @@ ${seuls.length ? `<ul class="tb-envois">${seuls.map(([id, f]) => `<li><span><b>$
     return `<div class="tb-g-cons"><p>${d.t ? `<b>${d.t}.</b> ` : ''}${d.p}${d.q ? ` <b>${d.q}</b>` : ''}</p>${d.crit.length ? critProf(g, d.crit) : ''}</div>`;
   }
   function gammeHTML(e, g, avecNom) {
-    const m = g.mot, rep = m && m.r && (!g.ts || !m.d || Date.parse(g.ts) <= Date.parse(m.d.split('/').reverse().join('-') + 'T23:59:59'));
+    const m = g.mot, rep = aReprendre(g);
     const corrOK = !!(m && m.c && (m.o || '') === (g.txt || ''));
     const etat = g.valide ? `<span class="tb-g-etat ok">Validée le ${esc(g.valide)}</span>` : rep ? '<span class="tb-g-etat rep">À reprendre</span>' : '<span class="tb-g-etat av">À valider</span>';
     return `<li class="tb-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}"><div class="tb-g-h">${avecNom === false ? '' : `<a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · `}${etapeNomH(g.id)} <span class="small muted">· ${g.ts ? quand(new Date(g.ts)) : ''}</span> ${etat}</div>
@@ -2124,6 +2152,7 @@ ${m && (m.t || m.r) ? `<p class="tb-g-mot"><b>Ton mot${m.d ? ' du ' + esc(m.d) :
     for (const x of L) if (x.a && x.a.testDoms) for (const [d, st] of Object.entries(x.a.testDoms)) { const o = domTest[d] = domTest[d] || { solide: 0, consolider: 0, travailler: 0 }; if (o[st] != null) o[st]++; }
     const AV = L.flatMap(x => x.a ? x.a.aValider.map(v => ({ e: x.e, v })) : []).sort((p, q) => (q.v.s.date || '').split('/').reverse().join('').localeCompare((p.v.s.date || '').split('/').reverse().join('')));
     const EN = envoisRecents(L, noms);
+    const GR = L.flatMap(x => x.a ? x.a.gammes.filter(g => !g.valide && g.rep).map(g => ({ e: x.e, g })) : []);
     const GA = L.flatMap(x => x.a ? x.a.gammesAV.map(g => ({ e: x.e, g })) : []).sort((p, q) => (q.g.ts || '').localeCompare(p.g.ts || ''));
     const [SE, RG] = await Promise.all([ctx.appel('seances').catch(() => null), ctx.appel('reglages').catch(() => null)]);
     ctx.badge(AV.length + GA.length);
@@ -2134,7 +2163,7 @@ ${seanceHTML(c, SE, RG)}
 <div class="card"><h3>Ceintures à valider <span class="small muted">(${AV.length})</span></h3>${AV.length ? `<p class="small muted">Réussies par l’élève, pas encore validées.</p><ul class="tb-envois tb-av">
 ${AV.map(({ e, v }) => `<li><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc((ECH.find(z => z[0] === v.ech) || [, v.ech])[1])}, ${esc(v.nom)}${v.s.score != null ? ` (${esc(v.s.score)}/${esc(v.s.total)})` : ''}<br><span class="small muted">${v.s.date ? 'le ' + esc(v.s.date) : ''}</span></span><button class="btn ghost small" type="button" data-x="valider" data-el="${esc(e.id)}" data-b="${esc(v.id)}">Valider</button> <button class="btn ghost small danger tb-suppr" type="button" data-x="refuser-ceinture" data-el="${esc(e.id)}" data-b="${esc(v.id)}" title="Effacer ce passage sans le valider : l’élève pourra repasser la ceinture">Supprimer</button></li>`).join('')}</ul>` : '<p class="small muted">Aucune pour cette classe.</p>'}</div>
 <div class="card"><h3>Gammes d’écriture à valider <span class="small muted">(${GA.length})</span></h3>${GA.length ? `<p class="small muted">Lis le texte, puis valide-le ou écris un mot à l’élève (il le lit sous sa gamme, et tu peux lui demander de la reprendre). Valider donne une plume à l’élève sur l’étape, compte pour son badge et ajoute 0,5 point à sa note Parcours (au plus +2 par période).</p><ul class="tb-gammes">
-${GA.map(({ e, g }) => gammeHTML(e, g)).join('')}</ul>` : '<p class="small muted">Aucune pour cette classe.</p>'}</div>
+${GA.map(({ e, g }) => gammeHTML(e, g)).join('')}</ul>` : '<p class="small muted">Aucune pour cette classe.</p>'}${GR.length ? `<p class="small muted">${GR.length} à reprendre (${GR.map(x => esc(x.e.prenom)).join(', ')})${NB}: ${GR.length > 1 ? 'elles reviendront' : 'elle reviendra'} ici quand l’élève ${GR.length > 1 ? 'les aura renvoyées' : 'l’aura renvoyée'}.</p>` : ''}</div>
 <div class="card"><h3>Envois récents <span class="small muted">(7 derniers jours, ${EN.length})</span></h3>${EN.length ? `<ul class="tb-envois tb-envois-tous">${EN.map(({ e, ev, d }) => `<li><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${JOURNAL_TXT(ev, noms)} <span class="small muted">· ${quand(d)}</span></li>`).join('')}</ul>` : '<p class="small muted">Rien cette semaine.</p>'}<p class="small"><a href="#" data-o="historique">Tout l’historique de la classe →</a></p></div>
 </div>
 <div class="card"><h3>Points de vigilance <span class="small muted">(${vigs.length})</span></h3>${vigs.length ? (() => { const V = vigs.sort((p, q) => q.v[0] - p.v[0]), li = ({ e, v }) => `<li class="tb-v g${v[0]}"><span class="tb-vi">${ico(v[1], 16)}</span><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc(v[2])}</span></li>`, MAXV = 6;
