@@ -1649,4 +1649,8 @@ body>.wrap{padding-top:0}
 .mb-per-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
 .mb-per-h>.mb-leg{margin:8px 0 2px}
 .mb-per-b{margin-left:auto}
+/* consigne complète d'une gamme d'écriture (09/12/2026) */
+.tb-g-cons{margin:6px 0 8px;padding:8px 12px;border-left:3px solid var(--line);background:color-mix(in srgb,var(--ink) 3%,transparent);border-radius:0 8px 8px 0}
+.tb-g-cons p{margin:0 0 4px}
+.tb-g-cons ul{margin:0;padding-left:1.2em}
 

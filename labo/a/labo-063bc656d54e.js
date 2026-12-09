@@ -37510,11 +37510,17 @@ ${seuls.length ? `<ul class="tb-envois">${seuls.map(([id, f]) => `<li><span><b>$
   const etapeNomH = id => esc(etapeNom(id)).replace(/&lt;(\/?)i&gt;/g, '<$1i>');
   /* Une gamme d'écriture à lire, valider, annoter ou faire reprendre (Augustin, 08/12/2026 : « quand je reçois une gamme,
      je ne sais pas comment j'y accède et comment je la corrige/valide ») : même bloc dans À faire, Historique et la fiche de l'élève */
+  /* consigne complète de la gamme (titre, consigne, contrainte, critères de relecture de l'élève), tirée des données des parcours (09/12/2026) */
+  function gammeConsigne(g) {
+    const d = (((window.LABO_BILANS_REF || {}).gm) || {})[String(g.id || '').replace(/:w\d+$/, '')];
+    if (!d) return g.q ? `<p class="small muted tb-g-q">${esc(g.q)}</p>` : '';
+    return `<div class="tb-g-cons"><p>${d.t ? `<b>${d.t}.</b> ` : ''}${d.p}${d.q ? ` <b>${d.q}</b>` : ''}</p>${d.crit.length ? `<p class="small muted">Ce que l’élève devait vérifier${NB}:</p><ul class="small">${d.crit.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}</div>`;
+  }
   function gammeHTML(e, g, avecNom) {
     const m = g.mot, rep = m && m.r && (!g.ts || !m.d || Date.parse(g.ts) <= Date.parse(m.d.split('/').reverse().join('-') + 'T23:59:59'));
     const etat = g.valide ? `<span class="tb-g-etat ok">Validée le ${esc(g.valide)}</span>` : rep ? '<span class="tb-g-etat rep">À reprendre</span>' : '<span class="tb-g-etat av">À valider</span>';
     return `<li class="tb-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}"><div class="tb-g-h">${avecNom === false ? '' : `<a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · `}${etapeNomH(g.id)} <span class="small muted">· ${g.ts ? quand(new Date(g.ts)) : ''}</span> ${etat}</div>
-${g.q ? `<p class="small muted tb-g-q">${esc(g.q)}</p>` : ''}<div class="tb-g-txt">${esc(g.txt) || '<i class="muted">(texte vide)</i>'}</div>
+${gammeConsigne(g)}<div class="tb-g-txt">${esc(g.txt) || '<i class="muted">(texte vide)</i>'}</div>
 ${m && (m.t || m.r) ? `<p class="tb-g-mot"><b>Ton mot${m.d ? ' du ' + esc(m.d) : ''}${NB}:</b> ${esc(m.t || '')}${m.r ? ' <span class="small muted">(gamme à reprendre)</span>' : ''}</p>` : ''}
 <div class="row tb-g-b">${g.valide ? `<button class="btn ghost small" type="button" data-x="valider-gamme" data-retirer="1" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Retirer la validation</button>` : `<button class="btn small" type="button" data-x="valider-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Valider</button>`}<button class="btn ghost small" type="button" data-x="gamme-mot-ouvrir">${m && m.t ? 'Modifier mon mot' : 'Écrire un mot à l’élève'}</button></div>
 <div class="tb-g-form" hidden><label class="field">Ton mot à l’élève <span class="small muted">(il le lit sous sa gamme)</span><textarea rows="3" maxlength="1000">${esc((m && m.t) || '')}</textarea></label>
