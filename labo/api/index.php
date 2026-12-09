@@ -670,7 +670,7 @@ function prof(string $action, array $body): void {
       $r = lireJ(recRel($cl, $el)); if (!$r) erreur('Élève sans progression.', 404);
       $g = is_array($r['gammesMot'] ?? null) ? $r['gammesMot'] : [];
       $k = array_intersect_key(is_array($g[$id] ?? null) ? $g[$id] : [], ['k' => 1, 'c' => 1, 'o' => 1]); /* l'avis sur les critères et la correction restent (09/12/2026) */
-      if ($t === '' && !$rep) { if ($k) $g[$id] = $k; else unset($g[$id]); } else $g[$id] = ['t' => $t, 'd' => date('d/m/Y')] + ($rep ? ['r' => 1] : []) + $k;
+      if ($t === '' && !$rep) { if ($k) $g[$id] = $k; else unset($g[$id]); } else $g[$id] = ['t' => $t, 'd' => date('d/m/Y'), 'ts' => maintenant()] + ($rep ? ['r' => 1] : []) + $k;
       $r['gammesMot'] = $g; if (!$g) unset($r['gammesMot']); ecrireJ(recRel($cl, $el), $r);
       ajouterJournal($cl, $el, [['ts' => maintenant(), 't' => 'gamme-mot', 'id' => $id, 'txt' => mb_substr($t, 0, 500), 'ok' => !$rep]]);
       repondre(['ok' => true, 'gammesMot' => gammesMotDe($r)]);
