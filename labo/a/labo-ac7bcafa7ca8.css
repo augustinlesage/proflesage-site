@@ -1121,10 +1121,10 @@ table.tc .ex-etq{justify-content:flex-start;margin:4px 0}table.tc .mot>i{font-si
 p:has(+ul.ponct-l){margin-bottom:2px}ul.ponct-l{list-style:none;padding-left:18px;margin:0 0 10px}ul.ponct-l li{margin:0;line-height:1.55}.sig{display:inline-block;width:1.6em;text-align:center;font-size:1.2em}
 p.centre{text-align:center}.ex-ligne.centre{margin-left:0;justify-content:center}
 .hy-w{position:relative;display:inline-block}.hy-t{position:absolute;left:100%;top:0;white-space:nowrap;margin-left:.4em}
-/* critères d'une gamme : avis du professeur (09/12/2026) */
-.ex-c-prof{display:inline-block;margin-left:6px;padding:0 8px;border-radius:99px;font-size:.78rem;font-weight:600;line-height:1.6}
-.ex-c-prof.ok{background:color-mix(in srgb,var(--tb-ok,#2a7a4b) 15%,transparent);color:var(--tb-ok,#2a7a4b)}
-.ex-c-prof.ko{background:color-mix(in srgb,var(--brick,#b4443a) 13%,transparent);color:var(--brick,#b4443a)}
+/* critères d'une gamme : avis du professeur (09/12/2026) — coche verte si validé, critère barré en rouge s'il est à revoir */
+.ex-c-ok{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--tb-ok,#2a7a4b);color:#fff;flex:none;margin-top:1px}
+.ex-c-ko{color:var(--brick,#b4443a);text-decoration:line-through;text-decoration-color:var(--brick,#b4443a);text-decoration-thickness:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}

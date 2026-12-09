@@ -34812,7 +34812,7 @@ const LABO = (function () {
      cases de l'élève gardées dans P.textes[clé].c ; avis du professeur dans LABO_GAMMES_MOT["pid:étape:w0"].k (cases qu'il valide) */
   function critHTML(x, k, deja) {
     const C = deja && Array.isArray(deja.c) ? deja.c : [], gm = x.gamme ? (window.LABO_GAMMES_MOT || {})[T.pid + ':' + T.s.id + ':' + String(k).replace(/-\d+$/, '')] : null, K = gm && Array.isArray(gm.k) ? gm.k : null;
-    return (x.crit || []).map((c, i) => `<label class="ex-c"><input type="checkbox" data-x="ex-crit" data-i="${i}"${C.includes(i) ? ' checked' : ''}> <span>${nb(c)}${K ? (K.includes(i) ? ' <span class="ex-c-prof ok">Ton professeur est d’accord</span>' : ' <span class="ex-c-prof ko">À revoir, selon ton professeur</span>') : ''}</span></label>`).join('');
+    return (x.crit || []).map((c, i) => `<label class="ex-c"><input type="checkbox" data-x="ex-crit" data-i="${i}"${C.includes(i) ? ' checked' : ''}> ${K && !K.includes(i) ? `<span class="ex-c-ko" title="À revoir, selon ton professeur">${nb(c)}<span class="sr-only"> (à revoir, selon ton professeur)</span></span>` : `<span>${nb(c)}</span>`}${K && K.includes(i) ? '<span class="ex-c-ok" role="img" aria-label="Validé par ton professeur" title="Validé par ton professeur"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' : ''}</label>`).join('');
   }
   function exLibreHTML(x, t, k) {
     const deja = (P.textes || {})[exCle(k)];
