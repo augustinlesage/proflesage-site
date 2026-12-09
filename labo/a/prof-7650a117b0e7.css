@@ -1585,3 +1585,12 @@ body>.wrap{padding-top:0}
 .tb-his-g .tb-gammes{flex:1;min-width:0;margin:0}
 .tb-journal li.tb-gamme{display:block;padding:10px 12px;border:1px solid var(--line)}
 
+/* frise unique du temps de travail de la classe (09/12/2026) */
+.mb-frise .mb-sem{fill:color-mix(in srgb,var(--ink) 5%,transparent)}
+.mb-frise .mb-sem-t{font-weight:600;fill:var(--ink)}
+/* boutons alignés sur le bas des champs voisins (Augustin, 08/12/2026, « retiens-le ») : .btn a align-self:flex-start dans labo.css */
+.p-row>.btn,.p-row>button,.p-row>a.btn{align-self:flex-end}
+.mb-per-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.mb-per-h>.mb-leg{margin:8px 0 2px}
+.mb-per-b{margin-left:auto}
+
