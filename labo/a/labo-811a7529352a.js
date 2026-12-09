@@ -553,7 +553,7 @@ NPARC.n6 = {
     { dom: 'G', steps: [{
       id: '6-G3', titre: 'Le participe passé avec <i>être</i> et avec <i>avoir</i>', sub: 'Chercher le mot qui commande l’accord : la flèche le montre.', notions: ['G14', 'G15'],
       bases: {
-        cours: '<p>Un <b>temps composé</b> s’écrit avec deux mots : un <b>auxiliaire</b> (<i>être</i> ou <i>avoir</i>) et un <b>participe passé</b> :</p><p class="ex-ligne"><i>il <b>est</b> parti</i>, <i>il <b>a</b> mangé</i></p><div class="cle-box"><p class="cle">Pour accorder le participe passé, je regarde d’abord l’<b>auxiliaire</b>.</p><p class="ex-ligne"><i>être</i> → <span class="etiq c3">accord avec le sujet</span> · <i>avoir</i> → <span class="etiq c2">pas d’accord avec le sujet</span></p><div class="ex-resolu"><p><b>Exemple.</b> <i>Les filles sont parties.</i></p><ol><li>Je cherche l’auxiliaire : <i>sont</i>, c’est le verbe <i>être</i>.</li><li>Avec <i>être</i>, je demande : <i>Qui est-ce qui est parti ?</i> <i>les filles</i>.</li><li><i>les filles</i> : féminin pluriel. J’ajoute <i>-e</i> et <i>-s</i> : <i>parties</i>.</li></ol></div><div class="cle-sous apres-pas" hidden>Avec <i>avoir</i>, pas d’accord avec le sujet : <i>Elles ont <b>mangé</b>.</i></div></div>',
+        cours: '<p>Un <b>temps composé</b> s’écrit avec deux mots : un <span class="etiq c1">auxiliaire</span> (<i>être</i> ou <i>avoir</i>) et un <span class="etiq c2">participe passé</span> :</p><p class="ex-ligne"><i>il <span class="sl sl1">est</span> <span class="sl sl2">parti</span></i>, <i>il <span class="sl sl1">a</span> <span class="sl sl2">mangé</span></i></p><div class="cle-box"><p class="cle">Pour accorder le participe passé, je regarde d’abord l’<b>auxiliaire</b>.</p><p class="ex-ligne"><span class="sl sl3"><i>être</i></span> → <span class="etiq c3">accord avec le sujet</span> · <span class="sl sl2"><i>avoir</i></span> → <span class="etiq c2">pas d’accord avec le sujet</span></p><div class="ex-resolu"><p><b>Exemple.</b> <i>Les filles sont parties.</i></p><ol><li>Je cherche l’auxiliaire : <i>sont</i>, c’est le verbe <i>être</i>.</li><li>Avec <i>être</i>, je demande : <i>Qui est-ce qui est parti ?</i> <i>les filles</i>.</li><li><i>les filles</i> : féminin pluriel. J’ajoute <i>-e</i> et <i>-s</i> : <i>parties</i>.</li></ol></div><div class="cle-sous apres-pas" hidden>Avec <i>avoir</i>, pas d’accord avec le sujet : <i>Elles ont <b>mangé</b>.</i></div></div>',
         items: [
           ['Dans <i>Il est tombé.</i>, quel est l’auxiliaire ?', 'est', '<i>est</i> vient du verbe <i>être</i> ; <i>tombé</i> est le participe passé.', ['est', 'tombé'], 'pp-etre'],
           ['Dans <i>Nous avons joué.</i>, quel est l’auxiliaire ?', 'avons', '<i>avons</i> vient du verbe <i>avoir</i>.', ['avons', 'joué'], 'pp-avoir-sujet'],
@@ -1175,7 +1175,7 @@ NPARC.n6 = {
           { p: 'Les feuilles / de ce vieil arbre / tombent.', r: 0, t: 'Ce sont les feuilles de ce vieil arbre qui tombent.', x: 'Le noyau du sujet est <i>feuilles</i> : le verbe est au pluriel.' }
         ] }
     ],
-    retenir: '<p>Le verbe <em class="fx">s’accorde en personne et en nombre avec le noyau de son sujet</em>.</p><ul><li><b class="notion">Sujet éloigné</b> : <i>Le <b>chien</b> de mes voisins <b>aboie</b></i>. On cherche le noyau, pas le nom le plus proche.</li><li><b class="notion">Sujet inversé</b> : <i>Dans la cour <b>jouent</b> les <b>enfants</b></i> (<i>ce sont les enfants qui jouent</i>).</li><li><b class="notion">Sujets coordonnés</b> : <i>Léa et Tom <b>partent</b></i>.</li></ul><div class="cle-sous">Un pronom placé devant le verbe <b>n’est pas toujours le sujet</b> : <i>Mes amis les <b>attendent</b>.</i></div>',
+    retenir: '<p>Le verbe <em class="fx">s’accorde en personne et en nombre avec le noyau de son sujet</em>.</p><ul><li><b class="notion">Sujet éloigné</b> : <i><span class="arc a1"><b class="ent">Le chien de mes voisins</b> <b>aboie</b></span>.</i> On cherche le noyau, pas le nom le plus proche.</li><li><b class="notion">Sujet inversé</b> : <i>Dans la cour <span class="arc a1 inv"><b>jouent</b> <b class="ent">les enfants</b></span>.</i> (<i>ce sont les enfants qui jouent</i>).</li><li><b class="notion">Sujets coordonnés</b> : <i><span class="arc a1"><b class="ent">Léa et Tom</b> <b>partent</b></span>.</i></li></ul><div class="cle-sous">Un pronom placé devant le verbe <b>n’est pas toujours le sujet</b> : <i>Mes amis les <b>attendent</b>.</i></div>',
     exos: [
       { kind: 'choice', titre: 'Accorder le verbe', consigne: 'Cherche le sujet, puis choisis la forme du verbe.',
         items: [
@@ -1195,7 +1195,7 @@ NPARC.n6 = {
   ADD.H.push({
     id: '6-H2', titre: 'Fins de verbes en [e] ; nom ou verbe', sub: 'Remplacer par <i>vendre</i> ou <i>vendu</i> pour choisir entre <i>-er</i> et <i>-é</i> ; distinguer <i>le travail</i> et <i>il travaille</i>.', notions: ['H03', 'H07'],
     bases: {
-      cours: '<p>Beaucoup de verbes finissent par le son [e] :</p><p class="ex-ligne"><i>chanter, chanté, chantez</i></p><p>On entend pareil, mais ça ne s’écrit pas pareil.</p><div class="cle-box"><p class="cle">Pour choisir, je <b>remplace</b> par <i>vendre</i> ou par <i>vendu</i>.</p><p class="ex-ligne"><i>vendre</i> → <span class="etiq c1">infinitif : -er</span> · <i>vendu</i> → <span class="etiq c2">participe passé : -é</span></p><div class="ex-resolu"><p><b>Exemple.</b> <i>Je vais ___ une pomme.</i> (<i>manger</i> ou <i>mangé</i> ?)</p><ol><li>J’essaie <i>vendre</i> : <i>Je vais vendre une pomme.</i> Ça marche.</li><li>J’essaie <i>vendu</i> : <i>Je vais vendu une pomme.</i> Ça ne marche pas.</li><li><i>vendre</i> marche → <span class="etiq c1">infinitif</span> : j’écris <i>manger</i>.</li></ol></div></div>',
+      cours: '<p>Beaucoup de verbes finissent par le son [e] :</p><p class="ex-ligne"><i>chant<b>er</b>, chant<b>é</b>, chant<b>ez</b></i></p><p>On les entend pareil, mais ils ne s’écrivent pas pareil.</p><div class="cle-box"><p class="cle">Pour choisir, je <b>remplace</b> par <i>vendre</i> ou par <i>vendu</i>.</p><p class="ex-ligne"><span class="sl sl1"><i>vendre</i></span> → infinitif : <span class="sl sl1"><b>-er</b></span> · <span class="sl sl2"><i>vendu</i></span> → participe passé : <span class="sl sl2"><b>-é</b></span></p><div class="ex-resolu"><p><b>Exemple.</b> <i>Je vais ___ une pomme.</i> (<i>manger</i> ou <i>mangé</i> ?)</p><ol><li>J’essaie <span class="sl sl1"><i>vendre</i></span> : <i>Je vais vendre une pomme.</i> Ça marche.</li><li>J’essaie <span class="sl sl2"><i>vendu</i></span> : <i>Je vais vendu une pomme.</i> Ça ne marche pas.</li><li><span class="sl sl1"><i>vendre</i></span> marche → infinitif : j’écris <span class="sl sl1"><i>mang<b>er</b></i></span>.</li></ol></div></div>',
       items: [
         ['<i>J’ai ___ mes devoirs.</i> On essaie : <i>J’ai vendre</i> ne va pas ; <i>J’ai vendu</i> va. Donc :', 'terminé', '<i>vendu</i> marche : participe passé en <i>-é</i>.', ['terminer', 'terminé'], 'fin-e'],
         ['<i>Il faut ___ la table.</i> On essaie : <i>Il faut vendre</i> va ; <i>Il faut vendu</i> ne va pas. Donc :', 'ranger', '<i>vendre</i> marche : infinitif en <i>-er</i>.', ['ranger', 'rangé'], 'fin-e'],
@@ -1234,7 +1234,7 @@ NPARC.n6 = {
           { p: 'Les enfants sont ___ tard.', o: ['rentrer', 'rentrés'], r: 'rentrés', essais: ['vendre', 'vendus'], x: '<i>Les enfants sont vendus</i> se dit (même si c’est étrange) ; <i>sont vendre</i>, non : participe passé, accordé avec <i>les enfants</i>.' }
         ] }
     ],
-    retenir: '<p>Pour choisir entre <i>-er</i> et <i>-é</i>, on <em class="fx">remplace par un verbe du 3ᵉ groupe</em>, comme <i>vendre</i>.</p><ul><li>On peut dire <i>vendre</i> : infinitif en <b>-er</b> (<i>Je vais <b>manger</b></i>). C’est le cas après une préposition (<i>à, de, pour, sans</i>) et après un autre verbe (<i>il faut, je dois, je vais</i>).</li><li>On peut dire <i>vendu</i> : participe passé en <b>-é</b>, qui s’accorde selon les règles (<i>Elles sont <b>rentrées</b></i>).</li><li>Avec <i>vous</i> : <b>-ez</b> (<i>vous mangez</i>). À l’imparfait : <b>-ait</b> (<i>il mangeait</i>).</li></ul><p>Certains noms et verbes se prononcent pareil : <i>un <b>travail</b> / il <b>travaille</b></i>, <i>le <b>réveil</b> / je me <b>réveille</b></i>. Le nom suit un <em class="fx">déterminant</em> ; le verbe suit un <em class="fx">sujet</em>.</p>',
+    retenir: '<p>Pour choisir entre <span class="sl sl1"><b>-er</b></span> et <span class="sl sl2"><b>-é</b></span>, on <em class="fx">remplace par un verbe du 3ᵉ groupe</em>, comme <i>vendre</i>.</p><ul><li>On peut dire <span class="sl sl1"><i>vendre</i></span> : infinitif en <span class="sl sl1"><b>-er</b></span> (<i>Je vais mang<b>er</b></i>). C’est le cas après une préposition (<i>à, de, pour, sans</i>) et après un autre verbe (<i>il faut, je dois, je vais</i>).</li><li>On peut dire <span class="sl sl2"><i>vendu</i></span> : participe passé en <span class="sl sl2"><b>-é</b></span>, qui s’accorde selon les règles (<i>Elles sont rentr<b>ées</b></i>).</li></ul><div class="cle-sous prec"><span class="prec-l">Précision</span><ul class="fl-puces"><li>Avec <i>vous</i> : <b>-ez</b> (<i>vous mang<b>ez</b></i>).</li><li>À l’imparfait : <b>-ait</b> (<i>il mange<b>ait</b></i>).</li></ul></div><p>Certains noms et verbes se prononcent pareil : <i>un <b>travail</b> / il <b>travaille</b></i>, <i>le <b>réveil</b> / je me <b>réveille</b></i>. Le nom suit un <em class="fx">déterminant</em> ; le verbe suit un <em class="fx">sujet</em>.</p>',
     exos: [
       { kind: 'choice', titre: 'Choisir la terminaison', consigne: 'Remplace dans ta tête, puis choisis.',
         items: [
@@ -13372,7 +13372,7 @@ window.DIAG_VAR = {
     "options": null,
     "items": [
      [
-      "<i>un clos ___ d’aubépines</i>",
+      "<i>Un clos ___ d’aubépines…</i>",
       "entouré",
       "Le participe s’accorde avec <i>clos</i> : masculin singulier.",
       [
@@ -13508,7 +13508,7 @@ window.DIAG_VAR = {
     "options": null,
     "items": [
      [
-      "<i>Se trouva fort dépourvue / ___ la bise fut venue</i>",
+      "<i>Se trouva fort dépourvue / ___ la bise fut venue…</i>",
       "Quand",
       "Il indique le moment : <i>lorsque</i>.",
       [
@@ -13519,7 +13519,7 @@ window.DIAG_VAR = {
       "homo-a"
      ],
      [
-      "<i>Elle alla crier famine / Chez la fourmi, ___ voisine</i>",
+      "<i>Elle alla crier famine / Chez la fourmi, ___ voisine…</i>",
       "sa",
       "La voisine de la cigale : déterminant possessif.",
       [
@@ -13644,7 +13644,7 @@ window.DIAG_VAR = {
     "options": null,
     "items": [
      [
-      "<i>La cigale, ayant ___ / Tout l’été</i>",
+      "<i>La cigale, ayant ___ / Tout l’été…</i>",
       "chanté",
       "On peut dire <i>ayant vendu</i> : participe passé.",
       [
@@ -13654,7 +13654,7 @@ window.DIAG_VAR = {
       "fin-e"
      ],
      [
-      "<i>La priant de lui ___ / Quelque grain</i>",
+      "<i>La priant de lui ___ / Quelque grain…</i>",
       "prêter",
       "On peut dire <i>de lui vendre</i> : infinitif.",
       [
@@ -17385,7 +17385,7 @@ window.DIAG_VAR = {
       "pp-avoir-cod"
      ],
      [
-      "<i>sous de vieilles loques de toile ___</i>",
+      "<i>Sous de vieilles loques de toile ___</i>",
       "trouées",
       "Ce sont les loques qui sont trouées : féminin pluriel. Dans un GN long, on cherche le nom noyau.",
       [
@@ -17396,7 +17396,7 @@ window.DIAG_VAR = {
       "pp-avoir-cod"
      ],
      [
-      "<i>ce petit être pas plus gros qu’un oiseau, tremblant, effarouché et frissonnant, ___ le premier</i>",
+      "<i>Ce petit être pas plus gros qu’un oiseau, tremblant, effarouché et frissonnant, ___ le premier…</i>",
       "éveillé",
       "Tous ces mots se rapportent à <i>être</i>, masculin singulier.",
       [
@@ -17530,7 +17530,7 @@ window.DIAG_VAR = {
       "homo-rares"
      ],
      [
-      "<i>en déposant sur le comptoir ___ marchand</i>",
+      "<i>En déposant sur le comptoir ___ marchand…</i>",
       "du",
       "C’est <i>de</i> + <i>le</i> : le comptoir de le marchand. Pas d’accent.",
       [
@@ -19376,7 +19376,7 @@ window.DIAG_VAR = {
     "options": null,
     "items": [
      [
-      "<i>tous ces enfants dont pas un seul ne ___</i>",
+      "<i>Tous ces enfants dont pas un seul ne ___</i>",
       "rit",
       "Le sujet est <i>pas un seul</i> : singulier, même si on parle de tous les enfants.",
       [
@@ -19386,7 +19386,7 @@ window.DIAG_VAR = {
       "accord-apposition"
      ],
      [
-      "<i>une machine sombre, Monstre hideux qui ___ on ne sait quoi</i>",
+      "<i>Une machine sombre, Monstre hideux qui ___ on ne sait quoi…</i>",
       "mâche",
       "L’antécédent de <i>qui</i> est <i>monstre</i> : singulier.",
       [
@@ -19510,7 +19510,7 @@ window.DIAG_VAR = {
     "options": null,
     "items": [
      [
-      "<i>une palissade, ___ mur de grosses planches</i>",
+      "<i>Une palissade, ___ mur de grosses planches…</i>",
       "quelque",
       "Déterminant devant un nom : <i>quelque</i> = un certain mur, une sorte de mur.",
       [
@@ -19520,7 +19520,7 @@ window.DIAG_VAR = {
       "homo-rares"
      ],
      [
-      "<i>sans qu’il comprît ___ comment ils brulaient si haut</i>",
+      "<i>Sans qu’il comprît ___ comment ils brulaient si haut…</i>",
       "davantage",
       "<i>davantage</i> en un mot = plus. <i>d’avantage</i> voudrait dire « de bénéfice ».",
       [
@@ -20590,7 +20590,7 @@ window.DIAG_VAR = {
     "options": null,
     "items": [
      [
-      "<i>___ petite chèvre de M. Seguin</i>",
+      "<i>___ petite chèvre de M. Seguin…</i>",
       "la",
       "<i>chèvre</i> est féminin : <i>la</i> chèvre.",
       [
@@ -20725,7 +20725,7 @@ window.DIAG_VAR = {
     "options": null,
     "items": [
      [
-      "<i>ses yeux ___</i>",
+      "<i>Ses yeux ___</i>",
       "doux",
       "<i>yeux</i> est masculin pluriel. <i>doux</i> finit déjà par <i>x</i> : il ne change pas.",
       [
@@ -20735,7 +20735,7 @@ window.DIAG_VAR = {
       "gn-accord"
      ],
      [
-      "<i>ses sabots noirs et ___</i>",
+      "<i>Ses sabots noirs et ___</i>",
       "luisants",
       "<i>sabots</i> est masculin pluriel : <i>luisants</i>, avec un <i>s</i>.",
       [
@@ -20745,7 +20745,7 @@ window.DIAG_VAR = {
       "gn-accord"
      ],
      [
-      "<i>ses cornes ___</i>",
+      "<i>Ses cornes ___</i>",
       "zébrées",
       "<i>cornes</i> est féminin pluriel : <i>-ées</i>.",
       [
@@ -20755,7 +20755,7 @@ window.DIAG_VAR = {
       "gn-accord"
      ],
      [
-      "<i>ses longs poils ___</i>",
+      "<i>Ses longs poils ___</i>",
       "blancs",
       "<i>poils</i> est masculin pluriel : <i>blancs</i>.",
       [
@@ -20860,7 +20860,7 @@ window.DIAG_VAR = {
     "options": null,
     "items": [
      [
-      "<i>La cigale, ayant chanté tout ___ été</i>",
+      "<i>La cigale, ayant chanté tout ___ été…</i>",
       "l’",
       "<i>été</i> commence par une voyelle : <i>le</i> devient <i>l’</i>.",
       [
@@ -20870,7 +20870,7 @@ window.DIAG_VAR = {
       "liaison-elision"
      ],
      [
-      "<i>Je vous paierai avant ___ aout</i>",
+      "<i>Je vous paierai avant ___ aout…</i>",
       "l’",
       "<i>aout</i> commence par une voyelle : <i>l’aout</i>.",
       [
@@ -20880,7 +20880,7 @@ window.DIAG_VAR = {
       "liaison-elision"
      ],
      [
-      "<i>Je vous paierai, foi ___ animal</i>",
+      "<i>Je vous paierai, foi ___ animal…</i>",
       "d’",
       "Devant une voyelle, <i>de</i> devient <i>d’</i>.",
       [
@@ -22350,14 +22350,14 @@ window.DIAG_VAR = {
       "homo-a"
      ],
      [
-      "<i>dit madame Lepic ___ l’ainé de ses trois enfants</i>",
+      "<i>Dit madame Lepic ___ l’ainé de ses trois enfants…</i>",
       "à",
       "On ne peut pas dire <i>avait</i> : c’est la préposition <i>à</i>, avec un accent.",
       null,
       "homo-a"
      ],
      [
-      "<i>parce qu’il ___ les cheveux roux</i>",
+      "<i>Parce qu’il ___ les cheveux roux…</i>",
       "a",
       "On peut dire : il <b>avait</b> les cheveux roux.",
       null,
@@ -22475,14 +22475,14 @@ window.DIAG_VAR = {
       "homo-et"
      ],
      [
-      "<i>garçon pâle, indolent ___ poltron</i>",
+      "<i>Garçon pâle, indolent ___ poltron…</i>",
       "et",
       "On peut dire <i>et puis</i> : il relie deux mots.",
       null,
       "homo-et"
      ],
      [
-      "<i>il a les cheveux roux ___ la peau tachée</i>",
+      "<i>Il a les cheveux roux ___ la peau tachée…</i>",
       "et",
       "On peut dire <i>et puis</i> : il relie deux groupes.",
       null,
@@ -23114,7 +23114,7 @@ window.DIAG_VAR = {
     "options": null,
     "items": [
      [
-      "<i>avec ___ yeux doux</i>",
+      "<i>Avec ___ yeux doux…</i>",
       "ses",
       "<i>yeux</i> est au pluriel : <i>ses</i>.",
       [
@@ -23124,7 +23124,7 @@ window.DIAG_VAR = {
       "determinant"
      ],
      [
-      "<i>___ barbiche de sous-officier</i>",
+      "<i>___ barbiche de sous-officier…</i>",
       "sa",
       "<i>barbiche</i> est féminin singulier : <i>sa</i>.",
       [
@@ -23248,7 +23248,7 @@ window.DIAG_VAR = {
     "options": null,
     "items": [
      [
-      "<i>ses cornes ___</i>",
+      "<i>Ses cornes ___</i>",
       "zébrées",
       "<i>cornes</i> est féminin pluriel : <i>-e</i> et <i>-s</i>.",
       [
@@ -23258,7 +23258,7 @@ window.DIAG_VAR = {
       "gn-accord"
      ],
      [
-      "<i>ses sabots noirs et ___</i>",
+      "<i>Ses sabots noirs et ___</i>",
       "luisants",
       "<i>sabots</i> est masculin pluriel : <i>-s</i>.",
       [
@@ -23268,7 +23268,7 @@ window.DIAG_VAR = {
       "gn-accord"
      ],
      [
-      "<i>ses longs poils ___</i>",
+      "<i>Ses longs poils ___</i>",
       "blancs",
       "<i>poils</i> est au pluriel : <i>-s</i>.",
       [
@@ -23278,7 +23278,7 @@ window.DIAG_VAR = {
       "gn-accord"
      ],
      [
-      "<i>la ___ chèvre de M. Seguin</i>",
+      "<i>La ___ chèvre de M. Seguin…</i>",
       "petite",
       "<i>chèvre</i> est féminin : <i>-e</i>.",
       [
@@ -24119,7 +24119,7 @@ window.DIAG_VAR = {
 ],
 "6-H1": [
 [
-"<i>Elle alla crier famine / Chez la fourmi, ___ voisine</i>",
+"<i>Elle alla crier famine / Chez la fourmi, ___ voisine…</i>",
 [
 "sa",
 "ses",
@@ -24166,7 +24166,7 @@ window.DIAG_VAR = {
 ],
 "6-H2": [
 [
-"<i>La cigale, ayant ___ / Tout l’été</i>",
+"<i>La cigale, ayant ___ / Tout l’été…</i>",
 [
 "chantait",
 "chanté",
@@ -24842,7 +24842,7 @@ window.DIAG_VAR = {
 "rendue"
 ],
 [
-"<i>ce petit être pas plus gros qu’un oiseau, tremblant, effarouché et frissonnant, ___ le premier</i>",
+"<i>Ce petit être pas plus gros qu’un oiseau, tremblant, effarouché et frissonnant, ___ le premier…</i>",
 [
 "éveiller",
 "éveillé",
@@ -24889,7 +24889,7 @@ window.DIAG_VAR = {
 "dû"
 ],
 [
-"<i>en déposant sur le comptoir ___ marchand</i>",
+"<i>En déposant sur le comptoir ___ marchand…</i>",
 [
 "du",
 "dut",
@@ -25309,7 +25309,7 @@ window.DIAG_VAR = {
 ],
 "3-G3": [
 [
-"<i>tous ces enfants dont pas un seul ne ___</i>",
+"<i>Tous ces enfants dont pas un seul ne ___</i>",
 [
 "rit",
 "ris",
@@ -25318,7 +25318,7 @@ window.DIAG_VAR = {
 "rit"
 ],
 [
-"<i>une machine sombre, Monstre hideux qui ___ on ne sait quoi</i>",
+"<i>Une machine sombre, Monstre hideux qui ___ on ne sait quoi…</i>",
 [
 "mâche",
 "mâchent",
@@ -25365,7 +25365,7 @@ window.DIAG_VAR = {
 ],
 "3-H1": [
 [
-"<i>une palissade, ___ mur de grosses planches</i>",
+"<i>Une palissade, ___ mur de grosses planches…</i>",
 [
 "quelque",
 "quelques",
@@ -25642,7 +25642,7 @@ window.DIAG_VAR = {
 ],
 "F-A1-4": [
 [
-"<i>___ petite chèvre de M. Seguin</i>",
+"<i>___ petite chèvre de M. Seguin…</i>",
 [
 "la",
 "les",
@@ -25671,7 +25671,7 @@ window.DIAG_VAR = {
 ],
 "F-A1-5": [
 [
-"<i>ses yeux ___</i>",
+"<i>Ses yeux ___</i>",
 [
 "doux",
 "douces",
@@ -25680,7 +25680,7 @@ window.DIAG_VAR = {
 "doux"
 ],
 [
-"<i>ses sabots noirs et ___</i>",
+"<i>Ses sabots noirs et ___</i>",
 [
 "luisant",
 "luisants",
@@ -25689,7 +25689,7 @@ window.DIAG_VAR = {
 "luisants"
 ],
 [
-"<i>ses cornes ___</i>",
+"<i>Ses cornes ___</i>",
 [
 "zébré",
 "zébrés",
@@ -25727,7 +25727,7 @@ window.DIAG_VAR = {
 ],
 "F-A1-6": [
 [
-"<i>La cigale, ayant chanté tout ___ été</i>",
+"<i>La cigale, ayant chanté tout ___ été…</i>",
 [
 "la",
 "l’",
@@ -25736,7 +25736,7 @@ window.DIAG_VAR = {
 "l’"
 ],
 [
-"<i>Je vous paierai avant ___ aout</i>",
+"<i>Je vous paierai avant ___ aout…</i>",
 [
 "la",
 "l’",
@@ -25745,7 +25745,7 @@ window.DIAG_VAR = {
 "l’"
 ],
 [
-"<i>Je vous paierai, foi ___ animal</i>",
+"<i>Je vous paierai, foi ___ animal…</i>",
 [
 "du",
 "d’",
@@ -33276,7 +33276,7 @@ const LABO = (function () {
   const { DOM, ERR } = window.LABO_BILANS;
   const nb0 = s => String(s == null ? '' : s).replace(/ ([:;!?])/g, ' $1');
   /* phrase citée entière (majuscule … point) : classe phr, surlignée dans les questions (p.q) */
-  const nb = s => nb0(s).replace(/<i>([A-ZÀÂÉÈÊÎÔÛÇ«…](?:(?!<\/i>).)*?[.!?…])<\/i>/g, '<i class="phr">$1</i>');
+  const nb = s => nb0(s).replace(/<i>([A-ZÀÂÉÈÊÎÔÛÇ«…_—](?:(?!<\/i>).)*?[.!?…»_])<\/i>/g, '<i class="phr">$1</i>');
   const fmt = s => nb(String(s).replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>'));
   const plain = s => String(s).replace(/<[^>]+>/g, '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
   /* point après une réponse citée, sauf si elle finit déjà par une ponctuation (« … sur la table.. », Augustin 07/12/2026) */
@@ -33764,7 +33764,9 @@ const LABO = (function () {
   const essLib = e => e[2] ? nb(e[2]) : `Essayer avec <i>${esc(e[0])}</i>`;
   function guideHTML(x) {
     const ess = x.essais || [];
-    return `<span class="g-phr"><i class="phr">${fmt(x.p)}</i>${ess.length ? `<button type="button" class="btn small" data-x="g-essai" data-i="0">${essLib(ess[0])}</button>` : ''}</span></p>${ess.length ? `<p class="essai" aria-live="polite"></p>` : ''}
+    /* la question entre parenthèses (« (parti ou parties ?) ») reste hors du surlignage de la phrase (Augustin, 09/12/2026) */
+    const pm = /^(.*?[.!?…])\s+(\([^()]*\))$/.exec(x.p), phr = pm ? pm[1] : x.p, choix = pm ? ` <span class="g-choix">${fmt(pm[2])}</span>` : '';
+    return `<span class="g-phr"><i class="phr">${fmt(phr)}</i>${choix}${ess.length ? `<button type="button" class="btn small" data-x="g-essai" data-i="0">${essLib(ess[0])}</button>` : ''}</span></p>${ess.length ? `<p class="essai" aria-live="polite"></p>` : ''}
       ${x.pas.map((p, j) => `<div class="g-pas" data-j="${j}"${j ? ' hidden' : ''}><p class="g-q"><span class="g-n">${j + 1}</span><span>${nb(p.q)}</span></p>${p.aide ? `<p class="g-aide small"><b>Coup de pouce${NB}:</b> ${nb(p.aide)}</p>` : ''}<div class="opts">${p.o.map(o => `<button type="button" class="opt" data-x="g-rep" data-j="${j}" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><p class="g-fb small" hidden></p></div>`).join('')}<div class="fb" hidden></div>`;
   }
   /* essai à plusieurs trous : pour chaque trou, un bouton Essayer et sa paire d’homophones */
