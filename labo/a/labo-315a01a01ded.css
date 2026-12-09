@@ -1105,8 +1105,8 @@ table.conj .sl{padding:0 1px;border-radius:2px}
 th sup{text-transform:none}
 .ex-etq{justify-content:center;margin-left:0;margin-right:0}
 table.tc .ex-etq{justify-content:flex-start;margin:4px 0}table.tc .mot>i{font-size:1em}
-.cle-sous.prec{position:relative;padding-top:16px;margin-top:16px}.cle-sous.prec>.prec-l+*{margin-top:0}.cle-sous.prec>:last-child{margin-bottom:0}
-.prec-l{position:absolute;top:-9px;left:12px;font:600 11px/1 var(--font-ui);letter-spacing:.06em;text-transform:uppercase;background:var(--sun-soft);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 7px}
+.cle-sous.prec{position:relative;padding:10px 14px 12px;margin-top:16px;border:0;border-left:4px solid #5b6b82;border-radius:10px;background:#f1f3f7}.cle-sous.prec>.prec-l+*{margin-top:0}.cle-sous.prec>:last-child{margin-bottom:0}
+.prec-l{display:flex;align-items:center;gap:6px;margin:0 0 4px;font:600 11px/1 var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:#5b6b82}.prec-l::before{content:"+";flex:none;width:16px;height:16px;border-radius:50%;background:#5b6b82;color:#fff;font:700 13px/16px var(--font-ui);text-align:center;letter-spacing:0}
 
 /* Je reprends les bases : pas de trait entre Manipulation, Exercice… mais un peu plus d’air avant chaque partie (Augustin, 09/12/2026) */
 .n-bases .exo+.exo{border-top:0;padding-top:0;margin-top:30px}
