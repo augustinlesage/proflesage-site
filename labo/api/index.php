@@ -669,10 +669,24 @@ function prof(string $action, array $body): void {
     avecVerrou("$cl-$el", function () use ($cl, $el, $id, $t, $rep) {
       $r = lireJ(recRel($cl, $el)); if (!$r) erreur('Élève sans progression.', 404);
       $g = is_array($r['gammesMot'] ?? null) ? $r['gammesMot'] : [];
-      $k = isset($g[$id]['k']) ? ['k' => $g[$id]['k']] : []; /* l'avis sur les critères reste (09/12/2026) */
+      $k = array_intersect_key(is_array($g[$id] ?? null) ? $g[$id] : [], ['k' => 1, 'c' => 1, 'o' => 1]); /* l'avis sur les critères et la correction restent (09/12/2026) */
       if ($t === '' && !$rep) { if ($k) $g[$id] = $k; else unset($g[$id]); } else $g[$id] = ['t' => $t, 'd' => date('d/m/Y')] + ($rep ? ['r' => 1] : []) + $k;
       $r['gammesMot'] = $g; if (!$g) unset($r['gammesMot']); ecrireJ(recRel($cl, $el), $r);
       ajouterJournal($cl, $el, [['ts' => maintenant(), 't' => 'gamme-mot', 'id' => $id, 'txt' => mb_substr($t, 0, 500), 'ok' => !$rep]]);
+      repondre(['ok' => true, 'gammesMot' => gammesMotDe($r)]);
+    });
+  }
+  if ($action === 'corr-gamme') { /* mode révision : texte corrigé par le professeur (c) et texte de l'élève qu'il a corrigé (o) ; c vide = effacer (09/12/2026) */
+    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $id = (string) ($body['id'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
+    if (!preg_match('/^n[a-z0-9]{1,6}:[A-Za-z0-9-]{1,12}:w\d{1,2}$/', $id)) erreur('Gamme inconnue.');
+    $c = mb_substr(str_replace("\r", '', (string) ($body['c'] ?? '')), 0, 1000); $o = mb_substr(str_replace("\r", '', (string) ($body['o'] ?? '')), 0, 1000);
+    avecVerrou("$cl-$el", function () use ($cl, $el, $id, $c, $o) {
+      $r = lireJ(recRel($cl, $el)); if (!$r) erreur('Élève sans progression.', 404);
+      $g = is_array($r['gammesMot'] ?? null) ? $r['gammesMot'] : []; $x = is_array($g[$id] ?? null) ? $g[$id] : [];
+      unset($x['c'], $x['o']); if (trim($c) !== '') $x += ['c' => $c, 'o' => $o];
+      if ($x) $g[$id] = $x; else unset($g[$id]);
+      $r['gammesMot'] = $g; if (!$g) unset($r['gammesMot']); ecrireJ(recRel($cl, $el), $r);
+      ajouterJournal($cl, $el, [['ts' => maintenant(), 't' => 'gamme-corr', 'id' => $id, 'ok' => trim($c) !== '' ? 1 : 0]]);
       repondre(['ok' => true, 'gammesMot' => gammesMotDe($r)]);
     });
   }

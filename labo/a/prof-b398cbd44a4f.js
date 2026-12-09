@@ -2051,6 +2051,31 @@ ${seuls.length ? `<ul class="tb-envois">${seuls.map(([id, f]) => `<li><span><b>$
   /* Une gamme d'écriture à lire, valider, annoter ou faire reprendre (Augustin, 08/12/2026 : « quand je reçois une gamme,
      je ne sais pas comment j'y accède et comment je la corrige/valide ») : même bloc dans À faire, Historique et la fiche de l'élève */
   /* consigne complète de la gamme (titre, consigne, contrainte, critères de relecture de l'élève), tirée des données des parcours (09/12/2026) */
+  /* mode révision (09/12/2026, Augustin : « si je supprime un caractère il s'affiche en rouge barré, si j'ajoute ça se note en rouge ») :
+     comparaison caractère par caractère (plus longue sous-suite commune), puis regroupement des petits morceaux pour rester lisible */
+  function diffTexte(a, b) {
+    a = String(a || ''); b = String(b || '');
+    let p = 0; while (p < a.length && p < b.length && a[p] === b[p]) p++;
+    let q = 0; while (q < a.length - p && q < b.length - p && a[a.length - 1 - q] === b[b.length - 1 - q]) q++;
+    const A = a.slice(p, a.length - q), B = b.slice(p, b.length - q), n = A.length, m = B.length, w = m + 1;
+    const L = new Uint16Array((n + 1) * w);
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i * w + j] = A[i] === B[j] ? L[(i + 1) * w + j + 1] + 1 : Math.max(L[(i + 1) * w + j], L[i * w + j + 1]);
+    const ops = [], push = (t, c) => { const l = ops[ops.length - 1]; if (l && l[0] === t) l[1] += c; else ops.push([t, c]); };
+    if (p) push(0, a.slice(0, p));
+    let i = 0, j = 0;
+    while (i < n && j < m) { if (A[i] === B[j]) { push(0, A[i]); i++; j++; } else if (L[(i + 1) * w + j] >= L[i * w + j + 1]) { push(-1, A[i]); i++; } else { push(1, B[j]); j++; } }
+    while (i < n) push(-1, A[i++]); while (j < m) push(1, B[j++]);
+    if (q) push(0, a.slice(a.length - q));
+    /* un ou deux caractères communs coincés entre deux changements, dans un même mot : on les compte dans le changement */
+    const R = [];
+    ops.forEach((o, k) => { if (o[0] === 0 && o[1].length <= 2 && !/\s/.test(o[1]) && k > 0 && k < ops.length - 1) { R.push([-1, o[1]], [1, o[1]]); } else R.push(o.slice()); });
+    const out = []; let del = '', ins = '';
+    const vider = () => { if (del) out.push([-1, del]); if (ins) out.push([1, ins]); del = ins = ''; };
+    R.forEach(([t, c]) => { if (t === -1) del += c; else if (t === 1) ins += c; else { vider(); out.push([0, c]); } }); vider();
+    return out;
+  }
+  const diffHTML = (a, b) => diffTexte(a, b).map(([t, c]) => t === 0 ? esc(c) : t < 0 ? `<del class="rv-del">${esc(c)}</del>` : `<ins class="rv-ins">${esc(c).replace(/ /g, '&nbsp;')}</ins>`).join('');
+  const RV_LEG = '<span class="small muted rv-leg"><del class="rv-del">barré</del>' + NB + ': enlevé · <ins class="rv-ins">en rouge</ins>' + NB + ': ajouté</span>';
   /* critères : cases de l'élève et avis du professeur, qu'il coche ou décoche ; l'élève voit cet avis sur sa liste (09/12/2026) */
   function critProf(g, crit) {
     const C = g.c || [], K = g.mot && Array.isArray(g.mot.k) ? g.mot.k : null;
@@ -2065,11 +2090,15 @@ ${seuls.length ? `<ul class="tb-envois">${seuls.map(([id, f]) => `<li><span><b>$
   }
   function gammeHTML(e, g, avecNom) {
     const m = g.mot, rep = m && m.r && (!g.ts || !m.d || Date.parse(g.ts) <= Date.parse(m.d.split('/').reverse().join('-') + 'T23:59:59'));
+    const corrOK = !!(m && m.c && (m.o || '') === (g.txt || ''));
     const etat = g.valide ? `<span class="tb-g-etat ok">Validée le ${esc(g.valide)}</span>` : rep ? '<span class="tb-g-etat rep">À reprendre</span>' : '<span class="tb-g-etat av">À valider</span>';
     return `<li class="tb-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}"><div class="tb-g-h">${avecNom === false ? '' : `<a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · `}${etapeNomH(g.id)} <span class="small muted">· ${g.ts ? quand(new Date(g.ts)) : ''}</span> ${etat}</div>
-${gammeConsigne(g)}<div class="tb-g-txt">${esc(g.txt) || '<i class="muted">(texte vide)</i>'}</div>
+${gammeConsigne(g)}${corrOK ? `<div class="tb-g-txt rv">${diffHTML(m.o, m.c)}</div><p class="tb-g-rvl">Ta correction ${RV_LEG}</p>` : `<div class="tb-g-txt">${esc(g.txt) || '<i class="muted">(texte vide)</i>'}</div>${m && m.c ? '<p class="small muted">L’élève a renvoyé sa gamme après ta correction : elle porte sur la version précédente.</p>' : ''}`}
 ${m && (m.t || m.r) ? `<p class="tb-g-mot"><b>Ton mot${m.d ? ' du ' + esc(m.d) : ''}${NB}:</b> ${esc(m.t || '')}${m.r ? ' <span class="small muted">(gamme à reprendre)</span>' : ''}</p>` : ''}
-<div class="row tb-g-b">${g.valide ? `<button class="btn ghost small" type="button" data-x="valider-gamme" data-retirer="1" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Retirer la validation</button>` : `<button class="btn small" type="button" data-x="valider-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Valider</button>`}<button class="btn ghost small" type="button" data-x="gamme-mot-ouvrir">${m && m.t ? 'Modifier mon mot' : 'Écrire un mot à l’élève'}</button></div>
+<div class="row tb-g-b">${g.valide ? `<button class="btn ghost small" type="button" data-x="valider-gamme" data-retirer="1" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Retirer la validation</button>` : `<button class="btn small" type="button" data-x="valider-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Valider</button>`}<button class="btn ghost small" type="button" data-x="corr-ouvrir">${corrOK ? 'Modifier ma correction' : 'Corriger le texte'}</button><button class="btn ghost small" type="button" data-x="gamme-mot-ouvrir">${m && m.t ? 'Modifier mon mot' : 'Écrire un mot à l’élève'}</button></div>
+<div class="tb-g-corr" hidden><label class="field">Corrige directement le texte de l’élève <span class="small muted">(il verra tes changements en rouge)</span><textarea rows="5" maxlength="1000" data-orig="${esc(g.txt || '')}">${esc(corrOK ? m.c : g.txt || '')}</textarea></label>
+<p class="small muted">Aperçu ${RV_LEG}</p><div class="tb-g-txt rv tb-g-apercu">${corrOK ? diffHTML(m.o, m.c) : esc(g.txt || '')}</div>
+<div class="row"><button class="btn small" type="button" data-x="corr-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Enregistrer la correction</button>${m && m.c ? `<button class="btn ghost small danger" type="button" data-x="corr-gamme" data-effacer="1" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Effacer la correction</button>` : ''}<button class="btn ghost small" type="button" data-x="corr-ouvrir">Annuler</button></div></div>
 <div class="tb-g-form" hidden><label class="field">Ton mot à l’élève <span class="small muted">(il le lit sous sa gamme)</span><textarea rows="3" maxlength="1000">${esc((m && m.t) || '')}</textarea></label>
 <label class="tb-g-rep"><input type="checkbox"${m && m.r ? ' checked' : ''}> Lui demander de reprendre sa gamme</label>
 <div class="row"><button class="btn small" type="button" data-x="mot-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Envoyer le mot</button>${m ? `<button class="btn ghost small" type="button" data-x="mot-gamme" data-effacer="1" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Effacer le mot</button>` : ''}</div></div></li>`;
@@ -2123,7 +2152,7 @@ ${GA.map(({ e, g }) => gammeHTML(e, g)).join('')}</ul>` : '<p class="small muted
     appro: e => e.t === 'etape' && APPRO(e),
     flash: e => e.t === 'serie' || e.t === 'bilan' || e.t === 'test',
     ceintures: e => e.t === 'ceinture' || e.t === 'ceinture-refus',
-    prof: e => e.t === 'gamme' || e.t === 'gamme-mot' || e.t === 'code'
+    prof: e => e.t === 'gamme' || e.t === 'gamme-mot' || e.t === 'gamme-corr' || e.t === 'code'
   };
   const HIS_P = [[1, 'Aujourd’hui'], [7, '7 derniers jours'], [30, '30 derniers jours'], [0, 'Depuis le début']];
   let HIS = { t: 'tout', el: '', j: 7, n: 200 };
@@ -2252,6 +2281,7 @@ ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q &
     if (e.t === 'explique') return `${/:w\d/.test(e.id || '') ? 'Gamme d’écriture' : 'J’explique'}${NB}: ${e.q ? `<i>${esc(e.q)}</i> ` : ''}<span class="tb-expl">«${NNB}${esc(e.txt || '')}${NNB}»</span>`;
     if (e.t === 'gamme') return e.ok ? 'Gamme d’écriture validée par le professeur' : 'Validation de la gamme d’écriture retirée';
     if (e.t === 'ceinture-refus') { const c = ceintureDe(e.id), ec = (ECH.find(z => z[0] === c.ech) || [, c.ech])[1]; return `Ceinture ${esc(ec)} ${esc(c.nom)} supprimée par le professeur${e.date ? ` (passage du ${esc(e.date)}${e.score != null ? `, ${e.score}/${e.total}` : ''})` : ''}`; }
+    if (e.t === 'gamme-corr') return e.ok ? 'Gamme d’écriture corrigée par le professeur (mode révision)' : 'Correction de la gamme d’écriture effacée';
     if (e.t === 'gamme-mot') return `Mot du professeur sur la gamme d’écriture${e.ok ? '' : ' (à reprendre)'}${e.txt ? `${NB}: <span class="tb-expl">«${NNB}${esc(e.txt)}${NNB}»</span>` : ''}`;
     if (e.t === 'exercice') return `Exercice «${NNB}${esc(e.id)}${NNB}»${e.ok != null ? `${NB}: ${e.ok}/${e.n}` : ''}`;
     if (e.t === 'lecon') return `Leçon «${NNB}${esc(e.id)}${NNB}»${e.done ? ' terminée' : ''}`;
@@ -2473,7 +2503,7 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
       fiche((REFP()[PL.pid] || {}).t || '', etapeDe(PL.pid, PL.sid), t.dataset.ch, [...document.querySelectorAll(`input[data-gr="${t.dataset.gr}"]:checked`)].map(i => nom(i.value)));
     }
   }
-  return { plan, planAction, pourCahier, classe, aFaire, tableau, historique, eleves, eleve, lignesCSV, vider: () => { CACHE = { cl: '', data: null, A: null }; }, analyse, vueEleve, cache: () => CACHE, texte: (e, noms) => JOURNAL_TXT(e, noms || CACHE.noms || {}) };
+  return { diffHTML, plan, planAction, pourCahier, classe, aFaire, tableau, historique, eleves, eleve, lignesCSV, vider: () => { CACHE = { cl: '', data: null, A: null }; }, analyse, vueEleve, cache: () => CACHE, texte: (e, noms) => JOURNAL_TXT(e, noms || CACHE.noms || {}) };
 })();
 
 ;
@@ -3576,6 +3606,8 @@ ${sousOnglets('gestion')}
   });
 
   /* ---------- actions ---------- */
+  /* mode révision d'une gamme : aperçu des changements pendant la frappe (09/12/2026) */
+  document.addEventListener('input', ev => { const ta = ev.target.closest && ev.target.closest('.tb-g-corr textarea'); if (!ta) return; const a = ta.closest('.tb-g-corr').querySelector('.tb-g-apercu'); if (a) a.innerHTML = LABO_TDB.diffHTML(ta.dataset.orig, ta.value); });
   document.addEventListener('click', async ev => {
     const t = ev.target.closest('[data-o],[data-x]'); if (!t) return;
     if (t.tagName === 'A' && t.getAttribute('href') === '#') ev.preventDefault();
@@ -3627,9 +3659,13 @@ ${sousOnglets('gestion')}
         const y = window.scrollY, ret = !!t.dataset.retirer;
         await appel('valider-gamme', { cl: clSel, el: t.dataset.el, id: t.dataset.g, date: aujourdhui(), retirer: ret }); LABO_TDB.vider(); await charger(); setTimeout(() => window.scrollTo(0, y), 60);
         return flash(ret ? 'Validation retirée.' : 'Gamme validée.'); }
+      if (x === 'corr-ouvrir') { const li = t.closest('.tb-gamme'), f = li && li.querySelector('.tb-g-corr'); if (f) { f.hidden = !f.hidden; if (!f.hidden) { const ta = f.querySelector('textarea'); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } } return; }
+      if (x === 'corr-gamme') { const li = t.closest('.tb-gamme'), eff = !!t.dataset.effacer, ta = li.querySelector('.tb-g-corr textarea');
+        if (eff && !confirm('Effacer ta correction de cette gamme ?')) return;
+        await appel('corr-gamme', { cl: clSel, el: t.dataset.el, id: t.dataset.g, c: eff ? '' : ta.value, o: ta.dataset.orig }); const y = window.scrollY; LABO_TDB.vider(); await charger(); setTimeout(() => window.scrollTo(0, y), 60); return flash(eff ? 'Correction effacée.' : 'Correction enregistrée : l’élève la voit sous sa gamme.'); }
       if (x === 'gamme-mot-ouvrir') { const li = t.closest('.tb-gamme'), f = li && li.querySelector('.tb-g-form'); if (f) { f.hidden = !f.hidden; if (!f.hidden) f.querySelector('textarea').focus(); } return; }
       if (x === 'mot-gamme') { /* mot du professeur sur une gamme, éventuellement « à reprendre » (08/12/2026) */
-        const li = t.closest('.tb-gamme'), eff = !!t.dataset.effacer, txt = eff ? '' : li.querySelector('textarea').value.trim(), rep = !eff && li.querySelector('.tb-g-rep input').checked;
+        const li = t.closest('.tb-gamme'), eff = !!t.dataset.effacer, txt = eff ? '' : li.querySelector('.tb-g-form textarea').value.trim(), rep = !eff && li.querySelector('.tb-g-rep input').checked;
         if (!eff && !txt && !rep) return flash('Écris un mot ou coche « Lui demander de reprendre sa gamme ».', true);
         const y = window.scrollY;
         await appel('mot-gamme', { cl: clSel, el: t.dataset.el, id: t.dataset.g, t: txt, reprendre: rep }); LABO_TDB.vider(); await charger(); setTimeout(() => window.scrollTo(0, y), 60);

@@ -1125,6 +1125,9 @@ p.centre{text-align:center}.ex-ligne.centre{margin-left:0;justify-content:center
 .ex-c-ok{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--tb-ok,#2a7a4b);color:#fff;flex:none;margin-top:1px}
 .ex-c-ko{color:var(--brick,#b4443a);text-decoration:line-through;text-decoration-color:var(--brick,#b4443a);text-decoration-thickness:2px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* mode révision d'une gamme (09/12/2026) : enlevé = rouge barré, ajouté = rouge */
+.rv-del{color:#c0392b;text-decoration:line-through;text-decoration-thickness:2px;background:none}
+.rv-ins{color:#c0392b;text-decoration:none;font-weight:600;background:rgba(192,57,43,.1);border-radius:2px}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
