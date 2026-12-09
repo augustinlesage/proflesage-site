@@ -36998,10 +36998,10 @@ const LABO_MB = (function () {
     return s + '</svg>';
   }
   /* la frise avec son sélecteur de période (Semaine · Mois · Année), mémorisé */
-  function friseP(T, div) {
+  function friseP(T, div, leg) {
     let p = 'mois'; try { p = localStorage.getItem('labo.mb.per') || 'mois'; } catch (e) { }
     const P = [['semaine', 'Cette semaine'], ['mois', 'Un mois'], ['annee', 'Toute l’année']];
-    return `<div class="mb-per"><div class="mb-leg" role="group" aria-label="Période">${P.map(([k, n]) => `<button type="button" data-mb-p="${k}" class="${k === p ? 'on' : ''}" aria-pressed="${k === p}">${n}</button>`).join('')}</div>${P.map(([k]) => `<div class="mb-pc" data-p="${k}"${k === p ? '' : ' hidden'}>${frise(T, k, div)}</div>`).join('')}</div>`;
+    return `<div class="mb-per"><div class="mb-per-h">${leg || ''}<div class="mb-leg mb-per-b" role="group" aria-label="Période">${P.map(([k, n]) => `<button type="button" data-mb-p="${k}" class="${k === p ? 'on' : ''}" aria-pressed="${k === p}">${n}</button>`).join('')}</div></div>${P.map(([k]) => `<div class="mb-pc" data-p="${k}"${k === p ? '' : ' hidden'}>${frise(T, k, div)}</div>`).join('')}</div>`;
   }
 
   const legende = (filtre, sans) => `<div class="mb-leg"${filtre ? ' role="group" aria-label="Choisir une partie"' : ''}>${filtre ? '<button type="button" class="on" data-mb-f="tout" aria-pressed="true">Tout</button>' : ''}${PARTS.filter(([k]) => !(sans || []).includes(k)).map(([k, n]) => filtre
@@ -37216,7 +37216,7 @@ ${carte('ceintures', obt.length, `ceinture${obt.length > 1 ? 's' : ''} obtenue${
       return [...m.values()].map(z => ({ p: z.p, d: z.d, pct: moy(z.v), lib: `${pl(z.v.length, 'exercice')}, ${pl(z.el.size, 'élève')}`, sc: 'moyenne' })).sort((a, b) => a.d - b.d || a.p.localeCompare(b.p)); };
     const prog2 = `<section class="card bl-sec mb-prog" data-f="tout"><h3>Progression de la classe</h3><p class="small muted">Chaque point est la réussite moyenne des exercices terminés un jour donné dans une partie (survol${NB}: nombre d’exercices et d’élèves). La ligne suit la moyenne des cinq derniers points. Les séries de flashcards faites trop vite ne comptent pas.</p>
 ${legende(true)}<div class="mb-c" data-c="tout">${courbe(parJour(EX), 'prof')}</div>${PARTS.map(([k]) => `<div class="mb-c" data-c="${k}" hidden>${courbe(parJour(dePart(EX, k)))}</div>`).join('')}</section>`;
-    const tps = `<section class="card bl-sec"><h3>Temps de travail de la classe</h3><p class="small muted">Minutes de toute la classe, colorées partie par partie. Choisis la période${NB}: cette semaine et un mois (une barre par jour), toute l’année (une barre par semaine depuis septembre). Au‑dessus de chaque bande, son total.</p>${legende(false)}${friseP(T)}</section>`;
+    const tps = `<section class="card bl-sec"><h3>Temps de travail de la classe</h3><p class="small muted">Minutes de toute la classe, colorées partie par partie. Choisis la période${NB}: cette semaine et un mois (une barre par jour), toute l’année (une barre par semaine depuis septembre). Au‑dessus de chaque bande, son total.</p>${friseP(T, 1, legende(false))}</section>`;
 
     /* --- détail partie par partie --- */
     const tab = (k, contenu) => `<div class="mb-det" data-t="${k}"${k === 'parcours' ? '' : ' hidden'}>${contenu}</div>`;
