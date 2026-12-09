@@ -2051,30 +2051,54 @@ ${seuls.length ? `<ul class="tb-envois">${seuls.map(([id, f]) => `<li><span><b>$
   /* Une gamme d'écriture à lire, valider, annoter ou faire reprendre (Augustin, 08/12/2026 : « quand je reçois une gamme,
      je ne sais pas comment j'y accède et comment je la corrige/valide ») : même bloc dans À faire, Historique et la fiche de l'élève */
   /* consigne complète de la gamme (titre, consigne, contrainte, critères de relecture de l'élève), tirée des données des parcours (09/12/2026) */
-  /* mode révision (09/12/2026, Augustin : « si je supprime un caractère il s'affiche en rouge barré, si j'ajoute ça se note en rouge ») :
-     comparaison caractère par caractère (plus longue sous-suite commune), puis regroupement des petits morceaux pour rester lisible */
+  /* mode révision (09/12/2026, Augustin : « si je supprime un caractère il s'affiche en rouge barré, si j'ajoute ça se note en rouge ») ;
+     revu le soir même (« revois le module de révision ») : comparaison MOT PAR MOT, puis, seulement quand un mot en remplace un autre
+     qui lui ressemble (chemain → chemin), détail lettre par lettre. Les ajouts et suppressions plus longs restent d'un seul bloc. */
+  const lcs = (A, B, eq) => { const n = A.length, m = B.length, w = m + 1, L = new Uint16Array((n + 1) * w);
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i * w + j] = eq(A[i], B[j]) ? L[(i + 1) * w + j + 1] + 1 : Math.max(L[(i + 1) * w + j], L[i * w + j + 1]);
+    const ops = []; let i = 0, j = 0;
+    while (i < n && j < m) { if (eq(A[i], B[j])) { ops.push([0, A[i]]); i++; j++; } else if (L[(i + 1) * w + j] >= L[i * w + j + 1]) ops.push([-1, A[i++]]); else ops.push([1, B[j++]]); }
+    while (i < n) ops.push([-1, A[i++]]); while (j < m) ops.push([1, B[j++]]);
+    return { ops, n: L[0] }; };
+  const jetons = s => String(s || '').match(/\s+|[\p{L}\p{N}]+|[^\s\p{L}\p{N}]/gu) || [];
+  const proche = (a, b) => { const n = lcs([...a], [...b], (x, y) => x === y).n; return n >= Math.max(a.length, b.length) / 2; };
   function diffTexte(a, b) {
-    a = String(a || ''); b = String(b || '');
-    let p = 0; while (p < a.length && p < b.length && a[p] === b[p]) p++;
-    let q = 0; while (q < a.length - p && q < b.length - p && a[a.length - 1 - q] === b[b.length - 1 - q]) q++;
-    const A = a.slice(p, a.length - q), B = b.slice(p, b.length - q), n = A.length, m = B.length, w = m + 1;
-    const L = new Uint16Array((n + 1) * w);
-    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i * w + j] = A[i] === B[j] ? L[(i + 1) * w + j + 1] + 1 : Math.max(L[(i + 1) * w + j], L[i * w + j + 1]);
-    const ops = [], push = (t, c) => { const l = ops[ops.length - 1]; if (l && l[0] === t) l[1] += c; else ops.push([t, c]); };
-    if (p) push(0, a.slice(0, p));
-    let i = 0, j = 0;
-    while (i < n && j < m) { if (A[i] === B[j]) { push(0, A[i]); i++; j++; } else if (L[(i + 1) * w + j] >= L[i * w + j + 1]) { push(-1, A[i]); i++; } else { push(1, B[j]); j++; } }
-    while (i < n) push(-1, A[i++]); while (j < m) push(1, B[j++]);
-    if (q) push(0, a.slice(a.length - q));
-    /* un ou deux caractères communs coincés entre deux changements, dans un même mot : on les compte dans le changement */
-    const R = [];
-    ops.forEach((o, k) => { if (o[0] === 0 && o[1].length <= 2 && !/\s/.test(o[1]) && k > 0 && k < ops.length - 1) { R.push([-1, o[1]], [1, o[1]]); } else R.push(o.slice()); });
-    const out = []; let del = '', ins = '';
-    const vider = () => { if (del) out.push([-1, del]); if (ins) out.push([1, ins]); del = ins = ''; };
-    R.forEach(([t, c]) => { if (t === -1) del += c; else if (t === 1) ins += c; else { vider(); out.push([0, c]); } }); vider();
+    const { ops } = lcs(jetons(a), jetons(b), (x, y) => x === y);
+    /* blocs de changement : suppressions D et ajouts I entre deux parties communes ; un simple espace commun entre deux blocs est absorbé */
+    const blocs = []; let cur = null;
+    ops.forEach(([t, x], k) => {
+      if (t === 0) {
+        const suite = ops.slice(k + 1).find(o => o[0] !== 0 || !/^\s+$/.test(o[1]));
+        if (cur && /^\s+$/.test(x) && suite && suite[0] !== 0) { cur.D.push(x); cur.I.push(x); return; }
+        cur = null; blocs.push([0, x]); return;
+      }
+      if (!cur) { cur = { D: [], I: [] }; blocs.push(cur); }
+      (t < 0 ? cur.D : cur.I).push(x);
+    });
+    const out = [], add = (t, c) => { if (!c) return; const l = out[out.length - 1]; if (l && l[0] === t) l[1] += c; else out.push([t, c]); };
+    /* deux mots voisins : début et fin communs gardés, seul le milieu est barré puis ajouté (chemain → chem·a·in, arriver → arriv·er/ée) */
+    const lettres = (d, i) => { let p = 0; while (p < d.length && p < i.length && d[p] === i[p]) p++;
+      let q = 0; while (q < d.length - p && q < i.length - p && d[d.length - 1 - q] === i[i.length - 1 - q]) q++;
+      add(0, d.slice(0, p)); add(-1, d.slice(p, d.length - q)); add(1, i.slice(p, i.length - q)); add(0, d.slice(d.length - q)); };
+    /* dans un bloc, on apparie les mots qui se ressemblent (même mot à la majuscule près d'abord, puis mot voisin) : détail lettre par lettre ;
+       le reste est enlevé puis ajouté d'un seul tenant */
+    const score = (x, y) => x === y ? 3 : /[\p{L}\p{N}]/u.test(x) && /[\p{L}\p{N}]/u.test(y) ? (x.toLowerCase() === y.toLowerCase() ? 3 : proche(x, y) ? 2 : 0) : 0;
+    for (const z of blocs) {
+      if (Array.isArray(z)) { add(0, z[1]); continue; }
+      const D = z.D, I = z.I, n = D.length, m = I.length, w = m + 1, W = new Float32Array((n + 1) * w);
+      for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) { const s = score(D[i], I[j]); W[i * w + j] = Math.max(W[(i + 1) * w + j], W[i * w + j + 1], s ? s + W[(i + 1) * w + j + 1] : 0); }
+      let i = 0, j = 0, dd = '', ii = '';
+      const vider = () => { add(-1, dd); add(1, ii); dd = ii = ''; };
+      while (i < n && j < m) {
+        const s = score(D[i], I[j]);
+        if (s && W[i * w + j] === s + W[(i + 1) * w + j + 1]) { vider(); if (D[i] === I[j]) add(0, D[i]); else lettres(D[i], I[j]); i++; j++; }
+        else if (W[(i + 1) * w + j] >= W[i * w + j + 1]) dd += D[i++]; else ii += I[j++];
+      }
+      while (i < n) dd += D[i++]; while (j < m) ii += I[j++]; vider();
+    }
     return out;
   }
-  const diffHTML = (a, b) => diffTexte(a, b).map(([t, c]) => t === 0 ? esc(c) : t < 0 ? `<del class="rv-del">${esc(c)}</del>` : `<ins class="rv-ins">${esc(c).replace(/ /g, '&nbsp;')}</ins>`).join('');
+  const diffHTML = (a, b) => diffTexte(a, b).map(([t, c]) => t === 0 ? esc(c) : t < 0 ? `<del class="rv-del${/^\s+$/.test(c) ? ' rv-esp' : ''}" title="${/^\s+$/.test(c) ? 'espace enlevée' : ''}">${/^\s+$/.test(c) ? '\u2423' : esc(c)}</del>` : `<ins class="rv-ins">${esc(c).replace(/ /g, '&nbsp;')}</ins>`).join('');
   const RV_LEG = '<span class="small muted rv-leg"><del class="rv-del">barré</del>' + NB + ': enlevé · <ins class="rv-ins">en rouge</ins>' + NB + ': ajouté</span>';
   /* critères : cases de l'élève et avis du professeur, qu'il coche ou décoche ; l'élève voit cet avis sur sa liste (09/12/2026) */
   function critProf(g, crit) {

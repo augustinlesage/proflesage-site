@@ -1125,6 +1125,7 @@ p.centre{text-align:center}.ex-ligne.centre{margin-left:0;justify-content:center
 /* mode révision d'une gamme (09/12/2026) : enlevé = rouge barré, ajouté = rouge */
 .rv-del{color:#c0392b;text-decoration:line-through;text-decoration-thickness:2px;background:none}
 .rv-ins{color:#c0392b;text-decoration:none;font-weight:600;background:rgba(192,57,43,.1);border-radius:2px}
+.rv-del.rv-esp{text-decoration:none;font-weight:600}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
