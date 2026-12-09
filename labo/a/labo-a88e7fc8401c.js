@@ -35513,7 +35513,7 @@ const LABO = (function () {
    étape un bouton Imprimer qui génère un PDF propre à distribuer en classe ; dans le plan, un bouton imprimer pour
    toutes les étapes d’un coup »).
    - Version professeur : le professeur connecté (sessionStorage labo.prof, posé par l’espace professeur) ouvre le
-     Laboratoire sans compte élève ; les boutons « Imprimer » n’apparaissent que pour lui.
+     Laboratoire sans compte élève. Depuis le 09/12/2026, « Imprimer » est pour tous ; seul le professeur a le corrigé.
    - La fiche est construite à partir des données de l’étape (NPARC), pas de la page : chaque exercice interactif
      devient un exercice papier (cases à cocher, pointillés, lignes d’écriture, tableaux à remplir).
    - Elle s’ouvre dans un nouvel onglet : aperçu, choix des parties (bases, défi, gamme, corrigé), puis
@@ -35691,15 +35691,16 @@ const LABO = (function () {
   function ouvrir(pid, liste, titre) {
     const w = window.open('', '_blank'); if (!w) { alert('Autorise l’ouverture des fenêtres pour imprimer la fiche.'); return; }
     let opt = { bases: false, defi: true, gamme: true, corrige: true }; try { Object.assign(opt, JSON.parse(localStorage.getItem('labo.fiche') || '{}')); } catch (e) { }
+    const P = prof(); if (!P) opt.corrige = false;
     const D = w.document;
     D.open(); D.write(`<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>${esc(titre)}</title><${ST}>${CSS}</${ST}>
       <div class="barre"><b>${esc(titre)}</b>
         <label><input type="checkbox" data-o="bases">Je reprends les bases</label><label><input type="checkbox" data-o="defi">Défi</label>
-        <label><input type="checkbox" data-o="gamme">Gamme d’écriture</label><label><input type="checkbox" data-o="corrige">Corrigé (pages à part)</label>
+        <label><input type="checkbox" data-o="gamme">Gamme d’écriture</label>${P ? '<label><input type="checkbox" data-o="corrige">Corrigé (pages à part)</label>' : ''}
         <span class="n"></span><button type="button" id="imp">Imprimer ou enregistrer en PDF</button></div><div class="pages"></div>`); D.close();
     const rendre = () => {
       const R = liste.map(i => etape(pid, i, opt));
-      D.querySelector('.pages').innerHTML = R.map(r => r.fiche).join('') + (opt.corrige ? R.map(r => r.corrige).join('') : '');
+      D.querySelector('.pages').innerHTML = R.map(r => r.fiche).join('') + (P && opt.corrige ? R.map(r => r.corrige).join('') : '');
       D.querySelector('.n').textContent = liste.length > 1 ? liste.length + ' étapes' : '';
     };
     D.querySelectorAll('[data-o]').forEach(c => { c.checked = !!opt[c.dataset.o]; c.addEventListener('change', () => { opt[c.dataset.o] = c.checked; try { localStorage.setItem('labo.fiche', JSON.stringify(opt)); } catch (e) { } rendre(); }); });
@@ -35709,7 +35710,8 @@ const LABO = (function () {
 
   /* bouton « Imprimer » (étape : data-fiche="pid:i" ; plan : data-fiche="pid") */
   const ICO = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>';
-  const bouton = (pid, i) => prof() ? `<button type="button" class="btn ghost small btn-fiche" data-fiche="${esc(pid + (i == null ? '' : ':' + i))}" title="${i == null ? 'Fiches imprimables de toutes les étapes du parcours' : 'Fiche imprimable de cette étape, à distribuer en classe'}">${ICO}${NB}${i == null ? 'Imprimer toutes les étapes' : 'Imprimer'}</button>` : '';
+  /* 09/12/2026, Augustin : « finalement le bouton imprimer apparait pour tout le monde » ; le corrigé reste réservé au professeur */
+  const bouton = (pid, i) => `<button type="button" class="btn ghost small btn-fiche${i == null ? ' btn-fiche-tout' : ''}" data-fiche="${esc(pid + (i == null ? '' : ':' + i))}" title="${i == null ? 'Fiches imprimables de toutes les étapes du parcours' : prof() ? 'Fiche imprimable de cette étape, à distribuer en classe' : 'Fiche imprimable de cette étape'}">${ICO}${NB}${i == null ? 'Imprimer toutes les étapes' : 'Imprimer'}</button>`;
   document.addEventListener('click', ev => {
     const b = ev.target.closest('[data-fiche]'); if (!b) return;
     const [pid, i] = b.dataset.fiche.split(':'), P2 = window.PARC2; if (!P2 || !P2.NP[pid]) return;

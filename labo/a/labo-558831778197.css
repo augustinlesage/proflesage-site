@@ -1129,6 +1129,9 @@ p.centre{text-align:center}.ex-ligne.centre{margin-left:0;justify-content:center
 .rv-del{color:#c0392b;text-decoration:line-through;text-decoration-thickness:2px;background:none}
 .rv-ins{color:#c0392b;text-decoration:none;font-weight:600;background:rgba(192,57,43,.1);border-radius:2px}
 .rv-del.rv-esp{text-decoration:none;font-weight:600}
+/* « Imprimer toutes les étapes » sous le plan : à droite, avec un fond (Augustin, 09/12/2026) */
+.btn.btn-fiche-tout{margin-left:auto;background:color-mix(in srgb,var(--mod,var(--ink)) 12%,var(--paper,#fff));border-color:color-mix(in srgb,var(--mod,var(--ink)) 30%,transparent)}
+.btn.btn-fiche-tout:hover{background:color-mix(in srgb,var(--mod,var(--ink)) 20%,var(--paper,#fff))}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
