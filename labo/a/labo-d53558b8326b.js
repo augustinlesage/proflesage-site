@@ -535,7 +535,7 @@ NPARC.n6 = {
             { p: 'L’an prochain, je ___ en 5ᵉ.', o: ['serai', 'serais'], r: 'serai', nous: 'L’an prochain, nous ___ en 5ᵉ.', on: ['serons', 'serions'], x: 'On dit <i>nous serons</i> : futur, donc <i>je serai</i>.' }
           ] }
       ],
-      retenir: '<p>L’<b>impératif</b> donne un ordre, un conseil : il n’a <em class="fx">pas de sujet exprimé</em> et seulement trois personnes : <i>range, rangeons, rangez</i>.</p><ul><li>1<sup>er</sup> groupe : <em class="fx">pas de <i>-s</i> à la 2ᵉ personne</em> : <i>Range !</i> (mais <i>Penses-y !</i>)</li><li><i>être</i> : <i>sois, soyons, soyez</i> ; <i>avoir</i> : <i>aie, ayons, ayez</i>.</li></ul><p>Le <b>conditionnel présent</b> exprime ce que l’on imagine ou souhaite. On le forme avec <em class="fx">le radical du futur + les terminaisons de l’imparfait</em> : <i>je ranger<b>ais</b>, tu ranger<b>ais</b>, il ranger<b>ait</b>, nous ranger<b>ions</b>, vous ranger<b>iez</b>, ils ranger<b>aient</b></i>.</p><p>Avec <i>je</i>, <i>je rangerai</i> (futur) et <i>je rangerais</i> (conditionnel) se ressemblent à l’oral. Pour choisir, <em class="fx">remplace <i>je</i> par <i>nous</i></em> : <i>nous ranger<b>ons</b></i> → futur, <i>je ranger<b>ai</b></i> ; <i>nous ranger<b>ions</b></i> → conditionnel, <i>je ranger<b>ais</b></i>.</p>',
+      retenir: '<p>L’<b>impératif</b> donne un ordre, un conseil : il n’a <em class="fx">pas de sujet exprimé</em> et seulement trois personnes : <i>range, rangeons, rangez</i>.</p><ul><li>1<sup>er</sup> groupe : <em class="fx">pas de <i>-s</i> à la 2ᵉ personne</em> : <i>Range !</i> (mais <i>Penses-y !</i>)</li><li><i>être</i> : <i>sois, soyons, soyez</i> ; <i>avoir</i> : <i>aie, ayons, ayez</i>.</li></ul><p>Le <b>conditionnel présent</b> exprime ce que l’on <b>imagine</b> ou <b>souhaite</b>. On le forme avec le <span class="etiq c1">radical du futur</span> + les <span class="etiq c2">terminaisons de l’imparfait</span> :</p><div class="tw"><table class="conj"><tr><td>je</td><td><i><span class="sl sl1">ranger</span><span class="sl sl2">ais</span></i></td></tr><tr><td>tu</td><td><i><span class="sl sl1">ranger</span><span class="sl sl2">ais</span></i></td></tr><tr><td>il, elle</td><td><i><span class="sl sl1">ranger</span><span class="sl sl2">ait</span></i></td></tr><tr><td>nous</td><td><i><span class="sl sl1">ranger</span><span class="sl sl2">ions</span></i></td></tr><tr><td>vous</td><td><i><span class="sl sl1">ranger</span><span class="sl sl2">iez</span></i></td></tr><tr><td>ils, elles</td><td><i><span class="sl sl1">ranger</span><span class="sl sl2">aient</span></i></td></tr></table></div><div class="cle-sous prec"><span class="prec-l">Précision</span><p>Avec <i>je</i>, <i>je rangerai</i> (futur) et <i>je rangerais</i> (conditionnel) sont des <b>homophones</b>. Pour choisir, je remplace <i>je</i> par <i>nous</i> :</p><p class="ex-ligne"><span class="sl sl1"><i>nous ranger<b>ons</b></i> → <i>je ranger<b>ai</b></i></span> → <span class="etiq c1">futur</span></p><p class="ex-ligne"><span class="sl sl2"><i>nous ranger<b>ions</b></i> → <i>je ranger<b>ais</b></i></span> → <span class="etiq c2">conditionnel</span></p></div>',
       exos: [
         { kind: 'input', titre: 'Conjuguer', consigne: 'Écris le verbe au temps demandé.', err: 'cond-forme',
           items: [
@@ -553,7 +553,7 @@ NPARC.n6 = {
     { dom: 'G', steps: [{
       id: '6-G3', titre: 'Le participe passé avec <i>être</i> et avec <i>avoir</i>', sub: 'Chercher le mot qui commande l’accord : la flèche le montre.', notions: ['G14', 'G15'],
       bases: {
-        cours: '<p>Un <b>temps composé</b> s’écrit avec deux mots : un <b>auxiliaire</b> (<i>être</i> ou <i>avoir</i>) et un <b>participe passé</b> :</p><p class="ex-ligne"><i>il <b>est</b> parti</i>, <i>il <b>a</b> mangé</i></p><div class="cle-box"><p class="cle">Pour accorder le participe passé, je regarde d’abord l’<b>auxiliaire</b>.</p><p class="ex-ligne"><i>être</i> → <span class="etiq c3">accord avec le sujet</span> · <i>avoir</i> → <span class="etiq c2">pas d’accord avec le sujet</span></p><div class="ex-resolu"><p><b>Exemple.</b> <i>Les filles sont parties.</i></p><ol><li>Je cherche l’auxiliaire : <i>sont</i>, c’est le verbe <i>être</i>.</li><li>Avec <i>être</i>, je demande : <i>Qui est-ce qui est parti ?</i> <i>les filles</i>.</li><li><i>les filles</i> : féminin pluriel. J’ajoute <i>-e</i> et <i>-s</i> : <i>parties</i>.</li></ol></div><div class="cle-sous apres-pas" hidden>Avec <i>avoir</i>, pas d’accord avec le sujet : <i>Elles ont <b>mangé</b>.</i></div></div>',
+        cours: '<p>Un <b>temps composé</b> s’écrit avec deux mots :</p><p class="centre">un <span class="etiq c1">auxiliaire</span> (<i>être</i> ou <i>avoir</i>) + un <span class="etiq c2">participe passé</span></p><p class="ex-ligne centre"><i>il <span class="sl sl1">est</span> <span class="sl sl2">parti</span></i>, <i>il <span class="sl sl1">a</span> <span class="sl sl2">mangé</span></i></p><div class="cle-box"><p class="cle">Pour accorder le participe passé, je regarde d’abord l’<b>auxiliaire</b>.</p><p class="ex-ligne"><span class="sl sl3"><i>être</i></span> → <span class="etiq c3">accord avec le sujet</span> · <span class="sl sl2"><i>avoir</i></span> → <span class="etiq c2">pas d’accord avec le sujet</span></p><div class="ex-resolu"><p><b>Exemple.</b> <i>Les filles sont parties.</i></p><ol><li>Je cherche l’auxiliaire : <i>sont</i>, c’est le verbe <span class="sl sl3"><i>être</i></span>.</li><li>Avec <span class="sl sl3"><i>être</i></span>, je demande : <i>Qui est-ce qui est parti ?</i> <i>les filles</i>.</li><li><i>les filles</i> : féminin pluriel. J’ajoute <i>-e</i> et <i>-s</i> : <i>parties</i>.</li></ol></div><div class="cle-sous apres-pas" hidden>Avec <i>avoir</i>, pas d’accord avec le sujet : <i>Elles ont <b>mangé</b>.</i></div></div>',
         items: [
           ['Dans <i>Il est tombé.</i>, quel est l’auxiliaire ?', 'est', '<i>est</i> vient du verbe <i>être</i> ; <i>tombé</i> est le participe passé.', ['est', 'tombé'], 'pp-etre'],
           ['Dans <i>Nous avons joué.</i>, quel est l’auxiliaire ?', 'avons', '<i>avons</i> vient du verbe <i>avoir</i>.', ['avons', 'joué'], 'pp-avoir-sujet'],
@@ -666,7 +666,7 @@ NPARC.n6 = {
     { dom: 'L', steps: [{
       id: '6-L2', titre: 'Polysémie, homonymes, hyperonymes', sub: 'Un mot, plusieurs sens ; des mots qui se ressemblent ; des mots qui en englobent d’autres.', notions: ['L06', 'L07', 'L08'],
       bases: {
-        cours: '<div class="cle-box"><p class="cle">Un mot peut avoir <b>plusieurs sens</b> : c’est la <b>phrase</b> autour qui dit quel sens choisir.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Je range une feuille dans mon classeur.</i></p><ol><li>Le mot <i>feuille</i> peut vouloir dire : la feuille d’un arbre, ou une feuille de papier.</li><li>Je regarde les autres mots de la phrase : <i>classeur</i>.</li><li>Donc ici, c’est une <em class="fx">feuille de papier</em>.</li></ol></div><div class="cle-sous apres-pas" hidden><i>feuille</i> a plusieurs sens → <span class="etiq c1">mot polysémique</span></div></div><div class="cle-box"><p class="cle">Un mot <b>général</b> peut en englober d’autres.</p><p class="ex-ligne"><i>fruit</i> → <span class="etiq c1">hyperonyme</span> · <i>pomme, banane, cerise</i> → <span class="etiq c2">hyponymes</span></p></div>',
+        cours: '<div class="cle-box"><p class="cle">Un mot peut avoir <b>plusieurs sens</b> : c’est <b>le contexte</b> (les mots autour) qui dit quel sens choisir.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Je range une feuille dans mon classeur.</i></p><ol><li>Le mot <i>feuille</i> peut vouloir dire : la feuille d’un arbre, ou une feuille de papier.</li><li>Je regarde les autres mots de la phrase : <i>classeur</i>.</li><li>Donc ici, c’est une <em class="fx">feuille de papier</em>.</li></ol></div><div class="cle-sous apres-pas" hidden><i>feuille</i> a plusieurs sens → <span class="etiq c1">mot polysémique</span></div></div><div class="cle-box"><p class="cle">Un mot <b>général</b> peut en englober d’autres.</p><div class="hyper"><p><span class="hy-w"><i>fruit</i><span class="hy-t">→ <span class="etiq c1">hyperonyme</span></span></span></p><span class="hy-acc" aria-hidden="true"></span><p><span class="hy-w"><i>pomme, banane, cerise</i><span class="hy-t">→ <span class="etiq c2">hyponymes</span></span></span></p></div></div>',
         items: [
           ['Dans <i>La souris de l’ordinateur ne marche plus.</i>, la souris est :', 'un objet', 'Le mot <i>ordinateur</i> aide : c’est l’objet qu’on tient dans la main.', ['un animal', 'un objet'], 'polysemie'],
           ['Dans <i>Il boit un verre d’eau.</i>, le mot <i>verre</i> veut dire :', 'un récipient', 'On boit dans un verre : c’est le récipient, pas la matière.', ['un récipient', 'une matière'], 'polysemie'],
@@ -702,7 +702,7 @@ NPARC.n6 = {
             { g: ['véhicule', 'vélo', 'camion', 'bus'], l: ['hyperonyme', 'hyponyme', 'hyponyme', 'hyponyme'], x: '<i>véhicule</i> est le mot général.' }
           ] }
       ],
-      retenir: '<ul><li>Un mot <b>polysémique</b> a <em class="fx">plusieurs sens</em> ; c’est <em class="fx">le contexte</em> qui indique le bon : <i>une <b>feuille</b> d’arbre / une <b>feuille</b> de papier</i>. On parle de sens propre (<i>une soupe <b>salée</b></i>) et de sens figuré (<i>une facture <b>salée</b></i>).</li><li>Des <b>homonymes</b> sont des mots <em class="fx">différents</em> qui se prononcent (et parfois s’écrivent) de la même façon : <i>mer / mère / maire</i>, <i>un livre / une livre</i>.</li><li>Un <b>hyperonyme</b> est un mot <em class="fx">de sens général</em> qui englobe des mots plus précis, ses <b>hyponymes</b> : <i>meuble → table, chaise, armoire</i>.</li></ul>',
+      retenir: '<ul><li>Un mot <b>polysémique</b> a <em class="fx">plusieurs sens</em> ; c’est <em class="fx">le contexte</em> qui indique le bon : <i>une <b>feuille</b> d’arbre / une <b>feuille</b> de papier</i>. On parle de <b>sens propre</b> (<i>une soupe <b>salée</b></i>) et de <b>sens figuré</b> (<i>une facture <b>salée</b></i>).</li><li>Des <b>homonymes</b> sont des mots <em class="fx">différents</em> qui se prononcent (et parfois s’écrivent) de la même façon : <i>mer / mère / maire</i>, <i>un livre / une livre</i>.</li><li>Un <b>hyperonyme</b> est un mot <em class="fx">de sens général</em> qui englobe des mots plus précis, ses <b>hyponymes</b> : <i>meuble → table, chaise, armoire</i>.</li></ul>',
       exos: [
         { kind: 'choice', titre: 'Quel sens ?', consigne: 'Choisis le sens du mot dans la phrase.', err: 'polysemie',
           items: [
@@ -795,7 +795,7 @@ NPARC.n6 = {
   }, {
     id: '6-P3', titre: 'CC de temps, de lieu, de cause', sub: 'Déplacer et supprimer pour reconnaitre le complément circonstanciel, puis trouver son sens.', notions: ['P10'],
     bases: {
-      cours: '<div class="cle-box"><p class="cle">Un <b>complément circonstanciel</b> (CC) dit <b>quand</b>, <b>où</b> ou <b>pourquoi</b> se passe l’action. On peut le <b>supprimer</b> et le <b>déplacer</b>.</p><p class="ex-ligne"><i>Quand ?</i> → <span class="etiq c1">CC de temps</span> · <i>Où ?</i> → <span class="etiq c2">CC de lieu</span> · <i>Pourquoi ?</i> → <span class="etiq c3">CC de cause</span></p><div class="ex-resolu"><p><b>Exemple.</b> <i>Ce matin, Inès joue dans le parc.</i></p><ol><li>Je pose les questions : <i>Quand ?</i> <i>ce matin</i>. <i>Où ?</i> <i>dans le parc</i>.</li><li>J’essaie de les enlever : <i>Inès joue.</i> La phrase marche encore.</li><li>J’essaie de les déplacer : <i>Dans le parc, Inès joue ce matin.</i> Ça marche aussi.</li><li>On peut les <em class="fx">supprimer et les déplacer</em> : ce sont des CC.</li></ol></div></div>',
+      cours: '<div class="cle-box"><p class="cle">Un <b>complément circonstanciel</b> (CC) dit <b>quand</b>, <b>où</b> ou <b>pourquoi</b> se passe l’action. On peut le <b>supprimer</b> et le <b>déplacer</b>.</p><p class="ex-ligne"><i>Quand ?</i> → <span class="etiq c1">CC de temps</span> · <i>Où ?</i> → <span class="etiq c2">CC de lieu</span> · <i>Pourquoi ?</i> → <span class="etiq c3">CC de cause</span></p><div class="ex-resolu"><p><b>Exemple.</b> <i>Ce matin, Inès joue dans le parc.</i></p><ol><li>Je pose les questions : <span class="etiq c1">Quand ?</span> <i>ce matin</i>. <span class="etiq c2">Où ?</span> <i>dans le parc</i>.</li><li>J’essaie de les enlever : <i>Inès joue.</i> La phrase marche encore.</li><li>J’essaie de les déplacer : <i>Dans le parc, Inès joue ce matin.</i> Ça marche aussi.</li><li>On peut les <em class="fx">supprimer et les déplacer</em> : ce sont des CC.</li></ol></div></div>',
       items: [
         ['<i>Demain, nous partirons.</i> Quel groupe dit quand ?', 'Demain', '<i>Quand partirons-nous ?</i> <i>Demain</i>.', ['Demain', 'nous'], 'cc-repere'],
         ['<i>Le chat dort sous la table.</i> Quel groupe dit où ?', 'sous la table', '<i>Où dort le chat ?</i> <i>sous la table</i>.', ['Le chat', 'sous la table'], 'cc-repere'],
@@ -870,7 +870,7 @@ NPARC.n6 = {
   }, {
     id: '6-P4', titre: 'La phrase complexe', sub: 'Compter les verbes conjugués ; relier les propositions par juxtaposition, coordination ou subordination.', notions: ['P14', 'P15', 'P16', 'P19', 'P24'],
     bases: {
-      cours: '<ul class="fl-puces"><li><p>Une phrase peut avoir <b>un seul</b> verbe conjugué :</p><p class="ex-ligne"><i>Le chien <b>aboie</b>.</i></p><p>C’est une phrase <b>simple</b>.</p></li><li><p>Elle peut en avoir <b>plusieurs</b> :</p><p class="ex-ligne"><i>Le chien <b>aboie</b> et le chat <b>s’enfuit</b>.</i></p><p>C’est une phrase <b>complexe</b>. Chaque morceau qui a un verbe conjugué s’appelle une <b>proposition</b>.</p></li></ul><div class="cle-box"><p class="cle">Je compte les <b>verbes conjugués</b>, puis je regarde ce qui <b>relie</b> les propositions.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Il pleut, je reste à la maison.</i></p><ol><li>Je cherche les verbes conjugués : <i>pleut</i>, <i>reste</i>.</li><li>Il y a 2 verbes conjugués : il y a <em class="fx">2 propositions</em>.</li><li>Elles sont séparées par une virgule, sans mot pour les relier → <span class="etiq c1">juxtaposées</span></li></ol></div><div class="cle-sous apres-pas" hidden><ul class="fl-puces"><li>une ponctuation, sans mot pour relier → <span class="etiq c1">juxtaposées</span><br><i>Il <b>pleut</b>, je <b>reste</b> à la maison.</i></li><li>une conjonction de coordination (<i>mais, ou, et, or, ni, car</i>) → <span class="etiq c2">coordonnées</span><br><i>Il <b>pleut</b> mais je <b>sors</b>.</i></li><li>un mot comme <i>qui, que, quand, parce que…</i> → <span class="etiq c3">subordonnée</span><br><i>Je <b>reste</b> à la maison parce qu’il <b>pleut</b>.</i></li></ul></div></div>',
+      cours: '<ul class="fl-puces"><li><p>Une phrase peut avoir <b>un seul</b> verbe conjugué :</p><p class="ex-ligne"><i>Le chien <b>aboie</b>.</i> → C’est une <span class="etiq c1">phrase simple</span></p></li><li><p>Elle peut en avoir <b>plusieurs</b> :</p><p class="ex-ligne"><i>Le chien <b>aboie</b> et le chat <b>s’enfuit</b>.</i> → C’est une <span class="etiq c2">phrase complexe</span></p></li></ul><p>Chaque morceau qui a un verbe conjugué s’appelle une <span class="etiq c3">proposition</span>.</p><div class="cle-box"><p class="cle">Je compte les <b>verbes conjugués</b>, puis je regarde ce qui <b>relie</b> les propositions.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Il pleut, je reste à la maison.</i></p><ol><li>Je cherche les verbes conjugués : <i>pleut</i>, <i>reste</i>.</li><li>Il y a 2 verbes conjugués, donc il y a <em class="fx">2 propositions</em> : <span class="sl sl1">Il pleut</span>, <span class="sl sl2">je reste à la maison</span>.</li><li>Elles sont séparées par une virgule, sans mot pour les relier → <span class="etiq c1">juxtaposées</span></li></ol></div><div class="cle-sous apres-pas" hidden><ul class="fl-puces"><li>une ponctuation, sans mot pour relier → <span class="etiq c1">juxtaposées</span><br><i>Il <b>pleut</b>, je <b>reste</b> à la maison.</i></li><li>une conjonction de coordination (<i>mais, ou, et, or, ni, car</i>) → <span class="etiq c2">coordonnées</span><br><i>Il <b>pleut</b> mais je <b>sors</b>.</i></li><li>un mot comme <i>qui, que, quand, parce que…</i> → <span class="etiq c3">subordonnée</span><br><i>Je <b>reste</b> à la maison parce qu’il <b>pleut</b>.</i></li></ul></div></div>',
       items: [
         ['Combien de verbes conjugués dans <i>Je mange.</i> ?', '1', '<i>mange</i> : un seul verbe conjugué, une seule proposition.', ['1', '2'], 'propositions'],
         ['Combien de verbes conjugués dans <i>Je lis et tu dessines.</i> ?', '2', '<i>lis</i> et <i>dessines</i> : deux verbes conjugués.', ['1', '2', '3'], 'propositions'],
@@ -906,7 +906,7 @@ NPARC.n6 = {
           { p: '<i>Je suis fatigué. J’ai mal dormi.</i> (avec <i>car</i>)', r: 'Je suis fatigué, car j’ai mal dormi.|Je suis fatigué car j’ai mal dormi.', x: 'Coordination avec <i>car</i>, qui exprime la cause.' },
           { p: '<i>Tu rentreras. Nous dinerons.</i> (avec <i>quand</i>, au début de la phrase)', r: 'Quand tu rentreras, nous dinerons.', x: 'Subordination : <i>quand tu rentreras</i> est une subordonnée ; <i>nous dinerons</i> est la principale.' }
         ] },
-      { kind: 'etiqueter', titre: 'Comment sont-elles reliées ?', consigne: 'Glisse les étiquettes sur chaque phrase.', labels: ['juxtaposition', 'coordination', 'subordination'], err: 'liaison-prop',
+      { kind: 'etiqueter', relier: true, titre: 'Comment sont-elles reliées ?', consigne: 'Relie chaque phrase à la bonne étiquette : touche une phrase, puis une étiquette.', labels: ['juxtaposition', 'coordination', 'subordination'], err: 'liaison-prop',
         items: [
           { g: ['Il pleut, nous restons.', 'Nous restons, car il pleut.', 'Nous restons parce qu’il pleut.'], l: ['juxtaposition', 'coordination', 'subordination'], x: 'Une virgule, une conjonction de coordination (<i>car</i>), une conjonction de subordination (<i>parce que</i>).' },
           { g: ['Je l’appelle mais il ne répond pas.', 'Si tu veux, je viens.', 'Le ciel se couvre ; l’orage approche.'], l: ['coordination', 'subordination', 'juxtaposition'], x: '<i>mais</i> coordonne ; <i>si</i> subordonne ; le point-virgule juxtapose.' }
@@ -938,7 +938,7 @@ NPARC.n6 = {
   ADD.V.push({
     id: '6-V2', titre: 'Le passé simple ; rappel des temps composés', sub: 'Changer de personne pour trouver la terminaison ; choisir l’auxiliaire des temps composés.', notions: ['V05', 'V06'],
     bases: {
-      cours: '<p>Pour raconter une histoire au passé, on utilise souvent deux temps :</p><p class="ex-ligne"><i>il marchait</i> → <span class="etiq c1">imparfait</span> · <i>il marcha</i> → <span class="etiq c2">passé simple</span></p><div class="cle-box"><p class="cle">Le <span class="etiq c2">passé simple</span> dit une <b>action courte</b>, qui fait avancer l’histoire.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>chanter</i> au passé simple, avec <i>il</i></p><ol><li><i>chanter</i> finit par <i>-er</i>.</li><li>Pour les verbes en <i>-er</i>, avec <i>il</i>, la terminaison est <em class="fx">-a</em>.</li><li>J’écris : <i>il chanta</i>.</li></ol></div><div class="cle-sous apres-pas" hidden>Verbes en <i>-er</i> : <i>je chantai, tu chantas, il chanta, nous chantâmes, vous chantâtes, ils chantèrent</i></div></div>',
+      cours: '<p>Pour raconter une histoire au passé, on utilise souvent deux temps :</p><p class="ex-ligne"><i>il marchait</i> → <span class="etiq c1">imparfait</span> · <i>il marcha</i> → <span class="etiq c2">passé simple</span></p><div class="cle-box"><p class="cle">Le <span class="etiq c2">passé simple</span> dit une <b>action courte</b>, qui fait avancer l’histoire.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>chanter</i> au passé simple, avec <i>il</i></p><ol><li><i>chanter</i> finit par <i>-er</i>.</li><li>Pour les verbes en <i>-er</i>, avec <i>il</i>, la terminaison est <em class="fx">-a</em>.</li><li>J’écris : <i>il chanta</i>.</li></ol></div><div class="cle-sous apres-pas" hidden><p>Verbes en <i>-er</i> : <i>fermer</i>, au passé simple</p><div class="tw"><table class="conj"><tr><td>je</td><td><i>ferm<span class="sl sl2">ai</span></i></td></tr><tr><td>tu</td><td><i>ferm<span class="sl sl2">as</span></i></td></tr><tr><td>il, elle</td><td><i>ferm<span class="sl sl2">a</span></i></td></tr><tr><td>nous</td><td><i>ferm<span class="sl sl2">âmes</span></i></td></tr><tr><td>vous</td><td><i>ferm<span class="sl sl2">âtes</span></i></td></tr><tr><td>ils, elles</td><td><i>ferm<span class="sl sl2">èrent</span></i></td></tr></table></div></div></div>',
       items: [
         ['<i>Il ___ la porte.</i> (fermer, au passé simple)', 'ferma', 'Verbe en <i>-er</i>, avec <i>il</i> : <i>-a</i>.', ['fermait', 'ferma'], 'ps-forme'],
         ['Quel verbe est au passé simple ?', 'il parla', '<i>parla</i> : terminaison <i>-a</i> des verbes en <i>-er</i>. <i>parlait</i> est à l’imparfait.', ['il parlait', 'il parla', 'il parle'], 'ps-imparfait'],
@@ -985,12 +985,12 @@ NPARC.n6 = {
           ['<i>Tu ___ couru.</i>', 'as', '<i>courir</i> se conjugue avec <i>avoir</i>, même s’il exprime un mouvement.', ['as', 'es'], 'aux-choix']
         ] }
     ],
-    retenir: '<p>Le <b>passé simple</b> est un temps du récit, <em class="fx">en un seul mot</em>.</p><div class="tw"><table><tr><th></th><th>1<sup>er</sup> groupe</th><th>2ᵉ groupe</th><th><i>être</i></th><th><i>avoir</i></th></tr><tr><td>il, elle</td><td><i>chant<b>a</b></i></td><td><i>fin<b>it</b></i></td><td><i>fut</i></td><td><i>eut</i></td></tr><tr><td>ils, elles</td><td><i>chant<b>èrent</b></i></td><td><i>fin<b>irent</b></i></td><td><i>furent</i></td><td><i>eurent</i></td></tr></table></div><p>Les <b>temps composés</b> ont <em class="fx">deux mots</em> : l’auxiliaire <i>avoir</i> ou <i>être</i>, puis le participe passé. Passé composé : auxiliaire au présent (<i>il <b>a</b> chanté</i>). Plus-que-parfait : auxiliaire à l’imparfait (<i>il <b>avait</b> chanté</i>). Les verbes de mouvement ou de changement d’état (<i>aller, venir, partir, tomber, naitre, mourir</i>) prennent <i>être</i>.</p>',
+    retenir: '<p>Le <b>passé simple</b> est un temps du récit, <em class="fx">en un seul mot</em>.</p><div class="tw"><table><tr><th></th><th>1<sup>er</sup> groupe</th><th>2ᵉ groupe</th><th><i>être</i></th><th><i>avoir</i></th></tr><tr><td>il, elle</td><td><i>chant<b>a</b></i></td><td><i>fin<b>it</b></i></td><td><i>fut</i></td><td><i>eut</i></td></tr><tr><td>ils, elles</td><td><i>chant<b>èrent</b></i></td><td><i>fin<b>irent</b></i></td><td><i>furent</i></td><td><i>eurent</i></td></tr></table></div><p>Les <b>temps composés</b> ont <b>deux mots</b> : <span class="etiq c1">auxiliaire avoir ou être</span> + <span class="etiq c2">participe passé</span></p><div class="tw"><table class="tc"><tr><th>Temps</th><th>Exemple</th></tr><tr><td><b>passé composé</b></td><td><p class="ex-etq"><span class="mot"><i>il</i></span><span class="mot"><i>a</i><span class="fl f1">↓</span><span class="etiq c1">auxiliaire au présent</span></span><span class="mot"><i>chanté</i><span class="fl f2">↓</span><span class="etiq c2">participe passé</span></span></p></td></tr><tr><td><b>plus-que-parfait</b></td><td><p class="ex-etq"><span class="mot"><i>il</i></span><span class="mot"><i>avait</i><span class="fl f1">↓</span><span class="etiq c1">auxiliaire à l’imparfait</span></span><span class="mot"><i>chanté</i><span class="fl f2">↓</span><span class="etiq c2">participe passé</span></span></p></td></tr></table></div><div class="cle-sous prec"><span class="prec-l">Précision</span>Les verbes de <b>mouvement</b> ou de <b>changement d’état</b> prennent <span class="etiq c3">être</span> comme auxiliaire : <i>aller, venir, partir, tomber, naitre, mourir</i>.<br><i>il <b>est</b> parti</i> · <i>elle <b>est</b> née</i></div>',
     exos: [
       { kind: 'choice', titre: 'Quel temps ?', consigne: 'Donne le temps du verbe.',
         items: [
           ['<i>Ils partirent à l’aube.</i>', 'passé simple', 'Un seul mot, terminaison <i>-irent</i>.', ['passé simple', 'passé composé', 'plus-que-parfait', 'imparfait'], 'ps-imparfait'],
-          ['<i>Nous avions fini.</i>', 'plus-que-parfait', 'Auxiliaire à l’imparfait + participe passé.', ['passé simple', 'passé composé', 'plus-que-parfait', 'imparfait'], 'temps-compose'],
+          ['<i>Nous avions fini.</i>', 'plus-que-parfait', 'Deux mots : auxiliaire <i>avoir</i> à l’imparfait + participe passé.', ['passé simple', 'passé composé', 'plus-que-parfait', 'imparfait'], 'temps-compose'],
           ['<i>Elle est venue.</i>', 'passé composé', 'Auxiliaire au présent + participe passé.', ['passé simple', 'passé composé', 'plus-que-parfait', 'imparfait'], 'temps-compose'],
           ['<i>Il regardait la mer.</i>', 'imparfait', 'Terminaison <i>-ait</i>.', ['passé simple', 'passé composé', 'plus-que-parfait', 'imparfait'], 'ps-imparfait'],
           ['<i>Je vis un éclair.</i>', 'passé simple', '<i>voir</i> au passé simple : <i>je vis</i>.', ['passé simple', 'passé composé', 'plus-que-parfait', 'imparfait'], 'ps-imparfait']
@@ -1000,7 +1000,7 @@ NPARC.n6 = {
           ['<i>(faire, passé simple)</i> Il ___ un grand feu.', 'fit', '<i>faire</i> : <i>il fit</i>.'],
           ['<i>(venir, passé composé)</i> Elles ___ hier.', 'sont venues', 'Avec <i>être</i>, le participe s’accorde avec <i>elles</i>.', 'temps-compose'],
           ['<i>(dire, passé simple)</i> Ils ___ adieu.', 'dirent', '<i>dire</i> : <i>il dit, ils dirent</i>.'],
-          ['<i>(lire, plus-que-parfait)</i> Nous ___ ce livre.', 'avions lu', 'Auxiliaire <i>avoir</i> à l’imparfait + <i>lu</i>.', 'temps-compose']
+          ['<i>(lire, passé composé)</i> Nous ___ ce livre.', 'avons lu', 'Auxiliaire <i>avoir</i> au présent + <i>lu</i>.', 'temps-compose']
         ] }
     ],
     reflexe: { consigne: 'Passé simple ou imparfait ?', options: ['passé simple', 'imparfait'], err: 'ps-imparfait', cible: 40,
@@ -1027,8 +1027,8 @@ NPARC.n6 = {
         ] },
       { kind: 'input', titre: 'À toi d’écrire', consigne: 'Récris le verbe au présent.', err: 'transposer',
         items: [
-          ['Les oiseaux <i>chantaient</i>. Les oiseaux ___.', 'chantent', '<i>chanter</i> au présent, avec <i>ils</i> : <i>chantent</i>.'],
-          ['Elle <i>prit</i> son sac. Elle ___ son sac.', 'prend', '<i>prendre</i> au présent : <i>elle prend</i>.']
+          ['Les oiseaux <i>chantaient</i>. → Les oiseaux ___.', 'chantent', '<i>chanter</i> au présent, avec <i>ils</i> : <i>chantent</i>.'],
+          ['Elle <i>prit</i> son sac. → Elle ___ son sac.', 'prend', '<i>prendre</i> au présent : <i>elle prend</i>.']
         ] }
     ],
     rappel: [
@@ -1051,7 +1051,7 @@ NPARC.n6 = {
           { g: ['Nous avons gagné !', 'Ils arrivèrent à minuit.', 'Tu viendras avec moi ?', 'Le roi mourut.'], l: ['discours', 'récit', 'discours', 'récit'], x: 'Passé composé et futur : discours. Passé simple : récit.' }
         ] }
     ],
-    retenir: '<p>On distingue deux systèmes de temps.</p><ul><li>Le <b>récit</b> raconte des faits passés, coupés du moment où l’on parle : <em class="fx">passé simple et imparfait</em> (<i>Un cri retentit. Il faisait nuit.</i>).</li><li>Le <b>discours</b> est lié au moment où l’on parle (dialogue, lettre, article) : <em class="fx">présent, passé composé, futur</em> (<i>Je suis fatigué ; j’ai couru ; je dormirai</i>).</li></ul><p>Après un verbe au passé, le futur devient conditionnel : <i>Il promet qu’il viendra → Il promit qu’il <b>viendrait</b></i>. Après <i>si</i>, jamais de conditionnel : <i>Si j’<b>avais</b> le temps, je viendrais</i>.</p>',
+    retenir: '<p>On distingue deux systèmes de temps.</p><ul><li>Le <b>récit</b> raconte des faits passés, coupés du moment où l’on parle : <em class="fx">passé simple et imparfait</em> (<i>Un cri retentit. Il faisait nuit.</i>).</li><li>Le <b>discours</b> est lié au moment où l’on parle (dialogue, lettre, article) : <em class="fx">présent, passé composé, futur</em> (<i>Je suis fatigué ; j’ai couru ; je dormirai</i>).</li></ul><div class="cle-sous"><p>Dans un récit, le <b>futur</b> devient <b>conditionnel</b> :</p><p class="ex-ligne"><i>Il promet qu’il viendra.</i> → <i>Il promit qu’il <b>viendrait</b>.</i></p><p>Après <i>si</i>, <b>jamais de conditionnel</b> :</p><p class="ex-ligne"><i>Si j’<b>avais</b> le temps, je viendrais.</i></p></div>',
     exos: [
       { kind: 'choice', titre: 'Futur ou conditionnel ?', consigne: 'Regarde le temps du premier verbe, puis choisis.',
         items: [
@@ -1071,7 +1071,7 @@ NPARC.n6 = {
   ADD.G.push({
     id: '6-G1', titre: 'Le GN, ses expansions et sa chaine d’accords', sub: 'Changer le nombre du nom noyau pour voir ce qui s’accorde avec lui.', notions: ['G04', 'G10', 'G11'],
     bases: {
-      cours: '<p>Un <b>groupe nominal</b> réunit un déterminant, un nom et souvent des adjectifs :</p><p class="ex-ligne"><i>un</i> <span class="etiq c1">déterminant</span> <i>petit</i> <span class="etiq c3">adjectif</span> <i>chat</i> <span class="etiq c2">nom</span></p><div class="cle-box"><p class="cle">Dans le groupe nominal, le <span class="etiq c2">nom</span> <b>commande l’accord</b> du déterminant et des adjectifs.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>une petite souris grise</i>, au pluriel</p><ol><li>Le nom est <i>souris</i>. Je le mets au pluriel : <i>des souris</i> (il finit déjà par <i>-s</i>).</li><li>Tous les mots qui l’accompagnent changent aussi : <i>des petites souris grises</i>.</li><li>Le nom <em class="fx">commande l’accord</em> du déterminant et des adjectifs.</li></ol></div></div>',
+      cours: '<p>Un <b>groupe nominal</b> réunit un déterminant, un nom et souvent des adjectifs :</p><p class="ex-etq"><span class="mot"><i>un</i><span class="fl f1">↓</span><span class="etiq c1">déterminant</span></span><span class="mot"><i>petit</i><span class="fl f3">↓</span><span class="etiq c3">adjectif</span></span><span class="mot"><i>chat</i><span class="fl f2">↓</span><span class="etiq c2">nom</span></span></p><div class="cle-box"><p class="cle">Dans le groupe nominal, le <span class="etiq c2">nom</span> <b>commande l’accord</b> du déterminant et des adjectifs.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>une petite souris grise</i>, au pluriel</p><ol><li>Le nom est <i>souris</i>. Je le mets au pluriel : <i>des souris</i> (il finit déjà par <i>-s</i>).</li><li>Tous les mots qui l’accompagnent changent aussi : <i>des petites souris grises</i>.</li><li>Le nom <em class="fx">commande l’accord</em> du déterminant et des adjectifs.</li></ol></div></div>',
       items: [
         ['Dans <i>le grand arbre</i>, quel est le nom ?', 'arbre', '<i>arbre</i> désigne une chose ; <i>le</i> est le déterminant, <i>grand</i> l’adjectif.', ['le', 'grand', 'arbre'], 'expansion'],
         ['Dans <i>une robe rouge</i>, quel mot est l’adjectif ?', 'rouge', '<i>rouge</i> dit comment est la robe.', ['une', 'robe', 'rouge'], 'expansion'],
@@ -1132,7 +1132,7 @@ NPARC.n6 = {
   }, {
     id: '6-G2', titre: 'Accord sujet-verbe', sub: 'Chercher le noyau du sujet, même éloigné ou placé après le verbe : la flèche le montre.', notions: ['G12'],
     bases: {
-      cours: '<div class="cle-box"><p class="cle">Le verbe <b>s’accorde avec son sujet</b> : je trouve le sujet, puis je choisis la terminaison.</p><p class="ex-ligne"><i>il chante</i> → <span class="etiq c1">singulier : -e</span> · <i>ils chantent</i> → <span class="etiq c2">pluriel : -ent</span></p><div class="ex-resolu"><p><b>Exemple.</b> <i>Les oiseaux (chanter) dans l’arbre.</i></p><ol><li>Je demande : <i>Qui est-ce qui chante ?</i> <i>les oiseaux</i>.</li><li><i>les oiseaux</i>, c’est comme <i>ils</i> : pluriel.</li><li>Avec <i>ils</i>, le verbe finit par <em class="fx">-ent</em> : <i>Les oiseaux chantent.</i></li></ol></div><div class="cle-sous apres-pas" hidden>Attention : on n’entend pas toujours la différence. <i>il chante</i> et <i>ils chantent</i> se prononcent pareil.</div></div>',
+      cours: '<div class="cle-box"><p class="cle">Le verbe <b>s’accorde avec son sujet</b> : je trouve le sujet, puis je choisis la terminaison.</p><p class="ex-ligne"><i><span class="arc a1"><b class="ent">il</b> chant<b>e</b></span></i> → <span class="etiq c1">singulier : -e</span> · <i><span class="arc a2"><b class="ent">ils</b> chant<b>ent</b></span></i> → <span class="etiq c2">pluriel : -ent</span></p><div class="ex-resolu"><p><b>Exemple.</b> <i>Les oiseaux (chanter) dans l’arbre.</i></p><ol><li>Je demande : <i>Qui est-ce qui chante ?</i> <i>les oiseaux</i>.</li><li><i>les oiseaux</i>, c’est comme <i>ils</i> : pluriel.</li><li>Avec <i>ils</i>, le verbe finit par <em class="fx">-ent</em> : <i>Les oiseaux chantent.</i></li></ol></div><div class="cle-sous apres-pas" hidden>Attention : on n’entend pas toujours la différence. <i>il chante</i> et <i>ils chantent</i> se prononcent pareil.</div></div>',
       items: [
         ['<i>Le bébé ___.</i>', 'dort', 'Un seul bébé : <i>il dort</i>.', ['dort', 'dorment'], 'accord-sv'],
         ['<i>Mes parents ___.</i> (travailler)', 'travaillent', '<i>mes parents</i> = <i>ils</i> : <i>-ent</i>.', ['travaille', 'travaillent'], 'accord-sv'],
@@ -1175,7 +1175,7 @@ NPARC.n6 = {
           { p: 'Les feuilles / de ce vieil arbre / tombent.', r: 0, t: 'Ce sont les feuilles de ce vieil arbre qui tombent.', x: 'Le noyau du sujet est <i>feuilles</i> : le verbe est au pluriel.' }
         ] }
     ],
-    retenir: '<p>Le verbe <em class="fx">s’accorde en personne et en nombre avec le noyau de son sujet</em>.</p><ul><li>Sujet éloigné : <i>Le <b>chien</b> de mes voisins <b>aboie</b></i>. On cherche le noyau, pas le nom le plus proche.</li><li>Sujet inversé : <i>Dans la cour <b>jouent</b> les <b>enfants</b></i> (<i>ce sont les enfants qui jouent</i>).</li><li>Sujets coordonnés : <i>Léa et Tom <b>partent</b></i>.</li><li>Un pronom placé devant le verbe n’est pas toujours le sujet : <i>Mes amis les <b>attendent</b></i>.</li></ul>',
+    retenir: '<p>Le verbe <em class="fx">s’accorde en personne et en nombre avec le noyau de son sujet</em>.</p><ul><li><b class="notion">Sujet éloigné</b> : <i><span class="arc a1"><b class="ent">Le chien de mes voisins</b> <b>aboie</b></span>.</i> On cherche le noyau, pas le nom le plus proche.</li><li><b class="notion">Sujet inversé</b> : <i>Dans la cour <span class="arc a1 inv"><b>jouent</b> <b class="ent">les enfants</b></span>.</i> (<i>ce sont les enfants qui jouent</i>).</li><li><b class="notion">Sujets coordonnés</b> : <i><span class="arc a1"><b class="ent">Léa et Tom</b> <b>partent</b></span>.</i></li></ul><div class="cle-sous">Un pronom placé devant le verbe <b>n’est pas toujours le sujet</b> : <i>Mes amis les <b>attendent</b>.</i></div>',
     exos: [
       { kind: 'choice', titre: 'Accorder le verbe', consigne: 'Cherche le sujet, puis choisis la forme du verbe.',
         items: [
@@ -1195,7 +1195,7 @@ NPARC.n6 = {
   ADD.H.push({
     id: '6-H2', titre: 'Fins de verbes en [e] ; nom ou verbe', sub: 'Remplacer par <i>vendre</i> ou <i>vendu</i> pour choisir entre <i>-er</i> et <i>-é</i> ; distinguer <i>le travail</i> et <i>il travaille</i>.', notions: ['H03', 'H07'],
     bases: {
-      cours: '<p>Beaucoup de verbes finissent par le son [e] :</p><p class="ex-ligne"><i>chanter, chanté, chantez</i></p><p>On entend pareil, mais ça ne s’écrit pas pareil.</p><div class="cle-box"><p class="cle">Pour choisir, je <b>remplace</b> par <i>vendre</i> ou par <i>vendu</i>.</p><p class="ex-ligne"><i>vendre</i> → <span class="etiq c1">infinitif : -er</span> · <i>vendu</i> → <span class="etiq c2">participe passé : -é</span></p><div class="ex-resolu"><p><b>Exemple.</b> <i>Je vais ___ une pomme.</i> (<i>manger</i> ou <i>mangé</i> ?)</p><ol><li>J’essaie <i>vendre</i> : <i>Je vais vendre une pomme.</i> Ça marche.</li><li>J’essaie <i>vendu</i> : <i>Je vais vendu une pomme.</i> Ça ne marche pas.</li><li><i>vendre</i> marche → <span class="etiq c1">infinitif</span> : j’écris <i>manger</i>.</li></ol></div></div>',
+      cours: '<p>Beaucoup de verbes finissent par le son [e] :</p><p class="ex-ligne"><i>chant<b>er</b>, chant<b>é</b>, chant<b>ez</b></i></p><p>On les entend pareil, mais ils ne s’écrivent pas pareil.</p><div class="cle-box"><p class="cle">Pour choisir, je <b>remplace</b> par <i>vendre</i> ou par <i>vendu</i>.</p><p class="ex-ligne"><span class="sl sl1"><i>vendre</i></span> → infinitif : <span class="sl sl1"><b>-er</b></span> · <span class="sl sl2"><i>vendu</i></span> → participe passé : <span class="sl sl2"><b>-é</b></span></p><div class="ex-resolu"><p><b>Exemple.</b> <i>Je vais ___ une pomme.</i> (<i>manger</i> ou <i>mangé</i> ?)</p><ol><li>J’essaie <span class="sl sl1"><i>vendre</i></span> : <i>Je vais vendre une pomme.</i> → Ça marche.</li><li>J’essaie <span class="sl sl2"><i>vendu</i></span> : <i>Je vais vendu une pomme.</i> → Ça ne marche pas.</li><li><span class="sl sl1"><i>vendre</i></span> marche → infinitif : j’écris <span class="sl sl1"><i>mang<b>er</b></i></span>.</li></ol></div></div>',
       items: [
         ['<i>J’ai ___ mes devoirs.</i> On essaie : <i>J’ai vendre</i> ne va pas ; <i>J’ai vendu</i> va. Donc :', 'terminé', '<i>vendu</i> marche : participe passé en <i>-é</i>.', ['terminer', 'terminé'], 'fin-e'],
         ['<i>Il faut ___ la table.</i> On essaie : <i>Il faut vendre</i> va ; <i>Il faut vendu</i> ne va pas. Donc :', 'ranger', '<i>vendre</i> marche : infinitif en <i>-er</i>.', ['ranger', 'rangé'], 'fin-e'],
@@ -1234,7 +1234,7 @@ NPARC.n6 = {
           { p: 'Les enfants sont ___ tard.', o: ['rentrer', 'rentrés'], r: 'rentrés', essais: ['vendre', 'vendus'], x: '<i>Les enfants sont vendus</i> se dit (même si c’est étrange) ; <i>sont vendre</i>, non : participe passé, accordé avec <i>les enfants</i>.' }
         ] }
     ],
-    retenir: '<p>Pour choisir entre <i>-er</i> et <i>-é</i>, on <em class="fx">remplace par un verbe du 3ᵉ groupe</em>, comme <i>vendre</i>.</p><ul><li>On peut dire <i>vendre</i> : infinitif en <b>-er</b> (<i>Je vais <b>manger</b></i>). C’est le cas après une préposition (<i>à, de, pour, sans</i>) et après un autre verbe (<i>il faut, je dois, je vais</i>).</li><li>On peut dire <i>vendu</i> : participe passé en <b>-é</b>, qui s’accorde selon les règles (<i>Elles sont <b>rentrées</b></i>).</li><li>Avec <i>vous</i> : <b>-ez</b> (<i>vous mangez</i>). À l’imparfait : <b>-ait</b> (<i>il mangeait</i>).</li></ul><p>Certains noms et verbes se prononcent pareil : <i>un <b>travail</b> / il <b>travaille</b></i>, <i>le <b>réveil</b> / je me <b>réveille</b></i>. Le nom suit un <em class="fx">déterminant</em> ; le verbe suit un <em class="fx">sujet</em>.</p>',
+    retenir: '<p>Pour choisir entre <span class="sl sl1"><b>-er</b></span> et <span class="sl sl2"><b>-é</b></span>, on <em class="fx">remplace par un verbe du 3ᵉ groupe</em>, comme <i>vendre</i>.</p><ul><li>On peut dire <span class="sl sl1"><i>vendre</i></span> : infinitif en <span class="sl sl1"><b>-er</b></span> (<i>Je vais mang<b>er</b></i>). C’est le cas après une préposition (<i>à, de, pour, sans</i>) et après un autre verbe (<i>il faut, je dois, je vais</i>).</li><li>On peut dire <span class="sl sl2"><i>vendu</i></span> : participe passé en <span class="sl sl2"><b>-é</b></span>, qui s’accorde selon les règles (<i>Elles sont rentr<b>ées</b></i>).</li></ul><div class="cle-sous prec"><span class="prec-l">Précision</span><ul class="fl-puces"><li>Avec <i>vous</i> : <b>-ez</b> (<i>vous mang<b>ez</b></i>).</li><li>À l’imparfait : <b>-ait</b> (<i>il mange<b>ait</b></i>).</li></ul></div><p>Certains noms et verbes se prononcent pareil : <i>un <b>travail</b> / il <b>travaille</b></i>, <i>le <b>réveil</b> / je me <b>réveille</b></i>. Le nom suit un <em class="fx">déterminant</em> ; le verbe suit un <em class="fx">sujet</em>.</p>',
     exos: [
       { kind: 'choice', titre: 'Choisir la terminaison', consigne: 'Remplace dans ta tête, puis choisis.',
         items: [
@@ -1255,7 +1255,7 @@ NPARC.n6 = {
   ADD.L.push({
     id: '6-L1', titre: 'Former les mots ; l’étymologie', sub: 'Décomposer un mot en préfixe, radical et suffixe ; deviner le sens grâce aux racines grecques et latines.', notions: ['L01', 'L03'],
     bases: {
-      cours: '<div class="cle-box"><p class="cle">Beaucoup de mots sont faits de <b>morceaux</b> : un <b>préfixe</b>, un <b>radical</b>, un <b>suffixe</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>incroyable</i></p><ol><li>Je cherche un mot connu dedans : <i>croire</i>, radical <i>croy-</i>.</li><li>Devant, il y a <i>in-</i> : il veut dire <em class="fx">« pas »</em>. C’est un <b>préfixe</b>.</li><li>Derrière, il y a <i>-able</i> : « que l’on peut ». C’est un <b>suffixe</b>.</li><li><i>incroyable</i> = que l’on ne peut pas croire.</li></ol></div><div class="cle-sous apres-pas" hidden><i>in-</i> <span class="etiq c1">préfixe</span> + <i>croy-</i> <span class="etiq c2">radical</span> + <i>-able</i> <span class="etiq c3">suffixe</span></div></div>',
+      cours: '<div class="cle-box"><p class="cle">Beaucoup de mots sont faits de <b>morceaux</b> : un <span class="etiq c1">préfixe</span>, un <span class="etiq c2">radical</span>, un <span class="etiq c3">suffixe</span>.</p><div class="ex-resolu"><p><b>Exemple.</b> <span class="mots"><span class="sl sl1">in</span><span class="sl sl2">croy</span><span class="sl sl3">able</span></span></p><ol><li>Je cherche un mot connu dedans : <i>croire</i>, <span class="etiq c2">radical</span> <span class="sl sl2">croy-</span>.</li><li>Devant, il y a <span class="sl sl1">in-</span> : il veut dire <em class="fx">« pas »</em>. C’est un <span class="etiq c1">préfixe</span>.</li><li>Derrière, il y a <span class="sl sl3">-able</span> : « que l’on peut ». C’est un <span class="etiq c3">suffixe</span>.</li><li><i>incroyable</i> = que l’on ne peut pas croire.</li></ol></div><div class="cle-sous apres-pas" hidden><p class="ex-etq"><span class="mot"><span class="sl sl1">in-</span><span class="fl f1">↓</span><span class="etiq c1">préfixe</span></span><span class="mot plus">+</span><span class="mot"><span class="sl sl2">croy-</span><span class="fl f2">↓</span><span class="etiq c2">radical</span></span><span class="mot plus">+</span><span class="mot"><span class="sl sl3">-able</span><span class="fl f3">↓</span><span class="etiq c3">suffixe</span></span></p></div></div>',
       items: [
         ['Dans <i>refaire</i>, quel morceau veut dire « encore une fois » ?', 're-', '<i>re-</i> est un préfixe : <i>refaire</i>, c’est faire encore une fois.', ['re-', 'faire'], 'formation'],
         ['Quel mot appartient à la famille de <i>dent</i> ?', 'dentiste', '<i>dentiste</i> contient le radical <i>dent</i> ; <i>danse</i> se prononce presque pareil, mais n’a rien à voir.', ['dentiste', 'danse'], 'formation'],
@@ -1300,7 +1300,7 @@ NPARC.n6 = {
           { p: 'Rendre plus court :', r: 'raccourcir', x: 'Préfixe <i>r(a)-</i> et suffixe <i>-ir</i> autour de <i>court</i>.' }
         ] }
     ],
-    retenir: '<p>Un <b>mot simple</b> ne se décompose pas (<i>terre</i>). Un <b>mot dérivé</b> ajoute au <b>radical</b> un <em class="fx">préfixe avant</em> et un <em class="fx">suffixe après</em> : <i><b>dé</b>coll<b>age</b></i>. Un <b>mot composé</b> réunit plusieurs mots : <i>porte-monnaie</i>, <i>pomme de terre</i>.</p><ul><li>Préfixes fréquents : <i>re-</i> (de nouveau), <i>dé-, in-, im-</i> (le contraire), <i>pré-</i> (avant).</li><li>Suffixes fréquents : <i>-age, -ment</i> (l’action), <i>-ier, -iste</i> (le métier), <i>-able, -ible</i> (la possibilité).</li><li><b>Racines grecques et latines</b> : <i>géo</i> (terre), <i>graph</i> (écrire), <i>phone</i> (voix), <i>bio</i> (vie), <i>hydr</i> et <i>aqua</i> (eau).</li></ul>',
+    retenir: '<ul class="fl-puces"><li><b class="notion">Mot simple</b> : il ne se décompose pas (<i>terre</i>).</li><li><b class="notion">Mot dérivé</b> : il ajoute au <span class="sl sl2">radical</span> un <span class="sl sl1">préfixe</span> avant et un <span class="sl sl3">suffixe</span> après : <span class="mots"><span class="sl sl1">dé</span><span class="sl sl2">coll</span><span class="sl sl3">age</span></span>.</li><li><b class="notion">Mot composé</b> : il réunit plusieurs mots (<i>porte-monnaie</i>, <i>pomme de terre</i>).</li></ul><ul><li>Préfixes fréquents : <i>re-</i> (de nouveau), <i>dé-, in-, im-</i> (le contraire), <i>pré-</i> (avant).</li><li>Suffixes fréquents : <i>-age, -ment</i> (l’action), <i>-ier, -iste</i> (le métier), <i>-able, -ible</i> (la possibilité).</li><li><b>Racines grecques et latines</b> : <i>géo</i> (terre), <i>graph</i> (écrire), <i>phone</i> (voix), <i>bio</i> (vie), <i>hydr</i> et <i>aqua</i> (eau).</li></ul>',
     exos: [
       { kind: 'choice', titre: 'Deviner le sens', consigne: 'Aide-toi des préfixes, des suffixes et des racines.',
         items: [
@@ -1317,7 +1317,7 @@ NPARC.n6 = {
   }, {
     id: '6-L3', titre: 'Expressions et vocabulaire', sub: 'Comprendre une expression figée par l’ensemble, pas mot à mot ; choisir le mot le plus précis.', notions: ['L11', 'L16'],
     bases: {
-      cours: '<div class="cle-box"><p class="cle">Une <b>expression</b> a un sens <b>tous ensemble</b> : il ne faut pas la comprendre mot à mot.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Il pleut des cordes.</i></p><ol><li>Mot à mot : des cordes tombent du ciel. C’est impossible.</li><li>Je cherche le sens <em class="fx">de toute l’expression</em> : il pleut très fort.</li></ol></div></div><div class="cle-box"><p class="cle">Pour bien écrire, je choisis le <b>mot précis</b>.</p><p class="ex-ligne"><i>dire</i> → <span class="etiq c1">mot général</span> · <i>crier, chuchoter, répondre</i> → <span class="etiq c2">mots précis</span></p></div>',
+      cours: '<div class="cle-box"><p class="cle">Une <b>expression</b> se comprend <b>en entier</b> : son sens vient de l’ensemble des mots, il ne faut pas la comprendre mot à mot.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Il pleut des cordes.</i></p><ol><li>Mot à mot : des cordes tombent du ciel. C’est impossible.</li><li>Je cherche le sens <em class="fx">de toute l’expression</em> : il pleut très fort.</li></ol></div></div><div class="cle-box"><p class="cle">Pour bien écrire, je choisis le <b>mot précis</b>.</p><p class="ex-ligne"><i>dire</i> → <span class="etiq c1">mot général</span> · <i>crier, chuchoter, répondre</i> → <span class="etiq c2">mots précis</span></p></div>',
       items: [
         ['<i>Avoir un chat dans la gorge</i> veut dire :', 'avoir la voix enrouée', 'On ne peut plus parler normalement, comme si quelque chose bloquait la gorge.', ['avoir un animal', 'avoir la voix enrouée'], 'expressions'],
         ['<i>Donner sa langue au chat</i> veut dire :', 'renoncer à trouver la réponse', 'On abandonne la devinette.', ['renoncer à trouver la réponse', 'donner à manger au chat'], 'expressions'],
@@ -9182,7 +9182,7 @@ NPARC.n0 = {
           { p: 'Celle du grand frère Félix a été faite sur mesure[,/] chez le maréchal-ferrant[,/] avec du fer[.] Poil de Carotte a fait la sienne tout seul[,/] avec du bois[.]', x: 'Renard détache par des virgules les précisions (où ? avec quoi ?) ; sans elles, la phrase reste juste. Il faut surtout le point entre les deux phrases. Jules Renard, « La Pioche ».' }
         ] }
     ],
-    retenir: '<p>Une <b>phrase</b> commence par une majuscule et se termine par un point : <b>.</b> pour dire, <b>?</b> pour demander, <b>!</b> pour s’exclamer ou ordonner.</p><ul><li><em class="fx">Une idée, une phrase</em> : quand j’écris « et… et… et… », je coupe et je mets des points.</li><li>La <b>virgule</b> sépare les éléments d’une <b>énumération</b> : <i>du pain, des œufs, du lait et des pommes</i>. Pas de virgule devant le dernier <i>et</i>.</li><li>La <b>virgule</b> sépare deux propositions <b>juxtaposées</b> qui vont ensemble : <i>Il pleut, je prends mon parapluie.</i></li><li>Pour vérifier, je <b>relis à voix haute</b> : au point, la voix descend et je fais une grande pause ; à la virgule, une petite pause.</li></ul>',
+    retenir: '<p>Une <b>phrase</b> commence par une majuscule et se termine par un point :</p><ul class="ponct-l"><li><b class="sig">.</b> pour dire</li><li><b class="sig">?</b> pour demander</li><li><b class="sig">!</b> pour s’exclamer ou ordonner</li></ul><ul><li><em class="fx">Une idée, une phrase</em> : quand j’écris « et… et… et… », je coupe et je mets des points.</li><li>La <b>virgule</b> sépare les éléments d’une <b>énumération</b> : <i>du pain, des œufs, du lait et des pommes</i>. Pas de virgule devant le dernier <i>et</i>.</li><li>La <b>virgule</b> sépare deux propositions <b>juxtaposées</b> qui vont ensemble : <i>Il pleut, je prends mon parapluie.</i></li><li>Pour vérifier, je <b>relis à voix haute</b> : au point, la voix descend et je fais une grande pause ; à la virgule, une petite pause.</li></ul>',
     exos: [
       { kind: 'choice', titre: 'Bien ponctué ?', consigne: 'Choisis la bonne réponse.',
         items: [
@@ -12734,36 +12734,36 @@ window.DIAG_VAR = {
     "titre": "Dans le texte",
     "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
     "options": [
-     "indicatif",
+     "futur",
      "conditionnel",
-     "subjonctif"
+     "imparfait"
     ],
     "items": [
      [
-      "<i>Il vint à elle une pauvre femme qui la <b>pria</b> de lui donner à boire.</i>",
-      "indicatif",
-      "Un fait raconté : passé simple de l’indicatif.",
+      "<i>Un jour qu’elle <b>était</b> à cette fontaine…</i>",
+      "imparfait",
+      "Terminaison <i>-ait</i> : imparfait. Il décrit le cadre de l’histoire.",
       null,
       "cond-forme"
      ],
      [
       "<i>…pour voir jusqu’où <b>irait</b> l’honnêteté de cette jeune fille.</i>",
       "conditionnel",
-      "Terminaison <i>-rait</i> : conditionnel. Il dit ce qui pourrait arriver ensuite.",
+      "Radical du futur <i>ir-</i> + terminaison de l’imparfait <i>-ait</i> : conditionnel. Il dit ce qui pourrait arriver ensuite.",
       null,
       "cond-forme"
      ],
      [
-      "<i>…afin qu’elle <b>bût</b> plus aisément.</i>",
-      "subjonctif",
-      "Après <i>afin que</i> : subjonctif (ici imparfait du subjonctif).",
+      "<i>…il vous <b>sortira</b> de la bouche ou une fleur, ou une pierre précieuse.</i>",
+      "futur",
+      "Terminaison <i>-ra</i> : futur. Avec <i>nous</i>, on dirait <i>nous sortirons</i>, pas <i>nous sortirions</i>.",
       null,
       "cond-forme"
      ],
      [
       "<i>À chaque parole que vous <b>direz</b>…</i>",
-      "indicatif",
-      "Terminaison <i>-rez</i> : futur de l’indicatif, pas conditionnel (<i>-riez</i>).",
+      "futur",
+      "Terminaison <i>-rez</i> : futur, pas conditionnel (<i>-riez</i>).",
       null,
       "cond-forme"
      ]
@@ -12778,17 +12778,17 @@ window.DIAG_VAR = {
     "err": "imperatif-forme",
     "items": [
      {
-      "p": "<i>Une pauvre femme la pria de lui donner à boire.</i> → « …",
+      "p": "<i>Une pauvre femme la pria de lui donner à boire.</i> → Une pauvre femme lui dit : « …",
       "r": "Donnez-moi à boire.|Donnez-moi à boire, s’il vous plait.|Donne-moi à boire.",
       "x": "Une prière directe : impératif, sans sujet."
      },
      {
-      "p": "<i>Sa mère lui dit de rentrer vite.</i> → « …",
+      "p": "<i>Sa mère lui dit de rentrer vite.</i> → Sa mère lui dit : « …",
       "r": "Rentrez vite !|Rentre vite !|Rentrez vite.|Rentre vite.",
       "x": "Impératif : <i>rentre</i> ou <i>rentrez</i>."
      },
      {
-      "p": "<i>La fée lui demanda d’écouter.</i> → « …",
+      "p": "<i>La fée lui demanda d’écouter.</i> → La fée lui demande : « …",
       "r": "Écoutez !|Écoute !|Écoutez.|Écoute.",
       "x": "Verbe en <i>-er</i> : <i>écoute</i>, sans <i>-s</i>."
      }
@@ -12862,7 +12862,7 @@ window.DIAG_VAR = {
     "options": [
      "passé simple",
      "imparfait",
-     "plus-que-parfait"
+     "présent"
     ],
     "items": [
      [
@@ -12880,9 +12880,9 @@ window.DIAG_VAR = {
       "ps-imparfait"
      ],
      [
-      "<i>C’était une fée qui <b>avait pris</b> la forme d’une pauvre femme.</i>",
-      "plus-que-parfait",
-      "Auxiliaire à l’imparfait + participe passé : une action antérieure.",
+      "<i>« Je vous <b>donne</b> pour don… », poursuivit la fée.</i>",
+      "présent",
+      "Dans les paroles de la fée : présent, le moment où elle parle.",
       null,
       "ps-imparfait"
      ],
@@ -13238,7 +13238,7 @@ window.DIAG_VAR = {
     "options": null,
     "items": [
      [
-      "<i>ses longs poils blancs qui lui ___ une houppelande</i>",
+      "<i>Ses longs poils blancs qui lui ___ une houppelande !</i>",
       "faisaient",
       "<i>qui</i> reprend <i>ses longs poils</i> : pluriel.",
       [
@@ -13372,7 +13372,7 @@ window.DIAG_VAR = {
     "options": null,
     "items": [
      [
-      "<i>un clos ___ d’aubépines</i>",
+      "<i>Un clos ___ d’aubépines…</i>",
       "entouré",
       "Le participe s’accorde avec <i>clos</i> : masculin singulier.",
       [
@@ -13508,7 +13508,7 @@ window.DIAG_VAR = {
     "options": null,
     "items": [
      [
-      "<i>Se trouva fort dépourvue / ___ la bise fut venue</i>",
+      "<i>Se trouva fort dépourvue / ___ la bise fut venue…</i>",
       "Quand",
       "Il indique le moment : <i>lorsque</i>.",
       [
@@ -13519,7 +13519,7 @@ window.DIAG_VAR = {
       "homo-a"
      ],
      [
-      "<i>Elle alla crier famine / Chez la fourmi, ___ voisine</i>",
+      "<i>Elle alla crier famine / Chez la fourmi, ___ voisine…</i>",
       "sa",
       "La voisine de la cigale : déterminant possessif.",
       [
@@ -13644,7 +13644,7 @@ window.DIAG_VAR = {
     "options": null,
     "items": [
      [
-      "<i>La cigale, ayant ___ / Tout l’été</i>",
+      "<i>La cigale, ayant ___ / Tout l’été…</i>",
       "chanté",
       "On peut dire <i>ayant vendu</i> : participe passé.",
       [
@@ -13654,7 +13654,7 @@ window.DIAG_VAR = {
       "fin-e"
      ],
      [
-      "<i>La priant de lui ___ / Quelque grain</i>",
+      "<i>La priant de lui ___ / Quelque grain…</i>",
       "prêter",
       "On peut dire <i>de lui vendre</i> : infinitif.",
       [
@@ -17385,7 +17385,7 @@ window.DIAG_VAR = {
       "pp-avoir-cod"
      ],
      [
-      "<i>sous de vieilles loques de toile ___</i>",
+      "<i>Sous de vieilles loques de toile ___</i>",
       "trouées",
       "Ce sont les loques qui sont trouées : féminin pluriel. Dans un GN long, on cherche le nom noyau.",
       [
@@ -17396,7 +17396,7 @@ window.DIAG_VAR = {
       "pp-avoir-cod"
      ],
      [
-      "<i>ce petit être pas plus gros qu’un oiseau, tremblant, effarouché et frissonnant, ___ le premier</i>",
+      "<i>Ce petit être pas plus gros qu’un oiseau, tremblant, effarouché et frissonnant, ___ le premier…</i>",
       "éveillé",
       "Tous ces mots se rapportent à <i>être</i>, masculin singulier.",
       [
@@ -17530,7 +17530,7 @@ window.DIAG_VAR = {
       "homo-rares"
      ],
      [
-      "<i>en déposant sur le comptoir ___ marchand</i>",
+      "<i>En déposant sur le comptoir ___ marchand…</i>",
       "du",
       "C’est <i>de</i> + <i>le</i> : le comptoir de le marchand. Pas d’accent.",
       [
@@ -19376,7 +19376,7 @@ window.DIAG_VAR = {
     "options": null,
     "items": [
      [
-      "<i>tous ces enfants dont pas un seul ne ___</i>",
+      "<i>Tous ces enfants dont pas un seul ne ___</i>",
       "rit",
       "Le sujet est <i>pas un seul</i> : singulier, même si on parle de tous les enfants.",
       [
@@ -19386,7 +19386,7 @@ window.DIAG_VAR = {
       "accord-apposition"
      ],
      [
-      "<i>une machine sombre, Monstre hideux qui ___ on ne sait quoi</i>",
+      "<i>Une machine sombre, Monstre hideux qui ___ on ne sait quoi…</i>",
       "mâche",
       "L’antécédent de <i>qui</i> est <i>monstre</i> : singulier.",
       [
@@ -19510,7 +19510,7 @@ window.DIAG_VAR = {
     "options": null,
     "items": [
      [
-      "<i>une palissade, ___ mur de grosses planches</i>",
+      "<i>Une palissade, ___ mur de grosses planches…</i>",
       "quelque",
       "Déterminant devant un nom : <i>quelque</i> = un certain mur, une sorte de mur.",
       [
@@ -19520,7 +19520,7 @@ window.DIAG_VAR = {
       "homo-rares"
      ],
      [
-      "<i>sans qu’il comprît ___ comment ils brulaient si haut</i>",
+      "<i>Sans qu’il comprît ___ comment ils brulaient si haut…</i>",
       "davantage",
       "<i>davantage</i> en un mot = plus. <i>d’avantage</i> voudrait dire « de bénéfice ».",
       [
@@ -20590,7 +20590,7 @@ window.DIAG_VAR = {
     "options": null,
     "items": [
      [
-      "<i>___ petite chèvre de M. Seguin</i>",
+      "<i>___ petite chèvre de M. Seguin…</i>",
       "la",
       "<i>chèvre</i> est féminin : <i>la</i> chèvre.",
       [
@@ -20725,7 +20725,7 @@ window.DIAG_VAR = {
     "options": null,
     "items": [
      [
-      "<i>ses yeux ___</i>",
+      "<i>Ses yeux ___</i>",
       "doux",
       "<i>yeux</i> est masculin pluriel. <i>doux</i> finit déjà par <i>x</i> : il ne change pas.",
       [
@@ -20735,7 +20735,7 @@ window.DIAG_VAR = {
       "gn-accord"
      ],
      [
-      "<i>ses sabots noirs et ___</i>",
+      "<i>Ses sabots noirs et ___</i>",
       "luisants",
       "<i>sabots</i> est masculin pluriel : <i>luisants</i>, avec un <i>s</i>.",
       [
@@ -20745,7 +20745,7 @@ window.DIAG_VAR = {
       "gn-accord"
      ],
      [
-      "<i>ses cornes ___</i>",
+      "<i>Ses cornes ___</i>",
       "zébrées",
       "<i>cornes</i> est féminin pluriel : <i>-ées</i>.",
       [
@@ -20755,7 +20755,7 @@ window.DIAG_VAR = {
       "gn-accord"
      ],
      [
-      "<i>ses longs poils ___</i>",
+      "<i>Ses longs poils ___</i>",
       "blancs",
       "<i>poils</i> est masculin pluriel : <i>blancs</i>.",
       [
@@ -20860,7 +20860,7 @@ window.DIAG_VAR = {
     "options": null,
     "items": [
      [
-      "<i>La cigale, ayant chanté tout ___ été</i>",
+      "<i>La cigale, ayant chanté tout ___ été…</i>",
       "l’",
       "<i>été</i> commence par une voyelle : <i>le</i> devient <i>l’</i>.",
       [
@@ -20870,7 +20870,7 @@ window.DIAG_VAR = {
       "liaison-elision"
      ],
      [
-      "<i>Je vous paierai avant ___ aout</i>",
+      "<i>Je vous paierai avant ___ aout…</i>",
       "l’",
       "<i>aout</i> commence par une voyelle : <i>l’aout</i>.",
       [
@@ -20880,7 +20880,7 @@ window.DIAG_VAR = {
       "liaison-elision"
      ],
      [
-      "<i>Je vous paierai, foi ___ animal</i>",
+      "<i>Je vous paierai, foi ___ animal…</i>",
       "d’",
       "Devant une voyelle, <i>de</i> devient <i>d’</i>.",
       [
@@ -22350,14 +22350,14 @@ window.DIAG_VAR = {
       "homo-a"
      ],
      [
-      "<i>dit madame Lepic ___ l’ainé de ses trois enfants</i>",
+      "<i>Dit madame Lepic ___ l’ainé de ses trois enfants…</i>",
       "à",
       "On ne peut pas dire <i>avait</i> : c’est la préposition <i>à</i>, avec un accent.",
       null,
       "homo-a"
      ],
      [
-      "<i>parce qu’il ___ les cheveux roux</i>",
+      "<i>Parce qu’il ___ les cheveux roux…</i>",
       "a",
       "On peut dire : il <b>avait</b> les cheveux roux.",
       null,
@@ -22475,14 +22475,14 @@ window.DIAG_VAR = {
       "homo-et"
      ],
      [
-      "<i>garçon pâle, indolent ___ poltron</i>",
+      "<i>Garçon pâle, indolent ___ poltron…</i>",
       "et",
       "On peut dire <i>et puis</i> : il relie deux mots.",
       null,
       "homo-et"
      ],
      [
-      "<i>il a les cheveux roux ___ la peau tachée</i>",
+      "<i>Il a les cheveux roux ___ la peau tachée…</i>",
       "et",
       "On peut dire <i>et puis</i> : il relie deux groupes.",
       null,
@@ -23114,7 +23114,7 @@ window.DIAG_VAR = {
     "options": null,
     "items": [
      [
-      "<i>avec ___ yeux doux</i>",
+      "<i>Avec ___ yeux doux…</i>",
       "ses",
       "<i>yeux</i> est au pluriel : <i>ses</i>.",
       [
@@ -23124,7 +23124,7 @@ window.DIAG_VAR = {
       "determinant"
      ],
      [
-      "<i>___ barbiche de sous-officier</i>",
+      "<i>___ barbiche de sous-officier…</i>",
       "sa",
       "<i>barbiche</i> est féminin singulier : <i>sa</i>.",
       [
@@ -23248,7 +23248,7 @@ window.DIAG_VAR = {
     "options": null,
     "items": [
      [
-      "<i>ses cornes ___</i>",
+      "<i>Ses cornes ___</i>",
       "zébrées",
       "<i>cornes</i> est féminin pluriel : <i>-e</i> et <i>-s</i>.",
       [
@@ -23258,7 +23258,7 @@ window.DIAG_VAR = {
       "gn-accord"
      ],
      [
-      "<i>ses sabots noirs et ___</i>",
+      "<i>Ses sabots noirs et ___</i>",
       "luisants",
       "<i>sabots</i> est masculin pluriel : <i>-s</i>.",
       [
@@ -23268,7 +23268,7 @@ window.DIAG_VAR = {
       "gn-accord"
      ],
      [
-      "<i>ses longs poils ___</i>",
+      "<i>Ses longs poils ___</i>",
       "blancs",
       "<i>poils</i> est au pluriel : <i>-s</i>.",
       [
@@ -23278,7 +23278,7 @@ window.DIAG_VAR = {
       "gn-accord"
      ],
      [
-      "<i>la ___ chèvre de M. Seguin</i>",
+      "<i>La ___ chèvre de M. Seguin…</i>",
       "petite",
       "<i>chèvre</i> est féminin : <i>-e</i>.",
       [
@@ -23998,7 +23998,7 @@ window.DIAG_VAR = {
 ],
 "6-G2": [
 [
-"<i>ses longs poils blancs qui lui ___ une houppelande</i>",
+"<i>Ses longs poils blancs qui lui ___ une houppelande !</i>",
 [
 "faisais",
 "faisait",
@@ -24119,7 +24119,7 @@ window.DIAG_VAR = {
 ],
 "6-H1": [
 [
-"<i>Elle alla crier famine / Chez la fourmi, ___ voisine</i>",
+"<i>Elle alla crier famine / Chez la fourmi, ___ voisine…</i>",
 [
 "sa",
 "ses",
@@ -24166,7 +24166,7 @@ window.DIAG_VAR = {
 ],
 "6-H2": [
 [
-"<i>La cigale, ayant ___ / Tout l’été</i>",
+"<i>La cigale, ayant ___ / Tout l’été…</i>",
 [
 "chantait",
 "chanté",
@@ -24842,7 +24842,7 @@ window.DIAG_VAR = {
 "rendue"
 ],
 [
-"<i>ce petit être pas plus gros qu’un oiseau, tremblant, effarouché et frissonnant, ___ le premier</i>",
+"<i>Ce petit être pas plus gros qu’un oiseau, tremblant, effarouché et frissonnant, ___ le premier…</i>",
 [
 "éveiller",
 "éveillé",
@@ -24889,7 +24889,7 @@ window.DIAG_VAR = {
 "dû"
 ],
 [
-"<i>en déposant sur le comptoir ___ marchand</i>",
+"<i>En déposant sur le comptoir ___ marchand…</i>",
 [
 "du",
 "dut",
@@ -25309,7 +25309,7 @@ window.DIAG_VAR = {
 ],
 "3-G3": [
 [
-"<i>tous ces enfants dont pas un seul ne ___</i>",
+"<i>Tous ces enfants dont pas un seul ne ___</i>",
 [
 "rit",
 "ris",
@@ -25318,7 +25318,7 @@ window.DIAG_VAR = {
 "rit"
 ],
 [
-"<i>une machine sombre, Monstre hideux qui ___ on ne sait quoi</i>",
+"<i>Une machine sombre, Monstre hideux qui ___ on ne sait quoi…</i>",
 [
 "mâche",
 "mâchent",
@@ -25365,7 +25365,7 @@ window.DIAG_VAR = {
 ],
 "3-H1": [
 [
-"<i>une palissade, ___ mur de grosses planches</i>",
+"<i>Une palissade, ___ mur de grosses planches…</i>",
 [
 "quelque",
 "quelques",
@@ -25642,7 +25642,7 @@ window.DIAG_VAR = {
 ],
 "F-A1-4": [
 [
-"<i>___ petite chèvre de M. Seguin</i>",
+"<i>___ petite chèvre de M. Seguin…</i>",
 [
 "la",
 "les",
@@ -25671,7 +25671,7 @@ window.DIAG_VAR = {
 ],
 "F-A1-5": [
 [
-"<i>ses yeux ___</i>",
+"<i>Ses yeux ___</i>",
 [
 "doux",
 "douces",
@@ -25680,7 +25680,7 @@ window.DIAG_VAR = {
 "doux"
 ],
 [
-"<i>ses sabots noirs et ___</i>",
+"<i>Ses sabots noirs et ___</i>",
 [
 "luisant",
 "luisants",
@@ -25689,7 +25689,7 @@ window.DIAG_VAR = {
 "luisants"
 ],
 [
-"<i>ses cornes ___</i>",
+"<i>Ses cornes ___</i>",
 [
 "zébré",
 "zébrés",
@@ -25727,7 +25727,7 @@ window.DIAG_VAR = {
 ],
 "F-A1-6": [
 [
-"<i>La cigale, ayant chanté tout ___ été</i>",
+"<i>La cigale, ayant chanté tout ___ été…</i>",
 [
 "la",
 "l’",
@@ -25736,7 +25736,7 @@ window.DIAG_VAR = {
 "l’"
 ],
 [
-"<i>Je vous paierai avant ___ aout</i>",
+"<i>Je vous paierai avant ___ aout…</i>",
 [
 "la",
 "l’",
@@ -25745,7 +25745,7 @@ window.DIAG_VAR = {
 "l’"
 ],
 [
-"<i>Je vous paierai, foi ___ animal</i>",
+"<i>Je vous paierai, foi ___ animal…</i>",
 [
 "du",
 "d’",
@@ -33276,7 +33276,7 @@ const LABO = (function () {
   const { DOM, ERR } = window.LABO_BILANS;
   const nb0 = s => String(s == null ? '' : s).replace(/ ([:;!?])/g, ' $1');
   /* phrase citée entière (majuscule … point) : classe phr, surlignée dans les questions (p.q) */
-  const nb = s => nb0(s).replace(/<i>([A-ZÀÂÉÈÊÎÔÛÇ«](?:(?!<\/i>).)*?[.!?…])<\/i>/g, '<i class="phr">$1</i>');
+  const nb = s => nb0(s).replace(/<i>([A-ZÀÂÉÈÊÎÔÛÇ«…_—](?:(?!<\/i>).)*?[.!?…»_])<\/i>/g, '<i class="phr">$1</i>');
   const fmt = s => nb(String(s).replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>'));
   const plain = s => String(s).replace(/<[^>]+>/g, '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
   /* point après une réponse citée, sauf si elle finit déjà par une ponctuation (« … sur la table.. », Augustin 07/12/2026) */
@@ -33588,7 +33588,7 @@ const LABO = (function () {
     /* deux couches pour les classes hétérogènes : reprendre les bases du cycle 3 / aller plus loin */
     const role = r && r[s.id];
     const bases = s.bases ? `<details class="card n-couche n-bases"${ch === 'bases' ? ' open' : ''}><summary><b>Je reprends les bases</b><span class="small muted">${ch === 'bases' ? 'ton chemin commence ici' : 'si tu penses en avoir besoin'}</span></summary><div class="exo-h"><span class="no">Connaissances</span><h3>Je relis la leçon</h3></div><div class="cours cours-bases">${EC}${pasAPas(surligner(nb(s.bases.cours)))}</div>${(s.bases.guide || []).map((g, gi) => exo(g, 'bases', 'g' + gi)).join('')}${exo({ kind: 'choice', titre: 'Je vérifie que j’ai compris', info: 'Des questions très simples, une chose à la fois.', items: s.bases.items }, 'bases', 'b0')}</details>` : '';
-    const defi = s.defi ? `<details class="card n-couche n-defi" id="n-defi"${ch === 'defi' ? ' open' + ((P.prog[key(pid, s)] || {}).ctl ? '' : ' hidden') : ''}><summary><b>Défi</b><span class="small muted">${ch === 'defi' ? 'ton chemin${NB}: tu as réussi le contrôle' : 'pour aller plus loin, quand tu as fini'}</span></summary>${s.defi.map((x, xi) => exo(x, 'defi', 'd' + xi)).join('')}</details>` : '';
+    const defi = s.defi ? `<details class="card n-couche n-defi" id="n-defi"${ch === 'defi' ? ' open' + ((P.prog[key(pid, s)] || {}).ctl ? '' : ' hidden') : ''}><summary><b>Défi</b><span class="small muted">${ch === 'defi' ? 'ton chemin${NB}: tu as réussi le contrôle' : 'pour aller plus loin, quand tu as fini'}</span>${infoHTML('Le défi sert à aller plus loin' + NB + ': il ne compte ni dans le score de l’étape ni dans ta note.')}</summary>${s.defi.map((x, xi) => exo(x, 'defi', 'd' + xi)).join('')}</details>` : '';
     const lots = ((s.loin || {}).lots || []).map(id => lotPourNiveau(id, NIVP[pid] || S.niveau) || DECKS.find(d => d.id === id || d.base === id)).filter(Boolean);
     const ap = (AP[pid] || {})[s.id] || {};
     const loin = `<div class="conseils">${['c', 'd'].filter(c => ap[c]).map(c => `<a href="#serie-${pid}-${i}-${c}"><span>Série ${SERIE_T[c][0].toLowerCase()} · ${nItems(ap[c])} questions</span><span class="tag conseil">Approfondissement</span></a>`).join('')}${lots.map(d => `<a href="${LABO.lienLot(d.id)}"><span>${esc(d.nom)}</span><span class="tag conseil">Flashcards</span></a>`).join('')}<a href="#ceintures"><span>Passer la ceinture de ce domaine</span><span class="tag">Ceinture</span></a><a href="#memos"><span>Relire les mémos</span><span class="tag">Mémos</span></a></div>`;
@@ -33639,6 +33639,8 @@ const LABO = (function () {
     else if (e.kind === 'input') items = e.items.map((x, ii) => { const parts = x[0].split('___'), w = Math.max(10, x[1].split('|')[0].length + 3); return it(ii, `<span>${fmt(parts[0])}<input class="blank" style="width:${w}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Réponse ${ii + 1}">${fmt(parts[1] || '')}</span><span class="acts q-acts"><button type="button" class="btn small" data-x="verif">Vérifier</button></span></p><div class="fb" hidden></div>`); }).join('');
     else if (e.kind === 'transformer') items = e.items.map((x, ii) => it(ii, `<span>${fmt(x.p)}</span></p><div class="ligne-rep"><input class="blank long" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Phrase transformée ${ii + 1}"><div class="row acts"><button type="button" class="btn small" data-x="verif">Vérifier</button></div></div><div class="fb" hidden></div>`)).join('');
     else if (e.kind === 'cadre') items = e.items.map((x, ii) => it(ii, `<span class="grps">${grp(x.p.split(' / '), ii)}</span></p><p class="essai" aria-live="polite"></p><div class="row acts"><button type="button" class="btn small" data-x="cadre-ok" disabled>Valider cette phrase</button></div><div class="fb" hidden></div>`)).join('');
+    /* relier (Augustin, 09/12/2026) : phrases à gauche, étiquettes à droite, un trait pour chaque lien ; même correction que etiqueter */
+    else if (e.kind === 'etiqueter' && e.relier) items = e.items.map((x, ii) => it(ii, `</p><div class="rel"><div class="rel-g">${x.g.map((g, gi) => `<button type="button" class="rel-p" data-x="rel-p" data-g="${gi}">${nb(g)}</button>`).join('')}</div><svg class="rel-svg" aria-hidden="true"></svg><div class="rel-l" role="group" aria-label="Étiquettes">${e.labels.map(l => `<button type="button" class="rel-lab" data-x="rel-lab" data-v="${esc(l)}">${nb(l)}</button>`).join('')}</div></div><div class="row acts"><button type="button" class="btn small" data-x="rel-ok">Valider</button></div><div class="fb" hidden></div>`)).join('');
     else if (e.kind === 'etiqueter') items = e.items.map((x, ii) => it(ii, `</p><div class="etq-banc" role="group" aria-label="Étiquettes">${e.labels.map(l => `<button type="button" class="etq-lab" data-x="etq-lab" data-v="${esc(l)}">${nb(l)}</button>`).join('')}</div><div class="etiq">${x.g.map((g, gi) => `<div class="etq"><span>${nb(g)}</span><button type="button" class="etq-slot" data-x="etq-slot" data-g="${gi}" aria-label="Étiquette de « ${esc(plain(g))} »">dépose ici</button></div>`).join('')}</div><div class="row acts"><button type="button" class="btn small" data-x="etq-ok">Valider</button></div><div class="fb" hidden></div>`)).join('');
     else if (e.kind === 'fleche') items = e.items.map((x, ii) => it(ii, `</p><div class="grps fl">${x.g.map((g, gi) => gi === x.pp ? `<span class="grp pp" data-g="${gi}">…</span>` : `<button type="button" class="grp" data-x="fl-cible" data-g="${gi}">${nb(g)}</button>`).join('')}<svg class="fl-svg" aria-hidden="true"></svg></div>${e.pasAccord === false ? '' : `<div class="row"><button type="button" class="btn ghost small" data-x="fl-cible" data-g="-1">Pas d’accord</button></div>`}<div class="opts" hidden>${x.o.map(o => `<button type="button" class="opt" data-x="fl-forme" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><div class="fb" hidden></div>`)).join('');
     else if (e.kind === 'essai') items = e.items.map((x, ii) => { if (x.trous) return it(ii, essaiTrous(x)); const ess = [].concat(x.essais || x.essai || e.essai); return it(ii, `<span class="phr">${fmt(x.p.replace(/___/g, '<span class="trou">___</span>'))}</span></p><div class="row">${x.nous ? `<button type="button" class="btn ghost small" data-x="essai-nous">Essayer avec <i>nous</i></button>` : `<button type="button" class="btn ghost small" data-x="essai" data-w="${esc(ess.join('|'))}" data-i="0">Essayer avec <i>${esc(ess[0])}</i></button>`}</div><p class="essai" aria-live="polite"></p><div class="opts">${x.o.map(o => `<button type="button" class="opt" data-x="choix" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><div class="fb" hidden></div>`); }).join('');
@@ -33762,7 +33764,9 @@ const LABO = (function () {
   const essLib = e => e[2] ? nb(e[2]) : `Essayer avec <i>${esc(e[0])}</i>`;
   function guideHTML(x) {
     const ess = x.essais || [];
-    return `<span class="g-phr"><i class="phr">${fmt(x.p)}</i>${ess.length ? `<button type="button" class="btn small" data-x="g-essai" data-i="0">${essLib(ess[0])}</button>` : ''}</span></p>${ess.length ? `<p class="essai" aria-live="polite"></p>` : ''}
+    /* la question entre parenthèses (« (parti ou parties ?) ») reste hors du surlignage de la phrase (Augustin, 09/12/2026) */
+    const pm = /^(.*?[.!?…])\s+(\([^()]*\))$/.exec(x.p), phr = pm ? pm[1] : x.p, choix = pm ? ` <span class="g-choix">${fmt(pm[2])}</span>` : '';
+    return `<span class="g-phr"><i class="phr">${fmt(phr)}</i>${choix}${ess.length ? `<button type="button" class="btn small" data-x="g-essai" data-i="0">${essLib(ess[0])}</button>` : ''}</span></p>${ess.length ? `<p class="essai" aria-live="polite"></p>` : ''}
       ${x.pas.map((p, j) => `<div class="g-pas" data-j="${j}"${j ? ' hidden' : ''}><p class="g-q"><span class="g-n">${j + 1}</span><span>${nb(p.q)}</span></p>${p.aide ? `<p class="g-aide small"><b>Coup de pouce${NB}:</b> ${nb(p.aide)}</p>` : ''}<div class="opts">${p.o.map(o => `<button type="button" class="opt" data-x="g-rep" data-j="${j}" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><p class="g-fb small" hidden></p></div>`).join('')}<div class="fb" hidden></div>`;
   }
   /* essai à plusieurs trous : pour chaque trou, un bouton Essayer et sa paire d’homophones */
@@ -33961,6 +33965,19 @@ const LABO = (function () {
     slot.dataset.v = v; slot.textContent = v || 'dépose ici'; slot.classList.toggle('plein', !!v);
     const it = slot.closest('.item'), f = it && it.querySelector('.fb'); if (f && !f.classList.contains('ok')) f.hidden = true;
   }
+  /* relier : traits entre chaque phrase et son étiquette (SVG recalculé à chaque lien et au redimensionnement) */
+  function relTracer(item) {
+    const R = item && item.querySelector('.rel'); if (!R || !R.offsetWidth) return;
+    const r = R.getBoundingClientRect(), labs = [...R.querySelectorAll('.rel-lab')];
+    R.querySelector('.rel-svg').innerHTML = [...R.querySelectorAll('.rel-p')].filter(p => p.dataset.v).map(p => {
+      const l = labs.find(z => z.dataset.v === p.dataset.v); if (!l) return '';
+      const a = p.getBoundingClientRect(), c = l.getBoundingClientRect(), x1 = a.right - r.left, y1 = (a.top + a.bottom) / 2 - r.top, x2 = c.left - r.left, y2 = (c.top + c.bottom) / 2 - r.top;
+      const cl = p.classList.contains('ok') ? ' class="ok"' : p.classList.contains('ko') ? ' class="ko"' : '';
+      return `<g${cl}><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><circle cx="${x1}" cy="${y1}" r="4"/><circle cx="${x2}" cy="${y2}" r="4"/></g>`;
+    }).join('');
+  }
+  function relLier(item, p, v) { p.dataset.v = v; p.classList.add('lie'); const f = item.querySelector('.fb'); if (f && !f.classList.contains('ok')) f.hidden = true; relTracer(item); }
+  window.addEventListener('resize', () => document.querySelectorAll('.rel').forEach(R => relTracer(R.closest('.item'))));
   let etqD = null, etqGlisse = false;
   document.addEventListener('pointerdown', ev => {
     const l = ev.target.closest('.etq-lab'); if (!l || l.disabled || ev.button > 0) return;
@@ -34132,6 +34149,21 @@ const LABO = (function () {
     }
     if (a === 'etq-lab') { if (etqGlisse) return; const sel = !b.classList.contains('sel'); item.querySelectorAll('.etq-lab').forEach(l => l.classList.toggle('sel', sel && l === b)); }
     if (a === 'etq-slot') { const l = item.querySelector('.etq-lab.sel'); if (l) { poserEtq(b, l.dataset.v); l.classList.remove('sel'); } else if (b.dataset.v) poserEtq(b, ''); }
+    if (a === 'rel-p' || a === 'rel-lab') {
+      const autre = item.querySelector(a === 'rel-p' ? '.rel-lab.sel' : '.rel-p.sel');
+      if (autre) { const p = a === 'rel-p' ? b : autre, l = a === 'rel-p' ? autre : b; relLier(item, p, l.dataset.v); autre.classList.remove('sel'); }
+      else { const sel = !b.classList.contains('sel'); item.querySelectorAll(a === 'rel-p' ? '.rel-p' : '.rel-lab').forEach(z => z.classList.toggle('sel', sel && z === b)); }
+    }
+    if (a === 'rel-ok') {
+      const ps = [...item.querySelectorAll('.rel-p')];
+      if (ps.some(p => !p.dataset.v)) { fb(item, false, 'Relie d’abord chaque phrase à une étiquette.'); return; }
+      let ok = true;
+      ps.forEach(p => { const bon = p.dataset.v === x.l[+p.dataset.g]; if (!bon) ok = false; p.disabled = true; p.classList.remove('sel'); p.classList.add(bon ? 'ok' : 'ko'); if (!bon) p.insertAdjacentHTML('beforeend', ` <span class="etq-r">→ ${esc(x.l[+p.dataset.g])}</span>`); });
+      item.querySelectorAll('.rel-lab').forEach(l => { l.disabled = true; l.classList.remove('sel'); });
+      b.remove(); relTracer(item);
+      fb(item, ok, `<strong>${ok ? 'Juste.' : 'Pas tout à fait.'}</strong> ${ok ? '' : methode(err)}${x.x || ''}`);
+      noter(t, k, ok, err, x.g.join(' '));
+    }
     if (a === 'etq-ok') {
       const sels = [...item.querySelectorAll('.etq-slot')];
       if (sels.some(s => !s.dataset.v)) { fb(item, false, 'Place d’abord une étiquette sur chaque groupe.'); return; }
@@ -34419,7 +34451,8 @@ const LABO = (function () {
    ==================================================================== */
 (function () {
   const NB = ' ';
-  const prof = () => { try { return !!sessionStorage.getItem('labo.prof'); } catch (e) { return false; } };
+  /* réservé au professeur (09/12/2026) : jamais quand un élève est connecté sur ce navigateur, même si un onglet ouvert depuis l’espace professeur a gardé la session */
+  const prof = () => { try { return !!sessionStorage.getItem('labo.prof') && !localStorage.getItem('labo.compte') && document.documentElement.classList.contains('labo-prof'); } catch (e) { return false; } };
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   /* textes des données : HTML maitrisé (italiques, gras, listes) ; **mot** = mot mis en évidence */
   const fmt = s => String(s == null ? '' : s).replace(/\*\*(.+?)\*\*/g, '<b class="ev">$1</b>').replace(/ ([:;!?»])/g, NB + '$1').replace(/« /g, '«' + NB);
@@ -37732,7 +37765,7 @@ ${champ('bl-old', 'Code actuel')}${champ('bl-pin', 'Nouveau code')}${champ('bl-p
     if (!API) return LABO.start();
     let invite = false; try { invite = sessionStorage.getItem('labo.invite') === '1'; } catch (e) { }
     /* version professeur (08/12/2026) : le professeur connecté à l’espace professeur parcourt le Laboratoire sans compte élève (boutons « Imprimer », fiche.js) */
-    let prof = false; try { prof = !!sessionStorage.getItem('labo.prof'); } catch (e) { }
+    let prof = false; try { prof = !compte && !!sessionStorage.getItem('labo.prof'); } catch (e) { }
     if (prof) document.documentElement.classList.add('labo-prof');
     if (compte || invite || prof) return demarrer();
     const L = lire(KL) || {};
