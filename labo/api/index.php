@@ -271,7 +271,7 @@ function typerLabo(array $l): array {
     foreach (['diag', 'sortie'] as $k) if (array_key_exists($k, $p)) $p[$k] = typerCarte($p[$k], function ($s) { $s = typer($s, ['score', 'total', 'ok', 'n'], ['date']);
       if (isset($s['ver'])) $s['ver'] = is_array($s['ver']) ? array_map(fn($v) => $v ? 1 : 0, array_values($s['ver'])) : []; return $s; });
     if (array_key_exists('err', $p)) $p['err'] = typerCarte($p['err'], fn($s) => typer($s, ['n'], ['d', 'ex']));
-    if (array_key_exists('textes', $p)) $p['textes'] = typerCarte($p['textes'], fn($s) => typer($s, [], ['t', 'q', 'd']));
+    if (array_key_exists('textes', $p)) $p['textes'] = typerCarte($p['textes'], function ($s) { $s = typer($s, [], ['t', 'q', 'd']); if (isset($s['c'])) { $s['c'] = array_values(array_unique(array_filter(array_map('intval', is_array($s['c']) ? array_slice($s['c'], 0, 20) : []), fn($i) => $i >= 0 && $i < 20))); } return $s; });
     foreach (['chrono', 'temps'] as $k) if (array_key_exists($k, $p)) $p[$k] = typerNombres($p[$k]);
     if (array_key_exists('diagH', $p)) $p['diagH'] = typerListe($p['diagH'], fn($h) => typer($h, ['ok', 'n'], ['pid', 'k', 'date']));
     if (array_key_exists('encours', $p)) $p['encours'] = typerCarte($p['encours'], function ($e) { /* progression en cours (07/12/2026) */
@@ -386,7 +386,8 @@ function differences(array $avant, array $apres, string $ts): array {
   foreach ($db as $k => $s) if (json_encode($s) !== json_encode($da[$k] ?? null)) $ev[] = ['ts' => $ts, 't' => 'diagnostic', 'id' => (string) $k, 'date' => is_array($s) ? ($s['date'] ?? '') : ''];
   /* lot C (29/11/2026) : explications écrites en défi (« J’explique »), 500 caractères au plus, lues par l’enseignant dans le journal */
   $xa = objA((($avant['labo'] ?? [])['parcours'] ?? [])['textes'] ?? []); $xb = objA((($apres['labo'] ?? [])['parcours'] ?? [])['textes'] ?? []);
-  foreach ($xb as $k => $s) if (is_array($s) && json_encode($s) !== json_encode($xa[$k] ?? null)) $ev[] = ['ts' => $ts, 't' => 'explique', 'id' => (string) $k, 'txt' => mb_substr((string) ($s['t'] ?? ''), 0, 500), 'q' => mb_substr((string) ($s['q'] ?? ''), 0, 140)];
+  $sansC = fn($s) => is_array($s) ? array_diff_key($s, ['c' => 1]) : $s; /* cocher un critère n'est pas un nouvel envoi (09/12/2026) */
+  foreach ($xb as $k => $s) if (is_array($s) && json_encode($sansC($s)) !== json_encode($sansC($xa[$k] ?? null))) $ev[] = ['ts' => $ts, 't' => 'explique', 'id' => (string) $k, 'txt' => mb_substr((string) ($s['t'] ?? ''), 0, 500), 'q' => mb_substr((string) ($s['q'] ?? ''), 0, 140)];
   /* exercices de grammaire et leçons à venir : { id: { date, ok, n, ... } } */
   foreach (['exercices' => 'exercice', 'lecons' => 'lecon'] as $col => $t) {
     $xa = objA(($avant['labo'] ?? [])[$col] ?? []); $xb = objA(($apres['labo'] ?? [])[$col] ?? []);
@@ -668,9 +669,22 @@ function prof(string $action, array $body): void {
     avecVerrou("$cl-$el", function () use ($cl, $el, $id, $t, $rep) {
       $r = lireJ(recRel($cl, $el)); if (!$r) erreur('Élève sans progression.', 404);
       $g = is_array($r['gammesMot'] ?? null) ? $r['gammesMot'] : [];
-      if ($t === '' && !$rep) unset($g[$id]); else $g[$id] = ['t' => $t, 'd' => date('d/m/Y')] + ($rep ? ['r' => 1] : []);
+      $k = isset($g[$id]['k']) ? ['k' => $g[$id]['k']] : []; /* l'avis sur les critères reste (09/12/2026) */
+      if ($t === '' && !$rep) { if ($k) $g[$id] = $k; else unset($g[$id]); } else $g[$id] = ['t' => $t, 'd' => date('d/m/Y')] + ($rep ? ['r' => 1] : []) + $k;
       $r['gammesMot'] = $g; if (!$g) unset($r['gammesMot']); ecrireJ(recRel($cl, $el), $r);
       ajouterJournal($cl, $el, [['ts' => maintenant(), 't' => 'gamme-mot', 'id' => $id, 'txt' => mb_substr($t, 0, 500), 'ok' => !$rep]]);
+      repondre(['ok' => true, 'gammesMot' => gammesMotDe($r)]);
+    });
+  }
+  if ($action === 'crit-gamme') { /* avis du professeur sur les critères de relecture d'une gamme : k = numéros des critères qu'il valide (09/12/2026) */
+    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $id = (string) ($body['id'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
+    if (!preg_match('/^n[a-z0-9]{1,6}:[A-Za-z0-9-]{1,12}:w\d{1,2}$/', $id)) erreur('Gamme inconnue.');
+    $K = array_values(array_unique(array_filter(array_map('intval', is_array($body['k'] ?? null) ? array_slice($body['k'], 0, 20) : []), fn($i) => $i >= 0 && $i < 20))); sort($K);
+    avecVerrou("$cl-$el", function () use ($cl, $el, $id, $K) {
+      $r = lireJ(recRel($cl, $el)); if (!$r) erreur('Élève sans progression.', 404);
+      $g = is_array($r['gammesMot'] ?? null) ? $r['gammesMot'] : [];
+      $g[$id] = array_merge(is_array($g[$id] ?? null) ? $g[$id] : [], ['k' => $K]);
+      $r['gammesMot'] = $g; ecrireJ(recRel($cl, $el), $r);
       repondre(['ok' => true, 'gammesMot' => gammesMotDe($r)]);
     });
   }

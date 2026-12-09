@@ -34808,13 +34808,19 @@ const LABO = (function () {
       <div class="row acts"><button type="button" class="btn small" data-x="ex-ok" disabled>Valider mon explication</button></div><div class="fb" hidden></div>`;
   }
   const exCle = k => T.pid + ':' + T.s.id + ':' + k;
+  /* critères de relecture (09/12/2026, Augustin : « montrer ce que l'élève a coché et me permettre de cocher ou décocher, il voit mon retour sur sa liste ») :
+     cases de l'élève gardées dans P.textes[clé].c ; avis du professeur dans LABO_GAMMES_MOT["pid:étape:w0"].k (cases qu'il valide) */
+  function critHTML(x, k, deja) {
+    const C = deja && Array.isArray(deja.c) ? deja.c : [], gm = x.gamme ? (window.LABO_GAMMES_MOT || {})[T.pid + ':' + T.s.id + ':' + String(k).replace(/-\d+$/, '')] : null, K = gm && Array.isArray(gm.k) ? gm.k : null;
+    return (x.crit || []).map((c, i) => `<label class="ex-c"><input type="checkbox" data-x="ex-crit" data-i="${i}"${C.includes(i) ? ' checked' : ''}> <span>${nb(c)}${K ? (K.includes(i) ? ' <span class="ex-c-prof ok">Ton professeur est d’accord</span>' : ' <span class="ex-c-prof ko">À revoir, selon ton professeur</span>') : ''}</span></label>`).join('');
+  }
   function exLibreHTML(x, t, k) {
     const deja = (P.textes || {})[exCle(k)];
     return `<span>${fmt(x.p)}</span></p>${x.q ? `<p class="ex-qq">${nb(x.q)}</p>` : ''}
       <div class="ex-zone"><textarea class="ex-txt" maxlength="500" rows="4" placeholder="${esc(x.amorce || 'J’ai essayé de… La phrase… Donc…')}" aria-label="${x.gamme ? 'Ma production' : 'Mon explication'}"${deja ? ' disabled' : ''}>${deja ? esc(deja.t) : ''}</textarea><span class="small muted ex-cpt" aria-live="polite">${deja ? 'Envoyé le ' + esc(deja.d) : '0 / 500'}</span></div>
       ${x.crochets ? `<div class="row ex-outils"><span class="small muted">Sélectionne un groupe de mots, puis clique sur</span><button type="button" class="btn ghost small" data-x="ex-cr"${deja ? ' disabled' : ''}>[ ] Mettre entre crochets</button></div>` : ''}
       <div class="row acts">${deja ? `<button type="button" class="btn ghost small" data-x="ex-modif">Modifier</button>` : `<button type="button" class="btn small" data-x="ex-env">Envoyer à mon professeur</button>`}</div>
-      <div class="ex-auto"${deja ? '' : ' hidden'}><p class="small"><b>${x.gamme ? 'Je relis ma production.' : 'Je relis mon explication.'}</b></p>${(x.crit || []).map(c => `<label class="ex-c"><input type="checkbox"> ${nb(c)}</label>`).join('')}</div><div class="fb" hidden></div>`;
+      <div class="ex-auto"${deja ? '' : ' hidden'}><p class="small"><b>${x.gamme ? 'Je relis ma production.' : 'Je relis mon explication.'}</b></p>${critHTML(x, k, deja)}</div><div class="fb" hidden></div>`;
   }
   /* libellé du bouton d’essai : [mot, phrase obtenue, libellé complet facultatif] */
   const essLib = e => e[2] ? nb(e[2]) : `Essayer avec <i>${esc(e[0])}</i>`;
@@ -34831,6 +34837,8 @@ const LABO = (function () {
     const phr = fmt(x.p.replace(/___/g, () => `<span class="trou" data-j="${j++}">___</span>`));
     return `<span class="phr">${phr}</span></p>${x.trous.map((tr, j) => `<div class="trou-l" data-j="${j}"><span class="trou-n">Trou ${j + 1}</span><button type="button" class="btn ghost small" data-x="essai-t" data-j="${j}" data-i="0">Essayer avec <i>${esc([].concat(tr.essais || tr.essai)[0])}</i></button><div class="opts">${tr.o.map(o => `<button type="button" class="opt" data-x="choix-t" data-j="${j}" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div></div>`).join('')}<p class="essai" aria-live="polite"></p><div class="fb" hidden></div>`;
   }
+  /* avis du professeur arrivé pendant que l'élève est sur l'étape : on met à jour la liste sans recharger la page (sync.js) */
+  window.LABO_CRIT_MAJ = () => { if (!T) return; document.querySelectorAll('#vue .item[data-t="gamme"]').forEach(el => { const z = el.querySelector('.ex-auto'), r = trouve(el); if (z && r && r.x) { const h = z.querySelector('p'); z.innerHTML = (h ? h.outerHTML : '') + critHTML(r.x, r.k, (P.textes || {})[exCle(r.k)]); } }); };
   function trouve(el) {
     const [id, ii] = el.dataset.k.split('-'); const t = el.dataset.t;
     let e;
@@ -35346,6 +35354,7 @@ const LABO = (function () {
       fb(item, true, x.gamme ? `<strong>Envoyé.</strong> Ton professeur lira ta production. Relis-la avec la liste ci-dessus. Un exemple${NB}: ${x.x || ''}` : `<strong>Envoyé.</strong> Ton professeur lira ton explication. Relis-la avec la liste ci-dessus, puis compare${NB}: ${x.x || ''}`);
       noter(t, k, true);
     }
+    if (a === 'ex-crit') { const tx = (P.textes || {})[exCle(k)]; if (!tx) return; tx.c = [...item.querySelectorAll('[data-x="ex-crit"]')].filter(c => c.checked).map(c => +c.dataset.i); save(); return; }
     if (a === 'ex-modif') { const ta = item.querySelector('.ex-txt'); ta.disabled = false; item.querySelectorAll('[data-x="ex-cr"]').forEach(c => { c.disabled = false; }); ta.focus(); b.outerHTML = '<button type="button" class="btn small" data-x="ex-env">Envoyer à mon professeur</button>'; }
     /* ----- lot C : manipulation pas à pas (bases) ----- */
     if (a === 'g-essai') { const ess = x.essais, i = +b.dataset.i || 0; item.querySelector('.essai').innerHTML = 'Essai' + NB + ': <i>' + nb(ess[i][1]) + '</i>'; if (ess.length > 1) { const n = (i + 1) % ess.length; b.dataset.i = n; b.innerHTML = essLib(ess[n]); } }
@@ -37359,9 +37368,10 @@ const LABO_TDB = (function () {
     const aValider = ceintures.filter(c => c.s.etat === 'reussie');
     /* gammes d'écriture envoyées (dernier texte de chaque gamme) et validées par le professeur (07/12/2026) */
     const GV = x.gammes || {}, GM = {};
-    for (const e of J) { const gi = e.t === 'explique' && gammeId(e.id); if (gi) GM[gi] = Object.assign({}, e, { id: gi }); }
+    for (const e of J) { const gi = e.t === 'explique' && gammeId(e.id); if (gi) GM[gi] = Object.assign({}, e, { id: gi, idT: e.id }); }
+    const TX = (((x.etat || {}).labo || {}).parcours || {}).textes || {};
     const GMOT = x.gammesMot || {};
-    const gammes = Object.values(GM).map(e => ({ id: e.id, txt: e.txt || '', q: e.q || '', ts: e.ts, valide: GV[e.id] || null, mot: GMOT[e.id] || null }));
+    const gammes = Object.values(GM).map(e => ({ id: e.id, txt: e.txt || '', q: e.q || '', ts: e.ts, valide: GV[e.id] || null, mot: GMOT[e.id] || null, c: Array.isArray((TX[e.idT] || {}).c) ? TX[e.idT].c : [] }));
     const gammesAV = gammes.filter(g => !g.valide);
     if (aValider.length) V.push([0, 'award', `${aValider.length} ceinture${aValider.length > 1 ? 's' : ''} à valider`]);
     V.sort((a, b) => b[0] - a[0]);
@@ -37511,10 +37521,17 @@ ${seuls.length ? `<ul class="tb-envois">${seuls.map(([id, f]) => `<li><span><b>$
   /* Une gamme d'écriture à lire, valider, annoter ou faire reprendre (Augustin, 08/12/2026 : « quand je reçois une gamme,
      je ne sais pas comment j'y accède et comment je la corrige/valide ») : même bloc dans À faire, Historique et la fiche de l'élève */
   /* consigne complète de la gamme (titre, consigne, contrainte, critères de relecture de l'élève), tirée des données des parcours (09/12/2026) */
+  /* critères : cases de l'élève et avis du professeur, qu'il coche ou décoche ; l'élève voit cet avis sur sa liste (09/12/2026) */
+  function critProf(g, crit) {
+    const C = g.c || [], K = g.mot && Array.isArray(g.mot.k) ? g.mot.k : null;
+    return `<details class="tb-g-crit"><summary class="small muted">Ce que l’élève devait vérifier <span class="tb-g-cpt">· coché par l’élève ${C.length}${NNB}/${NNB}${crit.length}${K ? ` · validé par toi ${K.length}${NNB}/${NNB}${crit.length}` : ''}</span></summary>
+<table class="tb-g-ct small"><thead><tr><th>Critère</th><th>Élève</th><th>Toi</th></tr></thead><tbody>${crit.map((c, i) => `<tr><td>${c}</td><td class="tb-g-el">${C.includes(i) ? '<span class="ok" title="Coché par l’élève">✓</span>' : '<span class="muted" title="Pas coché">–</span>'}</td><td><input type="checkbox" data-x="crit-gamme" data-i="${i}" aria-label="Critère validé"${(K ? K.includes(i) : C.includes(i)) ? ' checked' : ''}></td></tr>`).join('')}</tbody></table>
+<p class="small muted">${K ? 'L’élève voit ton avis sur sa liste.' : 'Tes cases reprennent celles de l’élève. Dès que tu en coches ou décoches une, l’élève voit ton avis sur sa liste.'}</p></details>`;
+  }
   function gammeConsigne(g) {
     const d = (((window.LABO_BILANS_REF || {}).gm) || {})[String(g.id || '').replace(/:w\d+$/, '')];
     if (!d) return g.q ? `<p class="small muted tb-g-q">${esc(g.q)}</p>` : '';
-    return `<div class="tb-g-cons"><p>${d.t ? `<b>${d.t}.</b> ` : ''}${d.p}${d.q ? ` <b>${d.q}</b>` : ''}</p>${d.crit.length ? `<details class="tb-g-crit"><summary class="small muted">Ce que l’élève devait vérifier</summary><ul class="small">${d.crit.map(c => `<li>${c}</li>`).join('')}</ul></details>` : ''}</div>`;
+    return `<div class="tb-g-cons"><p>${d.t ? `<b>${d.t}.</b> ` : ''}${d.p}${d.q ? ` <b>${d.q}</b>` : ''}</p>${d.crit.length ? critProf(g, d.crit) : ''}</div>`;
   }
   function gammeHTML(e, g, avecNom) {
     const m = g.mot, rep = m && m.r && (!g.ts || !m.d || Date.parse(g.ts) <= Date.parse(m.d.split('/').reverse().join('-') + 'T23:59:59'));
@@ -38478,7 +38495,7 @@ const LABO_SYNC = (function () {
     /* mot du professeur sur une gamme (08/12/2026) : affiché sous la gamme, dans l'étape */
     const m = d.gammesMot && typeof d.gammesMot === 'object' ? d.gammesMot : {}, nm = JSON.stringify(m); let am = null;
     try { am = localStorage.getItem('labo.gammesmot'); localStorage.setItem('labo.gammesmot', nm); } catch (e) { }
-    window.LABO_GAMMES_MOT = m; if (am !== nm) a = null;
+    window.LABO_GAMMES_MOT = m; if (am !== nm) { a = null; if (typeof window.LABO_CRIT_MAJ === 'function') window.LABO_CRIT_MAJ(); }
     if (a !== n && typeof LABO !== 'undefined' && document.getElementById('vue') && !/^#(etape|serie|diag|sortie)-/.test(location.hash)) LABO.route();
   }
   /* diagnostic d'entrée rouvert par le professeur (08/12/2026) : { pid: date ISO } (parcours2.js diagRefaire) */

@@ -1118,6 +1118,10 @@ table.tc .ex-etq{justify-content:flex-start;margin:4px 0}table.tc .mot>i{font-si
 p:has(+ul.ponct-l){margin-bottom:2px}ul.ponct-l{list-style:none;padding-left:18px;margin:0 0 10px}ul.ponct-l li{margin:0;line-height:1.55}.sig{display:inline-block;width:1.6em;text-align:center;font-size:1.2em}
 p.centre{text-align:center}.ex-ligne.centre{margin-left:0;justify-content:center}
 .hy-w{position:relative;display:inline-block}.hy-t{position:absolute;left:100%;top:0;white-space:nowrap;margin-left:.4em}
+/* critères d'une gamme : avis du professeur (09/12/2026) */
+.ex-c-prof{display:inline-block;margin-left:6px;padding:0 8px;border-radius:99px;font-size:.78rem;font-weight:600;line-height:1.6}
+.ex-c-prof.ok{background:color-mix(in srgb,var(--tb-ok,#2a7a4b) 15%,transparent);color:var(--tb-ok,#2a7a4b)}
+.ex-c-prof.ko{background:color-mix(in srgb,var(--brick,#b4443a) 13%,transparent);color:var(--brick,#b4443a)}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
@@ -1655,4 +1659,8 @@ body>.wrap{padding-top:0}
 .tb-g-cons ul{margin:0;padding-left:1.2em}
 .tb-g-crit summary{cursor:pointer}
 .tb-g-crit ul{margin-top:4px}
+.tb-g-ct{border-collapse:collapse;margin:6px 0 4px;width:100%}
+.tb-g-ct th,.tb-g-ct td{padding:3px 6px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tb-g-ct th:not(:first-child),.tb-g-ct td:not(:first-child){text-align:center;width:3.5em}
+.tb-g-ct .ok{color:var(--tb-ok);font-weight:700}
 

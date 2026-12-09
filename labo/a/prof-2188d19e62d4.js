@@ -1898,9 +1898,10 @@ const LABO_TDB = (function () {
     const aValider = ceintures.filter(c => c.s.etat === 'reussie');
     /* gammes d'écriture envoyées (dernier texte de chaque gamme) et validées par le professeur (07/12/2026) */
     const GV = x.gammes || {}, GM = {};
-    for (const e of J) { const gi = e.t === 'explique' && gammeId(e.id); if (gi) GM[gi] = Object.assign({}, e, { id: gi }); }
+    for (const e of J) { const gi = e.t === 'explique' && gammeId(e.id); if (gi) GM[gi] = Object.assign({}, e, { id: gi, idT: e.id }); }
+    const TX = (((x.etat || {}).labo || {}).parcours || {}).textes || {};
     const GMOT = x.gammesMot || {};
-    const gammes = Object.values(GM).map(e => ({ id: e.id, txt: e.txt || '', q: e.q || '', ts: e.ts, valide: GV[e.id] || null, mot: GMOT[e.id] || null }));
+    const gammes = Object.values(GM).map(e => ({ id: e.id, txt: e.txt || '', q: e.q || '', ts: e.ts, valide: GV[e.id] || null, mot: GMOT[e.id] || null, c: Array.isArray((TX[e.idT] || {}).c) ? TX[e.idT].c : [] }));
     const gammesAV = gammes.filter(g => !g.valide);
     if (aValider.length) V.push([0, 'award', `${aValider.length} ceinture${aValider.length > 1 ? 's' : ''} à valider`]);
     V.sort((a, b) => b[0] - a[0]);
@@ -2050,10 +2051,17 @@ ${seuls.length ? `<ul class="tb-envois">${seuls.map(([id, f]) => `<li><span><b>$
   /* Une gamme d'écriture à lire, valider, annoter ou faire reprendre (Augustin, 08/12/2026 : « quand je reçois une gamme,
      je ne sais pas comment j'y accède et comment je la corrige/valide ») : même bloc dans À faire, Historique et la fiche de l'élève */
   /* consigne complète de la gamme (titre, consigne, contrainte, critères de relecture de l'élève), tirée des données des parcours (09/12/2026) */
+  /* critères : cases de l'élève et avis du professeur, qu'il coche ou décoche ; l'élève voit cet avis sur sa liste (09/12/2026) */
+  function critProf(g, crit) {
+    const C = g.c || [], K = g.mot && Array.isArray(g.mot.k) ? g.mot.k : null;
+    return `<details class="tb-g-crit"><summary class="small muted">Ce que l’élève devait vérifier <span class="tb-g-cpt">· coché par l’élève ${C.length}${NNB}/${NNB}${crit.length}${K ? ` · validé par toi ${K.length}${NNB}/${NNB}${crit.length}` : ''}</span></summary>
+<table class="tb-g-ct small"><thead><tr><th>Critère</th><th>Élève</th><th>Toi</th></tr></thead><tbody>${crit.map((c, i) => `<tr><td>${c}</td><td class="tb-g-el">${C.includes(i) ? '<span class="ok" title="Coché par l’élève">✓</span>' : '<span class="muted" title="Pas coché">–</span>'}</td><td><input type="checkbox" data-x="crit-gamme" data-i="${i}" aria-label="Critère validé"${(K ? K.includes(i) : C.includes(i)) ? ' checked' : ''}></td></tr>`).join('')}</tbody></table>
+<p class="small muted">${K ? 'L’élève voit ton avis sur sa liste.' : 'Tes cases reprennent celles de l’élève. Dès que tu en coches ou décoches une, l’élève voit ton avis sur sa liste.'}</p></details>`;
+  }
   function gammeConsigne(g) {
     const d = (((window.LABO_BILANS_REF || {}).gm) || {})[String(g.id || '').replace(/:w\d+$/, '')];
     if (!d) return g.q ? `<p class="small muted tb-g-q">${esc(g.q)}</p>` : '';
-    return `<div class="tb-g-cons"><p>${d.t ? `<b>${d.t}.</b> ` : ''}${d.p}${d.q ? ` <b>${d.q}</b>` : ''}</p>${d.crit.length ? `<details class="tb-g-crit"><summary class="small muted">Ce que l’élève devait vérifier</summary><ul class="small">${d.crit.map(c => `<li>${c}</li>`).join('')}</ul></details>` : ''}</div>`;
+    return `<div class="tb-g-cons"><p>${d.t ? `<b>${d.t}.</b> ` : ''}${d.p}${d.q ? ` <b>${d.q}</b>` : ''}</p>${d.crit.length ? critProf(g, d.crit) : ''}</div>`;
   }
   function gammeHTML(e, g, avecNom) {
     const m = g.mot, rep = m && m.r && (!g.ts || !m.d || Date.parse(g.ts) <= Date.parse(m.d.split('/').reverse().join('-') + 'T23:59:59'));
@@ -3633,6 +3641,11 @@ ${sousOnglets('gestion')}
         await appel('seance', { cl: clSel, el, minutes: min }); await LABO_TDB.aFaire(ctx);
         return flash(min ? (el ? 'Tests ouverts pour cet élève.' : 'Tests ouverts pour la classe.') : 'Tests fermés.');
       }
+      if (x === 'crit-gamme') { const li = t.closest('.tb-gamme'); if (!li) return;
+        const k = [...li.querySelectorAll('[data-x="crit-gamme"]')].filter(c => c.checked).map(c => +c.dataset.i);
+        try { await appel('crit-gamme', { cl: clSel, el: li.dataset.el, id: li.dataset.g, k }); } catch (e) { t.checked = !t.checked; return flash('Avis non enregistré.', true); }
+        LABO_TDB.vider(); const n = li.querySelector('.tb-g-cpt'); if (n) n.textContent = n.textContent.replace(/ · validé par toi.*$/, '') + ` · validé par toi ${k.length}\u202f/\u202f${li.querySelectorAll('[data-x="crit-gamme"]').length}`;
+        const p = li.querySelector('.tb-g-crit > p'); if (p) p.textContent = 'L’élève voit ton avis sur sa liste.'; return flash('Avis enregistré.'); }
       if (x === 'refuser-ceinture') { if (!confirm(`Supprimer ce passage de ceinture sans le valider${NB}? L’élève ne l’a plus et pourra la repasser.`)) return;
         await appel('refuser-ceinture', { cl: clSel, el: t.dataset.el, ceinture: t.dataset.b, date: aujourdhui() }); LABO_TDB.vider(); await charger(); return flash('Passage de ceinture supprimé.'); }
       if (x === 'valider') { await appel('valider', { cl: clSel, el: t.dataset.el, ceinture: t.dataset.b, date: aujourdhui() }); LABO_TDB.vider(); await charger(); return flash('Ceinture validée.'); }
