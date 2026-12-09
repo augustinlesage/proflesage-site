@@ -1118,6 +1118,13 @@ table.tc .ex-etq{justify-content:flex-start;margin:4px 0}table.tc .mot>i{font-si
 p:has(+ul.ponct-l){margin-bottom:2px}ul.ponct-l{list-style:none;padding-left:18px;margin:0 0 10px}ul.ponct-l li{margin:0;line-height:1.55}.sig{display:inline-block;width:1.6em;text-align:center;font-size:1.2em}
 p.centre{text-align:center}.ex-ligne.centre{margin-left:0;justify-content:center}
 .hy-w{position:relative;display:inline-block}.hy-t{position:absolute;left:100%;top:0;white-space:nowrap;margin-left:.4em}
+/* critères d'une gamme : avis du professeur (09/12/2026) — coche verte si validé, critère barré en rouge s'il est à revoir */
+.ex-c-ok{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--tb-ok,#2a7a4b);color:#fff;flex:none;margin-top:1px}
+.ex-c-ko{color:var(--brick,#b4443a);text-decoration:line-through;text-decoration-color:var(--brick,#b4443a);text-decoration-thickness:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* mode révision d'une gamme (09/12/2026) : enlevé = rouge barré, ajouté = rouge */
+.rv-del{color:#c0392b;text-decoration:line-through;text-decoration-thickness:2px;background:none}
+.rv-ins{color:#c0392b;text-decoration:none;font-weight:600;background:rgba(192,57,43,.1);border-radius:2px}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
@@ -1649,4 +1656,19 @@ body>.wrap{padding-top:0}
 .mb-per-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
 .mb-per-h>.mb-leg{margin:8px 0 2px}
 .mb-per-b{margin-left:auto}
+/* consigne complète d'une gamme d'écriture (09/12/2026) */
+.tb-g-cons{margin:6px 0 8px;padding:8px 12px;border-left:3px solid var(--line);background:color-mix(in srgb,var(--ink) 3%,transparent);border-radius:0 8px 8px 0}
+.tb-g-cons p{margin:0 0 4px}
+.tb-g-cons ul{margin:0;padding-left:1.2em}
+.tb-g-crit summary{cursor:pointer}
+.tb-g-crit ul{margin-top:4px}
+.tb-g-ct{border-collapse:collapse;margin:6px 0 4px;width:100%}
+.tb-g-ct th,.tb-g-ct td{padding:3px 6px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tb-g-ct th:not(:first-child),.tb-g-ct td:not(:first-child){text-align:center;width:3.5em}
+.tb-g-ct .ok{color:var(--tb-ok);font-weight:700}
+.tb-g-corr{margin-top:8px}
+.tb-g-corr textarea{width:100%;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);resize:vertical;line-height:1.5}
+.tb-g-corr .field{max-width:none}
+.tb-g-corr>p{margin:6px 0 2px}
+.tb-g-rvl{margin:4px 0 0;font-size:.85rem}
 

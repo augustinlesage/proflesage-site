@@ -148,6 +148,19 @@ function seanceDe(string $cl, string $el): ?string {
 function isoDans(int $sec): string { return gmdate('Y-m-d\TH:i:s.000\Z', time() + $sec); }
 function ticketValide(array $rec, string $id): bool { $t = $rec['ticketsC'][$id] ?? null; return is_string($t) && strtotime($t) > time(); }
 /* garde côté serveur : les essais de ceinture comptés qui arrivent sans ticket valide sont remplacés par ce que le serveur sait déjà */
+/* ceinture refusée par le professeur (09/12/2026, Augustin : « un bouton supprimer pour effacer une soumission que je ne veux pas valider ») :
+   rec['ceintRefus'][id] = { s: « date|score|total », n: nombre d'essais notés }. Tant que l'élève renvoie ce même passage (même signature,
+   pas d'essai de plus), le serveur l'ignore ; un nouveau passage réussi repasse normalement. */
+function sigC($s): string { $s = objA($s); return (string) ($s['date'] ?? '') . '|' . (0 + (float) ($s['score'] ?? 0)) . '|' . (0 + (float) ($s['total'] ?? 0)); }
+function ceintRefusDe($r) { $g = is_array($r['ceintRefus'] ?? null) ? $r['ceintRefus'] : []; return $g ?: new stdClass(); }
+function sansRefus(array $rec, array $neuf): array {
+  $R = is_array($rec['ceintRefus'] ?? null) ? $rec['ceintRefus'] : []; if (!$R) return $neuf;
+  $C = objA(($neuf['labo'] ?? [])['ceintures'] ?? []); if (!$C) return $neuf;
+  foreach ($R as $id => $t) { $s = isset($C[$id]) ? objA($C[$id]) : null;
+    if ($s && rangC($s) >= 2 && sigC($s) === (string) ($t['s'] ?? '') && count((array) ($s['hist'] ?? [])) <= (int) ($t['n'] ?? 0)) unset($C[$id]); }
+  $neuf['labo']['ceintures'] = $C ?: new stdClass();
+  return $neuf;
+}
 function cleHist($h): string { $h = objA($h); return json_encode([$h['d'] ?? '', $h['sc'] ?? '', $h['n'] ?? '', $h['r'] ?? '']); }
 function filtrerCeintures(array &$rec, array $avant, array $neuf): array {
   if (!reglages()['ceintSeance']) return $neuf;
@@ -258,7 +271,7 @@ function typerLabo(array $l): array {
     foreach (['diag', 'sortie'] as $k) if (array_key_exists($k, $p)) $p[$k] = typerCarte($p[$k], function ($s) { $s = typer($s, ['score', 'total', 'ok', 'n'], ['date']);
       if (isset($s['ver'])) $s['ver'] = is_array($s['ver']) ? array_map(fn($v) => $v ? 1 : 0, array_values($s['ver'])) : []; return $s; });
     if (array_key_exists('err', $p)) $p['err'] = typerCarte($p['err'], fn($s) => typer($s, ['n'], ['d', 'ex']));
-    if (array_key_exists('textes', $p)) $p['textes'] = typerCarte($p['textes'], fn($s) => typer($s, [], ['t', 'q', 'd']));
+    if (array_key_exists('textes', $p)) $p['textes'] = typerCarte($p['textes'], function ($s) { $s = typer($s, [], ['t', 'q', 'd']); if (isset($s['c'])) { $s['c'] = array_values(array_unique(array_filter(array_map('intval', is_array($s['c']) ? array_slice($s['c'], 0, 20) : []), fn($i) => $i >= 0 && $i < 20))); } return $s; });
     foreach (['chrono', 'temps'] as $k) if (array_key_exists($k, $p)) $p[$k] = typerNombres($p[$k]);
     if (array_key_exists('diagH', $p)) $p['diagH'] = typerListe($p['diagH'], fn($h) => typer($h, ['ok', 'n'], ['pid', 'k', 'date']));
     if (array_key_exists('encours', $p)) $p['encours'] = typerCarte($p['encours'], function ($e) { /* progression en cours (07/12/2026) */
@@ -373,7 +386,8 @@ function differences(array $avant, array $apres, string $ts): array {
   foreach ($db as $k => $s) if (json_encode($s) !== json_encode($da[$k] ?? null)) $ev[] = ['ts' => $ts, 't' => 'diagnostic', 'id' => (string) $k, 'date' => is_array($s) ? ($s['date'] ?? '') : ''];
   /* lot C (29/11/2026) : explications écrites en défi (« J’explique »), 500 caractères au plus, lues par l’enseignant dans le journal */
   $xa = objA((($avant['labo'] ?? [])['parcours'] ?? [])['textes'] ?? []); $xb = objA((($apres['labo'] ?? [])['parcours'] ?? [])['textes'] ?? []);
-  foreach ($xb as $k => $s) if (is_array($s) && json_encode($s) !== json_encode($xa[$k] ?? null)) $ev[] = ['ts' => $ts, 't' => 'explique', 'id' => (string) $k, 'txt' => mb_substr((string) ($s['t'] ?? ''), 0, 500), 'q' => mb_substr((string) ($s['q'] ?? ''), 0, 140)];
+  $sansC = fn($s) => is_array($s) ? array_diff_key($s, ['c' => 1]) : $s; /* cocher un critère n'est pas un nouvel envoi (09/12/2026) */
+  foreach ($xb as $k => $s) if (is_array($s) && json_encode($sansC($s)) !== json_encode($sansC($xa[$k] ?? null))) $ev[] = ['ts' => $ts, 't' => 'explique', 'id' => (string) $k, 'txt' => mb_substr((string) ($s['t'] ?? ''), 0, 500), 'q' => mb_substr((string) ($s['q'] ?? ''), 0, 140)];
   /* exercices de grammaire et leçons à venir : { id: { date, ok, n, ... } } */
   foreach (['exercices' => 'exercice', 'lecons' => 'lecon'] as $col => $t) {
     $xa = objA(($avant['labo'] ?? [])[$col] ?? []); $xb = objA(($apres['labo'] ?? [])[$col] ?? []);
@@ -479,7 +493,7 @@ function eleve(string $action, array $body): void {
     avecVerrou("{$j['cl']}-{$j['el']}", function () use ($j, $action, $body) {
       $rec = lireJ(recRel($j['cl'], $j['el']));
       if (!$rec || (int) ($rec['pv'] ?? 0) !== $j['pv']) erreur('Session expirée : reconnecte-toi.', 401);
-      if ($action === 'charger') { $g = (lireJ('cahier-badges.json', [])['eleves'] ?? [])[$j['el']]['graphie'] ?? null; repondre(['etat' => etatPropre($rec['etat'] ?? []), 'gammes' => gammesDe($rec), 'gammesMot' => gammesMotDe($rec), 'diagOK' => diagOKDe($rec)] + ($g === null ? [] : ['graphie' => (bool) $g])); }
+      if ($action === 'charger') { $g = (lireJ('cahier-badges.json', [])['eleves'] ?? [])[$j['el']]['graphie'] ?? null; repondre(['etat' => etatPropre($rec['etat'] ?? []), 'gammes' => gammesDe($rec), 'gammesMot' => gammesMotDe($rec), 'diagOK' => diagOKDe($rec), 'ceintRefus' => ceintRefusDe($rec)] + ($g === null ? [] : ['graphie' => (bool) $g])); }
       /* notification « Nouveau badge » (Augustin, 06/12/2026) : bvus = badges déjà montrés à l'élève (null = jamais : rien n'est annoncé la première fois) */
       if ($action === 'badges') repondre(badgesEleve($j['cl'], $j['el']) + ['vus' => isset($rec['bvus']) && is_array($rec['bvus']) ? $rec['bvus'] : null]);
       if ($action === 'badges-vus') {
@@ -506,7 +520,7 @@ function eleve(string $action, array $body): void {
       }
       $txt = json_encode($body['etat'] ?? new stdClass()); if (strlen((string) $txt) > MAX_ETAT) erreur('Progression trop volumineuse.', 413);
       $avant = etatPropreA($rec['etat'] ?? []);
-      $apres = fusion($avant, filtrerCeintures($rec, $avant, etatPropreA($body['etat'] ?? [])));
+      $apres = fusion($avant, filtrerCeintures($rec, $avant, sansRefus($rec, etatPropreA($body['etat'] ?? []))));
       ajouterJournal($j['cl'], $j['el'], differences($avant, $apres, maintenant()));
       /* un nouveau diagnostic d'entrée referme l'autorisation donnée par le professeur (08/12/2026) */
       if (!empty($rec['diagOK']) && is_array($rec['diagOK'])) { $da = objA((($avant['labo'] ?? [])['parcours'] ?? [])['diag'] ?? []); $db = objA((($apres['labo'] ?? [])['parcours'] ?? [])['diag'] ?? []);
@@ -655,9 +669,36 @@ function prof(string $action, array $body): void {
     avecVerrou("$cl-$el", function () use ($cl, $el, $id, $t, $rep) {
       $r = lireJ(recRel($cl, $el)); if (!$r) erreur('Élève sans progression.', 404);
       $g = is_array($r['gammesMot'] ?? null) ? $r['gammesMot'] : [];
-      if ($t === '' && !$rep) unset($g[$id]); else $g[$id] = ['t' => $t, 'd' => date('d/m/Y')] + ($rep ? ['r' => 1] : []);
+      $k = array_intersect_key(is_array($g[$id] ?? null) ? $g[$id] : [], ['k' => 1, 'c' => 1, 'o' => 1]); /* l'avis sur les critères et la correction restent (09/12/2026) */
+      if ($t === '' && !$rep) { if ($k) $g[$id] = $k; else unset($g[$id]); } else $g[$id] = ['t' => $t, 'd' => date('d/m/Y')] + ($rep ? ['r' => 1] : []) + $k;
       $r['gammesMot'] = $g; if (!$g) unset($r['gammesMot']); ecrireJ(recRel($cl, $el), $r);
       ajouterJournal($cl, $el, [['ts' => maintenant(), 't' => 'gamme-mot', 'id' => $id, 'txt' => mb_substr($t, 0, 500), 'ok' => !$rep]]);
+      repondre(['ok' => true, 'gammesMot' => gammesMotDe($r)]);
+    });
+  }
+  if ($action === 'corr-gamme') { /* mode révision : texte corrigé par le professeur (c) et texte de l'élève qu'il a corrigé (o) ; c vide = effacer (09/12/2026) */
+    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $id = (string) ($body['id'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
+    if (!preg_match('/^n[a-z0-9]{1,6}:[A-Za-z0-9-]{1,12}:w\d{1,2}$/', $id)) erreur('Gamme inconnue.');
+    $c = mb_substr(str_replace("\r", '', (string) ($body['c'] ?? '')), 0, 1000); $o = mb_substr(str_replace("\r", '', (string) ($body['o'] ?? '')), 0, 1000);
+    avecVerrou("$cl-$el", function () use ($cl, $el, $id, $c, $o) {
+      $r = lireJ(recRel($cl, $el)); if (!$r) erreur('Élève sans progression.', 404);
+      $g = is_array($r['gammesMot'] ?? null) ? $r['gammesMot'] : []; $x = is_array($g[$id] ?? null) ? $g[$id] : [];
+      unset($x['c'], $x['o']); if (trim($c) !== '') $x += ['c' => $c, 'o' => $o];
+      if ($x) $g[$id] = $x; else unset($g[$id]);
+      $r['gammesMot'] = $g; if (!$g) unset($r['gammesMot']); ecrireJ(recRel($cl, $el), $r);
+      ajouterJournal($cl, $el, [['ts' => maintenant(), 't' => 'gamme-corr', 'id' => $id, 'ok' => trim($c) !== '' ? 1 : 0]]);
+      repondre(['ok' => true, 'gammesMot' => gammesMotDe($r)]);
+    });
+  }
+  if ($action === 'crit-gamme') { /* avis du professeur sur les critères de relecture d'une gamme : k = numéros des critères qu'il valide (09/12/2026) */
+    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $id = (string) ($body['id'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
+    if (!preg_match('/^n[a-z0-9]{1,6}:[A-Za-z0-9-]{1,12}:w\d{1,2}$/', $id)) erreur('Gamme inconnue.');
+    $K = array_values(array_unique(array_filter(array_map('intval', is_array($body['k'] ?? null) ? array_slice($body['k'], 0, 20) : []), fn($i) => $i >= 0 && $i < 20))); sort($K);
+    avecVerrou("$cl-$el", function () use ($cl, $el, $id, $K) {
+      $r = lireJ(recRel($cl, $el)); if (!$r) erreur('Élève sans progression.', 404);
+      $g = is_array($r['gammesMot'] ?? null) ? $r['gammesMot'] : [];
+      $g[$id] = array_merge(is_array($g[$id] ?? null) ? $g[$id] : [], ['k' => $K]);
+      $r['gammesMot'] = $g; ecrireJ(recRel($cl, $el), $r);
       repondre(['ok' => true, 'gammesMot' => gammesMotDe($r)]);
     });
   }
@@ -836,7 +877,7 @@ function prof(string $action, array $body): void {
       repondre(['ok' => true, 'n' => $n]);
     });
   }
-  if (in_array($action, ['reinit-code', 'reinit-bilans', 'effacer', 'valider'], true)) {
+  if (in_array($action, ['reinit-code', 'reinit-bilans', 'effacer', 'valider', 'refuser-ceinture'], true)) {
     $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
     avecVerrou("$cl-$el", function () use ($action, $cl, $el, $body) {
       if ($action === 'effacer') {
@@ -847,6 +888,14 @@ function prof(string $action, array $body): void {
       $r = lireJ(recRel($cl, $el)); if (!$r) erreur('Élève sans progression.', 404);
       if ($action === 'reinit-code' || $action === 'reinit-bilans') { unset($r['pin'], $r['bperso']); $r['pv'] = ($r['pv'] ?? 0) + 1; $r['essais'] = 0; $r['bloque'] = 0; unset($r['blocs']);
         ajouterJournal($cl, $el, [['ts' => maintenant(), 't' => 'code', 'quoi' => codeDefaut($el) !== '' ? 'remis par défaut (date de naissance)' : 'remis à zéro']]); }
+      elseif ($action === 'refuser-ceinture') {
+        $id = (string) ($body['ceinture'] ?? ''); $s = $r['etat']['labo']['ceintures'][$id] ?? null;
+        if (!is_array($s) || ($s['etat'] ?? '') !== 'reussie') erreur('Ceinture non réussie.');
+        $r['ceintRefus'] = is_array($r['ceintRefus'] ?? null) ? $r['ceintRefus'] : [];
+        $r['ceintRefus'][$id] = ['s' => sigC($s), 'n' => count((array) ($s['hist'] ?? [])), 'd' => (string) ($body['date'] ?? '')];
+        unset($r['etat']['labo']['ceintures'][$id]); if (!$r['etat']['labo']['ceintures']) $r['etat']['labo']['ceintures'] = new stdClass();
+        ajouterJournal($cl, $el, [['ts' => maintenant(), 't' => 'ceinture-refus', 'id' => $id, 'date' => (string) ($s['date'] ?? ''), 'score' => $s['score'] ?? null, 'total' => $s['total'] ?? null]]);
+      }
       else {
         $avant = etatPropreA($r['etat'] ?? []);
         $s = $r['etat']['labo']['ceintures'][$body['ceinture'] ?? ''] ?? null;
