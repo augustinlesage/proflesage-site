@@ -2596,29 +2596,44 @@ const LABO_MB = (function () {
     return s + '</svg>';
   }
   const histoParties = T => barres(T, 'semaine', 12);
-  /* une seule frise : une barre par jour, les semaines en bandes alternées, la date du lundi dessous et le total de la semaine dessus (Augustin, 09/12/2026 : « tout mettre sur une ligne ») */
-  function frise(T, nSem, div) {
-    nSem = nSem || 12; div = div || 1;
+  /* une seule frise (Augustin, 09/12/2026 : « tout mettre sur une ligne », puis « à filtrer en 1 semaine, 1 mois, toute l'année ») :
+     semaine = 7 barres par jour ; mois = 5 semaines, une barre par jour ; année = depuis le 1er septembre, une barre par semaine, bandes par mois.
+     Au-dessus de chaque bande, son total ; dessous, sa date. */
+  const JOURS_L = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'], MOIS_L = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'aout', 'sept.', 'oct.', 'nov.', 'déc.'];
+  function frise(T, mode, div) {
+    mode = mode === 'semaine' || mode === 'annee' ? mode : 'mois'; div = div || 1;
     const W = 720, H = 150, g = 34, haut = 18, d0 = new Date(); d0.setHours(12, 0, 0, 0);
-    const lun = new Date(+d0 - ((d0.getDay() + 6) % 7) * JOUR - (nSem - 1) * 7 * JOUR), n = nSem * 7;
-    const V = []; for (let i = 0; i < n; i++) { const d = new Date(+lun + i * JOUR), x = T[cleJour(d)]; V.push({ d, v: x ? x.map(s => s / 60 / div) : [0, 0, 0, 0], futur: d > d0 }); }
-    const tot = z => z.v.reduce((a, b) => a + b, 0), max = Math.max(10, ...V.map(z => Math.round(tot(z))));
-    const pas = (W - g - 6) / n, bw = Math.max(2, pas - 2), y0 = haut + H, mn = m => { m = Math.round(m); return m < 60 ? m + NNB + 'min' : Math.floor(m / 60) + NNB + 'h' + (m % 60 ? NNB + String(m % 60).padStart(2, '0') : ''); };
-    let s = `<svg class="tb-svg mb-frise" viewBox="0 0 ${W} ${y0 + 20}" role="img" aria-label="Minutes de travail par jour et par partie, semaine par semaine">`;
-    for (let w = 0; w < nSem; w++) { const x = g + 3 + w * 7 * pas; if (w % 2) s += `<rect x="${x}" y="0" width="${7 * pas}" height="${y0}" class="mb-sem"/>`; }
+    const lundi = d => new Date(+d - ((d.getDay() + 6) % 7) * JOUR);
+    const B = [], G = [];
+    if (mode === 'semaine') { const l = lundi(d0); for (let i = 0; i < 7; i++) { B.push({ d: new Date(+l + i * JOUR), j: 1 }); G.push({ a: i, b: i + 1, lab: JOURS_L[(i + 1) % 7] + ' ' + frD(B[i].d).slice(0, 5) }); } }
+    else if (mode === 'mois') { const l = new Date(+lundi(d0) - 4 * 7 * JOUR); for (let i = 0; i < 35; i++) B.push({ d: new Date(+l + i * JOUR), j: 1 }); for (let w = 0; w < 5; w++) G.push({ a: w * 7, b: w * 7 + 7, lab: frD(B[w * 7].d).slice(0, 5) }); }
+    else { const sept = new Date(d0.getMonth() >= 7 ? d0.getFullYear() : d0.getFullYear() - 1, 8, 1, 12); let l = lundi(sept);
+      while (l <= d0) { B.push({ d: l, j: 7 }); l = new Date(+l + 7 * JOUR); }
+      B.forEach((z, i) => { const m = new Date(+z.d + 3 * JOUR).getMonth(), dg = G[G.length - 1]; if (dg && dg.m === m) dg.b = i + 1; else G.push({ a: i, b: i + 1, m, lab: MOIS_L[m] }); }); }
+    const V = B.map(({ d, j }) => { const v = [0, 0, 0, 0]; let futur = d > d0; for (let k = 0; k < j; k++) { const x = T[cleJour(new Date(+d + k * JOUR))]; if (x) x.forEach((s, q) => { v[q] += s / 60 / div; }); } return { d, v, futur }; });
+    const tot = z => z.v.reduce((a, b) => a + b, 0), max = Math.max(10, ...V.map(z => Math.round(tot(z)))), n = V.length;
+    const pas = (W - g - 6) / n, bw = Math.max(2, Math.min(pas - 2, mode === 'semaine' ? 46 : 40)), y0 = haut + H;
+    const mn = m => { m = Math.round(m); return m < 60 ? m + NNB + 'min' : Math.floor(m / 60) + NNB + 'h' + (m % 60 ? NNB + String(m % 60).padStart(2, '0') : ''); };
+    let s = `<svg class="tb-svg mb-frise" viewBox="0 0 ${W} ${y0 + 20}" role="img" aria-label="Minutes de travail ${mode === 'annee' ? 'par semaine depuis septembre' : 'par jour'} et par partie">`;
+    G.forEach((z, w) => { if (w % 2) s += `<rect x="${g + 3 + z.a * pas}" y="0" width="${(z.b - z.a) * pas}" height="${y0}" class="mb-sem"/>`; });
     for (const v of [0, Math.round(max / 2), max]) { const y = y0 - v / max * (H - 8); s += `<line x1="${g}" x2="${W}" y1="${y}" y2="${y}" class="tb-grid"/><text x="${g - 4}" y="${y + 4}" class="tb-ax" text-anchor="end">${v}</text>`; }
-    for (let w = 0; w < nSem; w++) {
-      const x = g + 3 + w * 7 * pas, S = V.slice(w * 7, w * 7 + 7), t = S.reduce((a, z) => a + tot(z), 0);
-      s += `<text x="${x + 3.5 * pas}" y="12" class="tb-ax mb-sem-t" text-anchor="middle">${t >= 0.5 ? mn(t) : '–'}</text><text x="${x + 2}" y="${y0 + 15}" class="tb-ax">${frD(S[0].d).slice(0, 5)}</text>`;
-    }
+    G.forEach(z => { const x = g + 3 + z.a * pas, l = (z.b - z.a) * pas, t = V.slice(z.a, z.b).reduce((a, q) => a + tot(q), 0), fut = V[z.a].futur;
+      if (l >= 30) s += `<text x="${x + l / 2}" y="12" class="tb-ax mb-sem-t" text-anchor="middle">${fut ? '' : t >= 0.5 ? mn(t) : '–'}</text>`;
+      s += `<text x="${mode === 'semaine' ? x + l / 2 : x + 2}" y="${y0 + 15}" class="tb-ax"${mode === 'semaine' ? ' text-anchor="middle"' : ''}>${z.lab}</text>`; });
     V.forEach((z, i) => {
       if (z.futur) return;
-      const x = g + 4 + i * pas, t = Math.round(tot(z)); let y = y0;
-      s += `<g class="tb-bar" tabindex="0"><rect x="${x}" y="${haut}" width="${pas}" height="${H}" class="tb-hit"/>`;
+      const x = g + 3 + i * pas + (pas - bw) / 2, t = Math.round(tot(z)); let y = y0;
+      s += `<g class="tb-bar" tabindex="0"><rect x="${g + 3 + i * pas}" y="${haut}" width="${pas}" height="${H}" class="tb-hit"/>`;
       z.v.forEach((m, k) => { const h = m / max * (H - 8); if (h > 0.2) { s += `<rect x="${x}" y="${y - h}" width="${bw}" height="${h}" class="mb-m" style="--pc:var(--m-${PARTS[k][0]})"/>`; y -= h; } });
-      s += `<title>${['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'][z.d.getDay()]} ${frD(z.d)}${NB}: ${t}${NNB}min${t ? ' (' + PARTS.map(([, nm], k) => Math.round(z.v[k]) ? nm + ' ' + Math.round(z.v[k]) + NNB + 'min' : '').filter(Boolean).join(', ') + ')' : ''}</title></g>`;
+      s += `<title>${mode === 'annee' ? 'Semaine du ' + frD(z.d) : ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'][z.d.getDay()] + ' ' + frD(z.d)}${NB}: ${mn(t)}${t ? ' (' + PARTS.map(([, nm], k) => Math.round(z.v[k]) ? nm + ' ' + mn(z.v[k]) : '').filter(Boolean).join(', ') + ')' : ''}</title></g>`;
     });
     return s + '</svg>';
+  }
+  /* la frise avec son sélecteur de période (Semaine · Mois · Année), mémorisé */
+  function friseP(T, div) {
+    let p = 'mois'; try { p = localStorage.getItem('labo.mb.per') || 'mois'; } catch (e) { }
+    const P = [['semaine', 'Cette semaine'], ['mois', 'Un mois'], ['annee', 'Toute l’année']];
+    return `<div class="mb-per"><div class="mb-leg" role="group" aria-label="Période">${P.map(([k, n]) => `<button type="button" data-mb-p="${k}" class="${k === p ? 'on' : ''}" aria-pressed="${k === p}">${n}</button>`).join('')}</div>${P.map(([k]) => `<div class="mb-pc" data-p="${k}"${k === p ? '' : ' hidden'}>${frise(T, k, div)}</div>`).join('')}</div>`;
   }
 
   const legende = (filtre, sans) => `<div class="mb-leg"${filtre ? ' role="group" aria-label="Choisir une partie"' : ''}>${filtre ? '<button type="button" class="on" data-mb-f="tout" aria-pressed="true">Tout</button>' : ''}${PARTS.filter(([k]) => !(sans || []).includes(k)).map(([k, n]) => filtre
@@ -2737,6 +2752,11 @@ ${tab('parcours', detP)}${tab('approfondissement', detA)}${tab('entrainements', 
       if (f) { const s = f.closest('.mb-prog'), k = f.dataset.mbF; s.dataset.f = k;
         s.querySelectorAll('[data-mb-f]').forEach(b => { const on = b === f; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
         s.querySelectorAll('.mb-c').forEach(c => { c.hidden = c.dataset.c !== k; }); return; }
+      const pp = ev.target.closest('[data-mb-p]');
+      if (pp) { const s = pp.closest('.mb-per'), k = pp.dataset.mbP;
+        s.querySelectorAll('[data-mb-p]').forEach(b => { const on = b === pp; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        s.querySelectorAll('.mb-pc').forEach(c => { c.hidden = c.dataset.p !== k; });
+        try { localStorage.setItem('labo.mb.per', k); } catch (e) { } return; }
       const t = ev.target.closest('[data-mb-tab]');
       if (t) { ev.preventDefault(); const s = t.closest('.mb-detail'), k = t.dataset.mbTab;
         s.querySelectorAll('[data-mb-tab]').forEach(a => { if (a === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -2828,7 +2848,7 @@ ${carte('ceintures', obt.length, `ceinture${obt.length > 1 ? 's' : ''} obtenue${
       return [...m.values()].map(z => ({ p: z.p, d: z.d, pct: moy(z.v), lib: `${pl(z.v.length, 'exercice')}, ${pl(z.el.size, 'élève')}`, sc: 'moyenne' })).sort((a, b) => a.d - b.d || a.p.localeCompare(b.p)); };
     const prog2 = `<section class="card bl-sec mb-prog" data-f="tout"><h3>Progression de la classe</h3><p class="small muted">Chaque point est la réussite moyenne des exercices terminés un jour donné dans une partie (survol${NB}: nombre d’exercices et d’élèves). La ligne suit la moyenne des cinq derniers points. Les séries de flashcards faites trop vite ne comptent pas.</p>
 ${legende(true)}<div class="mb-c" data-c="tout">${courbe(parJour(EX), 'prof')}</div>${PARTS.map(([k]) => `<div class="mb-c" data-c="${k}" hidden>${courbe(parJour(dePart(EX, k)))}</div>`).join('')}</section>`;
-    const tps = `<section class="card bl-sec"><h3>Temps de travail de la classe</h3><p class="small muted">Minutes de toute la classe sur les douze dernières semaines${NB}: une barre par jour, colorée partie par partie. Sous chaque semaine, la date du lundi${NB}; au‑dessus, le total de la semaine.</p>${legende(false)}${frise(T, 12)}</section>`;
+    const tps = `<section class="card bl-sec"><h3>Temps de travail de la classe</h3><p class="small muted">Minutes de toute la classe, colorées partie par partie. Choisis la période${NB}: cette semaine et un mois (une barre par jour), toute l’année (une barre par semaine depuis septembre). Au‑dessus de chaque bande, son total.</p>${legende(false)}${friseP(T)}</section>`;
 
     /* --- détail partie par partie --- */
     const tab = (k, contenu) => `<div class="mb-det" data-t="${k}"${k === 'parcours' ? '' : ' hidden'}>${contenu}</div>`;
