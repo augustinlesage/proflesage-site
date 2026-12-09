@@ -35596,7 +35596,10 @@ const LABO = (function () {
       C = it.map(x => [Array.isArray(x) ? x[1] : x.r || '', Array.isArray(x) ? x[2] : x.x]);
     }
     const cor = `<div class="cor-exo"><h5><span class="no">${num}</span>${fmt(e.titre || nom || '')}</h5><ol class="items">${C.map(([r, x, brut]) => `<li>${brut ? fmt(r) : `<b>${fmt(r)}</b>`}${x ? ` <span class="x">${fmt(x)}</span>` : ''}</li>`).join('')}</ol></div>`;
-    return [`<div class="exo">${T}${F}</div>`, cor];
+    /* deux colonnes (Augustin, 09/12/2026) : les exercices à tableau, à écriture longue ou aux phrases très longues gardent toute la largeur */
+    const long = it.some(x => plain(Array.isArray(x) ? x[0] : (x && (x.p || x.q)) || '').length > 150);
+    const large = k === 'trier' || k === 'explique' || e.libre || (k === 'etiqueter' && it.some(x => x.g && x.g.length > 4)) || long;
+    return [`<div class="exo${large ? ' large' : ''}">${T}${F}</div>`, cor];
   }
 
   /* ---------- une étape ---------- */
@@ -35604,6 +35607,9 @@ const LABO = (function () {
     const P2 = window.PARC2, p = P2.NP[pid], f = P2.flat(pid)[i]; if (!f) return '';
     const { m, s } = f, d = P2.DOM[P2.domDe(m, s)] || ['', ''];
     let n = 0, sec = 0; const cor = [];
+    /* exercices étroits consécutifs → bloc à deux colonnes */
+    const C2 = l => { if (!opt.cols) return l.join(''); let o = '', g = []; const fin = () => { if (g.length) o += g.length > 1 || plain(g[0]).length > 400 ? `<div class="cols">${g.join('')}</div>` : g[0]; g = []; };
+      l.forEach(h => { if (h.startsWith('<div class="exo"')) g.push(h); else { fin(); o += h; } }); fin(); return o; };
     const S = (titre, h) => h ? `<section><h3><span class="sn">${++sec}</span>${titre}</h3>${h}</section>` : '';
     const X = (e, ou, nom) => { const [h, c] = exo(e, ++n, nom); cor.push([ou, c]); return h; };
     const choix = (titre, items) => ({ kind: 'choice', titre, items });
@@ -35612,13 +35618,13 @@ const LABO = (function () {
       (O.hyp ? `<p class="q">${fmt(O.hyp.q)}</p>${O.hyp.o.map(o => `<span class="opt bloc"><span class="case"></span>${fmt(o)}</span>`).join('')}` : `<p class="q">Je déduis la règle${NB}:</p>${lignes(3)}`)) : '';
     if (O && typeof O !== 'string') cor.push(['observer', `<div class="cor-exo"><h5>Je déduis la règle</h5>${fmt(O.regle)}</div>`]);
     const bases = opt.bases && s.bases ? S('Je reprends les bases', `<div class="cadre lecon">${fmt(s.bases.cours)}</div>${(s.bases.guide || []).map(g => X(g, 'bases')).join('')}${s.bases.items && s.bases.items.length ? X(choix('Je vérifie que j’ai compris', s.bases.items), 'bases') : ''}`) : '';
-    const rappel = s.rappel && s.rappel.length ? S('Rappel de ce que tu sais déjà', X(choix('', s.rappel), 'rappel', 'Rappel')) : '';
-    const observer = S('Observer et manipuler', obs + (s.manip || []).map(e => X(e, 'manip')).join(''));
+    const rappel = s.rappel && s.rappel.length ? S('Rappel de ce que tu sais déjà', C2([X(choix('', s.rappel), 'rappel', 'Rappel')])) : '';
+    const observer = S('Observer et manipuler', obs + C2((s.manip || []).map(e => X(e, 'manip'))));
     const retenir = s.retenir ? S('Retenir', `<div class="cadre lecon">${fmt(s.retenir)}</div>`) : '';
-    const exos = S('S’exercer', (s.exos || []).map(e => X(e, 'exos')).join(''));
+    const exos = S('S’exercer', C2((s.exos || []).map(e => X(e, 'exos'))));
     const rf = s.reflexe;
-    const reflexe = rf && rf.items && rf.items.length ? S('Réflexe', X({ kind: 'choice', titre: '', consigne: rf.consigne, options: rf.options, items: rf.items.slice(0, 10).map(x => [x[0], x[1], '']) }, 'reflexe', 'Réflexe')) : '';
-    const defi = opt.defi && s.defi && s.defi.length ? S('Défi', s.defi.map(e => X(e, 'defi')).join('')) : '';
+    const reflexe = rf && rf.items && rf.items.length ? S('Réflexe', C2([X({ kind: 'choice', titre: '', consigne: rf.consigne, options: rf.options, items: rf.items.slice(0, 10).map(x => [x[0], x[1], '']) }, 'reflexe', 'Réflexe')])) : '';
+    const defi = opt.defi && s.defi && s.defi.length ? S('Défi', C2(s.defi.map(e => X(e, 'defi')))) : '';
     const g = s.gamme, tx = m.texte;
     const gamme = opt.gamme && g ? S('Gamme d’écriture', `${tx ? `<div class="cadre texte"><p class="lab">${fmt(tx.titre)}</p>${fmt(tx.html)}<p class="src">${fmt(tx.source)}</p></div>` : ''}${X(Object.assign({ kind: 'explique', libre: true, titre: g.titre || 'J’écris' }, { items: [Object.assign({}, g)] }), 'gamme').replace('<div class="lignes">' + '<span></span>'.repeat(5), '<div class="lignes">' + '<span></span>'.repeat(10))}`) : '';
     const fiche = `<article class="fiche m-${d[1]}">
@@ -35657,6 +35663,9 @@ const LABO = (function () {
   .exo h4, .exo .cons { break-after: avoid; }
   ol.items { margin: 0 0 4px; padding-left: 22px; } ol.items > li { margin: 0 0 7px; break-inside: avoid; }
   .q { display: block; }
+  .cols { column-count: 2; column-gap: 9mm; column-rule: 0.6pt solid #dde2e9; margin-top: 2px; }
+  .cols .exo { break-inside: auto; } .cols .exo + .exo { margin-top: 10px; } .cols h4:first-child { margin-top: 0; }
+  .cols .trou { min-width: 22mm; } .cols .opts { gap: 2px 12px; }
   .opts { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 2px; }
   .opt { display: inline-flex; align-items: baseline; gap: 6px; } .opt.bloc { display: flex; margin: 2px 0; }
   .case { flex: none; display: inline-block; width: 3.2mm; height: 3.2mm; border: 1.2px solid #4a5563; border-radius: 1px; transform: translateY(.4mm); }
@@ -35690,13 +35699,13 @@ const LABO = (function () {
 
   function ouvrir(pid, liste, titre) {
     const w = window.open('', '_blank'); if (!w) { alert('Autorise l’ouverture des fenêtres pour imprimer la fiche.'); return; }
-    let opt = { bases: false, defi: true, gamme: true, corrige: true }; try { Object.assign(opt, JSON.parse(localStorage.getItem('labo.fiche') || '{}')); } catch (e) { }
+    let opt = { bases: false, defi: true, gamme: true, corrige: true, cols: true }; try { Object.assign(opt, JSON.parse(localStorage.getItem('labo.fiche') || '{}')); } catch (e) { }
     const P = prof(); if (!P) opt.corrige = false;
     const D = w.document;
     D.open(); D.write(`<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>${esc(titre)}</title><${ST}>${CSS}</${ST}>
       <div class="barre"><b>${esc(titre)}</b>
         <label><input type="checkbox" data-o="bases">Je reprends les bases</label><label><input type="checkbox" data-o="defi">Défi</label>
-        <label><input type="checkbox" data-o="gamme">Gamme d’écriture</label>${P ? '<label><input type="checkbox" data-o="corrige">Corrigé (pages à part)</label>' : ''}
+        <label><input type="checkbox" data-o="gamme">Gamme d’écriture</label><label><input type="checkbox" data-o="cols">Deux colonnes</label>${P ? '<label><input type="checkbox" data-o="corrige">Corrigé (pages à part)</label>' : ''}
         <span class="n"></span><button type="button" id="imp">Imprimer ou enregistrer en PDF</button></div><div class="pages"></div>`); D.close();
     const rendre = () => {
       const R = liste.map(i => etape(pid, i, opt));
