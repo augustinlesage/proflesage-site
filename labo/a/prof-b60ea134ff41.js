@@ -1897,7 +1897,7 @@ const LABO_TDB = (function () {
     const aValider = ceintures.filter(c => c.s.etat === 'reussie');
     /* gammes d'écriture envoyées (dernier texte de chaque gamme) et validées par le professeur (07/12/2026) */
     const GV = x.gammes || {}, GM = {};
-    for (const e of J) if (e.t === 'explique' && /:w\d+$/.test(e.id || '')) GM[e.id] = e;
+    for (const e of J) { const gi = e.t === 'explique' && gammeId(e.id); if (gi) GM[gi] = Object.assign({}, e, { id: gi }); }
     const GMOT = x.gammesMot || {};
     const gammes = Object.values(GM).map(e => ({ id: e.id, txt: e.txt || '', q: e.q || '', ts: e.ts, valide: GV[e.id] || null, mot: GMOT[e.id] || null }));
     const gammesAV = gammes.filter(g => !g.valide);
@@ -2042,6 +2042,8 @@ ${seuls.length ? `<ul class="tb-envois">${seuls.map(([id, f]) => `<li><span><b>$
 <div class="p-row"><label class="field">Élève<select id="p-seance-el"><option value="">Choisir…</option>${c.eleves.map(e => `<option value="${esc(e.id)}">${esc(e.prenom)}</option>`).join('')}</select></label>${fin ? duree : ''}<button class="btn ghost" type="button" data-x="seance-el">Ouvrir pour cet élève</button></div></details></div>`;
   }
   /* nom de l'étape d'une gamme ou d'une explication (pid:étape:…) */
+  /* gamme d'écriture : le texte est rangé sous « pid:étape:w0-0 », la validation et le mot sous « pid:étape:w0 » (09/12/2026) */
+  const gammeId = id => { const m = /^(.+:w\d+)(?:-\d+)?$/.exec(id || ''); return m ? m[1] : ''; };
   const etapeNom = id => { const m = /^([^:]+):([^:]+)/.exec(id || ''), p = ((window.LABO_BILANS_REF || {}).p || {})[m && m[1]] || {}, s = (p.s || []).find(y => y.id === (m && m[2])); return s ? s.t : (m ? m[2] : id); };
   const etapeNomH = id => esc(etapeNom(id)).replace(/&lt;(\/?)i&gt;/g, '<$1i>');
   /* Une gamme d'écriture à lire, valider, annoter ou faire reprendre (Augustin, 08/12/2026 : « quand je reçois une gamme,
@@ -2086,7 +2088,7 @@ ${m && (m.t || m.r) ? `<p class="tb-g-mot"><b>Ton mot${m.d ? ' du ' + esc(m.d) :
 ${seanceHTML(c, SE, RG)}
 <div class="tb-cols">
 <div class="card"><h3>Ceintures à valider <span class="small muted">(${AV.length})</span></h3>${AV.length ? `<p class="small muted">Réussies par l’élève, pas encore validées.</p><ul class="tb-envois tb-av">
-${AV.map(({ e, v }) => `<li><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc((ECH.find(z => z[0] === v.ech) || [, v.ech])[1])}, ${esc(v.nom)}${v.s.score != null ? ` (${esc(v.s.score)}/${esc(v.s.total)})` : ''}<br><span class="small muted">${v.s.date ? 'le ' + esc(v.s.date) : ''}${v.s.code ? ` · code <code>${esc(v.s.code)}</code>` : ''}</span></span><button class="btn ghost small" type="button" data-x="valider" data-el="${esc(e.id)}" data-b="${esc(v.id)}">Valider</button></li>`).join('')}</ul>` : '<p class="small muted">Aucune pour cette classe.</p>'}</div>
+${AV.map(({ e, v }) => `<li><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc((ECH.find(z => z[0] === v.ech) || [, v.ech])[1])}, ${esc(v.nom)}${v.s.score != null ? ` (${esc(v.s.score)}/${esc(v.s.total)})` : ''}<br><span class="small muted">${v.s.date ? 'le ' + esc(v.s.date) : ''}</span></span><button class="btn ghost small" type="button" data-x="valider" data-el="${esc(e.id)}" data-b="${esc(v.id)}">Valider</button></li>`).join('')}</ul>` : '<p class="small muted">Aucune pour cette classe.</p>'}</div>
 <div class="card"><h3>Gammes d’écriture à valider <span class="small muted">(${GA.length})</span></h3>${GA.length ? `<p class="small muted">Lis le texte, puis valide-le ou écris un mot à l’élève (il le lit sous sa gamme, et tu peux lui demander de la reprendre). Valider donne une plume à l’élève sur l’étape, compte pour son badge et ajoute 0,5 point à sa note Parcours (au plus +2 par période).</p><ul class="tb-gammes">
 ${GA.map(({ e, g }) => gammeHTML(e, g)).join('')}</ul>` : '<p class="small muted">Aucune pour cette classe.</p>'}</div>
 <div class="card"><h3>Envois récents <span class="small muted">(7 derniers jours, ${EN.length})</span></h3>${EN.length ? `<ul class="tb-envois tb-envois-tous">${EN.map(({ e, ev, d }) => `<li><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${JOURNAL_TXT(ev, noms)} <span class="small muted">· ${quand(d)}</span></li>`).join('')}</ul>` : '<p class="small muted">Rien cette semaine.</p>'}<p class="small"><a href="#" data-o="historique">Tout l’historique de la classe →</a></p></div>
@@ -2101,7 +2103,7 @@ ${GA.map(({ e, g }) => gammeHTML(e, g)).join('')}</ul>` : '<p class="small muted
   const HIS_F = {
     tout: () => true,
     ecrits: e => e.t === 'explique',
-    gammes: e => (e.t === 'explique' && /:w\d+$/.test(e.id || '')) || e.t === 'gamme' || e.t === 'gamme-mot',
+    gammes: e => (e.t === 'explique' && !!gammeId(e.id)) || e.t === 'gamme' || e.t === 'gamme-mot',
     parcours: e => (e.t === 'etape' && !APPRO(e)) || e.t === 'diagnostic',
     appro: e => e.t === 'etape' && APPRO(e),
     flash: e => e.t === 'serie' || e.t === 'bilan' || e.t === 'test',
@@ -2123,7 +2125,7 @@ ${GA.map(({ e, g }) => gammeHTML(e, g)).join('')}</ul>` : '<p class="small muted
     const f = HIS_F[HIS.t] || HIS_F.tout, R = [];
     for (const e of c.eleves) { if (HIS.el && e.id !== HIS.el) continue; const a = A[e.id]; if (!a) continue;
       const G = {}; a.gammes.forEach(g => { G[g.id] = g; });
-      for (const ev of a.J) { const d = Date.parse(ev.ts); if (!(d >= debut) || !f(ev)) continue; R.push({ e, ev, d, g: G[ev.id] }); } }
+      for (const ev of a.J) { const d = Date.parse(ev.ts); if (!(d >= debut) || !f(ev)) continue; R.push({ e, ev, d, g: G[ev.t === 'explique' ? gammeId(ev.id) : ''] }); } }
     R.sort((p, q) => q.d - p.d);
     const V = R.slice(0, HIS.n);
     let jour = '', h = '';
@@ -3522,7 +3524,7 @@ ${sousOnglets('gestion')}
     try {
       if (x === 'deconnexion') { arreterVeille(); RECUS = []; panneau(); mdp = ''; try { sessionStorage.removeItem('labo.prof'); } catch (e) { } fetch('/labo/flashcards-prof/?sortir=1').catch(() => { }); return connexion(); }
       if (x === 'notif-fermer') { RECUS = []; return panneau(); }
-      if (x === 'notif-eleve') { const k = t.dataset.cl + '/' + t.dataset.el, gam = RECUS.some(r => r.cl + '/' + r.el === k && r.ev && r.ev.t === 'explique' && /:w\d+$/.test(r.ev.id || '')); RECUS = RECUS.filter(r => r.cl + '/' + r.el !== k); panneau();
+      if (x === 'notif-eleve') { const k = t.dataset.cl + '/' + t.dataset.el, gam = RECUS.some(r => r.cl + '/' + r.el === k && r.ev && r.ev.t === 'explique' && /:w\d+(-\d+)?$/.test(r.ev.id || '')); RECUS = RECUS.filter(r => r.cl + '/' + r.el !== k); panneau();
         if (onglet === 'gestion' && SOUS.gestion === 'classes') lireForm(); clSel = t.dataset.cl; majClasses(); onglet = 'eleves'; garderVue(); LABO_TDB.vider(); document.querySelectorAll('#p-tabs [data-o]').forEach(b => b.dataset.o === 'eleves' ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); centrerOnglet(); /* une gamme reçue : la fiche s'ouvre sur « Suivi du professeur », où elle se lit et se valide (08/12/2026) */
         await LABO_TDB.eleve(ctx, t.dataset.el, gam ? 'prof' : undefined); if (gam) { const g = document.getElementById('tb-gammes-el'); if (g) g.scrollIntoView({ block: 'start' }); } return; }
       if (x === 'notif-test') { RECUS = RECUS.concat([{ cl: clSel, el: '', prenom: 'Exemple', classe: (CL.list.find(z => z.id === clSel) || {}).nom || 'Classe', ev: { ts: new Date().toISOString(), t: 'bilan', lots: 3 } }]); return panneau(); }
