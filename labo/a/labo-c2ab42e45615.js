@@ -37514,7 +37514,7 @@ ${seuls.length ? `<ul class="tb-envois">${seuls.map(([id, f]) => `<li><span><b>$
   function gammeConsigne(g) {
     const d = (((window.LABO_BILANS_REF || {}).gm) || {})[String(g.id || '').replace(/:w\d+$/, '')];
     if (!d) return g.q ? `<p class="small muted tb-g-q">${esc(g.q)}</p>` : '';
-    return `<div class="tb-g-cons"><p>${d.t ? `<b>${d.t}.</b> ` : ''}${d.p}${d.q ? ` <b>${d.q}</b>` : ''}</p>${d.crit.length ? `<p class="small muted">Ce que l’élève devait vérifier${NB}:</p><ul class="small">${d.crit.map(c => `<li>${c}</li>`).join('')}</ul>` : ''}</div>`;
+    return `<div class="tb-g-cons"><p>${d.t ? `<b>${d.t}.</b> ` : ''}${d.p}${d.q ? ` <b>${d.q}</b>` : ''}</p>${d.crit.length ? `<details class="tb-g-crit"><summary class="small muted">Ce que l’élève devait vérifier</summary><ul class="small">${d.crit.map(c => `<li>${c}</li>`).join('')}</ul></details>` : ''}</div>`;
   }
   function gammeHTML(e, g, avecNom) {
     const m = g.mot, rep = m && m.r && (!g.ts || !m.d || Date.parse(g.ts) <= Date.parse(m.d.split('/').reverse().join('-') + 'T23:59:59'));

@@ -1653,4 +1653,6 @@ body>.wrap{padding-top:0}
 .tb-g-cons{margin:6px 0 8px;padding:8px 12px;border-left:3px solid var(--line);background:color-mix(in srgb,var(--ink) 3%,transparent);border-radius:0 8px 8px 0}
 .tb-g-cons p{margin:0 0 4px}
 .tb-g-cons ul{margin:0;padding-left:1.2em}
+.tb-g-crit summary{cursor:pointer}
+.tb-g-crit ul{margin-top:4px}
 
