@@ -1052,7 +1052,7 @@ ul.fl-puces>li>p{margin:0 0 6px}
 .cle-box ol.pas{gap:12px}
 .cours-bases .cle-box .ex-resolu{background:none;padding:0;margin:0}
 .cle-sous{background:var(--sheet);border-radius:10px;padding:10px 14px;margin-top:14px}
-.etiq{display:inline-block;padding:0 8px;border-radius:6px;font-weight:600;font-style:normal;line-height:1.6}
+span.etiq{display:inline-block;padding:0 8px;border-radius:6px;font-weight:600;font-style:normal;line-height:1.6}
 .etiq.c1,.etiq.cod{background:#dce7f8;color:#2b5590}.etiq.c2,.etiq.coi{background:#fbe5d0;color:#8f4c15}.etiq.c3,.etiq.attr{background:#dbefe1;color:#2a6b3e}
 .t-attr{color:#2a6b3e;font-weight:600}
 :root[data-theme="dark"] .etiq.c1,:root[data-theme="dark"] .etiq.cod{background:#1f3352;color:#a8c6f2}:root[data-theme="dark"] .etiq.c2,:root[data-theme="dark"] .etiq.coi{background:#4a3018;color:#f2bf8c}:root[data-theme="dark"] .etiq.c3,:root[data-theme="dark"] .etiq.attr{background:#1d3d29;color:#97d8aa}:root[data-theme="dark"] .t-attr{color:#97d8aa}
@@ -1065,6 +1065,37 @@ ul.fl-puces>li>p{margin:0 0 6px}
 
 /* (i) du Défi, en haut à droite (Augustin, 09/12/2026) */
 .n-defi>summary>.info{margin-left:auto;align-self:center}.n-defi>summary>.info .info-b{left:auto;right:-6px;transform:none}
+
+/* Relecture 6ᵉ L3–L9 (Augustin, 09/12/2026) */
+/* surlignages de couleur (propositions, radical / terminaison) */
+.sl{border-radius:4px;padding:0 3px;font-style:italic}.sl1{background:#dce7f8}.sl2{background:#fbe5d0}.sl3{background:#dbefe1}
+.sl i,.sl i.surl{background:none;padding:0}
+:root[data-theme="dark"] .sl1{background:#1f3352}:root[data-theme="dark"] .sl2{background:#4a3018}:root[data-theme="dark"] .sl3{background:#1d3d29}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sl1{background:#1f3352}:root:not([data-theme="light"]) .sl2{background:#4a3018}:root:not([data-theme="light"]) .sl3{background:#1d3d29}}
+/* tableaux de conjugaison en colonnes */
+table.conj{width:auto;min-width:220px}table.conj td:first-child{color:var(--muted);padding-right:18px}
+/* étiquettes sous les mots d’un exemple, avec flèche de la même couleur */
+.ex-etq{display:flex;flex-wrap:wrap;gap:6px 22px;margin:8px 0 12px 20px}
+.ex-etq .mot{display:inline-flex;flex-direction:column;align-items:center;gap:0}.ex-etq .mot>i{font-size:1.08em}
+.ex-etq .fl{font-weight:700;line-height:1.1}.fl.f1{color:#2b5590}.fl.f2{color:#8f4c15}.fl.f3{color:#2a6b3e}
+/* sujet entouré + flèche colorée vers la terminaison */
+b.ent{border:1.5px solid currentColor;border-radius:999px;padding:0 5px}
+.arc.a1{--m:#2b5590}.arc.a2{--m:#8f4c15}.arc.a3{--m:#2a6b3e}
+.cle-box>.cle-sous:first-child{margin-top:0}.n-ret .cle-sous,.n-ret>.cle-box{margin-top:12px}
+/* exercice « relier » */
+.rel{position:relative;display:grid;grid-template-columns:minmax(0,24em) minmax(48px,160px) max-content;align-items:center;margin:6px 0 8px}
+.rel-g{grid-column:1;display:flex;flex-direction:column;gap:10px}.rel-l{grid-column:3;display:flex;flex-direction:column;gap:12px}
+.rel-svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.rel-svg line{stroke:var(--icon);stroke-width:2.5;stroke-linecap:round}.rel-svg circle{fill:var(--icon)}
+.rel-svg g.ok line{stroke:#2e7d4f}.rel-svg g.ok circle{fill:#2e7d4f}.rel-svg g.ko line{stroke:var(--brick)}.rel-svg g.ko circle{fill:var(--brick)}
+.rel-p{font:inherit;text-align:left;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);cursor:pointer}
+.rel-p.lie{border-color:var(--icon)}.rel-p.ok{border-color:#2e7d4f}.rel-p.ko{border-color:var(--brick)}.rel-p:disabled{cursor:default;color:var(--ink)}
+.rel-lab{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:8px;border:1px solid var(--clay);background:var(--acc-soft);color:var(--ink);cursor:pointer}
+.rel-p.sel,.rel-lab.sel{outline:2px solid var(--icon);outline-offset:2px}.rel-lab:disabled{cursor:default;opacity:.7}
+/* bulle de remarque hors encadré, tableaux sans espace entre radical et terminaison */
+:not(.cle-box)>.cle-sous{background:var(--paper);border:1px solid var(--line)}
+table.conj .sl{padding:0 1px;border-radius:2px}
+@media (max-width:600px){.rel{grid-template-columns:minmax(0,1fr) 34px max-content}.rel-lab{padding:6px 8px}}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
