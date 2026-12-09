@@ -35589,7 +35589,7 @@ const LABO = (function () {
       F = consigne(e, 'Réponds aux questions une par une.') + it.map(x => `<p class="ph">${fmt(x.p)}</p>${x.essais && x.essais.length ? `<p class="aide">Essais${NB}: ${x.essais.map(s => `<i>${fmt(s[1])}</i>`).join(' · ')}</p>` : ''}<ol class="items">${(x.pas || []).map(p => li(`<span class="q">${fmt(p.q)}</span>${cases(p.o)}`)).join('')}</ol>`).join('');
       C = [].concat(...it.map(x => (x.pas || []).map(p => [p.r, ''])));
     } else if (k === 'explique' || e.libre) {
-      F = it.map(x => `${consigne(e, '')}<p class="q">${fmt(x.p)}</p>${x.q ? `<p class="q">${fmt(String(x.q).replace(/ avec le bouton/g, ''))}</p>` : ''}${x.amorce ? `<p class="aide">Pour commencer${NB}: <i>${fmt(x.amorce)}</i></p>` : ''}${lignes(5)}${x.crit ? `<div class="verif"><p class="aide">Je vérifie${NB}:</p>${x.crit.map(c => `<span class="opt bloc"><span class="case"></span>${fmt(c)}</span>`).join('')}</div>` : ''}`).join('');
+      F = it.map(x => `${consigne(e, '')}<p class="q">${fmt(x.p)}</p>${x.q ? `<p class="q">${fmt(String(x.q).replace(/ avec le bouton/g, ''))}</p>` : ''}${x.amorce ? `<p class="aide">Pour commencer${NB}: <i>${fmt(x.amorce)}</i></p>` : ''}${lignes(5)}${x.crit ? `<div class="verif"><p class="aide">Je vérifie${NB}:</p><div class="v-cases">${x.crit.map(c => `<span class="opt bloc"><span class="case"></span>${fmt(c)}</span>`).join('')}</div></div>` : ''}`).join('');
       C = it.map(x => [x.x ? 'Exemple de réponse' + NB + ': ' + x.x : '', '', 1]);
     } else {
       F = consigne(e, '') + `<ol class="items">${it.map(x => li(fmt(Array.isArray(x) ? x[0] : x.p || x.q || ''))).join('')}</ol>`;
@@ -35703,6 +35703,21 @@ const LABO = (function () {
   .corrige h5 { margin: 9px 0 3px; font-size: 11pt; } .cor-exo { break-inside: avoid; } .corrige .x { color: #3c4655; font-size: 10.5pt; }
   .corrige ol.items > li { margin-bottom: 3px; }
   .m-ph { --c: #3f6fb5; } .m-gn { --c: #2f7d6d; } .m-gv { --c: #b25751; } .m-ac { --c: #a2456f; } .m-ho { --c: #8a5a14; } .m-fm { --c: #7a5c99; }
+  /* lisibilité (Augustin, 09/12/2026, 22 h 51), étapes en cartouche pleine largeur, exercices repérables (filet + titre teinté),
+     consignes et « Je vérifie » en bulles grises, cases en colonnes, tableaux pleine largeur, source du texte à droite */
+  h3 { margin: 16px 0 8px; padding: 5px 10px; border-radius: 6px; background: var(--c, #2f4f73); color: #fff; }
+  h3 .sn { background: #fff; color: var(--c, #2f4f73); font-weight: 700; }
+  .exo { margin-top: 16px; padding-left: 9px; border-left: 2.5px solid color-mix(in srgb, var(--c, #2f4f73) 45%, #fff); }
+  section > .exo:first-child, section > .cols:first-child > .exo:first-child, h3 + .exo, h3 + .cols > .exo:first-child { margin-top: 6px; }
+  .cols .exo + .exo { margin-top: 16px; }
+  .exo h4 { margin: 0 0 5px; padding: 3px 8px; border-radius: 5px; background: color-mix(in srgb, var(--c, #2f4f73) 11%, #fff); }
+  .cons { margin: 0 0 6px; padding: 4px 9px; border-radius: 7px; background: #eef1f5; }
+  .verif { margin: 6px 0 2px; padding: 5px 10px 6px; border-radius: 7px; background: #eef1f5; }
+  .verif .aide { margin: 0 0 3px; font-weight: 700; }
+  .v-cases { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; } .v-cases .opt.bloc { margin: 0; }
+  .cols .v-cases { grid-template-columns: 1fr; }
+  table.t-etq { width: 100%; table-layout: fixed; } .t-etq td { padding: 4px 6px; }
+  .texte .src { text-align: right; font-style: italic; margin-top: 4px; }
   @media print { body { background: #fff; } .barre { display: none; } .pages { margin: 0; max-width: none; } article { box-shadow: none; padding: 0; margin: 0; } }
   `;
 
