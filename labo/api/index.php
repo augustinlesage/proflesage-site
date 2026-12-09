@@ -148,6 +148,19 @@ function seanceDe(string $cl, string $el): ?string {
 function isoDans(int $sec): string { return gmdate('Y-m-d\TH:i:s.000\Z', time() + $sec); }
 function ticketValide(array $rec, string $id): bool { $t = $rec['ticketsC'][$id] ?? null; return is_string($t) && strtotime($t) > time(); }
 /* garde côté serveur : les essais de ceinture comptés qui arrivent sans ticket valide sont remplacés par ce que le serveur sait déjà */
+/* ceinture refusée par le professeur (09/12/2026, Augustin : « un bouton supprimer pour effacer une soumission que je ne veux pas valider ») :
+   rec['ceintRefus'][id] = { s: « date|score|total », n: nombre d'essais notés }. Tant que l'élève renvoie ce même passage (même signature,
+   pas d'essai de plus), le serveur l'ignore ; un nouveau passage réussi repasse normalement. */
+function sigC($s): string { $s = objA($s); return (string) ($s['date'] ?? '') . '|' . (0 + (float) ($s['score'] ?? 0)) . '|' . (0 + (float) ($s['total'] ?? 0)); }
+function ceintRefusDe($r) { $g = is_array($r['ceintRefus'] ?? null) ? $r['ceintRefus'] : []; return $g ?: new stdClass(); }
+function sansRefus(array $rec, array $neuf): array {
+  $R = is_array($rec['ceintRefus'] ?? null) ? $rec['ceintRefus'] : []; if (!$R) return $neuf;
+  $C = objA(($neuf['labo'] ?? [])['ceintures'] ?? []); if (!$C) return $neuf;
+  foreach ($R as $id => $t) { $s = isset($C[$id]) ? objA($C[$id]) : null;
+    if ($s && rangC($s) >= 2 && sigC($s) === (string) ($t['s'] ?? '') && count((array) ($s['hist'] ?? [])) <= (int) ($t['n'] ?? 0)) unset($C[$id]); }
+  $neuf['labo']['ceintures'] = $C ?: new stdClass();
+  return $neuf;
+}
 function cleHist($h): string { $h = objA($h); return json_encode([$h['d'] ?? '', $h['sc'] ?? '', $h['n'] ?? '', $h['r'] ?? '']); }
 function filtrerCeintures(array &$rec, array $avant, array $neuf): array {
   if (!reglages()['ceintSeance']) return $neuf;
@@ -479,7 +492,7 @@ function eleve(string $action, array $body): void {
     avecVerrou("{$j['cl']}-{$j['el']}", function () use ($j, $action, $body) {
       $rec = lireJ(recRel($j['cl'], $j['el']));
       if (!$rec || (int) ($rec['pv'] ?? 0) !== $j['pv']) erreur('Session expirée : reconnecte-toi.', 401);
-      if ($action === 'charger') { $g = (lireJ('cahier-badges.json', [])['eleves'] ?? [])[$j['el']]['graphie'] ?? null; repondre(['etat' => etatPropre($rec['etat'] ?? []), 'gammes' => gammesDe($rec), 'gammesMot' => gammesMotDe($rec), 'diagOK' => diagOKDe($rec)] + ($g === null ? [] : ['graphie' => (bool) $g])); }
+      if ($action === 'charger') { $g = (lireJ('cahier-badges.json', [])['eleves'] ?? [])[$j['el']]['graphie'] ?? null; repondre(['etat' => etatPropre($rec['etat'] ?? []), 'gammes' => gammesDe($rec), 'gammesMot' => gammesMotDe($rec), 'diagOK' => diagOKDe($rec), 'ceintRefus' => ceintRefusDe($rec)] + ($g === null ? [] : ['graphie' => (bool) $g])); }
       /* notification « Nouveau badge » (Augustin, 06/12/2026) : bvus = badges déjà montrés à l'élève (null = jamais : rien n'est annoncé la première fois) */
       if ($action === 'badges') repondre(badgesEleve($j['cl'], $j['el']) + ['vus' => isset($rec['bvus']) && is_array($rec['bvus']) ? $rec['bvus'] : null]);
       if ($action === 'badges-vus') {
@@ -506,7 +519,7 @@ function eleve(string $action, array $body): void {
       }
       $txt = json_encode($body['etat'] ?? new stdClass()); if (strlen((string) $txt) > MAX_ETAT) erreur('Progression trop volumineuse.', 413);
       $avant = etatPropreA($rec['etat'] ?? []);
-      $apres = fusion($avant, filtrerCeintures($rec, $avant, etatPropreA($body['etat'] ?? [])));
+      $apres = fusion($avant, filtrerCeintures($rec, $avant, sansRefus($rec, etatPropreA($body['etat'] ?? []))));
       ajouterJournal($j['cl'], $j['el'], differences($avant, $apres, maintenant()));
       /* un nouveau diagnostic d'entrée referme l'autorisation donnée par le professeur (08/12/2026) */
       if (!empty($rec['diagOK']) && is_array($rec['diagOK'])) { $da = objA((($avant['labo'] ?? [])['parcours'] ?? [])['diag'] ?? []); $db = objA((($apres['labo'] ?? [])['parcours'] ?? [])['diag'] ?? []);
@@ -836,7 +849,7 @@ function prof(string $action, array $body): void {
       repondre(['ok' => true, 'n' => $n]);
     });
   }
-  if (in_array($action, ['reinit-code', 'reinit-bilans', 'effacer', 'valider'], true)) {
+  if (in_array($action, ['reinit-code', 'reinit-bilans', 'effacer', 'valider', 'refuser-ceinture'], true)) {
     $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
     avecVerrou("$cl-$el", function () use ($action, $cl, $el, $body) {
       if ($action === 'effacer') {
@@ -847,6 +860,14 @@ function prof(string $action, array $body): void {
       $r = lireJ(recRel($cl, $el)); if (!$r) erreur('Élève sans progression.', 404);
       if ($action === 'reinit-code' || $action === 'reinit-bilans') { unset($r['pin'], $r['bperso']); $r['pv'] = ($r['pv'] ?? 0) + 1; $r['essais'] = 0; $r['bloque'] = 0; unset($r['blocs']);
         ajouterJournal($cl, $el, [['ts' => maintenant(), 't' => 'code', 'quoi' => codeDefaut($el) !== '' ? 'remis par défaut (date de naissance)' : 'remis à zéro']]); }
+      elseif ($action === 'refuser-ceinture') {
+        $id = (string) ($body['ceinture'] ?? ''); $s = $r['etat']['labo']['ceintures'][$id] ?? null;
+        if (!is_array($s) || ($s['etat'] ?? '') !== 'reussie') erreur('Ceinture non réussie.');
+        $r['ceintRefus'] = is_array($r['ceintRefus'] ?? null) ? $r['ceintRefus'] : [];
+        $r['ceintRefus'][$id] = ['s' => sigC($s), 'n' => count((array) ($s['hist'] ?? [])), 'd' => (string) ($body['date'] ?? '')];
+        unset($r['etat']['labo']['ceintures'][$id]); if (!$r['etat']['labo']['ceintures']) $r['etat']['labo']['ceintures'] = new stdClass();
+        ajouterJournal($cl, $el, [['ts' => maintenant(), 't' => 'ceinture-refus', 'id' => $id, 'date' => (string) ($s['date'] ?? ''), 'score' => $s['score'] ?? null, 'total' => $s['total'] ?? null]]);
+      }
       else {
         $avant = etatPropreA($r['etat'] ?? []);
         $s = $r['etat']['labo']['ceintures'][$body['ceinture'] ?? ''] ?? null;
