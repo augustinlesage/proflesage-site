@@ -35713,7 +35713,9 @@ const LABO = (function () {
   .exo { margin-top: 24px; padding-left: 9px; border-left: 2.5px solid color-mix(in srgb, var(--c, #2f4f73) 45%, #fff); }
   section > .exo:first-child, section > .cols:first-child > .exo:first-child, h3 + .exo, h3 + .cols > .exo:first-child { margin-top: 6px; }
   .cols .exo + .exo { margin-top: 24px; }
-  hr.sep { border: 0; border-top: 1pt solid #c3cbd6; margin: 20px 0 0; } hr.sep + .exo, hr.sep + .cols > .exo:first-child { margin-top: 16px; }
+  hr.sep { border: 0; border-top: 1pt solid #c3cbd6; margin: 20px 0 14px; } hr.sep + .exo { margin-top: 0; }
+  /* colonnes alignées en haut, la marge est portée par le bloc, pas par le premier exercice (Augustin, 10/12/2026) */
+  .cols { margin-top: 6px; } hr.sep + .cols { margin-top: 0; } .exo + .cols { margin-top: 24px; } .cols > .exo:first-child { margin-top: 0 !important; }
   .exo h4 { margin: 0 0 5px; padding: 3px 8px; border-radius: 5px; background: color-mix(in srgb, var(--c, #2f4f73) 11%, #fff); }
   .cons { margin: 0 0 6px; padding: 4px 9px; border-radius: 7px; background: #eef1f5; }
   .ecrire { break-inside: avoid; } .lignes + .ecrire > .lignes { margin-top: -4px; } /* lignes d’écriture + « Je vérifie » jamais séparés */
