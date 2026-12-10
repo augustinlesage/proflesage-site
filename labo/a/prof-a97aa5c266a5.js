@@ -3019,7 +3019,10 @@ const LABO_ESP = (function () {
     const eus = {}, tro = {};
     ((C && C.badges) || []).forEach(b => { eus[b.id] = b; });
     ((C && C.trophees) || []).forEach(b => { tro[b.id] = b; });
-    const resume = C ? ` · ${plur(C.n, 'badge')}${C.actif ? ` · ${plur(C.pass, 'passeport')} complet${C.pass > 1 ? 's' : ''}` : ''}` : '';
+    /* passeports : badges du Cahier + badges du Laboratoire (Augustin, 10/12/2026 : « compte les badges du laboratoire aussi dans les passeports ») */
+    const nLab = k1 + k2 + (LB.PAR ? LB.PAR.filter(b => lab[b.id]).length : 0), PASS = 10;
+    const nPass = C ? Math.max(C.pass || 0, Math.floor(((C.n || 0) + nLab) / PASS)) : 0;
+    const resume = C ? ` · ${plur(C.n, 'badge')}${C.actif ? ` · ${plur(nPass, 'passeport')} complet${nPass > 1 ? 's' : ''}` : ''}` : '';
     if (K && (K.badges || []).length) {
       /* catalogue complet : obtenus en couleur, les autres en gris ; un badge obtenu absent du catalogue (supprimé depuis) reste affiché */
       const liste = K.badges.concat(Object.values(eus).filter(b => !K.badges.some(x => x.id === b.id)));
@@ -3038,11 +3041,12 @@ const LABO_ESP = (function () {
     /* résumé en tête (Augustin, 10/12/2026, capture du Cahier : « 1 badge · 1 différent sur 50 · 0 passeport complet » + « Passeport en cours : 1/10 ») */
     let res = '';
     if (C) {
-      const tot = K && (K.badges || []).length ? K.badges.length : 0, PASS = 10;
-      const enCours = Math.max(0, Math.min(PASS, (C.n || 0) - (C.pass || 0) * PASS));
-      res = `<div class="bg-res"><p><b>${C.n || 0}</b>${NB}badge${(C.n || 0) > 1 ? 's' : ''} · <b>${C.dif || 0}</b>${NB}différent${(C.dif || 0) > 1 ? 's' : ''}${tot ? ` sur ${tot}` : ''}${C.actif ? ` · <b>${C.pass || 0}</b>${NB}passeport${(C.pass || 0) > 1 ? 's' : ''} complet${(C.pass || 0) > 1 ? 's' : ''}` : ''}`
-        + ` · <b>${k1 + k2 + (LB.PAR ? LB.PAR.filter(b => lab[b.id]).length : 0)}</b>${NB}badge${k1 + k2 + (LB.PAR ? LB.PAR.filter(b => lab[b.id]).length : 0) > 1 ? 's' : ''} du Laboratoire</p>`
-        + (C.actif ? `<div class="bg-pass" role="progressbar" aria-valuemin="0" aria-valuemax="${PASS}" aria-valuenow="${enCours}" aria-label="Passeport en cours"><span style="width:${enCours * 100 / PASS}%"></span><b>Passeport en cours${NB}: ${enCours}/${PASS}</b></div>` : '') + '</div>';
+      const tot = K && (K.badges || []).length ? K.badges.length : 0;
+      const enCours = Math.max(0, Math.min(PASS, (C.n || 0) + nLab - nPass * PASS));
+      res = `<div class="bg-res"><p><b>${C.n || 0}</b>${NB}badge${(C.n || 0) > 1 ? 's' : ''} · <b>${C.dif || 0}</b>${NB}différent${(C.dif || 0) > 1 ? 's' : ''}${tot ? ` sur ${tot}` : ''}`
+        + ` · <b>${nLab}</b>${NB}badge${nLab > 1 ? 's' : ''} du Laboratoire${C.actif ? ` · <b>${nPass}</b>${NB}passeport${nPass > 1 ? 's' : ''} complet${nPass > 1 ? 's' : ''}` : ''}</p>`
+        + (C.actif ? `<div class="bg-pass" role="progressbar" aria-valuemin="0" aria-valuemax="${PASS}" aria-valuenow="${enCours}" aria-label="Passeport en cours"><span style="width:${enCours * 100 / PASS}%"></span><b>Passeport en cours${NB}: ${enCours}/${PASS}</b></div>`
+          + `<p class="small bg-pass-n">Tes badges du Cahier de suivi et ceux du Laboratoire remplissent ensemble tes passeports.</p>` : '') + '</div>';
     }
     return res + `<p class="small pp-leg">Les badges en couleur sont obtenus${NB}; les gris sont encore à gagner.</p>` + h;
   }
@@ -3063,7 +3067,7 @@ const LABO_ESP = (function () {
       (m, av, n, mot, suite) => av + n + ' ' + mot + suite.replace(/\b(justifiée|rendue|signée)s\b/g, '$1'));
     let h = A.length ? `<h3 class="bg-h">Mes alertes <span>${A.length}</span></h3><ul class="cpt-al">${A.map(a => `<li class="cpt-al-${a.cls === 'sun' ? 'sun' : 'red'}"><span class="cpt-al-l">${esc(a.lab)}</span> ${esc(accordAl(a.txt)).replace(/^T([123]) : /, (m, t) => TRIMS[t - 1] + NB + ': ')}${a.date ? ` <small>(${esc(frJ(a.date))})</small>` : ''}</li>`).join('')}</ul>` : '';
     h += notes.length ? `<h3 class="bg-h">Ma note de vie de classe</h3><div class="cpt-notes">${notes.map(carte).join('')}</div>` : '';
-    if (notes.length && c.depart != null) h += `<p class="small cpt-calc">Comment elle est calculée${NB}: tu pars de ${esc(virg(c.depart))}${NB}; chaque point gagné ou perdu compte ${esc(virg(c.pt))}${K.passeport && c.tampon ? `, chaque badge ajoute ${esc(virg(c.tampon))}` : ''}${K.passeport && c.passeport ? `, chaque passeport complet ajoute ${esc(virg(c.passeport))}` : ''}. ${K.passeport && c.tampon ? 'Les points comptent pour leur trimestre, mais tes badges comptent pour tous les trimestres\u202f: un badge gagné au 1<sup>er</sup> trimestre compte encore au 2<sup>e</sup> et au 3<sup>e</sup>. ' : ''}La note reste entre 0 et 20, arrondie au demi-point.</p>`;
+    if (notes.length && c.depart != null) h += `<p class="small cpt-calc">Comment elle est calculée${NB}: tu pars de ${esc(virg(c.depart))}${NB}; chaque point gagné ou perdu compte ${esc(virg(c.pt))}${K.passeport && c.tampon ? `, chaque badge ajoute ${esc(virg(c.tampon))}` : ''}${K.passeport && c.passeport ? `, chaque passeport complet ajoute ${esc(virg(c.passeport))}` : ''}. ${K.passeport && c.passeport ? `Tes badges du Laboratoire comptent aussi pour remplir tes passeports. ` : ''}${K.passeport && c.tampon ? 'Les points comptent pour leur trimestre, mais tes badges comptent pour tous les trimestres\u202f: un badge gagné au 1<sup>er</sup> trimestre compte encore au 2<sup>e</sup> et au 3<sup>e</sup>. ' : ''}La note reste entre 0 et 20, arrondie au demi-point.</p>`;
     /* légende du cahier de suivi (Augustin, 10/12/2026 : « dans Mon comportement ajoute la légende du cahier avec les points à gagner ou à perdre ») */
     h += legende();
     const H = K.hist || [], ts = [...new Set(H.map(e => e.t).filter(Boolean))].sort();
