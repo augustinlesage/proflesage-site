@@ -1182,7 +1182,7 @@ html.dys .arr-nom,html.dys .compte-b,html.dys .compte-menu{border:2px solid var(
 .bg-pass span{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(90deg,var(--sun,#f7cc73),#d59b5f)}
 .bg-pass b{position:relative;display:block;padding:0 14px;line-height:26px;font-size:.85rem;color:var(--ink)}
 html.dys .bg-pass{border:2px solid var(--ink)}
-.bg-pass-n{margin:6px 0 0;color:var(--muted)}
+.bg-pass-l{display:flex;align-items:center;gap:10px}.bg-pass-l .bg-pass{flex:1}.bg-pass-l .info .info-b{left:auto;right:-6px;transform:none}
 .bg-carnets{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:6px 0 14px;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,#e6c66e 30%,var(--sheet)),var(--sheet));border:1px solid color-mix(in srgb,#d9b85c 55%,transparent)}
 .bg-carnets-l{display:flex;align-items:flex-end}
 .bg-carnets-l .bg-carnet{flex:none;filter:drop-shadow(0 4px 6px rgba(27,37,80,.25))}

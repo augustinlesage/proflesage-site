@@ -38541,6 +38541,7 @@ const LABO_ESP = (function () {
 <g transform="translate(60 108) rotate(${tamp})"><rect x="-30" y="-11" width="60" height="22" rx="4" fill="#fff" fill-opacity=".92" stroke="#d64545" stroke-width="2.2"/><rect x="-26.5" y="-7.5" width="53" height="15" rx="2" fill="none" stroke="#d64545" stroke-width=".8"/>
 <text y="3.6" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" letter-spacing=".8" fill="#d64545">COMPLET</text></g></svg>`;
   }
+  const INFO_PASS = 'Tes badges du Cahier de suivi et ceux du Laboratoire remplissent ensemble tes passeports.';
   function passeports(n) {
     const MAX = 6, vus = Math.min(n, MAX);
     const titre = n === 1 ? `Bravo${NB}! Ton premier passeport est complet.` : `Bravo${NB}! ${n}${NB}passeports complets.`;
@@ -38587,8 +38588,8 @@ const LABO_ESP = (function () {
       res = `<div class="bg-res"><p><b>${C.n || 0}</b>${NB}badge${(C.n || 0) > 1 ? 's' : ''} · <b>${C.dif || 0}</b>${NB}différent${(C.dif || 0) > 1 ? 's' : ''}${tot ? ` sur ${tot}` : ''}`
         + ` · <b>${nLab}</b>${NB}badge${nLab > 1 ? 's' : ''} du Laboratoire${C.actif ? ` · <b>${nPass}</b>${NB}passeport${nPass > 1 ? 's' : ''} complet${nPass > 1 ? 's' : ''}` : ''}</p>`
         + (C.actif && nPass ? passeports(nPass) : '')
-        + (C.actif ? `<div class="bg-pass" role="progressbar" aria-valuemin="0" aria-valuemax="${PASS}" aria-valuenow="${enCours}" aria-label="Passeport en cours"><span style="width:${enCours * 100 / PASS}%"></span><b>Passeport en cours${NB}: ${enCours}/${PASS}</b></div>`
-          + `<p class="small bg-pass-n">Tes badges du Cahier de suivi et ceux du Laboratoire remplissent ensemble tes passeports.</p>` : '') + '</div>';
+        + (C.actif ? `<div class="bg-pass-l"><div class="bg-pass" role="progressbar" aria-valuemin="0" aria-valuemax="${PASS}" aria-valuenow="${enCours}" aria-label="Passeport en cours"><span style="width:${enCours * 100 / PASS}%"></span><b>Passeport en cours${NB}: ${enCours}/${PASS}</b></div>`
+          + `<span class="info" tabindex="0" role="note" aria-label="${INFO_PASS}">i<span class="info-b">${INFO_PASS}</span></span></div>` : '') + '</div>';
     }
     return res + h; /* phrase « en couleur / en gris » retirée : déjà sous le titre de la page (Augustin, 10/12/2026) */
   }
