@@ -38540,7 +38540,16 @@ const LABO_ESP = (function () {
       h += `<h3 class="bg-h pp-h">Badges du Cahier de suivi <span>${C.dif}${NB}différent${C.dif > 1 ? 's' : ''}${resume}</span></h3>`;
       h += grille(cats.flatMap(c => C.badges.filter(b => (b.cat || 'Badges') === c).map(b => it(b, true, b.date, b.n))).concat((C.trophees || []).map(b => it(b, true, '', 0))));
     } else h += `<h3 class="bg-h pp-h">Badges du Cahier de suivi</h3><p class="small">Pas encore de badge du Cahier de suivi ici. Ils apparaitront quand ton professeur t’en donnera.</p>`;
-    return `<p class="small pp-leg">Les badges en couleur sont obtenus${NB}; les gris sont encore à gagner.</p>` + h;
+    /* résumé en tête (Augustin, 10/12/2026, capture du Cahier : « 1 badge · 1 différent sur 50 · 0 passeport complet » + « Passeport en cours : 1/10 ») */
+    let res = '';
+    if (C) {
+      const tot = K && (K.badges || []).length ? K.badges.length : 0, PASS = 10;
+      const enCours = Math.max(0, Math.min(PASS, (C.n || 0) - (C.pass || 0) * PASS));
+      res = `<div class="bg-res"><p><b>${C.n || 0}</b>${NB}badge${(C.n || 0) > 1 ? 's' : ''} · <b>${C.dif || 0}</b>${NB}différent${(C.dif || 0) > 1 ? 's' : ''}${tot ? ` sur ${tot}` : ''}${C.actif ? ` · <b>${C.pass || 0}</b>${NB}passeport${(C.pass || 0) > 1 ? 's' : ''} complet${(C.pass || 0) > 1 ? 's' : ''}` : ''}`
+        + ` · <b>${k1 + k2 + (LB.PAR ? LB.PAR.filter(b => lab[b.id]).length : 0)}</b>${NB}badge${k1 + k2 + (LB.PAR ? LB.PAR.filter(b => lab[b.id]).length : 0) > 1 ? 's' : ''} du Laboratoire</p>`
+        + (C.actif ? `<div class="bg-pass" role="progressbar" aria-valuemin="0" aria-valuemax="${PASS}" aria-valuenow="${enCours}" aria-label="Passeport en cours"><span style="width:${enCours * 100 / PASS}%"></span><b>Passeport en cours${NB}: ${enCours}/${PASS}</b></div>` : '') + '</div>';
+    }
+    return res + `<p class="small pp-leg">Les badges en couleur sont obtenus${NB}; les gris sont encore à gagner.</p>` + h;
   }
   const TRIMS = ['1<sup>er</sup> trimestre', '2<sup>e</sup> trimestre', '3<sup>e</sup> trimestre'];
   const virg = n => String(n).replace('.', ',');

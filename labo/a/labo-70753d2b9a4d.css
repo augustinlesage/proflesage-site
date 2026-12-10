@@ -1235,6 +1235,14 @@ html.dys .arr-nom,html.dys .compte-b,html.dys .compte-menu{border:2px solid var(
 .pp-leg{margin:18px 0 0;color:var(--muted)}
 .bg-svg{display:block;overflow:visible;flex:0 0 auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.18))}
 .bg-svg.verrou{opacity:.85;filter:none}
+/* résumé de Mes badges (10/12/2026) */
+.bg-res{max-width:620px;margin:4px 0 0}
+.bg-res p{margin:0 0 8px;color:var(--muted)}
+.bg-res p b{color:var(--ink)}
+.bg-pass{position:relative;height:26px;border-radius:999px;background:color-mix(in srgb,var(--sun,#f7cc73) 25%,var(--sheet));overflow:hidden}
+.bg-pass span{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(90deg,var(--sun,#f7cc73),#d59b5f)}
+.bg-pass b{position:relative;display:block;padding:0 14px;line-height:26px;font-size:.85rem;color:var(--ink)}
+html.dys .bg-pass{border:2px solid var(--ink)}
 .bg-h{margin:22px 0 10px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .bg-h span{font-weight:400;letter-spacing:0;margin-left:4px;text-transform:none}
 .bg-h.bg-sous{margin:12px 0 8px;font-size:.72rem}
