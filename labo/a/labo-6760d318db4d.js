@@ -35679,7 +35679,7 @@ const LABO = (function () {
   .opt { display: inline-flex; align-items: baseline; gap: 6px; } .opt.bloc { display: flex; margin: 2px 0; }
   .case { flex: none; display: inline-block; width: 3.2mm; height: 3.2mm; border: 1.2px solid #4a5563; border-radius: 1px; transform: translateY(.4mm); }
   .trou { display: inline-block; min-width: 30mm; border-bottom: 1.2px dotted #4a5563; height: 1em; vertical-align: baseline; }
-  .lignes { margin: 3px 0 4px; } .lignes span { display: block; height: 9mm; border-bottom: 0.8pt solid #9aa3b0; }
+  .lignes { margin: 3px 0 4px; } .lignes span { display: block; height: 9mm; border-bottom: 1.4pt dotted #7a8492; } /* pointillés (Augustin, 10/12/2026) */
   .grp { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 2px 0; } .grp span { padding: 1px 7px; border: 1px solid #b8c0cc; border-radius: 4px; }
   .grp .pp { border-style: dashed; color: #3c4655; }
   .etq span { display: inline-block; margin: 0 4px; padding: 0 7px; border: 1px solid #b8c0cc; border-radius: 10px; font-size: 10.5pt; }
