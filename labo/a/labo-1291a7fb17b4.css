@@ -183,6 +183,10 @@ footer a{color:var(--muted)}
 .btn.small{padding:5px 11px;font-size:.82rem}
 .btn:disabled{opacity:.45;cursor:default}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* Règle d'interface (Augustin, 10/12/2026) : un bouton placé sous un champ ne touche jamais ce champ, il garde un espace net au-dessus.
+   Spécificité nulle (:where) : une marge posée ailleurs reste prioritaire. */
+:where(.p-row,.row,.field,label,textarea,select,input:not([type=checkbox],[type=radio])):where(:has(textarea,select,input:not([type=checkbox],[type=radio])),textarea,select,input,.field)+:where(.row,.p-row):where(:has(>:is(.btn,button):first-child)),
+:where(.field,textarea,select,input:not([type=checkbox],[type=radio]))+:where(.btn,button){margin-top:1rem}
 .muted{color:var(--muted)}
 .small{font-size:.85rem}
 .empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--r)}
@@ -1132,6 +1136,15 @@ p.centre{text-align:center}.ex-ligne.centre{margin-left:0;justify-content:center
 /* Boutons « Imprimer » (plan et étapes) : à droite, avec un fond (Augustin, 09/12/2026) */
 .btn.btn-fiche{margin-left:auto;background:color-mix(in srgb,var(--mod,var(--ink)) 12%,var(--paper,#fff));border-color:color-mix(in srgb,var(--mod,var(--ink)) 30%,transparent)}
 .btn.btn-fiche:hover{background:color-mix(in srgb,var(--mod,var(--ink)) 20%,var(--paper,#fff))}
+/* « Les mots nouveaux » dans Mes bilans et la fiche élève (10/12/2026, serveur/mes-bilans.js mots()) */
+.mb-mots{border-left:5px solid var(--m-entrainements)}
+.mb-mots .mb-tuiles{margin:10px 0 4px}
+.mb-mots-l{margin:12px 0 6px}
+.mb-mots-ko{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.mb-mots-ko li{font-size:.88rem;padding:2px 10px;border-radius:99px;background:var(--m-entrainements-soft);color:var(--m-entrainements);font-weight:600}
+.mb-mots-ko li.muted{background:none;color:var(--muted);font-weight:500}
+html.dys .mb-mots-ko li{background:none;border:1px solid var(--line);color:inherit}
+.mb-mots-ko+.mb-mots-l{margin-top:18px}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
