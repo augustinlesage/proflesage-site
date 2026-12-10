@@ -38590,7 +38590,7 @@ const LABO_ESP = (function () {
         + (C.actif ? `<div class="bg-pass" role="progressbar" aria-valuemin="0" aria-valuemax="${PASS}" aria-valuenow="${enCours}" aria-label="Passeport en cours"><span style="width:${enCours * 100 / PASS}%"></span><b>Passeport en cours${NB}: ${enCours}/${PASS}</b></div>`
           + `<p class="small bg-pass-n">Tes badges du Cahier de suivi et ceux du Laboratoire remplissent ensemble tes passeports.</p>` : '') + '</div>';
     }
-    return res + `<p class="small pp-leg">Les badges en couleur sont obtenus${NB}; les gris sont encore à gagner.</p>` + h;
+    return res + h; /* phrase « en couleur / en gris » retirée : déjà sous le titre de la page (Augustin, 10/12/2026) */
   }
   const TRIMS = ['1<sup>er</sup> trimestre', '2<sup>e</sup> trimestre', '3<sup>e</sup> trimestre'];
   const virg = n => String(n).replace('.', ',');
