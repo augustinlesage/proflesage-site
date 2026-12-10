@@ -290,7 +290,18 @@ function typerLabo(array $l): array {
   foreach (['exercices', 'lecons'] as $k) if (array_key_exists($k, $l)) $l[$k] = typerCarte($l[$k], fn($s) => typer($s, ['ok', 'n', 'score', 'total', 'sec'], ['date', 'niveau'], ['done']));
   if (array_key_exists('tempsC', $l)) $l['tempsC'] = typerNombres($l['tempsC']);
   if (array_key_exists('calli', $l) && !is_array($l['calli'])) unset($l['calli']);
+  if (array_key_exists('mots', $l)) $l['mots'] = typerMots($l['mots']);
   return $l;
+}
+/* « Les mots nouveaux » (/mots/, Augustin 10/12/2026) : passages par jour, état de chaque mot, dernières révisions */
+function typerMots($m): array {
+  $m = is_array($m) ? objA($m) : []; $r = [];
+  $r['vis'] = typerNombres($m['vis'] ?? []);
+  $r['m'] = typerCarte($m['m'] ?? [], function ($x) { $x = typer($x, ['ts'], ['s', 'd', 'mot', 'niv']); if (isset($x['mot'])) $x['mot'] = mb_substr($x['mot'], 0, 80); return array_intersect_key($x, array_flip(['s', 'd', 'ts', 'mot', 'niv'])); });
+  $r['r'] = array_slice(typerListe($m['r'] ?? [], function ($x) { $x = typer($x, ['ts', 'ok', 'n', 'sec'], ['d', 'niv']);
+    $x['ko'] = array_slice(array_values(array_map(fn($k) => mb_substr(sur($k), 0, 80), array_filter(is_array($x['ko'] ?? null) ? $x['ko'] : [], 'is_string'))), 0, 60);
+    return array_intersect_key($x, array_flip(['ts', 'd', 'ok', 'n', 'sec', 'niv', 'ko'])); }), -60);
+  return $r;
 }
 function etatPropreA($e): array { $p = etatPropre($e); return ['labo' => (array) $p['labo'], 'fc' => (array) $p['fc']]; }
 
@@ -346,11 +357,21 @@ function fusion($A, $B): array {
       $r['rec'] = $r['rec'] ?: new stdClass();
       $x1 = $a['fini'] ?? ''; $x2 = $b['fini'] ?? ''; if ($x1 || $x2) $r['fini'] = $x1 && $x2 ? (jourFr($x1) <= jourFr($x2) ? $x1 : $x2) : ($x1 ?: $x2);
       $labo['calli'] = $r; } }
+  if (isset($la['mots']) || isset($lb['mots'])) $labo['mots'] = fusionMots($la['mots'] ?? [], $lb['mots'] ?? [], $maxi);
   $R = objA($fa['res'] ?? []);
   foreach (objA($fb['res'] ?? []) as $k => $s) { $v = $R[$k] ?? null; if (!$v || plusRecent($s, $v)) $R[$k] = $s; }
   $fc = array_merge($fa, $fb); $fc['res'] = $R ?: new stdClass();
   if (!empty($fa['test']) && (empty($fb['test']) || jourFr($fa['test']['date'] ?? '') > jourFr($fb['test']['date'] ?? ''))) $fc['test'] = $fa['test'];
   return ['labo' => $labo, 'fc' => $fc];
+}
+
+/* mots nouveaux : passages (le plus grand nombre par jour), état de chaque mot (le plus récent), révisions (réunion, sans doublon) — même logique que merge.js */
+function fusionMots($a, $b, callable $maxi): array {
+  $a = objA($a); $b = objA($b);
+  $M = objA($a['m'] ?? []); foreach (objA($b['m'] ?? []) as $k => $x) { $v = $M[$k] ?? null; if (!$v || (float) (objA($x)['ts'] ?? 0) >= (float) (objA($v)['ts'] ?? 0)) $M[$k] = $x; }
+  $L = []; foreach (array_merge(is_array($a['r'] ?? null) ? array_values($a['r']) : [], is_array($b['r'] ?? null) ? array_values($b['r']) : []) as $x) if (is_array($x)) $L[(string) ($x['ts'] ?? '')] = $x;
+  usort($L, fn($p, $q) => (float) ($p['ts'] ?? 0) <=> (float) ($q['ts'] ?? 0));
+  return ['vis' => $maxi($a['vis'] ?? [], $b['vis'] ?? []), 'm' => $M ?: new stdClass(), 'r' => array_slice(array_values($L), -60)];
 }
 
 /* ---------------------------- journal : ce qui a changé entre deux états ---------------------------- */
@@ -388,6 +409,9 @@ function differences(array $avant, array $apres, string $ts): array {
   $xa = objA((($avant['labo'] ?? [])['parcours'] ?? [])['textes'] ?? []); $xb = objA((($apres['labo'] ?? [])['parcours'] ?? [])['textes'] ?? []);
   $sansC = fn($s) => is_array($s) ? array_diff_key($s, ['c' => 1]) : $s; /* cocher un critère n'est pas un nouvel envoi (09/12/2026) */
   foreach ($xb as $k => $s) if (is_array($s) && json_encode($sansC($s)) !== json_encode($sansC($xa[$k] ?? null))) $ev[] = ['ts' => $ts, 't' => 'explique', 'id' => (string) $k, 'txt' => mb_substr((string) ($s['t'] ?? ''), 0, 500), 'q' => mb_substr((string) ($s['q'] ?? ''), 0, 140)];
+  /* mots nouveaux (10/12/2026) : un passage sur la page */
+  $va = objA((($avant['labo'] ?? [])['mots'] ?? [])['vis'] ?? []); $vb = objA((($apres['labo'] ?? [])['mots'] ?? [])['vis'] ?? []);
+  foreach ($vb as $k => $n) if (preg_match('/^\d{4}-\d\d-\d\d$/', (string) $k) && (float) $n > (float) ($va[$k] ?? 0)) $ev[] = ['ts' => $ts, 't' => 'visite', 'id' => 'mots', 'jour' => (string) $k, 'n' => (int) $n];
   /* exercices de grammaire et leçons à venir : { id: { date, ok, n, ... } } */
   foreach (['exercices' => 'exercice', 'lecons' => 'lecon'] as $col => $t) {
     $xa = objA(($avant['labo'] ?? [])[$col] ?? []); $xb = objA(($apres['labo'] ?? [])[$col] ?? []);
@@ -863,6 +887,11 @@ function prof(string $action, array $body): void {
         if (isset($L['ceintures'])) $L['ceintures'] = $filtre($L['ceintures']);
         if (isset($L['tempsC']) && is_array($L['tempsC']) && isset($L['tempsC'][$cle])) { unset($L['tempsC'][$cle]); $n++; if (!$L['tempsC']) $L['tempsC'] = new stdClass(); }
         foreach (['exercices', 'lecons'] as $k) if (isset($L[$k])) $L[$k] = $filtre($L[$k]);
+        if (isset($L['mots']) && is_array($L['mots'])) { $Mo = $L['mots']; /* mots nouveaux (10/12/2026) */
+          if (is_array($Mo['vis'] ?? null) && isset($Mo['vis'][$cle])) { unset($Mo['vis'][$cle]); $n++; if (!$Mo['vis']) $Mo['vis'] = new stdClass(); }
+          if (isset($Mo['m'])) $Mo['m'] = $filtre($Mo['m'], 'd');
+          if (is_array($Mo['r'] ?? null)) { $a = count($Mo['r']); $Mo['r'] = array_values(array_filter($Mo['r'], fn($h) => !$du($h, 'd'))); $n += $a - count($Mo['r']); }
+          $L['mots'] = $Mo; }
         if (isset($L['parcours']) && is_array($L['parcours'])) {
           $P = $L['parcours'];
           foreach (['prog', 'diag', 'sortie'] as $k) if (isset($P[$k])) $P[$k] = $filtre($P[$k]);
