@@ -1302,6 +1302,8 @@ html.dys .cpt-pos,html.dys .cpt-neg,html.dys .cpt-hist td.cpt-p b{color:var(--in
 .cpt-al-l{display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:6px}
 .cpt-al small{color:var(--muted)}
 html.dys .cpt-al li{border:2px solid var(--ink);border-left-width:6px}
+/* tuile « Temps de travail par élève actif » : total de la classe en petit (10/12/2026) */
+.tb-ts2{display:block;margin-top:4px;font-size:.78rem;color:var(--muted);opacity:.85}
 /* Mon historique (10/12/2026) */
 .his-n{margin:0 0 6px}
 .his-j{margin:18px 0 2px;font-size:1rem}
