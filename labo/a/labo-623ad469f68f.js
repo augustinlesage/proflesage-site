@@ -38523,6 +38523,27 @@ const LABO_ESP = (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const frJ = d => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; };
   const plur = (n, m) => `${n}${NB}${m}${n > 1 ? 's' : ''}`;
+  /* passeports complets en image (Augustin, 10/12/2026 : « une représentation graphique plus valorisante ») : un carnet bleu nuit et or, tamponné « Complet » */
+  function carnet(i) {
+    const tamp = ['-14', '9', '-6', '12'][i % 4];
+    return `<svg class="bg-carnet" viewBox="0 0 120 150" width="96" height="120" aria-hidden="true">
+<defs><linearGradient id="bgcv${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c3e73"/><stop offset="1" stop-color="#1b2550"/></linearGradient></defs>
+<rect x="14" y="10" width="92" height="128" rx="8" fill="#c9b27c" opacity=".55" transform="translate(5 4)"/>
+<rect x="14" y="10" width="92" height="128" rx="8" fill="url(#bgcv${i})"/>
+<rect x="14" y="10" width="9" height="128" rx="4" fill="#000" opacity=".18"/>
+<rect x="21" y="17" width="78" height="114" rx="5" fill="none" stroke="#d9b85c" stroke-width="1.2" opacity=".75"/>
+<text x="60" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="700" letter-spacing="1.4" fill="#e6c66e">PASSEPORT</text>
+<g transform="translate(60 66)" fill="none" stroke="#e6c66e" stroke-width="1.5"><circle r="14"/><ellipse rx="6" ry="14"/><path d="M-14 0h28M-12-7h24M-12 7h24"/></g>
+<text x="60" y="47" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="600" fill="#e6c66e" opacity=".85">N° ${i + 1}</text>
+<g transform="translate(60 108) rotate(${tamp})"><rect x="-30" y="-11" width="60" height="22" rx="4" fill="#fff" fill-opacity=".92" stroke="#d64545" stroke-width="2.2"/><rect x="-26.5" y="-7.5" width="53" height="15" rx="2" fill="none" stroke="#d64545" stroke-width=".8"/>
+<text y="3.6" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" letter-spacing=".8" fill="#d64545">COMPLET</text></g></svg>`;
+  }
+  function passeports(n) {
+    const MAX = 6, vus = Math.min(n, MAX);
+    const titre = n === 1 ? `Bravo${NB}! Ton premier passeport est complet.` : `Bravo${NB}! ${n}${NB}passeports complets.`;
+    return `<div class="bg-carnets" role="img" aria-label="${n} passeport${n > 1 ? 's' : ''} complet${n > 1 ? 's' : ''}"><div class="bg-carnets-l">${Array.from({ length: vus }, (_, i) => carnet(i)).join('')}${n > MAX ? `<span class="bg-carnets-plus">+${n - MAX}</span>` : ''}</div>
+<p><b>${titre}</b><span>Chaque passeport complet ajoute un point à ta note de vie de classe.</span></p></div>`;
+  }
   function badges(d) {
     const LB = typeof LABO_BADGES !== 'undefined' ? LABO_BADGES : null; if (!LB) return '';
     const it = (b, ok, date, nb) => `<div class="bg-it${ok ? '' : ' off'}" title="${esc(b.lib + (b.desc ? ' : ' + b.desc : ''))}">${LB.svg(b, { taille: 76, verrou: !ok, nb: nb || 0 })}<b>${esc(b.lib)}</b><small>${ok && frJ(date) ? (nb > 1 ? `${nb} fois · ` : '') + 'le ' + esc(frJ(date)) : esc(b.desc || '')}</small></div>`;
@@ -38562,6 +38583,7 @@ const LABO_ESP = (function () {
       const enCours = Math.max(0, Math.min(PASS, (C.n || 0) + nLab - nPass * PASS));
       res = `<div class="bg-res"><p><b>${C.n || 0}</b>${NB}badge${(C.n || 0) > 1 ? 's' : ''} · <b>${C.dif || 0}</b>${NB}différent${(C.dif || 0) > 1 ? 's' : ''}${tot ? ` sur ${tot}` : ''}`
         + ` · <b>${nLab}</b>${NB}badge${nLab > 1 ? 's' : ''} du Laboratoire${C.actif ? ` · <b>${nPass}</b>${NB}passeport${nPass > 1 ? 's' : ''} complet${nPass > 1 ? 's' : ''}` : ''}</p>`
+        + (C.actif && nPass ? passeports(nPass) : '')
         + (C.actif ? `<div class="bg-pass" role="progressbar" aria-valuemin="0" aria-valuemax="${PASS}" aria-valuenow="${enCours}" aria-label="Passeport en cours"><span style="width:${enCours * 100 / PASS}%"></span><b>Passeport en cours${NB}: ${enCours}/${PASS}</b></div>`
           + `<p class="small bg-pass-n">Tes badges du Cahier de suivi et ceux du Laboratoire remplissent ensemble tes passeports.</p>` : '') + '</div>';
     }
@@ -38584,7 +38606,7 @@ const LABO_ESP = (function () {
       (m, av, n, mot, suite) => av + n + ' ' + mot + suite.replace(/\b(justifiée|rendue|signée)s\b/g, '$1'));
     let h = A.length ? `<h3 class="bg-h">Mes alertes <span>${A.length}</span></h3><ul class="cpt-al">${A.map(a => `<li class="cpt-al-${a.cls === 'sun' ? 'sun' : 'red'}"><span class="cpt-al-l">${esc(a.lab)}</span> ${esc(accordAl(a.txt)).replace(/^T([123]) : /, (m, t) => TRIMS[t - 1] + NB + ': ')}${a.date ? ` <small>(${esc(frJ(a.date))})</small>` : ''}</li>`).join('')}</ul>` : '';
     h += notes.length ? `<h3 class="bg-h">Ma note de vie de classe</h3><div class="cpt-notes">${notes.map(carte).join('')}</div>` : '';
-    if (notes.length && c.depart != null) h += `<p class="small cpt-calc">Comment elle est calculée${NB}: tu pars de ${esc(virg(c.depart))}${NB}; chaque point gagné ou perdu compte ${esc(virg(c.pt))}${K.passeport && c.tampon ? `, chaque badge ajoute ${esc(virg(c.tampon))}` : ''}${K.passeport && c.passeport ? `, chaque passeport complet ajoute ${esc(virg(c.passeport))}` : ''}. ${K.passeport && c.passeport ? `Tes badges du Laboratoire comptent aussi pour remplir tes passeports. ` : ''}${K.passeport && c.tampon ? 'Les points comptent pour leur trimestre, mais tes badges comptent pour tous les trimestres\u202f: un badge gagné au 1<sup>er</sup> trimestre compte encore au 2<sup>e</sup> et au 3<sup>e</sup>. ' : ''}La note reste entre 0 et 20, arrondie au demi-point.</p>`;
+    if (notes.length && c.depart != null) h += `<p class="small cpt-calc">Comment elle est calculée${NB}: tu pars de ${esc(virg(c.depart))}${NB}; chaque point gagné ou perdu compte ${esc(virg(c.pt))}${K.passeport && c.tampon ? `, chaque badge${c.labDemi ? ', du Cahier ou du Laboratoire,' : ''} ajoute ${esc(virg(c.tampon))}` : ''}${K.passeport && c.passeport ? `, chaque passeport complet ajoute ${esc(virg(c.passeport))}` : ''}. ${K.passeport && c.passeport && !c.labDemi ? `Tes badges du Laboratoire comptent aussi pour remplir tes passeports. ` : ''}${K.passeport && c.labDemi ? `Tes badges du Laboratoire comptent comme ceux du Cahier, pour le demi-point et pour remplir tes passeports. ` : ''}${K.passeport && c.tampon ? 'Les points comptent pour leur trimestre, mais tes badges comptent pour tous les trimestres\u202f: un badge gagné au 1<sup>er</sup> trimestre compte encore au 2<sup>e</sup> et au 3<sup>e</sup>. ' : ''}La note reste entre 0 et 20, arrondie au demi-point.</p>`;
     /* légende du cahier de suivi (Augustin, 10/12/2026 : « dans Mon comportement ajoute la légende du cahier avec les points à gagner ou à perdre ») */
     h += legende();
     const H = K.hist || [], ts = [...new Set(H.map(e => e.t).filter(Boolean))].sort();

@@ -1333,7 +1333,7 @@ function comportPropre($k): ?array {
   /* fins des trimestres 1 et 2 de la classe, réglées dans l'Accueil du Cahier (06/12/2026) : notes de ceintures par trimestre */
   $tr = array_map($jour, array_slice(array_values(is_array($k['trim'] ?? null) ? $k['trim'] : []), 0, 2));
   return ['notes' => $notes, 'passeport' => !empty($k['passeport']), 'hist' => $hist, 'alertes' => $al, 'trim' => $tr,
-    'calc' => ['depart' => $num($c['depart'] ?? null, 0, 20), 'pt' => $num($c['pt'] ?? null, 0, 20), 'tampon' => $num($c['tampon'] ?? null, 0, 20), 'passeport' => $num($c['passeport'] ?? null, 0, 20)]];
+    'calc' => ['depart' => $num($c['depart'] ?? null, 0, 20), 'pt' => $num($c['pt'] ?? null, 0, 20), 'tampon' => $num($c['tampon'] ?? null, 0, 20), 'passeport' => $num($c['passeport'] ?? null, 0, 20), 'labDemi' => !empty($c['labDemi'])]];
 }
 /* Espace élève : badges du Laboratoire et des ceintures (calculés ici) + badges du Cahier */
 function badgesEleve(string $cl, string $el): array {
