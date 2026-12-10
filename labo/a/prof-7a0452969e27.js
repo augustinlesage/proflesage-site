@@ -2058,6 +2058,8 @@ ${seuls.length ? `<ul class="tb-envois">${seuls.map(([id, f]) => `<li><span><b>$
   /* gamme d'écriture : le texte est rangé sous « pid:étape:w0-0 », la validation et le mot sous « pid:étape:w0 » (09/12/2026) */
   const gammeId = id => { const m = /^(.+:w\d+)(?:-\d+)?$/.exec(id || ''); return m ? m[1] : ''; };
   const etapeNom = id => { const m = /^([^:]+):([^:]+)/.exec(id || ''), p = ((window.LABO_BILANS_REF || {}).p || {})[m && m[1]] || {}, s = (p.s || []).find(y => y.id === (m && m[2])); return s ? s.t : (m ? m[2] : id); };
+  /* nom du parcours d'une clé « pid:étape » ou « pid » (« Parcours 6ᵉ », « Socle du cycle 3 ») ; vide si inconnu */
+  const parcoursNom = id => { const pid = String(id || '').split(':')[0], p = ((window.LABO_BILANS_REF || {}).p || {})[pid]; return p ? p.t : ''; };
   const etapeNomH = id => esc(etapeNom(id)).replace(/&lt;(\/?)i&gt;/g, '<$1i>');
   /* Une gamme d'écriture à lire, valider, annoter ou faire reprendre (Augustin, 08/12/2026 : « quand je reçois une gamme,
      je ne sais pas comment j'y accède et comment je la corrige/valide ») : même bloc dans À faire, Historique et la fiche de l'élève */
@@ -2315,8 +2317,10 @@ ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q &
     if (e.t === 'visite' && e.id === 'mots') return `Passage sur la page des mots nouveaux${e.n > 1 ? ` (${e.n}ᵉ de la journée)` : ''}`;
     if (e.t === 'test') return `Test de positionnement${NB}: ${Object.entries(e.doms || {}).map(([d, s]) => `${esc(NOMDOM[d] || d)} ${esc(STN[s] || s)}`).join(', ')}`;
     if (e.t === 'ceinture') { const c = ceintureDe(e.id), ec = (ECH.find(z => z[0] === c.ech) || [, c.ech])[1]; return `Ceinture ${esc(ec)} ${esc(c.nom)} ${e.etat === 'validee' ? 'validée' : 'réussie'}${e.score != null ? ` (${e.score}/${e.total})` : ''}`; }
-    if (e.t === 'etape') { const c = /:([cd])$/.exec(e.id || ''); return `${c ? `Approfondissement${NB}: série ${c[1] === 'c' ? 'de consolidation' : 'défi'}` : `Parcours${NB}: étape ${e.done ? 'terminée' : 'commencée'}`}${e.score != null ? ` (${e.score}/${e.total})` : ''}${e.sec ? ', ' + duree(e.sec) : ''}`; }
-    if (e.t === 'diagnostic') return 'Parcours' + NB + ': diagnostic fait';
+    /* parcours et étape précis (Augustin, 10/12/2026) : « Parcours 6ᵉ : étape « Verbe conjugué et sujet » terminée », titres pris dans LABO_BILANS_REF */
+    if (e.t === 'etape') { const c = /:([cd])$/.exec(e.id || ''), pn = parcoursNom(e.id), et = `«${NNB}${etapeNomH(e.id)}${NNB}»`, sc = e.score != null && e.total ? `${e.score}/${e.total} bonne${e.score > 1 ? 's' : ''} réponse${e.score > 1 ? 's' : ''}` : '';
+      return `${c ? `Approfondissement${pn ? ' · ' + esc(pn) : ''}${NB}: série ${c[1] === 'c' ? 'de consolidation' : 'défi'} de l’étape ${et}` : `${esc(pn || 'Parcours')}${NB}: étape ${et} ${e.done ? 'terminée' : 'commencée'}`}${sc || e.sec ? ` (${[sc, e.sec ? duree(e.sec) : ''].filter(Boolean).join(', ')})` : ''}`; }
+    if (e.t === 'diagnostic') return `${esc(parcoursNom(e.id) || 'Parcours')}${NB}: diagnostic d’entrée fait`;
     if (e.t === 'explique') return `${/:w\d/.test(e.id || '') ? 'Gamme d’écriture' : 'J’explique'}${NB}: ${e.q ? `<i>${esc(e.q)}</i> ` : ''}<span class="tb-expl">«${NNB}${esc(e.txt || '')}${NNB}»</span>`;
     if (e.t === 'gamme') return e.ok ? 'Gamme d’écriture validée par le professeur' : 'Validation de la gamme d’écriture retirée';
     if (e.t === 'ceinture-refus') { const c = ceintureDe(e.id), ec = (ECH.find(z => z[0] === c.ech) || [, c.ech])[1]; return `Ceinture ${esc(ec)} ${esc(c.nom)} supprimée par le professeur${e.date ? ` (passage du ${esc(e.date)}${e.score != null ? `, ${e.score}/${e.total}` : ''})` : ''}`; }
