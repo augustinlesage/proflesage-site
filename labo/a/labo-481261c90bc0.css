@@ -1294,6 +1294,16 @@ html.dys .cpt-pos,html.dys .cpt-neg,html.dys .cpt-hist td.cpt-p b{color:var(--in
 .cpt-al-l{display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:6px}
 .cpt-al small{color:var(--muted)}
 html.dys .cpt-al li{border:2px solid var(--ink);border-left-width:6px}
+/* Mon historique (10/12/2026) */
+.his-n{margin:0 0 6px}
+.his-j{margin:18px 0 2px;font-size:1rem}
+.his-j::first-letter{text-transform:uppercase}
+.his-j .small{font-weight:400}
+.his-l{list-style:none;margin:0;padding:0;max-width:820px;font-size:.92rem}
+.his-l li{display:flex;gap:12px;padding:6px 0;border-top:1px solid var(--line)}
+.his-h{flex:none;width:4.2em;color:var(--muted);font-variant-numeric:tabular-nums}
+.his-l .tb-expl{color:var(--muted);font-style:italic}
+html.dys .his-l li{border-top:2px solid var(--line)}
 /* légende du cahier (10/12/2026) */
 .cpt-leg-int{margin:0 0 8px;color:var(--muted);max-width:700px}
 .cpt-leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;max-width:700px}

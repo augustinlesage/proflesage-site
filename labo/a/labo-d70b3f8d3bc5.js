@@ -33603,7 +33603,7 @@ const LABO = (function () {
   ];
   /* « Mon espace personnel » (Augustin, 06/12/2026) : ouvert depuis le menu du prénom (serveur/sync.js), plus de barre sur l'accueil et les autres pages.
      Sur ces pages seulement, une barre segmentée (comme Aide) permet de passer de l'une à l'autre. */
-  const ESPACE = [['bilans', 'Mes bilans'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement']];
+  const ESPACE = [['bilans', 'Mes bilans'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement'], ['historique', 'Mon historique']];
   const espaceBar = h => `<div class="esp-bar"><span class="esp-titre">Mon espace personnel</span><nav class="fcp-bar" aria-label="Mon espace personnel">${ESPACE.map(([e, t]) => `<a href="#${e}"${h === e ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div>`;
   function rubriqueDe(h) {
     if (!h || h === 'accueil') return 'accueil';
@@ -33803,6 +33803,9 @@ const LABO = (function () {
   vues.badges = h => h === 'badges' ? `<div class="page-h"><h2>Badges</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Tous les badges à gagner : en couleur ceux que tu as obtenus, en gris ceux qui restent.</p></div>
     <div id="pp-badges"><p class="empty">Connecte-toi au Laboratoire pour voir tes badges.</p></div>` : null;
   /* « Mon comportement » (Augustin, 05/12/2026) : note de vie de classe et historique daté, envoyés par le Cahier de suivi ; rempli par serveur/sync.js */
+  /* « Mon historique » (Augustin, 10/12/2026 : « dans l'espace personnel de l'élève ajoute aussi son historique ») : son journal, jour par jour ; rempli par serveur/sync.js */
+  vues.historique = h => h === 'historique' ? `<div class="page-h"><h2>Mon historique</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Tout ce que tu as fait au Laboratoire, du plus récent au plus ancien, et les retours de ton professeur.</p></div>
+    <div id="mon-hist"><p class="empty">Connecte-toi au Laboratoire pour voir ton historique.</p></div>` : null;
   vues.comportement = h => h === 'comportement' ? `<div class="page-h"><h2>Mon comportement</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Tes alertes, ta note de vie de classe de chaque trimestre et tout ce qui a été noté en classe, jour par jour.</p></div>
     <div id="mon-comport"><p class="empty">Connecte-toi au Laboratoire pour voir ton comportement.</p></div>` : null;
   /* « Mes erreurs » (Augustin, 06/12/2026) : fiche d'aide à la relecture (serveur/relecture.js), remplie par serveur/sync.js */
@@ -38807,7 +38810,7 @@ const LABO_SYNC = (function () {
     const m = /^\s*([3-6])\s*(?:e|è|ème|eme|ᵉ)\s*[-_.\s]?\s*([0-9A-Za-zÀ-ÿ]+)\s*$/i.exec(String(n || ''));
     return m ? m[1] + 'ᵉ\u00a0' + (/^[a-zà-ÿ]+$/i.test(m[2]) ? m[2].toUpperCase() : m[2]) : String(n || '');
   };
-  const ESPACE = (typeof LABO !== 'undefined' && LABO.ESPACE) || [['bilans', 'Mes bilans'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement']];
+  const ESPACE = (typeof LABO !== 'undefined' && LABO.ESPACE) || [['bilans', 'Mes bilans'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement'], ['historique', 'Mon historique']];
   function entete() {
     const r = document.querySelector('#labo .top-right'); if (!r || document.getElementById('compte')) return;
     const html = compte
@@ -38917,6 +38920,41 @@ ${n > 1 ? `<div class="bg-notif-l">${bgAffiches.slice(-4).reverse().map(x => `<d
     z.addEventListener('click', ev => { const b = ev.target.closest('[data-cpt]'); if (b) voir(+b.dataset.cpt || 0); });
     voir(0);
   }
+  /* ---------- « Mon historique » (labo.js vues.historique ; Augustin, 10/12/2026) ----------
+     Le journal de l'élève (action journal), jour par jour, avec les mêmes phrases que l'Historique de l'espace professeur (LABO_TDB.texte). */
+  const HIST_F = { tout: ['Tout', () => true], parcours: ['Parcours', e => /^(etape|diagnostic|reflexe|lecon|exercice)$/.test(e.t)],
+    entr: ['Entrainements', e => /^(serie|test|visite|bilan)$/.test(e.t)], ceint: ['Ceintures', e => /^ceinture/.test(e.t)],
+    ecrit: ['Écriture', e => /^(explique|gamme|gamme-mot|gamme-corr)$/.test(e.t)] };
+  async function remplirHistorique() {
+    const z = document.getElementById('mon-hist'); if (!z || z.dataset.fait || typeof LABO_TDB === 'undefined') return;
+    z.dataset.fait = '1';
+    z.innerHTML = '<p class="small">Chargement…</p>';
+    let J; try { J = (await appel('journal', { jeton: compte.jeton })).journal || []; }
+    catch (err) { if (err.status === 401) return deconnexion(true); z.innerHTML = '<p class="small">Impossible de charger ton historique pour le moment. Réessaie plus tard.</p>'; return; }
+    if (!document.body.contains(z)) return;
+    const noms = {}; if (typeof DECKS !== 'undefined') for (const d of DECKS) noms[d.id] = d.nom;
+    J.forEach(e => { if (e.nom) noms[e.id] = e.nom; });
+    const p2 = n => String(n).padStart(2, '0'), JN = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+    const rel = x => { const a = new Date(x), b = new Date(); a.setHours(0, 0, 0, 0); b.setHours(0, 0, 0, 0); const n = Math.round((b - a) / 864e5); return n === 0 ? ' · aujourd’hui' : n === 1 ? ' · hier' : n < 7 ? ` · il y a ${n}${NB}jours` : ''; };
+    const L0 = J.map(e => ({ e, d: Date.parse(e.ts) })).filter(x => !isNaN(x.d)).sort((a, b) => b.d - a.d);
+    let f = 'tout', n = 150;
+    const voir = () => {
+      const R = L0.filter(x => HIST_F[f][1](x.e)), V = R.slice(0, n);
+      let jour = '', h = `<div class="filters cpt-f" role="group" aria-label="Quoi">${Object.entries(HIST_F).map(([k, [t]]) => `<button type="button" data-hf="${k}" aria-pressed="${f === k}">${t}</button>`).join('')}</div>`;
+      h += `<p class="small muted his-n">${R.length}${NB}ligne${R.length > 1 ? 's' : ''}${R.length > V.length ? `, les ${V.length} plus récentes affichées` : ''}</p>`;
+      for (const { e, d } of V) {
+        const x = new Date(d), k = `${p2(x.getDate())}/${p2(x.getMonth() + 1)}/${x.getFullYear()}`;
+        if (k !== jour) { h += `${jour ? '</ol>' : ''}<h3 class="his-j">${JN[x.getDay()]} ${k}<span class="small muted">${rel(x)}</span></h3><ol class="his-l">`; jour = k; }
+        h += `<li><span class="his-h">${e.import ? '' : p2(x.getHours()) + NB + 'h' + NB + p2(x.getMinutes())}</span><span>${LABO_TDB.texte(e, noms)}</span></li>`;
+      }
+      if (jour) h += '</ol>';
+      if (!V.length) h += `<p class="small">${L0.length ? 'Rien de ce type pour l’instant.' : 'Rien n’a encore été enregistré. Ton historique se remplira quand tu travailleras au Laboratoire.'}</p>`;
+      if (R.length > V.length) h += `<div class="row"><button class="btn ghost" type="button" data-hplus="1">Afficher 150 lignes de plus</button></div>`;
+      z.innerHTML = h;
+    };
+    z.addEventListener('click', ev => { const b = ev.target.closest('[data-hf]'); if (b) { f = b.dataset.hf; n = 150; voir(); } else if (ev.target.closest('[data-hplus]')) { n += 150; voir(); } });
+    voir();
+  }
   /* ---------- « Mes erreurs » (labo.js vues.erreurs ; Augustin, 06/12/2026) ----------
      Fiche d'aide à la relecture (relecture.js) : items cochés, présélection d'après les erreurs du Labo (S.parcours.err), contrôles en colonnes. */
   async function remplirErreurs() {
@@ -39004,6 +39042,8 @@ ${champ('bl-old', 'Code actuel')}${champ('bl-pin', 'Nouveau code')}${champ('bl-p
     document.addEventListener('labo:vue', ev => { if (ev.detail === 'erreurs') remplirErreurs(); });
     if (location.hash === '#erreurs') remplirErreurs();
     if (location.hash === '#comportement') remplirComport();
+    document.addEventListener('labo:vue', ev => { if (ev.detail === 'historique') remplirHistorique(); });
+    if (location.hash === '#historique') remplirHistorique();
     window.addEventListener('labo-save', bientot);
     window.addEventListener('labo-save', badgesBientot);
     window.addEventListener('focus', bientot);
