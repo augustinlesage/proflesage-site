@@ -35589,7 +35589,7 @@ const LABO = (function () {
       F = consigne(e, 'Réponds aux questions une par une.') + it.map(x => `<p class="ph">${fmt(x.p)}</p>${x.essais && x.essais.length ? `<p class="aide">Essais${NB}: ${x.essais.map(s => `<i>${fmt(s[1])}</i>`).join(' · ')}</p>` : ''}<ol class="items">${(x.pas || []).map(p => li(`<span class="q">${fmt(p.q)}</span>${cases(p.o)}`)).join('')}</ol>`).join('');
       C = [].concat(...it.map(x => (x.pas || []).map(p => [p.r, ''])));
     } else if (k === 'explique' || e.libre) {
-      F = it.map(x => `${consigne(e, '')}<p class="q">${fmt(x.p)}</p>${x.q ? `<p class="q">${fmt(String(x.q).replace(/ avec le bouton/g, ''))}</p>` : ''}${x.amorce ? `<p class="aide">Pour commencer${NB}: <i>${fmt(x.amorce)}</i></p>` : ''}${lignes(5)}${x.crit ? `<div class="verif"><p class="aide">Je vérifie${NB}:</p><div class="v-cases">${x.crit.map(c => `<span class="opt bloc"><span class="case"></span>${fmt(c)}</span>`).join('')}</div></div>` : ''}`).join('');
+      F = it.map(x => `${consigne(e, '')}<p class="q">${fmt(x.p)}</p>${x.q ? `<p class="q">${fmt(String(x.q).replace(/ avec le bouton/g, ''))}</p>` : ''}${x.amorce ? `<p class="aide">Pour commencer${NB}: <i>${fmt(x.amorce)}</i></p>` : ''}${lignes(3)}<div class="ecrire">${lignes(2)}${x.crit ? `<div class="verif"><p class="aide">Je vérifie${NB}:</p><div class="v-cases">${x.crit.map(c => `<span class="opt bloc"><span class="case"></span>${fmt(c)}</span>`).join('')}</div></div>` : ''}</div>`).join('');
       C = it.map(x => [x.x ? 'Exemple de réponse' + NB + ': ' + x.x : '', '', 1]);
     } else {
       F = consigne(e, '') + `<ol class="items">${it.map(x => li(fmt(Array.isArray(x) ? x[0] : x.p || x.q || ''))).join('')}</ol>`;
@@ -35615,8 +35615,11 @@ const LABO = (function () {
     const { m, s } = f, d = P2.DOM[P2.domDe(m, s)] || ['', ''];
     let n = 0, sec = 0; const cor = [];
     /* exercices étroits consécutifs → bloc à deux colonnes */
-    const C2 = l => { if (!opt.cols) return l.join(''); let o = '', g = []; const fin = () => { if (g.length) o += g.length > 1 || plain(g[0]).length > 400 ? `<div class="cols">${g.join('')}</div>` : g[0]; g = []; };
-      l.forEach(h => { if (h.startsWith('<div class="exo"')) g.push(h); else { fin(); o += h; } }); fin(); return o; };
+    /* filet horizontal quand on passe de la pleine largeur aux colonnes, ou l'inverse (Augustin, 10/12/2026) */
+    const C2 = l => { if (!opt.cols) return l.join(''); let o = '', g = [], der = ''; const HR = '<hr class="sep">';
+      const pose = (h, t) => { if (der && der !== t) o += HR; o += h; der = t; };
+      const fin = () => { if (!g.length) return; const c = g.length > 1 || plain(g[0]).length > 400 || (g[0].match(/<li>/g) || []).length >= 4; pose(c ? `<div class="cols">${g.join('')}</div>` : g[0], c ? 'c' : 'p'); g = []; };
+      l.forEach(h => { if (h.startsWith('<div class="exo"')) g.push(h); else { fin(); pose(h, 'p'); } }); fin(); return o; };
     const S = (titre, h) => h ? `<section><h3><span class="sn">${++sec}</span>${titre}</h3>${h}</section>` : '';
     const X = (e, ou, nom) => { const [h, c] = exo(e, ++n, nom); cor.push([ou, c]); return h; };
     const choix = (titre, items) => ({ kind: 'choice', titre, items });
@@ -35633,7 +35636,7 @@ const LABO = (function () {
     const reflexe = rf && rf.items && rf.items.length ? S('Réflexe', C2([X({ kind: 'choice', titre: '', consigne: rf.consigne, options: rf.options, items: rf.items.slice(0, 10).map(x => [x[0], x[1], '']) }, 'reflexe', 'Réflexe')])) : '';
     const defi = opt.defi && s.defi && s.defi.length ? S('Défi', C2(s.defi.map(e => X(e, 'defi')))) : '';
     const g = s.gamme, tx = m.texte;
-    const gamme = opt.gamme && g ? S('Gamme d’écriture', `${tx ? `<div class="cadre texte"><p class="lab">${fmt(tx.titre)}</p>${fmt(tx.html)}<p class="src">${fmt(tx.source)}</p></div>` : ''}${X(Object.assign({ kind: 'explique', libre: true, titre: g.titre || 'J’écris' }, { items: [Object.assign({}, g)] }), 'gamme').replace('<div class="lignes">' + '<span></span>'.repeat(5), '<div class="lignes">' + '<span></span>'.repeat(10))}`) : '';
+    const gamme = opt.gamme && g ? S('Gamme d’écriture', `${tx ? `<div class="cadre texte"><p class="lab">${fmt(tx.titre)}</p>${fmt(tx.html)}<p class="src">${fmt(tx.source)}</p></div>` : ''}${X(Object.assign({ kind: 'explique', libre: true, titre: g.titre || 'J’écris' }, { items: [Object.assign({}, g)] }), 'gamme').replace('<div class="lignes">' + '<span></span>'.repeat(3), '<div class="lignes">' + '<span></span>'.repeat(8))}`) : '';
     const fiche = `<article class="fiche m-${d[1]}">
       <header><p class="sur"><span>Laboratoire de la langue · ${esc(p.titre)} · ${esc(d[0])}</span><span class="auteur">M. Lesage</span></p><h2>${fmt(s.titre)}</h2>${s.sub ? `<p class="sub">${fmt(s.sub)}</p>` : ''}
         <p class="nom"><span>Prénom${NB}: </span><span>Classe${NB}: </span><span>Date${NB}: </span></p></header>
@@ -35707,11 +35710,13 @@ const LABO = (function () {
      consignes et « Je vérifie » en bulles grises, cases en colonnes, tableaux pleine largeur, source du texte à droite */
   h3 { margin: 16px 0 8px; padding: 5px 10px; border-radius: 6px; background: var(--c, #2f4f73); color: #fff; }
   h3 .sn { background: #fff; color: var(--c, #2f4f73); font-weight: 700; }
-  .exo { margin-top: 16px; padding-left: 9px; border-left: 2.5px solid color-mix(in srgb, var(--c, #2f4f73) 45%, #fff); }
+  .exo { margin-top: 24px; padding-left: 9px; border-left: 2.5px solid color-mix(in srgb, var(--c, #2f4f73) 45%, #fff); }
   section > .exo:first-child, section > .cols:first-child > .exo:first-child, h3 + .exo, h3 + .cols > .exo:first-child { margin-top: 6px; }
-  .cols .exo + .exo { margin-top: 16px; }
+  .cols .exo + .exo { margin-top: 24px; }
+  hr.sep { border: 0; border-top: 1pt solid #c3cbd6; margin: 20px 0 0; } hr.sep + .exo, hr.sep + .cols > .exo:first-child { margin-top: 16px; }
   .exo h4 { margin: 0 0 5px; padding: 3px 8px; border-radius: 5px; background: color-mix(in srgb, var(--c, #2f4f73) 11%, #fff); }
   .cons { margin: 0 0 6px; padding: 4px 9px; border-radius: 7px; background: #eef1f5; }
+  .ecrire { break-inside: avoid; } .lignes + .ecrire > .lignes { margin-top: -4px; } /* lignes d’écriture + « Je vérifie » jamais séparés */
   .verif { margin: 6px 0 2px; padding: 5px 10px 6px; border-radius: 7px; background: #eef1f5; }
   .verif .aide { margin: 0 0 3px; font-weight: 700; }
   .v-cases { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; } .v-cases .opt.bloc { margin: 0; }
