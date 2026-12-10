@@ -35589,14 +35589,24 @@ const LABO = (function () {
       F = consigne(e, 'Réponds aux questions une par une.') + it.map(x => `<p class="ph">${fmt(x.p)}</p>${x.essais && x.essais.length ? `<p class="aide">Essais${NB}: ${x.essais.map(s => `<i>${fmt(s[1])}</i>`).join(' · ')}</p>` : ''}<ol class="items">${(x.pas || []).map(p => li(`<span class="q">${fmt(p.q)}</span>${cases(p.o)}`)).join('')}</ol>`).join('');
       C = [].concat(...it.map(x => (x.pas || []).map(p => [p.r, ''])));
     } else if (k === 'explique' || e.libre) {
-      F = it.map(x => `${consigne(e, '')}<p class="q">${fmt(x.p)}</p>${x.q ? `<p class="q">${fmt(String(x.q).replace(/ avec le bouton/g, ''))}</p>` : ''}${x.amorce ? `<p class="aide">Pour commencer${NB}: <i>${fmt(x.amorce)}</i></p>` : ''}${lignes(5)}${x.crit ? `<p class="aide">Je vérifie${NB}:</p>${x.crit.map(c => `<span class="opt bloc"><span class="case"></span>${fmt(c)}</span>`).join('')}` : ''}`).join('');
+      F = it.map(x => `${consigne(e, '')}<p class="q">${fmt(x.p)}</p>${x.q ? `<p class="q">${fmt(String(x.q).replace(/ avec le bouton/g, ''))}</p>` : ''}${x.amorce ? `<p class="aide">Pour commencer${NB}: <i>${fmt(x.amorce)}</i></p>` : ''}${lignes(5)}${x.crit ? `<div class="verif"><p class="aide">Je vérifie${NB}:</p><div class="v-cases">${x.crit.map(c => `<span class="opt bloc"><span class="case"></span>${fmt(c)}</span>`).join('')}</div></div>` : ''}`).join('');
       C = it.map(x => [x.x ? 'Exemple de réponse' + NB + ': ' + x.x : '', '', 1]);
     } else {
       F = consigne(e, '') + `<ol class="items">${it.map(x => li(fmt(Array.isArray(x) ? x[0] : x.p || x.q || ''))).join('')}</ol>`;
       C = it.map(x => [Array.isArray(x) ? x[1] : x.r || '', Array.isArray(x) ? x[2] : x.x]);
     }
     const cor = `<div class="cor-exo"><h5><span class="no">${num}</span>${fmt(e.titre || nom || '')}</h5><ol class="items">${C.map(([r, x, brut]) => `<li>${brut ? fmt(r) : `<b>${fmt(r)}</b>`}${x ? ` <span class="x">${fmt(x)}</span>` : ''}</li>`).join('')}</ol></div>`;
-    return [`<div class="exo">${T}${F}</div>`, cor];
+    /* deux colonnes (Augustin, 09/12/2026) : les exercices à tableau, à écriture longue ou aux phrases très longues gardent toute la largeur */
+    const long = it.some(x => plain(Array.isArray(x) ? x[0] : (x && (x.p || x.q)) || '').length > 150);
+    const large = k === 'trier' || k === 'explique' || e.libre || (k === 'etiqueter' && it.some(x => x.g && x.g.length > 4)) || long;
+    /* titre + consigne + première question dans un bloc insécable : jamais seuls en bas de colonne ou de page (Augustin, 09/12/2026) */
+    const m1 = F.match(/^([\s\S]*?)<ol class="items( tri)?">(<li>[\s\S]*?<\/li>)([\s\S]*)$/);
+    if (k === 'trier') F = T + F;
+    else if (m1 && !m1[1].includes('<li>') && !m1[1].includes('<div')) {
+      const suite = m1[4].startsWith('</ol>') ? m1[4].slice(5) : `<ol class="items${m1[2] || ''} suite" start="2">${m1[4]}`;
+      F = `<div class="debut">${T}${m1[1]}<ol class="items${m1[2] || ''}">${m1[3]}</ol></div>${suite}`;
+    } else F = `<div class="debut">${T}${F.match(/^<p class="cons">[\s\S]*?<\/p>/) ? F.match(/^<p class="cons">[\s\S]*?<\/p>/)[0] : ''}</div>${F.replace(/^<p class="cons">[\s\S]*?<\/p>/, '')}`;
+    return [`<div class="exo${large ? ' large' : ''}">${F}</div>`, cor];
   }
 
   /* ---------- une étape ---------- */
@@ -35604,21 +35614,24 @@ const LABO = (function () {
     const P2 = window.PARC2, p = P2.NP[pid], f = P2.flat(pid)[i]; if (!f) return '';
     const { m, s } = f, d = P2.DOM[P2.domDe(m, s)] || ['', ''];
     let n = 0, sec = 0; const cor = [];
+    /* exercices étroits consécutifs → bloc à deux colonnes */
+    const C2 = l => { if (!opt.cols) return l.join(''); let o = '', g = []; const fin = () => { if (g.length) o += g.length > 1 || plain(g[0]).length > 400 ? `<div class="cols">${g.join('')}</div>` : g[0]; g = []; };
+      l.forEach(h => { if (h.startsWith('<div class="exo"')) g.push(h); else { fin(); o += h; } }); fin(); return o; };
     const S = (titre, h) => h ? `<section><h3><span class="sn">${++sec}</span>${titre}</h3>${h}</section>` : '';
     const X = (e, ou, nom) => { const [h, c] = exo(e, ++n, nom); cor.push([ou, c]); return h; };
     const choix = (titre, items) => ({ kind: 'choice', titre, items });
     const O = s.observer;
     const obs = O ? (typeof O === 'string' ? `<div class="cadre">${fmt(O)}</div>` : `<div class="cadre"><span class="lab">J’observe</span>${fmt(O.obs)}</div>` +
-      (O.hyp ? `<p class="q">${fmt(O.hyp.q)}</p>${O.hyp.o.map(o => `<span class="opt bloc"><span class="case"></span>${fmt(o)}</span>`).join('')}` : `<p class="q">Je déduis la règle${NB}:</p>${lignes(3)}`)) : '';
+      (O.hyp ? `<div class="hyp"><p class="q">${fmt(O.hyp.q)}</p>${O.hyp.o.map(o => `<span class="opt bloc"><span class="case"></span>${fmt(o)}</span>`).join('')}</div>` : `<p class="q">Je déduis la règle${NB}:</p>${lignes(3)}`)) : '';
     if (O && typeof O !== 'string') cor.push(['observer', `<div class="cor-exo"><h5>Je déduis la règle</h5>${fmt(O.regle)}</div>`]);
     const bases = opt.bases && s.bases ? S('Je reprends les bases', `<div class="cadre lecon">${fmt(s.bases.cours)}</div>${(s.bases.guide || []).map(g => X(g, 'bases')).join('')}${s.bases.items && s.bases.items.length ? X(choix('Je vérifie que j’ai compris', s.bases.items), 'bases') : ''}`) : '';
-    const rappel = s.rappel && s.rappel.length ? S('Rappel de ce que tu sais déjà', X(choix('', s.rappel), 'rappel', 'Rappel')) : '';
-    const observer = S('Observer et manipuler', obs + (s.manip || []).map(e => X(e, 'manip')).join(''));
+    const rappel = s.rappel && s.rappel.length ? S('Rappel de ce que tu sais déjà', C2([X(choix('', s.rappel), 'rappel', 'Rappel')])) : '';
+    const observer = S('Observer et manipuler', obs + C2((s.manip || []).map(e => X(e, 'manip'))));
     const retenir = s.retenir ? S('Retenir', `<div class="cadre lecon">${fmt(s.retenir)}</div>`) : '';
-    const exos = S('S’exercer', (s.exos || []).map(e => X(e, 'exos')).join(''));
+    const exos = S('S’exercer', C2((s.exos || []).map(e => X(e, 'exos'))));
     const rf = s.reflexe;
-    const reflexe = rf && rf.items && rf.items.length ? S('Réflexe', X({ kind: 'choice', titre: '', consigne: rf.consigne, options: rf.options, items: rf.items.slice(0, 10).map(x => [x[0], x[1], '']) }, 'reflexe', 'Réflexe')) : '';
-    const defi = opt.defi && s.defi && s.defi.length ? S('Défi', s.defi.map(e => X(e, 'defi')).join('')) : '';
+    const reflexe = rf && rf.items && rf.items.length ? S('Réflexe', C2([X({ kind: 'choice', titre: '', consigne: rf.consigne, options: rf.options, items: rf.items.slice(0, 10).map(x => [x[0], x[1], '']) }, 'reflexe', 'Réflexe')])) : '';
+    const defi = opt.defi && s.defi && s.defi.length ? S('Défi', C2(s.defi.map(e => X(e, 'defi')))) : '';
     const g = s.gamme, tx = m.texte;
     const gamme = opt.gamme && g ? S('Gamme d’écriture', `${tx ? `<div class="cadre texte"><p class="lab">${fmt(tx.titre)}</p>${fmt(tx.html)}<p class="src">${fmt(tx.source)}</p></div>` : ''}${X(Object.assign({ kind: 'explique', libre: true, titre: g.titre || 'J’écris' }, { items: [Object.assign({}, g)] }), 'gamme').replace('<div class="lignes">' + '<span></span>'.repeat(5), '<div class="lignes">' + '<span></span>'.repeat(10))}`) : '';
     const fiche = `<article class="fiche m-${d[1]}">
@@ -35657,11 +35670,16 @@ const LABO = (function () {
   .exo h4, .exo .cons { break-after: avoid; }
   ol.items { margin: 0 0 4px; padding-left: 22px; } ol.items > li { margin: 0 0 7px; break-inside: avoid; }
   .q { display: block; }
+  p.q { margin: 6px 0 3px; } .hyp { margin: 0 0 10px; break-inside: avoid; } .verif { break-inside: avoid; } .verif .aide { margin: 4px 0 2px; }
+  .debut { break-inside: avoid; } .debut > ol.items { margin-bottom: 0; } .debut > ol.items > li:last-child { margin-bottom: 7px; } ol.items.suite { margin-top: 0; }
+  .cols { column-count: 2; column-gap: 9mm; column-rule: 0.6pt solid #dde2e9; margin-top: 2px; }
+  .cols .exo { break-inside: auto; } .cols .exo + .exo { margin-top: 10px; } .cols h4:first-child { margin-top: 0; }
+  .cols .trou { min-width: 22mm; } .cols .opts { gap: 2px 12px; }
   .opts { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 2px; }
   .opt { display: inline-flex; align-items: baseline; gap: 6px; } .opt.bloc { display: flex; margin: 2px 0; }
   .case { flex: none; display: inline-block; width: 3.2mm; height: 3.2mm; border: 1.2px solid #4a5563; border-radius: 1px; transform: translateY(.4mm); }
   .trou { display: inline-block; min-width: 30mm; border-bottom: 1.2px dotted #4a5563; height: 1em; vertical-align: baseline; }
-  .lignes { margin: 3px 0 4px; } .lignes span { display: block; height: 9mm; border-bottom: 0.8pt solid #9aa3b0; }
+  .lignes { margin: 3px 0 4px; } .lignes span { display: block; height: 9mm; border-bottom: 1.4pt dotted #7a8492; } /* pointillés (Augustin, 10/12/2026) */
   .grp { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 2px 0; } .grp span { padding: 1px 7px; border: 1px solid #b8c0cc; border-radius: 4px; }
   .grp .pp { border-style: dashed; color: #3c4655; }
   .etq span { display: inline-block; margin: 0 4px; padding: 0 7px; border: 1px solid #b8c0cc; border-radius: 10px; font-size: 10.5pt; }
@@ -35685,18 +35703,33 @@ const LABO = (function () {
   .corrige h5 { margin: 9px 0 3px; font-size: 11pt; } .cor-exo { break-inside: avoid; } .corrige .x { color: #3c4655; font-size: 10.5pt; }
   .corrige ol.items > li { margin-bottom: 3px; }
   .m-ph { --c: #3f6fb5; } .m-gn { --c: #2f7d6d; } .m-gv { --c: #b25751; } .m-ac { --c: #a2456f; } .m-ho { --c: #8a5a14; } .m-fm { --c: #7a5c99; }
+  /* lisibilité (Augustin, 09/12/2026, 22 h 51), étapes en cartouche pleine largeur, exercices repérables (filet + titre teinté),
+     consignes et « Je vérifie » en bulles grises, cases en colonnes, tableaux pleine largeur, source du texte à droite */
+  h3 { margin: 16px 0 8px; padding: 5px 10px; border-radius: 6px; background: var(--c, #2f4f73); color: #fff; }
+  h3 .sn { background: #fff; color: var(--c, #2f4f73); font-weight: 700; }
+  .exo { margin-top: 16px; padding-left: 9px; border-left: 2.5px solid color-mix(in srgb, var(--c, #2f4f73) 45%, #fff); }
+  section > .exo:first-child, section > .cols:first-child > .exo:first-child, h3 + .exo, h3 + .cols > .exo:first-child { margin-top: 6px; }
+  .cols .exo + .exo { margin-top: 16px; }
+  .exo h4 { margin: 0 0 5px; padding: 3px 8px; border-radius: 5px; background: color-mix(in srgb, var(--c, #2f4f73) 11%, #fff); }
+  .cons { margin: 0 0 6px; padding: 4px 9px; border-radius: 7px; background: #eef1f5; }
+  .verif { margin: 6px 0 2px; padding: 5px 10px 6px; border-radius: 7px; background: #eef1f5; }
+  .verif .aide { margin: 0 0 3px; font-weight: 700; }
+  .v-cases { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; } .v-cases .opt.bloc { margin: 0; }
+  .cols .v-cases { grid-template-columns: 1fr; }
+  table.t-etq { width: 100%; table-layout: fixed; } .t-etq td { padding: 4px 6px; }
+  .texte .src { text-align: right; font-style: italic; margin-top: 4px; }
   @media print { body { background: #fff; } .barre { display: none; } .pages { margin: 0; max-width: none; } article { box-shadow: none; padding: 0; margin: 0; } }
   `;
 
   function ouvrir(pid, liste, titre) {
     const w = window.open('', '_blank'); if (!w) { alert('Autorise l’ouverture des fenêtres pour imprimer la fiche.'); return; }
-    let opt = { bases: false, defi: true, gamme: true, corrige: true }; try { Object.assign(opt, JSON.parse(localStorage.getItem('labo.fiche') || '{}')); } catch (e) { }
+    let opt = { bases: false, defi: true, gamme: true, corrige: true, cols: true }; try { Object.assign(opt, JSON.parse(localStorage.getItem('labo.fiche') || '{}')); } catch (e) { }
     const P = prof(); if (!P) opt.corrige = false;
     const D = w.document;
     D.open(); D.write(`<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>${esc(titre)}</title><${ST}>${CSS}</${ST}>
       <div class="barre"><b>${esc(titre)}</b>
         <label><input type="checkbox" data-o="bases">Je reprends les bases</label><label><input type="checkbox" data-o="defi">Défi</label>
-        <label><input type="checkbox" data-o="gamme">Gamme d’écriture</label>${P ? '<label><input type="checkbox" data-o="corrige">Corrigé (pages à part)</label>' : ''}
+        <label><input type="checkbox" data-o="gamme">Gamme d’écriture</label><label><input type="checkbox" data-o="cols">Deux colonnes</label>${P ? '<label><input type="checkbox" data-o="corrige">Corrigé (pages à part)</label>' : ''}
         <span class="n"></span><button type="button" id="imp">Imprimer ou enregistrer en PDF</button></div><div class="pages"></div>`); D.close();
     const rendre = () => {
       const R = liste.map(i => etape(pid, i, opt));
