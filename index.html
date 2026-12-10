@@ -109,13 +109,31 @@ html.cn-rail.cn-survol .side .rail-b svg.i{transform:rotate(180deg)}
 .dys-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .compte{position:relative}
 .compte-b{height:34px;display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 10px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:600 .88rem var(--f-texte);cursor:pointer;text-decoration:none}
-.compte-b.on{background:var(--card);color:var(--ink);border-color:var(--line)}
+/* connecté : pastille prénom + classe sur deux lignes, comme dans le Laboratoire (Augustin, 10/12/2026) */
+.compte-b.on{height:auto;min-height:34px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;line-height:1.1;padding:4px 14px;max-width:170px;background:color-mix(in srgb,var(--clay) 12%,var(--card));color:var(--ink);border-color:var(--clay)}
+.compte-b.on:hover,.compte-b.on[aria-expanded="true"]{border-color:var(--ink)}
+.compte-n{font-weight:700;font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.compte-c{font-size:.72rem;font-weight:400;color:var(--muted)}
 .compte-b small{color:var(--muted);font-weight:400}
-.compte-menu{position:absolute;right:0;top:40px;z-index:50;min-width:230px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:2px;box-shadow:0 8px 24px rgb(0 0 0 / .12)}
+.compte-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:50;min-width:230px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:2px;box-shadow:0 8px 24px rgb(0 0 0 / .12)}
+.compte-menu[hidden]{display:none}
 .compte-menu a,.compte-menu button{display:block;text-align:left;font:inherit;font-size:.92rem;color:var(--ink);background:none;border:0;border-radius:8px;padding:7px 10px;text-decoration:none;cursor:pointer}
 .compte-menu a:hover,.compte-menu button:hover{background:var(--side)}
 .compte-menu p{margin:4px 10px 6px;font-size:.8rem;color:var(--muted)}
 .compte-menu hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.compte-menu.espace{width:250px;padding:12px;gap:8px}
+.compte-titre{margin:0 0 -2px!important;font-size:.72rem!important;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.compte-liens{display:flex;flex-direction:column;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.compte-menu .compte-liens a{padding:6px 8px;margin:0 -8px}
+.compte-menu .compte-etat{margin:0!important;font-size:.85rem!important}
+.compte-etat[data-s="ok"]::before{content:"✓ ";color:var(--g,#5f7d6d)}
+.compte-etat[data-s="expire"],.compte-etat[data-s="horsligne"]{color:#a8443a}
+.compte-menu button.compte-out{text-align:center;font-weight:700;background:var(--ink);color:var(--paper);border-radius:999px;padding:9px 14px;line-height:1.25}
+.compte-menu button.compte-out:hover{background:var(--ink);opacity:.9}
+html.dys .compte-b.on,html.dys .compte-menu{border:2px solid var(--line)}
+html.dys .compte-liens a{text-decoration:underline}
+/* téléphone : le menu s'aligne sur le bord droit de la ligne des boutons, pour ne pas sortir de l'écran */
+@media(max-width:600px){.outils{position:relative}.outils .compte{position:static}.compte-menu{max-width:calc(100vw - 32px)}}
 .cadenas{display:inline-block;margin-left:6px;font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:0 6px;vertical-align:1px}
 :fullscreen{overflow:auto;background:var(--paper)}
 /* Mode Dys : comme le Laboratoire et les flashcards (police OpenDyslexic, fond clair uni, bordures franches, sans décor) */
@@ -1699,7 +1717,13 @@ if(!document.fullscreenEnabled){ bp.hidden = true; } else {
   document.addEventListener("fullscreenchange", majPlein); majPlein();
 }
 
-/* Bouton « Se connecter » : ouvre la connexion du Laboratoire, qui ramène ici ensuite */
+/* Bouton « Se connecter » : ouvre la connexion du Laboratoire, qui ramène ici ensuite.
+   Élève connecté : même menu « Mon espace personnel » que dans le Laboratoire (Augustin, 10/12/2026) : pastille prénom + classe,
+   Mes bilans, Mes erreurs, Mes badges, Mon passeport, Mon comportement (pages du Laboratoire), état de la sauvegarde, déconnexion. */
+const ESPACE = [["bilans","Mes bilans"],["erreurs","Mes erreurs"],["badges","Mes badges"],["passeport","Mon passeport"],["comportement","Mon comportement"]];
+/* nom de classe affiché « 6ᵉ 6 », « 5ᵉ LCA » : même règle que le Laboratoire (sync.js nomClasse) */
+const nomClasse = n => { const m = /^\s*([3-6])\s*(?:e|è|ème|eme|ᵉ)\s*[-_.\s]?\s*([0-9A-Za-zÀ-ÿ]+)\s*$/i.exec(String(n||""));
+  return m ? m[1]+"ᵉ\u00a0"+(/^[a-zà-ÿ]+$/i.test(m[2]) ? m[2].toUpperCase() : m[2]) : String(n||""); };
 function construireCompte(){
   const z = document.getElementById("compte");
   const LABO = SUR_SITE ? "/labo/" : SITE + "/labo/";
@@ -1709,27 +1733,45 @@ function construireCompte(){
       (SUR_SITE ? '<a href="/labo/?retour=/">Élève'+NB+': me connecter avec ma classe</a><a href="/labo/">Enseignant'+NB+': espace professeur</a>'
                 : '<p>Sur proflesage.fr, ce bouton ouvre la connexion du Laboratoire. Dans cet aperçu, tu peux simuler une connexion'+NB+':</p><button type="button" data-sim="eleve">Simuler un élève connecté</button><button type="button" data-sim="prof">Simuler l’enseignant</button>')+
       '</div>';
+  } else if(PROF){
+    z.innerHTML = '<button type="button" class="compte-b on" id="compte-b" aria-expanded="false"><span class="compte-n">Enseignant</span></button>'+
+      '<div class="compte-menu" id="compte-menu" hidden><a href="'+LABO+'prof.html">Espace professeur</a>'+
+      '<hr><button type="button" id="compte-out">Se déconnecter</button></div>';
   } else {
-    const nom = PROF ? "Enseignant" : esc(COMPTE.prenom||"Élève"), cl = PROF ? "" : esc(COMPTE.classe||"");
-    z.innerHTML = '<button type="button" class="compte-b on" id="compte-b" aria-expanded="false">'+nom+(cl?' <small>'+cl+'</small>':'')+'</button>'+
-      '<div class="compte-menu" id="compte-menu" hidden>'+
-      (PROF ? '<a href="'+LABO+'prof.html">Espace professeur</a>' : '<a href="'+LABO+'#accueil">Mon laboratoire</a><a href="'+LABO+'#bilans">Mes bilans</a><a href="'+LABO+'#badges">Mes badges</a>')+
-      '<hr><button type="button" id="compte-out">Ce n’est pas moi / Se déconnecter</button></div>';
+    const cl = nomClasse(COMPTE.classe);
+    z.innerHTML = '<button type="button" class="compte-b on" id="compte-b" aria-expanded="false"><span class="compte-n">'+esc(COMPTE.prenom||"Élève")+'</span>'+(cl?'<span class="compte-c">'+esc(cl)+'</span>':'')+'</button>'+
+      '<div class="compte-menu espace" id="compte-menu" hidden><p class="compte-titre">Mon espace personnel</p>'+
+      '<nav class="compte-liens" aria-label="Mon espace personnel">'+ESPACE.map(([h,t])=>'<a href="'+LABO+'#'+h+'">'+t+'</a>').join("")+'</nav>'+
+      '<p class="compte-etat" id="compte-etat"></p>'+
+      '<button type="button" class="compte-out" id="compte-out">Ce n’est pas moi / Se déconnecter</button></div>';
   }
   const b = document.getElementById("compte-b"), m = document.getElementById("compte-menu");
-  b.addEventListener("click", ev=>{ ev.stopPropagation(); m.hidden = !m.hidden; b.setAttribute("aria-expanded", String(!m.hidden)); });
+  b.addEventListener("click", ev=>{ ev.stopPropagation(); m.hidden = !m.hidden; b.setAttribute("aria-expanded", String(!m.hidden)); if(!m.hidden) etatSauvegarde(); });
   document.addEventListener("click", ev=>{ if(!m.hidden && !ev.target.closest("#compte")){ m.hidden = true; b.setAttribute("aria-expanded","false"); } });
+  document.addEventListener("keydown", ev=>{ if(ev.key==="Escape" && !m.hidden){ m.hidden = true; b.setAttribute("aria-expanded","false"); b.focus(); } });
   m.querySelectorAll("[data-sim]").forEach(x=>x.addEventListener("click",()=>{ try{ sessionStorage.setItem("classe.apercu", x.dataset.sim); }catch(e){} location.reload(); }));
   const out = document.getElementById("compte-out");
   if(out) out.addEventListener("click",()=>{
     try{ sessionStorage.removeItem("classe.apercu"); sessionStorage.removeItem("labo.prof"); }catch(e){}
     if(COMPTE && SUR_SITE){ /* comme la déconnexion du Laboratoire : on vide la progression de ce navigateur, on garde les réglages */
       const L = lireJ("labo")||{}, F = lireJ("flashcards.eleve")||{};
-      try{ localStorage.removeItem("labo.compte"); }catch(e){}
+      try{ ["labo.compte","labo.gammes","labo.gammesmot","labo.diagok"].forEach(k=>localStorage.removeItem(k)); sessionStorage.removeItem("labo.invite"); }catch(e){}
       ecrireJ("labo", {theme:L.theme, dys:L.dys, niveau:L.niveau}); ecrireJ("flashcards.eleve", {lv:F.lv, dys:F.dys});
     }
     location.reload();
   });
+}
+/* État de la sauvegarde, vérifié auprès du serveur du Laboratoire à l'ouverture du menu (sur ces pages, rien n'est à envoyer :
+   la progression est sauvegardée par le Laboratoire ; on vérifie seulement que la session est toujours valable). */
+let etatVu = false;
+function etatSauvegarde(){
+  const el = document.getElementById("compte-etat"); if(!el || etatVu) return; etatVu = true;
+  const montrer = s => { el.dataset.s = s; el.textContent = {ok:"Sauvegardé", envoi:"Vérification…", horsligne:"Hors ligne : sera sauvegardé plus tard", expire:"Reconnecte-toi dans le Laboratoire"}[s]; };
+  if(!SUR_SITE || !COMPTE.jeton) return montrer("ok");
+  montrer("envoi");
+  fetch("/labo/api/travail", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({jeton:COMPTE.jeton})})
+    .then(r=>montrer(r.status===401 ? "expire" : r.ok ? "ok" : "horsligne"))
+    .catch(()=>{ montrer("horsligne"); etatVu = false; });
 }
 construireCompte();
 
