@@ -1294,6 +1294,18 @@ html.dys .cpt-pos,html.dys .cpt-neg,html.dys .cpt-hist td.cpt-p b{color:var(--in
 .cpt-al-l{display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:6px}
 .cpt-al small{color:var(--muted)}
 html.dys .cpt-al li{border:2px solid var(--ink);border-left-width:6px}
+/* légende du cahier (10/12/2026) */
+.cpt-leg-int{margin:0 0 8px;color:var(--muted);max-width:700px}
+.cpt-leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;max-width:700px}
+.cpt-leg-col{--v:var(--cp-pos,#2f7a4a);background:var(--sheet);border:1px solid var(--line);border-top:3px solid var(--v);border-radius:var(--r);padding:10px 14px}
+.cpt-leg-neg{--v:var(--cp-neg,var(--brick))}
+.cpt-leg-col h4{margin:0 0 4px;font-size:.92rem;color:var(--v)}
+.cpt-leg-col ul{list-style:none;margin:0;padding:0}
+.cpt-leg-col li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.cpt-leg-col li:last-child{border-bottom:0}
+.cpt-leg-col li b{color:var(--v);font-variant-numeric:tabular-nums}
+html.dys .cpt-leg-col{border:2px solid var(--line);border-top:4px solid var(--ink);border-radius:10px}
+html.dys .cpt-leg-col h4,html.dys .cpt-leg-col li b{color:var(--ink)}
 /* notification « Nouveau badge » (06/12/2026) */
 .bg-notif{position:fixed;right:16px;bottom:16px;z-index:60;width:min(320px,calc(100vw - 32px));background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 32px rgba(20,24,40,.2);padding:16px 16px 14px;text-align:center}
 .bg-notif[hidden]{display:none}

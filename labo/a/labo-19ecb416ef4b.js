@@ -38557,6 +38557,8 @@ const LABO_ESP = (function () {
     let h = A.length ? `<h3 class="bg-h">Mes alertes <span>${A.length}</span></h3><ul class="cpt-al">${A.map(a => `<li class="cpt-al-${a.cls === 'sun' ? 'sun' : 'red'}"><span class="cpt-al-l">${esc(a.lab)}</span> ${esc(accordAl(a.txt)).replace(/^T([123]) : /, (m, t) => TRIMS[t - 1] + NB + ': ')}${a.date ? ` <small>(${esc(frJ(a.date))})</small>` : ''}</li>`).join('')}</ul>` : '';
     h += notes.length ? `<h3 class="bg-h">Ma note de vie de classe</h3><div class="cpt-notes">${notes.map(carte).join('')}</div>` : '';
     if (notes.length && c.depart != null) h += `<p class="small cpt-calc">Comment elle est calculée${NB}: tu pars de ${esc(virg(c.depart))}${NB}; chaque point gagné ou perdu compte ${esc(virg(c.pt))}${K.passeport && c.tampon ? `, chaque badge ajoute ${esc(virg(c.tampon))}` : ''}${K.passeport && c.passeport ? `, chaque passeport complet ajoute ${esc(virg(c.passeport))}` : ''}. La note reste entre 0 et 20, arrondie au demi-point.</p>`;
+    /* légende du cahier de suivi (Augustin, 10/12/2026 : « dans Mon comportement ajoute la légende du cahier avec les points à gagner ou à perdre ») */
+    h += legende();
     const H = K.hist || [], ts = [...new Set(H.map(e => e.t).filter(Boolean))].sort();
     const L = filtre ? H.filter(e => e.t === filtre) : H;
     const nb = t => L.filter(e => e.type === t).length;
@@ -38568,6 +38570,17 @@ const LABO_ESP = (function () {
     h += `<div class="tw cpt-hist"><table><tr><th>Date</th><th>Ce qui a été noté</th><th class="cpt-p">Points</th></tr>${L.map(e => `<tr class="cpt-r-${e.type}"><td>${esc(jourFr(e.date))}</td><td>${ico(e)}${esc(e.lib)}</td><td class="cpt-p">${e.type === 'tampon' ? 'Badge' : `<b>${sgn(e.val)}</b>`}</td></tr>`).join('')}</table></div>`;
     return h + majP(maj);
   }
+  /* Légende des comportements du Cahier de suivi (collection comportCfg/main, relue le 10/12/2026 ; même liste que la page Règles du site).
+     Si l'enseignant change la légende dans le Cahier, mettre cette liste à jour. */
+  const LEGENDE = {
+    pos: [['Participation', 1], ['Efforts remarqués', 1], ['Aide ses camarades', 1], ['Travail soigné', 1], ['Autonomie', 1], ['Travail en équipe', 1], ['Réponse bonus', 2], ['Excellent travail', 3]],
+    neg: [['Bavardage', -1], ['Perturbe la classe', -1], ['Oubli de matériel', -1], ['Ne travaille pas', -1], ['Manque de respect', -2], ['Triche', -2], ['Violence', -3]]
+  };
+  const legende = () => {
+    const col = (cl, titre, l) => `<div class="cpt-leg-col cpt-leg-${cl}"><h4>${titre}</h4><ul>${l.map(([t, v]) => `<li><span>${esc(t)}</span><b>${sgn(v)}</b></li>`).join('')}</ul></div>`;
+    return `<h3 class="bg-h">La légende du cahier</h3><p class="small cpt-leg-int">Ce que ton professeur peut noter dans le cahier de suivi, et les points que cela rapporte ou fait perdre.</p>`
+      + `<div class="cpt-leg">${col('pos', 'Points à gagner', LEGENDE.pos)}${col('neg', 'Points à perdre', LEGENDE.neg)}</div>`;
+  };
   const majP = maj => maj ? `<p class="small muted cpt-maj">Copie du cahier de suivi du ${esc(jourFr(maj))}.</p>` : '';
   return { badges, comport };
 })();
