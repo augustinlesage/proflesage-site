@@ -38562,7 +38562,11 @@ const LABO_ESP = (function () {
 <small class="cpt-det">${sgn(n.pts)}${NB}point${Math.abs(n.pts) > 1 ? 's' : ''}${K.passeport ? ` · ${plur(n.badges, 'badge')}` : ''}</small></div>`;
     /* alertes de l'élève envoyées par le Cahier (05/12/2026) : absences, retards, moyenne, documents de rentrée, stage */
     const A = K.alertes || [];
-    let h = A.length ? `<h3 class="bg-h">Mes alertes <span>${A.length}</span></h3><ul class="cpt-al">${A.map(a => `<li class="cpt-al-${a.cls === 'sun' ? 'sun' : 'red'}"><span class="cpt-al-l">${esc(a.lab)}</span> ${esc(a.txt).replace(/^T([123]) : /, (m, t) => TRIMS[t - 1] + NB + ': ')}${a.date ? ` <small>(${esc(frJ(a.date))})</small>` : ''}</li>`).join('')}</ul>` : '';
+    /* accord des alertes à compteur (10/12/2026, Augustin : « 1 demi-journée d’absence non justifiée ») : singulier pour 0 ou 1
+       (demi-journée, retard, oubli…), participe accordé, apostrophe typographique ; corrige aussi les textes déjà envoyés par le Cahier */
+    const accordAl = t => String(t == null ? '' : t).replace(/'/g, '’').replace(/(^|[^\d,])([01]) (demi-journée|retard|oubli|observation|absence|exclusion|punition|heure)s\b([^;]*)/g,
+      (m, av, n, mot, suite) => av + n + ' ' + mot + suite.replace(/\b(justifiée|rendue|signée)s\b/g, '$1'));
+    let h = A.length ? `<h3 class="bg-h">Mes alertes <span>${A.length}</span></h3><ul class="cpt-al">${A.map(a => `<li class="cpt-al-${a.cls === 'sun' ? 'sun' : 'red'}"><span class="cpt-al-l">${esc(a.lab)}</span> ${esc(accordAl(a.txt)).replace(/^T([123]) : /, (m, t) => TRIMS[t - 1] + NB + ': ')}${a.date ? ` <small>(${esc(frJ(a.date))})</small>` : ''}</li>`).join('')}</ul>` : '';
     h += notes.length ? `<h3 class="bg-h">Ma note de vie de classe</h3><div class="cpt-notes">${notes.map(carte).join('')}</div>` : '';
     if (notes.length && c.depart != null) h += `<p class="small cpt-calc">Comment elle est calculée${NB}: tu pars de ${esc(virg(c.depart))}${NB}; chaque point gagné ou perdu compte ${esc(virg(c.pt))}${K.passeport && c.tampon ? `, chaque badge ajoute ${esc(virg(c.tampon))}` : ''}${K.passeport && c.passeport ? `, chaque passeport complet ajoute ${esc(virg(c.passeport))}` : ''}. La note reste entre 0 et 20, arrondie au demi-point.</p>`;
     const H = K.hist || [], ts = [...new Set(H.map(e => e.t).filter(Boolean))].sort();
