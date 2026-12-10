@@ -358,7 +358,7 @@ a.lrow:hover{border-color:var(--clay)}
 .passeport table{border-collapse:collapse;width:100%;font-size:.9rem}
 .passeport th,.passeport td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:middle}
 .passeport th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.passeport td.num{font-variant-numeric:tabular-nums}
+.passeport td.pp-num{font-variant-numeric:tabular-nums;white-space:nowrap} /* pas « num » : classe des pastilles rondes (bulles autour de la date et du score, 10/12/2026) */
 
 /* Mode dys : compléments pour les pages intérieures */
 html.dys .card,html.dys .item,html.dys .stp,html.dys .lrow,html.dys .deck-list a,html.dys .result{border:2px solid var(--line);border-radius:10px}
@@ -1235,6 +1235,14 @@ html.dys .arr-nom,html.dys .compte-b,html.dys .compte-menu{border:2px solid var(
 .pp-leg{margin:18px 0 0;color:var(--muted)}
 .bg-svg{display:block;overflow:visible;flex:0 0 auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.18))}
 .bg-svg.verrou{opacity:.85;filter:none}
+/* résumé de Mes badges (10/12/2026) */
+.bg-res{max-width:620px;margin:4px 0 0}
+.bg-res p{margin:0 0 8px;color:var(--muted)}
+.bg-res p b{color:var(--ink)}
+.bg-pass{position:relative;height:26px;border-radius:999px;background:color-mix(in srgb,var(--sun,#f7cc73) 25%,var(--sheet));overflow:hidden}
+.bg-pass span{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(90deg,var(--sun,#f7cc73),#d59b5f)}
+.bg-pass b{position:relative;display:block;padding:0 14px;line-height:26px;font-size:.85rem;color:var(--ink)}
+html.dys .bg-pass{border:2px solid var(--ink)}
 .bg-h{margin:22px 0 10px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .bg-h span{font-weight:400;letter-spacing:0;margin-left:4px;text-transform:none}
 .bg-h.bg-sous{margin:12px 0 8px;font-size:.72rem}
@@ -1294,6 +1302,30 @@ html.dys .cpt-pos,html.dys .cpt-neg,html.dys .cpt-hist td.cpt-p b{color:var(--in
 .cpt-al-l{display:inline-block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:6px}
 .cpt-al small{color:var(--muted)}
 html.dys .cpt-al li{border:2px solid var(--ink);border-left-width:6px}
+/* tuile « Temps de travail par élève actif » : total de la classe en petit (10/12/2026) */
+.tb-ts2{display:block;margin-top:4px;font-size:.78rem;color:var(--muted);opacity:.85}
+/* Mon historique (10/12/2026) */
+.his-n{margin:0 0 6px}
+.his-j{margin:18px 0 2px;font-size:1rem}
+.his-j::first-letter{text-transform:uppercase}
+.his-j .small{font-weight:400}
+.his-l{list-style:none;margin:0;padding:0;max-width:820px;font-size:.92rem}
+.his-l li{display:flex;gap:12px;padding:6px 0;border-top:1px solid var(--line)}
+.his-h{flex:none;width:4.2em;color:var(--muted);font-variant-numeric:tabular-nums}
+.his-l .tb-expl{color:var(--muted);font-style:italic}
+html.dys .his-l li{border-top:2px solid var(--line)}
+/* légende du cahier (10/12/2026) */
+.cpt-leg-int{margin:0 0 8px;color:var(--muted);max-width:700px}
+.cpt-leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;max-width:700px}
+.cpt-leg-col{--v:var(--cp-pos,#2f7a4a);background:var(--sheet);border:1px solid var(--line);border-top:3px solid var(--v);border-radius:var(--r);padding:10px 14px}
+.cpt-leg-neg{--v:var(--cp-neg,var(--brick))}
+.cpt-leg-col h4{margin:0 0 4px;font-size:.92rem;color:var(--v)}
+.cpt-leg-col ul{list-style:none;margin:0;padding:0}
+.cpt-leg-col li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.cpt-leg-col li:last-child{border-bottom:0}
+.cpt-leg-col li b{color:var(--v);font-variant-numeric:tabular-nums}
+html.dys .cpt-leg-col{border:2px solid var(--line);border-top:4px solid var(--ink);border-radius:10px}
+html.dys .cpt-leg-col h4,html.dys .cpt-leg-col li b{color:var(--ink)}
 /* notification « Nouveau badge » (06/12/2026) */
 .bg-notif{position:fixed;right:16px;bottom:16px;z-index:60;width:min(320px,calc(100vw - 32px));background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 32px rgba(20,24,40,.2);padding:16px 16px 14px;text-align:center}
 .bg-notif[hidden]{display:none}

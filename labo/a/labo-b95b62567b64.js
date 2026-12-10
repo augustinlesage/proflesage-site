@@ -33603,7 +33603,7 @@ const LABO = (function () {
   ];
   /* « Mon espace personnel » (Augustin, 06/12/2026) : ouvert depuis le menu du prénom (serveur/sync.js), plus de barre sur l'accueil et les autres pages.
      Sur ces pages seulement, une barre segmentée (comme Aide) permet de passer de l'une à l'autre. */
-  const ESPACE = [['bilans', 'Mes bilans'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement']];
+  const ESPACE = [['bilans', 'Mes bilans'], ['historique', 'Mon historique'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement']];
   const espaceBar = h => `<div class="esp-bar"><span class="esp-titre">Mon espace personnel</span><nav class="fcp-bar" aria-label="Mon espace personnel">${ESPACE.map(([e, t]) => `<a href="#${e}"${h === e ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div>`;
   function rubriqueDe(h) {
     if (!h || h === 'accueil') return 'accueil';
@@ -33803,6 +33803,9 @@ const LABO = (function () {
   vues.badges = h => h === 'badges' ? `<div class="page-h"><h2>Badges</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Tous les badges à gagner : en couleur ceux que tu as obtenus, en gris ceux qui restent.</p></div>
     <div id="pp-badges"><p class="empty">Connecte-toi au Laboratoire pour voir tes badges.</p></div>` : null;
   /* « Mon comportement » (Augustin, 05/12/2026) : note de vie de classe et historique daté, envoyés par le Cahier de suivi ; rempli par serveur/sync.js */
+  /* « Mon historique » (Augustin, 10/12/2026 : « dans l'espace personnel de l'élève ajoute aussi son historique ») : son journal, jour par jour ; rempli par serveur/sync.js */
+  vues.historique = h => h === 'historique' ? `<div class="page-h"><h2>Mon historique</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Tout ce que tu as fait au Laboratoire, du plus récent au plus ancien, et les retours de ton professeur.</p></div>
+    <div id="mon-hist"><p class="empty">Connecte-toi au Laboratoire pour voir ton historique.</p></div>` : null;
   vues.comportement = h => h === 'comportement' ? `<div class="page-h"><h2>Mon comportement</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Tes alertes, ta note de vie de classe de chaque trimestre et tout ce qui a été noté en classe, jour par jour.</p></div>
     <div id="mon-comport"><p class="empty">Connecte-toi au Laboratoire pour voir ton comportement.</p></div>` : null;
   /* « Mes erreurs » (Augustin, 06/12/2026) : fiche d'aide à la relecture (serveur/relecture.js), remplie par serveur/sync.js */
@@ -36199,7 +36202,7 @@ const LABO = (function () {
     const lignes = Object.keys(C).filter(id => obtenue(id) && ceinture(id)).map(id => [ceinture(id), C[id]]);
     return `<nav class="crumbs"><a href="#ceintures">Ceintures</a> › Passeport</nav>
     <div class="page-h"><h2>Mon passeport des ceintures</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Toutes tes ceintures réussies, avec leur date et leur score.</p></div>
-    ${lignes.length ? `<div class="card passeport tw"><table><thead><tr><th>Ceinture</th><th>Échelle</th><th>Réussie le</th><th>Score</th><th>État</th></tr></thead><tbody>${lignes.map(([b, s]) => `<tr><td>${beltHTML(b.c, b.k === 7 ? 'expert' : '', '', b.nom + (b.niveau ? ' ' + niv(b.niveau) : ''))}</td><td>${esc(b.e.nom)}</td><td class="num">${esc(s.date)}</td><td class="num">${s.score}/${s.total}</td><td>${s.etat === 'validee' ? `<span class="pill ok">Validée le ${esc(s.valide)}</span>` : '<span class="pill warn">À faire valider</span>'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">Pas encore de ceinture. <a href="#ceintures">Choisis ta première ceinture.</a></p>'}`;
+    ${lignes.length ? `<div class="card passeport tw"><table><thead><tr><th>Ceinture</th><th>Échelle</th><th>Réussie le</th><th>Score</th><th>État</th></tr></thead><tbody>${lignes.map(([b, s]) => `<tr><td>${beltHTML(b.c, b.k === 7 ? 'expert' : '', '', b.nom + (b.niveau ? ' ' + niv(b.niveau) : ''))}</td><td>${esc(b.e.nom)}</td><td class="pp-num">${esc(s.date)}</td><td class="pp-num">${s.score}/${s.total}</td><td>${s.etat === 'validee' ? `<span class="pill ok">Validée le ${esc(s.valide)}</span>` : '<span class="pill warn">À faire valider</span>'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">Pas encore de ceinture. <a href="#ceintures">Choisis ta première ceinture.</a></p>'}`;
   }
 
   document.addEventListener('click', ev => {
@@ -38479,7 +38482,7 @@ ${carte('ceintures', obt.length, `ceinture${obt.length > 1 ? 's' : ''} obtenue${
     /* --- tuiles --- */
     const tuile = (lbl, val, sous) => `<div class="tb-tuile"><span class="tb-tl">${lbl}</span><b class="tb-tv">${val}</b>${sous ? `<span class="tb-ts">${sous}</span>` : ''}</div>`;
     const detail = [[nP, 'étape'], [nA, 'série d’approfondissement', 'séries d’approfondissement'], [nE, 'série de flashcards', 'séries de flashcards'], [nC, 'essai de ceinture', 'essais de ceinture']].filter(x => x[0]).map(x => pl(...x)).join(', ');
-    const tuiles = `<div class="tb-tuiles mb-tuiles">${tuile('Élèves actifs', `${actifs}${NNB}/${NNB}${N}`, '7 derniers jours')}${tuile('Temps de travail', tTot ? duree(tTot) : '–', `${duree(t7)} ces 7 derniers jours${actifs ? `, ${duree(t7 / actifs)} par élève actif` : ''}`)}${tuile('Exercices terminés', EX.length, detail)}${tuile('Réussite', pc(moy(EX.map(x => x.pct))), tend == null ? 'sur tous les exercices de la classe' : `${tend > 0 ? '+' : tend < 0 ? '−' : ''}${Math.abs(tend)} points cette semaine`)}</div>`;
+    const tuiles = `<div class="tb-tuiles mb-tuiles">${tuile('Élèves actifs', `${actifs}${NNB}/${NNB}${N}`, '7 derniers jours')}${tuile('Temps de travail par élève actif', actifs ? duree(t7 / actifs) : '–', `ces 7 derniers jours<small class="tb-ts2">Toute la classe${NB}: ${duree(t7)} ces 7 jours, ${tTot ? duree(tTot) : '–'} en tout</small>`)}${tuile('Exercices terminés', EX.length, detail)}${tuile('Réussite', pc(moy(EX.map(x => x.pct))), tend == null ? 'sur tous les exercices de la classe' : `${tend > 0 ? '+' : tend < 0 ? '−' : ''}${Math.abs(tend)} points cette semaine`)}</div>`;
 
     /* --- progression : un point par jour et par partie (moyenne des exercices de la classe) --- */
     const parJour = L => { const m = new Map(); for (const x of L) { const k = x.p + '|' + cleJour(x.d); if (!m.has(k)) m.set(k, { p: x.p, d: new Date(cleJour(x.d) + 'T12:00'), v: [], el: new Set() }); const z = m.get(k); z.v.push(x.pct); z.el.add(x.el); }
@@ -38549,7 +38552,16 @@ const LABO_ESP = (function () {
       h += `<h3 class="bg-h pp-h">Badges du Cahier de suivi <span>${C.dif}${NB}différent${C.dif > 1 ? 's' : ''}${resume}</span></h3>`;
       h += grille(cats.flatMap(c => C.badges.filter(b => (b.cat || 'Badges') === c).map(b => it(b, true, b.date, b.n))).concat((C.trophees || []).map(b => it(b, true, '', 0))));
     } else h += `<h3 class="bg-h pp-h">Badges du Cahier de suivi</h3><p class="small">Pas encore de badge du Cahier de suivi ici. Ils apparaitront quand ton professeur t’en donnera.</p>`;
-    return `<p class="small pp-leg">Les badges en couleur sont obtenus${NB}; les gris sont encore à gagner.</p>` + h;
+    /* résumé en tête (Augustin, 10/12/2026, capture du Cahier : « 1 badge · 1 différent sur 50 · 0 passeport complet » + « Passeport en cours : 1/10 ») */
+    let res = '';
+    if (C) {
+      const tot = K && (K.badges || []).length ? K.badges.length : 0, PASS = 10;
+      const enCours = Math.max(0, Math.min(PASS, (C.n || 0) - (C.pass || 0) * PASS));
+      res = `<div class="bg-res"><p><b>${C.n || 0}</b>${NB}badge${(C.n || 0) > 1 ? 's' : ''} · <b>${C.dif || 0}</b>${NB}différent${(C.dif || 0) > 1 ? 's' : ''}${tot ? ` sur ${tot}` : ''}${C.actif ? ` · <b>${C.pass || 0}</b>${NB}passeport${(C.pass || 0) > 1 ? 's' : ''} complet${(C.pass || 0) > 1 ? 's' : ''}` : ''}`
+        + ` · <b>${k1 + k2 + (LB.PAR ? LB.PAR.filter(b => lab[b.id]).length : 0)}</b>${NB}badge${k1 + k2 + (LB.PAR ? LB.PAR.filter(b => lab[b.id]).length : 0) > 1 ? 's' : ''} du Laboratoire</p>`
+        + (C.actif ? `<div class="bg-pass" role="progressbar" aria-valuemin="0" aria-valuemax="${PASS}" aria-valuenow="${enCours}" aria-label="Passeport en cours"><span style="width:${enCours * 100 / PASS}%"></span><b>Passeport en cours${NB}: ${enCours}/${PASS}</b></div>` : '') + '</div>';
+    }
+    return res + `<p class="small pp-leg">Les badges en couleur sont obtenus${NB}; les gris sont encore à gagner.</p>` + h;
   }
   const TRIMS = ['1<sup>er</sup> trimestre', '2<sup>e</sup> trimestre', '3<sup>e</sup> trimestre'];
   const virg = n => String(n).replace('.', ',');
@@ -38569,6 +38581,8 @@ const LABO_ESP = (function () {
     let h = A.length ? `<h3 class="bg-h">Mes alertes <span>${A.length}</span></h3><ul class="cpt-al">${A.map(a => `<li class="cpt-al-${a.cls === 'sun' ? 'sun' : 'red'}"><span class="cpt-al-l">${esc(a.lab)}</span> ${esc(accordAl(a.txt)).replace(/^T([123]) : /, (m, t) => TRIMS[t - 1] + NB + ': ')}${a.date ? ` <small>(${esc(frJ(a.date))})</small>` : ''}</li>`).join('')}</ul>` : '';
     h += notes.length ? `<h3 class="bg-h">Ma note de vie de classe</h3><div class="cpt-notes">${notes.map(carte).join('')}</div>` : '';
     if (notes.length && c.depart != null) h += `<p class="small cpt-calc">Comment elle est calculée${NB}: tu pars de ${esc(virg(c.depart))}${NB}; chaque point gagné ou perdu compte ${esc(virg(c.pt))}${K.passeport && c.tampon ? `, chaque badge ajoute ${esc(virg(c.tampon))}` : ''}${K.passeport && c.passeport ? `, chaque passeport complet ajoute ${esc(virg(c.passeport))}` : ''}. La note reste entre 0 et 20, arrondie au demi-point.</p>`;
+    /* légende du cahier de suivi (Augustin, 10/12/2026 : « dans Mon comportement ajoute la légende du cahier avec les points à gagner ou à perdre ») */
+    h += legende();
     const H = K.hist || [], ts = [...new Set(H.map(e => e.t).filter(Boolean))].sort();
     const L = filtre ? H.filter(e => e.t === filtre) : H;
     const nb = t => L.filter(e => e.type === t).length;
@@ -38580,6 +38594,17 @@ const LABO_ESP = (function () {
     h += `<div class="tw cpt-hist"><table><tr><th>Date</th><th>Ce qui a été noté</th><th class="cpt-p">Points</th></tr>${L.map(e => `<tr class="cpt-r-${e.type}"><td>${esc(jourFr(e.date))}</td><td>${ico(e)}${esc(e.lib)}</td><td class="cpt-p">${e.type === 'tampon' ? 'Badge' : `<b>${sgn(e.val)}</b>`}</td></tr>`).join('')}</table></div>`;
     return h + majP(maj);
   }
+  /* Légende des comportements du Cahier de suivi (collection comportCfg/main, relue le 10/12/2026 ; même liste que la page Règles du site).
+     Si l'enseignant change la légende dans le Cahier, mettre cette liste à jour. */
+  const LEGENDE = {
+    pos: [['Participation', 1], ['Efforts remarqués', 1], ['Aide ses camarades', 1], ['Travail soigné', 1], ['Autonomie', 1], ['Travail en équipe', 1], ['Réponse bonus', 2], ['Excellent travail', 3]],
+    neg: [['Bavardage', -1], ['Perturbe la classe', -1], ['Oubli de matériel', -1], ['Ne travaille pas', -1], ['Manque de respect', -2], ['Triche', -2], ['Violence', -3]]
+  };
+  const legende = () => {
+    const col = (cl, titre, l) => `<div class="cpt-leg-col cpt-leg-${cl}"><h4>${titre}</h4><ul>${l.map(([t, v]) => `<li><span>${esc(t)}</span><b>${sgn(v)}</b></li>`).join('')}</ul></div>`;
+    return `<h3 class="bg-h">La légende du cahier</h3><p class="small cpt-leg-int">Ce que ton professeur peut noter dans le cahier de suivi, et les points que cela rapporte ou fait perdre.</p>`
+      + `<div class="cpt-leg">${col('pos', 'Points à gagner', LEGENDE.pos)}${col('neg', 'Points à perdre', LEGENDE.neg)}</div>`;
+  };
   const majP = maj => maj ? `<p class="small muted cpt-maj">Copie du cahier de suivi du ${esc(jourFr(maj))}.</p>` : '';
   return { badges, comport };
 })();
@@ -38630,7 +38655,7 @@ const LABO_SYNC = (function () {
     enCours = true; pastille('envoi');
     try {
       const d = await appel('sauver', { jeton: compte.jeton, etat: e }, keepalive);
-      dernier = txt; appliquer(d.etat); pastille('ok');
+      dernier = txt; appliquer(d.etat); ceintRejetees(e, d.etat); pastille('ok');
       setTimeout(() => { if (JSON.stringify(etatLocal()) !== dernier) bientot(); }, 0); /* modifié pendant l'envoi */
     } catch (err) {
       if (err.status === 401) { pastille('expire'); deconnexion(true); }
@@ -38671,6 +38696,24 @@ const LABO_SYNC = (function () {
     for (const [id, t] of Object.entries(R)) { const c = L.ceintures[id];
       if (c && c.etat === 'reussie' && `${c.date || ''}|${+c.score || 0}|${+c.total || 0}` === String((t || {}).s) && (Array.isArray(c.hist) ? c.hist.length : 0) <= (+(t || {}).n || 0)) { delete L.ceintures[id]; ch = true; } }
     if (!ch) return; ecrire(KL, L);
+    if (typeof LABO !== 'undefined' && document.getElementById('vue')) LABO.route();
+  }
+  /* ceinture refusée par le serveur (10/12/2026, Augustin : « dans l'espace de Yahia je vois une ceinture à valider que je ne retrouve pas
+     dans mon suivi de professeur ») : un passage fait hors séance (sans ticket, filtrerCeintures dans api.php) ou supprimé par le professeur
+     n'est pas gardé par le serveur, mais la fusion le laissait dans ce navigateur, « à faire valider » pour toujours. Après un envoi réussi,
+     une ceinture envoyée que la réponse du serveur ne contient pas (ou pas réussie) reprend la version du serveur, si elle n'a pas bougé depuis l'envoi. */
+  const obt = c => !!c && (c.etat === 'reussie' || c.etat === 'validee');
+  const meme = (a, b) => !!a && !!b && a.etat === b.etat && a.date === b.date && +a.score === +b.score;
+  function ceintRejetees(envoye, serveur) {
+    const E = ((envoye || {}).labo || {}).ceintures || {}, V = ((serveur || {}).labo || {}).ceintures || {};
+    const L = typeof LABO !== 'undefined' && LABO.S ? LABO.S : lire(KL); if (!L || !L.ceintures) return;
+    let ch = false;
+    for (const [id, c] of Object.entries(E)) {
+      if (!obt(c) || obt(V[id]) || !meme(L.ceintures[id], c)) continue;
+      if (V[id]) L.ceintures[id] = V[id]; else delete L.ceintures[id];
+      ch = true;
+    }
+    if (!ch) return; ecrire(KL, L); dernier = JSON.stringify(etatLocal());
     if (typeof LABO !== 'undefined' && document.getElementById('vue')) LABO.route();
   }
   /* « Problèmes de graphie » du Cahier de suivi (05/12/2026) : met en évidence l'atelier de calligraphie (atelier.js) */
@@ -38806,7 +38849,7 @@ const LABO_SYNC = (function () {
     const m = /^\s*([3-6])\s*(?:e|è|ème|eme|ᵉ)\s*[-_.\s]?\s*([0-9A-Za-zÀ-ÿ]+)\s*$/i.exec(String(n || ''));
     return m ? m[1] + 'ᵉ\u00a0' + (/^[a-zà-ÿ]+$/i.test(m[2]) ? m[2].toUpperCase() : m[2]) : String(n || '');
   };
-  const ESPACE = (typeof LABO !== 'undefined' && LABO.ESPACE) || [['bilans', 'Mes bilans'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement']];
+  const ESPACE = (typeof LABO !== 'undefined' && LABO.ESPACE) || [['bilans', 'Mes bilans'], ['historique', 'Mon historique'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement']];
   function entete() {
     const r = document.querySelector('#labo .top-right'); if (!r || document.getElementById('compte')) return;
     const html = compte
@@ -38916,6 +38959,41 @@ ${n > 1 ? `<div class="bg-notif-l">${bgAffiches.slice(-4).reverse().map(x => `<d
     z.addEventListener('click', ev => { const b = ev.target.closest('[data-cpt]'); if (b) voir(+b.dataset.cpt || 0); });
     voir(0);
   }
+  /* ---------- « Mon historique » (labo.js vues.historique ; Augustin, 10/12/2026) ----------
+     Le journal de l'élève (action journal), jour par jour, avec les mêmes phrases que l'Historique de l'espace professeur (LABO_TDB.texte). */
+  const HIST_F = { tout: ['Tout', () => true], parcours: ['Parcours', e => /^(etape|diagnostic|reflexe|lecon|exercice)$/.test(e.t)],
+    entr: ['Entrainements', e => /^(serie|test|visite|bilan)$/.test(e.t)], ceint: ['Ceintures', e => /^ceinture/.test(e.t)],
+    ecrit: ['Écriture', e => /^(explique|gamme|gamme-mot|gamme-corr)$/.test(e.t)] };
+  async function remplirHistorique() {
+    const z = document.getElementById('mon-hist'); if (!z || z.dataset.fait || typeof LABO_TDB === 'undefined') return;
+    z.dataset.fait = '1';
+    z.innerHTML = '<p class="small">Chargement…</p>';
+    let J; try { J = (await appel('journal', { jeton: compte.jeton })).journal || []; }
+    catch (err) { if (err.status === 401) return deconnexion(true); z.innerHTML = '<p class="small">Impossible de charger ton historique pour le moment. Réessaie plus tard.</p>'; return; }
+    if (!document.body.contains(z)) return;
+    const noms = {}; if (typeof DECKS !== 'undefined') for (const d of DECKS) noms[d.id] = d.nom;
+    J.forEach(e => { if (e.nom) noms[e.id] = e.nom; });
+    const p2 = n => String(n).padStart(2, '0'), JN = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+    const rel = x => { const a = new Date(x), b = new Date(); a.setHours(0, 0, 0, 0); b.setHours(0, 0, 0, 0); const n = Math.round((b - a) / 864e5); return n === 0 ? ' · aujourd’hui' : n === 1 ? ' · hier' : n < 7 ? ` · il y a ${n}${NB}jours` : ''; };
+    const L0 = J.map(e => ({ e, d: Date.parse(e.ts) })).filter(x => !isNaN(x.d)).sort((a, b) => b.d - a.d);
+    let f = 'tout', n = 150;
+    const voir = () => {
+      const R = L0.filter(x => HIST_F[f][1](x.e)), V = R.slice(0, n);
+      let jour = '', h = `<div class="filters cpt-f" role="group" aria-label="Quoi">${Object.entries(HIST_F).map(([k, [t]]) => `<button type="button" data-hf="${k}" aria-pressed="${f === k}">${t}</button>`).join('')}</div>`;
+      h += `<p class="small muted his-n">${R.length}${NB}ligne${R.length > 1 ? 's' : ''}${R.length > V.length ? `, les ${V.length} plus récentes affichées` : ''}</p>`;
+      for (const { e, d } of V) {
+        const x = new Date(d), k = `${p2(x.getDate())}/${p2(x.getMonth() + 1)}/${x.getFullYear()}`;
+        if (k !== jour) { h += `${jour ? '</ol>' : ''}<h3 class="his-j">${JN[x.getDay()]} ${k}<span class="small muted">${rel(x)}</span></h3><ol class="his-l">`; jour = k; }
+        h += `<li><span class="his-h">${e.import ? '' : p2(x.getHours()) + NB + 'h' + NB + p2(x.getMinutes())}</span><span>${LABO_TDB.texte(e, noms)}</span></li>`;
+      }
+      if (jour) h += '</ol>';
+      if (!V.length) h += `<p class="small">${L0.length ? 'Rien de ce type pour l’instant.' : 'Rien n’a encore été enregistré. Ton historique se remplira quand tu travailleras au Laboratoire.'}</p>`;
+      if (R.length > V.length) h += `<div class="row"><button class="btn ghost" type="button" data-hplus="1">Afficher 150 lignes de plus</button></div>`;
+      z.innerHTML = h;
+    };
+    z.addEventListener('click', ev => { const b = ev.target.closest('[data-hf]'); if (b) { f = b.dataset.hf; n = 150; voir(); } else if (ev.target.closest('[data-hplus]')) { n += 150; voir(); } });
+    voir();
+  }
   /* ---------- « Mes erreurs » (labo.js vues.erreurs ; Augustin, 06/12/2026) ----------
      Fiche d'aide à la relecture (relecture.js) : items cochés, présélection d'après les erreurs du Labo (S.parcours.err), contrôles en colonnes. */
   async function remplirErreurs() {
@@ -39003,6 +39081,8 @@ ${champ('bl-old', 'Code actuel')}${champ('bl-pin', 'Nouveau code')}${champ('bl-p
     document.addEventListener('labo:vue', ev => { if (ev.detail === 'erreurs') remplirErreurs(); });
     if (location.hash === '#erreurs') remplirErreurs();
     if (location.hash === '#comportement') remplirComport();
+    document.addEventListener('labo:vue', ev => { if (ev.detail === 'historique') remplirHistorique(); });
+    if (location.hash === '#historique') remplirHistorique();
     window.addEventListener('labo-save', bientot);
     window.addEventListener('labo-save', badgesBientot);
     window.addEventListener('focus', bientot);

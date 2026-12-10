@@ -1720,7 +1720,7 @@ if(!document.fullscreenEnabled){ bp.hidden = true; } else {
 /* Bouton « Se connecter » : ouvre la connexion du Laboratoire, qui ramène ici ensuite.
    Élève connecté : même menu « Mon espace personnel » que dans le Laboratoire (Augustin, 10/12/2026) : pastille prénom + classe,
    Mes bilans, Mes erreurs, Mes badges, Mon passeport, Mon comportement (pages du Laboratoire), état de la sauvegarde, déconnexion. */
-const ESPACE = [["bilans","Mes bilans"],["erreurs","Mes erreurs"],["badges","Mes badges"],["passeport","Mon passeport"],["comportement","Mon comportement"]];
+const ESPACE = [["bilans","Mes bilans"],["historique","Mon historique"],["erreurs","Mes erreurs"],["badges","Mes badges"],["passeport","Mon passeport"],["comportement","Mon comportement"]];
 /* nom de classe affiché « 6ᵉ 6 », « 5ᵉ LCA » : même règle que le Laboratoire (sync.js nomClasse) */
 const nomClasse = n => { const m = /^\s*([3-6])\s*(?:e|è|ème|eme|ᵉ)\s*[-_.\s]?\s*([0-9A-Za-zÀ-ÿ]+)\s*$/i.exec(String(n||""));
   return m ? m[1]+"ᵉ\u00a0"+(/^[a-zà-ÿ]+$/i.test(m[2]) ? m[2].toUpperCase() : m[2]) : String(n||""); };

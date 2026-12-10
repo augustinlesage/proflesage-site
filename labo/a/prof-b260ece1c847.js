@@ -2965,7 +2965,7 @@ ${carte('ceintures', obt.length, `ceinture${obt.length > 1 ? 's' : ''} obtenue${
     /* --- tuiles --- */
     const tuile = (lbl, val, sous) => `<div class="tb-tuile"><span class="tb-tl">${lbl}</span><b class="tb-tv">${val}</b>${sous ? `<span class="tb-ts">${sous}</span>` : ''}</div>`;
     const detail = [[nP, 'étape'], [nA, 'série d’approfondissement', 'séries d’approfondissement'], [nE, 'série de flashcards', 'séries de flashcards'], [nC, 'essai de ceinture', 'essais de ceinture']].filter(x => x[0]).map(x => pl(...x)).join(', ');
-    const tuiles = `<div class="tb-tuiles mb-tuiles">${tuile('Élèves actifs', `${actifs}${NNB}/${NNB}${N}`, '7 derniers jours')}${tuile('Temps de travail', tTot ? duree(tTot) : '–', `${duree(t7)} ces 7 derniers jours${actifs ? `, ${duree(t7 / actifs)} par élève actif` : ''}`)}${tuile('Exercices terminés', EX.length, detail)}${tuile('Réussite', pc(moy(EX.map(x => x.pct))), tend == null ? 'sur tous les exercices de la classe' : `${tend > 0 ? '+' : tend < 0 ? '−' : ''}${Math.abs(tend)} points cette semaine`)}</div>`;
+    const tuiles = `<div class="tb-tuiles mb-tuiles">${tuile('Élèves actifs', `${actifs}${NNB}/${NNB}${N}`, '7 derniers jours')}${tuile('Temps de travail par élève actif', actifs ? duree(t7 / actifs) : '–', `ces 7 derniers jours<small class="tb-ts2">Toute la classe${NB}: ${duree(t7)} ces 7 jours, ${tTot ? duree(tTot) : '–'} en tout</small>`)}${tuile('Exercices terminés', EX.length, detail)}${tuile('Réussite', pc(moy(EX.map(x => x.pct))), tend == null ? 'sur tous les exercices de la classe' : `${tend > 0 ? '+' : tend < 0 ? '−' : ''}${Math.abs(tend)} points cette semaine`)}</div>`;
 
     /* --- progression : un point par jour et par partie (moyenne des exercices de la classe) --- */
     const parJour = L => { const m = new Map(); for (const x of L) { const k = x.p + '|' + cleJour(x.d); if (!m.has(k)) m.set(k, { p: x.p, d: new Date(cleJour(x.d) + 'T12:00'), v: [], el: new Set() }); const z = m.get(k); z.v.push(x.pct); z.el.add(x.el); }
@@ -3035,7 +3035,16 @@ const LABO_ESP = (function () {
       h += `<h3 class="bg-h pp-h">Badges du Cahier de suivi <span>${C.dif}${NB}différent${C.dif > 1 ? 's' : ''}${resume}</span></h3>`;
       h += grille(cats.flatMap(c => C.badges.filter(b => (b.cat || 'Badges') === c).map(b => it(b, true, b.date, b.n))).concat((C.trophees || []).map(b => it(b, true, '', 0))));
     } else h += `<h3 class="bg-h pp-h">Badges du Cahier de suivi</h3><p class="small">Pas encore de badge du Cahier de suivi ici. Ils apparaitront quand ton professeur t’en donnera.</p>`;
-    return `<p class="small pp-leg">Les badges en couleur sont obtenus${NB}; les gris sont encore à gagner.</p>` + h;
+    /* résumé en tête (Augustin, 10/12/2026, capture du Cahier : « 1 badge · 1 différent sur 50 · 0 passeport complet » + « Passeport en cours : 1/10 ») */
+    let res = '';
+    if (C) {
+      const tot = K && (K.badges || []).length ? K.badges.length : 0, PASS = 10;
+      const enCours = Math.max(0, Math.min(PASS, (C.n || 0) - (C.pass || 0) * PASS));
+      res = `<div class="bg-res"><p><b>${C.n || 0}</b>${NB}badge${(C.n || 0) > 1 ? 's' : ''} · <b>${C.dif || 0}</b>${NB}différent${(C.dif || 0) > 1 ? 's' : ''}${tot ? ` sur ${tot}` : ''}${C.actif ? ` · <b>${C.pass || 0}</b>${NB}passeport${(C.pass || 0) > 1 ? 's' : ''} complet${(C.pass || 0) > 1 ? 's' : ''}` : ''}`
+        + ` · <b>${k1 + k2 + (LB.PAR ? LB.PAR.filter(b => lab[b.id]).length : 0)}</b>${NB}badge${k1 + k2 + (LB.PAR ? LB.PAR.filter(b => lab[b.id]).length : 0) > 1 ? 's' : ''} du Laboratoire</p>`
+        + (C.actif ? `<div class="bg-pass" role="progressbar" aria-valuemin="0" aria-valuemax="${PASS}" aria-valuenow="${enCours}" aria-label="Passeport en cours"><span style="width:${enCours * 100 / PASS}%"></span><b>Passeport en cours${NB}: ${enCours}/${PASS}</b></div>` : '') + '</div>';
+    }
+    return res + `<p class="small pp-leg">Les badges en couleur sont obtenus${NB}; les gris sont encore à gagner.</p>` + h;
   }
   const TRIMS = ['1<sup>er</sup> trimestre', '2<sup>e</sup> trimestre', '3<sup>e</sup> trimestre'];
   const virg = n => String(n).replace('.', ',');
@@ -3055,6 +3064,8 @@ const LABO_ESP = (function () {
     let h = A.length ? `<h3 class="bg-h">Mes alertes <span>${A.length}</span></h3><ul class="cpt-al">${A.map(a => `<li class="cpt-al-${a.cls === 'sun' ? 'sun' : 'red'}"><span class="cpt-al-l">${esc(a.lab)}</span> ${esc(accordAl(a.txt)).replace(/^T([123]) : /, (m, t) => TRIMS[t - 1] + NB + ': ')}${a.date ? ` <small>(${esc(frJ(a.date))})</small>` : ''}</li>`).join('')}</ul>` : '';
     h += notes.length ? `<h3 class="bg-h">Ma note de vie de classe</h3><div class="cpt-notes">${notes.map(carte).join('')}</div>` : '';
     if (notes.length && c.depart != null) h += `<p class="small cpt-calc">Comment elle est calculée${NB}: tu pars de ${esc(virg(c.depart))}${NB}; chaque point gagné ou perdu compte ${esc(virg(c.pt))}${K.passeport && c.tampon ? `, chaque badge ajoute ${esc(virg(c.tampon))}` : ''}${K.passeport && c.passeport ? `, chaque passeport complet ajoute ${esc(virg(c.passeport))}` : ''}. La note reste entre 0 et 20, arrondie au demi-point.</p>`;
+    /* légende du cahier de suivi (Augustin, 10/12/2026 : « dans Mon comportement ajoute la légende du cahier avec les points à gagner ou à perdre ») */
+    h += legende();
     const H = K.hist || [], ts = [...new Set(H.map(e => e.t).filter(Boolean))].sort();
     const L = filtre ? H.filter(e => e.t === filtre) : H;
     const nb = t => L.filter(e => e.type === t).length;
@@ -3066,6 +3077,17 @@ const LABO_ESP = (function () {
     h += `<div class="tw cpt-hist"><table><tr><th>Date</th><th>Ce qui a été noté</th><th class="cpt-p">Points</th></tr>${L.map(e => `<tr class="cpt-r-${e.type}"><td>${esc(jourFr(e.date))}</td><td>${ico(e)}${esc(e.lib)}</td><td class="cpt-p">${e.type === 'tampon' ? 'Badge' : `<b>${sgn(e.val)}</b>`}</td></tr>`).join('')}</table></div>`;
     return h + majP(maj);
   }
+  /* Légende des comportements du Cahier de suivi (collection comportCfg/main, relue le 10/12/2026 ; même liste que la page Règles du site).
+     Si l'enseignant change la légende dans le Cahier, mettre cette liste à jour. */
+  const LEGENDE = {
+    pos: [['Participation', 1], ['Efforts remarqués', 1], ['Aide ses camarades', 1], ['Travail soigné', 1], ['Autonomie', 1], ['Travail en équipe', 1], ['Réponse bonus', 2], ['Excellent travail', 3]],
+    neg: [['Bavardage', -1], ['Perturbe la classe', -1], ['Oubli de matériel', -1], ['Ne travaille pas', -1], ['Manque de respect', -2], ['Triche', -2], ['Violence', -3]]
+  };
+  const legende = () => {
+    const col = (cl, titre, l) => `<div class="cpt-leg-col cpt-leg-${cl}"><h4>${titre}</h4><ul>${l.map(([t, v]) => `<li><span>${esc(t)}</span><b>${sgn(v)}</b></li>`).join('')}</ul></div>`;
+    return `<h3 class="bg-h">La légende du cahier</h3><p class="small cpt-leg-int">Ce que ton professeur peut noter dans le cahier de suivi, et les points que cela rapporte ou fait perdre.</p>`
+      + `<div class="cpt-leg">${col('pos', 'Points à gagner', LEGENDE.pos)}${col('neg', 'Points à perdre', LEGENDE.neg)}</div>`;
+  };
   const majP = maj => maj ? `<p class="small muted cpt-maj">Copie du cahier de suivi du ${esc(jourFr(maj))}.</p>` : '';
   return { badges, comport };
 })();
