@@ -37320,11 +37320,22 @@ const LABO_TDB = (function () {
     return { ech: '?', niv: '', coul: '', rang: 0, nom: id };
   }
 
+  /* doublons « étape terminée » (Augustin, 10/12/2026) : jusqu'au 10/12/2026, le serveur rejournalisait l'étape à chaque série Réflexe faite ensuite
+     (même score, durée qui augmente). On garde la première ligne d'un même résultat (étape, fin, score, date) ; une étape refaite avec un autre score reste. */
+  function sansDoublons(J) {
+    const der = {};
+    return J.filter(e => {
+      if (e.t !== 'etape') return true;
+      const sig = [!!e.done, e.score, e.total, e.date || ''].join('|');
+      if (der[e.id] === sig) return false;
+      der[e.id] = sig; return true;
+    });
+  }
   /* ---------- analyse d'un élève ---------- */
   function analyse(x, ctx, noms) {
     const R = ctx.BAR || {};
     const vMin = +R.vMin || 2, cible = +R.cible || 45;
-    const J = (x.journal || []).filter(e => e.t !== 'bilan-integre').sort((a, b) => (a.ts || '').localeCompare(b.ts || ''));
+    const J = sansDoublons((x.journal || []).filter(e => e.t !== 'bilan-integre').sort((a, b) => (a.ts || '').localeCompare(b.ts || '')));
     const etat = x.etat || { labo: {}, fc: {} };
     /* séries : un événement est une nouvelle série si le nombre de séries augmente (ou, sans ce nombre, si le résultat change) ;
        sinon c'est du temps passé à revoir les cartes ratées */
@@ -37705,7 +37716,7 @@ ${GA.map(({ e, g }) => gammeHTML(e, g)).join('')}</ul>` : '<p class="small muted
     tout: () => true,
     ecrits: e => e.t === 'explique',
     gammes: e => (e.t === 'explique' && !!gammeId(e.id)) || e.t === 'gamme' || e.t === 'gamme-mot',
-    parcours: e => (e.t === 'etape' && !APPRO(e)) || e.t === 'diagnostic',
+    parcours: e => (e.t === 'etape' && !APPRO(e)) || e.t === 'diagnostic' || e.t === 'reflexe',
     appro: e => e.t === 'etape' && APPRO(e),
     flash: e => e.t === 'serie' || e.t === 'bilan' || e.t === 'test',
     ceintures: e => e.t === 'ceinture' || e.t === 'ceinture-refus',
@@ -37838,6 +37849,7 @@ ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q &
     if (e.t === 'etape') { const c = /:([cd])$/.exec(e.id || ''), pn = parcoursNom(e.id), et = `«${NNB}${etapeNomH(e.id)}${NNB}»`, sc = e.score != null && e.total ? `${e.score}/${e.total} bonne${e.score > 1 ? 's' : ''} réponse${e.score > 1 ? 's' : ''}` : '';
       return `${c ? `Approfondissement${pn ? ' · ' + esc(pn) : ''}${NB}: série ${c[1] === 'c' ? 'de consolidation' : 'défi'} de l’étape ${et}` : `${esc(pn || 'Parcours')}${NB}: étape ${et} ${e.done ? 'terminée' : 'commencée'}`}${sc || e.sec ? ` (${[sc, e.sec ? duree(e.sec) : ''].filter(Boolean).join(', ')})` : ''}`; }
     if (e.t === 'diagnostic') return `${esc(parcoursNom(e.id) || 'Parcours')}${NB}: diagnostic d’entrée fait`;
+    if (e.t === 'reflexe') return `${esc(parcoursNom(e.id) || 'Parcours')}${NB}: série Réflexe de l’étape «${NNB}${etapeNomH(e.id)}${NNB}» (${e.ok}/10 en ${e.sec}${NNB}s, nouveau meilleur score)`;
     if (e.t === 'explique') return `${/:w\d/.test(e.id || '') ? 'Gamme d’écriture' : 'J’explique'}${NB}: ${e.q ? `<i>${esc(e.q)}</i> ` : ''}<span class="tb-expl">«${NNB}${esc(e.txt || '')}${NNB}»</span>`;
     if (e.t === 'gamme') return e.ok ? 'Gamme d’écriture validée par le professeur' : 'Validation de la gamme d’écriture retirée';
     if (e.t === 'ceinture-refus') { const c = ceintureDe(e.id), ec = (ECH.find(z => z[0] === c.ech) || [, c.ech])[1]; return `Ceinture ${esc(ec)} ${esc(c.nom)} supprimée par le professeur${e.date ? ` (passage du ${esc(e.date)}${e.score != null ? `, ${e.score}/${e.total}` : ''})` : ''}`; }
@@ -37879,7 +37891,7 @@ ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q &
     return `<details class="card tb-eff"><summary><b>Supprimer des données</b> <span class="small muted">par exemple des essais faits avec le compte de l’élève</span></summary>
 <p class="small muted">Efface tout ce qui a été fait ce jour-là${NB}: séries de flashcards, test, ceintures, étapes et séries des parcours, diagnostics, bilans reçus. L’élève est déconnecté et retrouve sa progression sans cette journée. On ne peut pas revenir en arrière.</p>
 <div class="tw"><table><thead><tr><th>Jour</th><th>Activité</th><th></th></tr></thead><tbody>${jours.map(d => { const L = J[d], c = {}; L.forEach(e => { c[e.t] = (c[e.t] || 0) + 1; });
-      const T = { visite: 'passage', serie: 'série', etape: 'étape', diagnostic: 'diagnostic', ceinture: 'ceinture', test: 'test', exercice: 'exercice', lecon: 'leçon', bilan: 'bilan', code: 'code' };
+      const T = { visite: 'passage', serie: 'série', etape: 'étape', reflexe: 'série Réflexe', diagnostic: 'diagnostic', ceinture: 'ceinture', test: 'test', exercice: 'exercice', lecon: 'leçon', bilan: 'bilan', code: 'code' };
       return `<tr><td>${esc(d)}</td><td class="small">${Object.entries(c).map(([t, k]) => `${k}${NNB}${T[t] || t}${k > 1 && T[t] && !/s$/.test(T[t]) ? 's' : ''}`).join(', ')}</td><td><button class="btn ghost danger small" type="button" data-x="tdb-eff-jour" data-el="${esc(id)}" data-jour="${esc(d)}">Supprimer cette journée</button></td></tr>`; }).join('')}</tbody></table></div></details>`;
   }
   /* vue « Ma progression » et « Mon temps de travail » de l'espace élève (Mes bilans), mêmes calculs que la fiche élève */
