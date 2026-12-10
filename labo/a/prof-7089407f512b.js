@@ -2068,9 +2068,12 @@ ${seuls.length ? `<ul class="tb-envois">${seuls.map(([id, f]) => `<li><span><b>$
   /* nom de l'étape d'une gamme ou d'une explication (pid:étape:…) */
   /* gamme d'écriture : le texte est rangé sous « pid:étape:w0-0 », la validation et le mot sous « pid:étape:w0 » (09/12/2026) */
   const gammeId = id => { const m = /^(.+:w\d+)(?:-\d+)?$/.exec(id || ''); return m ? m[1] : ''; };
-  const etapeNom = id => { const m = /^([^:]+):([^:]+)/.exec(id || ''), p = ((window.LABO_BILANS_REF || {}).p || {})[m && m[1]] || {}, s = (p.s || []).find(y => y.id === (m && m[2])); return s ? s.t : (m ? m[2] : id); };
+  /* référentiel d'un parcours : LABO_BILANS_REF dans l'espace professeur, sinon (espace élève, « Mon historique ») les données NPARC du Laboratoire (10/12/2026 : jamais de code d'étape montré) */
+  const refParc = pid => { const r = ((window.LABO_BILANS_REF || {}).p || {})[pid]; if (r) return r; const n = (window.NPARC || {})[pid]; if (!n) return null;
+    return { t: n.titre || '', s: (n.modules || []).flatMap(m => (m.steps || []).map(st => ({ id: st.id, t: st.titre || '' }))) }; };
+  const etapeNom = id => { const m = /^([^:]+):([^:]+)/.exec(id || ''), p = (m && refParc(m[1])) || {}, s = (p.s || []).find(y => y.id === (m && m[2])); return s && s.t ? s.t : (m ? 'une étape' : id); };
   /* nom du parcours d'une clé « pid:étape » ou « pid » (« Parcours 6ᵉ », « Socle du cycle 3 ») ; vide si inconnu */
-  const parcoursNom = id => { const pid = String(id || '').split(':')[0], p = ((window.LABO_BILANS_REF || {}).p || {})[pid]; return p ? p.t : ''; };
+  const parcoursNom = id => { const p = refParc(String(id || '').split(':')[0]); return p ? p.t : ''; };
   const etapeNomH = id => esc(etapeNom(id)).replace(/&lt;(\/?)i&gt;/g, '<$1i>');
   /* Une gamme d'écriture à lire, valider, annoter ou faire reprendre (Augustin, 08/12/2026 : « quand je reçois une gamme,
      je ne sais pas comment j'y accède et comment je la corrige/valide ») : même bloc dans À faire, Historique et la fiche de l'élève */
