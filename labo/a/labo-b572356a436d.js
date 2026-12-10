@@ -38643,7 +38643,7 @@ const LABO_SYNC = (function () {
     enCours = true; pastille('envoi');
     try {
       const d = await appel('sauver', { jeton: compte.jeton, etat: e }, keepalive);
-      dernier = txt; appliquer(d.etat); pastille('ok');
+      dernier = txt; appliquer(d.etat); ceintRejetees(e, d.etat); pastille('ok');
       setTimeout(() => { if (JSON.stringify(etatLocal()) !== dernier) bientot(); }, 0); /* modifié pendant l'envoi */
     } catch (err) {
       if (err.status === 401) { pastille('expire'); deconnexion(true); }
@@ -38684,6 +38684,24 @@ const LABO_SYNC = (function () {
     for (const [id, t] of Object.entries(R)) { const c = L.ceintures[id];
       if (c && c.etat === 'reussie' && `${c.date || ''}|${+c.score || 0}|${+c.total || 0}` === String((t || {}).s) && (Array.isArray(c.hist) ? c.hist.length : 0) <= (+(t || {}).n || 0)) { delete L.ceintures[id]; ch = true; } }
     if (!ch) return; ecrire(KL, L);
+    if (typeof LABO !== 'undefined' && document.getElementById('vue')) LABO.route();
+  }
+  /* ceinture refusée par le serveur (10/12/2026, Augustin : « dans l'espace de Yahia je vois une ceinture à valider que je ne retrouve pas
+     dans mon suivi de professeur ») : un passage fait hors séance (sans ticket, filtrerCeintures dans api.php) ou supprimé par le professeur
+     n'est pas gardé par le serveur, mais la fusion le laissait dans ce navigateur, « à faire valider » pour toujours. Après un envoi réussi,
+     une ceinture envoyée que la réponse du serveur ne contient pas (ou pas réussie) reprend la version du serveur, si elle n'a pas bougé depuis l'envoi. */
+  const obt = c => !!c && (c.etat === 'reussie' || c.etat === 'validee');
+  const meme = (a, b) => !!a && !!b && a.etat === b.etat && a.date === b.date && +a.score === +b.score;
+  function ceintRejetees(envoye, serveur) {
+    const E = ((envoye || {}).labo || {}).ceintures || {}, V = ((serveur || {}).labo || {}).ceintures || {};
+    const L = typeof LABO !== 'undefined' && LABO.S ? LABO.S : lire(KL); if (!L || !L.ceintures) return;
+    let ch = false;
+    for (const [id, c] of Object.entries(E)) {
+      if (!obt(c) || obt(V[id]) || !meme(L.ceintures[id], c)) continue;
+      if (V[id]) L.ceintures[id] = V[id]; else delete L.ceintures[id];
+      ch = true;
+    }
+    if (!ch) return; ecrire(KL, L); dernier = JSON.stringify(etatLocal());
     if (typeof LABO !== 'undefined' && document.getElementById('vue')) LABO.route();
   }
   /* « Problèmes de graphie » du Cahier de suivi (05/12/2026) : met en évidence l'atelier de calligraphie (atelier.js) */
