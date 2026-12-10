@@ -358,7 +358,7 @@ a.lrow:hover{border-color:var(--clay)}
 .passeport table{border-collapse:collapse;width:100%;font-size:.9rem}
 .passeport th,.passeport td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:middle}
 .passeport th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.passeport td.num{font-variant-numeric:tabular-nums}
+.passeport td.pp-num{font-variant-numeric:tabular-nums;white-space:nowrap} /* pas « num » : classe des pastilles rondes (bulles autour de la date et du score, 10/12/2026) */
 
 /* Mode dys : compléments pour les pages intérieures */
 html.dys .card,html.dys .item,html.dys .stp,html.dys .lrow,html.dys .deck-list a,html.dys .result{border:2px solid var(--line);border-radius:10px}
