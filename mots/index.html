@@ -281,6 +281,17 @@ body.dys .dys-btn { font-family: system-ui, -apple-system, "Segoe UI", Roboto, H
   .deux { grid-template-columns: 1fr; }
   .recherche { max-width: none; }
 }
+/* Élève connecté au Laboratoire : ses passages et ses révisions sont enregistrés (10/12/2026) */
+.labo-bandeau { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; justify-content: center; margin: -8px auto 20px; max-width: 760px;
+  padding: 10px 16px; border-radius: 14px; background: var(--chip); color: var(--ink); font-size: .92rem; text-align: center; }
+.labo-bandeau.connecte { background: #e7f2ea; }
+.labo-bandeau a { color: var(--wine); font-weight: 600; }
+.labo-bandeau .lb-etat { font-size: .82rem; color: var(--muted); white-space: nowrap; }
+.labo-bandeau .lb-etat[data-s="ok"] { color: var(--ok); }
+.labo-bandeau svg { width: 18px; height: 18px; flex: none; }
+body.dys .labo-bandeau, body.dys .labo-bandeau.connecte { background: none; border: 1px solid var(--line); }
+body.projection .labo-bandeau { display: none; }
+@media (max-width: 600px) { .labo-bandeau { font-size: .85rem; padding: 8px 12px; gap: 2px 12px; margin-top: -10px; } .labo-bandeau svg { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .carte { transition: none; }
   .rev-prog span { transition: none; }
@@ -291,6 +302,7 @@ body.dys .dys-btn { font-family: system-ui, -apple-system, "Segoe UI", Roboto, H
   <main class="feuille" id="feuille">
     <h1>Les mots nouveaux</h1>
     <p class="compte" id="compte"></p>
+    <div class="labo-bandeau" id="laboBandeau" hidden=""></div>
     <div class="outils" id="outils">
       <div class="ligne entre">
         <div class="niveaux" id="niveaux" role="group" aria-label="Niveau"></div>
@@ -654,8 +666,9 @@ body.dys .dys-btn { font-family: system-ui, -apple-system, "Segoe UI", Roboto, H
 
   function melanger(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
-  function lancer(ids, r) {
-    rev = { ids: r.melange ? melanger(ids.slice()) : ids.slice(), i: 0, retournee: false, inverse: r.inverse, ok: [], ko: [], r: r };
+  function lancer(ids, r, encore) {
+    rev = { ids: r.melange ? melanger(ids.slice()) : ids.slice(), i: 0, retournee: false, inverse: r.inverse, ok: [], ko: [], r: r,
+      encore: !!encore, niv: niveauxDe(ids), sec: 0, t: Date.now() };
     $("#revision").hidden = false;
     document.documentElement.style.overflow = "hidden";
     dessinerCarte();
@@ -698,10 +711,14 @@ body.dys .dys-btn { font-family: system-ui, -apple-system, "Segoe UI", Roboto, H
   function repondre(ok) {
     var id = rev.ids[rev.i];
     (ok ? rev.ok : rev.ko).push(id);
-    prog[id] = ok ? "ok" : "ko"; ls("mn-progres", prog);
+    prog[id] = ok ? "ok" : "ko";
+    LB.temps(rev);
+    if (LB.actif()) LB.mot(etat.mots.find(function (x) { return x.id === id; }), ok); else ls("mn-progres", prog);
     rev.i++; rev.retournee = false; dessinerCarte();
+    if (rev.i >= rev.ids.length && !rev.fini) { rev.fini = true; LB.revision(rev); }
   }
   function retourner() {
+    LB.temps(rev);
     rev.retournee = !rev.retournee;
     var c = $("#carte"); if (c) c.classList.toggle("retournee", rev.retournee);
     var b = $("#revision .rev-boutons");
@@ -719,7 +736,7 @@ body.dys .dys-btn { font-family: system-ui, -apple-system, "Segoe UI", Roboto, H
     else if (a === "retourner") retourner();
     else if (a === "ok") repondre(true);
     else if (a === "ko") repondre(false);
-    else if (a === "encore") lancer(rev.ko.slice(), rev.r);
+    else if (a === "encore") lancer(rev.ko.slice(), rev.r, true);
   });
 
   document.addEventListener("keydown", function (e) {
@@ -813,9 +830,137 @@ body.dys .dys-btn { font-family: system-ui, -apple-system, "Segoe UI", Roboto, H
     else if (a === "supprimer") confirmerSuppression(Array.from(sel));
   }
 
+  /* ---------- Sauvegarde dans le Laboratoire (Augustin, 10/12/2026 : « quand un élève est connecté et revoit les mots nouveaux,
+     sauvegarder son passage, son entrainement et ses données dans son tableau de bord ») ----------
+     Sur proflesage.fr, l'élève connecté au Laboratoire (même site : localStorage « labo.compte ») a dans son compte
+     etat.labo.mots = { vis: { 'AAAA-MM-JJ': passages }, m: { id du mot: { s: 'ok'|'ko', d, ts, mot, niv } }, r: [ révisions ] }
+     et une série « mots-nouveaux » dans etat.fc.res (comme un lot de flashcards : partie Entrainements de Mes bilans et du tableau de bord).
+     Dans l'artefact Claude (window.claude) ou hors du site : rien ne change. */
+  function niveauxDe(ids) {
+    var n = {}; ids.forEach(function (i) { var m = etat.mots.find(function (x) { return x.id === i; }); if (m && m.niveau) n[m.niveau] = 1; });
+    return etat.niveaux.filter(function (x) { return n[x]; });
+  }
+  var LB = (function () {
+    var API = /^https?:$/.test(location.protocol) && !window.claude ? "/labo/api" : null;
+    var compte = null; try { compte = API ? JSON.parse(localStorage.getItem("labo.compte")) : null; } catch (e) {}
+    if (!compte || !compte.jeton) compte = null;
+    var K = "mn-labo", D = null, dernier = "", minuterie = null, enCours = false, statut = "";
+    var p2 = function (n) { return String(n).padStart(2, "0"); };
+    var auj = function () { var d = new Date(); return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()); };
+    var fr = function () { var d = new Date(); return p2(d.getDate()) + "/" + p2(d.getMonth() + 1) + "/" + d.getFullYear(); };
+    var obj = function (o) { return o && typeof o === "object" && !Array.isArray(o) ? o : {}; };
+    var qui = compte ? compte.cl + "/" + compte.el : "";
+    /* les données d'un élève ne restent pas sur l'ordinateur quand personne n'est connecté (ordinateurs de la classe) */
+    if (!compte) ls(K, null);
+    else { D = ls(K); if (!D || D.qui !== qui) D = { qui: qui, mots: { vis: {}, m: {}, r: [] }, res: null }; }
+    /* même fusion que le serveur (api.php fusionMots, merge.js mots) */
+    function fusion(a, b) {
+      a = obj(a); b = obj(b); var m = Object.assign({}, obj(a.m)), vis = Object.assign({}, obj(a.vis)), r = {};
+      Object.keys(obj(b.m)).forEach(function (k) { var x = b.m[k], v = m[k]; if (!v || (+obj(x).ts || 0) >= (+obj(v).ts || 0)) m[k] = x; });
+      Object.keys(obj(b.vis)).forEach(function (k) { if (!(+vis[k] >= +b.vis[k])) vis[k] = +b.vis[k] || 0; });
+      (Array.isArray(a.r) ? a.r : []).concat(Array.isArray(b.r) ? b.r : []).forEach(function (x) { if (x && typeof x === "object") r[String(x.ts)] = x; });
+      return { vis: vis, m: m, r: Object.keys(r).map(function (k) { return r[k]; }).sort(function (p, q) { return (+p.ts || 0) - (+q.ts || 0); }).slice(-60) };
+    }
+    function garder() { ls(K, D); }
+    /* l'état de chaque mot vient du compte : « su » ou « à revoir » sur tous les appareils de l'élève */
+    function versProg() { prog = {}; Object.keys(obj(D.mots.m)).forEach(function (k) { var s = obj(D.mots.m[k]).s; if (s === "ok" || s === "ko") prog[k] = s; }); }
+    function appel(action, body, keepalive) {
+      var txt = JSON.stringify(Object.assign({ jeton: compte.jeton }, body || {}));
+      return fetch(API + "/" + action, { method: "POST", headers: { "content-type": "application/json" }, body: txt, keepalive: !!keepalive && txt.length < 60000 })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) { var e = new Error(d.erreur || "Erreur"); e.status = r.status; throw e; } return d; }); });
+    }
+    function recevoir(etatS) {
+      var l = obj(obj(etatS).labo), f = obj(obj(etatS).fc);
+      D.mots = fusion(D.mots, l.mots);
+      var r = obj(f.res)["mots-nouveaux"]; if (r && (!D.res || (+r.nb || 0) >= (+D.res.nb || 0))) D.res = r;
+      garder(); versProg();
+    }
+    function aEnvoyer() { var e = { labo: { mots: D.mots }, fc: {} }; if (D.res) e.fc.res = { "mots-nouveaux": D.res }; return e; }
+    function envoyer(keepalive) {
+      if (!compte || enCours) return;
+      var e = aEnvoyer(), txt = JSON.stringify(e);
+      if (txt === dernier) return;
+      enCours = true; pastille("envoi");
+      appel("sauver", { etat: e }, keepalive).then(function (d) {
+        dernier = txt; enCours = false; recevoir(d.etat); pastille("ok");
+        if (JSON.stringify(aEnvoyer()) !== dernier) bientot();
+      }).catch(function (err) {
+        enCours = false;
+        if (err.status === 401) expire(); else pastille("horsligne");
+      });
+    }
+    function bientot() { clearTimeout(minuterie); minuterie = setTimeout(envoyer, 1200); }
+    function expire() { try { localStorage.removeItem("labo.compte"); } catch (e) {} compte = null; ls(K, null); D = null; prog = ls("mn-progres") || {}; bandeau(); render(); }
+    function pastille(s) {
+      statut = s || statut;
+      var el = document.getElementById("lbEtat"); if (!el) return;
+      el.textContent = { ok: "Sauvegardé", envoi: "Sauvegarde…", horsligne: "Hors ligne : sera sauvegardé plus tard" }[statut] || "";
+      el.dataset.s = statut;
+    }
+    /* nom de classe affiché comme dans le Laboratoire : « 6ᵉ 3 », « 5ᵉ LCA » */
+    function nomClasse(n) {
+      var m = /^\s*([3-6])\s*(?:e|è|ème|eme|ᵉ)\s*[-_.\s]?\s*([0-9A-Za-zÀ-ÿ]+)\s*$/i.exec(String(n || ""));
+      return m ? m[1] + "ᵉ\u00a0" + (/^[a-zà-ÿ]+$/i.test(m[2]) ? m[2].toUpperCase() : m[2]) : String(n || "");
+    }
+    var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ok)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    function bandeau() {
+      var b = document.getElementById("laboBandeau"); if (!b) return;
+      var prof = false; try { prof = !!sessionStorage.getItem("labo.prof"); } catch (e) {}
+      if (!API || (!compte && prof)) { b.hidden = true; return; }
+      b.hidden = false; b.classList.toggle("connecte", !!compte);
+      if (compte) b.innerHTML = CHECK + "<span><b>" + esc(compte.prenom) + " · " + esc(nomClasse(compte.classe)) + "</b> : tes passages et tes révisions sont enregistrés dans <a href=\"/labo/#bilans\">ton espace personnel</a>.</span>" +
+        '<span class="lb-etat" id="lbEtat" role="status"></span><a href="/labo/" class="lb-autre">Ce n’est pas toi ?</a>';
+      else b.innerHTML = '<span><a href="/labo/?retour=' + encodeURIComponent(location.pathname) + '">Me connecter</a> avec mon identifiant du Laboratoire : mes révisions seront enregistrées et mon professeur les verra.</span>';
+      pastille();
+    }
+    /* un passage par jour et par onglet ouvert (un rechargement de la page ne compte pas deux fois) */
+    function passage() {
+      var k = auj(), f = null; try { f = sessionStorage.getItem("mn-passage"); } catch (e) {}
+      if (f === qui + "|" + k) return;
+      try { sessionStorage.setItem("mn-passage", qui + "|" + k); } catch (e) {}
+      D.mots.vis[k] = (+D.mots.vis[k] || 0) + 1; garder();
+    }
+    function demarrer() {
+      bandeau();
+      if (!compte) return;
+      versProg();
+      appel("charger").then(function (d) { recevoir(d.etat); passage(); render(); envoyer(); })
+        .catch(function (err) { if (err.status === 401) { expire(); return; } passage(); pastille("horsligne"); });
+      setInterval(envoyer, 5000);
+      document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") envoyer(true); });
+      window.addEventListener("pagehide", function () { envoyer(true); });
+    }
+    return {
+      actif: function () { return !!(compte && D); },
+      demarrer: demarrer,
+      /* temps de travail : entre deux gestes, deux minutes au plus (comme le chronomètre des parcours) */
+      temps: function (r) { if (!r) return; var n = Date.now(); r.sec += Math.min(120000, Math.max(0, n - r.t)); r.t = n; },
+      mot: function (m, ok) {
+        if (!D || !m) return;
+        D.mots.m[m.id] = { s: ok ? "ok" : "ko", d: fr(), ts: Date.now(), mot: m.mot, niv: m.niveau || "" };
+        garder(); bientot();
+      },
+      revision: function (r) {
+        if (!D) return;
+        var n = r.ok.length + r.ko.length; if (!n) return;
+        var sec = Math.round(r.sec / 1000), ok = r.ok.length, pct = Math.round(ok / n * 100);
+        var noms = r.ko.map(function (id) { var m = etat.mots.find(function (x) { return x.id === id; }); return m ? m.mot : ""; }).filter(Boolean);
+        D.mots.r.push({ ts: Date.now(), d: fr(), ok: ok, n: n, sec: sec, niv: r.niv.map(function (x) { return x.replace("e", "ᵉ"); }).join(", ") + (r.encore ? " · mots à revoir" : ""), ko: noms });
+        D.mots.r = D.mots.r.slice(-60);
+        /* série pour le tableau de bord (comme un lot de flashcards) ; « Revoir ces mots » ajoute seulement du temps, comme dans les flashcards */
+        var old = D.res || {};
+        if (!r.encore) D.res = { ok: ok, n: n, date: fr(), sec: sec, tot: (+old.tot || 0) + sec, mode: "honneur", val: 0, nb: (+old.nb || 0) + 1,
+          best: Math.max(+old.best || 0, pct), nom: "Les mots nouveaux", niv: r.niv.map(function (x) { return x.replace(/\D/g, ""); }) };
+        else if (D.res) D.res = Object.assign({}, D.res, { tot: (+old.tot || 0) + sec });
+        garder(); envoyer();
+      }
+    };
+  })();
+
   window.addEventListener("beforeunload", function () { saveUi(); });
   window.addEventListener("hashchange", function () { fermerFenetre(); render(); });
 
+  LB.demarrer();
   render();
 
   /* ---------- Droits d'édition ---------- */
