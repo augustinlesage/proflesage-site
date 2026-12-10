@@ -400,9 +400,19 @@ function differences(array $avant, array $apres, string $ts): array {
     $ev[] = $e;
   }
   $pa = objA((($avant['labo'] ?? [])['parcours'] ?? [])['prog'] ?? []); $pb = objA((($apres['labo'] ?? [])['parcours'] ?? [])['prog'] ?? []);
-  foreach ($pb as $k => $s) { if (!is_array($s) || json_encode($s) === json_encode($pa[$k] ?? null)) continue;
-    $sec = objA((($apres['labo'] ?? [])['parcours'] ?? [])['chrono'] ?? [])[$k] ?? null;
-    $ev[] = ['ts' => $ts, 't' => 'etape', 'id' => (string) $k, 'done' => !empty($s['done']), 'score' => $s['score'] ?? null, 'total' => $s['total'] ?? null] + ($sec ? ['sec' => (int) $sec] : []); }
+  /* doublons « étape terminée » (Augustin, 10/12/2026) : une étape n'est journalisée que si son résultat change (fin, score, date, aide, rappel, série),
+     pas quand l'élève fait ensuite la série Réflexe (pr.reflexe) ou ouvre le défi (pr.ctl), ni quand seul l'ordre des clés change ;
+     un nouveau meilleur score Réflexe donne une ligne à part (t = reflexe). */
+  $sig = fn($s) => is_array($s) ? json_encode([!empty($s['done']), $s['score'] ?? null, $s['total'] ?? null, $s['date'] ?? null, $s['aide'] ?? null, $s['rappel'] ?? null, $s['serie'] ?? null]) : null;
+  foreach ($pb as $k => $s) { if (!is_array($s)) continue; $v = $pa[$k] ?? null;
+    if ($sig($s) !== $sig($v)) {
+      $sec = objA((($apres['labo'] ?? [])['parcours'] ?? [])['chrono'] ?? [])[$k] ?? null;
+      $ev[] = ['ts' => $ts, 't' => 'etape', 'id' => (string) $k, 'done' => !empty($s['done']), 'score' => $s['score'] ?? null, 'total' => $s['total'] ?? null] + (is_string($s['date'] ?? null) ? ['date' => $s['date']] : []) + ($sec ? ['sec' => (int) $sec] : []);
+    }
+    $rf = $s['reflexe'] ?? null;
+    if (is_array($rf) && count($rf) >= 2 && is_numeric($rf[0]) && is_numeric($rf[1]) && json_encode($rf) !== json_encode(is_array($v) ? ($v['reflexe'] ?? null) : null))
+      $ev[] = ['ts' => $ts, 't' => 'reflexe', 'id' => (string) $k, 'ok' => (int) $rf[0], 'n' => 10, 'sec' => (int) $rf[1]];
+  }
   $da = objA((($avant['labo'] ?? [])['parcours'] ?? [])['diag'] ?? []); $db = objA((($apres['labo'] ?? [])['parcours'] ?? [])['diag'] ?? []);
   foreach ($db as $k => $s) if (json_encode($s) !== json_encode($da[$k] ?? null)) $ev[] = ['ts' => $ts, 't' => 'diagnostic', 'id' => (string) $k, 'date' => is_array($s) ? ($s['date'] ?? '') : ''];
   /* lot C (29/11/2026) : explications écrites en défi (« J’explique »), 500 caractères au plus, lues par l’enseignant dans le journal */
