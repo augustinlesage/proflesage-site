@@ -33808,8 +33808,14 @@ const LABO = (function () {
     <div id="mon-hist"><p class="empty">Connecte-toi au Laboratoire pour voir ton historique.</p></div>` : null;
   vues.comportement = h => h === 'comportement' ? `<div class="page-h"><h2>Mon comportement</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Tes alertes, ta note de vie de classe de chaque trimestre et tout ce qui a été noté en classe, jour par jour.</p></div>
     <div id="mon-comport"><p class="empty">Connecte-toi au Laboratoire pour voir ton comportement.</p></div>` : null;
-  /* « Mes erreurs » (Augustin, 06/12/2026) : fiche d'aide à la relecture (serveur/relecture.js), remplie par serveur/sync.js */
+  /* « Mes erreurs » (Augustin, 06/12/2026) : fiche d'aide à la relecture (serveur/relecture.js), remplie par serveur/sync.js ;
+     objectif explicite en tête (Augustin, 11/12/2026 : « expliciter l'objectif : je sais me relire ») */
   vues.erreurs = h => h === 'erreurs' ? `<div class="page-h"><h2>Mes erreurs</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Les erreurs que tu fais le plus souvent, ta fiche d’aide à la relecture à imprimer et ta progression d’un contrôle à l’autre.</p></div>
+    <section class="card rl-obj" aria-labelledby="rl-obj-t"><h3 id="rl-obj-t">Mon objectif${NB}: je sais me relire</h3>
+    <ul><li>Je connais les erreurs que je fais le plus souvent.</li>
+    <li>Avant de rendre ma copie, je la relis plusieurs fois, en cherchant <b>une seule</b> erreur à chaque relecture.</li>
+    <li>Je corrige moi-même mes erreurs, sans attendre la correction du professeur.</li>
+    <li>D’un contrôle à l’autre, je fais de moins en moins ces erreurs.</li></ul></section>
     <div id="mes-erreurs"><p class="empty">Connecte-toi au Laboratoire pour voir ta fiche.</p></div>` : null;
   /* « Mes bilans » (refonte des parcours, lot 6) : calcul et affichage dans bilans.js. Version en ligne : serveur/sync.js
      remplit #mes-bilans après le code à 4 chiffres (élève connecté) ; sans compte, la page montre directement les résultats de cet appareil. */
@@ -37172,7 +37178,7 @@ ${ajout ? formCtrl() : ''}${tableau(L)}</section>
     const marque = v => v ? `<span class="rp-m rp-${ETATS[v][0]}">${ico(ETATS[v][0], 13)}</span>` : '';
     const z = document.createElement('div'); z.id = 'relec-print';
     z.innerHTML = `<div class="rp-h"><div><h1>Ma fiche d’aide à la relecture</h1><p>${esc(o.prenom || '')}${o.classe ? ' · ' + esc(o.classe) : ''}</p></div><p class="rp-d">Fiche du ${jour(auj())}</p></div>
-<p class="rp-intro">Avant de rendre ma copie, je la relis plusieurs fois. À chaque relecture, je cherche <b>une seule</b> de ces erreurs, puis je coche sa case.</p>
+<p class="rp-intro"><b>Mon objectif${NB}: je sais me relire.</b> Avant de rendre ma copie, je la relis plusieurs fois. À chaque relecture, je cherche <b>une seule</b> de ces erreurs, puis je coche sa case.</p>
 <ol class="rp-items">${L.map(it => `<li><span class="rp-box"></span><div><b>${it.lib}</b>${it.aide ? ` <span>${it.aide}</span>` : ''}${it.ex ? `<em>${it.ex}</em>` : ''}</div></li>`).join('')}</ol>
 <div class="rp-prog"><h2>Ma progression</h2>
 <table class="rp-tab"><thead><tr><th>Ce que je vérifie</th>${C.map(c => `<th>${esc(c.nom)}<small>${jour(c.date)}</small></th>`).join('')}${'<th class="rp-vide">Contrôle<small>le … / … / …</small></th>'.repeat(vides)}</tr></thead>
