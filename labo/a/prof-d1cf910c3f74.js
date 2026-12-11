@@ -1652,7 +1652,7 @@ ${ajout ? formCtrl() : ''}${tableau(L)}</section>
     const marque = v => v ? `<span class="rp-m rp-${ETATS[v][0]}">${ico(ETATS[v][0], 13)}</span>` : '';
     const z = document.createElement('div'); z.id = 'relec-print';
     z.innerHTML = `<div class="rp-h"><div><h1>Ma fiche d’aide à la relecture</h1><p>${esc(o.prenom || '')}${o.classe ? ' · ' + esc(o.classe) : ''}</p></div><p class="rp-d">Fiche du ${jour(auj())}</p></div>
-<p class="rp-intro">Avant de rendre ma copie, je la relis plusieurs fois. À chaque relecture, je cherche <b>une seule</b> de ces erreurs, puis je coche sa case.</p>
+<p class="rp-intro"><b>Mon objectif${NB}: je sais me relire.</b> Avant de rendre ma copie, je la relis plusieurs fois. À chaque relecture, je cherche <b>une seule</b> de ces erreurs, puis je coche sa case.</p>
 <ol class="rp-items">${L.map(it => `<li><span class="rp-box"></span><div><b>${it.lib}</b>${it.aide ? ` <span>${it.aide}</span>` : ''}${it.ex ? `<em>${it.ex}</em>` : ''}</div></li>`).join('')}</ol>
 <div class="rp-prog"><h2>Ma progression</h2>
 <table class="rp-tab"><thead><tr><th>Ce que je vérifie</th>${C.map(c => `<th>${esc(c.nom)}<small>${jour(c.date)}</small></th>`).join('')}${'<th class="rp-vide">Contrôle<small>le … / … / …</small></th>'.repeat(vides)}</tr></thead>
