@@ -33885,9 +33885,10 @@ const LABO = (function () {
   /* À propos : celui de l'appli des flashcards (même code, recopié à la construction, fcpages.js), puis ce qui est propre au Laboratoire */
   vues.about = h => {
     if (h !== 'apropos') return null;
-    /* Sources du Laboratoire (Augustin, 23/11/2026 : « mettre les références dans les sources ») */
+    /* Sources du Laboratoire (Augustin, 23/11/2026 : « mettre les références dans les sources » ; Voca remis le 11/12/2026) */
     if (!FCP.ABOUT_SOURCES.some(l => l.labo)) FCP.ABOUT_SOURCES.unshift(
       { labo: 1, t: 'Atelier de Grammaire (Grammatelier)', d: 'Christèle Proisy, Forge des communs numériques éducatifs : l’idée d’une grammaire par manipulations et le plan des mémos (aucun texte repris)', u: 'https://grammatelier.forge.apps.education.fr' },
+      { labo: 1, t: 'Voca', d: 'Christèle Proisy, Forge des communs numériques éducatifs : l’idée d’exercices de vocabulaire par niveau et par thème pour la rubrique Approfondissement (aucun texte repris)', u: 'https://proisychristele.forge.apps.education.fr/voca/' },
       { labo: 1, t: 'Grammatis et Multimots', d: 'Applis de Christophe Auclair : l’idée des séries rapides (aucun texte repris)', u: 'https://www.multimaths.net' });
     /* Textes officiels : chaque titre devient un lien vers la ressource (Augustin, 23/11/2026) */
     const OFF = {
