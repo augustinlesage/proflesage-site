@@ -866,7 +866,7 @@ function prof(string $action, array $body): void {
       reparerBilans($cl, $e['id']);
       $r = lireJ(recRel($cl, $e['id']));
       $out[] = ['el' => $e['id'], 'etat' => $r ? etatPropre($r['etat'] ?? []) : null, 'cree' => $r['cree'] ?? null, 'vu' => $r['vu'] ?? null, 'maj' => $r['maj'] ?? null, 'code' => codeBilansDe($r, $e['id']) !== '', 'bcode' => codeBilansDe($r, $e['id']),
-        'journal' => lireJournal($cl, $e['id']), 'bilans' => listeBilans($cl, $e['id']), 'gammes' => $r ? gammesDe($r) : new stdClass(), 'gammesMot' => $r ? gammesMotDe($r) : new stdClass(), 'diagOK' => $r ? diagOKDe($r) : new stdClass()];
+        'journal' => lireJournal($cl, $e['id']), 'bilans' => listeBilans($cl, $e['id']), 'gammes' => $r ? gammesDe($r) : new stdClass(), 'gammesMot' => $r ? gammesMotDe($r) : new stdClass(), 'diagOK' => $r ? diagOKDe($r) : new stdClass(), 'relec' => lireJ(relRel($cl, $e['id']))];
     }
     repondre(['eleves' => $out, 'maintenant' => maintenant()]);
   }
@@ -1120,7 +1120,18 @@ function badgesParcours(array $P): array {
     if (count($L) >= count($S)) $pose('lp-fini', $L[count($S) - 1]); }
   return $B;
 }
-function datesBadges(array $chrono, array $ceintures, string $niv, ?DateTimeImmutable $test, array $P = [], array $G = []): array {
+/* « Bon relecteur » (Augustin, 11/12/2026) : date du contrôle où un 3e item de la fiche « Mes erreurs » devient acquis
+   (réussi à deux contrôles notés de suite). Même calcul dans badges.js (relecture). */
+function badgeRelecture(array $RL): ?DateTimeImmutable {
+  $C = array_values(array_filter(is_array($RL['ctrl'] ?? null) ? $RL['ctrl'] : [], fn($c) => is_array($c) && !empty($c['id']) && preg_match('/^\d{4}-\d\d-\d\d$/', (string) ($c['date'] ?? ''))));
+  usort($C, fn($a, $b) => strcmp($a['date'], $b['date']));
+  $res = objA($RL['res'] ?? []); $A = [];
+  foreach (array_keys(objA($RL['items'] ?? [])) as $id) { $r = objA($res[(string) $id] ?? []); $av = 0;
+    foreach ($C as $c) { $v = (int) ($r[(string) $c['id']] ?? 0); if (!$v) continue; if ($v === 3 && $av === 3) { $A[] = $c['date']; break; } $av = $v; } }
+  if (count($A) < 3) return null; sort($A);
+  return new DateTimeImmutable($A[2] . ' 12:00:00', new DateTimeZone('Europe/Paris'));
+}
+function datesBadges(array $chrono, array $ceintures, string $niv, ?DateTimeImmutable $test, array $P = [], array $G = [], array $RL = []): array {
   $R = []; $pose = function (string $id, $d) use (&$R) { if (!isset($R[$id]) && $d) $R[$id] = $d; };
   $lots = []; $jours = []; $sem = []; $bas = []; $temps = 0; $ecrites = 0;
   foreach ($chrono as $e) {
@@ -1140,6 +1151,7 @@ function datesBadges(array $chrono, array $ceintures, string $niv, ?DateTimeImmu
   $pose('lab-test', $test);
   /* « Cinq gammes » : 5 gammes d'écriture validées par le professeur (08/12/2026) */
   $GD = array_values(array_filter(array_map('dateFrMidi', $G))); sort($GD); if (count($GD) >= 5) $pose('lp-gammes', $GD[4]);
+  $pose('lp-relecture', badgeRelecture($RL));
   foreach (badgesParcours($P) as $id => $d) if (!isset($R[$id]) || $d < $R[$id]) $R[$id] = $d;
   $C = array_map(fn($c) => $c + ['d' => dateFrMidi($c['s']['date'] ?? '') ?: new DateTimeImmutable('now', new DateTimeZone('Europe/Paris'))], $ceintures);
   usort($C, fn($a, $b) => $a['d'] <=> $b['d']);
@@ -1193,7 +1205,7 @@ function eleveCahier(array $c, array $e, string $niv): array {
   }
   $t1 = null; foreach ($J as $x) if (($x['t'] ?? '') === 'test') { $t1 = dateTs($x['ts'] ?? null); break; }
   if (!$t1 && !empty($etat['fc']['test']['date'])) $t1 = dateFrMidi($etat['fc']['test']['date']);
-  $B = datesBadges($chrono, $cein, $niv, $t1, objA($etat['labo']['parcours'] ?? []), is_array($r['gammes'] ?? null) ? $r['gammes'] : []);
+  $B = datesBadges($chrono, $cein, $niv, $t1, objA($etat['labo']['parcours'] ?? []), is_array($r['gammes'] ?? null) ? $r['gammes'] : [], lireJ(relRel($c['id'], $e['id'])) ?: []);
   rsort($dates);
   /* atelier de calligraphie terminé (05/12/2026) : le Cahier de suivi donne alors le badge « Belle écriture » (f-ecriture) */
   $at = []; if (($d = dateFrMidi(objA($etat['labo']['calli'] ?? [])['fini'] ?? ''))) $at['calligraphie'] = jourCle($d);
