@@ -34340,7 +34340,9 @@ const LABO = (function () {
   const plain = s => String(s).replace(/<[^>]+>/g, '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
   /* point après une réponse citée, sauf si elle finit déjà par une ponctuation (« … sur la table.. », Augustin 07/12/2026) */
   const pt = s => /[.!?…]$/.test(plain(s)) ? '' : '.';
-  const norm = s => String(s).normalize('NFC').toLowerCase().replace(/[’`´]/g, "'").replace(/[  ]/g, ' ').replace(/\s+/g, ' ').replace(/^[\s.,;:!?«»"]+|[\s.,;:!?«»"]+$/g, '').trim();
+  const norm = s => String(s).normalize('NFC').toLowerCase().replace(/[’`´]/g, "'").replace(/[  ]/g, ' ').replace(/\s+/g, ' ').replace(/^[\s.,;:!?«»"]+|[\s.,;:!?«»"]+$/g, '')
+    /* les espaces ne comptent pas autour de la ponctuation : « ayant,mais » = « ayant, mais », « Quoi ? » = « Quoi? » ; les mots, eux, restent séparés */
+    .replace(/\s*([.,;:!?«»"()\[\]…'\/\-–—])\s*/g, '$1').trim();
   const key = (pid, s) => pid + ':' + s.id;
   const flat = pid => { const out = []; (NP[pid].modules || []).forEach(m => m.steps.forEach(s => out.push({ m, s }))); return out; };
   const fait = (pid, s) => P.prog[key(pid, s)] && P.prog[key(pid, s)].done;
@@ -36166,7 +36168,8 @@ const LABO = (function () {
         : `<p class="test-q">${esc(q.avant)}<input class="blank" id="tq-in" style="width:16ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ta réponse"></p><button type="button" class="btn" data-c="rep-saisie">Valider</button>`}
     </div>`;
   }
-  const norm = s => String(s).normalize('NFC').toLowerCase().replace(/[’`´]/g, "'").replace(/\s+/g, ' ').trim();
+  /* les espaces ne comptent pas autour de la ponctuation (absents, multiples, insécables) */
+  const norm = s => String(s).normalize('NFC').toLowerCase().replace(/[’`´]/g, "'").replace(/\s+/g, ' ').replace(/\s*([.,;:!?«»"()\[\]…'\/\-–—])\s*/g, '$1').trim();
   function repondre(v) {
     const q = T.qs[T.i];
     T.rep.push({ v, ok: q.rep.some(r => norm(r) === norm(v)) });
