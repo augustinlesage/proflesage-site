@@ -435,6 +435,35 @@ html.diaporama .diapo-nav{position:sticky;bottom:0;background:var(--paper);paddi
 .ab-legende .ab-lettre{font-size:.8rem}
 .ab-cle{display:inline-block;width:1.1em;height:1.1em;border-radius:4px;border:1px solid var(--line);margin-left:8px}
 @media print{.ab-cal{grid-template-columns:repeat(11,1fr);overflow:visible}}
+/* Version papier de la page en diaporama (Rentrée), bouton « Imprimer » réservé à l’enseignant : toutes les parties à la suite */
+#impression{display:none}
+@media print{
+  html.impression body>:not(#impression){display:none!important}
+  html.impression #impression{display:block;font-size:10.5pt;line-height:1.45}
+  html.impression{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:#fff}
+  html.impression body{background:#fff}
+  @page{size:A4;margin:14mm 14mm 16mm;@bottom-center{content:"La classe de M. Lesage · proflesage.fr · " counter(page) " / " counter(pages);font:8pt sans-serif;color:#666}}
+  #impression .tableau{padding:22px 26px 22px;border-width:7px}
+  #impression .diapo-titre h1{font-size:26pt}
+  #impression .impr-som{columns:2;column-gap:28px;margin:14px 0 0;padding-left:1.4em;font-size:10pt}
+  #impression .impr-som li{break-inside:avoid;margin:0 0 3px}
+  #impression .impr-partie{margin:0 0 6px;break-before:auto}
+  #impression .impr-h{display:flex;align-items:center;gap:9px;font:700 14pt var(--f-titre);color:var(--g);margin:16px 0 8px;break-after:avoid}
+  #impression .impr-h span{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;border-radius:999px;background:var(--g);color:#fff;font-size:10pt}
+  #impression .bloc{margin:0 0 12px}
+  #impression .bloc h3{font-size:12pt;break-after:avoid}
+  #impression .carte,#impression .chiffres>div,#impression li,#impression figure,#impression tr{break-inside:avoid}
+  #impression .cartes3,#impression .chiffres{gap:8px;margin-bottom:10px}
+  #impression .chiffres b{font-size:15pt}
+  #impression .scene{grid-template-columns:120px minmax(0,1fr);gap:14px}
+  #impression .illus img{max-height:62mm;width:auto;max-width:100%}
+  #impression .appli img{width:48px;height:48px}
+  #impression .stylo-outil img{width:38mm!important;height:auto}
+  #impression .ab-fig,#impression .impr-bloc,#impression .bloc:has(.triangle){break-inside:avoid}
+  #impression .diapo-fin,#impression .diapo-nav,#impression .som-num{display:none}
+  #impression .impr-url{font-size:.85em;color:#555;word-break:break-all}
+  #impression a{color:inherit}
+}
 /* Rentrée : Pronote et WebCollège */
 .appli{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start}
 .appli>img{width:64px;height:64px;border-radius:16px;box-shadow:0 1px 3px rgb(0 0 0/.15)}
@@ -1484,6 +1513,7 @@ function vuePage(v){
     corps += '<nav class="diapo-nav" aria-label="Diaporama">'+
       '<a class="prec" href="#'+(seq[k-1]||"")+'"'+(k>0?'':' aria-disabled="true" tabindex="-1"')+'>'+ic("fleche")+'Précédent</a>'+
       '<span class="num">'+(k+1)+' / '+seq.length+'</span><span class="aide">Flèches du clavier pour avancer</span>'+
+      (PROF ? '<button type="button" data-imprimer title="Version papier de toutes les parties (réservé à l’enseignant)">Imprimer</button>' : '')+
       '<button type="button" data-presenter>'+(document.documentElement.classList.contains("diaporama")?"Quitter la présentation":"Présenter")+'</button>'+
       '<a class="suiv" href="#'+(seq[k+1]||"")+'"'+(k<seq.length-1?'':' aria-disabled="true" tabindex="-1"')+'>Suivant'+ic("fleche")+'</a></nav>';
   }
@@ -1787,6 +1817,41 @@ function presenter(on){
   document.querySelectorAll("[data-presenter]").forEach(b=>b.textContent = on ? "Quitter la présentation" : "Présenter");
 }
 document.addEventListener("click", ev=>{ const b = ev.target.closest("[data-presenter]"); if(b) presenter(!document.documentElement.classList.contains("diaporama")); });
+/* Version papier (enseignant) : toutes les parties du diaporama à la suite, avec un sommaire, en thème clair, puis impression du navigateur (PDF) */
+function imprimerDiapos(){
+  if(!DIAPOS || !PROF) return;
+  const H = document.documentElement, base = DIAPOS.seq[0], it = PAGES[base];
+  const tpl = v => document.querySelector('template[data-page="'+v+'"]');
+  const parties = it.enfants.filter(visible).filter(e=>tpl(e.vue));
+  const t0 = tpl(base) ? tpl(base).content.querySelector(".tableau") : null;
+  let h = '<div data-g style="--g:var(--c-'+it.rub.col+')">'+(t0 ? t0.outerHTML : '<h1>'+esc(it.t)+'</h1>')+
+    '<ol class="impr-som">'+parties.map(e=>'<li>'+esc(e.t)+'</li>').join("")+'</ol>'+
+    parties.map((e,n)=>'<section class="impr-partie"><h2 class="impr-h"><span>'+(n+1)+'</span>'+esc(e.t)+'</h2>'+tpl(e.vue).innerHTML+'</section>').join("")+'</div>';
+  let z = document.getElementById("impression");
+  if(!z){ z = document.createElement("div"); z.id = "impression"; document.body.appendChild(z); }
+  z.innerHTML = h;
+  z.querySelectorAll("[data-prof],.diapo-fin").forEach(n=>n.remove());
+  // Titre de partie déjà donné par le bandeau numéroté : pas de second titre identique ; petits blocs gardés sur une seule page
+  z.querySelectorAll(".impr-partie").forEach(s=>{ const t=s.querySelector(".impr-h").textContent.replace(/^\d+/,"").trim().toLowerCase(), h=s.querySelector(".bloc>h3");
+    if(h && h.textContent.trim().toLowerCase()===t) h.remove(); });
+  z.querySelectorAll(".bloc").forEach(b=>{ if(b.textContent.length < 900 && !b.querySelector("[data-calendrier-ab]")) b.classList.add("impr-bloc"); });
+  preparerContenu(z);
+  // Sur papier, l’adresse des liens courts (les longs articles de presse gardent seulement leur titre)
+  z.querySelectorAll("a[href]").forEach(a=>{
+    let u = a.getAttribute("href"); if(u.startsWith("/")) u = "https://proflesage.fr"+u; if(!/^https?:/.test(u)) return;
+    u = u.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"");
+    if(u.length > 60 || a.textContent.replace(/\/$/,"").includes(u)) return;
+    a.insertAdjacentHTML("afterend",'<span class="impr-url"> ('+esc(u)+')</span>');
+  });
+  const imgs = [...z.querySelectorAll("img")]; imgs.forEach(i=>i.loading="eager");
+  const theme = H.getAttribute("data-theme");
+  const fin = ()=>{ H.classList.remove("impression"); if(theme===null) H.removeAttribute("data-theme"); else H.setAttribute("data-theme",theme); z.innerHTML = ""; removeEventListener("afterprint",fin); };
+  Promise.all(imgs.map(i=>i.complete ? 0 : new Promise(r=>{ i.onload = i.onerror = r; setTimeout(r,4000); }))).then(()=>{
+    H.classList.add("impression"); H.setAttribute("data-theme","light");
+    addEventListener("afterprint",fin); window.print();
+  });
+}
+document.addEventListener("click", ev=>{ if(ev.target.closest("[data-imprimer]")) imprimerDiapos(); });
 document.addEventListener("fullscreenchange", ()=>{ if(!document.fullscreenElement && document.documentElement.classList.contains("diaporama")) presenter(false); });
 document.addEventListener("keydown", ev=>{
   if(!DIAPOS || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
