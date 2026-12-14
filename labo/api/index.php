@@ -375,6 +375,21 @@ function fusionMots($a, $b, callable $maxi): array {
 }
 
 /* ---------------------------- journal : ce qui a changé entre deux états ---------------------------- */
+/* Résultats anciens envoyés d'un coup (Augustin, 14/12/2026 : 45 lignes d'Arcancia « à 12 h 06 », séries et étapes de plusieurs semaines) :
+   quand le serveur ne les avait pas encore (progression faite sans être connecté, sur un autre navigateur…), un envoi les découvre tous
+   et le journal les datait de l'heure de l'envoi. Un résultat daté d'un autre jour que celui de l'envoi prend sa propre date, sans heure
+   (import = 1, comme les lignes reconstituées d'une sauvegarde) : il n'apparait plus comme du travail fait à cette minute. */
+function reprisesDatees(array $evs): array {
+  $auj = (new DateTimeImmutable('now', new DateTimeZone('Europe/Paris')))->format('d/m/Y');
+  foreach ($evs as &$e) {
+    $d = $e['date'] ?? null;
+    if (($e['t'] ?? '') === 'visite' && preg_match('/^(\d{4})-(\d\d)-(\d\d)$/', (string) ($e['jour'] ?? ''), $m)) $d = "{$m[3]}/{$m[2]}/{$m[1]}";
+    if (!is_string($d) || !preg_match('/^\d\d\/\d\d\/\d{4}$/', $d) || $d === $auj) continue;
+    $e['ts'] = tsDeFr($d, $e['ts']); $e['import'] = 1;
+  }
+  unset($e);
+  return $evs;
+}
 function differences(array $avant, array $apres, string $ts): array {
   $ev = [];
   $ra = objA(($avant['fc'] ?? [])['res'] ?? []); $rb = objA(($apres['fc'] ?? [])['res'] ?? []);
@@ -555,7 +570,7 @@ function eleve(string $action, array $body): void {
       $txt = json_encode($body['etat'] ?? new stdClass()); if (strlen((string) $txt) > MAX_ETAT) erreur('Progression trop volumineuse.', 413);
       $avant = etatPropreA($rec['etat'] ?? []);
       $apres = fusion($avant, filtrerCeintures($rec, $avant, sansRefus($rec, etatPropreA($body['etat'] ?? []))));
-      ajouterJournal($j['cl'], $j['el'], differences($avant, $apres, maintenant()));
+      ajouterJournal($j['cl'], $j['el'], reprisesDatees(differences($avant, $apres, maintenant())));
       /* un nouveau diagnostic d'entrée referme l'autorisation donnée par le professeur (08/12/2026) */
       if (!empty($rec['diagOK']) && is_array($rec['diagOK'])) { $da = objA((($avant['labo'] ?? [])['parcours'] ?? [])['diag'] ?? []); $db = objA((($apres['labo'] ?? [])['parcours'] ?? [])['diag'] ?? []);
         foreach (array_keys($rec['diagOK']) as $pid) if (isset($db[$pid]) && json_encode($db[$pid]) !== json_encode($da[$pid] ?? null)) unset($rec['diagOK'][$pid]); }
@@ -877,6 +892,18 @@ function prof(string $action, array $body): void {
   /* effacer une journée de travail d'un élève (Augustin, 23/11/2026 : « dans l'espace prof, permettre de supprimer des données ») :
      événements du journal de ce jour (heure de Paris), résultats datés de ce jour (séries de flashcards, test, ceintures, étapes et séries
      des parcours, diagnostics, erreurs), bilans reçus ce jour. L'élève est déconnecté (pv + 1) : sa copie locale est effacée à la reconnexion. */
+  /* effacer seulement des lignes du journal, celles d'une minute (Augustin, 14/12/2026 : « supprime tout l'historique d'Arcancia de 12 h 06,
+     c'est une erreur ») : la progression de l'élève n'est pas touchée et il reste connecté */
+  if ($action === 'effacer-minute') {
+    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $jour = (string) ($body['jour'] ?? ''); $heure = (string) ($body['heure'] ?? '');
+    if (!okId($cl) || !okId($el) || !preg_match('/^\d\d\/\d\d\/\d{4}$/', $jour) || !preg_match('/^\d\d:\d\d$/', $heure)) erreur('Demande incomplète.');
+    avecVerrou("$cl-$el", function () use ($cl, $el, $jour, $heure) {
+      $J = lireJournal($cl, $el); $garde = []; $n = 0;
+      foreach ($J as $e) { $d = dateTs($e['ts'] ?? ''); if ($d && empty($e['import']) && $d->format('d/m/Y H:i') === "$jour $heure") { $n++; continue; } $garde[] = $e; }
+      if ($n) { $t = ''; foreach ($garde as $e) $t .= json_encode($e, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n"; file_put_contents(chemin("journal/$cl/$el.jsonl"), $t, LOCK_EX); }
+      repondre(['ok' => true, 'n' => $n]);
+    });
+  }
   if ($action === 'effacer-jour') {
     $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $jour = (string) ($body['jour'] ?? '');
     if (!okId($cl) || !okId($el) || !preg_match('/^(\d\d)\/(\d\d)\/(\d{4})$/', $jour, $m)) erreur('Demande incomplète.');
