@@ -627,12 +627,14 @@ html{scroll-padding-top:calc(var(--haut,0px) + 12px)}
 #labo.wrap{padding-top:0;padding-bottom:0;min-height:100vh;min-height:100dvh}
 #labo>main{flex:1 0 auto}
 #labo>header.top,#arrivee>header.top{position:relative;background:var(--sheet);padding-block:16px 14px;isolation:isolate}
-/* bandeau pleine largeur : un pseudo-élément plutôt qu'un clip-path, qui coupait le menu du prénom (04/12/2026) */
-#labo>header.top::before,#arrivee>header.top::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sheet);box-shadow:0 0 0 100vmax var(--sheet);clip-path:inset(0 -100vmax)}
-#labo>header.top::after,#arrivee>header.top::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--mod-ligne);box-shadow:0 0 0 100vmax var(--mod-ligne);clip-path:inset(0 -100vmax)}
+/* bandeau pleine largeur : un pseudo-élément plutôt qu'un clip-path, qui coupait le menu du prénom (04/12/2026) ;
+   border-image débordant plutôt qu'une ombre de 100vmax découpée par clip-path : Safari iOS 16 perdait le clip-path
+   de l'entête figé au défilement et l'ombre couvrait tout l'écran de la couleur du module (14/12/2026) */
+#labo>header.top::before,#arrivee>header.top::before{content:"";position:absolute;inset:0;z-index:-1;border-image:linear-gradient(var(--sheet),var(--sheet)) fill 0/0/0 100vw}
+#labo>header.top::after,#arrivee>header.top::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;border-image:linear-gradient(var(--mod-ligne),var(--mod-ligne)) fill 0/0/0 100vw}
 #arrivee.wrap{padding-top:0}
 #labo>header.top{position:sticky;top:0;z-index:30}
-@media (prefers-reduced-motion:no-preference){#labo>header.top::after{transition:background .2s,box-shadow .2s}}
+@media (prefers-reduced-motion:no-preference){#labo>header.top::after{transition:border-image .2s}}
 #labo>header.top .theme,#labo>header.top .dys-btn{background:var(--paper)}
 html.dys #labo>header.top .theme,html.dys #labo>header.top #plein{background:var(--sheet)}
 /* téléphone : entête plus compact une fois la page défilée */
@@ -664,9 +666,9 @@ html.dys #labo>header.top .theme,html.dys #labo>header.top #plein{background:var
 @media (max-width:900px){#labo .memos section,#labo .entr-rubs>section{scroll-margin-top:calc(var(--haut,0px) + 64px)}}
 
 /* Pied de page */
-#labo>footer{position:relative;background:var(--pied);color:var(--muted);border-top:0;padding-block:18px calc(18px + env(safe-area-inset-bottom,0px));
-  box-shadow:0 0 0 100vmax var(--pied);clip-path:inset(-1px -100vmax -100vmax);font-size:.82rem;align-items:center}
-#labo>footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--line);box-shadow:0 0 0 100vmax var(--line);clip-path:inset(0 -100vmax)}
+#labo>footer{position:relative;background:var(--pied);color:var(--muted);border-top:0;border-image:linear-gradient(var(--pied),var(--pied)) fill 0/0/0 100vw 100vh;padding-block:18px calc(18px + env(safe-area-inset-bottom,0px));
+  font-size:.82rem;align-items:center}
+#labo>footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;border-image:linear-gradient(var(--line),var(--line)) fill 0/0/0 100vw}
 #labo>footer a{color:var(--ink);text-decoration-color:var(--clay);text-underline-offset:3px}
 #labo>footer>span:first-child{font-weight:600;color:var(--ink)}
 
@@ -1566,8 +1568,8 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.9em}
 /* entête harmonisé avec le Laboratoire (Augustin, 05/12/2026) : bandeau blanc pleine largeur, figé en haut, filet de 3 px sous les onglets */
 body>.wrap{padding-top:0}
 .wrap>header.top{position:sticky;top:0;z-index:30;background:var(--sheet);padding-block:16px 14px;isolation:isolate;margin-bottom:6px}
-.wrap>header.top::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sheet);box-shadow:0 0 0 100vmax var(--sheet);clip-path:inset(0 -100vmax)}
-.wrap>header.top::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--ink);box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax)}
+.wrap>header.top::before{content:"";position:absolute;inset:0;z-index:-1;border-image:linear-gradient(var(--sheet),var(--sheet)) fill 0/0/0 100vw}
+.wrap>header.top::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;border-image:linear-gradient(var(--ink),var(--ink)) fill 0/0/0 100vw}
 .wrap>header.top .theme{background:var(--paper)}
 @media (max-width:720px){.wrap>header.top{padding-block:10px}}
 /* ---------- Espace professeur réorganisé (Augustin, 06/12/2026) : cinq onglets, classe choisie une seule fois dans l'en-tête ---------- */
