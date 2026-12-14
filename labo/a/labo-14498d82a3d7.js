@@ -33730,15 +33730,19 @@ const LABO = (function () {
     const steps = [];
     const P = window.PARC, P2 = window.PARC2, NP = window.NPARC || {};
     if (P && P2) {
-      const l = S.parcours.last;
-      if (l && NP[l.pid] && !NP[l.pid].enPreparation) {
-        const e = P2.flat(l.pid)[l.i];
-        const pr = P2.progres(l.pid);
-        steps.push(['', `${NP[l.pid].titre} · ${e ? e.s.titre.replace(/<[^>]+>/g, '') : ''}`, `${pr.done} étape${pr.done > 1 ? 's' : ''} sur ${pr.total}`, `#etape-${l.pid}-${l.i}`]);
-        const aRevoir = P.aRetravailler(l.pid)[0];
+      /* « Ma suite » (Augustin, 14/12/2026 : « même quand le diagnostic est fait, elle le propose encore ») : la dernière étape ouverte
+         (S.parcours.last) n'est pas toujours là (autre ordinateur, reconnexion), et seule elle comptait. Le parcours est commencé dès que
+         son diagnostic est fait ou qu'une étape est terminée : on propose alors l'étape suivante, jamais le diagnostic. */
+      const l = S.parcours.last && NP[S.parcours.last.pid] && !NP[S.parcours.last.pid].enPreparation ? S.parcours.last : null;
+      const pid = l ? l.pid : P.pidNiveau(), f = P2.flat(pid), pr = P2.progres(pid);
+      if (l || pr.done || (P2.diagFait && P2.diagFait(pid))) {
+        let i = l && f[l.i] && !(P2.fait && P2.fait(pid, f[l.i].s)) ? l.i : null; /* étape ouverte et pas finie : on y retourne */
+        if (i == null) { const nx = P2.prochaines(pid, 1)[0]; i = nx ? nx.i : null; }
+        if (i != null) steps.push(['', `${NP[pid].titre} · ${f[i].s.titre.replace(/<[^>]+>/g, '')}`, `${pr.done} étape${pr.done > 1 ? 's' : ''} sur ${pr.total}`, `#etape-${pid}-${i}`]);
+        else steps.push(['', `${NP[pid].titre} · toutes les étapes faites`, NP[pid].sortie && !(S.parcours.sortie || {})[pid] ? 'Il reste l’examen de fin de parcours' : `${pr.total} étapes sur ${pr.total}`, NP[pid].sortie && !(S.parcours.sortie || {})[pid] ? '#sortie-' + pid : '#parcours-' + pid]);
+        const aRevoir = P.aRetravailler(pid)[0];
         if (aRevoir) steps.push(['todo', 'À retravailler' + NB + ': ' + aRevoir.titre, 'Repéré par le parcours', aRevoir.lien]);
       } else {
-        const pid = P.pidNiveau();
         steps.push(['', 'Commencer le ' + NP[pid].titre, 'Un diagnostic, puis ton parcours personnalisé', '#diag-' + pid]);
       }
     }
@@ -35504,7 +35508,7 @@ const LABO = (function () {
   const fleFond = () => document.documentElement.classList.toggle('fle', /^#(parcours|diag|sortie|etape|serie)-nfle/.test(location.hash));
   window.addEventListener('hashchange', fleFond);
 
-  window.PARC2 = { travailHTML, cartes, flat, progres, roles, statuts, ERR, DOM, NP, approPage, approConseils, approAccueil, prochaines, domDe };
+  window.PARC2 = { travailHTML, cartes, flat, progres, roles, statuts, ERR, DOM, NP, approPage, approConseils, approAccueil, prochaines, domDe, diagFait, fait, toutFait };
   vues.parcours2 = h => {
     fleFond();
     const sm = h.match(/^serie-(n6|n5|n4|n3|nfle|n0)-(\d+)-([cd])$/); if (sm && NP[sm[1]]) { const k = chronoDe(sm[1], Number(sm[2]), sm[3]); if (k) chronoDebut(k); return serie(sm[1], Number(sm[2]), sm[3]); }
@@ -37921,7 +37925,11 @@ ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q &
 <p class="small muted">Efface tout ce qui a été fait ce jour-là${NB}: séries de flashcards, test, ceintures, étapes et séries des parcours, diagnostics, bilans reçus. L’élève est déconnecté et retrouve sa progression sans cette journée. On ne peut pas revenir en arrière.</p>
 <div class="tw"><table><thead><tr><th>Jour</th><th>Activité</th><th></th></tr></thead><tbody>${jours.map(d => { const L = J[d], c = {}; L.forEach(e => { c[e.t] = (c[e.t] || 0) + 1; });
       const T = { visite: 'passage', serie: 'série', etape: 'étape', reflexe: 'série Réflexe', diagnostic: 'diagnostic', ceinture: 'ceinture', test: 'test', exercice: 'exercice', lecon: 'leçon', bilan: 'bilan', code: 'code' };
-      return `<tr><td>${esc(d)}</td><td class="small">${Object.entries(c).map(([t, k]) => `${k}${NNB}${T[t] || t}${k > 1 && T[t] && !/s$/.test(T[t]) ? 's' : ''}`).join(', ')}</td><td><button class="btn ghost danger small" type="button" data-x="tdb-eff-jour" data-el="${esc(id)}" data-jour="${esc(d)}">Supprimer cette journée</button></td></tr>`; }).join('')}</tbody></table></div></details>`;
+      /* rafale de lignes à la même minute (Augustin, 14/12/2026) : on peut n'effacer que ces lignes du journal, sans toucher à la progression */
+      const M = {}; L.forEach(e => { const x = new Date(e.ts), h = String(x.getHours()).padStart(2, '0') + ':' + String(x.getMinutes()).padStart(2, '0'); M[h] = (M[h] || 0) + 1; });
+      const raf = Object.keys(M).filter(h => M[h] >= 10).sort().map(h => `<button class="btn ghost small" type="button" data-x="tdb-eff-minute" data-el="${esc(id)}" data-jour="${esc(d)}" data-heure="${esc(h)}" data-n="${M[h]}" title="Efface seulement ces lignes de l’historique${NB}; la progression de l’élève ne change pas">Effacer les ${M[h]} lignes de ${esc(h.replace(':', NNB + 'h' + NNB))}</button>`).join(' ');
+      return `<tr><td>${esc(d)}</td><td class="small">${Object.entries(c).map(([t, k]) => `${k}${NNB}${T[t] || t}${k > 1 && T[t] && !/s$/.test(T[t]) ? 's' : ''}`).join(', ')}</td><td>${raf ? raf + ' ' : ''}<button class="btn ghost danger small" type="button" data-x="tdb-eff-jour" data-el="${esc(id)}" data-jour="${esc(d)}">Supprimer cette journée</button></td></tr>`; }).join('')}</tbody></table></div>
+<p class="small muted">Quand beaucoup de lignes portent la même heure (d’anciens résultats envoyés d’un coup), «${NNB}Effacer les lignes de…${NNB}» les retire seulement de l’historique${NB}: la progression de l’élève reste.</p></details>`;
   }
   /* vue « Ma progression » et « Mon temps de travail » de l'espace élève (Mes bilans), mêmes calculs que la fiche élève */
   function semaines12(a) {
