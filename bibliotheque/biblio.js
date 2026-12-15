@@ -1,0 +1,436 @@
+/* Bibliothèque de la classe (Augustin, 15/12/2026), d'après la maquette « bibliotheque-classe ».
+   Monté par la page d'accueil (index.html, preparerContenu) dans <div data-biblio> de la page « Lecture › Bibliothèque de la classe ».
+   - Visiteur et élève : catalogue (Grille ou Liste), cartouches « Emprunté » / « Perdu » calculés par le serveur.
+   - Élève connecté : rappel de ses retards + lien vers « Mes lectures » (espace personnel du Laboratoire).
+   - Enseignant (mot de passe de l'espace professeur, sessionStorage labo.prof) : exemplaires, prêts, retours, états, jeux, ajout par ISBN.
+   Serveur : /labo/api (labo/api/biblio.php). Toutes les règles (unicité, dates, droits) y sont vérifiées. */
+(function(){
+"use strict";
+if(window.BIBLIO) return;
+const SITE = "https://proflesage.fr";
+const SUR_SITE = location.hostname.endsWith("proflesage.fr");
+const ORIG = SUR_SITE ? "" : SITE;
+const API = ORIG + "/labo/api";
+const NB = " ";
+const canon = t => String(t ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+const correspond = (q, champs) => { const s = canon(champs.join(" ")); return canon(q).split(" ").every(p => s.includes(p)); };
+const dateFr = iso => iso ? iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4) : "";
+const plusJours = (iso, n) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const joursEntre = (a, b) => Math.round((Date.parse(b + "T12:00:00Z") - Date.parse(a + "T12:00:00Z")) / 86400000);
+const actif = p => !p.rendu && !p.perdu;
+const ETATS = {available: "Disponible", lost: "Perdu", damaged: "Abimé", replaced: "Remplacé"};
+const aProbleme = x => x.etat === "lost" || x.etat === "damaged";
+const nomClasse = n => { const m = /^\s*([3-6])\s*(?:e|è|ème|eme|ᵉ)\s*[-_.\s]?\s*([0-9A-Za-zÀ-ÿ]+)\s*$/i.exec(String(n || "")); return m ? m[1] + "ᵉ\u00a0" + (/^[a-zà-ÿ]+$/i.test(m[2]) ? m[2].toUpperCase() : m[2]) : String(n || ""); };
+const pluriel = (n, s, p) => n + " " + (n > 1 ? (p || s + "s") : s);
+
+function el(tag, txt, cls){ const e = document.createElement(tag); if(txt != null && txt !== "") e.textContent = txt; if(cls) e.className = cls; return e; }
+function bouton(txt, fn, cls){ const b = el("button", txt, cls); b.type = "button"; b.addEventListener("click", fn); return b; }
+function lireLS(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }
+function mdpProf(){ try { return sessionStorage.getItem("labo.prof") || ""; } catch(e){ return ""; } }
+
+/* ---------- ISBN ---------- */
+function cleIsbn(b){ let t = 0; for(let i = 0; i < 12; i++) t += +b[i] * (i % 2 ? 3 : 1); return (10 - t % 10) % 10; }
+function isbnNorm(v){
+  const c = String(v ?? "").replace(/[\s-]/g, "").toUpperCase();
+  if(/^\d{9}[\dX]$/.test(c)){
+    const s = [...c].reduce((t, d, i) => t + (d === "X" ? 10 : +d) * (10 - i), 0);
+    if(s % 11) return ""; const b = "978" + c.slice(0, 9); return b + cleIsbn(b);
+  }
+  return /^97[89]\d{10}$/.test(c) && +c[12] === cleIsbn(c.slice(0, 12)) ? c : "";
+}
+const httpsOk = v => { try { const u = new URL(v); return u.protocol === "https:" && !u.username && !u.password ? u.href : ""; } catch(e){ return ""; } };
+
+async function appel(action, corps, prof){
+  const h = {"content-type": "application/json"}; if(prof) h["x-prof"] = mdpProf();
+  const r = await fetch(API + "/" + (prof ? "prof/" : "") + action, {method: "POST", headers: h, body: JSON.stringify(corps || {})});
+  let d = null; try { d = await r.json(); } catch(e){}
+  if(!r.ok){ const err = new Error((d && d.erreur) || "Le serveur ne répond pas. Réessaie dans un instant."); err.status = r.status; throw err; }
+  return d;
+}
+
+function monter(racine){
+  if(!racine || racine.dataset.monte) return; racine.dataset.monte = "1";
+  let role = mdpProf() ? "prof" : (lireLS("labo.compte") || {}).jeton ? "eleve" : "public";
+  let base = [], ajouts = [], etats = {}, S = null;  /* S : état complet, enseignant seulement */
+  let vue = "catalogue", dispo = "grille", limite = 30, action = null, mesPrets = null;
+  const parId = new Map();
+
+  racine.innerHTML = `
+<div class="bib-annonce" id="bib-annonce" role="status" hidden></div>
+<nav class="onglets bib-vues" aria-label="Bibliothèque" hidden>
+  <button type="button" data-v="catalogue" aria-current="page">Catalogue</button>
+  <button type="button" data-v="jeux">Jeux</button>
+  <button type="button" data-v="encours">Prêts en cours <span class="bib-nb" id="bib-nb-encours"></span></button>
+  <button type="button" data-v="retards">Retards <span class="bib-nb alerte" id="bib-nb-retards"></span></button>
+  <button type="button" data-v="historique">Historique</button>
+</nav>
+<p class="bib-note" id="bib-note" role="status" hidden></p>
+<div class="bib-tete">
+  <h3 id="bib-titre">Catalogue</h3>
+  <button type="button" class="bib-b principal" id="bib-ajout-livre" hidden>Ajouter un ouvrage</button>
+  <button type="button" class="bib-b principal" id="bib-ajout-jeu" hidden>Ajouter un jeu</button>
+</div>
+<div class="bib-filtres">
+  <label class="bib-q"><span id="bib-q-l">Titre, auteur, éditeur, série ou ISBN</span><input type="search" id="bib-q" autocomplete="off"></label>
+  <label id="bib-f-dispo" hidden><span>Disponibilité</span><select id="bib-dispo"><option value="">Tous les titres</option><option value="classe">Titres de la classe</option><option value="libre">Au moins un exemplaire disponible</option><option value="racheter">À racheter · perdu ou abimé</option></select></label>
+  <label id="bib-f-classe" hidden><span>Classe</span><select id="bib-classe"><option value="">Toutes les classes</option></select></label>
+  <div class="onglets bib-dispo" role="group" aria-label="Affichage" id="bib-affichage">
+    <button type="button" data-d="grille" aria-pressed="true">Grille</button><button type="button" data-d="liste" aria-pressed="false">Liste</button>
+  </div>
+</div>
+<p class="bib-compte" id="bib-compte" aria-live="polite"></p>
+<div id="bib-res"></div>
+<button type="button" class="bib-b bib-plus" id="bib-plus" hidden>Afficher plus de titres</button>
+<p class="bib-credit">Catalogue tiré de <a href="/lire/#livres">Lire au collège</a>, par Benjamin Martin · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></p>
+<dialog class="bib-dlg" id="bib-dlg" aria-labelledby="bib-dlg-t"><form id="bib-form" method="dialog">
+  <h3 id="bib-dlg-t"></h3><p class="bib-dlg-sujet" id="bib-dlg-sujet"></p><div class="bib-champs" id="bib-champs"></div>
+  <p class="bib-err" id="bib-err" role="alert" hidden></p>
+  <div class="bib-actions"><button type="button" class="bib-b" id="bib-annuler">Annuler</button><button type="submit" class="bib-b principal" id="bib-ok"></button></div>
+</form></dialog>
+<dialog class="bib-dlg large" id="bib-dlg-livre" aria-labelledby="bib-dl-t">
+  <h3 id="bib-dl-t">Ajouter un ouvrage</h3>
+  <form id="bib-isbn-f" class="bib-ligne">
+    <label><span>ISBN</span><input id="bib-isbn" type="text" inputmode="numeric" placeholder="ISBN à 10 ou 13 caractères"></label>
+    <button type="submit" class="bib-b principal" id="bib-isbn-b">Rechercher la notice</button>
+    <button type="button" class="bib-b" id="bib-manuel">Saisir manuellement</button>
+  </form>
+  <p class="bib-etat" id="bib-isbn-etat" role="status"></p>
+  <form id="bib-livre-f" hidden>
+    <div class="bib-livre-g"><img id="bib-apercu" alt="" hidden>
+    <div class="bib-champs">
+      <label><span>Titre</span><input name="title" required maxlength="300"></label>
+      <label><span>ISBN (facultatif)</span><input name="isbn" type="text"></label>
+      <label><span>Auteur(s)</span><input name="author" maxlength="240"></label>
+      <label><span>Éditeur</span><input name="publisher" maxlength="160"></label>
+      <div class="bib-deux"><label><span>Année d’édition</span><input name="year" type="number" min="1" max="9999" step="1"></label><label><span>Pages</span><input name="pages" type="number" min="1" step="1"></label></div>
+      <label><span>Série</span><input name="series" maxlength="160"></label>
+      <label><span>Adresse https de la couverture</span><input name="cover" type="url" maxlength="1000"></label>
+      <label><span>Ou importer une couverture</span><input id="bib-fichier" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <a href="https://www.chasse-aux-livres.fr/recherche-par-isbn" target="_blank" rel="noopener noreferrer" id="bib-chasse">Chercher la couverture sur Chasse aux livres</a>
+    </div></div>
+    <div class="bib-actions"><button type="submit" class="bib-b principal">Ajouter au catalogue</button></div>
+  </form>
+  <div class="bib-actions"><button type="button" class="bib-b" id="bib-fermer">Fermer</button></div>
+</dialog>`;
+  const $ = id => racine.querySelector("#" + id);
+  const annonce = (t, alerte) => { const n = $("bib-note"); n.textContent = t || ""; n.hidden = !t; n.classList.toggle("alerte", !!alerte); };
+
+  /* ---------- données ---------- */
+  const tousLivres = () => base.concat(S ? S.livres : ajouts);
+  function indexer(){ parId.clear(); tousLivres().forEach(b => parId.set(b.id, b)); if(S) S.jeux.forEach(g => parId.set(g.id, Object.assign({jeu: true}, g))); }
+  function stock(id){
+    const tous = S.exemplaires.filter(x => x.livre === id && x.etat !== "replaced");
+    const occ = new Set(S.prets.filter(actif).map(p => p.ex));
+    return {tous, occ, libres: tous.filter(x => x.etat === "available" && !occ.has(x.id)), pb: tous.filter(aProbleme)};
+  }
+  function etiquettes(id){
+    if(!S) return etats[id] || [];
+    const s = stock(id); if(!s.tous.length || s.libres.length) return [];
+    const L = []; if(s.tous.length > s.pb.length) L.push("loaned"); if(s.pb.some(x => x.etat === "lost")) L.push("lost"); if(!L.length && s.pb.length) L.push("unavailable");
+    return L;
+  }
+  const NOMS_ET = {loaned: "Emprunté", lost: "Perdu", unavailable: "Indisponible"};
+  function statut(id){
+    if(role !== "prof") return etiquettes(id).map(k => NOMS_ET[k]).join(" · ");
+    const s = stock(id); if(!s.tous.length) return "Aucun exemplaire";
+    const perdus = s.pb.filter(x => x.etat === "lost").length, abimes = s.pb.length - perdus;
+    return [s.libres.length + " / " + s.tous.length + " disponible" + (s.libres.length > 1 ? "s" : ""), perdus ? pluriel(perdus, "perdu") : "", abimes ? pluriel(abimes, "abimé") : ""].filter(Boolean).join(" · ");
+  }
+
+  async function charger(){
+    try {
+      const r = await fetch(ORIG + "/bibliotheque/catalogue.json"); base = await r.json();
+    } catch(e){ annonce("Le catalogue ne s’est pas chargé. Recharge la page.", true); return; }
+    if(role === "prof"){
+      try { S = await appel("biblio", {}, true); }
+      catch(e){ S = null; role = "public"; annonce(e.status === 403 ? "Session enseignant expirée : reconnectez-vous dans l’espace professeur pour gérer les prêts." : e.message, true); }
+    }
+    if(role !== "prof"){
+      try { const d = await appel("biblio-catalogue", {}); ajouts = d.ajouts || []; etats = d.etats || {}; } catch(e){}
+    }
+    if(role === "eleve") rappelEleve();
+    indexer(); preparerProf(); afficher();
+  }
+  async function rappelEleve(){
+    const c = lireLS("labo.compte") || {};
+    try { mesPrets = await appel("biblio-mes", {jeton: c.jeton}); } catch(e){ return; }
+    const r = mesPrets.prets.filter(p => p.retard > 0), z = $("bib-annonce");
+    const encours = mesPrets.prets.filter(actif).length;
+    z.replaceChildren();
+    if(r.length){
+      z.classList.add("alerte");
+      z.append(el("strong", r.some(p => p.jeu) ? "Emprunts à rendre" : (r.length > 1 ? "Livres à rendre" : "Livre à rendre")));
+      r.forEach(p => z.append(el("p", p.titre + " · retour prévu le " + dateFr(p.echeance) + " (" + pluriel(p.retard, "jour") + " de retard)")));
+    } else if(encours) z.append(el("p", "Tu as " + pluriel(encours, "emprunt") + " en cours."));
+    else return;
+    const a = el("a", "Voir mes lectures"); a.href = "/labo/#lectures"; z.append(a); z.hidden = false;
+  }
+
+  /* ---------- en-tête enseignant ---------- */
+  function preparerProf(){
+    const prof = role === "prof";
+    racine.querySelector(".bib-vues").hidden = !prof;
+    if(!prof) return;
+    const cls = [...new Set(S.eleves.map(e => e.classe).concat(S.prets.map(p => p.classe)).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr", {numeric: true}));
+    const sel = $("bib-classe"), v = sel.value;
+    sel.replaceChildren(new Option("Toutes les classes", ""), ...cls.map(c => new Option(nomClasse(c), c))); sel.value = v;
+  }
+  const aujourdhui = () => S ? S.aujourdhui : new Date().toISOString().slice(0, 10);
+  const enRetard = p => actif(p) && p.echeance < aujourdhui();
+
+  /* ---------- rendus ---------- */
+  function couverture(b){
+    const c = el(b.url ? "a" : "div", null, "bib-couv");
+    if(b.url){ c.href = b.url; c.setAttribute("aria-label", "Ouvrir la fiche de " + b.title); }
+    if(b.jeu){ c.append(el("span", "Jeu", "bib-couv-jeu")); return c; }
+    if(!b.cover){ c.append(el("span", "Couverture indisponible", "bib-couv-vide")); return c; }
+    const i = el("img"); i.src = /^\//.test(b.cover) ? ORIG + b.cover : b.cover; i.alt = ""; i.loading = "lazy";
+    i.addEventListener("error", () => { c.replaceChildren(el("span", "Couverture indisponible", "bib-couv-vide")); });
+    c.append(i); return c;
+  }
+  function actionsStock(b){
+    const s = stock(b.id), z = el("div", null, "bib-double");
+    const p = bouton("Prêter", () => ouvrir("preter", b), "principal"); p.disabled = (b.jeu && !b.pret) || !s.libres.length;
+    if(b.jeu && !b.pret) p.title = "Jeu à utiliser sur place";
+    const d = el("details", null, "bib-menu"), sm = el("summary"); sm.setAttribute("aria-label", "Autres actions pour " + b.title);
+    sm.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    const m = el("div", null, "bib-menu-l");
+    const item = (t, f) => m.append(bouton(t, () => { d.open = false; f(); }));
+    item("Ajouter un exemplaire", () => ouvrir("exemplaire", b));
+    if(b.jeu) item("Modifier le jeu", () => ouvrir("jeu", b));
+    if(s.tous.some(x => !s.occ.has(x.id)) || S.exemplaires.some(x => x.livre === b.id && x.etat === "replaced")) item("État des exemplaires", () => ouvrir("etat", b));
+    d.append(sm, m); z.append(p, d);
+    return z;
+  }
+  function carte(b){
+    const L = etiquettes(b.id), gris = L.includes("loaned");
+    const a = el("article", null, "bib-livre" + (gris ? " emprunte" : ""));
+    const det = el("div", null, "bib-det"); det.append(el("h4", b.title), el("p", b.author || ""));
+    if(role === "prof"){ det.append(el("p", statut(b.id), "bib-stock")); det.append(actionsStock(b)); }
+    a.append(couverture(b), det);
+    if(L.length){ const c = el("div", null, "bib-cartouches"); L.forEach(k => c.append(el("span", NOMS_ET[k], "bib-cartouche " + k))); a.append(c); }
+    return a;
+  }
+  function tableau(liste, jeux){
+    const z = el("div", null, "bib-tab-z"); z.tabIndex = 0; z.setAttribute("role", "region"); z.setAttribute("aria-label", jeux ? "Inventaire des jeux" : "Tableau du catalogue");
+    const t = el("table", null, "bib-tab"), tr = el("tr");
+    const cols = jeux ? ["Jeu", "Type", "Joueurs", "Emplacement", "Disponibilité"] : ["Titre", "Auteur", "Éditeur", "Année d’édition", "Pages", "ISBN", "Série", "Disponibilité"];
+    if(role === "prof") cols.push("Actions");
+    cols.forEach(c => { const th = el("th", c); th.scope = "col"; tr.append(th); });
+    const th = el("thead"); th.append(tr); const tb = el("tbody");
+    liste.forEach(b => {
+      const r = el("tr", null, etiquettes(b.id).includes("loaned") ? "emprunte" : ""), h = el("th"); h.scope = "row";
+      if(b.url){ const a = el("a", b.title); a.href = b.url; h.append(a); } else h.textContent = b.title;
+      r.append(h);
+      const st = statut(b.id);
+      const vals = jeux ? [b.category, b.players, b.location, b.pret ? st : "Sur place" + (st ? " · " + st : "")] : [b.author, b.publisher, b.year, b.pages, b.isbn, b.series, st];
+      vals.forEach((v, i) => { const td = el("td", v ? String(v) : (i === vals.length - 1 ? "" : "—")); if(!jeux && i >= 2 && i <= 4) td.className = "nowrap"; r.append(td); });
+      if(role === "prof"){ const td = el("td"); td.append(actionsStock(b)); r.append(td); }
+      tb.append(r);
+    });
+    t.append(th, tb); z.append(t); return z;
+  }
+  const livreDe = p => parId.get(p.livre) || {title: "Titre retiré", id: p.livre};
+  const codeEx = p => (S.exemplaires.find(x => x.id === p.ex) || {}).code || "—";
+  function pret(p){
+    const b = livreDe(p), a = el("article", null, "bib-pret"), c = el("div");
+    c.append(el("h4", b.title + (b.jeu ? " · jeu" : "")));
+    c.append(el("p", p.nom + " · " + nomClasse(p.classe) + " · exemplaire " + codeEx(p)));
+    c.append(el("p", "Prêt le " + dateFr(p.sortie) + " · échéance le " + dateFr(p.echeance), "bib-muet"));
+    if(enRetard(p)){ const n = joursEntre(p.echeance, aujourdhui()); c.append(el("p", pluriel(n, "jour") + " de retard", "bib-retard")); }
+    a.append(couverture(b), c, bouton("Retour ou perte", () => ouvrir("retour", b, p), "bib-b"));
+    return a;
+  }
+  function historique(liste){
+    const z = el("div", null, "bib-tab-z"); z.tabIndex = 0; z.setAttribute("role", "region"); z.setAttribute("aria-label", "Historique des prêts");
+    const t = el("table", null, "bib-tab bib-hist"), tr = el("tr");
+    ["Ouvrage", "Élève", "Classe", "Exemplaire", "Date du prêt", "Échéance", "Retour ou constat", "Statut", "Action"].forEach(c => { const th = el("th", c); th.scope = "col"; tr.append(th); });
+    const th = el("thead"); th.append(tr); const tb = el("tbody");
+    liste.forEach(p => {
+      const b = livreDe(p), r = el("tr"), h = el("th"), o = el("div", null, "bib-hist-o"); h.scope = "row";
+      o.append(couverture(b), el("span", b.title + (b.jeu ? " · jeu" : ""))); h.append(o);
+      r.append(h, el("td", p.nom), el("td", nomClasse(p.classe), "nowrap"), el("td", codeEx(p), "nowrap"));
+      [p.sortie, p.echeance, p.rendu || p.perdu].forEach(d => { const td = el("td", null, "nowrap"); if(d){ const x = el("time", dateFr(d)); x.dateTime = d; td.append(x); } else td.textContent = "—"; r.append(td); });
+      let s = "En cours"; if(p.perdu) s = "Perdu"; else if(p.abime) s = "Rendu abimé"; else if(p.rendu) s = "Rendu"; else if(enRetard(p)) s = "En retard · " + joursEntre(p.echeance, aujourdhui()) + NB + "j";
+      r.append(el("td", s, p.perdu || enRetard(p) ? "bib-retard" : ""));
+      const td = el("td"); if(actif(p)) td.append(bouton("Retour ou perte", () => ouvrir("retour", b, p), "bib-b")); r.append(td);
+      tb.append(r);
+    });
+    t.append(th, tb); z.append(t); return z;
+  }
+
+  function afficher(){
+    const prof = role === "prof", cat = vue === "catalogue", jeux = vue === "jeux", inv = cat || jeux;
+    racine.querySelectorAll(".bib-vues [data-v]").forEach(b => { if(b.dataset.v === vue) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+    $("bib-titre").textContent = {catalogue: "Catalogue", jeux: "Jeux", encours: "Prêts en cours", retards: "Retards", historique: "Historique"}[vue];
+    $("bib-titre").hidden = !prof;
+    $("bib-f-dispo").hidden = !inv || !prof; $("bib-f-classe").hidden = inv || !prof;
+    $("bib-affichage").hidden = !cat; $("bib-ajout-livre").hidden = !cat || !prof; $("bib-ajout-jeu").hidden = !jeux || !prof;
+    $("bib-q-l").textContent = cat ? "Titre, auteur, éditeur, série ou ISBN" : jeux ? "Jeu, type ou emplacement" : "Titre, auteur ou élève";
+    if(prof){
+      const a = S.prets.filter(actif);
+      $("bib-nb-encours").textContent = a.length || ""; const nr = a.filter(enRetard).length; $("bib-nb-retards").textContent = nr || "";
+    }
+    const q = $("bib-q").value, res = $("bib-res");
+    res.className = cat && dispo === "grille" ? "bib-grille" : "";
+    let n = 0, noeuds = [];
+    if(inv){
+      const mode = prof ? $("bib-dispo").value : "";
+      const qi = isbnNorm(q) || (/^(?:\d[\s-]*){10,13}$/.test(q) ? q.replace(/\D/g, "") : q);
+      let L = jeux ? S.jeux.map(g => parId.get(g.id)).filter(g => correspond(q, [g.title, g.category, g.location]))
+                   : tousLivres().filter(b => correspond(qi, [b.title, b.author, b.publisher, b.series, b.isbn].concat(b.isbns || [])));
+      if(mode) L = L.filter(b => { const s = stock(b.id); return mode === "classe" ? s.tous.length : mode === "libre" ? s.libres.length : s.pb.length; });
+      n = L.length; const page = L.slice(0, limite);
+      if(mode === "racheter"){ const tot = L.reduce((t, b) => t + stock(b.id).pb.length, 0); annonce(n ? pluriel(tot, "exemplaire") + " perdu" + (tot > 1 ? "s" : "") + " ou abimé" + (tot > 1 ? "s" : "") + " à racheter." : ""); }
+      noeuds = (jeux || dispo === "liste") && page.length ? [tableau(page, jeux)] : page.map(carte);
+    } else {
+      const cl = $("bib-classe").value;
+      let L = (vue === "historique" ? S.prets.slice() : S.prets.filter(actif)).filter(p => (vue !== "retards" || enRetard(p)) && (!cl || p.classe === cl)
+        && correspond(q, [livreDe(p).title, livreDe(p).author, p.nom]));
+      L.sort((a, b) => vue === "historique" ? (b.sortie + b.id).localeCompare(a.sortie + a.id) : a.echeance.localeCompare(b.echeance));
+      n = L.length;
+      noeuds = vue === "historique" && L.length ? [historique(L)] : L.map(pret);
+    }
+    res.replaceChildren(...noeuds);
+    const nom = jeux ? ["jeu", "jeux"] : inv ? ["titre", "titres"] : ["prêt", "prêts"];
+    $("bib-compte").textContent = n ? n + " " + nom[n > 1 ? 1 : 0] : (jeux ? "Aucun jeu." : inv ? "Aucun titre trouvé." : "Aucun prêt.");
+    $("bib-plus").hidden = !inv || n <= limite;
+  }
+
+  /* ---------- fenêtres d'action (enseignant) ---------- */
+  function champ(nom, lib, ctl, requis = true){ ctl.name = nom; ctl.required = requis; const l = el("label"); l.append(el("span", lib), ctl); return l; }
+  function choix(items, vide){ const s = el("select"); if(vide) s.add(new Option(vide, "")); items.forEach(i => { if(i.groupe){ const g = el("optgroup"); g.label = i.groupe; i.items.forEach(x => g.append(new Option(x.label, x.id))); s.append(g); } else s.add(new Option(i.label, i.id)); }); return s; }
+  function entree(type, v = ""){ const i = el("input"); i.type = type; i.value = v; return i; }
+  function ouvrir(type, b, p){
+    if(role !== "prof") return;
+    action = {type, b, p};
+    const T = {preter: "Enregistrer le prêt", exemplaire: "Ajouter un exemplaire", retour: "Clôturer le prêt", etat: "État des exemplaires", jeu: b ? "Modifier le jeu" : "Ajouter un jeu"};
+    $("bib-dlg-t").textContent = T[type]; $("bib-ok").textContent = T[type];
+    $("bib-dlg-sujet").textContent = b && type !== "jeu" ? [b.title, b.author].filter(Boolean).join(" · ") : ""; $("bib-dlg-sujet").hidden = !b || type === "jeu";
+    $("bib-err").hidden = true;
+    const F = $("bib-champs"); F.replaceChildren();
+    if(type === "jeu"){
+      const t = entree("text", b ? b.title : ""); t.maxLength = 180; F.append(champ("title", "Nom du jeu", t));
+      [["category", "Type de jeu"], ["players", "Nombre de joueurs"], ["location", "Emplacement dans la salle"]].forEach(([k, l]) => { const c = entree("text", b ? b[k] || "" : ""); c.maxLength = 120; F.append(champ(k, l, c, false)); });
+      const c = entree("checkbox", "oui"); c.checked = b ? !!b.pret : true; const l = champ("pret", "Prêt autorisé", c, false); l.className = "bib-case"; F.append(l);
+    }
+    if(type === "exemplaire"){ const c = entree("text"); c.maxLength = 40; c.placeholder = "Par exemple BIB-012"; F.append(champ("code", "Code de l’exemplaire", c)); }
+    if(type === "preter"){
+      const parCl = {}; S.eleves.forEach(e => (parCl[e.classe] = parCl[e.classe] || []).push({id: e.cl + "|" + e.el, label: e.nom + " · " + nomClasse(e.classe)}));
+      const groupes = Object.keys(parCl).sort((a, b) => a.localeCompare(b, "fr", {numeric: true})).map(g => ({groupe: nomClasse(g), items: parCl[g].sort((x, y) => x.label.localeCompare(y.label, "fr"))}));
+      const fil = entree("search"); fil.placeholder = "Filtrer par prénom"; fil.autocomplete = "off";
+      const sel = choix(groupes, "Choisir un élève");
+      fil.addEventListener("input", () => { const q = canon(fil.value); sel.querySelectorAll("option[value]:not([value=''])").forEach(o => { o.hidden = !!q && !canon(o.textContent).includes(q); }); const v = [...sel.options].filter(o => o.value && !o.hidden); if(v.length === 1) sel.value = v[0].value; });
+      const ech = entree("date", plusJours(aujourdhui(), 21)); ech.min = aujourdhui();
+      F.append(champ("ex", "Exemplaire", choix(stock(b.id).libres.map(x => ({id: x.id, label: x.code})))), champ("filtre", "Rechercher un élève", fil, false), champ("eleve", "Élève", sel), champ("echeance", "Retour prévu", ech));
+    }
+    if(type === "retour"){
+      const d = entree("date", aujourdhui()); d.min = p.sortie; d.max = aujourdhui();
+      F.append(champ("date", "Date du retour ou du constat", d), champ("issue", "État de l’exemplaire", choix([{id: "available", label: "Rendu en bon état"}, {id: "damaged", label: "Rendu abimé"}, {id: "lost", label: "Déclaré perdu"}])));
+    }
+    if(type === "etat"){
+      const s = stock(b.id);
+      const ex = S.exemplaires.filter(x => x.livre === b.id && !s.occ.has(x.id));
+      const w = choix(ex.map(x => ({id: x.id, label: x.code + " · " + ETATS[x.etat || "available"]}))), e = choix(Object.entries(ETATS).map(([id, label]) => ({id, label})));
+      const sync = () => { const x = ex.find(y => y.id === w.value); e.options[3].disabled = !x || !(aProbleme(x) || x.etat === "replaced"); e.value = x ? x.etat || "available" : "available"; };
+      w.addEventListener("change", sync); sync();
+      F.append(champ("ex", "Exemplaire", w), champ("etat", "État", e));
+    }
+    $("bib-dlg").showModal();
+  }
+  async function operer(corps, apres){
+    try {
+      const d = await appel("biblio-op", corps, true);
+      S = d; indexer(); preparerProf(); annonce(d.message || ""); if(apres) apres(d); afficher(); return true;
+    } catch(e){ if(e.status === 403) annonce("Session enseignant expirée : reconnectez-vous dans l’espace professeur.", true); throw e; }
+  }
+  $("bib-form").addEventListener("submit", async ev => {
+    ev.preventDefault(); if(!action) return;
+    const D = Object.fromEntries(new FormData(ev.currentTarget)), {type, b, p} = action, err = $("bib-err"), ok = $("bib-ok");
+    let corps;
+    if(type === "jeu") corps = {op: "jeu", jeu: {id: b ? b.id : "", title: D.title, category: D.category, players: D.players, location: D.location, pret: D.pret === "oui"}};
+    if(type === "exemplaire") corps = {op: "exemplaire", livre: b.id, code: D.code};
+    if(type === "preter"){ const [cl, elv] = String(D.eleve || "|").split("|"); corps = {op: "preter", livre: b.id, ex: D.ex, cl, el: elv, echeance: D.echeance}; }
+    if(type === "retour") corps = {op: "retour", pret: p.id, date: D.date, issue: D.issue};
+    if(type === "etat") corps = {op: "etat", ex: D.ex, etat: D.etat};
+    ok.disabled = true;
+    try { await operer(corps); $("bib-dlg").close(); }
+    catch(e){ err.textContent = e.message; err.hidden = false; }
+    finally { ok.disabled = false; }
+  });
+  $("bib-annuler").onclick = () => $("bib-dlg").close();
+  $("bib-ajout-jeu").onclick = () => ouvrir("jeu");
+
+  /* ---------- ajout d'un ouvrage par ISBN ---------- */
+  const LF = $("bib-livre-f"); let brouillon = null, recherche = 0;
+  const etatIsbn = t => { $("bib-isbn-etat").textContent = t || ""; };
+  function vider(){ recherche++; brouillon = null; LF.hidden = true; $("bib-isbn-b").disabled = false; etatIsbn(""); }
+  function apercu(){ const u = (brouillon && brouillon.image) || httpsOk(LF.elements.cover.value.trim()), i = $("bib-apercu"); i.hidden = !u; if(u) i.src = u; else i.removeAttribute("src"); }
+  function remplir(isbn, n){
+    brouillon = {isbn, url: n && n.url || "", image: ""}; LF.elements.isbn.value = isbn; $("bib-fichier").value = "";
+    ["title", "author", "publisher", "year", "pages", "series", "cover"].forEach(k => { LF.elements[k].value = n && n[k] || ""; });
+    $("bib-chasse").href = isbn ? "https://www.chasse-aux-livres.fr/search?query=" + isbn : "https://www.chasse-aux-livres.fr/recherche-par-isbn";
+    LF.hidden = false; apercu();
+  }
+  $("bib-ajout-livre").onclick = () => { vider(); $("bib-isbn").value = ""; $("bib-dlg-livre").showModal(); $("bib-isbn").focus(); };
+  $("bib-fermer").onclick = () => { vider(); $("bib-dlg-livre").close(); };
+  $("bib-isbn").addEventListener("input", vider);
+  $("bib-manuel").onclick = () => { if(!brouillon){ vider(); remplir(isbnNorm($("bib-isbn").value), null); } etatIsbn("Saisissez les informations dont vous disposez. Seul le titre est obligatoire."); LF.elements.title.focus(); };
+  $("bib-apercu").addEventListener("error", () => { $("bib-apercu").hidden = true; etatIsbn("Cette couverture ne s’affiche pas. Essayez une autre adresse ou importez le fichier image."); });
+  LF.addEventListener("change", ev => { if(ev.target.name === "cover" && brouillon){ brouillon.image = ""; $("bib-fichier").value = ""; apercu(); } });
+  $("bib-fichier").addEventListener("change", () => {
+    const f = $("bib-fichier").files[0], b = brouillon; if(!f || !b) return;
+    if(!/^image\/(jpeg|png|webp)$/.test(f.type) || f.size > 8e6){ $("bib-fichier").value = ""; etatIsbn("Choisissez une image JPEG, PNG ou WebP."); return; }
+    const u = URL.createObjectURL(f), img = new Image();
+    img.onload = () => {   /* réduite à 360 px de haut au plus, en JPEG : gardée avec la notice sur le serveur */
+      URL.revokeObjectURL(u);
+      if(img.naturalWidth < 40 || img.naturalHeight < 55){ etatIsbn("Cette image est trop petite."); return; }
+      const k = Math.min(1, 360 / img.naturalHeight), c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      if(b !== brouillon) return;
+      b.image = c.toDataURL("image/jpeg", .82); LF.elements.cover.value = ""; apercu(); etatIsbn("Couverture importée.");
+    };
+    img.onerror = () => { URL.revokeObjectURL(u); $("bib-fichier").value = ""; etatIsbn("Cette image ne peut pas être ouverte."); };
+    img.src = u;
+  });
+  $("bib-isbn-f").addEventListener("submit", async ev => {
+    ev.preventDefault(); vider();
+    const isbn = isbnNorm($("bib-isbn").value);
+    if(!isbn){ etatIsbn("Saisissez un ISBN-10 ou ISBN-13 valide (la clé de contrôle ne correspond pas)."); return; }
+    const deja = tousLivres().find(b => [b.isbn].concat(b.isbns || []).some(v => v && isbnNorm(v) === isbn));
+    if(deja){ etatIsbn("Cet ISBN figure déjà au catalogue · " + deja.title); return; }
+    const n0 = ++recherche; $("bib-isbn-b").disabled = true; etatIsbn("Recherche de la notice…");
+    try {
+      const n = await appel("biblio-isbn", {isbn}, true); if(n0 !== recherche) return;
+      if(n.deja){ etatIsbn("Cet ISBN figure déjà au catalogue · " + n.deja.title); return; }
+      remplir(isbn, n);
+      etatIsbn(n.indisponible ? "Recherche indisponible pour le moment. Vous pouvez saisir la notice ou relancer la recherche."
+        : (n.title ? "Notice trouvée. Vérifiez les informations de cette édition." : "Notice introuvable. Vous pouvez saisir les informations de cette édition.")
+        + (n.cover ? "" : " Si besoin, cherchez une couverture sur Chasse aux livres."));
+    } catch(e){ if(n0 !== recherche) return; remplir(isbn, null); etatIsbn(e.message + " Vous pouvez saisir la notice."); }
+    finally { if(n0 === recherche) $("bib-isbn-b").disabled = false; }
+  });
+  LF.addEventListener("submit", async ev => {
+    ev.preventDefault(); if(!brouillon) return;
+    const D = Object.fromEntries(new FormData(LF)), cov = brouillon.image || D.cover.trim();
+    if(D.cover.trim() && !brouillon.image && !httpsOk(D.cover.trim())){ etatIsbn("L’adresse de la couverture doit commencer par https://."); return; }
+    const isbn = isbnNorm(D.isbn);
+    try {
+      await operer({op: "livre", livre: {title: D.title, isbn: D.isbn, author: D.author, publisher: D.publisher, year: D.year, pages: D.pages, series: D.series, cover: cov, url: isbn && isbn === brouillon.isbn ? brouillon.url : ""}},
+        () => { $("bib-dispo").value = ""; $("bib-q").value = isbn || D.title; limite = 30; });
+      vider(); $("bib-dlg-livre").close();
+    } catch(e){ etatIsbn(e.message); }
+  });
+
+  /* ---------- navigation ---------- */
+  racine.querySelectorAll(".bib-vues [data-v]").forEach(b => b.addEventListener("click", () => { if(b.dataset.v === "jeux" || vue === "jeux") $("bib-dispo").value = ""; vue = b.dataset.v; $("bib-q").value = ""; limite = 30; annonce(""); afficher(); }));
+  racine.querySelectorAll("[data-d]").forEach(b => b.addEventListener("click", () => { dispo = b.dataset.d; racine.querySelectorAll("[data-d]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); afficher(); }));
+  $("bib-q").addEventListener("input", () => { limite = 30; afficher(); });
+  $("bib-dispo").addEventListener("change", () => { limite = 30; annonce(""); afficher(); });
+  $("bib-classe").addEventListener("change", afficher);
+  document.addEventListener("click", ev => { racine.querySelectorAll("details.bib-menu[open]").forEach(d => { if(!d.contains(ev.target)) d.open = false; }); });
+  $("bib-plus").addEventListener("click", () => { limite += 30; afficher(); });
+  charger();
+}
+window.BIBLIO = {monter, isbnNorm};
+})();

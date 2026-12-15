@@ -1450,6 +1450,23 @@ html.dys .rl-ch small,html.dys .rl-tag{font-size:.85rem}
 .rl-ed-save{position:sticky;bottom:0;background:var(--sheet);padding:10px 0;display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);margin-top:8px}
 @media (max-width:900px){.rl-ed{grid-template-columns:1fr}}
 
+/* « Mes lectures » (15/12/2026) : emprunts à la bibliothèque de la classe */
+.lec-alerte{display:block;border-color:#c8553d;background:color-mix(in srgb,#c8553d 9%,var(--sheet));text-decoration:none;color:inherit;margin-bottom:14px}
+.lec-alerte h3{margin:0 0 4px;color:#a3372f}
+.lec-alerte p{margin:0}
+.lec-tuiles{margin-bottom:14px}
+.lec-sec{margin-top:14px}
+.lec-sec h3{margin:0 0 10px}
+.lec-liste{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lec-l{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding-top:10px;border-top:1px solid var(--line)}
+.lec-l:first-child{border-top:0;padding-top:0}
+.lec-l p{margin:2px 0 0}
+.lec-couv{width:44px;height:62px;object-fit:contain;border-radius:4px;background:var(--line);display:grid;place-items:center;font-size:.7rem;font-weight:700}
+.lec-ret{color:#a3372f;font-weight:700}
+.lec-l.retard b{color:#a3372f}
+#compte-liens a.lec-pastille::after,.compte-b.lec-pastille::after{content:"";display:inline-block;width:8px;height:8px;margin-left:6px;border-radius:50%;background:#c8553d;vertical-align:middle}
+@media (prefers-color-scheme:dark){.lec-alerte h3,.lec-ret,.lec-l.retard b{color:#f0938a}}
+
 /* Espace professeur */
 /* en-tête : même disposition que le Laboratoire (onglets en pastilles, menu du compte au bout de la ligne), 23/11/2026 */
 #p-tabs[hidden],#p-compte[hidden]{display:none}

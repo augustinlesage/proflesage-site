@@ -1,0 +1,116 @@
+/* Bibliothèque de la classe (15/12/2026) : styles de la page d'accueil (variables --card, --line, --ink, --muted, --g = bleu de la rubrique Lecture) */
+.bib{--g:var(--c-bleu);--gris:color-mix(in srgb,var(--muted) 22%,var(--card));--rouge:#a3372f;--alerte-f:color-mix(in srgb,var(--sun) 30%,var(--card))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bib{--rouge:#f0938a}}
+:root[data-theme="dark"] .bib{--rouge:#f0938a}
+.bib .nowrap{white-space:nowrap}
+.bib h3,.bib h4{font-family:var(--f-titre);margin:0}
+.bib button,.bib input,.bib select{font:inherit;color:inherit}
+.bib-b,.bib-double>button,.bib-menu-l button{min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:.9rem;cursor:pointer}
+.bib-b:hover,.bib-double>button:not(:disabled):hover,.bib-menu-l button:hover{border-color:var(--g)}
+.bib .principal{background:var(--g);border-color:var(--g);color:var(--card)}
+.bib .principal:hover{filter:brightness(1.07)}
+.bib button:disabled{opacity:.55;cursor:default}
+.bib :focus-visible{outline:3px solid var(--g);outline-offset:2px}
+
+/* onglets enseignant : barre segmentée comme les sous-pages du site */
+.bib .onglets button{font-size:.88rem;color:var(--muted);padding:4px 13px;border-radius:999px;border:1px solid transparent;background:none;cursor:pointer}
+.bib .onglets button:hover{color:var(--ink)}
+.bib .onglets button[aria-current="page"],.bib .onglets button[aria-pressed="true"]{background:var(--card);border-color:var(--line);color:var(--ink);font-weight:600}
+.bib-nb{display:inline-block;min-width:1.4em;margin-left:3px;padding:0 5px;border-radius:999px;background:color-mix(in srgb,var(--g) 16%,transparent);font-size:.75rem;line-height:1.5;text-align:center}
+.bib-nb:empty{display:none}
+.bib-nb.alerte{background:var(--rouge);color:var(--card)}
+
+.bib-annonce,.bib-note{border-radius:12px;padding:10px 14px;margin:0 0 16px;background:color-mix(in srgb,var(--g) 9%,var(--card));border:1px solid var(--line)}
+.bib-annonce.alerte,.bib-note.alerte{background:var(--alerte-f);border-color:color-mix(in srgb,var(--sun) 70%,var(--line))}
+.bib-annonce strong{display:block;color:var(--rouge);font-family:var(--f-titre)}
+.bib-annonce p{margin:2px 0}
+.bib-annonce a{display:inline-block;margin-top:4px;font-weight:600}
+
+.bib-tete{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.bib-tete h3{font-size:1.2rem;color:var(--g);margin-right:auto}
+.bib-tete h3[hidden]+button{margin-left:auto}
+.bib-filtres{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:0 0 10px}
+.bib-filtres label,.bib-champs label{display:grid;gap:4px;min-width:0;font-size:.85rem;font-weight:600;color:var(--muted)}
+.bib-q{flex:1 1 260px}
+.bib-filtres input,.bib-filtres select,.bib-champs input:not([type=checkbox]),.bib-champs select,.bib-ligne input{width:100%;min-height:40px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:400;font-size:.95rem;color:var(--ink)}
+.bib-filtres .onglets{margin:0}
+.bib-compte{color:var(--muted);font-size:.85rem;margin:0 0 10px}
+
+/* grille */
+.bib-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,158px),1fr));gap:14px}
+.bib-livre{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:visible}
+.bib-couv{display:grid;place-items:center;height:170px;padding:10px;background:color-mix(in srgb,var(--g) 7%,var(--card));border-radius:13px 13px 0 0;text-decoration:none;position:relative;overflow:hidden}
+.bib-couv img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 4px rgb(0 0 0 / .18))}
+.bib-couv-vide,.bib-couv-jeu{font-size:.75rem;color:var(--muted);text-align:center}
+.bib-couv-jeu{font:700 .9rem var(--f-titre);color:var(--g)}
+.bib-det{display:flex;flex-direction:column;gap:5px;padding:10px 12px 12px;flex:1;overflow-wrap:anywhere}
+.bib-det .bib-double{margin-top:auto;padding-top:4px}
+.bib-det h4{font-size:.95rem;line-height:1.25}
+.bib-det p{margin:0;font-size:.82rem;color:var(--muted)}
+.bib-det .bib-stock{color:var(--ink);font-weight:600}
+.bib-livre.emprunte{background:var(--gris)}
+.bib-livre.emprunte .bib-couv::after{content:"";position:absolute;inset:0;background:rgb(56 58 64 / .35);pointer-events:none}
+.bib-livre.emprunte .bib-couv img{filter:grayscale(1)}
+.bib-livre.emprunte h4,.bib-tab tr.emprunte th{color:var(--muted)}
+.bib-cartouches{position:absolute;z-index:1;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:4px;pointer-events:none}
+.bib-cartouche{padding:2px 8px;border-radius:6px;background:#3e414a;color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.02em}
+.bib-cartouche.lost{background:#862f34}
+
+/* bouton double « Prêter ▾ » */
+.bib-double{position:relative;display:flex;min-width:0;margin-top:4px}
+.bib-double>button{flex:1;min-width:0;border-radius:999px 0 0 999px;padding-inline:10px}
+.bib-menu>summary{list-style:none;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-left:0;border-radius:0 999px 999px 0;background:var(--card);cursor:pointer}
+.bib-double>.principal+.bib-menu>summary{border-color:var(--g)}
+.bib-menu>summary::-webkit-details-marker{display:none}
+.bib-menu>summary svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bib-menu-l{position:absolute;z-index:6;right:0;top:calc(100% + 6px);min-width:210px;display:grid;gap:4px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgb(0 0 0 / .14)}
+.bib-menu-l button{border:0;border-radius:8px;text-align:left;font-weight:500}
+.bib-menu-l button:hover{background:color-mix(in srgb,var(--g) 10%,var(--card))}
+
+/* tableaux */
+.bib-tab-z{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.bib-tab{width:100%;border-collapse:collapse;font-size:.87rem;text-align:left}
+.bib-tab th,.bib-tab td{padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:middle}
+.bib-tab thead th{background:color-mix(in srgb,var(--g) 8%,var(--card));white-space:nowrap;font-weight:650}
+.bib-tab tbody tr:last-child>*{border-bottom:0}
+.bib-tab th[scope=row]{min-width:12rem;font-weight:600}
+.bib-tab th[scope=row] a{color:var(--ink)}
+.bib-tab tr.emprunte{background:var(--gris)}
+.bib-tab .bib-double{min-width:11rem}
+.bib-tab .bib-menu-l{z-index:8}
+.bib-hist tbody tr:nth-child(even){background:color-mix(in srgb,var(--line) 30%,transparent)}
+.bib-hist-o{display:flex;align-items:center;gap:9px}
+.bib-hist-o .bib-couv,.bib-pret .bib-couv{width:40px;height:56px;flex:none;padding:3px;border-radius:5px}
+.bib-hist-o .bib-couv-vide{font-size:.5rem;line-height:1.05}
+.bib-retard{color:var(--rouge);font-weight:650}
+
+/* prêts en cours, retards */
+.bib-pret{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.bib-pret .bib-couv{width:52px;height:72px}
+.bib-pret h4{font-size:1rem}
+.bib-pret p{margin:2px 0;font-size:.88rem}
+.bib-muet{color:var(--muted)}
+@media (max-width:600px){.bib-pret{grid-template-columns:46px minmax(0,1fr)}.bib-pret>button{grid-column:2;justify-self:start}}
+
+.bib-plus{margin-top:16px}
+.bib-credit{margin-top:22px;font-size:.8rem;color:var(--muted)}
+
+/* fenêtres */
+.bib-dlg{width:min(460px,calc(100% - 24px));max-height:calc(100vh - 32px);overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:20px 22px;font:16px/1.5 var(--f-texte)}
+.bib-dlg.large{width:min(620px,calc(100% - 24px))}
+.bib-dlg::backdrop{background:rgb(33 38 56 / .5)}
+.bib-dlg h3{font:700 1.15rem var(--f-titre);color:var(--c-bleu);margin:0 0 6px}
+.bib-dlg-sujet{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+.bib-champs{display:grid;gap:10px}
+.bib-dlg input,.bib-dlg select{font:inherit;color:var(--ink)}
+.bib-deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bib-case{display:flex!important;align-items:center;gap:8px;color:var(--ink)!important}
+.bib-err{color:var(--rouge);font-weight:600;margin:10px 0 0}
+.bib-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:1rem}
+.bib-ligne{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.bib-ligne label{display:grid;gap:4px;flex:1 1 220px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.bib-etat{min-height:1.4em;font-size:.9rem;margin:10px 0}
+.bib-livre-g{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+#bib-apercu{width:90px;max-height:130px;object-fit:contain;border-radius:4px;box-shadow:0 2px 6px rgb(0 0 0 / .2)}
+#bib-chasse{font-size:.88rem;color:var(--g)}
+@media (max-width:520px){.bib-livre-g{grid-template-columns:1fr}}
