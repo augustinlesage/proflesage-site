@@ -81,7 +81,7 @@ function lireJournal(string $cl, string $el): array {
 /* ligne du journal relue avec les bons types (audit 07/12/2026) : voir typer() */
 function evenementPropre(array $e): array {
   if (is_bool($e['ok'] ?? null)) $e['ok'] = (int) $e['ok']; /* événements « gamme » écrits avec ok booléen : gardés (08/12/2026) */
-  $e = typer(objA($e), ['ok', 'n', 'sec', 'tot', 'nb', 'best', 'score', 'total', 'lots', 'val'], ['ts', 't', 'id', 'date', 'mode', 'nom', 'etat', 'txt', 'q', 'cls', 'cle', 'quoi', 'valide']);
+  $e = typer(objA($e), ['ok', 'n', 'sec', 'tot', 'nb', 'best', 'score', 'total', 'lots', 'val', 'ia'], ['ts', 't', 'id', 'date', 'mode', 'nom', 'etat', 'txt', 'q', 'cls', 'cle', 'quoi', 'valide']);
   $e = typerNiv($e);
   if (isset($e['doms'])) { $d = typerDoms($e['doms']); $e['doms'] = is_array($d) ? array_filter($d, 'is_string') ?: new stdClass() : $d; }
   return $e;
@@ -271,7 +271,7 @@ function typerLabo(array $l): array {
     foreach (['diag', 'sortie'] as $k) if (array_key_exists($k, $p)) $p[$k] = typerCarte($p[$k], function ($s) { $s = typer($s, ['score', 'total', 'ok', 'n'], ['date']);
       if (isset($s['ver'])) $s['ver'] = is_array($s['ver']) ? array_map(fn($v) => $v ? 1 : 0, array_values($s['ver'])) : []; return $s; });
     if (array_key_exists('err', $p)) $p['err'] = typerCarte($p['err'], fn($s) => typer($s, ['n'], ['d', 'ex']));
-    if (array_key_exists('textes', $p)) $p['textes'] = typerCarte($p['textes'], function ($s) { $s = typer($s, [], ['t', 'q', 'd']); if (isset($s['c'])) { $s['c'] = array_values(array_unique(array_filter(array_map('intval', is_array($s['c']) ? array_slice($s['c'], 0, 20) : []), fn($i) => $i >= 0 && $i < 20))); } return $s; });
+    if (array_key_exists('textes', $p)) $p['textes'] = typerCarte($p['textes'], function ($s) { $s = typer($s, ['ia'], ['t', 'q', 'd']); if (isset($s['c'])) { $s['c'] = array_values(array_unique(array_filter(array_map('intval', is_array($s['c']) ? array_slice($s['c'], 0, 20) : []), fn($i) => $i >= 0 && $i < 20))); } return $s; });
     foreach (['chrono', 'temps'] as $k) if (array_key_exists($k, $p)) $p[$k] = typerNombres($p[$k]);
     if (array_key_exists('diagH', $p)) $p['diagH'] = typerListe($p['diagH'], fn($h) => typer($h, ['ok', 'n'], ['pid', 'k', 'date']));
     if (array_key_exists('encours', $p)) $p['encours'] = typerCarte($p['encours'], function ($e) { /* progression en cours (07/12/2026) */
@@ -433,7 +433,7 @@ function differences(array $avant, array $apres, string $ts): array {
   /* lot C (29/11/2026) : explications écrites en défi (« J’explique »), 500 caractères au plus, lues par l’enseignant dans le journal */
   $xa = objA((($avant['labo'] ?? [])['parcours'] ?? [])['textes'] ?? []); $xb = objA((($apres['labo'] ?? [])['parcours'] ?? [])['textes'] ?? []);
   $sansC = fn($s) => is_array($s) ? array_diff_key($s, ['c' => 1]) : $s; /* cocher un critère n'est pas un nouvel envoi (09/12/2026) */
-  foreach ($xb as $k => $s) if (is_array($s) && json_encode($sansC($s)) !== json_encode($sansC($xa[$k] ?? null))) $ev[] = ['ts' => $ts, 't' => 'explique', 'id' => (string) $k, 'txt' => mb_substr((string) ($s['t'] ?? ''), 0, 500), 'q' => mb_substr((string) ($s['q'] ?? ''), 0, 140)];
+  foreach ($xb as $k => $s) if (is_array($s) && json_encode($sansC($s)) !== json_encode($sansC($xa[$k] ?? null))) $ev[] = ['ts' => $ts, 't' => 'explique', 'id' => (string) $k, 'txt' => mb_substr((string) ($s['t'] ?? ''), 0, 500), 'q' => mb_substr((string) ($s['q'] ?? ''), 0, 140)] + (!empty($s['ia']) ? ['ia' => (int) $s['ia']] : []); /* gamme qui semble venir de l'IA (15/12/2026) */
   /* mots nouveaux (10/12/2026) : un passage sur la page */
   $va = objA((($avant['labo'] ?? [])['mots'] ?? [])['vis'] ?? []); $vb = objA((($apres['labo'] ?? [])['mots'] ?? [])['vis'] ?? []);
   foreach ($vb as $k => $n) if (preg_match('/^\d{4}-\d\d-\d\d$/', (string) $k) && (float) $n > (float) ($va[$k] ?? 0)) $ev[] = ['ts' => $ts, 't' => 'visite', 'id' => 'mots', 'jour' => (string) $k, 'n' => (int) $n];

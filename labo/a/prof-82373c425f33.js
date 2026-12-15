@@ -1941,7 +1941,7 @@ const LABO_TDB = (function () {
     for (const e of J) { const gi = e.t === 'explique' && gammeId(e.id); if (gi) GM[gi] = Object.assign({}, e, { id: gi, idT: e.id }); }
     const TX = (((x.etat || {}).labo || {}).parcours || {}).textes || {};
     const GMOT = x.gammesMot || {};
-    const gammes = Object.values(GM).map(e => ({ id: e.id, txt: e.txt || '', q: e.q || '', ts: e.ts, valide: GV[e.id] || null, mot: GMOT[e.id] || null, c: Array.isArray((TX[e.idT] || {}).c) ? TX[e.idT].c : [] }));
+    const gammes = Object.values(GM).map(e => ({ id: e.id, txt: e.txt || '', q: e.q || '', ts: e.ts, ia: e.ia || 0, valide: GV[e.id] || null, mot: GMOT[e.id] || null, c: Array.isArray((TX[e.idT] || {}).c) ? TX[e.idT].c : [] }));
     /* une gamme « à reprendre » sort de « à valider » tant que l'élève ne l'a pas renvoyée (Augustin, 09/12/2026) */
     gammes.forEach(g => { g.rep = aReprendre(g); });
     const gammesAV = gammes.filter(g => !g.valide && !g.rep);
@@ -2168,7 +2168,7 @@ ${seuls.length ? `<ul class="tb-envois">${seuls.map(([id, f]) => `<li><span><b>$
     const m = g.mot, rep = aReprendre(g);
     const corrOK = !!(m && m.c && (m.o || '') === (g.txt || ''));
     const etat = g.valide ? `<span class="tb-g-etat ok">Validée le ${esc(g.valide)}</span>` : rep ? '<span class="tb-g-etat rep">À reprendre</span>' : '<span class="tb-g-etat av">À valider</span>';
-    return `<li class="tb-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}"><div class="tb-g-h">${avecNom === false ? '' : `<a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · `}${etapeNomH(g.id)} <span class="small muted">· ${g.ts ? quand(new Date(g.ts)) : ''}</span> ${etat}</div>
+    return `<li class="tb-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}"><div class="tb-g-h">${avecNom === false ? '' : `<a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · `}${etapeNomH(g.id)} <span class="small muted">· ${g.ts ? quand(new Date(g.ts)) : ''}</span> ${etat}${g.ia ? ' <span class="tb-g-etat ia" title="Texte collé depuis une autre page ou tournures typiques d’une IA. L’élève a reçu l’alerte et a confirmé ne pas s’être servi de l’IA.">IA probable</span> <span class="small muted">(l’élève affirme ne pas s’en être servi)</span>' : ''}</div>
 ${gammeConsigne(g)}${corrOK ? `<div class="tb-g-txt rv">${diffHTML(m.o, m.c)}</div><p class="tb-g-rvl">Ta correction ${RV_LEG}</p>` : `<div class="tb-g-txt">${esc(g.txt) || '<i class="muted">(texte vide)</i>'}</div>${m && m.c ? '<p class="small muted">L’élève a renvoyé sa gamme après ta correction : elle porte sur la version précédente.</p>' : ''}`}
 ${m && (m.t || m.r) ? `<p class="tb-g-mot"><b>Ton mot${m.d ? ' du ' + esc(m.d) : ''}${NB}:</b> ${esc(m.t || '')}${m.r ? ' <span class="small muted">(gamme à reprendre)</span>' : ''}</p>` : ''}
 <div class="row tb-g-b">${g.valide ? `<button class="btn ghost small" type="button" data-x="valider-gamme" data-retirer="1" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Retirer la validation</button>` : `<button class="btn small" type="button" data-x="valider-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Valider</button>`}<button class="btn ghost small" type="button" data-x="corr-ouvrir">${corrOK ? 'Modifier ma correction' : 'Corriger le texte'}</button><button class="btn ghost small" type="button" data-x="gamme-mot-ouvrir">${m && m.t ? 'Modifier mon mot' : 'Écrire un mot à l’élève'}</button></div>
@@ -2359,7 +2359,7 @@ ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q &
       return `${c ? `Approfondissement${pn ? ' · ' + esc(pn) : ''}${NB}: série ${c[1] === 'c' ? 'de consolidation' : 'défi'} de l’étape ${et}` : `${esc(pn || 'Parcours')}${NB}: étape ${et} ${e.done ? 'terminée' : 'commencée'}`}${sc || e.sec ? ` (${[sc, e.sec ? duree(e.sec) : ''].filter(Boolean).join(', ')})` : ''}`; }
     if (e.t === 'diagnostic') return `${esc(parcoursNom(e.id) || 'Parcours')}${NB}: diagnostic d’entrée fait`;
     if (e.t === 'reflexe') return `${esc(parcoursNom(e.id) || 'Parcours')}${NB}: série Réflexe de l’étape «${NNB}${etapeNomH(e.id)}${NNB}» (${e.ok}/10 en ${e.sec}${NNB}s, nouveau meilleur score)`;
-    if (e.t === 'explique') return `${/:w\d/.test(e.id || '') ? 'Gamme d’écriture' : 'J’explique'}${NB}: ${e.q ? `<i>${esc(e.q)}</i> ` : ''}<span class="tb-expl">«${NNB}${esc(e.txt || '')}${NNB}»</span>`;
+    if (e.t === 'explique') return `${/:w\d/.test(e.id || '') ? 'Gamme d’écriture' : 'J’explique'}${e.ia ? ' <span class="tb-g-etat ia">IA probable</span>' : ''}${NB}: ${e.q ? `<i>${esc(e.q)}</i> ` : ''}<span class="tb-expl">«${NNB}${esc(e.txt || '')}${NNB}»</span>`;
     if (e.t === 'gamme') return e.ok ? 'Gamme d’écriture validée par le professeur' : 'Validation de la gamme d’écriture retirée';
     if (e.t === 'ceinture-refus') { const c = ceintureDe(e.id), ec = (ECH.find(z => z[0] === c.ech) || [, c.ech])[1]; return `Ceinture ${esc(ec)} ${esc(c.nom)} supprimée par le professeur${e.date ? ` (passage du ${esc(e.date)}${e.score != null ? `, ${e.score}/${e.total}` : ''})` : ''}`; }
     if (e.t === 'gamme-corr') return e.ok ? 'Gamme d’écriture corrigée par le professeur (mode révision)' : 'Correction de la gamme d’écriture effacée';

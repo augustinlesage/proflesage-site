@@ -35362,14 +35362,20 @@ const LABO = (function () {
       ta.value = (avant + v.slice(f)).slice(0, 500); ta.focus(); ta.setSelectionRange(pos, pos);
       ta.dispatchEvent(new Event('input', { bubbles: true })); return;
     }
-    if (a === 'ex-env') {
+    /* alerte IA : « Revoir mon texte » rend la main sur le texte ; « Je confirme… » envoie la gamme, marquée pour le professeur (Augustin, 15/12/2026) */
+    if (a === 'ia-revoir') { const ta = item.querySelector('.ex-txt'); item.querySelector('.fb').hidden = true; ta.focus(); return; }
+    if (a === 'ex-env' || a === 'ia-confirme') {
       const ta = item.querySelector('.ex-txt'), txt = ta.value.replace(/\s+/g, ' ').trim().slice(0, 500);
       if (txt.length < 15) { fb(item, false, x.gamme ? 'Écris au moins une phrase complète.' : `Écris au moins une phrase complète${NB}: la manipulation, ce que devient la phrase, ta conclusion.`); ta.focus(); return; }
-      P.textes = P.textes || {}; P.textes[exCle(k)] = { t: txt, d: today(), q: plain(x.p).slice(0, 140) }; save();
+      /* gamme qui semble venir de l'IA (15/12/2026) : premier envoi bloqué avec l'alerte ; renvoyée telle quelle, elle part marquée pour le professeur */
+      const ia = x.gamme ? iaIndice(txt, ta) : 0;
+      if (ia && a === 'ex-env') { fb(item, false, IA_ALERTE + `<div class="row ia-choix"><button type="button" class="btn small" data-x="ia-revoir">Revoir mon texte</button><button type="button" class="btn ghost small" data-x="ia-confirme">Je confirme ne pas m’être servi de l’IA</button></div>`); item.querySelector('.fb').classList.add('ia-alerte'); return; }
+      P.textes = P.textes || {}; P.textes[exCle(k)] = Object.assign({ t: txt, d: today(), q: plain(x.p).slice(0, 140) }, ia ? { ia } : {}); save();
       ta.disabled = true; item.querySelectorAll('[data-x="ex-cr"]').forEach(c => { c.disabled = true; }); item.querySelector('.ex-cpt').textContent = 'Envoyé le ' + today();
-      b.outerHTML = '<button type="button" class="btn ghost small" data-x="ex-modif">Modifier</button>';
+      const envB = item.querySelector('[data-x="ex-env"]'); if (envB) envB.outerHTML = '<button type="button" class="btn ghost small" data-x="ex-modif">Modifier</button>';
       item.querySelector('.ex-auto').hidden = false;
-      fb(item, true, x.gamme ? `<strong>Envoyé.</strong> Ton professeur lira ta production. Relis-la avec la liste ci-dessus. Un exemple${NB}: ${x.x || ''}` : `<strong>Envoyé.</strong> Ton professeur lira ton explication. Relis-la avec la liste ci-dessus, puis compare${NB}: ${x.x || ''}`);
+      if (ia) fb(item, true, `<strong>Envoyé.</strong> Ton professeur lira ta production. Relis-la avec la liste ci-dessus.`);
+      else fb(item, true, x.gamme ? `<strong>Envoyé.</strong> Ton professeur lira ta production. Relis-la avec la liste ci-dessus. Un exemple${NB}: ${x.x || ''}` : `<strong>Envoyé.</strong> Ton professeur lira ton explication. Relis-la avec la liste ci-dessus, puis compare${NB}: ${x.x || ''}`);
       noter(t, k, true);
     }
     if (a === 'ex-crit') { const tx = (P.textes || {})[exCle(k)]; if (!tx) return; tx.c = [...item.querySelectorAll('[data-x="ex-crit"]')].filter(c => c.checked).map(c => +c.dataset.i); save(); return; }
@@ -35416,6 +35422,26 @@ const LABO = (function () {
     triD = null;
   };
   document.addEventListener('pointerup', finTri); document.addEventListener('pointercancel', finTri);
+  /* repérage de l'IA dans les gammes d'écriture (15/12/2026, Augustin) : texte collé (hors texte de la page) ou tournures typiques d'une IA */
+  const IA_ALERTE = `<strong>Attention${NB}: l’utilisation de l’IA n’est pas autorisée et ne vous fera pas progresser.</strong>`;
+  const iaNorm = v => String(v || '').toLowerCase().replace(/[’ʼ]/g, "'").replace(/[\s\u00a0\u202f]+/g, ' ').trim();
+  function iaIndice(txt, ta) {
+    let sc = 0;
+    const T = iaNorm(txt), page = iaNorm((document.getElementById('vue') || document.body).textContent);
+    /* texte collé ou glissé, encore présent dans la gamme, et qui ne vient pas de la page (texte du module, consigne) */
+    const colle = (ta._colles || []).map(iaNorm).filter(c => c.length >= 25 && !page.includes(c.slice(0, 60)) && T.includes(c.slice(0, 25))).reduce((n, c) => n + c.length, 0);
+    if (colle >= 40 && colle >= T.length * 0.4) sc += 2;
+    /* mise en forme et formules d'assistant */
+    if (/\*\*|(^|\n)\s*#{1,4} |(^|\n)\s*[-*•] \S/.test(ta.value)) sc += 2;
+    if (/(^|[^a-zà-ÿ])(en tant qu'(ia|intelligence artificielle|assistant)|chat ?gpt|copilot|voici (une?|ma|ta|votre|le|la) (texte|production|proposition|version|exemple|r[ée]daction|paragraphe|gamme)|j'esp[èe]re que (cela|ça|ce texte) (t'|vous |te |)(aide|convient|pla[iî]t)|n'h[ée]site(z)? pas [àa]|bien s[ûu]r ?! (voici|je)|as an ai|here is|here's)/.test(T)) sc += 2;
+    if (/—/.test(txt)) sc += 1;
+    if (/\u202f/.test(ta.value)) sc += 1;
+    if (/[\u{1F300}-\u{1FAFF}\u2705\u2728]/u.test(txt)) sc += 1;
+    return sc >= 2 ? sc : 0;
+  }
+  const iaColle = (ta, v) => { if (v) { ta._colles = (ta._colles || []).concat(String(v)).slice(-20); } };
+  document.addEventListener('paste', ev => { const ta = ev.target; if (ta && ta.classList && ta.classList.contains('ex-txt')) iaColle(ta, ev.clipboardData && ev.clipboardData.getData('text')); });
+  document.addEventListener('drop', ev => { const ta = ev.target; if (ta && ta.classList && ta.classList.contains('ex-txt')) iaColle(ta, ev.dataTransfer && ev.dataTransfer.getData('text')); });
   document.addEventListener('input', ev => { if (ev.target.classList && ev.target.classList.contains('ex-txt')) { const c = ev.target.closest('.item').querySelector('.ex-cpt'); if (c) c.textContent = ev.target.value.length + ' / 500'; } });
   document.addEventListener('keydown', ev => {
     const rf = document.getElementById('rf');
@@ -37472,7 +37498,7 @@ const LABO_TDB = (function () {
     for (const e of J) { const gi = e.t === 'explique' && gammeId(e.id); if (gi) GM[gi] = Object.assign({}, e, { id: gi, idT: e.id }); }
     const TX = (((x.etat || {}).labo || {}).parcours || {}).textes || {};
     const GMOT = x.gammesMot || {};
-    const gammes = Object.values(GM).map(e => ({ id: e.id, txt: e.txt || '', q: e.q || '', ts: e.ts, valide: GV[e.id] || null, mot: GMOT[e.id] || null, c: Array.isArray((TX[e.idT] || {}).c) ? TX[e.idT].c : [] }));
+    const gammes = Object.values(GM).map(e => ({ id: e.id, txt: e.txt || '', q: e.q || '', ts: e.ts, ia: e.ia || 0, valide: GV[e.id] || null, mot: GMOT[e.id] || null, c: Array.isArray((TX[e.idT] || {}).c) ? TX[e.idT].c : [] }));
     /* une gamme « à reprendre » sort de « à valider » tant que l'élève ne l'a pas renvoyée (Augustin, 09/12/2026) */
     gammes.forEach(g => { g.rep = aReprendre(g); });
     const gammesAV = gammes.filter(g => !g.valide && !g.rep);
@@ -37699,7 +37725,7 @@ ${seuls.length ? `<ul class="tb-envois">${seuls.map(([id, f]) => `<li><span><b>$
     const m = g.mot, rep = aReprendre(g);
     const corrOK = !!(m && m.c && (m.o || '') === (g.txt || ''));
     const etat = g.valide ? `<span class="tb-g-etat ok">Validée le ${esc(g.valide)}</span>` : rep ? '<span class="tb-g-etat rep">À reprendre</span>' : '<span class="tb-g-etat av">À valider</span>';
-    return `<li class="tb-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}"><div class="tb-g-h">${avecNom === false ? '' : `<a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · `}${etapeNomH(g.id)} <span class="small muted">· ${g.ts ? quand(new Date(g.ts)) : ''}</span> ${etat}</div>
+    return `<li class="tb-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}"><div class="tb-g-h">${avecNom === false ? '' : `<a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · `}${etapeNomH(g.id)} <span class="small muted">· ${g.ts ? quand(new Date(g.ts)) : ''}</span> ${etat}${g.ia ? ' <span class="tb-g-etat ia" title="Texte collé depuis une autre page ou tournures typiques d’une IA. L’élève a reçu l’alerte et a confirmé ne pas s’être servi de l’IA.">IA probable</span> <span class="small muted">(l’élève affirme ne pas s’en être servi)</span>' : ''}</div>
 ${gammeConsigne(g)}${corrOK ? `<div class="tb-g-txt rv">${diffHTML(m.o, m.c)}</div><p class="tb-g-rvl">Ta correction ${RV_LEG}</p>` : `<div class="tb-g-txt">${esc(g.txt) || '<i class="muted">(texte vide)</i>'}</div>${m && m.c ? '<p class="small muted">L’élève a renvoyé sa gamme après ta correction : elle porte sur la version précédente.</p>' : ''}`}
 ${m && (m.t || m.r) ? `<p class="tb-g-mot"><b>Ton mot${m.d ? ' du ' + esc(m.d) : ''}${NB}:</b> ${esc(m.t || '')}${m.r ? ' <span class="small muted">(gamme à reprendre)</span>' : ''}</p>` : ''}
 <div class="row tb-g-b">${g.valide ? `<button class="btn ghost small" type="button" data-x="valider-gamme" data-retirer="1" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Retirer la validation</button>` : `<button class="btn small" type="button" data-x="valider-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Valider</button>`}<button class="btn ghost small" type="button" data-x="corr-ouvrir">${corrOK ? 'Modifier ma correction' : 'Corriger le texte'}</button><button class="btn ghost small" type="button" data-x="gamme-mot-ouvrir">${m && m.t ? 'Modifier mon mot' : 'Écrire un mot à l’élève'}</button></div>
@@ -37890,7 +37916,7 @@ ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q &
       return `${c ? `Approfondissement${pn ? ' · ' + esc(pn) : ''}${NB}: série ${c[1] === 'c' ? 'de consolidation' : 'défi'} de l’étape ${et}` : `${esc(pn || 'Parcours')}${NB}: étape ${et} ${e.done ? 'terminée' : 'commencée'}`}${sc || e.sec ? ` (${[sc, e.sec ? duree(e.sec) : ''].filter(Boolean).join(', ')})` : ''}`; }
     if (e.t === 'diagnostic') return `${esc(parcoursNom(e.id) || 'Parcours')}${NB}: diagnostic d’entrée fait`;
     if (e.t === 'reflexe') return `${esc(parcoursNom(e.id) || 'Parcours')}${NB}: série Réflexe de l’étape «${NNB}${etapeNomH(e.id)}${NNB}» (${e.ok}/10 en ${e.sec}${NNB}s, nouveau meilleur score)`;
-    if (e.t === 'explique') return `${/:w\d/.test(e.id || '') ? 'Gamme d’écriture' : 'J’explique'}${NB}: ${e.q ? `<i>${esc(e.q)}</i> ` : ''}<span class="tb-expl">«${NNB}${esc(e.txt || '')}${NNB}»</span>`;
+    if (e.t === 'explique') return `${/:w\d/.test(e.id || '') ? 'Gamme d’écriture' : 'J’explique'}${e.ia ? ' <span class="tb-g-etat ia">IA probable</span>' : ''}${NB}: ${e.q ? `<i>${esc(e.q)}</i> ` : ''}<span class="tb-expl">«${NNB}${esc(e.txt || '')}${NNB}»</span>`;
     if (e.t === 'gamme') return e.ok ? 'Gamme d’écriture validée par le professeur' : 'Validation de la gamme d’écriture retirée';
     if (e.t === 'ceinture-refus') { const c = ceintureDe(e.id), ec = (ECH.find(z => z[0] === c.ech) || [, c.ech])[1]; return `Ceinture ${esc(ec)} ${esc(c.nom)} supprimée par le professeur${e.date ? ` (passage du ${esc(e.date)}${e.score != null ? `, ${e.score}/${e.total}` : ''})` : ''}`; }
     if (e.t === 'gamme-corr') return e.ok ? 'Gamme d’écriture corrigée par le professeur (mode révision)' : 'Correction de la gamme d’écriture effacée';
