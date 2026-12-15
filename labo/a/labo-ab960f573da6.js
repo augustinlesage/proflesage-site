@@ -9712,6 +9712,390 @@ NPARC.n0 = {
 })();
 
 ;
+/* ====================================================================
+   Atelier d’ouverture « Les gestes du grammairien », en tête de chaque parcours (Augustin, 15/12/2026 : « propose un atelier sur
+   tous les gestes du grammairien en début de chaque parcours : inspiré des ateliers de manuels Magnard. L’atelier donne un badge. »).
+   Modèle : l’atelier d’ouverture des manuels Magnard (Jardin des lettres, 2016) : un texte d’auteur, une partie par geste,
+   « Qu’avons-nous découvert ? », « À vous de jouer ». Consignes, phrases et exercices écrits pour le Laboratoire (aucun repris).
+   Gestes : ceux du programme du cycle 3 (BO n° 16, 2025 : déplacement, suppression, substitution, addition, encadrement),
+   précédés de « Observer » (prendre des indices) et suivis de « Transformer » (temps, personne, nombre, voix).
+   Textes : extraits d’auteurs du domaine public, orthographe rectifiée (1990).
+   GESTES[pid] = { titre, pitch, intro, duree, texte: { titre, html, source }, gestes: [{ id, t, verbe, cours, fais, trouve, exos: [exo] }],
+                   bilan, jeu: [exo], finMsg } ; exo : même format que les étapes (parcours2.js). Le socle du cycle 3 (n0) reprend la 6ᵉ.
+   Rendu et suivi : parcours2.js (gestes, gestesFin) ; badge « Grammairien » : serveur/badges.js et php/api.php (lp-gestes).
+   ==================================================================== */
+window.GESTES = (function () {
+  const TITRE = 'Les gestes du grammairien';
+  const BILAN = 'Le grammairien ne devine pas : il <em class="fx">essaie un geste</em>, relit la phrase obtenue et juge si elle reste correcte et garde son sens. Chaque geste répond à une question. Tu les referas à chaque étape du parcours.';
+  const RELIER = 'Relie chaque transformation au geste du grammairien qui la produit. Touche une phrase, puis un geste.';
+  const LABELS = ['Encadrer', 'Supprimer', 'Transformer', 'Remplacer', 'Ajouter', 'Déplacer'];
+  /* tableau « Qu’ai-je découvert ? » : ce que je fais, ce que le geste permet de trouver (par niveau, ce qui change) */
+  const FAIS = {
+    observer: 'Je repère les terminaisons, les petits mots qui renvoient à un autre, la ponctuation.',
+    supprimer: 'J’efface un groupe, puis je relis la phrase.',
+    deplacer: 'Je mets un groupe en tête ou en fin de phrase.',
+    remplacer: 'Je mets un mot ou un groupe à la place d’un autre (un pronom, un autre déterminant…).',
+    ajouter: 'J’ajoute un mot (<i>très</i>) ou un groupe (où ? quand ? comment ?).',
+    encadrer: 'J’entoure le verbe par <i>ne… pas</i>, le sujet par <i>c’est… qui</i>.',
+    transformer: 'Je change le temps, la personne, le nombre, et j’observe ce qui change avec.'
+  };
+  const MP = 'Touche un groupe, puis essaie de le supprimer ou de le déplacer. Juge chaque phrase obtenue, puis réponds à la question.';
+  const geste = (id, t, verbe, cours, trouve, exos) => ({ id, t, verbe, cours, fais: FAIS[id], trouve, exos });
+
+  /* ------------------------------ 6ᵉ : Alphonse Daudet ------------------------------ */
+  const n6 = {
+    titre: TITRE, duree: 'Environ 25 minutes',
+    pitch: 'Avant le diagnostic, découvre les sept gestes que tu referas dans tout le parcours : observer, supprimer, déplacer, remplacer, ajouter, encadrer, transformer.',
+    intro: 'Un grammairien observe la langue comme un savant : il fait des essais sur les phrases, compare, puis en tire une règle. Dans cet atelier, tu fais ses gestes sur le début d’un conte d’Alphonse Daudet.',
+    texte: { titre: 'La chèvre de M. Seguin',
+      html: '<p>M. Seguin n’avait jamais eu de bonheur avec ses chèvres.</p><p>Il les perdait toutes de la même façon : un beau matin, elles cassaient leur corde, s’en allaient dans la montagne, et là-haut le loup les mangeait. Ni les caresses de leur maitre, ni la peur du loup, rien ne les retenait.</p><p>[…] M. Seguin avait derrière sa maison un clos entouré d’aubépines. C’est là qu’il mit sa nouvelle pensionnaire. Il l’attacha à un pieu, au plus bel endroit du pré, en ayant soin de lui laisser beaucoup de corde, et de temps en temps il venait voir si elle était bien. La chèvre se trouvait très heureuse et broutait l’herbe de si bon cœur que M. Seguin était ravi.</p>',
+      source: 'Alphonse Daudet, « La chèvre de M. Seguin », <i>Lettres de mon moulin</i> (1869). Orthographe rectifiée.' },
+    gestes: [
+      geste('observer', 'Observer', 'Je prends des indices',
+        '<p>Avant de manipuler, le grammairien <em class="fx">observe</em> : les terminaisons des verbes, les petits mots qui renvoient à quelqu’un (<i>il</i>, <i>les</i>, <i>leur</i>), la ponctuation. Ces indices disent qui fait quoi.</p>',
+        'qui fait l’action, de qui on parle, combien ils sont.', [
+        { kind: 'choice', titre: 'Qui fait quoi ?', items: [
+          ['Dans <i>Il les perdait toutes de la même façon.</i>, qui désigne le pronom <i>il</i> ?', 'M. Seguin', 'Le texte commence par <i>M. Seguin</i> : le pronom <i>il</i> le reprend.', ['M. Seguin', 'le loup', 'le maitre des chèvres du voisin']],
+          ['Dans <i>un beau matin, elles cassaient leur corde</i>, quel indice montre que les chèvres sont plusieurs ?', 'la terminaison <i>-aient</i> de <i>cassaient</i>', 'Le verbe se termine par <i>-aient</i> : son sujet est au pluriel. Le pronom <i>elles</i> le dit aussi.', ['la terminaison <i>-aient</i> de <i>cassaient</i>', 'le nom <i>matin</i>', 'la virgule']]
+        ] }]),
+      geste('supprimer', 'Supprimer', 'J’efface un groupe de mots',
+        '<p>J’efface un groupe, puis je relis. Si la phrase reste correcte et garde son sens principal, le groupe <em class="fx">n’est pas indispensable</em>. Ce qui reste est le noyau de la phrase.</p><p><i>M. Seguin n’avait jamais eu de bonheur avec ses chèvres.</i> → <i>M. Seguin n’avait jamais eu de bonheur.</i></p>',
+        'les groupes indispensables (sujet, verbe, complément du verbe) et ceux qu’on peut enlever.', [
+        { kind: 'manipuler', titre: 'Effacer pour trouver l’essentiel', items: [
+          { consigne: MP, g: [{ t: 'Un beau matin', cc: true, s: 'Elles cassaient leur corde.', d: 'Elles cassaient leur corde un beau matin.' }, { t: 'elles', s: ['Un beau matin, cassaient leur corde.', false] }, { t: 'cassaient', s: ['Un beau matin, elles leur corde.', false] }, { t: 'leur corde', s: ['Un beau matin, elles cassaient.', false] }], v: 2,
+            q: 'Quel groupe peut-on effacer sans abimer la phrase ?', r: 'Un beau matin', x: '<i>Elles cassaient leur corde.</i> La phrase reste correcte : <i>un beau matin</i> dit quand, il <em class="fx">s’efface</em>. Sans <i>leur corde</i>, on ne sait plus ce qu’elles cassaient.' }] },
+        { kind: 'choice', titre: 'Réduire la phrase', items: [
+          ['Réduis la phrase au minimum : <i>M. Seguin avait derrière sa maison un clos entouré d’aubépines.</i>', 'M. Seguin avait un clos.', 'On efface <i>derrière sa maison</i> (où ?) et <i>entouré d’aubépines</i>, qui précise le nom <i>clos</i>. Le noyau reste : sujet, verbe, complément du verbe.', ['M. Seguin avait un clos.', 'M. Seguin avait derrière sa maison.', 'Avait un clos entouré d’aubépines.']]
+        ] }]),
+      geste('deplacer', 'Déplacer', 'Je change un groupe de place',
+        '<p>Je déplace un groupe en tête ou en fin de phrase. S’il <em class="fx">bouge sans changer le sens</em>, c’est souvent un complément circonstanciel : il dit où, quand, comment. Le sujet et le complément du verbe, eux, gardent leur place.</p><p><i>De temps en temps, il venait voir si elle était bien.</i> → <i>Il venait voir de temps en temps si elle était bien.</i></p>',
+        'les compléments circonstanciels (où ? quand ? comment ?).', [
+        { kind: 'manipuler', titre: 'Changer de place', items: [
+          { consigne: MP, g: [{ t: 'Là-haut', cc: true, s: 'Le loup les mangeait.', d: 'Le loup les mangeait là-haut.' }, { t: 'le loup', d: ['Là-haut, les mangeait le loup.', false] }, { t: 'les mangeait', d: ['Les mangeait, là-haut, le loup.', false] }], v: 2,
+            q: 'Quel groupe peut changer de place sans changer le sens ?', r: 'Là-haut', x: '<i>Le loup les mangeait là-haut.</i> <i>Là-haut</i> dit où : il <em class="fx">se déplace</em>, c’est un complément circonstanciel de lieu.' }] },
+        { kind: 'choice', titre: 'En tête de phrase', items: [
+          ['Dans <i>Il l’attacha à un pieu, au plus bel endroit du pré.</i>, quel groupe peut aller en tête de phrase ?', 'au plus bel endroit du pré', '<i>Au plus bel endroit du pré, il l’attacha à un pieu.</i> Le sens ne change pas : c’est un complément circonstanciel de lieu.', ['au plus bel endroit du pré', 'il', 'l’attacha']]
+        ] }]),
+      geste('remplacer', 'Remplacer', 'Je mets un mot à la place d’un autre',
+        '<p>Je remplace un mot ou un groupe par un autre <em class="fx">qui joue le même rôle</em> : un groupe nominal par un pronom, un déterminant par un autre. Si la phrase reste correcte, les deux sont de la même classe ou ont la même fonction.</p><p><i>La chèvre broutait l’herbe.</i> → <i>Elle broutait l’herbe.</i></p>',
+        'ce que reprend un pronom, la classe d’un mot (déterminant, nom…), la fonction d’un groupe.', [
+        { kind: 'choice', titre: 'Remplacer pour comprendre', items: [
+          ['Dans <i>Il l’attacha à un pieu.</i>, par quel groupe peux-tu remplacer <i>l’</i> ?', 'la chèvre', '<i>Il attacha la chèvre à un pieu.</i> Le pronom <i>l’</i> reprend <i>sa nouvelle pensionnaire</i> : la chèvre.', ['la chèvre', 'la corde', 'la maison']],
+          ['Remplace <i>ses</i> par <i>des</i> : <i>avec ses chèvres</i> → <i>avec des chèvres</i>. La phrase reste correcte. <i>ses</i> est donc…', 'un déterminant', '<i>des</i> est un déterminant : un mot qui peut prendre sa place est de la même classe.', ['un déterminant', 'un nom', 'un adjectif']]
+        ] }]),
+      geste('ajouter', 'Ajouter', 'J’ajoute un mot ou un groupe',
+        '<p>J’ajoute un mot pour tester la classe d’un autre : si je peux mettre <i>très</i> devant, c’est souvent un <em class="fx">adjectif</em>. J’ajoute un groupe pour enrichir la phrase : où ? quand ? comment ?</p><p><i>La chèvre se trouvait heureuse.</i> → <i>La chèvre se trouvait très heureuse.</i></p>',
+        'les adjectifs, et les compléments qui enrichissent la phrase.', [
+        { kind: 'choice', titre: 'Ajouter pour tester ou enrichir', items: [
+          ['On peut dire <i>des chèvres très indépendantes</i>. Le mot <i>indépendantes</i>, qui accepte <i>très</i>, est…', 'un adjectif', 'Ajouter <i>très</i> marche avec un adjectif : <i>indépendantes</i> précise le nom <i>chèvres</i>.', ['un adjectif', 'un nom', 'un verbe conjugué']],
+          ['Quel groupe peux-tu ajouter pour dire <b>où</b> ? <i>La chèvre broutait l’herbe ___.</i>', 'dans le clos', 'On ajoute un complément circonstanciel de lieu. On pourrait aussi l’effacer ou le déplacer.', ['dans le clos', 'de si bon cœur', 'la corde']]
+        ] }]),
+      geste('encadrer', 'Encadrer', 'J’entoure un mot ou un groupe',
+        '<p>J’entoure le verbe par <i>ne… pas</i> : seul le <em class="fx">verbe conjugué</em> se laisse encadrer. J’entoure le sujet par <i>c’est… qui</i> : seul le <em class="fx">sujet</em> s’y glisse.</p><p><i>La chèvre broutait l’herbe.</i> → <i>La chèvre <b>ne</b> broutait <b>pas</b> l’herbe.</i> → <i><b>C’est</b> la chèvre <b>qui</b> broutait l’herbe.</i></p>',
+        'le verbe conjugué (<i>ne… pas</i>) et le sujet (<i>c’est… qui</i>).', [
+        { kind: 'cadre', cadre: ['ne', 'pas'], titre: 'Trouver le verbe conjugué', consigne: 'Touche le groupe qui se laisse encadrer par <i>ne… pas</i>.', items: [
+          { p: 'La chèvre / se trouvait / très heureuse.', r: 1, t: 'La chèvre ne se trouvait pas très heureuse.', x: '<i>se trouvait</i> est le verbe conjugué.' },
+          { p: 'M. Seguin / était / ravi.', r: 1, t: 'M. Seguin n’était pas ravi.', x: '<i>était</i> est le verbe conjugué : <i>ne</i> devient <i>n’</i> devant une voyelle.' }] },
+        { kind: 'cadre', cadre: ['C’est', 'qui'], titre: 'Trouver le sujet', consigne: 'Touche le groupe qui se laisse encadrer par <i>c’est… qui</i>.', items: [
+          { p: 'M. Seguin / avait / derrière sa maison / un clos.', r: 0, t: 'C’est M. Seguin qui avait derrière sa maison un clos.', x: '<i>M. Seguin</i> est le sujet du verbe <i>avait</i>.' }] }]),
+      geste('transformer', 'Transformer', 'Je change le temps, la personne ou le nombre',
+        '<p>Je change le temps, la personne ou le nombre, et j’observe <em class="fx">les mots qui changent avec</em> : le verbe change avec le temps ; les mots qui s’accordent changent avec le nombre.</p><p><i>Il les perdait</i> (imparfait) → <i>Il les perd</i> (présent) : c’est le verbe qui change.</p>',
+        'le verbe (il change avec le temps) et les accords (ils changent avec le nombre).', [
+        { kind: 'choice', titre: 'Changer le nombre', items: [
+          ['Mets le sujet au singulier : <i>Les chèvres cassaient leur corde.</i> → <i>La chèvre ___ sa corde.</i>', 'cassait', 'Le sujet passe au singulier : le verbe s’accorde avec lui, <i>cassait</i>.', ['cassait', 'cassaient', 'cassais']]
+        ] },
+        { kind: 'transformer', titre: 'Changer le temps', consigne: 'Récris la phrase au présent.', items: [
+          { p: '<i>La chèvre broutait l’herbe.</i>', r: 'La chèvre broute l’herbe.', x: 'Seul le verbe change de forme : <i>broutait</i> → <i>broute</i>.' }] }])
+    ],
+    bilan: BILAN,
+    jeu: [{ kind: 'etiqueter', relier: true, titre: 'Quel geste ?', consigne: RELIER, labels: LABELS, items: [
+      { g: ['<i>M. Seguin avait derrière sa maison un clos.</i> → <i>M. Seguin avait un clos.</i>', '<i>Un beau matin, elles s’en allaient.</i> → <i>Elles s’en allaient un beau matin.</i>', '<i>La chèvre broutait.</i> → <i>Elle broutait.</i>', '<i>Elles cassaient leur corde.</i> → <i>Un beau matin, elles cassaient leur corde.</i>', '<i>La chèvre broutait l’herbe.</i> → <i>La chèvre ne broutait pas l’herbe.</i>', '<i>Il perdait ses chèvres.</i> → <i>Il perd ses chèvres.</i>'],
+        l: ['Supprimer', 'Déplacer', 'Remplacer', 'Ajouter', 'Encadrer', 'Transformer'], x: 'Chaque geste laisse une trace : un groupe en moins (supprimer), à une autre place (déplacer), un mot à la place d’un autre (remplacer), un groupe en plus (ajouter), <i>ne… pas</i> autour du verbe (encadrer), un autre temps (transformer).' }] }],
+    finMsg: 'Tu connais maintenant les gestes du grammairien. Tu vas les refaire à chaque étape du parcours : quand tu hésites, essaie un geste et écoute la phrase obtenue.'
+  };
+
+  /* ------------------------------ 5ᵉ : Jules Verne ------------------------------ */
+  const n5 = {
+    titre: TITRE, duree: 'Environ 25 minutes',
+    pitch: 'Avant le diagnostic, refais les sept gestes du grammairien sur un roman d’aventures : observer, supprimer, déplacer, remplacer, ajouter, encadrer, transformer.',
+    intro: 'Le grammairien fait des essais sur les phrases, compare, puis en tire une règle. En 5ᵉ, ses gestes t’aident à trouver le COD et le COI, les expansions du nom et la subordonnée relative. Tu les fais sur le début d’un roman de Jules Verne.',
+    texte: { titre: 'Vingt mille lieues sous les mers',
+      html: '<p>L’année 1866 fut marquée par un évènement bizarre, un phénomène inexpliqué et inexplicable que personne n’a sans doute oublié. Sans parler des rumeurs qui agitaient les populations des ports et surexcitaient l’esprit public à l’intérieur des continents, les gens de mer furent particulièrement émus. […]</p><p>En effet, depuis quelque temps, plusieurs navires s’étaient rencontrés sur mer avec « une chose énorme », un objet long, fusiforme, parfois phosphorescent, infiniment plus vaste et plus rapide qu’une baleine.</p>',
+      source: 'Jules Verne, <i>Vingt mille lieues sous les mers</i>, chapitre 1 (1869-1870). Orthographe rectifiée.' },
+    gestes: [
+      geste('observer', 'Observer', 'Je prends des indices',
+        '<p>Le grammairien <em class="fx">observe</em> avant de manipuler : les pronoms qui reprennent un nom, les signes de ponctuation, les terminaisons. Ils disent de quoi on parle et qui parle.</p>',
+        'ce que reprend un pronom, qui parle, de quoi on parle.', [
+        { kind: 'choice', titre: 'Prendre des indices', items: [
+          ['Dans <i>un phénomène inexpliqué et inexplicable que personne n’a sans doute oublié</i>, que reprend le pronom <i>que</i> ?', 'un phénomène inexpliqué et inexplicable', '<i>que</i> est un pronom relatif : il reprend le nom placé juste avant lui, son antécédent.', ['un phénomène inexpliqué et inexplicable', 'personne', 'l’année 1866']],
+          ['Pourquoi <i>une chose énorme</i> est-il entre guillemets ?', 'Ce sont les mots des marins, rapportés tels quels.', 'Les guillemets signalent des paroles rapportées : le narrateur cite ce que disaient les gens de mer.', ['Ce sont les mots des marins, rapportés tels quels.', 'C’est le titre du chapitre.', 'C’est un mot étranger.']]
+        ] }]),
+      geste('supprimer', 'Supprimer', 'J’efface un groupe de mots',
+        '<p>J’efface un groupe et je relis. Si la phrase reste correcte, le groupe <em class="fx">n’est pas indispensable</em> : c’est un complément circonstanciel ou une expansion du nom (adjectif, complément du nom, relative).</p><p><i>un objet long, fusiforme</i> → <i>un objet</i></p>',
+        'le noyau de la phrase, les expansions du nom qu’on peut enlever.', [
+        { kind: 'manipuler', titre: 'Effacer pour trouver l’essentiel', items: [
+          { consigne: MP, g: [{ t: 'Depuis quelque temps', cc: true, s: 'Plusieurs navires s’étaient rencontrés avec une chose énorme.', d: 'Plusieurs navires s’étaient rencontrés avec une chose énorme depuis quelque temps.' }, { t: 'plusieurs navires', s: ['Depuis quelque temps, s’étaient rencontrés avec une chose énorme.', false] }, { t: 's’étaient rencontrés', s: ['Depuis quelque temps, plusieurs navires avec une chose énorme.', false] }, { t: 'avec une chose énorme' }], v: 2,
+            o: ['Depuis quelque temps', 'plusieurs navires', 's’étaient rencontrés'],
+            q: 'Lequel de ces trois groupes peut-on effacer ?', r: 'Depuis quelque temps', x: '<i>Depuis quelque temps</i> dit quand : il <em class="fx">s’efface</em> et se déplace, c’est un complément circonstanciel de temps. Le sujet et le verbe ne s’effacent pas.' }] },
+        { kind: 'choice', titre: 'Effacer les expansions du nom', items: [
+          ['Efface les expansions du nom : <i>un objet long, fusiforme, parfois phosphorescent</i>. Que reste-t-il ?', 'un objet', 'Les adjectifs <i>long</i>, <i>fusiforme</i>, <i>phosphorescent</i> s’effacent : ce sont des expansions du nom <i>objet</i>.', ['un objet', 'long, fusiforme', 'un phosphorescent']]
+        ] }]),
+      geste('deplacer', 'Déplacer', 'Je change un groupe de place',
+        '<p>Je déplace un groupe en tête ou en fin de phrase. S’il <em class="fx">bouge sans changer le sens</em>, c’est un complément circonstanciel. Le COD et le COI, compléments du verbe, restent après lui.</p><p><i>Les rumeurs agitaient les ports depuis des mois.</i> → <i>Depuis des mois, les rumeurs agitaient les ports.</i></p>',
+        'les compléments circonstanciels, à distinguer des compléments du verbe.', [
+        { kind: 'choice', titre: 'En tête de phrase', items: [
+          ['Dans <i>Les rumeurs surexcitaient l’esprit public à l’intérieur des continents.</i>, quel groupe peut aller en tête de phrase ?', 'à l’intérieur des continents', '<i>À l’intérieur des continents, les rumeurs surexcitaient l’esprit public.</i> C’est un complément circonstanciel de lieu.', ['à l’intérieur des continents', 'l’esprit public', 'surexcitaient']],
+          ['Peut-on écrire <i>L’esprit public, les rumeurs surexcitaient.</i> ?', 'Non : l’esprit public est le COD, il reste après le verbe.', 'Le COD ne se déplace pas en tête de phrase : c’est un complément du verbe, pas un complément circonstanciel.', ['Non : l’esprit public est le COD, il reste après le verbe.', 'Oui : c’est un complément circonstanciel.', 'Oui, avec une virgule.']]
+        ] }]),
+      geste('remplacer', 'Remplacer', 'Je mets un pronom à la place d’un groupe',
+        '<p>Je remplace un groupe par un pronom. Le pronom choisi dit la fonction : <i>le, la, les</i> remplacent un <em class="fx">COD</em> ; <i>lui, leur</i> remplacent un <em class="fx">COI</em> introduit par <i>à</i>.</p><p><i>Personne n’a oublié ce phénomène.</i> → <i>Personne ne l’a oublié.</i></p>',
+        'la fonction du groupe : COD (<i>le, la, les</i>) ou COI (<i>lui, leur</i>).', [
+        { kind: 'choice', titre: 'Choisir le pronom', items: [
+          ['Remplace le groupe en gras par un pronom : <i>Les rumeurs agitaient **les populations des ports**.</i>', 'Les rumeurs les agitaient.', '<i>les populations des ports</i> se remplace par <i>les</i> : c’est un COD.', ['Les rumeurs les agitaient.', 'Les rumeurs leur agitaient.', 'Les rumeurs y agitaient.']],
+          ['Remplace le groupe en gras par un pronom : <i>Les marins racontaient l’histoire **aux journalistes**.</i>', 'Les marins leur racontaient l’histoire.', '<i>aux journalistes</i> se remplace par <i>leur</i> : c’est un COI.', ['Les marins leur racontaient l’histoire.', 'Les marins les racontaient l’histoire.', 'Les marins y racontaient l’histoire.']]
+        ] }]),
+      geste('ajouter', 'Ajouter', 'J’ajoute une expansion ou un complément',
+        '<p>J’ajoute un mot ou un groupe pour <em class="fx">préciser un nom</em> (adjectif, complément du nom, subordonnée relative) ou pour dire où, quand, comment (complément circonstanciel).</p><p><i>plusieurs navires</i> → <i>plusieurs navires <b>qui traversaient l’Atlantique</b></i></p>',
+        'les expansions du nom et les compléments circonstanciels.', [
+        { kind: 'choice', titre: 'Ajouter pour préciser', items: [
+          ['Quelle expansion du nom <i>navires</i> est une subordonnée relative ?', 'qui traversaient l’Atlantique', 'Elle commence par le pronom relatif <i>qui</i> et complète le nom <i>navires</i>, son antécédent.', ['qui traversaient l’Atlantique', 'anglais et américains', 'de commerce']],
+          ['Quel groupe peux-tu ajouter pour dire <b>quand</b> ? <i>Un navire s’était rencontré avec une chose énorme ___.</i>', 'en pleine nuit', 'On ajoute un complément circonstanciel de temps : on pourrait l’effacer ou le déplacer.', ['en pleine nuit', 'sur mer', 'une baleine']]
+        ] }]),
+      geste('encadrer', 'Encadrer', 'J’entoure un mot ou un groupe',
+        '<p>J’entoure le verbe par <i>ne… pas</i> : seul le <em class="fx">verbe conjugué</em> se laisse encadrer (à un temps composé, <i>ne… pas</i> entoure l’auxiliaire). J’entoure le sujet par <i>c’est… qui</i> : seul le <em class="fx">sujet</em> s’y glisse.</p><p><i>Personne n’a oublié.</i> · <i>Ce sont les gens de mer qui furent émus.</i></p>',
+        'le verbe conjugué et le sujet, même quand il est loin du verbe.', [
+        { kind: 'cadre', cadre: ['C’est', 'qui'], titre: 'Trouver le sujet', consigne: 'Touche le groupe qui se laisse encadrer par <i>c’est… qui</i> (ou <i>ce sont… qui</i>).', items: [
+          { p: 'Sans parler des rumeurs, / les gens de mer / furent / particulièrement émus.', r: 1, t: 'Sans parler des rumeurs, ce sont les gens de mer qui furent particulièrement émus.', x: '<i>les gens de mer</i> est le sujet de <i>furent</i>, même après un long complément en tête de phrase.' },
+          { p: 'Les rumeurs / agitaient / les populations des ports.', r: 0, t: 'Ce sont les rumeurs qui agitaient les populations des ports.', x: '<i>les rumeurs</i> est le sujet ; <i>les populations des ports</i> est le COD.' }] },
+        { kind: 'cadre', cadre: ['ne', 'pas'], titre: 'Trouver le verbe conjugué', consigne: 'Touche le groupe qui se laisse encadrer par <i>ne… pas</i>.', items: [
+          { p: 'L’année 1866 / fut marquée / par un évènement bizarre.', r: 1, t: 'L’année 1866 ne fut pas marquée par un évènement bizarre.', x: '<i>ne… pas</i> entoure <i>fut</i>, l’auxiliaire : <i>fut marquée</i> est le verbe.' }] }]),
+      geste('transformer', 'Transformer', 'Je change le temps ou le nombre',
+        '<p>Je change le temps ou le nombre et j’observe <em class="fx">les mots qui changent avec</em> : le verbe change avec le temps ; le verbe et les mots qui s’accordent changent avec le nombre.</p><p><i>les gens de mer furent émus</i> (passé simple) → <i>les gens de mer sont émus</i> (présent)</p>',
+        'le verbe et sa terminaison, les accords dans la phrase.', [
+        { kind: 'choice', titre: 'Changer le temps', items: [
+          ['Mets la phrase au présent : <i>Les gens de mer furent particulièrement émus.</i> → <i>Les gens de mer ___ particulièrement émus.</i>', 'sont', '<i>furent</i> est le passé simple de <i>être</i> ; au présent, <i>sont</i>.', ['sont', 'étaient', 'seront']]
+        ] },
+        { kind: 'transformer', titre: 'Changer le nombre', consigne: 'Récris la phrase avec un seul navire : <i>Un navire…</i>', items: [
+          { p: '<i>Plusieurs navires s’étaient rencontrés sur mer avec une chose énorme.</i>', r: 'Un navire s’était rencontré sur mer avec une chose énorme.', x: 'Le verbe et le participe passé s’accordent avec le sujet : <i>s’était rencontré</i>.' }] }])
+    ],
+    bilan: BILAN,
+    jeu: [{ kind: 'etiqueter', relier: true, titre: 'Quel geste ?', consigne: RELIER, labels: LABELS, items: [
+      { g: ['<i>un objet long, fusiforme</i> → <i>un objet</i>', '<i>Les rumeurs agitaient les ports à l’intérieur des continents.</i> → <i>À l’intérieur des continents, les rumeurs agitaient les ports.</i>', '<i>Personne n’a oublié ce phénomène.</i> → <i>Personne ne l’a oublié.</i>', '<i>plusieurs navires</i> → <i>plusieurs navires qui traversaient l’Atlantique</i>', '<i>Les gens de mer furent émus.</i> → <i>Ce sont les gens de mer qui furent émus.</i>', '<i>Les gens de mer furent émus.</i> → <i>Les gens de mer sont émus.</i>'],
+        l: ['Supprimer', 'Déplacer', 'Remplacer', 'Ajouter', 'Encadrer', 'Transformer'], x: 'Un groupe en moins (supprimer), à une autre place (déplacer), un pronom à la place d’un groupe (remplacer), une relative en plus (ajouter), <i>ce sont… qui</i> autour du sujet (encadrer), un autre temps (transformer).' }] }],
+    finMsg: 'Tu as refait les gestes du grammairien. Dans le parcours de 5ᵉ, tu t’en serviras pour trouver le COD et le COI, les expansions du nom et la subordonnée relative.'
+  };
+
+  /* ------------------------------ 4ᵉ : Guy de Maupassant ------------------------------ */
+  const n4 = {
+    titre: TITRE, duree: 'Environ 25 minutes',
+    pitch: 'Avant le diagnostic, refais les sept gestes du grammairien sur une nouvelle de Maupassant : observer, supprimer, déplacer, remplacer, ajouter, encadrer, transformer.',
+    intro: 'Le grammairien fait des essais sur les phrases, compare, puis en tire une règle. En 4ᵉ, ses gestes t’aident à reconnaitre l’attribut du sujet, la voix passive, l’apposition et les subordonnées. Tu les fais sur le début d’une nouvelle de Guy de Maupassant.',
+    texte: { titre: 'La Parure',
+      html: '<p>C’était une de ces jolies et charmantes filles, nées, comme par une erreur du destin, dans une famille d’employés. Elle n’avait pas de dot, pas d’espérances, aucun moyen d’être connue, comprise, aimée, épousée par un homme riche et distingué ; et elle se laissa marier avec un petit commis du ministère de l’instruction publique.</p><p>[…] Elle souffrait sans cesse, se sentant née pour toutes les délicatesses et tous les luxes. Elle souffrait de la pauvreté de son logement, de la misère des murs, de l’usure des sièges, de la laideur des étoffes.</p>',
+      source: 'Guy de Maupassant, « La Parure », <i>Contes du jour et de la nuit</i> (1884). Orthographe rectifiée.' },
+    gestes: [
+      geste('observer', 'Observer', 'Je prends des indices',
+        '<p>Le grammairien <em class="fx">observe</em> avant de manipuler : les répétitions, la ponctuation, les terminaisons. Elles montrent comment la phrase est construite et ce que l’auteur veut faire sentir.</p>',
+        'la construction de la phrase et l’effet voulu par l’auteur.', [
+        { kind: 'choice', titre: 'Prendre des indices', items: [
+          ['Dans la dernière phrase, Maupassant répète <i>de la… de la… de l’…</i> Que montre cette énumération ?', 'tout ce dont la jeune femme souffre', 'Les compléments du verbe <i>souffrait</i> s’accumulent : la liste fait sentir que tout la fait souffrir.', ['tout ce dont la jeune femme souffre', 'les meubles qu’elle veut acheter', 'les métiers de sa famille']],
+          ['Dans <i>aucun moyen d’être connue, comprise, aimée, épousée</i>, pourquoi les participes se terminent-ils par <i>-e</i> ?', 'Ils s’accordent avec une jeune femme.', 'Avec <i>être</i>, le participe passé s’accorde avec le sujet : ici, la jeune femme, au féminin.', ['Ils s’accordent avec une jeune femme.', 'Ce sont des noms féminins.', 'Ils sont à l’infinitif.']]
+        ] }]),
+      geste('supprimer', 'Supprimer', 'J’efface un groupe de mots',
+        '<p>J’efface un groupe et je relis. Si la phrase reste correcte, le groupe <em class="fx">n’est pas indispensable</em>. Un groupe entre virgules qui s’efface est souvent une apposition, une incise ou un complément circonstanciel.</p><p><i>C’était une de ces jolies filles, nées, comme par une erreur du destin, dans une famille d’employés.</i> → <i>C’était une de ces jolies filles, nées dans une famille d’employés.</i></p>',
+        'le noyau de la phrase et les groupes détachés qu’on peut enlever.', [
+        { kind: 'manipuler', titre: 'Effacer pour trouver l’essentiel', items: [
+          { consigne: MP, g: [{ t: 'Elle' }, { t: 'souffrait' }, { t: 'sans cesse', s: 'Elle souffrait.', d: 'Sans cesse, elle souffrait.' }], v: 1,
+            q: 'Quel groupe peut-on effacer et déplacer ?', r: 'sans cesse', x: '<i>sans cesse</i> s’efface et <em class="fx">se déplace</em> : c’est un complément circonstanciel de temps.' }] },
+        { kind: 'choice', titre: 'Réduire la phrase', items: [
+          ['Réduis la phrase au minimum : <i>Elle souffrait de la pauvreté de son logement, de la misère des murs.</i>', 'Elle souffrait de la pauvreté.', 'On efface le complément du nom <i>de son logement</i> et le second complément. <i>de la pauvreté</i> est un complément du verbe <i>souffrir de</i> : il reste.', ['Elle souffrait de la pauvreté.', 'Elle souffrait.', 'Souffrait de la misère des murs.']]
+        ] }]),
+      geste('deplacer', 'Déplacer', 'Je change un groupe de place',
+        '<p>Je déplace un groupe. Le complément circonstanciel <em class="fx">bouge sans changer le sens</em>. L’attribut du sujet, lui, reste après le verbe d’état ; l’apposition peut se placer avant ou après le nom.</p><p><i>Elle souffrait sans cesse.</i> → <i>Sans cesse, elle souffrait.</i></p>',
+        'les compléments circonstanciels, l’apposition, et ce qui ne bouge pas (l’attribut).', [
+        { kind: 'choice', titre: 'Ce qui bouge, ce qui reste', items: [
+          ['Peut-on déplacer l’attribut ? <i>Elle fut simple.</i> → <i>Simple, elle fut.</i>', 'Non : l’attribut du sujet reste après le verbe d’état.', '<i>simple</i> est relié au sujet par le verbe <i>fut</i> : c’est l’attribut du sujet, il ne se déplace pas.', ['Non : l’attribut du sujet reste après le verbe d’état.', 'Oui : c’est un complément circonstanciel.', 'Oui : c’est un complément du nom.']],
+          ['Où peut-on placer l’apposition ? <i>Le petit commis, employé du ministère, gagnait peu.</i>', 'aussi en tête : Employé du ministère, le petit commis gagnait peu.', 'L’apposition détachée par une virgule peut se placer avant ou après le nom qu’elle précise.', ['aussi en tête : Employé du ministère, le petit commis gagnait peu.', 'seulement à la fin de la phrase', 'nulle part ailleurs']]
+        ] }]),
+      geste('remplacer', 'Remplacer', 'Je mets un mot à la place d’un autre',
+        '<p>Je remplace pour trouver la fonction. L’attribut du sujet se remplace par le pronom <em class="fx"><i>le</i>, invariable</em> ; un verbe qui accepte <i>être</i> à sa place est un verbe d’état (attributif).</p><p><i>Elle était malheureuse.</i> → <i>Elle l’était.</i></p>',
+        'l’attribut du sujet et les verbes d’état.', [
+        { kind: 'choice', titre: 'Remplacer pour trouver la fonction', items: [
+          ['Remplace l’attribut en gras par un pronom : <i>Elle était **malheureuse**.</i>', 'Elle l’était.', 'L’attribut du sujet se remplace par <i>le</i> (<i>l’</i>), même au féminin.', ['Elle l’était.', 'Elle la était.', 'Elle lui était.']],
+          ['Remplace <i>fut</i> par <i>était</i> : <i>Elle fut simple.</i> → <i>Elle était simple.</i> Le sens reste le même. <i>fut</i> est donc…', 'un verbe d’état', 'Un verbe qu’on peut remplacer par <i>être</i> est un verbe d’état : il relie le sujet à son attribut.', ['un verbe d’état', 'un verbe d’action', 'un auxiliaire du passif']]
+        ] }]),
+      geste('ajouter', 'Ajouter', 'J’ajoute un groupe',
+        '<p>J’ajoute un groupe pour tester une construction : à la voix passive, on peut ajouter un <em class="fx">complément d’agent</em> introduit par <i>par</i> ; à un nom, une apposition entre virgules.</p><p><i>Elle voulait être épousée.</i> → <i>Elle voulait être épousée par un homme riche.</i></p>',
+        'le complément d’agent et l’apposition.', [
+        { kind: 'choice', titre: 'Ajouter pour tester', items: [
+          ['Quel groupe complète la phrase passive ? <i>Elle voulait être aimée ___.</i>', 'par un homme riche et distingué', 'À la voix passive, celui qui fait l’action est le complément d’agent, introduit par <i>par</i>.', ['par un homme riche et distingué', 'un homme riche et distingué', 'pour un homme riche et distingué']],
+          ['Quel groupe peut s’ajouter en apposition ? <i>Le petit commis, ___, gagnait peu.</i>', 'employé du ministère', 'Entre virgules, il désigne le même homme que <i>le petit commis</i> : c’est une apposition.', ['employé du ministère', 'très', 'dans un bureau sombre']]
+        ] }]),
+      geste('encadrer', 'Encadrer', 'J’entoure un mot ou un groupe',
+        '<p>J’entoure le verbe par <i>ne… pas</i> : seul le <em class="fx">verbe conjugué</em> se laisse encadrer. J’entoure le sujet par <i>c’est… qui</i> : seul le <em class="fx">sujet</em> s’y glisse.</p><p><i>Elle ne fut pas simple.</i> · <i>C’est elle qui souffrait.</i></p>',
+        'le verbe conjugué et le sujet.', [
+        { kind: 'cadre', cadre: ['ne', 'pas'], titre: 'Trouver le verbe conjugué', consigne: 'Touche le groupe qui se laisse encadrer par <i>ne… pas</i>.', items: [
+          { p: 'Elle / fut / simple.', r: 1, t: 'Elle ne fut pas simple.', x: '<i>fut</i> est le verbe conjugué ; <i>simple</i> est l’attribut du sujet.' },
+          { p: 'Elle / se laissa marier / avec un petit commis.', r: 1, t: 'Elle ne se laissa pas marier avec un petit commis.', x: '<i>ne… pas</i> entoure <i>se laissa</i> : le verbe conjugué est <i>laissa</i>, suivi de l’infinitif <i>marier</i>.' }] },
+        { kind: 'cadre', cadre: ['C’est', 'qui'], titre: 'Trouver le sujet', consigne: 'Touche le groupe qui se laisse encadrer par <i>c’est… qui</i>.', items: [
+          { p: 'Un homme riche et distingué / aurait pu / l’épouser.', r: 0, t: 'C’est un homme riche et distingué qui aurait pu l’épouser.', x: '<i>Un homme riche et distingué</i> est le sujet de <i>aurait pu</i>.' }] }]),
+      geste('transformer', 'Transformer', 'Je change le temps ou la voix',
+        '<p>Je change le temps ou la voix et j’observe <em class="fx">ce qui change avec</em>. Quand je passe de la voix passive à la voix active, le complément d’agent devient le sujet.</p><p><i>Elle fut aimée par un homme riche.</i> → <i>Un homme riche l’aima.</i></p>',
+        'le verbe et sa terminaison, la voix active ou passive.', [
+        { kind: 'choice', titre: 'Changer la voix', items: [
+          ['Mets la phrase à la voix active : <i>Elle fut comprise par un homme riche.</i>', 'Un homme riche la comprit.', 'Le complément d’agent <i>un homme riche</i> devient le sujet ; le sujet <i>elle</i> devient le COD <i>la</i>.', ['Un homme riche la comprit.', 'Elle comprit un homme riche.', 'Un homme riche fut compris par elle.']]
+        ] },
+        { kind: 'transformer', titre: 'Changer le temps', consigne: 'Récris la phrase au présent.', items: [
+          { p: '<i>Elle souffrait sans cesse.</i>', r: 'Elle souffre sans cesse.', x: 'Seul le verbe change : <i>souffrait</i> → <i>souffre</i>.' }] }])
+    ],
+    bilan: BILAN,
+    jeu: [{ kind: 'etiqueter', relier: true, titre: 'Quel geste ?', consigne: RELIER, labels: LABELS, items: [
+      { g: ['<i>Elle souffrait sans cesse.</i> → <i>Elle souffrait.</i>', '<i>Elle souffrait sans cesse.</i> → <i>Sans cesse, elle souffrait.</i>', '<i>Elle était malheureuse.</i> → <i>Elle l’était.</i>', '<i>Elle voulait être aimée.</i> → <i>Elle voulait être aimée par un homme riche.</i>', '<i>Elle fut simple.</i> → <i>Elle ne fut pas simple.</i>', '<i>Elle fut aimée par un homme riche.</i> → <i>Un homme riche l’aima.</i>'],
+        l: ['Supprimer', 'Déplacer', 'Remplacer', 'Ajouter', 'Encadrer', 'Transformer'], x: 'Un groupe en moins (supprimer), à une autre place (déplacer), un pronom à la place de l’attribut (remplacer), un complément d’agent en plus (ajouter), <i>ne… pas</i> autour du verbe (encadrer), une autre voix (transformer).' }] }],
+    finMsg: 'Tu as refait les gestes du grammairien. Dans le parcours de 4ᵉ, tu t’en serviras pour reconnaitre l’attribut, la voix passive, l’apposition et les subordonnées.'
+  };
+
+  /* ------------------------------ 3ᵉ : Émile Zola ------------------------------ */
+  const n3 = {
+    titre: TITRE, duree: 'Environ 25 minutes',
+    pitch: 'Avant le diagnostic, refais les sept gestes du grammairien sur l’ouverture d’un grand roman : observer, supprimer, déplacer, remplacer, ajouter, encadrer, transformer.',
+    intro: 'Le grammairien fait des essais sur les phrases, compare, puis en tire une règle. En 3ᵉ, ses gestes t’aident à analyser les phrases longues, les subordonnées circonstancielles et la voix passive, et à les réécrire au brevet. Tu les fais sur la première page de <i>Germinal</i>.',
+    texte: { titre: 'Germinal',
+      html: '<p>Dans la plaine rase, sous la nuit sans étoiles, d’une obscurité et d’une épaisseur d’encre, un homme suivait seul la grande route de Marchiennes à Montsou, dix kilomètres de pavé coupant tout droit, à travers les champs de betteraves. Devant lui, il ne voyait même pas le sol noir, et il n’avait la sensation de l’immense horizon plat que par les souffles du vent de mars, des rafales larges comme sur une mer, glacées d’avoir balayé des lieues de marais et de terres nues. Aucune ombre d’arbre ne tachait le ciel, le pavé se déroulait avec la rectitude d’une jetée, au milieu de l’embrun aveuglant des ténèbres.</p>',
+      source: 'Émile Zola, <i>Germinal</i>, première partie, chapitre 1 (1885). Orthographe rectifiée.' },
+    gestes: [
+      geste('observer', 'Observer', 'Je prends des indices',
+        '<p>Le grammairien <em class="fx">observe</em> avant de manipuler : combien de verbes conjugués, où sont le sujet et le verbe, ce qui les entoure. Une phrase très longue peut n’avoir qu’un seul verbe conjugué.</p>',
+        'le nombre de verbes conjugués, donc de propositions, et le noyau de la phrase.', [
+        { kind: 'choice', titre: 'Prendre des indices', items: [
+          ['Combien la première phrase du texte compte-t-elle de verbes conjugués ?', 'un seul : <i>suivait</i>', 'La phrase est longue, mais elle n’a qu’un verbe conjugué (<i>coupant</i> est un participe) : c’est une phrase simple, gonflée d’expansions.', ['un seul : <i>suivait</i>', 'trois', 'aucun']],
+          ['Quel mot de la première phrase montre que l’homme marche sans compagnon ?', 'seul', '<i>seul</i> se rapporte au sujet <i>un homme</i> : Zola insiste sur sa solitude dans la nuit.', ['seul', 'rase', 'tout droit']]
+        ] }]),
+      geste('supprimer', 'Supprimer', 'J’efface un groupe de mots',
+        '<p>J’efface tous les groupes qui peuvent l’être. Ce qui reste est le <em class="fx">noyau de la phrase</em> : sujet, verbe, compléments du verbe. Le reste (compléments circonstanciels, expansions) enrichit la phrase.</p><p><i>Devant lui, il ne voyait même pas le sol noir.</i> → <i>Il ne voyait pas le sol.</i></p>',
+        'le noyau de la phrase et ce qui l’enrichit.', [
+        { kind: 'choice', titre: 'Réduire la phrase', items: [
+          ['Réduis la première phrase du texte au minimum.', 'Un homme suivait la grande route.', 'Il reste le sujet, le verbe et le COD. Les compléments circonstanciels (<i>dans la plaine rase</i>, <i>sous la nuit sans étoiles</i>…) s’effacent.', ['Un homme suivait la grande route.', 'Dans la plaine rase, un homme.', 'Un homme suivait seul.']]
+        ] },
+        { kind: 'manipuler', titre: 'Effacer et déplacer', items: [
+          { consigne: MP, g: [{ t: 'Devant lui', cc: true, s: 'Il ne voyait même pas le sol noir.', d: 'Il ne voyait même pas le sol noir devant lui.' }, { t: 'il', s: ['Devant lui, ne voyait même pas le sol noir.', false] }, { t: 'ne voyait même pas' }, { t: 'le sol noir', s: ['Devant lui, il ne voyait même pas.', false] }], v: 2,
+            o: ['Devant lui', 'il', 'le sol noir'],
+            q: 'Quel groupe est un complément circonstanciel ?', r: 'Devant lui', x: '<i>Devant lui</i> <em class="fx">s’efface et se déplace</em> : complément circonstanciel de lieu. <i>le sol noir</i> est le COD : sans lui, la phrase est incomplète.' }] }]),
+      geste('deplacer', 'Déplacer', 'Je change un groupe de place',
+        '<p>Je déplace un groupe. Le complément circonstanciel <em class="fx">bouge sans changer le sens</em> ; le COD reste après le verbe. Placé en tête, le complément circonstanciel pose le décor : Zola commence par le lieu et la nuit.</p><p><i>Dans la plaine rase, un homme suivait la route.</i> → <i>Un homme suivait la route dans la plaine rase.</i></p>',
+        'les compléments circonstanciels et l’effet de leur place.', [
+        { kind: 'choice', titre: 'Ce qui bouge, ce qui reste', items: [
+          ['Quel groupe peut-on déplacer en fin de phrase ? <i>Dans la plaine rase, un homme suivait seul la grande route.</i>', 'dans la plaine rase', 'C’est un complément circonstanciel de lieu : il se déplace. En tête, il installe le décor avant le personnage.', ['dans la plaine rase', 'un homme', 'la grande route']],
+          ['Peut-on écrire <i>Le ciel, aucune ombre d’arbre ne tachait.</i> ?', 'Non : le ciel est le COD, il reste après le verbe.', 'Le COD ne se déplace pas en tête de phrase.', ['Non : le ciel est le COD, il reste après le verbe.', 'Oui : c’est un complément circonstanciel.', 'Oui, pour mettre le ciel en valeur.']]
+        ] }]),
+      geste('remplacer', 'Remplacer', 'Je mets un groupe à la place d’un autre',
+        '<p>Je remplace un groupe par un autre de même fonction : un groupe nominal par un pronom, un groupe prépositionnel par une <em class="fx">subordonnée de même sens</em>. C’est le geste de la réécriture au brevet.</p><p><i>Il avançait malgré le vent.</i> → <i>Il avançait bien que le vent soit glacé.</i></p>',
+        'la fonction d’un groupe, et les tournures équivalentes pour réécrire.', [
+        { kind: 'choice', titre: 'Remplacer', items: [
+          ['Remplace le groupe en gras par un pronom : <i>Il ne voyait même pas **le sol noir**.</i>', 'Il ne le voyait même pas.', '<i>le sol noir</i> se remplace par <i>le</i>, placé devant le verbe : c’est un COD.', ['Il ne le voyait même pas.', 'Il ne lui voyait même pas.', 'Il n’en voyait même pas.']],
+          ['Remplace le groupe en gras par une subordonnée de même sens : <i>Il avançait **malgré le vent glacé**.</i>', 'bien que le vent soit glacé', '<i>malgré</i> et <i>bien que</i> expriment l’opposition (la concession) ; <i>bien que</i> est suivi du subjonctif.', ['bien que le vent soit glacé', 'parce que le vent était glacé', 'quand le vent est glacé']]
+        ] }]),
+      geste('ajouter', 'Ajouter', 'J’ajoute une subordonnée',
+        '<p>J’ajoute une subordonnée pour <em class="fx">préciser un nom</em> (relative) ou pour dire pourquoi, dans quel but, malgré quoi (circonstancielle).</p><p><i>un homme suivait la route</i> → <i>un homme <b>qui cherchait du travail</b> suivait la route</i></p>',
+        'les subordonnées relatives et circonstancielles.', [
+        { kind: 'choice', titre: 'Ajouter une subordonnée', items: [
+          ['Quelle subordonnée relative peut-on ajouter au nom <i>homme</i> ? <i>Un homme ___ suivait seul la grande route.</i>', 'qui cherchait du travail', 'Elle commence par le pronom relatif <i>qui</i> et complète le nom <i>homme</i>.', ['qui cherchait du travail', 'parce qu’il avait froid', 'pour arriver avant l’aube']],
+          ['Quel complément exprime la <b>cause</b> ? <i>Il marchait vite ___.</i>', 'parce qu’il avait froid', '<i>parce que</i> introduit une subordonnée circonstancielle de cause.', ['parce qu’il avait froid', 'pour arriver avant l’aube', 'malgré la fatigue']]
+        ] }]),
+      geste('encadrer', 'Encadrer', 'J’entoure un mot ou un groupe',
+        '<p>J’entoure le sujet par <i>c’est… qui</i> : seul le <em class="fx">sujet</em> s’y glisse. J’entoure le verbe par <i>ne… pas</i> : seul le <em class="fx">verbe conjugué</em> se laisse encadrer.</p><p><i>C’est le pavé qui se déroulait.</i> · <i>Un homme ne suivait pas la route.</i></p>',
+        'le sujet et le verbe conjugué d’une phrase longue.', [
+        { kind: 'cadre', cadre: ['C’est', 'qui'], titre: 'Trouver le sujet', consigne: 'Touche le groupe qui se laisse encadrer par <i>c’est… qui</i>.', items: [
+          { p: 'Le pavé / se déroulait / avec la rectitude d’une jetée.', r: 0, t: 'C’est le pavé qui se déroulait avec la rectitude d’une jetée.', x: '<i>Le pavé</i> est le sujet de <i>se déroulait</i>.' },
+          { p: 'Dans la plaine rase, / un homme / suivait / la grande route.', r: 1, t: 'Dans la plaine rase, c’est un homme qui suivait la grande route.', x: '<i>un homme</i> est le sujet, placé après un long complément circonstanciel.' }] },
+        { kind: 'cadre', cadre: ['ne', 'pas'], titre: 'Trouver le verbe conjugué', consigne: 'Touche le groupe qui se laisse encadrer par <i>ne… pas</i>.', items: [
+          { p: 'Un homme / suivait / seul / la grande route.', r: 1, t: 'Un homme ne suivait pas seul la grande route.', x: '<i>suivait</i> est le seul verbe conjugué de la phrase.' }] }]),
+      geste('transformer', 'Transformer', 'Je change la voix ou le temps',
+        '<p>Je change la voix ou le temps et j’observe <em class="fx">ce qui change avec</em>. À la voix passive, le COD devient le sujet et le sujet devient le complément d’agent.</p><p><i>Aucune ombre ne tachait le ciel.</i> → <i>Le ciel n’était taché par aucune ombre.</i></p>',
+        'la voix active ou passive, le verbe et ses accords.', [
+        { kind: 'choice', titre: 'Changer la voix', items: [
+          ['Mets la phrase à la voix passive : <i>Aucune ombre d’arbre ne tachait le ciel.</i>', 'Le ciel n’était taché par aucune ombre d’arbre.', 'Le COD <i>le ciel</i> devient le sujet ; le sujet devient le complément d’agent. Le verbe passe à <i>être</i> + participe passé, au même temps (imparfait).', ['Le ciel n’était taché par aucune ombre d’arbre.', 'Le ciel ne tachait aucune ombre d’arbre.', 'Aucune ombre d’arbre n’était tachée par le ciel.']]
+        ] },
+        { kind: 'transformer', titre: 'Changer le temps', consigne: 'Récris la phrase au présent.', items: [
+          { p: '<i>Un homme suivait seul la grande route.</i>', r: 'Un homme suit seul la grande route.', x: 'Seul le verbe change : <i>suivait</i> → <i>suit</i>.' }] }])
+    ],
+    bilan: BILAN,
+    jeu: [{ kind: 'etiqueter', relier: true, titre: 'Quel geste ?', consigne: RELIER, labels: LABELS, items: [
+      { g: ['<i>Devant lui, il ne voyait pas le sol noir.</i> → <i>Il ne voyait pas le sol noir.</i>', '<i>Dans la plaine rase, un homme marchait.</i> → <i>Un homme marchait dans la plaine rase.</i>', '<i>Il ne voyait pas le sol noir.</i> → <i>Il ne le voyait pas.</i>', '<i>Un homme marchait.</i> → <i>Un homme qui cherchait du travail marchait.</i>', '<i>Le pavé se déroulait.</i> → <i>C’est le pavé qui se déroulait.</i>', '<i>Aucune ombre ne tachait le ciel.</i> → <i>Le ciel n’était taché par aucune ombre.</i>'],
+        l: ['Supprimer', 'Déplacer', 'Remplacer', 'Ajouter', 'Encadrer', 'Transformer'], x: 'Un groupe en moins (supprimer), à une autre place (déplacer), un pronom à la place d’un groupe (remplacer), une relative en plus (ajouter), <i>c’est… qui</i> autour du sujet (encadrer), une autre voix (transformer).' }] }],
+    finMsg: 'Tu as refait les gestes du grammairien. Dans le parcours de 3ᵉ, et pour les questions de langue et la réécriture du brevet, ils te serviront à chaque fois.'
+  };
+
+  /* ------------------------------ FLE : Jules Renard ------------------------------ */
+  const nfle = {
+    titre: TITRE, duree: 'Environ 20 minutes',
+    pitch: 'Avant le diagnostic, découvre les gestes qui aident à comprendre une phrase en français : observer, supprimer, déplacer, remplacer, ajouter, encadrer, transformer.',
+    intro: 'Pour comprendre une phrase en français, on peut faire des essais : enlever un mot, le changer de place, le remplacer. Ce sont les gestes du grammairien. Tu les fais sur un court texte de Jules Renard.',
+    consigne: 'Lis le texte. Puis fais les gestes, dans l’ordre. Lis les phrases à voix basse : est-ce qu’elles sont correctes ? À la fin, tu as le badge « Grammairien ».',
+    texte: { titre: 'Poil de Carotte : la pioche',
+      html: '<p>Grand frère Félix et Poil de Carotte travaillent côte à côte. Chacun a sa pioche. Celle du grand frère Félix a été faite sur mesure, chez le maréchal-ferrant, avec du fer. Poil de Carotte a fait la sienne tout seul, avec du bois.</p>',
+      source: 'Jules Renard, « La Pioche », <i>Poil de Carotte</i> (1894).' },
+    gestes: [
+      geste('observer', 'Observer', 'Je regarde les indices',
+        '<p>Je regarde <em class="fx">la fin des mots</em> et les petits mots : ils disent qui fait l’action et combien ils sont. <i>Ils travaillent</i> : plusieurs personnes. <i>Il travaille</i> : une personne.</p>',
+        'qui fait l’action, combien ils sont.', [
+        { kind: 'choice', titre: 'Qui ? Combien ?', items: [
+          ['<i>Grand frère Félix et Poil de Carotte travaillent côte à côte.</i> Combien de personnes travaillent ?', 'deux', 'Félix et Poil de Carotte : deux personnes. Le verbe finit par <i>-ent</i> : pluriel.', ['deux', 'une', 'trois']],
+          ['<i>Poil de Carotte a fait la sienne tout seul.</i> <i>La sienne</i>, c’est…', 'sa pioche', '<i>la sienne</i> remplace <i>sa pioche</i> : on ne répète pas le nom.', ['sa pioche', 'sa maison', 'sa mère']]
+        ] }]),
+      geste('supprimer', 'Supprimer', 'J’enlève des mots',
+        '<p>J’enlève un groupe de mots. Si la phrase est <em class="fx">encore correcte</em>, ce groupe n’est pas obligatoire.</p><p><i>Poil de Carotte a fait la sienne avec du bois.</i> → <i>Poil de Carotte a fait la sienne.</i></p>',
+        'les mots obligatoires de la phrase.', [
+        { kind: 'choice', titre: 'Enlever', items: [
+          ['Quelle phrase est correcte ? On enlève un groupe de <i>Chacun a sa pioche.</i>', 'Aucune : les trois groupes sont obligatoires.', '<i>Chacun a.</i> ou <i>A sa pioche.</i> ne sont pas corrects : il faut le sujet, le verbe et le complément.', ['Aucune : les trois groupes sont obligatoires.', 'Chacun a.', 'A sa pioche.']],
+          ['On enlève <i>côte à côte</i> : <i>Félix et Poil de Carotte travaillent.</i> La phrase est…', 'correcte', 'La phrase est encore correcte : <i>côte à côte</i> n’est pas obligatoire.', ['correcte', 'pas correcte']]
+        ] }]),
+      geste('deplacer', 'Déplacer', 'Je change la place des mots',
+        '<p>Je change la place d’un groupe. Les mots qui disent <em class="fx">où</em> ou <em class="fx">quand</em> peuvent souvent aller au début de la phrase.</p><p><i>Ils travaillent dans le jardin.</i> → <i>Dans le jardin, ils travaillent.</i></p>',
+        'les mots qui disent où et quand.', [
+        { kind: 'choice', titre: 'Changer de place', items: [
+          ['Quelle phrase est correcte ?', 'Chez le maréchal-ferrant, la pioche a été faite.', '<i>chez le maréchal-ferrant</i> dit où : il peut aller au début.', ['Chez le maréchal-ferrant, la pioche a été faite.', 'La pioche, chez a été faite le maréchal-ferrant.', 'A été faite la pioche chez le maréchal-ferrant.']]
+        ] }]),
+      geste('remplacer', 'Remplacer', 'Je remplace un mot',
+        '<p>Je remplace un nom par un pronom : <i>il</i>, <i>elle</i>, <i>ils</i>, <i>la</i>, <i>le</i>… Le pronom évite de <em class="fx">répéter le nom</em>.</p><p><i>Poil de Carotte travaille.</i> → <i>Il travaille.</i></p>',
+        'les pronoms qui remplacent un nom.', [
+        { kind: 'choice', titre: 'Remplacer par un pronom', items: [
+          ['<i>Félix et Poil de Carotte travaillent.</i> → <i>___ travaillent.</i>', 'Ils', 'Deux garçons : <i>ils</i>.', ['Ils', 'Il', 'Elles']],
+          ['<i>Poil de Carotte fait sa pioche.</i> → <i>Poil de Carotte ___ fait.</i>', 'la', '<i>sa pioche</i> (féminin) devient <i>la</i>, devant le verbe.', ['la', 'le', 'lui']]
+        ] }]),
+      geste('ajouter', 'Ajouter', 'J’ajoute un mot',
+        '<p>J’ajoute un mot pour donner une précision. Un <em class="fx">adjectif</em> dit comment est la chose : <i>une pioche <b>neuve</b></i>.</p>',
+        'les adjectifs et les précisions.', [
+        { kind: 'choice', titre: 'Ajouter une précision', items: [
+          ['Quel mot peut-on ajouter ? <i>Chacun a sa pioche ___.</i>', 'neuve', '<i>neuve</i> est un adjectif : il dit comment est la pioche.', ['neuve', 'travaille', 'chez']],
+          ['Quel groupe dit <b>quand</b> ? <i>___, ils travaillent côte à côte.</i>', 'Le matin', '<i>Le matin</i> dit quand.', ['Le matin', 'Avec du fer', 'Sa pioche']]
+        ] }]),
+      geste('encadrer', 'Encadrer', 'J’entoure le verbe',
+        '<p>Pour dire non, j’entoure le verbe avec <i>ne… pas</i>. Seul le <em class="fx">verbe</em> se met entre <i>ne</i> et <i>pas</i>.</p><p><i>Ils travaillent.</i> → <i>Ils <b>ne</b> travaillent <b>pas</b>.</i></p>',
+        'le verbe de la phrase.', [
+        { kind: 'cadre', cadre: ['ne', 'pas'], titre: 'Trouver le verbe', consigne: 'Touche le mot qu’on peut entourer avec <i>ne… pas</i>.', items: [
+          { p: 'Ils / jardinent / côte à côte.', r: 1, t: 'Ils ne jardinent pas côte à côte.', x: '<i>jardinent</i> est le verbe.' },
+          { p: 'Chacun / a / sa pioche.', r: 1, t: 'Chacun n’a pas sa pioche.', x: '<i>a</i> est le verbe : <i>ne</i> devient <i>n’</i> devant une voyelle.' }] }]),
+      geste('transformer', 'Transformer', 'Je change la personne',
+        '<p>Je change la personne (<i>je</i>, <i>nous</i>…) et je regarde <em class="fx">la fin du verbe</em> : elle change avec la personne.</p><p><i>Il travaille.</i> → <i>Nous travaillons.</i></p>',
+        'la fin du verbe, qui change avec la personne.', [
+        { kind: 'choice', titre: 'Changer la personne', items: [
+          ['<i>Ils travaillent côte à côte.</i> → <i>Nous ___ côte à côte.</i>', 'travaillons', 'Avec <i>nous</i>, le verbe finit par <i>-ons</i>.', ['travaillons', 'travaillent', 'travaillez']]
+        ] },
+        { kind: 'transformer', titre: 'Écrire avec je', consigne: 'Récris la phrase avec <i>je</i>.', items: [
+          { p: '<i>Il a une pioche.</i>', r: 'J’ai une pioche.', x: '<i>je</i> + <i>ai</i> = <i>j’ai</i>.' }] }])
+    ],
+    bilan: 'Pour comprendre une phrase, on <em class="fx">essaie un geste</em>, puis on relit la phrase : est-elle correcte ? Ces gestes t’aideront dans tout le parcours.',
+    jeu: [{ kind: 'etiqueter', relier: true, titre: 'Quel geste ?', consigne: RELIER, labels: LABELS, items: [
+      { g: ['<i>Ils travaillent côte à côte.</i> → <i>Ils travaillent.</i>', '<i>Ils travaillent dans le jardin.</i> → <i>Dans le jardin, ils travaillent.</i>', '<i>Poil de Carotte travaille.</i> → <i>Il travaille.</i>', '<i>une pioche</i> → <i>une pioche neuve</i>', '<i>Ils jardinent.</i> → <i>Ils ne jardinent pas.</i>', '<i>Il travaille.</i> → <i>Nous travaillons.</i>'],
+        l: ['Supprimer', 'Déplacer', 'Remplacer', 'Ajouter', 'Encadrer', 'Transformer'], x: 'Des mots en moins (supprimer), à une autre place (déplacer), un pronom (remplacer), un adjectif en plus (ajouter), <i>ne… pas</i> (encadrer), une autre personne (transformer).' }] }],
+    finMsg: 'Bravo ! Tu connais les gestes du grammairien. Tu vas les refaire dans tout le parcours.'
+  };
+
+  return { n6, n5, n4, n3, nfle };
+})();
+
+;
 /* Emplacement pour de futurs parcours en préparation. Laboratoire de la langue, M. Lesage, enseignant de français, CC BY-NC-SA 4.0. */
 window.NPARC = window.NPARC || {};
 
@@ -33608,7 +33992,7 @@ const LABO = (function () {
   function rubriqueDe(h) {
     if (!h || h === 'accueil') return 'accueil';
     if (h === 'memos' || h === 'notions' || h === 'homophones') return 'memos'; /* « Notions par niveau » : avec les Mémos (Augustin, 22/11/2026) */
-    if (/^(parcours|diag|etape|sortie)/.test(h)) return 'parcours'; /* sortie- : examen de fin de parcours */
+    if (/^(parcours|diag|etape|sortie|gestes)/.test(h)) return 'parcours'; /* sortie- : examen de fin de parcours ; gestes- : atelier d’ouverture (15/12/2026) */
     if (/^(serie|atelier-ecriture)/.test(h)) return 'approfondissement'; /* séries consolidation/défi (Augustin, 07/12/2026 : l'onglet reste coloré) et atelier de calligraphie (05/12/2026) */
     if (ESPACE.some(([e]) => e === h)) return 'espace'; /* « Mon espace personnel » (Augustin, 06/12/2026) : bilans, erreurs, badges, passeport, comportement */
     if (/^(ceinture|test|passeport)/.test(h)) return 'ceintures';
@@ -33742,6 +34126,9 @@ const LABO = (function () {
         else steps.push(['', `${NP[pid].titre} · toutes les étapes faites`, NP[pid].sortie && !(S.parcours.sortie || {})[pid] ? 'Il reste l’examen de fin de parcours' : `${pr.total} étapes sur ${pr.total}`, NP[pid].sortie && !(S.parcours.sortie || {})[pid] ? '#sortie-' + pid : '#parcours-' + pid]);
         const aRevoir = P.aRetravailler(pid)[0];
         if (aRevoir) steps.push(['todo', 'À retravailler' + NB + ': ' + aRevoir.titre, 'Repéré par le parcours', aRevoir.lien]);
+      } else if (P2.gestesDe && P2.gestesDe(pid) && !P2.gestesFait(pid)) {
+        /* atelier d’ouverture « Les gestes du grammairien » (15/12/2026) : avant le diagnostic */
+        steps.push(['', 'Commencer le ' + NP[pid].titre, 'L’atelier d’ouverture « Les gestes du grammairien », puis un diagnostic', '#gestes-' + pid]);
       } else {
         steps.push(['', 'Commencer le ' + NP[pid].titre, 'Un diagnostic, puis ton parcours personnalisé', '#diag-' + pid]);
       }
@@ -34241,7 +34628,7 @@ const LABO = (function () {
   /* ---------- Vues ---------- */
   function liste() {
     const X = P2();
-    return `<div class="page-h"><h2>Parcours</h2><p>La leçon progressive et la mise à niveau. Chaque parcours commence par un diagnostic${NB}: il repère, notion par notion, ce que tu sais déjà et ce que tu dois travailler, puis te propose un parcours personnalisé.</p></div>
+    return `<div class="page-h"><h2>Parcours</h2><p>La leçon progressive et la mise à niveau. Chaque parcours s’ouvre sur un atelier, «${NB}Les gestes du grammairien${NB}», puis un diagnostic${NB}: il repère, notion par notion, ce que tu sais déjà et ce que tu dois travailler, puis te propose un parcours personnalisé.</p></div>
     ${X ? `<div class="grid2">${X.cartes()}</div>` : ''}
     <p class="small"><a href="#memos">Les mémos</a>${NB}: les tableaux de synthèse des manipulations, des natures et des fonctions.</p>`;
   }
@@ -34363,6 +34750,13 @@ const LABO = (function () {
   const diagBloque = pid => !!diagFait(pid) && !diagRefaire(pid);
   /* examen de fin de parcours : seulement quand toutes les étapes sont terminées (Augustin, 08/12/2026) */
   const toutFait = pid => flat(pid).every(({ s }) => fait(pid, s));
+  /* Atelier d’ouverture « Les gestes du grammairien » (Augustin, 15/12/2026 : « un atelier sur tous les gestes du grammairien en début
+     de chaque parcours, inspiré des ateliers des manuels Magnard ; l’atelier donne un badge »). Contenus : parcours-donnees/gestes.js
+     (window.GESTES[pid] ; le socle du cycle 3 reprend celui de la 6ᵉ). Route #gestes-pid. Résultat : P.gestes[pid] = { date, score, total }
+     (première fin gardée), résumé S.exercices['Gestes du grammairien · …'] pour le journal ; badge « Grammairien » (lp-gestes, badges.js). */
+  const gestesDe = pid => { const G = window.GESTES || {}; return G[pid] || (pid === 'n0' ? G.n6 : null) || null; };
+  if (!P.gestes || typeof P.gestes !== 'object' || Array.isArray(P.gestes)) P.gestes = {};
+  const gestesFait = pid => { const g = P.gestes[pid]; return g && g.date ? g : null; };
   /* étape commencée, pas terminée (08/12/2026) : un résultat partiel enregistré, ou des réponses gardées en cours */
   const enCours = (pid, s) => { const k = key(pid, s), e = P.encours && P.encours[k]; return !fait(pid, s) && (!!P.prog[k] || !!(e && !e.fin)); };
   /* Progression panachée (Augustin, 30/11/2026) : NPARC[pid].temps (parcours-donnees/progression.js) donne l’ordre des étapes
@@ -34513,6 +34907,7 @@ const LABO = (function () {
     return ['n0', 'nfle'].concat(ORDRE.filter(q => q !== 'n0' && q !== 'nfle')).filter(pid => NP[pid]).map(pid => {
       const p = NP[pid], pr = p.enPreparation ? null : progres(pid), d = p.enPreparation ? null : diagFait(pid);
       const btn = p.enPreparation ? `<a class="btn ghost small" href="#parcours-${pid}">En préparation</a>`
+        : !d && !pr.done && gestesDe(pid) && !gestesFait(pid) ? `<a class="btn small" href="#gestes-${pid}">Commencer par l’atelier d’ouverture</a><a class="btn ghost small" href="#parcours-${pid}">Voir le plan</a>`
         : `<a class="btn small" href="${d || pr.done ? `#etape-${pid}-${premiereAFaire(pid)}` : `#diag-${pid}`}">${pr.done ? 'Reprendre' : d ? 'Commencer mon parcours' : 'Faire le diagnostic'}</a><a class="btn ghost small" href="#parcours-${pid}">Voir le plan</a>`;
       return `<div class="card${p.fle ? ' carte-fle' : p.socle ? ' carte-socle' : ''}"><div class="row" style="justify-content:space-between"><h3>${esc(p.titre)}</h3>${pid === conseil ? `<span class="pill warn">Conseillé en ${niv(S.niveau)}</span>` : p.socle && socleConseille() ? '<span class="pill warn">Conseillé d’après ton diagnostic</span>' : ''}</div>
         <p class="small muted">${esc(p.public)}${p.duree ? ' · ' + esc(p.duree) : ''}</p><p class="small">${nb(p.resume)}</p>
@@ -34530,6 +34925,7 @@ const LABO = (function () {
     const r = roles(pid), d = diagFait(pid), st = statuts(pid), f = flat(pid);
     return `${crumbs(esc(p.titre))}
     <div class="page-h"><h2>${esc(p.titre)}</h2><p>${nb(p.resume)}</p></div>
+    ${gestesCarte(pid)}
     <div class="card"><div class="row">${d ? `<a class="btn small" href="#etape-${pid}-${premiereAFaire(pid)}">Suite de mon parcours →</a>${diagRefaire(pid) ? `<a class="btn ghost small" href="#diag-${pid}">Refaire le diagnostic</a>` : ''}` : `<a class="btn small" href="#diag-${pid}">Faire le diagnostic</a><a class="btn ghost small" href="#etape-${pid}-0">Commencer sans diagnostic</a>`}${window.LABO_FICHE ? LABO_FICHE.bouton(pid) : ''}</div>
       ${(() => { /* 08/12/2026 (Augustin) : barre de progression globale du parcours */
         const n = f.length, x = f.filter(({ s }) => fait(pid, s)).length;
@@ -34667,7 +35063,7 @@ const LABO = (function () {
     const ap = (AP[pid] || {})[s.id] || {};
     const loin = `<div class="conseils">${['c', 'd'].filter(c => ap[c]).map(c => `<a href="#serie-${pid}-${i}-${c}"><span>Série ${SERIE_T[c][0].toLowerCase()} · ${nItems(ap[c])} questions</span><span class="tag conseil">Approfondissement</span></a>`).join('')}${lots.map(d => `<a href="${LABO.lienLot(d.id)}"><span>${esc(d.nom)}</span><span class="tag conseil">Flashcards</span></a>`).join('')}<a href="#ceintures"><span>Passer la ceinture de ce domaine</span><span class="tag">Ceinture</span></a><a href="#memos"><span>Relire les mémos</span><span class="tag">Mémos</span></a></div>`;
     const F = flat(pid);
-    const side = `<div class="card side-plan${NP[pid].fle ? ' carte-fle' : ''}"><b>${esc(NP[pid].titre)}</b>${groupes(pid, 'div').map(g => `${g.avant}<div class="mh ${g.cl}">${g.num ? `<span class="tnum">${g.num}</span>` : '<span class="mdot"></span>'}${esc(g.titre)}</div>${g.ix.map(k => { const ss = F[k].s, pr = P.prog[key(pid, ss)], dd = domDe(F[k].m, ss); return `<a href="#etape-${pid}-${k}" class="${k === i ? 'cur' : ''}${g.num ? ' m-' + DOM[dd][1] : ''}">${g.num ? '<span class="mdot" title="' + esc(DOM[dd][0]) + '"></span>' : ''}<span class="st">${nb(ss.titre)}</span>${plume(pid, ss)}${pr && pr.done ? '<span class="ok">✓</span>' : r && r[ss.id] === 'travail' ? '<span class="role-t">!</span>' : ''}</a>`; }).join('')}`).join('')}</div>`;
+    const side = `<div class="card side-plan${NP[pid].fle ? ' carte-fle' : ''}"><b>${esc(NP[pid].titre)}</b>${gestesDe(pid) ? `<a href="#gestes-${pid}" class="side-gestes"><span class="st">Atelier d’ouverture${NB}: les gestes du grammairien</span>${gestesFait(pid) ? '<span class="ok">✓</span>' : ''}</a>` : ''}${groupes(pid, 'div').map(g => `${g.avant}<div class="mh ${g.cl}">${g.num ? `<span class="tnum">${g.num}</span>` : '<span class="mdot"></span>'}${esc(g.titre)}</div>${g.ix.map(k => { const ss = F[k].s, pr = P.prog[key(pid, ss)], dd = domDe(F[k].m, ss); return `<a href="#etape-${pid}-${k}" class="${k === i ? 'cur' : ''}${g.num ? ' m-' + DOM[dd][1] : ''}">${g.num ? '<span class="mdot" title="' + esc(DOM[dd][0]) + '"></span>' : ''}<span class="st">${nb(ss.titre)}</span>${plume(pid, ss)}${pr && pr.done ? '<span class="ok">✓</span>' : r && r[ss.id] === 'travail' ? '<span class="role-t">!</span>' : ''}</a>`; }).join('')}`).join('')}</div>`;
     const dm = domDe(m, s);
     return `${crumbs(`<a href="#parcours-${pid}">${esc(NP[pid].titre)}</a>`, DOM[dm][0])}
     <div class="layout-step"><div class="n-step m-${DOM[dm][1]}">
@@ -34675,6 +35071,69 @@ const LABO = (function () {
       ${cheminsHTML(pid, s, ch)}${ch === 'defi' ? `${sec('retenir', 'Retenir', ret)}${sec('exos', 'Contrôle', ctl)}<div id="resultat" hidden></div>${defi}${sec('reflexe', 'Réflexe', rf)}${sec('gamme', 'Gamme d’écriture', gm && tx + gm)}`
         : `${bases}${sec('rappel', 'Rappel de ce que tu sais déjà', rappel)}${sec('observer', 'Observer et manipuler', obs)}${sec('retenir', 'Retenir', ret)}${sec('exos', 'S’exercer', ex)}<div id="resultat" hidden></div>${sec('reflexe', 'Réflexe', rf)}${defi}${sec('gamme', 'Gamme d’écriture', gm && tx + gm)}`}${sec('loin', 'Pour aller plus loin', loin)}
     </div><aside>${side}</aside></div>`;
+  }
+
+  /* ---------- Atelier d’ouverture : les gestes du grammairien (15/12/2026) ----------
+     Inspiré des ateliers d’ouverture « Les gestes du grammairien » des manuels Magnard (un texte, un geste par partie,
+     « Qu’avons-nous découvert ? », « À vous de jouer ») ; consignes, phrases et exercices écrits pour le Laboratoire.
+     Gestes : ceux du programme du cycle 3 (BO 2025 : déplacement, suppression, substitution, addition, encadrement), précédés de
+     « Observer » et suivis de « Transformer » (temps, personne, nombre). */
+  const NOM_NIV = pid => pid === 'nfle' ? 'FLE' : pid === 'n0' ? 'socle du cycle 3' : NIVP[pid] + 'ᵉ';
+  const CLE_G = pid => 'Gestes du grammairien · ' + NOM_NIV(pid);
+  const badgeG = (taille, verrou) => { const B = typeof LABO_BADGES !== 'undefined' ? LABO_BADGES : null, b = B && B.PAR.find(x => x.id === 'lp-gestes'); return b ? B.svg(b, { taille, verrou }) : ''; };
+  /* icônes des gestes (Lucide, ISC) */
+  const GICO = (() => { const sv = d => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`; return {
+    observer: sv('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'),
+    supprimer: sv('<path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"/><path d="m5.082 11.09 8.828 8.828"/>'),
+    deplacer: sv('<path d="M12 2v20"/><path d="m15 19-3 3-3-3"/><path d="m19 9 3 3-3 3"/><path d="M2 12h20"/><path d="m5 9-3 3 3 3"/><path d="m9 5 3-3 3 3"/>'),
+    remplacer: sv('<path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/>'),
+    ajouter: sv('<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/>'),
+    encadrer: sv('<path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/>'),
+    transformer: sv('<path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>')
+  }; })();
+  const gIco = n => `<span class="g-ico" aria-hidden="true">${GICO[n] || ''}</span>`;
+  /* cartouche en tête du plan du parcours */
+  function gestesCarte(pid) {
+    const A = gestesDe(pid); if (!A) return '';
+    const g = gestesFait(pid);
+    return `<div class="card carte-gestes${g ? ' fait' : ''}"><div class="cg-b">${badgeG(60, !g)}</div><div class="cg-t"><p class="cg-sur">Atelier d’ouverture</p><h3>${esc(A.titre)}</h3>
+      <p class="small">${nb(A.pitch)}</p>
+      <p class="small g-liste">${A.gestes.map(G => `<span>${gIco(G.id)}${esc(G.t)}</span>`).join('')}</p>
+      <div class="row"><a class="btn small${g ? ' ghost' : ''}" href="#gestes-${pid}">${g ? 'Refaire l’atelier' : 'Commencer l’atelier'}</a><span class="small muted">${g ? `Fait le ${esc(g.date)} · badge «${NB}Grammairien${NB}» obtenu` : `${esc(A.duree || 'Environ 30 minutes')} · il donne le badge «${NB}Grammairien${NB}»`}</span></div></div></div>`;
+  }
+  function gestes(pid) {
+    const A = gestesDe(pid), p = NP[pid];
+    const exos = [], s = { id: 'gestes', titre: A.titre, exos };
+    T = { pid, i: -1, s, ch: 'commun', gestes: true, main: { total: 0, n: 0, ok: 0, seen: {} }, rappel: { total: 0, n: 0, ok: 0, seen: {} }, bases: { total: 0, n: 0, ok: 0, seen: {} }, defi: { total: 0, n: 0, ok: 0, seen: {} }, gamme: { total: 0, n: 0, ok: 0, seen: {} } };
+    const ex = e => { exos.push(e); return exo(e, 'main', 'e' + (exos.length - 1)); };
+    let no = 0;
+    const secs = A.gestes.map(G => `<section class="n-sec g-sec" id="geste-${G.id}"><h3 class="n-sec-h"><span class="n-sec-no">${++no}</span>${gIco(G.id)}${esc(G.t)}</h3>
+      <div class="cart cart-geste cours"><span class="cart-l">${esc(G.verbe)}</span>${EC}${nb(G.cours)}</div>${G.exos.map(ex).join('')}</section>`).join('');
+    const tab = `<table class="tw g-tab"><thead><tr><th>Le geste</th><th>Ce que je fais</th><th>Ce qu’il me permet de trouver</th></tr></thead><tbody>${A.gestes.map(G => `<tr><td><span class="g-nom">${gIco(G.id)}<b>${esc(G.t)}</b></span></td><td>${nb(G.fais)}</td><td>${nb(G.trouve)}</td></tr>`).join('')}</tbody></table>`;
+    const fin = `<section class="n-sec" id="geste-bilan"><h3 class="n-sec-h"><span class="n-sec-no">${++no}</span>Qu’ai-je découvert sur les gestes du grammairien${NB}?</h3><div class="cours memos n-ret">${EC}<p>${nb(A.bilan)}</p>${tab}</div></section>
+      <section class="n-sec" id="geste-jeu"><h3 class="n-sec-h"><span class="n-sec-no">${++no}</span>À toi de jouer</h3>${A.jeu.map(ex).join('')}</section>`;
+    const tx = A.texte;
+    return `${crumbs(`<a href="#parcours-${pid}">${esc(p.titre)}</a>`, 'Atelier d’ouverture')}
+    <div class="n-step n-gestes">
+      <div class="page-h"><div class="row"><span class="pill">Atelier d’ouverture</span></div><h2>${esc(A.titre)}</h2><p>${nb(A.intro)}</p></div>
+      <div class="card g-entete"><div class="cg-b">${badgeG(64, !gestesFait(pid))}</div><div><p class="small">${nb(A.consigne || 'Lis le texte, puis fais les gestes dans l’ordre. Fais-les d’abord à voix basse : le grammairien essaie, compare et juge si la phrase reste correcte. À la fin de l’atelier, tu obtiens le badge « Grammairien ».')}</p>
+        <p class="small g-liste">${A.gestes.map(G => `<button type="button" class="g-aller" data-x="g-aller" data-id="geste-${G.id}">${gIco(G.id)}${esc(G.t)}</button>`).join('')}</p></div></div>
+      <details class="n-texte" open><summary><b>Le texte</b><span class="small muted">${nb(tx.titre)}</span></summary><div class="cours n-texte-c">${EC}${nb(tx.html)}<p class="small muted n-texte-s">${nb(tx.source)}</p></div></details>
+      ${secs}${fin}<div id="resultat" hidden></div>
+    </div>`;
+  }
+  function gestesFin() {
+    const { pid } = T, M = T.main, A = gestesDe(pid), av = gestesFait(pid);
+    /* la première fin est gardée (date du badge) ; un atelier refait garde le meilleur score */
+    P.gestes[pid] = av ? Object.assign({}, av, { score: Math.max(+av.score || 0, M.ok), total: M.total }) : { date: today(), score: M.ok, total: M.total };
+    if (!S.exercices || typeof S.exercices !== 'object') S.exercices = {};
+    S.exercices[CLE_G(pid)] = { date: today(), ok: M.ok, n: M.total, done: true };
+    save();
+    const d = diagFait(pid), res = document.getElementById('resultat');
+    res.innerHTML = `<div class="result g-result"><div class="g-res-h">${badgeG(76, false)}<div><span class="big">${av ? 'Atelier refait' : `Badge «${NB}Grammairien${NB}» obtenu${NB}!`}</span><p class="small muted" style="margin:2px 0 0">${M.ok}/${M.total} au premier essai${M.aide ? ` · ${M.aide} de plus avec l’aide` : ''}</p></div></div>
+      <p style="margin:0">${nb(A.finMsg || 'Tu connais maintenant les gestes du grammairien. Tu vas les refaire à chaque étape du parcours : quand tu hésites, essaie un geste et écoute la phrase obtenue.')}</p>
+      <div class="row">${d ? `<a class="btn" href="#etape-${pid}-${premiereAFaire(pid)}">Suite de mon parcours →</a>` : `<a class="btn" href="#diag-${pid}">Faire le diagnostic →</a>`}<a class="btn ghost" href="#parcours-${pid}">Retour au plan</a><button type="button" class="btn ghost" data-x="refaire">Refaire l’atelier</button></div></div>`;
+    res.hidden = false;
   }
 
   /* lot B : l’élève choisit une hypothèse avant de lire la règle (non noté) ; la règle s’affiche après une bonne réponse,
@@ -34691,7 +35150,7 @@ const LABO = (function () {
     const rg = h.parentNode.querySelector('.cart-regle'); if (rg) { rg.hidden = false; rg.classList.add('apparait'); }
   }
   /* lot B : rappel de méthode après une erreur (jamais la réponse) ; parcours-donnees/lot-b.js */
-  const methode = err => `<span class="methode"><b>Méthode${NB}:</b> ${nb((window.LABO_METHODE || {})[err] || 'Relis la partie « Retenir », puis refais la manipulation de l’étape.')}</span> `;
+  const methode = err => `<span class="methode"><b>Méthode${NB}:</b> ${nb((window.LABO_METHODE || {})[err] || (T && T.gestes ? 'Refais le geste sur la phrase, à voix basse, puis compare les deux versions.' : 'Relis la partie « Retenir », puis refais la manipulation de l’étape.'))}</span> `;
   const aide = (t, item) => { const C = T && T[t]; if (!C || item.dataset.aideOk) return; item.dataset.aideOk = 1; C.aide = (C.aide || 0) + 1; (C.aides = C.aides || []).push(item.dataset.k); retenirEtape(); if (t === 'main' && C.n === C.total) terminer(); /* résultat déjà affiché : on le met à jour */ };
 
   /* relecture d’Augustin (07/12/2026) : les consignes de méthode vont dans un (i) à côté du titre, sans lecture à voix haute */
@@ -34879,6 +35338,7 @@ const LABO = (function () {
   function terminer() {
     finEncours(cleT());
     if (T.serie) return serieFin();
+    if (T.gestes) return gestesFin();
     const { pid, i, s } = T, M = T.main;
     const pr = P.prog[key(pid, s)] || {};
     P.prog[key(pid, s)] = Object.assign(pr, { done: true, score: M.ok, total: M.total, aide: M.aide || undefined, rappel: T.rappel.total ? [T.rappel.ok, T.rappel.total] : undefined, date: today() }); save();
@@ -35097,6 +35557,7 @@ const LABO = (function () {
     const b = ev.target.closest('[data-x]'); if (!b || !b.closest('#vue')) return;
     const a = b.dataset.x;
     if (a === 'ecouter') { lire(b); return; }
+    if (a === 'g-aller') { const z = document.getElementById(b.dataset.id); if (z) z.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     if (a === 'n-recommencer') { const k = b.dataset.k; if (k) { P.encours[k] = { ts: Date.now(), fin: 1 }; save(); } if (typeof LABO !== 'undefined' && LABO.route) LABO.route(); return; }
     if (a === 'pas-suite' || a === 'pas-reprendre') {
       const z = b.closest('.ex-resolu'), L = [...z.querySelectorAll('.pas-d > li')];
@@ -35503,7 +35964,7 @@ const LABO = (function () {
     const L = diagL(), j = L.findIndex(q => !q.dataset.done); diagMontrer(j < 0 ? L.length - 1 : j);
     const h = document.querySelector('#vue .page-h'); if (h) h.insertAdjacentHTML('afterend', repriseHTML(k, n > 1 ? `Tes ${n} réponses sont gardées.` : 'Ta réponse est gardée.'));
   }
-  document.addEventListener('labo:vue', ev => { const h = ev.detail || ''; if (/^(etape|serie)-/.test(h) && T) reprendre(); else if (/^(diag|sortie)-/.test(h)) reprendreDiag(); });
+  document.addEventListener('labo:vue', ev => { const h = ev.detail || ''; if (/^(etape|serie|gestes)-/.test(h) && T) reprendre(); else if (/^(diag|sortie)-/.test(h)) reprendreDiag(); });
 
   /* ---------- chronomètre (Augustin, 23/11/2026 : « chronomètre les étapes de parcours et exercices d’approfondissement ») ----------
      Temps actif sur une étape, une série d’approfondissement ou un diagnostic : entre deux actions (clic, touche, défilement),
@@ -35526,19 +35987,20 @@ const LABO = (function () {
   window.addEventListener('scroll', () => chronoTic(false), { passive: true });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') chronoTic(true); else if (CH.k) CH.t = Date.now(); });
   window.addEventListener('pagehide', () => chronoTic(true));
-  document.addEventListener('labo:vue', ev => { if (!/^(etape|serie|diag|sortie)-/.test(ev.detail || '')) chronoStop(); });
+  document.addEventListener('labo:vue', ev => { if (!/^(etape|serie|diag|sortie|gestes)-/.test(ev.detail || '')) chronoStop(); });
   const chronoDe = (pid, i, c) => { const f = flat(pid); return f[i] ? key(pid, f[i].s) + (c ? ':' + c : '') : null; };
 
   /* fond sable dans le parcours FLE */
-  const fleFond = () => document.documentElement.classList.toggle('fle', /^#(parcours|diag|sortie|etape|serie)-nfle/.test(location.hash));
+  const fleFond = () => document.documentElement.classList.toggle('fle', /^#(parcours|diag|sortie|etape|serie|gestes)-nfle/.test(location.hash));
   window.addEventListener('hashchange', fleFond);
 
-  window.PARC2 = { travailHTML, cartes, flat, progres, roles, statuts, ERR, DOM, NP, approPage, approConseils, approAccueil, prochaines, domDe, diagFait, fait, toutFait };
+  window.PARC2 = { gestesDe, gestesFait, travailHTML, cartes, flat, progres, roles, statuts, ERR, DOM, NP, approPage, approConseils, approAccueil, prochaines, domDe, diagFait, fait, toutFait };
   vues.parcours2 = h => {
     fleFond();
     const sm = h.match(/^serie-(n6|n5|n4|n3|nfle|n0)-(\d+)-([cd])$/); if (sm && NP[sm[1]]) { const k = chronoDe(sm[1], Number(sm[2]), sm[3]); if (k) chronoDebut(k); return serie(sm[1], Number(sm[2]), sm[3]); }
-    const m = h.match(/^(parcours|diag|sortie|etape)-(n6|n5|n4|n3|nfle|n0)(?:-(\d+))?$/); if (!m || !NP[m[2]]) return null;
+    const m = h.match(/^(parcours|diag|sortie|etape|gestes)-(n6|n5|n4|n3|nfle|n0)(?:-(\d+))?$/); if (!m || !NP[m[2]]) return null;
     if (m[1] === 'parcours') return plan(m[2]);
+    if (m[1] === 'gestes') { if (!gestesDe(m[2]) || NP[m[2]].enPreparation) return plan(m[2]); chronoDebut(m[2] + ':gestes'); return gestes(m[2]); }
     if (NP[m[2]].enPreparation) return plan(m[2]);
     if (m[1] === 'diag') { if (NP[m[2]] && diagBloque(m[2])) return diagFerme(m[2]); chronoDebut('diag:' + m[2]); return diag(m[2]); }
     if (m[1] === 'sortie' && NP[m[2]] && NP[m[2]].sortie && !toutFait(m[2]) && !(P.sortie && P.sortie[m[2]])) return plan(m[2]);
@@ -36769,6 +37231,14 @@ window.LABO_API='/labo/api';
     if (a.fini || b.fini) r.fini = a.fini && b.fini ? (jour(a.fini) <= jour(b.fini) ? a.fini : b.fini) : a.fini || b.fini;
     return r;
   }
+  /* atelier d’ouverture « Les gestes du grammairien » (15/12/2026) : par parcours, la première date de fin et le meilleur score */
+  function gestes(a, b) {
+    const r = Object.assign({}, obj(a));
+    for (const [pid, x] of Object.entries(obj(b))) { const v = obj(r[pid]), y = obj(x);
+      if (!v.date) { r[pid] = y; continue; } if (!y.date) continue;
+      r[pid] = Object.assign({}, v, { date: jour(y.date) < jour(v.date) ? y.date : v.date, score: Math.max(+v.score || 0, +y.score || 0) }); }
+    return r;
+  }
   /* exercices et leçons : par clé, celui qui est terminé, sinon le plus récent */
   function exos(a, b) { const r = Object.assign({}, obj(a)); for (const [k, s] of Object.entries(obj(b))) { const v = r[k]; if (!v || !(obj(v).done && !obj(s).done)) r[k] = s; } return r; }
   /* progression en cours (07/12/2026) : par clé, la plus récente ; plus de 30 jours : oubliée */
@@ -36786,7 +37256,7 @@ window.LABO_API='/labo/api';
     const pa = obj(la.parcours), pb = obj(lb.parcours);
     const labo = Object.assign({}, la, lb, {
       ceintures: ceintures(la.ceintures, lb.ceintures),
-      parcours: Object.assign({}, pa, pb, { prog: prog(pa.prog, pb.prog), diag: Object.assign({}, obj(pa.diag), obj(pb.diag)), sortie: Object.assign({}, obj(pa.sortie), obj(pb.sortie)), err: errs(pa.err, pb.err), diagH: diagH(pa.diagH, pb.diagH), chrono: maxi(pa.chrono, pb.chrono), temps: maxi(pa.temps, pb.temps), textes: Object.assign({}, obj(pa.textes), obj(pb.textes)), last: pb.last || pa.last || null, encours: encours(pa.encours, pb.encours) })
+      parcours: Object.assign({}, pa, pb, { prog: prog(pa.prog, pb.prog), diag: Object.assign({}, obj(pa.diag), obj(pb.diag)), sortie: Object.assign({}, obj(pa.sortie), obj(pb.sortie)), err: errs(pa.err, pb.err), diagH: diagH(pa.diagH, pb.diagH), chrono: maxi(pa.chrono, pb.chrono), temps: maxi(pa.temps, pb.temps), textes: Object.assign({}, obj(pa.textes), obj(pb.textes)), last: pb.last || pa.last || null, encours: encours(pa.encours, pb.encours) }, pa.gestes || pb.gestes ? { gestes: gestes(pa.gestes, pb.gestes) } : {})
     });
     if (la.calli || lb.calli) labo.calli = calli(la.calli, lb.calli);
     if (la.exercices || lb.exercices) labo.exercices = exos(la.exercices, lb.exercices);
@@ -36808,7 +37278,7 @@ window.LABO_API='/labo/api';
    Toute modification du catalogue se reporte dans le Cahier (LAB_BADGES, LB_TROPHEES).
    ==================================================================== */
 const LABO_BADGES = (function () {
-  const ICO = {"search-check": "<path d=\"m8 11 2 2 4-4\"/> <circle cx=\"11\" cy=\"11\" r=\"8\"/> <path d=\"m21 21-4.3-4.3\"/>", "pen-line": "<path d=\"M13 21h8\"/> <path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "library": "<path d=\"m16 6 4 14\" /> <path d=\"M12 6v14\" /> <path d=\"M8 8v12\" /> <path d=\"M4 4v16\" />", "list-checks": "<path d=\"M13 5h8\"/> <path d=\"M13 12h8\"/> <path d=\"M13 19h8\"/> <path d=\"m3 17 2 2 4-4\"/> <path d=\"m3 7 2 2 4-4\"/>", "flame": "<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M12 6v6l4 2\"/>", "hourglass": "<path d=\"M5 22h14\"/> <path d=\"M5 2h14\"/> <path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\"/> <path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\"/>", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>", "feather": "<path d=\"M14.086 18.412A2 2 0 0112.67 19H5v-7.672a2 2 0 01.586-1.414L11.75 3.75a6 6 0 118.49 8.49z\"/> <path d=\"M16 8 2 22\"/> <path d=\"M17.488 15H9\"/>", "sprout": "<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\"/> <path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\"/> <path d=\"M5 21h14\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"/>", "award": "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/> <circle cx=\"12\" cy=\"8\" r=\"6\"/>", "gem": "<path d=\"M10.5 3 8 9l4 13 4-13-2.5-6\"/> <path d=\"M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z\"/> <path d=\"M2 9h20\"/>", "rainbow": "<path d=\"M22 17a10 10 0 0 0-20 0\"/> <path d=\"M6 17a6 6 0 0 1 12 0\"/> <path d=\"M10 17a2 2 0 0 1 4 0\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <circle cx=\"12\" cy=\"12\" r=\"6\"/> <circle cx=\"12\" cy=\"12\" r=\"2\"/>", "rocket": "<path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\"/> <path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09\"/> <path d=\"M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z\"/> <path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05\"/>", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/> <path d=\"m9 12 2 2 4-4\"/>", "mountain": "<path d=\"m8 3 4 8 5-5 5 15H2L8 3z\"/>", "trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\"/> <path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\"/> <path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\"/> <path d=\"M4 22h16\"/> <path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/> <path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\"/>", "crown": "<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\"/> <path d=\"M5 21h14\"/>", "footprints": "<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\"/> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\"/> <path d=\"M16 17h4\"/> <path d=\"M4 13h4\"/>", "milestone": "<path d=\"M12 13v8\"/> <path d=\"M12 3v3\"/> <path d=\"M18.172 6a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z\"/>", "map": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"/> <path d=\"M15 5.764v15\"/> <path d=\"M9 3.236v15\"/>", "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/> <path d=\"M22 10v6\"/> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>", "trending-up": "<path d=\"M16 7h6v6\"/> <path d=\"m22 7-8.5 8.5-5-5L2 17\"/>", "dumbbell": "<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\"/> <path d=\"m2.5 21.5 1.4-1.4\"/> <path d=\"m20.1 3.9 1.4-1.4\"/> <path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\"/> <path d=\"m9.6 14.4 4.8-4.8\"/>", "zap": "<path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\"/>"};
+  const ICO = {"microscope": "<path d=\"M6 18h8\"/> <path d=\"M3 22h18\"/> <path d=\"M14 22a7 7 0 1 0 0-14h-1\"/> <path d=\"M9 14h2\"/> <path d=\"M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z\"/> <path d=\"M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3\"/>", "search-check": "<path d=\"m8 11 2 2 4-4\"/> <circle cx=\"11\" cy=\"11\" r=\"8\"/> <path d=\"m21 21-4.3-4.3\"/>", "pen-line": "<path d=\"M13 21h8\"/> <path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "library": "<path d=\"m16 6 4 14\" /> <path d=\"M12 6v14\" /> <path d=\"M8 8v12\" /> <path d=\"M4 4v16\" />", "list-checks": "<path d=\"M13 5h8\"/> <path d=\"M13 12h8\"/> <path d=\"M13 19h8\"/> <path d=\"m3 17 2 2 4-4\"/> <path d=\"m3 7 2 2 4-4\"/>", "flame": "<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M12 6v6l4 2\"/>", "hourglass": "<path d=\"M5 22h14\"/> <path d=\"M5 2h14\"/> <path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\"/> <path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\"/>", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>", "feather": "<path d=\"M14.086 18.412A2 2 0 0112.67 19H5v-7.672a2 2 0 01.586-1.414L11.75 3.75a6 6 0 118.49 8.49z\"/> <path d=\"M16 8 2 22\"/> <path d=\"M17.488 15H9\"/>", "sprout": "<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\"/> <path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\"/> <path d=\"M5 21h14\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"/>", "award": "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/> <circle cx=\"12\" cy=\"8\" r=\"6\"/>", "gem": "<path d=\"M10.5 3 8 9l4 13 4-13-2.5-6\"/> <path d=\"M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z\"/> <path d=\"M2 9h20\"/>", "rainbow": "<path d=\"M22 17a10 10 0 0 0-20 0\"/> <path d=\"M6 17a6 6 0 0 1 12 0\"/> <path d=\"M10 17a2 2 0 0 1 4 0\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <circle cx=\"12\" cy=\"12\" r=\"6\"/> <circle cx=\"12\" cy=\"12\" r=\"2\"/>", "rocket": "<path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\"/> <path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09\"/> <path d=\"M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z\"/> <path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05\"/>", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/> <path d=\"m9 12 2 2 4-4\"/>", "mountain": "<path d=\"m8 3 4 8 5-5 5 15H2L8 3z\"/>", "trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\"/> <path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\"/> <path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\"/> <path d=\"M4 22h16\"/> <path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/> <path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\"/>", "crown": "<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\"/> <path d=\"M5 21h14\"/>", "footprints": "<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\"/> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\"/> <path d=\"M16 17h4\"/> <path d=\"M4 13h4\"/>", "milestone": "<path d=\"M12 13v8\"/> <path d=\"M12 3v3\"/> <path d=\"M18.172 6a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z\"/>", "map": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"/> <path d=\"M15 5.764v15\"/> <path d=\"M9 3.236v15\"/>", "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/> <path d=\"M22 10v6\"/> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>", "trending-up": "<path d=\"M16 7h6v6\"/> <path d=\"m22 7-8.5 8.5-5-5L2 17\"/>", "dumbbell": "<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\"/> <path d=\"m2.5 21.5 1.4-1.4\"/> <path d=\"m20.1 3.9 1.4-1.4\"/> <path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\"/> <path d=\"m9.6 14.4 4.8-4.8\"/>", "zap": "<path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\"/>"};
   const BG_COUL = { // [clair, face, bord, encre] : copie du Cahier
     or: ["#fff1c2", "#f4c95a", "#c98d14", "#6b4300"], argent: ["#f4f6f9", "#cfd5de", "#8c96a5", "#3a414d"], bronze: ["#ffe4cc", "#eeaa72", "#b86a2c", "#5c2e0c"],
     rouge: ["#ffe0da", "#f59484", "#d14b38", "#6e1b10"], orange: ["#ffe8d2", "#f9a866", "#e0702a", "#6b3005"], jaune: ["#fff6c6", "#f6d955", "#d1aa15", "#5a4600"],
@@ -36838,6 +37308,8 @@ const LABO_BADGES = (function () {
     ["lp-progres", "Belle progression", "Gagner 20 points entre le diagnostic d’entrée et l’examen de fin de parcours", "trending-up", "losange", "violet"],
     ["lp-conso", "Consolidation", "Terminer 5 séries de consolidation de l’Approfondissement", "dumbbell", "carre", "orange"],
     ["lp-defi", "Défi relevé", "Réussir un défi de l’Approfondissement à 80 % ou plus", "zap", "etoile", "rouge"],
+    /* atelier d’ouverture « Les gestes du grammairien » (Augustin, 15/12/2026 : « l’atelier donne un badge ») */
+    ["lp-gestes", "Grammairien", "Terminer l’atelier d’ouverture « Les gestes du grammairien » d’un parcours", "microscope", "hexagone", "jaune"],
     ["lp-gammes", "Cinq gammes", "Faire valider 5 gammes d’écriture par le professeur", "pen-line", "bouclier", "rose"],
     /* « Mes erreurs » (Augustin, 11/12/2026 : « 3 items oui ») : 3 items de la fiche d’aide à la relecture acquis */
     ["lp-relecture", "Bon relecteur", "Acquérir 3 items de sa fiche « Mes erreurs » (réussis à deux contrôles de suite)", "search-check", "octogone", "bleu"]
@@ -36994,6 +37466,8 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
       else if (m[3] === 'c' && +x.total) cons.push(d);
       else if (m[3] === 'd' && +x.total && x.score / x.total >= .8) pose('lp-defi', d); }
     fin.sort((a, b) => a - b); cons.sort((a, b) => a - b);
+    /* atelier d’ouverture terminé (P.gestes[pid].date) → « Grammairien » */
+    for (const pid in ob(P.gestes)) pose('lp-gestes', deFr(ob(ob(P.gestes)[pid]).date));
     if (fin.length) pose('lp-etape', fin[0]);
     if (fin.length >= 10) pose('lp-10', fin[9]);
     if (cons.length >= 5) pose('lp-conso', cons[4]);

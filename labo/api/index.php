@@ -274,6 +274,7 @@ function typerLabo(array $l): array {
     if (array_key_exists('textes', $p)) $p['textes'] = typerCarte($p['textes'], function ($s) { $s = typer($s, ['ia'], ['t', 'q', 'd']); if (isset($s['c'])) { $s['c'] = array_values(array_unique(array_filter(array_map('intval', is_array($s['c']) ? array_slice($s['c'], 0, 20) : []), fn($i) => $i >= 0 && $i < 20))); } return $s; });
     foreach (['chrono', 'temps'] as $k) if (array_key_exists($k, $p)) $p[$k] = typerNombres($p[$k]);
     if (array_key_exists('diagH', $p)) $p['diagH'] = typerListe($p['diagH'], fn($h) => typer($h, ['ok', 'n'], ['pid', 'k', 'date']));
+    if (array_key_exists('gestes', $p)) $p['gestes'] = typerCarte($p['gestes'], fn($s) => typer($s, ['score', 'total'], ['date'])); /* atelier d’ouverture (15/12/2026) */
     if (array_key_exists('encours', $p)) $p['encours'] = typerCarte($p['encours'], function ($e) { /* progression en cours (07/12/2026) */
       $e = typer($e, ['ts', 'fin']);
       if (isset($e['r'])) $e['r'] = is_array($e['r']) ? array_map(fn($v) => is_string($v) ? sur($v) : null, array_values($e['r'])) : [];
@@ -343,6 +344,12 @@ function fusion($A, $B): array {
     foreach ([objA($a), objA($b)] as $m) foreach ($m as $k => $v) { $t = (float) (is_array($v) ? ($v['ts'] ?? 0) : 0); if ($t > $lim && (!isset($r[$k]) || (float) ($r[$k]['ts'] ?? 0) <= $t)) $r[$k] = $v; }
     return $r ?: new stdClass(); };
   $labo['parcours'] = array_merge($pa, $pb, ['prog' => $P ?: new stdClass(), 'diag' => (array_merge(objA($pa['diag'] ?? []), objA($pb['diag'] ?? [])) ?: new stdClass()), 'sortie' => (array_merge(objA($pa['sortie'] ?? []), objA($pb['sortie'] ?? [])) ?: new stdClass()), 'err' => $E ?: new stdClass(), 'diagH' => array_slice($H, -30), 'chrono' => $maxi($pa['chrono'] ?? [], $pb['chrono'] ?? []), 'temps' => $maxi($pa['temps'] ?? [], $pb['temps'] ?? []), 'textes' => (array_merge(objA($pa['textes'] ?? []), objA($pb['textes'] ?? [])) ?: new stdClass()), 'last' => $pb['last'] ?? ($pa['last'] ?? null), 'encours' => $encours($pa['encours'] ?? [], $pb['encours'] ?? [])]);
+  /* atelier d’ouverture « Les gestes du grammairien » (15/12/2026) : même réunion que merge.js gestes() */
+  if (isset($pa['gestes']) || isset($pb['gestes'])) { $r = objA($pa['gestes'] ?? []);
+    foreach (objA($pb['gestes'] ?? []) as $pid => $y) { $v = objA($r[$pid] ?? []); $y = objA($y);
+      if (empty($v['date'])) { $r[$pid] = $y; continue; } if (empty($y['date'])) continue;
+      $r[$pid] = array_merge($v, ['date' => jourFr($y['date']) < jourFr($v['date']) ? $y['date'] : $v['date'], 'score' => max((float) ($v['score'] ?? 0), (float) ($y['score'] ?? 0))]); }
+    $labo['parcours']['gestes'] = $r ?: new stdClass(); }
   if (isset($la['tempsC']) || isset($lb['tempsC'])) $labo['tempsC'] = $maxi($la['tempsC'] ?? [], $lb['tempsC'] ?? []); /* chronomètre des ceintures (06/12/2026) */
   foreach (['exercices', 'lecons'] as $k) if (isset($la[$k]) || isset($lb[$k])) { $r = objA($la[$k] ?? []);
     foreach (objA($lb[$k] ?? []) as $i => $s) { $v = $r[$i] ?? null; if (!$v || !(!empty(objA($v)['done']) && empty(objA($s)['done']))) $r[$i] = $s; }
@@ -1137,6 +1144,8 @@ function badgesParcours(array $P): array {
     elseif ($c === 'c' && +($x['total'] ?? 0)) $cons[] = $d;
     elseif ($c === 'd' && +($x['total'] ?? 0) && +($x['score'] ?? 0) / +$x['total'] >= .8) $pose('lp-defi', $d); }
   sort($fin); sort($cons);
+  /* atelier d’ouverture terminé → « Grammairien » (15/12/2026) */
+  foreach (objA($P['gestes'] ?? []) as $x) $pose('lp-gestes', dateFrMidi(objA($x)['date'] ?? ''));
   if ($fin) $pose('lp-etape', $fin[0]);
   if (count($fin) >= 10) $pose('lp-10', $fin[9]);
   if (count($cons) >= 5) $pose('lp-conso', $cons[4]);

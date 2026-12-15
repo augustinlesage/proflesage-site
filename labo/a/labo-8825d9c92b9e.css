@@ -1150,6 +1150,24 @@ html.dys .mb-mots-ko li{background:none;border:1px solid var(--line);color:inher
 /* gamme d'écriture qui semble venir de l'IA (15/12/2026) */
 .fb.ia-alerte{border:2px solid var(--brick,#b4442c);border-left-width:6px}
 .fb.ia-alerte .ia-choix{margin-top:8px;gap:8px;flex-wrap:wrap}
+/* ---------- Atelier d’ouverture « Les gestes du grammairien » (15/12/2026) ---------- */
+.carte-gestes{display:flex;gap:14px;align-items:flex-start;border-left:4px solid var(--icon)}
+.carte-gestes .cg-t{flex:1;min-width:0}.carte-gestes h3{margin:0 0 4px}
+.carte-gestes .cg-b,.g-entete .cg-b{flex:none;line-height:0}
+.cg-sur{margin:0;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.g-liste{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.g-liste>span,.g-aller{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:13px}
+.g-aller{cursor:pointer}.g-aller:hover,.g-aller:focus-visible{border-color:var(--clay)}
+.g-ico{display:inline-flex;color:var(--icon);vertical-align:-3px;margin-right:4px}.g-liste .g-ico,.g-nom .g-ico{margin-right:0}
+.g-entete{display:flex;gap:14px;align-items:flex-start}.g-entete>div:last-child{flex:1;min-width:0}.g-entete p:first-child{margin-top:0}
+.cart-geste{background:var(--sheet);border-color:var(--clay)}.cart-geste .cart-l{background:var(--icon);color:var(--sheet)}
+html.dys .cart-geste{border-color:var(--ink)}html.dys .cart-geste .cart-l{background:var(--ink)}
+.cart-geste+.exo{margin-top:22px}
+.g-tab td{vertical-align:top}.g-nom{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.g-res-h{display:flex;gap:14px;align-items:center}
+.side-plan a.side-gestes{font-weight:600;border-bottom:1px solid var(--line);margin-bottom:4px}
+@media (max-width:560px){.carte-gestes,.g-entete{gap:10px}.carte-gestes .cg-b svg,.g-entete .cg-b svg{width:44px;height:44px}.g-tab .g-nom{white-space:normal}}
+.cart-geste em.fx{font-style:normal;font-weight:700;color:inherit}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
