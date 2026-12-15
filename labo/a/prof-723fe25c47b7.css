@@ -1485,6 +1485,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.9em}
 .tb-vlist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
 .tb-v{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font-size:.9rem}
 .tb-v a{color:inherit}
+.tb-vd{color:var(--muted);font-size:.85em;white-space:nowrap}
 .tb-vi{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:999px;flex:none;color:var(--muted);background:var(--soft)}
 .tb-v.g1 .tb-vi{color:var(--tb-moy);background:color-mix(in srgb,var(--tb-moy) 14%,transparent)}
 .tb-v.g2 .tb-vi,.tb-v.g3 .tb-vi{color:var(--tb-ko);background:color-mix(in srgb,var(--tb-ko) 14%,transparent)}

@@ -37445,23 +37445,27 @@ const LABO_TDB = (function () {
       if (synth.lots.length || synth.test) liste.unshift({ recu: x.maj || new Date().toISOString(), bilan: synth });
       if (liste.length) k = LABO_BILAN.calcEleve(liste, ctx.niv, R);
     }
-    /* points de vigilance : [gravité 3 critique / 2 important / 1 à surveiller / 0 info, icône, texte] */
+    /* points de vigilance : [gravité 3 critique / 2 important / 1 à surveiller / 0 info, icône, texte, date] (date ajoutée le 15/12/2026) */
     const V = [];
+    const leD = d => d && !isNaN(d) ? 'le ' + frD(d) : '', depD = d => d && !isNaN(d) ? 'depuis le ' + frD(d) : '';
+    const derS = L => L.length ? L[L.length - 1].d : null;
+    const premiere = J.filter(e => !e.import && e.ts).map(e => new Date(e.ts)).concat(x.vu ? [new Date(x.vu)] : []).sort((a, b) => a - b)[0] || null;
+    const dTest = tests.length ? new Date(tests[tests.length - 1].ts) : (test && test.date ? deFr(test.date) : null);
     const jSans = derniere ? Math.floor((Date.now() - derniere) / JOUR) : null;
-    if (!series.length && !ceintures.length) V.push([3, 'clock', x.etat || J.length ? 'Aucune série terminée' : 'Jamais connecté']);
-    else if (jSans >= 14) V.push([3, 'clock', `Inactif depuis ${jSans}${NNB}jours`]);
-    else if (jSans >= 7) V.push([2, 'clock', `Inactif depuis ${jSans}${NNB}jours`]);
+    if (!series.length && !ceintures.length) V.push([3, 'clock', x.etat || J.length ? 'Aucune série terminée' : 'Jamais connecté', x.etat || J.length ? (premiere ? 'connecté ' + leD(premiere) : '') : '']);
+    else if (jSans >= 14) V.push([3, 'clock', `Inactif depuis ${jSans}${NNB}jours`, 'dernière activité ' + leD(derniere)]);
+    else if (jSans >= 7) V.push([2, 'clock', `Inactif depuis ${jSans}${NNB}jours`, 'dernière activité ' + leD(derniere)]);
     const sus30 = series.filter(s => s.raison && s.d >= ilya30);
-    if (sus30.length) V.push([sus30.length >= 3 ? 3 : 2, 'zap', `${sus30.length} série${sus30.length > 1 ? 's' : ''} faite${sus30.length > 1 ? 's' : ''} trop vite (non comptée${sus30.length > 1 ? 's' : ''})`]);
-    if (tendance != null && tendance <= -15) V.push([2, 'bas', `Résultats en baisse (${tendance}${NNB}points sur les 5 dernières séries)`]);
-    for (const l of Object.values(lots)) { const v = l.series.filter(s => !s.raison); if (v.length >= 3 && v.slice(-3).every(s => s.pct < 50)) V.push([2, 'alerte', `Bloqué sur «${NNB}${l.nom}${NNB}» (3 séries sous 50${NNB}%)`]); }
+    if (sus30.length) V.push([sus30.length >= 3 ? 3 : 2, 'zap', `${sus30.length} série${sus30.length > 1 ? 's' : ''} faite${sus30.length > 1 ? 's' : ''} trop vite (non comptée${sus30.length > 1 ? 's' : ''})`, (sus30.length > 1 ? 'la dernière ' : '') + leD(derS(sus30))]);
+    if (tendance != null && tendance <= -15) V.push([2, 'bas', `Résultats en baisse (${tendance}${NNB}points sur les 5 dernières séries)`, 'dernière série ' + leD(derS(valides))]);
+    for (const l of Object.values(lots)) { const v = l.series.filter(s => !s.raison); if (v.length >= 3 && v.slice(-3).every(s => s.pct < 50)) V.push([2, 'alerte', `Bloqué sur «${NNB}${l.nom}${NNB}» (3 séries sous 50${NNB}%)`, 'dernière série ' + leD(derS(v))]); }
     if (testDoms) for (const [d, st] of Object.entries(testDoms)) if (st === 'travailler') {
       const fait = Object.values(lots).some(l => l.dom === d && l.valides);
-      if (!fait) V.push([1, 'compass', `${NOMDOM[d] || d}${NNB}: à travailler d’après le test, aucun lot fait`]);
+      if (!fait) V.push([1, 'compass', `${NOMDOM[d] || d}${NNB}: à travailler d’après le test, aucun lot fait`, depD(dTest)]);
     }
     const hon = valides.filter(s => s.mode === 'honneur' && s.id !== MOTS_ID).length; /* les mots nouveaux se révisent toujours sur l'honneur */
-    if (valides.length >= 5 && hon / valides.length >= 0.7) V.push([1, 'info', `Surtout «${NNB}sur l’honneur${NNB}» (${hon} séries sur ${valides.length})`]);
-    if (series.length && cible && temps7 < cible * 60 / 3 && jSans != null && jSans < 7) V.push([1, 'clock', `Peu de temps cette semaine (${duree(temps7)})`]);
+    if (valides.length >= 5 && hon / valides.length >= 0.7) V.push([1, 'info', `Surtout «${NNB}sur l’honneur${NNB}» (${hon} séries sur ${valides.length})`, 'dernière ' + leD(derS(valides.filter(s => s.mode === 'honneur' && s.id !== MOTS_ID)))]);
+    if (series.length && cible && temps7 < cible * 60 / 3 && jSans != null && jSans < 7) V.push([1, 'clock', `Peu de temps cette semaine (${duree(temps7)})`, 'du ' + frD(new Date(ilya7)) + ' au ' + frD(new Date())]);
     const aValider = ceintures.filter(c => c.s.etat === 'reussie');
     /* gammes d'écriture envoyées (dernier texte de chaque gamme) et validées par le professeur (07/12/2026) */
     const GV = x.gammes || {}, GM = {};
@@ -37472,7 +37476,7 @@ const LABO_TDB = (function () {
     /* une gamme « à reprendre » sort de « à valider » tant que l'élève ne l'a pas renvoyée (Augustin, 09/12/2026) */
     gammes.forEach(g => { g.rep = aReprendre(g); });
     const gammesAV = gammes.filter(g => !g.valide && !g.rep);
-    if (aValider.length) V.push([0, 'award', `${aValider.length} ceinture${aValider.length > 1 ? 's' : ''} à valider`]);
+    if (aValider.length) V.push([0, 'award', `${aValider.length} ceinture${aValider.length > 1 ? 's' : ''} à valider`, (aValider.length > 1 ? 'la dernière ' : '') + leD(aValider.map(c => deFr(c.s.date)).filter(Boolean).sort((a, b) => b - a)[0])]);
     V.sort((a, b) => b[0] - a[0]);
     return { chrono, x, J, series, valides, reussite, tendance, derniere, tempsTotal, tempsParcours, tempsCeintures, temps7, series7, jours: jours.size, tempsJour, lots, doms, testDoms, tests, test,
       ceintures, hautes, etapes, exercices, lecons, badges: B, k, V, aValider, gammes, gammesAV };
@@ -37482,7 +37486,10 @@ const LABO_TDB = (function () {
   const barre = (p, w = 90) => p == null ? '<span class="muted">–</span>' : `<span class="tb-barre" style="--w:${w}px"><span style="width:${Math.max(3, p)}%" class="${p >= 80 ? 'ok' : p >= 60 ? 'moy' : 'ko'}"></span></span><b class="tb-pct">${p}${NNB}%</b>`;
   const tend = t => t == null ? '<span class="muted">–</span>' : `<span class="tb-tend ${t >= 5 ? 'ok' : t <= -5 ? 'ko' : ''}">${ico(t >= 5 ? 'haut' : t <= -5 ? 'bas' : 'egal', 14)}${t > 0 ? '+' : t < 0 ? '−' : ''}${Math.abs(t)}</span>`;
   const GRAV = ['info', 'surveiller', 'important', 'critique'], GRAVN = ['Information', 'À surveiller', 'Important', 'Prioritaire'];
-  const vig = v => `<li class="tb-v g${v[0]}"><span class="tb-vi">${ico(v[2] && ICO[v[1]] ? v[1] : 'alerte', 16)}</span><span><b>${GRAVN[v[0]]}</b> · ${esc(v[2])}</span></li>`;
+  /* date du point de vigilance (15/12/2026) : rien si elle manque ou si elle ne contient pas de date */
+  const vDate = v => v[3] && /\d\d\/\d\d\/\d{4}/.test(v[3]) ? ` <span class="tb-vd">· ${esc(v[3])}</span>` : '';
+  const vTxt = v => v[2] + (v[3] && /\d\d\/\d\d\/\d{4}/.test(v[3]) ? ` (${v[3]})` : '');
+  const vig = v => `<li class="tb-v g${v[0]}"><span class="tb-vi">${ico(v[2] && ICO[v[1]] ? v[1] : 'alerte', 16)}</span><span><b>${GRAVN[v[0]]}</b> · ${esc(v[2])}${vDate(v)}</span></li>`;
   const tuile = (lbl, val, sous) => `<div class="tb-tuile"><span class="tb-tl">${lbl}</span><b class="tb-tv">${val}</b>${sous ? `<span class="tb-ts">${sous}</span>` : ''}</div>`;
 
   /* histogramme : une barre par jour (minutes), survol = valeur */
@@ -37545,7 +37552,7 @@ const LABO_TDB = (function () {
       catch (err) {
         console.error('Tableau de bord, données illisibles pour', x.el, err);
         x.illisible = true; A[x.el] = analyse({ el: x.el, journal: [], bilans: [], etat: null, vu: x.vu }, ctx, noms);
-        A[x.el].V.unshift([3, 'alerte', 'Données en partie illisibles' + NNB + ': progression non analysée']);
+        A[x.el].V.unshift([3, 'alerte', 'Données en partie illisibles' + NNB + ': progression non analysée', 'le ' + frD(new Date())]);
       }
     }
     CACHE = { cl: ctx.clSel, data, A, noms, c };
@@ -37738,7 +37745,7 @@ ${AV.map(({ e, v }) => `<li><span><a href="#" data-x="tdb-eleve" data-el="${esc(
 ${GA.map(({ e, g }) => gammeHTML(e, g)).join('')}</ul>` : '<p class="small muted">Aucune pour cette classe.</p>'}${GR.length ? `<p class="small muted">${GR.length} à reprendre (${GR.map(x => esc(x.e.prenom)).join(', ')})${NB}: ${GR.length > 1 ? 'elles reviendront' : 'elle reviendra'} ici quand l’élève ${GR.length > 1 ? 'les aura renvoyées' : 'l’aura renvoyée'}.</p>` : ''}</div>
 <div class="card"><h3>Envois récents <span class="small muted">(7 derniers jours, ${EN.length})</span></h3>${EN.length ? `<ul class="tb-envois tb-envois-tous">${EN.map(({ e, ev, d }) => `<li><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${JOURNAL_TXT(ev, noms)} <span class="small muted">· ${quand(d)}</span></li>`).join('')}</ul>` : '<p class="small muted">Rien cette semaine.</p>'}<p class="small"><a href="#" data-o="historique">Tout l’historique de la classe →</a></p></div>
 </div>
-<div class="card"><h3>Points de vigilance <span class="small muted">(${vigs.length})</span></h3>${vigs.length ? (() => { const V = vigs.sort((p, q) => q.v[0] - p.v[0]), li = ({ e, v }) => `<li class="tb-v g${v[0]}"><span class="tb-vi">${ico(v[1], 16)}</span><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc(v[2])}</span></li>`, MAXV = 6;
+<div class="card"><h3>Points de vigilance <span class="small muted">(${vigs.length})</span></h3>${vigs.length ? (() => { const V = vigs.sort((p, q) => q.v[0] - p.v[0]), li = ({ e, v }) => `<li class="tb-v g${v[0]}"><span class="tb-vi">${ico(v[1], 16)}</span><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc(v[2])}${vDate(v)}</span></li>`, MAXV = 6;
   return `<ul class="tb-vlist">${V.slice(0, MAXV).map(li).join('')}</ul>${V.length > MAXV ? `<details class="tb-plus"><summary>Voir les ${V.length - MAXV} autres</summary><ul class="tb-vlist">${V.slice(MAXV).map(li).join('')}</ul></details>` : ''}`; })() : '<p class="small muted">Rien à signaler.</p>'}</div>
 <p class="small muted p-vers-tdb">L’activité de la classe, partie par partie, est dans le <a href="#" data-o="tdb">Tableau de bord</a>.</p>`);
   }
@@ -37853,7 +37860,7 @@ ${LABO_MB.classe(L, { erreurs: erreursClasse(data.eleves, true), lots })}`);
 ${diagCell(DG[li])}
 ${PARTS.map(([k], i) => partCell(P && P[i], k === 'ceintures' ? ceintX(a) : '')).join('')}
 <td class="n p-moy">${notes && notes.moy != null ? `<b>${virgule(notes.moy)}</b>` : '<span class="muted">–</span>'}</td><td class="n">${nbB}</td>
-<td>${vg.slice(0, 3).map(v => `<span class="tb-vchip g${v[0]}" title="${esc(v[2])}">${ico(v[1], 14)}</span>`).join('')}${vg.length > 3 ? '<span class="small muted">…</span>' : ''}${vg.length ? '' : '<span class="muted">–</span>'}</td></tr>`; }).join('');
+<td>${vg.slice(0, 3).map(v => `<span class="tb-vchip g${v[0]}" title="${esc(vTxt(v))}">${ico(v[1], 14)}</span>`).join('')}${vg.length > 3 ? '<span class="small muted">…</span>' : ''}${vg.length ? '' : '<span class="muted">–</span>'}</td></tr>`; }).join('');
     const mNote = moyN(L.map(l => l.notes && l.notes.moy));
     const pied = `<tr><th scope="row">Classe</th><td class="small p-nw">${actifs.length}/${L.length} connecté${actifs.length > 1 ? 's' : ''}<br><span class="muted">${nAct7} actif${nAct7 > 1 ? 's' : ''} en 7${NNB}j</span></td>
 <td class="n small">moyenne<br>${actifs.length ? duree(Math.round(actifs.reduce((s, l) => s + l.a.tempsTotal, 0) / actifs.length)) : '–'}</td>
@@ -38026,7 +38033,7 @@ ${effacerJours(a, id)}`;
     const mn = s => String(Math.round(s / 6) / 10).replace('.', ',');
     for (const e of c.eleves) { const a = A[e.id]; if (!a) continue;
       t.push([c.nom, e.prenom, a.derniere ? frD(a.derniere) : '', mn(a.temps7), mn(a.tempsTotal), a.jours, a.valides.length, a.series.length - a.valides.length, a.reussite ?? '', a.tendance ?? '', a.ceintures.length, a.aValider.length,
-        a.badges.filter(b => b.ok).map(b => b.nom).join(', '), a.k ? virgule(a.k.note) : '', a.V.filter(v => v[0] >= 1).map(v => v[2]).join(' · ')]); }
+        a.badges.filter(b => b.ok).map(b => b.nom).join(', '), a.k ? virgule(a.k.note) : '', a.V.filter(v => v[0] >= 1).map(vTxt).join(' · ')]); }
     return t;
   }
   /* ---------- export pour le Cahier de suivi : badges datés, ceintures, quelques chiffres (toutes les classes) ---------- */
