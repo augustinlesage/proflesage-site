@@ -437,33 +437,59 @@ html.diaporama .diapo-nav{position:sticky;bottom:0;background:var(--paper);paddi
 @media print{.ab-cal{grid-template-columns:repeat(11,1fr);overflow:visible}}
 /* Version papier de la page en diaporama (Rentrée), bouton « Imprimer » réservé à l’enseignant : toutes les parties à la suite */
 #impression{display:none}
+/* Règles du contenu imprimé (sans effet à l’écran : #impression n’y est jamais affiché, sauf hors champ pour mettre le livret en pages) */
+#impression .tableau{padding:22px 26px 22px;border-width:7px}
+#impression .diapo-titre h1{font-size:26pt}
+#impression .impr-som{columns:2;column-gap:28px;margin:14px 0 0;padding-left:1.4em;font-size:10pt}
+#impression .impr-som li{break-inside:avoid;margin:0 0 3px}
+#impression .impr-partie{margin:0 0 6px;break-before:auto}
+#impression .impr-h{display:flex;align-items:center;gap:9px;font:700 14pt var(--f-titre);color:var(--g);margin:16px 0 8px;break-after:avoid}
+#impression .impr-h span{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;border-radius:999px;background:var(--g);color:#fff;font-size:10pt}
+#impression .bloc{margin:0 0 12px}
+#impression .bloc h3{font-size:12pt;break-after:avoid}
+#impression .carte,#impression .chiffres>div,#impression li,#impression figure,#impression tr{break-inside:avoid}
+#impression .cartes3,#impression .chiffres{gap:8px;margin-bottom:10px}
+#impression .chiffres b{font-size:15pt}
+#impression .scene{grid-template-columns:120px minmax(0,1fr);gap:14px}
+#impression .illus img{max-height:62mm;width:auto;max-width:100%}
+#impression .appli img{width:48px;height:48px}
+#impression .stylo-outil img{width:38mm!important;height:auto}
+#impression .ab-fig,#impression .impr-bloc,#impression .bloc:has(.triangle){break-inside:avoid}
+#impression .diapo-fin,#impression .diapo-nav,#impression .som-num{display:none}
+#impression .impr-url{font-size:.85em;color:#555;word-break:break-all}
+#impression a{color:inherit}
 @media print{
   html.impression body>:not(#impression){display:none!important}
   html.impression #impression{display:block;font-size:10.5pt;line-height:1.45}
   html.impression{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:#fff}
   html.impression body{background:#fff}
   @page{size:A4;margin:14mm 14mm 16mm;@bottom-center{content:"La classe de M. Lesage · proflesage.fr · " counter(page) " / " counter(pages);font:8pt sans-serif;color:#666}}
-  #impression .tableau{padding:22px 26px 22px;border-width:7px}
-  #impression .diapo-titre h1{font-size:26pt}
-  #impression .impr-som{columns:2;column-gap:28px;margin:14px 0 0;padding-left:1.4em;font-size:10pt}
-  #impression .impr-som li{break-inside:avoid;margin:0 0 3px}
-  #impression .impr-partie{margin:0 0 6px;break-before:auto}
-  #impression .impr-h{display:flex;align-items:center;gap:9px;font:700 14pt var(--f-titre);color:var(--g);margin:16px 0 8px;break-after:avoid}
-  #impression .impr-h span{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;border-radius:999px;background:var(--g);color:#fff;font-size:10pt}
-  #impression .bloc{margin:0 0 12px}
-  #impression .bloc h3{font-size:12pt;break-after:avoid}
-  #impression .carte,#impression .chiffres>div,#impression li,#impression figure,#impression tr{break-inside:avoid}
-  #impression .cartes3,#impression .chiffres{gap:8px;margin-bottom:10px}
-  #impression .chiffres b{font-size:15pt}
-  #impression .scene{grid-template-columns:120px minmax(0,1fr);gap:14px}
-  #impression .illus img{max-height:62mm;width:auto;max-width:100%}
-  #impression .appli img{width:48px;height:48px}
-  #impression .stylo-outil img{width:38mm!important;height:auto}
-  #impression .ab-fig,#impression .impr-bloc,#impression .bloc:has(.triangle){break-inside:avoid}
-  #impression .diapo-fin,#impression .diapo-nav,#impression .som-num{display:none}
-  #impression .impr-url{font-size:.85em;color:#555;word-break:break-all}
-  #impression a{color:inherit}
 }
+/* Choix du format (menu du bouton « Imprimer ») */
+.impr-choix-zone{position:relative;display:inline-flex}
+.impr-choix{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:30;display:grid;gap:4px;min-width:250px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 22px rgb(0 0 0/.16)}
+.impr-choix[hidden]{display:none}
+.diapo-nav .impr-choix button{display:block;width:100%;text-align:left;border:0;border-radius:8px;padding:8px 10px;background:none;font-weight:600}
+.diapo-nav .impr-choix button:hover,.diapo-nav .impr-choix button:focus-visible{background:color-mix(in srgb,var(--ink) 7%,var(--card))}
+.impr-choix small{display:block;font-weight:400;font-size:.8rem;color:var(--muted);margin-top:2px}
+/* Livret A5 : pages de 148,5 × 210 mm mises en pages hors champ, puis imposées deux par deux sur des feuilles A4 paysage recto-verso */
+html.livret-mesure #impression{display:block;position:absolute;left:-10000px;top:0;width:148.5mm;background:#fff}
+#impression .livret-page{width:148.5mm;height:210mm;box-sizing:border-box;padding:11mm 11mm 0;position:relative;overflow:hidden;background:#fff;font-size:9.5pt;line-height:1.4}
+#impression .livret-corps{height:calc(210mm - 11mm - 13mm);overflow:hidden}
+#impression .livret-corps>*>:first-child,#impression .livret-corps>:first-child{margin-top:0}
+#impression .livret-pied{position:absolute;left:11mm;right:11mm;bottom:6mm;display:flex;justify-content:space-between;font:7.5pt sans-serif;color:#666}
+#impression .livret-feuille{display:flex;width:297mm;height:210mm;overflow:hidden;break-after:page;page-break-after:always}
+#impression .livret-feuille:last-child{break-after:auto;page-break-after:auto}
+#impression .livret-page .tableau{padding:14px 16px;border-width:5px}
+#impression .livret-page .diapo-titre h1{font-size:19pt}
+#impression .livret-page .impr-som{columns:1;font-size:9pt}
+#impression .livret-page .impr-h{font-size:12pt;margin:10px 0 6px}
+#impression .livret-page .bloc h3{font-size:10.5pt}
+#impression .livret-page .illus img{max-height:48mm}
+#impression .livret-page .scene{grid-template-columns:80px minmax(0,1fr);gap:10px}
+#impression .livret-page .cartes3{grid-template-columns:1fr 1fr}
+#impression .livret-zoom{transform-origin:top left}
+
 /* Rentrée : Pronote et WebCollège */
 .appli{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start}
 .appli>img{width:64px;height:64px;border-radius:16px;box-shadow:0 1px 3px rgb(0 0 0/.15)}
@@ -1513,7 +1539,11 @@ function vuePage(v){
     corps += '<nav class="diapo-nav" aria-label="Diaporama">'+
       '<a class="prec" href="#'+(seq[k-1]||"")+'"'+(k>0?'':' aria-disabled="true" tabindex="-1"')+'>'+ic("fleche")+'Précédent</a>'+
       '<span class="num">'+(k+1)+' / '+seq.length+'</span><span class="aide">Flèches du clavier pour avancer</span>'+
-      (PROF ? '<button type="button" data-imprimer title="Version papier de toutes les parties (réservé à l’enseignant)">Imprimer</button>' : '')+
+      (PROF ? '<span class="impr-choix-zone"><button type="button" data-imprimer aria-haspopup="true" aria-expanded="false" title="Version papier de toutes les parties (réservé à l’enseignant)">Imprimer</button>'+
+        '<span class="impr-choix" role="menu" hidden>'+
+          '<button type="button" role="menuitem" data-imprimer-format="a4">Pages A4<small>Toutes les parties à la suite, en portrait</small></button>'+
+          '<button type="button" role="menuitem" data-imprimer-format="livret">Livret A5<small>A4 paysage recto-verso (bord court), à plier en deux</small></button>'+
+        '</span></span>' : '')+
       '<button type="button" data-presenter>'+(document.documentElement.classList.contains("diaporama")?"Quitter la présentation":"Présenter")+'</button>'+
       '<a class="suiv" href="#'+(seq[k+1]||"")+'"'+(k<seq.length-1?'':' aria-disabled="true" tabindex="-1"')+'>Suivant'+ic("fleche")+'</a></nav>';
   }
@@ -1818,8 +1848,9 @@ function presenter(on){
 }
 document.addEventListener("click", ev=>{ const b = ev.target.closest("[data-presenter]"); if(b) presenter(!document.documentElement.classList.contains("diaporama")); });
 /* Version papier (enseignant) : toutes les parties du diaporama à la suite, avec un sommaire, en thème clair, puis impression du navigateur (PDF) */
-function imprimerDiapos(){
+function imprimerDiapos(format){
   if(!DIAPOS || !PROF) return;
+  const livret = format==="livret";
   const H = document.documentElement, base = DIAPOS.seq[0], it = PAGES[base];
   const tpl = v => document.querySelector('template[data-page="'+v+'"]');
   const parties = it.enfants.filter(visible).filter(e=>tpl(e.vue));
@@ -1845,13 +1876,109 @@ function imprimerDiapos(){
   });
   const imgs = [...z.querySelectorAll("img")]; imgs.forEach(i=>i.loading="eager");
   const theme = H.getAttribute("data-theme");
-  const fin = ()=>{ H.classList.remove("impression"); if(theme===null) H.removeAttribute("data-theme"); else H.setAttribute("data-theme",theme); z.innerHTML = ""; removeEventListener("afterprint",fin); };
-  Promise.all(imgs.map(i=>i.complete ? 0 : new Promise(r=>{ i.onload = i.onerror = r; setTimeout(r,4000); }))).then(()=>{
-    H.classList.add("impression"); H.setAttribute("data-theme","light");
+  let page = null;
+  const fin = ()=>{ H.classList.remove("impression","livret-mesure"); if(page) page.remove(); if(theme===null) H.removeAttribute("data-theme"); else H.setAttribute("data-theme",theme); z.innerHTML = ""; removeEventListener("afterprint",fin); };
+  Promise.all(imgs.map(i=>i.complete ? 0 : new Promise(r=>{ i.onload = i.onerror = r; setTimeout(r,4000); }))).then(()=>document.fonts ? document.fonts.ready : 0).then(()=>{
+    H.setAttribute("data-theme","light");
+    if(livret){
+      H.classList.add("livret-mesure");
+      mettreEnLivret(z);
+      H.classList.remove("livret-mesure");
+      page = document.createElement("style");
+      page.textContent = "@media print{@page{size:A4 landscape;margin:0;@bottom-center{content:none}}}";
+      document.head.appendChild(page);
+    }
+    H.classList.add("impression");
     addEventListener("afterprint",fin); window.print();
   });
 }
-document.addEventListener("click", ev=>{ if(ev.target.closest("[data-imprimer]")) imprimerDiapos(); });
+/* Livret : le contenu est coulé dans des pages A5 (148,5 × 210 mm), puis les pages sont imposées sur des feuilles A4 paysage.
+   Une feuille = 4 pages : recto [dernière, 1re], verso [2e, avant-dernière]… Imprimées en recto-verso bord court, les feuilles
+   empilées puis pliées en deux forment le livret, pages dans l’ordre. */
+function mettreEnLivret(z){
+  const source = z.firstElementChild; if(!source) return;
+  source.remove();
+  const pages = [];
+  const TITRES = "H1,H2,H3,H4,H5";
+  const estTitre = n => n && n.nodeType===1 && (n.matches(TITRES) || n.classList.contains("impr-h"));
+  // Éléments jamais coupés entre deux pages
+  const INSECABLE = "p,h1,h2,h3,h4,h5,li,tr,figure,img,svg,table:not(:has(tbody>tr:nth-child(3))),.carte,.chiffres>div,.impr-bloc,.ab-fig,.illus,.appli,.diapo-titre,.impr-h,.scene>*,blockquote,.triangle,.stylo-outil";
+  const nouvellePage = ()=>{
+    const p = document.createElement("div"); p.className = "livret-page";
+    p.innerHTML = '<div class="livret-corps"></div><div class="livret-pied"><span>La classe de M. Lesage · proflesage.fr</span><span class="livret-num"></span></div>';
+    z.appendChild(p); pages.push(p); return p.querySelector(".livret-corps");
+  };
+  const deborde = c => c.scrollHeight > c.clientHeight + 1;
+  let corps = nouvellePage();
+  // chaine : les éléments englobants (racine comprise) recréés à vide en haut de chaque nouvelle page
+  const coque = el => { const c = el.cloneNode(false); c.removeAttribute("id"); return c; };
+  const ouvrir = chaine => { let parent = corps; const copies = []; chaine.forEach(el=>{ const c = coque(el); parent.appendChild(c); copies.push(c); parent = c; }); return copies; };
+  const videPage = c => !c.textContent.trim() && !c.querySelector("img,svg,table");
+  let copies = ouvrir([source]);
+  // Place n (enfant de chaine[chaine.length-1]) dans la copie courante de son parent
+  const placer = (n, chaine) => {
+    const parent = copies[chaine.length-1];
+    if(n.nodeType===3){ if(n.textContent.trim() || parent.lastChild) parent.appendChild(n.cloneNode()); return; }
+    if(n.nodeType!==1) return;
+    const essai = n.cloneNode(true); parent.appendChild(essai);
+    if(!deborde(corps)) return;
+    essai.remove();
+    const coupable = !n.matches(INSECABLE) && n.children.length > 1 && ![...n.childNodes].some(t=>t.nodeType===3 && t.textContent.trim());
+    if(coupable){
+      // On ouvre l’élément et on place ses enfants un par un
+      const c = coque(n); parent.appendChild(c); copies.push(c);
+      const sous = chaine.concat([n]);
+      [...n.childNodes].forEach(e=>placer(e, sous));
+      copies.pop();
+      return;
+    }
+    // Page suivante, en emportant le titre resté seul en bas de page
+    if(!videPage(corps)){
+      // Titres en bas de page (au niveau du parent, ou plus haut si le parent vient d’être ouvert et est encore vide)
+      const vide = e => !e.textContent.trim() && !e.querySelector("img,svg,table");
+      let niv = chaine.length-1; while(niv>0 && vide(copies[niv])) niv--;
+      const orphelins = [];
+      let d = copies[niv].lastElementChild;
+      while(d && (d===copies[niv+1] || estTitre(d))){ if(d!==copies[niv+1]) orphelins.unshift(d); d = d.previousElementSibling; }
+      corps = nouvellePage();
+      const vieux = copies;
+      copies = ouvrir(chaine);
+      orphelins.forEach(o=>copies[niv].insertBefore(o, copies[niv+1]||null));
+      // Copies vides laissées en bas de l’ancienne page
+      for(let i=vieux.length-1;i>0;i--) if(vide(vieux[i])) vieux[i].remove();
+    }
+    const el = n.cloneNode(true); copies[chaine.length-1].appendChild(el);
+    if(deborde(corps)){
+      // Trop grand même seul sur une page : on le réduit
+      const r = Math.max(.4, (corps.clientHeight - (el.offsetTop - corps.offsetTop)) / el.offsetHeight);
+      el.style.zoom = r.toFixed(3);
+    }
+  };
+  [...source.childNodes].forEach(n=>placer(n, [source]));
+  // Une page vide à la fin ne sert à rien
+  while(pages.length > 1 && videPage(pages[pages.length-1].querySelector(".livret-corps"))) pages.pop().remove();
+  pages.forEach((p,i)=>{ p.querySelector(".livret-num").textContent = (i+1)+" / "+pages.length; });
+  // Nombre de pages multiple de 4 : pages blanches ajoutées avant la 4ᵉ de couverture (la dernière page reste au dos)
+  const blanche = ()=>{ const p = document.createElement("div"); p.className = "livret-page"; return p; };
+  const suite = pages.slice();
+  while(suite.length % 4) suite.splice(Math.max(1, suite.length-1), 0, blanche());
+  const n = suite.length;
+  z.innerHTML = "";
+  for(let f=0; f<n/4; f++){
+    [[n-1-2*f, 2*f], [2*f+1, n-2-2*f]].forEach(([g,d])=>{
+      const feuille = document.createElement("div"); feuille.className = "livret-feuille";
+      feuille.append(suite[g], suite[d]); z.appendChild(feuille);
+    });
+  }
+}
+document.addEventListener("click", ev=>{
+  const choix = ev.target.closest("[data-imprimer-format]");
+  document.querySelectorAll(".impr-choix").forEach(m=>{ if(!choix && m.parentNode.contains(ev.target) && ev.target.closest("[data-imprimer]")) return; m.hidden = true; m.parentNode.querySelector("[data-imprimer]").setAttribute("aria-expanded","false"); });
+  if(choix){ imprimerDiapos(choix.dataset.imprimerFormat); return; }
+  const b = ev.target.closest("[data-imprimer]");
+  if(b){ const m = b.parentNode.querySelector(".impr-choix"); m.hidden = !m.hidden; b.setAttribute("aria-expanded", String(!m.hidden)); if(!m.hidden) m.querySelector("button").focus(); }
+});
+document.addEventListener("keydown", ev=>{ if(ev.key==="Escape") document.querySelectorAll(".impr-choix:not([hidden])").forEach(m=>{ m.hidden = true; const b = m.parentNode.querySelector("[data-imprimer]"); b.setAttribute("aria-expanded","false"); b.focus(); }); });
 document.addEventListener("fullscreenchange", ()=>{ if(!document.fullscreenElement && document.documentElement.classList.contains("diaporama")) presenter(false); });
 document.addEventListener("keydown", ev=>{
   if(!DIAPOS || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
