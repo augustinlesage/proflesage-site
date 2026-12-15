@@ -8,13 +8,15 @@ import xml.etree.ElementTree as ET
 F = sys.argv[1] if len(sys.argv) > 1 else "bibliotheque/catalogue.json"
 UA = {"User-Agent": "proflesage-bibliotheque/1.0"}
 
-def get(url, tries=3):
+def get(url, tries=2):
     for k in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=12) as r:
                 return r.read()
         except Exception as e:
-            err = e; time.sleep(2 + 3 * k)
+            err = e
+            if "429" in str(e): break  # quota Google épuisé : inutile d'insister
+            time.sleep(2)
     print("  échec", url[:90], err, file=sys.stderr); return None
 
 def propre(s): return re.sub(r"\s+", " ", re.sub(r"^[\s\[]+|[\s\],;:/.]+$", "", s or "")).strip()
@@ -54,7 +56,15 @@ def google(isbn):
             return {"publisher": v.get("publisher", ""), "year": annee(v.get("publishedDate", "")), "pages": str(v.get("pageCount") or "")}
     return {}
 
+def editeur(p):
+    vus, L = set(), []
+    for x in (y.strip() for y in (p or "").split(",")):
+        if x and x.lower() not in vus: vus.add(x.lower()); L.append(x[:1].upper() + x[1:])
+    return ", ".join(L)
+
+def ecrire(): json.dump(cat, open(F, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 cat = json.load(open(F, encoding="utf-8"))
+debut = time.time()
 stats = {"publisher": 0, "year": 0, "pages": 0}
 for n, b in enumerate(cat, 1):
     if all(b.get(k) for k in stats) or not b.get("isbn"): continue
@@ -66,5 +76,9 @@ for n, b in enumerate(cat, 1):
             if not b.get(k) and d.get(k): b[k] = d[k]; stats[k] += 1
         time.sleep(0.4)
     print(n, b["isbn"], b["title"][:40], "|", b.get("publisher", ""), b.get("year", ""), b.get("pages", ""), flush=True)
-json.dump(cat, open(F, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    if n % 10 == 0: ecrire()
+    if time.time() - debut > 40 * 60: print("Temps écoulé : le reste au prochain passage."); break
+for b in cat:
+    if b.get("publisher"): b["publisher"] = editeur(b["publisher"])
+ecrire()
 print("Complétés :", stats, "· sans éditeur :", sum(1 for b in cat if not b.get("publisher")), "· sans année :", sum(1 for b in cat if not b.get("year")), "· sans pages :", sum(1 for b in cat if not b.get("pages")))
