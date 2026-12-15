@@ -35369,7 +35369,7 @@ const LABO = (function () {
       if (txt.length < 15) { fb(item, false, x.gamme ? 'Écris au moins une phrase complète.' : `Écris au moins une phrase complète${NB}: la manipulation, ce que devient la phrase, ta conclusion.`); ta.focus(); return; }
       /* gamme qui semble venir de l'IA (15/12/2026) : premier envoi bloqué avec l'alerte ; renvoyée telle quelle, elle part marquée pour le professeur */
       const ia = x.gamme ? iaIndice(txt, ta) : 0;
-      if (ia && a === 'ex-env') { fb(item, false, IA_ALERTE + `<div class="row ia-choix"><button type="button" class="btn small" data-x="ia-revoir">Revoir mon texte</button><button type="button" class="btn ghost small" data-x="ia-confirme">Je confirme ne pas m’être servi de l’IA</button></div>`); item.querySelector('.fb').classList.add('ia-alerte'); return; }
+      if (ia && a === 'ex-env') { fb(item, false, IA_ALERTE + `<div class="row ia-choix"><button type="button" class="btn small" data-x="ia-revoir">Revoir mon texte</button><button type="button" class="btn ghost small" data-x="ia-confirme">Je confirme ne pas avoir triché</button></div>`); item.querySelector('.fb').classList.add('ia-alerte'); return; }
       P.textes = P.textes || {}; P.textes[exCle(k)] = Object.assign({ t: txt, d: today(), q: plain(x.p).slice(0, 140) }, ia ? { ia } : {}); save();
       ta.disabled = true; item.querySelectorAll('[data-x="ex-cr"]').forEach(c => { c.disabled = true; }); item.querySelector('.ex-cpt').textContent = 'Envoyé le ' + today();
       const envB = item.querySelector('[data-x="ex-env"]'); if (envB) envB.outerHTML = '<button type="button" class="btn ghost small" data-x="ex-modif">Modifier</button>';
@@ -35422,15 +35422,14 @@ const LABO = (function () {
     triD = null;
   };
   document.addEventListener('pointerup', finTri); document.addEventListener('pointercancel', finTri);
-  /* repérage de l'IA dans les gammes d'écriture (15/12/2026, Augustin) : texte collé (hors texte de la page) ou tournures typiques d'une IA */
+  /* repérage de l'IA dans les gammes d'écriture (15/12/2026, Augustin) : tout texte collé, ou tournures typiques d'une IA */
   const IA_ALERTE = `<strong>Attention${NB}: l’utilisation de l’IA n’est pas autorisée et ne vous fera pas progresser.</strong>`;
   const iaNorm = v => String(v || '').toLowerCase().replace(/[’ʼ]/g, "'").replace(/[\s\u00a0\u202f]+/g, ' ').trim();
   function iaIndice(txt, ta) {
     let sc = 0;
-    const T = iaNorm(txt), page = iaNorm((document.getElementById('vue') || document.body).textContent);
-    /* texte collé ou glissé, encore présent dans la gamme, et qui ne vient pas de la page (texte du module, consigne) */
-    const colle = (ta._colles || []).map(iaNorm).filter(c => c.length >= 25 && !page.includes(c.slice(0, 60)) && T.includes(c.slice(0, 25))).reduce((n, c) => n + c.length, 0);
-    if (colle >= 40 && colle >= T.length * 0.4) sc += 2;
+    const T = iaNorm(txt);
+    /* tout texte collé ou glissé encore présent dans la gamme, d'où qu'il vienne (Augustin, 15/12/2026 : « n'importe quel texte collé doit être soupçonné ») */
+    if ((ta._colles || []).map(iaNorm).some(c => c && T.includes(c.slice(0, 20)))) sc += 2;
     /* mise en forme et formules d'assistant */
     if (/\*\*|(^|\n)\s*#{1,4} |(^|\n)\s*[-*•] \S/.test(ta.value)) sc += 2;
     if (/(^|[^a-zà-ÿ])(en tant qu'(ia|intelligence artificielle|assistant)|chat ?gpt|copilot|voici (une?|ma|ta|votre|le|la) (texte|production|proposition|version|exemple|r[ée]daction|paragraphe|gamme)|j'esp[èe]re que (cela|ça|ce texte) (t'|vous |te |)(aide|convient|pla[iî]t)|n'h[ée]site(z)? pas [àa]|bien s[ûu]r ?! (voici|je)|as an ai|here is|here's)/.test(T)) sc += 2;
@@ -37725,7 +37724,7 @@ ${seuls.length ? `<ul class="tb-envois">${seuls.map(([id, f]) => `<li><span><b>$
     const m = g.mot, rep = aReprendre(g);
     const corrOK = !!(m && m.c && (m.o || '') === (g.txt || ''));
     const etat = g.valide ? `<span class="tb-g-etat ok">Validée le ${esc(g.valide)}</span>` : rep ? '<span class="tb-g-etat rep">À reprendre</span>' : '<span class="tb-g-etat av">À valider</span>';
-    return `<li class="tb-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}"><div class="tb-g-h">${avecNom === false ? '' : `<a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · `}${etapeNomH(g.id)} <span class="small muted">· ${g.ts ? quand(new Date(g.ts)) : ''}</span> ${etat}${g.ia ? ' <span class="tb-g-etat ia" title="Texte collé depuis une autre page ou tournures typiques d’une IA. L’élève a reçu l’alerte et a confirmé ne pas s’être servi de l’IA.">IA probable</span> <span class="small muted">(l’élève affirme ne pas s’en être servi)</span>' : ''}</div>
+    return `<li class="tb-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}"><div class="tb-g-h">${avecNom === false ? '' : `<a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · `}${etapeNomH(g.id)} <span class="small muted">· ${g.ts ? quand(new Date(g.ts)) : ''}</span> ${etat}${g.ia ? ' <span class="tb-g-etat ia" title="Texte collé ou tournures typiques d’une IA. L’élève a reçu l’alerte et a confirmé ne pas avoir triché.">IA probable</span> <span class="small muted">(l’élève confirme ne pas avoir triché)</span>' : ''}</div>
 ${gammeConsigne(g)}${corrOK ? `<div class="tb-g-txt rv">${diffHTML(m.o, m.c)}</div><p class="tb-g-rvl">Ta correction ${RV_LEG}</p>` : `<div class="tb-g-txt">${esc(g.txt) || '<i class="muted">(texte vide)</i>'}</div>${m && m.c ? '<p class="small muted">L’élève a renvoyé sa gamme après ta correction : elle porte sur la version précédente.</p>' : ''}`}
 ${m && (m.t || m.r) ? `<p class="tb-g-mot"><b>Ton mot${m.d ? ' du ' + esc(m.d) : ''}${NB}:</b> ${esc(m.t || '')}${m.r ? ' <span class="small muted">(gamme à reprendre)</span>' : ''}</p>` : ''}
 <div class="row tb-g-b">${g.valide ? `<button class="btn ghost small" type="button" data-x="valider-gamme" data-retirer="1" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Retirer la validation</button>` : `<button class="btn small" type="button" data-x="valider-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Valider</button>`}<button class="btn ghost small" type="button" data-x="corr-ouvrir">${corrOK ? 'Modifier ma correction' : 'Corriger le texte'}</button><button class="btn ghost small" type="button" data-x="gamme-mot-ouvrir">${m && m.t ? 'Modifier mon mot' : 'Écrire un mot à l’élève'}</button></div>
