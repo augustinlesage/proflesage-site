@@ -1147,6 +1147,9 @@ p.centre{text-align:center}.ex-ligne.centre{margin-left:0;justify-content:center
 .mb-mots-ko li.muted{background:none;color:var(--muted);font-weight:500}
 html.dys .mb-mots-ko li{background:none;border:1px solid var(--line);color:inherit}
 .mb-mots-ko+.mb-mots-l{margin-top:18px}
+/* gamme d'écriture qui semble venir de l'IA (15/12/2026) */
+.fb.ia-alerte{border:2px solid var(--brick,#b4442c);border-left-width:6px}
+.fb.ia-alerte .ia-choix{margin-top:8px;gap:8px;flex-wrap:wrap}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}

@@ -1144,6 +1144,9 @@ p.centre{text-align:center}.ex-ligne.centre{margin-left:0;justify-content:center
 .mb-mots-ko li.muted{background:none;color:var(--muted);font-weight:500}
 html.dys .mb-mots-ko li{background:none;border:1px solid var(--line);color:inherit}
 .mb-mots-ko+.mb-mots-l{margin-top:18px}
+/* gamme d'écriture qui semble venir de l'IA (15/12/2026) */
+.fb.ia-alerte{border:2px solid var(--brick,#b4442c);border-left-width:6px}
+.fb.ia-alerte .ia-choix{margin-top:8px;gap:8px;flex-wrap:wrap}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
@@ -1737,4 +1740,5 @@ body>.wrap{padding-top:0}
 .tb-g-corr .field{max-width:none}
 .tb-g-corr>p{margin:6px 0 2px}
 .tb-g-rvl{margin:4px 0 0;font-size:.85rem}
+.tb-g-etat.ia{background:var(--tb-ko,#b4442c);color:#fff}
 
