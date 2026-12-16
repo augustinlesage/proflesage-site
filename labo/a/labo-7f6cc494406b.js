@@ -33987,7 +33987,7 @@ const LABO = (function () {
   ];
   /* « Mon espace personnel » (Augustin, 06/12/2026) : ouvert depuis le menu du prénom (serveur/sync.js), plus de barre sur l'accueil et les autres pages.
      Sur ces pages seulement, une barre segmentée (comme Aide) permet de passer de l'une à l'autre. */
-  const ESPACE = [['bilans', 'Mes bilans'], ['historique', 'Mon historique'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement']];
+  const ESPACE = [['bilans', 'Mes bilans'], ['historique', 'Mon historique'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement'], ['lectures', 'Mes lectures']]; /* « Mes lectures » : emprunts à la bibliothèque de la classe (15/12/2026) */
   const espaceBar = h => `<div class="esp-bar"><span class="esp-titre">Mon espace personnel</span><nav class="fcp-bar" aria-label="Mon espace personnel">${ESPACE.map(([e, t]) => `<a href="#${e}"${h === e ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div>`;
   function rubriqueDe(h) {
     if (!h || h === 'accueil') return 'accueil';
@@ -34197,6 +34197,8 @@ const LABO = (function () {
   /* « Mon historique » (Augustin, 10/12/2026 : « dans l'espace personnel de l'élève ajoute aussi son historique ») : son journal, jour par jour ; rempli par serveur/sync.js */
   vues.historique = h => h === 'historique' ? `<div class="page-h"><h2>Mon historique</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Tout ce que tu as fait au Laboratoire, du plus récent au plus ancien, et les retours de ton professeur.</p></div>
     <div id="mon-hist"><p class="empty">Connecte-toi au Laboratoire pour voir ton historique.</p></div>` : null;
+  vues.lectures = h => h === 'lectures' ? `<div class="page-h"><h2>Mes lectures</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Tous tes emprunts à la bibliothèque de la classe, avec leur date de retour.</p></div>
+    <div id="mes-lect"><p class="empty">Connecte-toi au Laboratoire pour voir tes emprunts.</p></div>` : null;
   vues.comportement = h => h === 'comportement' ? `<div class="page-h"><h2>Mon comportement</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Tes alertes, ta note de vie de classe de chaque trimestre et tout ce qui a été noté en classe, jour par jour.</p></div>
     <div id="mon-comport"><p class="empty">Connecte-toi au Laboratoire pour voir ton comportement.</p></div>` : null;
   /* « Mes erreurs » (Augustin, 06/12/2026) : fiche d'aide à la relecture (serveur/relecture.js), remplie par serveur/sync.js ;
@@ -38448,7 +38450,7 @@ ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q &
 <section class="card bl-sec"><h3>Ma progression</h3><p class="small muted">Chaque point est une série de flashcards (survol${NB}: lot et score)${NB}; la ligne suit la moyenne de tes trois dernières séries. Les séries faites trop vite ne comptent pas.</p>${courbe(a.valides)}</section>
 <section class="card bl-sec"><h3>Mon temps de travail</h3><p class="small muted">Minutes de travail par semaine (flashcards, étapes des parcours et approfondissement), sur les douze dernières semaines.</p>${histo(minSem, S12.map(d => 'semaine du ' + frD(d)), 'min', 'Minutes de travail par semaine')}</section>`;
   }
-  const ESP = [['bilans', 'Mes bilans'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement'], ['prof', 'Suivi du professeur']];
+  const ESP = [['bilans', 'Mes bilans'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement'], ['lectures', 'Mes lectures'], ['prof', 'Suivi du professeur']];
   let ESPSEL = 'bilans'; try { const v = localStorage.getItem('labo.prof.esp'); if (ESP.some(x => x[0] === v)) ESPSEL = v; } catch (x) { }
   const COULB = { blanche: 'var(--b-blanche)', jaune: 'var(--b-jaune)', orange: 'var(--b-orange)', verte: 'var(--b-verte)', bleue: 'var(--b-bleue)', marron: 'var(--b-marron)', noire: 'var(--b-noire)', expert: 'var(--b-noire)' };
   async function eleve(ctx, id, sous) {
@@ -38464,7 +38466,7 @@ ${ESPSEL === 'prof' ? '' : '<p class="small muted p-esp-note">Ce que l’élève
     let corps = '';
     if (ESPSEL === 'bilans') corps = a && typeof LABO_MB !== 'undefined' ? `<div class="p-vue-el">${LABO_MB.html(a, etat, { niveau: ctx.niv })}</div>` : vide(e);
     else if (ESPSEL === 'erreurs') corps = `<div class="p-vue-el" id="tb-relec-z"><p class="small muted">Chargement…</p></div>`;
-    else if (ESPSEL === 'badges' || ESPSEL === 'comportement') corps = `<div class="p-vue-el" id="tb-esp-z"><p class="small muted">Chargement…</p></div>`;
+    else if (ESPSEL === 'badges' || ESPSEL === 'comportement' || ESPSEL === 'lectures') corps = `<div class="p-vue-el" id="tb-esp-z"><p class="small muted">Chargement…</p></div>`;
     else if (ESPSEL === 'passeport') corps = `<div class="p-vue-el">${passeport(a, id)}</div>`;
     else corps = suivi(ctx, c, e, a, x, noms);
     ctx.cadre(bar + tete + corps);
@@ -38472,6 +38474,7 @@ ${ESPSEL === 'prof' ? '' : '<p class="small muted p-esp-note">Ce que l’élève
     lierSel(ctx);
     if (ESPSEL === 'erreurs') relecProf(ctx, c, e);
     if (ESPSEL === 'badges' || ESPSEL === 'comportement') espaceDistant(ctx, c, e, ESPSEL);
+    if (ESPSEL === 'lectures') lecturesProf(ctx, c, e);
   }
   const vide = e => `<p class="card small muted">${esc(e.prenom)} ne s’est pas encore connecté au Laboratoire.</p>`;
   /* « Mon passeport » : les ceintures réussies, comme ceintures.js vuePasseport() */
@@ -38491,6 +38494,13 @@ ${L.length ? `<div class="card passeport tw"><table><thead><tr><th>Ceinture</th>
     const voir = f => { z.innerHTML = `<div class="page-h"><h2>Mon comportement</h2></div><div class="mon-comport">${LABO_ESP.comport(K, d.date, f)}</div>`; };
     z.addEventListener('click', ev => { const b = ev.target.closest('[data-cpt]'); if (b) voir(+b.dataset.cpt || 0); });
     voir(0);
+  }
+  /* « Mes lectures » de l'élève (15/12/2026) : ses emprunts à la bibliothèque de la classe, retards compris */
+  async function lecturesProf(ctx, c, e) {
+    const z = document.getElementById('tb-esp-z'); if (!z) return;
+    let d; try { d = await ctx.appel('biblio-eleve', { cl: c.id, el: e.id }); } catch (err) { z.innerHTML = '<p class="small">Indisponible pour le moment.</p>'; return; }
+    if (!document.body.contains(z) || typeof LABO_ESP === 'undefined') return;
+    z.innerHTML = `<div class="page-h"><h2>Mes lectures</h2><p>Ses emprunts à la bibliothèque de la classe. Les prêts se gèrent dans <a href="/#p-lecture-bibliotheque-de-la-classe" target="_blank" rel="noopener">Bibliothèque de la classe</a>.</p></div>${LABO_ESP.lectures(d, false)}`;
   }
   /* Suivi du professeur : ce dont l'enseignant a besoin, que l'élève ne voit pas */
   function suivi(ctx, c, e, a, x, noms) {
@@ -39176,7 +39186,25 @@ const LABO_ESP = (function () {
       + `<div class="cpt-leg">${col('pos', 'Points à gagner', LEGENDE.pos)}${col('neg', 'Points à perdre', LEGENDE.neg)}</div>`;
   };
   const majP = maj => maj ? `<p class="small muted cpt-maj">Copie du cahier de suivi du ${esc(jourFr(maj))}.</p>` : '';
-  return { badges, comport };
+  /* « Mes lectures » (Augustin, 15/12/2026) : emprunts à la Bibliothèque de la classe (action biblio-mes, ou biblio-eleve côté professeur).
+     d = { aujourdhui, prets: [{ titre, auteur, cover, url, jeu, sortie, echeance, rendu, perdu, abime, retard }] }, le plus récent d'abord. */
+  function lectures(d, lien) {
+    const P = (d && d.prets) || [], R = P.filter(p => p.retard > 0), E = P.filter(p => !p.rendu && !p.perdu), F = P.filter(p => p.rendu || p.perdu);
+    const titres = new Set(P.filter(p => p.rendu && !p.jeu).map(p => p.livre)).size;
+    const src = c => /^\//.test(c) && !/proflesage\.fr$/.test(location.hostname) ? 'https://proflesage.fr' + c : c;
+    const couv = p => p.jeu ? '<span class="lec-couv lec-jeu">Jeu</span>' : p.cover ? `<img class="lec-couv" src="${esc(src(p.cover))}" alt="" loading="lazy">` : '<span class="lec-couv"></span>';
+    const ligne = p => `<li class="lec-l${p.retard ? ' retard' : ''}">${couv(p)}<div><b>${esc(p.titre)}</b>${p.auteur ? `<span class="small muted"> · ${esc(p.auteur)}</span>` : ''}
+<p class="small">Emprunté le ${frJ(p.sortie)} · ${p.rendu ? (p.abime ? 'rendu abimé le ' : 'rendu le ') + frJ(p.rendu) : p.perdu ? 'déclaré perdu le ' + frJ(p.perdu) : 'à rendre le ' + frJ(p.echeance)}</p>
+${p.retard ? `<p class="small lec-ret">${plur(p.retard, 'jour')} de retard</p>` : ''}</div></li>`;
+    const alerte = R.length ? `<div class="card lec-alerte" role="status"><h3>${R.length > 1 ? 'Emprunts à rendre' : (R[0].jeu ? 'Jeu à rendre' : 'Livre à rendre')}</h3>
+<p class="small">${R.map(p => `<b>${esc(p.titre)}</b> devait être rendu le ${frJ(p.echeance)}.`).join(' ')} Rapporte-${R.length > 1 ? 'les' : 'le'} au plus vite en classe.</p></div>` : '';
+    return `${alerte}<div class="tb-tuiles lec-tuiles"><div class="tb-tuile"><span class="tb-tl">En cours</span><b class="tb-tv">${E.length}</b><span class="tb-ts">${E.length > 1 ? 'emprunts' : 'emprunt'}${R.length ? ` · dont ${R.length} en retard` : ''}</span></div>
+<div class="tb-tuile"><span class="tb-tl">Livres rendus</span><b class="tb-tv">${titres}</b><span class="tb-ts">${titres > 1 ? 'titres différents' : 'titre'}</span></div></div>
+<section class="card lec-sec"><h3>En cours</h3>${E.length ? `<ul class="lec-liste">${E.map(ligne).join('')}</ul>` : '<p class="small muted">Aucun emprunt en cours.</p>'}</section>
+<section class="card lec-sec"><h3>Déjà rendus</h3>${F.length ? `<ul class="lec-liste">${F.map(ligne).join('')}</ul>` : '<p class="small muted">Rien pour l’instant.</p>'}</section>
+${lien ? '<p class="small"><a href="/#p-lecture-bibliotheque-de-la-classe">Voir le catalogue de la bibliothèque de la classe</a></p>' : ''}`;
+  }
+  return { badges, comport, lectures };
 })();
 
 ;
@@ -39419,7 +39447,7 @@ const LABO_SYNC = (function () {
     const m = /^\s*([3-6])\s*(?:e|è|ème|eme|ᵉ)\s*[-_.\s]?\s*([0-9A-Za-zÀ-ÿ]+)\s*$/i.exec(String(n || ''));
     return m ? m[1] + 'ᵉ\u00a0' + (/^[a-zà-ÿ]+$/i.test(m[2]) ? m[2].toUpperCase() : m[2]) : String(n || '');
   };
-  const ESPACE = (typeof LABO !== 'undefined' && LABO.ESPACE) || [['bilans', 'Mes bilans'], ['historique', 'Mon historique'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement']];
+  const ESPACE = (typeof LABO !== 'undefined' && LABO.ESPACE) || [['bilans', 'Mes bilans'], ['historique', 'Mon historique'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement'], ['lectures', 'Mes lectures']];
   function entete() {
     const r = document.querySelector('#labo .top-right'); if (!r || document.getElementById('compte')) return;
     const html = compte
@@ -39528,6 +39556,31 @@ ${n > 1 ? `<div class="bg-notif-l">${bgAffiches.slice(-4).reverse().map(x => `<d
     const voir = f => { z.innerHTML = comportHTML(K, d.date, f); };
     z.addEventListener('click', ev => { const b = ev.target.closest('[data-cpt]'); if (b) voir(+b.dataset.cpt || 0); });
     voir(0);
+  }
+  /* ---------- « Mes lectures » (labo.js vues.lectures ; Augustin, 15/12/2026) : emprunts à la bibliothèque de la classe ----------
+     À la connexion, les retards s'affichent en tête de l'accueil et sur le lien « Mes lectures » du menu du prénom ; ils disparaissent au retour. */
+  let LECT = null;
+  async function chargerLectures() {
+    try { LECT = await appel('biblio-mes', { jeton: compte.jeton }); } catch (err) { if (err.status === 401) deconnexion(true); return null; }
+    const n = LECT.prets.filter(p => p.retard > 0).length, a = document.querySelector('#compte-liens a[href="#lectures"]'), b = document.getElementById('compte-b');
+    if (a) { a.classList.toggle('lec-pastille', n > 0); a.title = n ? `${n} emprunt${n > 1 ? 's' : ''} en retard` : ''; }
+    if (b) b.classList.toggle('lec-pastille', n > 0);
+    alerteLectures();
+    return LECT;
+  }
+  function alerteLectures() {
+    const v = document.getElementById('vue'), h = location.hash.replace(/^#/, '');
+    document.querySelectorAll('.lec-bandeau').forEach(x => x.remove());
+    if (!v || !LECT || (h && h !== 'accueil')) return;
+    const R = LECT.prets.filter(p => p.retard > 0); if (!R.length) return;
+    v.insertAdjacentHTML('afterbegin', `<a class="card lec-alerte lec-bandeau" href="#lectures"><h3>${R.length > 1 ? R.length + ' emprunts à rendre' : 'Un emprunt à rendre'}</h3><p class="small">${R.map(p => esc(p.titre) + ' (' + p.retard + '\u202fj de retard)').join(' · ')} · voir mes lectures</p></a>`);
+  }
+  async function remplirLectures() {
+    const z = document.getElementById('mes-lect'); if (!z || z.dataset.fait) return;
+    z.dataset.fait = '1'; z.innerHTML = '<p class="small">Chargement…</p>';
+    const d = await chargerLectures();
+    if (!document.body.contains(z)) return;
+    z.innerHTML = d ? LABO_ESP.lectures(d, true) : '<p class="small">Impossible de charger tes emprunts pour le moment. Réessaie plus tard.</p>';
   }
   /* ---------- « Mon historique » (labo.js vues.historique ; Augustin, 10/12/2026) ----------
      Le journal de l'élève (action journal), jour par jour, avec les mêmes phrases que l'Historique de l'espace professeur (LABO_TDB.texte). */
@@ -39652,6 +39705,8 @@ ${champ('bl-old', 'Code actuel')}${champ('bl-pin', 'Nouveau code')}${champ('bl-p
     if (location.hash === '#erreurs') remplirErreurs();
     if (location.hash === '#comportement') remplirComport();
     document.addEventListener('labo:vue', ev => { if (ev.detail === 'historique') remplirHistorique(); });
+    document.addEventListener('labo:vue', ev => { if (ev.detail === 'lectures') remplirLectures(); else alerteLectures(); });
+    if (location.hash === '#lectures') remplirLectures(); else chargerLectures();
     if (location.hash === '#historique') remplirHistorique();
     window.addEventListener('labo-save', bientot);
     window.addEventListener('labo-save', badgesBientot);

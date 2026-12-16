@@ -18,6 +18,7 @@ const MAX_ETAT = 300 * 1024;
 const MAX_BILAN = 60 * 1024;
 const BILANS_PAR_ELEVE = 60;
 const ORIGINES = ['https://proflesage.fr', 'https://www.proflesage.fr'];
+require_once __DIR__ . '/biblio.php';   /* Bibliothèque de la classe (15/12/2026) */
 
 /* ---------------------------- configuration et dossiers ---------------------------- */
 function config(): array {
@@ -477,6 +478,7 @@ function ouvrirSession(array $c, array $e, string $pin, bool $nouveau): array {
   });
 }
 function eleve(string $action, array $body): void {
+  if (strpos($action, 'biblio-') === 0) biblioEleve($action, $body);
   if ($action === 'reglages') repondre(reglages());
   if ($action === 'classe') {
     $c = classeParCode($body['code'] ?? ''); if (!$c) erreur('Code de classe inconnu.', 404);
@@ -706,6 +708,7 @@ function gammesDe($r) { $g = is_array($r['gammes'] ?? null) ? $r['gammes'] : [];
 /* mot du professeur sur une gamme (08/12/2026) : $r['gammesMot'] = { "pid:étape:w0": { t: texte, d: "jj/mm/aaaa", r: 1 si à reprendre } } */
 function gammesMotDe($r) { $g = is_array($r['gammesMot'] ?? null) ? $r['gammesMot'] : []; return $g ?: new stdClass(); }
 function prof(string $action, array $body): void {
+  if (strpos($action, 'biblio') === 0) biblioProf($action, $body);
   /* autoriser un élève à refaire le diagnostic d'entrée d'un parcours (08/12/2026) ; retirer = annuler */
   if ($action === 'diag-refaire') {
     $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $pid = (string) ($body['pid'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');

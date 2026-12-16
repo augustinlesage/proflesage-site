@@ -2430,7 +2430,7 @@ ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q &
 <section class="card bl-sec"><h3>Ma progression</h3><p class="small muted">Chaque point est une série de flashcards (survol${NB}: lot et score)${NB}; la ligne suit la moyenne de tes trois dernières séries. Les séries faites trop vite ne comptent pas.</p>${courbe(a.valides)}</section>
 <section class="card bl-sec"><h3>Mon temps de travail</h3><p class="small muted">Minutes de travail par semaine (flashcards, étapes des parcours et approfondissement), sur les douze dernières semaines.</p>${histo(minSem, S12.map(d => 'semaine du ' + frD(d)), 'min', 'Minutes de travail par semaine')}</section>`;
   }
-  const ESP = [['bilans', 'Mes bilans'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement'], ['prof', 'Suivi du professeur']];
+  const ESP = [['bilans', 'Mes bilans'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement'], ['lectures', 'Mes lectures'], ['prof', 'Suivi du professeur']];
   let ESPSEL = 'bilans'; try { const v = localStorage.getItem('labo.prof.esp'); if (ESP.some(x => x[0] === v)) ESPSEL = v; } catch (x) { }
   const COULB = { blanche: 'var(--b-blanche)', jaune: 'var(--b-jaune)', orange: 'var(--b-orange)', verte: 'var(--b-verte)', bleue: 'var(--b-bleue)', marron: 'var(--b-marron)', noire: 'var(--b-noire)', expert: 'var(--b-noire)' };
   async function eleve(ctx, id, sous) {
@@ -2446,7 +2446,7 @@ ${ESPSEL === 'prof' ? '' : '<p class="small muted p-esp-note">Ce que l’élève
     let corps = '';
     if (ESPSEL === 'bilans') corps = a && typeof LABO_MB !== 'undefined' ? `<div class="p-vue-el">${LABO_MB.html(a, etat, { niveau: ctx.niv })}</div>` : vide(e);
     else if (ESPSEL === 'erreurs') corps = `<div class="p-vue-el" id="tb-relec-z"><p class="small muted">Chargement…</p></div>`;
-    else if (ESPSEL === 'badges' || ESPSEL === 'comportement') corps = `<div class="p-vue-el" id="tb-esp-z"><p class="small muted">Chargement…</p></div>`;
+    else if (ESPSEL === 'badges' || ESPSEL === 'comportement' || ESPSEL === 'lectures') corps = `<div class="p-vue-el" id="tb-esp-z"><p class="small muted">Chargement…</p></div>`;
     else if (ESPSEL === 'passeport') corps = `<div class="p-vue-el">${passeport(a, id)}</div>`;
     else corps = suivi(ctx, c, e, a, x, noms);
     ctx.cadre(bar + tete + corps);
@@ -2454,6 +2454,7 @@ ${ESPSEL === 'prof' ? '' : '<p class="small muted p-esp-note">Ce que l’élève
     lierSel(ctx);
     if (ESPSEL === 'erreurs') relecProf(ctx, c, e);
     if (ESPSEL === 'badges' || ESPSEL === 'comportement') espaceDistant(ctx, c, e, ESPSEL);
+    if (ESPSEL === 'lectures') lecturesProf(ctx, c, e);
   }
   const vide = e => `<p class="card small muted">${esc(e.prenom)} ne s’est pas encore connecté au Laboratoire.</p>`;
   /* « Mon passeport » : les ceintures réussies, comme ceintures.js vuePasseport() */
@@ -2473,6 +2474,13 @@ ${L.length ? `<div class="card passeport tw"><table><thead><tr><th>Ceinture</th>
     const voir = f => { z.innerHTML = `<div class="page-h"><h2>Mon comportement</h2></div><div class="mon-comport">${LABO_ESP.comport(K, d.date, f)}</div>`; };
     z.addEventListener('click', ev => { const b = ev.target.closest('[data-cpt]'); if (b) voir(+b.dataset.cpt || 0); });
     voir(0);
+  }
+  /* « Mes lectures » de l'élève (15/12/2026) : ses emprunts à la bibliothèque de la classe, retards compris */
+  async function lecturesProf(ctx, c, e) {
+    const z = document.getElementById('tb-esp-z'); if (!z) return;
+    let d; try { d = await ctx.appel('biblio-eleve', { cl: c.id, el: e.id }); } catch (err) { z.innerHTML = '<p class="small">Indisponible pour le moment.</p>'; return; }
+    if (!document.body.contains(z) || typeof LABO_ESP === 'undefined') return;
+    z.innerHTML = `<div class="page-h"><h2>Mes lectures</h2><p>Ses emprunts à la bibliothèque de la classe. Les prêts se gèrent dans <a href="/#p-lecture-bibliotheque-de-la-classe" target="_blank" rel="noopener">Bibliothèque de la classe</a>.</p></div>${LABO_ESP.lectures(d, false)}`;
   }
   /* Suivi du professeur : ce dont l'enseignant a besoin, que l'élève ne voit pas */
   function suivi(ctx, c, e, a, x, noms) {
@@ -3158,7 +3166,25 @@ const LABO_ESP = (function () {
       + `<div class="cpt-leg">${col('pos', 'Points à gagner', LEGENDE.pos)}${col('neg', 'Points à perdre', LEGENDE.neg)}</div>`;
   };
   const majP = maj => maj ? `<p class="small muted cpt-maj">Copie du cahier de suivi du ${esc(jourFr(maj))}.</p>` : '';
-  return { badges, comport };
+  /* « Mes lectures » (Augustin, 15/12/2026) : emprunts à la Bibliothèque de la classe (action biblio-mes, ou biblio-eleve côté professeur).
+     d = { aujourdhui, prets: [{ titre, auteur, cover, url, jeu, sortie, echeance, rendu, perdu, abime, retard }] }, le plus récent d'abord. */
+  function lectures(d, lien) {
+    const P = (d && d.prets) || [], R = P.filter(p => p.retard > 0), E = P.filter(p => !p.rendu && !p.perdu), F = P.filter(p => p.rendu || p.perdu);
+    const titres = new Set(P.filter(p => p.rendu && !p.jeu).map(p => p.livre)).size;
+    const src = c => /^\//.test(c) && !/proflesage\.fr$/.test(location.hostname) ? 'https://proflesage.fr' + c : c;
+    const couv = p => p.jeu ? '<span class="lec-couv lec-jeu">Jeu</span>' : p.cover ? `<img class="lec-couv" src="${esc(src(p.cover))}" alt="" loading="lazy">` : '<span class="lec-couv"></span>';
+    const ligne = p => `<li class="lec-l${p.retard ? ' retard' : ''}">${couv(p)}<div><b>${esc(p.titre)}</b>${p.auteur ? `<span class="small muted"> · ${esc(p.auteur)}</span>` : ''}
+<p class="small">Emprunté le ${frJ(p.sortie)} · ${p.rendu ? (p.abime ? 'rendu abimé le ' : 'rendu le ') + frJ(p.rendu) : p.perdu ? 'déclaré perdu le ' + frJ(p.perdu) : 'à rendre le ' + frJ(p.echeance)}</p>
+${p.retard ? `<p class="small lec-ret">${plur(p.retard, 'jour')} de retard</p>` : ''}</div></li>`;
+    const alerte = R.length ? `<div class="card lec-alerte" role="status"><h3>${R.length > 1 ? 'Emprunts à rendre' : (R[0].jeu ? 'Jeu à rendre' : 'Livre à rendre')}</h3>
+<p class="small">${R.map(p => `<b>${esc(p.titre)}</b> devait être rendu le ${frJ(p.echeance)}.`).join(' ')} Rapporte-${R.length > 1 ? 'les' : 'le'} au plus vite en classe.</p></div>` : '';
+    return `${alerte}<div class="tb-tuiles lec-tuiles"><div class="tb-tuile"><span class="tb-tl">En cours</span><b class="tb-tv">${E.length}</b><span class="tb-ts">${E.length > 1 ? 'emprunts' : 'emprunt'}${R.length ? ` · dont ${R.length} en retard` : ''}</span></div>
+<div class="tb-tuile"><span class="tb-tl">Livres rendus</span><b class="tb-tv">${titres}</b><span class="tb-ts">${titres > 1 ? 'titres différents' : 'titre'}</span></div></div>
+<section class="card lec-sec"><h3>En cours</h3>${E.length ? `<ul class="lec-liste">${E.map(ligne).join('')}</ul>` : '<p class="small muted">Aucun emprunt en cours.</p>'}</section>
+<section class="card lec-sec"><h3>Déjà rendus</h3>${F.length ? `<ul class="lec-liste">${F.map(ligne).join('')}</ul>` : '<p class="small muted">Rien pour l’instant.</p>'}</section>
+${lien ? '<p class="small"><a href="/#p-lecture-bibliotheque-de-la-classe">Voir le catalogue de la bibliothèque de la classe</a></p>' : ''}`;
+  }
+  return { badges, comport, lectures };
 })();
 
 ;
