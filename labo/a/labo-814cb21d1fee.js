@@ -34455,7 +34455,7 @@ const LABO = (function () {
     const li = (href, t, tag, c) => `<li><a href="${href}">${esc(t)}</a><span class="tag${c ? ' conseil' : ''}">${esc(c ? 'Conseillé' : tag)}</span></li>`;
     const rub = (id, n, titre, role, items, more, moreHref) => `<article class="rub" id="rub-${id}"><div class="rub-h"><span class="num">${n}</span><h3>${titre}</h3></div><p class="role">${role}</p><ul>${items}</ul><a class="more" href="${moreHref}">${more} →</a></article>`;
     const th = id => (RUBRIQUES_FC.find(t => t.id === id) || THEMES.find(t => t.id === id) || {}).nom || '';
-    return `${window.PARC2 && window.LABO_TRAVAIL ? window.PARC2.travailHTML(window.LABO_TRAVAIL) : ''}${window.REVISIONS ? window.REVISIONS.carte() : ''}
+    return `${window.PARC2 && window.LABO_TRAVAIL ? window.PARC2.travailHTML(window.LABO_TRAVAIL) : ''}
   <section class="intro">
     <div class="lead">
       <div class="eyebrow">Bienvenue</div>
@@ -34465,6 +34465,7 @@ const LABO = (function () {
     </div>
     <aside class="suite" aria-labelledby="suite-h">
       <h3 id="suite-h">Ma suite</h3>
+      ${window.REVISIONS ? window.REVISIONS.bulle() : ''}
       ${suite.map(s => `<div class="step"><span class="dot ${s[0]}"></span><div><b><a href="${s[3]}" style="text-decoration:none">${esc(s[1])}</a></b><span>${esc(s[2])}</span></div></div>`).join('')}
       <a class="btn" href="${suite[0] ? suite[0][3] : '#parcours'}">Continuer →</a>
     </aside>
@@ -37814,7 +37815,14 @@ window.ATELIER = ATELIER;
     const p = lirePlan();
     return `<section class="card rv-carte" aria-labelledby="rv-carte-h"><div><h2 id="rv-carte-h">${TITRE}</h2><p class="small muted">${p ? 'Tu les as commencées' + NB + ': reprends où tu en étais.' : 'Un quart d’heure pour revoir les notions déjà vues, même celles que tu sais bien.'}</p></div><a class="btn" href="#revisions">${p ? 'Reprendre' : 'Commencer'} →</a></section>`;
   }
-  window.REVISIONS = { carte, composer, notionsVues, semaine, semaineFaite };
+  /* bulle dans « Ma suite » (Augustin, 16/12/2026 : « dans le bloc Ma suite, mais dans une bulle de couleur vive ») */
+  function bulle() {
+    if (semaineFaite()) return '';
+    const L = notionsVues(); if (!L.length) return '';
+    const p = lirePlan();
+    return `<a class="rv-bulle" href="#revisions"><b>${TITRE}</b><span>${p ? 'Tu les as commencées' + NB + ': reprends où tu en étais' : 'Un quart d’heure pour revoir les notions déjà vues'}</span><em>${p ? 'Reprendre' : 'Commencer'} →</em></a>`;
+  }
+  window.REVISIONS = { carte, bulle, composer, notionsVues, semaine, semaineFaite };
 })();
 
 window.LABO_API='/labo/api';

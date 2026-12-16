@@ -325,6 +325,8 @@ mark{background:var(--sun-soft);color:inherit;border-radius:3px;padding:0;box-sh
 .fb{font-size:.9rem;border-radius:10px;padding:8px 12px;line-height:1.5;width:fit-content;max-width:100%}
 .fb.ok{background:rgba(79,154,94,.12)}
 .fb.ko{background:var(--brick-soft)}
+/* aucun chevauchement visuel (Augustin, 16/12/2026) : une correction ou un bloc qui suit des réponses ne les touche jamais (spécificité nulle, un margin explicite l’emporte) */
+:where(* + .fb),:where(.opts + *),:where(.opts + .fb){margin-top:.75rem}
 .atelier textarea{width:100%;min-height:200px;font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--paper);color:var(--ink);margin:10px 0}
 .atelier .check{list-style:none;padding:0}.atelier .check li{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
 .modele{background:var(--paper);border-radius:10px;padding:10px 14px;margin-top:8px}
@@ -1175,6 +1177,10 @@ html.dys .cart-geste{border-color:var(--ink)}html.dys .cart-geste .cart-l{backgr
 /* « Les révisions de la semaine » (16/12/2026, revisions.js) : carte de l'accueil, barre des quatre temps, questions, bilan */
 .rv-carte{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 18px;border-left:4px solid var(--mod)}
 .rv-carte h2{margin:0 0 2px;font-size:1.12rem}.rv-carte p{margin:0}
+.rv-bulle{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#ff7a1a,#e8336d);color:#fff;text-decoration:none;box-shadow:0 4px 14px rgba(232,51,109,.28);transition:transform .15s}
+.rv-bulle:hover,.rv-bulle:focus-visible{transform:translateY(-1px);color:#fff}
+.rv-bulle b{font-size:1rem;color:#fff}.rv-bulle span{font-size:.85rem;color:#fff;opacity:.95}.rv-bulle em{font-style:normal;font-weight:700;font-size:.88rem;margin-top:4px;color:#fff}
+html.dys .rv-bulle{background:#e8336d;box-shadow:none}
 .rv-barre{display:flex;gap:4px;margin:0 0 6px}
 .rv-seg{display:flex;align-items:baseline;gap:6px;min-width:0;padding:6px 10px 7px;border-radius:8px;background:var(--soft);color:var(--muted);font-size:.82rem;border-top:4px solid var(--line)}
 .rv-seg .rv-n{font-weight:700}.rv-seg .rv-t{font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
