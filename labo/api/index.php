@@ -293,7 +293,14 @@ function typerLabo(array $l): array {
   if (array_key_exists('tempsC', $l)) $l['tempsC'] = typerNombres($l['tempsC']);
   if (array_key_exists('calli', $l) && !is_array($l['calli'])) unset($l['calli']);
   if (array_key_exists('mots', $l)) $l['mots'] = typerMots($l['mots']);
+  if (array_key_exists('revisions', $l)) $l['revisions'] = typerRevisions($l['revisions']);
   return $l;
+}
+/* « Les révisions de la semaine » (16/12/2026, revisions.js) : boite de chaque notion et séance de chaque semaine */
+function typerRevisions($r): array {
+  $r = is_array($r) ? objA($r) : [];
+  return ['n' => typerCarte($r['n'] ?? [], fn($x) => array_intersect_key(typer($x, ['b', 'ts'], ['d']), array_flip(['b', 'd', 'ts']))),
+          's' => typerCarte($r['s'] ?? [], fn($x) => array_intersect_key(typer($x, ['ts', 'fin', 'ok', 'n', 'sec'], ['faible', 'res']), array_flip(['ts', 'fin', 'ok', 'n', 'sec', 'faible', 'res'])))];
 }
 /* « Les mots nouveaux » (/mots/, Augustin 10/12/2026) : passages par jour, état de chaque mot, dernières révisions */
 function typerMots($m): array {
@@ -366,6 +373,13 @@ function fusion($A, $B): array {
       $x1 = $a['fini'] ?? ''; $x2 = $b['fini'] ?? ''; if ($x1 || $x2) $r['fini'] = $x1 && $x2 ? (jourFr($x1) <= jourFr($x2) ? $x1 : $x2) : ($x1 ?: $x2);
       $labo['calli'] = $r; } }
   if (isset($la['mots']) || isset($lb['mots'])) $labo['mots'] = fusionMots($la['mots'] ?? [], $lb['mots'] ?? [], $maxi);
+  /* révisions de la semaine (16/12/2026) : même réunion que merge.js revisions() */
+  if (isset($la['revisions']) || isset($lb['revisions'])) { $a = objA($la['revisions'] ?? []); $b = objA($lb['revisions'] ?? []);
+    $N = objA($a['n'] ?? []); foreach (objA($b['n'] ?? []) as $k => $x) { $v = $N[$k] ?? null; if (!$v || (float) (objA($x)['ts'] ?? 0) >= (float) (objA($v)['ts'] ?? 0)) $N[$k] = $x; }
+    $Sm = objA($a['s'] ?? []); foreach (objA($b['s'] ?? []) as $k => $x) { $v = objA($Sm[$k] ?? []); $y = objA($x);
+      $fv = !empty($v['fin']); $fy = !empty($y['fin']);
+      if (!isset($Sm[$k]) || ($fy && !$fv) || ($fy === $fv && (float) (($y['fin'] ?? 0) ?: ($y['ts'] ?? 0)) >= (float) (($v['fin'] ?? 0) ?: ($v['ts'] ?? 0)))) $Sm[$k] = $x; }
+    $labo['revisions'] = ['n' => $N ?: new stdClass(), 's' => $Sm ?: new stdClass()]; }
   $R = objA($fa['res'] ?? []);
   foreach (objA($fb['res'] ?? []) as $k => $s) { $v = $R[$k] ?? null; if (!$v || plusRecent($s, $v)) $R[$k] = $s; }
   $fc = array_merge($fa, $fb); $fc['res'] = $R ?: new stdClass();
