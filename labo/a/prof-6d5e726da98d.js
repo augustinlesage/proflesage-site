@@ -570,6 +570,11 @@ const CONSEILS = {
     const r = new Map(); (Array.isArray(a.r) ? a.r : []).concat(Array.isArray(b.r) ? b.r : []).forEach(x => { if (x && typeof x === 'object') r.set(String(x.ts), x); });
     return { vis: maxi(a.vis, b.vis), m, r: [...r.values()].sort((p, q) => (+p.ts || 0) - (+q.ts || 0)).slice(-60) };
   }
+  /* atelier de fluence (16/12/2026, fluence.js) : lectures réunies sans doublon (ts), les 60 dernières */
+  function fluence(a, b) {
+    const r = new Map(); [obj(a).h, obj(b).h].forEach(L => (Array.isArray(L) ? L : []).forEach(x => { if (x && typeof x === 'object') r.set(String(x.ts), x); }));
+    return { h: [...r.values()].sort((p, q) => (+p.ts || 0) - (+q.ts || 0)).slice(-60) };
+  }
   /* « Les révisions de la semaine » (16/12/2026, revisions.js) : boite de chaque notion (la plus récente, ts),
      séance de chaque semaine (celle qui est finie, sinon la plus récente) */
   function revisions(a, b) {
@@ -596,12 +601,13 @@ const CONSEILS = {
     if (la.exercices || lb.exercices) labo.exercices = exos(la.exercices, lb.exercices);
     if (la.mots || lb.mots) labo.mots = mots(la.mots, lb.mots);
     if (la.revisions || lb.revisions) labo.revisions = revisions(la.revisions, lb.revisions);
+    if (la.fluence || lb.fluence) labo.fluence = fluence(la.fluence, lb.fluence);
     if (la.tempsC || lb.tempsC) labo.tempsC = maxi(la.tempsC, lb.tempsC); /* chronomètre des ceintures (06/12/2026) */
     const fc = Object.assign({}, fa, fb, { res: res(fa.res, fb.res) });
     if (fa.test && (!fb.test || jour(fa.test.date) > jour(fb.test.date))) fc.test = fa.test; /* le test le plus récent */
     return { labo, fc };
   }
-  g.LABO_MERGE = { fusion, mots, revisions, semaine, RANG, jour };
+  g.LABO_MERGE = { fusion, mots, revisions, fluence, semaine, RANG, jour };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
 
 ;
@@ -2434,6 +2440,7 @@ ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q &
     if (e.t === 'ceinture-refus') { const c = ceintureDe(e.id), ec = (ECH.find(z => z[0] === c.ech) || [, c.ech])[1]; return `Ceinture ${esc(ec)} ${esc(c.nom)} supprimée par le professeur${e.date ? ` (passage du ${esc(e.date)}${e.score != null ? `, ${e.score}/${e.total}` : ''})` : ''}`; }
     if (e.t === 'gamme-corr') return e.ok ? 'Gamme d’écriture corrigée par le professeur (mode révision)' : 'Correction de la gamme d’écriture effacée';
     if (e.t === 'gamme-mot') return `Mot du professeur sur la gamme d’écriture${e.ok ? '' : ' (à reprendre)'}${e.txt ? `${NB}: <span class="tb-expl">«${NNB}${esc(e.txt)}${NNB}»</span>` : ''}`;
+    if (e.t === 'exercice' && /^Fluence · /.test(e.id || '') && e.n != null) return `Fluence «${NNB}${esc(e.id.slice(10))}${NNB}»${NB}: ${e.ok} mots correctement lus en une minute${+e.n !== +e.ok ? ` (${e.n} lus, ${e.n - e.ok} erreur${e.n - e.ok > 1 ? 's' : ''})` : ''}`; /* atelier de fluence (16/12/2026) */
     if (e.t === 'exercice') return `Exercice «${NNB}${esc(e.id)}${NNB}»${e.ok != null ? `${NB}: ${e.ok}/${e.n}` : ''}`;
     if (e.t === 'lecon') return `Leçon «${NNB}${esc(e.id)}${NNB}»${e.done ? ' terminée' : ''}`;
     if (e.t === 'bilan') return `Bilan envoyé (${e.lots} lot${e.lots > 1 ? 's' : ''})`;
