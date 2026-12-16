@@ -1177,10 +1177,9 @@ html.dys .cart-geste{border-color:var(--ink)}html.dys .cart-geste .cart-l{backgr
 /* « Les révisions de la semaine » (16/12/2026, revisions.js) : carte de l'accueil, barre des quatre temps, questions, bilan */
 .rv-carte{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 18px;border-left:4px solid var(--mod)}
 .rv-carte h2{margin:0 0 2px;font-size:1.12rem}.rv-carte p{margin:0}
-.rv-bulle{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:16px;background:var(--rv-bois,#b27560);color:var(--sheet);text-decoration:none;box-shadow:0 3px 10px rgba(178,117,96,.22);transition:transform .15s}
-.rv-bulle:hover,.rv-bulle:focus-visible{transform:translateY(-1px);color:var(--sheet)}
-.rv-bulle b{font-size:1rem;color:var(--sheet)}.rv-bulle span{font-size:.85rem;color:var(--sheet);opacity:.92}.rv-bulle em{font-style:normal;font-weight:700;font-size:.88rem;margin-top:4px;color:var(--sheet)}
-html.dys .rv-bulle{box-shadow:none}
+.rv-bulle{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:12px;background:rgba(178,117,96,.14);border-left:5px solid var(--rv-bois,#b27560);color:var(--ink);text-decoration:none;transition:transform .15s}
+.rv-bulle:hover,.rv-bulle:focus-visible{transform:translateY(-1px);background:rgba(178,117,96,.2);color:var(--ink)}
+.rv-bulle b{font-size:1rem;color:var(--ink)}.rv-bulle span{font-size:.85rem;color:var(--muted)}.rv-bulle em{font-style:normal;font-weight:700;font-size:.88rem;margin-top:4px;color:var(--rv-bois,#b27560)}
 .rv-barre{display:flex;gap:4px;margin:0 0 6px}
 .rv-seg{display:flex;align-items:baseline;gap:6px;min-width:0;padding:6px 10px 7px;border-radius:8px;background:var(--soft);color:var(--muted);font-size:.82rem;border-top:4px solid var(--line)}
 .rv-seg .rv-n{font-weight:700}.rv-seg .rv-t{font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
