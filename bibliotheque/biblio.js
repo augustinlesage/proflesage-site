@@ -81,11 +81,19 @@ function monter(racine){
 <p class="bib-compte" id="bib-compte" aria-live="polite"></p>
 <div id="bib-res"></div>
 <button type="button" class="bib-b bib-plus" id="bib-plus" hidden>Afficher plus de titres</button>
+<div class="bib-sauve" id="bib-sauve" hidden><span>Base de la bibliothèque${NB}:</span>
+  <button type="button" class="bib-b" id="bib-export">Exporter</button><button type="button" class="bib-b" id="bib-import">Importer</button>
+  <input type="file" id="bib-import-f" accept=".json,application/json" hidden></div>
 <p class="bib-credit">Catalogue tiré de <a href="/lire/#livres">Lire au collège</a>, par Benjamin Martin · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></p>
 <dialog class="bib-dlg" id="bib-dlg" aria-labelledby="bib-dlg-t"><form id="bib-form" method="dialog">
   <h3 id="bib-dlg-t"></h3><p class="bib-dlg-sujet" id="bib-dlg-sujet"></p><div class="bib-champs" id="bib-champs"></div>
   <p class="bib-err" id="bib-err" role="alert" hidden></p>
   <div class="bib-actions"><button type="button" class="bib-b" id="bib-annuler">Annuler</button><button type="submit" class="bib-b principal" id="bib-ok"></button></div>
+</form></dialog>
+<dialog class="bib-dlg" id="bib-dlg-import" aria-labelledby="bib-imp-t"><form method="dialog" id="bib-imp-form">
+  <h3 id="bib-imp-t">Importer une base</h3><div id="bib-imp-resume"></div>
+  <p class="bib-err" id="bib-imp-err" role="alert" hidden></p>
+  <div class="bib-actions"><button type="button" class="bib-b" id="bib-imp-non">Annuler</button><button type="submit" class="bib-b principal" id="bib-imp-oui">Remplacer la base</button></div>
 </form></dialog>
 <dialog class="bib-dlg large" id="bib-dlg-livre" aria-labelledby="bib-dl-t">
   <h3 id="bib-dl-t">Ajouter un ouvrage</h3>
@@ -170,6 +178,7 @@ function monter(racine){
   function preparerProf(){
     const prof = role === "prof";
     racine.querySelector(".bib-vues").hidden = !prof;
+    $("bib-sauve").hidden = !prof;
     if(!prof) return;
     const cls = [...new Set(S.eleves.map(e => e.classe).concat(S.prets.map(p => p.classe)).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr", {numeric: true}));
     const sel = $("bib-classe"), v = sel.value;
@@ -420,6 +429,39 @@ function monter(racine){
         () => { $("bib-dispo").value = ""; $("bib-q").value = isbn || D.title; limite = 30; });
       vider(); $("bib-dlg-livre").close();
     } catch(e){ etatIsbn(e.message); }
+  });
+
+  /* ---------- import / export de la base (16/12/2026) ---------- */
+  $("bib-export").addEventListener("click", async () => {
+    try {
+      const d = await appel("biblio-export", {}, true);
+      const a = document.createElement("a"), u = URL.createObjectURL(new Blob([JSON.stringify(d, null, 1)], {type: "application/json"}));
+      a.href = u; a.download = "bibliotheque-classe-" + d.aujourdhui + ".json"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000);
+      const x = d.donnees; annonce("Base exportée : " + pluriel(x.exemplaires.length, "exemplaire") + ", " + pluriel(x.prets.length, "prêt") + ", " + pluriel(x.livres.length, "ouvrage ajouté", "ouvrages ajoutés") + ", " + pluriel(x.jeux.length, "jeu", "jeux") + ".");
+    } catch(e){ annonce(e.message, true); }
+  });
+  let aImporter = null;
+  $("bib-import").addEventListener("click", () => { $("bib-import-f").value = ""; $("bib-import-f").click(); });
+  $("bib-import-f").addEventListener("change", async () => {
+    const f = $("bib-import-f").files[0]; if(!f) return;
+    let x; try { x = JSON.parse(await f.text()); } catch(e){ annonce("Ce fichier n’est pas une sauvegarde lisible (JSON attendu).", true); return; }
+    const d = x && x.donnees ? x.donnees : x;
+    if(!d || !Array.isArray(d.exemplaires) || !Array.isArray(d.prets)){ annonce("Ce fichier n’est pas une sauvegarde de la bibliothèque.", true); return; }
+    aImporter = x;
+    const n = k => Array.isArray(d[k]) ? d[k].length : 0;
+    $("bib-imp-resume").innerHTML = "";
+    $("bib-imp-resume").append(el("p", f.name + (x.exporte ? " · exporté le " + dateFr(String(x.exporte).slice(0, 10)) : ""), "bib-dlg-sujet"),
+      el("p", pluriel(n("exemplaires"), "exemplaire") + " · " + pluriel(n("prets"), "prêt") + " · " + pluriel(n("livres"), "ouvrage ajouté", "ouvrages ajoutés") + " · " + pluriel(n("jeux"), "jeu", "jeux")),
+      el("p", "La base actuelle (" + pluriel(S.exemplaires.length, "exemplaire") + ", " + pluriel(S.prets.length, "prêt") + ") sera remplacée. Une copie en est gardée sur le serveur.", "bib-muet"));
+    $("bib-imp-err").hidden = true; $("bib-dlg-import").showModal();
+  });
+  $("bib-imp-non").onclick = () => { aImporter = null; $("bib-dlg-import").close(); };
+  $("bib-imp-form").addEventListener("submit", async ev => {
+    ev.preventDefault(); if(!aImporter) return;
+    $("bib-imp-oui").disabled = true;
+    try { S = await appel("biblio-import", {base: aImporter}, true); indexer(); preparerProf(); annonce(S.message || "Base importée."); afficher(); aImporter = null; $("bib-dlg-import").close(); }
+    catch(e){ $("bib-imp-err").textContent = e.message; $("bib-imp-err").hidden = false; }
+    finally { $("bib-imp-oui").disabled = false; }
   });
 
   /* ---------- navigation ---------- */
