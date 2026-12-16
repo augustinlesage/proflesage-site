@@ -9713,6 +9713,86 @@ NPARC.n0 = {
 
 ;
 /* ====================================================================
+   Examens de fin de parcours complets (16/12/2026, Augustin : « autant de questions que nécessaire pour faire un point complet et précis »).
+   Avant : une question par étape (17 en 6ᵉ), ce qui ne permet pas de dire si une notion est acquise.
+   Désormais : au moins deux questions par notion de chaque étape, de formes différentes (repérer, choisir la forme juste,
+   trouver l’erreur, transformer), pour classer chaque notion « acquise », « fragile » ou « à travailler » comme au diagnostic d’entrée.
+   Les questions s’AJOUTENT À LA FIN de NPARC[pid].sortie (jamais insérées) : les réponses d’un examen déjà passé gardent leurs indices
+   et restent valables (P.sortie[pid].rep plus court que la liste actuelle) ; sortie0 = nombre de questions de l’ancien examen.
+   L’ordre d’affichage reste celui des étapes (ordreDiag, parcours2.js).
+   ==================================================================== */
+(function () {
+  const NP = window.NPARC || {};
+  const PLUS = {
+  n6: [
+    { n: 'P01', q: 'Dans <i>Les enfants n’ont pas encore fini leurs devoirs.</i>, quel est le verbe conjugué ?', r: 'ont fini', o: ['ont', 'ont fini', 'fini', 'n’ont pas encore fini'], x: 'Au passé composé, le verbe conjugué a deux mots : l’auxiliaire <i>ont</i> et le participe <i>fini</i>. <i>ne… pas</i> l’encadre sans en faire partie.', err: 'verbe-repere' },
+    { n: 'P02', q: 'Dans <i>Mon frère et ma sœur prennent le bus.</i>, quel est le sujet de <i>prennent</i> ?', r: 'Mon frère et ma sœur', o: ['Mon frère', 'ma sœur', 'Mon frère et ma sœur', 'le bus'], x: '<i>Ce sont mon frère et ma sœur qui prennent le bus</i> : le sujet est multiple.', err: 'sujet-repere' },
+    { n: 'P02', q: 'Dans quelle phrase le sujet est-il placé après le verbe ?', r: 'Dans la cour jouent les enfants.', o: ['Les enfants jouent dans la cour.', 'Dans la cour jouent les enfants.', 'Dans la cour, les enfants jouent.'], x: '<i>Ce sont les enfants qui jouent</i> : le sujet <i>les enfants</i> suit le verbe.', err: 'sujet-inverse' },
+    { n: 'P07', q: 'Dans <i>Nous parlons de nos vacances.</i>, <i>de nos vacances</i> est…', r: 'COI', o: ['COD', 'COI', 'CC de lieu'], x: 'Construit avec la préposition <i>de</i> et ni déplaçable ni supprimable : <i>nous en parlons</i>. C’est un COI.', err: 'cod-coi' },
+    { n: 'P07', q: '<i>Je téléphone à ma grand-mère.</i> → <i>Je ___ téléphone.</i>', r: 'lui', o: ['la', 'lui', 'leur'], x: '<i>à ma grand-mère</i> est un COI au singulier : il se remplace par <i>lui</i>.', err: 'pronom-compl' },
+    { n: 'P08', q: 'Dans quelle phrase y a-t-il un attribut du sujet ?', r: 'Mon oncle est devenu médecin.', o: ['Mon oncle est devenu médecin.', 'Mon oncle a appelé le médecin.', 'Mon oncle parle au médecin.'], x: '<i>devenir</i> est un verbe d’état : <i>médecin</i> dit ce qu’est le sujet.', err: 'attribut' },
+    { n: 'P10', q: 'Dans <i>Chaque matin, Lucas promène son chien dans le parc.</i>, quel groupe est un CC de lieu ?', r: 'dans le parc', o: ['Chaque matin', 'son chien', 'dans le parc'], x: '<i>dans le parc</i> répond à <i>où ?</i> et peut se déplacer ou se supprimer.', err: 'cc-repere' },
+    { n: 'P14', q: 'Quelle phrase est une phrase simple ?', r: 'Le train entre lentement en gare.', o: ['Le train entre en gare et les voyageurs descendent.', 'Le train entre lentement en gare.', 'Quand le train arrive, je descends.'], x: 'Un seul verbe conjugué (<i>entre</i>) : une seule proposition.', err: 'propositions' },
+    { n: 'P14', q: 'Combien de propositions dans <i>Le chien aboie, le chat s’enfuit, les oiseaux s’envolent.</i> ?', r: '3', o: ['1', '2', '3'], x: 'Trois verbes conjugués (<i>aboie</i>, <i>s’enfuit</i>, <i>s’envolent</i>) : trois propositions.', err: 'propositions' },
+    { n: 'P15', q: 'Dans <i>Il pleuvait ; nous sommes restés à la maison.</i>, les deux propositions sont…', r: 'juxtaposées', o: ['juxtaposées', 'coordonnées', 'subordonnées'], x: 'Elles sont reliées par un signe de ponctuation, le point-virgule, sans mot de liaison.', err: 'liaison-prop' },
+    { n: 'P16', q: 'Dans <i>Je lirai quand j’aurai fini mes devoirs.</i>, quelle est la proposition principale ?', r: 'Je lirai', o: ['Je lirai', 'quand j’aurai fini mes devoirs', 'j’aurai fini'], x: 'On supprime la subordonnée : <i>Je lirai.</i> La principale reste.', err: 'liaison-prop' },
+    { n: 'P16', q: 'Quelle phrase contient une proposition subordonnée ?', r: 'Nous partons quand le soleil revient.', o: ['Le soleil revient, nous partons.', 'Le soleil revient et nous partons.', 'Nous partons quand le soleil revient.'], x: '<i>quand</i> est une conjonction de subordination : <i>quand le soleil revient</i> dépend de la principale.', err: 'liaison-prop' },
+    { n: 'P19', q: 'Dans <i>Le match a été annulé parce qu’il pleuvait.</i>, la subordonnée exprime…', r: 'la cause', o: ['le temps', 'la cause', 'le lieu'], x: '<i>parce que</i> introduit une subordonnée circonstancielle de cause : elle répond à <i>pourquoi ?</i>', err: 'cc-type' },
+    { n: 'P19', q: 'Dans <i>Lorsque la nuit tombe, les chats sortent.</i>, quelle est la subordonnée circonstancielle ?', r: 'Lorsque la nuit tombe', o: ['Lorsque la nuit tombe', 'les chats sortent', 'la nuit'], x: 'Introduite par <i>lorsque</i>, elle se déplace ou se supprime : <i>Les chats sortent.</i>', err: 'liaison-prop' },
+    { n: 'P24', q: 'Quel mot est une conjonction de coordination ?', r: 'car', o: ['quand', 'car', 'parce que', 'si'], x: 'Les conjonctions de coordination : <i>mais, ou, et, donc, or, ni, car</i>.', err: 'conj-coord' },
+    { n: 'P24', q: '<i>Je suis resté au lit ___ j’avais de la fièvre.</i> Quel mot convient ?', r: 'parce que', o: ['parce que', 'mais', 'donc'], x: 'La fièvre est la cause : <i>parce que</i>, conjonction de subordination.', err: 'conj-coord' },
+    { n: 'V08', q: 'Mets à l’impératif : <i>Tu prends ton manteau.</i>', r: 'Prends ton manteau.', o: ['Prends ton manteau.', 'Prend ton manteau.', 'Tu prends ton manteau !'], x: 'À l’impératif, le sujet n’est pas exprimé ; <i>prendre</i> garde son <i>-s</i> : <i>prends</i>.', err: 'imperatif-forme' },
+    { n: 'V09', q: 'Quelle forme est au conditionnel présent ?', r: 'nous chanterions', o: ['nous chanterons', 'nous chanterions', 'nous chantions'], x: 'Conditionnel = radical du futur + terminaison de l’imparfait : <i>chanter-ions</i>.', err: 'cond-forme' },
+    { n: 'V09', q: '<i>Je ___ un verre d’eau, s’il vous plait.</i> (<i>vouloir</i>, demande polie)', r: 'voudrais', o: ['voudrai', 'voudrais', 'voulais'], x: 'Pour demander poliment, on emploie le conditionnel : <i>je voudrais</i>.', err: 'cond-futur' },
+    { n: 'V05', q: 'Dans quelle phrase le verbe est-il au passé simple ?', r: 'Soudain, le loup sortit du bois.', o: ['Soudain, le loup sortait du bois.', 'Soudain, le loup sortit du bois.', 'Soudain, le loup est sorti du bois.'], x: '<i>sortit</i> : passé simple ; <i>sortait</i> est à l’imparfait, <i>est sorti</i> au passé composé.', err: 'ps-imparfait' },
+    { n: 'V06', q: '<i>Elle ___ son vélo dans le garage.</i> (<i>ranger</i>, passé composé)', r: 'a rangé', o: ['a rangé', 'est rangée', 'avait rangé'], x: '<i>ranger</i> se conjugue avec <i>avoir</i> ; passé composé = auxiliaire au présent + participe passé.', err: 'temps-compose' },
+    { n: 'V06', q: 'Dans <i>Ils avaient déjà mangé quand nous sommes arrivés.</i>, <i>avaient mangé</i> est au…', r: 'plus-que-parfait', o: ['passé composé', 'plus-que-parfait', 'imparfait'], x: 'Auxiliaire à l’imparfait (<i>avaient</i>) + participe passé : plus-que-parfait.', err: 'temps-compose' },
+    { n: 'V15', q: 'Quelle phrase est écrite aux temps du récit ?', r: 'Le vent se leva et la mer devint grise.', o: ['Je suis fatigué ce soir.', 'Le vent se leva et la mer devint grise.', 'Demain, nous irons au marché.'], x: 'Le passé simple raconte des faits coupés du moment où l’on parle : c’est le récit.', err: 'discours-recit' },
+    { n: 'V15', q: 'Dans une lettre, Léo écrit : <i>Hier, je ___ au cinéma.</i>', r: 'suis allé', o: ['allai', 'suis allé', 'irai'], x: 'Une lettre est un discours : pour un fait passé, on emploie le passé composé.', err: 'discours-recit' },
+    { n: 'V18', q: 'Quelle phrase est correcte ?', r: 'Si tu venais, je serais content.', o: ['Si tu viendrais, je serais content.', 'Si tu venais, je serais content.', 'Si tu venais, je serai content.'], x: 'Après <i>si</i>, jamais de conditionnel : <i>si</i> + imparfait, puis conditionnel.', err: 'cond-futur' },
+    { n: 'G04', q: 'Dans <i>une vieille maison de pierre</i>, <i>de pierre</i> est…', r: 'un complément du nom', o: ['un adjectif épithète', 'un complément du nom', 'un COD'], x: 'Introduit par la préposition <i>de</i>, il complète le nom <i>maison</i>.', err: 'expansion' },
+    { n: 'G04', q: 'Quel groupe nominal contient un adjectif épithète ?', r: 'un ciel orageux', o: ['un ciel d’orage', 'un ciel orageux', 'le ciel'], x: '<i>orageux</i> est un adjectif placé à côté du nom : il est épithète.', err: 'expansion' },
+    { n: 'G10', q: 'Dans <i>les petites filles sage du village</i>, quel mot est mal accordé ?', r: 'sage', o: ['petites', 'sage', 'village'], x: '<i>sage</i> se rapporte à <i>filles</i> : <i>sages</i>. Le complément du nom <i>du village</i> ne change pas.', err: 'gn-accord' },
+    { n: 'G10', q: 'Mets au féminin : <i>un voisin gentil et curieux</i>', r: 'une voisine gentille et curieuse', o: ['une voisine gentille et curieuse', 'une voisine gentil et curieux', 'une voisine gentile et curieuse'], x: 'Le nom noyau change de genre : déterminant et adjectifs suivent (<i>gentille</i>, <i>curieuse</i>).', err: 'gn-accord' },
+    { n: 'G11', q: 'Quel groupe est bien accordé ?', r: 'des yeux marron', o: ['des yeux marrons', 'des yeux marron'], x: 'Un adjectif de couleur qui vient d’un nom (<i>un marron</i>) reste invariable.', err: 'pluriel-fem' },
+    { n: 'G12', q: 'Quelle phrase contient une erreur d’accord ?', r: 'Le bruit des voitures me réveillent.', o: ['Le bruit des voitures me réveillent.', 'Les voitures me réveillent.', 'Le bruit des voitures me réveille.'], x: 'Le noyau du sujet est <i>bruit</i>, au singulier : <i>réveille</i>.', err: 'sv-eloigne' },
+    { n: 'G14', q: 'Quelle phrase est bien écrite ?', r: 'Les fenêtres sont restées ouvertes.', o: ['Les fenêtres sont restées ouvert.', 'Les fenêtres sont restés ouvertes.', 'Les fenêtres sont restées ouvertes.'], x: 'Avec <i>être</i>, le participe s’accorde avec le sujet <i>les fenêtres</i>, féminin pluriel.', err: 'pp-etre' },
+    { n: 'G15', q: '<i>Les filles ont ___ une chanson.</i>', r: 'chanté', o: ['chanté', 'chantées', 'chantés'], x: 'Avec <i>avoir</i>, le participe passé ne s’accorde pas avec le sujet.', err: 'pp-avoir-sujet' },
+    { n: 'G15', q: '<i>Ces fleurs, je les ai ___ ce matin.</i>', r: 'cueillies', o: ['cueilli', 'cueillis', 'cueillies'], x: 'Le COD <i>les</i> (= ces fleurs) est placé avant <i>avoir</i> : accord au féminin pluriel.', err: 'pp-avoir-cod' },
+    { n: 'H01', q: '<i>Mes amis ___ partis ___ je suis seul.</i>', r: 'sont / et', o: ['sont / et', 'son / est', 'sont / est', 'son / et'], x: '<i>sont</i> : on peut dire <i>étaient</i> ; <i>et</i> : on peut dire <i>et puis</i>.', err: 'homo-son' },
+    { n: 'H02', q: '<i>Il ___ lavé les mains.</i>', r: 's’est', o: ['c’est', 's’est', 'ses', 'ces'], x: 'Verbe pronominal <i>se laver</i> : <i>je me suis lavé</i> → <i>il s’est lavé</i>.', err: 'homo-ces' },
+    { n: 'H02', q: 'Quelle phrase est bien écrite ?', r: 'Il l’a posé là, sur la table.', o: ['Il la posé là, sur la table.', 'Il l’a posé là, sur la table.', 'Il l’a posé la, sur la table.'], x: '<i>l’a</i> : on peut dire <i>l’avait</i> ; <i>là</i> indique le lieu.', err: 'homo-a' },
+    { n: 'H04', q: '<i>Les enfants ont rangé ___ jouets.</i>', r: 'leurs', o: ['leur', 'leurs'], x: 'Devant un nom au pluriel, <i>leurs</i> est un déterminant : il s’accorde.', err: 'homo-leur' },
+    { n: 'H04', q: '<i>___ les élèves sont arrivés à l’heure.</i>', r: 'Tous', o: ['Tout', 'Tous'], x: '<i>tous</i> se rapporte à <i>les élèves</i>, masculin pluriel.' },
+    { n: 'H03', q: 'Quelle phrase contient une erreur ?', r: 'Il faut fermé la porte.', o: ['Il faut fermé la porte.', 'La porte est fermée.', 'Il faut fermer la porte.'], x: 'Après <i>il faut</i>, on peut dire <i>vendre</i> : infinitif <i>fermer</i>.', err: 'fin-e' },
+    { n: 'H07', q: '<i>Mon ___ sonne à sept heures.</i>', r: 'réveil', o: ['réveil', 'réveille'], x: 'Après le déterminant <i>mon</i>, c’est le nom.', err: 'nom-verbe' },
+    { n: 'H07', q: 'Dans <i>Je conseille à mon frère de suivre ce conseil.</i>, quel mot est un nom ?', r: 'conseil', o: ['conseille', 'conseil'], x: '<i>ce conseil</i> : précédé d’un déterminant, c’est le nom ; <i>je conseille</i> est le verbe.', err: 'nom-verbe' },
+    { n: 'L01', q: 'Quel mot est un mot composé ?', r: 'un porte-monnaie', o: ['un porte-monnaie', 'une portière', 'un portail'], x: 'Il est formé de deux mots, <i>porte</i> et <i>monnaie</i>.', err: 'formation' },
+    { n: 'L01', q: 'Dans <i>replanter</i>, quel est le radical ?', r: 'plant', o: ['re', 'plant', 'er'], x: '<i>re-</i> est le préfixe, <i>-er</i> la terminaison de l’infinitif ; le radical est <i>plant</i> (<i>une plante</i>).', err: 'formation' },
+    { n: 'L03', q: '<i>aquarium</i>, <i>aquatique</i>, <i>aqueduc</i> : la racine latine <i>aqua</i> veut dire…', r: 'l’eau', o: ['l’eau', 'le poisson', 'la mer'], x: 'Les trois mots parlent d’eau.', err: 'etymologie' },
+    { n: 'L06', q: '<i>Il a mis sa plus belle chemise pour aller voir le ___.</i>', r: 'maire', o: ['mer', 'maire', 'mère'], x: '<i>le maire</i> dirige la commune ; <i>la mer</i> et <i>la mère</i> sont des homonymes féminins.', err: 'homonymes' },
+    { n: 'L07', q: 'Dans quelle phrase <i>froid</i> a-t-il un sens figuré ?', r: 'Il m’a fait un accueil froid.', o: ['L’eau de la piscine est froide.', 'Il m’a fait un accueil froid.', 'J’ai froid aux mains.'], x: 'Un accueil froid est peu aimable ; au sens propre, <i>froid</i> parle de température.', err: 'polysemie' },
+    { n: 'L07', q: 'Dans <i>la tête du clou</i>, le mot <i>tête</i> désigne…', r: 'le haut du clou', o: ['une partie du corps', 'le haut du clou', 'le chef'], x: '<i>tête</i> a plusieurs sens : le contexte (<i>du clou</i>) indique le bon.', err: 'polysemie' },
+    { n: 'L08', q: 'Quel mot est un hyponyme de <i>instrument de musique</i> ?', r: 'violon', o: ['musicien', 'violon', 'concert'], x: 'Le violon est un instrument de musique : c’est un mot plus précis.', err: 'hyper' },
+    { n: 'L08', q: 'Dans <i>Le chien aboyait. L’animal avait faim.</i>, le mot <i>animal</i> est…', r: 'un hyperonyme de <i>chien</i>', o: ['un hyperonyme de <i>chien</i>', 'un synonyme de <i>chien</i>', 'un homonyme de <i>chien</i>'], x: '<i>animal</i>, plus général, englobe <i>chien</i> : c’est son hyperonyme.', err: 'hyper' },
+    { n: 'L11', q: 'Quelle expression veut dire <i>il pleut très fort</i> ?', r: 'il pleut des cordes', o: ['il pleut des cordes', 'il pleut des ficelles', 'il pleut des fils'], x: 'Une expression figée : on ne peut pas en changer les mots.', err: 'expressions' },
+    { n: 'L16', q: 'Quel verbe est le plus précis ? <i>« Chut ! » ___-t-il à l’oreille de son voisin.</i>', r: 'murmura', o: ['dit', 'fit', 'murmura'], x: '<i>murmurer</i> : parler tout bas, comme le demande <i>à l’oreille</i>.', err: 'vocabulaire' },
+    { n: 'L16', q: 'Quel mot veut dire <i>très beau</i> ?', r: 'splendide', o: ['banal', 'splendide', 'étrange'], x: '<i>splendide</i> est plus fort et plus précis que <i>beau</i>.', err: 'vocabulaire' },
+    { n: 'P06', q: 'Dans <i>Léa, ma voisine, est arrivée.</i>, que font les deux virgules ?', r: 'elles isolent un groupe qu’on peut supprimer', o: ['elles isolent un groupe qu’on peut supprimer', 'elles séparent deux propositions', 'elles séparent les éléments d’une énumération'], x: '<i>ma voisine</i> précise qui est Léa : <i>Léa est arrivée.</i>', err: 'ponct-virgule' },
+    { n: 'P29', q: '<i>Le renard aperçut le corbeau. ___ tenait en son bec un fromage.</i> Quelle reprise désigne le corbeau sans ambigüité ?', r: 'L’oiseau', o: ['Il', 'L’oiseau', 'L’animal'], x: '<i>Il</i> et <i>l’animal</i> pourraient être le renard ; <i>l’oiseau</i> ne peut être que le corbeau.', err: 'reprise-choix' },
+    { n: 'G07', q: '<i>Je donne des graines aux oiseaux.</i> → <i>Je ___ donne des graines.</i>', r: 'leur', o: ['les', 'leur', 'leurs'], x: '<i>aux oiseaux</i> est un COI au pluriel : <i>leur</i>, sans <i>-s</i> devant le verbe.', err: 'pronom-compl' },
+    { n: 'G07', q: 'Dans <i>Mon chat, je le nourris chaque matin.</i>, quelle est la fonction du pronom <i>le</i> ?', r: 'COD', o: ['sujet', 'COD', 'COI'], x: '<i>Je nourris qui ?</i> → <i>le</i> (mon chat), sans préposition : COD.', err: 'cod-coi' }
+  ]
+  };
+  Object.keys(PLUS).forEach(pid => {
+    const p = NP[pid]; if (!p || !Array.isArray(p.sortie)) return;
+    p.sortie0 = p.sortie.length;
+    p.sortie = p.sortie.concat(PLUS[pid]);
+  });
+})();
+
+;
+/* ====================================================================
    Atelier d’ouverture « Les gestes du grammairien », en tête de chaque parcours (Augustin, 15/12/2026 : « propose un atelier sur
    tous les gestes du grammairien en début de chaque parcours : inspiré des ateliers de manuels Magnard. L’atelier donne un badge. »).
    Modèle : l’atelier d’ouverture des manuels Magnard (Jardin des lettres, 2016) : un texte d’auteur, une partie par geste,
@@ -34535,7 +34615,7 @@ const LABO = (function () {
       const aFaire = trouve(s => !(prog[k(main, s)] || {}).done && !s.n.every(n => st[n] === 'acquis'));
       const i = aFaire >= 0 ? aFaire : trouve(s => !(prog[k(main, s)] || {}).done);
       if (i >= 0) ajoute({ t: `Étape «${NB}${P0.s[i].t}${NB}»`, why: aFaire >= 0 ? 'prochaine étape du parcours' : 'pour finir le parcours', href: `#etape-${main}-${i}`, min: 20 });
-      else if (P0.so.length && !sortie[main]) ajoute({ t: 'Faire le diagnostic de sortie', why: 'toutes les étapes sont faites', href: `#sortie-${main}`, min: 10 });
+      else if (P0.so.length && !sortie[main]) ajoute({ t: 'Faire l’examen de fin de parcours', why: 'toutes les étapes sont faites', href: `#sortie-${main}`, min: Math.max(10, Math.round(P0.so.length / 3)) });
       P0.s.forEach((s, j) => { const x = prog[k(main, s)], y = prog[k(main, s) + ':d'];
         if (s.x && x && x.done && x.total && x.score / x.total >= .85 && !(y && y.total && y.score / y.total >= .8)) ajoute({ t: `Défi «${NB}${s.t}${NB}»`, why: 'notion acquise' + NB + ': va plus loin', href: `#serie-${main}-${j}-d`, min: 10 }); });
     }
@@ -34972,9 +35052,10 @@ const LABO = (function () {
     { const e = P.encours[(sortie ? 'sortie:' : 'diag:') + pid], avant = (sortie ? (P.sortie || {}) : P.diag)[pid];
       diagVer = e && !e.fin && Array.isArray(e.ver) && e.ver.length === Q.length ? e.ver.map(v => v ? 1 : 0)
         : Q.map((q, i) => !q.v ? 0 : avant && Array.isArray(avant.ver) && avant.ver[i] != null ? 1 - (avant.ver[i] ? 1 : 0) : Math.random() < .5 ? 1 : 0); }
-    const intro = sortie ? `${Q.length} questions, une par étape, pour mesurer ce que tu as appris depuis le début du parcours. Ce n’est pas noté.` : `${Q.length} questions pour savoir où tu en es, notion par notion. Ce n’est pas noté${NB}: réponds « ${NSP} » plutôt que de répondre au hasard.`;
-    return `${crumbs(`<a href="#parcours-${pid}">${esc(p.titre)}</a>`, sortie ? 'Diagnostic de sortie' : 'Diagnostic')}
-    <div class="page-h"><h2>${sortie ? 'Diagnostic de sortie' : 'Diagnostic'} · ${esc(p.titre)}</h2><p>${intro}</p></div>
+    /* 16/12/2026 : examen complet, au moins deux questions par notion (parcours-donnees/sortie-plus.js) ; environ 20 secondes par question */
+    const intro = sortie ? `${Q.length} questions, au moins deux par notion de chaque étape, pour faire le point complet sur ce que tu as appris depuis le début du parcours. Ce n’est pas noté. Compte environ ${Math.max(10, Math.round(Q.length / 3))}${NB}minutes${NB}; tu peux t’arrêter et reprendre plus tard${NB}: tes réponses sont gardées.` : `${Q.length} questions pour savoir où tu en es, notion par notion. Ce n’est pas noté${NB}: réponds « ${NSP} » plutôt que de répondre au hasard.`;
+    return `${crumbs(`<a href="#parcours-${pid}">${esc(p.titre)}</a>`, sortie ? 'Examen de fin de parcours' : 'Diagnostic')}
+    <div class="page-h"><h2>${sortie ? 'Examen de fin de parcours' : 'Diagnostic'} · ${esc(p.titre)}</h2><p>${intro}</p></div>
     <div class="n-d-prog"><span class="small muted" id="n-d-reste">Question 1 sur ${Q.length}</span><span class="n-d-barre" aria-hidden="true"><span id="n-d-barre" style="width:0"></span></span></div>
     <div class="exo" id="n-diag" data-pid="${pid}"${sortie ? ' data-sortie="1"' : ''}>${ordreDiag(pid, Q).map((i, rg) => { const q = diagQ(Q, i); return `<div class="item diag-q" data-i="${i}"${diagVer[i] ? ' data-ver="1"' : ''}${rg ? ' hidden' : ''}><p class="q"><span class="n">${rg + 1}.</span>${EC}<span>${fmt(q.q)}</span></p>
       <div class="opts">${shuffle(q.o.slice()).concat(NSP).map(o => `<button type="button" class="opt" data-x="d-rep" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><div class="fb" hidden></div></div>`; }).join('')}</div>
@@ -35610,7 +35691,14 @@ const LABO = (function () {
       if (sortie) {
         const d = diagFait(pid), avant = d ? p.diagnostic.filter((q, i) => d.rep[i] === q.r).length : null;
         const pc = x => Math.round(100 * x);
-        document.getElementById('n-d-res').innerHTML = `<div class="result"><span class="big">${ok}/${L.length}</span><p style="margin:0">${avant != null ? `Au diagnostic d’entrée, tu avais ${pc(avant / p.diagnostic.length)}${NB}% de bonnes réponses${NB}; aujourd’hui, ${pc(ok / L.length)}${NB}%. ` : ''}${ok === L.length ? 'Toutes les notions du parcours sont acquises.' : 'Les questions manquées te montrent les étapes à revoir.'}</p><div class="row"><a class="btn ghost" href="#parcours-${pid}">Revenir au plan</a></div></div>`;
+        /* 16/12/2026 : bilan étape par étape (deux questions ou plus par notion) : acquise, à consolider, à revoir */
+        const c = {}; L.forEach((q, i) => { const x = c[q.n] || (c[q.n] = { ok: 0, n: 0, nsp: 0 }); x.n++; if (repN[i] === q.r) x.ok++; else if (repN[i] === NSP) x.nsp++; });
+        const stN = n => { const x = c[n]; return !x ? null : x.nsp ? 'travail' : x.ok === x.n ? 'acquis' : x.ok ? 'fragile' : 'travail'; };
+        const cnt = v => Object.keys(c).filter(n => stN(n) === v).length;
+        const f = flat(pid), G = { travail: [], verif: [], acquis: [] };
+        ordreP(pid).forEach(k => { const v = f[k].s.notions.map(stN).filter(Boolean); if (v.length) G[v.includes('travail') ? 'travail' : v.includes('fragile') ? 'verif' : 'acquis'].push(k); });
+        const bloc = (r, t) => G[r].length ? `<div class="so-bil so-${r}"><h4>${t} (${G[r].length})</h4><ul>${G[r].map(k => `<li><a href="#etape-${pid}-${k}">${nb(f[k].s.titre)}</a></li>`).join('')}</ul></div>` : '';
+        document.getElementById('n-d-res').innerHTML = `<div class="result"><span class="big">${ok}/${L.length}</span><p style="margin:0">${avant != null ? `Au diagnostic d’entrée, tu avais ${pc(avant / p.diagnostic.length)}${NB}% de bonnes réponses${NB}; aujourd’hui, ${pc(ok / L.length)}${NB}%. ` : ''}Notions acquises${NB}: ${cnt('acquis')} · fragiles${NB}: ${cnt('fragile')} · à travailler${NB}: ${cnt('travail')}.</p>${G.travail.length || G.verif.length ? '' : '<p style="margin:0">Toutes les notions du parcours sont acquises.</p>'}${bloc('travail', 'Étapes à revoir')}${bloc('verif', 'Étapes à consolider')}${bloc('acquis', 'Étapes acquises')}<div class="row"><a class="btn ghost" href="#parcours-${pid}">Revenir au plan</a></div></div>`;
         return;
       }
       const st = statuts(pid), cnt = v => Object.values(st).filter(x => x === v).length;
@@ -35958,7 +36046,7 @@ const LABO = (function () {
   }
   function reprendreDiag() {
     const box = document.getElementById('n-diag'); if (!box || !diagRep) return;
-    const k = cleDiag(box), e = P.encours[k]; if (!e || e.fin || !Array.isArray(e.r) || e.r.length !== diagRep.length) return;
+    const k = cleDiag(box), e = P.encours[k]; if (!e || e.fin || !Array.isArray(e.r) || e.r.length > diagRep.length || (e.r.length < diagRep.length && !box.dataset.sortie)) return; /* examen commencé avant l’ajout de questions (16/12/2026) : réponses gardées, les nouvelles questions sont à la fin */
     let n = 0;
     box.querySelectorAll('.diag-q').forEach(q => {
       const i = +q.dataset.i, v = e.r[i]; if (typeof v !== 'string') return;
@@ -37456,7 +37544,7 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
     const passes = H.map(h => ({ pid: h.pid, k: h.k, d: deFr(h.date), pct: +h.n ? h.ok / h.n : null }));
     for (const [k, L] of [['d', diag], ['s', sortie]]) for (const pid in L) { const x = ob(L[pid]), d = deFr(x.date); if (!d) continue;
       const Q = R.p[pid] && (k === 'd' ? R.p[pid].dg : R.p[pid].so), ok = juste(x.rep, Q);
-      passes.push({ pid, k, d, pct: ok != null ? ok / Q.length : null }); }
+      passes.push({ pid, k, d, pct: ok != null ? ok / Math.max(1, Math.min(x.rep.length, Q.length)) : null }); } /* examen ou diagnostic passé avant l’ajout de questions : sur ses propres questions (16/12/2026) */
     passes.sort((a, b) => (a.d || 0) - (b.d || 0));
     for (const x of passes) if (x.k === 'd') pose('lab-test', x.d);
     for (const x of passes) if (x.k === 's') {

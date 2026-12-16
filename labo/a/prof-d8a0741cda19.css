@@ -330,6 +330,13 @@ mark{background:var(--sun-soft);color:inherit;border-radius:3px;padding:0;box-sh
 .modele{background:var(--paper);border-radius:10px;padding:10px 14px;margin-top:8px}
 .result{background:var(--sheet);border:2px solid var(--clay);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
 .result .big{font-size:1.6rem;font-weight:800}
+/* examen de fin de parcours : bilan étape par étape (16/12/2026) */
+.so-bil h4{margin:4px 0 2px;font-size:.95rem}
+.so-bil ul{margin:0;padding-left:20px}
+.so-bil li{margin:2px 0}
+.so-travail h4{color:var(--brick)}
+.so-verif h4{color:var(--muted)}
+.so-acquis h4{color:var(--ok,#3f7d4e)}
 .conseils{display:flex;flex-direction:column;gap:6px}
 .conseils a{text-decoration:none;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--paper);border-radius:10px;padding:7px 12px;font-size:.9rem}
 .conseils a:hover{outline:1px solid var(--clay)}
