@@ -1055,7 +1055,7 @@ const LABO_BADGES = (function () {
     ["lb-1", "Première ceinture", "Obtenir une première ceinture du Laboratoire", "award", "cercle", "bronze"],
     ["lb-5", "Cinq ceintures", "Obtenir 5 ceintures", "flame", "cercle", "argent"],
     ["lb-15", "Quinze ceintures", "Obtenir 15 ceintures", "gem", "cercle", "or"],
-    ["lb-ech", "Toutes les échelles", "Une ceinture dans chacune des 5 échelles", "rainbow", "octogone", "rose"],
+    ["lb-ech", "Toutes les échelles", "Une ceinture dans chacune des 6 échelles", "rainbow", "octogone", "rose"],
     ["lb-parfait", "Sans faute", "Réussir une ceinture avec 10/10 ou 20/20", "target", "etoile", "rouge"],
     ["lb-avance", "En avance", "Réussir une ceinture d'un niveau au-dessus de sa classe", "rocket", "losange", "violet"],
     ["lb-noire", "Ceinture noire", "Réussir le bilan d'un niveau (ceinture noire)", "shield-check", "bouclier", "nuit"],
@@ -1153,7 +1153,7 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
       pose('lb-1', c.d);
       if (v.length >= 5) pose('lb-5', c.d);
       if (v.length >= 15) pose('lb-15', c.d);
-      if (new Set(v.map(x => x.ech)).size >= 5) pose('lb-ech', c.d);
+      if (new Set(v.map(x => x.ech)).size >= 6) pose('lb-ech', c.d);
       if (c.s.score != null && c.s.total != null && +c.s.score === +c.s.total) pose('lb-parfait', c.d);
       if (nc && c.niv && +c.niv < nc) pose('lb-avance', c.d);
       if (c.coul === 'noire') pose('lb-noire', c.d);

@@ -1214,7 +1214,7 @@ function datesBadges(array $chrono, array $ceintures, string $niv, ?DateTimeImmu
     $pose('lb-1', $c['d']);
     if (count($v) >= 5) $pose('lb-5', $c['d']);
     if (count($v) >= 15) $pose('lb-15', $c['d']);
-    if (count(array_unique(array_column($v, 'ech'))) >= 5) $pose('lb-ech', $c['d']);
+    if (count(array_unique(array_column($v, 'ech'))) >= 6) $pose('lb-ech', $c['d']);
     if (isset($c['s']['score'], $c['s']['total']) && (float) $c['s']['score'] === (float) $c['s']['total']) $pose('lb-parfait', $c['d']);
     if ($nc && $c['niv'] !== '' && (int) $c['niv'] < $nc) $pose('lb-avance', $c['d']);
     if ($c['coul'] === 'noire') $pose('lb-noire', $c['d']);
