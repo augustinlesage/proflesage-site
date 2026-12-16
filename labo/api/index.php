@@ -1133,7 +1133,7 @@ function badgesParcours(array $P): array {
     $passes[] = ['pid' => (string) ($h['pid'] ?? ''), 'k' => (string) ($h['k'] ?? ''), 'd' => $d, 'pct' => +($h['n'] ?? 0) ? +($h['ok'] ?? 0) / +$h['n'] : null];
   foreach (['d' => 'diag', 's' => 'sortie'] as $k => $c) foreach (objA($P[$c] ?? []) as $pid => $x) { $x = objA($x); if (!($d = dateFrMidi($x['date'] ?? ''))) continue;
     $Q = $REF[$pid][$k === 'd' ? 'dg' : 'so'] ?? []; $ok = $juste($x['rep'] ?? null, $Q);
-    $passes[] = ['pid' => (string) $pid, 'k' => $k, 'd' => $d, 'pct' => $ok !== null ? $ok / count($Q) : null]; }
+    $passes[] = ['pid' => (string) $pid, 'k' => $k, 'd' => $d, 'pct' => $ok !== null ? $ok / max(1, min(count($x['rep']), count($Q))) : null]; } /* passé avant l’ajout de questions : sur ses propres questions (16/12/2026) */
   usort($passes, fn($a, $b) => $a['d'] <=> $b['d']);
   foreach ($passes as $x) if ($x['k'] === 'd') $pose('lab-test', $x['d']);
   foreach ($passes as $x) if ($x['k'] === 's') {

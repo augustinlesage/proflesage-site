@@ -1172,7 +1172,7 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
     const passes = H.map(h => ({ pid: h.pid, k: h.k, d: deFr(h.date), pct: +h.n ? h.ok / h.n : null }));
     for (const [k, L] of [['d', diag], ['s', sortie]]) for (const pid in L) { const x = ob(L[pid]), d = deFr(x.date); if (!d) continue;
       const Q = R.p[pid] && (k === 'd' ? R.p[pid].dg : R.p[pid].so), ok = juste(x.rep, Q);
-      passes.push({ pid, k, d, pct: ok != null ? ok / Q.length : null }); }
+      passes.push({ pid, k, d, pct: ok != null ? ok / Math.max(1, Math.min(x.rep.length, Q.length)) : null }); } /* examen ou diagnostic passé avant l’ajout de questions : sur ses propres questions (16/12/2026) */
     passes.sort((a, b) => (a.d || 0) - (b.d || 0));
     for (const x of passes) if (x.k === 'd') pose('lab-test', x.d);
     for (const x of passes) if (x.k === 's') {
@@ -1415,7 +1415,7 @@ window.LABO_BILANS_REF={"p":{"n6":{"t":"Parcours 6ᵉ","s":[{"id":"6-P1","t":"Ve
       const aFaire = trouve(s => !(prog[k(main, s)] || {}).done && !s.n.every(n => st[n] === 'acquis'));
       const i = aFaire >= 0 ? aFaire : trouve(s => !(prog[k(main, s)] || {}).done);
       if (i >= 0) ajoute({ t: `Étape «${NB}${P0.s[i].t}${NB}»`, why: aFaire >= 0 ? 'prochaine étape du parcours' : 'pour finir le parcours', href: `#etape-${main}-${i}`, min: 20 });
-      else if (P0.so.length && !sortie[main]) ajoute({ t: 'Faire le diagnostic de sortie', why: 'toutes les étapes sont faites', href: `#sortie-${main}`, min: 10 });
+      else if (P0.so.length && !sortie[main]) ajoute({ t: 'Faire l’examen de fin de parcours', why: 'toutes les étapes sont faites', href: `#sortie-${main}`, min: Math.max(10, Math.round(P0.so.length / 3)) });
       P0.s.forEach((s, j) => { const x = prog[k(main, s)], y = prog[k(main, s) + ':d'];
         if (s.x && x && x.done && x.total && x.score / x.total >= .85 && !(y && y.total && y.score / y.total >= .8)) ajoute({ t: `Défi «${NB}${s.t}${NB}»`, why: 'notion acquise' + NB + ': va plus loin', href: `#serie-${main}-${j}-d`, min: 10 }); });
     }
