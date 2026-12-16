@@ -11590,6 +11590,10 @@ window.addEventListener('resize', () => { });
      (vignettes de lots.json). Le test de positionnement, « Me connecter » et l'envoi du bilan sont masqués : le Laboratoire s'en charge.
      Sans window.LABO_API (miroir Netlify), rien ne change. */
   const AVEC_LABO = !!window.LABO_API, VERS_LABO = AVEC_LABO && !/[?&]accueil\b/.test(location.search);
+  /* « Les révisions de la semaine » du Laboratoire (16/12/2026) : ?revisions=N&retour=/labo/#revisions + #lot-<id> lance tout de suite
+     une série de N cartes au hasard du lot ; à la fin, « Revenir à mes révisions » ramène au Laboratoire (qui lit le résultat dans res). */
+  const QS = new URLSearchParams(location.search), REV_N = Math.max(0, Math.min(30, parseInt(QS.get('revisions'), 10) || 0));
+  const REV_RETOUR = /^\/[a-z0-9\/_-]*(#[a-z0-9-]*)?$/i.test(QS.get('retour') || '') ? QS.get('retour') : '/labo/#revisions';
   /* « Il faut lire la correction » (24/11/2026, Augustin) : après une réponse fausse (choix touché, réponse écrite, « Je ne sais pas »),
      le verso reste affiché N secondes (2 par défaut) avant de pouvoir passer à la carte suivante. Réglage du professeur
      (onglet « Réglages » des flashcards version prof, 25/11/2026), lu sur le serveur du Laboratoire et gardé à part (flashcards.reglages),
@@ -11663,7 +11667,8 @@ window.addEventListener('resize', () => { });
     if (prefs.blind && isFN(d) && FN.canBlind(d) && !d.fnBlind) d = { ...d, fnBlind: true }; /* « Sans les choix » : copie du lot (mêmes cartes) */
     let pool = ids ? d.cards.filter(c => ids.includes(c.id)) : d.cards.slice();
     shuffle(pool);
-    if (!ids && prefs.n && prefs.n < pool.length) pool = pool.slice(0, prefs.n);
+    const lim = REV_N && !ids ? REV_N : prefs.n; /* révisions de la semaine : N cartes, quel que soit le réglage du lot */
+    if (!ids && lim && lim < pool.length) pool = pool.slice(0, lim);
     sess = { d, ecrit: ecritOn(d), one: oneOn(d), queue: pool.map(c => c.id), total: pool.length, done: 0, missed: new Set(), flipped: false, busy: false, partial: !ids && pool.length < d.cards.length, ms: 0, t: Date.now() };
     view = 'review'; showTop(false);
     main.innerHTML = `<div class="el-rev el-shape-${shapeOf(d)}">
@@ -11809,7 +11814,8 @@ window.addEventListener('resize', () => { });
       <p class="el-temps">Temps${NB}: ${duree(sec)}</p>
       <div class="el-done-acts">
         ${s.missed.size ? `<button class="el-big ko" data-el="retry">↻ Revoir les ${plural(s.missed.size, 'carte')} ratée${s.missed.size > 1 ? 's' : ''}</button>` : ''}
-        <button class="el-big primary" data-el="start">Recommencer ${s.partial ? 'avec d’autres cartes' : 'le lot'}</button>
+        ${REV_N ? `<a class="el-big primary" href="${esc(REV_RETOUR)}">Revenir à mes révisions →</a>` : ''}
+        <button class="el-big${REV_N ? '' : ' primary'}" data-el="start">Recommencer ${s.partial ? 'avec d’autres cartes' : 'le lot'}</button>
         <button class="el-big" data-el="home">← Choisir un autre lot</button>
       </div></div>`;
     main._missed = [...s.missed];
@@ -12222,7 +12228,7 @@ window.addEventListener('resize', () => { });
   refreshDeckStyles();
   /* lien direct vers un lot (depuis le Laboratoire de la langue) : flashcards.html#lot-<id> */
   const lien = /^#lot-(.+)$/.exec(location.hash), lienLot = lien && deckById(decodeURIComponent(lien[1]));
-  if (lienLot) deckPage(lienLot); else home();
+  if (lienLot && REV_N) { deckPage(lienLot); start(lienLot); } else if (lienLot) deckPage(lienLot); else home();
 })();
 </script>
 <script>
@@ -12297,6 +12303,20 @@ window.LABO_API='/labo/api';
     const r = new Map(); (Array.isArray(a.r) ? a.r : []).concat(Array.isArray(b.r) ? b.r : []).forEach(x => { if (x && typeof x === 'object') r.set(String(x.ts), x); });
     return { vis: maxi(a.vis, b.vis), m, r: [...r.values()].sort((p, q) => (+p.ts || 0) - (+q.ts || 0)).slice(-60) };
   }
+  /* « Les révisions de la semaine » (16/12/2026, revisions.js) : boite de chaque notion (la plus récente, ts),
+     séance de chaque semaine (celle qui est finie, sinon la plus récente) */
+  function revisions(a, b) {
+    a = obj(a); b = obj(b); const n = Object.assign({}, obj(a.n)), s = Object.assign({}, obj(a.s));
+    for (const [k, x] of Object.entries(obj(b.n))) { const v = n[k]; if (!v || (+obj(x).ts || 0) >= (+obj(v).ts || 0)) n[k] = x; }
+    for (const [k, x] of Object.entries(obj(b.s))) { const v = obj(s[k]), y = obj(x); if (!s[k] || (!!y.fin && !v.fin) || (!!y.fin === !!v.fin && (+y.fin || +y.ts || 0) >= (+v.fin || +v.ts || 0))) s[k] = x; }
+    return { n, s };
+  }
+  /* semaine de l'année (ISO 8601, lundi → dimanche) : « 2026-S51 » */
+  function semaine(d) {
+    d = d ? new Date(d) : new Date(); const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), j = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - j); const y = t.getUTCFullYear(), n = Math.ceil(((t - Date.UTC(y, 0, 1)) / 864e5 + 1) / 7);
+    return y + '-S' + String(n).padStart(2, '0');
+  }
   function fusion(A, B) {
     A = obj(A); B = obj(B);
     const la = obj(A.labo), lb = obj(B.labo), fa = obj(A.fc), fb = obj(B.fc);
@@ -12308,12 +12328,13 @@ window.LABO_API='/labo/api';
     if (la.calli || lb.calli) labo.calli = calli(la.calli, lb.calli);
     if (la.exercices || lb.exercices) labo.exercices = exos(la.exercices, lb.exercices);
     if (la.mots || lb.mots) labo.mots = mots(la.mots, lb.mots);
+    if (la.revisions || lb.revisions) labo.revisions = revisions(la.revisions, lb.revisions);
     if (la.tempsC || lb.tempsC) labo.tempsC = maxi(la.tempsC, lb.tempsC); /* chronomètre des ceintures (06/12/2026) */
     const fc = Object.assign({}, fa, fb, { res: res(fa.res, fb.res) });
     if (fa.test && (!fb.test || jour(fa.test.date) > jour(fb.test.date))) fc.test = fa.test; /* le test le plus récent */
     return { labo, fc };
   }
-  g.LABO_MERGE = { fusion, mots, RANG, jour };
+  g.LABO_MERGE = { fusion, mots, revisions, semaine, RANG, jour };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
 
 ;
@@ -12439,6 +12460,7 @@ const LABO_SYNC = (function () {
         ['prog', 'diag', 'chrono', 'temps'].forEach(k => { if (!plat(P[k])) P[k] = Object.assign({}, P[k]); }); Object.assign(S.parcours.prog, q.prog || {}); Object.assign(S.parcours.diag, q.diag || {}); S.parcours.sortie = q.sortie || {}; S.parcours.err = q.err || {}; S.parcours.diagH = q.diagH || []; S.parcours.chrono = Object.assign(S.parcours.chrono || {}, q.chrono || {}); S.parcours.temps = Object.assign(S.parcours.temps || {}, q.temps || {}); if (q.encours) S.parcours.encours = q.encours; }
       if (m.labo.calli) S.calli = m.labo.calli; /* atelier de calligraphie (05/12/2026) */
       if (m.labo.exercices) S.exercices = m.labo.exercices;
+      if (m.labo.revisions) S.revisions = m.labo.revisions; /* « Les révisions de la semaine » (16/12/2026) */
       if (m.labo.mots) S.mots = m.labo.mots; /* page « Les mots nouveaux » (10/12/2026) : lue par Mes bilans */
       ecrire(KL, S);
     } else ecrire(KL, m.labo);

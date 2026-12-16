@@ -34242,7 +34242,7 @@ const LABO = (function () {
     if ('chemins' in P && !isObj(P.chemins)) delete P.chemins;
     if ('diagH' in P) P.diagH = Array.isArray(P.diagH) ? P.diagH.filter(isObj) : [];
     objets(S.ceintures);
-    for (const k of ['calli', 'exercices', 'lecons', 'tempsC']) if (k in S && !isObj(S[k])) delete S[k];
+    for (const k of ['calli', 'exercices', 'lecons', 'tempsC', 'revisions']) if (k in S && !isObj(S[k])) delete S[k];
   })(S.parcours);
   const montrerOnglet = () => { const nv = document.querySelector('#labo nav.tabs'), /* pas #nav : la barre latérale du site a aussi un nav#nav */ cur = nv && nv.querySelector('a[aria-current]'); if (cur && nv.scrollWidth > nv.clientWidth + 1) nv.scrollLeft = cur.offsetLeft - (nv.clientWidth - cur.offsetWidth) / 2; suiteOnglets(); };
   /* fondu à droite (sur .top-right : un masque sur la ligne elle-même fausse sa largeur) seulement s'il reste des onglets cachés de ce côté */
@@ -34282,6 +34282,7 @@ const LABO = (function () {
   const espaceBar = h => `<div class="esp-bar"><span class="esp-titre">Mon espace personnel</span><nav class="fcp-bar" aria-label="Mon espace personnel">${ESPACE.map(([e, t]) => `<a href="#${e}"${h === e ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div>`;
   function rubriqueDe(h) {
     if (!h || h === 'accueil') return 'accueil';
+    if (h === 'revisions') return 'accueil'; /* « Les révisions de la semaine » (16/12/2026, revisions.js) */
     if (h === 'memos' || h === 'notions' || h === 'homophones') return 'memos'; /* « Notions par niveau » : avec les Mémos (Augustin, 22/11/2026) */
     if (/^(parcours|diag|etape|sortie|gestes)/.test(h)) return 'parcours'; /* sortie- : examen de fin de parcours ; gestes- : atelier d’ouverture (15/12/2026) */
     if (/^(serie|atelier-ecriture)/.test(h)) return 'approfondissement'; /* séries consolidation/défi (Augustin, 07/12/2026 : l'onglet reste coloré) et atelier de calligraphie (05/12/2026) */
@@ -34464,6 +34465,7 @@ const LABO = (function () {
     </div>
     <aside class="suite" aria-labelledby="suite-h">
       <h3 id="suite-h">Ma suite</h3>
+      ${window.REVISIONS ? window.REVISIONS.bulle() : ''}
       ${suite.map(s => `<div class="step"><span class="dot ${s[0]}"></span><div><b><a href="${s[3]}" style="text-decoration:none">${esc(s[1])}</a></b><span>${esc(s[2])}</span></div></div>`).join('')}
       <a class="btn" href="${suite[0] ? suite[0][3] : '#parcours'}">Continuer →</a>
     </aside>
@@ -37483,6 +37485,346 @@ const ATELIER = (function () {
 })();
 window.ATELIER = ATELIER;
 
+;
+/* ====================================================================
+   Les révisions de la semaine (Augustin, 16/12/2026 : « une séance de la semaine de 15 minutes : un enchainement qui mêle
+   Parcours et flashcards, en fonction du profil d’erreurs des élèves et qui fait réviser à rythme régulier les notions
+   déjà vues, même celles maitrisées » ; choix : à la maison, une fois par semaine pour tous ; seulement ce que l’élève a vu
+   dans le Labo ; une notion ratée redescend de deux boites ; nom « Les révisions de la semaine »).
+   Document de conception : https://claude.ai/artifact/YCkkYWYmMf8iz2sVi7EREJ
+   - Notions = étapes de parcours qui ont une série Réflexe, vues dans le Labo : étape terminée, ou notions dites acquises
+     par le diagnostic. Chacune a une boite (1 à 5) qui fixe son prochain retour : 1, 2, 4, 8, 16 semaines.
+     Réussie : +1 boite ; ratée : −2 boites (au moins 1) et retour la semaine suivante.
+   - Quatre temps (15 min) : 1. Retour en arrière (5 questions éclair, dont au moins 2 notions maitrisées), 2. Mon point faible
+     (Retenir + série Réflexe de la notion qui pèse le plus dans le profil d’erreurs), 3. Flashcards (10 cartes d’un lot lié,
+     ouvertes dans les flashcards avec retour ici), 4. Je me relis (conseil de « Mes erreurs » + 2 questions écrites), puis le bilan.
+   - Données : S.revisions = { n: { 'pid:étape': { b, d: 'AAAA-MM-JJ' (prochain retour), ts } },
+                               s: { 'AAAA-Snn': { ts (début), fin, ok, n, sec, faible, res: 'pid:étape=1;…' } } }
+     fusionnées par merge.js / api.php ; plan de la semaine en cours dans localStorage 'labo.revisions.plan' (ce navigateur).
+     Fin : S.exercices['Révisions de la semaine · lundi JJ/MM/AAAA'] pour le journal de l’élève et le tableau de bord.
+   Mode Dys : 3 questions, 8 questions au point faible, 8 cartes.
+   ==================================================================== */
+(function () {
+  const { S, save, esc, NB, vues, today, shuffle } = LABO;
+  const P2 = window.PARC2; if (!P2) return;
+  const NP = P2.NP, DOM = P2.DOM, ERR = P2.ERR;
+  const P = S.parcours;
+  const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
+  const JOURS = [0, 7, 14, 28, 56, 112];
+  const TEMPS = [['Retour en arrière', 3], ['Mon point faible', 5], ['Flashcards', 5], ['Je me relis', 2]];
+  const KPLAN = 'labo.revisions.plan';
+  const TITRE = 'Les révisions de la semaine';
+
+  /* ---------- dates ---------- */
+  const p2 = n => String(n).padStart(2, '0');
+  const iso = d => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+  const deIso = s => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; };
+  const deFr = s => { const m = /^(\d\d)\/(\d\d)\/(\d{4})$/.exec(s || ''); return m ? new Date(+m[3], m[2] - 1, +m[1]) : null; };
+  const plus = (d, j) => { const x = new Date(d); x.setDate(x.getDate() + j); return x; };
+  const fr = d => p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + '/' + d.getFullYear();
+  const lundi = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
+  const semaine = (d = new Date()) => (window.LABO_MERGE && LABO_MERGE.semaine) ? LABO_MERGE.semaine(d) : iso(lundi(d));
+  const auj = () => iso(new Date());
+
+  /* ---------- texte ---------- */
+  const nb = s => String(s == null ? '' : s).replace(/ ([:;!?])/g, ' $1');
+  const fmt = s => nb(String(s).replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>'));
+  const plain = s => String(s).replace(/<[^>]+>/g, '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+  const norm = s => String(s).normalize('NFC').toLowerCase().replace(/[’`´]/g, "'").replace(/[  ]/g, ' ').replace(/\s+/g, ' ').replace(/^[\s.,;:!?«»"]+|[\s.,;:!?«»"]+$/g, '')
+    .replace(/\s*([.,;:!?«»"()\[\]…'\/\-–—])\s*/g, '$1').trim();
+
+  /* ---------- données ---------- */
+  function R() {
+    if (!isObj(S.revisions)) S.revisions = {};
+    const r = S.revisions; if (!isObj(r.n)) r.n = {}; if (!isObj(r.s)) r.s = {};
+    return r;
+  }
+  const PIDS = () => Object.keys(NP).filter(pid => NP[pid] && !NP[pid].enPreparation && (NP[pid].modules || []).length);
+  /* notions vues dans le Labo, qui ont une série Réflexe (questions courtes à choix) */
+  function notionsVues() {
+    const out = [];
+    PIDS().forEach(pid => {
+      const st = P2.statuts(pid);
+      P2.flat(pid).forEach(({ m, s }, i) => {
+        if (!s.reflexe || !(s.reflexe.items || []).length) return;
+        const pr = (P.prog || {})[pid + ':' + s.id], fait = !!(pr && pr.done);
+        const acquis = !!st && (s.notions || []).length > 0 && s.notions.every(n => st[n] === 'acquis');
+        if (fait || acquis) out.push({ k: pid + ':' + s.id, pid, i, s, m, dom: P2.domDe(m, s), pr, acquis });
+      });
+    });
+    return out;
+  }
+  const errDe = x => (x.s.reflexe && x.s.reflexe.err) || '';
+  function errRecente(x, jours) {
+    const e = (P.err || {})[errDe(x)]; if (!e || !e.n) return 0;
+    const d = deFr(e.d); return d && (Date.now() - d) / 864e5 <= jours ? e.n : 0;
+  }
+  /* boite de départ : résultat de l’étape, diagnostic, erreurs récentes */
+  function boiteDepart(x) {
+    let b = 1;
+    if (x.pr && x.pr.done && x.pr.total) { const r = x.pr.score / x.pr.total; b = r >= .85 ? 3 : r >= .6 ? 2 : 1; }
+    else if (x.acquis) b = 3;
+    if (x.acquis) b = Math.max(b, 3);
+    if (errRecente(x, 14) >= 2) b = 1;
+    return b;
+  }
+  function fiche(x) {
+    const N = R().n; let f = N[x.k];
+    if (!isObj(f) || !(f.b >= 1 && f.b <= 5) || !deIso(f.d)) {
+      const b = boiteDepart(x), base = (x.pr && deFr(x.pr.date)) || new Date();
+      const d = b <= 2 ? new Date() : plus(base, JOURS[b]);
+      f = N[x.k] = { b, d: iso(d), ts: Date.now() };
+    }
+    return f;
+  }
+  const resLots = () => { try { return (JSON.parse(localStorage.getItem('flashcards.eleve') || '{}') || {}).res || {}; } catch (e) { return {}; } };
+  const lotsDe = x => ((x.s.loin || {}).lots || []).map(id => (typeof lotPourNiveau === 'function' && (lotPourNiveau(id, S.niveau) || lotPourNiveau(id, String(x.pid).slice(1)))) || null).filter(Boolean);
+  /* poids d’une notion dans le profil d’erreurs : erreurs des 4 dernières semaines (les plus anciennes comptent un tiers), lot raté */
+  function poids(x, RES) {
+    const e = (P.err || {})[errDe(x)], rec = errRecente(x, 28);
+    let w = rec || (e && e.n ? e.n / 3 : 0);
+    if (lotsDe(x).some(d => { const r = RES[d.id]; return r && r.n && r.ok / r.n < .7; })) w += 2;
+    if (x.pr && x.pr.reflexe && x.pr.reflexe[0] < 8) w += 1;
+    return w;
+  }
+
+  /* ---------- composer la séance ---------- */
+  function composer() {
+    const L = notionsVues(); if (!L.length) return null;
+    const RES = resLots(), A = auj();
+    L.forEach(x => { x.f = fiche(x); x.w = poids(x, RES); x.due = x.f.d <= A; });
+    /* point faible : notion due de boite 1 ou 2 qui pèse le plus ; sinon la plus fragile */
+    const faible = L.slice().sort((a, b) => (b.due - a.due) || ((b.f.b <= 2) - (a.f.b <= 2)) || (b.w - a.w) || (a.f.b - b.f.b) || a.f.d.localeCompare(b.f.d))[0];
+    /* retour en arrière : notions dues d’abord (au moins 2 maitrisées, boites 3 à 5), domaines variés, puis les plus proches de leur retour */
+    const nR = S.dys ? 3 : 5, reste = L.filter(x => x !== faible), choisis = [];
+    const ordre = l => l.slice().sort((a, b) => (b.due - a.due) || a.f.d.localeCompare(b.f.d) || (b.w - a.w));
+    const prendre = (l, n) => { for (const x of l) { if (choisis.length >= nR || n <= 0) break; if (choisis.includes(x)) continue; if (choisis.some(y => y.dom === x.dom) && l.some(z => !choisis.includes(z) && !choisis.some(y => y.dom === z.dom))) continue; choisis.push(x); n--; } };
+    prendre(ordre(reste.filter(x => x.f.b >= 3)), 2);
+    prendre(ordre(reste), nR);
+    for (const x of ordre(reste)) { if (choisis.length >= nR) break; if (!choisis.includes(x)) choisis.push(x); }
+    const q = x => { const it = shuffle(x.s.reflexe.items.slice())[0]; return { k: x.k, q: it[0], r: it[1], o: it[2] || x.s.reflexe.options, c: x.s.reflexe.consigne || '' }; };
+    /* lot de flashcards : celui du point faible, sinon d’une notion du retour, sinon un lot conseillé du niveau */
+    let lot = lotsDe(faible)[0] || choisis.map(x => lotsDe(x)[0]).find(Boolean) || null;
+    if (!lot && window.PARC) { const id = PARC.lotsConseilles()[0]; lot = id ? (DECKS.find(d => d.id === id) || null) : null; }
+    if (!lot && typeof DECKS !== 'undefined') lot = DECKS.find(d => d.niv.includes(S.niveau)) || null;
+    /* Je me relis : deux questions écrites (ou à choix) de l’étape du point faible */
+    const relis = [];
+    (faible.s.exos || []).filter(e => e.kind === 'input').forEach(e => e.items.forEach(x => { if (Array.isArray(x)) relis.push({ t: 'i', q: x[0], r: x[1], x: x[2] || '', c: e.consigne || '' }); }));
+    if (relis.length < 2) (faible.s.exos || []).filter(e => e.kind === 'choice').forEach(e => e.items.forEach(x => { if (Array.isArray(x)) relis.push({ t: 'c', q: x[0], r: x[1], x: x[2] || '', o: x[3] || e.options, c: e.consigne || '' }); }));
+    return {
+      wk: semaine(), t0: Date.now(), etape: 1, i: 0,
+      faible: faible.k, retour: choisis.map(q), pf: shuffle(faible.s.reflexe.items.slice()).slice(0, S.dys ? 8 : 10).map(it => ({ q: it[0], r: it[1], o: it[2] || null })),
+      lot: lot ? lot.id : null, nbFc: S.dys ? 8 : 10, relis: shuffle(relis).slice(0, 2),
+      rep: { r: [], pf: [], relis: [] }, fc: null
+    };
+  }
+  const lirePlan = () => { try { const p = JSON.parse(localStorage.getItem(KPLAN) || 'null'); return isObj(p) && p.wk === semaine() ? p : null; } catch (e) { return null; } };
+  const ecrirePlan = p => { try { if (p) localStorage.setItem(KPLAN, JSON.stringify(p)); else localStorage.removeItem(KPLAN); } catch (e) { } };
+  const notion = k => { const [pid, id] = String(k).split(':'); if (!NP[pid]) return null; const f = P2.flat(pid), i = f.findIndex(x => x.s.id === id); return i < 0 ? null : { k, pid, i, s: f[i].s, m: f[i].m, dom: P2.domDe(f[i].m, f[i].s) }; };
+  const titreN = k => { const x = notion(k); return x ? x.s.titre : k; };
+  const semaineFaite = () => { const s = R().s[semaine()]; return isObj(s) && s.fin ? s : null; };
+  const prochainLundi = () => plus(lundi(new Date()), 7);
+
+  /* ---------- boites ---------- */
+  function appliquer(k, ok) {
+    const N = R().n, f = isObj(N[k]) ? N[k] : { b: 1, d: auj() };
+    const b = ok ? Math.min(5, (+f.b || 1) + 1) : Math.max(1, (+f.b || 1) - 2);
+    N[k] = { b, d: iso(plus(new Date(), JOURS[ok ? b : 1])), ts: Date.now() };
+    return N[k];
+  }
+  function logErr(k, ex) {
+    const x = notion(k), type = x && errDe(x); if (!type) return;
+    P.err = isObj(P.err) ? P.err : {};
+    const e = P.err[type] || { n: 0 }; e.n++; e.d = today(); e.ex = plain(ex).slice(0, 90); P.err[type] = e;
+  }
+
+  /* ---------- fin de la séance ---------- */
+  function terminer(p) {
+    if (p.fini) return;
+    const res = {};
+    p.retour.forEach((x, j) => { const v = p.rep.r[j]; if (v != null) res[x.k] = (res[x.k] == null ? true : res[x.k]) && !!v; });
+    const n = p.pf.length, okPf = p.rep.pf.filter(Boolean).length;
+    if (p.rep.pf.length) res[p.faible] = okPf >= Math.ceil(n * .8);
+    p.res = {}; for (const [k, ok] of Object.entries(res)) { const f = appliquer(k, ok); p.res[k] = { ok, b: f.b, d: f.d }; }
+    const ok = p.rep.r.filter(Boolean).length + okPf + p.rep.relis.filter(Boolean).length + (p.fc ? p.fc.ok : 0);
+    const tot = p.rep.r.length + p.rep.pf.length + p.rep.relis.length + (p.fc ? p.fc.n : 0);
+    const sec = Math.round((Date.now() - p.t0) / 1000);
+    R().s[p.wk] = { ts: p.t0, fin: Date.now(), ok, n: tot, sec, faible: p.faible, res: Object.entries(p.res).map(([k, v]) => k + '=' + (v.ok ? 1 : 0)).join(';') };
+    if (!isObj(S.exercices)) S.exercices = {};
+    S.exercices[TITRE + ' · semaine du ' + fr(lundi(new Date(p.t0)))] = { date: today(), ok, n: tot, sec, done: true };
+    p.fini = 1; p.etape = 5; ecrirePlan(p); save();
+  }
+
+  /* ---------- affichage ---------- */
+  const chrono = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ' min ' + p2(s % 60); };
+  const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + p2(s % 60); };
+  function barre(p) {
+    const ec = Math.round((Date.now() - p.t0) / 1000);
+    return `<div class="rv-barre" role="list" aria-label="Les quatre temps">${TEMPS.map(([t, mn], j) => `<div role="listitem" class="rv-seg${p.etape === j + 1 ? ' cur' : p.etape > j + 1 ? ' fait' : ''}" style="flex:${mn}"><span class="rv-n">${j + 1}</span> <span class="rv-t">${t}</span> <span class="rv-m">${mn} min</span></div>`).join('')}</div>
+      <p class="small muted rv-temps">Temps passé${' '}: <b id="rv-chrono">${mmss(ec)}</b> sur 15${' '}min environ. Prends le temps de lire les corrections.</p>`;
+  }
+  const pastille = x => x ? `<span class="rv-dom m-${DOM[x.dom][1]}"><span class="rv-dot"></span>${DOM[x.dom][0]}</span>` : '';
+  const quand = d => { const j = Math.round((deIso(d) - deIso(auj())) / 864e5); return j <= 7 ? 'la semaine prochaine' : j < 28 ? 'dans ' + Math.round(j / 7) + ' semaines' : j < 100 ? 'dans ' + Math.round(j / 30.4) + ' mois' : 'dans 4 mois'; };
+
+  function intro() {
+    const L = notionsVues(), fait = semaineFaite();
+    if (fait) return bilanSemaine(fait);
+    if (!L.length) return `<div class="card rv-vide"><p><b>Tes révisions commencent dès que tu as vu une notion.</b> Termine une étape de ton parcours (ou fais son diagnostic)${NB}: chaque lundi, le Labo te proposera alors un quart d’heure pour revoir ce que tu as appris.</p><div class="row"><a class="btn" href="#parcours">Aller à mon parcours</a></div></div>`;
+    const N = R().n, A = auj(); L.forEach(x => { x.f = fiche(x); }); save();
+    const dues = L.filter(x => x.f.d <= A).length;
+    return `<div class="card rv-intro"><p>Un quart d’heure, une fois par semaine, pour que ce que tu as appris tienne dans la durée. Le Labo choisit pour toi${NB}:</p>
+      <ol class="rv-liste">${TEMPS.map(([t, mn], j) => `<li><b>${t}</b> <span class="muted">(${mn}${' '}min)</span>${NB}: ${['quelques questions éclair sur des notions déjà vues, même celles que tu sais bien', 'la notion où tu fais le plus d’erreurs en ce moment', 'une série de cartes dans les flashcards', 'un conseil pour te relire et deux phrases à compléter'][j]}.</li>`).join('')}</ol>
+      <p class="small muted">${L.length} notion${L.length > 1 ? 's' : ''} dans ton calendrier, dont ${dues} à revoir cette semaine. Une notion réussie revient de plus en plus tard${NB}: dans 2, 4, 8 puis 16 semaines. Une notion ratée revient la semaine suivante.</p>
+      <div class="row"><button type="button" class="btn" data-rv="go">Commencer mes révisions</button></div></div>${calendrier(L)}`;
+  }
+  function calendrier(L) {
+    L = L || notionsVues(); if (!L.length) return '';
+    L.forEach(x => { x.f = fiche(x); });
+    const T = L.slice().sort((a, b) => a.f.d.localeCompare(b.f.d));
+    const A = auj();
+    return `<details class="card rv-cal"><summary><b>Mon calendrier de révision</b><span class="small muted">${L.length} notion${L.length > 1 ? 's' : ''}</span></summary>
+      <table class="rv-tab"><thead><tr><th>Notion</th><th>Prochain retour</th></tr></thead><tbody>${T.map(x => `<tr><td>${nb(x.s.titre)} ${pastille(x)}</td><td>${x.f.d <= A ? '<b>cette semaine</b>' : 'semaine du ' + fr(lundi(deIso(x.f.d)))}</td></tr>`).join('')}</tbody></table></details>`;
+  }
+  function bilanSemaine(s) {
+    const L = String(s.res || '').split(';').filter(Boolean).map(t => { const [k, v] = t.split('='); return { k, ok: v === '1', f: R().n[k] }; });
+    return `<div class="card rv-fini"><p><b>Tes révisions de cette semaine sont faites${NB}!</b> ${s.n ? `${s.ok}/${s.n} bonnes réponses.` : ''} Les prochaines t’attendent à partir du lundi ${fr(prochainLundi())}.</p>
+      ${L.length ? `<ul class="rv-res">${L.map(x => `<li class="${x.ok ? 'ok' : 'ko'}"><span class="rv-ico" aria-hidden="true">${x.ok ? '✓' : '↻'}</span><span>${nb(titreN(x.k))}<span class="small muted"> · ${x.ok ? 'réussie' : 'à reprendre'}${x.f && x.f.d ? ', on la revoit ' + quand(x.f.d) : ''}</span></span></li>`).join('')}</ul>` : ''}</div>${calendrier()}`;
+  }
+
+  function page() {
+    let p = lirePlan();
+    if (p && p.fini) p = null;
+    const tete = `<div class="page-h"><h2>${TITRE}</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Semaine du lundi ${fr(lundi(new Date()))}. Un quart d’heure pour revoir les notions déjà vues${NB}: celles qui résistent, et aussi celles que tu sais, pour ne pas les oublier.</p></div>`;
+    if (!p) return tete + intro();
+    return tete + barre(p) + `<div id="rv">${temps(p)}</div>`;
+  }
+  function temps(p) {
+    if (p.etape === 1) return retourHTML(p);
+    if (p.etape === 2) return faibleHTML(p);
+    if (p.etape === 3) return flashHTML(p);
+    if (p.etape === 4) return relisHTML(p);
+    return '';
+  }
+  /* 1. Retour en arrière */
+  function retourHTML(p) {
+    const j = p.rep.r.length, x = p.retour[j];
+    if (!x) return `<div class="card rv-etape"><h3>1. Retour en arrière</h3><p>${p.rep.r.filter(Boolean).length}/${p.retour.length} bonnes réponses.</p><div class="row"><button type="button" class="btn" data-rv="suite">Mon point faible →</button></div></div>`;
+    const N = notion(x.k);
+    return `<div class="card rv-etape rv-q m-${N ? DOM[N.dom][1] : ''}"><div class="rv-qh"><h3>1. Retour en arrière</h3><span class="small muted">Question ${j + 1}/${p.retour.length}</span></div>
+      <p class="small muted rv-notion">${N ? nb(N.s.titre) : ''} ${pastille(N)}</p>
+      ${x.c ? `<p class="consigne">${nb(x.c)}</p>` : ''}<p class="rf-q">${fmt(x.q)}</p>
+      <div class="opts">${x.o.map(o => `<button type="button" class="opt" data-rv="r" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><div class="fb" id="rv-fb" hidden></div></div>`;
+  }
+  /* 2. Mon point faible */
+  function faibleHTML(p) {
+    const N = notion(p.faible); if (!N) return '';
+    const j = p.rep.pf.length, f = R().n[p.faible] || {};
+    const pourquoi = (() => { const e = (P.err || {})[errDe(N)]; return e && e.n ? `Tu as fait ${e.n} erreur${e.n > 1 ? 's' : ''} de ce type${e.d ? ', la dernière le ' + esc(e.d) : ''}.` : f.b <= 2 ? 'Cette notion est encore fragile.' : 'Cette notion revient pour vérifier qu’elle tient.'; })();
+    const ret = N.s.retenir ? `<details class="n-couche rv-ret"><summary><b>Relire le cadre « Retenir »</b><span class="small muted">30 secondes</span></summary><div class="cours memos n-ret">${nb(N.s.retenir)}</div></details>` : '';
+    if (p.i === 0 && j === 0) return `<div class="card rv-etape m-${DOM[N.dom][1]}"><h3>2. Mon point faible${NB}: ${nb(N.s.titre)}</h3><p class="small">${pastille(N)} ${pourquoi}</p>${ret}
+      <p class="consigne">${nb(N.s.reflexe.consigne)}<br>${p.pf.length} questions, à ton rythme${NB}: vise ${Math.ceil(p.pf.length * .8)} bonnes réponses ou plus.</p><div class="row"><button type="button" class="btn" data-rv="pf-go">Lancer la série</button></div></div>`;
+    const x = p.pf[j];
+    if (!x) { const ok = p.rep.pf.filter(Boolean).length, reussi = ok >= Math.ceil(p.pf.length * .8);
+      return `<div class="card rv-etape m-${DOM[N.dom][1]}"><h3>2. Mon point faible${NB}: ${nb(N.s.titre)}</h3><div class="result"><span class="big">${ok}/${p.pf.length}</span><p style="margin:0">${reussi ? 'Réussi. Cette notion reviendra plus tard.' : `Pas encore. Relis le cadre « Retenir »${NB}: la notion reviendra la semaine prochaine.`}</p>${(p.pfFaux || []).length ? `<ul class="small">${p.pfFaux.map(f => `<li>${fmt(f[0])} → <b>${nb(f[1])}</b></li>`).join('')}</ul>` : ''}</div>${reussi ? '' : ret}<div class="row"><button type="button" class="btn" data-rv="suite">Flashcards →</button></div></div>`; }
+    return `<div class="card rv-etape rv-q m-${DOM[N.dom][1]}"><div class="rv-qh"><h3>2. Mon point faible</h3><span class="small muted">${j + 1}/${p.pf.length}</span></div>
+      <p class="rf-q">${fmt(x.q)}</p><div class="opts">${(x.o || N.s.reflexe.options).map(o => `<button type="button" class="opt" data-rv="pf" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div></div>`;
+  }
+  /* 3. Flashcards : la série se fait dans l’appli des flashcards, qui ramène ici */
+  const lotDe = id => (typeof DECKS !== 'undefined' && DECKS.find(d => d.id === id)) || null;
+  function lienFc(p) {
+    const base = LABO.lienLot(p.lot), i = base.indexOf('#');
+    return base.slice(0, i) + '?revisions=' + p.nbFc + '&retour=' + encodeURIComponent('/labo/#revisions') + base.slice(i);
+  }
+  function flashHTML(p) {
+    const d = p.lot && lotDe(p.lot);
+    if (!d) return `<div class="card rv-etape"><h3>3. Flashcards</h3><p>Aucun lot de flashcards pour ce temps cette semaine.</p><div class="row"><button type="button" class="btn" data-rv="suite">Je me relis →</button></div></div>`;
+    if (!p.fc) { const r = resLots()[p.lot]; if (p.fcAvant != null && r && (+r.nb || 0) > p.fcAvant) { p.fc = { ok: +r.ok || 0, n: +r.n || 0 }; ecrirePlan(p); } }
+    if (p.fc) return `<div class="card rv-etape"><h3>3. Flashcards${NB}: ${esc(d.nom)}</h3><div class="result"><span class="big">${p.fc.ok}/${p.fc.n}</span><p style="margin:0">cartes sues du premier coup.</p></div><div class="row"><button type="button" class="btn" data-rv="suite">Je me relis →</button></div></div>`;
+    return `<div class="card rv-etape"><h3>3. Flashcards${NB}: ${esc(d.nom)}</h3><p>${p.nbFc} cartes au hasard dans ce lot. Quand la série est finie, le bouton <b>Revenir à mes révisions</b> te ramène ici.</p>
+      <div class="row"><a class="btn" href="${esc(lienFc(p))}" data-rv="fc">Ouvrir les flashcards</a><button type="button" class="btn ghost" data-rv="suite">Passer ce temps</button></div></div>`;
+  }
+  /* 4. Je me relis : le conseil de « Mes erreurs » lié au point faible, puis deux questions */
+  function conseil(N) {
+    const RL = window.LABO_RELEC; if (!RL || !N) return null;
+    const t = errDe(N), L = RL.items ? RL.items() : RL.BASE;
+    return (L || []).find(it => !it.cache && (it.err || []).includes(t)) || null;
+  }
+  function relisHTML(p) {
+    const N = notion(p.faible), c = conseil(N), j = p.rep.relis.length, x = p.relis[j];
+    const tete = `<h3>4. Je me relis</h3>${c ? `<div class="rv-conseil"><p><b>${nb(c.lib)}</b></p><p class="small">${nb(c.aide)}</p>${c.ex ? `<p class="small muted">${nb(c.ex)}</p>` : ''}</div>` : ''}`;
+    if (!x) return `<div class="card rv-etape">${tete}${p.relis.length ? `<p>${p.rep.relis.filter(Boolean).length}/${p.relis.length} bonnes réponses.</p>` : ''}<div class="row"><button type="button" class="btn" data-rv="fin">Voir mon bilan</button></div></div>`;
+    const champ = x.t === 'i' ? `<div class="row rv-ecrit"><label class="field"><span class="small muted">Ta réponse</span><input type="text" id="rv-in" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button type="button" class="btn" data-rv="relis-ok">Vérifier</button></div>`
+      : `<div class="opts">${(x.o || []).map(o => `<button type="button" class="opt" data-rv="relis-c" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div>`;
+    return `<div class="card rv-etape rv-q">${tete}<p class="small muted">Question ${j + 1}/${p.relis.length}${x.c ? ' · ' + nb(x.c) : ''}</p><p class="rf-q">${fmt(x.q)}</p>${champ}<div class="fb" id="rv-fb" hidden></div></div>`;
+  }
+  function finHTML(p) {
+    const L = Object.entries(p.res || {});
+    const ok = p.rep.r.filter(Boolean).length + p.rep.pf.filter(Boolean).length + p.rep.relis.filter(Boolean).length + (p.fc ? p.fc.ok : 0);
+    const tot = p.rep.r.length + p.rep.pf.length + p.rep.relis.length + (p.fc ? p.fc.n : 0);
+    return `<div class="page-h"><h2>${TITRE}</h2><p>Bilan de la semaine du lundi ${fr(lundi(new Date(p.t0)))}.</p></div>
+      <div class="card rv-fini"><div class="result"><span class="big">${ok}/${tot}</span><p style="margin:0">bonnes réponses en ${chrono((Date.now() - p.t0) / 1000)}.</p></div>
+      <ul class="rv-res">${L.map(([k, v]) => `<li class="${v.ok ? 'ok' : 'ko'}"><span class="rv-ico" aria-hidden="true">${v.ok ? '✓' : '↻'}</span><span>${nb(titreN(k))}<span class="small muted"> · ${v.ok ? 'réussie, on la revoit ' + quand(v.d) : 'encore une erreur, on la revoit la semaine prochaine'}</span></span></li>`).join('')}</ul>
+      ${p.fc ? `<p class="small">Flashcards${NB}: ${p.fc.ok}/${p.fc.n} cartes sues du premier coup.</p>` : ''}
+      <p>Rendez-vous le lundi ${fr(prochainLundi())} pour tes prochaines révisions.</p><div class="row"><a class="btn" href="#accueil">Revenir à l’accueil</a></div></div>${calendrier()}`;
+  }
+
+  /* ---------- actions ---------- */
+  let tic = null;
+  function lancerChrono() { clearInterval(tic); tic = setInterval(() => { const el = document.getElementById('rv-chrono'), p = lirePlan(); if (!el || !p) { clearInterval(tic); return; } el.textContent = mmss((Date.now() - p.t0) / 1000); }, 1000); }
+  function rendre() { LABO.route(); }
+  function fbHTML(ok, bonne, expl) { const f = document.getElementById('rv-fb'); if (!f) return; f.className = 'fb ' + (ok ? 'ok' : 'ko'); f.innerHTML = ok ? '<strong>Juste.</strong>' + (expl ? ' ' + nb(expl) : '') : `<strong>Pas tout à fait.</strong> La bonne réponse${NB}: <b>${nb(bonne)}</b>.${expl ? ' ' + nb(expl) : ''}`; f.hidden = false; }
+  function suivantBtn(z, txt) { const r = document.createElement('div'); r.className = 'row'; r.innerHTML = `<button type="button" class="btn" data-rv="next">${txt || 'Question suivante'}</button>`; z.appendChild(r); const b = r.querySelector('button'); b.focus({ preventScroll: true }); }
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-rv]'); if (!b || !document.getElementById('vue') || !document.getElementById('vue').contains(b)) return;
+    const a = b.dataset.rv;
+    if (a === 'go') { const p = composer(); if (!p) return; ecrirePlan(p); R().s[p.wk] = Object.assign({}, R().s[p.wk] || {}, { ts: p.t0 }); save(); rendre(); window.scrollTo(0, 0); return; }
+    const p = lirePlan(); if (!p) { rendre(); return; }
+    const z = b.closest('.rv-etape');
+    if (a === 'r' || a === 'pf' || a === 'relis-c') {
+      if (z.dataset.repondu) return; z.dataset.repondu = 1;
+      const L = a === 'r' ? p.retour : a === 'pf' ? p.pf : p.relis, rep = a === 'r' ? p.rep.r : a === 'pf' ? p.rep.pf : p.rep.relis, x = L[rep.length], ok = b.dataset.v === x.r;
+      z.querySelectorAll('.opt').forEach(o => { o.disabled = true; if (o.dataset.v === x.r) o.classList.add('ok'); }); if (!ok) b.classList.add('ko');
+      rep.push(ok ? 1 : 0);
+      if (!ok) logErr(a === 'r' ? x.k : p.faible, x.q);
+      if (a === 'pf' && !ok) (p.pfFaux = p.pfFaux || []).push([x.q, x.r]);
+      ecrirePlan(p); save();
+      if (a === 'pf') { setTimeout(rendre, ok ? 350 : 900); return; } /* série Réflexe : on enchaine */
+      fbHTML(ok, x.r, a === 'relis-c' ? x.x : ''); suivantBtn(z); return;
+    }
+    if (a === 'relis-ok') {
+      if (z.dataset.repondu) return; const inp = document.getElementById('rv-in'), v = inp ? inp.value : ''; if (!norm(v)) { inp && inp.focus(); return; }
+      z.dataset.repondu = 1; const x = p.relis[p.rep.relis.length], ok = String(x.r).split('|').some(r => norm(r) === norm(v));
+      p.rep.relis.push(ok ? 1 : 0); if (!ok) logErr(p.faible, x.q); ecrirePlan(p); save();
+      if (inp) inp.disabled = true; b.disabled = true; fbHTML(ok, String(x.r).split('|')[0], x.x); suivantBtn(z); return;
+    }
+    if (a === 'next') { rendre(); return; }
+    if (a === 'pf-go') { p.i = 1; ecrirePlan(p); rendre(); return; }
+    if (a === 'fc') { const r = resLots()[p.lot]; p.fcAvant = r ? (+r.nb || 0) : 0; ecrirePlan(p); return; } /* le lien s’ouvre */
+    if (a === 'suite') { p.etape = Math.min(4, p.etape + 1); ecrirePlan(p); rendre(); window.scrollTo(0, 0); return; }
+    if (a === 'fin') { terminer(p); const v = document.getElementById('vue'); v.innerHTML = finHTML(p); window.scrollTo(0, 0); return; }
+  });
+  document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target && ev.target.id === 'rv-in') { const b = document.querySelector('[data-rv="relis-ok"]'); if (b) b.click(); } });
+  document.addEventListener('labo:vue', ev => { if (ev.detail === 'revisions') { lancerChrono(); const i = document.getElementById('rv-in'); if (i) i.focus({ preventScroll: true }); } });
+
+  vues.revisions = h => h === 'revisions' ? page() : null;
+
+  /* carte de l’accueil : révisions à faire cette semaine (ou à reprendre) */
+  function carte() {
+    if (semaineFaite()) return '';
+    const L = notionsVues(); if (!L.length) return '';
+    const p = lirePlan();
+    return `<section class="card rv-carte" aria-labelledby="rv-carte-h"><div><h2 id="rv-carte-h">${TITRE}</h2><p class="small muted">${p ? 'Tu les as commencées' + NB + ': reprends où tu en étais.' : 'Un quart d’heure pour revoir les notions déjà vues, même celles que tu sais bien.'}</p></div><a class="btn" href="#revisions">${p ? 'Reprendre' : 'Commencer'} →</a></section>`;
+  }
+  /* bulle dans « Ma suite » (Augustin, 16/12/2026 : « dans le bloc Ma suite, mais dans une bulle de couleur vive ») */
+  function bulle() {
+    if (semaineFaite()) return '';
+    const L = notionsVues(); if (!L.length) return '';
+    const p = lirePlan();
+    return `<a class="rv-bulle" href="#revisions"><b>${TITRE}</b><span>${p ? 'Tu les as commencées' + NB + ': reprends où tu en étais' : 'Un quart d’heure pour revoir les notions déjà vues'}</span><em>${p ? 'Reprendre' : 'Commencer'} →</em></a>`;
+  }
+  window.REVISIONS = { carte, bulle, composer, notionsVues, semaine, semaineFaite };
+})();
+
 window.LABO_API='/labo/api';
 /* Fusion de deux états d'élève (ancien a, nouveau b) : rien de ce qui a été gagné ne se perd.
    Utilisé par le serveur (api.mjs) et par la page (sync.js). État = { labo: {...}, fc: {...} } */
@@ -37554,6 +37896,20 @@ window.LABO_API='/labo/api';
     const r = new Map(); (Array.isArray(a.r) ? a.r : []).concat(Array.isArray(b.r) ? b.r : []).forEach(x => { if (x && typeof x === 'object') r.set(String(x.ts), x); });
     return { vis: maxi(a.vis, b.vis), m, r: [...r.values()].sort((p, q) => (+p.ts || 0) - (+q.ts || 0)).slice(-60) };
   }
+  /* « Les révisions de la semaine » (16/12/2026, revisions.js) : boite de chaque notion (la plus récente, ts),
+     séance de chaque semaine (celle qui est finie, sinon la plus récente) */
+  function revisions(a, b) {
+    a = obj(a); b = obj(b); const n = Object.assign({}, obj(a.n)), s = Object.assign({}, obj(a.s));
+    for (const [k, x] of Object.entries(obj(b.n))) { const v = n[k]; if (!v || (+obj(x).ts || 0) >= (+obj(v).ts || 0)) n[k] = x; }
+    for (const [k, x] of Object.entries(obj(b.s))) { const v = obj(s[k]), y = obj(x); if (!s[k] || (!!y.fin && !v.fin) || (!!y.fin === !!v.fin && (+y.fin || +y.ts || 0) >= (+v.fin || +v.ts || 0))) s[k] = x; }
+    return { n, s };
+  }
+  /* semaine de l'année (ISO 8601, lundi → dimanche) : « 2026-S51 » */
+  function semaine(d) {
+    d = d ? new Date(d) : new Date(); const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), j = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - j); const y = t.getUTCFullYear(), n = Math.ceil(((t - Date.UTC(y, 0, 1)) / 864e5 + 1) / 7);
+    return y + '-S' + String(n).padStart(2, '0');
+  }
   function fusion(A, B) {
     A = obj(A); B = obj(B);
     const la = obj(A.labo), lb = obj(B.labo), fa = obj(A.fc), fb = obj(B.fc);
@@ -37565,12 +37921,13 @@ window.LABO_API='/labo/api';
     if (la.calli || lb.calli) labo.calli = calli(la.calli, lb.calli);
     if (la.exercices || lb.exercices) labo.exercices = exos(la.exercices, lb.exercices);
     if (la.mots || lb.mots) labo.mots = mots(la.mots, lb.mots);
+    if (la.revisions || lb.revisions) labo.revisions = revisions(la.revisions, lb.revisions);
     if (la.tempsC || lb.tempsC) labo.tempsC = maxi(la.tempsC, lb.tempsC); /* chronomètre des ceintures (06/12/2026) */
     const fc = Object.assign({}, fa, fb, { res: res(fa.res, fb.res) });
     if (fa.test && (!fb.test || jour(fa.test.date) > jour(fb.test.date))) fc.test = fa.test; /* le test le plus récent */
     return { labo, fc };
   }
-  g.LABO_MERGE = { fusion, mots, RANG, jour };
+  g.LABO_MERGE = { fusion, mots, revisions, semaine, RANG, jour };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
 
 ;
@@ -38514,10 +38871,33 @@ ${m && (m.t || m.r) ? `<p class="tb-g-mot"><b>Ton mot${m.d ? ' du ' + esc(m.d) :
 <label class="tb-g-rep"><input type="checkbox"${m && m.r ? ' checked' : ''}> Lui demander de reprendre sa gamme</label>
 <div class="row"><button class="btn small" type="button" data-x="mot-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Envoyer le mot</button>${m ? `<button class="btn ghost small" type="button" data-x="mot-gamme" data-effacer="1" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Effacer le mot</button>` : ''}</div></div></li>`;
   }
+  /* « Les révisions de la semaine » (Augustin, 16/12/2026 ; revisions.js) : qui les a faites cette semaine (lundi → dimanche),
+     qui les a commencées, et les notions les plus ratées par la classe (idée de reprise collective) */
+  function revisionsHTML(c, data) {
+    const wk = typeof LABO_MERGE !== 'undefined' && LABO_MERGE.semaine ? LABO_MERGE.semaine(new Date()) : null; if (!wk) return '';
+    const par = {}; for (const x of (data && data.eleves) || []) par[x.el] = x;
+    const ref = typeof LABO_BILANS !== 'undefined' ? LABO_BILANS.ref() : null;
+    const titre = k => { const [pid, id] = String(k).split(':'), s = ref && ref.p[pid] && ref.p[pid].s.find(z => z.id === id); return s ? s.t : k; };
+    const faits = [], commences = [], rien = [], rates = {};
+    for (const e of c.eleves) {
+      const r = ((((par[e.id] || {}).etat || {}).labo || {}).revisions || {}).s || {}, x = r[wk];
+      if (x && x.fin) { faits.push({ e, x }); String(x.res || '').split(';').forEach(t => { const [k, v] = t.split('='); if (k && v === '0') rates[k] = (rates[k] || 0) + 1; }); }
+      else if (x && x.ts) commences.push(e); else rien.push(e);
+    }
+    const nom = e => `<a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}">${esc(e.prenom)}</a>`;
+    const R3 = Object.entries(rates).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    const lundi = (() => { const d = new Date(); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return frD(d); })();
+    return `<div class="card p-revisions"><h3>Révisions de la semaine <span class="small muted">(semaine du ${lundi}${NB}: ${faits.length}${NNB}/${NNB}${c.eleves.length})</span></h3>
+<p class="small muted">Un quart d’heure par semaine, à la maison, ouvert à tous les élèves${NB}: retour sur des notions déjà vues, point faible, flashcards, relecture.</p>
+<div class="tb-cols p-rv-cols"><div><b>Faites (${faits.length})</b><p class="small">${faits.length ? faits.map(({ e, x }) => `${nom(e)}${x.n ? ` <span class="muted">${esc(x.ok)}/${esc(x.n)}</span>` : ''}`).join(', ') : '<span class="muted">Personne pour l’instant.</span>'}</p></div>
+<div><b>Commencées (${commences.length})</b><p class="small">${commences.length ? commences.map(nom).join(', ') : '<span class="muted">Aucune.</span>'}</p></div>
+<div><b>Pas encore (${rien.length})</b><p class="small">${rien.length ? rien.map(nom).join(', ') : '<span class="muted">Personne.</span>'}</p></div></div>
+${R3.length ? `<p class="small"><b>Notions les plus ratées cette semaine${NB}:</b> ${R3.map(([k, n]) => `${escI(titre(k))} <span class="muted">(${n} élève${n > 1 ? 's' : ''})</span>`).join(' · ')}</p>` : ''}</div>`;
+  }
   async function aFaire(ctx, force) {
     if (!ctx.clSel || !ctx.classe()) return sansClasse(ctx, 'À faire');
     ctx.cadre('<p class="muted">Chargement…</p>');
-    const { A, c, noms } = await charger(ctx, force);
+    const { A, c, noms, data } = await charger(ctx, force);
     const L = c.eleves.map(e => ({ e, a: A[e.id] }));
     const actifs7 = L.filter(x => x.a && x.a.derniere && x.a.derniere >= Date.now() - 7 * JOUR).length;
     const t7 = L.reduce((s, x) => s + (x.a ? x.a.temps7 : 0), 0), s7 = L.reduce((s, x) => s + (x.a ? x.a.series7 : 0), 0);
@@ -38542,6 +38922,7 @@ ${m && (m.t || m.r) ? `<p class="tb-g-mot"><b>Ton mot${m.d ? ' du ' + esc(m.d) :
     ctx.cadre(`<div class="page-h"><h2>À faire</h2><p>Ce qui attend une action de ta part${NB}: ceintures à valider, travaux envoyés par les élèves et points de vigilance. Clique sur un prénom pour ouvrir la fiche de l’élève.</p></div>
 <div class="p-row p-maj">${majA()}${btnMaj}</div>
 ${seanceHTML(c, SE, RG)}
+${revisionsHTML(c, data)}
 <div class="tb-cols">
 <div class="card"><h3>Ceintures à valider <span class="small muted">(${AV.length})</span></h3>${AV.length ? `<p class="small muted">Réussies par l’élève, pas encore validées.</p><ul class="tb-envois tb-av">
 ${AV.map(({ e, v }) => `<li><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc((ECH.find(z => z[0] === v.ech) || [, v.ech])[1])}, ${esc(v.nom)}${v.s.score != null ? ` (${esc(v.s.score)}/${esc(v.s.total)})` : ''}<br><span class="small muted">${v.s.date ? 'le ' + esc(v.s.date) : ''}</span></span><button class="btn ghost small" type="button" data-x="valider" data-el="${esc(e.id)}" data-b="${esc(v.id)}">Valider</button> <button class="btn ghost small danger tb-suppr" type="button" data-x="refuser-ceinture" data-el="${esc(e.id)}" data-b="${esc(v.id)}" title="Effacer ce passage sans le valider : l’élève pourra repasser la ceinture">Supprimer</button></li>`).join('')}</ul>` : '<p class="small muted">Aucune pour cette classe.</p>'}</div>
@@ -39637,6 +40018,7 @@ const LABO_SYNC = (function () {
         ['prog', 'diag', 'chrono', 'temps'].forEach(k => { if (!plat(P[k])) P[k] = Object.assign({}, P[k]); }); Object.assign(S.parcours.prog, q.prog || {}); Object.assign(S.parcours.diag, q.diag || {}); S.parcours.sortie = q.sortie || {}; S.parcours.err = q.err || {}; S.parcours.diagH = q.diagH || []; S.parcours.chrono = Object.assign(S.parcours.chrono || {}, q.chrono || {}); S.parcours.temps = Object.assign(S.parcours.temps || {}, q.temps || {}); if (q.encours) S.parcours.encours = q.encours; }
       if (m.labo.calli) S.calli = m.labo.calli; /* atelier de calligraphie (05/12/2026) */
       if (m.labo.exercices) S.exercices = m.labo.exercices;
+      if (m.labo.revisions) S.revisions = m.labo.revisions; /* « Les révisions de la semaine » (16/12/2026) */
       if (m.labo.mots) S.mots = m.labo.mots; /* page « Les mots nouveaux » (10/12/2026) : lue par Mes bilans */
       ecrire(KL, S);
     } else ecrire(KL, m.labo);

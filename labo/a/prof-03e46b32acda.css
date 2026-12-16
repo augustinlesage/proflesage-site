@@ -13,13 +13,13 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   color-scheme:dark;
-  --paper:#161a24; --sheet:#222837; --ink:#ece4d8; --muted:#aab0bf; --line:#363d50; --soft:#2c3344; --clay:#4b5672; --icon:#aab6dc; --acc:#c9d1ec; --acc-soft:rgba(170,182,220,.16);
+  --paper:#161a24; --rv-bois:#d39a82; --sheet:#222837; --ink:#ece4d8; --muted:#aab0bf; --line:#363d50; --soft:#2c3344; --clay:#4b5672; --icon:#aab6dc; --acc:#c9d1ec; --acc-soft:rgba(170,182,220,.16);
   --brick:#ec8f85; --brick-soft:rgba(236,143,133,.16); --sun-soft:rgba(247,204,115,.18); --sun-ink:#f7cc73; --sage-soft:rgba(166,189,185,.14);
   --b-blanche:#ffffff; --b-jaune:#ffd21a; --b-orange:#ff8424; --b-verte:#34b956; --b-bleue:#3d82f2; --b-marron:#a0612f; --b-noire:#050506; --belt-edge:rgba(255,255,255,.7);
 }}
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --paper:#161a24; --sheet:#222837; --ink:#ece4d8; --muted:#aab0bf; --line:#363d50; --soft:#2c3344; --clay:#4b5672; --icon:#aab6dc; --acc:#c9d1ec; --acc-soft:rgba(170,182,220,.16);
+  --paper:#161a24; --rv-bois:#d39a82; --sheet:#222837; --ink:#ece4d8; --muted:#aab0bf; --line:#363d50; --soft:#2c3344; --clay:#4b5672; --icon:#aab6dc; --acc:#c9d1ec; --acc-soft:rgba(170,182,220,.16);
   --brick:#ec8f85; --brick-soft:rgba(236,143,133,.16); --sun-soft:rgba(247,204,115,.18); --sun-ink:#f7cc73; --sage-soft:rgba(166,189,185,.14);
   --b-blanche:#ffffff; --b-jaune:#ffd21a; --b-orange:#ff8424; --b-verte:#34b956; --b-bleue:#3d82f2; --b-marron:#a0612f; --b-noire:#050506; --belt-edge:rgba(255,255,255,.7);
 }
@@ -325,6 +325,8 @@ mark{background:var(--sun-soft);color:inherit;border-radius:3px;padding:0;box-sh
 .fb{font-size:.9rem;border-radius:10px;padding:8px 12px;line-height:1.5;width:fit-content;max-width:100%}
 .fb.ok{background:rgba(79,154,94,.12)}
 .fb.ko{background:var(--brick-soft)}
+/* aucun chevauchement visuel (Augustin, 16/12/2026) : une correction ou un bloc qui suit des réponses ne les touche jamais (spécificité nulle, un margin explicite l’emporte) */
+:where(* + .fb),:where(.opts + *),:where(.opts + .fb){margin-top:.75rem}
 .atelier textarea{width:100%;min-height:200px;font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--paper);color:var(--ink);margin:10px 0}
 .atelier .check{list-style:none;padding:0}.atelier .check li{display:flex;gap:8px;align-items:flex-start;margin:4px 0}
 .modele{background:var(--paper);border-radius:10px;padding:10px 14px;margin-top:8px}
@@ -1172,6 +1174,34 @@ html.dys .cart-geste{border-color:var(--ink)}html.dys .cart-geste .cart-l{backgr
 .side-plan a.side-gestes{font-weight:600;border-bottom:1px solid var(--line);margin-bottom:4px}
 @media (max-width:560px){.carte-gestes,.g-entete{gap:10px}.carte-gestes .cg-b svg,.g-entete .cg-b svg{width:44px;height:44px}.g-tab .g-nom{white-space:normal}}
 .cart-geste em.fx{font-style:normal;font-weight:700;color:inherit}
+/* « Les révisions de la semaine » (16/12/2026, revisions.js) : carte de l'accueil, barre des quatre temps, questions, bilan */
+.rv-carte{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 18px;border-left:4px solid var(--mod)}
+.rv-carte h2{margin:0 0 2px;font-size:1.12rem}.rv-carte p{margin:0}
+.rv-bulle{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:12px;background:rgba(178,117,96,.14);border-left:5px solid var(--rv-bois,#b27560);color:var(--ink);text-decoration:none;transition:transform .15s}
+.rv-bulle:hover,.rv-bulle:focus-visible{transform:translateY(-1px);background:rgba(178,117,96,.2);color:var(--ink)}
+.rv-bulle b{font-size:1rem;color:var(--ink)}.rv-bulle span{font-size:.85rem;color:var(--muted)}.rv-bulle em{font-style:normal;font-weight:700;font-size:.88rem;margin-top:4px;color:var(--rv-bois,#b27560)}
+.rv-barre{display:flex;gap:4px;margin:0 0 6px}
+.rv-seg{display:flex;align-items:baseline;gap:6px;min-width:0;padding:6px 10px 7px;border-radius:8px;background:var(--soft);color:var(--muted);font-size:.82rem;border-top:4px solid var(--line)}
+.rv-seg .rv-n{font-weight:700}.rv-seg .rv-t{font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rv-seg.cur{background:color-mix(in srgb,var(--mod) 12%,var(--sheet));border-top-color:var(--mod)}.rv-seg.cur .rv-n{color:var(--mod)}
+.rv-seg.fait{border-top-color:var(--mod);opacity:.75}
+.rv-temps{margin:0 0 14px}
+.rv-etape h3{margin:0 0 6px}.rv-qh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rv-etape .rf-q{font-size:1.12rem;margin:10px 0 12px}
+.rv-notion{margin:0}
+.rv-etape .row{margin-top:14px}
+.rv-ret{margin:10px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px}
+.rv-ret summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.rv-conseil{margin:6px 0 12px;padding:10px 14px;border-left:4px solid var(--mod);background:var(--soft);border-radius:0 8px 8px 0}.rv-conseil p{margin:0 0 4px}
+.rv-ecrit{align-items:flex-end}.rv-ecrit .field{flex:1 1 220px;display:flex;flex-direction:column;gap:3px}.rv-ecrit input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);color:var(--ink)}
+.rv-liste{margin:8px 0 10px;padding-left:22px}.rv-liste li{margin:3px 0}
+.rv-res{list-style:none;padding:0;margin:12px 0}.rv-res li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}
+.rv-res .rv-ico{font-weight:700;width:1.2em;text-align:center}.rv-res li.ok .rv-ico{color:#2f7d6d}.rv-res li.ko .rv-ico{color:#b25751}
+.rv-cal{margin-top:14px}.rv-cal summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.rv-tab{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem}.rv-tab th,.rv-tab td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}.rv-tab th{color:var(--muted);font-weight:600}
+@media (max-width:600px){.rv-seg .rv-t,.rv-seg .rv-m{display:none}.rv-seg.cur .rv-t{display:inline}.rv-seg{align-items:center}}
+.rv-dom{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;font-weight:600;color:var(--m,var(--muted));white-space:nowrap}.rv-dot{width:8px;height:8px;border-radius:50%;background:var(--m,var(--clay))}
+.rv-notion{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
@@ -1783,4 +1813,6 @@ body>.wrap{padding-top:0}
 .tb-g-corr>p{margin:6px 0 2px}
 .tb-g-rvl{margin:4px 0 0;font-size:.85rem}
 .tb-g-etat.ia{background:var(--tb-ko,#b4442c);color:#fff}
+/* Révisions de la semaine (16/12/2026) */
+.p-revisions .p-rv-cols{gap:14px;margin:8px 0;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.p-revisions .p-rv-cols p{margin:4px 0 0}
 

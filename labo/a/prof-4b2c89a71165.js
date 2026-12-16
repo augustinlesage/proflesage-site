@@ -570,6 +570,20 @@ const CONSEILS = {
     const r = new Map(); (Array.isArray(a.r) ? a.r : []).concat(Array.isArray(b.r) ? b.r : []).forEach(x => { if (x && typeof x === 'object') r.set(String(x.ts), x); });
     return { vis: maxi(a.vis, b.vis), m, r: [...r.values()].sort((p, q) => (+p.ts || 0) - (+q.ts || 0)).slice(-60) };
   }
+  /* « Les révisions de la semaine » (16/12/2026, revisions.js) : boite de chaque notion (la plus récente, ts),
+     séance de chaque semaine (celle qui est finie, sinon la plus récente) */
+  function revisions(a, b) {
+    a = obj(a); b = obj(b); const n = Object.assign({}, obj(a.n)), s = Object.assign({}, obj(a.s));
+    for (const [k, x] of Object.entries(obj(b.n))) { const v = n[k]; if (!v || (+obj(x).ts || 0) >= (+obj(v).ts || 0)) n[k] = x; }
+    for (const [k, x] of Object.entries(obj(b.s))) { const v = obj(s[k]), y = obj(x); if (!s[k] || (!!y.fin && !v.fin) || (!!y.fin === !!v.fin && (+y.fin || +y.ts || 0) >= (+v.fin || +v.ts || 0))) s[k] = x; }
+    return { n, s };
+  }
+  /* semaine de l'année (ISO 8601, lundi → dimanche) : « 2026-S51 » */
+  function semaine(d) {
+    d = d ? new Date(d) : new Date(); const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), j = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - j); const y = t.getUTCFullYear(), n = Math.ceil(((t - Date.UTC(y, 0, 1)) / 864e5 + 1) / 7);
+    return y + '-S' + String(n).padStart(2, '0');
+  }
   function fusion(A, B) {
     A = obj(A); B = obj(B);
     const la = obj(A.labo), lb = obj(B.labo), fa = obj(A.fc), fb = obj(B.fc);
@@ -581,12 +595,13 @@ const CONSEILS = {
     if (la.calli || lb.calli) labo.calli = calli(la.calli, lb.calli);
     if (la.exercices || lb.exercices) labo.exercices = exos(la.exercices, lb.exercices);
     if (la.mots || lb.mots) labo.mots = mots(la.mots, lb.mots);
+    if (la.revisions || lb.revisions) labo.revisions = revisions(la.revisions, lb.revisions);
     if (la.tempsC || lb.tempsC) labo.tempsC = maxi(la.tempsC, lb.tempsC); /* chronomètre des ceintures (06/12/2026) */
     const fc = Object.assign({}, fa, fb, { res: res(fa.res, fb.res) });
     if (fa.test && (!fb.test || jour(fa.test.date) > jour(fb.test.date))) fc.test = fa.test; /* le test le plus récent */
     return { labo, fc };
   }
-  g.LABO_MERGE = { fusion, mots, RANG, jour };
+  g.LABO_MERGE = { fusion, mots, revisions, semaine, RANG, jour };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
 
 ;
@@ -2193,10 +2208,33 @@ ${m && (m.t || m.r) ? `<p class="tb-g-mot"><b>Ton mot${m.d ? ' du ' + esc(m.d) :
 <label class="tb-g-rep"><input type="checkbox"${m && m.r ? ' checked' : ''}> Lui demander de reprendre sa gamme</label>
 <div class="row"><button class="btn small" type="button" data-x="mot-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Envoyer le mot</button>${m ? `<button class="btn ghost small" type="button" data-x="mot-gamme" data-effacer="1" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Effacer le mot</button>` : ''}</div></div></li>`;
   }
+  /* « Les révisions de la semaine » (Augustin, 16/12/2026 ; revisions.js) : qui les a faites cette semaine (lundi → dimanche),
+     qui les a commencées, et les notions les plus ratées par la classe (idée de reprise collective) */
+  function revisionsHTML(c, data) {
+    const wk = typeof LABO_MERGE !== 'undefined' && LABO_MERGE.semaine ? LABO_MERGE.semaine(new Date()) : null; if (!wk) return '';
+    const par = {}; for (const x of (data && data.eleves) || []) par[x.el] = x;
+    const ref = typeof LABO_BILANS !== 'undefined' ? LABO_BILANS.ref() : null;
+    const titre = k => { const [pid, id] = String(k).split(':'), s = ref && ref.p[pid] && ref.p[pid].s.find(z => z.id === id); return s ? s.t : k; };
+    const faits = [], commences = [], rien = [], rates = {};
+    for (const e of c.eleves) {
+      const r = ((((par[e.id] || {}).etat || {}).labo || {}).revisions || {}).s || {}, x = r[wk];
+      if (x && x.fin) { faits.push({ e, x }); String(x.res || '').split(';').forEach(t => { const [k, v] = t.split('='); if (k && v === '0') rates[k] = (rates[k] || 0) + 1; }); }
+      else if (x && x.ts) commences.push(e); else rien.push(e);
+    }
+    const nom = e => `<a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}">${esc(e.prenom)}</a>`;
+    const R3 = Object.entries(rates).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    const lundi = (() => { const d = new Date(); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return frD(d); })();
+    return `<div class="card p-revisions"><h3>Révisions de la semaine <span class="small muted">(semaine du ${lundi}${NB}: ${faits.length}${NNB}/${NNB}${c.eleves.length})</span></h3>
+<p class="small muted">Un quart d’heure par semaine, à la maison, ouvert à tous les élèves${NB}: retour sur des notions déjà vues, point faible, flashcards, relecture.</p>
+<div class="tb-cols p-rv-cols"><div><b>Faites (${faits.length})</b><p class="small">${faits.length ? faits.map(({ e, x }) => `${nom(e)}${x.n ? ` <span class="muted">${esc(x.ok)}/${esc(x.n)}</span>` : ''}`).join(', ') : '<span class="muted">Personne pour l’instant.</span>'}</p></div>
+<div><b>Commencées (${commences.length})</b><p class="small">${commences.length ? commences.map(nom).join(', ') : '<span class="muted">Aucune.</span>'}</p></div>
+<div><b>Pas encore (${rien.length})</b><p class="small">${rien.length ? rien.map(nom).join(', ') : '<span class="muted">Personne.</span>'}</p></div></div>
+${R3.length ? `<p class="small"><b>Notions les plus ratées cette semaine${NB}:</b> ${R3.map(([k, n]) => `${escI(titre(k))} <span class="muted">(${n} élève${n > 1 ? 's' : ''})</span>`).join(' · ')}</p>` : ''}</div>`;
+  }
   async function aFaire(ctx, force) {
     if (!ctx.clSel || !ctx.classe()) return sansClasse(ctx, 'À faire');
     ctx.cadre('<p class="muted">Chargement…</p>');
-    const { A, c, noms } = await charger(ctx, force);
+    const { A, c, noms, data } = await charger(ctx, force);
     const L = c.eleves.map(e => ({ e, a: A[e.id] }));
     const actifs7 = L.filter(x => x.a && x.a.derniere && x.a.derniere >= Date.now() - 7 * JOUR).length;
     const t7 = L.reduce((s, x) => s + (x.a ? x.a.temps7 : 0), 0), s7 = L.reduce((s, x) => s + (x.a ? x.a.series7 : 0), 0);
@@ -2221,6 +2259,7 @@ ${m && (m.t || m.r) ? `<p class="tb-g-mot"><b>Ton mot${m.d ? ' du ' + esc(m.d) :
     ctx.cadre(`<div class="page-h"><h2>À faire</h2><p>Ce qui attend une action de ta part${NB}: ceintures à valider, travaux envoyés par les élèves et points de vigilance. Clique sur un prénom pour ouvrir la fiche de l’élève.</p></div>
 <div class="p-row p-maj">${majA()}${btnMaj}</div>
 ${seanceHTML(c, SE, RG)}
+${revisionsHTML(c, data)}
 <div class="tb-cols">
 <div class="card"><h3>Ceintures à valider <span class="small muted">(${AV.length})</span></h3>${AV.length ? `<p class="small muted">Réussies par l’élève, pas encore validées.</p><ul class="tb-envois tb-av">
 ${AV.map(({ e, v }) => `<li><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc((ECH.find(z => z[0] === v.ech) || [, v.ech])[1])}, ${esc(v.nom)}${v.s.score != null ? ` (${esc(v.s.score)}/${esc(v.s.total)})` : ''}<br><span class="small muted">${v.s.date ? 'le ' + esc(v.s.date) : ''}</span></span><button class="btn ghost small" type="button" data-x="valider" data-el="${esc(e.id)}" data-b="${esc(v.id)}">Valider</button> <button class="btn ghost small danger tb-suppr" type="button" data-x="refuser-ceinture" data-el="${esc(e.id)}" data-b="${esc(v.id)}" title="Effacer ce passage sans le valider : l’élève pourra repasser la ceinture">Supprimer</button></li>`).join('')}</ul>` : '<p class="small muted">Aucune pour cette classe.</p>'}</div>
