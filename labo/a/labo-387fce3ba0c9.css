@@ -1205,6 +1205,65 @@ html.dys .cart-geste{border-color:var(--ink)}html.dys .cart-geste .cart-l{backgr
 @media (max-width:600px){.rv-seg .rv-t,.rv-seg .rv-m{display:none}.rv-seg.cur .rv-t{display:inline}.rv-seg{align-items:center}}
 .rv-dom{display:inline-flex;align-items:center;gap:5px;font-size:.8rem;font-weight:600;color:var(--m,var(--muted));white-space:nowrap}.rv-dot{width:8px;height:8px;border-radius:50%;background:var(--m,var(--clay))}
 .rv-notion{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* ===== Lecture : ceintures et ateliers « Lire et comprendre » (lecture.js, 16/12/2026) ===== */
+.lt-grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.lt-col-t{position:sticky;top:calc(var(--entete-h,64px) + 10px)}
+.lt-texte{max-height:calc(100vh - var(--entete-h,64px) - 40px);overflow:auto;padding:18px 18px 14px}
+.lt-chapeau{font-style:italic;color:var(--muted);font-size:.92rem;margin:0 0 12px}
+.lt-titre{margin:0 0 10px;font-size:1.05rem}
+.lt-lignes{font-family:Georgia,"Times New Roman",serif;font-size:1.02rem;line-height:1.75}
+.dys .lt-lignes{font-family:inherit}
+.lt-l{display:grid;grid-template-columns:2.2em 1fr;align-items:baseline}
+.lt-l.al .lt-t{text-indent:1.4em}
+.lt-l.vers .lt-t{text-indent:0}
+.lt-n{font:600 .72rem/1 system-ui,sans-serif;color:var(--muted);text-align:right;padding-right:.7em;user-select:none}
+.lt-w{border-radius:4px;transition:background .12s}
+.lt-texte.releve .lt-w{cursor:pointer}
+.lt-texte.releve .lt-w:hover{background:var(--sun-soft)}
+.lt-w.sel{background:var(--sun);color:#1d1d1d;box-shadow:0 0 0 2px var(--sun)}
+.lt-texte.releve{outline:3px solid var(--sun);outline-offset:-3px}
+.lt-aide-rel{position:sticky;bottom:-14px;margin:10px -18px -14px;padding:8px 18px;background:linear-gradient(var(--sun-soft),var(--sun-soft)) var(--sheet);border-top:1px solid var(--line);font-size:.85rem;font-weight:600}
+.lt-source{margin:12px 0 0;text-align:right;font-size:.85rem;color:var(--muted)}
+.lt-notes{margin:10px 0 0;padding-left:1.3em;font-size:.82rem;color:var(--muted)}
+.lt-qcard h3{display:flex;gap:10px;align-items:baseline;font-size:1.02rem;margin:0 0 6px}
+.lt-pts{font-weight:400;color:var(--muted);font-size:.85rem}
+.lt-etape{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
+.lt-etape:first-of-type{border-top:0;margin-top:4px;padding-top:4px}
+.lt-pas{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--icon);margin-bottom:2px}
+.lt-q{margin:0 0 8px;font-weight:600}
+.lt-q .pill{margin-left:6px;vertical-align:1px}
+.opt.choisi{background:var(--acc-soft,var(--soft));border-color:var(--ink);font-weight:700}
+.lt-rel{margin:0 0 8px;font-size:.92rem}
+.lt-w-in{width:100%;box-sizing:border-box;font:inherit;font-size:.98rem;line-height:1.5;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);resize:vertical;margin-bottom:8px}
+.lt-w-in:focus{outline:2px solid var(--clay);outline-offset:1px}
+.lt-aidew{margin:0 0 6px;color:var(--muted)}
+.lt-alerte{color:var(--brick);font-weight:700}
+.lt-modele{margin-top:6px}
+.lt-at{margin:0;padding-left:1.2em;font-size:.9rem}
+.lt-at label{cursor:pointer}
+.lt-rendre{text-align:center}
+.lt-methode summary{display:flex;gap:10px;align-items:baseline;cursor:pointer}
+.lt-methode .cours{margin-top:8px}
+.lt-carte{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;margin:0 0 14px}
+.lt-carte b{display:block;margin:4px 0 2px}
+.lt-carte-ic{display:grid;place-items:center;width:54px;height:54px;border-radius:14px;background:var(--soft);color:var(--icon);flex:none}
+.lt-somm .belt{min-width:84px}
+@media (max-width:899px){
+  .lt-grille{grid-template-columns:1fr}
+  .lt-col-t{position:static}
+  .lt-texte{max-height:none}
+  .lt-texte.releve{position:sticky;top:calc(var(--entete-h,64px) + 4px);max-height:55vh;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+}
+/* téléphone : la prose coule normalement (les lignes coupées à 60 signes ne tiennent pas) ; les numéros de ligne restent, en petites marques dans le texte */
+@media (max-width:599px){
+  .lt-lignes.prose .lt-l{display:inline}
+  .lt-lignes.prose .lt-l::after{content:" "}
+  .lt-lignes.prose .lt-l.al::before{content:"";display:block;height:.35em}
+  .lt-lignes.prose .lt-l.al .lt-t{text-indent:0;padding-left:1.4em}
+  .lt-lignes.prose .lt-n:empty{display:none}
+  .lt-lignes.prose .lt-n{display:inline-block;padding:1px 5px;margin-right:4px;border-radius:6px;background:var(--line);vertical-align:.15em;font-size:.62rem}
+}
+@media print{.lt-col-t{position:static}.lt-texte{max-height:none;overflow:visible}}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
