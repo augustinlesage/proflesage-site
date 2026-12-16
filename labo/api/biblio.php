@@ -182,6 +182,20 @@ function biblioProf(string $action, array $body): void {
     $deja = biblioIsbnPris(biblioLire(), $isbn); if ($deja) repondre(['isbn' => $isbn, 'deja' => ['id' => $deja['id'], 'title' => $deja['title'] ?? '']]);
     repondre(['isbn' => $isbn] + biblioNotice($isbn));
   }
+  /* sauvegarde de la base (Augustin, 16/12/2026 : « fonction import/export base de données ») : tout bibliotheque.json, sans les fiches élèves du Labo */
+  if ($action === 'biblio-export') repondre(['format' => 'proflesage-bibliotheque', 'version' => 1, 'exporte' => maintenant(), 'aujourdhui' => biblioAuj(), 'donnees' => biblioLire()]);
+  if ($action === 'biblio-import') {
+    $X = is_array($body['base'] ?? null) ? $body['base'] : []; $X = is_array($X['donnees'] ?? null) ? $X['donnees'] : $X;
+    if (($body['base']['format'] ?? 'proflesage-bibliotheque') !== 'proflesage-bibliotheque') erreur('Ce fichier n’est pas une sauvegarde de la bibliothèque.');
+    $N = biblioNettoyer($X);
+    $res = avecVerrou('bibliotheque', function () use ($N) {
+      $avant = biblioLire();
+      if ($avant['livres'] || $avant['jeux'] || $avant['exemplaires'] || $avant['prets'])   /* l'ancienne base est gardée à côté, au cas où */
+        ecrireJ('biblio-sauvegardes/avant-import-' . (new DateTimeImmutable('now', new DateTimeZone('Europe/Paris')))->format('Y-m-d-His') . '.json', $avant);
+      ecrireJ('bibliotheque.json', $N); return $N;
+    });
+    repondre(biblioEtatProf($res) + ['message' => sprintf('Base importée : %d ouvrage(s) ajouté(s), %d jeu(x), %d exemplaire(s), %d prêt(s).', count($res['livres']), count($res['jeux']), count($res['exemplaires']), count($res['prets']))]);
+  }
   if ($action !== 'biblio-op') return;
   $op = (string) ($body['op'] ?? '');
   $res = avecVerrou('bibliotheque', function () use ($op, $body) {
@@ -247,4 +261,46 @@ function biblioProf(string $action, array $body): void {
     return ['D' => $D, 'msg' => $msg, 'id' => $nouveau];
   });
   repondre(biblioEtatProf($res['D']) + ['message' => $res['msg']] + ($res['id'] ? ['id' => $res['id']] : []));
+}
+
+/* contrôle complet d'une base importée : mêmes règles que les opérations une à une */
+function biblioNettoyer(array $X): array {
+  $id = fn($v) => is_string($v) && preg_match('/^[A-Za-z0-9_-]{1,60}$/', $v) === 1;
+  $jour = fn($v) => biblioJourOk($v) ? $v : null;
+  $liste = fn($k) => is_array($X[$k] ?? null) ? array_values(array_filter($X[$k], 'is_array')) : [];
+  $D = ['livres' => [], 'jeux' => [], 'exemplaires' => [], 'prets' => []];
+  $connus = []; foreach (biblioBase() as $b) if (isset($b['id'])) $connus[$b['id']] = 1;
+  $isbns = []; foreach (biblioBase() as $b) foreach (array_merge([$b['isbn'] ?? ''], $b['isbns'] ?? []) as $v) if ($v && ($n = isbnNorm($v))) $isbns[$n] = 1;
+  foreach ($liste('livres') as $L) {
+    $t = biblioTxt($L['title'] ?? '', 300); if (!$id($L['id'] ?? null) || $t === '' || isset($connus[$L['id']])) erreur('Ouvrage invalide ou en double dans le fichier : ' . ($t ?: '(sans titre)') . '.');
+    $isbn = isbnNorm($L['isbn'] ?? ''); if ($isbn && isset($isbns[$isbn])) erreur("ISBN en double dans le fichier : $isbn.");
+    if ($isbn) $isbns[$isbn] = 1; $connus[$L['id']] = 1;
+    $D['livres'][] = ['id' => $L['id'], 'isbn' => $isbn, 'isbns' => $isbn ? [$isbn] : [], 'title' => $t, 'author' => biblioTxt($L['author'] ?? '', 240), 'publisher' => biblioTxt($L['publisher'] ?? '', 160),
+      'year' => preg_match('/^\d{1,4}$/', (string) ($L['year'] ?? '')) ? (string) $L['year'] : '', 'pages' => preg_match('/^\d{1,5}$/', (string) ($L['pages'] ?? '')) ? (string) $L['pages'] : '',
+      'series' => biblioTxt($L['series'] ?? '', 160) ?: null, 'cover' => biblioCouv($L['cover'] ?? ''), 'url' => biblioHttps($L['url'] ?? ''), 'ajoute' => $jour($L['ajoute'] ?? null)];
+  }
+  foreach ($liste('jeux') as $G) {
+    $t = biblioTxt($G['title'] ?? '', 180); if (!$id($G['id'] ?? null) || $t === '' || isset($connus[$G['id']])) erreur('Jeu invalide ou en double dans le fichier : ' . ($t ?: '(sans nom)') . '.');
+    $connus[$G['id']] = 1;
+    $D['jeux'][] = ['id' => $G['id'], 'title' => $t, 'category' => biblioTxt($G['category'] ?? '', 120), 'players' => biblioTxt($G['players'] ?? '', 120), 'location' => biblioTxt($G['location'] ?? '', 120), 'pret' => !empty($G['pret'])];
+  }
+  $ex = []; $codes = [];
+  foreach ($liste('exemplaires') as $x) {
+    $c = biblioTxt($x['code'] ?? '', 40);
+    if (!$id($x['id'] ?? null) || isset($ex[$x['id']]) || !isset($connus[$x['livre'] ?? '']) || $c === '' || isset($codes[mb_strtolower($c)])) erreur('Exemplaire invalide, en double ou rattaché à un titre inconnu : ' . ($c ?: '(sans code)') . '.');
+    $e = in_array($x['etat'] ?? 'available', BIBLIO_ETATS, true) ? ($x['etat'] ?? 'available') : 'available';
+    $ex[$x['id']] = $x['livre']; $codes[mb_strtolower($c)] = 1;
+    $D['exemplaires'][] = ['id' => $x['id'], 'livre' => $x['livre'], 'code' => $c, 'etat' => $e, 'cree' => $jour($x['cree'] ?? null)];
+  }
+  $actifs = []; $pids = [];
+  foreach ($liste('prets') as $p) {
+    if (!$id($p['id'] ?? null) || isset($pids[$p['id']]) || !isset($ex[$p['ex'] ?? '']) || !$id($p['cl'] ?? null) || !$id($p['el'] ?? null) || !$jour($p['sortie'] ?? null) || !$jour($p['echeance'] ?? null))
+      erreur('Prêt invalide dans le fichier' . (isset($p['id']) && is_string($p['id']) ? ' (' . mb_substr($p['id'], 0, 40) . ')' : '') . '.');
+    $q = ['id' => $p['id'], 'ex' => $p['ex'], 'livre' => $ex[$p['ex']], 'cl' => $p['cl'], 'el' => $p['el'], 'nom' => biblioTxt($p['nom'] ?? '', 80), 'classe' => biblioTxt($p['classe'] ?? '', 60),
+      'sortie' => $p['sortie'], 'echeance' => $p['echeance'], 'rendu' => $jour($p['rendu'] ?? null)];
+    if ($jour($p['perdu'] ?? null)) $q['perdu'] = $p['perdu']; if (!empty($p['abime'])) $q['abime'] = true;
+    if (biblioActif($q)) { if (isset($actifs[$q['ex']])) erreur('Deux prêts en cours pour le même exemplaire dans le fichier.'); $actifs[$q['ex']] = 1; }
+    $pids[$q['id']] = 1; $D['prets'][] = $q;
+  }
+  return $D;
 }
