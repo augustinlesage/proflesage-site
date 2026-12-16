@@ -2109,6 +2109,7 @@ ${seuls.length ? `<ul class="tb-envois">${seuls.map(([id, f]) => `<li><span><b>$
   const etapeNom = id => { const m = /^([^:]+):([^:]+)/.exec(id || ''), p = (m && refParc(m[1])) || {}, s = (p.s || []).find(y => y.id === (m && m[2])); return s && s.t ? s.t : (m ? 'une étape' : id); };
   /* nom du parcours d'une clé « pid:étape » ou « pid » (« Parcours 6ᵉ », « Socle du cycle 3 ») ; vide si inconnu */
   const parcoursNom = id => { const p = refParc(String(id || '').split(':')[0]); return p ? p.t : ''; };
+  const escI = s => esc(s).replace(/&lt;(\/?)i&gt;/g, '<$1i>');
   const etapeNomH = id => esc(etapeNom(id)).replace(/&lt;(\/?)i&gt;/g, '<$1i>');
   /* Une gamme d'écriture à lire, valider, annoter ou faire reprendre (Augustin, 08/12/2026 : « quand je reçois une gamme,
      je ne sais pas comment j'y accède et comment je la corrige/valide ») : même bloc dans À faire, Historique et la fiche de l'élève */
@@ -2575,7 +2576,7 @@ ${effacerJours(a, id)}`;
 ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="checkbox" data-gr="${g}" value="${esc(e.id)}" checked> ${esc(e.prenom)}${faitDe(X[e.id], PL.pid, PL.sid) ? ' <span class="small muted">· étape faite</span>' : ''}</label></li>`).join('')}</ul>
 <div class="row"><button class="btn small" type="button" data-x="plan-assigner" data-gr="${g}" data-ch="${g === 'sans' ? 'commun' : g}">Assigner</button><button class="btn ghost small" type="button" data-x="plan-fiche" data-gr="${g}" data-ch="${g === 'sans' ? 'commun' : g}">Fiche à imprimer</button></div>` : '<p class="small muted">Personne.</p>'}</div>`;
     const ligne = q => { const s = etapeDe(q.pid, q.sid), faits = q.el.filter(id => faitDe(X[id], q.pid, q.sid)).length;
-      return `<tr><td>${esc(frD(new Date(q.date)))}</td><td>${esc((R[q.pid] || {}).t || q.pid)}<br><b>${s ? esc(s.t.replace(/<[^>]+>/g, '')) : esc(q.sid)}</b></td><td>${CH[q.ch]}</td><td>${q.el.map(nom).join(', ')}</td><td class="n">${faits}${NNB}/${NNB}${q.el.length}</td>
+      return `<tr><td>${esc(frD(new Date(q.date)))}</td><td>${esc((R[q.pid] || {}).t || q.pid)}<br><b>${s ? escI(s.t) : esc(q.sid)}</b></td><td>${CH[q.ch]}</td><td>${q.el.map(nom).join(', ')}</td><td class="n">${faits}${NNB}/${NNB}${q.el.length}</td>
 <td><div class="row"><button class="btn ghost small" type="button" data-x="plan-fiche" data-id="${esc(q.id)}">Fiche</button><button class="btn ghost small" type="button" data-x="plan-retirer" data-id="${esc(q.id)}">Retirer</button></div></td></tr>`; };
     ctx.cadre(`<div class="page-h"><h2>Travail donné</h2><p>Les groupes de besoin viennent du diagnostic de chaque élève. Assigne une étape et un chemin à un groupe${NB}: l’élève la voit en tête de son accueil («${NNB}Ton travail${NNB}»).</p></div>
 <div class="card p-reg"><div class="p-row"><label class="field">Parcours<select id="pl-pid">${pids.map(k => `<option value="${k}"${k === PL.pid ? ' selected' : ''}>${esc(R[k].t)}</option>`).join('')}</select></label>
@@ -2589,7 +2590,7 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
   function fiche(titreP, s, ch, noms) {
     const w = window.open('', '_blank'); if (!w) return;
     w.document.write(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Plan de travail</title><style>body{font:16px/1.5 system-ui,sans-serif;margin:24px;color:#1f2333}h1{font-size:22px;margin:0 0 4px}.m{color:#555}ul{columns:2}li{margin:2px 0}.c{border:1px solid #999;border-radius:8px;padding:10px 14px;margin:14px 0}</style><\/head><body>
-<h1>${esc(s ? s.t.replace(/<[^>]+>/g, '') : '')}</h1><p class="m">${esc(titreP)} · étape ${esc(s ? s.id : '')} · chemin ${CH[ch]}</p>
+<h1>${s ? escI(s.t) : ''}</h1><p class="m">${esc(titreP)} · étape ${esc(s ? s.id : '')} · chemin ${CH[ch]}</p>
 <div class="c"><b>Ce que tu fais</b><br>${ch === 'bases' ? 'Ouvre « Je reprends les bases » et fais la manipulation pas à pas, puis les exercices. Le Réflexe se fait sans chronomètre.' : ch === 'defi' ? 'Lis la règle, fais le contrôle de quatre questions. S’il est réussi, fais le défi.' : 'Fais toute l’étape dans l’ordre : rappel, observation, exercices, Réflexe.'}<br>Sur proflesage.fr/labo, connecte-toi${NB}: l’étape est en tête de ton accueil.</div>
 <b>Élèves (${noms.length})</b><ul>${noms.map(n => `<li>☐ ${n}</li>`).join('')}</ul><\/body><\/html>`);
     w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
@@ -2626,6 +2627,8 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
 const LABO_MB = (function () {
   const NB = '\u202f', NNB = '\u202f'; /* espaces fines insécables (U+202F) */
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  /* titres d'étapes : échapper puis rendre les seules balises <i> (mots en italique, ex. « avec <i>être</i> ») */
+  const escI = s => esc(s).replace(/&lt;(\/?)i&gt;/g, '<$1i>');
   const p2 = n => String(n).padStart(2, '0');
   const frD = d => p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + '/' + d.getFullYear();
   const cleJour = d => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
@@ -2902,7 +2905,7 @@ ${legende(true)}<div class="mb-c" data-c="tout">${courbe(EX, true)}</div>${PARTS
     const tab = (k, contenu) => `<div class="mb-det" data-t="${k}"${k === 'parcours' ? '' : ' hidden'}>${contenu}</div>`;
     const detP = B ? LABO_BILANS.html(B, { seul: ['doms', 'notions', 'diags'] }) + `<p class="small muted">Tes erreurs qui reviennent souvent sont dans <a href="#erreurs">Mes erreurs</a>, avec le mémo qui explique la règle.</p>` : '';
     const detA = AP.length ? `<div class="tw"><table class="bl-tab"><thead><tr><th>Date</th><th>Étape</th><th>Série</th><th>Meilleur score</th><th></th></tr></thead><tbody>${AP.map(([k, x]) => ({ k, x, e: etapeDe(R, k), d: deFr(x.date) })).sort((p, q) => (q.d || 0) - (p.d || 0)).map(({ k, x, e }) =>
-      `<tr><td>${esc(x.date || '')}</td><td>${esc(e ? e.t : k)} <span class="small muted">(${esc(LABO_BILANS.NOMP[e && e.pid] || '')})</span></td><td>${e && e.serie === 'd' ? 'défi' : 'consolidation'}</td><td class="n">${x.score}/${x.total} <span class="muted small">(${Math.round(x.score / x.total * 100)}${NNB}%)</span></td><td>${e && e.i >= 0 ? `<a href="#serie-${esc(e.pid)}-${e.i}-${e.serie}">Refaire</a>` : ''}</td></tr>`).join('')}</tbody></table></div>`
+      `<tr><td>${esc(x.date || '')}</td><td>${escI(e ? e.t : k)} <span class="small muted">(${esc(LABO_BILANS.NOMP[e && e.pid] || '')})</span></td><td>${e && e.serie === 'd' ? 'défi' : 'consolidation'}</td><td class="n">${x.score}/${x.total} <span class="muted small">(${Math.round(x.score / x.total * 100)}${NNB}%)</span></td><td>${e && e.i >= 0 ? `<a href="#serie-${esc(e.pid)}-${e.i}-${e.serie}">Refaire</a>` : ''}</td></tr>`).join('')}</tbody></table></div>`
       : `<p class="small muted">Aucune série pour l’instant. Les séries conseillées pour toi sont dans <a href="#approfondissement">Approfondissement</a>.</p>`;
     const detE = lots.length ? `<div class="tw"><table class="bl-tab"><thead><tr><th>Lot</th><th>Séries</th><th>Première</th><th>Dernière</th><th>Meilleure</th><th>Dernière fois</th></tr></thead><tbody>${lots.sort((p, q) => q.series[q.series.length - 1].d - p.series[p.series.length - 1].d).map(l =>
       `<tr><td>${l.id === 'mots-nouveaux' ? `<a href="/mots/">${esc(l.nom)}</a>` : ctx.lienLot ? `<a href="${esc(ctx.lienLot(l.id))}">${esc(l.nom)}</a>` : esc(l.nom)}</td><td class="n">${l.valides}</td><td class="n">${l.premier}${NNB}%</td><td class="n">${l.dernier}${NNB}%</td><td class="n"><b>${l.best}${NNB}%</b></td><td>${esc(l.date || '')}</td></tr>`).join('')}</tbody></table></div>`
@@ -3030,8 +3033,8 @@ ${legende(true)}<div class="mb-c" data-c="tout">${courbe(parJour(EX), 'prof')}</
     const table = (L, titre, vide) => L.length ? `<div class="tw"><table class="bl-tab"><thead><tr><th>${titre}</th><th>Élèves</th><th>Fois</th><th>Réussite moyenne</th><th>Dernière fois</th></tr></thead><tbody>${L.map(z => `<tr><td>${z.lib}</td><td class="n">${z.el.size}</td><td class="n">${z.v.length}</td><td class="n"><b>${pc(moy(z.v))}</b></td><td>${frD(z.d)}</td></tr>`).join('')}</tbody></table></div>` : `<p class="small muted">${vide}</p>`;
     const tri = L => L.sort((p, q) => moy(p.v) - moy(q.v));
     const ord = s => s.replace(/«\s?/, '').replace(/\s?»/, '');
-    const detP = (o.erreurs || '') + `<h4 class="mb-h4">Étapes terminées, de la moins réussie à la mieux réussie</h4>` + table(tri(parCle(dePart(EX, 'parcours').filter(x => !x.dg), x => x.cle)).map(z => Object.assign(z, { lib: esc(ord(z.lib.replace(/^Étape /, ''))) })), 'Étape', 'Aucune étape terminée pour l’instant.');
-    const detA = table(tri(parCle(dePart(EX, 'approfondissement'), x => x.cle)).map(z => Object.assign(z, { lib: esc(ord(z.lib)) })), 'Série', 'Aucune série d’approfondissement pour l’instant.');
+    const detP = (o.erreurs || '') + `<h4 class="mb-h4">Étapes terminées, de la moins réussie à la mieux réussie</h4>` + table(tri(parCle(dePart(EX, 'parcours').filter(x => !x.dg), x => x.cle)).map(z => Object.assign(z, { lib: escI(ord(z.lib.replace(/^Étape /, ''))) })), 'Étape', 'Aucune étape terminée pour l’instant.');
+    const detA = table(tri(parCle(dePart(EX, 'approfondissement'), x => x.cle)).map(z => Object.assign(z, { lib: escI(ord(z.lib)) })), 'Série', 'Aucune série d’approfondissement pour l’instant.');
     const detE = (o.lots || '') + `<h4 class="mb-h4">Tous les lots travaillés</h4>` + table(parCle(dePart(EX, 'entrainements'), x => x.lib).sort((p, q) => q.v.length - p.v.length).map(z => Object.assign(z, { lib: esc(ord(z.lib.replace(/^Lot /, ''))) })), 'Lot', 'Aucune série de flashcards pour l’instant.');
     const CE = {}; for (const x of EL) for (const [id, c] of Object.entries(obj(obj(x.etat.labo).ceintures))) { if (!c || id.startsWith('__')) continue; const z = CE[id] = CE[id] || Object.assign({ id, ok: 0, av: 0, el: 0, ess: 0, v: [] }, ceinture(id)); const H = Array.isArray(c.hist) ? c.hist : [];
       if (!(c.etat || H.length)) continue; z.el++; z.ess += H.length || (c.etat ? 1 : 0); H.forEach(h => { if (h.n) z.v.push(Math.round(h.sc / h.n * 100)); }); if (!H.length && c.total) z.v.push(Math.round(c.score / c.total * 100));
@@ -3054,6 +3057,8 @@ ${tab('parcours', detP)}${tab('approfondissement', detA)}${tab('entrainements', 
 const LABO_ESP = (function () {
   const NB = '\u202f';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  /* titres d'étapes : échapper puis rendre les seules balises <i> (mots en italique, ex. « avec <i>être</i> ») */
+  const escI = s => esc(s).replace(/&lt;(\/?)i&gt;/g, '<$1i>');
   const frJ = d => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; };
   const plur = (n, m) => `${n}${NB}${m}${n > 1 ? 's' : ''}`;
   /* passeports complets en image (Augustin, 10/12/2026 : « une représentation graphique plus valorisante ») : un carnet bleu nuit et or, tamponné « Complet » */
@@ -3198,6 +3203,9 @@ ${lien ? '<p class="small"><a href="/#p-lecture-bibliotheque-de-la-classe">Voir 
   const NB = ' ';
   const $ = s => document.querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  /* titres d'étapes : échapper puis rendre les seules balises <i> (mots en italique, ex. « avec <i>être</i> ») */
+  const escI = s => esc(s).replace(/&lt;(\/?)i&gt;/g, '<$1i>');
+  const sansB = s => String(s == null ? '' : s).replace(/<[^>]+>/g, '');
   const ECH = [['grammaire', 'Grammaire'], ['conjugaison', 'Conjugaison'], ['orthographe', 'Orthographe'], ['homophones', 'Homophones'], ['vocabulaire', 'Vocabulaire']];
   const COUL = ['blanche', 'jaune', 'orange', 'verte', 'bleue', 'marron', 'noire'];
   const COULN = { blanche: 'Blanche', jaune: 'Jaune', orange: 'Orange', verte: 'Verte', bleue: 'Bleue', marron: 'Marron', noire: 'Noire', expert: 'Expert' };
@@ -3407,9 +3415,9 @@ ${sousOnglets('notes')}
 <div class="card tw p-table"><table><thead><tr><th>Prénom</th><th>Note de la période /20</th><th>Séances</th><th>Dernière séance</th><th>Temps de travail</th><th>Notes des séances</th></tr></thead>
 ${L.map(({ e, r, S }) => { if (!S.length) return `<tbody class="p-el"><tr><th scope="row">${esc(e.prenom)}</th><td colspan="5" class="muted">Aucune séance pendant la période</td></tr></tbody>`;
   const T = S.reduce((a, x) => a + (x.sec || 0), 0);
-  return `<tbody class="p-el"><tr><th scope="row" rowspan="2">${esc(e.prenom)}</th><td class="n"><b>${virg(appro ? moyNote(S) : noteParcours(r, S))}</b>${!appro && bonusGammes(r) ? `<br><span class="small muted" title="Gammes d’écriture validées pendant la période">dont +${virg(bonusGammes(r))} pour les gammes</span>` : ''}</td><td class="n">${S.length}</td><td>${esc(S[S.length - 1].date)}</td><td class="n">${T ? dureeTxt(T) : '–'}</td><td>${S.map(x => `<b title="${esc(x.etape)}${x.serie ? ' · ' + x.serie : ''} (${x.date})">${virg(x.note)}</b>`).join(' ')}</td></tr>
+  return `<tbody class="p-el"><tr><th scope="row" rowspan="2">${esc(e.prenom)}</th><td class="n"><b>${virg(appro ? moyNote(S) : noteParcours(r, S))}</b>${!appro && bonusGammes(r) ? `<br><span class="small muted" title="Gammes d’écriture validées pendant la période">dont +${virg(bonusGammes(r))} pour les gammes</span>` : ''}</td><td class="n">${S.length}</td><td>${esc(S[S.length - 1].date)}</td><td class="n">${T ? dureeTxt(T) : '–'}</td><td>${S.map(x => `<b title="${esc(sansB(x.etape))}${x.serie ? ' · ' + x.serie : ''} (${x.date})">${virg(x.note)}</b>`).join(' ')}</td></tr>
 <tr class="p-sous"><td colspan="5"><details><summary>Séances de ${esc(e.prenom)} (${S.length})</summary><div class="p-bil"><table><thead><tr><th>Date</th><th>Parcours</th><th>Étape</th>${appro ? '<th>Série</th>' : ''}<th>Score</th><th>Avec l’aide</th><th>Durée</th><th>Note /20</th></tr></thead><tbody>
-${S.map(x => `<tr><td>${esc(x.date)}</td><td>${esc(x.par)}</td><td>${esc(x.etape)}</td>${appro ? `<td>${x.serie}</td>` : ''}<td class="n">${x.sc}/${x.n}</td><td class="n">${x.aide || ''}</td><td class="n">${x.sec ? dureeTxt(x.sec) : ''}</td><td class="n"><b>${virg(x.note)}</b></td></tr>`).join('')}
+${S.map(x => `<tr><td>${esc(x.date)}</td><td>${esc(x.par)}</td><td>${escI(x.etape)}</td>${appro ? `<td>${x.serie}</td>` : ''}<td class="n">${x.sc}/${x.n}</td><td class="n">${x.aide || ''}</td><td class="n">${x.sec ? dureeTxt(x.sec) : ''}</td><td class="n"><b>${virg(x.note)}</b></td></tr>`).join('')}
 </tbody></table></div></details></td></tr></tbody>`; }).join('')}
 </table></div>`);
     lierPeriode(() => seances(sorte));
@@ -3419,7 +3427,7 @@ ${S.map(x => `<tr><td>${esc(x.date)}</td><td>${esc(x.par)}</td><td>${esc(x.etape
     const nom = appro ? 'approfondissement' : 'parcours', t = detail ? [['Classe', 'Prénom', 'Date', 'Parcours', 'Étape', ...(appro ? ['Série'] : []), 'Score', 'Sur', 'Avec l’aide', 'Durée (min)', 'Note /20']] : [['Prénom', 'Note /20']];
     for (const e of c.eleves) { const r = recDe(c.id, e.id), S = seancesDe(r, appro);
       if (!detail) t.push([e.prenom, virg(appro ? moyNote(S) : noteParcours(r, S))]);
-      else for (const x of S) t.push([c.nom, e.prenom, x.date, x.par, x.etape, ...(appro ? [x.serie] : []), x.sc, x.n, x.aide || '', minutes(x.sec), virg(x.note)]); }
+      else for (const x of S) t.push([c.nom, e.prenom, x.date, x.par, sansB(x.etape), ...(appro ? [x.serie] : []), x.sc, x.n, x.aide || '', minutes(x.sec), virg(x.note)]); }
     telecharger(`${detail ? 'Séances' : 'Notes'} ${nom} ${c.nom} ${aujourdhui().replace(/\//g, '-')}.csv`, t);
   }
   /* Synthèse : toutes les notes proposées de chaque élève, une colonne par partie du Labo (Augustin, 06/12/2026) */
