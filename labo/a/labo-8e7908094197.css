@@ -1508,6 +1508,13 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
 /* bulles des ateliers et ceintures de lecture : séparées, jamais collées (Augustin, 17/12/2026 : « Ajoute de l'espace entre les bulles ») */
 .lt-col-q{display:flex;flex-direction:column;gap:14px;min-width:0}
 .lt-col-q>.card{margin:0}
+/* Espacement par défaut entre les bulles (Augustin, 17/12/2026 : « par défaut, les bulles doivent être plus espacées, retiens-le ») :
+   24 px partout, comme entre les blocs de #vue. :root devant = passe avant les règles de sync.css et prof.css chargées après. */
+:root{--bulles:24px}
+:root #fab-zone{display:flex;flex-direction:column;gap:var(--bulles)}
+:root :is(.grid2,.bilans,.calli-etapes,.mes-bilans,.fab-grille,.lt-cartes,.lt-col-q,.rl,.fab,#p-vue){gap:var(--bulles)}
+:root .lec-sec{margin-top:var(--bulles)}
+:root .lt-cartes{margin-bottom:var(--bulles)}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
