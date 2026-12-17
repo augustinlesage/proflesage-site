@@ -2098,6 +2098,12 @@ summary{cursor:pointer;font-weight:600}
   .item-num{width:auto}
   main{padding:16px}
 }
+/* Chevron des menus déroulants, comme dans le Cahier de suivi (Augustin, 17/12/2026) */
+:root{--select-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23373e56' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='m3 6 5 5 5-5'/%3E%3C/svg%3E")}
+:root[data-theme="dark"]{--select-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23ece4d8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='m3 6 5 5 5-5'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--select-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23ece4d8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='m3 6 5 5 5-5'/%3E%3C/svg%3E")}}
+select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appearance:none;padding-right:30px!important;background-image:var(--select-chevron)!important;background-position:right 10px center!important;background-size:14px!important;background-repeat:no-repeat!important}
+@media (forced-colors:active){select:not([multiple]):is(:not([size]),[size="1"]){appearance:auto;-webkit-appearance:auto;background-image:none!important;padding-right:9px!important}}
 </style>
 </head>
 <body>
