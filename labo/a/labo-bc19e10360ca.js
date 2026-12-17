@@ -34482,6 +34482,8 @@ const LABO = (function () {
         steps.push(['', 'Commencer le ' + NP[pid].titre, 'Un diagnostic, puis ton parcours personnalisé', '#diag-' + pid]);
       }
     }
+    /* gamme d’écriture que le professeur demande de reprendre (17/12/2026) : en tête de « Ma suite » */
+    if (P2 && P2.gammesAReprendre) P2.gammesAReprendre().slice(0, 3).reverse().forEach(g => steps.unshift(['todo', 'Gamme à reprendre' + NB + ': ' + g.titre, `Le mot de ton professeur${g.d ? ' du ' + g.d : ''} · ${g.parcours}`, `#etape-${g.pid}-${g.i}`]));
     const C = window.CEINT;
     if (C) {
       const nx = C.prochaine(S.niveau);
@@ -35413,7 +35415,7 @@ const LABO = (function () {
     const gmot = s.gamme ? ((window.LABO_GAMMES_MOT || {})[pid + ':' + s.id + ':w0'] || null) : null;
     /* mode révision (09/12/2026) : ta gamme corrigée par le professeur, enlevé barré en rouge, ajouté en rouge (LABO_TDB.diffHTML) */
     const gcorr = gmot && gmot.c ? `<p><b>Ta gamme corrigée par ton professeur</b></p><p class="gamme-mot-t rv">${typeof LABO_TDB !== 'undefined' && LABO_TDB.diffHTML ? LABO_TDB.diffHTML(gmot.o || '', gmot.c) : esc(gmot.c)}</p><p class="small muted"><del class="rv-del">Barré en rouge</del>${NB}: ce qu’il a enlevé. <ins class="rv-ins">En rouge</ins>${NB}: ce qu’il a ajouté.</p>` : '';
-    const gmotH = gmot && (gmot.t || gmot.r || gmot.c) ? `<div class="gamme-mot${gmot.r ? ' reprendre' : ''}">${gmot.t || gmot.r ? `<p><b>Le mot de ton professeur</b>${gmot.d ? ` <span class="small muted">(${esc(gmot.d)})</span>` : ''}</p>` : ''}${gmot.t ? `<p class="gamme-mot-t">${esc(gmot.t)}</p>` : ''}${gcorr}${gmot.r && !gv ? `<p class="small"><b>Reprends ta gamme</b> en tenant compte de ce mot, puis renvoie-la.</p>` : ''}</div>` : '';
+    const gmotH = gmot && (gmot.t || gmot.r || gmot.c) ? `<div class="gamme-mot${gmot.r ? ' reprendre' : ''}">${gmot.t || gmot.r ? `<p><b>Le mot de ton professeur</b>${gmot.d ? ` <span class="small muted">(${esc(gmot.d)})</span>` : ''}</p>` : ''}${gmot.t ? `<p class="gamme-mot-t">${esc(gmot.t)}</p>` : ''}${gcorr}${gmot.r && !gv ? (gammeRenvoyee(pid, s) ? `<p class="small"><b>Gamme renvoyée.</b> Ton professeur va la relire.</p>` : `<p class="small"><b>Reprends ta gamme</b> en tenant compte de ce mot${NB}: clique sur «${NB}Modifier${NB}», corrige, puis renvoie-la.</p>`) : ''}</div>` : '';
     const gm = s.gamme ? (gv ? `<p class="gamme-ok"><span class="plume">${PLUME}</span> Ton professeur a validé ta gamme le ${esc(gv)}${NB}: une plume de plus${NB}!</p>` : '') + gmotH + exo(Object.assign({ kind: 'explique', libre: true, titre: s.gamme.titre || 'J’écris', info: 'Une courte production pour utiliser ce que tu as appris. Elle est envoyée à ton professeur.' }, { items: [Object.assign({ libre: true, gamme: true }, s.gamme)] }), 'gamme', 'w0') : '';
     /* deux couches pour les classes hétérogènes : reprendre les bases du cycle 3 / aller plus loin */
     const role = r && r[s.id];
@@ -35516,6 +35518,17 @@ const LABO = (function () {
   /* relecture d’Augustin (07/12/2026) : les consignes de méthode vont dans un (i) à côté du titre, sans lecture à voix haute */
   /* plume : gamme d'écriture validée par le professeur (07/12/2026, window.LABO_GAMMES rempli par serveur/sync.js) */
   const gammeOK = (pid, s) => ((window.LABO_GAMMES || {})[pid + ':' + s.id + ':w0']) || null;
+  /* gammes « à reprendre » (Augustin, 17/12/2026 : l'élève ne le voyait qu'en rouvrant l'étape) : mot du professeur avec r,
+     gamme pas validée et pas renvoyée depuis (P.textes[…].ts postérieur au mot) ; même règle que tdb.js aReprendre */
+  const motGamme = (pid, s) => (window.LABO_GAMMES_MOT || {})[pid + ':' + s.id + ':w0'] || null;
+  const gammeRenvoyee = (pid, s) => { const m = motGamme(pid, s), x = (P.textes || {})[pid + ':' + s.id + ':w0-0'];
+    if (!m || !x || !x.ts) return false; const t = m.ts ? Date.parse(m.ts) : m.d ? Date.parse(m.d.split('/').reverse().join('-') + 'T23:59:59') : NaN; return !isNaN(t) && Date.parse(x.ts) > t; };
+  const gammeAReprendre = (pid, s) => { const m = motGamme(pid, s); return !!(s.gamme && m && m.r && !gammeOK(pid, s) && !gammeRenvoyee(pid, s)); };
+  function gammesAReprendre() {
+    const L = [];
+    Object.keys(NP).forEach(pid => { if (NP[pid].enPreparation) return; flat(pid).forEach((x, i) => { if (x && x.s && gammeAReprendre(pid, x.s)) L.push({ pid, i, id: pid + ':' + x.s.id + ':w0', titre: String(x.s.titre || '').replace(/<[^>]+>/g, ''), parcours: NP[pid].titre, d: motGamme(pid, x.s).d || '' }); }); });
+    return L;
+  }
   const PLUME = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg>`;
   const plume = (pid, s) => { const d = gammeOK(pid, s); return d ? `<span class="plume" title="Gamme d’écriture validée par ton professeur le ${esc(d)}" role="img" aria-label="Gamme d’écriture validée">${PLUME}</span>` : ''; };
   const infoHTML = t => `<span class="info" tabindex="0" role="note" aria-label="${esc(String(t).replace(/<[^>]+>/g, ''))}">i<span class="info-b">${nb(t)}</span></span>`;
@@ -36202,7 +36215,7 @@ const LABO = (function () {
       /* gamme qui semble venir de l'IA (15/12/2026) : premier envoi bloqué avec l'alerte ; renvoyée telle quelle, elle part marquée pour le professeur */
       const ia = x.gamme ? iaIndice(txt, ta) : 0;
       if (ia && a === 'ex-env') { fb(item, false, IA_ALERTE + `<div class="row ia-choix"><button type="button" class="btn small" data-x="ia-revoir">Revoir mon texte</button><button type="button" class="btn ghost small" data-x="ia-confirme">Je confirme ne pas avoir triché</button></div>`); item.querySelector('.fb').classList.add('ia-alerte'); return; }
-      P.textes = P.textes || {}; P.textes[exCle(k)] = Object.assign({ t: txt, d: today(), q: plain(x.p).slice(0, 140) }, ia ? { ia } : {}); save();
+      P.textes = P.textes || {}; P.textes[exCle(k)] = Object.assign({ t: txt, d: today(), q: plain(x.p).slice(0, 140), ts: new Date().toISOString() }, ia ? { ia } : {}); save(); /* ts : gamme renvoyée après « à reprendre » (17/12/2026) */
       ta.disabled = true; item.querySelectorAll('[data-x="ex-cr"]').forEach(c => { c.disabled = true; }); item.querySelector('.ex-cpt').textContent = 'Envoyé le ' + today();
       const envB = item.querySelector('[data-x="ex-env"]'); if (envB) envB.outerHTML = '<button type="button" class="btn ghost small" data-x="ex-modif">Modifier</button>';
       item.querySelector('.ex-auto').hidden = false;
@@ -36365,7 +36378,7 @@ const LABO = (function () {
   const fleFond = () => document.documentElement.classList.toggle('fle', /^#(parcours|diag|sortie|etape|serie|gestes)-nfle/.test(location.hash));
   window.addEventListener('hashchange', fleFond);
 
-  window.PARC2 = { gestesDe, gestesFait, travailHTML, cartes, flat, progres, roles, statuts, ERR, DOM, NP, approPage, approConseils, approAccueil, prochaines, domDe, diagFait, fait, toutFait };
+  window.PARC2 = { gammesAReprendre, gestesDe, gestesFait, travailHTML, cartes, flat, progres, roles, statuts, ERR, DOM, NP, approPage, approConseils, approAccueil, prochaines, domDe, diagFait, fait, toutFait };
   vues.parcours2 = h => {
     fleFond();
     const sm = h.match(/^serie-(n6|n5|n4|n3|nfle|n0)-(\d+)-([cd])$/); if (sm && NP[sm[1]]) { const k = chronoDe(sm[1], Number(sm[2]), sm[3]); if (k) chronoDebut(k); return serie(sm[1], Number(sm[2]), sm[3]); }
@@ -41979,6 +41992,36 @@ const LABO_SYNC = (function () {
     try { am = localStorage.getItem('labo.gammesmot'); localStorage.setItem('labo.gammesmot', nm); } catch (e) { }
     window.LABO_GAMMES_MOT = m; if (am !== nm) { a = null; if (typeof window.LABO_CRIT_MAJ === 'function') window.LABO_CRIT_MAJ(); }
     if (a !== n && typeof LABO !== 'undefined' && document.getElementById('vue') && !/^#(etape|serie|diag|sortie)-/.test(location.hash)) LABO.route();
+    setTimeout(annoncerGammes, 600);
+  }
+  /* « Gamme à reprendre » (Augustin, 17/12/2026) : notification comme pour les nouveaux badges, une seule fois par mot du professeur
+     (vus gardés par compte dans localStorage 'labo.gammesvues' : { "cl/el": { id: ts du mot } }) */
+  function pileNotifs() {
+    let p = document.getElementById('notif-pile');
+    if (!p) { p = document.createElement('div'); p.id = 'notif-pile'; p.className = 'notif-pile'; document.body.appendChild(p); }
+    return p;
+  }
+  function annoncerGammes() {
+    const P2 = window.PARC2; if (!compte || !P2 || !P2.gammesAReprendre) return;
+    let L; try { L = P2.gammesAReprendre(); } catch (e) { return; }
+    const ic = idCompte(compte), M = window.LABO_GAMMES_MOT || {}, cle = g => { const m = M[g.id] || {}; return m.ts || m.d || '1'; };
+    let V = {}; try { V = JSON.parse(localStorage.getItem('labo.gammesvues') || '{}') || {}; } catch (e) { }
+    const vus = V[ic] || {}, nv = L.filter(g => vus[g.id] !== cle(g));
+    if (!nv.length) return;
+    const nvVus = {}; L.forEach(g => { nvVus[g.id] = cle(g); }); V[ic] = nvVus;
+    try { localStorage.setItem('labo.gammesvues', JSON.stringify(V)); } catch (e) { }
+    let z = document.getElementById('gm-notif');
+    if (!z) { z = document.createElement('aside'); z.id = 'gm-notif'; z.className = 'bg-notif gm-notif'; z.setAttribute('role', 'status'); z.setAttribute('aria-live', 'polite'); pileNotifs().appendChild(z);
+      z.addEventListener('click', ev => { const t = ev.target.closest('[data-gm]'); if (!t) return; if (t.dataset.gm === 'voir') location.hash = t.dataset.h; z.hidden = true; }); }
+    const g = nv[0], m = M[g.id] || {}, n = nv.length;
+    const mot = String(m.t || '').trim();
+    z.innerHTML = `<button type="button" class="bg-notif-x" data-gm="fermer" aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+<p class="bg-notif-t">${n > 1 ? `${n}${NB}gammes à reprendre` : 'Gamme à reprendre'}</p>
+<div class="gm-notif-c"><b>${esc(g.titre)}</b><small>${esc(g.parcours)}</small>
+${mot ? `<p class="gm-notif-m"><span>Le mot de ton professeur${g.d ? ' du ' + esc(g.d) : ''}${NB}:</span> ${esc(mot.length > 180 ? mot.slice(0, 177) + '…' : mot)}</p>` : ''}
+${n > 1 ? `<p class="small">et ${n - 1}${NB}autre${n - 1 > 1 ? 's' : ''}, dans «${NB}Ma suite${NB}» sur l’accueil</p>` : ''}</div>
+<button type="button" class="btn bg-notif-b" data-gm="voir" data-h="#etape-${esc(g.pid)}-${g.i}">Reprendre ma gamme</button>`;
+    z.hidden = false; z.classList.remove('pop'); void z.offsetWidth; z.classList.add('pop');
   }
   /* diagnostic d'entrée rouvert par le professeur (08/12/2026) : { pid: date ISO } (parcours2.js diagRefaire) */
   try { if (compte) window.LABO_DIAG_OK = JSON.parse(localStorage.getItem('labo.diagok') || '{}'); } catch (e) { }
@@ -42234,7 +42277,7 @@ const LABO_SYNC = (function () {
   function annoncerBadges(nv) {
     bgAffiches = bgAffiches.concat(nv).slice(-12);
     let z = document.getElementById('bg-notif');
-    if (!z) { z = document.createElement('aside'); z.id = 'bg-notif'; z.className = 'bg-notif'; z.setAttribute('role', 'status'); z.setAttribute('aria-live', 'polite'); document.body.appendChild(z);
+    if (!z) { z = document.createElement('aside'); z.id = 'bg-notif'; z.className = 'bg-notif'; z.setAttribute('role', 'status'); z.setAttribute('aria-live', 'polite'); pileNotifs().appendChild(z);
       z.addEventListener('click', ev => { const t = ev.target.closest('[data-bg]'); if (!t) return; if (t.dataset.bg === 'voir') location.hash = '#badges'; bgAffiches = []; z.hidden = true; }); }
     const n = bgAffiches.length, un = bgAffiches[n - 1], LB = LABO_BADGES;
     const sous = x => x.tro ? 'Trophée du Cahier de suivi' : x.cahier ? `${x.b.desc || 'Badge du Cahier de suivi'}${x.n > 1 ? ` (${x.n}${NB}fois)` : ''}` : (x.b.desc || '');

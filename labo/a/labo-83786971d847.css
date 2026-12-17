@@ -1679,6 +1679,16 @@ html.dys .cpt-leg-col h4,html.dys .cpt-leg-col li b{color:var(--ink)}
 /* notification « Nouveau badge » (06/12/2026) */
 .bg-notif{position:fixed;right:16px;bottom:16px;z-index:60;width:min(320px,calc(100vw - 32px));background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 32px rgba(20,24,40,.2);padding:16px 16px 14px;text-align:center}
 .bg-notif[hidden]{display:none}
+/* pile des notifications (badges, gammes à reprendre) : l'une au-dessus de l'autre, jamais superposées (17/12/2026) */
+.notif-pile{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;flex-direction:column;gap:10px;width:min(320px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow-y:auto}
+.notif-pile:empty{display:none}
+.notif-pile .bg-notif{position:relative;right:auto;bottom:auto;width:auto;flex:none}
+.gm-notif{border-color:#d9a3a3}
+.gm-notif-c{display:flex;flex-direction:column;align-items:center;gap:4px}
+.gm-notif-c b{font-size:1.05rem}
+.gm-notif-c small{color:var(--muted);font-size:.84rem}
+.gm-notif-m{margin:6px 0 0;text-align:left;font-size:.9rem;line-height:1.4}
+.gm-notif-m span{font-weight:600}
 .bg-notif-x{position:absolute;top:8px;right:8px;border:0;background:transparent;color:var(--muted);cursor:pointer;padding:4px;border-radius:6px;display:grid;place-items:center}
 .bg-notif-x:hover{background:var(--soft);color:var(--ink)}
 .bg-notif-t{margin:0 0 8px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
