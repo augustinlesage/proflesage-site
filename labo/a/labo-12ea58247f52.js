@@ -10035,7 +10035,7 @@ window.GESTES = (function () {
   /* ------------------------------ 6ᵉ : Alphonse Daudet ------------------------------ */
   const n6 = {
     titre: TITRE, duree: 'Environ 25 minutes',
-    pitch: 'Avant le diagnostic, découvre les sept gestes que tu referas dans tout le parcours : observer, supprimer, déplacer, remplacer, ajouter, encadrer, transformer.',
+    pitch: 'Avant le diagnostic, découvre les sept gestes que tu referas dans tout le parcours.',
     intro: 'Un grammairien observe la langue comme un savant : il fait des essais sur les phrases, compare, puis en tire une règle. Dans cet atelier, tu fais ses gestes sur le début d’un conte d’Alphonse Daudet.',
     texte: { titre: 'La chèvre de M. Seguin',
       html: '<p>M. Seguin n’avait jamais eu de bonheur avec ses chèvres.</p><p>Il les perdait toutes de la même façon : un beau matin, elles cassaient leur corde, s’en allaient dans la montagne, et là-haut le loup les mangeait. Ni les caresses de leur maitre, ni la peur du loup, rien ne les retenait.</p><p>[…] M. Seguin avait derrière sa maison un clos entouré d’aubépines. C’est là qu’il mit sa nouvelle pensionnaire. Il l’attacha à un pieu, au plus bel endroit du pré, en ayant soin de lui laisser beaucoup de corde, et de temps en temps il venait voir si elle était bien. La chèvre se trouvait très heureuse et broutait l’herbe de si bon cœur que M. Seguin était ravi.</p>',
@@ -10107,7 +10107,7 @@ window.GESTES = (function () {
   /* ------------------------------ 5ᵉ : Jules Verne ------------------------------ */
   const n5 = {
     titre: TITRE, duree: 'Environ 25 minutes',
-    pitch: 'Avant le diagnostic, refais les sept gestes du grammairien sur un roman d’aventures : observer, supprimer, déplacer, remplacer, ajouter, encadrer, transformer.',
+    pitch: 'Avant le diagnostic, refais les sept gestes du grammairien sur un roman d’aventures.',
     intro: 'Le grammairien fait des essais sur les phrases, compare, puis en tire une règle. En 5ᵉ, ses gestes t’aident à trouver le COD et le COI, les expansions du nom et la subordonnée relative. Tu les fais sur le début d’un roman de Jules Verne.',
     texte: { titre: 'Vingt mille lieues sous les mers',
       html: '<p>L’année 1866 fut marquée par un évènement bizarre, un phénomène inexpliqué et inexplicable que personne n’a sans doute oublié. Sans parler des rumeurs qui agitaient les populations des ports et surexcitaient l’esprit public à l’intérieur des continents, les gens de mer furent particulièrement émus. […]</p><p>En effet, depuis quelque temps, plusieurs navires s’étaient rencontrés sur mer avec « une chose énorme », un objet long, fusiforme, parfois phosphorescent, infiniment plus vaste et plus rapide qu’une baleine.</p>',
@@ -10178,7 +10178,7 @@ window.GESTES = (function () {
   /* ------------------------------ 4ᵉ : Guy de Maupassant ------------------------------ */
   const n4 = {
     titre: TITRE, duree: 'Environ 25 minutes',
-    pitch: 'Avant le diagnostic, refais les sept gestes du grammairien sur une nouvelle de Maupassant : observer, supprimer, déplacer, remplacer, ajouter, encadrer, transformer.',
+    pitch: 'Avant le diagnostic, refais les sept gestes du grammairien sur une nouvelle de Maupassant.',
     intro: 'Le grammairien fait des essais sur les phrases, compare, puis en tire une règle. En 4ᵉ, ses gestes t’aident à reconnaitre l’attribut du sujet, la voix passive, l’apposition et les subordonnées. Tu les fais sur le début d’une nouvelle de Guy de Maupassant.',
     texte: { titre: 'La Parure',
       html: '<p>C’était une de ces jolies et charmantes filles, nées, comme par une erreur du destin, dans une famille d’employés. Elle n’avait pas de dot, pas d’espérances, aucun moyen d’être connue, comprise, aimée, épousée par un homme riche et distingué ; et elle se laissa marier avec un petit commis du ministère de l’instruction publique.</p><p>[…] Elle souffrait sans cesse, se sentant née pour toutes les délicatesses et tous les luxes. Elle souffrait de la pauvreté de son logement, de la misère des murs, de l’usure des sièges, de la laideur des étoffes.</p>',
@@ -10248,7 +10248,7 @@ window.GESTES = (function () {
   /* ------------------------------ 3ᵉ : Émile Zola ------------------------------ */
   const n3 = {
     titre: TITRE, duree: 'Environ 25 minutes',
-    pitch: 'Avant le diagnostic, refais les sept gestes du grammairien sur l’ouverture d’un grand roman : observer, supprimer, déplacer, remplacer, ajouter, encadrer, transformer.',
+    pitch: 'Avant le diagnostic, refais les sept gestes du grammairien sur l’ouverture d’un grand roman.',
     intro: 'Le grammairien fait des essais sur les phrases, compare, puis en tire une règle. En 3ᵉ, ses gestes t’aident à analyser les phrases longues, les subordonnées circonstancielles et la voix passive, et à les réécrire au brevet. Tu les fais sur la première page de <i>Germinal</i>.',
     texte: { titre: 'Germinal',
       html: '<p>Dans la plaine rase, sous la nuit sans étoiles, d’une obscurité et d’une épaisseur d’encre, un homme suivait seul la grande route de Marchiennes à Montsou, dix kilomètres de pavé coupant tout droit, à travers les champs de betteraves. Devant lui, il ne voyait même pas le sol noir, et il n’avait la sensation de l’immense horizon plat que par les souffles du vent de mars, des rafales larges comme sur une mer, glacées d’avoir balayé des lieues de marais et de terres nues. Aucune ombre d’arbre ne tachait le ciel, le pavé se déroulait avec la rectitude d’une jetée, au milieu de l’embrun aveuglant des ténèbres.</p>',
@@ -10319,7 +10319,7 @@ window.GESTES = (function () {
   /* ------------------------------ FLE : Jules Renard ------------------------------ */
   const nfle = {
     titre: TITRE, duree: 'Environ 20 minutes',
-    pitch: 'Avant le diagnostic, découvre les gestes qui aident à comprendre une phrase en français : observer, supprimer, déplacer, remplacer, ajouter, encadrer, transformer.',
+    pitch: 'Avant le diagnostic, découvre les gestes qui aident à comprendre une phrase en français.',
     intro: 'Pour comprendre une phrase en français, on peut faire des essais : enlever un mot, le changer de place, le remplacer. Ce sont les gestes du grammairien. Tu les fais sur un court texte de Jules Renard.',
     consigne: 'Lis le texte. Puis fais les gestes, dans l’ordre. Lis les phrases à voix basse : est-ce qu’elles sont correctes ? À la fin, tu as le badge « Grammairien ».',
     texte: { titre: 'Poil de Carotte : la pioche',
