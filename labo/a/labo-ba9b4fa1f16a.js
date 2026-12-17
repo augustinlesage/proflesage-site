@@ -35534,12 +35534,14 @@ const LABO = (function () {
   /* défi de l'étape terminé (Augustin, 17/12/2026 : « une icône dans le même style que pour la gamme ») : P.prog[clé].defi = jj/mm/aaaa */
   const MONT = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/><path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19"/></svg>`;
   const defiFait = (pid, s) => ((P.prog[key(pid, s)] || {}).defi) || null;
-  const defiIco = (pid, s) => { const d = s.defi && defiFait(pid, s); return d ? `<span class="plume defi-ico" title="Défi de l’étape fait le ${esc(d)}" role="img" aria-label="Défi fait">${MONT}</span>` : ''; };
+  /* Augustin, 17/12/2026 : l'icône demande aussi la série Réflexe (pr.reflexe = [score, secondes]) */
+  const reflexeFait = (pid, s) => !s.reflexe || !!(P.prog[key(pid, s)] || {}).reflexe;
+  const defiIco = (pid, s) => { const d = s.defi && defiFait(pid, s); return d && reflexeFait(pid, s) ? `<span class="plume defi-ico" title="Défi et série Réflexe de l’étape faits (défi le ${esc(d)})" role="img" aria-label="Défi et Réflexe faits">${MONT}</span>` : ''; };
   function defiFini() {
     if (!T || T.serie || T.gestes || !T.s || !T.s.defi) return;
     const k = key(T.pid, T.s), pr = P.prog[k] || {}; if (pr.defi) return;
     P.prog[k] = Object.assign(pr, { defi: today() }); save();
-    const d = document.getElementById('n-defi'); if (d && !d.querySelector('.defi-fin')) d.insertAdjacentHTML('beforeend', `<p class="fb ok defi-fin">${MONT} Défi terminé. Son icône apparait maintenant à côté de l’étape, dans le plan du parcours.</p>`);
+    const d = document.getElementById('n-defi'); if (d && !d.querySelector('.defi-fin')) d.insertAdjacentHTML('beforeend', `<p class="fb ok defi-fin">${MONT} Défi terminé. ${reflexeFait(T.pid, T.s) ? 'Son icône apparait maintenant à côté de l’étape, dans le plan du parcours.' : 'Fais aussi la série Réflexe ci-dessous${NB}: l’icône apparaitra alors à côté de l’étape, dans le plan du parcours.'}</p>`);
   }
   const infoHTML = t => `<span class="info" tabindex="0" role="note" aria-label="${esc(String(t).replace(/<[^>]+>/g, ''))}">i<span class="info-b">${nb(t)}</span></span>`;
   /* un exercice ; t = 'main' ou 'rappel' (compté à part) ; id = identifiant dans l’étape */
@@ -39255,10 +39257,11 @@ window.LABO_API='/labo/api';
     const r = Object.assign({}, obj(a));
     for (const [k, s] of Object.entries(obj(b))) {
       const v = r[k];
-      if (!v || (s && s.done && !v.done) || (s && s.done === v.done && (+s.score || 0) >= (+v.score || 0))) r[k] = s;
+      const prisS = !v || (s && s.done && !v.done) || (s && s.done === v.done && (+s.score || 0) >= (+v.score || 0)); if (prisS) r[k] = s;
       /* défi de l'étape fait (17/12/2026) : gardé quel que soit le côté retenu, la date la plus ancienne */
       const dfs = [s && s.defi, v && v.defi].filter(x => typeof x === 'string').sort((x, y) => x.split('/').reverse().join('').localeCompare(y.split('/').reverse().join('')));
       if (dfs.length && r[k] && typeof r[k] === 'object') r[k] = Object.assign({}, r[k], { defi: dfs[0] });
+      if (r[k] && typeof r[k] === 'object' && !r[k].reflexe) { const o = prisS ? v : s; if (o && Array.isArray(o.reflexe)) r[k] = Object.assign({}, r[k], { reflexe: o.reflexe }); }
     }
     return r;
   }

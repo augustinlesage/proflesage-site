@@ -353,10 +353,11 @@ function fusion($A, $B): array {
   $pa = objA($la['parcours'] ?? []); $pb = objA($lb['parcours'] ?? []);
   $P = objA($pa['prog'] ?? []);
   foreach (objA($pb['prog'] ?? []) as $k => $s) { $v = $P[$k] ?? null;
-    if (!$v || (!empty($s['done']) && empty($v['done'])) || ((bool) ($s['done'] ?? false) === (bool) ($v['done'] ?? false) && (float) ($s['score'] ?? 0) >= (float) ($v['score'] ?? 0))) $P[$k] = $s;
+    if (!$v || (!empty($s['done']) && empty($v['done'])) || ((bool) ($s['done'] ?? false) === (bool) ($v['done'] ?? false) && (float) ($s['score'] ?? 0) >= (float) ($v['score'] ?? 0))) { $P[$k] = $s; $prisS = true; } else $prisS = false;
     /* défi de l'étape fait (17/12/2026) : gardé quel que soit le côté retenu, la date la plus ancienne */
     $dfs = array_values(array_filter([is_array($s) ? ($s['defi'] ?? null) : null, is_array($v) ? ($v['defi'] ?? null) : null], 'is_string'));
-    if ($dfs && is_array($P[$k])) { usort($dfs, fn($x, $y) => strcmp(implode('', array_reverse(explode('/', $x))), implode('', array_reverse(explode('/', $y))))); $P[$k]['defi'] = $dfs[0]; } }
+    if ($dfs && is_array($P[$k])) { usort($dfs, fn($x, $y) => strcmp(implode('', array_reverse(explode('/', $x))), implode('', array_reverse(explode('/', $y))))); $P[$k]['defi'] = $dfs[0]; }
+    if (is_array($P[$k]) && !isset($P[$k]['reflexe'])) { $o = $prisS ? $v : $s; if (is_array($o) && is_array($o['reflexe'] ?? null)) $P[$k]['reflexe'] = $o['reflexe']; } }
   $labo = array_merge($la, $lb);
   $labo['ceintures'] = $C ?: new stdClass();
   /* « Mes bilans » (lot 6) : erreurs par type (compte le plus haut), historique des diagnostics (réunion), diagnostics de sortie */
