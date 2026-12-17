@@ -1686,4 +1686,43 @@ html.dys .rl-ch small,html.dys .rl-tag{font-size:.85rem}
 .lec-l.retard b{color:#a3372f}
 #compte-liens a.lec-pastille::after,.compte-b.lec-pastille::after{content:"";display:inline-block;width:8px;height:8px;margin-left:6px;border-radius:50%;background:#c8553d;vertical-align:middle}
 @media (prefers-color-scheme:dark){.lec-alerte h3,.lec-ret,.lec-l.retard b{color:#f0938a}}
+/* « Mes notes » (17/12/2026) : une carte par trimestre (note pour tout le travail), les quatre parties, puis toutes les notes de la période */
+.nt-trims{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px;max-width:860px;margin:0 0 18px}
+.nt-trim{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.nt-trim:hover{border-color:var(--ink)}
+.nt-trim.cur{border-color:var(--clay);box-shadow:0 0 0 3px var(--acc-soft)}
+.nt-tn{font-size:.78rem;color:var(--muted);font-weight:600}
+.nt-n,.nt-pn{font-family:var(--font-display);font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.nt-n small,.nt-pn small{font-size:.95rem;color:var(--muted);font-weight:600;margin-left:2px}
+.nt-det{font-size:.75rem;color:var(--muted);line-height:1.3}
+.nt-moy{font-variant-numeric:tabular-nums}
+.nt-parts{max-width:1100px;margin:0 0 12px}
+.nt-pn{font-size:1.7rem;margin:2px 0}
+.nt-part.nt-vide .nt-pn{color:var(--muted)}
+.nt-calc{color:var(--muted);max-width:760px;margin:10px 0 18px}
+.nt-f{margin:0 0 10px}
+.nt-hist table{max-width:1100px}
+.nt-hist td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:500;color:var(--muted)}
+.nt-hist td:nth-child(2){white-space:nowrap}
+.nt-hist td.n,.nt-hist th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nt-hist tr.nt-exclu td{color:var(--muted)}
+.nt-hist b.nt-rate{color:var(--cp-neg,var(--brick))}
+html.dys .nt-trim{border:2px solid var(--line);border-radius:10px}
+html.dys .nt-hist b.nt-rate{color:var(--ink)}
+.nt-h{font-size:1.15rem;margin:0 0 12px}
+@media (max-width:600px){
+  .nt-trims{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .nt-trim{padding:10px}
+  .nt-n{font-size:1.5rem}.nt-n small{font-size:.8rem}
+  .nt-dates{display:none}
+  /* historique : une carte par note (date et note en haut, puis la partie, le travail et le résultat) */
+  .nt-hist table,.nt-hist tbody{display:block}
+  .nt-hist thead{display:none}
+  .nt-hist tr{display:grid;grid-template-columns:1fr auto;column-gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .nt-hist td{display:block;border:0!important;padding:1px 12px!important;white-space:normal!important}
+  .nt-hist td:nth-child(1){grid-column:1;grid-row:1}
+  .nt-hist td:nth-child(5){grid-column:2;grid-row:1}
+  .nt-hist td:nth-child(2),.nt-hist td:nth-child(3),.nt-hist td:nth-child(4){grid-column:1/-1}
+  .nt-hist td:nth-child(4){color:var(--muted);font-size:.9rem}
+}
 

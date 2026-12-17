@@ -120,7 +120,17 @@ function reglages(): array {
   $s = (int) ($r['lireSec'] ?? 2);
   $o = $r['ceintOrdre'] ?? 'strict';
   return ['lireCorrection' => ($r['lireCorrection'] ?? true) !== false, 'lireSec' => ($s >= 1 && $s <= 30) ? $s : 2, 'ecoute' => ($r['ecoute'] ?? true) !== false,
-    'ceintSeance' => ($r['ceintSeance'] ?? true) !== false, 'ceintOrdre' => in_array($o, ['strict', 'noire', 'libre'], true) ? $o : 'strict'];
+    'ceintSeance' => ($r['ceintSeance'] ?? true) !== false, 'ceintOrdre' => in_array($o, ['strict', 'noire', 'libre'], true) ? $o : 'strict',
+    'notes' => notesReglages($r['notes'] ?? null)];
+}
+/* Barèmes des notes (Augustin, 17/12/2026 : onglet « Mes notes » des élèves) : réglés dans Gestion › Réglages de l'espace professeur,
+   gardés ici pour que l'élève voie les mêmes notes que le professeur. null tant que le professeur ne les a pas enregistrés (barème par défaut). */
+const NOTES_BAR = ['cible' => [5, 600], 'pTemps' => [0, 20], 'pPerf' => [0, 20], 'pCoh' => [0, 20], 'coef' => [1, 5], 'vMin' => [0.5, 10]];
+function notesReglages($n): ?array {
+  if (!is_array($n)) return null;
+  $bar = [];
+  foreach (NOTES_BAR as $k => [$a, $b]) { $v = $n['bar'][$k] ?? null; if (is_int($v) || is_float($v)) { if ($v < $a || $v > $b) return null; $bar[$k] = $v; } }
+  return ['validees' => !empty($n['validees']), 'bar' => $bar ?: new stdClass()];
 }
 function majReglages(array $body): array {
   $neuf = [];
@@ -128,6 +138,7 @@ function majReglages(array $body): array {
   if (array_key_exists('ecoute', $body)) { if (!is_bool($body['ecoute'])) erreur('Réglage invalide.'); $neuf['ecoute'] = $body['ecoute']; }
   if (array_key_exists('ceintSeance', $body)) { if (!is_bool($body['ceintSeance'])) erreur('Réglage invalide.'); $neuf['ceintSeance'] = $body['ceintSeance']; }
   if (array_key_exists('ceintOrdre', $body)) { if (!in_array($body['ceintOrdre'], ['strict', 'noire', 'libre'], true)) erreur('Réglage invalide.'); $neuf['ceintOrdre'] = $body['ceintOrdre']; }
+  if (array_key_exists('notes', $body)) { $n = notesReglages($body['notes']); if ($n === null) erreur('Barème invalide.'); $neuf['notes'] = $n; }
   if (array_key_exists('lireSec', $body)) { $s = $body['lireSec']; if (!is_int($s) || $s < 1 || $s > 30) erreur('La durée doit être comprise entre 1 et 30 secondes.'); $neuf['lireSec'] = $s; }
   if ($neuf) avecVerrou('reglages', function () use ($neuf) { $r = lireJ('reglages.json', []); $r = is_array($r) ? $r : []; ecrireJ('reglages.json', array_merge($r, $neuf)); });
   return reglages();
@@ -572,7 +583,7 @@ function eleve(string $action, array $body): void {
       repondre(['jeton' => jeton($cl, $el, (int) ($rec['pv'] ?? 0)), 'etat' => etatPropre($rec['etat'] ?? []), 'prenom' => $e['prenom'], 'classe' => $c['nom']]);
     });
   }
-  if ($action === 'charger' || $action === 'sauver' || $action === 'ceintures-statut' || $action === 'ceinture-debut' || $action === 'journal' || $action === 'badges' || $action === 'badges-vus' || $action === 'comportement' || $action === 'travail' || $action === 'relecture' || $action === 'relecture-sauver') {
+  if ($action === 'charger' || $action === 'sauver' || $action === 'ceintures-statut' || $action === 'ceinture-debut' || $action === 'journal' || $action === 'badges' || $action === 'badges-vus' || $action === 'comportement' || $action === 'travail' || $action === 'relecture' || $action === 'relecture-sauver' || $action === 'notes') {
     $j = lireJeton($body['jeton'] ?? ''); if (!$j) erreur('Session expirée : reconnecte-toi.', 401);
     avecVerrou("{$j['cl']}-{$j['el']}", function () use ($j, $action, $body) {
       $rec = lireJ(recRel($j['cl'], $j['el']));
@@ -586,6 +597,15 @@ function eleve(string $action, array $body): void {
       }
       if ($action === 'comportement') { $K = lireJ('cahier-comport.json', []); repondre(['comport' => $K['eleves'][$j['el']] ?? null, 'date' => $K['date'] ?? null]); }
       if ($action === 'travail') repondre(['plans' => plansEleve($j['cl'], $j['el'])]);
+      /* « Mes notes » (Augustin, 17/12/2026) : de quoi recalculer chez l'élève les notes de l'espace professeur (serveur/notes.js),
+         trimestre par trimestre : son travail, ses gammes validées, les fins de trimestre du Cahier et le barème du professeur */
+      if ($action === 'notes') {
+        $K = lireJ('cahier-comport.json', []); $E = is_array($K['eleves'] ?? null) ? $K['eleves'] : []; $c = classeParId($j['cl']) ?: [];
+        $tr = $E[$j['el']]['trim'] ?? null;
+        if (!is_array($tr) || empty($tr[0])) foreach (($c['eleves'] ?? []) as $e) { $t = $E[$e['id']]['trim'] ?? null; if (is_array($t) && !empty($t[0])) { $tr = $t; break; } }
+        repondre(['etat' => etatPropre($rec['etat'] ?? []), 'gammes' => gammesDe($rec), 'trim' => is_array($tr) ? array_values($tr) : [], 'classe' => (string) ($c['nom'] ?? ''),
+          'notes' => reglages()['notes'], 'maintenant' => maintenant()]);
+      }
       /* « Mes erreurs » (06/12/2026) : fiche d'aide à la relecture */
       if ($action === 'relecture') repondre(['relec' => lireJ(relRel($j['cl'], $j['el'])), 'cat' => relecCatalogue()]);
       if ($action === 'relecture-sauver') { $n = relecPropre($body['relec'] ?? [], lireJ(relRel($j['cl'], $j['el'])), false); ecrireJ(relRel($j['cl'], $j['el']), $n); repondre(['relec' => $n]); }

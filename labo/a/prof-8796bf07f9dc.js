@@ -2509,7 +2509,7 @@ ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q &
 <section class="card bl-sec"><h3>Ma progression</h3><p class="small muted">Chaque point est une série de flashcards (survol${NB}: lot et score)${NB}; la ligne suit la moyenne de tes trois dernières séries. Les séries faites trop vite ne comptent pas.</p>${courbe(a.valides)}</section>
 <section class="card bl-sec"><h3>Mon temps de travail</h3><p class="small muted">Minutes de travail par semaine (flashcards, étapes des parcours et approfondissement), sur les douze dernières semaines.</p>${histo(minSem, S12.map(d => 'semaine du ' + frD(d)), 'min', 'Minutes de travail par semaine')}</section>`;
   }
-  const ESP = [['bilans', 'Mes bilans'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement'], ['lectures', 'Mes lectures'], ['prof', 'Suivi du professeur']];
+  const ESP = [['bilans', 'Mes bilans'], ['notes', 'Mes notes'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement'], ['lectures', 'Mes lectures'], ['prof', 'Suivi du professeur']];
   let ESPSEL = 'bilans'; try { const v = localStorage.getItem('labo.prof.esp'); if (ESP.some(x => x[0] === v)) ESPSEL = v; } catch (x) { }
   const COULB = { blanche: 'var(--b-blanche)', jaune: 'var(--b-jaune)', orange: 'var(--b-orange)', verte: 'var(--b-verte)', bleue: 'var(--b-bleue)', marron: 'var(--b-marron)', noire: 'var(--b-noire)', expert: 'var(--b-noire)' };
   async function eleve(ctx, id, sous) {
@@ -2527,6 +2527,7 @@ ${ESPSEL === 'prof' ? '' : '<p class="small muted p-esp-note">Ce que l’élève
     else if (ESPSEL === 'erreurs') corps = `<div class="p-vue-el" id="tb-relec-z"><p class="small muted">Chargement…</p></div>`;
     else if (ESPSEL === 'badges' || ESPSEL === 'comportement' || ESPSEL === 'lectures') corps = `<div class="p-vue-el" id="tb-esp-z"><p class="small muted">Chargement…</p></div>`;
     else if (ESPSEL === 'passeport') corps = `<div class="p-vue-el">${passeport(a, id)}</div>`;
+    else if (ESPSEL === 'notes') corps = x.etat && typeof LABO_NOTES !== 'undefined' && ctx.notesReg ? `<div class="p-vue-el mes-notes" id="tb-notes-z"></div>` : vide(e);
     else corps = suivi(ctx, c, e, a, x, noms);
     ctx.cadre(bar + tete + corps);
     if (typeof LABO_MB !== 'undefined') LABO_MB.lier(document.body);
@@ -2534,6 +2535,9 @@ ${ESPSEL === 'prof' ? '' : '<p class="small muted p-esp-note">Ce que l’élève
     if (ESPSEL === 'erreurs') relecProf(ctx, c, e);
     if (ESPSEL === 'badges' || ESPSEL === 'comportement') espaceDistant(ctx, c, e, ESPSEL);
     if (ESPSEL === 'lectures') lecturesProf(ctx, c, e);
+    /* « Mes notes » (17/12/2026) : mêmes calculs que chez l'élève (notes.js), avec les trimestres et les barèmes de l'espace professeur */
+    const zn = document.getElementById('tb-notes-z');
+    if (zn) LABO_NOTES.monter(zn, Object.assign({ etat: x.etat, gammes: x.gammes || {}, classe: c.nom }, ctx.notesReg()), { prof: true });
   }
   const vide = e => `<p class="card small muted">${esc(e.prenom)} ne s’est pas encore connecté au Laboratoire.</p>`;
   /* « Mon passeport » : les ceintures réussies, comme ceintures.js vuePasseport() */
@@ -3272,6 +3276,167 @@ ${lien ? '<p class="small"><a href="/#p-lecture-bibliotheque-de-la-classe">Voir 
 
 ;
 /* ====================================================================
+   « Mes notes » (Augustin, 17/12/2026 : « dans l'espace personnel des élèves, ajoute un onglet Mes notes, avec pour chaque trimestre
+   la note retenue pour tout le travail, et l'historique de toutes les notes qui la justifient »).
+   Mêmes calculs que la page Notes de l'espace professeur (prof.js : seancesDe, noteParcours, bilan, parEleve + LABO_BILAN.calcEleve,
+   notesEleve) : si l'un change, changer l'autre. Une note par partie du Labo, puis la note du trimestre = moyenne des parties notées.
+   - Parcours : chaque étape terminée = (justes du premier coup + moitié des justes avec l'aide) / questions × 20, au demi-point ;
+     moyenne + 0,5 par gamme d'écriture validée (au plus +2, sans dépasser 20).
+   - Approfondissement : chaque série (consolidation ou défi), même calcul ; moyenne.
+   - Entrainements : lots de flashcards de la période, note du barème du professeur (temps, performance, cohérence).
+   - Ceintures : chaque test compté, réussi ou raté = score / total × 20 au demi-point ; moyenne.
+   Périodes : les trimestres réglés dans le Cahier de suivi (fins des trimestres 1 et 2), sinon l'année scolaire.
+   Utilisé par l'espace élève (sync.js, action « notes ») et par la fiche d'un élève dans l'espace professeur (tdb.js).
+   ==================================================================== */
+const LABO_NOTES = (function () {
+  const NB = ' ';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const escI = s => esc(s).replace(/&lt;(\/?)i&gt;/g, '<$1i>');
+  const virg = v => v == null ? '' : String(v).replace('.', ',');
+  const jour = d => { const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(d || ''); return m ? +m[3] * 1e4 + +m[2] * 100 + +m[1] : 0; };
+  const p2 = n => String(n).padStart(2, '0');
+  const isoJ = d => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+  const deIso = v => v ? +String(v).slice(0, 10).replace(/-/g, '') : 0;
+  const frIso = v => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(v || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; };
+  const lendemain = iso => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + 1); return isoJ(d); };
+  const moyenne = v => { v = v.filter(x => x != null); return v.length ? Math.round(v.reduce((a, x) => a + x, 0) / v.length * 10) / 10 : null; };
+  const TRIMS = ['1<sup>er</sup> trimestre', '2<sup>e</sup> trimestre', '3<sup>e</sup> trimestre'];
+  const PARTIES = [['parcours', 'Parcours'], ['approfondissement', 'Approfondissement'], ['entrainements', 'Entrainements'], ['ceintures', 'Ceintures']];
+  const NOMP = Object.fromEntries(PARTIES);
+  const UNITE = { parcours: ['étape', 'étapes'], approfondissement: ['série', 'séries'], entrainements: ['lot', 'lots'], ceintures: ['test', 'tests'] };
+  const ECH = { grammaire: 'Grammaire', conjugaison: 'Conjugaison', orthographe: 'Orthographe', homophones: 'Homophones', vocabulaire: 'Vocabulaire', lecture: 'Lecture' };
+  const COUL = ['blanche', 'jaune', 'orange', 'verte', 'bleue', 'marron', 'noire'];
+  const COULN = { blanche: 'blanche', jaune: 'jaune', orange: 'orange', verte: 'verte', bleue: 'bleue', marron: 'marron', noire: 'noire' };
+
+  /* ---------- périodes : trimestres du Cahier de suivi (fins des trimestres 1 et 2), sinon l'année scolaire ---------- */
+  function periodes(trim, now) {
+    now = now || new Date();
+    const y = now.getMonth() >= 7 ? now.getFullYear() : now.getFullYear() - 1, deb = y + '-09-01', fin = (y + 1) + '-08-31', auj = isoJ(now);
+    const [f1, f2] = (trim || []).map(x => String(x || '').slice(0, 10));
+    const L = /^\d{4}-\d\d-\d\d$/.test(f1 || '') && /^\d{4}-\d\d-\d\d$/.test(f2 || '') && f1 < f2
+      ? [[1, deb, f1], [2, lendemain(f1), f2], [3, lendemain(f2), fin]].map(([t, du, au]) => ({ t, du, au, nom: TRIMS[t - 1] }))
+      : [{ t: 0, du: deb, au: fin, nom: 'Année scolaire' }];
+    for (const P of L) P.etat = auj < P.du ? 'avenir' : auj > P.au ? 'fini' : 'cours';
+    return L;
+  }
+  const dans = (P, d) => { const j = jour(d); return !!j && (!P.du || j >= deIso(P.du)) && (!P.au || j <= deIso(P.au)); };
+
+  /* ---------- noms (titres des étapes : référentiel de l'espace professeur, sinon données des parcours de la page) ---------- */
+  const refParc = pid => { const r = ((window.LABO_BILANS_REF || {}).p || {})[pid]; if (r) return r; const n = (window.NPARC || {})[pid]; if (!n) return null;
+    return { t: n.titre || '', s: (n.modules || []).flatMap(m => (m.steps || []).map(st => ({ id: st.id, t: st.titre || '' }))) }; };
+  const etapeDe = (pid, sid) => { const p = refParc(pid) || {}, s = (p.s || []).find(y => y.id === sid); return { par: (p.t || '').replace(/^Parcours /, ''), etape: s && s.t ? s.t : 'une étape' }; };
+  function ceinture(id) {
+    let m = /^(\w+)-([3456])-(\w+)$/.exec(id);
+    if (m) return { ech: m[1], rang: +m[2] * 10 + COUL.indexOf(m[3]), nom: `ceinture ${COULN[m[3]] || m[3]} ${m[2]}ᵉ` };
+    m = /^(\w+)-expert$/.exec(id);
+    return m ? { ech: m[1], rang: 99, nom: 'ceinture Expert' } : { ech: '', rang: 0, nom: 'ceinture' };
+  }
+  const LOTS = () => { const m = {}; for (const l of ((window.LABO_LOTS || {}).lots || [])) m[l.id] = l; return m; };
+
+  /* ---------- calcul d'une période ----------
+     rec : { etat, gammes } (compte de l'élève) ; P : période ; o : { validees, bar, niv } (barèmes du professeur) */
+  const noteSeance = x => +x.total ? Math.min(20, Math.round((+x.score + (+x.aide || 0) / 2) / +x.total * 20 * 2) / 2) : null;
+  const noteCeinture = (sc, n) => +n ? Math.round(+sc / +n * 20 * 2) / 2 : null;
+  function calcul(rec, P, o) {
+    o = o || {}; rec = rec || {};
+    const etat = rec.etat || {}, labo = etat.labo || {}, PA = labo.parcours || {}, prog = PA.prog || {}, items = [];
+    /* Parcours et Approfondissement */
+    const S = { parcours: [], approfondissement: [] };
+    for (const [k, x] of Object.entries(prog)) {
+      const m = /^([^:]+):([^:]+)(?::([cd]))?$/.exec(k); if (!m || !x || !+x.total || !x.date) continue;
+      const appro = !!m[3]; if (!appro && !x.done) continue; if (!dans(P, x.date)) continue;
+      const e = etapeDe(m[1], m[2]), note = noteSeance(x), p = appro ? 'approfondissement' : 'parcours';
+      S[p].push(note);
+      items.push({ p, date: x.date, quoi: `${e.par ? esc(e.par) + ' · ' : ''}${escI(e.etape)}${appro ? ' · ' + (m[3] === 'c' ? 'consolidation' : 'défi') : ''}`,
+        res: `${+x.score || 0}/${+x.total} du premier coup${+x.aide ? `, ${+x.aide} avec l’aide` : ''}`, note: virg(note) });
+    }
+    /* gammes d'écriture validées : +0,5 chacune sur la note de Parcours, au plus +2 */
+    const G = Object.entries(rec.gammes || {}).filter(([, d]) => typeof d === 'string' && dans(P, d)).sort((a, b) => jour(a[1]) - jour(b[1]));
+    G.forEach(([id, d], i) => { const m = /^([^:]+):([^:]+)/.exec(id), e = m ? etapeDe(m[1], m[2]) : { par: '', etape: '' };
+      items.push({ p: 'parcours', date: d, quoi: `Gamme d’écriture validée${e.etape && e.etape !== 'une étape' ? ' · ' + escI(e.etape) : ''}`, res: i < 4 ? 'bonus' : 'bonus déjà au maximum', note: i < 4 ? '+0,5' : '+0', bonus: true }); });
+    const bonus = Math.min(2, G.length * 0.5), mP = moyenne(S.parcours);
+    const nParc = mP == null ? null : Math.min(20, Math.round((mP + bonus) * 10) / 10);
+    /* Entrainements : lots de flashcards de la période, note du barème du professeur (bilan-pdf.js) */
+    const L0 = LOTS(), infoLot = id => L0[id] || L0[String(id).replace(/-\d+$/, '')] || {};
+    const lots = Object.entries((etat.fc || {}).res || {}).filter(([id, x]) => x && +x.n && id !== 'mots-nouveaux' && dans(P, x.date))
+      .map(([id, x]) => { const L = infoLot(id); return Object.assign({}, x, { id, nom: L.nom || id, pct: Math.round(+x.ok / +x.n * 100), niv: L.niv || [], cartes: L.n || null }); });
+    let kE = null;
+    if (lots.length && typeof LABO_BILAN !== 'undefined') {
+      const der = lots.reduce((a, x) => jour(x.date) > jour(a) ? x.date : a, lots[0].date);
+      const B = { date: der, niveau: '', lots, test: null };
+      kE = LABO_BILAN.calcEleve([{ recu: der.split('/').reverse().join('-'), bilan: B }], o.niv || '', Object.assign({}, LABO_BILAN.DEF, o.bar || {}, { pTest: 0 }));
+    }
+    const exclus = new Set(kE ? kE.exclus.map(l => l.id) : []);
+    for (const l of lots) items.push({ p: 'entrainements', date: l.date, quoi: `Lot ${esc(l.nom)}`, res: `${+l.ok}/${+l.n} cartes justes (${l.pct}${NB}%)${exclus.has(l.id) ? ' · fait trop vite, pas compté' : ''}`, note: '', exclu: exclus.has(l.id) });
+    /* Ceintures : chaque test compté, réussi ou raté */
+    const C = labo.ceintures || {}, tests = [];
+    for (const [id, s] of Object.entries(C)) {
+      if (!s) continue;
+      const H = Array.isArray(s.hist) && s.hist.length ? s.hist.map(h => ({ date: h.d, sc: h.sc, n: h.n, ok: !!h.r }))
+        : (s.etat === 'reussie' || s.etat === 'validee') && +s.total ? [{ date: s.date, sc: s.score, n: s.total, ok: true }] : [];
+      const c = ceinture(id);
+      for (const h of H) {
+        const note = noteCeinture(h.sc, h.n); if (note == null || !dans(P, h.date)) continue;
+        const compte = !h.ok || !o.validees || s.etat === 'validee';
+        if (compte) tests.push(note);
+        items.push({ p: 'ceintures', date: h.date, quoi: `${ECH[c.ech] ? ECH[c.ech] + ' · ' : ''}${esc(c.nom)}`, res: `${+h.sc}/${+h.n} · ${h.ok ? 'réussie' : 'ratée'}${compte ? '' : ' · en attente de validation, pas encore comptée'}`, note: compte ? virg(note) : '', rate: !h.ok, exclu: !compte });
+      }
+    }
+    const N = {
+      parcours: { note: nParc, nb: S.parcours.length, moy: mP, bonus, gammes: G.length },
+      approfondissement: { note: moyenne(S.approfondissement), nb: S.approfondissement.length },
+      entrainements: { note: kE ? kE.note : null, nb: kE ? kE.lots.length : 0, k: kE },
+      ceintures: { note: moyenne(tests), nb: tests.length }
+    };
+    const v = PARTIES.map(([k]) => N[k].note).filter(x => x != null);
+    items.sort((a, b) => jour(b.date) - jour(a.date) || PARTIES.findIndex(x => x[0] === a.p) - PARTIES.findIndex(x => x[0] === b.p));
+    return { P, N, moy: v.length ? Math.round(v.reduce((a, x) => a + x, 0) / v.length * 10) / 10 : null, notees: v.length, items };
+  }
+
+  /* ---------- page « Mes notes » ----------
+     d : réponse de l'action « notes » ({ etat, gammes, trim, classe, notes: { validees, bar } }) ; o.t : trimestre montré ; o.f : partie filtrée ;
+     o.prof : fiche vue par le professeur (« ses » au lieu de « tes ») */
+  const plur = (n, [s, p]) => `${n}${NB}${n > 1 ? p : s}`;
+  function vue(d, o) {
+    o = o || {};
+    const R = d.notes || {}, opt = { validees: !!R.validees, bar: R.bar || {}, niv: (/([3-6])/.exec(d.classe || '') || [])[1] || '' };
+    const PL = periodes(d.trim, d.maintenant ? new Date(d.maintenant) : null), calc = PL.map(P => calcul(d, P, opt));
+    const cour = PL.findIndex(P => P.etat === 'cours'), t = o.t != null && PL[o.t] ? o.t : cour >= 0 ? cour : 0, X = calc[t], tu = !o.prof;
+    const etatP = (P, x) => P.etat === 'avenir' ? 'à venir' : x.moy == null ? 'pas encore de note' : P.etat === 'cours' ? 'en cours' : 'terminé';
+    /* une carte par trimestre : la note retenue pour tout le travail */
+    let h = `<div class="nt-trims" role="group" aria-label="Période">${PL.map((P, i) => { const x = calc[i];
+      return `<button type="button" class="nt-trim${i === t ? ' cur' : ''}" data-nt-t="${i}" aria-pressed="${i === t}"><span class="nt-tn">${P.nom}</span><b class="nt-n">${x.moy == null ? '–' : virg(x.moy)}<small>/20</small></b><small class="nt-det">${etatP(P, x)}${P.du ? `<span class="nt-dates"> · du ${frIso(P.du)} au ${frIso(P.au)}</span>` : ''}</small></button>`; }).join('')}</div>`;
+    /* les quatre parties du trimestre choisi */
+    h += `<h3 class="nt-h">${PL[t].nom}${NB}: ${X.moy == null ? 'pas encore de note' : `<span class="nt-moy">${virg(X.moy)}/20</span>`}</h3>`;
+    h += `<div class="mb-parts nt-parts">${PARTIES.map(([k, n]) => { const x = X.N[k];
+      let det = x.note == null ? 'Pas de travail noté pendant cette période.' : plur(x.nb, UNITE[k]);
+      if (k === 'parcours' && x.note != null && x.bonus) det += ` · moyenne ${virg(x.moy)} + ${virg(x.bonus)} pour ${plur(x.gammes, ['gamme validée', 'gammes validées'])}`;
+      if (k === 'entrainements' && x.k) { const K = x.k, pt = v => virg(Math.round(v * 10) / 10); det += ` · temps ${pt(K.pts.temps)}/${pt(K.max.temps)}, réussite ${pt(K.pts.perf)}/${pt(K.max.perf)}, choix des lots ${pt(K.pts.coh)}/${pt(K.max.coh)}`; }
+      return `<div class="mb-part nt-part${x.note == null ? ' nt-vide' : ''}" style="--pc:var(--m-${k});--ps:var(--m-${k}-soft)"><span class="mb-tag">${n}</span><b class="nt-pn">${x.note == null ? '–' : virg(x.note)}${x.note == null ? '' : '<small>/20</small>'}</b><span class="small muted">${det}</span></div>`; }).join('')}</div>`;
+    const notees = PARTIES.filter(([k]) => X.N[k].note != null);
+    if (notees.length) h += `<p class="small nt-calc">Comment ${tu ? 'ta' : 'sa'} note est calculée${NB}: c’est la moyenne des parties du Labo où ${tu ? 'tu as' : 'l’élève a'} une note${notees.length > 1 ? `, (${notees.map(([k]) => virg(X.N[k].note)).join(' + ')}) / ${notees.length} = ${virg(X.moy)}` : ''}. Une partie sans travail ne compte pas. Chaque étape, série ou test est noté sur 20${NB}: une réponse juste du premier coup compte un point, une réponse trouvée avec l’aide un demi-point. Chaque gamme d’écriture validée ajoute 0,5 point à la note de Parcours (au plus +2). La note des Entrainements tient compte du temps de travail, de la réussite et du choix des lots${opt.validees ? '. Une ceinture réussie compte quand le professeur l’a validée' : ''}.</p>`;
+    /* l'historique de toutes les notes de la période */
+    const F = o.f && NOMP[o.f] ? o.f : '', L = X.items.filter(x => !F || x.p === F);
+    h += `<h3 class="bg-h">Toutes les notes de la période <span>${X.items.length}</span></h3>`;
+    if (!X.items.length) return h + `<p class="small">${PL[t].etat === 'avenir' ? 'Cette période n’a pas encore commencé.' : tu ? 'Rien pour l’instant. Les notes apparaissent ici quand tu termines une étape, une série, un lot de flashcards ou un test de ceinture.' : 'Rien pendant cette période.'}</p>`;
+    h += `<div class="filters nt-f" role="group" aria-label="Partie"><button type="button" data-nt-f="" aria-pressed="${!F}">Tout</button>${PARTIES.filter(([k]) => X.items.some(x => x.p === k)).map(([k, n]) => `<button type="button" data-nt-f="${k}" aria-pressed="${F === k}">${n}</button>`).join('')}</div>`;
+    h += `<div class="tw nt-hist"><table><thead><tr><th>Date</th><th>Partie</th><th>Travail</th><th>Résultat</th><th class="n">Note /20</th></tr></thead><tbody>${L.map(x => `<tr class="${x.exclu ? 'nt-exclu' : ''}" style="--pc:var(--m-${x.p})"><td>${esc(x.date)}</td><td><span class="mb-dot"></span>${NOMP[x.p]}</td><td>${x.quoi}</td><td>${x.res}</td><td class="n">${x.note ? `<b${x.rate ? ' class="nt-rate"' : ''}>${x.note}</b>` : x.p === 'entrainements' && !x.exclu ? '<span class="small muted">compté dans les Entrainements</span>' : ''}</td></tr>`).join('')}</tbody></table></div>`;
+    if (L.some(x => x.p === 'entrainements')) h += `<p class="small muted nt-calc">Les lots de flashcards n’ont pas de note chacun${NB}: ensemble, ils donnent la note des Entrainements de la période. Pour un lot refait, seul le dernier résultat compte.</p>`;
+    return h;
+  }
+  /* page complète dans une zone, avec ses boutons (trimestre, partie) */
+  function monter(z, d, o) {
+    const st = Object.assign({ t: null, f: '' }, o || {});
+    const voir = () => { z.innerHTML = vue(d, st); };
+    z.addEventListener('click', ev => { const a = ev.target.closest('[data-nt-t]'), b = ev.target.closest('[data-nt-f]');
+      if (a) { st.t = +a.dataset.ntT; st.f = ''; voir(); } else if (b) { st.f = b.dataset.ntF; voir(); } });
+    voir();
+  }
+  return { periodes, calcul, vue, monter };
+})();
+
+;
+/* ====================================================================
    Espace professeur (prof.html, version Netlify) : classes et codes de classe,
    suivi des élèves, validation des ceintures, export CSV et notes /20.
    Le mot de passe est vérifié par le serveur (variable PROF_MDP), jamais stocké dans la page.
@@ -3299,7 +3464,18 @@ ${lien ? '<p class="small"><a href="/#p-lecture-bibliotheque-de-la-classe">Voir 
   const garderVue = () => { try { localStorage.setItem('labo.prof.vue', JSON.stringify({ o: onglet, sous: SOUS, cl: clSel })); } catch (e) { } };
   let REG = { du: '', au: '', objectif: 10, validees: false };
   try { Object.assign(REG, JSON.parse(localStorage.getItem('labo.prof.reglages')) || {}); } catch (e) { }
-  const garderReg = () => { try { localStorage.setItem('labo.prof.reglages', JSON.stringify(REG)); } catch (e) { } };
+  const garderReg = () => { try { localStorage.setItem('labo.prof.reglages', JSON.stringify(REG)); } catch (e) { } envoyerBaremes(); };
+  /* barèmes des notes (ceintures validées seulement, barème des Entrainements) aussi sur le serveur (Augustin, 17/12/2026 : onglet « Mes notes »
+     des élèves) : l'élève voit les mêmes notes que la page Notes, et un autre ordinateur du professeur reprend les mêmes barèmes */
+  const BAR_K = ['cible', 'pTemps', 'pPerf', 'pCoh', 'coef', 'vMin'];
+  const baremes = () => ({ validees: !!REG.validees, bar: Object.fromEntries(BAR_K.filter(k => typeof BAR[k] === 'number' && isFinite(BAR[k])).map(k => [k, BAR[k]])) });
+  function envoyerBaremes() { if (mdp) appel('reglages', { notes: baremes() }).catch(() => flash('Barème enregistré sur cet ordinateur seulement (serveur injoignable).', true)); }
+  function reprendreBaremes(g) {
+    const n = g && g.notes;
+    if (!n) return envoyerBaremes(); /* premier passage : les barèmes de cet ordinateur partent sur le serveur */
+    REG.validees = !!n.validees; Object.assign(BAR, n.bar || {});
+    try { localStorage.setItem('labo.prof.reglages', JSON.stringify(REG)); localStorage.setItem('labo.prof.bareme', JSON.stringify(BAR)); } catch (e) { }
+  }
 
   async function appel(action, body) {
     const r = await fetch(API + '/prof/' + action, { method: 'POST', headers: { 'content-type': 'application/json', 'x-prof': mdp }, body: JSON.stringify(body || {}) });
@@ -3388,8 +3564,8 @@ ${lien ? '<p class="small"><a href="/#p-lecture-bibliotheque-de-la-classe">Voir 
     });
   }
   async function charger() {
-    const [c, s, tr, co] = await Promise.all([appel('classes'), appel('suivi'), appel('trimestres').catch(() => ({ classes: {} })), appel('composition').catch(() => ({}))]);
-    TRIM = tr.classes || {}; COMPO = co || {};
+    const [c, s, tr, co, rg] = await Promise.all([appel('classes'), appel('suivi'), appel('trimestres').catch(() => ({ classes: {} })), appel('composition').catch(() => ({})), appel('reglages').catch(() => null)]);
+    TRIM = tr.classes || {}; COMPO = co || {}; if (rg) reprendreBaremes(rg);
     for (const k in BIL) delete BIL[k];
     CL = c; SUIVI = s.eleves; modif = false;
     if (!clSel || !CL.list.find(x => x.id === clSel)) clSel = (CL.list[0] || {}).id || '';
@@ -3434,7 +3610,8 @@ ${lien ? '<p class="small"><a href="/#p-lecture-bibliotheque-de-la-classe">Voir 
     get niv() { return LABO_BILAN.nivClasse((CL.list.find(x => x.id === clSel) || {}).nom); },
     notesEleve: id => { const c = CL.list.find(x => x.id === clSel), e = c && c.eleves.find(x => x.id === id); if (!e) return null; const { N, moy } = notesEleve(c, e, parEleve(clSel));
       return { periode: periodeTxt(), moy, parts: PARTIES_N.map(([k, n]) => [n, N[k][0], N[k][1] ? `${N[k][1]}${NB}${N[k][2]}${N[k][1] > 1 ? 's' : ''}` : '']) }; },
-    lierClasse: () => { }
+    lierClasse: () => { },
+    notesReg: () => ({ trim: TRIM[clSel] || [], notes: baremes() })
   };
   function erreurAppel(err) { if (err.status === 403) { mdp = ''; return connexion(); } flash(err.message, true); }
   const recDe = (cl, el) => SUIVI.find(r => r.cl === cl && r.el === el);
@@ -3659,7 +3836,7 @@ ${ab.length ? `<p class="small"><b>Dans cette classe mais pas dans le Cahier${NB
   let BAR = Object.assign({}, LABO_BILAN.DEF);
   try { const x = JSON.parse(localStorage.getItem('labo.prof.bareme')) || {}; if (x.vMin == null) delete x.coef; /* ancien barème : coefficient 2 remplacé par 1,5 (15/11/2026) */ Object.assign(BAR, x); } catch (e) { }
   BAR.pTest = 0; /* plus de test de positionnement (06/12/2026) */
-  const garderBar = () => { try { localStorage.setItem('labo.prof.bareme', JSON.stringify(BAR)); } catch (e) { } };
+  const garderBar = () => { try { localStorage.setItem('labo.prof.bareme', JSON.stringify(BAR)); } catch (e) { } envoyerBaremes(); };
   /* note calculée sur tous les bilans de l'élève (liste du plus récent au plus ancien) : lots fusionnés, lots incohérents exclus */
   const noteDe = (cl, l) => LABO_BILAN.calcEleve(l, LABO_BILAN.nivClasse((CL.list.find(x => x.id === cl) || {}).nom), BAR);
   const exclusTxt = k => k && k.exclus.length ? ` · ${k.exclus.length} exclu${k.exclus.length > 1 ? 's' : ''}` : '';
@@ -3838,7 +4015,7 @@ ${sousOnglets('gestion')}
     const etatNav = perm === 'absent' ? 'Ce navigateur ne propose pas de notifications.' : perm === 'denied' ? 'Les notifications sont bloquées pour ce site dans les réglages du navigateur.' : perm === 'granted' ? 'Autorisées sur cet ordinateur.' : 'Le navigateur demandera ton autorisation.';
     cadre(`<div class="page-h"><h2>Gestion</h2><p>Les classes et les comptes des élèves, la sauvegarde des données et les réglages de l’espace professeur.</p></div>
 ${sousOnglets('gestion')}
-<p class="small muted p-ind">Les barèmes et les notifications sont enregistrés sur cet ordinateur${NB}; les réglages des flashcards et les items de la fiche d’aide à la relecture, sur le serveur pour tous les élèves.</p>
+<p class="small muted p-ind">Les notifications sont enregistrées sur cet ordinateur${NB}; les barèmes des notes (que les élèves retrouvent dans «${NB}Mes notes${NB}»), les réglages des flashcards et les items de la fiche d’aide à la relecture, sur le serveur pour tous les élèves.</p>
 <div class="card p-reg p-bareme"><h3>Barème de la note des ceintures</h3>
   <div class="p-row"><label class="p-check"><input type="checkbox" id="r-val"${REG.validees ? ' checked' : ''}> Ne compter que les ceintures validées</label></div>
   <p class="small muted">Chaque test de ceinture, réussi ou raté, est noté sur 20 d’après son score, arrondi au demi-point (6/10 donne 12, 10/10 donne 20). La note de la période est la moyenne de ces notes, au dixième. Les essais ratés sont notés depuis le 06/12/2026. La période se choisit en haut de la page Notes${NB}: par défaut, le trimestre en cours, avec les dates des trimestres réglées dans le Cahier de suivi.</p>
