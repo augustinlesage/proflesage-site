@@ -35813,8 +35813,9 @@ const LABO = (function () {
     const res = (s, c) => { const x = P.prog[skey(pid, s, c)]; return x ? ` <span class="ap-sc">${x.score}/${x.total}</span>` : ''; };
     return `<div class="page-h"><h2>Approfondissement</h2><p>Pour chaque étape du parcours, deux séries${NB}: une <b>consolidation</b> pour revoir la notion pas à pas, un <b>défi</b> pour aller plus loin. Les séries conseillées tiennent compte de ton diagnostic et de tes erreurs.</p></div>
     ${window.ATELIER ? ATELIER.carte('haut') : ''}
-    ${window.LECTURE ? LECTURE.carte() : ''}
-    ${window.FLUENCE ? FLUENCE.carte() : ''}${window.FABRIQUE ? FABRIQUE.carte() : ''}
+    ${(() => { /* trois tuiles sur une ligne (Augustin, 17/12/2026 : « pour gagner de la place ») */
+      const t = [window.LECTURE ? LECTURE.carte() : '', window.FLUENCE ? FLUENCE.carte() : '', window.FABRIQUE ? FABRIQUE.carte() : ''].filter(Boolean);
+      return t.length ? `<div class="lt-cartes">${t.join('')}</div>` : ''; })()}
     <div class="levels-row">${filtre}<span class="hint">${esc(p.titre)}</span></div>
     <section class="card ap-cons" aria-labelledby="ap-cons-h"><h3 id="ap-cons-h">Conseillé pour toi</h3>${conseil}</section>
     ${vueHTML(pid)}
