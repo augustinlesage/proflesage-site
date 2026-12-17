@@ -1505,6 +1505,9 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
 /* Espace entre la dernière ligne d'un en-tête de page et la bulle qui suit (Augustin, 17/12/2026 : « fais-le partout et retiens dans le style ») :
    20 px, sauf dans #vue et #p-vue qui espacent déjà leurs blocs (gap) ; la ligne « Mis à jour » du professeur reste collée à son titre */
 :not(#vue,#p-vue)>.page-h+:not(.p-maj){margin-top:20px}
+/* bulles des ateliers et ceintures de lecture : séparées, jamais collées (Augustin, 17/12/2026 : « Ajoute de l'espace entre les bulles ») */
+.lt-col-q{display:flex;flex-direction:column;gap:14px;min-width:0}
+.lt-col-q>.card{margin:0}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
