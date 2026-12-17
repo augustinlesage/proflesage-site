@@ -34287,7 +34287,7 @@ const LABO = (function () {
   ];
   /* « Mon espace personnel » (Augustin, 06/12/2026) : ouvert depuis le menu du prénom (serveur/sync.js), plus de barre sur l'accueil et les autres pages.
      Sur ces pages seulement, une barre segmentée (comme Aide) permet de passer de l'une à l'autre. */
-  const ESPACE = [['bilans', 'Mes bilans'], ['historique', 'Mon historique'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement'], ['lectures', 'Mes lectures']]; /* « Mes lectures » : emprunts à la bibliothèque de la classe (15/12/2026) */
+  const ESPACE = [['bilans', 'Mes bilans'], ['notes', 'Mes notes'], ['historique', 'Mon historique'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement'], ['lectures', 'Mes lectures']]; /* « Mes lectures » : emprunts à la bibliothèque de la classe (15/12/2026) */
   const espaceBar = h => `<div class="esp-bar"><span class="esp-titre">Mon espace personnel</span><nav class="fcp-bar" aria-label="Mon espace personnel">${ESPACE.map(([e, t]) => `<a href="#${e}"${h === e ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div>`;
   function rubriqueDe(h) {
     if (!h || h === 'accueil') return 'accueil';
@@ -34501,6 +34501,9 @@ const LABO = (function () {
   /* « Mon historique » (Augustin, 10/12/2026 : « dans l'espace personnel de l'élève ajoute aussi son historique ») : son journal, jour par jour ; rempli par serveur/sync.js */
   vues.historique = h => h === 'historique' ? `<div class="page-h"><h2>Mon historique</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Tout ce que tu as fait au Laboratoire, du plus récent au plus ancien, et les retours de ton professeur.</p></div>
     <div id="mon-hist"><p class="empty">Connecte-toi au Laboratoire pour voir ton historique.</p></div>` : null;
+  /* « Mes notes » (Augustin, 17/12/2026) : la note de chaque trimestre pour tout le travail et toutes les notes qui la justifient ; remplie par serveur/sync.js (serveur/notes.js) */
+  vues.notes = h => h === 'notes' ? `<div class="page-h"><h2>Mes notes</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Ta note de chaque trimestre pour tout ton travail au Laboratoire, et toutes les notes qui la composent.</p></div>
+    <div id="mes-notes"><p class="empty">Connecte-toi au Laboratoire pour voir tes notes.</p></div>` : null;
   vues.lectures = h => h === 'lectures' ? `<div class="page-h"><h2>Mes lectures</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Tous tes emprunts à la bibliothèque de la classe, avec leur date de retour.</p></div>
     <div id="mes-lect"><p class="empty">Connecte-toi au Laboratoire pour voir tes emprunts.</p></div>` : null;
   vues.comportement = h => h === 'comportement' ? `<div class="page-h"><h2>Mon comportement</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Tes alertes, ta note de vie de classe de chaque trimestre et tout ce qui a été noté en classe, jour par jour.</p></div>
@@ -39824,7 +39827,7 @@ ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q &
 <section class="card bl-sec"><h3>Ma progression</h3><p class="small muted">Chaque point est une série de flashcards (survol${NB}: lot et score)${NB}; la ligne suit la moyenne de tes trois dernières séries. Les séries faites trop vite ne comptent pas.</p>${courbe(a.valides)}</section>
 <section class="card bl-sec"><h3>Mon temps de travail</h3><p class="small muted">Minutes de travail par semaine (flashcards, étapes des parcours et approfondissement), sur les douze dernières semaines.</p>${histo(minSem, S12.map(d => 'semaine du ' + frD(d)), 'min', 'Minutes de travail par semaine')}</section>`;
   }
-  const ESP = [['bilans', 'Mes bilans'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement'], ['lectures', 'Mes lectures'], ['prof', 'Suivi du professeur']];
+  const ESP = [['bilans', 'Mes bilans'], ['notes', 'Mes notes'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement'], ['lectures', 'Mes lectures'], ['prof', 'Suivi du professeur']];
   let ESPSEL = 'bilans'; try { const v = localStorage.getItem('labo.prof.esp'); if (ESP.some(x => x[0] === v)) ESPSEL = v; } catch (x) { }
   const COULB = { blanche: 'var(--b-blanche)', jaune: 'var(--b-jaune)', orange: 'var(--b-orange)', verte: 'var(--b-verte)', bleue: 'var(--b-bleue)', marron: 'var(--b-marron)', noire: 'var(--b-noire)', expert: 'var(--b-noire)' };
   async function eleve(ctx, id, sous) {
@@ -39842,6 +39845,7 @@ ${ESPSEL === 'prof' ? '' : '<p class="small muted p-esp-note">Ce que l’élève
     else if (ESPSEL === 'erreurs') corps = `<div class="p-vue-el" id="tb-relec-z"><p class="small muted">Chargement…</p></div>`;
     else if (ESPSEL === 'badges' || ESPSEL === 'comportement' || ESPSEL === 'lectures') corps = `<div class="p-vue-el" id="tb-esp-z"><p class="small muted">Chargement…</p></div>`;
     else if (ESPSEL === 'passeport') corps = `<div class="p-vue-el">${passeport(a, id)}</div>`;
+    else if (ESPSEL === 'notes') corps = x.etat && typeof LABO_NOTES !== 'undefined' && ctx.notesReg ? `<div class="p-vue-el mes-notes" id="tb-notes-z"></div>` : vide(e);
     else corps = suivi(ctx, c, e, a, x, noms);
     ctx.cadre(bar + tete + corps);
     if (typeof LABO_MB !== 'undefined') LABO_MB.lier(document.body);
@@ -39849,6 +39853,9 @@ ${ESPSEL === 'prof' ? '' : '<p class="small muted p-esp-note">Ce que l’élève
     if (ESPSEL === 'erreurs') relecProf(ctx, c, e);
     if (ESPSEL === 'badges' || ESPSEL === 'comportement') espaceDistant(ctx, c, e, ESPSEL);
     if (ESPSEL === 'lectures') lecturesProf(ctx, c, e);
+    /* « Mes notes » (17/12/2026) : mêmes calculs que chez l'élève (notes.js), avec les trimestres et les barèmes de l'espace professeur */
+    const zn = document.getElementById('tb-notes-z');
+    if (zn) LABO_NOTES.monter(zn, Object.assign({ etat: x.etat, gammes: x.gammes || {}, classe: c.nom }, ctx.notesReg()), { prof: true });
   }
   const vide = e => `<p class="card small muted">${esc(e.prenom)} ne s’est pas encore connecté au Laboratoire.</p>`;
   /* « Mon passeport » : les ceintures réussies, comme ceintures.js vuePasseport() */
@@ -40587,6 +40594,569 @@ ${lien ? '<p class="small"><a href="/#p-lecture-bibliotheque-de-la-classe">Voir 
 
 ;
 /* ====================================================================
+   Bilans des flashcards : note + PDF (une page de synthèse pour le professeur, puis une fiche par élève).
+   Demandes d'Augustin (15/11/2026).
+   - Tous les bilans reçus d'un élève sont fusionnés (pour chaque lot, le résultat le plus récent) ;
+     le bilan précédent sert à mesurer l'évolution.
+   - Critères : temps de travail (rapporté à une séance de 45 min), performance globale
+     (coefficient 1,5 pour les lots à correction vérifiée, clic ou écrit), cohérence des lots choisis, test de positionnement fait.
+   - Lots incohérents (faits trop vite, chiffres impossibles) : exclus du calcul, barrés avec une icône danger.
+   - La fiche élève s'adresse à l'élève (« tu ») : pas de « note proposée », conseils pour le prochain entrainement.
+   ==================================================================== */
+const LABO_BILAN = (function () {
+  const NB = ' ';
+  const DEF = { cible: 45, pTemps: 5, pPerf: 8, pCoh: 4, pTest: 3, coef: 1.5, vMin: 2 };
+  const ORDRE = ['6', '5', '4', '3']; /* du plus simple au plus avancé */
+  const nivClasse = nom => { const m = /([3456])/.exec(nom || ''); return m ? m[1] : ''; };
+  const rang = n => ORDRE.indexOf(String(n));
+  const duree = sec => { if (sec == null || sec === '') return ''; sec = Math.round(+sec); if (sec < 60) return sec + NB + 's'; const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), x = sec % 60;
+    return h ? `${h}${NB}h${NB}${String(m).padStart(2, '0')}` : `${m}${NB}min${x ? NB + String(x).padStart(2, '0') : ''}`; };
+  const dureeCourt = sec => sec == null || sec === '' ? '' : +sec < 60 ? duree(sec) : +sec >= 3600 ? duree(sec) : Math.round(+sec / 60) + NB + 'min';
+  const niveaux = n => { const r = (n || []).map(x => rang(x)).filter(x => x >= 0).sort(); if (!r.length) return '';
+    const suite = r.every((x, i) => !i || x === r[i - 1] + 1); return r.length > 2 && suite ? ORDRE[r[0]] + 'ᵉ–' + ORDRE[r[r.length - 1]] + 'ᵉ' : r.map(x => ORDRE[x] + 'ᵉ').join(' '); };
+  const virgule = (x, d = 1) => String(Math.round(x * 10 ** d) / 10 ** d).replace('.', ',');
+  const signe = x => (x > 0 ? '+' : x < 0 ? '−' : '') + virgule(Math.abs(x));
+  const jour = s => { const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(s || ''); return m ? +m[3] * 1e4 + +m[2] * 100 + +m[1] : 0; };
+  const guill = s => `«${NB}${s}${NB}»`;
+  const MODES = { clic: 'vérifiée (clic)', ecrit: 'vérifiée (écrit)', honneur: 'sur l’honneur' };
+  const STN = { solide: 'solide', consolider: 'à consolider', travailler: 'à travailler' };
+  const valide = l => l.mode ? l.mode !== 'honneur' : null; /* null : bilan ancien, mode inconnu */
+  const tempsLot = l => l.tot != null ? +l.tot : l.sec != null ? +l.sec : 0;
+  const mx = (...v) => { v = v.filter(x => x != null && x !== '' && !isNaN(+x)).map(Number); return v.length ? Math.max(...v) : null; };
+
+  /* ---------- Fusion de tous les bilans d'un élève (liste du plus récent au plus ancien) ---------- */
+  function fusion(liste) {
+    liste = (liste || []).filter(x => x && x.bilan);
+    if (!liste.length) return null;
+    const dernier = liste[0].bilan, lots = new Map();
+    for (const x of liste.slice().reverse()) for (const l of x.bilan.lots || []) {
+      if (!l || !l.id || !l.n) continue;
+      const a = lots.get(l.id);
+      if (!a) { lots.set(l.id, Object.assign({}, l)); continue; }
+      const n = jour(l.date) >= jour(a.date) ? Object.assign({}, l) : Object.assign({}, a);
+      n.tot = mx(a.tot, l.tot); n.nb = mx(a.nb, l.nb); n.best = mx(a.best, l.best, a.pct, l.pct); /* totaux par appareil : on garde le plus grand */
+      lots.set(l.id, n);
+    }
+    let test = null; /* le test le plus récent */
+    for (const x of liste) { const t = x.bilan.test; if (t && t.doms && (!test || jour(t.date) > jour(test.date))) test = t; }
+    return Object.assign({}, dernier, { lots: [...lots.values()], test, nbBilans: liste.length, premier: liste[liste.length - 1].recu, dernierRecu: liste[0].recu });
+  }
+
+  /* ---------- Lots incohérents ---------- */
+  function suspect(l, R) {
+    const ok = +l.ok, n = +l.n;
+    if (!(n > 0) || ok < 0 || ok > n || (l.pct != null && Math.abs(+l.pct - Math.round(ok / n * 100)) > 1)) return 'résultats impossibles';
+    if (l.sec != null && +l.sec >= 0) {
+      const v = +l.sec / n, min = Math.max(0.5, +R.vMin || 2) * (l.mode === 'ecrit' ? 2 : 1);
+      if (v < min) return `fait trop vite (${virgule(v)}${NB}s par carte)`;
+    }
+    if (l.tot != null && l.sec != null && +l.tot + 1 < +l.sec) return 'temps incohérent';
+    return '';
+  }
+
+  /* ---------- Calcul ---------- */
+  function calc(B, niv, R) {
+    R = Object.assign({}, DEF, R || {});
+    B = B || {};
+    const tous = (B.lots || []).filter(l => l && l.n);
+    const exclus = [], lots = [];
+    for (const l of tous) { const r = suspect(l, R); if (r) exclus.push(Object.assign({}, l, { raison: r })); else lots.push(l); }
+    const T = lots.reduce((a, l) => a + tempsLot(l), 0);
+    const tempsMesure = lots.some(l => l.tot != null || l.sec != null);
+    const temps = Math.min(1, T / (Math.max(1, +R.cible) * 60));
+    /* performance : moyenne des réussites, pondérée par le nombre de cartes et la correction */
+    let sw = 0, sp = 0;
+    for (const l of lots) { const w = (+l.n || 1) * (valide(l) ? Math.max(1, +R.coef) : 1); sw += w; sp += w * (+l.pct || 0); }
+    const perf = sw ? sp / sw / 100 : 0;
+    const brut = lots.length ? Math.round(lots.reduce((a, l) => a + (+l.pct || 0), 0) / lots.length) : null;
+    /* cohérence : lots du niveau de la classe ou conseillés par le test, et lots conseillés réellement travaillés */
+    const reco = new Map();
+    const t = B.test;
+    if (t && t.doms) for (const d of Object.values(t.doms)) for (const x of d.decks || []) if (!reco.has(x.id)) reco.set(x.id, x.nom);
+    const faits = new Set(lots.map(l => l.id));
+    const cohLot = l => {
+      if (reco.has(l.id)) return 1;
+      if (!niv || !l.niv || !l.niv.length) return 0.75;
+      if (l.niv.includes(niv)) return 1;
+      if (l.niv.some(n => rang(n) > rang(niv))) return 0.7; /* plus avancé que la classe */
+      return 0.5; /* seulement des niveaux inférieurs, sans conseil du test */
+    };
+    let cw = 0, cs = 0;
+    for (const l of lots) { const w = Math.max(30, tempsLot(l) || 60); cw += w; cs += w * cohLot(l); }
+    const moyCoh = cw ? cs / cw : 0;
+    const recoFaits = [...reco.keys()].filter(id => faits.has(id));
+    const couverture = reco.size ? Math.min(1, recoFaits.length / Math.min(3, reco.size)) : null;
+    const coh = !lots.length ? 0 : couverture == null ? moyCoh : 0.7 * moyCoh + 0.3 * couverture;
+    const test = t && t.doms ? 1 : 0;
+    const parts = { temps, perf, coh, test };
+    const max = { temps: +R.pTemps || 0, perf: +R.pPerf || 0, coh: +R.pCoh || 0, test: +R.pTest || 0 };
+    const sMax = max.temps + max.perf + max.coh + max.test || 1;
+    const pts = Object.fromEntries(Object.keys(max).map(k => [k, max[k] * parts[k] * 20 / sMax]));
+    const note = Math.round((pts.temps + pts.perf + pts.coh + pts.test) * 2) / 2;
+    const parValide = lots.filter(l => valide(l)).length, parHonneur = lots.filter(l => valide(l) === false).length;
+    const k = { note, pts, parts, max: Object.fromEntries(Object.keys(max).map(k => [k, max[k] * 20 / sMax])), T, tempsMesure, lots, exclus, brut, perf, temps,
+      cartes: lots.reduce((a, l) => a + (+l.n || 0), 0), reco, recoFaits, faits, recoManquants: [...reco.entries()].filter(([id]) => !faits.has(id)).map(([, nom]) => nom),
+      parValide, parHonneur, cohLot, R, niv, B };
+    k.conseils = conseils(k);
+    return k;
+  }
+  /* note à partir de la liste des bilans d'un élève (du plus récent au plus ancien), avec le bilan précédent pour l'évolution */
+  function calcEleve(liste, niv, R) {
+    const B = fusion(liste); if (!B) return null;
+    const k = calc(B, niv, R);
+    const avant = liste.length > 1 ? calc(fusion(liste.slice(1)), niv, R) : null;
+    if (avant) { k.avant = avant; k.evol = evolution(k, avant, liste[1].recu); }
+    k.conseils = conseils(k);
+    return k;
+  }
+  function evolution(k, a, date) {
+    const A = new Map(a.lots.map(l => [l.id, l]));
+    const nouveaux = k.lots.filter(l => !A.has(l.id));
+    const changes = k.lots.filter(l => A.has(l.id) && (A.get(l.id).date !== l.date || A.get(l.id).nb !== l.nb)).map(l => ({ l, avant: A.get(l.id).pct, apres: l.pct }));
+    return { date, dNote: k.note - a.note, noteAvant: a.note, dT: Math.max(0, k.T - a.T), nouveaux, progres: changes.filter(x => x.apres > x.avant).sort((p, q) => (q.apres - q.avant) - (p.apres - p.avant)),
+      baisses: changes.filter(x => x.apres < x.avant), stables: changes.filter(x => x.apres === x.avant) };
+  }
+
+  /* ---------- Conseils pour le prochain entrainement (adressés à l'élève) ---------- */
+  function conseils(k) {
+    const { lots, exclus, R, niv, B } = k, prog = [], att = [];
+    const minLot = l => Math.max(3, Math.round((l.sec != null && +l.sec > 0 ? +l.sec : (+l.n || 20) * 8) / 60));
+    const deja = new Set();
+    const ajoute = (titre, detail, min, id) => { if (id && deja.has(id)) return; if (id) deja.add(id); prog.push({ titre, detail, min }); };
+    /* plus de test de positionnement dans le Labo (06/12/2026) : le diagnostic se fait au début des parcours */
+    for (const l of exclus) ajoute(`Refais ${guill(l.nom)} calmement`, 'Il n’a pas été compté : prends le temps de lire chaque carte avant de répondre.', minLot(l), l.id);
+    for (const l of lots.filter(l => l.pct < 60).sort((a, b) => a.pct - b.pct))
+      ajoute(`Reprends ${guill(l.nom)}`, `${l.pct}${NB}% la dernière fois. Refais-le en entier, puis seulement les cartes ratées${l.mode === 'honneur' ? ', en choisissant la réponse ou en l’écrivant si le lot le propose' : ''}.`, minLot(l), l.id);
+    for (const [id, nom] of k.reco) if (!k.faits.has(id)) ajoute(`Commence ${guill(nom)}`, 'Ce lot t’est conseillé par ton test de positionnement.', 8, id);
+    for (const l of lots.filter(l => l.pct >= 60 && l.pct < 80).sort((a, b) => a.pct - b.pct))
+      ajoute(`Encore une série de ${guill(l.nom)}`, `${l.pct}${NB}% : il te manque peu pour atteindre 80${NB}%.`, minLot(l), l.id);
+    for (const l of lots.filter(l => valide(l) === false && l.pct >= 80))
+      ajoute(`Vérifie ${guill(l.nom)} sans retourner la carte`, 'Choisis la réponse ou écris-la (si le lot le propose) : ta réussite comptera davantage.', minLot(l), l.id);
+    if (B.test && B.test.doms) {
+      const aTravailler = Object.values(B.test.doms).some(d => d.status !== 'solide');
+      const recoReussis = lots.filter(l => k.reco.has(l.id) && l.pct >= 80);
+      if (aTravailler && recoReussis.length && recoReussis.length >= Math.min(2, k.reco.size)) ajoute('Refais le test de positionnement', 'Tu as réussi des lots conseillés : le test mesurera tes progrès.', 10, 'test');
+    }
+    if (!prog.length) {
+      if (niv && lots.length) ajoute(`Essaie des lots plus difficiles`, `Tu réussis tes lots : choisis-en de nouveaux de la ${niv}ᵉ ou d’un niveau au-dessus.`, 15);
+      ajoute('Passe une ceinture au Laboratoire', 'Elle validera ce que tu sais.', 15);
+    }
+    if (lots.length && niv) { const reste = Math.round(+R.cible - prog.reduce((a, p) => a + p.min, 0)); if (reste >= 10 && prog.length < 5) ajoute(`Découvre un nouveau lot de la ${niv}ᵉ`, 'Choisis un lot que tu n’as pas encore fait, de préférence avec des réponses à choisir ou à écrire.', Math.min(15, reste)); }
+    /* programme limité à la séance de référence */
+    let tot = 0; const P = [];
+    for (const p of prog) { if (P.length >= 5 || (P.length >= 2 && tot + p.min > +R.cible * 1.15)) break; P.push(p); tot += p.min; }
+    /* points d'attention */
+    if (!lots.length && !exclus.length) att.push('Aucun lot terminé pendant la période : va jusqu’au bout d’une série.');
+    if (exclus.length && !lots.length) att.push(`${exclus.length} lot${exclus.length > 1 ? 's n’ont' : ' n’a'} pas été compté${exclus.length > 1 ? 's' : ''}, car ${exclus.length > 1 ? 'ils ont été faits' : 'il a été fait'} trop vite ou ${exclus.length > 1 ? 'leurs' : 'ses'} chiffres sont impossibles.`);
+    if (k.tempsMesure && lots.length && k.temps < 1) {
+      const reste = Math.max(5, Math.round(+R.cible - k.T / 60));
+      att.push(`Tu as travaillé ${duree(k.T)} sur les ${R.cible}${NB}min attendues. Il te reste environ ${reste}${NB}min : mieux vaut plusieurs courtes séances (15${NB}min) qu’une longue.`);
+    }
+    if (k.parHonneur >= 2 && k.parHonneur >= lots.length / 2)
+      att.push(`La plupart de tes lots sont faits « sur l’honneur » (tu retournes la carte). Ceux où tu choisis ou écris la réponse comptent ${virgule(+R.coef)} fois plus.`);
+    if (niv) {
+      const dessous = lots.filter(l => l.niv && l.niv.length && l.niv.every(n => rang(n) < rang(niv)) && !k.reco.has(l.id));
+      if (dessous.length >= Math.max(2, lots.length / 2)) att.push(`Beaucoup de tes lots sont d’un niveau inférieur : choisis surtout des lots de la ${niv}ᵉ.`);
+    }
+    return { programme: P, minutes: tot, attention: att };
+  }
+
+  /* ---------- PDF ---------- */
+  const C = { ink: [45, 52, 74], muted: [100, 107, 124], faint: [150, 156, 170], line: [218, 222, 232], soft: [240, 242, 247], tint: [232, 236, 245],
+    ok: [46, 125, 79], mid: [204, 150, 30], ko: [178, 74, 68], acc: [55, 62, 96], blanc: [255, 255, 255] };
+  const couleurPct = p => p >= 80 ? C.ok : p >= 60 ? C.mid : C.ko;
+  function nouveauDoc() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+    const F = window.LABO_POLICES || {};
+    if (F.r) {
+      doc.addFileToVFS('ss-r.ttf', F.r); doc.addFont('ss-r.ttf', 'SS', 'normal');
+      doc.addFileToVFS('ss-b.ttf', F.b); doc.addFont('ss-b.ttf', 'SS', 'bold');
+      doc.addFileToVFS('ss-i.ttf', F.i); doc.addFont('ss-i.ttf', 'SS', 'italic');
+    }
+    doc.__f = F.r ? 'SS' : 'helvetica';
+    return doc;
+  }
+  const W = 210, M = 16, X2 = W - M, BAS = 276;
+  function police(doc, style, taille, coul) { doc.setFont(doc.__f, style || 'normal'); doc.setFontSize(taille || 10); doc.setTextColor(...(coul || C.ink)); }
+  /* icône danger : triangle rouge avec « ! » ; (x, y) = coin bas gauche */
+  function danger(doc, x, y, s = 3.4) {
+    doc.setFillColor(...C.ko); doc.triangle(x, y, x + s, y, x + s / 2, y - s * 0.9, 'F');
+    police(doc, 'bold', s * 2.1, C.blanc); doc.text('!', x + s / 2, y - 0.35, { align: 'center' });
+  }
+  function surtitre(doc, txt) {
+    doc.setFillColor(...C.acc); doc.rect(0, 0, W, 3, 'F');
+    police(doc, 'bold', 7.5, C.muted); doc.setCharSpace(0.35); doc.text(txt.toUpperCase(), M, 11); doc.setCharSpace(0);
+  }
+  function entete(doc, titre, sous, sur) {
+    surtitre(doc, sur || 'Laboratoire de la langue · Bilan des flashcards');
+    police(doc, 'bold', 19); doc.text(titre, M, 20.5);
+    if (sous) { police(doc, 'normal', 9.5, C.muted); doc.text(sous, M, 26.5); }
+    return 33;
+  }
+  function pied(doc, txt, n) {
+    doc.setDrawColor(...C.line); doc.setLineWidth(0.3); doc.line(M, 284, X2, 284);
+    police(doc, 'normal', 7.8, C.faint);
+    doc.text(txt, M, 289); doc.text(String(n), X2, 289, { align: 'right' });
+  }
+  function sectionTitre(doc, y, t, droite) {
+    doc.setFillColor(...C.acc); doc.rect(M, y - 3.7, 1.1, 4.6, 'F');
+    police(doc, 'bold', 11.5); doc.text(t, M + 3.2, y);
+    if (droite) { police(doc, 'normal', 8.4, C.muted); doc.text(droite, X2, y, { align: 'right' }); }
+    return y + 5.5;
+  }
+  function couper(doc, s, w) { s = String(s); while (s.length > 1 && doc.getTextWidth(s) > w) s = s.slice(0, -2) + '…'; return s; }
+  /* tableau : cols = [{t, w, align}], lignes = [[cellules]] (ligne.exclu = barrée) ; renvoie y ; change de page si besoin */
+  function tableau(doc, y, cols, lignes, opts = {}) {
+    const h = opts.h || 5.9, suite = opts.suite || (() => 20);
+    const tete = yy => {
+      doc.setFillColor(...C.soft); doc.rect(M, yy - 4.3, X2 - M, h, 'F');
+      police(doc, 'bold', 7.8, C.muted);
+      let x = M; for (const c of cols) { doc.text(c.t, c.align === 'right' ? x + c.w - 1.6 : x + 1.6, yy, { align: c.align === 'right' ? 'right' : 'left' }); x += c.w; }
+      return yy + h;
+    };
+    y = tete(y);
+    for (const L of lignes) {
+      if (y > BAS) { doc.addPage(); y = tete(suite(doc)); }
+      let x = M; const ex = !!L.exclu;
+      cols.forEach((c, i) => {
+        const v = L[i];
+        if (v && typeof v === 'object' && v.barre != null) { /* petite barre de réussite */
+          const bw = c.w - 14, p = Math.max(0, Math.min(100, v.barre));
+          doc.setFillColor(...C.soft); doc.roundedRect(x + 1.6, y - 3.3, bw, 2.4, 1.2, 1.2, 'F');
+          if (p > 0) { doc.setFillColor(...(ex ? C.faint : couleurPct(p))); doc.roundedRect(x + 1.6, y - 3.3, Math.max(2.4, bw * p / 100), 2.4, 1.2, 1.2, 'F'); }
+          police(doc, 'bold', 8.4, ex ? C.faint : C.ink); doc.text(p + NB + '%', x + c.w - 1.6, y - 1, { align: 'right' });
+        } else {
+          let dx = 0;
+          if (v && typeof v === 'object' && v.danger) { danger(doc, x + 1.6, y - 0.6, 3.3); dx = 4.6; }
+          police(doc, (v && v.gras) ? 'bold' : 'normal', 8.4, ex ? C.faint : v && v.coul ? v.coul : C.ink);
+          const s = couper(doc, v && typeof v === 'object' ? (v.t == null ? '' : v.t) : v == null ? '' : v, c.w - 3.2 - dx);
+          doc.text(s, c.align === 'right' ? x + c.w - 1.6 : x + 1.6 + dx, y - 1, { align: c.align === 'right' ? 'right' : 'left' });
+        }
+        x += c.w;
+      });
+      if (ex) { doc.setDrawColor(...C.ko); doc.setLineWidth(0.3); doc.line(M + 6.2, y - 2.1, X2 - 1.5, y - 2.1); }
+      doc.setDrawColor(...C.line); doc.setLineWidth(0.2); doc.line(M, y + 1.3, X2, y + 1.3);
+      y += h;
+    }
+    return y + 1.5;
+  }
+  function paragraphe(doc, y, txt, opts = {}) {
+    const st = () => police(doc, opts.style || 'normal', opts.taille || 9.3, opts.coul);
+    st();
+    const x0 = (opts.x || M) + (opts.retrait || 0);
+    const lignes = doc.splitTextToSize(txt, (opts.w || X2 - (opts.x || M)) - (opts.retrait || 0));
+    for (const l of lignes) { if (y > 280) { doc.addPage(); y = opts.suite ? opts.suite(doc) : 20; st(); } doc.text(l, x0, y); y += (opts.taille || 9.3) * 0.44; }
+    return y;
+  }
+  const baremeTxt = R => `Barème : temps ${virgule(R.pTemps)}, performance ${virgule(R.pPerf)}, cohérence ${virgule(R.pCoh)}${+R.pTest ? ', test de positionnement ' + virgule(R.pTest) : ''} (ramené sur 20) · séance de référence ${R.cible}${NB}min · coefficient ${virgule(R.coef)} pour les lots à correction vérifiée · lots exclus sous ${virgule(R.vMin)}${NB}s par carte (le double en réponse écrite).`;
+
+  function pageEleve(doc, classe, e, k) {
+    const B = k.B, titre = e.prenom, suiteT = d => entete(d, `${e.prenom} (suite)`, classe.nom);
+    const sous = `${classe.nom} · lots de flashcards travaillés, dernier le ${B.dernierRecuFr}`;
+    let y = entete(doc, titre, sous);
+    /* bandeau : note + 4 critères avec barres */
+    const hB = 28, xN = M, wN = 42;
+    doc.setFillColor(...C.acc); doc.roundedRect(xN, y, wN, hB, 2.5, 2.5, 'F');
+    police(doc, 'normal', 8.5, [205, 210, 228]); doc.text('Note', xN + wN / 2, y + 7, { align: 'center' });
+    police(doc, 'bold', 25, C.blanc); doc.text(virgule(k.note), xN + wN / 2, y + 18, { align: 'center' });
+    police(doc, 'normal', 9.5, [205, 210, 228]); doc.text('sur 20', xN + wN / 2, y + 23.8, { align: 'center' });
+    if (k.evol) {
+      const d = k.evol.dNote;
+      police(doc, 'bold', 7.5, d > 0 ? C.ok : d < 0 ? C.ko : C.muted); doc.text(d ? `${signe(d)} depuis le ${k.evol.dateFr}` : `stable depuis le ${k.evol.dateFr}`, xN + wN / 2, y + hB + 4, { align: 'center' });
+    }
+    doc.setFillColor(...C.soft); doc.roundedRect(xN + wN + 3, y, X2 - xN - wN - 3, hB, 2.5, 2.5, 'F');
+    const crit = [['Temps de travail', 'temps', k.tempsMesure ? `${duree(k.T)} sur ${k.R.cible}${NB}min` : k.lots.length ? 'non mesuré' : 'aucun lot compté'],
+      ['Réussite', 'perf', k.lots.length ? `${Math.round(k.perf * 100)}${NB}% (lots vérifiés ×${virgule(k.R.coef)})` : '–'],
+      ['Choix des lots', 'coh', k.reco.size ? `${k.recoFaits.length} lot${k.recoFaits.length > 1 ? 's' : ''} conseillé${k.recoFaits.length > 1 ? 's' : ''} sur ${k.reco.size}` : 'niveau des lots'],
+      ...(k.max.test ? [['Test de positionnement', 'test', k.parts.test ? 'fait' : 'pas encore fait']] : [])];
+    const x0 = xN + wN + 8, cwc = (X2 - x0 - 4) / 2;
+    crit.forEach(([lbl, id, det], i) => {
+      const cx = x0 + (i % 2) * cwc, cy = y + 6.5 + Math.floor(i / 2) * 12.5, bw = cwc - 8, p = k.max[id] ? k.pts[id] / k.max[id] : 0;
+      police(doc, 'bold', 8.8); doc.text(lbl, cx, cy);
+      police(doc, 'bold', 8.8); doc.text(`${virgule(k.pts[id])} / ${virgule(k.max[id])}`, cx + bw, cy, { align: 'right' });
+      doc.setFillColor(...C.line); doc.roundedRect(cx, cy + 1.6, bw, 1.8, 0.9, 0.9, 'F');
+      if (p > 0) { doc.setFillColor(...couleurPct(p * 100)); doc.roundedRect(cx, cy + 1.6, Math.max(1.8, bw * p), 1.8, 0.9, 0.9, 'F'); }
+      police(doc, 'normal', 7.6, C.muted); doc.text(couper(doc, det, bw), cx, cy + 6.6);
+    });
+    y += hB + (k.evol ? 10 : 8);
+    /* chiffres clés */
+    const series = k.lots.reduce((a, l) => a + (+l.n || 0) * (+l.nb || 1), 0);
+    const cles = [['Lots comptés', String(k.lots.length)], ['Cartes', String(k.cartes)], ['Réussite moyenne', k.brut == null ? '–' : k.brut + NB + '%'], ['Temps total', k.tempsMesure ? duree(k.T) : '–'],
+      ['Temps par carte', k.tempsMesure && series ? duree(k.T / series) : '–'], ['Réponses vérifiées', k.parValide + k.parHonneur ? `${k.parValide} lot${k.parValide > 1 ? 's' : ''} sur ${k.lots.length}` : '–']];
+    const cw = (X2 - M) / cles.length;
+    cles.forEach(([a, b], i) => {
+      const x = M + i * cw; if (i) { doc.setDrawColor(...C.line); doc.setLineWidth(0.3); doc.line(x - 2, y - 3, x - 2, y + 6); }
+      police(doc, 'normal', 7.4, C.muted); doc.text(a, x, y); police(doc, 'bold', 11.5); doc.text(b, x, y + 5.3);
+    });
+    y += 14;
+    /* évolution depuis le bilan précédent */
+    if (k.evol) {
+      const v = k.evol, items = [];
+      items.push(['Temps de travail en plus', v.dT ? duree(v.dT) : 'aucun']);
+      if (v.nouveaux.length) items.push([`Nouveau${v.nouveaux.length > 1 ? 'x' : ''} lot${v.nouveaux.length > 1 ? 's' : ''}`, v.nouveaux.map(l => l.nom).join(', ')]);
+      if (v.progres.length) items.push(['En progrès', v.progres.map(x => `${x.l.nom} (${x.avant} → ${x.apres}${NB}%)`).join(', ')]);
+      if (v.baisses.length) items.push(['En baisse', v.baisses.map(x => `${x.l.nom} (${x.avant} → ${x.apres}${NB}%)`).join(', ')]);
+      if (!v.nouveaux.length && !v.progres.length && !v.baisses.length) items.push(['Lots', 'aucun nouveau résultat depuis ce bilan']);
+      y = sectionTitre(doc, y, `Depuis ton bilan du ${v.dateFr}`, `note : ${virgule(v.noteAvant)} → ${virgule(k.note)}`);
+      for (const [a, b] of items) {
+        police(doc, 'bold', 8.8, C.muted); doc.text(a, M + 3.2, y);
+        y = paragraphe(doc, y, b, { x: M + 45, taille: 8.8, suite: suiteT }) + 1;
+      }
+      y += 3;
+    }
+    /* positionnement */
+    const t = B.test;
+    if (t && t.doms) {
+      y = sectionTitre(doc, y, 'Test de positionnement', `fait le ${t.date || '?'}${t.cls ? ' en ' + t.cls + 'ᵉ' : ''}`);
+      y = tableau(doc, y + 1, [{ t: 'Domaine', w: 44 }, { t: 'Résultat', w: 28 }, { t: 'Bonnes réponses', w: 26, align: 'right' }, { t: 'Lots conseillés', w: X2 - M - 98 }],
+        Object.values(t.doms).map(d => [d.label, { t: STN[d.status] || d.status, gras: true, coul: d.status === 'solide' ? C.ok : d.status === 'travailler' ? C.ko : C.mid }, `${d.ok}/${d.n}`, (d.decks || []).map(x => x.nom).join(', ')]), { suite: suiteT });
+      y += 3;
+    }
+    /* lots */
+    if (y > BAS - 20) { doc.addPage(); y = suiteT(doc); }
+    y = sectionTitre(doc, y, 'Lots travaillés', B.nbBilans > 1 ? 'tous tes bilans réunis : le résultat le plus récent de chaque lot' : '');
+    if (k.lots.length || k.exclus.length) {
+      const L = k.lots.slice().sort((a, b) => b.pct - a.pct).map(l => [{ t: l.nom, gras: true }, niveaux(l.niv), MODES[l.mode] || 'non enregistrée', { barre: l.pct }, l.best != null ? l.best + NB + '%' : '', l.nb || '', dureeCourt(l.sec), dureeCourt(l.tot), l.date || '']);
+      for (const l of k.exclus) { const r = [{ t: l.nom, gras: true, danger: true }, niveaux(l.niv), MODES[l.mode] || 'non enregistrée', { barre: Math.max(0, Math.min(100, +l.pct || 0)) }, l.best != null ? l.best + NB + '%' : '', l.nb || '', dureeCourt(l.sec), dureeCourt(l.tot), l.date || '']; r.exclu = true; L.push(r); }
+      y = tableau(doc, y + 1, [{ t: 'Lot', w: 45 }, { t: 'Niveau', w: 13 }, { t: 'Correction', w: 23 }, { t: 'Dernière série', w: 30 }, { t: 'Meilleur', w: 13, align: 'right' }, { t: 'Séries', w: 10, align: 'right' }, { t: 'Durée', w: 12, align: 'right' }, { t: 'Total', w: 14, align: 'right' }, { t: 'Le', w: X2 - M - 160, align: 'right' }],
+        L, { suite: suiteT });
+      for (const l of k.exclus) {
+        if (y > 280) { doc.addPage(); y = suiteT(doc); }
+        danger(doc, M, y + 0.4, 3); y = paragraphe(doc, y, `${l.nom}${NB}: non compté, ${l.raison}.`, { retrait: 4.4, taille: 8.4, coul: C.ko, suite: suiteT }) + 0.6;
+      }
+      police(doc, 'italic', 7.3, C.muted);
+      y = paragraphe(doc, y + 0.6, `Dernière série : cartes sues du premier coup · vérifiée : l’appli a contrôlé ta réponse · sur l’honneur : tu as dit ${guill('Je savais')}.`, { style: 'italic', taille: 7.3, coul: C.muted, suite: suiteT }) + 5.5;
+    } else { y = paragraphe(doc, y, 'Aucun lot terminé.', { coul: C.muted }) + 3; }
+    /* conseils */
+    const cs = k.conseils;
+    const hP = cs.programme.reduce((a, p) => a + 4.4 + Math.ceil(doc.splitTextToSize(p.detail, X2 - M - 34).length) * 3.9 + 2.2, 0) + 12;
+    if (y + Math.min(hP, 90) > 282) { doc.addPage(); y = suiteT(doc); }
+    y = sectionTitre(doc, y, 'Pour ton prochain entrainement', cs.minutes ? `environ ${cs.minutes}${NB}min` : '');
+    y -= 2.5; const y0 = y; y += 8; /* titre collé au cadre, plus d'air au-dessus du titre */
+    cs.programme.forEach((p, i) => {
+      if (y > 278) { doc.addPage(); y = suiteT(doc) + 4; }
+      doc.setFillColor(...C.acc); doc.circle(M + 6.5, y - 1.2, 2.5, 'F');
+      police(doc, 'bold', 8.4, C.blanc); doc.text(String(i + 1), M + 6.5, y - 0.1, { align: 'center' });
+      police(doc, 'bold', 9.4); doc.text(couper(doc, p.titre, X2 - M - 40), M + 11.5, y);
+      police(doc, 'normal', 8.4, C.muted); doc.text(`${p.min}${NB}min`, X2 - 4, y, { align: 'right' });
+      y = paragraphe(doc, y + 4, p.detail, { x: M + 11.5, w: X2 - M - 15, taille: 8.6, coul: C.muted, suite: suiteT }) + 2.2;
+    });
+    y = y - 2.2 - 8.6 * 0.44 + 5.2; /* même marge en bas qu'en haut (environ 4,5 mm) */
+    if (y > y0 && y - y0 < 120) { doc.setDrawColor(150, 157, 182); doc.setLineWidth(0.6); doc.roundedRect(M, y0, X2 - M, y - y0, 2.5, 2.5, 'S'); }
+    if (cs.attention.length) {
+      y += 9;
+      if (y > 270) { doc.addPage(); y = suiteT(doc); }
+      police(doc, 'bold', 9.4); doc.text('À savoir', M, y); y += 4.6;
+      for (const a of cs.attention) {
+        if (y > 280) { doc.addPage(); y = suiteT(doc); }
+        doc.setFillColor(...C.acc); doc.circle(M + 1.3, y - 1.1, 0.75, 'F');
+        y = paragraphe(doc, y, a, { retrait: 4, taille: 8.9, suite: suiteT }) + 1.3;
+      }
+    }
+  }
+
+  function pdf(classe, M_, R, nomFichier, fr) {
+    R = Object.assign({}, DEF, R || {});
+    const doc = nouveauDoc(), niv = nivClasse(classe.nom);
+    const lignes = classe.eleves.map(e => {
+      const l = M_[e.id]; if (!l || !l.length) return { e };
+      const k = calcEleve(l, niv, R); if (!k) return { e };
+      k.B.dernierRecuFr = fr(l[0].recu); k.B.premierFr = fr(l[l.length - 1].recu); if (k.evol) k.evol.dateFr = fr(k.evol.date);
+      return { e, b: l[0], k };
+    });
+    const avec = lignes.filter(x => x.k);
+    /* page 1 : synthèse pour le professeur */
+    let y = entete(doc, `Bilans des flashcards · ${classe.nom}`, `${avec.length} élève${avec.length > 1 ? 's' : ''} sur ${classe.eleves.length} ${avec.length > 1 ? 'ont' : 'a'} travaillé des lots · PDF du ${fr(new Date().toISOString())}`, 'Laboratoire de la langue · Synthèse pour le professeur');
+    y = tableau(doc, y, [{ t: 'Prénom', w: 34 }, { t: 'Note proposée', w: 22, align: 'right' }, { t: 'Évolution', w: 16, align: 'right' }, { t: 'Temps', w: 18, align: 'right' }, { t: 'Réussite moyenne', w: 32 }, { t: 'Lots', w: 24 }, { t: 'Dernier lot', w: X2 - M - 146, align: 'right' }],
+      lignes.map(x => x.k ? [{ t: x.e.prenom, gras: true }, { t: virgule(x.k.note) + ' / 20', gras: true }, x.k.evol ? { t: signe(x.k.evol.dNote) || '=', coul: x.k.evol.dNote > 0 ? C.ok : x.k.evol.dNote < 0 ? C.ko : C.muted } : '',
+        x.k.tempsMesure ? dureeCourt(x.k.T) : '–', x.k.brut == null ? '–' : { barre: x.k.brut },
+        x.k.exclus.length ? { t: `${x.k.lots.length} · ${x.k.exclus.length} exclu${x.k.exclus.length > 1 ? 's' : ''}`, danger: true } : String(x.k.lots.length), fr(x.b.recu)]
+        : [{ t: x.e.prenom, gras: true }, { t: 'aucun lot', coul: C.faint }, '', '', '', '', '']),
+      { suite: d => entete(d, `Bilans des flashcards · ${classe.nom} (suite)`, '', 'Laboratoire de la langue · Synthèse pour le professeur') });
+    if (avec.length) {
+      const notes = avec.map(x => x.k.note), moy = notes.reduce((a, b) => a + b, 0) / notes.length, Ts = avec.filter(x => x.k.tempsMesure && x.k.T > 0).map(x => x.k.T).sort((a, b) => a - b), med = Ts.length ? Ts[Math.floor(Ts.length / 2)] : null;
+      const nbEx = avec.filter(x => x.k.exclus.length).length;
+      y += 2; police(doc, 'bold', 9.5);
+      doc.text(`Moyenne des notes : ${virgule(moy)} / 20 · de ${virgule(Math.min(...notes))} à ${virgule(Math.max(...notes))} ${med != null ? ' · temps de travail médian' + NB + ': ' + duree(med) : ''}`, M, y); y += 6;
+      if (nbEx) { danger(doc, M, y + 0.4, 3); y = paragraphe(doc, y, `${nbEx} élève${nbEx > 1 ? 's ont' : ' a'} des lots exclus (faits trop vite ou chiffres impossibles) : ils sont barrés sur leur fiche.`, { retrait: 4.4, taille: 8.8, coul: C.ko }) + 2; }
+    }
+    y = paragraphe(doc, y + 1, baremeTxt(R), { taille: 8.3, coul: C.muted }) + 1.5;
+    paragraphe(doc, y, 'Ensuite, une fiche par élève, rédigée pour lui : sa note et son détail, ses lots travaillés dans les Entrainements pendant la période (pour chaque lot, le résultat le plus récent) et un programme pour son prochain entrainement.', { taille: 8.3, coul: C.muted });
+    for (let p = 1; p <= doc.getNumberOfPages(); p++) { doc.setPage(p); pied(doc, `Laboratoire de la langue · ${classe.nom}`, p); }
+    for (const x of avec) {
+      doc.addPage(); const p0 = doc.getNumberOfPages(); pageEleve(doc, classe, x.e, x.k);
+      for (let p = p0; p <= doc.getNumberOfPages(); p++) { doc.setPage(p); pied(doc, `${x.e.prenom} · ${classe.nom} · Laboratoire de la langue`, p); }
+      doc.setPage(doc.getNumberOfPages());
+    }
+    doc.save(nomFichier);
+  }
+  return { DEF, calc, calcEleve, fusion, pdf, nivClasse, duree, virgule };
+})();
+
+;
+/* ====================================================================
+   « Mes notes » (Augustin, 17/12/2026 : « dans l'espace personnel des élèves, ajoute un onglet Mes notes, avec pour chaque trimestre
+   la note retenue pour tout le travail, et l'historique de toutes les notes qui la justifient »).
+   Mêmes calculs que la page Notes de l'espace professeur (prof.js : seancesDe, noteParcours, bilan, parEleve + LABO_BILAN.calcEleve,
+   notesEleve) : si l'un change, changer l'autre. Une note par partie du Labo, puis la note du trimestre = moyenne des parties notées.
+   - Parcours : chaque étape terminée = (justes du premier coup + moitié des justes avec l'aide) / questions × 20, au demi-point ;
+     moyenne + 0,5 par gamme d'écriture validée (au plus +2, sans dépasser 20).
+   - Approfondissement : chaque série (consolidation ou défi), même calcul ; moyenne.
+   - Entrainements : lots de flashcards de la période, note du barème du professeur (temps, performance, cohérence).
+   - Ceintures : chaque test compté, réussi ou raté = score / total × 20 au demi-point ; moyenne.
+   Périodes : les trimestres réglés dans le Cahier de suivi (fins des trimestres 1 et 2), sinon l'année scolaire.
+   Utilisé par l'espace élève (sync.js, action « notes ») et par la fiche d'un élève dans l'espace professeur (tdb.js).
+   ==================================================================== */
+const LABO_NOTES = (function () {
+  const NB = ' ';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const escI = s => esc(s).replace(/&lt;(\/?)i&gt;/g, '<$1i>');
+  const virg = v => v == null ? '' : String(v).replace('.', ',');
+  const jour = d => { const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(d || ''); return m ? +m[3] * 1e4 + +m[2] * 100 + +m[1] : 0; };
+  const p2 = n => String(n).padStart(2, '0');
+  const isoJ = d => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+  const deIso = v => v ? +String(v).slice(0, 10).replace(/-/g, '') : 0;
+  const frIso = v => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(v || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; };
+  const lendemain = iso => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + 1); return isoJ(d); };
+  const moyenne = v => { v = v.filter(x => x != null); return v.length ? Math.round(v.reduce((a, x) => a + x, 0) / v.length * 10) / 10 : null; };
+  const TRIMS = ['1<sup>er</sup> trimestre', '2<sup>e</sup> trimestre', '3<sup>e</sup> trimestre'];
+  const PARTIES = [['parcours', 'Parcours'], ['approfondissement', 'Approfondissement'], ['entrainements', 'Entrainements'], ['ceintures', 'Ceintures']];
+  const NOMP = Object.fromEntries(PARTIES);
+  const UNITE = { parcours: ['étape', 'étapes'], approfondissement: ['série', 'séries'], entrainements: ['lot', 'lots'], ceintures: ['test', 'tests'] };
+  const ECH = { grammaire: 'Grammaire', conjugaison: 'Conjugaison', orthographe: 'Orthographe', homophones: 'Homophones', vocabulaire: 'Vocabulaire', lecture: 'Lecture' };
+  const COUL = ['blanche', 'jaune', 'orange', 'verte', 'bleue', 'marron', 'noire'];
+  const COULN = { blanche: 'blanche', jaune: 'jaune', orange: 'orange', verte: 'verte', bleue: 'bleue', marron: 'marron', noire: 'noire' };
+
+  /* ---------- périodes : trimestres du Cahier de suivi (fins des trimestres 1 et 2), sinon l'année scolaire ---------- */
+  function periodes(trim, now) {
+    now = now || new Date();
+    const y = now.getMonth() >= 7 ? now.getFullYear() : now.getFullYear() - 1, deb = y + '-09-01', fin = (y + 1) + '-08-31', auj = isoJ(now);
+    const [f1, f2] = (trim || []).map(x => String(x || '').slice(0, 10));
+    const L = /^\d{4}-\d\d-\d\d$/.test(f1 || '') && /^\d{4}-\d\d-\d\d$/.test(f2 || '') && f1 < f2
+      ? [[1, deb, f1], [2, lendemain(f1), f2], [3, lendemain(f2), fin]].map(([t, du, au]) => ({ t, du, au, nom: TRIMS[t - 1] }))
+      : [{ t: 0, du: deb, au: fin, nom: 'Année scolaire' }];
+    for (const P of L) P.etat = auj < P.du ? 'avenir' : auj > P.au ? 'fini' : 'cours';
+    return L;
+  }
+  const dans = (P, d) => { const j = jour(d); return !!j && (!P.du || j >= deIso(P.du)) && (!P.au || j <= deIso(P.au)); };
+
+  /* ---------- noms (titres des étapes : référentiel de l'espace professeur, sinon données des parcours de la page) ---------- */
+  const refParc = pid => { const r = ((window.LABO_BILANS_REF || {}).p || {})[pid]; if (r) return r; const n = (window.NPARC || {})[pid]; if (!n) return null;
+    return { t: n.titre || '', s: (n.modules || []).flatMap(m => (m.steps || []).map(st => ({ id: st.id, t: st.titre || '' }))) }; };
+  const etapeDe = (pid, sid) => { const p = refParc(pid) || {}, s = (p.s || []).find(y => y.id === sid); return { par: (p.t || '').replace(/^Parcours /, ''), etape: s && s.t ? s.t : 'une étape' }; };
+  function ceinture(id) {
+    let m = /^(\w+)-([3456])-(\w+)$/.exec(id);
+    if (m) return { ech: m[1], rang: +m[2] * 10 + COUL.indexOf(m[3]), nom: `ceinture ${COULN[m[3]] || m[3]} ${m[2]}ᵉ` };
+    m = /^(\w+)-expert$/.exec(id);
+    return m ? { ech: m[1], rang: 99, nom: 'ceinture Expert' } : { ech: '', rang: 0, nom: 'ceinture' };
+  }
+  const LOTS = () => { const m = {}; for (const l of ((window.LABO_LOTS || {}).lots || [])) m[l.id] = l; return m; };
+
+  /* ---------- calcul d'une période ----------
+     rec : { etat, gammes } (compte de l'élève) ; P : période ; o : { validees, bar, niv } (barèmes du professeur) */
+  const noteSeance = x => +x.total ? Math.min(20, Math.round((+x.score + (+x.aide || 0) / 2) / +x.total * 20 * 2) / 2) : null;
+  const noteCeinture = (sc, n) => +n ? Math.round(+sc / +n * 20 * 2) / 2 : null;
+  function calcul(rec, P, o) {
+    o = o || {}; rec = rec || {};
+    const etat = rec.etat || {}, labo = etat.labo || {}, PA = labo.parcours || {}, prog = PA.prog || {}, items = [];
+    /* Parcours et Approfondissement */
+    const S = { parcours: [], approfondissement: [] };
+    for (const [k, x] of Object.entries(prog)) {
+      const m = /^([^:]+):([^:]+)(?::([cd]))?$/.exec(k); if (!m || !x || !+x.total || !x.date) continue;
+      const appro = !!m[3]; if (!appro && !x.done) continue; if (!dans(P, x.date)) continue;
+      const e = etapeDe(m[1], m[2]), note = noteSeance(x), p = appro ? 'approfondissement' : 'parcours';
+      S[p].push(note);
+      items.push({ p, date: x.date, quoi: `${e.par ? esc(e.par) + ' · ' : ''}${escI(e.etape)}${appro ? ' · ' + (m[3] === 'c' ? 'consolidation' : 'défi') : ''}`,
+        res: `${+x.score || 0}/${+x.total} du premier coup${+x.aide ? `, ${+x.aide} avec l’aide` : ''}`, note: virg(note) });
+    }
+    /* gammes d'écriture validées : +0,5 chacune sur la note de Parcours, au plus +2 */
+    const G = Object.entries(rec.gammes || {}).filter(([, d]) => typeof d === 'string' && dans(P, d)).sort((a, b) => jour(a[1]) - jour(b[1]));
+    G.forEach(([id, d], i) => { const m = /^([^:]+):([^:]+)/.exec(id), e = m ? etapeDe(m[1], m[2]) : { par: '', etape: '' };
+      items.push({ p: 'parcours', date: d, quoi: `Gamme d’écriture validée${e.etape && e.etape !== 'une étape' ? ' · ' + escI(e.etape) : ''}`, res: i < 4 ? 'bonus' : 'bonus déjà au maximum', note: i < 4 ? '+0,5' : '+0', bonus: true }); });
+    const bonus = Math.min(2, G.length * 0.5), mP = moyenne(S.parcours);
+    const nParc = mP == null ? null : Math.min(20, Math.round((mP + bonus) * 10) / 10);
+    /* Entrainements : lots de flashcards de la période, note du barème du professeur (bilan-pdf.js) */
+    const L0 = LOTS(), infoLot = id => L0[id] || L0[String(id).replace(/-\d+$/, '')] || {};
+    const lots = Object.entries((etat.fc || {}).res || {}).filter(([id, x]) => x && +x.n && id !== 'mots-nouveaux' && dans(P, x.date))
+      .map(([id, x]) => { const L = infoLot(id); return Object.assign({}, x, { id, nom: L.nom || id, pct: Math.round(+x.ok / +x.n * 100), niv: L.niv || [], cartes: L.n || null }); });
+    let kE = null;
+    if (lots.length && typeof LABO_BILAN !== 'undefined') {
+      const der = lots.reduce((a, x) => jour(x.date) > jour(a) ? x.date : a, lots[0].date);
+      const B = { date: der, niveau: '', lots, test: null };
+      kE = LABO_BILAN.calcEleve([{ recu: der.split('/').reverse().join('-'), bilan: B }], o.niv || '', Object.assign({}, LABO_BILAN.DEF, o.bar || {}, { pTest: 0 }));
+    }
+    const exclus = new Set(kE ? kE.exclus.map(l => l.id) : []);
+    for (const l of lots) items.push({ p: 'entrainements', date: l.date, quoi: `Lot ${esc(l.nom)}`, res: `${+l.ok}/${+l.n} cartes justes (${l.pct}${NB}%)${exclus.has(l.id) ? ' · fait trop vite, pas compté' : ''}`, note: '', exclu: exclus.has(l.id) });
+    /* Ceintures : chaque test compté, réussi ou raté */
+    const C = labo.ceintures || {}, tests = [];
+    for (const [id, s] of Object.entries(C)) {
+      if (!s) continue;
+      const H = Array.isArray(s.hist) && s.hist.length ? s.hist.map(h => ({ date: h.d, sc: h.sc, n: h.n, ok: !!h.r }))
+        : (s.etat === 'reussie' || s.etat === 'validee') && +s.total ? [{ date: s.date, sc: s.score, n: s.total, ok: true }] : [];
+      const c = ceinture(id);
+      for (const h of H) {
+        const note = noteCeinture(h.sc, h.n); if (note == null || !dans(P, h.date)) continue;
+        const compte = !h.ok || !o.validees || s.etat === 'validee';
+        if (compte) tests.push(note);
+        items.push({ p: 'ceintures', date: h.date, quoi: `${ECH[c.ech] ? ECH[c.ech] + ' · ' : ''}${esc(c.nom)}`, res: `${+h.sc}/${+h.n} · ${h.ok ? 'réussie' : 'ratée'}${compte ? '' : ' · en attente de validation, pas encore comptée'}`, note: compte ? virg(note) : '', rate: !h.ok, exclu: !compte });
+      }
+    }
+    const N = {
+      parcours: { note: nParc, nb: S.parcours.length, moy: mP, bonus, gammes: G.length },
+      approfondissement: { note: moyenne(S.approfondissement), nb: S.approfondissement.length },
+      entrainements: { note: kE ? kE.note : null, nb: kE ? kE.lots.length : 0, k: kE },
+      ceintures: { note: moyenne(tests), nb: tests.length }
+    };
+    const v = PARTIES.map(([k]) => N[k].note).filter(x => x != null);
+    items.sort((a, b) => jour(b.date) - jour(a.date) || PARTIES.findIndex(x => x[0] === a.p) - PARTIES.findIndex(x => x[0] === b.p));
+    return { P, N, moy: v.length ? Math.round(v.reduce((a, x) => a + x, 0) / v.length * 10) / 10 : null, notees: v.length, items };
+  }
+
+  /* ---------- page « Mes notes » ----------
+     d : réponse de l'action « notes » ({ etat, gammes, trim, classe, notes: { validees, bar } }) ; o.t : trimestre montré ; o.f : partie filtrée ;
+     o.prof : fiche vue par le professeur (« ses » au lieu de « tes ») */
+  const plur = (n, [s, p]) => `${n}${NB}${n > 1 ? p : s}`;
+  function vue(d, o) {
+    o = o || {};
+    const R = d.notes || {}, opt = { validees: !!R.validees, bar: R.bar || {}, niv: (/([3-6])/.exec(d.classe || '') || [])[1] || '' };
+    const PL = periodes(d.trim, d.maintenant ? new Date(d.maintenant) : null), calc = PL.map(P => calcul(d, P, opt));
+    const cour = PL.findIndex(P => P.etat === 'cours'), t = o.t != null && PL[o.t] ? o.t : cour >= 0 ? cour : 0, X = calc[t], tu = !o.prof;
+    const etatP = (P, x) => P.etat === 'avenir' ? 'à venir' : x.moy == null ? 'pas encore de note' : P.etat === 'cours' ? 'en cours' : 'terminé';
+    /* une carte par trimestre : la note retenue pour tout le travail */
+    let h = `<div class="nt-trims" role="group" aria-label="Période">${PL.map((P, i) => { const x = calc[i];
+      return `<button type="button" class="nt-trim${i === t ? ' cur' : ''}" data-nt-t="${i}" aria-pressed="${i === t}"><span class="nt-tn">${P.nom}</span><b class="nt-n">${x.moy == null ? '–' : virg(x.moy)}<small>/20</small></b><small class="nt-det">${etatP(P, x)}${P.du ? `<span class="nt-dates"> · du ${frIso(P.du)} au ${frIso(P.au)}</span>` : ''}</small></button>`; }).join('')}</div>`;
+    /* les quatre parties du trimestre choisi */
+    h += `<h3 class="nt-h">${PL[t].nom}${NB}: ${X.moy == null ? 'pas encore de note' : `<span class="nt-moy">${virg(X.moy)}/20</span>`}</h3>`;
+    h += `<div class="mb-parts nt-parts">${PARTIES.map(([k, n]) => { const x = X.N[k];
+      let det = x.note == null ? 'Pas de travail noté pendant cette période.' : plur(x.nb, UNITE[k]);
+      if (k === 'parcours' && x.note != null && x.bonus) det += ` · moyenne ${virg(x.moy)} + ${virg(x.bonus)} pour ${plur(x.gammes, ['gamme validée', 'gammes validées'])}`;
+      if (k === 'entrainements' && x.k) { const K = x.k, pt = v => virg(Math.round(v * 10) / 10); det += ` · temps ${pt(K.pts.temps)}/${pt(K.max.temps)}, réussite ${pt(K.pts.perf)}/${pt(K.max.perf)}, choix des lots ${pt(K.pts.coh)}/${pt(K.max.coh)}`; }
+      return `<div class="mb-part nt-part${x.note == null ? ' nt-vide' : ''}" style="--pc:var(--m-${k});--ps:var(--m-${k}-soft)"><span class="mb-tag">${n}</span><b class="nt-pn">${x.note == null ? '–' : virg(x.note)}${x.note == null ? '' : '<small>/20</small>'}</b><span class="small muted">${det}</span></div>`; }).join('')}</div>`;
+    const notees = PARTIES.filter(([k]) => X.N[k].note != null);
+    if (notees.length) h += `<p class="small nt-calc">Comment ${tu ? 'ta' : 'sa'} note est calculée${NB}: c’est la moyenne des parties du Labo où ${tu ? 'tu as' : 'l’élève a'} une note${notees.length > 1 ? `, (${notees.map(([k]) => virg(X.N[k].note)).join(' + ')}) / ${notees.length} = ${virg(X.moy)}` : ''}. Une partie sans travail ne compte pas. Chaque étape, série ou test est noté sur 20${NB}: une réponse juste du premier coup compte un point, une réponse trouvée avec l’aide un demi-point. Chaque gamme d’écriture validée ajoute 0,5 point à la note de Parcours (au plus +2). La note des Entrainements tient compte du temps de travail, de la réussite et du choix des lots${opt.validees ? '. Une ceinture réussie compte quand le professeur l’a validée' : ''}.</p>`;
+    /* l'historique de toutes les notes de la période */
+    const F = o.f && NOMP[o.f] ? o.f : '', L = X.items.filter(x => !F || x.p === F);
+    h += `<h3 class="bg-h">Toutes les notes de la période <span>${X.items.length}</span></h3>`;
+    if (!X.items.length) return h + `<p class="small">${PL[t].etat === 'avenir' ? 'Cette période n’a pas encore commencé.' : tu ? 'Rien pour l’instant. Les notes apparaissent ici quand tu termines une étape, une série, un lot de flashcards ou un test de ceinture.' : 'Rien pendant cette période.'}</p>`;
+    h += `<div class="filters nt-f" role="group" aria-label="Partie"><button type="button" data-nt-f="" aria-pressed="${!F}">Tout</button>${PARTIES.filter(([k]) => X.items.some(x => x.p === k)).map(([k, n]) => `<button type="button" data-nt-f="${k}" aria-pressed="${F === k}">${n}</button>`).join('')}</div>`;
+    h += `<div class="tw nt-hist"><table><thead><tr><th>Date</th><th>Partie</th><th>Travail</th><th>Résultat</th><th class="n">Note /20</th></tr></thead><tbody>${L.map(x => `<tr class="${x.exclu ? 'nt-exclu' : ''}" style="--pc:var(--m-${x.p})"><td>${esc(x.date)}</td><td><span class="mb-dot"></span>${NOMP[x.p]}</td><td>${x.quoi}</td><td>${x.res}</td><td class="n">${x.note ? `<b${x.rate ? ' class="nt-rate"' : ''}>${x.note}</b>` : x.p === 'entrainements' && !x.exclu ? '<span class="small muted">compté dans les Entrainements</span>' : ''}</td></tr>`).join('')}</tbody></table></div>`;
+    if (L.some(x => x.p === 'entrainements')) h += `<p class="small muted nt-calc">Les lots de flashcards n’ont pas de note chacun${NB}: ensemble, ils donnent la note des Entrainements de la période. Pour un lot refait, seul le dernier résultat compte.</p>`;
+    return h;
+  }
+  /* page complète dans une zone, avec ses boutons (trimestre, partie) */
+  function monter(z, d, o) {
+    const st = Object.assign({ t: null, f: '' }, o || {});
+    const voir = () => { z.innerHTML = vue(d, st); };
+    z.addEventListener('click', ev => { const a = ev.target.closest('[data-nt-t]'), b = ev.target.closest('[data-nt-f]');
+      if (a) { st.t = +a.dataset.ntT; st.f = ''; voir(); } else if (b) { st.f = b.dataset.ntF; voir(); } });
+    voir();
+  }
+  return { periodes, calcul, vue, monter };
+})();
+
+;
+/* ====================================================================
    Sauvegarde en ligne (version Netlify seulement : window.LABO_API).
    Page du Laboratoire : écran d'arrivée (identifiant = prénom, et code secret ; plus de code de classe depuis le 04/12/2026),
    puis envoi de la progression à chaque enregistrement. Page des flashcards :
@@ -40827,7 +41397,7 @@ const LABO_SYNC = (function () {
     const m = /^\s*([3-6])\s*(?:e|è|ème|eme|ᵉ)\s*[-_.\s]?\s*([0-9A-Za-zÀ-ÿ]+)\s*$/i.exec(String(n || ''));
     return m ? m[1] + 'ᵉ\u00a0' + (/^[a-zà-ÿ]+$/i.test(m[2]) ? m[2].toUpperCase() : m[2]) : String(n || '');
   };
-  const ESPACE = (typeof LABO !== 'undefined' && LABO.ESPACE) || [['bilans', 'Mes bilans'], ['historique', 'Mon historique'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement'], ['lectures', 'Mes lectures']];
+  const ESPACE = (typeof LABO !== 'undefined' && LABO.ESPACE) || [['bilans', 'Mes bilans'], ['notes', 'Mes notes'], ['historique', 'Mon historique'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement'], ['lectures', 'Mes lectures']];
   function entete() {
     const r = document.querySelector('#labo .top-right'); if (!r || document.getElementById('compte')) return;
     const html = compte
@@ -40936,6 +41506,19 @@ ${n > 1 ? `<div class="bg-notif-l">${bgAffiches.slice(-4).reverse().map(x => `<d
     const voir = f => { z.innerHTML = comportHTML(K, d.date, f); };
     z.addEventListener('click', ev => { const b = ev.target.closest('[data-cpt]'); if (b) voir(+b.dataset.cpt || 0); });
     voir(0);
+  }
+  /* ---------- « Mes notes » (labo.js vues.notes ; Augustin, 17/12/2026) ----------
+     Le compte de l'élève, ses gammes validées, les trimestres du Cahier et le barème du professeur (action notes), recalculés par serveur/notes.js
+     comme la page Notes de l'espace professeur. Rechargé à chaque ouverture de la page. */
+  async function remplirNotes() {
+    const z = document.getElementById('mes-notes'); if (!z || z.dataset.fait || typeof LABO_NOTES === 'undefined') return;
+    z.dataset.fait = '1';
+    z.innerHTML = '<p class="small">Chargement…</p>';
+    try { await envoyer(); } catch (e) { } /* le travail du jour d'abord, pour que les notes soient à jour */
+    let d; try { d = await appel('notes', { jeton: compte.jeton }); }
+    catch (err) { if (err.status === 401) return deconnexion(true); z.innerHTML = '<p class="small">Impossible de charger tes notes pour le moment. Réessaie plus tard.</p>'; return; }
+    if (!document.body.contains(z)) return;
+    LABO_NOTES.monter(z, d);
   }
   /* ---------- « Mes lectures » (labo.js vues.lectures ; Augustin, 15/12/2026) : emprunts à la bibliothèque de la classe ----------
      À la connexion, les retards s'affichent en tête de l'accueil et sur le lien « Mes lectures » du menu du prénom ; ils disparaissent au retour. */
@@ -41088,6 +41671,8 @@ ${champ('bl-old', 'Code actuel')}${champ('bl-pin', 'Nouveau code')}${champ('bl-p
     document.addEventListener('labo:vue', ev => { if (ev.detail === 'lectures') remplirLectures(); else alerteLectures(); });
     if (location.hash === '#lectures') remplirLectures(); else chargerLectures();
     if (location.hash === '#historique') remplirHistorique();
+    document.addEventListener('labo:vue', ev => { if (ev.detail === 'notes') remplirNotes(); });
+    if (location.hash === '#notes') remplirNotes();
     window.addEventListener('labo-save', bientot);
     window.addEventListener('labo-save', badgesBientot);
     window.addEventListener('focus', bientot);
