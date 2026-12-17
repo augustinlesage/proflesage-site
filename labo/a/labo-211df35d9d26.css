@@ -1322,6 +1322,12 @@ html.dys .cart-geste{border-color:var(--ink)}html.dys .cart-geste .cart-l{backgr
   .flu-tab th:nth-child(3),.flu-tab td:nth-child(3){display:none}
 }
 
+.flu-badges h3{margin:0 0 10px}
+.flu-badges ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.flu-badges li{display:flex;gap:12px;align-items:center}
+.flu-badges li>span:last-child{display:flex;flex-direction:column;gap:3px;min-width:0}
+.flu-med{flex:none;display:grid;place-items:center}
+
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
 /* Réglages des élèves (25/11/2026) */

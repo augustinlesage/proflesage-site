@@ -1198,7 +1198,18 @@ function badgeRelecture(array $RL): ?DateTimeImmutable {
   if (count($A) < 3) return null; sort($A);
   return new DateTimeImmutable($A[2] . ' 12:00:00', new DateTimeZone('Europe/Paris'));
 }
-function datesBadges(array $chrono, array $ceintures, string $niv, ?DateTimeImmutable $test, array $P = [], array $G = [], array $RL = []): array {
+/* atelier de fluence (17/12/2026) : « Lecteur fluide » = repère du niveau de la classe atteint avec le micro ou à deux ; « Lectures répétées » = même texte lu trois jours différents. Même calcul que badges.js fluence() */
+function badgesFluence($F, string $niv): array {
+  $B = []; $pose = function (string $id, $d) use (&$B) { if ($d && (!isset($B[$id]) || $d < $B[$id])) $B[$id] = $d; };
+  $rep = [6 => 120, 5 => 130, 4 => 140, 3 => 150][(int) $niv] ?? 120; $J = [];
+  $H = array_values(array_filter(is_array(objA($F)['h'] ?? null) ? objA($F)['h'] : [], 'is_array'));
+  usort($H, fn($a, $b) => (float) ($a['ts'] ?? 0) <=> (float) ($b['ts'] ?? 0));
+  foreach ($H as $h) { $jr = (string) ($h['d'] ?? ''); if (!($d = dateFrMidi($jr))) continue;
+    if (in_array($h['m'] ?? '', ['micro', 'deux'], true) && (float) ($h['l'] ?? 0) - (float) ($h['e'] ?? 0) >= $rep) $pose('lp-fluence', $d);
+    $k = (string) ($h['tx'] ?? ''); $J[$k][$jr] = 1; if (count($J[$k]) >= 3) $pose('lp-relire', $d); }
+  return $B;
+}
+function datesBadges(array $chrono, array $ceintures, string $niv, ?DateTimeImmutable $test, array $P = [], array $G = [], array $RL = [], array $F = []): array {
   $R = []; $pose = function (string $id, $d) use (&$R) { if (!isset($R[$id]) && $d) $R[$id] = $d; };
   $lots = []; $jours = []; $sem = []; $bas = []; $temps = 0; $ecrites = 0;
   foreach ($chrono as $e) {
@@ -1219,6 +1230,7 @@ function datesBadges(array $chrono, array $ceintures, string $niv, ?DateTimeImmu
   /* « Cinq gammes » : 5 gammes d'écriture validées par le professeur (08/12/2026) */
   $GD = array_values(array_filter(array_map('dateFrMidi', $G))); sort($GD); if (count($GD) >= 5) $pose('lp-gammes', $GD[4]);
   $pose('lp-relecture', badgeRelecture($RL));
+  foreach (badgesFluence($F, $niv) as $id => $d) $pose($id, $d);
   foreach (badgesParcours($P) as $id => $d) if (!isset($R[$id]) || $d < $R[$id]) $R[$id] = $d;
   $C = array_map(fn($c) => $c + ['d' => dateFrMidi($c['s']['date'] ?? '') ?: new DateTimeImmutable('now', new DateTimeZone('Europe/Paris'))], $ceintures);
   usort($C, fn($a, $b) => $a['d'] <=> $b['d']);
@@ -1272,7 +1284,7 @@ function eleveCahier(array $c, array $e, string $niv): array {
   }
   $t1 = null; foreach ($J as $x) if (($x['t'] ?? '') === 'test') { $t1 = dateTs($x['ts'] ?? null); break; }
   if (!$t1 && !empty($etat['fc']['test']['date'])) $t1 = dateFrMidi($etat['fc']['test']['date']);
-  $B = datesBadges($chrono, $cein, $niv, $t1, objA($etat['labo']['parcours'] ?? []), is_array($r['gammes'] ?? null) ? $r['gammes'] : [], lireJ(relRel($c['id'], $e['id'])) ?: []);
+  $B = datesBadges($chrono, $cein, $niv, $t1, objA($etat['labo']['parcours'] ?? []), is_array($r['gammes'] ?? null) ? $r['gammes'] : [], lireJ(relRel($c['id'], $e['id'])) ?: [], objA($etat['labo']['fluence'] ?? []));
   rsort($dates);
   /* atelier de calligraphie terminé (05/12/2026) : le Cahier de suivi donne alors le badge « Belle écriture » (f-ecriture) */
   $at = []; if (($d = dateFrMidi(objA($etat['labo']['calli'] ?? [])['fini'] ?? ''))) $at['calligraphie'] = jourCle($d);
