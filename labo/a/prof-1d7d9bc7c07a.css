@@ -1514,6 +1514,13 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
 /* Bulles jamais collées (Augustin, 17/12/2026 : « elles peuvent varier en fonction de l'importance hiérarchique, mais elles ne peuvent pas être collées ») :
    la zone d'une activité de la fabrique des mots empilait ses bulles sans écart */
 #fab-zone{display:flex;flex-direction:column;gap:16px}
+/* Bulles de détail (compteur, chrono, Terminer) : fond discret, légèrement gris, pour les distinguer des bulles de contenu
+   (Augustin, 17/12/2026 : « harmoniser pour le site pour toutes ces sortes de bulle de détail ») — fabrique des mots, atelier de fluence */
+:root :is(.fab-barre,.flu-barre){background:var(--soft);border-color:var(--line);box-shadow:none}
+:root .flu-barre.en-cours{border-color:var(--clay);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+:root :is(.fab-barre,.flu-barre) .btn.ghost{background:var(--sheet)}
+/* Bulle du texte à lire (ateliers et ceintures de lecture, atelier de fluence) : fond « page de livre » légèrement crème, distinct des bulles de questions */
+:root :is(.lt-texte,.flu-texte){background:color-mix(in srgb,var(--sun) 9%,var(--sheet));border-color:color-mix(in srgb,var(--sun) 40%,var(--line))}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
