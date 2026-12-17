@@ -1336,8 +1336,9 @@ function eleveCahier(array $c, array $e, string $niv): array {
   if (!$t1 && !empty($etat['fc']['test']['date'])) $t1 = dateFrMidi($etat['fc']['test']['date']);
   $B = datesBadges($chrono, $cein, $niv, $t1, objA($etat['labo']['parcours'] ?? []), is_array($r['gammes'] ?? null) ? $r['gammes'] : [], lireJ(relRel($c['id'], $e['id'])) ?: [], objA($etat['labo']['fluence'] ?? []));
   rsort($dates);
-  /* atelier de calligraphie terminé (05/12/2026) : le Cahier de suivi donne alors le badge « Belle écriture » (f-ecriture) */
-  $at = []; if (($d = dateFrMidi(objA($etat['labo']['calli'] ?? [])['fini'] ?? ''))) $at['calligraphie'] = jourCle($d);
+  /* atelier de calligraphie : le badge « Belle écriture » (f-ecriture) n'est plus donné à la fin de l'atelier ; seul le professeur
+     l'attribue, dans le Cahier de suivi (Augustin, 17/12/2026). « ateliers » reste vide pour le format labo-cahier-1. */
+  $at = [];
   return ['cl' => $c['id'], 'classe' => $c['nom'], 'el' => $e['id'], 'prenom' => $e['prenom'],
     'badges' => (object) array_map('jourCle', $B), 'ceintures' => (object) $ceintures, 'ateliers' => (object) $at,
     'stats' => ['temps' => (int) round($tempsTotal / 60), 'series' => $nOk, 'reussite' => $nC ? (int) round($sP / $nC) : null, 'derniere' => $dates ? jourCle($dates[0]) : '']];
@@ -1481,18 +1482,6 @@ function badgesEleve(string $cl, string $el): array {
   $c = classeParId($cl); $e = eleveDe($c, $el); if (!$c || !$e) return ['labo' => new stdClass(), 'cahier' => null];
   $niv = preg_match('/([3456])/', (string) $c['nom'], $m) ? $m[1] : '';
   $x = eleveCahier($c, $e, $niv); $C = lireJ('cahier-badges.json', []); $moi = $C['eleves'][$el] ?? null;
-  /* atelier de calligraphie terminé : « Belle écriture » s'affiche tout de suite, avant que le Cahier ne l'enregistre */
-  $fin = ((array) $x['ateliers'])['calligraphie'] ?? '';
-  if ($fin) {
-    $moi = is_array($moi) ? $moi : ['n' => 0, 'dif' => 0, 'badges' => [], 'trophees' => []];
-    $deja = false; foreach (($moi['badges'] ?? []) as $b) if (($b['id'] ?? '') === 'f-ecriture') $deja = true;
-    if (!$deja) {
-      $modele = ['id' => 'f-ecriture', 'lib' => 'Belle écriture', 'desc' => 'Une écriture soignée et lisible', 'cat' => 'Français', 'forme' => 'hexagone', 'coul' => 'ciel',
-        'ico' => '<path d="M13 21h8"/><path d="m15 5 4 4"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>', 'emoji' => ''];
-      foreach ((($C['catalogue'] ?? [])['badges'] ?? []) as $b) if (($b['id'] ?? '') === 'f-ecriture') $modele = $b;
-      $moi['badges'][] = array_merge($modele, ['date' => $fin, 'n' => 1]); $moi['n'] = (int) ($moi['n'] ?? 0) + 1; $moi['dif'] = (int) ($moi['dif'] ?? 0) + 1;
-    }
-  }
   return ['labo' => $x['badges'], 'stats' => $x['stats'], 'cahier' => $moi, 'cahierDate' => $C['date'] ?? null, 'cahierCatalogue' => $C['catalogue'] ?? null];
 }
 

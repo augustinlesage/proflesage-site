@@ -38429,7 +38429,7 @@ window.FABRIQUE = FABRIQUE;
    État : LABO.S.calli = { c: {'station:k': 1} cases cochées, d: {station: date} défis réussis, f: {station: date} bases faites,
    rec: {t0, t1, l0, l1, minute, phrase, sauts, flash}, fini: date } ; résumé pour le journal et le tableau de bord :
    LABO.S.exercices['Atelier de calligraphie'] = { date, ok, n, done, defis }. Atelier terminé = toutes les stations
-   (« Bases ») faites : le serveur le signale au Cahier de suivi, qui donne le badge « Belle écriture » (f-ecriture).
+   (« Bases ») faites. Le badge « Belle écriture » (f-ecriture) est donné par le professeur seul, dans le Cahier de suivi (17/12/2026).
    ==================================================================== */
 const ATELIER = (function () {
   const { S, save, esc, NB, today } = LABO;
@@ -38654,7 +38654,7 @@ const ATELIER = (function () {
     const cle = MOTS_PAPIER.map(m => { let s = ''; [...m].forEach((c, j) => { s += (sautsDe(m).includes(j) ? ' | ' : '') + c; }); return s; });
     return `<section class="cp-page cp-couv"><h1>Atelier de calligraphie</h1><p class="cp-sous">Belle écriture · livret de l’élève</p>
       <p>Prénom${NB}: ……………………………… Classe${NB}: ……………… Commencé le${NB}: ……/……/…………</p>
-      <p>Une écriture lisible, régulière et assez rapide, ça s’apprend. Pour chaque station, lis la fiche, fais la feuille d’entrainement, puis coche les <b>bases</b>. Le <b>défi</b> est facultatif. Quand toutes les bases sont faites, montre ton livret à ton professeur${NB}: tu gagnes le badge «${NB}Belle écriture${NB}».</p>
+      <p>Une écriture lisible, régulière et assez rapide, ça s’apprend. Pour chaque station, lis la fiche, fais la feuille d’entrainement, puis coche les <b>bases</b>. Le <b>défi</b> est facultatif. Quand toutes les bases sont faites, montre ton livret à ton professeur${NB}: c’est lui qui donne le badge «${NB}Belle écriture${NB}» quand ton écriture est soignée.</p>
       <table class="cp-tab"><tr><th>Station</th><th>Bases</th><th>Défi</th><th>Date</th></tr>${ST.map((st, i) => `<tr><td>${i + 1}. ${esc(st.t)}</td><td>${BOITE}</td><td>${BOITE}</td><td></td></tr>`).join('')}</table>
       <p class="small">Méthode inspirée de «${NB}Mes cahiers d’écriture${NB}» (Laurence Pierson, MDI)${NB}; consignes et exercices réécrits pour le collège. Modèles en police Playwrite FR Moderne (SIL OFL).</p>${PIED}</section>
       ${ST.map(ficheHTML).join('')}
@@ -38683,11 +38683,13 @@ const ATELIER = (function () {
      S.graphie : envoyé par le Cahier (champ « Problèmes de graphie ? » = Oui), reçu à la connexion (sync.js). Les autres élèves gardent
      la même carte, mais en bas de l'Approfondissement, et la dernière ligne de l'accueil (Augustin : « le lien normal, mais en bas »). */
   const signale = () => S.graphie === true;
+  /* badge « Belle écriture » donné par le professeur dans le Cahier de suivi (17/12/2026) : sync.js lit les badges de l'élève */
+  const badgeDonne = () => !!window.LABO_CALLI_BADGE;
   function carte(pos) {
     const b = bilan(), x = C();
     if ((pos === 'bas') === signale()) return '';
-    return `<a class="card calli-carte" href="#atelier-ecriture"><span class="calli-med">${medaille(!!x.fini, 64)}</span><span class="calli-ct"><span class="row"><span class="pill">Atelier</span>${signale() && !x.fini ? '<span class="tag conseil">Conseillé pour toi</span>' : ''}</span><b>Atelier de calligraphie</b>
-      <span class="small muted">Posture, gestes, lettres, copie et vitesse, sur papier, avec des feuilles à imprimer. Termine les ${b.n} stations pour gagner le badge «${NB}Belle écriture${NB}».</span>
+    return `<a class="card calli-carte" href="#atelier-ecriture"><span class="calli-med">${medaille(badgeDonne(), 64)}</span><span class="calli-ct"><span class="row"><span class="pill">Atelier</span>${signale() && !x.fini ? '<span class="tag conseil">Conseillé pour toi</span>' : ''}</span><b>Atelier de calligraphie</b>
+      <span class="small muted">Posture, gestes, lettres, copie et vitesse, sur papier, avec des feuilles à imprimer. Termine les ${b.n} stations, puis montre ton travail à ton professeur${NB}: c’est lui qui donne le badge «${NB}Belle écriture${NB}».</span>
       <span class="calli-prog"><span class="prog"><div style="width:${Math.round(b.ok / b.n * 100)}%"></div></span><span class="small">${x.fini ? 'Terminé le ' + esc(x.fini) : b.ok + ' / ' + b.n + ' stations'}${b.defis ? ' · ' + b.defis + ' défi' + (b.defis > 1 ? 's' : '') : ''}</span></span></span></a>`;
   }
   const accueilLigne = () => { const b = bilan(), x = C(); return ['#atelier-ecriture', 'Atelier de calligraphie', x.fini ? 'Terminé' : b.ok ? b.ok + '/' + b.n : 'Badge', signale() && !x.fini]; };
@@ -38698,8 +38700,8 @@ const ATELIER = (function () {
     const suiv = ST.find(st => !basesFaites(st));
     return `<nav class="crumbs" aria-label="Fil d’Ariane"><a href="#approfondissement">Approfondissement</a> › Atelier de calligraphie</nav>
     <div class="page-h"><h2>Atelier de calligraphie</h2><p>Une écriture lisible, régulière et assez rapide, ça s’apprend. L’atelier se fait <b>sur papier</b>${NB}: chaque station explique le geste, propose une feuille Seyès à imprimer, puis des <b>bases</b> à cocher et un <b>défi</b> pour aller plus loin.</p></div>
-    <section class="card calli-badge"><span class="calli-med">${medaille(!!x.fini, 84)}</span><div><h3>Badge «${NB}Belle écriture${NB}»</h3>
-      <p class="small">${x.fini ? `Atelier terminé le ${esc(x.fini)}. Le badge s’ajoute à ton Cahier de suivi et apparait dans «${NB}Mes badges${NB}».` : `Fais les bases des ${b.n} stations pour gagner le badge du Cahier de suivi. Les défis sont facultatifs${NB}: ils montrent jusqu’où tu es allé.`}</p>
+    <section class="card calli-badge"><span class="calli-med">${medaille(badgeDonne(), 84)}</span><div><h3>Badge «${NB}Belle écriture${NB}»</h3>
+      <p class="small">${badgeDonne() ? `Ton professeur t’a donné le badge du Cahier de suivi${NB}: il apparait dans «${NB}Mes badges${NB}».` : x.fini ? `Atelier terminé le ${esc(x.fini)}. Montre ton livret à ton professeur${NB}: c’est lui qui donne le badge du Cahier de suivi, quand ton écriture est soignée.` : `Fais les bases des ${b.n} stations, puis montre ton livret à ton professeur${NB}: c’est lui qui donne le badge du Cahier de suivi. Les défis sont facultatifs${NB}: ils montrent jusqu’où tu es allé.`}</p>
       <div class="calli-prog"><span class="prog"><div style="width:${Math.round(b.ok / b.n * 100)}%"></div></span><span class="small">${b.ok} / ${b.n} stations · ${b.defis} défi${b.defis > 1 ? 's' : ''} réussi${b.defis > 1 ? 's' : ''}</span></div>
       <div class="row">${suiv ? `<a class="btn small" href="#atelier-ecriture-${suiv.s}">${b.ok ? 'Continuer' : 'Commencer'}${NB}: ${esc(suiv.t)} →</a>` : ''}<button class="btn ghost small" type="button" data-x="calli-livret">Imprimer tout l’atelier (livret PDF)</button></div></div></section>
     <div class="calli-etapes">${ETAPES.map((e, i) => `<section class="card calli-et"><h3><span class="tnum">${i + 1}</span>${esc(e[0])}</h3><p class="small muted">${esc(e[1])}</p><ol>${ST.filter(st => st.e === i).map(st => {
@@ -42218,6 +42220,9 @@ const LABO_SYNC = (function () {
     bgEnCours = true; bgDernier = Date.now();
     try {
       const d = await appel('badges', { jeton: compte.jeton });
+      /* badge « Belle écriture » donné par le professeur dans le Cahier (atelier de calligraphie, 17/12/2026) */
+      const cal = (((d.cahier || {}).badges) || []).some(b => b && b.id === 'f-ecriture');
+      if (cal !== !!window.LABO_CALLI_BADGE) { window.LABO_CALLI_BADGE = cal; if (typeof LABO !== 'undefined' && /^#(atelier-ecriture|approfondissement|accueil)/.test(location.hash)) LABO.route(); }
       const L = clesBadges(d), vus = Array.isArray(d.vus) ? new Set(d.vus) : null;
       const nv = vus ? L.filter(x => !vus.has(x.k)) : [];
       if (!vus || nv.length) await appel('badges-vus', { jeton: compte.jeton, ids: L.map(x => x.k) });
