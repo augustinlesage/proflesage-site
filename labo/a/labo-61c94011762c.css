@@ -1500,6 +1500,9 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
 .card>:is(ol,ul):is(:last-child,:not(:has(~ :not([hidden],script,style,template))))>li:last-child{padding-bottom:0;border-bottom:0}
 /* barre de progression du plan : séparée des boutons comme deux blocs, pas collée */
 .card>.row+.n-d-prog.plan-prog{margin:14px 0 0}
+/* Espace entre la dernière ligne d'un en-tête de page et la bulle qui suit (Augustin, 17/12/2026 : « fais-le partout et retiens dans le style ») :
+   20 px, sauf dans #vue et #p-vue qui espacent déjà leurs blocs (gap) ; la ligne « Mis à jour » du professeur reste collée à son titre */
+:not(#vue,#p-vue)>.page-h+:not(.p-maj){margin-top:20px}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
