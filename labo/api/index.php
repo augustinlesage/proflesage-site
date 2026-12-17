@@ -279,7 +279,7 @@ function typerLabo(array $l): array {
     return $s; });
   if (array_key_exists('parcours', $l)) {
     $p = is_array($l['parcours']) ? objA($l['parcours']) : [];
-    if (array_key_exists('prog', $p)) $p['prog'] = typerCarte($p['prog'], fn($s) => typer($s, ['score', 'total'], ['date', 'serie'], ['done']));
+    if (array_key_exists('prog', $p)) $p['prog'] = typerCarte($p['prog'], fn($s) => typer($s, ['score', 'total'], ['date', 'serie', 'defi'], ['done']));
     foreach (['diag', 'sortie'] as $k) if (array_key_exists($k, $p)) $p[$k] = typerCarte($p[$k], function ($s) { $s = typer($s, ['score', 'total', 'ok', 'n'], ['date']);
       if (isset($s['ver'])) $s['ver'] = is_array($s['ver']) ? array_map(fn($v) => $v ? 1 : 0, array_values($s['ver'])) : []; return $s; });
     if (array_key_exists('err', $p)) $p['err'] = typerCarte($p['err'], fn($s) => typer($s, ['n'], ['d', 'ex']));
@@ -353,7 +353,10 @@ function fusion($A, $B): array {
   $pa = objA($la['parcours'] ?? []); $pb = objA($lb['parcours'] ?? []);
   $P = objA($pa['prog'] ?? []);
   foreach (objA($pb['prog'] ?? []) as $k => $s) { $v = $P[$k] ?? null;
-    if (!$v || (!empty($s['done']) && empty($v['done'])) || ((bool) ($s['done'] ?? false) === (bool) ($v['done'] ?? false) && (float) ($s['score'] ?? 0) >= (float) ($v['score'] ?? 0))) $P[$k] = $s; }
+    if (!$v || (!empty($s['done']) && empty($v['done'])) || ((bool) ($s['done'] ?? false) === (bool) ($v['done'] ?? false) && (float) ($s['score'] ?? 0) >= (float) ($v['score'] ?? 0))) $P[$k] = $s;
+    /* défi de l'étape fait (17/12/2026) : gardé quel que soit le côté retenu, la date la plus ancienne */
+    $dfs = array_values(array_filter([is_array($s) ? ($s['defi'] ?? null) : null, is_array($v) ? ($v['defi'] ?? null) : null], 'is_string'));
+    if ($dfs && is_array($P[$k])) { usort($dfs, fn($x, $y) => strcmp(implode('', array_reverse(explode('/', $x))), implode('', array_reverse(explode('/', $y))))); $P[$k]['defi'] = $dfs[0]; } }
   $labo = array_merge($la, $lb);
   $labo['ceintures'] = $C ?: new stdClass();
   /* « Mes bilans » (lot 6) : erreurs par type (compte le plus haut), historique des diagnostics (réunion), diagnostics de sortie */
@@ -463,7 +466,7 @@ function differences(array $avant, array $apres, string $ts): array {
   /* doublons « étape terminée » (Augustin, 10/12/2026) : une étape n'est journalisée que si son résultat change (fin, score, date, aide, rappel, série),
      pas quand l'élève fait ensuite la série Réflexe (pr.reflexe) ou ouvre le défi (pr.ctl), ni quand seul l'ordre des clés change ;
      un nouveau meilleur score Réflexe donne une ligne à part (t = reflexe). */
-  $sig = fn($s) => is_array($s) ? json_encode([!empty($s['done']), $s['score'] ?? null, $s['total'] ?? null, $s['date'] ?? null, $s['aide'] ?? null, $s['rappel'] ?? null, $s['serie'] ?? null]) : null;
+  $sig = fn($s) => is_array($s) && array_diff_key($s, ['defi' => 1, 'ctl' => 1, 'reflexe' => 1]) ? json_encode([!empty($s['done']), $s['score'] ?? null, $s['total'] ?? null, $s['date'] ?? null, $s['aide'] ?? null, $s['rappel'] ?? null, $s['serie'] ?? null]) : null;
   foreach ($pb as $k => $s) { if (!is_array($s)) continue; $v = $pa[$k] ?? null;
     if ($sig($s) !== $sig($v)) {
       $sec = objA((($apres['labo'] ?? [])['parcours'] ?? [])['chrono'] ?? [])[$k] ?? null;

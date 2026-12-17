@@ -35296,7 +35296,7 @@ const LABO = (function () {
     <div class="plan">${groupes(pid, 'h2').map(g => `${g.avant}<section class="mod ${g.cl}"><h3>${g.num ? `<span class="tnum">${g.num}</span>` : g.dot ? '<span class="mdot"></span>' : ''}${esc(g.titre)}</h3><ol>${g.ix.map(k => {
       const s = f[k].s, pr = P.prog[key(pid, s)];
       const ok = pr && pr.done ? '✓ ' + etoiles(pr.score, pr.total) : '';
-      return `<li><a class="stp" href="#etape-${pid}-${k}"><span class="t"><b>${nb(s.titre)}</b><span>${g.num ? pastille(pid, k) + ' ' : ''}${nb(s.sub || '')}</span></span><span class="s">${fait(pid, s) ? '' : enCours(pid, s) ? '<span class="role-t encours">en cours</span>' : roleHTML(r, s)}${ok}${plume(pid, s)}</span></a></li>`;
+      return `<li><a class="stp" href="#etape-${pid}-${k}"><span class="t"><b>${nb(s.titre)}</b><span>${g.num ? pastille(pid, k) + ' ' : ''}${nb(s.sub || '')}</span></span><span class="s">${fait(pid, s) ? '' : enCours(pid, s) ? '<span class="role-t encours">en cours</span>' : roleHTML(r, s)}${ok}${defiIco(pid, s)}${plume(pid, s)}</span></a></li>`;
     }).join('')}</ol></section>`).join('')}</div>
     ${p.sortie ? (() => { /* 30/11/2026 (Augustin) : l’examen de fin de parcours dans son propre cartouche, en bas du plan */
       const so = P.sortie && P.sortie[pid];
@@ -35425,7 +35425,7 @@ const LABO = (function () {
     const ap = (AP[pid] || {})[s.id] || {};
     const loin = `<div class="conseils">${['c', 'd'].filter(c => ap[c]).map(c => `<a href="#serie-${pid}-${i}-${c}"><span>Série ${SERIE_T[c][0].toLowerCase()} · ${nItems(ap[c])} questions</span><span class="tag conseil">Approfondissement</span></a>`).join('')}${lots.map(d => `<a href="${LABO.lienLot(d.id)}"><span>${esc(d.nom)}</span><span class="tag conseil">Flashcards</span></a>`).join('')}<a href="#ceintures"><span>Passer la ceinture de ce domaine</span><span class="tag">Ceinture</span></a><a href="#memos"><span>Relire les mémos</span><span class="tag">Mémos</span></a></div>`;
     const F = flat(pid);
-    const side = `<div class="card side-plan${NP[pid].fle ? ' carte-fle' : ''}"><b>${esc(NP[pid].titre)}</b>${gestesDe(pid) ? `<a href="#gestes-${pid}" class="side-gestes"><span class="st">Atelier d’ouverture${NB}: les gestes du grammairien</span>${gestesFait(pid) ? '<span class="ok">✓</span>' : ''}</a>` : ''}${groupes(pid, 'div').map(g => `${g.avant}<div class="mh ${g.cl}">${g.num ? `<span class="tnum">${g.num}</span>` : '<span class="mdot"></span>'}${esc(g.titre)}</div>${g.ix.map(k => { const ss = F[k].s, pr = P.prog[key(pid, ss)], dd = domDe(F[k].m, ss); return `<a href="#etape-${pid}-${k}" class="${k === i ? 'cur' : ''}${g.num ? ' m-' + DOM[dd][1] : ''}">${g.num ? '<span class="mdot" title="' + esc(DOM[dd][0]) + '"></span>' : ''}<span class="st">${nb(ss.titre)}</span>${plume(pid, ss)}${pr && pr.done ? '<span class="ok">✓</span>' : r && r[ss.id] === 'travail' ? '<span class="role-t">!</span>' : ''}</a>`; }).join('')}`).join('')}</div>`;
+    const side = `<div class="card side-plan${NP[pid].fle ? ' carte-fle' : ''}"><b>${esc(NP[pid].titre)}</b>${gestesDe(pid) ? `<a href="#gestes-${pid}" class="side-gestes"><span class="st">Atelier d’ouverture${NB}: les gestes du grammairien</span>${gestesFait(pid) ? '<span class="ok">✓</span>' : ''}</a>` : ''}${groupes(pid, 'div').map(g => `${g.avant}<div class="mh ${g.cl}">${g.num ? `<span class="tnum">${g.num}</span>` : '<span class="mdot"></span>'}${esc(g.titre)}</div>${g.ix.map(k => { const ss = F[k].s, pr = P.prog[key(pid, ss)], dd = domDe(F[k].m, ss); return `<a href="#etape-${pid}-${k}" class="${k === i ? 'cur' : ''}${g.num ? ' m-' + DOM[dd][1] : ''}">${g.num ? '<span class="mdot" title="' + esc(DOM[dd][0]) + '"></span>' : ''}<span class="st">${nb(ss.titre)}</span>${defiIco(pid, ss)}${plume(pid, ss)}${pr && pr.done ? '<span class="ok">✓</span>' : r && r[ss.id] === 'travail' ? '<span class="role-t">!</span>' : ''}</a>`; }).join('')}`).join('')}</div>`;
     const dm = domDe(m, s);
     return `${crumbs(`<a href="#parcours-${pid}">${esc(NP[pid].titre)}</a>`, DOM[dm][0])}
     <div class="layout-step"><div class="n-step m-${DOM[dm][1]}">
@@ -35531,6 +35531,16 @@ const LABO = (function () {
   }
   const PLUME = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg>`;
   const plume = (pid, s) => { const d = gammeOK(pid, s); return d ? `<span class="plume" title="Gamme d’écriture validée par ton professeur le ${esc(d)}" role="img" aria-label="Gamme d’écriture validée">${PLUME}</span>` : ''; };
+  /* défi de l'étape terminé (Augustin, 17/12/2026 : « une icône dans le même style que pour la gamme ») : P.prog[clé].defi = jj/mm/aaaa */
+  const MONT = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/><path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19"/></svg>`;
+  const defiFait = (pid, s) => ((P.prog[key(pid, s)] || {}).defi) || null;
+  const defiIco = (pid, s) => { const d = s.defi && defiFait(pid, s); return d ? `<span class="plume defi-ico" title="Défi de l’étape fait le ${esc(d)}" role="img" aria-label="Défi fait">${MONT}</span>` : ''; };
+  function defiFini() {
+    if (!T || T.serie || T.gestes || !T.s || !T.s.defi) return;
+    const k = key(T.pid, T.s), pr = P.prog[k] || {}; if (pr.defi) return;
+    P.prog[k] = Object.assign(pr, { defi: today() }); save();
+    const d = document.getElementById('n-defi'); if (d && !d.querySelector('.defi-fin')) d.insertAdjacentHTML('beforeend', `<p class="fb ok defi-fin">${MONT} Défi terminé. Son icône apparait maintenant à côté de l’étape, dans le plan du parcours.</p>`);
+  }
   const infoHTML = t => `<span class="info" tabindex="0" role="note" aria-label="${esc(String(t).replace(/<[^>]+>/g, ''))}">i<span class="info-b">${nb(t)}</span></span>`;
   /* un exercice ; t = 'main' ou 'rappel' (compté à part) ; id = identifiant dans l’étape */
   function exo(e, t, id) {
@@ -35707,6 +35717,7 @@ const LABO = (function () {
     if (!ok) logErr(err, ex);
     retenirEtape(); /* progression en cours (07/12/2026) : enregistrée à chaque réponse */
     if (t === 'rappel' && C.n === C.total && C.ok < C.total) document.getElementById('sec-rappel').insertAdjacentHTML('beforeend', `<p class="fb ko">Relis le mémo ou l’étape du niveau précédent avant de continuer${NB}: la suite s’appuie dessus.</p>`);
+    if (t === 'defi' && C.n === C.total) defiFini();
     if (t === 'main' && C.n === C.total) terminer();
   }
   function terminer() {
@@ -36333,6 +36344,7 @@ const LABO = (function () {
     });
     if (!n) return;
     const h = document.querySelector('#vue .page-h'); if (h) h.insertAdjacentHTML('afterend', repriseHTML(k, n > 1 ? `${n} exercices déjà faits sont gardés.` : 'Un exercice déjà fait est gardé.'));
+    if (T.defi && T.defi.total && T.defi.n === T.defi.total) defiFini();
     if (T.main.total && T.main.n === T.main.total) terminer();
   }
   function reprendreDiag() {
@@ -39244,6 +39256,9 @@ window.LABO_API='/labo/api';
     for (const [k, s] of Object.entries(obj(b))) {
       const v = r[k];
       if (!v || (s && s.done && !v.done) || (s && s.done === v.done && (+s.score || 0) >= (+v.score || 0))) r[k] = s;
+      /* défi de l'étape fait (17/12/2026) : gardé quel que soit le côté retenu, la date la plus ancienne */
+      const dfs = [s && s.defi, v && v.defi].filter(x => typeof x === 'string').sort((x, y) => x.split('/').reverse().join('').localeCompare(y.split('/').reverse().join('')));
+      if (dfs.length && r[k] && typeof r[k] === 'object') r[k] = Object.assign({}, r[k], { defi: dfs[0] });
     }
     return r;
   }
