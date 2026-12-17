@@ -294,6 +294,7 @@ function typerLabo(array $l): array {
   if (array_key_exists('calli', $l) && !is_array($l['calli'])) unset($l['calli']);
   if (array_key_exists('mots', $l)) $l['mots'] = typerMots($l['mots']);
   if (array_key_exists('revisions', $l)) $l['revisions'] = typerRevisions($l['revisions']);
+  if (array_key_exists('fluence', $l)) $l['fluence'] = typerFluence($l['fluence']);
   return $l;
 }
 /* « Les révisions de la semaine » (16/12/2026, revisions.js) : boite de chaque notion et séance de chaque semaine */
@@ -301,6 +302,12 @@ function typerRevisions($r): array {
   $r = is_array($r) ? objA($r) : [];
   return ['n' => typerCarte($r['n'] ?? [], fn($x) => array_intersect_key(typer($x, ['b', 'ts'], ['d']), array_flip(['b', 'd', 'ts']))),
           's' => typerCarte($r['s'] ?? [], fn($x) => array_intersect_key(typer($x, ['ts', 'fin', 'ok', 'n', 'sec'], ['faible', 'res']), array_flip(['ts', 'fin', 'ok', 'n', 'sec', 'faible', 'res'])))];
+}
+/* atelier de fluence (16/12/2026, fluence.js) : lectures d’une minute { ts, d, tx: texte, m: mode, l: mots lus, e: erreurs, p?: prosodie } */
+function typerFluence($f): array {
+  $f = is_array($f) ? objA($f) : [];
+  return ['h' => array_slice(typerListe($f['h'] ?? [], function ($x) { $x = typer($x, ['ts', 'l', 'e', 'p'], ['d', 'tx', 'm']);
+    return array_intersect_key($x, array_flip(['ts', 'd', 'tx', 'm', 'l', 'e', 'p'])); }), -60)];
 }
 /* « Les mots nouveaux » (/mots/, Augustin 10/12/2026) : passages par jour, état de chaque mot, dernières révisions */
 function typerMots($m): array {
@@ -372,6 +379,11 @@ function fusion($A, $B): array {
       $r['rec'] = $r['rec'] ?: new stdClass();
       $x1 = $a['fini'] ?? ''; $x2 = $b['fini'] ?? ''; if ($x1 || $x2) $r['fini'] = $x1 && $x2 ? (jourFr($x1) <= jourFr($x2) ? $x1 : $x2) : ($x1 ?: $x2);
       $labo['calli'] = $r; } }
+  /* atelier de fluence (16/12/2026) : même réunion que merge.js fluence() */
+  if (isset($la['fluence']) || isset($lb['fluence'])) { $L = [];
+    foreach ([objA($la['fluence'] ?? [])['h'] ?? [], objA($lb['fluence'] ?? [])['h'] ?? []] as $h) foreach (is_array($h) ? array_values($h) : [] as $x) if (is_array($x)) $L[(string) ($x['ts'] ?? '')] = $x;
+    usort($L, fn($p, $q) => (float) ($p['ts'] ?? 0) <=> (float) ($q['ts'] ?? 0));
+    $labo['fluence'] = ['h' => array_slice(array_values($L), -60)]; }
   if (isset($la['mots']) || isset($lb['mots'])) $labo['mots'] = fusionMots($la['mots'] ?? [], $lb['mots'] ?? [], $maxi);
   /* révisions de la semaine (16/12/2026) : même réunion que merge.js revisions() */
   if (isset($la['revisions']) || isset($lb['revisions'])) { $a = objA($la['revisions'] ?? []); $b = objA($lb['revisions'] ?? []);
@@ -953,6 +965,8 @@ function prof(string $action, array $body): void {
           if (isset($Mo['m'])) $Mo['m'] = $filtre($Mo['m'], 'd');
           if (is_array($Mo['r'] ?? null)) { $a = count($Mo['r']); $Mo['r'] = array_values(array_filter($Mo['r'], fn($h) => !$du($h, 'd'))); $n += $a - count($Mo['r']); }
           $L['mots'] = $Mo; }
+        if (isset($L['fluence']) && is_array($L['fluence']) && is_array($L['fluence']['h'] ?? null)) { $a = count($L['fluence']['h']); /* atelier de fluence (16/12/2026) */
+          $L['fluence']['h'] = array_values(array_filter($L['fluence']['h'], fn($h) => !$du($h, 'd'))); $n += $a - count($L['fluence']['h']); }
         if (isset($L['parcours']) && is_array($L['parcours'])) {
           $P = $L['parcours'];
           foreach (['prog', 'diag', 'sortie'] as $k) if (isset($P[$k])) $P[$k] = $filtre($P[$k]);
@@ -1214,7 +1228,7 @@ function datesBadges(array $chrono, array $ceintures, string $niv, ?DateTimeImmu
     $pose('lb-1', $c['d']);
     if (count($v) >= 5) $pose('lb-5', $c['d']);
     if (count($v) >= 15) $pose('lb-15', $c['d']);
-    if (count(array_unique(array_column($v, 'ech'))) >= 5) $pose('lb-ech', $c['d']);
+    if (count(array_unique(array_column($v, 'ech'))) >= 6) $pose('lb-ech', $c['d']);
     if (isset($c['s']['score'], $c['s']['total']) && (float) $c['s']['score'] === (float) $c['s']['total']) $pose('lb-parfait', $c['d']);
     if ($nc && $c['niv'] !== '' && (int) $c['niv'] < $nc) $pose('lb-avance', $c['d']);
     if ($c['coul'] === 'noire') $pose('lb-noire', $c['d']);
