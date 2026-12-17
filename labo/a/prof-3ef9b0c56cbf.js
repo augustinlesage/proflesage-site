@@ -2455,6 +2455,7 @@ ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q &
     if (e.t === 'gamme-corr') return e.ok ? 'Gamme d’écriture corrigée par le professeur (mode révision)' : 'Correction de la gamme d’écriture effacée';
     if (e.t === 'gamme-mot') return `Mot du professeur sur la gamme d’écriture${e.ok ? '' : ' (à reprendre)'}${e.txt ? `${NB}: <span class="tb-expl">«${NNB}${esc(e.txt)}${NNB}»</span>` : ''}`;
     if (e.t === 'exercice' && /^Fluence · /.test(e.id || '') && e.n != null) return `Fluence «${NNB}${esc(e.id.slice(10))}${NNB}»${NB}: ${e.ok} mots correctement lus en une minute${+e.n !== +e.ok ? ` (${e.n} lus, ${e.n - e.ok} erreur${e.n - e.ok > 1 ? 's' : ''})` : ''}`; /* atelier de fluence (16/12/2026) */
+    if (e.t === 'exercice' && /^Fabrique des mots · /.test(e.id || '') && e.n != null) return `Fabrique des mots «${NNB}${esc(e.id.slice(20))}${NNB}»${NB}: ${e.ok} mot${+e.ok > 1 ? 's' : ''} sur ${e.n} réussi${+e.ok > 1 ? 's' : ''} du premier coup${e.sec ? ` (${Math.max(1, Math.round(e.sec / 60))}${NNB}min)` : ''}`; /* La fabrique des mots (17/12/2026) */
     if (e.t === 'exercice') return `Exercice «${NNB}${esc(e.id)}${NNB}»${e.ok != null ? `${NB}: ${e.ok}/${e.n}` : ''}`;
     if (e.t === 'lecon') return `Leçon «${NNB}${esc(e.id)}${NNB}»${e.done ? ' terminée' : ''}`;
     if (e.t === 'bilan') return `Bilan envoyé (${e.lots} lot${e.lots > 1 ? 's' : ''})`;
@@ -2791,6 +2792,17 @@ ${tuiles}${aRevoir}${tab ? `<p class="small mb-mots-l"><b>${Rv.length > L.length
       const ev = a.J.find(e => e.t === 'diagnostic' && e.id === h.pid && e.date === h.date && e.ts);
       L.push({ p: 'parcours', dg: 1, pct: Math.round(+h.ok / +h.n * 100) || 0, d: ev ? new Date(ev.ts) : d, cle,
         lib: (h.k === 's' ? 'Examen de fin de parcours' : 'Diagnostic') + (NP[h.pid] ? ' (parcours ' + NP[h.pid] + ')' : ''), sc: `${+h.ok || 0}/${h.n}` });
+    }
+    /* La fabrique des mots (17/12/2026) : chaque séance terminée (journal), sinon la dernière gardée dans l'état ; partie Approfondissement */
+    const FAB = 'Fabrique des mots · ', vuF = new Set();
+    for (const e of a.J) {
+      if (e.t !== 'exercice' || String(e.id || '').indexOf(FAB) !== 0 || !+e.n || !e.ts) continue;
+      const sig = e.id + '|' + e.date + '|' + e.ok + '/' + e.n + '|' + e.sec; if (vuF.has(sig)) continue; vuF.add(sig); vuF.add(e.id);
+      L.push({ p: 'approfondissement', pct: Math.round(+e.ok / +e.n * 100), d: new Date(e.ts), cle: e.id, lib: 'Fabrique des mots «' + NB + e.id.slice(FAB.length) + NB + '»', sc: `${e.ok}/${e.n}` });
+    }
+    for (const [k, x] of Object.entries(obj(obj(etat.labo).exercices))) {
+      if (k.indexOf(FAB) !== 0 || vuF.has(k) || !x || !+x.n) continue; const d = deFr(x.date); if (!d) continue;
+      L.push({ p: 'approfondissement', pct: Math.round(+x.ok / +x.n * 100), d, cle: k, lib: 'Fabrique des mots «' + NB + k.slice(FAB.length) + NB + '»', sc: `${x.ok}/${x.n}` });
     }
     for (const s of a.valides) L.push({ p: 'entrainements', pct: s.pct, d: s.d, lib: 'Lot «' + NB + s.nom + NB + '»', sc: `${s.ok}/${s.n}` });
     for (const [id, s] of Object.entries(obj(obj(etat.labo).ceintures))) {
