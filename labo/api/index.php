@@ -965,6 +965,31 @@ function prof(string $action, array $body): void {
       repondre(['ok' => true, 'n' => $n]);
     });
   }
+  /* remettre en état un compte dont la progression a été mélangée avec celle d'un autre élève (Augustin, 17/12/2026 :
+     onglet resté ouvert sur un ordinateur partagé). Le professeur envoie l'état nettoyé et les lignes du journal venues de l'autre
+     compte ; l'élève est déconnecté (pv + 1) pour que la copie mélangée de son navigateur soit effacée à la reconnexion. */
+  if ($action === 'remplacer-etat') {
+    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $etat = $body['etat'] ?? null;
+    if (!okId($cl) || !okId($el) || !is_array($etat) || !is_array($etat['labo'] ?? null)) erreur('Demande incomplète.');
+    if (strlen((string) json_encode($etat)) > MAX_ETAT) erreur('Progression trop volumineuse.', 413);
+    avecVerrou("$cl-$el", function () use ($cl, $el, $etat, $body) {
+      $r = lireJ(recRel($cl, $el)); if (!$r) erreur('Élève sans progression.', 404);
+      $retirer = [];
+      foreach ((is_array($body['retirer'] ?? null) ? $body['retirer'] : []) as $e) if (is_array($e)) { $k = json_encode(evenementPropre($e)); $retirer[$k] = ($retirer[$k] ?? 0) + 1; }
+      $n = 0;
+      if ($retirer) {
+        $J = lireJournal($cl, $el); $garde = [];
+        foreach ($J as $e) { $k = json_encode($e); if (!empty($retirer[$k])) { $retirer[$k]--; $n++; continue; } $garde[] = $e; }
+        $t = ''; foreach ($garde as $e) $t .= json_encode($e, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n";
+        file_put_contents(chemin("journal/$cl/$el.jsonl"), $t, LOCK_EX);
+      }
+      $p = etatPropreA($etat); $p['labo']['_compte'] = "$cl/$el";
+      $r['etat'] = ['labo' => $p['labo'] ?: new stdClass(), 'fc' => $p['fc'] ?: new stdClass()];
+      $r['pv'] = ($r['pv'] ?? 0) + 1; $r['maj'] = maintenant(); ecrireJ(recRel($cl, $el), $r);
+      ajouterJournal($cl, $el, [['ts' => maintenant(), 't' => 'remise']]);
+      repondre(['ok' => true, 'lignes' => $n]);
+    });
+  }
   if ($action === 'effacer-jour') {
     $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $jour = (string) ($body['jour'] ?? '');
     if (!okId($cl) || !okId($el) || !preg_match('/^(\d\d)\/(\d\d)\/(\d{4})$/', $jour, $m)) erreur('Demande incomplète.');

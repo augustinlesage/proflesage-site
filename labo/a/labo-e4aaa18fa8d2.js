@@ -40361,7 +40361,7 @@ ${GA.map(({ e, g }) => gammeHTML(e, g)).join('')}</ul>` : '<p class="small muted
     appro: e => e.t === 'etape' && APPRO(e),
     flash: e => e.t === 'serie' || e.t === 'bilan' || e.t === 'test',
     ceintures: e => e.t === 'ceinture' || e.t === 'ceinture-refus',
-    prof: e => e.t === 'gamme' || e.t === 'gamme-mot' || e.t === 'gamme-corr' || e.t === 'code'
+    prof: e => e.t === 'gamme' || e.t === 'gamme-mot' || e.t === 'gamme-corr' || e.t === 'code' || e.t === 'remise'
   };
   const HIS_P = [[1, 'Aujourd’hui'], [7, '7 derniers jours'], [30, '30 derniers jours'], [0, 'Depuis le début']];
   let HIS = { t: 'tout', el: '', j: 7, n: 200 };
@@ -40502,6 +40502,7 @@ ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q &
     if (e.t === 'lecon') return `Leçon «${NNB}${esc(e.id)}${NNB}»${e.done ? ' terminée' : ''}`;
     if (e.t === 'bilan') return `Bilan envoyé (${e.lots} lot${e.lots > 1 ? 's' : ''})`;
     if (e.t === 'code') return 'Code secret ' + esc(e.quoi || '');
+    if (e.t === 'remise') return 'Progression remise en état par le professeur (travail d’un autre élève retiré)';
     return esc(e.t);
   };
   /* « Mes bilans » (lot 6) : la vue de l'élève (bilans.js, référentiel LABO_BILANS_REF écrit par build_ovh.py) */
