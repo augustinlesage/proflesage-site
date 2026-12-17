@@ -1482,6 +1482,24 @@ html.dys .fab-tuile.fab-indice{box-shadow:0 0 0 4px var(--sun)}
 .fb .fab-decompo{margin:10px 0 6px}
 .fb .fab-note{margin:0 0 6px}
 .fb .fab-def{margin:6px 0 0}
+/* Chevron des menus déroulants, comme dans le Cahier de suivi (Augustin, 17/12/2026) */
+:root{--select-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23373e56' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='m3 6 5 5 5-5'/%3E%3C/svg%3E")}
+:root[data-theme="dark"]{--select-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23ece4d8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='m3 6 5 5 5-5'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--select-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23ece4d8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='m3 6 5 5 5-5'/%3E%3C/svg%3E")}}
+select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appearance:none;padding-right:30px!important;background-image:var(--select-chevron)!important;background-position:right 10px center!important;background-size:14px!important;background-repeat:no-repeat!important}
+@media (forced-colors:active){select:not([multiple]):is(:not([size]),[size="1"]){appearance:auto;-webkit-appearance:auto;background-image:none!important;padding-right:9px!important}}
+/* Espacement vertical des bulles (Augustin, 17/12/2026 : « Harmonise l'espacement vertical dans la bulle et fais-le partout ») :
+   aucune marge sous le dernier élément d'une carte, pour que le vide du bas soit égal à celui du haut (padding de la carte) */
+.card>:first-child{margin-top:0}
+.card>:is(:last-child,:not([hidden]):not(:has(~ :not([hidden],script,style,template)))),
+.card>:is(:last-child,:not([hidden]):not(:has(~ :not([hidden],script,style,template))))>:last-child,
+.card>:is(:last-child,:not([hidden]):not(:has(~ :not([hidden],script,style,template))))>:last-child>:last-child{margin-bottom:0!important}
+.card>:is(ol,ul):is(:last-child,:not(:has(~ :not([hidden],script,style,template))))>li:last-child{padding-bottom:0;border-bottom:0}
+/* barre de progression du plan : séparée des boutons comme deux blocs, pas collée */
+.card>.row+.n-d-prog.plan-prog{margin:14px 0 0}
+/* Espace entre la dernière ligne d'un en-tête de page et la bulle qui suit (Augustin, 17/12/2026 : « fais-le partout et retiens dans le style ») :
+   20 px, sauf dans #vue et #p-vue qui espacent déjà leurs blocs (gap) ; la ligne « Mis à jour » du professeur reste collée à son titre */
+:not(#vue,#p-vue)>.page-h+:not(.p-maj){margin-top:20px}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
@@ -1618,6 +1636,16 @@ html.dys .cpt-leg-col h4,html.dys .cpt-leg-col li b{color:var(--ink)}
 /* notification « Nouveau badge » (06/12/2026) */
 .bg-notif{position:fixed;right:16px;bottom:16px;z-index:60;width:min(320px,calc(100vw - 32px));background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 32px rgba(20,24,40,.2);padding:16px 16px 14px;text-align:center}
 .bg-notif[hidden]{display:none}
+/* pile des notifications (badges, gammes à reprendre) : l'une au-dessus de l'autre, jamais superposées (17/12/2026) */
+.notif-pile{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;flex-direction:column;gap:10px;width:min(320px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow-y:auto}
+.notif-pile:empty{display:none}
+.notif-pile .bg-notif{position:relative;right:auto;bottom:auto;width:auto;flex:none}
+.gm-notif{border-color:#d9a3a3}
+.gm-notif-c{display:flex;flex-direction:column;align-items:center;gap:4px}
+.gm-notif-c b{font-size:1.05rem}
+.gm-notif-c small{color:var(--muted);font-size:.84rem}
+.gm-notif-m{margin:6px 0 0;text-align:left;font-size:.9rem;line-height:1.4}
+.gm-notif-m span{font-weight:600}
 .bg-notif-x{position:absolute;top:8px;right:8px;border:0;background:transparent;color:var(--muted);cursor:pointer;padding:4px;border-radius:6px;display:grid;place-items:center}
 .bg-notif-x:hover{background:var(--soft);color:var(--ink)}
 .bg-notif-t{margin:0 0 8px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}

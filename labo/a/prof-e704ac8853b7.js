@@ -518,7 +518,11 @@ const CONSEILS = {
     const r = Object.assign({}, obj(a));
     for (const [k, s] of Object.entries(obj(b))) {
       const v = r[k];
-      if (!v || (s && s.done && !v.done) || (s && s.done === v.done && (+s.score || 0) >= (+v.score || 0))) r[k] = s;
+      const prisS = !v || (s && s.done && !v.done) || (s && s.done === v.done && (+s.score || 0) >= (+v.score || 0)); if (prisS) r[k] = s;
+      /* défi de l'étape fait (17/12/2026) : gardé quel que soit le côté retenu, la date la plus ancienne */
+      const dfs = [s && s.defi, v && v.defi].filter(x => typeof x === 'string').sort((x, y) => x.split('/').reverse().join('').localeCompare(y.split('/').reverse().join('')));
+      if (dfs.length && r[k] && typeof r[k] === 'object') r[k] = Object.assign({}, r[k], { defi: dfs[0] });
+      if (r[k] && typeof r[k] === 'object' && !r[k].reflexe) { const o = prisS ? v : s; if (o && Array.isArray(o.reflexe)) r[k] = Object.assign({}, r[k], { reflexe: o.reflexe }); }
     }
     return r;
   }

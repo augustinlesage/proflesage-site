@@ -10035,7 +10035,7 @@ window.GESTES = (function () {
   /* ------------------------------ 6ᵉ : Alphonse Daudet ------------------------------ */
   const n6 = {
     titre: TITRE, duree: 'Environ 25 minutes',
-    pitch: 'Avant le diagnostic, découvre les sept gestes que tu referas dans tout le parcours : observer, supprimer, déplacer, remplacer, ajouter, encadrer, transformer.',
+    pitch: 'Avant le diagnostic, découvre les sept gestes que tu referas dans tout le parcours.',
     intro: 'Un grammairien observe la langue comme un savant : il fait des essais sur les phrases, compare, puis en tire une règle. Dans cet atelier, tu fais ses gestes sur le début d’un conte d’Alphonse Daudet.',
     texte: { titre: 'La chèvre de M. Seguin',
       html: '<p>M. Seguin n’avait jamais eu de bonheur avec ses chèvres.</p><p>Il les perdait toutes de la même façon : un beau matin, elles cassaient leur corde, s’en allaient dans la montagne, et là-haut le loup les mangeait. Ni les caresses de leur maitre, ni la peur du loup, rien ne les retenait.</p><p>[…] M. Seguin avait derrière sa maison un clos entouré d’aubépines. C’est là qu’il mit sa nouvelle pensionnaire. Il l’attacha à un pieu, au plus bel endroit du pré, en ayant soin de lui laisser beaucoup de corde, et de temps en temps il venait voir si elle était bien. La chèvre se trouvait très heureuse et broutait l’herbe de si bon cœur que M. Seguin était ravi.</p>',
@@ -10107,7 +10107,7 @@ window.GESTES = (function () {
   /* ------------------------------ 5ᵉ : Jules Verne ------------------------------ */
   const n5 = {
     titre: TITRE, duree: 'Environ 25 minutes',
-    pitch: 'Avant le diagnostic, refais les sept gestes du grammairien sur un roman d’aventures : observer, supprimer, déplacer, remplacer, ajouter, encadrer, transformer.',
+    pitch: 'Avant le diagnostic, refais les sept gestes du grammairien sur un roman d’aventures.',
     intro: 'Le grammairien fait des essais sur les phrases, compare, puis en tire une règle. En 5ᵉ, ses gestes t’aident à trouver le COD et le COI, les expansions du nom et la subordonnée relative. Tu les fais sur le début d’un roman de Jules Verne.',
     texte: { titre: 'Vingt mille lieues sous les mers',
       html: '<p>L’année 1866 fut marquée par un évènement bizarre, un phénomène inexpliqué et inexplicable que personne n’a sans doute oublié. Sans parler des rumeurs qui agitaient les populations des ports et surexcitaient l’esprit public à l’intérieur des continents, les gens de mer furent particulièrement émus. […]</p><p>En effet, depuis quelque temps, plusieurs navires s’étaient rencontrés sur mer avec « une chose énorme », un objet long, fusiforme, parfois phosphorescent, infiniment plus vaste et plus rapide qu’une baleine.</p>',
@@ -10178,7 +10178,7 @@ window.GESTES = (function () {
   /* ------------------------------ 4ᵉ : Guy de Maupassant ------------------------------ */
   const n4 = {
     titre: TITRE, duree: 'Environ 25 minutes',
-    pitch: 'Avant le diagnostic, refais les sept gestes du grammairien sur une nouvelle de Maupassant : observer, supprimer, déplacer, remplacer, ajouter, encadrer, transformer.',
+    pitch: 'Avant le diagnostic, refais les sept gestes du grammairien sur une nouvelle de Maupassant.',
     intro: 'Le grammairien fait des essais sur les phrases, compare, puis en tire une règle. En 4ᵉ, ses gestes t’aident à reconnaitre l’attribut du sujet, la voix passive, l’apposition et les subordonnées. Tu les fais sur le début d’une nouvelle de Guy de Maupassant.',
     texte: { titre: 'La Parure',
       html: '<p>C’était une de ces jolies et charmantes filles, nées, comme par une erreur du destin, dans une famille d’employés. Elle n’avait pas de dot, pas d’espérances, aucun moyen d’être connue, comprise, aimée, épousée par un homme riche et distingué ; et elle se laissa marier avec un petit commis du ministère de l’instruction publique.</p><p>[…] Elle souffrait sans cesse, se sentant née pour toutes les délicatesses et tous les luxes. Elle souffrait de la pauvreté de son logement, de la misère des murs, de l’usure des sièges, de la laideur des étoffes.</p>',
@@ -10248,7 +10248,7 @@ window.GESTES = (function () {
   /* ------------------------------ 3ᵉ : Émile Zola ------------------------------ */
   const n3 = {
     titre: TITRE, duree: 'Environ 25 minutes',
-    pitch: 'Avant le diagnostic, refais les sept gestes du grammairien sur l’ouverture d’un grand roman : observer, supprimer, déplacer, remplacer, ajouter, encadrer, transformer.',
+    pitch: 'Avant le diagnostic, refais les sept gestes du grammairien sur l’ouverture d’un grand roman.',
     intro: 'Le grammairien fait des essais sur les phrases, compare, puis en tire une règle. En 3ᵉ, ses gestes t’aident à analyser les phrases longues, les subordonnées circonstancielles et la voix passive, et à les réécrire au brevet. Tu les fais sur la première page de <i>Germinal</i>.',
     texte: { titre: 'Germinal',
       html: '<p>Dans la plaine rase, sous la nuit sans étoiles, d’une obscurité et d’une épaisseur d’encre, un homme suivait seul la grande route de Marchiennes à Montsou, dix kilomètres de pavé coupant tout droit, à travers les champs de betteraves. Devant lui, il ne voyait même pas le sol noir, et il n’avait la sensation de l’immense horizon plat que par les souffles du vent de mars, des rafales larges comme sur une mer, glacées d’avoir balayé des lieues de marais et de terres nues. Aucune ombre d’arbre ne tachait le ciel, le pavé se déroulait avec la rectitude d’une jetée, au milieu de l’embrun aveuglant des ténèbres.</p>',
@@ -10319,7 +10319,7 @@ window.GESTES = (function () {
   /* ------------------------------ FLE : Jules Renard ------------------------------ */
   const nfle = {
     titre: TITRE, duree: 'Environ 20 minutes',
-    pitch: 'Avant le diagnostic, découvre les gestes qui aident à comprendre une phrase en français : observer, supprimer, déplacer, remplacer, ajouter, encadrer, transformer.',
+    pitch: 'Avant le diagnostic, découvre les gestes qui aident à comprendre une phrase en français.',
     intro: 'Pour comprendre une phrase en français, on peut faire des essais : enlever un mot, le changer de place, le remplacer. Ce sont les gestes du grammairien. Tu les fais sur un court texte de Jules Renard.',
     consigne: 'Lis le texte. Puis fais les gestes, dans l’ordre. Lis les phrases à voix basse : est-ce qu’elles sont correctes ? À la fin, tu as le badge « Grammairien ».',
     texte: { titre: 'Poil de Carotte : la pioche',
@@ -34482,6 +34482,8 @@ const LABO = (function () {
         steps.push(['', 'Commencer le ' + NP[pid].titre, 'Un diagnostic, puis ton parcours personnalisé', '#diag-' + pid]);
       }
     }
+    /* gamme d’écriture que le professeur demande de reprendre (17/12/2026) : en tête de « Ma suite » */
+    if (P2 && P2.gammesAReprendre) P2.gammesAReprendre().slice(0, 3).reverse().forEach(g => steps.unshift(['todo', 'Gamme à reprendre' + NB + ': ' + g.titre, `Le mot de ton professeur${g.d ? ' du ' + g.d : ''} · ${g.parcours}`, `#etape-${g.pid}-${g.i}`]));
     const C = window.CEINT;
     if (C) {
       const nx = C.prochaine(S.niveau);
@@ -35294,7 +35296,7 @@ const LABO = (function () {
     <div class="plan">${groupes(pid, 'h2').map(g => `${g.avant}<section class="mod ${g.cl}"><h3>${g.num ? `<span class="tnum">${g.num}</span>` : g.dot ? '<span class="mdot"></span>' : ''}${esc(g.titre)}</h3><ol>${g.ix.map(k => {
       const s = f[k].s, pr = P.prog[key(pid, s)];
       const ok = pr && pr.done ? '✓ ' + etoiles(pr.score, pr.total) : '';
-      return `<li><a class="stp" href="#etape-${pid}-${k}"><span class="t"><b>${nb(s.titre)}</b><span>${g.num ? pastille(pid, k) + ' ' : ''}${nb(s.sub || '')}</span></span><span class="s">${fait(pid, s) ? '' : enCours(pid, s) ? '<span class="role-t encours">en cours</span>' : roleHTML(r, s)}${ok}${plume(pid, s)}</span></a></li>`;
+      return `<li><a class="stp" href="#etape-${pid}-${k}"><span class="t"><b>${nb(s.titre)}</b><span>${g.num ? pastille(pid, k) + ' ' : ''}${nb(s.sub || '')}</span></span><span class="s">${fait(pid, s) ? '' : enCours(pid, s) ? '<span class="role-t encours">en cours</span>' : roleHTML(r, s)}${ok}${defiIco(pid, s)}${plume(pid, s)}</span></a></li>`;
     }).join('')}</ol></section>`).join('')}</div>
     ${p.sortie ? (() => { /* 30/11/2026 (Augustin) : l’examen de fin de parcours dans son propre cartouche, en bas du plan */
       const so = P.sortie && P.sortie[pid];
@@ -35413,7 +35415,7 @@ const LABO = (function () {
     const gmot = s.gamme ? ((window.LABO_GAMMES_MOT || {})[pid + ':' + s.id + ':w0'] || null) : null;
     /* mode révision (09/12/2026) : ta gamme corrigée par le professeur, enlevé barré en rouge, ajouté en rouge (LABO_TDB.diffHTML) */
     const gcorr = gmot && gmot.c ? `<p><b>Ta gamme corrigée par ton professeur</b></p><p class="gamme-mot-t rv">${typeof LABO_TDB !== 'undefined' && LABO_TDB.diffHTML ? LABO_TDB.diffHTML(gmot.o || '', gmot.c) : esc(gmot.c)}</p><p class="small muted"><del class="rv-del">Barré en rouge</del>${NB}: ce qu’il a enlevé. <ins class="rv-ins">En rouge</ins>${NB}: ce qu’il a ajouté.</p>` : '';
-    const gmotH = gmot && (gmot.t || gmot.r || gmot.c) ? `<div class="gamme-mot${gmot.r ? ' reprendre' : ''}">${gmot.t || gmot.r ? `<p><b>Le mot de ton professeur</b>${gmot.d ? ` <span class="small muted">(${esc(gmot.d)})</span>` : ''}</p>` : ''}${gmot.t ? `<p class="gamme-mot-t">${esc(gmot.t)}</p>` : ''}${gcorr}${gmot.r && !gv ? `<p class="small"><b>Reprends ta gamme</b> en tenant compte de ce mot, puis renvoie-la.</p>` : ''}</div>` : '';
+    const gmotH = gmot && (gmot.t || gmot.r || gmot.c) ? `<div class="gamme-mot${gmot.r ? ' reprendre' : ''}">${gmot.t || gmot.r ? `<p><b>Le mot de ton professeur</b>${gmot.d ? ` <span class="small muted">(${esc(gmot.d)})</span>` : ''}</p>` : ''}${gmot.t ? `<p class="gamme-mot-t">${esc(gmot.t)}</p>` : ''}${gcorr}${gmot.r && !gv ? (gammeRenvoyee(pid, s) ? `<p class="small"><b>Gamme renvoyée.</b> Ton professeur va la relire.</p>` : `<p class="small"><b>Reprends ta gamme</b> en tenant compte de ce mot${NB}: clique sur «${NB}Modifier${NB}», corrige, puis renvoie-la.</p>`) : ''}</div>` : '';
     const gm = s.gamme ? (gv ? `<p class="gamme-ok"><span class="plume">${PLUME}</span> Ton professeur a validé ta gamme le ${esc(gv)}${NB}: une plume de plus${NB}!</p>` : '') + gmotH + exo(Object.assign({ kind: 'explique', libre: true, titre: s.gamme.titre || 'J’écris', info: 'Une courte production pour utiliser ce que tu as appris. Elle est envoyée à ton professeur.' }, { items: [Object.assign({ libre: true, gamme: true }, s.gamme)] }), 'gamme', 'w0') : '';
     /* deux couches pour les classes hétérogènes : reprendre les bases du cycle 3 / aller plus loin */
     const role = r && r[s.id];
@@ -35423,7 +35425,7 @@ const LABO = (function () {
     const ap = (AP[pid] || {})[s.id] || {};
     const loin = `<div class="conseils">${['c', 'd'].filter(c => ap[c]).map(c => `<a href="#serie-${pid}-${i}-${c}"><span>Série ${SERIE_T[c][0].toLowerCase()} · ${nItems(ap[c])} questions</span><span class="tag conseil">Approfondissement</span></a>`).join('')}${lots.map(d => `<a href="${LABO.lienLot(d.id)}"><span>${esc(d.nom)}</span><span class="tag conseil">Flashcards</span></a>`).join('')}<a href="#ceintures"><span>Passer la ceinture de ce domaine</span><span class="tag">Ceinture</span></a><a href="#memos"><span>Relire les mémos</span><span class="tag">Mémos</span></a></div>`;
     const F = flat(pid);
-    const side = `<div class="card side-plan${NP[pid].fle ? ' carte-fle' : ''}"><b>${esc(NP[pid].titre)}</b>${gestesDe(pid) ? `<a href="#gestes-${pid}" class="side-gestes"><span class="st">Atelier d’ouverture${NB}: les gestes du grammairien</span>${gestesFait(pid) ? '<span class="ok">✓</span>' : ''}</a>` : ''}${groupes(pid, 'div').map(g => `${g.avant}<div class="mh ${g.cl}">${g.num ? `<span class="tnum">${g.num}</span>` : '<span class="mdot"></span>'}${esc(g.titre)}</div>${g.ix.map(k => { const ss = F[k].s, pr = P.prog[key(pid, ss)], dd = domDe(F[k].m, ss); return `<a href="#etape-${pid}-${k}" class="${k === i ? 'cur' : ''}${g.num ? ' m-' + DOM[dd][1] : ''}">${g.num ? '<span class="mdot" title="' + esc(DOM[dd][0]) + '"></span>' : ''}<span class="st">${nb(ss.titre)}</span>${plume(pid, ss)}${pr && pr.done ? '<span class="ok">✓</span>' : r && r[ss.id] === 'travail' ? '<span class="role-t">!</span>' : ''}</a>`; }).join('')}`).join('')}</div>`;
+    const side = `<div class="card side-plan${NP[pid].fle ? ' carte-fle' : ''}"><b>${esc(NP[pid].titre)}</b>${gestesDe(pid) ? `<a href="#gestes-${pid}" class="side-gestes"><span class="st">Atelier d’ouverture${NB}: les gestes du grammairien</span>${gestesFait(pid) ? '<span class="ok">✓</span>' : ''}</a>` : ''}${groupes(pid, 'div').map(g => `${g.avant}<div class="mh ${g.cl}">${g.num ? `<span class="tnum">${g.num}</span>` : '<span class="mdot"></span>'}${esc(g.titre)}</div>${g.ix.map(k => { const ss = F[k].s, pr = P.prog[key(pid, ss)], dd = domDe(F[k].m, ss); return `<a href="#etape-${pid}-${k}" class="${k === i ? 'cur' : ''}${g.num ? ' m-' + DOM[dd][1] : ''}">${g.num ? '<span class="mdot" title="' + esc(DOM[dd][0]) + '"></span>' : ''}<span class="st">${nb(ss.titre)}</span>${defiIco(pid, ss)}${plume(pid, ss)}${pr && pr.done ? '<span class="ok">✓</span>' : r && r[ss.id] === 'travail' ? '<span class="role-t">!</span>' : ''}</a>`; }).join('')}`).join('')}</div>`;
     const dm = domDe(m, s);
     return `${crumbs(`<a href="#parcours-${pid}">${esc(NP[pid].titre)}</a>`, DOM[dm][0])}
     <div class="layout-step"><div class="n-step m-${DOM[dm][1]}">
@@ -35516,8 +35518,31 @@ const LABO = (function () {
   /* relecture d’Augustin (07/12/2026) : les consignes de méthode vont dans un (i) à côté du titre, sans lecture à voix haute */
   /* plume : gamme d'écriture validée par le professeur (07/12/2026, window.LABO_GAMMES rempli par serveur/sync.js) */
   const gammeOK = (pid, s) => ((window.LABO_GAMMES || {})[pid + ':' + s.id + ':w0']) || null;
+  /* gammes « à reprendre » (Augustin, 17/12/2026 : l'élève ne le voyait qu'en rouvrant l'étape) : mot du professeur avec r,
+     gamme pas validée et pas renvoyée depuis (P.textes[…].ts postérieur au mot) ; même règle que tdb.js aReprendre */
+  const motGamme = (pid, s) => (window.LABO_GAMMES_MOT || {})[pid + ':' + s.id + ':w0'] || null;
+  const gammeRenvoyee = (pid, s) => { const m = motGamme(pid, s), x = (P.textes || {})[pid + ':' + s.id + ':w0-0'];
+    if (!m || !x || !x.ts) return false; const t = m.ts ? Date.parse(m.ts) : m.d ? Date.parse(m.d.split('/').reverse().join('-') + 'T23:59:59') : NaN; return !isNaN(t) && Date.parse(x.ts) > t; };
+  const gammeAReprendre = (pid, s) => { const m = motGamme(pid, s); return !!(s.gamme && m && m.r && !gammeOK(pid, s) && !gammeRenvoyee(pid, s)); };
+  function gammesAReprendre() {
+    const L = [];
+    Object.keys(NP).forEach(pid => { if (NP[pid].enPreparation) return; flat(pid).forEach((x, i) => { if (x && x.s && gammeAReprendre(pid, x.s)) L.push({ pid, i, id: pid + ':' + x.s.id + ':w0', titre: String(x.s.titre || '').replace(/<[^>]+>/g, ''), parcours: NP[pid].titre, d: motGamme(pid, x.s).d || '' }); }); });
+    return L;
+  }
   const PLUME = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg>`;
   const plume = (pid, s) => { const d = gammeOK(pid, s); return d ? `<span class="plume" title="Gamme d’écriture validée par ton professeur le ${esc(d)}" role="img" aria-label="Gamme d’écriture validée">${PLUME}</span>` : ''; };
+  /* défi de l'étape terminé (Augustin, 17/12/2026 : « une icône dans le même style que pour la gamme ») : P.prog[clé].defi = jj/mm/aaaa */
+  const MONT = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/><path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19"/></svg>`;
+  const defiFait = (pid, s) => ((P.prog[key(pid, s)] || {}).defi) || null;
+  /* Augustin, 17/12/2026 : l'icône demande aussi la série Réflexe (pr.reflexe = [score, secondes]) */
+  const reflexeFait = (pid, s) => !s.reflexe || !!(P.prog[key(pid, s)] || {}).reflexe;
+  const defiIco = (pid, s) => { const d = s.defi && defiFait(pid, s); return d && reflexeFait(pid, s) ? `<span class="plume defi-ico" title="Défi et série Réflexe de l’étape faits (défi le ${esc(d)})" role="img" aria-label="Défi et Réflexe faits">${MONT}</span>` : ''; };
+  function defiFini() {
+    if (!T || T.serie || T.gestes || !T.s || !T.s.defi) return;
+    const k = key(T.pid, T.s), pr = P.prog[k] || {}; if (pr.defi) return;
+    P.prog[k] = Object.assign(pr, { defi: today() }); save();
+    const d = document.getElementById('n-defi'); if (d && !d.querySelector('.defi-fin')) d.insertAdjacentHTML('beforeend', `<p class="fb ok defi-fin">${MONT} Défi terminé. ${reflexeFait(T.pid, T.s) ? 'Son icône apparait maintenant à côté de l’étape, dans le plan du parcours.' : 'Fais aussi la série Réflexe ci-dessous${NB}: l’icône apparaitra alors à côté de l’étape, dans le plan du parcours.'}</p>`);
+  }
   const infoHTML = t => `<span class="info" tabindex="0" role="note" aria-label="${esc(String(t).replace(/<[^>]+>/g, ''))}">i<span class="info-b">${nb(t)}</span></span>`;
   /* un exercice ; t = 'main' ou 'rappel' (compté à part) ; id = identifiant dans l’étape */
   function exo(e, t, id) {
@@ -35694,6 +35719,7 @@ const LABO = (function () {
     if (!ok) logErr(err, ex);
     retenirEtape(); /* progression en cours (07/12/2026) : enregistrée à chaque réponse */
     if (t === 'rappel' && C.n === C.total && C.ok < C.total) document.getElementById('sec-rappel').insertAdjacentHTML('beforeend', `<p class="fb ko">Relis le mémo ou l’étape du niveau précédent avant de continuer${NB}: la suite s’appuie dessus.</p>`);
+    if (t === 'defi' && C.n === C.total) defiFini();
     if (t === 'main' && C.n === C.total) terminer();
   }
   function terminer() {
@@ -36202,7 +36228,7 @@ const LABO = (function () {
       /* gamme qui semble venir de l'IA (15/12/2026) : premier envoi bloqué avec l'alerte ; renvoyée telle quelle, elle part marquée pour le professeur */
       const ia = x.gamme ? iaIndice(txt, ta) : 0;
       if (ia && a === 'ex-env') { fb(item, false, IA_ALERTE + `<div class="row ia-choix"><button type="button" class="btn small" data-x="ia-revoir">Revoir mon texte</button><button type="button" class="btn ghost small" data-x="ia-confirme">Je confirme ne pas avoir triché</button></div>`); item.querySelector('.fb').classList.add('ia-alerte'); return; }
-      P.textes = P.textes || {}; P.textes[exCle(k)] = Object.assign({ t: txt, d: today(), q: plain(x.p).slice(0, 140) }, ia ? { ia } : {}); save();
+      P.textes = P.textes || {}; P.textes[exCle(k)] = Object.assign({ t: txt, d: today(), q: plain(x.p).slice(0, 140), ts: new Date().toISOString() }, ia ? { ia } : {}); save(); /* ts : gamme renvoyée après « à reprendre » (17/12/2026) */
       ta.disabled = true; item.querySelectorAll('[data-x="ex-cr"]').forEach(c => { c.disabled = true; }); item.querySelector('.ex-cpt').textContent = 'Envoyé le ' + today();
       const envB = item.querySelector('[data-x="ex-env"]'); if (envB) envB.outerHTML = '<button type="button" class="btn ghost small" data-x="ex-modif">Modifier</button>';
       item.querySelector('.ex-auto').hidden = false;
@@ -36320,6 +36346,7 @@ const LABO = (function () {
     });
     if (!n) return;
     const h = document.querySelector('#vue .page-h'); if (h) h.insertAdjacentHTML('afterend', repriseHTML(k, n > 1 ? `${n} exercices déjà faits sont gardés.` : 'Un exercice déjà fait est gardé.'));
+    if (T.defi && T.defi.total && T.defi.n === T.defi.total) defiFini();
     if (T.main.total && T.main.n === T.main.total) terminer();
   }
   function reprendreDiag() {
@@ -36365,7 +36392,7 @@ const LABO = (function () {
   const fleFond = () => document.documentElement.classList.toggle('fle', /^#(parcours|diag|sortie|etape|serie|gestes)-nfle/.test(location.hash));
   window.addEventListener('hashchange', fleFond);
 
-  window.PARC2 = { gestesDe, gestesFait, travailHTML, cartes, flat, progres, roles, statuts, ERR, DOM, NP, approPage, approConseils, approAccueil, prochaines, domDe, diagFait, fait, toutFait };
+  window.PARC2 = { gammesAReprendre, gestesDe, gestesFait, travailHTML, cartes, flat, progres, roles, statuts, ERR, DOM, NP, approPage, approConseils, approAccueil, prochaines, domDe, diagFait, fait, toutFait };
   vues.parcours2 = h => {
     fleFond();
     const sm = h.match(/^serie-(n6|n5|n4|n3|nfle|n0)-(\d+)-([cd])$/); if (sm && NP[sm[1]]) { const k = chronoDe(sm[1], Number(sm[2]), sm[3]); if (k) chronoDebut(k); return serie(sm[1], Number(sm[2]), sm[3]); }
@@ -38429,7 +38456,7 @@ window.FABRIQUE = FABRIQUE;
    État : LABO.S.calli = { c: {'station:k': 1} cases cochées, d: {station: date} défis réussis, f: {station: date} bases faites,
    rec: {t0, t1, l0, l1, minute, phrase, sauts, flash}, fini: date } ; résumé pour le journal et le tableau de bord :
    LABO.S.exercices['Atelier de calligraphie'] = { date, ok, n, done, defis }. Atelier terminé = toutes les stations
-   (« Bases ») faites : le serveur le signale au Cahier de suivi, qui donne le badge « Belle écriture » (f-ecriture).
+   (« Bases ») faites. Le badge « Belle écriture » (f-ecriture) est donné par le professeur seul, dans le Cahier de suivi (17/12/2026).
    ==================================================================== */
 const ATELIER = (function () {
   const { S, save, esc, NB, today } = LABO;
@@ -38654,7 +38681,7 @@ const ATELIER = (function () {
     const cle = MOTS_PAPIER.map(m => { let s = ''; [...m].forEach((c, j) => { s += (sautsDe(m).includes(j) ? ' | ' : '') + c; }); return s; });
     return `<section class="cp-page cp-couv"><h1>Atelier de calligraphie</h1><p class="cp-sous">Belle écriture · livret de l’élève</p>
       <p>Prénom${NB}: ……………………………… Classe${NB}: ……………… Commencé le${NB}: ……/……/…………</p>
-      <p>Une écriture lisible, régulière et assez rapide, ça s’apprend. Pour chaque station, lis la fiche, fais la feuille d’entrainement, puis coche les <b>bases</b>. Le <b>défi</b> est facultatif. Quand toutes les bases sont faites, montre ton livret à ton professeur${NB}: tu gagnes le badge «${NB}Belle écriture${NB}».</p>
+      <p>Une écriture lisible, régulière et assez rapide, ça s’apprend. Pour chaque station, lis la fiche, fais la feuille d’entrainement, puis coche les <b>bases</b>. Le <b>défi</b> est facultatif. Quand toutes les bases sont faites, montre ton livret à ton professeur${NB}: c’est lui qui donne le badge «${NB}Belle écriture${NB}» quand ton écriture est soignée.</p>
       <table class="cp-tab"><tr><th>Station</th><th>Bases</th><th>Défi</th><th>Date</th></tr>${ST.map((st, i) => `<tr><td>${i + 1}. ${esc(st.t)}</td><td>${BOITE}</td><td>${BOITE}</td><td></td></tr>`).join('')}</table>
       <p class="small">Méthode inspirée de «${NB}Mes cahiers d’écriture${NB}» (Laurence Pierson, MDI)${NB}; consignes et exercices réécrits pour le collège. Modèles en police Playwrite FR Moderne (SIL OFL).</p>${PIED}</section>
       ${ST.map(ficheHTML).join('')}
@@ -38683,11 +38710,13 @@ const ATELIER = (function () {
      S.graphie : envoyé par le Cahier (champ « Problèmes de graphie ? » = Oui), reçu à la connexion (sync.js). Les autres élèves gardent
      la même carte, mais en bas de l'Approfondissement, et la dernière ligne de l'accueil (Augustin : « le lien normal, mais en bas »). */
   const signale = () => S.graphie === true;
+  /* badge « Belle écriture » donné par le professeur dans le Cahier de suivi (17/12/2026) : sync.js lit les badges de l'élève */
+  const badgeDonne = () => !!window.LABO_CALLI_BADGE;
   function carte(pos) {
     const b = bilan(), x = C();
     if ((pos === 'bas') === signale()) return '';
-    return `<a class="card calli-carte" href="#atelier-ecriture"><span class="calli-med">${medaille(!!x.fini, 64)}</span><span class="calli-ct"><span class="row"><span class="pill">Atelier</span>${signale() && !x.fini ? '<span class="tag conseil">Conseillé pour toi</span>' : ''}</span><b>Atelier de calligraphie</b>
-      <span class="small muted">Posture, gestes, lettres, copie et vitesse, sur papier, avec des feuilles à imprimer. Termine les ${b.n} stations pour gagner le badge «${NB}Belle écriture${NB}».</span>
+    return `<a class="card calli-carte" href="#atelier-ecriture"><span class="calli-med">${medaille(badgeDonne(), 64)}</span><span class="calli-ct"><span class="row"><span class="pill">Atelier</span>${signale() && !x.fini ? '<span class="tag conseil">Conseillé pour toi</span>' : ''}</span><b>Atelier de calligraphie</b>
+      <span class="small muted">Posture, gestes, lettres, copie et vitesse, sur papier, avec des feuilles à imprimer. Termine les ${b.n} stations, puis montre ton travail à ton professeur${NB}: c’est lui qui donne le badge «${NB}Belle écriture${NB}».</span>
       <span class="calli-prog"><span class="prog"><div style="width:${Math.round(b.ok / b.n * 100)}%"></div></span><span class="small">${x.fini ? 'Terminé le ' + esc(x.fini) : b.ok + ' / ' + b.n + ' stations'}${b.defis ? ' · ' + b.defis + ' défi' + (b.defis > 1 ? 's' : '') : ''}</span></span></span></a>`;
   }
   const accueilLigne = () => { const b = bilan(), x = C(); return ['#atelier-ecriture', 'Atelier de calligraphie', x.fini ? 'Terminé' : b.ok ? b.ok + '/' + b.n : 'Badge', signale() && !x.fini]; };
@@ -38698,8 +38727,8 @@ const ATELIER = (function () {
     const suiv = ST.find(st => !basesFaites(st));
     return `<nav class="crumbs" aria-label="Fil d’Ariane"><a href="#approfondissement">Approfondissement</a> › Atelier de calligraphie</nav>
     <div class="page-h"><h2>Atelier de calligraphie</h2><p>Une écriture lisible, régulière et assez rapide, ça s’apprend. L’atelier se fait <b>sur papier</b>${NB}: chaque station explique le geste, propose une feuille Seyès à imprimer, puis des <b>bases</b> à cocher et un <b>défi</b> pour aller plus loin.</p></div>
-    <section class="card calli-badge"><span class="calli-med">${medaille(!!x.fini, 84)}</span><div><h3>Badge «${NB}Belle écriture${NB}»</h3>
-      <p class="small">${x.fini ? `Atelier terminé le ${esc(x.fini)}. Le badge s’ajoute à ton Cahier de suivi et apparait dans «${NB}Mes badges${NB}».` : `Fais les bases des ${b.n} stations pour gagner le badge du Cahier de suivi. Les défis sont facultatifs${NB}: ils montrent jusqu’où tu es allé.`}</p>
+    <section class="card calli-badge"><span class="calli-med">${medaille(badgeDonne(), 84)}</span><div><h3>Badge «${NB}Belle écriture${NB}»</h3>
+      <p class="small">${badgeDonne() ? `Ton professeur t’a donné le badge du Cahier de suivi${NB}: il apparait dans «${NB}Mes badges${NB}».` : x.fini ? `Atelier terminé le ${esc(x.fini)}. Montre ton livret à ton professeur${NB}: c’est lui qui donne le badge du Cahier de suivi, quand ton écriture est soignée.` : `Fais les bases des ${b.n} stations, puis montre ton livret à ton professeur${NB}: c’est lui qui donne le badge du Cahier de suivi. Les défis sont facultatifs${NB}: ils montrent jusqu’où tu es allé.`}</p>
       <div class="calli-prog"><span class="prog"><div style="width:${Math.round(b.ok / b.n * 100)}%"></div></span><span class="small">${b.ok} / ${b.n} stations · ${b.defis} défi${b.defis > 1 ? 's' : ''} réussi${b.defis > 1 ? 's' : ''}</span></div>
       <div class="row">${suiv ? `<a class="btn small" href="#atelier-ecriture-${suiv.s}">${b.ok ? 'Continuer' : 'Commencer'}${NB}: ${esc(suiv.t)} →</a>` : ''}<button class="btn ghost small" type="button" data-x="calli-livret">Imprimer tout l’atelier (livret PDF)</button></div></div></section>
     <div class="calli-etapes">${ETAPES.map((e, i) => `<section class="card calli-et"><h3><span class="tnum">${i + 1}</span>${esc(e[0])}</h3><p class="small muted">${esc(e[1])}</p><ol>${ST.filter(st => st.e === i).map(st => {
@@ -39228,7 +39257,11 @@ window.LABO_API='/labo/api';
     const r = Object.assign({}, obj(a));
     for (const [k, s] of Object.entries(obj(b))) {
       const v = r[k];
-      if (!v || (s && s.done && !v.done) || (s && s.done === v.done && (+s.score || 0) >= (+v.score || 0))) r[k] = s;
+      const prisS = !v || (s && s.done && !v.done) || (s && s.done === v.done && (+s.score || 0) >= (+v.score || 0)); if (prisS) r[k] = s;
+      /* défi de l'étape fait (17/12/2026) : gardé quel que soit le côté retenu, la date la plus ancienne */
+      const dfs = [s && s.defi, v && v.defi].filter(x => typeof x === 'string').sort((x, y) => x.split('/').reverse().join('').localeCompare(y.split('/').reverse().join('')));
+      if (dfs.length && r[k] && typeof r[k] === 'object') r[k] = Object.assign({}, r[k], { defi: dfs[0] });
+      if (r[k] && typeof r[k] === 'object' && !r[k].reflexe) { const o = prisS ? v : s; if (o && Array.isArray(o.reflexe)) r[k] = Object.assign({}, r[k], { reflexe: o.reflexe }); }
     }
     return r;
   }
@@ -41977,6 +42010,36 @@ const LABO_SYNC = (function () {
     try { am = localStorage.getItem('labo.gammesmot'); localStorage.setItem('labo.gammesmot', nm); } catch (e) { }
     window.LABO_GAMMES_MOT = m; if (am !== nm) { a = null; if (typeof window.LABO_CRIT_MAJ === 'function') window.LABO_CRIT_MAJ(); }
     if (a !== n && typeof LABO !== 'undefined' && document.getElementById('vue') && !/^#(etape|serie|diag|sortie)-/.test(location.hash)) LABO.route();
+    setTimeout(annoncerGammes, 600);
+  }
+  /* « Gamme à reprendre » (Augustin, 17/12/2026) : notification comme pour les nouveaux badges, une seule fois par mot du professeur
+     (vus gardés par compte dans localStorage 'labo.gammesvues' : { "cl/el": { id: ts du mot } }) */
+  function pileNotifs() {
+    let p = document.getElementById('notif-pile');
+    if (!p) { p = document.createElement('div'); p.id = 'notif-pile'; p.className = 'notif-pile'; document.body.appendChild(p); }
+    return p;
+  }
+  function annoncerGammes() {
+    const P2 = window.PARC2; if (!compte || !P2 || !P2.gammesAReprendre) return;
+    let L; try { L = P2.gammesAReprendre(); } catch (e) { return; }
+    const ic = idCompte(compte), M = window.LABO_GAMMES_MOT || {}, cle = g => { const m = M[g.id] || {}; return m.ts || m.d || '1'; };
+    let V = {}; try { V = JSON.parse(localStorage.getItem('labo.gammesvues') || '{}') || {}; } catch (e) { }
+    const vus = V[ic] || {}, nv = L.filter(g => vus[g.id] !== cle(g));
+    if (!nv.length) return;
+    const nvVus = {}; L.forEach(g => { nvVus[g.id] = cle(g); }); V[ic] = nvVus;
+    try { localStorage.setItem('labo.gammesvues', JSON.stringify(V)); } catch (e) { }
+    let z = document.getElementById('gm-notif');
+    if (!z) { z = document.createElement('aside'); z.id = 'gm-notif'; z.className = 'bg-notif gm-notif'; z.setAttribute('role', 'status'); z.setAttribute('aria-live', 'polite'); pileNotifs().appendChild(z);
+      z.addEventListener('click', ev => { const t = ev.target.closest('[data-gm]'); if (!t) return; if (t.dataset.gm === 'voir') location.hash = t.dataset.h; z.hidden = true; }); }
+    const g = nv[0], m = M[g.id] || {}, n = nv.length;
+    const mot = String(m.t || '').trim();
+    z.innerHTML = `<button type="button" class="bg-notif-x" data-gm="fermer" aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+<p class="bg-notif-t">${n > 1 ? `${n}${NB}gammes à reprendre` : 'Gamme à reprendre'}</p>
+<div class="gm-notif-c"><b>${esc(g.titre)}</b><small>${esc(g.parcours)}</small>
+${mot ? `<p class="gm-notif-m"><span>Le mot de ton professeur${g.d ? ' du ' + esc(g.d) : ''}${NB}:</span> ${esc(mot.length > 180 ? mot.slice(0, 177) + '…' : mot)}</p>` : ''}
+${n > 1 ? `<p class="small">et ${n - 1}${NB}autre${n - 1 > 1 ? 's' : ''}, dans «${NB}Ma suite${NB}» sur l’accueil</p>` : ''}</div>
+<button type="button" class="btn bg-notif-b" data-gm="voir" data-h="#etape-${esc(g.pid)}-${g.i}">Reprendre ma gamme</button>`;
+    z.hidden = false; z.classList.remove('pop'); void z.offsetWidth; z.classList.add('pop');
   }
   /* diagnostic d'entrée rouvert par le professeur (08/12/2026) : { pid: date ISO } (parcours2.js diagRefaire) */
   try { if (compte) window.LABO_DIAG_OK = JSON.parse(localStorage.getItem('labo.diagok') || '{}'); } catch (e) { }
@@ -42218,6 +42281,9 @@ const LABO_SYNC = (function () {
     bgEnCours = true; bgDernier = Date.now();
     try {
       const d = await appel('badges', { jeton: compte.jeton });
+      /* badge « Belle écriture » donné par le professeur dans le Cahier (atelier de calligraphie, 17/12/2026) */
+      const cal = (((d.cahier || {}).badges) || []).some(b => b && b.id === 'f-ecriture');
+      if (cal !== !!window.LABO_CALLI_BADGE) { window.LABO_CALLI_BADGE = cal; if (typeof LABO !== 'undefined' && /^#(atelier-ecriture|approfondissement|accueil)/.test(location.hash)) LABO.route(); }
       const L = clesBadges(d), vus = Array.isArray(d.vus) ? new Set(d.vus) : null;
       const nv = vus ? L.filter(x => !vus.has(x.k)) : [];
       if (!vus || nv.length) await appel('badges-vus', { jeton: compte.jeton, ids: L.map(x => x.k) });
@@ -42229,7 +42295,7 @@ const LABO_SYNC = (function () {
   function annoncerBadges(nv) {
     bgAffiches = bgAffiches.concat(nv).slice(-12);
     let z = document.getElementById('bg-notif');
-    if (!z) { z = document.createElement('aside'); z.id = 'bg-notif'; z.className = 'bg-notif'; z.setAttribute('role', 'status'); z.setAttribute('aria-live', 'polite'); document.body.appendChild(z);
+    if (!z) { z = document.createElement('aside'); z.id = 'bg-notif'; z.className = 'bg-notif'; z.setAttribute('role', 'status'); z.setAttribute('aria-live', 'polite'); pileNotifs().appendChild(z);
       z.addEventListener('click', ev => { const t = ev.target.closest('[data-bg]'); if (!t) return; if (t.dataset.bg === 'voir') location.hash = '#badges'; bgAffiches = []; z.hidden = true; }); }
     const n = bgAffiches.length, un = bgAffiches[n - 1], LB = LABO_BADGES;
     const sous = x => x.tro ? 'Trophée du Cahier de suivi' : x.cahier ? `${x.b.desc || 'Badge du Cahier de suivi'}${x.n > 1 ? ` (${x.n}${NB}fois)` : ''}` : (x.b.desc || '');
