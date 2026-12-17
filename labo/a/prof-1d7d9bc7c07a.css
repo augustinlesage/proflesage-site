@@ -1398,6 +1398,12 @@ html.dys .fab-tuile.fab-indice{box-shadow:0 0 0 4px var(--sun)}
 .fab-ic.ok{color:var(--fab-ok)}
 .fab-ic.ko{color:var(--brick)}
 .fab-aide{margin-top:-4px}
+/* étiquettes à droite du schéma à construire (Augustin, 17/12/2026), dessous si la place manque */
+.fab-duo{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 32px;align-self:stretch}
+.fab-duo-g{flex:0 1 auto;min-width:0;display:flex;flex-direction:column;gap:10px}
+.fab-duo-g .fab-msg{contain:inline-size}
+.fab-duo-d{flex:1 1 340px;min-width:0}
+.fab-duo-d .fab-aide{margin:0 0 10px}
 .fab-act{margin-top:4px}
 .fab-fin{display:flex;flex-direction:column;gap:12px;align-items:flex-start;width:100%;padding-top:12px;border-top:1px solid var(--line)}
 .fab-decompo{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -1505,6 +1511,16 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
 /* bulles des ateliers et ceintures de lecture : séparées, jamais collées (Augustin, 17/12/2026 : « Ajoute de l'espace entre les bulles ») */
 .lt-col-q{display:flex;flex-direction:column;gap:14px;min-width:0}
 .lt-col-q>.card{margin:0}
+/* Bulles jamais collées (Augustin, 17/12/2026 : « elles peuvent varier en fonction de l'importance hiérarchique, mais elles ne peuvent pas être collées ») :
+   la zone d'une activité de la fabrique des mots empilait ses bulles sans écart */
+#fab-zone{display:flex;flex-direction:column;gap:16px}
+/* Bulles de détail (compteur, chrono, Terminer) : fond discret, légèrement gris, pour les distinguer des bulles de contenu
+   (Augustin, 17/12/2026 : « harmoniser pour le site pour toutes ces sortes de bulle de détail ») — fabrique des mots, atelier de fluence */
+:root :is(.fab-barre,.flu-barre){background:var(--soft);border-color:var(--line);box-shadow:none}
+:root .flu-barre.en-cours{border-color:var(--clay);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+:root :is(.fab-barre,.flu-barre) .btn.ghost{background:var(--sheet)}
+/* Bulle du texte à lire (ateliers et ceintures de lecture, atelier de fluence) : fond « page de livre » légèrement crème, distinct des bulles de questions */
+:root :is(.lt-texte,.flu-texte){background:color-mix(in srgb,var(--sun) 9%,var(--sheet));border-color:color-mix(in srgb,var(--sun) 40%,var(--line))}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}

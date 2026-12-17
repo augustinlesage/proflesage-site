@@ -34337,7 +34337,7 @@ const LABO = (function () {
   function rubriqueDe(h) {
     if (!h || h === 'accueil') return 'accueil';
     if (h === 'revisions') return 'accueil'; /* « Les révisions de la semaine » (16/12/2026, revisions.js) */
-    if (h === 'memos' || h === 'notions' || h === 'homophones') return 'memos'; /* « Notions par niveau » : avec les Mémos (Augustin, 22/11/2026) */
+    if (h === 'memos' || h === 'notions' || h === 'homophones' || h === 'affixes') return 'memos'; /* « Notions par niveau » : avec les Mémos (Augustin, 22/11/2026) */
     if (/^(parcours|diag|etape|sortie|gestes)/.test(h)) return 'parcours'; /* sortie- : examen de fin de parcours ; gestes- : atelier d’ouverture (15/12/2026) */
     if (/^(serie|atelier-ecriture)/.test(h)) return 'approfondissement'; /* séries consolidation/défi (Augustin, 07/12/2026 : l'onglet reste coloré) et atelier de calligraphie (05/12/2026) */
     if (h === 'lecture' || /^lecture-l/.test(h)) return 'approfondissement'; /* ateliers « Lire et comprendre » (lecture.js, 16/12/2026) ; « lectures » = Mes lectures */
@@ -34637,6 +34637,7 @@ const LABO = (function () {
     if (!FCP.ABOUT_SOURCES.some(l => l.labo)) FCP.ABOUT_SOURCES.unshift(
       { labo: 1, t: 'Atelier de Grammaire (Grammatelier)', d: 'Christèle Proisy, Forge des communs numériques éducatifs : l’idée d’une grammaire par manipulations et le plan des mémos (aucun texte repris)', u: 'https://grammatelier.forge.apps.education.fr' },
       { labo: 1, t: 'Voca', d: 'Christèle Proisy, Forge des communs numériques éducatifs : l’idée d’exercices de vocabulaire par niveau et par thème pour la rubrique Approfondissement (aucun texte repris)', u: 'https://proisychristele.forge.apps.education.fr/voca/' },
+      { labo: 1, t: 'Morphology Mash', d: 'L’idée de La fabrique des mots et de ses activités (construire et découper des mots avec des préfixes, des radicaux et des suffixes), adaptée en français (aucun texte repris)', u: 'https://morphologymash.com' },
       { labo: 1, t: 'Grammatis et Multimots', d: 'Applis de Christophe Auclair : l’idée des séries rapides (aucun texte repris)', u: 'https://www.multimaths.net' });
     /* Textes officiels : chaque titre devient un lien vers la ressource (Augustin, 23/11/2026) */
     const OFF = {
@@ -34660,7 +34661,7 @@ const LABO = (function () {
       <span id="reset-zone" hidden><span class="small">Tout effacer sur cet appareil${NB}?</span> <button class="btn small" type="button" id="reset-do">Oui, effacer</button></span></section></div>`;
   };
   /* Notions par niveau : la page de l'appli des flashcards ; les lots s'ouvrent dans les flashcards */
-  const fcpBar = h => `<nav class="fcp-bar" aria-label="Aide"><a href="#memos"${h === 'memos' ? ' aria-current="page"' : ''}>Mémos</a><a href="#homophones"${h === 'homophones' ? ' aria-current="page"' : ''}>Homophones</a><a href="#notions"${h === 'notions' ? ' aria-current="page"' : ''}>Notions</a></nav>`;
+  const fcpBar = h => `<nav class="fcp-bar" aria-label="Aide"><a href="#memos"${h === 'memos' ? ' aria-current="page"' : ''}>Mémos</a><a href="#homophones"${h === 'homophones' ? ' aria-current="page"' : ''}>Homophones</a><a href="#affixes"${h === 'affixes' ? ' aria-current="page"' : ''}>Préfixes et suffixes</a><a href="#notions"${h === 'notions' ? ' aria-current="page"' : ''}>Notions</a></nav>`;
   vues.notions = h => h === 'notions' ? `${fcpBar('notions')}<div class="fcp">${FCP.notionsHTML(true, S.niveau)}</div>` : null;
   document.addEventListener('click', e => {
     const lv = e.target.closest('[data-nv-lv]');
@@ -35009,9 +35010,9 @@ const LABO = (function () {
     [/^Pronominaliser|^Pronom/, ico('<path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/>')]
   ];
   /* onglet « Homophones » de l'Aide (Augustin, 23/11/2026) : même page que les mémos, autre contenu (parcours-donnees/homophones.js) */
-  const PAGES_AIDE = { memos: ['Mémos', 'L’essentiel à retenir, avec un exemple et ce qu’il devient quand on le transforme.'], homophones: ['Homophones', 'Ils se prononcent pareil, mais ne s’écrivent pas pareil. Pour chacun, le test qui permet de choisir, et un exemple.'] };
+  const PAGES_AIDE = { memos: ['Mémos', 'L’essentiel à retenir, avec un exemple et ce qu’il devient quand on le transforme.'], homophones: ['Homophones', 'Ils se prononcent pareil, mais ne s’écrivent pas pareil. Pour chacun, le test qui permet de choisir, et un exemple.'], affixes: ['Préfixes et suffixes', 'Toutes les pièces qui servent à fabriquer des mots, avec leur sens et un exemple.'] };
   function vueMemos(page = 'memos') {
-    const d = document.createElement('div'); d.innerHTML = page === 'homophones' ? HOMOPHONES : MEMOS;
+    const d = document.createElement('div'); d.innerHTML = page === 'homophones' ? HOMOPHONES : page === 'affixes' ? (window.FABRIQUE && FABRIQUE.affixesHTML ? FABRIQUE.affixesHTML() : '') : MEMOS;
     const secs = [...d.querySelectorAll('section')];
     secs.forEach((sec, i) => { sec.id = 'memo-' + i; });
     const t = page === 'memos' && secs[0] && secs[0].querySelector('table');
@@ -35041,7 +35042,7 @@ const LABO = (function () {
   vues.parcours = h => {
     let m;
     if (h === 'parcours') return liste();
-    if (h === 'memos' || h === 'homophones') return vueMemos(h);
+    if (h === 'memos' || h === 'homophones' || h === 'affixes') return vueMemos(h);
     if ((m = h.match(/^(?:parcours|diag|etape)-(cycle3|college|fle)(?:-\d+)?$/))) return ancien(m[1]);
     return null;
   };
@@ -37529,9 +37530,10 @@ const FABRIQUE = (function () {
     const fin = c.fini ? `<div class="fab-fin">${decompo(w, true)}<p class="fab-def"><b>${esc(w.m)}</b>${NB}: ${esc(w.d)}.</p>
       <div class="row"><button class="btn" type="button" data-fab="suivant">${R.i + 1 >= R.L.length ? 'Voir mon bilan' : 'Mot suivant'}</button></div></div>` : '';
     return `<p class="fab-consigne">Construis le mot qui veut dire</p><p class="fab-defq">«${NB}${esc(w.d)}${NB}»</p>
-      <div class="fab-cases" role="group" aria-label="Cases du mot">${cases}</div>${msgHTML()}
-      ${c.fini ? fin : `<p class="small muted fab-aide">Touche une pièce pour la poser dans la case encadrée, ou fais-la glisser dans une case.${R.c.fb === 'f' ? ' Touche une case remplie pour la vider.' : ''}</p>
-      <div class="fab-plateau" role="group" aria-label="Pièces">${plateau}</div>
+      ${c.fini ? `<div class="fab-cases" role="group" aria-label="Cases du mot">${cases}</div>${msgHTML()}${fin}` : `<div class="fab-duo"><div class="fab-duo-g">
+      <div class="fab-cases" role="group" aria-label="Cases du mot">${cases}</div>${msgHTML()}</div>
+      <div class="fab-duo-d"><p class="small muted fab-aide">Touche une pièce pour la poser dans la case encadrée, ou fais-la glisser dans une case.${R.c.fb === 'f' ? ' Touche une case remplie pour la vider.' : ''}</p>
+      <div class="fab-plateau" role="group" aria-label="Pièces">${plateau}</div></div></div>
       ${R.c.fb === 'f' ? `<div class="row fab-act"><button class="btn" type="button" data-fab="valider"${c.places.some(p => p == null) ? ' disabled' : ''}>Valider ce mot</button></div>` : ''}`}`;
   }
   function decouperHTML() {
@@ -37956,7 +37958,29 @@ const FABRIQUE = (function () {
     const a = B.A.find(x => 'fabrique-' + x.id === h);
     return a ? pageJeu(cfgPrete(a)) : sommaire();
   };
-  return { carte, motsDe, lienDe, decoder, B, itemHTML, itemAction, motDe };
+  /* Aide › « Préfixes et suffixes » (Augustin, 17/12/2026) : tous les préfixes et suffixes de la banque, leur sens et un exemple pris dans la banque de mots
+     (mêmes sources : guide Éduscol et tableaux des manuels, voir gen_fabrique/morphemes.txt). Mise en page des mémos (parcours.js vueMemos). */
+  const NIVF = { 6: '6<sup>e</sup>', 5: '5<sup>e</sup>', 4: '4<sup>e</sup>', 3: '3<sup>e</sup>' };
+  function exemplesDe(id, n) {
+    /* d'abord les mots où la pièce garde sa forme principale (relire avant réduire), puis les plus simples */
+    const f = String((MI[id] || {}).f || '').replace(/-/g, ''), forme = w => w.p.some(p => p[0] === id && p[1] === f) ? 0 : 1;
+    return B.W.filter(w => w.p.some(p => p[0] === id)).sort((a, b) => forme(a) - forme(b) || (+a.n || 9) - (+b.n || 9) || a.p.length - b.p.length || a.m.length - b.m.length).slice(0, n);
+  }
+  function affixesHTML() {
+    const ex = (w, id) => `<i class="ct">${w.p.map(p => p[0] === id ? `<em class="fx">${esc(p[1])}</em>` : esc(p[1])).join('')}</i>${NB}: ${esc(w.d)}`;
+    const ligne = m => { const E = exemplesDe(m.id, 2);
+      return `<tr><td><b>${esc(m.f)}</b>${m.v && m.v.length ? `<br><span class="small muted">${m.v.map(esc).join(', ')}</span>` : ''}</td><td>${esc(m.s)}</td><td>${E.map(w => ex(w, m.id)).join('<br>')}</td><td class="small muted">${NIVF[m.n] || ''}${m.o ? ' · ' + esc(m.o) : ''}</td></tr>`; };
+    const sec = (titre, L, col) => `<section><h2>${titre}</h2><div class="tw"><table><tr><th>${col}</th><th>Sens</th><th>Exemple</th><th>Niveau · origine</th></tr>${L.map(ligne).join('')}</table></div></section>`;
+    const groupes = (t, nom) => { const L = B.M.filter(m => m.t === t), th = [...new Set(L.map(m => m.th))];
+      return th.map(x => sec(t === 'P' ? `Préfixes${NB}: ${esc(x.toLowerCase())}` : `Suffixes qui forment un ${esc(x.toLowerCase())}`, L.filter(m => m.th === x), nom)).join(''); };
+    const nP = B.M.filter(m => m.t === 'P').length, nS = B.M.filter(m => m.t === 'S').length;
+    return `<section><h2>La méthode</h2>
+<p class="memo-lead">Un <b>mot dérivé</b> est formé d’un <b>radical</b>, auquel on ajoute un <b>préfixe</b> (avant) ou un <b>suffixe</b> (après), ou les deux.</p>
+<p class="memo-note">Exemple${NB}: <i class="ct"><em class="fx">re</em>lire</i> = préfixe <b>re-</b> + radical <b>lire</b>. Le <b>préfixe</b> change le <b>sens</b> du mot${NB}; le <b>suffixe</b> change souvent aussi sa <b>classe</b> (<i class="ct">lav<em class="fx">able</em></i>, un adjectif formé sur le verbe <i class="ct">laver</i>).</p>
+<p class="memo-note">${nP} préfixes et ${nS} suffixes, ceux de <a href="#fabrique">La fabrique des mots</a>. Le trait d’union montre où s’attache la pièce${NB}: avant le radical (re-) ou après (-able). Sous chaque pièce, ses autres formes.</p></section>
+${groupes('P', 'Préfixe')}${groupes('S', 'Suffixe')}`;
+  }
+  return { carte, motsDe, lienDe, decoder, B, itemHTML, itemAction, motDe, affixesHTML };
 })();
 window.FABRIQUE = FABRIQUE;
 
