@@ -41908,6 +41908,20 @@ const LABO_SYNC = (function () {
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const NB = ' ';
   let compte = lire(KC);
+  /* Un seul compte par navigateur (Augustin, 17/12/2026 : le parcours de Willem, Riteje et Samreen mélangés).
+     Un onglet resté ouvert garde en mémoire le jeton de l'élève qui l'a ouvert, alors que la progression est lue dans le
+     localStorage, commun à tous les onglets : si un autre élève se connecte ensuite sur cet ordinateur (ou se déconnecte),
+     l'ancien onglet envoyait la progression du nouvel élève sous l'ancien compte, et lui renvoyait celle de l'ancien.
+     L'onglet vérifie donc avant chaque envoi que le compte n'a pas changé ; sinon il se recharge, sans rien envoyer. */
+  const idCompte = c => c && c.cl && c.el ? c.cl + '/' + c.el : '';
+  function compteChange() {
+    if (!compte) return false;
+    const k = lire(KC), L = lire(KL) || {};
+    return !k || k.jeton !== compte.jeton || (!!L._compte && L._compte !== idCompte(compte));
+  }
+  let recharge = false;
+  function recharger() { if (recharge) return; recharge = true; compte = null; clearTimeout(minuterie); location.reload(); }
+  window.addEventListener('storage', e => { if ((e.key === KC || e.key === null) && compteChange()) recharger(); });
   const etatLocal = () => ({ labo: lire(KL) || {}, fc: lire(KF) || {} });
 
   async function appel(action, body, keepalive) {
@@ -41932,6 +41946,7 @@ const LABO_SYNC = (function () {
   let dernier = '', minuterie = null, enCours = false;
   async function envoyer(keepalive) {
     if (!compte || enCours) return;
+    if (compteChange()) return recharger();
     const e = etatLocal(), txt = JSON.stringify(e);
     if (txt === dernier) return;
     enCours = true; pastille('envoi');
@@ -41941,6 +41956,7 @@ const LABO_SYNC = (function () {
       setTimeout(() => { if (JSON.stringify(etatLocal()) !== dernier) bientot(); }, 0); /* modifié pendant l'envoi */
     } catch (err) {
       if (err.status === 401) { pastille('expire'); deconnexion(true); }
+      else if (err.status === 409) recharger(); /* progression d'un autre compte refusée par le serveur */
       else pastille('horsligne');
     } finally { enCours = false; }
   }

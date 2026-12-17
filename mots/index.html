@@ -878,6 +878,9 @@ body.projection .labo-bandeau { display: none; }
     function aEnvoyer() { var e = { labo: { mots: D.mots }, fc: {} }; if (D.res) e.fc.res = { "mots-nouveaux": D.res }; return e; }
     function envoyer(keepalive) {
       if (!compte || enCours) return;
+      /* un autre élève s'est connecté (ou déconnecté) dans un autre onglet de cet ordinateur : on recharge sans rien envoyer (17/12/2026) */
+      var k = null; try { k = JSON.parse(localStorage.getItem("labo.compte")); } catch (x) {}
+      if (!k || k.jeton !== compte.jeton) { compte = null; location.reload(); return; }
       var e = aEnvoyer(), txt = JSON.stringify(e);
       if (txt === dernier) return;
       enCours = true; pastille("envoi");

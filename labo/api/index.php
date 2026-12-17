@@ -623,6 +623,11 @@ function eleve(string $action, array $body): void {
         ecrireJ(recRel($j['cl'], $j['el']), $rec); repondre($st + ['ticket' => true]);
       }
       $txt = json_encode($body['etat'] ?? new stdClass()); if (strlen((string) $txt) > MAX_ETAT) erreur('Progression trop volumineuse.', 413);
+      /* progression d'un autre élève envoyée avec ce jeton (onglet resté ouvert sur un ordinateur partagé, 17/12/2026) : refusée */
+      $cpt = (($body['etat'] ?? [])['labo'] ?? [])['_compte'] ?? null;
+      if (is_string($cpt) && $cpt !== '' && $cpt !== "{$j['cl']}/{$j['el']}") {
+        erreur('Cette progression appartient à un autre compte : recharge la page.', 409);
+      }
       $avant = etatPropreA($rec['etat'] ?? []);
       $apres = fusion($avant, filtrerCeintures($rec, $avant, sansRefus($rec, etatPropreA($body['etat'] ?? []))));
       ajouterJournal($j['cl'], $j['el'], reprisesDatees(differences($avant, $apres, maintenant())));
