@@ -1319,6 +1319,12 @@ html.dys .cart-geste{border-color:var(--ink)}html.dys .cart-geste .cart-l{backgr
   .flu-tab th:nth-child(3),.flu-tab td:nth-child(3){display:none}
 }
 
+.flu-badges h3{margin:0 0 10px}
+.flu-badges ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.flu-badges li{display:flex;gap:12px;align-items:center}
+.flu-badges li>span:last-child{display:flex;flex-direction:column;gap:3px;min-width:0}
+.flu-med{flex:none;display:grid;place-items:center}
+
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
 .arr-card{display:flex;flex-direction:column;gap:12px;max-width:420px}
