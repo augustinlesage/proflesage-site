@@ -1204,8 +1204,8 @@ html.dys .cart-geste{border-color:var(--ink)}html.dys .cart-geste .cart-l{backgr
 .rv-notion{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 /* ===== Lecture : ceintures et ateliers « Lire et comprendre » (lecture.js, 16/12/2026) ===== */
 .lt-grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
-.lt-col-t{position:sticky;top:calc(var(--entete-h,64px) + 10px)}
-.lt-texte{max-height:calc(100vh - var(--entete-h,64px) - 40px);overflow:auto;padding:18px 18px 14px}
+.lt-col-t{position:sticky;top:calc(var(--haut,64px) + 10px)}
+.lt-texte{max-height:calc(100vh - var(--haut,64px) - 40px);overflow:auto;padding:18px 18px 14px}
 .lt-chapeau{font-style:italic;color:var(--muted);font-size:.92rem;margin:0 0 12px}
 .lt-titre{margin:0 0 10px;font-size:1.05rem}
 .lt-lignes{font-family:Georgia,"Times New Roman",serif;font-size:1.02rem;line-height:1.75}
@@ -1243,13 +1243,15 @@ html.dys .cart-geste{border-color:var(--ink)}html.dys .cart-geste .cart-l{backgr
 .lt-methode .cours{margin-top:8px}
 .lt-carte{display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;margin:0 0 14px}
 .lt-carte b{display:block;margin:4px 0 2px}
+.lt-cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:0 0 14px}
+.lt-cartes>.lt-carte{margin:0;align-items:flex-start}
 .lt-carte-ic{display:grid;place-items:center;width:54px;height:54px;border-radius:14px;background:var(--soft);color:var(--icon);flex:none}
 .lt-somm .belt{min-width:84px}
 @media (max-width:899px){
   .lt-grille{grid-template-columns:1fr}
   .lt-col-t{position:static}
   .lt-texte{max-height:none}
-  .lt-texte.releve{position:sticky;top:calc(var(--entete-h,64px) + 4px);max-height:55vh;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  .lt-texte.releve{position:sticky;top:calc(var(--haut,64px) + 4px);max-height:55vh;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 }
 /* téléphone : la prose coule normalement (les lignes coupées à 60 signes ne tiennent pas) ; les numéros de ligne restent, en petites marques dans le texte */
 @media (max-width:599px){
@@ -1500,6 +1502,9 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
 /* Espace entre la dernière ligne d'un en-tête de page et la bulle qui suit (Augustin, 17/12/2026 : « fais-le partout et retiens dans le style ») :
    20 px, sauf dans #vue et #p-vue qui espacent déjà leurs blocs (gap) ; la ligne « Mis à jour » du professeur reste collée à son titre */
 :not(#vue,#p-vue)>.page-h+:not(.p-maj){margin-top:20px}
+/* bulles des ateliers et ceintures de lecture : séparées, jamais collées (Augustin, 17/12/2026 : « Ajoute de l'espace entre les bulles ») */
+.lt-col-q{display:flex;flex-direction:column;gap:14px;min-width:0}
+.lt-col-q>.card{margin:0}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
