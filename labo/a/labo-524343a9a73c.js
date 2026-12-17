@@ -37529,9 +37529,10 @@ const FABRIQUE = (function () {
     const fin = c.fini ? `<div class="fab-fin">${decompo(w, true)}<p class="fab-def"><b>${esc(w.m)}</b>${NB}: ${esc(w.d)}.</p>
       <div class="row"><button class="btn" type="button" data-fab="suivant">${R.i + 1 >= R.L.length ? 'Voir mon bilan' : 'Mot suivant'}</button></div></div>` : '';
     return `<p class="fab-consigne">Construis le mot qui veut dire</p><p class="fab-defq">«${NB}${esc(w.d)}${NB}»</p>
-      <div class="fab-cases" role="group" aria-label="Cases du mot">${cases}</div>${msgHTML()}
-      ${c.fini ? fin : `<p class="small muted fab-aide">Touche une pièce pour la poser dans la case encadrée, ou fais-la glisser dans une case.${R.c.fb === 'f' ? ' Touche une case remplie pour la vider.' : ''}</p>
-      <div class="fab-plateau" role="group" aria-label="Pièces">${plateau}</div>
+      ${c.fini ? `<div class="fab-cases" role="group" aria-label="Cases du mot">${cases}</div>${msgHTML()}${fin}` : `<div class="fab-duo"><div class="fab-duo-g">
+      <div class="fab-cases" role="group" aria-label="Cases du mot">${cases}</div>${msgHTML()}</div>
+      <div class="fab-duo-d"><p class="small muted fab-aide">Touche une pièce pour la poser dans la case encadrée, ou fais-la glisser dans une case.${R.c.fb === 'f' ? ' Touche une case remplie pour la vider.' : ''}</p>
+      <div class="fab-plateau" role="group" aria-label="Pièces">${plateau}</div></div></div>
       ${R.c.fb === 'f' ? `<div class="row fab-act"><button class="btn" type="button" data-fab="valider"${c.places.some(p => p == null) ? ' disabled' : ''}>Valider ce mot</button></div>` : ''}`}`;
   }
   function decouperHTML() {

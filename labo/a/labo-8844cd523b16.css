@@ -1401,6 +1401,12 @@ html.dys .fab-tuile.fab-indice{box-shadow:0 0 0 4px var(--sun)}
 .fab-ic.ok{color:var(--fab-ok)}
 .fab-ic.ko{color:var(--brick)}
 .fab-aide{margin-top:-4px}
+/* étiquettes à droite du schéma à construire (Augustin, 17/12/2026), dessous si la place manque */
+.fab-duo{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 32px;align-self:stretch}
+.fab-duo-g{flex:0 1 auto;min-width:0;display:flex;flex-direction:column;gap:10px}
+.fab-duo-g .fab-msg{contain:inline-size}
+.fab-duo-d{flex:1 1 340px;min-width:0}
+.fab-duo-d .fab-aide{margin:0 0 10px}
 .fab-act{margin-top:4px}
 .fab-fin{display:flex;flex-direction:column;gap:12px;align-items:flex-start;width:100%;padding-top:12px;border-top:1px solid var(--line)}
 .fab-decompo{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
