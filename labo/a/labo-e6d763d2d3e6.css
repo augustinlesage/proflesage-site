@@ -1476,6 +1476,15 @@ html.dys .fab-tuile.fab-indice{box-shadow:0 0 0 4px var(--sun)}
   .fab-lettres{font-size:1.6rem}
   .fab-choix{grid-template-columns:1fr}
 }
+/* exercices « fabriquer » dans les étapes des parcours (17/12/2026) : espaces entre cases, pièces et correction */
+.item .fab-i-c,.item .fab-i-l{margin:10px 0 4px}
+.item .fab-i-p{margin:14px 0 4px}
+.item .fab-i-sens{margin-top:10px;display:flex;flex-direction:column;gap:10px}
+.item .fab-i-sens[hidden]{display:none}
+.item .fab-i-q{margin:0}
+.fb .fab-decompo{margin:10px 0 6px}
+.fb .fab-note{margin:0 0 6px}
+.fb .fab-def{margin:6px 0 0}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
