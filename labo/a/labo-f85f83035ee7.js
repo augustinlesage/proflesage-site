@@ -36822,7 +36822,7 @@ const LECTURE = (function () {
       <div class="result"><span class="big">${ok} / ${N.length}</span>
         <p style="margin:0">${R.reussi ? `Bravo, tu as réussi la ceinture ${esc(b.nomComplet)}${NB}! Ton professeur va lire tes réponses rédigées, puis il la validera.`
           : `Il faut ${c.seuil} réponses justes sur ${N.length} pour obtenir la ceinture. Regarde où tu t’es trompé, refais l’atelier qui prépare cette ceinture, et retente demain.`}</p>
-        <div class="row"><a class="btn" href="#ceinture-${R.id}">Retour à la ceinture</a>${R.reussi ? '<a class="btn ghost" href="#ceintures">Toutes mes ceintures</a>' : ateliersPour(R.id).slice(0, 1).map(a => `<a class="btn ghost" href="#lecture-${a.id}">Refaire l’atelier</a>`).join('')}</div></div>
+        <div class="row">${R.reussi ? window.CEINT.suivanteHTML(R.id) : ''}<a class="btn${R.reussi && window.CEINT.suivante(R.id) ? ' ghost' : ''}" href="#ceinture-${R.id}">Retour à la ceinture</a>${R.reussi ? '<a class="btn ghost" href="#ceintures">Toutes mes ceintures</a>' : ateliersPour(R.id).slice(0, 1).map(a => `<a class="btn ghost" href="#lecture-${a.id}">Refaire l’atelier</a>`).join('')}</div></div>
       ${pageHTML('')}`;
     window.scrollTo(0, 0);
   }
@@ -38055,6 +38055,19 @@ window.FABRIQUE = FABRIQUE;
     }
   }
 
+  /* « Passer à la suivante » (Augustin, 17/12/2026) : la ceinture qui suit dans la même échelle (noire → blanche du niveau suivant,
+     ou Expert après la noire de la 3ᵉ ou de la classe de l’élève). Bouton qui lance le test si la séance est ouverte, sinon lien vers la ceinture. */
+  function suivante(id) {
+    const b = ceinture(id); if (!b || b.k === 7) return null;
+    const n = +b.niveau, nx = b.k < 6 ? ids(b.e.id, n)[b.k + 1] : n > 3 && n > +nivEleve() ? `${b.e.id}-${n - 1}-blanche` : b.e.id + '-expert';
+    return dispo(nx) ? nx : null;
+  }
+  function suivanteHTML(id, cls) {
+    const nx = suivante(id); if (!nx) return '';
+    return (!API() || ST.ouvert) && !manque(nx) && !(C[nx] && C[nx].echec === today() && !obtenue(nx))
+      ? `<button type="button" class="btn${cls || ''}" data-c="debut" data-id="${nx}">Passer à la suivante</button>`
+      : `<a class="btn${cls || ''}" href="#ceinture-${nx}">Passer à la suivante</a>`;
+  }
   function prochaine(n) {
     let best = null;
     for (const e of ['conjugaison', 'grammaire', 'orthographe', 'homophones', 'vocabulaire', 'lecture']) {
@@ -38107,21 +38120,63 @@ window.FABRIQUE = FABRIQUE;
     futur: v => `${FUT_RAD[v] && FUT_RAD[v] !== v ? `Au futur, <i>${v}</i> a un radical irrégulier, <i>${FUT_RAD[v]}-</i>` : 'Au futur, on part de l’infinitif'} et on ajoute <b>-ai, -as, -a, -ons, -ez, -ont</b>${NB}: ${tableau(v, 'futur')}.`,
     pc: v => `Le passé composé se forme avec l’auxiliaire ${AVEC_ETRE.includes(v) ? '<b>être</b> (le participe passé s’accorde avec le sujet)' : '<b>avoir</b>'} au présent et le participe passé <i>${pp(v)}</i>${NB}: ${tableau(v, 'pc')}.`
   };
+  /* « au présent », mais « à l’imparfait » (Augustin, 17/12/2026) */
+  const auTemps = t => (/^[aeéiou]/i.test(TEMPS[t][0]) ? 'à l’' : 'au ') + TEMPS[t][0];
+  /* Pièges (Augustin, 17/12/2026 : « ajouter des pièges, faisons/fesons ») : formes fautives fréquentes, proposées parmi les choix
+     à côté des formes des autres personnes. PIEGES[verbe][temps][personne] = formes fautives propres au verbe ; piegesGen = fautes
+     de terminaison (homophones -er/-ez/-é, -ai/-ais futur ou conditionnel, -ons/-ont, présent pour l’imparfait…). */
+  const PIEGES = {
+    faire: { present: [['fait'], ['fait'], ['fais'], ['fesons', 'faisont'], ['faisez', 'fesez'], ['faisent', 'fesent']], imparfait: [['fesais'], ['fesais'], ['fesait'], ['fesions'], ['fesiez'], ['fesaient']], futur: [['fairai', 'ferrai'], ['fairas', 'ferras'], ['faira', 'ferra'], ['fairons', 'ferrons'], ['fairez', 'ferrez'], ['fairont', 'ferront']], pc: [['fais'], ['fais'], ['fais'], ['fais'], ['fais'], ['fais']] },
+    dire: { present: [['dit'], ['dit'], ['dis'], ['dions'], ['disez'], ['dient']], pc: [['dis'], ['dis'], ['dis'], ['dis'], ['dis'], ['dis']] },
+    aller: { present: [['vas', 'vait'], ['vat'], ['vat'], ['vons'], ['aller'], ['allent', 'vonts']], futur: [['allerai'], ['alleras'], ['allera'], ['allerons'], ['allerez'], ['alleront']] },
+    être: { present: [['suit'], ['est'], ['es'], ['somme'], ['étes', 'ètes'], ['son']], imparfait: [['étai'], ['était'], ['étais'], ['étons'], ['étez'], ['étais']], futur: [['serais'], ['serra'], ['serra'], ['serrons'], ['serrez'], ['serrons']], pc: [['est été'], ['es été'], ['est été'], ['sommes été'], ['êtes été'], ['sont été']] },
+    avoir: { present: [['est', 'é'], ['a'], ['à', 'as'], ['avont'], ['avé'], ['on', 'onts']], futur: [['avrai', 'aurais'], ['avras'], ['avra'], ['avrons'], ['avrez'], ['avront']] },
+    pouvoir: { present: [['peut', 'peus'], ['peut', 'peus'], ['peux'], ['peuvons'], ['peuvez'], ['peuvents', 'pouvent']], futur: [['pourai', 'pouvrai'], ['pouras'], ['poura'], ['pourons'], ['pourez'], ['pouront']] },
+    vouloir: { present: [['veut', 'veus'], ['veut', 'veus'], ['veux'], ['veulons'], ['veulez'], ['voulent']], futur: [['voulerai', 'voudrais'], ['vouleras'], ['voulera'], ['voulerons'], ['voulerez'], ['vouleront']] },
+    prendre: { present: [['prend'], ['prend'], ['prent', 'prends'], ['prendons'], ['prendez'], ['prenent', 'prendent']], futur: [['prenderai'], ['prenderas'], ['prendera'], ['prenderons'], ['prenderez'], ['prenderont']], pc: [['prit', 'pri'], ['prit', 'pri'], ['prit', 'pri'], ['prit'], ['prit'], ['prit']] },
+    voir: { present: [['voit'], ['voit'], ['vois'], ['voions'], ['voiez'], ['voyent']], imparfait: [['voiais'], ['voiais'], ['voiait'], ['voyons'], ['voyez'], ['voiaient']], futur: [['voirai'], ['voiras'], ['voira'], ['voirons'], ['voirez'], ['voiront']], pc: [['vue'], ['vue'], ['vue'], ['vue'], ['vue'], ['vue']] },
+    savoir: { present: [['sait'], ['sait'], ['sais'], ['sachons'], ['sachez'], ['saves']], futur: [['savrai'], ['savras'], ['savra'], ['savrons'], ['savrez'], ['savront']], pc: [['sus', 'sut'], ['sus'], ['sut'], ['sus'], ['sus'], ['sus']] },
+    devoir: { present: [['doit'], ['doit'], ['dois'], ['doivons'], ['doivez'], ['doient']], futur: [['devoirai'], ['devoiras'], ['devoira'], ['devoirons'], ['devoirez'], ['devoiront']], pc: [['du'], ['du'], ['du'], ['du'], ['du'], ['du']] },
+    venir: { present: [['vient'], ['vient'], ['viens'], ['viendons'], ['venisez'], ['vienent', 'venent']], futur: [['venirai'], ['veniras'], ['venira'], ['venirons'], ['venirez'], ['veniront']] },
+    finir: { present: [['finit', 'finie'], ['finit'], ['finis', 'finie'], ['finons'], ['finez'], ['finent']], imparfait: [['finais'], ['finais'], ['finait'], ['finions'], ['finiez'], ['finaient']], pc: [['finit', 'finis'], ['finit', 'finis'], ['finit', 'finis'], ['finit'], ['finit'], ['finit']] },
+    partir: { present: [['part'], ['part'], ['pars'], ['partissons'], ['partissez'], ['partissent']], imparfait: [['partissais'], ['partissais'], ['partissait'], ['partissions'], ['partissiez'], ['partissaient']] }
+  };
+  function piegesGen(v, t, i) {
+    const er = !PRES[v] && /er$/.test(v), r = v.slice(0, -2);
+    if (t === 'present' && er) return [[r + 'es', r + 'is'], [r + 'e', r + 'ent'], [r + 'es', r + 'et'], [r + 'ont', r + 'on'], [r + 'er', r + 'é'], [r + 'es', r + 'e']][i];
+    if (t === 'imparfait') { const f = imparfait(v)[i], rad = f.replace(/(ais|ait|ions|iez|aient)$/, ''); return [[rad + 'ai', rad + 'é'], [rad + 'ait'], [rad + 'ais', rad + 'é'], [present(v)[3]], [present(v)[4]], [rad + 'ait', rad + 'ai']][i]; }
+    if (t === 'futur') { const f = futur(v)[i], rad = f.replace(/(ai|as|a|ons|ez|ont)$/, ''), out = [[rad + 'ais'], [rad + 'a'], [rad + 'as', rad + 'ait'], [rad + 'ont'], [rad + 'é'], [rad + 'ons']][i].slice();
+      if (er && /[aeiouéy]er$/.test(v)) out.push(f.replace(/er(?=[a-z]*$)/, 'r')); /* je jouerai → je jourai : le e muet s’oublie */
+      return out; }
+    if (t === 'pc') { const aux = (AVEC_ETRE.includes(v) ? PRES.être : PRES.avoir)[i], p = pp(v), o = [];
+      if (/é$/.test(p)) o.push(aux + ' ' + p.slice(0, -1) + 'er', aux + ' ' + p.slice(0, -1) + 'ez');
+      if (AVEC_ETRE.includes(v)) o.push(PRES.avoir[i] + ' ' + p); /* il a allé : mauvais auxiliaire */
+      return o; }
+    return [];
+  }
+  function pieges(v, t, i, formes) {
+    const P = PIEGES[v] && PIEGES[v][t] ? PIEGES[v][t][i] : [], justes = new Set(formes[i]);
+    const aux = t === 'pc' && (P.length && !/ /.test(P[0])) ? (AVEC_ETRE.includes(v) ? PRES.être : PRES.avoir)[i] + ' ' : '';
+    return [...new Set(P.map(x => aux + x).concat(piegesGen(v, t, i)))].filter(x => !justes.has(x));
+  }
+  const NOTE_PIEGE = { faire: { present: ' Attention, <i>nous faisons</i> s’écrit avec <b>ai</b>, même si on entend «' + NB + 'fe' + NB + '», et on dit <i>vous faites</i>, <i>ils font</i>.', imparfait: ' Attention, on écrit <b>fais-</b> (<i>je faisais</i>), même si on entend «' + NB + 'fe' + NB + '».' } };
   function qConj(verbes, temps, tempsConnus, mode) {
     const v = pick(verbes), t = pick(temps), i = Math.floor(Math.random() * 6), pron = pick(PERS[i]);
     const formes = t === 'pc' ? passeCompose(v, pron) : TEMPS[t][1](v).map(x => [x]);
     const bonnes = formes[i];
     const sujet = elide(pron, bonnes[0]);
-    const r = mode === 'temps' ? 0 : Math.random();
+    const r = mode === 'temps' ? 0 : Math.random(), expl = REGLE[t](v) + ((NOTE_PIEGE[v] || {})[t] || '');
     if (tempsConnus.length > 1 && r < 0.25) {
       return { type: 'choix', q: `« ${sujet}${bonnes[0]} »${NB}: à quel temps est conjugué le verbe <i>${v}</i>${NB}?`, rep: [TEMPS[t][0]], options: tempsConnus.map(x => TEMPS[x][0]), expl: REGLE[t](v) };
     }
     if (r < 0.6) {
-      const autres = [...new Set(formes.flat().filter(f => !bonnes.includes(f)))];
-      const opts = shuffle([bonnes[0]].concat(shuffle(autres).slice(0, 3)));
-      return { type: 'choix', q: `Conjugue <i>${v}</i> au ${TEMPS[t][0]}${NB}: <b>${pron === 'je' && /^[aeéèêiouyh]/i.test(bonnes[0]) ? 'j’' : pron}</b> …`, rep: bonnes, options: opts.map(o => o), expl: REGLE[t](v), avant: pron === 'je' ? '' : '' };
+      /* un ou deux pièges, complétés par les formes des autres personnes */
+      const pg = shuffle(pieges(v, t, i, formes)).slice(0, Math.random() < 0.5 ? 1 : 2);
+      const autres = [...new Set(formes.flat().filter(f => !bonnes.includes(f) && !pg.includes(f)))];
+      const opts = shuffle([bonnes[0]].concat(pg, shuffle(autres)).slice(0, 4));
+      return { type: 'choix', q: `Conjugue <i>${v}</i> ${auTemps(t)}${NB}: <b>${pron === 'je' && /^[aeéèêiouyh]/i.test(bonnes[0]) ? 'j’' : pron}</b> …`, rep: bonnes, options: opts, expl: expl };
     }
-    return { type: 'saisie', q: `Conjugue <i>${v}</i> au ${TEMPS[t][0]}.`, avant: sujet, rep: bonnes, expl: REGLE[t](v) };
+    return { type: 'saisie', q: `Conjugue <i>${v}</i> ${auTemps(t)}.`, avant: sujet, rep: bonnes, expl };
   }
   const TOUS = ['être', 'avoir'].concat(IRR, ER);
   const genConj6 = (verbes, temps, connus, mode) => n => { const out = [], vus = new Set(); let garde = 0;
@@ -38351,7 +38406,7 @@ window.FABRIQUE = FABRIQUE;
     <div class="prog" aria-hidden="true"><div style="width:${100 * T.i / T.qs.length}%"></div></div>
     <div class="card" id="tq"><p class="test-q">${q.q}</p>
       ${q.type === 'choix' ? `<div class="opts">${q.options.map(o => `<button type="button" class="opt" data-c="rep" data-v="${esc(o)}">${o}</button>`).join('')}</div>`
-        : `<p class="test-q">${esc(q.avant)}<input class="blank" id="tq-in" style="width:16ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ta réponse"></p><button type="button" class="btn" data-c="rep-saisie">Valider</button>`}
+        : `<div class="tq-ligne"><span class="test-q">${esc(q.avant)}<input class="blank" id="tq-in" style="width:16ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ta réponse"></span><button type="button" class="btn" data-c="rep-saisie">Valider</button></div>`}
     </div>`;
   }
   /* les espaces ne comptent pas autour de la ponctuation (absents, multiples, insécables) */
@@ -38384,7 +38439,7 @@ window.FABRIQUE = FABRIQUE;
       <p style="margin:0">${T.libre ? (reussi ? 'Tu es prêt pour le vrai test.' : `Il faut ${b.seuil} bonnes réponses pour réussir. Relis les corrections et entraine-toi encore.`)
         : reussi ? `Bravo, tu as réussi la ceinture ${esc(b.nomComplet)}${NB}! Ton professeur la validera dans son espace.`
         : `Il faut ${b.seuil} bonnes réponses pour obtenir la ceinture. Relis les corrections, entraine-toi, et retente demain.`}</p>
-      <div class="row"><a class="btn" href="#ceinture-${T.id}">Retour à la ceinture</a>${reussi && !T.libre ? '<a class="btn ghost" href="#ceintures">Toutes mes ceintures</a>' : `<a class="btn ghost" href="#test-${T.id}-libre">M’entrainer encore</a>`}</div></div>
+      <div class="row">${reussi && !T.libre ? suivanteHTML(T.id) : ''}<a class="btn${reussi && !T.libre && suivante(T.id) ? ' ghost' : ''}" href="#ceinture-${T.id}">Retour à la ceinture</a>${reussi && !T.libre ? '<a class="btn ghost" href="#ceintures">Toutes mes ceintures</a>' : `<a class="btn ghost" href="#test-${T.id}-libre">M’entrainer encore</a>`}</div></div>
     ${erreurs.length ? `<section><div class="section-h"><h2>Les corrections</h2></div><div class="exo">${erreurs.map(([q, r]) => `<div class="item"><p class="q">${q.q}${q.avant ? ` <b>${esc(q.avant)}…</b>` : ''}</p><div class="fb ko"><b>Ta réponse${NB}:</b> ${esc(r.v || '(vide)')} · <b>Réponse attendue${NB}:</b> ${esc(q.rep.join(' / '))}<br>${q.expl}</div></div>`).join('')}</div></section>` : ''}`;
     window.scrollTo(0, 0);
   }
@@ -38406,7 +38461,7 @@ window.FABRIQUE = FABRIQUE;
   });
   document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'tq-in') { ev.preventDefault(); const v = ev.target.value; if (v.trim()) repondre(v); } });
 
-  window.CEINT = { ECHELLES, pistes, prochaine, compte, noter, ceinture };
+  window.CEINT = { ECHELLES, pistes, prochaine, compte, noter, ceinture, suivante, suivanteHTML };
   vues.ceintures = h => {
     let m;
     if (h === 'ceintures') return vueEchelles();
