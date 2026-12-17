@@ -1327,6 +1327,164 @@ html.dys .cart-geste{border-color:var(--ink)}html.dys .cart-geste .cart-l{backgr
 .flu-badges li{display:flex;gap:12px;align-items:center}
 .flu-badges li>span:last-child{display:flex;flex-direction:column;gap:3px;min-width:0}
 .flu-med{flex:none;display:grid;place-items:center}
+/* ---------- La fabrique des mots (fabrique.js, 17/12/2026) : préfixe rouge, radical bleu, suffixe ambre (comme le lot « La formation des mots ») ---------- */
+:root{--fab-p:#c43c4f;--fab-p-bg:#fbe9eb;--fab-r:#1f6f8b;--fab-r-bg:#e2f0f4;--fab-s:#a86a00;--fab-s-bg:#fcf0da;--fab-ok:#2e7d4f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fab-p:#f2a7b1;--fab-p-bg:#3a2026;--fab-r:#8fcbe0;--fab-r-bg:#17303a;--fab-s:#f0c470;--fab-s-bg:#3a2c12;--fab-ok:#7fd29b}}
+:root[data-theme="dark"]{--fab-p:#f2a7b1;--fab-p-bg:#3a2026;--fab-r:#8fcbe0;--fab-r-bg:#17303a;--fab-s:#f0c470;--fab-s-bg:#3a2c12;--fab-ok:#7fd29b}
+.fab{display:flex;flex-direction:column;gap:16px}
+.fab h3{margin:0 0 10px}
+.fab h4{margin:14px 0 8px}
+.fab p{margin:0}
+.fab .card>p+p,.fab .card>p+.row,.fab .card>.fab-legende+p{margin-top:10px}
+.fab-deux ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fab-deux li{display:flex;flex-direction:column;gap:4px}
+.fab-deux .fab-legende{margin-top:14px}
+.fab-legende{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fab-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:12px}
+.fab-carte-a{display:flex;flex-direction:column;gap:8px}
+.fab-carte-a>b{font-size:1.02rem}
+.fab-carte-b{margin-top:auto;padding-top:4px}
+.fab-apercu{display:flex;gap:6px;flex-wrap:wrap}
+.fab-apercu .fab-piece{font-size:.85rem;padding:2px 8px}
+/* pièces */
+.fab-piece,.fab-tuile{display:inline-flex;flex-direction:column;align-items:center;gap:2px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);padding:5px 11px;line-height:1.2;text-align:center}
+.fab-piece span,.fab-tuile span{font-size:.75rem;font-weight:400;color:var(--muted)}
+.fab-P{background:var(--fab-p-bg);border-color:var(--fab-p);color:var(--fab-p)}
+.fab-R{background:var(--fab-r-bg);border-color:var(--fab-r);color:var(--fab-r)}
+.fab-S{background:var(--fab-s-bg);border-color:var(--fab-s);color:var(--fab-s)}
+.fab-P span,.fab-R span,.fab-S span{color:var(--ink);opacity:.85}
+.fab-piece.act{box-shadow:0 0 0 3px var(--acc-soft);outline:2px solid var(--icon);outline-offset:1px}
+.fab-plus{color:var(--muted);font-weight:700}
+.fab-mot{font-weight:800;font-size:1.15rem}
+.fab-tuile{cursor:grab;font:inherit;min-width:92px;max-width:190px;padding:8px 12px;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .12s}
+.fab-tuile b{font-size:1.08rem}
+.fab-tuile:hover:not(:disabled){transform:translateY(-2px)}
+.fab-tuile:disabled{opacity:.3;cursor:default}
+.fab-plateau.statique .fab-tuile{opacity:1;cursor:default;touch-action:auto}
+.fab-tuile.fab-tiree{opacity:.35}
+.fab-fantome{position:fixed;z-index:1000;pointer-events:none;box-shadow:0 8px 22px rgba(0,0,0,.25);transform:rotate(-3deg);cursor:grabbing}
+.fab-tuile.fab-non{animation:fab-non .45s}
+@keyframes fab-non{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+.fab-tuile.fab-indice{animation:fab-indice 1.4s ease-in-out infinite}
+@keyframes fab-indice{50%{box-shadow:0 0 0 5px var(--sun-soft)}}
+html.dys .fab-tuile,html.dys .fab-tuile.fab-non,html.dys .fab-tuile.fab-indice{animation:none;transition:none}
+html.dys .fab-tuile.fab-indice{box-shadow:0 0 0 4px var(--sun)}
+.fab-plateau{display:flex;flex-wrap:wrap;gap:10px}
+/* jeu */
+.fab-barre{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--sheet)}
+.fab-score{flex:1 1 220px}
+.fab-chrono{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.1rem;color:var(--icon)}
+.fab-conf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700}
+.fab-jeu{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.fab-consigne{font-weight:700;color:var(--muted)}
+.fab-jeu .fab-consigne{margin-bottom:-8px}
+.fab-defq{font-size:1.35rem;font-weight:800;font-family:var(--font-display)}
+.fab-cases{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.fab-case-w{display:flex;flex-direction:column;align-items:center;gap:4px}
+.fab-lab{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--muted)}
+.fab-case{min-width:110px;min-height:52px;padding:8px 14px;border-radius:12px;border:2px dashed var(--clay);background:transparent;color:var(--ink);font:inherit;cursor:pointer;display:grid;place-items:center}
+.fab-case b{font-size:1.2rem}
+.fab-case .fab-vide-t{color:var(--clay)}
+.fab-case.act{border-color:var(--icon);border-style:solid;box-shadow:0 0 0 3px var(--acc-soft)}
+.fab-case.vise{border-color:var(--icon);border-style:solid;background:var(--acc-soft)}
+.fab-case.plein{border-style:solid}
+.fab-case.fab-P{background:var(--fab-p-bg);border-color:var(--fab-p);color:var(--fab-p)}
+.fab-case.fab-R{background:var(--fab-r-bg);border-color:var(--fab-r);color:var(--fab-r)}
+.fab-case.fab-S{background:var(--fab-s-bg);border-color:var(--fab-s);color:var(--fab-s)}
+.fab-case.fab-neutre{background:var(--soft);border-color:var(--clay)}
+.fab-msg{display:flex;align-items:center;gap:8px;min-height:1.6em;font-weight:700}
+.fab-msg.ok{color:var(--fab-ok)}
+.fab-msg.ko{color:var(--brick)}
+.fab-ic{flex:none;vertical-align:-3px}
+.fab-ic.ok{color:var(--fab-ok)}
+.fab-ic.ko{color:var(--brick)}
+.fab-aide{margin-top:-4px}
+.fab-act{margin-top:4px}
+.fab-fin{display:flex;flex-direction:column;gap:12px;align-items:flex-start;width:100%;padding-top:12px;border-top:1px solid var(--line)}
+.fab-decompo{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fab-def b{font-weight:800}
+.fab-note{margin-top:-4px}
+/* découper */
+.fab-lettres{display:flex;flex-wrap:wrap;align-items:stretch;row-gap:10px;font-size:2rem;font-weight:800;font-family:var(--font-display);line-height:1.1}
+.fab-l{padding:4px 1px}
+.fab-cut{width:18px;border:0;background:transparent;cursor:pointer;padding:0;display:grid;place-items:center;border-radius:6px}
+.fab-cut span{display:block;width:2px;height:70%;border-radius:2px;background:var(--line)}
+.fab-cut:hover span{background:var(--clay)}
+.fab-cut[aria-pressed="true"]{width:26px}
+.fab-cut[aria-pressed="true"] span{width:4px;height:100%;background:var(--brick)}
+.fab-qcm{border:0;padding:0;margin:0;width:100%}
+.fab-qcm legend{font-weight:700;margin-bottom:10px;padding:0}
+.fab-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fab-opt{font:inherit;text-align:left;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);cursor:pointer}
+.fab-opt:hover:not(:disabled){border-color:var(--clay);background:var(--soft)}
+.fab-opt.ko{border-color:var(--brick);color:var(--brick);text-decoration:line-through;opacity:.7}
+/* départ et bilan */
+.fab-pret .fab-legende{margin-top:12px}
+.fab-banque summary{cursor:pointer;font-weight:700}
+.fab-banque .fab-plateau{margin-top:4px}
+.fab-banque .fab-tuile{min-width:0}
+.fab-gros b{font-size:2rem;font-family:var(--font-display);color:var(--icon)}
+.fab-bilan h4{margin-top:18px}
+.fab-revoir{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.fab-revoir>li{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.fab-revoir ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.fab-bilan .fab-act{margin-top:18px}
+.fab-tab{width:100%;border-collapse:collapse}
+.fab-tab th,.fab-tab td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.fab-alerte{padding:10px 14px;border-radius:10px;background:var(--brick-soft);color:var(--brick);font-weight:600}
+/* professeur */
+.fab-mes{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.fab-mes li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.fab-mes li>span:first-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fab-creer-h{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 24px}
+.fab-nom{display:flex;flex-direction:column;gap:4px;font-weight:700;flex:1 1 300px}
+.fab-nom input{font:inherit;font-weight:400;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--sheet);color:var(--ink)}
+.fab-lab2{display:block;font-weight:700;margin-bottom:4px}
+.fab-onglets{flex-wrap:wrap;align-self:flex-start}
+.fab-onglets button[aria-pressed="true"] .muted{color:inherit;opacity:.8}
+#fab-creer{display:flex;flex-direction:column;gap:14px}
+.fab-filtres{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 14px}
+.fab-filtres label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;font-weight:700;color:var(--muted)}
+.fab-filtres input,.fab-filtres select,.fab-reglages select{font:inherit;font-size:.92rem;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--sheet);color:var(--ink)}
+.fab-filtres-b{display:flex;gap:8px;flex-wrap:wrap}
+#fab-ed{display:flex;flex-direction:column;gap:10px}
+.fab-choix{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.fab-choix label{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--sheet);cursor:pointer}
+.fab-choix label:has(input:checked){border-color:var(--icon);background:var(--acc-soft)}
+.fab-choix input{flex:none;width:18px;height:18px}
+.fab-choix .fab-piece{flex:none;min-width:64px}
+.fab-choix-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fab-pied{position:sticky;bottom:10px;z-index:5;display:flex;flex-direction:column;gap:10px;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.fab-pied-l{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.fab-mots{display:flex;flex-wrap:wrap;gap:6px;max-height:180px;overflow:auto}
+.fab-mots span{padding:2px 9px;border-radius:999px;background:var(--soft);font-size:.88rem}
+.fab-reglages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.fab-reglages>div{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.fab-reglages label{display:flex;flex-direction:column;gap:6px}
+.fab-reglages .levels{flex-wrap:wrap}
+.btn.off{opacity:.45;pointer-events:none}
+.fab-qr{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.fab-qr-img{width:220px;max-width:100%;background:#fff;padding:6px;border-radius:10px;flex:none}
+.fab-qr-img svg{display:block;width:100%;height:auto}
+.fab-qr>div:last-child{flex:1 1 260px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.fab-url{word-break:break-all;color:var(--muted);max-height:6em;overflow:auto}
+@media (max-width:640px){
+  .fab-deux ul,.fab-opts,.fab-reglages{grid-template-columns:1fr}
+  .fab-defq{font-size:1.15rem}
+  .fab-tuile{min-width:0;padding:7px 10px}
+  .fab-case{min-width:84px}
+  .fab-lettres{font-size:1.6rem}
+  .fab-choix{grid-template-columns:1fr}
+}
+/* exercices « fabriquer » dans les étapes des parcours (17/12/2026) : espaces entre cases, pièces et correction */
+.item .fab-i-c,.item .fab-i-l{margin:10px 0 4px}
+.item .fab-i-p{margin:14px 0 4px}
+.item .fab-i-sens{margin-top:10px;display:flex;flex-direction:column;gap:10px}
+.item .fab-i-sens[hidden]{display:none}
+.item .fab-i-q{margin:0}
+.fb .fab-decompo{margin:10px 0 6px}
+.fb .fab-note{margin:0 0 6px}
+.fb .fab-def{margin:6px 0 0}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
