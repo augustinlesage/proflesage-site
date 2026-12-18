@@ -42,7 +42,7 @@ function biblioBase(): array {
 }
 function biblioLire(): array {
   $d = lireJ('bibliotheque.json', []); $d = is_array($d) ? $d : [];
-  foreach (['livres', 'jeux', 'exemplaires', 'prets', 'keywords'] as $k) if (!is_array($d[$k] ?? null)) $d[$k] = [];
+  foreach (['livres', 'jeux', 'exemplaires', 'prets', 'keywords', 'etageres', 'niveaux'] as $k) if (!is_array($d[$k] ?? null)) $d[$k] = [];
   return $d;
 }
 /* mots-clés (Augustin, 18/12/2026 : « une colonne mots clefs pour filtrer les livres », par ex. « Molière », « contes »).
@@ -55,6 +55,15 @@ function biblioMots($v): array {
     if ($x === '' || isset($vus[$k])) continue; $vus[$k] = 1; $R[] = $x; if (count($R) >= 15) break 2;
   }
   return $R;
+}
+/* rangement (Augustin, 18/12/2026 : « étagères par genre + une gommette par niveau de lecture ») :
+   étagère = genre (cote « R WOL »), niveau 1 simple · 2 courant · 3 exigeant. catalogue.json porte shelf et level de départ. */
+const BIBLIO_ETAGERES = ['R', 'C', 'N', 'T', 'P', 'RV', 'LJ', 'BD', 'DOC'];
+function biblioRanger(array &$D, array $b, ?string $et, ?int $niv): bool {
+  if (!empty($b['jeu'])) return false; $id = $b['id']; $fait = false;
+  if ($et !== null) { if (($b['shelf'] ?? 'R') === $et) unset($D['etageres'][$id]); else $D['etageres'][$id] = $et; $fait = true; }
+  if ($niv !== null) { if ((int) ($b['level'] ?? 2) === $niv) unset($D['niveaux'][$id]); else $D['niveaux'][$id] = $niv; $fait = true; }
+  return $fait;
 }
 function biblioMotsDe(array $D, array $b): array { return array_key_exists($b['id'], $D['keywords']) ? $D['keywords'][$b['id']] : biblioMots($b['keywords'] ?? []); }
 /* enregistre les mots-clés d'un titre ; identiques à ceux du catalogue de départ : rien à garder */
@@ -119,7 +128,8 @@ function biblioEleve(string $action, array $body): void {
   if ($action === 'biblio-catalogue') {
     $D = biblioLire(); $E = [];
     foreach (array_keys(biblioTitres($D)) as $id) { $L = biblioEtiquettes(biblioStock($D, $id)); if ($L) $E[$id] = $L; }
-    repondre(['ajouts' => array_map('biblioLivrePublic', $D['livres']), 'etats' => $E ?: new stdClass(), 'keywords' => $D['keywords'] ?: new stdClass()]);
+    repondre(['ajouts' => array_map('biblioLivrePublic', $D['livres']), 'etats' => $E ?: new stdClass(), 'keywords' => $D['keywords'] ?: new stdClass(),
+      'etageres' => $D['etageres'] ?: new stdClass(), 'niveaux' => $D['niveaux'] ?: new stdClass()]);
   }
   if ($action === 'biblio-mes') {
     $j = lireJeton($body['jeton'] ?? ''); if (!$j) erreur('Session expirée : reconnecte-toi.', 401);
@@ -188,7 +198,8 @@ function biblioCouv($v): string {
 
 /* ---------- actions enseignant (appelées depuis prof()) ---------- */
 function biblioEtatProf(array $D): array {
-  return ['aujourdhui' => biblioAuj(), 'livres' => $D['livres'], 'jeux' => $D['jeux'], 'exemplaires' => $D['exemplaires'], 'prets' => $D['prets'], 'eleves' => biblioEleves(), 'keywords' => $D['keywords'] ?: new stdClass()];
+  return ['aujourdhui' => biblioAuj(), 'livres' => $D['livres'], 'jeux' => $D['jeux'], 'exemplaires' => $D['exemplaires'], 'prets' => $D['prets'], 'eleves' => biblioEleves(), 'keywords' => $D['keywords'] ?: new stdClass(),
+    'etageres' => $D['etageres'] ?: new stdClass(), 'niveaux' => $D['niveaux'] ?: new stdClass()];
 }
 function biblioProf(string $action, array $body): void {
   if ($action === 'biblio') repondre(biblioEtatProf(biblioLire()));
@@ -263,6 +274,8 @@ function biblioProf(string $action, array $body): void {
       $D['livres'][] = ['id' => $id, 'isbn' => $isbn, 'isbns' => $isbn ? [$isbn] : [], 'title' => $t, 'author' => biblioTxt($L['author'] ?? '', 240), 'publisher' => biblioTxt($L['publisher'] ?? '', 160),
         'year' => $an, 'pages' => $pg, 'series' => biblioTxt($L['series'] ?? '', 160) ?: null, 'cover' => biblioCouv($L['cover'] ?? ''), 'url' => biblioHttps($L['url'] ?? ''), 'ajoute' => $auj];
       if ($m = biblioMots($L['keywords'] ?? [])) $D['keywords'][$id] = $m;
+      $et = (string) ($L['shelf'] ?? ''); $nv = (int) ($L['level'] ?? 0);
+      biblioRanger($D, ['id' => $id], in_array($et, BIBLIO_ETAGERES, true) ? $et : null, $nv >= 1 && $nv <= 3 ? $nv : null);
       $msg = 'Ouvrage ajouté. Vous pouvez maintenant ajouter un exemplaire.';
       $nouveau = $id;
     } elseif ($op === 'jeu') {
@@ -279,6 +292,14 @@ function biblioProf(string $action, array $body): void {
     } elseif ($op === 'motscles') {
       $b = $titre($body['livre'] ?? null); if (!empty($b['jeu'])) erreur('Les mots-clés concernent les livres.');
       biblioPoserMots($D, $b, biblioMots($body['keywords'] ?? [])); $msg = 'Mots-clés enregistrés.';
+    } elseif ($op === 'ranger') {   /* étagère et/ou niveau d'un ou plusieurs titres */
+      $et = $body['etagere'] ?? null; $nv = $body['niveau'] ?? null;
+      if ($et !== null && !in_array($et, BIBLIO_ETAGERES, true)) erreur('Choisissez une étagère de la liste.');
+      if ($nv !== null && !in_array((int) $nv, [1, 2, 3], true)) erreur('Choisissez un niveau de lecture.');
+      if ($et === null && $nv === null) erreur('Rien à ranger.');
+      $ids = is_array($body['livres'] ?? null) ? array_slice(array_unique(array_filter($body['livres'], 'is_string')), 0, 2000) : [];
+      $n = 0; foreach ($ids as $id) if (isset($T[$id]) && biblioRanger($D, $T[$id], $et, $nv === null ? null : (int) $nv)) $n++;
+      $msg = $n ? sprintf('%d titre(s) rangé(s).', $n) : 'Aucun titre à ranger.';
     } elseif ($op === 'motcle-lot') {   /* ajouter ou retirer un mot-clé sur les titres affichés */
       $m = biblioMots($body['mot'] ?? ''); if (count($m) !== 1) erreur('Indiquez un seul mot-clé.'); $m = $m[0]; $k = mb_strtolower($m);
       $ids = is_array($body['livres'] ?? null) ? array_slice(array_unique(array_filter($body['livres'], 'is_string')), 0, 2000) : [];
@@ -315,7 +336,7 @@ function biblioNettoyer(array $X): array {
   $id = fn($v) => is_string($v) && preg_match('/^[A-Za-z0-9_-]{1,60}$/', $v) === 1;
   $jour = fn($v) => biblioJourOk($v) ? $v : null;
   $liste = fn($k) => is_array($X[$k] ?? null) ? array_values(array_filter($X[$k], 'is_array')) : [];
-  $D = ['livres' => [], 'jeux' => [], 'exemplaires' => [], 'prets' => [], 'keywords' => []];
+  $D = ['livres' => [], 'jeux' => [], 'exemplaires' => [], 'prets' => [], 'keywords' => [], 'etageres' => [], 'niveaux' => []];
   $connus = []; foreach (biblioBase() as $b) if (isset($b['id'])) $connus[$b['id']] = 1;
   $isbns = []; foreach (biblioBase() as $b) foreach (array_merge([$b['isbn'] ?? ''], $b['isbns'] ?? []) as $v) if ($v && ($n = isbnNorm($v))) $isbns[$n] = 1;
   foreach ($liste('livres') as $L) {
@@ -351,5 +372,7 @@ function biblioNettoyer(array $X): array {
   }
   $jeux = array_flip(array_column($D['jeux'], 'id'));
   foreach ((is_array($X['keywords'] ?? null) ? $X['keywords'] : []) as $k => $v) if ($id((string) $k) && isset($connus[$k]) && !isset($jeux[$k])) $D['keywords'][$k] = biblioMots(is_array($v) ? $v : []);
+  foreach ((is_array($X['etageres'] ?? null) ? $X['etageres'] : []) as $k => $v) if ($id((string) $k) && isset($connus[$k]) && !isset($jeux[$k]) && in_array($v, BIBLIO_ETAGERES, true)) $D['etageres'][$k] = $v;
+  foreach ((is_array($X['niveaux'] ?? null) ? $X['niveaux'] : []) as $k => $v) if ($id((string) $k) && isset($connus[$k]) && !isset($jeux[$k]) && in_array((int) $v, [1, 2, 3], true)) $D['niveaux'][$k] = (int) $v;
   return $D;
 }

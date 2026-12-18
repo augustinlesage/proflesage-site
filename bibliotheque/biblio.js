@@ -5,6 +5,9 @@
    - Enseignant (mot de passe de l'espace professeur, sessionStorage labo.prof) : exemplaires, prêts, retours, états, jeux, ajout par ISBN.
    - Mots-clés (18/12/2026) : filtre « Mot-clé » pour tous, colonne « Mots-clés » en liste ; l'enseignant les modifie titre par titre,
      sur tous les titres affichés d'un coup, ou les renomme et les supprime partout (« Gérer les mots-clés »).
+   - Rangement (18/12/2026, « étagères par genre + une gommette par niveau de lecture ») : chaque titre a une étagère (genre, cote « R WOL »)
+     et un niveau (gommette verte, jaune ou rouge) ; filtres pour tous ; impression des étiquettes de dos, des pancartes et de la légende. */
+/*
    Serveur : /labo/api (labo/api/biblio.php). Toutes les règles (unicité, dates, droits) y sont vérifiées. */
 (function(){
 "use strict";
@@ -24,6 +27,15 @@ const ETATS = {available: "Disponible", lost: "Perdu", damaged: "Abimé", replac
 const aProbleme = x => x.etat === "lost" || x.etat === "damaged";
 const nomClasse = n => { const m = /^\s*([3-6])\s*(?:e|è|ème|eme|ᵉ)\s*[-_.\s]?\s*([0-9A-Za-zÀ-ÿ]+)\s*$/i.exec(String(n || "")); return m ? m[1] + "ᵉ\u00a0" + (/^[a-zà-ÿ]+$/i.test(m[2]) ? m[2].toUpperCase() : m[2]) : String(n || ""); };
 const pluriel = (n, s, p) => n + " " + (n > 1 ? (p || s + "s") : s);
+const ETAGERES = [["R", "Romans"], ["C", "Contes et mythes"], ["N", "Nouvelles"], ["T", "Théâtre"], ["P", "Poésie"], ["RV", "Récits de vie"], ["LJ", "Livres-jeux"], ["BD", "Bandes dessinées"], ["DOC", "Documentaires"]];
+const NOM_ET = Object.fromEntries(ETAGERES);
+const NIVEAUX = {1: {nom: "Lecture simple", gom: "verte", c: "#2e9b57"}, 2: {nom: "Lecture courante", gom: "jaune", c: "#f2c200"}, 3: {nom: "Lecture exigeante", gom: "rouge", c: "#c8352b"}};
+/* trois lettres de l'auteur pour la cote (nom du premier auteur, sinon début du titre sans article) */
+function lettresAuteur(b){
+  const a = String(b.author || "").split(/\s+et\s+|[,;&]/)[0].trim().split(/\s+/).filter(w => w && !/^(aîné|fils|père|jeune|jr\.?)$/i.test(w));
+  let n = a.length ? a[a.length - 1] : String(b.title || "").replace(/^(les?|la|l’|l'|une?|des)\s*/i, "");
+  return n.normalize("NFD").replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase();
+}
 
 function el(tag, txt, cls){ const e = document.createElement(tag); if(txt != null && txt !== "") e.textContent = txt; if(cls) e.className = cls; return e; }
 function bouton(txt, fn, cls){ const b = el("button", txt, cls); b.type = "button"; b.addEventListener("click", fn); return b; }
@@ -53,7 +65,7 @@ async function appel(action, corps, prof){
 function monter(racine){
   if(!racine || racine.dataset.monte) return; racine.dataset.monte = "1";
   let role = mdpProf() ? "prof" : (lireLS("labo.compte") || {}).jeton ? "eleve" : "public";
-  let base = [], ajouts = [], etats = {}, motsPublics = {}, S = null, affiches = [];  /* S : état complet, enseignant seulement */
+  let base = [], ajouts = [], etats = {}, motsPublics = {}, rangPublic = {etageres: {}, niveaux: {}}, S = null, affiches = [];  /* S : état complet, enseignant seulement */
   let vue = "catalogue", dispo = "grille", limite = 30, action = null, mesPrets = null;
   const parId = new Map();
 
@@ -69,12 +81,15 @@ function monter(racine){
 <p class="bib-note" id="bib-note" role="status" hidden></p>
 <div class="bib-tete">
   <h3 id="bib-titre">Catalogue</h3>
-  <button type="button" class="bib-b" id="bib-mots-b" hidden>Gérer les mots-clés</button>
+  <button type="button" class="bib-b" id="bib-imp-b" hidden>Imprimer les étiquettes</button>
+  <button type="button" class="bib-b" id="bib-mots-b" hidden>Ranger et mots-clés</button>
   <button type="button" class="bib-b principal" id="bib-ajout-livre" hidden>Ajouter un ouvrage</button>
   <button type="button" class="bib-b principal" id="bib-ajout-jeu" hidden>Ajouter un jeu</button>
 </div>
 <div class="bib-filtres">
   <label class="bib-q"><span id="bib-q-l">Titre, auteur, éditeur, série, mot-clé ou ISBN</span><input type="search" id="bib-q" autocomplete="off"></label>
+  <label id="bib-f-et"><span>Étagère</span><select id="bib-et"><option value="">Toutes les étagères</option>${ETAGERES.map(([k, n]) => `<option value="${k}">${n} (${k})</option>`).join("")}</select></label>
+  <label id="bib-f-niv"><span>Niveau de lecture</span><select id="bib-niv"><option value="">Tous les niveaux</option>${Object.entries(NIVEAUX).map(([k, n]) => `<option value="${k}">${n.nom} (${n.gom})</option>`).join("")}</select></label>
   <label id="bib-f-mot"><span>Mot-clé</span><select id="bib-mot"><option value="">Tous les mots-clés</option></select></label>
   <label id="bib-f-dispo" hidden><span>Disponibilité</span><select id="bib-dispo"><option value="">Tous les titres</option><option value="classe">Titres de la classe</option><option value="libre">Au moins un exemplaire disponible</option><option value="racheter">À racheter · perdu ou abimé</option></select></label>
   <label id="bib-f-classe" hidden><span>Classe</span><select id="bib-classe"><option value="">Toutes les classes</option></select></label>
@@ -100,13 +115,16 @@ function monter(racine){
   <div class="bib-actions"><button type="button" class="bib-b" id="bib-imp-non">Annuler</button><button type="submit" class="bib-b principal" id="bib-imp-oui">Remplacer la base</button></div>
 </form></dialog>
 <dialog class="bib-dlg large" id="bib-dlg-mots" aria-labelledby="bib-dm-t">
-  <h3 id="bib-dm-t">Mots-clés</h3>
+  <h3 id="bib-dm-t">Ranger et mots-clés</h3>
   <form id="bib-lot-f" class="bib-lot">
     <h4 id="bib-lot-t"></h4>
     <p class="bib-muet" id="bib-lot-n"></p>
     <div class="bib-ligne"><label><span>Mot-clé</span><input id="bib-lot-mot" maxlength="40" autocomplete="off" list="bib-mots-l" required></label>
       <button type="submit" class="bib-b principal" data-retirer="">Ajouter</button><button type="submit" class="bib-b" data-retirer="1">Retirer</button></div>
     <datalist id="bib-mots-l"></datalist>
+    <div class="bib-ligne bib-ranger"><label><span>Étagère</span><select id="bib-lot-et"><option value="">Inchangée</option>${ETAGERES.map(([k, n]) => `<option value="${k}">${n} (${k})</option>`).join("")}</select></label>
+      <label><span>Niveau de lecture</span><select id="bib-lot-niv"><option value="">Inchangé</option>${Object.entries(NIVEAUX).map(([k, n]) => `<option value="${k}">${n.nom} (${n.gom})</option>`).join("")}</select></label>
+      <button type="button" class="bib-b principal" id="bib-lot-ranger">Ranger</button></div>
     <p class="bib-mots-msg" id="bib-mots-msg" role="status" hidden></p>
   </form>
   <h4 class="bib-mots-t">Tous les mots-clés</h4>
@@ -114,6 +132,16 @@ function monter(racine){
   <p class="bib-err" id="bib-mots-err" role="alert" hidden></p>
   <div class="bib-actions"><button type="button" class="bib-b" id="bib-mots-fermer">Fermer</button></div>
 </dialog>
+<dialog class="bib-dlg" id="bib-dlg-pr" aria-labelledby="bib-pr-t"><form id="bib-pr-f" method="dialog">
+  <h3 id="bib-pr-t">Imprimer les étiquettes</h3>
+  <fieldset class="bib-imp-g"><legend>Étiquettes de dos (cote et gommette de niveau, 40 par page à découper)</legend>
+    <label class="bib-case"><input type="radio" name="etiq" value="exemplaires"><span id="bib-pr-ex"></span></label>
+    <label class="bib-case"><input type="radio" name="etiq" value="affiches"><span id="bib-pr-af"></span></label>
+    <label class="bib-case"><input type="radio" name="etiq" value=""><span>Aucune</span></label></fieldset>
+  <label class="bib-case"><input type="checkbox" name="pan" value="1" checked><span>Une pancarte par étagère</span></label>
+  <label class="bib-case"><input type="checkbox" name="leg" value="1" checked><span>La légende des gommettes</span></label>
+  <div class="bib-actions"><button type="button" class="bib-b" id="bib-pr-non">Annuler</button><button type="submit" class="bib-b principal">Imprimer</button></div>
+</form></dialog>
 <dialog class="bib-dlg large" id="bib-dlg-livre" aria-labelledby="bib-dl-t">
   <h3 id="bib-dl-t">Ajouter un ouvrage</h3>
   <form id="bib-isbn-f" class="bib-ligne">
@@ -131,6 +159,7 @@ function monter(racine){
       <label><span>Éditeur</span><input name="publisher" maxlength="160"></label>
       <div class="bib-deux"><label><span>Année d’édition</span><input name="year" type="number" min="1" max="9999" step="1"></label><label><span>Pages</span><input name="pages" type="number" min="1" step="1"></label></div>
       <label><span>Série</span><input name="series" maxlength="160"></label>
+      <div class="bib-deux"><label><span>Étagère</span><select name="shelf">${ETAGERES.map(([k, n]) => `<option value="${k}">${n} (${k})</option>`).join("")}</select></label><label><span>Niveau de lecture</span><select name="level">${Object.entries(NIVEAUX).map(([k, n]) => `<option value="${k}"${k === "2" ? " selected" : ""}>${n.nom}</option>`).join("")}</select></label></div>
       <label><span>Mots-clés, séparés par des virgules</span><input name="keywords" maxlength="400" placeholder="Par exemple Molière, Théâtre"></label>
       <label><span>Adresse https de la couverture</span><input name="cover" type="url" maxlength="1000"></label>
       <label><span>Ou importer une couverture</span><input id="bib-fichier" type="file" accept="image/jpeg,image/png,image/webp"></label>
@@ -147,6 +176,12 @@ function monter(racine){
   const tousLivres = () => base.concat(S ? S.livres : ajouts);
   const cleMot = m => canon(m);
   function mots(b){ const K = (S ? S.keywords : motsPublics) || {}; return Object.prototype.hasOwnProperty.call(K, b.id) ? K[b.id] || [] : b.keywords || []; }
+  const aCle = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k);
+  function etagere(b){ const E = (S || rangPublic).etageres; return aCle(E, b.id) ? E[b.id] : NOM_ET[b.shelf] ? b.shelf : "R"; }
+  function niveau(b){ const N = (S || rangPublic).niveaux; const v = aCle(N, b.id) ? +N[b.id] : +b.level; return NIVEAUX[v] ? v : 2; }
+  const cote = b => (etagere(b) + " " + lettresAuteur(b)).trim();
+  function gommette(n, cls){ const g = el("span", null, "bib-gom" + (cls ? " " + cls : "")); g.style.setProperty("--gc", NIVEAUX[n].c); g.title = NIVEAUX[n].nom + " · gommette " + NIVEAUX[n].gom; g.setAttribute("role", "img"); g.setAttribute("aria-label", g.title); return g; }
+  function rangement(b){ const p = el("p", null, "bib-rang"); p.append(gommette(niveau(b)), el("span", cote(b), "bib-cote")); p.title = NOM_ET[etagere(b)] + " · " + NIVEAUX[niveau(b)].nom; return p; }
   /* tous les mots-clés, avec le nombre de titres : [{nom, cle, n}] triés */
   function tousMots(){
     const M = new Map();
@@ -190,7 +225,7 @@ function monter(racine){
       catch(e){ S = null; role = "public"; annonce(e.status === 403 ? "Session enseignant expirée : reconnectez-vous dans l’espace professeur pour gérer les prêts." : e.message, true); }
     }
     if(role !== "prof"){
-      try { const d = await appel("biblio-catalogue", {}); ajouts = d.ajouts || []; etats = d.etats || {}; motsPublics = d.keywords || {}; } catch(e){}
+      try { const d = await appel("biblio-catalogue", {}); ajouts = d.ajouts || []; etats = d.etats || {}; motsPublics = d.keywords || {}; rangPublic = {etageres: d.etageres || {}, niveaux: d.niveaux || {}}; } catch(e){}
     }
     if(role === "eleve") rappelEleve();
     indexer(); preparerProf(); preparerMots(); afficher();
@@ -242,7 +277,7 @@ function monter(racine){
     const m = el("div", null, "bib-menu-l");
     const item = (t, f) => m.append(bouton(t, () => { d.open = false; f(); }));
     item("Ajouter un exemplaire", () => ouvrir("exemplaire", b));
-    if(!b.jeu) item("Mots-clés", () => ouvrir("mots", b));
+    if(!b.jeu) item("Rangement et mots-clés", () => ouvrir("mots", b));
     if(b.jeu) item("Modifier le jeu", () => ouvrir("jeu", b));
     if(s.tous.some(x => !s.occ.has(x.id)) || S.exemplaires.some(x => x.livre === b.id && x.etat === "replaced")) item("État des exemplaires", () => ouvrir("etat", b));
     d.append(sm, m); z.append(p, d);
@@ -252,6 +287,7 @@ function monter(racine){
     const L = etiquettes(b.id), gris = L.includes("loaned");
     const a = el("article", null, "bib-livre" + (gris ? " emprunte" : ""));
     const det = el("div", null, "bib-det"); det.append(el("h4", b.title), el("p", b.author || ""));
+    if(!b.jeu) det.append(rangement(b));
     if(!b.jeu && mots(b).length) det.append(etiquettesMots(b));
     if(role === "prof"){ det.append(el("p", statut(b.id), "bib-stock")); det.append(actionsStock(b)); }
     a.append(couverture(b), det);
@@ -267,7 +303,7 @@ function monter(racine){
   function tableau(liste, jeux){
     const z = el("div", null, "bib-tab-z"); z.tabIndex = 0; z.setAttribute("role", "region"); z.setAttribute("aria-label", jeux ? "Inventaire des jeux" : "Tableau du catalogue");
     const t = el("table", null, "bib-tab"), tr = el("tr");
-    const cols = jeux ? ["Jeu", "Type", "Joueurs", "Emplacement", "Disponibilité"] : ["Titre", "Auteur", "Mots-clés", "Éditeur", "Année d’édition", "Pages", "ISBN", "Série", "Disponibilité"];
+    const cols = jeux ? ["Jeu", "Type", "Joueurs", "Emplacement", "Disponibilité"] : ["Titre", "Auteur", "Rangement", "Mots-clés", "Éditeur", "Année d’édition", "Pages", "ISBN", "Série", "Disponibilité"];
     if(role === "prof") cols.push("Actions");
     cols.forEach(c => { const th = el("th", c); th.scope = "col"; tr.append(th); });
     const th = el("thead"); th.append(tr); const tb = el("tbody");
@@ -276,10 +312,11 @@ function monter(racine){
       if(b.url){ const a = el("a", b.title); a.href = b.url; h.append(a); } else h.textContent = b.title;
       r.append(h);
       const st = statut(b.id);
-      const vals = jeux ? [b.category, b.players, b.location, b.pret ? st : "Sur place" + (st ? " · " + st : "")] : [b.author, "", b.publisher, b.year, b.pages, b.isbn, b.series, st];
+      const vals = jeux ? [b.category, b.players, b.location, b.pret ? st : "Sur place" + (st ? " · " + st : "")] : [b.author, "", "", b.publisher, b.year, b.pages, b.isbn, b.series, st];
       vals.forEach((v, i) => {
-        const td = el("td", v ? String(v) : (i === vals.length - 1 ? "" : "—")); if(!jeux && i >= 3 && i <= 5) td.className = "nowrap";
-        if(!jeux && i === 1 && mots(b).length){ td.textContent = ""; td.append(etiquettesMots(b)); }
+        const td = el("td", v ? String(v) : (i === vals.length - 1 ? "" : "—")); if(!jeux && i >= 4 && i <= 6) td.className = "nowrap";
+        if(!jeux && i === 1){ td.textContent = ""; td.className = "nowrap"; td.append(rangement(b)); }
+        if(!jeux && i === 2 && mots(b).length){ td.textContent = ""; td.append(etiquettesMots(b)); }
         r.append(td);
       });
       if(role === "prof"){ const td = el("td"); td.append(actionsStock(b)); r.append(td); }
@@ -322,7 +359,8 @@ function monter(racine){
     $("bib-titre").textContent = {catalogue: "Catalogue", jeux: "Jeux", encours: "Prêts en cours", retards: "Retards", historique: "Historique"}[vue];
     $("bib-titre").hidden = !prof;
     $("bib-f-dispo").hidden = !inv || !prof; $("bib-f-classe").hidden = inv || !prof;
-    $("bib-affichage").hidden = !cat; $("bib-ajout-livre").hidden = !cat || !prof; $("bib-mots-b").hidden = !cat || !prof;
+    $("bib-affichage").hidden = !cat; $("bib-ajout-livre").hidden = !cat || !prof; $("bib-mots-b").hidden = !cat || !prof; $("bib-imp-b").hidden = !cat || !prof;
+    $("bib-f-et").hidden = $("bib-f-niv").hidden = !cat;
     $("bib-f-mot").hidden = !cat || $("bib-mot").options.length < 2 + (prof ? 1 : 0); $("bib-ajout-jeu").hidden = !jeux || !prof;
     $("bib-q-l").textContent = cat ? "Titre, auteur, éditeur, série, mot-clé ou ISBN" : jeux ? "Jeu, type ou emplacement" : "Titre, auteur ou élève";
     if(prof){
@@ -339,6 +377,9 @@ function monter(racine){
                    : tousLivres().filter(b => correspond(qi, [b.title, b.author, b.publisher, b.series, b.isbn].concat(b.isbns || [], mots(b))));
       const mc = cat ? $("bib-mot").value : "";
       if(mc) L = L.filter(b => mc === "-" ? !mots(b).length : mots(b).some(m => cleMot(m) === mc));
+      const fe = cat ? $("bib-et").value : "", fn = cat ? +$("bib-niv").value : 0;
+      if(fe) L = L.filter(b => etagere(b) === fe);
+      if(fn) L = L.filter(b => niveau(b) === fn);
       if(cat) affiches = L;
       if(mode) L = L.filter(b => { const s = stock(b.id); return mode === "classe" ? s.tous.length : mode === "libre" ? s.libres.length : s.pb.length; });
       n = L.length; const page = L.slice(0, limite);
@@ -366,7 +407,7 @@ function monter(racine){
     if(role !== "prof") return;
     action = {type, b, p};
     const T = {mots: "Enregistrer", preter: "Enregistrer le prêt", exemplaire: "Ajouter un exemplaire", retour: "Clôturer le prêt", etat: "État des exemplaires", jeu: b ? "Modifier le jeu" : "Ajouter un jeu"};
-    $("bib-dlg-t").textContent = type === "mots" ? "Mots-clés" : T[type]; $("bib-ok").textContent = T[type];
+    $("bib-dlg-t").textContent = type === "mots" ? "Rangement et mots-clés" : T[type]; $("bib-ok").textContent = T[type];
     $("bib-dlg-sujet").textContent = b && type !== "jeu" ? [b.title, b.author].filter(Boolean).join(" · ") : ""; $("bib-dlg-sujet").hidden = !b || type === "jeu";
     $("bib-err").hidden = true;
     const F = $("bib-champs"); F.replaceChildren();
@@ -376,6 +417,9 @@ function monter(racine){
       const c = entree("checkbox", "oui"); c.checked = b ? !!b.pret : true; const l = champ("pret", "Prêt autorisé", c, false); l.className = "bib-case"; F.append(l);
     }
     if(type === "mots"){
+      const se = choix(ETAGERES.map(([id, n]) => ({id, label: n + " (" + id + ")"}))), sn = choix(Object.entries(NIVEAUX).map(([id, n]) => ({id, label: n.nom + " (" + n.gom + ")"})));
+      se.value = etagere(b); sn.value = String(niveau(b));
+      const d2 = el("div", null, "bib-deux"); d2.append(champ("etagere", "Étagère", se), champ("niveau", "Niveau de lecture", sn)); F.append(d2);
       const a = new Set(mots(b).map(cleMot)), L = tousMots();
       if(L.length){
         const f = el("fieldset", null, "bib-choix-mots"); f.append(el("legend", "Mots-clés existants"));
@@ -419,7 +463,13 @@ function monter(racine){
     ev.preventDefault(); if(!action) return;
     const FD = new FormData(ev.currentTarget), D = Object.fromEntries(FD), {type, b, p} = action, err = $("bib-err"), ok = $("bib-ok");
     let corps;
-    if(type === "mots") corps = {op: "motscles", livre: b.id, keywords: FD.getAll("mot").concat(String(D.nouveaux || "").split(","))};
+    if(type === "mots"){
+      corps = {op: "motscles", livre: b.id, keywords: FD.getAll("mot").concat(String(D.nouveaux || "").split(","))};
+      if(D.etagere !== etagere(b) || +D.niveau !== niveau(b)){
+        try { await appel("biblio-op", {op: "ranger", livres: [b.id], etagere: D.etagere, niveau: +D.niveau}, true); }
+        catch(e){ err.textContent = e.message; err.hidden = false; return; }
+      }
+    }
     if(type === "jeu") corps = {op: "jeu", jeu: {id: b ? b.id : "", title: D.title, category: D.category, players: D.players, location: D.location, pret: D.pret === "oui"}};
     if(type === "exemplaire") corps = {op: "exemplaire", livre: b.id, code: D.code};
     if(type === "preter"){ const [cl, elv] = String(D.eleve || "|").split("|"); corps = {op: "preter", livre: b.id, ex: D.ex, cl, el: elv, echeance: D.echeance}; }
@@ -441,6 +491,7 @@ function monter(racine){
   function remplir(isbn, n){
     brouillon = {isbn, url: n && n.url || "", image: ""}; LF.elements.isbn.value = isbn; $("bib-fichier").value = "";
     ["title", "author", "publisher", "year", "pages", "series", "cover", "keywords"].forEach(k => { LF.elements[k].value = n && n[k] || ""; });
+    LF.elements.shelf.value = "R"; LF.elements.level.value = "2";
     $("bib-chasse").href = isbn ? "https://www.chasse-aux-livres.fr/search?query=" + isbn : "https://www.chasse-aux-livres.fr/recherche-par-isbn";
     LF.hidden = false; apercu();
   }
@@ -488,8 +539,8 @@ function monter(racine){
     if(D.cover.trim() && !brouillon.image && !httpsOk(D.cover.trim())){ etatIsbn("L’adresse de la couverture doit commencer par https://."); return; }
     const isbn = isbnNorm(D.isbn);
     try {
-      await operer({op: "livre", livre: {title: D.title, isbn: D.isbn, author: D.author, publisher: D.publisher, year: D.year, pages: D.pages, series: D.series, keywords: String(D.keywords || "").split(","), cover: cov, url: isbn && isbn === brouillon.isbn ? brouillon.url : ""}},
-        () => { $("bib-dispo").value = ""; $("bib-mot").value = ""; $("bib-q").value = isbn || D.title; limite = 30; });
+      await operer({op: "livre", livre: {title: D.title, isbn: D.isbn, author: D.author, publisher: D.publisher, year: D.year, pages: D.pages, series: D.series, keywords: String(D.keywords || "").split(","), shelf: D.shelf, level: +D.level, cover: cov, url: isbn && isbn === brouillon.isbn ? brouillon.url : ""}},
+        () => { $("bib-dispo").value = ""; $("bib-mot").value = ""; $("bib-et").value = ""; $("bib-niv").value = ""; $("bib-q").value = isbn || D.title; limite = 30; });
       vider(); $("bib-dlg-livre").close();
     } catch(e){ etatIsbn(e.message); }
   });
@@ -531,7 +582,7 @@ function monter(racine){
   function remplirGestion(){
     const n = affiches.length, tout = n === tousLivres().length;
     $("bib-lot-t").textContent = tout ? "Tous les titres du catalogue" : "Les titres affichés";
-    $("bib-lot-n").textContent = pluriel(n, "titre") + (tout ? " · pour n’en viser que certains, fermez cette fenêtre et filtrez d’abord (recherche, mot-clé, disponibilité)." : " · ajouter ou retirer un mot-clé sur chacun d’eux.");
+    $("bib-lot-n").textContent = pluriel(n, "titre") + (tout ? " · pour n’en viser que certains, fermez cette fenêtre et filtrez d’abord (recherche, étagère, niveau, mot-clé)." : " · ajouter ou retirer un mot-clé, ou changer l’étagère et le niveau de chacun d’eux.");
     $("bib-lot-f").querySelectorAll("button").forEach(x => { x.disabled = !n; });
     const L = tousMots(), z = $("bib-mots-tab"); z.replaceChildren();
     if(!L.length){ z.append(el("p", "Aucun mot-clé pour le moment.", "bib-muet")); return; }
@@ -576,12 +627,74 @@ function monter(racine){
     catch(e){ err.textContent = e.message; err.hidden = false; }
   });
 
+  $("bib-lot-ranger").addEventListener("click", async () => {
+    const et = $("bib-lot-et").value, nv = +$("bib-lot-niv").value, err = $("bib-mots-err"); err.hidden = true; msgMots("");
+    if(!et && !nv){ err.textContent = "Choisissez une étagère ou un niveau."; err.hidden = false; return; }
+    const ids = affiches.filter(b => !b.jeu).map(b => b.id), c = {op: "ranger", livres: ids};
+    if(et) c.etagere = et; if(nv) c.niveau = nv;
+    try { await operer(c); affiches = ids.map(id => parId.get(id)).filter(Boolean); msgMots(S.message); $("bib-lot-et").value = ""; $("bib-lot-niv").value = ""; remplirGestion(); }
+    catch(e){ err.textContent = e.message; err.hidden = false; }
+  });
+
+  /* ---------- impression : étiquettes de dos, pancartes, légende (18/12/2026) ---------- */
+  const echap = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  function imprimer(opt){
+    const tri = (a, b) => cote(a).localeCompare(cote(b), "fr") || a.title.localeCompare(b.title, "fr");
+    let et = [];
+    if(opt.etiquettes === "exemplaires"){
+      S.exemplaires.filter(x => x.etat !== "replaced" && x.etat !== "lost").forEach(x => { const b = parId.get(x.livre); if(b && !b.jeu) et.push({b, code: x.code}); });
+      et.sort((x, y) => tri(x.b, y.b) || x.code.localeCompare(y.code, "fr", {numeric: true}));
+    } else if(opt.etiquettes === "affiches") et = affiches.filter(b => !b.jeu).slice().sort(tri).map(b => ({b, code: ""}));
+    const gom = n => `<span class="g" style="--gc:${NIVEAUX[n].c}"></span>`;
+    const legende = `<div class="leg">${Object.values(NIVEAUX).map((n, i) => `<p>${gom(i + 1)}<span><b>${n.nom}</b> · gommette ${n.gom}</span></p>`).join("")}</div>`;
+    let h = "";
+    if(et.length) for(let i = 0; i < et.length; i += 40) h += `<section class="planche">${et.slice(i, i + 40).map(({b, code}) =>
+      `<div class="et">${gom(niveau(b))}<p class="c1">${echap(etagere(b))}</p><p class="c2">${echap(lettresAuteur(b))}</p><p class="t">${echap(b.title)}${code ? " · " + echap(code) : ""}</p></div>`).join("")}</section>`;
+    if(opt.pancartes){
+      const utiles = new Set(tousLivres().map(etagere));
+      ETAGERES.filter(([k]) => utiles.has(k)).forEach(([k, n]) => {
+        const nb = tousLivres().filter(b => etagere(b) === k).length;
+        h += `<section class="pan"><p class="k">${k}</p><h1>${n}</h1><p class="nb">Rangés par ordre alphabétique d’auteur · ${nb} titre${nb > 1 ? "s" : ""} au catalogue</p>${legende}</section>`;
+      });
+    }
+    if(opt.legende) h += `<section class="pan leg-p"><h1>Choisir un livre à son niveau</h1><p class="nb">La gommette sur le dos du livre indique le niveau de lecture.</p>${legende}<p class="nb">La cote (par exemple R WOL) indique l’étagère et les trois premières lettres du nom de l’auteur.</p></section>`;
+    if(!h){ annonce("Rien à imprimer : choisissez au moins un élément.", true); return; }
+    const css = `@page{size:A4;margin:10mm}*{box-sizing:border-box}body{margin:0;font:12px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#222;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.planche{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:27mm;break-after:page}
+.et{position:relative;border:1px dashed #999;padding:2.5mm 3mm;overflow:hidden;text-align:center}
+.et .g{position:absolute;top:2.5mm;left:2.5mm;width:7mm;height:7mm}
+.c1{margin:0;font:800 17pt/1 system-ui,sans-serif}.c2{margin:1mm 0 0;font:800 15pt/1 system-ui,sans-serif;letter-spacing:.06em}.t{margin:1.5mm 0 0;font-size:7pt;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g{display:inline-block;width:8mm;height:8mm;border-radius:50%;background:var(--gc);border:1px solid rgb(0 0 0 / .25);vertical-align:middle}
+.pan{height:270mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;break-after:page;gap:6mm}
+.pan .k{margin:0;font:800 110pt/1 system-ui,sans-serif}.pan h1{margin:0;font:700 40pt/1.1 Georgia,serif}.pan .nb{margin:0;font-size:14pt;color:#555;max-width:150mm}
+.leg{display:grid;gap:3mm;margin-top:8mm;text-align:left}.leg p{margin:0;font-size:16pt;display:flex;align-items:center;gap:4mm}
+.leg-p .leg p{font-size:22pt}.leg-p .g{width:14mm;height:14mm}
+section:last-child{break-after:auto}`;
+    const f = document.createElement("iframe"); f.style.cssText = "position:fixed;width:0;height:0;border:0;right:0;bottom:0"; f.setAttribute("aria-hidden", "true");
+    f.srcdoc = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Bibliothèque de la classe · étiquettes</title><style>${css}</style></head><body>${h}</body></html>`;
+    f.onload = () => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch(e){} setTimeout(() => f.remove(), 60000); };
+    document.body.append(f);
+  }
+  $("bib-imp-b").addEventListener("click", () => {
+    const nbEx = S.exemplaires.filter(x => x.etat !== "replaced" && x.etat !== "lost" && !(parId.get(x.livre) || {}).jeu).length;
+    $("bib-pr-ex").textContent = "Une par exemplaire de la classe (" + nbEx + ")"; $("bib-pr-af").textContent = "Une par titre affiché (" + affiches.filter(b => !b.jeu).length + ")";
+    const r = $("bib-dlg-pr").querySelector('[name=etiq][value="' + (nbEx ? "exemplaires" : "affiches") + '"]'); r.checked = true;
+    $("bib-dlg-pr").showModal();
+  });
+  $("bib-pr-non").onclick = () => $("bib-dlg-pr").close();
+  $("bib-pr-f").addEventListener("submit", ev => {
+    ev.preventDefault(); const F = new FormData(ev.currentTarget);
+    $("bib-dlg-pr").close(); imprimer({etiquettes: F.get("etiq"), pancartes: !!F.get("pan"), legende: !!F.get("leg")});
+  });
+
   /* ---------- navigation ---------- */
   racine.querySelectorAll(".bib-vues [data-v]").forEach(b => b.addEventListener("click", () => { if(b.dataset.v === "jeux" || vue === "jeux") $("bib-dispo").value = ""; vue = b.dataset.v; $("bib-q").value = ""; limite = 30; annonce(""); afficher(); }));
   racine.querySelectorAll("[data-d]").forEach(b => b.addEventListener("click", () => { dispo = b.dataset.d; racine.querySelectorAll("[data-d]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); afficher(); }));
   $("bib-q").addEventListener("input", () => { limite = 30; afficher(); });
   $("bib-dispo").addEventListener("change", () => { limite = 30; annonce(""); afficher(); });
   $("bib-mot").addEventListener("change", () => { limite = 30; afficher(); });
+  $("bib-et").addEventListener("change", () => { limite = 30; afficher(); });
+  $("bib-niv").addEventListener("change", () => { limite = 30; afficher(); });
   $("bib-classe").addEventListener("change", afficher);
   document.addEventListener("click", ev => { racine.querySelectorAll("details.bib-menu[open]").forEach(d => { if(!d.contains(ev.target)) d.open = false; }); });
   $("bib-plus").addEventListener("click", () => { limite += 30; afficher(); });
