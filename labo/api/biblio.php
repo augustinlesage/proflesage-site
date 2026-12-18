@@ -43,6 +43,7 @@ function biblioBase(): array {
 function biblioLire(): array {
   $d = lireJ('bibliotheque.json', []); $d = is_array($d) ? $d : [];
   foreach (['livres', 'jeux', 'exemplaires', 'prets', 'keywords', 'etageres', 'niveaux'] as $k) if (!is_array($d[$k] ?? null)) $d[$k] = [];
+  foreach ($d['etageres'] as $k => $v) $d['etageres'][$k] = biblioEtagere($v);
   return $d;
 }
 /* mots-clés (Augustin, 18/12/2026 : « une colonne mots clefs pour filtrer les livres », par ex. « Molière », « contes »).
@@ -58,7 +59,10 @@ function biblioMots($v): array {
 }
 /* rangement (Augustin, 18/12/2026 : « étagères par genre + une gommette par niveau de lecture ») :
    étagère = genre (cote « R WOL »), niveau 1 simple · 2 courant · 3 exigeant. catalogue.json porte shelf et level de départ. */
-const BIBLIO_ETAGERES = ['R', 'C', 'N', 'T', 'P', 'RV', 'LJ', 'BD', 'DOC'];
+const BIBLIO_ETAGERES = ['R', 'RP', 'RC', 'FH', 'SF', 'C', 'HC', 'T', 'P', 'BD', 'DOC', 'A', 'M'];
+/* étagères retirées le 18/12/2026 (Augustin) : Nouvelles → Histoires courtes, Récits de vie et Livres-jeux → Romans */
+const BIBLIO_ETAGERES_ANCIENNES = ['N' => 'HC', 'RV' => 'R', 'LJ' => 'R'];
+function biblioEtagere($v): string { $v = (string) $v; return BIBLIO_ETAGERES_ANCIENNES[$v] ?? $v; }
 function biblioRanger(array &$D, array $b, ?string $et, ?int $niv): bool {
   if (!empty($b['jeu'])) return false; $id = $b['id']; $fait = false;
   if ($et !== null) { if (($b['shelf'] ?? 'R') === $et) unset($D['etageres'][$id]); else $D['etageres'][$id] = $et; $fait = true; }
@@ -372,7 +376,7 @@ function biblioNettoyer(array $X): array {
   }
   $jeux = array_flip(array_column($D['jeux'], 'id'));
   foreach ((is_array($X['keywords'] ?? null) ? $X['keywords'] : []) as $k => $v) if ($id((string) $k) && isset($connus[$k]) && !isset($jeux[$k])) $D['keywords'][$k] = biblioMots(is_array($v) ? $v : []);
-  foreach ((is_array($X['etageres'] ?? null) ? $X['etageres'] : []) as $k => $v) if ($id((string) $k) && isset($connus[$k]) && !isset($jeux[$k]) && in_array($v, BIBLIO_ETAGERES, true)) $D['etageres'][$k] = $v;
+  foreach ((is_array($X['etageres'] ?? null) ? $X['etageres'] : []) as $k => $v) if ($id((string) $k) && isset($connus[$k]) && !isset($jeux[$k]) && in_array(biblioEtagere($v), BIBLIO_ETAGERES, true)) $D['etageres'][$k] = biblioEtagere($v);
   foreach ((is_array($X['niveaux'] ?? null) ? $X['niveaux'] : []) as $k => $v) if ($id((string) $k) && isset($connus[$k]) && !isset($jeux[$k]) && in_array((int) $v, [1, 2, 3], true)) $D['niveaux'][$k] = (int) $v;
   return $D;
 }
