@@ -141,12 +141,14 @@ function monter(racine){
 </dialog>
 <dialog class="bib-dlg" id="bib-dlg-pr" aria-labelledby="bib-pr-t"><form id="bib-pr-f" method="dialog">
   <h3 id="bib-pr-t">Imprimer les étiquettes</h3>
-  <fieldset class="bib-imp-g"><legend>Étiquettes de dos (cote et gommette de niveau, 40 par page à découper)</legend>
+  <fieldset class="bib-imp-g"><legend>Étiquettes de dos : cote et gommette de niveau, 40 par planche A4 Avery 3657 (48,5 × 25,4 mm)</legend>
     <label class="bib-case"><input type="radio" name="etiq" value="exemplaires"><span id="bib-pr-ex"></span></label>
     <label class="bib-case"><input type="radio" name="etiq" value="affiches"><span id="bib-pr-af"></span></label>
     <label class="bib-case"><input type="radio" name="etiq" value=""><span>Aucune</span></label></fieldset>
   <label class="bib-case"><input type="checkbox" name="pan" value="1" checked><span>Une pancarte par étagère</span></label>
   <label class="bib-case"><input type="checkbox" name="leg" value="1" checked><span>La légende des gommettes</span></label>
+  <p class="bib-pr-achat"><a class="bib-b" href="https://www.amazon.fr/s?k=Avery+3657+%C3%A9tiquettes+48%2C5+x+25%2C4+mm" target="_blank" rel="noopener noreferrer">Acheter les planches d’étiquettes</a>
+    <span>Avery 3657 ou compatible (48,5 × 25,4 mm, 40 par feuille). Imprimez en taille réelle (100 %), sans mise à l’échelle.</span></p>
   <div class="bib-actions"><button type="button" class="bib-b" id="bib-pr-non">Annuler</button><button type="submit" class="bib-b principal">Imprimer</button></div>
 </form></dialog>
 <dialog class="bib-dlg large" id="bib-dlg-livre" aria-labelledby="bib-dl-t">
@@ -666,13 +668,13 @@ function monter(racine){
     }
     if(opt.legende) h += `<section class="pan leg-p"><h1>Choisir un livre à son niveau</h1><p class="nb">La gommette sur le dos du livre indique le niveau de lecture.</p>${legende}<p class="nb">La cote (par exemple R WOL) indique l’étagère et les trois premières lettres du nom de l’auteur.</p></section>`;
     if(!h){ annonce("Rien à imprimer : choisissez au moins un élément.", true); return; }
-    const css = `@page{size:A4;margin:10mm}*{box-sizing:border-box}body{margin:0;font:12px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#222;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.planche{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:27mm;break-after:page}
-.et{position:relative;border:1px dashed #999;padding:2.5mm 3mm;overflow:hidden;text-align:center}
+    const css = `@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font:12px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#222;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.planche{width:210mm;height:297mm;padding:21.5mm 8mm;display:grid;grid-template-columns:repeat(4,48.5mm);grid-auto-rows:25.4mm;align-content:start;break-after:page;overflow:hidden}
+.et{position:relative;padding:2.5mm 3mm;overflow:hidden;text-align:center;outline:.2mm dotted #ccc;outline-offset:-.1mm}
 .et .g{position:absolute;top:2.5mm;left:2.5mm;width:7mm;height:7mm}
 .c1{margin:0;font:800 17pt/1 system-ui,sans-serif}.c2{margin:1mm 0 0;font:800 15pt/1 system-ui,sans-serif;letter-spacing:.06em}.t{margin:1.5mm 0 0;font-size:7pt;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .g{display:inline-block;width:8mm;height:8mm;border-radius:50%;background:var(--gc);border:1px solid rgb(0 0 0 / .25);vertical-align:middle}
-.pan{height:270mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;break-after:page;gap:6mm}
+.pan{height:297mm;padding:10mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;break-after:page;gap:6mm}
 .pan .k{margin:0;font:800 110pt/1 system-ui,sans-serif}.pan h1{margin:0;font:700 40pt/1.1 Georgia,serif}.pan .nb{margin:0;font-size:14pt;color:#555;max-width:150mm}
 .leg{display:grid;gap:3mm;margin-top:8mm;text-align:left}.leg p{margin:0;font-size:16pt;display:flex;align-items:center;gap:4mm}
 .leg-p .leg p{font-size:22pt}.leg-p .g{width:14mm;height:14mm}

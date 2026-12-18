@@ -155,6 +155,9 @@
 .bib-imp-g{display:grid;gap:6px;margin:0 0 12px;padding:10px 12px 12px;border:1px solid var(--line);border-radius:12px}
 .bib-imp-g legend{padding:0 4px;font-size:.85rem;font-weight:600;color:var(--muted)}
 #bib-pr-f>.bib-case{margin-top:6px}
+.bib-pr-achat{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:16px 0 0;font-size:.85rem;color:var(--muted)}
+.bib-pr-achat a.bib-b{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+.bib-pr-achat span{flex:1 1 220px}
 #bib-f-et,#bib-f-niv{flex:0 1 210px}
 /* Chevron des menus déroulants, comme dans le Cahier de suivi (Augustin, 17/12/2026) */
 :root{--select-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23373e56' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='m3 6 5 5 5-5'/%3E%3C/svg%3E")}
