@@ -6,7 +6,9 @@
    - Mots-clés (18/12/2026) : filtre « Mot-clé » pour tous, colonne « Mots-clés » en liste ; l'enseignant les modifie titre par titre,
      sur tous les titres affichés d'un coup, ou les renomme et les supprime partout (« Gérer les mots-clés »).
    - Rangement (18/12/2026, « étagères par genre + une gommette par niveau de lecture ») : chaque titre a une étagère (genre, cote « R WOL »)
-     et un niveau (gommette verte, jaune ou rouge) ; filtres pour tous ; impression des étiquettes de dos, des pancartes et de la légende. */
+     et un niveau ; filtres pour tous ; impression des étiquettes de dos, des pancartes et de la légende.
+     Le soir, Augustin : couleurs « trop discriminantes : le rouge va faire peur » → pictogrammes noirs sans couleur (plume, boussole, montagne),
+     et étiquettes « trop grosses pour des tranches de poche » → mini-étiquettes Avery 3666 (38 × 21,2 mm, 65 par feuille), collées dans la hauteur. */
 /*
    Serveur : /labo/api (labo/api/biblio.php). Toutes les règles (unicité, dates, droits) y sont vérifiées. */
 (function(){
@@ -32,7 +34,12 @@ const ETAGERES = [["R", "Romans"], ["RP", "Romans policiers"], ["RC", "Romans de
   ["C", "Contes et mythes"], ["HC", "Histoires courtes"], ["T", "Théâtre"], ["P", "Poésie"], ["BD", "Bandes dessinées"], ["DOC", "Documentaires"], ["A", "Albums"], ["M", "Mangas"]];
 const ANCIENNES_ET = {N: "HC", RV: "R", LJ: "R"};
 const NOM_ET = Object.fromEntries(ETAGERES);
-const NIVEAUX = {1: {nom: "Lecture simple", gom: "verte", c: "#2e9b57"}, 2: {nom: "Lecture courante", gom: "jaune", c: "#f2c200"}, 3: {nom: "Lecture exigeante", gom: "rouge", c: "#c8352b"}};
+/* pictogrammes (tracés Lucide, licence ISC), noirs, sans couleur ni ordre de gravité */
+const NIVEAUX = {
+  1: {nom: "Lecture simple", gom: "plume", svg: '<path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/>'},
+  2: {nom: "Lecture courante", gom: "boussole", svg: '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/>'},
+  3: {nom: "Lecture exigeante", gom: "montagne", svg: '<path d="m8 3 4 8 5-5 5 15H2L8 3z"/>'}};
+const picto = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NIVEAUX[n].svg}</svg>`;
 /* trois lettres de l'auteur pour la cote (nom du premier auteur, sinon début du titre sans article) */
 function lettresAuteur(b){
   const a = String(b.author || "").split(/\s+et\s+|[,;&]/)[0].trim().split(/\s+/).filter(w => w && !/^(aîné|fils|père|jeune|jr\.?)$/i.test(w));
@@ -98,7 +105,7 @@ function monter(racine){
 </div>
 <div class="bib-rangee">
   <label id="bib-f-et"><span>Étagère</span><select id="bib-et"><option value="">Toutes les étagères</option>${ETAGERES.map(([k, n]) => `<option value="${k}">${n} (${k})</option>`).join("")}</select></label>
-  <label id="bib-f-niv"><span>Niveau de lecture</span><select id="bib-niv"><option value="">Tous les niveaux</option>${Object.entries(NIVEAUX).map(([k, n]) => `<option value="${k}">${n.nom} (${n.gom})</option>`).join("")}</select></label>
+  <label id="bib-f-niv"><span>Niveau de lecture</span><select id="bib-niv"><option value="">Tous les niveaux</option>${Object.entries(NIVEAUX).map(([k, n]) => `<option value="${k}">${n.nom} · ${n.gom}</option>`).join("")}</select></label>
   <label id="bib-f-mot"><span>Mot-clé</span><select id="bib-mot"><option value="">Tous les mots-clés</option></select></label>
   <label id="bib-f-dispo" hidden><span>Disponibilité</span><select id="bib-dispo"><option value="">Tous les titres</option><option value="classe">Titres de la classe</option><option value="libre">Au moins un exemplaire disponible</option><option value="racheter">À racheter · perdu ou abimé</option></select></label>
   <label id="bib-f-classe" hidden><span>Classe</span><select id="bib-classe"><option value="">Toutes les classes</option></select></label>
@@ -130,7 +137,7 @@ function monter(racine){
       <button type="submit" class="bib-b principal" data-retirer="">Ajouter</button><button type="submit" class="bib-b" data-retirer="1">Retirer</button></div>
     <datalist id="bib-mots-l"></datalist>
     <div class="bib-ligne bib-ranger"><label><span>Étagère</span><select id="bib-lot-et"><option value="">Inchangée</option>${ETAGERES.map(([k, n]) => `<option value="${k}">${n} (${k})</option>`).join("")}</select></label>
-      <label><span>Niveau de lecture</span><select id="bib-lot-niv"><option value="">Inchangé</option>${Object.entries(NIVEAUX).map(([k, n]) => `<option value="${k}">${n.nom} (${n.gom})</option>`).join("")}</select></label>
+      <label><span>Niveau de lecture</span><select id="bib-lot-niv"><option value="">Inchangé</option>${Object.entries(NIVEAUX).map(([k, n]) => `<option value="${k}">${n.nom} · ${n.gom}</option>`).join("")}</select></label>
       <button type="button" class="bib-b principal" id="bib-lot-ranger">Ranger</button></div>
     <p class="bib-mots-msg" id="bib-mots-msg" role="status" hidden></p>
   </form>
@@ -141,14 +148,14 @@ function monter(racine){
 </dialog>
 <dialog class="bib-dlg" id="bib-dlg-pr" aria-labelledby="bib-pr-t"><form id="bib-pr-f" method="dialog">
   <h3 id="bib-pr-t">Imprimer les étiquettes</h3>
-  <fieldset class="bib-imp-g"><legend>Étiquettes de dos : cote et gommette de niveau, 40 par planche A4 Avery 3657 (48,5 × 25,4 mm)</legend>
+  <fieldset class="bib-imp-g"><legend>Étiquettes de dos : cote et pictogramme du niveau, 65 par planche A4 (38 × 21,2 mm)</legend>
     <label class="bib-case"><input type="radio" name="etiq" value="exemplaires"><span id="bib-pr-ex"></span></label>
     <label class="bib-case"><input type="radio" name="etiq" value="affiches"><span id="bib-pr-af"></span></label>
     <label class="bib-case"><input type="radio" name="etiq" value=""><span>Aucune</span></label></fieldset>
   <label class="bib-case"><input type="checkbox" name="pan" value="1" checked><span>Une pancarte par étagère</span></label>
-  <label class="bib-case"><input type="checkbox" name="leg" value="1" checked><span>La légende des gommettes</span></label>
-  <p class="bib-pr-achat"><a class="bib-b" href="https://www.amazon.fr/s?k=Avery+3657+%C3%A9tiquettes+48%2C5+x+25%2C4+mm" target="_blank" rel="noopener noreferrer">Acheter les planches d’étiquettes</a>
-    <span>Avery 3657 ou compatible (48,5 × 25,4 mm, 40 par feuille). Imprimez en taille réelle (100 %), sans mise à l’échelle.</span></p>
+  <label class="bib-case"><input type="checkbox" name="leg" value="1" checked><span>La légende des pictogrammes</span></label>
+  <p class="bib-pr-achat"><a class="bib-b" href="https://www.amazon.fr/s?k=Avery+3666+%C3%A9tiquettes+38+x+21%2C2+mm" target="_blank" rel="noopener noreferrer">Acheter les planches d’étiquettes</a>
+    <span>Avery 3666 ou compatible (38 × 21,2 mm, 65 par feuille). Imprimez en taille réelle (100 %), sans mise à l’échelle, puis collez chaque étiquette dans la hauteur de la tranche, cote lisible livre debout.</span></p>
   <div class="bib-actions"><button type="button" class="bib-b" id="bib-pr-non">Annuler</button><button type="submit" class="bib-b principal">Imprimer</button></div>
 </form></dialog>
 <dialog class="bib-dlg large" id="bib-dlg-livre" aria-labelledby="bib-dl-t">
@@ -189,7 +196,7 @@ function monter(racine){
   function etagere(b){ const E = (S || rangPublic).etageres; let v = aCle(E, b.id) ? E[b.id] : b.shelf; v = ANCIENNES_ET[v] || v; return NOM_ET[v] ? v : "R"; }
   function niveau(b){ const N = (S || rangPublic).niveaux; const v = aCle(N, b.id) ? +N[b.id] : +b.level; return NIVEAUX[v] ? v : 2; }
   const cote = b => (etagere(b) + " " + lettresAuteur(b)).trim();
-  function gommette(n, cls){ const g = el("span", null, "bib-gom" + (cls ? " " + cls : "")); g.style.setProperty("--gc", NIVEAUX[n].c); g.title = NIVEAUX[n].nom + " · gommette " + NIVEAUX[n].gom; g.setAttribute("role", "img"); g.setAttribute("aria-label", g.title); return g; }
+  function gommette(n, cls){ const g = el("span", null, "bib-gom" + (cls ? " " + cls : "")); g.innerHTML = picto(n); g.title = NIVEAUX[n].nom + " · " + NIVEAUX[n].gom; g.setAttribute("role", "img"); g.setAttribute("aria-label", g.title); return g; }
   function rangement(b){ const p = el("p", null, "bib-rang"); p.append(gommette(niveau(b)), el("span", cote(b), "bib-cote")); p.title = NOM_ET[etagere(b)] + " · " + NIVEAUX[niveau(b)].nom; return p; }
   /* tous les mots-clés, avec le nombre de titres : [{nom, cle, n}] triés */
   function tousMots(){
@@ -426,7 +433,7 @@ function monter(racine){
       const c = entree("checkbox", "oui"); c.checked = b ? !!b.pret : true; const l = champ("pret", "Prêt autorisé", c, false); l.className = "bib-case"; F.append(l);
     }
     if(type === "mots"){
-      const se = choix(ETAGERES.map(([id, n]) => ({id, label: n + " (" + id + ")"}))), sn = choix(Object.entries(NIVEAUX).map(([id, n]) => ({id, label: n.nom + " (" + n.gom + ")"})));
+      const se = choix(ETAGERES.map(([id, n]) => ({id, label: n + " (" + id + ")"}))), sn = choix(Object.entries(NIVEAUX).map(([id, n]) => ({id, label: n.nom + " · " + n.gom})));
       se.value = etagere(b); sn.value = String(niveau(b));
       const d2 = el("div", null, "bib-deux"); d2.append(champ("etagere", "Étagère", se), champ("niveau", "Niveau de lecture", sn)); F.append(d2);
       const a = new Set(mots(b).map(cleMot)), L = tousMots();
@@ -654,11 +661,12 @@ function monter(racine){
       S.exemplaires.filter(x => x.etat !== "replaced" && x.etat !== "lost").forEach(x => { const b = parId.get(x.livre); if(b && !b.jeu) et.push({b, code: x.code}); });
       et.sort((x, y) => tri(x.b, y.b) || x.code.localeCompare(y.code, "fr", {numeric: true}));
     } else if(opt.etiquettes === "affiches") et = affiches.filter(b => !b.jeu).slice().sort(tri).map(b => ({b, code: ""}));
-    const gom = n => `<span class="g" style="--gc:${NIVEAUX[n].c}"></span>`;
-    const legende = `<div class="leg">${Object.values(NIVEAUX).map((n, i) => `<p>${gom(i + 1)}<span><b>${n.nom}</b> · gommette ${n.gom}</span></p>`).join("")}</div>`;
+    const gom = n => `<span class="g">${picto(n)}</span>`;
+    const legende = `<div class="leg">${Object.values(NIVEAUX).map((n, i) => `<p>${gom(i + 1)}<span><b>${n.nom}</b> · ${n.gom}</span></p>`).join("")}</div>`;
     let h = "";
-    if(et.length) for(let i = 0; i < et.length; i += 40) h += `<section class="planche">${et.slice(i, i + 40).map(({b, code}) =>
-      `<div class="et">${gom(niveau(b))}<p class="c1">${echap(etagere(b))}</p><p class="c2">${echap(lettresAuteur(b))}</p><p class="t">${echap(b.title)}${code ? " · " + echap(code) : ""}</p></div>`).join("")}</section>`;
+    /* planche Avery 3666 / L7651 : 5 × 13 étiquettes de 38,1 × 21,2 mm ; contenu tourné d'un quart de tour (étiquette collée dans la hauteur de la tranche) */
+    if(et.length) for(let i = 0; i < et.length; i += 65) h += `<section class="planche">${et.slice(i, i + 65).map(({b, code}) =>
+      `<div class="et"><div class="et-in">${gom(niveau(b))}<p class="c1">${echap(etagere(b))}</p><p class="c2">${echap(lettresAuteur(b))}</p><p class="t">${echap(code || b.title)}</p></div></div>`).join("")}</section>`;
     if(opt.pancartes){
       const utiles = new Set(tousLivres().map(etagere));
       ETAGERES.filter(([k]) => utiles.has(k)).forEach(([k, n]) => {
@@ -666,14 +674,15 @@ function monter(racine){
         h += `<section class="pan"><p class="k">${k}</p><h1>${n}</h1><p class="nb">Rangés par ordre alphabétique d’auteur · ${nb} titre${nb > 1 ? "s" : ""} au catalogue</p>${legende}</section>`;
       });
     }
-    if(opt.legende) h += `<section class="pan leg-p"><h1>Choisir un livre à son niveau</h1><p class="nb">La gommette sur le dos du livre indique le niveau de lecture.</p>${legende}<p class="nb">La cote (par exemple R WOL) indique l’étagère et les trois premières lettres du nom de l’auteur.</p></section>`;
+    if(opt.legende) h += `<section class="pan leg-p"><h1>Choisir un livre à son niveau</h1><p class="nb">Le pictogramme sur le dos du livre indique le niveau de lecture.</p>${legende}<p class="nb">La cote (par exemple R WOL) indique l’étagère et les trois premières lettres du nom de l’auteur.</p></section>`;
     if(!h){ annonce("Rien à imprimer : choisissez au moins un élément.", true); return; }
     const css = `@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font:12px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#222;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.planche{width:210mm;height:297mm;padding:21.5mm 8mm;display:grid;grid-template-columns:repeat(4,48.5mm);grid-auto-rows:25.4mm;align-content:start;break-after:page;overflow:hidden}
-.et{position:relative;padding:2.5mm 3mm;overflow:hidden;text-align:center;outline:.2mm dotted #ccc;outline-offset:-.1mm}
-.et .g{position:absolute;top:2.5mm;left:2.5mm;width:7mm;height:7mm}
-.c1{margin:0;font:800 17pt/1 system-ui,sans-serif}.c2{margin:1mm 0 0;font:800 15pt/1 system-ui,sans-serif;letter-spacing:.06em}.t{margin:1.5mm 0 0;font-size:7pt;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.g{display:inline-block;width:8mm;height:8mm;border-radius:50%;background:var(--gc);border:1px solid rgb(0 0 0 / .25);vertical-align:middle}
+.planche{width:210mm;height:297mm;padding:10.7mm 4.75mm;display:grid;grid-template-columns:repeat(5,38.1mm);column-gap:2.5mm;grid-auto-rows:21.2mm;align-content:start;break-after:page;overflow:hidden}
+.et{position:relative;overflow:hidden;outline:.2mm dotted #ccc;outline-offset:-.1mm}
+.et-in{position:absolute;left:50%;top:50%;width:21.2mm;height:38.1mm;margin:-19.05mm 0 0 -10.6mm;transform:rotate(-90deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6mm;padding:1.5mm 1mm;text-align:center}
+.et-in .g{width:6.5mm;height:6.5mm;flex:none}
+.c1{margin:0;font:800 14pt/1 system-ui,sans-serif}.c2{margin:0;font:800 11pt/1 system-ui,sans-serif;letter-spacing:.04em}.t{margin:.4mm 0 0;max-width:100%;font-size:5pt;line-height:1.15;color:#555;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.g{display:inline-block;flex:none;width:8mm;height:8mm;color:#111;vertical-align:middle}.g svg{display:block;width:100%;height:100%}
 .pan{height:297mm;padding:10mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;break-after:page;gap:6mm}
 .pan .k{margin:0;font:800 110pt/1 system-ui,sans-serif}.pan h1{margin:0;font:700 40pt/1.1 Georgia,serif}.pan .nb{margin:0;font-size:14pt;color:#555;max-width:150mm}
 .leg{display:grid;gap:3mm;margin-top:8mm;text-align:left}.leg p{margin:0;font-size:16pt;display:flex;align-items:center;gap:4mm}

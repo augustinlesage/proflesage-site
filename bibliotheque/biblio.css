@@ -147,7 +147,8 @@
 .bib-choix-mots label{display:inline-flex!important;align-items:center;gap:6px;padding:3px 10px 3px 8px;border:1px solid var(--line);border-radius:999px;font-weight:500!important;color:var(--ink)!important;cursor:pointer}
 .bib-choix-mots label:has(input:checked){border-color:var(--g);background:color-mix(in srgb,var(--g) 12%,var(--card))}
 /* rangement (18/12/2026) : gommette de niveau + cote */
-.bib-gom{display:inline-block;flex:none;width:14px;height:14px;border-radius:50%;background:var(--gc);box-shadow:inset 0 0 0 1px rgb(0 0 0 / .22)}
+.bib-gom{display:inline-block;flex:none;width:16px;height:16px;color:var(--ink)}
+.bib-gom svg{display:block;width:100%;height:100%}
 .bib-det .bib-rang,.bib-rang{display:flex;align-items:center;gap:7px;margin:0}
 .bib-cote{font-weight:700;letter-spacing:.04em;color:var(--ink);font-size:.8rem;white-space:nowrap}
 .bib-ranger{margin-top:6px}
