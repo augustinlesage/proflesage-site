@@ -30,9 +30,13 @@ const aProbleme = x => x.etat === "lost" || x.etat === "damaged";
 const nomClasse = n => { const m = /^\s*([3-6])\s*(?:e|è|ème|eme|ᵉ)\s*[-_.\s]?\s*([0-9A-Za-zÀ-ÿ]+)\s*$/i.exec(String(n || "")); return m ? m[1] + "ᵉ\u00a0" + (/^[a-zà-ÿ]+$/i.test(m[2]) ? m[2].toUpperCase() : m[2]) : String(n || ""); };
 const pluriel = (n, s, p) => n + " " + (n > 1 ? (p || s + "s") : s);
 /* étagères par genre (liste d'Augustin, 18/12/2026) ; Nouvelles → Histoires courtes, Récits de vie et Livres-jeux → Romans */
-const ETAGERES = [["R", "Romans"], ["RP", "Romans policiers"], ["RC", "Romans de chevalerie"], ["FH", "Fantastique et horreur"], ["SF", "Fantasy, science-fiction, dystopie"],
-  ["C", "Contes et mythes"], ["HC", "Histoires courtes"], ["T", "Théâtre"], ["P", "Poésie"], ["BD", "Bandes dessinées"], ["DOC", "Documentaires"], ["A", "Albums"], ["M", "Mangas"]];
-const ANCIENNES_ET = {N: "HC", RV: "R", LJ: "R"};
+const ETAGERES = [["R", "Aventures"], ["RP", "Romans policiers"], ["RC", "Romans de chevalerie"], ["F", "Fantastique"], ["H", "Horreur"], ["SF", "Fantasy, science-fiction, dystopie"],
+  ["C", "Contes"], ["AM", "Antiquité et mythes"], ["HC", "Histoires courtes"], ["T", "Théâtre"], ["P", "Poésie"], ["BD", "Bandes dessinées"], ["DOC", "Documentaires"], ["A", "Albums"], ["M", "Mangas"]];
+const ANCIENNES_ET = {N: "HC", RV: "R", LJ: "R", FH: "F"};   /* 18/12/2026 soir : FH séparée en F Fantastique et H Horreur */
+/* visuels des pancartes : titres illustrés du Canva d'Augustin « La roulothèque | Signalétique » (18/12/2026), dans /bibliotheque/pancartes/ ;
+   une étagère sans visuel (Albums) garde son nom en toutes lettres */
+const VISUELS_ET = {R: ["aventures"], RP: ["policiers"], RC: ["chevalerie"], F: ["fantastique"], H: ["horreur"], SF: ["science-fiction"], C: ["contes"], AM: ["antiquite-mythes"],
+  HC: ["histoires-courtes"], T: ["theatre"], P: ["poesie"], BD: ["bandes-dessinees"], DOC: ["documentaires"], M: ["mangas"]};
 const NOM_ET = Object.fromEntries(ETAGERES);
 /* pictogrammes (tracés Lucide, licence ISC) sur une pastille pastel neutre (bleu ciel, sable, lavande : aucun ordre de gravité), 18/12/2026 */
 const NIVEAUX = {
@@ -245,7 +249,7 @@ function monter(racine){
 
   async function charger(){
     try {
-      const r = await fetch(ORIG + "/bibliotheque/catalogue.json?v=5"); base = await r.json();
+      const r = await fetch(ORIG + "/bibliotheque/catalogue.json?v=7"); base = await r.json();
     } catch(e){ annonce("Le catalogue ne s’est pas chargé. Recharge la page.", true); return; }
     if(role === "prof"){
       try { S = await appel("biblio", {}, true); }
@@ -684,7 +688,9 @@ function monter(racine){
       const utiles = new Set(tousLivres().map(etagere));
       ETAGERES.filter(([k]) => utiles.has(k)).forEach(([k, n]) => {
         const nb = tousLivres().filter(b => etagere(b) === k).length;
-        h += `<section class="pan"><p class="k">${k}</p><h1>${n}</h1><p class="nb">Rangés par ordre alphabétique d’auteur · ${nb} titre${nb > 1 ? "s" : ""} au catalogue</p>${legende}</section>`;
+        const V = VISUELS_ET[k] || [];
+        h += `<section class="pan${V.length > 1 ? " deux" : ""}">${V.length ? `<div class="vis">${V.map(v => `<img src="${location.origin}/bibliotheque/pancartes/${v}.webp" alt="">`).join("")}</div><h1 class="sous"><b>${k}</b> · ${n}</h1>`
+          : `<p class="k">${k}</p><h1>${n}</h1>`}<p class="nb">Rangés par ordre alphabétique d’auteur · ${nb} titre${nb > 1 ? "s" : ""} au catalogue</p>${legende}</section>`;
       });
     }
     if(opt.legende) h += `<section class="pan leg-p"><h1>Choisir un livre à son niveau</h1><p class="nb">Le pictogramme sur le dos du livre indique le niveau de lecture.</p>${legende}<p class="nb">La cote (par exemple R WOL) indique l’étagère et les trois premières lettres du nom de l’auteur.</p></section>`;
@@ -696,8 +702,13 @@ function monter(racine){
 .et-in .g{width:${(8 * k).toFixed(2)}mm;height:${(8 * k).toFixed(2)}mm;flex:none}
 .c1{margin:0;font:800 ${(14 * k).toFixed(1)}pt/1 system-ui,sans-serif}.c2{margin:0;font:800 ${(11 * k).toFixed(1)}pt/1 system-ui,sans-serif;letter-spacing:.04em}.t{margin:.4mm 0 0;max-width:${(13 * k).toFixed(1)}mm;font-size:${(5 * k).toFixed(1)}pt;line-height:1.15;color:#555;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;hyphens:auto;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 .g{display:inline-block;flex:none;width:8mm;height:8mm;color:#111;vertical-align:middle}.g svg{display:block;width:100%;height:100%}
-.pan{height:297mm;padding:10mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;break-after:page;gap:6mm}
-.pan .k{margin:0;font:800 110pt/1 system-ui,sans-serif}.pan h1{margin:0;font:700 40pt/1.1 Georgia,serif}.pan .nb{margin:0;font-size:14pt;color:#555;max-width:150mm}
+@page paysage{size:A4 landscape;margin:0}
+.pan{page:paysage;height:209mm;padding:10mm 14mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;break-after:page;gap:5mm;overflow:hidden}
+.pan .k{margin:0;font:800 96pt/1 system-ui,sans-serif}.pan h1{margin:0;font:700 40pt/1.1 Georgia,serif}.pan .nb{margin:0;font-size:14pt;color:#555;max-width:220mm}
+.pan .vis{display:flex;flex-direction:column;align-items:center;gap:4mm}.pan .vis img{display:block;max-width:260mm;max-height:92mm}.pan.deux .vis img{max-height:56mm}
+.pan h1.sous{font:600 22pt/1.2 system-ui,sans-serif;color:#333}.pan h1.sous b{font-weight:800}
+.pan .leg{display:flex;flex-wrap:wrap;justify-content:center;gap:3mm 9mm;margin-top:3mm}.pan .leg p{font-size:13pt}.pan .leg .g{width:9mm;height:9mm}
+.leg-p{page:auto;height:297mm}.leg-p .leg{display:grid;justify-content:start;gap:3mm}.leg-p .leg p{font-size:22pt}
 .leg{display:grid;gap:3mm;margin-top:8mm;text-align:left}.leg p{margin:0;font-size:16pt;display:flex;align-items:center;gap:4mm}
 .leg-p .leg p{font-size:22pt}.leg-p .g{width:14mm;height:14mm}
 section:last-child{break-after:auto}`;
