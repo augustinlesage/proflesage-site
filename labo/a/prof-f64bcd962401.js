@@ -3272,6 +3272,17 @@ const LABO_ESP = (function () {
   const majP = maj => maj ? `<p class="small muted cpt-maj">Copie du cahier de suivi du ${esc(jourFr(maj))}.</p>` : '';
   /* « Mes lectures » (Augustin, 15/12/2026) : emprunts à la Bibliothèque de la classe (action biblio-mes, ou biblio-eleve côté professeur).
      d = { aujourdhui, prets: [{ titre, auteur, cover, url, jeu, sortie, echeance, rendu, perdu, abime, retard }] }, le plus récent d'abord. */
+  /* « Ma liste » de Lire au collège (Augustin, 18/12/2026) : d.liste = [{ titre, auteur, cover, url, livre, dispo: libre | emprunte | indisponible }] */
+  function listeLire(d, lien) {
+    const L = (d && d.liste) || [];
+    const src = c => /^\//.test(c) && !/proflesage\.fr$/.test(location.hostname) ? 'https://proflesage.fr' + c : c;
+    const DISPO = { libre: ['lec-libre', 'Disponible dans la bibliothèque de la classe'], emprunte: ['', 'Emprunté en ce moment'], indisponible: ['', 'Indisponible dans la bibliothèque de la classe'] };
+    const ligne = b => { const [k, t] = DISPO[b.dispo] || DISPO.indisponible;
+      return `<li class="lec-l">${b.cover ? `<img class="lec-couv" src="${esc(src(b.cover))}" alt="" loading="lazy">` : '<span class="lec-couv"></span>'}<div>${b.url && lien ? `<a href="${esc(b.url)}"><b>${esc(b.titre)}</b></a>` : `<b>${esc(b.titre)}</b>`}${b.auteur ? `<span class="small muted"> · ${esc(b.auteur)}</span>` : ''}
+<p class="small${k ? ' ' + k : ' muted'}">${t}</p></div></li>`; };
+    return `<section class="card lec-sec"><h3>Ma liste de Lire au collège</h3>${L.length ? `<p class="small muted">${lien ? 'Les livres que tu as mis de côté' : 'Les livres mis de côté'} dans <i>Lire au collège</i>.</p><ul class="lec-liste">${L.map(ligne).join('')}</ul>`
+      : `<p class="small muted">${lien ? 'Ta liste est vide. Dans <a href="/lire/#livres"><i>Lire au collège</i></a>, appuie sur « Ajouter à ma liste » quand un livre te tente.' : 'Aucun livre mis de côté dans <i>Lire au collège</i>.'}</p>`}</section>`;
+  }
   function lectures(d, lien) {
     const P = (d && d.prets) || [], R = P.filter(p => p.retard > 0), E = P.filter(p => !p.rendu && !p.perdu), F = P.filter(p => p.rendu || p.perdu);
     const titres = new Set(P.filter(p => p.rendu && !p.jeu).map(p => p.livre)).size;
@@ -3285,6 +3296,7 @@ ${p.retard ? `<p class="small lec-ret">${plur(p.retard, 'jour')} de retard</p>` 
     return `${alerte}<div class="tb-tuiles lec-tuiles"><div class="tb-tuile"><span class="tb-tl">En cours</span><b class="tb-tv">${E.length}</b><span class="tb-ts">${E.length > 1 ? 'emprunts' : 'emprunt'}${R.length ? ` · dont ${R.length} en retard` : ''}</span></div>
 <div class="tb-tuile"><span class="tb-tl">Livres rendus</span><b class="tb-tv">${titres}</b><span class="tb-ts">${titres > 1 ? 'titres différents' : 'titre'}</span></div></div>
 <section class="card lec-sec"><h3>En cours</h3>${E.length ? `<ul class="lec-liste">${E.map(ligne).join('')}</ul>` : '<p class="small muted">Aucun emprunt en cours.</p>'}</section>
+${listeLire(d, lien)}
 <section class="card lec-sec"><h3>Déjà rendus</h3>${F.length ? `<ul class="lec-liste">${F.map(ligne).join('')}</ul>` : '<p class="small muted">Rien pour l’instant.</p>'}</section>
 ${lien ? '<p class="small"><a href="/#p-lecture-bibliotheque-de-la-classe">Voir le catalogue de la bibliothèque de la classe</a></p>' : ''}`;
   }

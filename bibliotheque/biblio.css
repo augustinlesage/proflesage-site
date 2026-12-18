@@ -156,6 +156,8 @@
 .bib-imp-g{display:grid;gap:6px;margin:0 0 12px;padding:10px 12px 12px;border:1px solid var(--line);border-radius:12px}
 .bib-imp-g legend{padding:0 4px;font-size:.85rem;font-weight:600;color:var(--muted)}
 #bib-pr-f>.bib-case{margin-top:6px}
+.bib-pr-mod{display:grid;gap:4px;margin:0 0 6px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.bib-pr-mod select{width:100%;min-height:40px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:400;font-size:.9rem;color:var(--ink)}
 .bib-pr-achat{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:16px 0 0;font-size:.85rem;color:var(--muted)}
 .bib-pr-achat a.bib-b{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
 .bib-pr-achat span{flex:1 1 220px}

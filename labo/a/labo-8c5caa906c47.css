@@ -1891,8 +1891,13 @@ html.dys .rl-ch small,html.dys .rl-tag{font-size:.85rem}
 .lec-couv{width:44px;height:62px;object-fit:contain;border-radius:4px;background:var(--line);display:grid;place-items:center;font-size:.7rem;font-weight:700}
 .lec-ret{color:#a3372f;font-weight:700}
 .lec-l.retard b{color:#a3372f}
+.lec-l a{color:inherit}
+.lec-libre{color:#2f6b4f}
+.lec-sec>p.small{margin:0 0 10px}
 #compte-liens a.lec-pastille::after,.compte-b.lec-pastille::after{content:"";display:inline-block;width:8px;height:8px;margin-left:6px;border-radius:50%;background:#c8553d;vertical-align:middle}
 @media (prefers-color-scheme:dark){.lec-alerte h3,.lec-ret,.lec-l.retard b{color:#f0938a}}
+:root[data-theme="dark"] .lec-libre{color:#6cc58b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lec-libre{color:#6cc58b}}
 /* « Mes notes » (17/12/2026) : une carte par trimestre (note pour tout le travail), les quatre parties, puis toutes les notes de la période */
 .nt-trims{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px;max-width:860px;margin:0 0 18px}
 .nt-trim{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}

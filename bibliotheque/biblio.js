@@ -39,6 +39,16 @@ const NIVEAUX = {
   1: {nom: "Lecture simple", gom: "plume", fond: "#d6e6f5", svg: '<path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/>'},
   2: {nom: "Lecture courante", gom: "boussole", fond: "#f1e6cc", svg: '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/>'},
   3: {nom: "Lecture exigeante", gom: "montagne", fond: "#e3dcf1", svg: '<path d="m8 3 4 8 5-5 5 15H2L8 3z"/>'}};
+/* modèles de planches A4 (mesures des gabarits Label Planet, compatibles Avery), 18/12/2026 : w × h = étiquette, cols × rows, marges haut/gauche, pas horizontal/vertical (mm) */
+const MODELES = [
+  {id: "tp", nom: "Très petit", ref: "Avery L7658", w: 25.4, h: 10, cols: 7, rows: 27, top: 13.5, left: 8.6, px: 27.9, py: 10},
+  {id: "p", nom: "Petit", ref: "Avery L7656", w: 46, h: 11.1, cols: 4, rows: 21, top: 15.95, left: 5.95, px: 50.7, py: 12.7},
+  {id: "m", nom: "Moyen", ref: "Avery 3666 / L7651", w: 38.1, h: 21.2, cols: 5, rows: 13, top: 10.7, left: 4.75, px: 40.6, py: 21.2},
+  {id: "g", nom: "Grand", ref: "Avery 3657", w: 48.5, h: 25.4, cols: 4, rows: 10, top: 21.5, left: 8, px: 48.5, py: 25.4},
+  {id: "tg", nom: "Très grand", ref: "Avery L7160", w: 63.5, h: 38.1, cols: 3, rows: 7, top: 15.15, left: 7.25, px: 66, py: 38.1}];
+const mm = v => String(+v.toFixed(2)).replace(".", ",");
+const nomModele = m => `${m.nom} · ${mm(m.w)} × ${mm(m.h)} mm, ${m.cols * m.rows} par feuille (${m.ref})`;
+const achatModele = m => "https://www.amazon.fr/s?k=" + encodeURIComponent(m.ref.split(" / ")[0] + " étiquettes " + mm(m.w) + " x " + mm(m.h) + " mm");
 const picto = n => `<svg viewBox="-6 -6 36 36" aria-hidden="true"><circle cx="12" cy="12" r="17.5" fill="${NIVEAUX[n].fond}"/><g fill="none" stroke="#3a3f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${NIVEAUX[n].svg}</g></svg>`;
 /* trois lettres de l'auteur pour la cote (nom du premier auteur, sinon début du titre sans article) */
 function lettresAuteur(b){
@@ -146,16 +156,17 @@ function monter(racine){
   <p class="bib-err" id="bib-mots-err" role="alert" hidden></p>
   <div class="bib-actions"><button type="button" class="bib-b" id="bib-mots-fermer">Fermer</button></div>
 </dialog>
-<dialog class="bib-dlg" id="bib-dlg-pr" aria-labelledby="bib-pr-t"><form id="bib-pr-f" method="dialog">
+<dialog class="bib-dlg large" id="bib-dlg-pr" aria-labelledby="bib-pr-t"><form id="bib-pr-f" method="dialog">
   <h3 id="bib-pr-t">Imprimer les étiquettes</h3>
-  <fieldset class="bib-imp-g"><legend>Étiquettes de dos : cote et pictogramme du niveau, 65 par planche A4 (38 × 21,2 mm)</legend>
+  <fieldset class="bib-imp-g"><legend>Étiquettes de dos : cote et pictogramme du niveau</legend>
+    <label class="bib-pr-mod"><span>Modèle de planche A4</span><select id="bib-pr-mod" name="modele">${MODELES.map(m => `<option value="${m.id}"${m.id === "m" ? " selected" : ""}>${nomModele(m)}</option>`).join("")}</select></label>
     <label class="bib-case"><input type="radio" name="etiq" value="exemplaires"><span id="bib-pr-ex"></span></label>
     <label class="bib-case"><input type="radio" name="etiq" value="affiches"><span id="bib-pr-af"></span></label>
     <label class="bib-case"><input type="radio" name="etiq" value=""><span>Aucune</span></label></fieldset>
   <label class="bib-case"><input type="checkbox" name="pan" value="1" checked><span>Une pancarte par étagère</span></label>
   <label class="bib-case"><input type="checkbox" name="leg" value="1" checked><span>La légende des pictogrammes</span></label>
-  <p class="bib-pr-achat"><a class="bib-b" href="https://www.amazon.fr/s?k=Avery+3666+%C3%A9tiquettes+38+x+21%2C2+mm" target="_blank" rel="noopener noreferrer">Acheter les planches d’étiquettes</a>
-    <span>Avery 3666 ou compatible (38 × 21,2 mm, 65 par feuille). Imprimez en taille réelle (100 %), sans mise à l’échelle, puis collez chaque étiquette dans la hauteur de la tranche, cote lisible livre debout.</span></p>
+  <p class="bib-pr-achat"><a class="bib-b" id="bib-pr-acheter" href="#" target="_blank" rel="noopener noreferrer">Acheter les planches d’étiquettes</a>
+    <span><span id="bib-pr-ref"></span> ou compatible. Imprimez en taille réelle (100&nbsp;%), sans mise à l’échelle, puis collez chaque étiquette dans la hauteur de la tranche, cote lisible livre debout.</span></p>
   <div class="bib-actions"><button type="button" class="bib-b" id="bib-pr-non">Annuler</button><button type="submit" class="bib-b principal">Imprimer</button></div>
 </form></dialog>
 <dialog class="bib-dlg large" id="bib-dlg-livre" aria-labelledby="bib-dl-t">
@@ -664,9 +675,11 @@ function monter(racine){
     const gom = n => `<span class="g">${picto(n)}</span>`;
     const legende = `<div class="leg">${Object.values(NIVEAUX).map((n, i) => `<p>${gom(i + 1)}<span><b>${n.nom}</b> · ${n.gom}</span></p>`).join("")}</div>`;
     let h = "";
-    /* planche Avery 3666 / L7651 : 5 × 13 étiquettes de 38,1 × 21,2 mm ; contenu tourné d'un quart de tour (étiquette collée dans la hauteur de la tranche) */
-    if(et.length) for(let i = 0; i < et.length; i += 65) h += `<section class="planche">${et.slice(i, i + 65).map(({b, code}) =>
-      `<div class="et"><div class="et-in">${gom(niveau(b))}<p class="c1">${echap(etagere(b))}</p><p class="c2">${echap(lettresAuteur(b))}</p><p class="t">${echap(code || b.title)}</p></div></div>`).join("")}</section>`;
+    /* planche du modèle choisi ; contenu tourné d'un quart de tour (étiquette collée dans la hauteur de la tranche), tailles proportionnelles à la largeur de tranche */
+    const M = MODELES.find(x => x.id === opt.modele) || MODELES[2], parPage = M.cols * M.rows;
+    const k = M.w / M.h > 2.2 ? M.h / 15 : Math.min(M.h / 21.2, M.w / 38.1 * 1.25), titre = M.h >= 15;   /* étiquettes longues et fines : texte un peu plus grand */
+    if(et.length) for(let i = 0; i < et.length; i += parPage) h += `<section class="planche">${et.slice(i, i + parPage).map(({b, code}) =>
+      `<div class="et"><div class="et-in">${gom(niveau(b))}<p class="c1">${echap(etagere(b))}</p><p class="c2">${echap(lettresAuteur(b))}</p>${titre ? `<p class="t">${echap(code || b.title)}</p>` : ""}</div></div>`).join("")}</section>`;
     if(opt.pancartes){
       const utiles = new Set(tousLivres().map(etagere));
       ETAGERES.filter(([k]) => utiles.has(k)).forEach(([k, n]) => {
@@ -677,11 +690,11 @@ function monter(racine){
     if(opt.legende) h += `<section class="pan leg-p"><h1>Choisir un livre à son niveau</h1><p class="nb">Le pictogramme sur le dos du livre indique le niveau de lecture.</p>${legende}<p class="nb">La cote (par exemple R WOL) indique l’étagère et les trois premières lettres du nom de l’auteur.</p></section>`;
     if(!h){ annonce("Rien à imprimer : choisissez au moins un élément.", true); return; }
     const css = `@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font:12px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#222;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.planche{width:210mm;height:297mm;padding:10.7mm 4.75mm;display:grid;grid-template-columns:repeat(5,38.1mm);column-gap:2.5mm;grid-auto-rows:21.2mm;align-content:start;break-after:page;overflow:hidden}
+.planche{width:210mm;height:297mm;padding:${M.top}mm 0 0 ${M.left}mm;display:grid;grid-template-columns:repeat(${M.cols},${M.w}mm);column-gap:${+(M.px - M.w).toFixed(2)}mm;grid-auto-rows:${M.h}mm;row-gap:${+(M.py - M.h).toFixed(2)}mm;align-content:start;break-after:page;overflow:hidden}
 .et{position:relative;overflow:hidden;outline:.2mm dotted #ccc;outline-offset:-.1mm}
-.et-in{position:absolute;left:50%;top:50%;width:21.2mm;height:38.1mm;margin:-19.05mm 0 0 -10.6mm;transform:rotate(-90deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6mm;padding:1.5mm 1mm;text-align:center}
-.et-in .g{width:8mm;height:8mm;flex:none}
-.c1{margin:0;font:800 14pt/1 system-ui,sans-serif}.c2{margin:0;font:800 11pt/1 system-ui,sans-serif;letter-spacing:.04em}.t{margin:.4mm 0 0;max-width:13mm;font-size:5pt;line-height:1.15;color:#555;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;hyphens:auto;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.et-in{position:absolute;left:50%;top:50%;width:${M.h}mm;height:${M.w}mm;margin:${-M.w / 2}mm 0 0 ${-M.h / 2}mm;transform:rotate(-90deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${(.6 * k).toFixed(2)}mm;padding:${(1.5 * k).toFixed(2)}mm ${(1 * k).toFixed(2)}mm;text-align:center}
+.et-in .g{width:${(8 * k).toFixed(2)}mm;height:${(8 * k).toFixed(2)}mm;flex:none}
+.c1{margin:0;font:800 ${(14 * k).toFixed(1)}pt/1 system-ui,sans-serif}.c2{margin:0;font:800 ${(11 * k).toFixed(1)}pt/1 system-ui,sans-serif;letter-spacing:.04em}.t{margin:.4mm 0 0;max-width:${(13 * k).toFixed(1)}mm;font-size:${(5 * k).toFixed(1)}pt;line-height:1.15;color:#555;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;hyphens:auto;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 .g{display:inline-block;flex:none;width:8mm;height:8mm;color:#111;vertical-align:middle}.g svg{display:block;width:100%;height:100%}
 .pan{height:297mm;padding:10mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;break-after:page;gap:6mm}
 .pan .k{margin:0;font:800 110pt/1 system-ui,sans-serif}.pan h1{margin:0;font:700 40pt/1.1 Georgia,serif}.pan .nb{margin:0;font-size:14pt;color:#555;max-width:150mm}
@@ -697,12 +710,16 @@ section:last-child{break-after:auto}`;
     const nbEx = S.exemplaires.filter(x => x.etat !== "replaced" && x.etat !== "lost" && !(parId.get(x.livre) || {}).jeu).length;
     $("bib-pr-ex").textContent = "Une par exemplaire de la classe (" + nbEx + ")"; $("bib-pr-af").textContent = "Une par titre affiché (" + affiches.filter(b => !b.jeu).length + ")";
     const r = $("bib-dlg-pr").querySelector('[name=etiq][value="' + (nbEx ? "exemplaires" : "affiches") + '"]'); r.checked = true;
-    $("bib-dlg-pr").showModal();
+    try { const v = localStorage.getItem("biblio.modele"); if(MODELES.some(m => m.id === v)) $("bib-pr-mod").value = v; } catch(e){}
+    majModele(); $("bib-dlg-pr").showModal();
   });
+  function majModele(){ const m = MODELES.find(x => x.id === $("bib-pr-mod").value) || MODELES[2]; $("bib-pr-acheter").href = achatModele(m); $("bib-pr-ref").textContent = m.ref + " (" + mm(m.w) + " × " + mm(m.h) + " mm, " + m.cols * m.rows + " par feuille)"; }
+  $("bib-pr-mod").addEventListener("change", majModele);
   $("bib-pr-non").onclick = () => $("bib-dlg-pr").close();
   $("bib-pr-f").addEventListener("submit", ev => {
     ev.preventDefault(); const F = new FormData(ev.currentTarget);
-    $("bib-dlg-pr").close(); imprimer({etiquettes: F.get("etiq"), pancartes: !!F.get("pan"), legende: !!F.get("leg")});
+    try { localStorage.setItem("biblio.modele", F.get("modele")); } catch(e){}
+    $("bib-dlg-pr").close(); imprimer({etiquettes: F.get("etiq"), pancartes: !!F.get("pan"), legende: !!F.get("leg"), modele: F.get("modele")});
   });
 
   /* ---------- navigation ---------- */
