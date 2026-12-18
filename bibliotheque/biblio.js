@@ -27,7 +27,10 @@ const ETATS = {available: "Disponible", lost: "Perdu", damaged: "Abimé", replac
 const aProbleme = x => x.etat === "lost" || x.etat === "damaged";
 const nomClasse = n => { const m = /^\s*([3-6])\s*(?:e|è|ème|eme|ᵉ)\s*[-_.\s]?\s*([0-9A-Za-zÀ-ÿ]+)\s*$/i.exec(String(n || "")); return m ? m[1] + "ᵉ\u00a0" + (/^[a-zà-ÿ]+$/i.test(m[2]) ? m[2].toUpperCase() : m[2]) : String(n || ""); };
 const pluriel = (n, s, p) => n + " " + (n > 1 ? (p || s + "s") : s);
-const ETAGERES = [["R", "Romans"], ["C", "Contes et mythes"], ["N", "Nouvelles"], ["T", "Théâtre"], ["P", "Poésie"], ["RV", "Récits de vie"], ["LJ", "Livres-jeux"], ["BD", "Bandes dessinées"], ["DOC", "Documentaires"]];
+/* étagères par genre (liste d'Augustin, 18/12/2026) ; Nouvelles → Histoires courtes, Récits de vie et Livres-jeux → Romans */
+const ETAGERES = [["R", "Romans"], ["RP", "Romans policiers"], ["RC", "Romans de chevalerie"], ["FH", "Fantastique et horreur"], ["SF", "Fantasy, science-fiction, dystopie"],
+  ["C", "Contes et mythes"], ["HC", "Histoires courtes"], ["T", "Théâtre"], ["P", "Poésie"], ["BD", "Bandes dessinées"], ["DOC", "Documentaires"], ["A", "Albums"], ["M", "Mangas"]];
+const ANCIENNES_ET = {N: "HC", RV: "R", LJ: "R"};
 const NOM_ET = Object.fromEntries(ETAGERES);
 const NIVEAUX = {1: {nom: "Lecture simple", gom: "verte", c: "#2e9b57"}, 2: {nom: "Lecture courante", gom: "jaune", c: "#f2c200"}, 3: {nom: "Lecture exigeante", gom: "rouge", c: "#c8352b"}};
 /* trois lettres de l'auteur pour la cote (nom du premier auteur, sinon début du titre sans article) */
@@ -181,7 +184,7 @@ function monter(racine){
   const cleMot = m => canon(m);
   function mots(b){ const K = (S ? S.keywords : motsPublics) || {}; return Object.prototype.hasOwnProperty.call(K, b.id) ? K[b.id] || [] : b.keywords || []; }
   const aCle = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k);
-  function etagere(b){ const E = (S || rangPublic).etageres; return aCle(E, b.id) ? E[b.id] : NOM_ET[b.shelf] ? b.shelf : "R"; }
+  function etagere(b){ const E = (S || rangPublic).etageres; let v = aCle(E, b.id) ? E[b.id] : b.shelf; v = ANCIENNES_ET[v] || v; return NOM_ET[v] ? v : "R"; }
   function niveau(b){ const N = (S || rangPublic).niveaux; const v = aCle(N, b.id) ? +N[b.id] : +b.level; return NIVEAUX[v] ? v : 2; }
   const cote = b => (etagere(b) + " " + lettresAuteur(b)).trim();
   function gommette(n, cls){ const g = el("span", null, "bib-gom" + (cls ? " " + cls : "")); g.style.setProperty("--gc", NIVEAUX[n].c); g.title = NIVEAUX[n].nom + " · gommette " + NIVEAUX[n].gom; g.setAttribute("role", "img"); g.setAttribute("aria-label", g.title); return g; }
@@ -222,7 +225,7 @@ function monter(racine){
 
   async function charger(){
     try {
-      const r = await fetch(ORIG + "/bibliotheque/catalogue.json?v=3"); base = await r.json();
+      const r = await fetch(ORIG + "/bibliotheque/catalogue.json?v=5"); base = await r.json();
     } catch(e){ annonce("Le catalogue ne s’est pas chargé. Recharge la page.", true); return; }
     if(role === "prof"){
       try { S = await appel("biblio", {}, true); }
