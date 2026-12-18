@@ -87,15 +87,19 @@ function monter(racine){
   <button type="button" class="bib-b principal" id="bib-ajout-jeu" hidden>Ajouter un jeu</button>
 </div>
 <div class="bib-filtres">
+<div class="bib-rangee">
   <label class="bib-q"><span id="bib-q-l">Titre, auteur, éditeur, série, mot-clé ou ISBN</span><input type="search" id="bib-q" autocomplete="off"></label>
+  <div class="onglets bib-dispo" role="group" aria-label="Affichage" id="bib-affichage">
+    <button type="button" data-d="grille" aria-pressed="true">Grille</button><button type="button" data-d="liste" aria-pressed="false">Liste</button>
+  </div>
+</div>
+<div class="bib-rangee">
   <label id="bib-f-et"><span>Étagère</span><select id="bib-et"><option value="">Toutes les étagères</option>${ETAGERES.map(([k, n]) => `<option value="${k}">${n} (${k})</option>`).join("")}</select></label>
   <label id="bib-f-niv"><span>Niveau de lecture</span><select id="bib-niv"><option value="">Tous les niveaux</option>${Object.entries(NIVEAUX).map(([k, n]) => `<option value="${k}">${n.nom} (${n.gom})</option>`).join("")}</select></label>
   <label id="bib-f-mot"><span>Mot-clé</span><select id="bib-mot"><option value="">Tous les mots-clés</option></select></label>
   <label id="bib-f-dispo" hidden><span>Disponibilité</span><select id="bib-dispo"><option value="">Tous les titres</option><option value="classe">Titres de la classe</option><option value="libre">Au moins un exemplaire disponible</option><option value="racheter">À racheter · perdu ou abimé</option></select></label>
   <label id="bib-f-classe" hidden><span>Classe</span><select id="bib-classe"><option value="">Toutes les classes</option></select></label>
-  <div class="onglets bib-dispo" role="group" aria-label="Affichage" id="bib-affichage">
-    <button type="button" data-d="grille" aria-pressed="true">Grille</button><button type="button" data-d="liste" aria-pressed="false">Liste</button>
-  </div>
+</div>
 </div>
 <p class="bib-compte" id="bib-compte" aria-live="polite"></p>
 <div id="bib-res"></div>

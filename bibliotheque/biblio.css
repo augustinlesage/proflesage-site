@@ -29,9 +29,19 @@
 .bib-tete{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
 .bib-tete h3{font-size:1.2rem;color:var(--g);margin-right:auto}
 .bib-tete h3[hidden]+button{margin-left:auto}
-.bib-filtres{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:0 0 10px}
+.bib-filtres{display:grid;gap:10px;margin:0 0 10px}
+/* 18/12/2026 (Augustin) : 1ʳᵉ ligne = recherche + Grille/Liste, 2ᵉ ligne = les menus */
+.bib-rangee{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
+.bib-rangee:not(:has(> :not([hidden]))){display:none}
+.bib-q span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 2ᵉ ligne plus discrète : menus plus petits, intitulé dans le menu (étiquette lue par les lecteurs d'écran) */
+.bib-rangee+.bib-rangee{gap:8px}
+.bib-rangee+.bib-rangee label>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bib-filtres .bib-rangee+.bib-rangee select{min-height:32px;padding:4px 10px;font-size:.84rem;color:var(--muted);background-color:transparent;border-color:color-mix(in srgb,var(--line) 80%,transparent)}
+.bib-filtres .bib-rangee+.bib-rangee select:has(option:checked:not([value=""])){color:var(--ink);border-color:var(--g)}
+.bib-rangee+.bib-rangee label{flex:1 1 130px!important;min-width:0}
 .bib-filtres label,.bib-champs label{display:grid;gap:4px;min-width:0;font-size:.85rem;font-weight:600;color:var(--muted)}
-.bib-q{flex:1 1 260px}
+.bib-q{flex:1 1 320px}
 .bib-filtres input,.bib-filtres select,.bib-champs input:not([type=checkbox]),.bib-champs select,.bib-ligne input,.bib-ligne select{width:100%;min-height:40px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:400;font-size:.95rem;color:var(--ink)}
 .bib-filtres .onglets{margin:0}
 .bib-compte{color:var(--muted);font-size:.85rem;margin:0 0 10px}
