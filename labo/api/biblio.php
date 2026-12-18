@@ -59,7 +59,8 @@ function biblioMots($v): array {
 }
 /* rangement (Augustin, 18/12/2026 : « étagères par genre + une gommette par niveau de lecture ») :
    étagère = genre (cote « R WOL »), niveau 1 simple · 2 courant · 3 exigeant. catalogue.json porte shelf et level de départ. */
-const BIBLIO_ETAGERES = ['R', 'RP', 'RC', 'FH', 'SF', 'C', 'HC', 'T', 'P', 'BD', 'DOC', 'A', 'M'];
+const BIBLIO_ETAGERES = ['R', 'RP', 'RC', 'FH', 'SF', 'C', 'AM', 'HC', 'T', 'P', 'BD', 'DOC', 'A', 'M'];
+/* 18/12/2026 soir (Augustin) : nouvelle étagère AM « Antiquité et mythes », C devient « Contes » */
 /* étagères retirées le 18/12/2026 (Augustin) : Nouvelles → Histoires courtes, Récits de vie et Livres-jeux → Romans */
 const BIBLIO_ETAGERES_ANCIENNES = ['N' => 'HC', 'RV' => 'R', 'LJ' => 'R'];
 function biblioEtagere($v): string { $v = (string) $v; return BIBLIO_ETAGERES_ANCIENNES[$v] ?? $v; }

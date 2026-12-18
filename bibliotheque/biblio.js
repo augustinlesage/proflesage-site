@@ -31,11 +31,11 @@ const nomClasse = n => { const m = /^\s*([3-6])\s*(?:e|è|ème|eme|ᵉ)\s*[-_.\s
 const pluriel = (n, s, p) => n + " " + (n > 1 ? (p || s + "s") : s);
 /* étagères par genre (liste d'Augustin, 18/12/2026) ; Nouvelles → Histoires courtes, Récits de vie et Livres-jeux → Romans */
 const ETAGERES = [["R", "Romans"], ["RP", "Romans policiers"], ["RC", "Romans de chevalerie"], ["FH", "Fantastique et horreur"], ["SF", "Fantasy, science-fiction, dystopie"],
-  ["C", "Contes et mythes"], ["HC", "Histoires courtes"], ["T", "Théâtre"], ["P", "Poésie"], ["BD", "Bandes dessinées"], ["DOC", "Documentaires"], ["A", "Albums"], ["M", "Mangas"]];
+  ["C", "Contes"], ["AM", "Antiquité et mythes"], ["HC", "Histoires courtes"], ["T", "Théâtre"], ["P", "Poésie"], ["BD", "Bandes dessinées"], ["DOC", "Documentaires"], ["A", "Albums"], ["M", "Mangas"]];
 const ANCIENNES_ET = {N: "HC", RV: "R", LJ: "R"};
 /* visuels des pancartes : titres illustrés du Canva d'Augustin « La roulothèque | Signalétique » (18/12/2026), dans /bibliotheque/pancartes/ ;
    une étagère sans visuel (Romans, Albums) garde son nom en toutes lettres */
-const VISUELS_ET = {RP: ["policiers"], RC: ["chevalerie"], FH: ["fantastique", "horreur"], SF: ["science-fiction"], C: ["contes", "antiquite-mythes"],
+const VISUELS_ET = {RP: ["policiers"], RC: ["chevalerie"], FH: ["fantastique", "horreur"], SF: ["science-fiction"], C: ["contes"], AM: ["antiquite-mythes"],
   HC: ["histoires-courtes"], T: ["theatre"], P: ["poesie"], BD: ["bandes-dessinees"], DOC: ["documentaires"], M: ["mangas"]};
 const NOM_ET = Object.fromEntries(ETAGERES);
 /* pictogrammes (tracés Lucide, licence ISC) sur une pastille pastel neutre (bleu ciel, sable, lavande : aucun ordre de gravité), 18/12/2026 */
@@ -249,7 +249,7 @@ function monter(racine){
 
   async function charger(){
     try {
-      const r = await fetch(ORIG + "/bibliotheque/catalogue.json?v=5"); base = await r.json();
+      const r = await fetch(ORIG + "/bibliotheque/catalogue.json?v=6"); base = await r.json();
     } catch(e){ annonce("Le catalogue ne s’est pas chargé. Recharge la page.", true); return; }
     if(role === "prof"){
       try { S = await appel("biblio", {}, true); }
