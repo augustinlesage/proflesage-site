@@ -1717,9 +1717,9 @@ function preparerContenu(z){
   const bib = z.querySelector("[data-biblio]");
   if(bib){
     const R = SUR_SITE ? "" : SITE;
-    if(!document.getElementById("bib-css")){ const l = document.createElement("link"); l.id = "bib-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/biblio.css?v=3"; document.head.appendChild(l); }
+    if(!document.getElementById("bib-css")){ const l = document.createElement("link"); l.id = "bib-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/biblio.css?v=4"; document.head.appendChild(l); }
     if(window.BIBLIO) window.BIBLIO.monter(bib);
-    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/biblio.js?v=3"; sc.onload = ()=>{ const b = document.querySelector("[data-biblio]"); if(b && window.BIBLIO) window.BIBLIO.monter(b); }; document.head.appendChild(sc); }
+    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/biblio.js?v=4"; sc.onload = ()=>{ const b = document.querySelector("[data-biblio]"); if(b && window.BIBLIO) window.BIBLIO.monter(b); }; document.head.appendChild(sc); }
   }
   remplirVitrines(z);
   SemAB.remplir(z);
