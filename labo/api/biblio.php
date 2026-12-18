@@ -124,7 +124,28 @@ function biblioDeLEleve(string $cl, string $el): array {
   $D = biblioLire(); $T = biblioTitres($D); $auj = biblioAuj();
   $P = array_values(array_filter($D['prets'], fn($p) => ($p['cl'] ?? '') === $cl && ($p['el'] ?? '') === $el));
   usort($P, fn($a, $b) => strcmp($b['sortie'] . $b['id'], $a['sortie'] . $a['id']));
-  return ['aujourdhui' => $auj, 'prets' => array_map(fn($p) => biblioPretEleve($p, $T, $auj), $P)];
+  return ['aujourdhui' => $auj, 'prets' => array_map(fn($p) => biblioPretEleve($p, $T, $auj), $P), 'liste' => biblioListeLire($D, $cl, $el)];
+}
+/* « Ma liste » de Lire au collège (Augustin, 18/12/2026 : « dans Mes lectures de l'espace élève, ajouter les livres retenus dans Ma liste ») :
+   la page /lire/ enregistre les ISBN retenus dans le dossier de l'élève connecté (rec['lireListe'], action biblio-liste) ;
+   Mes lectures les montre avec leur disponibilité dans la bibliothèque de la classe (libre, emprunté, indisponible). */
+function biblioIsbnsListe($v): array {
+  $R = [];
+  foreach (is_array($v) ? $v : [] as $x) { $x = is_string($x) ? strtoupper(preg_replace('/[\s-]/', '', $x)) : ''; if (preg_match('/^(\d{13}|\d{9}[\dX])$/', $x) && !in_array($x, $R, true)) $R[] = $x; }
+  return array_slice($R, 0, 500);
+}
+function biblioListeLire(array $D, string $cl, string $el): array {
+  $rec = lireJ(recRel($cl, $el)); $L = biblioIsbnsListe(is_array($rec) ? ($rec['lireListe'] ?? []) : []);
+  if (!$L) return [];
+  $par = []; foreach (biblioBase() as $b) foreach (($b['isbns'] ?? [$b['isbn'] ?? '']) as $i) if ($i !== '' && !isset($par[$i])) $par[$i] = $b;
+  $R = [];
+  foreach ($L as $i) {
+    $b = $par[$i] ?? null; if (!$b) continue;
+    $e = biblioEtiquettes(biblioStock($D, $b['id']));
+    $R[] = ['titre' => (string) ($b['title'] ?? ''), 'auteur' => (string) ($b['author'] ?? ''), 'cover' => (string) ($b['cover'] ?? ''), 'url' => (string) ($b['url'] ?? ''),
+      'livre' => $b['id'], 'dispo' => !$e ? 'libre' : (in_array('loaned', $e, true) ? 'emprunte' : 'indisponible')];
+  }
+  return $R;
 }
 
 /* ---------- actions publiques et élève (appelées depuis eleve()) ---------- */
@@ -140,6 +161,19 @@ function biblioEleve(string $action, array $body): void {
     $rec = lireJ(recRel($j['cl'], $j['el']));
     if (!$rec || (int) ($rec['pv'] ?? 0) !== $j['pv']) erreur('Session expirée : reconnecte-toi.', 401);
     repondre(biblioDeLEleve($j['cl'], $j['el']));
+  }
+  /* biblio-liste : sans « liste », renvoie la liste de l'élève ; avec, la remplace (page /lire/, élève connecté au Laboratoire) */
+  if ($action === 'biblio-liste') {
+    $j = lireJeton($body['jeton'] ?? ''); if (!$j) erreur('Session expirée : reconnecte-toi.', 401);
+    avecVerrou("{$j['cl']}-{$j['el']}", function () use ($j, $body) {
+      $rec = lireJ(recRel($j['cl'], $j['el']));
+      if (!$rec || (int) ($rec['pv'] ?? 0) !== $j['pv']) erreur('Session expirée : reconnecte-toi.', 401);
+      if (array_key_exists('liste', $body)) {
+        if (!is_array($body['liste'])) erreur('Liste invalide.');
+        $rec['lireListe'] = biblioIsbnsListe($body['liste']); ecrireJ(recRel($j['cl'], $j['el']), $rec);
+      }
+      repondre(['liste' => biblioIsbnsListe($rec['lireListe'] ?? [])]);
+    });
   }
 }
 

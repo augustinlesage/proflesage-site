@@ -273,8 +273,51 @@ let liste = store.get('liste', []);           // ISBN principaux
 function inList(i){ return liste.includes(i); }
 function toggle(i){
   liste = inList(i) ? liste.filter(x => x !== i) : liste.concat(i);
-  store.set('liste', liste); updateCount();
+  store.set('liste', liste); updateCount(); LAC.changer();
 }
+
+/* ---------- Ma liste dans le compte du Laboratoire (Augustin, 18/12/2026 : « dans Mes lectures de l'espace élève,
+   ajouter les livres retenus dans Ma liste ») : l'élève connecté au Laboratoire (même site, localStorage « labo.compte »)
+   retrouve sa liste dans Mes lectures et sur tous ses appareils (action biblio-liste). « lac-qui » = élève à qui appartient
+   la liste de cet appareil : sur les ordinateurs de la classe, la liste d'un élève ne reste pas quand il n'est plus connecté,
+   et ne passe jamais dans le compte d'un autre élève. Une liste faite sans compte rejoint le compte à la connexion. */
+const LAC = (() => {
+  const API = /^https?:$/.test(location.protocol) ? '/labo/api' : null;
+  const lireCompte = () => { try{ const c = JSON.parse(localStorage.getItem('labo.compte')); return c && c.jeton && c.cl && c.el ? c : null; }catch(e){ return null; } };
+  let compte = API ? lireCompte() : null, minut = null;
+  const qui = compte ? compte.cl + '/' + compte.el : '', avant = store.get('qui', '');
+  const poser = (l, q) => { liste = l; store.set('liste', l); store.set('qui', q); };
+  if(!compte){ if(avant){ poser([], ''); store.set('envoi', false); } }
+  else if(avant && avant !== qui){ poser([], qui); store.set('envoi', false); }
+  function appel(body){
+    return fetch(API + '/biblio-liste', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ jeton: compte.jeton }, body)) })
+      .then(r => r.json().catch(() => ({})).then(d => { if(!r.ok){ const e = new Error(d.erreur || 'Erreur'); e.status = r.status; throw e; } return d; }));
+  }
+  function rafraichir(){ updateCount(); if((location.hash || '').slice(1) === 'ma-liste') route(); }
+  function envoyer(){
+    if(!compte) return;
+    const k = lireCompte(); if(!k || k.jeton !== compte.jeton){ location.reload(); return; }   /* autre élève connecté dans un autre onglet */
+    const l = liste.slice();
+    appel({ liste: l }).then(d => { if(JSON.stringify(l) === JSON.stringify(liste)) store.set('envoi', false); }).catch(e => { if(e.status === 401) compte = null; });
+  }
+  function demarrer(){
+    if(!compte) return;
+    const sansCompte = !avant, enAttente = store.get('envoi', false);
+    store.set('qui', qui);
+    appel({}).then(d => {
+      const S = Array.isArray(d.liste) ? d.liste : [];
+      if(enAttente) envoyer();                                   /* changements faits ici pas encore enregistrés */
+      else if(sansCompte && liste.some(i => !S.includes(i))){ poser(S.concat(liste.filter(i => !S.includes(i))), qui); store.set('envoi', true); envoyer(); }
+      else poser(S, qui);
+      rafraichir();
+    }).catch(e => { if(e.status === 401) compte = null; });
+  }
+  return {
+    connecte: () => !!compte,
+    changer(){ if(!compte) return; store.set('qui', qui); store.set('envoi', true); clearTimeout(minut); minut = setTimeout(envoyer, 500); },
+    demarrer
+  };
+})();
 function updateCount(){ $('#count').textContent = liste.length; }
 
 /* ---------- chemin parcouru (onglet en cours) */
@@ -475,7 +518,7 @@ function bestCoverSingle(b){ const i = b.isbn.find(x => COVERS[x]) || b.isbn[0];
 /* ---------- ma liste */
 function maListe(){
   const items = liste.map(i => BOOKS.find(b => b.isbn.includes(i))).filter(Boolean);
-  let h = '<h1>Ma liste</h1><p class="sub">Les livres que tu as mis de côté. La liste reste sur cet appareil.</p><article class="card">';
+  let h = '<h1>Ma liste</h1><p class="sub">Les livres que tu as mis de côté. ' + (LAC.connecte() ? 'Ta liste est enregistrée dans ton compte du Laboratoire\u202f: tu la retrouves dans <a href="/labo/#lectures">Mes lectures</a>.' : 'La liste reste sur cet appareil. Connecte-toi au <a href="/labo/">Laboratoire</a> pour la retrouver dans Mes lectures.') + '</p><article class="card">';
   if(!items.length) h += '<p class="empty">Ta liste est vide. Quand un livre te tente, appuie sur « Ajouter à ma liste ».</p>';
   else h += '<ul class="list">' + items.map(b => '<li>'+bestCoverSingle(b)+'<div class="info"><a href="#c'+b.c+'"><em>'+b.t+'</em></a><br><span class="note">'+esc(b.a)+' · chapitre '+b.c+'</span></div><button class="x" type="button" data-save="'+b.isbn[0]+'">Retirer</button></li>').join('') + '</ul>';
   h += '</article>';
@@ -577,6 +620,7 @@ function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('on
 window.addEventListener('hashchange', route);
 updateCount();
 route();
+LAC.demarrer();
 })();
 </script>
 <script src="/classe-nav.js"></script>
