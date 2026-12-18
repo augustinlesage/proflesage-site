@@ -296,6 +296,10 @@ body.projection .labo-bandeau { display: none; }
   .carte { transition: none; }
   .rev-prog span { transition: none; }
 }
+/* Chevron des menus déroulants, comme dans le Cahier de suivi (Augustin, 17/12/2026) */
+:root{--select-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%232c2326' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='m3 6 5 5 5-5'/%3E%3C/svg%3E")}
+select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appearance:none;padding-right:30px!important;background-image:var(--select-chevron)!important;background-position:right 10px center!important;background-size:14px!important;background-repeat:no-repeat!important}
+@media (forced-colors:active){select:not([multiple]):is(:not([size]),[size="1"]){appearance:auto;-webkit-appearance:auto;background-image:none!important;padding-right:9px!important}}
 </style>
 
 <div id="app">
@@ -536,11 +540,7 @@ body.projection .labo-bandeau { display: none; }
 
   function construirePage(data) {
     var json = JSON.stringify(data).replace(/</g, "\\u003c");
-    return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>' + RESET + "/* Chevron des menus déroulants, comme dans le Cahier de suivi (Augustin, 17/12/2026) */
-:root{--select-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%232c2326' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='m3 6 5 5 5-5'/%3E%3C/svg%3E")}
-select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appearance:none;padding-right:30px!important;background-image:var(--select-chevron)!important;background-position:right 10px center!important;background-size:14px!important;background-repeat:no-repeat!important}
-@media (forced-colors:active){select:not([multiple]):is(:not([size]),[size="1"]){appearance:auto;-webkit-appearance:auto;background-image:none!important;padding-right:9px!important}}
-</style></head><body>" +
+    return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>' + RESET + "</style></head><body>" +
       SRC.title + "\n" + SRC.metas + "\n" + SRC.css + "\n\n" + SRC.app + "\n\n" +
       '<script type="application/json" id="data">' + json + "</scr" + "ipt>\n\n" + SRC.main + "</body></html>";
   }
