@@ -34,12 +34,12 @@ const ETAGERES = [["R", "Romans"], ["RP", "Romans policiers"], ["RC", "Romans de
   ["C", "Contes et mythes"], ["HC", "Histoires courtes"], ["T", "Théâtre"], ["P", "Poésie"], ["BD", "Bandes dessinées"], ["DOC", "Documentaires"], ["A", "Albums"], ["M", "Mangas"]];
 const ANCIENNES_ET = {N: "HC", RV: "R", LJ: "R"};
 const NOM_ET = Object.fromEntries(ETAGERES);
-/* pictogrammes (tracés Lucide, licence ISC), noirs, sans couleur ni ordre de gravité */
+/* pictogrammes (tracés Lucide, licence ISC) sur une pastille pastel neutre (bleu ciel, sable, lavande : aucun ordre de gravité), 18/12/2026 */
 const NIVEAUX = {
-  1: {nom: "Lecture simple", gom: "plume", svg: '<path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/>'},
-  2: {nom: "Lecture courante", gom: "boussole", svg: '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/>'},
-  3: {nom: "Lecture exigeante", gom: "montagne", svg: '<path d="m8 3 4 8 5-5 5 15H2L8 3z"/>'}};
-const picto = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NIVEAUX[n].svg}</svg>`;
+  1: {nom: "Lecture simple", gom: "plume", fond: "#d6e6f5", svg: '<path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/>'},
+  2: {nom: "Lecture courante", gom: "boussole", fond: "#f1e6cc", svg: '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/>'},
+  3: {nom: "Lecture exigeante", gom: "montagne", fond: "#e3dcf1", svg: '<path d="m8 3 4 8 5-5 5 15H2L8 3z"/>'}};
+const picto = n => `<svg viewBox="-6 -6 36 36" aria-hidden="true"><circle cx="12" cy="12" r="17.5" fill="${NIVEAUX[n].fond}"/><g fill="none" stroke="#3a3f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${NIVEAUX[n].svg}</g></svg>`;
 /* trois lettres de l'auteur pour la cote (nom du premier auteur, sinon début du titre sans article) */
 function lettresAuteur(b){
   const a = String(b.author || "").split(/\s+et\s+|[,;&]/)[0].trim().split(/\s+/).filter(w => w && !/^(aîné|fils|père|jeune|jr\.?)$/i.test(w));
@@ -680,7 +680,7 @@ function monter(racine){
 .planche{width:210mm;height:297mm;padding:10.7mm 4.75mm;display:grid;grid-template-columns:repeat(5,38.1mm);column-gap:2.5mm;grid-auto-rows:21.2mm;align-content:start;break-after:page;overflow:hidden}
 .et{position:relative;overflow:hidden;outline:.2mm dotted #ccc;outline-offset:-.1mm}
 .et-in{position:absolute;left:50%;top:50%;width:21.2mm;height:38.1mm;margin:-19.05mm 0 0 -10.6mm;transform:rotate(-90deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6mm;padding:1.5mm 1mm;text-align:center}
-.et-in .g{width:6.5mm;height:6.5mm;flex:none}
+.et-in .g{width:8mm;height:8mm;flex:none}
 .c1{margin:0;font:800 14pt/1 system-ui,sans-serif}.c2{margin:0;font:800 11pt/1 system-ui,sans-serif;letter-spacing:.04em}.t{margin:.4mm 0 0;max-width:100%;font-size:5pt;line-height:1.15;color:#555;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 .g{display:inline-block;flex:none;width:8mm;height:8mm;color:#111;vertical-align:middle}.g svg{display:block;width:100%;height:100%}
 .pan{height:297mm;padding:10mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;break-after:page;gap:6mm}
