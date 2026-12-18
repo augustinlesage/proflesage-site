@@ -681,7 +681,7 @@ function monter(racine){
 .et{position:relative;overflow:hidden;outline:.2mm dotted #ccc;outline-offset:-.1mm}
 .et-in{position:absolute;left:50%;top:50%;width:21.2mm;height:38.1mm;margin:-19.05mm 0 0 -10.6mm;transform:rotate(-90deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6mm;padding:1.5mm 1mm;text-align:center}
 .et-in .g{width:8mm;height:8mm;flex:none}
-.c1{margin:0;font:800 14pt/1 system-ui,sans-serif}.c2{margin:0;font:800 11pt/1 system-ui,sans-serif;letter-spacing:.04em}.t{margin:.4mm 0 0;max-width:100%;font-size:5pt;line-height:1.15;color:#555;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.c1{margin:0;font:800 14pt/1 system-ui,sans-serif}.c2{margin:0;font:800 11pt/1 system-ui,sans-serif;letter-spacing:.04em}.t{margin:.4mm 0 0;max-width:13mm;font-size:5pt;line-height:1.15;color:#555;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;hyphens:auto;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 .g{display:inline-block;flex:none;width:8mm;height:8mm;color:#111;vertical-align:middle}.g svg{display:block;width:100%;height:100%}
 .pan{height:297mm;padding:10mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;break-after:page;gap:6mm}
 .pan .k{margin:0;font:800 110pt/1 system-ui,sans-serif}.pan h1{margin:0;font:700 40pt/1.1 Georgia,serif}.pan .nb{margin:0;font-size:14pt;color:#555;max-width:150mm}
