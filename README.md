@@ -15,3 +15,9 @@ Contenus sous licence CC BY-NC-SA 4.0.
 
 1. `python3 build_ovh.py DOSSIER_DU_SITE --flashcards` (dans `laboratoire/src`) : version élève + connexion au Laboratoire + allègement (nécessite Pillow).
 3. Valider `flashcards/` en entier (les anciens fichiers de `a/` sont supprimés par le script), puis envoyer sur `main`.
+
+## Site brouillon (proflesage.fr/brouillon/)
+
+- La branche `brouillon` est publiée automatiquement dans `www/brouillon/` (workflow `deploy-brouillon.yml`) ; `main` reste le vrai site.
+- `outils/brouillon.py` prépare la copie : adresses du site préfixées par `/brouillon`, stockage du navigateur séparé (clés `brouillon:…`), bandeau « Brouillon », accès réservé (`entree.php`, mot de passe enseignant du Laboratoire, cookie de 60 jours), `labo/api/config.php` avec un dossier de données de test `labo-donnees-brouillon/` à côté de `www/`.
+- Les modifications vont d'abord sur `brouillon`. Pour publier : fusionner `brouillon` dans `main` (commit de fusion, pas « squash »), puis `main` dans `brouillon` si `main` a changé entre-temps.
