@@ -37,6 +37,8 @@ const ANCIENNES_ET = {N: "HC", RV: "R", LJ: "R", FH: "F"};   /* 18/12/2026 soir 
    une étagère sans visuel (Albums) garde son nom en toutes lettres */
 const VISUELS_ET = {R: ["aventures"], RP: ["policiers"], RC: ["chevalerie"], F: ["fantastique"], H: ["horreur"], SF: ["science-fiction"], C: ["contes"], AM: ["antiquite-mythes"],
   HC: ["histoires-courtes"], T: ["theatre"], P: ["poesie"], BD: ["bandes-dessinees"], DOC: ["documentaires"], M: ["mangas"]};
+/* largeur imprimée (mm) de chaque visuel : hauteur des minuscules identique partout (12 mm), pour que les lettres aient la même taille sur toutes les pancartes (Augustin, 19/12/2026) */
+const LARG_VIS = {"aventures": 152.4, "chevalerie": 164.2, "policiers": 174.1, "poesie": 108.8, "theatre": 111.9, "contes": 96.0, "antiquite-mythes": 260.0, "histoires-courtes": 242.8, "science-fiction": 201.9, "horreur": 196.2, "fantastique": 178.5, "bandes-dessinees": 260.6, "documentaires": 214.2, "mangas": 154.9};
 const NOM_ET = Object.fromEntries(ETAGERES);
 /* pictogrammes (tracés Lucide, licence ISC) sur une pastille pastel neutre (bleu ciel, sable, lavande : aucun ordre de gravité), 18/12/2026 */
 const NIVEAUX = {
@@ -689,7 +691,7 @@ function monter(racine){
       ETAGERES.filter(([k]) => utiles.has(k)).forEach(([k, n]) => {
         const nb = tousLivres().filter(b => etagere(b) === k).length;
         const V = VISUELS_ET[k] || [];
-        h += `<section class="pan${V.length > 1 ? " deux" : ""}">${V.length ? `<div class="vis">${V.map(v => `<img src="${location.origin}/bibliotheque/pancartes/${v}.webp" alt="">`).join("")}</div><h1 class="sous"><b>${k}</b> · ${n}</h1>`
+        h += `<section class="pan${V.length > 1 ? " deux" : ""}">${V.length ? `<div class="vis">${V.map(v => `<img src="${location.origin}/bibliotheque/pancartes/${v}.webp?v=3" alt="" style="width:${LARG_VIS[v] || 200}mm">`).join("")}</div><h1 class="sous"><b>${k}</b> · ${n}</h1>`
           : `<p class="k">${k}</p><h1>${n}</h1>`}<p class="nb">Rangés par ordre alphabétique d’auteur · ${nb} titre${nb > 1 ? "s" : ""} au catalogue</p>${legende}</section>`;
       });
     }
@@ -705,7 +707,7 @@ function monter(racine){
 @page paysage{size:A4 landscape;margin:0}
 .pan{page:paysage;height:209mm;padding:10mm 14mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;break-after:page;gap:5mm;overflow:hidden}
 .pan .k{margin:0;font:800 96pt/1 system-ui,sans-serif}.pan h1{margin:0;font:700 40pt/1.1 Georgia,serif}.pan .nb{margin:0;font-size:14pt;color:#555;max-width:220mm}
-.pan .vis{display:flex;flex-direction:column;align-items:center;gap:4mm}.pan .vis img{display:block;max-width:260mm;max-height:92mm}.pan.deux .vis img{max-height:56mm}
+.pan .vis{display:flex;flex-direction:column;align-items:center;gap:4mm}.pan .vis img{display:block;max-width:260mm;height:auto}
 .pan h1.sous{font:600 22pt/1.2 system-ui,sans-serif;color:#333}.pan h1.sous b{font-weight:800}
 .pan .leg{display:flex;flex-wrap:wrap;justify-content:center;gap:3mm 9mm;margin-top:3mm}.pan .leg p{font-size:13pt}.pan .leg .g{width:9mm;height:9mm}
 .leg-p{page:auto;height:297mm}.leg-p .leg{display:grid;justify-content:start;gap:3mm}.leg-p .leg p{font-size:22pt}
