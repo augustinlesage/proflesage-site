@@ -1719,7 +1719,7 @@ function preparerContenu(z){
     const R = SUR_SITE ? "" : SITE;
     if(!document.getElementById("bib-css")){ const l = document.createElement("link"); l.id = "bib-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/biblio.css?v=9"; document.head.appendChild(l); }
     if(window.BIBLIO) window.BIBLIO.monter(bib);
-    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/biblio.js?v=10"; sc.onload = ()=>{ const b = document.querySelector("[data-biblio]"); if(b && window.BIBLIO) window.BIBLIO.monter(b); }; document.head.appendChild(sc); }
+    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/biblio.js?v=16"; sc.onload = ()=>{ const b = document.querySelector("[data-biblio]"); if(b && window.BIBLIO) window.BIBLIO.monter(b); }; document.head.appendChild(sc); }
   }
   remplirVitrines(z);
   SemAB.remplir(z);
