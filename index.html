@@ -1819,6 +1819,10 @@ function appliquerDys(on){
 appliquerDys(!!(lireJ("labo")||{}).dys || !!(lireJ("flashcards.eleve")||{}).dys);
 bd.addEventListener("click",()=>{ const on = !document.documentElement.classList.contains("dys");
   const L = lireJ("labo")||{}; L.dys = on; ecrireJ("labo", L); const F = lireJ("flashcards.eleve")||{}; F.dys = on; ecrireJ("flashcards.eleve", F); appliquerDys(on); });
+/* réglage changé dans le Laboratoire (autre onglet ouvert, ou retour par le bouton « précédent » du navigateur) */
+function suivreReglages(){ const t = localStorage.getItem("classe.theme"); if(t) document.documentElement.dataset.theme = t; majBouton(); appliquerDys(!!(lireJ("flashcards.eleve")||{}).dys); }
+addEventListener("storage",e=>{ if(/(classe\.theme|flashcards\.eleve)$/.test(e.key||"")) suivreReglages(); });
+addEventListener("pageshow",e=>{ if(e.persisted) suivreReglages(); });
 
 /* Plein écran (comme le Cahier de suivi et le Laboratoire) */
 const bp = document.getElementById("plein");

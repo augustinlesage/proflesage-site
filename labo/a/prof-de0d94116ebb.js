@@ -4296,7 +4296,7 @@ ${sousOnglets('gestion')}
   window.addEventListener('beforeunload', e => { if (modif) { e.preventDefault(); e.returnValue = ''; } });
 
   /* thème clair/sombre : même réglage que le Laboratoire sur cet ordinateur ; plein écran (Augustin, 19/11/2026) */
-  try { const L = JSON.parse(localStorage.getItem('labo')) || {}; if (L.theme) document.documentElement.setAttribute('data-theme', L.theme); } catch (e) { }
+  try { const t = localStorage.getItem('classe.theme') || (JSON.parse(localStorage.getItem('labo')) || {}).theme; if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) { }
   const svg = p => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   const LUNE = svg('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>');
   const SOLEIL = svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>');
@@ -4304,7 +4304,7 @@ ${sousOnglets('gestion')}
   const iconeTheme = () => { const b = $('#theme'); b.innerHTML = sombre() ? SOLEIL : LUNE; b.title = sombre() ? 'Passer en mode jour' : 'Passer en mode nuit'; b.setAttribute('aria-label', b.title); };
   $('#theme').addEventListener('click', () => {
     const t = sombre() ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', t);
-    try { const L = JSON.parse(localStorage.getItem('labo')) || {}; L.theme = t; localStorage.setItem('labo', JSON.stringify(L)); localStorage.setItem('flashcards.theme', t); } catch (e) { }
+    try { const L = JSON.parse(localStorage.getItem('labo')) || {}; L.theme = t; localStorage.setItem('labo', JSON.stringify(L)); localStorage.setItem('flashcards.theme', t); localStorage.setItem('classe.theme', t); } catch (e) { }
     iconeTheme();
   });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', iconeTheme); iconeTheme();

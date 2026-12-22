@@ -7744,7 +7744,7 @@ const FC_OUTILS = (() => {
     send: '<path d="M14.5 21.7a.5.5 0 0 0 .9 0l6.5-19a.5.5 0 0 0-.6-.6l-19 6.5a.5.5 0 0 0 0 .9l7.9 3.2a2 2 0 0 1 1.1 1.1z"/><path d="m21.9 2.1-10.9 10.9"/>'
   };
   window.FC_ICO = (n, s = 16) => `<svg class="ico" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[n] || ''}</svg>`;
-  try { const t = localStorage.getItem(KEY); if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t); } catch (_) { }
+  try { const t = localStorage.getItem('classe.theme') || localStorage.getItem(KEY); if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t); } catch (_) { }
   const isDark = () => { const c = root.getAttribute('data-theme'); return c ? c === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
   const html = (extra = '') => `<span class="fc-sep" aria-hidden="true"></span>${extra}<button class="fc-rond" id="fc-plein" type="button"></button><button class="fc-rond" id="fc-theme" type="button"></button>`;
   /* Plein écran : bouton toujours affiché (demande d’Augustin, 11/11/2026). API standard ou préfixée (Safari iPad) ;
@@ -7770,7 +7770,7 @@ const FC_OUTILS = (() => {
     if (p) { const on = !!fsEl(); p.hidden = false; p.innerHTML = on ? RED : AGR; p.title = on ? 'Quitter le plein écran' : 'Afficher en plein écran'; p.setAttribute('aria-label', p.title); }
   }
   document.addEventListener('click', e => {
-    if (e.target.closest('#fc-theme')) { const d = isDark() ? 'light' : 'dark'; root.setAttribute('data-theme', d); try { localStorage.setItem(KEY, d); } catch (_) { } maj(); }
+    if (e.target.closest('#fc-theme')) { const d = isDark() ? 'light' : 'dark'; root.setAttribute('data-theme', d); try { localStorage.setItem(KEY, d); localStorage.setItem('classe.theme', d); } catch (_) { } maj(); }
     else if (e.target.closest('#fc-plein')) basculePlein();
   });
   document.addEventListener('fullscreenchange', maj); document.addEventListener('webkitfullscreenchange', maj);
@@ -12165,7 +12165,7 @@ window.addEventListener('resize', () => { });
       case 'home': return home();
       case 'notions': { view = 'notions'; showTop(true); nvLevel = null; main.innerHTML = `<div class="el-about"><button class="el-back" data-el="home">← Tous les lots</button>${notionsHTML(true, prefs.lv)}</div>`; window.scrollTo(0, 0); return; }
       case 'about': { view = 'about'; showTop(true); main.innerHTML = `<div class="el-about"><button class="el-back" data-el="home">← Tous les lots</button>${aboutHTML(true)}</div>`; window.scrollTo(0, 0); return; }
-      case 'dys': { prefs.dys = !prefs.dys; savePrefs(); applyDys(); if (view === 'home') home(); else if (view === 'deck') deckPage(deck); else if (view === 'review') { sizeCard(); fitAll($('#el-flip')); } else fitAll(main); return; }
+      case 'dys': { prefs.dys = !prefs.dys; savePrefs(); try { const L = JSON.parse(localStorage.getItem('labo')) || {}; L.dys = prefs.dys; localStorage.setItem('labo', JSON.stringify(L)); } catch (_) { } applyDys(); if (view === 'home') home(); else if (view === 'deck') deckPage(deck); else if (view === 'review') { sizeCard(); fitAll($('#el-flip')); } else fitAll(main); return; }
       case 'ps-intro': return posIntro();
       case 'bi-intro': return biIntro();
       case 'bi-classe': e.preventDefault(); return biClasse();

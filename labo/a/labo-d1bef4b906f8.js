@@ -34326,7 +34326,7 @@ const LABO = (function () {
   const suiteOnglets = () => { const nv = document.querySelector('#labo nav.tabs'); if (!nv) return; nv.parentElement.classList.toggle('ong-suite', nv.scrollLeft + nv.clientWidth < nv.scrollWidth - 2);
     if (!nv._suite) { nv._suite = 1; nv.addEventListener('scroll', suiteOnglets, { passive: true }); } };
   addEventListener('resize', () => requestAnimationFrame(montrerOnglet)); addEventListener('load', () => setTimeout(montrerOnglet, 50)); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(montrerOnglet, 0));
-  const save = () => { try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) { } try { window.dispatchEvent(new Event('labo-save')); } catch (e) { } };
+  const save = () => { if (window.LABO_FIGE) return; /* connexion en cours (connexion.js) : ne pas écraser la progression de l'élève qui arrive */ try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) { } try { window.dispatchEvent(new Event('labo-save')); } catch (e) { } };
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const niv = n => n + 'ᵉ';
@@ -34336,13 +34336,22 @@ const LABO = (function () {
 
   /* Les flashcards (fichier flashcards.html, version élève) lisent leurs réglages dans 'flashcards.eleve' :
      on leur transmet le niveau et le mode Dys choisis ici, pour que tout le site reste cohérent. */
+  /* Réglages Dys et jour/nuit communs à tout le site (Augustin, 22/12/2026) : l'accueil, les mots, les flashcards et le Laboratoire
+     lisent et écrivent les mêmes clés ('classe.theme', 'labo.dys' et 'flashcards.eleve'.dys). */
+  function reglagesCommuns(suivre) {
+    try {
+      const t = localStorage.getItem('classe.theme'), d = (JSON.parse(localStorage.getItem('flashcards.eleve')) || {}).dys;
+      if (t === 'light' || t === 'dark') S.theme = t;
+      if (suivre ? d !== undefined : d) S.dys = !!d; /* suivre : réglage changé ailleurs pendant que cette page est ouverte */
+    } catch (e) { }
+  }
   function syncFlashcards() {
     try {
       const p = JSON.parse(localStorage.getItem('flashcards.eleve') || '{}') || {};
       p.lv = S.niveau; p.dys = !!S.dys;
       localStorage.setItem('flashcards.eleve', JSON.stringify(p));
       /* même thème jour/nuit dans les flashcards (clé lue par le bouton rond des flashcards) */
-      if (S.theme) localStorage.setItem('flashcards.theme', S.theme);
+      if (S.theme) { localStorage.setItem('flashcards.theme', S.theme); localStorage.setItem('classe.theme', S.theme); }
     } catch (e) { }
   }
   const lienLot = id => '/flashcards/#lot-' + id;
@@ -34401,6 +34410,7 @@ const LABO = (function () {
       const dark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
       r.setAttribute('data-theme', dark ? 'light' : 'dark'); S.theme = dark ? 'light' : 'dark'; save(); syncFlashcards(); iconeTheme();
     });
+    reglagesCommuns();
     if (S.theme) document.documentElement.setAttribute('data-theme', S.theme);
     /* lune en mode jour (passer à la nuit), soleil en mode nuit (passer au jour) */
     const svgT = p => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -34416,6 +34426,10 @@ const LABO = (function () {
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', iconeTheme);
     pleinEcran();
     applyDys();
+    /* réglage changé sur l'accueil dans un autre onglet, ou retour par le bouton « précédent » du navigateur */
+    const suivre = () => { reglagesCommuns(true); if (S.theme) document.documentElement.setAttribute('data-theme', S.theme); iconeTheme(); applyDys(); };
+    addEventListener('storage', e => { if (/(classe\.theme|flashcards\.eleve)$/.test(e.key || '')) suivre(); });
+    addEventListener('pageshow', e => { if (e.persisted) suivre(); });
     entete();
   }
   /* Entête figé (26/11/2026) : sa hauteur (--haut) décale les sommaires figés et les ancres ; « reduit » le compacte sur téléphone une fois la page défilée */
@@ -42475,7 +42489,7 @@ ${n > 1 ? `<p class="small">et ${n - 1}${NB}autre${n - 1 > 1 ? 's' : ''}, dans �
       addEventListener('hashchange', marquer); marquer();
       liens.addEventListener('click', ev => { if (ev.target.closest('a')) { m.hidden = true; document.getElementById('compte-b').setAttribute('aria-expanded', 'false'); } });
       pastille();
-    } else if (document.getElementById('compte-in')) document.getElementById('compte-in').addEventListener('click', () => { try { sessionStorage.removeItem('labo.invite'); } catch (x) { } location.reload(); });
+    } else if (document.getElementById('compte-in')) document.getElementById('compte-in').addEventListener('click', () => { if (window.CONNEXION && window.CONNEXION.possible) return seConnecter(); try { sessionStorage.removeItem('labo.invite'); } catch (x) { } location.reload(); });
   }
 
   /* ---------- onglet « Badges » (labo.js vues.badges) : badges du Laboratoire, trophées des ceintures et badges du Cahier de suivi ----------
@@ -42735,6 +42749,19 @@ ${champ('bl-old', 'Code actuel')}${champ('bl-pin', 'Nouveau code')}${champ('bl-p
     appel('charger', { jeton: compte.jeton }).then(d => { graphie(d); gammes(d); diagOK(d); ceintRefus(d); appliquer(d.etat); pastille('ok'); envoyer(); travail(); setTimeout(verifierBadges, 2500); })
       .catch(err => { if (err.status === 401) deconnexion(true); else pastille('horsligne'); });
   }
+  /* fenêtre de connexion par-dessus le Laboratoire ; la fermer, c'est continuer sans se connecter (jusqu'à la fermeture de l'onglet) */
+  function seConnecter() {
+    let exp = false; try { exp = !!sessionStorage.getItem('labo.expire'); sessionStorage.removeItem('labo.expire'); } catch (e) { }
+    window.CONNEXION.ouvrir({
+      invite: true, message: exp ? 'Ta session a expiré' + NB + ': reconnecte-toi.' : '',
+      ferme: () => { try { sessionStorage.setItem('labo.invite', '1'); } catch (e) { } },
+      apres: prof => {
+        if (prof) { location.href = 'prof.html'; return; }
+        const retour = new URLSearchParams(location.search).get('retour');
+        if (retour && /^\/[a-z0-9/_-]*$/i.test(retour)) location.href = retour; else location.reload();
+      }
+    });
+  }
   function start() {
     if (!API) return LABO.start();
     let invite = false; try { invite = sessionStorage.getItem('labo.invite') === '1'; } catch (e) { }
@@ -42742,6 +42769,8 @@ ${champ('bl-old', 'Code actuel')}${champ('bl-pin', 'Nouveau code')}${champ('bl-p
     let prof = false; try { prof = !compte && !!sessionStorage.getItem('labo.prof'); } catch (e) { }
     if (prof) document.documentElement.classList.add('labo-prof');
     if (compte || invite || prof) return demarrer();
+    /* pas connecté (Augustin, 22/12/2026) : on arrive dans le Laboratoire, avec la fenêtre de connexion du site (connexion.js) par-dessus */
+    if (window.CONNEXION && window.CONNEXION.possible) { demarrer(); return seConnecter(); }
     try { if (/^#fabrique-lien-/.test(location.hash)) sessionStorage.setItem('labo.apres', location.hash); } catch (e) { } /* lien d’activité (fabrique.js) : gardé pendant la connexion */
     const L = lire(KL) || {};
     if (L.dys) document.documentElement.classList.add('dys');

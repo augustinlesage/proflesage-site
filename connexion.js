@@ -2,7 +2,8 @@
    sans partir vers le laboratoire si on n'est pas déjà dans le laboratoire »).
    Même compte, même serveur et mêmes règles que l'écran d'arrivée du Laboratoire (sync.js) : élève (prénom + code secret) ou enseignant.
    Une fois connecté, la page où l'on est se recharge ; on ne change pas de page.
-   Utilisation : window.CONNEXION.ouvrir(), ou un simple lien vers /labo/?retour=… (ouvert ici ; sans JavaScript, il mène au Laboratoire). */
+   Utilisation : window.CONNEXION.ouvrir(), ou un simple lien vers /labo/?retour=… (ouvert ici ; sans JavaScript, il mène au Laboratoire).
+   Dans le Laboratoire, sync.js l'ouvre à l'arrivée d'un visiteur non connecté, avec « Continuer sans me connecter ». */
 (function(){
   "use strict";
   if(window.CONNEXION) return;
@@ -32,13 +33,15 @@
 #cx p.cx-msg.cx-att{color:var(--cx-gris)}
 #cx p.cx-msg:empty{display:none}
 #cx .cx-lien{align-self:flex-start;margin:14px 0 0;padding:0;font:inherit;font-size:.9rem;color:inherit;background:none;border:0;text-decoration:underline;cursor:pointer}
+#cx p.cx-invite{margin-top:16px;font-size:.92rem}
+#cx p.cx-invite .cx-lien{display:inline;margin:0;font-weight:700;font-size:inherit;color:var(--cx-encre)}
 #cx :focus-visible{outline:2px solid var(--cx-encre);outline-offset:2px}
 html.dys #cx,html.dys #cx form,html.dys #cx input{border:2px solid var(--cx-encre)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not(.dys) #cx p.cx-msg:not(.cx-att){color:#ec8f85}}
 :root[data-theme="dark"]:not(.dys) #cx p.cx-msg:not(.cx-att){color:#ec8f85}
 @media (max-width:480px){#cx{padding:18px}#cx form{padding:15px}}`;
 
-  let boite = null, ident = "", code = "";
+  let boite = null, ident = "", code = "", opts = {}, fini = false;
 
   async function appel(action, body, entetes){
     let r;
@@ -60,7 +63,9 @@ html.dys #cx,html.dys #cx form,html.dys #cx input{border:2px solid var(--cx-encr
       '<p>Ton code secret a 4'+NB+'chiffres'+NB+': au départ, c’est ton jour et ton mois de naissance (par exemple <b>0703</b> si tu es né ou née le 7'+NB+'mars), sauf si tu l’as changé. Code oublié'+NB+'? Ton professeur peut le remettre à zéro.</p></form>'+
       '<form data-cx="prof" novalidate><h3>Enseignant</h3>'+
       '<label>Mot de passe enseignant<input name="mdp" type="password" autocomplete="current-password"></label>'+
-      '<p class="cx-msg" role="alert"></p><button class="cx-b" type="submit">Entrer</button></form></div>';
+      '<p class="cx-msg" role="alert"></p><button class="cx-b" type="submit">Entrer</button></form></div>'+
+      (opts.invite ? '<p class="cx-invite"><button type="button" class="cx-lien" data-cx="fermer">Continuer sans me connecter</button> (ta progression restera seulement sur cet ordinateur).</p>' : '');
+    if(opts.message) boite.querySelector(".cx-msg").textContent = opts.message;
     boite.querySelector("input").focus();
   }
   /* première connexion d'un élève sans code : il tape deux fois celui qu'il choisit */
@@ -91,6 +96,7 @@ html.dys #cx,html.dys #cx form,html.dys #cx input{border:2px solid var(--cx-encr
     }
     labo = Object.assign({}, labo, {_compte:id, prenom:d.prenom, theme:L.theme, dys:L.dys});
     if(!labo.niveau){ const m = /([3456])/.exec(d.classe||""); if(m) labo.niveau = m[1]; }
+    window.LABO_FIGE = true; /* dans le Laboratoire : la page encore ouverte n'écrit plus sa progression d'invité par-dessus */
     ecrire("labo", labo);
     ecrire("flashcards.eleve", Object.assign({}, fc, {lv:labo.niveau||fc.lv, dys:L.dys}));
     ecrire("labo.compte", {cl:d.cl, el:d.el, prenom:d.prenom, classe:d.classe, jeton:d.jeton});
@@ -98,6 +104,7 @@ html.dys #cx,html.dys #cx form,html.dys #cx input{border:2px solid var(--cx-encr
     return true;
   }
 
+  const partir = prof => { fini = true; if(opts.apres) opts.apres(prof); else location.reload(); };
   async function envoi(f){
     const m = f.querySelector(".cx-msg"), b = f.querySelector(".cx-b"), quoi = f.dataset.cx;
     const dire = (t, attente) => { m.classList.toggle("cx-att", !!attente); m.textContent = t; };
@@ -115,12 +122,15 @@ html.dys #cx,html.dys #cx form,html.dys #cx input{border:2px solid var(--cx-encr
         const mdp = f.elements.namedItem("mdp").value;
         await appel("prof/classes", {}, {"x-prof":mdp});
         try{ sessionStorage.setItem("labo.prof", mdp); }catch(e){}
-        location.reload();
-      } else if(await connecter(code, quoi==="creer")) location.reload();
+        partir(true);
+      } else if(await connecter(code, quoi==="creer")) partir(false);
     }catch(e){ dire(e.message); b.disabled = false; }
   }
 
-  function ouvrir(){
+  /* o (Laboratoire) : invite = proposer de continuer sans se connecter ; message ; ferme() = fenêtre fermée sans connexion ; apres(prof) = où aller ensuite */
+  function ouvrir(o){
+    if(boite && boite.open) return;
+    opts = o || {};
     if(!boite){
       const s = document.createElement("style"); s.textContent = CSS; document.head.appendChild(s);
       boite = document.createElement("dialog"); boite.id = "cx"; boite.setAttribute("aria-labelledby", "cx-t");
@@ -134,10 +144,9 @@ html.dys #cx,html.dys #cx form,html.dys #cx input{border:2px solid var(--cx-encr
       /* clic à côté de la fenêtre : on ferme (l'appui doit aussi commencer à côté, pour ne pas fermer en sélectionnant du texte) */
       boite.addEventListener("pointerdown", ev=>{ const r = boite.getBoundingClientRect();
         if(ev.target===boite && (ev.clientX<r.left || ev.clientX>r.right || ev.clientY<r.top || ev.clientY>r.bottom)) boite.close(); });
-      boite.addEventListener("close", ()=>{ boite.innerHTML = ""; code = ""; });
+      boite.addEventListener("close", ()=>{ boite.innerHTML = ""; code = ""; if(!fini && opts.ferme) opts.ferme(); });
       boite.addEventListener("keydown", ev=>ev.stopPropagation()); /* pas les raccourcis de la page pendant la saisie */
     }
-    if(boite.open) return;
     boite.showModal(); ecranConnexion();
   }
 
@@ -146,5 +155,5 @@ html.dys #cx,html.dys #cx form,html.dys #cx input{border:2px solid var(--cx-encr
     if(!a || ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
     ev.preventDefault(); ouvrir();
   });
-  window.CONNEXION = {ouvrir};
+  window.CONNEXION = {ouvrir, possible:typeof HTMLDialogElement==="function" && !!HTMLDialogElement.prototype.showModal};
 })();
