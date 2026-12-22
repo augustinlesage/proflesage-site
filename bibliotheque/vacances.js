@@ -48,7 +48,8 @@ function carte(b){
   const infos = [b.g, b.p ? b.p + "\u00a0pages" : ""].filter(Boolean).join(" · ");
   const corps = im + '<div><h5>' + esc(b.t) + '</h5>' + (b.a ? '<p class="vac-a">' + esc(b.a) + '</p>' : "") + '<p class="vac-g">' + esc(infos) + '</p><p class="vac-x">' + esc(b.x) + '</p>'
     + (b.s ? '<p class="vac-s">' + SOURCES[b.s] + '</p>' : "") + '</div>';
-  return b.u ? '<li><a class="vac-l" href="' + ORIG + "/lire/" + esc(b.u.replace("/lire/", "")) + '" title="Voir la fiche dans Lire au collège">' + corps + '</a></li>' : '<li><div class="vac-l">' + corps + '</div></li>';
+  const cl = /^(Bande dessinée|Manga)$/.test(b.g) && !b.u ? "vac-l vac-bd" : "vac-l";
+  return b.u ? '<li><a class="vac-l" href="' + ORIG + "/lire/" + esc(b.u.replace("/lire/", "")) + '" title="Voir la fiche dans Lire au collège">' + corps + '</a></li>' : '<li><div class="' + cl + '">' + corps + '</div></li>';
 }
 
 let base = null;

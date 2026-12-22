@@ -18,7 +18,7 @@
 .vac-rond{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#373e56}
 .vac-ft h4{font-size:1.12rem;line-height:1.3}
 .vac-ft p{color:var(--muted);font-size:.92rem;line-height:1.45}
-.vac-liste{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.vac-liste{list-style:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .vac-liste li{display:grid}
 .vac-l{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink)!important;text-decoration:none}
 a.vac-l:hover{border-color:var(--g)}
@@ -33,5 +33,11 @@ a.vac-l:hover{border-color:var(--g)}
 .vac+.note-bas{margin-top:26px}
 html.dys .vac-l,html.dys .vac-theme{border-width:2px}
 html.dys .vac-seg button[aria-pressed="true"]{border:2px solid var(--ink)}
-/* nombre impair (la bande dessinée est seule sur sa ligne) : la carte prend toute la largeur */
-.vac-liste li:last-child:nth-child(odd){grid-column:1/-1}
+/* trois conseils côte à côte (Augustin, 22/12/2026) : la page prend toute la largeur ; une seule colonne sur téléphone, en dessous de 760 px et en mode Dys */
+.contenu:has([data-vacances]){max-width:none}
+.contenu:has([data-vacances])>p{max-width:72ch}
+.vac{container-type:inline-size}
+@container (min-width:760px){html:not(.dys) .vac-liste{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* la bande dessinée : fond légèrement teinté ; seule sur sa ligne (été), sa carte prend toute la largeur */
+.vac-l.vac-bd{background:color-mix(in srgb,var(--c-ocre,#d9a441) 13%,var(--card));border-color:color-mix(in srgb,var(--c-ocre,#d9a441) 38%,var(--line))}
+.vac-liste li:last-child:nth-child(3n+1){grid-column:1/-1}

@@ -1752,9 +1752,9 @@ function preparerContenu(z){
   const vac = z.querySelector("[data-vacances]");
   if(vac){
     const R = SUR_SITE ? "" : SITE;
-    if(!document.getElementById("vac-css")){ const l = document.createElement("link"); l.id = "vac-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/vacances.css?v=2"; document.head.appendChild(l); }
+    if(!document.getElementById("vac-css")){ const l = document.createElement("link"); l.id = "vac-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/vacances.css?v=3"; document.head.appendChild(l); }
     if(window.VACANCES) window.VACANCES.monter(vac, {annee:ANNEE_AB, classe:(COMPTE||{}).classe});
-    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/vacances.js?v=2"; sc.onload = ()=>{ const b = document.querySelector("[data-vacances]"); if(b && window.VACANCES) window.VACANCES.monter(b, {annee:ANNEE_AB, classe:(COMPTE||{}).classe}); }; document.head.appendChild(sc); }
+    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/vacances.js?v=3"; sc.onload = ()=>{ const b = document.querySelector("[data-vacances]"); if(b && window.VACANCES) window.VACANCES.monter(b, {annee:ANNEE_AB, classe:(COMPTE||{}).classe}); }; document.head.appendChild(sc); }
   }
   remplirVitrines(z);
   SemAB.remplir(z);
