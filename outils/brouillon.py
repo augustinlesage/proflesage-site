@@ -30,6 +30,8 @@ DOSSIERS = r"labo|ma-classe|mots|lire|flashcards|bibliotheque|histoire-du-franca
 
 # /labo/… précédé d'un guillemet, d'une parenthèse, d'un « = » ou d'une accolade (gabarits `${…}/labo`)
 R_CHEMIN = re.compile(r"(?<=[\"'`(=}])/(" + DOSSIERS + r")(?=[/\"'`?#)\s])")
+# lien du plan du site (barre latérale) : « - Laboratoire | Parcours… | /labo/ »
+R_PLAN = re.compile(r"(?<= \| )/(" + DOSSIERS + r")(?=/)")
 # expressions régulières écrites dans le code : /^\/labo\//
 R_REGEX = re.compile(r"(?<=\^)\\/(" + DOSSIERS + r")\\/")
 # lien vers l'accueil : href="/" ou href="/#…"
@@ -45,6 +47,7 @@ def reecrire(texte: str, html: bool, php: bool = False) -> str:
             return m.group(0)
         return PREFIXE + "/" + m.group(1)
     texte = R_CHEMIN.sub(chemin, texte)
+    texte = R_PLAN.sub(PREFIXE + r"/\1", texte)
     texte = R_REGEX.sub(r"\\/brouillon\\/\1\\/", texte)
     texte = R_ACCUEIL.sub(PREFIXE + "/", texte)
     if html and "bandeau-brouillon" not in texte:
