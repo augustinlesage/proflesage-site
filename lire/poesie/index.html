@@ -225,7 +225,7 @@ a.choice span small{display:block;font-weight:500;font-size:15px;color:var(--sag
 .avec-notes.prose .v{margin:0 0 .8em}
 .avec-notes .n{font:14px/1.35 var(--font-text);color:var(--ink-navy);position:relative}
 .avec-notes .n .in{position:absolute;left:0;right:0;top:.3em}
-.avec-notes .n p{position:relative;margin:0 0 8px;padding:7px 11px;background:#fff;border:1.5px solid #e6d9cb;border-radius:12px;box-shadow:0 2px 6px rgba(55,62,86,.08)}
+.avec-notes .n p{font-size:14px;line-height:1.35;position:relative;margin:0 0 8px;padding:7px 11px;background:#fff;border:1.5px solid #e6d9cb;border-radius:12px;box-shadow:0 2px 6px rgba(55,62,86,.08)}
 .avec-notes .n p::before{content:"";position:absolute;left:-7px;top:11px;width:11px;height:11px;background:#fff;border-left:1.5px solid #e6d9cb;border-bottom:1.5px solid #e6d9cb;transform:rotate(45deg)}
 .avec-notes .n sup,.avec-notes .gl sup{font-size:.7em}.poeme.prose p{font-size:19px;margin:0 0 .8em}
 .ou{background:var(--card-soft);border:2px dashed var(--sage);border-radius:var(--radius-panel);padding:14px 18px;margin:14px 0 18px;font-size:16px}
@@ -257,7 +257,7 @@ a.choice span small{display:block;font-weight:500;font-size:15px;color:var(--sag
 .prof-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin:6px 0 10px;font-size:15px}
 .prof-form input{font:15px var(--font-text);padding:7px 12px;border:2px solid var(--ink-navy);border-radius:999px;background:#fff}
 .lire-lien{font-size:15px;margin-top:14px}
-@media (max-width:700px){.poeme{font-size:16px;padding:14px 14px}.poeme.avec-notes{grid-template-columns:1fr}.avec-notes .n p{margin:4px 0 10px 14px}.avec-notes .n p::before{left:16px;top:-7px;transform:rotate(135deg)}.avec-notes .n .in{position:static;transform:none!important}.hero .ill.svg{max-width:200px}}
+@media (max-width:700px){.poeme{font-size:16px;padding:14px 14px}.poeme.avec-notes{grid-template-columns:1fr}.avec-notes .n{font-size:12.5px;line-height:1.35}.avec-notes .n p{display:none;font-size:12.5px;margin:4px 0 10px 0;padding:6px 10px}.avec-notes .n p.ouvert{display:block}.poeme .gl{cursor:pointer}.avec-notes .n p::before{left:var(--px,16px);top:-7px;transform:rotate(135deg)}.avec-notes .n .in{position:static;transform:none!important}.hero .ill.svg{max-width:200px}}
 @media print{.poeme{background:#fff;border:0;padding:0}}
 </style>
 </head>
@@ -425,7 +425,16 @@ function placerNotes(){
   document.querySelectorAll('.avec-notes').forEach(box => {
     box.style.paddingBottom = '';
     const ins = [...box.querySelectorAll('.n .in')];
-    if(!ins.length || getComputedStyle(ins[0]).position !== 'absolute') return;
+    if(!ins.length) return;
+    if(getComputedStyle(ins[0]).position !== 'absolute'){
+      box.querySelectorAll('.n p[data-n]').forEach(pn => {
+        const w = box.querySelector('.gl[data-n="'+pn.dataset.n+'"]'); if(!w){ pn.style.removeProperty('--px'); return; }
+        const a = w.getClientRects()[0] || w.getBoundingClientRect(), r = pn.getBoundingClientRect();
+        const x = Math.min(Math.max(a.left + a.width / 2 - r.left - 6, 12), r.width - 24);
+        pn.style.setProperty('--px', x + 'px');
+      });
+      return;
+    }
     let bas = -1e9;
     ins.forEach(el => { el.style.transform = ''; const r = el.getBoundingClientRect(); const d = Math.max(0, bas + 6 - r.top); if(d) el.style.transform = 'translateY(' + d + 'px)'; bas = r.bottom + d; });
     const depasse = bas - box.getBoundingClientRect().bottom + 18;
@@ -433,6 +442,15 @@ function placerNotes(){
   });
 }
 addEventListener('resize', placerNotes);
+function basculerNote(w){
+  const box = w.closest('.avec-notes'); if(!box) return;
+  const pn = box.querySelector('.n p[data-n="'+w.dataset.n+'"]'); if(!pn) return;
+  const inn = pn.closest('.in'); if(!inn || getComputedStyle(inn).position === 'absolute') return;
+  const o = !pn.classList.contains('ouvert');
+  pn.classList.toggle('ouvert', o); w.setAttribute('aria-expanded', o); placerNotes();
+}
+document.addEventListener('click', e => { const w = e.target.closest('.avec-notes .gl'); if(w) basculerNote(w); });
+document.addEventListener('keydown', e => { if((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.avec-notes .gl')){ e.preventDefault(); basculerNote(e.target); } });
 if(document.fonts) document.fonts.ready.then(placerNotes);
 function poemeHTML(p){
   const gl = p.gl || [], prose = p.f === 'prose';
@@ -448,14 +466,14 @@ function poemeHTML(p){
       const m = h.match(res[k]); if(!m) return;
       used.add(k); num++;
       const at = m.index + m[1].length;
-      h = h.slice(0, at) + '<span class="gl">' + m[2] + '<sup>' + num + '</sup></span>' + h.slice(at + m[2].length);
+      h = h.slice(0, at) + '<span class="gl" data-n="'+num+'" tabindex="0" role="button" aria-expanded="false">' + m[2] + '<sup>' + num + '</sup></span>' + h.slice(at + m[2].length);
       notes.push([num, g]);
     });
     rows.push([h, notes]);
   });
   const rest = gl.map((g, k) => [k, g]).filter(([k]) => !used.has(k));
   if(rest.length){ const r = rows.find(x => x[0].trim()) || rows[0]; r[1] = rest.map(([k, g]) => [++num, g]).concat(r[1]); }
-  const note = n => '<p><sup>'+n[0]+'</sup> <b>'+esc(n[1][0])+'</b>\u202f: '+esc(n[1][1])+'</p>';
+  const note = n => '<p data-n="'+n[0]+'"><sup>'+n[0]+'</sup> <b>'+esc(n[1][0])+'</b>\u202f: '+esc(n[1][1])+'</p>';
   return '<div class="poeme avec-notes' + (prose ? ' prose' : '') + '">' + rows.map(([h, ns]) =>
     (prose ? '<p class="v">'+h+'</p>' : '<div class="v">'+(h || ' ')+'</div>') + '<div class="n">' + (ns.length ? '<div class="in">' + ns.map(note).join('') + '</div>' : '') + '</div>').join('') + '</div>';
 }
