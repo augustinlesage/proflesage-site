@@ -13696,7 +13696,8 @@ window.DIAG_VAR = {
       "r": "Elle s’arrêta quand elle vit le Loup.|Quand elle vit le Loup, elle s’arrêta.",
       "x": "<i>quand</i> introduit une subordonnée."
      }
-    ]
+    ],
+    "ouvert": true
    },
    {
     "kind": "explique",
@@ -13823,7 +13824,8 @@ window.DIAG_VAR = {
       "r": "Écoutez !|Écoute !|Écoutez.|Écoute.",
       "x": "Verbe en <i>-er</i> : <i>écoute</i>, sans <i>-s</i>."
      }
-    ]
+    ],
+    "ouvert": true
    },
    {
     "kind": "explique",
@@ -14076,7 +14078,8 @@ window.DIAG_VAR = {
       "r": "Une fée m’a fait un don.|Une fée me fait un don.",
       "x": "Passé composé : <i>m’a fait</i>."
      }
-    ]
+    ],
+    "ouvert": true
    },
    {
     "kind": "explique",
@@ -15026,7 +15029,8 @@ window.DIAG_VAR = {
       "r": "Il n’a pas ouvert le bec.|Ferme ton bec !|Elle a un bec fin.",
       "x": "Sens familier : la bouche d’une personne."
      }
-    ]
+    ],
+    "ouvert": true
    },
    {
     "kind": "explique",
@@ -15165,7 +15169,8 @@ window.DIAG_VAR = {
       "r": "Vous êtes le meilleur des habitants de ces bois.|Vous êtes le plus beau des animaux de ces bois.",
       "x": "<i>le phénix</i> = le meilleur, le plus beau."
      }
-    ]
+    ],
+    "ouvert": true
    },
    {
     "kind": "explique",
@@ -15572,7 +15577,8 @@ window.DIAG_VAR = {
       "r": "Le lièvre avait une grande vitesse dont il était fier.|Le lièvre avait une grande vitesse, dont il était fier.",
       "x": "<i>dont</i> remplace <i>de cette vitesse</i>."
      }
-    ]
+    ],
+    "ouvert": true
    },
    {
     "kind": "explique",
@@ -15711,7 +15717,8 @@ window.DIAG_VAR = {
       "r": "« Je parie encore », dit la tortue.",
       "x": "Le présent revient : <i>je parie</i>."
      }
-    ]
+    ],
+    "ouvert": true
    },
    {
     "kind": "explique",
@@ -17036,7 +17043,8 @@ window.DIAG_VAR = {
       "r": "Les canards pondirent des histoires.",
       "x": "Les journaux deviennent des canards qui pondent."
      }
-    ]
+    ],
+    "ouvert": true
    },
    {
     "kind": "explique",
@@ -17437,7 +17445,8 @@ window.DIAG_VAR = {
       "r": "Elle pleurait tant, si bien que son mari fut désolé.|Elle pleurait tant si bien que son mari fut désolé.",
       "x": "<i>si bien que</i> introduit une conséquence."
      }
-    ]
+    ],
+    "ouvert": true
    },
    {
     "kind": "explique",
@@ -19183,7 +19192,8 @@ window.DIAG_VAR = {
       "r": "Il faudrait tout de suite que je me l’ampute !|Il faudrait sur-le-champ que je me l’ampute !",
       "x": "Aujourd’hui, on emploie le subjonctif présent : <i>que je l’ampute</i>."
      }
-    ]
+    ],
+    "ouvert": true
    },
    {
     "kind": "explique",
@@ -19725,7 +19735,8 @@ window.DIAG_VAR = {
       "r": "Où allait-il dormir ?",
       "x": "La question reste, mais à l’imparfait et avec <i>il</i>."
      }
-    ]
+    ],
+    "ouvert": true
    },
    {
     "kind": "explique",
@@ -21334,7 +21345,8 @@ window.DIAG_VAR = {
       "r": "Éclairez-moi !|Éclairez-moi.",
       "x": "À l’impératif, <i>me</i> devient <i>moi</i>, après le verbe."
      }
-    ]
+    ],
+    "ouvert": true
    },
    {
     "kind": "explique",
@@ -21877,7 +21889,8 @@ window.DIAG_VAR = {
       "r": "Elle est heureuse.",
       "x": "<i>-eux</i> devient <i>-euse</i> au féminin."
      }
-    ]
+    ],
+    "ouvert": true
    },
    {
     "kind": "explique",
@@ -22271,7 +22284,8 @@ window.DIAG_VAR = {
       "r": "Je partirai.",
       "x": "Futur proche → futur simple."
      }
-    ]
+    ],
+    "ouvert": true
    },
    {
     "kind": "explique",
@@ -22819,7 +22833,8 @@ window.DIAG_VAR = {
       "r": "Elle a une robe, donc elle peut aller au bal.",
       "x": "<i>donc</i> : la conséquence."
      }
-    ]
+    ],
+    "ouvert": true
    },
    {
     "kind": "explique",
@@ -23088,7 +23103,8 @@ window.DIAG_VAR = {
       "r": "Il faut que tu viennes.",
       "x": "Subjonctif de <i>venir</i> : <i>que tu viennes</i>."
      }
-    ]
+    ],
+    "ouvert": true
    },
    {
     "kind": "explique",
@@ -23223,7 +23239,8 @@ window.DIAG_VAR = {
       "r": "Bonjour monsieur, comment allez-vous ?|Bonjour madame, comment allez-vous ?",
       "x": "Avec le principal, on parle de façon soutenue."
      }
-    ]
+    ],
+    "ouvert": true
    },
    {
     "kind": "explique",
@@ -24532,7 +24549,8 @@ window.DIAG_VAR = {
       "r": "Madame Lepic sert le melon. Poil de Carotte n’en mange pas.|Madame Lepic sert le melon, Poil de Carotte n’en mange pas.",
       "x": "Deux idées : un point, ou une virgule entre deux propositions juxtaposées."
      }
-    ]
+    ],
+    "ouvert": true
    },
    {
     "kind": "explique",
@@ -24810,7 +24828,8 @@ window.DIAG_VAR = {
       "r": "L’enfant était innocent ; les apparences le condamnaient.|L’enfant était innocent; les apparences le condamnaient.",
       "x": "Le point-virgule juxtapose deux propositions qui s’opposent."
      }
-    ]
+    ],
+    "ouvert": true
    },
    {
     "kind": "explique",
@@ -24949,7 +24968,8 @@ window.DIAG_VAR = {
       "r": "Madame Lepic regarde Poil de Carotte. Elle lui dit d’aller fermer les poules.|Madame Lepic regarde Poil de Carotte et lui dit d’aller fermer les poules.",
       "x": "dire <b>à</b> quelqu’un : <i>lui</i>."
      }
-    ]
+    ],
+    "ouvert": true
    },
    {
     "kind": "explique",
@@ -25087,7 +25107,8 @@ window.DIAG_VAR = {
       "r": "Le loup parle à l’agneau. Il lui dit : « Tu seras châtié. »|Le loup parle à l’agneau et lui dit : « Tu seras châtié. »",
       "x": "dire <b>à</b> : <i>lui</i>."
      }
-    ]
+    ],
+    "ouvert": true
    },
    {
     "kind": "explique",
@@ -25225,7 +25246,8 @@ window.DIAG_VAR = {
       "r": "Mathilde a perdu la rivière de Jeanne ; Mathilde la remplace en secret.",
       "x": "Quand deux personnages ont le même genre, répéter le nom est parfois le plus clair."
      }
-    ]
+    ],
+    "ouvert": true
    },
    {
     "kind": "explique",
@@ -25358,7 +25380,8 @@ window.DIAG_VAR = {
       "r": "L’enfant refusa d’avouer pendant des heures. Cet entêtement exaspéra les adultes.|L’enfant refusa d’avouer pendant des heures. Cette obstination exaspéra les adultes.|L’enfant refusa d’avouer pendant des heures. Ce refus exaspéra les adultes.|L’enfant refusa d’avouer pendant des heures. Cette résistance exaspéra les adultes.",
       "x": "Le nom choisi dit le point de vue des adultes : <i>entêtement</i>, comme chez Rousseau."
      }
-    ]
+    ],
+    "ouvert": true
    },
    {
     "kind": "explique",
@@ -34483,7 +34506,7 @@ const LABO = (function () {
       }
     }
     /* gamme d’écriture que le professeur demande de reprendre (17/12/2026) : en tête de « Ma suite » */
-    if (P2 && P2.gammesAReprendre) P2.gammesAReprendre().slice(0, 3).reverse().forEach(g => steps.unshift(['todo', 'Gamme à reprendre' + NB + ': ' + g.titre, `Le mot de ton professeur${g.d ? ' du ' + g.d : ''} · ${g.parcours}`, `#etape-${g.pid}-${g.i}`]));
+    if (P2 && P2.gammesAReprendre) P2.gammesAReprendre().slice(0, 3).reverse().forEach(g => steps.unshift(['todo', (g.defi ? 'Défi à reprendre' : 'Gamme à reprendre') + NB + ': ' + g.titre, `Le mot de ton professeur${g.d ? ' du ' + g.d : ''} · ${g.parcours}`, `#etape-${g.pid}-${g.i}`]));
     const C = window.CEINT;
     if (C) {
       const nx = C.prochaine(S.niveau);
@@ -35525,9 +35548,14 @@ const LABO = (function () {
   const gammeRenvoyee = (pid, s) => { const m = motGamme(pid, s), x = (P.textes || {})[pid + ':' + s.id + ':w0-0'];
     if (!m || !x || !x.ts) return false; const t = m.ts ? Date.parse(m.ts) : m.d ? Date.parse(m.d.split('/').reverse().join('-') + 'T23:59:59') : NaN; return !isNaN(t) && Date.parse(x.ts) > t; };
   const gammeAReprendre = (pid, s) => { const m = motGamme(pid, s); return !!(s.gamme && m && m.r && !gammeOK(pid, s) && !gammeRenvoyee(pid, s)); };
+  /* écrit d'un défi que le professeur demande de reprendre (22/12/2026) : même règle, clé du texte « pid:étape:dN-0 » */
+  const ecritRenvoye = (m, x) => { if (!m || !x || !x.ts) return false; const t = m.ts ? Date.parse(m.ts) : m.d ? Date.parse(m.d.split('/').reverse().join('-') + 'T23:59:59') : NaN; return !isNaN(t) && Date.parse(x.ts) > t; };
   function gammesAReprendre() {
-    const L = [];
-    Object.keys(NP).forEach(pid => { if (NP[pid].enPreparation) return; flat(pid).forEach((x, i) => { if (x && x.s && gammeAReprendre(pid, x.s)) L.push({ pid, i, id: pid + ':' + x.s.id + ':w0', titre: String(x.s.titre || '').replace(/<[^>]+>/g, ''), parcours: NP[pid].titre, d: motGamme(pid, x.s).d || '' }); }); });
+    const L = [], GM = window.LABO_GAMMES_MOT || {};
+    Object.keys(NP).forEach(pid => { if (NP[pid].enPreparation) return; flat(pid).forEach((x, i) => { if (!x || !x.s) return; const titre = String(x.s.titre || '').replace(/<[^>]+>/g, '');
+      if (gammeAReprendre(pid, x.s)) L.push({ pid, i, id: pid + ':' + x.s.id + ':w0', titre, parcours: NP[pid].titre, d: motGamme(pid, x.s).d || '' });
+      (x.s.defi || []).forEach((e, xi) => { if (e.kind !== 'explique' || !e.libre) return; const id = pid + ':' + x.s.id + ':d' + xi + '-0', m = GM[id];
+        if (m && m.r && !ecritRenvoye(m, (P.textes || {})[id])) L.push({ pid, i, id, titre, parcours: NP[pid].titre, d: m.d || '', defi: true }); }); }); });
     return L;
   }
   const PLUME = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></svg>`;
@@ -35556,6 +35584,9 @@ const LABO = (function () {
     let items = '';
     if (e.kind === 'choice') items = e.items.map((x, ii) => it(ii, `<span>${fmt(x[0])}</span></p><div class="opts">${(x[3] || e.options).map(o => `<button type="button" class="opt" data-x="choix" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><div class="fb" hidden></div>`)).join('');
     else if (e.kind === 'input') items = e.items.map((x, ii) => { const parts = x[0].split('___'), w = Math.max(10, x[1].split('|')[0].length + 3); return it(ii, `<span>${fmt(parts[0])}<input class="blank" style="width:${w}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Réponse ${ii + 1}">${fmt(parts[1] || '')}</span><span class="acts q-acts"><button type="button" class="btn small" data-x="verif">Vérifier</button></span></p><div class="fb" hidden></div>`); }).join('');
+    else if (e.kind === 'transformer' && t === 'defi' && e.ouvert) items = e.items.map((x, ii) => { const tx = (P.textes || {})[exCle(id + '-' + ii)];
+      if (!tx) return it(ii, `<span>${fmt(x.p)}</span></p><div class="ligne-rep"><input class="blank long" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Phrase transformée ${ii + 1}"><div class="row acts"><button type="button" class="btn small" data-x="verif">Vérifier</button></div></div><div class="fb" hidden></div>`);
+      return it(ii, `<span>${fmt(x.p)}</span></p><div class="ligne-rep"><input class="blank long" disabled value="${esc(tx.t)}" aria-label="Phrase transformée ${ii + 1}"></div>${rwEtatHTML(id + '-' + ii)}<div class="fb" hidden></div>`); }).join('');
     else if (e.kind === 'transformer') items = e.items.map((x, ii) => it(ii, `<span>${fmt(x.p)}</span></p><div class="ligne-rep"><input class="blank long" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Phrase transformée ${ii + 1}"><div class="row acts"><button type="button" class="btn small" data-x="verif">Vérifier</button></div></div><div class="fb" hidden></div>`)).join('');
     else if (e.kind === 'cadre') items = e.items.map((x, ii) => it(ii, `<span class="grps">${grp(x.p.split(' / '), ii)}</span></p><p class="essai" aria-live="polite"></p><div class="row acts"><button type="button" class="btn small" data-x="cadre-ok" disabled>Valider cette phrase</button></div><div class="fb" hidden></div>`)).join('');
     /* relier (Augustin, 09/12/2026) : phrases à gauche, étiquettes à droite, un trait pour chaque lien ; même correction que etiqueter */
@@ -35672,15 +35703,35 @@ const LABO = (function () {
       <div class="row acts"><button type="button" class="btn small" data-x="ex-ok" disabled>Valider mon explication</button></div><div class="fb" hidden></div>`;
   }
   const exCle = k => T.pid + ':' + T.s.id + ':' + k;
+  const critTout = (item, x) => { const L = [...item.querySelectorAll('[data-x="ex-crit"]')]; return L.length >= (x.crit || []).length && L.every(c => c.checked); };
   /* critères de relecture (09/12/2026, Augustin : « montrer ce que l'élève a coché et me permettre de cocher ou décocher, il voit mon retour sur sa liste ») :
      cases de l'élève gardées dans P.textes[clé].c ; avis du professeur dans LABO_GAMMES_MOT["pid:étape:w0"].k (cases qu'il valide) */
   function critHTML(x, k, deja) {
-    const C = deja && Array.isArray(deja.c) ? deja.c : [], gm = x.gamme ? (window.LABO_GAMMES_MOT || {})[T.pid + ':' + T.s.id + ':' + String(k).replace(/-\d+$/, '')] : null, K = gm && Array.isArray(gm.k) ? gm.k : null;
+    const C = deja && Array.isArray(deja.c) ? deja.c : [], gm = x.gamme ? (window.LABO_GAMMES_MOT || {})[T.pid + ':' + T.s.id + ':' + String(k).replace(/-\d+$/, '')] : /^d\d+-\d+$/.test(k) ? (window.LABO_GAMMES_MOT || {})[exCle(k)] : null, K = gm && Array.isArray(gm.k) ? gm.k : null;
     return (x.crit || []).map((c, i) => `<label class="ex-c"><input type="checkbox" data-x="ex-crit" data-i="${i}"${C.includes(i) ? ' checked' : ''}> ${K && !K.includes(i) ? `<span class="ex-c-ko" title="À revoir, selon ton professeur">${nb(c)}<span class="sr-only"> (à revoir, selon ton professeur)</span></span>` : `<span>${nb(c)}</span>`}${K && K.includes(i) ? '<span class="ex-c-ok" role="img" aria-label="Validé par ton professeur" title="Validé par ton professeur"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' : ''}</label>`).join('');
   }
+  /* retour du professeur sur un écrit de défi (22/12/2026) : lu, mot, correction en mode révision, piège proposé à la classe, à reprendre */
+  /* réécriture ouverte que l'élève dit juste (22/12/2026) : en attente, puis « juste » ou « pas juste » selon le professeur, et son mot */
+  function rwEtatHTML(k) {
+    const m = (window.LABO_GAMMES_MOT || {})[exCle(k)] || {};
+    const v = m.v == null ? `<p class="small"><b>Envoyée à ton professeur.</b> Il va vérifier si ta réponse est juste aussi.</p>` : +m.v ? `<p class="small"><b>Ton professeur a vérifié${NB}: ta réponse est juste aussi.</b></p>` : `<p class="small"><b>Ton professeur a vérifié${NB}: ta réponse n’est pas juste.</b> Relis les réponses possibles et l’explication.</p>`;
+    return `<div class="gamme-mot rw-etat${m.v === 0 ? ' reprendre' : ''}">${v}${m.t ? `<p><b>Le mot de ton professeur</b>${m.d ? ` <span class="small muted">(${esc(m.d)})</span>` : ''}</p><p class="gamme-mot-t">${esc(m.t)}</p>` : ''}</div>`;
+  }
+  function profEcritHTML(k) {
+    const m = (window.LABO_GAMMES_MOT || {})[exCle(k)], tx = (P.textes || {})[exCle(k)];
+    if (!m || !tx) return '';
+    const corr = m.c ? `<p><b>Ton texte corrigé par ton professeur</b></p><p class="gamme-mot-t rv">${typeof LABO_TDB !== 'undefined' && LABO_TDB.diffHTML ? LABO_TDB.diffHTML(m.o || '', m.c) : esc(m.c)}</p><p class="small muted"><del class="rv-del">Barré en rouge</del>${NB}: ce qu’il a enlevé. <ins class="rv-ins">En rouge</ins>${NB}: ce qu’il a ajouté.</p>` : '';
+    const rep = m.r && !ecritRenvoye(m, tx);
+    const h = (m.t || m.r ? `<p><b>Le mot de ton professeur</b>${m.d ? ` <span class="small muted">(${esc(m.d)})</span>` : ''}</p>` : '') + (m.t ? `<p class="gamme-mot-t">${esc(m.t)}</p>` : '') + corr
+      + (m.p ? `<p class="small"><b>Ton professeur a choisi ton piège pour la classe.</b></p>` : '')
+      + (m.r ? (rep ? `<p class="small"><b>Reprends ton texte</b> en tenant compte de ce mot${NB}: clique sur «${NB}Modifier${NB}», corrige, puis renvoie-le.</p>` : `<p class="small"><b>Texte renvoyé.</b> Ton professeur va le relire.</p>`) : '')
+      + (!h0(m) && m.l ? `<p class="small">Ton professeur a lu ton texte le ${esc(m.l)}.</p>` : m.l && !m.r ? `<p class="small muted">Lu le ${esc(m.l)}.</p>` : '');
+    return h ? `<div class="gamme-mot ex-prof${rep ? ' reprendre' : ''}">${h}</div>` : '';
+  }
+  const h0 = m => !!(m.t || m.r || m.c || m.p);
   function exLibreHTML(x, t, k) {
     const deja = (P.textes || {})[exCle(k)];
-    return `<span>${fmt(x.p)}</span></p>${x.q ? `<p class="ex-qq">${nb(x.q)}</p>` : ''}
+    return `<span>${fmt(x.p)}</span></p>${x.q ? `<p class="ex-qq">${nb(x.q)}</p>` : ''}${t === 'defi' ? `<div class="ex-prof-z">${profEcritHTML(k)}</div>` : ''}
       <div class="ex-zone"><textarea class="ex-txt" maxlength="500" rows="4" placeholder="${esc(x.amorce || 'J’ai essayé de… La phrase… Donc…')}" aria-label="${x.gamme ? 'Ma production' : 'Mon explication'}"${deja ? ' disabled' : ''}>${deja ? esc(deja.t) : ''}</textarea><span class="small muted ex-cpt" aria-live="polite">${deja ? 'Envoyé le ' + esc(deja.d) : '0 / 500'}</span></div>
       ${x.crochets ? `<div class="row ex-outils"><span class="small muted">Sélectionne un groupe de mots, puis clique sur</span><button type="button" class="btn ghost small" data-x="ex-cr"${deja ? ' disabled' : ''}>[ ] Mettre entre crochets</button></div>` : ''}
       <div class="row acts">${deja ? `<button type="button" class="btn ghost small" data-x="ex-modif">Modifier</button>` : `<button type="button" class="btn small" data-x="ex-env">Envoyer à mon professeur</button>`}</div>
@@ -35702,7 +35753,9 @@ const LABO = (function () {
     return `<span class="phr">${phr}</span></p>${x.trous.map((tr, j) => `<div class="trou-l" data-j="${j}"><span class="trou-n">Trou ${j + 1}</span><button type="button" class="btn ghost small" data-x="essai-t" data-j="${j}" data-i="0">Essayer avec <i>${esc([].concat(tr.essais || tr.essai)[0])}</i></button><div class="opts">${tr.o.map(o => `<button type="button" class="opt" data-x="choix-t" data-j="${j}" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div></div>`).join('')}<p class="essai" aria-live="polite"></p><div class="fb" hidden></div>`;
   }
   /* avis du professeur arrivé pendant que l'élève est sur l'étape : on met à jour la liste sans recharger la page (sync.js) */
-  window.LABO_CRIT_MAJ = () => { if (!T) return; document.querySelectorAll('#vue .item[data-t="gamme"]').forEach(el => { const z = el.querySelector('.ex-auto'), r = trouve(el); if (z && r && r.x) { const h = z.querySelector('p'); z.innerHTML = (h ? h.outerHTML : '') + critHTML(r.x, r.k, (P.textes || {})[exCle(r.k)]); } }); };
+  window.LABO_CRIT_MAJ = () => { if (!T) return; document.querySelectorAll('#vue .item[data-t="gamme"], #vue .item[data-t="defi"]').forEach(el => { const z = el.querySelector('.ex-auto'), r = trouve(el); if (z && r && r.x) { const h = z.querySelector('p'); z.innerHTML = (h ? h.outerHTML : '') + critHTML(r.x, r.k, (P.textes || {})[exCle(r.k)]); }
+    const pz = el.querySelector('.ex-prof-z'); if (pz && r) pz.innerHTML = profEcritHTML(r.k);
+    const rz = el.querySelector('.rw-etat'); if (rz && r) rz.outerHTML = rwEtatHTML(r.k); }); };
   function trouve(el) {
     const [id, ii] = el.dataset.k.split('-'); const t = el.dataset.t;
     let e;
@@ -36071,8 +36124,19 @@ const LABO = (function () {
       if (!inp.value.trim()) { inp.focus(); return; }
       const ok = rep.some(y => norm(y) === norm(inp.value));
       if (ok) { inp.classList.add('ok'); inp.disabled = true; item.querySelector('.acts').innerHTML = ''; const deux = item.dataset.aide === '1'; if (deux) aide(t, item); fb(item, true, `<strong>${deux ? 'Juste, avec l’aide.' : 'Juste.'}</strong> ${expl || ''}`); noter(t, k, true); }
+      /* réécriture ouverte (Augustin, 22/12/2026) : la liste ne prévoit pas toutes les réponses justes ; l'élève compare avec les réponses possibles,
+         puis dit « J'avais une réponse juste aussi » (envoyée au professeur, qui vérifie) ou « Je me suis trompé » (alors seulement l'erreur compte) */
+      else if (t === 'defi' && e.ouvert && !Array.isArray(x)) { inp.classList.add('ko'); inp.disabled = true;
+        item.querySelector('.acts').innerHTML = `<button type="button" class="btn small" data-x="rw-juste">J’avais une réponse juste aussi</button><button type="button" class="btn ghost small" data-x="rw-faux">Je me suis trompé</button><button type="button" class="btn ghost small" data-x="rw-corr">Corriger ma réponse</button>`;
+        fb(item, false, `<strong>Ta réponse n’est pas dans les réponses prévues.</strong> Ici, plusieurs réponses peuvent être justes. Compare avec ${rep.length > 1 ? 'les réponses possibles' : 'la réponse possible'}${NB}: ${rep.map(y => '<i>' + esc(y) + '</i>').join(' / ')}${/[.!?…»]$/.test(rep[rep.length - 1]) ? '' : '.'} ${expl || ''}`); }
       else { inp.classList.add('ko'); item.dataset.aide = '1'; noter(t, k, false, err, Array.isArray(x) ? x[0] : x.p); item.querySelector('.acts').innerHTML = `<button type="button" class="btn small" data-x="verif">Vérifier à nouveau</button><button type="button" class="btn ghost small" data-x="voir">Voir la réponse</button>`; fb(item, false, `<strong>Pas encore.</strong> ${methode(err)}Corrige puis vérifie à nouveau, ou affiche la réponse.`); }
     }
+    if (a === 'rw-corr') { const inp = item.querySelector('.blank'); inp.disabled = false; inp.classList.remove('ko'); item.querySelector('.fb').hidden = true; item.querySelector('.acts').innerHTML = `<button type="button" class="btn small" data-x="verif">Vérifier à nouveau</button>`; inp.focus(); return; }
+    if (a === 'rw-faux') { item.querySelector('.acts').innerHTML = ''; noter(t, k, false, err, x.p); fb(item, false, `<strong>D’accord.</strong> ${x.r.split('|').length > 1 ? 'Réponses possibles' : 'Réponse'}${NB}: ${x.r.split('|').map(y => '<i>' + esc(y) + '</i>').join(' / ')}${/[.!?…»]$/.test(x.r) ? '' : '.'} ${x.x || ''}`); return; }
+    if (a === 'rw-juste') { const inp = item.querySelector('.blank'), txt = inp.value.replace(/\s+/g, ' ').trim().slice(0, 500);
+      P.textes = P.textes || {}; P.textes[exCle(k)] = { t: txt, d: today(), q: plain(x.p).slice(0, 140), ts: new Date().toISOString() }; save();
+      inp.classList.remove('ko'); item.querySelector('.acts').innerHTML = ''; item.querySelector('.fb').hidden = true; noter(t, k, true);
+      item.querySelector('.ligne-rep').insertAdjacentHTML('afterend', rwEtatHTML(k)); return; }
     if (a === 'voir') {
       const inp = item.querySelector('.blank'), rep = (Array.isArray(x) ? x[1] : x.r).split('|');
       inp.value = rep[0]; inp.disabled = true; item.querySelector('.acts').innerHTML = '';
@@ -36234,11 +36298,17 @@ const LABO = (function () {
       ta.disabled = true; item.querySelectorAll('[data-x="ex-cr"]').forEach(c => { c.disabled = true; }); item.querySelector('.ex-cpt').textContent = 'Envoyé le ' + today();
       const envB = item.querySelector('[data-x="ex-env"]'); if (envB) envB.outerHTML = '<button type="button" class="btn ghost small" data-x="ex-modif">Modifier</button>';
       item.querySelector('.ex-auto').hidden = false;
+      /* défi (Augustin, 22/12/2026) : l'envoi ne suffit pas, le défi compte quand l'élève a coché tous les points de sa relecture ; l'exemple vient alors */
+      if (!x.gamme && (x.crit || []).length) { const tout = critTout(item, x); if (tout) { fb(item, true, `<strong>Envoyé.</strong> Ton professeur lira ton texte. Compare avec un exemple${NB}: ${x.x || ''}`); noter(t, k, true); }
+        else fb(item, true, `<strong>Envoyé.</strong> Ton professeur lira ton texte. Maintenant, relis-le avec la liste ci-dessus${NB}: coche chaque point quand tu l’as vérifié dans ton texte. Le défi comptera quand tout sera coché.`);
+        return; }
       if (ia) fb(item, true, `<strong>Envoyé.</strong> Ton professeur lira ta production. Relis-la avec la liste ci-dessus.`);
       else fb(item, true, x.gamme ? `<strong>Envoyé.</strong> Ton professeur lira ta production. Relis-la avec la liste ci-dessus. Un exemple${NB}: ${x.x || ''}` : `<strong>Envoyé.</strong> Ton professeur lira ton explication. Relis-la avec la liste ci-dessus, puis compare${NB}: ${x.x || ''}`);
       noter(t, k, true);
     }
-    if (a === 'ex-crit') { const tx = (P.textes || {})[exCle(k)]; if (!tx) return; tx.c = [...item.querySelectorAll('[data-x="ex-crit"]')].filter(c => c.checked).map(c => +c.dataset.i); save(); return; }
+    if (a === 'ex-crit') { const tx = (P.textes || {})[exCle(k)]; if (!tx) return; tx.c = [...item.querySelectorAll('[data-x="ex-crit"]')].filter(c => c.checked).map(c => +c.dataset.i); save();
+      if (t === 'defi' && !x.gamme && critTout(item, x) && T[t] && T[t].seen[k] === undefined) { fb(item, true, `<strong>Relecture faite.</strong> Le défi compte. Compare avec un exemple${NB}: ${x.x || ''}`); noter(t, k, true); }
+      return; }
     if (a === 'ex-modif') { const ta = item.querySelector('.ex-txt'); ta.disabled = false; item.querySelectorAll('[data-x="ex-cr"]').forEach(c => { c.disabled = false; }); ta.focus(); b.outerHTML = '<button type="button" class="btn small" data-x="ex-env">Envoyer à mon professeur</button>'; }
     /* ----- lot C : manipulation pas à pas (bases) ----- */
     if (a === 'g-essai') { const ess = x.essais, i = +b.dataset.i || 0; item.querySelector('.essai').innerHTML = 'Essai' + NB + ': <i>' + nb(ess[i][1]) + '</i>'; if (ess.length > 1) { const n = (i + 1) % ess.length; b.dataset.i = n; b.innerHTML = essLib(ess[n]); } }
@@ -40165,10 +40235,18 @@ const LABO_TDB = (function () {
     /* une gamme « à reprendre » sort de « à valider » tant que l'élève ne l'a pas renvoyée (Augustin, 09/12/2026) */
     gammes.forEach(g => { g.rep = aReprendre(g); });
     const gammesAV = gammes.filter(g => !g.valide && !g.rep);
+    /* écrits des défis (22/12/2026) : « Piéger un camarade », « Corriger une copie », « J'explique par écrit » (à lire),
+       et réécritures ouvertes que l'élève dit justes (à vérifier) ; dernier envoi de chaque écrit */
+    const DX = {};
+    for (const e of J) { const di = e.t === 'explique' && defiId(e.id); if (di) DX[di] = e; }
+    const defis = Object.values(DX).map(e => { const r = defiRef(e.id), mot = GMOT[e.id] || null;
+      const g = { id: e.id, defi: true, k: r ? r.k : 'libre', txt: e.txt || '', q: e.q || '', ts: e.ts, mot, c: Array.isArray((TX[e.id] || {}).c) ? TX[e.id].c : [], lu: mot && mot.l || null, piege: !!(mot && mot.p), v: mot && mot.v != null ? +mot.v : null };
+      g.rep = aReprendre(g); return g; });
+    const defisAL = defis.filter(g => !g.rep && (g.k === 'rw' ? g.v == null : !g.lu));
     if (aValider.length) V.push([0, 'award', `${aValider.length} ceinture${aValider.length > 1 ? 's' : ''} à valider`, (aValider.length > 1 ? 'la dernière ' : '') + leD(aValider.map(c => deFr(c.s.date)).filter(Boolean).sort((a, b) => b - a)[0])]);
     V.sort((a, b) => b[0] - a[0]);
     return { chrono, x, J, series, valides, reussite, tendance, derniere, tempsTotal, tempsParcours, tempsCeintures, temps7, series7, jours: jours.size, tempsJour, lots, doms, testDoms, tests, test,
-      ceintures, hautes, etapes, exercices, lecons, badges: B, k, V, aValider, gammes, gammesAV };
+      ceintures, hautes, etapes, exercices, lecons, badges: B, k, V, aValider, gammes, gammesAV, defis, defisAL };
   }
 
   /* ---------- petits éléments graphiques ---------- */
@@ -40311,12 +40389,16 @@ ${seuls.length ? `<ul class="tb-envois">${seuls.map(([id, f]) => `<li><span><b>$
   /* nom de l'étape d'une gamme ou d'une explication (pid:étape:…) */
   /* gamme d'écriture : le texte est rangé sous « pid:étape:w0-0 », la validation et le mot sous « pid:étape:w0 » (09/12/2026) */
   const gammeId = id => { const m = /^(.+:w\d+)(?:-\d+)?$/.exec(id || ''); return m ? m[1] : ''; };
+  /* écrit d'un défi : clé du texte « pid:étape:dN-M » (N = défi de l'étape, M = item) ; consigne dans LABO_BILANS_REF.dm["pid:étape:dN"] (22/12/2026) */
+  const defiId = id => /^[^:]+:[^:]+:d\d+-\d+$/.test(id || '') ? id : '';
+  const defiRef = id => { const m = /^(.+:d\d+)-(\d+)$/.exec(id || ''), d = m && (((window.LABO_BILANS_REF || {}).dm) || {})[m[1]]; if (!d) return null; return d.k === 'rw' ? Object.assign({}, d, { it: (d.items || [])[+m[2]] || null }) : d; };
   /* référentiel d'un parcours : LABO_BILANS_REF dans l'espace professeur, sinon (espace élève, « Mon historique ») les données NPARC du Laboratoire (10/12/2026 : jamais de code d'étape montré) */
   const refParc = pid => { const r = ((window.LABO_BILANS_REF || {}).p || {})[pid]; if (r) return r; const n = (window.NPARC || {})[pid]; if (!n) return null;
     return { t: n.titre || '', s: (n.modules || []).flatMap(m => (m.steps || []).map(st => ({ id: st.id, t: st.titre || '' }))) }; };
   const etapeNom = id => { const m = /^([^:]+):([^:]+)/.exec(id || ''), p = (m && refParc(m[1])) || {}, s = (p.s || []).find(y => y.id === (m && m[2])); return s && s.t ? s.t : (m ? 'une étape' : id); };
   /* nom du parcours d'une clé « pid:étape » ou « pid » (« Parcours 6ᵉ », « Socle du cycle 3 ») ; vide si inconnu */
   const parcoursNom = id => { const p = refParc(String(id || '').split(':')[0]); return p ? p.t : ''; };
+  const plainT = s => String(s || '').replace(/<[^>]+>/g, '');
   const escI = s => esc(s).replace(/&lt;(\/?)i&gt;/g, '<$1i>');
   const etapeNomH = id => esc(etapeNom(id)).replace(/&lt;(\/?)i&gt;/g, '<$1i>');
   /* Une gamme d'écriture à lire, valider, annoter ou faire reprendre (Augustin, 08/12/2026 : « quand je reçois une gamme,
@@ -40400,6 +40482,55 @@ ${m && (m.t || m.r) ? `<p class="tb-g-mot"><b>Ton mot${m.d ? ' du ' + esc(m.d) :
 <label class="tb-g-rep"><input type="checkbox"${m && m.r ? ' checked' : ''}> Lui demander de reprendre sa gamme</label>
 <div class="row"><button class="btn small" type="button" data-x="mot-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Envoyer le mot</button>${m ? `<button class="btn ghost small" type="button" data-x="mot-gamme" data-effacer="1" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Effacer le mot</button>` : ''}</div></div></li>`;
   }
+  /* Un écrit de défi à lire (Augustin, 22/12/2026 : « tout » — défis écrits dans À faire, avec le même bloc que les gammes, sans plume ni bonus) :
+     « Marquer comme lu », correction en mode révision, mot à l'élève, « à reprendre », et pour un piège « Proposer à la classe ».
+     Réécriture ouverte que l'élève dit juste : réponses prévues, sa réponse, « Juste » ou « Pas juste ». */
+  function defiEtat(g) {
+    if (g.rep) return '<span class="tb-g-etat rep">À reprendre</span>';
+    if (g.k === 'rw') return g.v == null ? '<span class="tb-g-etat av">À vérifier</span>' : g.v ? '<span class="tb-g-etat ok">Juste</span>' : '<span class="tb-g-etat rep">Pas juste</span>';
+    return (g.lu ? `<span class="tb-g-etat ok">Lu le ${esc(g.lu)}</span>` : '<span class="tb-g-etat av">À lire</span>') + (g.piege ? ' <span class="tb-g-etat piege">Proposé à la classe</span>' : '');
+  }
+  function defiHTML(e, g, avecNom) {
+    const m = g.mot, r = defiRef(g.id), d = `data-el="${esc(e.id)}" data-g="${esc(g.id)}"`;
+    const corrOK = !!(m && m.c && (m.o || '') === (g.txt || ''));
+    const tete = `<div class="tb-g-h">${avecNom === false ? '' : `<a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · `}${etapeNomH(g.id)} <span class="small muted">· ${r && r.t ? esc(r.t) + ' · ' : 'Défi · '}${g.ts ? quand(new Date(g.ts)) : ''}</span> ${defiEtat(g)}</div>`;
+    const motH = m && (m.t || m.r) ? `<p class="tb-g-mot"><b>Ton mot${m.d ? ' du ' + esc(m.d) : ''}${NB}:</b> ${esc(m.t || '')}${m.r ? ' <span class="small muted">(à reprendre)</span>' : ''}</p>` : '';
+    const form = `<div class="tb-g-form" hidden><label class="field">Ton mot à l’élève <span class="small muted">(il le lit sous son défi)</span><textarea rows="3" maxlength="1000">${esc((m && m.t) || '')}</textarea></label>
+<label class="tb-g-rep"><input type="checkbox"${m && m.r ? ' checked' : ''}> Lui demander de reprendre son texte</label>
+<div class="row"><button class="btn small" type="button" data-x="mot-gamme" ${d}>Envoyer le mot</button>${m && (m.t || m.r) ? `<button class="btn ghost small" type="button" data-x="mot-gamme" data-effacer="1" ${d}>Effacer le mot</button>` : ''}</div></div>`;
+    if (g.k === 'rw') {
+      const it = r && r.it;
+      return `<li class="tb-gamme tb-defi" ${d}>${tete}
+<div class="tb-g-cons"><p>${r ? `<b>${esc(r.t)}.</b> ${r.p}` : ''}${it ? ` <b>${it.p}</b>` : ''}</p>${it ? `<p class="small">Réponses prévues${NB}: ${it.r.split('|').map(x => `<i>${esc(x)}</i>`).join(' · ')}</p>` : ''}</div>
+<p class="small muted">L’élève dit que sa réponse est juste aussi${NB}:</p><div class="tb-g-txt">${esc(g.txt) || '<i class="muted">(vide)</i>'}</div>${motH}
+<div class="row tb-g-b"><button class="btn${g.v === 1 ? '' : ' ghost'} small" type="button" data-x="ecrit-etat" data-champ="v" data-val="${g.v === 1 ? '' : '1'}" ${d}>${g.v === 1 ? 'Juste (annuler)' : 'Juste'}</button><button class="btn${g.v === 0 ? '' : ' ghost'} small" type="button" data-x="ecrit-etat" data-champ="v" data-val="${g.v === 0 ? '' : '0'}" ${d}>${g.v === 0 ? 'Pas juste (annuler)' : 'Pas juste'}</button><button class="btn ghost small" type="button" data-x="gamme-mot-ouvrir">${m && m.t ? 'Modifier mon mot' : 'Écrire un mot à l’élève'}</button></div>
+${form}</li>`;
+    }
+    const cons = r ? `<div class="tb-g-cons"><p>${r.t ? `<b>${esc(r.t)}.</b> ` : ''}${r.p}${r.q ? ` <b>${r.q}</b>` : ''}</p>${r.crit && r.crit.length ? critProf(g, r.crit) : ''}${r.x ? `<details class="tb-g-crit"><summary class="small muted">Exemple de réponse montré à l’élève</summary><p class="small">${r.x}</p></details>` : ''}</div>` : (g.q ? `<p class="small muted tb-g-q">${esc(g.q)}</p>` : '');
+    return `<li class="tb-gamme tb-defi" ${d}>${tete}
+${cons}${corrOK ? `<div class="tb-g-txt rv">${diffHTML(m.o, m.c)}</div><p class="tb-g-rvl">Ta correction ${RV_LEG}</p>` : `<div class="tb-g-txt">${esc(g.txt) || '<i class="muted">(texte vide)</i>'}</div>${m && m.c ? '<p class="small muted">L’élève a renvoyé son texte après ta correction : elle porte sur la version précédente.</p>' : ''}`}
+${motH}
+<div class="row tb-g-b"><button class="btn${g.lu ? ' ghost' : ''} small" type="button" data-x="ecrit-etat" data-champ="l" data-val="${g.lu ? '' : '1'}" ${d}>${g.lu ? 'Remettre à lire' : 'Marquer comme lu'}</button>${r && r.piege ? `<button class="btn ghost small" type="button" data-x="ecrit-etat" data-champ="p" data-val="${g.piege ? '' : '1'}" ${d}>${g.piege ? 'Retirer des pièges de la classe' : 'Proposer à la classe'}</button>` : ''}<button class="btn ghost small" type="button" data-x="corr-ouvrir">${corrOK ? 'Modifier ma correction' : 'Corriger le texte'}</button><button class="btn ghost small" type="button" data-x="gamme-mot-ouvrir">${m && m.t ? 'Modifier mon mot' : 'Écrire un mot à l’élève'}</button></div>
+<div class="tb-g-corr" hidden><label class="field">Corrige directement le texte de l’élève <span class="small muted">(il verra tes changements en rouge)</span><textarea rows="4" maxlength="1000" data-orig="${esc(g.txt || '')}">${esc(corrOK ? m.c : g.txt || '')}</textarea></label>
+<p class="small muted">Aperçu ${RV_LEG}</p><div class="tb-g-txt rv tb-g-apercu">${corrOK ? diffHTML(m.o, m.c) : esc(g.txt || '')}</div>
+<div class="row"><button class="btn small" type="button" data-x="corr-gamme" ${d}>Enregistrer la correction</button>${m && m.c ? `<button class="btn ghost small danger" type="button" data-x="corr-gamme" data-effacer="1" ${d}>Effacer la correction</button>` : ''}<button class="btn ghost small" type="button" data-x="corr-ouvrir">Annuler</button></div></div>
+${form}</li>`;
+  }
+  /* pièges proposés à la classe : vidéoprojetés un par un, sans prénom (Augustin, 22/12/2026) */
+  let PIEGES = [];
+  function projeterPieges() {
+    if (!PIEGES.length) return;
+    let i = 0, voir = false, z = document.getElementById('tb-proj');
+    if (!z) { z = document.createElement('div'); z.id = 'tb-proj'; z.className = 'tb-proj'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true'); z.setAttribute('aria-label', 'Pièges de la classe'); document.body.appendChild(z); }
+    const fermer = () => { z.remove(); document.removeEventListener('keydown', cl); };
+    /* la phrase s'affiche d'abord sans les crochets de l'élève (ils donnent la réponse), « Voir la réponse » les remet */
+    const vue = () => { const g = PIEGES[i], r = defiRef(g.id), t = (g.mot && g.mot.c && (g.mot.o || '') === g.txt) ? g.mot.c : g.txt, cr = /\[[^\]]*\]/.test(t);
+      z.innerHTML = `<div class="tb-proj-c"><p class="tb-proj-n">Piège ${i + 1}${NNB}/${NNB}${PIEGES.length}</p><p class="tb-proj-t">${voir || !cr ? esc(t).replace(/\[([^\]]*)\]/g, '<mark>[$1]</mark>') : esc(t.replace(/\[([^\]]*)\]/g, '$1'))}</p>
+<div class="row tb-proj-b">${cr ? `<button type="button" class="btn ghost" data-pj="r">${voir ? 'Cacher la réponse' : 'Voir la réponse'}</button>` : ''}<button type="button" class="btn ghost" data-pj="-1"${i ? '' : ' disabled'}>← Précédent</button><button type="button" class="btn ghost" data-pj="1"${i < PIEGES.length - 1 ? '' : ' disabled'}>Suivant →</button><button type="button" class="btn" data-pj="0">Fermer</button></div></div>`; };
+    const cl = ev => { if (ev.key === 'Escape') fermer(); else if (ev.key === 'ArrowRight' && i < PIEGES.length - 1) { i++; voir = false; vue(); } else if (ev.key === 'ArrowLeft' && i) { i--; voir = false; vue(); } };
+    z.onclick = ev => { const b = ev.target.closest('[data-pj]'); if (!b) return; if (b.dataset.pj === 'r') { voir = !voir; return vue(); } const v = +b.dataset.pj; if (!v) return fermer(); i = Math.max(0, Math.min(PIEGES.length - 1, i + v)); voir = false; vue(); };
+    document.addEventListener('keydown', cl); vue(); const f = z.querySelector('[data-pj="0"]'); if (f) f.focus();
+  }
   /* « Les révisions de la semaine » (Augustin, 16/12/2026 ; revisions.js) : qui les a faites cette semaine (lundi → dimanche),
      qui les a commencées, et les notions les plus ratées par la classe (idée de reprise collective) */
   function revisionsHTML(c, data) {
@@ -40446,8 +40577,11 @@ ${R3.length ? `<p class="small"><b>Notions les plus ratées cette semaine${NB}:<
     const EN = envoisRecents(L, noms);
     const GR = L.flatMap(x => x.a ? x.a.gammes.filter(g => !g.valide && g.rep).map(g => ({ e: x.e, g })) : []);
     const GA = L.flatMap(x => x.a ? x.a.gammesAV.map(g => ({ e: x.e, g })) : []).sort((p, q) => (q.g.ts || '').localeCompare(p.g.ts || ''));
+    const DA = L.flatMap(x => x.a ? x.a.defisAL.map(g => ({ e: x.e, g })) : []).sort((p, q) => (q.g.ts || '').localeCompare(p.g.ts || ''));
+    const DR = L.flatMap(x => x.a ? x.a.defis.filter(g => g.rep).map(g => ({ e: x.e, g })) : []);
+    PIEGES = L.flatMap(x => x.a ? x.a.defis.filter(g => g.piege) : []).sort((p, q) => (p.ts || '').localeCompare(q.ts || ''));
     const [SE, RG] = await Promise.all([ctx.appel('seances').catch(() => null), ctx.appel('reglages').catch(() => null)]);
-    ctx.badge(AV.length + GA.length);
+    ctx.badge(AV.length + GA.length + DA.length);
     ctx.cadre(`<div class="page-h"><h2>À faire</h2><p>Ce qui attend une action de ta part${NB}: ceintures à valider, travaux envoyés par les élèves et points de vigilance. Clique sur un prénom pour ouvrir la fiche de l’élève.</p></div>
 <div class="p-row p-maj">${majA()}${btnMaj}</div>
 ${seanceHTML(c, SE, RG)}
@@ -40457,6 +40591,8 @@ ${revisionsHTML(c, data)}
 ${AV.map(({ e, v }) => `<li><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc((ECH.find(z => z[0] === v.ech) || [, v.ech])[1])}, ${esc(v.nom)}${v.s.score != null ? ` (${esc(v.s.score)}/${esc(v.s.total)})` : ''}<br><span class="small muted">${v.s.date ? 'le ' + esc(v.s.date) : ''}</span>${copieLecture(v.id, v.s)}</span><button class="btn ghost small" type="button" data-x="valider" data-el="${esc(e.id)}" data-b="${esc(v.id)}">Valider</button> <button class="btn ghost small danger tb-suppr" type="button" data-x="refuser-ceinture" data-el="${esc(e.id)}" data-b="${esc(v.id)}" title="Effacer ce passage sans le valider : l’élève pourra repasser la ceinture">Supprimer</button></li>`).join('')}</ul>` : '<p class="small muted">Aucune pour cette classe.</p>'}</div>
 <div class="card"><h3>Gammes d’écriture à valider <span class="small muted">(${GA.length})</span></h3>${GA.length ? `<p class="small muted">Lis le texte, puis valide-le ou écris un mot à l’élève (il le lit sous sa gamme, et tu peux lui demander de la reprendre). Valider donne une plume à l’élève sur l’étape, compte pour son badge et ajoute 0,5 point à sa note Parcours (au plus +2 par période).</p><ul class="tb-gammes">
 ${GA.map(({ e, g }) => gammeHTML(e, g)).join('')}</ul>` : '<p class="small muted">Aucune pour cette classe.</p>'}${GR.length ? `<p class="small muted">${GR.length} à reprendre (${GR.map(x => esc(x.e.prenom)).join(', ')})${NB}: ${GR.length > 1 ? 'elles reviendront' : 'elle reviendra'} ici quand l’élève ${GR.length > 1 ? 'les aura renvoyées' : 'l’aura renvoyée'}.</p>` : ''}</div>
+<div class="card"><h3>Écrits des défis à lire <span class="small muted">(${DA.length})</span></h3>${DA.length ? `<p class="small muted">Pièges, copies corrigées, explications écrites, et réécritures que l’élève dit justes. L’élève s’est relu avec sa liste${NB}: lis son texte, puis marque-le comme lu, corrige-le ou écris-lui un mot. L’élève voit ton retour sous son défi. Pas de plume ni de point de bonus ici.</p><ul class="tb-gammes">
+${DA.slice(0, 8).map(({ e, g }) => defiHTML(e, g)).join('')}</ul>${DA.length > 8 ? `<details class="tb-plus"><summary>Voir les ${DA.length - 8} autres</summary><ul class="tb-gammes">${DA.slice(8).map(({ e, g }) => defiHTML(e, g)).join('')}</ul></details>` : ''}` : '<p class="small muted">Aucun pour cette classe.</p>'}${DR.length ? `<p class="small muted">${DR.length} à reprendre (${DR.map(x => esc(x.e.prenom)).join(', ')}).</p>` : ''}${PIEGES.length ? `<div class="row tb-pieges"><span class="small">${PIEGES.length} piège${PIEGES.length > 1 ? 's' : ''} proposé${PIEGES.length > 1 ? 's' : ''} à la classe</span><button class="btn ghost small" type="button" data-x="pieges-projeter">Projeter les pièges</button></div>` : ''}</div>
 <div class="card"><h3>Envois récents <span class="small muted">(7 derniers jours, ${EN.length})</span></h3>${EN.length ? `<ul class="tb-envois tb-envois-tous">${EN.map(({ e, ev, d }) => `<li><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${JOURNAL_TXT(ev, noms)} <span class="small muted">· ${quand(d)}</span></li>`).join('')}</ul>` : '<p class="small muted">Rien cette semaine.</p>'}<p class="small"><a href="#" data-o="historique">Tout l’historique de la classe →</a></p></div>
 </div>
 <div class="card"><h3>Points de vigilance <span class="small muted">(${vigs.length})</span></h3>${vigs.length ? (() => { const V = vigs.sort((p, q) => q.v[0] - p.v[0]), li = ({ e, v }) => `<li class="tb-v g${v[0]}"><span class="tb-vi">${ico(v[1], 16)}</span><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc(v[2])}${vDate(v)}</span></li>`, MAXV = 6;
@@ -40474,7 +40610,7 @@ ${GA.map(({ e, g }) => gammeHTML(e, g)).join('')}</ul>` : '<p class="small muted
     appro: e => e.t === 'etape' && APPRO(e),
     flash: e => e.t === 'serie' || e.t === 'bilan' || e.t === 'test',
     ceintures: e => e.t === 'ceinture' || e.t === 'ceinture-refus',
-    prof: e => e.t === 'gamme' || e.t === 'gamme-mot' || e.t === 'gamme-corr' || e.t === 'code' || e.t === 'remise'
+    prof: e => e.t === 'gamme' || e.t === 'gamme-mot' || e.t === 'gamme-corr' || e.t === 'ecrit' || e.t === 'code' || e.t === 'remise'
   };
   const HIS_P = [[1, 'Aujourd’hui'], [7, '7 derniers jours'], [30, '30 derniers jours'], [0, 'Depuis le début']];
   let HIS = { t: 'tout', el: '', j: 7, n: 200 };
@@ -40490,8 +40626,8 @@ ${GA.map(({ e, g }) => gammeHTML(e, g)).join('')}</ul>` : '<p class="small muted
     const debut = HIS.j ? (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime() - (HIS.j - 1) * JOUR; })() : 0;
     const f = HIS_F[HIS.t] || HIS_F.tout, R = [];
     for (const e of c.eleves) { if (HIS.el && e.id !== HIS.el) continue; const a = A[e.id]; if (!a) continue;
-      const G = {}; a.gammes.forEach(g => { G[g.id] = g; });
-      for (const ev of a.J) { const d = Date.parse(ev.ts); if (!(d >= debut) || !f(ev)) continue; R.push({ e, ev, d, g: G[ev.t === 'explique' ? gammeId(ev.id) : ''] }); } }
+      const G = {}; a.gammes.forEach(g => { G[g.id] = g; }); (a.defis || []).forEach(g => { G[g.id] = g; });
+      for (const ev of a.J) { const d = Date.parse(ev.ts); if (!(d >= debut) || !f(ev)) continue; R.push({ e, ev, d, g: G[ev.t === 'explique' ? (gammeId(ev.id) || defiId(ev.id)) : ''] }); } }
     R.sort((p, q) => q.d - p.d);
     const V = R.slice(0, HIS.n);
     let jour = '', h = '';
@@ -40500,7 +40636,7 @@ ${GA.map(({ e, g }) => gammeHTML(e, g)).join('')}</ul>` : '<p class="small muted
       if (k !== jour) { h += `${jour ? '</ol>' : ''}<h3 class="tb-his-j">${JOURS_N[x.getDay()]} ${k}<span class="small muted">${relJour(x)}</span></h3><ol class="tb-journal tb-his">`; jour = k; }
       const hr = ev.import ? '' : p2(x.getHours()) + NNB + 'h' + NNB + p2(x.getMinutes());
       /* une gamme envoyée : le bloc complet (texte, valider, mot), seulement pour son dernier envoi */
-      if (ev.t === 'explique' && g && g.ts === ev.ts) h += `<li class="tb-his-g"><span class="tb-jd">${hr}</span><ul class="tb-gammes">${gammeHTML(e, g)}</ul></li>`;
+      if (ev.t === 'explique' && g && g.ts === ev.ts) h += `<li class="tb-his-g"><span class="tb-jd">${hr}</span><ul class="tb-gammes">${g.defi ? defiHTML(e, g) : gammeHTML(e, g)}</ul></li>`;
       else h += `<li><span class="tb-jd">${hr}</span><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${JOURNAL_TXT(ev, noms)}</span></li>`;
     }
     if (jour) h += '</ol>';
@@ -40604,6 +40740,8 @@ ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q &
       return `${c ? `Approfondissement${pn ? ' · ' + esc(pn) : ''}${NB}: série ${c[1] === 'c' ? 'de consolidation' : 'défi'} de l’étape ${et}` : `${esc(pn || 'Parcours')}${NB}: étape ${et} ${e.done ? 'terminée' : 'commencée'}`}${sc || e.sec ? ` (${[sc, e.sec ? duree(e.sec) : ''].filter(Boolean).join(', ')})` : ''}`; }
     if (e.t === 'diagnostic') return `${esc(parcoursNom(e.id) || 'Parcours')}${NB}: diagnostic d’entrée fait`;
     if (e.t === 'reflexe') return `${esc(parcoursNom(e.id) || 'Parcours')}${NB}: série Réflexe de l’étape «${NNB}${etapeNomH(e.id)}${NNB}» (${e.ok}/10 en ${e.sec}${NNB}s, nouveau meilleur score)`;
+    if (e.t === 'explique' && defiId(e.id)) { const r = defiRef(e.id); return `${r && r.k === 'rw' ? 'Réécriture que l’élève dit juste' : 'Défi «' + NNB + esc((r && r.t) || 'J’explique') + NNB + '»'}${NB}: ${r && r.it ? `<i>${esc(plainT(r.it.p))}</i> ` : e.q ? `<i>${esc(e.q)}</i> ` : ''}<span class="tb-expl">«${NNB}${esc(e.txt || '')}${NNB}»</span>`; }
+    if (e.t === 'ecrit') return e.quoi === 'lu' ? (e.ok ? 'Écrit d’un défi lu par le professeur' : 'Écrit d’un défi remis à lire') : e.quoi === 'piege' ? (e.ok ? 'Piège proposé à la classe par le professeur' : 'Piège retiré des pièges de la classe') : e.val === -1 ? 'Vérification d’une réécriture annulée' : `Réécriture vérifiée par le professeur${NB}: ${e.ok ? 'juste' : 'pas juste'}`;
     if (e.t === 'explique') return `${/:w\d/.test(e.id || '') ? 'Gamme d’écriture' : 'J’explique'}${e.ia ? ' <span class="tb-g-etat ia">IA probable</span>' : ''}${NB}: ${e.q ? `<i>${esc(e.q)}</i> ` : ''}<span class="tb-expl">«${NNB}${esc(e.txt || '')}${NNB}»</span>`;
     if (e.t === 'gamme') return e.ok ? 'Gamme d’écriture validée par le professeur' : 'Validation de la gamme d’écriture retirée';
     if (e.t === 'ceinture-refus') { const c = ceintureDe(e.id), ec = (ECH.find(z => z[0] === c.ech) || [, c.ech])[1]; return `Ceinture ${esc(ec)} ${esc(c.nom)} supprimée par le professeur${e.date ? ` (passage du ${esc(e.date)}${e.score != null ? `, ${e.score}/${e.total}` : ''})` : ''}`; }
@@ -40731,7 +40869,9 @@ ${L.length ? `<div class="card passeport tw"><table><thead><tr><th>Ceinture</th>
     const lots = Object.values(a.lots).sort((p, q) => (q.series[q.series.length - 1].d) - (p.series[p.series.length - 1].d));
     const GS = a.gammes.slice().sort((p, q) => (q.ts || '').localeCompare(p.ts || ''));
     const gam = GS.length ? `<div class="card" id="tb-gammes-el"><h3>Gammes d’écriture <span class="small muted">(${GS.length}, dont ${GS.filter(g => !g.valide).length} à valider)</span></h3><ul class="tb-gammes">${GS.map(g => gammeHTML(e, g, false)).join('')}</ul></div>` : '';
-    return `${gam}${a.V.length ? `<div class="card"><h3>Points de vigilance</h3><ul class="tb-vlist">${a.V.map(vig).join('')}</ul></div>` : ''}
+    const DS = (a.defis || []).slice().sort((p, q) => (q.ts || '').localeCompare(p.ts || ''));
+    const dfs = DS.length ? `<div class="card" id="tb-defis-el"><h3>Écrits des défis <span class="small muted">(${DS.length}, dont ${a.defisAL.length} à lire)</span></h3><ul class="tb-gammes">${DS.map(g => defiHTML(e, g, false)).join('')}</ul></div>` : '';
+    return `${gam}${dfs}${a.V.length ? `<div class="card"><h3>Points de vigilance</h3><ul class="tb-vlist">${a.V.map(vig).join('')}</ul></div>` : ''}
 ${notesC}
 ${typeof LABO_MB !== 'undefined' ? LABO_MB.fiche(a, (a.x || {}).etat, 'parties') : ''}
 ${typeof LABO_MB !== 'undefined' ? LABO_MB.fiche(a, (a.x || {}).etat, 'graphiques') : ''}
@@ -40849,7 +40989,7 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
       fiche((REFP()[PL.pid] || {}).t || '', etapeDe(PL.pid, PL.sid), t.dataset.ch, [...document.querySelectorAll(`input[data-gr="${t.dataset.gr}"]:checked`)].map(i => nom(i.value)));
     }
   }
-  return { diffHTML, plan, planAction, pourCahier, classe, aFaire, tableau, historique, eleves, eleve, lignesCSV, vider: () => { CACHE = { cl: '', data: null, A: null }; }, analyse, vueEleve, cache: () => CACHE, texte: (e, noms) => JOURNAL_TXT(e, noms || CACHE.noms || {}) };
+  return { diffHTML, projeterPieges, plan, planAction, pourCahier, classe, aFaire, tableau, historique, eleves, eleve, lignesCSV, vider: () => { CACHE = { cl: '', data: null, A: null }; }, analyse, vueEleve, cache: () => CACHE, texte: (e, noms) => JOURNAL_TXT(e, noms || CACHE.noms || {}) };
 })();
 
 ;
@@ -42126,7 +42266,7 @@ const LABO_SYNC = (function () {
     const g = nv[0], m = M[g.id] || {}, n = nv.length;
     const mot = String(m.t || '').trim();
     z.innerHTML = `<button type="button" class="bg-notif-x" data-gm="fermer" aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-<p class="bg-notif-t">${n > 1 ? `${n}${NB}gammes à reprendre` : 'Gamme à reprendre'}</p>
+<p class="bg-notif-t">${n > 1 ? `${n}${NB}${nv.some(x => x.defi) ? 'écrits' : 'gammes'} à reprendre` : g.defi ? 'Défi à reprendre' : 'Gamme à reprendre'}</p>
 <div class="gm-notif-c"><b>${esc(g.titre)}</b><small>${esc(g.parcours)}</small>
 ${mot ? `<p class="gm-notif-m"><span>Le mot de ton professeur${g.d ? ' du ' + esc(g.d) : ''}${NB}:</span> ${esc(mot.length > 180 ? mot.slice(0, 177) + '…' : mot)}</p>` : ''}
 ${n > 1 ? `<p class="small">et ${n - 1}${NB}autre${n - 1 > 1 ? 's' : ''}, dans «${NB}Ma suite${NB}» sur l’accueil</p>` : ''}</div>

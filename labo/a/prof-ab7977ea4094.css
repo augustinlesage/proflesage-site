@@ -2199,4 +2199,13 @@ body>.wrap{padding-top:0}
 .lt-copie-l { margin: 8px 0 4px; padding-left: 1.2em; display: grid; gap: 10px; }
 .lt-copie-l p { margin: 0 0 4px; }
 .lt-rep { margin: 0 0 4px; padding: 8px 12px; border-left: 3px solid var(--b-jaune, #e0b84a); background: var(--card2, rgba(0,0,0,.03)); border-radius: 6px; white-space: pre-wrap; font-size: .95rem; }
-
+/* écrits des défis (22/12/2026) : piège proposé à la classe, projection des pièges sans prénom */
+.tb-g-etat.piege{background:color-mix(in srgb,var(--m-appro,#7a6fb0) 20%,transparent);color:var(--ink)}
+.tb-pieges{margin-top:12px;align-items:center;gap:12px}
+.tb-proj{position:fixed;inset:0;z-index:1000;background:var(--paper,#fff);display:flex;align-items:center;justify-content:center;padding:4vh 6vw}
+.tb-proj-c{max-width:60rem;width:100%;display:flex;flex-direction:column;gap:2.4vh}
+.tb-proj-n{margin:0;color:var(--muted,#666);font-size:1.1rem}
+.tb-proj-cons{margin:0;font-size:clamp(1.1rem,2.2vw,1.6rem);color:var(--muted,#555)}
+.tb-proj-t{margin:0;font-size:clamp(1.6rem,4vw,3rem);line-height:1.4;font-weight:600}
+.tb-proj-b{gap:12px;margin-top:2vh}
+.tb-proj-t mark{background:color-mix(in srgb,var(--acc,#5d6890) 22%,transparent);color:inherit;border-radius:4px;padding:0 .1em}

@@ -761,6 +761,8 @@ function plansEleve(string $cl, string $el): array {
 /* Gamme d'écriture validée par le professeur (Augustin, 07/12/2026) : plume sur l'étape, badge, bonus de +0,5 sur la note Parcours (au plus +2 par période).
    Gardée dans la fiche de l'élève, hors de son état synchronisé : $r['gammes'] = { "pid:étape:w0": "jj/mm/aaaa" }. */
 function diagOKDe($r) { $g = is_array($r['diagOK'] ?? null) ? $r['diagOK'] : []; return $g ?: new stdClass(); }
+/* écrits des défis (22/12/2026) : mot, correction et avis sur les critères comme pour une gamme, sous la clé du texte « pid:étape:dN-M » */
+function okEcrit(string $id): bool { return (bool) preg_match('/^n[a-z0-9]{1,6}:[A-Za-z0-9-]{1,12}:(w\d{1,2}|d\d{1,2}-\d{1,2})$/', $id); }
 function gammesDe($r) { $g = is_array($r['gammes'] ?? null) ? $r['gammes'] : []; return $g ?: new stdClass(); }
 /* mot du professeur sur une gamme (08/12/2026) : $r['gammesMot'] = { "pid:étape:w0": { t: texte, d: "jj/mm/aaaa", r: 1 si à reprendre } } */
 function gammesMotDe($r) { $g = is_array($r['gammesMot'] ?? null) ? $r['gammesMot'] : []; return $g ?: new stdClass(); }
@@ -781,12 +783,12 @@ function prof(string $action, array $body): void {
   }
   if ($action === 'mot-gamme') {
     $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $id = (string) ($body['id'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
-    if (!preg_match('/^n[a-z0-9]{1,6}:[A-Za-z0-9-]{1,12}:w\d{1,2}$/', $id)) erreur('Gamme inconnue.');
+    if (!okEcrit($id)) erreur('Gamme inconnue.');
     $t = trim(mb_substr((string) ($body['t'] ?? ''), 0, 1000)); $rep = !empty($body['reprendre']);
     avecVerrou("$cl-$el", function () use ($cl, $el, $id, $t, $rep) {
       $r = lireJ(recRel($cl, $el)); if (!$r) erreur('Élève sans progression.', 404);
       $g = is_array($r['gammesMot'] ?? null) ? $r['gammesMot'] : [];
-      $k = array_intersect_key(is_array($g[$id] ?? null) ? $g[$id] : [], ['k' => 1, 'c' => 1, 'o' => 1]); /* l'avis sur les critères et la correction restent (09/12/2026) */
+      $k = array_intersect_key(is_array($g[$id] ?? null) ? $g[$id] : [], ['k' => 1, 'c' => 1, 'o' => 1, 'l' => 1, 'p' => 1, 'v' => 1]); /* l'avis sur les critères et la correction restent (09/12/2026) ; écrits de défi : lu, piège, vérification (22/12/2026) */
       if ($t === '' && !$rep) { if ($k) $g[$id] = $k; else unset($g[$id]); } else $g[$id] = ['t' => $t, 'd' => date('d/m/Y'), 'ts' => maintenant()] + ($rep ? ['r' => 1] : []) + $k;
       $r['gammesMot'] = $g; if (!$g) unset($r['gammesMot']); ecrireJ(recRel($cl, $el), $r);
       ajouterJournal($cl, $el, [['ts' => maintenant(), 't' => 'gamme-mot', 'id' => $id, 'txt' => mb_substr($t, 0, 500), 'ok' => !$rep]]);
@@ -795,7 +797,7 @@ function prof(string $action, array $body): void {
   }
   if ($action === 'corr-gamme') { /* mode révision : texte corrigé par le professeur (c) et texte de l'élève qu'il a corrigé (o) ; c vide = effacer (09/12/2026) */
     $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $id = (string) ($body['id'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
-    if (!preg_match('/^n[a-z0-9]{1,6}:[A-Za-z0-9-]{1,12}:w\d{1,2}$/', $id)) erreur('Gamme inconnue.');
+    if (!okEcrit($id)) erreur('Gamme inconnue.');
     $c = mb_substr(str_replace("\r", '', (string) ($body['c'] ?? '')), 0, 1000); $o = mb_substr(str_replace("\r", '', (string) ($body['o'] ?? '')), 0, 1000);
     avecVerrou("$cl-$el", function () use ($cl, $el, $id, $c, $o) {
       $r = lireJ(recRel($cl, $el)); if (!$r) erreur('Élève sans progression.', 404);
@@ -809,13 +811,31 @@ function prof(string $action, array $body): void {
   }
   if ($action === 'crit-gamme') { /* avis du professeur sur les critères de relecture d'une gamme : k = numéros des critères qu'il valide (09/12/2026) */
     $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $id = (string) ($body['id'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
-    if (!preg_match('/^n[a-z0-9]{1,6}:[A-Za-z0-9-]{1,12}:w\d{1,2}$/', $id)) erreur('Gamme inconnue.');
+    if (!okEcrit($id)) erreur('Gamme inconnue.');
     $K = array_values(array_unique(array_filter(array_map('intval', is_array($body['k'] ?? null) ? array_slice($body['k'], 0, 20) : []), fn($i) => $i >= 0 && $i < 20))); sort($K);
     avecVerrou("$cl-$el", function () use ($cl, $el, $id, $K) {
       $r = lireJ(recRel($cl, $el)); if (!$r) erreur('Élève sans progression.', 404);
       $g = is_array($r['gammesMot'] ?? null) ? $r['gammesMot'] : [];
       $g[$id] = array_merge(is_array($g[$id] ?? null) ? $g[$id] : [], ['k' => $K]);
       $r['gammesMot'] = $g; ecrireJ(recRel($cl, $el), $r);
+      repondre(['ok' => true, 'gammesMot' => gammesMotDe($r)]);
+    });
+  }
+  /* écrit d'un défi (22/12/2026) : lu par le professeur (l = date), piège proposé à la classe (p = 1),
+     réécriture que l'élève dit juste : vérifiée juste (v = 1) ou fausse (v = 0) ; val vide = retirer */
+  if ($action === 'ecrit-etat') {
+    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $id = (string) ($body['id'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
+    if (!preg_match('/^n[a-z0-9]{1,6}:[A-Za-z0-9-]{1,12}:d\d{1,2}-\d{1,2}$/', $id)) erreur('Écrit inconnu.');
+    $ch = (string) ($body['champ'] ?? ''); if (!in_array($ch, ['l', 'p', 'v'], true)) erreur('Action inconnue.');
+    $val = $body['val'] ?? null; $on = $val !== null && $val !== '' && $val !== false;
+    avecVerrou("$cl-$el", function () use ($cl, $el, $id, $ch, $val, $on) {
+      $r = lireJ(recRel($cl, $el)); if (!$r) erreur('Élève sans progression.', 404);
+      $g = is_array($r['gammesMot'] ?? null) ? $r['gammesMot'] : []; $x = is_array($g[$id] ?? null) ? $g[$id] : [];
+      unset($x[$ch]);
+      if ($on) { $x[$ch] = $ch === 'l' ? date('d/m/Y') : ($ch === 'v' ? ((int) $val ? 1 : 0) : 1); if ($ch !== 'l' && empty($x['l'])) $x['l'] = date('d/m/Y'); }
+      if ($x) $g[$id] = $x; else unset($g[$id]);
+      $r['gammesMot'] = $g; if (!$g) unset($r['gammesMot']); ecrireJ(recRel($cl, $el), $r);
+      ajouterJournal($cl, $el, [['ts' => maintenant(), 't' => 'ecrit', 'id' => $id, 'quoi' => $ch === 'l' ? 'lu' : ($ch === 'p' ? 'piege' : 'verif'), 'ok' => $on ? ($ch === 'v' ? ((int) $val ? 1 : 0) : 1) : 0] + ($on ? [] : ['val' => -1])]);
       repondre(['ok' => true, 'gammesMot' => gammesMotDe($r)]);
     });
   }
