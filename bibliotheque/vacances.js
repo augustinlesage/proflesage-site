@@ -22,7 +22,7 @@ const PROFILS = [
   ["Pour avancer", "Des livres qui se lisent bien, si tu lis de temps en temps.", "#f1e6cc", '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/>'],
   ["Pour aller loin", "Des livres plus longs ou plus exigeants, si tu aimes déjà beaucoup lire.", "#e3dcf1", '<path d="m8 3 4 8 5-5 5 15H2L8 3z"/>']];
 const LIVRE = '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>';
-const SOURCES = {m: "Sélection du ministère", j: "Revue <em>Lecture Jeune</em>", l: "Revue <em>Lecture Jeune</em>"};
+const SOURCES = {m: "Sélection du ministère", j: "Sélection de <em>Lecture Jeune</em>", l: "Sélection de <em>Lecture Jeune</em>"};
 
 const iso = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 const dateFr = s => s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4);

@@ -42,3 +42,10 @@ html.dys .vac-seg button[aria-pressed="true"]{border:2px solid var(--ink)}
 .vac-l.vac-bd{background:color-mix(in srgb,var(--c-ocre,#d9a441) 13%,var(--card));border-color:color-mix(in srgb,var(--c-ocre,#d9a441) 38%,var(--line))}
 .vac-liste li:last-child:nth-child(3n+1){grid-column:1/-1}
 html.dys .vac-l .vac-s{letter-spacing:normal;word-spacing:normal;padding:1px 7px}
+@container (max-width:420px){html.dys .vac-l .vac-s{white-space:normal;border-radius:12px}}
+/* trois colonnes étroites : couverture et cartouche un peu plus petits, pour que le cartouche reste sur une ligne */
+@container (min-width:820px) and (max-width:899.9px){
+  html:not(.dys) .vac-l{grid-template-columns:58px minmax(0,1fr);gap:10px;padding:12px}
+  html:not(.dys) .vac-l img{width:58px;height:87px}
+  html:not(.dys) .vac-l .vac-s{font-size:.72rem;padding:1px 7px}
+}
