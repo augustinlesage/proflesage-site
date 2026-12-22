@@ -3,7 +3,7 @@ Options -Indexes
 RewriteEngine On
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^ index.php [L,QSA]
-<FilesMatch "^(config\.php|biblio\.php|.*\.json|.*\.jsonl|secret\.key)$">
+<FilesMatch "^(config\.php|biblio\.php|poesie\.php|.*\.json|.*\.jsonl|secret\.key)$">
   Require all denied
 </FilesMatch>
 <IfModule mod_headers.c>
