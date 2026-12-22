@@ -300,8 +300,8 @@ html.dys .sommaire a[aria-current="true"]{border:2px solid var(--line)}
 .garde strong{font:700 1.1rem var(--f-titre);color:var(--g);margin-top:4px}.garde small{color:var(--muted);margin-top:6px}
 .materiel{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0 0 8px}
 /* mot souligné qui ouvre une petite bulle avec une photo (Lamy ABC, Augustin, 22/12/2026) */
-.voir-photo{font:inherit;color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer;white-space:nowrap}
-.voir-photo:hover{color:var(--clay)}
+.voir-photo{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
+.voir-photo:hover{text-decoration-style:solid}
 .bulle-photo{position:absolute;z-index:60;width:216px;padding:12px;background:#fffdf9;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgb(0 0 0 / .18)}
 .bulle-photo img{display:block;width:100%;height:auto}
 html.dys .bulle-photo{border:2px solid var(--ink)}

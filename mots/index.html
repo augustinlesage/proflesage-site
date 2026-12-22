@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Les mots nouveaux</title>
+<script id="theme-init">try{(function(){var t=localStorage.getItem("classe.theme")||(JSON.parse(localStorage.getItem("labo")||"{}")||{}).theme;document.documentElement.dataset.theme=t==="dark"||t==="light"?t:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"})()}catch(e){}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -29,7 +30,30 @@
   --f-ui: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --r: 18px;
 }
-:root, :root[data-theme="dark"] { color-scheme: light; }
+:root { color-scheme: light; }
+/* Nuit : même vichy, en bordeaux très sombre (réglage commun à tout le site, Augustin, 22/12/2026) */
+:root[data-theme="dark"]:not(.dys) {
+  color-scheme: dark;
+  --ground: #1f181b; --stripe: rgba(233, 163, 178, 0.06); --paper: #2a2125; --ink: #f1e6e4; --muted: #bba7ac;
+  --wine: #f0a3b8; --wine-deep: #f7c3d0; --on-wine: #2a1019; --rose: #7a3149; --line: #4d3c42; --chip: #3c2c32;
+  --veil: rgba(0, 0, 0, 0.55); --shadow: 0 10px 30px rgba(0, 0, 0, 0.35); --ok: #8fd0a8; --ko: #f2a489;
+}
+:root[data-theme="dark"]:not(.dys) .labo-bandeau.connecte { background: #263a2e; }
+:root[data-theme="dark"]:not(.dys) .attente, :root[data-theme="dark"]:not(.dys) .attente .btn { color: #2a2125; }
+:root[data-theme="dark"]:not(.dys) .attente .btn.plein { color: #f1e6e4; }
+:root[data-theme="dark"]:not(.dys) aside.side { --side: #202229; --line: #363944; --ink: #ece6dc; --muted: #a9a8a6; --card: #24272f; --paper: #1b1d23; --clay: #c99079; --board: #3f5a4c; --chalk: #f2efe6; --ok: #79c095;
+  --c-ardoise: #aeb6d4; --c-bois: #d39a82; --c-terracotta: #e08a83; --c-violet: #b9a6d8; --c-sarcelle: #7fc6ba; --c-bleu: #8fb3e0; --c-vert: #a6c77f; --c-ocre: #e0b55c; --c-rose: #e391b4; --c-prune: #c58fb6; color-scheme: dark; }
+
+/* Accueil à gauche ; Dys, plein écran et jour / nuit à droite, comme sur l'accueil du site */
+.barre-haut { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 0 0 18px; }
+.bh { height: 36px; min-width: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font: 700 .84rem system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: 0; word-spacing: normal; text-decoration: none; cursor: pointer; flex: none; }
+.bh:hover { border-color: var(--wine); }
+.bh svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bh.texte { padding: 0 13px; }
+.bh.accueil { margin-right: auto; }
+.bh[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.projection .barre-haut, .dys .bh.theme { display: none; }
+body.dys .bh { border: 2px solid var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: 0; word-spacing: normal; }
 * { box-sizing: border-box; }
 body {
   background-color: var(--ground);
@@ -235,17 +259,13 @@ mark { background: color-mix(in srgb, var(--rose) 55%, transparent); color: inhe
 .quitter-proj { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 10; }
 
 /* Mode Dys : mêmes choix que les flashcards de révision et le Laboratoire de la langue : police OpenDyslexic, fond clair uni (sans vichy),
-   texte presque noir, bordures franches, aucun décor, ombre ni animation. Le bouton s'écrit en OpenDyslexic et propose « Mode normal » une fois activé. */
-.dys-btn { font-family: var(--f-dys); letter-spacing: 0; font-weight: 700; border-width: 2px; border-radius: 10px; min-height: 40px; white-space: nowrap; }
-.dys-btn .s { display: none; }
-@media (max-width: 560px) { .dys-btn .l { display: none; } .dys-btn .s { display: inline; } }
+   texte presque noir, bordures franches, aucun décor, ombre ni animation. Réglage commun à tout le site. */
 body.dys {
   --ground: #fbf8ef; --paper: #fffdf7; --ink: #1d1d1d; --muted: #4a4a4a; --line: #c9c3b3; --chip: #efeadc; --rose: #efeadc;
   --wine: #1d1d1d; --wine-deep: #1d1d1d; --on-wine: #fffdf7; --ok: #1d1d1d; --ko: #1d1d1d; --stripe: transparent; --shadow: none;
   background-image: none; font-family: var(--f-dys); line-height: 1.85; letter-spacing: .01em; word-spacing: .08em;
 }
 body.dys button, body.dys input, body.dys select, body.dys textarea { font-family: inherit; letter-spacing: inherit; word-spacing: inherit; }
-body.dys .dys-btn { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; letter-spacing: 0; word-spacing: normal; border-color: var(--ink); background: var(--paper); color: var(--ink); }
 .dys h1, .dys .fenetre h2, .dys .face .grand-mot, .dys .fin .score { font-family: var(--f-dys); font-weight: 700; text-shadow: none; }
 .dys h1 { font-size: 24px; line-height: 1.4; }
 .dys .fenetre h2 { font-size: 1.3rem; line-height: 1.4; }
@@ -285,6 +305,7 @@ body.dys .dys-btn { font-family: system-ui, -apple-system, "Segoe UI", Roboto, H
 .labo-bandeau { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; justify-content: center; margin: -8px auto 20px; max-width: 760px;
   padding: 10px 16px; border-radius: 14px; background: var(--chip); color: var(--ink); font-size: .92rem; text-align: center; }
 .labo-bandeau.connecte { background: #e7f2ea; }
+.labo-bandeau > span:first-child { text-wrap: balance; }
 .labo-bandeau a { color: var(--wine); font-weight: 600; }
 .labo-bandeau .lb-etat { font-size: .82rem; color: var(--muted); white-space: nowrap; }
 .labo-bandeau .lb-etat[data-s="ok"] { color: var(--ok); }
@@ -298,12 +319,19 @@ body.projection .labo-bandeau { display: none; }
 }
 /* Chevron des menus déroulants, comme dans le Cahier de suivi (Augustin, 17/12/2026) */
 :root{--select-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%232c2326' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='m3 6 5 5 5-5'/%3E%3C/svg%3E")}
+:root[data-theme="dark"]:not(.dys){--select-chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23f1e6e4' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='m3 6 5 5 5-5'/%3E%3C/svg%3E")}
 select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appearance:none;padding-right:30px!important;background-image:var(--select-chevron)!important;background-position:right 10px center!important;background-size:14px!important;background-repeat:no-repeat!important}
 @media (forced-colors:active){select:not([multiple]):is(:not([size]),[size="1"]){appearance:auto;-webkit-appearance:auto;background-image:none!important;padding-right:9px!important}}
 </style>
 
 <div id="app">
   <main class="feuille" id="feuille">
+    <div class="barre-haut" id="barreHaut">
+      <a class="bh texte accueil" href="/" title="Accueil du site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>Accueil</a>
+      <button type="button" class="bh texte" data-bh="dys" aria-pressed="false">Dys</button>
+      <button type="button" class="bh" data-bh="plein"></button>
+      <button type="button" class="bh theme" data-bh="theme"></button>
+    </div>
     <h1>Les mots nouveaux</h1>
     <p class="compte" id="compte"></p>
     <div class="labo-bandeau" id="laboBandeau" hidden=""></div>
@@ -355,7 +383,10 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
   function ss(k, v) { try { if (v === undefined) return JSON.parse(sessionStorage.getItem(k)); sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
   function ls(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
 
-  var dys = !!ls("mn-dys");
+  /* Mode Dys : même réglage que l'accueil, le Laboratoire et les flashcards ; « mn-dys » est l'ancien réglage de cette page */
+  if (ls("mn-dys")) { garderDys(true); ls("mn-dys", null); }
+  var dys = !!(ls("labo") || {}).dys || !!(ls("flashcards.eleve") || {}).dys;
+  function garderDys(on) { ["labo", "flashcards.eleve"].forEach(function (k) { var o = ls(k) || {}; o.dys = on; ls(k, o); }); }
   var ui = Object.assign({ niveau: "tous", tags: [], q: "", exemples: false, quiz: false, voirMasques: false, projection: false }, ss("mn-ui") || {});
   var prog = ls("mn-progres") || {};
   var sel = new Set();
@@ -389,10 +420,38 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
      n'a ni « Sélectionner », ni « Projeter », ni « Ajouter un mot ». L'enseignant voit tout. */
   function vueEleve() { return !peutModifier || location.hash === "#eleves"; }
   function prof() { return peutModifier && !vueEleve(); }
-  /* Bouton Dys : comme dans les flashcards, il propose « Mode normal » une fois le mode activé */
-  function libelleDys() { return dys ? '<span class="l">Mode normal</span><span class="s">Normal</span>' : '<span class="l">Mode Dys</span><span class="s">Dys</span>'; }
-  function titreDys() { return dys ? "Revenir à l’affichage normal" : "Affichage adapté aux élèves dys : police OpenDyslexic, texte espacé, sans images ni couleurs"; }
-  function boutonDys() { return '<button type="button" class="btn dys-btn" data-act="dys" aria-pressed="' + dys + '" title="' + titreDys() + '">' + libelleDys() + "</button>"; }
+  /* Boutons du haut : Dys, plein écran, jour / nuit (mêmes réglages que l'accueil du site) */
+  function titreDys() { return dys ? "Mode Dys activé : revenir à l’affichage normal" : "Mode Dys : police OpenDyslexic, texte espacé, sans décor"; }
+  function boutonDys() { return '<button type="button" class="bh texte" data-bh="dys" aria-pressed="' + dys + '" title="' + titreDys() + '">Dys</button>'; }
+  function svgBh(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + d + "</svg>"; }
+  function nuit() { return document.documentElement.dataset.theme === "dark"; }
+  function majHaut() {
+    document.body.classList.toggle("dys", dys); document.documentElement.classList.toggle("dys", dys);
+    document.querySelectorAll("[data-bh]").forEach(function (b) {
+      var a = b.dataset.bh, t = "";
+      if (a === "dys") { b.setAttribute("aria-pressed", String(dys)); b.title = titreDys(); return; }
+      if (a === "plein") {
+        if (!document.fullscreenEnabled) { b.hidden = true; return; }
+        var on = !!document.fullscreenElement; t = on ? "Quitter le plein écran" : "Afficher en plein écran";
+        b.innerHTML = svgBh(on ? '<path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/>' : '<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>');
+      } else { t = nuit() ? "Passer en mode jour" : "Passer en mode nuit"; b.innerHTML = svgBh(nuit() ? SOLEIL : LUNE); }
+      b.title = t; b.setAttribute("aria-label", t);
+    });
+  }
+  var LUNE = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>', SOLEIL = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  document.addEventListener("fullscreenchange", majHaut);
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-bh]"); if (!b) return;
+    var a = b.dataset.bh;
+    if (a === "dys") { dys = !dys; garderDys(dys); }
+    else if (a === "plein") { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () {}); return; }
+    else {
+      var t = nuit() ? "light" : "dark"; document.documentElement.dataset.theme = t;
+      try { localStorage.setItem("classe.theme", t); localStorage.setItem("flashcards.theme", t); } catch (e) {}
+      var L = ls("labo"); if (L) { L.theme = t; ls("labo", L); }
+    }
+    majHaut();
+  });
 
   var ICO = {
     jouer: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
@@ -424,7 +483,7 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
   function render() {
     if (!prof()) { modeSel = false; sel.clear(); ui.projection = false; }
     document.body.classList.toggle("projection", !!ui.projection);
-    document.body.classList.toggle("dys", dys);
+    majHaut();
     $("#quitterProj").hidden = !ui.projection;
     var liste = visibles();
     var masques = etat.mots.filter(function (m) { return m.masque; }).length;
@@ -453,7 +512,6 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
       b += '<button type="button" class="btn" data-act="selection" aria-pressed="' + modeSel + '">' + ICO.cocher + "Sélectionner</button>";
       b += '<button type="button" class="btn" data-act="projection">' + ICO.ecran + "Projeter</button>";
     }
-    b += boutonDys();
     if (peutModifier && vueEleve()) {
       b += '<span class="sep"></span><button type="button" class="btn" data-act="versionProf">Revenir à la version enseignant</button>';
     }
@@ -783,11 +841,6 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
       else if (a === "projection") {
         ui.projection = true; modeSel = false; sel.clear(); saveUi(); render();
         try { var p = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(function () {}); } catch (err) {}
-      }
-      else if (a === "dys") {
-        dys = !dys; ls("mn-dys", dys ? true : null);
-        document.body.classList.toggle("dys", dys);
-        document.querySelectorAll('[data-act="dys"]').forEach(function (x) { x.setAttribute("aria-pressed", String(dys)); x.title = titreDys(); x.innerHTML = libelleDys(); });
       }
       else if (a === "versionEleves") { location.hash = "eleves"; }
       else if (a === "versionProf") { location.hash = ""; render(); }
