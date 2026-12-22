@@ -1,0 +1,122 @@
+{
+ "methodes": [
+  {
+   "id": "voix-haute",
+   "titre": "Lire à voix haute",
+   "desc": "Les cinq critères d’une lecture réussie et la façon de préparer son texte.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1
+  },
+  {
+   "id": "presenter-livre",
+   "titre": "Présenter un livre à la classe",
+   "desc": "Choisir son livre, construire sa présentation en cinq parties et s’entrainer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "pages": 2
+  },
+  {
+   "id": "presenter-livre-notes",
+   "titre": "Présenter un livre : ma feuille de notes",
+   "desc": "À remplir pour préparer sa présentation, avec la grille de réussite.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "pages": 2
+  },
+  {
+   "id": "critique-booktube",
+   "titre": "Rédiger une critique à la manière d’un booktubeur",
+   "desc": "Une fiche à compléter : accroche, avis personnel, extrait et conclusion.",
+   "niv": [
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 2
+  },
+  {
+   "id": "consigne",
+   "titre": "Lire une consigne et y répondre",
+   "desc": "Reconnaitre les deux formes de consignes, avec des exercices.",
+   "niv": [
+    "6",
+    "5"
+   ],
+   "ext": "pdf",
+   "pages": 1
+  },
+  {
+   "id": "brouillon",
+   "titre": "Corriger son brouillon",
+   "desc": "Développer, enrichir, corriger et organiser son texte avant de le recopier.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1
+  },
+  {
+   "id": "soin-copie",
+   "titre": "Prendre soin de sa copie",
+   "desc": "Deux copies à comparer et les critères d’une copie bien présentée.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1
+  },
+  {
+   "id": "erreurs-sous-la-main",
+   "titre": "Mes erreurs sous la main",
+   "desc": "Un tableau à remplir avec les erreurs que tu fais souvent, à garder près de toi.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1
+  },
+  {
+   "id": "champ-lexical",
+   "titre": "Le champ lexical",
+   "desc": "La définition, un exemple et une carte à compléter sur la peur.",
+   "niv": [
+    "6",
+    "5",
+    "4"
+   ],
+   "ext": "pdf",
+   "pages": 2
+  },
+  {
+   "id": "texte-litteraire",
+   "titre": "Analyser un texte littéraire",
+   "desc": "Une grande feuille à compléter, étape par étape.",
+   "niv": [
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 7
+  }
+ ]
+}

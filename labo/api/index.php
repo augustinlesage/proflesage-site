@@ -21,6 +21,7 @@ const ORIGINES = ['https://proflesage.fr', 'https://www.proflesage.fr'];
 require_once __DIR__ . '/biblio.php';   /* Bibliothèque de la classe (15/12/2026) */
 require_once __DIR__ . '/poesie.php';   /* Poésie au collège : textes réservés aux connectés (22/12/2026) */
 require_once __DIR__ . '/critiques.php';   /* Critiques complètes de Lecture Jeune, réservées aux connectés (23/12/2026) */
+require_once __DIR__ . '/documents.php';   /* Documents des pages, ouverts classe par classe (22/12/2026) */
 
 /* ---------------------------- configuration et dossiers ---------------------------- */
 function config(): array {
@@ -524,6 +525,7 @@ function eleve(string $action, array $body): void {
   if (strpos($action, 'biblio-') === 0) biblioEleve($action, $body);
   if (strpos($action, 'poesie-') === 0) poesieEleve($action, $body);
   if ($action === 'critique-lj') critiqueEleve($action, $body);
+  if ($action === 'documents') docEleve($action, $body);
   if ($action === 'reglages') repondre(reglages());
   if ($action === 'classe') {
     $c = classeParCode($body['code'] ?? ''); if (!$c) erreur('Code de classe inconnu.', 404);
@@ -772,6 +774,7 @@ function prof(string $action, array $body): void {
   if (strpos($action, 'biblio') === 0) biblioProf($action, $body);
   if (strpos($action, 'poesie-') === 0) poesieProf($action);
   if ($action === 'critique-lj') critiqueProf($action, $body);
+  if (strpos($action, 'documents') === 0) docProf($action, $body);
   /* autoriser un élève à refaire le diagnostic d'entrée d'un parcours (08/12/2026) ; retirer = annuler */
   if ($action === 'diag-refaire') {
     $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $pid = (string) ($body['pid'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
@@ -1600,6 +1603,7 @@ function traiter(): void {
   if ($o && in_array($o, ORIGINES, true)) { header("Access-Control-Allow-Origin: $o"); header('Vary: Origin'); header('Access-Control-Allow-Methods: POST, OPTIONS'); header('Access-Control-Allow-Headers: content-type, x-prof'); header('Access-Control-Max-Age: 86400'); }
   if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') { http_response_code(204); exit; }
   if (preg_match('#^mcp/([A-Za-z0-9_-]{1,64})$#', $action, $mm)) { try { mcp($mm[1]); } catch (Throwable $e) { error_log('labo mcp: ' . $e->getMessage()); erreur('Erreur du serveur.', 500); } }
+  if ($action === 'documents-fichier' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') { try { docServir(); } catch (Throwable $e) { error_log('labo documents: ' . $e->getMessage()); erreur('Erreur du serveur.', 500); } }
   if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') erreur('Méthode non permise.', 405);
   $brut = (string) file_get_contents('php://input');
   if (strlen($brut) > 30 * 1024 * 1024) erreur('Envoi trop volumineux.', 413);
