@@ -1,5 +1,6 @@
 # Serveur du Laboratoire : toutes les adresses /labo/api/... vont à index.php
-Options -Indexes
+# sans MultiViews : sinon « documents » ou « poesie-textes » sont pris pour documents.php ou poesie-textes.json (404)
+Options -Indexes -MultiViews
 RewriteEngine On
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^ index.php [L,QSA]
