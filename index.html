@@ -130,6 +130,7 @@ html.cn-rail.cn-survol .side .rail-b svg.i{transform:rotate(180deg)}
 .compte-etat[data-s="expire"],.compte-etat[data-s="horsligne"]{color:#a8443a}
 .compte-menu button.compte-out{text-align:center;font-weight:700;background:var(--ink);color:var(--paper);border-radius:999px;padding:9px 14px;line-height:1.25}
 .compte-menu button.compte-out:hover{background:var(--ink);opacity:.9}
+.compte-menu .compte-etat button.compte-reco{color:inherit;padding:0;text-decoration:underline;font-size:inherit}
 html.dys .compte-b.on,html.dys .compte-menu{border:2px solid var(--line)}
 html.dys .compte-liens a{text-decoration:underline}
 /* téléphone : le menu s'aligne sur le bord droit de la ligne des boutons, pour ne pas sortir de l'écran */
@@ -298,7 +299,14 @@ html.dys .sommaire a[aria-current="true"]{border:2px solid var(--line)}
 .garde{display:grid;justify-items:center;gap:2px;margin:6px 0 10px;padding:14px;border:2px solid var(--line);border-radius:8px;background:repeating-linear-gradient(var(--card) 0 15px,color-mix(in srgb,var(--line) 60%,transparent) 15px 16px);text-align:center}
 .garde strong{font:700 1.1rem var(--f-titre);color:var(--g);margin-top:4px}.garde small{color:var(--muted);margin-top:6px}
 .materiel{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:0 0 8px}
-.materiel .carte{display:grid;gap:2px}.materiel small{color:var(--muted)}
+/* mot souligné qui ouvre une petite bulle avec une photo (Lamy ABC, Augustin, 22/12/2026) */
+.voir-photo{font:inherit;color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer;white-space:nowrap}
+.voir-photo:hover{color:var(--clay)}
+.bulle-photo{position:absolute;z-index:60;width:216px;padding:12px;background:#fffdf9;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgb(0 0 0 / .18)}
+.bulle-photo img{display:block;width:100%;height:auto}
+html.dys .bulle-photo{border:2px solid var(--ink)}
+@media print{.bulle-photo{display:none}}
+.materiel .carte{display:grid;gap:2px;align-content:start}.materiel small{color:var(--muted)}
 .pictos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;margin:0 0 8px}
 .pictos>div{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .pictos .i{flex:none;width:34px;height:34px;padding:6px;border-radius:9px;color:var(--g);background:color-mix(in srgb,var(--g) 12%,transparent)}
@@ -670,7 +678,7 @@ html.livret-mesure #impression{display:block;position:absolute;left:-10000px;top
 <div class="materiel">
   <div class="carte"><i data-ico="classeur"></i><b>1 classeur robuste</b><small>taille standard (A4), épaisseur moyenne (4&nbsp;cm)</small></div>
   <div class="carte"><i data-ico="brouillon"></i><b>1 petit cahier de brouillon</b><small>48 pages, 17 × 22 cm</small></div>
-  <div class="carte"><i data-ico="plume"></i><b>1 stylo plume</b><small>de bonne qualité, comme le Lamy ABC</small></div>
+  <div class="carte"><i data-ico="plume"></i><b>1 stylo plume</b><small>de bonne qualité, comme le <button type="button" class="voir-photo" data-photo="/ma-classe/stylo-plume-lamy-abc.png" data-alt="Un stylo plume Lamy ABC, corps en bois clair, section et capuchon rouges" aria-expanded="false">Lamy ABC</button></small></div>
   <div class="carte"><i data-ico="lire"></i><b>1 livre à lire</b><small>toujours dans le sac</small></div>
 </div>
 <h3 class="titre-bloc">Les bonnes habitudes</h3>
@@ -1274,6 +1282,7 @@ var BADGES_CAHIER = {"cats":["Travail","Participation","Coopération","Responsab
 - À propos | Licence et crédits
 </script>
 
+<script src="/connexion.js"></script>
 <script>
 (function(){
 //NAV-JS
@@ -1821,21 +1830,27 @@ if(!document.fullscreenEnabled){ bp.hidden = true; } else {
   document.addEventListener("fullscreenchange", majPlein); majPlein();
 }
 
-/* Bouton « Se connecter » : ouvre la connexion du Laboratoire, qui ramène ici ensuite.
+/* Bouton « Se connecter » : ouvre la fenêtre de connexion sur la page (connexion.js).
    Élève connecté : même menu « Mon espace personnel » que dans le Laboratoire (Augustin, 10/12/2026) : pastille prénom + classe,
    Mes bilans, Mes erreurs, Mes badges, Mon passeport, Mon comportement (pages du Laboratoire), état de la sauvegarde, déconnexion. */
 const ESPACE = [["bilans","Mes bilans"],["notes","Mes notes"],["historique","Mon historique"],["erreurs","Mes erreurs"],["badges","Mes badges"],["passeport","Mon passeport"],["comportement","Mon comportement"],["lectures","Mes lectures"]];
 /* nom de classe affiché « 6ᵉ 6 », « 5ᵉ LCA » : même règle que le Laboratoire (sync.js nomClasse) */
 const nomClasse = n => { const m = /^\s*([3-6])\s*(?:e|è|ème|eme|ᵉ)\s*[-_.\s]?\s*([0-9A-Za-zÀ-ÿ]+)\s*$/i.exec(String(n||""));
   return m ? m[1]+"ᵉ\u00a0"+(/^[a-zà-ÿ]+$/i.test(m[2]) ? m[2].toUpperCase() : m[2]) : String(n||""); };
+const ouvrirConnexion = () => window.CONNEXION ? window.CONNEXION.ouvrir() : (location.href = "/labo/?retour=/");
 function construireCompte(){
   const z = document.getElementById("compte");
   const LABO = SUR_SITE ? "/labo/" : SITE + "/labo/";
   if(!COMPTE && !PROF){
+    /* sur le site : la fenêtre de connexion s'ouvre ici, sans passer par le Laboratoire (connexion.js, Augustin, 22/12/2026) */
+    if(SUR_SITE){
+      z.innerHTML = '<button type="button" class="compte-b" id="compte-b" aria-haspopup="dialog">Se connecter</button>';
+      document.getElementById("compte-b").addEventListener("click", ouvrirConnexion);
+      return;
+    }
     z.innerHTML = '<button type="button" class="compte-b" id="compte-b" aria-expanded="false">Se connecter</button>'+
       '<div class="compte-menu" id="compte-menu" hidden>'+
-      (SUR_SITE ? '<a href="/labo/?retour=/">Élève'+NB+': me connecter avec ma classe</a><a href="/labo/">Enseignant'+NB+': espace professeur</a>'
-                : '<p>Sur proflesage.fr, ce bouton ouvre la connexion du Laboratoire. Dans cet aperçu, tu peux simuler une connexion'+NB+':</p><button type="button" data-sim="eleve">Simuler un élève connecté</button><button type="button" data-sim="prof">Simuler l’enseignant</button>')+
+      '<p>Sur proflesage.fr, ce bouton ouvre la fenêtre de connexion. Dans cet aperçu, tu peux simuler une connexion'+NB+':</p><button type="button" data-sim="eleve">Simuler un élève connecté</button><button type="button" data-sim="prof">Simuler l’enseignant</button>'+
       '</div>';
   } else if(PROF){
     z.innerHTML = '<button type="button" class="compte-b on" id="compte-b" aria-expanded="false"><span class="compte-n">Enseignant</span></button>'+
@@ -1870,7 +1885,8 @@ function construireCompte(){
 let etatVu = false;
 function etatSauvegarde(){
   const el = document.getElementById("compte-etat"); if(!el || etatVu) return; etatVu = true;
-  const montrer = s => { el.dataset.s = s; el.textContent = {ok:"Sauvegardé", envoi:"Vérification…", horsligne:"Hors ligne : sera sauvegardé plus tard", expire:"Reconnecte-toi dans le Laboratoire"}[s]; };
+  const montrer = s => { el.dataset.s = s; el.textContent = {ok:"Sauvegardé", envoi:"Vérification…", horsligne:"Hors ligne : sera sauvegardé plus tard", expire:""}[s];
+    if(s==="expire"){ const b = document.createElement("button"); b.type = "button"; b.className = "compte-reco"; b.textContent = "Session expirée"+NB+": reconnecte-toi"; b.addEventListener("click", ouvrirConnexion); el.appendChild(b); } };
   if(!SUR_SITE || !COMPTE.jeton) return montrer("ok");
   montrer("envoi");
   fetch("/labo/api/travail", {method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify({jeton:COMPTE.jeton})})
@@ -1879,6 +1895,25 @@ function etatSauvegarde(){
 }
 construireCompte();
 
+
+/* Bulle avec une photo : <button class="voir-photo" data-photo="…" data-alt="…"> ; un deuxième clic, un clic ailleurs ou Échap la ferme */
+(function(){
+  let bulle = null, bouton = null;
+  const fermer = () => { if(!bulle) return; bulle.remove(); bouton.setAttribute("aria-expanded","false"); bulle = bouton = null; };
+  const placer = () => { const r = bouton.getBoundingClientRect(), L = bulle.offsetWidth, H = bulle.offsetHeight, W = document.documentElement.clientWidth;
+    const x = Math.max(12, Math.min(r.left+r.width/2-L/2, W-L-12)), y = r.bottom+10+H > innerHeight && r.top-10-H > 0 ? r.top-10-H : r.bottom+10;
+    bulle.style.left = (x+scrollX)+"px"; bulle.style.top = (y+scrollY)+"px"; };
+  document.addEventListener("click", ev=>{
+    const b = ev.target.closest(".voir-photo"), meme = b && b===bouton;
+    if(!b && ev.target.closest(".bulle-photo")) return;
+    fermer(); if(!b || meme) return;
+    bouton = b; bulle = document.createElement("div"); bulle.className = "bulle-photo"; bulle.setAttribute("role","status");
+    const i = new Image(); i.alt = b.dataset.alt||""; i.width = i.height = 230; i.src = (SUR_SITE ? "" : SITE)+b.dataset.photo;
+    bulle.appendChild(i); document.body.appendChild(bulle); b.setAttribute("aria-expanded","true"); placer();
+  });
+  document.addEventListener("keydown", ev=>{ if(ev.key==="Escape" && bulle){ const b = bouton; fermer(); b.focus(); } });
+  addEventListener("hashchange", fermer); addEventListener("resize", fermer);
+})();
 
 /* Diaporama (page Rentrée projetée au tableau) : ← → ou Page précédente / suivante (télécommandes) changent de partie ;
    ↓ ↑ font défiler la partie puis passent à la suivante / précédente arrivées en bas / en haut ; Échap quitte la présentation. */

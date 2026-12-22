@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 
 PREFIXE = "/brouillon"
-DOSSIERS = r"labo|ma-classe|mots|lire|flashcards|bibliotheque|histoire-du-francais|outils|classe-nav\.js|index\.html|version\.txt"
+DOSSIERS = r"labo|ma-classe|mots|lire|flashcards|bibliotheque|histoire-du-francais|outils|classe-nav\.js|connexion\.js|index\.html|version\.txt"
 
 # /labo/… précédé d'un guillemet, d'une parenthèse, d'un « = » ou d'une accolade (gabarits `${…}/labo`)
 R_CHEMIN = re.compile(r"(?<=[\"'`(=}])/(" + DOSSIERS + r")(?=[/\"'`?#)\s])")
