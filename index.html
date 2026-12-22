@@ -1060,7 +1060,7 @@ html.livret-mesure #impression{display:block;position:absolute;left:-10000px;top
 <template data-page="p-lecture-lectures-de-vacances">
 <p class="chapo">Des idées de livres pour chaque classe et pour chaque vacances. Choisis ta classe, puis tes vacances : il y en a pour tous les lecteurs.</p>
 <div class="vac" data-vacances><p>Chargement des conseils…</p></div>
-<p class="note-bas">Clique sur un livre pour voir sa fiche dans <a href="/lire/">Lire au collège</a>. Pour les autres, ils se trouvent au CDI, à la médiathèque ou en librairie. Sources : <em>Lire au collège</em>, « En vacances, je lis aussi ! » (ministère de l’Éducation nationale, 2026), <em>Lecture Jeune</em> (été 2024 et numéros 124 à 171).</p>
+<p class="note-bas">Clique sur un livre pour voir sa fiche dans <a href="/lire/">Lire au collège</a>. Pour les autres, ils se trouvent au CDI, à la médiathèque ou en librairie. Sources : <em>Lire au collège</em>, « En vacances, je lis aussi ! » (ministère de l’Éducation nationale, 2026), <em>Lecture Jeune</em> (été 2024 et numéros 106 à 172).</p>
 </template>
 
 <template data-page="p-lecture-bibliotheque-de-la-classe">
@@ -1754,7 +1754,7 @@ function preparerContenu(z){
     const R = SUR_SITE ? "" : SITE;
     if(!document.getElementById("vac-css")){ const l = document.createElement("link"); l.id = "vac-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/vacances.css?v=5"; document.head.appendChild(l); }
     if(window.VACANCES) window.VACANCES.monter(vac, {annee:ANNEE_AB, classe:(COMPTE||{}).classe});
-    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/vacances.js?v=6"; sc.onload = ()=>{ const b = document.querySelector("[data-vacances]"); if(b && window.VACANCES) window.VACANCES.monter(b, {annee:ANNEE_AB, classe:(COMPTE||{}).classe}); }; document.head.appendChild(sc); }
+    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/vacances.js?v=7"; sc.onload = ()=>{ const b = document.querySelector("[data-vacances]"); if(b && window.VACANCES) window.VACANCES.monter(b, {annee:ANNEE_AB, classe:(COMPTE||{}).classe}); }; document.head.appendChild(sc); }
   }
   remplirVitrines(z);
   SemAB.remplir(z);

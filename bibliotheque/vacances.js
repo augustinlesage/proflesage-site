@@ -55,7 +55,7 @@ function carte(b){
 let base = null;
 async function monter(z, o){
   if(!base){
-    try{ const r = await fetch(ORIG + "/bibliotheque/vacances.json?v=3"); if(!r.ok) throw 0; base = await r.json(); }
+    try{ const r = await fetch(ORIG + "/bibliotheque/vacances.json?v=4"); if(!r.ok) throw 0; base = await r.json(); }
     catch(e){ z.innerHTML = '<p>Les conseils ne se chargent pas. Recharge la page.</p>'; return; }
   }
   const D = dates((o || {}).annee);
