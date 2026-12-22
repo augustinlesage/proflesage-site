@@ -360,6 +360,9 @@ a.lrow:hover{border-color:var(--clay)}
 @media (max-width:560px){.lrow{grid-template-columns:72px minmax(0,1fr)}.lrow .st{grid-column:2}}
 .test-q{font-size:1.15rem;line-height:1.6}
 .test-q .verbe{font-weight:800}
+/* ceintures : « Valider » à droite du champ s’il y a la place, sinon dessous (Augustin, 17/12/2026) */
+.tq-ligne{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem;margin:1rem 0}
+.tq-ligne .btn{margin-top:0;align-self:center}
 .prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
 .prog>div{height:100%;background:var(--ink);border-radius:99px}
 .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.25rem;font-weight:800;letter-spacing:.12em;background:var(--paper);border:1px dashed var(--clay);border-radius:10px;padding:6px 14px;display:inline-block}
