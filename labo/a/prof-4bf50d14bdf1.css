@@ -74,6 +74,7 @@ nav.tabs a.minor{border-color:transparent;background:transparent;color:var(--mut
 
 .suite{background:var(--sheet);border:2px solid var(--clay);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .suite h3{margin:0;font-size:1.05rem}
+.suite>.btn{align-self:flex-end!important}/* « Continuer » à droite dans la bulle (Augustin, 22/12/2026) */
 .suite .step{display:flex;gap:10px;align-items:flex-start}
 .suite .step b{display:block;font-size:.95rem}
 .suite .step span{font-size:.85rem;color:var(--muted)}
