@@ -1057,6 +1057,12 @@ html.livret-mesure #impression{display:block;position:absolute;left:-10000px;top
 <p class="vide-filtre" hidden>Aucun document pour ce choix.</p>
 </template>
 
+<template data-page="p-lecture-lectures-de-vacances">
+<p class="chapo">Des idées de livres pour chaque classe et pour chaque vacances. Choisis ta classe, puis tes vacances : il y en a pour tous les lecteurs.</p>
+<div class="vac" data-vacances><p>Chargement des conseils…</p></div>
+<p class="note-bas">Clique sur un livre pour voir sa fiche dans <a href="/lire/">Lire au collège</a>. Ceux qui n’ont pas de couverture se trouvent au CDI, à la médiathèque ou en librairie. Sources : <em>Lire au collège</em>, « En vacances, je lis aussi ! » (ministère de l’Éducation nationale, 2026), <em>Lecture Jeune</em> (été 2024).</p>
+</template>
+
 <template data-page="p-lecture-bibliotheque-de-la-classe">
 <div class="bib" data-biblio><p class="bib-compte">Chargement du catalogue…</p></div>
 </template>
@@ -1237,7 +1243,7 @@ var BADGES_CAHIER = {"cats":["Travail","Participation","Coopération","Responsab
 - 4ᵉ | Le Cid, Les Misérables…
 - 3ᵉ | Séquences et préparation au brevet
 # Langue | terracotta
-- Laboratoire | Parcours, entrainements et ceintures | /labo/
+- Laboratoire | Parcours, ateliers, approfondissements et ceintures | /labo/
 - Flashcards | Grammaire, conjugaison, homophones, vocabulaire | /flashcards/
 - Mots nouveaux | Les mots appris en classe, avec leur définition | /mots/
 - Dictées | Dictées préparées et d’entrainement
@@ -1250,7 +1256,7 @@ var BADGES_CAHIER = {"cats":["Travail","Participation","Coopération","Responsab
 # Lecture | bleu
 - Lire au collège | Un guide pour trouver le livre qui te plaira | /lire/
 - Le passeur de poèmes | 256 poèmes, de Ronsard à Grand Corps Malade | /lire/poesie/
-- Lectures de vacances | Des listes par niveau et par envie
+- Lectures de vacances | Des conseils pour chaque classe et chaque vacances
 - Bibliothèque de la classe | Emprunter un livre ou un jeu de la classe
 - Carnet de lecture | Le carnet et les fiches de lecture
 - Comptes-rendus et exposés | Dépliants, exemples, exposés
@@ -1506,12 +1512,12 @@ function dateDuJour(){
 }
 
 const TUILES = [
-  {t:"Laboratoire de la langue", url:"/labo/", ico:"langue", col:"terracotta", d:"Parcours, entrainements et ceintures"},
-  {t:"Flashcards", url:"/labo/#entrainements", ico:"cartes", col:"terracotta", d:"S’entrainer carte par carte, de la 6ᵉ à la 3ᵉ"},
-  {t:"Les mots nouveaux", url:"/mots/", ico:"plume", col:"bois", d:"Le vocabulaire de la classe"},
+  {t:"Laboratoire de la langue", url:"/labo/", ico:"langue", col:"terracotta", d:"Parcours, ateliers, approfondissements et ceintures"},
+  {t:"Flashcards", url:"/labo/#entrainements", ico:"cartes", col:"terracotta", d:"S’entrainer pour acquérir les réflexes"},
+  {t:"Les mots nouveaux", url:"/mots/", ico:"plume", col:"bois", d:"Le vocabulaire à apprendre"},
   {t:"Lire au collège", url:"/lire/", ico:"lire", col:"bleu", d:"Trouver le livre qui te plaira"},
   {t:"Le passeur de poèmes", url:"/lire/poesie/", ico:"poeme", col:"bleu", d:"Trouver le poème qui te parlera"},
-  {t:"Bibliothèque de la classe", url:"#p-lecture-bibliotheque-de-la-classe", ico:"bibliotheque", col:"bleu", d:"Emprunter un livre ou un jeu de la classe"}
+  {t:"Bibliothèque de la classe", url:"#p-lecture-bibliotheque-de-la-classe", ico:"bibliotheque", col:"bleu", d:"Emprunter un livre"}
 ];
 
 function ficheRub(r, detail){
@@ -1741,6 +1747,14 @@ function preparerContenu(z){
     if(!document.getElementById("bib-css")){ const l = document.createElement("link"); l.id = "bib-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/biblio.css?v=10"; document.head.appendChild(l); }
     if(window.BIBLIO) window.BIBLIO.monter(bib);
     else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/biblio.js?v=17"; sc.onload = ()=>{ const b = document.querySelector("[data-biblio]"); if(b && window.BIBLIO) window.BIBLIO.monter(b); }; document.head.appendChild(sc); }
+  }
+  /* Lectures de vacances (22/12/2026) : module chargé à la demande (bibliotheque/vacances.js + vacances.css + vacances.json) */
+  const vac = z.querySelector("[data-vacances]");
+  if(vac){
+    const R = SUR_SITE ? "" : SITE;
+    if(!document.getElementById("vac-css")){ const l = document.createElement("link"); l.id = "vac-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/vacances.css?v=1"; document.head.appendChild(l); }
+    if(window.VACANCES) window.VACANCES.monter(vac, {annee:ANNEE_AB, classe:(COMPTE||{}).classe});
+    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/vacances.js?v=1"; sc.onload = ()=>{ const b = document.querySelector("[data-vacances]"); if(b && window.VACANCES) window.VACANCES.monter(b, {annee:ANNEE_AB, classe:(COMPTE||{}).classe}); }; document.head.appendChild(sc); }
   }
   remplirVitrines(z);
   SemAB.remplir(z);
