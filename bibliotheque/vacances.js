@@ -19,10 +19,10 @@ const PERIODES = [
 /* les mêmes pictogrammes que dans la bibliothèque de la classe */
 const PROFILS = [
   ["Pour se lancer", "Des livres courts ou faciles à suivre, si tu lis peu ou si tu reprends la lecture.", "#d6e6f5", '<path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/>'],
-  ["Pour avancer", "Des romans qui se lisent bien, si tu lis de temps en temps.", "#f1e6cc", '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/>'],
+  ["Pour avancer", "Des livres qui se lisent bien, si tu lis de temps en temps.", "#f1e6cc", '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/>'],
   ["Pour aller loin", "Des livres plus longs ou plus exigeants, si tu aimes déjà beaucoup lire.", "#e3dcf1", '<path d="m8 3 4 8 5-5 5 15H2L8 3z"/>']];
 const LIVRE = '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>';
-const SOURCES = {m: "Sélection du ministère", j: "Sélection de Lecture Jeune"};
+const SOURCES = {m: "Sélection du ministère", j: "Sélection de Lecture Jeune", l: "Vu dans la revue Lecture Jeune"};
 
 const iso = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 const dateFr = s => s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4);
@@ -44,7 +44,7 @@ function niveauDeLEleve(classe){
 }
 
 function carte(b){
-  const im = b.c ? '<img src="' + ORIG + "/lire/couvertures/" + esc(b.i) + '.jpg" alt="" loading="lazy" width="72" height="108">' : '<span class="vac-sans">' + svg(LIVRE, "vac-p") + '</span>';
+  const im = b.c ? '<img src="' + ORIG + "/lire/couvertures/" + esc(b.c) + '.jpg?v=2" alt="" loading="lazy" width="72" height="108">' : '<span class="vac-sans">' + svg(LIVRE, "vac-p") + '</span>';
   const infos = [b.g, b.p ? b.p + "\u00a0pages" : ""].filter(Boolean).join(" · ");
   const corps = im + '<div><h5>' + esc(b.t) + '</h5>' + (b.a ? '<p class="vac-a">' + esc(b.a) + '</p>' : "") + '<p class="vac-g">' + esc(infos) + '</p><p class="vac-x">' + esc(b.x) + '</p>'
     + (b.s ? '<p class="vac-s">' + SOURCES[b.s] + '</p>' : "") + '</div>';
@@ -54,7 +54,7 @@ function carte(b){
 let base = null;
 async function monter(z, o){
   if(!base){
-    try{ const r = await fetch(ORIG + "/bibliotheque/vacances.json?v=1"); if(!r.ok) throw 0; base = await r.json(); }
+    try{ const r = await fetch(ORIG + "/bibliotheque/vacances.json?v=2"); if(!r.ok) throw 0; base = await r.json(); }
     catch(e){ z.innerHTML = '<p>Les conseils ne se chargent pas. Recharge la page.</p>'; return; }
   }
   const D = dates((o || {}).annee);

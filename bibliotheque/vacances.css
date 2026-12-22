@@ -33,3 +33,5 @@ a.vac-l:hover{border-color:var(--g)}
 .vac+.note-bas{margin-top:26px}
 html.dys .vac-l,html.dys .vac-theme{border-width:2px}
 html.dys .vac-seg button[aria-pressed="true"]{border:2px solid var(--ink)}
+/* nombre impair (la bande dessinée est seule sur sa ligne) : la carte prend toute la largeur */
+.vac-liste li:last-child:nth-child(odd){grid-column:1/-1}

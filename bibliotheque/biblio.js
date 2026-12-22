@@ -252,7 +252,7 @@ function monter(racine){
 
   async function charger(){
     try {
-      const r = await fetch(ORIG + "/bibliotheque/catalogue.json?v=7"); base = await r.json();
+      const r = await fetch(ORIG + "/bibliotheque/catalogue.json?v=8"); base = await r.json();
     } catch(e){ annonce("Le catalogue ne s’est pas chargé. Recharge la page.", true); return; }
     if(role === "prof"){
       try { S = await appel("biblio", {}, true); }

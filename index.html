@@ -1060,7 +1060,7 @@ html.livret-mesure #impression{display:block;position:absolute;left:-10000px;top
 <template data-page="p-lecture-lectures-de-vacances">
 <p class="chapo">Des idées de livres pour chaque classe et pour chaque vacances. Choisis ta classe, puis tes vacances : il y en a pour tous les lecteurs.</p>
 <div class="vac" data-vacances><p>Chargement des conseils…</p></div>
-<p class="note-bas">Clique sur un livre pour voir sa fiche dans <a href="/lire/">Lire au collège</a>. Ceux qui n’ont pas de couverture se trouvent au CDI, à la médiathèque ou en librairie. Sources : <em>Lire au collège</em>, « En vacances, je lis aussi ! » (ministère de l’Éducation nationale, 2026), <em>Lecture Jeune</em> (été 2024).</p>
+<p class="note-bas">Clique sur un livre pour voir sa fiche dans <a href="/lire/">Lire au collège</a>. Les autres, et les bandes dessinées, se trouvent au CDI, à la médiathèque ou en librairie. Sources : <em>Lire au collège</em>, « En vacances, je lis aussi ! » (ministère de l’Éducation nationale, 2026), <em>Lecture Jeune</em> (été 2024 et numéros 124 à 171).</p>
 </template>
 
 <template data-page="p-lecture-bibliotheque-de-la-classe">
@@ -1746,15 +1746,15 @@ function preparerContenu(z){
     const R = SUR_SITE ? "" : SITE;
     if(!document.getElementById("bib-css")){ const l = document.createElement("link"); l.id = "bib-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/biblio.css?v=10"; document.head.appendChild(l); }
     if(window.BIBLIO) window.BIBLIO.monter(bib);
-    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/biblio.js?v=17"; sc.onload = ()=>{ const b = document.querySelector("[data-biblio]"); if(b && window.BIBLIO) window.BIBLIO.monter(b); }; document.head.appendChild(sc); }
+    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/biblio.js?v=18"; sc.onload = ()=>{ const b = document.querySelector("[data-biblio]"); if(b && window.BIBLIO) window.BIBLIO.monter(b); }; document.head.appendChild(sc); }
   }
   /* Lectures de vacances (22/12/2026) : module chargé à la demande (bibliotheque/vacances.js + vacances.css + vacances.json) */
   const vac = z.querySelector("[data-vacances]");
   if(vac){
     const R = SUR_SITE ? "" : SITE;
-    if(!document.getElementById("vac-css")){ const l = document.createElement("link"); l.id = "vac-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/vacances.css?v=1"; document.head.appendChild(l); }
+    if(!document.getElementById("vac-css")){ const l = document.createElement("link"); l.id = "vac-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/vacances.css?v=2"; document.head.appendChild(l); }
     if(window.VACANCES) window.VACANCES.monter(vac, {annee:ANNEE_AB, classe:(COMPTE||{}).classe});
-    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/vacances.js?v=1"; sc.onload = ()=>{ const b = document.querySelector("[data-vacances]"); if(b && window.VACANCES) window.VACANCES.monter(b, {annee:ANNEE_AB, classe:(COMPTE||{}).classe}); }; document.head.appendChild(sc); }
+    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/vacances.js?v=2"; sc.onload = ()=>{ const b = document.querySelector("[data-vacances]"); if(b && window.VACANCES) window.VACANCES.monter(b, {annee:ANNEE_AB, classe:(COMPTE||{}).classe}); }; document.head.appendChild(sc); }
   }
   remplirVitrines(z);
   SemAB.remplir(z);
