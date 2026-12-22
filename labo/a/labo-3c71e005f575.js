@@ -36140,7 +36140,7 @@ const LABO = (function () {
     if (a === 'voir') {
       const inp = item.querySelector('.blank'), rep = (Array.isArray(x) ? x[1] : x.r).split('|');
       inp.value = rep[0]; inp.disabled = true; item.querySelector('.acts').innerHTML = '';
-      fb(item, false, `<strong>Réponse${NB}: ${rep.join(' / ')}.</strong> ${(Array.isArray(x) ? x[2] : x.x) || ''}`);
+      fb(item, false, `<strong>Réponse${NB}: ${rep.join(' / ')}${pt(rep[rep.length - 1])}</strong> ${(Array.isArray(x) ? x[2] : x.x) || ''}`);
     }
     if (a === 'grp' && e.kind === 'cadre') {
       if (item.dataset.fini) return;
@@ -39335,7 +39335,7 @@ window.ATELIER = ATELIER;
   let tic = null;
   function lancerChrono() { clearInterval(tic); tic = setInterval(() => { const el = document.getElementById('rv-chrono'), p = lirePlan(); if (!el || !p) { clearInterval(tic); return; } el.textContent = mmss((Date.now() - p.t0) / 1000); }, 1000); }
   function rendre() { LABO.route(); }
-  function fbHTML(ok, bonne, expl) { const f = document.getElementById('rv-fb'); if (!f) return; f.className = 'fb ' + (ok ? 'ok' : 'ko'); f.innerHTML = ok ? '<strong>Juste.</strong>' + (expl ? ' ' + nb(expl) : '') : `<strong>Pas tout à fait.</strong> La bonne réponse${NB}: <b>${nb(bonne)}</b>.${expl ? ' ' + nb(expl) : ''}`; f.hidden = false; }
+  function fbHTML(ok, bonne, expl) { const f = document.getElementById('rv-fb'); if (!f) return; f.className = 'fb ' + (ok ? 'ok' : 'ko'); f.innerHTML = ok ? '<strong>Juste.</strong>' + (expl ? ' ' + nb(expl) : '') : `<strong>Pas tout à fait.</strong> La bonne réponse${NB}: <b>${nb(bonne)}</b>${/[.!?…]$/.test(String(bonne).replace(/<[^>]+>/g, '').trim()) ? '' : '.'}${expl ? ' ' + nb(expl) : ''}`; f.hidden = false; }
   function suivantBtn(z, txt) { const r = document.createElement('div'); r.className = 'row'; r.innerHTML = `<button type="button" class="btn" data-rv="next">${txt || 'Question suivante'}</button>`; z.appendChild(r); const b = r.querySelector('button'); b.focus({ preventScroll: true }); }
   document.addEventListener('click', ev => {
     const b = ev.target.closest('[data-rv]'); if (!b || !document.getElementById('vue') || !document.getElementById('vue').contains(b)) return;
