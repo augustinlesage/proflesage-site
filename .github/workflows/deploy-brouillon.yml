@@ -30,7 +30,7 @@ jobs:
           php -l _brouillon/labo/api/config.php
           php -l _brouillon/entree.php
 
-      - name: Textes sous droits : poésie, critiques de Lecture Jeune (chiffrés dans le dépôt public, lus seulement par le serveur)
+      - name: Textes sous droits, poésie et critiques de Lecture Jeune (chiffrés dans le dépôt public, lus seulement par le serveur)
         env:
           POESIE_CLE: ${{ secrets.POESIE_CLE }}
         run: |
