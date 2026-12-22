@@ -46,18 +46,24 @@ function niveauDeLEleve(classe){
 function carte(b){
   const im = b.c ? '<img src="' + ORIG + "/lire/couvertures/" + esc(b.c) + '.jpg?v=2" alt="" loading="lazy" width="72" height="108">' : '<span class="vac-sans">' + svg(LIVRE, "vac-p") + '</span>';
   const infos = [b.g, b.p ? b.p + "\u00a0pages" : ""].filter(Boolean).join(" · ");
-  const corps = im + '<div><h5>' + esc(b.t) + '</h5>' + (b.a ? '<p class="vac-a">' + esc(b.a) + '</p>' : "") + '<p class="vac-g">' + esc(infos) + '</p><p class="vac-x">' + esc(b.x) + '</p>'
-    + (b.s ? '<p class="vac-s">' + SOURCES[b.s] + '</p>' : "") + '</div>';
+  /* le lien du titre couvre toute la carte ; le cartouche de Lecture Jeune reste un bouton à part, au-dessus */
+  const titre = b.u ? '<a class="vac-lien" href="' + ORIG + "/lire/" + esc(b.u.replace("/lire/", "")) + '" title="Voir la fiche dans Lire au collège">' + esc(b.t) + '</a>' : esc(b.t);
+  const critique = window.LECTURE_JEUNE && LECTURE_JEUNE.a(b.i);
+  const corps = im + '<div><h5>' + titre + '</h5>' + (b.a ? '<p class="vac-a">' + esc(b.a) + '</p>' : "") + '<p class="vac-g">' + esc(infos) + '</p><p class="vac-x">' + esc(b.x) + '</p>'
+    + (b.s && !(critique && b.s === "l") ? '<p class="vac-s">' + SOURCES[b.s] + '</p>' : "")
+    + (critique ? '<button type="button" class="vac-s" data-critique="' + esc(b.i) + '" data-titre="' + esc(b.t) + '" aria-haspopup="dialog" title="Lire la critique de la revue">' + SOURCES.l + '</button>' : "") + '</div>';
   const cl = /^(Bande dessinée|Manga)$/.test(b.g) && !b.u ? "vac-l vac-bd" : "vac-l";
-  return b.u ? '<li><a class="vac-l" href="' + ORIG + "/lire/" + esc(b.u.replace("/lire/", "")) + '" title="Voir la fiche dans Lire au collège">' + corps + '</a></li>' : '<li><div class="' + cl + '">' + corps + '</div></li>';
+  return '<li><div class="' + cl + '">' + corps + '</div></li>';
 }
 
 let base = null;
 async function monter(z, o){
   if(!base){
-    try{ const r = await fetch(ORIG + "/bibliotheque/vacances.json?v=4"); if(!r.ok) throw 0; base = await r.json(); }
+    try{ const r = await fetch(ORIG + "/bibliotheque/vacances.json?v=5"); if(!r.ok) throw 0; base = await r.json(); }
     catch(e){ z.innerHTML = '<p>Les conseils ne se chargent pas. Recharge la page.</p>'; return; }
   }
+  /* les critiques : sans elles, le cartouche reste un simple texte */
+  if(!window.LECTURE_JEUNE) await new Promise(ok => { const sc = document.createElement("script"); sc.src = ORIG + "/bibliotheque/lecture-jeune.js?v=1"; sc.onload = sc.onerror = ok; document.head.appendChild(sc); });
   const D = dates((o || {}).annee);
   let choix = null; try{ choix = JSON.parse(sessionStorage.getItem(CLE)); }catch(e){}
   if(!choix || !base.sel[choix.n] || !base.sel[choix.n][choix.p]) choix = {n: niveauDeLEleve((o || {}).classe), p: periodeDuJour(D)};
@@ -76,6 +82,7 @@ async function monter(z, o){
       + PROFILS.map((f, i) => '<section class="vac-f"><div class="vac-ft"><span class="vac-rond" style="background:' + f[2] + '">' + svg(f[3], "vac-p") + '</span><div><h4>' + f[0] + '</h4><p>' + f[1] + '</p></div></div><ul class="vac-liste">'
         + base.sel[choix.n][choix.p][i].map(k => carte(base.livres[k])).join("") + '</ul></section>').join("");
   }
+  z.querySelector(".vac-r").addEventListener("click", e => { const c = e.target.closest("[data-critique]"); if(c) LECTURE_JEUNE.ouvrir(c.dataset.critique, c.dataset.titre); });
   z.querySelectorAll(".vac-seg button").forEach(b => b.addEventListener("click", () => {
     if(b.dataset.n) choix.n = b.dataset.n; else choix.p = b.dataset.p;
     try{ sessionStorage.setItem(CLE, JSON.stringify(choix)); }catch(e){}
