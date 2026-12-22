@@ -1528,6 +1528,21 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
 :root :is(.fab-barre,.flu-barre) .btn.ghost{background:var(--sheet)}
 /* Bulle du texte à lire (ateliers et ceintures de lecture, atelier de fluence) : fond « page de livre » légèrement crème, distinct des bulles de questions */
 :root :is(.lt-texte,.flu-texte){background:color-mix(in srgb,var(--sun) 9%,var(--sheet));border-color:color-mix(in srgb,var(--sun) 40%,var(--line))}
+/* Texte bien centré dans les bulles-boutons (Augustin, 22/12/2026 : « centre le texte bien au milieu de la bulle, fais-le partout ») :
+   la ligne est rognée à la hauteur des majuscules et à la ligne de base (text-box), quelle que soit la police (système, OpenDyslexic) ;
+   le rembourrage vertical est augmenté d'autant (≈ 0,4 em de chaque côté) pour garder la même hauteur de bulle.
+   Suite dans serveur/prof.css (.p-maj, .tb-cols) et serveur/sync.css (.esp-bar). */
+@supports (text-box: trim-both cap alphabetic){
+  :where(.btn,.opt,.levels button,.filters button,.fcp-bar a,.chemin){text-box:trim-both cap alphabetic}
+  /* le rognage ne s'applique pas au texte d'une boite flex : ces deux bulles passent en inline-block (icônes et pastilles espacées par une marge) */
+  .btn,.chemin{display:inline-block;text-align:center;vertical-align:middle}
+  :where(.btn,.chemin)>*{margin-inline:3px;vertical-align:middle}
+  .btn{padding-top:calc(8px + .4em);padding-bottom:calc(8px + .4em)}
+  .btn.small{padding-top:calc(5px + .4em);padding-bottom:calc(5px + .4em)}
+  .levels button,.opt,.chemin{padding-top:calc(6px + .4em);padding-bottom:calc(6px + .4em)}
+  .filters button{padding-top:calc(5px + .4em);padding-bottom:calc(5px + .4em)}
+  .fcp-bar a{padding-top:calc(4px + .4em);padding-bottom:calc(4px + .4em)}
+}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
@@ -1941,4 +1956,5 @@ html.dys .nt-hist b.nt-rate{color:var(--ink)}
   .nt-hist td:nth-child(2),.nt-hist td:nth-child(3),.nt-hist td:nth-child(4){grid-column:1/-1}
   .nt-hist td:nth-child(4){color:var(--muted);font-size:.9rem}
 }
+@supports (text-box: trim-both cap alphabetic){.esp-bar .fcp-bar a{padding-top:calc(4px + .4em);padding-bottom:calc(4px + .4em)}} /* texte centré (labo.css, 22/12/2026) */
 
