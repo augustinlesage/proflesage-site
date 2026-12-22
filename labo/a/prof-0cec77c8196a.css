@@ -1,3 +1,4 @@
+@font-face{font-family:"Literata";src:url(literata-4a03a60dc4a7.woff2) format("woff2");font-weight:200 900;font-style:normal;font-display:swap}@font-face{font-family:"Literata";src:url(literata-i-a3a6796d8526.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 
 /* Laboratoire de la langue — feuille de style commune (reprise de la maquette d'accueil validée le 04/11/2026).
    Charte commune avec les flashcards (08/11/2026) : fond gris-bleu, cartes blanches, bordures fines, bleu ardoise (--clay, --icon), accent encre (--acc) ; brick ne sert qu'aux erreurs ; les ceintures sont les seules couleurs vives. */
@@ -1208,7 +1209,7 @@ html.dys .cart-geste{border-color:var(--ink)}html.dys .cart-geste .cart-l{backgr
 .lt-texte{max-height:calc(100vh - var(--haut,64px) - 40px);overflow:auto;padding:18px 18px 14px}
 .lt-chapeau{font-style:italic;color:var(--muted);font-size:.92rem;margin:0 0 12px}
 .lt-titre{margin:0 0 10px;font-size:1.05rem}
-.lt-lignes{font-family:Georgia,"Times New Roman",serif;font-size:1.02rem;line-height:1.75}
+.lt-lignes{font-family:"Literata",Georgia,"Times New Roman",serif;font-size:1.02rem;line-height:1.75}
 .dys .lt-lignes{font-family:inherit}
 .lt-l{display:grid;grid-template-columns:2.2em 1fr;align-items:baseline}
 .lt-l.al .lt-t{text-indent:1.4em}
@@ -1291,7 +1292,7 @@ html.dys .cart-geste{border-color:var(--ink)}html.dys .cart-geste .cart-l{backgr
 .flu-pros{margin:14px 0 0;border:1px solid var(--line);border-radius:10px;padding:8px 14px 10px;display:flex;flex-direction:column;gap:6px}
 .flu-pros legend{font-weight:700;padding:0 4px}
 .flu-pros label{display:flex;gap:8px;align-items:baseline}
-.flu-texte{font-family:Georgia,"Times New Roman",serif;font-size:1.18rem;line-height:2.1;padding:18px 22px}
+.flu-texte{font-family:"Literata",Georgia,"Times New Roman",serif;font-size:1.18rem;line-height:2.1;padding:18px 22px}
 .flu-texte p{margin:0 0 .7em;text-indent:1.4em}
 .flu-texte p:last-child{margin-bottom:0}
 .flu-w{border-radius:4px;padding:1px 0;transition:background .15s,color .15s;-webkit-box-decoration-break:clone;box-decoration-break:clone}

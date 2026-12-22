@@ -8,12 +8,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Literata";src:url(fonts/literata.woff2) format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Literata";src:url(fonts/literata-italique.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 :root{
   --paper:#fbf5ee; --sun:#f7cc73; --sun-bright:#ffcf71; --card:#fff; --card-soft:#fafbfb;
   --ink-navy:#373e56; --sage:#5f706e; --chalkboard:#6b8174; --wood:#94614b; --clay:#b27560;
   --coral:#e67660; --peach:#f19f81; --blush:#f7e4d5;
   --font-display: ui-rounded, "Arial Rounded MT Bold", "Fredoka", system-ui, sans-serif;
-  --font-poeme: Georgia, "Times New Roman", serif;
+  --font-poeme: "Literata", Georgia, "Times New Roman", serif;
   --font-text: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --radius-card:24px; --radius-panel:12px; --radius-badge:8px;
 }
@@ -217,7 +219,14 @@ a.choice span small{display:block;font-weight:500;font-size:15px;color:var(--sag
 .poeme-head .by{color:var(--sage);font-weight:600;margin:0 0 4px;font-size:18px}
 .poeme-head .rec{color:var(--sage);font-size:15px;margin:0 0 14px}
 .poeme{white-space:pre-wrap;font-family:var(--font-poeme);font-size:19px;line-height:1.7;margin:18px 0 22px;padding:18px 22px;background:var(--paper);border-radius:var(--radius-panel);border-left:6px solid var(--sun)}
-.poeme.prose{white-space:normal}.poeme.prose p{font-size:19px;margin:0 0 .8em}
+.poeme.prose{white-space:normal}
+.poeme.avec-notes{display:grid;grid-template-columns:minmax(0,max-content) minmax(200px,1fr);column-gap:32px;white-space:normal;align-items:start}
+.avec-notes .v{white-space:pre-wrap;min-height:1.7em}
+.avec-notes.prose .v{margin:0 0 .8em}
+.avec-notes .n{font:14px/1.35 var(--font-text);color:var(--ink-navy);position:relative}
+.avec-notes .n .in{position:absolute;left:0;right:0;top:.3em}
+.avec-notes .n p{margin:0 0 6px;padding-left:10px;border-left:3px solid var(--sun)}
+.avec-notes .n sup,.avec-notes .gl sup{font-size:.7em}.poeme.prose p{font-size:19px;margin:0 0 .8em}
 .ou{background:var(--card-soft);border:2px dashed var(--sage);border-radius:var(--radius-panel);padding:14px 18px;margin:14px 0 18px;font-size:16px}
 .ou b{font-family:var(--font-display);font-weight:600;font-size:18px;display:block;margin-bottom:4px}
 .ou ul{margin:4px 0 0;padding-left:20px}
@@ -247,7 +256,7 @@ a.choice span small{display:block;font-weight:500;font-size:15px;color:var(--sag
 .prof-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin:6px 0 10px;font-size:15px}
 .prof-form input{font:15px var(--font-text);padding:7px 12px;border:2px solid var(--ink-navy);border-radius:999px;background:#fff}
 .lire-lien{font-size:15px;margin-top:14px}
-@media (max-width:700px){.poeme{font-size:16px;padding:14px 14px}.hero .ill.svg{max-width:200px}}
+@media (max-width:700px){.poeme{font-size:16px;padding:14px 14px}.poeme.avec-notes{grid-template-columns:1fr}.avec-notes .n p{margin:2px 0 8px 12px}.avec-notes .n .in{position:static;transform:none!important}.hero .ill.svg{max-width:200px}}
 @media print{.poeme{background:#fff;border:0;padding:0}}
 </style>
 </head>
@@ -411,14 +420,43 @@ function renderChoices(list){
 function srcList(p){
   return '<ul>' + p.src.map(s => '<li><em>'+esc(s.m)+'</em>'+(s.p?', page '+s.p:'')+'</li>').join('') + '</ul>';
 }
-function marque(html, gl){
-  const parts = [];
-  gl.forEach((g, k) => {
-    const w = esc(g[0]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/’/g, "['’]");
-    const re = new RegExp('(^|[^\\p{L}\\u0001])(' + w + ')(?![\\p{L}])', 'iu');
-    html = html.replace(re, (m, a, b) => { parts.push('<span class="gl" title="'+esc(g[1])+'">' + b + '<sup>' + (k+1) + '</sup></span>'); return a + '\u0001' + (parts.length-1) + '\u0002'; });
+function placerNotes(){
+  document.querySelectorAll('.avec-notes').forEach(box => {
+    box.style.paddingBottom = '';
+    const ins = [...box.querySelectorAll('.n .in')];
+    if(!ins.length || getComputedStyle(ins[0]).position !== 'absolute') return;
+    let bas = -1e9;
+    ins.forEach(el => { el.style.transform = ''; const r = el.getBoundingClientRect(); const d = Math.max(0, bas + 6 - r.top); if(d) el.style.transform = 'translateY(' + d + 'px)'; bas = r.bottom + d; });
+    const depasse = bas - box.getBoundingClientRect().bottom + 18;
+    if(depasse > 0) box.style.paddingBottom = (parseFloat(getComputedStyle(box).paddingBottom) + depasse) + 'px';
   });
-  return html.replace(/\u0001(\d+)\u0002/g, (m, n) => parts[+n]);
+}
+addEventListener('resize', placerNotes);
+if(document.fonts) document.fonts.ready.then(placerNotes);
+function poemeHTML(p){
+  const gl = p.gl || [], prose = p.f === 'prose';
+  const units = prose ? p.x.split(/\n\s*\n/).map(t => t.replace(/\n/g,' ')) : p.x.split('\n');
+  if(!gl.length) return prose ? '<div class="poeme prose">' + units.map(t => '<p>'+esc(t)+'</p>').join('') + '</div>' : '<div class="poeme">'+esc(p.x)+'</div>';
+  const used = new Set(), rows = [];
+  let num = 0;
+  const res = gl.map(g => new RegExp('(^|[^\\p{L}])(' + esc(g[0]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/’/g, "['’]") + ')(?![\\p{L}])', 'iu'));
+  units.forEach(u => {
+    let h = esc(u); const notes = [];
+    gl.forEach((g, k) => {
+      if(used.has(k)) return;
+      const m = h.match(res[k]); if(!m) return;
+      used.add(k); num++;
+      const at = m.index + m[1].length;
+      h = h.slice(0, at) + '<span class="gl">' + m[2] + '<sup>' + num + '</sup></span>' + h.slice(at + m[2].length);
+      notes.push([num, g]);
+    });
+    rows.push([h, notes]);
+  });
+  const rest = gl.map((g, k) => [k, g]).filter(([k]) => !used.has(k));
+  if(rest.length){ const r = rows.find(x => x[0].trim()) || rows[0]; r[1] = rest.map(([k, g]) => [++num, g]).concat(r[1]); }
+  const note = n => '<p><sup>'+n[0]+'</sup> <b>'+esc(n[1][0])+'</b>\u202f: '+esc(n[1][1])+'</p>';
+  return '<div class="poeme avec-notes' + (prose ? ' prose' : '') + '">' + rows.map(([h, ns]) =>
+    (prose ? '<p class="v">'+h+'</p>' : '<div class="v">'+(h || ' ')+'</div>') + '<div class="n">' + (ns.length ? '<div class="in">' + ns.map(note).join('') + '</div>' : '') + '</div>').join('') + '</div>';
 }
 function renderPoem(i){
   const p0 = PO[i], on = inR(i);
@@ -426,10 +464,7 @@ function renderPoem(i){
   let h = '<header class="poeme-head"><h1>'+esc(p.t)+'</h1><p class="by">'+esc(p.a)+'</p>' +
     '<p class="rec">'+(p.r?'<em>'+esc(p.r)+'</em>':'')+(p.r&&p.y?', ':'')+(p.y?esc(p.y):'')+'</p></header>';
   if(p.x){
-    const gl = p.gl || [];
-    if(p.f === 'prose') h += '<div class="poeme prose">' + p.x.split(/\n\s*\n/).map(t => '<p>'+marque(esc(t.replace(/\n/g,' ')), gl)+'</p>').join('') + '</div>';
-    else h += '<div class="poeme">'+marque(esc(p.x), gl)+'</div>';
-    if(gl.length) h += '<div class="mots-expl"><b>Mots expliqués</b><ol>' + gl.map(g => '<li><b>'+esc(g[0])+'</b>\u202f: '+esc(g[1])+'</li>').join('') + '</ol></div>';
+    h += poemeHTML(p);
     if(p.ex) h += '<p class="note">Ce texte est un extrait : le poème complet est plus long.</p>';
     if(p.src.length && estProf()) h += '<div class="ou"><b>Dans les manuels</b> <small>(visible par le professeur seulement)</small>'+srcList(p)+'</div>';
   } else if(p.pr){
@@ -541,7 +576,7 @@ function route(){
   else if(h === 'mon-recueil'){ html = monRecueil(); nav = 'recueil'; document.title = 'Mon recueil · Le passeur de poèmes'; }
   else if(h === 'credits'){ html = credits(); document.title = 'Crédits · Le passeur de poèmes'; }
   else { html = home(); nav = 'accueil'; document.title = 'Le passeur de poèmes'; }
-  view.innerHTML = html;
+  view.innerHTML = html; requestAnimationFrame(placerNotes);
   document.querySelectorAll('nav.main a').forEach(a => { if(a.dataset.nav === nav) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   fillGrid(); updateCalc();
   window.scrollTo(0, 0);
