@@ -161,6 +161,10 @@ main{min-width:0;padding-block:28px 56px;padding-left:max(28px,env(safe-area-ins
 .tableau .date{font:600 .95rem var(--f-titre);opacity:.85}
 .tableau h1{font:700 clamp(1.9rem,4.4vw,2.8rem)/1.15 var(--f-titre);margin:.25em 0 .2em;text-wrap:balance;letter-spacing:.01em}
 .tableau p{margin:0;max-width:56ch;opacity:.92}
+/* Raccourcis dans le tableau vert (22/12/2026) : titre à la craie, tuiles posées sur le tableau */
+.tableau h2.titre{color:var(--chalk);margin:30px 0 14px}
+.tableau .tuiles{margin-bottom:12px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.tableau a.tuile{color:var(--ink)}
 .craies{position:absolute;right:26px;bottom:10px;display:flex;gap:6px}
 .craies i{display:block;width:26px;height:7px;border-radius:3px;background:var(--chalk)}
 .craies i:nth-child(2){background:var(--sun)}
@@ -1512,10 +1516,10 @@ function vueAccueil(){
   return '<section class="tableau"><div class="date">'+dateDuJour()+'</div>'+
     '<h1>La classe de M.&nbsp;Lesage</h1>'+
     '<p>Le site de français de la classe. Les cours, les outils pour s’entraîner, les lectures et tout ce qu’il faut pour le brevet.</p>'+
-    '<div class="craies" aria-hidden="true"><i></i><i></i><i></i></div></section>'+
     '<h2 class="titre">Raccourcis</h2><div class="tuiles">'+
       TUILES.map(t=>'<a class="tuile" data-g style="--g:var(--c-'+t.col+')" href="'+esc(href(t))+'"'+cible(t)+'><span class="puce">'+ic(t.ico)+'</span><b>'+t.t+'</b><span>'+t.d+'</span></a>').join("")+
-    '</div>'+pied();
+    '</div>'+
+    '<div class="craies" aria-hidden="true"><i></i><i></i><i></i></div></section>'+pied();
 }
 
 function compte(list){ let on=0, tot=0; const f=a=>a.forEach(i=>{ if(i.prof) return; tot++; if(i.url || (i.vue && aContenu(i))) on++; f(i.enfants); }); list.forEach(r=>f(r.items)); return [on,tot]; }
