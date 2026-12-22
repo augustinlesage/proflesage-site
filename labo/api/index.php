@@ -20,6 +20,7 @@ const BILANS_PAR_ELEVE = 60;
 const ORIGINES = ['https://proflesage.fr', 'https://www.proflesage.fr'];
 require_once __DIR__ . '/biblio.php';   /* Bibliothèque de la classe (15/12/2026) */
 require_once __DIR__ . '/poesie.php';   /* Poésie au collège : textes réservés aux connectés (22/12/2026) */
+require_once __DIR__ . '/critiques.php';   /* Critiques complètes de Lecture Jeune, réservées aux connectés (23/12/2026) */
 
 /* ---------------------------- configuration et dossiers ---------------------------- */
 function config(): array {
@@ -522,6 +523,7 @@ function ouvrirSession(array $c, array $e, string $pin, bool $nouveau): array {
 function eleve(string $action, array $body): void {
   if (strpos($action, 'biblio-') === 0) biblioEleve($action, $body);
   if (strpos($action, 'poesie-') === 0) poesieEleve($action, $body);
+  if ($action === 'critique-lj') critiqueEleve($action, $body);
   if ($action === 'reglages') repondre(reglages());
   if ($action === 'classe') {
     $c = classeParCode($body['code'] ?? ''); if (!$c) erreur('Code de classe inconnu.', 404);
@@ -769,6 +771,7 @@ function gammesMotDe($r) { $g = is_array($r['gammesMot'] ?? null) ? $r['gammesMo
 function prof(string $action, array $body): void {
   if (strpos($action, 'biblio') === 0) biblioProf($action, $body);
   if (strpos($action, 'poesie-') === 0) poesieProf($action);
+  if ($action === 'critique-lj') critiqueProf($action, $body);
   /* autoriser un élève à refaire le diagnostic d'entrée d'un parcours (08/12/2026) ; retirer = annuler */
   if ($action === 'diag-refaire') {
     $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $pid = (string) ($body['pid'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');

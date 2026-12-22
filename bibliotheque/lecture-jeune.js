@@ -1,7 +1,9 @@
 /* Critiques de la revue Lecture Jeune (Augustin, 23/12/2026) : cliquer sur le cartouche « Sélection de Lecture Jeune » ouvre la critique.
    Sert à Lire au collège (lire/index.html) et aux Lectures de vacances (bibliotheque/vacances.js).
    Fichier écrit par site-classe/lecture-jeune/critiques.py (projet) : ne pas modifier les données ici.
-   Revue sous droits : un résumé écrit pour les élèves et une courte citation, jamais l'article.
+   Revue sous droits : ici, un résumé écrit pour les élèves et une courte citation, jamais l'article.
+   L'article complet n'est donné qu'aux élèves connectés et au professeur, par le serveur du Laboratoire
+   (labo/api/critiques.php, une critique à la fois ; Augustin, 23/12/2026).
    Champs : n numéro, d date, s signature, o ouvrage lu par la revue s'il est différent, q citation, r résumé, m = conseillé sans article. */
 (function(){
 "use strict";
@@ -90,27 +92,61 @@ const C = {
 "9782811675615":{"n":"139","d":"septembre 2011","q":"Une réussite absolue que ce récit intimiste et bien construit","r":"La couverture est gaie, mais l’histoire est un drame dès la première page. La fidélité du chien bouleverse, face à des humains qui abandonnent un homme malade. Un coup de cœur.","s":"Cécile Robin-Lapeyre"},
 "9782351423554":{"n":"129","d":"mars 2009","q":"un graphisme de qualité et un sujet passionnant","r":"Un manga historique, ce qui est rare, et très bien documenté sur les Vikings. Pour la revue, la série a tout pour devenir un classique.","s":"Sébastien Féranec"},
 "9782203183865":{"n":"171","d":"septembre 2019","q":"Un magnifique support de réflexion","r":"Ni le berger ni le loup n’est le méchant. Le dessin fait sentir le froid, la neige et le danger de la haute montagne. La revue le conseille plutôt aux plus grands.","s":"Colette Broutin"},
-"9782081506268":{"n":"142","d":"juin 2012","q":"une œuvre devenue classique","r":"Maus a été la première bande dessinée à recevoir le prix Pulitzer, aux États-Unis. La revue admire sa façon de montrer comment la douleur se transmet des parents aux enfants.","o":"MetaMaus, le livre où l’auteur explique son travail"},
+"9782081506268":{"n":"142","d":"juin 2012","q":"une œuvre devenue classique","r":"Maus a été la première bande dessinée à recevoir le prix Pulitzer, aux États-Unis. La revue admire sa façon de montrer comment la douleur se transmet des parents aux enfants.","o":"MetaMaus, le livre où l’auteur explique son travail","s":"Cécile Robin-Lapeyre"},
 "9782373492590":{"n":"170","d":"juin 2019","q":"ce premier tome une réussite","r":"Du suspense sans trop d’angoisse, des planètes étonnantes et des scènes drôles. Autre atout : la série est courte, en cinq volumes.","s":"Camille Boby de la Chapelle"},
 "9782369810889":{"n":"151","d":"septembre 2014","q":"Portrait sobre et profond","r":"Rose grandit plus vite que son amie, et c’est un peu triste. La bande dessinée évite les clichés sur l’adolescence. Le rythme est lent, les dessins sont beaux et froids.","s":"Lisa Labbe"},
 "9782844142405":{"n":"106","d":"juin 2003","q":"l’histoire autobiographique de l’auteur","r":"L’enfance en Iran pendant la révolution et la guerre, puis l’exil et une adolescence difficile. La revue le conseille à tous."}
 };
 const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"}[c]));
 const CSS = `
-.lj-d{box-sizing:border-box;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;margin:auto;padding:22px 24px;border:1px solid var(--line,var(--clay,#b27560));border-radius:18px;background:var(--card,#fff);color:var(--ink,var(--ink-navy,#373e56));font-size:1rem;line-height:1.55;text-align:left}
+.lj-d{box-sizing:border-box;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:hidden;margin:auto;padding:22px 0;border:1px solid var(--line,var(--clay,#b27560));border-radius:18px;background:var(--card,#fff);color:var(--ink,var(--ink-navy,#373e56));font-size:1rem;line-height:1.55;text-align:left}
 .lj-d::backdrop{background:rgba(30,36,54,.45)}
-.lj-d>*{margin:0}
+.lj-d[open]{display:flex;flex-direction:column}
+.lj-d *{margin:0}
+.lj-d .lj-h{flex:none;padding:0 24px 10px;border-bottom:1px solid var(--line,#eadfd1)}
+.lj-d .lj-b{flex:0 1 auto;min-height:0;overflow:auto;padding:0 24px}
+.lj-d .lj-b>:first-child{margin-top:14px}
 .lj-d h2{font-family:var(--f-titre,var(--font-display,inherit));font-size:1.3rem;line-height:1.3;padding-right:44px;overflow-wrap:break-word}
 .lj-d .lj-n,.lj-d .lj-p{color:var(--muted,var(--sage,#5f706e));font-size:.9rem;line-height:1.5}
 .lj-d .lj-n{margin-top:6px}
 .lj-d blockquote{margin-top:16px;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,currentColor 7%,transparent);font-size:1.05rem}
 .lj-d .lj-r{margin-top:16px}
 .lj-d .lj-p{margin-top:16px}
-.lj-d .lj-x{position:absolute;top:14px;right:14px;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
-.lj-d .lj-x:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.lj-d.lj-g{width:min(680px,calc(100vw - 32px))}
+.lj-d h3{margin-top:20px;font-family:var(--f-titre,var(--font-display,inherit));font-size:1.05rem;line-height:1.3}
+.lj-d .lj-t{margin-top:8px;overflow-wrap:break-word}
+.lj-d .lj-s{margin-top:8px;text-align:right;color:var(--muted,var(--sage,#5f706e));font-size:.9rem;line-height:1.5}
+.lj-d .lj-c{padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lj-d .lj-c:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.lj-d .lj-x{position:absolute;top:14px;right:14px;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--card,#fff);color:inherit;cursor:pointer}
+.lj-d .lj-x:hover{background:color-mix(in srgb,currentColor 10%,var(--card,#fff))}
 .lj-d .lj-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .lj-d .lj-x:focus-visible{outline:2px solid currentColor;outline-offset:-2px}`;
-let d = null;
+let d = null, ouvert = "";
+/* ---------- critique complète : élève connecté (labo.compte) ou professeur (mot de passe gardé pour cet onglet) */
+const API = /^https?:$/.test(location.protocol) ? "/labo/api" : null;
+const compte = () => { try{ const c = JSON.parse(localStorage.getItem("labo.compte")); return c && c.jeton ? c : null; }catch(e){ return null; } };
+const mdpProf = () => { try{ return sessionStorage.getItem("labo.prof") || ""; }catch(e){ return ""; } };
+const gardees = {};
+async function complete(isbn){
+  if(gardees[isbn]) return gardees[isbn];
+  const m = mdpProf(), c = compte();
+  const r = await fetch(API + (m ? "/prof/critique-lj" : "/critique-lj"), {method:"POST",
+    headers: m ? {"content-type":"application/json", "x-prof":m} : {"content-type":"application/json"},
+    body: JSON.stringify(m ? {isbn} : {isbn, jeton:c.jeton})});
+  if(r.status === 401 || r.status === 403) throw new Error("connexion");
+  const x = await r.json();
+  if(!r.ok || !Array.isArray(x.avis) || !x.avis.length) throw new Error("absente");
+  return gardees[isbn] = x.avis;
+}
+const texte = t => esc(t).replace(/&lt;(\/?)i&gt;/g, "<$1em>");
+const signature = s => esc(s).replace(/ &amp; lu et conseillé par /, "<br>Lu et conseillé aussi par ");
+function seConnecter(){
+  d.close();
+  const aller = () => window.CONNEXION ? window.CONNEXION.ouvrir() : (location.href = "/labo/?retour=" + encodeURIComponent(location.pathname));
+  if(window.CONNEXION) return aller();
+  const s = document.createElement("script"); s.src = "/connexion.js"; s.onload = s.onerror = aller; document.head.appendChild(s);
+}
 function ouvrir(isbn, titre){
   const c = C[isbn];
   if(!c) return;
@@ -119,18 +155,36 @@ function ouvrir(isbn, titre){
     d = document.createElement("dialog"); d.className = "lj-d"; d.setAttribute("aria-labelledby", "lj-t");
     d.addEventListener("click", e => {
       const r = d.getBoundingClientRect(), dehors = e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
-      if(dehors || e.target.closest(".lj-x")) d.close();
+      if(e.target.closest(".lj-c")) seConnecter();
+      else if(dehors || e.target.closest(".lj-x")) d.close();
     });
     document.body.appendChild(d);
   }
-  d.innerHTML = '<button type="button" class="lj-x" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'
+  const tete = '<div class="lj-h"><button type="button" class="lj-x" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'
     + '<h2 id="lj-t"><em>' + esc(titre) + '</em></h2>'
-    + '<p class="lj-n">' + (c.m ? "Conseillé par" : "Critique de") + ' la revue <em>Lecture Jeune</em>, n°\u00a0' + esc(c.n) + ', ' + esc(c.d) + (c.s ? '<br>Article de ' + esc(c.s) : "") + (c.o ? '<br>À propos de ce livre\u202f: ' + esc(c.o) : "") + '</p>'
-    + '<blockquote>«\u202f' + esc(c.q) + '\u202f»</blockquote>'
+    + '<p class="lj-n">' + (c.m ? "Conseillé par" : "Critique de") + ' la revue <em>Lecture Jeune</em>, n°\u00a0' + esc(c.n) + ', ' + esc(c.d) + (c.s ? '<br>Article de ' + esc(c.s) : "") + (c.o ? '<br>À propos de ce livre\u202f: ' + esc(c.o) : "") + '</p></div>';
+  const corps = h => { d.innerHTML = tete + '<div class="lj-b" tabindex="0">' + h + '</div>'; };
+  const court = '<blockquote>«\u202f' + esc(c.q) + '\u202f»</blockquote>'
     + '<p class="lj-r">' + esc(c.r) + '</p>'
     + '<p class="lj-p">' + (c.m ? "La phrase entre guillemets vient de la revue." : "La phrase entre guillemets vient de la revue. Le reste est un résumé de la critique.") + '</p>';
+  const lien = (avant, mot, apres) => '<p class="lj-p" role="status">' + avant + '<button type="button" class="lj-c">' + mot + '</button>' + apres + '</p>';
+  const connecte = API && (mdpProf() || compte());
+  ouvert = isbn; d.classList.remove("lj-g");
+  corps(court + (c.m || !API ? "" : connecte ? '<p class="lj-p" role="status">Chargement de la critique complète…</p>' : lien("", "Connecte-toi", " pour lire la critique complète.")));
   d.showModal();
-  d.scrollTop = 0;
+  if(c.m || !connecte) return;
+  complete(isbn).then(avis => {
+    if(ouvert !== isbn) return;
+    d.classList.add("lj-g");
+    corps('<h3>En bref</h3><p class="lj-t">' + esc(c.r) + '</p>'
+      + avis.map((a, i) => '<h3>' + (i ? "Autre avis" : "La critique complète") + '</h3>' + (i ? "" : '<p class="lj-n">Elle peut raconter une partie de l’histoire.</p>') + '<p class="lj-t">' + texte(a.t) + '</p>' + (a.s ? '<p class="lj-s">' + signature(a.s) + '</p>' : "")).join("")
+      + '<p class="lj-p">Texte de la revue <em>Lecture Jeune</em>, réservé aux élèves connectés.</p>');
+    d.querySelector(".lj-x").focus();
+  }).catch(e => {
+    if(ouvert !== isbn) return;
+    d.querySelector('[role="status"]').outerHTML = e.message === "connexion" ? lien("Ta connexion a expiré\u202f: ", "reconnecte-toi", " pour lire la critique complète.")
+      : '<p class="lj-p" role="status">La critique complète ne s’affiche pas pour le moment.</p>';
+  });
 }
 window.LECTURE_JEUNE = {a: isbn => Object.hasOwn(C, isbn), ouvrir};
 })();
