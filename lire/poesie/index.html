@@ -225,7 +225,8 @@ a.choice span small{display:block;font-weight:500;font-size:15px;color:var(--sag
 .avec-notes.prose .v{margin:0 0 .8em}
 .avec-notes .n{font:14px/1.35 var(--font-text);color:var(--ink-navy);position:relative}
 .avec-notes .n .in{position:absolute;left:0;right:0;top:.3em}
-.avec-notes .n p{margin:0 0 6px;padding-left:10px;border-left:3px solid var(--sun)}
+.avec-notes .n p{position:relative;margin:0 0 8px;padding:7px 11px;background:#fff;border:1.5px solid #e6d9cb;border-radius:12px;box-shadow:0 2px 6px rgba(55,62,86,.08)}
+.avec-notes .n p::before{content:"";position:absolute;left:-7px;top:11px;width:11px;height:11px;background:#fff;border-left:1.5px solid #e6d9cb;border-bottom:1.5px solid #e6d9cb;transform:rotate(45deg)}
 .avec-notes .n sup,.avec-notes .gl sup{font-size:.7em}.poeme.prose p{font-size:19px;margin:0 0 .8em}
 .ou{background:var(--card-soft);border:2px dashed var(--sage);border-radius:var(--radius-panel);padding:14px 18px;margin:14px 0 18px;font-size:16px}
 .ou b{font-family:var(--font-display);font-weight:600;font-size:18px;display:block;margin-bottom:4px}
@@ -256,7 +257,7 @@ a.choice span small{display:block;font-weight:500;font-size:15px;color:var(--sag
 .prof-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin:6px 0 10px;font-size:15px}
 .prof-form input{font:15px var(--font-text);padding:7px 12px;border:2px solid var(--ink-navy);border-radius:999px;background:#fff}
 .lire-lien{font-size:15px;margin-top:14px}
-@media (max-width:700px){.poeme{font-size:16px;padding:14px 14px}.poeme.avec-notes{grid-template-columns:1fr}.avec-notes .n p{margin:2px 0 8px 12px}.avec-notes .n .in{position:static;transform:none!important}.hero .ill.svg{max-width:200px}}
+@media (max-width:700px){.poeme{font-size:16px;padding:14px 14px}.poeme.avec-notes{grid-template-columns:1fr}.avec-notes .n p{margin:4px 0 10px 14px}.avec-notes .n p::before{left:16px;top:-7px;transform:rotate(135deg)}.avec-notes .n .in{position:static;transform:none!important}.hero .ill.svg{max-width:200px}}
 @media print{.poeme{background:#fff;border:0;padding:0}}
 </style>
 </head>
