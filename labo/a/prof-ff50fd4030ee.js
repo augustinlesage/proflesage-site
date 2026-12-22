@@ -1465,14 +1465,16 @@ window.LABO_BILANS_REF={"p":{"n6":{"t":"Parcours 6ᵉ","s":[{"id":"6-P1","t":"Ve
 
   /* ---------- affichage ---------- */
   const barre = p => p == null ? '<span class="muted small">pas encore de résultat</span>' : `<span class="bl-barre"><span style="width:${Math.max(3, p)}%" class="${p >= 80 ? 'ok' : p >= 60 ? 'moy' : 'ko'}"></span></span><b class="bl-pct">${p}${NB}%</b>`;
+  /* avancée d'un domaine (Augustin, 22/12/2026 : « si 5/12 étapes, on ne devrait pas avoir 97 % ») : la barre et le pourcentage montrent la part des étapes terminées ; la réussite est écrite à part */
+  const avancee = d => { const p = d.total ? Math.floor(100 * d.faites / d.total) : 0; return `<span class="bl-barre"><span style="width:${p}%" class="${p >= 100 ? 'ok' : 'av'}"></span></span><b class="bl-pct">${p}${NB}%</b>`; };
   function html(B, o) {
     o = o || {}; const prof = !!o.prof;
     const lien = (href, txt) => prof ? txt : `<a href="${href}">${txt}</a>`;
-    const T = prof ? { dom: 'Réussite par domaine', no: 'Notions', er: 'Erreurs récurrentes', dg: 'Diagnostics', pl: 'Pour son prochain entrainement' }
-      : { dom: 'Ma réussite par domaine', no: 'Mes notions', er: 'Mes erreurs récurrentes', dg: 'Mes diagnostics', pl: 'Pour ton prochain entrainement' };
+    const T = prof ? { dom: 'Avancée par domaine', no: 'Notions', er: 'Erreurs récurrentes', dg: 'Diagnostics', pl: 'Pour son prochain entrainement' }
+      : { dom: 'Mon avancée par domaine', no: 'Mes notions', er: 'Mes erreurs récurrentes', dg: 'Mes diagnostics', pl: 'Pour ton prochain entrainement' };
     if (B.vide && !o.seul) return `<div class="card bl-vide"><p>${prof ? 'Pas encore de résultat dans les parcours.' : `Tu n’as pas encore de résultat dans les parcours. Commence par le ${lien('#diag-' + B.main, 'diagnostic de ton parcours')}${NB}: tes bilans se rempliront au fil de ton travail.`}</p></div>`;
-    const doms = `<section class="card bl-sec"><h3>${T.dom}</h3><p class="small muted">Moyenne des étapes terminées et des séries d’approfondissement${B.actifs.length > 1 ? ', tous parcours confondus' : ''}.</p>
-      <ul class="bl-doms">${B.doms.map(d => `<li class="m-${d.cl}"><span class="bl-dn"><span class="mdot"></span>${esc(d.nom)}</span><span class="bl-dv">${barre(d.moy)}</span><span class="small muted bl-df">${d.faites}/${d.total} étape${d.total > 1 ? 's' : ''}</span></li>`).join('')}</ul></section>`;
+    const doms = `<section class="card bl-sec"><h3>${T.dom}</h3><p class="small muted">La barre montre la part des étapes terminées${B.actifs.length > 1 ? ', tous parcours commencés confondus' : ''}. La réussite est la moyenne des résultats dans les étapes et les séries d’approfondissement déjà faites.</p>
+      <ul class="bl-doms">${B.doms.map(d => `<li class="m-${d.cl}"><span class="bl-dn"><span class="mdot"></span>${esc(d.nom)}</span><span class="bl-dv">${avancee(d)}</span><span class="small muted bl-df">${d.faites}/${d.total} étape${d.total > 1 ? 's' : ''}<span class="bl-reu">${d.moy == null ? 'pas encore de résultat' : `réussite ${d.moy}${NB}%`}</span></span></li>`).join('')}</ul></section>`;
     const nT = B.notions.acquis.length + B.notions.fragile.length + B.notions.travail.length;
     const notions = `<section class="card bl-sec"><h3>${T.no}</h3>${nT ? `<p class="small muted">D’après ${prof ? 'le' : 'ton'} dernier diagnostic et ${prof ? 'les' : 'tes'} résultats dans les étapes.</p><div class="bl-nots">${['travail', 'fragile', 'acquis'].map(s => `<div class="bl-ncol ${s}"><h4>${ST_T[s]} <span>${B.notions[s].length}</span></h4>${B.notions[s].length ? `<ul>${B.notions[s].map(n => `<li>${nb(n.nom)}</li>`).join('')}</ul>` : '<p class="small muted">Aucune.</p>'}</div>`).join('')}</div>`
       : `<p class="small muted">${prof ? 'Pas encore de diagnostic.' : `Fais le ${lien('#diag-' + B.main, 'diagnostic')} pour voir où tu en es.`}</p>`}</section>`;
@@ -2868,16 +2870,17 @@ ${tuiles}${aRevoir}${tab ? `<p class="small mb-mots-l"><b>${Rv.length > L.length
       L.push({ p: 'parcours', dg: 1, pct: Math.round(+h.ok / +h.n * 100) || 0, d: ev ? new Date(ev.ts) : d, cle,
         lib: (h.k === 's' ? 'Examen de fin de parcours' : 'Diagnostic') + (NP[h.pid] ? ' (parcours ' + NP[h.pid] + ')' : ''), sc: `${+h.ok || 0}/${h.n}` });
     }
-    /* La fabrique des mots (17/12/2026) : chaque séance terminée (journal), sinon la dernière gardée dans l'état ; partie Approfondissement */
-    const FAB = 'Fabrique des mots · ', vuF = new Set();
+    /* ateliers avec un score (La fabrique des mots 17/12/2026, Lire et comprendre et Les gestes du grammairien 22/12/2026) : chaque séance terminée (journal),
+       sinon la dernière gardée dans l'état ; partie Approfondissement */
+    const FABS = [['Fabrique des mots · ', 'Fabrique des mots'], ['Lecture · ', 'Atelier de lecture'], ['Gestes du grammairien · ', 'Gestes du grammairien']], fab = id => FABS.find(f => String(id || '').indexOf(f[0]) === 0), vuF = new Set();
     for (const e of a.J) {
-      if (e.t !== 'exercice' || String(e.id || '').indexOf(FAB) !== 0 || !+e.n || !e.ts) continue;
+      const f = e.t === 'exercice' && fab(e.id); if (!f || !+e.n || !e.ts) continue;
       const sig = e.id + '|' + e.date + '|' + e.ok + '/' + e.n + '|' + e.sec; if (vuF.has(sig)) continue; vuF.add(sig); vuF.add(e.id);
-      L.push({ p: 'approfondissement', pct: Math.round(+e.ok / +e.n * 100), d: new Date(e.ts), cle: e.id, lib: 'Fabrique des mots «' + NB + e.id.slice(FAB.length) + NB + '»', sc: `${e.ok}/${e.n}` });
+      L.push({ p: 'approfondissement', pct: Math.round(+e.ok / +e.n * 100), d: new Date(e.ts), cle: e.id, lib: f[1] + ' «' + NB + e.id.slice(f[0].length) + NB + '»', sc: `${e.ok}/${e.n}` });
     }
     for (const [k, x] of Object.entries(obj(obj(etat.labo).exercices))) {
-      if (k.indexOf(FAB) !== 0 || vuF.has(k) || !x || !+x.n) continue; const d = deFr(x.date); if (!d) continue;
-      L.push({ p: 'approfondissement', pct: Math.round(+x.ok / +x.n * 100), d, cle: k, lib: 'Fabrique des mots «' + NB + k.slice(FAB.length) + NB + '»', sc: `${x.ok}/${x.n}` });
+      const f = fab(k); if (!f || vuF.has(k) || !x || !+x.n) continue; const d = deFr(x.date); if (!d) continue;
+      L.push({ p: 'approfondissement', pct: Math.round(+x.ok / +x.n * 100), d, cle: k, lib: f[1] + ' «' + NB + k.slice(f[0].length) + NB + '»', sc: `${x.ok}/${x.n}` });
     }
     for (const s of a.valides) L.push({ p: 'entrainements', pct: s.pct, d: s.d, lib: 'Lot «' + NB + s.nom + NB + '»', sc: `${s.ok}/${s.n}` });
     for (const [id, s] of Object.entries(obj(obj(etat.labo).ceintures))) {
@@ -3072,7 +3075,7 @@ ${legende(true)}<div class="mb-c" data-c="tout">${courbe(EX, true)}</div>${PARTS
 
     /* --- détail par partie --- */
     const tab = (k, contenu) => `<div class="mb-det" data-t="${k}"${k === 'parcours' ? '' : ' hidden'}>${contenu}</div>`;
-    const detP = B ? LABO_BILANS.html(B, { seul: ['doms', 'notions', 'diags'] }) + `<p class="small muted">Tes erreurs qui reviennent souvent sont dans <a href="#erreurs">Mes erreurs</a>, avec le mémo qui explique la règle.</p>` : '';
+    const detP = B ? LABO_BILANS.html(B, { seul: ['doms', 'notions'] }) + `<p class="small muted">Tes erreurs qui reviennent souvent sont dans <a href="#erreurs">Mes erreurs</a>, avec le mémo qui explique la règle.</p>` : '';
     const detA = AP.length ? `<div class="tw"><table class="bl-tab"><thead><tr><th>Date</th><th>Étape</th><th>Série</th><th>Meilleur score</th><th></th></tr></thead><tbody>${AP.map(([k, x]) => ({ k, x, e: etapeDe(R, k), d: deFr(x.date) })).sort((p, q) => (q.d || 0) - (p.d || 0)).map(({ k, x, e }) =>
       `<tr><td>${esc(x.date || '')}</td><td>${escI(e ? e.t : k)} <span class="small muted">(${esc(LABO_BILANS.NOMP[e && e.pid] || '')})</span></td><td>${e && e.serie === 'd' ? 'défi' : 'consolidation'}</td><td class="n">${x.score}/${x.total} <span class="muted small">(${Math.round(x.score / x.total * 100)}${NNB}%)</span></td><td>${e && e.i >= 0 ? `<a href="#serie-${esc(e.pid)}-${e.i}-${e.serie}">Refaire</a>` : ''}</td></tr>`).join('')}</tbody></table></div>`
       : `<p class="small muted">Aucune série pour l’instant. Les séries conseillées pour toi sont dans <a href="#approfondissement">Approfondissement</a>.</p>`;
@@ -3083,9 +3086,16 @@ ${legende(true)}<div class="mb-c" data-c="tout">${courbe(EX, true)}</div>${PARTS
     const detC = CL.length ? `<div class="tw"><table class="bl-tab"><thead><tr><th>Ceinture</th><th>Essais</th><th>Meilleur score</th><th>État</th></tr></thead><tbody>${CL.map(c => { const H = Array.isArray(c.s.hist) ? c.s.hist : [], best = H.reduce((m, h) => h.n && h.sc / h.n > m.v ? { v: h.sc / h.n, t: `${h.sc}/${h.n}` } : m, { v: -1, t: c.s.score != null ? `${c.s.score}/${c.s.total}` : '–' });
       return `<tr><td><a href="#ceinture-${esc(c.id)}">${esc(c.long.replace(/^Ceinture /, ''))}</a></td><td class="n">${H.length || c.s.essais || 1}</td><td class="n">${esc(best.t)}</td><td>${c.s.etat === 'validee' ? 'validée par M.' + NB + 'Lesage' : c.s.etat === 'reussie' ? `réussie le ${esc(c.s.date || '')}, <b>à faire valider</b>` : 'pas encore réussie'}</td></tr>`; }).join('')}</tbody></table></div>`
       : `<p class="small muted">Aucun essai pour l’instant. Choisis ta première ceinture dans <a href="#ceintures">Ceintures</a>.</p>`;
+    /* ateliers et diagnostics : chacun son onglet (Augustin, 22/12/2026) */
+    const AT = typeof LABO_NOTES !== 'undefined' ? LABO_NOTES.ateliers(etat.labo) : [];
+    const detAt = AT.length ? `<div class="tw"><table class="bl-tab"><thead><tr><th>Date</th><th>Atelier</th><th>Travail</th><th>Résultat</th><th>Note /20</th></tr></thead><tbody>${AT.map(x =>
+      `<tr><td>${esc(x.date)}</td><td><a href="${x.href}">${esc(x.type)}</a></td><td>${esc(x.nom || '–')}</td><td>${esc(x.res)}</td><td class="n">${x.note == null ? '<span class="small muted">sans note</span>' : String(x.note).replace('.', ',')}</td></tr>`).join('')}</tbody></table></div>`
+      : `<p class="small muted">Aucun atelier pour l’instant. Les ateliers sont en haut de la page <a href="#approfondissement">Approfondissement</a>.</p>`;
+    const detD = B ? LABO_BILANS.html(B, { seul: ['diags'] }) : '';
+    const ONG = PARTS.flatMap(p => p[0] === 'approfondissement' ? [p, ['ateliers', 'Ateliers']] : [p]).concat([['diagnostics', 'Diagnostics']]);
     const det = `<section class="card bl-sec mb-detail"><h3>Le détail, partie par partie</h3>
-<nav class="fcp-bar mb-ong" aria-label="Choisir une partie">${PARTS.map(([k, n], i) => `<a href="#bilans" data-mb-tab="${k}"${i ? '' : ' aria-current="page"'}>${n}</a>`).join('')}</nav>
-${tab('parcours', detP)}${tab('approfondissement', detA)}${tab('entrainements', detE)}${tab('ceintures', detC)}</section>`;
+<nav class="fcp-bar mb-ong" aria-label="Choisir une partie">${ONG.map(([k, n], i) => `<a href="#bilans" data-mb-tab="${k}"${i ? '' : ' aria-current="page"'}>${n}</a>`).join('')}</nav>
+${tab('parcours', detP)}${tab('approfondissement', detA)}${tab('ateliers', detAt)}${tab('entrainements', detE)}${tab('ceintures', detC)}${tab('diagnostics', detD)}</section>`;
 
     return `<div class="mes-bilans"><section class="card bl-sec mb-bravo"><p>${bravo}</p></section>${cartes}${plan}${tuiles}${prog2}${tps}${det}${mots(etat, !!ctx.prof)}</div>`;
   }
@@ -3381,7 +3391,7 @@ ${lien ? '<p class="small"><a href="/#p-lecture-bibliotheque-de-la-classe">Voir 
    notesEleve) : si l'un change, changer l'autre. Une note par partie du Labo, puis la note du trimestre = moyenne des parties notées.
    - Parcours : chaque étape terminée = (justes du premier coup + moitié des justes avec l'aide) / questions × 20, au demi-point ;
      moyenne + 0,5 par gamme d'écriture validée (au plus +2, sans dépasser 20).
-   - Approfondissement : chaque série (consolidation ou défi), même calcul ; moyenne.
+   - Approfondissement : chaque série (consolidation ou défi), même calcul, et chaque atelier noté (ateliers(), 22/12/2026) ; moyenne.
    - Entrainements : lots de flashcards de la période, note du barème du professeur (temps, performance, cohérence).
    - Ceintures : chaque test compté, réussi ou raté = score / total × 20 au demi-point ; moyenne.
    Périodes : les trimestres réglés dans le Cahier de suivi (fins des trimestres 1 et 2), sinon l'année scolaire.
@@ -3436,6 +3446,20 @@ const LABO_NOTES = (function () {
      rec : { etat, gammes } (compte de l'élève) ; P : période ; o : { validees, bar, niv } (barèmes du professeur) */
   const noteSeance = x => +x.total ? Math.min(20, Math.round((+x.score + (+x.aide || 0) / 2) / +x.total * 20 * 2) / 2) : null;
   const noteCeinture = (sc, n) => +n ? Math.round(+sc / +n * 20 * 2) / 2 : null;
+  /* ateliers (Augustin, 22/12/2026 : ils s'ajoutent aux notes) : dernier résultat gardé dans labo.exercices. La fabrique des mots, Lire et comprendre et
+     Les gestes du grammairien ont un score, donc une note sur 20 qui compte dans l'Approfondissement ; fluence et calligraphie sont montrées sans note. */
+  const ATELIERS = [['Fabrique des mots · ', 'La fabrique des mots', '#fabrique', 1], ['Lecture · ', 'Lire et comprendre', '#lecture', 1], ['Gestes du grammairien · ', 'Les gestes du grammairien', '#approfondissement', 1],
+    ['Fluence · ', 'Atelier de fluence', '#fluence', 0], ['Atelier de calligraphie', 'Atelier de calligraphie', '#atelier-ecriture', 0]];
+  function ateliers(labo) {
+    const L = [];
+    for (const [k, x] of Object.entries((labo || {}).exercices || {})) {
+      const A = ATELIERS.find(a => k.indexOf(a[0]) === 0); if (!A || !x || !+x.n || !x.date) continue;
+      const nom = k.slice(A[0].length), flu = A[2] === '#fluence', cal = A[2] === '#atelier-ecriture';
+      L.push({ k, type: A[1], nom, href: A[2], date: x.date, ok: +x.ok || 0, n: +x.n, sec: x.sec != null && !flu ? +x.sec : null, note: A[3] ? noteCeinture(x.ok, x.n) : null,
+        res: flu ? `${+x.ok || 0} mots justes en une minute` : cal ? `${+x.ok || 0}/${+x.n} bases faites` : `${+x.ok || 0}/${+x.n}` });
+    }
+    return L.sort((a, b) => jour(b.date) - jour(a.date));
+  }
   function calcul(rec, P, o) {
     o = o || {}; rec = rec || {};
     const etat = rec.etat || {}, labo = etat.labo || {}, PA = labo.parcours || {}, prog = PA.prog || {}, items = [];
@@ -3448,6 +3472,12 @@ const LABO_NOTES = (function () {
       S[p].push(note);
       items.push({ p, date: x.date, quoi: `${e.par ? esc(e.par) + ' · ' : ''}${escI(e.etape)}${appro ? ' · ' + (m[3] === 'c' ? 'consolidation' : 'défi') : ''}`,
         res: `${+x.score || 0}/${+x.total} du premier coup${+x.aide ? `, ${+x.aide} avec l’aide` : ''}`, note: virg(note) });
+    }
+    let nbAt = 0;
+    for (const A of ateliers(labo)) {
+      if (!dans(P, A.date)) continue;
+      if (A.note != null) { S.approfondissement.push(A.note); nbAt++; }
+      items.push({ p: 'approfondissement', at: 1, date: A.date, quoi: `${esc(A.type)}${A.nom ? ' · ' + esc(A.nom) : ''}`, res: esc(A.res), note: A.note != null ? virg(A.note) : '' });
     }
     /* gammes d'écriture validées : +0,5 chacune sur la note de Parcours, au plus +2 */
     const G = Object.entries(rec.gammes || {}).filter(([, d]) => typeof d === 'string' && dans(P, d)).sort((a, b) => jour(a[1]) - jour(b[1]));
@@ -3483,7 +3513,7 @@ const LABO_NOTES = (function () {
     }
     const N = {
       parcours: { note: nParc, nb: S.parcours.length, moy: mP, bonus, gammes: G.length },
-      approfondissement: { note: moyenne(S.approfondissement), nb: S.approfondissement.length },
+      approfondissement: { note: moyenne(S.approfondissement), nb: S.approfondissement.length - nbAt, ateliers: nbAt },
       entrainements: { note: kE ? kE.note : null, nb: kE ? kE.lots.length : 0, k: kE },
       ceintures: { note: moyenne(tests), nb: tests.length }
     };
@@ -3508,18 +3538,19 @@ const LABO_NOTES = (function () {
     /* les quatre parties du trimestre choisi */
     h += `<h3 class="nt-h">${PL[t].nom}${NB}: ${X.moy == null ? 'pas encore de note' : `<span class="nt-moy">${virg(X.moy)}/20</span>`}</h3>`;
     h += `<div class="mb-parts nt-parts">${PARTIES.map(([k, n]) => { const x = X.N[k];
-      let det = x.note == null ? 'Pas de travail noté pendant cette période.' : plur(x.nb, UNITE[k]);
+      let det = x.note == null ? 'Pas de travail noté pendant cette période.' : [x.nb || !x.ateliers ? plur(x.nb, UNITE[k]) : '', x.ateliers ? plur(x.ateliers, ['atelier', 'ateliers']) : ''].filter(Boolean).join(' et ');
       if (k === 'parcours' && x.note != null && x.bonus) det += ` · moyenne ${virg(x.moy)} + ${virg(x.bonus)} pour ${plur(x.gammes, ['gamme validée', 'gammes validées'])}`;
       if (k === 'entrainements' && x.k) { const K = x.k, pt = v => virg(Math.round(v * 10) / 10); det += ` · temps ${pt(K.pts.temps)}/${pt(K.max.temps)}, réussite ${pt(K.pts.perf)}/${pt(K.max.perf)}, choix des lots ${pt(K.pts.coh)}/${pt(K.max.coh)}`; }
       return `<div class="mb-part nt-part${x.note == null ? ' nt-vide' : ''}" style="--pc:var(--m-${k});--ps:var(--m-${k}-soft)"><span class="mb-tag">${n}</span><b class="nt-pn">${x.note == null ? '–' : virg(x.note)}${x.note == null ? '' : '<small>/20</small>'}</b><span class="small muted">${det}</span></div>`; }).join('')}</div>`;
     const notees = PARTIES.filter(([k]) => X.N[k].note != null);
-    if (notees.length) h += `<p class="small nt-calc">Comment ${tu ? 'ta' : 'sa'} note est calculée${NB}: c’est la moyenne des parties du Labo où ${tu ? 'tu as' : 'l’élève a'} une note${notees.length > 1 ? `, (${notees.map(([k]) => virg(X.N[k].note)).join(' + ')}) / ${notees.length} = ${virg(X.moy)}` : ''}. Une partie sans travail ne compte pas. Chaque étape, série ou test est noté sur 20${NB}: une réponse juste du premier coup compte un point, une réponse trouvée avec l’aide un demi-point. Chaque gamme d’écriture validée ajoute 0,5 point à la note de Parcours (au plus +2). La note des Entrainements tient compte du temps de travail, de la réussite et du choix des lots${opt.validees ? '. Une ceinture réussie compte quand le professeur l’a validée' : ''}.</p>`;
+    if (notees.length) h += `<p class="small nt-calc">Comment ${tu ? 'ta' : 'sa'} note est calculée${NB}: c’est la moyenne des parties du Labo où ${tu ? 'tu as' : 'l’élève a'} une note${notees.length > 1 ? `, (${notees.map(([k]) => virg(X.N[k].note)).join(' + ')}) / ${notees.length} = ${virg(X.moy)}` : ''}. Une partie sans travail ne compte pas. Chaque étape, série, atelier avec un score ou test est noté sur 20${NB}: une réponse juste du premier coup compte un point, une réponse trouvée avec l’aide un demi-point. Les ateliers notés comptent dans l’Approfondissement. Chaque gamme d’écriture validée ajoute 0,5 point à la note de Parcours (au plus +2). La note des Entrainements tient compte du temps de travail, de la réussite et du choix des lots${opt.validees ? '. Une ceinture réussie compte quand le professeur l’a validée' : ''}.</p>`;
     /* l'historique de toutes les notes de la période */
-    const F = o.f && NOMP[o.f] ? o.f : '', L = X.items.filter(x => !F || x.p === F);
+    const FILTRES = PARTIES.flatMap(p => p[0] === 'approfondissement' ? [p, ['ateliers', 'Ateliers']] : [p]), rub = x => x.at ? 'ateliers' : x.p;
+    const F = FILTRES.some(([k]) => k === o.f) ? o.f : '', L = X.items.filter(x => !F || rub(x) === F);
     h += `<h3 class="bg-h">Toutes les notes de la période <span>${X.items.length}</span></h3>`;
-    if (!X.items.length) return h + `<p class="small">${PL[t].etat === 'avenir' ? 'Cette période n’a pas encore commencé.' : tu ? 'Rien pour l’instant. Les notes apparaissent ici quand tu termines une étape, une série, un lot de flashcards ou un test de ceinture.' : 'Rien pendant cette période.'}</p>`;
-    h += `<div class="filters nt-f" role="group" aria-label="Partie"><button type="button" data-nt-f="" aria-pressed="${!F}">Tout</button>${PARTIES.filter(([k]) => X.items.some(x => x.p === k)).map(([k, n]) => `<button type="button" data-nt-f="${k}" aria-pressed="${F === k}">${n}</button>`).join('')}</div>`;
-    h += `<div class="tw nt-hist"><table><thead><tr><th>Date</th><th>Partie</th><th>Travail</th><th>Résultat</th><th class="n">Note /20</th></tr></thead><tbody>${L.map(x => `<tr class="${x.exclu ? 'nt-exclu' : ''}" style="--pc:var(--m-${x.p})"><td>${esc(x.date)}</td><td><span class="mb-dot"></span>${NOMP[x.p]}</td><td>${x.quoi}</td><td>${x.res}</td><td class="n">${x.note ? `<b${x.rate ? ' class="nt-rate"' : ''}>${x.note}</b>` : x.p === 'entrainements' && !x.exclu ? '<span class="small muted">compté dans les Entrainements</span>' : ''}</td></tr>`).join('')}</tbody></table></div>`;
+    if (!X.items.length) return h + `<p class="small">${PL[t].etat === 'avenir' ? 'Cette période n’a pas encore commencé.' : tu ? 'Rien pour l’instant. Les notes apparaissent ici quand tu termines une étape, une série, un atelier, un lot de flashcards ou un test de ceinture.' : 'Rien pendant cette période.'}</p>`;
+    h += `<div class="filters nt-f" role="group" aria-label="Partie"><button type="button" data-nt-f="" aria-pressed="${!F}">Tout</button>${FILTRES.filter(([k]) => X.items.some(x => rub(x) === k)).map(([k, n]) => `<button type="button" data-nt-f="${k}" aria-pressed="${F === k}">${n}</button>`).join('')}</div>`;
+    h += `<div class="tw nt-hist"><table><thead><tr><th>Date</th><th>Partie</th><th>Travail</th><th>Résultat</th><th class="n">Note /20</th></tr></thead><tbody>${L.map(x => `<tr class="${x.exclu ? 'nt-exclu' : ''}" style="--pc:var(--m-${x.p})"><td>${esc(x.date)}</td><td><span class="mb-dot"></span>${x.at ? 'Ateliers' : NOMP[x.p]}</td><td>${x.quoi}</td><td>${x.res}</td><td class="n">${x.note ? `<b${x.rate ? ' class="nt-rate"' : ''}>${x.note}</b>` : x.p === 'entrainements' && !x.exclu ? '<span class="small muted">compté dans les Entrainements</span>' : x.at ? '<span class="small muted">sans note</span>' : ''}</td></tr>`).join('')}</tbody></table></div>`;
     if (L.some(x => x.p === 'entrainements')) h += `<p class="small muted nt-calc">Les lots de flashcards n’ont pas de note chacun${NB}: ensemble, ils donnent la note des Entrainements de la période. Pour un lot refait, seul le dernier résultat compte.</p>`;
     return h;
   }
@@ -3531,7 +3562,7 @@ const LABO_NOTES = (function () {
       if (a) { st.t = +a.dataset.ntT; st.f = ''; voir(); } else if (b) { st.f = b.dataset.ntF; voir(); } });
     voir();
   }
-  return { periodes, calcul, vue, monter };
+  return { periodes, calcul, vue, monter, ateliers };
 })();
 
 ;
@@ -3735,7 +3766,7 @@ ${L.map(({ e, r, b }) => `<tr><th scope="row">${esc(e.prenom)}</th>${b ? `<td cl
     lierPeriode(suivi);
   }
   /* page Notes : une note proposée par partie du Labo (Augustin, 06/12/2026 : onglets Parcours et Approfondissement) */
-  const NOTES_INTRO = () => `<p>Une note proposée par partie du Labo, sur la période choisie${NB}: les <b>étapes de parcours</b>, les <b>séries d’approfondissement</b>, les <b>lots de flashcards</b> des Entrainements et les <b>tests de ceinture</b>.</p>`;
+  const NOTES_INTRO = () => `<p>Une note proposée par partie du Labo, sur la période choisie${NB}: les <b>étapes de parcours</b>, les <b>séries d’approfondissement</b> et les <b>ateliers notés</b>, les <b>lots de flashcards</b> des Entrainements et les <b>tests de ceinture</b>.</p>`;
   /* séances de parcours (clé pid:étape, étape terminée) ou d'approfondissement (clé pid:étape:c|d) gardées dans le compte de l'élève.
      Note de la séance = (réponses justes du premier coup + moitié des réponses justes avec l'aide) / nombre de questions × 20, au demi-point. */
   const REFP = () => (window.LABO_BILANS_REF || {}).p || {};
@@ -3750,6 +3781,9 @@ ${L.map(({ e, r, b }) => `<tr><th scope="row">${esc(e.prenom)}</th>${b ? `<td cl
       out.push({ k, date: x.date, par: (p.t || m[1]).replace(/^Parcours /, ''), etape: st.t || m[2], serie: m[3] ? (m[3] === 'c' ? 'Consolidation' : 'Défi') : '',
         sc: +x.score || 0, n: +x.total, aide: +x.aide || 0, sec: chrono[k] != null ? +chrono[k] : null, note: noteSeance(x) });
     }
+    /* ateliers avec un score (22/12/2026) : ils comptent dans l'Approfondissement, comme dans « Mes notes » de l'élève (notes.js) */
+    if (appro) for (const A of LABO_NOTES.ateliers((r && r.etat && r.etat.labo) || {})) if (A.note != null && dansPeriode(A.date))
+      out.push({ k: A.k, date: A.date, par: '–', etape: A.type + (A.nom ? ' · ' + A.nom : ''), serie: 'Atelier', sc: A.ok, n: A.n, aide: 0, sec: A.sec, note: A.note });
     return out.sort((a, b) => jour(a.date) - jour(b.date));
   }
   const moyNote = L => { const l = L.filter(x => x.note != null); return l.length ? Math.round(l.reduce((a, x) => a + x.note, 0) / l.length * 10) / 10 : null; };
@@ -3760,10 +3794,10 @@ ${L.map(({ e, r, b }) => `<tr><th scope="row">${esc(e.prenom)}</th>${b ? `<td cl
     const appro = sorte === 'appro', c = CL.list.find(x => x.id === clSel);
     if (!c) return cadre('<p>Aucune classe.</p>');
     const L = c.eleves.map(e => { const r = recDe(c.id, e.id); return { e, r, S: seancesDe(r, appro) }; }), n = L.filter(x => x.S.length).length;
-    const quoi = appro ? 'série d’approfondissement (consolidation ou défi)' : 'étape de parcours terminée';
+    const quoi = appro ? 'série d’approfondissement (consolidation ou défi) ou atelier noté' : 'étape de parcours terminée';
     cadre(`<div class="page-h"><h2>Notes</h2><div class="p-notes-h">${NOTES_INTRO()}${periodeHTML()}</div></div>
 ${sousOnglets('notes')}
-<div class="card p-reg"><p class="small muted">Chaque ${quoi} est une séance notée sur 20${NB}: les réponses justes du premier coup comptent un point, celles trouvées avec l’aide un demi-point, le tout ramené sur 20 (au demi-point). La note de la période est la moyenne des séances de la période${appro ? '' : `, plus 0,5 point par gamme d’écriture validée pendant la période (au plus +2, sans dépasser 20)`}. ${appro ? 'Pour chaque série, le compte de l’élève garde le meilleur résultat.' : 'Si l’élève refait une étape, seul le dernier résultat est gardé.'}</p>
+<div class="card p-reg"><p class="small muted">Chaque ${quoi} est une séance notée sur 20${NB}: les réponses justes du premier coup comptent un point, celles trouvées avec l’aide un demi-point, le tout ramené sur 20 (au demi-point). La note de la période est la moyenne des séances de la période${appro ? '' : `, plus 0,5 point par gamme d’écriture validée pendant la période (au plus +2, sans dépasser 20)`}. ${appro ? 'Pour chaque série, le compte de l’élève garde le meilleur résultat, et pour chaque atelier, le dernier.' : 'Si l’élève refait une étape, seul le dernier résultat est gardé.'}</p>
 <p class="small"><b>${n} élève${n > 1 ? 's' : ''} sur ${c.eleves.length}</b> ${n > 1 ? 'ont' : 'a'} fait au moins une séance pendant la période.</p>
 <div class="row"><button class="btn" type="button" data-x="notes-seances" data-s="${sorte}">Télécharger les notes</button><button class="btn ghost" type="button" data-x="csv-seances" data-s="${sorte}">Détail des séances (CSV)</button><button class="btn ghost" type="button" data-x="recharger">Actualiser</button></div></div>
 <div class="card tw p-table"><table><thead><tr><th>Prénom</th><th>Note de la période /20</th><th>Séances</th><th>Dernière séance</th><th>Temps de travail</th><th>Notes des séances</th></tr></thead>

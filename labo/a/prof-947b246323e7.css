@@ -545,7 +545,9 @@ html.dys .q i.phr{background:none;text-decoration:underline;text-decoration-thic
 .bilans{display:grid;gap:14px}
 .bl-sec h3{margin:0 0 4px;font-size:1.05rem}.bl-sec>.small.muted{margin:0 0 10px}
 .bl-doms{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.bl-doms li{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:10px;align-items:center}
+.bl-doms li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 13.5rem;gap:10px;align-items:center}
+.bl-doms .bl-df{display:flex;justify-content:flex-end;gap:0;white-space:nowrap}.bl-reu::before{content:"·";margin:0 .4em}
+.bl-barre>.av{background:var(--m-parcours,var(--icon))}
 .bl-dn{display:flex;align-items:center;gap:8px;font-weight:600}
 .bl-barre{display:inline-block;width:calc(100% - 52px);max-width:160px;height:8px;border-radius:4px;background:var(--soft);vertical-align:middle;overflow:hidden;margin-right:6px}
 .bl-barre span{display:block;height:100%;border-radius:4px}
@@ -566,7 +568,7 @@ html.dys .q i.phr{background:none;text-decoration:underline;text-decoration-thic
 .bl-plan li>*{vertical-align:baseline}.bl-plan li{padding-right:56px;position:relative}
 .bl-min{position:absolute;right:0;top:0;font-size:.85rem;font-weight:600;color:var(--muted)}
 .bl-code{max-width:440px}.bl-outils{margin-top:14px}.bl-msg-ok{color:#3f7d4e;font-weight:600}
-@media (max-width:640px){.bl-nots{grid-template-columns:1fr}.bl-doms li{grid-template-columns:1fr auto}.bl-dv{grid-column:1/-1;grid-row:2}}
+@media (max-width:640px){.bl-nots{grid-template-columns:1fr}.bl-doms{gap:14px}.bl-doms li{grid-template-columns:minmax(0,1fr);gap:4px}.bl-doms .bl-df{justify-content:flex-start}.mb-ong{border-radius:20px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bl-barre .ok{background:#6fb27f}:root:not([data-theme="light"]) .bl-ncol.acquis{border-top-color:#6fb27f}:root:not([data-theme="light"]) .bl-msg-ok{color:#6fb27f}}
 :root[data-theme="dark"] .bl-barre .ok{background:#6fb27f}:root[data-theme="dark"] .bl-ncol.acquis{border-top-color:#6fb27f}:root[data-theme="dark"] .bl-msg-ok{color:#6fb27f}
 html.dys .bl-ncol,html.dys .bl-errs li{border-width:2px}
@@ -843,7 +845,7 @@ html.dys .intro,html.dys .rubriques,html.dys .grid2,html.dys .deck-list,html.dys
 html.dys .bl-nots,html.dys .tri-cols,html.dys .arr-duo,html.dys .cpt-notes,html.dys .tb-tuiles{grid-template-columns:minmax(0,1fr)!important}
 html.dys .arr-duo{max-width:none}
 html.dys .scale{grid-template-columns:minmax(0,1fr)}
-html.dys .bl-doms li{grid-template-columns:1fr auto}html.dys .bl-dv{grid-column:1/-1;grid-row:2}
+html.dys .bl-doms{gap:16px}html.dys .bl-doms li{grid-template-columns:minmax(0,1fr);gap:4px}html.dys .bl-doms .bl-df{justify-content:flex-start;flex-wrap:wrap}
 /* entête : le titre seul, sans sous-titre ; pas de ligne d'onglets secondaires en double */
 html.dys .brand small{display:none}
 /* textes de présentation et décor */
@@ -1350,7 +1352,7 @@ html.dys .cart-geste{border-color:var(--ink)}html.dys .cart-geste .cart-l{backgr
 .fab-apercu{display:flex;gap:6px;flex-wrap:wrap}
 .fab-apercu .fab-piece{font-size:.85rem;padding:2px 8px}
 /* pièces */
-.fab-piece,.fab-tuile{display:inline-flex;flex-direction:column;align-items:center;gap:2px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);padding:5px 11px;line-height:1.2;text-align:center}
+.fab-piece,.fab-tuile{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);padding:5px 11px;line-height:1.2;text-align:center}
 .fab-piece span,.fab-tuile span{font-size:.75rem;font-weight:400;color:var(--muted)}
 .fab-P{background:var(--fab-p-bg);border-color:var(--fab-p);color:var(--fab-p)}
 .fab-R{background:var(--fab-r-bg);border-color:var(--fab-r);color:var(--fab-r)}
@@ -1506,7 +1508,10 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
 .card>:is(:last-child,:not([hidden]):not(:has(~ :not([hidden],script,style,template)))),
 .card>:is(:last-child,:not([hidden]):not(:has(~ :not([hidden],script,style,template))))>:last-child,
 .card>:is(:last-child,:not([hidden]):not(:has(~ :not([hidden],script,style,template))))>:last-child>:last-child{margin-bottom:0!important}
-.card>:is(ol,ul):is(:last-child,:not(:has(~ :not([hidden],script,style,template))))>li:last-child{padding-bottom:0;border-bottom:0}
+/* sauf quand chaque ligne est elle-même une bulle (fond ou bordure) : elle garde le même vide en haut et en bas (Augustin, 22/12/2026) */
+.card>:is(ol,ul):not(.mb-plan,.tb-vlist,.bl-errs,.cpt-al,.fab-mes,.fab-revoir,.mb-mots-ko,.rl-items):is(:last-child,:not(:has(~ :not([hidden],script,style,template))))>li:last-child{padding-bottom:0;border-bottom:0}
+/* même règle pour les parties d'une leçon, le cadre « Retenir », les textes et les colonnes de notions (Augustin, 22/12/2026 : « Vérifie partout ») */
+.n-sec>:last-child,.n-ret>:last-child,.n-ret>:is(ul,ol):last-child>li:last-child,.n-texte-c>:last-child,.bl-ncol>:last-child{margin-bottom:0!important}
 /* barre de progression du plan : séparée des boutons comme deux blocs, pas collée */
 .card>.row+.n-d-prog.plan-prog{margin:14px 0 0}
 /* Espace entre la dernière ligne d'un en-tête de page et la bulle qui suit (Augustin, 17/12/2026 : « fais-le partout et retiens dans le style ») :
