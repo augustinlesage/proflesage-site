@@ -42270,7 +42270,7 @@ const LABO_SYNC = (function () {
 <div class="gm-notif-c"><b>${esc(g.titre)}</b><small>${esc(g.parcours)}</small>
 ${mot ? `<p class="gm-notif-m"><span>Le mot de ton professeur${g.d ? ' du ' + esc(g.d) : ''}${NB}:</span> ${esc(mot.length > 180 ? mot.slice(0, 177) + '…' : mot)}</p>` : ''}
 ${n > 1 ? `<p class="small">et ${n - 1}${NB}autre${n - 1 > 1 ? 's' : ''}, dans «${NB}Ma suite${NB}» sur l’accueil</p>` : ''}</div>
-<button type="button" class="btn bg-notif-b" data-gm="voir" data-h="#etape-${esc(g.pid)}-${g.i}">Reprendre ma gamme</button>`;
+<button type="button" class="btn bg-notif-b" data-gm="voir" data-h="#etape-${esc(g.pid)}-${g.i}">${g.defi ? 'Reprendre mon défi' : 'Reprendre ma gamme'}</button>`;
     z.hidden = false; z.classList.remove('pop'); void z.offsetWidth; z.classList.add('pop');
   }
   /* diagnostic d'entrée rouvert par le professeur (08/12/2026) : { pid: date ISO } (parcours2.js diagRefaire) */
