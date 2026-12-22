@@ -246,7 +246,7 @@ a.choice span small{display:block;font-weight:500;font-size:15px;color:var(--sag
 #grid .tile small{margin-top:auto;padding-top:12px;font-size:12px}
 .siecle>.note{margin:-6px 0 14px}
 @media(max-width:620px){#grid .grid{grid-template-columns:1fr;gap:12px}#grid .tile .cover{min-height:0}
-#view .vues{display:flex;flex-direction:column;border-radius:18px}#view .vues .seg+.seg{border-left:0;border-top:2px solid var(--ink-navy)}}
+#view .vues .seg{padding:7px 11px;font-size:14px;white-space:nowrap}}
 .vues{display:inline-flex;gap:0;margin:0 0 22px;border:2px solid var(--ink-navy);border-radius:999px;overflow:hidden}
 .vues .seg{font:600 15px var(--font-text);color:var(--ink-navy);background:#fff;border:0;padding:7px 16px;cursor:pointer}
 .vues .seg+.seg{border-left:2px solid var(--ink-navy)}
@@ -550,7 +550,7 @@ const ROM = ['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','X
 const siecle = i => { const y = parseInt(PO[i].y, 10); return y ? Math.floor((y - 1) / 100) + 1 : 0; };
 const nomSiecle = c => c ? ROM[c] + '<sup>e</sup> siècle' : 'Date inconnue';
 const FORME_COURTE = {sonnet:'Sonnet', vers:'Vers réguliers', libres:'Vers libres', prose:'Poème en prose', fable:'Fable', calligramme:'Calligramme', haiku:'Haïku', chanson:'Chanson, slam'};
-const NOTORIETE = [[8, 99, 'Les incontournables', 'Cités dans 8 manuels ou plus.'], [4, 7, 'Les classiques', 'Cités dans 4 à 7 manuels.'], [2, 3, 'À découvrir', 'Cités dans 2 ou 3 manuels.'], [0, 1, 'Les plus originaux', 'Rarement cités, un manuel au plus : de quoi surprendre toute la classe.']];
+const NOTORIETE = [[8, 99, 'Les incontournables', 'Cités dans 8 manuels ou plus.'], [4, 7, 'Les classiques', 'Cités dans 4 à 7 manuels.'], [2, 3, 'À découvrir', 'Cités dans 2 ou 3 manuels.'], [0, 1, 'Les plus rares', 'Cités dans un manuel au plus : de quoi surprendre toute la classe.']];
 const strip = s => s.replace(/<[^>]+>/g,'');
 const norm = s => strip(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const sortKey = i => norm(PO[i].t).replace(/^(le |la |les |l'|l’|un |une |des )/,'');
@@ -560,7 +560,7 @@ function catalogue(){
   return '<h1>Tous les poèmes</h1><p class="sub">'+IDS.length+' poèmes des manuels du collège. Clique sur un poème pour l’ouvrir.</p>' +
     '<div class="filters"><input class="search" id="q" type="search" placeholder="Chercher un titre, un poète, un mot…" value="'+esc(recherche)+'" aria-label="Chercher">' +
     chip('tous','Tous') + Object.entries(DATA.moods).map(([k,v]) => chip(k, v)).join('') + '</div>' +
-    '<div class="vues" role="group" aria-label="Affichage"><button type="button" class="seg" data-vue="az" aria-pressed="'+(vue==='az')+'">De A à Z</button><button type="button" class="seg" data-vue="siecle" aria-pressed="'+(vue==='siecle')+'">Par siècle</button><button type="button" class="seg" data-vue="connu" aria-pressed="'+(vue==='connu')+'">Du plus connu au plus original</button></div>' +
+    '<div class="vues" role="group" aria-label="Affichage"><button type="button" class="seg" data-vue="az" aria-pressed="'+(vue==='az')+'">De A à Z</button><button type="button" class="seg" data-vue="siecle" aria-pressed="'+(vue==='siecle')+'">Par siècle</button><button type="button" class="seg" data-vue="connu" aria-pressed="'+(vue==='connu')+'">Du connu au rare</button></div>' +
     '<div id="grid"></div>';
 }
 function tile(i, an){
