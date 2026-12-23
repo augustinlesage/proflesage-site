@@ -2585,7 +2585,7 @@ ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q &
 <section class="card bl-sec"><h3>Ma progression</h3><p class="small muted">Chaque point est une série de flashcards (survol${NB}: lot et score)${NB}; la ligne suit la moyenne de tes trois dernières séries. Les séries faites trop vite ne comptent pas.</p>${courbe(a.valides)}</section>
 <section class="card bl-sec"><h3>Mon temps de travail</h3><p class="small muted">Minutes de travail par semaine (flashcards, étapes des parcours et approfondissement), sur les douze dernières semaines.</p>${histo(minSem, S12.map(d => 'semaine du ' + frD(d)), 'min', 'Minutes de travail par semaine')}</section>`;
   }
-  const ESP = [['bilans', 'Mes bilans'], ['notes', 'Mes notes'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement'], ['lectures', 'Mes lectures'], ['prof', 'Suivi du professeur']];
+  const ESP = [['bilans', 'Mes bilans'], ['notes', 'Mes résultats'], ['erreurs', 'Mes erreurs'], ['badges', 'Mes badges'], ['passeport', 'Mon passeport'], ['comportement', 'Mon comportement'], ['lectures', 'Mes lectures'], ['prof', 'Suivi du professeur']];
   let ESPSEL = 'bilans'; try { const v = localStorage.getItem('labo.prof.esp'); if (ESP.some(x => x[0] === v)) ESPSEL = v; } catch (x) { }
   const COULB = { blanche: 'var(--b-blanche)', jaune: 'var(--b-jaune)', orange: 'var(--b-orange)', verte: 'var(--b-verte)', bleue: 'var(--b-bleue)', marron: 'var(--b-marron)', noire: 'var(--b-noire)', expert: 'var(--b-noire)' };
   async function eleve(ctx, id, sous) {
@@ -3412,7 +3412,7 @@ const LABO_NOTES = (function () {
   const moyenne = v => { v = v.filter(x => x != null); return v.length ? Math.round(v.reduce((a, x) => a + x, 0) / v.length * 10) / 10 : null; };
   const TRIMS = ['1<sup>er</sup> trimestre', '2<sup>e</sup> trimestre', '3<sup>e</sup> trimestre'];
   const PARTIES = [['parcours', 'Parcours'], ['approfondissement', 'Approfondissement'], ['entrainements', 'Entrainements'], ['ceintures', 'Ceintures']];
-  const NOMP = Object.fromEntries(PARTIES);
+  const NOMP = Object.assign({ diagnostics: 'Diagnostics' }, Object.fromEntries(PARTIES));
   const UNITE = { parcours: ['étape', 'étapes'], approfondissement: ['série', 'séries'], entrainements: ['lot', 'lots'], ceintures: ['test', 'tests'] };
   const ECH = { grammaire: 'Grammaire', conjugaison: 'Conjugaison', orthographe: 'Orthographe', homophones: 'Homophones', vocabulaire: 'Vocabulaire', lecture: 'Lecture' };
   const COUL = ['blanche', 'jaune', 'orange', 'verte', 'bleue', 'marron', 'noire'];
@@ -3512,6 +3512,14 @@ const LABO_NOTES = (function () {
         items.push({ p: 'ceintures', date: h.date, quoi: `${ECH[c.ech] ? ECH[c.ech] + ' · ' : ''}${esc(c.nom)}`, res: `${+h.sc}/${+h.n} · ${h.ok ? 'réussie' : 'ratée'}${compte ? '' : ' · en attente de validation, pas encore comptée'}`, note: compte ? virg(note) : '', rate: !h.ok, exclu: !compte });
       }
     }
+    /* Diagnostics d'entrée et examens de fin de parcours (Augustin, 23/12/2026 : « même s'ils ne comptent pas dans la note, c'est bien de les voir ici ») :
+       même historique que « Mes bilans » (bilans.js), montré sans note */
+    let H0 = []; try { if (typeof LABO_BILANS !== 'undefined') H0 = LABO_BILANS.calc(PA, LABO_BILANS.ref()).H; } catch (e) { }
+    for (const h of H0) {
+      if (!+h.n || !dans(P, h.date)) continue;
+      const par = ((refParc(h.pid) || {}).t || '').replace(/^Parcours /, '');
+      items.push({ p: 'diagnostics', date: h.date, quoi: `${h.k === 's' ? 'Examen de fin de parcours' : 'Diagnostic d’entrée'}${par ? ' · ' + esc(par) : ''}`, res: `${+h.ok || 0}/${+h.n} bonnes réponses (${Math.round((+h.ok || 0) / +h.n * 100)}${NB}%)`, note: '' });
+    }
     const N = {
       parcours: { note: nParc, nb: S.parcours.length, moy: mP, bonus, gammes: G.length },
       approfondissement: { note: moyenne(S.approfondissement), nb: S.approfondissement.length - nbAt, ateliers: nbAt },
@@ -3546,12 +3554,13 @@ const LABO_NOTES = (function () {
     const notees = PARTIES.filter(([k]) => X.N[k].note != null);
     if (notees.length) h += `<p class="small nt-calc">Comment ${tu ? 'ta' : 'sa'} note est calculée${NB}: c’est la moyenne des parties du Labo où ${tu ? 'tu as' : 'l’élève a'} une note${notees.length > 1 ? `, (${notees.map(([k]) => virg(X.N[k].note)).join(' + ')}) / ${notees.length} = ${virg(X.moy)}` : ''}. Une partie sans travail ne compte pas. Chaque étape, série, atelier avec un score ou test est noté sur 20${NB}: une réponse juste du premier coup compte un point, une réponse trouvée avec l’aide un demi-point. Les ateliers notés comptent dans l’Approfondissement. Chaque gamme d’écriture validée ajoute 0,5 point à la note de Parcours (au plus +2). La note des Entrainements tient compte du temps de travail, de la réussite et du choix des lots${opt.validees ? '. Une ceinture réussie compte quand le professeur l’a validée' : ''}.</p>`;
     /* l'historique de toutes les notes de la période */
-    const FILTRES = PARTIES.flatMap(p => p[0] === 'approfondissement' ? [['ateliers', 'Ateliers'], p] : [p]) /* Parcours, Ateliers, Approfondissement… (Augustin, 23/12/2026) */, rub = x => x.at ? 'ateliers' : x.p;
+    const FILTRES = [['diagnostics', 'Diagnostics']].concat(PARTIES.flatMap(p => p[0] === 'approfondissement' ? [['ateliers', 'Ateliers'], p] : [p])) /* Diagnostics, Parcours, Ateliers, Approfondissement… (Augustin, 23/12/2026) */, rub = x => x.at ? 'ateliers' : x.p;
     const F = FILTRES.some(([k]) => k === o.f) ? o.f : '', L = X.items.filter(x => !F || rub(x) === F);
-    h += `<h3 class="bg-h">Toutes les notes de la période <span>${X.items.length}</span></h3>`;
-    if (!X.items.length) return h + `<p class="small">${PL[t].etat === 'avenir' ? 'Cette période n’a pas encore commencé.' : tu ? 'Rien pour l’instant. Les notes apparaissent ici quand tu termines une étape, une série, un atelier, un lot de flashcards ou un test de ceinture.' : 'Rien pendant cette période.'}</p>`;
+    h += `<h3 class="bg-h">Tous les résultats de la période <span>${X.items.length}</span></h3>`;
+    if (!X.items.length) return h + `<p class="small">${PL[t].etat === 'avenir' ? 'Cette période n’a pas encore commencé.' : tu ? 'Rien pour l’instant. Tes résultats apparaissent ici quand tu termines un diagnostic, une étape, une série, un atelier, un lot de flashcards ou un test de ceinture.' : 'Rien pendant cette période.'}</p>`;
     h += `<div class="filters nt-f" role="group" aria-label="Partie"><button type="button" data-nt-f="" aria-pressed="${!F}">Tout</button>${FILTRES.filter(([k]) => X.items.some(x => rub(x) === k)).map(([k, n]) => `<button type="button" data-nt-f="${k}" aria-pressed="${F === k}">${n}</button>`).join('')}</div>`;
-    h += `<div class="tw nt-hist"><table><thead><tr><th>Date</th><th>Partie</th><th>Travail</th><th>Résultat</th><th class="n">Note /20</th></tr></thead><tbody>${L.map(x => `<tr class="${x.exclu ? 'nt-exclu' : ''}" style="--pc:var(--m-${x.p})"><td>${esc(x.date)}</td><td><span class="mb-dot"></span>${x.at ? 'Ateliers' : NOMP[x.p]}</td><td>${x.quoi}</td><td>${x.res}</td><td class="n">${x.note ? `<b${x.rate ? ' class="nt-rate"' : ''}>${x.note}</b>` : x.p === 'entrainements' && !x.exclu ? '<span class="small muted">compté dans les Entrainements</span>' : x.at ? '<span class="small muted">sans note</span>' : ''}</td></tr>`).join('')}</tbody></table></div>`;
+    h += `<div class="tw nt-hist"><table><thead><tr><th>Date</th><th>Partie</th><th>Travail</th><th>Résultat</th><th class="n">Note /20</th></tr></thead><tbody>${L.map(x => `<tr class="${x.exclu ? 'nt-exclu' : ''}" style="--pc:var(--m-${x.p === 'diagnostics' ? 'parcours' : x.p})"><td>${esc(x.date)}</td><td><span class="mb-dot"></span>${x.at ? 'Ateliers' : NOMP[x.p]}</td><td>${x.quoi}</td><td>${x.res}</td><td class="n">${x.note ? `<b${x.rate ? ' class="nt-rate"' : ''}>${x.note}</b>` : x.p === 'entrainements' && !x.exclu ? '<span class="small muted">compté dans les Entrainements</span>' : x.at ? '<span class="small muted">sans note</span>' : x.p === 'diagnostics' ? '<span class="small muted">hors note</span>' : ''}</td></tr>`).join('')}</tbody></table></div>`;
+    if (L.some(x => x.p === 'diagnostics')) h += `<p class="small muted nt-calc">Les diagnostics et les examens de fin de parcours montrent où ${tu ? 'tu en es' : 'en est l’élève'}${NB}: ils ne comptent pas dans la note.</p>`;
     if (L.some(x => x.p === 'entrainements')) h += `<p class="small muted nt-calc">Les lots de flashcards n’ont pas de note chacun${NB}: ensemble, ils donnent la note des Entrainements de la période. Pour un lot refait, seul le dernier résultat compte.</p>`;
     return h;
   }
@@ -4149,7 +4158,7 @@ ${sousOnglets('gestion')}
     const etatNav = perm === 'absent' ? 'Ce navigateur ne propose pas de notifications.' : perm === 'denied' ? 'Les notifications sont bloquées pour ce site dans les réglages du navigateur.' : perm === 'granted' ? 'Autorisées sur cet ordinateur.' : 'Le navigateur demandera ton autorisation.';
     cadre(`<div class="page-h"><h2>Gestion</h2><p>Les classes et les comptes des élèves, la sauvegarde des données et les réglages de l’espace professeur.</p></div>
 ${sousOnglets('gestion')}
-<p class="small muted p-ind">Les notifications sont enregistrées sur cet ordinateur${NB}; les barèmes des notes (que les élèves retrouvent dans «${NB}Mes notes${NB}»), les réglages des flashcards et les items de la fiche d’aide à la relecture, sur le serveur pour tous les élèves.</p>
+<p class="small muted p-ind">Les notifications sont enregistrées sur cet ordinateur${NB}; les barèmes des notes (que les élèves retrouvent dans «${NB}Mes résultats${NB}»), les réglages des flashcards et les items de la fiche d’aide à la relecture, sur le serveur pour tous les élèves.</p>
 <div class="card p-reg p-bareme"><h3>Barème de la note des ceintures</h3>
   <div class="p-row"><label class="p-check"><input type="checkbox" id="r-val"${REG.validees ? ' checked' : ''}> Ne compter que les ceintures validées</label></div>
   <p class="small muted">Chaque test de ceinture, réussi ou raté, est noté sur 20 d’après son score, arrondi au demi-point (6/10 donne 12, 10/10 donne 20). La note de la période est la moyenne de ces notes, au dixième. Les essais ratés sont notés depuis le 06/12/2026. La période se choisit en haut de la page Notes${NB}: par défaut, le trimestre en cours, avec les dates des trimestres réglées dans le Cahier de suivi.</p>
