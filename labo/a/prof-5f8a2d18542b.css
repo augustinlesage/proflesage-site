@@ -4,7 +4,7 @@
    Charte commune avec les flashcards (08/11/2026) : fond gris-bleu, cartes blanches, bordures fines, bleu ardoise (--clay, --icon), accent encre (--acc) ; brick ne sert qu'aux erreurs ; les ceintures sont les seules couleurs vives. */
 :root{
   color-scheme:light;
-  --paper:#eceff5; --sheet:#ffffff; --ink:#373e56; --muted:#575e6e; --line:#dce0ea; --soft:#e3e7f0; --clay:#9ba5c2; --icon:#5d6890; --acc:#373e56; --acc-soft:rgba(93,104,144,.12);
+  --paper:#eceff5; --sheet:#ffffff; --ink:#373e56; --muted:#575e6e; --line:#dce0ea; --soft:#e3e7f0; --clay:#9ba5c2; --icon:#5d6890; --th:#556087; --acc:#373e56; --acc-soft:rgba(93,104,144,.12);
   --brick:#b25751; --brick-soft:rgba(178,87,81,.12); --sun:#f7cc73; --sun-soft:rgba(247,204,115,.32); --sun-ink:#7a5a12;
   --sage-soft:rgba(95,112,110,.12); --belt-edge:rgba(0,0,0,.2);
   --b-blanche:#ffffff; --b-jaune:#f5c400; --b-orange:#f07418; --b-verte:#23963f; --b-bleue:#1d5fd0; --b-marron:#7a4420; --b-noire:#1b1b1f; --b-or:#c9a227;
@@ -14,13 +14,13 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   color-scheme:dark;
-  --paper:#161a24; --rv-bois:#d39a82; --sheet:#222837; --ink:#ece4d8; --muted:#aab0bf; --line:#363d50; --soft:#2c3344; --clay:#4b5672; --icon:#aab6dc; --acc:#c9d1ec; --acc-soft:rgba(170,182,220,.16);
+  --paper:#161a24; --rv-bois:#d39a82; --sheet:#222837; --ink:#ece4d8; --muted:#aab0bf; --line:#363d50; --soft:#2c3344; --clay:#4b5672; --icon:#aab6dc; --th:#aab6dc; --acc:#c9d1ec; --acc-soft:rgba(170,182,220,.16);
   --brick:#ec8f85; --brick-soft:rgba(236,143,133,.16); --sun-soft:rgba(247,204,115,.18); --sun-ink:#f7cc73; --sage-soft:rgba(166,189,185,.14);
   --b-blanche:#ffffff; --b-jaune:#ffd21a; --b-orange:#ff8424; --b-verte:#34b956; --b-bleue:#3d82f2; --b-marron:#a0612f; --b-noire:#050506; --belt-edge:rgba(255,255,255,.7);
 }}
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --paper:#161a24; --rv-bois:#d39a82; --sheet:#222837; --ink:#ece4d8; --muted:#aab0bf; --line:#363d50; --soft:#2c3344; --clay:#4b5672; --icon:#aab6dc; --acc:#c9d1ec; --acc-soft:rgba(170,182,220,.16);
+  --paper:#161a24; --rv-bois:#d39a82; --sheet:#222837; --ink:#ece4d8; --muted:#aab0bf; --line:#363d50; --soft:#2c3344; --clay:#4b5672; --icon:#aab6dc; --th:#aab6dc; --acc:#c9d1ec; --acc-soft:rgba(170,182,220,.16);
   --brick:#ec8f85; --brick-soft:rgba(236,143,133,.16); --sun-soft:rgba(247,204,115,.18); --sun-ink:#f7cc73; --sage-soft:rgba(166,189,185,.14);
   --b-blanche:#ffffff; --b-jaune:#ffd21a; --b-orange:#ff8424; --b-verte:#34b956; --b-bleue:#3d82f2; --b-marron:#a0612f; --b-noire:#050506; --belt-edge:rgba(255,255,255,.7);
 }
@@ -293,7 +293,7 @@ html.dys .lot-tile{border:2px solid var(--line);border-radius:10px}
 .tw th,.tw td{border:0;border-top:1px solid var(--line)}
 .tw th+th,.tw td+td,.tw th+td{border-left:1px solid var(--line)}
 .tw tr:first-child>*{border-top:0}
-.tw th{background:var(--soft);color:var(--icon);border-bottom:1px solid var(--clay);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:8px 10px;vertical-align:bottom}
+.tw th{background:var(--soft);color:var(--th,var(--icon));border-bottom:1px solid var(--clay);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:8px 10px;vertical-align:bottom}
 .tw tr:nth-child(even) td{background:color-mix(in srgb,var(--soft) 22%,var(--sheet))}
 .tw td{font-weight:600}
 .src{font-size:.8rem;color:var(--muted)}
@@ -442,7 +442,7 @@ html.dys{--ct:#1d1d1d}
 .memos .tw td:first-of-type{font-weight:700}
 /* groupes de lignes (ex. mots variables / invariables) : intitulé vertical dans une case fusionnée */
 .memos .tw th.lgrp-h{width:2.4em;padding:0}
-.memos .tw th.lgrp{width:2.4em;padding:10px 4px;vertical-align:middle;text-align:center;border-bottom:0;border-right:1px solid var(--clay);background:var(--soft);color:var(--icon);font-size:.74rem;letter-spacing:.12em}
+.memos .tw th.lgrp{width:2.4em;padding:10px 4px;vertical-align:middle;text-align:center;border-bottom:0;border-right:1px solid var(--clay);background:var(--soft);color:var(--th,var(--icon));font-size:.74rem;letter-spacing:.12em}
 .memos .tw th.lgrp span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
 .memos .tw tr.lgrp-debut>*{border-top:2px solid var(--clay)}
 @media print{.memos .tw th.lgrp,.memos .tw tr{break-inside:avoid}}
@@ -1622,8 +1622,6 @@ html.dys .fg-dom li a,html.dys .fg,html.dys .fg-dom,html.dys .fg-c,html.dys .fg-
   .fg-ar li+li::after{display:none}
   .fg-ar ul{flex-direction:column;align-items:stretch;gap:0}.fg-ar li{min-width:0}
 }
-.tw th{color:color-mix(in srgb,var(--icon) 80%,var(--ink))} /* audit 23/12/2026 : contraste 4,5 des titres de tableaux (4,4 avant) */
-html.dys .tw th{color:var(--ink)}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
