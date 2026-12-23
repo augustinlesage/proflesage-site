@@ -158,6 +158,9 @@ function seancesC(): array {
   foreach (['cl', 'el'] as $k) foreach ((is_array($S[$k] ?? null) ? $S[$k] : []) as $id => $fin) if (is_string($fin) && strtotime($fin) > $now) $out[$k][$id] = $fin;
   return $out;
 }
+/* Sujet adapté de l'atelier de réécriture (Augustin, 24/12/2026) : fermé à tous les élèves, sauf à ceux que le professeur désigne
+   dans Gestion › Réglages. adaptes.json : {"classe/élève": date de l'ouverture}. */
+function adaptes(): array { $A = lireJ('adaptes.json', []); return is_array($A) ? array_filter($A, 'is_string') : []; }
 /* fin de la séance ouverte pour cet élève (la plus tardive entre la classe et l'élève seul), ou null */
 function seanceDe(string $cl, string $el): ?string {
   $S = seancesC(); $f = array_filter([$S['cl'][$cl] ?? null, $S['el']["$cl/$el"] ?? null]);
@@ -610,7 +613,7 @@ function eleve(string $action, array $body): void {
       repondre(['jeton' => jeton($cl, $el, (int) ($rec['pv'] ?? 0)), 'etat' => etatPropre($rec['etat'] ?? []), 'prenom' => $e['prenom'], 'classe' => $c['nom']]);
     });
   }
-  if ($action === 'charger' || $action === 'sauver' || $action === 'ceintures-statut' || $action === 'ceinture-debut' || $action === 'journal' || $action === 'badges' || $action === 'badges-vus' || $action === 'comportement' || $action === 'travail' || $action === 'relecture' || $action === 'relecture-sauver' || $action === 'notes') {
+  if ($action === 'charger' || $action === 'sauver' || $action === 'ceintures-statut' || $action === 'ceinture-debut' || $action === 'adapte-statut' || $action === 'journal' || $action === 'badges' || $action === 'badges-vus' || $action === 'comportement' || $action === 'travail' || $action === 'relecture' || $action === 'relecture-sauver' || $action === 'notes') {
     $j = lireJeton($body['jeton'] ?? ''); if (!$j) erreur('Session expirée : reconnecte-toi.', 401);
     avecVerrou("{$j['cl']}-{$j['el']}", function () use ($j, $action, $body) {
       $rec = lireJ(recRel($j['cl'], $j['el']));
@@ -637,6 +640,7 @@ function eleve(string $action, array $body): void {
       if ($action === 'relecture') repondre(['relec' => lireJ(relRel($j['cl'], $j['el'])), 'cat' => relecCatalogue()]);
       if ($action === 'relecture-sauver') { $n = relecPropre($body['relec'] ?? [], lireJ(relRel($j['cl'], $j['el'])), false); ecrireJ(relRel($j['cl'], $j['el']), $n); repondre(['relec' => $n]); }
       if ($action === 'journal') repondre(['journal' => array_slice(lireJournal($j['cl'], $j['el']), -500), 'bilans' => listeBilans($j['cl'], $j['el'])]);
+      if ($action === 'adapte-statut') repondre(['ouvert' => isset(adaptes()["{$j['cl']}/{$j['el']}"])]);
       /* séances de ceintures (07/12/2026) : état de la séance pour cet élève, puis ticket au début d'un test compté */
       if ($action === 'ceintures-statut' || $action === 'ceinture-debut') {
         $g = reglages(); $fin = $g['ceintSeance'] ? seanceDe($j['cl'], $j['el']) : null;
@@ -962,6 +966,17 @@ function prof(string $action, array $body): void {
       ecrireJ('seances-ceintures.json', ['cl' => $S['cl'] ?: new stdClass(), 'el' => $S['el'] ?: new stdClass()]);
     });
     repondre(seancesC() + ['maintenant' => maintenant()]);
+  }
+  if ($action === 'adaptes') repondre(['adaptes' => adaptes() ?: new stdClass()]);
+  if ($action === 'adapte') { /* ouvrir ou fermer le sujet adapté à un élève */
+    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $ouvrir = $body['ouvert'] ?? null;
+    if (!okId($cl) || !okId($el) || !($c = classeParId($cl)) || !in_array($el, array_column($c['eleves'], 'id'), true)) erreur('Élève inconnu.');
+    if (!is_bool($ouvrir)) erreur('Réglage invalide.');
+    avecVerrou('adaptes', function () use ($cl, $el, $ouvrir) {
+      $A = adaptes(); if ($ouvrir) $A["$cl/$el"] = maintenant(); else unset($A["$cl/$el"]);
+      ecrireJ('adaptes.json', $A ?: new stdClass());
+    });
+    repondre(['adaptes' => adaptes() ?: new stdClass()]);
   }
   if ($action === 'classes') repondre(classes());
   if ($action === 'reglages') repondre(majReglages($body));
