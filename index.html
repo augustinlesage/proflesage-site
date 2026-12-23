@@ -1070,7 +1070,7 @@ html.livret-mesure #impression{display:block;position:absolute;left:-10000px;top
 </template>
 
 <template data-page="p-methode-methodes">
-<p class="chapo">Les fiches méthode, pour savoir comment faire. Celles que ton professeur a ouvertes pour ta classe se consultent et se téléchargent ; les autres s’ouvriront au fil de l’année.</p>
+<p class="chapo"><em>Les outils pour réussir en français</em>, de la 6ᵉ à la 3ᵉ : quinze fiches de référence, numérotées, que tu retrouves chaque année. Celles que ton professeur a ouvertes pour ta classe se consultent et se téléchargent ; les autres s’ouvriront au fil de l’année.</p>
 <div class="dpg" data-documents="methodes"><p>Chargement des fiches…</p></div>
 </template>
 
@@ -1274,7 +1274,7 @@ var BADGES_CAHIER = {"cats":["Travail","Participation","Coopération","Responsab
 - Images d’inspiration | Des images pour lancer l’écriture
 - Outils pour la rédaction | Grilles, listes de mots, aides
 # Méthode | violet
-- Méthodes | Consignes, brouillon, réécriture, portrait, champ lexical, soin de la copie
+- Méthodes | Les 15 fiches méthode, de la 6ᵉ à la 3ᵉ, et leur progression
 - Connaissances | La poésie, les figures de style
 - Fiches, affiches et cartes mentales | Les mémos à imprimer
 # Brevet | prune
@@ -1790,9 +1790,9 @@ function preparerContenu(z){
     if((await D.pages())[b.dataset.documents]) D.monter(b); };
   if(doc || ges){
     const R = SUR_SITE ? "" : SITE;
-    if(!document.getElementById("doc-css")){ const l = document.createElement("link"); l.id = "doc-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/documents.css?v=2"; document.head.appendChild(l); }
+    if(!document.getElementById("doc-css")){ const l = document.createElement("link"); l.id = "doc-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/documents.css?v=3"; document.head.appendChild(l); }
     if(window.DOCUMENTS) monterDoc();
-    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/documents.js?v=2"; sc.onload = monterDoc; document.head.appendChild(sc); }
+    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/documents.js?v=3"; sc.onload = monterDoc; document.head.appendChild(sc); }
   }
   remplirVitrines(z);
   SemAB.remplir(z);

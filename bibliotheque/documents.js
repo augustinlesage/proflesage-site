@@ -22,6 +22,47 @@ const ETATS = [["ouvert", "Ouvert"], ["gris", "Grisé"], ["cache", "Caché"]];
 const TYPES = {pdf: "PDF", docx: "Word", odt: "Texte", pptx: "Diaporama", odp: "Diaporama", xlsx: "Tableur", ods: "Tableur", mp3: "Audio", png: "Image", jpg: "Image", webp: "Image", lien: "Lien"};
 const TOUTES = "*", CLASSE = "classe.documents.classe";
 
+/* ---------- Méthode › Méthodes : les 15 fiches de référence et leur progression (Augustin, 23/12/2026,
+   d'après « Les outils pour réussir en français – De la 6ᵉ à la 3ᵉ ») ----------
+   Chaque document porte le numéro de sa fiche (d.fiche) ; les documents sont rangés et numérotés par fiche (9.1, 9.2…). */
+const M_FICHES = ["", "Lire et comprendre un texte", "Identifier les genres et les formes littéraires", "Lire et analyser une image", "Analyser un document audiovisuel",
+  "Préparer son travail au brouillon", "Organiser et rédiger un texte", "Se relire et améliorer son écrit", "Écrire selon une consigne et un type de texte",
+  "Lire et dire un texte à voix haute", "Réussir une présentation orale et un exposé", "Prendre des notes et réaliser un diaporama",
+  "Rendre compte de ses lectures", "Utiliser les outils de la langue", "Apprendre une leçon et mémoriser", "S’organiser pour travailler"];
+const M_PARTIES = [["A", "Lire et comprendre", [1, 2, 3, 4]], ["B", "Écrire et améliorer ses textes", [5, 6, 7, 8]], ["C", "Dire et présenter", [9, 10, 11]],
+  ["D", "Lire pour soi et développer ses outils", [12, 13]], ["E", "Apprendre et travailler efficacement", [14, 15]]];
+/* montée en compétences : [6ᵉ, 5ᵉ, 4ᵉ, 3ᵉ] ; "" = fiche non travaillée à ce niveau */
+const M_PALIERS = [null, ["Initiation", "Approfondissement", "Analyse", "Interprétation"], ["Reconnaitre", "Distinguer", "Caractériser", "Mobiliser"],
+  ["Décrire", "Interpréter", "Analyser", "Argumenter"], ["", "Initiation", "Analyse", "Analyse approfondie"], ["Chercher", "Organiser", "Planifier", "Construire"],
+  ["Structurer", "Développer", "Argumenter", "Maitriser"], ["Corriger", "Améliorer", "Réviser", "Autocorriger"], ["Imiter", "Produire", "Adapter", "Maitriser"],
+  ["Lire distinctement", "Expressivité", "Interprétation", "Mise en voix"], ["Présenter", "Structurer", "Argumenter", "Captiver"], ["", "Initiation", "Réalisation", "Synthèse"],
+  ["Garder une trace", "Présenter", "Analyser", "Porter un jugement"], ["Consulter", "Enrichir", "Affiner", "Autonomie"], ["Mémoriser", "Organiser", "Réviser", "Optimiser"],
+  ["S’installer", "Planifier", "Anticiper", "Être autonome"]];
+const M_COL = {"6": 0, "5": 1, "4": 2, "3": 3};
+/* progression annuelle : [période, fiche, objectif] */
+const M_ANNEE = {
+  "6": {but: "Acquérir les méthodes fondamentales", prio: "apprendre à faire", comp: "comprendre une consigne, travailler avec méthode, rédiger un texte organisé, lire avec fluidité et apprendre une leçon", l: [
+    ["Septembre", 15, "Préparer son matériel et son travail"], ["Septembre-octobre", 1, "Repérer les informations explicites"], ["Octobre", 13, "Chercher un mot, comprendre une consigne"],
+    ["Novembre", 2, "Reconnaitre conte, récit, poésie, théâtre"], ["Décembre", 14, "Mémoriser et restituer"], ["Janvier", 5, "Chercher et organiser des idées"],
+    ["Février", 6, "Construire des phrases et des paragraphes"], ["Mars", 3, "Décrire précisément"], ["Avril", 9, "Articuler et respecter la ponctuation"],
+    ["Mai", 12, "Tenir un carnet de lecture"], ["Juin", 7, "Repérer et corriger ses erreurs"]]},
+  "5": {but: "Développer ses capacités d’analyse et d’expression", prio: "approfondir et enrichir", comp: "interpréter, justifier, enrichir ses écrits, organiser un discours et exprimer un jugement personnel", l: [
+    ["Septembre", 15, "Gérer son travail avec davantage d’autonomie"], ["Septembre-octobre", 1, "Comprendre l’implicite et justifier"], ["Octobre", 13, "Enrichir son vocabulaire"],
+    ["Novembre", 2, "Distinguer les sous-genres et leurs caractéristiques"], ["Décembre", 5, "Construire un plan simple"], ["Janvier", 6, "Développer et articuler ses paragraphes"],
+    ["Février", 8, "Rédiger une description, une lettre, une suite de texte"], ["Mars", 3, "Interpréter et justifier"], ["Avril", 9, "Travailler l’expressivité"],
+    ["Mai", 10, "Présenter un travail de manière structurée"], ["Juin", 12, "Donner un avis argumenté"]]},
+  "4": {but: "Gagner en autonomie et en précision", prio: "analyser et argumenter", comp: "analyser des procédés, interpréter des documents, argumenter, construire un écrit long et préparer une présentation autonome", l: [
+    ["Septembre", 15, "Planifier un travail long"], ["Septembre-octobre", 1, "Analyser les procédés et interpréter"], ["Octobre", 2, "Comprendre les caractéristiques et les enjeux des genres"],
+    ["Novembre", 3, "Interpréter les choix artistiques"], ["Décembre", 4, "Analyser plans, cadrage, montage et son"], ["Janvier", 5, "Élaborer un plan détaillé"],
+    ["Février", 6, "Construire une argumentation cohérente"], ["Mars", 7, "Réviser et améliorer un texte de façon autonome"], ["Avril", 11, "Sélectionner et organiser l’information"],
+    ["Mai", 10, "Présenter un exposé argumenté"], ["Juin", 12, "Construire une présentation critique"]]},
+  "3": {but: "Maitriser les méthodes et préparer le lycée", prio: "maitriser et réinvestir", comp: "analyser avec précision, argumenter, rédiger de façon structurée, synthétiser des informations et travailler de manière autonome", l: [
+    ["Septembre", 15, "Organiser ses révisions et son travail personnel"], ["Septembre-octobre", 1, "Analyser, interpréter et citer précisément"], ["Octobre", 2, "Mobiliser ses connaissances littéraires"],
+    ["Novembre", 4, "Construire une analyse complète"], ["Décembre", 5, "Concevoir un plan pertinent et détaillé"], ["Janvier", 6, "Construire un développement argumenté"],
+    ["Février", 7, "Effectuer une révision méthodique et autonome"], ["Mars", 3, "Construire une interprétation argumentée"], ["Avril", 10, "Maitriser un oral construit et vivant"],
+    ["Mai", 11, "Synthétiser des documents et présenter une recherche"], ["Juin", 14, "Mettre en place des stratégies de révision efficaces"]]}
+};
+const mFiche = d => { const n = +d.fiche || 0; return n >= 1 && n < M_FICHES.length ? n : 0; };
 const prof = () => { try{ return sessionStorage.getItem("labo.prof") || ""; }catch(e){ return ""; } };
 const compte = () => { try{ return JSON.parse(localStorage.getItem("labo.compte")) || {}; }catch(e){ return {}; } };
 const niveauDe = nom => { const m = /^\s*([3-6])/.exec(nom || ""); return m ? m[1] : ""; };
@@ -37,7 +78,9 @@ async function appel(action, corps){
 
 function monter(z){
   if(z.dataset.monte) return; z.dataset.monte = "1";
-  const page = z.dataset.documents, estProf = !!prof(), CLE = "classe.documents." + page;
+  const page = z.dataset.documents, estProf = !!prof(), CLE = "classe.documents." + page, estMeth = page === "methodes";
+  /* groupe où un document se range : sa fiche (Méthodes) ou sa partie */
+  const grp = d => estMeth ? mFiche(d) : (d.rub || "");
   let D = null, quand = 0, choix = {};
   try{ choix = JSON.parse(sessionStorage.getItem(CLE)) || {}; }catch(e){}
   /* la classe choisie par l'enseignant est la même sur toutes les pages */
@@ -72,14 +115,60 @@ function monter(z){
       + (estProf && !D.seul && visees().length ? '<div class="dpg-et"><div class="dpg-seg" role="group" aria-label="État pour la classe choisie">' + ETATS.map(x => '<button type="button" data-etat="' + x[0] + '" aria-pressed="' + (x[0] === e) + '">' + x[1] + '</button>').join("") + '</div>' + (e ? "" : '<span class="dpg-v">Différent selon les classes</span>') + '</div>' : "")
       + (bas ? '<div class="dpg-a">' + bas + '</div>' : '<p class="dpg-f">Pas encore ouvert</p>') + '</li>';
   }
+  /* Méthodes : une ligne par document, sans résumé, numérotée « fiche.rang » */
+  function ligne(d, num, i, G){
+    const e = etat(d), ouvert = estProf || e === "ouvert", nom = NB + ': ' + esc(d.titre);
+    const infos = [TYPES[d.ext] || d.ext.toUpperCase(), d.pages ? d.pages + "\u00a0page" + (d.pages > 1 ? "s" : "") : ""].filter(Boolean).join(" · ");
+    const niv = NIVEAUX.filter(n => d.niv.includes(n[0])).map(n => n[1]).join(" ");
+    let bas = "";
+    if(d.url) bas = '<a class="dpg-b" target="_blank" rel="noopener" href="' + esc(d.url) + '" aria-label="Ouvrir le lien' + nom + '">Ouvrir</a>';
+    if(ouvert && d.taille) bas = (d.lire ? '<a class="dpg-b" target="_blank" rel="noopener" href="' + esc(lien(d)) + '" aria-label="Consulter' + nom + '">Consulter</a>' : "")
+      + '<a class="dpg-b" download="' + esc(d.titre.replace(/[\\/:*?"<>|]+/g, " ").trim() + "." + d.ext) + '" href="' + esc(lien(d, 1)) + '" aria-label="Télécharger' + nom + '">Télécharger</a>';
+    if(estProf) bas += '<button type="button" class="dpg-b" data-modifier="' + esc(d.id) + '" aria-label="Modifier' + nom + '">Modifier</button>'
+      + '<span class="dpg-or"><button type="button" data-monter="' + esc(d.id) + '"' + (i ? "" : " disabled") + ' title="Monter" aria-label="Monter' + nom + '">' + HAUT + '</button><button type="button" data-descendre="' + esc(d.id) + '"' + (i < G.length - 1 ? "" : " disabled") + ' title="Descendre" aria-label="Descendre' + nom + '">' + BAS + '</button></span>';
+    return '<li class="dpg-ld ' + (estProf ? "dpg-e-" + (e || "varie") : ouvert ? "dpg-e-ouvert" : "dpg-e-gris") + '" data-id="' + esc(d.id) + '"><span class="dpg-no">' + num + '</span>'
+      + '<div class="dpg-lt"><span class="dpg-lti">' + esc(d.titre) + '</span><span class="dpg-lm">' + [infos, niv].filter(Boolean).join(" · ") + '</span></div>'
+      + (bas ? '<div class="dpg-a">' + bas + '</div>' : '<span class="dpg-f">Pas encore ouvert</span>')
+      + (estProf && !D.seul && visees().length ? '<div class="dpg-et"><div class="dpg-seg" role="group" aria-label="État pour la classe choisie">' + ETATS.map(x => '<button type="button" data-etat="' + x[0] + '" aria-pressed="' + (x[0] === e) + '">' + x[1] + '</button>').join("") + '</div>' + (e ? "" : '<span class="dpg-v">Différent selon les classes</span>') + '</div>' : "")
+      + '</li>';
+  }
+  const ficheBtn = f => '<button type="button" class="dpg-lien" data-aller="' + f + '">' + f + '. ' + esc(M_FICHES[f]) + '</button>';
+  function dessinerMeth(L, vue){
+    const n = choix.n || "", col = M_COL[n];
+    if(choix.v === "p"){
+      if(n){
+        const A = M_ANNEE[n], niv = NIVEAUX.find(x => x[0] === n)[1];
+        vue.innerHTML = '<p class="dpg-pb"><b>' + niv + ' · ' + esc(A.but) + '</b><br>Priorité' + NB + ': ' + esc(A.prio) + '.</p>'
+          + '<div class="dpg-tw"><table class="dpg-tb"><thead><tr><th scope="col">Période</th><th scope="col">Fiche</th><th scope="col">Objectif</th></tr></thead><tbody>'
+          + A.l.map(x => '<tr><td>' + esc(x[0]) + '</td><td>' + ficheBtn(x[1]) + '</td><td>' + esc(x[2]) + '</td></tr>').join("") + '</tbody></table></div>'
+          + '<p class="dpg-pc">Compétences à ' + ({"6": "installer", "3": "maitriser"}[n] || "développer") + NB + ': ' + esc(A.comp) + '.</p>';
+      } else vue.innerHTML = '<p class="dpg-pb">Les mêmes fiches de la 6ᵉ à la 3ᵉ, de plus en plus exigeantes.</p><div class="dpg-tw"><table class="dpg-tb dpg-tb4"><thead><tr><th scope="col">Fiche</th>' + NIVEAUX.map(x => '<th scope="col">' + x[1] + '</th>').join("") + '</tr></thead><tbody>'
+          + M_PALIERS.slice(1).map((P, k) => '<tr><td>' + ficheBtn(k + 1) + '</td>' + P.map(x => '<td>' + (x ? esc(x) : '<span class="dpg-tiret" aria-label="non travaillée">—</span>') + '</td>').join("") + '</tr>').join("") + '</tbody></table></div>';
+      return;
+    }
+    let h = "";
+    M_PARTIES.forEach(([l, t, F]) => {
+      const it = F.filter(f => col === undefined || M_PALIERS[f][col] || L.some(d => mFiche(d) === f)).map(f => {
+        const G = L.filter(d => mFiche(d) === f), rep = n ? [M_ANNEE[n].l.filter(x => x[1] === f).map(x => x[0]).join(", "), M_PALIERS[f][col]].filter(Boolean).join(" · ") : "";
+        return '<li class="dpg-fi" data-fiche="' + f + '" tabindex="-1"><div class="dpg-fh"><span class="dpg-fn">' + f + '</span><h4>' + esc(M_FICHES[f]) + '</h4>' + (rep ? '<span class="dpg-fr">' + esc(rep) + '</span>' : "") + '</div>'
+          + (G.length ? '<ol class="dpg-fl">' + G.map((d, i) => ligne(d, f + "." + (i + 1), i, G)).join("") + '</ol>' : '<p class="dpg-av">Fiche à venir</p>') + '</li>';
+      });
+      if(it.length) h += '<section class="dpg-pa"><h3 class="dpg-rub">' + l + '. ' + esc(t) + '</h3><ol class="dpg-fs">' + it.join("") + '</ol></section>';
+    });
+    const A = L.filter(d => !mFiche(d));
+    if(A.length) h += '<section class="dpg-pa"><h3 class="dpg-rub">Autres documents</h3><ol class="dpg-fl dpg-fl0">' + A.map((d, i) => ligne(d, String(i + 1), i, A)).join("") + '</ol></section>';
+    vue.innerHTML = h;
+  }
   function dessiner(){
     if(!z.querySelector(".dpg-r")) return;
     const L = D.docs.filter(dansLeFiltre), vue = z.querySelector(".dpg-r");
     z.querySelectorAll("[data-n]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.n === choix.n)));
-    if(!estProf) L.sort((a, b) => (b.etat === "ouvert") - (a.etat === "ouvert"));
+    z.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === (choix.v || ""))));
+    if(!estProf && !estMeth) L.sort((a, b) => (b.etat === "ouvert") - (a.etat === "ouvert"));
     const nb = e => L.filter(d => etat(d) === e).length, p = (n, s) => n + "\u00a0" + s + (n > 1 ? "s" : "");
     z.querySelector(".dpg-k").textContent = !L.length ? "" : estProf ? (visees().length && !D.seul ? [p(nb("ouvert"), "ouvert"), p(nb("gris"), "grisé"), p(nb("cache"), "caché")].join(" · ") : p(L.length, "document"))
       : D.classe ? p(nb("ouvert"), "document") + " ouvert" + (nb("ouvert") > 1 ? "s" : "") + " pour ta classe" : p(L.length, "document");
+    if(estMeth){ if(choix.v === "p") z.querySelector(".dpg-k").textContent = ""; return dessinerMeth(L, vue); }
     /* parties : les documents sans partie d'abord, puis chaque partie dans l'ordre de son premier document */
     const P = [""]; L.forEach(d => { if(!P.includes(d.rub || "")) P.push(d.rub); });
     vue.innerHTML = L.length ? P.map(r => { const l = L.filter(d => (d.rub || "") === r); return l.length ? (r ? '<h3 class="dpg-rub">' + esc(r) + '</h3>' : "") + '<ul class="dpg-l">' + l.map(carte).join("") + '</ul>' : ""; }).join("")
@@ -101,7 +190,8 @@ function monter(z){
         : '<p class="dpg-x">Crée d’abord une classe dans l’espace enseignant du Laboratoire.</p>') + '<div class="dpg-ga"><button type="button" class="dpg-b dpg-ti">' + (D.intro ? "Modifier le texte" : "Ajouter un texte") + '</button><button type="button" class="dpg-b dpg-ln">Ajouter un lien</button><button type="button" class="dpg-b principal dpg-plus">Ajouter un document</button></div></div>'
       + (D.seul ? "" : '<p class="dpg-x dpg-aide"><b>Ouvert</b>' + NB + ': les élèves de la classe consultent et téléchargent. <b>Grisé</b>' + NB + ': ils voient seulement le titre. <b>Caché</b>' + NB + ': ils ne le voient pas.</p>');
     else if(!D.classe) haut = '<div class="dpg-g"><p>' + (D.expire ? "Ta session a expiré" + NB + ": reconnecte-toi pour ouvrir les documents de ta classe." : "Connecte-toi pour ouvrir les documents de ta classe.") + '</p><button type="button" class="dpg-b principal dpg-co">Se connecter</button></div>';
-    z.innerHTML = haut + (haut && D.intro ? '<div class="dpg-sep"></div>' : "") + intro() + '<div class="dpg-t">' + seg + '<p class="dpg-k"></p></div><p class="dpg-err" role="alert" hidden></p><div class="dpg-r"></div>'
+    const vues = estMeth ? '<div class="dpg-seg" role="group" aria-label="Affichage"><button type="button" data-v="">Les fiches</button><button type="button" data-v="p">La progression</button></div>' : "";
+    z.innerHTML = haut + (haut && D.intro ? '<div class="dpg-sep"></div>' : "") + intro() + '<div class="dpg-t">' + vues + seg + '<p class="dpg-k"></p></div><p class="dpg-err" role="alert" hidden></p><div class="dpg-r"></div>'
       + (estProf && D.retires ? '<p class="dpg-ret">' + D.retires + "\u00a0fiche" + (D.retires > 1 ? "s" : "") + ' de départ retirée' + (D.retires > 1 ? "s" : "") + '. <button type="button" class="dpg-lien dpg-remet">Remettre</button></p>' : "");
     const s = z.querySelector(".dpg-s"); if(s) s.value = choix.c;
     dessiner();
@@ -116,6 +206,11 @@ function monter(z){
   z.addEventListener("click", async e => {
     const b = e.target.closest("button"); if(!b) return;
     if(b.dataset.n !== undefined){ choix.n = b.dataset.n; garder(); dessiner(); }
+    else if(b.dataset.v !== undefined){ choix.v = b.dataset.v; garder(); dessiner(); }
+    else if(b.dataset.aller){
+      choix.v = ""; if(choix.n && !M_PALIERS[+b.dataset.aller][M_COL[choix.n]]) choix.n = ""; garder(); dessiner();
+      const f = z.querySelector('[data-fiche="' + b.dataset.aller + '"]'); if(f){ f.scrollIntoView({block: "start", behavior: "smooth"}); f.focus({preventScroll: true}); }
+    }
     else if(b.classList.contains("dpg-co")){ if(window.CONNEXION) CONNEXION.ouvrir(); else location.href = "/labo/?retour=/"; }
     else if(b.classList.contains("dpg-plus")) fenetre(null);
     else if(b.classList.contains("dpg-ln")) fenetre(null, true);
@@ -136,7 +231,7 @@ function monter(z){
 
   /* échange un document avec son voisin affiché, dans la même partie */
   async function ranger(id, sens){
-    const d = D.docs.find(x => x.id === id), V = D.docs.filter(x => dansLeFiltre(x) && (x.rub || "") === (d.rub || "")), v = V[V.indexOf(d) + sens]; if(!v) return;
+    const d = D.docs.find(x => x.id === id), V = D.docs.filter(x => dansLeFiltre(x) && grp(x) === grp(d)), v = V[V.indexOf(d) + sens]; if(!v) return;
     const ids = D.docs.map(x => x.id), i = ids.indexOf(id), j = ids.indexOf(v.id); [ids[i], ids[j]] = [ids[j], ids[i]]; dire("");
     try{ D = await appel("documents-ordre", {page, ids}); }catch(err){ dire(err.message); }
     dessiner(); const c = z.querySelector('[data-id="' + id + '"]'), n = c && (c.querySelector(sens < 0 ? "[data-monter]:enabled" : "[data-descendre]:enabled") || c.querySelector(".dpg-or button:enabled")); if(n) n.focus();
@@ -161,8 +256,9 @@ function monter(z){
     w.innerHTML = '<form><div class="dpg-dh"><h2 id="dpg-dt">' + (d ? "Modifier le " : "Ajouter un ") + quoi + '</h2><button type="button" class="dpg-dx" aria-label="Fermer">' + CROIX + '</button></div><div class="dpg-db">'
       + (unLien ? '<label>Adresse<input type="url" name="url" maxlength="1000" required placeholder="https://" value="' + esc(d ? d.url : "") + '"></label>' : '<label>' + (d ? "Remplacer le fichier (facultatif)" : "Fichier") + '<input type="file" name="f" accept=".pdf,.png,.jpg,.jpeg,.webp,.mp3,.docx,.pptx,.xlsx,.odt,.odp,.ods"' + (d ? "" : " required") + '><small>PDF, image, Word, PowerPoint, Excel, OpenDocument ou MP3, ' + Math.floor(D.max / 1048576) + '\u00a0Mo au plus</small></label>')
       + '<label>Titre<input type="text" name="titre" maxlength="120" required value="' + esc(d ? d.titre : "") + '"></label>'
-      + '<label>Description (facultatif)<textarea name="desc" rows="2" maxlength="300">' + esc(d ? d.desc : "") + '</textarea></label>'
-      + '<label>Partie de la page (facultatif)<input type="text" name="rub" maxlength="60" list="dpg-rubs" value="' + esc(d ? d.rub : "") + '"><small>Par exemple «' + "\u00a0" + '1ᵉʳ trimestre' + "\u00a0" + '»' + NB + ': les documents d’une même partie sont regroupés sous ce titre.</small><datalist id="dpg-rubs">' + [...new Set(D.docs.map(x => x.rub).filter(Boolean))].map(r => '<option value="' + esc(r) + '">').join("") + '</datalist></label>'
+      + (estMeth ? '<label>Fiche<select class="dpg-s" name="fiche"><option value="0">Aucune (autres documents)</option>' + M_PARTIES.map(p => '<optgroup label="' + p[0] + '. ' + esc(p[1]) + '">' + p[2].map(f => '<option value="' + f + '"' + (d && mFiche(d) === f ? " selected" : "") + '>' + f + '. ' + esc(M_FICHES[f]) + '</option>').join("") + '</optgroup>').join("") + '</select><small>Le document se range sous cette fiche et prend son numéro.</small></label>'
+      : '<label>Description (facultatif)<textarea name="desc" rows="2" maxlength="300">' + esc(d ? d.desc : "") + '</textarea></label>'
+      + '<label>Partie de la page (facultatif)<input type="text" name="rub" maxlength="60" list="dpg-rubs" value="' + esc(d ? d.rub : "") + '"><small>Par exemple «' + "\u00a0" + '1ᵉʳ trimestre' + "\u00a0" + '»' + NB + ': les documents d’une même partie sont regroupés sous ce titre.</small><datalist id="dpg-rubs">' + [...new Set(D.docs.map(x => x.rub).filter(Boolean))].map(r => '<option value="' + esc(r) + '">').join("") + '</datalist></label>')
       + '<fieldset><legend>Niveaux</legend>' + NIVEAUX.map(n => '<label class="dpg-ca"><input type="checkbox" name="niv" value="' + n[0] + '"' + (nivs.includes(n[0]) ? " checked" : "") + '>' + n[1] + '</label>').join("") + '</fieldset>'
       + (d || D.seul || !D.classes.length ? "" : '<fieldset><legend>Ouvrir tout de suite pour</legend>' + D.classes.map(c => '<label class="dpg-ca"><input type="checkbox" name="cl" value="' + esc(c.id) + '"' + (c.id === une ? " checked" : "") + '>' + esc(c.nom) + '</label>').join("") + '</fieldset>')
       + '<p class="dpg-err" role="alert" hidden></p></div><div class="dpg-df">' + (d ? '<button type="button" class="dpg-b dpg-sup">Supprimer</button>' : "") + '<button type="submit" class="dpg-b principal">' + (d ? "Enregistrer" : "Ajouter") + '</button></div></form>';
@@ -181,7 +277,8 @@ function monter(z){
       if(x && x.size > D.max) return mal("Ce fichier est trop lourd" + NB + ": " + poids(x.size) + ".");
       occupe(true); const mot = ok.textContent; ok.textContent = x ? "Envoi…" : mot;
       try{
-        const corps = {page, id: d ? d.id : "", titre: f.titre.value, rub: f.rub.value, desc: f.desc.value, niv: coches("niv"), classes: coches("cl")};
+        const corps = estMeth ? {page, id: d ? d.id : "", titre: f.titre.value, rub: d ? d.rub : "", desc: d ? d.desc : "", fiche: +f.fiche.value, niv: coches("niv"), classes: coches("cl")}
+          : {page, id: d ? d.id : "", titre: f.titre.value, rub: f.rub.value, desc: f.desc.value, niv: coches("niv"), classes: coches("cl")};
         if(unLien) corps.url = f.url.value.trim();
         if(x){ corps.nom = x.name; corps.contenu = await new Promise((oui, non) => { const l = new FileReader(); l.onload = () => oui(l.result.split(",")[1] || ""); l.onerror = () => non(new Error("Ce fichier ne se lit pas.")); l.readAsDataURL(x); }); }
         D = await appel("documents-enregistrer", corps); structure(); w.close();
