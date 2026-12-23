@@ -1006,6 +1006,7 @@ html.dys .calli-defi{border-style:solid}
 .mb-plan-c .mb-plan li{padding-right:12px}
 /* audit 23/12/2026 : en mode Dys sur téléphone, « APPROFONDISSEMENT » ne tenait pas : la durée passe à la ligne au lieu de faire déborder la carte */
 .mb-plan li>span:first-child{min-width:0;flex:1 1 0}
+@media (max-width:640px){html.dys .mb-plan li{flex-wrap:wrap}html.dys .mb-plan li>span:first-child{flex:0 1 auto}}
 .mb-tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--pc);margin-right:4px}
 .mb-min{margin-left:auto;text-align:right;font-size:.85rem;font-weight:600;color:var(--muted);white-space:nowrap}
 .mb-leg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}
