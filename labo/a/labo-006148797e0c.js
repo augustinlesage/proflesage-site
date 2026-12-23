@@ -70709,6 +70709,148 @@ Object.assign(window.CARTES_FC, {
    "<i>bien que, quoique, avant que, pourvu que</i> + <b>subjonctif</b> ; <i>après que, même si</i> + indicatif ; <i>si</i> + imparfait → conditionnel ; <i>au cas où</i> + conditionnel."
   ]
  ],
+ "ceint:grammaire-3-marron": [
+  [
+   "Dans <i>Le livre que tu m’as prêté me passionne.</i>, <i>que tu m’as prêté</i> est une…",
+   "subordonnée relative",
+   [
+    "subordonnée relative",
+    "subordonnée complétive",
+    "subordonnée circonstancielle"
+   ],
+   "La <b>relative</b> complète un nom (antécédent) ; la <b>complétive</b> est COD ou sujet du verbe ; la <b>circonstancielle</b> est complément de phrase (temps, cause, concession…) ; l’<b>interrogative indirecte</b> rapporte une question."
+  ],
+  [
+   "Dans <i>Je crois que tu as raison.</i>, <i>que tu as raison</i> est une…",
+   "subordonnée complétive",
+   [
+    "subordonnée relative",
+    "subordonnée complétive",
+    "subordonnée circonstancielle"
+   ],
+   "La <b>relative</b> complète un nom (antécédent) ; la <b>complétive</b> est COD ou sujet du verbe ; la <b>circonstancielle</b> est complément de phrase (temps, cause, concession…) ; l’<b>interrogative indirecte</b> rapporte une question."
+  ],
+  [
+   "Dans <i>Quand la cloche sonne, les élèves sortent.</i>, <i>Quand la cloche sonne</i> est une…",
+   "subordonnée circonstancielle",
+   [
+    "subordonnée relative",
+    "subordonnée complétive",
+    "subordonnée circonstancielle"
+   ],
+   "La <b>relative</b> complète un nom (antécédent) ; la <b>complétive</b> est COD ou sujet du verbe ; la <b>circonstancielle</b> est complément de phrase (temps, cause, concession…) ; l’<b>interrogative indirecte</b> rapporte une question."
+  ],
+  [
+   "Dans <i>Elle se demande si tu viendras.</i>, <i>si tu viendras</i> est une…",
+   "subordonnée interrogative indirecte",
+   [
+    "subordonnée interrogative indirecte",
+    "subordonnée circonstancielle",
+    "subordonnée relative"
+   ],
+   "La <b>relative</b> complète un nom (antécédent) ; la <b>complétive</b> est COD ou sujet du verbe ; la <b>circonstancielle</b> est complément de phrase (temps, cause, concession…) ; l’<b>interrogative indirecte</b> rapporte une question."
+  ],
+  [
+   "Dans <i>Bien qu’il pleuve, nous sortirons.</i>, <i>Bien qu’il pleuve</i> est une…",
+   "subordonnée circonstancielle",
+   [
+    "subordonnée relative",
+    "subordonnée complétive",
+    "subordonnée circonstancielle"
+   ],
+   "La <b>relative</b> complète un nom (antécédent) ; la <b>complétive</b> est COD ou sujet du verbe ; la <b>circonstancielle</b> est complément de phrase (temps, cause, concession…) ; l’<b>interrogative indirecte</b> rapporte une question."
+  ],
+  [
+   "Dans <i>La ville où je suis né a changé.</i>, <i>où je suis né</i> est une…",
+   "subordonnée relative",
+   [
+    "subordonnée relative",
+    "subordonnée complétive",
+    "subordonnée circonstancielle"
+   ],
+   "La <b>relative</b> complète un nom (antécédent) ; la <b>complétive</b> est COD ou sujet du verbe ; la <b>circonstancielle</b> est complément de phrase (temps, cause, concession…) ; l’<b>interrogative indirecte</b> rapporte une question."
+  ],
+  [
+   "Dans <i>Le chien de mon voisin aboie.</i>, quelle est la fonction de <i>de mon voisin</i> ?",
+   "complément du nom",
+   [
+    "complément du nom",
+    "COI",
+    "complément de phrase"
+   ],
+   "Pour trouver une fonction, on observe le <b>mot complété</b> (nom ou verbe), le <b>verbe</b> (attributif, transitif, au passif) et les <b>manipulations</b> : déplacer, supprimer, remplacer par un pronom."
+  ],
+  [
+   "Dans <i>Ce film est devenu célèbre.</i>, quelle est la fonction de <i>célèbre</i> ?",
+   "attribut du sujet",
+   [
+    "attribut du sujet",
+    "épithète",
+    "COD"
+   ],
+   "Pour trouver une fonction, on observe le <b>mot complété</b> (nom ou verbe), le <b>verbe</b> (attributif, transitif, au passif) et les <b>manipulations</b> : déplacer, supprimer, remplacer par un pronom."
+  ],
+  [
+   "Dans <i>On l’a élu délégué.</i>, quelle est la fonction de <i>délégué</i> ?",
+   "attribut du COD",
+   [
+    "attribut du COD",
+    "attribut du sujet",
+    "COD"
+   ],
+   "Pour trouver une fonction, on observe le <b>mot complété</b> (nom ou verbe), le <b>verbe</b> (attributif, transitif, au passif) et les <b>manipulations</b> : déplacer, supprimer, remplacer par un pronom."
+  ],
+  [
+   "Dans <i>La maison a été construite par mon grand-père.</i>, quelle est la fonction de <i>par mon grand-père</i> ?",
+   "complément d’agent",
+   [
+    "complément d’agent",
+    "complément de phrase",
+    "COI"
+   ],
+   "Pour trouver une fonction, on observe le <b>mot complété</b> (nom ou verbe), le <b>verbe</b> (attributif, transitif, au passif) et les <b>manipulations</b> : déplacer, supprimer, remplacer par un pronom."
+  ],
+  [
+   "Dans <i>Il parle de son voyage.</i>, quelle est la fonction de <i>de son voyage</i> ?",
+   "COI",
+   [
+    "COI",
+    "complément du nom",
+    "complément de phrase"
+   ],
+   "Pour trouver une fonction, on observe le <b>mot complété</b> (nom ou verbe), le <b>verbe</b> (attributif, transitif, au passif) et les <b>manipulations</b> : déplacer, supprimer, remplacer par un pronom."
+  ],
+  [
+   "Dans <i>Il revient de Lyon.</i>, quelle est la fonction de <i>de Lyon</i> ?",
+   "complément du verbe (lieu)",
+   [
+    "complément du verbe (lieu)",
+    "COI",
+    "complément du nom"
+   ],
+   "Pour trouver une fonction, on observe le <b>mot complété</b> (nom ou verbe), le <b>verbe</b> (attributif, transitif, au passif) et les <b>manipulations</b> : déplacer, supprimer, remplacer par un pronom."
+  ],
+  [
+   "Dans <i>Elle a offert un livre à sa sœur.</i>, quelle est la fonction de <i>à sa sœur</i> ?",
+   "COI",
+   [
+    "COI",
+    "COD",
+    "complément du nom"
+   ],
+   "Pour trouver une fonction, on observe le <b>mot complété</b> (nom ou verbe), le <b>verbe</b> (attributif, transitif, au passif) et les <b>manipulations</b> : déplacer, supprimer, remplacer par un pronom."
+  ],
+  [
+   "Dans <i>Lina, viens ici !</i>, quelle est la fonction de <i>Lina</i> ?",
+   "apostrophe",
+   [
+    "apostrophe",
+    "sujet",
+    "apposition"
+   ],
+   "Pour trouver une fonction, on observe le <b>mot complété</b> (nom ou verbe), le <b>verbe</b> (attributif, transitif, au passif) et les <b>manipulations</b> : déplacer, supprimer, remplacer par un pronom."
+  ]
+ ],
  "ceint:grammaire-3-orange": [
   [
    "<i>Où as-tu caché le cadeau ?</i> C’est une…",
@@ -74753,6 +74895,222 @@ Object.assign(window.CARTES_FC, {
    "Chaque phrase a <b>un type</b> (déclaratif, interrogatif, impératif) et peut prendre <b>plusieurs formes</b> (négative, passive, exclamative, emphatique, impersonnelle)."
   ]
  ],
+ "ceint:grammaire-6-blanche": [
+  [
+   "Dans <i>Le petit chat dort.</i>, <i>petit</i> est…",
+   "un adjectif",
+   [
+    "un nom",
+    "un verbe",
+    "un déterminant",
+    "un adjectif"
+   ],
+   "Le <b>nom</b> est précédé d’un déterminant ; le <b>verbe</b> se conjugue (on l’encadre par <i>ne… pas</i>) ; le <b>déterminant</b> introduit le nom ; l’<b>adjectif</b> précise le nom et s’accorde avec lui."
+  ],
+  [
+   "Dans <i>Le petit chat dort.</i>, <i>dort</i> est…",
+   "un verbe",
+   [
+    "un nom",
+    "un verbe",
+    "un déterminant",
+    "un adjectif"
+   ],
+   "Le <b>nom</b> est précédé d’un déterminant ; le <b>verbe</b> se conjugue (on l’encadre par <i>ne… pas</i>) ; le <b>déterminant</b> introduit le nom ; l’<b>adjectif</b> précise le nom et s’accorde avec lui."
+  ],
+  [
+   "Dans <i>Mes amis arrivent.</i>, <i>Mes</i> est…",
+   "un déterminant",
+   [
+    "un nom",
+    "un verbe",
+    "un déterminant",
+    "un adjectif"
+   ],
+   "Le <b>nom</b> est précédé d’un déterminant ; le <b>verbe</b> se conjugue (on l’encadre par <i>ne… pas</i>) ; le <b>déterminant</b> introduit le nom ; l’<b>adjectif</b> précise le nom et s’accorde avec lui."
+  ],
+  [
+   "Dans <i>La neige tombe.</i>, <i>neige</i> est…",
+   "un nom",
+   [
+    "un nom",
+    "un verbe",
+    "un déterminant",
+    "un adjectif"
+   ],
+   "Le <b>nom</b> est précédé d’un déterminant ; le <b>verbe</b> se conjugue (on l’encadre par <i>ne… pas</i>) ; le <b>déterminant</b> introduit le nom ; l’<b>adjectif</b> précise le nom et s’accorde avec lui."
+  ],
+  [
+   "Dans <i>Il neige depuis ce matin.</i>, <i>neige</i> est…",
+   "un verbe",
+   [
+    "un nom",
+    "un verbe",
+    "un déterminant",
+    "un adjectif"
+   ],
+   "Le <b>nom</b> est précédé d’un déterminant ; le <b>verbe</b> se conjugue (on l’encadre par <i>ne… pas</i>) ; le <b>déterminant</b> introduit le nom ; l’<b>adjectif</b> précise le nom et s’accorde avec lui."
+  ],
+  [
+   "Dans <i>Ce gâteau est délicieux.</i>, <i>délicieux</i> est…",
+   "un adjectif",
+   [
+    "un nom",
+    "un verbe",
+    "un déterminant",
+    "un adjectif"
+   ],
+   "Le <b>nom</b> est précédé d’un déterminant ; le <b>verbe</b> se conjugue (on l’encadre par <i>ne… pas</i>) ; le <b>déterminant</b> introduit le nom ; l’<b>adjectif</b> précise le nom et s’accorde avec lui."
+  ],
+  [
+   "Dans <i>Une souris grise passe.</i>, <i>Une</i> est…",
+   "un déterminant",
+   [
+    "un nom",
+    "un verbe",
+    "un déterminant",
+    "un adjectif"
+   ],
+   "Le <b>nom</b> est précédé d’un déterminant ; le <b>verbe</b> se conjugue (on l’encadre par <i>ne… pas</i>) ; le <b>déterminant</b> introduit le nom ; l’<b>adjectif</b> précise le nom et s’accorde avec lui."
+  ],
+  [
+   "Dans <i>Le marchand vend des fruits.</i>, <i>marchand</i> est…",
+   "un nom",
+   [
+    "un nom",
+    "un verbe",
+    "un déterminant",
+    "un adjectif"
+   ],
+   "Le <b>nom</b> est précédé d’un déterminant ; le <b>verbe</b> se conjugue (on l’encadre par <i>ne… pas</i>) ; le <b>déterminant</b> introduit le nom ; l’<b>adjectif</b> précise le nom et s’accorde avec lui."
+  ],
+  [
+   "Dans <i>Nous marchons vite.</i>, <i>marchons</i> est…",
+   "un verbe",
+   [
+    "un nom",
+    "un verbe",
+    "un déterminant",
+    "un adjectif"
+   ],
+   "Le <b>nom</b> est précédé d’un déterminant ; le <b>verbe</b> se conjugue (on l’encadre par <i>ne… pas</i>) ; le <b>déterminant</b> introduit le nom ; l’<b>adjectif</b> précise le nom et s’accorde avec lui."
+  ],
+  [
+   "Dans <i>Cette robe bleue me plait.</i>, <i>bleue</i> est…",
+   "un adjectif",
+   [
+    "un nom",
+    "un verbe",
+    "un déterminant",
+    "un adjectif"
+   ],
+   "Le <b>nom</b> est précédé d’un déterminant ; le <b>verbe</b> se conjugue (on l’encadre par <i>ne… pas</i>) ; le <b>déterminant</b> introduit le nom ; l’<b>adjectif</b> précise le nom et s’accorde avec lui."
+  ],
+  [
+   "Dans <i>Quelques nuages passent.</i>, <i>Quelques</i> est…",
+   "un déterminant",
+   [
+    "un nom",
+    "un verbe",
+    "un déterminant",
+    "un adjectif"
+   ],
+   "Le <b>nom</b> est précédé d’un déterminant ; le <b>verbe</b> se conjugue (on l’encadre par <i>ne… pas</i>) ; le <b>déterminant</b> introduit le nom ; l’<b>adjectif</b> précise le nom et s’accorde avec lui."
+  ],
+  [
+   "Dans <i>La porte grince.</i>, <i>porte</i> est…",
+   "un nom",
+   [
+    "un nom",
+    "un verbe",
+    "un déterminant",
+    "un adjectif"
+   ],
+   "Le <b>nom</b> est précédé d’un déterminant ; le <b>verbe</b> se conjugue (on l’encadre par <i>ne… pas</i>) ; le <b>déterminant</b> introduit le nom ; l’<b>adjectif</b> précise le nom et s’accorde avec lui."
+  ],
+  [
+   "Dans <i>Il porte un sac.</i>, <i>porte</i> est…",
+   "un verbe",
+   [
+    "un nom",
+    "un verbe",
+    "un déterminant",
+    "un adjectif"
+   ],
+   "Le <b>nom</b> est précédé d’un déterminant ; le <b>verbe</b> se conjugue (on l’encadre par <i>ne… pas</i>) ; le <b>déterminant</b> introduit le nom ; l’<b>adjectif</b> précise le nom et s’accorde avec lui."
+  ],
+  [
+   "Dans <i>Un vieux livre traine.</i>, <i>vieux</i> est…",
+   "un adjectif",
+   [
+    "un nom",
+    "un verbe",
+    "un déterminant",
+    "un adjectif"
+   ],
+   "Le <b>nom</b> est précédé d’un déterminant ; le <b>verbe</b> se conjugue (on l’encadre par <i>ne… pas</i>) ; le <b>déterminant</b> introduit le nom ; l’<b>adjectif</b> précise le nom et s’accorde avec lui."
+  ],
+  [
+   "Quel mot est un déterminant ?",
+   "chaque",
+   [
+    "chaque",
+    "chez",
+    "chaud"
+   ],
+   "Un mot peut changer de classe grâce aux <b>suffixes</b> : <i>rapide</i> (adjectif), <i>rapidement</i> (adverbe), <i>rapidité</i> (nom)."
+  ],
+  [
+   "Quel mot est un adjectif ?",
+   "rapide",
+   [
+    "rapide",
+    "rapidement",
+    "rapidité"
+   ],
+   "Un mot peut changer de classe grâce aux <b>suffixes</b> : <i>rapide</i> (adjectif), <i>rapidement</i> (adverbe), <i>rapidité</i> (nom)."
+  ],
+  [
+   "Quel mot est un nom ?",
+   "la course",
+   [
+    "la course",
+    "courir",
+    "couramment"
+   ],
+   "Un mot peut changer de classe grâce aux <b>suffixes</b> : <i>rapide</i> (adjectif), <i>rapidement</i> (adverbe), <i>rapidité</i> (nom)."
+  ],
+  [
+   "Quel mot est un verbe ?",
+   "grandir",
+   [
+    "grandir",
+    "grand",
+    "grandeur"
+   ],
+   "Un mot peut changer de classe grâce aux <b>suffixes</b> : <i>rapide</i> (adjectif), <i>rapidement</i> (adverbe), <i>rapidité</i> (nom)."
+  ],
+  [
+   "Dans <i>un beau jardin fleuri</i>, combien d’adjectifs ?",
+   "2",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   "Un mot peut changer de classe grâce aux <b>suffixes</b> : <i>rapide</i> (adjectif), <i>rapidement</i> (adverbe), <i>rapidité</i> (nom)."
+  ],
+  [
+   "Dans <i>Les enfants jouent dans la cour.</i>, combien de noms ?",
+   "2",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   "Un mot peut changer de classe grâce aux <b>suffixes</b> : <i>rapide</i> (adjectif), <i>rapidement</i> (adverbe), <i>rapidité</i> (nom)."
+  ]
+ ],
  "ceint:grammaire-6-bleue": [
   [
    "Quel est le type de la phrase <i>Le train part à huit heures.</i> ?",
@@ -75355,6 +75713,98 @@ Object.assign(window.CARTES_FC, {
     "bonne"
    ],
    "On reconnait la classe d’un mot à son <b>rôle</b> dans la phrase."
+  ]
+ ],
+ "ceint:grammaire-6-marron": [
+  [
+   "Dans <i>Le matin, je bois du lait.</i>, <i>Le matin</i> est…",
+   "complément de phrase",
+   [
+    "complément du verbe",
+    "complément de phrase"
+   ],
+   "Le <b>complément de phrase</b> se déplace et se supprime ; le <b>complément du verbe</b> (COD, COI) reste près du verbe et ne se supprime pas sans changer le sens."
+  ],
+  [
+   "Dans <i>Le matin, je bois du lait.</i>, <i>du lait</i> est…",
+   "complément du verbe",
+   [
+    "complément du verbe",
+    "complément de phrase"
+   ],
+   "Le <b>complément de phrase</b> se déplace et se supprime ; le <b>complément du verbe</b> (COD, COI) reste près du verbe et ne se supprime pas sans changer le sens."
+  ],
+  [
+   "Dans <i>Lina parle à sa mère.</i>, <i>à sa mère</i> est…",
+   "complément du verbe",
+   [
+    "complément du verbe",
+    "complément de phrase"
+   ],
+   "Le <b>complément de phrase</b> se déplace et se supprime ; le <b>complément du verbe</b> (COD, COI) reste près du verbe et ne se supprime pas sans changer le sens."
+  ],
+  [
+   "Dans <i>Dans la cour, les élèves jouent.</i>, <i>Dans la cour</i> est…",
+   "complément de phrase",
+   [
+    "complément du verbe",
+    "complément de phrase"
+   ],
+   "Le <b>complément de phrase</b> se déplace et se supprime ; le <b>complément du verbe</b> (COD, COI) reste près du verbe et ne se supprime pas sans changer le sens."
+  ],
+  [
+   "Dans <i>Il lit un roman.</i>, <i>un roman</i> est…",
+   "complément du verbe",
+   [
+    "complément du verbe",
+    "complément de phrase"
+   ],
+   "Le <b>complément de phrase</b> se déplace et se supprime ; le <b>complément du verbe</b> (COD, COI) reste près du verbe et ne se supprime pas sans changer le sens."
+  ],
+  [
+   "Dans <i>Nous partons en vacances demain.</i>, <i>demain</i> est…",
+   "complément de phrase",
+   [
+    "complément du verbe",
+    "complément de phrase"
+   ],
+   "Le <b>complément de phrase</b> se déplace et se supprime ; le <b>complément du verbe</b> (COD, COI) reste près du verbe et ne se supprime pas sans changer le sens."
+  ],
+  [
+   "Dans <i>Elle pense à ses amis.</i>, <i>à ses amis</i> est…",
+   "complément du verbe",
+   [
+    "complément du verbe",
+    "complément de phrase"
+   ],
+   "Le <b>complément de phrase</b> se déplace et se supprime ; le <b>complément du verbe</b> (COD, COI) reste près du verbe et ne se supprime pas sans changer le sens."
+  ],
+  [
+   "Dans <i>Avec son pinceau, il peint un paysage.</i>, <i>Avec son pinceau</i> est…",
+   "complément de phrase",
+   [
+    "complément du verbe",
+    "complément de phrase"
+   ],
+   "Le <b>complément de phrase</b> se déplace et se supprime ; le <b>complément du verbe</b> (COD, COI) reste près du verbe et ne se supprime pas sans changer le sens."
+  ],
+  [
+   "Dans <i>Avec son pinceau, il peint un paysage.</i>, <i>un paysage</i> est…",
+   "complément du verbe",
+   [
+    "complément du verbe",
+    "complément de phrase"
+   ],
+   "Le <b>complément de phrase</b> se déplace et se supprime ; le <b>complément du verbe</b> (COD, COI) reste près du verbe et ne se supprime pas sans changer le sens."
+  ],
+  [
+   "Dans <i>Je regarde un film le soir.</i>, <i>le soir</i> est…",
+   "complément de phrase",
+   [
+    "complément du verbe",
+    "complément de phrase"
+   ],
+   "Le <b>complément de phrase</b> se déplace et se supprime ; le <b>complément du verbe</b> (COD, COI) reste près du verbe et ne se supprime pas sans changer le sens."
   ]
  ],
  "ceint:grammaire-6-orange": [
@@ -82644,6 +83094,188 @@ Object.assign(window.CARTES_FC, {
    "<i>laissé</i> + infinitif : invariable (rectifications de 1990). Méthode : le COD placé avant fait-il l’action de l’infinitif ?"
   ]
  ],
+ "ceint:orthographe-3-marron": [
+  [
+   "<i>Les photos que tu as ___ sont belles. (prendre)</i>",
+   "prises",
+   [
+    "prises",
+    "pris",
+    "prise"
+   ],
+   "<b>Avec être</b> : accord avec le sujet. <b>Avec avoir</b> : accord avec le COD seulement s’il est placé <b>avant</b> le verbe (<i>les photos que tu as prises</i>). <b>Verbe pronominal</b> : pas d’accord si un COD suit (<i>elles se sont lavé les mains</i>). Employé seul, le participe s’accorde comme un adjectif."
+  ],
+  [
+   "<i>Elles se sont ___ les mains. (laver)</i>",
+   "lavé",
+   [
+    "lavé",
+    "lavées",
+    "lavés"
+   ],
+   "<b>Avec être</b> : accord avec le sujet. <b>Avec avoir</b> : accord avec le COD seulement s’il est placé <b>avant</b> le verbe (<i>les photos que tu as prises</i>). <b>Verbe pronominal</b> : pas d’accord si un COD suit (<i>elles se sont lavé les mains</i>). Employé seul, le participe s’accorde comme un adjectif."
+  ],
+  [
+   "<i>Ces histoires, je les ai ___ cent fois. (entendre)</i>",
+   "entendues",
+   [
+    "entendues",
+    "entendu",
+    "entendus"
+   ],
+   "<b>Avec être</b> : accord avec le sujet. <b>Avec avoir</b> : accord avec le COD seulement s’il est placé <b>avant</b> le verbe (<i>les photos que tu as prises</i>). <b>Verbe pronominal</b> : pas d’accord si un COD suit (<i>elles se sont lavé les mains</i>). Employé seul, le participe s’accorde comme un adjectif."
+  ],
+  [
+   "<i>La pluie est ___ toute la nuit. (tomber)</i>",
+   "tombée",
+   [
+    "tombée",
+    "tombé",
+    "tombés"
+   ],
+   "<b>Avec être</b> : accord avec le sujet. <b>Avec avoir</b> : accord avec le COD seulement s’il est placé <b>avant</b> le verbe (<i>les photos que tu as prises</i>). <b>Verbe pronominal</b> : pas d’accord si un COD suit (<i>elles se sont lavé les mains</i>). Employé seul, le participe s’accorde comme un adjectif."
+  ],
+  [
+   "<i>Les fleurs qu’il a ___ fanent déjà. (cueillir)</i>",
+   "cueillies",
+   [
+    "cueillies",
+    "cueilli",
+    "cueillis"
+   ],
+   "<b>Avec être</b> : accord avec le sujet. <b>Avec avoir</b> : accord avec le COD seulement s’il est placé <b>avant</b> le verbe (<i>les photos que tu as prises</i>). <b>Verbe pronominal</b> : pas d’accord si un COD suit (<i>elles se sont lavé les mains</i>). Employé seul, le participe s’accorde comme un adjectif."
+  ],
+  [
+   "<i>Ils ont ___ leur train. (manquer)</i>",
+   "manqué",
+   [
+    "manqué",
+    "manqués",
+    "manquer"
+   ],
+   "<b>Avec être</b> : accord avec le sujet. <b>Avec avoir</b> : accord avec le COD seulement s’il est placé <b>avant</b> le verbe (<i>les photos que tu as prises</i>). <b>Verbe pronominal</b> : pas d’accord si un COD suit (<i>elles se sont lavé les mains</i>). Employé seul, le participe s’accorde comme un adjectif."
+  ],
+  [
+   "<i>Mes sœurs se sont ___ . (disputer)</i>",
+   "disputées",
+   [
+    "disputées",
+    "disputé",
+    "disputés"
+   ],
+   "<b>Avec être</b> : accord avec le sujet. <b>Avec avoir</b> : accord avec le COD seulement s’il est placé <b>avant</b> le verbe (<i>les photos que tu as prises</i>). <b>Verbe pronominal</b> : pas d’accord si un COD suit (<i>elles se sont lavé les mains</i>). Employé seul, le participe s’accorde comme un adjectif."
+  ],
+  [
+   "<i>Quelle peur nous avons ___ ! (avoir)</i>",
+   "eue",
+   [
+    "eue",
+    "eu",
+    "eus"
+   ],
+   "<b>Avec être</b> : accord avec le sujet. <b>Avec avoir</b> : accord avec le COD seulement s’il est placé <b>avant</b> le verbe (<i>les photos que tu as prises</i>). <b>Verbe pronominal</b> : pas d’accord si un COD suit (<i>elles se sont lavé les mains</i>). Employé seul, le participe s’accorde comme un adjectif."
+  ],
+  [
+   "<i>Ces chansons, nous les avons ___ ensemble. (chanter)</i>",
+   "chantées",
+   [
+    "chantées",
+    "chanté",
+    "chantés"
+   ],
+   "<b>Avec être</b> : accord avec le sujet. <b>Avec avoir</b> : accord avec le COD seulement s’il est placé <b>avant</b> le verbe (<i>les photos que tu as prises</i>). <b>Verbe pronominal</b> : pas d’accord si un COD suit (<i>elles se sont lavé les mains</i>). Employé seul, le participe s’accorde comme un adjectif."
+  ],
+  [
+   "<i>Elle s’est ___ de son erreur. (apercevoir)</i>",
+   "aperçue",
+   [
+    "aperçue",
+    "aperçu",
+    "aperçues"
+   ],
+   "<b>Avec être</b> : accord avec le sujet. <b>Avec avoir</b> : accord avec le COD seulement s’il est placé <b>avant</b> le verbe (<i>les photos que tu as prises</i>). <b>Verbe pronominal</b> : pas d’accord si un COD suit (<i>elles se sont lavé les mains</i>). Employé seul, le participe s’accorde comme un adjectif."
+  ],
+  [
+   "<i>Les enfants ___ dans le parc jouent. (rester)</i>",
+   "restés",
+   [
+    "restés",
+    "resté",
+    "restées"
+   ],
+   "<b>Avec être</b> : accord avec le sujet. <b>Avec avoir</b> : accord avec le COD seulement s’il est placé <b>avant</b> le verbe (<i>les photos que tu as prises</i>). <b>Verbe pronominal</b> : pas d’accord si un COD suit (<i>elles se sont lavé les mains</i>). Employé seul, le participe s’accorde comme un adjectif."
+  ],
+  [
+   "<i>Les feuilles ___ craquent sous nos pas. (sécher)</i>",
+   "séchées",
+   [
+    "séchées",
+    "séché",
+    "séchés"
+   ],
+   "<b>Avec être</b> : accord avec le sujet. <b>Avec avoir</b> : accord avec le COD seulement s’il est placé <b>avant</b> le verbe (<i>les photos que tu as prises</i>). <b>Verbe pronominal</b> : pas d’accord si un COD suit (<i>elles se sont lavé les mains</i>). Employé seul, le participe s’accorde comme un adjectif."
+  ],
+  [
+   "<i>Les ___ de ma sœur sont rentrés. (ami)</i>",
+   "amis",
+   [
+    "amis",
+    "ami",
+    "amies"
+   ],
+   "Le participe <i>rentrés</i> est au <b>masculin pluriel</b> : le nom sujet l’est aussi, donc <i>amis</i>."
+  ],
+  [
+   "<i>Des robes ___ (bleu foncé)</i>",
+   "bleu foncé",
+   [
+    "bleu foncé",
+    "bleues foncées",
+    "bleues foncé"
+   ],
+   "L’adjectif de couleur s’accorde, sauf s’il est <b>composé</b> (<i>bleu foncé</i>) ou s’il vient d’un <b>nom</b> (<i>marron</i>) ; <i>rose, mauve, fauve</i> s’accordent. <i>Tout</i> devant un adjectif féminin commençant par une consonne s’accorde (<i>toutes contentes</i>)."
+  ],
+  [
+   "<i>Des chaussures ___ (marron)</i>",
+   "marron",
+   [
+    "marron",
+    "marrons",
+    "marronnes"
+   ],
+   "L’adjectif de couleur s’accorde, sauf s’il est <b>composé</b> (<i>bleu foncé</i>) ou s’il vient d’un <b>nom</b> (<i>marron</i>) ; <i>rose, mauve, fauve</i> s’accordent. <i>Tout</i> devant un adjectif féminin commençant par une consonne s’accorde (<i>toutes contentes</i>)."
+  ],
+  [
+   "<i>Des chemises ___ (rose)</i>",
+   "roses",
+   [
+    "roses",
+    "rose",
+    "rosées"
+   ],
+   "L’adjectif de couleur s’accorde, sauf s’il est <b>composé</b> (<i>bleu foncé</i>) ou s’il vient d’un <b>nom</b> (<i>marron</i>) ; <i>rose, mauve, fauve</i> s’accordent. <i>Tout</i> devant un adjectif féminin commençant par une consonne s’accorde (<i>toutes contentes</i>)."
+  ],
+  [
+   "<i>___ les élèves sont venus. (tout)</i>",
+   "Tous",
+   [
+    "Tous",
+    "Tout",
+    "Toutes"
+   ],
+   "L’adjectif de couleur s’accorde, sauf s’il est <b>composé</b> (<i>bleu foncé</i>) ou s’il vient d’un <b>nom</b> (<i>marron</i>) ; <i>rose, mauve, fauve</i> s’accordent. <i>Tout</i> devant un adjectif féminin commençant par une consonne s’accorde (<i>toutes contentes</i>)."
+  ],
+  [
+   "<i>Elles sont ___ contentes. (tout)</i>",
+   "toutes",
+   [
+    "toutes",
+    "tout",
+    "tous"
+   ],
+   "L’adjectif de couleur s’accorde, sauf s’il est <b>composé</b> (<i>bleu foncé</i>) ou s’il vient d’un <b>nom</b> (<i>marron</i>) ; <i>rose, mauve, fauve</i> s’accordent. <i>Tout</i> devant un adjectif féminin commençant par une consonne s’accorde (<i>toutes contentes</i>)."
+  ]
+ ],
  "ceint:orthographe-3-orange": [
   [
    "<i>Des enfants <u>souriants</u> nous accueillent.</i> Le mot souligné est…",
@@ -87017,6 +87649,270 @@ Object.assign(window.CARTES_FC, {
    "On accorde avec le sujet : on cherche <b>qui</b> il désigne (garçon, fille, plusieurs). Masculin + féminin → <b>masculin pluriel</b>."
   ]
  ],
+ "ceint:vocabulaire-3-blanche": [
+  [
+   "Dans <i>hippodrome</i> (gr. <i>hippos</i>), la racine signifie…",
+   "cheval",
+   [
+    "cheval",
+    "course",
+    "eau"
+   ],
+   "L’<b>étymologie</b> est l’origine d’un mot. Beaucoup de mots savants viennent du <b>grec</b> ou du <b>latin</b> : <i>hippos</i> (cheval), <i>chronos</i> (temps), <i>aqua</i> (eau). Attention : <i>pédestre</i> (lat. <i>pes</i>, pied) et <i>pédiatre</i> (gr. <i>pais</i>, enfant) n’ont pas la même racine."
+  ],
+  [
+   "Dans <i>chronomètre</i> (gr. <i>chronos</i>), la racine signifie…",
+   "temps",
+   [
+    "temps",
+    "mesure",
+    "couleur"
+   ],
+   "L’<b>étymologie</b> est l’origine d’un mot. Beaucoup de mots savants viennent du <b>grec</b> ou du <b>latin</b> : <i>hippos</i> (cheval), <i>chronos</i> (temps), <i>aqua</i> (eau). Attention : <i>pédestre</i> (lat. <i>pes</i>, pied) et <i>pédiatre</i> (gr. <i>pais</i>, enfant) n’ont pas la même racine."
+  ],
+  [
+   "Dans <i>aquarium</i> (lat. <i>aqua</i>), la racine signifie…",
+   "eau",
+   [
+    "eau",
+    "poisson",
+    "verre"
+   ],
+   "L’<b>étymologie</b> est l’origine d’un mot. Beaucoup de mots savants viennent du <b>grec</b> ou du <b>latin</b> : <i>hippos</i> (cheval), <i>chronos</i> (temps), <i>aqua</i> (eau). Attention : <i>pédestre</i> (lat. <i>pes</i>, pied) et <i>pédiatre</i> (gr. <i>pais</i>, enfant) n’ont pas la même racine."
+  ],
+  [
+   "Dans <i>bibliothèque</i> (gr. <i>biblion</i>), la racine signifie…",
+   "livre",
+   [
+    "livre",
+    "lieu",
+    "savoir"
+   ],
+   "L’<b>étymologie</b> est l’origine d’un mot. Beaucoup de mots savants viennent du <b>grec</b> ou du <b>latin</b> : <i>hippos</i> (cheval), <i>chronos</i> (temps), <i>aqua</i> (eau). Attention : <i>pédestre</i> (lat. <i>pes</i>, pied) et <i>pédiatre</i> (gr. <i>pais</i>, enfant) n’ont pas la même racine."
+  ],
+  [
+   "Dans <i>géographie</i> (gr. <i>gê</i>), la racine signifie…",
+   "terre",
+   [
+    "terre",
+    "carte",
+    "pays"
+   ],
+   "L’<b>étymologie</b> est l’origine d’un mot. Beaucoup de mots savants viennent du <b>grec</b> ou du <b>latin</b> : <i>hippos</i> (cheval), <i>chronos</i> (temps), <i>aqua</i> (eau). Attention : <i>pédestre</i> (lat. <i>pes</i>, pied) et <i>pédiatre</i> (gr. <i>pais</i>, enfant) n’ont pas la même racine."
+  ],
+  [
+   "Dans <i>philosophe</i> (gr. <i>philos</i>), la racine signifie…",
+   "qui aime",
+   [
+    "qui aime",
+    "qui pense",
+    "qui sait"
+   ],
+   "L’<b>étymologie</b> est l’origine d’un mot. Beaucoup de mots savants viennent du <b>grec</b> ou du <b>latin</b> : <i>hippos</i> (cheval), <i>chronos</i> (temps), <i>aqua</i> (eau). Attention : <i>pédestre</i> (lat. <i>pes</i>, pied) et <i>pédiatre</i> (gr. <i>pais</i>, enfant) n’ont pas la même racine."
+  ],
+  [
+   "Dans <i>agriculture</i> (lat. <i>ager</i>), la racine signifie…",
+   "champ",
+   [
+    "champ",
+    "récolte",
+    "paysan"
+   ],
+   "L’<b>étymologie</b> est l’origine d’un mot. Beaucoup de mots savants viennent du <b>grec</b> ou du <b>latin</b> : <i>hippos</i> (cheval), <i>chronos</i> (temps), <i>aqua</i> (eau). Attention : <i>pédestre</i> (lat. <i>pes</i>, pied) et <i>pédiatre</i> (gr. <i>pais</i>, enfant) n’ont pas la même racine."
+  ],
+  [
+   "Dans <i>démocratie</i> (gr. <i>dêmos</i>), la racine signifie…",
+   "peuple",
+   [
+    "peuple",
+    "pouvoir",
+    "vote"
+   ],
+   "L’<b>étymologie</b> est l’origine d’un mot. Beaucoup de mots savants viennent du <b>grec</b> ou du <b>latin</b> : <i>hippos</i> (cheval), <i>chronos</i> (temps), <i>aqua</i> (eau). Attention : <i>pédestre</i> (lat. <i>pes</i>, pied) et <i>pédiatre</i> (gr. <i>pais</i>, enfant) n’ont pas la même racine."
+  ],
+  [
+   "Dans <i>photographie</i> (gr. <i>phôs, phôtos</i>), la racine signifie…",
+   "lumière",
+   [
+    "lumière",
+    "image",
+    "appareil"
+   ],
+   "L’<b>étymologie</b> est l’origine d’un mot. Beaucoup de mots savants viennent du <b>grec</b> ou du <b>latin</b> : <i>hippos</i> (cheval), <i>chronos</i> (temps), <i>aqua</i> (eau). Attention : <i>pédestre</i> (lat. <i>pes</i>, pied) et <i>pédiatre</i> (gr. <i>pais</i>, enfant) n’ont pas la même racine."
+  ],
+  [
+   "Dans <i>multicolore</i> (lat. <i>multus</i>), la racine signifie…",
+   "nombreux",
+   [
+    "nombreux",
+    "couleur",
+    "vif"
+   ],
+   "L’<b>étymologie</b> est l’origine d’un mot. Beaucoup de mots savants viennent du <b>grec</b> ou du <b>latin</b> : <i>hippos</i> (cheval), <i>chronos</i> (temps), <i>aqua</i> (eau). Attention : <i>pédestre</i> (lat. <i>pes</i>, pied) et <i>pédiatre</i> (gr. <i>pais</i>, enfant) n’ont pas la même racine."
+  ],
+  [
+   "Dans <i>pédestre</i> (lat. <i>pes, pedis</i>), la racine signifie…",
+   "pied",
+   [
+    "pied",
+    "enfant",
+    "chemin"
+   ],
+   "L’<b>étymologie</b> est l’origine d’un mot. Beaucoup de mots savants viennent du <b>grec</b> ou du <b>latin</b> : <i>hippos</i> (cheval), <i>chronos</i> (temps), <i>aqua</i> (eau). Attention : <i>pédestre</i> (lat. <i>pes</i>, pied) et <i>pédiatre</i> (gr. <i>pais</i>, enfant) n’ont pas la même racine."
+  ],
+  [
+   "Dans <i>pédiatre</i> (gr. <i>pais, paidos</i>), la racine signifie…",
+   "enfant",
+   [
+    "enfant",
+    "pied",
+    "soin"
+   ],
+   "L’<b>étymologie</b> est l’origine d’un mot. Beaucoup de mots savants viennent du <b>grec</b> ou du <b>latin</b> : <i>hippos</i> (cheval), <i>chronos</i> (temps), <i>aqua</i> (eau). Attention : <i>pédestre</i> (lat. <i>pes</i>, pied) et <i>pédiatre</i> (gr. <i>pais</i>, enfant) n’ont pas la même racine."
+  ]
+ ],
+ "ceint:vocabulaire-3-bleue": [
+  [
+   "<i>une bagnole</i> appartient au registre…",
+   "familier",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le registre <b>familier</b> s’emploie entre proches (<i>bosser</i>) ; le registre <b>courant</b> convient partout (<i>travailler</i>) ; le registre <b>soutenu</b> est recherché, surtout à l’écrit (<i>œuvrer</i>)."
+  ],
+  [
+   "<i>une voiture</i> appartient au registre…",
+   "courant",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le registre <b>familier</b> s’emploie entre proches (<i>bosser</i>) ; le registre <b>courant</b> convient partout (<i>travailler</i>) ; le registre <b>soutenu</b> est recherché, surtout à l’écrit (<i>œuvrer</i>)."
+  ],
+  [
+   "<i>bosser</i> appartient au registre…",
+   "familier",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le registre <b>familier</b> s’emploie entre proches (<i>bosser</i>) ; le registre <b>courant</b> convient partout (<i>travailler</i>) ; le registre <b>soutenu</b> est recherché, surtout à l’écrit (<i>œuvrer</i>)."
+  ],
+  [
+   "<i>travailler</i> appartient au registre…",
+   "courant",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le registre <b>familier</b> s’emploie entre proches (<i>bosser</i>) ; le registre <b>courant</b> convient partout (<i>travailler</i>) ; le registre <b>soutenu</b> est recherché, surtout à l’écrit (<i>œuvrer</i>)."
+  ],
+  [
+   "<i>œuvrer</i> appartient au registre…",
+   "soutenu",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le registre <b>familier</b> s’emploie entre proches (<i>bosser</i>) ; le registre <b>courant</b> convient partout (<i>travailler</i>) ; le registre <b>soutenu</b> est recherché, surtout à l’écrit (<i>œuvrer</i>)."
+  ],
+  [
+   "<i>un bouquin</i> appartient au registre…",
+   "familier",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le registre <b>familier</b> s’emploie entre proches (<i>bosser</i>) ; le registre <b>courant</b> convient partout (<i>travailler</i>) ; le registre <b>soutenu</b> est recherché, surtout à l’écrit (<i>œuvrer</i>)."
+  ],
+  [
+   "<i>un ouvrage</i> appartient au registre…",
+   "soutenu",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le registre <b>familier</b> s’emploie entre proches (<i>bosser</i>) ; le registre <b>courant</b> convient partout (<i>travailler</i>) ; le registre <b>soutenu</b> est recherché, surtout à l’écrit (<i>œuvrer</i>)."
+  ],
+  [
+   "<i>un livre</i> appartient au registre…",
+   "courant",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le registre <b>familier</b> s’emploie entre proches (<i>bosser</i>) ; le registre <b>courant</b> convient partout (<i>travailler</i>) ; le registre <b>soutenu</b> est recherché, surtout à l’écrit (<i>œuvrer</i>)."
+  ],
+  [
+   "<i>se marrer</i> appartient au registre…",
+   "familier",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le registre <b>familier</b> s’emploie entre proches (<i>bosser</i>) ; le registre <b>courant</b> convient partout (<i>travailler</i>) ; le registre <b>soutenu</b> est recherché, surtout à l’écrit (<i>œuvrer</i>)."
+  ],
+  [
+   "<i>s’esclaffer</i> appartient au registre…",
+   "soutenu",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le registre <b>familier</b> s’emploie entre proches (<i>bosser</i>) ; le registre <b>courant</b> convient partout (<i>travailler</i>) ; le registre <b>soutenu</b> est recherché, surtout à l’écrit (<i>œuvrer</i>)."
+  ],
+  [
+   "<i>rire</i> appartient au registre…",
+   "courant",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le registre <b>familier</b> s’emploie entre proches (<i>bosser</i>) ; le registre <b>courant</b> convient partout (<i>travailler</i>) ; le registre <b>soutenu</b> est recherché, surtout à l’écrit (<i>œuvrer</i>)."
+  ],
+  [
+   "<i>la frousse</i> appartient au registre…",
+   "familier",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le registre <b>familier</b> s’emploie entre proches (<i>bosser</i>) ; le registre <b>courant</b> convient partout (<i>travailler</i>) ; le registre <b>soutenu</b> est recherché, surtout à l’écrit (<i>œuvrer</i>)."
+  ],
+  [
+   "<i>l’effroi</i> appartient au registre…",
+   "soutenu",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le registre <b>familier</b> s’emploie entre proches (<i>bosser</i>) ; le registre <b>courant</b> convient partout (<i>travailler</i>) ; le registre <b>soutenu</b> est recherché, surtout à l’écrit (<i>œuvrer</i>)."
+  ],
+  [
+   "<i>la peur</i> appartient au registre…",
+   "courant",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le registre <b>familier</b> s’emploie entre proches (<i>bosser</i>) ; le registre <b>courant</b> convient partout (<i>travailler</i>) ; le registre <b>soutenu</b> est recherché, surtout à l’écrit (<i>œuvrer</i>)."
+  ]
+ ],
  "ceint:vocabulaire-3-jaune": [
   [
    "Les mots <i>hôtel</i> et <i>hôpital</i> viennent tous deux du latin <i>hospitalem</i>. Lequel est le mot savant ?",
@@ -89395,6 +90291,208 @@ Object.assign(window.CARTES_FC, {
    "Ces <b>néologismes</b> ont été créés en France ou au Québec pour remplacer des anglicismes."
   ]
  ],
+ "ceint:vocabulaire-4-orange": [
+  [
+   "Le mot <i>un taudis</i> a une connotation…",
+   "péjorative",
+   [
+    "méliorative",
+    "péjorative",
+    "neutre"
+   ],
+   "Une connotation <b>péjorative</b> donne une image négative (<i>taudis, tacot</i>) ; <b>méliorative</b>, une image positive (<i>demeure, bolide</i>) ; un mot <b>neutre</b> n’exprime pas de jugement (<i>maison, voiture</i>)."
+  ],
+  [
+   "Le mot <i>une demeure</i> a une connotation…",
+   "méliorative",
+   [
+    "méliorative",
+    "péjorative",
+    "neutre"
+   ],
+   "Une connotation <b>péjorative</b> donne une image négative (<i>taudis, tacot</i>) ; <b>méliorative</b>, une image positive (<i>demeure, bolide</i>) ; un mot <b>neutre</b> n’exprime pas de jugement (<i>maison, voiture</i>)."
+  ],
+  [
+   "Le mot <i>un tacot</i> a une connotation…",
+   "péjorative",
+   [
+    "méliorative",
+    "péjorative",
+    "neutre"
+   ],
+   "Une connotation <b>péjorative</b> donne une image négative (<i>taudis, tacot</i>) ; <b>méliorative</b>, une image positive (<i>demeure, bolide</i>) ; un mot <b>neutre</b> n’exprime pas de jugement (<i>maison, voiture</i>)."
+  ],
+  [
+   "Le mot <i>un bolide</i> a une connotation…",
+   "méliorative",
+   [
+    "méliorative",
+    "péjorative",
+    "neutre"
+   ],
+   "Une connotation <b>péjorative</b> donne une image négative (<i>taudis, tacot</i>) ; <b>méliorative</b>, une image positive (<i>demeure, bolide</i>) ; un mot <b>neutre</b> n’exprime pas de jugement (<i>maison, voiture</i>)."
+  ],
+  [
+   "Le mot <i>une mégère</i> a une connotation…",
+   "péjorative",
+   [
+    "méliorative",
+    "péjorative",
+    "neutre"
+   ],
+   "Une connotation <b>péjorative</b> donne une image négative (<i>taudis, tacot</i>) ; <b>méliorative</b>, une image positive (<i>demeure, bolide</i>) ; un mot <b>neutre</b> n’exprime pas de jugement (<i>maison, voiture</i>)."
+  ],
+  [
+   "Le mot <i>un génie</i> a une connotation…",
+   "méliorative",
+   [
+    "méliorative",
+    "péjorative",
+    "neutre"
+   ],
+   "Une connotation <b>péjorative</b> donne une image négative (<i>taudis, tacot</i>) ; <b>méliorative</b>, une image positive (<i>demeure, bolide</i>) ; un mot <b>neutre</b> n’exprime pas de jugement (<i>maison, voiture</i>)."
+  ],
+  [
+   "Le mot <i>un crâneur</i> a une connotation…",
+   "péjorative",
+   [
+    "méliorative",
+    "péjorative",
+    "neutre"
+   ],
+   "Une connotation <b>péjorative</b> donne une image négative (<i>taudis, tacot</i>) ; <b>méliorative</b>, une image positive (<i>demeure, bolide</i>) ; un mot <b>neutre</b> n’exprime pas de jugement (<i>maison, voiture</i>)."
+  ],
+  [
+   "Le mot <i>un héros</i> a une connotation…",
+   "méliorative",
+   [
+    "méliorative",
+    "péjorative",
+    "neutre"
+   ],
+   "Une connotation <b>péjorative</b> donne une image négative (<i>taudis, tacot</i>) ; <b>méliorative</b>, une image positive (<i>demeure, bolide</i>) ; un mot <b>neutre</b> n’exprime pas de jugement (<i>maison, voiture</i>)."
+  ],
+  [
+   "Le mot <i>une bicoque</i> a une connotation…",
+   "péjorative",
+   [
+    "méliorative",
+    "péjorative",
+    "neutre"
+   ],
+   "Une connotation <b>péjorative</b> donne une image négative (<i>taudis, tacot</i>) ; <b>méliorative</b>, une image positive (<i>demeure, bolide</i>) ; un mot <b>neutre</b> n’exprime pas de jugement (<i>maison, voiture</i>)."
+  ],
+  [
+   "Le mot <i>un palais</i> a une connotation…",
+   "méliorative",
+   [
+    "méliorative",
+    "péjorative",
+    "neutre"
+   ],
+   "Une connotation <b>péjorative</b> donne une image négative (<i>taudis, tacot</i>) ; <b>méliorative</b>, une image positive (<i>demeure, bolide</i>) ; un mot <b>neutre</b> n’exprime pas de jugement (<i>maison, voiture</i>)."
+  ],
+  [
+   "Le mot <i>un chauffard</i> a une connotation…",
+   "péjorative",
+   [
+    "méliorative",
+    "péjorative",
+    "neutre"
+   ],
+   "Une connotation <b>péjorative</b> donne une image négative (<i>taudis, tacot</i>) ; <b>méliorative</b>, une image positive (<i>demeure, bolide</i>) ; un mot <b>neutre</b> n’exprime pas de jugement (<i>maison, voiture</i>)."
+  ],
+  [
+   "Le mot <i>un as du volant</i> a une connotation…",
+   "méliorative",
+   [
+    "méliorative",
+    "péjorative",
+    "neutre"
+   ],
+   "Une connotation <b>péjorative</b> donne une image négative (<i>taudis, tacot</i>) ; <b>méliorative</b>, une image positive (<i>demeure, bolide</i>) ; un mot <b>neutre</b> n’exprime pas de jugement (<i>maison, voiture</i>)."
+  ],
+  [
+   "Le mot <i>criailler</i> a une connotation…",
+   "péjorative",
+   [
+    "méliorative",
+    "péjorative",
+    "neutre"
+   ],
+   "Une connotation <b>péjorative</b> donne une image négative (<i>taudis, tacot</i>) ; <b>méliorative</b>, une image positive (<i>demeure, bolide</i>) ; un mot <b>neutre</b> n’exprime pas de jugement (<i>maison, voiture</i>)."
+  ],
+  [
+   "Le mot <i>chanter</i> a une connotation…",
+   "neutre",
+   [
+    "méliorative",
+    "péjorative",
+    "neutre"
+   ],
+   "Une connotation <b>péjorative</b> donne une image négative (<i>taudis, tacot</i>) ; <b>méliorative</b>, une image positive (<i>demeure, bolide</i>) ; un mot <b>neutre</b> n’exprime pas de jugement (<i>maison, voiture</i>)."
+  ],
+  [
+   "Le mot <i>une maison</i> a une connotation…",
+   "neutre",
+   [
+    "méliorative",
+    "péjorative",
+    "neutre"
+   ],
+   "Une connotation <b>péjorative</b> donne une image négative (<i>taudis, tacot</i>) ; <b>méliorative</b>, une image positive (<i>demeure, bolide</i>) ; un mot <b>neutre</b> n’exprime pas de jugement (<i>maison, voiture</i>)."
+  ],
+  [
+   "Le mot <i>une voiture</i> a une connotation…",
+   "neutre",
+   [
+    "méliorative",
+    "péjorative",
+    "neutre"
+   ],
+   "Une connotation <b>péjorative</b> donne une image négative (<i>taudis, tacot</i>) ; <b>méliorative</b>, une image positive (<i>demeure, bolide</i>) ; un mot <b>neutre</b> n’exprime pas de jugement (<i>maison, voiture</i>)."
+  ],
+  [
+   "Quel mot est péjoratif pour parler d’un enfant ?",
+   "un morveux",
+   [
+    "un morveux",
+    "un bambin",
+    "un garçonnet"
+   ],
+   "La <b>connotation</b> dépend du jugement porté par le mot. Les suffixes <i>-ard, -asse, -aille</i> sont souvent péjoratifs (<i>chauffard, paperasse, mangeaille</i>)."
+  ],
+  [
+   "Quel mot est mélioratif pour parler d’une odeur ?",
+   "un parfum",
+   [
+    "un parfum",
+    "une puanteur",
+    "un relent"
+   ],
+   "La <b>connotation</b> dépend du jugement porté par le mot. Les suffixes <i>-ard, -asse, -aille</i> sont souvent péjoratifs (<i>chauffard, paperasse, mangeaille</i>)."
+  ],
+  [
+   "Quel mot est péjoratif pour parler d’un repas ?",
+   "une mangeaille",
+   [
+    "une mangeaille",
+    "un festin",
+    "un déjeuner"
+   ],
+   "La <b>connotation</b> dépend du jugement porté par le mot. Les suffixes <i>-ard, -asse, -aille</i> sont souvent péjoratifs (<i>chauffard, paperasse, mangeaille</i>)."
+  ],
+  [
+   "Quel suffixe rend souvent un mot péjoratif ?",
+   "-ard (<i>vantard</i>)",
+   [
+    "-ard (<i>vantard</i>)",
+    "-eur (<i>chanteur</i>)",
+    "-tion (<i>création</i>)"
+   ],
+   "La <b>connotation</b> dépend du jugement porté par le mot. Les suffixes <i>-ard, -asse, -aille</i> sont souvent péjoratifs (<i>chauffard, paperasse, mangeaille</i>)."
+  ]
+ ],
  "ceint:vocabulaire-4-verte": [
   [
    "« Ce film est <b>chouette</b>. » Ici, <i>chouette</i> veut dire…",
@@ -90939,21 +92037,13 @@ Object.assign(window.CARTES_FC, {
   [
    "Dans quelle phrase <i>aiguille</i> désigne-t-il une partie de l’horloge ?",
    "L’aiguille indique midi.",
-   [
-    "Elle enfile son aiguille.",
-    "L’aiguille indique midi.",
-    "Les aiguilles du pin piquent."
-   ],
+   ["Elle enfile son aiguille.", "L’aiguille indique midi.", "Les aiguilles du pin piquent."],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
    "Dans quelle phrase <i>glace</i> désigne-t-il un dessert ?",
    "Il mange une glace au citron.",
-   [
-    "Il se regarde dans la glace.",
-    "Le lac est couvert de glace.",
-    "Il mange une glace au citron."
-   ],
+   ["Il se regarde dans la glace.", "Le lac est couvert de glace.", "Il mange une glace au citron."],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
