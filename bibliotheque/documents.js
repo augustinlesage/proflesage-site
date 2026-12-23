@@ -1,7 +1,10 @@
 /* Documents d'une page, ouverts classe par classe (Augustin, 22/12/2026). Première page : Méthode › Méthodes.
-   Monté par la page d'accueil (index.html, preparerContenu) dans <div data-documents="CLÉ"> ; clés permises : DOC_PAGES (labo/api/documents.php).
+   Monté par la page d'accueil (index.html, preparerContenu) dans <div data-documents="CLÉ">, CLÉ = la vue de la page dans le plan (p-rubrique-page).
+   data-vide : page sans contenu propre (« En cours de construction » tant qu'il n'y a pas de document) ;
+   data-suite : documents ajoutés sous le contenu d'une page (rien si la page n'a pas de document).
    - Visiteur : la liste, grisée. Élève (localStorage labo.compte) : les documents ouverts pour sa classe, à consulter ou à télécharger ; les autres grisés.
-   - Enseignant (sessionStorage labo.prof) : pour chaque classe, Ouvert / Grisé / Caché ; ajouter, modifier, supprimer un document. */
+   - Enseignant (sessionStorage labo.prof) : pour chaque classe, Ouvert / Grisé / Caché ; ajouter, modifier, ranger, supprimer un document ou un lien ;
+     texte de présentation de la page. Toutes les pages se gèrent aussi dans DOCUMENTS.gestion (page #gestion, 23/12/2026). */
 (function(){
 "use strict";
 if(window.DOCUMENTS) return;
@@ -10,12 +13,14 @@ const NB = "\u202f";
 const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"}[c]));
 const svg = d => '<svg class="dpg-p" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
 const FICHE = svg('<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h8M8 17h5"/>');
+const LIEN = svg('<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>');
+const HAUT = svg('<path d="M12 19V5M6 11l6-6 6 6"/>'), BAS = svg('<path d="M12 5v14M6 13l6 6 6-6"/>');
 const CADENAS = svg('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>');
 const CROIX = svg('<path d="M6 6l12 12M18 6 6 18"/>');
 const NIVEAUX = [["6", "6ᵉ"], ["5", "5ᵉ"], ["4", "4ᵉ"], ["3", "3ᵉ"]];
 const ETATS = [["ouvert", "Ouvert"], ["gris", "Grisé"], ["cache", "Caché"]];
-const TYPES = {pdf: "PDF", docx: "Word", odt: "Texte", pptx: "Diaporama", odp: "Diaporama", xlsx: "Tableur", ods: "Tableur", mp3: "Audio", png: "Image", jpg: "Image", webp: "Image"};
-const TOUTES = "*";
+const TYPES = {pdf: "PDF", docx: "Word", odt: "Texte", pptx: "Diaporama", odp: "Diaporama", xlsx: "Tableur", ods: "Tableur", mp3: "Audio", png: "Image", jpg: "Image", webp: "Image", lien: "Lien"};
+const TOUTES = "*", CLASSE = "classe.documents.classe";
 
 const prof = () => { try{ return sessionStorage.getItem("labo.prof") || ""; }catch(e){ return ""; } };
 const compte = () => { try{ return JSON.parse(localStorage.getItem("labo.compte")) || {}; }catch(e){ return {}; } };
@@ -35,7 +40,9 @@ function monter(z){
   const page = z.dataset.documents, estProf = !!prof(), CLE = "classe.documents." + page;
   let D = null, quand = 0, choix = {};
   try{ choix = JSON.parse(sessionStorage.getItem(CLE)) || {}; }catch(e){}
-  const garder = () => { try{ sessionStorage.setItem(CLE, JSON.stringify(choix)); }catch(e){} };
+  /* la classe choisie par l'enseignant est la même sur toutes les pages */
+  if(estProf) try{ const c = sessionStorage.getItem(CLASSE); if(c && c !== choix.c) choix = {c}; }catch(e){}
+  const garder = () => { try{ sessionStorage.setItem(CLE, JSON.stringify(choix)); if(estProf) sessionStorage.setItem(CLASSE, choix.c); }catch(e){} };
   const lien = (d, dl) => API + "/documents-fichier?page=" + encodeURIComponent(page) + "&id=" + encodeURIComponent(d.id) + "&p=" + encodeURIComponent(D.passe) + (dl ? "&dl=1" : "");
 
   /* ---------- état choisi ---------- */
@@ -50,39 +57,51 @@ function monter(z){
   }
 
   /* ---------- affichage ---------- */
-  function carte(d){
-    const e = etat(d), ouvert = estProf || e === "ouvert";
+  function carte(d, i, L){
+    const e = etat(d), ouvert = estProf || e === "ouvert", nom = NB + ': ' + esc(d.titre);
     const infos = [TYPES[d.ext] || d.ext.toUpperCase(), d.pages ? d.pages + "\u00a0page" + (d.pages > 1 ? "s" : "") : "", d.taille ? poids(d.taille) : ""].filter(Boolean).join(" · ");
     const niv = NIVEAUX.filter(n => d.niv.includes(n[0])).map(n => '<span>' + n[1] + '</span>').join("");
     let bas = "";
+    if(d.url) bas = '<a class="dpg-b' + (estProf ? "" : " principal") + '" target="_blank" rel="noopener" href="' + esc(d.url) + '" aria-label="Ouvrir le lien' + nom + '">Ouvrir</a>';
     if(ouvert && d.taille) bas = (d.lire ? '<a class="dpg-b' + (estProf ? "" : " principal") + '" target="_blank" rel="noopener" href="' + esc(lien(d)) + '" aria-label="Consulter' + NB + ': ' + esc(d.titre) + '">Consulter</a>' : "")
       + '<a class="dpg-b" download="' + esc(d.titre.replace(/[\\/:*?"<>|]+/g, " ").trim() + "." + d.ext) + '" href="' + esc(lien(d, 1)) + '" aria-label="Télécharger' + NB + ': ' + esc(d.titre) + '">Télécharger</a>';
-    if(estProf) bas += '<button type="button" class="dpg-b" data-modifier="' + esc(d.id) + '" aria-label="Modifier' + NB + ': ' + esc(d.titre) + '">Modifier</button>';
-    return '<li class="dpg-c ' + (estProf ? "dpg-e-" + (e || "varie") : ouvert ? "dpg-e-ouvert" : "dpg-e-gris") + '" data-id="' + esc(d.id) + '"><div class="dpg-h"><span class="dpg-i">' + (e === "ouvert" || estProf ? FICHE : CADENAS) + '</span><div><h3>' + esc(d.titre) + '</h3>'
+    if(estProf) bas += '<button type="button" class="dpg-b" data-modifier="' + esc(d.id) + '" aria-label="Modifier' + NB + ': ' + esc(d.titre) + '">Modifier</button>'
+      + '<span class="dpg-or"><button type="button" data-monter="' + esc(d.id) + '"' + (i ? "" : " disabled") + ' title="Monter" aria-label="Monter' + nom + '">' + HAUT + '</button><button type="button" data-descendre="' + esc(d.id) + '"' + (i < L.length - 1 ? "" : " disabled") + ' title="Descendre" aria-label="Descendre' + nom + '">' + BAS + '</button></span>';
+    return '<li class="dpg-c ' + (estProf ? "dpg-e-" + (e || "varie") : ouvert ? "dpg-e-ouvert" : "dpg-e-gris") + '" data-id="' + esc(d.id) + '"><div class="dpg-h"><span class="dpg-i">' + (e === "ouvert" || estProf ? (d.ext === "lien" ? LIEN : FICHE) : CADENAS) + '</span><div><h3>' + esc(d.titre) + '</h3>'
       + (d.desc ? '<p class="dpg-x">' + esc(d.desc) + '</p>' : "") + '<p class="dpg-m"><span class="dpg-n">' + niv + '</span><span>' + infos + '</span></p></div></div>'
-      + (estProf && visees().length ? '<div class="dpg-et"><div class="dpg-seg" role="group" aria-label="État pour la classe choisie">' + ETATS.map(x => '<button type="button" data-etat="' + x[0] + '" aria-pressed="' + (x[0] === e) + '">' + x[1] + '</button>').join("") + '</div>' + (e ? "" : '<span class="dpg-v">Différent selon les classes</span>') + '</div>' : "")
+      + (estProf && !D.seul && visees().length ? '<div class="dpg-et"><div class="dpg-seg" role="group" aria-label="État pour la classe choisie">' + ETATS.map(x => '<button type="button" data-etat="' + x[0] + '" aria-pressed="' + (x[0] === e) + '">' + x[1] + '</button>').join("") + '</div>' + (e ? "" : '<span class="dpg-v">Différent selon les classes</span>') + '</div>' : "")
       + (bas ? '<div class="dpg-a">' + bas + '</div>' : '<p class="dpg-f">Pas encore ouvert</p>') + '</li>';
   }
   function dessiner(){
+    if(!z.querySelector(".dpg-r")) return;
     const L = D.docs.filter(dansLeFiltre), vue = z.querySelector(".dpg-r");
     z.querySelectorAll("[data-n]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.n === choix.n)));
     if(!estProf) L.sort((a, b) => (b.etat === "ouvert") - (a.etat === "ouvert"));
     const nb = e => L.filter(d => etat(d) === e).length, p = (n, s) => n + "\u00a0" + s + (n > 1 ? "s" : "");
-    z.querySelector(".dpg-k").textContent = !L.length ? "" : estProf ? (visees().length ? [p(nb("ouvert"), "ouvert"), p(nb("gris"), "grisé"), p(nb("cache"), "caché")].join(" · ") : p(L.length, "document"))
+    z.querySelector(".dpg-k").textContent = !L.length ? "" : estProf ? (visees().length && !D.seul ? [p(nb("ouvert"), "ouvert"), p(nb("gris"), "grisé"), p(nb("cache"), "caché")].join(" · ") : p(L.length, "document"))
       : D.classe ? p(nb("ouvert"), "document") + " ouvert" + (nb("ouvert") > 1 ? "s" : "") + " pour ta classe" : p(L.length, "document");
-    vue.innerHTML = L.length ? '<ul class="dpg-l">' + L.map(carte).join("") + '</ul>' : '<p class="dpg-vide">Aucun document pour ce niveau.</p>';
+    /* parties : les documents sans partie d'abord, puis chaque partie dans l'ordre de son premier document */
+    const P = [""]; L.forEach(d => { if(!P.includes(d.rub || "")) P.push(d.rub); });
+    vue.innerHTML = L.length ? P.map(r => { const l = L.filter(d => (d.rub || "") === r); return l.length ? (r ? '<h3 class="dpg-rub">' + esc(r) + '</h3>' : "") + '<ul class="dpg-l">' + l.map(carte).join("") + '</ul>' : ""; }).join("")
+      : '<p class="dpg-vide">' + (D.docs.length ? "Aucun document pour ce niveau." : "Aucun document sur cette page pour l’instant.") + '</p>';
   }
+  const intro = () => D.intro ? '<div class="dpg-intro">' + D.intro.split(/\n{2,}/).map(p => '<p>' + esc(p).replace(/\n/g, "<br>") + '</p>').join("") + '</div>' : "";
   function structure(){
+    if(!estProf && !D.docs.length){
+      if(D.intro) z.innerHTML = intro();
+      else if(z.dataset.vide === undefined) z.innerHTML = "suite" in z.dataset ? "" : '<p class="dpg-vide">Aucun document sur cette page pour l’instant.</p>';
+      return;
+    }
     if(estProf){
       if(choix.c !== TOUTES && !D.classes.some(c => c.id === choix.c)){ choix.c = D.classes.length ? D.classes[0].id : TOUTES; choix.n = niveauDe((D.classes[0] || {}).nom); }
     } else if(choix.n === undefined || choix.de !== (D.classe || "")){ choix.n = niveauDe(D.classe); choix.de = D.classe || ""; }
     const seg = '<div class="dpg-seg" role="group" aria-label="Niveau">' + [["", "Tous"]].concat(NIVEAUX).map(n => '<button type="button" data-n="' + n[0] + '">' + n[1] + '</button>').join("") + '</div>';
     let haut = "";
-    if(estProf) haut = '<div class="dpg-g">' + (D.classes.length ? '<label>Classe<select class="dpg-s">' + D.classes.map(c => '<option value="' + esc(c.id) + '">' + esc(c.nom) + '</option>').join("") + (D.classes.length > 1 ? '<option value="*">Toutes mes classes</option>' : "") + '</select></label>'
-        : '<p class="dpg-x">Crée d’abord une classe dans l’espace enseignant du Laboratoire.</p>') + '<button type="button" class="dpg-b principal dpg-plus">Ajouter un document</button></div>'
-      + '<p class="dpg-x dpg-aide"><b>Ouvert</b>' + NB + ': les élèves de la classe consultent et téléchargent. <b>Grisé</b>' + NB + ': ils voient seulement le titre. <b>Caché</b>' + NB + ': ils ne le voient pas.</p>';
+    if(estProf) haut = '<div class="dpg-g">' + (D.seul ? '<p class="dpg-x">Page réservée à l’enseignant' + NB + ': toi seul vois ces documents.</p>' : D.classes.length ? '<label>Classe<select class="dpg-s">' + D.classes.map(c => '<option value="' + esc(c.id) + '">' + esc(c.nom) + '</option>').join("") + (D.classes.length > 1 ? '<option value="*">Toutes mes classes</option>' : "") + '</select></label>'
+        : '<p class="dpg-x">Crée d’abord une classe dans l’espace enseignant du Laboratoire.</p>') + '<div class="dpg-ga"><button type="button" class="dpg-b dpg-ti">' + (D.intro ? "Modifier le texte" : "Ajouter un texte") + '</button><button type="button" class="dpg-b dpg-ln">Ajouter un lien</button><button type="button" class="dpg-b principal dpg-plus">Ajouter un document</button></div></div>'
+      + (D.seul ? "" : '<p class="dpg-x dpg-aide"><b>Ouvert</b>' + NB + ': les élèves de la classe consultent et téléchargent. <b>Grisé</b>' + NB + ': ils voient seulement le titre. <b>Caché</b>' + NB + ': ils ne le voient pas.</p>');
     else if(!D.classe) haut = '<div class="dpg-g"><p>' + (D.expire ? "Ta session a expiré" + NB + ": reconnecte-toi pour ouvrir les documents de ta classe." : "Connecte-toi pour ouvrir les documents de ta classe.") + '</p><button type="button" class="dpg-b principal dpg-co">Se connecter</button></div>';
-    z.innerHTML = haut + '<div class="dpg-t">' + seg + '<p class="dpg-k"></p></div><p class="dpg-err" role="alert" hidden></p><div class="dpg-r"></div>'
+    z.innerHTML = haut + (haut && D.intro ? '<div class="dpg-sep"></div>' : "") + intro() + '<div class="dpg-t">' + seg + '<p class="dpg-k"></p></div><p class="dpg-err" role="alert" hidden></p><div class="dpg-r"></div>'
       + (estProf && D.retires ? '<p class="dpg-ret">' + D.retires + "\u00a0fiche" + (D.retires > 1 ? "s" : "") + ' de départ retirée' + (D.retires > 1 ? "s" : "") + '. <button type="button" class="dpg-lien dpg-remet">Remettre</button></p>' : "");
     const s = z.querySelector(".dpg-s"); if(s) s.value = choix.c;
     dessiner();
@@ -90,7 +109,7 @@ function monter(z){
   const dire = m => { const p = z.querySelector(".dpg-err"); if(p){ p.textContent = m || ""; p.hidden = !m; } };
   async function charger(){
     try{ D = await appel("documents", {page}); quand = Date.now(); structure(); }
-    catch(e){ if(!D) z.innerHTML = '<p role="alert">' + esc(e.message) + '</p>'; }
+    catch(e){ if(!D && !("suite" in z.dataset) && !("vide" in z.dataset)) z.innerHTML = '<p role="alert">' + esc(e.message) + '</p>'; }
   }
 
   /* ---------- actions ---------- */
@@ -99,6 +118,9 @@ function monter(z){
     if(b.dataset.n !== undefined){ choix.n = b.dataset.n; garder(); dessiner(); }
     else if(b.classList.contains("dpg-co")){ if(window.CONNEXION) CONNEXION.ouvrir(); else location.href = "/labo/?retour=/"; }
     else if(b.classList.contains("dpg-plus")) fenetre(null);
+    else if(b.classList.contains("dpg-ln")) fenetre(null, true);
+    else if(b.classList.contains("dpg-ti")) fenetreTexte();
+    else if(b.dataset.monter || b.dataset.descendre) ranger(b.dataset.monter || b.dataset.descendre, b.dataset.monter ? -1 : 1);
     else if(b.dataset.modifier) fenetre(D.docs.find(d => d.id === b.dataset.modifier));
     else if(b.dataset.etat){
       const id = b.closest("[data-id]").dataset.id; dire(""); b.closest(".dpg-seg").querySelectorAll("button").forEach(x => { x.disabled = true; });
@@ -112,16 +134,37 @@ function monter(z){
     choix.c = e.target.value; const c = visees(); choix.n = c.length === 1 && choix.c !== TOUTES ? niveauDe(c[0].nom) : ""; garder(); dessiner();
   });
 
+  /* échange un document avec son voisin affiché, dans la même partie */
+  async function ranger(id, sens){
+    const d = D.docs.find(x => x.id === id), V = D.docs.filter(x => dansLeFiltre(x) && (x.rub || "") === (d.rub || "")), v = V[V.indexOf(d) + sens]; if(!v) return;
+    const ids = D.docs.map(x => x.id), i = ids.indexOf(id), j = ids.indexOf(v.id); [ids[i], ids[j]] = [ids[j], ids[i]]; dire("");
+    try{ D = await appel("documents-ordre", {page, ids}); }catch(err){ dire(err.message); }
+    dessiner(); const c = z.querySelector('[data-id="' + id + '"]'), n = c && (c.querySelector(sens < 0 ? "[data-monter]:enabled" : "[data-descendre]:enabled") || c.querySelector(".dpg-or button:enabled")); if(n) n.focus();
+  }
+
+  function fenetreTexte(){
+    const w = document.createElement("dialog"); w.className = "dpg-d"; w.setAttribute("aria-labelledby", "dpg-dt");
+    w.innerHTML = '<form><div class="dpg-dh"><h2 id="dpg-dt">Texte de la page</h2><button type="button" class="dpg-dx" aria-label="Fermer">' + CROIX + '</button></div><div class="dpg-db"><label>Texte de présentation<textarea name="t" rows="8" maxlength="3000">' + esc(D.intro) + '</textarea><small>Visible par tous, au-dessus des documents. Laisse vide pour l’enlever.</small></label><p class="dpg-err" role="alert" hidden></p></div><div class="dpg-df"><button type="submit" class="dpg-b principal">Enregistrer</button></div></form>';
+    document.body.appendChild(w); w.addEventListener("close", () => w.remove()); w.querySelector(".dpg-dx").addEventListener("click", () => w.close());
+    w.querySelector("form").addEventListener("submit", async e => {
+      e.preventDefault(); const b = w.querySelector("[type=submit]"), er = w.querySelector(".dpg-err"); b.disabled = true;
+      try{ D = await appel("documents-intro", {page, intro: w.querySelector("textarea").value}); structure(); w.close(); }catch(err){ er.textContent = err.message; er.hidden = false; b.disabled = false; }
+    });
+    w.showModal(); w.querySelector("textarea").focus();
+  }
+
   /* ---------- fenêtre « Ajouter » / « Modifier » ---------- */
-  function fenetre(d){
+  function fenetre(d, unLien){
+    unLien = d ? d.ext === "lien" : unLien; const quoi = unLien ? "lien" : "document";
     const w = document.createElement("dialog"); w.className = "dpg-d"; w.setAttribute("aria-labelledby", "dpg-dt");
     const nivs = d ? d.niv : choix.n ? [choix.n] : [], une = choix.c !== TOUTES ? choix.c : "";
-    w.innerHTML = '<form><div class="dpg-dh"><h2 id="dpg-dt">' + (d ? "Modifier le document" : "Ajouter un document") + '</h2><button type="button" class="dpg-dx" aria-label="Fermer">' + CROIX + '</button></div><div class="dpg-db">'
-      + '<label>' + (d ? "Remplacer le fichier (facultatif)" : "Fichier") + '<input type="file" name="f" accept=".pdf,.png,.jpg,.jpeg,.webp,.mp3,.docx,.pptx,.xlsx,.odt,.odp,.ods"' + (d ? "" : " required") + '><small>PDF, image, Word, PowerPoint, Excel, OpenDocument ou MP3, ' + Math.floor(D.max / 1048576) + '\u00a0Mo au plus</small></label>'
+    w.innerHTML = '<form><div class="dpg-dh"><h2 id="dpg-dt">' + (d ? "Modifier le " : "Ajouter un ") + quoi + '</h2><button type="button" class="dpg-dx" aria-label="Fermer">' + CROIX + '</button></div><div class="dpg-db">'
+      + (unLien ? '<label>Adresse<input type="url" name="url" maxlength="1000" required placeholder="https://" value="' + esc(d ? d.url : "") + '"></label>' : '<label>' + (d ? "Remplacer le fichier (facultatif)" : "Fichier") + '<input type="file" name="f" accept=".pdf,.png,.jpg,.jpeg,.webp,.mp3,.docx,.pptx,.xlsx,.odt,.odp,.ods"' + (d ? "" : " required") + '><small>PDF, image, Word, PowerPoint, Excel, OpenDocument ou MP3, ' + Math.floor(D.max / 1048576) + '\u00a0Mo au plus</small></label>')
       + '<label>Titre<input type="text" name="titre" maxlength="120" required value="' + esc(d ? d.titre : "") + '"></label>'
       + '<label>Description (facultatif)<textarea name="desc" rows="2" maxlength="300">' + esc(d ? d.desc : "") + '</textarea></label>'
+      + '<label>Partie de la page (facultatif)<input type="text" name="rub" maxlength="60" list="dpg-rubs" value="' + esc(d ? d.rub : "") + '"><small>Par exemple «' + "\u00a0" + '1ᵉʳ trimestre' + "\u00a0" + '»' + NB + ': les documents d’une même partie sont regroupés sous ce titre.</small><datalist id="dpg-rubs">' + [...new Set(D.docs.map(x => x.rub).filter(Boolean))].map(r => '<option value="' + esc(r) + '">').join("") + '</datalist></label>'
       + '<fieldset><legend>Niveaux</legend>' + NIVEAUX.map(n => '<label class="dpg-ca"><input type="checkbox" name="niv" value="' + n[0] + '"' + (nivs.includes(n[0]) ? " checked" : "") + '>' + n[1] + '</label>').join("") + '</fieldset>'
-      + (d || !D.classes.length ? "" : '<fieldset><legend>Ouvrir tout de suite pour</legend>' + D.classes.map(c => '<label class="dpg-ca"><input type="checkbox" name="cl" value="' + esc(c.id) + '"' + (c.id === une ? " checked" : "") + '>' + esc(c.nom) + '</label>').join("") + '</fieldset>')
+      + (d || D.seul || !D.classes.length ? "" : '<fieldset><legend>Ouvrir tout de suite pour</legend>' + D.classes.map(c => '<label class="dpg-ca"><input type="checkbox" name="cl" value="' + esc(c.id) + '"' + (c.id === une ? " checked" : "") + '>' + esc(c.nom) + '</label>').join("") + '</fieldset>')
       + '<p class="dpg-err" role="alert" hidden></p></div><div class="dpg-df">' + (d ? '<button type="button" class="dpg-b dpg-sup">Supprimer</button>' : "") + '<button type="submit" class="dpg-b principal">' + (d ? "Enregistrer" : "Ajouter") + '</button></div></form>';
     document.body.appendChild(w);
     const f = w.querySelector("form"), er = w.querySelector(".dpg-err"), ok = f.querySelector("[type=submit]");
@@ -130,26 +173,27 @@ function monter(z){
     w.addEventListener("close", () => w.remove());
     w.querySelector(".dpg-dx").addEventListener("click", () => w.close());
     /* le nom du fichier propose un titre : « Méthode | Le champ lexical.pdf » donne « Le champ lexical » */
-    f.f.addEventListener("change", () => { const x = f.f.files[0]; if(x && !f.titre.value.trim()) f.titre.value = x.name.normalize("NFC").replace(/\.[^.]+$/, "").split("|").pop().replace(/_/g, " ").trim().slice(0, 120); });
+    if(!unLien) f.f.addEventListener("change", () => { const x = f.f.files[0]; if(x && !f.titre.value.trim()) f.titre.value = x.name.normalize("NFC").replace(/\.[^.]+$/, "").split("|").pop().replace(/_/g, " ").trim().slice(0, 120); });
     f.addEventListener("submit", async e => {
       e.preventDefault(); mal("");
-      const x = f.f.files[0], coches = n => [...f.querySelectorAll('[name="' + n + '"]:checked')].map(c => c.value);
+      const x = unLien ? null : f.f.files[0], coches = n => [...f.querySelectorAll('[name="' + n + '"]:checked')].map(c => c.value);
       if(!coches("niv").length) return mal("Choisis au moins un niveau.");
       if(x && x.size > D.max) return mal("Ce fichier est trop lourd" + NB + ": " + poids(x.size) + ".");
       occupe(true); const mot = ok.textContent; ok.textContent = x ? "Envoi…" : mot;
       try{
-        const corps = {page, id: d ? d.id : "", titre: f.titre.value, desc: f.desc.value, niv: coches("niv"), classes: coches("cl")};
+        const corps = {page, id: d ? d.id : "", titre: f.titre.value, rub: f.rub.value, desc: f.desc.value, niv: coches("niv"), classes: coches("cl")};
+        if(unLien) corps.url = f.url.value.trim();
         if(x){ corps.nom = x.name; corps.contenu = await new Promise((oui, non) => { const l = new FileReader(); l.onload = () => oui(l.result.split(",")[1] || ""); l.onerror = () => non(new Error("Ce fichier ne se lit pas.")); l.readAsDataURL(x); }); }
         D = await appel("documents-enregistrer", corps); structure(); w.close();
       }catch(err){ mal(err.message); occupe(false); ok.textContent = mot; }
     });
     const sup = w.querySelector(".dpg-sup");
     if(sup) sup.addEventListener("click", async () => {
-      if(!sup.dataset.sur){ sup.dataset.sur = "1"; sup.textContent = "Confirmer la suppression"; mal(d.base ? "La fiche disparaitra de la liste pour toutes les classes. Tu pourras la remettre ensuite." : "Le document et son fichier seront supprimés pour toutes les classes. C’est définitif."); return; }
+      if(!sup.dataset.sur){ sup.dataset.sur = "1"; sup.textContent = "Confirmer la suppression"; mal(d.base ? "La fiche disparaitra de la liste pour toutes les classes. Tu pourras la remettre ensuite." : (unLien ? "Le lien sera supprimé" : "Le document et son fichier seront supprimés") + " pour toutes les classes. C’est définitif."); return; }
       occupe(true);
       try{ D = await appel("documents-supprimer", {page, id: d.id}); structure(); w.close(); }catch(err){ mal(err.message); occupe(false); }
     });
-    w.showModal(); (d ? f.titre : f.f).focus();
+    w.showModal(); (d ? f.titre : unLien ? f.url : f.f).focus();
   }
 
   /* l'enseignant ouvre une fiche pendant le cours : la liste se met à jour quand l'élève revient sur la page */
@@ -159,5 +203,27 @@ function monter(z){
   });
   charger();
 }
-window.DOCUMENTS = {monter};
+/* ---------- espace « Gérer les pages » (enseignant) ----------
+   rubs : le plan du site [{t, col, pages: [{vue, t, d, prof, contenu, enfant}]}] ; vue : la page ouverte, ou "" pour la liste */
+async function gestion(z, rubs, vue){
+  const P = rubs.flatMap(r => r.pages), pg = P.find(p => p.vue === vue);
+  if(pg){
+    z.innerHTML = '<p class="dpg-retour"><a class="dpg-b" href="#gestion">Toutes les pages</a><a class="dpg-b" href="#' + esc(pg.vue) + '">Voir la page</a></p><h3 class="dpg-gt">' + esc(pg.parent ? pg.parent + " › " + pg.t : pg.t) + '</h3>'
+      + (pg.contenu ? '<p class="dpg-x">Cette page a déjà un contenu' + NB + ': les documents s’affichent en dessous.</p>' : '<p class="dpg-x">Cette page est «' + "\u00a0" + 'en construction' + "\u00a0" + '» tant qu’elle n’a ni texte ni document.</p>')
+      + '<div class="dpg" data-documents="' + esc(pg.vue) + '"><p>Chargement…</p></div>';
+    return monter(z.querySelector("[data-documents]"));
+  }
+  z.innerHTML = '<p>Chargement…</p>';
+  let r; try{ r = await appel("documents-pages", {}); }catch(e){ z.innerHTML = '<p role="alert">' + esc(e.message) + '</p>'; return; }
+  const ligne = p => {
+    const x = r.pages[p.vue], ouv = x ? r.classes.filter(c => x.ouverts[c.id]).map(c => esc(c.nom) + "\u00a0(" + x.ouverts[c.id] + ")") : [];
+    const nb = x ? x.n + "\u00a0document" + (x.n > 1 ? "s" : "") + (x.intro ? " · texte" : "") : p.contenu ? "Contenu du site" : "Vide";
+    return '<li' + (p.parent ? ' class="dpg-enf"' : "") + '><a href="#gestion--' + esc(p.vue) + '"><b>' + esc(p.t) + (p.prof ? ' <em>réservée à l’enseignant</em>' : "") + '</b><span>' + nb + (ouv.length ? '<br>Ouvert' + NB + ': ' + ouv.join(", ") : "") + '</span></a></li>';
+  };
+  z.innerHTML = rubs.map(r => '<section class="dpg-rb" style="--g:var(--c-' + esc(r.col) + ')"><h3>' + esc(r.t) + '</h3><ul>' + r.pages.map(ligne).join("") + '</ul></section>').join("");
+}
+/* pages qui ont des documents ou un texte, une seule demande par visite */
+let liste = null;
+const pages = () => liste = liste || window.PAGES_DOC || fetch(API + "/documents-pages", {method: "POST", body: "{}"}).then(r => r.ok ? r.json() : {pages: {}}).then(r => r.pages || {}).catch(() => ({}));
+window.DOCUMENTS = {monter, gestion, pages};
 })();

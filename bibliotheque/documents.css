@@ -94,3 +94,32 @@
 .dpg-df .dpg-sup{margin-right:auto;color:var(--dpg-rouge)!important}
 html.dys .dpg-c,html.dys .dpg-g{border-width:2px}
 html.dys .dpg-seg button[aria-pressed="true"]{border:2px solid var(--ink)}
+
+/* liens, parties, ordre, texte de présentation (23/12/2026) */
+.dpg-ga{display:flex;flex-wrap:wrap;gap:8px}
+.dpg-sep{height:20px}
+.dpg-intro{max-width:72ch;display:grid;gap:10px;margin-bottom:20px;line-height:1.6}
+.dpg>.dpg-intro:last-child{margin-bottom:0}
+.dpg .dpg-rub{font-family:var(--f-titre);font-size:1.15rem;line-height:1.3;color:var(--g);margin:26px 0 12px}
+.dpg-r>.dpg-rub:first-child{margin-top:0}
+.dpg-or{display:inline-flex;gap:4px;margin-left:auto}
+.dpg-or button{width:36px;height:36px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer}
+.dpg-or button:hover:enabled{border-color:var(--g)}
+.dpg-or button:disabled{opacity:.35;cursor:default}
+.dpg-or .dpg-p{width:16px;height:16px}
+.contenu>[data-suite]:not(:empty){margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+/* espace « Gérer les pages » */
+.dpg-ge{display:grid;gap:20px;container-type:inline-size}
+.dpg-ge p,.dpg-ge ul,.dpg-ge h3{margin:0}
+.dpg-ge h3{font-family:var(--f-titre)}
+.dpg-gt{font-size:1.3rem;line-height:1.3}
+.dpg-retour{display:flex;flex-wrap:wrap;gap:8px}
+.dpg-rb h3{font-size:1.1rem;color:var(--g);margin-bottom:10px}
+.dpg-rb ul{list-style:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.dpg-rb li a{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;padding:12px 16px;border:1px solid var(--line);border-left:4px solid var(--g);border-radius:12px;background:var(--card);color:var(--ink)!important;text-decoration:none;height:100%;box-sizing:border-box}
+.dpg-rb li a:hover{border-color:var(--g)}
+.dpg-rb li b{font-weight:600;line-height:1.35}
+.dpg-rb li em{display:block;font-style:normal;font-weight:400;font-size:.82rem;color:var(--muted)}
+.dpg-rb li span{font-size:.85rem;line-height:1.45;color:var(--muted);text-align:right;flex:0 1 auto}
+.dpg-rb li.dpg-enf a{border-left-width:1px;padding-left:28px}
+@container (min-width:620px){html:not(.dys) .dpg-rb ul{grid-template-columns:repeat(2,minmax(0,1fr))}}

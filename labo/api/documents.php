@@ -2,6 +2,9 @@
 /* =====================================================================
    Documents des pages du site (Augustin, 22/12/2026) : « ajouter des documents à certaines pages, les rendre accessibles,
    inaccessibles ou grisés », classe par classe. Première page : Méthode › Méthodes (clé « methodes »).
+   Depuis le 23/12/2026 (Augustin : « un nouvel espace pour gérer le backend de Méthodes et des autres pages ») : toute page du plan
+   du site (clé = sa vue, p-rubrique-page ou p-rubrique-page--onglet), des liens en plus des fichiers, un texte de présentation,
+   des parties et un ordre choisis par l'enseignant.
    Inclus par index.php. Côté page : bibliotheque/documents.js, monté dans <div data-documents="methodes">.
 
    États, pour chaque document et chaque classe : « ouvert » (consulter, télécharger), « gris » (titre visible, fichier fermé ;
@@ -15,11 +18,12 @@
    Lecture d'un fichier : GET documents-fichier?page=…&id=…&p=<passe>. Le passe est signé, donné avec la liste, limité à une
    classe et à 12 h ; l'état du document est revérifié à chaque lecture.
 
-   documents.json : { page: { docs: {id: fiche}, modifs: {id de départ: fiche}, retires: [id de départ], etats: {id: {classe: état}} } }
+   documents.json : { page: { intro: texte, ordre: [ids], docs: {id: fiche}, modifs: {id de départ: fiche}, retires: [id de départ], etats: {id: {classe: état}} } }
    ===================================================================== */
 declare(strict_types=1);
 
-const DOC_PAGES = ['methodes' => 'Méthodes'];
+/* pages réservées à l'enseignant ([prof] et [contenu prof] du plan) : leurs documents ne sont jamais donnés aux élèves */
+const DOC_PROF = ['p-ma-classe-progressions', 'p-ma-classe-vie-de-classe--sequences', 'p-ma-classe-vie-de-classe--responsabilites'];
 const DOC_ETATS = ['ouvert', 'gris', 'cache'];
 const DOC_NIVEAUX = ['6', '5', '4', '3'];
 const DOC_MAX = 15 * 1024 * 1024;
@@ -34,7 +38,8 @@ const DOC_A_LIRE = ['pdf', 'png', 'jpg', 'webp', 'mp3'];   /* s'ouvrent dans le 
 
 /* ---------- données ---------- */
 function docPage(array $body): string {
-  $p = $body['page'] ?? ''; if (!is_string($p) || !isset(DOC_PAGES[$p])) erreur('Page inconnue.', 404);
+  $p = $body['page'] ?? ''; if ($p === 'p-methode-methodes') $p = 'methodes';   /* première page, enregistrée sous ce nom */
+  if (!is_string($p) || ($p !== 'methodes' && !preg_match('/^p-[a-z0-9]+(-{1,2}[a-z0-9]+)*$/', $p)) || strlen($p) > 120) erreur('Page inconnue.', 404);
   return $p;
 }
 function docBase(string $page): array {
@@ -43,7 +48,8 @@ function docBase(string $page): array {
 }
 function docLire(string $page): array {
   $T = lireJ('documents.json', []); $d = is_array($T[$page] ?? null) ? $T[$page] : [];
-  foreach (['docs', 'modifs', 'retires', 'etats'] as $k) if (!is_array($d[$k] ?? null)) $d[$k] = [];
+  $d['intro'] = is_string($d['intro'] ?? null) ? $d['intro'] : '';
+  foreach (['docs', 'modifs', 'retires', 'etats', 'ordre'] as $k) if (!is_array($d[$k] ?? null)) $d[$k] = [];
   return $d;
 }
 /* modifie les données d'une page sous verrou ; $fn reçoit la page par référence */
@@ -55,7 +61,7 @@ function docModifier(string $page, callable $fn) {
     return $r;
   });
 }
-/* tous les documents de la page, dans l'ordre : fiches de départ, puis ajouts (du plus ancien au plus récent) */
+/* tous les documents de la page : l'ordre choisi par l'enseignant, sinon fiches de départ, puis ajouts (du plus ancien au plus récent) */
 function docTous(string $page, array $d): array {
   $R = [];
   foreach (docBase($page) as $b) {
@@ -63,7 +69,8 @@ function docTous(string $page, array $d): array {
     $R[$b['id']] = array_merge($b, is_array($d['modifs'][$b['id']] ?? null) ? $d['modifs'][$b['id']] : [], ['base' => true]);
   }
   foreach ($d['docs'] as $id => $x) if (is_array($x)) $R[$id] = array_merge($x, ['id' => (string) $id]);
-  return $R;
+  $O = []; foreach ($d['ordre'] as $id) if (isset($R[$id])) $O[$id] = $R[$id];
+  return $O + $R;
 }
 function docFichier(array $x): string {
   if (!empty($x['fichier'])) return chemin('documents/' . basename((string) $x['fichier']));
@@ -73,9 +80,10 @@ function docEtat(array $d, string $id, string $cl): string {
   $e = $d['etats'][$id][$cl] ?? 'gris'; return in_array($e, DOC_ETATS, true) ? $e : 'gris';
 }
 /* ce que la page reçoit ; jamais le nom du fichier sur le serveur */
-function docVue(array $x): array {
+function docVue(array $x, bool $ouvert): array {
+  if ($x['ext'] === 'lien') return ['id' => $x['id'], 'titre' => $x['titre'], 'desc' => $x['desc'] ?? '', 'rub' => $x['rub'] ?? '', 'niv' => array_values($x['niv'] ?? []), 'ext' => 'lien'] + ($ouvert ? ['url' => $x['url']] : []);
   $f = docFichier($x);
-  return ['id' => $x['id'], 'titre' => $x['titre'], 'desc' => $x['desc'] ?? '', 'niv' => array_values($x['niv'] ?? []), 'ext' => $x['ext'],
+  return ['rub' => $x['rub'] ?? '', 'id' => $x['id'], 'titre' => $x['titre'], 'desc' => $x['desc'] ?? '', 'niv' => array_values($x['niv'] ?? []), 'ext' => $x['ext'],
     'pages' => (int) ($x['pages'] ?? 0), 'taille' => is_file($f) ? (int) filesize($f) : 0, 'lire' => in_array($x['ext'], DOC_A_LIRE, true)];
 }
 
@@ -94,7 +102,7 @@ function docServir(): void {
   $qui = docPasseLu($_GET['p'] ?? '');
   if ($qui === null) erreur('Ce lien n’est plus valable : retourne sur la page et recharge-la.', 401);
   $d = docLire($page); $x = okId($id) ? (docTous($page, $d)[$id] ?? null) : null;
-  if (!$x || ($qui !== '*' && docEtat($d, $id, $qui) !== 'ouvert')) erreur('Ce document n’est pas ouvert pour ta classe.', 403);
+  if (!$x || $x['ext'] === 'lien' || ($qui !== '*' && in_array($page, DOC_PROF, true)) || ($qui !== '*' && docEtat($d, $id, $qui) !== 'ouvert')) erreur('Ce document n’est pas ouvert pour ta classe.', 403);
   $f = docFichier($x); if (!is_file($f)) erreur('Fichier introuvable.', 404);
   $nom = trim(preg_replace('#[\\\\/:*?"<>|\x00-\x1f]+#u', ' ', (string) $x['titre'])) . '.' . $x['ext'];
   $joint = isset($_GET['dl']) || !in_array($x['ext'], DOC_A_LIRE, true);
@@ -108,7 +116,26 @@ function docServir(): void {
 }
 
 /* ---------- visiteurs et élèves ---------- */
+/* un document caché pour toutes les classes est aussi caché aux visiteurs */
+function docPublic(array $d, string $id, array $ids): bool { return !$ids || (bool) array_filter($ids, fn($c) => docEtat($d, $id, (string) $c) !== 'cache'); }
+function docPages(bool $prof): array {
+  $T = lireJ('documents.json', []); $T = is_array($T) ? $T : []; $T += ['methodes' => []];
+  $ids = array_column(classes()['list'], 'id'); $R = [];
+  foreach (array_keys($T) as $p) {
+    $p = (string) $p; if (!$prof && in_array($p, DOC_PROF, true)) continue;
+    $d = docLire($p); $n = 0; $ouv = [];
+    foreach (docTous($p, $d) as $id => $x) {
+      if ($prof || docPublic($d, (string) $id, $ids)) $n++;
+      foreach ($ids as $c) if (docEtat($d, (string) $id, (string) $c) === 'ouvert') $ouv[$c] = ($ouv[$c] ?? 0) + 1;
+    }
+    $cle = $p === 'methodes' ? 'p-methode-methodes' : $p;
+    if ($n || $d['intro'] !== '') $R[$cle] = $prof ? ['n' => $n, 'ouverts' => $ouv ?: new stdClass(), 'intro' => $d['intro'] !== ''] : $n;
+  }
+  return $R;
+}
 function docEleve(string $action, array $body): void {
+  /* pages qui ont quelque chose à montrer aux élèves : { page: nombre de documents } */
+  if ($action === 'documents-pages') repondre(['pages' => docPages(false) ?: new stdClass()]);
   if ($action !== 'documents') return;
   $page = docPage($body); $d = docLire($page); $cl = ''; $expire = false;
   if (!empty($body['jeton'])) {
@@ -116,12 +143,13 @@ function docEleve(string $action, array $body): void {
     if ($rec && (int) ($rec['pv'] ?? 0) === $j['pv']) $cl = $j['cl']; else $expire = true;
   }
   $ids = array_column(classes()['list'], 'id'); $L = [];
+  if (in_array($page, DOC_PROF, true)) repondre(['intro' => '', 'docs' => [], 'classe' => null, 'expire' => false, 'passe' => null]);
   foreach (docTous($page, $d) as $id => $x) {
     if ($cl !== '') $e = docEtat($d, (string) $id, $cl);
-    else $e = $ids && !array_filter($ids, fn($c) => docEtat($d, (string) $id, (string) $c) !== 'cache') ? 'cache' : 'gris';
-    if ($e !== 'cache') $L[] = docVue($x) + ['etat' => $e];
+    else $e = docPublic($d, (string) $id, $ids) ? 'gris' : 'cache';
+    if ($e !== 'cache') $L[] = docVue($x, $e === 'ouvert') + ['etat' => $e];
   }
-  repondre(['docs' => $L, 'classe' => $cl !== '' ? (string) (classeParId($cl)['nom'] ?? '') : null, 'expire' => $expire, 'passe' => $cl !== '' ? docPasse($cl) : null]);
+  repondre(['intro' => $d['intro'], 'docs' => $L, 'classe' => $cl !== '' ? (string) (classeParId($cl)['nom'] ?? '') : null, 'expire' => $expire, 'passe' => $cl !== '' ? docPasse($cl) : null]);
 }
 
 /* ---------- enseignant ---------- */
@@ -132,8 +160,8 @@ function docMax(): int {
 }
 function docListeProf(string $page): array {
   $d = docLire($page); $L = [];
-  foreach (docTous($page, $d) as $id => $x) $L[] = docVue($x) + ['base' => !empty($x['base']), 'etats' => (object) ($d['etats'][$id] ?? [])];
-  return ['docs' => $L, 'classes' => array_map(fn($c) => ['id' => $c['id'], 'nom' => $c['nom']], classes()['list']),
+  foreach (docTous($page, $d) as $id => $x) $L[] = docVue($x, true) + ['base' => !empty($x['base']), 'etats' => (object) ($d['etats'][$id] ?? [])];
+  return ['intro' => $d['intro'], 'seul' => in_array($page, DOC_PROF, true), 'docs' => $L, 'classes' => array_map(fn($c) => ['id' => $c['id'], 'nom' => $c['nom']], classes()['list']),
     'retires' => count(array_intersect(array_column(docBase($page), 'id'), $d['retires'])), 'passe' => docPasse('*'), 'max' => docMax()];
 }
 /* le contenu doit correspondre à l'extension : un fichier renommé est refusé */
@@ -155,6 +183,7 @@ function docTxt($s, int $max): string { return mb_substr(trim(preg_replace('/\s+
 
 function docProf(string $action, array $body): void {
   if ($action !== 'documents' && strpos($action, 'documents-') !== 0) return;
+  if ($action === 'documents-pages') repondre(['pages' => docPages(true) ?: new stdClass(), 'classes' => array_map(fn($c) => ['id' => $c['id'], 'nom' => $c['nom']], classes()['list'])]);
   $page = docPage($body);
   if ($action === 'documents') repondre(docListeProf($page));
 
@@ -172,14 +201,31 @@ function docProf(string $action, array $body): void {
     repondre(docListeProf($page));
   }
 
+  /* texte de présentation (texte simple, lignes gardées) et ordre des documents */
+  if ($action === 'documents-intro') {
+    $t = is_string($body['intro'] ?? null) ? mb_substr(trim(preg_replace(["/\r\n?/", "/[^\S\n]+/u", "/\n{3,}/"], ["\n", ' ', "\n\n"], $body['intro'])), 0, 3000) : '';
+    docModifier($page, function (&$d) use ($t) { $d['intro'] = $t; });
+    repondre(docListeProf($page));
+  }
+  if ($action === 'documents-ordre') {
+    $o = is_array($body['ids'] ?? null) ? array_values(array_unique(array_filter($body['ids'], 'okId'))) : [];
+    docModifier($page, function (&$d) use ($page, $o) { $d['ordre'] = array_values(array_intersect($o, array_map('strval', array_keys(docTous($page, $d))))); });
+    repondre(docListeProf($page));
+  }
+
   /* ajout (sans id) ou modification ; le fichier est facultatif pour une modification */
   if ($action === 'documents-enregistrer') {
     $id = $body['id'] ?? ''; if ($id !== '' && !okId($id)) erreur('Document inconnu.', 404);
     $titre = docTxt($body['titre'] ?? '', 120); if ($titre === '') erreur('Donnez un titre au document.');
     $niv = array_values(array_intersect(DOC_NIVEAUX, is_array($body['niv'] ?? null) ? array_map('strval', $body['niv']) : []));
     if (!$niv) erreur('Choisissez au moins un niveau.');
-    $x = ['titre' => $titre, 'desc' => docTxt($body['desc'] ?? '', 300), 'niv' => $niv]; $neuf = null;
-    if (!empty($body['contenu'])) {
+    $x = ['titre' => $titre, 'desc' => docTxt($body['desc'] ?? '', 300), 'rub' => docTxt($body['rub'] ?? '', 60), 'niv' => $niv]; $neuf = null;
+    $lien = $id !== '' && ((docTous($page, docLire($page))[$id]['ext'] ?? '') === 'lien');
+    if ($lien || ($id === '' && isset($body['url']))) {
+      $u = docTxt($body['url'] ?? '', 1000);
+      if (!preg_match('#^https://[^\s"<>@/?\#\\\\]+([/?\#][^\s"<>\\\\]*)?$#i', $u) || !filter_var(preg_replace('/[^\x21-\x7e]/', 'x', $u), FILTER_VALIDATE_URL)) erreur('Donnez une adresse complète, qui commence par https://');
+      $x += ['ext' => 'lien', 'url' => $u];
+    } elseif (!empty($body['contenu'])) {
       $b = base64_decode((string) $body['contenu'], true); if ($b === false || $b === '') erreur('Fichier illisible.');
       if (strlen($b) > DOC_MAX) erreur('Fichier trop lourd : 15 Mo au plus.', 413);
       $ext = docExt((string) ($body['nom'] ?? ''), $b);
@@ -209,7 +255,7 @@ function docProf(string $action, array $body): void {
     $id = $body['id'] ?? '';
     $f = docModifier($page, function (&$d) use ($page, $id) {
       $x = okId($id) ? (docTous($page, $d)[$id] ?? null) : null; if (!$x) erreur('Document inconnu.', 404);
-      unset($d['etats'][$id]);
+      unset($d['etats'][$id]); $d['ordre'] = array_values(array_diff($d['ordre'], [$id]));
       if (!empty($x['base'])) { $d['retires'][] = $id; return null; }
       unset($d['docs'][$id]); return $x['fichier'] ?? null;
     });

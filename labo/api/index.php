@@ -525,7 +525,7 @@ function eleve(string $action, array $body): void {
   if (strpos($action, 'biblio-') === 0) biblioEleve($action, $body);
   if (strpos($action, 'poesie-') === 0) poesieEleve($action, $body);
   if ($action === 'critique-lj') critiqueEleve($action, $body);
-  if ($action === 'documents') docEleve($action, $body);
+  if (strpos($action, 'documents') === 0) docEleve($action, $body);
   if ($action === 'reglages') repondre(reglages());
   if ($action === 'classe') {
     $c = classeParCode($body['code'] ?? ''); if (!$c) erreur('Code de classe inconnu.', 404);

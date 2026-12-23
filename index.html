@@ -1452,6 +1452,11 @@ function construireNav(){
     return '<li><a class="lien" data-vue="'+v+'" href="'+BASE+'#'+v+'" title="'+esc(b.t)+'">'+ic(ICO_BAS[v]||"plan")+'<span class="t">'+esc(b.t)+'</span></a></li>';
   }).join("");
   document.querySelectorAll("details.grp").forEach(d=>d.addEventListener("toggle", garderOuverts));
+  /* point vert aussi pour les pages remplies depuis « Gérer les pages » (documents.js reprend cette réponse) */
+  if(!APPS && SUR_SITE){
+    window.PAGES_DOC = fetch("/labo/api/documents-pages",{method:"POST",body:"{}"}).then(r=>r.ok?r.json():{}).then(r=>r.pages||{}).catch(()=>({}));
+    window.PAGES_DOC.then(p=>document.querySelectorAll("#nav a.bientot").forEach(a=>{ if(Object.keys(p).some(k=>k.split("--")[0]===a.dataset.vue)){ a.classList.remove("bientot"); const i = a.querySelector(".pt"); if(i){ i.className = "pt on"; i.title = "En ligne"; } } }));
+  }
 }
 
 /* Barre réduite : automatique quand la fenêtre est étroite (1180 px ou moins), ou au choix avec le bouton (mémorisé) */
@@ -1585,7 +1590,9 @@ function vuePage(v){
   if(actif && actif.profContenu && !PROF) return h+'<div class="vide"><b>Contenu réservé</b>Le contenu de cet onglet est réservé à l’enseignant pour l’instant.</div></div>'+pied();
   const tpl = document.querySelector('template[data-page="'+qui.vue+'"]');
   let corps = tpl ? tpl.innerHTML : "";
-  if(tpl && !PROF && tpl.content.querySelector("[data-prof]")){ const d = document.createElement("div"); d.appendChild(tpl.content.cloneNode(true)); d.querySelectorAll("[data-prof]").forEach(n=>n.remove()); corps = d.innerHTML; }
+  /* documents ajoutés par l’enseignant sous le contenu de la page (23/12/2026) */
+  if(tpl && !tpl.hasAttribute("data-diaporama") && !tpl.content.querySelector("[data-documents]") && !long && !document.querySelector('template[data-page="'+it.vue+'"][data-diaporama]')) corps += '<div class="dpg" data-documents="'+qui.vue+'" data-suite></div>';
+  if(tpl && !PROF && tpl.content.querySelector("[data-prof]")){ const d = document.createElement("div"); d.innerHTML = corps; d.querySelectorAll("[data-prof]").forEach(n=>n.remove()); corps = d.innerHTML; }
   if(long && !actif) corps += '<nav class="som-num" aria-label="Sommaire"><p>Sommaire</p><ol>'+ongl.map(e=>'<li><a href="#'+e.vue+'">'+esc(e.t)+'</a></li>').join("")+'</ol></nav>';
   const tpl0 = document.querySelector('template[data-page="'+it.vue+'"]');
   DIAPOS = null;
@@ -1604,9 +1611,18 @@ function vuePage(v){
       '<a class="suiv" href="#'+(seq[k+1]||"")+'"'+(k<seq.length-1?'':' aria-disabled="true" tabindex="-1"')+'>Suivant'+ic("fleche")+'</a></nav>';
   }
   h += tpl ? '<div class="contenu">'+corps+'</div></div>'
-           : '<div class="vide"><b>'+esc(qui.t)+'</b>'+(qui.d?esc(qui.d)+'<br>':'')+'En cours de construction.</div></div>';
+           : '<div class="contenu"><div class="dpg" data-documents="'+qui.vue+'" data-vide><div class="vide"><b>'+esc(qui.t)+'</b>'+(qui.d?esc(qui.d)+'<br>':'')+'En cours de construction.</div></div></div></div>';
   return h+pied();
 }
+
+/* Gérer les pages (Augustin, 23/12/2026 : « un nouvel espace pour gérer le backend de Méthodes et des autres pages ») */
+function vueGestion(){
+  return '<h2 class="grand">Gérer les pages</h2>'+(PROF
+    ? '<p class="sous">Ajoute des documents, des liens et un texte aux pages du site, puis choisis ce que chaque classe peut ouvrir.</p><div class="contenu"><div class="dpg-ge" data-gestion></div></div>'
+    : '<div class="vide"><b>Page réservée</b>Cette page est réservée à l’enseignant.</div>')+pied();
+}
+const RUBS_GESTION = () => PLAN.filter(r=>r.id!=="accueil").map(r=>({t:r.t, col:r.col, pages:r.items.filter(i=>!i.url).flatMap(i=>[{vue:i.vue, t:i.t, prof:i.prof, contenu:aTpl(i.vue)}]
+  .concat(document.querySelector('template[data-page="'+i.vue+'"][data-diaporama]') ? [] : i.enfants.filter(e=>!e.url).map(e=>({vue:e.vue, t:e.t, parent:i.t, prof:e.prof||e.profContenu, contenu:aTpl(e.vue)}))))})).filter(r=>r.pages.length);
 
 function vueOutils(sous){
   const b = (BAS ? BAS.items : []).find(i=>i.t.toLowerCase()==="outils") || {t:"Outils",d:"",enfants:[]};
@@ -1762,12 +1778,19 @@ function preparerContenu(z){
     else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/vacances.js?v=9"; sc.onload = ()=>{ const b = document.querySelector("[data-vacances]"); if(b && window.VACANCES) window.VACANCES.monter(b, {annee:ANNEE_AB, classe:(COMPTE||{}).classe}); }; document.head.appendChild(sc); }
   }
   /* Documents ouverts classe par classe (22/12/2026) : module chargé à la demande (bibliotheque/documents.js + documents.css, serveur labo/api/documents.php) */
-  const doc = z.querySelector("[data-documents]");
-  if(doc){
+  const doc = z.querySelector("[data-documents]"), ges = z.querySelector("[data-gestion]");
+  const monterDoc = async ()=>{ const D = window.DOCUMENTS, g = document.querySelector("[data-gestion]"), b = document.querySelector("[data-documents]"); if(!D) return;
+    if(g){ if(!g.dataset.fait){ g.dataset.fait = "1"; D.gestion(g, RUBS_GESTION(), location.hash.startsWith("#gestion--") ? location.hash.slice(10) : ""); } return; }
+    if(!b) return;
+    /* page en construction, ou page qui a déjà son contenu : seulement si l’enseignant y a mis quelque chose */
+    if(!b.hasAttribute("data-vide") && !b.hasAttribute("data-suite")) return D.monter(b);
+    if(PROF && b.hasAttribute("data-vide")) return D.monter(b);
+    if((await D.pages())[b.dataset.documents]) D.monter(b); };
+  if(doc || ges){
     const R = SUR_SITE ? "" : SITE;
-    if(!document.getElementById("doc-css")){ const l = document.createElement("link"); l.id = "doc-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/documents.css?v=1"; document.head.appendChild(l); }
-    if(window.DOCUMENTS) window.DOCUMENTS.monter(doc);
-    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/documents.js?v=1"; sc.onload = ()=>{ const b = document.querySelector("[data-documents]"); if(b && window.DOCUMENTS) window.DOCUMENTS.monter(b); }; document.head.appendChild(sc); }
+    if(!document.getElementById("doc-css")){ const l = document.createElement("link"); l.id = "doc-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/documents.css?v=2"; document.head.appendChild(l); }
+    if(window.DOCUMENTS) monterDoc();
+    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/documents.js?v=2"; sc.onload = monterDoc; document.head.appendChild(sc); }
   }
   remplirVitrines(z);
   SemAB.remplir(z);
@@ -1804,13 +1827,14 @@ function preparerContenu(z){
   });
 }
 
-const TITRES = {outils:"Outils", plan:"Plan du site", apropos:"À propos"};
+const TITRES = {outils:"Outils", plan:"Plan du site", apropos:"À propos", gestion:"Gérer les pages"};
 function afficher(){
   let v = (location.hash||"#accueil").slice(1);
   const page = PAGES[v.split("--")[0]];
   const sousOutil = v.startsWith("outils--") ? v.slice(8) : null; if(sousOutil!==null) v = "outils";
-  if(!["accueil","outils","plan","apropos"].includes(v) && !page) v = "accueil";
-  document.getElementById("vue").innerHTML = page ? vuePage(v) : v==="outils" ? vueOutils(sousOutil) : v==="plan" ? vuePlan() : v==="apropos" ? vueAPropos() : vueAccueil();
+  if(v.startsWith("gestion--")) v = "gestion";
+  if(!["accueil","gestion","outils","plan","apropos"].includes(v) && !page) v = "accueil";
+  document.getElementById("vue").innerHTML = page ? vuePage(v) : v==="outils" ? vueOutils(sousOutil) : v==="plan" ? vuePlan() : v==="apropos" ? vueAPropos() : v==="gestion" ? vueGestion() : vueAccueil();
   preparerContenu(document.getElementById("vue"));
   const cle = page ? page.vue : v;
   document.querySelectorAll("[data-vue]").forEach(a=>{ if(a.dataset.vue===cle) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
@@ -1886,7 +1910,7 @@ function construireCompte(){
       '</div>';
   } else if(PROF){
     z.innerHTML = '<button type="button" class="compte-b on" id="compte-b" aria-expanded="false"><span class="compte-n">Enseignant</span></button>'+
-      '<div class="compte-menu" id="compte-menu" hidden><a href="'+LABO+'prof.html">Espace professeur</a>'+
+      '<div class="compte-menu" id="compte-menu" hidden><a href="'+LABO+'prof.html">Laboratoire</a><button type="button" id="compte-fc">Flashcards (version prof)</button><a href="#gestion">Gérer les pages</a>'+
       '<hr><button type="button" id="compte-out">Se déconnecter</button></div>';
   } else {
     const cl = nomClasse(COMPTE.classe);
@@ -1901,6 +1925,11 @@ function construireCompte(){
   document.addEventListener("click", ev=>{ if(!m.hidden && !ev.target.closest("#compte")){ m.hidden = true; b.setAttribute("aria-expanded","false"); } });
   document.addEventListener("keydown", ev=>{ if(ev.key==="Escape" && !m.hidden){ m.hidden = true; b.setAttribute("aria-expanded","false"); b.focus(); } });
   m.querySelectorAll("[data-sim]").forEach(x=>x.addEventListener("click",()=>{ try{ sessionStorage.setItem("classe.apercu", x.dataset.sim); }catch(e){} location.reload(); }));
+  m.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>{ m.hidden = true; b.setAttribute("aria-expanded","false"); }));
+  /* flashcards version prof : comme dans l’espace professeur du Laboratoire, un formulaire envoie le mot de passe déjà connu, la page pose sa session */
+  const fc = document.getElementById("compte-fc");
+  if(fc) fc.addEventListener("click",()=>{ const f = document.createElement("form"), i = document.createElement("input"); f.method = "post"; f.action = LABO+"flashcards-prof/"; f.target = "_blank"; f.hidden = true;
+    i.type = "hidden"; i.name = "mdp"; try{ i.value = sessionStorage.getItem("labo.prof")||""; }catch(e){} f.appendChild(i); document.body.appendChild(f); f.submit(); f.remove(); m.hidden = true; b.setAttribute("aria-expanded","false"); });
   const out = document.getElementById("compte-out");
   if(out) out.addEventListener("click",()=>{
     try{ sessionStorage.removeItem("classe.apercu"); sessionStorage.removeItem("labo.prof"); }catch(e){}
