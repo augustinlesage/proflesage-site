@@ -40,6 +40,10 @@ R_REGEX = re.compile(r"(?<=\^)\\/(" + DOSSIERS + r")\\/")
 # base des liens de la barre latérale commune (classe-nav.js) : window.CLASSE_BASE = "/" → "/brouillon/"
 # (audit 23/12/2026 : sinon, depuis le Labo, Lire, les mots ou les flashcards du brouillon, les rubriques de l'accueil menaient au vrai site)
 R_BASE = re.compile(r"(?<=CLASSE_BASE = [\"'])/(?=[\"'])")
+# adresses complètes vers le site (catalogue de la bibliothèque, lots des Entrainements, lien des flashcards) :
+# https://proflesage.fr/lire/… → https://proflesage.fr/brouillon/lire/… (audit 23/12/2026 : « Mes lectures » et
+# le lien « Lire au collège » des Entrainements menaient au vrai site)
+R_ABSOLU = re.compile(r"(?<=https://proflesage\.fr)/(" + DOSSIERS + r")(?=[/\"'`?#)\s])")
 # lien vers l'accueil : href="/" ou href="/#…"
 R_ACCUEIL = re.compile(r"(?<=href=[\"'])/(?=[#\"'])|(?<=href=\\[\"'])/(?=[#\\])")
 
@@ -52,6 +56,7 @@ def reecrire(texte: str, html: bool, php: bool = False) -> str:
         if php and re.search(r"(__DIR__|dirname\()[^;\n]*$", texte[max(0, m.start() - 120):m.start()]):
             return m.group(0)
         return PREFIXE + "/" + m.group(1)
+    texte = R_ABSOLU.sub(PREFIXE + r"/\1", texte)
     texte = R_CHEMIN.sub(chemin, texte)
     texte = R_PLAN.sub(PREFIXE + r"/\1", texte)
     texte = R_REGEX.sub(r"\\/brouillon\\/\1\\/", texte)
