@@ -566,6 +566,7 @@ html.dys .q i.phr{background:none;text-decoration:underline;text-decoration-thic
 .bl-ncol.travail{border-top-color:var(--brick)}.bl-ncol.fragile{border-top-color:#c48a1c}.bl-ncol.acquis{border-top-color:#3f7d4e}
 .bl-ncol h4{margin:0 0 6px;font-size:.92rem;display:flex;justify-content:space-between}.bl-ncol h4 span{color:var(--muted)}
 .bl-ncol ul{margin:0;padding-left:18px;font-size:.9rem}.bl-ncol li{margin:2px 0}
+.bl-ncol .bl-plus{margin-top:10px}@media screen{.bl-ncol:not(.ouvert) .bl-sup{display:none}}@media print{.bl-plus{display:none}}
 .bl-errs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .bl-errs li{border-left:3px solid var(--brick);padding:4px 0 4px 12px}
 .bl-eh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
