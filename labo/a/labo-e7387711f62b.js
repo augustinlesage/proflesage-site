@@ -66410,6 +66410,66 @@ Object.assign(window.CARTES_FC, {
     "Inès est piquée par une abeille."
    ],
    "À la <b>voix passive</b>, le COD de la phrase active devient sujet ; le verbe se conjugue avec <b>être</b> au temps du verbe actif + participe passé accordé ; l’ancien sujet devient <b>complément d’agent</b> (introduit par <i>par</i> ou <i>de</i>)."
+  ],
+  [
+   "À quel temps est le verbe passif ?<br>La lettre <b>est écrite</b> par Lina.",
+   "présent",
+   [
+    "présent",
+    "passé composé",
+    "imparfait"
+   ],
+   "Au passif, c’est l’auxiliaire <b>être</b> qui porte le temps : <i>est écrite</i> (présent), <i>a été écrite</i> (passé composé), <i>était écrite</i> (imparfait), <i>fut écrite</i> (passé simple), <i>sera écrite</i> (futur), <i>avait été écrite</i> (plus-que-parfait)."
+  ],
+  [
+   "À quel temps est le verbe passif ?<br>La lettre <b>a été écrite</b> par Lina.",
+   "passé composé",
+   [
+    "passé composé",
+    "présent",
+    "imparfait"
+   ],
+   "Au passif, c’est l’auxiliaire <b>être</b> qui porte le temps : <i>est écrite</i> (présent), <i>a été écrite</i> (passé composé), <i>était écrite</i> (imparfait), <i>fut écrite</i> (passé simple), <i>sera écrite</i> (futur), <i>avait été écrite</i> (plus-que-parfait)."
+  ],
+  [
+   "À quel temps est le verbe passif ?<br>La lettre <b>sera écrite</b> par Lina.",
+   "futur",
+   [
+    "futur",
+    "présent",
+    "passé composé"
+   ],
+   "Au passif, c’est l’auxiliaire <b>être</b> qui porte le temps : <i>est écrite</i> (présent), <i>a été écrite</i> (passé composé), <i>était écrite</i> (imparfait), <i>fut écrite</i> (passé simple), <i>sera écrite</i> (futur), <i>avait été écrite</i> (plus-que-parfait)."
+  ],
+  [
+   "À quel temps est le verbe passif ?<br>La lettre <b>était écrite</b> par Lina.",
+   "imparfait",
+   [
+    "imparfait",
+    "présent",
+    "passé composé"
+   ],
+   "Au passif, c’est l’auxiliaire <b>être</b> qui porte le temps : <i>est écrite</i> (présent), <i>a été écrite</i> (passé composé), <i>était écrite</i> (imparfait), <i>fut écrite</i> (passé simple), <i>sera écrite</i> (futur), <i>avait été écrite</i> (plus-que-parfait)."
+  ],
+  [
+   "À quel temps est le verbe passif ?<br>La lettre <b>fut écrite</b> par Lina.",
+   "passé simple",
+   [
+    "passé simple",
+    "présent",
+    "passé composé"
+   ],
+   "Au passif, c’est l’auxiliaire <b>être</b> qui porte le temps : <i>est écrite</i> (présent), <i>a été écrite</i> (passé composé), <i>était écrite</i> (imparfait), <i>fut écrite</i> (passé simple), <i>sera écrite</i> (futur), <i>avait été écrite</i> (plus-que-parfait)."
+  ],
+  [
+   "À quel temps est le verbe passif ?<br>La lettre <b>avait été écrite</b> par Lina.",
+   "plus-que-parfait",
+   [
+    "plus-que-parfait",
+    "présent",
+    "passé composé"
+   ],
+   "Au passif, c’est l’auxiliaire <b>être</b> qui porte le temps : <i>est écrite</i> (présent), <i>a été écrite</i> (passé composé), <i>était écrite</i> (imparfait), <i>fut écrite</i> (passé simple), <i>sera écrite</i> (futur), <i>avait été écrite</i> (plus-que-parfait)."
   ]
  ],
  "ceint:conjugaison-4-jaune": [
@@ -72514,6 +72574,46 @@ Object.assign(window.CARTES_FC, {
     "Quand rentrera-t-il ?"
    ],
    "L’<b>interrogative indirecte</b> est une subordonnée qui dépend d’un verbe comme <i>demander, savoir, ignorer, dire</i> ; elle ne se termine pas par un point d’interrogation. Attention : <i>où</i> ou <i>qui</i> peuvent aussi introduire une relative, et <i>quand</i> une circonstancielle."
+  ],
+  [
+   "<i>Il a dit : « Je viendrai demain. »</i> Au discours indirect :",
+   "Il a dit qu’il viendrait le lendemain.",
+   [
+    "Il a dit qu’il viendrait le lendemain.",
+    "Il a dit que je viendrais le lendemain.",
+    "Il a dit que je viendrai demain."
+   ],
+   "Quand le verbe introducteur est au <b>passé</b>, les temps changent (futur → conditionnel, passé composé → plus-que-parfait) et les indicateurs de temps aussi (<i>demain → le lendemain, hier → la veille</i>). Le <b>discours indirect libre</b> rapporte les pensées sans verbe introducteur ni guillemets."
+  ],
+  [
+   "<i>Elle a demandé : « Où êtes-vous allés hier ? »</i> Au discours indirect :",
+   "Elle a demandé où nous étions allés la veille.",
+   [
+    "Elle a demandé où nous étions allés la veille.",
+    "Elle a demandé où êtes-vous allés hier.",
+    "Elle a demandé où nous sommes allés hier ?"
+   ],
+   "Quand le verbe introducteur est au <b>passé</b>, les temps changent (futur → conditionnel, passé composé → plus-que-parfait) et les indicateurs de temps aussi (<i>demain → le lendemain, hier → la veille</i>). Le <b>discours indirect libre</b> rapporte les pensées sans verbe introducteur ni guillemets."
+  ],
+  [
+   "<i>Il m’a dit : « J’ai perdu mes clés. »</i> Au discours indirect :",
+   "Il m’a dit qu’il avait perdu ses clés.",
+   [
+    "Il m’a dit qu’il avait perdu ses clés.",
+    "Il m’a dit qu’il a perdu mes clés.",
+    "Il m’a dit que j’avais perdu ses clés."
+   ],
+   "Quand le verbe introducteur est au <b>passé</b>, les temps changent (futur → conditionnel, passé composé → plus-que-parfait) et les indicateurs de temps aussi (<i>demain → le lendemain, hier → la veille</i>). Le <b>discours indirect libre</b> rapporte les pensées sans verbe introducteur ni guillemets."
+  ],
+  [
+   "Quelle phrase est au discours indirect libre ?",
+   "Elle regardait la mer. Comme elle aimerait partir loin !",
+   [
+    "Elle regardait la mer. Comme elle aimerait partir loin !",
+    "Elle dit : « J’aimerais partir loin. »",
+    "Elle dit qu’elle aimerait partir loin."
+   ],
+   "Quand le verbe introducteur est au <b>passé</b>, les temps changent (futur → conditionnel, passé composé → plus-que-parfait) et les indicateurs de temps aussi (<i>demain → le lendemain, hier → la veille</i>). Le <b>discours indirect libre</b> rapporte les pensées sans verbe introducteur ni guillemets."
   ]
  ],
  "ceint:grammaire-3-verte": [
@@ -98271,13 +98371,21 @@ Object.assign(window.CARTES_FC, {
   [
    "Dans quelle phrase <i>aiguille</i> désigne-t-il une partie de l’horloge ?",
    "L’aiguille indique midi.",
-   ["Elle enfile son aiguille.", "L’aiguille indique midi.", "Les aiguilles du pin piquent."],
+   [
+    "Elle enfile son aiguille.",
+    "L’aiguille indique midi.",
+    "Les aiguilles du pin piquent."
+   ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
    "Dans quelle phrase <i>glace</i> désigne-t-il un dessert ?",
    "Il mange une glace au citron.",
-   ["Il se regarde dans la glace.", "Le lac est couvert de glace.", "Il mange une glace au citron."],
+   [
+    "Il se regarde dans la glace.",
+    "Le lac est couvert de glace.",
+    "Il mange une glace au citron."
+   ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
@@ -98349,6 +98457,86 @@ Object.assign(window.CARTES_FC, {
     "Le bras du fauteuil."
    ],
    "Un mot <b>polysémique</b> a plusieurs sens. Le <b>sens premier</b> est le plus ancien, souvent concret ; les autres en dérivent par ressemblance (<i>le pied de la table</i> ressemble au pied qui soutient le corps)."
+  ],
+  [
+   "Dans quel sens le mot <i>vol</i> est-il employé ?<br>Le <u>vol</u> de l’hirondelle est rapide.",
+   "le déplacement dans l’air",
+   [
+    "le déplacement dans l’air",
+    "le fait de prendre ce qui n’est pas à soi",
+    "un trajet en avion"
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens ; c’est le <b>contexte</b> (les mots autour) qui permet de choisir le bon."
+  ],
+  [
+   "Dans quel sens le mot <i>vol</i> est-il employé ?<br>Il a été arrêté pour <u>vol</u>.",
+   "le fait de prendre ce qui n’est pas à soi",
+   [
+    "le fait de prendre ce qui n’est pas à soi",
+    "le déplacement dans l’air",
+    "un trajet en avion"
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens ; c’est le <b>contexte</b> (les mots autour) qui permet de choisir le bon."
+  ],
+  [
+   "Dans quel sens le mot <i>glace</i> est-il employé ?<br>Il se regarde dans la <u>glace</u>.",
+   "un miroir",
+   [
+    "un miroir",
+    "de l’eau gelée",
+    "une crème glacée"
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens ; c’est le <b>contexte</b> (les mots autour) qui permet de choisir le bon."
+  ],
+  [
+   "Dans quel sens le mot <i>glace</i> est-il employé ?<br>Je voudrais une <u>glace</u> à la vanille.",
+   "une crème glacée",
+   [
+    "une crème glacée",
+    "un miroir",
+    "de l’eau gelée"
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens ; c’est le <b>contexte</b> (les mots autour) qui permet de choisir le bon."
+  ],
+  [
+   "Dans quel sens le mot <i>pièce</i> est-il employé ?<br>Cette maison a cinq <u>pièces</u>.",
+   "des salles",
+   [
+    "des salles",
+    "des morceaux de métal",
+    "des œuvres de théâtre"
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens ; c’est le <b>contexte</b> (les mots autour) qui permet de choisir le bon."
+  ],
+  [
+   "Dans quel sens le mot <i>pièce</i> est-il employé ?<br>Nous avons vu une <u>pièce</u> de Molière.",
+   "une œuvre de théâtre",
+   [
+    "une œuvre de théâtre",
+    "une salle",
+    "un morceau de métal"
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens ; c’est le <b>contexte</b> (les mots autour) qui permet de choisir le bon."
+  ],
+  [
+   "Dans quel sens le mot <i>bouchon</i> est-il employé ?<br>Il y a un <u>bouchon</u> sur l’autoroute.",
+   "un embouteillage",
+   [
+    "un embouteillage",
+    "ce qui ferme une bouteille",
+    "un flotteur de pêche"
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens ; c’est le <b>contexte</b> (les mots autour) qui permet de choisir le bon."
+  ],
+  [
+   "Dans quel sens le mot <i>canard</i> est-il employé ?<br>Ce <u>canard</u> publie des scandales.",
+   "un journal (familier)",
+   [
+    "un journal (familier)",
+    "un oiseau",
+    "une fausse note"
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens ; c’est le <b>contexte</b> (les mots autour) qui permet de choisir le bon."
   ]
  ],
  "ceint:vocabulaire-5-marron": [
@@ -98871,6 +99059,76 @@ Object.assign(window.CARTES_FC, {
     "être intelligent"
    ],
    "Une <b>expression imagée</b> ne se comprend pas mot à mot : il faut chercher son <b>sens figuré</b>."
+  ],
+  [
+   "<i>Avoir la chair de poule</i> veut dire :",
+   "avoir froid ou peur",
+   [
+    "avoir froid ou peur",
+    "aimer le poulet",
+    "être malade"
+   ],
+   "Une <b>expression imagée</b> a un <b>sens figuré</b> : on ne la comprend pas mot à mot."
+  ],
+  [
+   "<i>Mettre la main à la pâte</i> veut dire :",
+   "participer au travail",
+   [
+    "participer au travail",
+    "faire un gâteau",
+    "se salir les mains"
+   ],
+   "Une <b>expression imagée</b> a un <b>sens figuré</b> : on ne la comprend pas mot à mot."
+  ],
+  [
+   "<i>Tourner autour du pot</i> veut dire :",
+   "ne pas aller droit au but",
+   [
+    "ne pas aller droit au but",
+    "faire de la poterie",
+    "se perdre"
+   ],
+   "Une <b>expression imagée</b> a un <b>sens figuré</b> : on ne la comprend pas mot à mot."
+  ],
+  [
+   "<i>Être doux comme un agneau</i> veut dire :",
+   "être très gentil",
+   [
+    "être très gentil",
+    "être très doux au toucher",
+    "être timide"
+   ],
+   "Une <b>expression imagée</b> a un <b>sens figuré</b> : on ne la comprend pas mot à mot."
+  ],
+  [
+   "<i>Raconter des salades</i> veut dire :",
+   "dire des mensonges",
+   [
+    "dire des mensonges",
+    "parler de cuisine",
+    "bavarder"
+   ],
+   "Une <b>expression imagée</b> a un <b>sens figuré</b> : on ne la comprend pas mot à mot."
+  ],
+  [
+   "<i>Faire la sourde oreille</i> veut dire :",
+   "faire semblant de ne pas entendre",
+   [
+    "faire semblant de ne pas entendre",
+    "être sourd",
+    "écouter attentivement"
+   ],
+   "Une <b>expression imagée</b> a un <b>sens figuré</b> : on ne la comprend pas mot à mot."
+  ],
+  [
+   "<i>Avoir les yeux plus gros que le ventre</i> veut dire :",
+   "vouloir plus qu’on ne peut",
+   [
+    "vouloir plus qu’on ne peut",
+    "avoir de grands yeux",
+    "avoir trop mangé"
+   ],
+   "Une <b>expression imagée</b> a un <b>sens figuré</b> : on ne la comprend pas mot à mot."
   ]
  ],
  "ceint:vocabulaire-5-orange": [
