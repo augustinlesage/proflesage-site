@@ -109243,6 +109243,8 @@ const LABO = (function () {
     }
     return o;
   }
+  /* nombre de lignes d'une liste en 2 ou 3 colonnes (labo.css) */
+  const rang = k => ` style="--r2:${Math.ceil(k / 2)};--r3:${Math.ceil(k / 3)}"`;
   const tete = L0 => L0.some(Boolean) ? `<thead><tr>${L0.map(c => `<th scope="col">${M(c)}</th>`).join('')}</tr></thead>` : '';
   const table = (h, r, cl = '') => `<div class="fg-tw"><table class="${cl}">${tete(h)}<tbody>${r.map(l => `<tr>${l.map((c, i) => `<td${h[i] ? ` data-l="${esc(String(h[i]).replace(/[_*{}]/g, ''))}"` : ''}>${M(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   /* arbre de décision : [question ou réponse, [[étiquette de la branche, arbre], …]] */
@@ -109255,7 +109257,7 @@ const LABO = (function () {
     tests: r => `<h3>Je teste</h3>${table(['Ce que je fais', 'La phrase', 'Après le test', 'Ce que j’en conclus'], r, 'fg-tests')}`,
     tab: (h, r) => table(h, r),
     an: g => `<div class="fg-an">${g.map(([t, l, c]) => `<span class="fg-g${c ? ' k-' + c : ''}"><i class="ct">${M(t)}</i>${l ? `<small><span class="fg-t"><span>${M(l)}</span></span></small>` : ''}</span>`).join('')}</div>`,
-    cartes: l => `<div class="fg-cs">${l.map(([t, d, x]) => `<div class="fg-c"><b class="fg-ct">${M(t)}</b><p>${M(d)}</p>${x ? `<p>${M(x)}</p>` : ''}</div>`).join('')}</div>`,
+    cartes: l => `<div class="fg-cs"${rang(l.length)}>${l.map(([t, d, x]) => `<div class="fg-c"><b class="fg-ct">${M(t)}</b><p>${M(d)}</p>${x ? `<p>${M(x)}</p>` : ''}</div>`).join('')}</div>`,
     arbre: a => `<div class="fg-ar">${arbre(a)}</div>`,
     att: t => `<div class="fg-att"><span class="fg-lab">Attention</span><p>${M(t)}</p></div>`,
     astuce: t => `<div class="fg-att fg-as"><span class="fg-lab">Astuce</span><p>${M(t)}</p></div>`,
@@ -109280,7 +109282,7 @@ const LABO = (function () {
     const n = niveau(), l = du(n);
     return `${L.fcpBar('fiches')}<div class="page-h"><h2>Fiches de langue</h2><p>Grammaire, conjugaison, vocabulaire et texte${NB}: l’essentiel d’une notion sur une page, ce qu’il faut retenir, les tests, les pièges et de quoi vérifier.</p></div>
     <div class="fg-barre">${choixNiv(n, '6543')}<div class="levels" role="group" aria-label="Classement des fiches"><button type="button" data-fg-tri="prog" aria-pressed="${tri() === 'prog'}">Par progression</button><button type="button" data-fg-tri="notion" aria-pressed="${tri() === 'notion'}">Par notion</button></div><button type="button" class="btn ghost small" data-fg-imp="*">${ICO}${NB}Imprimer les ${l.length} fiches de ${n}ᵉ</button></div>
-    ${tri() === 'prog' ? `<section class="fg-dom fg-prog"><h3>Dans l’ordre de la progression de ${n}ᵉ</h3><ol>${ordre(n).map((f, i) => `<li><a class="m-${DOMS[f.dom][1]}" href="#fiches-${f.id}"><span class="fg-num" aria-hidden="true">${i + 1}</span><span><span class="sr-only">Fiche ${i + 1}${NB}: </span>${f.t}<small>${DOMS[f.dom][0]}</small></span></a></li>`).join('')}</ol></section>` : Object.entries(DOMS).map(([d, [t, c]]) => { const x = l.filter(f => f.dom === d); return x.length ? `<section class="fg-dom m-${c}"><h3>${t}</h3><ul>${x.map(f => `<li><a href="#fiches-${f.id}">${f.t}</a></li>`).join('')}</ul></section>` : ''; }).join('')}`;
+    ${tri() === 'prog' ? `<section class="fg-dom fg-prog"><h3>Dans l’ordre de la progression de ${n}ᵉ</h3><ol${rang(l.length)}>${ordre(n).map((f, i) => `<li><a class="m-${DOMS[f.dom][1]}" href="#fiches-${f.id}"><span class="fg-num" aria-hidden="true">${i + 1}</span><span><span class="sr-only">Fiche ${i + 1}${NB}: </span>${f.t}<small>${DOMS[f.dom][0]}</small></span></a></li>`).join('')}</ol></section>` : Object.entries(DOMS).map(([d, [t, c]]) => { const x = l.filter(f => f.dom === d); return x.length ? `<section class="fg-dom m-${c}"><h3>${t}</h3><ul${rang(x.length)}>${x.map(f => `<li><a href="#fiches-${f.id}">${f.t}</a></li>`).join('')}</ul></section>` : ''; }).join('')}`;
   }
   function vue(id) {
     const f = F.find(x => x.id === id); if (!f) return liste();
