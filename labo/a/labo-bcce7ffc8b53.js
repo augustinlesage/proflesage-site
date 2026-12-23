@@ -221,7 +221,7 @@ const MEMOS = `
 ;
 /* Onglet « Homophones » de l’Aide du Laboratoire (Augustin, 23/11/2026) : tous les homophones des lots de flashcards
    (Homophones séries 1 à 7, Leur ou leurs, Futur ou conditionnel), le test pour les distinguer et un exemple.
-   Généré par gen_homo.py (fil « Créer l’onglet Homophones ») ; même mise en page que les mémos. */
+   Généré par gen_homo.py (fil « Créer l’onglet Homophones ») ; même mise en page que les mémos. */
 const HOMOPHONES = `
 <section><h2>La méthode</h2>
 <p class="memo-lead">Les homophones <b>se prononcent pareil</b> mais <b>ne s’écrivent pas pareil</b>. Pour choisir, on fait un test.</p>
@@ -393,12 +393,12 @@ const HOMOPHONES = `
 `;
 
 ;
-/* Fiches de grammaire de l'Aide (Augustin, 23/12/2026) : ses fiches « 2_Fiches Grammaire » relues, clarifiées, harmonisées,
+/* Fiches de grammaire de l'Aide (Augustin, 23/12/2026) : ses fiches « 2_Fiches Grammaire » relues, clarifiées, harmonisées,
    avec une version par niveau (niveaux des notions : referentiel/notions.txt ; terminologie : guide Éduscol).
    Mise en page et impression : fiches.js. Une fiche = { id, t, dom, niv, nt (notions), b (blocs) }.
    Un bloc = [niveaux ('' = tous), type, …] ; types : def (à retenir), p, h (intertitre), ex (exemples), tests (je teste),
    tab (tableau), an (phrase analysée), cartes, arbre, att (attention), astuce, v (je vérifie).
-   Écriture : _exemple_ ; *mot clé* (en relief) ; {mot} = mot à écrire dans la version « à compléter » ; ^e^ = exposant. */
+   Écriture : _exemple_ ; *mot clé* (en relief) ; {mot} = mot à écrire dans la version « à compléter » ; ^e^ = exposant. */
 window.FICHES = [
 /* ---------- LE VERBE ---------- */
 { id: 'verbe-conjugue', t: 'Reconnaitre un verbe conjugué', dom: 'verbe', niv: '6543', nt: ['P01'], b: [
@@ -818,7 +818,7 @@ NPARC.n6 = {
         ['Dans <i>Ma sœur lit un roman.</i>, qui fait l’action ?', 'Ma sœur', '<i>C’est ma sœur qui lit</i>.', ['Ma sœur', 'un roman'], 'sujet-repere'],
         ['Le verbe conjugué s’accorde avec…', 'son sujet', 'Le verbe prend la personne et le nombre de son sujet.', ['son sujet', 'le mot placé juste avant', 'le COD'], 'sujet-repere']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « Le verbe et son sujet » dans les Mémos.',
+      rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « Le verbe et son sujet » dans les Mémos.',
       bases: {
         cours: '<p>Une <b>phrase</b> commence par une majuscule et finit par un point. Elle a un sens.</p><p>Le <b>verbe</b> dit ce qui se passe : une action (<i>courir, manger</i>) ou un état (<i>être, sembler</i>).</p><div class="cle-box"><p class="cle">Le <b>verbe conjugué</b> est le mot qui <b>change</b> quand je change le moment.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Le chat dort.</i></p><ol><li>Je change le moment : <i>Hier, le chat <b>dormait</b>.</i> Le mot qui change, c’est <i>dort</i>.</li><li>J’entoure avec <i>ne… pas</i> : <i>Le chat <b>ne</b> dort <b>pas</b>.</i> Ça marche.</li><li>Donc <i>dort</i> → <span class="etiq c1">verbe conjugué</span></li></ol></div><div class="cle-sous apres-pas" hidden>Le <b>sujet</b> dit <b>qui</b> fait l’action. Je demande : <i>Qui est-ce qui dort ?</i> → <i>le chat</i> → <span class="etiq c2">sujet</span></div></div>',
         items: [
@@ -1154,7 +1154,7 @@ NPARC.n6 = {
       ['Dans <i>Tom parle à son frère.</i>, le complément du verbe commence par…', 'une préposition', '<i>à</i> est une préposition.', ['une préposition', 'un déterminant', 'un adverbe'], 'cod-coi'],
       ['Dans <i>Le chat semble fatigué.</i>, le mot <i>fatigué</i> donne une information sur…', 'le sujet', 'C’est le chat qui est fatigué.', ['le sujet', 'le verbe', 'un lieu'], 'attribut']
     ],
-    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « Les fonctions autour du verbe » dans les Mémos.',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « Les fonctions autour du verbe » dans les Mémos.',
     observer: { obs: '<p>Compare.</p><ul><li><i>Léa mange <b>une pomme</b>.</i> → <i>Léa <b>la</b> mange.</i></li><li><i>Tom parle <b>à son frère</b>.</i> → <i>Tom <b>lui</b> parle.</i></li><li><i>Le chat semble <b>fatigué</b>.</i> → <i>Le chat <b>est</b> fatigué.</i></li></ul>', regle: '<ul><li>Le complément qui suit <b>directement</b> le verbe se remplace par <b><i>le, la, les</i></b> : c’est le <b>COD</b>.</li><li>Le complément que le verbe construit <b>avec une préposition</b> (<i>parler à quelqu’un</i>, <i>avoir besoin de quelque chose</i>) se remplace par <b><i>lui, leur, en, y</i></b> : c’est le <b>COI</b>.</li><li>On peut remplacer <i>sembler</i> par <b><i>être</i></b> : <i>fatigué</i> est <b>attribut du sujet</b>.</li></ul>' },
     manip: [
       { kind: 'transformer', titre: 'Remplacer par un pronom', consigne: 'Récris la phrase en remplaçant le groupe souligné par un pronom : <i>le, la, l’, les, lui</i> ou <i>leur</i>.', err: 'pronom-compl',
@@ -1216,7 +1216,7 @@ NPARC.n6 = {
       ['Dans <i>Hier, nous avons joué au parc.</i>, quel groupe indique où ?', 'au parc', '<i>au parc</i> répond à la question <i>où ?</i>', ['Hier', 'avons joué', 'au parc'], 'cc-type'],
       ['Peut-on écrire <i>Nous avons joué au parc hier.</i> ?', 'oui', '<i>hier</i> se déplace sans problème.', ['oui', 'non'], 'cc-repere']
     ],
-    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « Les fonctions autour du verbe » dans les Mémos.',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « Les fonctions autour du verbe » dans les Mémos.',
     observer: { obs: '<p>Compare.</p><ul><li><i><b>Ce matin</b>, Lina a pris le bus.</i></li><li><i>Lina a pris le bus <b>ce matin</b>.</i></li><li><i>Lina a pris le bus.</i></li></ul>', regle: '<ul><li>Le groupe <i>ce matin</i> <b>se déplace</b> et <b>se supprime</b> : la phrase reste correcte.</li><li>C’est un <b>complément circonstanciel</b>, ici <b>de temps</b>.</li></ul>' },
     manip: [
       { kind: 'transformer', titre: 'Déplacer le complément', consigne: 'Récris la phrase en plaçant le complément circonstanciel au début, suivi d’une virgule.', err: 'cc-repere',
@@ -1291,7 +1291,7 @@ NPARC.n6 = {
       ['Quel mot est une conjonction de coordination ?', 'mais', 'Les conjonctions de coordination : <i>mais, ou, et, or, ni, car</i>.', ['mais', 'quand', 'très'], 'conj-coord'],
       ['Une phrase qui n’a qu’un seul verbe conjugué est…', 'une phrase simple', 'Un verbe conjugué, une proposition : phrase simple.', ['une phrase simple', 'une phrase complexe'], 'propositions']
     ],
-    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « La phrase » dans les Mémos.',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « La phrase » dans les Mémos.',
     observer: { obs: '<p>Compare.</p><ul><li><i>Il pleut. Nous restons à la maison.</i></li><li><i>Il pleut, nous restons à la maison.</i></li><li><i>Nous restons à la maison, <b>car</b> il pleut.</i></li><li><i>Nous restons à la maison <b>parce qu’</b>il pleut.</i></li></ul>', regle: '<ul><li>Les trois dernières phrases ont <b>deux verbes conjugués</b> : ce sont des <b>phrases complexes</b>.</li><li>Les deux propositions sont reliées par <b>une virgule</b>, par <b><i>car</i></b> ou par <b><i>parce que</i></b>.</li></ul>' },
     manip: [
       { kind: 'transformer', titre: 'Relier deux propositions', consigne: 'Fais une seule phrase avec le mot indiqué.', err: 'liaison-prop',
@@ -1359,7 +1359,7 @@ NPARC.n6 = {
       ['Le passé composé est formé…', 'd’un auxiliaire et d’un participe passé', '<i>j’ai chanté</i>, <i>je suis venu</i>.', ['d’un auxiliaire et d’un participe passé', 'd’un seul mot'], 'temps-compose'],
       ['À quel temps est le verbe dans <i>Il marchait lentement.</i> ?', 'imparfait', 'Terminaison <i>-ait</i> : imparfait.', ['imparfait', 'passé simple', 'présent'], 'ps-imparfait']
     ],
-    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « Les marques du temps » dans les Mémos.',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « Les marques du temps » dans les Mémos.',
     observer: { obs: '<p>Compare.</p><ul><li><i>Le loup <b>arriva</b> devant la maison. Il <b>frappa</b> à la porte.</i></li><li><i>Le loup <b>est arrivé</b> devant la maison. Il <b>a frappé</b> à la porte.</i></li></ul><p>Change de personne : <i>il frappa → ils frappèrent</i> ; <i>il finit → ils finirent</i> ; <i>il prit → ils prirent</i>.</p>', regle: '<ul><li>Le <b>passé simple</b> tient en <b>un seul mot</b>.</li><li>Le <b>passé composé</b> en a <b>deux</b> : l’auxiliaire <i>avoir</i> ou <i>être</i> au présent, puis le participe passé.</li></ul>' },
     manip: [
       { kind: 'input', titre: 'Changer de personne', consigne: 'Écris le verbe au passé simple, à la personne demandée.', err: 'ps-forme',
@@ -1430,7 +1430,7 @@ NPARC.n6 = {
       ['Dans <i>« Je viendrai demain. »</i>, à quel temps est le verbe ?', 'futur', '<i>viendrai</i> : futur.', ['futur', 'conditionnel', 'passé simple'], 'discours-recit'],
       ['Transposer un texte au présent, c’est…', 'changer le temps des verbes', 'On garde le sens et on change le temps.', ['changer le temps des verbes', 'changer les personnages'], 'transposer']
     ],
-    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « La concordance des temps » dans les Mémos.',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « La concordance des temps » dans les Mémos.',
     observer: { obs: '<p>Compare.</p><ul><li>Récit : <i>Le soleil <b>se couchait</b>. Soudain, un cri <b>retentit</b>.</i></li><li>Discours : <i>« Je <b>suis</b> fatigué. J’<b>ai couru</b> toute la journée. Demain, je <b>dormirai</b> tard. »</i></li></ul>', regle: '<ul><li>Le <b>récit</b> raconte avec le <b>passé simple</b> et l’<b>imparfait</b>, sans lien avec le moment où l’on parle.</li><li>Le <b>discours</b> part de ce moment : <b>présent, passé composé, futur</b>.</li></ul>' },
     manip: [
       { kind: 'transformer', titre: 'Transposer au présent', consigne: 'Récris la phrase au présent.', err: 'transposer',
@@ -1492,7 +1492,7 @@ NPARC.n6 = {
       ['Quel est le pluriel de <i>un cheval</i> ?', 'des chevaux', 'Les noms en <i>-al</i> font en général <i>-aux</i>.', ['des chevals', 'des chevaux'], 'pluriel-fem'],
       ['<i>une robe ___</i>', 'bleue', 'L’adjectif s’accorde avec le nom <i>robe</i> (féminin).', ['bleu', 'bleue'], 'gn-accord']
     ],
-    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « Les fonctions dans le groupe nominal » dans les Mémos.',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « Les fonctions dans le groupe nominal » dans les Mémos.',
     observer: { obs: '<p>Compare.</p><ul><li><i>un <b>petit</b> chat <b>gris</b> → des <b>petits</b> chats <b>gris</b> → une <b>petite</b> chatte <b>grise</b></i></li><li><i>un chat <b>de gouttière</b> → des chats <b>de gouttière</b></i></li></ul>', regle: '<ul><li>Quand le <b>nom noyau</b> change de genre ou de nombre, le <b>déterminant</b> et les <b>adjectifs</b> changent avec lui.</li><li>Le <b>complément du nom</b>, lui, <b>ne bouge pas</b>.</li></ul>' },
     manip: [
       { kind: 'transformer', titre: 'Passer au pluriel', consigne: 'Récris le groupe nominal au pluriel.', err: 'gn-accord',
@@ -1553,7 +1553,7 @@ NPARC.n6 = {
       ['<i>Tu ___ vite.</i>', 'cours', '2ᵉ personne du singulier : <i>-s</i>.', ['cour', 'cours', 'court'], 'accord-sv'],
       ['Pour trouver le sujet, on encadre le groupe par…', 'c’est… qui', '<i>C’est le chien qui aboie.</i>', ['c’est… qui', 'ne… pas'], 'sujet-repere']
     ],
-    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « Les accords difficiles » dans les Mémos.',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « Les accords difficiles » dans les Mémos.',
     observer: { obs: '<p>Compare.</p><ul><li><i>Le <b>chien</b> de mes voisins <b>aboie</b>.</i></li><li><i>Les <b>chiens</b> de mon voisin <b>aboient</b>.</i></li><li><i>Dans le jardin <b>jouent</b> les <b>enfants</b>.</i></li><li><i><b>Léa et Tom</b> <b>partent</b>.</i></li></ul>', regle: '<ul><li>Le verbe s’accorde avec le <b>noyau du sujet</b>, même quand un autre nom est placé juste avant le verbe.</li><li>Il s’accorde aussi quand le sujet est <b>placé après</b> lui.</li><li><b>Deux sujets coordonnés</b> donnent un <b>pluriel</b>.</li></ul>' },
     manip: [
       { kind: 'fleche', pasAccord: false, titre: 'La flèche d’accord', consigne: 'Touche le mot qui commande l’accord du verbe, puis choisis la forme du verbe.', err: 'accord-sv',
@@ -1616,7 +1616,7 @@ NPARC.n6 = {
       ['<i>La porte est ___.</i>', 'fermée', '<i>La porte est vendue</i> : participe passé, accordé avec <i>la porte</i>.', ['fermer', 'fermée'], 'fin-e'],
       ['<i>Vous ___ trop vite.</i>', 'parlez', 'Avec <i>vous</i>, la terminaison est <i>-ez</i>.', ['parlez', 'parler', 'parlé'], 'fin-e']
     ],
-    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « Les manipulations » dans les Mémos.',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « Les manipulations » dans les Mémos.',
     observer: { obs: '<p>Remplace par <i>vendre</i> ou par <i>vendu</i>.</p><ul><li><i>Je vais <b>manger</b>. → Je vais <b>vendre</b>.</i></li><li><i>J’ai <b>mangé</b>. → J’ai <b>vendu</b>.</i></li></ul>', regle: '<ul><li>Si <b><i>vendre</i></b> convient, c’est l’<b>infinitif en <i>-er</i></b>.</li><li>Si <b><i>vendu</i></b> convient, c’est le <b>participe passé en <i>-é</i></b>, qui peut s’accorder.</li></ul>' },
     manip: [
       { kind: 'essai', titre: 'Remplacer pour choisir', consigne: 'Essaie chaque remplacement proposé : celui qui donne une phrase correcte t’indique la bonne terminaison. Puis choisis.', err: 'fin-e',
@@ -1676,7 +1676,7 @@ NPARC.n6 = {
       ['Quel mot est de la même famille que <i>terre</i> ?', 'terrain', '<i>terrain</i> a le même radical et un sens proche.', ['terrain', 'tirer', 'taire'], 'formation'],
       ['Le mot <i>géographie</i> vient…', 'du grec', '<i>gê</i> : la terre ; <i>graphein</i> : écrire.', ['du grec', 'de l’anglais'], 'etymologie']
     ],
-    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « La formation des mots » dans les Mémos.',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis le mémo « La formation des mots » dans les Mémos.',
     observer: { obs: '<p>Compare.</p><ul><li><i><b>dé</b>coll<b>age</b></i> : préfixe <i>dé-</i> + radical <i>coll</i> + suffixe <i>-age</i>.</li><li><i>un <b>porte-monnaie</b></i> : deux mots réunis.</li><li><i><b>télé</b>phone</i> : <i>télé</i> (loin) + <i>phone</i> (la voix), deux racines grecques.</li></ul>', regle: '<ul><li>Un <b>mot dérivé</b> se forme avec un <b>radical</b>, un <b>préfixe</b> placé avant et un <b>suffixe</b> placé après.</li><li>Un <b>mot composé</b> réunit plusieurs mots.</li><li>Les <b>racines grecques et latines</b> aident à deviner le sens.</li></ul>' },
     manip: [
       { kind: 'etiqueter', titre: 'Décomposer le mot', consigne: 'Glisse les étiquettes sur chaque partie du mot.', labels: ['préfixe', 'radical', 'suffixe'], err: 'formation',
@@ -1738,7 +1738,7 @@ NPARC.n6 = {
       ['Quel est un synonyme de <i>effrayé</i> ?', 'apeuré', '<i>effrayé</i> et <i>apeuré</i> : qui a peur.', ['apeuré', 'fatigué', 'pressé'], 'vocabulaire'],
       ['<i>Il pleut des cordes</i> veut dire qu’il pleut…', 'très fort', 'Image de la pluie qui tombe en traits épais.', ['très fort', 'un peu'], 'expressions']
     ],
-    rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Expressions » dans les Entrainements.',
+    rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Expressions » dans les Entrainements.',
     observer: { obs: '<p>Compare.</p><ul><li><i>Il a <b>donné sa langue au chat</b>.</i> : il renonce à trouver la réponse.</li><li><i>Il a donné un poisson au chat.</i> : sens habituel.</li></ul>', regle: '<ul><li>Dans une <b>expression figée</b>, on comprend <b>l’ensemble</b>, pas chaque mot.</li><li>On <b>ne peut pas en changer les mots</b> : <i>donner sa langue au chien</i> ne se dit pas.</li></ul>' },
     manip: [
       { kind: 'choice', titre: 'Expliquer l’expression', consigne: 'Choisis le sens de l’expression.',
@@ -1816,7 +1816,7 @@ NPARC.n6 = {
 ;
 /* Parcours 5ᵉ — lot 3 de la refonte (23/11/2026). Écrit pour le Laboratoire de la langue (M. Lesage, enseignant de français), licence CC BY-NC-SA 4.0.
    Ordre des étapes : laboratoire/referentiel/parcours.txt. Notions : referentiel/notions.txt. Format : voir parcours2.js.
-   Chaque étape a deux volets pour les classes hétérogènes : « Je reprends les bases » et « Défi ». */
+   Chaque étape a deux volets pour les classes hétérogènes : « Je reprends les bases » et « Défi ». */
 window.NPARC = window.NPARC || {};
 NPARC.n5 = {
   titre: 'Parcours 5ᵉ',
@@ -1849,7 +1849,7 @@ NPARC.n5 = {
     { n: 'P02', q: 'Dans <i>Les élèves, à la récréation, les appellent.</i>, quel est le sujet de <i>appellent</i> ?', r: 'Les élèves', o: ['Les élèves', 'la récréation', 'les'], x: '<i>Ce sont les élèves qui les appellent.</i>', err: 'sv-eloigne' },
     { n: 'P11', q: '<i>Il économise pour partir en voyage.</i> Le complément circonstanciel exprime…', r: 'le but', o: ['le moyen', 'la manière', 'le but'], x: 'Ce qu’il veut obtenir : le but.', err: 'cc-type' },
     { n: 'P17', q: '<i>C’est la ville ___ je suis né.</i>', r: 'où', o: ['qui', 'que', 'où'], x: 'Un lieu : <i>où</i>.', err: 'relative' },
-    { n: 'P25', q: '<i>« Je pars demain », dit-il.</i> Rapporté dans un récit au passé, cela donne :', r: 'Il dit qu’il partait le lendemain.', o: ['Il dit qu’il partait le lendemain.', 'Il dit que je pars demain.'], x: '<i>je</i> devient <i>il</i>, <i>demain</i> devient <i>le lendemain</i>.', err: 'enonciation' },
+    { n: 'P25', q: '<i>« Je pars demain », dit-il.</i> Rapporté dans un récit au passé, cela donne :', r: 'Il dit qu’il partait le lendemain.', o: ['Il dit qu’il partait le lendemain.', 'Il dit que je pars demain.'], x: '<i>je</i> devient <i>il</i>, <i>demain</i> devient <i>le lendemain</i>.', err: 'enonciation' },
     { n: 'V07', q: '<i>Dès qu’il ___, il partit.</i>', r: 'eut mangé', o: ['eut mangé', 'aura mangé', 'mangeait'], x: 'Récit au passé simple, action terminée avant : passé antérieur.', err: 'temps-compose' },
     { n: 'V11', q: '<i>Je veux que vous ___ attentifs.</i>', r: 'soyez', o: ['êtes', 'soyez', 'serez'], x: 'Souhait : subjonctif de <i>être</i>.', err: 'subj-forme' },
     { n: 'V17', q: '<i>Il dormait quand le téléphone ___.</i>', r: 'sonna', o: ['sonnait', 'sonna'], x: 'Action brève, au premier plan : passé simple.', err: 'ps-imparfait' },
@@ -1893,7 +1893,7 @@ NPARC.n5 = {
         ['Dans <i>Je regarde le film.</i>, <i>le film</i> est…', 'COD', '<i>Je regarde quoi ?</i> <i>le film</i>, sans préposition.', ['COD', 'COI'], 'cod-coi'],
         ['<i>Paul parle à sa sœur.</i> Quel pronom remplace <i>à sa sœur</i> ?', 'lui', '<i>Paul lui parle.</i>', ['la', 'lui', 'leur'], 'pronom-compl']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les fonctions grammaticales — 5ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les fonctions grammaticales — 5ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Mes <b>amis</b>, chaque samedi, <b>jouent</b> au foot.</i></li><li><i>Mes amis <b>la</b> regardent.</i></li><li><i>Mes amis <b>leur</b> parlent.</i></li></ul>', regle: '<ul><li>Le sujet peut être <b>séparé du verbe</b> par un complément ou par un pronom.</li><li>Les pronoms placés juste devant le verbe (<i>la, leur</i>) ne sont pas le sujet : ce sont des <b>compléments</b>.</li><li>Pour trouver le sujet, on <b>encadre par <i>c’est… qui</i></b>.</li></ul>' },
       manip: [
         { kind: 'cadre', cadre: ['C’est', 'qui'], titre: 'Encadrer par c’est… qui', consigne: 'Touche le groupe sujet : la phrase s’affiche avec <i>c’est… qui</i> (ou <i>ce sont… qui</i>) autour. Garde celui qui donne une phrase correcte.', err: 'sujet-repere',
@@ -1954,7 +1954,7 @@ NPARC.n5 = {
         ['Un complément circonstanciel peut souvent être…', 'déplacé et supprimé', 'C’est le test du CC.', ['déplacé et supprimé', 'remplacé par le, la, les'], 'cc-repere'],
         ['Dans <i>Il est absent à cause de la grippe.</i>, le CC exprime…', 'la cause', '<i>Pourquoi ?</i> <i>à cause de la grippe</i>.', ['le temps', 'la cause'], 'cc-type']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les fonctions grammaticales — 5ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les fonctions grammaticales — 5ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Observe les groupes en gras.</p><ul><li><i>Il ouvre la boite <b>avec un couteau</b>.</i> (avec quoi ?)</li><li><i>Il ouvre la boite <b>avec précaution</b>.</i> (comment ?)</li><li><i>Il ouvre la boite <b>pour voir le cadeau</b>.</i> (dans quel but ?)</li></ul>', regle: '<ul><li>Ces trois groupes <b>se déplacent</b> et <b>se suppriment</b> : ce sont des <b>compléments circonstanciels</b>.</li><li>Ils expriment le <b>moyen</b> (l’outil), la <b>manière</b> (la façon de faire) et le <b>but</b> (ce que l’on veut obtenir).</li><li>La même préposition (<i>avec</i>) peut introduire des sens différents : c’est <b>le sens qui compte</b>.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Moyen, manière ou but ?', consigne: 'Glisse les étiquettes sur chaque complément circonstanciel.', labels: ['moyen', 'manière', 'but'], err: 'cc-type',
@@ -2014,7 +2014,7 @@ NPARC.n5 = {
         ['Dans <i>un chat noir</i>, <i>noir</i> est…', 'un adjectif', '<i>noir</i> précise le nom <i>chat</i>.', ['un nom', 'un adjectif', 'un verbe'], 'expansion'],
         ['Une proposition contient…', 'un verbe conjugué', 'Une proposition : un verbe conjugué et les mots qui l’accompagnent.', ['un verbe conjugué', 'seulement un nom'], 'propositions']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Propositions — coordination et subordination » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Propositions — coordination et subordination » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>J’ai lu un livre <b>passionnant</b>.</i></li><li><i>J’ai lu un livre <b>qui m’a passionné</b>.</i></li><li><i>J’ai lu le livre <b>que tu m’as prêté</b>.</i></li></ul>', regle: '<ul><li>Le groupe <i>qui m’a passionné</i> joue le même rôle que l’adjectif <i>passionnant</i> : il <b>précise un nom</b>.</li><li>C’est une proposition <b>subordonnée relative</b>.</li><li>Elle commence par un <b>pronom relatif</b> (<i>qui, que</i>…) qui reprend le nom qu’elle complète, son <b>antécédent</b> (<i>livre</i>).</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Antécédent et pronom relatif', consigne: 'Glisse les étiquettes sur chaque groupe.', labels: ['antécédent', 'pronom relatif', 'autre'], err: 'relative',
@@ -2074,7 +2074,7 @@ NPARC.n5 = {
         ['Quels signes encadrent les paroles rapportées ?', 'les guillemets', '« … »', ['les guillemets', 'les parenthèses'], 'ponctuation'],
         ['Dans <i>Je viendrai demain.</i>, qui va venir ?', 'celui qui parle', '<i>je</i> désigne celui qui parle.', ['celui qui parle', 'une autre personne'], 'enonciation']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « La phrase — types, formes, propositions — 5ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « La phrase — types, formes, propositions — 5ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>« <b>Je</b> pars <b>demain</b> d’<b>ici</b> », dit Léa.</i></li><li><i>Léa partit <b>le lendemain</b> de <b>cette ville</b>.</i></li><li><i>Léa, mange !</i> / <i>Léa mange.</i></li></ul>', regle: '<ul><li>Les mots <i>je, demain, ici</i> n’ont de sens que si l’on sait <b>qui parle, quand et où</b> : c’est la <b>situation d’énonciation</b>.</li><li>Dans un <b>récit</b> coupé de cette situation, on écrit <i>le lendemain, cette ville</i>.</li><li>La <b>ponctuation</b> change aussi le sens : la virgule de <i>Léa, mange !</i> montre qu’on s’adresse à Léa.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Ancré dans la situation ou non ?', consigne: 'Glisse les étiquettes sur chaque phrase : faut-il savoir qui parle, où et quand pour la comprendre ?', labels: ['ancré dans la situation', 'coupé de la situation'], err: 'enonciation',
@@ -2133,7 +2133,7 @@ NPARC.n5 = {
         ['Le passé composé se forme avec…', 'un auxiliaire et un participe passé', '<i>j’ai chanté</i>, <i>je suis venu</i>.', ['un auxiliaire et un participe passé', 'un radical et -rai'], 'temps-compose'],
         ['<i>finir</i> appartient au…', '2<sup>e</sup> groupe', '<i>nous finissons</i> : 2<sup>e</sup> groupe.', ['1<sup>er</sup> groupe', '2<sup>e</sup> groupe', '3<sup>e</sup> groupe'], 'temps-forme']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Conjugaisons — 5ᵉ-4ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Conjugaisons — 5ᵉ-4ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Observe.</p><ul><li><i>nous chant<b>er</b><b>ons</b></i> : radical, marque du futur, marque de personne.</li><li><i>nous chant<b>i</b><b>ons</b></i> : radical, marque de l’imparfait, marque de personne.</li><li><i>nous <b>aurons</b> chanté</i> ; <i>nous <b>eûmes</b> chanté</i></li></ul>', regle: '<ul><li>Une forme verbale se découpe en <b>radical</b>, <b>marque de temps</b> et <b>marque de personne</b>.</li><li>Chaque temps simple a un <b>temps composé</b> : l’auxiliaire conjugué à ce temps simple, puis le participe passé.</li><li>Le futur donne le <b>futur antérieur</b> ; le passé simple donne le <b>passé antérieur</b>.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Découper la forme verbale', consigne: 'Glisse les étiquettes sur chaque morceau de la forme verbale.', labels: ['radical', 'marque de temps', 'marque de personne'], err: 'temps-forme',
@@ -2194,7 +2194,7 @@ NPARC.n5 = {
         ['Le conditionnel présent se termine par…', '-rais, -rait, -rions…', 'Radical du futur et terminaisons de l’imparfait.', ['-rai, -ras, -ra…', '-rais, -rait, -rions…'], 'cond-forme'],
         ['L’impératif sert à…', 'donner un ordre', '<i>Viens !</i>', ['donner un ordre', 'raconter'], 'imperatif-forme']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Futur ou conditionnel ? » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Futur ou conditionnel ? » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Je sais que tu <b>viens</b>.</i> (c’est sûr)</li><li><i>Il faut que tu <b>viennes</b>.</i> (c’est souhaité, pas encore réel)</li><li><i>Tu <b>viendrais</b> si tu pouvais.</i> (c’est imaginé)</li></ul>', regle: '<ul><li>L’<b>indicatif</b> présente un fait <b>certain</b>.</li><li>Le <b>subjonctif</b> présente une action <b>envisagée</b> (souhait, ordre, obligation) : on le repère avec la manipulation <i>il faut que…</i></li><li>Le <b>conditionnel</b> présente une action <b>imaginée</b>, qui dépend d’une condition.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Il faut que…', consigne: 'Récris la phrase en commençant par <i>Il faut que</i>.', err: 'subj-forme',
@@ -2256,7 +2256,7 @@ NPARC.n5 = {
         ['Quels temps utilise-t-on dans un récit au passé ?', 'passé simple et imparfait', 'Ce sont les temps du récit.', ['passé simple et imparfait', 'présent et futur'], 'discours-recit'],
         ['<i>Je mange une pomme.</i> Le verbe est au…', 'présent', '<i>je mange</i> : présent.', ['présent', 'futur'], 'valeur-present']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Temps et valeurs » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Temps et valeurs » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>En ce moment, je <b>lis</b>.</i></li><li><i>Le soleil <b>se lève</b> à l’est.</i></li><li><i>Tous les mardis, je <b>joue</b> au foot.</i></li><li><i>Il marchait dans la nuit. Soudain, un loup surgit… Il <b>court</b>, il <b>court</b> !</i></li></ul>', regle: '<ul><li>Le présent peut dire ce qui est <b>toujours vrai</b>, ce qui se <b>répète</b>, ou rendre un récit plus <b>vivant</b>.</li><li>Dans un récit au passé, le <b>passé simple</b> fait avancer l’action (<b>premier plan</b>).</li><li>L’<b>imparfait</b> installe le décor (<b>arrière-plan</b>).</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Quelle valeur du présent ?', consigne: 'Glisse les étiquettes sur chaque phrase. Aide-toi en remplaçant par l’imparfait ou le passé simple.', labels: ['moment présent', 'vérité générale', 'habitude', 'présent de narration'], err: 'valeur-present',
@@ -2315,7 +2315,7 @@ NPARC.n5 = {
         ['<i>mon, ton, son</i> sont des déterminants…', 'possessifs', 'Ils indiquent à qui appartient la chose.', ['possessifs', 'démonstratifs'], 'determinant'],
         ['<i>ce, cet, cette, ces</i> sont des déterminants…', 'démonstratifs', 'Ils montrent.', ['possessifs', 'démonstratifs'], 'determinant']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Natures de mots — 5ᵉ-3ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Natures de mots — 5ᵉ-3ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Observe les mots en gras.</p><ul><li><i>Je bois <b>du</b> lait, <b>de la</b> soupe, <b>de l’</b>eau.</i></li><li><i><b>Quel</b> livre lis-tu ? <b>Quelle</b> chance !</i></li><li><i><b>Trois</b> élèves, <b>plusieurs</b> élèves, <b>chaque</b> élève, <b>aucun</b> élève.</i></li></ul>', regle: '<ul><li>Tous ces mots se placent <b>devant un nom</b> et peuvent être remplacés par un article (<i>le, un</i>) : ce sont des <b>déterminants</b>.</li><li><i>du, de la</i> désignent une <b>quantité qu’on ne compte pas</b> (articles partitifs).</li><li><i>quel</i> <b>interroge</b> ou <b>s’exclame</b>. <i>trois, plusieurs, chaque, aucun</i> indiquent un <b>nombre</b> ou une <b>quantité</b>.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Quelle sorte de déterminant ?', consigne: 'Glisse les étiquettes sur chaque déterminant.', labels: ['article', 'possessif', 'démonstratif', 'interrogatif ou exclamatif', 'indéfini', 'numéral'], err: 'determinant',
@@ -2376,7 +2376,7 @@ NPARC.n5 = {
         ['Dans <i>Le chat mange la souris.</i>, qui fait l’action ?', 'le chat', '<i>le chat</i> est sujet et fait l’action.', ['le chat', 'la souris'], 'sujet-repere'],
         ['Dans <i>Le chat mange la souris.</i>, <i>la souris</i> est…', 'COD', '<i>mange quoi ?</i> <i>la souris</i>.', ['sujet', 'COD'], 'cod-coi']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Accords du participe passé — 5ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Accords du participe passé — 5ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i><b>Le chat</b> attrape <b>la souris</b>.</i></li><li><i><b>La souris</b> est attrapée <b>par le chat</b>.</i></li></ul>', regle: '<ul><li>Dans la première phrase, le sujet <b>fait</b> l’action : c’est la <b>voix active</b>.</li><li>Dans la seconde, le sujet <b>subit</b> l’action : c’est la <b>voix passive</b>. Le COD est devenu sujet.</li><li>Celui qui fait l’action est introduit par <i>par</i> : c’est le <b>complément d’agent</b>.</li><li>Le verbe passif se construit avec <b><i>être</i> + participe passé</b>, accordé avec le sujet.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Passer à la voix passive', consigne: 'Récris la phrase à la voix passive : le COD devient sujet, le sujet devient complément d’agent.', err: 'voix-passive',
@@ -2436,10 +2436,10 @@ NPARC.n5 = {
         ['<i>Elles sont ___.</i>', 'venues', 'Avec <i>être</i>, accord avec le sujet.', ['venu', 'venues'], 'pp-etre'],
         ['<i>Les chiens du voisin ___.</i>', 'aboient', 'Noyau du sujet : <i>chiens</i>.', ['aboie', 'aboient'], 'sv-eloigne']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Accords du participe passé — 5ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Accords du participe passé — 5ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>J’ai mangé <b>la pomme</b>.</i></li><li><i>La pomme ? Je <b>l’</b>ai mangé<b>e</b>.</i></li><li><i>Ces pommes, je <b>les</b> ai mangé<b>es</b>.</i></li></ul>', regle: '<ul><li>Avec <b><i>avoir</i></b>, le participe passé ne s’accorde <b>jamais avec le sujet</b>.</li><li>Il s’accorde avec le <b>COD</b>, mais seulement quand le COD est placé <b>avant</b> le verbe.</li><li>C’est le cas quand le COD est un <b>pronom</b> (<i>l’, la, les</i>).</li></ul>' },
       manip: [
-        { kind: 'fleche', titre: 'Tracer la flèche de l’accord', consigne: 'Touche le mot qui commande l’accord du participe (ou « Pas d’accord »), puis choisis la forme.',
+        { kind: 'fleche', titre: 'Tracer la flèche de l’accord', consigne: 'Touche le mot qui commande l’accord du participe (ou « Pas d’accord »), puis choisis la forme.',
           items: [
             { g: ['Les enfants', 'ont', '…', 'des crêpes'], pp: 2, cible: -1, o: ['mangé', 'mangés', 'mangées'], r: 'mangé', x: 'Le COD <i>des crêpes</i> est placé après : pas d’accord.', err: 'pp-avoir-sujet' },
             { g: ['Tes clés ?', 'Je', 'les', 'ai', '…'], pp: 4, cible: 2, o: ['trouvé', 'trouvés', 'trouvées'], r: 'trouvées', x: '<i>les</i> = tes clés, COD placé avant : féminin pluriel.', err: 'pp-avoir-cod' },
@@ -2497,7 +2497,7 @@ NPARC.n5 = {
         ['<i>Il part ___ son sac.</i>', 'sans', 'Contraire de <i>avec</i>.', ['sans', 's’en'], 'homo-decomp'],
         ['<i>Il ___ oublié son sac.</i>', 'a', 'On peut dire <i>il avait oublié</i>.', ['a', 'à'], 'homo-a']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Homophones (série 4) » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Homophones (série 4) » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Il part <b>sans</b> moi.</i> On peut dire : <i>Il part <b>avec</b> moi.</i></li><li><i>Il <b>s’en</b> va.</i> On peut dire : <i>Je <b>m’en</b> vais.</i></li><li><i>Il est <b>dans</b> la cour.</i> / <i>Il vient <b>d’en</b> bas.</i></li></ul>', regle: '<ul><li>Les formes avec apostrophe se <b>décomposent</b> en deux mots : <i>s’en</i> = <i>se</i> + <i>en</i> ; <i>d’en</i> = <i>de</i> + <i>en</i> ; <i>qu’en</i> = <i>que</i> + <i>en</i> ; <i>n’y</i> = <i>ne</i> + <i>y</i> ; <i>s’y</i> = <i>se</i> + <i>y</i>.</li><li>Si l’on peut <b>changer de personne</b> (<i>s’en</i>, <i>m’en</i>), c’est la forme décomposée.</li></ul>' },
       manip: [
         { kind: 'essai', titre: 'Remplacer pour choisir', consigne: 'Essaie le remplacement proposé : s’il donne une phrase correcte, c’est le mot simple ; sinon, c’est la forme décomposée. Puis choisis.', err: 'homo-decomp',
@@ -2554,7 +2554,7 @@ NPARC.n5 = {
         ['Pour trouver la lettre muette de <i>gran_</i>, je pense à…', 'grande', '<i>grande</i> fait entendre le <i>d</i>.', ['grande', 'gras'], 'ortho-etym'],
         ['Quel mot est bien écrit ?', 'pharmacie', '<i>ph</i> vient du grec.', ['farmacie', 'pharmacie'], 'ortho-etym']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Vocabulaire — Un ou une ? Le genre des noms » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Vocabulaire — Un ou une ? Le genre des noms » dans les Entrainements.',
       observer: { obs: '<p>Observe.</p><ul><li><i><b>ph</b>otographie, <b>th</b>éâtre, s<b>y</b>mbole, <b>ch</b>orale, <b>h</b>ippopotame</i></li><li><i><b>un</b> espace, <b>une</b> espèce ; <b>un</b> pétale, <b>une</b> épithète</i></li></ul>', regle: '<ul><li>Les mots venus du <b>grec</b> gardent souvent des lettres qui rappellent leur origine : <i>ph</i> (prononcé [f]), <i>th</i>, <i>y</i>, <i>ch</i> prononcé [k], <i>h</i>.</li><li>Certains noms ont un <b>genre trompeur</b> : on le vérifie avec <b><i>un</i> ou <i>une</i> et un adjectif</b> qui s’entend (<i>un espace <b>vaste</b></i>).</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Masculin ou féminin ?', consigne: 'Glisse les étiquettes sur chaque nom. Essaie dans ta tête avec un adjectif : <i>un … vaste</i> ou <i>une … vaste</i> ?', labels: ['masculin', 'féminin'], err: 'genre-nom',
@@ -2615,7 +2615,7 @@ NPARC.n5 = {
         ['Le préfixe <i>re-</i> veut dire…', 'à nouveau', '<i>refaire</i> : faire à nouveau.', ['à nouveau', 'avant'], 'formation'],
         ['Dans <i>géographie</i>, <i>géo</i> veut dire…', 'la terre', '<i>géo</i> : la terre.', ['la terre', 'l’eau'], 'etymologie']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « L’étymologie » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « L’étymologie » dans les Entrainements.',
       observer: { obs: '<p>Observe les familles.</p><ul><li><i><b>aqua</b>rium, <b>aqua</b>tique, <b>aqu</b>educ</i> (latin <i>aqua</i>, l’eau)</li><li><i><b>hydr</b>avion, dés<b>hydr</b>até, <b>hydr</b>ater</i> (grec <i>hudôr</i>, l’eau)</li><li><i><b>bio</b>logie, <b>bio</b>graphie, anti<b>bio</b>tique</i> (grec <i>bios</i>, la vie)</li></ul>', regle: '<ul><li>Beaucoup de mots savants sont construits sur des <b>racines</b> latines ou grecques.</li><li>Une même idée peut avoir une racine latine et une racine grecque (<i>aqua</i>, <i>hudôr</i>).</li><li>Connaitre quelques racines permet de <b>deviner le sens</b> d’un mot inconnu.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Grec ou latin ?', consigne: 'Glisse les étiquettes sur chaque racine.', labels: ['racine grecque', 'racine latine'], err: 'etymologie',
@@ -2674,7 +2674,7 @@ NPARC.n5 = {
         ['<i>Il a un cœur de pierre.</i> Le mot <i>pierre</i> est employé…', 'au sens figuré', 'Son cœur n’est pas en pierre : il est dur.', ['au sens propre', 'au sens figuré'], 'polysemie'],
         ['Un synonyme de <i>peur</i> :', 'crainte', 'Sens proche.', ['crainte', 'courage'], 'vocabulaire']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Figures de style » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Figures de style » dans les Entrainements.',
       observer: { obs: '<p>Observe.</p><ul><li><i>Les <b>vagues</b> se brisaient sur le <b>sable</b> ; les <b>mouettes</b> criaient au-dessus du <b>port</b>.</i></li><li><i>Ses yeux brillaient <b>comme</b> des étoiles.</i> / <i>Ses yeux étaient des étoiles.</i></li><li><i>Le vent <b>hurlait</b> dans la nuit.</i></li></ul>', regle: '<ul><li>Les mots <i>vagues, sable, mouettes, port</i> renvoient au même thème, la mer : ils forment un <b>champ lexical</b>.</li><li>Les autres phrases sont des <b>figures de style</b> : une <b>comparaison</b> (avec <i>comme</i>), une <b>métaphore</b> (sans outil), une <b>personnification</b> (le vent agit comme une personne).</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Quelle figure ?', consigne: 'Glisse les étiquettes sur chaque phrase. Cherche d’abord un outil de comparaison.', labels: ['comparaison', 'métaphore', 'personnification'], err: 'figures',
@@ -2733,7 +2733,7 @@ NPARC.n5 = {
         ['Dans <i>l’école</i>, l’apostrophe remplace…', 'le a de la', '<i>la école</i> devient <i>l’école</i>.', ['le a de la', 'une virgule'], 'liaison-elision'],
         ['Synonyme courant de <i>se vêtir</i> :', 's’habiller', '<i>se vêtir</i> est soutenu.', ['s’habiller', 'se fringuer'], 'niveaux-langue']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Niveaux de langue » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Niveaux de langue » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>J’ai pas pigé.</i> / <i>Je n’ai pas compris.</i> / <i>Je n’ai point saisi.</i></li><li><i>les‿amis</i> (on entend [z]) / <i>les / héros</i> (pas de liaison)</li><li><i>l’arbre</i>, <i>j’arrive</i>, <i>qu’il</i></li></ul>', regle: '<ul><li>On peut dire la même chose à trois <b>niveaux de langue</b> : <b>familier</b> (entre amis, surtout à l’oral), <b>courant</b> (à l’école, avec tout le monde), <b>soutenu</b> (dans les livres, les discours).</li><li>À l’oral, la <b>liaison</b> fait prononcer une consonne finale muette devant une voyelle.</li><li>À l’écrit, l’<b>élision</b> remplace une voyelle par une <b>apostrophe</b> devant une voyelle ou un <i>h</i> muet.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Familier, courant ou soutenu ?', consigne: 'Glisse les étiquettes sur chaque mot ou phrase.', labels: ['familier', 'courant', 'soutenu'], err: 'niveaux-langue',
@@ -2771,7 +2771,7 @@ NPARC.n5 = {
 ;
 /* Parcours 4ᵉ — lot 3 de la refonte (23/11/2026). Écrit pour le Laboratoire de la langue (M. Lesage, enseignant de français), licence CC BY-NC-SA 4.0.
    Ordre des étapes : laboratoire/referentiel/parcours.txt. Notions : referentiel/notions.txt. Format : voir parcours2.js.
-   Chaque étape a deux volets pour les classes hétérogènes : « Je reprends les bases » et « Défi ». */
+   Chaque étape a deux volets pour les classes hétérogènes : « Je reprends les bases » et « Défi ». */
 window.NPARC = window.NPARC || {};
 NPARC.n4 = {
   titre: 'Parcours 4ᵉ',
@@ -2783,8 +2783,8 @@ NPARC.n4 = {
     { n: 'P05', q: 'Dans <i>Il pleut depuis ce matin.</i>, le pronom <i>il</i>…', r: 'ne désigne personne', o: ['désigne un homme', 'ne désigne personne'], x: 'On ne peut pas le remplacer par un nom : c’est un sujet impersonnel.', err: 'impersonnel' },
     { n: 'P12', q: '<i>Il a tant couru qu’il est épuisé.</i> La subordonnée exprime…', r: 'la conséquence', o: ['la cause', 'la conséquence', 'le but'], x: '<i>Il a beaucoup couru, donc il est épuisé.</i>', err: 'cc-type' },
     { n: 'P18', q: 'Dans <i>Je pense que tu as raison.</i>, <i>que tu as raison</i> est…', r: 'une subordonnée complétive', o: ['une subordonnée relative', 'une subordonnée complétive'], x: 'On peut la remplacer par <i>cela</i> : <i>Je pense cela.</i> Elle complète le verbe.', err: 'completive' },
-    { n: 'P20', q: '<i>Il me demande : « Où vas-tu ? »</i> Au discours indirect :', r: 'Il me demande où je vais.', o: ['Il me demande où vas-tu.', 'Il me demande où je vais.', 'Il me demande où est-ce que je vais ?'], x: 'Dans l’interrogative indirecte : pas d’inversion, pas de point d’interrogation.', err: 'interro-indirecte' },
-    { n: 'P27', q: '<i>Elle a dit : « Je viendrai. »</i> Au discours indirect :', r: 'Elle a dit qu’elle viendrait.', o: ['Elle a dit qu’elle viendrait.', 'Elle a dit qu’elle viendra.', 'Elle a dit que je viendrai.'], x: 'Verbe introducteur au passé : le futur devient conditionnel.', err: 'discours-indirect' },
+    { n: 'P20', q: '<i>Il me demande : « Où vas-tu ? »</i> Au discours indirect :', r: 'Il me demande où je vais.', o: ['Il me demande où vas-tu.', 'Il me demande où je vais.', 'Il me demande où est-ce que je vais ?'], x: 'Dans l’interrogative indirecte : pas d’inversion, pas de point d’interrogation.', err: 'interro-indirecte' },
+    { n: 'P27', q: '<i>Elle a dit : « Je viendrai. »</i> Au discours indirect :', r: 'Elle a dit qu’elle viendrait.', o: ['Elle a dit qu’elle viendrait.', 'Elle a dit qu’elle viendra.', 'Elle a dit que je viendrai.'], x: 'Verbe introducteur au passé : le futur devient conditionnel.', err: 'discours-indirect' },
     { n: 'V10', q: '<i>Si tu m’avais appelé, nous ___ venus.</i>', r: 'serions', o: ['serons', 'serions', 'étions'], x: '<i>si</i> + plus-que-parfait, puis conditionnel passé : <i>nous serions venus</i>.', err: 'cond-passe' },
     { n: 'V14', q: 'Dans <i>En marchant, il chantait.</i>, <i>en marchant</i> est…', r: 'un gérondif', o: ['un participe passé', 'un gérondif', 'un infinitif'], x: '<i>en</i> + participe présent : gérondif.', err: 'modes-impersonnels' },
     { n: 'V20', q: '<i>Bien qu’il ___ malade, il est venu.</i>', r: 'soit', o: ['est', 'soit', 'sera'], x: 'Après <i>bien que</i> : subjonctif.', err: 'emplois-modes' },
@@ -2804,7 +2804,7 @@ NPARC.n4 = {
     { n: 'P02', q: '<i>Le chien des voisins, qui aboie toute la nuit, nous ___.</i>', r: 'réveille', o: ['réveille', 'réveillons', 'réveillent'], x: 'Le noyau du sujet est <i>chien</i>.', err: 'sv-eloigne' },
     { n: 'P12', q: '<i>Il pleuvait ; par conséquent, le match fut annulé.</i> <i>par conséquent</i> exprime…', r: 'la conséquence', o: ['la cause', 'la conséquence', 'l’opposition'], x: 'On peut le remplacer par <i>donc</i>.', err: 'connecteurs' },
     { n: 'P20', q: '<i>Je me demande ___ il viendra.</i>', r: 'si', o: ['si', 'est-ce qu’', 'que'], x: 'Question fermée au discours indirect : <i>si</i>.', err: 'interro-indirecte' },
-    { n: 'P27', q: '<i>Il a affirmé : « J’ai fini hier. »</i> Au discours indirect :', r: 'Il a affirmé qu’il avait fini la veille.', o: ['Il a affirmé qu’il avait fini la veille.', 'Il a affirmé qu’il a fini hier.', 'Il a affirmé que j’avais fini la veille.'], x: 'Passé composé → plus-que-parfait ; <i>hier</i> → <i>la veille</i>.', err: 'discours-indirect' },
+    { n: 'P27', q: '<i>Il a affirmé : « J’ai fini hier. »</i> Au discours indirect :', r: 'Il a affirmé qu’il avait fini la veille.', o: ['Il a affirmé qu’il avait fini la veille.', 'Il a affirmé qu’il a fini hier.', 'Il a affirmé que j’avais fini la veille.'], x: 'Passé composé → plus-que-parfait ; <i>hier</i> → <i>la veille</i>.', err: 'discours-indirect' },
     { n: 'V12', q: '<i>Je suis content que tu ___ réussi.</i>', r: 'aies', o: ['as', 'aies', 'avais'], x: 'Subjonctif passé : <i>que tu aies réussi</i>.', err: 'subj-forme' },
     { n: 'V18', q: '<i>Il pensait qu’il ___ le lendemain.</i>', r: 'partirait', o: ['partira', 'partirait'], x: 'Futur dans le passé : conditionnel.', err: 'emplois-modes' },
     { n: 'V21', q: '<i>Les pompiers ont éteint l’incendie.</i> À la voix passive :', r: 'L’incendie a été éteint par les pompiers.', o: ['L’incendie est éteint par les pompiers.', 'L’incendie a été éteint par les pompiers.', 'L’incendie a éteint les pompiers.'], x: 'Passé composé actif → <i>a été</i> + participe.', err: 'voix-passive' },
@@ -2848,7 +2848,7 @@ NPARC.n4 = {
         ['<i>Dans la forêt vivent des loups.</i> Sujet de <i>vivent</i> :', 'des loups', 'Sujet inversé : <i>ce sont des loups qui vivent dans la forêt</i>.', ['la forêt', 'des loups'], 'sujet-inverse'],
         ['<i>Toi et moi ___ partir.</i>', 'allons', '<i>toi et moi</i> = <i>nous</i>.', ['allez', 'allons', 'vont'], 'accord-sv']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Verbe conjugué et sujet » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Verbe conjugué et sujet » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i><b>Les enfants</b> de la voisine qui habite au troisième étage <b>jouent</b> dehors.</i></li><li><i><b>Il</b> pleut.</i> <i><b>Il</b> faut partir.</i> <i><b>Il</b> est arrivé un accident.</i></li></ul>', regle: '<ul><li>Le sujet peut être <b>éloigné du verbe</b> par un complément du nom ou une relative : on cherche son <b>noyau</b>.</li><li>Dans la <b>forme impersonnelle</b>, <i>il</i> ne désigne personne : on <b>ne peut pas le remplacer par un nom</b>.</li><li>Le verbe reste au <b>singulier</b>.</li></ul>' },
       manip: [
         { kind: 'cadre', cadre: ['C’est', 'qui'], titre: 'Encadrer par c’est… qui', consigne: 'Touche le groupe sujet : la phrase s’affiche avec <i>c’est… qui</i> (ou <i>ce sont… qui</i>) autour. Garde celui qui donne une phrase correcte.', err: 'sv-eloigne',
@@ -2909,7 +2909,7 @@ NPARC.n4 = {
         ['Peut-on supprimer un complément circonstanciel ?', 'oui, en général', 'Il est souvent supprimable et déplaçable.', ['oui, en général', 'jamais'], 'cc-repere'],
         ['Quel mot introduit une cause ?', 'car', '<i>car</i> : la raison.', ['car', 'donc', 'mais'], 'connecteurs']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les connecteurs logiques » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les connecteurs logiques » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Il a neigé toute la nuit, <b>si bien que</b> les routes sont fermées.</i></li><li><i>Les routes sont fermées <b>parce qu’</b>il a neigé toute la nuit.</i></li></ul>', regle: '<ul><li>Les deux phrases disent la même chose, mais l’ordre est inversé.</li><li>La <b>conséquence</b> peut être exprimée par une <b>subordonnée</b> (<i>si bien que, de sorte que, si… que, tellement… que</i>).</li><li>Elle peut aussi l’être par un <b>connecteur</b> (<i>donc, c’est pourquoi, par conséquent</i>).</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Reformuler avec donc', consigne: 'Récris la phrase en exprimant la conséquence avec <i>donc</i>.', err: 'cc-type',
@@ -2969,7 +2969,7 @@ NPARC.n4 = {
         ['<i>Le chat qui dort est à moi.</i> <i>qui dort</i> est…', 'une relative', '<i>qui</i> reprend <i>le chat</i>.', ['une relative', 'une principale'], 'relative'],
         ['<i>Il sort parce qu’il fait beau.</i> La principale est…', 'Il sort', 'On peut supprimer <i>parce qu’il fait beau</i>.', ['Il sort', 'parce qu’il fait beau'], 'propositions']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les propositions — crochets » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les propositions — crochets » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>J’espère <b>que tu viendras</b>.</i> → <i>J’espère <b>cela</b>.</i></li><li><i>« <b>Viendras-tu ?</b> » demande-t-il.</i> → <i>Il demande <b>si tu viendras</b>.</i></li><li><i>Le film <b>que tu as choisi</b> est long.</i></li></ul>', regle: '<ul><li>La <b>complétive</b> commence par la conjonction <i>que</i> et complète le verbe : on la <b>remplace par <i>cela</i></b>.</li><li>L’<b>interrogative indirecte</b> rapporte une question <b>sans point d’interrogation</b>.</li><li>La <b>relative</b>, elle, complète un <b>nom</b> (l’antécédent).</li></ul>' },
       manip: [
         { kind: 'choice', titre: 'Remplacer par cela', consigne: 'Essaie de remplacer la subordonnée par <i>cela</i>. Si c’est possible, c’est une complétive ; si elle complète un nom, c’est une relative.', err: 'completive',
@@ -2981,10 +2981,10 @@ NPARC.n4 = {
           ] },
         { kind: 'transformer', titre: 'De la question directe à la question indirecte', consigne: 'Commence par <i>Il me demande</i> et rapporte la question.', err: 'interro-indirecte',
           items: [
-            { p: '<i>« Où habites-tu ? »</i>', r: 'Il me demande où j’habite.', x: 'Pas d’inversion ; <i>tu</i> devient <i>je</i>.' },
-            { p: '<i>« As-tu faim ? »</i>', r: 'Il me demande si j’ai faim.', x: 'Question fermée : <i>si</i>.' },
-            { p: '<i>« Qu’est-ce que tu lis ? »</i>', r: 'Il me demande ce que je lis.', x: '<i>qu’est-ce que</i> devient <i>ce que</i>.' },
-            { p: '<i>« Pourquoi pleures-tu ? »</i>', r: 'Il me demande pourquoi je pleure.', x: 'Le mot interrogatif reste : <i>pourquoi</i>.' }
+            { p: '<i>« Où habites-tu ? »</i>', r: 'Il me demande où j’habite.', x: 'Pas d’inversion ; <i>tu</i> devient <i>je</i>.' },
+            { p: '<i>« As-tu faim ? »</i>', r: 'Il me demande si j’ai faim.', x: 'Question fermée : <i>si</i>.' },
+            { p: '<i>« Qu’est-ce que tu lis ? »</i>', r: 'Il me demande ce que je lis.', x: '<i>qu’est-ce que</i> devient <i>ce que</i>.' },
+            { p: '<i>« Pourquoi pleures-tu ? »</i>', r: 'Il me demande pourquoi je pleure.', x: 'Le mot interrogatif reste : <i>pourquoi</i>.' }
           ] }
       ],
       retenir: '<ul><li>La <b>subordonnée complétive</b> commence par la conjonction <i>que</i>. Elle est le plus souvent COD du verbe : on la remplace par <em class="fx">cela</em>. <i>Je pense <b>que tu as raison</b>.</i></li><li>L’<b>interrogative indirecte</b> rapporte une question après un verbe comme <i>demander, se demander, savoir</i>. Elle est introduite par <i>si</i> (question fermée) ou par un mot interrogatif (<i>où, quand, pourquoi, qui, ce que, ce qui</i>). <em class="fx">Pas d’inversion, pas de point d’interrogation.</em></li><li>Attention : dans la <b>relative</b>, <i>que</i> est un pronom qui reprend un nom.</li></ul>',
@@ -3031,7 +3031,7 @@ NPARC.n4 = {
         ['Dans une lettre, <i>demain</i> dépend…', 'du moment où l’on écrit', 'C’est un indicateur lié à la situation d’énonciation.', ['du moment où l’on écrit', 'd’une date du récit'], 'enonciation'],
         ['<i>Je finissais</i> est à…', 'l’imparfait', 'Terminaison <i>-ais</i>.', ['l’imparfait', 'le passé simple', 'le futur'], 'temps-forme']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Le discours rapporté » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Le discours rapporté » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Il a dit : « <b>Je pars demain</b>. »</i></li><li><i>Il a dit <b>qu’il partait le lendemain</b>.</i></li></ul>', regle: '<ul><li>Quand le verbe introducteur est <b>au passé</b>, les temps reculent d’un cran : c’est la <b>concordance des temps</b>.</li><li>Les <b>indicateurs de temps et de lieu</b> changent aussi, car on n’est plus dans la situation de celui qui parle.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Les temps reculent', consigne: 'Le verbe introducteur est au passé. Glisse sur chaque temps du discours direct le temps qu’il prend au discours indirect.', labels: ['imparfait', 'plus-que-parfait', 'conditionnel présent', 'ne change pas'], err: 'discours-indirect',
@@ -3045,9 +3045,9 @@ NPARC.n4 = {
           ] },
         { kind: 'transformer', titre: 'Passer au discours indirect', consigne: 'Récris la phrase au discours indirect.', err: 'discours-indirect',
           items: [
-            { p: '<i>Il a dit : « Je suis malade. »</i>', r: 'Il a dit qu’il était malade.', x: 'Présent → imparfait.' },
-            { p: '<i>Elle a promis : « Je viendrai demain. »</i>', r: 'Elle a promis qu’elle viendrait le lendemain.', x: 'Futur → conditionnel ; <i>demain</i> → <i>le lendemain</i>.' },
-            { p: '<i>Ils ont expliqué : « Nous avons raté le train. »</i>', r: 'Ils ont expliqué qu’ils avaient raté le train.', x: 'Passé composé → plus-que-parfait.' }
+            { p: '<i>Il a dit : « Je suis malade. »</i>', r: 'Il a dit qu’il était malade.', x: 'Présent → imparfait.' },
+            { p: '<i>Elle a promis : « Je viendrai demain. »</i>', r: 'Elle a promis qu’elle viendrait le lendemain.', x: 'Futur → conditionnel ; <i>demain</i> → <i>le lendemain</i>.' },
+            { p: '<i>Ils ont expliqué : « Nous avons raté le train. »</i>', r: 'Ils ont expliqué qu’ils avaient raté le train.', x: 'Passé composé → plus-que-parfait.' }
           ] }
       ],
       retenir: '<p>Pour passer au <b>discours indirect</b> : on supprime les guillemets, on introduit les paroles par <i>que</i> (ou <i>si</i>, <i>de</i> + infinitif), on change les <b>pronoms</b>.</p><p>Si le verbe introducteur est <b>au passé</b>, on applique la <em class="fx">concordance des temps</em> :</p><div class="tw"><table><tr><th>discours direct</th><th>discours indirect</th></tr><tr><td>présent</td><td>imparfait</td></tr><tr><td>passé composé</td><td>plus-que-parfait</td></tr><tr><td>futur</td><td>conditionnel présent</td></tr><tr><td>imparfait</td><td>imparfait</td></tr><tr><td><i>aujourd’hui, hier, demain, ici</i></td><td><i>ce jour-là, la veille, le lendemain, là</i></td></tr></table></div>',
@@ -3095,7 +3095,7 @@ NPARC.n4 = {
         ['<i>Il faut que tu ___.</i> (venir)', 'viennes', 'Subjonctif présent.', ['viens', 'viennes'], 'subj-forme'],
         ['<i>j’avais chanté</i> est au…', 'plus-que-parfait', 'Auxiliaire à l’imparfait + participe.', ['passé composé', 'plus-que-parfait'], 'temps-compose']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Conjugaison des modes » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Conjugaison des modes » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>je mangerais</i> → <i>j’<b>aurais</b> mangé</i></li><li><i>que je mange</i> → <i>que j’<b>aie</b> mangé</i></li><li><i>manger</i> · <i>mangeant</i> · <i>en mangeant</i> · <i>mangé</i></li></ul>', regle: '<ul><li>Le <b>conditionnel passé</b> et le <b>subjonctif passé</b> se forment avec l’auxiliaire au <b>conditionnel présent</b> ou au <b>subjonctif présent</b>.</li><li>L’infinitif, le participe et le gérondif sont des <b>modes impersonnels</b> : ils ne changent pas selon la personne.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Du présent au passé', consigne: 'Mets le verbe au temps composé correspondant (même mode).', err: 'cond-passe',
@@ -3155,7 +3155,7 @@ NPARC.n4 = {
         ['<i>Il faut que nous ___.</i> (partir)', 'partions', 'Subjonctif présent.', ['partons', 'partions'], 'subj-forme'],
         ['Le subjonctif s’emploie souvent après…', 'que', '<i>il faut que, je veux que</i>.', ['que', 'si', 'quand'], 'subj-forme']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Futur ou conditionnel ? » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Futur ou conditionnel ? » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Je <b>crois</b> qu’il <b>viendra</b>.</i> · <i>Je <b>doute</b> qu’il <b>vienne</b>.</i></li><li><i>Il <b>dit</b> qu’il <b>viendra</b>.</i> · <i>Il <b>disait</b> qu’il <b>viendrait</b>.</i></li></ul>', regle: '<ul><li>Le mode dépend du sens : ce qui est <b>certain</b> se met à l’<b>indicatif</b>, ce qui est <b>souhaité ou douteux</b> au <b>subjonctif</b>.</li><li>Le <b>conditionnel</b> exprime l’<b>imaginaire</b>, l’<b>incertain</b>, la <b>politesse</b>, ou le <b>futur vu du passé</b>.</li></ul>' },
       manip: [
         { kind: 'essai', titre: 'Remplacer par je veux que ou je sais que', consigne: 'Essaie de remplacer le verbe principal par <i>je veux que</i> ou <i>je sais que</i> selon le cas, puis choisis le mode.', err: 'emplois-modes',
@@ -3215,7 +3215,7 @@ NPARC.n4 = {
         ['<i>j’ai couru</i> est au…', 'passé composé', 'Auxiliaire au présent + participe.', ['passé composé', 'imparfait'], 'temps-compose'],
         ['<i>Les portes sont ___ à 8 h.</i>', 'ouvertes', 'Accord avec <i>les portes</i>.', ['ouvert', 'ouverts', 'ouvertes'], 'pp-etre']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Voix active et voix passive » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Voix active et voix passive » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Le vent <b>arrache</b> les tuiles.</i> → <i>Les tuiles <b>sont arrachées</b> par le vent.</i></li><li><i>Le vent <b>a arraché</b> les tuiles.</i> → <i>Les tuiles <b>ont été arrachées</b> par le vent.</i></li></ul>', regle: '<ul><li>À la voix passive, le <b>COD devient sujet</b>, le <b>sujet devient complément d’agent</b>.</li><li>Le verbe <i>être</i> prend le <b>temps du verbe actif</b>, puis on ajoute le <b>participe passé</b>, accordé avec le nouveau sujet.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Passer à la voix passive', consigne: 'Récris la phrase à la voix passive, au même temps.', err: 'voix-passive',
@@ -3278,7 +3278,7 @@ NPARC.n4 = {
         ['Dans <i>Ce vélo est neuf.</i>, <i>neuf</i> est…', 'attribut du sujet', 'Relié au sujet par <i>être</i>.', ['épithète', 'attribut du sujet'], 'attribut'],
         ['Dans <i>la porte du garage</i>, <i>du garage</i> est…', 'complément du nom', 'Il complète le nom <i>porte</i>.', ['complément du nom', 'COD'], 'expansion']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les fonctions grammaticales » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les fonctions grammaticales » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Le <b>vieux</b> marin raconte.</i></li><li><i>Le marin, <b>vieil homme bavard</b>, raconte.</i></li><li><i><b>Épuisé</b>, le marin s’endort.</i></li></ul>', regle: '<ul><li>Le groupe <b>apposé</b> est détaché par une virgule ; on peut souvent le <b>déplacer</b> et le <b>supprimer</b>.</li><li>Il apporte une précision sur le nom, comme une parenthèse.</li><li>On peut mettre <b><i>être</i></b> entre les deux : <i>le marin <b>est</b> un vieil homme</i>.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Épithète, apposition ou complément du nom ?', consigne: 'Glisse les étiquettes sur chaque groupe.', labels: ['épithète', 'apposition', 'complément du nom'], err: 'apposition',
@@ -3339,7 +3339,7 @@ NPARC.n4 = {
         ['Quelle liste contient des conjonctions de coordination ?', 'mais, ou, et, or, ni, car', 'Six conjonctions de coordination. Attention : <i>donc</i> n’en fait pas partie, c’est un adverbe (on peut dire <i>Tu pars, donc.</i>).', ['mais, ou, et, or, ni, car', 'à, de, pour, sans, avec'], 'conj-coord'],
         ['Dans <i>Il part sans son sac.</i>, <i>sans</i> est…', 'une préposition', 'Il introduit le GN <i>son sac</i>.', ['une préposition', 'un adverbe'], 'prep-conj']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Natures de mots » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Natures de mots » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i><b>Mon</b> stylo est cassé ; prête-moi <b>le tien</b>.</i></li><li><i><b>Ce</b> film-ci est drôle ; <b>celui-là</b> est triste.</i></li><li><i>Il sort <b>après</b> le repas.</i> · <i>Il sort <b>après qu’</b>il a mangé.</i> · <i>Il sort, <b>car</b> il fait beau.</i></li></ul>', regle: '<ul><li>Le <b>déterminant</b> est devant un nom ; le <b>pronom</b> remplace le GN entier.</li><li>La <b>préposition</b> introduit un groupe nominal ou un infinitif.</li><li>La <b>conjonction de subordination</b> introduit une proposition subordonnée ; la <b>conjonction de coordination</b> relie deux éléments de même niveau.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Remplacer le GN', consigne: 'Récris la phrase en remplaçant le groupe souligné par un pronom possessif ou démonstratif.', err: 'pronoms-demo-poss',
@@ -3400,10 +3400,10 @@ NPARC.n4 = {
         ['<i>Ils ont ___ une pizza.</i> (manger)', 'mangé', 'COD après : pas d’accord.', ['mangé', 'mangés'], 'pp-avoir-sujet'],
         ['<i>des yeux ___</i> (bleu)', 'bleus', 'Adjectif de couleur simple : accord.', ['bleu', 'bleus'], 'pluriel-fem']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Accords du participe passé — 4ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Accords du participe passé — 4ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>J’ai <b>vu</b> tes sœurs.</i></li><li><i>Tes sœurs, je les ai <b>vues</b>.</i></li><li><i>Les sœurs que j’ai <b>vues</b>…</i></li></ul>', regle: '<ul><li>Avec <b><i>avoir</i></b>, la flèche de l’accord part du participe vers le <b>COD</b>.</li><li>Si le COD est placé <b>avant</b> (pronom <i>le, la, les, l’</i>, relatif <i>que</i>, question), on <b>accorde</b>.</li><li>S’il est après ou s’il n’y en a pas, le participe reste au <b>masculin singulier</b>.</li></ul>' },
       manip: [
-        { kind: 'fleche', titre: 'Tracer la flèche de l’accord', consigne: 'Touche le mot qui commande l’accord du participe (ou « Pas d’accord »), puis choisis la forme.',
+        { kind: 'fleche', titre: 'Tracer la flèche de l’accord', consigne: 'Touche le mot qui commande l’accord du participe (ou « Pas d’accord »), puis choisis la forme.',
           items: [
             { g: ['Les chansons', 'qu’', 'il', 'a', '…'], pp: 4, cible: 1, o: ['écrit', 'écrits', 'écrites'], r: 'écrites', x: '<i>qu’</i> reprend <i>les chansons</i> : COD placé avant.', err: 'pp-avoir-cod' },
             { g: ['Ils', 'ont', '…', 'leurs devoirs'], pp: 2, cible: -1, o: ['fini', 'finis'], r: 'fini', x: 'COD placé après : pas d’accord.', err: 'pp-avoir-sujet' },
@@ -3462,7 +3462,7 @@ NPARC.n4 = {
         ['<i>___ partira-t-il ?</i>', 'Quand', 'Le temps : <i>à quel moment</i>.', ['Quand', 'Quant', 'Qu’en'], 'homo-decomp'],
         ['<i>Je ne sais pas ___ il est.</i>', 'où', 'Le lieu.', ['ou', 'où'], 'homo-decomp']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Homophones — série 5 » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Homophones — série 5 » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i><b>Quoiqu’</b>il pleuve, je sors.</i> = <i>Bien qu’il pleuve…</i></li><li><i><b>Quoi qu’</b>il dise, je sors.</i> = <i>Quelle que soit la chose qu’il dise…</i></li><li><i>Il a <b>davantage</b> d’amis.</i> · <i>Cela n’a rien <b>d’avantageux</b>.</i></li></ul>', regle: '<ul><li>On choisit la bonne forme en la <b>remplaçant</b> : <i>bien que</i> pour <i>quoique</i>, <i>plus tard</i> pour <i>plus tôt</i>, <i>plus</i> pour <i>davantage</i>.</li><li>Si le remplacement fonctionne, on a trouvé.</li></ul>' },
       manip: [
         { kind: 'essai', titre: 'Remplacer pour choisir', consigne: 'Essaie les deux remplacements proposés, puis choisis la forme qui convient.', err: 'homo-rares',
@@ -3517,7 +3517,7 @@ NPARC.n4 = {
         ['<i>géo-</i> veut dire…', 'la terre', '<i>géographie</i>.', ['la terre', 'l’eau'], 'etymologie'],
         ['Le <i>t</i> de <i>chat</i> se justifie par…', 'chaton', 'Un dérivé fait entendre la lettre muette.', ['chaton', 'chant'], 'fin-e']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les mots venus du grec et du latin » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les mots venus du grec et du latin » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i><b>ph</b>armacie, <b>ph</b>oque, <b>ph</b>rase</i></li><li><i><b>th</b>éâtre, ma<b>th</b>ématiques, ry<b>th</b>me</i></li><li><i>s<b>y</b>mbole, h<b>y</b>giène, c<b>y</b>gne</i></li><li><i>temps → <b>temp</b>orel ; corps → <b>corp</b>orel</i></li></ul>', regle: '<ul><li>Les lettres <i>ph</i>, <i>th</i>, <i>rh</i>, <i>ch</i> (prononcé [k]) et <i>y</i> signalent souvent un mot d’origine <b>grecque</b>.</li><li>Les <b>lettres muettes</b> s’expliquent souvent par le <b>latin</b> : on les retrouve dans un mot savant de la <b>même famille</b>.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Retrouver la racine', consigne: 'Glisse sur chaque mot le sens de sa racine grecque.', labels: ['lumière', 'voix, son', 'eau', 'écrire'], err: 'ortho-etym',
@@ -3578,7 +3578,7 @@ NPARC.n4 = {
         ['<i>pomme de terre</i> est un mot…', 'composé', 'Plusieurs mots forment un seul nom.', ['dérivé', 'composé'], 'formation'],
         ['<i>chanteur</i> et <i>chanson</i> sont de la même…', 'famille', 'Même radical <i>chant-</i>.', ['famille', 'classe'], 'formation']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « La formation des mots » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « La formation des mots » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>fort</i> (adjectif) → <i>fortement</i> (adverbe) → <i>fortifier</i> (verbe) → <i>la force</i> (nom)</li><li><i>un sandwich, un yaourt, un balcon, un chocolat</i></li><li><i>un émoji, un texto, divulgâcher</i></li></ul>', regle: '<ul><li>La <b>dérivation</b> permet de <b>changer la classe</b> d’un mot.</li><li>Le français a <b>emprunté</b> des mots à d’autres langues (anglais, arabe, italien, turc, nahuatl…).</li><li>Il en crée sans cesse de nouveaux : les <b>néologismes</b>.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Changer de classe', consigne: 'Glisse sur chaque mot dérivé sa classe grammaticale.', labels: ['nom', 'verbe', 'adjectif', 'adverbe'], err: 'formation',
@@ -3636,7 +3636,7 @@ NPARC.n4 = {
         ['<i>avocat</i> (fruit) et <i>avocat</i> (métier) sont…', 'des homonymes', 'Même forme, sens différents.', ['des synonymes', 'des homonymes'], 'homonymes'],
         ['<i>outil</i> est un mot plus général que…', 'marteau', 'Un marteau est un outil.', ['marteau', 'objet'], 'hyper']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Relations entre les mots » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Relations entre les mots » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Il est <b>fatigué</b>. Il est <b>épuisé</b>. Il est <b>exténué</b>.</i></li><li><i>Le volcan entre en <b>éruption</b>.</i> · <i>Les fans font <b>irruption</b> sur scène.</i></li></ul>', regle: '<ul><li>Choisir le mot juste, c’est choisir sa <b>force</b> (intensité) et sa <b>précision</b> (généralité).</li><li>Les <b>paronymes</b> sont des mots presque identiques à l’oral ou à l’écrit, mais de <b>sens différent</b> : on les confond facilement.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Ranger par intensité', consigne: 'Glisse les étiquettes du plus faible (1) au plus fort (4).', labels: ['1', '2', '3', '4'], err: 'intensite',
@@ -3697,7 +3697,7 @@ NPARC.n4 = {
         ['<i>le boulot</i> :', 'familier', 'Courant : <i>le travail</i>.', ['familier', 'courant', 'soutenu'], 'niveaux-langue'],
         ['<i>La lune nous sourit.</i> C’est…', 'une personnification', 'La lune agit comme une personne.', ['une personnification', 'une comparaison'], 'figures']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Figures de style » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Figures de style » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Je t’ai dit cent fois de ranger !</i></li><li><i>Ce n’est pas très malin.</i></li><li><i>Il est parti pour un monde meilleur.</i></li><li><i>Faire la file</i> (Belgique) · <i>faire la queue</i> (France)</li></ul>', regle: '<ul><li>L’<b>hyperbole</b> exagère, la <b>litote</b> dit moins pour suggérer plus, l’<b>euphémisme</b> adoucit une réalité pénible.</li><li>La langue <b>varie</b> selon les lieux, les époques et les situations : aucune façon de dire n’est fautive en soi, elle est <b>adaptée ou non</b>.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Changer de niveau de langue', consigne: 'Récris la phrase en langue courante.', err: 'niveaux-langue',
@@ -3733,7 +3733,7 @@ NPARC.n4 = {
 ;
 /* Parcours 3ᵉ — lot 3 de la refonte (23/11/2026). Écrit pour le Laboratoire de la langue (M. Lesage, enseignant de français), licence CC BY-NC-SA 4.0.
    Ordre des étapes : laboratoire/referentiel/parcours.txt. Notions : referentiel/notions.txt. Format : voir parcours2.js.
-   Chaque étape a deux volets pour les classes hétérogènes : « Je reprends les bases » et « Défi ». */
+   Chaque étape a deux volets pour les classes hétérogènes : « Je reprends les bases » et « Défi ». */
 window.NPARC = window.NPARC || {};
 NPARC.n3 = {
   titre: 'Parcours 3ᵉ',
@@ -3810,7 +3810,7 @@ NPARC.n3 = {
         ['<i>Je parle à mes amis.</i> → <i>Je ___ parle.</i>', 'leur', 'COI de personnes : <i>leur</i>.', ['les', 'leur', 'lui'], 'pronom-compl'],
         ['<i>Il regarde la mer.</i> <i>la mer</i> est…', 'COD', 'Regarde quoi ? sans préposition.', ['COD', 'COI', 'CC de lieu'], 'cod-coi']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les fonctions grammaticales » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les fonctions grammaticales » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Ce plat est <b>délicieux</b>.</i></li><li><i>Je trouve ce plat <b>délicieux</b>.</i> → <i>Je <b>le</b> trouve délicieux.</i></li><li><i>J’ai gouté un plat <b>délicieux</b>.</i> → <i>Je <b>l’</b>ai gouté.</i></li></ul>', regle: '<ul><li>L’<b>attribut du COD</b> reste quand on remplace le COD par un pronom ; l’<b>épithète</b> disparait avec lui.</li><li>On le vérifie en écrivant <b><i>COD + être + attribut</i></b> : <i>ce plat est délicieux</i>.</li><li>Verbes fréquents : <i>trouver, juger, rendre, croire, nommer, élire, appeler, considérer comme, traiter de</i>.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'COD + être + attribut', consigne: 'Récris la phrase avec <i>que</i> + COD + <i>être</i> + attribut, quand c’est possible.', err: 'attribut-cod',
@@ -3869,7 +3869,7 @@ NPARC.n3 = {
         ['<i>Pour réussir, il travaille.</i> Le CC exprime…', 'le but', 'Dans quel but ?', ['la cause', 'le but'], 'cc-type'],
         ['<i>Il a tant ri qu’il pleure.</i> La subordonnée exprime…', 'la conséquence', '<i>tant… que</i>.', ['la cause', 'la conséquence'], 'cc-type']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les connecteurs logiques » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les connecteurs logiques » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i><b>Malgré le froid</b>, il se baigne.</i> = <i><b>Bien qu’il fasse froid</b>, il se baigne.</i></li><li><i><b>En cas de pluie</b>, le match sera reporté.</i> = <i><b>S’il pleut</b>, le match sera reporté.</i></li><li><i>Il chante <b>comme un rossignol</b>.</i></li></ul>', regle: '<ul><li>Un même sens peut être exprimé par un <b>groupe nominal</b>, un <b>infinitif</b>, un <b>gérondif</b> ou une <b>subordonnée</b>.</li><li>Pour trouver le sens, on <b>reformule</b> : <i>bien que</i> pour la <b>concession</b>, <i>si</i> pour la <b>condition</b>, <i>comme</i> pour la <b>comparaison</b>.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Le sens des CC', consigne: 'Glisse les étiquettes sur chaque complément circonstanciel.', labels: ['concession', 'condition', 'comparaison', 'cause'], err: 'cc-type',
@@ -3929,7 +3929,7 @@ NPARC.n3 = {
         ['<i>Il demande où tu vas.</i> La subordonnée est…', 'interrogative indirecte', 'Une question rapportée.', ['relative', 'interrogative indirecte'], 'interro-indirecte'],
         ['Combien de propositions dans <i>Je lis pendant qu’il dort.</i> ?', '2', 'Deux verbes conjugués.', ['1', '2'], 'propositions']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Analyser les propositions » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Analyser les propositions » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>J’entends <b>que les oiseaux chantent</b>.</i> · <i>J’entends <b>les oiseaux chanter</b>.</i></li><li><i><b>Quand le soleil fut couché</b>, nous rentrâmes.</i> · <i><b>Le soleil couché</b>, nous rentrâmes.</i></li></ul>', regle: '<ul><li>La <b>subordonnée infinitive</b> (<i>les oiseaux chanter</i>) et la <b>participiale</b> (<i>le soleil couché</i>) ont un <b>verbe non conjugué</b>.</li><li>Elles ont un <b>sujet propre</b>, différent de celui de la principale.</li><li>On peut les remplacer par une <b>subordonnée conjonctive</b>.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Fonction de la subordonnée', consigne: 'Glisse sur chaque subordonnée sa fonction.', labels: ['COD', 'CC', 'complément de l’antécédent', 'sujet'], err: 'fonction-sub',
@@ -3988,7 +3988,7 @@ NPARC.n3 = {
         ['<i>Le voleur serait en fuite.</i> Le conditionnel exprime…', 'une information non vérifiée', 'Le journaliste ne garantit pas le fait.', ['une information non vérifiée', 'un futur'], 'emplois-modes'],
         ['Dans une lettre, <i>maintenant</i> renvoie au moment…', 'où l’on écrit', 'Indicateur lié à l’énonciation.', ['où l’on écrit', 'du récit'], 'enonciation']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Le discours rapporté » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Le discours rapporté » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Il pensa : « <b>Je</b> partirai <b>demain</b> ! »</i></li><li><i>Il pensa qu’<b>il</b> partirait <b>le lendemain</b>.</i></li><li><i>Il regarda le ciel. <b>Il</b> partirait <b>demain</b> !</i></li></ul>', regle: '<ul><li>Le <b>discours indirect libre</b> garde la <b>personne et les temps du récit</b> (comme l’indirect).</li><li>Il garde aussi les <b>exclamations, les questions et les indicateurs</b> du personnage (comme le direct), <b>sans verbe introducteur</b>.</li><li>Il fait entendre la <b>voix intérieure</b> du personnage.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Direct, indirect ou indirect libre ?', consigne: 'Glisse les étiquettes sur chaque passage.', labels: ['direct', 'indirect', 'indirect libre'], err: 'dil',
@@ -4047,7 +4047,7 @@ NPARC.n3 = {
         ['<i>que nous ayons fini</i> est au…', 'subjonctif passé', 'Auxiliaire au subjonctif + participe.', ['subjonctif passé', 'passé composé'], 'subj-forme'],
         ['<i>en lisant</i> est…', 'un gérondif', '<i>en</i> + participe présent.', ['un participe', 'un gérondif'], 'modes-impersonnels']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Conjugaison des modes » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Conjugaison des modes » dans les Entrainements.',
       observer: { obs: '<p>Compare, dans un texte littéraire.</p><ul><li><i>Il <b>fut</b> heureux.</i> (passé simple) · <i>Il fallait qu’il <b>fût</b> heureux.</i> (subjonctif imparfait)</li><li><i>Il <b>chanta</b>.</i> · <i>Je voulais qu’il <b>chantât</b>.</i></li><li><i>Il <b>eut</b> fini.</i> (passé antérieur) · <i>Il <b>eût</b> fallu partir.</i> (subjonctif plus-que-parfait)</li></ul>', regle: '<ul><li>Le <b>subjonctif imparfait</b> se forme sur le <b>passé simple</b>.</li><li>On reconnait la 3ᵉ personne du singulier à son <b>accent circonflexe</b> (<i>fût, eût, chantât, vînt</i>) et les autres personnes à <b><i>-ss-</i></b> (<i>que nous chantassions</i>).</li><li>Il appartient à la langue <b>soutenue et littéraire</b> ; on le remplace aujourd’hui par le subjonctif présent.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Mode et temps', consigne: 'Glisse les étiquettes sur chaque forme verbale.', labels: ['indicatif passé simple', 'subjonctif imparfait', 'conditionnel présent', 'subjonctif présent'], err: 'subj-imparfait',
@@ -4107,7 +4107,7 @@ NPARC.n3 = {
         ['<i>Il a fini.</i> L’action est…', 'accomplie', 'Temps composé : action terminée.', ['accomplie', 'non accomplie'], 'aspect'],
         ['<i>Il dormait quand on sonna.</i> <i>dormait</i> est…', 'l’arrière-plan', 'Imparfait : action longue en arrière-plan.', ['le premier plan', 'l’arrière-plan'], 'ps-imparfait']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Temps et valeurs » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Temps et valeurs » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Il est parti <b>parce qu’</b>il <b>était</b> fatigué.</i> · <i>Il est parti <b>bien qu’</b>il <b>soit</b> en forme.</i></li><li><i>Il <b>nageait</b> dans le lac.</i> · <i>Il <b>nagea</b> jusqu’à l’ile.</i></li></ul>', regle: '<ul><li>Les conjonctions qui présentent un fait comme <b>réel</b> (cause, temps) sont suivies de l’<b>indicatif</b>.</li><li>Celles qui présentent un fait comme <b>envisagé</b> (but, concession, condition, crainte, antériorité) sont suivies du <b>subjonctif</b>.</li><li>L’<b>aspect</b> dit si l’action est vue avec ses limites (<b>bornée</b>) ou dans son déroulement (<b>non bornée</b>).</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Indicatif ou subjonctif ?', consigne: 'Glisse sur chaque conjonction le mode qui la suit.', labels: ['indicatif', 'subjonctif'], err: 'emplois-modes',
@@ -4168,7 +4168,7 @@ NPARC.n3 = {
         ['<i>Je finirai</i> ou <i>je finirais</i> : lequel est au conditionnel ?', 'je finirais', '<i>-ais</i>.', ['je finirai', 'je finirais'], 'cond-futur'],
         ['Au discours indirect au passé, le présent devient…', 'l’imparfait', 'Concordance des temps.', ['l’imparfait', 'le futur'], 'discours-indirect']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Réécritures » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Réécritures » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Un chauffard a renversé un piéton.</i></li><li><i>Un piéton a été renversé par un chauffard.</i></li><li><i>Un piéton a été renversé.</i></li></ul>', regle: '<ul><li>La <b>voix passive</b> met le <b>patient</b> (celui qui subit) au premier plan, en tête de phrase.</li><li>Elle permet de <b>taire l’agent</b> : parce qu’on ne le connait pas, qu’il est évident, ou qu’on veut le laisser dans l’ombre.</li><li>Dans un récit, elle peut aussi montrer un personnage <b>impuissant</b>.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Réécriture : changer le temps', consigne: 'Réécris au passé (imparfait et passé simple, ou conditionnel pour le futur dans le passé).', err: 'reecriture',
@@ -4227,7 +4227,7 @@ NPARC.n3 = {
         ['Dans <i>Quel livre lis-tu ?</i>, <i>Quel</i> est…', 'un déterminant interrogatif', 'Il est devant le nom <i>livre</i>.', ['un déterminant interrogatif', 'un pronom interrogatif'], 'determinant'],
         ['<i>Le garçon qui chante</i> : <i>qui</i> est…', 'un pronom relatif', 'Il a un antécédent : <i>le garçon</i>.', ['un pronom relatif', 'un pronom interrogatif'], 'relative']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Natures de mots » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Natures de mots » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i><b>Plusieurs</b> élèves sont partis.</i> · <i><b>Plusieurs</b> sont partis.</i></li><li><i><b>Aucun</b> bruit ne venait.</i> · <i><b>Aucun</b> ne venait.</i></li><li><i><b>Quel</b> livre veux-tu ?</i> · <i><b>Lequel</b> veux-tu ?</i></li></ul>', regle: '<ul><li>Beaucoup de mots sont tantôt <b>déterminants</b> (devant un nom), tantôt <b>pronoms</b> (seuls, à la place d’un GN).</li><li>Pour savoir, je regarde s’il y a un <b>nom juste après</b>.</li><li>Le pronom interrogatif <i>lequel</i> s’accorde avec le nom qu’il remplace.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Remplacer le GN', consigne: 'Récris la phrase en remplaçant le GN souligné par un pronom indéfini.', err: 'pronoms-indef-inter',
@@ -4286,10 +4286,10 @@ NPARC.n3 = {
         ['<i>Ces lettres, je les ai ___.</i> (lire)', 'lues', '<i>les</i> = ces lettres.', ['lu', 'lues'], 'pp-avoir-cod'],
         ['<i>Elles sont ___.</i> (venir)', 'venues', 'Avec <i>être</i>, accord avec le sujet.', ['venu', 'venues'], 'pp-etre']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Accords du participe passé » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Accords du participe passé » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>J’ai <b>visité</b> ces villes.</i></li><li><i>Les villes <b>que</b> j’ai <b>visitées</b>…</i></li><li><i>Les heures <b>que</b> j’ai <b>dormi</b>…</i></li></ul>', regle: '<ul><li>On accorde seulement si <i>que</i> est vraiment le <b>COD</b> du participe.</li><li>Pour le vérifier, je remplace <i>que</i> par son antécédent, puis par <i>les</i> : <i>J’ai visité <b>les villes</b></i> → <i>Je <b>les</b> ai visitées</i>. Ça marche : c’est un <b>COD</b>, j’accorde.</li><li>Avec <i>dormir</i>, on ne peut pas dire <i>Je les ai dormies</i>. On dit <i>J’ai dormi <b>pendant</b> des heures</i> : c’est un <b>complément de durée</b>, pas d’accord.</li></ul>' },
       manip: [
-        { kind: 'fleche', titre: 'Remonter à l’antécédent', consigne: 'Touche le mot qui commande l’accord du participe (ou « Pas d’accord »), puis choisis la forme.',
+        { kind: 'fleche', titre: 'Remonter à l’antécédent', consigne: 'Touche le mot qui commande l’accord du participe (ou « Pas d’accord »), puis choisis la forme.',
           items: [
             { g: ['Les fleurs', 'que', 'tu', 'as', '…'], pp: 4, cible: 0, o: ['cueilli', 'cueillis', 'cueillies'], r: 'cueillies', x: '<i>que</i> reprend <i>les fleurs</i>.', err: 'pp-relatif' },
             { g: ['Les heures', 'qu’', 'il', 'a', '…'], pp: 4, cible: -1, o: ['dormi', 'dormies'], r: 'dormi', x: '<i>dormir</i> n’a pas de COD : <i>qu’</i> est complément de durée. Pas d’accord.', err: 'pp-relatif' },
@@ -4348,7 +4348,7 @@ NPARC.n3 = {
         ['Dans <i>Paris, capitale de la France,</i>, <i>capitale de la France</i> est…', 'apposé', 'Même réalité que Paris.', ['épithète', 'apposé'], 'apposition'],
         ['<i>des jupes ___</i> (court)', 'courtes', 'Adjectif épithète accordé.', ['court', 'courtes'], 'gn-accord']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Où est l’erreur ? Expert » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Où est l’erreur ? Expert » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>C’est <b>moi</b> qui <b>suis</b> en retard.</i> · <i>C’est <b>lui</b> qui <b>est</b> en retard.</i></li><li><i><b>Déçus</b>, les joueurs rentrèrent.</i> · <i><b>Déçues</b>, les joueuses rentrèrent.</i></li></ul>', regle: '<ul><li>Le verbe de la relative s’accorde avec le pronom <i>qui</i>, donc avec son <b>antécédent</b>.</li><li>L’<b>apposition</b> s’accorde en genre et en nombre avec le <b>nom ou le pronom</b> qu’elle complète, même si elle en est éloignée.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Changer l’antécédent', consigne: 'Récris la phrase avec l’antécédent donné.', err: 'accord-sv',
@@ -4409,7 +4409,7 @@ NPARC.n3 = {
         ['<i>Viens cinq minutes ___.</i>', 'plus tôt', '≠ plus tard.', ['plutôt', 'plus tôt'], 'homo-rares'],
         ['<i>Il a ___ partir.</i>', 'dû', 'Participe de <i>devoir</i>.', ['du', 'dû'], 'homo-rares']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Homophones — série 5 » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Homophones — série 5 » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i><b>quelques</b> livres</i> (déterminant) · <i><b>quelque</b> cent livres</i> (adverbe : environ) · <i><b>quelque</b> grands qu’ils soient</i> (adverbe : si)</li><li><i><b>Quels que</b> soient tes livres…</i> (<i>quel</i> + <i>que</i>, devant <i>être</i>)</li></ul>', regle: '<ul><li><i>quelque</i> s’accorde quand il est <b>déterminant</b> devant un nom.</li><li>Il est <b>invariable</b> quand il signifie <i>environ</i> (devant un nombre) ou <i>si</i> (devant un adjectif).</li><li>Devant le verbe <i>être</i>, on écrit <b><i>quel que</i> en deux mots</b>, et <i>quel</i> s’accorde avec le sujet.</li></ul>' },
       manip: [
         { kind: 'essai', titre: 'Remplacer pour choisir', consigne: 'Essaie les deux remplacements, puis choisis la forme qui convient.', err: 'homo-rares',
@@ -4464,7 +4464,7 @@ NPARC.n3 = {
         ['Le <i>p</i> de <i>temps</i> se justifie par…', 'temporel', 'Mot savant de la même famille.', ['temporel', 'tempête'], 'ortho-etym'],
         ['<i>Les fleurs que j’ai ___</i> (cueillir)', 'cueillies', 'COD placé avant.', ['cueilli', 'cueillies'], 'pp-avoir-cod']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Dictées » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Dictées » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>a<b>pp</b>orter, a<b>tt</b>endre, a<b>cc</b>ourir</i> · mais <i>a<b>p</b>ercevoir</i></li><li><i>je c<b>è</b>de</i> · <i>un év<b>è</b>nement</i> · <i>il c<b>è</b>dera</i></li><li><i>ognon</i> ou <i>oignon</i> · <i>nénufar</i> ou <i>nénuphar</i></li></ul>', regle: '<ul><li>Les <b>rectifications de 1990</b> ont rendu l’orthographe plus régulière : accent grave devant une syllabe muette (<i>évènement, il cèdera</i>), pas d’accent circonflexe sur <i>i</i> et <i>u</i> (<i>connaitre, gout</i>), traits d’union dans les nombres, pluriel régulier des mots composés.</li><li><b>Les deux graphies sont admises</b> : à la dictée du brevet, aucune n’est comptée fausse.</li></ul>' },
       manip: [
         { kind: 'choice', titre: 'Retrouver la famille', consigne: 'Cherche un mot de la même famille pour choisir la bonne graphie.', err: 'ortho-etym',
@@ -4525,7 +4525,7 @@ NPARC.n3 = {
         ['Le mot <i>algèbre</i> vient…', 'de l’arabe', '<i>al-jabr</i>.', ['de l’arabe', 'du grec'], 'emprunts'],
         ['<i>géo-</i> veut dire…', 'la terre', '<i>géographie</i>.', ['la terre', 'le ciel'], 'etymologie']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Vocabulaire latin — 3ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Vocabulaire latin — 3ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i><b>bien</b>veillant / <b>mal</b>veillant</i> (latin <i>bene, male</i>)</li><li><i><b>philo</b>sophe / <b>anthropo</b>logie / <b>phil</b>anthrope</i> (grec)</li><li><i>sieste</i> (espagnol), <i>concert</i> (italien), <i>hamster</i> (allemand), <i>sucre</i> (arabe), <i>week-end</i> (anglais)</li></ul>', regle: '<ul><li>Les <b>racines</b> se combinent comme des briques : en connaissant une vingtaine de racines, on comprend des centaines de mots savants.</li><li>Les <b>emprunts</b> racontent l’histoire : l’<b>italien</b> à la Renaissance (art, banque), l’<b>arabe</b> au Moyen Âge (sciences), l’<b>anglais</b> aujourd’hui (sport, technique).</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Le sens des racines', consigne: 'Glisse sur chaque mot le sens d’une de ses racines.', labels: ['ami, aimer', 'être humain', 'tuer', 'pouvoir'], err: 'etymologie',
@@ -4583,7 +4583,7 @@ NPARC.n3 = {
         ['<i>Il pleut des cordes.</i> est…', 'une expression', 'Il pleut très fort.', ['une expression', 'un fait réel'], 'expressions'],
         ['Un synonyme de <i>rapide</i> :', 'véloce', 'Sens proche.', ['véloce', 'lent'], 'vocabulaire']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Sens propre et sens figuré » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Sens propre et sens figuré » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Le lion <b>dévore</b> la gazelle.</i> · <i>Elle <b>dévore</b> les romans.</i></li><li><i>Une <b>tempête</b> sur la mer.</i> · <i>Une <b>tempête</b> d’applaudissements.</i></li><li><i>Couter les yeux de la tête.</i></li></ul>', regle: '<ul><li>Pour savoir si un mot est au sens <b>propre</b> ou <b>figuré</b>, on change le <b>contexte</b> : si le sens concret n’est plus possible, c’est le figuré.</li><li>Une <b>expression figée</b> ne se comprend pas mot à mot : on l’explique par une autre formule, puis on la réemploie.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Propre ou figuré ?', consigne: 'Glisse les étiquettes sur chaque emploi du mot.', labels: ['sens propre', 'sens figuré'], err: 'sens-figure',
@@ -4643,7 +4643,7 @@ NPARC.n3 = {
         ['<i>Ce n’est pas bête.</i> (c’est intelligent) est…', 'une litote', 'Dire moins pour suggérer plus.', ['une hyperbole', 'une litote'], 'figures'],
         ['<i>Septante</i>, en Belgique, veut dire…', '70', 'Variation selon les lieux.', ['70', '700'], 'variation']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Figures de style » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Figures de style » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Je suis crevé.</i> · <i>Je suis fatigué.</i> · <i>Je suis harassé.</i></li><li><i>Il y avait <b>mille</b> bruits, <b>mille</b> cris, <b>mille</b> voix.</i></li><li><i>Le jour et la nuit</i> · <i>une douce violence</i></li></ul>', regle: '<ul><li>Au brevet, une analyse complète tient en trois temps : <b>repérer</b> la figure (citer les mots), la <b>nommer</b>, puis dire son <b>effet</b> sur le lecteur (insister, opposer, émouvoir, faire sourire…).</li><li>Le <b>niveau de langue</b> s’analyse de la même façon : relever des mots, nommer le niveau, dire ce qu’il apprend sur le personnage ou la situation.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Nommer la figure', consigne: 'Glisse les étiquettes sur chaque citation.', labels: ['antithèse', 'oxymore', 'anaphore', 'gradation'], err: 'figures',
@@ -4678,7 +4678,7 @@ NPARC.n3 = {
 ;
 /* Parcours FLE · FLS — lot 4 de la refonte (23/11/2026). Écrit pour le Laboratoire de la langue (M. Lesage, enseignant de français), licence CC BY-NC-SA 4.0.
    Trois étapes du CECRL (A1, A2, B1), chacune ancrée dans des situations de communication de la vie au collège.
-   Format : voir parcours2.js (module.etape groupe les modules par étape). Volets « Je reprends les bases » et « Défi » sur chaque étape. */
+   Format : voir parcours2.js (module.etape groupe les modules par étape). Volets « Je reprends les bases » et « Défi » sur chaque étape. */
 window.NPARC = window.NPARC || {};
 NPARC.nfle = {
   titre: 'Parcours FLE · FLS',
@@ -4698,14 +4698,14 @@ NPARC.nfle = {
     { n: 'V06', q: 'Hier, <i>___ mangé une pizza.</i>', r: 'j’ai', o: ['j’ai', 'je suis'], x: 'Passé composé avec <i>avoir</i> : <i>j’ai mangé</i>.', err: 'aux-choix' },
     { n: 'G14', q: 'Hier, <i>elle est ___ au cinéma.</i>', r: 'allée', o: ['allé', 'allée', 'aller'], x: 'Avec <i>être</i>, on accorde : <i>elle est allée</i>.', err: 'pp-etre' },
     { n: 'V04', q: 'Demain, <i>tu ___ voir ton cousin.</i>', r: 'vas', o: ['vas', 'es', 'as'], x: 'Futur proche : <i>aller</i> + infinitif.', err: 'futur-proche' },
-    { n: 'V08', q: 'Le professeur dit aux élèves : <i>« ___ vos cahiers ! »</i>', r: 'Ouvrez', o: ['Ouvrez', 'Vous ouvrez', 'Ouvrir'], x: 'Impératif : pas de sujet.', err: 'imperatif-forme' },
+    { n: 'V08', q: 'Le professeur dit aux élèves : <i>« ___ vos cahiers ! »</i>', r: 'Ouvrez', o: ['Ouvrez', 'Vous ouvrez', 'Ouvrir'], x: 'Impératif : pas de sujet.', err: 'imperatif-forme' },
     { n: 'G07', q: '<i>Je regarde la télé.</i> → <i>Je ___ regarde.</i>', r: 'la', o: ['le', 'la', 'lui'], x: '<i>la télé</i> devient <i>la</i>.', err: 'pronom-compl' },
     { n: 'H01', q: '<i>Il ___ un frère.</i>', r: 'a', o: ['a', 'à'], x: 'Verbe <i>avoir</i> : on peut dire <i>avait</i>.', err: 'homo-a' },
     { n: 'L05', q: 'Le contraire de <i>grand</i> :', r: 'petit', o: ['gros', 'petit', 'haut'], x: '<i>grand</i> / <i>petit</i> : antonymes.', err: 'vocabulaire' },
     { n: 'P17', q: '<i>J’ai un ami ___ parle arabe.</i>', r: 'qui', o: ['qui', 'que', 'où'], x: '<i>qui</i> : c’est l’ami qui parle.', err: 'relative' },
     { n: 'P30', q: '<i>Je reste à la maison ___ je suis malade.</i>', r: 'parce que', o: ['mais', 'parce que', 'donc'], x: 'La cause : <i>parce que</i>.', err: 'connecteurs' },
     { n: 'V09', q: 'Pour être poli : <i>Je ___ un verre d’eau, s’il vous plait.</i>', r: 'voudrais', o: ['veux', 'voudrais', 'voudrai'], x: 'Le conditionnel est plus poli.', err: 'cond-forme' },
-    { n: 'P27', q: '<i>Le professeur dit : « Rangez vos affaires. »</i> → <i>Le professeur nous dit ___ nos affaires.</i>', r: 'de ranger', o: ['de ranger', 'rangez', 'que rangez'], x: 'Un ordre rapporté : <i>de</i> + infinitif.', err: 'discours-indirect' },
+    { n: 'P27', q: '<i>Le professeur dit : « Rangez vos affaires. »</i> → <i>Le professeur nous dit ___ nos affaires.</i>', r: 'de ranger', o: ['de ranger', 'rangez', 'que rangez'], x: 'Un ordre rapporté : <i>de</i> + infinitif.', err: 'discours-indirect' },
     { n: 'L11', q: '<i>Il pleut des cordes</i> veut dire :', r: 'il pleut très fort', o: ['il pleut très fort', 'il tombe des cordes'], x: 'Une expression : on ne la comprend pas mot à mot.', err: 'expressions' }
   ],
   sortie: [
@@ -4756,7 +4756,7 @@ NPARC.nfle = {
         ['Quel est le verbe dans <i>Je parle français.</i> ?', 'parle', 'On peut dire <i>je parlais</i> : c’est le verbe.', ['Je', 'parle', 'français'], 'verbe-repere'],
         ['<i>Comment tu t’appelles ?</i> se termine par…', 'un point d’interrogation', 'C’est une question.', ['un point', 'un point d’interrogation'], 'types-phrase']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, demande de l’aide au professeur ou ouvre les flashcards « La phrase — 6ᵉ ».',
+      rappelVers: 'Si tu as fait une erreur sur une question, demande de l’aide au professeur ou ouvre les flashcards « La phrase — 6ᵉ ».',
       observer: { obs: '<p>Écoute et compare.</p><ul><li><i>Tu as un stylo<b>.</b></i></li><li><i>Tu as un stylo<b> ?</b></i> · <i><b>Est-ce que</b> tu as un stylo ?</i> · <i>As-tu un stylo ?</i></li><li><i>Prends un stylo<b> !</b></i></li></ul>', regle: '<ul><li>Il y a trois façons de poser la même question : avec l’<b>intonation</b> (la voix monte), avec <b><i>est-ce que</i></b>, ou en <b>inversant le sujet et le verbe</b>.</li><li>Pour un ordre, on <b>enlève le sujet</b> : c’est l’<b>impératif</b>.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Transformer en question', consigne: 'Écris la question avec <i>est-ce que</i>.', err: 'types-phrase',
@@ -4815,7 +4815,7 @@ NPARC.nfle = {
         ['<i>Tu as faim ?</i> — Réponse négative :', 'Non, je n’ai pas faim.', '<i>ne… pas</i> autour de <i>ai</i>.', ['Oui, j’ai faim.', 'Non, je n’ai pas faim.'], 'negation'],
         ['Devant une voyelle, <i>ne</i> devient…', 'n’', '<i>Je n’aime pas.</i>', ['n’', 'ne pas'], 'liaison-elision']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « La phrase — 6ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « La phrase — 6ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>J’aime le chocolat.</i> → <i>Je <b>n’</b>aime <b>pas</b> le chocolat.</i></li><li><i>J’ai un chat.</i> → <i>Je <b>n’</b>ai <b>pas de</b> chat.</i></li><li><i>Je mange encore.</i> → <i>Je <b>ne</b> mange <b>plus</b>.</i></li></ul>', regle: '<ul><li>La négation a <b>deux parties</b> : <i>ne</i> avant le verbe, <i>pas</i> (ou <i>plus, jamais, rien, personne</i>) après.</li><li>À l’oral, on oublie souvent le <i>ne</i> (<i>J’aime pas</i>) ; à l’écrit, il faut <b>toujours l’écrire</b>.</li></ul>' },
       manip: [
         { kind: 'cadre', cadre: ['ne', 'pas'], titre: 'Encadrer le verbe par ne… pas', consigne: 'Touche le verbe : la phrase s’affiche avec <b>ne… pas</b> autour. Garde la phrase correcte.', err: 'negation',
@@ -4876,7 +4876,7 @@ NPARC.nfle = {
         ['<i>il</i> et <i>elle</i> remplacent…', 'une personne', 'Une seule personne : <i>il, elle</i>.', ['une personne', 'plusieurs personnes'], 'sujet-repere'],
         ['<i>nous</i> veut dire…', 'moi et d’autres personnes', '<i>nous</i> = moi + toi, ou moi + eux.', ['moi et d’autres personnes', 'toi seulement'], 'sujet-repere']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Conjugaisons — 6ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Conjugaisons — 6ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Regarde les terminaisons du verbe <i>parler</i>.</p><ul><li><i>je parl<b>e</b>, tu parl<b>es</b>, il parl<b>e</b></i></li><li><i>nous parl<b>ons</b>, vous parl<b>ez</b>, ils parl<b>ent</b></i></li></ul>', regle: '<ul><li>Les verbes en <b>-er</b> (<i>parler, aimer, jouer, manger</i>) ont tous les mêmes terminaisons : <b>-e, -es, -e, -ons, -ez, -ent</b>.</li><li>Attention : <i>-es</i> et <i>-ent</i> <b>ne s’entendent pas</b>. <i>il parle</i> et <i>ils parlent</i> se prononcent pareil.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Radical et terminaison', consigne: 'Glisse les étiquettes sur chaque morceau du verbe.', labels: ['sujet', 'radical', 'terminaison'], err: 'present-forme',
@@ -4937,7 +4937,7 @@ NPARC.nfle = {
         ['<i>les livres</i> est…', 'pluriel', 'Plusieurs livres.', ['singulier', 'pluriel'], 'pluriel-fem'],
         ['Le pluriel de <i>une fleur</i> :', 'des fleurs', '<i>des</i> + <i>-s</i>.', ['des fleur', 'des fleurs'], 'pluriel-fem']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Genre des noms » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Genre des noms » dans les Entrainements.',
       observer: { obs: '<p>À la cantine, compare.</p><ul><li><i>J’aime <b>le</b> pain.</i> (le pain en général)</li><li><i>Je mange <b>du</b> pain.</i> (un peu de pain)</li><li><i>Je mange <b>un</b> croissant.</i> (un croissant, on peut compter)</li></ul>', regle: '<ul><li>Avec ce qu’on <b>ne peut pas compter</b> (<i>pain, eau, riz, confiture</i>), on emploie l’<b>article partitif</b> : <i>du, de la, de l’</i>.</li><li>Avec ce qu’on <b>compte</b>, <i>un, une, des</i>.</li><li>Après <i>aimer, adorer, détester</i>, on emploie <b><i>le, la, les</i></b>.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Masculin ou féminin ?', consigne: 'Glisse les étiquettes sur chaque nom.', labels: ['masculin', 'féminin'], err: 'genre-nom',
@@ -4997,7 +4997,7 @@ NPARC.nfle = {
         ['<i>Ils ___ contents.</i>', 'sont', '<i>être</i> : <i>ils sont</i>.', ['est', 'sont'], 'present-forme'],
         ['Le pluriel de <i>un cheval</i> :', 'des chevaux', '<i>-al</i> → <i>-aux</i>.', ['des chevals', 'des chevaux'], 'pluriel-fem']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Pluriels et féminins » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Pluriels et féminins » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Mon ami est grand<b></b>. Mon amie est grand<b>e</b>.</i></li><li><i>Mes amis sont grand<b>s</b>. Mes amies sont grand<b>es</b>.</i></li></ul>', regle: '<ul><li>Le <b>nom commande</b>.</li><li>L’adjectif et le verbe <b>s’accordent</b> avec lui : ils prennent son <b>genre</b> et son <b>nombre</b>.</li><li>Souvent, on n’entend pas la différence : il faut penser à écrire les <b>lettres muettes</b>.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Changer le nom', consigne: 'Récris le groupe avec le nouveau nom : l’adjectif change.', err: 'gn-accord',
@@ -5058,7 +5058,7 @@ NPARC.nfle = {
         ['<i>l’</i> remplace…', 'le ou la', '<i>l’école</i> (la), <i>l’ami</i> (le).', ['le ou la', 'les'], 'article'],
         ['<i>J’ai</i> =', 'je + ai', 'Élision de <i>je</i>.', ['je + ai', 'j + ai'], 'liaison-elision']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les liaisons » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les liaisons » dans les Entrainements.',
       observer: { obs: '<p>Lis à voix haute.</p><ul><li><i><b>l’</b>école, <b>j’</b>aime, <b>n’</b>oublie pas, <b>qu’</b>il, <b>d’</b>accord</i></li><li><i>les_enfants, nous_avons, un_ami</i> : on entend [z] ou [n].</li><li><i>le / hibou</i> : pas de liaison.</li></ul>', regle: '<ul><li>L’<b>élision</b> se voit à l’écrit : on remplace une voyelle par une <b>apostrophe</b> (<i>le, la, je, me, te, se, ne, de, que</i>).</li><li>La <b>liaison</b> s’entend à l’oral seulement : une consonne muette se prononce devant une voyelle (<i>les_amis</i>).</li></ul>' },
       manip: [
         { kind: 'choice', titre: 'Avec ou sans apostrophe ?', consigne: 'Choisis la forme écrite correcte.', err: 'liaison-elision',
@@ -5119,7 +5119,7 @@ NPARC.nfle = {
         ['<i>ils sont</i> est le verbe…', 'être', 'Présent de <i>être</i>.', ['avoir', 'être'], 'present-forme'],
         ['<i>Hier</i>, c’est…', 'le passé', 'Le jour d’avant.', ['le passé', 'le futur'], 'temps-forme']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Auxiliaire être ou avoir ? » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Auxiliaire être ou avoir ? » dans les Entrainements.',
       observer: { obs: '<p>Lundi matin, Lina raconte.</p><ul><li><i>Samedi, j’<b>ai joué</b> au basket. J’<b>ai mangé</b> chez ma tante.</i></li><li><i>Dimanche, je <b>suis allée</b> au marché. Je <b>suis rentrée</b> tard.</i></li></ul>', regle: '<ul><li>La plupart des verbes se conjuguent avec <b>avoir</b>.</li><li>Quelques verbes de mouvement (<i>aller, venir, arriver, partir, entrer, sortir, monter, descendre, tomber, rester, naitre, mourir</i>) et tous les verbes avec <i>se</i> prennent <b>être</b>.</li><li>Avec <i>être</i>, le participe <b>s’accorde avec le sujet</b> (<i>je suis allée</i>, Lina est une fille).</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Raconter au passé', consigne: 'Récris la phrase au passé composé.', err: 'temps-compose',
@@ -5179,7 +5179,7 @@ NPARC.nfle = {
         ['<i>Hier, j’ai joué.</i> est au…', 'passé composé', '<i>avoir</i> + participe.', ['passé composé', 'présent'], 'temps-compose'],
         ['Un ordre se termine souvent par…', 'un point d’exclamation ou un point', '<i>Viens ! Lisez le texte.</i>', ['un point d’exclamation ou un point', 'un point d’interrogation'], 'types-phrase']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Futur ou conditionnel ? » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Futur ou conditionnel ? » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Quand j’étais petit, je <b>jouais</b> dans la cour.</i> (habitude du passé)</li><li><i>Ce soir, je <b>vais jouer</b>. · Plus tard, je <b>jouerai</b> dans une équipe.</i> (futur)</li><li><i><b>Lisez</b> le texte, puis <b>répondez</b> aux questions.</i> (consigne)</li></ul>', regle: '<ul><li>L’<b>imparfait</b> a toujours les mêmes terminaisons : <i>-ais, -ais, -ait, -ions, -iez, -aient</i>.</li><li>Le <b>futur proche</b> parle d’un futur très proche ; le <b>futur simple</b> (<i>-rai, -ras, -ra…</i>) d’un futur plus lointain.</li><li>Les <b>consignes</b> sont à l’<b>impératif</b>.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Les verbes des consignes', consigne: 'Glisse sur chaque consigne ce qu’il faut faire.', labels: ['écrire', 'trouver', 'trier', 'expliquer'], err: 'consignes',
@@ -5239,7 +5239,7 @@ NPARC.nfle = {
         ['<i>il</i> remplace…', 'un garçon ou une chose masculine', '<i>il</i> : masculin singulier.', ['un garçon ou une chose masculine', 'une fille'], 'sujet-repere'],
         ['<i>Il parle à sa mère.</i> Il parle à qui ?', 'à sa mère', 'C’est le COI.', ['à sa mère', 'Il'], 'cod-coi']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Reprises pronominales — 6ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Reprises pronominales — 6ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Écoute la conversation.</p><ul><li><i>— Tu as ton livre ? — Oui, je <b>l’</b>ai.</i></li><li><i>— Tu as parlé au professeur ? — Oui, je <b>lui</b> ai parlé.</i></li><li><i>— Tu vas au CDI ? — Oui, j’<b>y</b> vais.</i> · <i>— Tu as des feutres ? — Oui, j’<b>en</b> ai.</i></li></ul>', regle: '<ul><li>Sans <i>à</i> : <b>le, la, l’, les</b>.</li><li>Avec <i>à</i> + une personne : <b>lui, leur</b>.</li><li>Avec <i>à</i> + un lieu ou une chose : <b>y</b>.</li><li>Une quantité (<i>du, des, un peu de</i>) : <b>en</b>.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Remplacer par un pronom', consigne: 'Récris la réponse avec un pronom.', err: 'pronom-compl',
@@ -5295,7 +5295,7 @@ NPARC.nfle = {
         ['<i>il est</i> est le verbe…', 'être', 'Présent de <i>être</i>.', ['avoir', 'être'], 'present-forme'],
         ['<i>son livre</i> : <i>son</i> veut dire…', 'à lui ou à elle', 'Déterminant possessif.', ['à lui ou à elle', 'ils sont'], 'homo-son']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Homophones » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Homophones » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Il <b>a</b> un vélo.</i> (avait) · <i>Il va <b>à</b> l’école.</i></li><li><i>Elle <b>est</b> là.</i> (était) · <i>Paul <b>et</b> Léa.</i> (et puis)</li><li><i>Ils <b>ont</b> faim.</i> (avaient) · <i><b>On</b> mange.</i> (il)</li><li><i>Ils <b>sont</b> là.</i> (étaient) · <i><b>son</b> sac</i> (mon)</li></ul>', regle: '<ul><li>Le <b>remplacement</b> donne la réponse : si on peut mettre le verbe à l’<b>imparfait</b> (<i>avait, était, avaient, étaient</i>), c’est le verbe.</li><li>Sinon, c’est l’autre mot.</li></ul>' },
       manip: [
         { kind: 'essai', titre: 'Remplacer pour choisir', consigne: 'Essaie les deux remplacements, puis choisis.', err: 'homo-a',
@@ -5351,7 +5351,7 @@ NPARC.nfle = {
         ['<i>chien, chat, lapin</i> sont des…', 'animaux', 'Le mot général.', ['animaux', 'objets'], 'hyper'],
         ['Contraire de <i>oui</i> :', 'non', 'Sens opposé.', ['non', 'si'], 'vocabulaire']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Vocabulaire — 6ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Vocabulaire — 6ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Regarde ces mots.</p><ul><li><i><b>dent</b>, <b>dent</b>iste, <b>dent</b>ifrice</i> : une famille.</li><li><i>joli = beau</i> : synonymes. · <i>joli / laid</i> : contraires.</li><li><i>véhicule</i> → <i>voiture, bus, vélo</i> : un mot général et des mots précis.</li></ul>', regle: '<ul><li>Les mots vont en <b>réseaux</b> : apprendre un mot avec sa <b>famille</b>, un <b>synonyme</b> et un <b>contraire</b>, c’est en apprendre quatre d’un coup.</li><li>Les <b>préfixes</b> <i>in-, im-, dé-, mal-</i> forment souvent des <b>contraires</b>.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Synonyme, contraire ou même famille ?', consigne: 'Glisse les étiquettes sur chaque paire.', labels: ['synonymes', 'contraires', 'même famille'], err: 'vocabulaire',
@@ -5409,7 +5409,7 @@ NPARC.nfle = {
         ['<i>et</i> sert à…', 'ajouter', '<i>toi et moi</i>.', ['ajouter', 'opposer'], 'conj-coord'],
         ['<i>pourquoi ?</i> demande…', 'la cause', 'On répond <i>parce que</i>.', ['la cause', 'le lieu'], 'cc-type']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les connecteurs logiques — 6ᵉ » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Les connecteurs logiques — 6ᵉ » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>J’ai un frère. Mon frère joue au rugby.</i> → <i>J’ai un frère <b>qui</b> joue au rugby.</i></li><li><i>Je suis en retard. Le bus n’est pas venu.</i> → <i>Je suis en retard <b>parce que</b> le bus n’est pas venu.</i></li></ul>', regle: '<ul><li>Une <b>phrase complexe</b> a <b>plusieurs verbes conjugués</b>.</li><li>Les mots de liaison disent le <b>lien</b> entre les idées : la <b>cause</b> (<i>parce que, car</i>), la <b>conséquence</b> (<i>donc</i>), l’<b>opposition</b> (<i>mais</i>), le <b>temps</b> (<i>quand</i>).</li><li><i>qui, que, où</i> évitent de <b>répéter un nom</b>.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Relier deux phrases', consigne: 'Écris une seule phrase avec le mot donné.', err: 'connecteurs',
@@ -5468,14 +5468,14 @@ NPARC.nfle = {
         ['<i>tu</i> désigne…', 'celui qui écoute', 'La personne à qui l’on parle.', ['celui qui parle', 'celui qui écoute'], 'enonciation'],
         ['<i>Fermez la porte.</i> est…', 'un ordre', 'Impératif.', ['une question', 'un ordre'], 'types-phrase']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Le discours rapporté » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Le discours rapporté » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Le professeur dit : « <b>Rangez</b> vos affaires. »</i> → <i>Le professeur nous dit <b>de ranger</b> nos affaires.</i></li><li><i>Le professeur demande : « <b>Qui</b> a fini ? »</i> → <i>Le professeur demande <b>qui</b> a fini.</i></li><li><i>— Bonjour ! dit Ali.<br>— Salut ! répond Nina.</i></li></ul>', regle: '<ul><li>Au <b>discours direct</b>, on cite les paroles exactes : deux-points, guillemets, tirets dans un dialogue.</li><li>Au <b>discours indirect</b>, on les raconte : <i>dire que, demander si, dire de</i> + infinitif ; les <b>pronoms changent</b> (<i>je → il, vous → nous</i>).</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Répéter ce qu’a dit le professeur', consigne: 'Rapporte les paroles au discours indirect, en commençant comme indiqué.', err: 'discours-indirect',
           items: [
-            { p: '<i>« Le cours est annulé. »</i> → Le professeur dit…', r: 'Le professeur dit que le cours est annulé.', x: '<i>dire que</i>.' },
-            { p: '<i>« Apportez vos cahiers. »</i> → Le professeur nous dit…', r: 'Le professeur nous dit d’apporter nos cahiers.', x: 'Ordre : <i>de</i> + infinitif ; <i>vos</i> → <i>nos</i>.' },
-            { p: '<i>« Avez-vous compris ? »</i> → Le professeur demande…', r: 'Le professeur demande si nous avons compris.', x: 'Question oui / non : <i>si</i>.' }
+            { p: '<i>« Le cours est annulé. »</i> → Le professeur dit…', r: 'Le professeur dit que le cours est annulé.', x: '<i>dire que</i>.' },
+            { p: '<i>« Apportez vos cahiers. »</i> → Le professeur nous dit…', r: 'Le professeur nous dit d’apporter nos cahiers.', x: 'Ordre : <i>de</i> + infinitif ; <i>vos</i> → <i>nos</i>.' },
+            { p: '<i>« Avez-vous compris ? »</i> → Le professeur demande…', r: 'Le professeur demande si nous avons compris.', x: 'Question oui / non : <i>si</i>.' }
           ] },
         { kind: 'etiqueter', titre: 'Qui parle ?', consigne: 'Dans ce dialogue, glisse sur chaque réplique le nom de la personne qui parle.', labels: ['Ali', 'Nina'], err: 'enonciation',
           items: [
@@ -5527,7 +5527,7 @@ NPARC.nfle = {
         ['<i>je jouais</i> est à…', 'l’imparfait', 'Terminaison <i>-ais</i>.', ['l’imparfait', 'au futur'], 'temps-forme'],
         ['Pour être poli, on dit…', 's’il vous plait', 'Formule de politesse.', ['s’il vous plait', 'vite'], 'niveaux-langue']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Conjugaison des modes » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Conjugaison des modes » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Je <b>veux</b> sortir.</i> · <i>Je <b>voudrais</b> sortir, s’il vous plait.</i></li><li><i>Je <b>jouerai</b> demain.</i> (futur, c’est sûr) · <i>Si j’avais le temps, je <b>jouerais</b>.</i> (imaginé)</li><li><i>Tu <b>fais</b> tes devoirs.</i> · <i>Il faut que tu <b>fasses</b> tes devoirs.</i></li></ul>', regle: '<ul><li>Le <b>conditionnel</b> = <b>radical du futur</b> + <b>terminaisons de l’imparfait</b> (<i>-ais, -ais, -ait, -ions, -iez, -aient</i>). Il rend une demande plus <b>polie</b> et exprime ce qu’on <b>imagine</b>.</li><li>Le <b>subjonctif</b> exprime ce qu’on <b>veut</b>, ce qu’il <b>faut</b> faire ; il suit <i>que</i>.</li></ul>' },
       manip: [
         { kind: 'transformer', titre: 'Demander poliment', consigne: 'Récris la demande au conditionnel, pour être poli.', err: 'cond-forme',
@@ -5589,7 +5589,7 @@ NPARC.nfle = {
         ['<i>une souris</i> peut être…', 'un animal ou un objet', 'Un mot, deux sens.', ['un animal ou un objet', 'seulement un animal'], 'polysemie'],
         ['On vouvoie…', 'un adulte qu’on ne connait pas', 'Par politesse.', ['un adulte qu’on ne connait pas', 'son petit frère'], 'niveaux-langue']
       ],
-      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Expressions » dans les Entrainements.',
+      rappelVers: 'Si tu as fait une erreur sur une question, ouvre les flashcards « Expressions » dans les Entrainements.',
       observer: { obs: '<p>Compare.</p><ul><li><i>Le lion <b>dévore</b> sa proie.</i> (il mange) · <i>Elle <b>dévore</b> les livres.</i> (elle lit beaucoup)</li><li><i>Je suis <b>crevé</b>.</i> (familier) · <i>Je suis <b>fatigué</b>.</i> (courant) · <i>Je suis <b>harassé</b>.</i> (soutenu)</li><li>Au Québec : <i>la fin de semaine</i> ; en France : <i>le weekend</i>.</li></ul>', regle: '<ul><li>Le <b>sens propre</b> est le sens concret ; le <b>sens figuré</b> est une image.</li><li>Le <b>niveau de langue</b> change selon la personne à qui l’on parle : <b>familier</b> (amis), <b>courant</b> (tout le monde), <b>soutenu</b> (écrit, discours).</li><li>Le français est aussi différent selon les pays : toutes ces façons de parler sont du français.</li></ul>' },
       manip: [
         { kind: 'etiqueter', titre: 'Familier, courant ou soutenu ?', consigne: 'Glisse les étiquettes sur chaque mot.', labels: ['familier', 'courant', 'soutenu'], err: 'niveaux-langue',
@@ -9777,13 +9777,13 @@ NPARC.n0 = {
 
 ;
 /* Étapes « Reprendre sans répéter » : pronoms et reprises, en 6ᵉ, 5ᵉ, 4ᵉ et 3ᵉ (09/12/2026, demande d’Augustin :
-   « À quel moment les élèves travaillent la progression textuelle autour des pronoms qu’ils ne savent pas employer ? »).
+   « À quel moment les élèves travaillent la progression textuelle autour des pronoms qu’ils ne savent pas employer ? »).
    Écrit pour le Laboratoire de la langue (M. Lesage, enseignant de français), licence CC BY-NC-SA 4.0. Format : voir parcours2.js.
-   Domaine G (Le groupe nominal), placé dans le temps « La phrase complexe » (5ᵉ : « Décrire et raconter », après la relative) par progression.js.
-   Notion P29 « Reprises nominales et pronominales (antécédent) » (Éduscol : le nom repris est l’antécédent du pronom).
-   Exercice « fleche » avec reprise: true : l’élève touche le nom repris (l’antécédent), la flèche part du pronom, puis il choisit le pronom.
+   Domaine G (Le groupe nominal), placé dans le temps « La phrase complexe » (5ᵉ : « Décrire et raconter », après la relative) par progression.js.
+   Notion P29 « Reprises nominales et pronominales (antécédent) » (Éduscol : le nom repris est l’antécédent du pronom).
+   Exercice « fleche » avec reprise: true : l’élève touche le nom repris (l’antécédent), la flèche part du pronom, puis il choisit le pronom.
    Extraits d’auteurs (Renard, La Fontaine, Daudet, Perrault, Hugo, Maupassant, Voltaire, Zola, Rousseau, Baudelaire) ; les phrases ambigües
-   inventées sont toujours présentées comme des copies d’élèves (« Un élève a écrit »), comme dans les flashcards « Reprises pronominales ».
+   inventées sont toujours présentées comme des copies d’élèves (« Un élève a écrit »), comme dans les flashcards « Reprises pronominales ».
    Chaque étape est ajoutée dans un module à la fin du parcours (les indices #etape-pid-i ne changent pas) ; diagnostics dans diagPlus.
    Chargé après ponctuation.js, avant progression.js et lot-b.js. */
 (function () {
@@ -9817,7 +9817,7 @@ NPARC.n0 = {
       ['<i>Je ferme la porte.</i> → <i>Je ___ ferme.</i>', 'la', '<i>la porte</i>, COD féminin singulier : <i>la</i>.', ['la', 'lui', 'leur'], 'pronom-compl'],
       ['<i>Je parle à mes amis.</i> → <i>Je ___ parle.</i>', 'leur', 'On parle <b>à</b> des personnes : <i>leur</i>.', ['les', 'leur', 'lui'], 'pronom-compl']
     ],
-    rappelVers: 'Si tu as fait une erreur sur une question, relis l’étape « COD, COI, attribut du sujet ».',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis l’étape « COD, COI, attribut du sujet ».',
     observer: {
       obs: '<p>Compare ces deux textes.</p><ul><li>Un élève a écrit : <i>Poil de Carotte arrive près des poules. Poil de Carotte a peur. Les poules s’agitent. Poil de Carotte crie aux poules de se taire. Poil de Carotte ferme la porte, puis Poil de Carotte se sauve.</i></li><li>Jules Renard a écrit : <i>Tâtonnant, il saisit le crochet de la porte. Au bruit de ses pas, les poules effarées s’agitent en gloussant sur leur perchoir. Poil de Carotte leur crie : — Taisez-vous donc, c’est moi ! ferme la porte et se sauve, les jambes, les bras comme ailés.</i></li></ul>',
       regle: '<ul><li>Pour ne pas répéter un nom, on le reprend par un <b>pronom</b> : <i>Poil de Carotte → il</i> ; <i>les poules → leur</i>.</li><li>Le nom repris est l’<b>antécédent</b> du pronom. Pour le trouver, je me demande : <i>qui ?</i> ou <i>quoi ?</i></li><li>Le pronom doit être <b>clair</b> : s’il peut reprendre deux noms, je répète le nom.</li></ul>',
@@ -9826,9 +9826,9 @@ NPARC.n0 = {
     manip: [
       { kind: 'fleche', reprise: true, pasAccord: false, titre: 'La flèche de reprise', consigne: 'Touche le nom que reprend le pronom (son antécédent), puis choisis le pronom qui convient.', err: 'reprise-antecedent',
         items: [
-          { g: ['La cigale', 'se trouva fort dépourvue', 'quand', 'la bise', 'fut venue.', '…', 'alla crier famine', 'chez la fourmi.'], pp: 5, cible: 0, o: ['Elle', 'Il', 'Lui'], r: 'Elle', x: 'Qui alla crier famine ? La cigale. La Fontaine, « La Cigale et la Fourmi » (vers mis bout à bout).' },
-          { g: ['Au bruit de ses pas,', 'les poules effarées', 's’agitent en gloussant sur leur perchoir.', 'Poil de Carotte', '…', 'crie :', '— Taisez-vous donc !'], pp: 4, cible: 1, o: ['leur', 'les', 'lui'], r: 'leur', x: 'Il crie <b>aux poules</b> : <i>leur</i>. Jules Renard, « Les Poules ».' },
-          { g: ['C’est là qu’il mit', 'sa nouvelle pensionnaire.', 'Il', '…', 'attacha à un pieu,', 'au plus bel endroit', 'du pré.'], pp: 3, cible: 1, o: ['l’', 'lui', 'la'], r: 'l’', x: 'M. Seguin attache <b>la chèvre</b>, sa nouvelle pensionnaire : <i>l’</i> devant une voyelle. Alphonse Daudet, « La chèvre de M. Seguin ».' },
+          { g: ['La cigale', 'se trouva fort dépourvue', 'quand', 'la bise', 'fut venue.', '…', 'alla crier famine', 'chez la fourmi.'], pp: 5, cible: 0, o: ['Elle', 'Il', 'Lui'], r: 'Elle', x: 'Qui alla crier famine ? La cigale. La Fontaine, « La Cigale et la Fourmi » (vers mis bout à bout).' },
+          { g: ['Au bruit de ses pas,', 'les poules effarées', 's’agitent en gloussant sur leur perchoir.', 'Poil de Carotte', '…', 'crie :', '— Taisez-vous donc !'], pp: 4, cible: 1, o: ['leur', 'les', 'lui'], r: 'leur', x: 'Il crie <b>aux poules</b> : <i>leur</i>. Jules Renard, « Les Poules ».' },
+          { g: ['C’est là qu’il mit', 'sa nouvelle pensionnaire.', 'Il', '…', 'attacha à un pieu,', 'au plus bel endroit', 'du pré.'], pp: 3, cible: 1, o: ['l’', 'lui', 'la'], r: 'l’', x: 'M. Seguin attache <b>la chèvre</b>, sa nouvelle pensionnaire : <i>l’</i> devant une voyelle. Alphonse Daudet, « La chèvre de M. Seguin ».' },
           { g: ['Cosette,', 'si jolie et si fraiche à son arrivée', 'dans cette maison,', 'était maintenant maigre et blême.', '…', 'avait je ne sais quelle allure inquiète.'], pp: 4, cible: 0, o: ['Elle', 'Il', 'Lui'], r: 'Elle', x: 'Victor Hugo, <i>Les Misérables</i> (1862).' }
         ] },
       { kind: 'choice', titre: 'Qui est-ce ?', consigne: 'Dis à qui renvoie le pronom. Parfois, on ne peut pas savoir.', err: 'reprise-ambigu',
@@ -9850,8 +9850,8 @@ NPARC.n0 = {
         ] },
       { kind: 'fleche', reprise: true, pasAccord: false, titre: 'Choisir le bon pronom', consigne: 'Touche le nom repris, puis choisis le pronom qui convient.', err: 'reprise-choix',
         items: [
-          { g: ['À son entrée,', 'les lapins', 's’empressent autour de lui.', 'Il', '…', 'donne', 'les graines de melon.'], pp: 4, cible: 1, o: ['leur', 'les', 'lui'], r: 'leur', x: 'Il donne <b>aux lapins</b> : <i>leur</i>. Jules Renard, « Les Lapins ».' },
-          { g: ['Maitre Corbeau,', 'sur un arbre perché,', 'tenait en son bec', 'un fromage.', 'Maitre Renard,', 'par l’odeur alléché,', '…', 'tint à peu près ce langage.'], pp: 6, cible: 0, o: ['lui', 'le', 'leur'], r: 'lui', x: 'Le renard parle <b>au corbeau</b> : <i>lui</i>. La Fontaine, « Le Corbeau et le Renard ».' },
+          { g: ['À son entrée,', 'les lapins', 's’empressent autour de lui.', 'Il', '…', 'donne', 'les graines de melon.'], pp: 4, cible: 1, o: ['leur', 'les', 'lui'], r: 'leur', x: 'Il donne <b>aux lapins</b> : <i>leur</i>. Jules Renard, « Les Lapins ».' },
+          { g: ['Maitre Corbeau,', 'sur un arbre perché,', 'tenait en son bec', 'un fromage.', 'Maitre Renard,', 'par l’odeur alléché,', '…', 'tint à peu près ce langage.'], pp: 6, cible: 0, o: ['lui', 'le', 'leur'], r: 'lui', x: 'Le renard parle <b>au corbeau</b> : <i>lui</i>. La Fontaine, « Le Corbeau et le Renard ».' },
           { g: ['C’était une chose navrante de voir', 'ce pauvre enfant', 'balayer la rue', 'avec un énorme balai.', 'Dans le pays', 'on', '…', 'appelait l’Alouette.'], pp: 6, cible: 1, o: ['l’', 'lui', 'les'], r: 'l’', x: 'On appelait <b>Cosette</b>, ce pauvre enfant, l’Alouette. Victor Hugo, <i>Les Misérables</i>.' }
         ] }
     ],
@@ -9886,7 +9886,7 @@ NPARC.n0 = {
       ['<i>J’écris à ma grand-mère.</i> → <i>Je ___ écris.</i>', 'lui', 'écrire <b>à</b> quelqu’un : <i>lui</i>.', ['la', 'lui', 'leur'], 'pronom-compl'],
       ['Dans <i>Il le prend.</i>, <i>le</i> est…', 'un pronom COD', 'Placé devant le verbe, il remplace le COD.', ['un pronom COD', 'un déterminant', 'un sujet'], 'pronom-compl']
     ],
-    rappelVers: 'Si tu as fait une erreur sur une question, relis l’étape « Sujet séparé du verbe ; COD et COI pronoms ».',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis l’étape « Sujet séparé du verbe ; COD et COI pronoms ».',
     observer: {
       obs: '<p>Lis ce passage de La Fontaine, puis le texte d’un élève. Comment chacun désigne-t-il le loup ?</p><ul><li><i>Un loup survint à jeun, qui cherchait aventure, / Et que la faim en ces lieux attirait. / Qui te rend si hardi de troubler mon breuvage ? / Dit cet animal plein de rage […]. / Tu la troubles ! reprit cette bête cruelle.</i></li><li>Un élève a écrit : <i>Un loup arriva. Le loup avait faim. Le loup dit à l’agneau qu’il troublait son eau. Le loup était en colère.</i></li></ul>',
       regle: '<ul><li>On reprend un nom par un <b>pronom</b> (<i>il, le, lui, celui-ci</i>…) ou par un <b>groupe nominal</b> : <i>un loup → cet animal plein de rage → cette bête cruelle</i>.</li><li>La reprise nominale évite la répétition et <b>apporte une information</b> ou un <b>jugement</b> sur le personnage.</li><li>Ces reprises forment une <b>chaine</b> : on suit le personnage tout au long du texte.</li></ul>',
@@ -9902,10 +9902,10 @@ NPARC.n0 = {
         ] },
       { kind: 'fleche', reprise: true, pasAccord: false, titre: 'La flèche de reprise', consigne: 'Touche le nom repris (l’antécédent), puis choisis la reprise qui convient.', err: 'reprise-choix',
         items: [
-          { g: ['Le lièvre', 'et', 'la tortue', 'en sont un témoignage.', 'Gageons, dit', '…', 'que vous n’atteindrez point sitôt que moi ce but.'], pp: 5, cible: 2, o: ['celle-ci', 'celui-ci', 'ceux-ci'], r: 'celle-ci', x: '<i>celle-ci</i> reprend le dernier nom féminin cité : <i>la tortue</i>. La Fontaine, « Le Lièvre et la Tortue ».' },
-          { g: ['Entre les pattes d’un lion', 'un rat', 'sortit de terre.', 'Le roi des animaux', 'montra ce qu’il était,', 'et', '…', 'donna la vie.'], pp: 6, cible: 1, o: ['lui', 'le', 'leur'], r: 'lui', x: 'Le lion donne la vie <b>au rat</b> : <i>lui</i>. La Fontaine, « Le Lion et le Rat ».' },
-          { g: ['Un loup', 'survint à jeun.', 'Qui te rend si hardi de troubler mon breuvage ?', 'dit', '…'], pp: 4, cible: 0, o: ['cet animal plein de rage', 'cet agneau', 'ce lièvre'], r: 'cet animal plein de rage', x: 'Une reprise nominale du loup. La Fontaine, « Le Loup et l’Agneau ».' },
-          { g: ['Une grenouille', 'vit', 'un bœuf', 'qui', '…', 'sembla de belle taille.'], pp: 4, cible: 0, o: ['lui', 'la', 'leur'], r: 'lui', x: 'Le bœuf semble grand <b>à la grenouille</b> : <i>lui</i>. La Fontaine, « La Grenouille qui se veut faire aussi grosse que le Bœuf ».' }
+          { g: ['Le lièvre', 'et', 'la tortue', 'en sont un témoignage.', 'Gageons, dit', '…', 'que vous n’atteindrez point sitôt que moi ce but.'], pp: 5, cible: 2, o: ['celle-ci', 'celui-ci', 'ceux-ci'], r: 'celle-ci', x: '<i>celle-ci</i> reprend le dernier nom féminin cité : <i>la tortue</i>. La Fontaine, « Le Lièvre et la Tortue ».' },
+          { g: ['Entre les pattes d’un lion', 'un rat', 'sortit de terre.', 'Le roi des animaux', 'montra ce qu’il était,', 'et', '…', 'donna la vie.'], pp: 6, cible: 1, o: ['lui', 'le', 'leur'], r: 'lui', x: 'Le lion donne la vie <b>au rat</b> : <i>lui</i>. La Fontaine, « Le Lion et le Rat ».' },
+          { g: ['Un loup', 'survint à jeun.', 'Qui te rend si hardi de troubler mon breuvage ?', 'dit', '…'], pp: 4, cible: 0, o: ['cet animal plein de rage', 'cet agneau', 'ce lièvre'], r: 'cet animal plein de rage', x: 'Une reprise nominale du loup. La Fontaine, « Le Loup et l’Agneau ».' },
+          { g: ['Une grenouille', 'vit', 'un bœuf', 'qui', '…', 'sembla de belle taille.'], pp: 4, cible: 0, o: ['lui', 'la', 'leur'], r: 'lui', x: 'Le bœuf semble grand <b>à la grenouille</b> : <i>lui</i>. La Fontaine, « La Grenouille qui se veut faire aussi grosse que le Bœuf ».' }
         ] }
     ],
     retenir: '<p class="ex-ligne centre"><b>Un loup</b> → <b>cet animal plein de rage</b> → <b>cette bête cruelle</b> → <b>le loup</b></p><ul><li>Pour ne pas répéter un nom, je le reprends par un <b class="notion">pronom</b> (<i>il, le, lui, en, y, celui-ci</i>…) ou par un <b class="notion">groupe nominal</b> (<i>cet animal, la bête</i>).</li><li>Le nom repris est l’<b>antécédent</b>. Toutes les reprises d’un même personnage forment une <b>chaine</b>.</li><li>La reprise nominale <b>apporte une information</b> ou un <b>jugement</b> : <i>cette bête cruelle</i> montre ce que pense le narrateur.</li><li><em class="fx">Si un pronom peut reprendre deux noms, la phrase est ambigüe</em> : j’emploie <i>celui-ci, celle-ci</i> (le dernier nom cité), un groupe nominal, ou je répète le nom.</li></ul>',
@@ -9956,17 +9956,17 @@ NPARC.n0 = {
       ['<i>Je pense à ce voyage.</i> → <i>J’___ pense.</i>', 'y', 'penser <b>à</b> une chose : <i>y</i>.', ['y', 'en'], 'pronom-compl'],
       ['<i>Je reviens de la mine.</i> → <i>J’___ reviens.</i>', 'en', 'revenir <b>de</b> : <i>en</i>.', ['en', 'y'], 'pronom-compl']
     ],
-    rappelVers: 'Si tu as fait une erreur sur une question, relis l’étape « Pronoms démonstratifs et possessifs ; prépositions et conjonctions ».',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis l’étape « Pronoms démonstratifs et possessifs ; prépositions et conjonctions ».',
     observer: {
-      obs: '<p>Lis ce passage de « La Parure », puis le résumé d’un élève. Mathilde vient d’aborder son amie Jeanne, qu’elle n’a pas vue depuis dix ans.</p><ul><li>Maupassant a écrit : <i>L’autre ne la reconnaissait point, s’étonnant d’être appelée ainsi familièrement par cette bourgeoise. Elle balbutia : — Mais… madame !… Je ne sais… Vous devez vous tromper.</i></li><li>Un élève a écrit : <i>Mathilde parle à Jeanne. Elle ne la reconnait pas. Elle est étonnée.</i></li></ul>',
+      obs: '<p>Lis ce passage de « La Parure », puis le résumé d’un élève. Mathilde vient d’aborder son amie Jeanne, qu’elle n’a pas vue depuis dix ans.</p><ul><li>Maupassant a écrit : <i>L’autre ne la reconnaissait point, s’étonnant d’être appelée ainsi familièrement par cette bourgeoise. Elle balbutia : — Mais… madame !… Je ne sais… Vous devez vous tromper.</i></li><li>Un élève a écrit : <i>Mathilde parle à Jeanne. Elle ne la reconnait pas. Elle est étonnée.</i></li></ul>',
       regle: '<ul><li>Chaque pronom renvoie à un <b>antécédent</b> ; tous les mots qui désignent un même personnage forment une <b>chaine de reprises</b>.</li><li>Quand deux personnages ont le même genre, <i>elle… la… elle</i> devient vite <b>ambigu</b>. Maupassant varie les reprises (<i>l’autre</i>, <i>cette bourgeoise</i>) et le sens guide le lecteur.</li><li>Pour lever une ambigüité : <i>celui-ci, celle-ci</i>, un groupe nominal précis, le nom répété ou le discours direct.</li></ul>',
       hyp: { q: 'Qu’as-tu remarqué ?', o: ['Chez l’élève, on ne sait pas qui ne reconnait pas qui ; Maupassant emploie « l’autre » et « cette bourgeoise » pour qu’on suive les deux femmes.', 'Les deux textes sont aussi clairs.', 'Maupassant répète les prénoms pour être clair.'], r: 0 }
     },
     manip: [
       { kind: 'fleche', reprise: true, pasAccord: false, titre: 'La flèche de reprise', consigne: 'Touche le nom repris (l’antécédent), puis choisis la reprise qui convient.', err: 'reprise-choix',
         items: [
-          { g: ['Quand ' + MME + ' Loisel', 'reporta', 'la parure', 'à ' + MME + ' Forestier,', '…', 'lui dit,', 'd’un air froissé'], pp: 4, cible: 3, o: ['celle-ci', 'celui-ci', 'elle-même'], r: 'celle-ci', x: '<i>celle-ci</i> reprend le dernier nom féminin cité. Guy de Maupassant, « La Parure ».' },
-          { g: ['— Tu dis que tu as acheté', 'une rivière de diamants', 'pour remplacer', '…'], pp: 3, cible: 1, o: ['la mienne', 'la tienne', 'la sienne'], r: 'la mienne', x: 'Jeanne parle de <b>sa</b> rivière : <i>la mienne</i>. Guy de Maupassant, « La Parure ».' },
+          { g: ['Quand ' + MME + ' Loisel', 'reporta', 'la parure', 'à ' + MME + ' Forestier,', '…', 'lui dit,', 'd’un air froissé'], pp: 4, cible: 3, o: ['celle-ci', 'celui-ci', 'elle-même'], r: 'celle-ci', x: '<i>celle-ci</i> reprend le dernier nom féminin cité. Guy de Maupassant, « La Parure ».' },
+          { g: ['— Tu dis que tu as acheté', 'une rivière de diamants', 'pour remplacer', '…'], pp: 3, cible: 1, o: ['la mienne', 'la tienne', 'la sienne'], r: 'la mienne', x: 'Jeanne parle de <b>sa</b> rivière : <i>la mienne</i>. Guy de Maupassant, « La Parure ».' },
           { g: ['Candide vendit deux petits diamants,', 'dont le moindre valait plus que tout l’argent que demandait', 'le patron.', 'Il', '…', 'paya d’avance.'], pp: 4, cible: 2, o: ['le', 'lui', 'la'], r: 'le', x: 'Candide paie <b>le patron</b> : <i>payer quelqu’un</i>, COD <i>le</i>. Voltaire, <i>Candide</i> (1759).' },
           { g: ['— Est-ce que c’est du sang ?', 'demanda Étienne.', '— C’est', 'du charbon…', '…', 'dans la carcasse', 'de quoi me chauffer jusqu’à la fin de mes jours.'], pp: 4, cible: 3, o: ['J’en ai', 'J’y ai', 'Je l’ai'], r: 'J’en ai', x: '<i>J’ai du charbon</i> → <i>J’en ai</i> : <i>en</i> reprend un nom précédé de <i>du, de la, des</i>. Émile Zola, <i>Germinal</i> (1885).' }
         ] },
@@ -10025,7 +10025,7 @@ NPARC.n0 = {
       ['<i>Je pense à mon voyage.</i> → <i>J’___ pense.</i>', 'y', 'penser <b>à</b> une chose : <i>y</i>.', ['y', 'en'], 'pronom-compl'],
       ['<i>Le peigne que la servante a trouvé</i> : <i>que</i> reprend…', 'le peigne', 'Le pronom relatif reprend son antécédent.', ['le peigne', 'la servante'], 'relative']
     ],
-    rappelVers: 'Si tu as fait une erreur sur une question, relis l’étape « Attribut du COD ; pronoms en et y ».',
+    rappelVers: 'Si tu as fait une erreur sur une question, relis l’étape « Attribut du COD ; pronoms en et y ».',
     observer: {
       obs: '<p>Suis l’albatros dans le poème de Baudelaire : par quels mots est-il désigné ?</p><p><i>Souvent, pour s’amuser, les hommes d’équipage / Prennent des albatros, vastes oiseaux des mers, / Qui suivent, indolents compagnons de voyage, / Le navire glissant sur les gouffres amers. / À peine les ont-ils déposés sur les planches, / Que ces rois de l’azur, maladroits et honteux, / Laissent piteusement leurs grandes ailes blanches / Comme des avirons trainer à côté d’eux. / Ce voyageur ailé, comme il est gauche et veule ! / Lui, naguère si beau, qu’il est comique et laid !</i></p>',
       regle: '<ul><li>L’albatros est repris par des <b>pronoms</b> (<i>qui, les, eux, il, lui</i>) et par des <b>groupes nominaux</b> (<i>vastes oiseaux des mers, indolents compagnons de voyage, ces rois de l’azur, ce voyageur ailé</i>).</li><li>Les reprises nominales <b>changent de point de vue</b> : de la majesté (<i>rois de l’azur</i>) à la moquerie (<i>comique et laid</i>).</li><li>Une reprise peut aussi <b>résumer</b> toute une situation : <i>cette aventure, ce dégât, cela</i>.</li></ul>',
@@ -10043,7 +10043,7 @@ NPARC.n0 = {
         items: [
           { g: ['La servante', 'avait mis sécher à la plaque', 'les peignes', 'de mademoiselle Lambercier.', 'Quand elle revint', '…', 'prendre,'], pp: 5, cible: 2, o: ['les', 'la', 'leur'], r: 'les', x: 'Jean-Jacques Rousseau, <i>Les Confessions</i>, livre I (1782).' },
           { g: ['La servante avait mis sécher', 'les peignes', 'de mademoiselle Lambercier.', 'Quand elle revint les prendre, il s’', '…', 'trouva un', 'dont tout un côté de dents était brisé.'], pp: 4, cible: 1, o: ['en', 'y', 'les'], r: 'en', x: '<i>il s’en trouva un</i> : un des peignes. Jean-Jacques Rousseau, <i>Les Confessions</i>.' },
-          { g: ['Où vont', 'tous ces enfants', 'dont pas un seul ne rit ?', '[…]', '…', 's’en vont travailler', 'quinze heures', 'sous des meules.'], pp: 4, cible: 1, o: ['Ils', 'Elles', 'Eux'], r: 'Ils', x: 'Victor Hugo, « Melancholia », <i>Les Contemplations</i> (1856).' }
+          { g: ['Où vont', 'tous ces enfants', 'dont pas un seul ne rit ?', '[…]', '…', 's’en vont travailler', 'quinze heures', 'sous des meules.'], pp: 4, cible: 1, o: ['Ils', 'Elles', 'Eux'], r: 'Ils', x: 'Victor Hugo, « Melancholia », <i>Les Contemplations</i> (1856).' }
         ] }
     ],
     retenir: '<p class="ex-ligne centre"><b>des albatros</b> → <b>vastes oiseaux des mers</b> → <b>ces rois de l’azur</b> → <b>ce voyageur ailé</b> → <b>l’infirme qui volait</b></p><ul><li>Les <b class="notion">reprises</b> assurent la <b>cohérence</b> du texte : pronoms (personnels, démonstratifs, possessifs, relatifs, <i>en</i>, <i>y</i>) et groupes nominaux.</li><li>Une reprise peut porter sur un nom, mais aussi sur <b>une idée ou une phrase entière</b> : <i>cela, ce dégât, cette aventure</i>.</li><li>Le choix des groupes nominaux <b>oriente la lecture</b> : il exprime un jugement ou un point de vue (<i>entêtement</i> pour les adultes, <i>constance</i> pour Rousseau).</li><li><em class="fx">Une reprise ambigüe brouille le texte</em> : je vérifie que chaque pronom n’a qu’un antécédent possible ; sinon, je le remplace par un groupe nominal précis.</li></ul>',
@@ -10107,10 +10107,10 @@ NPARC.n0 = {
 
 ;
 /* ====================================================================
-   Examens de fin de parcours complets (16/12/2026, Augustin : « autant de questions que nécessaire pour faire un point complet et précis »).
+   Examens de fin de parcours complets (16/12/2026, Augustin : « autant de questions que nécessaire pour faire un point complet et précis »).
    Avant : une question par étape (17 en 6ᵉ), ce qui ne permet pas de dire si une notion est acquise.
    Désormais : au moins deux questions par notion de chaque étape, de formes différentes (repérer, choisir la forme juste,
-   trouver l’erreur, transformer), pour classer chaque notion « acquise », « fragile » ou « à travailler » comme au diagnostic d’entrée.
+   trouver l’erreur, transformer), pour classer chaque notion « acquise », « fragile » ou « à travailler » comme au diagnostic d’entrée.
    Les questions s’AJOUTENT À LA FIN de NPARC[pid].sortie (jamais insérées) : les réponses d’un examen déjà passé gardent leurs indices
    et restent valables (P.sortie[pid].rep plus court que la liste actuelle) ; sortie0 = nombre de questions de l’ancien examen.
    L’ordre d’affichage reste celui des étapes (ordreDiag, parcours2.js).
@@ -10170,7 +10170,7 @@ NPARC.n0 = {
     { n: 'L08', q: 'Quel mot est un hyponyme de <i>instrument de musique</i> ?', r: 'violon', o: ['musicien', 'violon', 'concert'], x: 'Le violon est un instrument de musique : c’est un mot plus précis.', err: 'hyper' },
     { n: 'L08', q: 'Dans <i>Le chien aboyait. L’animal avait faim.</i>, le mot <i>animal</i> est…', r: 'un hyperonyme de <i>chien</i>', o: ['un hyperonyme de <i>chien</i>', 'un synonyme de <i>chien</i>', 'un homonyme de <i>chien</i>'], x: '<i>animal</i>, plus général, englobe <i>chien</i> : c’est son hyperonyme.', err: 'hyper' },
     { n: 'L11', q: 'Quelle expression veut dire <i>il pleut très fort</i> ?', r: 'il pleut des cordes', o: ['il pleut des cordes', 'il pleut des ficelles', 'il pleut des fils'], x: 'Une expression figée : on ne peut pas en changer les mots.', err: 'expressions' },
-    { n: 'L16', q: 'Quel verbe est le plus précis ? <i>« Chut ! » ___-t-il à l’oreille de son voisin.</i>', r: 'murmura', o: ['dit', 'fit', 'murmura'], x: '<i>murmurer</i> : parler tout bas, comme le demande <i>à l’oreille</i>.', err: 'vocabulaire' },
+    { n: 'L16', q: 'Quel verbe est le plus précis ? <i>« Chut ! » ___-t-il à l’oreille de son voisin.</i>', r: 'murmura', o: ['dit', 'fit', 'murmura'], x: '<i>murmurer</i> : parler tout bas, comme le demande <i>à l’oreille</i>.', err: 'vocabulaire' },
     { n: 'L16', q: 'Quel mot veut dire <i>très beau</i> ?', r: 'splendide', o: ['banal', 'splendide', 'étrange'], x: '<i>splendide</i> est plus fort et plus précis que <i>beau</i>.', err: 'vocabulaire' },
     { n: 'P06', q: 'Dans <i>Léa, ma voisine, est arrivée.</i>, que font les deux virgules ?', r: 'elles isolent un groupe qu’on peut supprimer', o: ['elles isolent un groupe qu’on peut supprimer', 'elles séparent deux propositions', 'elles séparent les éléments d’une énumération'], x: '<i>ma voisine</i> précise qui est Léa : <i>Léa est arrivée.</i>', err: 'ponct-virgule' },
     { n: 'P29', q: '<i>Le renard aperçut le corbeau. ___ tenait en son bec un fromage.</i> Quelle reprise désigne le corbeau sans ambigüité ?', r: 'L’oiseau', o: ['Il', 'L’oiseau', 'L’animal'], x: '<i>Il</i> et <i>l’animal</i> pourraient être le renard ; <i>l’oiseau</i> ne peut être que le corbeau.', err: 'reprise-choix' },
@@ -10345,7 +10345,7 @@ NPARC.n0 = {
     { n: 'V03', q: 'Avant, nous ___ en Italie.', r: 'habitions', o: ['habitons', 'habitions', 'habiterons'], x: 'Une habitude du passé : imparfait.', err: 'temps-forme' },
     { n: 'V04', q: 'Ce soir, je ___ faire mes devoirs.', r: 'vais', o: ['vais', 'suis', 'ai'], x: 'Futur proche : <i>aller</i> + infinitif.', err: 'futur-proche' },
     { n: 'V04', q: 'Demain, nous ___ au musée.', r: 'irons', o: ['allons', 'irons', 'allions'], x: 'Futur simple de <i>aller</i> : <i>nous irons</i>.', err: 'futur-proche' },
-    { n: 'V08', q: 'Le professeur dit : « ___ la porte, s’il te plait ! »', r: 'Ferme', o: ['Ferme', 'Fermes', 'Tu fermes'], x: 'Impératif, verbe en <i>-er</i> : pas de <i>-s</i>.', err: 'imperatif-forme' },
+    { n: 'V08', q: 'Le professeur dit : « ___ la porte, s’il te plait ! »', r: 'Ferme', o: ['Ferme', 'Fermes', 'Tu fermes'], x: 'Impératif, verbe en <i>-er</i> : pas de <i>-s</i>.', err: 'imperatif-forme' },
     { n: 'V08', q: 'Dans une consigne, <i>Soulignez les verbes.</i> veut dire :', r: 'Tire un trait sous les verbes.', o: ['Tire un trait sous les verbes.', 'Entoure les verbes.', 'Recopie les verbes.'], x: 'Souligner : tirer un trait sous un mot.', err: 'imperatif-forme' },
     { n: 'G07', q: 'Tu vois tes amis ? Oui, je ___ vois.', r: 'les', o: ['les', 'leur', 'lui'], x: '<i>voir quelqu’un</i> : <i>les</i> remplace <i>mes amis</i>.', err: 'pronom-compl' },
     { n: 'P07', q: 'Dans <i>J’écris une lettre.</i>, quel groupe complète le verbe ?', r: 'une lettre', o: ['J’', 'écris', 'une lettre'], x: '<i>J’écris quoi ?</i> → <i>une lettre</i>.', err: 'pronom-compl' },
@@ -10363,9 +10363,9 @@ NPARC.n0 = {
     { n: 'P17', q: 'La ville ___ j’habite est grande.', r: 'où', o: ['qui', 'que', 'où'], x: '<i>où</i> remplace un lieu : <i>j’habite dans la ville</i>.', err: 'relative' },
     { n: 'P30', q: 'Il pleut, ___ je prends mon parapluie.', r: 'donc', o: ['donc', 'mais', 'parce que'], x: '<i>donc</i> annonce la conséquence.', err: 'connecteurs' },
     { n: 'P30', q: 'D’abord, je me lave. ___, je m’habille.', r: 'Ensuite', o: ['Ensuite', 'Mais', 'Car'], x: '<i>ensuite</i> indique l’ordre dans le temps.', err: 'connecteurs' },
-    { n: 'P26', q: 'Dans un dialogue, les paroles sont entre…', r: 'guillemets', o: ['guillemets', 'parenthèses', 'virgules'], x: 'Les guillemets « … » encadrent les paroles.', err: 'ponctuation' },
-    { n: 'P27', q: 'Sami dit : « J’ai froid. » → Sami dit…', r: 'qu’il a froid.', o: ['qu’il a froid.', 'que j’ai froid.', 'qu’il a froid ?'], x: 'Au discours indirect, <i>je</i> devient <i>il</i>.', err: 'discours-indirect' },
-    { n: 'P27', q: 'Elle me demande : « Tu viens ? » → Elle me demande…', r: 'si je viens.', o: ['si je viens.', 'tu viens.', 'que tu viens ?'], x: 'Une question au discours indirect commence par <i>si</i>, sans point d’interrogation.', err: 'discours-indirect' },
+    { n: 'P26', q: 'Dans un dialogue, les paroles sont entre…', r: 'guillemets', o: ['guillemets', 'parenthèses', 'virgules'], x: 'Les guillemets « … » encadrent les paroles.', err: 'ponctuation' },
+    { n: 'P27', q: 'Sami dit : « J’ai froid. » → Sami dit…', r: 'qu’il a froid.', o: ['qu’il a froid.', 'que j’ai froid.', 'qu’il a froid ?'], x: 'Au discours indirect, <i>je</i> devient <i>il</i>.', err: 'discours-indirect' },
+    { n: 'P27', q: 'Elle me demande : « Tu viens ? » → Elle me demande…', r: 'si je viens.', o: ['si je viens.', 'tu viens.', 'que tu viens ?'], x: 'Une question au discours indirect commence par <i>si</i>, sans point d’interrogation.', err: 'discours-indirect' },
     { n: 'P25', q: 'Dans une consigne, <i>Justifiez votre réponse.</i> veut dire :', r: 'Explique pourquoi.', o: ['Explique pourquoi.', 'Recopie la réponse.', 'Réponds vite.'], x: 'Justifier : donner une preuve, dire pourquoi.', err: 'enonciation' },
     { n: 'P25', q: 'Le message dit : <i>Je suis à la maison.</i> Le mot <i>je</i> désigne…', r: 'la personne qui écrit', o: ['la personne qui écrit', 'la personne qui lit', 'une autre personne'], x: '<i>je</i> désigne toujours celui qui parle ou qui écrit.', err: 'enonciation' },
     { n: 'V09', q: 'Pour être poli : ___-vous m’aider ?', r: 'Pourriez', o: ['Pouvez', 'Pourriez', 'Pourrez'], x: 'Le conditionnel rend la demande plus polie.', err: 'cond-forme' },
@@ -10397,16 +10397,16 @@ NPARC.n0 = {
 
 ;
 /* ====================================================================
-   Atelier d’ouverture « Les gestes du grammairien », en tête de chaque parcours (Augustin, 15/12/2026 : « propose un atelier sur
-   tous les gestes du grammairien en début de chaque parcours : inspiré des ateliers de manuels Magnard. L’atelier donne un badge. »).
+   Atelier d’ouverture « Les gestes du grammairien », en tête de chaque parcours (Augustin, 15/12/2026 : « propose un atelier sur
+   tous les gestes du grammairien en début de chaque parcours : inspiré des ateliers de manuels Magnard. L’atelier donne un badge. »).
    Modèle : l’atelier d’ouverture des manuels Magnard (Jardin des lettres, 2016) : un texte d’auteur, une partie par geste,
-   « Qu’avons-nous découvert ? », « À vous de jouer ». Consignes, phrases et exercices écrits pour le Laboratoire (aucun repris).
+   « Qu’avons-nous découvert ? », « À vous de jouer ». Consignes, phrases et exercices écrits pour le Laboratoire (aucun repris).
    Gestes : ceux du programme du cycle 3 (BO n° 16, 2025 : déplacement, suppression, substitution, addition, encadrement),
-   précédés de « Observer » (prendre des indices) et suivis de « Transformer » (temps, personne, nombre, voix).
+   précédés de « Observer » (prendre des indices) et suivis de « Transformer » (temps, personne, nombre, voix).
    Textes : extraits d’auteurs du domaine public, orthographe rectifiée (1990).
    GESTES[pid] = { titre, pitch, intro, duree, texte: { titre, html, source }, gestes: [{ id, t, verbe, cours, fais, trouve, exos: [exo] }],
                    bilan, jeu: [exo], finMsg } ; exo : même format que les étapes (parcours2.js). Le socle du cycle 3 (n0) reprend la 6ᵉ.
-   Rendu et suivi : parcours2.js (gestes, gestesFin) ; badge « Grammairien » : serveur/badges.js et php/api.php (lp-gestes).
+   Rendu et suivi : parcours2.js (gestes, gestesFin) ; badge « Grammairien » : serveur/badges.js et php/api.php (lp-gestes).
    ==================================================================== */
 window.GESTES = (function () {
   const TITRE = 'Les gestes du grammairien';
@@ -10786,8 +10786,8 @@ window.NPARC = window.NPARC || {};
 ;
 /* ====================================================================
    Diagnostics d’entrée : une seconde version de chaque question (Augustin, 07/12/2026 :
-   « dédouble les questions des diagnostics pour que les élèves n’aient pas les mêmes questions
-   s’ils refont le diagnostic ou s’ils le font en même temps côte à côte »).
+   « dédouble les questions des diagnostics pour que les élèves n’aient pas les mêmes questions
+   s’ils refont le diagnostic ou s’ils le font en même temps côte à côte »).
    DIAG_VAR[pid][i] = seconde version de NPARC[pid].diagnostic[i] : même notion (n), même type d’erreur.
    Le tirage et l’enregistrement sont dans parcours2.js (diagVersions).
    ==================================================================== */
@@ -12700,7 +12700,7 @@ window.DIAG_VAR = {
 ;
 /* ====================================================================
    Diagnostics d’entrée et examens de fin de parcours : d’autres versions de chaque question
-   (Augustin, 23/12/2026 : « Multiplie par 4 toutes les questions des diagnostics et des ceintures. Relis-les. »).
+   (Augustin, 23/12/2026 : « Multiplie par 4 toutes les questions des diagnostics et des ceintures. Relis-les. »).
    DIAG_VAR2[pid][i] = versions supplémentaires de NPARC[pid].diagnostic[i] (en plus de DIAG_VAR, diag-variantes.js) ;
    SORTIE_VAR[pid][i] = versions de NPARC[pid].sortie[i]. Même notion (n), même type de question, même nombre de choix.
    Le tirage et l’enregistrement sont dans parcours2.js (diagVs, diagTirer) ; les réponses sont ramenées à la première version.
@@ -37147,7 +37147,7 @@ window.SORTIE_VAR = {
 
 ;
 /* Progression panachée des parcours (Augustin, 30/11/2026). Écrit pour le Laboratoire de la langue (M. Lesage, enseignant de français), licence CC BY-NC-SA 4.0.
-   Chaque parcours suit un ordre en « temps » qui mêlent les domaines (le verbe et son sujet, puis le groupe nominal, puis les compléments…),
+   Chaque parcours suit un ordre en « temps » qui mêlent les domaines (le verbe et son sujet, puis le groupe nominal, puis les compléments…),
    d’après le programme de cycle 3 (BO n° 16, 2025), la progression en langue de 5ᵉ d’Éduscol et la progression spiralaire de B. Colau.
    Les étapes gardent leur identifiant et leur place dans NPARC[pid].modules : la progression des élèves, les plans de travail,
    les séries et les adresses #etape-pid-i ne changent pas. Seuls l’affichage et la navigation suivent l’ordre des temps.
@@ -37995,7 +37995,7 @@ window.SORTIE_VAR = {
 })();
 
 ;
-/* Laboratoire — lot D3 étendu (30/11/2026) : texte du module (affiché dans la gamme d’écriture), exercice « Dans le texte »,
+/* Laboratoire — lot D3 étendu (30/11/2026) : texte du module (affiché dans la gamme d’écriture), exercice « Dans le texte »,
    défis de production (réécrire, piéger, corriger une copie) et gamme d’écriture pour toutes les étapes. Généré par gen_lotd/gen.py.
    Textes : extraits d’auteurs du domaine public, source indiquée sous chaque texte. */
 (function () {
@@ -50294,7 +50294,7 @@ window.SORTIE_VAR = {
 })();
 
 ;
-/* Laboratoire — lot E (30/11/2026), audit « Varier les QCM » : un troisième choix pour les questions à deux choix de « S’exercer »
+/* Laboratoire — lot E (30/11/2026), audit « Varier les QCM » : un troisième choix pour les questions à deux choix de « S’exercer »
    (6ᵉ à 3ᵉ et FLE ; le socle garde deux choix, comme les bases et le Réflexe). Avec trois choix, la première erreur donne
    droit au rappel de méthode et à un second essai (lot B). Généré par gen_lote/gen.py. Chargé après lot-d-ext.js. */
 (function () {
@@ -50793,7 +50793,7 @@ window.SORTIE_VAR = {
 ],
 "5-P4": [
 [
-"Dans <i>« Nous partirons d’ici demain », annonça le capitaine.</i>, <i>nous</i> désigne…",
+"Dans <i>« Nous partirons d’ici demain », annonça le capitaine.</i>, <i>nous</i> désigne…",
 [
 "les lecteurs",
 "le capitaine seul",
@@ -50802,7 +50802,7 @@ window.SORTIE_VAR = {
 "le capitaine et ses compagnons"
 ],
 [
-"<i>« Je reviendrai demain. »</i> rapporté dans un récit au passé donne :",
+"<i>« Je reviendrai demain. »</i> rapporté dans un récit au passé donne :",
 [
 "Il déclara qu’il reviendrait le lendemain.",
 "Il déclara qu’il reviendra demain.",
@@ -52341,7 +52341,7 @@ window.SORTIE_VAR = {
 ],
 "F-A2-2": [
 [
-"Consigne : <i>« Relevez les adjectifs. »</i> Il faut…",
+"Consigne : <i>« Relevez les adjectifs. »</i> Il faut…",
 [
 "inventer des adjectifs",
 "trouver les adjectifs et les recopier",
@@ -52350,7 +52350,7 @@ window.SORTIE_VAR = {
 "trouver les adjectifs et les recopier"
 ],
 [
-"Consigne : <i>« Justifiez. »</i> Il faut…",
+"Consigne : <i>« Justifiez. »</i> Il faut…",
 [
 "dire pourquoi",
 "recopier",
@@ -52511,7 +52511,7 @@ window.SORTIE_VAR = {
 "dire qui parle"
 ],
 [
-"<i>Sami dit : « J’ai perdu mon sac. »</i> →",
+"<i>Sami dit : « J’ai perdu mon sac. »</i> →",
 [
 "Sami dit qu’il a perdu son sac.",
 "Sami dit que j’ai perdu mon sac.",
@@ -52520,7 +52520,7 @@ window.SORTIE_VAR = {
 "Sami dit qu’il a perdu son sac."
 ],
 [
-"<i>Elle me demande : « Tu as faim ? »</i> →",
+"<i>Elle me demande : « Tu as faim ? »</i> →",
 [
 "Elle me demande si j’ai faim.",
 "Elle me demande si tu as faim.",
@@ -52529,7 +52529,7 @@ window.SORTIE_VAR = {
 "Elle me demande si j’ai faim."
 ],
 [
-"<i>Ma mère me dit : « Range ta chambre. »</i> →",
+"<i>Ma mère me dit : « Range ta chambre. »</i> →",
 [
 "Ma mère me dit de ranger sa chambre.",
 "Ma mère me dit de ranger ma chambre.",
@@ -52547,7 +52547,7 @@ window.SORTIE_VAR = {
 "deux-points et guillemets"
 ],
 [
-"<i>Il a dit : « Je viendrai. »</i> →",
+"<i>Il a dit : « Je viendrai. »</i> →",
 [
 "Il a dit que je viendrai.",
 "Il a dit qu’il viendra.",
@@ -52696,9 +52696,10 @@ window.SORTIE_VAR = {
 ]
 ]
 };
+  const net = function (t) { return String(t).replace(/[\u00a0\u202f]/g, ' '); }; /* espaces insécables ou non : même question */
   Object.keys(O).forEach(function (id) { const s = ETAPES[id]; if (!s) return;
     O[id].forEach(function (q) { (s.exos || []).forEach(function (e) { if (e.kind !== 'choice') return;
-      e.items.forEach(function (it) { if (it[0] === q[0] && it[1] === q[2]) it[3] = q[1]; }); }); }); });
+      e.items.forEach(function (it) { if (net(it[0]) === net(q[0]) && net(it[1]) === net(q[2])) it[3] = q[1]; }); }); }); });
 })();
 
 ;
@@ -53051,7 +53052,7 @@ APPRO.n6 = {
         ] }
     ],
     d: [
-      { kind: 'fleche', titre: 'Le COD placé avant', consigne: 'Touche le mot qui commande l’accord, ou « Pas d’accord », puis choisis la forme.',
+      { kind: 'fleche', titre: 'Le COD placé avant', consigne: 'Touche le mot qui commande l’accord, ou « Pas d’accord », puis choisis la forme.',
         items: [
           { g: ['Ces fleurs,', 'je', 'les', 'ai', '…'], pp: 4, cible: 2, o: ['cueilli', 'cueillies'], r: 'cueillies', x: '<i>les</i> (= ces fleurs) est un COD placé avant : féminin pluriel.', err: 'pp-avoir-cod' },
           { g: ['Mes clés ?', 'Je', 'les', 'ai', '…'], pp: 4, cible: 2, o: ['perdu', 'perdues'], r: 'perdues', x: '<i>les</i> = mes clés : féminin pluriel.', err: 'pp-avoir-cod' },
@@ -53391,8 +53392,8 @@ APPRO.n3 = {
         ] },
       { kind: 'transformer', titre: 'Passer au discours indirect libre', consigne: 'Récris les paroles au discours indirect libre (temps du récit, 3<sup>e</sup> personne, sans guillemets).', err: 'dil',
         items: [
-          { p: '<i>Il pensa : « Je dois partir ce soir. »</i>', r: 'Il devait partir ce soir-là.|Il devait partir le soir même.', x: 'Présent → imparfait ; <i>je</i> → <i>il</i> ; <i>ce soir</i> → <i>ce soir-là</i>.' },
-          { p: '<i>Elle se dit : « Comme je suis bête ! »</i>', r: 'Comme elle était bête !', x: 'L’exclamation reste : c’est la voix du personnage.' }
+          { p: '<i>Il pensa : « Je dois partir ce soir. »</i>', r: 'Il devait partir ce soir-là.|Il devait partir le soir même.', x: 'Présent → imparfait ; <i>je</i> → <i>il</i> ; <i>ce soir</i> → <i>ce soir-là</i>.' },
+          { p: '<i>Elle se dit : « Comme je suis bête ! »</i>', r: 'Comme elle était bête !', x: 'L’exclamation reste : c’est la voix du personnage.' }
         ] },
       { kind: 'choice', titre: 'Repérer le point de vue', err: 'dil',
         items: [
@@ -53572,7 +53573,7 @@ APPRO.n3 = {
         ] }
     ],
     d: [
-      { kind: 'fleche', titre: 'Le relatif que et l’accord', consigne: 'Touche le mot qui commande l’accord, ou « Pas d’accord », puis choisis la forme.', err: 'pp-relatif',
+      { kind: 'fleche', titre: 'Le relatif que et l’accord', consigne: 'Touche le mot qui commande l’accord, ou « Pas d’accord », puis choisis la forme.', err: 'pp-relatif',
         items: [
           { g: ['Les excuses', 'qu’', 'il', 'a', '…'], pp: 4, cible: 1, o: ['présenté', 'présentées'], r: 'présentées', x: '<i>qu’</i> = les excuses : féminin pluriel.' },
           { g: ['Les kilomètres', 'qu’', 'il', 'a', '…'], pp: 4, cible: -1, o: ['couru', 'courus'], r: 'couru', x: '<i>courir</i> des kilomètres : complément de mesure, pas un COD. Pas d’accord.' },
@@ -53940,15 +53941,15 @@ APPRO.n4 = {
     d: [
       { kind: 'transformer', titre: 'Rapporter au passé', consigne: 'Récris au discours indirect, en commençant par le verbe introducteur donné.', err: 'discours-indirect',
         items: [
-          { p: '<i>« Je pars ce soir », a dit Léo.</i> → <i>Léo a dit…</i>', r: 'Léo a dit qu’il partait ce soir-là.', x: 'Présent → imparfait ; <i>ce soir</i> → <i>ce soir-là</i>.' },
-          { p: '<i>« J’ai perdu mes clés », a dit Inès.</i> → <i>Inès a dit…</i>', r: 'Inès a dit qu’elle avait perdu ses clés.', x: 'Passé composé → plus-que-parfait ; <i>mes</i> → <i>ses</i>.' },
-          { p: '<i>« Tu réussiras », m’a dit ma mère.</i> → <i>Ma mère m’a dit…</i>', r: 'Ma mère m’a dit que je réussirais.', x: 'Futur → conditionnel ; <i>tu</i> → <i>je</i>.' }
+          { p: '<i>« Je pars ce soir », a dit Léo.</i> → <i>Léo a dit…</i>', r: 'Léo a dit qu’il partait ce soir-là.', x: 'Présent → imparfait ; <i>ce soir</i> → <i>ce soir-là</i>.' },
+          { p: '<i>« J’ai perdu mes clés », a dit Inès.</i> → <i>Inès a dit…</i>', r: 'Inès a dit qu’elle avait perdu ses clés.', x: 'Passé composé → plus-que-parfait ; <i>mes</i> → <i>ses</i>.' },
+          { p: '<i>« Tu réussiras », m’a dit ma mère.</i> → <i>Ma mère m’a dit…</i>', r: 'Ma mère m’a dit que je réussirais.', x: 'Futur → conditionnel ; <i>tu</i> → <i>je</i>.' }
         ] },
       { kind: 'transformer', titre: 'Rapporter une question ou un ordre', consigne: 'Récris au discours indirect.', err: 'interro-indirecte',
         items: [
-          { p: '<i>« As-tu faim ? » m’a-t-il demandé.</i> → <i>Il m’a demandé…</i>', r: 'Il m’a demandé si j’avais faim.', x: 'Question fermée : <i>si</i> ; présent → imparfait.' },
-          { p: '<i>« Que veux-tu ? » m’a-t-elle demandé.</i> → <i>Elle m’a demandé…</i>', r: 'Elle m’a demandé ce que je voulais.', x: '<i>que</i> → <i>ce que</i>.' },
-          { p: '<i>« Fermez la porte ! » a ordonné le directeur.</i> → <i>Le directeur a ordonné…</i>', r: 'Le directeur a ordonné de fermer la porte.|Le directeur a ordonné qu’on ferme la porte.', x: 'L’impératif devient <i>de</i> + infinitif.', err: 'discours-indirect' }
+          { p: '<i>« As-tu faim ? » m’a-t-il demandé.</i> → <i>Il m’a demandé…</i>', r: 'Il m’a demandé si j’avais faim.', x: 'Question fermée : <i>si</i> ; présent → imparfait.' },
+          { p: '<i>« Que veux-tu ? » m’a-t-elle demandé.</i> → <i>Elle m’a demandé…</i>', r: 'Elle m’a demandé ce que je voulais.', x: '<i>que</i> → <i>ce que</i>.' },
+          { p: '<i>« Fermez la porte ! » a ordonné le directeur.</i> → <i>Le directeur a ordonné…</i>', r: 'Le directeur a ordonné de fermer la porte.|Le directeur a ordonné qu’on ferme la porte.', x: 'L’impératif devient <i>de</i> + infinitif.', err: 'discours-indirect' }
         ] },
       { kind: 'choice', titre: 'Le bon indicateur de temps', err: 'discours-indirect',
         items: [
@@ -54161,7 +54162,7 @@ APPRO.n4 = {
         ] }
     ],
     d: [
-      { kind: 'fleche', titre: 'Accorder le participe', consigne: 'Touche le COD placé avant qui commande l’accord, ou « Pas d’accord », puis choisis la forme.',
+      { kind: 'fleche', titre: 'Accorder le participe', consigne: 'Touche le COD placé avant qui commande l’accord, ou « Pas d’accord », puis choisis la forme.',
         items: [
           { g: ['Les décisions', 'qu’', 'il', 'a', '…'], pp: 4, cible: 1, o: ['pris', 'prises'], r: 'prises', x: '<i>qu’</i> = les décisions : féminin pluriel.', err: 'pp-avoir-cod' },
           { g: ['La pièce', 'que', 'j’', 'ai', '…', 'voir'], pp: 4, cible: -1, o: ['voulu', 'voulue'], r: 'voulu', x: '<i>que</i> est COD de <i>voir</i>, pas de <i>voulu</i> : pas d’accord.', err: 'pp-avoir-cod' },
@@ -54711,7 +54712,7 @@ APPRO.n5 = {
         ] }
     ],
     d: [
-      { kind: 'fleche', titre: 'Participe passé avec avoir', consigne: 'Touche le COD placé avant qui commande l’accord, ou « Pas d’accord ».',
+      { kind: 'fleche', titre: 'Participe passé avec avoir', consigne: 'Touche le COD placé avant qui commande l’accord, ou « Pas d’accord ».',
         items: [
           { g: ['Les fautes', 'que', 'tu', 'as', '…'], pp: 4, cible: 1, o: ['fait', 'faites'], r: 'faites', x: '<i>que</i> = les fautes, COD placé avant : féminin pluriel.', err: 'pp-avoir-cod' },
           { g: ['Mes amies', 'ont', '…', 'une surprise'], pp: 2, cible: -1, o: ['préparé', 'préparées'], r: 'préparé', x: 'COD placé après : pas d’accord.', err: 'pp-avoir-sujet' },
@@ -58009,7 +58010,7 @@ APPRO.nfle = {
           ] },
         { kind: 'fleche', reprise: true, pasAccord: false, titre: 'Choisir le bon pronom', consigne: 'Touche le nom repris, puis choisis le pronom qui convient.', err: 'reprise-choix',
           items: [
-            { g: ['Un jour qu’elle était à cette fontaine,', 'il vint à', 'elle', 'une pauvre femme', 'qui', '…', 'pria de lui donner à boire.'], pp: 5, cible: 2, o: ['la', 'lui', 'le'], r: 'la', x: 'La pauvre femme prie la jeune fille : <i>la</i> reprend <i>elle</i>, qui désigne la jeune fille. Un pronom peut aussi reprendre un autre pronom. Charles Perrault, « Les Fées ».' },
+            { g: ['Un jour qu’elle était à cette fontaine,', 'il vint à', 'elle', 'une pauvre femme', 'qui', '…', 'pria de lui donner à boire.'], pp: 5, cible: 2, o: ['la', 'lui', 'le'], r: 'la', x: 'La pauvre femme prie la jeune fille : <i>la</i> reprend <i>elle</i>, qui désigne la jeune fille. Un pronom peut aussi reprendre un autre pronom. Charles Perrault, « Les Fées ».' },
             { g: ['Le loup', 'emporte', 'l’agneau', 'au fond des forêts,', 'et puis', '…', 'mange.'], pp: 5, cible: 2, o: ['le', 'la', 'lui'], r: 'le', x: 'Phrase adaptée de La Fontaine : <i>Le loup l’emporte, et puis le mange.</i>' }
           ] }
       ],
@@ -63569,7 +63570,7 @@ window.CARTES_FC = {"homophones:a-a":[["Mon petit frère <b>……</b> perdu sa 
 ;
 /* Questions écrites pour les tests de ceintures (Augustin, 26/11/2026) : elles complètent les questions des parcours
    et des flashcards là où il y en avait moins de quinze. Même format que ceintures-cartes.js : [question, réponse, [choix], explication].
-   Ajoutées à CARTES_FC sous les groupes « plus:… ». Contenus du Laboratoire, CC BY-NC-SA 4.0. */
+   Ajoutées à CARTES_FC sous les groupes « plus:… ». Contenus du Laboratoire, CC BY-NC-SA 4.0. */
 window.CARTES_FC = window.CARTES_FC || {};
 Object.assign(window.CARTES_FC, {
   'plus:paronymes': [
@@ -64175,8 +64176,8 @@ Object.assign(window.CARTES_FC, {
 
 ;
 /* ====================================================================
-   Ceintures : nouvelles questions écrites pour chaque ceinture (Augustin, 23/12/2026 : « Multiplie par 4 toutes les questions
-   des diagnostics et des ceintures. Relis-les. »). Une liste par ceinture, groupe « ceint:<échelle>-<niveau>-<couleur> »,
+   Ceintures : nouvelles questions écrites pour chaque ceinture (Augustin, 23/12/2026 : « Multiplie par 4 toutes les questions
+   des diagnostics et des ceintures. Relis-les. »). Une liste par ceinture, groupe « ceint:<échelle>-<niveau>-<couleur> »,
    lue par poolDe (ceintures.js) au niveau de la ceinture. Même format que ceintures-cartes.js : [question, réponse, [choix], explication].
    Contenus du Laboratoire, CC BY-NC-SA 4.0. Phrases inventées pour l’exercice, sauf mention de l’auteur.
    ==================================================================== */
@@ -106523,10 +106524,10 @@ window.FLUENCE_TEXTES = [{"id": "f6-poucet", "niv": "6", "titre": "Le Petit Pouc
 window.FABRIQUE_BANQUE = {"M":[{"id":"re","t":"P","f":"re-","v":["ré-","r-"],"s":"de nouveau ; en arrière","n":"6","o":"latin","th":"Temps et ordre"},{"id":"de","t":"P","f":"dé-","v":["dés-","de-"],"s":"défaire, enlever ; le contraire de","n":"6","o":"latin","th":"Négation, contraire"},{"id":"in","t":"P","f":"in-","v":["im-","il-","ir-"],"s":"pas, le contraire de","n":"6","o":"latin","th":"Négation, contraire"},{"id":"inD","t":"P","f":"in-","v":["im-"],"s":"dans, vers l’intérieur","n":"4","o":"latin","th":"Lieu, direction"},{"id":"mal","t":"P","f":"mal-","v":[],"s":"mal, pas bien","n":"6","o":"latin","th":"Négation, contraire"},{"id":"me","t":"P","f":"mé-","v":["més-"],"s":"mal, de travers","n":"5","o":"germanique","th":"Négation, contraire"},{"id":"a","t":"P","f":"a-","v":["an-"],"s":"sans, pas","n":"4","o":"grec","th":"Négation, contraire"},{"id":"anti","t":"P","f":"anti-","v":["ant-"],"s":"contre","n":"5","o":"grec","th":"Négation, contraire"},{"id":"contre","t":"P","f":"contre-","v":["contra-"],"s":"contre, en sens contraire","n":"5","o":"latin","th":"Négation, contraire"},{"id":"non","t":"P","f":"non-","v":[],"s":"pas","n":"5","o":"latin","th":"Négation, contraire"},{"id":"dys","t":"P","f":"dys-","v":[],"s":"mal, avec difficulté","n":"3","o":"grec","th":"Négation, contraire"},{"id":"para","t":"P","f":"para-","v":[],"s":"qui protège contre","n":"5","o":"italien","th":"Négation, contraire"},{"id":"pre","t":"P","f":"pré-","v":[],"s":"avant","n":"6","o":"latin","th":"Temps et ordre"},{"id":"post","t":"P","f":"post-","v":[],"s":"après","n":"4","o":"latin","th":"Temps et ordre"},{"id":"pro","t":"P","f":"pro-","v":[],"s":"en avant ; avant","n":"4","o":"latin","th":"Temps et ordre"},{"id":"retro","t":"P","f":"rétro-","v":[],"s":"en arrière","n":"3","o":"latin","th":"Temps et ordre"},{"id":"neo","t":"P","f":"néo-","v":[],"s":"nouveau","n":"3","o":"grec","th":"Temps et ordre"},{"id":"paleo","t":"P","f":"paléo-","v":[],"s":"ancien","n":"4","o":"grec","th":"Temps et ordre"},{"id":"archeo","t":"P","f":"archéo-","v":[],"s":"ancien","n":"4","o":"grec","th":"Temps et ordre"},{"id":"sous","t":"P","f":"sous-","v":["sou-"],"s":"en dessous","n":"6","o":"latin","th":"Lieu, direction"},{"id":"sur","t":"P","f":"sur-","v":[],"s":"au-dessus ; trop","n":"6","o":"latin","th":"Lieu, direction"},{"id":"super","t":"P","f":"super-","v":[],"s":"au-dessus ; plus que","n":"5","o":"latin","th":"Intensité"},{"id":"hyper","t":"P","f":"hyper-","v":[],"s":"au-delà, beaucoup trop","n":"4","o":"grec","th":"Intensité"},{"id":"hypo","t":"P","f":"hypo-","v":[],"s":"en dessous","n":"3","o":"grec","th":"Lieu, direction"},{"id":"ultra","t":"P","f":"ultra-","v":[],"s":"au-delà, extrêmement","n":"4","o":"latin","th":"Intensité"},{"id":"archi","t":"P","f":"archi-","v":[],"s":"tout à fait, au plus haut point","n":"4","o":"grec","th":"Intensité"},{"id":"extra","t":"P","f":"extra-","v":[],"s":"en dehors de ; très","n":"5","o":"latin","th":"Lieu, direction"},{"id":"inter","t":"P","f":"inter-","v":[],"s":"entre","n":"5","o":"latin","th":"Lieu, direction"},{"id":"entre","t":"P","f":"entre-","v":["entr-"],"s":"entre ; à moitié ; l’un l’autre","n":"5","o":"latin","th":"Lieu, direction"},{"id":"trans","t":"P","f":"trans-","v":[],"s":"à travers, de l’autre côté","n":"4","o":"latin","th":"Lieu, direction"},{"id":"en","t":"P","f":"en-","v":["em-"],"s":"dans, mettre dans","n":"6","o":"latin","th":"Lieu, direction"},{"id":"ex","t":"P","f":"ex-","v":["é-"],"s":"hors de, vers l’extérieur","n":"4","o":"latin","th":"Lieu, direction"},{"id":"ad","t":"P","f":"ad-","v":["a-","ac-","ap-","at-"],"s":"vers, à","n":"5","o":"latin","th":"Lieu, direction"},{"id":"peri","t":"P","f":"péri-","v":[],"s":"autour","n":"3","o":"grec","th":"Lieu, direction"},{"id":"circon","t":"P","f":"circon-","v":[],"s":"autour","n":"3","o":"latin","th":"Lieu, direction"},{"id":"dia","t":"P","f":"dia-","v":[],"s":"à travers","n":"4","o":"grec","th":"Lieu, direction"},{"id":"epi","t":"P","f":"épi-","v":[],"s":"sur, au-dessus","n":"3","o":"grec","th":"Lieu, direction"},{"id":"tele","t":"P","f":"télé-","v":["téle-"],"s":"loin, à distance","n":"5","o":"grec","th":"Lieu, direction"},{"id":"co","t":"P","f":"co-","v":["con-","com-","col-","cor-"],"s":"avec, ensemble","n":"5","o":"latin","th":"Avec, ensemble"},{"id":"syn","t":"P","f":"syn-","v":["sym-"],"s":"avec, ensemble","n":"3","o":"grec","th":"Avec, ensemble"},{"id":"auto","t":"P","f":"auto-","v":[],"s":"soi-même","n":"5","o":"grec","th":"Avec, ensemble"},{"id":"homo","t":"P","f":"homo-","v":[],"s":"même, semblable","n":"3","o":"grec","th":"Avec, ensemble"},{"id":"bien","t":"P","f":"bien-","v":[],"s":"bien","n":"5","o":"latin","th":"Manière"},{"id":"eu","t":"P","f":"eu-","v":[],"s":"bien, agréablement","n":"3","o":"grec","th":"Manière"},{"id":"ortho","t":"P","f":"ortho-","v":[],"s":"droit, correct","n":"4","o":"grec","th":"Manière"},{"id":"vice","t":"P","f":"vice-","v":[],"s":"à la place de","n":"4","o":"latin","th":"Manière"},{"id":"mi","t":"P","f":"mi-","v":[],"s":"à moitié, au milieu","n":"6","o":"latin","th":"Nombre et mesure"},{"id":"demi","t":"P","f":"demi-","v":[],"s":"à moitié","n":"6","o":"latin","th":"Nombre et mesure"},{"id":"semi","t":"P","f":"semi-","v":[],"s":"à moitié","n":"4","o":"latin","th":"Nombre et mesure"},{"id":"hemi","t":"P","f":"hémi-","v":[],"s":"à moitié","n":"3","o":"grec","th":"Nombre et mesure"},{"id":"uni","t":"P","f":"uni-","v":[],"s":"un seul","n":"5","o":"latin","th":"Nombre et mesure"},{"id":"mono","t":"P","f":"mono-","v":["mon-"],"s":"un seul","n":"4","o":"grec","th":"Nombre et mesure"},{"id":"bi","t":"P","f":"bi-","v":["bis-"],"s":"deux","n":"6","o":"latin","th":"Nombre et mesure"},{"id":"tri","t":"P","f":"tri-","v":[],"s":"trois","n":"6","o":"latin","th":"Nombre et mesure"},{"id":"quadri","t":"P","f":"quadri-","v":["quadru-"],"s":"quatre","n":"4","o":"latin","th":"Nombre et mesure"},{"id":"penta","t":"P","f":"penta-","v":[],"s":"cinq","n":"4","o":"grec","th":"Nombre et mesure"},{"id":"hexa","t":"P","f":"hexa-","v":[],"s":"six","n":"4","o":"grec","th":"Nombre et mesure"},{"id":"octo","t":"P","f":"octo-","v":[],"s":"huit","n":"4","o":"grec","th":"Nombre et mesure"},{"id":"cent","t":"P","f":"cent-","v":["centi-"],"s":"cent ; centième","n":"5","o":"latin","th":"Nombre et mesure"},{"id":"milli","t":"P","f":"milli-","v":[],"s":"mille ; millième","n":"5","o":"latin","th":"Nombre et mesure"},{"id":"kilo","t":"P","f":"kilo-","v":[],"s":"mille","n":"5","o":"grec","th":"Nombre et mesure"},{"id":"multi","t":"P","f":"multi-","v":[],"s":"nombreux, plusieurs","n":"5","o":"latin","th":"Nombre et mesure"},{"id":"poly","t":"P","f":"poly-","v":[],"s":"plusieurs","n":"4","o":"grec","th":"Nombre et mesure"},{"id":"micro","t":"P","f":"micro-","v":[],"s":"très petit","n":"5","o":"grec","th":"Nombre et mesure"},{"id":"mini","t":"P","f":"mini-","v":[],"s":"très petit","n":"6","o":"latin","th":"Nombre et mesure"},{"id":"mega","t":"P","f":"méga-","v":[],"s":"très grand","n":"4","o":"grec","th":"Nombre et mesure"},{"id":"equi","t":"P","f":"équi-","v":[],"s":"égal","n":"4","o":"latin","th":"Nombre et mesure"},{"id":"omni","t":"P","f":"omni-","v":[],"s":"tout","n":"3","o":"latin","th":"Nombre et mesure"},{"id":"faire","t":"R","f":"faire","v":["fait"],"s":"réaliser, fabriquer","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"lire","t":"R","f":"lire","v":["lis","lect"],"s":"comprendre un texte écrit","n":"6","o":"latin","th":"Dire, lire, écrire"},{"id":"ecrire","t":"R","f":"écrire","v":["écrit","crire","scrire","script","scrit"],"s":"tracer des lettres, des mots","n":"5","o":"latin","th":"Dire, lire, écrire"},{"id":"dire","t":"R","f":"dire","v":["dict"],"s":"exprimer par la parole","n":"5","o":"latin","th":"Dire, lire, écrire"},{"id":"voc","t":"R","f":"voc-","v":[],"s":"la voix ; appeler","n":"4","o":"latin","th":"Dire, lire, écrire"},{"id":"onyme","t":"R","f":"-onyme","v":["nyme"],"s":"le nom","n":"4","o":"grec","th":"Dire, lire, écrire"},{"id":"lingue","t":"R","f":"-lingue","v":["lingu"],"s":"la langue","n":"4","o":"latin","th":"Dire, lire, écrire"},{"id":"glotte","t":"R","f":"-glotte","v":[],"s":"la langue","n":"3","o":"grec","th":"Dire, lire, écrire"},{"id":"log","t":"R","f":"log-","v":["logue"],"s":"la parole ; la science","n":"4","o":"grec","th":"Dire, lire, écrire"},{"id":"graph","t":"R","f":"graph-","v":["graphe"],"s":"écrire, dessiner","n":"4","o":"grec","th":"Dire, lire, écrire"},{"id":"gramme","t":"R","f":"-gramme","v":[],"s":"la lettre ; le poids","n":"4","o":"grec","th":"Dire, lire, écrire"},{"id":"lex","t":"R","f":"lex-","v":[],"s":"le mot, la lecture","n":"3","o":"grec","th":"Dire, lire, écrire"},{"id":"syllabe","t":"R","f":"syllabe","v":[],"s":"groupe de sons prononcés d’une seule émission de voix","n":"5","o":"grec","th":"Dire, lire, écrire"},{"id":"biblio","t":"R","f":"biblio-","v":[],"s":"le livre","n":"4","o":"grec","th":"Dire, lire, écrire"},{"id":"calli","t":"R","f":"calli-","v":[],"s":"beau","n":"4","o":"grec","th":"Dire, lire, écrire"},{"id":"cri","t":"R","f":"cri","v":[],"s":"son aigu poussé avec la voix","n":"6","o":"latin","th":"Dire, lire, écrire"},{"id":"vanter","t":"R","f":"vanter","v":["vant"],"s":"dire du bien de","n":"5","o":"latin","th":"Dire, lire, écrire"},{"id":"voir","t":"R","f":"voir","v":["voy","vis"],"s":"percevoir avec les yeux","n":"5","o":"latin","th":"Voir, entendre, sentir"},{"id":"aud","t":"R","f":"aud-","v":["audit"],"s":"entendre","n":"4","o":"latin","th":"Voir, entendre, sentir"},{"id":"spect","t":"R","f":"spect-","v":[],"s":"regarder","n":"4","o":"latin","th":"Voir, entendre, sentir"},{"id":"scope","t":"R","f":"-scope","v":[],"s":"observer","n":"4","o":"grec","th":"Voir, entendre, sentir"},{"id":"phon","t":"R","f":"phon-","v":["phone"],"s":"le son, la voix","n":"4","o":"grec","th":"Voir, entendre, sentir"},{"id":"son","t":"R","f":"son","v":[],"s":"ce que l’on entend","n":"5","o":"latin","th":"Voir, entendre, sentir"},{"id":"path","t":"R","f":"-path-","v":[],"s":"ce que l’on ressent, souffrir","n":"3","o":"grec","th":"Voir, entendre, sentir"},{"id":"sensible","t":"R","f":"sensible","v":[],"s":"qui ressent facilement","n":"4","o":"latin","th":"Voir, entendre, sentir"},{"id":"porter","t":"R","f":"porter","v":["port"],"s":"tenir une chose en la déplaçant","n":"5","o":"latin","th":"Mouvement"},{"id":"jeter","t":"R","f":"jeter","v":["jet","ject"],"s":"lancer","n":"4","o":"latin","th":"Mouvement"},{"id":"duire","t":"R","f":"-duire","v":["duc","duct"],"s":"conduire, mener","n":"4","o":"latin","th":"Mouvement"},{"id":"tract","t":"R","f":"tract-","v":[],"s":"tirer","n":"4","o":"latin","th":"Mouvement"},{"id":"rompre","t":"R","f":"rompre","v":["rupt"],"s":"casser, briser","n":"4","o":"latin","th":"Mouvement"},{"id":"mobile","t":"R","f":"mobile","v":["mot"],"s":"qui bouge ; le mouvement","n":"4","o":"latin","th":"Mouvement"},{"id":"courir","t":"R","f":"courir","v":[],"s":"aller vite en courant","n":"5","o":"latin","th":"Mouvement"},{"id":"mener","t":"R","f":"mener","v":["men"],"s":"conduire quelqu’un","n":"5","o":"latin","th":"Mouvement"},{"id":"tirer","t":"R","f":"tirer","v":[],"s":"amener vers soi","n":"5","o":"latin","th":"Mouvement"},{"id":"poser","t":"R","f":"poser","v":[],"s":"mettre quelque part","n":"5","o":"latin","th":"Mouvement"},{"id":"voler","t":"R","f":"voler","v":[],"s":"se déplacer dans l’air","n":"6","o":"latin","th":"Mouvement"},{"id":"monter","t":"R","f":"monter","v":[],"s":"aller vers le haut ; assembler","n":"6","o":"latin","th":"Mouvement"},{"id":"plonger","t":"R","f":"plonger","v":["plonge"],"s":"sauter dans l’eau la tête la première","n":"6","o":"latin","th":"Mouvement"},{"id":"glisser","t":"R","f":"glisser","v":["gliss"],"s":"se déplacer sans frottement","n":"6","o":"latin","th":"Mouvement"},{"id":"patin","t":"R","f":"patin","v":[],"s":"chaussure munie d’une lame ou de roulettes","n":"6","o":"français","th":"Mouvement"},{"id":"exploser","t":"R","f":"exploser","v":["explos"],"s":"éclater brutalement","n":"5","o":"latin","th":"Mouvement"},{"id":"chute","t":"R","f":"chute","v":[],"s":"le fait de tomber","n":"6","o":"latin","th":"Mouvement"},{"id":"loc","t":"R","f":"loc-","v":["loco"],"s":"le lieu","n":"4","o":"latin","th":"Mouvement"},{"id":"naute","t":"R","f":"-naute","v":["naut"],"s":"le navigateur","n":"4","o":"grec","th":"Mouvement"},{"id":"aero","t":"R","f":"aéro-","v":[],"s":"l’air","n":"4","o":"grec","th":"Mouvement"},{"id":"portL","t":"R","f":"port","v":[],"s":"lieu où arrivent bateaux ou avions","n":"5","o":"latin","th":"Mouvement"},{"id":"drome","t":"R","f":"-drome","v":[],"s":"la course, la piste","n":"4","o":"grec","th":"Mouvement"},{"id":"avion","t":"R","f":"avion","v":[],"s":"appareil qui vole","n":"6","o":"latin","th":"Mouvement"},{"id":"velo","t":"R","f":"vélo","v":[],"s":"bicyclette","n":"6","o":"français","th":"Mouvement"},{"id":"bus","t":"R","f":"bus","v":[],"s":"véhicule de transport en commun","n":"6","o":"latin","th":"Mouvement"},{"id":"barque","t":"R","f":"barque","v":["barqu"],"s":"petit bateau","n":"6","o":"latin","th":"Mouvement"},{"id":"cycle","t":"R","f":"cycle","v":["cycl"],"s":"le cercle, la roue","n":"5","o":"grec","th":"Sciences et mesures"},{"id":"metre","t":"R","f":"mètre","v":["métr"],"s":"la mesure","n":"4","o":"grec","th":"Sciences et mesures"},{"id":"gone","t":"R","f":"-gone","v":["gon"],"s":"l’angle","n":"4","o":"grec","th":"Sciences et mesures"},{"id":"angle","t":"R","f":"angle","v":[],"s":"coin formé par deux lignes","n":"5","o":"latin","th":"Sciences et mesures"},{"id":"rect","t":"R","f":"rect-","v":["recti"],"s":"droit","n":"4","o":"latin","th":"Sciences et mesures"},{"id":"ligne","t":"R","f":"ligne","v":[],"s":"trait","n":"5","o":"latin","th":"Sciences et mesures"},{"id":"latere","t":"R","f":"-latère","v":["latér"],"s":"le côté","n":"4","o":"latin","th":"Sciences et mesures"},{"id":"cercle","t":"R","f":"cercle","v":["circul"],"s":"figure ronde","n":"5","o":"latin","th":"Sciences et mesures"},{"id":"sphere","t":"R","f":"sphère","v":[],"s":"la boule","n":"3","o":"grec","th":"Sciences et mesures"},{"id":"fer","t":"R","f":"-fère","v":["fér"],"s":"porter","n":"3","o":"latin","th":"Sciences et mesures"},{"id":"therm","t":"R","f":"therm-","v":["thermo"],"s":"la chaleur","n":"4","o":"grec","th":"Sciences et mesures"},{"id":"chrono","t":"R","f":"chrono-","v":[],"s":"le temps","n":"4","o":"grec","th":"Sciences et mesures"},{"id":"photo","t":"R","f":"photo-","v":[],"s":"la lumière","n":"4","o":"grec","th":"Sciences et mesures"},{"id":"electrique","t":"R","f":"électrique","v":[],"s":"qui fonctionne à l’électricité","n":"5","o":"grec","th":"Sciences et mesures"},{"id":"heure","t":"R","f":"heure","v":[],"s":"durée de soixante minutes","n":"6","o":"latin","th":"Temps"},{"id":"temps","t":"R","f":"temps","v":[],"s":"durée, moment","n":"6","o":"latin","th":"Temps"},{"id":"tempor","t":"R","f":"tempor-","v":[],"s":"le temps","n":"3","o":"latin","th":"Temps"},{"id":"jour","t":"R","f":"jour","v":["journ"],"s":"la journée","n":"6","o":"latin","th":"Temps"},{"id":"nuit","t":"R","f":"nuit","v":[],"s":"moment où il fait noir","n":"6","o":"latin","th":"Temps"},{"id":"soir","t":"R","f":"soir","v":[],"s":"la fin de la journée","n":"6","o":"latin","th":"Temps"},{"id":"matin","t":"R","f":"matin","v":[],"s":"le début de la journée","n":"6","o":"latin","th":"Temps"},{"id":"ann","t":"R","f":"ann-","v":[],"s":"l’année","n":"4","o":"latin","th":"Temps"},{"id":"mens","t":"R","f":"mens-","v":["mestre","mestr"],"s":"le mois","n":"4","o":"latin","th":"Temps"},{"id":"bio","t":"R","f":"bio-","v":[],"s":"la vie","n":"4","o":"grec","th":"Corps et vie"},{"id":"naitre","t":"R","f":"naitre","v":["nat","naiss"],"s":"venir au monde","n":"5","o":"latin","th":"Corps et vie"},{"id":"vivre","t":"R","f":"vivre","v":["viv","vit"],"s":"être en vie","n":"5","o":"latin","th":"Corps et vie"},{"id":"mort","t":"R","f":"mort","v":[],"s":"la fin de la vie","n":"5","o":"latin","th":"Corps et vie"},{"id":"corps","t":"R","f":"corps","v":["corpor"],"s":"le corps","n":"4","o":"latin","th":"Corps et vie"},{"id":"dent","t":"R","f":"dent","v":[],"s":"organe dur de la bouche qui sert à mâcher","n":"6","o":"latin","th":"Corps et vie"},{"id":"bouche","t":"R","f":"bouche","v":["bouch"],"s":"ouverture du visage par où l’on mange","n":"6","o":"latin","th":"Corps et vie"},{"id":"poing","t":"R","f":"poing","v":["poign"],"s":"main fermée","n":"6","o":"latin","th":"Corps et vie"},{"id":"man","t":"R","f":"man-","v":["manu"],"s":"la main","n":"4","o":"latin","th":"Corps et vie"},{"id":"ped","t":"R","f":"péd-","v":["pède","pédi"],"s":"le pied","n":"4","o":"latin","th":"Corps et vie"},{"id":"pedG","t":"R","f":"péd-","v":[],"s":"l’enfant","n":"3","o":"grec","th":"Corps et vie"},{"id":"cure","t":"R","f":"-cure","v":[],"s":"le soin","n":"3","o":"latin","th":"Corps et vie"},{"id":"derme","t":"R","f":"-derme","v":["dermato"],"s":"la peau","n":"3","o":"grec","th":"Corps et vie"},{"id":"pachy","t":"R","f":"pachy-","v":[],"s":"épais","n":"3","o":"grec","th":"Corps et vie"},{"id":"cardio","t":"R","f":"cardio-","v":[],"s":"le cœur","n":"3","o":"grec","th":"Corps et vie"},{"id":"iatre","t":"R","f":"-iatre","v":[],"s":"le médecin","n":"3","o":"grec","th":"Corps et vie"},{"id":"psycho","t":"R","f":"psycho-","v":["psych"],"s":"l’esprit","n":"3","o":"grec","th":"Corps et vie"},{"id":"ophtalmo","t":"R","f":"ophtalmo-","v":[],"s":"l’œil","n":"3","o":"grec","th":"Corps et vie"},{"id":"dont","t":"R","f":"-dont-","v":[],"s":"la dent","n":"3","o":"grec","th":"Corps et vie"},{"id":"dactyle","t":"R","f":"-dactyle","v":[],"s":"le doigt","n":"4","o":"grec","th":"Corps et vie"},{"id":"pharmacie","t":"R","f":"pharmacie","v":["pharmac"],"s":"magasin où l’on vend des médicaments","n":"5","o":"grec","th":"Corps et vie"},{"id":"vore","t":"R","f":"-vore","v":[],"s":"qui mange","n":"4","o":"latin","th":"Nature et animaux"},{"id":"carni","t":"R","f":"carni-","v":[],"s":"la chair, la viande","n":"4","o":"latin","th":"Nature et animaux"},{"id":"herbi","t":"R","f":"herbi-","v":[],"s":"l’herbe","n":"4","o":"latin","th":"Nature et animaux"},{"id":"insecte","t":"R","f":"insecte","v":["insecti"],"s":"petit animal à six pattes","n":"4","o":"latin","th":"Nature et animaux"},{"id":"cide","t":"R","f":"-cide","v":[],"s":"qui tue","n":"4","o":"latin","th":"Nature et animaux"},{"id":"culture","t":"R","f":"culture","v":["cultur"],"s":"action de cultiver ou d’élever","n":"4","o":"latin","th":"Nature et animaux"},{"id":"agri","t":"R","f":"agri-","v":[],"s":"le champ","n":"4","o":"latin","th":"Nature et animaux"},{"id":"api","t":"R","f":"api-","v":[],"s":"l’abeille","n":"3","o":"latin","th":"Nature et animaux"},{"id":"viti","t":"R","f":"viti-","v":[],"s":"la vigne","n":"3","o":"latin","th":"Nature et animaux"},{"id":"pisci","t":"R","f":"pisci-","v":[],"s":"le poisson","n":"3","o":"latin","th":"Nature et animaux"},{"id":"aqua","t":"R","f":"aqua-","v":["aque"],"s":"l’eau","n":"4","o":"latin","th":"Nature et animaux"},{"id":"hydr","t":"R","f":"hydr-","v":["hydro"],"s":"l’eau","n":"4","o":"grec","th":"Nature et animaux"},{"id":"dino","t":"R","f":"dino-","v":[],"s":"terrible","n":"5","o":"grec","th":"Nature et animaux"},{"id":"saure","t":"R","f":"-saure","v":[],"s":"le lézard","n":"5","o":"grec","th":"Nature et animaux"},{"id":"ptero","t":"R","f":"ptéro-","v":[],"s":"l’aile","n":"4","o":"grec","th":"Nature et animaux"},{"id":"hippo","t":"R","f":"hippo-","v":[],"s":"le cheval","n":"4","o":"grec","th":"Nature et animaux"},{"id":"potame","t":"R","f":"-potame","v":[],"s":"le fleuve","n":"4","o":"grec","th":"Nature et animaux"},{"id":"mammi","t":"R","f":"mammi-","v":[],"s":"la mamelle","n":"4","o":"latin","th":"Nature et animaux"},{"id":"zoo","t":"R","f":"zoo-","v":[],"s":"l’animal","n":"4","o":"grec","th":"Nature et animaux"},{"id":"arachno","t":"R","f":"arachno-","v":[],"s":"l’araignée","n":"3","o":"grec","th":"Nature et animaux"},{"id":"lithe","t":"R","f":"-lithe","v":["lith"],"s":"la pierre","n":"4","o":"grec","th":"Nature et animaux"},{"id":"geo","t":"R","f":"géo-","v":[],"s":"la terre","n":"4","o":"grec","th":"Nature et animaux"},{"id":"terre","t":"R","f":"terre","v":["terr"],"s":"le sol ; la planète Terre","n":"6","o":"latin","th":"Nature et animaux"},{"id":"mer","t":"R","f":"mer","v":["mar"],"s":"la grande étendue d’eau salée","n":"6","o":"latin","th":"Nature et animaux"},{"id":"sol","t":"R","f":"sol-","v":[],"s":"le soleil","n":"5","o":"latin","th":"Nature et animaux"},{"id":"lun","t":"R","f":"lun-","v":[],"s":"la lune","n":"5","o":"latin","th":"Nature et animaux"},{"id":"planete","t":"R","f":"planète","v":["planét"],"s":"astre qui tourne autour d’une étoile","n":"5","o":"grec","th":"Nature et animaux"},{"id":"astro","t":"R","f":"astro-","v":[],"s":"l’astre, l’étoile","n":"4","o":"grec","th":"Nature et animaux"},{"id":"cosmo","t":"R","f":"cosmo-","v":[],"s":"l’univers","n":"4","o":"grec","th":"Nature et animaux"},{"id":"nature","t":"R","f":"nature","v":["natur"],"s":"tout ce qui existe sans l’action humaine","n":"5","o":"latin","th":"Nature et animaux"},{"id":"atlantique","t":"R","f":"atlantique","v":[],"s":"l’océan Atlantique","n":"4","o":"nom propre","th":"Nature et animaux"},{"id":"pluie","t":"R","f":"pluie","v":[],"s":"eau qui tombe des nuages","n":"6","o":"latin","th":"Nature et animaux"},{"id":"tonnerre","t":"R","f":"tonnerre","v":[],"s":"bruit de la foudre","n":"6","o":"latin","th":"Nature et animaux"},{"id":"neige","t":"R","f":"neige","v":["neig"],"s":"eau gelée qui tombe en flocons","n":"6","o":"latin","th":"Nature et animaux"},{"id":"fleur","t":"R","f":"fleur","v":["flor"],"s":"partie colorée d’une plante","n":"6","o":"latin","th":"Nature et animaux"},{"id":"pomme","t":"R","f":"pomme","v":["pomm"],"s":"fruit rond à pépins","n":"6","o":"latin","th":"Nature et animaux"},{"id":"cerise","t":"R","f":"cerise","v":["ceris"],"s":"petit fruit rouge à noyau","n":"6","o":"latin","th":"Nature et animaux"},{"id":"poire","t":"R","f":"poire","v":["poir"],"s":"fruit à pépins en forme de goutte","n":"6","o":"latin","th":"Nature et animaux"},{"id":"prune","t":"R","f":"prune","v":["prun"],"s":"fruit à noyau, violet ou jaune","n":"6","o":"latin","th":"Nature et animaux"},{"id":"citron","t":"R","f":"citron","v":["citronn"],"s":"fruit jaune et acide","n":"6","o":"latin","th":"Nature et animaux"},{"id":"noisette","t":"R","f":"noisette","v":["noiset"],"s":"petit fruit sec à coque","n":"6","o":"latin","th":"Nature et animaux"},{"id":"orange","t":"R","f":"orange","v":[],"s":"fruit rond à la peau orange","n":"6","o":"arabe","th":"Nature et animaux"},{"id":"chat","t":"R","f":"chat","v":[],"s":"petit félin domestique","n":"6","o":"latin","th":"Nature et animaux"},{"id":"ours","t":"R","f":"ours","v":[],"s":"gros mammifère au pelage épais","n":"6","o":"latin","th":"Nature et animaux"},{"id":"aigle","t":"R","f":"aigle","v":["aigl"],"s":"grand oiseau de proie","n":"6","o":"latin","th":"Nature et animaux"},{"id":"lion","t":"R","f":"lion","v":[],"s":"grand félin à crinière","n":"6","o":"latin","th":"Nature et animaux"},{"id":"elephant","t":"R","f":"éléphant","v":[],"s":"très grand mammifère à trompe","n":"6","o":"grec","th":"Nature et animaux"},{"id":"renard","t":"R","f":"renard","v":[],"s":"mammifère roux à longue queue","n":"6","o":"germanique","th":"Nature et animaux"},{"id":"baleine","t":"R","f":"baleine","v":["balein"],"s":"très grand mammifère marin","n":"6","o":"latin","th":"Nature et animaux"},{"id":"poisson","t":"R","f":"poisson","v":["poissonn"],"s":"animal qui vit dans l’eau et respire par des branchies","n":"6","o":"latin","th":"Nature et animaux"},{"id":"coller","t":"R","f":"coller","v":["coll"],"s":"faire tenir avec de la colle","n":"6","o":"français","th":"Vie quotidienne"},{"id":"plier","t":"R","f":"plier","v":["pli"],"s":"rabattre une partie sur une autre","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"chanter","t":"R","f":"chanter","v":["chant"],"s":"produire des sons musicaux avec la voix","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"laver","t":"R","f":"laver","v":["lav"],"s":"nettoyer avec de l’eau","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"chauffer","t":"R","f":"chauffer","v":["chauff"],"s":"rendre chaud","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"ouvrir","t":"R","f":"ouvrir","v":[],"s":"rendre accessible ce qui était fermé","n":"5","o":"latin","th":"Vie quotidienne"},{"id":"casser","t":"R","f":"casser","v":["cass"],"s":"briser","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"boire","t":"R","f":"boire","v":["buv"],"s":"avaler un liquide","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"manger","t":"R","f":"manger","v":["mange"],"s":"avaler un aliment","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"reparer","t":"R","f":"réparer","v":["répar"],"s":"remettre en état","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"arroser","t":"R","f":"arroser","v":["arros"],"s":"verser de l’eau sur","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"baigner","t":"R","f":"baigner","v":["baign"],"s":"mettre ou se mettre dans l’eau","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"secher","t":"R","f":"sécher","v":["séch"],"s":"rendre sec","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"habiter","t":"R","f":"habiter","v":[],"s":"vivre dans un lieu","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"aider","t":"R","f":"aider","v":[],"s":"apporter son soutien","n":"5","o":"latin","th":"Vie quotidienne"},{"id":"acte","t":"R","f":"acte","v":["act"],"s":"ce que l’on fait ; agir","n":"5","o":"latin","th":"Vie quotidienne"},{"id":"copie","t":"R","f":"copie","v":[],"s":"reproduction d’un texte, d’un objet","n":"5","o":"latin","th":"Vie quotidienne"},{"id":"charge","t":"R","f":"charge","v":[],"s":"ce que l’on porte","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"jardin","t":"R","f":"jardin","v":[],"s":"terrain où l’on cultive fleurs et légumes","n":"6","o":"germanique","th":"Vie quotidienne"},{"id":"lait","t":"R","f":"lait","v":[],"s":"liquide blanc produit par les mammifères","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"ferme","t":"R","f":"ferme","v":["ferm"],"s":"exploitation agricole","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"pompe","t":"R","f":"pompe","v":["pomp"],"s":"appareil qui aspire ou envoie de l’eau","n":"6","o":"germanique","th":"Vie quotidienne"},{"id":"cuisine","t":"R","f":"cuisine","v":["cuisin"],"s":"pièce où l’on prépare les repas","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"plomb","t":"R","f":"plomb","v":[],"s":"métal gris et lourd","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"epice","t":"R","f":"épice","v":["épic"],"s":"substance qui parfume les plats","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"parfum","t":"R","f":"parfum","v":[],"s":"odeur agréable","n":"6","o":"italien","th":"Vie quotidienne"},{"id":"fromage","t":"R","f":"fromage","v":["fromag"],"s":"aliment fait avec du lait caillé","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"fille","t":"R","f":"fille","v":["fill"],"s":"enfant de sexe féminin","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"garcon","t":"R","f":"garçon","v":["garçonn"],"s":"enfant de sexe masculin","n":"6","o":"germanique","th":"Vie quotidienne"},{"id":"maison","t":"R","f":"maison","v":["maisonn"],"s":"bâtiment où l’on habite","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"camion","t":"R","f":"camion","v":["camionn"],"s":"gros véhicule qui transporte des marchandises","n":"6","o":"français","th":"Vie quotidienne"},{"id":"assiette","t":"R","f":"assiette","v":["assiett"],"s":"pièce de vaisselle où l’on sert la nourriture","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"jupe","t":"R","f":"jupe","v":[],"s":"vêtement qui descend de la taille","n":"6","o":"arabe","th":"Vie quotidienne"},{"id":"portrait","t":"R","f":"portrait","v":[],"s":"image d’une personne","n":"5","o":"français","th":"Vie quotidienne"},{"id":"sport","t":"R","f":"sport","v":[],"s":"activité physique","n":"6","o":"anglais","th":"Vie quotidienne"},{"id":"art","t":"R","f":"art","v":[],"s":"activité qui crée de la beauté","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"musique","t":"R","f":"musique","v":["music"],"s":"art des sons","n":"6","o":"grec","th":"Vie quotidienne"},{"id":"piano","t":"R","f":"piano","v":["pian"],"s":"instrument de musique à clavier","n":"6","o":"italien","th":"Vie quotidienne"},{"id":"theque","t":"R","f":"-thèque","v":[],"s":"le lieu où l’on range","n":"4","o":"grec","th":"Vie quotidienne"},{"id":"disco","t":"R","f":"disco-","v":[],"s":"le disque","n":"4","o":"grec","th":"Vie quotidienne"},{"id":"ludo","t":"R","f":"ludo-","v":[],"s":"le jeu","n":"4","o":"latin","th":"Vie quotidienne"},{"id":"media","t":"R","f":"média-","v":[],"s":"les médias","n":"4","o":"latin","th":"Vie quotidienne"},{"id":"cine","t":"R","f":"ciné-","v":[],"s":"le cinéma","n":"4","o":"grec","th":"Vie quotidienne"},{"id":"marche","t":"R","f":"marché","v":[],"s":"lieu où l’on vend et achète","n":"6","o":"latin","th":"Société"},{"id":"police","t":"R","f":"police","v":["polic"],"s":"service qui fait respecter la loi","n":"6","o":"grec","th":"Société"},{"id":"banque","t":"R","f":"banque","v":["banqu"],"s":"établissement qui garde et prête l’argent","n":"6","o":"italien","th":"Société"},{"id":"equipe","t":"R","f":"équipe","v":["équip"],"s":"groupe qui agit ensemble","n":"6","o":"germanique","th":"Société"},{"id":"ecole","t":"R","f":"école","v":["scol"],"s":"lieu où l’on apprend","n":"5","o":"latin","th":"Société"},{"id":"aliment","t":"R","f":"aliment","v":[],"s":"ce que l’on mange","n":"5","o":"latin","th":"Société"},{"id":"nation","t":"R","f":"nation","v":[],"s":"peuple qui vit sur un territoire et partage une histoire","n":"5","o":"latin","th":"Société"},{"id":"president","t":"R","f":"président","v":[],"s":"personne qui dirige","n":"5","o":"latin","th":"Société"},{"id":"citoyen","t":"R","f":"citoyen","v":[],"s":"membre d’un pays, qui a des droits et des devoirs","n":"5","o":"latin","th":"Société"},{"id":"patriote","t":"R","f":"patriote","v":[],"s":"qui aime son pays","n":"4","o":"grec","th":"Société"},{"id":"ami","t":"R","f":"ami","v":["amic"],"s":"personne que l’on aime bien","n":"6","o":"latin","th":"Société"},{"id":"demo","t":"R","f":"démo-","v":[],"s":"le peuple","n":"3","o":"grec","th":"Société"},{"id":"crat","t":"R","f":"-crat-","v":[],"s":"le pouvoir","n":"3","o":"grec","th":"Société"},{"id":"arch","t":"R","f":"-arch-","v":["arque"],"s":"commander","n":"3","o":"grec","th":"Société"},{"id":"the","t":"R","f":"thé-","v":[],"s":"le dieu","n":"5","o":"grec","th":"Société"},{"id":"nom","t":"R","f":"-nom-","v":[],"s":"la règle, la loi","n":"3","o":"grec","th":"Société"},{"id":"phile","t":"R","f":"-phile","v":["philo","phil"],"s":"qui aime","n":"3","o":"grec","th":"Société"},{"id":"phobe","t":"R","f":"-phobe","v":["phob"],"s":"qui a peur de, qui déteste","n":"3","o":"grec","th":"Société"},{"id":"sophe","t":"R","f":"-sophe","v":[],"s":"la sagesse","n":"3","o":"grec","th":"Société"},{"id":"anthrope","t":"R","f":"-anthrope","v":[],"s":"l’être humain","n":"3","o":"grec","th":"Société"},{"id":"miso","t":"R","f":"mis-","v":[],"s":"détester","n":"3","o":"grec","th":"Société"},{"id":"xeno","t":"R","f":"xéno-","v":[],"s":"l’étranger","n":"3","o":"grec","th":"Société"},{"id":"franco","t":"R","f":"franco-","v":[],"s":"français","n":"4","o":"latin","th":"Société"},{"id":"paris","t":"R","f":"Paris","v":["paris"],"s":"capitale de la France","n":"6","o":"nom propre","th":"Société"},{"id":"japon","t":"R","f":"Japon","v":["japon"],"s":"pays d’Asie","n":"6","o":"nom propre","th":"Société"},{"id":"chine","t":"R","f":"Chine","v":["chin"],"s":"pays d’Asie","n":"6","o":"nom propre","th":"Société"},{"id":"quebec","t":"R","f":"Québec","v":["québéc"],"s":"province du Canada","n":"5","o":"nom propre","th":"Société"},{"id":"lyon","t":"R","f":"Lyon","v":["lyonn"],"s":"ville de France","n":"6","o":"nom propre","th":"Société"},{"id":"heur","t":"R","f":"heur","v":[],"s":"la chance, le sort","n":"5","o":"latin","th":"Qualités"},{"id":"bon","t":"R","f":"bon","v":[],"s":"qui a de la valeur, agréable","n":"6","o":"latin","th":"Qualités"},{"id":"content","t":"R","f":"content","v":[],"s":"satisfait","n":"6","o":"latin","th":"Qualités"},{"id":"honnete","t":"R","f":"honnête","v":[],"s":"qui ne ment pas et ne vole pas","n":"6","o":"latin","th":"Qualités"},{"id":"possible","t":"R","f":"possible","v":["possibil"],"s":"qui peut se faire","n":"6","o":"latin","th":"Qualités"},{"id":"utile","t":"R","f":"utile","v":["util"],"s":"qui sert à quelque chose","n":"6","o":"latin","th":"Qualités"},{"id":"poli","t":"R","f":"poli","v":["polit"],"s":"bien élevé, aimable","n":"6","o":"latin","th":"Qualités"},{"id":"juste","t":"R","f":"juste","v":[],"s":"conforme à ce qui est bien","n":"6","o":"latin","th":"Qualités"},{"id":"egal","t":"R","f":"égal","v":[],"s":"qui a la même valeur","n":"6","o":"latin","th":"Qualités"},{"id":"legal","t":"R","f":"légal","v":[],"s":"permis par la loi","n":"5","o":"latin","th":"Qualités"},{"id":"regulier","t":"R","f":"régulier","v":[],"s":"qui suit une règle","n":"5","o":"latin","th":"Qualités"},{"id":"moral","t":"R","f":"moral","v":[],"s":"qui respecte les règles du bien","n":"4","o":"latin","th":"Qualités"},{"id":"normal","t":"R","f":"normal","v":[],"s":"habituel, ordinaire","n":"5","o":"latin","th":"Qualités"},{"id":"ordinaire","t":"R","f":"ordinaire","v":[],"s":"habituel, courant","n":"5","o":"latin","th":"Qualités"},{"id":"connu","t":"R","f":"connu","v":[],"s":"que beaucoup de gens connaissent","n":"4","o":"latin","th":"Qualités"},{"id":"rapide","t":"R","f":"rapide","v":[],"s":"qui va vite","n":"6","o":"latin","th":"Qualités"},{"id":"lent","t":"R","f":"lent","v":[],"s":"qui ne va pas vite","n":"6","o":"latin","th":"Qualités"},{"id":"doux","t":"R","f":"doux","v":["douc","douce"],"s":"agréable au toucher ; calme","n":"6","o":"latin","th":"Qualités"},{"id":"blanc","t":"R","f":"blanc","v":["blanch"],"s":"de la couleur de la neige","n":"6","o":"germanique","th":"Qualités"},{"id":"rouge","t":"R","f":"rouge","v":["roug"],"s":"de la couleur du sang","n":"6","o":"latin","th":"Qualités"},{"id":"vert","t":"R","f":"vert","v":["verd"],"s":"de la couleur de l’herbe","n":"6","o":"latin","th":"Qualités"},{"id":"jaune","t":"R","f":"jaune","v":["jaun"],"s":"de la couleur du citron","n":"6","o":"latin","th":"Qualités"},{"id":"violet","t":"R","f":"violet","v":[],"s":"couleur entre le bleu et le rouge","n":"5","o":"latin","th":"Qualités"},{"id":"couleur","t":"R","f":"couleur","v":["colore"],"s":"la couleur","n":"5","o":"latin","th":"Qualités"},{"id":"forme","t":"R","f":"forme","v":["former"],"s":"la forme, l’aspect","n":"5","o":"latin","th":"Qualités"},{"id":"grand","t":"R","f":"grand","v":[],"s":"de taille importante","n":"6","o":"latin","th":"Qualités"},{"id":"long","t":"R","f":"long","v":["longu"],"s":"qui s’étend sur une grande distance","n":"6","o":"latin","th":"Qualités"},{"id":"large","t":"R","f":"large","v":["larg"],"s":"qui a une grande étendue d’un côté à l’autre","n":"6","o":"latin","th":"Qualités"},{"id":"haut","t":"R","f":"haut","v":[],"s":"élevé","n":"6","o":"latin","th":"Qualités"},{"id":"froid","t":"R","f":"froid","v":[],"s":"qui a une température basse","n":"6","o":"latin","th":"Qualités"},{"id":"jeune","t":"R","f":"jeune","v":["jeun"],"s":"qui n’est pas âgé","n":"6","o":"latin","th":"Qualités"},{"id":"riche","t":"R","f":"riche","v":["rich"],"s":"qui a beaucoup d’argent","n":"6","o":"germanique","th":"Qualités"},{"id":"sage","t":"R","f":"sage","v":["sag"],"s":"calme et raisonnable","n":"6","o":"latin","th":"Qualités"},{"id":"fier","t":"R","f":"fier","v":[],"s":"content de soi ou de ce que l’on a fait","n":"6","o":"latin","th":"Qualités"},{"id":"beau","t":"R","f":"beau","v":[],"s":"agréable à regarder","n":"6","o":"latin","th":"Qualités"},{"id":"moderne","t":"R","f":"moderne","v":["modern"],"s":"de notre époque","n":"5","o":"latin","th":"Qualités"},{"id":"simple","t":"R","f":"simple","v":["simpl"],"s":"facile, pas compliqué","n":"5","o":"latin","th":"Qualités"},{"id":"solide","t":"R","f":"solide","v":["solid"],"s":"dur, résistant","n":"5","o":"latin","th":"Qualités"},{"id":"pur","t":"R","f":"pur","v":[],"s":"sans mélange","n":"5","o":"latin","th":"Qualités"},{"id":"peur","t":"R","f":"peur","v":[],"s":"sentiment de crainte","n":"6","o":"latin","th":"Qualités"},{"id":"courage","t":"R","f":"courage","v":["courag"],"s":"force face au danger","n":"6","o":"latin","th":"Qualités"},{"id":"danger","t":"R","f":"danger","v":[],"s":"ce qui menace","n":"6","o":"latin","th":"Qualités"},{"id":"joie","t":"R","f":"joie","v":["joy"],"s":"sentiment de bonheur","n":"6","o":"latin","th":"Qualités"},{"id":"eur","t":"S","f":"-eur","v":["-euse","-teur","-ateur","-trice"],"s":"personne qui fait l’action","n":"6","o":"latin","th":"Nom"},{"id":"eurQ","t":"S","f":"-eur","v":[],"s":"qualité, état","n":"5","o":"latin","th":"Nom"},{"id":"ier","t":"S","f":"-ier","v":["-ière"],"s":"personne qui a pour métier","n":"6","o":"latin","th":"Nom"},{"id":"ierA","t":"S","f":"-ier","v":[],"s":"arbre qui porte le fruit","n":"6","o":"latin","th":"Nom"},{"id":"iste","t":"S","f":"-iste","v":[],"s":"personne qui pratique, spécialiste","n":"6","o":"latin","th":"Nom"},{"id":"ien","t":"S","f":"-ien","v":["-ienne"],"s":"habitant de ; spécialiste de","n":"6","o":"latin","th":"Nom"},{"id":"ais","t":"S","f":"-ais","v":["-ois"],"s":"habitant de","n":"6","o":"latin","th":"Nom"},{"id":"age","t":"S","f":"-age","v":[],"s":"action de, résultat de","n":"6","o":"latin","th":"Nom"},{"id":"ment","t":"S","f":"-ment","v":["-ement"],"s":"action de, résultat de","n":"5","o":"latin","th":"Nom"},{"id":"tion","t":"S","f":"-tion","v":["-ion"],"s":"action de, résultat de","n":"5","o":"latin","th":"Nom"},{"id":"ure","t":"S","f":"-ure","v":[],"s":"action, résultat","n":"5","o":"latin","th":"Nom"},{"id":"ance","t":"S","f":"-ance","v":["-ence"],"s":"action, état","n":"5","o":"latin","th":"Nom"},{"id":"ade","t":"S","f":"-ade","v":[],"s":"action ; boisson faite avec","n":"5","o":"latin","th":"Nom"},{"id":"ee","t":"S","f":"-ée","v":[],"s":"contenu ; durée","n":"6","o":"latin","th":"Nom"},{"id":"ette","t":"S","f":"-ette","v":["-et"],"s":"petit","n":"6","o":"latin","th":"Nom"},{"id":"on","t":"S","f":"-on","v":["-eau","-ceau"],"s":"petit de l’animal","n":"6","o":"latin","th":"Nom"},{"id":"erie","t":"S","f":"-erie","v":[],"s":"lieu où l’on fabrique ou vend","n":"6","o":"latin","th":"Nom"},{"id":"oir","t":"S","f":"-oir","v":["-oire"],"s":"lieu ou instrument qui sert à","n":"6","o":"latin","th":"Nom"},{"id":"esse","t":"S","f":"-esse","v":[],"s":"qualité","n":"6","o":"latin","th":"Nom"},{"id":"ite","t":"S","f":"-ité","v":["-té"],"s":"qualité, état","n":"5","o":"latin","th":"Nom"},{"id":"ie","t":"S","f":"-ie","v":[],"s":"science, domaine, état","n":"4","o":"grec","th":"Nom"},{"id":"isme","t":"S","f":"-isme","v":[],"s":"croyance, doctrine","n":"5","o":"grec","th":"Nom"},{"id":"able","t":"S","f":"-able","v":["-ible"],"s":"qu’on peut","n":"6","o":"latin","th":"Adjectif"},{"id":"eux","t":"S","f":"-eux","v":["-euse"],"s":"qui a, plein de","n":"6","o":"latin","th":"Adjectif"},{"id":"al","t":"S","f":"-al","v":["-ale","-el","-iel","-uel"],"s":"qui concerne","n":"5","o":"latin","th":"Adjectif"},{"id":"aire","t":"S","f":"-aire","v":[],"s":"qui concerne","n":"5","o":"latin","th":"Adjectif"},{"id":"ique","t":"S","f":"-ique","v":[],"s":"qui concerne","n":"4","o":"grec","th":"Adjectif"},{"id":"estre","t":"S","f":"-estre","v":[],"s":"qui concerne","n":"4","o":"latin","th":"Adjectif"},{"id":"inS","t":"S","f":"-in","v":[],"s":"qui concerne","n":"5","o":"latin","th":"Adjectif"},{"id":"ain","t":"S","f":"-ain","v":[],"s":"qui est de, qui concerne","n":"4","o":"latin","th":"Adjectif"},{"id":"if","t":"S","f":"-if","v":["-ive"],"s":"qui a tendance à, qui sert à","n":"5","o":"latin","th":"Adjectif"},{"id":"ant","t":"S","f":"-ant","v":[],"s":"qui fait l’action","n":"5","o":"latin","th":"Adjectif"},{"id":"atre","t":"S","f":"-âtre","v":[],"s":"un peu, presque (péjoratif)","n":"5","o":"latin","th":"Adjectif"},{"id":"ard","t":"S","f":"-ard","v":[],"s":"qui a ce défaut (péjoratif)","n":"5","o":"germanique","th":"Adjectif"},{"id":"ment2","t":"S","f":"-ment","v":["-ement"],"s":"de manière","n":"5","o":"latin","th":"Adverbe"},{"id":"iser","t":"S","f":"-iser","v":[],"s":"rendre, faire devenir","n":"4","o":"grec","th":"Verbe"},{"id":"ifier","t":"S","f":"-ifier","v":[],"s":"rendre","n":"4","o":"latin","th":"Verbe"},{"id":"onner","t":"S","f":"-onner","v":[],"s":"faire un peu, souvent","n":"5","o":"latin","th":"Verbe"}],"W":[{"m":"relire","p":[["re","re"],["lire","lire"]],"d":"lire une nouvelle fois","n":"6"},{"m":"refaire","p":[["re","re"],["faire","faire"]],"d":"faire une nouvelle fois","n":"6"},{"m":"revoir","p":[["re","re"],["voir","voir"]],"d":"voir une nouvelle fois","n":"6"},{"m":"remonter","p":[["re","re"],["monter","monter"]],"d":"monter de nouveau ; assembler de nouveau","n":"6"},{"m":"recoller","p":[["re","re"],["coller","coller"]],"d":"coller de nouveau","n":"6"},{"m":"replier","p":[["re","re"],["plier","plier"]],"d":"plier de nouveau","n":"6"},{"m":"réchauffer","p":[["re","ré"],["chauffer","chauffer"]],"d":"rendre chaud de nouveau","n":"6"},{"m":"rouvrir","p":[["re","r"],["ouvrir","ouvrir"]],"d":"ouvrir de nouveau","n":"5"},{"m":"défaire","p":[["de","dé"],["faire","faire"]],"d":"annuler ce qui a été fait","n":"6"},{"m":"démonter","p":[["de","dé"],["monter","monter"]],"d":"séparer les pièces d’un objet assemblé","n":"6"},{"m":"décoller","p":[["de","dé"],["coller","coller"]],"d":"détacher ce qui était collé ; quitter le sol","n":"6"},{"m":"déplier","p":[["de","dé"],["plier","plier"]],"d":"ouvrir ce qui était plié","n":"6"},{"m":"déformer","p":[["de","dé"],["forme","former"]],"d":"changer la forme habituelle de quelque chose","n":"5"},{"m":"mécontent","p":[["me","mé"],["content","content"]],"d":"qui n’est pas satisfait","n":"6"},{"m":"malhonnête","p":[["mal","mal"],["honnete","honnête"]],"d":"qui ment ou qui vole","n":"6"},{"m":"heureux","p":[["heur","heur"],["eux","eux"]],"d":"qui a de la chance, content de son sort","n":"6"},{"m":"malheureux","p":[["mal","mal"],["heur","heur"],["eux","eux"]],"d":"qui n’a pas de chance ; triste","n":"6"},{"m":"heureusement","p":[["heur","heur"],["eux","euse"],["ment2","ment"]],"d":"par chance","n":"5"},{"m":"malheureusement","p":[["mal","mal"],["heur","heur"],["eux","euse"],["ment2","ment"]],"d":"par malchance","n":"5"},{"m":"bonheur","p":[["bon","bon"],["heur","heur"]],"d":"état de celui qui est heureux","n":"6"},{"m":"impossible","p":[["in","im"],["possible","possible"]],"d":"qui ne peut pas se faire","n":"6"},{"m":"inutile","p":[["in","in"],["utile","utile"]],"d":"qui ne sert à rien","n":"6"},{"m":"impoli","p":[["in","im"],["poli","poli"]],"d":"qui n’est pas bien élevé","n":"6"},{"m":"injuste","p":[["in","in"],["juste","juste"]],"d":"qui n’est pas conforme à ce qui est bien","n":"6"},{"m":"inégal","p":[["in","in"],["egal","égal"]],"d":"qui n’a pas la même valeur ; qui n’est pas régulier","n":"6"},{"m":"illégal","p":[["in","il"],["legal","légal"]],"d":"interdit par la loi","n":"5"},{"m":"irrégulier","p":[["in","ir"],["regulier","régulier"]],"d":"qui ne suit pas de règle","n":"5"},{"m":"immoral","p":[["in","im"],["moral","moral"]],"d":"contraire aux règles du bien","n":"4"},{"m":"amoral","p":[["a","a"],["moral","moral"]],"d":"qui ignore les règles du bien","n":"4"},{"m":"anormal","p":[["a","a"],["normal","normal"]],"d":"qui n’est pas habituel","n":"5"},{"m":"lisible","p":[["lire","lis"],["able","ible"]],"d":"qu’on peut lire","n":"6"},{"m":"illisible","p":[["in","il"],["lire","lis"],["able","ible"]],"d":"qu’on ne peut pas lire","n":"6"},{"m":"visible","p":[["voir","vis"],["able","ible"]],"d":"qu’on peut voir","n":"6"},{"m":"invisible","p":[["in","in"],["voir","vis"],["able","ible"]],"d":"qu’on ne peut pas voir","n":"6"},{"m":"lavable","p":[["laver","lav"],["able","able"]],"d":"qu’on peut laver","n":"6"},{"m":"pliable","p":[["plier","pli"],["able","able"]],"d":"qu’on peut plier","n":"6"},{"m":"incassable","p":[["in","in"],["casser","cass"],["able","able"]],"d":"qu’on ne peut pas casser","n":"6"},{"m":"buvable","p":[["boire","buv"],["able","able"]],"d":"qu’on peut boire","n":"6"},{"m":"imbuvable","p":[["in","im"],["boire","buv"],["able","able"]],"d":"qu’on ne peut pas boire","n":"6"},{"m":"mangeable","p":[["manger","mange"],["able","able"]],"d":"qu’on peut manger","n":"6"},{"m":"immangeable","p":[["in","im"],["manger","mange"],["able","able"]],"d":"qu’on ne peut pas manger","n":"6"},{"m":"irréparable","p":[["in","ir"],["reparer","répar"],["able","able"]],"d":"qu’on ne peut pas remettre en état","n":"5"},{"m":"portable","p":[["porter","port"],["able","able"]],"d":"qu’on peut porter facilement","n":"5"},{"m":"transportable","p":[["trans","trans"],["porter","port"],["able","able"]],"d":"qu’on peut déplacer d’un endroit à un autre","n":"5"},{"m":"jetable","p":[["jeter","jet"],["able","able"]],"d":"qu’on jette après usage","n":"5"},{"m":"audible","p":[["aud","aud"],["able","ible"]],"d":"qu’on peut entendre","n":"4"},{"m":"inaudible","p":[["in","in"],["aud","aud"],["able","ible"]],"d":"qu’on ne peut pas entendre","n":"4"},{"m":"chanteur","p":[["chanter","chant"],["eur","eur"]],"d":"personne qui chante","n":"6"},{"m":"lecteur","p":[["lire","lect"],["eur","eur"]],"d":"personne qui lit","n":"6"},{"m":"lecture","p":[["lire","lect"],["ure","ure"]],"d":"action de lire","n":"6"},{"m":"relecture","p":[["re","re"],["lire","lect"],["ure","ure"]],"d":"action de lire de nouveau","n":"6"},{"m":"écriture","p":[["ecrire","écrit"],["ure","ure"]],"d":"action d’écrire ; manière de former les lettres","n":"6"},{"m":"lavage","p":[["laver","lav"],["age","age"]],"d":"action de laver","n":"6"},{"m":"prélavage","p":[["pre","pré"],["laver","lav"],["age","age"]],"d":"lavage fait avant le lavage principal","n":"6"},{"m":"collage","p":[["coller","coll"],["age","age"]],"d":"action de coller ; image faite de morceaux collés","n":"6"},{"m":"pliage","p":[["plier","pli"],["age","age"]],"d":"action de plier","n":"6"},{"m":"chauffage","p":[["chauffer","chauff"],["age","age"]],"d":"appareil qui chauffe une maison","n":"6"},{"m":"jardinage","p":[["jardin","jardin"],["age","age"]],"d":"action de cultiver un jardin","n":"6"},{"m":"jardinier","p":[["jardin","jardin"],["ier","ier"]],"d":"personne dont le métier est de s’occuper des jardins","n":"6"},{"m":"laitier","p":[["lait","lait"],["ier","ier"]],"d":"personne qui vend ou livre du lait","n":"6"},{"m":"fermier","p":[["ferme","ferm"],["ier","ier"]],"d":"personne qui s’occupe d’une exploitation agricole","n":"6"},{"m":"pompier","p":[["pompe","pomp"],["ier","ier"]],"d":"personne qui éteint les incendies","n":"6"},{"m":"policier","p":[["police","polic"],["ier","ier"]],"d":"membre de la police","n":"6"},{"m":"cuisinier","p":[["cuisine","cuisin"],["ier","ier"]],"d":"personne qui prépare les repas","n":"6"},{"m":"banquier","p":[["banque","banqu"],["ier","ier"]],"d":"personne qui dirige une banque","n":"6"},{"m":"plombier","p":[["plomb","plomb"],["ier","ier"]],"d":"personne qui installe et répare les tuyaux d’eau","n":"6"},{"m":"épicier","p":[["epice","épic"],["ier","ier"]],"d":"personne qui tient une épicerie","n":"6"},{"m":"coéquipier","p":[["co","co"],["equipe","équip"],["ier","ier"]],"d":"membre de la même équipe","n":"6"},{"m":"pommier","p":[["pomme","pomm"],["ierA","ier"]],"d":"arbre qui donne des pommes","n":"6"},{"m":"cerisier","p":[["cerise","ceris"],["ierA","ier"]],"d":"arbre qui donne des cerises","n":"6"},{"m":"poirier","p":[["poire","poir"],["ierA","ier"]],"d":"arbre qui donne des poires","n":"6"},{"m":"prunier","p":[["prune","prun"],["ierA","ier"]],"d":"arbre qui donne des prunes","n":"6"},{"m":"citronnier","p":[["citron","citronn"],["ierA","ier"]],"d":"arbre qui donne des citrons","n":"6"},{"m":"noisetier","p":[["noisette","noiset"],["ierA","ier"]],"d":"arbuste qui donne des noisettes","n":"6"},{"m":"dentiste","p":[["dent","dent"],["iste","iste"]],"d":"médecin qui soigne les dents","n":"6"},{"m":"fleuriste","p":[["fleur","fleur"],["iste","iste"]],"d":"personne qui vend des fleurs","n":"6"},{"m":"cycliste","p":[["cycle","cycl"],["iste","iste"]],"d":"personne qui fait du vélo","n":"6"},{"m":"artiste","p":[["art","art"],["iste","iste"]],"d":"personne qui crée des œuvres d’art","n":"6"},{"m":"pianiste","p":[["piano","pian"],["iste","iste"]],"d":"personne qui joue du piano","n":"6"},{"m":"journal","p":[["jour","journ"],["al","al"]],"d":"publication qui donne les nouvelles de chaque jour","n":"5"},{"m":"journaliste","p":[["jour","journ"],["al","al"],["iste","iste"]],"d":"personne qui écrit dans un journal","n":"5"},{"m":"journée","p":[["jour","journ"],["ee","ée"]],"d":"durée d’un jour, du matin au soir","n":"6"},{"m":"soirée","p":[["soir","soir"],["ee","ée"]],"d":"durée du soir","n":"6"},{"m":"matinée","p":[["matin","matin"],["ee","ée"]],"d":"durée du matin","n":"6"},{"m":"année","p":[["ann","ann"],["ee","ée"]],"d":"durée de douze mois","n":"6"},{"m":"bouchée","p":[["bouche","bouch"],["ee","ée"]],"d":"quantité qu’on met dans la bouche en une fois","n":"6"},{"m":"poignée","p":[["poing","poign"],["ee","ée"]],"d":"quantité qu’on tient dans la main fermée","n":"6"},{"m":"assiettée","p":[["assiette","assiett"],["ee","ée"]],"d":"contenu d’une assiette","n":"6"},{"m":"fillette","p":[["fille","fill"],["ette","ette"]],"d":"petite fille","n":"6"},{"m":"maisonnette","p":[["maison","maisonn"],["ette","ette"]],"d":"petite maison","n":"6"},{"m":"camionnette","p":[["camion","camionn"],["ette","ette"]],"d":"petit camion","n":"6"},{"m":"jardinet","p":[["jardin","jardin"],["ette","et"]],"d":"petit jardin","n":"6"},{"m":"garçonnet","p":[["garcon","garçonn"],["ette","et"]],"d":"petit garçon","n":"6"},{"m":"bicyclette","p":[["bi","bi"],["cycle","cycl"],["ette","ette"]],"d":"vélo à deux roues","n":"6"},{"m":"chaton","p":[["chat","chat"],["on","on"]],"d":"petit du chat","n":"6"},{"m":"ourson","p":[["ours","ours"],["on","on"]],"d":"petit de l’ours","n":"6"},{"m":"aiglon","p":[["aigle","aigl"],["on","on"]],"d":"petit de l’aigle","n":"6"},{"m":"lionceau","p":[["lion","lion"],["on","ceau"]],"d":"petit du lion","n":"6"},{"m":"éléphanteau","p":[["elephant","éléphant"],["on","eau"]],"d":"petit de l’éléphant","n":"6"},{"m":"renardeau","p":[["renard","renard"],["on","eau"]],"d":"petit du renard","n":"6"},{"m":"baleineau","p":[["baleine","balein"],["on","eau"]],"d":"petit de la baleine","n":"6"},{"m":"parfumerie","p":[["parfum","parfum"],["erie","erie"]],"d":"magasin où l’on vend des parfums","n":"6"},{"m":"poissonnerie","p":[["poisson","poissonn"],["erie","erie"]],"d":"magasin où l’on vend du poisson","n":"6"},{"m":"fromagerie","p":[["fromage","fromag"],["erie","erie"]],"d":"lieu où l’on fabrique ou vend du fromage","n":"6"},{"m":"arrosoir","p":[["arroser","arros"],["oir","oir"]],"d":"récipient qui sert à arroser","n":"6"},{"m":"lavoir","p":[["laver","lav"],["oir","oir"]],"d":"bassin où l’on lavait le linge","n":"6"},{"m":"séchoir","p":[["secher","séch"],["oir","oir"]],"d":"appareil qui sert à sécher","n":"6"},{"m":"plongeoir","p":[["plonger","plonge"],["oir","oir"]],"d":"plateforme d’où l’on saute dans l’eau","n":"6"},{"m":"baignoire","p":[["baigner","baign"],["oir","oire"]],"d":"grand bac où l’on se lave","n":"6"},{"m":"patinoire","p":[["patin","patin"],["oir","oire"]],"d":"piste de glace où l’on patine","n":"6"},{"m":"politesse","p":[["poli","polit"],["esse","esse"]],"d":"qualité d’une personne bien élevée","n":"6"},{"m":"jeunesse","p":[["jeune","jeun"],["esse","esse"]],"d":"période où l’on est jeune","n":"6"},{"m":"richesse","p":[["riche","rich"],["esse","esse"]],"d":"qualité de celui qui possède beaucoup de biens","n":"6"},{"m":"sagesse","p":[["sage","sag"],["esse","esse"]],"d":"qualité de celui qui est calme et raisonnable","n":"6"},{"m":"égalité","p":[["egal","égal"],["ite","ité"]],"d":"fait d’avoir la même valeur, les mêmes droits","n":"6"},{"m":"utilité","p":[["utile","util"],["ite","ité"]],"d":"qualité de ce qui sert à quelque chose","n":"6"},{"m":"légalité","p":[["legal","légal"],["ite","ité"]],"d":"fait d’être conforme à la loi","n":"5"},{"m":"possibilité","p":[["possible","possibil"],["ite","ité"]],"d":"ce qui peut arriver ou se faire","n":"5"},{"m":"honnêteté","p":[["honnete","honnête"],["ite","té"]],"d":"qualité d’une personne qui ne ment pas","n":"6"},{"m":"fierté","p":[["fier","fier"],["ite","té"]],"d":"sentiment d’être content de soi","n":"6"},{"m":"beauté","p":[["beau","beau"],["ite","té"]],"d":"qualité de ce qui est agréable à regarder","n":"6"},{"m":"blancheur","p":[["blanc","blanch"],["eurQ","eur"]],"d":"qualité de ce qui est blanc","n":"6"},{"m":"douceur","p":[["doux","douc"],["eurQ","eur"]],"d":"qualité de ce qui est doux","n":"6"},{"m":"grandeur","p":[["grand","grand"],["eurQ","eur"]],"d":"qualité de ce qui est grand","n":"6"},{"m":"rougeur","p":[["rouge","roug"],["eurQ","eur"]],"d":"tache rouge sur la peau","n":"6"},{"m":"longueur","p":[["long","longu"],["eurQ","eur"]],"d":"dimension d’une chose d’un bout à l’autre","n":"6"},{"m":"largeur","p":[["large","larg"],["eurQ","eur"]],"d":"dimension d’une chose d’un côté à l’autre","n":"6"},{"m":"hauteur","p":[["haut","haut"],["eurQ","eur"]],"d":"dimension d’une chose de bas en haut","n":"6"},{"m":"froideur","p":[["froid","froid"],["eurQ","eur"]],"d":"manque de chaleur dans le comportement","n":"5"},{"m":"blanchâtre","p":[["blanc","blanch"],["atre","âtre"]],"d":"d’un blanc un peu sale","n":"5"},{"m":"rougeâtre","p":[["rouge","rouge"],["atre","âtre"]],"d":"qui tire sur le rouge","n":"5"},{"m":"verdâtre","p":[["vert","verd"],["atre","âtre"]],"d":"qui tire sur le vert","n":"5"},{"m":"jaunâtre","p":[["jaune","jaun"],["atre","âtre"]],"d":"qui tire sur le jaune","n":"5"},{"m":"vantard","p":[["vanter","vant"],["ard","ard"]],"d":"qui se vante trop","n":"5"},{"m":"criard","p":[["cri","cri"],["ard","ard"]],"d":"qui crie fort et désagréablement","n":"5"},{"m":"chauffard","p":[["chauffer","chauff"],["ard","ard"]],"d":"conducteur dangereux","n":"5"},{"m":"peureux","p":[["peur","peur"],["eux","eux"]],"d":"qui a souvent peur","n":"6"},{"m":"courageux","p":[["courage","courag"],["eux","eux"]],"d":"qui a du courage","n":"6"},{"m":"dangereux","p":[["danger","danger"],["eux","eux"]],"d":"qui présente un danger","n":"6"},{"m":"joyeux","p":[["joie","joy"],["eux","eux"]],"d":"plein de joie","n":"6"},{"m":"neigeux","p":[["neige","neig"],["eux","eux"]],"d":"couvert de neige","n":"6"},{"m":"lentement","p":[["lent","lent"],["ment2","ement"]],"d":"de manière lente","n":"6"},{"m":"rapidement","p":[["rapide","rapide"],["ment2","ment"]],"d":"de manière rapide","n":"6"},{"m":"doucement","p":[["doux","douce"],["ment2","ment"]],"d":"de manière douce","n":"6"},{"m":"normalement","p":[["normal","normal"],["ment2","ement"]],"d":"de manière habituelle","n":"5"},{"m":"parisien","p":[["paris","paris"],["ien","ien"]],"d":"habitant de Paris","n":"6"},{"m":"pharmacien","p":[["pharmacie","pharmac"],["ien","ien"]],"d":"personne qui tient une pharmacie","n":"5"},{"m":"musicien","p":[["musique","music"],["ien","ien"]],"d":"personne qui joue de la musique","n":"6"},{"m":"japonais","p":[["japon","japon"],["ais","ais"]],"d":"habitant du Japon","n":"6"},{"m":"lyonnais","p":[["lyon","lyonn"],["ais","ais"]],"d":"habitant de Lyon","n":"6"},{"m":"chinois","p":[["chine","chin"],["ais","ois"]],"d":"habitant de la Chine","n":"6"},{"m":"québécois","p":[["quebec","québéc"],["ais","ois"]],"d":"habitant du Québec","n":"5"},{"m":"baignade","p":[["baigner","baign"],["ade","ade"]],"d":"action de se baigner","n":"6"},{"m":"glissade","p":[["glisser","gliss"],["ade","ade"]],"d":"action de glisser","n":"6"},{"m":"promenade","p":[["pro","pro"],["mener","men"],["ade","ade"]],"d":"action de se promener","n":"5"},{"m":"orangeade","p":[["orange","orange"],["ade","ade"]],"d":"boisson faite avec du jus d’orange","n":"6"},{"m":"sportif","p":[["sport","sport"],["if","if"]],"d":"qui aime le sport et en pratique","n":"6"},{"m":"explosif","p":[["exploser","explos"],["if","if"]],"d":"qui peut éclater brutalement","n":"5"},{"m":"actif","p":[["acte","act"],["if","if"]],"d":"qui agit beaucoup","n":"5"},{"m":"hyperactif","p":[["hyper","hyper"],["acte","act"],["if","if"]],"d":"qui ne tient pas en place","n":"4"},{"m":"chantonner","p":[["chanter","chant"],["onner","onner"]],"d":"chanter à mi-voix","n":"5"},{"m":"naissance","p":[["naitre","naiss"],["ance","ance"]],"d":"fait de venir au monde","n":"5"},{"m":"renaissance","p":[["re","re"],["naitre","naiss"],["ance","ance"]],"d":"fait de renaitre ; nouveau départ","n":"5"},{"m":"natal","p":[["naitre","nat"],["al","al"]],"d":"où l’on est né","n":"5"},{"m":"prénatal","p":[["pre","pré"],["naitre","nat"],["al","al"]],"d":"qui a lieu avant la naissance","n":"4"},{"m":"postnatal","p":[["post","post"],["naitre","nat"],["al","al"]],"d":"qui a lieu après la naissance","n":"4"},{"m":"natalité","p":[["naitre","nat"],["al","al"],["ite","ité"]],"d":"nombre de naissances dans une population","n":"4"},{"m":"mortel","p":[["mort","mort"],["al","el"]],"d":"qui peut mourir ; qui cause la mort","n":"5"},{"m":"immortel","p":[["in","im"],["mort","mort"],["al","el"]],"d":"qui ne peut pas mourir","n":"5"},{"m":"mortalité","p":[["mort","mort"],["al","al"],["ite","ité"]],"d":"nombre de décès dans une population","n":"4"},{"m":"survivre","p":[["sur","sur"],["vivre","vivre"]],"d":"rester en vie après un danger","n":"5"},{"m":"survivant","p":[["sur","sur"],["vivre","viv"],["ant","ant"]],"d":"personne restée en vie après un danger","n":"5"},{"m":"revivre","p":[["re","re"],["vivre","vivre"]],"d":"vivre de nouveau","n":"5"},{"m":"vital","p":[["vivre","vit"],["al","al"]],"d":"indispensable à la vie","n":"5"},{"m":"prévoir","p":[["pre","pré"],["voir","voir"]],"d":"voir à l’avance ce qui va arriver","n":"5"},{"m":"prévoyant","p":[["pre","pré"],["voir","voy"],["ant","ant"]],"d":"qui sait penser à l’avance à ce qui va arriver","n":"5"},{"m":"non-voyant","p":[["non","non-"],["voir","voy"],["ant","ant"]],"d":"personne aveugle","n":"5"},{"m":"télévision","p":[["tele","télé"],["voir","vis"],["tion","ion"]],"d":"appareil qui montre des images venues de loin","n":"5"},{"m":"rétroviseur","p":[["retro","rétro"],["voir","vis"],["eur","eur"]],"d":"miroir qui permet de voir derrière soi","n":"4"},{"m":"national","p":[["nation","nation"],["al","al"]],"d":"qui concerne une nation","n":"5"},{"m":"international","p":[["inter","inter"],["nation","nation"],["al","al"]],"d":"qui concerne plusieurs nations","n":"5"},{"m":"présidentiel","p":[["president","président"],["al","iel"]],"d":"qui concerne le président","n":"5"},{"m":"vice-président","p":[["vice","vice-"],["president","président"]],"d":"personne qui remplace le président","n":"4"},{"m":"scolaire","p":[["ecole","scol"],["aire","aire"]],"d":"qui concerne l’école","n":"5"},{"m":"alimentaire","p":[["aliment","aliment"],["aire","aire"]],"d":"qui concerne les aliments","n":"5"},{"m":"planétaire","p":[["planete","planét"],["aire","aire"]],"d":"qui concerne les planètes","n":"5"},{"m":"solaire","p":[["sol","sol"],["aire","aire"]],"d":"qui concerne le soleil","n":"5"},{"m":"lunaire","p":[["lun","lun"],["aire","aire"]],"d":"qui concerne la lune","n":"5"},{"m":"dentaire","p":[["dent","dent"],["aire","aire"]],"d":"qui concerne les dents","n":"6"},{"m":"parasol","p":[["para","para"],["sol","sol"]],"d":"grand parapluie qui protège du soleil","n":"5"},{"m":"terrestre","p":[["terre","terr"],["estre","estre"]],"d":"qui concerne la Terre","n":"5"},{"m":"extraterrestre","p":[["extra","extra"],["terre","terr"],["estre","estre"]],"d":"qui vient d’une autre planète que la Terre","n":"5"},{"m":"pédestre","p":[["ped","péd"],["estre","estre"]],"d":"qui se fait à pied","n":"4"},{"m":"souterrain","p":[["sous","sou"],["terre","terr"],["ain","ain"]],"d":"qui est sous la terre","n":"5"},{"m":"contemporain","p":[["co","con"],["tempor","tempor"],["ain","ain"]],"d":"qui vit à la même époque","n":"3"},{"m":"temporaire","p":[["tempor","tempor"],["aire","aire"]],"d":"qui ne dure qu’un temps","n":"4"},{"m":"enterrement","p":[["en","en"],["terre","terr"],["ment","ement"]],"d":"action de mettre un mort en terre","n":"5"},{"m":"embarquement","p":[["en","em"],["barque","barqu"],["ment","ement"]],"d":"action de monter à bord","n":"5"},{"m":"marin","p":[["mer","mar"],["inS","in"]],"d":"qui concerne la mer","n":"6"},{"m":"sous-marin","p":[["sous","sous-"],["mer","mar"],["inS","in"]],"d":"bateau qui navigue sous l’eau","n":"6"},{"m":"floral","p":[["fleur","flor"],["al","al"]],"d":"qui concerne les fleurs","n":"5"},{"m":"amical","p":[["ami","amic"],["al","al"]],"d":"qui montre de l’amitié","n":"5"},{"m":"manuel","p":[["man","man"],["al","uel"]],"d":"qui se fait avec les mains","n":"4"},{"m":"annuel","p":[["ann","ann"],["al","uel"]],"d":"qui a lieu chaque année","n":"4"},{"m":"bisannuel","p":[["bi","bis"],["ann","ann"],["al","uel"]],"d":"qui a lieu tous les deux ans","n":"4"},{"m":"mensuel","p":[["mens","mens"],["al","uel"]],"d":"qui a lieu chaque mois","n":"4"},{"m":"bimensuel","p":[["bi","bi"],["mens","mens"],["al","uel"]],"d":"qui parait deux fois par mois","n":"4"},{"m":"trimestre","p":[["tri","tri"],["mens","mestre"]],"d":"période de trois mois","n":"5"},{"m":"trimestriel","p":[["tri","tri"],["mens","mestr"],["al","iel"]],"d":"qui a lieu tous les trois mois","n":"4"},{"m":"corporel","p":[["corps","corpor"],["al","el"]],"d":"qui concerne le corps","n":"4"},{"m":"culturel","p":[["culture","cultur"],["al","el"]],"d":"qui concerne la culture","n":"4"},{"m":"surnaturel","p":[["sur","sur"],["nature","natur"],["al","el"]],"d":"qui dépasse les lois de la nature","n":"4"},{"m":"local","p":[["loc","loc"],["al","al"]],"d":"qui concerne un lieu précis","n":"4"},{"m":"localiser","p":[["loc","loc"],["al","al"],["iser","iser"]],"d":"trouver le lieu où se trouve quelque chose","n":"4"},{"m":"délocaliser","p":[["de","dé"],["loc","loc"],["al","al"],["iser","iser"]],"d":"déplacer une activité vers un autre lieu","n":"3"},{"m":"utiliser","p":[["utile","util"],["iser","iser"]],"d":"se servir de","n":"5"},{"m":"moderniser","p":[["moderne","modern"],["iser","iser"]],"d":"rendre plus moderne","n":"4"},{"m":"égaliser","p":[["egal","égal"],["iser","iser"]],"d":"rendre égal","n":"4"},{"m":"simplifier","p":[["simple","simpl"],["ifier","ifier"]],"d":"rendre plus facile","n":"4"},{"m":"solidifier","p":[["solide","solid"],["ifier","ifier"]],"d":"rendre dur, résistant","n":"4"},{"m":"purifier","p":[["pur","pur"],["ifier","ifier"]],"d":"rendre sans mélange, nettoyer","n":"4"},{"m":"surcharge","p":[["sur","sur"],["charge","charge"]],"d":"charge trop lourde","n":"6"},{"m":"survoler","p":[["sur","sur"],["voler","voler"]],"d":"voler au-dessus de","n":"6"},{"m":"supermarché","p":[["super","super"],["marche","marché"]],"d":"grand magasin en libre-service","n":"6"},{"m":"hypermarché","p":[["hyper","hyper"],["marche","marché"]],"d":"très grand magasin en libre-service","n":"5"},{"m":"superposer","p":[["super","super"],["poser","poser"]],"d":"poser l’un sur l’autre","n":"5"},{"m":"déposer","p":[["de","dé"],["poser","poser"]],"d":"poser quelque part ce que l’on portait","n":"5"},{"m":"hypersensible","p":[["hyper","hyper"],["sensible","sensible"]],"d":"beaucoup trop sensible","n":"4"},{"m":"hypothermie","p":[["hypo","hypo"],["therm","therm"],["ie","ie"]],"d":"température du corps trop basse","n":"3"},{"m":"ultrason","p":[["ultra","ultra"],["son","son"]],"d":"son trop aigu pour être entendu par l’oreille humaine","n":"4"},{"m":"ultraviolet","p":[["ultra","ultra"],["violet","violet"]],"d":"rayon invisible situé au-delà du violet","n":"4"},{"m":"archiconnu","p":[["archi","archi"],["connu","connu"]],"d":"extrêmement connu","n":"4"},{"m":"extraordinaire","p":[["extra","extra"],["ordinaire","ordinaire"]],"d":"qui sort de l’ordinaire","n":"5"},{"m":"interligne","p":[["inter","inter"],["ligne","ligne"]],"d":"espace entre deux lignes","n":"5"},{"m":"entracte","p":[["entre","entr"],["acte","acte"]],"d":"pause entre deux parties d’un spectacle","n":"5"},{"m":"entrouvrir","p":[["entre","entr"],["ouvrir","ouvrir"]],"d":"ouvrir à moitié","n":"5"},{"m":"entraider","p":[["entre","entr"],["aider","aider"]],"d":"s’aider les uns les autres","n":"5"},{"m":"transporter","p":[["trans","trans"],["porter","porter"]],"d":"porter d’un endroit à un autre","n":"5"},{"m":"transformer","p":[["trans","trans"],["forme","former"]],"d":"changer la forme de quelque chose","n":"5"},{"m":"transatlantique","p":[["trans","trans"],["atlantique","atlantique"]],"d":"qui traverse l’océan Atlantique","n":"4"},{"m":"emporter","p":[["en","em"],["porter","porter"]],"d":"prendre avec soi en partant","n":"5"},{"m":"importer","p":[["inD","im"],["porter","porter"]],"d":"faire entrer des marchandises dans un pays","n":"4"},{"m":"exporter","p":[["ex","ex"],["porter","porter"]],"d":"vendre des marchandises à l’étranger","n":"4"},{"m":"apporter","p":[["ad","ap"],["porter","porter"]],"d":"porter vers quelqu’un","n":"5"},{"m":"accourir","p":[["ad","ac"],["courir","courir"]],"d":"venir en courant","n":"5"},{"m":"amener","p":[["ad","a"],["mener","mener"]],"d":"conduire quelqu’un vers un lieu","n":"5"},{"m":"emmener","p":[["en","em"],["mener","mener"]],"d":"conduire quelqu’un avec soi en partant","n":"5"},{"m":"attirer","p":[["ad","at"],["tirer","tirer"]],"d":"tirer vers soi","n":"5"},{"m":"retirer","p":[["re","re"],["tirer","tirer"]],"d":"tirer en arrière ; enlever","n":"5"},{"m":"parapluie","p":[["para","para"],["pluie","pluie"]],"d":"objet qui protège de la pluie","n":"6"},{"m":"paratonnerre","p":[["para","para"],["tonnerre","tonnerre"]],"d":"tige de métal qui protège de la foudre","n":"5"},{"m":"parachute","p":[["para","para"],["chute","chute"]],"d":"grande toile qui ralentit une chute","n":"5"},{"m":"périmètre","p":[["peri","péri"],["metre","mètre"]],"d":"longueur du tour d’une figure","n":"4"},{"m":"périscope","p":[["peri","péri"],["scope","scope"]],"d":"tube qui permet de voir au-dessus d’un obstacle","n":"4"},{"m":"circonférence","p":[["circon","circon"],["fer","fér"],["ance","ence"]],"d":"longueur du tour d’un cercle","n":"3"},{"m":"diamètre","p":[["dia","dia"],["metre","mètre"]],"d":"segment qui traverse un cercle en passant par son centre","n":"4"},{"m":"diagonale","p":[["dia","dia"],["gone","gon"],["al","ale"]],"d":"segment qui relie deux sommets opposés","n":"4"},{"m":"dialogue","p":[["dia","dia"],["log","logue"]],"d":"conversation entre deux personnes ou plus","n":"4"},{"m":"monologue","p":[["mono","mono"],["log","logue"]],"d":"scène où un personnage parle seul","n":"4"},{"m":"prologue","p":[["pro","pro"],["log","logue"]],"d":"texte qui précède le début d’une œuvre","n":"4"},{"m":"épiderme","p":[["epi","épi"],["derme","derme"]],"d":"couche superficielle de la peau","n":"3"},{"m":"pachyderme","p":[["pachy","pachy"],["derme","derme"]],"d":"animal à la peau épaisse, comme l’éléphant","n":"3"},{"m":"dermatologue","p":[["derme","dermato"],["log","logue"]],"d":"médecin qui soigne la peau","n":"3"},{"m":"cohabiter","p":[["co","co"],["habiter","habiter"]],"d":"habiter ensemble","n":"5"},{"m":"compatriote","p":[["co","com"],["patriote","patriote"]],"d":"personne du même pays","n":"4"},{"m":"concitoyen","p":[["co","con"],["citoyen","citoyen"]],"d":"personne de la même ville ou du même pays","n":"4"},{"m":"conducteur","p":[["co","con"],["duire","duct"],["eur","eur"]],"d":"personne qui conduit un véhicule","n":"4"},{"m":"produire","p":[["pro","pro"],["duire","duire"]],"d":"fabriquer ; faire naitre","n":"4"},{"m":"production","p":[["pro","pro"],["duire","duct"],["tion","ion"]],"d":"action de fabriquer","n":"4"},{"m":"reproduction","p":[["re","re"],["pro","pro"],["duire","duct"],["tion","ion"]],"d":"copie ; fait de donner naissance","n":"4"},{"m":"productif","p":[["pro","pro"],["duire","duct"],["if","if"]],"d":"qui fabrique beaucoup","n":"4"},{"m":"réduire","p":[["re","ré"],["duire","duire"]],"d":"rendre plus petit","n":"4"},{"m":"aqueduc","p":[["aqua","aque"],["duire","duc"]],"d":"canal qui transporte l’eau","n":"4"},{"m":"synonyme","p":[["syn","syn"],["onyme","onyme"]],"d":"mot qui a le même sens qu’un autre","n":"5"},{"m":"antonyme","p":[["anti","ant"],["onyme","onyme"]],"d":"mot de sens contraire","n":"5"},{"m":"homonyme","p":[["homo","homo"],["onyme","nyme"]],"d":"mot qui se prononce ou s’écrit comme un autre mais n’a pas le même sens","n":"4"},{"m":"anonyme","p":[["a","an"],["onyme","onyme"]],"d":"dont on ne connait pas le nom","n":"4"},{"m":"sympathie","p":[["syn","sym"],["path","path"],["ie","ie"]],"d":"sentiment qui attire vers quelqu’un","n":"4"},{"m":"antipathie","p":[["anti","anti"],["path","path"],["ie","ie"]],"d":"sentiment qui éloigne de quelqu’un","n":"4"},{"m":"télépathie","p":[["tele","télé"],["path","path"],["ie","ie"]],"d":"communication de pensée à distance","n":"3"},{"m":"symphonie","p":[["syn","sym"],["phon","phon"],["ie","ie"]],"d":"œuvre pour orchestre où les sons s’accordent","n":"3"},{"m":"euphonie","p":[["eu","eu"],["phon","phon"],["ie","ie"]],"d":"suite de sons agréables à l’oreille","n":"3"},{"m":"téléphone","p":[["tele","télé"],["phon","phone"]],"d":"appareil pour parler à distance","n":"5"},{"m":"microphone","p":[["micro","micro"],["phon","phone"]],"d":"appareil qui capte et amplifie le son","n":"5"},{"m":"mégaphone","p":[["mega","méga"],["phon","phone"]],"d":"appareil qui amplifie la voix","n":"4"},{"m":"francophone","p":[["franco","franco"],["phon","phone"]],"d":"qui parle français","n":"4"},{"m":"homophone","p":[["homo","homo"],["phon","phone"]],"d":"mot qui se prononce comme un autre","n":"4"},{"m":"orthophoniste","p":[["ortho","ortho"],["phon","phon"],["iste","iste"]],"d":"spécialiste qui aide à mieux parler et lire","n":"4"},{"m":"microscope","p":[["micro","micro"],["scope","scope"]],"d":"instrument pour voir les très petits objets","n":"5"},{"m":"télescope","p":[["tele","téle"],["scope","scope"]],"d":"instrument pour observer les objets lointains","n":"5"},{"m":"biologie","p":[["bio","bio"],["log","log"],["ie","ie"]],"d":"science qui étudie les êtres vivants","n":"4"},{"m":"géologie","p":[["geo","géo"],["log","log"],["ie","ie"]],"d":"science qui étudie le sol et les roches","n":"4"},{"m":"zoologie","p":[["zoo","zoo"],["log","log"],["ie","ie"]],"d":"science qui étudie les animaux","n":"4"},{"m":"archéologie","p":[["archeo","archéo"],["log","log"],["ie","ie"]],"d":"science qui étudie les traces des civilisations anciennes","n":"4"},{"m":"chronologie","p":[["chrono","chrono"],["log","log"],["ie","ie"]],"d":"ordre dans lequel les évènements se sont passés","n":"4"},{"m":"astrologie","p":[["astro","astro"],["log","log"],["ie","ie"]],"d":"art de prédire l’avenir d’après les astres","n":"4"},{"m":"cardiologue","p":[["cardio","cardio"],["log","logue"]],"d":"médecin qui soigne le cœur","n":"3"},{"m":"psychologue","p":[["psycho","psycho"],["log","logue"]],"d":"spécialiste de l’esprit et du comportement","n":"3"},{"m":"ophtalmologue","p":[["ophtalmo","ophtalmo"],["log","logue"]],"d":"médecin qui soigne les yeux","n":"3"},{"m":"géographie","p":[["geo","géo"],["graph","graph"],["ie","ie"]],"d":"science qui décrit la Terre","n":"4"},{"m":"biographie","p":[["bio","bio"],["graph","graph"],["ie","ie"]],"d":"récit de la vie d’une personne","n":"4"},{"m":"autobiographie","p":[["auto","auto"],["bio","bio"],["graph","graph"],["ie","ie"]],"d":"récit de sa propre vie","n":"4"},{"m":"calligraphie","p":[["calli","calli"],["graph","graph"],["ie","ie"]],"d":"art de bien former les lettres","n":"4"},{"m":"orthographe","p":[["ortho","ortho"],["graph","graphe"]],"d":"manière correcte d’écrire les mots","n":"4"},{"m":"autographe","p":[["auto","auto"],["graph","graphe"]],"d":"signature d’une personne célèbre","n":"4"},{"m":"photographe","p":[["photo","photo"],["graph","graphe"]],"d":"personne qui prend des photos","n":"4"},{"m":"photocopie","p":[["photo","photo"],["copie","copie"]],"d":"copie faite grâce à la lumière","n":"5"},{"m":"thermomètre","p":[["therm","thermo"],["metre","mètre"]],"d":"instrument qui mesure la température","n":"4"},{"m":"chronomètre","p":[["chrono","chrono"],["metre","mètre"]],"d":"montre qui mesure des durées très précises","n":"4"},{"m":"kilomètre","p":[["kilo","kilo"],["metre","mètre"]],"d":"mille mètres","n":"5"},{"m":"centimètre","p":[["cent","centi"],["metre","mètre"]],"d":"centième partie du mètre","n":"5"},{"m":"millimètre","p":[["milli","milli"],["metre","mètre"]],"d":"millième partie du mètre","n":"5"},{"m":"géomètre","p":[["geo","géo"],["metre","mètre"]],"d":"personne qui mesure les terrains","n":"4"},{"m":"géométrie","p":[["geo","géo"],["metre","métr"],["ie","ie"]],"d":"science des figures et de l’espace","n":"4"},{"m":"kilogramme","p":[["kilo","kilo"],["gramme","gramme"]],"d":"mille grammes","n":"5"},{"m":"télégramme","p":[["tele","télé"],["gramme","gramme"]],"d":"message envoyé à distance","n":"4"},{"m":"thermique","p":[["therm","therm"],["ique","ique"]],"d":"qui concerne la chaleur","n":"4"},{"m":"hydravion","p":[["hydr","hydr"],["avion","avion"]],"d":"avion qui peut se poser sur l’eau","n":"4"},{"m":"hydroélectrique","p":[["hydr","hydro"],["electrique","électrique"]],"d":"qui produit de l’électricité grâce à l’eau","n":"4"},{"m":"hydrophobe","p":[["hydr","hydro"],["phobe","phobe"]],"d":"qui a peur de l’eau ; qui repousse l’eau","n":"3"},{"m":"xénophobe","p":[["xeno","xéno"],["phobe","phobe"]],"d":"qui déteste les étrangers","n":"3"},{"m":"arachnophobie","p":[["arachno","arachno"],["phobe","phob"],["ie","ie"]],"d":"peur des araignées","n":"3"},{"m":"francophile","p":[["franco","franco"],["phile","phile"]],"d":"qui aime la France","n":"4"},{"m":"bibliophile","p":[["biblio","biblio"],["phile","phile"]],"d":"qui aime les livres","n":"3"},{"m":"cinéphile","p":[["cine","ciné"],["phile","phile"]],"d":"qui aime le cinéma","n":"4"},{"m":"philosophe","p":[["phile","philo"],["sophe","sophe"]],"d":"personne qui aime la sagesse et cherche à comprendre le monde","n":"3"},{"m":"philanthrope","p":[["phile","phil"],["anthrope","anthrope"]],"d":"personne qui aime les êtres humains et les aide","n":"3"},{"m":"misanthrope","p":[["miso","mis"],["anthrope","anthrope"]],"d":"personne qui n’aime pas les êtres humains","n":"3"},{"m":"bibliothèque","p":[["biblio","biblio"],["theque","thèque"]],"d":"lieu où l’on range des livres","n":"5"},{"m":"discothèque","p":[["disco","disco"],["theque","thèque"]],"d":"collection de disques","n":"4"},{"m":"ludothèque","p":[["ludo","ludo"],["theque","thèque"]],"d":"lieu où l’on prête des jeux","n":"4"},{"m":"médiathèque","p":[["media","média"],["theque","thèque"]],"d":"lieu où l’on prête livres, films et musique","n":"5"},{"m":"astronaute","p":[["astro","astro"],["naute","naute"]],"d":"personne qui voyage dans l’espace","n":"5"},{"m":"cosmonaute","p":[["cosmo","cosmo"],["naute","naute"]],"d":"astronaute russe","n":"4"},{"m":"internaute","p":[["inter","inter"],["naute","naute"]],"d":"personne qui navigue sur Internet","n":"5"},{"m":"nautique","p":[["naute","naut"],["ique","ique"]],"d":"qui concerne la navigation","n":"4"},{"m":"astronomie","p":[["astro","astro"],["nom","nom"],["ie","ie"]],"d":"science qui étudie les astres","n":"4"},{"m":"autonomie","p":[["auto","auto"],["nom","nom"],["ie","ie"]],"d":"capacité à se débrouiller seul","n":"4"},{"m":"aéroport","p":[["aero","aéro"],["portL","port"]],"d":"lieu où arrivent et d’où partent les avions","n":"5"},{"m":"aérodrome","p":[["aero","aéro"],["drome","drome"]],"d":"terrain pour les avions","n":"4"},{"m":"hippodrome","p":[["hippo","hippo"],["drome","drome"]],"d":"piste pour les courses de chevaux","n":"4"},{"m":"vélodrome","p":[["velo","vélo"],["drome","drome"]],"d":"piste pour les courses de vélo","n":"4"},{"m":"hippopotame","p":[["hippo","hippo"],["potame","potame"]],"d":"gros mammifère qui vit dans les fleuves d’Afrique","n":"5"},{"m":"carnivore","p":[["carni","carni"],["vore","vore"]],"d":"qui mange de la viande","n":"5"},{"m":"herbivore","p":[["herbi","herbi"],["vore","vore"]],"d":"qui mange de l’herbe","n":"5"},{"m":"omnivore","p":[["omni","omni"],["vore","vore"]],"d":"qui mange de tout","n":"5"},{"m":"insectivore","p":[["insecte","insecti"],["vore","vore"]],"d":"qui mange des insectes","n":"4"},{"m":"insecticide","p":[["insecte","insecti"],["cide","cide"]],"d":"produit qui tue les insectes","n":"4"},{"m":"agriculture","p":[["agri","agri"],["culture","culture"]],"d":"culture des champs","n":"5"},{"m":"apiculture","p":[["api","api"],["culture","culture"]],"d":"élevage des abeilles","n":"4"},{"m":"viticulture","p":[["viti","viti"],["culture","culture"]],"d":"culture de la vigne","n":"4"},{"m":"pisciculture","p":[["pisci","pisci"],["culture","culture"]],"d":"élevage des poissons","n":"4"},{"m":"aquaculture","p":[["aqua","aqua"],["culture","culture"]],"d":"élevage d’animaux ou de plantes dans l’eau","n":"4"},{"m":"dinosaure","p":[["dino","dino"],["saure","saure"]],"d":"grand reptile disparu","n":"5"},{"m":"ptérodactyle","p":[["ptero","ptéro"],["dactyle","dactyle"]],"d":"reptile volant disparu, dont l’aile était tendue sur un doigt","n":"4"},{"m":"monolithe","p":[["mono","mono"],["lithe","lithe"]],"d":"monument fait d’un seul bloc de pierre","n":"4"},{"m":"mégalithe","p":[["mega","méga"],["lithe","lithe"]],"d":"monument fait d’énormes pierres","n":"4"},{"m":"paléolithique","p":[["paleo","paléo"],["lithe","lith"],["ique","ique"]],"d":"période de la pierre taillée","n":"4"},{"m":"néolithique","p":[["neo","néo"],["lithe","lith"],["ique","ique"]],"d":"période de la pierre polie","n":"4"},{"m":"mammifère","p":[["mammi","mammi"],["fer","fère"]],"d":"animal dont la femelle allaite ses petits","n":"5"},{"m":"bipède","p":[["bi","bi"],["ped","pède"]],"d":"qui marche sur deux pieds","n":"4"},{"m":"quadrupède","p":[["quadri","quadru"],["ped","pède"]],"d":"qui marche sur quatre pattes","n":"4"},{"m":"manucure","p":[["man","manu"],["cure","cure"]],"d":"soin des mains","n":"3"},{"m":"pédicure","p":[["ped","pédi"],["cure","cure"]],"d":"personne qui soigne les pieds","n":"3"},{"m":"manuscrit","p":[["man","manu"],["ecrire","scrit"]],"d":"texte écrit à la main","n":"4"},{"m":"pédiatre","p":[["pedG","péd"],["iatre","iatre"]],"d":"médecin des enfants","n":"3"},{"m":"psychiatre","p":[["psycho","psych"],["iatre","iatre"]],"d":"médecin qui soigne les maladies de l’esprit","n":"3"},{"m":"orthodontiste","p":[["ortho","ortho"],["dont","dont"],["iste","iste"]],"d":"dentiste qui redresse les dents","n":"3"},{"m":"triangle","p":[["tri","tri"],["angle","angle"]],"d":"figure à trois angles","n":"6"},{"m":"rectangle","p":[["rect","rect"],["angle","angle"]],"d":"figure à quatre angles droits","n":"5"},{"m":"rectiligne","p":[["rect","recti"],["ligne","ligne"]],"d":"en ligne droite","n":"4"},{"m":"quadrilatère","p":[["quadri","quadri"],["latere","latère"]],"d":"figure à quatre côtés","n":"4"},{"m":"équilatéral","p":[["equi","équi"],["latere","latér"],["al","al"]],"d":"dont tous les côtés sont égaux","n":"4"},{"m":"polygone","p":[["poly","poly"],["gone","gone"]],"d":"figure à plusieurs angles","n":"4"},{"m":"pentagone","p":[["penta","penta"],["gone","gone"]],"d":"figure à cinq angles","n":"4"},{"m":"hexagone","p":[["hexa","hexa"],["gone","gone"]],"d":"figure à six angles","n":"4"},{"m":"octogone","p":[["octo","octo"],["gone","gone"]],"d":"figure à huit angles","n":"4"},{"m":"hémisphère","p":[["hemi","hémi"],["sphere","sphère"]],"d":"moitié d’une sphère ; moitié du globe terrestre","n":"3"},{"m":"tricolore","p":[["tri","tri"],["couleur","colore"]],"d":"de trois couleurs","n":"5"},{"m":"multicolore","p":[["multi","multi"],["couleur","colore"]],"d":"de plusieurs couleurs","n":"5"},{"m":"bicolore","p":[["bi","bi"],["couleur","colore"]],"d":"de deux couleurs","n":"5"},{"m":"uniforme","p":[["uni","uni"],["forme","forme"]],"d":"qui a partout le même aspect ; tenue identique pour tous","n":"5"},{"m":"informe","p":[["in","in"],["forme","forme"]],"d":"qui n’a pas de forme précise","n":"5"},{"m":"conforme","p":[["co","con"],["forme","forme"]],"d":"qui correspond à un modèle","n":"4"},{"m":"tricycle","p":[["tri","tri"],["cycle","cycle"]],"d":"vélo à trois roues","n":"6"},{"m":"monocycle","p":[["mono","mono"],["cycle","cycle"]],"d":"vélo à une seule roue","n":"5"},{"m":"bilingue","p":[["bi","bi"],["lingue","lingue"]],"d":"qui parle deux langues","n":"4"},{"m":"trilingue","p":[["tri","tri"],["lingue","lingue"]],"d":"qui parle trois langues","n":"4"},{"m":"multilingue","p":[["multi","multi"],["lingue","lingue"]],"d":"qui parle plusieurs langues","n":"4"},{"m":"linguiste","p":[["lingue","lingu"],["iste","iste"]],"d":"spécialiste des langues","n":"4"},{"m":"polyglotte","p":[["poly","poly"],["glotte","glotte"]],"d":"qui parle plusieurs langues","n":"3"},{"m":"monosyllabe","p":[["mono","mono"],["syllabe","syllabe"]],"d":"mot d’une seule syllabe","n":"5"},{"m":"monothéisme","p":[["mono","mono"],["the","thé"],["isme","isme"]],"d":"croyance en un seul dieu","n":"5"},{"m":"polythéisme","p":[["poly","poly"],["the","thé"],["isme","isme"]],"d":"croyance en plusieurs dieux","n":"5"},{"m":"démocratie","p":[["demo","démo"],["crat","crat"],["ie","ie"]],"d":"régime où le peuple a le pouvoir","n":"4"},{"m":"monarchie","p":[["mono","mon"],["arch","arch"],["ie","ie"]],"d":"régime dirigé par un roi ou une reine","n":"4"},{"m":"monarque","p":[["mono","mon"],["arch","arque"]],"d":"roi, souverain","n":"4"},{"m":"anarchie","p":[["a","an"],["arch","arch"],["ie","ie"]],"d":"absence de chef ; désordre","n":"3"},{"m":"dyslexie","p":[["dys","dys"],["lex","lex"],["ie","ie"]],"d":"trouble de l’apprentissage de la lecture","n":"3"},{"m":"automobile","p":[["auto","auto"],["mobile","mobile"]],"d":"véhicule qui avance de lui-même grâce à un moteur","n":"5"},{"m":"immobile","p":[["in","im"],["mobile","mobile"]],"d":"qui ne bouge pas","n":"5"},{"m":"moteur","p":[["mobile","mot"],["eur","eur"]],"d":"appareil qui produit le mouvement","n":"5"},{"m":"locomotive","p":[["loc","loco"],["mobile","mot"],["if","ive"]],"d":"machine qui tire les wagons","n":"4"},{"m":"autoportrait","p":[["auto","auto"],["portrait","portrait"]],"d":"portrait d’un artiste par lui-même","n":"5"},{"m":"minibus","p":[["mini","mini"],["bus","bus"]],"d":"petit autobus","n":"6"},{"m":"minijupe","p":[["mini","mini"],["jupe","jupe"]],"d":"jupe très courte","n":"6"},{"m":"demi-heure","p":[["demi","demi-"],["heure","heure"]],"d":"moitié d’une heure","n":"6"},{"m":"demi-cercle","p":[["demi","demi-"],["cercle","cercle"]],"d":"moitié d’un cercle","n":"6"},{"m":"semi-circulaire","p":[["semi","semi-"],["cercle","circul"],["aire","aire"]],"d":"en forme de demi-cercle","n":"4"},{"m":"minuit","p":[["mi","mi"],["nuit","nuit"]],"d":"milieu de la nuit","n":"6"},{"m":"mi-temps","p":[["mi","mi-"],["temps","temps"]],"d":"pause au milieu d’un match","n":"6"},{"m":"bienfait","p":[["bien","bien"],["faire","fait"]],"d":"ce qui fait du bien","n":"5"},{"m":"interdire","p":[["inter","inter"],["dire","dire"]],"d":"ne pas permettre","n":"5"},{"m":"prédire","p":[["pre","pré"],["dire","dire"]],"d":"dire à l’avance ce qui va arriver","n":"5"},{"m":"contredire","p":[["contre","contre"],["dire","dire"]],"d":"dire le contraire","n":"5"},{"m":"prédiction","p":[["pre","pré"],["dire","dict"],["tion","ion"]],"d":"ce qui est annoncé à l’avance","n":"4"},{"m":"dictée","p":[["dire","dict"],["ee","ée"]],"d":"exercice où l’on écrit un texte lu à voix haute","n":"6"},{"m":"décrire","p":[["de","dé"],["ecrire","crire"]],"d":"dire comment est quelque chose","n":"5"},{"m":"description","p":[["de","de"],["ecrire","script"],["tion","ion"]],"d":"texte qui dit comment est quelque chose","n":"5"},{"m":"inscrire","p":[["inD","in"],["ecrire","scrire"]],"d":"écrire dans une liste","n":"5"},{"m":"inscription","p":[["inD","in"],["ecrire","script"],["tion","ion"]],"d":"action d’écrire son nom dans une liste","n":"5"},{"m":"auditeur","p":[["aud","audit"],["eur","eur"]],"d":"personne qui écoute","n":"4"},{"m":"audition","p":[["aud","audit"],["tion","ion"]],"d":"fait d’entendre ; séance d’écoute","n":"4"},{"m":"vocal","p":[["voc","voc"],["al","al"]],"d":"qui concerne la voix","n":"4"},{"m":"spectateur","p":[["spect","spect"],["eur","ateur"]],"d":"personne qui regarde un spectacle","n":"4"},{"m":"inspecteur","p":[["inD","in"],["spect","spect"],["eur","eur"]],"d":"personne chargée de surveiller, de contrôler","n":"4"},{"m":"tracteur","p":[["tract","tract"],["eur","eur"]],"d":"véhicule qui tire des machines agricoles","n":"4"},{"m":"attraction","p":[["ad","at"],["tract","tract"],["tion","ion"]],"d":"force qui attire ; manège","n":"4"},{"m":"soustraction","p":[["sous","sous"],["tract","tract"],["tion","ion"]],"d":"opération qui retire un nombre d’un autre","n":"4"},{"m":"extraction","p":[["ex","ex"],["tract","tract"],["tion","ion"]],"d":"action de tirer hors de","n":"4"},{"m":"projecteur","p":[["pro","pro"],["jeter","ject"],["eur","eur"]],"d":"appareil qui envoie de la lumière ou des images","n":"4"},{"m":"projection","p":[["pro","pro"],["jeter","ject"],["tion","ion"]],"d":"action de lancer en avant ; de montrer des images sur un écran","n":"4"},{"m":"projet","p":[["pro","pro"],["jeter","jet"]],"d":"ce que l’on a l’intention de faire","n":"4"},{"m":"rejeter","p":[["re","re"],["jeter","jeter"]],"d":"jeter en arrière ; refuser","n":"5"},{"m":"interrompre","p":[["inter","inter"],["rompre","rompre"]],"d":"couper au milieu","n":"4"},{"m":"interruption","p":[["inter","inter"],["rompre","rupt"],["tion","ion"]],"d":"arrêt de ce qui était en train de se faire","n":"4"},{"m":"éruption","p":[["ex","é"],["rompre","rupt"],["tion","ion"]],"d":"sortie brutale de lave d’un volcan","n":"4"},{"m":"réaction","p":[["re","ré"],["acte","act"],["tion","ion"]],"d":"ce que l’on fait en réponse","n":"4"}],"A":[{"id":"commencer","t":"Pour commencer : re-, dé-, in-, -able","mode":"construire","n":"6","m":["re","de","in","lire","faire","voir","monter","coller","plier","chauffer","casser","boire","manger","laver","utile","possible","juste","egal","poli","able","age"]},{"id":"contraires","t":"Dire le contraire : in-, mal-, mé-, a-","mode":"construire","n":"6","m":["in","de","mal","me","a","heur","eux","content","honnete","possible","utile","poli","juste","egal","legal","regulier","moral","normal","faire","monter","coller","plier","forme"]},{"id":"metiers","t":"Métiers et arbres en -ier, -iste","mode":"construire","n":"6","m":["ier","ierA","iste","jardin","lait","ferme","pompe","police","cuisine","banque","plomb","epice","pomme","cerise","poire","prune","citron","noisette","dent","fleur","art","piano","cycle","co","equipe"]},{"id":"petits","t":"Les petits : -ette, -on, -eau","mode":"construire","n":"6","m":["ette","on","fille","maison","camion","jardin","garcon","chat","ours","aigle","lion","elephant","renard","baleine","bi","cycle"]},{"id":"qualites","t":"Les noms de qualité : -esse, -ité, -eur","mode":"construire","n":"6","m":["esse","ite","eurQ","poli","jeune","riche","sage","egal","utile","legal","possible","honnete","fier","beau","blanc","doux","grand","rouge","long","large","haut","froid"]},{"id":"adjectifs","t":"Les adjectifs : -able, -eux, -âtre, -ard","mode":"construire","n":"6","m":["able","eux","atre","ard","in","laver","plier","lire","voir","casser","boire","manger","reparer","porter","jeter","peur","courage","danger","joie","neige","heur","blanc","rouge","vert","jaune","vanter","cri","chauffer"]},{"id":"orthographe","t":"Quand le préfixe change : il-, im-, ir-, ap-, em-","mode":"decouper","n":"5","m":["in","re","ad","en","co","mal","heur","eux","ment2","able","lire","voir","boire","manger","reparer","legal","regulier","moral","possible","poli","porter","mener","courir","tirer","mort","al","ite","mobile","barque","terre","ment"]},{"id":"habitants","t":"Habitants, lieux et actions : -ien, -ais, -erie, -oir, -ade","mode":"construire","n":"6","m":["ien","ais","paris","japon","chine","quebec","lyon","pharmacie","musique","erie","parfum","poisson","fromage","oir","arroser","laver","secher","plonger","baigner","patin","ade","glisser","orange"]},{"id":"adverbes","t":"Adverbes et verbes : -ment, -iser, -ifier","mode":"construire","n":"5","m":["ment2","lent","rapide","doux","normal","heur","eux","mal","iser","ifier","utile","moderne","egal","loc","al","de","simple","solide","pur","onner","chanter"]},{"id":"temps","t":"Le temps : jour, an, mois, naitre, vivre","mode":"construire","n":"5","m":["jour","ee","soir","matin","ann","mens","al","bi","tri","pre","post","naitre","ance","re","mort","ite","vivre","sur","ant","tempor","aire","co","ain","mi","nuit","temps","demi","heure"]},{"id":"nombres","t":"Les nombres : uni-, bi-, tri-, poly-…","mode":"construire","n":"5","m":["uni","mono","bi","tri","quadri","penta","hexa","octo","multi","poly","cent","milli","kilo","demi","mi","semi","hemi","cycle","couleur","angle","gone","metre","lingue","ped","syllabe","the","isme","latere","forme","heure","cercle","nuit","temps","sphere","ette","aire","gramme","ann","mens","al"]},{"id":"deplacer","t":"Bouger, porter, tirer, conduire","mode":"decouper","n":"4","m":["porter","trans","en","inD","ex","ad","able","jeter","pro","eur","tion","re","tract","sous","duire","co","aqua","if","rompre","inter","mobile","auto","loc","mener","courir","tirer","voler","sur"]},{"id":"dire","t":"Dire, lire, écrire, entendre","mode":"decouper","n":"4","m":["dire","ecrire","lire","pre","inter","contre","de","inD","tion","ee","eur","ure","re","voc","al","aud","able","in","onyme","syn","anti","homo","a","dia","mono","pro","log","man","spect"]},{"id":"grec","t":"Les mots savants grecs : -logie, -graphie, -phone","mode":"decouper","n":"4","m":["bio","geo","zoo","archeo","chrono","astro","log","graph","ie","auto","calli","ortho","photo","tele","micro","mega","phon","franco","homo","iste","eu","scope","peri","syn"]},{"id":"sciences","t":"Sciences : mesurer et observer","mode":"construire","n":"4","m":["therm","metre","chrono","kilo","cent","milli","geo","ie","micro","tele","scope","peri","dia","gone","latere","equi","al","gramme","hydr","avion","electrique","hypo","rect","angle","ligne","quadri","poly","penta","hexa","octo","tri"]},{"id":"nature","t":"Animaux et nature : -vore, -culture, -saure","mode":"construire","n":"4","m":["vore","carni","herbi","omni","insecte","cide","culture","agri","api","viti","pisci","aqua","dino","saure","ptero","dactyle","hippo","potame","mammi","fer","drome","mono","mega","lithe","paleo","neo","ique"]},{"id":"corps","t":"Le corps et la santé","mode":"decouper","n":"3","m":["derme","epi","pachy","cardio","log","pedG","iatre","psycho","ophtalmo","ortho","dont","iste","man","cure","ped","dent","aire","corps","al","bi","quadri","estre","ecrire"]},{"id":"societe","t":"La cité : -cratie, -archie, -phile, -phobe","mode":"construire","n":"3","m":["demo","crat","ie","mono","arch","a","the","isme","poly","nation","inter","al","president","vice","co","patriote","citoyen","phile","anthrope","miso","xeno","phobe","franco","phon","biblio","cine","sophe","hydr","arachno"]}]};
 
 ;
-/* La fabrique des mots dans les étapes de lexique des parcours (Augustin, 17/12/2026 : « si besoin utilise ce nouveau moteur
-   d’exercices pour en ajouter dans les étapes de lexique de chaque parcours »). Écrit pour le Laboratoire de la langue
+/* La fabrique des mots dans les étapes de lexique des parcours (Augustin, 17/12/2026 : « si besoin utilise ce nouveau moteur
+   d’exercices pour en ajouter dans les étapes de lexique de chaque parcours »). Écrit pour le Laboratoire de la langue
    (M. Lesage, enseignant de français), licence CC BY-NC-SA 4.0.
-   Un exercice « fabriquer » (moteur : fabrique.js, mots de parcours-donnees/fabrique.js) est ajouté à la FIN des manipulations
+   Un exercice « fabriquer » (moteur : fabrique.js, mots de parcours-donnees/fabrique.js) est ajouté à la FIN des manipulations
    des étapes qui portent sur la formation des mots : les exercices déjà là gardent leur numéro (progression des élèves intacte).
    Les autres étapes de lexique (polysémie, expressions, niveaux de langue, figures) ne s’y prêtent pas. */
 (function () {
@@ -106662,7 +106663,7 @@ const CONSEILS = {
 };
 
 ;
-/* Pages reprises de l'appli des flashcards (Augustin, 22/11/2026) : « Notions par niveau », « À propos » et « Ressources officielles ».
+/* Pages reprises de l'appli des flashcards (Augustin, 22/11/2026) : « Notions par niveau », « À propos » et « Ressources officielles ».
    build.py recopie ici, à chaque construction, le code de flashcards/src/app.js (blocs ABOUT_* et NOTIONS*) :
    les deux espaces restent synchronisés. Ce fichier fournit seulement ce dont ce code a besoin
    (niveaux, lots du Laboratoire, pictogrammes de lien et de fichier). */
@@ -106917,7 +106918,7 @@ function notionsHTML(eleve, defLv) {
 }
 
 
-  /* Ressources officielles (24/11/2026, Augustin : « migrer le contenu des flashcards prof vers l’onglet Ressources ») :
+  /* Ressources officielles (24/11/2026, Augustin : « migrer le contenu des flashcards prof vers l’onglet Ressources ») :
      liste RESSOURCES et ressourcesHTML() recopiées de app.js ; les documents intégrés (PDF Colau) sont liés au fichier publié avec les flashcards (RES_URL, calculé par build.py). */
   const RES_URL = {"colau": "/flashcards/a/916b68bc4ac1.pdf"};
 const RESSOURCES = [
@@ -107174,7 +107175,7 @@ const LABO = (function () {
         if (aRevoir) steps.push(['todo', 'À retravailler' + NB + ': ' + aRevoir.titre, 'Repéré par le parcours', aRevoir.lien]);
       } else if (P2.gestesDe && P2.gestesDe(pid) && !P2.gestesFait(pid)) {
         /* atelier d’ouverture « Les gestes du grammairien » (15/12/2026) : avant le diagnostic */
-        steps.push(['', 'Commencer le ' + NP[pid].titre, 'L’atelier d’ouverture « Les gestes du grammairien », puis un diagnostic', '#gestes-' + pid]);
+        steps.push(['', 'Commencer le ' + NP[pid].titre, 'L’atelier d’ouverture « Les gestes du grammairien », puis un diagnostic', '#gestes-' + pid]);
       } else {
         steps.push(['', 'Commencer le ' + NP[pid].titre, 'Un diagnostic, puis ton parcours personnalisé', '#diag-' + pid]);
       }
@@ -107271,7 +107272,7 @@ const LABO = (function () {
 
   /* ---------- Entrainements ---------- */
   /* Tous les lots publiés sur proflesage.fr/flashcards, rangés comme dans l'appli (rubriques des flashcards),
-     avec un filtre « Tous · 6ᵉ · 5ᵉ · 4ᵉ · 3ᵉ » (Augustin, 22/11/2026). */
+     avec un filtre « Tous · 6ᵉ · 5ᵉ · 4ᵉ · 3ᵉ » (Augustin, 22/11/2026). */
   vues.entr = h => {
     if (h !== 'entrainements') return null;
     const tous = lotsTous; /* par défaut : le niveau de l'élève ; « Tous » vaut pour la visite en cours (Augustin, 22/11/2026) */
@@ -107377,7 +107378,7 @@ const LABO = (function () {
 
 ;
 /* ====================================================================
-   « Mes bilans » (refonte des parcours, lot 6, 23/11/2026).
+   « Mes bilans » (refonte des parcours, lot 6, 23/11/2026).
    Calcul et affichage communs à l’espace élève du Laboratoire (#bilans, ouvert par le code à 4 chiffres)
    et à la fiche élève du tableau de bord (prof.html), qui montre la même vue.
    - LABO_BILANS.ref()        : référentiel compact construit depuis NPARC, APPRO et NOTIONS_LABO (dans la page)
@@ -107510,7 +107511,7 @@ const LABO = (function () {
   /* ---------- calcul ---------- */
   const k = (pid, s) => pid + ':' + s.id;
   /* lot B (29/11/2026) : un diagnostic fait avant l’ajout de questions (réponses moins nombreuses) reste valable ;
-     « Je ne sais pas » rend la notion « à travailler » */
+     « Je ne sais pas » rend la notion « à travailler » */
   function statutsDe(rep, Q) {
     if (!Array.isArray(rep) || !Q || !rep.length || rep.length > Q.length) return null;
     const c = {}; Q.forEach(([n, r], i) => { if (i >= rep.length) return; const x = c[n] || (c[n] = { ok: 0, n: 0, nsp: 0 }); x.n++; if (rep[i] === r) x.ok++; else if (rep[i] === 'Je ne sais pas') x.nsp++; });
@@ -107641,7 +107642,7 @@ const LABO = (function () {
 /* ====================================================================
    Rubrique Parcours : page d'accueil des parcours, mémos (rubrique Aide) et aides pour l'accueil.
    Les parcours eux-mêmes (diagnostic, étapes, approfondissement) sont dans parcours2.js, données NPARC.
-   Lot 7 (23/11/2026) : les anciens parcours repris d'« Atelier de Grammaire » (Cycle 3, Collège, FLE, GNU GPL v3)
+   Lot 7 (23/11/2026) : les anciens parcours repris d'« Atelier de Grammaire » (Cycle 3, Collège, FLE, GNU GPL v3)
    ont été retirés ; tout le Laboratoire est sous CC BY-NC-SA 4.0. Leurs résultats restent dans l'historique
    des élèves et du tableau de bord ; les anciens liens (#parcours-cycle3…) mènent au nouveau parcours.
    ==================================================================== */
@@ -107666,7 +107667,7 @@ const LABO = (function () {
     return out;
   }
   /* Lots d'entrainement conseillés d'après le parcours du niveau (et le parcours FLE) :
-     lots « Pour aller plus loin » des étapes réussies à moins de 85 % ou « à travailler » au diagnostic. Seulement les lots du niveau choisi. */
+     lots « Pour aller plus loin » des étapes réussies à moins de 85 % ou « à travailler » au diagnostic. Seulement les lots du niveau choisi. */
   function lotsConseilles() {
     const X = P2(), out = []; if (!X) return out;
     [pidNiveau(), 'n0', 'nfle'].forEach(pid => {
@@ -107755,12 +107756,12 @@ const LABO = (function () {
 
    NPARC[pid] = { titre, public, duree, resume, fle?, enPreparation?, diagnostic, modules }
    - pid : n6, n5, n4, n3, nfle, n0 (socle du cycle 3, lot D4 : proposé quand le diagnostic de 6ᵉ est sous 40 %)
-   - diagnostic : [{ n: 'P01', q, r, x, o: [options], err? }] ; « Je ne sais pas » s’ajoute
+   - diagnostic : [{ n: 'P01', q, r, x, o: [options], err? }] ; « Je ne sais pas » s’ajoute
    - sortie : même format, diagnostic de fin de parcours (#sortie-pid), comparé au diagnostic d’entrée
    - module = { dom: P|V|G|H|L, etape?: 'A1'|'A2'|'B1' (FLE : titre d’étape affiché avant le premier module de l’étape), steps: [étape] }
    - étape = { id, titre, sub, notions: [...], rappel: [choix], observer: { obs: html, regle: html }, manip: [exo],
-               bases?: { cours: html, items: [choix] }  (« Je reprends les bases », ouvert si la notion est à travailler),
-               defi?: [exo]  (« Défi », ouvert si la notion est acquise),
+               bases?: { cours: html, items: [choix] }  (« Je reprends les bases », ouvert si la notion est à travailler),
+               defi?: [exo]  (« Défi », ouvert si la notion est acquise),
                retenir: html, exos: [exo], reflexe: { consigne, options, items: [[énoncé, réponse]], err }, loin: { lots: [...] } }
    - exo = { kind, titre, consigne, err?, items } ; kind :
        choice   [énoncé, réponse, explication, options?, err?]
@@ -107771,12 +107772,12 @@ const LABO = (function () {
        fleche   { g: [mots], pp: indice du participe, cible: indice du mot donneur (-1 : pas d’accord), o: [formes], r, x }
                 (exo.reprise : flèche du pronom à choisir vers son antécédent, pronoms de reprise, 09/12/2026)
        essai    { p: '… ___ …', o: [options], r, essai: mot de remplacement, x }  (exo.essai par défaut)
-       fabriquer { m: mot de la banque de « La fabrique des mots », x? }  (exo.mode = construire | decouper ; fabrique.js, 17/12/2026)
+       fabriquer { m: mot de la banque de « La fabrique des mots », x? }  (exo.mode = construire | decouper ; fabrique.js, 17/12/2026)
    Approfondissement (lot 5) : APPRO[pid][id de l’étape] = { c: [exo], d: [exo] } dans parcours-donnees/a*.js ;
      c = consolidation, d = défi ; route #serie-pid-i-c|d ; résultat dans P.prog['pid:id:c'] = { serie, score, total, date } (sans done).
-     Nuit du 23/12/2026 (Augustin : « le double d’exercices et de défis ») : séries suivantes c2, c3, d2, d3 (même longueur),
+     Nuit du 23/12/2026 (Augustin : « le double d’exercices et de défis ») : séries suivantes c2, c3, d2, d3 (même longueur),
      clés P.prog['pid:id:c2']… ; les séries c et d et leurs résultats ne changent pas.
-   Erreurs : chaque réponse fausse est rangée par type (err) dans S.parcours.err pour « Mes bilans » (bilans.js, lot 6) ;
+   Erreurs : chaque réponse fausse est rangée par type (err) dans S.parcours.err pour « Mes bilans » (bilans.js, lot 6) ;
    chaque diagnostic fini s’ajoute à S.parcours.diagH = [{ pid, k: d|s, date, ok, n, a, f, t }].
    Chronomètre : S.parcours.chrono[clé] (secondes par étape, série ou diagnostic) et S.parcours.temps['AAAA-MM-JJ'] (secondes par jour).
    ==================================================================== */
@@ -107811,16 +107812,16 @@ const LABO = (function () {
   /* examen de fin de parcours : seulement quand toutes les étapes sont terminées (Augustin, 08/12/2026) */
   const toutFait = pid => flat(pid).every(({ s }) => fait(pid, s));
   /* Atelier d’ouverture « Les gestes du grammairien » (Augustin, 15/12/2026 : « un atelier sur tous les gestes du grammairien en début
-     de chaque parcours, inspiré des ateliers des manuels Magnard ; l’atelier donne un badge »). Contenus : parcours-donnees/gestes.js
+     de chaque parcours, inspiré des ateliers des manuels Magnard ; l’atelier donne un badge »). Contenus : parcours-donnees/gestes.js
      (window.GESTES[pid] ; le socle du cycle 3 reprend celui de la 6ᵉ). Route #gestes-pid. Résultat : P.gestes[pid] = { date, score, total }
-     (première fin gardée), résumé S.exercices['Gestes du grammairien · …'] pour le journal ; badge « Grammairien » (lp-gestes, badges.js). */
+     (première fin gardée), résumé S.exercices['Gestes du grammairien · …'] pour le journal ; badge « Grammairien » (lp-gestes, badges.js). */
   const gestesDe = pid => { const G = window.GESTES || {}; return G[pid] || (pid === 'n0' ? G.n6 : null) || null; };
   if (!P.gestes || typeof P.gestes !== 'object' || Array.isArray(P.gestes)) P.gestes = {};
   const gestesFait = pid => { const g = P.gestes[pid]; return g && g.date ? g : null; };
   /* étape commencée, pas terminée (08/12/2026) : un résultat partiel enregistré, ou des réponses gardées en cours */
   const enCours = (pid, s) => { const k = key(pid, s), e = P.encours && P.encours[k]; return !fait(pid, s) && (!!P.prog[k] || !!(e && !e.fin)); };
   /* Progression panachée (Augustin, 30/11/2026) : NPARC[pid].temps (parcours-donnees/progression.js) donne l’ordre des étapes
-     en « temps » qui mêlent les domaines ; les indices de flat() (adresses #etape-pid-i) ne changent pas.
+     en « temps » qui mêlent les domaines ; les indices de flat() (adresses #etape-pid-i) ne changent pas.
      s.dom : domaine de l’étape quand il diffère de celui du module (A = Les accords). */
   const domDe = (m, s) => (s.dom && DOM[s.dom]) ? s.dom : m.dom;
   const ordreP = pid => {
@@ -107854,13 +107855,13 @@ const LABO = (function () {
   const etoiles = (ok, total) => { const n = total ? Math.floor(5 * ok / total) : 0; return `<span class="etoiles" role="img" aria-label="${n} étoile${n > 1 ? 's' : ''} sur 5">${'★'.repeat(n)}<span class="v">${'☆'.repeat(5 - n)}</span></span>`; };
   const nomNotion = id => { const n = (window.NOTIONS_LABO || {})[id]; return n ? n.nom : id; };
 
-  /* ---------- Lecture à voix haute (lot A, 29/11/2026) : bouton « Écouter » sur les consignes, les questions et les cours ----------
+  /* ---------- Lecture à voix haute (lot A, 29/11/2026) : bouton « Écouter » sur les consignes, les questions et les cours ----------
      synthèse vocale du navigateur, voix française ; rien ne s’affiche si le navigateur ne sait pas lire */
   const TTS = typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
   let voixFr = null;
   const choisirVoix = () => { const v = TTS ? speechSynthesis.getVoices() : []; voixFr = v.find(x => /^fr[-_]FR/i.test(x.lang)) || v.find(x => /^fr/i.test(x.lang)) || null; };
   if (TTS) { choisirVoix(); if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', choisirVoix); }
-  /* mise en page des cours « bases » : variante A (méthode numérotée visible) quand l’exemple résolu a 2 étapes,
+  /* mise en page des cours « bases » : variante A (méthode numérotée visible) quand l’exemple résolu a 2 étapes,
      variante D (une étape à la fois, l’élève avance) dès 3 étapes. */
   /* relecture d’Augustin (07/12/2026) : dans l’exemple, la phrase et les formes qu’on en tire sont surlignées ;
      restent sans surlignage les morceaux de mots (-er, chant-) et les outils de manipulation (ne… pas, c’est… qui) */
@@ -107919,8 +107920,8 @@ const LABO = (function () {
   /* ---------- Diagnostic par notion : acquis, fragile, à travailler ---------- */
   /* lot B (29/11/2026) : le diagnostic a gagné des questions, ajoutées à la fin ; un diagnostic fait avant (diag0 réponses) reste valable.
      06/12/2026 : idem pour les questions des étapes « Ponctuation » (diagL : longueurs des diagnostics précédents) */
-  /* 16/12/2026 (Killian a pu refaire le diagnostic de 6ᵉ) : diagL ne gardait pas la longueur intermédiaire « lot B + Ponctuation »
-     (32 questions en 6ᵉ, du 06 au 09/12) quand « Reprendre sans répéter » a ajouté les siennes. Les questions ne s’ajoutent qu’à la fin :
+  /* 16/12/2026 (Killian a pu refaire le diagnostic de 6ᵉ) : diagL ne gardait pas la longueur intermédiaire « lot B + Ponctuation »
+     (32 questions en 6ᵉ, du 06 au 09/12) quand « Reprendre sans répéter » a ajouté les siennes. Les questions ne s’ajoutent qu’à la fin :
      un diagnostic plus court que l’actuel mais au moins aussi long que le premier (diag0) reste donc valable, quelle que soit sa longueur. */
   const diagFait = pid => { const d = P.diag[pid], L = NP[pid].diagnostic.length, n = d && Array.isArray(d.rep) ? d.rep.length : 0; return n && (n === L || (n >= (NP[pid].diag0 || L) && n < L) || (NP[pid].diagL || []).includes(n)) ? d : null; };
   function statuts(pid) {
@@ -107993,7 +107994,7 @@ const LABO = (function () {
       ${(() => { /* 08/12/2026 (Augustin) : barre de progression globale du parcours */
         const n = f.length, x = f.filter(({ s }) => fait(pid, s)).length;
         return `<div class="n-d-prog plan-prog"><span class="small"><b>${x}</b> étape${x > 1 ? 's' : ''} terminée${x > 1 ? 's' : ''} sur ${n}</span><span class="n-d-barre" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${x}" aria-label="Étapes terminées"><span style="width:${n ? Math.round(x / n * 100) : 0}%;background-size:${x ? Math.round(n / x * 10000) / 100 : 100}% 100%"></span></span></div>`; })()}
-      ${d ? `<p class="small muted" style="margin-top:8px">Ton parcours personnalisé${NB}: d’abord les étapes « à travailler », puis celles « à consolider »${NB}; les notions déjà acquises restent ouvertes.</p>` : ''}</div>
+      ${d ? `<p class="small muted" style="margin-top:8px">Ton parcours personnalisé${NB}: d’abord les étapes « à travailler », puis celles « à consolider »${NB}; les notions déjà acquises restent ouvertes.</p>` : ''}</div>
     ${vueHTML(pid)}
     <div class="plan">${groupes(pid, 'h2').map(g => `${g.avant}<section class="mod ${g.cl}"><h3>${g.num ? `<span class="tnum">${g.num}</span>` : g.dot ? '<span class="mdot"></span>' : ''}${esc(g.titre)}</h3><ol>${g.ix.map(k => {
       const s = f[k].s, pr = P.prog[key(pid, s)];
@@ -108015,13 +108016,13 @@ const LABO = (function () {
     <div class="row"><a class="btn small" href="#parcours-${pid}">Revenir à mon parcours</a></div></div>`;
   }
   let diagRep = null;
-  /* deux versions de chaque question du diagnostic d’entrée (Augustin, 07/12/2026 : « pour que les élèves n’aient pas les mêmes
-     questions s’ils refont le diagnostic ou s’ils le font en même temps côte à côte ») : parcours-donnees/diag-variantes.js.
+  /* deux versions de chaque question du diagnostic d’entrée (Augustin, 07/12/2026 : « pour que les élèves n’aient pas les mêmes
+     questions s’ils refont le diagnostic ou s’ils le font en même temps côte à côte ») : parcours-donnees/diag-variantes.js.
      diagVer[i] = 0 (première version) ou 1 (seconde, q.v) : tirée au hasard question par question ; quand l’élève refait le diagnostic,
      il a l’autre version de chaque question ; l’ordre des réponses est aussi mêlé. diagRep garde la réponse cliquée ; P.diag[pid].rep garde la réponse ramenée à la
-     première version (juste = q.r, « Je ne sais pas », sinon « ≠ » + réponse), si bien que bilans, statuts et tableau de bord ne changent pas. */
+     première version (juste = q.r, « Je ne sais pas », sinon « ≠ » + réponse), si bien que bilans, statuts et tableau de bord ne changent pas. */
   Object.entries(window.DIAG_VAR || {}).forEach(([pid, L]) => { const D = NP[pid] && NP[pid].diagnostic; if (Array.isArray(D)) L.forEach((v, i) => { if (D[i] && v && D[i].n === v.n) D[i].v = v; }); });
-  /* 23/12/2026 (Augustin : « Multiplie par 4 toutes les questions des diagnostics ») : d’autres versions de chaque question,
+  /* 23/12/2026 (Augustin : « Multiplie par 4 toutes les questions des diagnostics ») : d’autres versions de chaque question,
      parcours-donnees/diag-variantes-plus.js : DIAG_VAR2[pid][i] (diagnostic d’entrée) et SORTIE_VAR[pid][i] (examen de fin de parcours) = [version, version…].
      q.vs = toutes les versions autres que la première : q.vs[0] = q.v (seconde version) s’il y en a une, puis les nouvelles.
      diagVer[i] = 0 (première version) ou k (version q.vs[k - 1]) ; l’élève qui refait le test a une version différente de la dernière fois. */
@@ -108039,7 +108040,7 @@ const LABO = (function () {
       diagVer = e && !e.fin && Array.isArray(e.ver) && e.ver.length === Q.length ? e.ver.map((v, i) => { const k = +v || 0; return k > 0 && k <= diagVs(Q[i]).length ? k : 0; })
         : Q.map((q, i) => diagTirer(q, avant && Array.isArray(avant.ver) && avant.ver[i] != null ? +avant.ver[i] || 0 : -1)); }
     /* 16/12/2026 : examen complet, au moins deux questions par notion (parcours-donnees/sortie-plus.js) ; environ 20 secondes par question */
-    const intro = sortie ? `${Q.length} questions, au moins deux par notion de chaque étape, pour faire le point complet sur ce que tu as appris depuis le début du parcours. Ce n’est pas noté. Compte environ ${Math.max(10, Math.round(Q.length / 3))}${NB}minutes${NB}; tu peux t’arrêter et reprendre plus tard${NB}: tes réponses sont gardées.` : `${Q.length} questions pour savoir où tu en es, notion par notion. Ce n’est pas noté${NB}: réponds « ${NSP} » plutôt que de répondre au hasard.`;
+    const intro = sortie ? `${Q.length} questions, au moins deux par notion de chaque étape, pour faire le point complet sur ce que tu as appris depuis le début du parcours. Ce n’est pas noté. Compte environ ${Math.max(10, Math.round(Q.length / 3))}${NB}minutes${NB}; tu peux t’arrêter et reprendre plus tard${NB}: tes réponses sont gardées.` : `${Q.length} questions pour savoir où tu en es, notion par notion. Ce n’est pas noté${NB}: réponds « ${NSP} » plutôt que de répondre au hasard.`;
     return `${crumbs(`<a href="#parcours-${pid}">${esc(p.titre)}</a>`, sortie ? 'Examen de fin de parcours' : 'Diagnostic')}
     <div class="page-h"><h2>${sortie ? 'Examen de fin de parcours' : 'Diagnostic'} · ${esc(p.titre)}</h2><p>${intro}</p></div>
     <div class="n-d-prog"><span class="small muted" id="n-d-reste">Question 1 sur ${Q.length}</span><span class="n-d-barre" aria-hidden="true"><span id="n-d-barre" style="width:0"></span></span></div>
@@ -108146,10 +108147,10 @@ const LABO = (function () {
   }
 
   /* ---------- Atelier d’ouverture : les gestes du grammairien (15/12/2026) ----------
-     Inspiré des ateliers d’ouverture « Les gestes du grammairien » des manuels Magnard (un texte, un geste par partie,
-     « Qu’avons-nous découvert ? », « À vous de jouer ») ; consignes, phrases et exercices écrits pour le Laboratoire.
+     Inspiré des ateliers d’ouverture « Les gestes du grammairien » des manuels Magnard (un texte, un geste par partie,
+     « Qu’avons-nous découvert ? », « À vous de jouer ») ; consignes, phrases et exercices écrits pour le Laboratoire.
      Gestes : ceux du programme du cycle 3 (BO 2025 : déplacement, suppression, substitution, addition, encadrement), précédés de
-     « Observer » et suivis de « Transformer » (temps, personne, nombre). */
+     « Observer » et suivis de « Transformer » (temps, personne, nombre). */
   const NOM_NIV = pid => pid === 'nfle' ? 'FLE' : pid === 'n0' ? 'socle du cycle 3' : NIVP[pid] + 'ᵉ';
   const CLE_G = pid => 'Gestes du grammairien · ' + NOM_NIV(pid);
   const badgeG = (taille, verrou) => { const B = typeof LABO_BADGES !== 'undefined' ? LABO_BADGES : null, b = B && B.PAR.find(x => x.id === 'lp-gestes'); return b ? B.svg(b, { taille, verrou }) : ''; };
@@ -108209,7 +108210,7 @@ const LABO = (function () {
   }
 
   /* lot B : l’élève choisit une hypothèse avant de lire la règle (non noté) ; la règle s’affiche après une bonne réponse,
-     après deux essais, ou à la demande (« Je ne sais pas ») */
+     après deux essais, ou à la demande (« Je ne sais pas ») */
   function hypHTML(h) {
     const o = shuffle(h.o.map((t, j) => [t, j]));
     return `<div class="cart cart-hyp" id="n-hyp" data-r="${h.r}"><span class="cart-l">Mon hypothèse</span>${EC}<p class="hyp-q"><b>${nb(h.q)}</b></p><div class="opts hyp-o">${o.map(([t, j]) => `<button type="button" class="opt" data-x="hyp" data-j="${j}">${nb(t)}</button>`).join('')}</div><p class="fb" hidden></p><div class="row"><button type="button" class="btn ghost small" data-x="hyp-voir">Je ne sais pas${NB}: montrer la règle</button></div></div>`;
@@ -108347,7 +108348,7 @@ const LABO = (function () {
     const cartes = shuffle(x.c.map((c, j) => [c[0], j]));
     return `<span>${fmt(x.q || 'Range chaque élément dans sa colonne.')}</span></p>
       <div class="tri-banc" data-x="tri-banc" aria-label="Éléments à ranger">${cartes.map(([c, j]) => `<button type="button" class="tri-carte" data-x="tri-carte" data-j="${j}">${fmt(c)}</button>`).join('')}</div>
-      <div class="tri-cols" style="--n:${e.cols.length}">${e.cols.map((l, ci) => `<div class="tri-col" data-c="${ci}"><button type="button" class="tri-col-h" data-x="tri-col" data-c="${ci}" aria-label="Ranger dans la colonne « ${esc(plain(l))} »">${nb(l)}</button><div class="tri-zone"></div></div>`).join('')}</div>
+      <div class="tri-cols" style="--n:${e.cols.length}">${e.cols.map((l, ci) => `<div class="tri-col" data-c="${ci}"><button type="button" class="tri-col-h" data-x="tri-col" data-c="${ci}" aria-label="Ranger dans la colonne « ${esc(plain(l))} »">${nb(l)}</button><div class="tri-zone"></div></div>`).join('')}</div>
       <div class="row acts"><button type="button" class="btn small" data-x="tri-ok">Valider le tri</button></div><div class="fb" hidden></div>
       ${x.crit ? `<div class="tri-crit" hidden><p class="hyp-q"><b>${nb(x.crit.q || 'Quel critère t’a permis de trier ?')}</b></p><div class="opts hyp-o">${shuffle(x.crit.o.map((c, j) => [c, j])).map(([c, j]) => `<button type="button" class="opt" data-x="tri-crit" data-j="${j}">${nb(c)}</button>`).join('')}</div><p class="crit-fb" hidden></p></div>` : ''}`;
   }
@@ -108390,7 +108391,7 @@ const LABO = (function () {
   }
   const exCle = k => T.pid + ':' + T.s.id + ':' + k;
   const critTout = (item, x) => { const L = [...item.querySelectorAll('[data-x="ex-crit"]')]; return L.length >= (x.crit || []).length && L.every(c => c.checked); };
-  /* critères de relecture (09/12/2026, Augustin : « montrer ce que l'élève a coché et me permettre de cocher ou décocher, il voit mon retour sur sa liste ») :
+  /* critères de relecture (09/12/2026, Augustin : « montrer ce que l'élève a coché et me permettre de cocher ou décocher, il voit mon retour sur sa liste ») :
      cases de l'élève gardées dans P.textes[clé].c ; avis du professeur dans LABO_GAMMES_MOT["pid:étape:w0"].k (cases qu'il valide) */
   function critHTML(x, k, deja) {
     const C = deja && Array.isArray(deja.c) ? deja.c : [], gm = x.gamme ? (window.LABO_GAMMES_MOT || {})[T.pid + ':' + T.s.id + ':' + String(k).replace(/-\d+$/, '')] : /^d\d+-\d+$/.test(k) ? (window.LABO_GAMMES_MOT || {})[exCle(k)] : null, K = gm && Array.isArray(gm.k) ? gm.k : null;
@@ -108479,7 +108480,7 @@ const LABO = (function () {
         <div class="row">${reussi ? (nx != null ? `<a class="btn ghost" href="#etape-${pid}-${nx}">Étape suivante →</a>` : '') : `<button type="button" class="btn" data-x="chemin" data-c="commun">Passer au chemin commun</button>`}</div></div>`;
       res.hidden = false; return;
     }
-    const msg = pct >= .85 ? 'Notion maitrisée. Fais la série Réflexe pour l’automatiser, puis passe à l’étape suivante.' : pct >= .6 ? 'Bonne base. Relis le mémo et les explications des réponses manquées, puis fais la série Réflexe.' : 'Relis la partie « Retenir », puis refais l’étape.';
+    const msg = pct >= .85 ? 'Notion maitrisée. Fais la série Réflexe pour l’automatiser, puis passe à l’étape suivante.' : pct >= .6 ? 'Bonne base. Relis le mémo et les explications des réponses manquées, puis fais la série Réflexe.' : 'Relis la partie « Retenir », puis refais l’étape.';
     const res = document.getElementById('resultat');
     res.innerHTML = `<div class="result"><span class="big">${etoiles(M.ok, M.total)} <span class="small muted">${M.ok}/${M.total} au premier essai${M.aide ? ` · ${M.aide} de plus avec l’aide` : ''}</span></span><p style="margin:0">${nb(msg)}</p>
       <div class="row"><button type="button" class="btn ghost" data-x="refaire">Refaire l’étape</button>${nx != null ? `<a class="btn" href="#etape-${pid}-${nx}">Étape suivante →</a>` : `<a class="btn" href="#parcours-${pid}">Retour au plan</a>`}</div></div>`;
@@ -108491,7 +108492,7 @@ const LABO = (function () {
   /* flèches du clavier : ← 1re réponse, → 2e, ↓ 3e, ↑ 4e ; Entrée lance ou relance la série */
   const RF_K = [['ArrowLeft', '←'], ['ArrowRight', '→'], ['ArrowDown', '↓'], ['ArrowUp', '↑']];
   /* cible de temps selon le chemin (lot D1) : ×1,5 en bases (sans chronomètre par défaut), ×0,75 en défi ;
-     « Sans chronomètre » : réglage de l’appareil (localStorage), le temps n’est ni affiché ni exigé */
+     « Sans chronomètre » : réglage de l’appareil (localStorage), le temps n’est ni affiché ni exigé */
   const rfSansChrono = v => { try { if (v === undefined) { const x = localStorage.getItem('labo.rf.sansChrono'); return x === null ? !!(T && T.ch === 'bases') : x === '1'; } localStorage.setItem('labo.rf.sansChrono', v ? '1' : '0'); } catch (e) { } return !!v; };
   function rfCible(s) {
     const base = s.reflexe.cible || 40, ch = T && T.ch;
@@ -108816,7 +108817,7 @@ const LABO = (function () {
       const ok = rep.some(y => norm(y) === norm(inp.value));
       if (ok) { inp.classList.add('ok'); inp.disabled = true; item.querySelector('.acts').innerHTML = ''; const deux = item.dataset.aide === '1'; if (deux) aide(t, item); fb(item, true, `<strong>${deux ? 'Juste, avec l’aide.' : 'Juste.'}</strong> ${expl || ''}`); noter(t, k, true); }
       /* réécriture ouverte (Augustin, 22/12/2026) : la liste ne prévoit pas toutes les réponses justes ; l'élève compare avec les réponses possibles,
-         puis dit « J'avais une réponse juste aussi » (envoyée au professeur, qui vérifie) ou « Je me suis trompé » (alors seulement l'erreur compte) */
+         puis dit « J'avais une réponse juste aussi » (envoyée au professeur, qui vérifie) ou « Je me suis trompé » (alors seulement l'erreur compte) */
       else if (t === 'defi' && e.ouvert && !Array.isArray(x)) { inp.classList.add('ko'); inp.disabled = true;
         item.querySelector('.acts').innerHTML = `<button type="button" class="btn small" data-x="rw-juste">J’avais une réponse juste aussi</button><button type="button" class="btn ghost small" data-x="rw-faux">Je me suis trompé</button><button type="button" class="btn ghost small" data-x="rw-corr">Corriger ma réponse</button>`;
         fb(item, false, `<strong>Ta réponse n’est pas dans les réponses prévues.</strong> Ici, plusieurs réponses peuvent être justes. Compare avec ${rep.length > 1 ? 'les réponses possibles' : 'la réponse possible'}${NB}: ${rep.map(y => '<i>' + esc(y) + '</i>').join(' / ')}${/[.!?…»]$/.test(rep[rep.length - 1]) ? '' : '.'} ${expl || ''}`); }
@@ -109074,7 +109075,7 @@ const LABO = (function () {
     if (ev.key === 'Enter' && ev.target.classList && ev.target.classList.contains('blank')) { const it = ev.target.closest('.item'); const btn = it && it.querySelector('[data-x="verif"]'); if (btn) { ev.preventDefault(); btn.click(); } }
   });
 
-  /* ---------- progression en cours (Augustin, 07/12/2026 : « sauvegarde la progression en cours ») ----------
+  /* ---------- progression en cours (Augustin, 07/12/2026 : « sauvegarde la progression en cours ») ----------
      Une étape, une série ou un diagnostic interrompu (fin de l’heure, autre ordinateur) reprend là où l’élève s’était arrêté.
      P.encours[clé] = { ts, s: { main: { 'e0-1': true, … }, rappel: … }, a: { main: ['e0-2'] } } pour une étape (clé de P.prog) ou une série ;
      { ts, r: [réponses] } pour un diagnostic (diag:pid, sortie:pid) ; { ts, fin: 1 } une fois terminé ou recommencé
@@ -109127,7 +109128,7 @@ const LABO = (function () {
   }
   document.addEventListener('labo:vue', ev => { const h = ev.detail || ''; if (/^(etape|serie|gestes)-/.test(h) && T) reprendre(); else if (/^(diag|sortie)-/.test(h)) reprendreDiag(); });
 
-  /* ---------- chronomètre (Augustin, 23/11/2026 : « chronomètre les étapes de parcours et exercices d’approfondissement ») ----------
+  /* ---------- chronomètre (Augustin, 23/11/2026 : « chronomètre les étapes de parcours et exercices d’approfondissement ») ----------
      Temps actif sur une étape, une série d’approfondissement ou un diagnostic : entre deux actions (clic, touche, défilement),
      au plus 2 minutes comptées ; onglet caché = chronomètre arrêté. P.chrono[clé] = secondes (clé de P.prog, ou diag:pid / sortie:pid),
      P.temps['AAAA-MM-JJ'] = secondes par jour, ajoutées au temps de travail (tableau de bord et Mes bilans). Enregistré toutes les 30 s au plus. */
@@ -109173,15 +109174,15 @@ const LABO = (function () {
 
 ;
 /* ====================================================================
-   Fiches imprimables des étapes du parcours (Augustin, 08/12/2026 : « dans la version prof, ajouter dans chaque
+   Fiches imprimables des étapes du parcours (Augustin, 08/12/2026 : « dans la version prof, ajouter dans chaque
    étape un bouton Imprimer qui génère un PDF propre à distribuer en classe ; dans le plan, un bouton imprimer pour
-   toutes les étapes d’un coup »).
+   toutes les étapes d’un coup »).
    - Version professeur : le professeur connecté (sessionStorage labo.prof, posé par l’espace professeur) ouvre le
-     Laboratoire sans compte élève. Depuis le 09/12/2026, « Imprimer » est pour tous ; seul le professeur a le corrigé.
+     Laboratoire sans compte élève. Depuis le 09/12/2026, « Imprimer » est pour tous ; seul le professeur a le corrigé.
    - La fiche est construite à partir des données de l’étape (NPARC), pas de la page : chaque exercice interactif
      devient un exercice papier (cases à cocher, pointillés, lignes d’écriture, tableaux à remplir).
    - Elle s’ouvre dans un nouvel onglet : aperçu, choix des parties (bases, défi, gamme, corrigé), puis
-     « Imprimer ou enregistrer en PDF » (boite d’impression du navigateur).
+     « Imprimer ou enregistrer en PDF » (boite d’impression du navigateur).
    ==================================================================== */
 (function () {
   const NB = ' ';
@@ -109382,7 +109383,7 @@ const LABO = (function () {
   .corrige ol.items > li { margin-bottom: 3px; }
   .m-ph { --c: #3f6fb5; } .m-gn { --c: #2f7d6d; } .m-gv { --c: #b25751; } .m-ac { --c: #a2456f; } .m-ho { --c: #8a5a14; } .m-fm { --c: #7a5c99; }
   /* lisibilité (Augustin, 09/12/2026, 22 h 51), étapes en cartouche pleine largeur, exercices repérables (filet + titre teinté),
-     consignes et « Je vérifie » en bulles grises, cases en colonnes, tableaux pleine largeur, source du texte à droite */
+     consignes et « Je vérifie » en bulles grises, cases en colonnes, tableaux pleine largeur, source du texte à droite */
   h3 { margin: 16px 0 8px; padding: 5px 10px; border-radius: 6px; background: var(--c, #2f4f73); color: #fff; }
   h3 .sn { background: #fff; color: var(--c, #2f4f73); font-weight: 700; }
   .exo { margin-top: 24px; padding-left: 9px; border-left: 2.5px solid color-mix(in srgb, var(--c, #2f4f73) 45%, #fff); }
@@ -109439,11 +109440,11 @@ const LABO = (function () {
 
 ;
 /* ====================================================================
-   Fiches de grammaire (rubrique Aide, onglet « Fiches » ; Augustin, 23/12/2026 : « Reprendre les fiches de grammaire […], les clarifier
-   et les améliorer, les harmoniser, en créer des versions pour chaque niveau […], dans un nouvel onglet dans Aide du labo »).
+   Fiches de grammaire (rubrique Aide, onglet « Fiches » ; Augustin, 23/12/2026 : « Reprendre les fiches de grammaire […], les clarifier
+   et les améliorer, les harmoniser, en créer des versions pour chaque niveau […], dans un nouvel onglet dans Aide du labo »).
    Contenus : parcours-donnees/fiches.js (écriture et types de blocs décrits en tête du fichier).
-   #fiches = la liste du niveau ; #fiches-<id> = une fiche, au niveau choisi, complète ou « à compléter ».
-   Impression : nouvel onglet, A4, une fiche ou toutes celles du niveau, avec ou sans les réponses de « Je vérifie ».
+   #fiches = la liste du niveau ; #fiches-<id> = une fiche, au niveau choisi, complète ou « à compléter ».
+   Impression : nouvel onglet, A4, une fiche ou toutes celles du niveau, avec ou sans les réponses de « Je vérifie ».
    ==================================================================== */
 (function () {
   const NB = '\u202f', F = window.FICHES || [], L = LABO;
@@ -109584,17 +109585,17 @@ const LABO = (function () {
 
 ;
 /* ====================================================================
-   Lecture : comprendre et analyser un texte (Augustin, 16/12/2026 : « une ceinture sur la compréhension et l’analyse de textes,
+   Lecture : comprendre et analyser un texte (Augustin, 16/12/2026 : « une ceinture sur la compréhension et l’analyse de textes,
    en 6ᵉ des questions rédigées guidées, étape par étape, puis des textes de plus en plus longs et durs, jusqu’à un texte et des
-   questions du niveau brevet en 3ᵉ ; des exercices d’approfondissement pour préparer ces ceintures »).
-   Données : parcours-donnees/lecture.js (window.LECTURE_DONNEES = { c: ceintures par id « lecture-6-blanche », a: ateliers par id « l6-1 » }),
+   questions du niveau brevet en 3ᵉ ; des exercices d’approfondissement pour préparer ces ceintures »).
+   Données : parcours-donnees/lecture.js (window.LECTURE_DONNEES = { c: ceintures par id « lecture-6-blanche », a: ateliers par id « l6-1 » }),
    produites par gen_lecture/gen.py à partir d’extraits d’auteurs du domaine public (Wikisource), lignes numérotées.
    Une fiche = { id, niv, k, titre, texte: { a, o, d, chapeau, vers, l: [lignes, « \t » = alinéa], notes: [[mot, sens]] }, methode?, qs: [question] }
    question = { q, pts?, e: [étapes] } ; étapes :
      { t: 'c', q, o: [choix], r: bonne réponse, x }          choix (noté)
      { t: 'r', q, r: [passages], n?, x }                      relevé : l’élève touche les mots dans le texte (noté)
      { t: 'w', q, am?, aide?, at: [attendus], m, min? }       réponse rédigée : lue par le professeur (ceinture), comparée à un modèle (atelier)
-   Ceinture (décision d’Augustin, 16/12/2026 : « Auto + lecture du prof ») : choix et relevés décident de la réussite (70 %),
+   Ceinture (décision d’Augustin, 16/12/2026 : « Auto + lecture du prof ») : choix et relevés décident de la réussite (70 %),
    toutes les réponses rédigées doivent être écrites ; elles partent avec la ceinture (C[id].rd = [[question, réponse]])
    et le professeur les lit, avec les attendus, avant de valider ou de supprimer. Test raté : pas de corrigé (le texte reste le même au
    prochain essai), seulement juste / faux par étape. Les ateliers (rubrique Approfondissement, #lecture) se font sur d’autres textes,
@@ -109705,7 +109706,7 @@ const LECTURE = (function () {
       corps = `<p class="lt-rel">${s.size ? `Ton relevé${NB}: ${esc(selTexte(f, s))}` : '<span class="muted">Rien de relevé pour l’instant.</span>'}</p>
         ${fini || (at && v) ? '' : `<div class="row">${actif ? `<button type="button" class="btn small" data-lt="r-ok" data-k="${k}"${s.size ? '' : ' disabled'}>${at ? 'Vérifier' : 'Valider ce relevé'}</button><button type="button" class="btn ghost small" data-lt="r-efface" data-k="${k}">Effacer</button>`
           : `<button type="button" class="btn ghost small" data-lt="r-go" data-k="${k}">${v ? 'Modifier mon relevé' : 'Relever dans le texte'}</button>`}</div>`}
-        ${((at && v) || (fini && R.reussi)) && (!ok || e.x) ? `<div class="fb ${ok ? 'ok' : 'ko'}">${ok ? '' : `Il fallait relever${NB}: ${e.r.map(x => '« ' + esc(x) + ' »').join(e.n > 1 ? ' et ' : ' ou ')}.<br>`}${e.x || ''}</div>` : ''}`;
+        ${((at && v) || (fini && R.reussi)) && (!ok || e.x) ? `<div class="fb ${ok ? 'ok' : 'ko'}">${ok ? '' : `Il fallait relever${NB}: ${e.r.map(x => '« ' + esc(x) + ' »').join(e.n > 1 ? ' et ' : ' ou ')}.<br>`}${e.x || ''}</div>` : ''}`;
     }
     if (e.t === 'w') {
       const v = R.rep[k] != null ? R.rep[k] : (e.am || ''), fait = R.val[k], min = e.min || 8;
@@ -109839,7 +109840,7 @@ window.LECTURE = LECTURE;
 
 ;
 /* ====================================================================
-   Atelier de fluence (Augustin, 16/12/2026 : « un atelier ou une ceinture de fluence ? Trois modalités : micro, à deux, auto »).
+   Atelier de fluence (Augustin, 16/12/2026 : « un atelier ou une ceinture de fluence ? Trois modalités : micro, à deux, auto »).
    Rubrique Approfondissement : #fluence (sommaire) et #fluence-<id> (un texte).
    L’élève lit un extrait d’auteur à voix haute pendant une minute ; on compte les mots correctement lus (MCLM).
    Trois façons de lire :
@@ -109849,7 +109850,7 @@ window.LECTURE = LECTURE;
      auto  : à la fin du chronomètre, l’élève touche le mot où il en était (mots lus, sans compter les erreurs).
    Dans les trois cas, l’élève (ou son camarade) peut corriger avant d’enregistrer : toucher un mot pour l’ajouter ou l’enlever des erreurs.
    Textes : parcours-donnees/fluence.js (window.FLUENCE_TEXTES), produits par gen_fluence/gen.py.
-   Repères (seuils « satisfaisant » des évaluations nationales de début d’année, DEPP 2025) : 6ᵉ 120, 5ᵉ 130, 4ᵉ 140 ; 3ᵉ 150 (prolongé).
+   Repères (seuils « satisfaisant » des évaluations nationales de début d’année, DEPP 2025) : 6ᵉ 120, 5ᵉ 130, 4ᵉ 140 ; 3ᵉ 150 (prolongé).
    État : LABO.S.fluence = { h: [{ ts, d: jj/mm/aaaa, tx: id du texte, m: mode, l: mots lus, e: erreurs, p?: prosodie 0-4 }] } (60 dernières),
    résumé par texte dans S.exercices['Fluence · <titre>'] = { date, ok: mots correctement lus, n: mots lus, sec: 60, done } (journal du professeur).
    ==================================================================== */
@@ -110045,7 +110046,7 @@ const FLUENCE = (function () {
   function barreHTML() {
     const ph = R.phase, m = R.mode;
     const consigne = {
-      pret: m === 'micro' ? 'Appuie sur « Commencer », autorise le micro, puis lis dès que le chronomètre démarre.' : m === 'deux' ? 'Le lecteur commence à lire quand son camarade appuie sur « Commencer ».' : 'Appuie sur « Commencer » et lis tout de suite à voix haute.',
+      pret: m === 'micro' ? 'Appuie sur « Commencer », autorise le micro, puis lis dès que le chronomètre démarre.' : m === 'deux' ? 'Le lecteur commence à lire quand son camarade appuie sur « Commencer ».' : 'Appuie sur « Commencer » et lis tout de suite à voix haute.',
       attente: 'Le micro se prépare…',
       lecture: m === 'micro' ? 'Lis à voix haute, sans te presser : le Labo suit ta lecture.' : m === 'deux' ? 'Camarade : touche chaque mot mal lu ou sauté.' : 'Lis à voix haute.',
       cloture: 'Fin de la minute. Le Labo termine d’écouter…',
@@ -110210,7 +110211,7 @@ window.FLUENCE = FLUENCE;
 var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
 ;
 /* ====================================================================
-   La fabrique des mots (Augustin, 17/12/2026 : un site de morphologie « en français », placé comme atelier du Labo).
+   La fabrique des mots (Augustin, 17/12/2026 : un site de morphologie « en français », placé comme atelier du Labo).
    Rubrique Approfondissement : #fabrique (sommaire), #fabrique-<id> (activité prête), #fabrique-lien-<code> (activité
    envoyée par le professeur, lien ou QR code), #fabrique-creer (création d’une activité, professeur seulement).
    Deux façons de jouer :
@@ -110612,7 +110613,7 @@ const FABRIQUE = (function () {
   }
 
   /* ---------- Exercice « fabriquer » dans les étapes des parcours (Augustin, 17/12/2026 : « utilise ce nouveau moteur
-     d’exercices pour en ajouter dans les étapes de lexique de chaque parcours ») ----------
+     d’exercices pour en ajouter dans les étapes de lexique de chaque parcours ») ----------
      exo = { kind: 'fabriquer', mode: 'construire' | 'decouper', titre, consigne, err, items: [{ m: mot de la banque, x?: explication }] }
      Appelé par parcours2.js (exo, clic) : état gardé dans le DOM de l’item ; correction par l’item entier, premier essai noté. */
   const motDe = m => B.W.find(w => w.m === m) || null;
@@ -110894,7 +110895,7 @@ window.FABRIQUE = FABRIQUE;
 /* ====================================================================
    Rubrique Ceintures : six échelles (grammaire, conjugaison, orthographe, homophones, vocabulaire, lecture).
    Chaque niveau (6ᵉ → 3ᵉ) a sept ceintures : six notions de la blanche à la marron, puis la noire (bilan du niveau).
-   Une ceinture « Expert » (noire étincelante) termine chaque échelle : les quatre niveaux mélangés.
+   Une ceinture « Expert » (noire étincelante) termine chaque échelle : les quatre niveaux mélangés.
    Test : 10 questions tirées au hasard, réussi à 8/10 ; noire et Expert : 20 questions, 16/20.
    Questions : conjugaison 6ᵉ fabriquée à partir des tables ; toutes les autres ceintures tirent leurs questions des parcours,
    de l’approfondissement et des cartes des flashcards (banque plus bas, 26/11/2026).
@@ -110991,7 +110992,7 @@ window.FABRIQUE = FABRIQUE;
   const heure = iso => { const d = new Date(iso); return d.getHours() + NB + 'h' + NB + String(d.getMinutes()).padStart(2, '0'); };
   /* ceinture qu’il faut réussir avant celle-ci, ou null. Réussie suffit (pas besoin d’attendre la validation du professeur).
      strict : chaque couleur demande la précédente ; noire : les six couleurs du niveau ; Expert : la noire du niveau de l’élève ;
-     la blanche d’un niveau au-dessus du sien demande la noire du niveau précédent. « noire » : seules ces trois dernières règles. */
+     la blanche d’un niveau au-dessus du sien demande la noire du niveau précédent. « noire » : seules ces trois dernières règles. */
   function manque(id) {
     const b = ceinture(id); if (!b || ST.ordre === 'libre' || obtenue(id)) return null;
     const pas = x => (obtenue(x) || !dispo(x)) ? null : x;
@@ -111125,7 +111126,7 @@ window.FABRIQUE = FABRIQUE;
     const sujet = elide(pron, bonnes[0]);
     const r = mode === 'temps' ? 0 : Math.random(), expl = REGLE[t](v) + ((NOTE_PIEGE[v] || {})[t] || '');
     if (tempsConnus.length > 1 && r < 0.25) {
-      return { type: 'choix', q: `« ${sujet}${bonnes[0]} »${NB}: à quel temps est conjugué le verbe <i>${v}</i>${NB}?`, rep: [TEMPS[t][0]], options: tempsConnus.map(x => TEMPS[x][0]), expl: REGLE[t](v) };
+      return { type: 'choix', q: `« ${sujet}${bonnes[0]} »${NB}: à quel temps est conjugué le verbe <i>${v}</i>${NB}?`, rep: [TEMPS[t][0]], options: tempsConnus.map(x => TEMPS[x][0]), expl: REGLE[t](v) };
     }
     if (r < 0.6) {
       /* un ou deux pièges, complétés par les formes des autres personnes */
@@ -111149,7 +111150,7 @@ window.FABRIQUE = FABRIQUE;
     'conjugaison-6-noire': genConj6(TOUS, ['present', 'imparfait', 'futur', 'pc'], ['present', 'imparfait', 'futur', 'pc'])
   };
 
-  /* ===================== Banque tirée des parcours (Augustin, 26/11/2026 : « à partir des parcours ») =====================
+  /* ===================== Banque tirée des parcours (Augustin, 26/11/2026 : « à partir des parcours ») =====================
      Chaque ceinture est reliée à des notions du référentiel (NOTIONS_LABO) : ses questions viennent des diagnostics, des étapes
      (rappel, exercices, bases, défi, réflexe) et des séries d’approfondissement qui travaillent ces notions.
      Seuls les QCM et les réponses courtes à taper sont repris. Les questions du niveau de la ceinture passent d’abord ;
@@ -111157,7 +111158,7 @@ window.FABRIQUE = FABRIQUE;
      SRC[échelle][niveau] = six ceintures, de la blanche à la marron : [notions, mots?, motif?, cartes?]
        mots  : homophones attendus (la réponse est l’un d’eux, et au moins deux choix proposés en font partie)
        motif : expression régulière sur la question et la réponse, pour ne garder que les questions de la ceinture (questions des parcours)
-       cartes : groupes de cartes des flashcards (ceintures-cartes.js, « lot:étiquette », * = n’importe quelle suite) */
+       cartes : groupes de cartes des flashcards (ceintures-cartes.js, « lot:étiquette », * = n’importe quelle suite) */
   const SRC = {
     grammaire: {
       6: [['G01 G02', null, null, 'nat:nom nat:verbe nat:determinant nat:adjectif natc:*nom natc:*verbe natc:*determinant natc:*adjectif'], ['G07 G08 P23 G09', null, null, 'nat:pronom nat:adverbe nat:preposition natc:*pronom natc:*adverbe natc:*preposition'], ['P01 P02', null, null, 'fn:sujet*'], ['G04 G05 G10', null, /épithète|complément du nom|expansion/i, 'fn:epithete* fn:complement-du-nom plus:gn'], ['P03 P04', null, null, 'phr:type'], ['P07 P08 P10', null, null, 'fn:cod* fn:coi fn:cc*']],
@@ -111326,11 +111327,11 @@ window.FABRIQUE = FABRIQUE;
         ${s.etat === 'reussie' ? `<p class="small" style="margin-top:12px">Ton professeur la validera dans son espace.</p>` : ''}
       </div>
       <div class="card"><h3>Pour se préparer</h3>${LEC ? (AT.length ? `<div class="conseils">${AT.map(a => `<a href="#lecture-${a.id}"><span>${esc(a.titre)}<span class="small muted ap-pq">${esc(a.texte.a)}, <i>${esc(a.texte.o)}</i></span></span><span class="tag">Atelier</span></a>`).join('')}</div><p class="small muted" style="margin-top:10px">Les ateliers se font sur d’autres textes que celui de la ceinture.</p>` : '<p class="small muted">Les ateliers de cette ceinture arrivent bientôt.</p>') : lots.length ? `<div class="conseils">${lots.map(d => `<a href="${LABO.lienLot(d.id)}"><span>${esc(d.nom)}</span><span class="tag">Flashcards</span></a>`).join('')}</div>` : '<p class="small muted">Les entrainements de cette ceinture arrivent bientôt.</p>'}
-        ${b.e.id === 'conjugaison' && b.niveau === '6' ? `<p class="small" style="margin-top:10px">Et les étapes « Le verbe » du <a href="#parcours-n6">parcours 6ᵉ</a>.</p>` : ''}</div>
+        ${b.e.id === 'conjugaison' && b.niveau === '6' ? `<p class="small" style="margin-top:10px">Et les étapes « Le verbe » du <a href="#parcours-n6">parcours 6ᵉ</a>.</p>` : ''}</div>
     </div>`;
   }
 
-  /* Chronomètre des tests (Augustin, 06/12/2026, pour « Mon temps de travail » de Mes bilans) : même règle que les parcours
+  /* Chronomètre des tests (Augustin, 06/12/2026, pour « Mon temps de travail » de Mes bilans) : même règle que les parcours
      (parcours2.js) : entre deux actions, au plus 2 minutes comptées ; onglet caché = arrêté. S.tempsC['AAAA-MM-JJ'] = secondes par jour. */
   S.tempsC = S.tempsC && typeof S.tempsC === 'object' ? S.tempsC : {};
   const CH = { on: false, t: 0, acc: 0, sauve: 0 };
@@ -111435,9 +111436,9 @@ window.FABRIQUE = FABRIQUE;
 
 ;
 /* ====================================================================
-   Atelier de calligraphie « Belle écriture » (Augustin, 05/12/2026 : « à partir de ces deux manuels, propose un atelier
-   de calligraphie avec des exercices à faire et des défis ; la réalisation de l'atelier permet d'acquérir le badge sur l'écriture »).
-   Progression inspirée de la méthode « Mes cahiers d'écriture » (L. Pierson, MDI) : posture et tenue du crayon, gestes de base,
+   Atelier de calligraphie « Belle écriture » (Augustin, 05/12/2026 : « à partir de ces deux manuels, propose un atelier
+   de calligraphie avec des exercices à faire et des défis ; la réalisation de l'atelier permet d'acquérir le badge sur l'écriture »).
+   Progression inspirée de la méthode « Mes cahiers d'écriture » (L. Pierson, MDI) : posture et tenue du crayon, gestes de base,
    lettres par familles de formes, majuscules, ponctuation et chiffres, stratégies de copie, vitesse. Consignes, mots et
    exercices réécrits pour le collège (aucune page reprise) ; les textes à copier sont des extraits d'auteurs du domaine public.
    Modèles en police Playwrite FR Moderne (TypeTogether, SIL OFL 1.1), sur réglure Seyès.
@@ -111445,7 +111446,7 @@ window.FABRIQUE = FABRIQUE;
    État : LABO.S.calli = { c: {'station:k': 1} cases cochées, d: {station: date} défis réussis, f: {station: date} bases faites,
    rec: {t0, t1, l0, l1, minute, phrase, sauts, flash}, fini: date } ; résumé pour le journal et le tableau de bord :
    LABO.S.exercices['Atelier de calligraphie'] = { date, ok, n, done, defis }. Atelier terminé = toutes les stations
-   (« Bases ») faites. Le badge « Belle écriture » (f-ecriture) est donné par le professeur seul, dans le Cahier de suivi (17/12/2026).
+   (« Bases ») faites. Le badge « Belle écriture » (f-ecriture) est donné par le professeur seul, dans le Cahier de suivi (17/12/2026).
    ==================================================================== */
 const ATELIER = (function () {
   const { S, save, esc, NB, today } = LABO;
@@ -111470,9 +111471,9 @@ const ATELIER = (function () {
     { a: 'Jules Renard', o: 'Histoires naturelles', y: 1896, l: [`Le papillon${NB}: ce billet doux plié en deux`, 'cherche une adresse de fleur.'] }
   ];
   const FLASH = [
-    { a: 'Jean de La Fontaine', o: '« La Cigale et la Fourmi », Fables', g: ['La Cigale, ayant chanté', 'tout l’été,', 'se trouva fort dépourvue', 'quand la bise fut venue.', 'Pas un seul petit morceau', 'de mouche ou de vermisseau.'] },
-    { a: 'Victor Hugo', o: '« Demain, dès l’aube… », Les Contemplations', g: ['Je marcherai', 'les yeux fixés sur mes pensées,', 'sans rien voir au dehors,', 'sans entendre aucun bruit,', 'seul, inconnu,', 'le dos courbé, les mains croisées.'] },
-    { a: 'Arthur Rimbaud', o: '« Ma bohème », Poésies', g: ['Je m’en allais,', `les poings dans mes poches crevées${NB};`, 'mon paletot aussi', `devenait idéal${NB};`, 'j’allais sous le ciel,', 'Muse, et j’étais ton féal.'] }
+    { a: 'Jean de La Fontaine', o: '« La Cigale et la Fourmi », Fables', g: ['La Cigale, ayant chanté', 'tout l’été,', 'se trouva fort dépourvue', 'quand la bise fut venue.', 'Pas un seul petit morceau', 'de mouche ou de vermisseau.'] },
+    { a: 'Victor Hugo', o: '« Demain, dès l’aube… », Les Contemplations', g: ['Je marcherai', 'les yeux fixés sur mes pensées,', 'sans rien voir au dehors,', 'sans entendre aucun bruit,', 'seul, inconnu,', 'le dos courbé, les mains croisées.'] },
+    { a: 'Arthur Rimbaud', o: '« Ma bohème », Poésies', g: ['Je m’en allais,', `les poings dans mes poches crevées${NB};`, 'mon paletot aussi', `devenait idéal${NB};`, 'j’allais sous le ciel,', 'Muse, et j’étais ton féal.'] }
   ];
   const PHRASES = ['Ce billet doux plié en deux cherche une adresse de fleur.', 'Les sanglots longs des violons de l’automne blessent mon cœur.', 'Quand la bise fut venue, la Cigale se trouva fort dépourvue.'];
   /* mots pour « Où le crayon saute-t-il ? » : il saute avant une lettre ronde (a, c, d, g, o, q) et après le q */
@@ -111519,30 +111520,30 @@ const ATELIER = (function () {
         <p>Le crayon <b>saute</b> juste avant chaque lettre ronde${NB}: il quitte la ligne, rejoint le haut du rond et repart. Ton geste continue en l’air.</p>`,
       modeles: ['a c d g o q', 'le cadeau', 'une salade', 'du chocolat', 'la cigogne', 'un aquarium'], u: 3,
       bases: ['J’ai commencé chaque rond en haut à droite, vers deux heures.', 'Mes ronds sont fermés : on ne confond pas a et u, ni o et u.', 'J’ai copié tous les mots de la feuille.'],
-      defi: { t: `Copie la phrase sans lever le crayon dans les mots, sauf aux sauts${NB}: « Le dragon dodu a gouté au cacao doux. »`, v: 'Ma phrase est lisible et tous les ronds sont fermés.' } },
+      defi: { t: `Copie la phrase sans lever le crayon dans les mots, sauf aux sauts${NB}: « Le dragon dodu a gouté au cacao doux. »`, v: 'Ma phrase est lisible et tous les ronds sont fermés.' } },
     { s: 'ponts', e: 1, t: 'Les coupes et les ponts : i, u, t, m, n, p', but: 'Les coupes reviennent en arrondi sur la ligne ; les ponts montent en arrondi et redescendent droit.', outil: 'chrono',
       cours: `<p>Pour le <i>i</i> et le <i>u</i>, descends droit puis remonte en arrondi. Le <i>t</i> monte à deux interlignes. Pour le <i>m</i> et le <i>n</i>, chaque pont repart <b>du bas</b> en remontant sur le trait. Le <i>p</i> descend sous la ligne puis remonte pour faire un pont.</p>
         <p>Les points sur les <i>i</i> et les barres des <i>t</i> s’ajoutent <b>à la fin du mot</b>, pas au milieu.</p>`,
       modeles: ['i u t m n p', 'une tortue', 'la minute', 'un pantin', 'le menuisier', 'ma timbale'], u: 3,
       bases: ['Mes ponts du m ont la même largeur.', 'J’ai ajouté les points et les barres à la fin de chaque mot.', 'J’ai copié tous les mots de la feuille.'],
-      defi: { t: 'Copie trois fois le mot « immuniser » sans lever le crayon, puis ajoute les points à la fin.', v: 'On compte facilement les ponts et les coupes de mes trois mots.' } },
+      defi: { t: 'Copie trois fois le mot « immuniser » sans lever le crayon, puis ajoute les points à la fin.', v: 'On compte facilement les ponts et les coupes de mes trois mots.' } },
     { s: 'boucles', e: 1, t: 'Les boucles : e, l, b, h, k, f', but: 'La boucle monte en penchant vers la droite et redescend sur elle-même.', outil: 'chrono',
       cours: `<p>Le <i>e</i> est une petite boucle d’un interligne. Le <i>l</i>, le <i>b</i>, le <i>h</i> et le <i>k</i> font une grande boucle de <b>trois interlignes</b>. Le <i>f</i> monte à trois interlignes et descend sous la ligne.</p>
         <p>Pour une boucle bien ouverte, <b>tends le pouce</b> en montant. Le trait qui redescend reste droit.</p>`,
       modeles: ['e l b h k f', 'la belle', 'un hibou', 'le kiwi', 'la falaise', 'une bulle'], u: 3,
       bases: ['Mes grandes boucles montent toutes à la même hauteur.', 'Mes boucles sont ouvertes : on ne confond pas e et i, ni l et t.', 'J’ai copié tous les mots de la feuille.'],
-      defi: { t: `Copie, sans lever le crayon dans les mots${NB}: « La belle libellule file au-dessus du flot. »`, v: 'Toutes mes boucles ont la même pente et la même hauteur.' } },
+      defi: { t: `Copie, sans lever le crayon dans les mots${NB}: « La belle libellule file au-dessus du flot. »`, v: 'Toutes mes boucles ont la même pente et la même hauteur.' } },
     { s: 'descend', e: 1, t: 'Les lettres qui descendent : j, p, g, q, y, f', but: 'Ces lettres descendent de deux interlignes sous la ligne.', outil: 'chrono',
       cours: `<p>Descends <b>droit</b>, en pliant bien le pouce. Le <i>j</i>, le <i>g</i> et le <i>y</i> finissent par une boucle qui remonte sur la ligne${NB}; le <i>q</i> ne remonte pas${NB}: après lui, le crayon saute.</p>`,
       modeles: ['j p g q y f', 'le pyjama', 'une girafe', 'le yaourt', 'la jungle', 'un piquet'], u: 3,
       bases: ['Mes lettres descendent toutes à la même profondeur.', 'Mes boucles du bas sont fermées et remontent sur la ligne.', 'J’ai copié tous les mots de la feuille.'],
-      defi: { t: `Copie${NB}: « Le joyeux geai gobe quelques jolies figues. »`, v: 'Aucune de mes lettres ne déborde sur la ligne du dessous.' } },
+      defi: { t: `Copie${NB}: « Le joyeux geai gobe quelques jolies figues. »`, v: 'Aucune de mes lettres ne déborde sur la ligne du dessous.' } },
     { s: 'liens', e: 1, t: 'Les lettres délicates : b, o, v, w, r, s, x, z', but: 'Certaines lettres se terminent par un petit bec ; d’autres changent plusieurs fois de direction.', outil: 'chrono',
       cours: `<p>Le <i>b</i>, le <i>o</i>, le <i>v</i> et le <i>w</i> se terminent par un <b>petit bec</b> en haut de l’interligne${NB}: la lettre suivante part de ce bec, sans redescendre sur la ligne.</p>
         <p>Le <i>r</i> monte, fait une petite marche, puis redescend. Le <i>s</i> monte en pointe et se ferme sur la ligne. Pour le <i>x</i>, on lève le crayon au milieu de la lettre. Le <i>z</i> fait un petit pont, puis descend.</p>`,
       modeles: ['b o v w r s x z', 'le vélo', 'un wagon', 'la rose', 'le zèbre', 'un boxeur'], u: 3,
       bases: ['La lettre qui suit un b, un o, un v ou un w part bien du bec.', 'On reconnait mes r et mes s du premier coup.', 'J’ai copié tous les mots de la feuille.'],
-      defi: { t: `Copie${NB}: « Six zèbres vivent avec deux bisons au bord du lac. »`, v: 'Mes x, mes z et mes s sont tous lisibles.' } },
+      defi: { t: `Copie${NB}: « Six zèbres vivent avec deux bisons au bord du lac. »`, v: 'Mes x, mes z et mes s sont tous lisibles.' } },
     { s: 'sauts', e: 1, t: 'Où le crayon saute-t-il ?', but: 'Repérer à l’avance les endroits où le crayon quitte la ligne aide à écrire plus vite et plus régulièrement.', outil: 'sauts',
       cours: `<p>Dans un mot, le crayon <b>saute</b>${NB}:</p><ul><li><b>avant une lettre ronde</b> (<i>a, c, d, g, o, q</i>)${NB}: il rejoint le haut du rond${NB};</li><li><b>après le <i>q</i></b>, qui ne remonte pas.</li></ul>
         <p>Clique entre les lettres là où le crayon saute, puis vérifie. Il faut au moins <b>6 mots justes sur 8</b>.</p>`,
@@ -111626,8 +111627,8 @@ const ATELIER = (function () {
   }
 
   /* ---------- Impression : une feuille d'entrainement, ou le livret complet de l'atelier ----------
-     (Augustin, 05/12/2026 : « permettre aussi de générer un PDF de l'atelier au complet pour l'imprimer et le donner à un élève »).
-     Le livret passe par l'impression du navigateur (« Enregistrer en PDF ») : couverture et suivi, puis pour chaque station
+     (Augustin, 05/12/2026 : « permettre aussi de générer un PDF de l'atelier au complet pour l'imprimer et le donner à un élève »).
+     Le livret passe par l'impression du navigateur (« Enregistrer en PDF ») : couverture et suivi, puis pour chaque station
      une fiche (consignes, version papier des exercices en ligne, bases et défi à cocher) et sa feuille Seyès ; corrigé à la fin. */
   const PIED = '<p class="cp-p">Laboratoire de la langue · M. Lesage · proflesage.fr/labo</p>';
   const ENTETE = t => `<div class="cp-h"><div><b>Atelier de calligraphie</b> · ${esc(t)}</div><div>Prénom${NB}: ……………………… Date${NB}: ……/……/…………</div></div>`;
@@ -111695,9 +111696,9 @@ const ATELIER = (function () {
     : `<svg class="bg-svg${ok ? '' : ' verrou'}" viewBox="0 0 24 24" width="${t / 2}" height="${t / 2}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PEN}</svg>`;
 
   /* ---------- Carte de l'Approfondissement et ligne de l'accueil ---------- */
-  /* Augustin, 05/12/2026 : « l'atelier n'est mis en évidence que pour les élèves signalés avec un problème de graphie dans le Cahier de suivi ».
-     S.graphie : envoyé par le Cahier (champ « Problèmes de graphie ? » = Oui), reçu à la connexion (sync.js). Les autres élèves gardent
-     la même carte, mais en bas de l'Approfondissement, et la dernière ligne de l'accueil (Augustin : « le lien normal, mais en bas »). */
+  /* Augustin, 05/12/2026 : « l'atelier n'est mis en évidence que pour les élèves signalés avec un problème de graphie dans le Cahier de suivi ».
+     S.graphie : envoyé par le Cahier (champ « Problèmes de graphie ? » = Oui), reçu à la connexion (sync.js). Les autres élèves gardent
+     la même carte, mais en bas de l'Approfondissement, et la dernière ligne de l'accueil (Augustin : « le lien normal, mais en bas »). */
   const signale = () => S.graphie === true;
   /* badge « Belle écriture » donné par le professeur dans le Cahier de suivi (17/12/2026) : sync.js lit les badges de l'élève */
   const badgeDonne = () => !!window.LABO_CALLI_BADGE;
@@ -111889,17 +111890,17 @@ window.ATELIER = ATELIER;
 
 ;
 /* ====================================================================
-   Les révisions de la semaine (Augustin, 16/12/2026 : « une séance de la semaine de 15 minutes : un enchainement qui mêle
+   Les révisions de la semaine (Augustin, 16/12/2026 : « une séance de la semaine de 15 minutes : un enchainement qui mêle
    Parcours et flashcards, en fonction du profil d’erreurs des élèves et qui fait réviser à rythme régulier les notions
-   déjà vues, même celles maitrisées » ; choix : à la maison, une fois par semaine pour tous ; seulement ce que l’élève a vu
-   dans le Labo ; une notion ratée redescend de deux boites ; nom « Les révisions de la semaine »).
+   déjà vues, même celles maitrisées » ; choix : à la maison, une fois par semaine pour tous ; seulement ce que l’élève a vu
+   dans le Labo ; une notion ratée redescend de deux boites ; nom « Les révisions de la semaine »).
    Document de conception : https://claude.ai/artifact/YCkkYWYmMf8iz2sVi7EREJ
    - Notions = étapes de parcours qui ont une série Réflexe, vues dans le Labo : étape terminée, ou notions dites acquises
      par le diagnostic. Chacune a une boite (1 à 5) qui fixe son prochain retour : 1, 2, 4, 8, 16 semaines.
      Réussie : +1 boite ; ratée : −2 boites (au moins 1) et retour la semaine suivante.
    - Quatre temps (15 min) : 1. Retour en arrière (5 questions éclair, dont au moins 2 notions maitrisées), 2. Mon point faible
      (Retenir + série Réflexe de la notion qui pèse le plus dans le profil d’erreurs), 3. Flashcards (10 cartes d’un lot lié,
-     ouvertes dans les flashcards avec retour ici), 4. Je me relis (conseil de « Mes erreurs » + 2 questions écrites), puis le bilan.
+     ouvertes dans les flashcards avec retour ici), 4. Je me relis (conseil de « Mes erreurs » + 2 questions écrites), puis le bilan.
    - Données : S.revisions = { n: { 'pid:étape': { b, d: 'AAAA-MM-JJ' (prochain retour), ts } },
                                s: { 'AAAA-Snn': { ts (début), fin, ok, n, sec, faible, res: 'pid:étape=1;…' } } }
      fusionnées par merge.js / api.php ; plan de la semaine en cours dans localStorage 'labo.revisions.plan' (ce navigateur).
@@ -112122,7 +112123,7 @@ window.ATELIER = ATELIER;
     const N = notion(p.faible); if (!N) return '';
     const j = p.rep.pf.length, f = R().n[p.faible] || {};
     const pourquoi = (() => { const e = (P.err || {})[errDe(N)]; return e && e.n ? `Tu as fait ${e.n} erreur${e.n > 1 ? 's' : ''} de ce type${e.d ? ', la dernière le ' + esc(e.d) : ''}.` : f.b <= 2 ? 'Cette notion est encore fragile.' : 'Cette notion revient pour vérifier qu’elle tient.'; })();
-    const ret = N.s.retenir ? `<details class="n-couche rv-ret"><summary><b>Relire le cadre « Retenir »</b><span class="small muted">30 secondes</span></summary><div class="cours memos n-ret">${nb(N.s.retenir)}</div></details>` : '';
+    const ret = N.s.retenir ? `<details class="n-couche rv-ret"><summary><b>Relire le cadre « Retenir »</b><span class="small muted">30 secondes</span></summary><div class="cours memos n-ret">${nb(N.s.retenir)}</div></details>` : '';
     if (p.i === 0 && j === 0) return `<div class="card rv-etape m-${DOM[N.dom][1]}"><h3>2. Mon point faible${NB}: ${nb(N.s.titre)}</h3><p class="small">${pastille(N)} ${pourquoi}</p>${ret}
       <p class="consigne">${nb(N.s.reflexe.consigne)}<br>${p.pf.length} questions, à ton rythme${NB}: vise ${Math.ceil(p.pf.length * .8)} bonnes réponses ou plus.</p><div class="row"><button type="button" class="btn" data-rv="pf-go">Lancer la série</button></div></div>`;
     const x = p.pf[j];
@@ -112344,9 +112345,9 @@ window.LABO_API='/labo/api';
 
 ;
 /* ====================================================================
-   Badges du Laboratoire (Augustin, 19/11/2026 : « ajouter les badges du laboratoire aux badges du cahier, et harmoniser »).
+   Badges du Laboratoire (Augustin, 19/11/2026 : « ajouter les badges du laboratoire aux badges du cahier, et harmoniser »).
    Même catalogue et même dessin de médaille que le Cahier de suivi (bgSvg, BG_COUL, formes) :
-   - LAB : badges de travail dans le Laboratoire et les flashcards (catégorie « Laboratoire » du Cahier) ;
+   - LAB : badges de travail dans le Laboratoire et les flashcards (catégorie « Laboratoire » du Cahier) ;
    - LB  : trophées des ceintures, identiques à LB_TROPHEES du Cahier (mêmes id, noms, dessins).
    Toute modification du catalogue se reporte dans le Cahier (LAB_BADGES, LB_TROPHEES).
    ==================================================================== */
@@ -112454,10 +112455,10 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
   /* ---------- dates d'obtention ----------
      chrono : événements dans l'ordre { d: Date, t: secondes comptées, serie: {id, pct, n, mode} | null }
      ceintures : [{ id, ech, niv, coul, s: {score, total, date dd/MM/yyyy} }], niv : niveau de la classe ('6'…'3')
-     test : date (Date) de l’ancien test de positionnement des flashcards, ou null (il garde « Positionné » à ceux qui l’ont eu) ;
+     test : date (Date) de l’ancien test de positionnement des flashcards, ou null (il garde « Positionné » à ceux qui l’ont eu) ;
      P : S.parcours de l’élève (diag, sortie, prog, diagH), REF : LABO_BILANS.ref() (étapes et réponses de chaque parcours),
-     G : gammes d’écriture validées par le professeur { id: date dd/MM/yyyy } (5 → « Cinq gammes »),
-     RL : fiche « Mes erreurs » (relecture.js : items, ctrl [{id, date aaaa-mm-jj}], res {item: {contrôle: 1|2|3}}) → « Bon relecteur ».
+     G : gammes d’écriture validées par le professeur { id: date dd/MM/yyyy } (5 → « Cinq gammes »),
+     RL : fiche « Mes erreurs » (relecture.js : items, ctrl [{id, date aaaa-mm-jj}], res {item: {contrôle: 1|2|3}}) → « Bon relecteur ».
      Résultat : { id: Date } (badges obtenus seulement) */
   const deFr = s => { const m = /^(\d\d)\/(\d\d)\/(\d{4})/.exec(s || ''); return m ? new Date(+m[3], +m[2] - 1, +m[1], 12) : null; };
   const cle = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -112513,7 +112514,7 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
     }
     return R;
   }
-  /* « Bon relecteur » : date du contrôle où un 3ᵉ item de la fiche devient acquis (réussi à deux contrôles notés de suite).
+  /* « Bon relecteur » : date du contrôle où un 3ᵉ item de la fiche devient acquis (réussi à deux contrôles notés de suite).
      Même calcul dans api.php (badgeRelecture). */
   function relecture(RL) {
     const ob = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
@@ -112525,7 +112526,7 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
     if (A.length < 3) return null;
     const m = A.sort()[2].split('-'); return new Date(+m[0], +m[1] - 1, +m[2], 12);
   }
-  /* badges des parcours et nouveau « Positionné » (diagnostic d’entrée), à partir de S.parcours. Même calcul dans api.php (badgesParcours).
+  /* badges des parcours et nouveau « Positionné » (diagnostic d’entrée), à partir de S.parcours. Même calcul dans api.php (badgesParcours).
      Dates des parcours : dd/MM/yyyy. Une étape compte quand elle est terminée (done) ; l’examen et le diagnostic se lisent dans diagH
      (historique, avec ok/n) et dans diag/sortie (dernier passage, réponses comparées au référentiel). */
   function parcours(P, R) {
@@ -112569,11 +112570,11 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
 
 ;
 /* ====================================================================
-   « Mes erreurs » : fiche d’aide à la relecture (Augustin, 06/12/2026 : « dans l’espace personnel des élèves, ajout d’un onglet
+   « Mes erreurs » : fiche d’aide à la relecture (Augustin, 06/12/2026 : « dans l’espace personnel des élèves, ajout d’un onglet
    Mes erreurs, avec la possibilité d’imprimer une fiche d’aide à la relecture qui tient en 2 pages maximum. Elle se construit après
    avoir coché les fautes les plus fréquentes dans une liste d’items préparés par tes soins (et le labo propose une présélection
    en fonction des erreurs déjà repérées pour chaque élève). En colonnes, les noms et dates des contrôles et la possibilité de voir
-   la progression. L’enseignant a accès à cette fiche pour pouvoir la compléter et mettre à jour les items concernés. »)
+   la progression. L’enseignant a accès à cette fiche pour pouvoir la compléter et mettre à jour les items concernés. »)
    Commun à l’espace élève du Laboratoire (#erreurs, rempli par sync.js) et à la fiche élève de l’espace professeur (tdb.js).
    - ITEMS : liste d’items de relecture, chacun relié aux types d’erreurs du Labo (ERR de bilans.js) pour la présélection
    - LABO_RELEC.creer(z, o) : o = { prof, relec, err (S.parcours.err), prenom, classe, sauver(r) → Promise(r), pourClasse(c) → Promise(r) }
@@ -112748,7 +112749,7 @@ ${ajout ? formCtrl() : ''}${tableau(L)}</section>
       if (a === 'cycle') { const m = r.res[b.dataset.i] || (r.res[b.dataset.i] = {}); const v = ((m[b.dataset.c] || 0) + 1) % 4; if (v) m[b.dataset.c] = v; else delete m[b.dataset.c]; rendre(); sauver(); }
       if (a === 'ctrl-form') { ajout = true; rendre(); const i = z.querySelector('[data-rl-form="ctrl"] input[name="nom"]'); if (i) i.focus(); }
       if (a === 'ctrl-annuler') { ajout = false; rendre(); }
-      if (a === 'ctrl-suppr') { const c = r.ctrl.find(x => x.id === b.dataset.c); if (!c || !confirm(`Retirer le contrôle « ${c.nom} » du ${jour(c.date)} et ses résultats${NB}?`)) return;
+      if (a === 'ctrl-suppr') { const c = r.ctrl.find(x => x.id === b.dataset.c); if (!c || !confirm(`Retirer le contrôle « ${c.nom} » du ${jour(c.date)} et ses résultats${NB}?`)) return;
         r.ctrl = r.ctrl.filter(x => x !== c); Object.values(r.res).forEach(m => delete m[c.id]); rendre(); sauver(true); }
       if (a === 'ajouter') { if (choisis(r).length < MAX) { r.items[b.dataset.i] = tu ? 'e' : 'p'; rendre(); sauver(); } }
       if (a === 'perso-suppr') { const id = b.dataset.i; delete r.perso[id]; delete r.items[id]; delete r.res[id]; rendre(); sauver(true); }
@@ -113074,7 +113075,7 @@ const LABO_TDB = (function () {
     /* une gamme « à reprendre » sort de « à valider » tant que l'élève ne l'a pas renvoyée (Augustin, 09/12/2026) */
     gammes.forEach(g => { g.rep = aReprendre(g); });
     const gammesAV = gammes.filter(g => !g.valide && !g.rep);
-    /* écrits des défis (22/12/2026) : « Piéger un camarade », « Corriger une copie », « J'explique par écrit » (à lire),
+    /* écrits des défis (22/12/2026) : « Piéger un camarade », « Corriger une copie », « J'explique par écrit » (à lire),
        et réécritures ouvertes que l'élève dit justes (à vérifier) ; dernier envoi de chaque écrit */
     const DX = {};
     for (const e of J) { const di = e.t === 'explique' && defiId(e.id); if (di) DX[di] = e; }
@@ -113165,7 +113166,7 @@ const LABO_TDB = (function () {
     return CACHE;
   }
   /* Espace professeur réorganisé (Augustin, 06/12/2026) : la classe se choisit dans l'en-tête ;
-     « À faire » = ce qui attend le professeur puis l'activité de la classe, « Élèves » = la liste et les fiches. */
+     « À faire » = ce qui attend le professeur puis l'activité de la classe, « Élèves » = la liste et les fiches. */
   const sansClasse = (ctx, titre) => ctx.cadre(`<div class="page-h"><h2>${titre}</h2><p>Aucune classe pour l’instant. Importe une sauvegarde (par exemple les données de l’ancien serveur) ou crée une classe dans Gestion › Classes et élèves.</p></div>
 <div class="card p-reg"><div class="row"><button class="btn" type="button" data-x="importer">Importer une sauvegarde</button><button class="btn ghost" type="button" data-o="gestion:classes">Créer une classe</button></div></div>`);
   const majA = () => `<span class="small muted">Mis à jour à ${new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span>`;
@@ -113240,13 +113241,13 @@ ${seuls.length ? `<ul class="tb-envois">${seuls.map(([id, f]) => `<li><span><b>$
   const plainT = s => String(s || '').replace(/<[^>]+>/g, '');
   const escI = s => esc(s).replace(/&lt;(\/?)i&gt;/g, '<$1i>');
   const etapeNomH = id => esc(etapeNom(id)).replace(/&lt;(\/?)i&gt;/g, '<$1i>');
-  /* Une gamme d'écriture à lire, valider, annoter ou faire reprendre (Augustin, 08/12/2026 : « quand je reçois une gamme,
+  /* Une gamme d'écriture à lire, valider, annoter ou faire reprendre (Augustin, 08/12/2026 : « quand je reçois une gamme,
      je ne sais pas comment j'y accède et comment je la corrige/valide ») : même bloc dans À faire, Historique et la fiche de l'élève */
   /* « à reprendre » : mot avec r, et pas de nouvel envoi depuis (heure exacte du mot si connue, sinon fin du jour du mot) */
   const aReprendre = g => { const m = g.mot; if (!m || !m.r) return false; if (!g.ts) return true; const t = m.ts ? Date.parse(m.ts) : m.d ? Date.parse(m.d.split('/').reverse().join('-') + 'T23:59:59') : NaN; return isNaN(t) || Date.parse(g.ts) <= t; };
   /* consigne complète de la gamme (titre, consigne, contrainte, critères de relecture de l'élève), tirée des données des parcours (09/12/2026) */
-  /* mode révision (09/12/2026, Augustin : « si je supprime un caractère il s'affiche en rouge barré, si j'ajoute ça se note en rouge ») ;
-     revu le soir même (« revois le module de révision ») : comparaison MOT PAR MOT, puis, seulement quand un mot en remplace un autre
+  /* mode révision (09/12/2026, Augustin : « si je supprime un caractère il s'affiche en rouge barré, si j'ajoute ça se note en rouge ») ;
+     revu le soir même (« revois le module de révision ») : comparaison MOT PAR MOT, puis, seulement quand un mot en remplace un autre
      qui lui ressemble (chemain → chemin), détail lettre par lettre. Les ajouts et suppressions plus longs restent d'un seul bloc. */
   const lcs = (A, B, eq) => { const n = A.length, m = B.length, w = m + 1, L = new Uint16Array((n + 1) * w);
     for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i * w + j] = eq(A[i], B[j]) ? L[(i + 1) * w + j + 1] + 1 : Math.max(L[(i + 1) * w + j], L[i * w + j + 1]);
@@ -113321,9 +113322,9 @@ ${m && (m.t || m.r) ? `<p class="tb-g-mot"><b>Ton mot${m.d ? ' du ' + esc(m.d) :
 <label class="tb-g-rep"><input type="checkbox"${m && m.r ? ' checked' : ''}> Lui demander de reprendre sa gamme</label>
 <div class="row"><button class="btn small" type="button" data-x="mot-gamme" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Envoyer le mot</button>${m ? `<button class="btn ghost small" type="button" data-x="mot-gamme" data-effacer="1" data-el="${esc(e.id)}" data-g="${esc(g.id)}">Effacer le mot</button>` : ''}</div></div></li>`;
   }
-  /* Un écrit de défi à lire (Augustin, 22/12/2026 : « tout » — défis écrits dans À faire, avec le même bloc que les gammes, sans plume ni bonus) :
-     « Marquer comme lu », correction en mode révision, mot à l'élève, « à reprendre », et pour un piège « Proposer à la classe ».
-     Réécriture ouverte que l'élève dit juste : réponses prévues, sa réponse, « Juste » ou « Pas juste ». */
+  /* Un écrit de défi à lire (Augustin, 22/12/2026 : « tout » — défis écrits dans À faire, avec le même bloc que les gammes, sans plume ni bonus) :
+     « Marquer comme lu », correction en mode révision, mot à l'élève, « à reprendre », et pour un piège « Proposer à la classe ».
+     Réécriture ouverte que l'élève dit juste : réponses prévues, sa réponse, « Juste » ou « Pas juste ». */
   function defiEtat(g) {
     if (g.rep) return '<span class="tb-g-etat rep">À reprendre</span>';
     if (g.k === 'rw') return g.v == null ? '<span class="tb-g-etat av">À vérifier</span>' : g.v ? '<span class="tb-g-etat ok">Juste</span>' : '<span class="tb-g-etat rep">Pas juste</span>';
@@ -113438,8 +113439,8 @@ ${DA.slice(0, 8).map(({ e, g }) => defiHTML(e, g)).join('')}</ul>${DA.length > 8
   return `<ul class="tb-vlist">${V.slice(0, MAXV).map(li).join('')}</ul>${V.length > MAXV ? `<details class="tb-plus"><summary>Voir les ${V.length - MAXV} autres</summary><ul class="tb-vlist">${V.slice(MAXV).map(li).join('')}</ul></details>` : ''}`; })() : '<p class="small muted">Rien à signaler.</p>'}</div>
 <p class="small muted p-vers-tdb">L’activité de la classe, partie par partie, est dans le <a href="#" data-o="tdb">Tableau de bord</a>.</p>`);
   }
-  /* Historique de la classe (Augustin, 08/12/2026 : « voir tous les envois récents sans devoir aller dans chaque fiche ;
-     un onglet Historique avec toutes les actions ») : le journal de tous les élèves, du plus récent au plus ancien, par jour */
+  /* Historique de la classe (Augustin, 08/12/2026 : « voir tous les envois récents sans devoir aller dans chaque fiche ;
+     un onglet Historique avec toutes les actions ») : le journal de tous les élèves, du plus récent au plus ancien, par jour */
   const HIS_T = [['tout', 'Tout'], ['ecrits', 'Textes écrits'], ['gammes', 'Gammes d’écriture'], ['parcours', 'Parcours'], ['appro', 'Approfondissement'], ['flash', 'Entrainements'], ['ceintures', 'Ceintures'], ['prof', 'Actions du professeur']];
   const HIS_F = {
     tout: () => true,
@@ -113833,11 +113834,11 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
 
 ;
 /* ====================================================================
-   « Mes bilans » de l'espace élève, refait le 06/12/2026 (Augustin : « accorder la même place aux 4 parties du Labo,
-   pas seulement aux entrainements ; Ma progression doit prendre en compte tous les exercices »).
+   « Mes bilans » de l'espace élève, refait le 06/12/2026 (Augustin : « accorder la même place aux 4 parties du Labo,
+   pas seulement aux entrainements ; Ma progression doit prendre en compte tous les exercices »).
    Les quatre parties : Parcours (étapes), Approfondissement (séries de consolidation et défis), Entrainements (séries de
    flashcards), Ceintures (essais comptés). Couleurs : celles des modules du Laboratoire (--m-*), comme les cartes
-   « Les quatre parties du Labo » de l'espace professeur (tdb.js, parties()).
+   « Les quatre parties du Labo » de l'espace professeur (tdb.js, parties()).
    Utilisé par sync.js : LABO_MB.html(a, etat, ctx) où a = LABO_TDB.analyse(...) (journal du serveur),
    etat = { labo, fc } (état de l'élève), ctx = { niveau, lots: LABO.lotsConseillesNiveau(), lienLot, prochaine };
    LABO_MB.lier(zone) branche les onglets et les filtres.
@@ -113879,7 +113880,7 @@ const LABO_MB = (function () {
 
   /* ---------- « Les mots nouveaux » (/mots/, Augustin 10/12/2026) : passages, révisions et mots à revoir ----------
      etat.labo.mots = { vis: { 'AAAA-MM-JJ': passages }, m: { id: { s: 'ok'|'ko', d, ts, mot } }, r: [{ ts, d, ok, n, sec, niv, ko: [mots] }] }.
-     Chaque révision est aussi une série « mots-nouveaux » de etat.fc.res (partie Entrainements, hors de la note proposée). */
+     Chaque révision est aussi une série « mots-nouveaux » de etat.fc.res (partie Entrainements, hors de la note proposée). */
   function mots(etat, prof) {
     const M = obj(obj(etat.labo).mots), V = obj(M.vis), W = Object.values(obj(M.m)).filter(x => x && (x.s === 'ok' || x.s === 'ko'));
     const Rv = (Array.isArray(M.r) ? M.r : []).filter(x => x && +x.n).slice().sort((p, q) => (+q.ts || 0) - (+p.ts || 0));
@@ -114003,7 +114004,7 @@ ${tuiles}${aRevoir}${tab ? `<p class="small mb-mots-l"><b>${Rv.length > L.length
     return s + '</svg>';
   }
   const histoParties = T => barres(T, 'semaine', 12);
-  /* une seule frise (Augustin, 09/12/2026 : « tout mettre sur une ligne », puis « à filtrer en 1 semaine, 1 mois, toute l'année ») :
+  /* une seule frise (Augustin, 09/12/2026 : « tout mettre sur une ligne », puis « à filtrer en 1 semaine, 1 mois, toute l'année ») :
      semaine = 7 barres par jour ; mois = 5 semaines, une barre par jour ; année = depuis le 1er septembre, une barre par semaine, bandes par mois.
      Au-dessus de chaque bande, son total ; dessous, sa date. */
   const JOURS_L = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'], MOIS_L = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'aout', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -114210,7 +114211,7 @@ ${legende(true)}<div class="mb-c" data-c="tout">${courbe(EX, 'prof')}</div>${PAR
   }
 
   /* espace professeur, onglet « Tableau de bord » (Augustin, 06/12/2026 : « identique au bilan de l'espace personnel d'un élève,
-     mais à l'échelle de la classe ») : mêmes blocs que html(), calculés sur tous les élèves.
+     mais à l'échelle de la classe ») : mêmes blocs que html(), calculés sur tous les élèves.
      liste = [{ e: {id, prenom}, a: analyse du journal ou null, etat }] ; o = { erreurs: html des erreurs récurrentes, lots: lots difficiles } */
   function classe(liste, o) {
     o = o || {};
@@ -114287,7 +114288,7 @@ ${tab('parcours', detP)}${tab('approfondissement', detA)}${tab('entrainements', 
 })();
 
 /* ====================================================================
-   Pages « Mes badges » et « Mon comportement » de l'espace personnel, partagées par l'espace élève (sync.js)
+   Pages « Mes badges » et « Mon comportement » de l'espace personnel, partagées par l'espace élève (sync.js)
    et par l'onglet Élèves de l'espace professeur (tdb.js), qui montre à l'enseignant ce que voit l'élève (07/12/2026).
    LABO_ESP.badges(d) : d = réponse de l'action badges ; LABO_ESP.comport(K, maj, filtre) : K = comportement envoyé par le Cahier.
    ==================================================================== */
@@ -114376,7 +114377,7 @@ const LABO_ESP = (function () {
 <small class="cpt-det">${sgn(n.pts)}${NB}point${Math.abs(n.pts) > 1 ? 's' : ''}${K.passeport ? ` · ${plur(n.badges, 'badge')}` : ''}</small></div>`;
     /* alertes de l'élève envoyées par le Cahier (05/12/2026) : absences, retards, moyenne, documents de rentrée, stage */
     const A = K.alertes || [];
-    /* accord des alertes à compteur (10/12/2026, Augustin : « 1 demi-journée d’absence non justifiée ») : singulier pour 0 ou 1
+    /* accord des alertes à compteur (10/12/2026, Augustin : « 1 demi-journée d’absence non justifiée ») : singulier pour 0 ou 1
        (demi-journée, retard, oubli…), participe accordé, apostrophe typographique ; corrige aussi les textes déjà envoyés par le Cahier */
     const accordAl = t => String(t == null ? '' : t).replace(/'/g, '’').replace(/(^|[^\d,])([01]) (demi-journée|retard|oubli|observation|absence|exclusion|punition|heure)s\b([^;]*)/g,
       (m, av, n, mot, suite) => av + n + ' ' + mot + suite.replace(/\b(justifiée|rendue|signée)s\b/g, '$1'));
@@ -114450,7 +114451,7 @@ ${lien ? '<p class="small"><a href="/#p-lecture-bibliotheque-de-la-classe">Voir 
    - Critères : temps de travail (rapporté à une séance de 45 min), performance globale
      (coefficient 1,5 pour les lots à correction vérifiée, clic ou écrit), cohérence des lots choisis, test de positionnement fait.
    - Lots incohérents (faits trop vite, chiffres impossibles) : exclus du calcul, barrés avec une icône danger.
-   - La fiche élève s'adresse à l'élève (« tu ») : pas de « note proposée », conseils pour le prochain entrainement.
+   - La fiche élève s'adresse à l'élève (« tu ») : pas de « note proposée », conseils pour le prochain entrainement.
    ==================================================================== */
 const LABO_BILAN = (function () {
   const NB = ' ';
@@ -114602,7 +114603,7 @@ const LABO_BILAN = (function () {
       att.push(`Tu as travaillé ${duree(k.T)} sur les ${R.cible}${NB}min attendues. Il te reste environ ${reste}${NB}min : mieux vaut plusieurs courtes séances (15${NB}min) qu’une longue.`);
     }
     if (k.parHonneur >= 2 && k.parHonneur >= lots.length / 2)
-      att.push(`La plupart de tes lots sont faits « sur l’honneur » (tu retournes la carte). Ceux où tu choisis ou écris la réponse comptent ${virgule(+R.coef)} fois plus.`);
+      att.push(`La plupart de tes lots sont faits « sur l’honneur » (tu retournes la carte). Ceux où tu choisis ou écris la réponse comptent ${virgule(+R.coef)} fois plus.`);
     if (niv) {
       const dessous = lots.filter(l => l.niv && l.niv.length && l.niv.every(n => rang(n) < rang(niv)) && !k.reco.has(l.id));
       if (dessous.length >= Math.max(2, lots.length / 2)) att.push(`Beaucoup de tes lots sont d’un niveau inférieur : choisis surtout des lots de la ${niv}ᵉ.`);
@@ -114845,8 +114846,8 @@ const LABO_BILAN = (function () {
 
 ;
 /* ====================================================================
-   « Mes notes » (Augustin, 17/12/2026 : « dans l'espace personnel des élèves, ajoute un onglet Mes notes, avec pour chaque trimestre
-   la note retenue pour tout le travail, et l'historique de toutes les notes qui la justifient »).
+   « Mes notes » (Augustin, 17/12/2026 : « dans l'espace personnel des élèves, ajoute un onglet Mes notes, avec pour chaque trimestre
+   la note retenue pour tout le travail, et l'historique de toutes les notes qui la justifient »).
    Mêmes calculs que la page Notes de l'espace professeur (prof.js : seancesDe, noteParcours, bilan, parEleve + LABO_BILAN.calcEleve,
    notesEleve) : si l'un change, changer l'autre. Une note par partie du Labo, puis la note du trimestre = moyenne des parties notées.
    - Parcours : chaque étape terminée = (justes du premier coup + moitié des justes avec l'aide) / questions × 20, au demi-point ;
@@ -114855,7 +114856,7 @@ const LABO_BILAN = (function () {
    - Entrainements : lots de flashcards de la période, note du barème du professeur (temps, performance, cohérence).
    - Ceintures : chaque test compté, réussi ou raté = score / total × 20 au demi-point ; moyenne.
    Périodes : les trimestres réglés dans le Cahier de suivi (fins des trimestres 1 et 2), sinon l'année scolaire.
-   Utilisé par l'espace élève (sync.js, action « notes ») et par la fiche d'un élève dans l'espace professeur (tdb.js).
+   Utilisé par l'espace élève (sync.js, action « notes ») et par la fiche d'un élève dans l'espace professeur (tdb.js).
    ==================================================================== */
 const LABO_NOTES = (function () {
   const NB = ' ';
@@ -114982,9 +114983,9 @@ const LABO_NOTES = (function () {
     return { P, N, moy: v.length ? Math.round(v.reduce((a, x) => a + x, 0) / v.length * 10) / 10 : null, notees: v.length, items };
   }
 
-  /* ---------- page « Mes notes » ----------
-     d : réponse de l'action « notes » ({ etat, gammes, trim, classe, notes: { validees, bar } }) ; o.t : trimestre montré ; o.f : partie filtrée ;
-     o.prof : fiche vue par le professeur (« ses » au lieu de « tes ») */
+  /* ---------- page « Mes notes » ----------
+     d : réponse de l'action « notes » ({ etat, gammes, trim, classe, notes: { validees, bar } }) ; o.t : trimestre montré ; o.f : partie filtrée ;
+     o.prof : fiche vue par le professeur (« ses » au lieu de « tes ») */
   const plur = (n, [s, p]) => `${n}${NB}${n > 1 ? p : s}`;
   function vue(d, o) {
     o = o || {};
@@ -115030,7 +115031,7 @@ const LABO_NOTES = (function () {
    Sauvegarde en ligne (version Netlify seulement : window.LABO_API).
    Page du Laboratoire : écran d'arrivée (identifiant = prénom, et code secret ; plus de code de classe depuis le 04/12/2026),
    puis envoi de la progression à chaque enregistrement. Page des flashcards :
-   envoi discret des scores (mode « satellite », sans écran).
+   envoi discret des scores (mode « satellite », sans écran).
    Dans l'artefact Claude, LABO_API n'existe pas : rien ne change.
    ==================================================================== */
 const LABO_SYNC = (function () {
@@ -115149,7 +115150,7 @@ ${n > 1 ? `<p class="small">et ${n - 1}${NB}autre${n - 1 > 1 ? 's' : ''}, dans �
     window.LABO_DIAG_OK = d.diagOK;
     if (a !== n && typeof LABO !== 'undefined' && document.getElementById('vue') && /^#(parcours|diag)-/.test(location.hash)) LABO.route();
   }
-  /* passage de ceinture supprimé par le professeur (09/12/2026) : { id: { s: « date|score|total », n: essais notés } }.
+  /* passage de ceinture supprimé par le professeur (09/12/2026) : { id: { s: « date|score|total », n: essais notés } }.
      On l'efface de ce navigateur tant que c'est le même passage ; un nouveau passage réussi reste. */
   function ceintRefus(d) {
     const R = d && d.ceintRefus; if (!R || typeof R !== 'object') return;
@@ -115160,9 +115161,9 @@ ${n > 1 ? `<p class="small">et ${n - 1}${NB}autre${n - 1 > 1 ? 's' : ''}, dans �
     if (!ch) return; ecrire(KL, L);
     if (typeof LABO !== 'undefined' && document.getElementById('vue')) LABO.route();
   }
-  /* ceinture refusée par le serveur (10/12/2026, Augustin : « dans l'espace de Yahia je vois une ceinture à valider que je ne retrouve pas
-     dans mon suivi de professeur ») : un passage fait hors séance (sans ticket, filtrerCeintures dans api.php) ou supprimé par le professeur
-     n'est pas gardé par le serveur, mais la fusion le laissait dans ce navigateur, « à faire valider » pour toujours. Après un envoi réussi,
+  /* ceinture refusée par le serveur (10/12/2026, Augustin : « dans l'espace de Yahia je vois une ceinture à valider que je ne retrouve pas
+     dans mon suivi de professeur ») : un passage fait hors séance (sans ticket, filtrerCeintures dans api.php) ou supprimé par le professeur
+     n'est pas gardé par le serveur, mais la fusion le laissait dans ce navigateur, « à faire valider » pour toujours. Après un envoi réussi,
      une ceinture envoyée que la réponse du serveur ne contient pas (ou pas réussie) reprend la version du serveur, si elle n'a pas bougé depuis l'envoi. */
   const obt = c => !!c && (c.etat === 'reussie' || c.etat === 'validee');
   const meme = (a, b) => !!a && !!b && a.etat === b.etat && a.date === b.date && +a.score === +b.score;
@@ -115311,7 +115312,7 @@ ${n > 1 ? `<p class="small">et ${n - 1}${NB}autre${n - 1 > 1 ? 's' : ''}, dans �
 
   /* ---------- pastille de l'élève dans l'en-tête ---------- */
   /* Nom de classe affiché « 6ᵉ 6 », « 6ᵉ 8 », « 5ᵉ LCA » (Augustin, 04/12/2026) ; le nom enregistré ne change pas.
-     « 6e6 », « 6e 6 », « 6ème6 », « 5eLCA », « 5e-lca »… ; tout autre nom est affiché tel quel. */
+     « 6e6 », « 6e 6 », « 6ème6 », « 5eLCA », « 5e-lca »… ; tout autre nom est affiché tel quel. */
   const nomClasse = n => {
     const m = /^\s*([3-6])\s*(?:e|è|ème|eme|ᵉ)\s*[-_.\s]?\s*([0-9A-Za-zÀ-ÿ]+)\s*$/i.exec(String(n || ''));
     return m ? m[1] + 'ᵉ\u00a0' + (/^[a-zà-ÿ]+$/i.test(m[2]) ? m[2].toUpperCase() : m[2]) : String(n || '');
@@ -115326,7 +115327,7 @@ ${n > 1 ? `<p class="small">et ${n - 1}${NB}autre${n - 1 > 1 ? 's' : ''}, dans �
       : `<div class="compte" id="compte"><button type="button" class="compte-b" id="compte-in"><span class="compte-n">Se connecter</span></button></div>`;
     r.insertAdjacentHTML('beforeend', html); /* au bout de la ligne des onglets, à droite (Augustin, 22/11/2026) */
     /* « Mon espace personnel » (Augustin, 06/12/2026 : « ajouter un menu Mon espace personnel et migrer dedans Mes bilans, Mes erreurs, Mes badges,
-       Mon passeport, Mon comportement plutôt qu'ils s'affichent sur l'accueil ») : les cinq pages sont dans le menu du prénom ; la barre d'onglets
+       Mon passeport, Mon comportement plutôt qu'ils s'affichent sur l'accueil ») : les cinq pages sont dans le menu du prénom ; la barre d'onglets
        sous l'entête (04/12/2026) est retirée. Sur ces cinq pages, labo.js montre en haut la barre « Mon espace personnel » pour passer de l'une à l'autre. */
     /* téléphone (04/12/2026) : le prénom remonte sur la ligne des boutons Dys, plein écran et thème */
     const mq = matchMedia('(max-width:720px)'), outils = document.querySelector('#labo .top-outils');
@@ -115347,9 +115348,9 @@ ${n > 1 ? `<p class="small">et ${n - 1}${NB}autre${n - 1 > 1 ? 's' : ''}, dans �
     } else if (document.getElementById('compte-in')) document.getElementById('compte-in').addEventListener('click', () => { if (window.CONNEXION && window.CONNEXION.possible) return seConnecter(); try { sessionStorage.removeItem('labo.invite'); } catch (x) { } location.reload(); });
   }
 
-  /* ---------- onglet « Badges » (labo.js vues.badges) : badges du Laboratoire, trophées des ceintures et badges du Cahier de suivi ----------
+  /* ---------- onglet « Badges » (labo.js vues.badges) : badges du Laboratoire, trophées des ceintures et badges du Cahier de suivi ----------
      (19/11/2026 onglet « Mes badges » ; 22/11/2026, Augustin : « faire apparaître les badges du cahier de suivi en gris, et fusionner les ceintures
-     et les badges dans un seul onglet Mon passeport », puis : « renomme en Badges et supprime la partie sur les ceintures »). Le serveur calcule les badges du Laboratoire et garde la copie envoyée par le Cahier :
+     et les badges dans un seul onglet Mon passeport », puis : « renomme en Badges et supprime la partie sur les ceintures »). Le serveur calcule les badges du Laboratoire et garde la copie envoyée par le Cahier :
      badges obtenus de chaque élève + catalogue complet (catégories, badges, trophées) pour montrer en gris ceux qui restent à gagner. */
   const frJ = d => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; };
   const plur = (n, m) => `${n}${NB}${m}${n > 1 ? 's' : ''}`;
@@ -115407,9 +115408,9 @@ ${n > 1 ? `<div class="bg-notif-l">${bgAffiches.slice(-4).reverse().map(x => `<d
 <button type="button" class="btn bg-notif-b" data-bg="voir">Voir mes badges</button>`;
     z.hidden = false; z.classList.remove('pop'); void z.offsetWidth; z.classList.add('pop');
   }
-  /* ---------- « Mon comportement » (labo.js vues.comportement) ----------
-     (Augustin, 05/12/2026 : « un onglet Mon comportement avec un accès à la note de vie de classe (page comportement du cahier de suivi)
-     avec un historique daté des actions »). Le Cahier de suivi envoie, avec les badges, la note de vie de classe de chaque trimestre
+  /* ---------- « Mon comportement » (labo.js vues.comportement) ----------
+     (Augustin, 05/12/2026 : « un onglet Mon comportement avec un accès à la note de vie de classe (page comportement du cahier de suivi)
+     avec un historique daté des actions »). Le Cahier de suivi envoie, avec les badges, la note de vie de classe de chaque trimestre
      (enregistrée par le professeur, sinon calculée = provisoire) et tous les comportements notés, datés. */
   const TRIMS = ['1<sup>er</sup> trimestre', '2<sup>e</sup> trimestre', '3<sup>e</sup> trimestre'];
   const virg = n => String(n).replace('.', ',');
@@ -115443,7 +115444,7 @@ ${n > 1 ? `<div class="bg-notif-l">${bgAffiches.slice(-4).reverse().map(x => `<d
     LABO_NOTES.monter(z, d);
   }
   /* ---------- « Mes lectures » (labo.js vues.lectures ; Augustin, 15/12/2026) : emprunts à la bibliothèque de la classe ----------
-     À la connexion, les retards s'affichent en tête de l'accueil et sur le lien « Mes lectures » du menu du prénom ; ils disparaissent au retour. */
+     À la connexion, les retards s'affichent en tête de l'accueil et sur le lien « Mes lectures » du menu du prénom ; ils disparaissent au retour. */
   let LECT = null;
   async function chargerLectures() {
     try { LECT = await appel('biblio-mes', { jeton: compte.jeton }); } catch (err) { if (err.status === 401) deconnexion(true); return null; }
@@ -115648,7 +115649,7 @@ ${champ('bl-old', 'Code actuel')}${champ('bl-pin', 'Nouveau code')}${champ('bl-p
     window.addEventListener('pagehide', () => envoyer(true));
   }
   /* Séances de ceintures (Augustin, 07/12/2026) : état de la séance ouverte par le professeur, ticket au début d'un test compté.
-     Sans serveur (artefact) : null, tout reste ouvert comme avant. Élève non connecté : erreur « connexion ». */
+     Sans serveur (artefact) : null, tout reste ouvert comme avant. Élève non connecté : erreur « connexion ». */
   async function ceintures(action, body) {
     if (!API) return null;
     if (!compte) { const e = new Error('Connecte-toi pour passer les tests des ceintures.'); e.connexion = true; throw e; }
