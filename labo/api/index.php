@@ -777,6 +777,13 @@ function prof(string $action, array $body): void {
   if (strpos($action, 'biblio') === 0) biblioProf($action, $body);
   if (strpos($action, 'poesie-') === 0) poesieProf($action, $body);
   if ($action === 'critique-lj') critiqueProf($action, $body);
+  /* fiches de l'Aide complètes (trous remplis, réponses de « Je vérifie ») : réservées à l'enseignant (23/12/2026) ;
+     fiches-completes.json est déchiffré à la publication (.htaccess interdit de le lire directement) */
+  if ($action === 'fiches-completes') {
+    $T = json_decode((string) @file_get_contents(__DIR__ . '/fiches-completes.json'), true);
+    if (!is_array($T)) erreur('Les fiches complètes ne sont pas installées sur ce serveur.', 503);
+    repondre(['fiches' => $T]);
+  }
   if (strpos($action, 'documents') === 0) docProf($action, $body);
   /* autoriser un élève à refaire le diagnostic d'entrée d'un parcours (08/12/2026) ; retirer = annuler */
   if ($action === 'diag-refaire') {

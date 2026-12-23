@@ -38,7 +38,7 @@ jobs:
           php -r 'file_put_contents("labo/api/config.php", "<?php\nreturn " . var_export(["prof_mdp" => getenv("PROF_MDP"), "code_eleve" => false], true) . ";\n");'
           php -l labo/api/config.php
 
-      - name: Textes sous droits, poésie et critiques de Lecture Jeune (chiffrés dans le dépôt public, lus seulement par le serveur)
+      - name: Textes sous droits, poésie, critiques de Lecture Jeune et fiches complètes de l’Aide (chiffrés dans le dépôt public, lus seulement par le serveur)
         env:
           POESIE_CLE: ${{ secrets.POESIE_CLE }}
         run: |
@@ -49,6 +49,8 @@ jobs:
           python3 -c "import json;print('critiques complètes :', len(json.load(open('labo/api/critiques-lj.json'))))"
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in labo/api/documents-base.tar.enc -pass env:POESIE_CLE | tar -xf - -C labo/api
           echo "fiches de départ : $(ls labo/api/documents-base | wc -l)"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in labo/api/fiches-completes.json.enc -out labo/api/fiches-completes.json -pass env:POESIE_CLE
+          python3 -c "import json;print('fiches de l’Aide complètes (enseignant) :', len(json.load(open('labo/api/fiches-completes.json'))))"
           rm -f labo/api/*.enc
 
       - name: Envoi FTP vers www/
