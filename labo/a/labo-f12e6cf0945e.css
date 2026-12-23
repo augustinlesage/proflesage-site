@@ -1589,7 +1589,15 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
 .fg i.ct{color:var(--ct);font-style:italic}
 .fg em.fx{font-style:inherit;font-weight:700;color:var(--err)}
 .fg b{color:inherit}
-.fg i.ct b.fg-ne{color:var(--ink)}
+.fg span.etiq{padding:0 6px;line-height:1.45;white-space:nowrap}
+.fg.trous .etiq .fg-t{min-width:2.2em;border-bottom-color:currentColor;background:none}
+.fg .fg-v span.etiq{padding:0 4px}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .fg .fg-v .etiq.c1{background:#c6dbf9}}:root[data-theme="light"] .fg .fg-v .etiq.c1{background:#c6dbf9}
+/* « Je vérifie » : la réponse à droite de l'exemple, après une flèche ; à la ligne seulement si elle ne tient pas (Augustin, 24/12/2026, fiche 1 d'abord) */
+.fg:not(.sans-rep)[data-id="verbe-conjugue"] .fg-v .fg-r{display:inline-block;margin-left:.35em;font-weight:400}
+.fg:not(.sans-rep)[data-id="verbe-conjugue"] .fg-v .fg-r::before{content:"→";margin-right:.45em}
+.fg-pas .fg-chaine i.ct{display:inline-block}
+.fg-pas ol.pas{margin:0}.fg-pas .fg-chaine{text-align:center;margin:8px 0 2px;font-size:1.06em}
 /* essai sur la fiche 1 seulement (Augustin, 24/12/2026) : exemples et étiquettes dans la police manuscrite de la fiche imprimée */
 @font-face{font-family:"Playpen Sans";font-weight:100 800;font-display:swap;src:url(/polices/playpen-sans-58fbf15e11.woff2) format("woff2")}
 html:not(.dys) .fg[data-id="verbe-conjugue"] i.ct{font-family:"Playpen Sans",Inter,sans-serif;font-style:normal;font-size:.93em}
