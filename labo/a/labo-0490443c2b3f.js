@@ -64748,6 +64748,206 @@ Object.assign(window.CARTES_FC, {
     "indicatif passé composé"
    ],
    "Auxiliaire au <b>subjonctif</b> (<i>ait, soyons, aies</i>) + participe → subjonctif passé ; auxiliaire à l’indicatif (<i>a, sommes</i>) → passé composé."
+  ],
+  [
+   "Je suis heureux que tu <b>……</b> <span class=\"vb-inf\">(réussir · subjonctif passé)</span> ton examen.",
+   "aies réussi",
+   [
+    "aies réussi",
+    "as réussi",
+    "réussisses"
+   ],
+   "Le <b>subjonctif passé</b> = auxiliaire <i>avoir</i> ou <i>être</i> au subjonctif présent (<i>que j’aie, que je sois</i>) + participe passé. Il présente une action <b>terminée</b> par rapport au verbe principal (<i>Je suis content que tu aies réussi</i>)."
+  ],
+  [
+   "Il faut que vous <b>……</b> <span class=\"vb-inf\">(finir · subjonctif passé)</span> avant midi.",
+   "ayez fini",
+   [
+    "ayez fini",
+    "avez fini",
+    "aviez fini"
+   ],
+   "Le <b>subjonctif passé</b> = auxiliaire <i>avoir</i> ou <i>être</i> au subjonctif présent (<i>que j’aie, que je sois</i>) + participe passé. Il présente une action <b>terminée</b> par rapport au verbe principal (<i>Je suis content que tu aies réussi</i>)."
+  ],
+  [
+   "Je regrette qu’elle <b>……</b> <span class=\"vb-inf\">(partir · subjonctif passé)</span> si tôt.",
+   "soit partie",
+   [
+    "soit partie",
+    "est partie",
+    "soit parti"
+   ],
+   "Le <b>subjonctif passé</b> = auxiliaire <i>avoir</i> ou <i>être</i> au subjonctif présent (<i>que j’aie, que je sois</i>) + participe passé. Il présente une action <b>terminée</b> par rapport au verbe principal (<i>Je suis content que tu aies réussi</i>)."
+  ],
+  [
+   "Bien qu’ils <b>……</b> <span class=\"vb-inf\">(arriver · subjonctif passé)</span> en retard, ils ont été reçus.",
+   "soient arrivés",
+   [
+    "soient arrivés",
+    "sont arrivés",
+    "aient arrivé"
+   ],
+   "Le <b>subjonctif passé</b> = auxiliaire <i>avoir</i> ou <i>être</i> au subjonctif présent (<i>que j’aie, que je sois</i>) + participe passé. Il présente une action <b>terminée</b> par rapport au verbe principal (<i>Je suis content que tu aies réussi</i>)."
+  ],
+  [
+   "Je doute qu’il <b>……</b> <span class=\"vb-inf\">(comprendre · subjonctif passé)</span> la leçon.",
+   "ait compris",
+   [
+    "ait compris",
+    "a compris",
+    "aie compris"
+   ],
+   "Le <b>subjonctif passé</b> = auxiliaire <i>avoir</i> ou <i>être</i> au subjonctif présent (<i>que j’aie, que je sois</i>) + participe passé. Il présente une action <b>terminée</b> par rapport au verbe principal (<i>Je suis content que tu aies réussi</i>)."
+  ],
+  [
+   "Nous attendrons que vous <b>……</b> <span class=\"vb-inf\">(terminer · subjonctif passé)</span>.",
+   "ayez terminé",
+   [
+    "ayez terminé",
+    "avez terminé",
+    "ayiez terminé"
+   ],
+   "Le <b>subjonctif passé</b> = auxiliaire <i>avoir</i> ou <i>être</i> au subjonctif présent (<i>que j’aie, que je sois</i>) + participe passé. Il présente une action <b>terminée</b> par rapport au verbe principal (<i>Je suis content que tu aies réussi</i>)."
+  ],
+  [
+   "C’est dommage que nous <b>……</b> <span class=\"vb-inf\">(manquer · subjonctif passé)</span> le début.",
+   "ayons manqué",
+   [
+    "ayons manqué",
+    "avons manqué",
+    "ayions manqué"
+   ],
+   "Le <b>subjonctif passé</b> = auxiliaire <i>avoir</i> ou <i>être</i> au subjonctif présent (<i>que j’aie, que je sois</i>) + participe passé. Il présente une action <b>terminée</b> par rapport au verbe principal (<i>Je suis content que tu aies réussi</i>)."
+  ],
+  [
+   "Je ne crois pas qu’elles <b>……</b> <span class=\"vb-inf\">(venir · subjonctif passé)</span>.",
+   "soient venues",
+   [
+    "soient venues",
+    "sont venues",
+    "soient venus"
+   ],
+   "Le <b>subjonctif passé</b> = auxiliaire <i>avoir</i> ou <i>être</i> au subjonctif présent (<i>que j’aie, que je sois</i>) + participe passé. Il présente une action <b>terminée</b> par rapport au verbe principal (<i>Je suis content que tu aies réussi</i>)."
+  ],
+  [
+   "Il est possible qu’il <b>……</b> <span class=\"vb-inf\">(oublier · subjonctif passé)</span> ses clés.",
+   "ait oublié",
+   [
+    "ait oublié",
+    "a oublié",
+    "aie oublié"
+   ],
+   "Le <b>subjonctif passé</b> = auxiliaire <i>avoir</i> ou <i>être</i> au subjonctif présent (<i>que j’aie, que je sois</i>) + participe passé. Il présente une action <b>terminée</b> par rapport au verbe principal (<i>Je suis content que tu aies réussi</i>)."
+  ],
+  [
+   "Je suis surpris que tu <b>……</b> <span class=\"vb-inf\">(être · subjonctif passé)</span> malade.",
+   "aies été",
+   [
+    "aies été",
+    "as été",
+    "sois été"
+   ],
+   "Le <b>subjonctif passé</b> = auxiliaire <i>avoir</i> ou <i>être</i> au subjonctif présent (<i>que j’aie, que je sois</i>) + participe passé. Il présente une action <b>terminée</b> par rapport au verbe principal (<i>Je suis content que tu aies réussi</i>)."
+  ],
+  [
+   "Quelle forme est au subjonctif passé ?",
+   "que j’aie chanté",
+   [
+    "que j’aie chanté",
+    "que je chante",
+    "que j’ai chanté"
+   ],
+   "Le <b>subjonctif passé</b> = auxiliaire <i>avoir</i> ou <i>être</i> au subjonctif présent (<i>que j’aie, que je sois</i>) + participe passé. Il présente une action <b>terminée</b> par rapport au verbe principal (<i>Je suis content que tu aies réussi</i>)."
+  ],
+  [
+   "Quelle forme est au subjonctif passé ?",
+   "qu’il soit venu",
+   [
+    "qu’il soit venu",
+    "qu’il vienne",
+    "qu’il est venu"
+   ],
+   "Le <b>subjonctif passé</b> = auxiliaire <i>avoir</i> ou <i>être</i> au subjonctif présent (<i>que j’aie, que je sois</i>) + participe passé. Il présente une action <b>terminée</b> par rapport au verbe principal (<i>Je suis content que tu aies réussi</i>)."
+  ],
+  [
+   "Quelle forme est au subjonctif passé ?",
+   "que nous ayons lu",
+   [
+    "que nous ayons lu",
+    "que nous lisions",
+    "que nous avons lu"
+   ],
+   "Le <b>subjonctif passé</b> = auxiliaire <i>avoir</i> ou <i>être</i> au subjonctif présent (<i>que j’aie, que je sois</i>) + participe passé. Il présente une action <b>terminée</b> par rapport au verbe principal (<i>Je suis content que tu aies réussi</i>)."
+  ],
+  [
+   "Dans <i>Je suis content que tu sois venu.</i>, l’action de venir est…",
+   "terminée",
+   [
+    "terminée",
+    "en cours",
+    "à venir"
+   ],
+   "Le <b>subjonctif passé</b> = auxiliaire <i>avoir</i> ou <i>être</i> au subjonctif présent (<i>que j’aie, que je sois</i>) + participe passé. Il présente une action <b>terminée</b> par rapport au verbe principal (<i>Je suis content que tu aies réussi</i>)."
+  ],
+  [
+   "Dans <i>Je veux que tu viennes.</i>, le verbe <i>viennes</i> est au…",
+   "subjonctif présent",
+   [
+    "subjonctif présent",
+    "subjonctif passé",
+    "indicatif présent"
+   ],
+   "Le <b>subjonctif passé</b> = auxiliaire <i>avoir</i> ou <i>être</i> au subjonctif présent (<i>que j’aie, que je sois</i>) + participe passé. Il présente une action <b>terminée</b> par rapport au verbe principal (<i>Je suis content que tu aies réussi</i>)."
+  ],
+  [
+   "Quel auxiliaire au subjonctif est mal écrit ?",
+   "que nous ayions",
+   [
+    "que nous ayions",
+    "que nous ayons",
+    "qu’ils aient"
+   ],
+   "Le <b>subjonctif passé</b> = auxiliaire <i>avoir</i> ou <i>être</i> au subjonctif présent (<i>que j’aie, que je sois</i>) + participe passé. Il présente une action <b>terminée</b> par rapport au verbe principal (<i>Je suis content que tu aies réussi</i>)."
+  ],
+  [
+   "Quel est le subjonctif passé de <i>partir</i> à la 1<sup>re</sup> personne du pluriel ?",
+   "que nous soyons partis",
+   [
+    "que nous soyons partis",
+    "que nous ayons parti",
+    "que nous sommes partis"
+   ],
+   "Le <b>subjonctif passé</b> = auxiliaire <i>avoir</i> ou <i>être</i> au subjonctif présent (<i>que j’aie, que je sois</i>) + participe passé. Il présente une action <b>terminée</b> par rapport au verbe principal (<i>Je suis content que tu aies réussi</i>)."
+  ],
+  [
+   "Quel est le subjonctif passé de <i>finir</i> à la 3<sup>e</sup> personne du singulier ?",
+   "qu’il ait fini",
+   [
+    "qu’il ait fini",
+    "qu’il a fini",
+    "qu’il finisse"
+   ],
+   "Le <b>subjonctif passé</b> = auxiliaire <i>avoir</i> ou <i>être</i> au subjonctif présent (<i>que j’aie, que je sois</i>) + participe passé. Il présente une action <b>terminée</b> par rapport au verbe principal (<i>Je suis content que tu aies réussi</i>)."
+  ],
+  [
+   "Quel est le subjonctif passé de <i>voir</i> à la 2<sup>e</sup> personne du pluriel ?",
+   "que vous ayez vu",
+   [
+    "que vous ayez vu",
+    "que vous avez vu",
+    "que vous voyiez"
+   ],
+   "Le <b>subjonctif passé</b> = auxiliaire <i>avoir</i> ou <i>être</i> au subjonctif présent (<i>que j’aie, que je sois</i>) + participe passé. Il présente une action <b>terminée</b> par rapport au verbe principal (<i>Je suis content que tu aies réussi</i>)."
+  ],
+  [
+   "Quel est le subjonctif passé de <i>arriver</i> à la 3<sup>e</sup> personne du pluriel (sujet féminin) ?",
+   "qu’elles soient arrivées",
+   [
+    "qu’elles soient arrivées",
+    "qu’elles aient arrivé",
+    "qu’elles sont arrivées"
+   ],
+   "Le <b>subjonctif passé</b> = auxiliaire <i>avoir</i> ou <i>être</i> au subjonctif présent (<i>que j’aie, que je sois</i>) + participe passé. Il présente une action <b>terminée</b> par rapport au verbe principal (<i>Je suis content que tu aies réussi</i>)."
   ]
  ],
  "ceint:conjugaison-3-jaune": [
@@ -65292,6 +65492,206 @@ Object.assign(window.CARTES_FC, {
     "poursuivut"
    ],
    "Ces verbes <b>irréguliers</b> ont des formes à apprendre : <i>il tait, vous traduisez, ils résolurent, que tu résolves, je vaincs, nous vainquons, il mourut, ils conquirent, tu mouds, elle acquerra, il bout, je crains</i>."
+  ],
+  [
+   "Nous <b>……</b> <span class=\"vb-inf\">(résoudre · présent)</span> le problème.",
+   "résolvons",
+   [
+    "résolvons",
+    "résoudons",
+    "résoulons"
+   ],
+   "Ces verbes ont des formes <b>irrégulières</b> à connaitre par cœur : <i>il assied / il assoit, nous résolvons, il croît, ils cueillent, je cueillerai, il hait, nous haïssons, il faillit, il naquit, elle vêtit, ils plaisent, nous peignons, il joint, nous joignons</i>."
+  ],
+  [
+   "Je <b>……</b> <span class=\"vb-inf\">(cueillir · futur)</span> des fraises.",
+   "cueillerai",
+   [
+    "cueillerai",
+    "cueillirai",
+    "cueillrai"
+   ],
+   "Ces verbes ont des formes <b>irrégulières</b> à connaitre par cœur : <i>il assied / il assoit, nous résolvons, il croît, ils cueillent, je cueillerai, il hait, nous haïssons, il faillit, il naquit, elle vêtit, ils plaisent, nous peignons, il joint, nous joignons</i>."
+  ],
+  [
+   "Ils <b>……</b> <span class=\"vb-inf\">(cueillir · présent)</span> des pommes.",
+   "cueillent",
+   [
+    "cueillent",
+    "cueillissent",
+    "cueillisent"
+   ],
+   "Ces verbes ont des formes <b>irrégulières</b> à connaitre par cœur : <i>il assied / il assoit, nous résolvons, il croît, ils cueillent, je cueillerai, il hait, nous haïssons, il faillit, il naquit, elle vêtit, ils plaisent, nous peignons, il joint, nous joignons</i>."
+  ],
+  [
+   "Il <b>……</b> <span class=\"vb-inf\">(haïr · présent)</span> le mensonge.",
+   "hait",
+   [
+    "hait",
+    "haït",
+    "haie"
+   ],
+   "Ces verbes ont des formes <b>irrégulières</b> à connaitre par cœur : <i>il assied / il assoit, nous résolvons, il croît, ils cueillent, je cueillerai, il hait, nous haïssons, il faillit, il naquit, elle vêtit, ils plaisent, nous peignons, il joint, nous joignons</i>."
+  ],
+  [
+   "Nous <b>……</b> <span class=\"vb-inf\">(haïr · présent)</span> l’injustice.",
+   "haïssons",
+   [
+    "haïssons",
+    "haïons",
+    "hayons"
+   ],
+   "Ces verbes ont des formes <b>irrégulières</b> à connaitre par cœur : <i>il assied / il assoit, nous résolvons, il croît, ils cueillent, je cueillerai, il hait, nous haïssons, il faillit, il naquit, elle vêtit, ils plaisent, nous peignons, il joint, nous joignons</i>."
+  ],
+  [
+   "Victor Hugo <b>……</b> <span class=\"vb-inf\">(naitre · passé simple)</span> en 1802.",
+   "naquit",
+   [
+    "naquit",
+    "naissa",
+    "naquis"
+   ],
+   "Ces verbes ont des formes <b>irrégulières</b> à connaitre par cœur : <i>il assied / il assoit, nous résolvons, il croît, ils cueillent, je cueillerai, il hait, nous haïssons, il faillit, il naquit, elle vêtit, ils plaisent, nous peignons, il joint, nous joignons</i>."
+  ],
+  [
+   "Il <b>……</b> <span class=\"vb-inf\">(faillir · passé simple)</span> tomber.",
+   "faillit",
+   [
+    "faillit",
+    "faillut",
+    "faillat"
+   ],
+   "Ces verbes ont des formes <b>irrégulières</b> à connaitre par cœur : <i>il assied / il assoit, nous résolvons, il croît, ils cueillent, je cueillerai, il hait, nous haïssons, il faillit, il naquit, elle vêtit, ils plaisent, nous peignons, il joint, nous joignons</i>."
+  ],
+  [
+   "Nous <b>……</b> <span class=\"vb-inf\">(peindre · présent)</span> la clôture.",
+   "peignons",
+   [
+    "peignons",
+    "peindons",
+    "peinons"
+   ],
+   "Ces verbes ont des formes <b>irrégulières</b> à connaitre par cœur : <i>il assied / il assoit, nous résolvons, il croît, ils cueillent, je cueillerai, il hait, nous haïssons, il faillit, il naquit, elle vêtit, ils plaisent, nous peignons, il joint, nous joignons</i>."
+  ],
+  [
+   "Vous <b>……</b> <span class=\"vb-inf\">(joindre · présent)</span> les mains.",
+   "joignez",
+   [
+    "joignez",
+    "joindez",
+    "joinez"
+   ],
+   "Ces verbes ont des formes <b>irrégulières</b> à connaitre par cœur : <i>il assied / il assoit, nous résolvons, il croît, ils cueillent, je cueillerai, il hait, nous haïssons, il faillit, il naquit, elle vêtit, ils plaisent, nous peignons, il joint, nous joignons</i>."
+  ],
+  [
+   "Ils <b>……</b> <span class=\"vb-inf\">(conclure · passé simple)</span> un accord.",
+   "conclurent",
+   [
+    "conclurent",
+    "conclurèrent",
+    "conclurirent"
+   ],
+   "Ces verbes ont des formes <b>irrégulières</b> à connaitre par cœur : <i>il assied / il assoit, nous résolvons, il croît, ils cueillent, je cueillerai, il hait, nous haïssons, il faillit, il naquit, elle vêtit, ils plaisent, nous peignons, il joint, nous joignons</i>."
+  ],
+  [
+   "Tu <b>……</b> <span class=\"vb-inf\">(distraire · présent)</span> tes camarades.",
+   "distrais",
+   [
+    "distrais",
+    "distrayes",
+    "distraies"
+   ],
+   "Ces verbes ont des formes <b>irrégulières</b> à connaitre par cœur : <i>il assied / il assoit, nous résolvons, il croît, ils cueillent, je cueillerai, il hait, nous haïssons, il faillit, il naquit, elle vêtit, ils plaisent, nous peignons, il joint, nous joignons</i>."
+  ],
+  [
+   "Il faut que nous <b>……</b> <span class=\"vb-inf\">(croire · subjonctif présent)</span> en nous.",
+   "croyions",
+   [
+    "croyions",
+    "croyons",
+    "croions"
+   ],
+   "Ces verbes ont des formes <b>irrégulières</b> à connaitre par cœur : <i>il assied / il assoit, nous résolvons, il croît, ils cueillent, je cueillerai, il hait, nous haïssons, il faillit, il naquit, elle vêtit, ils plaisent, nous peignons, il joint, nous joignons</i>."
+  ],
+  [
+   "Elle <b>……</b> <span class=\"vb-inf\">(s’assoir · présent)</span> sur le banc.",
+   "s’assied",
+   [
+    "s’assied",
+    "s’asseoit",
+    "s’assiet"
+   ],
+   "Ces verbes ont des formes <b>irrégulières</b> à connaitre par cœur : <i>il assied / il assoit, nous résolvons, il croît, ils cueillent, je cueillerai, il hait, nous haïssons, il faillit, il naquit, elle vêtit, ils plaisent, nous peignons, il joint, nous joignons</i>."
+  ],
+  [
+   "Il <b>……</b> <span class=\"vb-inf\">(pourvoir · passé simple)</span> à tous les besoins.",
+   "pourvut",
+   [
+    "pourvut",
+    "pourvit",
+    "pourvoya"
+   ],
+   "Ces verbes ont des formes <b>irrégulières</b> à connaitre par cœur : <i>il assied / il assoit, nous résolvons, il croît, ils cueillent, je cueillerai, il hait, nous haïssons, il faillit, il naquit, elle vêtit, ils plaisent, nous peignons, il joint, nous joignons</i>."
+  ],
+  [
+   "Quelle forme du verbe <i>s’assoir</i> est correcte ?",
+   "il s’assoit",
+   [
+    "il s’assoit",
+    "il s’asseoit",
+    "il s’assit-il"
+   ],
+   "Ces verbes ont des formes <b>irrégulières</b> à connaitre par cœur : <i>il assied / il assoit, nous résolvons, il croît, ils cueillent, je cueillerai, il hait, nous haïssons, il faillit, il naquit, elle vêtit, ils plaisent, nous peignons, il joint, nous joignons</i>."
+  ],
+  [
+   "Quel est le participe passé de <i>résoudre</i> ?",
+   "résolu",
+   [
+    "résolu",
+    "résout",
+    "résoudu"
+   ],
+   "Ces verbes ont des formes <b>irrégulières</b> à connaitre par cœur : <i>il assied / il assoit, nous résolvons, il croît, ils cueillent, je cueillerai, il hait, nous haïssons, il faillit, il naquit, elle vêtit, ils plaisent, nous peignons, il joint, nous joignons</i>."
+  ],
+  [
+   "Quel est le participe passé de <i>clore</i> ?",
+   "clos",
+   [
+    "clos",
+    "cloré",
+    "clot"
+   ],
+   "Ces verbes ont des formes <b>irrégulières</b> à connaitre par cœur : <i>il assied / il assoit, nous résolvons, il croît, ils cueillent, je cueillerai, il hait, nous haïssons, il faillit, il naquit, elle vêtit, ils plaisent, nous peignons, il joint, nous joignons</i>."
+  ],
+  [
+   "Quelle forme du verbe <i>mouvoir</i> au présent est correcte ?",
+   "nous mouvons",
+   [
+    "nous mouvons",
+    "nous meuvons",
+    "nous mouvrons"
+   ],
+   "Ces verbes ont des formes <b>irrégulières</b> à connaitre par cœur : <i>il assied / il assoit, nous résolvons, il croît, ils cueillent, je cueillerai, il hait, nous haïssons, il faillit, il naquit, elle vêtit, ils plaisent, nous peignons, il joint, nous joignons</i>."
+  ],
+  [
+   "Quel est le futur de <i>acquérir</i> à la 1<sup>re</sup> personne du singulier ?",
+   "j’acquerrai",
+   [
+    "j’acquerrai",
+    "j’acquérirai",
+    "j’acquièrerai"
+   ],
+   "Ces verbes ont des formes <b>irrégulières</b> à connaitre par cœur : <i>il assied / il assoit, nous résolvons, il croît, ils cueillent, je cueillerai, il hait, nous haïssons, il faillit, il naquit, elle vêtit, ils plaisent, nous peignons, il joint, nous joignons</i>."
+  ],
+  [
+   "Quel est le passé simple de <i>vivre</i> à la 3<sup>e</sup> personne du singulier ?",
+   "il vécut",
+   [
+    "il vécut",
+    "il vivit",
+    "il vivat"
+   ],
+   "Ces verbes ont des formes <b>irrégulières</b> à connaitre par cœur : <i>il assied / il assoit, nous résolvons, il croît, ils cueillent, je cueillerai, il hait, nous haïssons, il faillit, il naquit, elle vêtit, ils plaisent, nous peignons, il joint, nous joignons</i>."
   ]
  ],
  "ceint:conjugaison-3-orange": [
@@ -66126,6 +66526,206 @@ Object.assign(window.CARTES_FC, {
     "Il affirmait qu’il comprendra tout."
    ],
    "Quand le verbe principal passe au <b>passé</b>, le présent de la subordonnée devient <b>imparfait</b>, le passé composé devient <b>plus-que-parfait</b> et le futur devient <b>conditionnel présent</b> (futur dans le passé)."
+  ],
+  [
+   "<i>Je savais qu’elle <b>……</b> malade. (être, en même temps)</i>",
+   "était",
+   [
+    "était",
+    "serait",
+    "sera"
+   ],
+   "Si le verbe principal est au <b>présent</b> ou au <b>futur</b>, la subordonnée garde le temps de la situation. S’il est au <b>passé</b> : simultanéité → <b>imparfait</b> ; antériorité → <b>plus-que-parfait</b> ; postériorité → <b>conditionnel présent</b>."
+  ],
+  [
+   "<i>Il croyait que nous <b>……</b>. (partir, avant)</i>",
+   "étions partis",
+   [
+    "étions partis",
+    "sommes partis",
+    "partirons"
+   ],
+   "Si le verbe principal est au <b>présent</b> ou au <b>futur</b>, la subordonnée garde le temps de la situation. S’il est au <b>passé</b> : simultanéité → <b>imparfait</b> ; antériorité → <b>plus-que-parfait</b> ; postériorité → <b>conditionnel présent</b>."
+  ],
+  [
+   "<i>Nous pensions qu’il <b>……</b> le lendemain. (venir, après)</i>",
+   "viendrait",
+   [
+    "viendrait",
+    "vienne",
+    "est venu"
+   ],
+   "Si le verbe principal est au <b>présent</b> ou au <b>futur</b>, la subordonnée garde le temps de la situation. S’il est au <b>passé</b> : simultanéité → <b>imparfait</b> ; antériorité → <b>plus-que-parfait</b> ; postériorité → <b>conditionnel présent</b>."
+  ],
+  [
+   "<i>Elle a dit qu’elle <b>……</b> faim. (avoir, en même temps)</i>",
+   "avait",
+   [
+    "avait",
+    "aurait",
+    "aura"
+   ],
+   "Si le verbe principal est au <b>présent</b> ou au <b>futur</b>, la subordonnée garde le temps de la situation. S’il est au <b>passé</b> : simultanéité → <b>imparfait</b> ; antériorité → <b>plus-que-parfait</b> ; postériorité → <b>conditionnel présent</b>."
+  ],
+  [
+   "<i>Tu affirmais que tu <b>……</b> la clé. (perdre, avant)</i>",
+   "avais perdu",
+   [
+    "avais perdu",
+    "perdrais",
+    "perdras"
+   ],
+   "Si le verbe principal est au <b>présent</b> ou au <b>futur</b>, la subordonnée garde le temps de la situation. S’il est au <b>passé</b> : simultanéité → <b>imparfait</b> ; antériorité → <b>plus-que-parfait</b> ; postériorité → <b>conditionnel présent</b>."
+  ],
+  [
+   "<i>On m’a annoncé que le train <b>……</b> en retard. (arriver, après)</i>",
+   "arriverait",
+   [
+    "arriverait",
+    "arriva",
+    "est arrivé"
+   ],
+   "Si le verbe principal est au <b>présent</b> ou au <b>futur</b>, la subordonnée garde le temps de la situation. S’il est au <b>passé</b> : simultanéité → <b>imparfait</b> ; antériorité → <b>plus-que-parfait</b> ; postériorité → <b>conditionnel présent</b>."
+  ],
+  [
+   "<i>J’ignorais que tu <b>……</b> le piano. (jouer, en même temps)</i>",
+   "jouais",
+   [
+    "jouais",
+    "jouerais",
+    "joueras"
+   ],
+   "Si le verbe principal est au <b>présent</b> ou au <b>futur</b>, la subordonnée garde le temps de la situation. S’il est au <b>passé</b> : simultanéité → <b>imparfait</b> ; antériorité → <b>plus-que-parfait</b> ; postériorité → <b>conditionnel présent</b>."
+  ],
+  [
+   "<i>Ils ont compris qu’ils <b>……</b> une erreur. (faire, avant)</i>",
+   "avaient fait",
+   [
+    "avaient fait",
+    "feraient",
+    "feront"
+   ],
+   "Si le verbe principal est au <b>présent</b> ou au <b>futur</b>, la subordonnée garde le temps de la situation. S’il est au <b>passé</b> : simultanéité → <b>imparfait</b> ; antériorité → <b>plus-que-parfait</b> ; postériorité → <b>conditionnel présent</b>."
+  ],
+  [
+   "<i>Je pensais que vous <b>……</b> plus tard. (rentrer, après)</i>",
+   "rentreriez",
+   [
+    "rentreriez",
+    "rentrez",
+    "êtes rentrés"
+   ],
+   "Si le verbe principal est au <b>présent</b> ou au <b>futur</b>, la subordonnée garde le temps de la situation. S’il est au <b>passé</b> : simultanéité → <b>imparfait</b> ; antériorité → <b>plus-que-parfait</b> ; postériorité → <b>conditionnel présent</b>."
+  ],
+  [
+   "<i>Il expliqua que la tempête <b>……</b> des arbres. (arracher, avant)</i>",
+   "avait arraché",
+   [
+    "avait arraché",
+    "a arraché",
+    "arrachera"
+   ],
+   "Si le verbe principal est au <b>présent</b> ou au <b>futur</b>, la subordonnée garde le temps de la situation. S’il est au <b>passé</b> : simultanéité → <b>imparfait</b> ; antériorité → <b>plus-que-parfait</b> ; postériorité → <b>conditionnel présent</b>."
+  ],
+  [
+   "Réécris au passé : <i>Je sais qu’il ment.</i>",
+   "Je savais qu’il mentait.",
+   [
+    "Je savais qu’il mentait.",
+    "Je savais qu’il ment.",
+    "Je savais qu’il mentira."
+   ],
+   "Si le verbe principal est au <b>présent</b> ou au <b>futur</b>, la subordonnée garde le temps de la situation. S’il est au <b>passé</b> : simultanéité → <b>imparfait</b> ; antériorité → <b>plus-que-parfait</b> ; postériorité → <b>conditionnel présent</b>."
+  ],
+  [
+   "Réécris au passé : <i>Elle dit qu’elle a gagné.</i>",
+   "Elle disait qu’elle avait gagné.",
+   [
+    "Elle disait qu’elle avait gagné.",
+    "Elle disait qu’elle a gagné.",
+    "Elle disait qu’elle gagnera."
+   ],
+   "Si le verbe principal est au <b>présent</b> ou au <b>futur</b>, la subordonnée garde le temps de la situation. S’il est au <b>passé</b> : simultanéité → <b>imparfait</b> ; antériorité → <b>plus-que-parfait</b> ; postériorité → <b>conditionnel présent</b>."
+  ],
+  [
+   "Réécris au passé : <i>Ils pensent qu’il fera beau.</i>",
+   "Ils pensaient qu’il ferait beau.",
+   [
+    "Ils pensaient qu’il ferait beau.",
+    "Ils pensaient qu’il fasse beau.",
+    "Ils pensaient qu’il fait beau."
+   ],
+   "Si le verbe principal est au <b>présent</b> ou au <b>futur</b>, la subordonnée garde le temps de la situation. S’il est au <b>passé</b> : simultanéité → <b>imparfait</b> ; antériorité → <b>plus-que-parfait</b> ; postériorité → <b>conditionnel présent</b>."
+  ],
+  [
+   "Réécris au passé : <i>Tu crois qu’elle a compris.</i>",
+   "Tu croyais qu’elle avait compris.",
+   [
+    "Tu croyais qu’elle avait compris.",
+    "Tu croyais qu’elle a compris.",
+    "Tu croyais qu’elle comprendra."
+   ],
+   "Si le verbe principal est au <b>présent</b> ou au <b>futur</b>, la subordonnée garde le temps de la situation. S’il est au <b>passé</b> : simultanéité → <b>imparfait</b> ; antériorité → <b>plus-que-parfait</b> ; postériorité → <b>conditionnel présent</b>."
+  ],
+  [
+   "Réécris au passé : <i>Je vois que tu travailles.</i>",
+   "Je voyais que tu travaillais.",
+   [
+    "Je voyais que tu travaillais.",
+    "Je voyais que tu travailles.",
+    "Je voyais que tu travailleras."
+   ],
+   "Si le verbe principal est au <b>présent</b> ou au <b>futur</b>, la subordonnée garde le temps de la situation. S’il est au <b>passé</b> : simultanéité → <b>imparfait</b> ; antériorité → <b>plus-que-parfait</b> ; postériorité → <b>conditionnel présent</b>."
+  ],
+  [
+   "Réécris au passé : <i>Nous espérons qu’il guérira.</i>",
+   "Nous espérions qu’il guérirait.",
+   [
+    "Nous espérions qu’il guérirait.",
+    "Nous espérions qu’il guérisse.",
+    "Nous espérions qu’il guérit."
+   ],
+   "Si le verbe principal est au <b>présent</b> ou au <b>futur</b>, la subordonnée garde le temps de la situation. S’il est au <b>passé</b> : simultanéité → <b>imparfait</b> ; antériorité → <b>plus-que-parfait</b> ; postériorité → <b>conditionnel présent</b>."
+  ],
+  [
+   "Réécris au passé : <i>Il annonce qu’il a démissionné.</i>",
+   "Il annonçait qu’il avait démissionné.",
+   [
+    "Il annonçait qu’il avait démissionné.",
+    "Il annonçait qu’il a démissionné.",
+    "Il annonçait qu’il démissionnera."
+   ],
+   "Si le verbe principal est au <b>présent</b> ou au <b>futur</b>, la subordonnée garde le temps de la situation. S’il est au <b>passé</b> : simultanéité → <b>imparfait</b> ; antériorité → <b>plus-que-parfait</b> ; postériorité → <b>conditionnel présent</b>."
+  ],
+  [
+   "Réécris au passé : <i>Elle sait que nous l’attendons.</i>",
+   "Elle savait que nous l’attendions.",
+   [
+    "Elle savait que nous l’attendions.",
+    "Elle savait que nous l’attendons.",
+    "Elle savait que nous l’attendrons."
+   ],
+   "Si le verbe principal est au <b>présent</b> ou au <b>futur</b>, la subordonnée garde le temps de la situation. S’il est au <b>passé</b> : simultanéité → <b>imparfait</b> ; antériorité → <b>plus-que-parfait</b> ; postériorité → <b>conditionnel présent</b>."
+  ],
+  [
+   "Réécris au passé : <i>Je suis sûr qu’il réussira.</i>",
+   "J’étais sûr qu’il réussirait.",
+   [
+    "J’étais sûr qu’il réussirait.",
+    "J’étais sûr qu’il réussisse.",
+    "J’étais sûr qu’il réussit."
+   ],
+   "Si le verbe principal est au <b>présent</b> ou au <b>futur</b>, la subordonnée garde le temps de la situation. S’il est au <b>passé</b> : simultanéité → <b>imparfait</b> ; antériorité → <b>plus-que-parfait</b> ; postériorité → <b>conditionnel présent</b>."
+  ],
+  [
+   "Réécris au passé : <i>On raconte que le château a brulé.</i>",
+   "On racontait que le château avait brulé.",
+   [
+    "On racontait que le château avait brulé.",
+    "On racontait que le château a brulé.",
+    "On racontait que le château brulera."
+   ],
+   "Si le verbe principal est au <b>présent</b> ou au <b>futur</b>, la subordonnée garde le temps de la situation. S’il est au <b>passé</b> : simultanéité → <b>imparfait</b> ; antériorité → <b>plus-que-parfait</b> ; postériorité → <b>conditionnel présent</b>."
   ]
  ],
  "ceint:conjugaison-4-blanche": [
@@ -95680,6 +96280,206 @@ Object.assign(window.CARTES_FC, {
     "soin"
    ],
    "L’<b>étymologie</b> est l’origine d’un mot. Beaucoup de mots savants viennent du <b>grec</b> ou du <b>latin</b> : <i>hippos</i> (cheval), <i>chronos</i> (temps), <i>aqua</i> (eau). Attention : <i>pédestre</i> (lat. <i>pes</i>, pied) et <i>pédiatre</i> (gr. <i>pais</i>, enfant) n’ont pas la même racine."
+  ],
+  [
+   "<i>salaire</i> vient du latin <i>sal</i>, qui veut dire…",
+   "sel",
+   [
+    "sel",
+    "salle",
+    "sale"
+   ],
+   "L’<b>étymologie</b> étudie l’origine des mots. La plupart des mots français viennent du <b>latin</b> ; les mots savants sont souvent formés sur le <b>grec</b> ; d’autres sont empruntés à d’autres langues. Connaitre l’origine aide à comprendre le sens et l’orthographe."
+  ],
+  [
+   "<i>candidat</i> vient du latin <i>candidus</i>, qui veut dire…",
+   "blanc",
+   [
+    "blanc",
+    "honnête",
+    "élu"
+   ],
+   "L’<b>étymologie</b> étudie l’origine des mots. La plupart des mots français viennent du <b>latin</b> ; les mots savants sont souvent formés sur le <b>grec</b> ; d’autres sont empruntés à d’autres langues. Connaitre l’origine aide à comprendre le sens et l’orthographe."
+  ],
+  [
+   "<i>bibliothèque</i> vient du grec <i>biblion</i>, qui veut dire…",
+   "livre",
+   [
+    "livre",
+    "bible",
+    "étagère"
+   ],
+   "L’<b>étymologie</b> étudie l’origine des mots. La plupart des mots français viennent du <b>latin</b> ; les mots savants sont souvent formés sur le <b>grec</b> ; d’autres sont empruntés à d’autres langues. Connaitre l’origine aide à comprendre le sens et l’orthographe."
+  ],
+  [
+   "<i>calcul</i> vient du latin <i>calculus</i>, qui veut dire…",
+   "petit caillou",
+   [
+    "petit caillou",
+    "nombre",
+    "boulier"
+   ],
+   "L’<b>étymologie</b> étudie l’origine des mots. La plupart des mots français viennent du <b>latin</b> ; les mots savants sont souvent formés sur le <b>grec</b> ; d’autres sont empruntés à d’autres langues. Connaitre l’origine aide à comprendre le sens et l’orthographe."
+  ],
+  [
+   "<i>école</i> vient du grec <i>skholê</i>, qui veut dire…",
+   "loisir",
+   [
+    "loisir",
+    "travail",
+    "maitre"
+   ],
+   "L’<b>étymologie</b> étudie l’origine des mots. La plupart des mots français viennent du <b>latin</b> ; les mots savants sont souvent formés sur le <b>grec</b> ; d’autres sont empruntés à d’autres langues. Connaitre l’origine aide à comprendre le sens et l’orthographe."
+  ],
+  [
+   "<i>travail</i> vient du latin <i>tripalium</i>, qui désignait…",
+   "un instrument de torture",
+   [
+    "un instrument de torture",
+    "un outil de jardin",
+    "un métier à tisser"
+   ],
+   "L’<b>étymologie</b> étudie l’origine des mots. La plupart des mots français viennent du <b>latin</b> ; les mots savants sont souvent formés sur le <b>grec</b> ; d’autres sont empruntés à d’autres langues. Connaitre l’origine aide à comprendre le sens et l’orthographe."
+  ],
+  [
+   "<i>alphabet</i> vient des deux premières lettres grecques…",
+   "alpha et bêta",
+   [
+    "alpha et bêta",
+    "alpha et oméga",
+    "a et b latins"
+   ],
+   "L’<b>étymologie</b> étudie l’origine des mots. La plupart des mots français viennent du <b>latin</b> ; les mots savants sont souvent formés sur le <b>grec</b> ; d’autres sont empruntés à d’autres langues. Connaitre l’origine aide à comprendre le sens et l’orthographe."
+  ],
+  [
+   "<i>pupille</i> vient du latin <i>pupilla</i>, qui veut dire…",
+   "petite fille, poupée",
+   [
+    "petite fille, poupée",
+    "œil",
+    "élève"
+   ],
+   "L’<b>étymologie</b> étudie l’origine des mots. La plupart des mots français viennent du <b>latin</b> ; les mots savants sont souvent formés sur le <b>grec</b> ; d’autres sont empruntés à d’autres langues. Connaitre l’origine aide à comprendre le sens et l’orthographe."
+  ],
+  [
+   "<i>muscle</i> vient du latin <i>musculus</i>, qui veut dire…",
+   "petite souris",
+   [
+    "petite souris",
+    "force",
+    "bras"
+   ],
+   "L’<b>étymologie</b> étudie l’origine des mots. La plupart des mots français viennent du <b>latin</b> ; les mots savants sont souvent formés sur le <b>grec</b> ; d’autres sont empruntés à d’autres langues. Connaitre l’origine aide à comprendre le sens et l’orthographe."
+  ],
+  [
+   "<i>cimetière</i> vient du grec <i>koimêtêrion</i>, qui veut dire…",
+   "dortoir",
+   [
+    "dortoir",
+    "tombeau",
+    "jardin"
+   ],
+   "L’<b>étymologie</b> étudie l’origine des mots. La plupart des mots français viennent du <b>latin</b> ; les mots savants sont souvent formés sur le <b>grec</b> ; d’autres sont empruntés à d’autres langues. Connaitre l’origine aide à comprendre le sens et l’orthographe."
+  ],
+  [
+   "<i>compagnon</i> vient du latin <i>cum</i> + <i>panis</i>, c’est-à-dire…",
+   "celui qui partage le pain",
+   [
+    "celui qui partage le pain",
+    "celui qui marche avec",
+    "celui qui travaille"
+   ],
+   "L’<b>étymologie</b> étudie l’origine des mots. La plupart des mots français viennent du <b>latin</b> ; les mots savants sont souvent formés sur le <b>grec</b> ; d’autres sont empruntés à d’autres langues. Connaitre l’origine aide à comprendre le sens et l’orthographe."
+  ],
+  [
+   "<i>dinosaure</i> vient du grec <i>deinos</i> + <i>sauros</i>, c’est-à-dire…",
+   "terrible lézard",
+   [
+    "terrible lézard",
+    "grand animal",
+    "ancien reptile"
+   ],
+   "L’<b>étymologie</b> étudie l’origine des mots. La plupart des mots français viennent du <b>latin</b> ; les mots savants sont souvent formés sur le <b>grec</b> ; d’autres sont empruntés à d’autres langues. Connaitre l’origine aide à comprendre le sens et l’orthographe."
+  ],
+  [
+   "Quel mot vient du latin <i>mater</i> (mère) ?",
+   "maternel",
+   [
+    "maternel",
+    "mathématiques",
+    "matin"
+   ],
+   "L’<b>étymologie</b> étudie l’origine des mots. La plupart des mots français viennent du <b>latin</b> ; les mots savants sont souvent formés sur le <b>grec</b> ; d’autres sont empruntés à d’autres langues. Connaitre l’origine aide à comprendre le sens et l’orthographe."
+  ],
+  [
+   "Quel mot vient du latin <i>pater</i> (père) ?",
+   "paternel",
+   [
+    "paternel",
+    "pâtisserie",
+    "patiner"
+   ],
+   "L’<b>étymologie</b> étudie l’origine des mots. La plupart des mots français viennent du <b>latin</b> ; les mots savants sont souvent formés sur le <b>grec</b> ; d’autres sont empruntés à d’autres langues. Connaitre l’origine aide à comprendre le sens et l’orthographe."
+  ],
+  [
+   "Quel mot vient du grec <i>hippos</i> (cheval) ?",
+   "hippopotame",
+   [
+    "hippopotame",
+    "hypothèse",
+    "hippie"
+   ],
+   "L’<b>étymologie</b> étudie l’origine des mots. La plupart des mots français viennent du <b>latin</b> ; les mots savants sont souvent formés sur le <b>grec</b> ; d’autres sont empruntés à d’autres langues. Connaitre l’origine aide à comprendre le sens et l’orthographe."
+  ],
+  [
+   "Quel mot vient du latin <i>caput</i> (tête) ?",
+   "capitale",
+   [
+    "capitale",
+    "capturer",
+    "capable"
+   ],
+   "L’<b>étymologie</b> étudie l’origine des mots. La plupart des mots français viennent du <b>latin</b> ; les mots savants sont souvent formés sur le <b>grec</b> ; d’autres sont empruntés à d’autres langues. Connaitre l’origine aide à comprendre le sens et l’orthographe."
+  ],
+  [
+   "Quel mot vient du latin <i>mare</i> (mer) ?",
+   "maritime",
+   [
+    "maritime",
+    "mariage",
+    "marmite"
+   ],
+   "L’<b>étymologie</b> étudie l’origine des mots. La plupart des mots français viennent du <b>latin</b> ; les mots savants sont souvent formés sur le <b>grec</b> ; d’autres sont empruntés à d’autres langues. Connaitre l’origine aide à comprendre le sens et l’orthographe."
+  ],
+  [
+   "Quel mot vient du grec <i>phôs, phôtos</i> (lumière) ?",
+   "photographie",
+   [
+    "photographie",
+    "phoque",
+    "phrase"
+   ],
+   "L’<b>étymologie</b> étudie l’origine des mots. La plupart des mots français viennent du <b>latin</b> ; les mots savants sont souvent formés sur le <b>grec</b> ; d’autres sont empruntés à d’autres langues. Connaitre l’origine aide à comprendre le sens et l’orthographe."
+  ],
+  [
+   "Quel mot vient du latin <i>rex, regis</i> (roi) ?",
+   "régner",
+   [
+    "régner",
+    "regarder",
+    "récolte"
+   ],
+   "L’<b>étymologie</b> étudie l’origine des mots. La plupart des mots français viennent du <b>latin</b> ; les mots savants sont souvent formés sur le <b>grec</b> ; d’autres sont empruntés à d’autres langues. Connaitre l’origine aide à comprendre le sens et l’orthographe."
+  ],
+  [
+   "Quel mot vient du latin <i>dens, dentis</i> (dent) ?",
+   "dentiste",
+   [
+    "dentiste",
+    "dense",
+    "danse"
+   ],
+   "L’<b>étymologie</b> étudie l’origine des mots. La plupart des mots français viennent du <b>latin</b> ; les mots savants sont souvent formés sur le <b>grec</b> ; d’autres sont empruntés à d’autres langues. Connaitre l’origine aide à comprendre le sens et l’orthographe."
   ]
  ],
  "ceint:vocabulaire-3-bleue": [
