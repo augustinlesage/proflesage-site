@@ -67178,6 +67178,208 @@ Object.assign(window.CARTES_FC, {
    "Après <i>pour</i>, <b><i>lequel</i></b> s’accorde avec <i>la raison</i> : <i>laquelle</i>."
   ]
  ],
+ "ceint:grammaire-4-marron": [
+  [
+   "Dans <i>Lorsque la nuit tomba, les loups sortirent.</i>, la subordonnée <i>Lorsque la nuit tomba</i> exprime…",
+   "le temps",
+   [
+    "la cause",
+    "le but",
+    "le temps"
+   ],
+   "Le <b>mot subordonnant</b> et le sens indiquent la circonstance : <i>lorsque, pendant que</i> (temps), <i>parce que, comme</i> (cause), <i>pour que, afin que</i> (but), <i>si</i> (condition), <i>bien que</i> (concession), <i>si… que, tant… que</i> (conséquence)."
+  ],
+  [
+   "Dans <i>Il porte un manteau parce qu’il fait froid.</i>, la subordonnée <i>parce qu’il fait froid</i> exprime…",
+   "la cause",
+   [
+    "la cause",
+    "la condition",
+    "le but"
+   ],
+   "Le <b>mot subordonnant</b> et le sens indiquent la circonstance : <i>lorsque, pendant que</i> (temps), <i>parce que, comme</i> (cause), <i>pour que, afin que</i> (but), <i>si</i> (condition), <i>bien que</i> (concession), <i>si… que, tant… que</i> (conséquence)."
+  ],
+  [
+   "Dans <i>Parle fort pour que tout le monde entende.</i>, la subordonnée <i>pour que tout le monde entende</i> exprime…",
+   "le but",
+   [
+    "la concession",
+    "la condition",
+    "le but"
+   ],
+   "Le <b>mot subordonnant</b> et le sens indiquent la circonstance : <i>lorsque, pendant que</i> (temps), <i>parce que, comme</i> (cause), <i>pour que, afin que</i> (but), <i>si</i> (condition), <i>bien que</i> (concession), <i>si… que, tant… que</i> (conséquence)."
+  ],
+  [
+   "Dans <i>Si tu veux, nous irons au cinéma.</i>, la subordonnée <i>Si tu veux</i> exprime…",
+   "la condition",
+   [
+    "la cause",
+    "la condition",
+    "le temps"
+   ],
+   "Le <b>mot subordonnant</b> et le sens indiquent la circonstance : <i>lorsque, pendant que</i> (temps), <i>parce que, comme</i> (cause), <i>pour que, afin que</i> (but), <i>si</i> (condition), <i>bien que</i> (concession), <i>si… que, tant… que</i> (conséquence)."
+  ],
+  [
+   "Dans <i>Bien qu’il soit tard, elle travaille encore.</i>, la subordonnée <i>Bien qu’il soit tard</i> exprime…",
+   "la concession",
+   [
+    "la cause",
+    "la concession",
+    "le but"
+   ],
+   "Le <b>mot subordonnant</b> et le sens indiquent la circonstance : <i>lorsque, pendant que</i> (temps), <i>parce que, comme</i> (cause), <i>pour que, afin que</i> (but), <i>si</i> (condition), <i>bien que</i> (concession), <i>si… que, tant… que</i> (conséquence)."
+  ],
+  [
+   "Dans <i>Il a tant couru qu’il est épuisé.</i>, la subordonnée <i>qu’il est épuisé</i> exprime…",
+   "la conséquence",
+   [
+    "la condition",
+    "la conséquence",
+    "le but"
+   ],
+   "Le <b>mot subordonnant</b> et le sens indiquent la circonstance : <i>lorsque, pendant que</i> (temps), <i>parce que, comme</i> (cause), <i>pour que, afin que</i> (but), <i>si</i> (condition), <i>bien que</i> (concession), <i>si… que, tant… que</i> (conséquence)."
+  ],
+  [
+   "Dans <i>Pendant que tu dormais, il a neigé.</i>, la subordonnée <i>Pendant que tu dormais</i> exprime…",
+   "le temps",
+   [
+    "la cause",
+    "le but",
+    "le temps"
+   ],
+   "Le <b>mot subordonnant</b> et le sens indiquent la circonstance : <i>lorsque, pendant que</i> (temps), <i>parce que, comme</i> (cause), <i>pour que, afin que</i> (but), <i>si</i> (condition), <i>bien que</i> (concession), <i>si… que, tant… que</i> (conséquence)."
+  ],
+  [
+   "Dans <i>Comme le bus était en retard, nous avons marché.</i>, la subordonnée <i>Comme le bus était en retard</i> exprime…",
+   "la cause",
+   [
+    "la cause",
+    "la condition",
+    "le but"
+   ],
+   "Le <b>mot subordonnant</b> et le sens indiquent la circonstance : <i>lorsque, pendant que</i> (temps), <i>parce que, comme</i> (cause), <i>pour que, afin que</i> (but), <i>si</i> (condition), <i>bien que</i> (concession), <i>si… que, tant… que</i> (conséquence)."
+  ],
+  [
+   "Dans <i>J’éteins la lumière afin que le bébé dorme.</i>, la subordonnée <i>afin que le bébé dorme</i> exprime…",
+   "le but",
+   [
+    "la concession",
+    "la condition",
+    "le but"
+   ],
+   "Le <b>mot subordonnant</b> et le sens indiquent la circonstance : <i>lorsque, pendant que</i> (temps), <i>parce que, comme</i> (cause), <i>pour que, afin que</i> (but), <i>si</i> (condition), <i>bien que</i> (concession), <i>si… que, tant… que</i> (conséquence)."
+  ],
+  [
+   "Dans <i>Elle chante comme chante un oiseau.</i>, la subordonnée <i>comme chante un oiseau</i> exprime…",
+   "la comparaison",
+   [
+    "la cause",
+    "la comparaison",
+    "le temps"
+   ],
+   "Le <b>mot subordonnant</b> et le sens indiquent la circonstance : <i>lorsque, pendant que</i> (temps), <i>parce que, comme</i> (cause), <i>pour que, afin que</i> (but), <i>si</i> (condition), <i>bien que</i> (concession), <i>si… que, tant… que</i> (conséquence)."
+  ],
+  [
+   "Quelle phrase contient une subordonnée circonstancielle ?",
+   "Quand il pleut, je lis.",
+   [
+    "Je sais qu’il pleut.",
+    "Quand il pleut, je lis.",
+    "Le livre que je lis est long."
+   ],
+   "La circonstancielle est <b>complément de phrase</b> : on peut la <b>déplacer</b> ou la <b>supprimer</b>."
+  ],
+  [
+   "Quelle phrase contient une subordonnée circonstancielle ?",
+   "Je viendrai si tu m’invites.",
+   [
+    "Je crois que tu m’invites.",
+    "Je viendrai si tu m’invites.",
+    "L’ami qui m’invite est gentil."
+   ],
+   "La circonstancielle est <b>complément de phrase</b> : on peut la <b>déplacer</b> ou la <b>supprimer</b>."
+  ],
+  [
+   "Quelle phrase contient une subordonnée circonstancielle ?",
+   "Il rit parce que le film est drôle.",
+   [
+    "Il dit que le film est drôle.",
+    "Il rit parce que le film est drôle.",
+    "Le film dont il rit est drôle."
+   ],
+   "La circonstancielle est <b>complément de phrase</b> : on peut la <b>déplacer</b> ou la <b>supprimer</b>."
+  ],
+  [
+   "Quelle phrase contient une subordonnée circonstancielle ?",
+   "Dès que tu arrives, appelle-moi.",
+   [
+    "J’espère que tu arrives bientôt.",
+    "Dès que tu arrives, appelle-moi.",
+    "La gare où tu arrives est loin."
+   ],
+   "La circonstancielle est <b>complément de phrase</b> : on peut la <b>déplacer</b> ou la <b>supprimer</b>."
+  ],
+  [
+   "<i>___ il neige, nous restons au chaud.</i>",
+   "Quand",
+   [
+    "Quand",
+    "Que",
+    "Dont"
+   ],
+   "Une circonstancielle commence par une <b>conjonction de subordination</b> qui indique la circonstance (<i>quand, parce que, pour que, avant que, si, bien que</i>)."
+  ],
+  [
+   "<i>Il reste au lit ___ il est malade.</i>",
+   "parce qu’",
+   [
+    "parce qu’",
+    "qu’",
+    "où"
+   ],
+   "Une circonstancielle commence par une <b>conjonction de subordination</b> qui indique la circonstance (<i>quand, parce que, pour que, avant que, si, bien que</i>)."
+  ],
+  [
+   "<i>Je t’explique ___ tu comprennes.</i>",
+   "pour que",
+   [
+    "pour que",
+    "que",
+    "qui"
+   ],
+   "Une circonstancielle commence par une <b>conjonction de subordination</b> qui indique la circonstance (<i>quand, parce que, pour que, avant que, si, bien que</i>)."
+  ],
+  [
+   "<i>Il partira ___ il ait fini.</i>",
+   "avant qu’",
+   [
+    "avant qu’",
+    "qu’",
+    "dont"
+   ],
+   "Une circonstancielle commence par une <b>conjonction de subordination</b> qui indique la circonstance (<i>quand, parce que, pour que, avant que, si, bien que</i>)."
+  ],
+  [
+   "<i>___ tu travailles, tu progresseras.</i>",
+   "Si",
+   [
+    "Si",
+    "Que",
+    "Qui"
+   ],
+   "Une circonstancielle commence par une <b>conjonction de subordination</b> qui indique la circonstance (<i>quand, parce que, pour que, avant que, si, bien que</i>)."
+  ],
+  [
+   "<i>Il est sorti ___ il pleuve.</i>",
+   "bien qu’",
+   [
+    "bien qu’",
+    "qu’",
+    "où"
+   ],
+   "Une circonstancielle commence par une <b>conjonction de subordination</b> qui indique la circonstance (<i>quand, parce que, pour que, avant que, si, bien que</i>)."
+  ]
+ ],
  "ceint:grammaire-4-verte": [
   [
    "<i>Le chat a été soigné par la vétérinaire.</i> Cette phrase est à la…",
@@ -67758,6 +67960,208 @@ Object.assign(window.CARTES_FC, {
     "Je lis pendant que ma sœur dessine."
    ],
    "<b><i>et</i></b> est une conjonction de coordination."
+  ]
+ ],
+ "ceint:grammaire-5-jaune": [
+  [
+   "Dans <i>Le ciel devient sombre.</i>, quelle est la fonction de <i>sombre</i> ?",
+   "attribut du sujet",
+   [
+    "attribut du sujet",
+    "COD",
+    "épithète"
+   ],
+   "Après un <b>verbe d’état</b> (<i>être, devenir, sembler, paraitre, rester, demeurer, avoir l’air</i>), on trouve un <b>attribut du sujet</b> ; l’épithète est collée au nom."
+  ],
+  [
+   "Dans <i>Mon oncle est boulanger.</i>, quelle est la fonction de <i>boulanger</i> ?",
+   "attribut du sujet",
+   [
+    "attribut du sujet",
+    "COD",
+    "complément du nom"
+   ],
+   "Après un <b>verbe d’état</b> (<i>être, devenir, sembler, paraitre, rester, demeurer, avoir l’air</i>), on trouve un <b>attribut du sujet</b> ; l’épithète est collée au nom."
+  ],
+  [
+   "Dans <i>Ces enfants semblent fatigués.</i>, quelle est la fonction de <i>fatigués</i> ?",
+   "attribut du sujet",
+   [
+    "attribut du sujet",
+    "épithète",
+    "COD"
+   ],
+   "Après un <b>verbe d’état</b> (<i>être, devenir, sembler, paraitre, rester, demeurer, avoir l’air</i>), on trouve un <b>attribut du sujet</b> ; l’épithète est collée au nom."
+  ],
+  [
+   "Dans <i>Elle mange une pomme verte.</i>, quelle est la fonction de <i>verte</i> ?",
+   "épithète",
+   [
+    "attribut du sujet",
+    "épithète",
+    "COD"
+   ],
+   "Après un <b>verbe d’état</b> (<i>être, devenir, sembler, paraitre, rester, demeurer, avoir l’air</i>), on trouve un <b>attribut du sujet</b> ; l’épithète est collée au nom."
+  ],
+  [
+   "Dans <i>Nora reste calme.</i>, quelle est la fonction de <i>calme</i> ?",
+   "attribut du sujet",
+   [
+    "attribut du sujet",
+    "COD",
+    "complément circonstanciel"
+   ],
+   "Après un <b>verbe d’état</b> (<i>être, devenir, sembler, paraitre, rester, demeurer, avoir l’air</i>), on trouve un <b>attribut du sujet</b> ; l’épithète est collée au nom."
+  ],
+  [
+   "Dans <i>Ce gâteau parait délicieux.</i>, quelle est la fonction de <i>délicieux</i> ?",
+   "attribut du sujet",
+   [
+    "attribut du sujet",
+    "épithète",
+    "COD"
+   ],
+   "Après un <b>verbe d’état</b> (<i>être, devenir, sembler, paraitre, rester, demeurer, avoir l’air</i>), on trouve un <b>attribut du sujet</b> ; l’épithète est collée au nom."
+  ],
+  [
+   "Dans <i>Il regarde un film effrayant.</i>, quelle est la fonction de <i>effrayant</i> ?",
+   "épithète",
+   [
+    "attribut du sujet",
+    "épithète",
+    "COI"
+   ],
+   "Après un <b>verbe d’état</b> (<i>être, devenir, sembler, paraitre, rester, demeurer, avoir l’air</i>), on trouve un <b>attribut du sujet</b> ; l’épithète est collée au nom."
+  ],
+  [
+   "Dans <i>Les élèves demeurent silencieux.</i>, quelle est la fonction de <i>silencieux</i> ?",
+   "attribut du sujet",
+   [
+    "attribut du sujet",
+    "COD",
+    "épithète"
+   ],
+   "Après un <b>verbe d’état</b> (<i>être, devenir, sembler, paraitre, rester, demeurer, avoir l’air</i>), on trouve un <b>attribut du sujet</b> ; l’épithète est collée au nom."
+  ],
+  [
+   "Dans <i>Yanis a l’air content.</i>, quelle est la fonction de <i>content</i> ?",
+   "attribut du sujet",
+   [
+    "attribut du sujet",
+    "COD",
+    "épithète"
+   ],
+   "Après un <b>verbe d’état</b> (<i>être, devenir, sembler, paraitre, rester, demeurer, avoir l’air</i>), on trouve un <b>attribut du sujet</b> ; l’épithète est collée au nom."
+  ],
+  [
+   "Dans <i>Ma sœur est devenue médecin.</i>, quelle est la fonction de <i>médecin</i> ?",
+   "attribut du sujet",
+   [
+    "attribut du sujet",
+    "COD",
+    "COI"
+   ],
+   "Après un <b>verbe d’état</b> (<i>être, devenir, sembler, paraitre, rester, demeurer, avoir l’air</i>), on trouve un <b>attribut du sujet</b> ; l’épithète est collée au nom."
+  ],
+  [
+   "Quelle phrase contient un attribut du sujet ?",
+   "Le chat semble malade.",
+   [
+    "Le chat mange sa pâtée.",
+    "Le chat semble malade.",
+    "Le chat dort sur le lit."
+   ],
+   "Il faut un <b>verbe d’état</b> : <i>sembler, rester, devenir, paraitre</i>."
+  ],
+  [
+   "Quelle phrase contient un attribut du sujet ?",
+   "Ma grand-mère reste jeune.",
+   [
+    "Ma grand-mère cuisine un plat.",
+    "Ma grand-mère reste jeune.",
+    "Ma grand-mère parle à Léo."
+   ],
+   "Il faut un <b>verbe d’état</b> : <i>sembler, rester, devenir, paraitre</i>."
+  ],
+  [
+   "Quelle phrase contient un attribut du sujet ?",
+   "Les rues deviennent calmes.",
+   [
+    "Les rues longent la rivière.",
+    "Les rues deviennent calmes.",
+    "Les voitures traversent les rues."
+   ],
+   "Il faut un <b>verbe d’état</b> : <i>sembler, rester, devenir, paraitre</i>."
+  ],
+  [
+   "Quelle phrase contient un attribut du sujet ?",
+   "Ton idée parait bonne.",
+   [
+    "Ton idée plait à tout le monde.",
+    "Ton idée parait bonne.",
+    "Tu expliques ton idée."
+   ],
+   "Il faut un <b>verbe d’état</b> : <i>sembler, rester, devenir, paraitre</i>."
+  ],
+  [
+   "<i>Les filles sont ___ . (prudent)</i>",
+   "prudentes",
+   [
+    "prudent",
+    "prudente",
+    "prudentes"
+   ],
+   "L’attribut du sujet s’accorde en <b>genre et en nombre avec le sujet</b>."
+  ],
+  [
+   "<i>Mon frère semble ___ . (inquiet)</i>",
+   "inquiet",
+   [
+    "inquiet",
+    "inquiète",
+    "inquiets"
+   ],
+   "L’attribut du sujet s’accorde en <b>genre et en nombre avec le sujet</b>."
+  ],
+  [
+   "<i>Ces maisons paraissent ___ . (ancien)</i>",
+   "anciennes",
+   [
+    "ancien",
+    "anciens",
+    "anciennes"
+   ],
+   "L’attribut du sujet s’accorde en <b>genre et en nombre avec le sujet</b>."
+  ],
+  [
+   "<i>Ta mère est ___ . (fier)</i>",
+   "fière",
+   [
+    "fier",
+    "fière",
+    "fiers"
+   ],
+   "L’attribut du sujet s’accorde en <b>genre et en nombre avec le sujet</b>."
+  ],
+  [
+   "<i>Les garçons restent ___ . (sérieux)</i>",
+   "sérieux",
+   [
+    "sérieux",
+    "sérieuse",
+    "sérieuses"
+   ],
+   "L’attribut du sujet s’accorde en <b>genre et en nombre avec le sujet</b>."
+  ],
+  [
+   "<i>Inès devient ___ . (gentil)</i>",
+   "gentille",
+   [
+    "gentil",
+    "gentille",
+    "gentils"
+   ],
+   "L’attribut du sujet s’accorde en <b>genre et en nombre avec le sujet</b>."
   ]
  ],
  "ceint:grammaire-5-marron": [
@@ -68364,6 +68768,198 @@ Object.assign(window.CARTES_FC, {
     "Finis ton dessin."
    ],
    "Le sujet est <b>inversé</b> (<i>as-tu</i>) et la phrase finit par un point d’interrogation."
+  ]
+ ],
+ "ceint:grammaire-6-verte": [
+  [
+   "Dans <i>une robe de soirée</i>, <i>de soirée</i> est…",
+   "complément du nom",
+   [
+    "épithète",
+    "complément du nom"
+   ],
+   "<b>Épithète</b> : adjectif placé à côté du nom ; <b>complément du nom</b> : groupe introduit par une <b>préposition</b> (<i>de, à, en</i>)."
+  ],
+  [
+   "Dans <i>un chat noir</i>, <i>noir</i> est…",
+   "épithète",
+   [
+    "épithète",
+    "complément du nom"
+   ],
+   "<b>Épithète</b> : adjectif placé à côté du nom ; <b>complément du nom</b> : groupe introduit par une <b>préposition</b> (<i>de, à, en</i>)."
+  ],
+  [
+   "Dans <i>la maison de mon oncle</i>, <i>de mon oncle</i> est…",
+   "complément du nom",
+   [
+    "épithète",
+    "complément du nom"
+   ],
+   "<b>Épithète</b> : adjectif placé à côté du nom ; <b>complément du nom</b> : groupe introduit par une <b>préposition</b> (<i>de, à, en</i>)."
+  ],
+  [
+   "Dans <i>un énorme gâteau</i>, <i>énorme</i> est…",
+   "épithète",
+   [
+    "épithète",
+    "complément du nom"
+   ],
+   "<b>Épithète</b> : adjectif placé à côté du nom ; <b>complément du nom</b> : groupe introduit par une <b>préposition</b> (<i>de, à, en</i>)."
+  ],
+  [
+   "Dans <i>une tasse à café</i>, <i>à café</i> est…",
+   "complément du nom",
+   [
+    "épithète",
+    "complément du nom"
+   ],
+   "<b>Épithète</b> : adjectif placé à côté du nom ; <b>complément du nom</b> : groupe introduit par une <b>préposition</b> (<i>de, à, en</i>)."
+  ],
+  [
+   "Dans <i>des chaussures neuves</i>, <i>neuves</i> est…",
+   "épithète",
+   [
+    "épithète",
+    "complément du nom"
+   ],
+   "<b>Épithète</b> : adjectif placé à côté du nom ; <b>complément du nom</b> : groupe introduit par une <b>préposition</b> (<i>de, à, en</i>)."
+  ],
+  [
+   "Dans <i>le vélo de Lina</i>, <i>de Lina</i> est…",
+   "complément du nom",
+   [
+    "épithète",
+    "complément du nom"
+   ],
+   "<b>Épithète</b> : adjectif placé à côté du nom ; <b>complément du nom</b> : groupe introduit par une <b>préposition</b> (<i>de, à, en</i>)."
+  ],
+  [
+   "Dans <i>un long voyage</i>, <i>long</i> est…",
+   "épithète",
+   [
+    "épithète",
+    "complément du nom"
+   ],
+   "<b>Épithète</b> : adjectif placé à côté du nom ; <b>complément du nom</b> : groupe introduit par une <b>préposition</b> (<i>de, à, en</i>)."
+  ],
+  [
+   "Dans <i>une machine à laver</i>, <i>à laver</i> est…",
+   "complément du nom",
+   [
+    "épithète",
+    "complément du nom"
+   ],
+   "<b>Épithète</b> : adjectif placé à côté du nom ; <b>complément du nom</b> : groupe introduit par une <b>préposition</b> (<i>de, à, en</i>)."
+  ],
+  [
+   "Dans <i>une soupe chaude</i>, <i>chaude</i> est…",
+   "épithète",
+   [
+    "épithète",
+    "complément du nom"
+   ],
+   "<b>Épithète</b> : adjectif placé à côté du nom ; <b>complément du nom</b> : groupe introduit par une <b>préposition</b> (<i>de, à, en</i>)."
+  ],
+  [
+   "Quel est le nom noyau du groupe <i>un grand arbre vert</i> ?",
+   "arbre",
+   [
+    "grand",
+    "arbre",
+    "vert"
+   ],
+   "Le <b>nom noyau</b> est le nom principal : on ne peut pas le supprimer."
+  ],
+  [
+   "Quel est le nom noyau du groupe <i>la petite chienne de Sami</i> ?",
+   "chienne",
+   [
+    "petite",
+    "chienne",
+    "Sami"
+   ],
+   "Le <b>nom noyau</b> est le nom principal : on ne peut pas le supprimer."
+  ],
+  [
+   "Quel est le nom noyau du groupe <i>un gâteau au chocolat</i> ?",
+   "gâteau",
+   [
+    "gâteau",
+    "au",
+    "chocolat"
+   ],
+   "Le <b>nom noyau</b> est le nom principal : on ne peut pas le supprimer."
+  ],
+  [
+   "Quel est le nom noyau du groupe <i>les belles fleurs du jardin</i> ?",
+   "fleurs",
+   [
+    "belles",
+    "fleurs",
+    "jardin"
+   ],
+   "Le <b>nom noyau</b> est le nom principal : on ne peut pas le supprimer."
+  ],
+  [
+   "Quel est le nom noyau du groupe <i>une vieille voiture rouge</i> ?",
+   "voiture",
+   [
+    "vieille",
+    "voiture",
+    "rouge"
+   ],
+   "Le <b>nom noyau</b> est le nom principal : on ne peut pas le supprimer."
+  ],
+  [
+   "Quel groupe enrichit le GN <i>un chien</i> ?",
+   "un chien affectueux",
+   [
+    "un chien affectueux",
+    "un chien aboie",
+    "un chien"
+   ],
+   "On enrichit un GN avec une <b>épithète</b> ou un <b>complément du nom</b> ; un verbe forme une phrase."
+  ],
+  [
+   "Quel groupe enrichit le GN <i>une pomme</i> ?",
+   "une pomme du verger",
+   [
+    "une pomme du verger",
+    "une pomme tombe",
+    "une pomme"
+   ],
+   "On enrichit un GN avec une <b>épithète</b> ou un <b>complément du nom</b> ; un verbe forme une phrase."
+  ],
+  [
+   "Quel groupe enrichit le GN <i>un pull</i> ?",
+   "un pull en laine",
+   [
+    "un pull en laine",
+    "un pull gratte",
+    "un pull"
+   ],
+   "On enrichit un GN avec une <b>épithète</b> ou un <b>complément du nom</b> ; un verbe forme une phrase."
+  ],
+  [
+   "Quel groupe enrichit le GN <i>une voiture</i> ?",
+   "une voiture rapide",
+   [
+    "une voiture rapide",
+    "une voiture roule",
+    "une voiture"
+   ],
+   "On enrichit un GN avec une <b>épithète</b> ou un <b>complément du nom</b> ; un verbe forme une phrase."
+  ],
+  [
+   "Quel groupe enrichit le GN <i>un livre</i> ?",
+   "un livre d’aventures",
+   [
+    "un livre d’aventures",
+    "un livre plait",
+    "un livre"
+   ],
+   "On enrichit un GN avec une <b>épithète</b> ou un <b>complément du nom</b> ; un verbe forme une phrase."
   ]
  ],
  "ceint:homophones-3-blanche": [
@@ -74030,6 +74626,384 @@ Object.assign(window.CARTES_FC, {
    "Verbe + nom : selon la règle de 1990, <b>le nom</b> prend la marque du pluriel."
   ]
  ],
+ "ceint:orthographe-4-marron": [
+  [
+   "Quel mot invariable est bien écrit ?",
+   "toujours",
+   [
+    "toujour",
+    "toujours",
+    "toujourt"
+   ],
+   "Mot invariable à connaitre par cœur : <b><i>toujours</i></b>."
+  ],
+  [
+   "Quel mot invariable est bien écrit ?",
+   "beaucoup",
+   [
+    "beaucou",
+    "beaucoup",
+    "boucoup"
+   ],
+   "Mot invariable à connaitre par cœur : <b><i>beaucoup</i></b>."
+  ],
+  [
+   "Quel mot invariable est bien écrit ?",
+   "longtemps",
+   [
+    "longtemp",
+    "longtemps",
+    "lontemps"
+   ],
+   "Mot invariable à connaitre par cœur : <b><i>longtemps</i></b>."
+  ],
+  [
+   "Quel mot invariable est bien écrit ?",
+   "parfois",
+   [
+    "parfoi",
+    "parfois",
+    "parfoit"
+   ],
+   "Mot invariable à connaitre par cœur : <b><i>parfois</i></b>."
+  ],
+  [
+   "Quel mot invariable est bien écrit ?",
+   "pendant",
+   [
+    "pandant",
+    "pendan",
+    "pendant"
+   ],
+   "Mot invariable à connaitre par cœur : <b><i>pendant</i></b>."
+  ],
+  [
+   "Quel mot invariable est bien écrit ?",
+   "ensuite",
+   [
+    "ansuite",
+    "ensuit",
+    "ensuite"
+   ],
+   "Mot invariable à connaitre par cœur : <b><i>ensuite</i></b>."
+  ],
+  [
+   "Quel mot invariable est bien écrit ?",
+   "aujourd’hui",
+   [
+    "aujour d’hui",
+    "aujourdhui",
+    "aujourd’hui"
+   ],
+   "Mot invariable à connaitre par cœur : <b><i>aujourd’hui</i></b>."
+  ],
+  [
+   "Quel mot invariable est bien écrit ?",
+   "quelquefois",
+   [
+    "quelquefoi",
+    "quelquefoie",
+    "quelquefois"
+   ],
+   "Mot invariable à connaitre par cœur : <b><i>quelquefois</i></b>."
+  ],
+  [
+   "Quel mot invariable est bien écrit ?",
+   "autrefois",
+   [
+    "autrefoi",
+    "autrefoie",
+    "autrefois"
+   ],
+   "Mot invariable à connaitre par cœur : <b><i>autrefois</i></b>."
+  ],
+  [
+   "Quel mot invariable est bien écrit ?",
+   "désormais",
+   [
+    "dès hormais",
+    "désormais",
+    "désormé"
+   ],
+   "Mot invariable à connaitre par cœur : <b><i>désormais</i></b>."
+  ],
+  [
+   "Quel mot invariable est bien écrit ?",
+   "davantage",
+   [
+    "davantag",
+    "davantage",
+    "davantages"
+   ],
+   "Mot invariable à connaitre par cœur : <b><i>davantage</i></b>."
+  ],
+  [
+   "Quel mot invariable est bien écrit ?",
+   "néanmoins",
+   [
+    "néamoins",
+    "néanmoin",
+    "néanmoins"
+   ],
+   "Mot invariable à connaitre par cœur : <b><i>néanmoins</i></b>."
+  ],
+  [
+   "Quel mot invariable est bien écrit ?",
+   "tandis que",
+   [
+    "tandis que",
+    "tandisque",
+    "tendis que"
+   ],
+   "Mot invariable à connaitre par cœur : <b><i>tandis que</i></b>."
+  ],
+  [
+   "Quel mot invariable est bien écrit ?",
+   "malgré",
+   [
+    "malgrè",
+    "malgré",
+    "malgrés"
+   ],
+   "Mot invariable à connaitre par cœur : <b><i>malgré</i></b>."
+  ],
+  [
+   "<i>Il est ___ en retard.</i>",
+   "toujours",
+   [
+    "toujours",
+    "toujour"
+   ],
+   "Les mots invariables ne prennent <b>jamais de marque d’accord</b> ; leur orthographe se mémorise."
+  ],
+  [
+   "<i>Nous avons ___ ri.</i>",
+   "beaucoup",
+   [
+    "beaucoup",
+    "beaucoups"
+   ],
+   "Les mots invariables ne prennent <b>jamais de marque d’accord</b> ; leur orthographe se mémorise."
+  ],
+  [
+   "<i>Je l’attends depuis ___ .</i>",
+   "longtemps",
+   [
+    "longtemps",
+    "longtemp"
+   ],
+   "Les mots invariables ne prennent <b>jamais de marque d’accord</b> ; leur orthographe se mémorise."
+  ],
+  [
+   "<i>___ , il neige en avril.</i>",
+   "Parfois",
+   [
+    "Parfois",
+    "Parfoi"
+   ],
+   "Les mots invariables ne prennent <b>jamais de marque d’accord</b> ; leur orthographe se mémorise."
+  ],
+  [
+   "<i>Il a réussi ___ la pluie.</i>",
+   "malgré",
+   [
+    "malgré",
+    "malgrés"
+   ],
+   "Les mots invariables ne prennent <b>jamais de marque d’accord</b> ; leur orthographe se mémorise."
+  ],
+  [
+   "<i>Il lit ___ que sa sœur joue.</i>",
+   "tandis",
+   [
+    "tandis",
+    "tendis"
+   ],
+   "Les mots invariables ne prennent <b>jamais de marque d’accord</b> ; leur orthographe se mémorise."
+  ]
+ ],
+ "ceint:orthographe-4-orange": [
+  [
+   "Adverbe formé sur <i>prudent</i> :",
+   "prudemment",
+   [
+    "prudamment",
+    "prudemment"
+   ],
+   "<i>prudent</i> se termine par <b>-ent</b> → adverbe en <b>-emment</b>."
+  ],
+  [
+   "Adverbe formé sur <i>courant</i> :",
+   "couramment",
+   [
+    "couramment",
+    "couremment"
+   ],
+   "<i>courant</i> se termine par <b>-ant</b> → adverbe en <b>-amment</b>."
+  ],
+  [
+   "Adverbe formé sur <i>évident</i> :",
+   "évidemment",
+   [
+    "évidamment",
+    "évidemment"
+   ],
+   "<i>évident</i> se termine par <b>-ent</b> → adverbe en <b>-emment</b>."
+  ],
+  [
+   "Adverbe formé sur <i>brillant</i> :",
+   "brillamment",
+   [
+    "brillamment",
+    "brillemment"
+   ],
+   "<i>brillant</i> se termine par <b>-ant</b> → adverbe en <b>-amment</b>."
+  ],
+  [
+   "Adverbe formé sur <i>patient</i> :",
+   "patiemment",
+   [
+    "patiamment",
+    "patiemment"
+   ],
+   "<i>patient</i> se termine par <b>-ent</b> → adverbe en <b>-emment</b>."
+  ],
+  [
+   "Adverbe formé sur <i>méchant</i> :",
+   "méchamment",
+   [
+    "méchamment",
+    "méchemment"
+   ],
+   "<i>méchant</i> se termine par <b>-ant</b> → adverbe en <b>-amment</b>."
+  ],
+  [
+   "Adverbe formé sur <i>récent</i> :",
+   "récemment",
+   [
+    "récamment",
+    "récemment"
+   ],
+   "<i>récent</i> se termine par <b>-ent</b> → adverbe en <b>-emment</b>."
+  ],
+  [
+   "Adverbe formé sur <i>puissant</i> :",
+   "puissamment",
+   [
+    "puissamment",
+    "puissemment"
+   ],
+   "<i>puissant</i> se termine par <b>-ant</b> → adverbe en <b>-amment</b>."
+  ],
+  [
+   "Adverbe formé sur <i>fréquent</i> :",
+   "fréquemment",
+   [
+    "fréquamment",
+    "fréquemment"
+   ],
+   "<i>fréquent</i> se termine par <b>-ent</b> → adverbe en <b>-emment</b>."
+  ],
+  [
+   "Adverbe formé sur <i>bruyant</i> :",
+   "bruyamment",
+   [
+    "bruyamment",
+    "bruyemment"
+   ],
+   "<i>bruyant</i> se termine par <b>-ant</b> → adverbe en <b>-amment</b>."
+  ],
+  [
+   "Adverbe formé sur <i>violent</i> :",
+   "violemment",
+   [
+    "violamment",
+    "violemment"
+   ],
+   "<i>violent</i> se termine par <b>-ent</b> → adverbe en <b>-emment</b>."
+  ],
+  [
+   "Adverbe formé sur <i>savant</i> :",
+   "savamment",
+   [
+    "savamment",
+    "savemment"
+   ],
+   "<i>savant</i> se termine par <b>-ant</b> → adverbe en <b>-amment</b>."
+  ],
+  [
+   "Adverbe formé sur <i>intelligent</i> :",
+   "intelligemment",
+   [
+    "intelligamment",
+    "intelligemment"
+   ],
+   "<i>intelligent</i> se termine par <b>-ent</b> → adverbe en <b>-emment</b>."
+  ],
+  [
+   "Adverbe formé sur <i>élégant</i> :",
+   "élégamment",
+   [
+    "élégamment",
+    "élégemment"
+   ],
+   "<i>élégant</i> se termine par <b>-ant</b> → adverbe en <b>-amment</b>."
+  ],
+  [
+   "<i>Elle parle ___ anglais.</i>",
+   "couramment",
+   [
+    "couramment",
+    "couremment"
+   ],
+   "<i>-ant</i> → <b>-amment</b> ; <i>-ent</i> → <b>-emment</b>. Les deux se prononcent [amɑ̃]."
+  ],
+  [
+   "<i>Conduis ___ sur la route.</i>",
+   "prudemment",
+   [
+    "prudemment",
+    "prudamment"
+   ],
+   "<i>-ant</i> → <b>-amment</b> ; <i>-ent</i> → <b>-emment</b>. Les deux se prononcent [amɑ̃]."
+  ],
+  [
+   "<i>Il a ___ réussi son examen.</i>",
+   "brillamment",
+   [
+    "brillamment",
+    "brillemment"
+   ],
+   "<i>-ant</i> → <b>-amment</b> ; <i>-ent</i> → <b>-emment</b>. Les deux se prononcent [amɑ̃]."
+  ],
+  [
+   "<i>Nous avons attendu ___ .</i>",
+   "patiemment",
+   [
+    "patiemment",
+    "patiamment"
+   ],
+   "<i>-ant</i> → <b>-amment</b> ; <i>-ent</i> → <b>-emment</b>. Les deux se prononcent [amɑ̃]."
+  ],
+  [
+   "<i>Il pleut ___ en Bretagne.</i>",
+   "fréquemment",
+   [
+    "fréquemment",
+    "fréquamment"
+   ],
+   "<i>-ant</i> → <b>-amment</b> ; <i>-ent</i> → <b>-emment</b>. Les deux se prononcent [amɑ̃]."
+  ],
+  [
+   "<i>La porte a claqué ___ .</i>",
+   "violemment",
+   [
+    "violemment",
+    "violamment"
+   ],
+   "<i>-ant</i> → <b>-amment</b> ; <i>-ent</i> → <b>-emment</b>. Les deux se prononcent [amɑ̃]."
+  ]
+ ],
  "ceint:orthographe-4-verte": [
   [
    "Écris en lettres : 80",
@@ -74224,6 +75198,740 @@ Object.assign(window.CARTES_FC, {
     "milles-quatre-vingts"
    ],
    "<i>mille</i> invariable ; <i>vingts</i> multiplié <b>en fin de nombre</b>."
+  ]
+ ],
+ "ceint:orthographe-5-blanche": [
+  [
+   "Le pluriel de <i>un journal</i> :",
+   "des journaux",
+   [
+    "des journals",
+    "des journaux"
+   ],
+   "Règle : <i>-al</i> → <i>-aux</i> (sauf <i>bal, carnaval, chacal, festival, récital, régal</i>) ; <i>-ail</i> → <i>-ails</i> (sauf <i>bail, corail, émail, soupirail, travail, vitrail</i>) ; <i>-eu</i> → <i>-eux</i> (sauf <i>pneu, bleu</i>) ; <i>-ou</i> → <i>-ous</i> (sauf <i>bijou, caillou, chou, genou, hibou, joujou, pou</i>)."
+  ],
+  [
+   "Le pluriel de <i>un festival</i> :",
+   "des festivals",
+   [
+    "des festivals",
+    "des festivaux"
+   ],
+   "Règle : <i>-al</i> → <i>-aux</i> (sauf <i>bal, carnaval, chacal, festival, récital, régal</i>) ; <i>-ail</i> → <i>-ails</i> (sauf <i>bail, corail, émail, soupirail, travail, vitrail</i>) ; <i>-eu</i> → <i>-eux</i> (sauf <i>pneu, bleu</i>) ; <i>-ou</i> → <i>-ous</i> (sauf <i>bijou, caillou, chou, genou, hibou, joujou, pou</i>)."
+  ],
+  [
+   "Le pluriel de <i>un travail</i> :",
+   "des travaux",
+   [
+    "des travails",
+    "des travaux"
+   ],
+   "Règle : <i>-al</i> → <i>-aux</i> (sauf <i>bal, carnaval, chacal, festival, récital, régal</i>) ; <i>-ail</i> → <i>-ails</i> (sauf <i>bail, corail, émail, soupirail, travail, vitrail</i>) ; <i>-eu</i> → <i>-eux</i> (sauf <i>pneu, bleu</i>) ; <i>-ou</i> → <i>-ous</i> (sauf <i>bijou, caillou, chou, genou, hibou, joujou, pou</i>)."
+  ],
+  [
+   "Le pluriel de <i>un détail</i> :",
+   "des détails",
+   [
+    "des détails",
+    "des détaux"
+   ],
+   "Règle : <i>-al</i> → <i>-aux</i> (sauf <i>bal, carnaval, chacal, festival, récital, régal</i>) ; <i>-ail</i> → <i>-ails</i> (sauf <i>bail, corail, émail, soupirail, travail, vitrail</i>) ; <i>-eu</i> → <i>-eux</i> (sauf <i>pneu, bleu</i>) ; <i>-ou</i> → <i>-ous</i> (sauf <i>bijou, caillou, chou, genou, hibou, joujou, pou</i>)."
+  ],
+  [
+   "Le pluriel de <i>un neveu</i> :",
+   "des neveux",
+   [
+    "des neveus",
+    "des neveux"
+   ],
+   "Règle : <i>-al</i> → <i>-aux</i> (sauf <i>bal, carnaval, chacal, festival, récital, régal</i>) ; <i>-ail</i> → <i>-ails</i> (sauf <i>bail, corail, émail, soupirail, travail, vitrail</i>) ; <i>-eu</i> → <i>-eux</i> (sauf <i>pneu, bleu</i>) ; <i>-ou</i> → <i>-ous</i> (sauf <i>bijou, caillou, chou, genou, hibou, joujou, pou</i>)."
+  ],
+  [
+   "Le pluriel de <i>un pneu</i> :",
+   "des pneus",
+   [
+    "des pneus",
+    "des pneux"
+   ],
+   "Règle : <i>-al</i> → <i>-aux</i> (sauf <i>bal, carnaval, chacal, festival, récital, régal</i>) ; <i>-ail</i> → <i>-ails</i> (sauf <i>bail, corail, émail, soupirail, travail, vitrail</i>) ; <i>-eu</i> → <i>-eux</i> (sauf <i>pneu, bleu</i>) ; <i>-ou</i> → <i>-ous</i> (sauf <i>bijou, caillou, chou, genou, hibou, joujou, pou</i>)."
+  ],
+  [
+   "Le pluriel de <i>un genou</i> :",
+   "des genoux",
+   [
+    "des genous",
+    "des genoux"
+   ],
+   "Règle : <i>-al</i> → <i>-aux</i> (sauf <i>bal, carnaval, chacal, festival, récital, régal</i>) ; <i>-ail</i> → <i>-ails</i> (sauf <i>bail, corail, émail, soupirail, travail, vitrail</i>) ; <i>-eu</i> → <i>-eux</i> (sauf <i>pneu, bleu</i>) ; <i>-ou</i> → <i>-ous</i> (sauf <i>bijou, caillou, chou, genou, hibou, joujou, pou</i>)."
+  ],
+  [
+   "Le pluriel de <i>un trou</i> :",
+   "des trous",
+   [
+    "des trous",
+    "des troux"
+   ],
+   "Règle : <i>-al</i> → <i>-aux</i> (sauf <i>bal, carnaval, chacal, festival, récital, régal</i>) ; <i>-ail</i> → <i>-ails</i> (sauf <i>bail, corail, émail, soupirail, travail, vitrail</i>) ; <i>-eu</i> → <i>-eux</i> (sauf <i>pneu, bleu</i>) ; <i>-ou</i> → <i>-ous</i> (sauf <i>bijou, caillou, chou, genou, hibou, joujou, pou</i>)."
+  ],
+  [
+   "Le pluriel de <i>un chacal</i> :",
+   "des chacals",
+   [
+    "des chacals",
+    "des chacaux"
+   ],
+   "Règle : <i>-al</i> → <i>-aux</i> (sauf <i>bal, carnaval, chacal, festival, récital, régal</i>) ; <i>-ail</i> → <i>-ails</i> (sauf <i>bail, corail, émail, soupirail, travail, vitrail</i>) ; <i>-eu</i> → <i>-eux</i> (sauf <i>pneu, bleu</i>) ; <i>-ou</i> → <i>-ous</i> (sauf <i>bijou, caillou, chou, genou, hibou, joujou, pou</i>)."
+  ],
+  [
+   "Le pluriel de <i>un vitrail</i> :",
+   "des vitraux",
+   [
+    "des vitrails",
+    "des vitraux"
+   ],
+   "Règle : <i>-al</i> → <i>-aux</i> (sauf <i>bal, carnaval, chacal, festival, récital, régal</i>) ; <i>-ail</i> → <i>-ails</i> (sauf <i>bail, corail, émail, soupirail, travail, vitrail</i>) ; <i>-eu</i> → <i>-eux</i> (sauf <i>pneu, bleu</i>) ; <i>-ou</i> → <i>-ous</i> (sauf <i>bijou, caillou, chou, genou, hibou, joujou, pou</i>)."
+  ],
+  [
+   "Le pluriel de <i>un hibou</i> :",
+   "des hiboux",
+   [
+    "des hibous",
+    "des hiboux"
+   ],
+   "Règle : <i>-al</i> → <i>-aux</i> (sauf <i>bal, carnaval, chacal, festival, récital, régal</i>) ; <i>-ail</i> → <i>-ails</i> (sauf <i>bail, corail, émail, soupirail, travail, vitrail</i>) ; <i>-eu</i> → <i>-eux</i> (sauf <i>pneu, bleu</i>) ; <i>-ou</i> → <i>-ous</i> (sauf <i>bijou, caillou, chou, genou, hibou, joujou, pou</i>)."
+  ],
+  [
+   "Le pluriel de <i>un clou</i> :",
+   "des clous",
+   [
+    "des clous",
+    "des cloux"
+   ],
+   "Règle : <i>-al</i> → <i>-aux</i> (sauf <i>bal, carnaval, chacal, festival, récital, régal</i>) ; <i>-ail</i> → <i>-ails</i> (sauf <i>bail, corail, émail, soupirail, travail, vitrail</i>) ; <i>-eu</i> → <i>-eux</i> (sauf <i>pneu, bleu</i>) ; <i>-ou</i> → <i>-ous</i> (sauf <i>bijou, caillou, chou, genou, hibou, joujou, pou</i>)."
+  ],
+  [
+   "Le pluriel de <i>un bocal</i> :",
+   "des bocaux",
+   [
+    "des bocals",
+    "des bocaux"
+   ],
+   "Règle : <i>-al</i> → <i>-aux</i> (sauf <i>bal, carnaval, chacal, festival, récital, régal</i>) ; <i>-ail</i> → <i>-ails</i> (sauf <i>bail, corail, émail, soupirail, travail, vitrail</i>) ; <i>-eu</i> → <i>-eux</i> (sauf <i>pneu, bleu</i>) ; <i>-ou</i> → <i>-ous</i> (sauf <i>bijou, caillou, chou, genou, hibou, joujou, pou</i>)."
+  ],
+  [
+   "Le pluriel de <i>un éventail</i> :",
+   "des éventails",
+   [
+    "des éventails",
+    "des éventaux"
+   ],
+   "Règle : <i>-al</i> → <i>-aux</i> (sauf <i>bal, carnaval, chacal, festival, récital, régal</i>) ; <i>-ail</i> → <i>-ails</i> (sauf <i>bail, corail, émail, soupirail, travail, vitrail</i>) ; <i>-eu</i> → <i>-eux</i> (sauf <i>pneu, bleu</i>) ; <i>-ou</i> → <i>-ous</i> (sauf <i>bijou, caillou, chou, genou, hibou, joujou, pou</i>)."
+  ],
+  [
+   "<i>Les ___ sont tombés. (cheveu)</i>",
+   "cheveux",
+   [
+    "cheveux",
+    "cheveus"
+   ],
+   "On applique la règle du pluriel en <i>-al, -ail, -eu, -ou</i> en pensant aux <b>exceptions</b>."
+  ],
+  [
+   "<i>Les ___ de la ville sont fermés. (hôpital)</i>",
+   "hôpitaux",
+   [
+    "hôpitaux",
+    "hôpitals"
+   ],
+   "On applique la règle du pluriel en <i>-al, -ail, -eu, -ou</i> en pensant aux <b>exceptions</b>."
+  ],
+  [
+   "<i>Les ___ brillent. (bijou)</i>",
+   "bijoux",
+   [
+    "bijoux",
+    "bijous"
+   ],
+   "On applique la règle du pluriel en <i>-al, -ail, -eu, -ou</i> en pensant aux <b>exceptions</b>."
+  ],
+  [
+   "<i>Les ___ sont rapides. (kangourou)</i>",
+   "kangourous",
+   [
+    "kangourous",
+    "kangouroux"
+   ],
+   "On applique la règle du pluriel en <i>-al, -ail, -eu, -ou</i> en pensant aux <b>exceptions</b>."
+  ],
+  [
+   "<i>Les ___ sont fermés. (portail)</i>",
+   "portails",
+   [
+    "portails",
+    "portaux"
+   ],
+   "On applique la règle du pluriel en <i>-al, -ail, -eu, -ou</i> en pensant aux <b>exceptions</b>."
+  ],
+  [
+   "<i>Les ___ du pays sont beaux. (canal)</i>",
+   "canaux",
+   [
+    "canaux",
+    "canals"
+   ],
+   "On applique la règle du pluriel en <i>-al, -ail, -eu, -ou</i> en pensant aux <b>exceptions</b>."
+  ]
+ ],
+ "ceint:orthographe-5-bleue": [
+  [
+   "Quel mot est bien écrit ?",
+   "la liberté",
+   [
+    "la liberté",
+    "la libertée"
+   ],
+   "Les noms féminins en <b>-té</b> et <b>-tié</b> ne prennent <b>pas de <i>e</i></b> final."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "la beauté",
+   [
+    "la beauté",
+    "la beautée"
+   ],
+   "Les noms féminins en <b>-té</b> et <b>-tié</b> ne prennent <b>pas de <i>e</i></b> final."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "l’amitié",
+   [
+    "l’amitié",
+    "l’amitiée"
+   ],
+   "Les noms féminins en <b>-té</b> et <b>-tié</b> ne prennent <b>pas de <i>e</i></b> final."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "la moitié",
+   [
+    "la moitié",
+    "la moitiée"
+   ],
+   "Les noms féminins en <b>-té</b> et <b>-tié</b> ne prennent <b>pas de <i>e</i></b> final."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "la santé",
+   [
+    "la santé",
+    "la santée"
+   ],
+   "Les noms féminins en <b>-té</b> et <b>-tié</b> ne prennent <b>pas de <i>e</i></b> final."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "la bonté",
+   [
+    "la bonté",
+    "la bontée"
+   ],
+   "Les noms féminins en <b>-té</b> et <b>-tié</b> ne prennent <b>pas de <i>e</i></b> final."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "la pitié",
+   [
+    "la pitié",
+    "la pitiée"
+   ],
+   "Les noms féminins en <b>-té</b> et <b>-tié</b> ne prennent <b>pas de <i>e</i></b> final."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "la clarté",
+   [
+    "la clarté",
+    "la clartée"
+   ],
+   "Les noms féminins en <b>-té</b> et <b>-tié</b> ne prennent <b>pas de <i>e</i></b> final."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "la fierté",
+   [
+    "la fierté",
+    "la fiertée"
+   ],
+   "Les noms féminins en <b>-té</b> et <b>-tié</b> ne prennent <b>pas de <i>e</i></b> final."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "la vérité",
+   [
+    "la vérité",
+    "la véritée"
+   ],
+   "Les noms féminins en <b>-té</b> et <b>-tié</b> ne prennent <b>pas de <i>e</i></b> final."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "la société",
+   [
+    "la société",
+    "la sociétée"
+   ],
+   "Les noms féminins en <b>-té</b> et <b>-tié</b> ne prennent <b>pas de <i>e</i></b> final."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "la difficulté",
+   [
+    "la difficulté",
+    "la difficultée"
+   ],
+   "Les noms féminins en <b>-té</b> et <b>-tié</b> ne prennent <b>pas de <i>e</i></b> final."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "la dictée",
+   [
+    "la dicté",
+    "la dictée"
+   ],
+   "Exceptions : les noms qui indiquent un <b>contenu</b> ou une <b>action</b> (<i>dictée, montée, portée, jetée, pâtée</i>) prennent <i>-ée</i>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "la montée",
+   [
+    "la monté",
+    "la montée"
+   ],
+   "Exceptions : les noms qui indiquent un <b>contenu</b> ou une <b>action</b> (<i>dictée, montée, portée, jetée, pâtée</i>) prennent <i>-ée</i>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "la portée",
+   [
+    "la porté",
+    "la portée"
+   ],
+   "Exceptions : les noms qui indiquent un <b>contenu</b> ou une <b>action</b> (<i>dictée, montée, portée, jetée, pâtée</i>) prennent <i>-ée</i>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "la jetée",
+   [
+    "la jeté",
+    "la jetée"
+   ],
+   "Exceptions : les noms qui indiquent un <b>contenu</b> ou une <b>action</b> (<i>dictée, montée, portée, jetée, pâtée</i>) prennent <i>-ée</i>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "une pâtée",
+   [
+    "une pâté",
+    "une pâtée"
+   ],
+   "Exceptions : les noms qui indiquent un <b>contenu</b> ou une <b>action</b> (<i>dictée, montée, portée, jetée, pâtée</i>) prennent <i>-ée</i>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "la butée",
+   [
+    "la buté",
+    "la butée"
+   ],
+   "Exceptions : les noms qui indiquent un <b>contenu</b> ou une <b>action</b> (<i>dictée, montée, portée, jetée, pâtée</i>) prennent <i>-ée</i>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "une idée",
+   [
+    "une idé",
+    "une idée"
+   ],
+   "Les noms féminins en [e] qui ne finissent pas par <i>-té</i> ou <i>-tié</i> s’écrivent en général <b>-ée</b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "une poupée",
+   [
+    "une poupé",
+    "une poupée"
+   ],
+   "Les noms féminins en [e] qui ne finissent pas par <i>-té</i> ou <i>-tié</i> s’écrivent en général <b>-ée</b>."
+  ]
+ ],
+ "ceint:orthographe-5-marron": [
+  [
+   "Quel mot est bien écrit ?",
+   "appeler",
+   [
+    "apeler",
+    "appeler"
+   ],
+   "Après <i>a-</i> initial, la consonne est souvent <b>doublée</b> (<i>appeler, arriver, accrocher</i>) ; exceptions à retenir : <i>abandonner, apercevoir, atelier, agrandir</i>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "attraper",
+   [
+    "atraper",
+    "attraper"
+   ],
+   "Après <i>a-</i> initial, la consonne est souvent <b>doublée</b> (<i>appeler, arriver, accrocher</i>) ; exceptions à retenir : <i>abandonner, apercevoir, atelier, agrandir</i>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "arriver",
+   [
+    "ariver",
+    "arriver"
+   ],
+   "Après <i>a-</i> initial, la consonne est souvent <b>doublée</b> (<i>appeler, arriver, accrocher</i>) ; exceptions à retenir : <i>abandonner, apercevoir, atelier, agrandir</i>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "accrocher",
+   [
+    "accrocher",
+    "acrocher"
+   ],
+   "Après <i>a-</i> initial, la consonne est souvent <b>doublée</b> (<i>appeler, arriver, accrocher</i>) ; exceptions à retenir : <i>abandonner, apercevoir, atelier, agrandir</i>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "affaire",
+   [
+    "afaire",
+    "affaire"
+   ],
+   "Après <i>a-</i> initial, la consonne est souvent <b>doublée</b> (<i>appeler, arriver, accrocher</i>) ; exceptions à retenir : <i>abandonner, apercevoir, atelier, agrandir</i>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "apporter",
+   [
+    "aporter",
+    "apporter"
+   ],
+   "Après <i>a-</i> initial, la consonne est souvent <b>doublée</b> (<i>appeler, arriver, accrocher</i>) ; exceptions à retenir : <i>abandonner, apercevoir, atelier, agrandir</i>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "accepter",
+   [
+    "accepter",
+    "acepter"
+   ],
+   "Après <i>a-</i> initial, la consonne est souvent <b>doublée</b> (<i>appeler, arriver, accrocher</i>) ; exceptions à retenir : <i>abandonner, apercevoir, atelier, agrandir</i>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "allumer",
+   [
+    "allumer",
+    "alumer"
+   ],
+   "Après <i>a-</i> initial, la consonne est souvent <b>doublée</b> (<i>appeler, arriver, accrocher</i>) ; exceptions à retenir : <i>abandonner, apercevoir, atelier, agrandir</i>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "abandonner",
+   [
+    "abandonner",
+    "abbandonner"
+   ],
+   "Après <i>a-</i> initial, la consonne est souvent <b>doublée</b> (<i>appeler, arriver, accrocher</i>) ; exceptions à retenir : <i>abandonner, apercevoir, atelier, agrandir</i>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "apercevoir",
+   [
+    "apercevoir",
+    "appercevoir"
+   ],
+   "Après <i>a-</i> initial, la consonne est souvent <b>doublée</b> (<i>appeler, arriver, accrocher</i>) ; exceptions à retenir : <i>abandonner, apercevoir, atelier, agrandir</i>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "atelier",
+   [
+    "atelier",
+    "attelier"
+   ],
+   "Après <i>a-</i> initial, la consonne est souvent <b>doublée</b> (<i>appeler, arriver, accrocher</i>) ; exceptions à retenir : <i>abandonner, apercevoir, atelier, agrandir</i>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "agrandir",
+   [
+    "aggrandir",
+    "agrandir"
+   ],
+   "Après <i>a-</i> initial, la consonne est souvent <b>doublée</b> (<i>appeler, arriver, accrocher</i>) ; exceptions à retenir : <i>abandonner, apercevoir, atelier, agrandir</i>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "annoncer",
+   [
+    "annoncer",
+    "anoncer"
+   ],
+   "Après <i>a-</i> initial, la consonne est souvent <b>doublée</b> (<i>appeler, arriver, accrocher</i>) ; exceptions à retenir : <i>abandonner, apercevoir, atelier, agrandir</i>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "affreux",
+   [
+    "affreux",
+    "afreux"
+   ],
+   "Après <i>a-</i> initial, la consonne est souvent <b>doublée</b> (<i>appeler, arriver, accrocher</i>) ; exceptions à retenir : <i>abandonner, apercevoir, atelier, agrandir</i>."
+  ],
+  [
+   "<i>Il ___ son chien. (appeler, présent)</i>",
+   "appelle",
+   [
+    "appelle",
+    "apelle",
+    "appele"
+   ],
+   "<i>appeler, jeter</i> doublent la consonne devant un <i>e</i> muet ; avec les rectifications de 1990, les autres verbes en <i>-eler, -eter</i> prennent un <b>accent grave</b> (<i>achète</i>)."
+  ],
+  [
+   "<i>Nous ___ la porte. (fermer, présent)</i>",
+   "fermons",
+   [
+    "fermons",
+    "fermmons"
+   ],
+   "<i>appeler, jeter</i> doublent la consonne devant un <i>e</i> muet ; avec les rectifications de 1990, les autres verbes en <i>-eler, -eter</i> prennent un <b>accent grave</b> (<i>achète</i>)."
+  ],
+  [
+   "<i>Elle ___ ses clés. (jeter, présent)</i>",
+   "jette",
+   [
+    "jette",
+    "jete"
+   ],
+   "<i>appeler, jeter</i> doublent la consonne devant un <i>e</i> muet ; avec les rectifications de 1990, les autres verbes en <i>-eler, -eter</i> prennent un <b>accent grave</b> (<i>achète</i>)."
+  ],
+  [
+   "<i>Tu ___ le chemin. (rappeler, présent)</i>",
+   "rappelles",
+   [
+    "rappelles",
+    "rapelles",
+    "rappeles"
+   ],
+   "<i>appeler, jeter</i> doublent la consonne devant un <i>e</i> muet ; avec les rectifications de 1990, les autres verbes en <i>-eler, -eter</i> prennent un <b>accent grave</b> (<i>achète</i>)."
+  ],
+  [
+   "<i>Ils ___ des fleurs. (acheter, présent)</i>",
+   "achètent",
+   [
+    "achètent",
+    "achettent"
+   ],
+   "<i>appeler, jeter</i> doublent la consonne devant un <i>e</i> muet ; avec les rectifications de 1990, les autres verbes en <i>-eler, -eter</i> prennent un <b>accent grave</b> (<i>achète</i>)."
+  ],
+  [
+   "<i>Ils ___ la balle. (jeter, présent)</i>",
+   "jettent",
+   [
+    "jettent",
+    "jetent"
+   ],
+   "<i>appeler, jeter</i> doublent la consonne devant un <i>e</i> muet ; avec les rectifications de 1990, les autres verbes en <i>-eler, -eter</i> prennent un <b>accent grave</b> (<i>achète</i>)."
+  ]
+ ],
+ "ceint:orthographe-5-verte": [
+  [
+   "<i>des chaussettes (rouge)</i>",
+   "rouges",
+   [
+    "rouge",
+    "rouges"
+   ],
+   "<i>rouge</i> est un adjectif simple : il <b>s’accorde</b>."
+  ],
+  [
+   "<i>des yeux (marron)</i>",
+   "marron",
+   [
+    "marron",
+    "marrons"
+   ],
+   "<i>marron</i> vient d’un nom (le fruit) : il reste <b>invariable</b>."
+  ],
+  [
+   "<i>des robes (orange)</i>",
+   "orange",
+   [
+    "orange",
+    "oranges"
+   ],
+   "<i>orange</i> vient d’un nom (le fruit) : <b>invariable</b>."
+  ],
+  [
+   "<i>des pulls (vert foncé)</i>",
+   "vert foncé",
+   [
+    "vert foncé",
+    "verts foncés"
+   ],
+   "Adjectif de couleur <b>composé</b> : invariable."
+  ],
+  [
+   "<i>des fleurs (violet)</i>",
+   "violettes",
+   [
+    "violet",
+    "violettes"
+   ],
+   "<i>violet</i> est un adjectif simple : il s’accorde (<i>violettes</i>)."
+  ],
+  [
+   "<i>des cheveux (châtain)</i>",
+   "châtains",
+   [
+    "châtain",
+    "châtains"
+   ],
+   "<i>châtain</i> est un adjectif simple : il s’accorde."
+  ],
+  [
+   "<i>des vestes (bleu marine)</i>",
+   "bleu marine",
+   [
+    "bleu marine",
+    "bleues marines"
+   ],
+   "Couleur <b>composée</b> : invariable."
+  ],
+  [
+   "<i>des rubans (rose)</i>",
+   "roses",
+   [
+    "rose",
+    "roses"
+   ],
+   "<i>rose</i> fait partie des exceptions : il <b>s’accorde</b>, comme <i>mauve, pourpre, fauve</i>."
+  ],
+  [
+   "<i>des tee-shirts (kaki)</i>",
+   "kaki",
+   [
+    "kaki",
+    "kakis"
+   ],
+   "<i>kaki</i> vient d’un nom : <b>invariable</b>."
+  ],
+  [
+   "<i>des jupes (noir)</i>",
+   "noires",
+   [
+    "noir",
+    "noires"
+   ],
+   "<i>noir</i> : adjectif simple, il s’accorde."
+  ],
+  [
+   "<i>des murs (gris clair)</i>",
+   "gris clair",
+   [
+    "gris clair",
+    "gris clairs"
+   ],
+   "Couleur <b>composée</b> : invariable."
+  ],
+  [
+   "<i>des chemises (jaune citron)</i>",
+   "jaune citron",
+   [
+    "jaune citron",
+    "jaunes citrons"
+   ],
+   "Couleur <b>composée</b> : invariable."
+  ],
+  [
+   "<i>des écharpes (mauve)</i>",
+   "mauves",
+   [
+    "mauve",
+    "mauves"
+   ],
+   "<i>mauve</i> est une exception : il <b>s’accorde</b>."
+  ],
+  [
+   "<i>des baskets (turquoise)</i>",
+   "turquoise",
+   [
+    "turquoise",
+    "turquoises"
+   ],
+   "<i>turquoise</i> vient d’un nom (la pierre) : invariable."
+  ],
+  [
+   "<i>des tulipes (blanc)</i>",
+   "blanches",
+   [
+    "blanches",
+    "blancs"
+   ],
+   "<i>blanc</i> : adjectif simple, accord au <b>féminin pluriel</b>."
+  ],
+  [
+   "<i>des yeux (noisette)</i>",
+   "noisette",
+   [
+    "noisette",
+    "noisettes"
+   ],
+   "<i>noisette</i> vient d’un nom : invariable."
+  ],
+  [
+   "Quel groupe est bien écrit ?",
+   "des sacs bleu ciel",
+   [
+    "des sacs bleu ciel",
+    "des sacs bleus ciel",
+    "des sacs bleus ciels"
+   ],
+   "Couleur composée ou venue d’un nom : <b>invariable</b>."
+  ],
+  [
+   "Quel groupe est bien écrit ?",
+   "des volets vert pomme",
+   [
+    "des volets vert pomme",
+    "des volets verts pomme",
+    "des volets verts pommes"
+   ],
+   "Couleur composée ou venue d’un nom : <b>invariable</b>."
+  ],
+  [
+   "Quel groupe est bien écrit ?",
+   "des robes rouge foncé",
+   [
+    "des robes rouge foncé",
+    "des robes rouges foncé",
+    "des robes rouges foncées"
+   ],
+   "Couleur composée ou venue d’un nom : <b>invariable</b>."
+  ],
+  [
+   "Quel groupe est bien écrit ?",
+   "des bonnets marron",
+   [
+    "des bonnet marron",
+    "des bonnets marron",
+    "des bonnets marrons"
+   ],
+   "Couleur composée ou venue d’un nom : <b>invariable</b>."
   ]
  ],
  "ceint:orthographe-6-blanche": [
@@ -74613,6 +76321,194 @@ Object.assign(window.CARTES_FC, {
    "<i>yeux</i> : masculin pluriel, <b><i>brillants</i></b>."
   ]
  ],
+ "ceint:orthographe-6-marron": [
+  [
+   "Quel mot est bien écrit ?",
+   "le galop",
+   [
+    "le galo",
+    "le galop"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>galoper</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "le sirop",
+   [
+    "le siro",
+    "le sirop"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>siroter</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "un tapis",
+   [
+    "un tapi",
+    "un tapis"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>tapisser</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "le bord",
+   [
+    "le bor",
+    "le bord"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>border</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "un camp",
+   [
+    "un cam",
+    "un camp"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>camper</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "un tricot",
+   [
+    "un trico",
+    "un tricot"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>tricoter</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "un chant",
+   [
+    "un chan",
+    "un chant"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>chanter</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "le lard",
+   [
+    "le lar",
+    "le lard"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>larder</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "un bavard",
+   [
+    "un bavar",
+    "un bavard"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>bavarder</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "un regard",
+   [
+    "un regar",
+    "un regard"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>regarder</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "le sport",
+   [
+    "le spor",
+    "le sport"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>sportif</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "un rang",
+   [
+    "un ran",
+    "un rang"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>ranger</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "le plomb",
+   [
+    "le plom",
+    "le plomb"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>plombier</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "un récit",
+   [
+    "un réci",
+    "un récit"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>réciter</i></b>."
+  ],
+  [
+   "Le masculin de <i>grande</i> s’écrit :",
+   "grand",
+   [
+    "grand",
+    "gran",
+    "grant"
+   ],
+   "Le <b>féminin</b> fait entendre la lettre muette du masculin."
+  ],
+  [
+   "Le masculin de <i>longue</i> s’écrit :",
+   "long",
+   [
+    "long",
+    "lon",
+    "lont"
+   ],
+   "Le <b>féminin</b> fait entendre la lettre muette du masculin."
+  ],
+  [
+   "Le masculin de <i>blanche</i> s’écrit :",
+   "blanc",
+   [
+    "blanc",
+    "blan",
+    "blanq"
+   ],
+   "Le <b>féminin</b> fait entendre la lettre muette du masculin."
+  ],
+  [
+   "Le masculin de <i>ronde</i> s’écrit :",
+   "rond",
+   [
+    "rond",
+    "ron",
+    "ront"
+   ],
+   "Le <b>féminin</b> fait entendre la lettre muette du masculin."
+  ],
+  [
+   "Le masculin de <i>lourde</i> s’écrit :",
+   "lourd",
+   [
+    "lourd",
+    "lour",
+    "lourt"
+   ],
+   "Le <b>féminin</b> fait entendre la lettre muette du masculin."
+  ],
+  [
+   "Le masculin de <i>haute</i> s’écrit :",
+   "haut",
+   [
+    "haut",
+    "hau",
+    "haud"
+   ],
+   "Le <b>féminin</b> fait entendre la lettre muette du masculin."
+  ]
+ ],
  "ceint:vocabulaire-3-marron": [
   [
    "Un homme <i>pusillanime</i> est…",
@@ -74813,6 +76709,410 @@ Object.assign(window.CARTES_FC, {
     "une comparaison"
    ],
    "Le <b>pléonasme</b> répète une idée déjà exprimée."
+  ]
+ ],
+ "ceint:vocabulaire-3-orange": [
+  [
+   "Le mot <i>admirable</i> est…",
+   "mélioratif",
+   [
+    "mélioratif",
+    "péjoratif",
+    "neutre"
+   ],
+   "Un mot <b>mélioratif</b> valorise ; un mot <b>péjoratif</b> dévalorise."
+  ],
+  [
+   "Le mot <i>médiocre</i> est…",
+   "péjoratif",
+   [
+    "mélioratif",
+    "péjoratif",
+    "neutre"
+   ],
+   "Un mot <b>mélioratif</b> valorise ; un mot <b>péjoratif</b> dévalorise."
+  ],
+  [
+   "Le mot <i>remarquable</i> est…",
+   "mélioratif",
+   [
+    "mélioratif",
+    "péjoratif",
+    "neutre"
+   ],
+   "Un mot <b>mélioratif</b> valorise ; un mot <b>péjoratif</b> dévalorise."
+  ],
+  [
+   "Le mot <i>lamentable</i> est…",
+   "péjoratif",
+   [
+    "mélioratif",
+    "péjoratif",
+    "neutre"
+   ],
+   "Un mot <b>mélioratif</b> valorise ; un mot <b>péjoratif</b> dévalorise."
+  ],
+  [
+   "Le mot <i>une prouesse</i> est…",
+   "mélioratif",
+   [
+    "mélioratif",
+    "péjoratif",
+    "neutre"
+   ],
+   "Un mot <b>mélioratif</b> valorise ; un mot <b>péjoratif</b> dévalorise."
+  ],
+  [
+   "Le mot <i>un torchon (pour un texte)</i> est…",
+   "péjoratif",
+   [
+    "mélioratif",
+    "péjoratif",
+    "neutre"
+   ],
+   "Un mot <b>mélioratif</b> valorise ; un mot <b>péjoratif</b> dévalorise."
+  ],
+  [
+   "Le mot <i>ingénieux</i> est…",
+   "mélioratif",
+   [
+    "mélioratif",
+    "péjoratif",
+    "neutre"
+   ],
+   "Un mot <b>mélioratif</b> valorise ; un mot <b>péjoratif</b> dévalorise."
+  ],
+  [
+   "Le mot <i>criard</i> est…",
+   "péjoratif",
+   [
+    "mélioratif",
+    "péjoratif",
+    "neutre"
+   ],
+   "Un mot <b>mélioratif</b> valorise ; un mot <b>péjoratif</b> dévalorise."
+  ],
+  [
+   "<i>Il est évident que ce projet échouera.</i> L’auteur exprime…",
+   "une certitude",
+   [
+    "une certitude",
+    "un doute",
+    "un souhait"
+   ],
+   "Les <b>modalisateurs</b> (<i>évident, se pourrait, convaincu, sans doute</i>) disent le degré de certitude de l’auteur."
+  ],
+  [
+   "<i>Il se pourrait que nous ayons tort.</i> L’auteur exprime…",
+   "un doute",
+   [
+    "une certitude",
+    "un doute",
+    "un ordre"
+   ],
+   "Les <b>modalisateurs</b> (<i>évident, se pourrait, convaincu, sans doute</i>) disent le degré de certitude de l’auteur."
+  ],
+  [
+   "<i>Je suis convaincu que l’école doit changer.</i> L’auteur exprime…",
+   "une opinion ferme",
+   [
+    "une opinion ferme",
+    "une hésitation",
+    "un fait"
+   ],
+   "Les <b>modalisateurs</b> (<i>évident, se pourrait, convaincu, sans doute</i>) disent le degré de certitude de l’auteur."
+  ],
+  [
+   "<i>Sans doute ce film plaira-t-il.</i> L’auteur exprime…",
+   "une probabilité",
+   [
+    "une certitude absolue",
+    "une probabilité",
+    "un refus"
+   ],
+   "Les <b>modalisateurs</b> (<i>évident, se pourrait, convaincu, sans doute</i>) disent le degré de certitude de l’auteur."
+  ],
+  [
+   "<i>D’une part…, d’autre part…</i> sert à…",
+   "ajouter un argument",
+   [
+    "ajouter un argument",
+    "conclure",
+    "s’opposer"
+   ],
+   "Les <b>connecteurs logiques</b> organisent l’argumentation."
+  ],
+  [
+   "<i>En définitive</i> sert à…",
+   "conclure",
+   [
+    "ajouter un argument",
+    "conclure",
+    "donner un exemple"
+   ],
+   "Les <b>connecteurs logiques</b> organisent l’argumentation."
+  ],
+  [
+   "<i>Certes…, mais…</i> sert à…",
+   "concéder puis s’opposer",
+   [
+    "concéder puis s’opposer",
+    "donner un exemple",
+    "conclure"
+   ],
+   "Les <b>connecteurs logiques</b> organisent l’argumentation."
+  ],
+  [
+   "<i>Par exemple</i> sert à…",
+   "illustrer un argument",
+   [
+    "illustrer un argument",
+    "conclure",
+    "s’opposer"
+   ],
+   "Les <b>connecteurs logiques</b> organisent l’argumentation."
+  ],
+  [
+   "<i>En revanche</i> sert à…",
+   "s’opposer",
+   [
+    "ajouter un argument",
+    "s’opposer",
+    "conclure"
+   ],
+   "Les <b>connecteurs logiques</b> organisent l’argumentation."
+  ],
+  [
+   "<i>C’est pourquoi</i> sert à…",
+   "annoncer une conséquence",
+   [
+    "annoncer une conséquence",
+    "donner une cause",
+    "s’opposer"
+   ],
+   "Les <b>connecteurs logiques</b> organisent l’argumentation."
+  ],
+  [
+   "<i>Un ___ est une idée qu’on défend.</i>",
+   "argument",
+   [
+    "argument",
+    "exemple",
+    "sujet"
+   ],
+   "L’<b>argument</b> est l’idée ; l’<b>exemple</b> l’illustre."
+  ],
+  [
+   "<i>Un ___ est un cas précis qui illustre une idée.</i>",
+   "exemple",
+   [
+    "argument",
+    "exemple",
+    "thème"
+   ],
+   "L’<b>argument</b> est l’idée ; l’<b>exemple</b> l’illustre."
+  ]
+ ],
+ "ceint:vocabulaire-3-verte": [
+  [
+   "<i>Ses yeux sont des étoiles.</i> Quelle figure de style ?",
+   "une métaphore",
+   [
+    "une comparaison",
+    "une métaphore",
+    "une personnification"
+   ],
+   "<b>Comparaison</b> : outil (<i>comme</i>) ; <b>métaphore</b> : image sans outil ; <b>hyperbole</b> : exagération ; <b>litote</b> : dire moins pour suggérer plus ; <b>oxymore</b> : deux mots contraires réunis ; <b>personnification</b> : chose qui agit comme une personne."
+  ],
+  [
+   "<i>Il est fort comme un bœuf.</i> Quelle figure de style ?",
+   "une comparaison",
+   [
+    "une comparaison",
+    "une litote",
+    "une métaphore"
+   ],
+   "<b>Comparaison</b> : outil (<i>comme</i>) ; <b>métaphore</b> : image sans outil ; <b>hyperbole</b> : exagération ; <b>litote</b> : dire moins pour suggérer plus ; <b>oxymore</b> : deux mots contraires réunis ; <b>personnification</b> : chose qui agit comme une personne."
+  ],
+  [
+   "<i>Je te l’ai dit cent fois !</i> Quelle figure de style ?",
+   "une hyperbole",
+   [
+    "une hyperbole",
+    "une litote",
+    "une métaphore"
+   ],
+   "<b>Comparaison</b> : outil (<i>comme</i>) ; <b>métaphore</b> : image sans outil ; <b>hyperbole</b> : exagération ; <b>litote</b> : dire moins pour suggérer plus ; <b>oxymore</b> : deux mots contraires réunis ; <b>personnification</b> : chose qui agit comme une personne."
+  ],
+  [
+   "<i>Il n’est pas bête.</i> (= il est intelligent) Quelle figure de style ?",
+   "une litote",
+   [
+    "un oxymore",
+    "une hyperbole",
+    "une litote"
+   ],
+   "<b>Comparaison</b> : outil (<i>comme</i>) ; <b>métaphore</b> : image sans outil ; <b>hyperbole</b> : exagération ; <b>litote</b> : dire moins pour suggérer plus ; <b>oxymore</b> : deux mots contraires réunis ; <b>personnification</b> : chose qui agit comme une personne."
+  ],
+  [
+   "<i>Un silence assourdissant</i> Quelle figure de style ?",
+   "un oxymore",
+   [
+    "un oxymore",
+    "une comparaison",
+    "une litote"
+   ],
+   "<b>Comparaison</b> : outil (<i>comme</i>) ; <b>métaphore</b> : image sans outil ; <b>hyperbole</b> : exagération ; <b>litote</b> : dire moins pour suggérer plus ; <b>oxymore</b> : deux mots contraires réunis ; <b>personnification</b> : chose qui agit comme une personne."
+  ],
+  [
+   "<i>Le vent hurle dans la nuit.</i> Quelle figure de style ?",
+   "une personnification",
+   [
+    "une comparaison",
+    "une métaphore",
+    "une personnification"
+   ],
+   "<b>Comparaison</b> : outil (<i>comme</i>) ; <b>métaphore</b> : image sans outil ; <b>hyperbole</b> : exagération ; <b>litote</b> : dire moins pour suggérer plus ; <b>oxymore</b> : deux mots contraires réunis ; <b>personnification</b> : chose qui agit comme une personne."
+  ],
+  [
+   "<i>Elle est belle comme le jour.</i> Quelle figure de style ?",
+   "une comparaison",
+   [
+    "une comparaison",
+    "une litote",
+    "une métaphore"
+   ],
+   "<b>Comparaison</b> : outil (<i>comme</i>) ; <b>métaphore</b> : image sans outil ; <b>hyperbole</b> : exagération ; <b>litote</b> : dire moins pour suggérer plus ; <b>oxymore</b> : deux mots contraires réunis ; <b>personnification</b> : chose qui agit comme une personne."
+  ],
+  [
+   "<i>Une mer de nuages</i> Quelle figure de style ?",
+   "une métaphore",
+   [
+    "une comparaison",
+    "une métaphore",
+    "une personnification"
+   ],
+   "<b>Comparaison</b> : outil (<i>comme</i>) ; <b>métaphore</b> : image sans outil ; <b>hyperbole</b> : exagération ; <b>litote</b> : dire moins pour suggérer plus ; <b>oxymore</b> : deux mots contraires réunis ; <b>personnification</b> : chose qui agit comme une personne."
+  ],
+  [
+   "<i>Je meurs de faim.</i> Quelle figure de style ?",
+   "une hyperbole",
+   [
+    "une hyperbole",
+    "une litote",
+    "une métaphore"
+   ],
+   "<b>Comparaison</b> : outil (<i>comme</i>) ; <b>métaphore</b> : image sans outil ; <b>hyperbole</b> : exagération ; <b>litote</b> : dire moins pour suggérer plus ; <b>oxymore</b> : deux mots contraires réunis ; <b>personnification</b> : chose qui agit comme une personne."
+  ],
+  [
+   "<i>Cette sombre clarté</i> Quelle figure de style ?",
+   "un oxymore",
+   [
+    "un oxymore",
+    "une comparaison",
+    "une litote"
+   ],
+   "<b>Comparaison</b> : outil (<i>comme</i>) ; <b>métaphore</b> : image sans outil ; <b>hyperbole</b> : exagération ; <b>litote</b> : dire moins pour suggérer plus ; <b>oxymore</b> : deux mots contraires réunis ; <b>personnification</b> : chose qui agit comme une personne."
+  ],
+  [
+   "<i>La ville s’éveille doucement.</i> Quelle figure de style ?",
+   "une personnification",
+   [
+    "une comparaison",
+    "une métaphore",
+    "une personnification"
+   ],
+   "<b>Comparaison</b> : outil (<i>comme</i>) ; <b>métaphore</b> : image sans outil ; <b>hyperbole</b> : exagération ; <b>litote</b> : dire moins pour suggérer plus ; <b>oxymore</b> : deux mots contraires réunis ; <b>personnification</b> : chose qui agit comme une personne."
+  ],
+  [
+   "<i>Ce n’est pas mauvais.</i> (= c’est très bon) Quelle figure de style ?",
+   "une litote",
+   [
+    "un oxymore",
+    "une hyperbole",
+    "une litote"
+   ],
+   "<b>Comparaison</b> : outil (<i>comme</i>) ; <b>métaphore</b> : image sans outil ; <b>hyperbole</b> : exagération ; <b>litote</b> : dire moins pour suggérer plus ; <b>oxymore</b> : deux mots contraires réunis ; <b>personnification</b> : chose qui agit comme une personne."
+  ],
+  [
+   "Dans <i>Il court comme le vent</i>, l’outil de comparaison est…",
+   "comme",
+   [
+    "comme",
+    "court",
+    "vent"
+   ],
+   "Le <b>comparé</b> est ce dont on parle, le <b>comparant</b> l’image, l’<b>outil</b> le mot qui les relie (<i>comme, tel, pareil à</i>)."
+  ],
+  [
+   "Dans <i>Ce garçon est un vrai lion</i>, le comparant est…",
+   "un vrai lion",
+   [
+    "Ce garçon",
+    "un vrai lion",
+    "est"
+   ],
+   "Le <b>comparé</b> est ce dont on parle, le <b>comparant</b> l’image, l’<b>outil</b> le mot qui les relie (<i>comme, tel, pareil à</i>)."
+  ],
+  [
+   "Dans <i>Ses cheveux, tel un fleuve d’or</i>, l’outil de comparaison est…",
+   "tel",
+   [
+    "tel",
+    "fleuve",
+    "or"
+   ],
+   "Le <b>comparé</b> est ce dont on parle, le <b>comparant</b> l’image, l’<b>outil</b> le mot qui les relie (<i>comme, tel, pareil à</i>)."
+  ],
+  [
+   "<i>Tant de bruit, tant de cris, tant de larmes !</i> La répétition de <i>tant de</i> est…",
+   "une anaphore",
+   [
+    "une anaphore",
+    "une litote",
+    "un oxymore"
+   ],
+   "Chaque figure produit un <b>effet</b> : insistance, intensité, image."
+  ],
+  [
+   "<i>Va, cours, vole, et nous venge.</i> (Corneille) La suite de verbes forme…",
+   "une gradation",
+   [
+    "une gradation",
+    "une litote",
+    "une comparaison"
+   ],
+   "Chaque figure produit un <b>effet</b> : insistance, intensité, image."
+  ],
+  [
+   "<i>Je suis venu, j’ai vu, j’ai vaincu.</i> La construction répétée forme…",
+   "un rythme ternaire",
+   [
+    "un rythme ternaire",
+    "une litote",
+    "un oxymore"
+   ],
+   "Chaque figure produit un <b>effet</b> : insistance, intensité, image."
+  ],
+  [
+   "<i>Il fait un froid de canard.</i> Cette expression est…",
+   "une image figée",
+   [
+    "une image figée",
+    "une litote",
+    "un oxymore"
+   ],
+   "Chaque figure produit un <b>effet</b> : insistance, intensité, image."
+  ],
+  [
+   "<i>Paris s’est réveillé sous la neige.</i> <i>Paris</i> désigne…",
+   "les habitants de Paris",
+   [
+    "les habitants de Paris",
+    "le maire de Paris",
+    "un autre lieu"
+   ],
+   "Chaque figure produit un <b>effet</b> : insistance, intensité, image."
   ]
  ],
  "ceint:vocabulaire-4-blanche": [
@@ -76421,6 +78721,392 @@ Object.assign(window.CARTES_FC, {
     "être léger"
    ],
    "<b>Expression familière</b> : un prix très élevé."
+  ]
+ ],
+ "ceint:vocabulaire-5-verte": [
+  [
+   "<i>Le magicien a fait une ___ étonnante.</i>",
+   "illusion",
+   [
+    "allusion",
+    "illusion"
+   ],
+   "Des <b>paronymes</b> se ressemblent mais n’ont pas le même sens : <i>illusion</i> = apparence trompeuse ; <i>allusion</i> = sous-entendu."
+  ],
+  [
+   "<i>Il a fait ___ à notre dispute sans la nommer.</i>",
+   "allusion",
+   [
+    "allusion",
+    "illusion"
+   ],
+   "Des <b>paronymes</b> se ressemblent mais n’ont pas le même sens : <i>allusion</i> = sous-entendu ; <i>illusion</i> = apparence trompeuse."
+  ],
+  [
+   "<i>Ma grand-mère a quitté le Portugal : elle a ___ en 1970.</i>",
+   "émigré",
+   [
+    "immigré",
+    "émigré"
+   ],
+   "Des <b>paronymes</b> se ressemblent mais n’ont pas le même sens : <b><i>émigrer</i></b> = quitter son pays ; <i>immigrer</i> = arriver dans un pays."
+  ],
+  [
+   "<i>Le témoin a fait une ___ précise de l’accident.</i>",
+   "description",
+   [
+    "description",
+    "prescription"
+   ],
+   "Des <b>paronymes</b> se ressemblent mais n’ont pas le même sens : <i>description</i> = action de décrire ; <i>prescription</i> = ordonnance du médecin."
+  ],
+  [
+   "<i>Le médecin a donné une ___ pour des médicaments.</i>",
+   "prescription",
+   [
+    "description",
+    "prescription"
+   ],
+   "Des <b>paronymes</b> se ressemblent mais n’ont pas le même sens : <i>prescription</i> = ce que le médecin ordonne."
+  ],
+  [
+   "<i>Il faut ___ les règles du jeu.</i>",
+   "respecter",
+   [
+    "inspecter",
+    "respecter"
+   ],
+   "Des <b>paronymes</b> se ressemblent mais n’ont pas le même sens : <i>respecter</i> = obéir à ; <i>inspecter</i> = examiner."
+  ],
+  [
+   "<i>Ce film a eu un grand ___ sur moi.</i>",
+   "effet",
+   [
+    "effet",
+    "méfait"
+   ],
+   "Des <b>paronymes</b> se ressemblent mais n’ont pas le même sens : <i>effet</i> = résultat, impression ; <i>méfait</i> = mauvaise action."
+  ],
+  [
+   "<i>Le voleur a avoué tous ses ___ .</i>",
+   "méfaits",
+   [
+    "effets",
+    "méfaits"
+   ],
+   "Des <b>paronymes</b> se ressemblent mais n’ont pas le même sens : <i>méfait</i> = mauvaise action."
+  ],
+  [
+   "<i>Le directeur va ___ les nouveaux élèves.</i>",
+   "accueillir",
+   [
+    "accueillir",
+    "cueillir"
+   ],
+   "Des <b>paronymes</b> se ressemblent mais n’ont pas le même sens : <i>accueillir</i> = recevoir quelqu’un ; <i>cueillir</i> = ramasser des fleurs ou des fruits."
+  ],
+  [
+   "<i>Ce gâteau est vraiment ___ .</i>",
+   "délicieux",
+   [
+    "délicieux",
+    "délictueux"
+   ],
+   "Des <b>paronymes</b> se ressemblent mais n’ont pas le même sens : <i>délicieux</i> = très bon ; <i>délictueux</i> = qui constitue un délit."
+  ],
+  [
+   "<i>Il y a une grande ___ au musée le dimanche.</i>",
+   "affluence",
+   [
+    "affluence",
+    "influence"
+   ],
+   "Des <b>paronymes</b> se ressemblent mais n’ont pas le même sens : <i>affluence</i> = foule ; <i>influence</i> = action sur quelqu’un."
+  ],
+  [
+   "<i>L’orage est ___ : il va éclater.</i>",
+   "imminent",
+   [
+    "imminent",
+    "éminent"
+   ],
+   "Des <b>paronymes</b> se ressemblent mais n’ont pas le même sens : <i>imminent</i> = qui va arriver très bientôt."
+  ],
+  [
+   "<i>Il a ___ un stylo à son voisin.</i>",
+   "emprunté",
+   [
+    "emporté",
+    "emprunté"
+   ],
+   "Des <b>paronymes</b> se ressemblent mais n’ont pas le même sens : <i>emprunter</i> = prendre pour rendre ensuite ; <i>emporter</i> = prendre avec soi."
+  ],
+  [
+   "<i>Le juge doit rester ___ .</i>",
+   "impartial",
+   [
+    "impartial",
+    "partiel"
+   ],
+   "Des <b>paronymes</b> se ressemblent mais n’ont pas le même sens : <i>impartial</i> = juste, qui ne prend pas parti ; <i>partiel</i> = incomplet."
+  ],
+  [
+   "<i>C’est un savant ___ , connu dans le monde entier.</i>",
+   "éminent",
+   [
+    "éminent",
+    "imminent"
+   ],
+   "Des <b>paronymes</b> : <i>éminent</i> = remarquable ; <i>imminent</i> = qui va arriver très bientôt."
+  ],
+  [
+   "<i>Ce pays accueille beaucoup d’___ chaque année.</i>",
+   "immigrés",
+   [
+    "émigrés",
+    "immigrés"
+   ],
+   "Pour le pays d’arrivée : <b><i>immigrés</i></b> ; pour le pays de départ : <i>émigrés</i>."
+  ],
+  [
+   "<i>conjecture</i> et <i>conjoncture</i> sont…",
+   "des paronymes",
+   [
+    "des paronymes",
+    "des synonymes",
+    "des antonymes"
+   ],
+   "Des <b>paronymes</b> : mots presque identiques à l’oral, de sens différent."
+  ],
+  [
+   "<i>éruption</i> et <i>irruption</i> sont…",
+   "des paronymes",
+   [
+    "des paronymes",
+    "des synonymes",
+    "des antonymes"
+   ],
+   "Des <b>paronymes</b> : mots presque identiques à l’oral, de sens différent."
+  ],
+  [
+   "<i>Le volcan est entré en ___ .</i>",
+   "éruption",
+   [
+    "éruption",
+    "irruption"
+   ],
+   "<i>éruption</i> = sortie de lave ; <i>irruption</i> = entrée brutale (<i>faire irruption dans une pièce</i>)."
+  ],
+  [
+   "<i>Les policiers ont fait ___ dans la maison.</i>",
+   "irruption",
+   [
+    "éruption",
+    "irruption"
+   ],
+   "<i>faire irruption</i> = entrer brutalement."
+  ]
+ ],
+ "ceint:vocabulaire-6-bleue": [
+  [
+   "Quel est le mot générique pour <i>marteau, scie, tournevis</i> ?",
+   "outil",
+   [
+    "outil",
+    "meuble",
+    "jouet"
+   ],
+   "Le mot <b>générique</b> <i>outil</i> englobe tous les mots spécifiques de la liste."
+  ],
+  [
+   "Quel est le mot générique pour <i>carotte, poireau, navet</i> ?",
+   "légume",
+   [
+    "légume",
+    "fruit",
+    "céréale"
+   ],
+   "Le mot <b>générique</b> <i>légume</i> englobe tous les mots spécifiques de la liste."
+  ],
+  [
+   "Quel est le mot générique pour <i>aigle, moineau, pigeon</i> ?",
+   "oiseau",
+   [
+    "oiseau",
+    "insecte",
+    "poisson"
+   ],
+   "Le mot <b>générique</b> <i>oiseau</i> englobe tous les mots spécifiques de la liste."
+  ],
+  [
+   "Quel est le mot générique pour <i>tennis, judo, natation</i> ?",
+   "sport",
+   [
+    "sport",
+    "jeu",
+    "métier"
+   ],
+   "Le mot <b>générique</b> <i>sport</i> englobe tous les mots spécifiques de la liste."
+  ],
+  [
+   "Quel est le mot générique pour <i>vélo, bus, train</i> ?",
+   "moyen de transport",
+   [
+    "moyen de transport",
+    "véhicule à moteur",
+    "jouet"
+   ],
+   "Le mot <b>générique</b> <i>moyen de transport</i> englobe tous les mots spécifiques de la liste."
+  ],
+  [
+   "Quel est le mot générique pour <i>chêne, sapin, bouleau</i> ?",
+   "arbre",
+   [
+    "arbre",
+    "fleur",
+    "fruit"
+   ],
+   "Le mot <b>générique</b> <i>arbre</i> englobe tous les mots spécifiques de la liste."
+  ],
+  [
+   "Quel est le mot générique pour <i>Paris, Lyon, Dakar</i> ?",
+   "ville",
+   [
+    "ville",
+    "pays",
+    "région"
+   ],
+   "Le mot <b>générique</b> <i>ville</i> englobe tous les mots spécifiques de la liste."
+  ],
+  [
+   "Quel est le mot générique pour <i>boulanger, plombier, infirmier</i> ?",
+   "métier",
+   [
+    "métier",
+    "magasin",
+    "outil"
+   ],
+   "Le mot <b>générique</b> <i>métier</i> englobe tous les mots spécifiques de la liste."
+  ],
+  [
+   "Quel mot est un mot spécifique de <i>insecte</i> ?",
+   "fourmi",
+   [
+    "fourmi",
+    "araignée",
+    "escargot"
+   ],
+   "<i>fourmi</i> appartient à la catégorie <b><i>insecte</i></b>."
+  ],
+  [
+   "Quel mot est un fruit ?",
+   "cerise",
+   [
+    "cerise",
+    "carotte",
+    "haricot"
+   ],
+   "<i>cerise</i> est un mot <b>spécifique</b> du générique <i>fruit</i>."
+  ],
+  [
+   "Quel mot est un mot spécifique de <i>instrument de musique</i> ?",
+   "flute",
+   [
+    "flute",
+    "micro",
+    "disque"
+   ],
+   "<i>flute</i> appartient à la catégorie <b><i>instrument de musique</i></b>."
+  ],
+  [
+   "Quel mot est un mot spécifique de <i>mammifère</i> ?",
+   "baleine",
+   [
+    "baleine",
+    "requin",
+    "pingouin"
+   ],
+   "<i>baleine</i> appartient à la catégorie <b><i>mammifère</i></b>."
+  ],
+  [
+   "Quel mot est un mot spécifique de <i>meuble</i> ?",
+   "armoire",
+   [
+    "armoire",
+    "tapis",
+    "lampe"
+   ],
+   "<i>armoire</i> appartient à la catégorie <b><i>meuble</i></b>."
+  ],
+  [
+   "Quel mot est un mot spécifique de <i>vêtement</i> ?",
+   "manteau",
+   [
+    "manteau",
+    "sac",
+    "parapluie"
+   ],
+   "<i>manteau</i> appartient à la catégorie <b><i>vêtement</i></b>."
+  ],
+  [
+   "Quel mot n’appartient pas à la même catégorie ? <i>rose, tulipe, chêne</i>",
+   "chêne",
+   [
+    "rose",
+    "tulipe",
+    "chêne"
+   ],
+   "Les autres mots ont le <b>même générique</b> ; l’intrus n’en fait pas partie."
+  ],
+  [
+   "Quel mot n’appartient pas à la même catégorie ? <i>lion, tigre, requin</i>",
+   "requin",
+   [
+    "lion",
+    "tigre",
+    "requin"
+   ],
+   "Les autres mots ont le <b>même générique</b> ; l’intrus n’en fait pas partie."
+  ],
+  [
+   "Quel mot n’appartient pas à la même catégorie ? <i>jupe, robe, chaussure</i>",
+   "chaussure",
+   [
+    "jupe",
+    "robe",
+    "chaussure"
+   ],
+   "Les autres mots ont le <b>même générique</b> ; l’intrus n’en fait pas partie."
+  ],
+  [
+   "Quel mot n’appartient pas à la même catégorie ? <i>piano, violon, tableau</i>",
+   "tableau",
+   [
+    "piano",
+    "violon",
+    "tableau"
+   ],
+   "Les autres mots ont le <b>même générique</b> ; l’intrus n’en fait pas partie."
+  ],
+  [
+   "Quel mot n’appartient pas à la même catégorie ? <i>lundi, juillet, vendredi</i>",
+   "juillet",
+   [
+    "lundi",
+    "juillet",
+    "vendredi"
+   ],
+   "Les autres mots ont le <b>même générique</b> ; l’intrus n’en fait pas partie."
+  ],
+  [
+   "Quel mot n’appartient pas à la même catégorie ? <i>rouge, vert, rond</i>",
+   "rond",
+   [
+    "rouge",
+    "vert",
+    "rond"
+   ],
+   "Les autres mots ont le <b>même générique</b> ; l’intrus n’en fait pas partie."
   ]
  ],
  "ceint:vocabulaire-6-orange": [
