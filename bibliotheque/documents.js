@@ -29,8 +29,13 @@ const M_FICHES = ["", "Lire et comprendre un texte", "Identifier les genres et l
   "Préparer son travail au brouillon", "Organiser et rédiger un texte", "Se relire et améliorer son écrit", "Écrire selon une consigne et un type de texte",
   "Lire et dire un texte à voix haute", "Réussir une présentation orale et un exposé", "Prendre des notes et réaliser un diaporama",
   "Rendre compte de ses lectures", "Utiliser les outils de la langue", "Apprendre une leçon et mémoriser", "S’organiser pour travailler"];
-const M_PARTIES = [["A", "Lire et comprendre", [1, 2, 3, 4]], ["B", "Écrire et améliorer ses textes", [5, 6, 7, 8]], ["C", "Dire et présenter", [9, 10, 11]],
-  ["D", "Lire pour soi et développer ses outils", [12, 13]], ["E", "Apprendre et travailler efficacement", [14, 15]]];
+/* cinq domaines : [lettre, intitulé, fiches, verbe affiché, complément, couleur, pictogramme] */
+const M_PARTIES = [
+  ["A", "Lire et comprendre", [1, 2, 3, 4], "Lire", "et comprendre", "sarcelle", '<path d="M2 5.5A1.5 1.5 0 0 1 3.5 4H9a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5h-6A1.5 1.5 0 0 1 2 16z"/><path d="M22 5.5A1.5 1.5 0 0 0 20.5 4H15a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5h6a1.5 1.5 0 0 0 1.5-1.5z"/>'],
+  ["B", "Écrire et améliorer ses textes", [5, 6, 7, 8], "Écrire", "et améliorer ses textes", "bleu", '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/><path d="M14 20h6"/>'],
+  ["C", "Dire et présenter", [9, 10, 11], "Dire", "et présenter", "rose", '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/>'],
+  ["D", "Lire pour soi et développer ses outils", [12, 13], "Lire pour soi", "et développer ses outils", "prune", '<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/>'],
+  ["E", "Apprendre et travailler efficacement", [14, 15], "Apprendre", "et travailler efficacement", "ocre", '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>']];
 /* montée en compétences : [6ᵉ, 5ᵉ, 4ᵉ, 3ᵉ] ; "" = fiche non travaillée à ce niveau */
 const M_PALIERS = [null, ["Initiation", "Approfondissement", "Analyse", "Interprétation"], ["Reconnaitre", "Distinguer", "Caractériser", "Mobiliser"],
   ["Décrire", "Interpréter", "Analyser", "Argumenter"], ["", "Initiation", "Analyse", "Analyse approfondie"], ["Chercher", "Organiser", "Planifier", "Construire"],
@@ -148,18 +153,21 @@ function monter(z){
           + M_PALIERS.slice(1).map((P, k) => '<tr><td>' + ficheBtn(k + 1) + '</td>' + P.map(x => '<td>' + (x ? esc(x) : '<span class="dpg-tiret" aria-label="non travaillée">—</span>') + '</td>').join("") + '</tr>').join("") + '</tbody></table></div>';
       return;
     }
-    let h = "";
-    M_PARTIES.forEach(([l, t, F]) => {
+    let h = "", frise = "";
+    M_PARTIES.forEach(([l, t, F, verbe, suite, coul, pic]) => {
       const it = F.filter(f => col === undefined || M_PALIERS[f][col] || L.some(d => mFiche(d) === f)).map(f => {
         const G = L.filter(d => mFiche(d) === f && !mEx(d)).concat(L.filter(d => mFiche(d) === f && mEx(d)));
         return '<li class="dpg-fi" data-fiche="' + f + '" tabindex="-1"><div class="dpg-fh"><span class="dpg-fn">' + f + '</span><h4>' + esc(M_FICHES[f]) + '</h4></div>'
           + (G.length ? '<ol class="dpg-fl">' + G.map((d, i) => { const S = G.filter(x => mEx(x) === mEx(d)); return ligne(d, f + "." + (i + 1), S.indexOf(d), S); }).join("") + '</ol>' : '<p class="dpg-av">Fiche à venir</p>') + '</li>';
       });
-      if(it.length) h += '<section class="dpg-pa"><h3 class="dpg-rub">' + l + '. ' + esc(t) + '</h3><ol class="dpg-fs">' + it.join("") + '</ol></section>';
+      if(!it.length) return;
+      const st = ' style="--g:var(--c-' + coul + ')"', ico = '<svg class="dpg-p" viewBox="0 0 24 24" aria-hidden="true">' + pic + '</svg>';
+      frise += '<li' + st + '><button type="button" data-domaine="' + l + '"><span class="dpg-di">' + ico + '</span><b>' + esc(verbe) + '</b><small>' + F[0] + (F.length > 1 ? "\u2009à\u2009" + F[F.length - 1] : "") + '</small></button></li>';
+      h += '<section class="dpg-pa" data-domaine="' + l + '" tabindex="-1"' + st + '><h3 class="dpg-dt"><span class="dpg-di">' + ico + '</span><span><b>' + esc(verbe) + '</b> ' + esc(suite) + '</span></h3><ol class="dpg-fs">' + it.join("") + '</ol></section>';
     });
     const A = L.filter(d => !mFiche(d));
     if(A.length) h += '<section class="dpg-pa"><h3 class="dpg-rub">Autres documents</h3><ol class="dpg-fl dpg-fl0">' + A.map((d, i) => ligne(d, String(i + 1), i, A)).join("") + '</ol></section>';
-    vue.innerHTML = h;
+    vue.innerHTML = (frise ? '<ol class="dpg-frise" aria-label="Les domaines">' + frise + '</ol>' : "") + h;
   }
   function dessiner(){
     if(!z.querySelector(".dpg-r")) return;
@@ -209,6 +217,7 @@ function monter(z){
     const b = e.target.closest("button"); if(!b) return;
     if(b.dataset.n !== undefined){ choix.n = b.dataset.n; garder(); dessiner(); }
     else if(b.dataset.v !== undefined){ choix.v = b.dataset.v; garder(); dessiner(); }
+    else if(b.dataset.domaine){ const s = z.querySelector('section[data-domaine="' + b.dataset.domaine + '"]'); if(s){ s.scrollIntoView({block: "start", behavior: "smooth"}); s.focus({preventScroll: true}); } }
     else if(b.dataset.aller){
       choix.v = ""; if(choix.n && !M_PALIERS[+b.dataset.aller][M_COL[choix.n]]) choix.n = ""; garder(); dessiner();
       const f = z.querySelector('[data-fiche="' + b.dataset.aller + '"]'); if(f){ f.scrollIntoView({block: "start", behavior: "smooth"}); f.focus({preventScroll: true}); }
@@ -258,7 +267,7 @@ function monter(z){
     w.innerHTML = '<form><div class="dpg-dh"><h2 id="dpg-dt">' + (d ? "Modifier le " : "Ajouter un ") + quoi + '</h2><button type="button" class="dpg-dx" aria-label="Fermer">' + CROIX + '</button></div><div class="dpg-db">'
       + (unLien ? '<label>Adresse<input type="url" name="url" maxlength="1000" required placeholder="https://" value="' + esc(d ? d.url : "") + '"></label>' : '<label>' + (d ? "Remplacer le fichier (facultatif)" : "Fichier") + '<input type="file" name="f" accept=".pdf,.png,.jpg,.jpeg,.webp,.mp3,.docx,.pptx,.xlsx,.odt,.odp,.ods"' + (d ? "" : " required") + '><small>PDF, image, Word, PowerPoint, Excel, OpenDocument ou MP3, ' + Math.floor(D.max / 1048576) + '\u00a0Mo au plus</small></label>')
       + '<label>Titre<input type="text" name="titre" maxlength="120" required value="' + esc(d ? d.titre : "") + '"></label>'
-      + (estMeth ? '<label>Fiche<select class="dpg-s" name="fiche"><option value="0">Aucune (autres documents)</option>' + M_PARTIES.map(p => '<optgroup label="' + p[0] + '. ' + esc(p[1]) + '">' + p[2].map(f => '<option value="' + f + '"' + (d && mFiche(d) === f ? " selected" : "") + '>' + f + '. ' + esc(M_FICHES[f]) + '</option>').join("") + '</optgroup>').join("") + '</select><small>Le document se range sous cette fiche et prend son numéro.</small></label>'
+      + (estMeth ? '<label>Fiche<select class="dpg-s" name="fiche"><option value="0">Aucune (autres documents)</option>' + M_PARTIES.map(p => '<optgroup label="' + esc(p[1]) + '">' + p[2].map(f => '<option value="' + f + '"' + (d && mFiche(d) === f ? " selected" : "") + '>' + f + '. ' + esc(M_FICHES[f]) + '</option>').join("") + '</optgroup>').join("") + '</select><small>Le document se range sous cette fiche et prend son numéro.</small></label>'
         + '<label>Sorte de document<select class="dpg-s" name="sorte"><option value="">Fiche de référence (la même de la 6ᵉ à la 3ᵉ)</option><option value="Entrainement"' + (d && mEx(d) ? " selected" : "") + '>Entrainement (exercices d’application, par niveau)</option></select></label>'
       : '<label>Description (facultatif)<textarea name="desc" rows="2" maxlength="300">' + esc(d ? d.desc : "") + '</textarea></label>'
       + '<label>Partie de la page (facultatif)<input type="text" name="rub" maxlength="60" list="dpg-rubs" value="' + esc(d ? d.rub : "") + '"><small>Par exemple «' + "\u00a0" + '1ᵉʳ trimestre' + "\u00a0" + '»' + NB + ': les documents d’une même partie sont regroupés sous ce titre.</small><datalist id="dpg-rubs">' + [...new Set(D.docs.map(x => x.rub).filter(Boolean))].map(r => '<option value="' + esc(r) + '">').join("") + '</datalist></label>')
