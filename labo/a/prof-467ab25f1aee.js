@@ -2737,7 +2737,7 @@ ${effacerJours(a, id)}`;
      à consolider → commun, acquis → défi) ; l’enseignant assigne l’étape et un chemin à un groupe, l’élève la voit en tête de son accueil. */
   const CH = { bases: 'Bases', commun: 'Commun', defi: 'Défi' };
   const GR = [['bases', 'À travailler', 'chemin Bases'], ['commun', 'À consolider', 'chemin Commun'], ['defi', 'Acquis', 'chemin Défi'], ['sans', 'Sans diagnostic', 'chemin Commun']];
-  const PL = { pid: '', sid: '', plans: null, cl: '' };
+  const PL = { pid: '', sid: '', plans: null, cl: '', ed: '', edPid: '', edSid: '', edCh: '', grp: false };
   const REFP = () => (window.LABO_BILANS_REF || {}).p || {};
   const etapeDe = (pid, sid) => { const p = REFP()[pid]; const i = p ? p.s.findIndex(s => s.id === sid) : -1; return i < 0 ? null : Object.assign({ i }, p.s[i]); };
   function groupeDe(x, pid, st0) {
@@ -2747,11 +2747,37 @@ ${effacerJours(a, id)}`;
     return v.includes('travail') ? 'bases' : v.includes('fragile') ? 'commun' : v.length ? 'defi' : 'bases';
   }
   const faitDe = (x, pid, sid) => { const pr = ((((x && x.etat) || {}).labo || {}).parcours || {}).prog || {}; const r = pr[pid + ':' + sid]; return r && r.done ? r : null; };
+  /* 23/12/2026 (Augustin : « Cette page ne doit servir qu’à faire des changements si nécessaire ») : le travail de chaque élève est
+     donné tout seul par son diagnostic. autoDe refait le calcul du Laboratoire (parcours2.js : prochaines, cheminDe) : première étape ni
+     faite ni acquise dans l’ordre de la progression, chemin selon le diagnostic, choix de l’élève ou changement du professeur. */
+  const jourP = s => { const m = /^(\d\d)\/(\d\d)\/(\d{4})/.exec(s || ''); return m ? m[3] + m[2] + m[1] : ''; };
+  function autoDe(x, niv) {
+    const R = REFP(), L = ((x && x.etat) || {}).labo || {}, P = L.parcours || {}, prog = P.prog || {}, diag = P.diag || {};
+    const base = 'n' + (L.niveau || niv); let pid = R[base] ? base : R['n' + niv] ? 'n' + niv : Object.keys(R)[0], der = '';
+    /* le parcours où l’élève a travaillé en dernier, s’il n’est pas terminé */
+    Object.keys(R).forEach(k => { if (R[k].s.every(s => (prog[k + ':' + s.id] || {}).done)) return;
+      const j = [jourP((diag[k] || {}).date)].concat(R[k].s.map(s => jourP((prog[k + ':' + s.id] || {}).date))).sort().pop(); if (j > der) { der = j; pid = k; } });
+    const p = R[pid], d = groupeDe(x, pid, p.s[0]) !== 'sans', reste = (p.o || p.s.map((s, i) => i)).map(i => p.s[i]).filter(s => !(prog[pid + ':' + s.id] || {}).done);
+    const nec = d ? reste.filter(s => groupeDe(x, pid, s) !== 'defi') : reste, s = (nec.length ? nec : reste)[0] || null;
+    return { pid, d, date: (diag[pid] || {}).date || '', s, faites: p.s.length - reste.length, total: p.s.length };
+  }
+  const cheminAuto = (x, pid, s) => { const g = groupeDe(x, pid, s); return g === 'sans' ? 'commun' : g; };
+  /* ce que l’élève a sous les yeux : le changement du professeur s’il n’est pas encore fait, sinon la suite de son parcours */
+  function suiviDe(e, x, niv) {
+    const a = autoDe(x, niv), q = PL.plans.filter(z => z.el.includes(e.id) && etapeDe(z.pid, z.sid)).sort((m, n) => String(n.date).localeCompare(String(m.date)))
+      .find(z => { const f = faitDe(x, z.pid, z.sid); return !f || jourP(f.date) < String(z.date).slice(0, 10).replace(/-/g, ''); });
+    const pid = q ? q.pid : a.pid, s = q ? etapeDe(q.pid, q.sid) : a.s; if (!s) return { a, pid, s: null };
+    const u = ((((((x && x.etat) || {}).labo || {}).parcours || {}).chemins) || {})[pid + ':' + s.id];
+    const sien = u && CH[u.c] && (!q || u.t > Date.parse(q.date));
+    return { a, q, pid, s, ch: sien ? u.c : q ? q.ch : cheminAuto(x, pid, s), par: q ? 'prof' : sien ? 'eleve' : a.d ? 'diag' : 'sans' };
+  }
+  const optsPid = v => Object.keys(REFP()).map(k => `<option value="${k}"${k === v ? ' selected' : ''}>${esc(REFP()[k].t)}</option>`).join('');
+  const optsSid = (pid, v) => { const p = REFP()[pid]; return (p.o || p.s.map((s, i) => i)).map(i => p.s[i]).map(s => `<option value="${esc(s.id)}"${s.id === v ? ' selected' : ''}>${esc(s.t.replace(/<[^>]+>/g, ''))}</option>`).join(''); };
   async function plan(ctx, force) {
     if (!ctx.clSel || !ctx.classe()) return ctx.cadre('<div class="page-h"><h2>Travail donné</h2><p>Crée d’abord une classe dans Gestion › Classes et élèves.</p></div>');
     ctx.cadre('<p class="muted">Chargement…</p>');
     const { data, c } = await charger(ctx, force);
-    if (force || PL.cl !== ctx.clSel || !PL.plans) { PL.plans = (await ctx.appel('plans', { cl: ctx.clSel })).plans; PL.cl = ctx.clSel; }
+    if (force || PL.cl !== ctx.clSel || !PL.plans) { PL.plans = (await ctx.appel('plans', { cl: ctx.clSel })).plans; if (PL.cl !== ctx.clSel) PL.ed = PL.edPid = PL.edSid = PL.edCh = ''; PL.cl = ctx.clSel; }
     const R = REFP(), pids = Object.keys(R);
     if (!R[PL.pid]) PL.pid = pids.includes('n' + ctx.niv) ? 'n' + ctx.niv : pids[0];
     const p = R[PL.pid]; if (!p.s.some(s => s.id === PL.sid)) PL.sid = p.s[0].id;
@@ -2765,14 +2791,33 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
     const ligne = q => { const s = etapeDe(q.pid, q.sid), faits = q.el.filter(id => faitDe(X[id], q.pid, q.sid)).length;
       return `<tr><td>${esc(frD(new Date(q.date)))}</td><td>${esc((R[q.pid] || {}).t || q.pid)}<br><b>${s ? escI(s.t) : esc(q.sid)}</b></td><td>${CH[q.ch]}</td><td>${q.el.map(nom).join(', ')}</td><td class="n">${faits}${NNB}/${NNB}${q.el.length}</td>
 <td><div class="row"><button class="btn ghost small" type="button" data-x="plan-fiche" data-id="${esc(q.id)}">Fiche</button><button class="btn ghost small" type="button" data-x="plan-retirer" data-id="${esc(q.id)}">Retirer</button></div></td></tr>`; };
-    ctx.cadre(`<div class="page-h"><h2>Travail donné</h2><p>Les groupes de besoin viennent du diagnostic de chaque élève. Assigne une étape et un chemin à un groupe${NB}: l’élève la voit en tête de son accueil («${NNB}Ton travail${NNB}»).</p></div>
-<div class="card p-reg"><div class="p-row"><label class="field">Parcours<select id="pl-pid">${pids.map(k => `<option value="${k}"${k === PL.pid ? ' selected' : ''}>${esc(R[k].t)}</option>`).join('')}</select></label>
-<label class="field">Étape<select id="pl-sid">${p.s.map(s => `<option value="${esc(s.id)}"${s.id === PL.sid ? ' selected' : ''}>${esc(s.id)} · ${esc(s.t.replace(/<[^>]+>/g, ''))}</option>`).join('')}</select></label></div></div>
-<div class="pl-grs">${GR.map(col).join('')}</div>
-<div class="card tw p-table"><h3>Travail assigné</h3>${PL.plans.length ? `<table><thead><tr><th>Date</th><th>Étape</th><th>Chemin</th><th>Élèves</th><th>Faite</th><th></th></tr></thead><tbody>${PL.plans.slice().reverse().map(ligne).join('')}</tbody></table>` : '<p class="small muted">Rien pour l’instant.</p>'}</div>`);
-    const sp = document.getElementById('pl-pid'), ss = document.getElementById('pl-sid');
-    if (sp) sp.addEventListener('change', e => { PL.pid = e.target.value; PL.sid = ''; plan(ctx); });
-    if (ss) ss.addEventListener('change', e => { PL.sid = e.target.value; plan(ctx); });
+    const S = c.eleves.map(e => ({ e, x: X[e.id], v: suiviDe(e, X[e.id], ctx.niv) }));
+    const sansD = S.filter(z => !z.v.a.d), chg = S.filter(z => z.v.q);
+    const PAR = { diag: '<span class="small muted">selon son diagnostic</span>', sans: '<span class="small muted">en attendant le diagnostic</span>', eleve: '<span class="small muted">choisi par l’élève</span>', prof: '<span class="pill warn">changé par toi</span>' };
+    const attend = v => !v.q && !v.a.d && !v.a.faites; /* comme « Ma suite » : le diagnostic d’abord */
+    const rang = ({ e, x, v }) => { const id = esc(e.id);
+      const h = `<tr><td><b>${esc(e.prenom)}</b></td><td>${esc((R[v.a.pid] || {}).t || '')}<br>${v.a.d ? `<span class="small muted">diagnostic fait${v.a.date ? ' le ' + esc(v.a.date) : ''}</span>` : '<span class="pill ko">diagnostic à faire</span>'}</td>
+<td>${attend(v) ? 'Le diagnostic' : v.s ? `<b>${escI(v.s.t)}</b>${v.pid !== v.a.pid ? `<br><span class="small muted">${esc(R[v.pid].t)}</span>` : ''}` : 'Toutes les étapes sont faites'}</td><td>${v.s && !attend(v) ? `${CH[v.ch]}<br>${PAR[v.par]}` : '–'}</td><td class="n">${v.a.faites}${NNB}/${NNB}${v.a.total}</td>
+<td><div class="row">${PL.ed === e.id ? '' : `<button class="btn ghost small" type="button" data-x="plan-modifier" data-el="${id}">Modifier</button>`}${v.q ? `<button class="btn ghost small" type="button" data-x="plan-auto" data-el="${id}">Annuler le changement</button>` : ''}</div></td></tr>`;
+      if (PL.ed !== e.id) return h;
+      const pid = PL.edPid || v.pid, sid = R[pid].s.some(s => s.id === PL.edSid) ? PL.edSid : pid === v.pid && v.s ? v.s.id : R[pid].s[(R[pid].o || [0])[0]].id, ch = PL.edCh || (pid === v.pid && v.s && sid === v.s.id ? v.ch : cheminAuto(x, pid, etapeDe(pid, sid)));
+      return h + `<tr class="pl-ed"><td colspan="6"><div class="p-row"><label class="field">Parcours<select id="pe-pid">${optsPid(pid)}</select></label><label class="field">Étape<select id="pe-sid">${optsSid(pid, sid)}</select></label>
+<label class="field">Chemin<select id="pe-ch">${Object.keys(CH).map(k => `<option value="${k}"${k === ch ? ' selected' : ''}>${CH[k]}</option>`).join('')}</select></label>
+<button class="btn" type="button" data-x="plan-donner" data-el="${id}">Donner à ${esc(e.prenom)}</button><button class="btn ghost" type="button" data-x="plan-fermer">Fermer</button></div></td></tr>`; };
+    ctx.cadre(`<div class="page-h"><h2>Travail donné</h2><p>Tu n’as rien à faire ici${NB}: après son diagnostic, chaque élève reçoit tout seul sa prochaine étape et son chemin. Sers-toi de cette page seulement pour changer quelque chose.</p></div>
+<div class="card tw p-table pl-auto"><h3>Ce que chaque élève a à faire</h3>
+<p class="small muted">${[sansD.length ? `Diagnostic à faire${NB}: ${sansD.map(z => esc(z.e.prenom)).join(', ')}.` : c.eleves.length ? 'Tous les élèves ont fait leur diagnostic.' : 'Aucun élève dans cette classe.', chg.length ? `Changé par toi${NB}: ${chg.map(z => esc(z.e.prenom)).join(', ')}.` : ''].filter(Boolean).join(' ')}</p>
+${S.length ? `<table><thead><tr><th>Élève</th><th>Parcours</th><th>Prochaine étape</th><th>Chemin</th><th>Étapes faites</th><th></th></tr></thead><tbody>${S.map(rang).join('')}</tbody></table>` : ''}</div>
+<details class="card p-reg pl-grp"${PL.grp ? ' open' : ''}><summary>Donner une même étape à plusieurs élèves</summary>
+<p class="small muted">Les groupes viennent du diagnostic. L’élève voit l’étape en tête de son accueil («${NNB}Ton travail${NNB}»), avant la suite de son parcours.</p>
+<div class="p-row"><label class="field">Parcours<select id="pl-pid">${optsPid(PL.pid)}</select></label>
+<label class="field">Étape<select id="pl-sid">${optsSid(PL.pid, PL.sid)}</select></label></div>
+<div class="pl-grs">${GR.map(col).join('')}</div></details>
+${PL.plans.length ? `<div class="card tw p-table"><h3>Tes changements</h3><table><thead><tr><th>Date</th><th>Étape</th><th>Chemin</th><th>Élèves</th><th>Faite</th><th></th></tr></thead><tbody>${PL.plans.slice().reverse().map(ligne).join('')}</tbody></table></div>` : ''}`);
+    const sur = (id, f) => { const z = document.getElementById(id); if (z) z.addEventListener('change', e => { f(e.target.value); plan(ctx); }); };
+    sur('pl-pid', v => { PL.pid = v; PL.sid = ''; }); sur('pl-sid', v => { PL.sid = v; });
+    sur('pe-pid', v => { PL.edPid = v; PL.edSid = ''; PL.edCh = ''; }); sur('pe-sid', v => { PL.edPid = document.getElementById('pe-pid').value; PL.edSid = v; PL.edCh = ''; });
+    const dg = document.querySelector('.pl-grp'); if (dg) dg.addEventListener('toggle', () => { PL.grp = dg.open; });
   }
   function fiche(titreP, s, ch, noms) {
     const w = window.open('', '_blank'); if (!w) return;
@@ -2789,6 +2834,18 @@ ${G[g].length ? `<ul class="pl-el">${G[g].map(e => `<li><label><input type="chec
       if (!el.length) return ctx.flash('Coche au moins un élève.', true);
       PL.plans = (await ctx.appel('plan-ajouter', { cl: ctx.clSel, pid: PL.pid, sid: PL.sid, ch: t.dataset.ch, el })).plans;
       await plan(ctx); return ctx.flash(`Étape assignée à ${el.length} élève${el.length > 1 ? 's' : ''}.`);
+    }
+    const fermer = () => { PL.ed = PL.edPid = PL.edSid = PL.edCh = ''; }, prenom = id => (c.eleves.find(e => e.id === id) || { prenom: 'l’élève' }).prenom;
+    if (x === 'plan-modifier') { fermer(); PL.ed = t.dataset.el; return plan(ctx); }
+    if (x === 'plan-fermer') { fermer(); return plan(ctx); }
+    if (x === 'plan-donner') {
+      const v = k => document.getElementById('pe-' + k).value;
+      PL.plans = (await ctx.appel('plan-ajouter', { cl: ctx.clSel, pid: v('pid'), sid: v('sid'), ch: v('ch'), el: [t.dataset.el] })).plans;
+      fermer(); await plan(ctx); return ctx.flash(`Étape donnée à ${prenom(t.dataset.el)}.`);
+    }
+    if (x === 'plan-auto') { /* annule tous les changements de cet élève : il reprend la suite donnée par son diagnostic */
+      PL.plans = (await ctx.appel('plan-retirer', { cl: ctx.clSel, el: t.dataset.el })).plans;
+      fermer(); await plan(ctx); return ctx.flash(`${prenom(t.dataset.el)} reprend la suite de son parcours.`);
     }
     if (x === 'plan-retirer') { if (!confirm('Retirer ce travail ? Les élèves ne le verront plus.')) return; PL.plans = (await ctx.appel('plan-retirer', { cl: ctx.clSel, id: t.dataset.id })).plans; await plan(ctx); return ctx.flash('Travail retiré.'); }
     if (x === 'plan-fiche') {
