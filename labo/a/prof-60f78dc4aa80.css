@@ -2041,6 +2041,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.9em}
 .tb-v.g2 .tb-vi,.tb-v.g3 .tb-vi{color:var(--tb-ko);background:color-mix(in srgb,var(--tb-ko) 14%,transparent)}
 .tb-v.g3{border-color:var(--tb-ko)}
 .tb-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start}
+.tb-cols.tb-afaire{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))} /* À faire : 4 cartes en 2 × 2, jamais une seule sur sa ligne (Augustin, 23/12/2026) */
 .tb-badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:8px}
 .tb-badge{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 12px;border-radius:12px;border:1px dashed var(--line);color:var(--muted);opacity:.62}
 .tb-badge .small{font-size:.76rem}
