@@ -66588,7 +66588,7 @@ Object.assign(window.CARTES_FC, {
    "Si le verbe principal est au <b>présent</b> ou au <b>futur</b>, la subordonnée garde le temps de la situation. S’il est au <b>passé</b> : simultanéité → <b>imparfait</b> ; antériorité → <b>plus-que-parfait</b> ; postériorité → <b>conditionnel présent</b>."
   ],
   [
-   "<i>J’ignorais que tu <b>……</b> le piano. (jouer, en même temps)</i>",
+   "<i>J’ignorais que tu <b>……</b> du piano. (jouer, en même temps)</i>",
    "jouais",
    [
     "jouais",
@@ -90094,6 +90094,186 @@ Object.assign(window.CARTES_FC, {
     "coffres-fort"
    ],
    "Dans un mot composé, seuls les <b>noms et adjectifs</b> prennent la marque du pluriel, si le sens le permet. Avec les rectifications de 1990, les noms formés d’un <b>verbe + nom</b> prennent un <i>s</i> à la fin au pluriel (<i>des porte-monnaies</i>), et l’<b>adverbe</b> reste invariable."
+  ],
+  [
+   "<i>des <b>……</b> (wagon-lit)</i>",
+   "wagons-lits",
+   [
+    "wagons-lits",
+    "wagon-lits",
+    "wagons-lit"
+   ],
+   "Dans un mot composé, seuls les <b>noms</b> et les <b>adjectifs</b> peuvent prendre la marque du pluriel ; le <b>verbe</b>, l’<b>adverbe</b> et la <b>préposition</b> restent invariables. Rectifications de 1990 : verbe + nom → <i>s</i> final au pluriel (<i>des compte-gouttes</i>). Dans un adjectif composé de deux adjectifs, les deux s’accordent (<i>des enfants sourds-muets</i>), mais un élément adverbial reste invariable (<i>des nouveau-nés</i>). Une couleur composée est invariable (<i>des yeux bleu-vert</i>)."
+  ],
+  [
+   "<i>des <b>……</b> (compte-goutte)</i>",
+   "compte-gouttes",
+   [
+    "compte-gouttes",
+    "comptes-gouttes",
+    "comptes-goutte"
+   ],
+   "Dans un mot composé, seuls les <b>noms</b> et les <b>adjectifs</b> peuvent prendre la marque du pluriel ; le <b>verbe</b>, l’<b>adverbe</b> et la <b>préposition</b> restent invariables. Rectifications de 1990 : verbe + nom → <i>s</i> final au pluriel (<i>des compte-gouttes</i>). Dans un adjectif composé de deux adjectifs, les deux s’accordent (<i>des enfants sourds-muets</i>), mais un élément adverbial reste invariable (<i>des nouveau-nés</i>). Une couleur composée est invariable (<i>des yeux bleu-vert</i>)."
+  ],
+  [
+   "<i>des <b>……</b> (chef-d’œuvre)</i>",
+   "chefs-d’œuvre",
+   [
+    "chefs-d’œuvre",
+    "chef-d’œuvres",
+    "chefs-d’œuvres"
+   ],
+   "Dans un mot composé, seuls les <b>noms</b> et les <b>adjectifs</b> peuvent prendre la marque du pluriel ; le <b>verbe</b>, l’<b>adverbe</b> et la <b>préposition</b> restent invariables. Rectifications de 1990 : verbe + nom → <i>s</i> final au pluriel (<i>des compte-gouttes</i>). Dans un adjectif composé de deux adjectifs, les deux s’accordent (<i>des enfants sourds-muets</i>), mais un élément adverbial reste invariable (<i>des nouveau-nés</i>). Une couleur composée est invariable (<i>des yeux bleu-vert</i>)."
+  ],
+  [
+   "<i>des <b>……</b> (pomme de terre)</i>",
+   "pommes de terre",
+   [
+    "pommes de terre",
+    "pomme de terres",
+    "pommes de terres"
+   ],
+   "Dans un mot composé, seuls les <b>noms</b> et les <b>adjectifs</b> peuvent prendre la marque du pluriel ; le <b>verbe</b>, l’<b>adverbe</b> et la <b>préposition</b> restent invariables. Rectifications de 1990 : verbe + nom → <i>s</i> final au pluriel (<i>des compte-gouttes</i>). Dans un adjectif composé de deux adjectifs, les deux s’accordent (<i>des enfants sourds-muets</i>), mais un élément adverbial reste invariable (<i>des nouveau-nés</i>). Une couleur composée est invariable (<i>des yeux bleu-vert</i>)."
+  ],
+  [
+   "<i>des <b>……</b> (avant-bras)</i>",
+   "avant-bras",
+   [
+    "avant-bras",
+    "avants-bras",
+    "avant-brass"
+   ],
+   "Dans un mot composé, seuls les <b>noms</b> et les <b>adjectifs</b> peuvent prendre la marque du pluriel ; le <b>verbe</b>, l’<b>adverbe</b> et la <b>préposition</b> restent invariables. Rectifications de 1990 : verbe + nom → <i>s</i> final au pluriel (<i>des compte-gouttes</i>). Dans un adjectif composé de deux adjectifs, les deux s’accordent (<i>des enfants sourds-muets</i>), mais un élément adverbial reste invariable (<i>des nouveau-nés</i>). Une couleur composée est invariable (<i>des yeux bleu-vert</i>)."
+  ],
+  [
+   "<i>des <b>……</b> (gratte-ciel)</i>",
+   "gratte-ciels",
+   [
+    "gratte-ciels",
+    "grattes-ciels",
+    "grattes-ciel"
+   ],
+   "Dans un mot composé, seuls les <b>noms</b> et les <b>adjectifs</b> peuvent prendre la marque du pluriel ; le <b>verbe</b>, l’<b>adverbe</b> et la <b>préposition</b> restent invariables. Rectifications de 1990 : verbe + nom → <i>s</i> final au pluriel (<i>des compte-gouttes</i>). Dans un adjectif composé de deux adjectifs, les deux s’accordent (<i>des enfants sourds-muets</i>), mais un élément adverbial reste invariable (<i>des nouveau-nés</i>). Une couleur composée est invariable (<i>des yeux bleu-vert</i>)."
+  ],
+  [
+   "<i>des <b>……</b> (grand-oncle)</i>",
+   "grands-oncles",
+   [
+    "grands-oncles",
+    "grand-oncles",
+    "grands-oncle"
+   ],
+   "Dans un mot composé, seuls les <b>noms</b> et les <b>adjectifs</b> peuvent prendre la marque du pluriel ; le <b>verbe</b>, l’<b>adverbe</b> et la <b>préposition</b> restent invariables. Rectifications de 1990 : verbe + nom → <i>s</i> final au pluriel (<i>des compte-gouttes</i>). Dans un adjectif composé de deux adjectifs, les deux s’accordent (<i>des enfants sourds-muets</i>), mais un élément adverbial reste invariable (<i>des nouveau-nés</i>). Une couleur composée est invariable (<i>des yeux bleu-vert</i>)."
+  ],
+  [
+   "<i>des <b>……</b> (beau-frère)</i>",
+   "beaux-frères",
+   [
+    "beaux-frères",
+    "beau-frères",
+    "beaux-frère"
+   ],
+   "Dans un mot composé, seuls les <b>noms</b> et les <b>adjectifs</b> peuvent prendre la marque du pluriel ; le <b>verbe</b>, l’<b>adverbe</b> et la <b>préposition</b> restent invariables. Rectifications de 1990 : verbe + nom → <i>s</i> final au pluriel (<i>des compte-gouttes</i>). Dans un adjectif composé de deux adjectifs, les deux s’accordent (<i>des enfants sourds-muets</i>), mais un élément adverbial reste invariable (<i>des nouveau-nés</i>). Une couleur composée est invariable (<i>des yeux bleu-vert</i>)."
+  ],
+  [
+   "<i>des <b>……</b> (sous-marin)</i>",
+   "sous-marins",
+   [
+    "sous-marins",
+    "sous-marin",
+    "souss-marins"
+   ],
+   "Dans un mot composé, seuls les <b>noms</b> et les <b>adjectifs</b> peuvent prendre la marque du pluriel ; le <b>verbe</b>, l’<b>adverbe</b> et la <b>préposition</b> restent invariables. Rectifications de 1990 : verbe + nom → <i>s</i> final au pluriel (<i>des compte-gouttes</i>). Dans un adjectif composé de deux adjectifs, les deux s’accordent (<i>des enfants sourds-muets</i>), mais un élément adverbial reste invariable (<i>des nouveau-nés</i>). Une couleur composée est invariable (<i>des yeux bleu-vert</i>)."
+  ],
+  [
+   "<i>des <b>……</b> (essuie-main)</i>",
+   "essuie-mains",
+   [
+    "essuie-mains",
+    "essuies-mains",
+    "essuies-main"
+   ],
+   "Dans un mot composé, seuls les <b>noms</b> et les <b>adjectifs</b> peuvent prendre la marque du pluriel ; le <b>verbe</b>, l’<b>adverbe</b> et la <b>préposition</b> restent invariables. Rectifications de 1990 : verbe + nom → <i>s</i> final au pluriel (<i>des compte-gouttes</i>). Dans un adjectif composé de deux adjectifs, les deux s’accordent (<i>des enfants sourds-muets</i>), mais un élément adverbial reste invariable (<i>des nouveau-nés</i>). Une couleur composée est invariable (<i>des yeux bleu-vert</i>)."
+  ],
+  [
+   "<i>des <b>……</b> (sac à dos)</i>",
+   "sacs à dos",
+   [
+    "sacs à dos",
+    "sac à dos",
+    "sacs à doss"
+   ],
+   "Dans un mot composé, seuls les <b>noms</b> et les <b>adjectifs</b> peuvent prendre la marque du pluriel ; le <b>verbe</b>, l’<b>adverbe</b> et la <b>préposition</b> restent invariables. Rectifications de 1990 : verbe + nom → <i>s</i> final au pluriel (<i>des compte-gouttes</i>). Dans un adjectif composé de deux adjectifs, les deux s’accordent (<i>des enfants sourds-muets</i>), mais un élément adverbial reste invariable (<i>des nouveau-nés</i>). Une couleur composée est invariable (<i>des yeux bleu-vert</i>)."
+  ],
+  [
+   "<i>des fillettes <b>……</b> (court vêtu)</i>",
+   "court vêtues",
+   [
+    "court vêtues",
+    "courtes vêtues",
+    "court vêtu"
+   ],
+   "Dans un mot composé, seuls les <b>noms</b> et les <b>adjectifs</b> peuvent prendre la marque du pluriel ; le <b>verbe</b>, l’<b>adverbe</b> et la <b>préposition</b> restent invariables. Rectifications de 1990 : verbe + nom → <i>s</i> final au pluriel (<i>des compte-gouttes</i>). Dans un adjectif composé de deux adjectifs, les deux s’accordent (<i>des enfants sourds-muets</i>), mais un élément adverbial reste invariable (<i>des nouveau-nés</i>). Une couleur composée est invariable (<i>des yeux bleu-vert</i>)."
+  ],
+  [
+   "<i>des personnes <b>……</b> (franco-allemand)</i>",
+   "franco-allemandes",
+   [
+    "franco-allemandes",
+    "francos-allemandes",
+    "franco-allemand"
+   ],
+   "Dans un mot composé, seuls les <b>noms</b> et les <b>adjectifs</b> peuvent prendre la marque du pluriel ; le <b>verbe</b>, l’<b>adverbe</b> et la <b>préposition</b> restent invariables. Rectifications de 1990 : verbe + nom → <i>s</i> final au pluriel (<i>des compte-gouttes</i>). Dans un adjectif composé de deux adjectifs, les deux s’accordent (<i>des enfants sourds-muets</i>), mais un élément adverbial reste invariable (<i>des nouveau-nés</i>). Une couleur composée est invariable (<i>des yeux bleu-vert</i>)."
+  ],
+  [
+   "<i>des pommes <b>……</b> (aigre-doux)</i>",
+   "aigres-douces",
+   [
+    "aigres-douces",
+    "aigre-douces",
+    "aigres-doux"
+   ],
+   "Dans un mot composé, seuls les <b>noms</b> et les <b>adjectifs</b> peuvent prendre la marque du pluriel ; le <b>verbe</b>, l’<b>adverbe</b> et la <b>préposition</b> restent invariables. Rectifications de 1990 : verbe + nom → <i>s</i> final au pluriel (<i>des compte-gouttes</i>). Dans un adjectif composé de deux adjectifs, les deux s’accordent (<i>des enfants sourds-muets</i>), mais un élément adverbial reste invariable (<i>des nouveau-nés</i>). Une couleur composée est invariable (<i>des yeux bleu-vert</i>)."
+  ],
+  [
+   "<i>des enfants <b>……</b> (mort-né)</i>",
+   "mort-nés",
+   [
+    "mort-nés",
+    "morts-nés",
+    "mort-né"
+   ],
+   "Dans un mot composé, seuls les <b>noms</b> et les <b>adjectifs</b> peuvent prendre la marque du pluriel ; le <b>verbe</b>, l’<b>adverbe</b> et la <b>préposition</b> restent invariables. Rectifications de 1990 : verbe + nom → <i>s</i> final au pluriel (<i>des compte-gouttes</i>). Dans un adjectif composé de deux adjectifs, les deux s’accordent (<i>des enfants sourds-muets</i>), mais un élément adverbial reste invariable (<i>des nouveau-nés</i>). Une couleur composée est invariable (<i>des yeux bleu-vert</i>)."
+  ],
+  [
+   "<i>des yeux <b>……</b> (bleu-vert)</i>",
+   "bleu-vert",
+   [
+    "bleu-vert",
+    "bleus-verts",
+    "bleu-verts"
+   ],
+   "Dans un mot composé, seuls les <b>noms</b> et les <b>adjectifs</b> peuvent prendre la marque du pluriel ; le <b>verbe</b>, l’<b>adverbe</b> et la <b>préposition</b> restent invariables. Rectifications de 1990 : verbe + nom → <i>s</i> final au pluriel (<i>des compte-gouttes</i>). Dans un adjectif composé de deux adjectifs, les deux s’accordent (<i>des enfants sourds-muets</i>), mais un élément adverbial reste invariable (<i>des nouveau-nés</i>). Une couleur composée est invariable (<i>des yeux bleu-vert</i>)."
+  ],
+  [
+   "<i>des paroles <b>……</b> (doux-amer)</i>",
+   "douces-amères",
+   [
+    "douces-amères",
+    "doux-amères",
+    "douce-amères"
+   ],
+   "Dans un mot composé, seuls les <b>noms</b> et les <b>adjectifs</b> peuvent prendre la marque du pluriel ; le <b>verbe</b>, l’<b>adverbe</b> et la <b>préposition</b> restent invariables. Rectifications de 1990 : verbe + nom → <i>s</i> final au pluriel (<i>des compte-gouttes</i>). Dans un adjectif composé de deux adjectifs, les deux s’accordent (<i>des enfants sourds-muets</i>), mais un élément adverbial reste invariable (<i>des nouveau-nés</i>). Une couleur composée est invariable (<i>des yeux bleu-vert</i>)."
+  ],
+  [
+   "<i>des accords <b>……</b> (sino-japonais)</i>",
+   "sino-japonais",
+   [
+    "sino-japonais",
+    "sinos-japonais",
+    "sino-japonaises"
+   ],
+   "Dans un mot composé, seuls les <b>noms</b> et les <b>adjectifs</b> peuvent prendre la marque du pluriel ; le <b>verbe</b>, l’<b>adverbe</b> et la <b>préposition</b> restent invariables. Rectifications de 1990 : verbe + nom → <i>s</i> final au pluriel (<i>des compte-gouttes</i>). Dans un adjectif composé de deux adjectifs, les deux s’accordent (<i>des enfants sourds-muets</i>), mais un élément adverbial reste invariable (<i>des nouveau-nés</i>). Une couleur composée est invariable (<i>des yeux bleu-vert</i>)."
   ]
  ],
  "ceint:orthographe-3-jaune": [
@@ -93641,6 +93821,190 @@ Object.assign(window.CARTES_FC, {
     "une poupée"
    ],
    "Les noms féminins en [e] qui ne finissent pas par <i>-té</i> ou <i>-tié</i> s’écrivent en général <b>-ée</b>."
+  ],
+  [
+   "Complète le nom féminin : <i>la liber<b>……</b></i>",
+   "liberté",
+   [
+    "liberté",
+    "libertée"
+   ],
+   "Les noms féminins en <b>-é</b> s’écrivent <b>-ée</b> (<i>une poupée, une année</i>), sauf les noms en <b>-té</b> et <b>-tié</b> qui s’écrivent sans <i>e</i> (<i>la liberté, l’amitié</i>). Exceptions à retenir : <i>la dictée, la montée, la portée, la jetée, la pâtée</i> et les noms qui indiquent un contenu (<i>une assiettée, une pelletée</i>)."
+  ],
+  [
+   "Complète le nom féminin : <i>une poup<b>……</b></i>",
+   "poupée",
+   [
+    "poupée",
+    "poupé"
+   ],
+   "Les noms féminins en <b>-é</b> s’écrivent <b>-ée</b> (<i>une poupée, une année</i>), sauf les noms en <b>-té</b> et <b>-tié</b> qui s’écrivent sans <i>e</i> (<i>la liberté, l’amitié</i>). Exceptions à retenir : <i>la dictée, la montée, la portée, la jetée, la pâtée</i> et les noms qui indiquent un contenu (<i>une assiettée, une pelletée</i>)."
+  ],
+  [
+   "Complète le nom féminin : <i>l’ami<b>……</b></i>",
+   "amitié",
+   [
+    "amitié",
+    "amitiée"
+   ],
+   "Les noms féminins en <b>-é</b> s’écrivent <b>-ée</b> (<i>une poupée, une année</i>), sauf les noms en <b>-té</b> et <b>-tié</b> qui s’écrivent sans <i>e</i> (<i>la liberté, l’amitié</i>). Exceptions à retenir : <i>la dictée, la montée, la portée, la jetée, la pâtée</i> et les noms qui indiquent un contenu (<i>une assiettée, une pelletée</i>)."
+  ],
+  [
+   "Complète le nom féminin : <i>la dict<b>……</b></i>",
+   "dictée",
+   [
+    "dictée",
+    "dicté"
+   ],
+   "Les noms féminins en <b>-é</b> s’écrivent <b>-ée</b> (<i>une poupée, une année</i>), sauf les noms en <b>-té</b> et <b>-tié</b> qui s’écrivent sans <i>e</i> (<i>la liberté, l’amitié</i>). Exceptions à retenir : <i>la dictée, la montée, la portée, la jetée, la pâtée</i> et les noms qui indiquent un contenu (<i>une assiettée, une pelletée</i>)."
+  ],
+  [
+   "Complète le nom féminin : <i>une ann<b>……</b></i>",
+   "année",
+   [
+    "année",
+    "anné"
+   ],
+   "Les noms féminins en <b>-é</b> s’écrivent <b>-ée</b> (<i>une poupée, une année</i>), sauf les noms en <b>-té</b> et <b>-tié</b> qui s’écrivent sans <i>e</i> (<i>la liberté, l’amitié</i>). Exceptions à retenir : <i>la dictée, la montée, la portée, la jetée, la pâtée</i> et les noms qui indiquent un contenu (<i>une assiettée, une pelletée</i>)."
+  ],
+  [
+   "Complète le nom féminin : <i>la beau<b>……</b></i>",
+   "beauté",
+   [
+    "beauté",
+    "beautée"
+   ],
+   "Les noms féminins en <b>-é</b> s’écrivent <b>-ée</b> (<i>une poupée, une année</i>), sauf les noms en <b>-té</b> et <b>-tié</b> qui s’écrivent sans <i>e</i> (<i>la liberté, l’amitié</i>). Exceptions à retenir : <i>la dictée, la montée, la portée, la jetée, la pâtée</i> et les noms qui indiquent un contenu (<i>une assiettée, une pelletée</i>)."
+  ],
+  [
+   "Complète le nom féminin : <i>la moi<b>……</b></i>",
+   "moitié",
+   [
+    "moitié",
+    "moitiée"
+   ],
+   "Les noms féminins en <b>-é</b> s’écrivent <b>-ée</b> (<i>une poupée, une année</i>), sauf les noms en <b>-té</b> et <b>-tié</b> qui s’écrivent sans <i>e</i> (<i>la liberté, l’amitié</i>). Exceptions à retenir : <i>la dictée, la montée, la portée, la jetée, la pâtée</i> et les noms qui indiquent un contenu (<i>une assiettée, une pelletée</i>)."
+  ],
+  [
+   "Complète le nom féminin : <i>la mont<b>……</b></i>",
+   "montée",
+   [
+    "montée",
+    "monté"
+   ],
+   "Les noms féminins en <b>-é</b> s’écrivent <b>-ée</b> (<i>une poupée, une année</i>), sauf les noms en <b>-té</b> et <b>-tié</b> qui s’écrivent sans <i>e</i> (<i>la liberté, l’amitié</i>). Exceptions à retenir : <i>la dictée, la montée, la portée, la jetée, la pâtée</i> et les noms qui indiquent un contenu (<i>une assiettée, une pelletée</i>)."
+  ],
+  [
+   "Complète le nom féminin : <i>la sant<b>……</b></i>",
+   "santé",
+   [
+    "santé",
+    "santée"
+   ],
+   "Les noms féminins en <b>-é</b> s’écrivent <b>-ée</b> (<i>une poupée, une année</i>), sauf les noms en <b>-té</b> et <b>-tié</b> qui s’écrivent sans <i>e</i> (<i>la liberté, l’amitié</i>). Exceptions à retenir : <i>la dictée, la montée, la portée, la jetée, la pâtée</i> et les noms qui indiquent un contenu (<i>une assiettée, une pelletée</i>)."
+  ],
+  [
+   "Complète le nom féminin : <i>une cuiller<b>……</b></i>",
+   "cuillerée",
+   [
+    "cuillerée",
+    "cuilleré"
+   ],
+   "Les noms féminins en <b>-é</b> s’écrivent <b>-ée</b> (<i>une poupée, une année</i>), sauf les noms en <b>-té</b> et <b>-tié</b> qui s’écrivent sans <i>e</i> (<i>la liberté, l’amitié</i>). Exceptions à retenir : <i>la dictée, la montée, la portée, la jetée, la pâtée</i> et les noms qui indiquent un contenu (<i>une assiettée, une pelletée</i>)."
+  ],
+  [
+   "Complète le nom féminin : <i>la pi<b>……</b></i>",
+   "pitié",
+   [
+    "pitié",
+    "pitiée"
+   ],
+   "Les noms féminins en <b>-é</b> s’écrivent <b>-ée</b> (<i>une poupée, une année</i>), sauf les noms en <b>-té</b> et <b>-tié</b> qui s’écrivent sans <i>e</i> (<i>la liberté, l’amitié</i>). Exceptions à retenir : <i>la dictée, la montée, la portée, la jetée, la pâtée</i> et les noms qui indiquent un contenu (<i>une assiettée, une pelletée</i>)."
+  ],
+  [
+   "Complète le nom féminin : <i>une ar<b>……</b></i>",
+   "armée",
+   [
+    "armée",
+    "armé"
+   ],
+   "Les noms féminins en <b>-é</b> s’écrivent <b>-ée</b> (<i>une poupée, une année</i>), sauf les noms en <b>-té</b> et <b>-tié</b> qui s’écrivent sans <i>e</i> (<i>la liberté, l’amitié</i>). Exceptions à retenir : <i>la dictée, la montée, la portée, la jetée, la pâtée</i> et les noms qui indiquent un contenu (<i>une assiettée, une pelletée</i>)."
+  ],
+  [
+   "Complète le nom féminin : <i>la propre<b>……</b></i>",
+   "propreté",
+   [
+    "propreté",
+    "propretée"
+   ],
+   "Les noms féminins en <b>-é</b> s’écrivent <b>-ée</b> (<i>une poupée, une année</i>), sauf les noms en <b>-té</b> et <b>-tié</b> qui s’écrivent sans <i>e</i> (<i>la liberté, l’amitié</i>). Exceptions à retenir : <i>la dictée, la montée, la portée, la jetée, la pâtée</i> et les noms qui indiquent un contenu (<i>une assiettée, une pelletée</i>)."
+  ],
+  [
+   "Complète le nom féminin : <i>une soir<b>……</b></i>",
+   "soirée",
+   [
+    "soirée",
+    "soiré"
+   ],
+   "Les noms féminins en <b>-é</b> s’écrivent <b>-ée</b> (<i>une poupée, une année</i>), sauf les noms en <b>-té</b> et <b>-tié</b> qui s’écrivent sans <i>e</i> (<i>la liberté, l’amitié</i>). Exceptions à retenir : <i>la dictée, la montée, la portée, la jetée, la pâtée</i> et les noms qui indiquent un contenu (<i>une assiettée, une pelletée</i>)."
+  ],
+  [
+   "Complète le nom féminin : <i>la jet<b>……</b></i>",
+   "jetée",
+   [
+    "jetée",
+    "jeté"
+   ],
+   "Les noms féminins en <b>-é</b> s’écrivent <b>-ée</b> (<i>une poupée, une année</i>), sauf les noms en <b>-té</b> et <b>-tié</b> qui s’écrivent sans <i>e</i> (<i>la liberté, l’amitié</i>). Exceptions à retenir : <i>la dictée, la montée, la portée, la jetée, la pâtée</i> et les noms qui indiquent un contenu (<i>une assiettée, une pelletée</i>)."
+  ],
+  [
+   "Complète le nom féminin : <i>une pens<b>……</b></i>",
+   "pensée",
+   [
+    "pensée",
+    "pensé"
+   ],
+   "Les noms féminins en <b>-é</b> s’écrivent <b>-ée</b> (<i>une poupée, une année</i>), sauf les noms en <b>-té</b> et <b>-tié</b> qui s’écrivent sans <i>e</i> (<i>la liberté, l’amitié</i>). Exceptions à retenir : <i>la dictée, la montée, la portée, la jetée, la pâtée</i> et les noms qui indiquent un contenu (<i>une assiettée, une pelletée</i>)."
+  ],
+  [
+   "Quel nom féminin est bien écrit ?",
+   "la fidélité",
+   [
+    "la fidélité",
+    "la fidélitée",
+    "la fidèlitée"
+   ],
+   "Les noms féminins en <b>-é</b> s’écrivent <b>-ée</b> (<i>une poupée, une année</i>), sauf les noms en <b>-té</b> et <b>-tié</b> qui s’écrivent sans <i>e</i> (<i>la liberté, l’amitié</i>). Exceptions à retenir : <i>la dictée, la montée, la portée, la jetée, la pâtée</i> et les noms qui indiquent un contenu (<i>une assiettée, une pelletée</i>)."
+  ],
+  [
+   "Quel nom féminin est mal écrit ?",
+   "la clartée",
+   [
+    "la clartée",
+    "la clarté",
+    "la marée"
+   ],
+   "Les noms féminins en <b>-é</b> s’écrivent <b>-ée</b> (<i>une poupée, une année</i>), sauf les noms en <b>-té</b> et <b>-tié</b> qui s’écrivent sans <i>e</i> (<i>la liberté, l’amitié</i>). Exceptions à retenir : <i>la dictée, la montée, la portée, la jetée, la pâtée</i> et les noms qui indiquent un contenu (<i>une assiettée, une pelletée</i>)."
+  ],
+  [
+   "Quel nom féminin est mal écrit ?",
+   "une fusé",
+   [
+    "une fusé",
+    "une fusée",
+    "la vérité"
+   ],
+   "Les noms féminins en <b>-é</b> s’écrivent <b>-ée</b> (<i>une poupée, une année</i>), sauf les noms en <b>-té</b> et <b>-tié</b> qui s’écrivent sans <i>e</i> (<i>la liberté, l’amitié</i>). Exceptions à retenir : <i>la dictée, la montée, la portée, la jetée, la pâtée</i> et les noms qui indiquent un contenu (<i>une assiettée, une pelletée</i>)."
+  ],
+  [
+   "Pourquoi écrit-on <i>la dictée</i> avec <i>-ée</i> ?",
+   "c’est une exception à la règle des noms en -té",
+   [
+    "c’est une exception à la règle des noms en -té",
+    "tous les noms en -té prennent -ée",
+    "c’est un participe passé"
+   ],
+   "Les noms féminins en <b>-é</b> s’écrivent <b>-ée</b> (<i>une poupée, une année</i>), sauf les noms en <b>-té</b> et <b>-tié</b> qui s’écrivent sans <i>e</i> (<i>la liberté, l’amitié</i>). Exceptions à retenir : <i>la dictée, la montée, la portée, la jetée, la pâtée</i> et les noms qui indiquent un contenu (<i>une assiettée, une pelletée</i>)."
   ]
  ],
  "ceint:orthographe-5-jaune": [
@@ -97014,6 +97378,201 @@ Object.assign(window.CARTES_FC, {
     "royal"
    ],
    "Les doublets montrent les deux chemins du latin vers le français : l’<b>usage oral</b> (populaire) et l’<b>emprunt savant</b>."
+  ],
+  [
+   "Quel mot forme un doublet avec <i>hôtel</i> (même mot latin, formation savante) ?",
+   "hôpital",
+   [
+    "hôpital",
+    "hôte",
+    "otage"
+   ],
+   "Un <b>doublet</b> est un couple de mots venus du même mot latin : l’un par <b>formation populaire</b> (transformé par l’usage au fil des siècles : <i>hôtel</i>), l’autre par <b>formation savante</b> (repris plus tard, plus proche du latin : <i>hôpital</i>). Ils ont souvent des sens différents."
+  ],
+  [
+   "Quel mot forme un doublet avec <i>frêle</i> (même mot latin, formation savante) ?",
+   "fragile",
+   [
+    "fragile",
+    "frileux",
+    "fraise"
+   ],
+   "Un <b>doublet</b> est un couple de mots venus du même mot latin : l’un par <b>formation populaire</b> (transformé par l’usage au fil des siècles : <i>hôtel</i>), l’autre par <b>formation savante</b> (repris plus tard, plus proche du latin : <i>hôpital</i>). Ils ont souvent des sens différents."
+  ],
+  [
+   "Quel mot forme un doublet avec <i>écouter</i> (même mot latin, formation savante) ?",
+   "ausculter",
+   [
+    "ausculter",
+    "écureuil",
+    "occulter"
+   ],
+   "Un <b>doublet</b> est un couple de mots venus du même mot latin : l’un par <b>formation populaire</b> (transformé par l’usage au fil des siècles : <i>hôtel</i>), l’autre par <b>formation savante</b> (repris plus tard, plus proche du latin : <i>hôpital</i>). Ils ont souvent des sens différents."
+  ],
+  [
+   "Quel mot forme un doublet avec <i>chose</i> (même mot latin, formation savante) ?",
+   "cause",
+   [
+    "cause",
+    "chausse",
+    "chaussée"
+   ],
+   "Un <b>doublet</b> est un couple de mots venus du même mot latin : l’un par <b>formation populaire</b> (transformé par l’usage au fil des siècles : <i>hôtel</i>), l’autre par <b>formation savante</b> (repris plus tard, plus proche du latin : <i>hôpital</i>). Ils ont souvent des sens différents."
+  ],
+  [
+   "Quel mot forme un doublet avec <i>poison</i> (même mot latin, formation savante) ?",
+   "potion",
+   [
+    "potion",
+    "poisson",
+    "position"
+   ],
+   "Un <b>doublet</b> est un couple de mots venus du même mot latin : l’un par <b>formation populaire</b> (transformé par l’usage au fil des siècles : <i>hôtel</i>), l’autre par <b>formation savante</b> (repris plus tard, plus proche du latin : <i>hôpital</i>). Ils ont souvent des sens différents."
+  ],
+  [
+   "Quel mot forme un doublet avec <i>entier</i> (même mot latin, formation savante) ?",
+   "intègre",
+   [
+    "intègre",
+    "entraide",
+    "intérieur"
+   ],
+   "Un <b>doublet</b> est un couple de mots venus du même mot latin : l’un par <b>formation populaire</b> (transformé par l’usage au fil des siècles : <i>hôtel</i>), l’autre par <b>formation savante</b> (repris plus tard, plus proche du latin : <i>hôpital</i>). Ils ont souvent des sens différents."
+  ],
+  [
+   "Quel mot forme un doublet avec <i>loyal</i> (même mot latin, formation savante) ?",
+   "légal",
+   [
+    "légal",
+    "royal",
+    "loyer"
+   ],
+   "Un <b>doublet</b> est un couple de mots venus du même mot latin : l’un par <b>formation populaire</b> (transformé par l’usage au fil des siècles : <i>hôtel</i>), l’autre par <b>formation savante</b> (repris plus tard, plus proche du latin : <i>hôpital</i>). Ils ont souvent des sens différents."
+  ],
+  [
+   "Quel mot forme un doublet avec <i>raide</i> (même mot latin, formation savante) ?",
+   "rigide",
+   [
+    "rigide",
+    "rade",
+    "radis"
+   ],
+   "Un <b>doublet</b> est un couple de mots venus du même mot latin : l’un par <b>formation populaire</b> (transformé par l’usage au fil des siècles : <i>hôtel</i>), l’autre par <b>formation savante</b> (repris plus tard, plus proche du latin : <i>hôpital</i>). Ils ont souvent des sens différents."
+  ],
+  [
+   "Quel mot forme un doublet avec <i>sevrer</i> (même mot latin, formation savante) ?",
+   "séparer",
+   [
+    "séparer",
+    "sévère",
+    "serrer"
+   ],
+   "Un <b>doublet</b> est un couple de mots venus du même mot latin : l’un par <b>formation populaire</b> (transformé par l’usage au fil des siècles : <i>hôtel</i>), l’autre par <b>formation savante</b> (repris plus tard, plus proche du latin : <i>hôpital</i>). Ils ont souvent des sens différents."
+  ],
+  [
+   "Quel mot forme un doublet avec <i>nager</i> (même mot latin, formation savante) ?",
+   "naviguer",
+   [
+    "naviguer",
+    "neiger",
+    "nageoire"
+   ],
+   "Un <b>doublet</b> est un couple de mots venus du même mot latin : l’un par <b>formation populaire</b> (transformé par l’usage au fil des siècles : <i>hôtel</i>), l’autre par <b>formation savante</b> (repris plus tard, plus proche du latin : <i>hôpital</i>). Ils ont souvent des sens différents."
+  ],
+  [
+   "Quel mot forme un doublet avec <i>chétif</i> (même mot latin, formation savante) ?",
+   "captif",
+   [
+    "captif",
+    "chef",
+    "chétive"
+   ],
+   "Un <b>doublet</b> est un couple de mots venus du même mot latin : l’un par <b>formation populaire</b> (transformé par l’usage au fil des siècles : <i>hôtel</i>), l’autre par <b>formation savante</b> (repris plus tard, plus proche du latin : <i>hôpital</i>). Ils ont souvent des sens différents."
+  ],
+  [
+   "Quel mot forme un doublet avec <i>livrer</i> (même mot latin, formation savante) ?",
+   "libérer",
+   [
+    "libérer",
+    "livre",
+    "lèvre"
+   ],
+   "Un <b>doublet</b> est un couple de mots venus du même mot latin : l’un par <b>formation populaire</b> (transformé par l’usage au fil des siècles : <i>hôtel</i>), l’autre par <b>formation savante</b> (repris plus tard, plus proche du latin : <i>hôpital</i>). Ils ont souvent des sens différents."
+  ],
+  [
+   "Dans le doublet <i>hôtel / hôpital</i>, quel est le mot de formation populaire ?",
+   "hôtel",
+   [
+    "hôtel",
+    "hôpital"
+   ],
+   "Un <b>doublet</b> est un couple de mots venus du même mot latin : l’un par <b>formation populaire</b> (transformé par l’usage au fil des siècles : <i>hôtel</i>), l’autre par <b>formation savante</b> (repris plus tard, plus proche du latin : <i>hôpital</i>). Ils ont souvent des sens différents."
+  ],
+  [
+   "Dans le doublet <i>fragile / frêle</i>, quel est le mot de formation savante ?",
+   "fragile",
+   [
+    "fragile",
+    "frêle"
+   ],
+   "Un <b>doublet</b> est un couple de mots venus du même mot latin : l’un par <b>formation populaire</b> (transformé par l’usage au fil des siècles : <i>hôtel</i>), l’autre par <b>formation savante</b> (repris plus tard, plus proche du latin : <i>hôpital</i>). Ils ont souvent des sens différents."
+  ],
+  [
+   "Dans le doublet <i>écouter / ausculter</i>, quel est le mot de formation savante ?",
+   "ausculter",
+   [
+    "ausculter",
+    "écouter"
+   ],
+   "Un <b>doublet</b> est un couple de mots venus du même mot latin : l’un par <b>formation populaire</b> (transformé par l’usage au fil des siècles : <i>hôtel</i>), l’autre par <b>formation savante</b> (repris plus tard, plus proche du latin : <i>hôpital</i>). Ils ont souvent des sens différents."
+  ],
+  [
+   "Dans le doublet <i>chose / cause</i>, quel est le mot de formation populaire ?",
+   "chose",
+   [
+    "chose",
+    "cause"
+   ],
+   "Un <b>doublet</b> est un couple de mots venus du même mot latin : l’un par <b>formation populaire</b> (transformé par l’usage au fil des siècles : <i>hôtel</i>), l’autre par <b>formation savante</b> (repris plus tard, plus proche du latin : <i>hôpital</i>). Ils ont souvent des sens différents."
+  ],
+  [
+   "Quel mot de formation savante est le plus proche du latin <i>potionem</i> ?",
+   "potion",
+   [
+    "potion",
+    "poison"
+   ],
+   "Un <b>doublet</b> est un couple de mots venus du même mot latin : l’un par <b>formation populaire</b> (transformé par l’usage au fil des siècles : <i>hôtel</i>), l’autre par <b>formation savante</b> (repris plus tard, plus proche du latin : <i>hôpital</i>). Ils ont souvent des sens différents."
+  ],
+  [
+   "Le mot latin <i>fragilis</i> a donné…",
+   "frêle et fragile",
+   [
+    "frêle et fragile",
+    "frêle seulement",
+    "fragile seulement"
+   ],
+   "Un <b>doublet</b> est un couple de mots venus du même mot latin : l’un par <b>formation populaire</b> (transformé par l’usage au fil des siècles : <i>hôtel</i>), l’autre par <b>formation savante</b> (repris plus tard, plus proche du latin : <i>hôpital</i>). Ils ont souvent des sens différents."
+  ],
+  [
+   "Le mot latin <i>legalis</i> a donné…",
+   "loyal et légal",
+   [
+    "loyal et légal",
+    "légal seulement",
+    "loyal seulement"
+   ],
+   "Un <b>doublet</b> est un couple de mots venus du même mot latin : l’un par <b>formation populaire</b> (transformé par l’usage au fil des siècles : <i>hôtel</i>), l’autre par <b>formation savante</b> (repris plus tard, plus proche du latin : <i>hôpital</i>). Ils ont souvent des sens différents."
+  ],
+  [
+   "Pourquoi deux mots d’un doublet ont-ils des formes différentes ?",
+   "l’un a évolué à l’oral pendant des siècles, l’autre a été repris plus tard au latin",
+   [
+    "l’un a évolué à l’oral pendant des siècles, l’autre a été repris plus tard au latin",
+    "l’un vient du grec, l’autre du latin",
+    "ce sont des fautes d’orthographe anciennes"
+   ],
+   "Un <b>doublet</b> est un couple de mots venus du même mot latin : l’un par <b>formation populaire</b> (transformé par l’usage au fil des siècles : <i>hôtel</i>), l’autre par <b>formation savante</b> (repris plus tard, plus proche du latin : <i>hôpital</i>). Ils ont souvent des sens différents."
   ]
  ],
  "ceint:vocabulaire-3-marron": [
