@@ -110614,7 +110614,18 @@ const LABO = (function () {
     if (i != null) ouvrir(pid, [+i], plain(f[+i].s.titre) + ' · fiche');
     else ouvrir(pid, f.map((x, k) => k), p.titre + ' · toutes les étapes');
   });
-  window.LABO_FICHE = { prof, bouton, etape, exo, plain }; /* exo : aussi pour le verso « Exercices » des fiches de l'Aide (fiches.js) */
+  /* même page d’impression pour les ateliers (Augustin, 24/12/2026) : page({ titre, options: [[clé, libellé, coché]], rendre(opt) -> articles, css, apres(document) }) */
+  function page({ titre, options, rendre, css, apres }) {
+    const w = window.open('', '_blank'); if (!w) { alert('Autorise l’ouverture des fenêtres pour imprimer la fiche.'); return; }
+    const opt = Object.fromEntries(options.map(o => [o[0], !!o[2]])), D = w.document;
+    D.open(); D.write(`<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>${esc(titre)}</title><${ST}>${CSS}${css || ''}</${ST}>
+      <div class="barre"><b>${esc(titre)}</b>${options.map(o => `<label><input type="checkbox" data-o="${o[0]}"${o[2] ? ' checked' : ''}>${o[1]}</label>`).join('')}<button type="button" id="imp">Imprimer ou enregistrer en PDF</button></div><div class="pages"></div>`); D.close();
+    const maj = () => { D.querySelector('.pages').innerHTML = rendre(opt); D.getElementById('imp').disabled = !D.querySelector('article'); if (apres) apres(D); };
+    D.querySelectorAll('[data-o]').forEach(c => c.addEventListener('change', () => { opt[c.dataset.o] = c.checked; maj(); }));
+    D.getElementById('imp').addEventListener('click', () => w.print());
+    maj(); w.focus();
+  }
+  window.LABO_FICHE = { prof, bouton, etape, exo, plain, page, ICO }; /* exo : aussi pour le verso « Exercices » des fiches de l'Aide (fiches.js) */
 })();
 
 ;
@@ -111831,7 +111842,7 @@ const REECRITURE = (function () {
     const M = REECR.morceaux(p), r = R.phase === 'aide' ? R.r : null, etat = i => r ? r.S.find(x => x.k === 'm' && x.g.i === i).st === 'juste' : null;
     const blanc = m => {
       const e = papier ? null : etat(m.i), c = R.ch[m.i], n = Math.max(...m.L.map(x => x.length));
-      if (papier) return `<span class="q">${m.L.map(x => `<span>${esc(x)}</span>`).join('')}<span class="r" style="min-width:${(n * 0.62 + 1.2).toFixed(1)}em"><i>${m.i + 1}</i></span></span>`;
+      if (papier) return `<span class="q"><span class="cx">${m.L.map(x => `<span>${esc(x)}</span>`).join('')}</span><span class="r" style="min-width:${(n * 0.62 + 1.6).toFixed(1)}em">${numero(m.i)}</span></span>`;
       return `<span class="ree-bl${e === true ? ' ok' : e === false && R.ch1 && R.ch1[m.i] === c ? ' ko' : ''}" role="group" aria-label="Blanc ${m.i + 1}">${m.L.map((x, k) => `<button type="button" data-ree-ch="${m.i}.${k}" aria-pressed="${c === k}"${e === true || (e === false && R.ch1 && R.ch1[m.i] === k) ? ' disabled' : ''}>${esc(x)}</button>`).join('')}<span class="ree-slot"><sup>${m.i + 1}</sup><span>${c == null ? '' : esc(m.L[c])}</span></span></span>`;
     };
     const t = M.map(m => m.L ? m.av + '\ue000' + m.i + '\ue001' : m.t).join('').replace(/’ (?=[\p{L}\ue000])/gu, '’').replace(/ {2,}/g, ' ').trim(), B = M.filter(m => m.L);
@@ -111961,38 +111972,78 @@ const REECRITURE = (function () {
     R = null; window.scrollTo(0, 0);
   }
 
-  /* ---------- Impression : sujet, lignes pour écrire, liste ; corrigé pour le professeur ou après la correction ---------- */
-  const departHTML = p => '<p>' + REECR.lire(p).segs.map(g => { if (g.k !== 'm') return esc(g.o); const c = REECR.court(g.o), q = g.o.lastIndexOf(c); return `${esc(g.o.slice(0, q))}<span class="w">${esc(c)}</span><sup>${g.i + 1}</sup>${esc(g.o.slice(q + c.length))}`; }).join('').replace(/’<\/span><sup>(\d+)<\/sup> <span/g, '’</span><sup>$1</sup><span') + '</p>';
+  /* ---------- Impression : moteur des fiches d’exercices du parcours (fiche.js, Augustin, 24/12/2026) : aperçu dans un onglet, choix du sujet,
+     du sujet adapté et du corrigé (professeur, ou élève après la correction). Chaque sujet tient sur une page A4. ---------- */
+  const numero = i => `<span class="nu">${i + 1}</span>`;
+  const formeRepere = (g, texte) => { const c = REECR.court(texte), q = texte.lastIndexOf(c); return `${esc(texte.slice(0, q))}\ue000<b class="mo">${esc(c)}</b>${numero(g.i)}\ue001${esc(texte.slice(q + c.length))}`; };
+  /* « j’ » + « avais » : deux formes collées ; un repère n’est jamais séparé du mot ni de la ponctuation qui le suit */
+  const colle = h => h.replace(/(’(?:<\/b><span class="nu">\d+<\/span>)?\ue001?) (?=[\p{L}\ue000])/gu, '$1').replace(/ {2,}/g, ' ').replace(/(\S*’)?\ue000([\s\S]*?)\ue001([.,]?)/g, (_, a, b, c) => b.length > 90 ? (a || '') + b + c : `<span class="nw">${a || ''}${b}${c}</span>`);
+  const departHTML = p => '<p>' + colle(REECR.lire(p).segs.map(g => g.k === 'm' ? formeRepere(g, g.o) : esc(g.o)).join('')) + '</p>';
+  const arriveeHTML = p => '<p>' + colle(REECR.lire(p).segs.map(g => g.k === 'm' ? formeRepere(g, g.alts[0]) : esc(g.k === 'f' ? g.o : g.k === 't' ? g.alts[1] : g.alts[0])).join('')).replace(/ ([.,])/g, '$1') + '</p>';
+  const CSS_IMPR = `
+  article { --c: #6b4b94; } article.adapte { font: 12.5pt/1.4 Arial, "Liberation Sans", sans-serif; }
+  .sur .ad { padding: 1px 8px; border-radius: 9px; background: var(--c); color: #fff; text-transform: none; letter-spacing: 0; }
+  .etqs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 2px; } .etqs span { padding: 1px 9px; border: 1px solid color-mix(in srgb, var(--c) 45%, #fff); border-radius: 10px; color: var(--c); font-size: 10pt; font-weight: 600; }
+  .etqs .no20 { margin-left: auto; padding: 2px 12px; border-width: 1.4px; font-size: 11.5pt; white-space: nowrap; }
+  h3 { margin: 15px 0 8px; } h3 small { margin-left: auto; font-size: 10pt; font-weight: 400; }
+  .bul { padding: 9px 14px; border-radius: 8px; break-inside: avoid; } .bul p { margin: 0; }
+  .bul.co { background: color-mix(in srgb, var(--c) 9%, #fff); border-left: 4px solid var(--c); font-size: 1.06em; }
+  .bul.li { background: #fdf7e8; border: 1px solid #ead9ac; line-height: 1.85; } .bul.li .src { margin-top: 5px; text-align: right; line-height: 1.3; } .bul.li .voc { margin-top: 7px; padding-top: 6px; border-top: 1px solid #ead9ac; font-size: .88em; line-height: 1.4; }
+  .bul.ve { background: #edf5ee; border: 1px solid #bcd8c1; } .bul.ve .v-cases { gap: 5px 18px; } .bul.ve .case { background: #fff; border-color: #4f8a5b; } .bul.ve .ot { font-size: .92em; line-height: 1.35; }
+  .bul.ju { background: #edf5ee; border: 1px solid #bcd8c1; line-height: 1.85; } .bul.ju .mo { color: #2c6e3a; } .bul.ju .nu { background: #3f7d4c; }
+  .nw { white-space: nowrap; } .mo { color: var(--c); } .bul.li .mo { text-decoration: underline; text-decoration-thickness: 1.4px; text-underline-offset: 3px; }
+  .nu { display: inline-grid; place-items: center; width: 15px; height: 15px; margin: 0 1px 0 3px; border-radius: 50%; background: var(--c); color: #fff; font: 700 7.5pt/1 Arial, sans-serif; vertical-align: 3px; text-decoration: none; }
+  .copie .lignes span { height: 10.5mm; }
+  .trous { padding: 0 2px; line-height: 2; } .trous p { margin: 0; } .ree-nb { white-space: nowrap; }
+  .q { display: inline-flex; flex-direction: column; align-items: stretch; vertical-align: bottom; margin: 9px 4px 0; line-height: 1.3; }
+  .q .cx { padding: 4px 10px; border: 1px solid color-mix(in srgb, var(--c) 32%, #fff); border-radius: 7px; background: color-mix(in srgb, var(--c) 7%, #fff); text-align: center; } .q .cx span { display: block; }
+  .q .r { position: relative; height: 9.5mm; margin-bottom: 1.6mm; border-bottom: 1.5pt dotted var(--c); } .q .r .nu { position: absolute; left: 0; bottom: 3px; margin: 0; }
+  .adapte h3 { margin: 10px 0 6px; } .adapte .bul { padding: 7px 13px; } .adapte .bul.li { line-height: 1.65; } .adapte .trous { line-height: 1.7; } .adapte .q { margin: 5px 1px 0 4px; } .adapte .q .cx { padding: 3px 10px; line-height: 1.25; } .adapte .q .r { height: 8.5mm; margin-bottom: 1mm; }
+  table.fo { width: 100%; margin: 0; } .fo td, .fo th { padding: 6px 9px; border: 0; border-bottom: 1px solid #dfe4ea; text-align: left; vertical-align: top; } .fo tr { break-inside: avoid; } .fo th { background: color-mix(in srgb, var(--c) 11%, #fff); color: var(--c); font-size: 10pt; }
+  .fo tr:nth-child(odd) td { background: #f8f7fb; } .fo td:first-child { width: 30px; } .fo .nu { margin: 0; vertical-align: 0; } .fo .av { width: 23%; color: #5b6675; } .fo .ap { width: 25%; font-weight: 700; color: #2c6e3a; } .fo .x { color: #1d2430; font-size: 10.8pt; }`;
+  const partie = (n, t, h, d) => `<section><h3><span class="sn">${n}</span>${t}${d ? `<small>${d}</small>` : ''}</h3>${h}</section>`;
+  const enTete = (p, sur, nom) => `<header><p class="sur"><span>${sur} · Atelier de réécriture · ${niv(p.niv)}</span><span class="auteur">M. Lesage</span></p><h2>${esc(p.titre)}</h2>${nom ? `<div class="etqs"><span>${TYPES[p.type]}</span>${nom === 'adapte' ? '<span>Sujet adapté</span>' : ''}<span class="no20">Note${NB}: ........ / ${p.n}</span></div><p class="nom"><span>Prénom${NB}: </span><span>Classe${NB}: </span><span>Date${NB}: </span></p>` : ''}</header>`;
+  function sujetHTML(p, ad) {
+    const L = ad ? listeAd(p) : liste(p), n = Math.ceil(REECR.corrige(p).length / 58) + 1;
+    return `<article class="fiche${ad ? ' adapte' : ''}"><div class="une">${enTete(p, 'Laboratoire de la langue', ad ? 'adapte' : 'sujet')}
+      ${partie(1, 'La consigne', `<div class="bul co"><p>${p.c}${ad ? '' : ' Récris tout le passage en faisant toutes les modifications nécessaires.'}</p></div>`, `${p.n} formes, 1 point par forme${ad ? '' : ' ; erreur de copie' + NB + ': − 0,5'}`)}
+      ${partie(2, ad ? 'Je lis le texte de départ' : 'Je lis le texte', `<div class="bul li">${ad ? departHTML(p) : `<p>${esc(REECR.origine(p))}</p>`}<p class="src">${esc(p.a)}, <i>${esc(p.o)}</i>, ${esc(p.d)}</p>${p.notes.length ? `<p class="voc">${p.notes.map(([m, s]) => `<b>${esc(m)}</b>${NB}: ${esc(s)}`).join(' · ')}</p>` : ''}</div>`, ad ? 'Les mots soulignés vont changer' : '')}
+      ${ad ? partie(3, 'Je complète la réécriture', `<div class="trous">${trouHTML(p, true)}</div>`, 'Recopie la bonne forme sur les pointillés') : partie(3, 'Je récris tout le passage', `<div class="copie">${'<div class="lignes">' + '<span></span>'.repeat(n) + '</div>'}</div>`)}
+      ${partie(4, 'Je vérifie', `<div class="bul ve"><div class="v-cases">${L.map(x => `<span class="opt bloc"><span class="case"></span><span class="ot">${x}</span></span>`).join('')}</div></div>`)}</div></article>`;
+  }
+  function corrigeImpr(p, ad) {
+    return `<article class="corrige"><div class="une">${enTete(p, 'Corrigé')}
+      ${partie(1, 'Le passage réécrit', `<div class="bul ju">${arriveeHTML(p)}</div>`)}
+      ${partie(2, `Les ${p.n} formes`, `<table class="fo"><tr><th></th><th>Texte</th><th>Réécriture</th><th>Pourquoi${NB}?</th></tr>${REECR.lire(p).segs.filter(g => g.k === 'm').map(g => `<tr><td>${numero(g.i)}</td><td class="av">${esc(REECR.court(g.o))}</td><td class="ap">${esc(REECR.court(g.alts[0]))}</td><td class="x">${g.x}</td></tr>`).join('')}</table>`, `1 point par forme${ad ? '' : ' ; erreur de copie' + NB + ': − 0,5'}`)}</div></article>`;
+  }
+  /* une page A4 par feuille : taille réduite peu à peu si besoin (jamais au-dessous de 85 %) */
+  function ajuster(D) {
+    const mm = 96 / 25.4;
+    D.querySelectorAll('.une').forEach(e => { let z = 1; e.style.width = 182 * mm + 'px'; while (z > 0.85 && e.getBoundingClientRect().height > 265 * mm) { z -= 0.01; e.style.zoom = z; e.style.width = 182 * mm / z + 'px'; } });
+  }
   function imprimer() {
-    const p = R.p, ad = R.mode === 'adapte', prof = estProf(), avec = prof || R.phase === 'fin', lignes = Math.ceil(REECR.corrige(p).length / 46) + 2;
-    const css = `@page{margin:16mm}*{box-sizing:border-box}body{font:15px/1.5 Georgia,"Times New Roman",serif;color:#222;margin:0}h1{font:700 21px/1.2 system-ui,sans-serif;margin:0 0 4px}h2{font:700 15px/1.2 system-ui,sans-serif;margin:18px 0 6px}
-      .hd{display:flex;justify-content:space-between;font:12px system-ui,sans-serif;color:#555;border-bottom:1px solid #bbb;padding-bottom:6px;margin-bottom:14px}.t{border:1px solid #999;border-radius:8px;padding:12px 16px;font-size:16px;line-height:1.75}.t p{margin:0}.src{text-align:right;font-size:13px;margin:6px 0 0!important}
-      .n{font-size:13px;margin:8px 0 0}.l{border-bottom:1px solid #bbb;height:34px}ul,ol{margin:0;padding:0;list-style:none}.v li{margin:0 0 5px;padding-left:24px;position:relative;font-size:14px}.v li:before{content:"";position:absolute;left:0;top:4px;width:12px;height:12px;border:1.3px solid #555;border-radius:3px}
-      .f li{display:grid;grid-template-columns:22px 1fr;gap:0 6px;margin:0 0 7px;font-size:13.5px;line-height:1.4;break-inside:avoid}.fx{font-style:normal;font-weight:700}.pb{break-before:page}`
-      + (ad ? `body{font:14pt/1.5 Arial,"Liberation Sans",sans-serif;color:#1c1c1c}@page{margin:12mm 16mm}h1{font-size:18pt}h2{font-size:13pt;margin:12px 0 4px}.t{font-size:14pt;line-height:1.6;padding:7px 14px}.src{font-size:11pt}.n{font-size:12pt}.v li{font-size:12pt;margin:0 0 3px}.f li{font-size:11.5pt}
-      .w{text-decoration:underline;text-underline-offset:4px;font-weight:700}sup{font-size:9pt;line-height:0;margin-left:1px}.a{line-height:1.9}.a p{margin:0}.ree-nb{white-space:nowrap}.q{display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;line-height:1.35;margin:5px 3px 0;font-size:13.5pt;break-inside:avoid}
-      .r{border-bottom:2px dotted #333;height:1.75em;margin-bottom:.42em;position:relative}.r i{position:absolute;left:0;bottom:1px;font:9pt Arial,sans-serif}` : '');
-    const ST = 'sty' + 'le', HE = 'he' + 'ad', BO = 'bo' + 'dy'; /* jamais en clair : build_ovh.py insère la barre du site à leur première occurrence */
-    const tete = `<div class="hd"><span>M. Lesage · Atelier de réécriture${ad ? ', sujet adapté' : ''} · ${niv(p.niv)}</span><span>${prof ? 'Nom, prénom, classe : ......................................' : esc(S.prenom ? S.prenom + ' · ' + today() : today())}</span></div>`;
-    const formes = REECR.lire(p).segs.filter(g => g.k === 'm').map((g, i) => `<li><b>${i + 1}</b><span>${esc(REECR.court(g.o))} → <b>${esc(REECR.court(g.alts[0]))}</b>. ${g.x}</span></li>`).join('');
-    const doc = `<!doctype html><html lang="fr"><${HE}><meta charset="utf-8"><title>${esc(CLE(p, R.mode))}</title><${ST}>${css}</${ST}></${HE}><${BO}><div class="s">${tete}<h1>${esc(p.titre)}</h1><h2>Consigne (${p.n} points)</h2><p style="margin:0">${p.c}${ad ? '' : ' Recopie tout le passage en faisant toutes les modifications nécessaires.'}</p>
-      <h2>${ad ? `Texte de départ${NB}: les mots soulignés vont changer` : 'Texte'}</h2><div class="t">${ad ? departHTML(p) : `<p>${esc(REECR.origine(p))}</p>`}<p class="src">${esc(p.a)}, <i>${esc(p.o)}</i>, ${esc(p.d)}</p></div>${p.notes.length ? `<p class="n">${p.notes.map(([m, s]) => `<b>${esc(m)}</b>${NB}: ${esc(s)}`).join(' · ')}</p>` : ''}
-      ${ad ? `<h2>Complète la réécriture${NB}: recopie la bonne forme sur les pointillés</h2><div class="a">${trouHTML(p, true)}</div>` : `<h2>Ma réécriture</h2>${'<div class="l"></div>'.repeat(lignes)}`}<h2>Je vérifie</h2><ul class="v">${(ad ? listeAd(p) : liste(p)).map(x => `<li>${x}</li>`).join('')}</ul></div>
-      ${avec ? `<div class="pb"></div>${tete}<h1>${esc(p.titre)}${NB}: corrigé</h1><h2>Le passage réécrit</h2><div class="t"><p>${esc(REECR.corrige(p))}</p></div><h2>Les ${p.n} formes (1 point par forme${ad ? '' : ', − 0,5 par erreur de copie'})</h2><ol class="f">${formes}</ol>` : ''}</${BO}></html>`;
-    const f = document.createElement('iframe'); f.className = 'ree-impr'; f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
-    document.body.appendChild(f); f.contentDocument.open(); f.contentDocument.write(doc); f.contentDocument.close();
-    if (ad) { /* le sujet adapté tient sur une page A4 : taille réduite peu à peu si besoin, jamais au-dessous de 12 points */
-      const e = f.contentDocument.querySelector('.s'), mm = 96 / 25.4; e.style.width = 178 * mm + 'px'; let z = 1;
-      while (z > 0.86 && e.getBoundingClientRect().height > 268 * mm) { z -= 0.02; e.style.zoom = z; e.style.width = 178 * mm / z + 'px'; }
-    }
-    setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { } setTimeout(() => f.remove(), 2000); }, 250);
+    const p = R.p, ad = R.mode === 'adapte', prof = estProf(), avec = prof || R.phase === 'fin';
+    window.LABO_FICHE.page({ titre: p.titre + ' · réécriture', css: CSS_IMPR, apres: ajuster,
+      options: [['sujet', 'Sujet', !ad], ['adapte', 'Sujet adapté', ad]].filter(x => x[0] !== 'adapte' || adOuvert()).concat(avec ? [['corrige', 'Corrigé (page à part)', true]] : []),
+      rendre: o => (o.sujet ? sujetHTML(p) : '') + (o.adapte ? sujetHTML(p, true) : '') + (o.corrige ? corrigeImpr(p, o.adapte && !o.sujet) : '') });
   }
 
   /* ---------- Pages ---------- */
   const crumbs = fin => `<nav class="crumbs" aria-label="Fil d’Ariane"><a href="#approfondissement">Approfondissement</a> › ${fin}</nav>`;
   let modeVu = 'atelier';
+  /* sujet adapté (Augustin, 24/12/2026 : « grisé et fermé à tous les élèves sauf à ceux que je désigne », fermé par défaut) :
+     le professeur désigne les élèves dans Gestion › Réglages ; le serveur dit à l’élève connecté si le sien est ouvert */
+  const AD = { ok: false, t: 0, cours: false };
+  const adOuvert = () => estProf() || AD.ok;
+  function chargerAcces() {
+    if (estProf() || AD.cours || Date.now() - AD.t < 20000 || typeof LABO_SYNC === 'undefined') return;
+    AD.cours = true;
+    LABO_SYNC.ceintures('adapte-statut').then(r => !!(r && r.ouvert), err => err.connexion ? false : AD.ok)
+      .then(ok => { AD.cours = false; AD.t = Date.now(); if (ok !== AD.ok) { AD.ok = ok; if (/^#reecriture/.test(location.hash)) LABO.route(); } });
+  }
+  const CADENAS = '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2"/></svg>';
   function vueTexte(p) {
-    const mode = p.niv !== '3' && modeVu === 'brevet' ? 'atelier' : modeVu;
+    const mode = (p.niv !== '3' && modeVu === 'brevet') || (modeVu === 'adapte' && !adOuvert()) ? 'atelier' : modeVu;
     const MODES = [['atelier', 'Pas à pas'], ['adapte', 'Sujet adapté']].concat(p.niv === '3' ? [['brevet', 'Mode brevet']] : []);
     if (!R || R.p !== p || R.mode !== mode) nouvelle(p, mode);
     const b = meilleur(p.id);
@@ -112000,7 +112051,7 @@ const REECRITURE = (function () {
     return `${crumbs(`<a href="#reecriture">Atelier de réécriture</a> › ${niv(p.niv)}`)}
     <div class="ree"><div class="page-h"><div class="row"><span class="pill">${TYPES[p.type]}</span><span class="pill">${niv(p.niv)}</span></div><h2>${esc(p.titre)}</h2>
       <p>${esc(p.a)}, <i>${esc(p.o)}</i>${b ? ` · meilleur résultat${NB}: ${num(b.s)}/${b.n}` : ''}</p></div>
-      <div class="levels-row"><div class="levels" role="group" aria-label="Façon de travailler">${MODES.map(([k, l]) => `<button type="button" data-ree-m="${k}" aria-pressed="${mode === k}">${l}</button>`).join('')}</div><button type="button" class="btn ghost small" data-ree="imprimer">Imprimer${estProf() ? ' avec le corrigé' : ''}</button><span class="hint">${mode === 'brevet' ? 'Comme à l’examen' + NB + ': sans repérage, sans liste, un seul essai.' : mode === 'adapte' ? 'Le texte est déjà recopié, tu choisis les formes qui changent. Deux essais.' : 'Tu repères, tu récris, tu te relis. Deux essais.'}</span></div>
+      <div class="levels-row"><div class="levels" role="group" aria-label="Façon de travailler">${MODES.map(([k, l]) => `<button type="button" data-ree-m="${k}" aria-pressed="${mode === k}"${k === 'adapte' && !adOuvert() ? ' class="ree-ferme" disabled title="Ouvert par ton professeur"' : ''}>${k === 'adapte' && !adOuvert() ? CADENAS + ' ' : ''}${l}</button>`).join('')}</div><button type="button" class="btn ghost small" data-ree="imprimer">Imprimer${estProf() ? ' avec le corrigé' : ''}</button><span class="hint">${mode === 'brevet' ? 'Comme à l’examen' + NB + ': sans repérage, sans liste, un seul essai.' : mode === 'adapte' ? 'Le texte est déjà recopié, tu choisis les formes qui changent. Deux essais.' : 'Tu repères, tu récris, tu te relis. Deux essais.'}${adOuvert() ? '' : ` Le sujet adapté s’ouvre seulement avec l’accord de ton professeur.`}</span></div>
       ${estProf() ? `<details class="card ree-prof"><summary><b>Corrigé</b> <span class="small muted">visible par le professeur seulement</span></summary><p>${esc(REECR.corrige(p))}</p></details>` : ''}
       <div id="ree-zone"></div></div>`;
   }
@@ -112016,7 +112067,7 @@ const REECRITURE = (function () {
     return `${crumbs('Atelier de réécriture')}
     <div class="ree"><div class="page-h"><div class="row"><span class="pill">Atelier</span><span class="pill">Comme au brevet</span></div><h2>Atelier de réécriture</h2>
       <p>Récris en entier un passage d’auteur, en suivant la consigne${NB}: change la personne, le genre, le nombre ou le temps${n === '5' ? '' : ', ou passe au discours indirect'}, sans oublier un accord et sans faute de copie.</p></div>
-      <section class="card flu-trois" aria-labelledby="ree-trois-h"><h3 id="ree-trois-h">Trois étapes</h3><ul><li><b>Repérer</b><span class="small muted">Clique sur les mots qui vont changer.</span></li><li><b>Récrire</b><span class="small muted">Recopie tout le passage avec les changements.</span></li><li><b>Se relire</b><span class="small muted">Vérifie chaque point de la liste, puis demande la correction. Tu as deux essais.</span></li></ul><p class="small muted ree-adp">Chaque passage a aussi son <b>sujet adapté</b>${NB}: le texte est déjà recopié, et tu choisis entre trois formes pour chaque blanc.</p></section>
+      <section class="card flu-trois" aria-labelledby="ree-trois-h"><h3 id="ree-trois-h">Trois étapes</h3><ul><li><b>Repérer</b><span class="small muted">Clique sur les mots qui vont changer.</span></li><li><b>Récrire</b><span class="small muted">Recopie tout le passage avec les changements.</span></li><li><b>Se relire</b><span class="small muted">Vérifie chaque point de la liste, puis demande la correction. Tu as deux essais.</span></li></ul>${adOuvert() ? `<p class="small muted ree-adp">Chaque passage a aussi son <b>sujet adapté</b>${NB}: le texte est déjà recopié, et tu choisis entre trois formes pour chaque blanc.</p>` : ''}</section>
       <div class="levels-row"><div class="levels" role="group" aria-label="Niveau des passages">${NIVS.map(q => `<button type="button" data-ree-niv="${q}" aria-pressed="${q === n}">${niv(q)}</button>`).join('')}</div>${n === '3' ? `<span class="hint">Le mode brevet et les <a href="#ceinture-reecriture-3-blanche">ceintures de réécriture</a> sont réservés à la 3ᵉ.</span>` : ''}</div>
       <div class="flu-grille-textes">${L.map(t => { const b = meilleur(t.id); return `<a class="card flu-carte-t" href="#reecriture-${t.id}"><span class="small ree-type">${TYPES[t.type]}</span><b>${esc(t.titre)}</b><span class="small muted">${esc(t.a)}, <i>${esc(t.o)}</i></span>
         <span class="row">${b ? `<span class="pill${b.s >= b.n * 0.8 ? ' ok' : ''}">Meilleur${NB}: ${num(b.s)}/${b.n}</span>` : `<span class="pill">À faire</span><span class="small muted">${t.n} formes</span>`}</span></a>`; }).join('')}</div>
@@ -112054,7 +112105,7 @@ const REECRITURE = (function () {
   document.addEventListener('change', ev => { const c = ev.target.closest && ev.target.closest('[data-ree-c]'); if (c && R) { const k = +c.dataset.reeC; c.checked ? R.coches.add(k) : R.coches.delete(k); majBouton(); } });
   /* recopier fait partie de l’exercice : le collage est désactivé */
   ['paste', 'drop'].forEach(n => document.addEventListener(n, ev => { if (ev.target.id !== 'ree-tx') return; ev.preventDefault(); const c = document.getElementById('ree-colle'); if (c) c.textContent = `Le collage est désactivé${NB}: recopie le passage toi-même, comme au brevet.`; }));
-  document.addEventListener('labo:vue', ev => { const h = ev.detail || ''; if (R && R.mode !== 'test' && h !== 'reecriture-' + R.p.id) R = null; if (R && R.mode === 'test' && !/^test-reecriture-/.test(h)) R = null; });
+  document.addEventListener('labo:vue', ev => { const h = ev.detail || ''; if (/^reecriture/.test(h)) chargerAcces(); if (R && R.mode !== 'test' && h !== 'reecriture-' + R.p.id) R = null; if (R && R.mode === 'test' && !/^test-reecriture-/.test(h)) R = null; });
   LABO.vues.reecriture = h => { let m; if (h === 'reecriture') return sommaire(); if ((m = h.match(/^reecriture-(r[543]-\d)$/))) { const p = parId(m[1]); return p ? vueTexte(p) : sommaire(); } return null; };
   return { carte, ceintureDe, compte, ateliersPour, test, TYPES };
 })();

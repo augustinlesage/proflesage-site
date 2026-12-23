@@ -5897,6 +5897,23 @@ ${sousOnglets('gestion')}
     };
     z.querySelectorAll('input').forEach(i => i.addEventListener('change', sauver));
   }
+  /* Sujet adapté de l'atelier de réécriture (Augustin, 24/12/2026) : fermé à tous, sauf aux élèves cochés ici */
+  function adapteReg(z, A) {
+    const nb = c => c.eleves.filter(e => A[c.id + '/' + e.id]).length, txt = n => n ? `ouvert à ${n}${NB}élève${n > 1 ? 's' : ''}` : 'fermé à tous';
+    z.innerHTML = CL.list.filter(c => c.eleves.length).map(c => { const n = c.eleves.length;
+      return `<details class="p-ad"${c.id === clSel ? ' open' : ''}><summary><b>${esc(c.nom)}</b> <span class="small muted" data-ad-n="${esc(c.id)}">${txt(nb(c))}</span></summary>
+<div class="p-ad-l" style="--r2:${Math.ceil(n / 2)};--r4:${Math.ceil(n / 4)}">${c.eleves.map(e => `<label class="p-check"><input type="checkbox" data-ad-cl="${esc(c.id)}" data-ad-el="${esc(e.id)}"${A[c.id + '/' + e.id] ? ' checked' : ''}> ${esc(e.prenom)}</label>`).join('')}</div></details>`; }).join('') || '<p class="small muted">Aucun élève pour le moment.</p>';
+    z.onchange = async ev => {
+      const i = ev.target, cl = i.dataset.adCl, el = i.dataset.adEl; if (!cl) return;
+      i.disabled = true;
+      try {
+        A = (await appel('adapte', { cl, el, ouvert: i.checked })).adaptes || {};
+        const c = CL.list.find(x => x.id === cl); z.querySelector(`[data-ad-n="${cl}"]`).textContent = txt(nb(c));
+        flash(`Sujet adapté ${i.checked ? 'ouvert à' : 'fermé pour'} ${c.eleves.find(x => x.id === el).prenom}.`);
+      } catch (err) { i.checked = !i.checked; erreurAppel(err); }
+      i.disabled = false;
+    };
+  }
   function flashReg(z, g) {
     z.innerHTML = `<div class="p-fc-sec"><p class="p-sous-t">Lire la correction</p><p class="small muted">Après une réponse fausse (mauvais choix, mauvaise réponse écrite ou «${NB}Je ne sais pas${NB}»), la carte reste sur la correction avec le message «${NB}Il faut lire la correction.${NB}» avant de pouvoir passer à la suivante.</p>
 <div class="p-row"><label class="p-check"><input type="checkbox" id="f-lire"${g.lireCorrection !== false ? ' checked' : ''}> Bloquer la carte après une réponse fausse</label>
@@ -5944,6 +5961,7 @@ ${sousOnglets('gestion')}
   </fieldset>
 </div>
 <div class="card p-reg" id="p-ce-reg"><h3>Ceintures des élèves</h3><p class="small muted">Pour tous les élèves et toutes les classes. Les entrainements «${NB}sans compter${NB}» restent toujours ouverts.</p><div id="p-ce-z"><p class="small muted">Chargement…</p></div></div>
+<div class="card p-reg" id="p-ad-reg"><h3>Sujet adapté de l’atelier de réécriture</h3><p class="small muted">Le sujet adapté est grisé et fermé à tous les élèves, sauf à ceux que tu coches ici. Le changement est enregistré tout de suite${NB}; l’élève le voit à la prochaine ouverture d’un passage.</p><div id="p-ad-z"><p class="small muted">Chargement…</p></div></div>
 <div class="card p-reg" id="p-fc-reg"><h3>Flashcards des élèves</h3><p class="small muted">Pour tous les élèves, dans les flashcards du Laboratoire. Ils ont le nouveau réglage à la prochaine ouverture d’un lot.</p><div id="p-fc-z"><p class="small muted">Chargement…</p></div></div>
 <div class="card" id="p-relec-items"><h3>Items de la fiche d’aide à la relecture</h3><div id="p-relec-z"><p class="small muted">Chargement…</p></div></div>`);
     $('#r-val').addEventListener('change', e => { REG.validees = e.target.checked; garderReg(); flash('Barème enregistré.'); });
@@ -5952,6 +5970,8 @@ ${sousOnglets('gestion')}
     const fz = $('#p-fc-z');
     const cz = $('#p-ce-z');
     if (fz) appel('reglages').then(g => { if (document.body.contains(fz)) flashReg(fz, g); if (cz && document.body.contains(cz)) ceintReg(cz, g); }).catch(() => { fz.innerHTML = cz.innerHTML = '<p class="small">Réglages indisponibles pour le moment.</p>'; });
+    const az = $('#p-ad-z');
+    if (az) appel('adaptes').then(r => { if (document.body.contains(az)) adapteReg(az, r.adaptes || {}); }).catch(() => { az.innerHTML = '<p class="small">Liste indisponible pour le moment.</p>'; });
     /* « Mes erreurs » : texte des items modifiable, enregistré sur le serveur pour tous les élèves (Augustin, 06/12/2026) */
     const z = $('#p-relec-z');
     if (z && typeof LABO_RELEC !== 'undefined') appel('relecture-items').then(d => { if (document.body.contains(z)) LABO_RELEC.editeur(z, { cat: d.cat, sauver: c => appel('relecture-items-sauver', { cat: c }).then(x => x.cat) }); })
