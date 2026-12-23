@@ -2365,7 +2365,6 @@ ${R3.length ? `<p class="small"><b>Notions les plus ratées cette semaine${NB}:<
     ctx.badge(AV.length + GA.length + DA.length);
     ctx.cadre(`<div class="page-h"><h2>À faire</h2><p>Ce qui attend une action de ta part${NB}: ceintures à valider, travaux envoyés par les élèves et points de vigilance. Clique sur un prénom pour ouvrir la fiche de l’élève.</p></div>
 <div class="p-row p-maj">${majA()}${btnMaj}</div>
-${seanceHTML(c, SE, RG)}
 ${revisionsHTML(c, data)}
 <div class="tb-cols">
 <div class="card"><h3>Ceintures à valider <span class="small muted">(${AV.length})</span></h3>${AV.length ? `<p class="small muted">Réussies par l’élève, pas encore validées.</p><ul class="tb-envois tb-av">
@@ -2378,6 +2377,7 @@ ${DA.slice(0, 8).map(({ e, g }) => defiHTML(e, g)).join('')}</ul>${DA.length > 8
 </div>
 <div class="card"><h3>Points de vigilance <span class="small muted">(${vigs.length})</span></h3>${vigs.length ? (() => { const V = vigs.sort((p, q) => q.v[0] - p.v[0]), li = ({ e, v }) => `<li class="tb-v g${v[0]}"><span class="tb-vi">${ico(v[1], 16)}</span><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc(v[2])}${vDate(v)}</span></li>`, MAXV = 6;
   return `<ul class="tb-vlist">${V.slice(0, MAXV).map(li).join('')}</ul>${V.length > MAXV ? `<details class="tb-plus"><summary>Voir les ${V.length - MAXV} autres</summary><ul class="tb-vlist">${V.slice(MAXV).map(li).join('')}</ul></details>` : ''}`; })() : '<p class="small muted">Rien à signaler.</p>'}</div>
+${seanceHTML(c, SE, RG)}
 <p class="small muted p-vers-tdb">L’activité de la classe, partie par partie, est dans le <a href="#" data-o="tdb">Tableau de bord</a>.</p>`);
   }
   /* Historique de la classe (Augustin, 08/12/2026 : « voir tous les envois récents sans devoir aller dans chaque fiche ;
