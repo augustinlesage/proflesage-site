@@ -65594,6 +65594,76 @@ Object.assign(window.CARTES_FC, {
     "passé récent"
    ],
    "On s’appuie sur les <b>indices</b> : <i>tous les ans</i> (habitude), <i>venir de</i> (passé récent), vérité valable toujours, moment présent."
+  ],
+  [
+   "Réécris au passé : <i>Je crois qu’il ment.</i>",
+   "Je croyais qu’il mentait.",
+   [
+    "Je croyais qu’il mentait.",
+    "Je croyais qu’il ment.",
+    "Je croyais qu’il mentira."
+   ],
+   "Quand le verbe principal passe au <b>passé</b>, le présent de la subordonnée devient <b>imparfait</b>, le passé composé devient <b>plus-que-parfait</b> et le futur devient <b>conditionnel présent</b> (futur dans le passé)."
+  ],
+  [
+   "Réécris au passé : <i>Il pense que nous partirons.</i>",
+   "Il pensait que nous partirions.",
+   [
+    "Il pensait que nous partirions.",
+    "Il pensait que nous partirons.",
+    "Il pensait que nous partons."
+   ],
+   "Quand le verbe principal passe au <b>passé</b>, le présent de la subordonnée devient <b>imparfait</b>, le passé composé devient <b>plus-que-parfait</b> et le futur devient <b>conditionnel présent</b> (futur dans le passé)."
+  ],
+  [
+   "Réécris au passé : <i>Tu sais qu’il a menti.</i>",
+   "Tu savais qu’il avait menti.",
+   [
+    "Tu savais qu’il avait menti.",
+    "Tu savais qu’il a menti.",
+    "Tu savais qu’il mentira."
+   ],
+   "Quand le verbe principal passe au <b>passé</b>, le présent de la subordonnée devient <b>imparfait</b>, le passé composé devient <b>plus-que-parfait</b> et le futur devient <b>conditionnel présent</b> (futur dans le passé)."
+  ],
+  [
+   "Réécris au passé : <i>On annonce qu’il neigera.</i>",
+   "On annonçait qu’il neigerait.",
+   [
+    "On annonçait qu’il neigerait.",
+    "On annonçait qu’il neigera.",
+    "On annonçait qu’il neige."
+   ],
+   "Quand le verbe principal passe au <b>passé</b>, le présent de la subordonnée devient <b>imparfait</b>, le passé composé devient <b>plus-que-parfait</b> et le futur devient <b>conditionnel présent</b> (futur dans le passé)."
+  ],
+  [
+   "Réécris au passé : <i>Je vois que tu es fatigué.</i>",
+   "Je voyais que tu étais fatigué.",
+   [
+    "Je voyais que tu étais fatigué.",
+    "Je voyais que tu es fatigué.",
+    "Je voyais que tu seras fatigué."
+   ],
+   "Quand le verbe principal passe au <b>passé</b>, le présent de la subordonnée devient <b>imparfait</b>, le passé composé devient <b>plus-que-parfait</b> et le futur devient <b>conditionnel présent</b> (futur dans le passé)."
+  ],
+  [
+   "Réécris au passé : <i>Nous espérons qu’elle viendra.</i>",
+   "Nous espérions qu’elle viendrait.",
+   [
+    "Nous espérions qu’elle viendrait.",
+    "Nous espérions qu’elle viendra.",
+    "Nous espérions qu’elle vient."
+   ],
+   "Quand le verbe principal passe au <b>passé</b>, le présent de la subordonnée devient <b>imparfait</b>, le passé composé devient <b>plus-que-parfait</b> et le futur devient <b>conditionnel présent</b> (futur dans le passé)."
+  ],
+  [
+   "Réécris au passé : <i>Il affirme qu’il a tout compris.</i>",
+   "Il affirmait qu’il avait tout compris.",
+   [
+    "Il affirmait qu’il avait tout compris.",
+    "Il affirmait qu’il a tout compris.",
+    "Il affirmait qu’il comprendra tout."
+   ],
+   "Quand le verbe principal passe au <b>passé</b>, le présent de la subordonnée devient <b>imparfait</b>, le passé composé devient <b>plus-que-parfait</b> et le futur devient <b>conditionnel présent</b> (futur dans le passé)."
   ]
  ],
  "ceint:conjugaison-3-verte": [
@@ -87958,6 +88028,138 @@ Object.assign(window.CARTES_FC, {
     "Toutes"
    ],
    "Devant <i>ces livres</i> (masculin pluriel) : <b><i>tous</i></b>."
+  ],
+  [
+   "Elle est <b>……</b> petite.",
+   "toute",
+   [
+    "tout",
+    "tous",
+    "toute",
+    "toutes"
+   ],
+   "<b><i>Tout</i></b> adverbe (= « très, entièrement ») est invariable devant un adjectif masculin ou un adjectif féminin commençant par une voyelle (<i>tout émue</i>), mais il s’accorde devant un adjectif féminin commençant par une <b>consonne</b> ou un <i>h</i> aspiré (<i>toute petite</i>). Devant un nom, <i>tout</i> est déterminant et s’accorde."
+  ],
+  [
+   "Le bébé est <b>……</b> content.",
+   "tout",
+   [
+    "tout",
+    "tous",
+    "toute",
+    "toutes"
+   ],
+   "<b><i>Tout</i></b> adverbe (= « très, entièrement ») est invariable devant un adjectif masculin ou un adjectif féminin commençant par une voyelle (<i>tout émue</i>), mais il s’accorde devant un adjectif féminin commençant par une <b>consonne</b> ou un <i>h</i> aspiré (<i>toute petite</i>). Devant un nom, <i>tout</i> est déterminant et s’accorde."
+  ],
+  [
+   "Ma sœur est <b>……</b> émue.",
+   "tout",
+   [
+    "tout",
+    "tous",
+    "toute",
+    "toutes"
+   ],
+   "<b><i>Tout</i></b> adverbe (= « très, entièrement ») est invariable devant un adjectif masculin ou un adjectif féminin commençant par une voyelle (<i>tout émue</i>), mais il s’accorde devant un adjectif féminin commençant par une <b>consonne</b> ou un <i>h</i> aspiré (<i>toute petite</i>). Devant un nom, <i>tout</i> est déterminant et s’accorde."
+  ],
+  [
+   "La fillette est <b>……</b> honteuse.",
+   "toute",
+   [
+    "tout",
+    "tous",
+    "toute",
+    "toutes"
+   ],
+   "<b><i>Tout</i></b> adverbe (= « très, entièrement ») est invariable devant un adjectif masculin ou un adjectif féminin commençant par une voyelle (<i>tout émue</i>), mais il s’accorde devant un adjectif féminin commençant par une <b>consonne</b> ou un <i>h</i> aspiré (<i>toute petite</i>). Devant un nom, <i>tout</i> est déterminant et s’accorde."
+  ],
+  [
+   "Mon père est <b>……</b> heureux.",
+   "tout",
+   [
+    "tout",
+    "tous",
+    "toute",
+    "toutes"
+   ],
+   "<b><i>Tout</i></b> adverbe (= « très, entièrement ») est invariable devant un adjectif masculin ou un adjectif féminin commençant par une voyelle (<i>tout émue</i>), mais il s’accorde devant un adjectif féminin commençant par une <b>consonne</b> ou un <i>h</i> aspiré (<i>toute petite</i>). Devant un nom, <i>tout</i> est déterminant et s’accorde."
+  ],
+  [
+   "Ces robes sont <b>……</b> neuves.",
+   "toutes",
+   [
+    "tout",
+    "tous",
+    "toute",
+    "toutes"
+   ],
+   "<b><i>Tout</i></b> adverbe (= « très, entièrement ») est invariable devant un adjectif masculin ou un adjectif féminin commençant par une voyelle (<i>tout émue</i>), mais il s’accorde devant un adjectif féminin commençant par une <b>consonne</b> ou un <i>h</i> aspiré (<i>toute petite</i>). Devant un nom, <i>tout</i> est déterminant et s’accorde."
+  ],
+  [
+   "Elle est <b>……</b> étonnée.",
+   "tout",
+   [
+    "tout",
+    "tous",
+    "toute",
+    "toutes"
+   ],
+   "<b><i>Tout</i></b> adverbe (= « très, entièrement ») est invariable devant un adjectif masculin ou un adjectif féminin commençant par une voyelle (<i>tout émue</i>), mais il s’accorde devant un adjectif féminin commençant par une <b>consonne</b> ou un <i>h</i> aspiré (<i>toute petite</i>). Devant un nom, <i>tout</i> est déterminant et s’accorde."
+  ],
+  [
+   "Il est arrivé <b>……</b> essoufflé.",
+   "tout",
+   [
+    "tout",
+    "tous",
+    "toute",
+    "toutes"
+   ],
+   "<b><i>Tout</i></b> adverbe (= « très, entièrement ») est invariable devant un adjectif masculin ou un adjectif féminin commençant par une voyelle (<i>tout émue</i>), mais il s’accorde devant un adjectif féminin commençant par une <b>consonne</b> ou un <i>h</i> aspiré (<i>toute petite</i>). Devant un nom, <i>tout</i> est déterminant et s’accorde."
+  ],
+  [
+   "Elles sont <b>……</b> fières.",
+   "toutes",
+   [
+    "tout",
+    "tous",
+    "toute",
+    "toutes"
+   ],
+   "<b><i>Tout</i></b> adverbe (= « très, entièrement ») est invariable devant un adjectif masculin ou un adjectif féminin commençant par une voyelle (<i>tout émue</i>), mais il s’accorde devant un adjectif féminin commençant par une <b>consonne</b> ou un <i>h</i> aspiré (<i>toute petite</i>). Devant un nom, <i>tout</i> est déterminant et s’accorde."
+  ],
+  [
+   "<b>……</b> la journée, il a plu.",
+   "Toute",
+   [
+    "Tout",
+    "Tous",
+    "Toute",
+    "Toutes"
+   ],
+   "<b><i>Tout</i></b> adverbe (= « très, entièrement ») est invariable devant un adjectif masculin ou un adjectif féminin commençant par une voyelle (<i>tout émue</i>), mais il s’accorde devant un adjectif féminin commençant par une <b>consonne</b> ou un <i>h</i> aspiré (<i>toute petite</i>). Devant un nom, <i>tout</i> est déterminant et s’accorde."
+  ],
+  [
+   "Il a mangé <b>……</b> les biscuits.",
+   "tous",
+   [
+    "tout",
+    "tous",
+    "toute",
+    "toutes"
+   ],
+   "<b><i>Tout</i></b> adverbe (= « très, entièrement ») est invariable devant un adjectif masculin ou un adjectif féminin commençant par une voyelle (<i>tout émue</i>), mais il s’accorde devant un adjectif féminin commençant par une <b>consonne</b> ou un <i>h</i> aspiré (<i>toute petite</i>). Devant un nom, <i>tout</i> est déterminant et s’accorde."
+  ],
+  [
+   "Elle est restée <b>……</b> seule.",
+   "toute",
+   [
+    "tout",
+    "tous",
+    "toute",
+    "toutes"
+   ],
+   "<b><i>Tout</i></b> adverbe (= « très, entièrement ») est invariable devant un adjectif masculin ou un adjectif féminin commençant par une voyelle (<i>tout émue</i>), mais il s’accorde devant un adjectif féminin commençant par une <b>consonne</b> ou un <i>h</i> aspiré (<i>toute petite</i>). Devant un nom, <i>tout</i> est déterminant et s’accorde."
   ]
  ],
  "ceint:orthographe-4-jaune": [
@@ -88160,6 +88362,86 @@ Object.assign(window.CARTES_FC, {
     "des laves-vaisselle"
    ],
    "Verbe + nom : selon la règle de 1990, <b>le nom</b> prend la marque du pluriel."
+  ],
+  [
+   "Les <b>……</b> fleurissent au printemps. (perce-neige)",
+   "perce-neiges",
+   [
+    "perce-neiges",
+    "perces-neiges",
+    "perces-neige"
+   ],
+   "Seuls les <b>noms</b> et les <b>adjectifs</b> d’un mot composé prennent la marque du pluriel. Avec les rectifications de 1990, un nom formé d’un <b>verbe + nom</b> prend un <i>s</i> à la fin au pluriel (<i>des ouvre-boites</i>). <i>Haut</i>, <i>nouveau</i> et <i>demi</i> ont ici une valeur d’adverbe et restent invariables."
+  ],
+  [
+   "Il a acheté deux <b>……</b>. (ouvre-boite)",
+   "ouvre-boites",
+   [
+    "ouvre-boites",
+    "ouvres-boites",
+    "ouvres-boite"
+   ],
+   "Seuls les <b>noms</b> et les <b>adjectifs</b> d’un mot composé prennent la marque du pluriel. Avec les rectifications de 1990, un nom formé d’un <b>verbe + nom</b> prend un <i>s</i> à la fin au pluriel (<i>des ouvre-boites</i>). <i>Haut</i>, <i>nouveau</i> et <i>demi</i> ont ici une valeur d’adverbe et restent invariables."
+  ],
+  [
+   "Les <b>……</b> sont sur le bureau. (taille-crayon)",
+   "taille-crayons",
+   [
+    "taille-crayons",
+    "tailles-crayons",
+    "tailles-crayon"
+   ],
+   "Seuls les <b>noms</b> et les <b>adjectifs</b> d’un mot composé prennent la marque du pluriel. Avec les rectifications de 1990, un nom formé d’un <b>verbe + nom</b> prend un <i>s</i> à la fin au pluriel (<i>des ouvre-boites</i>). <i>Haut</i>, <i>nouveau</i> et <i>demi</i> ont ici une valeur d’adverbe et restent invariables."
+  ],
+  [
+   "Mes deux <b>……</b> viennent diner. (belle-sœur)",
+   "belles-sœurs",
+   [
+    "belles-sœurs",
+    "belle-sœurs",
+    "belles-sœur"
+   ],
+   "Seuls les <b>noms</b> et les <b>adjectifs</b> d’un mot composé prennent la marque du pluriel. Avec les rectifications de 1990, un nom formé d’un <b>verbe + nom</b> prend un <i>s</i> à la fin au pluriel (<i>des ouvre-boites</i>). <i>Haut</i>, <i>nouveau</i> et <i>demi</i> ont ici une valeur d’adverbe et restent invariables."
+  ],
+  [
+   "Les <b>……</b> ont été coupés. (haut-parleur)",
+   "haut-parleurs",
+   [
+    "haut-parleurs",
+    "hauts-parleurs",
+    "haut-parleur"
+   ],
+   "Seuls les <b>noms</b> et les <b>adjectifs</b> d’un mot composé prennent la marque du pluriel. Avec les rectifications de 1990, un nom formé d’un <b>verbe + nom</b> prend un <i>s</i> à la fin au pluriel (<i>des ouvre-boites</i>). <i>Haut</i>, <i>nouveau</i> et <i>demi</i> ont ici une valeur d’adverbe et restent invariables."
+  ],
+  [
+   "Les <b>……</b> de la maison sont pleins. (garde-robe)",
+   "garde-robes",
+   [
+    "garde-robes",
+    "gardes-robes",
+    "gardes-robe"
+   ],
+   "Seuls les <b>noms</b> et les <b>adjectifs</b> d’un mot composé prennent la marque du pluriel. Avec les rectifications de 1990, un nom formé d’un <b>verbe + nom</b> prend un <i>s</i> à la fin au pluriel (<i>des ouvre-boites</i>). <i>Haut</i>, <i>nouveau</i> et <i>demi</i> ont ici une valeur d’adverbe et restent invariables."
+  ],
+  [
+   "Ces deux <b>……</b> sont jumeaux. (nouveau-né)",
+   "nouveau-nés",
+   [
+    "nouveau-nés",
+    "nouveaux-nés",
+    "nouveaux-né"
+   ],
+   "Seuls les <b>noms</b> et les <b>adjectifs</b> d’un mot composé prennent la marque du pluriel. Avec les rectifications de 1990, un nom formé d’un <b>verbe + nom</b> prend un <i>s</i> à la fin au pluriel (<i>des ouvre-boites</i>). <i>Haut</i>, <i>nouveau</i> et <i>demi</i> ont ici une valeur d’adverbe et restent invariables."
+  ],
+  [
+   "Les <b>……</b> ont gagné le match. (demi-finaliste)",
+   "demi-finalistes",
+   [
+    "demi-finalistes",
+    "demis-finalistes",
+    "demi-finaliste"
+   ],
+   "Seuls les <b>noms</b> et les <b>adjectifs</b> d’un mot composé prennent la marque du pluriel. Avec les rectifications de 1990, un nom formé d’un <b>verbe + nom</b> prend un <i>s</i> à la fin au pluriel (<i>des ouvre-boites</i>). <i>Haut</i>, <i>nouveau</i> et <i>demi</i> ont ici une valeur d’adverbe et restent invariables."
   ]
  ],
  "ceint:orthographe-4-marron": [
@@ -93497,6 +93779,106 @@ Object.assign(window.CARTES_FC, {
     "le sang"
    ],
    "Exemples : <i>hippopotame, pyromane, orthographe, pédiatre, céphalée, dermatologue</i>."
+  ],
+  [
+   "Que veut dire l’élément <b>géo-</b> (<i>géographie</i>) ?",
+   "terre",
+   [
+    "terre",
+    "eau",
+    "feu"
+   ],
+   "Beaucoup de mots savants sont formés avec des <b>éléments grecs ou latins</b> : <i>géo</i> (terre), <i>logie</i> (étude), <i>hydro</i> (eau), <i>phile</i> (qui aime), <i>micro</i> (petit), <i>cide</i> (qui tue), <i>ortho</i> (droit), <i>vore</i> (qui mange), <i>pan</i> (tout)."
+  ],
+  [
+   "Que veut dire l’élément <b>-logie</b> (<i>biologie</i>) ?",
+   "étude, science",
+   [
+    "étude, science",
+    "amour",
+    "peur"
+   ],
+   "Beaucoup de mots savants sont formés avec des <b>éléments grecs ou latins</b> : <i>géo</i> (terre), <i>logie</i> (étude), <i>hydro</i> (eau), <i>phile</i> (qui aime), <i>micro</i> (petit), <i>cide</i> (qui tue), <i>ortho</i> (droit), <i>vore</i> (qui mange), <i>pan</i> (tout)."
+  ],
+  [
+   "Que veut dire l’élément <b>hydro-</b> (<i>hydravion</i>) ?",
+   "eau",
+   [
+    "eau",
+    "air",
+    "vitesse"
+   ],
+   "Beaucoup de mots savants sont formés avec des <b>éléments grecs ou latins</b> : <i>géo</i> (terre), <i>logie</i> (étude), <i>hydro</i> (eau), <i>phile</i> (qui aime), <i>micro</i> (petit), <i>cide</i> (qui tue), <i>ortho</i> (droit), <i>vore</i> (qui mange), <i>pan</i> (tout)."
+  ],
+  [
+   "Que veut dire l’élément <b>-phile</b> (<i>cinéphile</i>) ?",
+   "qui aime",
+   [
+    "qui aime",
+    "qui craint",
+    "qui mange"
+   ],
+   "Beaucoup de mots savants sont formés avec des <b>éléments grecs ou latins</b> : <i>géo</i> (terre), <i>logie</i> (étude), <i>hydro</i> (eau), <i>phile</i> (qui aime), <i>micro</i> (petit), <i>cide</i> (qui tue), <i>ortho</i> (droit), <i>vore</i> (qui mange), <i>pan</i> (tout)."
+  ],
+  [
+   "Que veut dire l’élément <b>tri-</b> (<i>tricycle</i>) ?",
+   "trois",
+   [
+    "trois",
+    "roue",
+    "petit"
+   ],
+   "Beaucoup de mots savants sont formés avec des <b>éléments grecs ou latins</b> : <i>géo</i> (terre), <i>logie</i> (étude), <i>hydro</i> (eau), <i>phile</i> (qui aime), <i>micro</i> (petit), <i>cide</i> (qui tue), <i>ortho</i> (droit), <i>vore</i> (qui mange), <i>pan</i> (tout)."
+  ],
+  [
+   "Que veut dire l’élément <b>micro-</b> (<i>microscope</i>) ?",
+   "petit",
+   [
+    "petit",
+    "grand",
+    "loin"
+   ],
+   "Beaucoup de mots savants sont formés avec des <b>éléments grecs ou latins</b> : <i>géo</i> (terre), <i>logie</i> (étude), <i>hydro</i> (eau), <i>phile</i> (qui aime), <i>micro</i> (petit), <i>cide</i> (qui tue), <i>ortho</i> (droit), <i>vore</i> (qui mange), <i>pan</i> (tout)."
+  ],
+  [
+   "Que veut dire l’élément <b>-cide</b> (<i>insecticide</i>) ?",
+   "qui tue",
+   [
+    "qui tue",
+    "qui soigne",
+    "qui attire"
+   ],
+   "Beaucoup de mots savants sont formés avec des <b>éléments grecs ou latins</b> : <i>géo</i> (terre), <i>logie</i> (étude), <i>hydro</i> (eau), <i>phile</i> (qui aime), <i>micro</i> (petit), <i>cide</i> (qui tue), <i>ortho</i> (droit), <i>vore</i> (qui mange), <i>pan</i> (tout)."
+  ],
+  [
+   "Que veut dire l’élément <b>ortho-</b> (<i>orthographe</i>) ?",
+   "droit, correct",
+   [
+    "droit, correct",
+    "écrit",
+    "rapide"
+   ],
+   "Beaucoup de mots savants sont formés avec des <b>éléments grecs ou latins</b> : <i>géo</i> (terre), <i>logie</i> (étude), <i>hydro</i> (eau), <i>phile</i> (qui aime), <i>micro</i> (petit), <i>cide</i> (qui tue), <i>ortho</i> (droit), <i>vore</i> (qui mange), <i>pan</i> (tout)."
+  ],
+  [
+   "Que veut dire l’élément <b>-vore</b> (<i>carnivore</i>) ?",
+   "qui mange",
+   [
+    "qui mange",
+    "qui chasse",
+    "qui vit"
+   ],
+   "Beaucoup de mots savants sont formés avec des <b>éléments grecs ou latins</b> : <i>géo</i> (terre), <i>logie</i> (étude), <i>hydro</i> (eau), <i>phile</i> (qui aime), <i>micro</i> (petit), <i>cide</i> (qui tue), <i>ortho</i> (droit), <i>vore</i> (qui mange), <i>pan</i> (tout)."
+  ],
+  [
+   "Que veut dire l’élément <b>pan-</b> (<i>panorama</i>) ?",
+   "tout",
+   [
+    "tout",
+    "vue",
+    "haut"
+   ],
+   "Beaucoup de mots savants sont formés avec des <b>éléments grecs ou latins</b> : <i>géo</i> (terre), <i>logie</i> (étude), <i>hydro</i> (eau), <i>phile</i> (qui aime), <i>micro</i> (petit), <i>cide</i> (qui tue), <i>ortho</i> (droit), <i>vore</i> (qui mange), <i>pan</i> (tout)."
   ]
  ],
  "ceint:vocabulaire-4-bleue": [
@@ -95179,6 +95561,69 @@ Object.assign(window.CARTES_FC, {
     "Je sens qu’il va pleuvoir."
    ],
    "On choisit le sens à partir des <b>mots qui accompagnent</b> le mot."
+  ],
+  [
+   "<i>Le voleur a fait <b>……</b> dans la maison.</i>",
+   "irruption",
+   [
+    "irruption",
+    "éruption"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens : <i>irruption</i> (entrée brusque) / <i>éruption</i> (d’un volcan) ; <i>évoquer</i> (rappeler à l’esprit) / <i>invoquer</i> (appeler à l’aide) ; <i>délice</i> (plaisir) / <i>délit</i> (infraction)."
+  ],
+  [
+   "<i>Le juge a prononcé une <b>……</b> contre lui.</i>",
+   "sanction",
+   [
+    "sanction",
+    "section"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens : <i>irruption</i> (entrée brusque) / <i>éruption</i> (d’un volcan) ; <i>évoquer</i> (rappeler à l’esprit) / <i>invoquer</i> (appeler à l’aide) ; <i>délice</i> (plaisir) / <i>délit</i> (infraction)."
+  ],
+  [
+   "<i>Le médecin a fait une <b>……</b> du patient.</i>",
+   "auscultation",
+   [
+    "auscultation",
+    "occultation"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens : <i>irruption</i> (entrée brusque) / <i>éruption</i> (d’un volcan) ; <i>évoquer</i> (rappeler à l’esprit) / <i>invoquer</i> (appeler à l’aide) ; <i>délice</i> (plaisir) / <i>délit</i> (infraction)."
+  ],
+  [
+   "<i>Ce parfum <b>……</b> mes vacances d’été.</i>",
+   "évoque",
+   [
+    "évoque",
+    "invoque"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens : <i>irruption</i> (entrée brusque) / <i>éruption</i> (d’un volcan) ; <i>évoquer</i> (rappeler à l’esprit) / <i>invoquer</i> (appeler à l’aide) ; <i>délice</i> (plaisir) / <i>délit</i> (infraction)."
+  ],
+  [
+   "<i>La police a <b>……</b> le suspect.</i>",
+   "appréhendé",
+   [
+    "appréhendé",
+    "apprécié"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens : <i>irruption</i> (entrée brusque) / <i>éruption</i> (d’un volcan) ; <i>évoquer</i> (rappeler à l’esprit) / <i>invoquer</i> (appeler à l’aide) ; <i>délice</i> (plaisir) / <i>délit</i> (infraction)."
+  ],
+  [
+   "<i>Ce plat est un vrai <b>……</b> !</i>",
+   "délice",
+   [
+    "délice",
+    "délit"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens : <i>irruption</i> (entrée brusque) / <i>éruption</i> (d’un volcan) ; <i>évoquer</i> (rappeler à l’esprit) / <i>invoquer</i> (appeler à l’aide) ; <i>délice</i> (plaisir) / <i>délit</i> (infraction)."
+  ],
+  [
+   "<i>Voler est un <b>……</b> puni par la loi.</i>",
+   "délit",
+   [
+    "délit",
+    "délice"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens : <i>irruption</i> (entrée brusque) / <i>éruption</i> (d’un volcan) ; <i>évoquer</i> (rappeler à l’esprit) / <i>invoquer</i> (appeler à l’aide) ; <i>délice</i> (plaisir) / <i>délit</i> (infraction)."
   ]
  ],
  "ceint:vocabulaire-5-blanche": [
@@ -96423,13 +96868,21 @@ Object.assign(window.CARTES_FC, {
   [
    "Dans quelle phrase <i>aiguille</i> désigne-t-il une partie de l’horloge ?",
    "L’aiguille indique midi.",
-   ["Elle enfile son aiguille.", "L’aiguille indique midi.", "Les aiguilles du pin piquent."],
+   [
+    "Elle enfile son aiguille.",
+    "L’aiguille indique midi.",
+    "Les aiguilles du pin piquent."
+   ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
    "Dans quelle phrase <i>glace</i> désigne-t-il un dessert ?",
    "Il mange une glace au citron.",
-   ["Il se regarde dans la glace.", "Le lac est couvert de glace.", "Il mange une glace au citron."],
+   [
+    "Il se regarde dans la glace.",
+    "Le lac est couvert de glace.",
+    "Il mange une glace au citron."
+   ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
