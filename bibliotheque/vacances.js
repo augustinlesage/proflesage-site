@@ -11,11 +11,11 @@ const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt
 const svg = (d, cl) => '<svg class="' + cl + '" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
 const NIVEAUX = [["6", "6ᵉ"], ["5", "5ᵉ"], ["4", "4ᵉ"], ["3", "3ᵉ"]];
 const PERIODES = [
-  ["toussaint", "Toussaint", "Frissons et mystères", "Les nuits s’allongent : des maisons étranges, des enquêtes et des histoires à faire peur."],
+  ["toussaint", "Toussaint", "Frissons et mystères", "Les nuits s’allongent : des maisons étranges, des enquêtes et des histoires à faire peur."],
   ["noel", "Noël", "Contes et merveilles", "Des contes d’hiver, des mondes magiques et des histoires de famille, à lire au chaud."],
-  ["hiver", "Hiver", "Neige et grand froid", "La montagne, la banquise et les loups : des histoires où il faut tenir bon."],
-  ["printemps", "Printemps", "Nature et premiers amours", "La nature se réveille : des animaux, des arbres et des cœurs qui battent."],
-  ["ete", "Été", "Le large et l’aventure", "Deux mois devant toi : plus de livres, des iles, des voyages et de longues séries."]];
+  ["hiver", "Hiver", "Neige et grand froid", "La montagne, la banquise et les loups : des histoires où il faut tenir bon."],
+  ["printemps", "Printemps", "Nature et premiers amours", "La nature se réveille : des animaux, des arbres et des cœurs qui battent."],
+  ["ete", "Été", "Le large et l’aventure", "Deux mois devant toi : plus de livres, des iles, des voyages et de longues séries."]];
 /* les mêmes pictogrammes que dans la bibliothèque de la classe */
 const PROFILS = [
   ["Pour se lancer", "Des livres courts ou faciles à suivre, si tu lis peu ou si tu reprends la lecture.", "#d6e6f5", '<path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/>'],

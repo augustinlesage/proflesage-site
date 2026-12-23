@@ -12,7 +12,7 @@
   const ecrire = (k,v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
   const esc = s => String(s==null?"":s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const CSS = `
-#cx{--cx-fond:var(--card,var(--panel,var(--paper,#fffdf9)));--cx-champ:var(--bg,var(--ground,var(--paper,#fbf5ee)));--cx-encre:var(--ink,#373e56);--cx-gris:var(--muted,#6a6f78);--cx-trait:var(--line,#eadfd1);
+#cx{--cx-fond:var(--card,var(--panel,var(--paper,#fffdf9)));--cx-champ:var(--bg,var(--ground,var(--paper,#fbf5ee)));--cx-encre:var(--ink,#373e56);--cx-gris:var(--muted,#62666f);--cx-trait:var(--line,#eadfd1);
   box-sizing:border-box;width:min(720px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:24px;overflow:auto;border:1px solid var(--cx-trait);border-radius:16px;background:var(--cx-fond);color:var(--cx-encre);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;box-shadow:0 18px 60px rgb(0 0 0 / .28)}
 #cx::backdrop{background:rgb(20 22 30 / .5)}
 #cx *{box-sizing:border-box}

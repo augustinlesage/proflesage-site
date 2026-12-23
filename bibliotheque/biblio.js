@@ -256,7 +256,7 @@ function monter(racine){
     } catch(e){ annonce("Le catalogue ne s’est pas chargé. Recharge la page.", true); return; }
     if(role === "prof"){
       try { S = await appel("biblio", {}, true); }
-      catch(e){ S = null; role = "public"; annonce(e.status === 403 ? "Session enseignant expirée : reconnectez-vous dans l’espace professeur pour gérer les prêts." : e.message, true); }
+      catch(e){ S = null; role = "public"; annonce(e.status === 403 ? "Session enseignant expirée : reconnectez-vous dans l’espace professeur pour gérer les prêts." : e.message, true); }
     }
     if(role !== "prof"){
       try { const d = await appel("biblio-catalogue", {}); ajouts = d.ajouts || []; etats = d.etats || {}; motsPublics = d.keywords || {}; rangPublic = {etageres: d.etageres || {}, niveaux: d.niveaux || {}}; } catch(e){}
@@ -491,7 +491,7 @@ function monter(racine){
     try {
       const d = await appel("biblio-op", corps, true);
       S = d; indexer(); preparerProf(); preparerMots(); annonce(d.message || ""); if(apres) apres(d); afficher(); return true;
-    } catch(e){ if(e.status === 403) annonce("Session enseignant expirée : reconnectez-vous dans l’espace professeur.", true); throw e; }
+    } catch(e){ if(e.status === 403) annonce("Session enseignant expirée : reconnectez-vous dans l’espace professeur.", true); throw e; }
   }
   $("bib-form").addEventListener("submit", async ev => {
     ev.preventDefault(); if(!action) return;
@@ -585,7 +585,7 @@ function monter(racine){
       const d = await appel("biblio-export", {}, true);
       const a = document.createElement("a"), u = URL.createObjectURL(new Blob([JSON.stringify(d, null, 1)], {type: "application/json"}));
       a.href = u; a.download = "bibliotheque-classe-" + d.aujourdhui + ".json"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000);
-      const x = d.donnees; annonce("Base exportée : " + pluriel(x.exemplaires.length, "exemplaire") + ", " + pluriel(x.prets.length, "prêt") + ", " + pluriel(x.livres.length, "ouvrage ajouté", "ouvrages ajoutés") + ", " + pluriel(x.jeux.length, "jeu", "jeux") + ".");
+      const x = d.donnees; annonce("Base exportée : " + pluriel(x.exemplaires.length, "exemplaire") + ", " + pluriel(x.prets.length, "prêt") + ", " + pluriel(x.livres.length, "ouvrage ajouté", "ouvrages ajoutés") + ", " + pluriel(x.jeux.length, "jeu", "jeux") + ".");
     } catch(e){ annonce(e.message, true); }
   });
   let aImporter = null;
@@ -634,7 +634,7 @@ function monter(racine){
       }, "bib-b");
       const sup = bouton("Supprimer", () => {
         if(sup.dataset.conf){ renommer(m.nom, ""); return; }
-        sup.dataset.conf = "1"; sup.textContent = "Confirmer : retirer de " + pluriel(m.n, "titre"); sup.classList.add("danger");
+        sup.dataset.conf = "1"; sup.textContent = "Confirmer : retirer de " + pluriel(m.n, "titre"); sup.classList.add("danger");
       }, "bib-b");
       ligne.append(ren, sup); act.append(ligne);
       r.append(h, el("td", String(m.n)), act); tb.append(r);
@@ -697,7 +697,7 @@ function monter(racine){
       });
     }
     if(opt.legende) h += `<section class="pan leg-p"><h1>Choisir un livre à son niveau</h1><p class="nb">Le pictogramme sur le dos du livre indique le niveau de lecture.</p>${legende}<p class="nb">La cote (par exemple R WOL) indique l’étagère et les trois premières lettres du nom de l’auteur.</p></section>`;
-    if(!h){ annonce("Rien à imprimer : choisissez au moins un élément.", true); return; }
+    if(!h){ annonce("Rien à imprimer : choisissez au moins un élément.", true); return; }
     const css = `@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font:12px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#222;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .planche{width:210mm;height:297mm;padding:${M.top}mm 0 0 ${M.left}mm;display:grid;grid-template-columns:repeat(${M.cols},${M.w}mm);column-gap:${+(M.px - M.w).toFixed(2)}mm;grid-auto-rows:${M.h}mm;row-gap:${+(M.py - M.h).toFixed(2)}mm;align-content:start;break-after:page;overflow:hidden}
 .et{position:relative;overflow:hidden;outline:.2mm dotted #ccc;outline-offset:-.1mm}

@@ -1,0 +1,5 @@
+# Polices à empreinte (le nom change quand le fichier change) : cache d'un an. OpenDyslexic n'est téléchargée qu'en mode Dys.
+AddType font/woff .woff
+<IfModule mod_headers.c>
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>

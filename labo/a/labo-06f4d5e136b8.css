@@ -7,7 +7,7 @@
    Charte commune avec les flashcards (08/11/2026) : fond gris-bleu, cartes blanches, bordures fines, bleu ardoise (--clay, --icon), accent encre (--acc) ; brick ne sert qu'aux erreurs ; les ceintures sont les seules couleurs vives. */
 :root{
   color-scheme:light;
-  --paper:#eceff5; --sheet:#ffffff; --ink:#373e56; --muted:#5f6676; --line:#dce0ea; --soft:#e3e7f0; --clay:#9ba5c2; --icon:#5d6890; --acc:#373e56; --acc-soft:rgba(93,104,144,.12);
+  --paper:#eceff5; --sheet:#ffffff; --ink:#373e56; --muted:#575e6e; --line:#dce0ea; --soft:#e3e7f0; --clay:#9ba5c2; --icon:#5d6890; --acc:#373e56; --acc-soft:rgba(93,104,144,.12);
   --brick:#b25751; --brick-soft:rgba(178,87,81,.12); --sun:#f7cc73; --sun-soft:rgba(247,204,115,.32); --sun-ink:#7a5a12;
   --sage-soft:rgba(95,112,110,.12); --belt-edge:rgba(0,0,0,.2);
   --b-blanche:#ffffff; --b-jaune:#f5c400; --b-orange:#f07418; --b-verte:#23963f; --b-bleue:#1d5fd0; --b-marron:#7a4420; --b-noire:#1b1b1f; --b-or:#c9a227;

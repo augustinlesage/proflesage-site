@@ -9,6 +9,9 @@ dans www/brouillon/. Le script :
      y compris dans labo/flashcards-prof/page.html.gz ;
   2. isole le stockage du navigateur (localStorage et sessionStorage) : dans le brouillon,
      chaque clé reçoit le préfixe « brouillon: », pour ne jamais toucher aux données du vrai site ;
+     les évènements « storage » (changement fait dans un autre onglet) arrivent aux pages avec la clé
+     sans préfixe, et ceux du vrai site sont ignorés (audit 23/12/2026 : la garde « un seul compte
+     par navigateur » de sync.js compare e.key à 'labo.compte' et ne se déclenchait jamais dans le brouillon) ;
   3. ajoute un bandeau « Brouillon » en haut de chaque page (dans le flux, sans rien recouvrir)
      et « Brouillon · » devant le titre de l'onglet.
 
@@ -26,7 +29,7 @@ import sys
 from pathlib import Path
 
 PREFIXE = "/brouillon"
-DOSSIERS = r"labo|ma-classe|mots|lire|flashcards|bibliotheque|histoire-du-francais|outils|classe-nav\.js|connexion\.js|index\.html|version\.txt"
+DOSSIERS = r"labo|ma-classe|mots|lire|flashcards|bibliotheque|histoire-du-francais|outils|polices|classe-nav\.js|connexion\.js|index\.html|version\.txt"
 
 # /labo/… précédé d'un guillemet, d'une parenthèse, d'un « = » ou d'une accolade (gabarits `${…}/labo`)
 R_CHEMIN = re.compile(r"(?<=[\"'`(=}])/(" + DOSSIERS + r")(?=[/\"'`?#)\s])")
@@ -34,10 +37,13 @@ R_CHEMIN = re.compile(r"(?<=[\"'`(=}])/(" + DOSSIERS + r")(?=[/\"'`?#)\s])")
 R_PLAN = re.compile(r"(?<= \| )/(" + DOSSIERS + r")(?=/)")
 # expressions régulières écrites dans le code : /^\/labo\//
 R_REGEX = re.compile(r"(?<=\^)\\/(" + DOSSIERS + r")\\/")
+# base des liens de la barre latérale commune (classe-nav.js) : window.CLASSE_BASE = "/" → "/brouillon/"
+# (audit 23/12/2026 : sinon, depuis le Labo, Lire, les mots ou les flashcards du brouillon, les rubriques de l'accueil menaient au vrai site)
+R_BASE = re.compile(r"(?<=CLASSE_BASE = [\"'])/(?=[\"'])")
 # lien vers l'accueil : href="/" ou href="/#…"
 R_ACCUEIL = re.compile(r"(?<=href=[\"'])/(?=[#\"'])|(?<=href=\\[\"'])/(?=[#\\])")
 
-TETE = """<script>/* site brouillon : stockage séparé du vrai site */(function(){try{var P="brouillon:",S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.call(this,P+k,v)};S.removeItem=function(k){return r.call(this,P+k)};if(document.title.indexOf("Brouillon")<0)document.addEventListener("DOMContentLoaded",function(){document.title="Brouillon · "+document.title;var b=document.createElement("div");b.id="bandeau-brouillon";b.setAttribute("role","note");b.style.cssText="position:static;margin:0;padding:4px 12px;background:#fdf3d7;color:#5c4400;border-bottom:1px solid #e8d49a;font:600 13px/1.4 system-ui,sans-serif;text-align:center";b.textContent="Brouillon : cette version n’est pas encore publiée. Les données sont des données de test.";document.body.insertBefore(b,document.body.firstChild)})}catch(e){}})();</script>"""
+TETE = """<script>/* site brouillon : stockage séparé du vrai site */(function(){try{var P="brouillon:",S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.call(this,P+k,v)};S.removeItem=function(k){return r.call(this,P+k)};var W=new WeakSet();addEventListener("storage",function(e){if(W.has(e)||e.key===null)return;e.stopImmediatePropagation();if(e.key.indexOf(P)===0){var n=new StorageEvent("storage",{key:e.key.slice(P.length),oldValue:e.oldValue,newValue:e.newValue,url:e.url,storageArea:e.storageArea});W.add(n);dispatchEvent(n)}},true);if(document.title.indexOf("Brouillon")<0)document.addEventListener("DOMContentLoaded",function(){document.title="Brouillon · "+document.title;var b=document.createElement("div");b.id="bandeau-brouillon";b.setAttribute("role","note");b.style.cssText="position:static;margin:0;padding:4px 12px;background:#fdf3d7;color:#5c4400;border-bottom:1px solid #e8d49a;font:600 13px/1.4 system-ui,sans-serif;text-align:center";b.textContent="Brouillon : cette version n’est pas encore publiée. Les données sont des données de test.";document.body.insertBefore(b,document.body.firstChild)})}catch(e){}})();</script>"""
 
 
 def reecrire(texte: str, html: bool, php: bool = False) -> str:
@@ -50,6 +56,7 @@ def reecrire(texte: str, html: bool, php: bool = False) -> str:
     texte = R_PLAN.sub(PREFIXE + r"/\1", texte)
     texte = R_REGEX.sub(r"\\/brouillon\\/\1\\/", texte)
     texte = R_ACCUEIL.sub(PREFIXE + "/", texte)
+    texte = R_BASE.sub(PREFIXE + "/", texte)
     if html and "bandeau-brouillon" not in texte:
         m = re.search(r"<meta charset=[\"']?utf-8[\"']?\s*/?>", texte, re.I) or re.search(r"<head[^>]*>", texte, re.I)
         if m:
