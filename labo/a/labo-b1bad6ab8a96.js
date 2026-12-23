@@ -69483,6 +69483,72 @@ Object.assign(window.CARTES_FC, {
     "entra"
    ],
    "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
+  ],
+  [
+   "Dans <i>Le vieux marin <b>racontait</b> toujours la même histoire.</i>, le verbe en gras exprime…",
+   "une habitude",
+   [
+    "une description",
+    "une habitude",
+    "une action en cours",
+    "une action soudaine"
+   ],
+   "L’<b>imparfait</b> sert à décrire, à exprimer une habitude ou une action en cours (arrière-plan). Le <b>passé simple</b> exprime une action brève, soudaine, qui fait avancer le récit (premier plan)."
+  ],
+  [
+   "Dans <i>Soudain, la porte <b>s’ouvrit</b>.</i>, le verbe en gras exprime…",
+   "une action soudaine",
+   [
+    "une description",
+    "une habitude",
+    "une action en cours",
+    "une action soudaine"
+   ],
+   "L’<b>imparfait</b> sert à décrire, à exprimer une habitude ou une action en cours (arrière-plan). Le <b>passé simple</b> exprime une action brève, soudaine, qui fait avancer le récit (premier plan)."
+  ],
+  [
+   "Dans <i>La mer <b>était</b> calme et le ciel bleu.</i>, le verbe en gras exprime…",
+   "une description",
+   [
+    "une description",
+    "une habitude",
+    "une action en cours",
+    "une action soudaine"
+   ],
+   "L’<b>imparfait</b> sert à décrire, à exprimer une habitude ou une action en cours (arrière-plan). Le <b>passé simple</b> exprime une action brève, soudaine, qui fait avancer le récit (premier plan)."
+  ],
+  [
+   "Dans <i>Il <b>lisait</b> quand on frappa.</i>, le verbe en gras exprime…",
+   "une action en cours",
+   [
+    "une description",
+    "une habitude",
+    "une action en cours",
+    "une action soudaine"
+   ],
+   "L’<b>imparfait</b> sert à décrire, à exprimer une habitude ou une action en cours (arrière-plan). Le <b>passé simple</b> exprime une action brève, soudaine, qui fait avancer le récit (premier plan)."
+  ],
+  [
+   "Dans <i>Le chevalier <b>sauta</b> sur son cheval.</i>, le verbe en gras exprime…",
+   "une action soudaine",
+   [
+    "une description",
+    "une habitude",
+    "une action en cours",
+    "une action soudaine"
+   ],
+   "L’<b>imparfait</b> sert à décrire, à exprimer une habitude ou une action en cours (arrière-plan). Le <b>passé simple</b> exprime une action brève, soudaine, qui fait avancer le récit (premier plan)."
+  ],
+  [
+   "Dans <i>Chaque été, nous <b>allions</b> chez nos cousins.</i>, le verbe en gras exprime…",
+   "une habitude",
+   [
+    "une description",
+    "une habitude",
+    "une action en cours",
+    "une action soudaine"
+   ],
+   "L’<b>imparfait</b> sert à décrire, à exprimer une habitude ou une action en cours (arrière-plan). Le <b>passé simple</b> exprime une action brève, soudaine, qui fait avancer le récit (premier plan)."
   ]
  ],
  "ceint:conjugaison-5-marron": [
@@ -76427,6 +76493,66 @@ Object.assign(window.CARTES_FC, {
     "épithète"
    ],
    "L’<b>attribut du sujet</b> suit un verbe d’état (<i>être, paraitre, sembler, devenir, rester, demeurer, avoir l’air</i>) et donne une caractéristique du sujet. Le <b>COD</b> suit un verbe d’action. L’<b>épithète</b> est placée directement à côté du nom, sans verbe."
+  ],
+  [
+   "Quel verbe est un verbe d’état (attributif) ?",
+   "devenir",
+   [
+    "devenir",
+    "courir",
+    "manger"
+   ],
+   "Les <b>verbes d’état</b> (<i>être, paraitre, sembler, devenir, rester, demeurer, avoir l’air</i>) relient le sujet à son <b>attribut</b>. Attention : dans <i>Mon oncle est parti</i>, <i>être</i> est un auxiliaire (passé composé), pas un verbe d’état."
+  ],
+  [
+   "Quel verbe est un verbe d’état (attributif) ?",
+   "rester",
+   [
+    "rester",
+    "lancer",
+    "écrire"
+   ],
+   "Les <b>verbes d’état</b> (<i>être, paraitre, sembler, devenir, rester, demeurer, avoir l’air</i>) relient le sujet à son <b>attribut</b>. Attention : dans <i>Mon oncle est parti</i>, <i>être</i> est un auxiliaire (passé composé), pas un verbe d’état."
+  ],
+  [
+   "Quel verbe est un verbe d’état (attributif) ?",
+   "paraitre",
+   [
+    "paraitre",
+    "partir",
+    "prendre"
+   ],
+   "Les <b>verbes d’état</b> (<i>être, paraitre, sembler, devenir, rester, demeurer, avoir l’air</i>) relient le sujet à son <b>attribut</b>. Attention : dans <i>Mon oncle est parti</i>, <i>être</i> est un auxiliaire (passé composé), pas un verbe d’état."
+  ],
+  [
+   "Dans quelle phrase le verbe est-il attributif ?",
+   "Elle semble heureuse.",
+   [
+    "Elle semble heureuse.",
+    "Elle mange une pomme.",
+    "Elle court vite."
+   ],
+   "Les <b>verbes d’état</b> (<i>être, paraitre, sembler, devenir, rester, demeurer, avoir l’air</i>) relient le sujet à son <b>attribut</b>. Attention : dans <i>Mon oncle est parti</i>, <i>être</i> est un auxiliaire (passé composé), pas un verbe d’état."
+  ],
+  [
+   "Quelle phrase contient un attribut du sujet ?",
+   "Mon oncle est pompier.",
+   [
+    "Mon oncle est pompier.",
+    "Mon oncle appelle les pompiers.",
+    "Mon oncle est parti."
+   ],
+   "Les <b>verbes d’état</b> (<i>être, paraitre, sembler, devenir, rester, demeurer, avoir l’air</i>) relient le sujet à son <b>attribut</b>. Attention : dans <i>Mon oncle est parti</i>, <i>être</i> est un auxiliaire (passé composé), pas un verbe d’état."
+  ],
+  [
+   "Où se trouve un attribut du sujet ?",
+   "Les feuilles deviennent rouges.",
+   [
+    "Les feuilles deviennent rouges.",
+    "Les feuilles rouges tombent.",
+    "Le vent emporte les feuilles."
+   ],
+   "Les <b>verbes d’état</b> (<i>être, paraitre, sembler, devenir, rester, demeurer, avoir l’air</i>) relient le sujet à son <b>attribut</b>. Attention : dans <i>Mon oncle est parti</i>, <i>être</i> est un auxiliaire (passé composé), pas un verbe d’état."
   ]
  ],
  "ceint:grammaire-5-marron": [
@@ -80780,6 +80906,42 @@ Object.assign(window.CARTES_FC, {
     "quelques fois"
    ],
    "<b><i>quelques fois</i></b> (en deux mots) veut dire « plusieurs fois », un petit nombre de fois que l’on pourrait compter."
+  ],
+  [
+   "Il lui arrive <b>……</b> d’oublier ses clés.",
+   "quelquefois",
+   [
+    "quelquefois",
+    "quelques fois"
+   ],
+   "<b><i>quelquefois</i></b> (un mot) = « parfois » ; <b><i>quelques fois</i></b> (deux mots) = « un petit nombre de fois » qu’on pourrait compter."
+  ],
+  [
+   "Je l’ai croisé <b>……</b> cet été : trois fois exactement.",
+   "quelques fois",
+   [
+    "quelquefois",
+    "quelques fois"
+   ],
+   "<b><i>quelquefois</i></b> (un mot) = « parfois » ; <b><i>quelques fois</i></b> (deux mots) = « un petit nombre de fois » qu’on pourrait compter."
+  ],
+  [
+   "<b>……</b>, je préfère rester seul.",
+   "Quelquefois",
+   [
+    "Quelquefois",
+    "Quelques fois"
+   ],
+   "<b><i>quelquefois</i></b> (un mot) = « parfois » ; <b><i>quelques fois</i></b> (deux mots) = « un petit nombre de fois » qu’on pourrait compter."
+  ],
+  [
+   "Nous avons répété la scène <b>……</b> : quatre fois en tout.",
+   "quelques fois",
+   [
+    "quelquefois",
+    "quelques fois"
+   ],
+   "<b><i>quelquefois</i></b> (un mot) = « parfois » ; <b><i>quelques fois</i></b> (deux mots) = « un petit nombre de fois » qu’on pourrait compter."
   ]
  ],
  "ceint:homophones-3-verte": [
@@ -99141,21 +99303,13 @@ Object.assign(window.CARTES_FC, {
   [
    "Dans quelle phrase <i>aiguille</i> désigne-t-il une partie de l’horloge ?",
    "L’aiguille indique midi.",
-   [
-    "Elle enfile son aiguille.",
-    "L’aiguille indique midi.",
-    "Les aiguilles du pin piquent."
-   ],
+   ["Elle enfile son aiguille.", "L’aiguille indique midi.", "Les aiguilles du pin piquent."],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
    "Dans quelle phrase <i>glace</i> désigne-t-il un dessert ?",
    "Il mange une glace au citron.",
-   [
-    "Il se regarde dans la glace.",
-    "Le lac est couvert de glace.",
-    "Il mange une glace au citron."
-   ],
+   ["Il se regarde dans la glace.", "Le lac est couvert de glace.", "Il mange une glace au citron."],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
