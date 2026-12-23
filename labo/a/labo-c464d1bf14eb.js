@@ -110655,22 +110655,22 @@ const LABO = (function () {
 
   /* flèche courbe dessinée, comme sur les fiches d'Augustin (↪ dans les contenus) */
   const FC = '<svg class="fc" viewBox="0 0 26 16" aria-hidden="true"><path d="M3 1.5c-1.6 6.5 2 11.4 9.5 11.4h9.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="m18.2 8.9 4.3 4-4.3 3.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  /* écriture des contenus → HTML : _exemple_, *relief*, {mot à compléter}, ^exposant^, §bulle orange§ (ne… pas), ¤bulle bleue¤ (notion) : bulles des leçons des parcours */
-  let bulles = false; /* fiche en essai : le mot en relief d'un exemple est lui aussi dans une bulle bleue (Augustin, 24/12/2026) */
+  /* écriture des contenus → HTML : _exemple_, *relief*, {mot à compléter}, ^exposant^, §bulle orange§ (ne… pas), comme dans les leçons des parcours ; ¤notion¤ dans la couleur du domaine */
   function M(s) {
     let o = '', it = false, em = '', sup = false, ne = false, no = false;
     for (const c of String(s == null ? '' : s)) {
       if (c === '_') { o += it ? '</i>' : '<i class="ct">'; it = !it; }
-      else if (c === '*') { if (em) { o += '</' + em + '>'; em = ''; } else { em = it ? (bulles ? 'span' : 'em') : 'b'; o += em === 'span' ? '<span class="etiq c1">' : em === 'em' ? '<em class="fx">' : '<b>'; } }
+      else if (c === '*') { if (em) { o += '</' + em + '>'; em = ''; } else { em = it ? 'em' : 'b'; o += em === 'em' ? '<em class="fx">' : '<b>'; } }
       else if (c === '§') { o += ne ? '</span>' : '<span class="etiq c2">'; ne = !ne; }
-      else if (c === '¤') { o += no ? '</span>' : '<span class="etiq c1">'; no = !no; }
+      else if (c === '¤') { o += no ? '</b>' : '<b class="fg-no">'; no = !no; }
       else if (c === '^') { o += sup ? '</sup>' : '<sup>'; sup = !sup; }
       else if (c === '{') o += '<span class="fg-t"><span>';
       else if (c === '↪') o += FC;
       else if (c === '}') o += '</span></span>';
       else o += c;
     }
-    return o;
+    /* « ne… pas » et la ponctuation double qui suit une bulle ne sont pas coupés */
+    return o.replace(/(?:<span class="etiq c2">[^<]*<\/span>… )?<span class="etiq c2">[^<]*<\/span>(?:\u202f[:;!?])?/g, '<span class="etiq-p">$&</span>');
   }
   /* nombre de lignes d'une liste en 2 ou 3 colonnes (labo.css) */
   const rang = k => ` style="--r2:${Math.ceil(k / 2)};--r3:${Math.ceil(k / 3)}"`;
@@ -110685,7 +110685,7 @@ const LABO = (function () {
     ex: l => `<ul class="fg-ex">${l.map(x => `<li>${M(x)}</li>`).join('')}</ul>`,
     tests: r => `<h3>Je teste</h3>${table(['Ce que je fais', 'La phrase', 'Après le test', 'Ce que j’en conclus'], r, 'fg-tests')}`,
     /* tests en étapes numérotées, comme dans les leçons des parcours : [consigne et conclusion, phrase, phrase après le test] */
-    pas: r => `<h3>Je teste</h3><div class="cle-box fg-pas"><ol class="pas">${r.map(([t, a, b]) => `<li>${M(t)}<p class="fg-chaine">${M(a)} <span aria-hidden="true">→</span> ${M(b)}</p></li>`).join('')}</ol></div>`,
+    pas: r => `<h3>Je teste</h3><div class="cle-box fg-pas"><ol class="pas">${r.map(([t, a, b]) => `<li><div>${M(t)}</div><p class="fg-chaine">${M(a)} <span aria-hidden="true">→</span> ${M(b)}</p></li>`).join('')}</ol></div>`,
     tab: (h, r) => table(h, r),
     an: g => `<div class="fg-an">${g.map(([t, l, c]) => `<span class="fg-g${c ? ' k-' + c : ''}"><i class="ct">${M(t)}</i>${l ? `<small><span class="fg-t"><span>${M(l)}</span></span></small>` : ''}</span>`).join('')}</div>`,
     cartes: l => `<div class="fg-cs"${rang(l.length)}>${l.map(([t, d, x]) => `<div class="fg-c"><b class="fg-ct">${M(t)}</b><p>${M(d)}</p>${x ? `<p>${M(x)}</p>` : ''}</div>`).join('')}</div>`,
@@ -110698,7 +110698,7 @@ const LABO = (function () {
     chg: (l, k) => `<div class="fg-chg${k ? ' fg-chg-' + k : ''}">${l.map(([t, a, b]) => `<div>${t ? `<p class="fg-chg-t">${M(t)}</p>` : ''}<p class="fg-chg-f">${a ? `${FC}<i class="ct">${M(a)}</i>` : ''}${b ? `<i class="ct">${M(b)}</i>` : ''}</p></div>`).join('')}</div>`,
     v: (q, l) => `<section class="fg-v"><h3>Je vérifie</h3><p>${M(q)}</p><ol>${l.map(([a, r]) => `<li${r.length > 75 ? ' class="long"' : ''}>${M(a)} <span class="fg-r">${M(r)}</span></li>`).join('')}</ol></section>`
   };
-  const corps = (f, n) => { bulles = f.id === 'verbe-conjugue'; return blocs(f, n).map(b => TYPES[b[1]](...b.slice(2))).join(''); };
+  const corps = (f, n) => blocs(f, n).map(b => TYPES[b[1]](...b.slice(2))).join('');
 
   /* étapes des parcours qui travaillent les mêmes notions, au même niveau */
   function etapes(f, n) {
@@ -110836,7 +110836,7 @@ const LABO = (function () {
   h2 { margin: 1px 0 0; font-size: 18pt; line-height: 1.15; color: var(--m); }
   h3 { margin: 13px 0 5px; font-size: 12.5pt; color: var(--m); break-after: avoid; }
   p { margin: 4px 0; } sup { font-size: .68em; line-height: 0; }
-  i.ct { color: #1d5c96; } em.fx { font-style: inherit; font-weight: 700; color: #a5413a; } .etiq { display: inline-block; padding: 0 5px; border-radius: 4px; font-style: normal; font-weight: 600; line-height: 1.35; white-space: nowrap; } .c1 { background: #dce7f8; color: #2b5590; } .c2 { background: #fbe5d0; color: #8f4c15; }
+  i.ct { color: #1d5c96; } em.fx { font-style: inherit; font-weight: 700; color: #a5413a; } .etiq { display: inline-block; padding: 0 5px; border-radius: 4px; font-style: normal; font-weight: 600; line-height: 1.35; white-space: nowrap; } .fg-no { color: var(--m); } .etiq-p { white-space: nowrap; } .c2 { background: #fbe5d0; color: #8f4c15; }
   ol.pas { margin: 4px 0; padding-left: 18px; } ol.pas > li { margin: 5px 0; } ol.pas > li::marker { font-weight: 700; color: var(--m); } .fg-chaine { text-align: center; margin: 4px 0; }
   .fg-lab { display: block; font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--m); }
   .fg-def, .fg-att { margin: 7px 0; padding: 6px 11px; border-radius: 7px; break-inside: avoid; } .fg-def p, .fg-att p { margin: 1px 0 0; }
