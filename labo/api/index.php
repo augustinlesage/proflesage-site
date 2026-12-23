@@ -866,7 +866,11 @@ function prof(string $action, array $body): void {
     $cl = $body['cl'] ?? null; if (!okId($cl) || !classeParId($cl)) erreur('Classe inconnue.');
     avecVerrou('plans', function () use ($action, $body, $cl) {
       $P = plans(); $L = is_array($P[$cl] ?? null) ? array_values($P[$cl]) : [];
-      if ($action === 'plan-retirer') $L = array_values(array_filter($L, fn($x) => ($x['id'] ?? '') !== ($body['id'] ?? '')));
+      if ($action === 'plan-retirer' && isset($body['el'])) { /* retirer un seul élève de tous les travaux donnés (23/12/2026) */
+        foreach ($L as &$x) $x['el'] = array_values(array_filter($x['el'] ?? [], fn($e) => $e !== $body['el']));
+        unset($x); $L = array_values(array_filter($L, fn($x) => (bool) $x['el']));
+      }
+      elseif ($action === 'plan-retirer') $L = array_values(array_filter($L, fn($x) => ($x['id'] ?? '') !== ($body['id'] ?? '')));
       else {
         $pid = $body['pid'] ?? ''; $sid = $body['sid'] ?? ''; $ch = $body['ch'] ?? '';
         if (!preg_match('/^n[a-z0-9]{1,6}$/', (string) $pid) || !preg_match('/^[A-Za-z0-9-]{1,12}$/', (string) $sid) || !in_array($ch, ['bases', 'commun', 'defi'], true)) erreur('Étape inconnue.');

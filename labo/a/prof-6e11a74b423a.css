@@ -2073,6 +2073,8 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.9em}
 /* lot D2 : plan de travail */
 .pl-grs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
 .pl-gr h3{margin:0}
+.pl-auto td{vertical-align:middle}.pl-auto td .row{margin:0}.pl-ed td{background:var(--soft)}.pl-ed .p-row{align-items:flex-end;flex-wrap:wrap}
+.pl-grp>summary{cursor:pointer;font-weight:700}.pl-grp[open]>summary{margin-bottom:0}.pl-grp:not([open]){display:block}.pl-grp>summary{margin:0!important}
 .pl-el{list-style:none;padding:0;margin:8px 0;max-height:260px;overflow:auto}
 .pl-el li{margin:2px 0}
 .pl-bases{border-top:4px solid #c0563f}.pl-commun{border-top:4px solid #2f6f9f}.pl-defi{border-top:4px solid #2a7d4f}.pl-sans{border-top:4px solid #9aa0ad}
