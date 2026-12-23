@@ -65971,6 +65971,202 @@ Object.assign(window.CARTES_FC, {
     "hurlaient"
    ],
    "Verbe en <i>-er</i> : <b><i>ils -èrent</i></b>."
+  ],
+  [
+   "<i>Le chevalier ___ son épée. (saisir)</i> (passé simple)",
+   "saisit",
+   [
+    "saisit",
+    "saisa",
+    "saisissa"
+   ],
+   "Passé simple, 3ᵉ personne : verbes en <i>-er</i> → <b><i>-a, -èrent</i></b> ; autres verbes → <b><i>-it, -irent</i></b> ou <b><i>-ut, -urent</i></b> ; <i>venir</i> → <i>vint, vinrent</i>."
+  ],
+  [
+   "<i>Les loups ___ dans la forêt. (hurler)</i> (passé simple)",
+   "hurlèrent",
+   [
+    "hurlèrent",
+    "hurlirent",
+    "hurlaient"
+   ],
+   "Passé simple, 3ᵉ personne : verbes en <i>-er</i> → <b><i>-a, -èrent</i></b> ; autres verbes → <b><i>-it, -irent</i></b> ou <b><i>-ut, -urent</i></b> ; <i>venir</i> → <i>vint, vinrent</i>."
+  ],
+  [
+   "<i>La reine ___ un ordre. (donner)</i> (passé simple)",
+   "donna",
+   [
+    "donna",
+    "donnit",
+    "donnait"
+   ],
+   "Passé simple, 3ᵉ personne : verbes en <i>-er</i> → <b><i>-a, -èrent</i></b> ; autres verbes → <b><i>-it, -irent</i></b> ou <b><i>-ut, -urent</i></b> ; <i>venir</i> → <i>vint, vinrent</i>."
+  ],
+  [
+   "<i>Les soldats ___ la ville. (prendre)</i> (passé simple)",
+   "prirent",
+   [
+    "prirent",
+    "prenèrent",
+    "prendirent"
+   ],
+   "Passé simple, 3ᵉ personne : verbes en <i>-er</i> → <b><i>-a, -èrent</i></b> ; autres verbes → <b><i>-it, -irent</i></b> ou <b><i>-ut, -urent</i></b> ; <i>venir</i> → <i>vint, vinrent</i>."
+  ],
+  [
+   "<i>Le prince ___ à cheval. (partir)</i> (passé simple)",
+   "partit",
+   [
+    "partit",
+    "parta",
+    "partait"
+   ],
+   "Passé simple, 3ᵉ personne : verbes en <i>-er</i> → <b><i>-a, -èrent</i></b> ; autres verbes → <b><i>-it, -irent</i></b> ou <b><i>-ut, -urent</i></b> ; <i>venir</i> → <i>vint, vinrent</i>."
+  ],
+  [
+   "<i>Elle ___ une lettre. (écrire)</i> (passé simple)",
+   "écrivit",
+   [
+    "écrivit",
+    "écrit",
+    "écriva"
+   ],
+   "Passé simple, 3ᵉ personne : verbes en <i>-er</i> → <b><i>-a, -èrent</i></b> ; autres verbes → <b><i>-it, -irent</i></b> ou <b><i>-ut, -urent</i></b> ; <i>venir</i> → <i>vint, vinrent</i>."
+  ],
+  [
+   "<i>Ils ___ la vérité. (dire)</i> (passé simple)",
+   "dirent",
+   [
+    "dirent",
+    "disèrent",
+    "disirent"
+   ],
+   "Passé simple, 3ᵉ personne : verbes en <i>-er</i> → <b><i>-a, -èrent</i></b> ; autres verbes → <b><i>-it, -irent</i></b> ou <b><i>-ut, -urent</i></b> ; <i>venir</i> → <i>vint, vinrent</i>."
+  ],
+  [
+   "<i>Le magicien ___ . (disparaitre)</i> (passé simple)",
+   "disparut",
+   [
+    "disparut",
+    "disparit",
+    "disparaissa"
+   ],
+   "Passé simple, 3ᵉ personne : verbes en <i>-er</i> → <b><i>-a, -èrent</i></b> ; autres verbes → <b><i>-it, -irent</i></b> ou <b><i>-ut, -urent</i></b> ; <i>venir</i> → <i>vint, vinrent</i>."
+  ],
+  [
+   "<i>Les enfants ___ peur. (avoir)</i> (passé simple)",
+   "eurent",
+   [
+    "eurent",
+    "avèrent",
+    "avaient"
+   ],
+   "Passé simple, 3ᵉ personne : verbes en <i>-er</i> → <b><i>-a, -èrent</i></b> ; autres verbes → <b><i>-it, -irent</i></b> ou <b><i>-ut, -urent</i></b> ; <i>venir</i> → <i>vint, vinrent</i>."
+  ],
+  [
+   "<i>Le roi ___ furieux. (être)</i> (passé simple)",
+   "fut",
+   [
+    "fut",
+    "fût",
+    "était"
+   ],
+   "Passé simple, 3ᵉ personne : verbes en <i>-er</i> → <b><i>-a, -èrent</i></b> ; autres verbes → <b><i>-it, -irent</i></b> ou <b><i>-ut, -urent</i></b> ; <i>venir</i> → <i>vint, vinrent</i>."
+  ],
+  [
+   "<i>Elles ___ le château. (voir)</i> (passé simple)",
+   "virent",
+   [
+    "virent",
+    "voyèrent",
+    "voirent"
+   ],
+   "Passé simple, 3ᵉ personne : verbes en <i>-er</i> → <b><i>-a, -èrent</i></b> ; autres verbes → <b><i>-it, -irent</i></b> ou <b><i>-ut, -urent</i></b> ; <i>venir</i> → <i>vint, vinrent</i>."
+  ],
+  [
+   "<i>Le géant ___ vers le village. (venir)</i> (passé simple)",
+   "vint",
+   [
+    "vint",
+    "venit",
+    "vena"
+   ],
+   "Passé simple, 3ᵉ personne : verbes en <i>-er</i> → <b><i>-a, -èrent</i></b> ; autres verbes → <b><i>-it, -irent</i></b> ou <b><i>-ut, -urent</i></b> ; <i>venir</i> → <i>vint, vinrent</i>."
+  ],
+  [
+   "<i>Les oiseaux ___ . (s’envoler)</i> (passé simple)",
+   "s’envolèrent",
+   [
+    "s’envolèrent",
+    "s’envolirent",
+    "s’envolaient"
+   ],
+   "Passé simple, 3ᵉ personne : verbes en <i>-er</i> → <b><i>-a, -èrent</i></b> ; autres verbes → <b><i>-it, -irent</i></b> ou <b><i>-ut, -urent</i></b> ; <i>venir</i> → <i>vint, vinrent</i>."
+  ],
+  [
+   "<i>Le marchand ___ ses fruits. (vendre)</i> (passé simple)",
+   "vendit",
+   [
+    "vendit",
+    "venda",
+    "vendut"
+   ],
+   "Passé simple, 3ᵉ personne : verbes en <i>-er</i> → <b><i>-a, -èrent</i></b> ; autres verbes → <b><i>-it, -irent</i></b> ou <b><i>-ut, -urent</i></b> ; <i>venir</i> → <i>vint, vinrent</i>."
+  ],
+  [
+   "<i>Ils ___ leur chemin. (poursuivre)</i> (passé simple)",
+   "poursuivirent",
+   [
+    "poursuivirent",
+    "poursuivèrent",
+    "poursuivaient"
+   ],
+   "Passé simple, 3ᵉ personne : verbes en <i>-er</i> → <b><i>-a, -èrent</i></b> ; autres verbes → <b><i>-it, -irent</i></b> ou <b><i>-ut, -urent</i></b> ; <i>venir</i> → <i>vint, vinrent</i>."
+  ],
+  [
+   "<i>Le chat ___ sur la table. (bondir)</i> (passé simple)",
+   "bondit",
+   [
+    "bondit",
+    "bonda",
+    "bondissa"
+   ],
+   "Passé simple, 3ᵉ personne : verbes en <i>-er</i> → <b><i>-a, -èrent</i></b> ; autres verbes → <b><i>-it, -irent</i></b> ou <b><i>-ut, -urent</i></b> ; <i>venir</i> → <i>vint, vinrent</i>."
+  ],
+  [
+   "<i>il marcha</i> est à…",
+   "passé simple",
+   [
+    "imparfait",
+    "passé simple"
+   ],
+   "Imparfait : <b><i>-ait, -aient</i></b> ; passé simple : <b><i>-a, -èrent, -it, -irent</i></b>."
+  ],
+  [
+   "<i>il marchait</i> est à…",
+   "imparfait",
+   [
+    "imparfait",
+    "passé simple"
+   ],
+   "Imparfait : <b><i>-ait, -aient</i></b> ; passé simple : <b><i>-a, -èrent, -it, -irent</i></b>."
+  ],
+  [
+   "<i>elles finirent</i> est à…",
+   "passé simple",
+   [
+    "imparfait",
+    "passé simple"
+   ],
+   "Imparfait : <b><i>-ait, -aient</i></b> ; passé simple : <b><i>-a, -èrent, -it, -irent</i></b>."
+  ],
+  [
+   "<i>elles finissaient</i> est à…",
+   "imparfait",
+   [
+    "imparfait",
+    "passé simple"
+   ],
+   "Imparfait : <b><i>-ait, -aient</i></b> ; passé simple : <b><i>-a, -èrent, -it, -irent</i></b>."
   ]
  ],
  "ceint:conjugaison-5-bleue": [
@@ -67162,6 +67358,176 @@ Object.assign(window.CARTES_FC, {
     "voudriez"
    ],
    "<b><i>Veuillez</i></b> + infinitif : formule de politesse (<i>Veuillez patienter.</i>)."
+  ],
+  [
+   "<i>___ tes chaussures ! (mettre, 2<sup>e</sup> pers. sing.)</i>",
+   "Mets",
+   [
+    "Mets",
+    "Met",
+    "Mettes"
+   ],
+   "Impératif : <b>pas de sujet</b> ; à la 2<sup>e</sup> personne du singulier, les verbes en <i>-er</i> et <i>aller</i> n’ont <b>pas de <i>-s</i></b>, sauf devant <i>en</i> et <i>y</i> (<i>manges-en, vas-y</i>). <i>être</i> : <i>sois, soyons, soyez</i> ; <i>avoir</i> : <i>aie, ayons, ayez</i>."
+  ],
+  [
+   "<i>___ la porte ! (fermer, 2<sup>e</sup> pers. sing.)</i>",
+   "Ferme",
+   [
+    "Ferme",
+    "Fermes",
+    "Fermais"
+   ],
+   "Impératif : <b>pas de sujet</b> ; à la 2<sup>e</sup> personne du singulier, les verbes en <i>-er</i> et <i>aller</i> n’ont <b>pas de <i>-s</i></b>, sauf devant <i>en</i> et <i>y</i> (<i>manges-en, vas-y</i>). <i>être</i> : <i>sois, soyons, soyez</i> ; <i>avoir</i> : <i>aie, ayons, ayez</i>."
+  ],
+  [
+   "<i>___ ensemble ! (chanter, 1<sup>re</sup> pers. plur.)</i>",
+   "Chantons",
+   [
+    "Chantons",
+    "Chantez",
+    "Chantent"
+   ],
+   "Impératif : <b>pas de sujet</b> ; à la 2<sup>e</sup> personne du singulier, les verbes en <i>-er</i> et <i>aller</i> n’ont <b>pas de <i>-s</i></b>, sauf devant <i>en</i> et <i>y</i> (<i>manges-en, vas-y</i>). <i>être</i> : <i>sois, soyons, soyez</i> ; <i>avoir</i> : <i>aie, ayons, ayez</i>."
+  ],
+  [
+   "<i>___ sages ! (être, 2<sup>e</sup> pers. plur.)</i>",
+   "Soyez",
+   [
+    "Soyez",
+    "Êtes",
+    "Soyiez"
+   ],
+   "Impératif : <b>pas de sujet</b> ; à la 2<sup>e</sup> personne du singulier, les verbes en <i>-er</i> et <i>aller</i> n’ont <b>pas de <i>-s</i></b>, sauf devant <i>en</i> et <i>y</i> (<i>manges-en, vas-y</i>). <i>être</i> : <i>sois, soyons, soyez</i> ; <i>avoir</i> : <i>aie, ayons, ayez</i>."
+  ],
+  [
+   "<i>___ patience ! (avoir, 2<sup>e</sup> pers. sing.)</i>",
+   "Aie",
+   [
+    "Aie",
+    "As",
+    "Ait"
+   ],
+   "Impératif : <b>pas de sujet</b> ; à la 2<sup>e</sup> personne du singulier, les verbes en <i>-er</i> et <i>aller</i> n’ont <b>pas de <i>-s</i></b>, sauf devant <i>en</i> et <i>y</i> (<i>manges-en, vas-y</i>). <i>être</i> : <i>sois, soyons, soyez</i> ; <i>avoir</i> : <i>aie, ayons, ayez</i>."
+  ],
+  [
+   "<i>___ ici ! (venir, 2<sup>e</sup> pers. sing.)</i>",
+   "Viens",
+   [
+    "Viens",
+    "Vient",
+    "Venis"
+   ],
+   "Impératif : <b>pas de sujet</b> ; à la 2<sup>e</sup> personne du singulier, les verbes en <i>-er</i> et <i>aller</i> n’ont <b>pas de <i>-s</i></b>, sauf devant <i>en</i> et <i>y</i> (<i>manges-en, vas-y</i>). <i>être</i> : <i>sois, soyons, soyez</i> ; <i>avoir</i> : <i>aie, ayons, ayez</i>."
+  ],
+  [
+   "<i>___ tes devoirs ! (faire, 2<sup>e</sup> pers. sing.)</i>",
+   "Fais",
+   [
+    "Fais",
+    "Fait",
+    "Faisais"
+   ],
+   "Impératif : <b>pas de sujet</b> ; à la 2<sup>e</sup> personne du singulier, les verbes en <i>-er</i> et <i>aller</i> n’ont <b>pas de <i>-s</i></b>, sauf devant <i>en</i> et <i>y</i> (<i>manges-en, vas-y</i>). <i>être</i> : <i>sois, soyons, soyez</i> ; <i>avoir</i> : <i>aie, ayons, ayez</i>."
+  ],
+  [
+   "<i>___ au parc ! (aller, 2<sup>e</sup> pers. sing.)</i>",
+   "Va",
+   [
+    "Va",
+    "Vas",
+    "Vais"
+   ],
+   "Impératif : <b>pas de sujet</b> ; à la 2<sup>e</sup> personne du singulier, les verbes en <i>-er</i> et <i>aller</i> n’ont <b>pas de <i>-s</i></b>, sauf devant <i>en</i> et <i>y</i> (<i>manges-en, vas-y</i>). <i>être</i> : <i>sois, soyons, soyez</i> ; <i>avoir</i> : <i>aie, ayons, ayez</i>."
+  ],
+  [
+   "<i>___ ce livre ! (lire, 2<sup>e</sup> pers. plur.)</i>",
+   "Lisez",
+   [
+    "Lisez",
+    "Lirez",
+    "Lisiez"
+   ],
+   "Impératif : <b>pas de sujet</b> ; à la 2<sup>e</sup> personne du singulier, les verbes en <i>-er</i> et <i>aller</i> n’ont <b>pas de <i>-s</i></b>, sauf devant <i>en</i> et <i>y</i> (<i>manges-en, vas-y</i>). <i>être</i> : <i>sois, soyons, soyez</i> ; <i>avoir</i> : <i>aie, ayons, ayez</i>."
+  ],
+  [
+   "<i>___ la vérité ! (dire, 2<sup>e</sup> pers. plur.)</i>",
+   "Dites",
+   [
+    "Dites",
+    "Disez",
+    "Dire"
+   ],
+   "Impératif : <b>pas de sujet</b> ; à la 2<sup>e</sup> personne du singulier, les verbes en <i>-er</i> et <i>aller</i> n’ont <b>pas de <i>-s</i></b>, sauf devant <i>en</i> et <i>y</i> (<i>manges-en, vas-y</i>). <i>être</i> : <i>sois, soyons, soyez</i> ; <i>avoir</i> : <i>aie, ayons, ayez</i>."
+  ],
+  [
+   "<i>___ de bonne heure ! (partir, 1<sup>re</sup> pers. plur.)</i>",
+   "Partons",
+   [
+    "Partons",
+    "Partez",
+    "Partions"
+   ],
+   "Impératif : <b>pas de sujet</b> ; à la 2<sup>e</sup> personne du singulier, les verbes en <i>-er</i> et <i>aller</i> n’ont <b>pas de <i>-s</i></b>, sauf devant <i>en</i> et <i>y</i> (<i>manges-en, vas-y</i>). <i>être</i> : <i>sois, soyons, soyez</i> ; <i>avoir</i> : <i>aie, ayons, ayez</i>."
+  ],
+  [
+   "<i>___ confiance ! (avoir, 2<sup>e</sup> pers. plur.)</i>",
+   "Ayez",
+   [
+    "Ayez",
+    "Avez",
+    "Ayiez"
+   ],
+   "Impératif : <b>pas de sujet</b> ; à la 2<sup>e</sup> personne du singulier, les verbes en <i>-er</i> et <i>aller</i> n’ont <b>pas de <i>-s</i></b>, sauf devant <i>en</i> et <i>y</i> (<i>manges-en, vas-y</i>). <i>être</i> : <i>sois, soyons, soyez</i> ; <i>avoir</i> : <i>aie, ayons, ayez</i>."
+  ],
+  [
+   "<i>___-en ! (manger, 2<sup>e</sup> pers. sing.)</i>",
+   "Manges",
+   [
+    "Manges",
+    "Mange",
+    "Mangeais"
+   ],
+   "Impératif : <b>pas de sujet</b> ; à la 2<sup>e</sup> personne du singulier, les verbes en <i>-er</i> et <i>aller</i> n’ont <b>pas de <i>-s</i></b>, sauf devant <i>en</i> et <i>y</i> (<i>manges-en, vas-y</i>). <i>être</i> : <i>sois, soyons, soyez</i> ; <i>avoir</i> : <i>aie, ayons, ayez</i>."
+  ],
+  [
+   "<i>___-y ! (aller, 2<sup>e</sup> pers. sing.)</i>",
+   "Vas",
+   [
+    "Vas",
+    "Va",
+    "Vais"
+   ],
+   "Impératif : <b>pas de sujet</b> ; à la 2<sup>e</sup> personne du singulier, les verbes en <i>-er</i> et <i>aller</i> n’ont <b>pas de <i>-s</i></b>, sauf devant <i>en</i> et <i>y</i> (<i>manges-en, vas-y</i>). <i>être</i> : <i>sois, soyons, soyez</i> ; <i>avoir</i> : <i>aie, ayons, ayez</i>."
+  ],
+  [
+   "Quelle phrase est bien écrite ?",
+   "Range ta chambre !",
+   [
+    "Range ta chambre !",
+    "Ranges ta chambre !",
+    "Tu ranges ta chambre !"
+   ],
+   "À l’impératif : <b>pas de sujet</b>, et pas de <i>-s</i> pour les verbes en <i>-er</i>."
+  ],
+  [
+   "Quelle phrase est bien écrite ?",
+   "Sois prudent !",
+   [
+    "Sois prudent !",
+    "Sois prudents !",
+    "Soit prudent !"
+   ],
+   "Impératif de <i>être</i> : <b><i>sois, soyons, soyez</i></b>. L’adjectif s’accorde avec la personne à qui on parle."
+  ],
+  [
+   "Quelle phrase est bien écrite ?",
+   "Écoutez-moi !",
+   [
+    "Écoutez moi !",
+    "Écoutez-moi !",
+    "Écouté-moi !"
+   ],
+   "À l’impératif, le pronom complément se place <b>après le verbe</b>, relié par un <b>trait d’union</b>."
   ]
  ],
  "ceint:grammaire-3-blanche": [
@@ -68358,199 +68724,198 @@ Object.assign(window.CARTES_FC, {
  ],
  "ceint:grammaire-4-bleue": [
   [
-   "<i>Le chat est nourri par Lina.</i> La phrase est à la voix…",
-   "passive",
+   "Transforme au discours indirect : <i>Il dit : « Je suis fatigué. »</i>",
+   "Il dit qu’il est fatigué.",
    [
-    "active",
-    "passive"
+    "Il dit qu’il est fatigué.",
+    "Il dit que je suis fatigué.",
+    "Il dit qu’il est fatigué ?"
    ],
-   "Voix <b>passive</b> : le sujet <b>subit</b> l’action (<i>être</i> + participe, souvent <i>par</i>). Attention : <i>elle est partie</i> est un passé composé actif."
+   "Discours indirect : <b>pas de guillemets</b>, une subordonnée (<i>que, si, où</i>) ou un infinitif (<i>de</i> + infinitif pour un ordre) ; les <b>pronoms changent</b> (<i>je</i> → <i>il</i>, <i>tu</i> → <i>je</i>)."
   ],
   [
-   "<i>Lina nourrit le chat.</i> La phrase est à la voix…",
-   "active",
+   "Transforme au discours indirect : <i>Elle annonce : « Nous partons demain. »</i>",
+   "Elle annonce qu’ils partent demain.",
    [
-    "active",
-    "passive"
+    "Elle annonce qu’ils partent demain.",
+    "Elle annonce que nous partons demain.",
+    "Elle annonce : ils partent demain."
    ],
-   "Voix <b>passive</b> : le sujet <b>subit</b> l’action (<i>être</i> + participe, souvent <i>par</i>). Attention : <i>elle est partie</i> est un passé composé actif."
+   "Discours indirect : <b>pas de guillemets</b>, une subordonnée (<i>que, si, où</i>) ou un infinitif (<i>de</i> + infinitif pour un ordre) ; les <b>pronoms changent</b> (<i>je</i> → <i>il</i>, <i>tu</i> → <i>je</i>)."
   ],
   [
-   "<i>La ville a été détruite par l’orage.</i> La phrase est à la voix…",
-   "passive",
+   "Transforme au discours indirect : <i>Il me demande : « As-tu faim ? »</i>",
+   "Il me demande si j’ai faim.",
    [
-    "active",
-    "passive"
+    "Il me demande si j’ai faim.",
+    "Il me demande as-tu faim.",
+    "Il me demande que j’ai faim."
    ],
-   "Voix <b>passive</b> : le sujet <b>subit</b> l’action (<i>être</i> + participe, souvent <i>par</i>). Attention : <i>elle est partie</i> est un passé composé actif."
+   "Discours indirect : <b>pas de guillemets</b>, une subordonnée (<i>que, si, où</i>) ou un infinitif (<i>de</i> + infinitif pour un ordre) ; les <b>pronoms changent</b> (<i>je</i> → <i>il</i>, <i>tu</i> → <i>je</i>)."
   ],
   [
-   "<i>Le facteur apporte le courrier.</i> La phrase est à la voix…",
-   "active",
+   "Transforme au discours indirect : <i>Le maitre dit aux élèves : « Taisez-vous ! »</i>",
+   "Le maitre leur ordonne de se taire.",
    [
-    "active",
-    "passive"
+    "Le maitre leur ordonne de se taire.",
+    "Le maitre leur ordonne taisez-vous.",
+    "Le maitre leur ordonne s’ils se taisent."
    ],
-   "Voix <b>passive</b> : le sujet <b>subit</b> l’action (<i>être</i> + participe, souvent <i>par</i>). Attention : <i>elle est partie</i> est un passé composé actif."
+   "Discours indirect : <b>pas de guillemets</b>, une subordonnée (<i>que, si, où</i>) ou un infinitif (<i>de</i> + infinitif pour un ordre) ; les <b>pronoms changent</b> (<i>je</i> → <i>il</i>, <i>tu</i> → <i>je</i>)."
   ],
   [
-   "<i>Les élèves seront félicités par le directeur.</i> La phrase est à la voix…",
-   "passive",
+   "Transforme au discours indirect : <i>Elle me dit : « Tu as raison. »</i>",
+   "Elle me dit que j’ai raison.",
    [
-    "active",
-    "passive"
+    "Elle me dit que j’ai raison.",
+    "Elle me dit que tu as raison.",
+    "Elle me dit si j’ai raison."
    ],
-   "Voix <b>passive</b> : le sujet <b>subit</b> l’action (<i>être</i> + participe, souvent <i>par</i>). Attention : <i>elle est partie</i> est un passé composé actif."
+   "Discours indirect : <b>pas de guillemets</b>, une subordonnée (<i>que, si, où</i>) ou un infinitif (<i>de</i> + infinitif pour un ordre) ; les <b>pronoms changent</b> (<i>je</i> → <i>il</i>, <i>tu</i> → <i>je</i>)."
   ],
   [
-   "<i>Elle est partie à huit heures.</i> La phrase est à la voix…",
-   "active",
+   "Transforme au discours indirect : <i>Il nous demande : « Où allez-vous ? »</i>",
+   "Il nous demande où nous allons.",
    [
-    "active",
-    "passive"
+    "Il nous demande où nous allons.",
+    "Il nous demande où allez-vous.",
+    "Il nous demande si nous allons où."
    ],
-   "Voix <b>passive</b> : le sujet <b>subit</b> l’action (<i>être</i> + participe, souvent <i>par</i>). Attention : <i>elle est partie</i> est un passé composé actif."
+   "Discours indirect : <b>pas de guillemets</b>, une subordonnée (<i>que, si, où</i>) ou un infinitif (<i>de</i> + infinitif pour un ordre) ; les <b>pronoms changent</b> (<i>je</i> → <i>il</i>, <i>tu</i> → <i>je</i>)."
   ],
   [
-   "<i>Le gâteau a été mangé.</i> La phrase est à la voix…",
-   "passive",
+   "Transforme au discours indirect : <i>Elle m’ordonne : « Range ta chambre ! »</i>",
+   "Elle m’ordonne de ranger ma chambre.",
    [
-    "active",
-    "passive"
+    "Elle m’ordonne de ranger ma chambre.",
+    "Elle m’ordonne range ta chambre.",
+    "Elle m’ordonne que je range ta chambre."
    ],
-   "Voix <b>passive</b> : le sujet <b>subit</b> l’action (<i>être</i> + participe, souvent <i>par</i>). Attention : <i>elle est partie</i> est un passé composé actif."
+   "Discours indirect : <b>pas de guillemets</b>, une subordonnée (<i>que, si, où</i>) ou un infinitif (<i>de</i> + infinitif pour un ordre) ; les <b>pronoms changent</b> (<i>je</i> → <i>il</i>, <i>tu</i> → <i>je</i>)."
   ],
   [
-   "<i>Ils sont arrivés hier.</i> La phrase est à la voix…",
-   "active",
+   "Transforme au discours indirect : <i>Tom affirme : « J’ai vu un renard. »</i>",
+   "Tom affirme qu’il a vu un renard.",
    [
-    "active",
-    "passive"
+    "Tom affirme qu’il a vu un renard.",
+    "Tom affirme que j’ai vu un renard.",
+    "Tom affirme s’il a vu un renard."
    ],
-   "Voix <b>passive</b> : le sujet <b>subit</b> l’action (<i>être</i> + participe, souvent <i>par</i>). Attention : <i>elle est partie</i> est un passé composé actif."
+   "Discours indirect : <b>pas de guillemets</b>, une subordonnée (<i>que, si, où</i>) ou un infinitif (<i>de</i> + infinitif pour un ordre) ; les <b>pronoms changent</b> (<i>je</i> → <i>il</i>, <i>tu</i> → <i>je</i>)."
   ],
   [
-   "Mets à la voix passive : <i>Le vent emporte les feuilles.</i>",
-   "Les feuilles sont emportées par le vent.",
+   "<i>Elle cria : « Au secours ! »</i> Les paroles sont rapportées au discours…",
+   "direct",
    [
-    "Les feuilles sont emportées par le vent.",
-    "Les feuilles ont emporté le vent.",
-    "Le vent est emporté par les feuilles."
+    "direct",
+    "indirect"
    ],
-   "Le COD devient sujet ; <i>être</i> se met <b>au temps du verbe actif</b> ; le sujet devient complément d’agent."
+   "<b>Direct</b> : paroles exactes, guillemets ou tiret. <b>Indirect</b> : paroles intégrées dans une subordonnée, sans guillemets."
   ],
   [
-   "Mets à la voix passive : <i>La police arrêtera le voleur.</i>",
-   "Le voleur sera arrêté par la police.",
+   "<i>Elle cria qu’elle avait besoin d’aide.</i> Les paroles sont rapportées au discours…",
+   "indirect",
    [
-    "Le voleur sera arrêté par la police.",
-    "Le voleur est arrêté par la police.",
-    "La police sera arrêtée par le voleur."
+    "direct",
+    "indirect"
    ],
-   "Le COD devient sujet ; <i>être</i> se met <b>au temps du verbe actif</b> ; le sujet devient complément d’agent."
+   "<b>Direct</b> : paroles exactes, guillemets ou tiret. <b>Indirect</b> : paroles intégrées dans une subordonnée, sans guillemets."
   ],
   [
-   "Mets à la voix passive : <i>Un enfant a trouvé le trésor.</i>",
-   "Le trésor a été trouvé par un enfant.",
+   "<i>« Viens ici », dit-il.</i> Les paroles sont rapportées au discours…",
+   "direct",
    [
-    "Le trésor a été trouvé par un enfant.",
-    "Le trésor est trouvé par un enfant.",
-    "Un enfant a été trouvé par le trésor."
+    "direct",
+    "indirect"
    ],
-   "Le COD devient sujet ; <i>être</i> se met <b>au temps du verbe actif</b> ; le sujet devient complément d’agent."
+   "<b>Direct</b> : paroles exactes, guillemets ou tiret. <b>Indirect</b> : paroles intégrées dans une subordonnée, sans guillemets."
   ],
   [
-   "Mets à la voix passive : <i>Le maire inaugurait la salle.</i>",
-   "La salle était inaugurée par le maire.",
+   "<i>Il m’a demandé si je venais.</i> Les paroles sont rapportées au discours…",
+   "indirect",
    [
-    "La salle était inaugurée par le maire.",
-    "La salle a été inaugurée par le maire.",
-    "Le maire était inauguré par la salle."
+    "direct",
+    "indirect"
    ],
-   "Le COD devient sujet ; <i>être</i> se met <b>au temps du verbe actif</b> ; le sujet devient complément d’agent."
+   "<b>Direct</b> : paroles exactes, guillemets ou tiret. <b>Indirect</b> : paroles intégrées dans une subordonnée, sans guillemets."
   ],
   [
-   "Dans <i>Le match a été gagné par notre équipe.</i>, le complément d’agent est…",
-   "par notre équipe",
+   "<i>Il déclara qu’il était innocent.</i> Les paroles sont rapportées au discours…",
+   "indirect",
    [
-    "Le match",
-    "a été gagné",
-    "par notre équipe"
+    "direct",
+    "indirect"
    ],
-   "Le <b>complément d’agent</b> (introduit par <i>par</i> ou <i>de</i>) désigne celui qui fait l’action ; il peut être absent."
+   "<b>Direct</b> : paroles exactes, guillemets ou tiret. <b>Indirect</b> : paroles intégrées dans une subordonnée, sans guillemets."
   ],
   [
-   "Dans <i>La lettre est écrite par Sami.</i>, qui fait l’action ?",
-   "Sami",
+   "<i>— Je suis innocent ! déclara-t-il.</i> Les paroles sont rapportées au discours…",
+   "direct",
    [
-    "la lettre",
-    "Sami"
+    "direct",
+    "indirect"
    ],
-   "Le <b>complément d’agent</b> (introduit par <i>par</i> ou <i>de</i>) désigne celui qui fait l’action ; il peut être absent."
+   "<b>Direct</b> : paroles exactes, guillemets ou tiret. <b>Indirect</b> : paroles intégrées dans une subordonnée, sans guillemets."
   ],
   [
-   "Dans <i>Ce château fut bâti au Moyen Âge.</i>, le complément d’agent…",
-   "n’est pas exprimé",
+   "Dans <i>« Je viendrai », promit-elle.</i>, le verbe de parole est…",
+   "promit",
    [
-    "n’est pas exprimé",
-    "est au Moyen Âge",
-    "est ce château"
+    "Je",
+    "viendrai",
+    "promit"
    ],
-   "Le <b>complément d’agent</b> (introduit par <i>par</i> ou <i>de</i>) désigne celui qui fait l’action ; il peut être absent."
+   "Au discours indirect, les <b>repères</b> (personnes, temps, lieux) sont ceux du narrateur."
   ],
   [
-   "Dans <i>Il est aimé de tous.</i>, le complément d’agent est…",
-   "de tous",
+   "Dans <i>Il expliqua qu’il était malade.</i>, les paroles rapportées sont dans…",
+   "une subordonnée complétive",
    [
-    "Il",
-    "est aimé",
-    "de tous"
+    "une subordonnée complétive",
+    "une subordonnée relative",
+    "une proposition indépendante"
    ],
-   "Le <b>complément d’agent</b> (introduit par <i>par</i> ou <i>de</i>) désigne celui qui fait l’action ; il peut être absent."
+   "Au discours indirect, les <b>repères</b> (personnes, temps, lieux) sont ceux du narrateur."
   ],
   [
-   "<i>La route sera réparée.</i> À quel temps est le verbe à la voix passive ?",
-   "futur",
+   "Au discours direct, <i>dit-il</i> placé après les paroles présente…",
+   "une inversion du sujet",
    [
-    "présent",
-    "imparfait",
-    "futur",
-    "passé composé"
+    "une inversion du sujet",
+    "une erreur",
+    "un discours indirect"
    ],
-   "Le temps d’un verbe passif est celui de l’<b>auxiliaire <i>être</i></b> : <i>sera</i> (futur), <i>est</i> (présent), <i>était</i> (imparfait), <i>a été</i> (passé composé)."
+   "Au discours indirect, les <b>repères</b> (personnes, temps, lieux) sont ceux du narrateur."
   ],
   [
-   "<i>La route est réparée.</i> À quel temps est le verbe à la voix passive ?",
-   "présent",
+   "Au discours indirect, <i>demain</i> devient souvent…",
+   "le lendemain",
    [
-    "présent",
-    "imparfait",
-    "futur",
-    "passé composé"
+    "le lendemain",
+    "hier",
+    "aujourd’hui"
    ],
-   "Le temps d’un verbe passif est celui de l’<b>auxiliaire <i>être</i></b> : <i>sera</i> (futur), <i>est</i> (présent), <i>était</i> (imparfait), <i>a été</i> (passé composé)."
+   "Au discours indirect, les <b>repères</b> (personnes, temps, lieux) sont ceux du narrateur."
   ],
   [
-   "<i>La route était réparée.</i> À quel temps est le verbe à la voix passive ?",
-   "imparfait",
+   "Au discours indirect, <i>ici</i> devient souvent…",
+   "là",
    [
-    "présent",
-    "imparfait",
-    "futur",
-    "passé composé"
+    "là",
+    "ici même",
+    "partout"
    ],
-   "Le temps d’un verbe passif est celui de l’<b>auxiliaire <i>être</i></b> : <i>sera</i> (futur), <i>est</i> (présent), <i>était</i> (imparfait), <i>a été</i> (passé composé)."
+   "Au discours indirect, les <b>repères</b> (personnes, temps, lieux) sont ceux du narrateur."
   ],
   [
-   "<i>La route a été réparée.</i> À quel temps est le verbe à la voix passive ?",
-   "passé composé",
+   "Au discours indirect au passé, <i>Je viendrai</i> devient…",
+   "qu’il viendrait",
    [
-    "présent",
-    "imparfait",
-    "futur",
-    "passé composé"
+    "qu’il viendrait",
+    "qu’il viendra",
+    "qu’il venait"
    ],
-   "Le temps d’un verbe passif est celui de l’<b>auxiliaire <i>être</i></b> : <i>sera</i> (futur), <i>est</i> (présent), <i>était</i> (imparfait), <i>a été</i> (passé composé)."
+   "Au discours indirect, les <b>repères</b> (personnes, temps, lieux) sont ceux du narrateur."
   ]
  ],
  "ceint:grammaire-4-jaune": [
@@ -69348,6 +69713,201 @@ Object.assign(window.CARTES_FC, {
     "pour parler au futur"
    ],
    "La voix passive permet de <b>ne pas nommer</b> celui qui fait l’action."
+  ],
+  [
+   "<i>Le chat est nourri par Lina.</i> La phrase est à la voix…",
+   "passive",
+   [
+    "active",
+    "passive"
+   ],
+   "Voix <b>passive</b> : le sujet <b>subit</b> l’action (<i>être</i> + participe, souvent <i>par</i>). Attention : <i>elle est partie</i> est un passé composé actif."
+  ],
+  [
+   "<i>Lina nourrit le chat.</i> La phrase est à la voix…",
+   "active",
+   [
+    "active",
+    "passive"
+   ],
+   "Voix <b>passive</b> : le sujet <b>subit</b> l’action (<i>être</i> + participe, souvent <i>par</i>). Attention : <i>elle est partie</i> est un passé composé actif."
+  ],
+  [
+   "<i>La ville a été détruite par l’orage.</i> La phrase est à la voix…",
+   "passive",
+   [
+    "active",
+    "passive"
+   ],
+   "Voix <b>passive</b> : le sujet <b>subit</b> l’action (<i>être</i> + participe, souvent <i>par</i>). Attention : <i>elle est partie</i> est un passé composé actif."
+  ],
+  [
+   "<i>Le facteur apporte le courrier.</i> La phrase est à la voix…",
+   "active",
+   [
+    "active",
+    "passive"
+   ],
+   "Voix <b>passive</b> : le sujet <b>subit</b> l’action (<i>être</i> + participe, souvent <i>par</i>). Attention : <i>elle est partie</i> est un passé composé actif."
+  ],
+  [
+   "<i>Les élèves seront félicités par le directeur.</i> La phrase est à la voix…",
+   "passive",
+   [
+    "active",
+    "passive"
+   ],
+   "Voix <b>passive</b> : le sujet <b>subit</b> l’action (<i>être</i> + participe, souvent <i>par</i>). Attention : <i>elle est partie</i> est un passé composé actif."
+  ],
+  [
+   "<i>Elle est partie à huit heures.</i> La phrase est à la voix…",
+   "active",
+   [
+    "active",
+    "passive"
+   ],
+   "Voix <b>passive</b> : le sujet <b>subit</b> l’action (<i>être</i> + participe, souvent <i>par</i>). Attention : <i>elle est partie</i> est un passé composé actif."
+  ],
+  [
+   "<i>Le gâteau a été mangé.</i> La phrase est à la voix…",
+   "passive",
+   [
+    "active",
+    "passive"
+   ],
+   "Voix <b>passive</b> : le sujet <b>subit</b> l’action (<i>être</i> + participe, souvent <i>par</i>). Attention : <i>elle est partie</i> est un passé composé actif."
+  ],
+  [
+   "<i>Ils sont arrivés hier.</i> La phrase est à la voix…",
+   "active",
+   [
+    "active",
+    "passive"
+   ],
+   "Voix <b>passive</b> : le sujet <b>subit</b> l’action (<i>être</i> + participe, souvent <i>par</i>). Attention : <i>elle est partie</i> est un passé composé actif."
+  ],
+  [
+   "Mets à la voix passive : <i>Le vent emporte les feuilles.</i>",
+   "Les feuilles sont emportées par le vent.",
+   [
+    "Les feuilles sont emportées par le vent.",
+    "Les feuilles ont emporté le vent.",
+    "Le vent est emporté par les feuilles."
+   ],
+   "Le COD devient sujet ; <i>être</i> se met <b>au temps du verbe actif</b> ; le sujet devient complément d’agent."
+  ],
+  [
+   "Mets à la voix passive : <i>La police arrêtera le voleur.</i>",
+   "Le voleur sera arrêté par la police.",
+   [
+    "Le voleur sera arrêté par la police.",
+    "Le voleur est arrêté par la police.",
+    "La police sera arrêtée par le voleur."
+   ],
+   "Le COD devient sujet ; <i>être</i> se met <b>au temps du verbe actif</b> ; le sujet devient complément d’agent."
+  ],
+  [
+   "Mets à la voix passive : <i>Un enfant a trouvé le trésor.</i>",
+   "Le trésor a été trouvé par un enfant.",
+   [
+    "Le trésor a été trouvé par un enfant.",
+    "Le trésor est trouvé par un enfant.",
+    "Un enfant a été trouvé par le trésor."
+   ],
+   "Le COD devient sujet ; <i>être</i> se met <b>au temps du verbe actif</b> ; le sujet devient complément d’agent."
+  ],
+  [
+   "Mets à la voix passive : <i>Le maire inaugurait la salle.</i>",
+   "La salle était inaugurée par le maire.",
+   [
+    "La salle était inaugurée par le maire.",
+    "La salle a été inaugurée par le maire.",
+    "Le maire était inauguré par la salle."
+   ],
+   "Le COD devient sujet ; <i>être</i> se met <b>au temps du verbe actif</b> ; le sujet devient complément d’agent."
+  ],
+  [
+   "Dans <i>Le match a été gagné par notre équipe.</i>, le complément d’agent est…",
+   "par notre équipe",
+   [
+    "Le match",
+    "a été gagné",
+    "par notre équipe"
+   ],
+   "Le <b>complément d’agent</b> (introduit par <i>par</i> ou <i>de</i>) désigne celui qui fait l’action ; il peut être absent."
+  ],
+  [
+   "Dans <i>La lettre est écrite par Sami.</i>, qui fait l’action ?",
+   "Sami",
+   [
+    "la lettre",
+    "Sami"
+   ],
+   "Le <b>complément d’agent</b> (introduit par <i>par</i> ou <i>de</i>) désigne celui qui fait l’action ; il peut être absent."
+  ],
+  [
+   "Dans <i>Ce château fut bâti au Moyen Âge.</i>, le complément d’agent…",
+   "n’est pas exprimé",
+   [
+    "n’est pas exprimé",
+    "est au Moyen Âge",
+    "est ce château"
+   ],
+   "Le <b>complément d’agent</b> (introduit par <i>par</i> ou <i>de</i>) désigne celui qui fait l’action ; il peut être absent."
+  ],
+  [
+   "Dans <i>Il est aimé de tous.</i>, le complément d’agent est…",
+   "de tous",
+   [
+    "Il",
+    "est aimé",
+    "de tous"
+   ],
+   "Le <b>complément d’agent</b> (introduit par <i>par</i> ou <i>de</i>) désigne celui qui fait l’action ; il peut être absent."
+  ],
+  [
+   "<i>La route sera réparée.</i> À quel temps est le verbe à la voix passive ?",
+   "futur",
+   [
+    "présent",
+    "imparfait",
+    "futur",
+    "passé composé"
+   ],
+   "Le temps d’un verbe passif est celui de l’<b>auxiliaire <i>être</i></b> : <i>sera</i> (futur), <i>est</i> (présent), <i>était</i> (imparfait), <i>a été</i> (passé composé)."
+  ],
+  [
+   "<i>La route est réparée.</i> À quel temps est le verbe à la voix passive ?",
+   "présent",
+   [
+    "présent",
+    "imparfait",
+    "futur",
+    "passé composé"
+   ],
+   "Le temps d’un verbe passif est celui de l’<b>auxiliaire <i>être</i></b> : <i>sera</i> (futur), <i>est</i> (présent), <i>était</i> (imparfait), <i>a été</i> (passé composé)."
+  ],
+  [
+   "<i>La route était réparée.</i> À quel temps est le verbe à la voix passive ?",
+   "imparfait",
+   [
+    "présent",
+    "imparfait",
+    "futur",
+    "passé composé"
+   ],
+   "Le temps d’un verbe passif est celui de l’<b>auxiliaire <i>être</i></b> : <i>sera</i> (futur), <i>est</i> (présent), <i>était</i> (imparfait), <i>a été</i> (passé composé)."
+  ],
+  [
+   "<i>La route a été réparée.</i> À quel temps est le verbe à la voix passive ?",
+   "passé composé",
+   [
+    "présent",
+    "imparfait",
+    "futur",
+    "passé composé"
+   ],
+   "Le temps d’un verbe passif est celui de l’<b>auxiliaire <i>être</i></b> : <i>sera</i> (futur), <i>est</i> (présent), <i>était</i> (imparfait), <i>a été</i> (passé composé)."
   ]
  ],
  "ceint:grammaire-5-blanche": [
@@ -78286,6 +78846,194 @@ Object.assign(window.CARTES_FC, {
    "<i>clou</i> n’est pas une exception : <b><i>des clous</i></b>."
   ]
  ],
+ "ceint:orthographe-6-bleue": [
+  [
+   "Quel mot est bien écrit ?",
+   "le galop",
+   [
+    "le galo",
+    "le galop"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>galoper</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "le sirop",
+   [
+    "le siro",
+    "le sirop"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>siroter</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "un tapis",
+   [
+    "un tapi",
+    "un tapis"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>tapisser</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "le bord",
+   [
+    "le bor",
+    "le bord"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>border</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "un camp",
+   [
+    "un cam",
+    "un camp"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>camper</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "un tricot",
+   [
+    "un trico",
+    "un tricot"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>tricoter</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "un chant",
+   [
+    "un chan",
+    "un chant"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>chanter</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "le lard",
+   [
+    "le lar",
+    "le lard"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>larder</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "un bavard",
+   [
+    "un bavar",
+    "un bavard"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>bavarder</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "un regard",
+   [
+    "un regar",
+    "un regard"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>regarder</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "le sport",
+   [
+    "le spor",
+    "le sport"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>sportif</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "un rang",
+   [
+    "un ran",
+    "un rang"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>ranger</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "le plomb",
+   [
+    "le plom",
+    "le plomb"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>plombier</i></b>."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "un récit",
+   [
+    "un réci",
+    "un récit"
+   ],
+   "On entend la lettre muette dans un mot de la même famille : <b><i>réciter</i></b>."
+  ],
+  [
+   "Le masculin de <i>grande</i> s’écrit :",
+   "grand",
+   [
+    "grand",
+    "gran",
+    "grant"
+   ],
+   "Le <b>féminin</b> fait entendre la lettre muette du masculin."
+  ],
+  [
+   "Le masculin de <i>longue</i> s’écrit :",
+   "long",
+   [
+    "long",
+    "lon",
+    "lont"
+   ],
+   "Le <b>féminin</b> fait entendre la lettre muette du masculin."
+  ],
+  [
+   "Le masculin de <i>blanche</i> s’écrit :",
+   "blanc",
+   [
+    "blanc",
+    "blan",
+    "blanq"
+   ],
+   "Le <b>féminin</b> fait entendre la lettre muette du masculin."
+  ],
+  [
+   "Le masculin de <i>ronde</i> s’écrit :",
+   "rond",
+   [
+    "rond",
+    "ron",
+    "ront"
+   ],
+   "Le <b>féminin</b> fait entendre la lettre muette du masculin."
+  ],
+  [
+   "Le masculin de <i>lourde</i> s’écrit :",
+   "lourd",
+   [
+    "lourd",
+    "lour",
+    "lourt"
+   ],
+   "Le <b>féminin</b> fait entendre la lettre muette du masculin."
+  ],
+  [
+   "Le masculin de <i>haute</i> s’écrit :",
+   "haut",
+   [
+    "haut",
+    "hau",
+    "haud"
+   ],
+   "Le <b>féminin</b> fait entendre la lettre muette du masculin."
+  ]
+ ],
  "ceint:orthographe-6-jaune": [
   [
    "Quel groupe nominal est bien accordé ?",
@@ -78485,194 +79233,6 @@ Object.assign(window.CARTES_FC, {
     "brillantes"
    ],
    "<i>yeux</i> : masculin pluriel, <b><i>brillants</i></b>."
-  ]
- ],
- "ceint:orthographe-6-marron": [
-  [
-   "Quel mot est bien écrit ?",
-   "le galop",
-   [
-    "le galo",
-    "le galop"
-   ],
-   "On entend la lettre muette dans un mot de la même famille : <b><i>galoper</i></b>."
-  ],
-  [
-   "Quel mot est bien écrit ?",
-   "le sirop",
-   [
-    "le siro",
-    "le sirop"
-   ],
-   "On entend la lettre muette dans un mot de la même famille : <b><i>siroter</i></b>."
-  ],
-  [
-   "Quel mot est bien écrit ?",
-   "un tapis",
-   [
-    "un tapi",
-    "un tapis"
-   ],
-   "On entend la lettre muette dans un mot de la même famille : <b><i>tapisser</i></b>."
-  ],
-  [
-   "Quel mot est bien écrit ?",
-   "le bord",
-   [
-    "le bor",
-    "le bord"
-   ],
-   "On entend la lettre muette dans un mot de la même famille : <b><i>border</i></b>."
-  ],
-  [
-   "Quel mot est bien écrit ?",
-   "un camp",
-   [
-    "un cam",
-    "un camp"
-   ],
-   "On entend la lettre muette dans un mot de la même famille : <b><i>camper</i></b>."
-  ],
-  [
-   "Quel mot est bien écrit ?",
-   "un tricot",
-   [
-    "un trico",
-    "un tricot"
-   ],
-   "On entend la lettre muette dans un mot de la même famille : <b><i>tricoter</i></b>."
-  ],
-  [
-   "Quel mot est bien écrit ?",
-   "un chant",
-   [
-    "un chan",
-    "un chant"
-   ],
-   "On entend la lettre muette dans un mot de la même famille : <b><i>chanter</i></b>."
-  ],
-  [
-   "Quel mot est bien écrit ?",
-   "le lard",
-   [
-    "le lar",
-    "le lard"
-   ],
-   "On entend la lettre muette dans un mot de la même famille : <b><i>larder</i></b>."
-  ],
-  [
-   "Quel mot est bien écrit ?",
-   "un bavard",
-   [
-    "un bavar",
-    "un bavard"
-   ],
-   "On entend la lettre muette dans un mot de la même famille : <b><i>bavarder</i></b>."
-  ],
-  [
-   "Quel mot est bien écrit ?",
-   "un regard",
-   [
-    "un regar",
-    "un regard"
-   ],
-   "On entend la lettre muette dans un mot de la même famille : <b><i>regarder</i></b>."
-  ],
-  [
-   "Quel mot est bien écrit ?",
-   "le sport",
-   [
-    "le spor",
-    "le sport"
-   ],
-   "On entend la lettre muette dans un mot de la même famille : <b><i>sportif</i></b>."
-  ],
-  [
-   "Quel mot est bien écrit ?",
-   "un rang",
-   [
-    "un ran",
-    "un rang"
-   ],
-   "On entend la lettre muette dans un mot de la même famille : <b><i>ranger</i></b>."
-  ],
-  [
-   "Quel mot est bien écrit ?",
-   "le plomb",
-   [
-    "le plom",
-    "le plomb"
-   ],
-   "On entend la lettre muette dans un mot de la même famille : <b><i>plombier</i></b>."
-  ],
-  [
-   "Quel mot est bien écrit ?",
-   "un récit",
-   [
-    "un réci",
-    "un récit"
-   ],
-   "On entend la lettre muette dans un mot de la même famille : <b><i>réciter</i></b>."
-  ],
-  [
-   "Le masculin de <i>grande</i> s’écrit :",
-   "grand",
-   [
-    "grand",
-    "gran",
-    "grant"
-   ],
-   "Le <b>féminin</b> fait entendre la lettre muette du masculin."
-  ],
-  [
-   "Le masculin de <i>longue</i> s’écrit :",
-   "long",
-   [
-    "long",
-    "lon",
-    "lont"
-   ],
-   "Le <b>féminin</b> fait entendre la lettre muette du masculin."
-  ],
-  [
-   "Le masculin de <i>blanche</i> s’écrit :",
-   "blanc",
-   [
-    "blanc",
-    "blan",
-    "blanq"
-   ],
-   "Le <b>féminin</b> fait entendre la lettre muette du masculin."
-  ],
-  [
-   "Le masculin de <i>ronde</i> s’écrit :",
-   "rond",
-   [
-    "rond",
-    "ron",
-    "ront"
-   ],
-   "Le <b>féminin</b> fait entendre la lettre muette du masculin."
-  ],
-  [
-   "Le masculin de <i>lourde</i> s’écrit :",
-   "lourd",
-   [
-    "lourd",
-    "lour",
-    "lourt"
-   ],
-   "Le <b>féminin</b> fait entendre la lettre muette du masculin."
-  ],
-  [
-   "Le masculin de <i>haute</i> s’écrit :",
-   "haut",
-   [
-    "haut",
-    "hau",
-    "haud"
-   ],
-   "Le <b>féminin</b> fait entendre la lettre muette du masculin."
   ]
  ],
  "ceint:orthographe-6-orange": [
