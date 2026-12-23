@@ -1790,7 +1790,7 @@ function preparerContenu(z){
     if((await D.pages())[b.dataset.documents]) D.monter(b); };
   if(doc || ges){
     const R = SUR_SITE ? "" : SITE;
-    if(!document.getElementById("doc-css")){ const l = document.createElement("link"); l.id = "doc-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/documents.css?v=5"; document.head.appendChild(l); }
+    if(!document.getElementById("doc-css")){ const l = document.createElement("link"); l.id = "doc-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/documents.css?v=6"; document.head.appendChild(l); }
     if(window.DOCUMENTS) monterDoc();
     else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/documents.js?v=5"; sc.onload = monterDoc; document.head.appendChild(sc); }
   }

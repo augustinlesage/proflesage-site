@@ -182,5 +182,6 @@ html.dys .dpg-ld,html.dys .dpg-tw{border-width:2px}
 .dpg-pa .dpg-fl,.dpg-pa .dpg-av{padding-left:42px}
 .dpg-pa .dpg-ld.dpg-e-ouvert{border-color:color-mix(in srgb,var(--g) 55%,var(--line))}
 .dpg-pa .dpg-lien{color:var(--g)}
-@container (max-width:640px){.dpg-frise{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}.dpg-pa{padding:14px}.dpg-pa .dpg-fl,.dpg-pa .dpg-av{padding-left:0}}
+/* une seule colonne sur petit écran : jamais de colonnes lues en lignes (règle : de haut en bas, puis de gauche à droite) */
+@container (max-width:640px){.dpg-frise{grid-template-columns:minmax(0,1fr);gap:8px}.dpg-frise button{flex-direction:row;justify-content:flex-start;gap:12px;padding:8px 12px;text-align:left}.dpg-frise small{margin-left:auto}.dpg-frise .dpg-di{width:34px;height:34px}.dpg-pa{padding:14px}.dpg-pa .dpg-fl,.dpg-pa .dpg-av{padding-left:0}}
 html.dys .dpg-pa,html.dys .dpg-frise button{border-width:2px}
