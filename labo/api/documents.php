@@ -234,7 +234,7 @@ function docProf(string $action, array $body): void {
     } elseif (!empty($body['contenu'])) {
       $b = base64_decode((string) $body['contenu'], true); if ($b === false || $b === '') erreur('Fichier illisible.');
       if (strlen($b) > DOC_MAX) erreur('Fichier trop lourd : 15 Mo au plus.', 413);
-      $ext = docExt((string) ($body['nom'] ?? ''), $b);
+      $ext = docExt(chaine($body['nom'] ?? ''), $b);
       $neuf = bin2hex(random_bytes(12)) . '.' . $ext; $f = chemin('documents/' . $neuf);
       if (!is_dir(dirname($f))) mkdir(dirname($f), 0700, true);
       if (file_put_contents($f, $b, LOCK_EX) !== strlen($b)) { @unlink($f); erreur('Le fichier n’a pas pu être enregistré.', 500); }

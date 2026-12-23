@@ -106,9 +106,11 @@ function repondre($d, int $status = 200): void {
   echo json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); exit;
 }
 function erreur(string $m, int $s = 400): void { repondre(['erreur' => $m], $s); }
+/* texte reçu du client : un tableau ou un objet à la place d'un texte devient '' (audit 23/12/2026 : plus d'avertissement « Array to string conversion ») */
+function chaine($v): string { return is_scalar($v) ? (string) $v : ''; }
 function okId($s): bool { return is_string($s) && preg_match('/^[a-z0-9_-]{1,40}$/i', $s) === 1; }
 function norm($s): string {
-  $s = (string) $s;
+  $s = chaine($s);
   if (class_exists('Normalizer')) $s = Normalizer::normalize($s, Normalizer::FORM_D);
   $s = preg_replace('/\p{Mn}/u', '', $s);
   return strtolower(preg_replace('/[^a-z0-9]/i', '', $s));
@@ -226,7 +228,7 @@ function echecCode(array &$rec, float $now): void {
 const MSG_BLOQUE = 'Trop d’essais. Réessaie dans %d min ou demande à ton professeur.';
 function lireJeton($t): ?array {
   /* k1 : jetons donnés après le code secret (23/11/2026) ; les jetons plus anciens, donnés sans code, ne servent plus */
-  $p = explode('.', (string) $t); if (count($p) !== 6 || $p[0] !== 'k1') return null;
+  $p = explode('.', chaine($t)); if (count($p) !== 6 || $p[0] !== 'k1') return null;
   $base = implode('.', array_slice($p, 0, 5));
   if (!hash_equals(signe($base), $p[5]) || (float) $p[4] < microtime(true) * 1000) return null;
   return ['cl' => $p[1], 'el' => $p[2], 'pv' => (int) $p[3]];
@@ -540,7 +542,7 @@ function eleve(string $action, array $body): void {
      prénom : c'est alors le code secret qui les départage. Si ce n'est pas possible (même code, ou un homonyme sans code),
      l'élève est invité à demander au professeur, qui rend les prénoms uniques dans « Classes et élèves » (une initiale, par exemple). */
   if ($action === 'connexion-id') {
-    $id = norm($body['identifiant'] ?? ''); $pin = (string) ($body['pin'] ?? '');
+    $id = norm($body['identifiant'] ?? ''); $pin = chaine($body['pin'] ?? '');
     if ($id === '' || strlen($id) > 60 || (avecCode() && !preg_match('/^\d{4}$/', $pin))) erreur('Demande incomplète.');
     $cands = candidats($id);
     if (!$cands) erreur('Cet identifiant n’est pas dans la liste. Tape ton prénom comme ton professeur l’a écrit, ou demande-lui.', 404);
@@ -567,7 +569,7 @@ function eleve(string $action, array $body): void {
     erreur('Identifiant ou code secret incorrect.', 403);
   }
   if ($action === 'connexion') {
-    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $pin = (string) ($body['pin'] ?? '');
+    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $pin = chaine($body['pin'] ?? '');
     if (!okId($cl) || !okId($el) || (avecCode() && !preg_match('/^\d{4}$/', $pin))) erreur('Demande incomplète.');
     $c = classeParId($cl); $e = eleveDe($c, $el);
     if (!$e || empty($c['code']) || norm($c['code']) !== norm($body['code'] ?? '')) erreur('Élève inconnu.', 404);
@@ -627,7 +629,7 @@ function eleve(string $action, array $body): void {
         $c = classeParId($j['cl']); $niv = preg_match('/[3-6]/', (string) ($c['nom'] ?? ''), $m) ? $m[0] : '';
         $st = ['seance' => $g['ceintSeance'], 'ouvert' => !$g['ceintSeance'] || $fin !== null, 'fin' => $fin, 'ordre' => $g['ceintOrdre'], 'niv' => $niv, 'maintenant' => maintenant()];
         if ($action === 'ceintures-statut') repondre($st);
-        $id = (string) ($body['id'] ?? ''); if (!preg_match('/^[a-z]{1,20}-([3-6]-[a-z]{1,10}|expert)$/', $id)) erreur('Ceinture inconnue.');
+        $id = chaine($body['id'] ?? ''); if (!preg_match('/^[a-z]{1,20}-([3-6]-[a-z]{1,10}|expert)$/', $id)) erreur('Ceinture inconnue.');
         if (!$st['ouvert']) erreur('Le test n’est pas ouvert : ton professeur ouvre les ceintures en classe.', 403);
         $rec['ticketsC'] = array_filter(is_array($rec['ticketsC'] ?? null) ? $rec['ticketsC'] : [], fn($t) => is_string($t) && strtotime($t) > time());
         $rec['ticketsC'][$id] = isoDans(90 * 60); /* le temps de finir le test, même si la séance se ferme entretemps */
@@ -653,7 +655,7 @@ function eleve(string $action, array $body): void {
   /* changer son code secret (lien dans « Mes bilans ») : ancien code + nouveau */
   if ($action === 'changer-code') {
     $j = lireJeton($body['jeton'] ?? ''); if (!$j) erreur('Session expirée : reconnecte-toi.', 401);
-    $ancien = (string) ($body['ancien'] ?? ''); $code = (string) ($body['code'] ?? '');
+    $ancien = chaine($body['ancien'] ?? ''); $code = chaine($body['code'] ?? '');
     if (!preg_match('/^\d{4}$/', $ancien) || !preg_match('/^\d{4}$/', $code)) erreur('Le code, c’est 4 chiffres.');
     avecVerrou("{$j['cl']}-{$j['el']}", function () use ($j, $ancien, $code) {
       $cl = $j['cl']; $el = $j['el']; $rec = lireJ(recRel($cl, $el)); $now = microtime(true) * 1000;
@@ -778,7 +780,7 @@ function prof(string $action, array $body): void {
   if (strpos($action, 'documents') === 0) docProf($action, $body);
   /* autoriser un élève à refaire le diagnostic d'entrée d'un parcours (08/12/2026) ; retirer = annuler */
   if ($action === 'diag-refaire') {
-    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $pid = (string) ($body['pid'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
+    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $pid = chaine($body['pid'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
     if (!preg_match('/^n[a-z0-9]{1,6}$/', $pid)) erreur('Parcours inconnu.');
     avecVerrou("$cl-$el", function () use ($cl, $el, $pid, $body) {
       $r = lireJ(recRel($cl, $el)); if (!$r) erreur('Élève sans progression.', 404);
@@ -789,9 +791,9 @@ function prof(string $action, array $body): void {
     });
   }
   if ($action === 'mot-gamme') {
-    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $id = (string) ($body['id'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
+    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $id = chaine($body['id'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
     if (!okEcrit($id)) erreur('Gamme inconnue.');
-    $t = trim(mb_substr((string) ($body['t'] ?? ''), 0, 1000)); $rep = !empty($body['reprendre']);
+    $t = trim(mb_substr(chaine($body['t'] ?? ''), 0, 1000)); $rep = !empty($body['reprendre']);
     avecVerrou("$cl-$el", function () use ($cl, $el, $id, $t, $rep) {
       $r = lireJ(recRel($cl, $el)); if (!$r) erreur('Élève sans progression.', 404);
       $g = is_array($r['gammesMot'] ?? null) ? $r['gammesMot'] : [];
@@ -803,9 +805,9 @@ function prof(string $action, array $body): void {
     });
   }
   if ($action === 'corr-gamme') { /* mode révision : texte corrigé par le professeur (c) et texte de l'élève qu'il a corrigé (o) ; c vide = effacer (09/12/2026) */
-    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $id = (string) ($body['id'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
+    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $id = chaine($body['id'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
     if (!okEcrit($id)) erreur('Gamme inconnue.');
-    $c = mb_substr(str_replace("\r", '', (string) ($body['c'] ?? '')), 0, 1000); $o = mb_substr(str_replace("\r", '', (string) ($body['o'] ?? '')), 0, 1000);
+    $c = mb_substr(str_replace("\r", '', chaine($body['c'] ?? '')), 0, 1000); $o = mb_substr(str_replace("\r", '', chaine($body['o'] ?? '')), 0, 1000);
     avecVerrou("$cl-$el", function () use ($cl, $el, $id, $c, $o) {
       $r = lireJ(recRel($cl, $el)); if (!$r) erreur('Élève sans progression.', 404);
       $g = is_array($r['gammesMot'] ?? null) ? $r['gammesMot'] : []; $x = is_array($g[$id] ?? null) ? $g[$id] : [];
@@ -817,7 +819,7 @@ function prof(string $action, array $body): void {
     });
   }
   if ($action === 'crit-gamme') { /* avis du professeur sur les critères de relecture d'une gamme : k = numéros des critères qu'il valide (09/12/2026) */
-    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $id = (string) ($body['id'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
+    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $id = chaine($body['id'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
     if (!okEcrit($id)) erreur('Gamme inconnue.');
     $K = array_values(array_unique(array_filter(array_map('intval', is_array($body['k'] ?? null) ? array_slice($body['k'], 0, 20) : []), fn($i) => $i >= 0 && $i < 20))); sort($K);
     avecVerrou("$cl-$el", function () use ($cl, $el, $id, $K) {
@@ -831,9 +833,9 @@ function prof(string $action, array $body): void {
   /* écrit d'un défi (22/12/2026) : lu par le professeur (l = date), piège proposé à la classe (p = 1),
      réécriture que l'élève dit juste : vérifiée juste (v = 1) ou fausse (v = 0) ; val vide = retirer */
   if ($action === 'ecrit-etat') {
-    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $id = (string) ($body['id'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
+    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $id = chaine($body['id'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
     if (!preg_match('/^n[a-z0-9]{1,6}:[A-Za-z0-9-]{1,12}:d\d{1,2}-\d{1,2}$/', $id)) erreur('Écrit inconnu.');
-    $ch = (string) ($body['champ'] ?? ''); if (!in_array($ch, ['l', 'p', 'v'], true)) erreur('Action inconnue.');
+    $ch = chaine($body['champ'] ?? ''); if (!in_array($ch, ['l', 'p', 'v'], true)) erreur('Action inconnue.');
     $val = $body['val'] ?? null; $on = $val !== null && $val !== '' && $val !== false;
     avecVerrou("$cl-$el", function () use ($cl, $el, $id, $ch, $val, $on) {
       $r = lireJ(recRel($cl, $el)); if (!$r) erreur('Élève sans progression.', 404);
@@ -847,9 +849,9 @@ function prof(string $action, array $body): void {
     });
   }
   if ($action === 'valider-gamme') {
-    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $id = (string) ($body['id'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
+    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $id = chaine($body['id'] ?? ''); if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
     if (!preg_match('/^n[a-z0-9]{1,6}:[A-Za-z0-9-]{1,12}:w\d{1,2}$/', $id)) erreur('Gamme inconnue.');
-    $date = (string) ($body['date'] ?? ''); if (!preg_match('#^\d{2}/\d{2}/\d{4}$#', $date)) $date = date('d/m/Y');
+    $date = chaine($body['date'] ?? ''); if (!preg_match('#^\d{2}/\d{2}/\d{4}$#', $date)) $date = date('d/m/Y');
     avecVerrou("$cl-$el", function () use ($cl, $el, $id, $date, $body) {
       $r = lireJ(recRel($cl, $el)); if (!$r) erreur('Élève sans progression.', 404);
       $g = is_array($r['gammes'] ?? null) ? $r['gammes'] : [];
@@ -886,7 +888,7 @@ function prof(string $action, array $body): void {
   if ($action === 'relecture' || $action === 'relecture-sauver' || $action === 'relecture-controle') {
     $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
     if ($action === 'relecture-controle') {
-      $nom = mb_substr(trim((string) preg_replace('/[ \t\r\n]+/', ' ', strip_tags((string) ($body['nom'] ?? '')))), 0, 60); $date = (string) ($body['date'] ?? '');
+      $nom = mb_substr(trim((string) preg_replace('/[ \t\r\n]+/', ' ', strip_tags(chaine($body['nom'] ?? '')))), 0, 60); $date = chaine($body['date'] ?? '');
       if ($nom === '' || !preg_match('/^\d{4}-\d\d-\d\d$/', $date)) erreur('Nom ou date du contrôle manquant.');
       $n = relecControleClasse($cl, $nom, $date); repondre(['n' => $n, 'relec' => lireJ(relRel($cl, $el))]);
     }
@@ -902,7 +904,7 @@ function prof(string $action, array $body): void {
     repondre(['badges' => badgesEleve($cl, $el), 'comport' => $K['eleves'][$el] ?? null, 'date' => $K['date'] ?? null]);
   }
   if ($action === 'nouveautes') {
-    $now = maintenant(); $depuis = (string) ($body['depuis'] ?? '');
+    $now = maintenant(); $depuis = chaine($body['depuis'] ?? '');
     if (!preg_match('/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/', $depuis)) repondre(['maintenant' => $now, 'envois' => []]);
     $seuil = strtotime($depuis) - 5; $noms = []; $out = [];
     foreach (classes()['list'] as $c) foreach ($c['eleves'] as $e) $noms[$c['id']][$e['id']] = [$c['nom'], $e['prenom']];
@@ -924,7 +926,7 @@ function prof(string $action, array $body): void {
   }
   if ($action === 'seances') repondre(seancesC() + ['maintenant' => maintenant()]);
   if ($action === 'seance') { /* ouvrir (minutes > 0) ou fermer (0) la séance de ceintures d'une classe ou d'un élève */
-    $cl = $body['cl'] ?? ''; $el = (string) ($body['el'] ?? ''); $min = $body['minutes'] ?? 0;
+    $cl = $body['cl'] ?? ''; $el = chaine($body['el'] ?? ''); $min = $body['minutes'] ?? 0;
     if (!okId($cl) || !($c = classeParId($cl))) erreur('Classe inconnue.');
     if ($el !== '' && !in_array($el, array_column($c['eleves'], 'id'), true)) erreur('Élève inconnu.');
     if (!is_int($min) || $min < 0 || $min > 600) erreur('Durée invalide.');
@@ -990,7 +992,7 @@ function prof(string $action, array $body): void {
   /* effacer seulement des lignes du journal, celles d'une minute (Augustin, 14/12/2026 : « supprime tout l'historique d'Arcancia de 12 h 06,
      c'est une erreur ») : la progression de l'élève n'est pas touchée et il reste connecté */
   if ($action === 'effacer-minute') {
-    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $jour = (string) ($body['jour'] ?? ''); $heure = (string) ($body['heure'] ?? '');
+    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $jour = chaine($body['jour'] ?? ''); $heure = chaine($body['heure'] ?? '');
     if (!okId($cl) || !okId($el) || !preg_match('/^\d\d\/\d\d\/\d{4}$/', $jour) || !preg_match('/^\d\d:\d\d$/', $heure)) erreur('Demande incomplète.');
     avecVerrou("$cl-$el", function () use ($cl, $el, $jour, $heure) {
       $J = lireJournal($cl, $el); $garde = []; $n = 0;
@@ -1025,7 +1027,7 @@ function prof(string $action, array $body): void {
     });
   }
   if ($action === 'effacer-jour') {
-    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $jour = (string) ($body['jour'] ?? '');
+    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $jour = chaine($body['jour'] ?? '');
     if (!okId($cl) || !okId($el) || !preg_match('/^(\d\d)\/(\d\d)\/(\d{4})$/', $jour, $m)) erreur('Demande incomplète.');
     avecVerrou("$cl-$el", function () use ($cl, $el, $jour, $m) {
       $n = 0; $cle = "{$m[3]}-{$m[2]}-{$m[1]}";
@@ -1077,10 +1079,10 @@ function prof(string $action, array $body): void {
       if ($action === 'reinit-code' || $action === 'reinit-bilans') { unset($r['pin'], $r['bperso']); $r['pv'] = ($r['pv'] ?? 0) + 1; $r['essais'] = 0; $r['bloque'] = 0; unset($r['blocs']);
         ajouterJournal($cl, $el, [['ts' => maintenant(), 't' => 'code', 'quoi' => codeDefaut($el) !== '' ? 'remis par défaut (date de naissance)' : 'remis à zéro']]); }
       elseif ($action === 'refuser-ceinture') {
-        $id = (string) ($body['ceinture'] ?? ''); $s = $r['etat']['labo']['ceintures'][$id] ?? null;
+        $id = chaine($body['ceinture'] ?? ''); $s = $r['etat']['labo']['ceintures'][$id] ?? null;
         if (!is_array($s) || ($s['etat'] ?? '') !== 'reussie') erreur('Ceinture non réussie.');
         $r['ceintRefus'] = is_array($r['ceintRefus'] ?? null) ? $r['ceintRefus'] : [];
-        $r['ceintRefus'][$id] = ['s' => sigC($s), 'n' => count((array) ($s['hist'] ?? [])), 'd' => (string) ($body['date'] ?? '')];
+        $r['ceintRefus'][$id] = ['s' => sigC($s), 'n' => count((array) ($s['hist'] ?? [])), 'd' => chaine($body['date'] ?? '')];
         unset($r['etat']['labo']['ceintures'][$id]); if (!$r['etat']['labo']['ceintures']) $r['etat']['labo']['ceintures'] = new stdClass();
         ajouterJournal($cl, $el, [['ts' => maintenant(), 't' => 'ceinture-refus', 'id' => $id, 'date' => (string) ($s['date'] ?? ''), 'score' => $s['score'] ?? null, 'total' => $s['total'] ?? null]]);
       }
@@ -1089,7 +1091,7 @@ function prof(string $action, array $body): void {
         $s = $r['etat']['labo']['ceintures'][$body['ceinture'] ?? ''] ?? null;
         if (!$s || ($s['etat'] ?? '') !== 'reussie') erreur('Ceinture non réussie.');
         $r['etat']['labo']['ceintures'][$body['ceinture']]['etat'] = 'validee';
-        $r['etat']['labo']['ceintures'][$body['ceinture']]['valide'] = (string) ($body['date'] ?? '');
+        $r['etat']['labo']['ceintures'][$body['ceinture']]['valide'] = chaine($body['date'] ?? '');
         ajouterJournal($cl, $el, differences($avant, etatPropreA($r['etat']), maintenant()));
       }
       ecrireJ(recRel($cl, $el), $r); repondre(['ok' => true]);

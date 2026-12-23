@@ -266,7 +266,7 @@ function biblioProf(string $action, array $body): void {
     repondre(biblioEtatProf($res) + ['message' => sprintf('Base importée : %d ouvrage(s) ajouté(s), %d jeu(x), %d exemplaire(s), %d prêt(s).', count($res['livres']), count($res['jeux']), count($res['exemplaires']), count($res['prets']))]);
   }
   if ($action !== 'biblio-op') return;
-  $op = (string) ($body['op'] ?? '');
+  $op = chaine($body['op'] ?? '');
   $res = avecVerrou('bibliotheque', function () use ($op, $body) {
     $D = biblioLire(); $T = biblioTitres($D); $auj = biblioAuj(); $msg = ''; $nouveau = null;
     $titre = function ($id) use ($T) { if (!is_string($id) || !isset($T[$id])) erreur('Titre inconnu.'); return $T[$id]; };

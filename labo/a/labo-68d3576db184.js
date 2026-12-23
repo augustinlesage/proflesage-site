@@ -67734,6 +67734,206 @@ Object.assign(window.CARTES_FC, {
  ],
  "ceint:grammaire-3-bleue": [
   [
+   "Dans <i>Dakar, capitale du Sénégal, borde l’océan.</i>, <i>capitale du Sénégal</i> est…",
+   "apposé à <i>Dakar</i>",
+   [
+    "apposé à <i>Dakar</i>",
+    "COD",
+    "complément du nom"
+   ],
+   "L’<b>apposition</b> est détachée par des <b>virgules</b> et apporte une précision sur un nom ou un pronom ; on peut la supprimer."
+  ],
+  [
+   "Dans <i>Fatigué, le coureur s’arrêta.</i>, <i>Fatigué</i> est…",
+   "apposé à <i>le coureur</i>",
+   [
+    "apposé à <i>le coureur</i>",
+    "COD",
+    "complément du nom"
+   ],
+   "L’<b>apposition</b> est détachée par des <b>virgules</b> et apporte une précision sur un nom ou un pronom ; on peut la supprimer."
+  ],
+  [
+   "Dans <i>Mon voisin, un vieux marin, raconte des histoires.</i>, <i>un vieux marin</i> est…",
+   "apposé à <i>Mon voisin</i>",
+   [
+    "apposé à <i>Mon voisin</i>",
+    "COD",
+    "complément du nom"
+   ],
+   "L’<b>apposition</b> est détachée par des <b>virgules</b> et apporte une précision sur un nom ou un pronom ; on peut la supprimer."
+  ],
+  [
+   "Dans <i>Elle regardait la mer, immense et calme.</i>, <i>immense et calme</i> est…",
+   "apposé à <i>la mer</i>",
+   [
+    "apposé à <i>la mer</i>",
+    "COD",
+    "complément du nom"
+   ],
+   "L’<b>apposition</b> est détachée par des <b>virgules</b> et apporte une précision sur un nom ou un pronom ; on peut la supprimer."
+  ],
+  [
+   "<i>C’est Lina qui a gagné.</i> Le groupe mis en relief est…",
+   "Lina",
+   [
+    "Lina",
+    "a gagné",
+    "C’est"
+   ],
+   "La <b>mise en relief</b> détache un groupe (<i>c’est… qui / que</i>, ou détachement en tête ou en fin de phrase repris par un pronom)."
+  ],
+  [
+   "<i>Ce film, je l’ai adoré.</i> Le groupe mis en relief est…",
+   "Ce film",
+   [
+    "Ce film",
+    "je",
+    "adoré"
+   ],
+   "La <b>mise en relief</b> détache un groupe (<i>c’est… qui / que</i>, ou détachement en tête ou en fin de phrase repris par un pronom)."
+  ],
+  [
+   "<i>C’est demain que nous partons.</i> Le groupe mis en relief est…",
+   "demain",
+   [
+    "demain",
+    "nous",
+    "partons"
+   ],
+   "La <b>mise en relief</b> détache un groupe (<i>c’est… qui / que</i>, ou détachement en tête ou en fin de phrase repris par un pronom)."
+  ],
+  [
+   "<i>Moi, je préfère le thé.</i> Le groupe mis en relief est…",
+   "Moi",
+   [
+    "Moi",
+    "le thé",
+    "préfère"
+   ],
+   "La <b>mise en relief</b> détache un groupe (<i>c’est… qui / que</i>, ou détachement en tête ou en fin de phrase repris par un pronom)."
+  ],
+  [
+   "<i>Ce que je veux, c’est la paix.</i> Le groupe mis en relief est…",
+   "la paix",
+   [
+    "la paix",
+    "je",
+    "veux"
+   ],
+   "La <b>mise en relief</b> détache un groupe (<i>c’est… qui / que</i>, ou détachement en tête ou en fin de phrase repris par un pronom)."
+  ],
+  [
+   "<i>Il est courageux, ton frère.</i> Le groupe mis en relief est…",
+   "ton frère",
+   [
+    "ton frère",
+    "courageux",
+    "Il"
+   ],
+   "La <b>mise en relief</b> détache un groupe (<i>c’est… qui / que</i>, ou détachement en tête ou en fin de phrase repris par un pronom)."
+  ],
+  [
+   "Mets en relief <i>le chat</i> : <i>Le chat a cassé le vase.</i>",
+   "C’est le chat qui a cassé le vase.",
+   [
+    "C’est le chat qui a cassé le vase.",
+    "C’est le vase que le chat a cassé.",
+    "Le vase a été cassé par le chat."
+   ],
+   "On met un groupe en relief avec <b><i>c’est… qui / que</i></b> ou en le <b>détachant</b> et en le reprenant par un pronom."
+  ],
+  [
+   "Mets en relief <i>ce livre</i> : <i>J’aime ce livre.</i>",
+   "Ce livre, je l’aime.",
+   [
+    "Ce livre, je l’aime.",
+    "J’aime bien ce livre.",
+    "Ce livre est aimé."
+   ],
+   "On met un groupe en relief avec <b><i>c’est… qui / que</i></b> ou en le <b>détachant</b> et en le reprenant par un pronom."
+  ],
+  [
+   "Quelle phrase contient une apposition ?",
+   "Le loup, affamé, rôdait.",
+   [
+    "Le loup affamé rôdait.",
+    "Le loup rôdait la nuit.",
+    "Le loup, affamé, rôdait."
+   ],
+   "L’apposition est <b>détachée par une ou deux virgules</b> du nom qu’elle précise."
+  ],
+  [
+   "Quelle phrase contient une apposition ?",
+   "Ma tante, médecin à Lyon, arrive.",
+   [
+    "Ma tante arrive de Lyon.",
+    "Ma tante médecin arrive.",
+    "Ma tante, médecin à Lyon, arrive."
+   ],
+   "L’apposition est <b>détachée par une ou deux virgules</b> du nom qu’elle précise."
+  ],
+  [
+   "Quelle phrase contient une apposition ?",
+   "Inquiète, Nora appela sa mère.",
+   [
+    "Inquiète, Nora appela sa mère.",
+    "Nora appela sa mère inquiète.",
+    "Nora inquiète appela."
+   ],
+   "L’apposition est <b>détachée par une ou deux virgules</b> du nom qu’elle précise."
+  ],
+  [
+   "Quelle phrase contient une apposition ?",
+   "Ce garçon, mon meilleur ami, déménage.",
+   [
+    "Ce garçon déménage demain.",
+    "Ce garçon, mon meilleur ami, déménage.",
+    "Mon meilleur ami déménage."
+   ],
+   "L’apposition est <b>détachée par une ou deux virgules</b> du nom qu’elle précise."
+  ],
+  [
+   "Dans <i>Le vase, c’est Tom qui l’a cassé.</i>, combien de groupes sont mis en relief ?",
+   "deux",
+   [
+    "un",
+    "deux",
+    "trois"
+   ],
+   "<b><i>c’est… qui / que</i></b> encadre le groupe mis en valeur."
+  ],
+  [
+   "Dans <i>C’est à toi que je parle.</i>, quelle construction met en relief ?",
+   "c’est… que",
+   [
+    "c’est… que",
+    "je parle",
+    "à toi"
+   ],
+   "<b><i>c’est… qui / que</i></b> encadre le groupe mis en valeur."
+  ],
+  [
+   "Quelle phrase met en relief le lieu ?",
+   "C’est à Marseille qu’elle vit.",
+   [
+    "C’est à Marseille qu’elle vit.",
+    "Elle vit à Marseille.",
+    "Marseille est une ville."
+   ],
+   "<b><i>c’est… qui / que</i></b> encadre le groupe mis en valeur."
+  ],
+  [
+   "Quelle phrase met en relief le moment ?",
+   "C’est hier que j’ai reçu ta lettre.",
+   [
+    "C’est hier que j’ai reçu ta lettre.",
+    "J’ai reçu ta lettre hier.",
+    "Il pleuvait hier."
+   ],
+   "<b><i>c’est… qui / que</i></b> encadre le groupe mis en valeur."
+  ],
+  [
    "Dans <i>Ma tante, une grande voyageuse, a visité trente pays.</i>, le groupe apposé est…",
    "une grande voyageuse",
    [
@@ -70501,6 +70701,206 @@ Object.assign(window.CARTES_FC, {
   ]
  ],
  "ceint:grammaire-5-marron": [
+  [
+   "Dans <i>Je la vois chaque jour.</i>, quelle est la fonction de <i>la</i> ?",
+   "COD",
+   [
+    "sujet",
+    "COD",
+    "COI"
+   ],
+   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
+  ],
+  [
+   "Dans <i>Il lui parle doucement.</i>, quelle est la fonction de <i>lui</i> ?",
+   "COI",
+   [
+    "sujet",
+    "COD",
+    "COI"
+   ],
+   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
+  ],
+  [
+   "Dans <i>Nous les cherchons.</i>, quelle est la fonction de <i>les</i> ?",
+   "COD",
+   [
+    "sujet",
+    "COD",
+    "COI"
+   ],
+   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
+  ],
+  [
+   "Dans <i>Elle leur écrit souvent.</i>, quelle est la fonction de <i>leur</i> ?",
+   "COI",
+   [
+    "sujet",
+    "COD",
+    "COI"
+   ],
+   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
+  ],
+  [
+   "Dans <i>Tu me regardes.</i>, quelle est la fonction de <i>me</i> ?",
+   "COD",
+   [
+    "sujet",
+    "COD",
+    "COI"
+   ],
+   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
+  ],
+  [
+   "Dans <i>Il nous répond.</i>, quelle est la fonction de <i>nous</i> ?",
+   "COI",
+   [
+    "sujet",
+    "COD",
+    "COI"
+   ],
+   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
+  ],
+  [
+   "Dans <i>Ils chantent fort.</i>, quelle est la fonction de <i>Ils</i> ?",
+   "sujet",
+   [
+    "sujet",
+    "COD",
+    "COI"
+   ],
+   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
+  ],
+  [
+   "Dans <i>Je te téléphone ce soir.</i>, quelle est la fonction de <i>te</i> ?",
+   "COI",
+   [
+    "sujet",
+    "COD",
+    "COI"
+   ],
+   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
+  ],
+  [
+   "Dans <i>Mon frère le connait.</i>, quelle est la fonction de <i>le</i> ?",
+   "COD",
+   [
+    "sujet",
+    "COD",
+    "COI"
+   ],
+   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
+  ],
+  [
+   "Dans <i>Vous partez tôt.</i>, quelle est la fonction de <i>Vous</i> ?",
+   "sujet",
+   [
+    "sujet",
+    "COD",
+    "COI"
+   ],
+   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
+  ],
+  [
+   "Dans <i>Je vous remercie.</i>, quelle est la fonction de <i>vous</i> ?",
+   "COD",
+   [
+    "sujet",
+    "COD",
+    "COI"
+   ],
+   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
+  ],
+  [
+   "Dans <i>Elle lui offre un cadeau.</i>, quelle est la fonction de <i>lui</i> ?",
+   "COI",
+   [
+    "sujet",
+    "COD",
+    "COI"
+   ],
+   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
+  ],
+  [
+   "<i>Je parle à Sami. → Je ___ parle.</i>",
+   "lui",
+   [
+    "le",
+    "lui",
+    "leur"
+   ],
+   "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
+  ],
+  [
+   "<i>Je vois mes cousins. → Je ___ vois.</i>",
+   "les",
+   [
+    "les",
+    "leur",
+    "lui"
+   ],
+   "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
+  ],
+  [
+   "<i>Elle aide sa mère. → Elle ___ aide.</i>",
+   "l’",
+   [
+    "l’",
+    "lui",
+    "leur"
+   ],
+   "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
+  ],
+  [
+   "<i>Il obéit à ses parents. → Il ___ obéit.</i>",
+   "leur",
+   [
+    "les",
+    "leur",
+    "lui"
+   ],
+   "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
+  ],
+  [
+   "<i>Nous attendons le bus. → Nous ___ attendons.</i>",
+   "l’",
+   [
+    "l’",
+    "lui",
+    "leur"
+   ],
+   "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
+  ],
+  [
+   "<i>Tu ressembles à ton père. → Tu ___ ressembles.</i>",
+   "lui",
+   [
+    "le",
+    "lui",
+    "leur"
+   ],
+   "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
+  ],
+  [
+   "<i>Ils invitent leurs amis. → Ils ___ invitent.</i>",
+   "les",
+   [
+    "les",
+    "leur",
+    "lui"
+   ],
+   "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
+  ],
+  [
+   "<i>Je souris à mes voisines. → Je ___ souris.</i>",
+   "leur",
+   [
+    "les",
+    "leur",
+    "leurs"
+   ],
+   "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
+  ],
   [
    "Dans <i>Nous les attendons.</i>, quelle est la fonction de <i>les</i> ?",
    "COD",
@@ -79235,6 +79635,188 @@ Object.assign(window.CARTES_FC, {
    "<i>yeux</i> : masculin pluriel, <b><i>brillants</i></b>."
   ]
  ],
+ "ceint:orthographe-6-marron": [
+  [
+   "Quel mot est bien écrit ?",
+   "une élève",
+   [
+    "une elève",
+    "une élève"
+   ],
+   "<b>é</b> (accent aigu) se prononce [e] ; <b>è</b> (accent grave) et <b>ê</b> se prononcent [ɛ] ; on met <i>è</i> devant une syllabe muette (<i>père, frère</i>)."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "la fenêtre",
+   [
+    "la fenètre",
+    "la fenêtre"
+   ],
+   "<b>é</b> (accent aigu) se prononce [e] ; <b>è</b> (accent grave) et <b>ê</b> se prononcent [ɛ] ; on met <i>è</i> devant une syllabe muette (<i>père, frère</i>)."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "le père",
+   [
+    "le père",
+    "le pére"
+   ],
+   "<b>é</b> (accent aigu) se prononce [e] ; <b>è</b> (accent grave) et <b>ê</b> se prononcent [ɛ] ; on met <i>è</i> devant une syllabe muette (<i>père, frère</i>)."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "une forêt",
+   [
+    "une forèt",
+    "une forêt"
+   ],
+   "<b>é</b> (accent aigu) se prononce [e] ; <b>è</b> (accent grave) et <b>ê</b> se prononcent [ɛ] ; on met <i>è</i> devant une syllabe muette (<i>père, frère</i>)."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "la tête",
+   [
+    "la téte",
+    "la tête"
+   ],
+   "<b>é</b> (accent aigu) se prononce [e] ; <b>è</b> (accent grave) et <b>ê</b> se prononcent [ɛ] ; on met <i>è</i> devant une syllabe muette (<i>père, frère</i>)."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "très",
+   [
+    "très",
+    "trés"
+   ],
+   "<b>é</b> (accent aigu) se prononce [e] ; <b>è</b> (accent grave) et <b>ê</b> se prononcent [ɛ] ; on met <i>è</i> devant une syllabe muette (<i>père, frère</i>)."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "après",
+   [
+    "après",
+    "aprés"
+   ],
+   "<b>é</b> (accent aigu) se prononce [e] ; <b>è</b> (accent grave) et <b>ê</b> se prononcent [ɛ] ; on met <i>è</i> devant une syllabe muette (<i>père, frère</i>)."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "un frère",
+   [
+    "un frère",
+    "un frére"
+   ],
+   "<b>é</b> (accent aigu) se prononce [e] ; <b>è</b> (accent grave) et <b>ê</b> se prononcent [ɛ] ; on met <i>è</i> devant une syllabe muette (<i>père, frère</i>)."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "la rivière",
+   [
+    "la rivière",
+    "la riviére"
+   ],
+   "<b>é</b> (accent aigu) se prononce [e] ; <b>è</b> (accent grave) et <b>ê</b> se prononcent [ɛ] ; on met <i>è</i> devant une syllabe muette (<i>père, frère</i>)."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "une fête",
+   [
+    "une féte",
+    "une fête"
+   ],
+   "<b>é</b> (accent aigu) se prononce [e] ; <b>è</b> (accent grave) et <b>ê</b> se prononcent [ɛ] ; on met <i>è</i> devant une syllabe muette (<i>père, frère</i>)."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "le café",
+   [
+    "le cafè",
+    "le café"
+   ],
+   "<b>é</b> (accent aigu) se prononce [e] ; <b>è</b> (accent grave) et <b>ê</b> se prononcent [ɛ] ; on met <i>è</i> devant une syllabe muette (<i>père, frère</i>)."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "déjà",
+   [
+    "dèjà",
+    "déjà"
+   ],
+   "<b>é</b> (accent aigu) se prononce [e] ; <b>è</b> (accent grave) et <b>ê</b> se prononcent [ɛ] ; on met <i>è</i> devant une syllabe muette (<i>père, frère</i>)."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "la mère",
+   [
+    "la mère",
+    "la mére"
+   ],
+   "<b>é</b> (accent aigu) se prononce [e] ; <b>è</b> (accent grave) et <b>ê</b> se prononcent [ɛ] ; on met <i>è</i> devant une syllabe muette (<i>père, frère</i>)."
+  ],
+  [
+   "Quel mot est bien écrit ?",
+   "un élément",
+   [
+    "un élèment",
+    "un élément"
+   ],
+   "<b>é</b> (accent aigu) se prononce [e] ; <b>è</b> (accent grave) et <b>ê</b> se prononcent [ɛ] ; on met <i>è</i> devant une syllabe muette (<i>père, frère</i>)."
+  ],
+  [
+   "<i>Il habite ___ Paris.</i>",
+   "à",
+   [
+    "a",
+    "à"
+   ],
+   "L’accent grave distingue des mots : <b><i>à</i></b> (préposition) / <i>a</i> (verbe avoir), <b><i>là</i></b> (lieu) / <i>la</i>, <b><i>où</i></b> (lieu) / <i>ou</i> (choix)."
+  ],
+  [
+   "<i>Mets-le ___ .</i>",
+   "là",
+   [
+    "la",
+    "là"
+   ],
+   "L’accent grave distingue des mots : <b><i>à</i></b> (préposition) / <i>a</i> (verbe avoir), <b><i>là</i></b> (lieu) / <i>la</i>, <b><i>où</i></b> (lieu) / <i>ou</i> (choix)."
+  ],
+  [
+   "<i>Tu veux du thé ___ du café ?</i>",
+   "ou",
+   [
+    "ou",
+    "où"
+   ],
+   "L’accent grave distingue des mots : <b><i>à</i></b> (préposition) / <i>a</i> (verbe avoir), <b><i>là</i></b> (lieu) / <i>la</i>, <b><i>où</i></b> (lieu) / <i>ou</i> (choix)."
+  ],
+  [
+   "<i>___ vas-tu ?</i>",
+   "Où",
+   [
+    "Ou",
+    "Où"
+   ],
+   "L’accent grave distingue des mots : <b><i>à</i></b> (préposition) / <i>a</i> (verbe avoir), <b><i>là</i></b> (lieu) / <i>la</i>, <b><i>où</i></b> (lieu) / <i>ou</i> (choix)."
+  ],
+  [
+   "<i>Il ___ faim.</i>",
+   "a",
+   [
+    "a",
+    "à"
+   ],
+   "L’accent grave distingue des mots : <b><i>à</i></b> (préposition) / <i>a</i> (verbe avoir), <b><i>là</i></b> (lieu) / <i>la</i>, <b><i>où</i></b> (lieu) / <i>ou</i> (choix)."
+  ],
+  [
+   "<i>Passe-moi ___ clé.</i>",
+   "la",
+   [
+    "la",
+    "là"
+   ],
+   "L’accent grave distingue des mots : <b><i>à</i></b> (préposition) / <i>a</i> (verbe avoir), <b><i>là</i></b> (lieu) / <i>la</i>, <b><i>où</i></b> (lieu) / <i>ou</i> (choix)."
+  ]
+ ],
  "ceint:orthographe-6-orange": [
   [
    "<i>Les enfants ___ dans le jardin. (courir)</i>",
@@ -80840,6 +81422,186 @@ Object.assign(window.CARTES_FC, {
  ],
  "ceint:vocabulaire-4-jaune": [
   [
+   "Du latin <i>fragilis</i> viennent la forme populaire <i>frêle</i> et la forme savante…",
+   "fragile",
+   [
+    "fragile",
+    "fraise"
+   ],
+   "Formation <b>savante</b> : mot repris du latin par les savants, proche du mot latin (<i>fragile</i>) ; formation <b>populaire</b> : mot transformé par l’usage oral (<i>frêle</i>)."
+  ],
+  [
+   "Du latin <i>auscultare</i> viennent la forme populaire <i>écouter</i> et la forme savante…",
+   "ausculter",
+   [
+    "ausculter",
+    "écureuil"
+   ],
+   "Formation <b>savante</b> : mot repris du latin par les savants, proche du mot latin (<i>ausculter</i>) ; formation <b>populaire</b> : mot transformé par l’usage oral (<i>écouter</i>)."
+  ],
+  [
+   "Du latin <i>potionem</i> viennent la forme populaire <i>poison</i> et la forme savante…",
+   "potion",
+   [
+    "poisson",
+    "potion"
+   ],
+   "Formation <b>savante</b> : mot repris du latin par les savants, proche du mot latin (<i>potion</i>) ; formation <b>populaire</b> : mot transformé par l’usage oral (<i>poison</i>)."
+  ],
+  [
+   "Du latin <i>hospitalem</i> viennent la forme populaire <i>hôtel</i> et la forme savante…",
+   "hôpital",
+   [
+    "hotte",
+    "hôpital"
+   ],
+   "Formation <b>savante</b> : mot repris du latin par les savants, proche du mot latin (<i>hôpital</i>) ; formation <b>populaire</b> : mot transformé par l’usage oral (<i>hôtel</i>)."
+  ],
+  [
+   "Du latin <i>directum</i> viennent la forme populaire <i>droit</i> et la forme savante…",
+   "direct",
+   [
+    "direct",
+    "doigt"
+   ],
+   "Formation <b>savante</b> : mot repris du latin par les savants, proche du mot latin (<i>direct</i>) ; formation <b>populaire</b> : mot transformé par l’usage oral (<i>droit</i>)."
+  ],
+  [
+   "Du latin <i>fabricam</i> viennent la forme populaire <i>forge</i> et la forme savante…",
+   "fabrique",
+   [
+    "fabrique",
+    "forme"
+   ],
+   "Formation <b>savante</b> : mot repris du latin par les savants, proche du mot latin (<i>fabrique</i>) ; formation <b>populaire</b> : mot transformé par l’usage oral (<i>forge</i>)."
+  ],
+  [
+   "Du latin <i>rigidum</i> viennent la forme populaire <i>raide</i> et la forme savante…",
+   "rigide",
+   [
+    "ride",
+    "rigide"
+   ],
+   "Formation <b>savante</b> : mot repris du latin par les savants, proche du mot latin (<i>rigide</i>) ; formation <b>populaire</b> : mot transformé par l’usage oral (<i>raide</i>)."
+  ],
+  [
+   "Du latin <i>legalem</i> viennent la forme populaire <i>loyal</i> et la forme savante…",
+   "légal",
+   [
+    "légal",
+    "royal"
+   ],
+   "Formation <b>savante</b> : mot repris du latin par les savants, proche du mot latin (<i>légal</i>) ; formation <b>populaire</b> : mot transformé par l’usage oral (<i>loyal</i>)."
+  ],
+  [
+   "Parmi les doublets <i>mâcher</i> / <i>mastiquer</i>, quel mot est de formation savante ?",
+   "mastiquer",
+   [
+    "mastiquer",
+    "mâcher"
+   ],
+   "Le mot <b>savant</b> est le plus proche du latin et souvent le plus long ; le mot populaire a été usé par l’oral."
+  ],
+  [
+   "Parmi les doublets <i>sevrer</i> / <i>séparer</i>, quel mot est de formation savante ?",
+   "séparer",
+   [
+    "sevrer",
+    "séparer"
+   ],
+   "Le mot <b>savant</b> est le plus proche du latin et souvent le plus long ; le mot populaire a été usé par l’oral."
+  ],
+  [
+   "Parmi les doublets <i>nager</i> / <i>naviguer</i>, quel mot est de formation savante ?",
+   "naviguer",
+   [
+    "nager",
+    "naviguer"
+   ],
+   "Le mot <b>savant</b> est le plus proche du latin et souvent le plus long ; le mot populaire a été usé par l’oral."
+  ],
+  [
+   "Parmi les doublets <i>chose</i> / <i>cause</i>, quel mot est de formation savante ?",
+   "cause",
+   [
+    "cause",
+    "chose"
+   ],
+   "Le mot <b>savant</b> est le plus proche du latin et souvent le plus long ; le mot populaire a été usé par l’oral."
+  ],
+  [
+   "Parmi les doublets <i>entier</i> / <i>intègre</i>, quel mot est de formation savante ?",
+   "intègre",
+   [
+    "entier",
+    "intègre"
+   ],
+   "Le mot <b>savant</b> est le plus proche du latin et souvent le plus long ; le mot populaire a été usé par l’oral."
+  ],
+  [
+   "Parmi les doublets <i>livrer</i> / <i>libérer</i>, quel mot est de formation savante ?",
+   "libérer",
+   [
+    "libérer",
+    "livrer"
+   ],
+   "Le mot <b>savant</b> est le plus proche du latin et souvent le plus long ; le mot populaire a été usé par l’oral."
+  ],
+  [
+   "<i>ausculter</i> est un mot de formation…",
+   "savante",
+   [
+    "savante",
+    "populaire"
+   ],
+   "Formation <b>savante</b> : proche du latin ; formation <b>populaire</b> : transformée par l’usage oral au fil des siècles."
+  ],
+  [
+   "<i>écouter</i> est un mot de formation…",
+   "populaire",
+   [
+    "savante",
+    "populaire"
+   ],
+   "Formation <b>savante</b> : proche du latin ; formation <b>populaire</b> : transformée par l’usage oral au fil des siècles."
+  ],
+  [
+   "<i>fragile</i> est un mot de formation…",
+   "savante",
+   [
+    "savante",
+    "populaire"
+   ],
+   "Formation <b>savante</b> : proche du latin ; formation <b>populaire</b> : transformée par l’usage oral au fil des siècles."
+  ],
+  [
+   "<i>frêle</i> est un mot de formation…",
+   "populaire",
+   [
+    "savante",
+    "populaire"
+   ],
+   "Formation <b>savante</b> : proche du latin ; formation <b>populaire</b> : transformée par l’usage oral au fil des siècles."
+  ],
+  [
+   "<i>hôpital</i> est un mot de formation…",
+   "savante",
+   [
+    "savante",
+    "populaire"
+   ],
+   "Formation <b>savante</b> : proche du latin ; formation <b>populaire</b> : transformée par l’usage oral au fil des siècles."
+  ],
+  [
+   "<i>hôtel</i> est un mot de formation…",
+   "populaire",
+   [
+    "savante",
+    "populaire"
+   ],
+   "Formation <b>savante</b> : proche du latin ; formation <b>populaire</b> : transformée par l’usage oral au fil des siècles."
+  ],
+  [
    "Le mot <i>auriculaire</i> (le petit doigt) vient du latin <i>auricula</i> sans beaucoup changer. C’est…",
    "un mot savant",
    [
@@ -82040,6 +82802,178 @@ Object.assign(window.CARTES_FC, {
     "la couleur du vin"
    ],
    "Ici, <b>le vêtement</b>."
+  ],
+  [
+   "Dans <i>Le chat a fait tomber le <b>verre</b> d’eau.</i>, <i>verre</i> désigne…",
+   "un récipient pour boire",
+   [
+    "un récipient pour boire",
+    "une matière transparente",
+    "des lunettes"
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens ; c’est le <b>contexte</b> qui permet de choisir."
+  ],
+  [
+   "Dans <i>Cette vitre est en <b>verre</b>.</i>, <i>verre</i> désigne…",
+   "une matière transparente",
+   [
+    "un récipient pour boire",
+    "une matière transparente",
+    "un ver de terre"
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens ; c’est le <b>contexte</b> qui permet de choisir."
+  ],
+  [
+   "Dans <i>Il a une <b>pièce</b> de deux euros.</i>, <i>pièce</i> désigne…",
+   "une monnaie",
+   [
+    "une monnaie",
+    "une salle",
+    "une œuvre de théâtre"
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens ; c’est le <b>contexte</b> qui permet de choisir."
+  ],
+  [
+   "Dans <i>L’appartement a trois <b>pièces</b>.</i>, <i>pièces</i> désigne…",
+   "des salles",
+   [
+    "des monnaies",
+    "des salles",
+    "des morceaux"
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens ; c’est le <b>contexte</b> qui permet de choisir."
+  ],
+  [
+   "Dans <i>Elle prend sa <b>carte</b> pour retirer de l’argent.</i>, <i>carte</i> désigne…",
+   "une carte bancaire",
+   [
+    "une carte bancaire",
+    "une carte de géographie",
+    "une carte à jouer"
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens ; c’est le <b>contexte</b> qui permet de choisir."
+  ],
+  [
+   "Dans <i>Le professeur montre la France sur la <b>carte</b>.</i>, <i>carte</i> désigne…",
+   "une carte de géographie",
+   [
+    "une carte bancaire",
+    "une carte de géographie",
+    "un menu"
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens ; c’est le <b>contexte</b> qui permet de choisir."
+  ],
+  [
+   "Dans <i>Ouvre la <b>bouche</b> !</i>, <i>bouche</i> désigne…",
+   "une partie du visage",
+   [
+    "une partie du visage",
+    "une entrée de métro",
+    "une ouverture d’égout"
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens ; c’est le <b>contexte</b> qui permet de choisir."
+  ],
+  [
+   "Dans <i>Rendez-vous à la <b>bouche</b> de métro.</i>, <i>bouche</i> désigne…",
+   "une entrée",
+   [
+    "une partie du visage",
+    "une entrée",
+    "un repas"
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens ; c’est le <b>contexte</b> qui permet de choisir."
+  ],
+  [
+   "Dans <i>La <b>cuisinière</b> prépare le repas.</i>, <i>cuisinière</i> désigne…",
+   "une personne qui cuisine",
+   [
+    "une personne qui cuisine",
+    "un appareil de cuisson",
+    "une pièce"
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens ; c’est le <b>contexte</b> qui permet de choisir."
+  ],
+  [
+   "Dans <i>Mets la casserole sur la <b>cuisinière</b>.</i>, <i>cuisinière</i> désigne…",
+   "un appareil de cuisson",
+   [
+    "une personne qui cuisine",
+    "un appareil de cuisson",
+    "une pièce"
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens ; c’est le <b>contexte</b> qui permet de choisir."
+  ],
+  [
+   "Dans <i>Le <b>bureau</b> de mon père est rangé.</i>, <i>bureau</i> désigne…",
+   "une table de travail",
+   [
+    "une table de travail",
+    "un service public",
+    "une équipe"
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens ; c’est le <b>contexte</b> qui permet de choisir."
+  ],
+  [
+   "Dans <i>Il y a une file d’attente au <b>bureau</b> de poste.</i>, <i>bureau</i> désigne…",
+   "un lieu de service",
+   [
+    "une table de travail",
+    "un lieu de service",
+    "un meuble"
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens ; c’est le <b>contexte</b> qui permet de choisir."
+  ],
+  [
+   "<i>feuille</i> (feuille d’arbre, feuille de papier) est…",
+   "un mot polysémique",
+   [
+    "un mot polysémique",
+    "un mot à un seul sens",
+    "un mot inventé"
+   ],
+   "Un mot qui a <b>plusieurs sens</b> est polysémique."
+  ],
+  [
+   "<i>addition</i> (le calcul, la note au restaurant) est…",
+   "un mot polysémique",
+   [
+    "un mot polysémique",
+    "un mot à un seul sens",
+    "un mot étranger"
+   ],
+   "Un mot qui a <b>plusieurs sens</b> est polysémique."
+  ],
+  [
+   "Dans quelle phrase <i>souris</i> désigne-t-il un objet ?",
+   "Clique avec la souris.",
+   [
+    "Clique avec la souris.",
+    "La souris mange du fromage.",
+    "Le chat chasse la souris."
+   ],
+   "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
+  ],
+  [
+   "Dans quelle phrase <i>aiguille</i> désigne-t-il une partie de l’horloge ?",
+   "L’aiguille indique midi.",
+   ["Elle enfile son aiguille.", "L’aiguille indique midi.", "Les aiguilles du pin piquent."],
+   "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
+  ],
+  [
+   "Dans quelle phrase <i>glace</i> désigne-t-il un dessert ?",
+   "Il mange une glace au citron.",
+   ["Il se regarde dans la glace.", "Le lac est couvert de glace.", "Il mange une glace au citron."],
+   "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
+  ],
+  [
+   "Dans quelle phrase <i>marche</i> est-il un nom ?",
+   "Attention à la marche !",
+   [
+    "Attention à la marche !",
+    "Ce jouet marche bien.",
+    "Il marche vite."
+   ],
+   "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ]
  ],
  "ceint:vocabulaire-5-marron": [
