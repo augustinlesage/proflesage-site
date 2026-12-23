@@ -1792,7 +1792,7 @@ function preparerContenu(z){
     const R = SUR_SITE ? "" : SITE;
     if(!document.getElementById("doc-css")){ const l = document.createElement("link"); l.id = "doc-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/documents.css?v=4"; document.head.appendChild(l); }
     if(window.DOCUMENTS) monterDoc();
-    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/documents.js?v=4"; sc.onload = monterDoc; document.head.appendChild(sc); }
+    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/documents.js?v=5"; sc.onload = monterDoc; document.head.appendChild(sc); }
   }
   remplirVitrines(z);
   SemAB.remplir(z);
