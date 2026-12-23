@@ -64956,6 +64956,86 @@ Object.assign(window.CARTES_FC, {
     "Le ciel était gris ; il pleuvra."
    ],
    "Le premier plan au <b>passé simple</b>, l’arrière-plan à l’<b>imparfait</b>, sans futur au milieu d’un récit au passé."
+  ],
+  [
+   "Dans <i>Elle est en train de lire.</i>, l’action est vue comme…",
+   "en cours",
+   [
+    "en cours",
+    "sur le point de commencer",
+    "tout juste terminée"
+   ],
+   "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
+  ],
+  [
+   "Dans <i>Il vient de partir.</i>, l’action est vue comme…",
+   "tout juste terminée",
+   [
+    "en cours",
+    "sur le point de commencer",
+    "tout juste terminée"
+   ],
+   "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
+  ],
+  [
+   "Dans <i>Nous allons commencer.</i>, l’action est vue comme…",
+   "sur le point de commencer",
+   [
+    "en cours",
+    "sur le point de commencer",
+    "tout juste terminée"
+   ],
+   "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
+  ],
+  [
+   "Dans <i>Le train est sur le point de partir.</i>, l’action est vue comme…",
+   "sur le point de commencer",
+   [
+    "en cours",
+    "sur le point de commencer",
+    "tout juste terminée"
+   ],
+   "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
+  ],
+  [
+   "Dans <i>J’ai terminé mon exposé.</i>, l’action est vue comme…",
+   "accomplie",
+   [
+    "en cours",
+    "sur le point de commencer",
+    "accomplie"
+   ],
+   "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
+  ],
+  [
+   "Dans <i>Il était en train de diner quand on sonna.</i>, l’action est vue comme…",
+   "en cours",
+   [
+    "en cours",
+    "sur le point de commencer",
+    "tout juste terminée"
+   ],
+   "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
+  ],
+  [
+   "Dans <i>Ils viennent d’arriver.</i>, l’action est vue comme…",
+   "tout juste terminée",
+   [
+    "en cours",
+    "sur le point de commencer",
+    "tout juste terminée"
+   ],
+   "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
+  ],
+  [
+   "Dans <i>Elle a déjà fini ses devoirs.</i>, l’action est vue comme…",
+   "accomplie",
+   [
+    "en cours",
+    "sur le point de commencer",
+    "accomplie"
+   ],
+   "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
   ]
  ],
  "ceint:conjugaison-3-marron": [
@@ -66200,6 +66280,66 @@ Object.assign(window.CARTES_FC, {
     "écrites"
    ],
    "À la voix passive, le participe passé s’accorde avec le <b>sujet</b>."
+  ],
+  [
+   "<i>Le facteur apporte le courrier.</i> À la voix passive :",
+   "Le courrier est apporté par le facteur.",
+   [
+    "Le courrier est apporté par le facteur.",
+    "Le courrier a été apporté par le facteur.",
+    "Le facteur est apporté par le courrier."
+   ],
+   "À la <b>voix passive</b>, le COD de la phrase active devient sujet ; le verbe se conjugue avec <b>être</b> au temps du verbe actif + participe passé accordé ; l’ancien sujet devient <b>complément d’agent</b> (introduit par <i>par</i> ou <i>de</i>)."
+  ],
+  [
+   "<i>La tempête a détruit le pont.</i> À la voix passive :",
+   "Le pont a été détruit par la tempête.",
+   [
+    "Le pont a été détruit par la tempête.",
+    "Le pont est détruit par la tempête.",
+    "Le pont était détruit par la tempête."
+   ],
+   "À la <b>voix passive</b>, le COD de la phrase active devient sujet ; le verbe se conjugue avec <b>être</b> au temps du verbe actif + participe passé accordé ; l’ancien sujet devient <b>complément d’agent</b> (introduit par <i>par</i> ou <i>de</i>)."
+  ],
+  [
+   "<i>Les élèves rédigeront un article.</i> À la voix passive :",
+   "Un article sera rédigé par les élèves.",
+   [
+    "Un article sera rédigé par les élèves.",
+    "Un article est rédigé par les élèves.",
+    "Un article serait rédigé par les élèves."
+   ],
+   "À la <b>voix passive</b>, le COD de la phrase active devient sujet ; le verbe se conjugue avec <b>être</b> au temps du verbe actif + participe passé accordé ; l’ancien sujet devient <b>complément d’agent</b> (introduit par <i>par</i> ou <i>de</i>)."
+  ],
+  [
+   "<i>Le chat attrapa la souris.</i> À la voix passive :",
+   "La souris fut attrapée par le chat.",
+   [
+    "La souris fut attrapée par le chat.",
+    "La souris fut attrapé par le chat.",
+    "La souris était attrapée par le chat."
+   ],
+   "À la <b>voix passive</b>, le COD de la phrase active devient sujet ; le verbe se conjugue avec <b>être</b> au temps du verbe actif + participe passé accordé ; l’ancien sujet devient <b>complément d’agent</b> (introduit par <i>par</i> ou <i>de</i>)."
+  ],
+  [
+   "<i>Les pompiers sauvaient les habitants.</i> À la voix passive :",
+   "Les habitants étaient sauvés par les pompiers.",
+   [
+    "Les habitants étaient sauvés par les pompiers.",
+    "Les habitants ont été sauvés par les pompiers.",
+    "Les habitants étaient sauvé par les pompiers."
+   ],
+   "À la <b>voix passive</b>, le COD de la phrase active devient sujet ; le verbe se conjugue avec <b>être</b> au temps du verbe actif + participe passé accordé ; l’ancien sujet devient <b>complément d’agent</b> (introduit par <i>par</i> ou <i>de</i>)."
+  ],
+  [
+   "<i>Une abeille a piqué Inès.</i> À la voix passive :",
+   "Inès a été piquée par une abeille.",
+   [
+    "Inès a été piquée par une abeille.",
+    "Inès a été piqué par une abeille.",
+    "Inès est piquée par une abeille."
+   ],
+   "À la <b>voix passive</b>, le COD de la phrase active devient sujet ; le verbe se conjugue avec <b>être</b> au temps du verbe actif + participe passé accordé ; l’ancien sujet devient <b>complément d’agent</b> (introduit par <i>par</i> ou <i>de</i>)."
   ]
  ],
  "ceint:conjugaison-4-jaune": [
@@ -68765,6 +68905,78 @@ Object.assign(window.CARTES_FC, {
     "passé simple"
    ],
    "Avec <i>je</i>, le passé simple des verbes en <i>-er</i> finit par <b><i>-ai</i></b>, l’imparfait par <b><i>-ais</i></b>."
+  ],
+  [
+   "<i>Le ciel <b>……</b> gris ; tout à coup, la foudre tomba. (être)</i>",
+   "était",
+   [
+    "était",
+    "fut"
+   ],
+   "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
+  ],
+  [
+   "<i>Nous marchions depuis une heure quand l’orage <b>……</b> . (éclater)</i>",
+   "éclata",
+   [
+    "éclatait",
+    "éclata"
+   ],
+   "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
+  ],
+  [
+   "<i>Chaque matin, le vieil homme <b>……</b> son jardin. (arroser)</i>",
+   "arrosait",
+   [
+    "arrosait",
+    "arrosa"
+   ],
+   "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
+  ],
+  [
+   "<i>Soudain, un bruit <b>……</b> le silence. (briser)</i>",
+   "brisa",
+   [
+    "brisait",
+    "brisa"
+   ],
+   "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
+  ],
+  [
+   "<i>Le château <b>……</b> sur une colline. (se dresser)</i>",
+   "se dressait",
+   [
+    "se dressait",
+    "se dressa"
+   ],
+   "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
+  ],
+  [
+   "<i>Un jour, le prince <b>……</b> au village. (arriver)</i>",
+   "arriva",
+   [
+    "arrivait",
+    "arriva"
+   ],
+   "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
+  ],
+  [
+   "<i>Les enfants <b>……</b> dans la cour quand la cloche sonna. (jouer)</i>",
+   "jouaient",
+   [
+    "jouaient",
+    "jouèrent"
+   ],
+   "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
+  ],
+  [
+   "<i>Le chevalier ouvrit la porte, <b>……</b> et s’assit. (entrer)</i>",
+   "entra",
+   [
+    "entrait",
+    "entra"
+   ],
+   "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
   ]
  ],
  "ceint:conjugaison-5-marron": [
@@ -73768,6 +73980,100 @@ Object.assign(window.CARTES_FC, {
     "passé composé"
    ],
    "Le temps d’un verbe passif est celui de l’<b>auxiliaire <i>être</i></b> : <i>sera</i> (futur), <i>est</i> (présent), <i>était</i> (imparfait), <i>a été</i> (passé composé)."
+  ],
+  [
+   "<i>Le jury récompense les gagnants.</i> À la voix passive :",
+   "Les gagnants sont récompensés par le jury.",
+   [
+    "Les gagnants sont récompensés par le jury.",
+    "Les gagnants ont récompensé le jury.",
+    "Les gagnants sont récompensé par le jury."
+   ],
+   "À la <b>voix passive</b>, le COD de la phrase active devient sujet ; le verbe se conjugue avec <b>être</b> au temps du verbe actif + participe passé accordé ; l’ancien sujet devient <b>complément d’agent</b> (introduit par <i>par</i> ou <i>de</i>)."
+  ],
+  [
+   "<i>Le vent a renversé les poubelles.</i> À la voix passive :",
+   "Les poubelles ont été renversées par le vent.",
+   [
+    "Les poubelles ont été renversées par le vent.",
+    "Les poubelles sont renversées par le vent.",
+    "Les poubelles ont renversé le vent."
+   ],
+   "À la <b>voix passive</b>, le COD de la phrase active devient sujet ; le verbe se conjugue avec <b>être</b> au temps du verbe actif + participe passé accordé ; l’ancien sujet devient <b>complément d’agent</b> (introduit par <i>par</i> ou <i>de</i>)."
+  ],
+  [
+   "<i>Le maire inaugurera la médiathèque.</i> À la voix passive :",
+   "La médiathèque sera inaugurée par le maire.",
+   [
+    "La médiathèque sera inaugurée par le maire.",
+    "La médiathèque est inaugurée par le maire.",
+    "La médiathèque sera inauguré par le maire."
+   ],
+   "À la <b>voix passive</b>, le COD de la phrase active devient sujet ; le verbe se conjugue avec <b>être</b> au temps du verbe actif + participe passé accordé ; l’ancien sujet devient <b>complément d’agent</b> (introduit par <i>par</i> ou <i>de</i>)."
+  ],
+  [
+   "<i>Tous ses camarades apprécient Yanis.</i> À la voix passive :",
+   "Yanis est apprécié de tous ses camarades.",
+   [
+    "Yanis est apprécié de tous ses camarades.",
+    "Yanis a apprécié tous ses camarades.",
+    "Yanis était apprécié de tous ses camarades."
+   ],
+   "À la <b>voix passive</b>, le COD de la phrase active devient sujet ; le verbe se conjugue avec <b>être</b> au temps du verbe actif + participe passé accordé ; l’ancien sujet devient <b>complément d’agent</b> (introduit par <i>par</i> ou <i>de</i>)."
+  ],
+  [
+   "La phrase <i>Le gâteau est mangé par les enfants.</i> est à la voix…",
+   "passive",
+   [
+    "active",
+    "passive"
+   ],
+   "Attention : <i>être</i> + participe n’est pas toujours un passif. C’est une <b>voix passive</b> si on peut retrouver la phrase active (<i>Les enfants mangent le gâteau</i>). <i>Ils sont partis</i> est le passé composé actif d’un verbe qui se conjugue avec <i>être</i>."
+  ],
+  [
+   "La phrase <i>Les enfants sont partis.</i> est à la voix…",
+   "active",
+   [
+    "active",
+    "passive"
+   ],
+   "Attention : <i>être</i> + participe n’est pas toujours un passif. C’est une <b>voix passive</b> si on peut retrouver la phrase active (<i>Les enfants mangent le gâteau</i>). <i>Ils sont partis</i> est le passé composé actif d’un verbe qui se conjugue avec <i>être</i>."
+  ],
+  [
+   "La phrase <i>La lettre a été écrite par Lina.</i> est à la voix…",
+   "passive",
+   [
+    "active",
+    "passive"
+   ],
+   "Attention : <i>être</i> + participe n’est pas toujours un passif. C’est une <b>voix passive</b> si on peut retrouver la phrase active (<i>Les enfants mangent le gâteau</i>). <i>Ils sont partis</i> est le passé composé actif d’un verbe qui se conjugue avec <i>être</i>."
+  ],
+  [
+   "La phrase <i>Elle est tombée dans l’escalier.</i> est à la voix…",
+   "active",
+   [
+    "active",
+    "passive"
+   ],
+   "Attention : <i>être</i> + participe n’est pas toujours un passif. C’est une <b>voix passive</b> si on peut retrouver la phrase active (<i>Les enfants mangent le gâteau</i>). <i>Ils sont partis</i> est le passé composé actif d’un verbe qui se conjugue avec <i>être</i>."
+  ],
+  [
+   "La phrase <i>Le voleur fut arrêté.</i> est à la voix…",
+   "passive",
+   [
+    "active",
+    "passive"
+   ],
+   "Attention : <i>être</i> + participe n’est pas toujours un passif. C’est une <b>voix passive</b> si on peut retrouver la phrase active (<i>Les enfants mangent le gâteau</i>). <i>Ils sont partis</i> est le passé composé actif d’un verbe qui se conjugue avec <i>être</i>."
+  ],
+  [
+   "La phrase <i>Nous sommes arrivés tôt.</i> est à la voix…",
+   "active",
+   [
+    "active",
+    "passive"
+   ],
+   "Attention : <i>être</i> + participe n’est pas toujours un passif. C’est une <b>voix passive</b> si on peut retrouver la phrase active (<i>Les enfants mangent le gâteau</i>). <i>Ils sont partis</i> est le passé composé actif d’un verbe qui se conjugue avec <i>être</i>."
   ]
  ],
  "ceint:grammaire-5-blanche": [
@@ -76661,6 +76967,106 @@ Object.assign(window.CARTES_FC, {
     "quatre"
    ],
    "Il y a <b>trois types</b> de phrases : déclarative, interrogative, impérative. L’exclamation est une <b>forme</b> qui peut s’ajouter à chacun."
+  ],
+  [
+   "Quel est le type de cette phrase ?<br>Range ta chambre.",
+   "Impérative",
+   [
+    "Déclarative",
+    "Interrogative",
+    "Impérative"
+   ],
+   "Il y a <b>trois types</b> de phrases : <b>déclarative</b> (elle donne une information), <b>interrogative</b> (elle pose une question), <b>impérative</b> (elle donne un ordre ou un conseil). L’exclamation est une <b>forme</b> : <i>Quelle belle journée !</i> est une phrase déclarative de forme exclamative."
+  ],
+  [
+   "Quel est le type de cette phrase ?<br>Le soleil se couche.",
+   "Déclarative",
+   [
+    "Déclarative",
+    "Interrogative",
+    "Impérative"
+   ],
+   "Il y a <b>trois types</b> de phrases : <b>déclarative</b> (elle donne une information), <b>interrogative</b> (elle pose une question), <b>impérative</b> (elle donne un ordre ou un conseil). L’exclamation est une <b>forme</b> : <i>Quelle belle journée !</i> est une phrase déclarative de forme exclamative."
+  ],
+  [
+   "Quel est le type de cette phrase ?<br>As-tu fini ?",
+   "Interrogative",
+   [
+    "Déclarative",
+    "Interrogative",
+    "Impérative"
+   ],
+   "Il y a <b>trois types</b> de phrases : <b>déclarative</b> (elle donne une information), <b>interrogative</b> (elle pose une question), <b>impérative</b> (elle donne un ordre ou un conseil). L’exclamation est une <b>forme</b> : <i>Quelle belle journée !</i> est une phrase déclarative de forme exclamative."
+  ],
+  [
+   "Quel est le type de cette phrase ?<br>Quelle belle journée !",
+   "Déclarative",
+   [
+    "Déclarative",
+    "Interrogative",
+    "Impérative"
+   ],
+   "Il y a <b>trois types</b> de phrases : <b>déclarative</b> (elle donne une information), <b>interrogative</b> (elle pose une question), <b>impérative</b> (elle donne un ordre ou un conseil). L’exclamation est une <b>forme</b> : <i>Quelle belle journée !</i> est une phrase déclarative de forme exclamative."
+  ],
+  [
+   "Quel est le type de cette phrase ?<br>Venez vite !",
+   "Impérative",
+   [
+    "Déclarative",
+    "Interrogative",
+    "Impérative"
+   ],
+   "Il y a <b>trois types</b> de phrases : <b>déclarative</b> (elle donne une information), <b>interrogative</b> (elle pose une question), <b>impérative</b> (elle donne un ordre ou un conseil). L’exclamation est une <b>forme</b> : <i>Quelle belle journée !</i> est une phrase déclarative de forme exclamative."
+  ],
+  [
+   "Quel est le type de cette phrase ?<br>Où se trouve la gare ?",
+   "Interrogative",
+   [
+    "Déclarative",
+    "Interrogative",
+    "Impérative"
+   ],
+   "Il y a <b>trois types</b> de phrases : <b>déclarative</b> (elle donne une information), <b>interrogative</b> (elle pose une question), <b>impérative</b> (elle donne un ordre ou un conseil). L’exclamation est une <b>forme</b> : <i>Quelle belle journée !</i> est une phrase déclarative de forme exclamative."
+  ],
+  [
+   "Quel est le type de cette phrase ?<br>Il fait froid ce matin.",
+   "Déclarative",
+   [
+    "Déclarative",
+    "Interrogative",
+    "Impérative"
+   ],
+   "Il y a <b>trois types</b> de phrases : <b>déclarative</b> (elle donne une information), <b>interrogative</b> (elle pose une question), <b>impérative</b> (elle donne un ordre ou un conseil). L’exclamation est une <b>forme</b> : <i>Quelle belle journée !</i> est une phrase déclarative de forme exclamative."
+  ],
+  [
+   "Quel est le type de cette phrase ?<br>Ne cours pas dans le couloir.",
+   "Impérative",
+   [
+    "Déclarative",
+    "Interrogative",
+    "Impérative"
+   ],
+   "Il y a <b>trois types</b> de phrases : <b>déclarative</b> (elle donne une information), <b>interrogative</b> (elle pose une question), <b>impérative</b> (elle donne un ordre ou un conseil). L’exclamation est une <b>forme</b> : <i>Quelle belle journée !</i> est une phrase déclarative de forme exclamative."
+  ],
+  [
+   "Quel est le type de cette phrase ?<br>Est-ce que tu viens ?",
+   "Interrogative",
+   [
+    "Déclarative",
+    "Interrogative",
+    "Impérative"
+   ],
+   "Il y a <b>trois types</b> de phrases : <b>déclarative</b> (elle donne une information), <b>interrogative</b> (elle pose une question), <b>impérative</b> (elle donne un ordre ou un conseil). L’exclamation est une <b>forme</b> : <i>Quelle belle journée !</i> est une phrase déclarative de forme exclamative."
+  ],
+  [
+   "Quel est le type de cette phrase ?<br>Comme il est grand !",
+   "Déclarative",
+   [
+    "Déclarative",
+    "Interrogative",
+    "Impérative"
+   ],
+   "Il y a <b>trois types</b> de phrases : <b>déclarative</b> (elle donne une information), <b>interrogative</b> (elle pose une question), <b>impérative</b> (elle donne un ordre ou un conseil). L’exclamation est une <b>forme</b> : <i>Quelle belle journée !</i> est une phrase déclarative de forme exclamative."
   ]
  ],
  "ceint:grammaire-6-jaune": [
@@ -77885,6 +78291,60 @@ Object.assign(window.CARTES_FC, {
     "d’avantages"
    ],
    "On parle d’un <b>avantage</b> (un atout) : <i>de</i> + <i>avantage</i>."
+  ],
+  [
+   "Choisis la bonne forme.<br><i>Tu devrais lire <b>……</b> pour progresser.</i>",
+   "davantage",
+   [
+    "davantage",
+    "d’avantage"
+   ],
+   "<b><i>Davantage</i></b> (en un mot) veut dire « plus ». <b><i>D’avantage(s)</i></b> = <i>de</i> + nom <i>avantage</i> : on peut dire « d’atout(s) »."
+  ],
+  [
+   "Choisis la bonne forme.<br><i>Ce nouveau forfait ne présente pas <b>……</b> par rapport à l’ancien.</i>",
+   "d’avantage",
+   [
+    "davantage",
+    "d’avantage"
+   ],
+   "<b><i>Davantage</i></b> (en un mot) veut dire « plus ». <b><i>D’avantage(s)</i></b> = <i>de</i> + nom <i>avantage</i> : on peut dire « d’atout(s) »."
+  ],
+  [
+   "Choisis la bonne forme.<br><i>Mange <b>……</b> de légumes.</i>",
+   "davantage",
+   [
+    "davantage",
+    "d’avantage"
+   ],
+   "<b><i>Davantage</i></b> (en un mot) veut dire « plus ». <b><i>D’avantage(s)</i></b> = <i>de</i> + nom <i>avantage</i> : on peut dire « d’atout(s) »."
+  ],
+  [
+   "Choisis la bonne forme.<br><i>Cette solution n’a pas <b>……</b> sur l’autre.</i>",
+   "d’avantage",
+   [
+    "davantage",
+    "d’avantage"
+   ],
+   "<b><i>Davantage</i></b> (en un mot) veut dire « plus ». <b><i>D’avantage(s)</i></b> = <i>de</i> + nom <i>avantage</i> : on peut dire « d’atout(s) »."
+  ],
+  [
+   "Choisis la bonne forme.<br><i>Je voudrais en savoir <b>……</b>.</i>",
+   "davantage",
+   [
+    "davantage",
+    "d’avantage"
+   ],
+   "<b><i>Davantage</i></b> (en un mot) veut dire « plus ». <b><i>D’avantage(s)</i></b> = <i>de</i> + nom <i>avantage</i> : on peut dire « d’atout(s) »."
+  ],
+  [
+   "Choisis la bonne forme.<br><i>Il faut <b>……</b> de temps pour finir.</i>",
+   "davantage",
+   [
+    "davantage",
+    "d’avantage"
+   ],
+   "<b><i>Davantage</i></b> (en un mot) veut dire « plus ». <b><i>D’avantage(s)</i></b> = <i>de</i> + nom <i>avantage</i> : on peut dire « d’atout(s) »."
   ]
  ],
  "ceint:homophones-3-jaune": [
@@ -82804,6 +83264,96 @@ Object.assign(window.CARTES_FC, {
     "s’y"
    ],
    "<b><i>s’y</i></b> = <i>se</i> + <i>y</i> : on peut dire <i>je m’y</i>."
+  ],
+  [
+   "Décompose ou remplace dans ta tête, puis choisis.<br><i>Nous ___ allons plus.</i>",
+   "n’y",
+   [
+    "n’y",
+    "ni"
+   ],
+   "<b><i>n’y</i></b> = <i>ne</i> + <i>y</i> : on peut le remplacer par <i>n’… pas là</i> (ou « à cela »). <b><i>ni</i></b> relie deux éléments niés : <i>ni… ni…</i> (« et pas »)."
+  ],
+  [
+   "Décompose ou remplace dans ta tête, puis choisis.<br><i>Il ne mange ___ viande ___ poisson.</i>",
+   "ni / ni",
+   [
+    "ni / ni",
+    "n’y / n’y"
+   ],
+   "<b><i>n’y</i></b> = <i>ne</i> + <i>y</i> : on peut le remplacer par <i>n’… pas là</i> (ou « à cela »). <b><i>ni</i></b> relie deux éléments niés : <i>ni… ni…</i> (« et pas »)."
+  ],
+  [
+   "Décompose ou remplace dans ta tête, puis choisis.<br><i>Tu ___ penses jamais.</i>",
+   "n’y",
+   [
+    "n’y",
+    "ni"
+   ],
+   "<b><i>n’y</i></b> = <i>ne</i> + <i>y</i> : on peut le remplacer par <i>n’… pas là</i> (ou « à cela »). <b><i>ni</i></b> relie deux éléments niés : <i>ni… ni…</i> (« et pas »)."
+  ],
+  [
+   "Décompose ou remplace dans ta tête, puis choisis.<br><i>Elle ___ croit pas.</i>",
+   "n’y",
+   [
+    "n’y",
+    "ni"
+   ],
+   "<b><i>n’y</i></b> = <i>ne</i> + <i>y</i> : on peut le remplacer par <i>n’… pas là</i> (ou « à cela »). <b><i>ni</i></b> relie deux éléments niés : <i>ni… ni…</i> (« et pas »)."
+  ],
+  [
+   "Décompose ou remplace dans ta tête, puis choisis.<br><i>Je n’aime ___ le froid ___ la pluie.</i>",
+   "ni / ni",
+   [
+    "ni / ni",
+    "n’y / n’y"
+   ],
+   "<b><i>n’y</i></b> = <i>ne</i> + <i>y</i> : on peut le remplacer par <i>n’… pas là</i> (ou « à cela »). <b><i>ni</i></b> relie deux éléments niés : <i>ni… ni…</i> (« et pas »)."
+  ],
+  [
+   "Décompose ou remplace dans ta tête, puis choisis.<br><i>Ils ___ sont pas retournés.</i>",
+   "n’y",
+   [
+    "n’y",
+    "ni"
+   ],
+   "<b><i>n’y</i></b> = <i>ne</i> + <i>y</i> : on peut le remplacer par <i>n’… pas là</i> (ou « à cela »). <b><i>ni</i></b> relie deux éléments niés : <i>ni… ni…</i> (« et pas »)."
+  ],
+  [
+   "Décompose ou remplace dans ta tête, puis choisis.<br><i>Ce n’est ___ ici ___ ailleurs.</i>",
+   "ni / ni",
+   [
+    "ni / ni",
+    "n’y / n’y"
+   ],
+   "<b><i>n’y</i></b> = <i>ne</i> + <i>y</i> : on peut le remplacer par <i>n’… pas là</i> (ou « à cela »). <b><i>ni</i></b> relie deux éléments niés : <i>ni… ni…</i> (« et pas »)."
+  ],
+  [
+   "Décompose ou remplace dans ta tête, puis choisis.<br><i>Mon chat ___ touche pas.</i>",
+   "n’y",
+   [
+    "n’y",
+    "ni"
+   ],
+   "<b><i>n’y</i></b> = <i>ne</i> + <i>y</i> : on peut le remplacer par <i>n’… pas là</i> (ou « à cela »). <b><i>ni</i></b> relie deux éléments niés : <i>ni… ni…</i> (« et pas »)."
+  ],
+  [
+   "Décompose ou remplace dans ta tête, puis choisis.<br><i>Sans toi ___ moi, rien n’avance.</i>",
+   "ni",
+   [
+    "ni",
+    "n’y"
+   ],
+   "<b><i>n’y</i></b> = <i>ne</i> + <i>y</i> : on peut le remplacer par <i>n’… pas là</i> (ou « à cela »). <b><i>ni</i></b> relie deux éléments niés : <i>ni… ni…</i> (« et pas »)."
+  ],
+  [
+   "Décompose ou remplace dans ta tête, puis choisis.<br><i>Vous ___ pouvez rien.</i>",
+   "n’y",
+   [
+    "n’y",
+    "ni"
+   ],
+   "<b><i>n’y</i></b> = <i>ne</i> + <i>y</i> : on peut le remplacer par <i>n’… pas là</i> (ou « à cela »). <b><i>ni</i></b> relie deux éléments niés : <i>ni… ni…</i> (« et pas »)."
   ]
  ],
  "ceint:homophones-5-orange": [
@@ -83006,6 +83556,126 @@ Object.assign(window.CARTES_FC, {
     "là"
    ],
    "Il indique le <b>lieu</b> : on peut dire <i>ici</i>, <i>là</i> avec accent."
+  ],
+  [
+   "Sa trousse, il <b>……</b> oubliée.",
+   "l’a",
+   [
+    "la",
+    "là",
+    "l’a"
+   ],
+   "On peut dire <i>l’avait</i> : <b><i>l’a</i></b> = pronom <i>l’</i> + verbe <i>avoir</i>."
+  ],
+  [
+   "Pose tes affaires <b>……</b>, sur la chaise.",
+   "là",
+   [
+    "la",
+    "là",
+    "l’a"
+   ],
+   "On peut dire <i>ici</i> : <b><i>là</i></b> indique le lieu, avec accent."
+  ],
+  [
+   "Ferme <b>……</b> porte.",
+   "la",
+   [
+    "la",
+    "là",
+    "l’a"
+   ],
+   "On peut remplacer par <i>le</i> ou <i>une</i> : <b><i>la</i></b> est un déterminant ou un pronom."
+  ],
+  [
+   "Ce dessin, Léo <b>……</b> fait seul.",
+   "l’a",
+   [
+    "la",
+    "là",
+    "l’a"
+   ],
+   "On peut dire <i>l’avait</i> : <b><i>l’a</i></b> = pronom <i>l’</i> + verbe <i>avoir</i>."
+  ],
+  [
+   "Je <b>……</b> vois tous les jours.",
+   "la",
+   [
+    "la",
+    "là",
+    "l’a"
+   ],
+   "On peut remplacer par <i>le</i> ou <i>une</i> : <b><i>la</i></b> est un déterminant ou un pronom."
+  ],
+  [
+   "Le chat est <b>……</b>, sous la table.",
+   "là",
+   [
+    "la",
+    "là",
+    "l’a"
+   ],
+   "On peut dire <i>ici</i> : <b><i>là</i></b> indique le lieu, avec accent."
+  ],
+  [
+   "Sa lettre, Nina <b>……</b> envoyée hier.",
+   "l’a",
+   [
+    "la",
+    "là",
+    "l’a"
+   ],
+   "On peut dire <i>l’avait</i> : <b><i>l’a</i></b> = pronom <i>l’</i> + verbe <i>avoir</i>."
+  ],
+  [
+   "Prends <b>……</b> clé.",
+   "la",
+   [
+    "la",
+    "là",
+    "l’a"
+   ],
+   "On peut remplacer par <i>le</i> ou <i>une</i> : <b><i>la</i></b> est un déterminant ou un pronom."
+  ],
+  [
+   "C’est <b>……</b> que j’habite.",
+   "là",
+   [
+    "la",
+    "là",
+    "l’a"
+   ],
+   "On peut dire <i>ici</i> : <b><i>là</i></b> indique le lieu, avec accent."
+  ],
+  [
+   "Ce gâteau, papa <b>……</b> préparé.",
+   "l’a",
+   [
+    "la",
+    "là",
+    "l’a"
+   ],
+   "On peut dire <i>l’avait</i> : <b><i>l’a</i></b> = pronom <i>l’</i> + verbe <i>avoir</i>."
+  ],
+  [
+   "Cette chanson, je <b>……</b> connais.",
+   "la",
+   [
+    "la",
+    "là",
+    "l’a"
+   ],
+   "On peut remplacer par <i>le</i> ou <i>une</i> : <b><i>la</i></b> est un déterminant ou un pronom."
+  ],
+  [
+   "Viens par <b>……</b> !",
+   "là",
+   [
+    "la",
+    "là",
+    "l’a"
+   ],
+   "On peut dire <i>ici</i> : <b><i>là</i></b> indique le lieu, avec accent."
   ]
  ],
  "ceint:homophones-5-verte": [
@@ -85028,6 +85698,105 @@ Object.assign(window.CARTES_FC, {
     "on n’"
    ],
    "On peut dire <b><i>avaient</i></b> : c’est le verbe <i>avoir</i>, <i>ont</i>."
+  ],
+  [
+   "Mes cousins <b>……</b> un chien.",
+   "ont",
+   [
+    "on",
+    "ont"
+   ],
+   "On peut dire <i>avaient</i> : <b><i>ont</i></b> est le verbe <i>avoir</i>."
+  ],
+  [
+   "<b>……</b> part en vacances demain.",
+   "On",
+   [
+    "On",
+    "Ont"
+   ],
+   "On peut remplacer par <i>il</i> : <b><i>on</i></b> est un pronom sujet."
+  ],
+  [
+   "Les élèves <b>……</b> fini leur travail.",
+   "ont",
+   [
+    "on",
+    "ont"
+   ],
+   "On peut dire <i>avaient</i> : <b><i>ont</i></b> est le verbe <i>avoir</i>."
+  ],
+  [
+   "Le dimanche, <b>……</b> mange chez mamie.",
+   "on",
+   [
+    "on",
+    "ont"
+   ],
+   "On peut remplacer par <i>il</i> : <b><i>on</i></b> est un pronom sujet."
+  ],
+  [
+   "Ils <b>……</b> peur du noir.",
+   "ont",
+   [
+    "on",
+    "ont"
+   ],
+   "On peut dire <i>avaient</i> : <b><i>ont</i></b> est le verbe <i>avoir</i>."
+  ],
+  [
+   "Mes parents <b>……</b> acheté une voiture.",
+   "ont",
+   [
+    "on",
+    "ont"
+   ],
+   "On peut dire <i>avaient</i> : <b><i>ont</i></b> est le verbe <i>avoir</i>."
+  ],
+  [
+   "Demain, <b>……</b> jouera au foot.",
+   "on",
+   [
+    "on",
+    "ont"
+   ],
+   "On peut remplacer par <i>il</i> : <b><i>on</i></b> est un pronom sujet."
+  ],
+  [
+   "Les chats <b>……</b> dormi toute la journée.",
+   "ont",
+   [
+    "on",
+    "ont"
+   ],
+   "On peut dire <i>avaient</i> : <b><i>ont</i></b> est le verbe <i>avoir</i>."
+  ],
+  [
+   "Ici, <b>……</b> parle français.",
+   "on",
+   [
+    "on",
+    "ont"
+   ],
+   "On peut remplacer par <i>il</i> : <b><i>on</i></b> est un pronom sujet."
+  ],
+  [
+   "Elles <b>……</b> gagné le match.",
+   "ont",
+   [
+    "on",
+    "ont"
+   ],
+   "On peut dire <i>avaient</i> : <b><i>ont</i></b> est le verbe <i>avoir</i>."
+  ],
+  [
+   "Qu’est-ce qu’<b>……</b> mange ce soir ?",
+   "on",
+   [
+    "on",
+    "ont"
+   ],
+   "On peut remplacer par <i>il</i> : <b><i>on</i></b> est un pronom sujet."
   ]
  ],
  "ceint:orthographe-3-blanche": [
@@ -87429,6 +88198,106 @@ Object.assign(window.CARTES_FC, {
     "violamment"
    ],
    "<i>-ant</i> → <b>-amment</b> ; <i>-ent</i> → <b>-emment</b>. Les deux se prononcent [amɑ̃]."
+  ],
+  [
+   "Choisis la bonne réponse.<br>Adverbe dérivé de <i>patient</i> :",
+   "patiemment",
+   [
+    "patiemment",
+    "patiament",
+    "patientement"
+   ],
+   "On forme l’adverbe sur le <b>féminin</b> de l’adjectif + <i>-ment</i> (<i>douce → doucement</i>). Adjectif en <i>-ant</i> → <b>-amment</b> ; en <i>-ent</i> → <b>-emment</b> (prononcé « amment »). Après une voyelle, on part du masculin (<i>vrai → vraiment</i>). À retenir : <i>gentiment, précisément</i>."
+  ],
+  [
+   "Choisis la bonne réponse.<br>Adverbe dérivé de <i>élégant</i> :",
+   "élégamment",
+   [
+    "élégamment",
+    "élégemment",
+    "élégantement"
+   ],
+   "On forme l’adverbe sur le <b>féminin</b> de l’adjectif + <i>-ment</i> (<i>douce → doucement</i>). Adjectif en <i>-ant</i> → <b>-amment</b> ; en <i>-ent</i> → <b>-emment</b> (prononcé « amment »). Après une voyelle, on part du masculin (<i>vrai → vraiment</i>). À retenir : <i>gentiment, précisément</i>."
+  ],
+  [
+   "Choisis la bonne réponse.<br>Adverbe dérivé de <i>vrai</i> :",
+   "vraiment",
+   [
+    "vraiment",
+    "vraiement",
+    "vrayment"
+   ],
+   "On forme l’adverbe sur le <b>féminin</b> de l’adjectif + <i>-ment</i> (<i>douce → doucement</i>). Adjectif en <i>-ant</i> → <b>-amment</b> ; en <i>-ent</i> → <b>-emment</b> (prononcé « amment »). Après une voyelle, on part du masculin (<i>vrai → vraiment</i>). À retenir : <i>gentiment, précisément</i>."
+  ],
+  [
+   "Choisis la bonne réponse.<br>Adverbe dérivé de <i>joli</i> :",
+   "joliment",
+   [
+    "joliment",
+    "joliement",
+    "jolimment"
+   ],
+   "On forme l’adverbe sur le <b>féminin</b> de l’adjectif + <i>-ment</i> (<i>douce → doucement</i>). Adjectif en <i>-ant</i> → <b>-amment</b> ; en <i>-ent</i> → <b>-emment</b> (prononcé « amment »). Après une voyelle, on part du masculin (<i>vrai → vraiment</i>). À retenir : <i>gentiment, précisément</i>."
+  ],
+  [
+   "Choisis la bonne réponse.<br>Adverbe dérivé de <i>doux</i> :",
+   "doucement",
+   [
+    "doucement",
+    "douxment",
+    "doussement"
+   ],
+   "On forme l’adverbe sur le <b>féminin</b> de l’adjectif + <i>-ment</i> (<i>douce → doucement</i>). Adjectif en <i>-ant</i> → <b>-amment</b> ; en <i>-ent</i> → <b>-emment</b> (prononcé « amment »). Après une voyelle, on part du masculin (<i>vrai → vraiment</i>). À retenir : <i>gentiment, précisément</i>."
+  ],
+  [
+   "Choisis la bonne réponse.<br>Adverbe dérivé de <i>évident</i> :",
+   "évidemment",
+   [
+    "évidemment",
+    "évidamment",
+    "évidentement"
+   ],
+   "On forme l’adverbe sur le <b>féminin</b> de l’adjectif + <i>-ment</i> (<i>douce → doucement</i>). Adjectif en <i>-ant</i> → <b>-amment</b> ; en <i>-ent</i> → <b>-emment</b> (prononcé « amment »). Après une voyelle, on part du masculin (<i>vrai → vraiment</i>). À retenir : <i>gentiment, précisément</i>."
+  ],
+  [
+   "Choisis la bonne réponse.<br>Adverbe dérivé de <i>courant</i> :",
+   "couramment",
+   [
+    "couramment",
+    "couremment",
+    "courantement"
+   ],
+   "On forme l’adverbe sur le <b>féminin</b> de l’adjectif + <i>-ment</i> (<i>douce → doucement</i>). Adjectif en <i>-ant</i> → <b>-amment</b> ; en <i>-ent</i> → <b>-emment</b> (prononcé « amment »). Après une voyelle, on part du masculin (<i>vrai → vraiment</i>). À retenir : <i>gentiment, précisément</i>."
+  ],
+  [
+   "Choisis la bonne réponse.<br>Adverbe dérivé de <i>gentil</i> :",
+   "gentiment",
+   [
+    "gentiment",
+    "gentillement",
+    "gentilment"
+   ],
+   "On forme l’adverbe sur le <b>féminin</b> de l’adjectif + <i>-ment</i> (<i>douce → doucement</i>). Adjectif en <i>-ant</i> → <b>-amment</b> ; en <i>-ent</i> → <b>-emment</b> (prononcé « amment »). Après une voyelle, on part du masculin (<i>vrai → vraiment</i>). À retenir : <i>gentiment, précisément</i>."
+  ],
+  [
+   "Choisis la bonne réponse.<br>Adverbe dérivé de <i>précis</i> :",
+   "précisément",
+   [
+    "précisément",
+    "précisement",
+    "précissément"
+   ],
+   "On forme l’adverbe sur le <b>féminin</b> de l’adjectif + <i>-ment</i> (<i>douce → doucement</i>). Adjectif en <i>-ant</i> → <b>-amment</b> ; en <i>-ent</i> → <b>-emment</b> (prononcé « amment »). Après une voyelle, on part du masculin (<i>vrai → vraiment</i>). À retenir : <i>gentiment, précisément</i>."
+  ],
+  [
+   "Choisis la bonne réponse.<br>Adverbe dérivé de <i>lent</i> :",
+   "lentement",
+   [
+    "lentement",
+    "lemment",
+    "lentment"
+   ],
+   "On forme l’adverbe sur le <b>féminin</b> de l’adjectif + <i>-ment</i> (<i>douce → doucement</i>). Adjectif en <i>-ant</i> → <b>-amment</b> ; en <i>-ent</i> → <b>-emment</b> (prononcé « amment »). Après une voyelle, on part du masculin (<i>vrai → vraiment</i>). À retenir : <i>gentiment, précisément</i>."
   ]
  ],
  "ceint:orthographe-4-verte": [
@@ -87625,6 +88494,96 @@ Object.assign(window.CARTES_FC, {
     "milles-quatre-vingts"
    ],
    "<i>mille</i> invariable ; <i>vingts</i> multiplié <b>en fin de nombre</b>."
+  ],
+  [
+   "Il y a <b>……</b> élèves dans le collège. (400)",
+   "quatre-cents",
+   [
+    "quatre-cents",
+    "quatre-cent"
+   ],
+   "<b><i>Vingt</i></b> et <b><i>cent</i></b> prennent un <i>s</i> quand ils sont <b>multipliés</b> et <b>terminent</b> le nombre (<i>quatre-vingts, trois-cents</i>), mais pas s’ils sont suivis d’un autre nombre (<i>trois-cent-deux</i>). <b><i>Mille</i></b> est toujours invariable. Avec les rectifications de 1990, tous les éléments sont reliés par des traits d’union."
+  ],
+  [
+   "Ce livre a <b>……</b> pages. (320)",
+   "trois-cent-vingt",
+   [
+    "trois-cent-vingt",
+    "trois-cents-vingt"
+   ],
+   "<b><i>Vingt</i></b> et <b><i>cent</i></b> prennent un <i>s</i> quand ils sont <b>multipliés</b> et <b>terminent</b> le nombre (<i>quatre-vingts, trois-cents</i>), mais pas s’ils sont suivis d’un autre nombre (<i>trois-cent-deux</i>). <b><i>Mille</i></b> est toujours invariable. Avec les rectifications de 1990, tous les éléments sont reliés par des traits d’union."
+  ],
+  [
+   "Mon grand-père a <b>……</b> ans. (80)",
+   "quatre-vingts",
+   [
+    "quatre-vingts",
+    "quatre-vingt"
+   ],
+   "<b><i>Vingt</i></b> et <b><i>cent</i></b> prennent un <i>s</i> quand ils sont <b>multipliés</b> et <b>terminent</b> le nombre (<i>quatre-vingts, trois-cents</i>), mais pas s’ils sont suivis d’un autre nombre (<i>trois-cent-deux</i>). <b><i>Mille</i></b> est toujours invariable. Avec les rectifications de 1990, tous les éléments sont reliés par des traits d’union."
+  ],
+  [
+   "La salle compte <b>……</b> places. (85)",
+   "quatre-vingt-cinq",
+   [
+    "quatre-vingt-cinq",
+    "quatre-vingts-cinq"
+   ],
+   "<b><i>Vingt</i></b> et <b><i>cent</i></b> prennent un <i>s</i> quand ils sont <b>multipliés</b> et <b>terminent</b> le nombre (<i>quatre-vingts, trois-cents</i>), mais pas s’ils sont suivis d’un autre nombre (<i>trois-cent-deux</i>). <b><i>Mille</i></b> est toujours invariable. Avec les rectifications de 1990, tous les éléments sont reliés par des traits d’union."
+  ],
+  [
+   "Le village compte <b>……</b> habitants. (1200)",
+   "mille-deux-cents",
+   [
+    "mille-deux-cents",
+    "milles-deux-cents"
+   ],
+   "<b><i>Vingt</i></b> et <b><i>cent</i></b> prennent un <i>s</i> quand ils sont <b>multipliés</b> et <b>terminent</b> le nombre (<i>quatre-vingts, trois-cents</i>), mais pas s’ils sont suivis d’un autre nombre (<i>trois-cent-deux</i>). <b><i>Mille</i></b> est toujours invariable. Avec les rectifications de 1990, tous les éléments sont reliés par des traits d’union."
+  ],
+  [
+   "Ils ont couru <b>……</b> mètres. (3000)",
+   "trois-mille",
+   [
+    "trois-mille",
+    "trois-milles"
+   ],
+   "<b><i>Vingt</i></b> et <b><i>cent</i></b> prennent un <i>s</i> quand ils sont <b>multipliés</b> et <b>terminent</b> le nombre (<i>quatre-vingts, trois-cents</i>), mais pas s’ils sont suivis d’un autre nombre (<i>trois-cent-deux</i>). <b><i>Mille</i></b> est toujours invariable. Avec les rectifications de 1990, tous les éléments sont reliés par des traits d’union."
+  ],
+  [
+   "Il a gagné <b>……</b> euros. (200)",
+   "deux-cents",
+   [
+    "deux-cents",
+    "deux-cent"
+   ],
+   "<b><i>Vingt</i></b> et <b><i>cent</i></b> prennent un <i>s</i> quand ils sont <b>multipliés</b> et <b>terminent</b> le nombre (<i>quatre-vingts, trois-cents</i>), mais pas s’ils sont suivis d’un autre nombre (<i>trois-cent-deux</i>). <b><i>Mille</i></b> est toujours invariable. Avec les rectifications de 1990, tous les éléments sont reliés par des traits d’union."
+  ],
+  [
+   "La ville a <b>……</b> habitants. (2500)",
+   "deux-mille-cinq-cents",
+   [
+    "deux-mille-cinq-cents",
+    "deux-milles-cinq-cents"
+   ],
+   "<b><i>Vingt</i></b> et <b><i>cent</i></b> prennent un <i>s</i> quand ils sont <b>multipliés</b> et <b>terminent</b> le nombre (<i>quatre-vingts, trois-cents</i>), mais pas s’ils sont suivis d’un autre nombre (<i>trois-cent-deux</i>). <b><i>Mille</i></b> est toujours invariable. Avec les rectifications de 1990, tous les éléments sont reliés par des traits d’union."
+  ],
+  [
+   "Le colis pèse <b>……</b> grammes. (180)",
+   "cent-quatre-vingts",
+   [
+    "cent-quatre-vingts",
+    "cents-quatre-vingts"
+   ],
+   "<b><i>Vingt</i></b> et <b><i>cent</i></b> prennent un <i>s</i> quand ils sont <b>multipliés</b> et <b>terminent</b> le nombre (<i>quatre-vingts, trois-cents</i>), mais pas s’ils sont suivis d’un autre nombre (<i>trois-cent-deux</i>). <b><i>Mille</i></b> est toujours invariable. Avec les rectifications de 1990, tous les éléments sont reliés par des traits d’union."
+  ],
+  [
+   "Il y avait <b>……</b> spectateurs. (600)",
+   "six-cents",
+   [
+    "six-cents",
+    "six-cent"
+   ],
+   "<b><i>Vingt</i></b> et <b><i>cent</i></b> prennent un <i>s</i> quand ils sont <b>multipliés</b> et <b>terminent</b> le nombre (<i>quatre-vingts, trois-cents</i>), mais pas s’ils sont suivis d’un autre nombre (<i>trois-cent-deux</i>). <b><i>Mille</i></b> est toujours invariable. Avec les rectifications de 1990, tous les éléments sont reliés par des traits d’union."
   ]
  ],
  "ceint:orthographe-5-blanche": [
@@ -94436,6 +95395,106 @@ Object.assign(window.CARTES_FC, {
     "l’anglais"
    ],
    "Les emprunts viennent souvent d’un même domaine : cuisine, musique, sciences, sport…"
+  ],
+  [
+   "Aide-toi des racines.<br><i>télescope</i> (<i>télé</i> + <i>scope</i>) signifie…",
+   "qui sert à voir loin",
+   [
+    "qui sert à voir loin",
+    "qui sert à entendre",
+    "qui sert à écrire"
+   ],
+   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+  ],
+  [
+   "Aide-toi des racines.<br><i>microbe</i> (<i>micro</i> + <i>bios</i>) signifie…",
+   "un être vivant très petit",
+   [
+    "un être vivant très petit",
+    "une grande plante",
+    "un outil de mesure"
+   ],
+   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+  ],
+  [
+   "Aide-toi des racines.<br><i>hydrophobe</i> (<i>hydro</i> + <i>phobe</i>) signifie…",
+   "qui craint l’eau",
+   [
+    "qui craint l’eau",
+    "qui aime l’eau",
+    "qui vit dans l’eau"
+   ],
+   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+  ],
+  [
+   "Aide-toi des racines.<br><i>anthropophage</i> (<i>anthropo</i> + <i>phage</i>) signifie…",
+   "qui mange des humains",
+   [
+    "qui mange des humains",
+    "qui aime les humains",
+    "qui étudie les humains"
+   ],
+   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+  ],
+  [
+   "Aide-toi des racines.<br><i>biographie</i> (<i>bio</i> + <i>graphie</i>) signifie…",
+   "le récit d’une vie",
+   [
+    "le récit d’une vie",
+    "l’étude des plantes",
+    "un dessin de la Terre"
+   ],
+   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+  ],
+  [
+   "Aide-toi des racines.<br><i>polygone</i> (<i>poly</i> + <i>gone</i>) signifie…",
+   "une figure à plusieurs angles",
+   [
+    "une figure à plusieurs angles",
+    "une figure ronde",
+    "une ligne droite"
+   ],
+   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+  ],
+  [
+   "Aide-toi des racines.<br><i>xénophobe</i> (<i>xéno</i> + <i>phobe</i>) signifie…",
+   "qui rejette les étrangers",
+   [
+    "qui rejette les étrangers",
+    "qui aime voyager",
+    "qui parle plusieurs langues"
+   ],
+   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+  ],
+  [
+   "Aide-toi des racines.<br><i>chronologie</i> (<i>chrono</i> + <i>logie</i>) signifie…",
+   "l’ordre des évènements dans le temps",
+   [
+    "l’ordre des évènements dans le temps",
+    "l’étude des montres",
+    "la vitesse d’un coureur"
+   ],
+   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+  ],
+  [
+   "Aide-toi des racines.<br><i>téléphone</i> (<i>télé</i> + <i>phone</i>) signifie…",
+   "qui transporte la voix au loin",
+   [
+    "qui transporte la voix au loin",
+    "qui montre des images",
+    "qui écrit à distance"
+   ],
+   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+  ],
+  [
+   "Aide-toi des racines.<br><i>autographe</i> (<i>auto</i> + <i>graphe</i>) signifie…",
+   "écrit de sa propre main",
+   [
+    "écrit de sa propre main",
+    "écrit par une machine",
+    "écrit en voiture"
+   ],
+   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
   ]
  ],
  "ceint:vocabulaire-5-jaune": [
