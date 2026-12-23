@@ -1728,7 +1728,7 @@ ${ajout ? formCtrl() : ''}${tableau(L)}</section>
 <table class="rp-tab"><thead><tr><th>Ce que je vérifie</th>${C.map(c => `<th>${esc(c.nom)}<small>${jour(c.date)}</small></th>`).join('')}${'<th class="rp-vide">Contrôle<small>le … / … / …</small></th>'.repeat(vides)}</tr></thead>
 <tbody>${L.map(it => `<tr><td>${it.lib}</td>${C.map(c => `<td class="rp-c">${marque((r.res[it.id] || {})[c.id])}</td>`).join('')}${'<td></td>'.repeat(vides)}</tr>`).join('')}</tbody></table>
 <p class="rp-leg">${[1, 2, 3].map(v => `${marque(v)} ${ETATS[v][1].toLowerCase()}`).join(' · ')}</p></div>
-<p class="rp-pied">Laboratoire de la langue · M. Lesage, enseignant de français</p>`;
+<p class="rp-pied">Laboratoire de la langue · M. Lesage</p>`;
     document.body.appendChild(z);
     /* tenir en deux pages : la liste sur la première (273 mm utiles), sinon texte resserré, puis sans les exemples */
     z.style.cssText = 'display:block;position:absolute;left:-9999px;top:0';

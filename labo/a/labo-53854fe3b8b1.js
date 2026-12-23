@@ -109313,10 +109313,10 @@ const LABO = (function () {
     const g = s.gamme, tx = m.texte;
     const gamme = opt.gamme && g ? S('Gamme d’écriture', `${tx ? `<div class="cadre texte"><p class="lab">${fmt(tx.titre)}</p>${fmt(tx.html)}<p class="src">${fmt(tx.source)}</p></div>` : ''}${X(Object.assign({ kind: 'explique', libre: true, titre: g.titre || 'J’écris' }, { items: [Object.assign({}, g)] }), 'gamme').replace('<div class="lignes">' + '<span></span>'.repeat(3), '<div class="lignes">' + '<span></span>'.repeat(8))}`) : '';
     const fiche = `<article class="fiche m-${d[1]}">
-      <header><p class="sur"><span>Laboratoire de la langue · ${esc(p.titre)} · ${esc(d[0])}</span><span class="auteur">M. Lesage, enseignant de français</span></p><h2>${fmt(s.titre)}</h2>${s.sub ? `<p class="sub">${fmt(s.sub)}</p>` : ''}
+      <header><p class="sur"><span>Laboratoire de la langue · ${esc(p.titre)} · ${esc(d[0])}</span><span class="auteur">M. Lesage</span></p><h2>${fmt(s.titre)}</h2>${s.sub ? `<p class="sub">${fmt(s.sub)}</p>` : ''}
         <p class="nom"><span>Prénom${NB}: </span><span>Classe${NB}: </span><span>Date${NB}: </span></p></header>
       ${bases}${rappel}${observer}${retenir}${exos}${reflexe}${defi}${gamme}</article>`;
-    const corrige = `<article class="corrige"><header><p class="sur"><span>Corrigé · ${esc(p.titre)}</span><span class="auteur">M. Lesage, enseignant de français</span></p><h2>${fmt(s.titre)}</h2></header>${cor.map(c => c[1]).join('')}</article>`;
+    const corrige = `<article class="corrige"><header><p class="sur"><span>Corrigé · ${esc(p.titre)}</span><span class="auteur">M. Lesage</span></p><h2>${fmt(s.titre)}</h2></header>${cor.map(c => c[1]).join('')}</article>`;
     return { fiche, corrige };
   }
 
@@ -109574,7 +109574,7 @@ const LABO = (function () {
     const titre = seul ? `${seul.t} · ${nv}ᵉ` : `Fiches de grammaire · ${nv}ᵉ`, D = w.document;
     D.open(); D.write(`<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>${esc(titre)}</title><${ST}>${CSS}</${ST}><div class="barre"><b>${esc(titre)}</b><label><input type="checkbox" id="tr"${trous() ? ' checked' : ''}>À compléter</label><label><input type="checkbox" id="re">Avec les réponses</label><button type="button" id="imp">Imprimer ou enregistrer en PDF</button></div><div class="pages"></div>`); D.close();
     const rendre = () => { const c = (D.getElementById('tr').checked ? ' trous' : '') + (D.getElementById('re').checked ? '' : ' sans-rep');
-      D.querySelector('.pages').innerHTML = l.map(f => `<article class="fg m-${DOMS[f.dom][1]}${c}"><header><p><span>Fiche de grammaire · ${DOMS[f.dom][0]} · ${nv}ᵉ</span><i>M. Lesage, enseignant de français</i></p><h2>${f.t}</h2></header>${corps(f, nv)}</article>`).join('');
+      D.querySelector('.pages').innerHTML = l.map(f => `<article class="fg m-${DOMS[f.dom][1]}${c}"><header><p><span>Fiche de grammaire · ${DOMS[f.dom][0]} · ${nv}ᵉ</span><i>M. Lesage</i></p><h2>${f.t}</h2></header>${corps(f, nv)}</article>`).join('');
       /* une fiche = une page : si elle dépasse, on la réduit un peu (jusqu'à 78 %) */
       const mm = D.createElement('div'); mm.style.cssText = 'position:absolute;height:100mm;width:1px'; D.body.appendChild(mm); const page = mm.getBoundingClientRect().height * 2.7; mm.remove();
       D.querySelectorAll('.fg').forEach(a => { for (let z = 1; z >= .78; z -= .03) { a.style.zoom = z; const s = w.getComputedStyle(a), k = a.getBoundingClientRect(); if (k.height - (parseFloat(s.paddingTop) + parseFloat(s.paddingBottom)) * z <= page) break; } }); };
@@ -111629,7 +111629,7 @@ const ATELIER = (function () {
      (Augustin, 05/12/2026 : « permettre aussi de générer un PDF de l'atelier au complet pour l'imprimer et le donner à un élève »).
      Le livret passe par l'impression du navigateur (« Enregistrer en PDF ») : couverture et suivi, puis pour chaque station
      une fiche (consignes, version papier des exercices en ligne, bases et défi à cocher) et sa feuille Seyès ; corrigé à la fin. */
-  const PIED = '<p class="cp-p">Laboratoire de la langue · M. Lesage, enseignant de français · proflesage.fr/labo</p>';
+  const PIED = '<p class="cp-p">Laboratoire de la langue · M. Lesage · proflesage.fr/labo</p>';
   const ENTETE = t => `<div class="cp-h"><div><b>Atelier de calligraphie</b> · ${esc(t)}</div><div>Prénom${NB}: ……………………… Date${NB}: ……/……/…………</div></div>`;
   function feuilleHTML(st) {
     const u = st.u || 3, L = [];
@@ -112791,7 +112791,7 @@ ${ajout ? formCtrl() : ''}${tableau(L)}</section>
 <table class="rp-tab"><thead><tr><th>Ce que je vérifie</th>${C.map(c => `<th>${esc(c.nom)}<small>${jour(c.date)}</small></th>`).join('')}${'<th class="rp-vide">Contrôle<small>le … / … / …</small></th>'.repeat(vides)}</tr></thead>
 <tbody>${L.map(it => `<tr><td>${it.lib}</td>${C.map(c => `<td class="rp-c">${marque((r.res[it.id] || {})[c.id])}</td>`).join('')}${'<td></td>'.repeat(vides)}</tr>`).join('')}</tbody></table>
 <p class="rp-leg">${[1, 2, 3].map(v => `${marque(v)} ${ETATS[v][1].toLowerCase()}`).join(' · ')}</p></div>
-<p class="rp-pied">Laboratoire de la langue · M. Lesage, enseignant de français</p>`;
+<p class="rp-pied">Laboratoire de la langue · M. Lesage</p>`;
     document.body.appendChild(z);
     /* tenir en deux pages : la liste sur la première (273 mm utiles), sinon texte resserré, puis sans les exemples */
     z.style.cssText = 'display:block;position:absolute;left:-9999px;top:0';
