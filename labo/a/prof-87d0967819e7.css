@@ -1629,6 +1629,7 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
 .fg-enc-att{background:color-mix(in srgb,var(--err) 9%,var(--sheet))}.fg-enc-att .fg-lab{color:var(--err)}
 .fg-chg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px 16px}.fg-chg p{margin:0}.fg-chg-t{font-weight:600}
 .fg-chg-f{display:grid;grid-template-columns:2em 1fr;column-gap:4px}.fg-chg-f .fc{grid-row:span 2;width:1.8em;height:1.3em;margin-top:.3em}.fg-chg-f i{grid-column:2}
+.fg p,.fg li,.fg td{text-wrap:pretty}.fg h2,.fg h3{text-wrap:balance}
 .fg-suite{display:flex;flex-direction:column;gap:10px}
 .fg-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 html.dys .fg-dom li a,html.dys .fg,html.dys .fg-dom,html.dys .fg-c,html.dys .fg-n,html.dys .fg-def{border-color:var(--ink)}
