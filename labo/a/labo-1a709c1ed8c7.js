@@ -64182,6 +64182,188 @@ Object.assign(window.CARTES_FC, {
    ==================================================================== */
 window.CARTES_FC = window.CARTES_FC || {};
 Object.assign(window.CARTES_FC, {
+ "ceint:conjugaison-3-blanche": [
+  [
+   "<i>Je pense qu’il ___ raison. (avoir)</i>",
+   "a",
+   [
+    "a",
+    "ait"
+   ],
+   "<b>Indicatif</b> : fait présenté comme réel ou certain (<i>je pense, je sais, j’espère, après que, puisque</i>). <b>Subjonctif</b> : fait envisagé, voulu, douteux ou craint (<i>il faut, je souhaite, je ne pense pas, bien que, avant que, pour que</i>)."
+  ],
+  [
+   "<i>Je ne pense pas qu’il ___ raison. (avoir)</i>",
+   "ait",
+   [
+    "a",
+    "ait"
+   ],
+   "<b>Indicatif</b> : fait présenté comme réel ou certain (<i>je pense, je sais, j’espère, après que, puisque</i>). <b>Subjonctif</b> : fait envisagé, voulu, douteux ou craint (<i>il faut, je souhaite, je ne pense pas, bien que, avant que, pour que</i>)."
+  ],
+  [
+   "<i>Je sais que tu ___ sincère. (être)</i>",
+   "es",
+   [
+    "es",
+    "sois"
+   ],
+   "<b>Indicatif</b> : fait présenté comme réel ou certain (<i>je pense, je sais, j’espère, après que, puisque</i>). <b>Subjonctif</b> : fait envisagé, voulu, douteux ou craint (<i>il faut, je souhaite, je ne pense pas, bien que, avant que, pour que</i>)."
+  ],
+  [
+   "<i>Il faut que tu ___ sincère. (être)</i>",
+   "sois",
+   [
+    "es",
+    "sois"
+   ],
+   "<b>Indicatif</b> : fait présenté comme réel ou certain (<i>je pense, je sais, j’espère, après que, puisque</i>). <b>Subjonctif</b> : fait envisagé, voulu, douteux ou craint (<i>il faut, je souhaite, je ne pense pas, bien que, avant que, pour que</i>)."
+  ],
+  [
+   "<i>Je suis sûr qu’elle ___ . (venir)</i>",
+   "viendra",
+   [
+    "viendra",
+    "vienne"
+   ],
+   "<b>Indicatif</b> : fait présenté comme réel ou certain (<i>je pense, je sais, j’espère, après que, puisque</i>). <b>Subjonctif</b> : fait envisagé, voulu, douteux ou craint (<i>il faut, je souhaite, je ne pense pas, bien que, avant que, pour que</i>)."
+  ],
+  [
+   "<i>Je souhaite qu’elle ___ . (venir)</i>",
+   "vienne",
+   [
+    "viendra",
+    "vienne"
+   ],
+   "<b>Indicatif</b> : fait présenté comme réel ou certain (<i>je pense, je sais, j’espère, après que, puisque</i>). <b>Subjonctif</b> : fait envisagé, voulu, douteux ou craint (<i>il faut, je souhaite, je ne pense pas, bien que, avant que, pour que</i>)."
+  ],
+  [
+   "<i>Après qu’il ___ parti, nous avons rangé. (être)</i>",
+   "est",
+   [
+    "est",
+    "soit"
+   ],
+   "<b>Indicatif</b> : fait présenté comme réel ou certain (<i>je pense, je sais, j’espère, après que, puisque</i>). <b>Subjonctif</b> : fait envisagé, voulu, douteux ou craint (<i>il faut, je souhaite, je ne pense pas, bien que, avant que, pour que</i>)."
+  ],
+  [
+   "<i>Avant qu’il ___ parti, rangeons. (être)</i>",
+   "soit",
+   [
+    "est",
+    "soit"
+   ],
+   "<b>Indicatif</b> : fait présenté comme réel ou certain (<i>je pense, je sais, j’espère, après que, puisque</i>). <b>Subjonctif</b> : fait envisagé, voulu, douteux ou craint (<i>il faut, je souhaite, je ne pense pas, bien que, avant que, pour que</i>)."
+  ],
+  [
+   "<i>Il est certain que nous ___ . (réussir)</i>",
+   "réussirons",
+   [
+    "réussirons",
+    "réussissions"
+   ],
+   "<b>Indicatif</b> : fait présenté comme réel ou certain (<i>je pense, je sais, j’espère, après que, puisque</i>). <b>Subjonctif</b> : fait envisagé, voulu, douteux ou craint (<i>il faut, je souhaite, je ne pense pas, bien que, avant que, pour que</i>)."
+  ],
+  [
+   "<i>Il est possible que nous ___ . (réussir)</i>",
+   "réussissions",
+   [
+    "réussirons",
+    "réussissions"
+   ],
+   "<b>Indicatif</b> : fait présenté comme réel ou certain (<i>je pense, je sais, j’espère, après que, puisque</i>). <b>Subjonctif</b> : fait envisagé, voulu, douteux ou craint (<i>il faut, je souhaite, je ne pense pas, bien que, avant que, pour que</i>)."
+  ],
+  [
+   "<i>J’espère que tu ___ bien. (aller)</i>",
+   "vas",
+   [
+    "vas",
+    "ailles"
+   ],
+   "<b>Indicatif</b> : fait présenté comme réel ou certain (<i>je pense, je sais, j’espère, après que, puisque</i>). <b>Subjonctif</b> : fait envisagé, voulu, douteux ou craint (<i>il faut, je souhaite, je ne pense pas, bien que, avant que, pour que</i>)."
+  ],
+  [
+   "<i>Je crains qu’il ___ trop tard. (être)</i>",
+   "soit",
+   [
+    "est",
+    "soit"
+   ],
+   "<b>Indicatif</b> : fait présenté comme réel ou certain (<i>je pense, je sais, j’espère, après que, puisque</i>). <b>Subjonctif</b> : fait envisagé, voulu, douteux ou craint (<i>il faut, je souhaite, je ne pense pas, bien que, avant que, pour que</i>)."
+  ],
+  [
+   "<i>Il me semble qu’il ___ froid. (faire)</i>",
+   "fait",
+   [
+    "fait",
+    "fasse"
+   ],
+   "<b>Indicatif</b> : fait présenté comme réel ou certain (<i>je pense, je sais, j’espère, après que, puisque</i>). <b>Subjonctif</b> : fait envisagé, voulu, douteux ou craint (<i>il faut, je souhaite, je ne pense pas, bien que, avant que, pour que</i>)."
+  ],
+  [
+   "<i>Bien qu’il ___ froid, il sort en tee-shirt. (faire)</i>",
+   "fasse",
+   [
+    "fait",
+    "fasse"
+   ],
+   "<b>Indicatif</b> : fait présenté comme réel ou certain (<i>je pense, je sais, j’espère, après que, puisque</i>). <b>Subjonctif</b> : fait envisagé, voulu, douteux ou craint (<i>il faut, je souhaite, je ne pense pas, bien que, avant que, pour que</i>)."
+  ],
+  [
+   "<i>Puisqu’il ___ beau, sortons. (faire)</i>",
+   "fait",
+   [
+    "fait",
+    "fasse"
+   ],
+   "<b>Indicatif</b> : fait présenté comme réel ou certain (<i>je pense, je sais, j’espère, après que, puisque</i>). <b>Subjonctif</b> : fait envisagé, voulu, douteux ou craint (<i>il faut, je souhaite, je ne pense pas, bien que, avant que, pour que</i>)."
+  ],
+  [
+   "<i>Pour qu’il ___ plus chaud, ferme la fenêtre. (faire)</i>",
+   "fasse",
+   [
+    "fait",
+    "fasse"
+   ],
+   "<b>Indicatif</b> : fait présenté comme réel ou certain (<i>je pense, je sais, j’espère, après que, puisque</i>). <b>Subjonctif</b> : fait envisagé, voulu, douteux ou craint (<i>il faut, je souhaite, je ne pense pas, bien que, avant que, pour que</i>)."
+  ],
+  [
+   "<i>Je veux que tu partes.</i> Le verbe de la subordonnée est au…",
+   "subjonctif",
+   [
+    "indicatif",
+    "subjonctif"
+   ],
+   "Le mode dépend du <b>verbe principal</b> : certitude → indicatif ; volonté, doute → subjonctif."
+  ],
+  [
+   "<i>Je vois que tu pars.</i> Le verbe de la subordonnée est au…",
+   "indicatif",
+   [
+    "indicatif",
+    "subjonctif"
+   ],
+   "Le mode dépend du <b>verbe principal</b> : certitude → indicatif ; volonté, doute → subjonctif."
+  ],
+  [
+   "<i>Il doute qu’elle sache.</i> Le verbe de la subordonnée est au…",
+   "subjonctif",
+   [
+    "indicatif",
+    "subjonctif"
+   ],
+   "Le mode dépend du <b>verbe principal</b> : certitude → indicatif ; volonté, doute → subjonctif."
+  ],
+  [
+   "<i>Il dit qu’elle sait.</i> Le verbe de la subordonnée est au…",
+   "indicatif",
+   [
+    "indicatif",
+    "subjonctif"
+   ],
+   "Le mode dépend du <b>verbe principal</b> : certitude → indicatif ; volonté, doute → subjonctif."
+  ]
+ ],
  "ceint:conjugaison-3-bleue": [
   [
    "<i>Je suis content que tu ___ ton examen. (réussir)</i> (subjonctif passé)",
@@ -64776,6 +64958,158 @@ Object.assign(window.CARTES_FC, {
    "Le premier plan au <b>passé simple</b>, l’arrière-plan à l’<b>imparfait</b>, sans futur au milieu d’un récit au passé."
   ]
  ],
+ "ceint:conjugaison-3-marron": [
+  [
+   "<i>Il ___ la vérité. (taire, présent)</i>",
+   "tait",
+   [
+    "tait",
+    "tais",
+    "taise"
+   ],
+   "Ces verbes <b>irréguliers</b> ont des formes à apprendre : <i>il tait, vous traduisez, ils résolurent, que tu résolves, je vaincs, nous vainquons, il mourut, ils conquirent, tu mouds, elle acquerra, il bout, je crains</i>."
+  ],
+  [
+   "<i>Vous ___ ce texte. (traduire, présent)</i>",
+   "traduisez",
+   [
+    "traduisez",
+    "traduisiez",
+    "traduirez"
+   ],
+   "Ces verbes <b>irréguliers</b> ont des formes à apprendre : <i>il tait, vous traduisez, ils résolurent, que tu résolves, je vaincs, nous vainquons, il mourut, ils conquirent, tu mouds, elle acquerra, il bout, je crains</i>."
+  ],
+  [
+   "<i>Ils ___ leurs fautes. (résoudre, passé simple)</i>",
+   "résolurent",
+   [
+    "résolurent",
+    "résoudirent",
+    "résolvèrent"
+   ],
+   "Ces verbes <b>irréguliers</b> ont des formes à apprendre : <i>il tait, vous traduisez, ils résolurent, que tu résolves, je vaincs, nous vainquons, il mourut, ils conquirent, tu mouds, elle acquerra, il bout, je crains</i>."
+  ],
+  [
+   "<i>Il faut que tu ___ ce problème. (résoudre)</i>",
+   "résolves",
+   [
+    "résolves",
+    "résous",
+    "résoudes"
+   ],
+   "Ces verbes <b>irréguliers</b> ont des formes à apprendre : <i>il tait, vous traduisez, ils résolurent, que tu résolves, je vaincs, nous vainquons, il mourut, ils conquirent, tu mouds, elle acquerra, il bout, je crains</i>."
+  ],
+  [
+   "<i>Je ___ l’ennemi. (vaincre, présent)</i>",
+   "vaincs",
+   [
+    "vaincs",
+    "vainques",
+    "vains"
+   ],
+   "Ces verbes <b>irréguliers</b> ont des formes à apprendre : <i>il tait, vous traduisez, ils résolurent, que tu résolves, je vaincs, nous vainquons, il mourut, ils conquirent, tu mouds, elle acquerra, il bout, je crains</i>."
+  ],
+  [
+   "<i>Nous ___ l’ennemi. (vaincre, présent)</i>",
+   "vainquons",
+   [
+    "vainquons",
+    "vainçons",
+    "vaincons"
+   ],
+   "Ces verbes <b>irréguliers</b> ont des formes à apprendre : <i>il tait, vous traduisez, ils résolurent, que tu résolves, je vaincs, nous vainquons, il mourut, ils conquirent, tu mouds, elle acquerra, il bout, je crains</i>."
+  ],
+  [
+   "<i>Il ___ de ses blessures. (mourir, passé simple)</i>",
+   "mourut",
+   [
+    "mourut",
+    "mourit",
+    "mourra"
+   ],
+   "Ces verbes <b>irréguliers</b> ont des formes à apprendre : <i>il tait, vous traduisez, ils résolurent, que tu résolves, je vaincs, nous vainquons, il mourut, ils conquirent, tu mouds, elle acquerra, il bout, je crains</i>."
+  ],
+  [
+   "<i>Ils ___ la ville. (conquérir, passé simple)</i>",
+   "conquirent",
+   [
+    "conquirent",
+    "conquérirent",
+    "conquièrent"
+   ],
+   "Ces verbes <b>irréguliers</b> ont des formes à apprendre : <i>il tait, vous traduisez, ils résolurent, que tu résolves, je vaincs, nous vainquons, il mourut, ils conquirent, tu mouds, elle acquerra, il bout, je crains</i>."
+  ],
+  [
+   "<i>Tu ___ du pain. (moudre, présent)</i>",
+   "mouds",
+   [
+    "mouds",
+    "moulds",
+    "mouts"
+   ],
+   "Ces verbes <b>irréguliers</b> ont des formes à apprendre : <i>il tait, vous traduisez, ils résolurent, que tu résolves, je vaincs, nous vainquons, il mourut, ils conquirent, tu mouds, elle acquerra, il bout, je crains</i>."
+  ],
+  [
+   "<i>Elle ___ de l’expérience. (acquérir, futur)</i>",
+   "acquerra",
+   [
+    "acquerra",
+    "acquérira",
+    "acquièrera"
+   ],
+   "Ces verbes <b>irréguliers</b> ont des formes à apprendre : <i>il tait, vous traduisez, ils résolurent, que tu résolves, je vaincs, nous vainquons, il mourut, ils conquirent, tu mouds, elle acquerra, il bout, je crains</i>."
+  ],
+  [
+   "<i>Il ___ fort. (bouillir, présent)</i>",
+   "bout",
+   [
+    "bout",
+    "bouille",
+    "bouillit"
+   ],
+   "Ces verbes <b>irréguliers</b> ont des formes à apprendre : <i>il tait, vous traduisez, ils résolurent, que tu résolves, je vaincs, nous vainquons, il mourut, ils conquirent, tu mouds, elle acquerra, il bout, je crains</i>."
+  ],
+  [
+   "<i>Je ___ son départ. (craindre, présent)</i>",
+   "crains",
+   [
+    "crains",
+    "craigne",
+    "craind"
+   ],
+   "Ces verbes <b>irréguliers</b> ont des formes à apprendre : <i>il tait, vous traduisez, ils résolurent, que tu résolves, je vaincs, nous vainquons, il mourut, ils conquirent, tu mouds, elle acquerra, il bout, je crains</i>."
+  ],
+  [
+   "<i>Nous ___ un cri. (pousser, passé simple)</i>",
+   "poussâmes",
+   [
+    "poussâmes",
+    "poussions",
+    "poussèrent"
+   ],
+   "Ces verbes <b>irréguliers</b> ont des formes à apprendre : <i>il tait, vous traduisez, ils résolurent, que tu résolves, je vaincs, nous vainquons, il mourut, ils conquirent, tu mouds, elle acquerra, il bout, je crains</i>."
+  ],
+  [
+   "<i>Ils ___ la lettre. (coudre, présent)</i>",
+   "cousent",
+   [
+    "cousent",
+    "coudent",
+    "cousirent"
+   ],
+   "Ces verbes <b>irréguliers</b> ont des formes à apprendre : <i>il tait, vous traduisez, ils résolurent, que tu résolves, je vaincs, nous vainquons, il mourut, ils conquirent, tu mouds, elle acquerra, il bout, je crains</i>."
+  ],
+  [
+   "<i>Elle ___ ses rêves. (poursuivre, passé simple)</i>",
+   "poursuivit",
+   [
+    "poursuivit",
+    "poursuiva",
+    "poursuivut"
+   ],
+   "Ces verbes <b>irréguliers</b> ont des formes à apprendre : <i>il tait, vous traduisez, ils résolurent, que tu résolves, je vaincs, nous vainquons, il mourut, ils conquirent, tu mouds, elle acquerra, il bout, je crains</i>."
+  ]
+ ],
  "ceint:conjugaison-3-orange": [
   [
    "<i>Chut ! Le bébé <u>dort</u>.</i> Quelle est la valeur du présent ?",
@@ -65282,6 +65616,188 @@ Object.assign(window.CARTES_FC, {
     "aura"
    ],
    "Quand le verbe principal passe au <b>passé</b> : présent → <b>imparfait</b> ; passé composé → <b>plus-que-parfait</b> ; futur → <b>conditionnel présent</b>. Au subjonctif, on garde le plus souvent le présent."
+  ]
+ ],
+ "ceint:conjugaison-4-blanche": [
+  [
+   "<i>Demain, j’___ au cinéma. (aller)</i>",
+   "irai",
+   [
+    "irai",
+    "irais"
+   ],
+   "Avec <i>je</i> : <b><i>-rai</i></b> = futur (action certaine à venir) ; <b><i>-rais</i></b> = conditionnel (hypothèse, souhait, politesse, futur dans le passé). Astuce : on remplace par <i>nous</i> : <i>nous irons</i> (futur) / <i>nous irions</i> (conditionnel)."
+  ],
+  [
+   "<i>Si j’avais de l’argent, j’___ un vélo. (acheter)</i>",
+   "achèterais",
+   [
+    "achèterai",
+    "achèterais"
+   ],
+   "Avec <i>je</i> : <b><i>-rai</i></b> = futur (action certaine à venir) ; <b><i>-rais</i></b> = conditionnel (hypothèse, souhait, politesse, futur dans le passé). Astuce : on remplace par <i>nous</i> : <i>nous irons</i> (futur) / <i>nous irions</i> (conditionnel)."
+  ],
+  [
+   "<i>S’il faisait plus froid, je ___ un chocolat chaud. (prendre)</i>",
+   "prendrais",
+   [
+    "prendrai",
+    "prendrais"
+   ],
+   "Avec <i>je</i> : <b><i>-rai</i></b> = futur (action certaine à venir) ; <b><i>-rais</i></b> = conditionnel (hypothèse, souhait, politesse, futur dans le passé). Astuce : on remplace par <i>nous</i> : <i>nous irons</i> (futur) / <i>nous irions</i> (conditionnel)."
+  ],
+  [
+   "<i>Quand je serai grand, je ___ pilote. (être)</i>",
+   "serai",
+   [
+    "serai",
+    "serais"
+   ],
+   "Avec <i>je</i> : <b><i>-rai</i></b> = futur (action certaine à venir) ; <b><i>-rais</i></b> = conditionnel (hypothèse, souhait, politesse, futur dans le passé). Astuce : on remplace par <i>nous</i> : <i>nous irons</i> (futur) / <i>nous irions</i> (conditionnel)."
+  ],
+  [
+   "<i>Il croyait qu’il ___ en retard. (être)</i>",
+   "serait",
+   [
+    "sera",
+    "serait"
+   ],
+   "Avec <i>je</i> : <b><i>-rai</i></b> = futur (action certaine à venir) ; <b><i>-rais</i></b> = conditionnel (hypothèse, souhait, politesse, futur dans le passé). Astuce : on remplace par <i>nous</i> : <i>nous irons</i> (futur) / <i>nous irions</i> (conditionnel)."
+  ],
+  [
+   "<i>La semaine prochaine, je ___ mes grands-parents. (voir)</i>",
+   "verrai",
+   [
+    "verrai",
+    "verrais"
+   ],
+   "Avec <i>je</i> : <b><i>-rai</i></b> = futur (action certaine à venir) ; <b><i>-rais</i></b> = conditionnel (hypothèse, souhait, politesse, futur dans le passé). Astuce : on remplace par <i>nous</i> : <i>nous irons</i> (futur) / <i>nous irions</i> (conditionnel)."
+  ],
+  [
+   "<i>À ta place, j’___ . (attendre)</i>",
+   "attendrais",
+   [
+    "attendrai",
+    "attendrais"
+   ],
+   "Avec <i>je</i> : <b><i>-rai</i></b> = futur (action certaine à venir) ; <b><i>-rais</i></b> = conditionnel (hypothèse, souhait, politesse, futur dans le passé). Astuce : on remplace par <i>nous</i> : <i>nous irons</i> (futur) / <i>nous irions</i> (conditionnel)."
+  ],
+  [
+   "<i>Je te ___ dès que j’arriverai. (téléphoner)</i>",
+   "téléphonerai",
+   [
+    "téléphonerai",
+    "téléphonerais"
+   ],
+   "Avec <i>je</i> : <b><i>-rai</i></b> = futur (action certaine à venir) ; <b><i>-rais</i></b> = conditionnel (hypothèse, souhait, politesse, futur dans le passé). Astuce : on remplace par <i>nous</i> : <i>nous irons</i> (futur) / <i>nous irions</i> (conditionnel)."
+  ],
+  [
+   "<i>J’___ aimé venir avec toi. (avoir)</i>",
+   "aurais",
+   [
+    "aurai",
+    "aurais"
+   ],
+   "Avec <i>je</i> : <b><i>-rai</i></b> = futur (action certaine à venir) ; <b><i>-rais</i></b> = conditionnel (hypothèse, souhait, politesse, futur dans le passé). Astuce : on remplace par <i>nous</i> : <i>nous irons</i> (futur) / <i>nous irions</i> (conditionnel)."
+  ],
+  [
+   "<i>Je ___ mon travail ce soir, promis. (finir)</i>",
+   "finirai",
+   [
+    "finirai",
+    "finirais"
+   ],
+   "Avec <i>je</i> : <b><i>-rai</i></b> = futur (action certaine à venir) ; <b><i>-rais</i></b> = conditionnel (hypothèse, souhait, politesse, futur dans le passé). Astuce : on remplace par <i>nous</i> : <i>nous irons</i> (futur) / <i>nous irions</i> (conditionnel)."
+  ],
+  [
+   "<i>Si tu m’aidais, je ___ plus vite. (finir)</i>",
+   "finirais",
+   [
+    "finirai",
+    "finirais"
+   ],
+   "Avec <i>je</i> : <b><i>-rai</i></b> = futur (action certaine à venir) ; <b><i>-rais</i></b> = conditionnel (hypothèse, souhait, politesse, futur dans le passé). Astuce : on remplace par <i>nous</i> : <i>nous irons</i> (futur) / <i>nous irions</i> (conditionnel)."
+  ],
+  [
+   "<i>Je ___ que vous m’écoutiez. (vouloir)</i>",
+   "voudrais",
+   [
+    "voudrai",
+    "voudrais"
+   ],
+   "Avec <i>je</i> : <b><i>-rai</i></b> = futur (action certaine à venir) ; <b><i>-rais</i></b> = conditionnel (hypothèse, souhait, politesse, futur dans le passé). Astuce : on remplace par <i>nous</i> : <i>nous irons</i> (futur) / <i>nous irions</i> (conditionnel)."
+  ],
+  [
+   "<i>L’an prochain, je ___ en 3<sup>e</sup>. (passer)</i>",
+   "passerai",
+   [
+    "passerai",
+    "passerais"
+   ],
+   "Avec <i>je</i> : <b><i>-rai</i></b> = futur (action certaine à venir) ; <b><i>-rais</i></b> = conditionnel (hypothèse, souhait, politesse, futur dans le passé). Astuce : on remplace par <i>nous</i> : <i>nous irons</i> (futur) / <i>nous irions</i> (conditionnel)."
+  ],
+  [
+   "<i>Je savais que je ___ . (gagner)</i>",
+   "gagnerais",
+   [
+    "gagnerai",
+    "gagnerais"
+   ],
+   "Avec <i>je</i> : <b><i>-rai</i></b> = futur (action certaine à venir) ; <b><i>-rais</i></b> = conditionnel (hypothèse, souhait, politesse, futur dans le passé). Astuce : on remplace par <i>nous</i> : <i>nous irons</i> (futur) / <i>nous irions</i> (conditionnel)."
+  ],
+  [
+   "<i>je chanterai</i> est au…",
+   "futur",
+   [
+    "futur",
+    "conditionnel"
+   ],
+   "Futur : <i>-rai, -ras, -ra, -rons</i> ; conditionnel : <i>-rais, -rait, -rions</i>."
+  ],
+  [
+   "<i>je chanterais</i> est au…",
+   "conditionnel",
+   [
+    "futur",
+    "conditionnel"
+   ],
+   "Futur : <i>-rai, -ras, -ra, -rons</i> ; conditionnel : <i>-rais, -rait, -rions</i>."
+  ],
+  [
+   "<i>tu viendras</i> est au…",
+   "futur",
+   [
+    "futur",
+    "conditionnel"
+   ],
+   "Futur : <i>-rai, -ras, -ra, -rons</i> ; conditionnel : <i>-rais, -rait, -rions</i>."
+  ],
+  [
+   "<i>tu viendrais</i> est au…",
+   "conditionnel",
+   [
+    "futur",
+    "conditionnel"
+   ],
+   "Futur : <i>-rai, -ras, -ra, -rons</i> ; conditionnel : <i>-rais, -rait, -rions</i>."
+  ],
+  [
+   "<i>nous ferions</i> est au…",
+   "conditionnel",
+   [
+    "futur",
+    "conditionnel"
+   ],
+   "Futur : <i>-rai, -ras, -ra, -rons</i> ; conditionnel : <i>-rais, -rait, -rions</i>."
+  ],
+  [
+   "<i>nous ferons</i> est au…",
+   "futur",
+   [
+    "futur",
+    "conditionnel"
+   ],
+   "Futur : <i>-rai, -ras, -ra, -rons</i> ; conditionnel : <i>-rais, -rait, -rions</i>."
   ]
  ],
  "ceint:conjugaison-4-bleue": [
@@ -81898,6 +82414,108 @@ Object.assign(window.CARTES_FC, {
    "<i>se dépêcher</i> : accord avec le sujet."
   ]
  ],
+ "ceint:orthographe-3-bleue": [
+  [
+   "<i>des ___ (grand-mère)</i>",
+   "grands-mères",
+   [
+    "grands-mères",
+    "grand-mères",
+    "grands-mère"
+   ],
+   "Dans un mot composé, seuls les <b>noms et adjectifs</b> prennent la marque du pluriel, si le sens le permet. Avec les rectifications de 1990, les noms formés d’un <b>verbe + nom</b> prennent un <i>s</i> à la fin au pluriel (<i>des porte-monnaies</i>), et l’<b>adverbe</b> reste invariable."
+  ],
+  [
+   "<i>des ___ (chou-fleur)</i>",
+   "choux-fleurs",
+   [
+    "choux-fleurs",
+    "chou-fleurs",
+    "choux-fleur"
+   ],
+   "Dans un mot composé, seuls les <b>noms et adjectifs</b> prennent la marque du pluriel, si le sens le permet. Avec les rectifications de 1990, les noms formés d’un <b>verbe + nom</b> prennent un <i>s</i> à la fin au pluriel (<i>des porte-monnaies</i>), et l’<b>adverbe</b> reste invariable."
+  ],
+  [
+   "<i>des ___ (porte-monnaie)</i>",
+   "porte-monnaies",
+   [
+    "porte-monnaies",
+    "portes-monnaies",
+    "portes-monnaie"
+   ],
+   "Dans un mot composé, seuls les <b>noms et adjectifs</b> prennent la marque du pluriel, si le sens le permet. Avec les rectifications de 1990, les noms formés d’un <b>verbe + nom</b> prennent un <i>s</i> à la fin au pluriel (<i>des porte-monnaies</i>), et l’<b>adverbe</b> reste invariable."
+  ],
+  [
+   "<i>des ___ (arc-en-ciel)</i>",
+   "arcs-en-ciel",
+   [
+    "arcs-en-ciel",
+    "arc-en-ciels",
+    "arcs-en-ciels"
+   ],
+   "Dans un mot composé, seuls les <b>noms et adjectifs</b> prennent la marque du pluriel, si le sens le permet. Avec les rectifications de 1990, les noms formés d’un <b>verbe + nom</b> prennent un <i>s</i> à la fin au pluriel (<i>des porte-monnaies</i>), et l’<b>adverbe</b> reste invariable."
+  ],
+  [
+   "<i>des ___ (timbre-poste)</i>",
+   "timbres-poste",
+   [
+    "timbres-poste",
+    "timbre-postes",
+    "timbres-postes"
+   ],
+   "Dans un mot composé, seuls les <b>noms et adjectifs</b> prennent la marque du pluriel, si le sens le permet. Avec les rectifications de 1990, les noms formés d’un <b>verbe + nom</b> prennent un <i>s</i> à la fin au pluriel (<i>des porte-monnaies</i>), et l’<b>adverbe</b> reste invariable."
+  ],
+  [
+   "<i>des ___ (garde-boue)</i>",
+   "garde-boues",
+   [
+    "garde-boues",
+    "gardes-boues",
+    "gardes-boue"
+   ],
+   "Dans un mot composé, seuls les <b>noms et adjectifs</b> prennent la marque du pluriel, si le sens le permet. Avec les rectifications de 1990, les noms formés d’un <b>verbe + nom</b> prennent un <i>s</i> à la fin au pluriel (<i>des porte-monnaies</i>), et l’<b>adverbe</b> reste invariable."
+  ],
+  [
+   "<i>des fillettes ___ (nouveau-né)</i>",
+   "nouveau-nées",
+   [
+    "nouveau-nées",
+    "nouvelles-nées",
+    "nouveaux-nés"
+   ],
+   "Dans un mot composé, seuls les <b>noms et adjectifs</b> prennent la marque du pluriel, si le sens le permet. Avec les rectifications de 1990, les noms formés d’un <b>verbe + nom</b> prennent un <i>s</i> à la fin au pluriel (<i>des porte-monnaies</i>), et l’<b>adverbe</b> reste invariable."
+  ],
+  [
+   "<i>des enfants ___ (sourd-muet)</i>",
+   "sourds-muets",
+   [
+    "sourds-muets",
+    "sourd-muets",
+    "sourds-muet"
+   ],
+   "Dans un mot composé, seuls les <b>noms et adjectifs</b> prennent la marque du pluriel, si le sens le permet. Avec les rectifications de 1990, les noms formés d’un <b>verbe + nom</b> prennent un <i>s</i> à la fin au pluriel (<i>des porte-monnaies</i>), et l’<b>adverbe</b> reste invariable."
+  ],
+  [
+   "<i>des fleurs ___ (fraichement cueilli)</i>",
+   "fraichement cueillies",
+   [
+    "fraichement cueillies",
+    "fraichements cueillies",
+    "fraichement cueilli"
+   ],
+   "Dans un mot composé, seuls les <b>noms et adjectifs</b> prennent la marque du pluriel, si le sens le permet. Avec les rectifications de 1990, les noms formés d’un <b>verbe + nom</b> prennent un <i>s</i> à la fin au pluriel (<i>des porte-monnaies</i>), et l’<b>adverbe</b> reste invariable."
+  ],
+  [
+   "<i>des ___ (coffre-fort)</i>",
+   "coffres-forts",
+   [
+    "coffres-forts",
+    "coffre-forts",
+    "coffres-fort"
+   ],
+   "Dans un mot composé, seuls les <b>noms et adjectifs</b> prennent la marque du pluriel, si le sens le permet. Avec les rectifications de 1990, les noms formés d’un <b>verbe + nom</b> prennent un <i>s</i> à la fin au pluriel (<i>des porte-monnaies</i>), et l’<b>adverbe</b> reste invariable."
+  ]
+ ],
  "ceint:orthographe-3-jaune": [
   [
    "<i>La chanteuse que j’ai ___ chanter était émouvante. (entendre)</i>",
@@ -90321,13 +90939,21 @@ Object.assign(window.CARTES_FC, {
   [
    "Dans quelle phrase <i>aiguille</i> désigne-t-il une partie de l’horloge ?",
    "L’aiguille indique midi.",
-   ["Elle enfile son aiguille.", "L’aiguille indique midi.", "Les aiguilles du pin piquent."],
+   [
+    "Elle enfile son aiguille.",
+    "L’aiguille indique midi.",
+    "Les aiguilles du pin piquent."
+   ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
    "Dans quelle phrase <i>glace</i> désigne-t-il un dessert ?",
    "Il mange une glace au citron.",
-   ["Il se regarde dans la glace.", "Le lac est couvert de glace.", "Il mange une glace au citron."],
+   [
+    "Il se regarde dans la glace.",
+    "Le lac est couvert de glace.",
+    "Il mange une glace au citron."
+   ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
