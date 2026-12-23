@@ -5,7 +5,7 @@
    La page elle-même (page.html.gz) n'est jamais servie directement (.htaccess). */
 declare(strict_types=1);
 header('X-Robots-Tag: noindex, nofollow');
-header('Referrer-Policy: same-origin');
+header('Referrer-Policy: same-origin'); header('X-Frame-Options: SAMEORIGIN'); header("Content-Security-Policy: frame-ancestors 'self'"); /* audit 23/12/2026 : pas d’affichage dans un cadre d’un autre site */
 $conf = @include __DIR__ . '/../api/config.php';
 $mdp = is_array($conf) ? (string) ($conf['prof_mdp'] ?? '') : '';
 const DUREE = 12 * 3600;

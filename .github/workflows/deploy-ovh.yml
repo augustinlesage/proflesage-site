@@ -38,6 +38,19 @@ jobs:
           php -r 'file_put_contents("labo/api/config.php", "<?php\nreturn " . var_export(["prof_mdp" => getenv("PROF_MDP"), "code_eleve" => false], true) . ";\n");'
           php -l labo/api/config.php
 
+      - name: Textes sous droits, poésie et critiques de Lecture Jeune (chiffrés dans le dépôt public, lus seulement par le serveur)
+        env:
+          POESIE_CLE: ${{ secrets.POESIE_CLE }}
+        run: |
+          if [ -z "$POESIE_CLE" ]; then echo "Secret POESIE_CLE absent : les textes sous droits restent réservés sans texte."; rm -f labo/api/*.enc; exit 0; fi
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in labo/api/poesie-textes.json.enc -out labo/api/poesie-textes.json -pass env:POESIE_CLE
+          python3 -c "import json;print('poèmes protégés :', len(json.load(open('labo/api/poesie-textes.json'))))"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in labo/api/critiques-lj.json.enc -out labo/api/critiques-lj.json -pass env:POESIE_CLE
+          python3 -c "import json;print('critiques complètes :', len(json.load(open('labo/api/critiques-lj.json'))))"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in labo/api/documents-base.tar.enc -pass env:POESIE_CLE | tar -xf - -C labo/api
+          echo "fiches de départ : $(ls labo/api/documents-base | wc -l)"
+          rm -f labo/api/*.enc
+
       - name: Envoi FTP vers www/
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:

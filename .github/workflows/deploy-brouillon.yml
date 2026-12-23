@@ -1,0 +1,62 @@
+# Site brouillon : publie la branche « brouillon » dans proflesage.fr/brouillon/ (dossier www/brouillon sur OVH).
+# Accès réservé (mot de passe enseignant du Laboratoire), données de test dans labo-donnees-brouillon/ à côté de www/,
+# jamais celles des élèves. Le vrai site (branche main, workflow deploy-ovh.yml) n'est pas touché.
+name: Publier le brouillon
+
+on:
+  push:
+    branches: [brouillon]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-brouillon
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Préparer la copie du brouillon (adresses en /brouillon/, stockage séparé, accès réservé)
+        env:
+          PROF_MDP: ${{ secrets.PROF_MDP }}
+        run: |
+          if [ -z "$PROF_MDP" ]; then echo "Secret PROF_MDP absent : le brouillon ne peut pas être protégé."; exit 1; fi
+          mkdir -p _brouillon
+          git archive HEAD | tar -x -C _brouillon
+          rm -rf _brouillon/.github _brouillon/README.md
+          python3 outils/brouillon.py _brouillon
+          php -l _brouillon/labo/api/config.php
+          php -l _brouillon/entree.php
+
+      - name: Textes sous droits, poésie et critiques de Lecture Jeune (chiffrés dans le dépôt public, lus seulement par le serveur)
+        env:
+          POESIE_CLE: ${{ secrets.POESIE_CLE }}
+        run: |
+          rm -f _brouillon/labo/api/poesie-textes.json.enc _brouillon/labo/api/critiques-lj.json.enc _brouillon/labo/api/documents-base.tar.enc
+          if [ -z "$POESIE_CLE" ]; then echo "Secret POESIE_CLE absent : les textes sous droits restent réservés sans texte."; exit 0; fi
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in labo/api/poesie-textes.json.enc -out _brouillon/labo/api/poesie-textes.json -pass env:POESIE_CLE
+          python3 -c "import json;print('poèmes protégés :', len(json.load(open('_brouillon/labo/api/poesie-textes.json'))))"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in labo/api/critiques-lj.json.enc -out _brouillon/labo/api/critiques-lj.json -pass env:POESIE_CLE
+          python3 -c "import json;print('critiques complètes :', len(json.load(open('_brouillon/labo/api/critiques-lj.json'))))"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in labo/api/documents-base.tar.enc -pass env:POESIE_CLE | tar -xf - -C _brouillon/labo/api
+          echo "fiches de départ : $(ls _brouillon/labo/api/documents-base | wc -l)"
+
+      - name: Envoi FTP vers www/brouillon/
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER || vars.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME || vars.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          port: 21
+          local-dir: ./_brouillon/
+          server-dir: ./www/brouillon/
+
+      - name: Vérifier que le brouillon est bien fermé sans mot de passe
+        continue-on-error: true
+        run: |
+          sleep 15
+          curl -s -o /dev/null -w 'brouillon sans mot de passe : HTTP %{http_code}\n' https://proflesage.fr/brouillon/
+          curl -s -o /dev/null -w 'page d’entrée : HTTP %{http_code}\n' https://proflesage.fr/brouillon/entree.php

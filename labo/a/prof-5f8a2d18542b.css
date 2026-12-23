@@ -1,9 +1,10 @@
+@font-face{font-family:"Literata";src:url(literata-4a03a60dc4a7.woff2) format("woff2");font-weight:200 900;font-style:normal;font-display:swap}@font-face{font-family:"Literata";src:url(literata-i-a3a6796d8526.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 
 /* Laboratoire de la langue — feuille de style commune (reprise de la maquette d'accueil validée le 04/11/2026).
    Charte commune avec les flashcards (08/11/2026) : fond gris-bleu, cartes blanches, bordures fines, bleu ardoise (--clay, --icon), accent encre (--acc) ; brick ne sert qu'aux erreurs ; les ceintures sont les seules couleurs vives. */
 :root{
   color-scheme:light;
-  --paper:#eceff5; --sheet:#ffffff; --ink:#373e56; --muted:#5f6676; --line:#dce0ea; --soft:#e3e7f0; --clay:#9ba5c2; --icon:#5d6890; --acc:#373e56; --acc-soft:rgba(93,104,144,.12);
+  --paper:#eceff5; --sheet:#ffffff; --ink:#373e56; --muted:#575e6e; --line:#dce0ea; --soft:#e3e7f0; --clay:#9ba5c2; --icon:#5d6890; --th:#556087; --acc:#373e56; --acc-soft:rgba(93,104,144,.12);
   --brick:#b25751; --brick-soft:rgba(178,87,81,.12); --sun:#f7cc73; --sun-soft:rgba(247,204,115,.32); --sun-ink:#7a5a12;
   --sage-soft:rgba(95,112,110,.12); --belt-edge:rgba(0,0,0,.2);
   --b-blanche:#ffffff; --b-jaune:#f5c400; --b-orange:#f07418; --b-verte:#23963f; --b-bleue:#1d5fd0; --b-marron:#7a4420; --b-noire:#1b1b1f; --b-or:#c9a227;
@@ -13,13 +14,13 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   color-scheme:dark;
-  --paper:#161a24; --rv-bois:#d39a82; --sheet:#222837; --ink:#ece4d8; --muted:#aab0bf; --line:#363d50; --soft:#2c3344; --clay:#4b5672; --icon:#aab6dc; --acc:#c9d1ec; --acc-soft:rgba(170,182,220,.16);
+  --paper:#161a24; --rv-bois:#d39a82; --sheet:#222837; --ink:#ece4d8; --muted:#aab0bf; --line:#363d50; --soft:#2c3344; --clay:#4b5672; --icon:#aab6dc; --th:#aab6dc; --acc:#c9d1ec; --acc-soft:rgba(170,182,220,.16);
   --brick:#ec8f85; --brick-soft:rgba(236,143,133,.16); --sun-soft:rgba(247,204,115,.18); --sun-ink:#f7cc73; --sage-soft:rgba(166,189,185,.14);
   --b-blanche:#ffffff; --b-jaune:#ffd21a; --b-orange:#ff8424; --b-verte:#34b956; --b-bleue:#3d82f2; --b-marron:#a0612f; --b-noire:#050506; --belt-edge:rgba(255,255,255,.7);
 }}
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --paper:#161a24; --rv-bois:#d39a82; --sheet:#222837; --ink:#ece4d8; --muted:#aab0bf; --line:#363d50; --soft:#2c3344; --clay:#4b5672; --icon:#aab6dc; --acc:#c9d1ec; --acc-soft:rgba(170,182,220,.16);
+  --paper:#161a24; --rv-bois:#d39a82; --sheet:#222837; --ink:#ece4d8; --muted:#aab0bf; --line:#363d50; --soft:#2c3344; --clay:#4b5672; --icon:#aab6dc; --th:#aab6dc; --acc:#c9d1ec; --acc-soft:rgba(170,182,220,.16);
   --brick:#ec8f85; --brick-soft:rgba(236,143,133,.16); --sun-soft:rgba(247,204,115,.18); --sun-ink:#f7cc73; --sage-soft:rgba(166,189,185,.14);
   --b-blanche:#ffffff; --b-jaune:#ffd21a; --b-orange:#ff8424; --b-verte:#34b956; --b-bleue:#3d82f2; --b-marron:#a0612f; --b-noire:#050506; --belt-edge:rgba(255,255,255,.7);
 }
@@ -73,6 +74,7 @@ nav.tabs a.minor{border-color:transparent;background:transparent;color:var(--mut
 
 .suite{background:var(--sheet);border:2px solid var(--clay);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .suite h3{margin:0;font-size:1.05rem}
+.suite>.btn{align-self:flex-end!important}/* « Continuer » à droite dans la bulle (Augustin, 22/12/2026) */
 .suite .step{display:flex;gap:10px;align-items:flex-start}
 .suite .step b{display:block;font-size:.95rem}
 .suite .step span{font-size:.85rem;color:var(--muted)}
@@ -237,7 +239,11 @@ html.dys .lot-tile{border:2px solid var(--line);border-radius:10px}
 /* Approfondissement */
 .ap-cons{margin:14px 0}.ap-cons h3{margin:0 0 8px;font-size:1rem}
 .ap-pq{display:block;font-weight:400}
-.ap-l{flex-wrap:wrap}.ap-b{display:flex;gap:6px;flex-wrap:wrap;flex:none}
+.ap-l{flex-wrap:wrap}.ap-b{display:flex;gap:6px 16px;flex-wrap:wrap;flex:0 1 auto;max-width:100%}
+/* audit 23/12/2026 : chaque groupe (Consolidation 2 3, Défi 2 3) reste d'un bloc et passe à la ligne entier sur un petit écran ou en mode Dys */
+.ap-g{display:inline-flex;gap:6px;flex-wrap:nowrap}
+/* séries 2 et 3 (nuit du 23/12/2026) : boutons ronds numérotés ; un écart sépare les consolidations des défis */
+.ap-b .ap-n{min-width:2.2em;justify-content:center;padding-left:.55em;padding-right:.55em}
 .ap-sc{font-weight:400;opacity:.8}
 .mdot{width:10px;height:10px;border-radius:50%;background:var(--m,var(--clay));flex:none}
 .m-fm{--m:#7a5c99}.m-gn{--m:#2f7d6d}.m-gv{--m:#b25751}.m-ph{--m:#3f6fb5}.m-bilan{--m:#373e56}
@@ -287,7 +293,7 @@ html.dys .lot-tile{border:2px solid var(--line);border-radius:10px}
 .tw th,.tw td{border:0;border-top:1px solid var(--line)}
 .tw th+th,.tw td+td,.tw th+td{border-left:1px solid var(--line)}
 .tw tr:first-child>*{border-top:0}
-.tw th{background:var(--soft);color:var(--icon);border-bottom:1px solid var(--clay);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:8px 10px;vertical-align:bottom}
+.tw th{background:var(--soft);color:var(--th,var(--icon));border-bottom:1px solid var(--clay);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:8px 10px;vertical-align:bottom}
 .tw tr:nth-child(even) td{background:color-mix(in srgb,var(--soft) 22%,var(--sheet))}
 .tw td{font-weight:600}
 .src{font-size:.8rem;color:var(--muted)}
@@ -356,6 +362,9 @@ a.lrow:hover{border-color:var(--clay)}
 @media (max-width:560px){.lrow{grid-template-columns:72px minmax(0,1fr)}.lrow .st{grid-column:2}}
 .test-q{font-size:1.15rem;line-height:1.6}
 .test-q .verbe{font-weight:800}
+/* ceintures : « Valider » à droite du champ s’il y a la place, sinon dessous (Augustin, 17/12/2026) */
+.tq-ligne{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem;margin:1rem 0}
+.tq-ligne .btn{margin-top:0;align-self:center}
 .prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
 .prog>div{height:100%;background:var(--ink);border-radius:99px}
 .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.25rem;font-weight:800;letter-spacing:.12em;background:var(--paper);border:1px dashed var(--clay);border-radius:10px;padding:6px 14px;display:inline-block}
@@ -433,7 +442,7 @@ html.dys{--ct:#1d1d1d}
 .memos .tw td:first-of-type{font-weight:700}
 /* groupes de lignes (ex. mots variables / invariables) : intitulé vertical dans une case fusionnée */
 .memos .tw th.lgrp-h{width:2.4em;padding:0}
-.memos .tw th.lgrp{width:2.4em;padding:10px 4px;vertical-align:middle;text-align:center;border-bottom:0;border-right:1px solid var(--clay);background:var(--soft);color:var(--icon);font-size:.74rem;letter-spacing:.12em}
+.memos .tw th.lgrp{width:2.4em;padding:10px 4px;vertical-align:middle;text-align:center;border-bottom:0;border-right:1px solid var(--clay);background:var(--soft);color:var(--th,var(--icon));font-size:.74rem;letter-spacing:.12em}
 .memos .tw th.lgrp span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
 .memos .tw tr.lgrp-debut>*{border-top:2px solid var(--clay)}
 @media print{.memos .tw th.lgrp,.memos .tw tr{break-inside:avoid}}
@@ -541,7 +550,9 @@ html.dys .q i.phr{background:none;text-decoration:underline;text-decoration-thic
 .bilans{display:grid;gap:14px}
 .bl-sec h3{margin:0 0 4px;font-size:1.05rem}.bl-sec>.small.muted{margin:0 0 10px}
 .bl-doms{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.bl-doms li{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:10px;align-items:center}
+.bl-doms li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 13.5rem;gap:10px;align-items:center}
+.bl-doms .bl-df{display:flex;justify-content:flex-end;gap:0;white-space:nowrap}.bl-reu::before{content:"·";margin:0 .4em}
+.bl-barre>.av{background:var(--m-parcours,var(--icon))}
 .bl-dn{display:flex;align-items:center;gap:8px;font-weight:600}
 .bl-barre{display:inline-block;width:calc(100% - 52px);max-width:160px;height:8px;border-radius:4px;background:var(--soft);vertical-align:middle;overflow:hidden;margin-right:6px}
 .bl-barre span{display:block;height:100%;border-radius:4px}
@@ -562,7 +573,7 @@ html.dys .q i.phr{background:none;text-decoration:underline;text-decoration-thic
 .bl-plan li>*{vertical-align:baseline}.bl-plan li{padding-right:56px;position:relative}
 .bl-min{position:absolute;right:0;top:0;font-size:.85rem;font-weight:600;color:var(--muted)}
 .bl-code{max-width:440px}.bl-outils{margin-top:14px}.bl-msg-ok{color:#3f7d4e;font-weight:600}
-@media (max-width:640px){.bl-nots{grid-template-columns:1fr}.bl-doms li{grid-template-columns:1fr auto}.bl-dv{grid-column:1/-1;grid-row:2}}
+@media (max-width:640px){.bl-nots{grid-template-columns:1fr}.bl-doms{gap:14px}.bl-doms li{grid-template-columns:minmax(0,1fr);gap:4px}.bl-doms .bl-df{justify-content:flex-start}.mb-ong{border-radius:20px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bl-barre .ok{background:#6fb27f}:root:not([data-theme="light"]) .bl-ncol.acquis{border-top-color:#6fb27f}:root:not([data-theme="light"]) .bl-msg-ok{color:#6fb27f}}
 :root[data-theme="dark"] .bl-barre .ok{background:#6fb27f}:root[data-theme="dark"] .bl-ncol.acquis{border-top-color:#6fb27f}:root[data-theme="dark"] .bl-msg-ok{color:#6fb27f}
 html.dys .bl-ncol,html.dys .bl-errs li{border-width:2px}
@@ -839,7 +850,7 @@ html.dys .intro,html.dys .rubriques,html.dys .grid2,html.dys .deck-list,html.dys
 html.dys .bl-nots,html.dys .tri-cols,html.dys .arr-duo,html.dys .cpt-notes,html.dys .tb-tuiles{grid-template-columns:minmax(0,1fr)!important}
 html.dys .arr-duo{max-width:none}
 html.dys .scale{grid-template-columns:minmax(0,1fr)}
-html.dys .bl-doms li{grid-template-columns:1fr auto}html.dys .bl-dv{grid-column:1/-1;grid-row:2}
+html.dys .bl-doms{gap:16px}html.dys .bl-doms li{grid-template-columns:minmax(0,1fr);gap:4px}html.dys .bl-doms .bl-df{justify-content:flex-start;flex-wrap:wrap}
 /* entête : le titre seul, sans sous-titre ; pas de ligne d'onglets secondaires en double */
 html.dys .brand small{display:none}
 /* textes de présentation et décor */
@@ -992,6 +1003,8 @@ html.dys .calli-defi{border-style:solid}
 .mb-plan{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
 .mb-plan li{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:8px 12px;border-radius:10px;border-left:4px solid var(--pc);background:var(--ps)}
 .mb-plan-c .mb-plan li{padding-right:12px}
+/* audit 23/12/2026 : en mode Dys sur téléphone, « APPROFONDISSEMENT » ne tenait pas : la durée passe à la ligne au lieu de faire déborder la carte */
+.mb-plan li{flex-wrap:wrap}.mb-plan li>span:first-child{min-width:0}
 .mb-tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--pc);margin-right:4px}
 .mb-min{font-size:.85rem;font-weight:600;color:var(--muted);white-space:nowrap}
 .mb-leg{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}
@@ -1023,6 +1036,7 @@ html.dys .mb-parts{grid-template-columns:minmax(0,1fr)!important}
 /* Relecture d'Augustin, leçon 1 de 6ᵉ (07/12/2026) */
 .chemins-t{margin:0 0 0 6px}
 .exo-h .no{color:var(--m,var(--icon))}
+.exo-h .no{color:color-mix(in srgb,var(--m,var(--icon)) 80%,var(--ink))} /* audit 23/12/2026 : petit texte, contraste 4,5 sur fond de section (4,2 à 4,4 avant) ; navigateurs anciens : ligne au-dessus */
 .n-bases>.exo-h{margin:12px 0 6px;padding-left:16px}
 .n-sec-h{font-size:20px}
 .item .opts,.g-pas .opts{justify-content:center}
@@ -1208,7 +1222,7 @@ html.dys .cart-geste{border-color:var(--ink)}html.dys .cart-geste .cart-l{backgr
 .lt-texte{max-height:calc(100vh - var(--haut,64px) - 40px);overflow:auto;padding:18px 18px 14px}
 .lt-chapeau{font-style:italic;color:var(--muted);font-size:.92rem;margin:0 0 12px}
 .lt-titre{margin:0 0 10px;font-size:1.05rem}
-.lt-lignes{font-family:Georgia,"Times New Roman",serif;font-size:1.02rem;line-height:1.75}
+.lt-lignes{font-family:"Literata",Georgia,"Times New Roman",serif;font-size:1.02rem;line-height:1.75}
 .dys .lt-lignes{font-family:inherit}
 .lt-l{display:grid;grid-template-columns:2.2em 1fr;align-items:baseline}
 .lt-l.al .lt-t{text-indent:1.4em}
@@ -1291,7 +1305,7 @@ html.dys .cart-geste{border-color:var(--ink)}html.dys .cart-geste .cart-l{backgr
 .flu-pros{margin:14px 0 0;border:1px solid var(--line);border-radius:10px;padding:8px 14px 10px;display:flex;flex-direction:column;gap:6px}
 .flu-pros legend{font-weight:700;padding:0 4px}
 .flu-pros label{display:flex;gap:8px;align-items:baseline}
-.flu-texte{font-family:Georgia,"Times New Roman",serif;font-size:1.18rem;line-height:2.1;padding:18px 22px}
+.flu-texte{font-family:"Literata",Georgia,"Times New Roman",serif;font-size:1.18rem;line-height:2.1;padding:18px 22px}
 .flu-texte p{margin:0 0 .7em;text-indent:1.4em}
 .flu-texte p:last-child{margin-bottom:0}
 .flu-w{border-radius:4px;padding:1px 0;transition:background .15s,color .15s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -1346,7 +1360,7 @@ html.dys .cart-geste{border-color:var(--ink)}html.dys .cart-geste .cart-l{backgr
 .fab-apercu{display:flex;gap:6px;flex-wrap:wrap}
 .fab-apercu .fab-piece{font-size:.85rem;padding:2px 8px}
 /* pièces */
-.fab-piece,.fab-tuile{display:inline-flex;flex-direction:column;align-items:center;gap:2px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);padding:5px 11px;line-height:1.2;text-align:center}
+.fab-piece,.fab-tuile{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:10px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);padding:5px 11px;line-height:1.2;text-align:center}
 .fab-piece span,.fab-tuile span{font-size:.75rem;font-weight:400;color:var(--muted)}
 .fab-P{background:var(--fab-p-bg);border-color:var(--fab-p);color:var(--fab-p)}
 .fab-R{background:var(--fab-r-bg);border-color:var(--fab-r);color:var(--fab-r)}
@@ -1502,7 +1516,10 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
 .card>:is(:last-child,:not([hidden]):not(:has(~ :not([hidden],script,style,template)))),
 .card>:is(:last-child,:not([hidden]):not(:has(~ :not([hidden],script,style,template))))>:last-child,
 .card>:is(:last-child,:not([hidden]):not(:has(~ :not([hidden],script,style,template))))>:last-child>:last-child{margin-bottom:0!important}
-.card>:is(ol,ul):is(:last-child,:not(:has(~ :not([hidden],script,style,template))))>li:last-child{padding-bottom:0;border-bottom:0}
+/* sauf quand chaque ligne est elle-même une bulle (fond ou bordure) : elle garde le même vide en haut et en bas (Augustin, 22/12/2026) */
+.card>:is(ol,ul):not(.mb-plan,.tb-vlist,.bl-errs,.cpt-al,.fab-mes,.fab-revoir,.mb-mots-ko,.rl-items):is(:last-child,:not(:has(~ :not([hidden],script,style,template))))>li:last-child{padding-bottom:0;border-bottom:0}
+/* même règle pour les parties d'une leçon, le cadre « Retenir », les textes et les colonnes de notions (Augustin, 22/12/2026 : « Vérifie partout ») */
+.n-sec>:last-child,.n-ret>:last-child,.n-ret>:is(ul,ol):last-child>li:last-child,.n-texte-c>:last-child,.bl-ncol>:last-child{margin-bottom:0!important}
 /* barre de progression du plan : séparée des boutons comme deux blocs, pas collée */
 .card>.row+.n-d-prog.plan-prog{margin:14px 0 0}
 /* Espace entre la dernière ligne d'un en-tête de page et la bulle qui suit (Augustin, 17/12/2026 : « fais-le partout et retiens dans le style ») :
@@ -1521,6 +1538,90 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
 :root :is(.fab-barre,.flu-barre) .btn.ghost{background:var(--sheet)}
 /* Bulle du texte à lire (ateliers et ceintures de lecture, atelier de fluence) : fond « page de livre » légèrement crème, distinct des bulles de questions */
 :root :is(.lt-texte,.flu-texte){background:color-mix(in srgb,var(--sun) 9%,var(--sheet));border-color:color-mix(in srgb,var(--sun) 40%,var(--line))}
+/* Texte bien centré dans les bulles-boutons (Augustin, 22/12/2026 : « centre le texte bien au milieu de la bulle, fais-le partout ») :
+   la ligne est rognée à la hauteur des majuscules et à la ligne de base (text-box), quelle que soit la police (système, OpenDyslexic) ;
+   le rembourrage vertical est augmenté d'autant (≈ 0,4 em de chaque côté) pour garder la même hauteur de bulle.
+   Suite dans serveur/prof.css (.p-maj, .tb-cols) et serveur/sync.css (.esp-bar). */
+@supports (text-box: trim-both cap alphabetic){
+  :where(.btn,.opt,.levels button,.filters button,.fcp-bar a,.chemin){text-box:trim-both cap alphabetic}
+  /* le rognage ne s'applique pas au texte d'une boite flex : ces deux bulles passent en inline-block (icônes et pastilles espacées par une marge) */
+  .btn,.chemin{display:inline-block;text-align:center;vertical-align:middle}
+  :where(.btn,.chemin)>*{margin-inline:3px;vertical-align:middle}
+  .btn{padding-top:calc(8px + .4em);padding-bottom:calc(8px + .4em)}
+  .btn.small{padding-top:calc(5px + .4em);padding-bottom:calc(5px + .4em)}
+  .levels button,.opt,.chemin{padding-top:calc(6px + .4em);padding-bottom:calc(6px + .4em)}
+  .filters button{padding-top:calc(5px + .4em);padding-bottom:calc(5px + .4em)}
+  .fcp-bar a{padding-top:calc(4px + .4em);padding-bottom:calc(4px + .4em)}
+}
+
+/* ---------- Aide › Fiches de grammaire (fiches.js, 23/12/2026) ---------- */
+.fg-barre{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.fg-barre .btn{margin:0;align-self:center}
+.fg-retour,.fg-aide{margin:0}
+.fg-dom{background:var(--sheet);border:1px solid var(--line);border-top:4px solid var(--m,var(--icon));border-radius:var(--r);padding:14px 18px 16px}
+.fg-dom h3{margin:0 0 10px;font-size:1.05rem;color:var(--m,var(--ink))}
+.fg-dom ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px}
+.fg-dom li{margin:0}
+.fg-dom li a{display:flex;align-items:center;min-height:44px;height:100%;padding:8px 13px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);text-decoration:none;font-weight:600;line-height:1.3}
+.fg-dom li a:hover{border-color:var(--m,var(--icon))}
+.fg{background:var(--sheet);border:1px solid var(--line);border-top:4px solid var(--m,var(--icon));border-radius:var(--r);padding:18px 22px 20px;display:flex;flex-direction:column;gap:12px;min-width:0;line-height:1.55}
+.fg>*{margin:0;min-width:0}
+.fg header p{margin:0;font-size:.8rem;color:var(--muted)}
+.fg header h2{margin:2px 0 0;font-size:1.5rem;line-height:1.25;color:var(--m,var(--ink))}
+.fg h3{margin:10px 0 0;font-size:1.08rem;color:var(--m,var(--ink))}
+.fg p{margin:0}
+.fg i.ct{color:var(--ct);font-style:italic}
+.fg em.fx{font-style:inherit;font-weight:700;color:var(--err)}
+.fg b{color:inherit}
+.fg-lab{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--m,var(--ink));margin-bottom:3px}
+.fg-def{border:1px solid var(--m,var(--icon));border-left-width:5px;border-radius:10px;padding:11px 15px}
+.fg-att{background:color-mix(in srgb,var(--err) 9%,var(--sheet));border-radius:10px;padding:11px 15px}
+.fg-att .fg-lab{color:var(--err)}
+.fg-as{background:color-mix(in srgb,#3c8b55 11%,var(--sheet))}
+.fg-as .fg-lab{color:color-mix(in srgb,#3c8b55 62%,var(--ink))}
+.fg-ex{padding-left:20px}
+.fg-ex li{margin:3px 0}
+.fg-tw{overflow-x:auto}
+.fg-tw table{width:100%;border-collapse:collapse;font-size:.95rem}
+.fg-tw th,.fg-tw td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.fg-tw th{background:color-mix(in srgb,var(--m,var(--icon)) 12%,var(--sheet));font-size:.86rem;color:var(--ink)}
+.fg-an{display:flex;flex-wrap:wrap;gap:8px}
+.fg-g{display:flex;flex-direction:column;align-items:center;gap:2px}
+.fg-g>i.ct{padding:3px 11px;border-radius:8px;color:var(--ink)}
+.fg-g small{font-weight:700;font-size:.78rem;color:var(--ink)}
+.fg .k-S>i{background:color-mix(in srgb,#3f6fb5 20%,var(--sheet))}.fg :is(.k-V,.k-N)>i{background:color-mix(in srgb,#b25751 21%,var(--sheet))}.fg :is(.k-O,.k-E)>i{background:color-mix(in srgb,#2f7d6d 20%,var(--sheet))}.fg .k-A>i{background:color-mix(in srgb,#7a5c99 22%,var(--sheet))}.fg .k-C>i{background:color-mix(in srgb,#c08a1e 24%,var(--sheet))}
+.fg-cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}
+.fg-c{border:1px solid var(--line);border-top:3px solid var(--m,var(--icon));border-radius:10px;padding:10px 14px 12px;display:flex;flex-direction:column;gap:4px;background:var(--paper)}
+.fg-ct{color:var(--m,var(--ink))!important}
+.fg-ar{text-align:center;overflow-x:auto;padding-bottom:2px}
+.fg-n{display:inline-block;padding:7px 14px;border:1.5px solid var(--m,var(--icon));border-radius:10px;background:var(--sheet);line-height:1.4}
+.fg-n.fin{background:color-mix(in srgb,var(--m,var(--icon)) 13%,var(--sheet))}
+.fg-n small{display:block;color:var(--muted);font-size:.86rem}
+.fg-ar ul{display:flex;justify-content:center;gap:16px;list-style:none;margin:0;padding:0}
+.fg-ar li{flex:1 1 0;min-width:110px;margin:0}
+.fg-ar li::before{content:"";display:block;width:2px;height:12px;margin:0 auto;background:var(--m,var(--icon))}
+.fg-ar li{position:relative}.fg-ar li+li::after{content:"";position:absolute;top:0;right:50%;width:calc(100% + 16px);height:2px;background:var(--m,var(--icon))}
+.fg-br{display:table;margin:0 auto 6px;font-size:.9rem;font-weight:600}
+.fg-v{background:var(--soft);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.fg-v h3{margin:0}
+.fg-v ol{margin:0;padding-left:22px}
+.fg-v li{margin:4px 0}
+.fg-r{display:block;font-weight:600}
+.sans-rep .fg-r{display:none}
+.fg.trous .fg-t{display:inline-block;border-bottom:2px dotted var(--m,var(--icon));cursor:pointer;min-width:2.6em;text-align:center;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--m,var(--icon)) 8%,transparent)}
+.fg.trous .fg-t:not(.vu)>span{visibility:hidden}
+.fg.trous .fg-t:focus-visible{outline:2px solid var(--m,var(--icon));outline-offset:2px}
+.fg-suite{display:flex;flex-direction:column;gap:10px}
+.fg-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+html.dys .fg-dom li a,html.dys .fg,html.dys .fg-dom,html.dys .fg-c,html.dys .fg-n,html.dys .fg-def{border-color:var(--ink)}
+@media (max-width:640px){
+  .fg{padding:14px 14px 16px}
+  .fg-tw{overflow:visible}.fg-tw table,.fg-tw tbody,.fg-tw tr,.fg-tw td{display:block}.fg-tw thead{display:none}
+  .fg-tw tr{border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:8px;background:var(--paper)}.fg-tw tr:last-child{margin-bottom:0}
+  .fg-tw td{border:0;padding:3px 0}.fg-tw td[data-l]::before{content:attr(data-l);display:block;font-size:.72rem;font-weight:700;color:var(--muted)}
+  .fg-ar li+li::after{display:none}
+  .fg-ar ul{flex-direction:column;align-items:stretch;gap:0}.fg-ar li{min-width:0}
+}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
@@ -1876,6 +1977,7 @@ html.dys .nt-hist b.nt-rate{color:var(--ink)}
   .nt-hist td:nth-child(2),.nt-hist td:nth-child(3),.nt-hist td:nth-child(4){grid-column:1/-1}
   .nt-hist td:nth-child(4){color:var(--muted);font-size:.9rem}
 }
+@supports (text-box: trim-both cap alphabetic){.esp-bar .fcp-bar a{padding-top:calc(4px + .4em);padding-bottom:calc(4px + .4em)}} /* texte centré (labo.css, 22/12/2026) */
 
 /* Espace professeur */
 /* en-tête : même disposition que le Laboratoire (onglets en pastilles, menu du compte au bout de la ligne), 23/11/2026 */
@@ -2195,4 +2297,15 @@ body>.wrap{padding-top:0}
 .lt-copie-l { margin: 8px 0 4px; padding-left: 1.2em; display: grid; gap: 10px; }
 .lt-copie-l p { margin: 0 0 4px; }
 .lt-rep { margin: 0 0 4px; padding: 8px 12px; border-left: 3px solid var(--b-jaune, #e0b84a); background: var(--card2, rgba(0,0,0,.03)); border-radius: 6px; white-space: pre-wrap; font-size: .95rem; }
+/* écrits des défis (22/12/2026) : piège proposé à la classe, projection des pièges sans prénom */
+.tb-g-etat.piege{background:color-mix(in srgb,var(--m-appro,#7a6fb0) 20%,transparent);color:var(--ink)}
+.tb-pieges{margin-top:12px;align-items:center;gap:12px}
+.tb-proj{position:fixed;inset:0;z-index:1000;background:var(--paper,#fff);display:flex;align-items:center;justify-content:center;padding:4vh 6vw}
+.tb-proj-c{max-width:60rem;width:100%;display:flex;flex-direction:column;gap:2.4vh}
+.tb-proj-n{margin:0;color:var(--muted,#666);font-size:1.1rem}
+.tb-proj-cons{margin:0;font-size:clamp(1.1rem,2.2vw,1.6rem);color:var(--muted,#555)}
+.tb-proj-t{margin:0;font-size:clamp(1.6rem,4vw,3rem);line-height:1.4;font-weight:600}
+.tb-proj-b{gap:12px;margin-top:2vh}
+.tb-proj-t mark{background:color-mix(in srgb,var(--acc,#5d6890) 22%,transparent);color:inherit;border-radius:4px;padding:0 .1em}
+@supports (text-box: trim-both cap alphabetic){.p-maj .btn.small,.tb-cols .btn.small{padding-top:calc(3px + .4em);padding-bottom:calc(3px + .4em)}} /* texte centré (labo.css, 22/12/2026) */
 

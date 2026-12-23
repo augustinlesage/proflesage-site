@@ -1,14 +1,14 @@
-/* Bibliothèque de la classe (Augustin, 15/12/2026), d'après la maquette « bibliotheque-classe ».
-   Monté par la page d'accueil (index.html, preparerContenu) dans <div data-biblio> de la page « Lecture › Bibliothèque de la classe ».
-   - Visiteur et élève : catalogue (Grille ou Liste), cartouches « Emprunté » / « Perdu » calculés par le serveur.
-   - Élève connecté : rappel de ses retards + lien vers « Mes lectures » (espace personnel du Laboratoire).
+/* Bibliothèque de la classe (Augustin, 15/12/2026), d'après la maquette « bibliotheque-classe ».
+   Monté par la page d'accueil (index.html, preparerContenu) dans <div data-biblio> de la page « Lecture › Bibliothèque de la classe ».
+   - Visiteur et élève : catalogue (Grille ou Liste), cartouches « Emprunté » / « Perdu » calculés par le serveur.
+   - Élève connecté : rappel de ses retards + lien vers « Mes lectures » (espace personnel du Laboratoire).
    - Enseignant (mot de passe de l'espace professeur, sessionStorage labo.prof) : exemplaires, prêts, retours, états, jeux, ajout par ISBN.
-   - Mots-clés (18/12/2026) : filtre « Mot-clé » pour tous, colonne « Mots-clés » en liste ; l'enseignant les modifie titre par titre,
-     sur tous les titres affichés d'un coup, ou les renomme et les supprime partout (« Gérer les mots-clés »).
-   - Rangement (18/12/2026, « étagères par genre + une gommette par niveau de lecture ») : chaque titre a une étagère (genre, cote « R WOL »)
-     et un niveau ; filtres pour tous ; impression des étiquettes de dos, des pancartes et de la légende.
-     Le soir, Augustin : couleurs « trop discriminantes : le rouge va faire peur » → pictogrammes noirs sans couleur (plume, boussole, montagne),
-     et étiquettes « trop grosses pour des tranches de poche » → mini-étiquettes Avery 3666 (38 × 21,2 mm, 65 par feuille), collées dans la hauteur. */
+   - Mots-clés (18/12/2026) : filtre « Mot-clé » pour tous, colonne « Mots-clés » en liste ; l'enseignant les modifie titre par titre,
+     sur tous les titres affichés d'un coup, ou les renomme et les supprime partout (« Gérer les mots-clés »).
+   - Rangement (18/12/2026, « étagères par genre + une gommette par niveau de lecture ») : chaque titre a une étagère (genre, cote « R WOL »)
+     et un niveau ; filtres pour tous ; impression des étiquettes de dos, des pancartes, de la légende et du catalogue à cocher.
+     Le soir, Augustin : couleurs « trop discriminantes : le rouge va faire peur » → pictogrammes noirs sans couleur (plume, boussole, montagne),
+     et étiquettes « trop grosses pour des tranches de poche » → mini-étiquettes Avery 3666 (38 × 21,2 mm, 65 par feuille), collées dans la hauteur. */
 /*
    Serveur : /labo/api (labo/api/biblio.php). Toutes les règles (unicité, dates, droits) y sont vérifiées. */
 (function(){
@@ -107,7 +107,8 @@ function monter(racine){
 <p class="bib-note" id="bib-note" role="status" hidden></p>
 <div class="bib-tete">
   <h3 id="bib-titre">Catalogue</h3>
-  <button type="button" class="bib-b" id="bib-imp-b" hidden>Imprimer les étiquettes</button>
+  <details class="bib-menu bib-imp" id="bib-imp-b" hidden><summary class="bib-b">Imprimer<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="bib-menu-l"><button type="button" id="bib-imp-et">Imprimer les étiquettes</button><button type="button" id="bib-imp-cat">Imprimer le catalogue</button></div></details>
   <button type="button" class="bib-b" id="bib-mots-b" hidden>Ranger et mots-clés</button>
   <button type="button" class="bib-b principal" id="bib-ajout-livre" hidden>Ajouter un ouvrage</button>
   <button type="button" class="bib-b principal" id="bib-ajout-jeu" hidden>Ajouter un jeu</button>
@@ -251,11 +252,11 @@ function monter(racine){
 
   async function charger(){
     try {
-      const r = await fetch(ORIG + "/bibliotheque/catalogue.json?v=7"); base = await r.json();
+      const r = await fetch(ORIG + "/bibliotheque/catalogue.json?v=8"); base = await r.json();
     } catch(e){ annonce("Le catalogue ne s’est pas chargé. Recharge la page.", true); return; }
     if(role === "prof"){
       try { S = await appel("biblio", {}, true); }
-      catch(e){ S = null; role = "public"; annonce(e.status === 403 ? "Session enseignant expirée : reconnectez-vous dans l’espace professeur pour gérer les prêts." : e.message, true); }
+      catch(e){ S = null; role = "public"; annonce(e.status === 403 ? "Session enseignant expirée : reconnectez-vous dans l’espace professeur pour gérer les prêts." : e.message, true); }
     }
     if(role !== "prof"){
       try { const d = await appel("biblio-catalogue", {}); ajouts = d.ajouts || []; etats = d.etats || {}; motsPublics = d.keywords || {}; rangPublic = {etageres: d.etageres || {}, niveaux: d.niveaux || {}}; } catch(e){}
@@ -329,7 +330,7 @@ function monter(racine){
   }
   function etiquettesMots(b){
     const z = el("div", null, "bib-mots");
-    mots(b).forEach(m => { const x = bouton(m, () => filtrerMot(m), "bib-mot"); x.title = "Afficher les titres « " + m + " »"; z.append(x); });
+    mots(b).forEach(m => { const x = bouton(m, () => filtrerMot(m), "bib-mot"); x.title = "Afficher les titres « " + m + " »"; z.append(x); });
     return z;
   }
   function filtrerMot(m){ $("bib-mot").value = cleMot(m); $("bib-q").value = ""; limite = 30; afficher(); $("bib-mot").scrollIntoView({block: "nearest"}); }
@@ -490,7 +491,7 @@ function monter(racine){
     try {
       const d = await appel("biblio-op", corps, true);
       S = d; indexer(); preparerProf(); preparerMots(); annonce(d.message || ""); if(apres) apres(d); afficher(); return true;
-    } catch(e){ if(e.status === 403) annonce("Session enseignant expirée : reconnectez-vous dans l’espace professeur.", true); throw e; }
+    } catch(e){ if(e.status === 403) annonce("Session enseignant expirée : reconnectez-vous dans l’espace professeur.", true); throw e; }
   }
   $("bib-form").addEventListener("submit", async ev => {
     ev.preventDefault(); if(!action) return;
@@ -584,7 +585,7 @@ function monter(racine){
       const d = await appel("biblio-export", {}, true);
       const a = document.createElement("a"), u = URL.createObjectURL(new Blob([JSON.stringify(d, null, 1)], {type: "application/json"}));
       a.href = u; a.download = "bibliotheque-classe-" + d.aujourdhui + ".json"; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000);
-      const x = d.donnees; annonce("Base exportée : " + pluriel(x.exemplaires.length, "exemplaire") + ", " + pluriel(x.prets.length, "prêt") + ", " + pluriel(x.livres.length, "ouvrage ajouté", "ouvrages ajoutés") + ", " + pluriel(x.jeux.length, "jeu", "jeux") + ".");
+      const x = d.donnees; annonce("Base exportée : " + pluriel(x.exemplaires.length, "exemplaire") + ", " + pluriel(x.prets.length, "prêt") + ", " + pluriel(x.livres.length, "ouvrage ajouté", "ouvrages ajoutés") + ", " + pluriel(x.jeux.length, "jeu", "jeux") + ".");
     } catch(e){ annonce(e.message, true); }
   });
   let aImporter = null;
@@ -626,14 +627,14 @@ function monter(racine){
       const r = el("tr"), h = el("th", m.nom); h.scope = "row";
       const act = el("td"), ligne = el("div", null, "bib-mots-act");
       const ren = bouton("Renommer", () => {
-        const i = entree("text", m.nom); i.maxLength = 40; i.setAttribute("aria-label", "Nouveau nom de « " + m.nom + " »");
+        const i = entree("text", m.nom); i.maxLength = 40; i.setAttribute("aria-label", "Nouveau nom de « " + m.nom + " »");
         const ok = bouton("Enregistrer", () => renommer(m.nom, i.value.trim()), "bib-b principal");
         i.addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); ok.click(); } });
         ligne.replaceChildren(i, ok, bouton("Annuler", remplirGestion, "bib-b")); i.focus(); i.select();
       }, "bib-b");
       const sup = bouton("Supprimer", () => {
         if(sup.dataset.conf){ renommer(m.nom, ""); return; }
-        sup.dataset.conf = "1"; sup.textContent = "Confirmer : retirer de " + pluriel(m.n, "titre"); sup.classList.add("danger");
+        sup.dataset.conf = "1"; sup.textContent = "Confirmer : retirer de " + pluriel(m.n, "titre"); sup.classList.add("danger");
       }, "bib-b");
       ligne.append(ren, sup); act.append(ligne);
       r.append(h, el("td", String(m.n)), act); tb.append(r);
@@ -696,7 +697,7 @@ function monter(racine){
       });
     }
     if(opt.legende) h += `<section class="pan leg-p"><h1>Choisir un livre à son niveau</h1><p class="nb">Le pictogramme sur le dos du livre indique le niveau de lecture.</p>${legende}<p class="nb">La cote (par exemple R WOL) indique l’étagère et les trois premières lettres du nom de l’auteur.</p></section>`;
-    if(!h){ annonce("Rien à imprimer : choisissez au moins un élément.", true); return; }
+    if(!h){ annonce("Rien à imprimer : choisissez au moins un élément.", true); return; }
     const css = `@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font:12px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;color:#222;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .planche{width:210mm;height:297mm;padding:${M.top}mm 0 0 ${M.left}mm;display:grid;grid-template-columns:repeat(${M.cols},${M.w}mm);column-gap:${+(M.px - M.w).toFixed(2)}mm;grid-auto-rows:${M.h}mm;row-gap:${+(M.py - M.h).toFixed(2)}mm;align-content:start;break-after:page;overflow:hidden}
 .et{position:relative;overflow:hidden;outline:.2mm dotted #ccc;outline-offset:-.1mm}
@@ -714,12 +715,54 @@ function monter(racine){
 .leg{display:grid;gap:3mm;margin-top:8mm;text-align:left}.leg p{margin:0;font-size:16pt;display:flex;align-items:center;gap:4mm}
 .leg-p .leg p{font-size:22pt}.leg-p .g{width:14mm;height:14mm}
 section:last-child{break-after:auto}`;
+    lancerImpression("étiquettes", css, h);
+  }
+  /* page à imprimer (ou à enregistrer en PDF depuis la fenêtre d'impression) dans un cadre invisible */
+  function lancerImpression(nom, css, h){
     const f = document.createElement("iframe"); f.style.cssText = "position:fixed;width:0;height:0;border:0;right:0;bottom:0"; f.setAttribute("aria-hidden", "true");
-    f.srcdoc = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Bibliothèque de la classe · étiquettes</title><style>${css}</style></head><body>${h}</body></html>`;
-    f.onload = () => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch(e){} setTimeout(() => f.remove(), 60000); };
+    f.srcdoc = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Bibliothèque de la classe · ${nom}</title><style>${css}</style></head><body>${h}</body></html>`;
+    f.onload = () => { try {
+      /* catalogue : un texte trop long pour sa colonne est un peu réduit, pour tenir sur une seule ligne */
+      f.contentDocument.querySelectorAll("td").forEach(t => { if(t.scrollWidth > t.clientWidth) t.style.fontSize = Math.max(5.4, 7.6 * t.clientWidth / t.scrollWidth).toFixed(2) + "pt"; });
+      f.contentWindow.focus(); f.contentWindow.print(); } catch(e){} setTimeout(() => f.remove(), 60000); };
     document.body.append(f);
   }
-  $("bib-imp-b").addEventListener("click", () => {
+  /* catalogue complet pour le collationnement (Augustin, 22/12/2026) : A4 portrait, une référence = une ligne, une case à cocher devant,
+     dans l'ordre des rayons (étagère, puis cote). Pages découpées ici : entête et numéro de page identiques dans tous les navigateurs. */
+  function imprimerCatalogue(){
+    const PAR_PAGE = 45, livres = tousLivres();   /* 45 lignes de 5,7 mm par page */
+    const tri = (a, b) => cote(a).localeCompare(cote(b), "fr") || String(a.author || "").localeCompare(String(b.author || ""), "fr") || a.title.localeCompare(b.title, "fr", {numeric: true});
+    const avecEx = S.exemplaires.some(x => !(parId.get(x.livre) || {}).jeu && x.etat !== "replaced");
+    const lignes = [];
+    ETAGERES.forEach(([k, n]) => {
+      const L = livres.filter(b => etagere(b) === k).sort(tri); if(!L.length) return;
+      if(lignes.length % PAR_PAGE === PAR_PAGE - 1) lignes.push("");   /* pas de nom d'étagère seul en bas de page */
+      lignes.push(`<tr class="etg"><th colspan="${avecEx ? 8 : 6}">${n} (${k}) · ${pluriel(L.length, "titre")}</th></tr>`);
+      L.forEach(b => {
+        const st = stock(b.id), ex = st.tous.filter(x => x.etat !== "lost").length, pr = st.tous.filter(x => st.occ.has(x.id)).length;
+        lignes.push(`<tr><td><i class="case"></i></td><td>${echap(cote(b))}</td><td class="ti">${echap(b.title)}</td><td>${echap(b.author)}</td><td>${echap(b.publisher)}</td><td>${echap(b.isbn)}</td>${avecEx ? `<td class="n">${ex || ""}</td><td class="n">${pr || ""}</td>` : ""}</tr>`);
+      });
+    });
+    if(!lignes.length){ annonce("Le catalogue est vide.", true); return; }
+    const pages = Math.ceil(lignes.length / PAR_PAGE);
+    let h = "";
+    for(let p = 0; p < pages; p++) h += `<section><header><b>Bibliothèque de la classe · Catalogue</b><span>${pluriel(livres.length, "titre")} · imprimé le ${dateFr(aujourdhui())}</span></header>
+<table><colgroup><col style="width:6mm"><col style="width:15mm"><col><col style="width:37mm"><col style="width:35mm"><col style="width:23.5mm">${avecEx ? '<col style="width:7mm"><col style="width:10mm">' : ""}</colgroup>
+<thead><tr><th></th><th>Cote</th><th>Titre</th><th>Auteur</th><th>Éditeur</th><th>ISBN</th>${avecEx ? '<th class="n">Ex.</th><th class="n">Prêtés</th>' : ""}</tr></thead><tbody>${lignes.slice(p * PAR_PAGE, (p + 1) * PAR_PAGE).join("")}</tbody></table>
+<footer>${p + 1} / ${pages}</footer></section>`;
+    lancerImpression("catalogue", `@page{size:A4 portrait;margin:0}*{box-sizing:border-box}body{margin:0;font:7.7pt/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;color:#222;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section{position:relative;width:210mm;height:296mm;padding:10mm 9mm 0;overflow:hidden;break-after:page}section:last-child{break-after:auto}
+header{display:flex;justify-content:space-between;align-items:baseline;height:8mm;color:#555}header b{font-size:12pt;color:#222}
+table{width:100%;border-collapse:collapse;table-layout:fixed}tr{height:5.7mm}
+th,td{height:5.7mm;padding:0 .9mm;text-align:left;vertical-align:middle;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:.2mm solid #ccc}
+thead th{font-size:7.5pt;color:#555;border-bottom:.4mm solid #555}.ti{font-weight:600}.n{text-align:center;padding:0}
+.etg th{background:#eceef3;font-size:8.5pt}.case{display:block;width:3.4mm;height:3.4mm;border:.3mm solid #222;border-radius:.4mm}
+footer{position:absolute;right:9mm;bottom:7mm;color:#555}`, h);
+  }
+  $("bib-imp-b").addEventListener("keydown", ev => { if(ev.key === "Escape" && $("bib-imp-b").open){ $("bib-imp-b").open = false; $("bib-imp-b").querySelector("summary").focus(); } });
+  $("bib-imp-cat").addEventListener("click", () => { $("bib-imp-b").open = false; imprimerCatalogue(); });
+  $("bib-imp-et").addEventListener("click", () => {
+    $("bib-imp-b").open = false;
     const nbEx = S.exemplaires.filter(x => x.etat !== "replaced" && x.etat !== "lost" && !(parId.get(x.livre) || {}).jeu).length;
     $("bib-pr-ex").textContent = "Une par exemplaire de la classe (" + nbEx + ")"; $("bib-pr-af").textContent = "Une par titre affiché (" + affiches.filter(b => !b.jeu).length + ")";
     const r = $("bib-dlg-pr").querySelector('[name=etiq][value="' + (nbEx ? "exemplaires" : "affiches") + '"]'); r.checked = true;

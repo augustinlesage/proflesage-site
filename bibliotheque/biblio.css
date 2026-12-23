@@ -76,6 +76,10 @@
 .bib-menu-l{position:absolute;z-index:6;right:0;top:calc(100% + 6px);min-width:210px;display:grid;gap:4px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgb(0 0 0 / .14)}
 .bib-menu-l button{border:0;border-radius:8px;text-align:left;font-weight:500}
 .bib-menu-l button:hover{background:color-mix(in srgb,var(--g) 10%,var(--card))}
+/* bouton « Imprimer » avec sous-menu (22/12/2026) */
+.bib-imp{position:relative}
+.bib-imp>summary.bib-b{display:inline-flex;align-items:center;gap:6px;width:auto;height:auto;border:1px solid var(--line);border-radius:999px;font:inherit}
+.bib-imp>summary.bib-b:hover,.bib-imp[open]>summary.bib-b{border-color:var(--g)}
 
 /* tableaux */
 .bib-tab-z{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
