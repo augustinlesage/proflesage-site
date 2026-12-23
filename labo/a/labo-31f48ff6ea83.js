@@ -64382,9 +64382,399 @@ Object.assign(window.CARTES_FC, {
     "habitude"
    ],
    "Le passé simple présente des actions <b>achevées</b>, avec un début et une fin."
+  ],
+  [
+   "<i>La mer <u>était</u> calme et le ciel <u>semblait</u> immense.</i> Quelle est la valeur de l’imparfait ?",
+   "description",
+   [
+    "action de premier plan",
+    "description",
+    "habitude"
+   ],
+   "L’imparfait pose le <b>décor</b>, à l’arrière-plan."
+  ],
+  [
+   "<i>Chaque été, il <u>retournait</u> dans son village.</i> Quelle est la valeur de l’imparfait ?",
+   "habitude",
+   [
+    "action de premier plan",
+    "description",
+    "habitude"
+   ],
+   "<i>Chaque été</i> : action <b>répétée</b>, imparfait d’habitude."
+  ],
+  [
+   "<i>Elle <u>se leva</u>, <u>prit</u> son manteau et <u>sortit</u>.</i> Quelle est la valeur du passé simple ?",
+   "action de premier plan",
+   [
+    "action de premier plan",
+    "description",
+    "habitude"
+   ],
+   "<b>Succession d’actions</b> qui font avancer le récit."
+  ],
+  [
+   "<i>Le vieil homme <u>portait</u> une barbe blanche.</i> Quelle est la valeur de l’imparfait ?",
+   "description",
+   [
+    "action de premier plan",
+    "description",
+    "habitude"
+   ],
+   "<b>Portrait</b> d’un personnage : imparfait de description."
+  ],
+  [
+   "<i>Le dimanche, toute la famille <u>déjeunait</u> chez ma tante.</i> Quelle est la valeur de l’imparfait ?",
+   "habitude",
+   [
+    "action de premier plan",
+    "description",
+    "habitude"
+   ],
+   "<i>Le dimanche</i> = tous les dimanches : <b>habitude</b>."
+  ],
+  [
+   "<i>Il <u>marchait</u> depuis une heure quand l’orage éclata.</i> Quelle est la valeur de l’imparfait ?",
+   "action en cours, interrompue",
+   [
+    "action en cours, interrompue",
+    "action de premier plan",
+    "habitude"
+   ],
+   "L’imparfait montre une <b>action en train de se dérouler</b>, interrompue par une action au passé simple."
+  ],
+  [
+   "<i>Une minute plus tard, le train <u>déraillait</u>.</i> Quel effet produit cet imparfait ?",
+   "il met en valeur un évènement soudain",
+   [
+    "il met en valeur un évènement soudain",
+    "il décrit le décor",
+    "il exprime une habitude"
+   ],
+   "C’est un <b>imparfait de rupture</b> (ou narratif) : à la place d’un passé simple, il fait durer l’évènement et le met en valeur."
+  ],
+  [
+   "<i>Il <u>avait</u> toujours <u>rêvé</u> de voir la mer.</i> Quelle est la valeur du plus-que-parfait ?",
+   "antériorité dans le passé",
+   [
+    "antériorité dans le passé",
+    "action de premier plan",
+    "futur dans le passé"
+   ],
+   "Le plus-que-parfait exprime une action <b>antérieure</b> à d’autres actions passées."
+  ],
+  [
+   "<i>Il savait qu’elle <u>viendrait</u>.</i> Quelle est la valeur du conditionnel ?",
+   "futur dans le passé",
+   [
+    "futur dans le passé",
+    "politesse",
+    "hypothèse"
+   ],
+   "Dans un récit au passé, le conditionnel exprime un <b>futur vu depuis le passé</b>."
+  ],
+  [
+   "<i>Quand il <u>eut fini</u>, il partit.</i> Quelle est la valeur du passé antérieur ?",
+   "action juste antérieure à une autre",
+   [
+    "action juste antérieure à une autre",
+    "description",
+    "habitude"
+   ],
+   "Le passé antérieur exprime une action <b>achevée juste avant</b> une action au passé simple."
+  ],
+  [
+   "Dans un récit au passé, quel temps exprime les actions de premier plan ?",
+   "le passé simple",
+   [
+    "le passé simple",
+    "l’imparfait",
+    "le plus-que-parfait"
+   ],
+   "Le <b>passé simple</b> fait avancer l’histoire ; l’imparfait est le temps de l’arrière-plan."
+  ],
+  [
+   "<i>En 1789, le peuple <u>prend</u> la Bastille.</i> Quelle est la valeur du présent ?",
+   "présent de narration",
+   [
+    "présent de narration",
+    "présent d’habitude",
+    "présent de vérité générale"
+   ],
+   "Un fait <b>passé raconté au présent</b>, pour le rendre plus vivant."
+  ],
+  [
+   "<i>Il marchait dans la nuit. Soudain, une ombre <u>surgit</u> devant lui.</i> Pourquoi le passé simple ?",
+   "l’action est brève et soudaine",
+   [
+    "l’action est brève et soudaine",
+    "l’action se répète",
+    "c’est une description"
+   ],
+   "<i>Soudain</i> : <b>action brève</b> qui rompt l’arrière-plan."
+  ],
+  [
+   "Quel temps sert de base à un récit au passé, avec l’imparfait ?",
+   "le passé simple",
+   [
+    "le passé simple",
+    "le futur",
+    "le présent d’énonciation"
+   ],
+   "Le <b>couple passé simple / imparfait</b> est le système des temps du récit."
+  ],
+  [
+   "<i>Il était une fois une princesse qui <u>vivait</u> dans un château.</i> Quelle est la valeur de l’imparfait ?",
+   "description",
+   [
+    "action de premier plan",
+    "description",
+    "habitude"
+   ],
+   "La situation initiale : l’imparfait pose <b>le cadre</b> de l’histoire."
+  ],
+  [
+   "Quelle phrase contient un imparfait d’habitude ?",
+   "Tous les soirs, il lisait au lit.",
+   [
+    "Tous les soirs, il lisait au lit.",
+    "Il lisait quand on frappa.",
+    "La chambre était sombre."
+   ],
+   "<i>Tous les soirs</i> : <b>répétition</b>."
+  ],
+  [
+   "Quelle phrase contient un imparfait de description ?",
+   "Le jardin était plein de roses.",
+   [
+    "Le jardin était plein de roses.",
+    "Chaque matin, il arrosait le jardin.",
+    "Il arrosait quand il se mit à pleuvoir."
+   ],
+   "On décrit <b>le décor</b>."
+  ],
+  [
+   "<i>Il se tut. Il <u>avait compris</u>.</i> Quelle est la valeur du plus-que-parfait ?",
+   "antériorité dans le passé",
+   [
+    "antériorité dans le passé",
+    "action de premier plan",
+    "habitude"
+   ],
+   "Il a compris <b>avant</b> de se taire : antériorité."
+  ],
+  [
+   "<i>Elle <u>naquit</u> en 1900 et <u>mourut</u> en 1980.</i> Quelle est la valeur du passé simple ?",
+   "faits achevés, délimités dans le temps",
+   [
+    "faits achevés, délimités dans le temps",
+    "description",
+    "habitude"
+   ],
+   "Le passé simple présente des actions <b>achevées</b>, avec un début et une fin."
   ]
  ],
  "ceint:conjugaison-3-orange": [
+  [
+   "<i>Chut ! Le bébé <u>dort</u>.</i> Quelle est la valeur du présent ?",
+   "présent d’énonciation",
+   [
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude"
+   ],
+   "L’action a lieu <b>au moment où l’on parle</b>."
+  ],
+  [
+   "<i>Qui <u>vole</u> un œuf <u>vole</u> un bœuf.</i> Quelle est la valeur du présent ?",
+   "présent de vérité générale",
+   [
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude"
+   ],
+   "Un proverbe : c’est <b>vrai de tout temps</b>."
+  ],
+  [
+   "<i>Le mercredi, je <u>vais</u> à la piscine.</i> Quelle est la valeur du présent ?",
+   "présent d’habitude",
+   [
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude"
+   ],
+   "<i>Le mercredi</i> = tous les mercredis : <b>habitude</b>."
+  ],
+  [
+   "<i>Les angles d’un triangle <u>font</u> 180 degrés.</i> Quelle est la valeur du présent ?",
+   "présent de vérité générale",
+   [
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude"
+   ],
+   "Une règle de mathématiques, <b>toujours vraie</b>."
+  ],
+  [
+   "<i>Regarde, il <u>neige</u> !</i> Quelle est la valeur du présent ?",
+   "présent d’énonciation",
+   [
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude"
+   ],
+   "Cela se passe <b>maintenant</b>, pendant qu’on parle."
+  ],
+  [
+   "<i>Tous les matins, mon père <u>boit</u> un café.</i> Quelle est la valeur du présent ?",
+   "présent d’habitude",
+   [
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude"
+   ],
+   "<i>Tous les matins</i> : <b>action répétée</b>."
+  ],
+  [
+   "<i>Je <u>pars</u> demain pour Lyon.</i> Quelle est la valeur du présent ?",
+   "futur proche",
+   [
+    "futur proche",
+    "passé récent",
+    "vérité générale"
+   ],
+   "Le présent peut exprimer un <b>futur proche</b>, avec un indicateur de temps (<i>demain</i>)."
+  ],
+  [
+   "<i>Je <u>sors</u> à l’instant de chez le médecin.</i> Quelle est la valeur du présent ?",
+   "passé récent",
+   [
+    "futur proche",
+    "passé récent",
+    "habitude"
+   ],
+   "<i>à l’instant</i> : le présent exprime un <b>passé très proche</b>."
+  ],
+  [
+   "<i>J’<u>ai fini</u> mes devoirs.</i> Quelle est la valeur du passé composé ?",
+   "action passée et achevée",
+   [
+    "action passée et achevée",
+    "futur",
+    "habitude"
+   ],
+   "Dans le discours, le passé composé exprime une <b>action passée</b>, liée au présent."
+  ],
+  [
+   "<i>Tu <u>rangeras</u> ta chambre.</i> Quelle est la valeur du futur ?",
+   "un ordre",
+   [
+    "un ordre",
+    "une hypothèse",
+    "une habitude"
+   ],
+   "Le futur peut exprimer un <b>ordre</b> atténué ou ferme."
+  ],
+  [
+   "<i>Demain, il <u>fera</u> beau.</i> Quelle est la valeur du futur ?",
+   "action à venir",
+   [
+    "action à venir",
+    "ordre",
+    "vérité générale"
+   ],
+   "Le futur situe l’action <b>après le moment où l’on parle</b>."
+  ],
+  [
+   "<i>Je <u>voudrais</u> un renseignement.</i> Quelle est la valeur du conditionnel ?",
+   "politesse",
+   [
+    "politesse",
+    "futur dans le passé",
+    "certitude"
+   ],
+   "Le conditionnel <b>atténue</b> la demande."
+  ],
+  [
+   "<i>Selon la radio, l’accident <u>aurait fait</u> deux blessés.</i> Quelle est la valeur du conditionnel ?",
+   "information non vérifiée",
+   [
+    "information non vérifiée",
+    "politesse",
+    "ordre"
+   ],
+   "Le journaliste ne <b>prend pas en charge</b> l’information."
+  ],
+  [
+   "Quels temps appartiennent au système du discours ?",
+   "présent, passé composé, futur",
+   [
+    "présent, passé composé, futur",
+    "passé simple, imparfait, plus-que-parfait",
+    "passé antérieur, passé simple"
+   ],
+   "Le discours s’organise autour du <b>moment où l’on parle</b> : présent, passé composé, futur."
+  ],
+  [
+   "<i>Quand tu <u>auras fini</u>, tu m’appelleras.</i> Quelle est la valeur du futur antérieur ?",
+   "action future achevée avant une autre",
+   [
+    "action future achevée avant une autre",
+    "action passée",
+    "hypothèse"
+   ],
+   "Le futur antérieur exprime une action <b>achevée avant</b> une autre action future."
+  ],
+  [
+   "<i>L’eau <u>bout</u> à 100 degrés.</i> Quelle est la valeur du présent ?",
+   "présent de vérité générale",
+   [
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude"
+   ],
+   "Une loi physique : <b>toujours vraie</b>."
+  ],
+  [
+   "Dans une lettre, <i>Je t’<u>écris</u> depuis ma chambre.</i> Quelle est la valeur du présent ?",
+   "présent d’énonciation",
+   [
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude"
+   ],
+   "L’action se passe <b>au moment où l’on écrit</b>."
+  ],
+  [
+   "<i>Il <u>aura</u> sans doute oublié.</i> Quelle est la valeur du futur antérieur ?",
+   "une supposition",
+   [
+    "une supposition",
+    "un ordre",
+    "une action future"
+   ],
+   "Le futur antérieur peut exprimer une <b>hypothèse</b> sur un fait passé."
+  ],
+  [
+   "<i>Mais où <u>ai</u>-je <u>mis</u> mes clés ?</i> Quel temps est employé ?",
+   "passé composé",
+   [
+    "passé composé",
+    "passé simple",
+    "plus-que-parfait"
+   ],
+   "<b><i>ai mis</i></b> : passé composé, le temps du passé dans le discours."
+  ],
+  [
+   "Pourquoi le passé composé dans <i>« Je suis arrivé hier », dit-il.</i> ?",
+   "on est dans le discours d’un personnage",
+   [
+    "on est dans le discours d’un personnage",
+    "on décrit le décor",
+    "on raconte une légende"
+   ],
+   "Dans les <b>paroles d’un personnage</b>, on emploie le système du discours."
+  ],
   [
    "<i>Chut ! Le bébé <u>dort</u>.</i> Quelle est la valeur du présent ?",
    "présent d’énonciation",
@@ -66571,6 +66961,202 @@ Object.assign(window.CARTES_FC, {
     "apprenaient"
    ],
    "<i>apprendre</i> : <b><i>ils apprirent</i></b>."
+  ],
+  [
+   "<i>Nous ___ la rivière à la nage. (traverser)</i> (passé simple)",
+   "traversâmes",
+   [
+    "traversâmes",
+    "traversions",
+    "traversèrent"
+   ],
+   "Passé simple : <i>-ai, -as, -a, -âmes, -âtes, -èrent</i> (verbes en <i>-er</i>) ; <i>-is, -is, -it, -îmes, -îtes, -irent</i> ; <i>-us, -us, -ut, -ûmes, -ûtes, -urent</i>. L’accent circonflexe des terminaisons <i>-âmes, -îmes, -ûmes</i> est conservé."
+  ],
+  [
+   "<i>Je ___ un cri. (pousser)</i> (passé simple)",
+   "poussai",
+   [
+    "poussai",
+    "poussais",
+    "poussa"
+   ],
+   "Passé simple : <i>-ai, -as, -a, -âmes, -âtes, -èrent</i> (verbes en <i>-er</i>) ; <i>-is, -is, -it, -îmes, -îtes, -irent</i> ; <i>-us, -us, -ut, -ûmes, -ûtes, -urent</i>. L’accent circonflexe des terminaisons <i>-âmes, -îmes, -ûmes</i> est conservé."
+  ],
+  [
+   "<i>Tu ___ le premier. (arriver)</i> (passé simple)",
+   "arrivas",
+   [
+    "arrivas",
+    "arrivais",
+    "arriva"
+   ],
+   "Passé simple : <i>-ai, -as, -a, -âmes, -âtes, -èrent</i> (verbes en <i>-er</i>) ; <i>-is, -is, -it, -îmes, -îtes, -irent</i> ; <i>-us, -us, -ut, -ûmes, -ûtes, -urent</i>. L’accent circonflexe des terminaisons <i>-âmes, -îmes, -ûmes</i> est conservé."
+  ],
+  [
+   "<i>Vous ___ la porte. (ouvrir)</i> (passé simple)",
+   "ouvrîtes",
+   [
+    "ouvrîtes",
+    "ouvriez",
+    "ouvrirent"
+   ],
+   "Passé simple : <i>-ai, -as, -a, -âmes, -âtes, -èrent</i> (verbes en <i>-er</i>) ; <i>-is, -is, -it, -îmes, -îtes, -irent</i> ; <i>-us, -us, -ut, -ûmes, -ûtes, -urent</i>. L’accent circonflexe des terminaisons <i>-âmes, -îmes, -ûmes</i> est conservé."
+  ],
+  [
+   "<i>Je ___ la lettre. (lire)</i> (passé simple)",
+   "lus",
+   [
+    "lus",
+    "lisais",
+    "lut"
+   ],
+   "Passé simple : <i>-ai, -as, -a, -âmes, -âtes, -èrent</i> (verbes en <i>-er</i>) ; <i>-is, -is, -it, -îmes, -îtes, -irent</i> ; <i>-us, -us, -ut, -ûmes, -ûtes, -urent</i>. L’accent circonflexe des terminaisons <i>-âmes, -îmes, -ûmes</i> est conservé."
+  ],
+  [
+   "<i>Nous ___ du bruit. (entendre)</i> (passé simple)",
+   "entendîmes",
+   [
+    "entendîmes",
+    "entendions",
+    "entendirent"
+   ],
+   "Passé simple : <i>-ai, -as, -a, -âmes, -âtes, -èrent</i> (verbes en <i>-er</i>) ; <i>-is, -is, -it, -îmes, -îtes, -irent</i> ; <i>-us, -us, -ut, -ûmes, -ûtes, -urent</i>. L’accent circonflexe des terminaisons <i>-âmes, -îmes, -ûmes</i> est conservé."
+  ],
+  [
+   "<i>Tu ___ ton chemin. (choisir)</i> (passé simple)",
+   "choisis",
+   [
+    "choisis",
+    "choisissais",
+    "choisit"
+   ],
+   "Passé simple : <i>-ai, -as, -a, -âmes, -âtes, -èrent</i> (verbes en <i>-er</i>) ; <i>-is, -is, -it, -îmes, -îtes, -irent</i> ; <i>-us, -us, -ut, -ûmes, -ûtes, -urent</i>. L’accent circonflexe des terminaisons <i>-âmes, -îmes, -ûmes</i> est conservé."
+  ],
+  [
+   "<i>Je ___ mon manteau. (prendre)</i> (passé simple)",
+   "pris",
+   [
+    "pris",
+    "prenais",
+    "prit"
+   ],
+   "Passé simple : <i>-ai, -as, -a, -âmes, -âtes, -èrent</i> (verbes en <i>-er</i>) ; <i>-is, -is, -it, -îmes, -îtes, -irent</i> ; <i>-us, -us, -ut, -ûmes, -ûtes, -urent</i>. L’accent circonflexe des terminaisons <i>-âmes, -îmes, -ûmes</i> est conservé."
+  ],
+  [
+   "<i>Vous ___ raison. (avoir)</i> (passé simple)",
+   "eûtes",
+   [
+    "eûtes",
+    "aviez",
+    "eurent"
+   ],
+   "Passé simple : <i>-ai, -as, -a, -âmes, -âtes, -èrent</i> (verbes en <i>-er</i>) ; <i>-is, -is, -it, -îmes, -îtes, -irent</i> ; <i>-us, -us, -ut, -ûmes, -ûtes, -urent</i>. L’accent circonflexe des terminaisons <i>-âmes, -îmes, -ûmes</i> est conservé."
+  ],
+  [
+   "<i>Nous ___ très heureux. (être)</i> (passé simple)",
+   "fûmes",
+   [
+    "fûmes",
+    "étions",
+    "furent"
+   ],
+   "Passé simple : <i>-ai, -as, -a, -âmes, -âtes, -èrent</i> (verbes en <i>-er</i>) ; <i>-is, -is, -it, -îmes, -îtes, -irent</i> ; <i>-us, -us, -ut, -ûmes, -ûtes, -urent</i>. L’accent circonflexe des terminaisons <i>-âmes, -îmes, -ûmes</i> est conservé."
+  ],
+  [
+   "<i>Je ___ au village. (revenir)</i> (passé simple)",
+   "revins",
+   [
+    "revins",
+    "revenais",
+    "revint"
+   ],
+   "Passé simple : <i>-ai, -as, -a, -âmes, -âtes, -èrent</i> (verbes en <i>-er</i>) ; <i>-is, -is, -it, -îmes, -îtes, -irent</i> ; <i>-us, -us, -ut, -ûmes, -ûtes, -urent</i>. L’accent circonflexe des terminaisons <i>-âmes, -îmes, -ûmes</i> est conservé."
+  ],
+  [
+   "<i>Tu ___ la vérité. (dire)</i> (passé simple)",
+   "dis",
+   [
+    "dis",
+    "disais",
+    "dit"
+   ],
+   "Passé simple : <i>-ai, -as, -a, -âmes, -âtes, -èrent</i> (verbes en <i>-er</i>) ; <i>-is, -is, -it, -îmes, -îtes, -irent</i> ; <i>-us, -us, -ut, -ûmes, -ûtes, -urent</i>. L’accent circonflexe des terminaisons <i>-âmes, -îmes, -ûmes</i> est conservé."
+  ],
+  [
+   "<i>Nous ___ le loup. (voir)</i> (passé simple)",
+   "vîmes",
+   [
+    "vîmes",
+    "voyions",
+    "virent"
+   ],
+   "Passé simple : <i>-ai, -as, -a, -âmes, -âtes, -èrent</i> (verbes en <i>-er</i>) ; <i>-is, -is, -it, -îmes, -îtes, -irent</i> ; <i>-us, -us, -ut, -ûmes, -ûtes, -urent</i>. L’accent circonflexe des terminaisons <i>-âmes, -îmes, -ûmes</i> est conservé."
+  ],
+  [
+   "<i>Vous ___ vite. (courir)</i> (passé simple)",
+   "courûtes",
+   [
+    "courûtes",
+    "couriez",
+    "coururent"
+   ],
+   "Passé simple : <i>-ai, -as, -a, -âmes, -âtes, -èrent</i> (verbes en <i>-er</i>) ; <i>-is, -is, -it, -îmes, -îtes, -irent</i> ; <i>-us, -us, -ut, -ûmes, -ûtes, -urent</i>. L’accent circonflexe des terminaisons <i>-âmes, -îmes, -ûmes</i> est conservé."
+  ],
+  [
+   "<i>Je ___ la tête. (tourner)</i> (passé simple)",
+   "tournai",
+   [
+    "tournai",
+    "tournais",
+    "tourna"
+   ],
+   "Passé simple : <i>-ai, -as, -a, -âmes, -âtes, -èrent</i> (verbes en <i>-er</i>) ; <i>-is, -is, -it, -îmes, -îtes, -irent</i> ; <i>-us, -us, -ut, -ûmes, -ûtes, -urent</i>. L’accent circonflexe des terminaisons <i>-âmes, -îmes, -ûmes</i> est conservé."
+  ],
+  [
+   "<i>Tu ___ un gâteau. (faire)</i> (passé simple)",
+   "fis",
+   [
+    "fis",
+    "faisais",
+    "fit"
+   ],
+   "Passé simple : <i>-ai, -as, -a, -âmes, -âtes, -èrent</i> (verbes en <i>-er</i>) ; <i>-is, -is, -it, -îmes, -îtes, -irent</i> ; <i>-us, -us, -ut, -ûmes, -ûtes, -urent</i>. L’accent circonflexe des terminaisons <i>-âmes, -îmes, -ûmes</i> est conservé."
+  ],
+  [
+   "<i>je chantai</i> est à…",
+   "passé simple",
+   [
+    "imparfait",
+    "passé simple"
+   ],
+   "Avec <i>je</i>, le passé simple des verbes en <i>-er</i> finit par <b><i>-ai</i></b>, l’imparfait par <b><i>-ais</i></b>."
+  ],
+  [
+   "<i>je chantais</i> est à…",
+   "imparfait",
+   [
+    "imparfait",
+    "passé simple"
+   ],
+   "Avec <i>je</i>, le passé simple des verbes en <i>-er</i> finit par <b><i>-ai</i></b>, l’imparfait par <b><i>-ais</i></b>."
+  ],
+  [
+   "<i>nous partîmes</i> est à…",
+   "passé simple",
+   [
+    "imparfait",
+    "passé simple"
+   ],
+   "Avec <i>je</i>, le passé simple des verbes en <i>-er</i> finit par <b><i>-ai</i></b>, l’imparfait par <b><i>-ais</i></b>."
+  ],
+  [
+   "<i>nous partions</i> est à…",
+   "imparfait",
+   [
+    "imparfait",
+    "passé simple"
+   ],
+   "Avec <i>je</i>, le passé simple des verbes en <i>-er</i> finit par <b><i>-ai</i></b>, l’imparfait par <b><i>-ais</i></b>."
   ]
  ],
  "ceint:conjugaison-5-marron": [
@@ -70496,6 +71082,146 @@ Object.assign(window.CARTES_FC, {
     "Je lis pendant que ma sœur dessine."
    ],
    "<b><i>et</i></b> est une conjonction de coordination."
+  ],
+  [
+   "Dans <i>Il pleut, je reste à la maison.</i>, les propositions sont…",
+   "juxtaposées",
+   [
+    "juxtaposées",
+    "coordonnées",
+    "subordonnées"
+   ],
+   "<b>Juxtaposées</b> : séparées par une virgule, un point-virgule ou deux-points ; <b>coordonnées</b> : reliées par une conjonction de coordination (<i>mais, ou, et, or, ni, car</i>)."
+  ],
+  [
+   "Dans <i>Il pleut et je reste à la maison.</i>, les propositions sont…",
+   "coordonnées",
+   [
+    "juxtaposées",
+    "coordonnées",
+    "subordonnées"
+   ],
+   "<b>Juxtaposées</b> : séparées par une virgule, un point-virgule ou deux-points ; <b>coordonnées</b> : reliées par une conjonction de coordination (<i>mais, ou, et, or, ni, car</i>)."
+  ],
+  [
+   "Dans <i>Je travaille ; mon frère dort.</i>, les propositions sont…",
+   "juxtaposées",
+   [
+    "juxtaposées",
+    "coordonnées",
+    "subordonnées"
+   ],
+   "<b>Juxtaposées</b> : séparées par une virgule, un point-virgule ou deux-points ; <b>coordonnées</b> : reliées par une conjonction de coordination (<i>mais, ou, et, or, ni, car</i>)."
+  ],
+  [
+   "Dans <i>Je voulais venir, mais j’étais malade.</i>, les propositions sont…",
+   "coordonnées",
+   [
+    "juxtaposées",
+    "coordonnées",
+    "subordonnées"
+   ],
+   "<b>Juxtaposées</b> : séparées par une virgule, un point-virgule ou deux-points ; <b>coordonnées</b> : reliées par une conjonction de coordination (<i>mais, ou, et, or, ni, car</i>)."
+  ],
+  [
+   "Dans <i>Elle chante, il danse, ils rient.</i>, les propositions sont…",
+   "juxtaposées",
+   [
+    "juxtaposées",
+    "coordonnées",
+    "subordonnées"
+   ],
+   "<b>Juxtaposées</b> : séparées par une virgule, un point-virgule ou deux-points ; <b>coordonnées</b> : reliées par une conjonction de coordination (<i>mais, ou, et, or, ni, car</i>)."
+  ],
+  [
+   "Dans <i>Tu viens ou tu restes ?</i>, les propositions sont…",
+   "coordonnées",
+   [
+    "juxtaposées",
+    "coordonnées",
+    "subordonnées"
+   ],
+   "<b>Juxtaposées</b> : séparées par une virgule, un point-virgule ou deux-points ; <b>coordonnées</b> : reliées par une conjonction de coordination (<i>mais, ou, et, or, ni, car</i>)."
+  ],
+  [
+   "<i>Il est fatigué ___ il a couru.</i>",
+   "car",
+   [
+    "car",
+    "mais",
+    "ni"
+   ],
+   "Chaque conjonction de coordination exprime un lien : <i>car</i> (cause), <i>mais</i> (opposition), <i>or</i> (nouvel élément), <i>ou</i> (choix), <i>et</i> (addition), <i>ni</i> (négation)."
+  ],
+  [
+   "<i>Je voulais sortir, ___ il pleuvait.</i>",
+   "mais",
+   [
+    "mais",
+    "car",
+    "ni"
+   ],
+   "Chaque conjonction de coordination exprime un lien : <i>car</i> (cause), <i>mais</i> (opposition), <i>or</i> (nouvel élément), <i>ou</i> (choix), <i>et</i> (addition), <i>ni</i> (négation)."
+  ],
+  [
+   "<i>Tous les chats sont mortels ; ___ Socrate est un chat.</i>",
+   "or",
+   [
+    "or",
+    "car",
+    "ni"
+   ],
+   "Chaque conjonction de coordination exprime un lien : <i>car</i> (cause), <i>mais</i> (opposition), <i>or</i> (nouvel élément), <i>ou</i> (choix), <i>et</i> (addition), <i>ni</i> (négation)."
+  ],
+  [
+   "<i>Il n’aime ___ le thé ___ le café.</i>",
+   "ni / ni",
+   [
+    "ni / ni",
+    "ou / ou",
+    "et / et"
+   ],
+   "Chaque conjonction de coordination exprime un lien : <i>car</i> (cause), <i>mais</i> (opposition), <i>or</i> (nouvel élément), <i>ou</i> (choix), <i>et</i> (addition), <i>ni</i> (négation)."
+  ],
+  [
+   "<i>Tu prends du jus ___ de l’eau ?</i>",
+   "ou",
+   [
+    "ou",
+    "car",
+    "ni"
+   ],
+   "Chaque conjonction de coordination exprime un lien : <i>car</i> (cause), <i>mais</i> (opposition), <i>or</i> (nouvel élément), <i>ou</i> (choix), <i>et</i> (addition), <i>ni</i> (négation)."
+  ],
+  [
+   "<i>J’ai faim ___ soif.</i>",
+   "et",
+   [
+    "et",
+    "car",
+    "or"
+   ],
+   "Chaque conjonction de coordination exprime un lien : <i>car</i> (cause), <i>mais</i> (opposition), <i>or</i> (nouvel élément), <i>ou</i> (choix), <i>et</i> (addition), <i>ni</i> (négation)."
+  ],
+  [
+   "Quel mot est une conjonction de coordination ?",
+   "car",
+   [
+    "car",
+    "donc",
+    "parce que"
+   ],
+   "Les conjonctions de coordination sont <b><i>mais, ou, et, or, ni, car</i></b>. <i>donc</i> est un <b>adverbe</b> de liaison (on peut le déplacer : <i>il est donc parti</i>)."
+  ],
+  [
+   "<i>donc</i> est…",
+   "un adverbe",
+   [
+    "un adverbe",
+    "une conjonction de coordination",
+    "une préposition"
+   ],
+   "Les conjonctions de coordination sont <b><i>mais, ou, et, or, ni, car</i></b>. <i>donc</i> est un <b>adverbe</b> de liaison (on peut le déplacer : <i>il est donc parti</i>)."
   ]
  ],
  "ceint:grammaire-5-jaune": [
@@ -71504,6 +72230,206 @@ Object.assign(window.CARTES_FC, {
     "Finis ton dessin."
    ],
    "Le sujet est <b>inversé</b> (<i>as-tu</i>) et la phrase finit par un point d’interrogation."
+  ],
+  [
+   "Quel est le type de la phrase <i>Ferme la fenêtre, s’il te plait.</i> ?",
+   "impérative",
+   [
+    "déclarative",
+    "interrogative",
+    "impérative"
+   ],
+   "Une phrase <b>déclarative</b> donne une information ; <b>interrogative</b>, elle pose une question ; <b>impérative</b>, elle donne un ordre ou un conseil (verbe à l’impératif, sans sujet)."
+  ],
+  [
+   "Quel est le type de la phrase <i>Mon chat dort sur le canapé.</i> ?",
+   "déclarative",
+   [
+    "déclarative",
+    "interrogative",
+    "impérative"
+   ],
+   "Une phrase <b>déclarative</b> donne une information ; <b>interrogative</b>, elle pose une question ; <b>impérative</b>, elle donne un ordre ou un conseil (verbe à l’impératif, sans sujet)."
+  ],
+  [
+   "Quel est le type de la phrase <i>Est-ce que tu viens au parc ?</i> ?",
+   "interrogative",
+   [
+    "déclarative",
+    "interrogative",
+    "impérative"
+   ],
+   "Une phrase <b>déclarative</b> donne une information ; <b>interrogative</b>, elle pose une question ; <b>impérative</b>, elle donne un ordre ou un conseil (verbe à l’impératif, sans sujet)."
+  ],
+  [
+   "Quel est le type de la phrase <i>Ne cours pas dans le couloir.</i> ?",
+   "impérative",
+   [
+    "déclarative",
+    "interrogative",
+    "impérative"
+   ],
+   "Une phrase <b>déclarative</b> donne une information ; <b>interrogative</b>, elle pose une question ; <b>impérative</b>, elle donne un ordre ou un conseil (verbe à l’impératif, sans sujet)."
+  ],
+  [
+   "Quel est le type de la phrase <i>Où as-tu rangé mes clés ?</i> ?",
+   "interrogative",
+   [
+    "déclarative",
+    "interrogative",
+    "impérative"
+   ],
+   "Une phrase <b>déclarative</b> donne une information ; <b>interrogative</b>, elle pose une question ; <b>impérative</b>, elle donne un ordre ou un conseil (verbe à l’impératif, sans sujet)."
+  ],
+  [
+   "Quel est le type de la phrase <i>Nous partirons demain matin.</i> ?",
+   "déclarative",
+   [
+    "déclarative",
+    "interrogative",
+    "impérative"
+   ],
+   "Une phrase <b>déclarative</b> donne une information ; <b>interrogative</b>, elle pose une question ; <b>impérative</b>, elle donne un ordre ou un conseil (verbe à l’impératif, sans sujet)."
+  ],
+  [
+   "Quel est le type de la phrase <i>Prenez vos cahiers.</i> ?",
+   "impérative",
+   [
+    "déclarative",
+    "interrogative",
+    "impérative"
+   ],
+   "Une phrase <b>déclarative</b> donne une information ; <b>interrogative</b>, elle pose une question ; <b>impérative</b>, elle donne un ordre ou un conseil (verbe à l’impératif, sans sujet)."
+  ],
+  [
+   "Quel est le type de la phrase <i>Tu as fini tes devoirs ?</i> ?",
+   "interrogative",
+   [
+    "déclarative",
+    "interrogative",
+    "impérative"
+   ],
+   "Une phrase <b>déclarative</b> donne une information ; <b>interrogative</b>, elle pose une question ; <b>impérative</b>, elle donne un ordre ou un conseil (verbe à l’impératif, sans sujet)."
+  ],
+  [
+   "Quel est le type de la phrase <i>Le soleil brille.</i> ?",
+   "déclarative",
+   [
+    "déclarative",
+    "interrogative",
+    "impérative"
+   ],
+   "Une phrase <b>déclarative</b> donne une information ; <b>interrogative</b>, elle pose une question ; <b>impérative</b>, elle donne un ordre ou un conseil (verbe à l’impératif, sans sujet)."
+  ],
+  [
+   "Quel est le type de la phrase <i>Allons au cinéma !</i> ?",
+   "impérative",
+   [
+    "déclarative",
+    "interrogative",
+    "impérative"
+   ],
+   "Verbe à l’<b>impératif</b> sans sujet : phrase impérative (le point d’exclamation marque en plus la forme exclamative)."
+  ],
+  [
+   "Quel est le type de la phrase <i>Quelle heure est-il ?</i> ?",
+   "interrogative",
+   [
+    "déclarative",
+    "interrogative",
+    "impérative"
+   ],
+   "Une phrase <b>déclarative</b> donne une information ; <b>interrogative</b>, elle pose une question ; <b>impérative</b>, elle donne un ordre ou un conseil (verbe à l’impératif, sans sujet)."
+  ],
+  [
+   "Quel est le type de la phrase <i>Comme il fait chaud aujourd’hui !</i> ?",
+   "déclarative",
+   [
+    "déclarative",
+    "interrogative",
+    "impérative"
+   ],
+   "Cette phrase donne une information avec une émotion : elle est de type <b>déclaratif</b>, à la <b>forme exclamative</b>. L’exclamation n’est pas un type de phrase."
+  ],
+  [
+   "Transforme en phrase interrogative : <i>Tu aimes le chocolat.</i>",
+   "Aimes-tu le chocolat ?",
+   [
+    "Aimes-tu le chocolat ?",
+    "Aime le chocolat !",
+    "Tu aimes le chocolat."
+   ],
+   "On change le type de phrase en changeant la <b>construction</b> et la <b>ponctuation</b>."
+  ],
+  [
+   "Transforme en phrase impérative : <i>Tu ranges ta chambre.</i>",
+   "Range ta chambre.",
+   [
+    "Range ta chambre.",
+    "Ranges-tu ta chambre ?",
+    "Tu ranges ta chambre ?"
+   ],
+   "On change le type de phrase en changeant la <b>construction</b> et la <b>ponctuation</b>."
+  ],
+  [
+   "Transforme en phrase déclarative : <i>Viens-tu demain ?</i>",
+   "Tu viens demain.",
+   [
+    "Tu viens demain.",
+    "Viens demain.",
+    "Est-ce que tu viens demain ?"
+   ],
+   "On change le type de phrase en changeant la <b>construction</b> et la <b>ponctuation</b>."
+  ],
+  [
+   "Transforme en phrase impérative : <i>Vous écoutez la consigne.</i>",
+   "Écoutez la consigne.",
+   [
+    "Écoutez la consigne.",
+    "Écoutez-vous la consigne ?",
+    "Vous écoutez la consigne ?"
+   ],
+   "On change le type de phrase en changeant la <b>construction</b> et la <b>ponctuation</b>."
+  ],
+  [
+   "Quel signe termine une phrase interrogative ?",
+   "un point d’interrogation",
+   [
+    "un point d’interrogation",
+    "un point",
+    "une virgule"
+   ],
+   "Il y a <b>trois types</b> de phrases : déclarative, interrogative, impérative. L’exclamation est une <b>forme</b> qui peut s’ajouter à chacun."
+  ],
+  [
+   "Dans une phrase impérative, le sujet…",
+   "n’est pas exprimé",
+   [
+    "n’est pas exprimé",
+    "est toujours je",
+    "est toujours en fin de phrase"
+   ],
+   "Il y a <b>trois types</b> de phrases : déclarative, interrogative, impérative. L’exclamation est une <b>forme</b> qui peut s’ajouter à chacun."
+  ],
+  [
+   "<i>Quel beau dessin !</i> est une phrase à la forme…",
+   "exclamative",
+   [
+    "exclamative",
+    "interrogative",
+    "négative"
+   ],
+   "Il y a <b>trois types</b> de phrases : déclarative, interrogative, impérative. L’exclamation est une <b>forme</b> qui peut s’ajouter à chacun."
+  ],
+  [
+   "Combien y a-t-il de types de phrases ?",
+   "trois",
+   [
+    "deux",
+    "trois",
+    "quatre"
+   ],
+   "Il y a <b>trois types</b> de phrases : déclarative, interrogative, impérative. L’exclamation est une <b>forme</b> qui peut s’ajouter à chacun."
   ]
  ],
  "ceint:grammaire-6-verte": [
@@ -81018,6 +81944,206 @@ Object.assign(window.CARTES_FC, {
  ],
  "ceint:vocabulaire-4-blanche": [
   [
+   "Quel mot contient le radical grec <i>bio</i> (« la vie ») ?",
+   "biologie",
+   [
+    "bibliothèque",
+    "bicyclette",
+    "biologie"
+   ],
+   "Le radical grec <i>bio</i> signifie <b>la vie</b>."
+  ],
+  [
+   "Quel mot contient le radical grec <i>géo</i> (« la terre ») ?",
+   "géographie",
+   [
+    "géant",
+    "génie",
+    "géographie"
+   ],
+   "Le radical grec <i>géo</i> signifie <b>la terre</b>."
+  ],
+  [
+   "Quel mot contient le radical grec <i>thermo</i> (« la chaleur ») ?",
+   "thermomètre",
+   [
+    "terminal",
+    "thermomètre",
+    "théâtre"
+   ],
+   "Le radical grec <i>thermo</i> signifie <b>la chaleur</b>."
+  ],
+  [
+   "Quel mot contient le radical grec <i>chrono</i> (« le temps ») ?",
+   "chronomètre",
+   [
+    "chorale",
+    "chrome",
+    "chronomètre"
+   ],
+   "Le radical grec <i>chrono</i> signifie <b>le temps</b>."
+  ],
+  [
+   "Quel mot contient le radical grec <i>hydro</i> (« l’eau ») ?",
+   "hydravion",
+   [
+    "hydravion",
+    "hymne",
+    "hyène"
+   ],
+   "Le radical grec <i>hydro</i> signifie <b>l’eau</b>."
+  ],
+  [
+   "Quel mot contient le radical grec <i>micro</i> (« petit ») ?",
+   "microbe",
+   [
+    "microbe",
+    "midi",
+    "miroir"
+   ],
+   "Le radical grec <i>micro</i> signifie <b>petit</b>."
+  ],
+  [
+   "Quel mot contient le radical grec <i>phobie</i> (« la peur ») ?",
+   "claustrophobie",
+   [
+    "claustrophobie",
+    "philosophie",
+    "photographie"
+   ],
+   "Le radical grec <i>phobie</i> signifie <b>la peur</b>."
+  ],
+  [
+   "Quel mot contient le radical grec <i>graphie</i> (« l’écriture ») ?",
+   "calligraphie",
+   [
+    "orchestre",
+    "orthodontiste",
+    "calligraphie"
+   ],
+   "Le radical grec <i>graphie</i> signifie <b>l’écriture</b>."
+  ],
+  [
+   "D’après ses radicaux grecs, <i>polyglotte</i> signifie…",
+   "qui parle plusieurs langues",
+   [
+    "qui parle plusieurs langues",
+    "qui a plusieurs maisons",
+    "qui mange beaucoup"
+   ],
+   "On découpe le mot en <b>radicaux grecs</b> : <i>poly</i> (plusieurs), <i>glotte</i> (langue), <i>dêmos</i> (peuple), <i>kratos</i> (pouvoir), <i>anthropos</i> (homme), <i>logos</i> (étude), <i>têle</i> (loin), <i>phônê</i> (voix), <i>philo</i> (aimer), <i>autos</i> (soi), <i>bios</i> (vie), <i>graphein</i> (écrire)."
+  ],
+  [
+   "D’après ses radicaux grecs, <i>démocratie</i> signifie…",
+   "le pouvoir du peuple",
+   [
+    "le pouvoir du peuple",
+    "le pouvoir d’un roi",
+    "la science du peuple"
+   ],
+   "On découpe le mot en <b>radicaux grecs</b> : <i>poly</i> (plusieurs), <i>glotte</i> (langue), <i>dêmos</i> (peuple), <i>kratos</i> (pouvoir), <i>anthropos</i> (homme), <i>logos</i> (étude), <i>têle</i> (loin), <i>phônê</i> (voix), <i>philo</i> (aimer), <i>autos</i> (soi), <i>bios</i> (vie), <i>graphein</i> (écrire)."
+  ],
+  [
+   "D’après ses radicaux grecs, <i>anthropologie</i> signifie…",
+   "l’étude de l’être humain",
+   [
+    "l’étude de l’être humain",
+    "l’étude des animaux",
+    "l’étude des plantes"
+   ],
+   "On découpe le mot en <b>radicaux grecs</b> : <i>poly</i> (plusieurs), <i>glotte</i> (langue), <i>dêmos</i> (peuple), <i>kratos</i> (pouvoir), <i>anthropos</i> (homme), <i>logos</i> (étude), <i>têle</i> (loin), <i>phônê</i> (voix), <i>philo</i> (aimer), <i>autos</i> (soi), <i>bios</i> (vie), <i>graphein</i> (écrire)."
+  ],
+  [
+   "D’après ses radicaux grecs, <i>téléphone</i> signifie…",
+   "la voix de loin",
+   [
+    "la voix de loin",
+    "la lumière de loin",
+    "l’écriture de loin"
+   ],
+   "On découpe le mot en <b>radicaux grecs</b> : <i>poly</i> (plusieurs), <i>glotte</i> (langue), <i>dêmos</i> (peuple), <i>kratos</i> (pouvoir), <i>anthropos</i> (homme), <i>logos</i> (étude), <i>têle</i> (loin), <i>phônê</i> (voix), <i>philo</i> (aimer), <i>autos</i> (soi), <i>bios</i> (vie), <i>graphein</i> (écrire)."
+  ],
+  [
+   "D’après ses radicaux grecs, <i>philanthrope</i> signifie…",
+   "qui aime les êtres humains",
+   [
+    "qui aime les êtres humains",
+    "qui aime les chevaux",
+    "qui déteste les gens"
+   ],
+   "On découpe le mot en <b>radicaux grecs</b> : <i>poly</i> (plusieurs), <i>glotte</i> (langue), <i>dêmos</i> (peuple), <i>kratos</i> (pouvoir), <i>anthropos</i> (homme), <i>logos</i> (étude), <i>têle</i> (loin), <i>phônê</i> (voix), <i>philo</i> (aimer), <i>autos</i> (soi), <i>bios</i> (vie), <i>graphein</i> (écrire)."
+  ],
+  [
+   "D’après ses radicaux grecs, <i>autobiographie</i> signifie…",
+   "l’écriture de sa propre vie",
+   [
+    "l’écriture de sa propre vie",
+    "la vie d’une voiture",
+    "l’écriture d’un autre"
+   ],
+   "On découpe le mot en <b>radicaux grecs</b> : <i>poly</i> (plusieurs), <i>glotte</i> (langue), <i>dêmos</i> (peuple), <i>kratos</i> (pouvoir), <i>anthropos</i> (homme), <i>logos</i> (étude), <i>têle</i> (loin), <i>phônê</i> (voix), <i>philo</i> (aimer), <i>autos</i> (soi), <i>bios</i> (vie), <i>graphein</i> (écrire)."
+  ],
+  [
+   "Que signifie le radical grec <i>hippo</i> ?",
+   "le cheval",
+   [
+    "le cheval",
+    "le fleuve",
+    "la vitesse"
+   ],
+   "Exemples : <i>hippopotame, pyromane, orthographe, pédiatre, céphalée, dermatologue</i>."
+  ],
+  [
+   "Que signifie le radical grec <i>pyro</i> ?",
+   "le feu",
+   [
+    "le feu",
+    "la pierre",
+    "l’air"
+   ],
+   "Exemples : <i>hippopotame, pyromane, orthographe, pédiatre, céphalée, dermatologue</i>."
+  ],
+  [
+   "Que signifie le radical grec <i>ortho</i> ?",
+   "droit, correct",
+   [
+    "droit, correct",
+    "rond",
+    "tordu"
+   ],
+   "Exemples : <i>hippopotame, pyromane, orthographe, pédiatre, céphalée, dermatologue</i>."
+  ],
+  [
+   "Que signifie le radical grec <i>pédo</i> ?",
+   "l’enfant",
+   [
+    "l’enfant",
+    "le pied",
+    "le père"
+   ],
+   "Exemples : <i>hippopotame, pyromane, orthographe, pédiatre, céphalée, dermatologue</i>."
+  ],
+  [
+   "Que signifie le radical grec <i>céphale</i> ?",
+   "la tête",
+   [
+    "la tête",
+    "le cœur",
+    "la main"
+   ],
+   "Exemples : <i>hippopotame, pyromane, orthographe, pédiatre, céphalée, dermatologue</i>."
+  ],
+  [
+   "Que signifie le radical grec <i>derme</i> ?",
+   "la peau",
+   [
+    "la peau",
+    "l’os",
+    "le sang"
+   ],
+   "Exemples : <i>hippopotame, pyromane, orthographe, pédiatre, céphalée, dermatologue</i>."
+  ],
+  [
    "Le radical grec <i>chrono-</i> veut dire…",
    "temps",
    [
@@ -81998,6 +83124,206 @@ Object.assign(window.CARTES_FC, {
  ],
  "ceint:vocabulaire-4-verte": [
   [
+   "Dans <i>Le juge a <b>levé</b> la séance.</i>, <i>levé</i> signifie…",
+   "terminé",
+   [
+    "terminé",
+    "soulevé",
+    "réveillé"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Le vent s’est <b>levé</b> dans la nuit.</i>, <i>levé</i> signifie…",
+   "s’est mis à souffler",
+   [
+    "s’est mis à souffler",
+    "s’est réveillé",
+    "s’est mis debout"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Ce roman m’a <b>touché</b>.</i>, <i>touché</i> signifie…",
+   "ému",
+   [
+    "ému",
+    "frôlé",
+    "atteint d’une balle"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Il a <b>touché</b> son salaire.</i>, <i>touché</i> signifie…",
+   "reçu",
+   [
+    "reçu",
+    "ému",
+    "effleuré"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Elle a <b>saisi</b> l’occasion.</i>, <i>saisi</i> signifie…",
+   "profité de",
+   [
+    "profité de",
+    "attrapé avec la main",
+    "compris"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Je n’ai pas <b>saisi</b> ton explication.</i>, <i>saisi</i> signifie…",
+   "compris",
+   [
+    "compris",
+    "attrapé",
+    "confisqué"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>La police a <b>saisi</b> la marchandise.</i>, <i>saisi</i> signifie…",
+   "confisqué",
+   [
+    "confisqué",
+    "compris",
+    "cuisiné"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Ce professeur est très <b>clair</b>.</i>, <i>clair</i> signifie…",
+   "facile à comprendre",
+   [
+    "facile à comprendre",
+    "lumineux",
+    "pâle"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Elle porte une robe bleu <b>clair</b>.</i>, <i>clair</i> signifie…",
+   "pâle",
+   [
+    "pâle",
+    "facile à comprendre",
+    "transparent"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Il a <b>tiré</b> une conclusion.</i>, <i>tiré</i> signifie…",
+   "déduit",
+   [
+    "déduit",
+    "tracté",
+    "lancé"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Le livre a été <b>tiré</b> à mille exemplaires.</i>, <i>tiré</i> signifie…",
+   "imprimé",
+   [
+    "imprimé",
+    "déduit",
+    "lancé"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Les deux équipes ont <b>fait match nul</b>.</i>, <i>fait match nul</i> signifie…",
+   "fini à égalité",
+   [
+    "fini à égalité",
+    "très mal joué",
+    "annulé le match"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Ce travail est <b>nul</b>.</i>, <i>nul</i> signifie…",
+   "très mauvais",
+   [
+    "très mauvais",
+    "égal à zéro",
+    "annulé"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Il a une <b>voix</b> grave.</i>, <i>voix</i> signifie…",
+   "un son produit en parlant",
+   [
+    "un son produit en parlant",
+    "un vote",
+    "une forme du verbe"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Le candidat a obtenu mille <b>voix</b>.</i>, <i>voix</i> signifie…",
+   "des votes",
+   [
+    "des votes",
+    "des sons",
+    "des chansons"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Ce verbe est à la <b>voix</b> passive.</i>, <i>voix</i> signifie…",
+   "une forme du verbe",
+   [
+    "une forme du verbe",
+    "un vote",
+    "un son"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans quelle phrase <i>grave</i> signifie-t-il « sérieux, important » ?",
+   "C’est une maladie grave.",
+   [
+    "C’est une maladie grave.",
+    "Il a une voix grave.",
+    "Le son est grave."
+   ],
+   "On choisit le sens à partir des <b>mots qui accompagnent</b> le mot."
+  ],
+  [
+   "Dans quelle phrase <i>fin</i> signifie-t-il « mince » ?",
+   "Ce fil est très fin.",
+   [
+    "Ce fil est très fin.",
+    "C’est la fin du film.",
+    "C’est un esprit fin."
+   ],
+   "On choisit le sens à partir des <b>mots qui accompagnent</b> le mot."
+  ],
+  [
+   "Dans quelle phrase <i>pousser</i> signifie-t-il « grandir » ?",
+   "Les tomates poussent vite.",
+   [
+    "Elle pousse un cri.",
+    "Il pousse la porte.",
+    "Les tomates poussent vite."
+   ],
+   "On choisit le sens à partir des <b>mots qui accompagnent</b> le mot."
+  ],
+  [
+   "Dans quelle phrase <i>sentir</i> signifie-t-il « avoir une odeur » ?",
+   "Ces roses sentent bon.",
+   [
+    "Ces roses sentent bon.",
+    "Je sens le froid.",
+    "Je sens qu’il va pleuvoir."
+   ],
+   "On choisit le sens à partir des <b>mots qui accompagnent</b> le mot."
+  ],
+  [
    "« Ce film est <b>chouette</b>. » Ici, <i>chouette</i> veut dire…",
    "très bien",
    [
@@ -82401,6 +83727,190 @@ Object.assign(window.CARTES_FC, {
   ]
  ],
  "ceint:vocabulaire-5-bleue": [
+  [
+   "Le mot <i>kayak</i> vient…",
+   "de l’inuit",
+   [
+    "de l’inuit",
+    "de l’italien",
+    "du turc"
+   ],
+   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
+  ],
+  [
+   "Le mot <i>chocolat</i> vient…",
+   "du nahuatl (Mexique)",
+   [
+    "de l’anglais",
+    "du hindi",
+    "du nahuatl (Mexique)"
+   ],
+   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
+  ],
+  [
+   "Le mot <i>sofa</i> vient…",
+   "de l’arabe",
+   [
+    "de l’arabe",
+    "de l’espagnol",
+    "d’une langue africaine"
+   ],
+   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
+  ],
+  [
+   "Le mot <i>yaourt</i> vient…",
+   "du turc",
+   [
+    "de l’italien",
+    "du breton",
+    "du turc"
+   ],
+   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
+  ],
+  [
+   "Le mot <i>pyjama</i> vient…",
+   "du hindi",
+   [
+    "de l’anglais",
+    "du hindi",
+    "de l’inuit"
+   ],
+   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
+  ],
+  [
+   "Le mot <i>banane</i> vient…",
+   "d’une langue africaine",
+   [
+    "de l’espagnol",
+    "du nahuatl (Mexique)",
+    "d’une langue africaine"
+   ],
+   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
+  ],
+  [
+   "Le mot <i>graffiti</i> vient…",
+   "de l’italien",
+   [
+    "de l’arabe",
+    "de l’italien",
+    "du breton"
+   ],
+   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
+  ],
+  [
+   "Le mot <i>week-end</i> vient…",
+   "de l’anglais",
+   [
+    "de l’anglais",
+    "de l’inuit",
+    "du turc"
+   ],
+   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
+  ],
+  [
+   "Le mot <i>sieste</i> vient…",
+   "de l’espagnol",
+   [
+    "de l’espagnol",
+    "du hindi",
+    "du nahuatl (Mexique)"
+   ],
+   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
+  ],
+  [
+   "Le mot <i>bijou</i> vient…",
+   "du breton",
+   [
+    "de l’arabe",
+    "du breton",
+    "d’une langue africaine"
+   ],
+   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
+  ],
+  [
+   "Quel équivalent français est proposé pour <i>email</i> (recommandé au Québec) ?",
+   "courriel",
+   [
+    "courriel",
+    "lettre",
+    "texto"
+   ],
+   "Pour certains <b>anglicismes</b>, des équivalents français sont recommandés."
+  ],
+  [
+   "Quel équivalent français est proposé pour <i>parking</i> ?",
+   "parc de stationnement",
+   [
+    "parc de stationnement",
+    "garage à vélos",
+    "rond-point"
+   ],
+   "Pour certains <b>anglicismes</b>, des équivalents français sont recommandés."
+  ],
+  [
+   "Quel équivalent français est proposé pour <i>start-up</i> ?",
+   "jeune pousse",
+   [
+    "jeune pousse",
+    "grande entreprise",
+    "magasin"
+   ],
+   "Pour certains <b>anglicismes</b>, des équivalents français sont recommandés."
+  ],
+  [
+   "Quel équivalent français est proposé pour <i>best-seller</i> ?",
+   "succès de librairie",
+   [
+    "succès de librairie",
+    "meilleur vendeur",
+    "livre ancien"
+   ],
+   "Pour certains <b>anglicismes</b>, des équivalents français sont recommandés."
+  ],
+  [
+   "Les mots <i>la paella, le chorizo, la sieste</i> sont empruntés à…",
+   "l’espagnol",
+   [
+    "l’espagnol",
+    "l’italien",
+    "l’arabe",
+    "l’anglais"
+   ],
+   "Les emprunts viennent souvent d’un même domaine : cuisine, musique, sciences, sport…"
+  ],
+  [
+   "Les mots <i>le piano, le spaghetti, la gondole</i> sont empruntés à…",
+   "l’italien",
+   [
+    "l’espagnol",
+    "l’italien",
+    "l’arabe",
+    "l’anglais"
+   ],
+   "Les emprunts viennent souvent d’un même domaine : cuisine, musique, sciences, sport…"
+  ],
+  [
+   "Les mots <i>l’algèbre, le zéro, le chiffre</i> sont empruntés à…",
+   "l’arabe",
+   [
+    "l’espagnol",
+    "l’italien",
+    "l’arabe",
+    "l’anglais"
+   ],
+   "Les emprunts viennent souvent d’un même domaine : cuisine, musique, sciences, sport…"
+  ],
+  [
+   "Les mots <i>le football, le sandwich, le parking</i> sont empruntés à…",
+   "l’anglais",
+   [
+    "l’espagnol",
+    "l’italien",
+    "l’arabe",
+    "l’anglais"
+   ],
+   "Les emprunts viennent souvent d’un même domaine : cuisine, musique, sciences, sport…"
+  ],
   [
    "Le mot <i>kayak</i> vient…",
    "de l’inuktitut (langue inuite)",
@@ -83964,6 +85474,206 @@ Object.assign(window.CARTES_FC, {
     "doux"
    ],
    "On oppose deux mots de <b>sens contraire</b> : <i>chaud</i> / <i>froid</i>."
+  ],
+  [
+   "Quel est le synonyme de <i>triste</i> ?",
+   "malheureux",
+   [
+    "malheureux",
+    "joyeux",
+    "fatigué"
+   ],
+   "Un <b>synonyme</b> a un sens proche ; on peut le mettre à la place du mot dans la phrase."
+  ],
+  [
+   "Quel est le synonyme de <i>calme</i> ?",
+   "paisible",
+   [
+    "paisible",
+    "bruyant",
+    "agité"
+   ],
+   "Un <b>synonyme</b> a un sens proche ; on peut le mettre à la place du mot dans la phrase."
+  ],
+  [
+   "Quel est le synonyme de <i>peur</i> ?",
+   "crainte",
+   [
+    "crainte",
+    "courage",
+    "joie"
+   ],
+   "Un <b>synonyme</b> a un sens proche ; on peut le mettre à la place du mot dans la phrase."
+  ],
+  [
+   "Quel est le synonyme de <i>finir</i> ?",
+   "terminer",
+   [
+    "terminer",
+    "commencer",
+    "oublier"
+   ],
+   "Un <b>synonyme</b> a un sens proche ; on peut le mettre à la place du mot dans la phrase."
+  ],
+  [
+   "Quel est le synonyme de <i>joli</i> ?",
+   "mignon",
+   [
+    "mignon",
+    "laid",
+    "grand"
+   ],
+   "Un <b>synonyme</b> a un sens proche ; on peut le mettre à la place du mot dans la phrase."
+  ],
+  [
+   "Quel est le synonyme de <i>habiter</i> ?",
+   "vivre",
+   [
+    "vivre",
+    "partir",
+    "visiter"
+   ],
+   "Un <b>synonyme</b> a un sens proche ; on peut le mettre à la place du mot dans la phrase."
+  ],
+  [
+   "Quel est le synonyme de <i>crier</i> ?",
+   "hurler",
+   [
+    "hurler",
+    "chuchoter",
+    "rire"
+   ],
+   "Un <b>synonyme</b> a un sens proche ; on peut le mettre à la place du mot dans la phrase."
+  ],
+  [
+   "Quel est le synonyme de <i>courageux</i> ?",
+   "brave",
+   [
+    "brave",
+    "peureux",
+    "lent"
+   ],
+   "Un <b>synonyme</b> a un sens proche ; on peut le mettre à la place du mot dans la phrase."
+  ],
+  [
+   "Quel est l’antonyme de <i>ancien</i> ?",
+   "moderne",
+   [
+    "moderne",
+    "vieux",
+    "usé"
+   ],
+   "Un <b>antonyme</b> a un sens contraire ; on le forme parfois avec un <b>préfixe</b> (<i>mal-honnête</i>)."
+  ],
+  [
+   "Quel est l’antonyme de <i>remplir</i> ?",
+   "vider",
+   [
+    "vider",
+    "verser",
+    "porter"
+   ],
+   "Un <b>antonyme</b> a un sens contraire ; on le forme parfois avec un <b>préfixe</b> (<i>mal-honnête</i>)."
+  ],
+  [
+   "Quel est l’antonyme de <i>propre</i> ?",
+   "sale",
+   [
+    "sale",
+    "neuf",
+    "lavé"
+   ],
+   "Un <b>antonyme</b> a un sens contraire ; on le forme parfois avec un <b>préfixe</b> (<i>mal-honnête</i>)."
+  ],
+  [
+   "Quel est l’antonyme de <i>entrer</i> ?",
+   "sortir",
+   [
+    "sortir",
+    "passer",
+    "rester"
+   ],
+   "Un <b>antonyme</b> a un sens contraire ; on le forme parfois avec un <b>préfixe</b> (<i>mal-honnête</i>)."
+  ],
+  [
+   "Quel est l’antonyme de <i>victoire</i> ?",
+   "défaite",
+   [
+    "défaite",
+    "match",
+    "succès"
+   ],
+   "Un <b>antonyme</b> a un sens contraire ; on le forme parfois avec un <b>préfixe</b> (<i>mal-honnête</i>)."
+  ],
+  [
+   "Quel est l’antonyme de <i>honnête</i> ?",
+   "malhonnête",
+   [
+    "malhonnête",
+    "sincère",
+    "poli"
+   ],
+   "Un <b>antonyme</b> a un sens contraire ; on le forme parfois avec un <b>préfixe</b> (<i>mal-honnête</i>)."
+  ],
+  [
+   "Quel est l’antonyme de <i>lourd</i> ?",
+   "léger",
+   [
+    "léger",
+    "gros",
+    "solide"
+   ],
+   "Un <b>antonyme</b> a un sens contraire ; on le forme parfois avec un <b>préfixe</b> (<i>mal-honnête</i>)."
+  ],
+  [
+   "Quel est l’antonyme de <i>toujours</i> ?",
+   "jamais",
+   [
+    "jamais",
+    "souvent",
+    "parfois"
+   ],
+   "Un <b>antonyme</b> a un sens contraire ; on le forme parfois avec un <b>préfixe</b> (<i>mal-honnête</i>)."
+  ],
+  [
+   "<i>Ce film est <b>ennuyeux</b>.</i> Le contraire :",
+   "passionnant",
+   [
+    "passionnant",
+    "long",
+    "triste"
+   ],
+   "L’antonyme dépend du <b>sens du mot dans la phrase</b> : <i>doux</i> s’oppose à <i>violent</i> pour un caractère, à <i>amer</i> pour un goût."
+  ],
+  [
+   "<i>Il a un caractère <b>doux</b>.</i> Le contraire :",
+   "violent",
+   [
+    "violent",
+    "sucré",
+    "gentil"
+   ],
+   "L’antonyme dépend du <b>sens du mot dans la phrase</b> : <i>doux</i> s’oppose à <i>violent</i> pour un caractère, à <i>amer</i> pour un goût."
+  ],
+  [
+   "<i>Ce café est <b>doux</b>.</i> Le contraire :",
+   "amer",
+   [
+    "amer",
+    "brulé",
+    "chaud"
+   ],
+   "L’antonyme dépend du <b>sens du mot dans la phrase</b> : <i>doux</i> s’oppose à <i>violent</i> pour un caractère, à <i>amer</i> pour un goût."
+  ],
+  [
+   "<i>Le chemin est <b>large</b>.</i> Le contraire :",
+   "étroit",
+   [
+    "étroit",
+    "long",
+    "court"
+   ],
+   "L’antonyme dépend du <b>sens du mot dans la phrase</b> : <i>doux</i> s’oppose à <i>violent</i> pour un caractère, à <i>amer</i> pour un goût."
   ]
  ],
  "ceint:vocabulaire-6-verte": [
