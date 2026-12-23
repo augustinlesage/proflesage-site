@@ -38,7 +38,7 @@ const M_PARTIES = [
   ["E", "Apprendre et travailler efficacement", [14, 15], "Apprendre", "et travailler efficacement", "ocre", '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>']];
 /* montée en compétences : [6ᵉ, 5ᵉ, 4ᵉ, 3ᵉ] ; "" = fiche non travaillée à ce niveau */
 const M_PALIERS = [null, ["Initiation", "Approfondissement", "Analyse", "Interprétation"], ["Reconnaitre", "Distinguer", "Caractériser", "Mobiliser"],
-  ["Décrire", "Interpréter", "Analyser", "Argumenter"], ["", "Initiation", "Analyse", "Analyse approfondie"], ["Chercher", "Organiser", "Planifier", "Construire"],
+  ["Décrire", "Interpréter", "Analyser", "Argumenter"], ["Découverte", "Initiation", "Analyse", "Analyse approfondie"], ["Chercher", "Organiser", "Planifier", "Construire"],
   ["Structurer", "Développer", "Argumenter", "Maitriser"], ["Corriger", "Améliorer", "Réviser", "Autocorriger"], ["Imiter", "Produire", "Adapter", "Maitriser"],
   ["Lire distinctement", "Expressivité", "Interprétation", "Mise en voix"], ["Présenter", "Structurer", "Argumenter", "Captiver"], ["", "Initiation", "Réalisation", "Synthèse"],
   ["Garder une trace", "Présenter", "Analyser", "Porter un jugement"], ["Consulter", "Enrichir", "Affiner", "Autonomie"], ["Mémoriser", "Organiser", "Réviser", "Optimiser"],
@@ -119,7 +119,7 @@ function monter(z){
       + '<span class="dpg-or"><button type="button" data-monter="' + esc(d.id) + '"' + (i ? "" : " disabled") + ' title="Monter" aria-label="Monter' + nom + '">' + HAUT + '</button><button type="button" data-descendre="' + esc(d.id) + '"' + (i < L.length - 1 ? "" : " disabled") + ' title="Descendre" aria-label="Descendre' + nom + '">' + BAS + '</button></span>';
     return '<li class="dpg-c ' + (estProf ? "dpg-e-" + (e || "varie") : ouvert ? "dpg-e-ouvert" : "dpg-e-gris") + '" data-id="' + esc(d.id) + '"><div class="dpg-h"><span class="dpg-i">' + (e === "ouvert" || estProf ? (d.ext === "lien" ? LIEN : FICHE) : CADENAS) + '</span><div><h3>' + esc(d.titre) + '</h3>'
       + (d.desc ? '<p class="dpg-x">' + esc(d.desc) + '</p>' : "") + '<p class="dpg-m"><span class="dpg-n">' + niv + '</span><span>' + infos + '</span></p></div></div>'
-      + (estProf && !D.seul && visees().length ? '<div class="dpg-et"><div class="dpg-seg" role="group" aria-label="État pour la classe choisie">' + ETATS.map(x => '<button type="button" data-etat="' + x[0] + '" aria-pressed="' + (x[0] === e) + '">' + x[1] + '</button>').join("") + '</div>' + (e ? "" : '<span class="dpg-v">Différent selon les classes</span>') + '</div>' : "")
+      + (estProf && !D.seul && !d.prof && visees().length ? '<div class="dpg-et"><div class="dpg-seg" role="group" aria-label="État pour la classe choisie">' + ETATS.map(x => '<button type="button" data-etat="' + x[0] + '" aria-pressed="' + (x[0] === e) + '">' + x[1] + '</button>').join("") + '</div>' + (e ? "" : '<span class="dpg-v">Différent selon les classes</span>') + '</div>' : "")
       + (bas ? '<div class="dpg-a">' + bas + '</div>' : '<p class="dpg-f">Pas encore ouvert</p>') + '</li>';
   }
   /* Méthodes : une ligne par document, sans résumé, numérotée « fiche.rang » */
@@ -134,9 +134,9 @@ function monter(z){
     if(estProf) bas += '<button type="button" class="dpg-b" data-modifier="' + esc(d.id) + '" aria-label="Modifier' + nom + '">Modifier</button>'
       + '<span class="dpg-or"><button type="button" data-monter="' + esc(d.id) + '"' + (i ? "" : " disabled") + ' title="Monter" aria-label="Monter' + nom + '">' + HAUT + '</button><button type="button" data-descendre="' + esc(d.id) + '"' + (i < G.length - 1 ? "" : " disabled") + ' title="Descendre" aria-label="Descendre' + nom + '">' + BAS + '</button></span>';
     return '<li class="dpg-ld ' + (estProf ? "dpg-e-" + (e || "varie") : ouvert ? "dpg-e-ouvert" : "dpg-e-gris") + '" data-id="' + esc(d.id) + '"><span class="dpg-no">' + num + '</span>'
-      + '<div class="dpg-lt"><span class="dpg-lti">' + esc(d.titre) + '</span><span class="dpg-lm">' + [mEx(d) ? "Entrainement" : "Fiche de référence", infos, niv].filter(Boolean).join(" · ") + '</span></div>'
+      + '<div class="dpg-lt"><span class="dpg-lti">' + esc(d.titre) + '</span><span class="dpg-lm">' + [d.prof ? "Réservé à l’enseignant" : mEx(d) ? "Entrainement" : "Fiche de référence", infos, niv].filter(Boolean).join(" · ") + '</span></div>'
       + (bas ? '<div class="dpg-a">' + bas + '</div>' : '<span class="dpg-f">Pas encore ouvert</span>')
-      + (estProf && !D.seul && visees().length ? '<div class="dpg-et"><div class="dpg-seg" role="group" aria-label="État pour la classe choisie">' + ETATS.map(x => '<button type="button" data-etat="' + x[0] + '" aria-pressed="' + (x[0] === e) + '">' + x[1] + '</button>').join("") + '</div>' + (e ? "" : '<span class="dpg-v">Différent selon les classes</span>') + '</div>' : "")
+      + (estProf && !D.seul && !d.prof && visees().length ? '<div class="dpg-et"><div class="dpg-seg" role="group" aria-label="État pour la classe choisie">' + ETATS.map(x => '<button type="button" data-etat="' + x[0] + '" aria-pressed="' + (x[0] === e) + '">' + x[1] + '</button>').join("") + '</div>' + (e ? "" : '<span class="dpg-v">Différent selon les classes</span>') + '</div>' : "")
       + '</li>';
   }
   const ficheBtn = f => '<button type="button" class="dpg-lien" data-aller="' + f + '">' + f + '. ' + esc(M_FICHES[f]) + '</button>';
@@ -149,7 +149,7 @@ function monter(z){
           + '<div class="dpg-tw"><table class="dpg-tb"><thead><tr><th scope="col">Période</th><th scope="col">Fiche</th><th scope="col">Objectif</th></tr></thead><tbody>'
           + A.l.map(x => '<tr><td>' + esc(x[0]) + '</td><td>' + ficheBtn(x[1]) + '</td><td>' + esc(x[2]) + '</td></tr>').join("") + '</tbody></table></div>'
           + '<p class="dpg-pc">Compétences à ' + ({"6": "installer", "3": "maitriser"}[n] || "développer") + NB + ': ' + esc(A.comp) + '.</p>';
-      } else vue.innerHTML = '<p class="dpg-pb">Les mêmes fiches de la 6ᵉ à la 3ᵉ, de plus en plus exigeantes.</p><div class="dpg-tw"><table class="dpg-tb dpg-tb4"><thead><tr><th scope="col">Fiche</th>' + NIVEAUX.map(x => '<th scope="col">' + x[1] + '</th>').join("") + '</tr></thead><tbody>'
+      } else vue.innerHTML = '<p class="dpg-pb">Les mêmes méthodes de la 6ᵉ à la 3ᵉ, de plus en plus exigeantes.</p><div class="dpg-tw"><table class="dpg-tb dpg-tb4"><thead><tr><th scope="col">Fiche</th>' + NIVEAUX.map(x => '<th scope="col">' + x[1] + '</th>').join("") + '</tr></thead><tbody>'
           + M_PALIERS.slice(1).map((P, k) => '<tr><td>' + ficheBtn(k + 1) + '</td>' + P.map(x => '<td>' + (x ? esc(x) : '<span class="dpg-tiret" aria-label="non travaillée">—</span>') + '</td>').join("") + '</tr>').join("") + '</tbody></table></div>';
       return;
     }
@@ -175,7 +175,7 @@ function monter(z){
     z.querySelectorAll("[data-n]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.n === choix.n)));
     z.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === (choix.v || ""))));
     if(!estProf && !estMeth) L.sort((a, b) => (b.etat === "ouvert") - (a.etat === "ouvert"));
-    const nb = e => L.filter(d => etat(d) === e).length, p = (n, s) => n + "\u00a0" + s + (n > 1 ? "s" : "");
+    const nb = e => L.filter(d => !d.prof && etat(d) === e).length, p = (n, s) => n + "\u00a0" + s + (n > 1 ? "s" : "");
     z.querySelector(".dpg-k").textContent = !L.length ? "" : estProf ? (visees().length && !D.seul ? [p(nb("ouvert"), "ouvert"), p(nb("gris"), "grisé"), p(nb("cache"), "caché")].join(" · ") : p(L.length, "document"))
       : D.classe ? p(nb("ouvert"), "document") + " ouvert" + (nb("ouvert") > 1 ? "s" : "") + " pour ta classe" : p(L.length, "document");
     if(estMeth){ if(choix.v === "p") z.querySelector(".dpg-k").textContent = ""; return dessinerMeth(L, vue); }
@@ -268,7 +268,7 @@ function monter(z){
       + (unLien ? '<label>Adresse<input type="url" name="url" maxlength="1000" required placeholder="https://" value="' + esc(d ? d.url : "") + '"></label>' : '<label>' + (d ? "Remplacer le fichier (facultatif)" : "Fichier") + '<input type="file" name="f" accept=".pdf,.png,.jpg,.jpeg,.webp,.mp3,.docx,.pptx,.xlsx,.odt,.odp,.ods"' + (d ? "" : " required") + '><small>PDF, image, Word, PowerPoint, Excel, OpenDocument ou MP3, ' + Math.floor(D.max / 1048576) + '\u00a0Mo au plus</small></label>')
       + '<label>Titre<input type="text" name="titre" maxlength="120" required value="' + esc(d ? d.titre : "") + '"></label>'
       + (estMeth ? '<label>Fiche<select class="dpg-s" name="fiche"><option value="0">Aucune (autres documents)</option>' + M_PARTIES.map(p => '<optgroup label="' + esc(p[1]) + '">' + p[2].map(f => '<option value="' + f + '"' + (d && mFiche(d) === f ? " selected" : "") + '>' + f + '. ' + esc(M_FICHES[f]) + '</option>').join("") + '</optgroup>').join("") + '</select><small>Le document se range sous cette fiche et prend son numéro.</small></label>'
-        + '<label>Sorte de document<select class="dpg-s" name="sorte"><option value="">Fiche de référence (la même de la 6ᵉ à la 3ᵉ)</option><option value="Entrainement"' + (d && mEx(d) ? " selected" : "") + '>Entrainement (exercices d’application, par niveau)</option></select></label>'
+        + '<label>Sorte de document<select class="dpg-s" name="sorte"><option value="">Fiche de référence</option><option value="Entrainement"' + (d && mEx(d) ? " selected" : "") + '>Entrainement (exercices d’application, par niveau)</option></select></label>'
       : '<label>Description (facultatif)<textarea name="desc" rows="2" maxlength="300">' + esc(d ? d.desc : "") + '</textarea></label>'
       + '<label>Partie de la page (facultatif)<input type="text" name="rub" maxlength="60" list="dpg-rubs" value="' + esc(d ? d.rub : "") + '"><small>Par exemple «' + "\u00a0" + '1ᵉʳ trimestre' + "\u00a0" + '»' + NB + ': les documents d’une même partie sont regroupés sous ce titre.</small><datalist id="dpg-rubs">' + [...new Set(D.docs.map(x => x.rub).filter(Boolean))].map(r => '<option value="' + esc(r) + '">').join("") + '</datalist></label>')
       + '<fieldset><legend>Niveaux</legend>' + NIVEAUX.map(n => '<label class="dpg-ca"><input type="checkbox" name="niv" value="' + n[0] + '"' + (nivs.includes(n[0]) ? " checked" : "") + '>' + n[1] + '</label>').join("") + '</fieldset>'

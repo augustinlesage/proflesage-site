@@ -6,7 +6,17 @@
    "desc": "Un texte ne se comprend pas en une seule lecture.",
    "niv": [
     "6",
-    "5",
+    "5"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 1
+  },
+  {
+   "id": "m01-43",
+   "titre": "Lire et interpréter un texte",
+   "desc": "Comprendre, c’est aussi interpréter.",
+   "niv": [
     "4",
     "3"
    ],
@@ -20,7 +30,17 @@
    "desc": "Une citation, c’est une preuve.",
    "niv": [
     "6",
-    "5",
+    "5"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 1
+  },
+  {
+   "id": "citer-43",
+   "titre": "Citer et commenter un texte",
+   "desc": "Une citation se choisit et se commente.",
+   "niv": [
     "4",
     "3"
    ],
@@ -47,7 +67,17 @@
    "desc": "Chaque genre a sa carte d’identité.",
    "niv": [
     "6",
-    "5",
+    "5"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 2
+  },
+  {
+   "id": "m02-43",
+   "titre": "Préciser un genre et un registre",
+   "desc": "Un genre, c’est aussi une vision du monde.",
+   "niv": [
     "4",
     "3"
    ],
@@ -57,12 +87,32 @@
   },
   {
    "id": "m03",
-   "titre": "Lire et analyser une image",
+   "titre": "Lire et analyser une image (6ᵉ)",
    "desc": "Une image se lit, comme un texte.",
    "niv": [
-    "6",
+    "6"
+   ],
+   "ext": "pdf",
+   "pages": 2,
+   "fiche": 3
+  },
+  {
+   "id": "m03-54",
+   "titre": "Lire et analyser une image (5ᵉ et 4ᵉ)",
+   "desc": "Une image se lit, comme un texte.",
+   "niv": [
     "5",
-    "4",
+    "4"
+   ],
+   "ext": "pdf",
+   "pages": 2,
+   "fiche": 3
+  },
+  {
+   "id": "m03-3",
+   "titre": "Lire et analyser une image (3ᵉ)",
+   "desc": "Une image peut défendre une idée.",
+   "niv": [
     "3"
    ],
    "ext": "pdf",
@@ -71,11 +121,32 @@
   },
   {
    "id": "m04",
-   "titre": "Analyser un document audiovisuel",
+   "titre": "Analyser un document audiovisuel (6ᵉ)",
+   "desc": "Au cinéma, rien n’est dû au hasard.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "pages": 2,
+   "fiche": 4
+  },
+  {
+   "id": "m04-54",
+   "titre": "Analyser un document audiovisuel (5ᵉ et 4ᵉ)",
    "desc": "Au cinéma, rien n’est dû au hasard.",
    "niv": [
     "5",
-    "4",
+    "4"
+   ],
+   "ext": "pdf",
+   "pages": 2,
+   "fiche": 4
+  },
+  {
+   "id": "m04-3",
+   "titre": "Analyser un document audiovisuel (3ᵉ)",
+   "desc": "Le sens d’un film nait du montage.",
+   "niv": [
     "3"
    ],
    "ext": "pdf",
@@ -113,20 +184,6 @@
   {
    "id": "m07",
    "titre": "Se relire et améliorer son écrit",
-   "desc": "Personne n’écrit parfaitement du premier coup.",
-   "niv": [
-    "6",
-    "5",
-    "4",
-    "3"
-   ],
-   "ext": "pdf",
-   "pages": 1,
-   "fiche": 7
-  },
-  {
-   "id": "brouillon",
-   "titre": "Corriger son brouillon",
    "desc": "Un premier jet n’est jamais un texte fini.",
    "niv": [
     "6",
@@ -135,7 +192,7 @@
     "3"
    ],
    "ext": "pdf",
-   "pages": 1,
+   "pages": 2,
    "fiche": 7
   },
   {
@@ -214,12 +271,22 @@
    "desc": "Donner son avis, c’est le prouver.",
    "niv": [
     "6",
-    "5",
+    "5"
+   ],
+   "ext": "pdf",
+   "pages": 2,
+   "fiche": 8
+  },
+  {
+   "id": "paragraphe-43",
+   "titre": "Développer une argumentation",
+   "desc": "Argumenter, c’est penser avec les autres.",
+   "niv": [
     "4",
     "3"
    ],
    "ext": "pdf",
-   "pages": 1,
+   "pages": 2,
    "fiche": 8
   },
   {
@@ -265,12 +332,33 @@
    "fiche": 10
   },
   {
+   "id": "m10-3",
+   "titre": "Réussir l’oral du brevet",
+   "desc": "Cinq minutes pour convaincre.",
+   "niv": [
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 10
+  },
+  {
    "id": "debat",
    "titre": "Participer à un débat",
    "desc": "Débattre, ce n’est pas se disputer.",
    "niv": [
     "6",
-    "5",
+    "5"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 10
+  },
+  {
+   "id": "debat-43",
+   "titre": "Débattre et animer un débat",
+   "desc": "Un bon débat fait avancer les idées.",
+   "niv": [
     "4",
     "3"
    ],
@@ -306,12 +394,46 @@
    "fiche": 11
   },
   {
+   "id": "ia",
+   "titre": "Se méfier des réponses d’une IA",
+   "desc": "Une IA répond toujours, même quand elle se trompe.",
+   "niv": [
+    "6",
+    "5"
+   ],
+   "ext": "pdf",
+   "pages": 2,
+   "fiche": 11
+  },
+  {
+   "id": "ia-43",
+   "titre": "Vérifier et utiliser une IA",
+   "desc": "L’IA propose, c’est toi qui juges.",
+   "niv": [
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 2,
+   "fiche": 11
+  },
+  {
    "id": "m12",
    "titre": "Rendre compte de ses lectures",
    "desc": "Un livre lu, c’est un souvenir à garder.",
    "niv": [
     "6",
-    "5",
+    "5"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 12
+  },
+  {
+   "id": "m12-43",
+   "titre": "Rédiger une critique de livre",
+   "desc": "Critiquer, ce n’est pas dire du mal.",
+   "niv": [
     "4",
     "3"
    ],
@@ -385,7 +507,7 @@
   {
    "id": "champ-lexical",
    "titre": "Le champ lexical",
-   "desc": "Des mots qui se ressemblent par le sens.",
+   "desc": "Des mots qui parlent du même thème.",
    "niv": [
     "6",
     "5",
@@ -422,6 +544,21 @@
    "ext": "pdf",
    "pages": 1,
    "fiche": 15
+  },
+  {
+   "id": "corriges",
+   "titre": "Corrigés des exercices « À toi ! »",
+   "desc": "Une réponse possible pour chaque exercice des fiches.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 3,
+   "fiche": 0,
+   "prof": true
   }
  ]
 }
