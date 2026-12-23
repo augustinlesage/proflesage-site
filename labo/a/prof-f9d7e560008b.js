@@ -3074,7 +3074,7 @@ ${legende(true)}<div class="mb-c" data-c="tout">${courbe(EX, true)}</div>${PARTS
     const tps = `<section class="card bl-sec"><h3>Mon temps de travail</h3><p class="small muted">Minutes par semaine, partie par partie, sur les douze dernières semaines.</p>${legende(false)}${histoParties(T)}</section>`;
 
     /* --- détail par partie --- */
-    const tab = (k, contenu) => `<div class="mb-det" data-t="${k}"${k === 'parcours' ? '' : ' hidden'}>${contenu}</div>`;
+    const tab = (k, contenu) => `<div class="mb-det" data-t="${k}"${k === D0 ? '' : ' hidden'}>${contenu}</div>`;
     const detP = B ? LABO_BILANS.html(B, { seul: ['doms', 'notions'] }) + `<p class="small muted">Tes erreurs qui reviennent souvent sont dans <a href="#erreurs">Mes erreurs</a>, avec le mémo qui explique la règle.</p>` : '';
     const detA = AP.length ? `<div class="tw"><table class="bl-tab"><thead><tr><th>Date</th><th>Étape</th><th>Série</th><th>Meilleur score</th><th></th></tr></thead><tbody>${AP.map(([k, x]) => ({ k, x, e: etapeDe(R, k), d: deFr(x.date) })).sort((p, q) => (q.d || 0) - (p.d || 0)).map(({ k, x, e }) =>
       `<tr><td>${esc(x.date || '')}</td><td>${escI(e ? e.t : k)} <span class="small muted">(${esc(LABO_BILANS.NOMP[e && e.pid] || '')})</span></td><td>${e && e.serie[0] === 'd' ? 'défi' : 'consolidation'}${e && e.serie[1] ? ' ' + e.serie[1] : ''}</td><td class="n">${x.score}/${x.total} <span class="muted small">(${Math.round(x.score / x.total * 100)}${NNB}%)</span></td><td>${e && e.i >= 0 ? `<a href="#serie-${esc(e.pid)}-${e.i}-${e.serie}">Refaire</a>` : ''}</td></tr>`).join('')}</tbody></table></div>`
@@ -3092,10 +3092,11 @@ ${legende(true)}<div class="mb-c" data-c="tout">${courbe(EX, true)}</div>${PARTS
       `<tr><td>${esc(x.date)}</td><td><a href="${x.href}">${esc(x.type)}</a></td><td>${esc(x.nom || '–')}</td><td>${esc(x.res)}</td><td class="n">${x.note == null ? '<span class="small muted">sans note</span>' : String(x.note).replace('.', ',')}</td></tr>`).join('')}</tbody></table></div>`
       : `<p class="small muted">Aucun atelier pour l’instant. Les ateliers sont en haut de la page <a href="#approfondissement">Approfondissement</a>.</p>`;
     const detD = B ? LABO_BILANS.html(B, { seul: ['diags'] }) : '';
-    const ONG = PARTS.flatMap(p => p[0] === 'approfondissement' ? [p, ['ateliers', 'Ateliers']] : [p]).concat([['diagnostics', 'Diagnostics']]);
+    /* ordre voulu par Augustin (23/12/2026) : Diagnostics, Parcours, Ateliers, Approfondissement, Entrainements, Ceintures ; Diagnostics ouvert d’abord s’il y en a */
+    const ONG = [['diagnostics', 'Diagnostics'], ['parcours', 'Parcours'], ['ateliers', 'Ateliers'], ['approfondissement', 'Approfondissement'], ['entrainements', 'Entrainements'], ['ceintures', 'Ceintures']], D0 = detD ? 'diagnostics' : 'parcours';
     const det = `<section class="card bl-sec mb-detail"><h3>Le détail, partie par partie</h3>
-<nav class="fcp-bar mb-ong" aria-label="Choisir une partie">${ONG.map(([k, n], i) => `<a href="#bilans" data-mb-tab="${k}"${i ? '' : ' aria-current="page"'}>${n}</a>`).join('')}</nav>
-${tab('parcours', detP)}${tab('approfondissement', detA)}${tab('ateliers', detAt)}${tab('entrainements', detE)}${tab('ceintures', detC)}${tab('diagnostics', detD)}</section>`;
+<nav class="fcp-bar mb-ong" aria-label="Choisir une partie">${ONG.map(([k, n]) => `<a href="#bilans" data-mb-tab="${k}"${k === D0 ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
+${tab('diagnostics', detD)}${tab('parcours', detP)}${tab('ateliers', detAt)}${tab('approfondissement', detA)}${tab('entrainements', detE)}${tab('ceintures', detC)}</section>`;
 
     return `<div class="mes-bilans"><section class="card bl-sec mb-bravo"><p>${bravo}</p></section>${cartes}${plan}${tuiles}${prog2}${tps}${det}${mots(etat, !!ctx.prof)}</div>`;
   }
