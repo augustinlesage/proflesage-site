@@ -11,7 +11,8 @@
     "3"
    ],
    "ext": "pdf",
-   "pages": 1
+   "pages": 1,
+   "fiche": 9
   },
   {
    "id": "presenter-livre",
@@ -21,7 +22,8 @@
     "6"
    ],
    "ext": "pdf",
-   "pages": 2
+   "pages": 2,
+   "fiche": 12
   },
   {
    "id": "presenter-livre-notes",
@@ -31,7 +33,8 @@
     "6"
    ],
    "ext": "pdf",
-   "pages": 2
+   "pages": 2,
+   "fiche": 12
   },
   {
    "id": "critique-booktube",
@@ -43,7 +46,8 @@
     "3"
    ],
    "ext": "pdf",
-   "pages": 2
+   "pages": 2,
+   "fiche": 12
   },
   {
    "id": "consigne",
@@ -54,7 +58,8 @@
     "5"
    ],
    "ext": "pdf",
-   "pages": 1
+   "pages": 1,
+   "fiche": 13
   },
   {
    "id": "brouillon",
@@ -67,7 +72,8 @@
     "3"
    ],
    "ext": "pdf",
-   "pages": 1
+   "pages": 1,
+   "fiche": 7
   },
   {
    "id": "soin-copie",
@@ -80,7 +86,8 @@
     "3"
    ],
    "ext": "pdf",
-   "pages": 1
+   "pages": 1,
+   "fiche": 7
   },
   {
    "id": "erreurs-sous-la-main",
@@ -93,7 +100,8 @@
     "3"
    ],
    "ext": "pdf",
-   "pages": 1
+   "pages": 1,
+   "fiche": 7
   },
   {
    "id": "champ-lexical",
@@ -105,7 +113,8 @@
     "4"
    ],
    "ext": "pdf",
-   "pages": 2
+   "pages": 2,
+   "fiche": 13
   },
   {
    "id": "texte-litteraire",
@@ -116,7 +125,8 @@
     "3"
    ],
    "ext": "pdf",
-   "pages": 7
+   "pages": 7,
+   "fiche": 1
   }
  ]
 }

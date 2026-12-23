@@ -87,9 +87,9 @@ function docEtat(array $d, string $id, string $cl): string {
 }
 /* ce que la page reçoit ; jamais le nom du fichier sur le serveur */
 function docVue(array $x, bool $ouvert): array {
-  if ($x['ext'] === 'lien') return ['id' => $x['id'], 'titre' => $x['titre'], 'desc' => $x['desc'] ?? '', 'rub' => $x['rub'] ?? '', 'niv' => array_values($x['niv'] ?? []), 'ext' => 'lien'] + ($ouvert ? ['url' => $x['url']] : []);
+  if ($x['ext'] === 'lien') return ['id' => $x['id'], 'titre' => $x['titre'], 'desc' => $x['desc'] ?? '', 'rub' => $x['rub'] ?? '', 'fiche' => (int) ($x['fiche'] ?? 0), 'niv' => array_values($x['niv'] ?? []), 'ext' => 'lien'] + ($ouvert ? ['url' => $x['url']] : []);
   $f = docFichier($x);
-  return ['rub' => $x['rub'] ?? '', 'id' => $x['id'], 'titre' => $x['titre'], 'desc' => $x['desc'] ?? '', 'niv' => array_values($x['niv'] ?? []), 'ext' => $x['ext'],
+  return ['rub' => $x['rub'] ?? '', 'fiche' => (int) ($x['fiche'] ?? 0), 'id' => $x['id'], 'titre' => $x['titre'], 'desc' => $x['desc'] ?? '', 'niv' => array_values($x['niv'] ?? []), 'ext' => $x['ext'],
     'pages' => (int) ($x['pages'] ?? 0), 'taille' => is_file($f) ? (int) filesize($f) : 0, 'lire' => in_array($x['ext'], DOC_A_LIRE, true)];
 }
 
@@ -226,6 +226,8 @@ function docProf(string $action, array $body): void {
     $niv = array_values(array_intersect(DOC_NIVEAUX, is_array($body['niv'] ?? null) ? array_map('strval', $body['niv']) : []));
     if (!$niv) erreur('Choisissez au moins un niveau.');
     $x = ['titre' => $titre, 'desc' => docTxt($body['desc'] ?? '', 300), 'rub' => docTxt($body['rub'] ?? '', 60), 'niv' => $niv]; $neuf = null;
+    /* Méthodes (23/12/2026) : numéro de la fiche de référence (1 à 15, 0 = aucune) */
+    if (isset($body['fiche'])) $x['fiche'] = max(0, min(99, (int) $body['fiche']));
     $lien = $id !== '' && ((docTous($page, docLire($page))[$id]['ext'] ?? '') === 'lien');
     if ($lien || ($id === '' && isset($body['url']))) {
       $u = docTxt($body['url'] ?? '', 1000);
