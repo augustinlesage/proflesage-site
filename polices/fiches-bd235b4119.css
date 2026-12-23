@@ -1,0 +1,8 @@
+/* Polices des fiches de grammaire d'Augustin (ses PDF « 2_Fiches Grammaire », Canva) : Clear Sans (texte, titres) et Playpen Sans (exemples, étiquettes).
+   Copies locales via Fontsource (Apache 2.0 et SIL Open Font License), aucune requête vers Google. 23/12/2026 */
+@font-face{font-family:'Clear Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/polices/clear-sans-400-f46fc8ea18.woff2) format('woff2')}
+@font-face{font-family:'Clear Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/polices/clear-sans-700-0a529a00af.woff2) format('woff2')}
+@font-face{font-family:'Clear Sans';font-style:italic;font-weight:400;font-display:swap;src:url(/polices/clear-sans-400i-4d9a9836bb.woff2) format('woff2')}
+@font-face{font-family:'Clear Sans';font-style:italic;font-weight:700;font-display:swap;src:url(/polices/clear-sans-700i-114bb937c4.woff2) format('woff2')}
+@font-face{font-family:'Playpen Sans';font-style:normal;font-weight:100 800;font-display:swap;src:url(/polices/playpen-sans-ext-8c035eee65.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Playpen Sans';font-style:normal;font-weight:100 800;font-display:swap;src:url(/polices/playpen-sans-58fbf15e11.woff2) format('woff2')}
