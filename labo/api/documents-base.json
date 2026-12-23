@@ -237,6 +237,20 @@
    "fiche": 9
   },
   {
+   "id": "voix-haute-bareme",
+   "titre": "Lire à voix haute : le barème",
+   "desc": "La grille d’évaluation de la lecture à voix haute, sur 20.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 9
+  },
+  {
    "id": "m10",
    "titre": "Réussir une présentation orale et un exposé",
    "desc": "Mets-toi à la place de ceux qui écoutent.",
