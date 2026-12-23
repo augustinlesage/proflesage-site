@@ -2,6 +2,7 @@
 # sans MultiViews : sinon « documents » ou « poesie-textes » sont pris pour documents.php ou poesie-textes.json (404)
 Options -Indexes -MultiViews
 RewriteEngine On
+RewriteRule ^documents-base/ - [F]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^ index.php [L,QSA]
 <FilesMatch "^(config\.php|biblio\.php|poesie\.php|critiques\.php|documents\.php|documents-base.*|.*\.pdf|.*\.enc|.*\.json|.*\.jsonl|secret\.key)$">

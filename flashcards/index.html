@@ -7897,7 +7897,7 @@ async function download(blob, name) {
       }
       await dl.save({ filename: name, data: blob });
     } catch (e) {
-      if (!e || e.code !== 'declined') toast('Téléchargement impossible : ' + ((e && e.message) || e), 'warn', 8000);
+      if (!e || e.code !== 'declined') toast('Téléchargement impossible : ' + ((e && e.message) || e), 'warn', 8000);
     }
     return;
   }
@@ -7940,7 +7940,7 @@ const isVS = d => !!d && d.template === 'vs'; /* lot « Verbe conjugué et sujet
 const isVOC = d => !!d && d.template === 'voc'; /* lots « Vocabulaire rare » */
 const isLIA = d => !!d && d.template === 'lia'; /* lot « Les liaisons » */
 const isBV = d => !!d && d.template === 'bv'; /* lot « Brevet — étude de la langue » */
-const isVIR = d => !!d && d.template === 'vir'; /* lot « Virelangue ! S’entraîner la langue » (Jeux) */
+const isVIR = d => !!d && d.template === 'vir'; /* lot « Virelangue ! S’entrainer la langue » (Jeux) */
 const isHR = d => !!d && d.template === 'hr'; /* lot « Quelle heure est-il ? » (horloge) */
 const isNL = d => !!d && d.template === 'nl';
 const isFN = d => !!d && d.template === 'fn';
@@ -7975,7 +7975,7 @@ const LV_FN_NEW = {
   'fn6e02': { question: 'Léo est resté chez lui <u>parce qu’il était malade</u>.', option1: 'Complément circonstanciel', option2: 'Complément d’objet direct (COD)', option3: 'Sujet', bonne: 'A', precision: 'de cause', explication: 'Léo est resté chez lui pourquoi ? <b>parce qu’il était malade</b>. La proposition se déplace et se supprime : c’est un complément de phrase qui donne la cause.', tags: 'fonction cc cause' },
   'fn6e03': { question: 'Le chat attrape <u>une souris</u>.', option1: 'Complément circonstanciel', option2: 'Complément d’objet direct (COD)', option3: 'Attribut du sujet', bonne: 'B', precision: 'du verbe « attraper »', explication: 'Le chat attrape quoi ? <b>une souris</b>. Pas de préposition, on ne peut ni le déplacer ni le supprimer : c’est un COD.', tags: 'fonction cod' },
   'fn6e04': { question: 'Les enfants jouent <u>dans la cour</u>.', option1: 'Complément d’objet indirect (COI)', option2: 'Complément circonstanciel', option3: 'Complément du nom', bonne: 'B', precision: 'de lieu', explication: 'Les enfants jouent où ? <b>dans la cour</b>. On peut le déplacer (« Dans la cour, les enfants jouent. ») ou le supprimer.', tags: 'fonction cc lieu' },
-  'fn5e01': { question: 'Elle s’entraîne chaque jour <u>pour gagner la course</u>.', option1: 'Complément d’objet indirect (COI)', option2: 'Complément circonstanciel', option3: 'Complément du nom', bonne: 'B', precision: 'de but', explication: 'Elle s’entraîne dans quel but ? <b>pour gagner la course</b>. On peut le déplacer ou le supprimer : c’est un complément de phrase.', tags: 'fonction cc but' },
+  'fn5e01': { question: 'Elle s’entraine chaque jour <u>pour gagner la course</u>.', option1: 'Complément d’objet indirect (COI)', option2: 'Complément circonstanciel', option3: 'Complément du nom', bonne: 'B', precision: 'de but', explication: 'Elle s’entraine dans quel but ? <b>pour gagner la course</b>. On peut le déplacer ou le supprimer : c’est un complément de phrase.', tags: 'fonction cc but' },
   'fn5e02': { question: 'Ma grand-mère <u>lui</u> raconte une histoire.', option1: 'Complément d’objet indirect (COI)', option2: 'Sujet', option3: 'Complément d’objet direct (COD)', bonne: 'A', precision: 'du verbe « raconter »', explication: 'Ma grand-mère raconte une histoire à qui ? <b>à lui / à elle</b>. Le pronom « lui » remplace un groupe introduit par « à » : c’est un COI.', tags: 'fonction coi pronom' }
 };
 /* « Natures de mots » 6ᵉ : sans participe présent / gérondif, déterminants indéfini / numéral / interrogatif, pronoms démonstratif,
@@ -8081,7 +8081,7 @@ function levelSplitApply(st) {
   });
 }
 function newDeck(name, template) {
-  return { id: uid(), name: name || 'Nouveau lot', template: ['vir', 'lia', 'bv', 'voc', 'hr', 'vs', 'anp', 'mem', 'vap', 'conj', 'ps', 'natd', 'qn', 'fn', 'nl', 'prop', 'tv', 'rw', 'dom', 'dict', 'tv'].includes(template) ? template : 'memo', ribbon: 'CONJUGAISONS', psTitle: 'Le passé simple, c’est simple !', psSub: '(promis, on croit en toi !)', temps: 'passé simple', titleBack: 'Réponse', cover: true, colors: { ...DEFAULT_COLORS }, bg: null, created: new Date().toISOString(), cards: [] };
+  return { id: uid(), name: name || 'Nouveau lot', template: ['vir', 'lia', 'bv', 'voc', 'hr', 'vs', 'anp', 'mem', 'vap', 'conj', 'ps', 'natd', 'qn', 'fn', 'nl', 'prop', 'tv', 'rw', 'dom', 'dict', 'tv'].includes(template) ? template : 'memo', ribbon: 'CONJUGAISONS', psTitle: 'Le passé simple, c’est simple !', psSub: '(promis, on croit en toi !)', temps: 'passé simple', titleBack: 'Réponse', cover: true, colors: { ...DEFAULT_COLORS }, bg: null, created: new Date().toISOString(), cards: [] };
 }
 const normDiff = v => { const n = parseInt(String(v ?? '').replace(/[^0-9★*]/g, '').replace(/[★*]+/, m => String(m.length)), 10); return n >= 1 && n <= 3 ? n : ''; };
 const STAR_TXT = n => n ? '★'.repeat(n) : '—';
@@ -8169,7 +8169,7 @@ function homo6SeedDeck() {
 // Lot « Leur ou leurs ? » (22/11/2026) : même modèle et même apparence que les homophones ; pronom personnel / déterminant possessif / pronom possessif
 const LEUR_SUB = 'leur / lui · leur / son · leur / sa · leurs / ses';
 function leurSeedDeck() {
-  const d = newDeck('Leur ou leurs ?');
+  const d = newDeck('Leur ou leurs ?');
   d.id = 'leur-leurs';
   Object.assign(d, HOMO_LOOK(), { coverSub: LEUR_SUB, niveaux: ['6', '5'] });
   d.cards = SEED_LEUR.map(c => ({ ...newCard(c), id: 'lr' + String(c.n).padStart(3, '0') }));
@@ -8197,7 +8197,7 @@ function fcSeedDeck() {
 }
 // Lot « Auxiliaire être ou avoir ? » (17/11/2026, modèle mémo, 6ᵉ) : être (option 1) / avoir (option 2), tous les temps composés + pièges (j’ai été, il a eu…)
 const AUX_SUB = 'je suis parti / j’ai couru · j’ai été / il a eu · il fut sorti / ayant fini';
-const AUX_LOOK = () => ({ legOpts: 'être / avoir', legSample: 'Auxiliaire [être]', legTip: '<b>être</b>\u202f: les verbes pronominaux et une petite liste (<i>aller, venir, arriver, partir, entrer, sortir, monter, descendre, tomber, rester, naître, mourir, devenir…</i>). Tous les autres, dont <i>être</i> et <i>avoir</i> eux-mêmes\u202f: <b>avoir</b>.', bg: DEFAULT_BG_AUX, colors: { accent: '#f4c05e', opt1: '#2a6f97', opt2: '#c0612b', exp: '#fde8b0', emph: '#b23a48' } });
+const AUX_LOOK = () => ({ legOpts: 'être / avoir', legSample: 'Auxiliaire [être]', legTip: '<b>être</b>\u202f: les verbes pronominaux et une petite liste (<i>aller, venir, arriver, partir, entrer, sortir, monter, descendre, tomber, rester, naitre, mourir, devenir…</i>). Tous les autres, dont <i>être</i> et <i>avoir</i> eux-mêmes\u202f: <b>avoir</b>.', bg: DEFAULT_BG_AUX, colors: { accent: '#f4c05e', opt1: '#2a6f97', opt2: '#c0612b', exp: '#fde8b0', emph: '#b23a48' } });
 function auxSeedDeck() {
   const d = newDeck('Auxiliaire être ou avoir\u202f?');
   d.id = 'auxiliaire-etre-avoir';
@@ -8247,7 +8247,7 @@ function miSeedDeck() {
 const PF_SUB = 'des chevaux / des chacals · des bijoux / des clous · une louve · une héroïne · vieille';
 const PF_LOOK = () => ({ legOpts: 'bijoux / bijous', legSample: 'des bijou[x]', legTip: '<i>-al</i> → <b>-aux</b>, <i>-ou</i> → <b>-ous</b>, <i>-eu</i> → <b>-eux</b>… mais chaque règle a ses <b>exceptions</b>. Certains féminins sont à apprendre par cœur.', bg: DEFAULT_BG_PF, colors: { accent: '#f4c05e', opt1: '#b5446e', opt2: '#23706a', exp: '#fde8b0', emph: '#b23a48' } });
 const EV_LOOK = () => ({ legOpts: 'prends / prend', legSample: 'je pren[ds]', legTip: 'Lis l’<b>infinitif</b> et le <b>temps</b> demandés entre parenthèses, cherche la personne du sujet, puis écris la forme. Retourne la carte pour vérifier.', bg: DEFAULT_BG_EV, colors: { accent: '#ffd166', opt1: '#2a6f97', opt2: '#c0612b', exp: '#fde8b0', emph: '#b23a48' } });
-const EV_DECKS = { 'ecrire-verbes-6e5e': { name: 'Écrire les verbes — 6ᵉ-5ᵉ', sub: 'je prends / vous dites · nous criions / ils chantèrent · je courrai / mange !', niveaux: ['6', '5'], pre: 'va', seed: () => SEED_EV1 },
+const EV_DECKS = { 'ecrire-verbes-6e5e': { name: 'Écrire les verbes — 6ᵉ-5ᵉ', sub: 'je prends / vous dites · nous criions / ils chantèrent · je courrai / mange !', niveaux: ['6', '5'], pre: 'va', seed: () => SEED_EV1 },
   'ecrire-verbes-4e3e': { name: 'Écrire les verbes — 4ᵉ-3ᵉ', sub: 'que tu viennes / qu’il vînt · il eut fini / si tu avais su · il faudra / il vaudrait', niveaux: ['4', '3'], pre: 'vb', seed: () => SEED_EV2 } };
 function evSeedDeck(id) {
   const E = EV_DECKS[id], d = newDeck(E.name);
@@ -8294,7 +8294,7 @@ function coSeedDeck() {
   return d;
 }
 // Lot « Lettres muettes » (modèle mémo) : fond de mots à lettre finale « fantôme » sur bleu nuit
-const LM_SUB = 'peti[t] ou peti[s] ? gran[t] ou gran[d] ? ron[d] ou ron[t] ? cour[s] ou cour[t] ?'; /* texte simple, sans bulles (sans « / ») */
+const LM_SUB = 'peti[t] ou peti[s] ? gran[t] ou gran[d] ? ron[d] ou ron[t] ? cour[s] ou cour[t] ?'; /* texte simple, sans bulles (sans « / ») */
 const LM_LEG = { legOpts: 'grand / grant', legSample: 'un [grand] arbre' };
 const LM_LOOK = () => ({ ...LM_LEG, bg: DEFAULT_BG_LM, colors: { accent: '#ffc857', opt1: '#d1495b', opt2: '#2c2856', exp: '#ffe7a3', emph: '#c0392b' } });
 function lmSeedDeck() {
@@ -8420,7 +8420,7 @@ function fmSeedDeck() {
 const LX_DECKS = {
   'relations-mots': { name: 'Les relations entre les mots', cover: 'Les relations entre les mots — Synonymes, contraires, homonymes…', niveaux: ['6', '5', '4'], pre: 'rl', seed: () => SEED_REL, bg: () => DEFAULT_BG_REL },
   'vocabulaire-theatre': { name: 'Le vocabulaire du théâtre', cover: 'Le vocabulaire du théâtre — Côté cour, côté jardin', niveaux: ['5', '4', '3'], pre: 'th', seed: () => SEED_TH, bg: () => DEFAULT_BG_TH },
-  'temps-modes': { name: 'Reconnaître les temps et les modes', cover: 'Reconnaître les temps et les modes — Indicatif, subjonctif, impératif…', niveaux: ['6', '5', '4', '3'], pre: 'tm', seed: () => SEED_RTM, bg: () => DEFAULT_BG_RTM },
+  'temps-modes': { name: 'Reconnaitre les temps et les modes', cover: 'Reconnaitre les temps et les modes — Indicatif, subjonctif, impératif…', niveaux: ['6', '5', '4', '3'], pre: 'tm', seed: () => SEED_RTM, bg: () => DEFAULT_BG_RTM },
   'analyse-grammaticale': { name: 'Le vocabulaire de l’analyse grammaticale', cover: 'Le vocabulaire de l’analyse grammaticale — Natures, fonctions, manipulations', niveaux: ['6', '5', '4'], pre: 'ag', seed: () => SEED_VAG, bg: () => DEFAULT_BG_VAG },
   'analyser-un-texte': { name: 'Les mots pour analyser un texte', cover: 'Les mots pour analyser un texte — Récit, poésie, argumentation', niveaux: ['6', '5', '4', '3'], pre: 'an', seed: () => SEED_AN, bg: () => DEFAULT_BG_AN }
 };
@@ -8512,7 +8512,7 @@ let state = load() || seedState();
     state.seedV = 6; changed = true;
   }
   if (!(state.seedV >= 7)) {
-    state.decks.filter(d => isPS(d) && d.psTitle === 'Passé simple’s power !').forEach(d => { d.psTitle = 'Le passé simple, c’est simple !'; });
+    state.decks.filter(d => isPS(d) && d.psTitle === 'Passé simple’s power !').forEach(d => { d.psTitle = 'Le passé simple, c’est simple !'; });
     state.seedV = 7; changed = true;
   }
   state.added = state.added || {};
@@ -8569,7 +8569,7 @@ let state = load() || seedState();
   if (!state.added['la-phrase-emphatique']) { PHR.addEmphatique(state); state.added['la-phrase-emphatique'] = 1; changed = true; } /* lot « La phrase » : 3 cartes forme emphatique */
   if (!state.added['natures-de-mots-eduscol']) { /* classements vérifiés avec le guide Éduscol : donc, puis, ainsi = adverbes ; où = adverbe interrogatif */
     const nd = state.decks.find(d => d.id === 'natures-de-mots' && d.template === 'qn');
-    const OLD = ['On le range parfois parmi les conjonctions de coordination (mais, ou, et, donc, or, ni, car).', 'On le range aussi parmi les adverbes.', 'C’est une <b>locution</b> conjonctive : plusieurs mots qui forment une seule conjonction.', 'Ex. : <b>Où</b> vas-tu ?'];
+    const OLD = ['On le range parfois parmi les conjonctions de coordination (mais, ou, et, donc, or, ni, car).', 'On le range aussi parmi les adverbes.', 'C’est une <b>locution</b> conjonctive : plusieurs mots qui forment une seule conjonction.', 'Ex. : <b>Où</b> vas-tu ?'];
     if (nd) nd.cards.forEach(c => { const sd = SEED_QN.find(x => x.mot === stripHtml(c.mot)); if (sd && OLD.includes(c.precision) && (c.precision !== OLD[3] || c.nature === 'Un pronom interrogatif')) { c.nature = sd.nature; c.precision = sd.precision; } });
     state.added['natures-de-mots-eduscol'] = 1; changed = true;
   }
@@ -8646,7 +8646,7 @@ let state = load() || seedState();
   if (!state.added['futur-conditionnel']) { if (!state.decks.some(d => d.id === 'futur-conditionnel')) { let j = -1; for (const id of ['passe-simple', 'conjugaisons']) { j = state.decks.findIndex(d => d.id === id); if (j >= 0) break; } state.decks.splice(j < 0 ? state.decks.length : j + 1, 0, fcSeedDeck()); } state.added['futur-conditionnel'] = 1; changed = true; } /* lot « Futur ou conditionnel ? » (31/10/2026), après « Passé simple » */
   if (!state.added['auxiliaire-etre-avoir']) { if (!state.decks.some(d => d.id === 'auxiliaire-etre-avoir')) { let j = -1; for (const id of ['conjugaisons', 'conjugaisons-6e']) { j = state.decks.findIndex(d => d.id === id); if (j >= 0) break; } state.decks.splice(j < 0 ? state.decks.length : j + 1, 0, auxSeedDeck()); } state.added['auxiliaire-etre-avoir'] = 1; changed = true; } /* lot « Auxiliaire être ou avoir ? » (17/11/2026), après « Conjugaisons » */
   if (!state.added['futur-conditionnel-3f']) { const fc = state.decks.find(d => d.id === 'futur-conditionnel'); if (fc) { const keep = new Set(SEED_FC.map(c => 'fc' + String(c.n).padStart(3, '0'))); fc.cards = fc.cards.filter(c => !/^fc\d{3}$/.test(c.id) || keep.has(c.id)); } state.added['futur-conditionnel-3f'] = 1; changed = true; } /* lot réduit à 23 cartes (3 feuilles), demande d’Augustin */
-  if (!state.added[VIR.ID]) { if (!state.decks.some(d => d.id === VIR.ID)) { const j = state.decks.findIndex(d => d.id === 'sens-figure-memory'); state.decks.splice(j < 0 ? state.decks.length : j + 1, 0, VIR.seedDeck()); } state.added[VIR.ID] = 1; changed = true; } /* 06/11/2026 : lot « Virelangue ! S’entraîner la langue » (rubrique Jeux) */
+  if (!state.added[VIR.ID]) { if (!state.decks.some(d => d.id === VIR.ID)) { const j = state.decks.findIndex(d => d.id === 'sens-figure-memory'); state.decks.splice(j < 0 ? state.decks.length : j + 1, 0, VIR.seedDeck()); } state.added[VIR.ID] = 1; changed = true; } /* 06/11/2026 : lot « Virelangue ! S’entrainer la langue » (rubrique Jeux) */
   if (!state.added[HR.ID]) { if (!state.decks.some(d => d.id === HR.ID)) state.decks.push(HR.seedDeck()); state.added[HR.ID] = 1; changed = true; } /* lot « Quelle heure est-il ? » (rubrique Divers) */
   if (!state.added['chiffres-romains']) { if (!state.decks.some(d => d.id === 'chiffres-romains')) { const j = state.decks.findIndex(d => d.id === 'quelle-heure'); state.decks.splice(j < 0 ? state.decks.length : j + 1, 0, romSeedDeck()); } state.added['chiffres-romains'] = 1; changed = true; } /* lot « Lire les chiffres romains » (17/11/2026, Divers), après « Quelle heure est-il ? » */
   if (!state.added['chiffres-romains-sup']) { const d = state.decks.find(d => d.id === 'chiffres-romains'); if (d) { if (d.coverSub && /XVIIᵉ/.test(d.coverSub)) d.coverSub = ROM_SUB; d.cards.forEach(c => ['question', 'explication'].forEach(k => { if (c[k]) c[k] = c[k].replace(/ᵉʳ/g, '<sup>er</sup>').replace(/ᵉ/g, '<sup>e</sup>'); })); } state.added['chiffres-romains-sup'] = 1; changed = true; } /* exposants HTML au lieu de ᵉ ʳ Unicode (décalage e / r, Augustin 17/11/2026) */
@@ -8779,7 +8779,7 @@ let state = load() || seedState();
     state.added['natures-relief4'] = 1; changed = true;
   }
   if (!state.added['natures-relief5']) { /* rattrapage : une carte seulement ouverte dans l’éditeur (HTML réécrit, espaces) comptait comme modifiée (Augustin, 12/11/2026). On compare le texte seul. */
-    const OLD = {"qn041": ["Suppression Il arrive en avance. On peut le supprimer ; il ne varie pas et modifie le verbe : c’est un adverbe."], "qn043": ["Suppression Le chat s’approche de la souris. Formé sur l’adjectif « silencieuse » + -ment, il ne varie pas : c’est un adverbe."], "qn042": ["Suppression La tortue avance. Invariable, formé sur « lente » + -ment, il précise le verbe : c’est un adverbe."], "nd003": ["Remplacement « hmm » → « hum », « euh ». Mot invariable qui imite un bruit humain : une onomatopée, sorte d’interjection. Le guide la met à part des huit classes."], "nd004": ["Remplacement Ah ! → Oh ! Hélas ! Mot invariable et autonome qui exprime une émotion : c’est une interjection, un mot-phrase à part des huit classes du guide."], "nd009": ["Suppression … tout dorés et peints. Formé sur « belle » + -ment, invariable, il modifie « peints » : c’est un adverbe."], "nd012": ["Suppression d’immenses montagnes, plus hautes que l’île. Invariable, en -ment, il modifie l’adjectif : c’est un adverbe."], "nd014": ["Suppression J’attendais les geishas. Il se supprime, ne varie pas et vient de « impatient » + -ment : c’est un adverbe."], "nd065": ["Suppression La raison du plus fort est la meilleure. Il se supprime et ne varie pas : c’est un adverbe."]};
+    const OLD = {"qn041": ["Suppression Il arrive en avance. On peut le supprimer ; il ne varie pas et modifie le verbe : c’est un adverbe."], "qn043": ["Suppression Le chat s’approche de la souris. Formé sur l’adjectif « silencieuse » + -ment, il ne varie pas : c’est un adverbe."], "qn042": ["Suppression La tortue avance. Invariable, formé sur « lente » + -ment, il précise le verbe : c’est un adverbe."], "nd003": ["Remplacement « hmm » → « hum », « euh ». Mot invariable qui imite un bruit humain : une onomatopée, sorte d’interjection. Le guide la met à part des huit classes."], "nd004": ["Remplacement Ah ! → Oh ! Hélas ! Mot invariable et autonome qui exprime une émotion : c’est une interjection, un mot-phrase à part des huit classes du guide."], "nd009": ["Suppression … tout dorés et peints. Formé sur « belle » + -ment, invariable, il modifie « peints » : c’est un adverbe."], "nd012": ["Suppression d’immenses montagnes, plus hautes que l’île. Invariable, en -ment, il modifie l’adjectif : c’est un adverbe."], "nd014": ["Suppression J’attendais les geishas. Il se supprime, ne varie pas et vient de « impatient » + -ment : c’est un adverbe."], "nd065": ["Suppression La raison du plus fort est la meilleure. Il se supprime et ne varie pas : c’est un adverbe."]};
     const norm = h => String(h || '').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/[\s\u00a0\u202f]+/g, ' ').trim();
     [['natures-de-mots', SEED_NAT], ['natures-de-mots-6e', SEED_NAT], ['natures-difficulte', SEED_NATC]].forEach(([id, seed]) => {
       const d = state.decks.find(x => x.id === id && FN.isNAT(x)); if (!d) return;
@@ -8809,7 +8809,7 @@ let state = load() || seedState();
   }
   if (!state.added['fn-sans-quoi']) { /* 29/11/2026 (Augustin) : « quoi ? » remplacé par une manipulation dans trois explications des fonctions ; cartes non modifiées seulement */
     const norm = h => String(h || '').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/[\s\u00a0\u202f]+/g, ' ').trim();
-    const M = [["Il m’a révélé quoi ? son secret. Pas de préposition : c’est un COD. « Groupe nominal » est sa classe grammaticale.", "On peut le remplacer par <i>l’<\/i> : <i>Il me <b>l’<\/b>a révélé.<\/i> Pas de préposition : c’est un COD. « Groupe nominal » est sa classe grammaticale."], ["Il aime quoi ? aller au cinéma. Un groupe de mots construit autour d’un infinitif peut être COD.", "On peut le remplacer par <i>cela<\/i> : <i>Il aime <b>cela<\/b>.<\/i> Un groupe de mots construit autour d’un infinitif peut être COD."], ["Je voudrais quoi ? apprendre. « Verbe » (à l’infinitif) est sa classe grammaticale.", "On peut le remplacer par <i>cela<\/i> : <i>Je voudrais tant <b>cela<\/b> !<\/i> « Verbe » (à l’infinitif) est sa classe grammaticale."]];
+    const M = [["Il m’a révélé quoi ? son secret. Pas de préposition : c’est un COD. « Groupe nominal » est sa classe grammaticale.", "On peut le remplacer par <i>l’<\/i> : <i>Il me <b>l’<\/b>a révélé.<\/i> Pas de préposition : c’est un COD. « Groupe nominal » est sa classe grammaticale."], ["Il aime quoi ? aller au cinéma. Un groupe de mots construit autour d’un infinitif peut être COD.", "On peut le remplacer par <i>cela<\/i> : <i>Il aime <b>cela<\/b>.<\/i> Un groupe de mots construit autour d’un infinitif peut être COD."], ["Je voudrais quoi ? apprendre. « Verbe » (à l’infinitif) est sa classe grammaticale.", "On peut le remplacer par <i>cela<\/i> : <i>Je voudrais tant <b>cela<\/b> !<\/i> « Verbe » (à l’infinitif) est sa classe grammaticale."]];
     state.decks.forEach(d => (d.cards || []).forEach(c => { if (!/^fn0/.test(c.id || '')) return; const t = norm(c.explication), m = M.find(x => x[0] === t); if (m) c.explication = m[1]; }));
     state.added['fn-sans-quoi'] = 1; changed = true;
   }
@@ -9126,7 +9126,7 @@ const RESSOURCES = [
     { t: 'La grammaire du français du CP à la 6ᵉ', org: 'Éduscol (DGESCO)', type: 'PDF', d: 'Comment la grammaire s’enseigne de l’école à la 6ᵉ : démarches, manipulations, progressivité.', u: 'https://eduscol.education.gouv.fr/sites/default/files/document/guide-la-grammaire-du-francais-du-cp-la-6e-97251.pdf' }] },
   { titre: 'Programmes et repères', intro: 'Ce que le programme demande à chaque niveau, pour situer une notion.', liens: [
     { t: 'Programme de français du cycle 3', org: 'BO n° 16 du 17 avril 2025', type: 'Bulletin officiel', d: 'En vigueur en CM1 et en 6ᵉ depuis la rentrée 2025, et en CM2 depuis la rentrée 2026.', u: 'https://education.gouv.fr/bo/2025/Hebdo16/MENE2504620A' },
-    { t: 'Repères annuels de progression et attendus de fin d’année, du CP à la troisième', org: 'Éduscol', type: 'Page Éduscol', d: 'Ce que l’élève doit maîtriser à la fin de chaque année, dont la grammaire du cycle 4.', u: 'https://eduscol.education.gouv.fr/6910/reperes-annuels-de-progression-et-attendus-de-fin-d-annee-du-cp-la-troisieme' },
+    { t: 'Repères annuels de progression et attendus de fin d’année, du CP à la troisième', org: 'Éduscol', type: 'Page Éduscol', d: 'Ce que l’élève doit maitriser à la fin de chaque année, dont la grammaire du cycle 4.', u: 'https://eduscol.education.gouv.fr/6910/reperes-annuels-de-progression-et-attendus-de-fin-d-annee-du-cp-la-troisieme' },
     { t: 'Programme de français de seconde et de première', org: 'BO spécial n° 1 du 22 janvier 2019', type: 'Bulletin officiel', d: 'La partie « Grammaire » est celle de la question de grammaire de l’oral du bac.', u: 'https://www.education.gouv.fr/bo/19/Special1/MENE1901575A.htm' }] },
   { titre: 'Progressions de langue au collège', intro: 'Des progressions de grammaire année par année, pour ordonner les notions et choisir les manipulations.', liens: [
     { t: 'Proposition d’une progression spiralaire de grammaire du cycle 3 au cycle 4', org: 'Bénédicte Colau, IA-IPR de Lettres, académie d’Aix-Marseille', type: 'PDF', d: 'Grammaire de phrase de la 6ᵉ à la 3ᵉ : notions nouvelles de chaque année et manipulations à mettre en œuvre. Document intégré à l’appli : le clic le télécharge.', file: 'colau', fname: 'Progression spiralaire grammaire cycles 3-4 (B. Colau).pdf' },
@@ -9203,126 +9203,126 @@ function renderAbout() { $('#main').innerHTML = aboutHTML(false); }
 const NOTIONS = [
   { dom: 'La phrase, ses fonctions et le texte', ref: 'P', rows: [
     { n: 'Verbe conjugué et sujet', l: {
-      6: 'Repérer à coup sûr le verbe conjugué, y compris dans les cas difficiles (verbe pronominal, négation, temps composés). Sujet composé de plusieurs GN, sujet inversé. Manipulations : <i>c’est… qui</i>, remplacement par un pronom.',
+      6: 'Repérer à coup sûr le verbe conjugué, y compris dans les cas difficiles (verbe pronominal, négation, temps composés). Sujet composé de plusieurs GN, sujet inversé. Manipulations : <i>c’est… qui</i>, remplacement par un pronom.',
       5: '+Sujet séparé du verbe par un complément, un pronom ou un groupe nominal.',
       4: '+Sujet éloigné du verbe par plusieurs compléments.',
       3: 'Consolidation, dans des phrases longues et complexes.' },
       lots: ['verbe-sujet'] },
-    { n: 'Compléments du verbe : COD, COI, attribut du sujet', l: {
-      6: 'Identifier COD et COI ; opposer et distinguer attribut du sujet et COD. Construction du verbe et manipulations : pronominalisation, encadrement par <i>c’est… que</i>, impossibilité de déplacer ou de supprimer.',
-      5: '+COD et COI pronoms ; verbes à plusieurs compléments.',
+    { n: 'Compléments du verbe : COD, COI, attribut du sujet', l: {
+      6: 'Identifier COD et COI ; opposer et distinguer attribut du sujet et COD. Construction du verbe et manipulations : pronominalisation, encadrement par <i>c’est… que</i>, impossibilité de déplacer ou de supprimer.',
+      5: '+COD et COI pronoms ; verbes à plusieurs compléments.',
       4: 'Consolidation.',
       3: '+Attribut du COD (<i>Ils l’ont élu délégué</i>). Pronoms adverbiaux <i>en</i> et <i>y</i>.' },
       lots: ['fonctions-6e', 'fonctions-5e', 'fonctions'] },
     { n: 'Compléments circonstanciels', l: {
-      6: 'CC de temps, de lieu, de cause (distingués dès le CM2, maîtrisés en fin de 6ᵉ). Ils se déplacent et se suppriment.',
+      6: 'CC de temps, de lieu, de cause (distingués dès le CM2, maitrisés en fin de 6ᵉ). Ils se déplacent et se suppriment.',
       5: '+CC de moyen, de manière, de but.',
       4: '+CC de conséquence.',
       3: '+Tous les CC (dont opposition, concession, condition, comparaison).' },
       lots: ['fonctions-6e', 'fonctions-5e', 'fonctions'] },
     { n: 'Types et formes de phrases', l: {
-      6: 'Trois types (déclarative, interrogative, impérative) ; formes négative et exclamative.',
+      6: 'Trois types (déclarative, interrogative, impérative) ; formes négative et exclamative.',
       5: '+Forme passive. Rôle syntaxique des signes de ponctuation.',
       4: '+Forme impersonnelle (<i>Il pleut</i>, <i>Il manque deux élèves</i>).',
-      3: 'Consolidation ; rôle de tous les signes de ponctuation.' },
+      3: 'Consolidation ; rôle de tous les signes de ponctuation.' },
       lots: ['la-phrase-6e', 'la-phrase-5e', 'la-phrase'] },
     { n: 'Phrase simple et phrase complexe', l: {
-      6: 'Notion de proposition ; phrase simple et phrase complexe repérées par les propositions. Juxtaposition, coordination, subordination ; rôle de la conjonction de coordination et de la conjonction de subordination.',
+      6: 'Notion de proposition ; phrase simple et phrase complexe repérées par les propositions. Juxtaposition, coordination, subordination ; rôle de la conjonction de coordination et de la conjonction de subordination.',
       5: 'Juxtaposition, coordination et subordination consolidées.',
-      4: '+Subordonnée relative ou conjonctive ; interrogative indirecte (<i>Je me demande s’il viendra</i>).',
-      3: '+Subordonnées infinitive et participiale ; fonction des subordonnées dans la phrase.' },
+      4: '+Subordonnée relative ou conjonctive ; interrogative indirecte (<i>Je me demande s’il viendra</i>).',
+      3: '+Subordonnées infinitive et participiale ; fonction des subordonnées dans la phrase.' },
       lots: ['la-phrase-6e', 'la-phrase-5e', 'la-phrase', 'propositions-analyse', 'propositions-crochets'] },
     { n: 'Natures des mots', l: {
       6: 'Nom commun et propre, verbe, adjectif, déterminant (article défini et indéfini, possessif, démonstratif), pronom (pronom personnel et sa fonction), adverbe, préposition, conjonctions de coordination et de subordination.',
-      5: '+Article partitif ; déterminants interrogatifs, exclamatifs, indéfinis, numéraux ; pronom relatif.',
-      4: '+Pronoms démonstratifs et possessifs ; degrés de l’adjectif (comparatif, superlatif) ; toutes les conjonctions de coordination, prépositions les plus fréquentes.',
-      3: '+Tous les autres pronoms : indéfinis, interrogatifs, adverbiaux (<i>en</i>, <i>y</i>) et relatifs.' },
+      5: '+Article partitif ; déterminants interrogatifs, exclamatifs, indéfinis, numéraux ; pronom relatif.',
+      4: '+Pronoms démonstratifs et possessifs ; degrés de l’adjectif (comparatif, superlatif) ; toutes les conjonctions de coordination, prépositions les plus fréquentes.',
+      3: '+Tous les autres pronoms : indéfinis, interrogatifs, adverbiaux (<i>en</i>, <i>y</i>) et relatifs.' },
       lots: ['natures-de-mots-6e', 'natures-de-mots', 'natures-difficulte', 'analyse-grammaticale'] },
     { n: 'Énonciation et paroles rapportées', l: {
-      6: 'Insérer un court dialogue dans un récit (dès le CM) ; pronoms personnels et leur antécédent.',
-      5: '+Situation d’énonciation (qui parle à qui, où, quand) ; paroles rapportées au discours direct.',
+      6: 'Insérer un court dialogue dans un récit (dès le CM) ; pronoms personnels et leur antécédent.',
+      5: '+Situation d’énonciation (qui parle à qui, où, quand) ; paroles rapportées au discours direct.',
       4: '+Paroles rapportées au discours indirect.',
-      3: '+Discours indirect libre ; marques de modalisation.' },
+      3: '+Discours indirect libre ; marques de modalisation.' },
       lots: ['discours-rapporte'] },
-    { n: 'Organisation du texte : reprises et connecteurs', l: {
-      6: 'Cohérence du texte ; mettre un pronom personnel en relation avec son antécédent.',
-      5: 'Marques d’organisation : mise en page, ponctuation, indicateurs de temps, de lieu, de cause.',
-      4: '+Éléments de reprise ; indicateurs de conséquence.',
+    { n: 'Organisation du texte : reprises et connecteurs', l: {
+      6: 'Cohérence du texte ; mettre un pronom personnel en relation avec son antécédent.',
+      5: 'Marques d’organisation : mise en page, ponctuation, indicateurs de temps, de lieu, de cause.',
+      4: '+Éléments de reprise ; indicateurs de conséquence.',
       3: '+Tous les connecteurs.' },
       lots: ['reprises-pronominales-6e', 'reprises-pronominales', 'connecteurs-logiques-6e', 'connecteurs-logiques', 'choisir-la-suite'] }] },
   { dom: 'Le verbe', ref: 'V', rows: [
     { n: 'Conjugaison', l: {
-      6: '+Impératif présent et conditionnel présent à mémoriser (<i>être</i>, <i>avoir</i>, 1ᵉʳ et 2ᵉ groupes, <i>faire, aller, dire, venir, pouvoir, voir, vouloir, prendre</i>). Temps composés consolidés (passé composé, plus-que-parfait : auxiliaire + participe passé). Marques de temps et de personne des temps du CM (présent, imparfait, futur, passé simple) ; variations du radical (<i>-cer, -ger, -yer, -eler, -eter</i>).',
-      5: '+Les quatre temps simples et les quatre temps composés de l’indicatif, dont futur antérieur et passé antérieur ; subjonctif présent. Règles de formation des temps simples (indicatif, conditionnel, impératif).',
+      6: '+Impératif présent et conditionnel présent à mémoriser (<i>être</i>, <i>avoir</i>, 1ᵉʳ et 2ᵉ groupes, <i>faire, aller, dire, venir, pouvoir, voir, vouloir, prendre</i>). Temps composés consolidés (passé composé, plus-que-parfait : auxiliaire + participe passé). Marques de temps et de personne des temps du CM (présent, imparfait, futur, passé simple) ; variations du radical (<i>-cer, -ger, -yer, -eler, -eter</i>).',
+      5: '+Les quatre temps simples et les quatre temps composés de l’indicatif, dont futur antérieur et passé antérieur ; subjonctif présent. Règles de formation des temps simples (indicatif, conditionnel, impératif).',
       4: '+Passé du subjonctif, passé du conditionnel. Tous les temps de l’indicatif, l’impératif, le conditionnel et le subjonctif présents, à toutes les personnes.',
-      3: '+Imparfait et plus-que-parfait du subjonctif ; formation des temps simples et composés à tous les modes ; <i>falloir</i> et <i>valoir</i>.' },
+      3: '+Imparfait et plus-que-parfait du subjonctif ; formation des temps simples et composés à tous les modes ; <i>falloir</i> et <i>valoir</i>.' },
       lots: ['conjugaisons-6e', 'conjugaisons', 'auxiliaire-etre-avoir', 'passe-simple-6e', 'passe-simple', 'passe-simple-textes', 'conjugaison-modes', 'ecrire-verbes-6e5e', 'ecrire-verbes-4e3e'] },
     { n: 'Valeurs des temps, emplois des modes', l: {
-      6: '+Initiation aux valeurs des temps : temps du discours, puis temps du récit ; ne pas confondre temps chronologique (passé, présent, futur) et temps verbal.',
-      5: '+Premier plan et arrière-plan (passé simple / imparfait) ; emplois de l’indicatif et de l’impératif.',
-      4: '+Aspect : accompli / non accompli, borné / non borné. Emplois du conditionnel ; du subjonctif pour un souhait, un désir, un ordre, un doute.',
+      6: '+Initiation aux valeurs des temps : temps du discours, puis temps du récit ; ne pas confondre temps chronologique (passé, présent, futur) et temps verbal.',
+      5: '+Premier plan et arrière-plan (passé simple / imparfait) ; emplois de l’indicatif et de l’impératif.',
+      4: '+Aspect : accompli / non accompli, borné / non borné. Emplois du conditionnel ; du subjonctif pour un souhait, un désir, un ordre, un doute.',
       3: '+Subjonctif après certaines conjonctions (<i>bien que</i>, <i>pour que</i>, <i>à condition que</i>…). Approfondissement de l’aspect.' },
       lots: ['temps-modes', 'temps-valeurs', 'futur-conditionnel', 'conjugaison-modes'] },
     { n: 'Voix active et voix passive', l: {
       6: '',
       5: '+Identifier la forme passive.',
-      4: '+Construire la voix passive ; complément d’agent.',
+      4: '+Construire la voix passive ; complément d’agent.',
       3: 'Analyser les effets de sens de l’actif et du passif.' },
       lots: ['voix-active-passive', 'etre-temps-compose-passif'] }] },
   { dom: 'Le groupe nominal et les accords', ref: 'G', rows: [
     { n: 'Le groupe nominal et ses expansions', l: {
       6: 'Distinguer sans ambiguïté l’adjectif (ou groupe adjectival) épithète et le groupe nominal prépositionnel complément du nom. Repérer le GN quelle que soit sa fonction.',
-      5: '+Proposition subordonnée relative : nature du pronom relatif, lien avec son antécédent.',
+      5: '+Proposition subordonnée relative : nature du pronom relatif, lien avec son antécédent.',
       4: '+Apposition, à distinguer de l’épithète et du complément du nom.',
       3: '+Fonction du pronom relatif dans la subordonnée.' },
       lots: ['fonctions-6e', 'fonctions-5e', 'fonctions', 'natures-difficulte'] },
     { n: 'Accords dans le groupe nominal et accord du verbe', l: {
-      6: 'Chaîne d’accords dans le GN ; pluriels irréguliers (<i>-x</i>, <i>-al / -aux</i>) et marques du féminin ; accord sujet-verbe (sujets multiples ou inversés) et sujet-attribut.',
-      5: 'Chaînes d’accord maîtrisées ; accord du verbe dans quelques cas complexes.',
-      4: '+Accord dans le GN complexe ; accord du verbe dans les cas complexes.',
-      3: '+Accord dans un GN avec relative ; adjectif et participe en apposition.' },
+      6: 'Chaine d’accords dans le GN ; pluriels irréguliers (<i>-x</i>, <i>-al / -aux</i>) et marques du féminin ; accord sujet-verbe (sujets multiples ou inversés) et sujet-attribut.',
+      5: 'Chaines d’accord maitrisées ; accord du verbe dans quelques cas complexes.',
+      4: '+Accord dans le GN complexe ; accord du verbe dans les cas complexes.',
+      3: '+Accord dans un GN avec relative ; adjectif et participe en apposition.' },
       lots: ['ou-est-l-erreur-6e', 'ou-est-l-erreur', 'ou-est-l-erreur-expert', 'accords-difficiles', 'adjectifs-couleur', 'ecriture-des-nombres', 'pluriels-feminins'] },
     { n: 'Accord du participe passé', l: {
       6: 'Avec <i>être</i>. Avec <i>avoir</i> quand le COD est un pronom personnel placé avant (verbes étudiés).',
-      5: 'Avec <i>être</i> ; avec <i>avoir</i> quand le COD est placé après (pas d’accord) ou est un pronom personnel placé avant (<i>je les ai vus</i>).',
+      5: 'Avec <i>être</i> ; avec <i>avoir</i> quand le COD est placé après (pas d’accord) ou est un pronom personnel placé avant (<i>je les ai vus</i>).',
       4: '+Avec <i>avoir</i> quand le COD est placé avant ou est un pronom personnel.',
       3: '+Avec <i>avoir</i> quand le COD est un pronom relatif (<i>les fleurs que j’ai cueillies</i>).' },
       lots: ['accords-participe-passe-6e', 'accords-participe-passe-5e', 'accords-participe-passe-4e', 'accords-participe-passe'] }] },
   { dom: 'Les homophones et l’orthographe lexicale', ref: 'H', rows: [
     { n: 'Homophones grammaticaux', l: {
       6: 'Distinguer <i>a / à</i>, <i>et / est</i>, <i>on / ont</i>, <i>son / sont</i>, <i>ou / où</i>, <i>ces / ses / c’est / s’est</i>, <i>leur / leurs</i>… par la nature du mot et le remplacement. Homophones nom / verbe (<i>travail / travaille</i>).',
-      5: '+Homophones à décomposer : <i>sans / s’en</i>, <i>dans / d’en</i>, <i>quand / quant / qu’en</i>, <i>ni / n’y</i>, <i>si / s’y</i>.',
-      4: '+Homophones plus rares : <i>quel que / quelque</i>, <i>quoique / quoi que</i>, <i>plutôt / plus tôt</i>, <i>du / dû</i>.',
+      5: '+Homophones à décomposer : <i>sans / s’en</i>, <i>dans / d’en</i>, <i>quand / quant / qu’en</i>, <i>ni / n’y</i>, <i>si / s’y</i>.',
+      4: '+Homophones plus rares : <i>quel que / quelque</i>, <i>quoique / quoi que</i>, <i>plutôt / plus tôt</i>, <i>du / dû</i>.',
       3: 'Consolidation, en dictée et en réécriture.' },
       lots: ['homophones', 'homophones-2', 'homophones-3', 'homophones-4', 'homophones-5', 'homophones-6', 'homophones-7', 'leur-leurs'] },
-    { n: 'Fins de verbes en [e] : <i>é, er, ez, ait</i>', l: {
+    { n: 'Fins de verbes en [e] : <i>é, er, ez, ait</i>', l: {
       6: 'Choisir la bonne terminaison en remplaçant par un verbe du 3ᵉ groupe (<i>vendre / vendu</i>) ou en changeant de personne.',
       5: 'Consolidation dans ses écrits (relecture, dictées).',
       4: 'Consolidation, avec les temps composés et le passif.',
       3: 'Consolidation, en dictée et en réécriture.' },
       lots: ['ecrire-verbes-6e5e', 'ecrire-verbes-4e3e'] },
     { n: 'Orthographe lexicale', l: {
-      6: 'Mots fréquents ; s’appuyer sur la formation des mots et l’étymologie (lettres muettes, <i>-mane / -man</i>, <i>hippo- / hypo-</i>).',
-      5: 'Justifier l’orthographe d’un mot par son étymologie ; préfixes et suffixes les plus fréquents.',
-      4: 'Utiliser l’étymologie pour orthographier ; analogies, régularités, réflexes orthographiques.',
-      3: 'Orthographe des racines les plus productives ; s’appuyer sur les régularités pour écrire des mots inconnus.' },
+      6: 'Mots fréquents ; s’appuyer sur la formation des mots et l’étymologie (lettres muettes, <i>-mane / -man</i>, <i>hippo- / hypo-</i>).',
+      5: 'Justifier l’orthographe d’un mot par son étymologie ; préfixes et suffixes les plus fréquents.',
+      4: 'Utiliser l’étymologie pour orthographier ; analogies, régularités, réflexes orthographiques.',
+      3: 'Orthographe des racines les plus productives ; s’appuyer sur les régularités pour écrire des mots inconnus.' },
       lots: ['lettres-muettes', 'consonnes-doubles', 'mots-invariables', 'genre-des-noms', 'dictees'] }] },
   { dom: 'Le lexique', ref: 'L', rows: [
     { n: 'Formation des mots et étymologie', l: {
-      6: 'Mots simples, dérivés, composés ; déduire le sens de préfixes et de suffixes ; étymologie et évolution du sens des mots.',
-      5: 'Dérivation et composition consolidées ; sens de quelques préfixes, suffixes et racines latines et grecques.',
-      4: '+Changements de classe grammaticale dus à la dérivation ; néologismes ; préfixes, suffixes et racines plus nombreux.',
-      3: '+Préfixes et suffixes moins fréquents ; racines grecques et latines ; emprunts aux langues étrangères.' },
+      6: 'Mots simples, dérivés, composés ; déduire le sens de préfixes et de suffixes ; étymologie et évolution du sens des mots.',
+      5: 'Dérivation et composition consolidées ; sens de quelques préfixes, suffixes et racines latines et grecques.',
+      4: '+Changements de classe grammaticale dus à la dérivation ; néologismes ; préfixes, suffixes et racines plus nombreux.',
+      3: '+Préfixes et suffixes moins fréquents ; racines grecques et latines ; emprunts aux langues étrangères.' },
       lots: ['formation-des-mots', 'etymologie-flashcards', 'etymologie-dominos', 'mots-grec-latin', 'mots-ailleurs', 'latin-5e', 'latin-4e', 'latin-3e'] },
     { n: 'Sens des mots', l: {
-      6: 'Synonymes et antonymes de même classe grammaticale ; homonymes ; polysémie ; expressions (<i>poule mouillée</i>) ; mots rangés en réseaux (hyperonymes et hyponymes).',
-      5: '+Champ lexical et champ sémantique ; polysémie, synonymie, antonymie.',
+      6: 'Synonymes et antonymes de même classe grammaticale ; homonymes ; polysémie ; expressions (<i>poule mouillée</i>) ; mots rangés en réseaux (hyperonymes et hyponymes).',
+      5: '+Champ lexical et champ sémantique ; polysémie, synonymie, antonymie.',
       4: '+Classer les mots par degré d’intensité et de généralité.',
       3: '+Nuances et glissements de sens, expressions figées, construction des verbes et variations de sens.' },
       lots: ['relations-mots', 'sens-figure-flashcards', 'sens-figure-memory', 'expressions', 'expressions-expert', 'vocabulaire-6e', 'vocabulaire-5e', 'vocabulaire-4e', 'vocabulaire-3e', 'vocabulaire-expert'] },
     { n: 'Niveaux de langue et variation', l: {
       6: 'Utiliser le vocabulaire en respectant le registre de langue.',
-      5: '+Ce qui détermine un niveau de langue (situation, enjeu) et ce qui le caractérise (lexique, syntaxe). Oral et écrit : liaison, élision.',
+      5: '+Ce qui détermine un niveau de langue (situation, enjeu) et ce qui le caractérise (lexique, syntaxe). Oral et écrit : liaison, élision.',
       4: '+Évolution du sens des mots selon les époques, néologie, emprunts. À l’oral, niveau courant plutôt que familier.',
       3: '+Variation selon le lieu, le contexte, le moyen de communication. À l’oral, mots de niveau soutenu.' },
       lots: ['niveaux-de-langue', 'liaisons', 'francais-ici-ailleurs', 'argot-jeunes', 'mots-ailleurs'] }] },
@@ -9330,28 +9330,28 @@ const NOTIONS = [
     { n: 'Langue littéraire et brevet', l: {
       6: '',
       5: 'Remarquer les effets de la langue littéraire.',
-      4: 'Percevoir les effets des choix d’écriture (figures de style) ; réécritures.',
-      3: 'Interpréter ces effets ; épreuve du brevet : questions de langue, réécriture, dictée.' },
+      4: 'Percevoir les effets des choix d’écriture (figures de style) ; réécritures.',
+      3: 'Interpréter ces effets ; épreuve du brevet : questions de langue, réécriture, dictée.' },
       lots: ['figures-de-style', 'reecritures', 'dictees', 'brevet-langue'] },
     { n: 'Le vocabulaire pour analyser les textes', l: {
-      6: 'Narrateur et personnages ; étapes du récit (conte) ; vers, strophe, rime ; fable et morale ; réplique et didascalie.',
-      5: '+Point de vue du narrateur ; comédie et procédés comiques (Molière) ; monologue, aparté, quiproquo.',
-      4: '+Nouvelle et chute, fantastique ; ellipse et retour en arrière ; formes poétiques (sonnet, alexandrin) ; thèse et argument.',
-      3: '+Autobiographie ; registres lyrique et épique ; tragédie, double énonciation ; argumentation.' },
+      6: 'Narrateur et personnages ; étapes du récit (conte) ; vers, strophe, rime ; fable et morale ; réplique et didascalie.',
+      5: '+Point de vue du narrateur ; comédie et procédés comiques (Molière) ; monologue, aparté, quiproquo.',
+      4: '+Nouvelle et chute, fantastique ; ellipse et retour en arrière ; formes poétiques (sonnet, alexandrin) ; thèse et argument.',
+      3: '+Autobiographie ; registres lyrique et épique ; tragédie, double énonciation ; argumentation.' },
       lots: ['analyser-un-texte', 'vocabulaire-theatre'] }] }
 ];
 /* Référentiel détaillé des notions (lot 0 de la refonte des parcours du Laboratoire, validé par Augustin le 22/11/2026).
    Source : laboratoire/referentiel/notions.txt. Par notion : [id, nom, statuts 6ᵉ 5ᵉ 4ᵉ 3ᵉ (N nouveau, A approfondi, R rappel, - absent), étape FLE]. */
-const NOTIONS_REF = {"P": [["P01", "Verbe conjugué : repérage (temps composés, pronominal, négation)", "ARRR", "A1"], ["P02", "Sujet : natures, sujet inversé, multiple, séparé, éloigné", "AAAR", "A1"], ["P03", "Types de phrases (déclarative, interrogative, impérative)", "RRRR", "A1"], ["P04", "Formes négative et exclamative", "RRRR", "A1"], ["P05", "Forme impersonnelle", "--NR", ""], ["P06", "Ponctuation : rôle syntaxique", "RNRA", "A2"], ["P07", "COD et COI", "AARR", "A2"], ["P08", "Attribut du sujet (à distinguer du COD)", "ARRR", "A2"], ["P09", "Attribut du COD", "---N", ""], ["P10", "CC de temps, de lieu, de cause", "ARRR", "A2"], ["P11", "CC de moyen, de manière, de but", "-NRR", "B1"], ["P12", "CC de conséquence", "--NR", ""], ["P13", "CC d’opposition (concession), d’hypothèse (condition), de comparaison", "---N", ""], ["P14", "Proposition ; phrase simple et phrase complexe", "ARRR", "A2"], ["P15", "Juxtaposition et coordination", "RRRR", "A2"], ["P16", "Subordination : principale, subordonnée, conjonction de subordination", "NRAA", "B1"], ["P17", "Subordonnée relative et pronom relatif (antécédent)", "-NRA", "B1"], ["P18", "Subordonnée conjonctive complétive", "--NR", ""], ["P19", "Subordonnée conjonctive circonstancielle", "NRRA", "B1"], ["P20", "Subordonnée interrogative indirecte", "--NR", ""], ["P21", "Subordonnées infinitive et participiale", "---N", ""], ["P22", "Adverbe", "RRRR", "A2"], ["P23", "Préposition", "RRAR", "A2"], ["P24", "Conjonctions de coordination et de subordination", "ARAR", "A2"], ["P25", "Situation d’énonciation (qui parle, à qui, où, quand)", "-NRR", "A2"], ["P26", "Discours direct (dialogue, ponctuation)", "RNRR", "A2"], ["P27", "Discours indirect et concordance des temps", "--NA", "B1"], ["P28", "Discours indirect libre", "---N", ""], ["P29", "Reprises nominales et pronominales (antécédent)", "ARAR", "A2"], ["P30", "Connecteurs logiques et indicateurs de temps", "RAAA", "A2"], ["P31", "Modalisation", "---N", ""]], "V": [["V01", "Radical, marque de temps, marque de personne ; groupes", "RARA", "A1"], ["V02", "Présent de l’indicatif", "RRRR", "A1"], ["V03", "Imparfait de l’indicatif", "RRRR", "A2"], ["V04", "Futur simple", "RRRR", "A2"], ["V05", "Passé simple", "AARR", "B1"], ["V06", "Passé composé, plus-que-parfait ; choix de l’auxiliaire", "RRRR", "A1"], ["V07", "Futur antérieur et passé antérieur", "-NRR", ""], ["V08", "Impératif présent", "NRRR", "A1"], ["V09", "Conditionnel présent", "NARR", "A2"], ["V10", "Conditionnel passé", "--NR", "B1"], ["V11", "Subjonctif présent", "-NRR", "B1"], ["V12", "Subjonctif passé", "--NR", ""], ["V13", "Subjonctif imparfait et plus-que-parfait (reconnaissance) ; <i>falloir</i>, <i>valoir</i>", "---N", ""], ["V14", "Modes impersonnels : infinitif, participe, gérondif", "--NR", "A2"], ["V15", "Temps du discours et temps du récit", "NRRR", "B1"], ["V16", "Valeurs du présent (énonciation, vérité générale, narration, habitude)", "-NRR", "B1"], ["V17", "Passé simple et imparfait : premier plan, arrière-plan", "-NRR", "B1"], ["V18", "Valeurs du futur et du conditionnel (futur dans le passé, hypothèse, erreur <i>si j’aurais</i>)", "NAAR", "B1"], ["V19", "Aspect : accompli / non accompli, borné / non borné", "--NA", ""], ["V20", "Emplois du subjonctif (souhait, ordre, doute ; après <i>bien que</i>, <i>pour que…</i>)", "--NA", ""], ["V21", "Voix active et voix passive ; complément d’agent", "-NAA", "B1"]], "G": [["G01", "Nom commun, nom propre ; genre et nombre", "RRRR", "A1"], ["G02", "Déterminants : articles, possessifs, démonstratifs", "RRRR", "A1"], ["G03", "Article partitif ; déterminants interrogatifs, exclamatifs, indéfinis, numéraux", "-NRR", "A1"], ["G04", "Expansions du nom : adjectif épithète, complément du nom", "ARRR", "A2"], ["G05", "Apposition (à distinguer de l’épithète et du complément du nom)", "--NA", ""], ["G06", "Degrés de l’adjectif : comparatif, superlatif", "--NR", "A2"], ["G07", "Pronoms personnels et leur fonction ; <i>en</i>, <i>y</i>", "RARA", "A2"], ["G08", "Pronoms démonstratifs et possessifs", "--NR", "A2"], ["G09", "Pronoms indéfinis et interrogatifs", "---N", "B1"], ["G10", "Chaîne d’accords dans le GN", "RRAA", "A1"], ["G11", "Pluriels et féminins particuliers (<i>-al / -aux</i>, <i>-x</i>, couleurs, nombres)", "ARAR", "A2"], ["G12", "Accord sujet-verbe (sujet multiple, inversé, éloigné)", "AAAR", "A1"], ["G13", "Accord de l’attribut du sujet", "RRRR", "A2"], ["G14", "Participe passé employé avec <i>être</i>", "RRRR", "A2"], ["G15", "Participe passé employé avec <i>avoir</i> (COD placé avant ou après, pronom personnel)", "NAAR", "B1"], ["G16", "Participe passé avec <i>avoir</i>, COD pronom relatif", "---N", ""]], "H": [["H01", "<i>a / à, et / est, on / ont, son / sont, ou / où</i>", "RRRR", "A2"], ["H02", "<i>ces / ses / c’est / s’est, ce / se, la / l’a / là, ma / m’a, ta / t’a</i>", "ARRR", "B1"], ["H03", "Fins de verbes en [e] : <i>é / er / ez / ait</i>", "ARRR", "A2"], ["H04", "<i>leur / leurs, tout / tous, mon / m’ont, peu / peut, près / prêt</i>", "ARRR", "B1"], ["H05", "<i>sans / s’en, dans / d’en, quand / quant / qu’en, ni / n’y, si / s’y, des / dès</i>", "-ARR", ""], ["H06", "<i>quel que / quelque, quoique / quoi que, plutôt / plus tôt, du / dû, davantage</i>", "--AA", ""], ["H07", "Homophones nom / verbe (<i>travail</i> / <i>travaille</i>), <i>voir</i> / <i>voire</i>, <i>censé</i> / <i>sensé</i>", "NR--", ""], ["H08", "Lettres muettes et familles de mots", "RRRR", "A2"], ["H09", "Consonnes doubles, accents ; rectifications de 1990", "RRRR", ""], ["H10", "Mots invariables fréquents ; genre des noms trompeurs", "RAR-", "A2"], ["H11", "Orthographe par l’étymologie (<i>ph</i>, <i>th</i>, <i>y</i>, <i>h</i>)", "-AAA", ""]], "L": [["L01", "Mots simples, dérivés, composés ; radical, préfixe, suffixe", "RRAR", "B1"], ["L02", "Familles de mots", "RRR-", "A2"], ["L03", "Racines latines et grecques ; étymologie", "AAAA", ""], ["L04", "Emprunts et néologismes", "--NA", ""], ["L05", "Synonymes et antonymes", "RRRR", "A2"], ["L06", "Homonymes et paronymes", "NRAR", "B1"], ["L07", "Polysémie ; sens propre et sens figuré", "NRRA", "B1"], ["L08", "Hyperonymes et hyponymes", "NR--", "A2"], ["L09", "Champ lexical et champ sémantique", "-NRR", ""], ["L10", "Degré d’intensité et de généralité", "--NR", ""], ["L11", "Expressions figées et locutions", "ARRA", "B1"], ["L12", "Niveaux de langue", "RAAA", "B1"], ["L13", "Variation de la langue (lieux, époques, situations)", "--NA", ""], ["L14", "Figures de style (comparaison, métaphore, personnification…)", "-NAA", ""], ["L15", "Oral et écrit : liaison, élision", "-NR-", "A1"], ["L16", "Vocabulaire enrichi par thème (rare, soutenu)", "AAAA", ""]]};
+const NOTIONS_REF = {"P": [["P01", "Verbe conjugué : repérage (temps composés, pronominal, négation)", "ARRR", "A1"], ["P02", "Sujet : natures, sujet inversé, multiple, séparé, éloigné", "AAAR", "A1"], ["P03", "Types de phrases (déclarative, interrogative, impérative)", "RRRR", "A1"], ["P04", "Formes négative et exclamative", "RRRR", "A1"], ["P05", "Forme impersonnelle", "--NR", ""], ["P06", "Ponctuation : rôle syntaxique", "RNRA", "A2"], ["P07", "COD et COI", "AARR", "A2"], ["P08", "Attribut du sujet (à distinguer du COD)", "ARRR", "A2"], ["P09", "Attribut du COD", "---N", ""], ["P10", "CC de temps, de lieu, de cause", "ARRR", "A2"], ["P11", "CC de moyen, de manière, de but", "-NRR", "B1"], ["P12", "CC de conséquence", "--NR", ""], ["P13", "CC d’opposition (concession), d’hypothèse (condition), de comparaison", "---N", ""], ["P14", "Proposition ; phrase simple et phrase complexe", "ARRR", "A2"], ["P15", "Juxtaposition et coordination", "RRRR", "A2"], ["P16", "Subordination : principale, subordonnée, conjonction de subordination", "NRAA", "B1"], ["P17", "Subordonnée relative et pronom relatif (antécédent)", "-NRA", "B1"], ["P18", "Subordonnée conjonctive complétive", "--NR", ""], ["P19", "Subordonnée conjonctive circonstancielle", "NRRA", "B1"], ["P20", "Subordonnée interrogative indirecte", "--NR", ""], ["P21", "Subordonnées infinitive et participiale", "---N", ""], ["P22", "Adverbe", "RRRR", "A2"], ["P23", "Préposition", "RRAR", "A2"], ["P24", "Conjonctions de coordination et de subordination", "ARAR", "A2"], ["P25", "Situation d’énonciation (qui parle, à qui, où, quand)", "-NRR", "A2"], ["P26", "Discours direct (dialogue, ponctuation)", "RNRR", "A2"], ["P27", "Discours indirect et concordance des temps", "--NA", "B1"], ["P28", "Discours indirect libre", "---N", ""], ["P29", "Reprises nominales et pronominales (antécédent)", "ARAR", "A2"], ["P30", "Connecteurs logiques et indicateurs de temps", "RAAA", "A2"], ["P31", "Modalisation", "---N", ""]], "V": [["V01", "Radical, marque de temps, marque de personne ; groupes", "RARA", "A1"], ["V02", "Présent de l’indicatif", "RRRR", "A1"], ["V03", "Imparfait de l’indicatif", "RRRR", "A2"], ["V04", "Futur simple", "RRRR", "A2"], ["V05", "Passé simple", "AARR", "B1"], ["V06", "Passé composé, plus-que-parfait ; choix de l’auxiliaire", "RRRR", "A1"], ["V07", "Futur antérieur et passé antérieur", "-NRR", ""], ["V08", "Impératif présent", "NRRR", "A1"], ["V09", "Conditionnel présent", "NARR", "A2"], ["V10", "Conditionnel passé", "--NR", "B1"], ["V11", "Subjonctif présent", "-NRR", "B1"], ["V12", "Subjonctif passé", "--NR", ""], ["V13", "Subjonctif imparfait et plus-que-parfait (reconnaissance) ; <i>falloir</i>, <i>valoir</i>", "---N", ""], ["V14", "Modes impersonnels : infinitif, participe, gérondif", "--NR", "A2"], ["V15", "Temps du discours et temps du récit", "NRRR", "B1"], ["V16", "Valeurs du présent (énonciation, vérité générale, narration, habitude)", "-NRR", "B1"], ["V17", "Passé simple et imparfait : premier plan, arrière-plan", "-NRR", "B1"], ["V18", "Valeurs du futur et du conditionnel (futur dans le passé, hypothèse, erreur <i>si j’aurais</i>)", "NAAR", "B1"], ["V19", "Aspect : accompli / non accompli, borné / non borné", "--NA", ""], ["V20", "Emplois du subjonctif (souhait, ordre, doute ; après <i>bien que</i>, <i>pour que…</i>)", "--NA", ""], ["V21", "Voix active et voix passive ; complément d’agent", "-NAA", "B1"]], "G": [["G01", "Nom commun, nom propre ; genre et nombre", "RRRR", "A1"], ["G02", "Déterminants : articles, possessifs, démonstratifs", "RRRR", "A1"], ["G03", "Article partitif ; déterminants interrogatifs, exclamatifs, indéfinis, numéraux", "-NRR", "A1"], ["G04", "Expansions du nom : adjectif épithète, complément du nom", "ARRR", "A2"], ["G05", "Apposition (à distinguer de l’épithète et du complément du nom)", "--NA", ""], ["G06", "Degrés de l’adjectif : comparatif, superlatif", "--NR", "A2"], ["G07", "Pronoms personnels et leur fonction ; <i>en</i>, <i>y</i>", "RARA", "A2"], ["G08", "Pronoms démonstratifs et possessifs", "--NR", "A2"], ["G09", "Pronoms indéfinis et interrogatifs", "---N", "B1"], ["G10", "Chaine d’accords dans le GN", "RRAA", "A1"], ["G11", "Pluriels et féminins particuliers (<i>-al / -aux</i>, <i>-x</i>, couleurs, nombres)", "ARAR", "A2"], ["G12", "Accord sujet-verbe (sujet multiple, inversé, éloigné)", "AAAR", "A1"], ["G13", "Accord de l’attribut du sujet", "RRRR", "A2"], ["G14", "Participe passé employé avec <i>être</i>", "RRRR", "A2"], ["G15", "Participe passé employé avec <i>avoir</i> (COD placé avant ou après, pronom personnel)", "NAAR", "B1"], ["G16", "Participe passé avec <i>avoir</i>, COD pronom relatif", "---N", ""]], "H": [["H01", "<i>a / à, et / est, on / ont, son / sont, ou / où</i>", "RRRR", "A2"], ["H02", "<i>ces / ses / c’est / s’est, ce / se, la / l’a / là, ma / m’a, ta / t’a</i>", "ARRR", "B1"], ["H03", "Fins de verbes en [e] : <i>é / er / ez / ait</i>", "ARRR", "A2"], ["H04", "<i>leur / leurs, tout / tous, mon / m’ont, peu / peut, près / prêt</i>", "ARRR", "B1"], ["H05", "<i>sans / s’en, dans / d’en, quand / quant / qu’en, ni / n’y, si / s’y, des / dès</i>", "-ARR", ""], ["H06", "<i>quel que / quelque, quoique / quoi que, plutôt / plus tôt, du / dû, davantage</i>", "--AA", ""], ["H07", "Homophones nom / verbe (<i>travail</i> / <i>travaille</i>), <i>voir</i> / <i>voire</i>, <i>censé</i> / <i>sensé</i>", "NR--", ""], ["H08", "Lettres muettes et familles de mots", "RRRR", "A2"], ["H09", "Consonnes doubles, accents ; rectifications de 1990", "RRRR", ""], ["H10", "Mots invariables fréquents ; genre des noms trompeurs", "RAR-", "A2"], ["H11", "Orthographe par l’étymologie (<i>ph</i>, <i>th</i>, <i>y</i>, <i>h</i>)", "-AAA", ""]], "L": [["L01", "Mots simples, dérivés, composés ; radical, préfixe, suffixe", "RRAR", "B1"], ["L02", "Familles de mots", "RRR-", "A2"], ["L03", "Racines latines et grecques ; étymologie", "AAAA", ""], ["L04", "Emprunts et néologismes", "--NA", ""], ["L05", "Synonymes et antonymes", "RRRR", "A2"], ["L06", "Homonymes et paronymes", "NRAR", "B1"], ["L07", "Polysémie ; sens propre et sens figuré", "NRRA", "B1"], ["L08", "Hyperonymes et hyponymes", "NR--", "A2"], ["L09", "Champ lexical et champ sémantique", "-NRR", ""], ["L10", "Degré d’intensité et de généralité", "--NR", ""], ["L11", "Expressions figées et locutions", "ARRA", "B1"], ["L12", "Niveaux de langue", "RAAA", "B1"], ["L13", "Variation de la langue (lieux, époques, situations)", "--NA", ""], ["L14", "Figures de style (comparaison, métaphore, personnification…)", "-NAA", ""], ["L15", "Oral et écrit : liaison, élision", "-NR-", "A1"], ["L16", "Vocabulaire enrichi par thème (rare, soutenu)", "AAAA", ""]]};
 const NOTIONS_SYN = {
-  intro: 'L’étude de la langue s’apprend <b>en spirale</b> : chaque année reprend les notions déjà vues et en ajoute de nouvelles. On raisonne avec des <b>manipulations</b> (remplacer, déplacer, supprimer, encadrer) et avec le vocabulaire grammatical officiel. La grammaire sert à lire, à écrire et à orthographier.',
+  intro: 'L’étude de la langue s’apprend <b>en spirale</b> : chaque année reprend les notions déjà vues et en ajoute de nouvelles. On raisonne avec des <b>manipulations</b> (remplacer, déplacer, supprimer, encadrer) et avec le vocabulaire grammatical officiel. La grammaire sert à lire, à écrire et à orthographier.',
   lv: {
-    6: { t: '6ᵉ', st: 'Fin du cycle 3 (programme 2025)', d: 'On consolide le CM et on entre dans la phrase complexe et la valeur des temps.', li: ['Phrase simple : sujet, COD, COI, attribut du sujet, CC de temps, lieu, cause', 'Groupe nominal : épithète, complément du nom', 'Phrase complexe : proposition, juxtaposition, coordination, subordination', 'Conjugaison : impératif et conditionnel présents, temps composés ; temps du discours et du récit', 'Accords dans le GN, sujet-verbe, participe passé avec <i>être</i>', 'Lexique : dérivation, composition, synonymes, polysémie'] },
-    5: { t: '5ᵉ', st: 'Début du cycle 4', d: 'On analyse des phrases plus longues et on découvre de nouvelles formes.', li: ['Sujet séparé du verbe ; COD et COI pronoms', 'CC de moyen, de manière, de but', 'Proposition relative ; nouveaux déterminants', 'Forme passive', 'Les huit temps de l’indicatif, subjonctif présent', 'Participe passé avec <i>avoir</i> ; champ lexical, niveaux de langue'] },
-    4: { t: '4ᵉ', st: 'Cycle 4', d: 'On distingue les subordonnées et on réfléchit à la valeur des temps.', li: ['Apposition ; CC de conséquence', 'Relative ou conjonctive ; interrogative indirecte', 'Forme impersonnelle ; voix passive construite', 'Pronoms démonstratifs et possessifs ; degrés de l’adjectif', 'Passé du subjonctif et du conditionnel ; aspect des temps', 'COD placé avant le participe ; discours indirect, reprises, connecteurs'] },
-    3: { t: '3ᵉ', st: 'Fin du cycle 4 (brevet)', d: 'On maîtrise l’ensemble et on le met au service de l’analyse des textes.', li: ['Attribut du COD ; tous les CC', 'Tous les pronoms (indéfinis, interrogatifs, adverbiaux, relatifs)', 'Infinitive, participiale ; fonction des subordonnées', 'Subjonctif imparfait et plus-que-parfait ; subjonctif après <i>bien que</i>, <i>pour que</i>…', 'Accords complexes (relative, apposition, COD pronom relatif)', 'Discours indirect libre, modalisation ; épreuve du brevet'] } }
+    6: { t: '6ᵉ', st: 'Fin du cycle 3 (programme 2025)', d: 'On consolide le CM et on entre dans la phrase complexe et la valeur des temps.', li: ['Phrase simple : sujet, COD, COI, attribut du sujet, CC de temps, lieu, cause', 'Groupe nominal : épithète, complément du nom', 'Phrase complexe : proposition, juxtaposition, coordination, subordination', 'Conjugaison : impératif et conditionnel présents, temps composés ; temps du discours et du récit', 'Accords dans le GN, sujet-verbe, participe passé avec <i>être</i>', 'Lexique : dérivation, composition, synonymes, polysémie'] },
+    5: { t: '5ᵉ', st: 'Début du cycle 4', d: 'On analyse des phrases plus longues et on découvre de nouvelles formes.', li: ['Sujet séparé du verbe ; COD et COI pronoms', 'CC de moyen, de manière, de but', 'Proposition relative ; nouveaux déterminants', 'Forme passive', 'Les huit temps de l’indicatif, subjonctif présent', 'Participe passé avec <i>avoir</i> ; champ lexical, niveaux de langue'] },
+    4: { t: '4ᵉ', st: 'Cycle 4', d: 'On distingue les subordonnées et on réfléchit à la valeur des temps.', li: ['Apposition ; CC de conséquence', 'Relative ou conjonctive ; interrogative indirecte', 'Forme impersonnelle ; voix passive construite', 'Pronoms démonstratifs et possessifs ; degrés de l’adjectif', 'Passé du subjonctif et du conditionnel ; aspect des temps', 'COD placé avant le participe ; discours indirect, reprises, connecteurs'] },
+    3: { t: '3ᵉ', st: 'Fin du cycle 4 (brevet)', d: 'On maitrise l’ensemble et on le met au service de l’analyse des textes.', li: ['Attribut du COD ; tous les CC', 'Tous les pronoms (indéfinis, interrogatifs, adverbiaux, relatifs)', 'Infinitive, participiale ; fonction des subordonnées', 'Subjonctif imparfait et plus-que-parfait ; subjonctif après <i>bien que</i>, <i>pour que</i>…', 'Accords complexes (relative, apposition, COD pronom relatif)', 'Discours indirect libre, modalisation ; épreuve du brevet'] } }
 };
-const NV_SRC = 'Programme de français du cycle 3 (BO n° 16 du 17 avril 2025) pour la 6ᵉ, repères annuels de progression et attendus de fin d’année du cycle 4 (5ᵉ, 4ᵉ, 3ᵉ), guide « La grammaire du français du CP à la 6ᵉ » (Éduscol), progression spiralaire de grammaire de B. Colau (académie d’Aix-Marseille), ressource « Enseigner l’orthographe ». Terminologie : guide « La grammaire du français. Terminologie grammaticale » (Éduscol, 2020).';
+const NV_SRC = 'Programme de français du cycle 3 (BO n° 16 du 17 avril 2025) pour la 6ᵉ, repères annuels de progression et attendus de fin d’année du cycle 4 (5ᵉ, 4ᵉ, 3ᵉ), guide « La grammaire du français du CP à la 6ᵉ » (Éduscol), progression spiralaire de grammaire de B. Colau (académie d’Aix-Marseille), ressource « Enseigner l’orthographe ». Terminologie : guide « La grammaire du français. Terminologie grammaticale » (Éduscol, 2020).';
 let nvLevel = null; /* niveau choisi sur la page (null = niveau du filtre de l’appli) */
 const nvNB = s => String(s).replace(/ ([:;!?])/g, ' $1'); /* espace fine insécable avant : ; ! ? */
 /* détail repliable sous chaque domaine : les notions du référentiel, avec leur statut par niveau */
@@ -9524,7 +9524,7 @@ function startRenameDeck() {
     const v = inp.value.trim();
     if (ok && v && v !== d.name) {
       if (!(d.coverTitle || '').trim()) d.coverTitle = d.name; /* la carte de titre garde l'ancien nom */
-      d.name = v; save(); toast('Lot renommé : « ' + v + ' »');
+      d.name = v; save(); toast('Lot renommé : « ' + v + ' »');
       h.firstChild.textContent = v;
       const side = $(`.deck-item[data-deck="${CSS.escape(d.id)}"] .deck-name`); if (side) side.textContent = v;
     }
@@ -9603,7 +9603,7 @@ document.addEventListener('click', async e => {
     case 'edit': return editCard(d, d.cards[idx]);
     case 'dup': { const c = { ...d.cards[idx], id: uid(), created: new Date().toISOString() }; d.cards.splice(idx + 1, 0, c); save(); render(); toast('Carte dupliquée'); return; }
     case 'up': case 'down': { const j = act === 'up' ? idx - 1 : idx + 1; if (j < 0 || j >= d.cards.length) return; [d.cards[idx], d.cards[j]] = [d.cards[j], d.cards[idx]]; save(); render(); return; }
-    case 'del': if (await confirmBox('Supprimer cette carte ?', 'Supprimer')) toastUndo('Carte supprimée', deleteCardAt(d, idx)); return; /* deleteCardAt : removedIds, les mises à jour ne remettent jamais une carte supprimée */
+    case 'del': if (await confirmBox('Supprimer cette carte ?', 'Supprimer')) toastUndo('Carte supprimée', deleteCardAt(d, idx)); return; /* deleteCardAt : removedIds, les mises à jour ne remettent jamais une carte supprimée */
     case 'study': return study(d);
     case 'pdf': return pdfDialog(d);
     case 'zine': return zineDialog(d);
@@ -9630,13 +9630,13 @@ function deckSettings(d) {
   const samplePS = newCard(SEED_PS[0]);
   const sampleQN = newCard(SEED_QN[0]);
   const sampleOf = () => (d && d.cards[0] && tplOf(d) === tplOf(draft) ? d.cards[0] : isVIR(draft) ? VIR.newCard({ question: VIR.SEED[0][0], difficulte: 1 }) : isLIA(draft) ? LIA.newCard(LIA_SEED[0]) : isBV(draft) ? BV.newCard(BV_SEED[0]) : isVOC(draft) ? VOC.newCard(VOC_SEED['6'][0]) : isHR(draft) ? HR.newCard({ heure: '3:15', difficulte: 2 }) : isVS(draft) ? VS.newCard(SEED_VS[0]) : isANP(draft) ? ANP.newCard(SEED_ANP[0]) : isDICT(draft) ? DICT.newCard(SEED_DICT[0]) : isMEM(draft) ? MEM.newCard(MEM_SEED[0]) : isRW(draft) ? RW.newCard(SEED_RW[0]) : isFN(draft) ? FN.newCard(SEED_FN[0]) : isNL(draft) ? NL.newCard(SEED_NL[0]) : isVAP(draft) ? VAP.newCard(SEED_VAP[0]) : isPROP(draft) ? PROP.newCard(SEED_PROP[0]) : isTV(draft) ? TV.newCard(SEED_TV[0]) : isDOM(draft) ? DOM.newCard(SEED_DOM[2]) : isNATD(draft) ? NATD.newCard(SEED_NATD[0]) : isCJ(draft) ? sampleCJ : isPS(draft) ? samplePS : isQN(draft) ? sampleQN : sampleMemo);
-  const sampleMemo = newCard({ question: 'Exemple de question… ?', option1: 'choix 1', option2: 'choix 2', reponse: 'Exemple de <span class="emphase">réponse</span>.', explication: '<p>La règle ou l’explication s’affiche ici.</p>' });
+  const sampleMemo = newCard({ question: 'Exemple de question… ?', option1: 'choix 1', option2: 'choix 2', reponse: 'Exemple de <span class="emphase">réponse</span>.', explication: '<p>La règle ou l’explication s’affiche ici.</p>' });
   const colorRow = (k, label) => `<label class="color-row"><input type="color" data-color="${k}" value="${draft.colors[k]}"> ${label}</label>`;
   const m = openModal({
     title: isNew ? 'Nouveau lot' : 'Réglages du lot', wide: true,
     body: `<div class="settings">
       <div class="settings-form">
-        <label class="field"><span>Nom du lot (thème)</span><input id="ds-name" value="${esc(draft.name)}" placeholder="ex. Accords du participe passé"><small>Astuce : « Français::Grammaire » crée un sous-paquet dans Anki.</small></label>
+        <label class="field"><span>Nom du lot (thème)</span><input id="ds-name" value="${esc(draft.name)}" placeholder="ex. Accords du participe passé"><small>Astuce : « Français::Grammaire » crée un sous-paquet dans Anki.</small></label>
         ${isNew ? `<label class="field"><span>Modèle de carte</span><select id="ds-tpl"><option value="memo">Mémo : question à choix, réponse et explication</option><option value="conj">Conjugaison : verbe et temps, tableau et règle</option><option value="ps">Personne : un verbe, une personne (cartes carrées, 12 par feuille)</option><option value="qn">Quelle est sa nature ? : un mot et une image, sa nature au verso (cartes portrait, 9 par feuille)</option><option value="nl">Niveaux de langue : une phrase dans un registre, des réécritures au verso</option><option value="dict">Dictée : un texte à trous au recto, le corrigé au verso (2 cartes par feuille conseillé)</option><option value="natd">Nature (phrase) : un mot souligné dans une citation, sa nature au verso</option><option value="mem">Memory : paires expression / sens figuré, même dos pour toutes (cartes carrées, 12 par feuille)</option><option value="dom">Domino : un élément (préfixe, radical, suffixe) et son sens (dominos, 10 par feuille)</option><option value="tv">Temps et valeur : un verbe souligné dans une phrase, son temps et sa valeur au verso</option><option value="anp">Analyse de propositions : une phrase complexe, ses propositions annotées au verso (crochets, verbes, mots qui relient)</option><option value="prop">Propositions : une phrase à délimiter par des crochets, l’analyse au verso</option><option value="vap">Voix : voix active ou passive ? La phrase analysée et transformée au verso</option><option value="voc">Vocabulaire : un mot rare (« Que veut dire… ? »), sa définition, un exemple et une explication au verso</option><option value="hr">Horloge : lire l’heure sur une horloge à aiguilles, la réponse et l’explication au verso</option><option value="vs">Verbe et sujet : une phrase, son verbe conjugué (rouge) et son sujet (vert) au verso, avec les manipulations</option><option value="lia">Liaisons : une phrase à lire à voix haute, les liaisons marquées au verso (obligatoire, facultative, interdite)</option><option value="bv">Brevet : une question d’étude de la langue avec son extrait, la réponse et la méthode au verso</option><option value="rw">Réécriture : une consigne et un texte, la correction surlignée en vert au verso</option><option value="fn">Fonction (QCM) : un groupe souligné, trois propositions A, B, C, la réponse au verso</option><option value="vir">Virelangue (jeu) : un dos de carte au recto, un virelangue à lire à voix haute au verso</option></select></label>` : ''}
         <label class="field"><span>Catégorie</span><select id="ds-cat"><optgroup label="Flashcards">${DECK_CATS.filter(c => c.group).map(c => `<option value="${c.id}">${c.label}</option>`).join('')}</optgroup>${DECK_CATS.filter(c => !c.group).map(c => `<option value="${c.id}">${c.label}</option>`).join('')}</select><small>Range le lot dans une rubrique de la barre latérale (Homophones, Orthographe, Grammaire, Conjugaison, Vocabulaire, Latin, Écriture, Lecture, Autres, Jeux ou Divers).</small></label>
         <div class="field"><span>Niveaux</span><div class="lv-checks">${LEVELS.map(n => `<label><input type="checkbox" class="ds-lv" value="${n}" ${deckLevels(draft).includes(n) ? 'checked' : ''}> ${lvLabel(n)}</label>`).join('')}</div><small>Plusieurs niveaux possibles. Sert au filtre « Niveau » de la liste des lots.</small></div>
@@ -9646,15 +9646,15 @@ function deckSettings(d) {
         <label class="field ps-only"><span>Temps demandé (consignes)</span><input id="ds-temps" value="${esc(draft.temps || '')}" placeholder="ex. passé simple"><small>Les règles automatiques du verso ne concernent que le passé simple.</small></label>
         <label class="field qn-only"><span>Question du recto</span><input id="ds-qnq" value="${esc(draft.qnQuestion || 'Quelle est sa nature ?')}"></label>
         <label class="check qn-only"><input type="checkbox" id="ds-qncaps" ${draft.qnCaps === false ? '' : 'checked'}> Mots en majuscules, comme dans la maquette (la majuscule des noms propres ne se voit plus)</label>
-        <label class="field dom-only"><span>Verso des dominos</span><select id="ds-domverso"><option value="correction">La correction : le sens de l’élément et un exemple</option><option value="motif">Motif seul (rien ne se voit par transparence)</option></select></label>
-        <label class="check"><input type="checkbox" id="ds-cover" ${draft.cover ? 'checked' : ''}> Carte n° 1 : <span class="memo-only">titre au recto, légende au verso</span><span class="cj-only">titre au recto, mode d’emploi au verso</span><span class="nl-only">titre au recto, mode d’emploi au verso</span><span class="natd-only">titre au recto, mode d’emploi au verso</span><span class="dict-only">titre au recto, mode d’emploi au verso</span><span class="tv-only">titre au recto, mode d’emploi au verso</span><span class="rw-only">titre au recto, mode d’emploi au verso</span><span class="anp-only">titre au recto, mode d’emploi au verso</span><span class="prop-only">titre au recto, mode d’emploi au verso</span><span class="vap-only">titre au recto, mode d’emploi au verso</span><span class="vs-only">titre au recto, mode d’emploi au verso</span><span class="voc-only">titre au recto, mode d’emploi au verso</span><span class="bv-only">titre au recto, mode d’emploi au verso</span><span class="lia-only">titre au recto, mode d’emploi au verso</span><span class="hr-only">titre au recto, mode d’emploi au verso</span><span class="fn-only">titre au recto, consignes au verso</span><span class="ps-only">titre au recto, consignes au verso</span><span class="qn-only">titre au recto, règle du jeu au verso</span><span class="mem-only">titre au recto, règle du jeu au verso</span><span class="dom-only">titre au recto, couleurs et règle du jeu au verso</span> (application et PDF)</label>
-        <label class="check fnb-only"><input type="checkbox" id="ds-fnblind" ${draft.fnBlind ? 'checked' : ''}> Sans les choix : masquer les propositions A, B, C au recto (plus difficile, l’élève ne peut pas répondre au hasard). « Où est l’erreur ? » : aucun mot souligné, l’élève écrit le mot corrigé</label>
-        <label class="check mem-only"><input type="checkbox" id="ds-memflash" ${draft.memFlash ? 'checked' : ''}> Présenter en flashcards : expression au recto, sens figuré au verso (sinon jeu de Memory : deux cartes par paire, même dos fleuri)</label>
+        <label class="field dom-only"><span>Verso des dominos</span><select id="ds-domverso"><option value="correction">La correction : le sens de l’élément et un exemple</option><option value="motif">Motif seul (rien ne se voit par transparence)</option></select></label>
+        <label class="check"><input type="checkbox" id="ds-cover" ${draft.cover ? 'checked' : ''}> Carte n° 1 : <span class="memo-only">titre au recto, légende au verso</span><span class="cj-only">titre au recto, mode d’emploi au verso</span><span class="nl-only">titre au recto, mode d’emploi au verso</span><span class="natd-only">titre au recto, mode d’emploi au verso</span><span class="dict-only">titre au recto, mode d’emploi au verso</span><span class="tv-only">titre au recto, mode d’emploi au verso</span><span class="rw-only">titre au recto, mode d’emploi au verso</span><span class="anp-only">titre au recto, mode d’emploi au verso</span><span class="prop-only">titre au recto, mode d’emploi au verso</span><span class="vap-only">titre au recto, mode d’emploi au verso</span><span class="vs-only">titre au recto, mode d’emploi au verso</span><span class="voc-only">titre au recto, mode d’emploi au verso</span><span class="bv-only">titre au recto, mode d’emploi au verso</span><span class="lia-only">titre au recto, mode d’emploi au verso</span><span class="hr-only">titre au recto, mode d’emploi au verso</span><span class="fn-only">titre au recto, consignes au verso</span><span class="ps-only">titre au recto, consignes au verso</span><span class="qn-only">titre au recto, règle du jeu au verso</span><span class="mem-only">titre au recto, règle du jeu au verso</span><span class="dom-only">titre au recto, couleurs et règle du jeu au verso</span> (application et PDF)</label>
+        <label class="check fnb-only"><input type="checkbox" id="ds-fnblind" ${draft.fnBlind ? 'checked' : ''}> Sans les choix : masquer les propositions A, B, C au recto (plus difficile, l’élève ne peut pas répondre au hasard). « Où est l’erreur ? » : aucun mot souligné, l’élève écrit le mot corrigé</label>
+        <label class="check mem-only"><input type="checkbox" id="ds-memflash" ${draft.memFlash ? 'checked' : ''}> Présenter en flashcards : expression au recto, sens figuré au verso (sinon jeu de Memory : deux cartes par paire, même dos fleuri)</label>
         <label class="field cvt-field"><span>Titre de la carte n° 1</span><input id="ds-covertitle" value="${esc(draft.coverTitle || '')}" placeholder="(vide = nom du lot)"><small>Renommer le lot ne change pas ce titre.</small></label>
         <label class="field memo-only"><span>Sous-titre de la carte n° 1</span><input id="ds-coversub" value="${esc(draft.coverSub || '')}" placeholder="(vide = pas de sous-titre)"></label>
         <label class="field memo-only"><span>Titre au verso</span><input id="ds-title" value="${esc(draft.titleBack)}" placeholder="(vide = pas de titre)"></label>
         <div class="field memo-only"><span>Couleurs</span><div class="colors">${colorRow('accent', 'Bandeau du titre')}${colorRow('opt1', 'Option 1')}${colorRow('opt2', 'Option 2')}${colorRow('exp', 'Encadré explication')}${colorRow('emph', 'Mise en évidence')}</div></div>
-        <div class="field not-ps"><span>Image de fond</span><div class="row"><button class="btn" id="ds-bg">Choisir une image…</button><button class="btn ghost" id="ds-bg-reset">Fond par défaut</button></div><small>Format conseillé : paysage 3:2. L’image est redimensionnée automatiquement.</small></div>
+        <div class="field not-ps"><span>Image de fond</span><div class="row"><button class="btn" id="ds-bg">Choisir une image…</button><button class="btn ghost" id="ds-bg-reset">Fond par défaut</button></div><small>Format conseillé : paysage 3:2. L’image est redimensionnée automatiquement.</small></div>
         <button class="btn ghost memo-only" id="ds-reset-colors">Rétablir les couleurs d’origine</button>
       </div>
       <div class="settings-preview" id="ds-prev"></div>
@@ -9684,13 +9684,13 @@ function deckSettings(d) {
   $$('.ds-lv', m).forEach(i => i.onchange = () => { draft.niveaux = $$('.ds-lv', m).filter(x => x.checked).map(x => x.value); });
   $('#ds-cat', m).value = deckCat(draft); $('#ds-cat', m).onchange = e => { draft.cat = e.target.value; };
   $('#ds-domverso', m).value = draft.domVerso === 'motif' ? 'motif' : 'correction'; $('#ds-domverso', m).onchange = e => { draft.domVerso = e.target.value; prev(); };
-  if ($('#ds-tpl', m)) $('#ds-tpl', m).onchange = e => { draft.template = e.target.value; if (!draft.name && draft.template !== 'memo') { draft.name = draft.template === 'vir' ? 'Virelangue\u202F! S’entraîner la langue' : draft.template === 'lia' ? 'Les liaisons' : draft.template === 'bv' ? 'Brevet — étude de la langue' : draft.template === 'voc' ? 'Vocabulaire rare' : draft.template === 'hr' ? 'Quelle heure est-il\u202F?' : draft.template === 'vs' ? 'Verbe conjugué et sujet' : draft.template === 'anp' ? 'Propositions — coordination et subordination' : draft.template === 'rw' ? 'Réécritures' : draft.template === 'fn' ? 'Les fonctions grammaticales' : draft.template === 'conj' ? 'Conjugaisons' : draft.template === 'qn' ? 'Natures de mots' : draft.template === 'mem' ? 'Sens propre et sens figuré' : draft.template === 'nl' ? 'Niveaux de langue' : draft.template === 'vap' ? 'Voix active et passive' : draft.template === 'tv' ? 'Temps et valeurs' : draft.template === 'dict' ? 'Dictées pour réviser' : draft.template === 'natd' ? 'Natures des mots — citations' : draft.template === 'dom' ? 'L’étymologie — dominos' : 'Passé simple'; $('#ds-name', m).value = draft.name; } if (!draft.cat) $('#ds-cat', m).value = deckCat(draft); prev(); };
+  if ($('#ds-tpl', m)) $('#ds-tpl', m).onchange = e => { draft.template = e.target.value; if (!draft.name && draft.template !== 'memo') { draft.name = draft.template === 'vir' ? 'Virelangue\u202F! S’entrainer la langue' : draft.template === 'lia' ? 'Les liaisons' : draft.template === 'bv' ? 'Brevet — étude de la langue' : draft.template === 'voc' ? 'Vocabulaire rare' : draft.template === 'hr' ? 'Quelle heure est-il\u202F?' : draft.template === 'vs' ? 'Verbe conjugué et sujet' : draft.template === 'anp' ? 'Propositions — coordination et subordination' : draft.template === 'rw' ? 'Réécritures' : draft.template === 'fn' ? 'Les fonctions grammaticales' : draft.template === 'conj' ? 'Conjugaisons' : draft.template === 'qn' ? 'Natures de mots' : draft.template === 'mem' ? 'Sens propre et sens figuré' : draft.template === 'nl' ? 'Niveaux de langue' : draft.template === 'vap' ? 'Voix active et passive' : draft.template === 'tv' ? 'Temps et valeurs' : draft.template === 'dict' ? 'Dictées pour réviser' : draft.template === 'natd' ? 'Natures des mots — citations' : draft.template === 'dom' ? 'L’étymologie — dominos' : 'Passé simple'; $('#ds-name', m).value = draft.name; } if (!draft.cat) $('#ds-cat', m).value = deckCat(draft); prev(); };
   $$('[data-color]', m).forEach(i => i.oninput = () => { draft.colors[i.dataset.color] = i.value; prev(); });
   $('#ds-reset-colors', m).onclick = () => { draft.colors = { ...DEFAULT_COLORS }; $$('[data-color]', m).forEach(i => i.value = draft.colors[i.dataset.color]); prev(); };
   $('#ds-bg-reset', m).onclick = () => { draft.bg = null; prev(); };
   $('#ds-bg', m).onclick = () => {
     const f = $('#file-img'); f.value = '';
-    f.onchange = async () => { if (!f.files[0]) return; try { draft.bg = await loadBgImage(f.files[0]); prev(); } catch (err) { toast('Image illisible : ' + err.message, 'warn'); } };
+    f.onchange = async () => { if (!f.files[0]) return; try { draft.bg = await loadBgImage(f.files[0]); prev(); } catch (err) { toast('Image illisible : ' + err.message, 'warn'); } };
     f.click();
   };
   $('#ds-save', m).onclick = () => {
@@ -9702,7 +9702,7 @@ function deckSettings(d) {
   };
   if (!isNew) {
     $('#ds-del', m).onclick = async () => {
-      if (!await confirmBox(`Supprimer définitivement le lot « ${esc(d.name)} » et ses ${d.cards.length} cartes ?`, 'Supprimer le lot')) return;
+      if (!await confirmBox(`Supprimer définitivement le lot « ${esc(d.name)} » et ses ${d.cards.length} cartes ?`, 'Supprimer le lot')) return;
       state.decks = state.decks.filter(x => x !== d); state.current = state.decks[0]?.id; save(); render(); toast('Lot supprimé');
     };
     $('#ds-dup', m).onclick = () => {
@@ -9775,7 +9775,7 @@ function editCardTpl(d, card) { /* éditeur propre au modèle du lot ; editCard(
       </div>
       <div class="ed-prev ${deckClass(d)}"><div class="muted small">Aperçu</div><div id="ed-pf"></div><div id="ed-pb"></div></div>
     </div>`,
-    foot: `<span class="muted small left">Ctrl+Entrée : enregistrer et nouvelle carte</span><button class="btn" data-close>Annuler</button>${isNew ? '<button class="btn" id="ed-save-new">Enregistrer et nouvelle</button>' : ''}<button class="btn primary" id="ed-save">Enregistrer</button>`
+    foot: `<span class="muted small left">Ctrl+Entrée : enregistrer et nouvelle carte</span><button class="btn" data-close>Annuler</button>${isNew ? '<button class="btn" id="ed-save-new">Enregistrer et nouvelle</button>' : ''}<button class="btn primary" id="ed-save">Enregistrer</button>`
   });
   const fields = () => { const o = {}; $$('[data-field]', m).forEach(f => o[f.dataset.field] = sanitize(f.innerHTML)); o.tags = $('#ed-tags', m).value.trim(); o.difficulte = normDiff($('#ed-diff .on', m)?.dataset.diff); return o; };
   $('#ed-diff', m).addEventListener('click', e => { const b = e.target.closest('[data-diff]'); if (!b) return; $$('#ed-diff .diff-btn', m).forEach(x => x.classList.toggle('on', x === b)); prev(); });
@@ -9784,7 +9784,7 @@ function editCardTpl(d, card) { /* éditeur propre au modèle du lot ; editCard(
     $('#ed-pf', m).innerHTML = stage(frontHTML(tmp, d), 0.62); $('#ed-pb', m).innerHTML = stage(backHTML(tmp, d), 0.62);
     fitAll($('.ed-prev', m));
     const opts = [f.option1, f.option2].filter(Boolean);
-    $('#ed-helper', m).innerHTML = opts.length && /\.\.\.|…/.test(f.question) ? `Construire la réponse à partir de la question avec : ${opts.map((o, i) => `<button class="chip" data-fill="${i}">${o}</button>`).join(' ')}` : '';
+    $('#ed-helper', m).innerHTML = opts.length && /\.\.\.|…/.test(f.question) ? `Construire la réponse à partir de la question avec : ${opts.map((o, i) => `<button class="chip" data-fill="${i}">${o}</button>`).join(' ')}` : '';
   };
   let lastField = $('[data-field="question"]', m);
   $$('[data-field]', m).forEach(f => {
@@ -9819,7 +9819,7 @@ function editCardTpl(d, card) { /* éditeur propre au modèle du lot ; editCard(
   });
   const doSave = (again) => {
     const f = fields();
-    if (!stripHtml(f.question) && !stripHtml(f.reponse)) { toast('La carte est vide : saisissez au moins une question ou une réponse.', 'warn'); return; }
+    if (!stripHtml(f.question) && !stripHtml(f.reponse)) { toast('La carte est vide : saisissez au moins une question ou une réponse.', 'warn'); return; }
     Object.assign(c, f);
     if (isNew) d.cards.push(c); else Object.assign(card, c);
     save(); render(); toast(isNew ? `Carte ajoutée (${d.cards.length})` : 'Carte enregistrée');
@@ -9920,7 +9920,7 @@ function enhanceEditor(d, card) {
       const j = d.cards.indexOf(card); if (j < 0) return;
       const cp = { ...JSON.parse(JSON.stringify(card)), id: uid(), created: new Date().toISOString() };
       d.cards.splice(j + 1, 0, cp); save(); render();
-      editCard(d, cp); toast('Carte dupliquée : vous modifiez la copie');
+      editCard(d, cp); toast('Carte dupliquée : vous modifiez la copie');
       return;
     }
     if (a === 'del') {
@@ -9966,7 +9966,7 @@ function enhanceEditor(d, card) {
       ta = document.createElement('textarea'); ta.className = 'edx-html'; ta.spellcheck = false;
       ta.value = f.innerHTML.replace(/ /g, '&#8239;').replace(/<br>/g, '<br>\n');
       ta.rows = Math.min(12, Math.max(3, ta.value.split('\n').length + 1));
-      ta.title = 'HTML du champ. Espace fine insécable = &#8239; ; espace insécable = &nbsp;';
+      ta.title = 'HTML du champ. Espace fine insécable = &#8239; ; espace insécable = &nbsp;';
       f.after(ta); f.hidden = true; b.classList.add('on'); ta.focus();
       ta.oninput = () => { f.innerHTML = ta.value.replace(/<br>\n/g, '<br>'); f.dispatchEvent(new Event('input', { bubbles: true })); };
     };
@@ -9990,7 +9990,7 @@ function aiPrompt(d, o) {
 Crée ${o.n} nouvelles cartes pour le lot « ${stripHtml(d.name)} »${o.niv ? `, niveau ${o.niv}` : ''}.
 ${o.sujet ? `Sujet ou notions à travailler : ${o.sujet}\n` : ''}${leg ? `\nComment se lisent les cartes de ce lot (légende) : ${leg}\n` : ''}
 FORMAT DE LA RÉPONSE
-Réponds uniquement par un tableau JSON (sans aucun texte avant ou après), un objet par carte, avec les mêmes champs que les exemples : ${keys.join(', ')}.
+Réponds uniquement par un tableau JSON (sans aucun texte avant ou après), un objet par carte, avec les mêmes champs que les exemples : ${keys.join(', ')}.
 Les champs peuvent contenir le même HTML simple que les exemples (balises et classes identiques, par exemple <b>, <i>, <u>, <br>, <span class="emphase">) et les mêmes notations entre crochets ou accolades s’il y en a.
 « difficulte » vaut 1, 2 ou 3 (s’il est présent). « tags » contient des mots-clés séparés par des espaces.
 
@@ -10001,9 +10001,9 @@ CARTES DÉJÀ PRÉSENTES (ne pas les refaire)
 ${done || '(aucune)'}
 
 RÈGLES
-- Terminologie grammaticale officielle : « La grammaire du français. Terminologie grammaticale » (Éduscol, 2020).
-- Typographie française : espace fine insécable (U+202F) avant « : ; ! ? », espaces insécables à l’intérieur des guillemets « », apostrophe typographique ’.
-- Phrases correctes et naturelles, vocabulaire et exemples adaptés à des collégiens ; citations d’auteurs uniquement si tu es sûr du texte exact et de l’auteur.
+- Terminologie grammaticale officielle : « La grammaire du français. Terminologie grammaticale » (Éduscol, 2020).
+- Typographie française : espace fine insécable (U+202F) avant « : ; ! ? », espaces insécables à l’intérieur des guillemets « », apostrophe typographique ’.
+- Phrases correctes et naturelles, vocabulaire et exemples adaptés à des collégiens ; citations d’auteurs uniquement si tu es sûr du texte exact et de l’auteur.
 - Vérifie chaque réponse et chaque explication avant de répondre.${o.plus ? `\n\nCONSIGNES COMPLÉMENTAIRES\n${o.plus}` : ''}`;
 }
 function aiParse(txt) {
@@ -10021,7 +10021,7 @@ function aiClean(h) { /* garde le HTML des modèles (classes comprises) mais ret
   return doc.body.innerHTML;
 }
 function aiDialog(d) {
-  if (!d.cards.length) { toast('Ajoutez d’abord au moins une carte : elle sert d’exemple de format pour l’IA.', 'warn', 5000); return; }
+  if (!d.cards.length) { toast('Ajoutez d’abord au moins une carte : elle sert d’exemple de format pour l’IA.', 'warn', 5000); return; }
   const nivs = (Array.isArray(d.niveaux) ? d.niveaux : []).map(v => /^\d$/.test(String(v)) ? v + 'ᵉ' : String(v));
   const m = openModal({
     title: 'Préparer une demande à l’IA', wide: true, cls: 'ai-dlg',
@@ -10033,7 +10033,7 @@ function aiDialog(d) {
           <label class="field"><span>Nombre de cartes</span><input id="ai-n" type="number" min="1" max="60" value="10"></label>
           <label class="field"><span>Niveau</span><select id="ai-niv"><option value="">(celui du lot)</option>${['6ᵉ', '5ᵉ', '4ᵉ', '3ᵉ'].map(n => `<option ${nivs.length === 1 && nivs[0] === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
         </div>
-        <label class="field"><span>Consignes complémentaires (facultatif)</span><textarea id="ai-plus" rows="2" placeholder="ex. des phrases tirées de contes ; pas de verbes pronominaux"></textarea></label>
+        <label class="field"><span>Consignes complémentaires (facultatif)</span><textarea id="ai-plus" rows="2" placeholder="ex. des phrases tirées de contes ; pas de verbes pronominaux"></textarea></label>
         <div class="row"><button class="btn primary" id="ai-copy">Copier la demande</button></div>
         <p class="muted small">Collez-la ensuite dans Claude (ou une autre IA). La demande contient ${Math.min(3, d.cards.length)} cartes du lot comme exemples de format, et la liste des cartes existantes pour éviter les doublons.</p>
         <details><summary>Voir la demande</summary><textarea id="ai-prompt" rows="12" readonly class="ai-ta"></textarea></details>
@@ -10044,7 +10044,7 @@ function aiDialog(d) {
         <div class="muted small" id="ai-info"></div>
       </div>
     </div>`,
-    foot: `<span class="muted small left">Les cartes ajoutées reçoivent l’étiquette « ia » : relisez-les avant de les imprimer.</span><button class="btn" data-close>Fermer</button><button class="btn primary" id="ai-add" disabled>Ajouter au lot</button>`
+    foot: `<span class="muted small left">Les cartes ajoutées reçoivent l’étiquette « ia » : relisez-les avant de les imprimer.</span><button class="btn" data-close>Fermer</button><button class="btn primary" id="ai-add" disabled>Ajouter au lot</button>`
   });
   const opts = () => ({ sujet: $('#ai-sujet', m).value.trim(), n: Math.max(1, Math.min(60, parseInt($('#ai-n', m).value, 10) || 10)), niv: $('#ai-niv', m).value || nivs.join(', '), plus: $('#ai-plus', m).value.trim() });
   const refresh = () => { $('#ai-prompt', m).value = aiPrompt(d, opts()); };
@@ -10055,7 +10055,7 @@ function aiDialog(d) {
     let ok = false;
     try { await navigator.clipboard.writeText(txt); ok = true; } catch (_) {}
     if (!ok) { const det = ta.closest('details'); det.open = true; ta.focus(); ta.select(); try { ok = document.execCommand('copy'); } catch (_) {} }
-    toast(ok ? 'Demande copiée : collez-la dans Claude.' : 'Copie impossible ici : la demande est sélectionnée, faites Ctrl+C.', ok ? '' : 'warn', 5000);
+    toast(ok ? 'Demande copiée : collez-la dans Claude.' : 'Copie impossible ici : la demande est sélectionnée, faites Ctrl+C.', ok ? '' : 'warn', 5000);
   };
   const keys = new Set([...aiFields(d), ...Object.keys(newCard())].filter(k => !AI_SKIP.has(k)));
   let parsed = [];
@@ -10104,7 +10104,7 @@ function editCardConj(d, card) {
         <div class="field"><span>Difficulté (étoiles)</span><div class="diff-pick" id="ed-diff">${[1, 2, 3].map(n => `<button type="button" class="diff-btn ${c.difficulte === n ? 'on' : ''}" data-diff="${n}" title="Difficulté ${n}">${'★'.repeat(n)}</button>`).join('')}<button type="button" class="diff-btn ${c.difficulte ? '' : 'on'}" data-diff="" title="Sans étoile">aucune</button></div></div></div>
         ${rich('definition', 'Définition (facultatif : encadré vert sous la question)', 'ex. Rythmer un vers en le prononçant…')}
         <div class="ed-sec">Verso</div>
-        <div class="field"><span>Conjugaison : <code>[ ]</code> = en rose (marque du temps), <code>{ }</code> = en vert (terminaison ou auxiliaire)</span>
+        <div class="field"><span>Conjugaison : <code>[ ]</code> = en rose (marque du temps), <code>{ }</code> = en vert (terminaison ou auxiliaire)</span>
           <div class="cj-rows">${lines.map((l, i) => `<input class="cj-pi" data-i="${i}" value="${esc(l.p)}" placeholder="pronom"><input class="cj-fi" data-i="${i}" value="${esc(l.f)}" placeholder="forme conjuguée">`).join('')}</div>
           <div class="cj-tools"><button type="button" class="btn small" id="cj-auto" title="Place les crochets selon les terminaisons habituelles du temps choisi">Colorer automatiquement</button><button type="button" class="btn small" id="cj-addrow">+ Ligne</button><button type="button" class="btn small" id="cj-sel-p" title="Mettre la sélection entre [ ]">[rose]</button><button type="button" class="btn small" id="cj-sel-t" title="Mettre la sélection entre { }">{vert}</button></div>
         </div>
@@ -10121,7 +10121,7 @@ function editCardConj(d, card) {
       </div>
       <div class="ed-prev ${deckClass(d)}"><div class="muted small">Aperçu</div><div id="ed-pf"></div><div id="ed-pb"></div></div>
     </div>`,
-    foot: `<span class="muted small left">Ctrl+Entrée : enregistrer et nouvelle carte</span><button class="btn" data-close>Annuler</button>${isNew ? '<button class="btn" id="ed-save-new">Enregistrer et nouvelle</button>' : ''}<button class="btn primary" id="ed-save">Enregistrer</button>`
+    foot: `<span class="muted small left">Ctrl+Entrée : enregistrer et nouvelle carte</span><button class="btn" data-close>Annuler</button>${isNew ? '<button class="btn" id="ed-save-new">Enregistrer et nouvelle</button>' : ''}<button class="btn primary" id="ed-save">Enregistrer</button>`
   });
   const conjTxt = () => { const ps = $$('.cj-pi', m), fs = $$('.cj-fi', m); return ps.map((p, i) => [p.value.trim(), fs[i].value.trim()]).filter(r => r[0] || r[1]).map(r => r[0] + ' | ' + r[1]).join('\n'); };
   const fields = () => {
@@ -10147,7 +10147,7 @@ function editCardConj(d, card) {
     const k = CJ.tenseKey($('#cj-temps', m).value);
     if (!k) { toast('Choisissez d’abord un temps dans la liste.', 'warn'); return; }
     $$('.cj-fi', m).forEach((f, i) => { f.value = CJ.autoColor(f.value, k, i); }); prev();
-    toast('Terminaisons colorées : vérifiez-les (crochets modifiables).');
+    toast('Terminaisons colorées : vérifiez-les (crochets modifiables).');
   };
   $('#cj-addrow', m).onclick = () => { const box = $('.cj-rows', m), i = $$('.cj-pi', m).length; box.insertAdjacentHTML('beforeend', `<input class="cj-pi" data-i="${i}" placeholder="pronom"><input class="cj-fi" data-i="${i}" placeholder="forme conjuguée">`); $$('input', box).slice(-2).forEach(x => x.addEventListener('input', prev)); };
   let lastFi = null;
@@ -10178,7 +10178,7 @@ function editCardConj(d, card) {
   });
   const doSave = (again) => {
     const f = fields();
-    if (!f.verbe && !f.conjugaison) { toast('La carte est vide : saisissez au moins le verbe.', 'warn'); return; }
+    if (!f.verbe && !f.conjugaison) { toast('La carte est vide : saisissez au moins le verbe.', 'warn'); return; }
     if (isNew && !f.regle && f.temps) f.regle = CJ.defaultRule(txt(f.verbe), txt(f.temps), f.conjugaison) || '';
     Object.assign(c, f);
     if (isNew) d.cards.push(c); else Object.assign(card, c);
@@ -10206,7 +10206,7 @@ function editCardPS(d, card) {
         <div class="two"><label class="field"><span>Pronom affiché entre parenthèses</span><input id="ps-pro" value="${esc(c.pronom || '')}" placeholder="automatique"><small>Vide = automatique (« j’ » devant une voyelle ou un h).</small></label>
         <div class="field"><span>Difficulté (étoiles allumées)</span><div class="diff-pick" id="ed-diff">${[1, 2, 3].map(n => `<button type="button" class="diff-btn ${c.difficulte === n ? 'on' : ''}" data-diff="${n}" title="Difficulté ${n}">${'★'.repeat(n)}</button>`).join('')}<button type="button" class="diff-btn ${c.difficulte ? '' : 'on'}" data-diff="" title="Sans étoile">aucune</button></div></div></div>
         <div class="ed-sec">Verso</div>
-        <label class="field"><span>Réponse : forme conjuguée, sans le pronom sujet</span><input id="ps-rep" value="${esc(txt(c.reponse))}" placeholder="ex. sautâmes (pour « nous nous abstînmes » : nous abstînmes)"><small>Le pronom s’ajoute tout seul, dans la couleur de la carte. Écrivez « ✗ » si le verbe n’existe pas à ce temps.</small></label>
+        <label class="field"><span>Réponse : forme conjuguée, sans le pronom sujet</span><input id="ps-rep" value="${esc(txt(c.reponse))}" placeholder="ex. sautâmes (pour « nous nous abstînmes » : nous abstînmes)"><small>Le pronom s’ajoute tout seul, dans la couleur de la carte. Écrivez « ✗ » si le verbe n’existe pas à ce temps.</small></label>
         <div class="fmt-bar" title="Mise en forme de la règle">
           <button class="fmt" data-fmt="bold" title="Gras (Ctrl+B)"><b>G</b></button>
           <button class="fmt" data-fmt="italic" title="Italique (Ctrl+I)"><i>I</i></button>
@@ -10219,7 +10219,7 @@ function editCardPS(d, card) {
       </div>
       <div class="ed-prev ${deckClass(d)}"><div class="muted small">Aperçu</div><div class="ed-prev-sq"><div id="ed-pf"></div><div id="ed-pb"></div></div></div>
     </div>`,
-    foot: `<span class="muted small left">Ctrl+Entrée : enregistrer et nouvelle carte</span><button class="btn" data-close>Annuler</button>${isNew ? '<button class="btn" id="ed-save-new">Enregistrer et nouvelle</button>' : ''}<button class="btn primary" id="ed-save">Enregistrer</button>`
+    foot: `<span class="muted small left">Ctrl+Entrée : enregistrer et nouvelle carte</span><button class="btn" data-close>Annuler</button>${isNew ? '<button class="btn" id="ed-save-new">Enregistrer et nouvelle</button>' : ''}<button class="btn primary" id="ed-save">Enregistrer</button>`
   });
   const rf = $('[data-field="regle"]', m);
   const fields = () => {
@@ -10232,7 +10232,7 @@ function editCardPS(d, card) {
   const prev = () => {
     const tmp = { ...c, ...fields() };
     $('#ed-pf', m).innerHTML = stage(frontHTML(tmp, d), 0.6); $('#ed-pb', m).innerHTML = stage(backHTML(tmp, d), 0.6);
-    $('#ps-pro', m).placeholder = 'automatique : ' + (PS.pronounFor({ ...tmp, pronom: '' }) || '—');
+    $('#ps-pro', m).placeholder = 'automatique : ' + (PS.pronounFor({ ...tmp, pronom: '' }) || '—');
     fitAll($('.ed-prev', m));
   };
   $('#ed-diff', m).addEventListener('click', e => { const b = e.target.closest('[data-diff]'); if (!b) return; $$('#ed-diff .diff-btn', m).forEach(x => x.classList.toggle('on', x === b)); prev(); });
@@ -10240,7 +10240,7 @@ function editCardPS(d, card) {
   rf.addEventListener('input', () => { ruleTouched = !!stripHtml(rf.innerHTML); prev(); });
   rf.addEventListener('paste', e => { e.preventDefault(); const h = e.clipboardData.getData('text/html'), t = e.clipboardData.getData('text/plain'); document.execCommand('insertHTML', false, h ? sanitize(h) : esc(t).replace(/\r?\n/g, '<br>')); });
   rf.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e') { e.preventDefault(); toggleEmph(rf); ruleTouched = true; prev(); } });
-  $('#ps-rule', m).onclick = () => { ruleTouched = false; autoRule(); if (!stripHtml(rf.innerHTML)) toast('Pas de règle type : vérifiez le temps du lot et la réponse.', 'warn'); prev(); };
+  $('#ps-rule', m).onclick = () => { ruleTouched = false; autoRule(); if (!stripHtml(rf.innerHTML)) toast('Pas de règle type : vérifiez le temps du lot et la réponse.', 'warn'); prev(); };
   $('.fmt-bar', m).addEventListener('mousedown', e => e.preventDefault());
   $('.fmt-bar', m).addEventListener('click', e => {
     const b = e.target.closest('[data-fmt]'); if (!b) return; rf.focus();
@@ -10250,7 +10250,7 @@ function editCardPS(d, card) {
   });
   const doSave = (again) => {
     const f = fields();
-    if (!f.verbe && !f.reponse) { toast('La carte est vide : saisissez au moins le verbe.', 'warn'); return; }
+    if (!f.verbe && !f.reponse) { toast('La carte est vide : saisissez au moins le verbe.', 'warn'); return; }
     Object.assign(c, f);
     if (isNew) d.cards.push(c); else Object.assign(card, c);
     save(); render(); toast(isNew ? `Carte ajoutée (${d.cards.length})` : 'Carte enregistrée');
@@ -10285,7 +10285,7 @@ function editCardQN(d, card) {
     body: `<div class="ed">
       <div class="ed-form">
         <div class="ed-sec">Recto</div>
-        <label class="field"><span>Mot</span><input id="qn-mot" value="${esc(txt(c.mot))}" placeholder="ex. parapluie"><small>Écrivez-le normalement (majuscule pour un nom propre) : l’affichage en majuscules se règle dans les réglages du lot.</small></label>
+        <label class="field"><span>Mot</span><input id="qn-mot" value="${esc(txt(c.mot))}" placeholder="ex. parapluie"><small>Écrivez-le normalement (majuscule pour un nom propre) : l’affichage en majuscules se règle dans les réglages du lot.</small></label>
         <div class="field"><span>Illustration</span><div class="row"><button type="button" class="btn" id="qn-img">Choisir une image…</button><button type="button" class="btn ghost" id="qn-img-del">Retirer l’image</button></div><small>L’image est réduite automatiquement. On peut aussi coller une image (Ctrl+V) dans cette fenêtre.</small></div>
         <div class="ed-sec">Verso</div>
         <label class="field"><span>Nature</span><input id="qn-nat" list="qn-nl" value="${esc(txt(c.nature))}" placeholder="ex. Un nom commun"><datalist id="qn-nl">${nats.map(n => `<option value="${esc(n)}">`).join('')}</datalist></label>
@@ -10294,12 +10294,12 @@ function editCardQN(d, card) {
           <button class="fmt" data-fmt="italic" title="Italique (Ctrl+I)"><i>I</i></button>
           <button class="fmt" data-fmt="clear" title="Effacer la mise en forme de la sélection">⌫ Format</button>
         </div>
-        <div class="field"><span>Précision ou exemple (facultatif : encadré bleu sous la nature)</span><div class="rich" contenteditable="true" data-field="precision" data-ph="ex. Verbe lire au passé composé.">${c.precision || ''}</div></div>
+        <div class="field"><span>Précision ou exemple (facultatif : encadré bleu sous la nature)</span><div class="rich" contenteditable="true" data-field="precision" data-ph="ex. Verbe lire au passé composé.">${c.precision || ''}</div></div>
         <label class="field"><span>Étiquettes (séparées par des espaces)</span><input id="ed-tags" value="${esc(c.tags)}" placeholder="ex. pronoms"></label>
       </div>
       <div class="ed-prev ${deckClass(d)}"><div class="muted small">Aperçu</div><div class="ed-prev-sq" style="display:flex;gap:8px;flex-wrap:wrap"><div id="ed-pf"></div><div id="ed-pb"></div></div></div>
     </div>`,
-    foot: `<span class="muted small left">Ctrl+Entrée : enregistrer et nouvelle carte</span><button class="btn" data-close>Annuler</button>${isNew ? '<button class="btn" id="ed-save-new">Enregistrer et nouvelle</button>' : ''}<button class="btn primary" id="ed-save">Enregistrer</button>`
+    foot: `<span class="muted small left">Ctrl+Entrée : enregistrer et nouvelle carte</span><button class="btn" data-close>Annuler</button>${isNew ? '<button class="btn" id="ed-save-new">Enregistrer et nouvelle</button>' : ''}<button class="btn primary" id="ed-save">Enregistrer</button>`
   });
   const rf = $('[data-field="precision"]', m);
   const fields = () => {
@@ -10312,7 +10312,7 @@ function editCardQN(d, card) {
     $('#ed-pf', m).innerHTML = stage(frontHTML(tmp, d), 0.48); $('#ed-pb', m).innerHTML = stage(backHTML(tmp, d), 0.48);
     fitAll($('.ed-prev', m));
   };
-  const setImg = async f => { if (!f || !/^image\//.test(f.type)) return; try { c.image = await loadQnImage(f); prev(); } catch (err) { toast('Image illisible : ' + err.message, 'warn'); } };
+  const setImg = async f => { if (!f || !/^image\//.test(f.type)) return; try { c.image = await loadQnImage(f); prev(); } catch (err) { toast('Image illisible : ' + err.message, 'warn'); } };
   $('#qn-img', m).onclick = () => { const f = $('#file-img'); f.value = ''; f.onchange = () => setImg(f.files[0]); f.click(); };
   $('#qn-img-del', m).onclick = () => { c.image = ''; prev(); };
   m.addEventListener('paste', e => { const f = [...(e.clipboardData?.files || [])].find(x => /^image\//.test(x.type)); if (f) { e.preventDefault(); setImg(f); } }, true);
@@ -10328,7 +10328,7 @@ function editCardQN(d, card) {
   });
   const doSave = (again) => {
     const f = fields();
-    if (!f.mot && !f.nature) { toast('La carte est vide : saisissez au moins le mot.', 'warn'); return; }
+    if (!f.mot && !f.nature) { toast('La carte est vide : saisissez au moins le mot.', 'warn'); return; }
     Object.assign(c, f);
     if (isNew) d.cards.push(c); else Object.assign(card, c);
     save(); render(); toast(isNew ? `Carte ajoutée (${d.cards.length})` : 'Carte enregistrée');
@@ -10898,9 +10898,9 @@ $('#file-csv').addEventListener('change', async e => {
       <div class="radio-list">
         ${lots.length ? `<label><input type="radio" name="imp" value="bylot" checked> Répartir selon la colonne « Lot » (${lots.map(esc).join(', ')}) — les lots absents sont créés</label>` : ''}
         ${d ? `<label><input type="radio" name="imp" value="current" ${lots.length ? '' : 'checked'}> Ajouter au lot actuel « ${esc(d.name)} »</label>` : ''}
-        <label><input type="radio" name="imp" value="new" ${!d && !lots.length ? 'checked' : ''}> Créer un nouveau lot : <input id="imp-name" value="${esc(f.name.replace(/\.[^.]+$/, ''))}"></label>
+        <label><input type="radio" name="imp" value="new" ${!d && !lots.length ? 'checked' : ''}> Créer un nouveau lot : <input id="imp-name" value="${esc(f.name.replace(/\.[^.]+$/, ''))}"></label>
       </div>
-      <label class="check"><input type="checkbox" id="imp-dedupe" checked> Ignorer les cartes déjà présentes (même question et même réponse ; pour la conjugaison : même verbe et même temps ou même personne)</label>`,
+      <label class="check"><input type="checkbox" id="imp-dedupe" checked> Ignorer les cartes déjà présentes (même question et même réponse ; pour la conjugaison : même verbe et même temps ou même personne)</label>`,
     foot: `<button class="btn" data-close>Annuler</button><button class="btn primary" id="imp-ok">Importer</button>`
   });
   $('#imp-ok', m).onclick = () => {
@@ -10931,7 +10931,7 @@ $('#file-csv').addEventListener('change', async e => {
     if (mode === 'bylot' && lots[0]) state.current = state.decks.find(x => x.name.trim().toLowerCase() === lots[0].trim().toLowerCase())?.id || state.current;
     save(); closeModal(); render();
     toast(`${added} carte${added > 1 ? 's' : ''} importée${added > 1 ? 's' : ''}${skipped ? ` · ${skipped} doublon${skipped > 1 ? 's' : ''} ignoré${skipped > 1 ? 's' : ''}` : ''}`);
-    if (mismatch) toast(`${mismatch} carte(s) importée(s) dans un lot d’un autre modèle : elles risquent de s’afficher vides.`, 'warn', 7000);
+    if (mismatch) toast(`${mismatch} carte(s) importée(s) dans un lot d’un autre modèle : elles risquent de s’afficher vides.`, 'warn', 7000);
   };
 });
 
@@ -11074,7 +11074,7 @@ async function exportApkg(decks) {
         css, latexPre: '\\documentclass[12pt]{article}\n\\special{papersize=3in,5in}\n\\usepackage{amssymb,amsmath}\n\\pagestyle{empty}\n\\setlength{\\parindent}{0in}\n\\begin{document}\n', latexPost: '\\end{document}', latexsvg: false,
         req: [[0, 'any', [0]]]
       };
-      deckJson[did] = { collapsed: false, conf: 1, desc: d.cover && isVIR(d) ? VIR.ankiDesc(d) : d.cover && isLIA(d) ? LIA.ankiDesc(d) : d.cover && isBV(d) ? BV.ankiDesc(d) : d.cover && isVOC(d) ? VOC.ankiDesc(d) : d.cover && isHR(d) ? HR.ankiDesc(d) : d.cover && isVS(d) ? VS.ankiDesc(d) : d.cover && isANP(d) ? ANP.ankiDesc(d) : d.cover && isDICT(d) ? DICT.ankiDesc(d) : isMEM(d) ? MEM.ankiDesc(d) : d.cover && isDOM(d) ? DOM.ankiDesc(d) : d.cover && isRW(d) ? RW.ankiDesc(d) : d.cover && isTV(d) ? TV.ankiDesc(d) : d.cover && isPROP(d) ? PROP.ankiDesc(d) : d.cover && isVAP(d) ? VAP.ankiDesc(d) : d.cover && isFN(d) ? FN.ankiDesc(d) : d.cover && isNL(d) ? NL.ankiDesc(d) : d.cover && isNATD(d) ? NATD.ankiDesc(d) : d.cover && qn ? `<div style="font-size:14px"><b>Règle du jeu</b><br>${QN.consignes(d)}</div>` : d.cover && ps ? `<div style="font-size:14px"><b>Consignes</b><br>${PS.consignes(d)}<br>Étoiles foncées : ★ facile · ★★ moyen · ★★★ difficile</div>` : d.cover && cj ? `<div style="font-size:14px"><b>Mode d’emploi</b><br>Conjugue (et épelle) à toutes les personnes le verbe indiqué au temps demandé. Au verso, la règle de conjugaison correspondante.<br>★ facile · ★★ moyen · ★★★ difficile<br><span style="color:#c15e6a">En rose</span> : la marque du temps · <span style="color:#729e9c">en vert</span> : la terminaison ou l’auxiliaire</div>` : d.cover ? `<div style="font-size:14px"><b>Légende</b><br>★ facile · ★★ moyen · ★★★ difficile<br><span style="color:${c.emph}">En rouge</span> : ce qu’il fallait trouver · <span style="background:${c.exp}">En jaune</span> : la règle à retenir${d.cards.some(x => (x.explication || '').includes('⇔')) ? '<br>⇔ : je remplace par' : ''}</div>` : `Lot exporté depuis Flashcards le ${fmtDate()}`, dyn: 0, extendNew: 10, extendRev: 50, id: did, lrnToday: [0, 0], mod: sec, name: d.name, newToday: [0, 0], revToday: [0, 0], timeToday: [0, 0], usn: -1 };
+      deckJson[did] = { collapsed: false, conf: 1, desc: d.cover && isVIR(d) ? VIR.ankiDesc(d) : d.cover && isLIA(d) ? LIA.ankiDesc(d) : d.cover && isBV(d) ? BV.ankiDesc(d) : d.cover && isVOC(d) ? VOC.ankiDesc(d) : d.cover && isHR(d) ? HR.ankiDesc(d) : d.cover && isVS(d) ? VS.ankiDesc(d) : d.cover && isANP(d) ? ANP.ankiDesc(d) : d.cover && isDICT(d) ? DICT.ankiDesc(d) : isMEM(d) ? MEM.ankiDesc(d) : d.cover && isDOM(d) ? DOM.ankiDesc(d) : d.cover && isRW(d) ? RW.ankiDesc(d) : d.cover && isTV(d) ? TV.ankiDesc(d) : d.cover && isPROP(d) ? PROP.ankiDesc(d) : d.cover && isVAP(d) ? VAP.ankiDesc(d) : d.cover && isFN(d) ? FN.ankiDesc(d) : d.cover && isNL(d) ? NL.ankiDesc(d) : d.cover && isNATD(d) ? NATD.ankiDesc(d) : d.cover && qn ? `<div style="font-size:14px"><b>Règle du jeu</b><br>${QN.consignes(d)}</div>` : d.cover && ps ? `<div style="font-size:14px"><b>Consignes</b><br>${PS.consignes(d)}<br>Étoiles foncées : ★ facile · ★★ moyen · ★★★ difficile</div>` : d.cover && cj ? `<div style="font-size:14px"><b>Mode d’emploi</b><br>Conjugue (et épelle) à toutes les personnes le verbe indiqué au temps demandé. Au verso, la règle de conjugaison correspondante.<br>★ facile · ★★ moyen · ★★★ difficile<br><span style="color:#c15e6a">En rose</span> : la marque du temps · <span style="color:#729e9c">en vert</span> : la terminaison ou l’auxiliaire</div>` : d.cover ? `<div style="font-size:14px"><b>Légende</b><br>★ facile · ★★ moyen · ★★★ difficile<br><span style="color:${c.emph}">En rouge</span> : ce qu’il fallait trouver · <span style="background:${c.exp}">En jaune</span> : la règle à retenir${d.cards.some(x => (x.explication || '').includes('⇔')) ? '<br>⇔ : je remplace par' : ''}</div>` : `Lot exporté depuis Flashcards le ${fmtDate()}`, dyn: 0, extendNew: 10, extendRev: 50, id: did, lrnToday: [0, 0], mod: sec, name: d.name, newToday: [0, 0], revToday: [0, 0], timeToday: [0, 0], usn: -1 };
       for (const card of d.cards) {
         nid++; cid++;
         let qnImg = '';
@@ -11102,8 +11102,8 @@ async function exportApkg(decks) {
     const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
     const name = decks.length === 1 ? decks[0].name : 'Flashcards - tous les lots';
     download(blob, safeName(name) + '.apkg');
-    toast(`Paquet Anki créé (${decks.reduce((s, d) => s + d.cards.length, 0)} cartes). Ouvrez-le avec Anki : Fichier › Importer.`, '', 6000);
-  } catch (err) { console.error(err); toast('Échec de l’export Anki : ' + err.message, 'warn', 8000); }
+    toast(`Paquet Anki créé (${decks.reduce((s, d) => s + d.cards.length, 0)} cartes). Ouvrez-le avec Anki : Fichier › Importer.`, '', 6000);
+  } catch (err) { console.error(err); toast('Échec de l’export Anki : ' + err.message, 'warn', 8000); }
 }
 async function sha1hex(s) { const b = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
 const DCONF = { '1': { autoplay: true, id: 1, lapse: { delays: [10], leechAction: 0, leechFails: 8, minInt: 1, mult: 0 }, maxTaken: 60, mod: 0, name: 'Default', new: { bury: true, delays: [1, 10], initialFactor: 2500, ints: [1, 4, 7], order: 1, perDay: 20, separate: true }, replayq: true, rev: { bury: true, ease4: 1.3, fuzz: 0.05, ivlFct: 1, maxIvl: 36500, minSpace: 1, perDay: 100 }, timer: 0, usn: 0 } };
@@ -11129,7 +11129,7 @@ function pdfDialog(d) {
         <label class="field"><span>Format des cartes</span><select id="pf-layout">${lays.map(([k, l]) => `<option value="${k}" ${k === curLay ? 'selected' : ''}>${l.label}</option>`).join('')}</select></label>
         <div class="two">
           <label class="field"><span>Espace entre cartes (mm)</span><input type="number" id="pf-gap" min="0" max="15" step="0.5" value="${p.gap}"></label>
-          <label class="field"><span>Fond perdu (mm)</span><input type="number" id="pf-bleed" min="0" max="5" step="0.5" value="${p.bleed}"><small>Déborde du trait de coupe : masque un léger décalage de l’imprimante.</small></label>
+          <label class="field"><span>Fond perdu (mm)</span><input type="number" id="pf-bleed" min="0" max="5" step="0.5" value="${p.bleed}"><small>Déborde du trait de coupe : masque un léger décalage de l’imprimante.</small></label>
         </div>
         <label class="check"><input type="checkbox" id="pf-rounded" ${p.rounded ? 'checked' : ''}> Coins arrondis (seulement sans fond perdu)</label>
         <label class="check"><input type="checkbox" id="pf-marks" ${p.marks ? 'checked' : ''}> Traits de coupe (au recto)</label>
@@ -11139,17 +11139,17 @@ function pdfDialog(d) {
             <label class="field"><span>Décalage verso horizontal (mm)</span><input type="number" id="pf-dx" step="0.1" value="${p.dx}"><small>+ = vers la droite, vu côté verso</small></label>
             <label class="field"><span>Décalage verso vertical (mm)</span><input type="number" id="pf-dy" step="0.1" value="${p.dy}"><small>+ = vers le bas, vu côté verso</small></label>
           </div>
-          <p class="small muted">Imprimez la <b>mire d’alignement</b> (bouton en bas) avec les réglages ci-dessus. Découpez une carte en suivant les traits de coupe du recto, puis retournez-la : sur chaque bord, la règle rouge indique où tombe la coupe. <b>Ajoutez ce chiffre</b> au réglage actuel (bords gauche/droite → horizontal, haut/bas → vertical ; si gauche et droite diffèrent, prenez la moyenne). Sans découper : percez le centre d’une cible du recto avec une épingle et lisez la graduation de la croix du verso. Exemple : bord coupé sur « −1 » à gauche et à droite → horizontal −1 de plus. Derrière « RECTO 1 » doit se trouver « VERSO 1 », et ainsi de suite ; sinon changez le retournement.</p>
+          <p class="small muted">Imprimez la <b>mire d’alignement</b> (bouton en bas) avec les réglages ci-dessus. Découpez une carte en suivant les traits de coupe du recto, puis retournez-la : sur chaque bord, la règle rouge indique où tombe la coupe. <b>Ajoutez ce chiffre</b> au réglage actuel (bords gauche/droite → horizontal, haut/bas → vertical ; si gauche et droite diffèrent, prenez la moyenne). Sans découper : percez le centre d’une cible du recto avec une épingle et lisez la graduation de la croix du verso. Exemple : bord coupé sur « −1 » à gauche et à droite → horizontal −1 de plus. Derrière « RECTO 1 » doit se trouver « VERSO 1 », et ainsi de suite ; sinon changez le retournement.</p>
         </details>
         <label class="field"><span>Qualité</span><select id="pf-dpi"><option value="200" ${+p.dpi === 200 ? 'selected' : ''}>Standard — 200 dpi (fichier léger)</option><option value="300" ${+p.dpi === 300 ? 'selected' : ''}>Haute — 300 dpi</option></select></label>
       </div>
       <div class="pdf-info">
         <div id="pf-sheet"></div><div id="pf-svg" class="sheet-svg"></div>
-        <div class="note"><b>Pour imprimer :</b><ul><li>Taille réelle / échelle 100 % (ne pas « ajuster à la page »).</li><li>Recto verso, retournement sur le <span id="pf-edge">bord long</span>.</li><li>Pages impaires = questions, pages paires = réponses.</li></ul></div>
+        <div class="note"><b>Pour imprimer :</b><ul><li>Taille réelle / échelle 100 % (ne pas « ajuster à la page »).</li><li>Recto verso, retournement sur le <span id="pf-edge">bord long</span>.</li><li>Pages impaires = questions, pages paires = réponses.</li></ul></div>
         <div class="progress" id="pf-prog" hidden><div></div></div>
       </div>
     </div>`,
-    foot: `<button class="btn left" id="pf-test" title="2 pages : vérifier que le verso tombe bien en face du recto">Imprimer une mire d’alignement</button><button class="btn" data-close>Fermer</button><button class="btn primary" id="pf-go">Générer le PDF (${deckCards(d).length} cartes)</button>`
+    foot: `<button class="btn left" id="pf-test" title="2 pages : vérifier que le verso tombe bien en face du recto">Imprimer une mire d’alignement</button><button class="btn" data-close>Fermer</button><button class="btn primary" id="pf-go">Générer le PDF (${deckCards(d).length} cartes)</button>`
   });
   const read = () => ({ layout: $('#pf-layout', m).value, gap: +$('#pf-gap', m).value || 0, bleed: +$('#pf-bleed', m).value || 0, rounded: $('#pf-rounded', m).checked, marks: $('#pf-marks', m).checked, flip: $('#pf-flip', m).value, dx: +$('#pf-dx', m).value || 0, dy: +$('#pf-dy', m).value || 0, dpi: +$('#pf-dpi', m).value });
   const info = () => {
@@ -11271,7 +11271,7 @@ async function buildPdf(d, o, progress) {
     $('#render-holder').innerHTML = '';
     download(doc.output('blob'), `${safeName(d.name)} - recto-verso A4.pdf`);
     toast('PDF généré. Imprimez en taille réelle, recto verso.', '', 6000);
-  } catch (err) { console.error(err); toast('Échec de la génération du PDF : ' + err.message, 'warn', 8000); }
+  } catch (err) { console.error(err); toast('Échec de la génération du PDF : ' + err.message, 'warn', 8000); }
 }
 function footer(doc, txt) {
   doc.setFontSize(7); doc.setTextColor(150);
@@ -11334,10 +11334,10 @@ function buildTestPdf(o) {
     ruler(x + L.w * 0.62, y, 'y', 1); ruler(x + L.w * 0.38, y + L.h, 'y', 1);
   }
   doc.setFontSize(6.5); doc.setTextColor(...GREY);
-  doc.text(pdfText(`Mire d’alignement - verso. Calibrage utilisé : horizontal ${fmt(o.dx) || '0'} mm, vertical ${fmt(o.dy) || '0'} mm.`), A4.w / 2, A4.h - 7, { align: 'center' });
+  doc.text(pdfText(`Mire d’alignement - verso. Calibrage utilisé : horizontal ${fmt(o.dx) || '0'} mm, vertical ${fmt(o.dy) || '0'} mm.`), A4.w / 2, A4.h - 7, { align: 'center' });
   doc.text(pdfText('Chiffre lu sur le bord coupé (vu côté verso) = valeur à AJOUTER au calibrage. Bords gauche/droite -> horizontal, haut/bas -> vertical.'), A4.w / 2, A4.h - 4, { align: 'center' });
   download(doc.output('blob'), `Mire alignement recto-verso - ${L.w} x ${L.h} mm.pdf`);
-  toast('Mire générée : imprimez-la en recto verso, taille réelle.', '', 6000);
+  toast('Mire générée : imprimez-la en recto verso, taille réelle.', '', 6000);
 }
 
 /* ---------- Mini-livre (livret plié, reliure en haut, pages tournées vers le haut) ----------
@@ -11432,17 +11432,17 @@ function zineDialog(d) {
     body: `<div class="pdf-grid">
       <div class="pdf-form">
         <label class="field"><span>Format des pages</span><select id="zn-fmt">${Object.entries(ZINE_FMT).map(([k, f]) => `<option value="${k}" ${k === p.fmt ? 'selected' : ''}>${f.label}</option>`).join('')}</select></label>
-        <label class="field"><span>Cartes par livret</span><select id="zn-size">${ZINE_SIZES.map(n => `<option value="${n}" ${String(n) === String(p.size) ? 'selected' : ''}>${n} cartes au plus</option>`).join('')}<option value="all" ${p.size === 'all' ? 'selected' : ''}>Tout le lot dans un seul livret</option></select><small>Au-delà d’une dizaine de bandes emboîtées, le livret devient épais à agrafer. La carte de titre est reprise en couverture de chaque livret.</small></label>
+        <label class="field"><span>Cartes par livret</span><select id="zn-size">${ZINE_SIZES.map(n => `<option value="${n}" ${String(n) === String(p.size) ? 'selected' : ''}>${n} cartes au plus</option>`).join('')}<option value="all" ${p.size === 'all' ? 'selected' : ''}>Tout le lot dans un seul livret</option></select><small>Au-delà d’une dizaine de bandes emboitées, le livret devient épais à agrafer. La carte de titre est reprise en couverture de chaque livret.</small></label>
         <label class="field"><span>Retournement de la feuille</span><select id="zn-flip"><option value="long" ${p.flip === 'long' ? 'selected' : ''}>Bord long (réglage standard des imprimantes)</option><option value="short" ${p.flip === 'short' ? 'selected' : ''}>Bord court</option></select></label>
         <label class="check"><input type="checkbox" id="zn-rounded" ${p.rounded ? 'checked' : ''}> Coins arrondis</label>
         <label class="field"><span>Qualité</span><select id="zn-dpi"><option value="200" ${+p.dpi === 200 ? 'selected' : ''}>Standard — 200 dpi (fichier léger)</option><option value="300" ${+p.dpi === 300 ? 'selected' : ''}>Haute — 300 dpi</option></select></label>
         <div class="note zine-how"><b>Fabrication</b><ol>
           <li>Imprimez en <b>taille réelle (100 %)</b>, <b>recto verso</b>, retournement sur le <span class="zn-edge">bord long</span>.</li>
-          <li><b>Coupez</b> le long des traits pleins : chaque feuille donne <span class="zn-nb">2</span> bandes.</li>
+          <li><b>Coupez</b> le long des traits pleins : chaque feuille donne <span class="zn-nb">2</span> bandes.</li>
           <li><b>Pliez</b> chaque bande en deux sur les pointillés, la couverture vers l’extérieur (la mention « Livret · bande » se trouve à l’intérieur, contre le pli).</li>
-          <li><b>Emboîtez</b> les bandes d’un même livret dans l’ordre : la bande 1 à l’extérieur, la dernière au centre.</li>
-          <li><b>Agrafez</b> sur le pli (2 agrafes) : le pli devient la reliure, <b>en haut</b>.</li>
-        </ol><p class="small">Pour réviser : le livret à l’horizontale, on tourne les pages <b>vers le haut</b>, comme un bloc-notes. La réponse apparaît en haut, au dos de sa question, et la question suivante en bas. C’est pour cela que la moitié des pages est imprimée tête-bêche sur la feuille.</p></div>
+          <li><b>Emboitez</b> les bandes d’un même livret dans l’ordre : la bande 1 à l’extérieur, la dernière au centre.</li>
+          <li><b>Agrafez</b> sur le pli (2 agrafes) : le pli devient la reliure, <b>en haut</b>.</li>
+        </ol><p class="small">Pour réviser : le livret à l’horizontale, on tourne les pages <b>vers le haut</b>, comme un bloc-notes. La réponse apparait en haut, au dos de sa question, et la question suivante en bas. C’est pour cela que la moitié des pages est imprimée tête-bêche sur la feuille.</p></div>
       </div>
       <div class="pdf-info">
         <div id="zn-sum"></div><div id="zn-svg" class="sheet-svg zine-svg"></div>
@@ -11516,7 +11516,7 @@ async function buildZinePdf(d, o, progress) {
     $('#render-holder').innerHTML = '';
     download(doc.output('blob'), `${safeName(d.name)} - mini-livre.pdf`);
     toast('PDF du mini-livre généré. Imprimez en taille réelle, recto verso, puis coupez, pliez et agrafez.', '', 7000);
-  } catch (err) { console.error(err); toast('Échec de la génération du mini-livre : ' + err.message, 'warn', 8000); }
+  } catch (err) { console.error(err); toast('Échec de la génération du mini-livre : ' + err.message, 'warn', 8000); }
 }
 
 /* ---------- Démarrage ---------- */
