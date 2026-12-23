@@ -69330,6 +69330,126 @@ Object.assign(window.CARTES_FC, {
     "plus-que-parfait"
    ],
    "Plus-que-parfait : auxiliaire à l’<b>imparfait</b> + participe ; passé composé : auxiliaire au présent."
+  ],
+  [
+   "<i>Hier, Malik ___ au marché.</i>",
+   "est allé",
+   [
+    "est allé",
+    "a allé",
+    "est allée"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, nous ___ nos devoirs.</i>",
+   "avons fait",
+   [
+    "avons fait",
+    "sommes faits",
+    "faisons"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, Sarah ___ en retard.</i>",
+   "est arrivée",
+   [
+    "est arrivée",
+    "a arrivé",
+    "est arrivé"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, les enfants ___ dans la piscine.</i>",
+   "ont nagé",
+   [
+    "ont nagé",
+    "sont nagés",
+    "ont nagés"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, mes cousines ___ à la maison.</i>",
+   "sont restées",
+   [
+    "sont restées",
+    "ont resté",
+    "sont restés"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, tu ___ ta grand-mère.</i>",
+   "as appelé",
+   [
+    "as appelé",
+    "es appelé",
+    "as appeler"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, le chat ___ du toit.</i>",
+   "est tombé",
+   [
+    "est tombé",
+    "a tombé",
+    "tombé"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, vous ___ un gâteau.</i>",
+   "avez préparé",
+   [
+    "avez préparé",
+    "êtes préparés",
+    "avez préparer"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, mon père ___ très tard.</i>",
+   "est rentré",
+   [
+    "est rentré",
+    "a rentré",
+    "rentré"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, nous ___ un bon film.</i>",
+   "avons vu",
+   [
+    "avons vu",
+    "sommes vus",
+    "avons vus"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, ma sœur ___ à 7 heures.</i>",
+   "est née",
+   [
+    "est née",
+    "a né",
+    "est né"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, Adam et Lou ___ de chez eux à 8 heures.</i>",
+   "sont sortis",
+   [
+    "sont sortis",
+    "ont sorti",
+    "sont sorti"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
   ]
  ],
  "ceint:conjugaison-5-verte": [
@@ -69702,6 +69822,126 @@ Object.assign(window.CARTES_FC, {
     "Écouté-moi !"
    ],
    "À l’impératif, le pronom complément se place <b>après le verbe</b>, relié par un <b>trait d’union</b>."
+  ],
+  [
+   "<b>……</b> <span class=\"vb-inf\">(ranger · impératif, 2<sup>e</sup> pers. sg.)</span>",
+   "Range",
+   [
+    "Range",
+    "Ranges",
+    "Rangez"
+   ],
+   "L’impératif n’a que <b>trois personnes</b> et pas de sujet. Les verbes en <i>-er</i> (et <i>ouvrir, cueillir, offrir</i>) n’ont pas de <i>-s</i> à la 2<sup>e</sup> personne du singulier : <i>range, ouvre</i>. Formes à retenir : <i>sois, aie, sache, veuillez, faites, dites</i>."
+  ],
+  [
+   "<b>……</b> <span class=\"vb-inf\">(venir · impératif, 2<sup>e</sup> pers. sg.)</span>",
+   "Viens",
+   [
+    "Viens",
+    "Vient",
+    "Venis"
+   ],
+   "L’impératif n’a que <b>trois personnes</b> et pas de sujet. Les verbes en <i>-er</i> (et <i>ouvrir, cueillir, offrir</i>) n’ont pas de <i>-s</i> à la 2<sup>e</sup> personne du singulier : <i>range, ouvre</i>. Formes à retenir : <i>sois, aie, sache, veuillez, faites, dites</i>."
+  ],
+  [
+   "<b>……</b> <span class=\"vb-inf\">(faire · impératif, 2<sup>e</sup> pers. pl.)</span>",
+   "Faites",
+   [
+    "Faites",
+    "Faisez",
+    "Faisiez"
+   ],
+   "L’impératif n’a que <b>trois personnes</b> et pas de sujet. Les verbes en <i>-er</i> (et <i>ouvrir, cueillir, offrir</i>) n’ont pas de <i>-s</i> à la 2<sup>e</sup> personne du singulier : <i>range, ouvre</i>. Formes à retenir : <i>sois, aie, sache, veuillez, faites, dites</i>."
+  ],
+  [
+   "<b>……</b> <span class=\"vb-inf\">(dire · impératif, 2<sup>e</sup> pers. pl.)</span>",
+   "Dites",
+   [
+    "Dites",
+    "Disez",
+    "Disiez"
+   ],
+   "L’impératif n’a que <b>trois personnes</b> et pas de sujet. Les verbes en <i>-er</i> (et <i>ouvrir, cueillir, offrir</i>) n’ont pas de <i>-s</i> à la 2<sup>e</sup> personne du singulier : <i>range, ouvre</i>. Formes à retenir : <i>sois, aie, sache, veuillez, faites, dites</i>."
+  ],
+  [
+   "<b>……</b> <span class=\"vb-inf\">(être · impératif, 2<sup>e</sup> pers. sg.)</span>",
+   "Sois",
+   [
+    "Sois",
+    "Soit",
+    "Es"
+   ],
+   "L’impératif n’a que <b>trois personnes</b> et pas de sujet. Les verbes en <i>-er</i> (et <i>ouvrir, cueillir, offrir</i>) n’ont pas de <i>-s</i> à la 2<sup>e</sup> personne du singulier : <i>range, ouvre</i>. Formes à retenir : <i>sois, aie, sache, veuillez, faites, dites</i>."
+  ],
+  [
+   "<b>……</b> <span class=\"vb-inf\">(avoir · impératif, 2<sup>e</sup> pers. pl.)</span>",
+   "Ayez",
+   [
+    "Ayez",
+    "Ayiez",
+    "Avez"
+   ],
+   "L’impératif n’a que <b>trois personnes</b> et pas de sujet. Les verbes en <i>-er</i> (et <i>ouvrir, cueillir, offrir</i>) n’ont pas de <i>-s</i> à la 2<sup>e</sup> personne du singulier : <i>range, ouvre</i>. Formes à retenir : <i>sois, aie, sache, veuillez, faites, dites</i>."
+  ],
+  [
+   "<b>……</b> <span class=\"vb-inf\">(prendre · impératif, 1<sup>re</sup> pers. pl.)</span>",
+   "Prenons",
+   [
+    "Prenons",
+    "Prendons",
+    "Prenions"
+   ],
+   "L’impératif n’a que <b>trois personnes</b> et pas de sujet. Les verbes en <i>-er</i> (et <i>ouvrir, cueillir, offrir</i>) n’ont pas de <i>-s</i> à la 2<sup>e</sup> personne du singulier : <i>range, ouvre</i>. Formes à retenir : <i>sois, aie, sache, veuillez, faites, dites</i>."
+  ],
+  [
+   "<b>……</b> <span class=\"vb-inf\">(savoir · impératif, 2<sup>e</sup> pers. sg.)</span>",
+   "Sache",
+   [
+    "Sache",
+    "Sais",
+    "Saches"
+   ],
+   "L’impératif n’a que <b>trois personnes</b> et pas de sujet. Les verbes en <i>-er</i> (et <i>ouvrir, cueillir, offrir</i>) n’ont pas de <i>-s</i> à la 2<sup>e</sup> personne du singulier : <i>range, ouvre</i>. Formes à retenir : <i>sois, aie, sache, veuillez, faites, dites</i>."
+  ],
+  [
+   "<b>……</b> <span class=\"vb-inf\">(ouvrir · impératif, 2<sup>e</sup> pers. sg.)</span>",
+   "Ouvre",
+   [
+    "Ouvre",
+    "Ouvres",
+    "Ouvris"
+   ],
+   "L’impératif n’a que <b>trois personnes</b> et pas de sujet. Les verbes en <i>-er</i> (et <i>ouvrir, cueillir, offrir</i>) n’ont pas de <i>-s</i> à la 2<sup>e</sup> personne du singulier : <i>range, ouvre</i>. Formes à retenir : <i>sois, aie, sache, veuillez, faites, dites</i>."
+  ],
+  [
+   "<b>……</b> <span class=\"vb-inf\">(écrire · impératif, 2<sup>e</sup> pers. pl.)</span>",
+   "Écrivez",
+   [
+    "Écrivez",
+    "Écrisez",
+    "Écrivions"
+   ],
+   "L’impératif n’a que <b>trois personnes</b> et pas de sujet. Les verbes en <i>-er</i> (et <i>ouvrir, cueillir, offrir</i>) n’ont pas de <i>-s</i> à la 2<sup>e</sup> personne du singulier : <i>range, ouvre</i>. Formes à retenir : <i>sois, aie, sache, veuillez, faites, dites</i>."
+  ],
+  [
+   "<b>……</b> <span class=\"vb-inf\">(vouloir · impératif, 2<sup>e</sup> pers. pl.)</span>",
+   "Veuillez",
+   [
+    "Veuillez",
+    "Voulez",
+    "Veulez"
+   ],
+   "L’impératif n’a que <b>trois personnes</b> et pas de sujet. Les verbes en <i>-er</i> (et <i>ouvrir, cueillir, offrir</i>) n’ont pas de <i>-s</i> à la 2<sup>e</sup> personne du singulier : <i>range, ouvre</i>. Formes à retenir : <i>sois, aie, sache, veuillez, faites, dites</i>."
+  ],
+  [
+   "<b>……</b> <span class=\"vb-inf\">(courir · impératif, 2<sup>e</sup> pers. sg.)</span>",
+   "Cours",
+   [
+    "Cours",
+    "Court",
+    "Coure"
+   ],
+   "L’impératif n’a que <b>trois personnes</b> et pas de sujet. Les verbes en <i>-er</i> (et <i>ouvrir, cueillir, offrir</i>) n’ont pas de <i>-s</i> à la 2<sup>e</sup> personne du singulier : <i>range, ouvre</i>. Formes à retenir : <i>sois, aie, sache, veuillez, faites, dites</i>."
   ]
  ],
  "ceint:grammaire-3-blanche": [
@@ -71235,6 +71475,116 @@ Object.assign(window.CARTES_FC, {
     "Qu’est-ce que tu fais ?"
    ],
    "Interrogation <b>totale</b> : réponse oui ou non ; <b>partielle</b> : porte sur un élément (<i>où, quand, qui</i>). L’inversion relève du niveau <b>soutenu</b>, l’intonation seule du niveau <b>familier</b>."
+  ],
+  [
+   "<i>Elle me demande : « As-tu faim ? »</i> Au discours indirect :",
+   "Elle me demande si j’ai faim.",
+   [
+    "Elle me demande si j’ai faim.",
+    "Elle me demande as-tu faim.",
+    "Elle me demande est-ce que j’ai faim ?"
+   ],
+   "Au <b>discours indirect</b>, la question devient une subordonnée introduite par <i>si</i>, <i>ce que</i>, <i>ce qui</i> ou un mot interrogatif ; on supprime l’inversion du sujet, <i>est-ce que</i> et le point d’interrogation ; les pronoms changent selon qui parle."
+  ],
+  [
+   "<i>Il nous demande : « Que voulez-vous ? »</i> Au discours indirect :",
+   "Il nous demande ce que nous voulons.",
+   [
+    "Il nous demande ce que nous voulons.",
+    "Il nous demande que voulons-nous.",
+    "Il nous demande qu’est-ce que nous voulons."
+   ],
+   "Au <b>discours indirect</b>, la question devient une subordonnée introduite par <i>si</i>, <i>ce que</i>, <i>ce qui</i> ou un mot interrogatif ; on supprime l’inversion du sujet, <i>est-ce que</i> et le point d’interrogation ; les pronoms changent selon qui parle."
+  ],
+  [
+   "<i>Je lui demande : « Qu’est-ce qui t’arrive ? »</i> Au discours indirect :",
+   "Je lui demande ce qui lui arrive.",
+   [
+    "Je lui demande ce qui lui arrive.",
+    "Je lui demande qu’est-ce qui lui arrive.",
+    "Je lui demande ce qui t’arrive."
+   ],
+   "Au <b>discours indirect</b>, la question devient une subordonnée introduite par <i>si</i>, <i>ce que</i>, <i>ce qui</i> ou un mot interrogatif ; on supprime l’inversion du sujet, <i>est-ce que</i> et le point d’interrogation ; les pronoms changent selon qui parle."
+  ],
+  [
+   "<i>Le professeur demande : « Quand partez-vous ? »</i> Au discours indirect :",
+   "Le professeur demande quand nous partons.",
+   [
+    "Le professeur demande quand nous partons.",
+    "Le professeur demande quand partons-nous.",
+    "Le professeur demande quand est-ce que nous partons ?"
+   ],
+   "Au <b>discours indirect</b>, la question devient une subordonnée introduite par <i>si</i>, <i>ce que</i>, <i>ce qui</i> ou un mot interrogatif ; on supprime l’inversion du sujet, <i>est-ce que</i> et le point d’interrogation ; les pronoms changent selon qui parle."
+  ],
+  [
+   "<i>Ma mère me demande : « Pourquoi pleures-tu ? »</i> Au discours indirect :",
+   "Ma mère me demande pourquoi je pleure.",
+   [
+    "Ma mère me demande pourquoi je pleure.",
+    "Ma mère me demande pourquoi pleures-tu.",
+    "Ma mère me demande pourquoi tu pleures."
+   ],
+   "Au <b>discours indirect</b>, la question devient une subordonnée introduite par <i>si</i>, <i>ce que</i>, <i>ce qui</i> ou un mot interrogatif ; on supprime l’inversion du sujet, <i>est-ce que</i> et le point d’interrogation ; les pronoms changent selon qui parle."
+  ],
+  [
+   "<i>Sami dit : « Je suis fatigué. »</i> Au discours indirect :",
+   "Sami dit qu’il est fatigué.",
+   [
+    "Sami dit qu’il est fatigué.",
+    "Sami dit que je suis fatigué.",
+    "Sami dit s’il est fatigué."
+   ],
+   "Au <b>discours indirect</b>, la question devient une subordonnée introduite par <i>si</i>, <i>ce que</i>, <i>ce qui</i> ou un mot interrogatif ; on supprime l’inversion du sujet, <i>est-ce que</i> et le point d’interrogation ; les pronoms changent selon qui parle."
+  ],
+  [
+   "<i>Elle m’ordonne : « Range ta chambre ! »</i> Au discours indirect :",
+   "Elle m’ordonne de ranger ma chambre.",
+   [
+    "Elle m’ordonne de ranger ma chambre.",
+    "Elle m’ordonne range ta chambre.",
+    "Elle m’ordonne si je range ma chambre."
+   ],
+   "Au <b>discours indirect</b>, la question devient une subordonnée introduite par <i>si</i>, <i>ce que</i>, <i>ce qui</i> ou un mot interrogatif ; on supprime l’inversion du sujet, <i>est-ce que</i> et le point d’interrogation ; les pronoms changent selon qui parle."
+  ],
+  [
+   "<i>Il me demande : « Combien coute ce livre ? »</i> Au discours indirect :",
+   "Il me demande combien coute ce livre.",
+   [
+    "Il me demande combien coute ce livre.",
+    "Il me demande combien coute ce livre ?",
+    "Il me demande si combien coute ce livre."
+   ],
+   "Au <b>discours indirect</b>, la question devient une subordonnée introduite par <i>si</i>, <i>ce que</i>, <i>ce qui</i> ou un mot interrogatif ; on supprime l’inversion du sujet, <i>est-ce que</i> et le point d’interrogation ; les pronoms changent selon qui parle."
+  ],
+  [
+   "Quelle phrase contient une interrogative indirecte ?",
+   "Dis-moi où tu habites.",
+   [
+    "Dis-moi où tu habites.",
+    "Où habites-tu ?",
+    "La maison où tu habites est grande."
+   ],
+   "L’<b>interrogative indirecte</b> est une subordonnée qui dépend d’un verbe comme <i>demander, savoir, ignorer, dire</i> ; elle ne se termine pas par un point d’interrogation. Attention : <i>où</i> ou <i>qui</i> peuvent aussi introduire une relative, et <i>quand</i> une circonstancielle."
+  ],
+  [
+   "Quelle phrase contient une interrogative indirecte ?",
+   "J’ignore qui a gagné.",
+   [
+    "J’ignore qui a gagné.",
+    "Qui a gagné ?",
+    "Celui qui a gagné est content."
+   ],
+   "L’<b>interrogative indirecte</b> est une subordonnée qui dépend d’un verbe comme <i>demander, savoir, ignorer, dire</i> ; elle ne se termine pas par un point d’interrogation. Attention : <i>où</i> ou <i>qui</i> peuvent aussi introduire une relative, et <i>quand</i> une circonstancielle."
+  ],
+  [
+   "Quelle phrase contient une interrogative indirecte ?",
+   "Je me demande quand il rentrera.",
+   [
+    "Je me demande quand il rentrera.",
+    "Quand il rentrera, nous dinerons.",
+    "Quand rentrera-t-il ?"
+   ],
+   "L’<b>interrogative indirecte</b> est une subordonnée qui dépend d’un verbe comme <i>demander, savoir, ignorer, dire</i> ; elle ne se termine pas par un point d’interrogation. Attention : <i>où</i> ou <i>qui</i> peuvent aussi introduire une relative, et <i>quand</i> une circonstancielle."
   ]
  ],
  "ceint:grammaire-3-verte": [
@@ -73888,6 +74238,146 @@ Object.assign(window.CARTES_FC, {
     "gentils"
    ],
    "L’attribut du sujet s’accorde en <b>genre et en nombre avec le sujet</b>."
+  ],
+  [
+   "Quelle est la fonction du groupe souligné ?<br>Ce gâteau parait <u>délicieux</u>.",
+   "attribut du sujet",
+   [
+    "attribut du sujet",
+    "COD",
+    "épithète"
+   ],
+   "L’<b>attribut du sujet</b> suit un verbe d’état (<i>être, paraitre, sembler, devenir, rester, demeurer, avoir l’air</i>) et donne une caractéristique du sujet. Le <b>COD</b> suit un verbe d’action. L’<b>épithète</b> est placée directement à côté du nom, sans verbe."
+  ],
+  [
+   "Quelle est la fonction du groupe souligné ?<br>Le gardien ferme <u>la grille</u>.",
+   "COD",
+   [
+    "attribut du sujet",
+    "COD",
+    "épithète"
+   ],
+   "L’<b>attribut du sujet</b> suit un verbe d’état (<i>être, paraitre, sembler, devenir, rester, demeurer, avoir l’air</i>) et donne une caractéristique du sujet. Le <b>COD</b> suit un verbe d’action. L’<b>épithète</b> est placée directement à côté du nom, sans verbe."
+  ],
+  [
+   "Quelle est la fonction du groupe souligné ?<br>Une <u>petite</u> fille chante.",
+   "épithète",
+   [
+    "attribut du sujet",
+    "COD",
+    "épithète"
+   ],
+   "L’<b>attribut du sujet</b> suit un verbe d’état (<i>être, paraitre, sembler, devenir, rester, demeurer, avoir l’air</i>) et donne une caractéristique du sujet. Le <b>COD</b> suit un verbe d’action. L’<b>épithète</b> est placée directement à côté du nom, sans verbe."
+  ],
+  [
+   "Quelle est la fonction du groupe souligné ?<br>Mes voisins sont <u>boulangers</u>.",
+   "attribut du sujet",
+   [
+    "attribut du sujet",
+    "COD",
+    "épithète"
+   ],
+   "L’<b>attribut du sujet</b> suit un verbe d’état (<i>être, paraitre, sembler, devenir, rester, demeurer, avoir l’air</i>) et donne une caractéristique du sujet. Le <b>COD</b> suit un verbe d’action. L’<b>épithète</b> est placée directement à côté du nom, sans verbe."
+  ],
+  [
+   "Quelle est la fonction du groupe souligné ?<br>Ils deviennent <u>célèbres</u>.",
+   "attribut du sujet",
+   [
+    "attribut du sujet",
+    "COD",
+    "épithète"
+   ],
+   "L’<b>attribut du sujet</b> suit un verbe d’état (<i>être, paraitre, sembler, devenir, rester, demeurer, avoir l’air</i>) et donne une caractéristique du sujet. Le <b>COD</b> suit un verbe d’action. L’<b>épithète</b> est placée directement à côté du nom, sans verbe."
+  ],
+  [
+   "Quelle est la fonction du groupe souligné ?<br>Elle lave <u>la vaisselle</u>.",
+   "COD",
+   [
+    "attribut du sujet",
+    "COD",
+    "épithète"
+   ],
+   "L’<b>attribut du sujet</b> suit un verbe d’état (<i>être, paraitre, sembler, devenir, rester, demeurer, avoir l’air</i>) et donne une caractéristique du sujet. Le <b>COD</b> suit un verbe d’action. L’<b>épithète</b> est placée directement à côté du nom, sans verbe."
+  ],
+  [
+   "Quelle est la fonction du groupe souligné ?<br>Ce chien a l’air <u>gentil</u>.",
+   "attribut du sujet",
+   [
+    "attribut du sujet",
+    "COD",
+    "épithète"
+   ],
+   "L’<b>attribut du sujet</b> suit un verbe d’état (<i>être, paraitre, sembler, devenir, rester, demeurer, avoir l’air</i>) et donne une caractéristique du sujet. Le <b>COD</b> suit un verbe d’action. L’<b>épithète</b> est placée directement à côté du nom, sans verbe."
+  ],
+  [
+   "Quelle est la fonction du groupe souligné ?<br>Il porte un pull <u>chaud</u>.",
+   "épithète",
+   [
+    "attribut du sujet",
+    "COD",
+    "épithète"
+   ],
+   "L’<b>attribut du sujet</b> suit un verbe d’état (<i>être, paraitre, sembler, devenir, rester, demeurer, avoir l’air</i>) et donne une caractéristique du sujet. Le <b>COD</b> suit un verbe d’action. L’<b>épithète</b> est placée directement à côté du nom, sans verbe."
+  ],
+  [
+   "Quelle est la fonction du groupe souligné ?<br>Les enfants restent <u>sages</u>.",
+   "attribut du sujet",
+   [
+    "attribut du sujet",
+    "COD",
+    "épithète"
+   ],
+   "L’<b>attribut du sujet</b> suit un verbe d’état (<i>être, paraitre, sembler, devenir, rester, demeurer, avoir l’air</i>) et donne une caractéristique du sujet. Le <b>COD</b> suit un verbe d’action. L’<b>épithète</b> est placée directement à côté du nom, sans verbe."
+  ],
+  [
+   "Quelle est la fonction du groupe souligné ?<br>Nous regardons <u>les étoiles</u>.",
+   "COD",
+   [
+    "attribut du sujet",
+    "COD",
+    "épithète"
+   ],
+   "L’<b>attribut du sujet</b> suit un verbe d’état (<i>être, paraitre, sembler, devenir, rester, demeurer, avoir l’air</i>) et donne une caractéristique du sujet. Le <b>COD</b> suit un verbe d’action. L’<b>épithète</b> est placée directement à côté du nom, sans verbe."
+  ],
+  [
+   "Quelle est la fonction du groupe souligné ?<br>Ma tante est <u>une excellente cuisinière</u>.",
+   "attribut du sujet",
+   [
+    "attribut du sujet",
+    "COD",
+    "épithète"
+   ],
+   "L’<b>attribut du sujet</b> suit un verbe d’état (<i>être, paraitre, sembler, devenir, rester, demeurer, avoir l’air</i>) et donne une caractéristique du sujet. Le <b>COD</b> suit un verbe d’action. L’<b>épithète</b> est placée directement à côté du nom, sans verbe."
+  ],
+  [
+   "Quelle est la fonction du groupe souligné ?<br>Elle est demeurée <u>silencieuse</u>.",
+   "attribut du sujet",
+   [
+    "attribut du sujet",
+    "COD",
+    "épithète"
+   ],
+   "L’<b>attribut du sujet</b> suit un verbe d’état (<i>être, paraitre, sembler, devenir, rester, demeurer, avoir l’air</i>) et donne une caractéristique du sujet. Le <b>COD</b> suit un verbe d’action. L’<b>épithète</b> est placée directement à côté du nom, sans verbe."
+  ],
+  [
+   "Quelle est la fonction du groupe souligné ?<br>Ce film est <u>passionnant</u>.",
+   "attribut du sujet",
+   [
+    "attribut du sujet",
+    "COD",
+    "épithète"
+   ],
+   "L’<b>attribut du sujet</b> suit un verbe d’état (<i>être, paraitre, sembler, devenir, rester, demeurer, avoir l’air</i>) et donne une caractéristique du sujet. Le <b>COD</b> suit un verbe d’action. L’<b>épithète</b> est placée directement à côté du nom, sans verbe."
+  ],
+  [
+   "Quelle est la fonction du groupe souligné ?<br>Il a acheté <u>un vélo neuf</u>.",
+   "COD",
+   [
+    "attribut du sujet",
+    "COD",
+    "épithète"
+   ],
+   "L’<b>attribut du sujet</b> suit un verbe d’état (<i>être, paraitre, sembler, devenir, rester, demeurer, avoir l’air</i>) et donne une caractéristique du sujet. Le <b>COD</b> suit un verbe d’action. L’<b>épithète</b> est placée directement à côté du nom, sans verbe."
   ]
  ],
  "ceint:grammaire-5-marron": [
@@ -76805,6 +77295,132 @@ Object.assign(window.CARTES_FC, {
     "Quoi que"
    ],
    "On peut dire <b><i>quelle que soit la chose que</i></b> : <i>quoi que</i> en deux mots."
+  ],
+  [
+   "<b>……</b> Sami soit fatigué, il continue.",
+   "Quoique",
+   [
+    "Quoique",
+    "Quoi que"
+   ],
+   "On peut remplacer par <b>bien que</b> : on écrit <i>quoique</i> en un mot."
+  ],
+  [
+   "<b>……</b> tu décides, je te soutiendrai.",
+   "Quoi que",
+   [
+    "Quoique",
+    "Quoi que"
+   ],
+   "On peut remplacer par <b>quelle que soit la chose que</b> : on écrit <i>quoi que</i> en deux mots."
+  ],
+  [
+   "Nina a réussi, <b>……</b> son frère ne l’ait pas aidée.",
+   "quoique",
+   [
+    "quoique",
+    "quoi que"
+   ],
+   "On peut remplacer par <b>bien que</b> : on écrit <i>quoique</i> en un mot."
+  ],
+  [
+   "<b>……</b> nous fassions, il se plaint.",
+   "Quoi que",
+   [
+    "Quoique",
+    "Quoi que"
+   ],
+   "On peut remplacer par <b>quelle que soit la chose que</b> : on écrit <i>quoi que</i> en deux mots."
+  ],
+  [
+   "Ils sont venus, <b>……</b> la route soit longue.",
+   "quoique",
+   [
+    "quoique",
+    "quoi que"
+   ],
+   "On peut remplacer par <b>bien que</b> : on écrit <i>quoique</i> en un mot."
+  ],
+  [
+   "<b>……</b> vous pensiez, il a raison.",
+   "Quoi que",
+   [
+    "Quoique",
+    "Quoi que"
+   ],
+   "On peut remplacer par <b>quelle que soit la chose que</b> : on écrit <i>quoi que</i> en deux mots."
+  ],
+  [
+   "<b>……</b> malade, Hugo est venu.",
+   "Quoique",
+   [
+    "Quoique",
+    "Quoi que"
+   ],
+   "On peut remplacer par <b>bien que</b> : on écrit <i>quoique</i> en un mot."
+  ],
+  [
+   "Ne dis rien, <b>……</b> tu voies.",
+   "quoi que",
+   [
+    "quoique",
+    "quoi que"
+   ],
+   "On peut remplacer par <b>quelle que soit la chose que</b> : on écrit <i>quoi que</i> en deux mots."
+  ],
+  [
+   "Le film était bon, <b>……</b> un peu long.",
+   "quoique",
+   [
+    "quoique",
+    "quoi que"
+   ],
+   "On peut remplacer par <b>bien que</b> : on écrit <i>quoique</i> en un mot."
+  ],
+  [
+   "<b>……</b> Léa dise, personne ne l’écoute.",
+   "Quoi que",
+   [
+    "Quoique",
+    "Quoi que"
+   ],
+   "On peut remplacer par <b>quelle que soit la chose que</b> : on écrit <i>quoi que</i> en deux mots."
+  ],
+  [
+   "Yanis accepte, <b>……</b> sa mère hésite encore.",
+   "quoique",
+   [
+    "quoique",
+    "quoi que"
+   ],
+   "On peut remplacer par <b>bien que</b> : on écrit <i>quoique</i> en un mot."
+  ],
+  [
+   "<b>……</b> tu lui proposes, il refuse.",
+   "Quoi que",
+   [
+    "Quoique",
+    "Quoi que"
+   ],
+   "On peut remplacer par <b>quelle que soit la chose que</b> : on écrit <i>quoi que</i> en deux mots."
+  ],
+  [
+   "<b>……</b> jeune, Inès parle trois langues.",
+   "Quoique",
+   [
+    "Quoique",
+    "Quoi que"
+   ],
+   "On peut remplacer par <b>bien que</b> : on écrit <i>quoique</i> en un mot."
+  ],
+  [
+   "<b>……</b> tu entendes, garde le secret.",
+   "Quoi que",
+   [
+    "Quoique",
+    "Quoi que"
+   ],
+   "On peut remplacer par <b>quelle que soit la chose que</b> : on écrit <i>quoi que</i> en deux mots."
   ]
  ],
  "ceint:homophones-3-marron": [
@@ -81928,6 +82544,168 @@ Object.assign(window.CARTES_FC, {
     "où"
    ],
    "On peut dire <b><i>ou bien</i></b> : c’est un choix, <i>ou</i> sans accent."
+  ],
+  [
+   "Tu prends le bus <b>……</b> le métro ?",
+   "ou",
+   [
+    "ou",
+    "où"
+   ],
+   "On peut dire <b>ou bien</b> : c’est <i>ou</i> qui marque le choix, sans accent."
+  ],
+  [
+   "Le village <b>……</b> habite ma tante est petit.",
+   "où",
+   [
+    "ou",
+    "où"
+   ],
+   "On ne peut pas dire <i>ou bien</i> : <b><i>où</i></b> indique le lieu ou le moment, avec accent."
+  ],
+  [
+   "<b>……</b> as-tu rangé ton cahier ?",
+   "Où",
+   [
+    "Où",
+    "Ou"
+   ],
+   "On ne peut pas dire <i>ou bien</i> : <b><i>où</i></b> indique le lieu ou le moment, avec accent."
+  ],
+  [
+   "Rouge <b>……</b> vert, choisis ta couleur.",
+   "ou",
+   [
+    "ou",
+    "où"
+   ],
+   "On peut dire <b>ou bien</b> : c’est <i>ou</i> qui marque le choix, sans accent."
+  ],
+  [
+   "C’est l’heure <b>……</b> tout le monde dort.",
+   "où",
+   [
+    "ou",
+    "où"
+   ],
+   "On ne peut pas dire <i>ou bien</i> : <b><i>où</i></b> indique le lieu ou le moment, avec accent."
+  ],
+  [
+   "Il viendra lundi <b>……</b> mardi.",
+   "ou",
+   [
+    "ou",
+    "où"
+   ],
+   "On peut dire <b>ou bien</b> : c’est <i>ou</i> qui marque le choix, sans accent."
+  ],
+  [
+   "Le stade <b>……</b> nous jouons est neuf.",
+   "où",
+   [
+    "ou",
+    "où"
+   ],
+   "On ne peut pas dire <i>ou bien</i> : <b><i>où</i></b> indique le lieu ou le moment, avec accent."
+  ],
+  [
+   "Veux-tu de l’eau <b>……</b> du jus ?",
+   "ou",
+   [
+    "ou",
+    "où"
+   ],
+   "On peut dire <b>ou bien</b> : c’est <i>ou</i> qui marque le choix, sans accent."
+  ],
+  [
+   "Dis-moi <b>……</b> tu te caches.",
+   "où",
+   [
+    "ou",
+    "où"
+   ],
+   "On ne peut pas dire <i>ou bien</i> : <b><i>où</i></b> indique le lieu ou le moment, avec accent."
+  ],
+  [
+   "Au moment <b>……</b> il est parti, j’étais absent.",
+   "où",
+   [
+    "ou",
+    "où"
+   ],
+   "On ne peut pas dire <i>ou bien</i> : <b><i>où</i></b> indique le lieu ou le moment, avec accent."
+  ],
+  [
+   "Une <b>……</b> deux fois par semaine, il court.",
+   "ou",
+   [
+    "ou",
+    "où"
+   ],
+   "On peut dire <b>ou bien</b> : c’est <i>ou</i> qui marque le choix, sans accent."
+  ],
+  [
+   "Par <b>……</b> passes-tu pour rentrer ?",
+   "où",
+   [
+    "ou",
+    "où"
+   ],
+   "On ne peut pas dire <i>ou bien</i> : <b><i>où</i></b> indique le lieu ou le moment, avec accent."
+  ],
+  [
+   "Tu ris <b>……</b> tu pleures ?",
+   "ou",
+   [
+    "ou",
+    "où"
+   ],
+   "On peut dire <b>ou bien</b> : c’est <i>ou</i> qui marque le choix, sans accent."
+  ],
+  [
+   "La plage <b>……</b> nous allons est loin.",
+   "où",
+   [
+    "ou",
+    "où"
+   ],
+   "On ne peut pas dire <i>ou bien</i> : <b><i>où</i></b> indique le lieu ou le moment, avec accent."
+  ],
+  [
+   "Tôt <b>……</b> tard, il comprendra.",
+   "ou",
+   [
+    "ou",
+    "où"
+   ],
+   "On peut dire <b>ou bien</b> : c’est <i>ou</i> qui marque le choix, sans accent."
+  ],
+  [
+   "C’est la ville <b>……</b> vit Moussa.",
+   "où",
+   [
+    "ou",
+    "où"
+   ],
+   "On ne peut pas dire <i>ou bien</i> : <b><i>où</i></b> indique le lieu ou le moment, avec accent."
+  ],
+  [
+   "Le pays <b>……</b> je suis né est le Maroc.",
+   "où",
+   [
+    "ou",
+    "où"
+   ],
+   "On ne peut pas dire <i>ou bien</i> : <b><i>où</i></b> indique le lieu ou le moment, avec accent."
+  ],
+  [
+   "Ton frère <b>……</b> ta sœur viendra te chercher.",
+   "ou",
+   [
+    "ou",
+    "où"
+   ],
+   "On peut dire <b>ou bien</b> : c’est <i>ou</i> qui marque le choix, sans accent."
   ]
  ],
  "ceint:homophones-6-jaune": [
@@ -84031,6 +84809,123 @@ Object.assign(window.CARTES_FC, {
     "êtes"
    ],
    "<i>ton frère et toi</i> = <b><i>vous</i></b>."
+  ],
+  [
+   "<i>La couleur de ces fleurs ___ . (changer)</i>",
+   "change",
+   [
+    "change",
+    "changent"
+   ],
+   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
+  ],
+  [
+   "<i>C’est nous qui ___ le gâteau. (apporter)</i>",
+   "apportons",
+   [
+    "apportons",
+    "apportent"
+   ],
+   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
+  ],
+  [
+   "<i>C’est vous qui ___ choisi. (avoir)</i>",
+   "avez",
+   [
+    "avez",
+    "ont"
+   ],
+   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
+  ],
+  [
+   "<i>Les clés que mon père ___ sont sur la table. (chercher)</i>",
+   "cherche",
+   [
+    "cherche",
+    "cherchent"
+   ],
+   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
+  ],
+  [
+   "<i>Dans la forêt ___ des loups. (vivre)</i>",
+   "vivent",
+   [
+    "vit",
+    "vivent"
+   ],
+   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
+  ],
+  [
+   "<i>Ma mère et mon oncle ___ au marché. (aller)</i>",
+   "vont",
+   [
+    "va",
+    "vont"
+   ],
+   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
+  ],
+  [
+   "<i>Nous qui ___ ici depuis longtemps, nous savons. (habiter)</i>",
+   "habitons",
+   [
+    "habitons",
+    "habitent"
+   ],
+   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
+  ],
+  [
+   "<i>Le bruit des moteurs ___ les oiseaux. (effrayer)</i>",
+   "effraie",
+   [
+    "effraie",
+    "effraient"
+   ],
+   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
+  ],
+  [
+   "<i>Où ___ tes parents ? (travailler)</i>",
+   "travaillent",
+   [
+    "travaille",
+    "travaillent"
+   ],
+   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
+  ],
+  [
+   "<i>Chacun des joueurs ___ son maillot. (porter)</i>",
+   "porte",
+   [
+    "porte",
+    "portent"
+   ],
+   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
+  ],
+  [
+   "<i>Toi et moi ___ partir. (devoir)</i>",
+   "devons",
+   [
+    "devez",
+    "devons"
+   ],
+   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
+  ],
+  [
+   "<i>Les élèves de la classe de Lucas ___ . (chanter)</i>",
+   "chantent",
+   [
+    "chante",
+    "chantent"
+   ],
+   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
+  ],
+  [
+   "<i>Ces livres, je les ___ . (adorer)</i>",
+   "adore",
+   [
+    "adore",
+    "adorent"
+   ],
+   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
   ]
  ],
  "ceint:orthographe-4-blanche": [
@@ -92037,13 +92932,21 @@ Object.assign(window.CARTES_FC, {
   [
    "Dans quelle phrase <i>aiguille</i> désigne-t-il une partie de l’horloge ?",
    "L’aiguille indique midi.",
-   ["Elle enfile son aiguille.", "L’aiguille indique midi.", "Les aiguilles du pin piquent."],
+   [
+    "Elle enfile son aiguille.",
+    "L’aiguille indique midi.",
+    "Les aiguilles du pin piquent."
+   ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
    "Dans quelle phrase <i>glace</i> désigne-t-il un dessert ?",
    "Il mange une glace au citron.",
-   ["Il se regarde dans la glace.", "Le lac est couvert de glace.", "Il mange une glace au citron."],
+   [
+    "Il se regarde dans la glace.",
+    "Le lac est couvert de glace.",
+    "Il mange une glace au citron."
+   ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
@@ -92457,6 +93360,126 @@ Object.assign(window.CARTES_FC, {
     "un ours"
    ],
    "Ces <b>comparaisons figées</b> associent une qualité à un animal ou à un objet."
+  ],
+  [
+   "<i>Avoir un poil dans la main</i> veut dire :",
+   "être paresseux",
+   [
+    "être paresseux",
+    "être poilu",
+    "avoir mal à la main"
+   ],
+   "Une <b>expression imagée</b> ne se comprend pas mot à mot : il faut chercher son <b>sens figuré</b>."
+  ],
+  [
+   "<i>Poser un lapin</i> veut dire :",
+   "ne pas venir à un rendez-vous",
+   [
+    "ne pas venir à un rendez-vous",
+    "offrir un animal",
+    "faire une blague"
+   ],
+   "Une <b>expression imagée</b> ne se comprend pas mot à mot : il faut chercher son <b>sens figuré</b>."
+  ],
+  [
+   "<i>Être dans la lune</i> veut dire :",
+   "être distrait",
+   [
+    "être distrait",
+    "être astronaute",
+    "dormir dehors"
+   ],
+   "Une <b>expression imagée</b> ne se comprend pas mot à mot : il faut chercher son <b>sens figuré</b>."
+  ],
+  [
+   "<i>Avoir la main verte</i> veut dire :",
+   "savoir faire pousser les plantes",
+   [
+    "savoir faire pousser les plantes",
+    "avoir peint ses mains",
+    "être malade"
+   ],
+   "Une <b>expression imagée</b> ne se comprend pas mot à mot : il faut chercher son <b>sens figuré</b>."
+  ],
+  [
+   "<i>Tomber dans les pommes</i> veut dire :",
+   "s’évanouir",
+   [
+    "s’évanouir",
+    "glisser sur un fruit",
+    "cueillir des pommes"
+   ],
+   "Une <b>expression imagée</b> ne se comprend pas mot à mot : il faut chercher son <b>sens figuré</b>."
+  ],
+  [
+   "<i>Mettre les pieds dans le plat</i> veut dire :",
+   "être maladroit dans ses paroles",
+   [
+    "être maladroit dans ses paroles",
+    "renverser son assiette",
+    "faire la cuisine"
+   ],
+   "Une <b>expression imagée</b> ne se comprend pas mot à mot : il faut chercher son <b>sens figuré</b>."
+  ],
+  [
+   "<i>Avoir le cœur sur la main</i> veut dire :",
+   "être généreux",
+   [
+    "être généreux",
+    "être malade",
+    "être amoureux"
+   ],
+   "Une <b>expression imagée</b> ne se comprend pas mot à mot : il faut chercher son <b>sens figuré</b>."
+  ],
+  [
+   "<i>Prendre ses jambes à son cou</i> veut dire :",
+   "s’enfuir en courant",
+   [
+    "s’enfuir en courant",
+    "faire de la gymnastique",
+    "se blesser"
+   ],
+   "Une <b>expression imagée</b> ne se comprend pas mot à mot : il faut chercher son <b>sens figuré</b>."
+  ],
+  [
+   "<i>Casser les pieds</i> veut dire :",
+   "ennuyer, agacer",
+   [
+    "ennuyer, agacer",
+    "blesser quelqu’un",
+    "danser mal"
+   ],
+   "Une <b>expression imagée</b> ne se comprend pas mot à mot : il faut chercher son <b>sens figuré</b>."
+  ],
+  [
+   "<i>Avoir une mémoire d’éléphant</i> veut dire :",
+   "se souvenir de tout",
+   [
+    "se souvenir de tout",
+    "être très lourd",
+    "avoir de grandes oreilles"
+   ],
+   "Une <b>expression imagée</b> ne se comprend pas mot à mot : il faut chercher son <b>sens figuré</b>."
+  ],
+  [
+   "<i>Avoir les dents longues</i> veut dire :",
+   "être très ambitieux",
+   [
+    "être très ambitieux",
+    "avoir besoin d’un dentiste",
+    "sourire tout le temps"
+   ],
+   "Une <b>expression imagée</b> ne se comprend pas mot à mot : il faut chercher son <b>sens figuré</b>."
+  ],
+  [
+   "<i>Avoir la tête dure</i> veut dire :",
+   "être têtu",
+   [
+    "être têtu",
+    "avoir mal à la tête",
+    "être intelligent"
+   ],
+   "Une <b>expression imagée</b> ne se comprend pas mot à mot : il faut chercher son <b>sens figuré</b>."
   ]
  ],
  "ceint:vocabulaire-5-orange": [
@@ -92849,6 +93872,146 @@ Object.assign(window.CARTES_FC, {
     "irruption"
    ],
    "<i>faire irruption</i> = entrer brutalement."
+  ],
+  [
+   "Quel mot convient ? Attention aux paronymes.<br>Le médecin a fait une <u>…</u> sur la vaccination.",
+   "conférence",
+   [
+    "conférence",
+    "confidence",
+    "convergence"
+   ],
+   "Les <b>paronymes</b> se ressemblent mais n’ont pas le même sens. <i>Conférence</i> : discours devant un public ; <i>confidence</i> : secret confié."
+  ],
+  [
+   "Quel mot convient ? Attention aux paronymes.<br>Il m’a fait une <u>…</u> : il a peur du noir.",
+   "confidence",
+   [
+    "conférence",
+    "confidence",
+    "coïncidence"
+   ],
+   "Les <b>paronymes</b> se ressemblent mais n’ont pas le même sens. <i>Confidence</i> : secret confié à quelqu’un ; <i>conférence</i> : exposé public."
+  ],
+  [
+   "Quel mot convient ? Attention aux paronymes.<br>C’est une savante <u>…</u>, respectée dans le monde entier.",
+   "éminente",
+   [
+    "éminente",
+    "imminente",
+    "immanente"
+   ],
+   "Les <b>paronymes</b> se ressemblent mais n’ont pas le même sens. <i>Éminent</i> : remarquable, supérieur ; <i>imminent</i> : qui va arriver très bientôt."
+  ],
+  [
+   "Quel mot convient ? Attention aux paronymes.<br>L’orage est <u>…</u> : rentrons vite.",
+   "imminent",
+   [
+    "éminent",
+    "imminent",
+    "émigrant"
+   ],
+   "Les <b>paronymes</b> se ressemblent mais n’ont pas le même sens. <i>Imminent</i> : qui va se produire très bientôt ; <i>éminent</i> : remarquable."
+  ],
+  [
+   "Quel mot convient ? Attention aux paronymes.<br>Pendant la famine, sa famille a dû <u>…</u> d’Irlande.",
+   "émigrer",
+   [
+    "émigrer",
+    "immigrer",
+    "imiter"
+   ],
+   "Les <b>paronymes</b> se ressemblent mais n’ont pas le même sens. <i>Émigrer</i> : quitter son pays (on émigre <b>de</b> ou <b>vers</b>) ; <i>immigrer</i> : arriver dans un pays (on immigre <b>en</b> France)."
+  ],
+  [
+   "Quel mot convient ? Attention aux paronymes.<br>Le directeur a <u>…</u> une sanction à l’élève.",
+   "infligé",
+   [
+    "infligé",
+    "affligé",
+    "influé"
+   ],
+   "Les <b>paronymes</b> se ressemblent mais n’ont pas le même sens. <i>Infliger</i> : imposer une peine ; <i>affliger</i> : rendre triste."
+  ],
+  [
+   "Quel mot convient ? Attention aux paronymes.<br>Cette triste nouvelle m’a <u>…</u> .",
+   "affligé",
+   [
+    "infligé",
+    "affligé",
+    "affilé"
+   ],
+   "Les <b>paronymes</b> se ressemblent mais n’ont pas le même sens. <i>Affliger</i> : causer une grande peine ; <i>infliger</i> : imposer une punition."
+  ],
+  [
+   "Quel mot convient ? Attention aux paronymes.<br>Le témoin a fait une <u>…</u> à la police.",
+   "déposition",
+   [
+    "déposition",
+    "disposition",
+    "décomposition"
+   ],
+   "Les <b>paronymes</b> se ressemblent mais n’ont pas le même sens. <i>Déposition</i> : déclaration d’un témoin ; <i>disposition</i> : arrangement, ou fait d’être à la disposition de quelqu’un."
+  ],
+  [
+   "Quel mot convient ? Attention aux paronymes.<br>Je suis à ta <u>…</u> si tu as besoin d’aide.",
+   "disposition",
+   [
+    "déposition",
+    "disposition",
+    "proposition"
+   ],
+   "Les <b>paronymes</b> se ressemblent mais n’ont pas le même sens. <i>Être à la disposition</i> de quelqu’un : être prêt à l’aider ; <i>déposition</i> : déclaration d’un témoin."
+  ],
+  [
+   "Quelle relation unit les deux mots soulignés ?<br>Le <u>vers</u> du poème rime avec le suivant. Le <u>ver</u> de terre creuse le sol.",
+   "Homonymes",
+   [
+    "Homonymes",
+    "Paronymes",
+    "Synonymes"
+   ],
+   "Les <b>homonymes</b> se prononcent de la même façon mais ont des sens différents ; les <b>paronymes</b> se ressemblent sans être identiques ; les <b>synonymes</b> ont un sens proche."
+  ],
+  [
+   "Quelle relation unit les deux mots soulignés ?<br>Le <u>son</u> du violon est doux. Le <u>son</u> du blé nourrit les lapins.",
+   "Homonymes",
+   [
+    "Homonymes",
+    "Paronymes",
+    "Synonymes"
+   ],
+   "Les <b>homonymes</b> se prononcent de la même façon mais ont des sens différents ; les <b>paronymes</b> se ressemblent sans être identiques ; les <b>synonymes</b> ont un sens proche."
+  ],
+  [
+   "Quelle relation unit les deux mots soulignés ?<br>Le roi vit dans un <u>palais</u>. Je me suis brulé le <u>palais</u>.",
+   "Homonymes",
+   [
+    "Homonymes",
+    "Paronymes",
+    "Synonymes"
+   ],
+   "Les <b>homonymes</b> se prononcent de la même façon mais ont des sens différents ; les <b>paronymes</b> se ressemblent sans être identiques ; les <b>synonymes</b> ont un sens proche."
+  ],
+  [
+   "Quelle relation unit les deux mots soulignés ?<br><u>Collision</u> et <u>collusion</u> se ressemblent mais n’ont pas le même sens.",
+   "Paronymes",
+   [
+    "Homonymes",
+    "Paronymes",
+    "Synonymes"
+   ],
+   "Les <b>homonymes</b> se prononcent de la même façon mais ont des sens différents ; les <b>paronymes</b> se ressemblent sans être identiques ; les <b>synonymes</b> ont un sens proche."
+  ],
+  [
+   "Quelle relation unit les deux mots soulignés ?<br><u>Gai</u> et <u>joyeux</u> ont presque le même sens.",
+   "Synonymes",
+   [
+    "Homonymes",
+    "Paronymes",
+    "Synonymes"
+   ],
+   "Les <b>homonymes</b> se prononcent de la même façon mais ont des sens différents ; les <b>paronymes</b> se ressemblent sans être identiques ; les <b>synonymes</b> ont un sens proche."
   ]
  ],
  "ceint:vocabulaire-6-blanche": [
