@@ -284,7 +284,7 @@ function typerLabo(array $l): array {
     $p = is_array($l['parcours']) ? objA($l['parcours']) : [];
     if (array_key_exists('prog', $p)) $p['prog'] = typerCarte($p['prog'], fn($s) => typer($s, ['score', 'total'], ['date', 'serie', 'defi'], ['done']));
     foreach (['diag', 'sortie'] as $k) if (array_key_exists($k, $p)) $p[$k] = typerCarte($p[$k], function ($s) { $s = typer($s, ['score', 'total', 'ok', 'n'], ['date']);
-      if (isset($s['ver'])) $s['ver'] = is_array($s['ver']) ? array_map(fn($v) => $v ? 1 : 0, array_values($s['ver'])) : []; return $s; });
+      if (isset($s['ver'])) $s['ver'] = is_array($s['ver']) ? array_map(fn($v) => max(0, min(20, (int)$v)), array_values($s['ver'])) : []; return $s; });
     if (array_key_exists('err', $p)) $p['err'] = typerCarte($p['err'], fn($s) => typer($s, ['n'], ['d', 'ex']));
     if (array_key_exists('textes', $p)) $p['textes'] = typerCarte($p['textes'], function ($s) { $s = typer($s, ['ia'], ['t', 'q', 'd', 'ts']); if (isset($s['c'])) { $s['c'] = array_values(array_unique(array_filter(array_map('intval', is_array($s['c']) ? array_slice($s['c'], 0, 20) : []), fn($i) => $i >= 0 && $i < 20))); } return $s; });
     foreach (['chrono', 'temps'] as $k) if (array_key_exists($k, $p)) $p[$k] = typerNombres($p[$k]);
@@ -293,7 +293,7 @@ function typerLabo(array $l): array {
     if (array_key_exists('encours', $p)) $p['encours'] = typerCarte($p['encours'], function ($e) { /* progression en cours (07/12/2026) */
       $e = typer($e, ['ts', 'fin']);
       if (isset($e['r'])) $e['r'] = is_array($e['r']) ? array_map(fn($v) => is_string($v) ? sur($v) : null, array_values($e['r'])) : [];
-      if (isset($e['ver'])) $e['ver'] = is_array($e['ver']) ? array_map(fn($v) => $v ? 1 : 0, array_values($e['ver'])) : []; /* versions des questions du diagnostic */
+      if (isset($e['ver'])) $e['ver'] = is_array($e['ver']) ? array_map(fn($v) => max(0, min(20, (int)$v)), array_values($e['ver'])) : []; /* versions des questions du diagnostic */
       foreach (['s', 'a'] as $q) if (isset($e[$q])) { $m = [];
         foreach (objA(is_array($e[$q]) ? $e[$q] : []) as $t => $v) { if (!cleSure($t) || !is_array($v)) continue;
           if ($q === 's') { $x = []; foreach (objA($v) as $k => $b) if (cleSure($k) && is_bool($b)) $x[$k] = $b; $m[$t] = $x ?: new stdClass(); }
@@ -912,7 +912,7 @@ function prof(string $action, array $body): void {
       foreach (explode("\n", $txt) as $l) {
         $v = json_decode($l, true); if (!is_array($v) || !is_string($v['ts'] ?? null) || strcmp($v['ts'], $depuis) <= 0 || !empty($v['import'])) continue;
         $ty = $v['t'] ?? '';
-        if ($ty === 'etape' && empty($v['done']) && !preg_match('/:[cd]$/', (string) ($v['id'] ?? ''))) continue;
+        if ($ty === 'etape' && empty($v['done']) && !preg_match('/:[cd][23]?$/', (string) ($v['id'] ?? ''))) continue;
         if ($ty === 'ceinture' && ($v['etat'] ?? '') !== 'reussie') continue;
         if (!in_array($ty, ['serie', 'test', 'ceinture', 'etape', 'diagnostic', 'explique', 'exercice', 'lecon', 'bilan'], true)) continue;
         $out[] = ['cl' => $cl, 'el' => $el, 'classe' => $noms[$cl][$el][0], 'prenom' => $noms[$cl][$el][1], 'ev' => $v];
@@ -1252,8 +1252,8 @@ function badgesParcours(array $P): array {
     foreach ($passes as $y) if ($y['k'] === 'd' && $y['pid'] === $x['pid'] && $y['pct'] !== null && $y['d'] <= $x['d']) { if ($x['pct'] !== null && $x['pct'] - $y['pct'] >= .2 - 1e-9) $pose('lp-progres', $x['d']); break; }
   }
   $fin = []; $cons = []; $parP = [];
-  foreach ($prog as $k => $x) { $x = objA($x); if (!preg_match('/^([^:]+):(.+?)(?::([cd]))?$/', (string) $k, $m) || !($d = dateFrMidi($x['date'] ?? ''))) continue;
-    $c = $m[3] ?? '';
+  foreach ($prog as $k => $x) { $x = objA($x); if (!preg_match('/^([^:]+):(.+?)(?::([cd][23]?))?$/', (string) $k, $m) || !($d = dateFrMidi($x['date'] ?? ''))) continue;
+    $c = substr($m[3] ?? '', 0, 1);
     if ($c === '' && !empty($x['done'])) { $fin[] = $d; $parP[$m[1]][] = [$m[2], $d]; }
     elseif ($c === 'c' && +($x['total'] ?? 0)) $cons[] = $d;
     elseif ($c === 'd' && +($x['total'] ?? 0) && +($x['score'] ?? 0) / +$x['total'] >= .8) $pose('lp-defi', $d); }

@@ -393,6 +393,400 @@ const HOMOPHONES = `
 `;
 
 ;
+/* Fiches de grammaire de l'Aide (Augustin, 23/12/2026) : ses fiches « 2_Fiches Grammaire » relues, clarifiées, harmonisées,
+   avec une version par niveau (niveaux des notions : referentiel/notions.txt ; terminologie : guide Éduscol).
+   Mise en page et impression : fiches.js. Une fiche = { id, t, dom, niv, nt (notions), b (blocs) }.
+   Un bloc = [niveaux ('' = tous), type, …] ; types : def (à retenir), p, h (intertitre), ex (exemples), tests (je teste),
+   tab (tableau), an (phrase analysée), cartes, arbre, att (attention), astuce, v (je vérifie).
+   Écriture : _exemple_ ; *mot clé* (en relief) ; {mot} = mot à écrire dans la version « à compléter » ; ^e^ = exposant. */
+window.FICHES = [
+/* ---------- LE VERBE ---------- */
+{ id: 'verbe-conjugue', t: 'Reconnaitre un verbe conjugué', dom: 'verbe', niv: '6543', nt: ['P01'], b: [
+  ['6', 'def', 'Un *verbe conjugué* change de forme selon {la personne} et {le temps}.'],
+  ['5', 'def', 'Un *verbe conjugué* change de forme selon {la personne}, {le temps} et {le mode}.'],
+  ['43', 'def', 'Un *verbe conjugué* change de forme selon {la personne}, {le temps}, {le mode} et {la voix}.'],
+  ['6', 'tab', ['Ce qui change', 'Exemple'], [['la personne', '_je *mange* → tu *manges*_'], ['le temps', '_il *mange* → il *mangeait*_']]],
+  ['5', 'tab', ['Ce qui change', 'Exemple'], [['la personne', '_je *mange* → tu *manges*_'], ['le temps', '_il *mange* → il *mangeait*_'], ['le mode', '_je *viens* → il faut que je *vienne*_']]],
+  ['43', 'tab', ['Ce qui change', 'Exemple'], [['la personne', '_je *mange* → tu *manges*_'], ['le temps', '_il *mange* → il *mangeait*_'], ['le mode', '_je *viens* → il faut que je *vienne*_'], ['la voix', '_ils *mangent* → ils *sont mangés*_']]],
+  ['', 'tests', [['Je change le temps.', '_Je prends le train._', '_Hier, je {prenais} le train._', 'Le mot qui change est le verbe conjugué.'], ['J’encadre par *ne… pas*.', '_Je prends le train._', '_Je {ne} prends {pas} le train._', 'Le mot encadré est le verbe conjugué.']]],
+  ['', 'h', 'Les cas difficiles'],
+  ['', 'p', 'À un *temps composé*, le verbe conjugué est en deux mots. *Ne… pas* encadre seulement l’auxiliaire.'],
+  ['', 'ex', ['_Il *a mangé*. → Il n’*a* pas *mangé*._']],
+  ['6', 'p', 'Quand deux verbes se suivent, seul le {premier} est conjugué. Le second est à l’infinitif.'],
+  ['6', 'ex', ['_Je *veux* partir. → Je ne *veux* pas partir._']],
+  ['543', 'p', 'Un *verbe pronominal* se conjugue avec un pronom (_me, te, se, nous, vous_). *Ne… pas* encadre aussi ce pronom.'],
+  ['543', 'ex', ['_Elle *se lève* tôt. → Elle ne *se lève* pas tôt._']],
+  ['5', 'att', 'L’infinitif n’est pas conjugué. Devant un infinitif, _ne_ et _pas_ restent ensemble : _Je préfère *ne pas* sortir._'],
+  ['43', 'att', 'L’infinitif, le participe et le gérondif ne sont pas conjugués : ils ne changent pas avec la personne. _En *marchant*, il pense à *partir*._ → Le seul verbe conjugué est _pense_.'],
+  ['6', 'v', 'Quel est le verbe conjugué ?', [['_Mon frère joue au ballon._', '_joue_ (ne joue pas)'], ['_Les élèves ont fini._', '_ont fini_ (n’ont pas fini)'], ['_Nous voulons nager._', '_voulons_ (ne voulons pas)'], ['_Demain, tu viendras seul._', '_viendras_ (ne viendras pas)']]],
+  ['5', 'v', 'Quel est le verbe conjugué ?', [['_Lina se trompe rarement._', '_se trompe_ (verbe pronominal)'], ['_Le chevalier avait perdu son épée._', '_avait perdu_ (temps composé)'], ['_Tu dois rendre ce livre._', '_dois_ (_rendre_ est à l’infinitif)'], ['_Il faut que nous partions._', 'deux verbes conjugués : _faut_ et _partions_']]],
+  ['43', 'v', 'Quels sont les verbes conjugués ?', [['_En rentrant, elle a croisé son voisin._', '_a croisé_ (_rentrant_ est un gérondif)'], ['_La porte fut ouverte par le gardien._', '_fut ouverte_ (voix passive)'], ['_Ils espèrent gagner le match._', '_espèrent_ (_gagner_ est à l’infinitif)'], ['_Je crois qu’il s’est endormi._', '_crois_ et _s’est endormi_']]]
+] },
+{ id: 'carte-verbe', t: 'La carte d’identité du verbe', dom: 'verbe', niv: '6543', nt: ['V01', 'V21', 'V14'], b: [
+  ['', 'def', 'Le *verbe* exprime {une action} (_courir, dire_) ou {un état} (_être, sembler_). C’est le seul mot qui {se conjugue}.'],
+  ['6', 'cartes', [
+    ['La personne et le nombre', 'Le {sujet} commande la terminaison du verbe.', '_je chante, tu chantes, ils chantent_'],
+    ['Le temps', 'Temps *simple* : le verbe est en {un seul mot}.<br>Temps *composé* : {un auxiliaire} + {un participe passé}.', '_je mange_ · _j’ai mangé_'],
+    ['L’infinitif', 'C’est le {nom} du verbe, celui du dictionnaire.', '_nous allons → aller_'],
+    ['Le groupe', '1^er^ groupe : verbes en *-er*, sauf _aller_.<br>2^e^ groupe : verbes en *-ir* qui font *-issons* avec _nous_.<br>3^e^ groupe : {tous les autres}.', '_chanter_ · _finir, nous finissons_ · _venir, prendre_']]],
+  ['5', 'cartes', [
+    ['La personne et le nombre', 'Le {sujet} commande la terminaison du verbe.', '_je chante, tu chantes, ils chantent_'],
+    ['Le temps', 'Temps *simple* : le verbe est en {un seul mot}.<br>Temps *composé* : {un auxiliaire} + {un participe passé}.', '_je mange_ · _j’ai mangé_'],
+    ['Le mode', '*Indicatif* : le fait est présenté comme réel.<br>*Subjonctif* : après _il faut que_.<br>*Impératif* : un ordre, un conseil.', '_tu viens_ · _que tu viennes_ · _viens_'],
+    ['La voix', 'Voix *active* : le sujet {fait} l’action.<br>Voix *passive* : le sujet {subit} l’action.', '_Le chat *mange* la souris._ · _La souris *est mangée* par le chat._'],
+    ['Le groupe', '1^er^ groupe : verbes en *-er*, sauf _aller_.<br>2^e^ groupe : verbes en *-ir* qui font *-issons* avec _nous_.<br>3^e^ groupe : {tous les autres}.', '_chanter_ · _finir_ · _venir, prendre_'],
+    ['L’infinitif', 'C’est le {nom} du verbe, celui du dictionnaire.', '_nous allons → aller_']]],
+  ['43', 'cartes', [
+    ['La personne et le nombre', 'Le {sujet} commande la terminaison du verbe.', '_je chante, tu chantes, ils chantent_'],
+    ['Le temps', 'Temps *simple* : le verbe est en {un seul mot}.<br>Temps *composé* : {un auxiliaire} + {un participe passé}.', '_je mange_ · _j’ai mangé_'],
+    ['Les modes personnels', '*Indicatif*, *subjonctif*, *impératif* : le verbe change avec {la personne}.', '_tu fais_ · _que tu fasses_ · _fais_'],
+    ['Les modes impersonnels', '*Infinitif*, *participe*, *gérondif* : le verbe {ne change pas} avec la personne.', '_faire_ · _faisant, fait_ · _en faisant_'],
+    ['La voix', 'Voix *active* : le sujet {fait} l’action.<br>Voix *passive* : le sujet {subit} l’action.', '_Le chat *mange* la souris._ · _La souris *est mangée* par le chat._'],
+    ['Le groupe', '1^er^ groupe : verbes en *-er*, sauf _aller_.<br>2^e^ groupe : verbes en *-ir*, participe présent en *-issant*.<br>3^e^ groupe : {tous les autres}.', '_chanter_ · _finir, finissant_ · _tenir, tenant_']]],
+  ['543', 'p', 'Le *conditionnel* (_tu ferais_) est aujourd’hui rangé parmi les temps de l’indicatif. Certains livres en font encore un mode à part.'],
+  ['', 'h', 'Deux sortes de verbes'],
+  ['', 'tab', ['Verbes d’action', 'Verbes attributifs (ou verbes d’état)'], [['Le sujet fait ou subit une action : _manger, courir, écrire, recevoir_', 'Ils relient le sujet à son *attribut* : _être, devenir, sembler, paraitre, rester, demeurer, avoir l’air_']]],
+  ['6', 'att', '_Partir_ se termine par *-ir*, mais on dit _nous partons_ et non _nous partissons_ : il est du {3^e^ groupe}.'],
+  ['543', 'att', 'Pour distinguer le 2^e^ et le 3^e^ groupe, je conjugue avec _nous_ : _nous fin*issons*_ (2^e^ groupe), _nous ten*ons*_ (3^e^ groupe).'],
+  ['6', 'v', 'Donne l’infinitif et le groupe.', [['_nous choisissons_', '_choisir_, 2^e^ groupe'], ['_tu manges_', '_manger_, 1^er^ groupe'], ['_ils vont_', '_aller_, 3^e^ groupe'], ['_je dors_', '_dormir_, 3^e^ groupe (_nous dormons_)']]],
+  ['5', 'v', 'Donne la personne, le temps et le mode.', [['_nous chanterons_', '1^re^ personne du pluriel, futur, indicatif'], ['_que je sois_', '1^re^ personne du singulier, présent, subjonctif'], ['_il a compris_', '3^e^ personne du singulier, passé composé, indicatif'], ['_prenez_ (sans sujet)', '2^e^ personne du pluriel, présent, impératif']]],
+  ['43', 'v', 'Donne la carte d’identité complète du verbe en relief.', [['_Les murs *ont été repeints* par les élèves._', '_repeindre_, 3^e^ groupe, passé composé de l’indicatif, 3^e^ personne du pluriel, voix passive'], ['_Il faut que tu *saches* ta leçon._', '_savoir_, 3^e^ groupe, présent du subjonctif, 2^e^ personne du singulier, voix active'], ['_Il *avait grandi*._', '_grandir_, 2^e^ groupe, plus-que-parfait de l’indicatif, 3^e^ personne du singulier, voix active'], ['_Elle sort *en courant*._', '_courir_, 3^e^ groupe, gérondif (mode impersonnel)']]]
+] },
+{ id: 'temps-recit-formation', t: 'Former les temps du récit au passé', dom: 'verbe', niv: '6543', nt: ['V03', 'V05', 'V07'], b: [
+  ['', 'h', 'L’imparfait'],
+  ['', 'def', 'Radical du *présent* avec {nous} + *-ais, -ais, -ait, -ions, -iez, -aient*.'],
+  ['', 'tab', ['Présent avec nous', 'Radical', 'Imparfait'], [['_nous finissons_', '{finiss-}', '_je finiss*ais*_'], ['_nous voulons_', '{voul-}', '_tu voul*ais*_'], ['_nous voyons_', '{voy-}', '_nous voy*ions*_'], ['_nous rions_', '{ri-}', '_vous ri*iez*_'], ['_nous allons_', '{all-}', '_ils all*aient*_']]],
+  ['', 'att', 'Une seule exception : _être_. _Nous sommes_, mais _j’*étais*_. Pense aussi à garder le _e_ et la cédille devant _a_ : _il mang*ea*it_, _il lan*ça*it_.'],
+  ['', 'h', 'Le passé simple'],
+  ['6', 'p', 'On le trouve à l’écrit, dans les récits, surtout à la *3^e^ personne*.'],
+  ['6', 'tab', ['Voyelle', 'Verbes', 'il, elle', 'ils, elles'], [['*a*', 'tous les verbes en *-er*, même _aller_', '_il chant*a*, elle all*a*_', '_ils chant*èrent*, elles all*èrent*_'], ['*i*', '2^e^ groupe ; _voir, prendre, dire, faire…_', '_il fin*it*, elle v*it*_', '_ils fin*irent*, elles v*irent*_'], ['*u*', '_être, avoir, vouloir, pouvoir, courir…_', '_il f*ut*, elle e*ut*_', '_ils f*urent*, elles e*urent*_'], ['*in*', '_venir, tenir_ et leurs composés', '_il v*int*_', '_ils v*inrent*_']]],
+  ['543', 'p', 'On le trouve surtout à l’écrit, dans les récits. Il existe {quatre} séries de terminaisons, reconnaissables à leur voyelle.'],
+  ['543', 'tab', ['', 'a', 'i', 'u', 'in'], [['Verbes', '*-er*, même _aller_', '2^e^ groupe ; _voir, prendre, dire, faire, écrire…_', '_être, avoir, vouloir, pouvoir, devoir, vivre…_', '_venir, tenir_ et leurs composés'], ['je', '_chant*ai*_', '_fin*is*_', '_voul*us*_', '_v*ins*_'], ['tu', '_chant*as*_', '_fin*is*_', '_voul*us*_', '_v*ins*_'], ['il, elle', '_chant*a*_', '_fin*it*_', '_voul*ut*_', '_v*int*_'], ['nous', '_chant*âmes*_', '_fin*îmes*_', '_voul*ûmes*_', '_v*înmes*_'], ['vous', '_chant*âtes*_', '_fin*îtes*_', '_voul*ûtes*_', '_v*întes*_'], ['ils, elles', '_chant*èrent*_', '_fin*irent*_', '_voul*urent*_', '_v*inrent*_']]],
+  ['6', 'astuce', 'Avec _il_ ou _elle_, les verbes en *-er* n’ont pas de _t_ : _il chanta_. Tous les autres verbes en ont un : _il fini*t*_, _il vi*t*_, _il couru*t*_.'],
+  ['543', 'att', 'Pour les verbes comme _finir_, le présent et le passé simple se ressemblent au singulier. Le contexte permet de choisir : _Aujourd’hui, je *finis* tôt_ (présent) ; _ce jour-là, je *finis* avant la nuit_ (passé simple).'],
+  ['543', 'att', '_Je chant*ai*_ (passé simple) ou _je chant*ais*_ (imparfait) ? Je remplace par _il_ : _il chanta_ → *-ai* ; _il chantait_ → *-ais*.'],
+  ['43', 'h', 'Les temps composés du récit'],
+  ['4', 'tab', ['Temps', 'Formation', 'Exemple'], [['Plus-que-parfait', 'auxiliaire à l’{imparfait} + participe passé', '_il *avait fini*, elle *était venue*_'], ['Passé antérieur', 'auxiliaire au {passé simple} + participe passé', '_quand il *eut fini*, il sortit_']]],
+  ['3', 'tab', ['Temps', 'Formation', 'Emploi', 'Exemple'], [['Plus-que-parfait', 'auxiliaire à l’{imparfait} + participe passé', 'action accomplie avant une autre action du passé', '_Il *avait fini* quand je suis entré._'], ['Passé antérieur', 'auxiliaire au {passé simple} + participe passé', 'action accomplie juste avant un verbe au passé simple', '_Dès qu’il *eut fini*, il sortit._']]],
+  ['6', 'v', 'Mets le verbe au temps demandé.', [['_manger_, imparfait, il', '_il mangeait_'], ['_prendre_, passé simple, elle', '_elle prit_'], ['_être_, imparfait, nous', '_nous étions_'], ['_arriver_, passé simple, ils', '_ils arrivèrent_']]],
+  ['5', 'v', 'Mets le verbe au temps demandé.', [['_courir_, passé simple, il', '_il courut_'], ['_revenir_, passé simple, elles', '_elles revinrent_'], ['_étudier_, imparfait, nous', '_nous étudiions_'], ['_lancer_, passé simple, je', '_je lançai_']]],
+  ['43', 'v', 'Mets le verbe au temps demandé.', [['_apercevoir_, passé simple, il', '_il aperçut_'], ['_partir_, plus-que-parfait, elles', '_elles étaient parties_'], ['_faire_, passé simple, nous', '_nous fîmes_'], ['_achever_, passé antérieur, il', '_il eut achevé_']]]
+] },
+{ id: 'temps-recit-valeurs', t: 'Choisir entre imparfait et passé simple', dom: 'verbe', niv: '543', nt: ['V17', 'V15'], b: [
+  ['', 'def', 'Dans un récit au passé, le *passé simple* fait {avancer l’histoire} (premier plan). L’*imparfait* plante {le décor} (arrière-plan).'],
+  ['', 'p', 'La *valeur* d’un temps, c’est la raison pour laquelle on l’emploie.'],
+  ['', 'tab', ['Temps', 'Valeur', 'Exemple'], [['Passé simple', 'action de *premier plan*, avec un début et une fin', '_Renart *décida* de partir chercher à manger._'], ['Imparfait', '*description*', '_Renart était chez lui, le ventre creux._'], ['Imparfait', '*habitude*, action répétée', '_Chaque année, c’était la même inquiétude._'], ['Imparfait', 'action *en cours*, dont on ne voit ni le début ni la fin', '_L’été finissait et l’hiver commençait à se faire sentir._']]],
+  ['5', 'tests', [['J’ajoute *soudain*.', '_Il entendit un cri._', '_{Soudain}, il entendit un cri._', 'Possible : passé simple.'], ['J’ajoute *pendant ce temps*, *d’habitude*.', '_La neige tombait._', '_{Pendant ce temps}, la neige tombait._', 'Possible : imparfait.']]],
+  ['43', 'tests', [['Je me demande : *et ensuite ?*', '_Il ouvrit la porte, entra et s’assit._', 'Les actions *se suivent*.', 'Passé simple.'], ['Je me demande : *que se passait-il à ce moment-là ?*', '_Il lisait quand on frappa._', '_Lisait_ est *en cours* quand _frappa_ arrive.', 'Imparfait pour le décor, passé simple pour l’évènement.']]],
+  ['43', 'h', 'Un même verbe, deux regards'],
+  ['43', 'ex', ['_Quand je sortis, il *pleuvait*._ → La pluie avait déjà commencé.', '_Quand je sortis, il *plut*._ → La pluie a commencé à ce moment-là.']],
+  ['3', 'p', 'Le passé simple présente l’action comme *bornée* (vue en entier) ; l’imparfait la présente comme *non bornée* (vue de l’intérieur). La durée réelle ne compte pas : _Il *régna* quarante ans._'],
+  ['54', 'att', 'Une action longue peut être au passé simple si on la voit en entier : _Il *régna* quarante ans._ Ce n’est donc pas la durée qui permet de choisir.'],
+  ['3', 'att', 'L’imparfait peut aussi suivre _si_ pour exprimer une hypothèse : _*Si* j’*avais* le temps, je viendrais._ Il ne situe plus l’action dans le passé.'],
+  ['5', 'v', 'Imparfait ou passé simple ?', [['_La forêt (être) sombre._', '_était_ : description'], ['_Tout à coup, un loup (surgir)._', '_surgit_ : évènement de premier plan'], ['_Tous les soirs, le roi (compter) son or._', '_comptait_ : habitude'], ['_Le chevalier (saisir) son épée et (frapper)._', '_saisit, frappa_ : actions qui se suivent']]],
+  ['43', 'v', 'Donne le temps et sa valeur.', [['_Elle *marchait* quand l’orage *éclata*._', '_marchait_ : imparfait, action en cours ; _éclata_ : passé simple, premier plan'], ['_Le dimanche, nous *allions* à la mer._', 'imparfait, habitude'], ['_La maison *avait* des volets bleus._', 'imparfait, description'], ['_Il *vécut* cent ans._', 'passé simple : la vie est vue en entier']]]
+] },
+{ id: 'participe-passe', t: 'Trouver la fin d’un participe passé', dom: 'verbe', niv: '6543', nt: ['V06', 'G14'], b: [
+  ['', 'def', 'Le *participe passé* s’emploie avec {un auxiliaire} (_être_ ou _avoir_) pour former les temps composés.'],
+  ['', 'tab', ['Groupe', 'Fin au masculin', 'Exemples'], [['1^er^ groupe', '{*-é*}', '_manger → mang*é*_'], ['2^e^ groupe', '{*-i*}', '_grandir → grand*i*_'], ['3^e^ groupe', '{*-i, -u, -s, -t*}', '_dormir → dorm*i*, battre → batt*u*, mettre → mi*s*, écrire → écri*t*_']]],
+  ['', 'tests', [['J’emploie le passé composé.', '_Je combats un dragon._', '_Hier, j’ai {combattu} un dragon._', 'J’entends le participe passé.'], ['Je mets au *féminin*.', '_il est assi…_', '_elle est {assise}_', 'J’entends la lettre muette : _assi*s*_.']]],
+  ['', 'ex', ['_plaint*e* → plain*t*_', '_mis*e* → mi*s*_', '_cuit*e* → cui*t*_', '_fini*e* → fin*i* (pas de lettre muette)_']],
+  ['65', 'h', 'À connaitre par cœur'],
+  ['65', 'tab', ['Infinitif', 'Participe passé', 'Infinitif', 'Participe passé'], [['_être_', '_{été}_', '_avoir_', '_{eu}_'], ['_faire_', '_{fait}_', '_prendre_', '_{pris}_'], ['_voir_', '_{vu}_', '_venir_', '_{venu}_'], ['_pouvoir_', '_{pu}_', '_ouvrir_', '_{ouvert}_']]],
+  ['43', 'h', 'À connaitre par cœur'],
+  ['43', 'tab', ['Infinitif', 'Participe passé', 'Infinitif', 'Participe passé'], [['_devoir_', '_{dû}, due_', '_naitre_', '_{né}_'], ['_vivre_', '_{vécu}_', '_craindre_', '_{craint}_'], ['_résoudre_', '_{résolu}_', '_acquérir_', '_{acquis}_'], ['_conclure_', '_{conclu}_', '_inclure_', '_{inclus}_']]],
+  ['65', 'att', 'Le participe passé en *-é* se prononce comme l’infinitif en *-er* : voir la fiche « Choisir entre -er et -é ».'],
+  ['43', 'att', 'Le participe passé peut aussi s’employer *sans auxiliaire*, comme un adjectif : _une porte *fermée*, *épuisé* par la course_. Il s’accorde alors avec le nom.'],
+  ['65', 'v', 'Écris le participe passé.', [['_J’ai (mettre) la table._', '_mis_ (on dit : _elle est mise_)'], ['_Il a (écrire) une lettre._', '_écrit_ (_écrite_)'], ['_Nous avons (choisir) un film._', '_choisi_ (_choisie_)'], ['_Elle a (perdre) ses clés._', '_perdu_ (_perdue_)']]],
+  ['43', 'v', 'Écris le participe passé.', [['_Le témoin a (dire) la vérité._', '_dit_ (_dite_)'], ['_Nous avons (conclure) un accord._', '_conclu_ (_conclue_)'], ['_Il a (promettre) de venir._', '_promis_ (_promise_)'], ['_Le toit a été (détruire)._', '_détruit_ (_détruite_)']]]
+] },
+/* ---------- LES MOTS ---------- */
+{ id: 'natures', t: 'Les natures des mots', dom: 'mots', niv: '6543', nt: ['P22', 'P23', 'P24', 'G01', 'G02'], b: [
+  ['', 'def', 'La *nature* (ou classe grammaticale) d’un mot, c’est {son identité} : le dictionnaire la donne. Sa *fonction* est {son rôle} dans la phrase : elle change d’une phrase à l’autre.'],
+  ['', 'ex', ['_La *maison* brule._ → nature : {nom commun} ; fonction : {sujet}', '_J’achète une *maison*._ → nature : {nom commun} ; fonction : {COD}']],
+  ['', 'h', 'Les mots variables'],
+  ['65', 'cartes', [['Le nom', 'désigne une personne, un animal, un lieu, une chose, une idée.', '_crayon, amour, Molière, Paris_'], ['Le déterminant', 'se place devant le nom ; il indique souvent son genre et son nombre.', '_un, la, des, mon, cette, trois_'], ['L’adjectif', 'précise le nom et s’accorde avec lui.', '_bleu, gentille, étonnants_'], ['Le pronom', 'remplace souvent un nom ou un groupe nominal.', '_je, il, la, lui, celui-ci, qui_'], ['Le verbe', 'exprime une action ou un état ; il se conjugue.', '_danser, lire, être, sembler_']]],
+  ['43', 'cartes', [['Le nom', 'désigne une personne, un animal, un lieu, une chose, une idée. *Commun* ou *propre*.', '_crayon, amour, Molière, Paris_'], ['Le déterminant', 'introduit le nom. *Article* (_un, le, du_), *possessif* (_mon_), *démonstratif* (_ce_), *indéfini* (_quelques_), *numéral* (_trois_), *interrogatif* (_quel_).', '_un, la, des, mon, cette, chaque_'], ['L’adjectif', 'précise le nom et s’accorde avec lui.', '_bleu, gentille, étonnants_'], ['Le pronom', 'représente un nom, un groupe ou une personne. *Personnel*, *possessif*, *démonstratif*, *relatif*, *interrogatif*, *indéfini*.', '_je, le mien, celui-ci, qui, personne_'], ['Le verbe', 'exprime une action ou un état ; il se conjugue.', '_danser, lire, être, sembler_']]],
+  ['', 'h', 'Les mots invariables'],
+  ['', 'cartes', [['L’adverbe', 'modifie un verbe, un adjectif, un autre adverbe ou toute la phrase.', '_très, vraiment, toujours, hier_'], ['La préposition', 'introduit un mot ou un groupe.', '_à, de, dans, par, pour, avec, sans_'], ['La conjonction de coordination', 'relie deux éléments de même fonction.', '_mais, ou, et, or, ni, car_'], ['La conjonction de subordination', 'introduit une proposition subordonnée.', '_que, quand, parce que, si, comme_'], ['L’interjection', 'traduit un bruit, un cri, une émotion.', '_chut, aïe, bof, boum_']]],
+  ['', 'tests', [['Je remplace par un mot dont je connais la nature.', '_Ce *vieux* chien dort._', '_Ce {petit} chien dort._', '_Vieux_ est un adjectif, comme _petit_.'], ['Je change le nombre.', '_Il court *vite*._', '_Ils courent {vite}._', '_Vite_ ne change pas : adverbe.']]],
+  ['65', 'att', '_La_, _le_, _les_ devant un {nom} : déterminants (_*les* chiens_). Devant un {verbe} : pronoms (_il *les* voit_).'],
+  ['43', 'att', 'Un même mot peut avoir plusieurs natures : _*fort*_ est un adjectif (_un homme fort_), un adverbe (_il parle fort_) ou un nom (_le fort de la ville_). Seule la phrase permet de trancher.'],
+  ['4', 'att', '_Donc_ n’est pas une conjonction de coordination mais un *adverbe* : on peut le déplacer. _Il est *donc* parti. *Donc*, il est parti._'],
+  ['3', 'att', '_Que_ peut être une *conjonction* (_je crois *que* tu mens_), un *pronom relatif* (_le livre *que* je lis_), un *pronom interrogatif* (_*que* fais-tu ?_) ou un *adverbe* (_*que* c’est beau !_).'],
+  ['65', 'v', 'Quelle est la nature du mot en relief ?', [['_Elle range *sa* chambre._', 'déterminant (possessif)'], ['_Je *la* connais bien._', 'pronom personnel (devant un verbe)'], ['_Il fait *très* froid._', 'adverbe'], ['_Un gâteau *sans* sucre._', 'préposition']]],
+  ['43', 'v', 'Quelle est la nature du mot en relief ?', [['_*Certains* préfèrent se taire._', 'pronom indéfini (il n’accompagne pas un nom)'], ['_*Certains* élèves préfèrent se taire._', 'déterminant indéfini (devant un nom)'], ['_Il se lève *tôt*._', 'adverbe'], ['_L’ami *dont* je parle._', 'pronom relatif']]]
+] },
+{ id: 'prepositions', t: 'Les prépositions', dom: 'mots', niv: '6543', nt: ['P23'], b: [
+  ['', 'def', 'La *préposition* est un mot {invariable} qui introduit {un mot ou un groupe} : _*à* Lyon, *pour* toi, *sans* bruit_.'],
+  ['', 'h', 'Les prépositions à connaitre'],
+  ['', 'p', '_à, dans, par, pour, en, vers, avec, de, sans, sous_'],
+  ['', 'astuce', 'Pour les retenir : *Adam part pour Anvers avec deux-cents sous.* (_à, dans, par, pour, en, vers, avec, de, sans, sous_)'],
+  ['', 'p', 'Il y en a d’autres : _sur, après, avant, entre, chez, devant, derrière, depuis, pendant, contre, malgré_. Certaines sont formées de *plusieurs mots* : _à cause de, au milieu de, près de, grâce à_.'],
+  ['', 'h', 'Ce qu’elles introduisent'],
+  ['6', 'tab', ['La préposition introduit', 'Exemple'], [['un complément circonstanciel', '_*Dans* la cour, les élèves jouent._'], ['un COI', '_Elle rêve *de* voyages._'], ['un complément du nom', '_un bateau *à* moteur_']]],
+  ['543', 'tab', ['La préposition introduit', 'Exemple'], [['un complément circonstanciel', '_*Dans* la cour, les élèves jouent._'], ['un COI', '_Elle rêve *de* voyager._'], ['un complément du nom', '_un bateau *à* moteur_'], ['un complément de l’adjectif', '_Elle est prête *à* partir._'], ['un complément d’agent (voix passive)', '_La souris est mangée *par* le chat._']]],
+  ['65', 'att', '_*Au*_ = _à + le_ ; _*aux*_ = _à + les_ ; _*du*_ = _de + le_ ; _*des*_ = _de + les_. La préposition est cachée : _Je parle *au* voisin_ (à + le voisin).'],
+  ['43', 'att', '_*Du, des*_ sont tantôt des articles (_je mange *du* pain_), tantôt une préposition + un article (_je parle *du* film_ = _de + le film_). Je remplace par _ce_ : _je parle *de ce* film_ → il y a une préposition.'],
+  ['43', 'att', 'Devant un nom, _avant, après, depuis_ sont des *prépositions* (_*depuis* lundi_). Suivis de _que_ et d’un verbe conjugué, ils forment une *conjonction de subordination* (_*depuis que* tu es là_).'],
+  ['65', 'v', 'Trouve la préposition et le groupe qu’elle introduit.', [['_Il marche sous la pluie._', '_sous_ + _la pluie_'], ['_une tasse de thé_', '_de_ + _thé_'], ['_Je téléphone aux voisins._', '_à_ (dans _aux_) + _les voisins_'], ['_Elle joue avec son frère._', '_avec_ + _son frère_']]],
+  ['43', 'v', 'Donne la fonction du groupe introduit par la préposition.', [['_Il doute *de sa réponse*._', 'COI du verbe _doute_'], ['_Le livre *de Samir* est corné._', 'complément du nom _livre_'], ['_*Malgré le froid*, ils sortent._', 'complément circonstanciel d’opposition'], ['_Elle est fière *de son dessin*._', 'complément de l’adjectif _fière_']]]
+] },
+{ id: 'conjonctions', t: 'Les conjonctions', dom: 'mots', niv: '6543', nt: ['P24', 'P16', 'P19'], b: [
+  ['', 'def', 'Les *conjonctions* sont des mots {invariables} qui relient. La *coordination* relie deux éléments {de même fonction}. La *subordination* introduit une proposition {subordonnée}.'],
+  ['', 'h', 'Les conjonctions de coordination'],
+  ['', 'p', '{_mais, ou, et, or, ni, car_}'],
+  ['', 'ex', ['_Elle mange des pommes *et* des fraises._ → deux COD reliés', '_Il pleut, *mais* nous sortons._ → deux propositions reliées']],
+  ['', 'h', 'Les conjonctions de subordination'],
+  ['6', 'tab', ['Sens', 'Conjonctions', 'Exemple'], [['temps', '_quand, lorsque, pendant que_', '_Il sort *quand* la pluie cesse._'], ['cause', '_parce que, comme_', '_Il rentre *parce qu’*il a froid._']]],
+  ['5', 'tab', ['Sens', 'Conjonctions', 'Exemple'], [['temps', '_quand, lorsque, dès que, pendant que_', '_Il sort *quand* la pluie cesse._'], ['cause', '_parce que, puisque, comme_', '_Il rentre *parce qu’*il a froid._'], ['but', '_pour que, afin que_', '_Je parle fort *pour que* tu entendes._']]],
+  ['4', 'tab', ['Sens', 'Conjonctions', 'Exemple'], [['temps', '_quand, lorsque, dès que, avant que, après que_', '_Il sort *dès que* la pluie cesse._'], ['cause', '_parce que, puisque, comme_', '_*Comme* il a froid, il rentre._'], ['conséquence', '_si bien que, si… que, tant… que_', '_Il pleut *si bien que* le match est annulé._'], ['but', '_pour que, afin que_', '_Je parle fort *pour que* tu entendes._'], ['COD du verbe', '_que_', '_Pierre pense *que* tu as raison._']]],
+  ['3', 'tab', ['Sens', 'Conjonctions', 'Exemple'], [['temps', '_quand, lorsque, dès que, avant que, après que_', '_Il sort *dès que* la pluie cesse._'], ['cause', '_parce que, puisque, comme, étant donné que_', '_*Comme* il a froid, il rentre._'], ['conséquence', '_si bien que, si… que, au point que_', '_Il pleut *si bien que* le match est annulé._'], ['but', '_pour que, afin que, de peur que_', '_Je parle fort *pour que* tu entendes._'], ['opposition', '_bien que, quoique, alors que_', '_Il sort *bien qu’*il ait froid._'], ['condition', '_si, à condition que, pourvu que_', '_Il sortira *si* le temps le permet._'], ['comparaison', '_comme, ainsi que, de même que_', '_Il a réussi *comme* je l’espérais._'], ['COD du verbe', '_que_ ; _si_ (interrogative indirecte)', '_Je me demande *si* tu as raison._']]],
+  ['', 'tests', [['Je compte les verbes conjugués de chaque côté.', '_Il rentre *parce qu’*il a froid._', '_rentre_ | _a_', 'La conjonction de subordination introduit {un verbe conjugué} et son sujet.'], ['Je supprime la conjonction de coordination.', '_Il pleut *et* il vente._', '_Il pleut{,} il vente._', 'Une virgule peut la remplacer : coordination.']]],
+  ['65', 'att', '_Ou_ sans accent est une conjonction (_thé *ou* café_ = _ou bien_). _Où_ avec un accent indique {le lieu ou le temps}.'],
+  ['43', 'att', '_Donc_ est un *adverbe*, pas une conjonction : il peut se déplacer dans la phrase, contrairement à _car_ ou _et_.'],
+  ['4', 'att', 'Le but demande le *subjonctif* (_pour que tu *viennes*_) ; le temps et la cause demandent l’*indicatif*, sauf avec _avant que_ (_avant qu’il *vienne*_).'],
+  ['3', 'att', '*Subjonctif* après _pour que, afin que, bien que, quoique, avant que, pourvu que_. *Indicatif* après _parce que, puisque, dès que, après que, si bien que_. Après _si_ de condition : jamais de conditionnel.'],
+  ['65', 'v', 'Coordination ou subordination ?', [['_Tu viens quand tu veux._', '_quand_ : subordination'], ['_Il est petit mais rapide._', '_mais_ : coordination (deux adjectifs)'], ['_Ni Léa ni Tom ne sont venus._', '_ni_ : coordination (deux sujets)'], ['_Nous restons parce qu’il pleut._', '_parce que_ : subordination']]],
+  ['4', 'v', 'Quel est le sens de la subordonnée ?', [['_Puisque tu insistes, je reste._', 'cause'], ['_Il a tant couru qu’il est épuisé._', 'conséquence'], ['_Ferme la porte pour que le chat ne sorte pas._', 'but'], ['_Je sais que tu mens._', 'pas de circonstance : la subordonnée est COD de _sais_']]],
+  ['3', 'v', 'Quel est le sens de la subordonnée ?', [['_Quoiqu’il soit tard, il travaille._', 'opposition'], ['_Pourvu que tu m’aides, j’y arriverai._', 'condition'], ['_Il ment comme il respire._', 'comparaison'], ['_Il parle si bas qu’on ne l’entend pas._', 'conséquence']]]
+] },
+/* ---------- LES FONCTIONS ---------- */
+{ id: 'sujet', t: 'Trouver le sujet du verbe', dom: 'fonctions', niv: '6543', nt: ['P02', 'G12'], b: [
+  ['', 'def', 'Le *sujet* commande {l’accord du verbe} en personne et en nombre.'],
+  ['', 'an', [['Les chats', 'sujet', 'S'], ['mangent', 'verbe', 'V'], ['les souris.', '', '']]],
+  ['', 'tests', [['J’encadre par *c’est… qui* (*ce sont… qui*).', '_Les chats mangent les souris._', '_{Ce sont} les chats {qui} mangent les souris._', 'Le groupe encadré est le sujet.'], ['Je remplace par *il, elle, ils, elles*.', '_Les chats mangent les souris._', '_{Ils} mangent les souris._', 'Le groupe remplacé est le sujet.'], ['Je change le nombre du sujet.', '_Les chats mang*ent*._', '_Le chat {mange}._', 'Le verbe change aussi : c’est bien le sujet.']]],
+  ['', 'h', 'La nature du sujet'],
+  ['6', 'tab', ['Nature', 'Exemple'], [['groupe nominal', '_*Ma petite sœur* chante._'], ['nom propre', '_*Lyon* est une grande ville._'], ['pronom', '_*Nous* partons._'], ['verbe à l’infinitif', '_*Lire* me repose._']]],
+  ['543', 'tab', ['Nature', 'Exemple'], [['groupe nominal', '_*Ma petite sœur* chante._'], ['nom propre', '_*Lyon* est une grande ville._'], ['pronom', '_*Nous* partons. *Rien* ne change._'], ['groupe à l’infinitif', '_*Lire le soir* me repose._'], ['proposition', '_*Qui dort* dine._']]],
+  ['', 'h', 'Les pièges de l’accord'],
+  ['6', 'tab', ['Le piège', 'Exemple', 'L’accord'], [['Sujet *inversé*, après le verbe', '_Dans la cour jou*ent* *les enfants*._', 'Ce sont les enfants qui jouent : pluriel.'], ['*Plusieurs* sujets', '_*Léa et Tom* arriv*ent*._', 'ils : pluriel'], ['Un *pronom* juste avant le verbe', '_*Il* les regard*e*._', 'C’est lui qui regarde : singulier.']]],
+  ['5', 'tab', ['Le piège', 'Exemple', 'L’accord'], [['Sujet *inversé*', '_Au loin brill*ent* *les étoiles*._', 'elles : pluriel'], ['Sujet *séparé* du verbe', '_*Le chien* de mes voisins aboi*e*._', 'C’est le chien qui aboie : singulier.'], ['Un *pronom* juste avant le verbe', '_*Je* les voi*s*._', 'C’est moi qui les vois : 1^re^ personne.'], ['Sujet *on* ou *tout le monde*', '_*Tout le monde* le sai*t*._', 'singulier']]],
+  ['43', 'tab', ['Le piège', 'Exemple', 'L’accord'], [['Sujet *inversé*', '_Au loin brill*ent* *les étoiles*._', 'elles : pluriel'], ['Sujet *éloigné*', '_*Les joueurs*, malgré la pluie et le froid, continu*ent*._', 'ils : pluriel'], ['Personnes *différentes*', '_*Toi et moi* part*ons*. *Lui et toi* part*ez*._', 'nous ; vous'], ['*La plupart des*, *beaucoup de*', '_*La plupart des élèves* arriv*ent*._', 'pluriel, comme le nom qui suit'], ['Pronom relatif *qui*', '_C’est *moi qui ai* raison._', 'accord avec l’antécédent : moi, donc je']]],
+  ['', 'astuce', 'La question *qui est-ce qui ?* ou *qu’est-ce qui ?* aide à repérer le sujet, mais elle ne prouve rien. Vérifie toujours en encadrant par _c’est… qui_.'],
+  ['43', 'att', 'Dans _*il* pleut, *il* faut_, _il_ ne remplace personne : c’est un sujet {impersonnel}. Le verbe reste au singulier.'],
+  ['6', 'v', 'Quel est le sujet du verbe en relief ?', [['_Derrière la porte *se cache* un chat._', '_un chat_ (c’est un chat qui se cache)'], ['_Mes cousines *habitent* à Lille._', '_mes cousines_ (elles habitent)'], ['_Tu nous *entends*._', '_tu_ (c’est toi qui entends)'], ['_Nager *fatigue*._', '_nager_ (c’est nager qui fatigue)']]],
+  ['5', 'v', 'Accorde le verbe au présent.', [['_Les roues du vélo (grincer)._', '_grincent_ (les roues)'], ['_Tu les (appeler) souvent._', '_appelles_ (tu)'], ['_Dans l’arbre (chanter) deux merles._', '_chantent_ (deux merles)'], ['_Mon père et ma tante (rire)._', '_rient_ (ils)']]],
+  ['43', 'v', 'Accorde le verbe au présent.', [['_C’est toi qui (avoir) les clés._', '_as_ (toi : tu)'], ['_La liste des invités (être) longue._', '_est_ (la liste)'], ['_Ma sœur et moi (faire) du judo._', '_faisons_ (nous)'], ['_La plupart des vitres (être) cassées._', '_sont_ (les vitres)']]]
+] },
+{ id: 'complements-objet', t: 'Le COD et le COI', dom: 'fonctions', niv: '6543', nt: ['P07', 'G07'], b: [
+  ['', 'def', 'Le *complément d’objet* complète {le verbe}. Le *COD* se construit {directement} ; le *COI* se construit avec {une préposition} (_à_ ou _de_).'],
+  ['', 'an', [['Le facteur', 'sujet', 'S'], ['raconte', 'verbe', 'V'], ['ses vacances.', 'COD', 'O']]],
+  ['', 'an', [['Le facteur', 'sujet', 'S'], ['parle', 'verbe', 'V'], ['de ses vacances.', 'COI', 'O']]],
+  ['', 'tests', [['J’essaie de *supprimer* ou de *déplacer*.', '_Le facteur raconte ses vacances._', '_Ses vacances le facteur raconte._', 'C’est impossible : ce complément dépend du verbe.'], ['Je *remplace par un pronom*.', '_Il raconte ses vacances._', '_Il {les} raconte._', '_le, la, l’, les_ : COD'], ['Je *remplace par un pronom*.', '_Il parle à sa sœur. Il parle de ses vacances._', '_Il {lui} parle. Il {en} parle._', '_lui, leur, en, y_ : COI']]],
+  ['', 'tab', ['', 'COD', 'COI'], [['Construction', 'sans préposition', 'avec _à_ ou _de_'], ['Question qui aide', 'verbe + *qui ?* ou *quoi ?*', 'verbe + *à qui ? à quoi ? de qui ? de quoi ?*'], ['Pronoms', '_le, la, l’, les_', '_lui, leur, en, y_'], ['Exemple', '_Léa attend *le bus*. → Léa *l’*attend._', '_Léa écrit *à son ami*. → Léa *lui* écrit._']]],
+  ['6', 'att', 'Un verbe peut avoir un COD *et* un COI : _Elle donne *un livre* (COD) *à Tom* (COI)._'],
+  ['5', 'h', 'Le complément est un pronom'],
+  ['5', 'p', 'Le pronom COD ou COI se place {avant} le verbe. Pour trouver sa fonction, je remets le groupe à sa place.'],
+  ['5', 'ex', ['_Je *les* invite. → J’invite *mes amis*._ → COD', '_Je *leur* téléphone. → Je téléphone *à mes amis*._ → COI']],
+  ['43', 'h', 'La nature du complément d’objet'],
+  ['4', 'tab', ['Nature', 'COD', 'COI'], [['groupe nominal', '_Je cherche *mes clés*._', '_Je pense *à mes clés*._'], ['pronom', '_Je *les* cherche._', '_J’*y* pense._'], ['groupe à l’infinitif', '_Je veux *partir*._', '_Je rêve *de partir*._'], ['proposition subordonnée', '_Je crois *qu’il ment*._', '_Je tiens *à ce qu’il vienne*._']]],
+  ['3', 'tab', ['Nature', 'COD', 'COI'], [['groupe nominal', '_Je cherche *mes clés*._', '_Je pense *à mes clés*._'], ['pronom', '_Je *les* cherche._', '_J’*y* pense. J’*en* parle._'], ['groupe à l’infinitif', '_Je veux *partir*._', '_Je rêve *de partir*._'], ['subordonnée conjonctive', '_Je crois *qu’il ment*._', '_Je tiens *à ce qu’il vienne*._'], ['interrogative indirecte', '_Je me demande *s’il ment*._', '']]],
+  ['', 'att', '_De la, du, des_ ne sont pas toujours des prépositions : dans _Il mange *des fraises*_, _des_ est un article, comme dans _il mange *trois* fraises_. C’est un {COD}.'],
+  ['43', 'att', '_*Lui*_ ou _*leur*_ devant un verbe est COI ; _*leur*_ devant un nom est un déterminant : _Je *leur* prête *leur* ballon._'],
+  ['6', 'v', 'COD ou COI ?', [['_Nadia lit une bande dessinée._', 'COD (elle la lit)'], ['_Il ressemble à son père._', 'COI (il lui ressemble)'], ['_Je me souviens de cet été._', 'COI (je m’en souviens)'], ['_Le vent pousse les nuages._', 'COD (il les pousse)']]],
+  ['5', 'v', 'COD ou COI ?', [['_Tu *nous* parles._', 'COI (tu parles à nous)'], ['_Tu *nous* regardes._', 'COD (tu regardes qui ? nous)'], ['_Elle obéit *à ses parents*._', 'COI (elle leur obéit)'], ['_Ils boivent *du lait*._', 'COD (_du_ est un article partitif)']]],
+  ['43', 'v', 'Donne la fonction et la nature du groupe en relief.', [['_Il refuse *de répondre*._', 'COD, groupe à l’infinitif (il refuse cela : _de_ introduit seulement l’infinitif)'], ['_Elle s’intéresse *à l’astronomie*._', 'COI, groupe prépositionnel (elle s’y intéresse)'], ['_On dit *qu’il a déménagé*._', 'COD, proposition subordonnée (on dit cela)'], ['_Le jury *leur* a remis un prix._', 'COI, pronom personnel (à eux)']]]
+] },
+{ id: 'attribut', t: 'L’attribut du sujet', dom: 'fonctions', niv: '6543', nt: ['P08', 'P09', 'G13'], b: [
+  ['', 'def', 'L’*attribut du sujet* dit {ce qu’est le sujet} ou {comment il est}. Il est relié au sujet par un *verbe attributif* : _être, devenir, sembler, paraitre, rester, demeurer, avoir l’air_.'],
+  ['', 'an', [['La forêt', 'sujet', 'S'], ['parait', 'verbe', 'V'], ['obscure.', 'attribut du sujet', 'A']]],
+  ['', 'tests', [['Je remplace le verbe par *être*.', '_La forêt parait obscure._', '_La forêt {est} obscure._', 'La phrase garde un sens proche : attribut.'], ['J’essaie de *supprimer*.', '_Pierre est notre chef._', '_Pierre est._', 'La phrase n’est plus complète : l’attribut est nécessaire.'], ['Je change le *genre* ou le *nombre* du sujet.', '_Le ciel est gris._', '_Les nuages sont {gris}. La mer est {grise}._', 'L’adjectif attribut s’accorde avec le sujet.']]],
+  ['65', 'tab', ['Nature de l’attribut', 'Exemple'], [['adjectif', '_Elle est *courageuse*._'], ['groupe nominal', '_Pierre est *notre chef*._']]],
+  ['43', 'tab', ['Nature de l’attribut', 'Exemple'], [['adjectif', '_Elle est *courageuse*._'], ['groupe nominal', '_Pierre est *notre chef*._'], ['pronom', '_Elle *l’*est aussi._'], ['groupe à l’infinitif', '_Son rêve est *de voyager*._'], ['groupe prépositionnel', '_Il est *en colère*._']]],
+  ['', 'h', 'Attribut du sujet ou COD ?'],
+  ['', 'tab', ['Phrase', 'Lien avec le sujet', 'Fonction'], [['_Pierre est *notre chef*._', 'Pierre {=} notre chef', 'attribut du sujet'], ['_Pierre écoute *notre chef*._', 'Pierre {≠} notre chef', 'COD']]],
+  ['5', 'att', '_Elle est *fatiguée*_ : verbe _être_ au présent + attribut. _Elle est *partie*_ : auxiliaire _être_ + participe passé = passé composé du verbe _partir_.'],
+  ['43', 'att', '_Elle est *fatiguée*_ : verbe _être_ au {présent} + attribut. _Elle est *partie*_ : {passé composé} du verbe _partir_. Pour trancher, je change le temps : _elle *était* fatiguée_ (imparfait) ; _elle *était partie*_ (plus-que-parfait).'],
+  ['6', 'att', 'Après _être_, on peut aussi trouver un complément de lieu : _Il est *dans la cour*._ Il répond à la question _où ?_ : ce n’est pas un attribut.'],
+  ['3', 'h', 'L’attribut du COD'],
+  ['3', 'p', 'Il précise {le COD}, et non le sujet, avec des verbes comme _trouver, rendre, nommer, juger, élire_. Pour le repérer, je remplace le COD par un pronom : l’attribut reste.'],
+  ['3', 'ex', ['_Je trouve ce film *passionnant*. → Je *le* trouve *passionnant*._ (ce film = passionnant)', '_Ils ont élu Lina *déléguée*. → Ils *l’*ont élue *déléguée*._ (Lina = déléguée)']],
+  ['65', 'v', 'Attribut du sujet ou COD ?', [['_Ma tante est infirmière._', 'attribut (ma tante = infirmière)'], ['_Ma tante aide une infirmière._', 'COD (elle l’aide)'], ['_Les rues deviennent désertes._', 'attribut (les rues sont désertes)'], ['_Le chien semble perdu._', 'attribut (le chien est perdu)']]],
+  ['4', 'v', 'Donne la fonction du groupe en relief.', [['_Le silence devient *pesant*._', 'attribut du sujet'], ['_Il a l’air *content de lui*._', 'attribut du sujet'], ['_Ils cherchent *un médecin*._', 'COD (ils le cherchent)'], ['_Il deviendra *médecin*._', 'attribut du sujet (il sera médecin)']]],
+  ['3', 'v', 'Attribut du sujet, attribut du COD ou COD ?', [['_Cette nouvelle rend *tout le monde* heureux._', 'COD (elle le rend heureux)'], ['_Cette nouvelle le rend *heureux*._', 'attribut du COD _le_'], ['_Il passe pour *un génie*._', 'attribut du sujet (il est un génie)'], ['_Elle juge cette idée *absurde*._', 'attribut du COD (elle la juge absurde)']]]
+] },
+{ id: 'complements-circonstanciels', t: 'Les compléments circonstanciels', dom: 'fonctions', niv: '6543', nt: ['P10', 'P11', 'P12', 'P13'], b: [
+  ['', 'def', 'Le *complément circonstanciel* (CC) précise {les circonstances} de l’action. On peut le plus souvent {le supprimer} et {le déplacer}.'],
+  ['', 'an', [['À la nuit tombée,', 'CC de temps', 'C'], ['la jeune fille', 'sujet', 'S'], ['écrit', 'verbe', 'V'], ['une lettre', 'COD', 'O'], ['à son ami.', 'COI', 'O']]],
+  ['', 'tests', [['Je *supprime*.', '_Le facteur passe le matin._', '_Le facteur passe._', 'La phrase reste correcte : CC.'], ['Je *déplace*.', '_Le facteur passe le matin._', '_{Le matin}, le facteur passe._', 'Le groupe est mobile : CC.']]],
+  ['6', 'tab', ['CC de…', 'Question', 'Exemples'], [['{temps}', 'quand ? combien de temps ?', '_Le facteur passe *le matin*, *aujourd’hui*, *quand le jour se lève*._'], ['{lieu}', 'où ?', '_Il distribue le courrier *dans le quartier*, *ici*._'], ['{cause}', 'pourquoi ? à cause de quoi ?', '_Il est en retard *à cause de la neige*, *parce qu’il neige*._']]],
+  ['5', 'tab', ['CC de…', 'Question', 'Exemples'], [['temps', 'quand ? combien de temps ?', '_Le facteur passe *le matin*, *quand le jour se lève*._'], ['lieu', 'où ?', '_Il distribue le courrier *dans le quartier*._'], ['cause', 'à cause de quoi ?', '_Il est en retard *à cause de la neige*._'], ['{but}', 'dans quel but ?', '_Il travaille *pour gagner sa vie*._'], ['{manière}', 'comment ? de quelle manière ?', '_Il distribue le courrier *avec patience*, *lentement*._'], ['{moyen}', 'au moyen de quoi ?', '_Il signe *avec un stylo*._']]],
+  ['4', 'tab', ['CC de…', 'Question', 'Exemples'], [['temps', 'quand ? combien de temps ?', '_*Quand le jour se lève*, le facteur passe._'], ['lieu', 'où ?', '_Il distribue le courrier *dans le quartier*._'], ['cause', 'à cause de quoi ?', '_*Comme il neige*, il est en retard._'], ['but', 'dans quel but ?', '_Il se dépêche *pour que le courrier arrive à temps*._'], ['manière', 'de quelle manière ?', '_Il distribue le courrier *en sifflant*._'], ['moyen', 'au moyen de quoi ?', '_Il signe *avec un stylo*._'], ['{conséquence}', 'avec quel résultat ?', '_Il va vite, *si bien qu’il termine tôt*._']]],
+  ['3', 'tab', ['CC de…', 'Pour vérifier', 'Exemples'], [['temps, lieu', 'quand ? où ?', '_*Dès l’aube*, le facteur part *dans le froid*._'], ['cause', 'à cause de', '_*Comme il neige*, il est en retard._'], ['conséquence', 'donc', '_Il va vite, *si bien qu’il termine tôt*._'], ['but', 'dans le but de', '_Il se dépêche *pour que le courrier arrive*._'], ['manière, moyen', 'comment ? avec quoi ?', '_Il signe *avec soin*, *avec un stylo*._'], ['{opposition}', 'malgré cela', '_*Malgré la neige*, il passe. *Bien qu’il neige*, il passe._'], ['{condition}', 'à cette condition', '_*S’il neige*, il ne passera pas._'], ['{comparaison}', 'de la même façon', '_Il court *comme un champion*._']]],
+  ['', 'h', 'La nature du complément circonstanciel'],
+  ['65', 'ex', ['adverbe : _*Aujourd’hui*, il pleut._', 'groupe nominal : _*Ce matin*, il pleut._', 'groupe prépositionnel : _*Pendant la nuit*, il a plu._', 'proposition subordonnée : _*Quand il pleut*, je lis._']],
+  ['43', 'ex', ['adverbe : _*Aujourd’hui*, il pleut._', 'groupe nominal : _*Ce matin*, il pleut._', 'groupe prépositionnel : _*Malgré la pluie*, il sort._', 'gérondif : _Il sort *en courant*._', 'proposition subordonnée : _*Bien qu’il pleuve*, il sort._']],
+  ['65', 'att', '_Il va *à Paris*._ _À Paris_ indique un lieu, mais on ne peut ni le supprimer ni le déplacer : _aller_ a besoin de ce complément, qui dépend {du verbe}.'],
+  ['4', 'att', 'Avec _aller, habiter, se trouver_, le complément de lieu ne se supprime pas : _Il habite *à Lyon*._ C’est un complément {du verbe}, pas un complément circonstanciel ordinaire.'],
+  ['3', 'att', '*Cause ou conséquence ?* La cause vient {avant}, la conséquence {après}. _Il tremble *parce qu’il a froid*_ (cause). _Il a si froid *qu’il tremble*_ (conséquence).'],
+  ['5', 'att', '_Avec_ peut introduire plusieurs CC : _*avec un stylo*_ (moyen), _*avec patience*_ (manière), _*avec une collègue*_ (accompagnement).'],
+  ['6', 'v', 'Temps, lieu ou cause ?', [['_Le soir, les rues sont calmes._', 'temps (_le soir_)'], ['_Le chat dort sous le lit._', 'lieu (_sous le lit_)'], ['_Le match est annulé à cause de l’orage._', 'cause (_à cause de l’orage_)'], ['_Nous rentrons parce qu’il fait nuit._', 'cause (_parce qu’il fait nuit_)']]],
+  ['5', 'v', 'Quel CC est en relief ?', [['_Il ouvre la boite *avec un couteau*._', 'moyen'], ['_Elle répond *calmement*._', 'manière'], ['_Je mets un réveil *pour arriver à l’heure*._', 'but'], ['_*Pendant le film*, il s’est endormi._', 'temps']]],
+  ['4', 'v', 'Quel CC est en relief ?', [['_Il a tellement crié *qu’il n’a plus de voix*._', 'conséquence'], ['_Elle révise *afin de réussir*._', 'but'], ['_*Puisque tu as fini*, aide-moi._', 'cause'], ['_Il est entré *sur la pointe des pieds*._', 'manière']]],
+  ['3', 'v', 'Quel CC est en relief ?', [['_*Même s’il perd*, il sourit._', 'opposition'], ['_*En cas d’incendie*, sortez._', 'condition'], ['_*Comme prévu*, il arrive à midi._', 'comparaison'], ['_*À force de crier*, il s’est enroué._', 'cause']]]
+] },
+{ id: 'expansions-nom', t: 'Les expansions du nom', dom: 'fonctions', niv: '6543', nt: ['G04', 'P17', 'G05'], b: [
+  ['', 'def', 'Les *expansions du nom* {précisent} ou {enrichissent} le nom. On peut le plus souvent les supprimer : le nom noyau, lui, est obligatoire.'],
+  ['6', 'an', [['Le', '', ''], ['vieux', 'épithète', 'E'], ['chien', 'nom noyau', 'N'], ['de ma voisine', 'complément du nom', 'E']]],
+  ['5', 'an', [['Le', '', ''], ['vieux', 'épithète', 'E'], ['chien', 'nom noyau', 'N'], ['de ma voisine', 'complément du nom', 'E'], ['qui aboie', 'subordonnée relative', 'E']]],
+  ['43', 'an', [['Ce', '', ''], ['vieux', 'épithète', 'E'], ['chien', 'nom noyau', 'N'], ['de berger,', 'complément du nom', 'E'], ['épuisé,', 'apposition', 'E'], ['qui aboie', 'subordonnée relative', 'E']]],
+  ['6', 'tab', ['Nature', 'Fonction', 'Exemple'], [['adjectif', '{épithète du nom}', '_un *adorable petit* chaton *blanc*_'], ['groupe prépositionnel (préposition + nom)', '{complément du nom}', '_la voiture *de course*, un chien *aux grandes oreilles*_']]],
+  ['5', 'tab', ['Nature', 'Fonction', 'Exemple'], [['adjectif', '{épithète du nom}', '_un *adorable petit* chaton *blanc*_'], ['groupe prépositionnel', '{complément du nom}', '_la voiture *de course*, un chien *aux grandes oreilles*_'], ['proposition subordonnée relative', '{épithète du nom} (de l’antécédent)', '_l’élève *qui révise tous les jours*_']]],
+  ['43', 'tab', ['Nature', 'Fonction', 'Exemple'], [['adjectif, participe', '{épithète du nom}', '_un *petit* chaton *blanc*, une porte *fermée*_'], ['groupe prépositionnel', '{complément du nom}', '_la voiture *de course*, l’envie *de partir*_'], ['proposition subordonnée relative', '{épithète du nom} (de l’antécédent)', '_l’élève *qui révise tous les jours*_'], ['adjectif ou groupe nominal détaché par des virgules', '{apposition}', '_*Épuisé*, le chien s’allonge. Lyon, *ancienne capitale des Gaules*, m’attire._']]],
+  ['', 'tests', [['Je *supprime*.', '_Le vieux chien de ma voisine dort._', '_Le chien dort._', 'Il reste le noyau : _vieux_ et _de ma voisine_ sont des expansions.'], ['Je remplace tout le groupe par *un pronom*.', '_Le vieux chien de ma voisine dort._', '_{Il} dort._', 'Les expansions disparaissent avec le nom : elles en font partie.']]],
+  ['5', 'h', 'La proposition subordonnée relative'],
+  ['5', 'p', 'Comme toute proposition, elle contient {un verbe conjugué}. Elle commence par un *pronom relatif* : _qui, que, dont, où_. Le nom qu’elle précise s’appelle {l’antécédent}.'],
+  ['43', 'h', 'La proposition subordonnée relative'],
+  ['43', 'p', 'Elle commence par un *pronom relatif* (_qui, que, quoi, dont, où, lequel_), qui remplace {l’antécédent} et a une fonction dans la relative.'],
+  ['4', 'ex', ['_Le livre *que* je lis est long._ = je lis _le livre_ → _que_ est COD de _lis_']],
+  ['3', 'ex', ['_L’ami *qui* arrive_ = _l’ami_ arrive → _qui_ : sujet', '_Le livre *que* je lis_ = je lis _le livre_ → _que_ : COD', '_Le film *dont* je parle_ = je parle _du film_ → _dont_ : COI', '_La ville *où* je vis_ = je vis _dans la ville_ → _où_ : complément de lieu']],
+  ['6', 'astuce', 'L’adjectif *épithète* touche le nom (_un chat *noir*_). L’adjectif *attribut* en est séparé par un verbe (_le chat est *noir*_).'],
+  ['5', 'astuce', 'On peut souvent remplacer une relative par un adjectif de même sens : _un élève *qui travaille* → un élève *travailleur*_.'],
+  ['43', 'astuce', 'L’*apposition* est séparée du nom par une virgule et peut se déplacer : _*Inquiète*, Lina attend. Lina, *inquiète*, attend._ L’épithète ne le peut pas.'],
+  ['3', 'att', '*Relative ou conjonctive ?* _L’idée *que tu proposes*_ (que = l’idée : pronom relatif). _L’idée *que tu partes*_ (que ne remplace rien : conjonction).'],
+  ['6', 'v', 'Donne la fonction du groupe en relief.', [['_un sac *à dos*_', 'complément du nom _sac_'], ['_une *longue* route_', 'épithète du nom _route_'], ['_le jardin *de mes grands-parents*_', 'complément du nom _jardin_'], ['_des histoires *drôles*_', 'épithète du nom _histoires_']]],
+  ['5', 'v', 'Donne la nature et la fonction du groupe en relief.', [['_le roi *qui régnait alors*_', 'subordonnée relative, épithète de _roi_'], ['_une armure *en fer*_', 'groupe prépositionnel, complément du nom _armure_'], ['_un cheval *rapide*_', 'adjectif, épithète de _cheval_'], ['_l’histoire *que tu racontes*_', 'subordonnée relative, épithète de _histoire_']]],
+  ['43', 'v', 'Donne la nature et la fonction du groupe en relief.', [['_*Furieuse*, elle claqua la porte._', 'adjectif, apposition au pronom _elle_'], ['_la peur *de perdre*_', 'groupe prépositionnel (préposition + infinitif), complément du nom _peur_'], ['_Hugo, *poète et romancier*, s’exila._', 'groupe nominal, apposition à _Hugo_'], ['_le jour *où tu es né*_', 'subordonnée relative, épithète de _jour_']]]
+] },
+{ id: 'fonctions', t: 'Les fonctions : vue d’ensemble', dom: 'fonctions', niv: '6543', nt: ['P02', 'P07', 'P08', 'P10', 'G04'], b: [
+  ['', 'def', 'La *fonction* d’un mot ou d’un groupe, c’est {le rôle} qu’il joue dans la phrase. Elle change d’une phrase à l’autre ; la nature, elle, ne change pas.'],
+  ['', 'ex', ['_*La maison* brule._ → {sujet}', '_J’ai acheté *une maison*._ → {COD}', '_Ce pays est *ma maison*._ → {attribut du sujet}', '_La porte *de la maison* est fermée._ → {complément du nom}']],
+  ['', 'h', 'Autour du verbe'],
+  ['', 'tab', ['Fonction', 'Le bon test', 'Exemple'], [['sujet', '*c’est… qui*', '_*Martin* mange._'], ['COD', '_le, la, les_', '_Martin mange *une pomme*. → Il *la* mange._'], ['COI', '_lui, leur, en, y_', '_Martin parle *à Lina*. → Il *lui* parle._'], ['attribut du sujet', 'remplacer le verbe par _être_', '_Martin semble *malade*. → Il *est* malade._']]],
+  ['', 'h', 'Autour du nom'],
+  ['6', 'tab', ['Fonction', 'Le bon test', 'Exemple'], [['épithète', 'adjectif collé au nom', '_la maison *rouge*_'], ['complément du nom', 'commence par une préposition', '_la maison *de mon voisin*_']]],
+  ['5', 'tab', ['Fonction', 'Le bon test', 'Exemple'], [['épithète (adjectif)', 'collé au nom', '_la maison *rouge*_'], ['complément du nom', 'commence par une préposition', '_la maison *de mon voisin*_'], ['épithète (relative)', 'commence par _qui, que, dont, où_', '_la maison *qui a brulé*_']]],
+  ['43', 'tab', ['Fonction', 'Le bon test', 'Exemple'], [['épithète (adjectif ou relative)', 'collé au nom', '_la maison *rouge*, la maison *qui a brulé*_'], ['complément du nom', 'commence par une préposition', '_la maison *de mon voisin*_'], ['apposition', 'séparée par une virgule, mobile', '_*Abandonnée*, la maison s’écroule._']]],
+  ['', 'h', 'Autour de la phrase'],
+  ['', 'p', 'Les *compléments circonstanciels* : on peut le plus souvent les {supprimer} et les {déplacer}.'],
+  ['65', 'an', [['À la nuit tombée,', 'temps', 'C'], ['dans le train,', 'lieu', 'C'], ['la jeune fille', 'sujet', 'S'], ['écrit', 'verbe', 'V'], ['à son ami', 'COI', 'O'], ['parce qu’elle l’a promis.', 'cause', 'C']]],
+  ['43', 'an', [['À la nuit tombée,', 'temps', 'C'], ['dans le train,', 'lieu', 'C'], ['la jeune fille', 'sujet', 'S'], ['écrit', 'verbe', 'V'], ['à son ami', 'COI', 'O'], ['pour lui raconter sa journée,', 'but', 'C'], ['bien qu’elle soit fatiguée.', 'opposition', 'C']]],
+  ['', 'att', 'Ne confonds pas : *nature* = ce que le mot {est} (nom, adjectif, pronom…) ; *fonction* = ce que le mot {fait} dans la phrase (sujet, COD, épithète…).'],
+  ['6', 'v', 'Donne la fonction du groupe en relief.', [['_*Le vent* souffle._', 'sujet (c’est le vent qui souffle)'], ['_Il répare *son vélo*._', 'COD (il le répare)'], ['_*Demain*, nous partons._', 'CC de temps'], ['_Cette histoire est *étrange*._', 'attribut du sujet']]],
+  ['5', 'v', 'Donne la fonction du groupe en relief.', [['_Elle pense *à son avenir*._', 'COI (elle y pense)'], ['_Le chien *du berger* veille._', 'complément du nom _chien_'], ['_Il coupe le pain *avec soin*._', 'CC de manière'], ['_La lettre *que j’attends* est arrivée._', 'épithète de _lettre_ (relative)']]],
+  ['43', 'v', 'Donne la fonction du groupe en relief.', [['_*Surpris*, il recula._', 'apposition au pronom _il_'], ['_Je crois *qu’il a raison*._', 'COD de _crois_'], ['_Le bruit *des vagues* l’endort._', 'complément du nom _bruit_'], ['_Elle est restée *silencieuse*._', 'attribut du sujet _elle_']]]
+] },
+{ id: 'analyser-groupe-verbal', t: 'Analyser une phrase pas à pas', dom: 'fonctions', niv: '6543', nt: ['P01', 'P02', 'P07', 'P08'], b: [
+  ['', 'def', 'Pour analyser une phrase, je pose les questions {toujours dans le même ordre}. Je commence par {le verbe conjugué}.'],
+  ['', 'arbre', ['1. Où est le *verbe conjugué* ?<small>encadrer par _ne… pas_</small>', [['', ['2. Où est le *sujet* ?<small>encadrer par _c’est… qui_</small>', [['', ['3. Quel verbe est-ce ?', [['verbe attributif (_être, devenir, sembler_)', ['4. Où est l’*attribut du sujet* ?<small>sujet = attribut</small>', []]], ['autre verbe', ['4. A-t-il un *complément d’objet* ?', [['sans préposition<br>_le, la, les_', ['*COD*', []]], ['avec _à_ ou _de_<br>_lui, leur, en, y_', ['*COI*', []]]]]]]]]]]]]]],
+  ['', 'p', '5. Je termine par les autres compléments : si je peux les {supprimer} et les {déplacer}, ce sont des *compléments circonstanciels*.'],
+  ['', 'h', 'Deux exemples'],
+  ['', 'an', [['Hier,', 'CC de temps', 'C'], ['je', 'sujet', 'S'], ['suis tombé', 'verbe', 'V'], ['malade', 'attribut du sujet', 'A'], ['à la piscine.', 'CC de lieu', 'C']]],
+  ['', 'an', [['En classe,', 'CC de lieu', 'C'], ['le professeur', 'sujet', 'S'], ['demande', 'verbe', 'V'], ['aux élèves', 'COI', 'O'], ['leurs copies.', 'COD', 'O']]],
+  ['65', 'att', 'Si la phrase a {plusieurs verbes conjugués}, je recommence les étapes pour chaque verbe.'],
+  ['4', 'att', 'Certains verbes n’ont pas de complément d’objet : _Le bébé *dort*._ On les appelle verbes *intransitifs*.'],
+  ['3', 'att', 'Si un groupe précise le COD et non le sujet, c’est un *attribut du COD* : _Je trouve ce livre *passionnant*._ → Je le trouve passionnant.'],
+  ['65', 'v', 'Analyse la phrase entière.', [['_Ce soir, Sami prête son ballon à Rose._', '_ce soir_ : CC de temps ; _Sami_ : sujet ; _prête_ : verbe ; _son ballon_ : COD ; _à Rose_ : COI'], ['_Dans la nuit, la route devient dangereuse._', '_dans la nuit_ : CC de temps ; _la route_ : sujet ; _devient_ : verbe ; _dangereuse_ : attribut du sujet']]],
+  ['43', 'v', 'Analyse la phrase entière.', [['_Malgré ses efforts, le vieil homme ne se souvenait plus de son nom._', '_malgré ses efforts_ : CC d’opposition ; _le vieil homme_ : sujet ; _ne se souvenait plus_ : verbe ; _de son nom_ : COI'], ['_Chaque matin, elle leur apporte du pain frais._', '_chaque matin_ : CC de temps ; _elle_ : sujet ; _leur_ : COI ; _apporte_ : verbe ; _du pain frais_ : COD']]]
+] },
+/* ---------- LA PHRASE ---------- */
+{ id: 'types-formes', t: 'Les types et les formes de phrases', dom: 'phrase', niv: '6543', nt: ['P03', 'P04', 'P05', 'V21'], b: [
+  ['', 'def', 'Une phrase a toujours {un seul type}. Elle peut prendre en plus {une ou plusieurs formes}.'],
+  ['', 'h', 'Les trois types'],
+  ['', 'tab', ['Type', 'À quoi il sert', 'Exemple'], [['{déclaratif}', 'donner une information', '_Cette chimiste travaille dans un laboratoire._'], ['{interrogatif}', 'poser une question', '_Qui travaille un jour férié ?_'], ['{impératif}', 'donner un ordre, un conseil, une interdiction', '_Ouvrez la fenêtre._']]],
+  ['', 'h', 'Les formes'],
+  ['6', 'tab', ['Forme', 'Comment la reconnaitre', 'Exemple'], [['{négative}', '_ne… pas, ne… plus, ne… jamais, ne… rien_', '_Elles *n’*aiment *pas* les fraises._'], ['{exclamative}', 'une émotion forte, un point d’exclamation', '_Ouvrez la fenêtre *!* Quelle belle vue *!*_']]],
+  ['5', 'tab', ['Forme', 'Comment la reconnaitre', 'Exemple'], [['{négative}', '_ne… pas, ne… plus, ne… jamais, ne… rien_', '_Elles *n’*aiment *pas* les fraises._'], ['{exclamative}', 'une émotion forte, un point d’exclamation', '_Quelle belle vue *!*_'], ['{passive}', 'le sujet subit l’action ; auxiliaire _être_ + participe passé', '_La scène *a été racontée* par deux témoins._']]],
+  ['43', 'tab', ['Forme', 'Comment la reconnaitre', 'Exemple'], [['{négative}', '_ne… pas, ne… plus, ne… guère, ne… aucun_', '_Elles *n’*aiment *pas* les fraises._'], ['{exclamative}', 'une émotion forte, un point d’exclamation', '_Quelle belle vue *!*_'], ['{passive}', 'le sujet subit l’action ; auxiliaire _être_ + participe passé', '_La scène *a été racontée* par deux témoins._'], ['{impersonnelle}', 'sujet _il_ qui ne remplace personne', '_*Il* est arrivé un accident._ (= un accident est arrivé)']]],
+  ['', 'h', 'Les trois façons de poser une question'],
+  ['', 'tab', ['Niveau de langue', 'Construction', 'Exemple'], [['familier', 'ordre de la phrase déclarative', '_Tu viens ?_'], ['courant', '_est-ce que_', '_Est-ce que tu viens ?_'], ['soutenu', 'sujet {inversé}', '_Viens-tu ?_']]],
+  ['6', 'att', 'L’exclamation n’est pas un type : on peut s’exclamer avec une phrase déclarative (_Il neige !_) ou impérative (_Viens !_).'],
+  ['5', 'att', 'À l’écrit, la négation a {deux mots}. N’oublie pas *ne* : _Je *ne* sais *pas*._ À l’impératif, le verbe n’a pas de sujet exprimé.'],
+  ['43', 'att', 'Un type peut servir à autre chose que son rôle habituel : _Peux-tu fermer la porte ?_ est une question par sa forme, mais un ordre par son sens.'],
+  ['3', 'astuce', '*Impersonnel ou personnel ?* Je remplace _il_ par un nom. _Il manque deux livres_ : impossible (forme impersonnelle). _Il manque le bus_ → _Tom manque le bus_ (forme personnelle).'],
+  ['6', 'v', 'Donne le type et la forme, s’il y en a une.', [['_Ne cours pas dans le couloir._', 'type impératif, forme négative'], ['_Où habites-tu ?_', 'type interrogatif'], ['_Comme il fait chaud !_', 'type déclaratif, forme exclamative'], ['_Le train est en retard._', 'type déclaratif']]],
+  ['5', 'v', 'Donne le type et la forme, s’il y en a une.', [['_Le château fut construit par un roi._', 'type déclaratif, forme passive'], ['_N’est-il jamais venu ?_', 'type interrogatif, forme négative'], ['_Prenez place._', 'type impératif'], ['_Je n’ai rien vu !_', 'type déclaratif, formes négative et exclamative']]],
+  ['43', 'v', 'Donne le type et les formes, s’il y en a.', [['_Il ne reste aucune place._', 'type déclaratif, formes négative et impersonnelle'], ['_Le voleur a-t-il été arrêté ?_', 'type interrogatif, forme passive'], ['_Ne soyez pas surpris par le bruit._', 'type impératif, formes négative et passive'], ['_Il se passe des choses étranges !_', 'type déclaratif, formes impersonnelle et exclamative']]]
+] },
+{ id: 'phrase-complexe', t: 'La phrase simple et la phrase complexe', dom: 'phrase', niv: '6543', nt: ['P14', 'P15', 'P16', 'P17', 'P18', 'P19', 'P20'], b: [
+  ['', 'def', 'Une *proposition* s’organise autour d’{un verbe conjugué}. Phrase *simple* : {une seule} proposition. Phrase *complexe* : {plusieurs} propositions.'],
+  ['', 'ex', ['_[Le printemps *arrive*.]_ → 1 verbe conjugué, phrase simple', '_[Le printemps *arrive*] et [les arbres *bourgeonnent*.]_ → 2 verbes conjugués, phrase complexe']],
+  ['', 'h', 'Trois façons de relier les propositions'],
+  ['', 'cartes', [['La juxtaposition', 'Un {signe de ponctuation} sépare les propositions : _, ; :_', '_[Le chat bondit]*,* [la souris s’enfuit.]_'], ['La coordination', 'Une {conjonction de coordination} (_mais, ou, et, or, ni, car_) ou un adverbe (_donc, puis, ensuite, pourtant_) les relie.', '_[Le chat bondit] *et* [la souris s’enfuit.]_'], ['La subordination', 'Une proposition {dépend} d’une autre : la *subordonnée* dépend de la *principale*.', '_[Le chat bondit] *[quand la souris s’enfuit.]*_']]],
+  ['', 'tests', [['Je compte les *verbes conjugués*.', '_Il dort car il est épuisé._', '_Il {dort} | car il {est} épuisé._', '2 verbes conjugués : 2 propositions.'], ['Je *supprime* une proposition.', '_Le chat bondit quand la souris s’enfuit._', '_Le chat bondit._ | _Quand la souris s’enfuit…_', 'La principale reste possible ; la subordonnée seule ne l’est pas.']]],
+  ['6', 'p', 'En 6^e^, tu apprends à reconnaitre la subordonnée qui commence par _quand, lorsque, parce que_ : elle est souvent *complément circonstanciel*.'],
+  ['5', 'h', 'Deux subordonnées à connaitre'],
+  ['5', 'tab', ['Subordonnée', 'Elle commence par', 'Fonction', 'Exemple'], [['*relative*', 'un pronom relatif : _qui, que, dont, où_', 'épithète du {nom}', '_J’entends le vent *qui gronde*._'], ['*circonstancielle*', 'une conjonction : _quand, parce que, pour que_', '{complément circonstanciel}', '_Je rentre *quand le vent gronde*._']]],
+  ['4', 'h', 'Les subordonnées à connaitre'],
+  ['4', 'tab', ['Subordonnée', 'Elle commence par', 'Fonction', 'Exemple'], [['*relative*', 'un pronom relatif : _qui, que, dont, où_', 'épithète du {nom}', '_J’entends le vent *qui gronde*._'], ['*circonstancielle*', 'une conjonction : _quand, parce que, si bien que_', '{complément circonstanciel}', '_Je rentre *parce que le vent gronde*._'], ['*complétive*', 'la conjonction _que_', 'le plus souvent {COD}', '_Je crois *que le vent gronde*._'], ['*interrogative indirecte*', '_si, qui, quand, comment…_', 'COD', '_Je me demande *si le vent gronde*._']]],
+  ['3', 'h', 'Les subordonnées à connaitre'],
+  ['3', 'tab', ['Subordonnée', 'Elle commence par', 'Fonction', 'Exemple'], [['*relative*', 'un pronom relatif', 'épithète du {nom}', '_J’entends le vent *qui gronde*._'], ['*circonstancielle*', 'une conjonction de subordination', '{complément circonstanciel}', '_Je rentre *bien que le vent se calme*._'], ['*complétive*', 'la conjonction _que_', '{COD}, sujet, attribut…', '_Je crois *que le vent gronde*._'], ['*interrogative indirecte*', '_si, qui, quand, comment…_', '{COD}', '_Je me demande *si le vent gronde*._'], ['*infinitive*', 'pas de mot subordonnant ; verbe à l’infinitif', 'COD', '_J’entends *le vent gronder*._'], ['*participiale*', 'pas de mot subordonnant ; verbe au participe', 'complément circonstanciel', '_*Le vent se calmant*, je sors._']]],
+  ['43', 'astuce', '*Complétive ou relative ?* Je remplace la subordonnée par _cela_ : _je crois *cela*_ → complétive. Je la supprime et il reste un nom : _j’entends *le vent*_ → relative.'],
+  ['6', 'att', 'L’infinitif ne compte pas : _Il veut *partir*_ contient un seul verbe conjugué (_veut_). C’est une phrase simple.'],
+  ['5', 'att', '_*Où*_ avec accent est un pronom relatif (_la ville *où* je vis_). _*Ou*_ sans accent est une conjonction de coordination.'],
+  ['4', 'att', 'Dans l’interrogative indirecte, il n’y a ni inversion du sujet, ni point d’interrogation : _Je me demande où *tu vas*._'],
+  ['3', 'att', 'Dans la subordonnée infinitive, l’infinitif a {son propre sujet} : _J’entends *le vent* gronder._ Dans _Je veux partir_, le sujet est le même : il n’y a pas de subordonnée.'],
+  ['6', 'v', 'Phrase simple ou complexe ?', [['_Mon petit frère adore les histoires de pirates._', 'simple (un verbe : _adore_)'], ['_Il ouvre le livre, il lit, il s’endort._', 'complexe : 3 propositions juxtaposées'], ['_Elle a froid mais elle continue._', 'complexe : 2 propositions coordonnées'], ['_Nous partirons quand tu seras prêt._', 'complexe : une principale et une subordonnée']]],
+  ['5', 'v', 'Comment les propositions sont-elles reliées ?', [['_Le roi parle, la foule se tait._', 'juxtaposition'], ['_Je connais un chemin qui mène au lac._', 'subordination (relative)'], ['_Il a plu, pourtant le sol est sec._', 'coordination par l’adverbe _pourtant_'], ['_Quand la cloche sonne, tout s’arrête._', 'subordination (circonstancielle)']]],
+  ['4', 'v', 'Donne la nature et la fonction de la subordonnée.', [['_J’espère que tu viendras._', 'complétive, COD de _espère_'], ['_Il ignore qui a gagné._', 'interrogative indirecte, COD de _ignore_'], ['_La maison où il est né est un musée._', 'relative, épithète de _maison_'], ['_Comme il pleuvait, il est rentré._', 'circonstancielle, CC de cause']]],
+  ['3', 'v', 'Donne la nature et la fonction de la subordonnée.', [['_La nuit venue, ils repartirent._', 'participiale, CC de temps'], ['_Il regarde les enfants jouer._', 'infinitive, COD de _regarde_'], ['_Que tu sois en retard m’étonne._', 'complétive, sujet de _étonne_'], ['_Dis-moi comment tu as fait._', 'interrogative indirecte, COD de _dis_']]]
+] },
+/* ---------- L’ORTHOGRAPHE ---------- */
+{ id: 'er-ou-e', t: 'Choisir entre -er et -é', dom: 'ortho', niv: '6543', nt: ['H03'], b: [
+  ['', 'def', 'Pour un verbe en *-er*, l’{infinitif} (_chant*er*_) et le {participe passé} (_chant*é*_) se prononcent de la même façon. Je remplace par un verbe qui fait entendre la différence.'],
+  ['', 'tab', ['Verbe', 'Infinitif', 'Participe passé'], [['1^er^ groupe : même son', '_mang*er*_', '_mang*é*_'], ['3^e^ groupe : son différent', '_{vendre}_', '_{vendu}_'], ['3^e^ groupe : son différent', '_{prendre}_', '_{pris}_']]],
+  ['', 'tests', [['Je remplace par *vendre* ou *vendu*.', '_Je vais chant…_', '_Je vais {vendre}._', 'Infinitif : _chant*er*_.'], ['Je remplace par *vendre* ou *vendu*.', '_Il a toujours chant…_', '_Il a toujours {vendu}._', 'Participe passé : _chant*é*_.']]],
+  ['65', 'h', 'Les indices'],
+  ['65', 'tab', ['Juste avant', 'J’écris', 'Exemple'], [['une préposition : _à, de, pour, sans_', '{*-er*}', '_pour jou*er*, sans parl*er*_'], ['un autre verbe : _vouloir, pouvoir, aller, devoir_', '{*-er*}', '_il veut jou*er*_'], ['l’auxiliaire _avoir_ ou _être_', '{*-é*}', '_il a jou*é*, il est tomb*é*_']]],
+  ['43', 'h', 'Toutes les fins en [e]'],
+  ['43', 'tab', ['Forme', 'Test avec *vendre*', 'Exemple'], [['*-er* : infinitif', '{vendre}', '_Il faut avanc*er*._'], ['*-é, -ée, -és, -ées* : participe passé', '{vendu}', '_Ils se sont avanc*és*._'], ['*-ez* : 2^e^ personne du pluriel', '{vendez}', '_Vous avanc*ez*._'], ['*-ai* : passé simple ou futur, avec _je_', '{vendis}, {vendrai}', '_J’avanc*ai*. J’avancer*ai*._'], ['*-ais, -ait, -aient* : imparfait', '{vendait}', '_Il avanç*ait*._']]],
+  ['65', 'att', 'Le participe passé employé avec _être_ s’accorde : _elle est tomb*ée*, ils sont tomb*és*_. L’infinitif, lui, ne s’accorde {jamais}.'],
+  ['43', 'att', 'Un mot peut se glisser entre l’auxiliaire et le participe : _Il a *beaucoup* march*é*. Il les a *tous* mang*és*._ Cherche l’auxiliaire plus loin.'],
+  ['65', 'v', 'Complète par *-er* ou *-é*.', [['_Il a oubli… son sac._', '_oubli*é*_ (il a vendu)'], ['_Tu dois rang… ta chambre._', '_rang*er*_ (tu dois vendre)'], ['_Sans hésit…, elle saute._', '_hésit*er*_ (sans vendre)'], ['_Le bus est arriv…_', '_arriv*é*_ (auxiliaire _être_)']]],
+  ['43', 'v', 'Complète par *-er, -é, -ez* ou *-ait*.', [['_Vous sav… bien qu’il va refus…_', '_sav*ez*_ (vous vendez) ; _refus*er*_ (il va vendre)'], ['_Il ferm… les yeux pour mieux écout…_', '_ferm*ait*_ (il vendait) ; _écout*er*_ (pour vendre)'], ['_Fatigu…, il s’est arrêt…_', '_fatigu*é*_, _arrêt*é*_ (vendu)'], ['_Avez-vous termin… de mang… ?_', '_termin*é*_ (vendu) ; _mang*er*_ (vendre)']]]
+] },
+{ id: 'accord-participe', t: 'Accorder le participe passé', dom: 'ortho', niv: '6543', nt: ['G14', 'G15', 'G16'], b: [
+  ['', 'def', 'Avec *être*, le participe passé s’accorde avec {le sujet}. Avec *avoir*, il {ne s’accorde pas} avec le sujet.'],
+  ['6', 'arbre', ['Quel est l’*auxiliaire* ?', [['*être*', ['Accord avec le *sujet*<small>_Les vaches *sont* sort*ies*._</small>', []]], ['*avoir*', ['Le *COD* est-il placé avant ?', [['non, ou pas de COD', ['Pas d’accord<small>_Ils *ont* sort*i* les livres._</small>', []]], ['oui : _les, la, l’_', ['Accord avec le *COD*<small>_Ils *les* ont sort*is*._</small>', []]]]]]]]],
+  ['543', 'arbre', ['Quel est l’*auxiliaire* ?', [['*être*', ['Accord avec le *sujet*<small>_Les vaches *sont* sort*ies*._</small>', []]], ['*avoir*', ['Y a-t-il un *COD* ?', [['non', ['Pas d’accord<small>_Elles *ont* dorm*i*._</small>', []]], ['oui, *après* le verbe', ['Pas d’accord<small>_Il a sort*i* les livres._</small>', []]], ['oui, *avant* le verbe', ['Accord avec le *COD*<small>_Les livres, il *les* a sort*is*._</small>', []]]]]]]]],
+  ['', 'h', 'Avec être'],
+  ['', 'ex', ['_Les vaches sont sort*ies* de l’étable._ → sujet féminin pluriel : *-es*', '_Mon frère est part*i*, ma sœur est part*ie*._']],
+  ['', 'h', 'Avec avoir'],
+  ['6', 'p', 'Le plus souvent, le COD est après le verbe : pas d’accord. S’il est placé avant, c’est un pronom (_la, les, l’_) et le participe s’accorde avec lui.'],
+  ['6', 'ex', ['_Il a sort*i* les livres._ → COD après : {pas d’accord}', '_Les livres, il *les* a sort*is*._ → COD _les_ (les livres) avant : {accord}']],
+  ['54', 'tests', [['Je cherche le COD : verbe + *qui ? quoi ?*', '_Il a sorti les livres._', 'sorti quoi ? {_les livres_}', 'COD après le verbe : pas d’accord.'], ['Je cherche le COD : verbe + *qui ? quoi ?*', '_Les livres, il les a sortis._', 'sorti quoi ? {_les_}, mis pour _les livres_', 'COD avant : masculin pluriel, *-s*.']]],
+  ['3', 'tests', [['Je cherche le COD, puis ce qu’il représente.', '_Les livres, il les a sortis._', '_les_ = {_les livres_}', 'COD avant : masculin pluriel.'], ['Le COD peut être le pronom relatif *que*.', '_les lettres qu’il a écrites_', '_que_ = {_les lettres_}', 'COD avant : féminin pluriel.'], ['Le COD peut être dans une question.', '_Quelles lettres a-t-il écrites ?_', '_{quelles lettres}_', 'COD avant : féminin pluriel.']]],
+  ['5', 'att', 'Pour reconnaitre l’auxiliaire _être_, attention à _*a été*_ : _Elles *ont été* invit*ées*._ C’est bien le verbe _être_ : accord avec le sujet.'],
+  ['4', 'att', '_*Elles ont été invitées*_ : _ont été_ est une forme du verbe _être_ → accord avec le sujet. Le pronom *en* ne commande jamais l’accord : _Des pommes, j’*en* ai mang*é*._'],
+  ['3', 'att', 'Avec un *verbe pronominal*, je cherche le COD comme avec _avoir_ : _Elle s’est lav*ée*_ (elle a lavé elle-même : COD avant) ; _Elle s’est lav*é* les mains_ (COD _les mains_ après). Le pronom *en* ne commande jamais l’accord.'],
+  ['65', 'astuce', 'Pour entendre l’accord, remplace par *pris* ou *prise* : _Les fleurs, il les a cueillies → il les a *prises*._'],
+  ['43', 'astuce', 'Pour entendre l’accord, je remplace par un participe comme _pris/prise, mis/mise, écrit/écrite_ : _la photo que j’ai (faire) → que j’ai *prise*_, donc _que j’ai fait*e*_.'],
+  ['6', 'v', 'Accorde le participe passé.', [['_Mes amies sont (venir)._', '_venu*es*_ (sujet féminin pluriel)'], ['_Nous avons (manger) des crêpes._', '_mang*é*_ (COD après)'], ['_La porte est (fermer)._', '_ferm*ée*_ (sujet féminin singulier)'], ['_Ces photos, je les ai (garder)._', '_gard*ées*_ (COD _les_ avant)']]],
+  ['5', 'v', 'Accorde le participe passé.', [['_Les princesses ont (attendre) le dragon._', '_attend*u*_ (COD après)'], ['_Le dragon les a (attendre)._', '_attend*ues*_ (COD _les_ = les princesses)'], ['_Les portes ont été (ouvrir)._', '_ouvert*es*_ (_ont été_ : verbe être)'], ['_Elles ont (courir) longtemps._', '_cour*u*_ (pas de COD)']]],
+  ['4', 'v', 'Accorde le participe passé.', [['_La lettre, il l’a (écrire) hier._', '_écrit*e*_ (COD _l’_ = la lettre)'], ['_Elles sont (redevenir) amies._', '_redevenu*es*_ (sujet)'], ['_Des erreurs, il en a (faire)._', '_fait_ (_en_ ne commande pas l’accord)'], ['_Ils ont (parler) aux voisines._', '_parl*é*_ (COI, pas de COD)']]],
+  ['3', 'v', 'Accorde le participe passé.', [['_Les efforts qu’elle a (fournir) ont payé._', '_fourni*s*_ (_que_ = les efforts)'], ['_Combien de pages as-tu (lire) ?_', '_lu*es*_ (COD avant : combien de pages)'], ['_Elles se sont (parler)._', '_parl*é*_ (parler à qui ? _se_ est COI)'], ['_La décision que j’ai (prendre)._', '_pris*e*_ (_que_ = la décision)']]]
+] },
+{ id: 'homophones-cles', t: 'Quatre familles d’homophones', dom: 'ortho', niv: '6543', nt: ['H01', 'H02', 'H04', 'H05'], b: [
+  ['', 'def', 'Des *homophones* se prononcent {de la même façon} mais ne s’écrivent pas pareil. Pour choisir, je {remplace} par un autre mot.'],
+  ['6', 'tab', ['Mot', 'Nature', 'Je remplace par…', 'Exemple'], [['*a*', 'verbe _avoir_', '{_avait_}', '_Il *a* un chien. → Il *avait* un chien._'], ['*à*', 'préposition', '_avait_ : impossible', '_J’habite *à* Marseille._'], ['*est*', 'verbe _être_', '{_était_}', '_Il *est* venu. → Il *était* venu._'], ['*et*', 'conjonction', '{_et puis_}', '_le bus *et* le train → le bus *et puis* le train_'], ['*ses*', 'déterminant possessif', '{_son, sa_}', '_*ses* amis → *son* ami_'], ['*ces*', 'déterminant démonstratif', '{_ce, cet, cette_}', '_*ces* livres → *ce* livre_'], ['*les* + nom', 'article', '{_le, la_}', '_*les* chiens → *le* chien_'], ['*les* + verbe', 'pronom personnel', '{_le, la_}', '_Il *les* mange. → Il *le* mange._']]],
+  ['5', 'tab', ['Mot', 'Nature', 'Je remplace par…', 'Exemple'], [['*ses*', 'déterminant possessif', '{_son, sa_}', '_*ses* amis → *son* ami_'], ['*ces*', 'déterminant démonstratif', '{_ce, cet, cette_}', '_*ces* livres → *ce* livre_'], ['*c’est*', '_ce_ + verbe _être_', '{_cela est_}', '_*C’est* beau. → *Cela est* beau._'], ['*s’est*', '_se_ + auxiliaire _être_', '{_je me suis_}', '_Il *s’est* trompé. → *Je me suis* trompé._'], ['*la*', 'article ou pronom', '{_les_}', '_*la* porte → *les* portes_'], ['*l’a*', '_le_ ou _la_ + verbe _avoir_', '{_l’avait_}', '_Il *l’a* vu. → Il *l’avait* vu._'], ['*là*', 'adverbe', '{_ici_}', '_Reste *là*. → Reste *ici*._'], ['*leur* + verbe', 'pronom personnel, invariable', '{_lui_}', '_Je *leur* parle. → Je *lui* parle._'], ['*leur(s)* + nom', 'déterminant possessif', '{_son, ses_}', '_*leurs* livres → *ses* livres_']]],
+  ['43', 'tab', ['Mot', 'Nature', 'Je remplace par…', 'Exemple'], [['*sans*', 'préposition', 'contraire : {_avec_}', '_*sans* peur → *avec* peur_'], ['*s’en*', '_se_ + _en_', '{_m’en_}', '_Il *s’en* va. → Je *m’en* vais._'], ['*quand*', 'conjonction, adverbe', '{_lorsque, à quel moment_}', '_*Quand* il pleut → *lorsqu’*il pleut_'], ['*quant à*', 'locution prépositive', '{_en ce qui concerne_}', '_*Quant à* moi → *en ce qui me concerne*_'], ['*qu’en*', '_que_ + _en_', '_que_ … _en_', '_*Qu’en* dis-tu ? → Tu *en* dis quoi ?_'], ['*si*', 'conjonction, adverbe', '_à condition que, tellement_', '_*Si* tu viens… ; il est *si* grand !_'], ['*s’y*', '_se_ + _y_', '{_m’y_}', '_Il *s’y* perd. → Je *m’y* perds._'], ['*tout*', 'adverbe', '{_entièrement_}', '_Ils sont *tout* petits._'], ['*tous*', 'déterminant ou pronom pluriel', '{_toutes_}, au féminin', '_*tous* les jours → *toutes* les nuits_']]],
+  ['3', 'tab', ['Mot', 'Sens', 'Je remplace par…', 'Exemple'], [['*quel que* + _être_', 'peu importe', '_peu importe_', '_*Quelle que* soit l’heure_ (accord avec _heure_)'], ['*quelque(s)* + nom', 'un certain nombre', '{_plusieurs_}', '_*quelques* jours → *plusieurs* jours_'], ['*quoique*', 'opposition', '{_bien que_}', '_*Quoiqu’*il pleuve → *bien qu’*il pleuve_'], ['*quoi que*', 'peu importe ce que', '_quelle que soit la chose que_', '_*Quoi que* tu dises_'], ['*plutôt*', 'préférence', '_de préférence_', '_*Plutôt* mourir !_'], ['*plus tôt*', 'moment', '{_plus tard_}', '_Il arrive *plus tôt*. → Il arrive *plus tard*._']]],
+  ['', 'astuce', 'Fais l’essai {à voix basse} avec la phrase entière. Si la phrase reste correcte, tu as trouvé.'],
+  ['6', 'att', '_*Ces*_ ou _*ses*_ ? Demande-toi : à qui sont ces objets ? _Victor a perdu *ses* gants_ (les siens) _et a acheté *ces* moufles-ci_ (celles que je montre).'],
+  ['5', 'att', 'Devant un verbe, _*leur*_ ne prend jamais de *s* : _Je *leur* donne *leurs* cahiers._'],
+  ['6', 'v', 'Complète.', [['_Émilie (a/à) réussi (a/à) prendre son bus._', '_*a* réussi *à* prendre_'], ['_Ton costume (et/est) joli (et/est) original._', '_*est* joli *et* original_'], ['_Il range (ces/ses) affaires dans son sac._', '_*ses* affaires_ (les siennes)'], ['_Regarde (ces/ses) nuages, là-bas !_', '_*ces* nuages_ (ceux que je montre)']]],
+  ['5', 'v', 'Complète.', [['_(C’est/S’est) lui qui (c’est/s’est) levé._', '_*C’est* lui qui *s’est* levé_'], ['_(La/L’a/Là) clé ? Il (la/l’a/là) perdue._', '_*La* clé ? Il *l’a* perdue_'], ['_Je (leur/leurs) rends (leur/leurs) ballons._', '_Je *leur* rends *leurs* ballons_'], ['_Elle aime (ces/ses) deux frères._', '_*ses* deux frères_ (les siens)']]],
+  ['4', 'v', 'Complète.', [['_Il (sans/s’en) souvient (sans/s’en) effort._', '_Il *s’en* souvient *sans* effort_'], ['_(Quand/Quant/Qu’en) pensez-vous ?_', '_*Qu’en* pensez-vous ?_'], ['_Elle ne (si/s’y) attendait pas._', '_Elle ne *s’y* attendait pas_'], ['_(Tout/Tous) les élèves sont là._', '_*Tous* les élèves_']]],
+  ['3', 'v', 'Complète.', [['_(Quoique/Quoi que) tu fasses, préviens-moi._', '_*Quoi que* tu fasses_ (peu importe ce que)'], ['_(Quelque/Quelle que) soit ta décision…_', '_*Quelle que* soit ta décision_'], ['_Viens (plutôt/plus tôt) que d’habitude._', '_*plus tôt*_ (contraire : plus tard)'], ['_(Quand/Quant) à lui, il (sans/s’en) moque._', '_*Quant* à lui, il *s’en* moque_']]]
+] },
+{ id: 'adjectifs-couleur', t: 'Accorder les adjectifs de couleur', dom: 'ortho', niv: '6543', nt: ['G11', 'G10'], b: [
+  ['', 'def', 'Un adjectif de couleur s’accorde {comme les autres adjectifs}, sauf s’il vient {d’un nom} ou s’il est formé de {plusieurs mots}.'],
+  ['6', 'arbre', ['La couleur est écrite en…', [['*un seul mot*', ['Est-ce aussi le nom d’une chose ?', [['non', ['Accord<small>_des robes vert*es*_</small>', []]], ['oui : _marron, orange_', ['Invariable<small>_des baskets *orange*_</small>', []]]]]], ['*plusieurs mots*', ['Invariable<small>_des yeux *bleu clair*_</small>', []]]]]],
+  ['543', 'arbre', ['La couleur est écrite en…', [['*un seul mot*', ['Vient-elle du nom d’une chose ?', [['non', ['Accord<small>_des robes vert*es*_</small>', []]], ['oui : _marron, orange, olive_', ['Invariable<small>_des baskets *orange*_</small>', []]], ['_rose, mauve, fauve, pourpre, écarlate_', ['Accord<small>_des fleurs mauv*es*_</small>', []]]]]], ['*plusieurs mots*', ['Invariable<small>_des yeux *bleu clair*_</small>', []]]]]],
+  ['', 'tab', ['Je vérifie', 'Exemples'], [['Un adjectif simple : {accord}', '_une jupe vert*e*, des murs blanc*s*, des chaussures noir*es*_'], ['Un nom employé comme couleur : {invariable}', '_des chaussures *marron*, un pull *turquoise*, des teints *olive*_'], ['Deux mots : {invariable}', '_des coquillages *jaune pâle*, une jupe *vert canard*_']]],
+  ['', 'astuce', 'J’essaie de dire _*de la couleur de…*_ : des chaussures _de la couleur du marron_ → invariable.'],
+  ['65', 'att', '_*Rose*_ et _*mauve*_ viennent de noms de fleurs, mais ils s’accordent : _des robes ros*es*, des fleurs mauv*es*_.'],
+  ['43', 'att', 'Six exceptions viennent d’un nom mais s’accordent : {_rose, mauve, fauve, pourpre, écarlate, incarnat_} : _des joues pourpr*es*, des pelages fauv*es*_.'],
+  ['43', 'p', 'Les couleurs coordonnées : _des drapeaux *bleu et blanc*_ (chaque drapeau a les deux couleurs) ; _des drapeaux *bleus et blancs*_ (certains sont bleus, d’autres blancs).'],
+  ['6', 'v', 'Accorde si c’est nécessaire.', [['_des yeux (marron)_', '_marron_ (nom d’un fruit)'], ['_des feuilles (jaune)_', '_jaune*s*_'], ['_une veste (bleu foncé)_', '_bleu foncé_ (deux mots)'], ['_des chaussettes (gris)_', '_gris*es*_']]],
+  ['5', 'v', 'Accorde si c’est nécessaire.', [['_des rideaux (orange)_', '_orange_'], ['_des bonbons (rose)_', '_rose*s*_ (exception)'], ['_des chevelures (châtain clair)_', '_châtain clair_ (deux mots)'], ['_des pierres (noir)_', '_noir*es*_']]],
+  ['43', 'v', 'Accorde si c’est nécessaire.', [['_des lèvres (écarlate)_', '_écarlate*s*_ (exception)'], ['_des tentures (or)_', '_or_ (nom d’un métal)'], ['_des mers (vert émeraude)_', '_vert émeraude_ (deux mots)'], ['_des nuages (violet)_', '_violet*s*_']]]
+] }
+];
+
+;
 window.NOTIONS_LABO = {"P01": {"nom": "Verbe conjugué : repérage (temps composés, pronominal, négation)", "niv": {"6": "A", "5": "R", "4": "R", "3": "R"}, "fle": "A1", "manip": "encadrer par <i>ne… pas</i> ; changer le temps", "lots": ["verbe-sujet"]}, "P02": {"nom": "Sujet : natures, sujet inversé, multiple, séparé, éloigné", "niv": {"6": "A", "5": "A", "4": "A", "3": "R"}, "fle": "A1", "manip": "encadrer par <i>c’est… qui</i> ; remplacer par un pronom", "lots": ["verbe-sujet"]}, "P03": {"nom": "Types de phrases (déclarative, interrogative, impérative)", "niv": {"6": "R", "5": "R", "4": "R", "3": "R"}, "fle": "A1", "manip": "transformer d’un type à l’autre", "lots": ["la-phrase-6e", "la-phrase-5e", "la-phrase"]}, "P04": {"nom": "Formes négative et exclamative", "niv": {"6": "R", "5": "R", "4": "R", "3": "R"}, "fle": "A1", "manip": "transformer ; <i>ne… pas</i>, <i>ne… jamais</i>, <i>ne… plus</i>", "lots": ["la-phrase-6e", "la-phrase-5e", "la-phrase"]}, "P05": {"nom": "Forme impersonnelle", "niv": {"6": "—", "5": "—", "4": "N", "3": "R"}, "fle": "—", "manip": "remplacer <i>il</i> par un GN : impossible", "lots": ["la-phrase"]}, "P06": {"nom": "Ponctuation : rôle syntaxique", "niv": {"6": "R", "5": "N", "4": "R", "3": "A"}, "fle": "A2", "manip": "déplacer ou supprimer une virgule et comparer le sens", "lots": ["la-phrase-5e"]}, "P07": {"nom": "COD et COI", "niv": {"6": "A", "5": "A", "4": "R", "3": "R"}, "fle": "A2", "manip": "pronominaliser ; ni déplaçable ni supprimable", "lots": ["fonctions-6e", "fonctions-5e", "fonctions"]}, "P08": {"nom": "Attribut du sujet (à distinguer du COD)", "niv": {"6": "A", "5": "R", "4": "R", "3": "R"}, "fle": "A2", "manip": "remplacer le verbe par <i>être</i>", "lots": ["fonctions-6e", "fonctions-5e", "fonctions"]}, "P09": {"nom": "Attribut du COD", "niv": {"6": "—", "5": "—", "4": "—", "3": "N"}, "fle": "—", "manip": "remplacer par COD + <i>être</i> + attribut", "lots": ["fonctions"]}, "P10": {"nom": "CC de temps, de lieu, de cause", "niv": {"6": "A", "5": "R", "4": "R", "3": "R"}, "fle": "A2", "manip": "déplacer ; supprimer", "lots": ["fonctions-6e", "fonctions-5e", "fonctions"]}, "P11": {"nom": "CC de moyen, de manière, de but", "niv": {"6": "—", "5": "N", "4": "R", "3": "R"}, "fle": "B1", "manip": "déplacer ; poser la question avec prudence", "lots": ["fonctions-5e", "fonctions"]}, "P12": {"nom": "CC de conséquence", "niv": {"6": "—", "5": "—", "4": "N", "3": "R"}, "fle": "—", "manip": "déplacer ; reformuler avec <i>donc</i>", "lots": ["fonctions"]}, "P13": {"nom": "CC d’opposition (concession), d’hypothèse (condition), de comparaison", "niv": {"6": "—", "5": "—", "4": "—", "3": "N"}, "fle": "—", "manip": "reformuler avec <i>bien que</i>, <i>si</i>, <i>comme</i>", "lots": ["fonctions"]}, "P14": {"nom": "Proposition ; phrase simple et phrase complexe", "niv": {"6": "A", "5": "R", "4": "R", "3": "R"}, "fle": "A2", "manip": "compter les verbes conjugués", "lots": ["la-phrase-6e", "propositions-crochets"]}, "P15": {"nom": "Juxtaposition et coordination", "niv": {"6": "R", "5": "R", "4": "R", "3": "R"}, "fle": "A2", "manip": "remplacer la ponctuation par une conjonction", "lots": ["propositions-analyse", "propositions-crochets"]}, "P16": {"nom": "Subordination : principale, subordonnée, conjonction de subordination", "niv": {"6": "N", "5": "R", "4": "A", "3": "A"}, "fle": "B1", "manip": "supprimer la subordonnée : la principale reste", "lots": ["propositions-analyse", "propositions-crochets"]}, "P17": {"nom": "Subordonnée relative et pronom relatif (antécédent)", "niv": {"6": "—", "5": "N", "4": "R", "3": "A"}, "fle": "B1", "manip": "remplacer la relative par un adjectif", "lots": ["natures-difficulte", "propositions-analyse"]}, "P18": {"nom": "Subordonnée conjonctive complétive", "niv": {"6": "—", "5": "—", "4": "N", "3": "R"}, "fle": "—", "manip": "remplacer par <i>cela</i>", "lots": ["propositions-analyse"]}, "P19": {"nom": "Subordonnée conjonctive circonstancielle", "niv": {"6": "N", "5": "R", "4": "R", "3": "A"}, "fle": "B1", "manip": "déplacer ; supprimer", "lots": ["propositions-analyse"]}, "P20": {"nom": "Subordonnée interrogative indirecte", "niv": {"6": "—", "5": "—", "4": "N", "3": "R"}, "fle": "—", "manip": "transformer une question directe", "lots": ["propositions-analyse"]}, "P21": {"nom": "Subordonnées infinitive et participiale", "niv": {"6": "—", "5": "—", "4": "—", "3": "N"}, "fle": "—", "manip": "remplacer par une conjonctive", "lots": ["propositions-analyse"]}, "P22": {"nom": "Adverbe", "niv": {"6": "R", "5": "R", "4": "R", "3": "R"}, "fle": "A2", "manip": "supprimer ; insérer <i>hier</i>, <i>aujourd’hui</i>, <i>demain</i>", "lots": ["natures-de-mots-6e", "natures-de-mots"]}, "P23": {"nom": "Préposition", "niv": {"6": "R", "5": "R", "4": "A", "3": "R"}, "fle": "A2", "manip": "remplacer par une autre préposition", "lots": ["natures-de-mots-6e", "natures-de-mots"]}, "P24": {"nom": "Conjonctions de coordination et de subordination", "niv": {"6": "A", "5": "R", "4": "A", "3": "R"}, "fle": "A2", "manip": "remplacer ; tester <i>mais, ou, et, donc, or, ni, car</i>", "lots": ["natures-de-mots-6e", "natures-de-mots", "connecteurs-logiques"]}, "P25": {"nom": "Situation d’énonciation (qui parle, à qui, où, quand)", "niv": {"6": "—", "5": "N", "4": "R", "3": "R"}, "fle": "A2", "manip": "changer d’énonciateur et observer les pronoms", "lots": ["discours-rapporte"]}, "P26": {"nom": "Discours direct (dialogue, ponctuation)", "niv": {"6": "R", "5": "N", "4": "R", "3": "R"}, "fle": "A2", "manip": "ponctuer un dialogue", "lots": ["discours-rapporte"]}, "P27": {"nom": "Discours indirect et concordance des temps", "niv": {"6": "—", "5": "—", "4": "N", "3": "A"}, "fle": "B1", "manip": "transposer du direct à l’indirect", "lots": ["discours-rapporte", "reecritures"]}, "P28": {"nom": "Discours indirect libre", "niv": {"6": "—", "5": "—", "4": "—", "3": "N"}, "fle": "—", "manip": "repérer les marques de l’indirect et du direct", "lots": ["discours-rapporte"]}, "P29": {"nom": "Reprises nominales et pronominales (antécédent)", "niv": {"6": "A", "5": "R", "4": "A", "3": "R"}, "fle": "A2", "manip": "remplacer ; retrouver l’antécédent", "lots": ["reprises-pronominales-6e", "reprises-pronominales"]}, "P30": {"nom": "Connecteurs logiques et indicateurs de temps", "niv": {"6": "R", "5": "A", "4": "A", "3": "A"}, "fle": "A2", "manip": "remplacer par un connecteur de même sens", "lots": ["connecteurs-logiques-6e", "connecteurs-logiques", "choisir-la-suite"]}, "P31": {"nom": "Modalisation", "niv": {"6": "—", "5": "—", "4": "—", "3": "N"}, "fle": "—", "manip": "ajouter ou retirer <i>peut-être</i>, <i>sans doute</i>", "lots": ["brevet-langue"]}, "V01": {"nom": "Radical, marque de temps, marque de personne ; groupes", "niv": {"6": "R", "5": "A", "4": "R", "3": "A"}, "fle": "A1", "manip": "segmenter la forme verbale", "lots": ["conjugaisons-6e", "conjugaisons"]}, "V02": {"nom": "Présent de l’indicatif", "niv": {"6": "R", "5": "R", "4": "R", "3": "R"}, "fle": "A1", "manip": "changer de personne", "lots": ["conjugaisons-6e", "conjugaisons"]}, "V03": {"nom": "Imparfait de l’indicatif", "niv": {"6": "R", "5": "R", "4": "R", "3": "R"}, "fle": "A2", "manip": "changer de personne", "lots": ["conjugaisons-6e", "conjugaisons"]}, "V04": {"nom": "Futur simple", "niv": {"6": "R", "5": "R", "4": "R", "3": "R"}, "fle": "A2", "manip": "changer de personne", "lots": ["conjugaisons-6e", "conjugaisons", "futur-conditionnel"]}, "V05": {"nom": "Passé simple", "niv": {"6": "A", "5": "A", "4": "R", "3": "R"}, "fle": "B1", "manip": "changer de personne", "lots": ["passe-simple-6e", "passe-simple", "passe-simple-textes"]}, "V06": {"nom": "Passé composé, plus-que-parfait ; choix de l’auxiliaire", "niv": {"6": "R", "5": "R", "4": "R", "3": "R"}, "fle": "A1", "manip": "remplacer l’auxiliaire", "lots": ["conjugaisons-6e", "auxiliaire-etre-avoir"]}, "V07": {"nom": "Futur antérieur et passé antérieur", "niv": {"6": "—", "5": "N", "4": "R", "3": "R"}, "fle": "—", "manip": "passer du simple au composé", "lots": ["conjugaisons"]}, "V08": {"nom": "Impératif présent", "niv": {"6": "N", "5": "R", "4": "R", "3": "R"}, "fle": "A1", "manip": "transformer une phrase déclarative", "lots": ["conjugaisons-6e", "conjugaison-modes"]}, "V09": {"nom": "Conditionnel présent", "niv": {"6": "N", "5": "A", "4": "R", "3": "R"}, "fle": "A2", "manip": "comparer futur et conditionnel (<i>-rai</i> / <i>-rais</i>)", "lots": ["conjugaisons-6e", "futur-conditionnel"]}, "V10": {"nom": "Conditionnel passé", "niv": {"6": "—", "5": "—", "4": "N", "3": "R"}, "fle": "B1", "manip": "passer du présent au passé", "lots": ["conjugaison-modes"]}, "V11": {"nom": "Subjonctif présent", "niv": {"6": "—", "5": "N", "4": "R", "3": "R"}, "fle": "B1", "manip": "<i>il faut que…</i>", "lots": ["conjugaison-modes"]}, "V12": {"nom": "Subjonctif passé", "niv": {"6": "—", "5": "—", "4": "N", "3": "R"}, "fle": "—", "manip": "<i>il faut que…</i> + auxiliaire", "lots": ["conjugaison-modes"]}, "V13": {"nom": "Subjonctif imparfait et plus-que-parfait (reconnaissance) ; <i>falloir</i>, <i>valoir</i>", "niv": {"6": "—", "5": "—", "4": "—", "3": "N"}, "fle": "—", "manip": "reconnaître dans un texte littéraire", "lots": ["conjugaison-modes"]}, "V14": {"nom": "Modes impersonnels : infinitif, participe, gérondif", "niv": {"6": "—", "5": "—", "4": "N", "3": "R"}, "fle": "A2", "manip": "remplacer par une forme conjuguée", "lots": ["conjugaison-modes"]}, "V15": {"nom": "Temps du discours et temps du récit", "niv": {"6": "N", "5": "R", "4": "R", "3": "R"}, "fle": "B1", "manip": "transposer un récit au présent", "lots": ["temps-valeurs", "temps-modes"]}, "V16": {"nom": "Valeurs du présent (énonciation, vérité générale, narration, habitude)", "niv": {"6": "—", "5": "N", "4": "R", "3": "R"}, "fle": "B1", "manip": "remplacer par un autre temps", "lots": ["temps-valeurs"]}, "V17": {"nom": "Passé simple et imparfait : premier plan, arrière-plan", "niv": {"6": "—", "5": "N", "4": "R", "3": "R"}, "fle": "B1", "manip": "remplacer l’un par l’autre et comparer", "lots": ["temps-valeurs", "passe-simple-textes"]}, "V18": {"nom": "Valeurs du futur et du conditionnel (futur dans le passé, hypothèse, erreur <i>si j’aurais</i>)", "niv": {"6": "N", "5": "A", "4": "A", "3": "R"}, "fle": "B1", "manip": "transposer au passé ; <i>si</i> + imparfait", "lots": ["futur-conditionnel", "temps-valeurs"]}, "V19": {"nom": "Aspect : accompli / non accompli, borné / non borné", "niv": {"6": "—", "5": "—", "4": "N", "3": "A"}, "fle": "—", "manip": "comparer temps simple et temps composé", "lots": ["temps-valeurs"]}, "V20": {"nom": "Emplois du subjonctif (souhait, ordre, doute ; après <i>bien que</i>, <i>pour que…</i>)", "niv": {"6": "—", "5": "—", "4": "N", "3": "A"}, "fle": "—", "manip": "remplacer <i>je crois que</i> par <i>je doute que</i>", "lots": ["conjugaison-modes"]}, "V21": {"nom": "Voix active et voix passive ; complément d’agent", "niv": {"6": "—", "5": "N", "4": "A", "3": "A"}, "fle": "B1", "manip": "transformer actif / passif", "lots": ["voix-active-passive"]}, "G01": {"nom": "Nom commun, nom propre ; genre et nombre", "niv": {"6": "R", "5": "R", "4": "R", "3": "R"}, "fle": "A1", "manip": "changer le nombre ; ajouter un déterminant", "lots": ["natures-de-mots-6e", "genre-des-noms"]}, "G02": {"nom": "Déterminants : articles, possessifs, démonstratifs", "niv": {"6": "R", "5": "R", "4": "R", "3": "R"}, "fle": "A1", "manip": "remplacer un déterminant par un autre", "lots": ["natures-de-mots-6e", "natures-de-mots"]}, "G03": {"nom": "Article partitif ; déterminants interrogatifs, exclamatifs, indéfinis, numéraux", "niv": {"6": "—", "5": "N", "4": "R", "3": "R"}, "fle": "A1", "manip": "remplacer par un article", "lots": ["natures-de-mots"]}, "G04": {"nom": "Expansions du nom : adjectif épithète, complément du nom", "niv": {"6": "A", "5": "R", "4": "R", "3": "R"}, "fle": "A2", "manip": "supprimer les expansions ; remplacer par un adjectif", "lots": ["fonctions-6e", "natures-difficulte"]}, "G05": {"nom": "Apposition (à distinguer de l’épithète et du complément du nom)", "niv": {"6": "—", "5": "—", "4": "N", "3": "A"}, "fle": "—", "manip": "déplacer ; la virgule", "lots": ["fonctions"]}, "G06": {"nom": "Degrés de l’adjectif : comparatif, superlatif", "niv": {"6": "—", "5": "—", "4": "N", "3": "R"}, "fle": "A2", "manip": "insérer <i>plus</i>, <i>moins</i>, <i>aussi</i>, <i>le plus</i>", "lots": ["natures-de-mots"]}, "G07": {"nom": "Pronoms personnels et leur fonction ; <i>en</i>, <i>y</i>", "niv": {"6": "R", "5": "A", "4": "R", "3": "A"}, "fle": "A2", "manip": "remplacer un GN par un pronom", "lots": ["natures-de-mots-6e", "reprises-pronominales"]}, "G08": {"nom": "Pronoms démonstratifs et possessifs", "niv": {"6": "—", "5": "—", "4": "N", "3": "R"}, "fle": "A2", "manip": "remplacer le GN", "lots": ["natures-de-mots"]}, "G09": {"nom": "Pronoms indéfinis et interrogatifs", "niv": {"6": "—", "5": "—", "4": "—", "3": "N"}, "fle": "B1", "manip": "remplacer le GN", "lots": ["natures-de-mots"]}, "G10": {"nom": "Chaîne d’accords dans le GN", "niv": {"6": "R", "5": "R", "4": "A", "3": "A"}, "fle": "A1", "manip": "changer le genre ou le nombre du nom noyau", "lots": ["ou-est-l-erreur-6e", "ou-est-l-erreur", "accords-difficiles"]}, "G11": {"nom": "Pluriels et féminins particuliers (<i>-al / -aux</i>, <i>-x</i>, couleurs, nombres)", "niv": {"6": "A", "5": "R", "4": "A", "3": "R"}, "fle": "A2", "manip": "passer au pluriel ou au féminin", "lots": ["pluriels-feminins", "adjectifs-couleur", "ecriture-des-nombres"]}, "G12": {"nom": "Accord sujet-verbe (sujet multiple, inversé, éloigné)", "niv": {"6": "A", "5": "A", "4": "A", "3": "R"}, "fle": "A1", "manip": "encadrer le sujet par <i>c’est… qui</i>", "lots": ["ou-est-l-erreur-6e", "ou-est-l-erreur", "verbe-sujet"]}, "G13": {"nom": "Accord de l’attribut du sujet", "niv": {"6": "R", "5": "R", "4": "R", "3": "R"}, "fle": "A2", "manip": "remplacer le verbe par <i>être</i>", "lots": ["ou-est-l-erreur"]}, "G14": {"nom": "Participe passé employé avec <i>être</i>", "niv": {"6": "R", "5": "R", "4": "R", "3": "R"}, "fle": "A2", "manip": "remplacer par un adjectif (<i>vendu</i> / <i>vendue</i>)", "lots": ["accords-participe-passe-6e", "accords-participe-passe-5e"]}, "G15": {"nom": "Participe passé employé avec <i>avoir</i> (COD placé avant ou après, pronom personnel)", "niv": {"6": "N", "5": "A", "4": "A", "3": "R"}, "fle": "B1", "manip": "chercher le COD et sa place (flèche)", "lots": ["accords-participe-passe-6e", "accords-participe-passe-5e", "accords-participe-passe-4e"]}, "G16": {"nom": "Participe passé avec <i>avoir</i>, COD pronom relatif", "niv": {"6": "—", "5": "—", "4": "—", "3": "N"}, "fle": "—", "manip": "remonter au pronom relatif puis à l’antécédent", "lots": ["accords-participe-passe"]}, "H01": {"nom": "<i>a / à, et / est, on / ont, son / sont, ou / où</i>", "niv": {"6": "R", "5": "R", "4": "R", "3": "R"}, "fle": "A2", "manip": "remplacer par <i>avait</i>, <i>était</i>, <i>avaient…</i>", "lots": ["homophones", "homophones-2"]}, "H02": {"nom": "<i>ces / ses / c’est / s’est, ce / se, la / l’a / là, ma / m’a, ta / t’a</i>", "niv": {"6": "A", "5": "R", "4": "R", "3": "R"}, "fle": "B1", "manip": "changer de personne ou de nombre", "lots": ["homophones", "homophones-2"]}, "H03": {"nom": "Fins de verbes en [e] : <i>é / er / ez / ait</i>", "niv": {"6": "A", "5": "R", "4": "R", "3": "R"}, "fle": "A2", "manip": "remplacer par <i>vendre</i> / <i>vendu</i>", "lots": ["ecrire-verbes-6e5e", "ecrire-verbes-4e3e"]}, "H04": {"nom": "<i>leur / leurs, tout / tous, mon / m’ont, peu / peut, près / prêt</i>", "niv": {"6": "A", "5": "R", "4": "R", "3": "R"}, "fle": "B1", "manip": "changer de nombre", "lots": ["homophones-3", "leur-leurs"]}, "H05": {"nom": "<i>sans / s’en, dans / d’en, quand / quant / qu’en, ni / n’y, si / s’y, des / dès</i>", "niv": {"6": "—", "5": "A", "4": "R", "3": "R"}, "fle": "—", "manip": "décomposer : <i>se</i> + <i>en</i>", "lots": ["homophones-4"]}, "H06": {"nom": "<i>quel que / quelque, quoique / quoi que, plutôt / plus tôt, du / dû, davantage</i>", "niv": {"6": "—", "5": "—", "4": "A", "3": "A"}, "fle": "—", "manip": "remplacer par <i>bien que</i>, <i>plus tard</i>", "lots": ["homophones-5"]}, "H07": {"nom": "Homophones nom / verbe (<i>travail</i> / <i>travaille</i>), <i>voir</i> / <i>voire</i>, <i>censé</i> / <i>sensé</i>", "niv": {"6": "N", "5": "R", "4": "—", "3": "—"}, "fle": "—", "manip": "remplacer par un autre nom ou verbe", "lots": ["homophones-6", "homophones-7"]}, "H08": {"nom": "Lettres muettes et familles de mots", "niv": {"6": "R", "5": "R", "4": "R", "3": "R"}, "fle": "A2", "manip": "chercher un mot de la même famille", "lots": ["lettres-muettes"]}, "H09": {"nom": "Consonnes doubles, accents ; rectifications de 1990", "niv": {"6": "R", "5": "R", "4": "R", "3": "R"}, "fle": "—", "manip": "comparer les deux graphies admises", "lots": ["consonnes-doubles"]}, "H10": {"nom": "Mots invariables fréquents ; genre des noms trompeurs", "niv": {"6": "R", "5": "A", "4": "R", "3": "—"}, "fle": "A2", "manip": "ajouter un déterminant (<i>un</i> / <i>une</i>)", "lots": ["mots-invariables", "genre-des-noms"]}, "H11": {"nom": "Orthographe par l’étymologie (<i>ph</i>, <i>th</i>, <i>y</i>, <i>h</i>)", "niv": {"6": "—", "5": "A", "4": "A", "3": "A"}, "fle": "—", "manip": "retrouver la racine grecque ou latine", "lots": ["mots-grec-latin", "lettres-muettes"]}, "L01": {"nom": "Mots simples, dérivés, composés ; radical, préfixe, suffixe", "niv": {"6": "R", "5": "R", "4": "A", "3": "R"}, "fle": "B1", "manip": "décomposer ; former un dérivé", "lots": ["formation-des-mots"]}, "L02": {"nom": "Familles de mots", "niv": {"6": "R", "5": "R", "4": "R", "3": "—"}, "fle": "A2", "manip": "classer ; chercher l’intrus", "lots": ["formation-des-mots"]}, "L03": {"nom": "Racines latines et grecques ; étymologie", "niv": {"6": "A", "5": "A", "4": "A", "3": "A"}, "fle": "—", "manip": "deviner le sens par la racine", "lots": ["etymologie-flashcards", "etymologie-dominos", "mots-grec-latin", "latin-5e", "latin-4e", "latin-3e"]}, "L04": {"nom": "Emprunts et néologismes", "niv": {"6": "—", "5": "—", "4": "N", "3": "A"}, "fle": "—", "manip": "retrouver la langue d’origine", "lots": ["mots-ailleurs", "francais-ici-ailleurs"]}, "L05": {"nom": "Synonymes et antonymes", "niv": {"6": "R", "5": "R", "4": "R", "3": "R"}, "fle": "A2", "manip": "remplacer dans la phrase", "lots": ["relations-mots"]}, "L06": {"nom": "Homonymes et paronymes", "niv": {"6": "N", "5": "R", "4": "A", "3": "R"}, "fle": "B1", "manip": "employer dans une phrase", "lots": ["relations-mots"]}, "L07": {"nom": "Polysémie ; sens propre et sens figuré", "niv": {"6": "N", "5": "R", "4": "R", "3": "A"}, "fle": "B1", "manip": "changer le contexte", "lots": ["sens-figure-flashcards", "sens-figure-memory"]}, "L08": {"nom": "Hyperonymes et hyponymes", "niv": {"6": "N", "5": "R", "4": "—", "3": "—"}, "fle": "A2", "manip": "classer du général au particulier", "lots": ["relations-mots"]}, "L09": {"nom": "Champ lexical et champ sémantique", "niv": {"6": "—", "5": "N", "4": "R", "3": "R"}, "fle": "—", "manip": "relever les mots d’un thème", "lots": ["vocabulaire-5e"]}, "L10": {"nom": "Degré d’intensité et de généralité", "niv": {"6": "—", "5": "—", "4": "N", "3": "R"}, "fle": "—", "manip": "ranger du plus faible au plus fort", "lots": ["vocabulaire-4e"]}, "L11": {"nom": "Expressions figées et locutions", "niv": {"6": "A", "5": "R", "4": "R", "3": "A"}, "fle": "B1", "manip": "expliquer puis réemployer", "lots": ["expressions", "expressions-expert"]}, "L12": {"nom": "Niveaux de langue", "niv": {"6": "R", "5": "A", "4": "A", "3": "A"}, "fle": "B1", "manip": "transposer d’un niveau à l’autre", "lots": ["niveaux-de-langue", "argot-jeunes"]}, "L13": {"nom": "Variation de la langue (lieux, époques, situations)", "niv": {"6": "—", "5": "—", "4": "N", "3": "A"}, "fle": "—", "manip": "comparer deux façons de dire", "lots": ["francais-ici-ailleurs", "argot-jeunes"]}, "L14": {"nom": "Figures de style (comparaison, métaphore, personnification…)", "niv": {"6": "—", "5": "N", "4": "A", "3": "A"}, "fle": "—", "manip": "supprimer l’outil de comparaison (<i>comme</i>)", "lots": ["figures-de-style"]}, "L15": {"nom": "Oral et écrit : liaison, élision", "niv": {"6": "—", "5": "N", "4": "R", "3": "—"}, "fle": "A1", "manip": "lire à voix haute ; marquer la liaison", "lots": ["liaisons"]}, "L16": {"nom": "Vocabulaire enrichi par thème (rare, soutenu)", "niv": {"6": "A", "5": "A", "4": "A", "3": "A"}, "fle": "—", "manip": "réemployer dans une phrase", "lots": ["vocabulaire-6e", "vocabulaire-5e", "vocabulaire-4e", "vocabulaire-3e"]}};
 ;
 /* Parcours 6ᵉ — écrit pour le Laboratoire de la langue (M. Lesage, enseignant de français), licence CC BY-NC-SA 4.0.
@@ -12248,7 +12642,7 @@ window.DIAG_VAR = {
   },
   {
    "n": "H03",
-   "q": "Mon frère ___ moi.",
+   "q": "Mon frère ___ moi jouons au foot.",
    "r": "et",
    "o": [
     "et",
@@ -12302,6 +12696,4444 @@ window.DIAG_VAR = {
   }
  ]
 };
+
+;
+/* ====================================================================
+   Diagnostics d’entrée et examens de fin de parcours : d’autres versions de chaque question
+   (Augustin, 23/12/2026 : « Multiplie par 4 toutes les questions des diagnostics et des ceintures. Relis-les. »).
+   DIAG_VAR2[pid][i] = versions supplémentaires de NPARC[pid].diagnostic[i] (en plus de DIAG_VAR, diag-variantes.js) ;
+   SORTIE_VAR[pid][i] = versions de NPARC[pid].sortie[i]. Même notion (n), même type de question, même nombre de choix.
+   Le tirage et l’enregistrement sont dans parcours2.js (diagVs, diagTirer) ; les réponses sont ramenées à la première version.
+   Contenus du Laboratoire, CC BY-NC-SA 4.0. Phrases inventées pour l’exercice, sauf mention de l’auteur.
+   ==================================================================== */
+window.DIAG_VAR2 = {
+ "n6": [
+  [
+   {
+    "n": "P01",
+    "q": "Dans <i>Après le repas, ma grand-mère raconte une histoire.</i>, quel est le verbe conjugué ?",
+    "r": "raconte",
+    "o": [
+     "repas",
+     "grand-mère",
+     "raconte",
+     "histoire"
+    ],
+    "x": "On peut l’encadrer par <i>ne… pas</i> : <i>ma grand-mère ne raconte pas d’histoire</i>. Il change avec le temps : <i>racontait</i>."
+   },
+   {
+    "n": "P01",
+    "q": "Dans <i>Le dimanche, nous marchons au bord du canal.</i>, quel est le verbe conjugué ?",
+    "r": "marchons",
+    "o": [
+     "dimanche",
+     "marchons",
+     "bord",
+     "canal"
+    ],
+    "x": "On peut l’encadrer par <i>ne… pas</i> : <i>nous ne marchons pas</i>. Il change avec la personne : <i>je marche</i>."
+   }
+  ],
+  [
+   {
+    "n": "P02",
+    "q": "Dans <i>Derrière la porte attendait un livreur.</i>, quel est le sujet du verbe <i>attendait</i> ?",
+    "r": "un livreur",
+    "o": [
+     "Derrière la porte",
+     "un livreur",
+     "la porte"
+    ],
+    "x": "<i>C’est un livreur qui attendait</i> : on encadre le sujet par <b>c’est… qui</b>. Il est placé après le verbe."
+   },
+   {
+    "n": "P02",
+    "q": "Dans <i>Dans le ciel brillent les étoiles.</i>, quel est le sujet du verbe <i>brillent</i> ?",
+    "r": "les étoiles",
+    "o": [
+     "Dans le ciel",
+     "les étoiles",
+     "le ciel"
+    ],
+    "x": "<i>Ce sont les étoiles qui brillent</i> : on encadre le sujet par <b>ce sont… qui</b>. Il est placé après le verbe."
+   }
+  ],
+  [
+   {
+    "n": "P07",
+    "q": "Dans <i>Yanis écrit une lettre à sa grand-mère.</i>, quelle est la fonction de <i>à sa grand-mère</i> ?",
+    "r": "COI",
+    "o": [
+     "COD",
+     "COI",
+     "sujet"
+    ],
+    "x": "Yanis écrit <b>à qui</b> ? <i>à sa grand-mère</i> : le complément est introduit par la préposition <i>à</i>, c’est un COI. On le remplace par <i>lui</i>."
+   },
+   {
+    "n": "P07",
+    "q": "Dans <i>Le gardien ferme la grille du parc.</i>, quelle est la fonction de <i>la grille du parc</i> ?",
+    "r": "COD",
+    "o": [
+     "COD",
+     "COI",
+     "sujet"
+    ],
+    "x": "<i>Le gardien <b>la</b> ferme</i> : on le remplace par <i>la</i>, sans préposition. C’est un COD."
+   }
+  ],
+  [
+   {
+    "n": "P10",
+    "q": "Dans <i>À cause de la neige, le bus est en retard.</i>, <i>à cause de la neige</i> est un complément circonstanciel…",
+    "r": "de cause",
+    "o": [
+     "de temps",
+     "de lieu",
+     "de cause"
+    ],
+    "x": "Il répond à la question <b>pourquoi ?</b> : <i>pourquoi le bus est-il en retard ?</i> C’est un complément circonstanciel de cause."
+   },
+   {
+    "n": "P10",
+    "q": "Dans <i>Chaque samedi, Moussa joue au foot.</i>, <i>chaque samedi</i> est un complément circonstanciel…",
+    "r": "de temps",
+    "o": [
+     "de temps",
+     "de lieu",
+     "de cause"
+    ],
+    "x": "Il répond à la question <b>quand ?</b> : c’est un complément circonstanciel de temps."
+   }
+  ],
+  [
+   {
+    "n": "P16",
+    "q": "Combien de propositions dans <i>Le chien aboie.</i> ?",
+    "r": "1",
+    "o": [
+     "1",
+     "2",
+     "3"
+    ],
+    "x": "Un seul verbe conjugué, <i>aboie</i> : <b>un verbe conjugué, une proposition</b>. C’est une phrase simple."
+   },
+   {
+    "n": "P16",
+    "q": "Combien de propositions dans <i>Nina ouvre la fenêtre, regarde la rue et sourit.</i> ?",
+    "r": "3",
+    "o": [
+     "1",
+     "2",
+     "3"
+    ],
+    "x": "On compte les verbes conjugués : <i>ouvre</i>, <i>regarde</i>, <i>sourit</i>. <b>Trois verbes conjugués, trois propositions.</b>"
+   }
+  ],
+  [
+   {
+    "n": "V08",
+    "q": "Quelle phrase est à l’impératif ?",
+    "r": "Prends ton manteau !",
+    "o": [
+     "Tu prends ton manteau.",
+     "Prends ton manteau !",
+     "Tu prendras ton manteau."
+    ],
+    "x": "À l’impératif, <b>le sujet n’est pas exprimé</b> : on donne un ordre ou un conseil."
+   },
+   {
+    "n": "V08",
+    "q": "Quelle phrase est à l’impératif ?",
+    "r": "Écoutons la consigne.",
+    "o": [
+     "Nous écoutons la consigne.",
+     "Nous écouterons la consigne.",
+     "Écoutons la consigne."
+    ],
+    "x": "<i>Écoutons</i> : il n’y a <b>pas de sujet exprimé</b>. C’est l’impératif à la 1<sup>re</sup> personne du pluriel."
+   }
+  ],
+  [
+   {
+    "n": "V09",
+    "q": "Dans <i>Si tu venais avec nous, tu ___ la mer.</i>, quelle forme convient ?",
+    "r": "verrais",
+    "o": [
+     "verras",
+     "verrais"
+    ],
+    "x": "Après <b><i>si</i> + imparfait</b> (<i>si tu venais</i>), on emploie le conditionnel : <i>tu verrais</i>."
+   },
+   {
+    "n": "V09",
+    "q": "Dans <i>Si elle courait plus vite, elle ___ la course.</i>, quelle forme convient ?",
+    "r": "gagnerait",
+    "o": [
+     "gagnera",
+     "gagnerait"
+    ],
+    "x": "Après <b><i>si</i> + imparfait</b> (<i>si elle courait</i>), on emploie le conditionnel : <i>elle gagnerait</i>."
+   }
+  ],
+  [
+   {
+    "n": "V05",
+    "q": "<i>Ce matin-là, ils ___ très tôt.</i> (<i>partir</i>, passé simple)",
+    "r": "partirent",
+    "o": [
+     "partaient",
+     "partirent",
+     "partèrent"
+    ],
+    "x": "<i>partir</i> au passé simple : <i>il partit, ils partirent</i>. <i>partaient</i> est à l’imparfait."
+   },
+   {
+    "n": "V05",
+    "q": "<i>Soudain, les loups ___ dans la clairière.</i> (<i>surgir</i>, passé simple)",
+    "r": "surgirent",
+    "o": [
+     "surgissaient",
+     "surgirent",
+     "surgèrent"
+    ],
+    "x": "<i>surgir</i> (comme <i>finir</i>) au passé simple : <i>ils surgirent</i>. <i>surgissaient</i> est à l’imparfait."
+   }
+  ],
+  [
+   {
+    "n": "V15",
+    "q": "Dans un récit au passé, quel temps emploie-t-on surtout pour décrire le décor ?",
+    "r": "l’imparfait",
+    "o": [
+     "l’imparfait",
+     "le passé simple",
+     "le futur"
+    ],
+    "x": "L’<b>imparfait</b> sert à l’arrière-plan : décor, portraits, habitudes. Le passé simple raconte les actions qui font avancer l’histoire."
+   },
+   {
+    "n": "V15",
+    "q": "Dans <i>Il faisait nuit. Soudain, la porte claqua.</i>, quel verbe fait avancer l’histoire ?",
+    "r": "claqua",
+    "o": [
+     "faisait",
+     "claqua"
+    ],
+    "x": "<i>claqua</i>, au <b>passé simple</b>, est une action soudaine qui fait avancer le récit ; <i>faisait</i>, à l’imparfait, pose le décor."
+   }
+  ],
+  [
+   {
+    "n": "G10",
+    "q": "Quel groupe nominal est bien accordé ?",
+    "r": "des animaux sauvages",
+    "o": [
+     "des animals sauvages",
+     "des animaux sauvage",
+     "des animaux sauvages"
+    ],
+    "x": "<i>animal</i> fait <b><i>animaux</i></b> au pluriel, et l’adjectif s’accorde avec le nom : <i>sauvages</i>."
+   },
+   {
+    "n": "G10",
+    "q": "Quel groupe nominal est bien accordé ?",
+    "r": "de belles fleurs rouges",
+    "o": [
+     "de belle fleurs rouges",
+     "de belles fleurs rouge",
+     "de belles fleurs rouges"
+    ],
+    "x": "Les adjectifs s’accordent avec le nom <i>fleurs</i> (féminin pluriel) : <b><i>belles</i></b> et <b><i>rouges</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "G12",
+    "q": "<i>Le chant des oiseaux ___ toute la forêt.</i>",
+    "r": "remplit",
+    "o": [
+     "remplit",
+     "remplissent"
+    ],
+    "x": "Le sujet est <i>le chant</i> (<b>c’est le chant qui remplit</b>), au singulier ; <i>des oiseaux</i> complète le nom <i>chant</i>."
+   },
+   {
+    "n": "G12",
+    "q": "<i>Les feuilles du vieux chêne ___ en automne.</i>",
+    "r": "tombent",
+    "o": [
+     "tombe",
+     "tombent"
+    ],
+    "x": "Le noyau du sujet est <i>feuilles</i>, au pluriel : <b>ce sont les feuilles qui tombent</b>, pas le chêne."
+   }
+  ],
+  [
+   {
+    "n": "G14",
+    "q": "<i>Les voitures sont ___ devant l’école.</i>",
+    "r": "garées",
+    "o": [
+     "garé",
+     "garés",
+     "garées"
+    ],
+    "x": "Avec <b><i>être</i></b>, le participe passé s’accorde avec le sujet <i>les voitures</i> : féminin pluriel."
+   },
+   {
+    "n": "G14",
+    "q": "<i>Mon frère et mon père sont ___ au marché.</i>",
+    "r": "allés",
+    "o": [
+     "allé",
+     "allés",
+     "allées"
+    ],
+    "x": "Avec <b><i>être</i></b>, le participe passé s’accorde avec le sujet <i>mon frère et mon père</i> : masculin pluriel."
+   }
+  ],
+  [
+   {
+    "n": "G15",
+    "q": "<i>Les filles ont ___ toute la soirée.</i>",
+    "r": "dansé",
+    "o": [
+     "dansé",
+     "dansée",
+     "dansées"
+    ],
+    "x": "Avec <b><i>avoir</i></b>, le participe passé ne s’accorde pas avec le sujet : <i>elles ont dansé</i>."
+   },
+   {
+    "n": "G15",
+    "q": "<i>Mes voisines ont ___ un chaton.</i>",
+    "r": "trouvé",
+    "o": [
+     "trouvé",
+     "trouvée",
+     "trouvées"
+    ],
+    "x": "Avec <b><i>avoir</i></b>, le participe passé ne s’accorde pas avec le sujet : <i>elles ont trouvé</i>."
+   }
+  ],
+  [
+   {
+    "n": "H01",
+    "q": "<i>Mon frère ___ couru ___ la boulangerie.</i>",
+    "r": "a / à",
+    "o": [
+     "a / a",
+     "a / à",
+     "à / a",
+     "à / à"
+    ],
+    "x": "On peut dire <i>mon frère <b>avait</b> couru</i> : c’est le verbe <i>a</i>. On ne peut pas dire <i>avait la boulangerie</i> : c’est la préposition <i>à</i>."
+   },
+   {
+    "n": "H01",
+    "q": "<i>___ midi, Inès ___ mangé une salade.</i>",
+    "r": "à / a",
+    "o": [
+     "a / a",
+     "a / à",
+     "à / a",
+     "à / à"
+    ],
+    "x": "<i>avait midi</i> ne veut rien dire : préposition <i>à</i> (majuscule : À). <i>Inès <b>avait</b> mangé</i> : c’est le verbe <i>a</i>."
+   }
+  ],
+  [
+   {
+    "n": "H02",
+    "q": "<i>Paul prête ___ crayons à ___ élèves-là.</i>",
+    "r": "ses / ces",
+    "o": [
+     "ses / ses",
+     "ses / ces",
+     "ces / ses",
+     "ces / ces"
+    ],
+    "x": "<i>ses crayons</i> : les siens (<b>les crayons de Paul</b>). <i>ces élèves-là</i> : on les montre."
+   },
+   {
+    "n": "H02",
+    "q": "<i>Regarde ___ nuages ! Lina a pris ___ bottes.</i>",
+    "r": "ces / ses",
+    "o": [
+     "ses / ses",
+     "ses / ces",
+     "ces / ses",
+     "ces / ces"
+    ],
+    "x": "<i>ces nuages</i> : on les montre. <i>ses bottes</i> : <b>les siennes</b>, les bottes de Lina."
+   }
+  ],
+  [
+   {
+    "n": "H03",
+    "q": "<i>Tu dois ___ ton vélo.</i>",
+    "r": "réparer",
+    "o": [
+     "réparer",
+     "réparé",
+     "réparez"
+    ],
+    "x": "Après <i>devoir</i>, on met l’infinitif : on peut dire <b><i>tu dois prendre</i></b> ton vélo."
+   },
+   {
+    "n": "H03",
+    "q": "<i>Les enfants veulent ___ dehors.</i>",
+    "r": "jouer",
+    "o": [
+     "joué",
+     "jouer",
+     "jouez"
+    ],
+    "x": "Après <i>vouloir</i>, on met l’infinitif : on peut dire <b><i>ils veulent sortir</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "L01",
+    "q": "Dans <i>défaire</i>, le préfixe <i>dé-</i> exprime…",
+    "r": "le contraire",
+    "o": [
+     "le contraire",
+     "la répétition",
+     "le lieu"
+    ],
+    "x": "<i>défaire</i>, c’est le <b>contraire</b> de <i>faire</i>."
+   },
+   {
+    "n": "L01",
+    "q": "Dans <i>refaire</i>, le préfixe <i>re-</i> exprime…",
+    "r": "la répétition",
+    "o": [
+     "le contraire",
+     "la répétition",
+     "le lieu"
+    ],
+    "x": "<i>refaire</i>, c’est faire <b>de nouveau</b>."
+   }
+  ],
+  [
+   {
+    "n": "L07",
+    "q": "Dans <i>Ce garçon a un cœur d’or.</i>, l’expression <i>un cœur d’or</i> veut dire…",
+    "r": "il est très généreux",
+    "o": [
+     "il est très riche",
+     "il est très généreux",
+     "il est malade du cœur"
+    ],
+    "x": "Au <b>sens figuré</b>, <i>avoir un cœur d’or</i>, c’est être très bon, très généreux."
+   },
+   {
+    "n": "L07",
+    "q": "Dans <i>Je suis tombé dans les pommes.</i>, l’expression <i>tomber dans les pommes</i> veut dire…",
+    "r": "s’évanouir",
+    "o": [
+     "s’évanouir",
+     "tomber dans un verger",
+     "manger des pommes"
+    ],
+    "x": "Au <b>sens figuré</b>, <i>tomber dans les pommes</i>, c’est perdre connaissance."
+   }
+  ],
+  [
+   {
+    "n": "L08",
+    "q": "Quel mot est l’hyperonyme de <i>marteau, tournevis, scie</i> ?",
+    "r": "outil",
+    "o": [
+     "atelier",
+     "outil",
+     "clou",
+     "bricoleur"
+    ],
+    "x": "L’<b>hyperonyme</b> est le mot de sens général qui englobe les autres : un marteau, un tournevis et une scie sont des outils."
+   },
+   {
+    "n": "L08",
+    "q": "Quel mot est l’hyperonyme de <i>violon, flute, piano</i> ?",
+    "r": "instrument",
+    "o": [
+     "musicien",
+     "instrument",
+     "note",
+     "concert"
+    ],
+    "x": "L’<b>hyperonyme</b> est le mot de sens général : le violon, la flute et le piano sont des instruments de musique."
+   }
+  ],
+  [
+   {
+    "n": "L11",
+    "q": "Que veut dire <i>poser un lapin</i> ?",
+    "r": "ne pas venir à un rendez-vous",
+    "o": [
+     "ne pas venir à un rendez-vous",
+     "offrir un lapin",
+     "s’asseoir"
+    ],
+    "x": "C’est une <b>expression figée</b> : elle se comprend dans son ensemble, pas mot à mot."
+   },
+   {
+    "n": "L11",
+    "q": "Que veut dire <i>donner sa langue au chat</i> ?",
+    "r": "renoncer à deviner",
+    "o": [
+     "renoncer à deviner",
+     "nourrir son chat",
+     "se taire de peur"
+    ],
+    "x": "C’est une <b>expression figée</b> : on la dit quand on ne trouve pas la réponse d’une devinette."
+   }
+  ],
+  [
+   {
+    "n": "P08",
+    "q": "Dans <i>Le ciel devient gris.</i>, le mot <i>gris</i> est…",
+    "r": "attribut du sujet",
+    "o": [
+     "COD",
+     "COI",
+     "attribut du sujet"
+    ],
+    "x": "On peut remplacer <i>devient</i> par <b><i>est</i></b> : <i>Le ciel est gris.</i> <i>gris</i> dit quelque chose du sujet : attribut du sujet."
+   },
+   {
+    "n": "P08",
+    "q": "Dans <i>Mon cousin reste calme.</i>, le mot <i>calme</i> est…",
+    "r": "attribut du sujet",
+    "o": [
+     "COD",
+     "COI",
+     "attribut du sujet"
+    ],
+    "x": "<i>rester</i> est un <b>verbe d’état</b> : on peut dire <i>Mon cousin est calme.</i> <i>calme</i> est attribut du sujet."
+   }
+  ],
+  [
+   {
+    "n": "P10",
+    "q": "Dans <i>Le matin, je bois un jus d’orange.</i>, peut-on supprimer <i>le matin</i> ?",
+    "r": "oui, c’est un CC",
+    "o": [
+     "oui, c’est un CC",
+     "non, ce n’est pas un CC"
+    ],
+    "x": "<i>Je bois un jus d’orange.</i> a encore du sens : <i>le matin</i> se <b>supprime</b> et se <b>déplace</b>. C’est un CC."
+   },
+   {
+    "n": "P10",
+    "q": "Dans <i>Ce livre appartient à Rayan.</i>, peut-on supprimer <i>à Rayan</i> ?",
+    "r": "non, ce n’est pas un CC",
+    "o": [
+     "oui, c’est un CC",
+     "non, ce n’est pas un CC"
+    ],
+    "x": "<i>Ce livre appartient.</i> est incomplet : <i>à Rayan</i> ne se <b>supprime pas</b>. C’est un complément du verbe (COI), pas un CC."
+   }
+  ],
+  [
+   {
+    "n": "P15",
+    "q": "Dans <i>Je suis fatigué, donc je me couche.</i>, les deux propositions sont…",
+    "r": "coordonnées",
+    "o": [
+     "juxtaposées",
+     "coordonnées",
+     "subordonnées"
+    ],
+    "x": "<i>donc</i> est une <b>conjonction de coordination</b> (mais, ou, et, donc, or, ni, car)."
+   },
+   {
+    "n": "P15",
+    "q": "Dans <i>Le soleil se couche ; la nuit tombe.</i>, les deux propositions sont…",
+    "r": "juxtaposées",
+    "o": [
+     "juxtaposées",
+     "coordonnées",
+     "subordonnées"
+    ],
+    "x": "Elles sont reliées par un <b>signe de ponctuation</b> (le point-virgule), sans mot de liaison : juxtaposées."
+   }
+  ],
+  [
+   {
+    "n": "V06",
+    "q": "Hier soir, elles ___ rentrées tard.",
+    "r": "sont",
+    "o": [
+     "ont",
+     "sont"
+    ],
+    "x": "<i>rentrer</i> se conjugue avec <b><i>être</i></b> : <i>elles sont rentrées</i>."
+   },
+   {
+    "n": "V06",
+    "q": "Ce matin, tu ___ mangé une pomme.",
+    "r": "as",
+    "o": [
+     "as",
+     "es"
+    ],
+    "x": "<i>manger</i> se conjugue avec <b><i>avoir</i></b> : <i>tu as mangé</i>."
+   }
+  ],
+  [
+   {
+    "n": "V18",
+    "q": "Dans un dialogue, Lina dit : « Maintenant, je ___ faim. »",
+    "r": "j’ai",
+    "o": [
+     "j’eus",
+     "j’ai",
+     "j’avais"
+    ],
+    "x": "Lina parle au moment présent : on emploie un <b>temps du discours</b>, ici le présent <i>j’ai</i>."
+   },
+   {
+    "n": "V18",
+    "q": "Dans un dialogue, Karim dit : « Ce matin, j’___ le bus. »",
+    "r": "ai raté",
+    "o": [
+     "ratai",
+     "ai raté",
+     "ratait"
+    ],
+    "x": "Karim parle de ce qui vient de se passer : le <b>passé composé</b> est le temps du passé dans un dialogue."
+   }
+  ],
+  [
+   {
+    "n": "G11",
+    "q": "Quel groupe nominal contient un complément du nom ?",
+    "r": "un pull en laine",
+    "o": [
+     "un pull en laine",
+     "un pull chaud",
+     "ce pull"
+    ],
+    "x": "<i>en laine</i> complète le nom <i>pull</i> : c’est un <b>complément du nom</b>, introduit par une préposition."
+   },
+   {
+    "n": "G11",
+    "q": "Quel groupe nominal contient un complément du nom ?",
+    "r": "la porte du garage",
+    "o": [
+     "la porte rouge",
+     "la porte du garage",
+     "cette porte"
+    ],
+    "x": "<i>du garage</i> (= <i>de le garage</i>) complète le nom <i>porte</i> : c’est un <b>complément du nom</b>."
+   }
+  ],
+  [
+   {
+    "n": "G12",
+    "q": "Sur la plage ___ les enfants.",
+    "r": "courent",
+    "o": [
+     "court",
+     "courent"
+    ],
+    "x": "Le sujet <i>les enfants</i> est placé après le verbe : <b>ce sont les enfants qui courent</b>."
+   },
+   {
+    "n": "G12",
+    "q": "Dans le jardin ___ un vieux pommier.",
+    "r": "pousse",
+    "o": [
+     "pousse",
+     "poussent"
+    ],
+    "x": "Le sujet <i>un vieux pommier</i> est placé après le verbe : <b>c’est un vieux pommier qui pousse</b>, au singulier."
+   }
+  ],
+  [
+   {
+    "n": "H07",
+    "q": "Elles ___ toujours tard.",
+    "r": "dinent",
+    "o": [
+     "diner",
+     "dine",
+     "dinent"
+    ],
+    "x": "Le sujet est <i>elles</i> : le verbe prend <b>-ent</b>."
+   },
+   {
+    "n": "H07",
+    "q": "Mes parents ___ leurs vacances.",
+    "r": "préparent",
+    "o": [
+     "préparatif",
+     "prépare",
+     "préparent"
+    ],
+    "x": "Le sujet est <i>mes parents</i> : le verbe prend <b>-ent</b> au pluriel."
+   }
+  ],
+  [
+   {
+    "n": "L03",
+    "q": "Le mot <i>téléphone</i> contient la racine grecque <i>télé</i>, qui veut dire…",
+    "r": "loin",
+    "o": [
+     "livre",
+     "loin",
+     "terre"
+    ],
+    "x": "<i>télé</i> veut dire « <b>loin</b> » : le téléphone permet de parler de loin."
+   },
+   {
+    "n": "L03",
+    "q": "Le mot <i>hydravion</i> contient la racine grecque <i>hydr(o)</i>, qui veut dire…",
+    "r": "eau",
+    "o": [
+     "eau",
+     "air",
+     "feu"
+    ],
+    "x": "<i>hydro</i> veut dire « <b>eau</b> » : un hydravion se pose sur l’eau."
+   }
+  ],
+  [
+   {
+    "n": "L16",
+    "q": "Quel verbe est le plus précis dans <i>Le bébé ___ dans son lit.</i> ?",
+    "r": "sanglote",
+    "o": [
+     "fait du bruit",
+     "est",
+     "sanglote"
+    ],
+    "x": "<i>sangloter</i>, c’est pleurer avec des hoquets : c’est le verbe le plus <b>précis</b>."
+   },
+   {
+    "n": "L16",
+    "q": "Quel verbe est le plus précis dans <i>L’enfant ___ son verre de lait d’un seul coup.</i> ?",
+    "r": "avale",
+    "o": [
+     "prend",
+     "avale",
+     "a"
+    ],
+    "x": "<i>avaler</i> dit exactement ce que fait l’enfant : c’est le verbe le plus <b>précis</b>."
+   }
+  ],
+  [
+   {
+    "n": "P06",
+    "q": "Quel texte est bien découpé en phrases ?",
+    "r": "Le bus arrive. Nous montons.",
+    "o": [
+     "Le bus arrive nous montons.",
+     "Le bus. arrive nous. montons.",
+     "Le bus arrive. Nous montons."
+    ],
+    "x": "Une idée, une phrase : chaque phrase commence par une <b>majuscule</b> et se termine par un <b>point</b>."
+   },
+   {
+    "n": "P06",
+    "q": "Quel texte est bien découpé en phrases ?",
+    "r": "Le vent souffle. Les volets claquent.",
+    "o": [
+     "Le vent souffle. Les volets claquent.",
+     "Le vent souffle les volets claquent.",
+     "Le vent. souffle les volets. claquent."
+    ],
+    "x": "Une idée, une phrase : chaque phrase commence par une <b>majuscule</b> et se termine par un <b>point</b>."
+   }
+  ],
+  [
+   {
+    "n": "P06",
+    "q": "Quelle énumération est bien ponctuée ?",
+    "r": "Elle aime le judo, la danse et le dessin.",
+    "o": [
+     "Elle aime le judo la danse et le dessin.",
+     "Elle aime le judo, la danse et le dessin.",
+     "Elle aime le judo, la danse, et, le dessin."
+    ],
+    "x": "On sépare les éléments par des <b>virgules</b>, sauf devant le dernier <i>et</i>."
+   },
+   {
+    "n": "P06",
+    "q": "Quelle énumération est bien ponctuée ?",
+    "r": "Dans mon sac, il y a un cahier, une trousse et un livre.",
+    "o": [
+     "Dans mon sac, il y a un cahier une trousse et un livre.",
+     "Dans mon sac, il y a un cahier, une trousse, et, un livre.",
+     "Dans mon sac, il y a un cahier, une trousse et un livre."
+    ],
+    "x": "On sépare les éléments par des <b>virgules</b>, sauf devant le dernier <i>et</i>."
+   }
+  ],
+  [
+   {
+    "n": "P29",
+    "q": "<i>Le renard aperçut le corbeau. Il lui fit des compliments.</i> Qui est <i>Il</i> ?",
+    "r": "le renard",
+    "o": [
+     "le renard",
+     "le corbeau",
+     "Impossible de savoir"
+    ],
+    "x": "On cherche qui fait l’action : c’est le renard qui flatte le corbeau. <b>Le pronom reprend</b> le sujet de la phrase précédente."
+   },
+   {
+    "n": "P29",
+    "q": "<i>Maman a appelé ma sœur. Elle voulait de l’aide pour cuisiner.</i> Qui est <i>Elle</i> ?",
+    "r": "Maman",
+    "o": [
+     "Maman",
+     "ma sœur",
+     "Impossible de savoir"
+    ],
+    "x": "C’est la personne qui appelle qui veut de l’aide : <i>Elle</i> <b>reprend</b> <i>Maman</i>."
+   },
+   {
+    "n": "P29",
+    "q": "<i>Le loup rencontra le Petit Chaperon rouge. Il lui demanda où elle allait.</i> Qui est <i>Il</i> ?",
+    "r": "le loup",
+    "o": [
+     "le loup",
+     "le Petit Chaperon rouge",
+     "Impossible de savoir"
+    ],
+    "x": "<i>Il</i> est masculin et <i>elle</i> désigne la fillette : <i>Il</i> <b>reprend</b> <i>le loup</i>."
+   }
+  ],
+  [
+   {
+    "n": "P29",
+    "q": "Quelle phrase est ambigüe ?",
+    "r": "Karim a téléphoné à Lucas quand il est rentré.",
+    "o": [
+     "Karim a téléphoné à Lucas quand il est rentré.",
+     "Karim a téléphoné à Sofia quand il est rentré.",
+     "Karim a téléphoné quand il est rentré."
+    ],
+    "x": "Dans la première phrase, <i>il</i> peut <b>reprendre deux personnes</b> : Karim ou Lucas."
+   },
+   {
+    "n": "P29",
+    "q": "Quelle phrase est ambigüe ?",
+    "r": "Lina dit à sa mère qu’elle est en retard.",
+    "o": [
+     "Lina dit à son père qu’elle est en retard.",
+     "Lina dit à sa mère qu’elle est en retard.",
+     "Lina dit qu’elle est en retard."
+    ],
+    "x": "<i>elle</i> peut <b>reprendre deux personnes</b> : Lina ou sa mère. Avec <i>son père</i>, il n’y a plus de doute."
+   },
+   {
+    "n": "P29",
+    "q": "Quelle phrase est ambigüe ?",
+    "r": "Le chien a mordu le chat ; il était furieux.",
+    "o": [
+     "Le chien a mordu le chat ; il était furieux.",
+     "Le chien a mordu la chatte ; il était furieux.",
+     "Le chien était furieux."
+    ],
+    "x": "<i>il</i> peut <b>reprendre deux noms masculins</b> : le chien ou le chat."
+   }
+  ]
+ ],
+ "n5": [
+  [
+   {
+    "n": "P02",
+    "q": "Dans <i>Mon oncle, depuis des années, nous raconte ses voyages.</i>, quel est le sujet de <i>raconte</i> ?",
+    "r": "Mon oncle",
+    "o": [
+     "Mon oncle",
+     "depuis des années",
+     "nous"
+    ],
+    "x": "<b>C’est mon oncle qui</b> nous raconte ses voyages. <i>nous</i> est un pronom complément (COI) : il ne commande pas le verbe."
+   },
+   {
+    "n": "P02",
+    "q": "Dans <i>Ces deux chiens, le soir, me suivent partout.</i>, quel est le sujet de <i>suivent</i> ?",
+    "r": "Ces deux chiens",
+    "o": [
+     "Ces deux chiens",
+     "le soir",
+     "me"
+    ],
+    "x": "<b>Ce sont ces deux chiens qui</b> me suivent. <i>me</i> est un pronom complément (COD) placé devant le verbe."
+   }
+  ],
+  [
+   {
+    "n": "P07",
+    "q": "Dans <i>Nous lui parlons souvent.</i>, <i>lui</i> est…",
+    "r": "COI",
+    "o": [
+     "COD",
+     "COI",
+     "sujet"
+    ],
+    "x": "On <b>parle à quelqu’un</b> : <i>lui</i> remplace un complément introduit par <i>à</i>. C’est un COI."
+   },
+   {
+    "n": "P07",
+    "q": "Dans <i>Mes amis me regardent.</i>, <i>me</i> est…",
+    "r": "COD",
+    "o": [
+     "COD",
+     "COI",
+     "sujet"
+    ],
+    "x": "On <b>regarde quelqu’un</b>, sans préposition : <i>me</i> est COD. Le sujet est <i>mes amis</i>."
+   }
+  ],
+  [
+   {
+    "n": "G07",
+    "q": "Quel pronom remplace <i>à ses parents</i> dans <i>Sami téléphone à ses parents.</i> ?",
+    "r": "leur",
+    "o": [
+     "les",
+     "leur",
+     "lui"
+    ],
+    "x": "<b>Téléphoner à quelqu’un</b> : COI au pluriel, <i>Sami leur téléphone.</i>"
+   },
+   {
+    "n": "G07",
+    "q": "Quel pronom remplace <i>à Nora</i> dans <i>J’explique la règle à Nora.</i> ?",
+    "r": "lui",
+    "o": [
+     "la",
+     "leur",
+     "lui"
+    ],
+    "x": "<b>Expliquer à quelqu’un</b> : COI au singulier, <i>Je lui explique la règle.</i>"
+   }
+  ],
+  [
+   {
+    "n": "P11",
+    "q": "Dans <i>Le chat avance sans bruit.</i>, le complément circonstanciel exprime…",
+    "r": "la manière",
+    "o": [
+     "le moyen",
+     "la manière",
+     "le but"
+    ],
+    "x": "<b>Comment</b> avance-t-il ? <i>sans bruit</i> : c’est la manière."
+   },
+   {
+    "n": "P11",
+    "q": "Dans <i>Elle a réparé la roue avec une clé.</i>, le complément circonstanciel exprime…",
+    "r": "le moyen",
+    "o": [
+     "le moyen",
+     "la manière",
+     "le but"
+    ],
+    "x": "<b>Avec quoi</b> ? <i>avec une clé</i> : c’est l’outil, le moyen."
+   }
+  ],
+  [
+   {
+    "n": "P17",
+    "q": "Dans <i>La maison où j’habite est ancienne.</i>, quel est l’antécédent de <i>où</i> ?",
+    "r": "La maison",
+    "o": [
+     "La maison",
+     "j’",
+     "ancienne"
+    ],
+    "x": "Le pronom relatif <i>où</i> <b>reprend le nom</b> <i>la maison</i> : j’habite dans la maison."
+   },
+   {
+    "n": "P17",
+    "q": "Dans <i>J’ai une amie qui parle trois langues.</i>, quel est l’antécédent de <i>qui</i> ?",
+    "r": "une amie",
+    "o": [
+     "J’",
+     "une amie",
+     "trois langues"
+    ],
+    "x": "Le pronom relatif <i>qui</i> <b>reprend le nom</b> <i>une amie</i> : c’est l’amie qui parle trois langues."
+   }
+  ],
+  [
+   {
+    "n": "P25",
+    "q": "Dans un message laissé sur la table, <i>aujourd’hui</i> désigne…",
+    "r": "le jour où le message a été écrit",
+    "o": [
+     "le jour où le message a été écrit",
+     "le jour où le message est lu"
+    ],
+    "x": "<i>aujourd’hui</i> se comprend à partir de la <b>situation de celui qui écrit</b>."
+   },
+   {
+    "n": "P25",
+    "q": "Dans une lettre, <i>je</i> désigne…",
+    "r": "celui qui écrit la lettre",
+    "o": [
+     "celui qui écrit la lettre",
+     "celui qui lit la lettre"
+    ],
+    "x": "<i>je</i> renvoie toujours à <b>celui qui parle ou écrit</b>."
+   }
+  ],
+  [
+   {
+    "n": "V07",
+    "q": "<i>Lorsque nous ___ la vaisselle, nous regarderons un film.</i>",
+    "r": "aurons fait",
+    "o": [
+     "ferons",
+     "aurons fait",
+     "avions fait"
+    ],
+    "x": "L’action sera <b>finie avant</b> une autre action future : futur antérieur, <i>nous aurons fait</i>."
+   },
+   {
+    "n": "V07",
+    "q": "<i>Quand elle ___ ce livre, elle me le prêtera.</i>",
+    "r": "aura lu",
+    "o": [
+     "lira",
+     "aura lu",
+     "avait lu"
+    ],
+    "x": "L’action sera <b>finie avant</b> une autre action future : futur antérieur, <i>elle aura lu</i>."
+   }
+  ],
+  [
+   {
+    "n": "V11",
+    "q": "<i>Il faut que vous ___ vos chaussures.</i>",
+    "r": "mettiez",
+    "o": [
+     "mettez",
+     "mettiez",
+     "mettrez"
+    ],
+    "x": "Après <b><i>il faut que</i></b>, on emploie le subjonctif : <i>que vous mettiez</i>."
+   },
+   {
+    "n": "V11",
+    "q": "<i>Mes parents veulent que je ___ mes devoirs.</i>",
+    "r": "fasse",
+    "o": [
+     "fais",
+     "fasse",
+     "ferai"
+    ],
+    "x": "Après <b><i>vouloir que</i></b>, on emploie le subjonctif : <i>que je fasse</i>."
+   }
+  ],
+  [
+   {
+    "n": "V09",
+    "q": "<i>Si nous étions riches, nous ___ le tour du monde.</i>",
+    "r": "ferions",
+    "o": [
+     "ferons",
+     "ferions"
+    ],
+    "x": "<b><i>si</i> + imparfait</b>, puis conditionnel : <i>nous ferions</i>."
+   },
+   {
+    "n": "V09",
+    "q": "<i>Si elle avait le temps, elle ___ au théâtre.</i>",
+    "r": "irait",
+    "o": [
+     "ira",
+     "irait"
+    ],
+    "x": "<b><i>si</i> + imparfait</b>, puis conditionnel : <i>elle irait</i>."
+   }
+  ],
+  [
+   {
+    "n": "V16",
+    "q": "<i>Regarde : il pleut !</i> Ce présent exprime…",
+    "r": "le moment présent",
+    "o": [
+     "le moment présent",
+     "une vérité générale",
+     "une habitude"
+    ],
+    "x": "L’action se passe <b>au moment où l’on parle</b> : présent d’énonciation."
+   },
+   {
+    "n": "V16",
+    "q": "<i>La Terre tourne autour du Soleil.</i> Ce présent exprime…",
+    "r": "une vérité générale",
+    "o": [
+     "le moment présent",
+     "une vérité générale",
+     "une habitude"
+    ],
+    "x": "C’est <b>toujours vrai</b> : présent de vérité générale."
+   }
+  ],
+  [
+   {
+    "n": "V17",
+    "q": "<i>Le ciel ___ gris ; brusquement, l’orage éclata.</i>",
+    "r": "était",
+    "o": [
+     "était",
+     "fut"
+    ],
+    "x": "Le décor, à <b>l’arrière-plan</b> : imparfait."
+   },
+   {
+    "n": "V17",
+    "q": "<i>Les enfants jouaient dans la cour ; soudain, la cloche ___.</i>",
+    "r": "sonna",
+    "o": [
+     "sonnait",
+     "sonna"
+    ],
+    "x": "<i>soudain</i> annonce une <b>action brève, au premier plan</b> : passé simple."
+   }
+  ],
+  [
+   {
+    "n": "G03",
+    "q": "Dans <i>Elle mange du pain.</i>, <i>du</i> est…",
+    "r": "un article partitif",
+    "o": [
+     "un article partitif",
+     "de + le",
+     "un pronom"
+    ],
+    "x": "On peut dire <b><i>un peu de pain</i></b> : une quantité qu’on ne compte pas. C’est un article partitif."
+   },
+   {
+    "n": "G03",
+    "q": "Dans <i>Il parle du film.</i>, <i>du</i> est…",
+    "r": "de + le",
+    "o": [
+     "un article partitif",
+     "de + le",
+     "un pronom"
+    ],
+    "x": "On <b>parle de quelque chose</b> : <i>du film</i> = <i>de le film</i>, article contracté."
+   }
+  ],
+  [
+   {
+    "n": "V21",
+    "q": "Quelle phrase est à la voix passive ?",
+    "r": "Le gâteau est préparé par mon père.",
+    "o": [
+     "Mon père prépare le gâteau.",
+     "Le gâteau est préparé par mon père.",
+     "Mon père est rentré."
+    ],
+    "x": "Le sujet <i>le gâteau</i> <b>subit l’action</b> ; <i>par mon père</i> est le complément d’agent."
+   },
+   {
+    "n": "V21",
+    "q": "Quelle phrase est à la voix passive ?",
+    "r": "Les élèves sont félicités par la principale.",
+    "o": [
+     "La principale félicite les élèves.",
+     "Les élèves sont félicités par la principale.",
+     "Les élèves sont arrivés."
+    ],
+    "x": "Le sujet <i>les élèves</i> <b>subit l’action</b> ; <i>par la principale</i> est le complément d’agent."
+   }
+  ],
+  [
+   {
+    "n": "G14",
+    "q": "<i>Ces lettres ont été ___ hier.</i>",
+    "r": "envoyées",
+    "o": [
+     "envoyé",
+     "envoyés",
+     "envoyées"
+    ],
+    "x": "Voix passive avec <b><i>être</i></b> : accord avec le sujet <i>ces lettres</i>, féminin pluriel."
+   },
+   {
+    "n": "G14",
+    "q": "<i>Les gagnants seront ___ demain.</i>",
+    "r": "récompensés",
+    "o": [
+     "récompensé",
+     "récompensés",
+     "récompensées"
+    ],
+    "x": "Voix passive avec <b><i>être</i></b> : accord avec le sujet <i>les gagnants</i>, masculin pluriel."
+   }
+  ],
+  [
+   {
+    "n": "G15",
+    "q": "<i>Cette robe, elle l’a ___ au marché.</i>",
+    "r": "achetée",
+    "o": [
+     "acheté",
+     "achetée",
+     "achetés"
+    ],
+    "x": "<i>l’</i> = cette robe, <b>COD placé avant</b> <i>avoir</i> : accord au féminin singulier."
+   },
+   {
+    "n": "G15",
+    "q": "<i>Les gâteaux que j’ai ___ étaient délicieux.</i>",
+    "r": "mangés",
+    "o": [
+     "mangé",
+     "mangés",
+     "mangées"
+    ],
+    "x": "<i>que</i> = les gâteaux, <b>COD placé avant</b> <i>avoir</i> : accord au masculin pluriel."
+   }
+  ],
+  [
+   {
+    "n": "H05",
+    "q": "<i>Elle est sortie ___ parapluie ; elle ___ souviendra.</i>",
+    "r": "sans / s’en",
+    "o": [
+     "s’en / s’en",
+     "s’en / sans",
+     "sans / s’en",
+     "sans / sans"
+    ],
+    "x": "<i>sans parapluie</i> : le contraire de <b>avec</b>. <i>elle s’en souviendra</i> : on peut dire <b>je m’en souviendrai</b>."
+   },
+   {
+    "n": "H05",
+    "q": "<i>Le chat ___ va ___ faire de bruit.</i>",
+    "r": "s’en / sans",
+    "o": [
+     "s’en / s’en",
+     "s’en / sans",
+     "sans / s’en",
+     "sans / sans"
+    ],
+    "x": "<i>il s’en va</i> : on peut dire <b>je m’en vais</b>. <i>sans faire de bruit</i> : le contraire de <b>avec</b>."
+   }
+  ],
+  [
+   {
+    "n": "H10",
+    "q": "On dit…",
+    "r": "une espèce",
+    "o": [
+     "un espèce",
+     "une espèce"
+    ],
+    "x": "<i>espèce</i> est un nom <b>féminin</b> : <i>une espèce rare</i>, même devant un nom masculin (<i>une espèce de chien</i>)."
+   },
+   {
+    "n": "H10",
+    "q": "On dit…",
+    "r": "un pétale",
+    "o": [
+     "un pétale",
+     "une pétale"
+    ],
+    "x": "<i>pétale</i> est un nom <b>masculin</b> : <i>un pétale blanc</i>."
+   }
+  ],
+  [
+   {
+    "n": "L03",
+    "q": "Un <i>carnivore</i>…",
+    "r": "mange de la viande",
+    "o": [
+     "mange de la viande",
+     "vit dans la forêt",
+     "chasse la nuit"
+    ],
+    "x": "<i>-vore</i>, du latin <i>vorare</i>, veut dire « <b>manger</b> » ; <i>carni-</i> : la chair, la viande."
+   },
+   {
+    "n": "L03",
+    "q": "Un <i>fratricide</i>…",
+    "r": "est le meurtre d’un frère",
+    "o": [
+     "est le meurtre d’un frère",
+     "est une fête entre frères",
+     "est un frère jumeau"
+    ],
+    "x": "<i>-cide</i> veut dire « <b>qui tue</b> » ; <i>frater</i>, en latin, c’est le frère."
+   }
+  ],
+  [
+   {
+    "n": "L14",
+    "q": "<i>Le vent hurle dans la nuit.</i> Cette figure est…",
+    "r": "une personnification",
+    "o": [
+     "une comparaison",
+     "une métaphore",
+     "une personnification"
+    ],
+    "x": "Le vent <b>agit comme un être humain</b> (il hurle) : c’est une personnification."
+   },
+   {
+    "n": "L14",
+    "q": "<i>Cette fille est une fusée.</i> Cette figure est…",
+    "r": "une métaphore",
+    "o": [
+     "une comparaison",
+     "une métaphore",
+     "une personnification"
+    ],
+    "x": "On rapproche la fille et la fusée <b>sans outil de comparaison</b> (pas de <i>comme</i>) : c’est une métaphore."
+   }
+  ],
+  [
+   {
+    "n": "L12",
+    "q": "<i>un bouquin</i> appartient au niveau de langue…",
+    "r": "familier",
+    "o": [
+     "familier",
+     "courant",
+     "soutenu"
+    ],
+    "x": "En langue courante, on dit <b><i>un livre</i></b>."
+   },
+   {
+    "n": "L12",
+    "q": "<i>un ouvrage</i>, pour parler d’un livre, appartient au niveau de langue…",
+    "r": "soutenu",
+    "o": [
+     "familier",
+     "courant",
+     "soutenu"
+    ],
+    "x": "En langue courante, on dit <b><i>un livre</i></b> ; familier : <i>un bouquin</i>."
+   }
+  ],
+  [
+   {
+    "n": "P11",
+    "q": "Dans <i>Elle économise pour acheter un vélo.</i>, le complément circonstanciel exprime…",
+    "r": "le but",
+    "o": [
+     "le moyen",
+     "la manière",
+     "le but"
+    ],
+    "x": "<b>Dans quel but</b> économise-t-elle ? <i>pour acheter un vélo</i>."
+   },
+   {
+    "n": "P11",
+    "q": "Dans <i>Il marche à pas lents.</i>, le complément circonstanciel exprime…",
+    "r": "la manière",
+    "o": [
+     "le moyen",
+     "la manière",
+     "le but"
+    ],
+    "x": "<b>Comment</b> marche-t-il ? <i>à pas lents</i> : c’est la manière."
+   }
+  ],
+  [
+   {
+    "n": "P17",
+    "q": "Dans <i>Voici la route qui mène au village.</i>, la subordonnée relative est…",
+    "r": "qui mène au village",
+    "o": [
+     "Voici",
+     "la route",
+     "qui mène au village"
+    ],
+    "x": "Elle commence par le <b>pronom relatif</b> <i>qui</i> et complète le nom <i>route</i>."
+   },
+   {
+    "n": "P17",
+    "q": "Dans <i>Le chien que nous avons adopté est noir.</i>, la subordonnée relative est…",
+    "r": "que nous avons adopté",
+    "o": [
+     "Le chien",
+     "que nous avons adopté",
+     "est noir"
+    ],
+    "x": "Elle commence par le <b>pronom relatif</b> <i>que</i> et complète le nom <i>chien</i>."
+   }
+  ],
+  [
+   {
+    "n": "P26",
+    "q": "Quel signe ferme les paroles d’un personnage à la fin d’un dialogue ?",
+    "r": "le guillemet fermant",
+    "o": [
+     "le guillemet fermant",
+     "le tiret",
+     "les deux-points"
+    ],
+    "x": "Les paroles s’ouvrent par <i>« </i> et se <b>ferment par <i> »</i></b>."
+   },
+   {
+    "n": "P26",
+    "q": "Dans <i>« Viens ici ! » cria-t-elle.</i>, quels mots sont les paroles du personnage ?",
+    "r": "Viens ici !",
+    "o": [
+     "Viens ici !",
+     "cria-t-elle",
+     "Viens ici ! cria-t-elle"
+    ],
+    "x": "Les paroles sont <b>entre les guillemets</b> ; <i>cria-t-elle</i> est une incise du narrateur."
+   }
+  ],
+  [
+   {
+    "n": "V01",
+    "q": "Dans <i>elles chanteraient</i>, la marque <i>-r-</i> suivie de <i>-ai-</i> indique…",
+    "r": "le conditionnel",
+    "o": [
+     "le futur",
+     "l’imparfait",
+     "le conditionnel"
+    ],
+    "x": "<b><i>-r-</i> du futur + <i>-ai-</i> de l’imparfait</b> : c’est la marque du conditionnel présent."
+   },
+   {
+    "n": "V01",
+    "q": "Dans <i>nous finissions</i>, la marque <i>-i-</i> devant <i>-ons</i> indique…",
+    "r": "l’imparfait",
+    "o": [
+     "le futur",
+     "l’imparfait",
+     "le présent"
+    ],
+    "x": "<b><i>-i-</i> devant <i>-ons</i> et <i>-ez</i></b> : marque de l’imparfait (<i>nous finissons</i> au présent)."
+   }
+  ],
+  [
+   {
+    "n": "G03",
+    "q": "Dans <i>Plusieurs enfants jouent.</i>, <i>plusieurs</i> est…",
+    "r": "un déterminant",
+    "o": [
+     "un pronom",
+     "un déterminant",
+     "un adjectif"
+    ],
+    "x": "<i>plusieurs</i> est <b>placé devant le nom</b> <i>enfants</i> : c’est un déterminant indéfini."
+   },
+   {
+    "n": "G03",
+    "q": "Dans <i>Plusieurs sont partis.</i>, <i>plusieurs</i> est…",
+    "r": "un pronom",
+    "o": [
+     "un pronom",
+     "un déterminant",
+     "un adjectif"
+    ],
+    "x": "<i>plusieurs</i> est <b>seul, sans nom</b> : il remplace un groupe nominal, c’est un pronom."
+   }
+  ],
+  [
+   {
+    "n": "G12",
+    "q": "La couleur de ces fleurs ___ les abeilles.",
+    "r": "attire",
+    "o": [
+     "attire",
+     "attirent"
+    ],
+    "x": "Le noyau du sujet est <b><i>couleur</i></b>, au singulier : c’est la couleur qui attire."
+   },
+   {
+    "n": "G12",
+    "q": "Les cris de la foule ___ jusqu’à nous.",
+    "r": "montent",
+    "o": [
+     "monte",
+     "montent"
+    ],
+    "x": "Le noyau du sujet est <b><i>cris</i></b>, au pluriel : ce sont les cris qui montent."
+   }
+  ],
+  [
+   {
+    "n": "H05",
+    "q": "Elle ne veut pas ___ occuper.",
+    "r": "s’en",
+    "o": [
+     "sans",
+     "s’en"
+    ],
+    "x": "On peut dire <b><i>je ne veux pas m’en occuper</i></b> : c’est <i>se</i> + <i>en</i>."
+   },
+   {
+    "n": "H05",
+    "q": "Il a traversé la rue ___ regarder.",
+    "r": "sans",
+    "o": [
+     "sans",
+     "s’en"
+    ],
+    "x": "Le contraire de <b><i>avec</i></b> : <i>sans regarder</i>."
+   }
+  ],
+  [
+   {
+    "n": "H11",
+    "q": "Quel mot vient du grec et garde la trace de son origine ?",
+    "r": "photographie",
+    "o": [
+     "fourchette",
+     "photographie",
+     "fontaine"
+    ],
+    "x": "Le <b><i>ph</i></b> de <i>photographie</i> signale souvent un mot d’origine grecque."
+   },
+   {
+    "n": "H11",
+    "q": "Quel mot vient du grec et garde la trace de son origine ?",
+    "r": "chorale",
+    "o": [
+     "chorale",
+     "carotte",
+     "cabane"
+    ],
+    "x": "Le <b><i>ch</i> prononcé [k]</b> de <i>chorale</i> rappelle le grec <i>khoros</i>."
+   }
+  ],
+  [
+   {
+    "n": "L03",
+    "q": "Un <i>apiculteur</i> élève…",
+    "r": "des abeilles",
+    "o": [
+     "des abeilles",
+     "des singes",
+     "des oiseaux"
+    ],
+    "x": "Racine latine <b><i>apis</i></b> : l’abeille."
+   },
+   {
+    "n": "L03",
+    "q": "Un <i>agriculteur</i> cultive…",
+    "r": "les champs",
+    "o": [
+     "les champs",
+     "les abeilles",
+     "les poissons"
+    ],
+    "x": "Racine latine <b><i>ager, agri</i></b> : le champ ; <i>cultor</i> : celui qui cultive."
+   }
+  ],
+  [
+   {
+    "n": "L09",
+    "q": "Quel mot n’appartient pas au champ lexical de la cuisine ?",
+    "r": "pinceau",
+    "o": [
+     "casserole",
+     "recette",
+     "pinceau",
+     "four"
+    ],
+    "x": "<i>pinceau</i> renvoie à la <b>peinture</b>, pas à la cuisine."
+   },
+   {
+    "n": "L09",
+    "q": "Quel mot n’appartient pas au champ lexical de la peur ?",
+    "r": "joie",
+    "o": [
+     "frisson",
+     "terreur",
+     "joie",
+     "trembler"
+    ],
+    "x": "<i>joie</i> exprime un <b>sentiment contraire</b> : il n’appartient pas au champ lexical de la peur."
+   }
+  ],
+  [
+   {
+    "n": "L15",
+    "q": "On écrit…",
+    "r": "l’orange",
+    "o": [
+     "la orange",
+     "l’orange"
+    ],
+    "x": "Devant une <b>voyelle</b>, <i>la</i> s’élide : <i>l’orange</i>."
+   },
+   {
+    "n": "L15",
+    "q": "On écrit…",
+    "r": "le héros",
+    "o": [
+     "le héros",
+     "l’héros"
+    ],
+    "x": "Le <i>h</i> de <i>héros</i> est <b>aspiré</b> : pas d’élision, <i>le héros</i>."
+   }
+  ],
+  [
+   {
+    "n": "P29",
+    "q": "<i>Un renard vit un corbeau perché sur un arbre. Le rusé compère voulait son fromage.</i> <i>Le rusé compère</i> reprend…",
+    "r": "un renard",
+    "o": [
+     "un renard",
+     "un corbeau",
+     "un autre animal"
+    ],
+    "x": "C’est une <b>reprise nominale</b> : le renard est connu pour sa ruse et c’est lui qui veut le fromage."
+   },
+   {
+    "n": "P29",
+    "q": "<i>Une souris sortit de son trou. La petite bête trottina jusqu’au fromage.</i> <i>La petite bête</i> reprend…",
+    "r": "une souris",
+    "o": [
+     "une souris",
+     "son trou",
+     "un autre animal"
+    ],
+    "x": "C’est une <b>reprise nominale</b> : le groupe nominal désigne la souris."
+   },
+   {
+    "n": "P29",
+    "q": "<i>Le roi convoqua son ministre. Le souverain était furieux.</i> <i>Le souverain</i> reprend…",
+    "r": "le roi",
+    "o": [
+     "le roi",
+     "son ministre",
+     "un autre personnage"
+    ],
+    "x": "C’est une <b>reprise nominale</b> par un synonyme : <i>souverain</i> désigne le roi."
+   }
+  ],
+  [
+   {
+    "n": "P29",
+    "q": "<i>Le chat regarde la souris ; ___ s’enfuit.</i>",
+    "r": "celle-ci",
+    "o": [
+     "celle-ci",
+     "celui-ci",
+     "ceux-ci"
+    ],
+    "x": "<i>celle-ci</i> reprend le <b>dernier nom féminin cité</b>, <i>la souris</i>."
+   },
+   {
+    "n": "P29",
+    "q": "<i>Léa parle à son frère ; ___ ne répond pas.</i>",
+    "r": "celui-ci",
+    "o": [
+     "celle-ci",
+     "celui-ci",
+     "ceux-ci"
+    ],
+    "x": "<i>celui-ci</i> reprend le <b>dernier nom masculin cité</b>, <i>son frère</i>."
+   },
+   {
+    "n": "P29",
+    "q": "<i>La maitresse appelle les élèves ; ___ arrivent en courant.</i>",
+    "r": "ceux-ci",
+    "o": [
+     "celle-ci",
+     "celui-ci",
+     "ceux-ci"
+    ],
+    "x": "<i>ceux-ci</i> reprend le <b>dernier nom masculin pluriel</b> cité, <i>les élèves</i>."
+   }
+  ]
+ ],
+ "n4": [
+  [
+   {
+    "n": "P02",
+    "q": "<i>Les enfants que la maitresse emmène chaque jeudi à la piscine ___ ravis.</i>",
+    "r": "sont",
+    "o": [
+     "est",
+     "sont"
+    ],
+    "x": "Le noyau du sujet est <i>enfants</i> : <b>ce sont les enfants qui</b> sont ravis. La relative <i>que la maitresse emmène…</i> l’éloigne du verbe."
+   },
+   {
+    "n": "P02",
+    "q": "<i>La lumière que les phares projettent sur la route ___ les conducteurs.</i>",
+    "r": "éblouit",
+    "o": [
+     "éblouit",
+     "éblouissent"
+    ],
+    "x": "Le sujet est <i>la lumière</i> : <b>c’est la lumière qui</b> éblouit. <i>les phares</i> est sujet de <i>projettent</i>, dans la relative."
+   }
+  ],
+  [
+   {
+    "n": "P05",
+    "q": "Dans <i>Il faut partir maintenant.</i>, le pronom <i>il</i>…",
+    "r": "ne désigne personne",
+    "o": [
+     "désigne un homme",
+     "ne désigne personne"
+    ],
+    "x": "On ne peut pas le <b>remplacer par un nom</b> : <i>il</i> est un sujet impersonnel (<i>il faut</i>)."
+   },
+   {
+    "n": "P05",
+    "q": "Dans <i>Le facteur sonne ; il apporte un colis.</i>, le pronom <i>il</i>…",
+    "r": "désigne un homme",
+    "o": [
+     "désigne un homme",
+     "ne désigne personne"
+    ],
+    "x": "Ici, <i>il</i> <b>reprend</b> <i>le facteur</i> : il désigne quelqu’un."
+   }
+  ],
+  [
+   {
+    "n": "P12",
+    "q": "<i>Elle parle si bas qu’on ne l’entend pas.</i> La subordonnée exprime…",
+    "r": "la conséquence",
+    "o": [
+     "la cause",
+     "la conséquence",
+     "le but"
+    ],
+    "x": "<b><i>si… que</i></b> introduit une conséquence : <i>elle parle très bas, donc on ne l’entend pas</i>."
+   },
+   {
+    "n": "P12",
+    "q": "<i>Le professeur articule pour que tous comprennent.</i> La subordonnée exprime…",
+    "r": "le but",
+    "o": [
+     "la cause",
+     "la conséquence",
+     "le but"
+    ],
+    "x": "<b><i>pour que</i></b> + subjonctif introduit le but : ce que je cherche à obtenir."
+   }
+  ],
+  [
+   {
+    "n": "P18",
+    "q": "Dans <i>Elle espère que son équipe gagnera.</i>, <i>que son équipe gagnera</i> est…",
+    "r": "une subordonnée complétive",
+    "o": [
+     "une subordonnée relative",
+     "une subordonnée complétive"
+    ],
+    "x": "On peut la <b>remplacer par <i>cela</i></b> : <i>Elle espère cela.</i> Elle complète le verbe <i>espérer</i>."
+   },
+   {
+    "n": "P18",
+    "q": "Dans <i>Voici le gâteau que mon père a fait.</i>, <i>que mon père a fait</i> est…",
+    "r": "une subordonnée relative",
+    "o": [
+     "une subordonnée complétive",
+     "une subordonnée relative"
+    ],
+    "x": "<i>que</i> <b>reprend un antécédent</b>, <i>le gâteau</i> : c’est une relative, qui complète le nom."
+   }
+  ],
+  [
+   {
+    "n": "P20",
+    "q": "<i>Il me demande : « As-tu faim ? »</i> Au discours indirect :",
+    "r": "Il me demande si j’ai faim.",
+    "o": [
+     "Il me demande si j’ai faim.",
+     "Il me demande as-tu faim.",
+     "Il me demande si j’ai faim ?"
+    ],
+    "x": "Une question fermée devient <b><i>si</i></b> + sujet + verbe, sans inversion ni point d’interrogation."
+   },
+   {
+    "n": "P20",
+    "q": "<i>Le guide nous demande : « Que voulez-vous visiter ? »</i> Au discours indirect :",
+    "r": "Le guide nous demande ce que nous voulons visiter.",
+    "o": [
+     "Le guide nous demande que voulez-vous visiter.",
+     "Le guide nous demande ce que nous voulons visiter.",
+     "Le guide nous demande qu’est-ce que nous voulons visiter ?"
+    ],
+    "x": "<i>Que…</i> devient <b><i>ce que</i></b> au discours indirect, sans inversion ni point d’interrogation."
+   }
+  ],
+  [
+   {
+    "n": "P27",
+    "q": "<i>Mon frère a annoncé : « Je partirai en juin. »</i> Au discours indirect :",
+    "r": "Mon frère a annoncé qu’il partirait en juin.",
+    "o": [
+     "Mon frère a annoncé qu’il partirait en juin.",
+     "Mon frère a annoncé qu’il partira en juin.",
+     "Mon frère a annoncé que je partirai en juin."
+    ],
+    "x": "Verbe introducteur au passé : <b>le futur devient conditionnel</b> ; <i>je</i> devient <i>il</i>."
+   },
+   {
+    "n": "P27",
+    "q": "<i>Les élèves ont déclaré : « Nous finirons le projet. »</i> Au discours indirect :",
+    "r": "Les élèves ont déclaré qu’ils finiraient le projet.",
+    "o": [
+     "Les élèves ont déclaré qu’ils finiront le projet.",
+     "Les élèves ont déclaré qu’ils finiraient le projet.",
+     "Les élèves ont déclaré que nous finirons le projet."
+    ],
+    "x": "Verbe introducteur au passé : <b>le futur devient conditionnel</b> ; <i>nous</i> devient <i>ils</i>."
+   }
+  ],
+  [
+   {
+    "n": "V10",
+    "q": "<i>Si nous étions partis plus tôt, nous ___ le train.</i>",
+    "r": "aurions pris",
+    "o": [
+     "aurons pris",
+     "aurions pris",
+     "avions pris"
+    ],
+    "x": "<b><i>si</i> + plus-que-parfait</b>, puis conditionnel passé : <i>nous aurions pris</i>."
+   },
+   {
+    "n": "V10",
+    "q": "<i>Si tu avais révisé, tu ___ réussi.</i>",
+    "r": "aurais",
+    "o": [
+     "auras",
+     "aurais",
+     "avais"
+    ],
+    "x": "<b><i>si</i> + plus-que-parfait</b> appelle le conditionnel passé : <i>tu aurais réussi</i>."
+   }
+  ],
+  [
+   {
+    "n": "V14",
+    "q": "Dans <i>Il est sorti en claquant la porte.</i>, <i>en claquant</i> est…",
+    "r": "un gérondif",
+    "o": [
+     "un participe passé",
+     "un gérondif",
+     "un infinitif"
+    ],
+    "x": "<b><i>en</i> + participe présent</b> : c’est un gérondif."
+   },
+   {
+    "n": "V14",
+    "q": "Dans <i>La porte fermée, il s’endormit.</i>, <i>fermée</i> est…",
+    "r": "un participe passé",
+    "o": [
+     "un participe passé",
+     "un gérondif",
+     "un infinitif"
+    ],
+    "x": "<i>fermée</i> s’accorde comme un adjectif et se termine par <b><i>-é(e)</i></b> : c’est un participe passé."
+   }
+  ],
+  [
+   {
+    "n": "V20",
+    "q": "<i>Ma mère souhaite que tu ___ avec nous.</i>",
+    "r": "viennes",
+    "o": [
+     "viens",
+     "viennes",
+     "viendras"
+    ],
+    "x": "Après <b><i>souhaiter que</i></b>, on emploie le subjonctif : <i>que tu viennes</i>."
+   },
+   {
+    "n": "V20",
+    "q": "<i>Je sais que tu ___ la vérité.</i>",
+    "r": "dis",
+    "o": [
+     "dises",
+     "dis",
+     "diras"
+    ],
+    "x": "<i>savoir que</i> présente un <b>fait réel</b> : on emploie l’indicatif, <i>tu dis</i>."
+   }
+  ],
+  [
+   {
+    "n": "V19",
+    "q": "<i>Le spectacle va commencer.</i> L’action est vue…",
+    "r": "sur le point de commencer",
+    "o": [
+     "en cours",
+     "terminée",
+     "sur le point de commencer"
+    ],
+    "x": "<b><i>aller</i> + infinitif</b> : l’action va bientôt avoir lieu."
+   },
+   {
+    "n": "V19",
+    "q": "<i>Les élèves sont en train de manger.</i> L’action est vue…",
+    "r": "en cours",
+    "o": [
+     "en cours",
+     "terminée",
+     "sur le point de commencer"
+    ],
+    "x": "<b><i>être en train de</i></b> montre l’action en cours de déroulement."
+   }
+  ],
+  [
+   {
+    "n": "V21",
+    "q": "<i>Le match était arbitré par une jeune femme.</i> À la voix active :",
+    "r": "Une jeune femme arbitrait le match.",
+    "o": [
+     "Une jeune femme arbitre le match.",
+     "Une jeune femme arbitrait le match.",
+     "Une jeune femme a arbitré le match."
+    ],
+    "x": "On garde <b>le temps de l’auxiliaire <i>être</i></b> : <i>était</i> est à l’imparfait, donc <i>arbitrait</i>."
+   },
+   {
+    "n": "V21",
+    "q": "<i>Les cadeaux sont distribués par le maire.</i> À la voix active :",
+    "r": "Le maire distribue les cadeaux.",
+    "o": [
+     "Le maire distribue les cadeaux.",
+     "Le maire distribuera les cadeaux.",
+     "Le maire a distribué les cadeaux."
+    ],
+    "x": "On garde <b>le temps de l’auxiliaire <i>être</i></b> : <i>sont</i> est au présent, donc <i>distribue</i>."
+   }
+  ],
+  [
+   {
+    "n": "G05",
+    "q": "Dans <i>Mon voisin, un ancien marin, raconte des histoires.</i>, <i>un ancien marin</i> est…",
+    "r": "apposé",
+    "o": [
+     "sujet",
+     "apposé",
+     "COD"
+    ],
+    "x": "Détaché par des virgules, il désigne <b>la même personne</b> que <i>mon voisin</i> : c’est une apposition."
+   },
+   {
+    "n": "G05",
+    "q": "Dans <i>Fatigués, les coureurs ralentissent.</i>, <i>Fatigués</i> est…",
+    "r": "apposé",
+    "o": [
+     "sujet",
+     "apposé",
+     "COD"
+    ],
+    "x": "Détaché par une virgule, l’adjectif <b>se rapporte au nom</b> <i>les coureurs</i> : il est apposé."
+   }
+  ],
+  [
+   {
+    "n": "G06",
+    "q": "<i>Cette tarte est aussi bonne que l’autre.</i> L’adjectif est au…",
+    "r": "comparatif",
+    "o": [
+     "comparatif",
+     "superlatif"
+    ],
+    "x": "<b><i>aussi… que</i></b> compare deux éléments : comparatif d’égalité."
+   },
+   {
+    "n": "G06",
+    "q": "<i>Lina est la moins bavarde de la classe.</i> L’adjectif est au…",
+    "r": "superlatif",
+    "o": [
+     "comparatif",
+     "superlatif"
+    ],
+    "x": "<b><i>la moins… de</i></b> : on place Lina au plus bas de tout un groupe, superlatif."
+   }
+  ],
+  [
+   {
+    "n": "G08",
+    "q": "<i>Mes chaussures sont sales ; je mets ___.</i>",
+    "r": "les siennes",
+    "o": [
+     "les siennes",
+     "celles",
+     "ses"
+    ],
+    "x": "Pronom possessif : <b><i>les siennes</i></b> remplace <i>ses chaussures</i>. <i>ses</i> est un déterminant, il demande un nom."
+   },
+   {
+    "n": "G08",
+    "q": "<i>J’ai mon ballon ; as-tu apporté ___ ?</i>",
+    "r": "le tien",
+    "o": [
+     "le tien",
+     "celui",
+     "ton"
+    ],
+    "x": "Pronom possessif : <b><i>le tien</i></b> remplace <i>ton ballon</i>."
+   }
+  ],
+  [
+   {
+    "n": "G15",
+    "q": "<i>Les photos que nous avons ___ sont floues.</i>",
+    "r": "prises",
+    "o": [
+     "pris",
+     "prise",
+     "prises"
+    ],
+    "x": "<i>que</i> = les photos, <b>COD placé avant</b> <i>avoir</i> : féminin pluriel."
+   },
+   {
+    "n": "G15",
+    "q": "<i>Les gâteaux qu’elle a ___ ont tous été mangés.</i>",
+    "r": "préparés",
+    "o": [
+     "préparé",
+     "préparés",
+     "préparées"
+    ],
+    "x": "<i>qu’</i> = les gâteaux, <b>COD placé avant</b> <i>avoir</i> : masculin pluriel."
+   }
+  ],
+  [
+   {
+    "n": "H06",
+    "q": "<i>Nous avons ___ rentrer à pied.</i>",
+    "r": "dû",
+    "o": [
+     "du",
+     "dû",
+     "due"
+    ],
+    "x": "Participe passé de <b><i>devoir</i></b> : <i>dû</i> garde son accent au masculin singulier."
+   },
+   {
+    "n": "H06",
+    "q": "<i>Elle revient ___ marché.</i>",
+    "r": "du",
+    "o": [
+     "du",
+     "dû",
+     "due"
+    ],
+    "x": "<b><i>du</i> = <i>de le</i></b> : c’est l’article contracté, sans accent."
+   }
+  ],
+  [
+   {
+    "n": "H11",
+    "q": "L’adjectif <i>corporel</i> aide à écrire…",
+    "r": "corps",
+    "o": [
+     "cor",
+     "corps",
+     "corp"
+    ],
+    "x": "<i>corporel</i> fait entendre le <b><i>p</i></b> : on l’écrit dans <i>corps</i>, avec le <i>s</i> du latin <i>corpus</i>."
+   },
+   {
+    "n": "H11",
+    "q": "Le mot <i>bavarder</i> aide à écrire…",
+    "r": "bavard",
+    "o": [
+     "bavard",
+     "bavar",
+     "bavart"
+    ],
+    "x": "On entend le <b><i>d</i></b> dans <i>bavarder</i> : <i>bavard</i>."
+   }
+  ],
+  [
+   {
+    "n": "L04",
+    "q": "Le mot <i>sofa</i> vient…",
+    "r": "de l’arabe",
+    "o": [
+     "de l’anglais",
+     "de l’arabe",
+     "de l’italien"
+    ],
+    "x": "Arabe <i>suffa</i>, par le turc : comme <b><i>matelas</i></b> ou <i>coton</i>, il vient de l’arabe."
+   },
+   {
+    "n": "L04",
+    "q": "Le mot <i>week-end</i> vient…",
+    "r": "de l’anglais",
+    "o": [
+     "de l’anglais",
+     "de l’arabe",
+     "de l’italien"
+    ],
+    "x": "<b><i>week</i></b> (semaine) + <b><i>end</i></b> (fin) : c’est un mot anglais."
+   }
+  ],
+  [
+   {
+    "n": "L06",
+    "q": "<i>Le juge lui a ___ une amende.</i>",
+    "r": "infligé",
+    "o": [
+     "infligé",
+     "affligé"
+    ],
+    "x": "<b><i>infliger</i></b> : imposer une peine ; <i>affliger</i> : rendre triste."
+   },
+   {
+    "n": "L06",
+    "q": "<i>Cette famille reçoit une ___ pour le logement.</i>",
+    "r": "allocation",
+    "o": [
+     "allocation",
+     "allocution"
+    ],
+    "x": "<b><i>allocation</i></b> : somme versée ; <i>allocution</i> : court discours."
+   }
+  ],
+  [
+   {
+    "n": "L14",
+    "q": "<i>Je te l’ai dit mille fois !</i> Cette figure est…",
+    "r": "une hyperbole",
+    "o": [
+     "une hyperbole",
+     "une métaphore",
+     "une litote"
+    ],
+    "x": "<b>Exagération</b> : on ne l’a pas vraiment dit mille fois."
+   },
+   {
+    "n": "L14",
+    "q": "<i>Il n’est pas bête.</i> (pour dire qu’il est intelligent) Cette figure est…",
+    "r": "une litote",
+    "o": [
+     "une hyperbole",
+     "une métaphore",
+     "une litote"
+    ],
+    "x": "On <b>dit moins pour faire entendre plus</b> : c’est une litote."
+   }
+  ],
+  [
+   {
+    "n": "P30",
+    "q": "Le magasin était fermé ; ___, nous sommes rentrés.",
+    "r": "par conséquent",
+    "o": [
+     "pourtant",
+     "par conséquent",
+     "car"
+    ],
+    "x": "Rentrer est la <b>conséquence</b> de la fermeture du magasin."
+   },
+   {
+    "n": "P30",
+    "q": "Il avait bien révisé ; ___, il a raté son contrôle.",
+    "r": "pourtant",
+    "o": [
+     "pourtant",
+     "par conséquent",
+     "car"
+    ],
+    "x": "Rater après avoir révisé <b>s’oppose</b> à ce qu’on attendait : <i>pourtant</i>."
+   }
+  ],
+  [
+   {
+    "n": "P27",
+    "q": "Elle a dit : « Je l’ai vu hier. » Au discours indirect :",
+    "r": "Elle a dit qu’elle l’avait vu la veille.",
+    "o": [
+     "Elle a dit qu’elle l’a vu hier.",
+     "Elle a dit qu’elle l’avait vu la veille.",
+     "Elle a dit que je l’ai vu hier."
+    ],
+    "x": "Après un verbe au passé : <b>le passé composé devient plus-que-parfait</b>, <i>hier</i> devient <i>la veille</i>."
+   },
+   {
+    "n": "P27",
+    "q": "Il a dit : « J’ai faim maintenant. » Au discours indirect :",
+    "r": "Il a dit qu’il avait faim à ce moment-là.",
+    "o": [
+     "Il a dit qu’il a faim maintenant.",
+     "Il a dit qu’il avait faim à ce moment-là.",
+     "Il a dit que j’ai faim maintenant."
+    ],
+    "x": "Après un verbe au passé : <b>le présent devient imparfait</b>, <i>maintenant</i> devient <i>à ce moment-là</i>."
+   }
+  ],
+  [
+   {
+    "n": "V18",
+    "q": "Pour être poli : <i>Je ___ un renseignement, s’il vous plait.</i>",
+    "r": "voudrais",
+    "o": [
+     "veux",
+     "voudrais",
+     "voudrai"
+    ],
+    "x": "Le <b>conditionnel de politesse</b> atténue la demande : <i>je voudrais</i>."
+   },
+   {
+    "n": "V18",
+    "q": "Pour être poli : <i>___-tu me passer le sel ?</i>",
+    "r": "Pourrais",
+    "o": [
+     "Peux",
+     "Pourrais",
+     "Pourras"
+    ],
+    "x": "Le <b>conditionnel de politesse</b> rend la demande plus douce : <i>Pourrais-tu</i>."
+   }
+  ],
+  [
+   {
+    "n": "P24",
+    "q": "Dans <i>Je reste à la maison parce qu’il pleut.</i>, <i>parce que</i> est…",
+    "r": "une conjonction de subordination",
+    "o": [
+     "une préposition",
+     "une conjonction de coordination",
+     "une conjonction de subordination"
+    ],
+    "x": "<i>parce que</i> <b>introduit une proposition subordonnée</b> : c’est une conjonction de subordination."
+   },
+   {
+    "n": "P24",
+    "q": "Dans <i>Il était fatigué, donc il s’est couché.</i>, <i>donc</i> est…",
+    "r": "une conjonction de coordination",
+    "o": [
+     "une préposition",
+     "une conjonction de coordination",
+     "une conjonction de subordination"
+    ],
+    "x": "<i>donc</i> fait partie de la liste <b><i>mais, ou, et, donc, or, ni, car</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "G11",
+    "q": "Les rideaux de la chambre ___ bleus.",
+    "r": "sont",
+    "o": [
+     "est",
+     "sont"
+    ],
+    "x": "Le noyau du sujet est <b><i>rideaux</i></b>, au pluriel ; <i>de la chambre</i> le complète."
+   },
+   {
+    "n": "G11",
+    "q": "La boite de crayons ___ tombée.",
+    "r": "est",
+    "o": [
+     "est",
+     "sont"
+    ],
+    "x": "Le noyau du sujet est <b><i>boite</i></b>, au singulier ; <i>de crayons</i> le complète."
+   }
+  ],
+  [
+   {
+    "n": "H06",
+    "q": "Le film a fini ___ que d’habitude.",
+    "r": "plus tôt",
+    "o": [
+     "plutôt",
+     "plus tôt"
+    ],
+    "x": "On peut dire <b><i>plus tard que d’habitude</i></b> : c’est <i>plus tôt</i>, en deux mots."
+   },
+   {
+    "n": "H06",
+    "q": "Je prendrai ___ le train que la voiture.",
+    "r": "plutôt",
+    "o": [
+     "plutôt",
+     "plus tôt"
+    ],
+    "x": "<i>plutôt</i> veut dire <b>« de préférence »</b>."
+   }
+  ],
+  [
+   {
+    "n": "H11",
+    "q": "Quel mot de la même famille explique le <i>t</i> muet de <i>lait</i> ?",
+    "r": "laitier",
+    "o": [
+     "laitier",
+     "laid",
+     "laisser"
+    ],
+    "x": "On entend le <b><i>t</i></b> dans <i>laitier</i>, <i>laitage</i>."
+   },
+   {
+    "n": "H11",
+    "q": "Quel mot de la même famille explique le <i>s</i> muet de <i>gris</i> ?",
+    "r": "grisaille",
+    "o": [
+     "grisaille",
+     "grillade",
+     "griffe"
+    ],
+    "x": "On entend le <b><i>s</i></b> dans <i>grisaille</i>, <i>grise</i>."
+   }
+  ],
+  [
+   {
+    "n": "L01",
+    "q": "À partir de l’adjectif <i>lent</i>, l’adverbe est…",
+    "r": "lentement",
+    "o": [
+     "lenteur",
+     "lentement",
+     "lente"
+    ],
+    "x": "On forme l’adverbe sur le <b>féminin</b> <i>lente</i> + <i>-ment</i>."
+   },
+   {
+    "n": "L01",
+    "q": "À partir de l’adjectif <i>poli</i>, l’adverbe est…",
+    "r": "poliment",
+    "o": [
+     "politesse",
+     "poliment",
+     "polie"
+    ],
+    "x": "Après une voyelle, on ajoute <b><i>-ment</i></b> au masculin : <i>poliment</i>."
+   }
+  ],
+  [
+   {
+    "n": "L10",
+    "q": "Quel mot est le plus fort ?",
+    "r": "détester",
+    "o": [
+     "ne pas aimer",
+     "détester",
+     "bouder"
+    ],
+    "x": "<i>détester</i>, c’est <b>ne pas aimer du tout</b> : c’est le plus fort."
+   },
+   {
+    "n": "L10",
+    "q": "Quel adjectif est le plus fort ?",
+    "r": "gigantesque",
+    "o": [
+     "grand",
+     "immense",
+     "gigantesque"
+    ],
+    "x": "<i>grand</i>, <i>immense</i>, <i>gigantesque</i> : la taille est <b>de plus en plus grande</b>."
+   }
+  ],
+  [
+   {
+    "n": "L12",
+    "q": "Quel mot appartient au niveau de langue familier ?",
+    "r": "boulot",
+    "o": [
+     "travail",
+     "emploi",
+     "boulot"
+    ],
+    "x": "<i>boulot</i> (familier), <i>travail</i> (courant), <i>emploi</i> (plus soutenu)."
+   },
+   {
+    "n": "L12",
+    "q": "Quel mot appartient au niveau de langue soutenu ?",
+    "r": "un logis",
+    "o": [
+     "un logis",
+     "une maison",
+     "une baraque"
+    ],
+    "x": "<i>logis</i> (soutenu), <i>maison</i> (courant), <i>baraque</i> (familier)."
+   }
+  ],
+  [
+   {
+    "n": "P06",
+    "q": "<i>Elle a répondu, sèchement.</i> : <i>sèchement</i> veut dire…",
+    "r": "d’un ton dur",
+    "o": [
+     "d’un ton dur",
+     "sans eau",
+     "rapidement"
+    ],
+    "x": "L’adverbe dit <b>de quelle manière</b> elle a répondu : d’un ton dur, peu aimable."
+   },
+   {
+    "n": "P06",
+    "q": "<i>Franchement, ce film est raté.</i> : <i>franchement</i> veut dire…",
+    "r": "pour parler sincèrement",
+    "o": [
+     "pour parler sincèrement",
+     "avec courage",
+     "en France"
+    ],
+    "x": "En tête de phrase et détaché, l’adverbe <b>commente ce que dit celui qui parle</b>."
+   }
+  ],
+  [
+   {
+    "n": "P06",
+    "q": "<i>Il a tout prévu ___ des gâteaux, des boissons et des jeux.</i>",
+    "r": ":",
+    "o": [
+     ":",
+     ";",
+     "…"
+    ],
+    "x": "Les <b>deux-points</b> annoncent une énumération."
+   },
+   {
+    "n": "P06",
+    "q": "<i>Je voulais lui dire… mais je n’ai pas osé ___</i>",
+    "r": "…",
+    "o": [
+     ":",
+     ";",
+     "…"
+    ],
+    "x": "Les <b>points de suspension</b> marquent une phrase laissée en suspens, une hésitation."
+   }
+  ],
+  [
+   {
+    "n": "P29",
+    "q": "<i>Jean Valjean regarda Cosette ; celle-ci dormait.</i> <i>celle-ci</i> désigne…",
+    "r": "Cosette",
+    "o": [
+     "Jean Valjean",
+     "Cosette",
+     "personne"
+    ],
+    "x": "<i>celle-ci</i> est féminin : il reprend <b>le dernier nom féminin cité</b>, <i>Cosette</i>."
+   },
+   {
+    "n": "P29",
+    "q": "<i>Le capitaine Haddock salua Tintin ; celui-ci sourit.</i> <i>celui-ci</i> désigne…",
+    "r": "Tintin",
+    "o": [
+     "le capitaine Haddock",
+     "Tintin",
+     "personne"
+    ],
+    "x": "<i>celui-ci</i> reprend <b>le dernier nom masculin cité</b>, <i>Tintin</i>."
+   },
+   {
+    "n": "P29",
+    "q": "<i>Antigone parla à sa sœur Ismène ; celle-ci se mit à pleurer.</i> <i>celle-ci</i> désigne…",
+    "r": "Ismène",
+    "o": [
+     "Antigone",
+     "Ismène",
+     "personne"
+    ],
+    "x": "<i>celle-ci</i> reprend <b>le dernier nom féminin cité</b>, <i>Ismène</i>."
+   }
+  ],
+  [
+   {
+    "n": "P29",
+    "q": "<i>Elle pense à son voyage.</i> → <i>Elle ___ pense.</i>",
+    "r": "y",
+    "o": [
+     "en",
+     "y",
+     "la"
+    ],
+    "x": "<b><i>penser à</i></b> quelque chose : <i>y</i> remplace un complément introduit par <i>à</i>."
+   },
+   {
+    "n": "P29",
+    "q": "<i>Nous revenons de Lyon.</i> → <i>Nous ___ revenons.</i>",
+    "r": "en",
+    "o": [
+     "en",
+     "y",
+     "la"
+    ],
+    "x": "<b><i>revenir de</i></b> : <i>en</i> remplace un complément introduit par <i>de</i>."
+   },
+   {
+    "n": "P29",
+    "q": "<i>Il raconte l’histoire.</i> → <i>Il ___ raconte.</i>",
+    "r": "la",
+    "o": [
+     "en",
+     "y",
+     "la"
+    ],
+    "x": "<i>raconter quelque chose</i>, sans préposition : COD féminin, <b><i>la</i></b>."
+   }
+  ]
+ ],
+ "n3": [
+  [
+   {
+    "n": "P09",
+    "q": "Dans <i>Les juges ont déclaré Samir vainqueur.</i>, <i>vainqueur</i> est…",
+    "r": "attribut du COD",
+    "o": [
+     "épithète",
+     "attribut du COD",
+     "attribut du sujet"
+    ],
+    "x": "On peut dire <b><i>Les juges ont déclaré que Samir était vainqueur.</i></b> : <i>vainqueur</i> dit quelque chose du COD <i>Samir</i>, par l’intermédiaire du verbe."
+   },
+   {
+    "n": "P09",
+    "q": "Dans <i>Mon frère semble heureux.</i>, <i>heureux</i> est…",
+    "r": "attribut du sujet",
+    "o": [
+     "épithète",
+     "attribut du COD",
+     "attribut du sujet"
+    ],
+    "x": "<i>sembler</i> est un <b>verbe d’état</b> : on peut le remplacer par <i>être</i>. <i>heureux</i> dit quelque chose du sujet <i>mon frère</i>."
+   }
+  ],
+  [
+   {
+    "n": "G07",
+    "q": "<i>Il a besoin de son ordinateur.</i> On remplace <i>de son ordinateur</i> par…",
+    "r": "en",
+    "o": [
+     "en",
+     "y",
+     "lui"
+    ],
+    "x": "<i>avoir besoin <b>de</b></i> quelque chose : <i>Il en a besoin.</i>"
+   },
+   {
+    "n": "G07",
+    "q": "<i>Elle s’intéresse à la musique.</i> On remplace <i>à la musique</i> par…",
+    "r": "y",
+    "o": [
+     "en",
+     "y",
+     "lui"
+    ],
+    "x": "<i>s’intéresser <b>à</b></i> une chose : <i>Elle s’y intéresse.</i> (<i>lui</i> remplacerait une personne.)"
+   }
+  ],
+  [
+   {
+    "n": "P13",
+    "q": "<i>Même si tu cours vite, tu ne le rattraperas pas.</i> La subordonnée exprime…",
+    "r": "la concession",
+    "o": [
+     "la cause",
+     "la concession",
+     "la condition"
+    ],
+    "x": "<b><i>même si</i></b> : on attendrait qu’il le rattrape, mais non. C’est une opposition, la concession."
+   },
+   {
+    "n": "P13",
+    "q": "<i>Au cas où il pleuvrait, prends un parapluie.</i> La subordonnée exprime…",
+    "r": "la condition",
+    "o": [
+     "la cause",
+     "la concession",
+     "la condition"
+    ],
+    "x": "<b><i>au cas où</i></b> + conditionnel pose une hypothèse : c’est la condition."
+   }
+  ],
+  [
+   {
+    "n": "P21",
+    "q": "Dans <i>Je vois les enfants jouer.</i>, <i>les enfants jouer</i> est…",
+    "r": "une subordonnée infinitive",
+    "o": [
+     "une subordonnée relative",
+     "une subordonnée infinitive",
+     "un COD simple"
+    ],
+    "x": "L’infinitif <i>jouer</i> a <b>son propre sujet</b> : <i>les enfants</i> (ce sont les enfants qui jouent)."
+   },
+   {
+    "n": "P21",
+    "q": "Dans <i>Je vois les enfants qui jouent.</i>, <i>qui jouent</i> est…",
+    "r": "une subordonnée relative",
+    "o": [
+     "une subordonnée relative",
+     "une subordonnée infinitive",
+     "un COD simple"
+    ],
+    "x": "Elle commence par le <b>pronom relatif <i>qui</i></b> et complète le nom <i>enfants</i>."
+   }
+  ],
+  [
+   {
+    "n": "P28",
+    "q": "<i>Il se demanda : « Vais-je réussir ? »</i> La question est au…",
+    "r": "discours direct",
+    "o": [
+     "discours direct",
+     "discours indirect",
+     "discours indirect libre"
+    ],
+    "x": "<b>Guillemets et verbe introducteur</b> : les paroles sont rapportées telles quelles, discours direct."
+   },
+   {
+    "n": "P28",
+    "q": "<i>Elle relut la lettre. Comment avait-il osé lui écrire cela ? Elle la déchira.</i> La question est au…",
+    "r": "discours indirect libre",
+    "o": [
+     "discours direct",
+     "discours indirect",
+     "discours indirect libre"
+    ],
+    "x": "<b>Pas de guillemets ni de verbe introducteur</b>, mais une vraie question, au temps du récit : discours indirect libre."
+   }
+  ],
+  [
+   {
+    "n": "P31",
+    "q": "Quel mot montre que celui qui parle est certain ?",
+    "r": "assurément",
+    "o": [
+     "assurément",
+     "peut-être",
+     "probablement"
+    ],
+    "x": "<i>assurément</i> exprime la <b>certitude</b> ; <i>peut-être</i> et <i>probablement</i> expriment le doute."
+   },
+   {
+    "n": "P31",
+    "q": "Dans <i>Le suspect aurait quitté la ville.</i>, le conditionnel montre que…",
+    "r": "l’information n’est pas certaine",
+    "o": [
+     "l’information n’est pas certaine",
+     "l’action se passera demain",
+     "le suspect est poli"
+    ],
+    "x": "Le <b>conditionnel</b> sert ici à donner une information <b>non vérifiée</b> : c’est une marque de modalisation."
+   }
+  ],
+  [
+   {
+    "n": "V13",
+    "q": "<i>Il fallait qu’elle partît.</i> <i>partît</i> est…",
+    "r": "au subjonctif imparfait",
+    "o": [
+     "au passé simple",
+     "au subjonctif imparfait",
+     "au conditionnel"
+    ],
+    "x": "Après <b><i>il fallait que</i></b>, subjonctif ; <i>partît</i>, avec l’accent circonflexe, est l’imparfait du subjonctif (<i>elle partit</i> au passé simple)."
+   },
+   {
+    "n": "V13",
+    "q": "<i>Il prit son manteau.</i> <i>prit</i> est…",
+    "r": "au passé simple",
+    "o": [
+     "au passé simple",
+     "au subjonctif imparfait",
+     "au conditionnel"
+    ],
+    "x": "<i>prit</i>, <b>sans accent circonflexe</b> et sans <i>que</i> : passé simple. Au subjonctif imparfait : <i>qu’il prît</i>."
+   }
+  ],
+  [
+   {
+    "n": "V01",
+    "q": "Dans <i>vous chanteriez</i>, la marque <i>-r-</i> + <i>-i-</i> indique…",
+    "r": "le conditionnel présent",
+    "o": [
+     "le futur",
+     "le conditionnel présent",
+     "l’imparfait"
+    ],
+    "x": "<b><i>-r-</i> du futur + <i>-i-</i> de l’imparfait</b> : conditionnel présent."
+   },
+   {
+    "n": "V01",
+    "q": "Dans <i>ils finirent</i>, la terminaison <i>-irent</i> indique…",
+    "r": "le passé simple",
+    "o": [
+     "le présent",
+     "le passé simple",
+     "le futur"
+    ],
+    "x": "<b><i>-irent</i></b> est une terminaison du passé simple (<i>ils finissent</i> au présent)."
+   }
+  ],
+  [
+   {
+    "n": "V20",
+    "q": "<i>Je t’attendrai avant que tu ___.</i> (partir)",
+    "r": "partes",
+    "o": [
+     "pars",
+     "partes",
+     "partiras"
+    ],
+    "x": "<b><i>avant que</i></b> + subjonctif : <i>que tu partes</i>."
+   },
+   {
+    "n": "V20",
+    "q": "<i>Je t’attendrai après que tu ___.</i> (manger)",
+    "r": "auras mangé",
+    "o": [
+     "manges",
+     "mangeras",
+     "auras mangé"
+    ],
+    "x": "<b><i>après que</i></b> + indicatif : l’action est réelle, finie avant l’autre, d’où le futur antérieur."
+   }
+  ],
+  [
+   {
+    "n": "V21",
+    "q": "<i>Les résultats seront affichés demain.</i> Pourquoi la voix passive ?",
+    "r": "on ne dit pas qui les affichera",
+    "o": [
+     "on ne dit pas qui les affichera",
+     "les résultats font l’action",
+     "pour parler du passé"
+    ],
+    "x": "La voix passive permet de <b>taire le complément d’agent</b> et de mettre en avant ce qui subit l’action."
+   },
+   {
+    "n": "V21",
+    "q": "<i>La Joconde a été peinte par Léonard de Vinci.</i> Que met en avant la voix passive ?",
+    "r": "le tableau",
+    "o": [
+     "le tableau",
+     "le peintre",
+     "la date"
+    ],
+    "x": "À la voix passive, ce qui <b>subit l’action</b> devient sujet et passe en tête : <i>la Joconde</i>."
+   }
+  ],
+  [
+   {
+    "n": "V18",
+    "q": "Réécris au passé : <i>Il annonce qu’il partira demain.</i>",
+    "r": "Il annonça qu’il partirait le lendemain.",
+    "o": [
+     "Il annonça qu’il partira demain.",
+     "Il annonça qu’il partirait le lendemain.",
+     "Il annonça qu’il partirai le lendemain."
+    ],
+    "x": "Après un verbe au passé, <b>le futur devient conditionnel</b> (<i>-ait</i> à la 3<sup>e</sup> personne) et <i>demain</i> devient <i>le lendemain</i>."
+   },
+   {
+    "n": "V18",
+    "q": "Réécris au passé : <i>Elle pense qu’il pleuvra.</i>",
+    "r": "Elle pensait qu’il pleuvrait.",
+    "o": [
+     "Elle pensait qu’il pleuvra.",
+     "Elle pensait qu’il pleuvrait.",
+     "Elle pensait qu’il pleuvait."
+    ],
+    "x": "Après un verbe au passé, le <b>futur devient conditionnel</b> : c’est le futur dans le passé."
+   }
+  ],
+  [
+   {
+    "n": "G09",
+    "q": "Dans <i>Aucun n’est venu.</i>, <i>aucun</i> est…",
+    "r": "un pronom indéfini",
+    "o": [
+     "un déterminant indéfini",
+     "un pronom indéfini",
+     "un pronom personnel"
+    ],
+    "x": "<i>aucun</i> est <b>seul, sans nom</b> : il remplace un groupe nominal, c’est un pronom indéfini."
+   },
+   {
+    "n": "G09",
+    "q": "Dans <i>Certains élèves lisent beaucoup.</i>, <i>certains</i> est…",
+    "r": "un déterminant indéfini",
+    "o": [
+     "un déterminant indéfini",
+     "un pronom indéfini",
+     "un adjectif qualificatif"
+    ],
+    "x": "<i>certains</i> est <b>placé devant le nom</b> <i>élèves</i> : déterminant indéfini."
+   }
+  ],
+  [
+   {
+    "n": "G16",
+    "q": "<i>Les fautes qu’il a ___ sont nombreuses.</i>",
+    "r": "commises",
+    "o": [
+     "commis",
+     "commise",
+     "commises"
+    ],
+    "x": "<i>qu’</i> reprend <i>les fautes</i>, <b>COD placé avant</b> <i>avoir</i> : féminin pluriel."
+   },
+   {
+    "n": "G16",
+    "q": "<i>Ces chansons, ils les ont ___ par cœur.</i>",
+    "r": "apprises",
+    "o": [
+     "appris",
+     "apprise",
+     "apprises"
+    ],
+    "x": "<i>les</i> = ces chansons, <b>COD placé avant</b> <i>avoir</i> : féminin pluriel."
+   }
+  ],
+  [
+   {
+    "n": "G05",
+    "q": "<i>___ par le bruit, les enfants se réveillèrent.</i>",
+    "r": "Surpris",
+    "o": [
+     "Surprise",
+     "Surpris",
+     "Surprises"
+    ],
+    "x": "L’apposition s’accorde avec <b><i>les enfants</i></b> : masculin pluriel, <i>surpris</i> (déjà terminé par <i>-s</i>)."
+   },
+   {
+    "n": "G05",
+    "q": "<i>___, la ville s’endormit.</i>",
+    "r": "Silencieuse",
+    "o": [
+     "Silencieux",
+     "Silencieuse",
+     "Silencieuses"
+    ],
+    "x": "L’adjectif apposé s’accorde avec <b><i>la ville</i></b> : féminin singulier."
+   }
+  ],
+  [
+   {
+    "n": "H06",
+    "q": "<i>___ que soient les obstacles, nous continuerons.</i>",
+    "r": "Quels",
+    "o": [
+     "Quelques",
+     "Quels",
+     "Quelles"
+    ],
+    "x": "<b><i>quel que</i> + <i>être</i></b> : <i>quel</i> s’accorde avec <i>les obstacles</i>, masculin pluriel."
+   },
+   {
+    "n": "H06",
+    "q": "<i>___ que soit la météo, le match aura lieu.</i>",
+    "r": "Quelle",
+    "o": [
+     "Quelque",
+     "Quel",
+     "Quelle"
+    ],
+    "x": "<b><i>quel que</i> + <i>être</i></b> : <i>quel</i> s’accorde avec <i>la météo</i>, féminin singulier."
+   }
+  ],
+  [
+   {
+    "n": "H09",
+    "q": "Selon les rectifications de 1990, on peut écrire…",
+    "r": "il connait",
+    "o": [
+     "il connait",
+     "il conait",
+     "il connaie"
+    ],
+    "x": "Les rectifications de 1990 suppriment l’accent circonflexe sur le <b><i>i</i></b> (sauf exceptions) : <i>il connait</i>."
+   },
+   {
+    "n": "H09",
+    "q": "Selon les rectifications de 1990, on peut écrire…",
+    "r": "un portemonnaie",
+    "o": [
+     "un portemonnaie",
+     "un porte-monaie",
+     "un portemonai"
+    ],
+    "x": "Les rectifications de 1990 <b>soudent</b> certains noms composés : <i>portemonnaie</i>."
+   }
+  ],
+  [
+   {
+    "n": "L03",
+    "q": "Un <i>polyglotte</i>…",
+    "r": "parle plusieurs langues",
+    "o": [
+     "parle plusieurs langues",
+     "a plusieurs maisons",
+     "étudie les plantes"
+    ],
+    "x": "<i>poly-</i> : <b>plusieurs</b> ; <i>glôtta</i> : la langue (grec)."
+   },
+   {
+    "n": "L03",
+    "q": "Une <i>chronologie</i>…",
+    "r": "classe des faits dans le temps",
+    "o": [
+     "classe des faits dans le temps",
+     "étudie les couleurs",
+     "mesure la vitesse"
+    ],
+    "x": "<i>khronos</i> : <b>le temps</b> ; <i>-logie</i> : l’étude, le discours (grec)."
+   }
+  ],
+  [
+   {
+    "n": "L07",
+    "q": "<i>Ce professeur nous noie sous les devoirs.</i> <i>noyer</i> est employé au sens…",
+    "r": "figuré",
+    "o": [
+     "propre",
+     "figuré"
+    ],
+    "x": "Personne ne se noie vraiment : <b>image</b> d’une quantité énorme de devoirs."
+   },
+   {
+    "n": "L07",
+    "q": "<i>Les pluies ont noyé les champs.</i> <i>noyer</i> est employé au sens…",
+    "r": "propre",
+    "o": [
+     "propre",
+     "figuré"
+    ],
+    "x": "Les champs sont <b>réellement recouverts d’eau</b> : sens propre."
+   }
+  ],
+  [
+   {
+    "n": "L11",
+    "q": "<i>Casser les pieds</i> à quelqu’un, c’est…",
+    "r": "l’ennuyer",
+    "o": [
+     "lui faire mal aux pieds",
+     "l’ennuyer",
+     "lui faire peur"
+    ],
+    "x": "<b>Expression figée</b> familière : ennuyer, agacer."
+   },
+   {
+    "n": "L11",
+    "q": "<i>Avoir la tête dans les nuages</i>, c’est…",
+    "r": "être distrait",
+    "o": [
+     "être distrait",
+     "voyager en avion",
+     "avoir mal à la tête"
+    ],
+    "x": "<b>Expression figée</b> : rêver, ne pas faire attention."
+   }
+  ],
+  [
+   {
+    "n": "L14",
+    "q": "<i>Ce silence assourdissant</i> est…",
+    "r": "un oxymore",
+    "o": [
+     "une antithèse",
+     "un oxymore",
+     "une litote"
+    ],
+    "x": "<b>Deux mots de sens opposé dans le même groupe</b> : un silence ne peut pas faire de bruit."
+   },
+   {
+    "n": "L14",
+    "q": "<i>Va, je ne te hais point.</i> (Corneille, pour dire « je t’aime ») est…",
+    "r": "une litote",
+    "o": [
+     "une antithèse",
+     "un oxymore",
+     "une litote"
+    ],
+    "x": "On <b>dit moins pour faire entendre plus</b> : Chimène avoue son amour en l’atténuant."
+   }
+  ],
+  [
+   {
+    "n": "P13",
+    "q": "<i>Si tu m’aides, je finirai plus vite.</i> La subordonnée exprime…",
+    "r": "la condition",
+    "o": [
+     "la cause",
+     "la condition",
+     "le but"
+    ],
+    "x": "<b><i>si</i></b> + présent introduit une condition."
+   },
+   {
+    "n": "P13",
+    "q": "<i>Quoiqu’il soit jeune, il est très sage.</i> La subordonnée exprime…",
+    "r": "la concession",
+    "o": [
+     "la cause",
+     "la condition",
+     "la concession"
+    ],
+    "x": "<b><i>quoique</i></b> + subjonctif : on attendrait le contraire, c’est la concession."
+   }
+  ],
+  [
+   {
+    "n": "P17",
+    "q": "Dans <i>Je doute qu’il vienne.</i>, <i>qu’il vienne</i> est…",
+    "r": "une subordonnée complétive",
+    "o": [
+     "une subordonnée relative",
+     "une subordonnée complétive",
+     "une subordonnée circonstancielle"
+    ],
+    "x": "Elle <b>complète le verbe</b> <i>douter</i> ; <i>que</i> n’a pas d’antécédent : complétive."
+   },
+   {
+    "n": "P17",
+    "q": "Dans <i>Je partirai quand tu seras prêt.</i>, <i>quand tu seras prêt</i> est…",
+    "r": "une subordonnée circonstancielle",
+    "o": [
+     "une subordonnée relative",
+     "une subordonnée complétive",
+     "une subordonnée circonstancielle"
+    ],
+    "x": "Elle exprime <b>le temps</b> et se déplace : <i>Quand tu seras prêt, je partirai.</i>"
+   }
+  ],
+  [
+   {
+    "n": "V19",
+    "q": "Dans <i>Elle était en train d’écrire quand on frappa.</i>, l’action d’écrire est vue…",
+    "r": "en cours",
+    "o": [
+     "en cours",
+     "terminée",
+     "sur le point de commencer"
+    ],
+    "x": "<b><i>être en train de</i></b> + infinitif : l’action est en cours."
+   },
+   {
+    "n": "V19",
+    "q": "Dans <i>Le train allait partir quand nous sommes arrivés.</i>, le départ du train est vu…",
+    "r": "sur le point de commencer",
+    "o": [
+     "en cours",
+     "terminé",
+     "sur le point de commencer"
+    ],
+    "x": "<b><i>aller</i> + infinitif</b> : l’action va commencer."
+   }
+  ],
+  [
+   {
+    "n": "G09",
+    "q": "Dans <i>Tous sont venus.</i>, <i>tous</i> est…",
+    "r": "un pronom indéfini",
+    "o": [
+     "un déterminant indéfini",
+     "un pronom indéfini"
+    ],
+    "x": "<i>tous</i> est <b>seul, sans nom</b> (on prononce le <i>s</i>) : pronom indéfini."
+   },
+   {
+    "n": "G09",
+    "q": "Dans <i>Tous les élèves sont venus.</i>, <i>tous</i> est…",
+    "r": "un déterminant indéfini",
+    "o": [
+     "un déterminant indéfini",
+     "un pronom indéfini"
+    ],
+    "x": "<i>tous</i> est <b>suivi du groupe nominal</b> <i>les élèves</i> : déterminant (prédéterminant) indéfini."
+   }
+  ],
+  [
+   {
+    "n": "G16",
+    "q": "Les années qu’il a ___ en Afrique l’ont transformé.",
+    "r": "vécues",
+    "o": [
+     "vécu",
+     "vécues"
+    ],
+    "x": "On peut dire <b>il a vécu ces années</b> (qu’a-t-il vécu ?) : <i>qu’</i> est COD placé avant, accord au féminin pluriel."
+   },
+   {
+    "n": "G16",
+    "q": "Les vingt euros que ce livre a ___ étaient trop chers.",
+    "r": "couté",
+    "o": [
+     "couté",
+     "coutés"
+    ],
+    "x": "<i>que</i> exprime une <b>mesure</b> (combien ?), pas un COD : pas d’accord."
+   }
+  ],
+  [
+   {
+    "n": "G10",
+    "q": "C’est vous qui ___ le plus vite.",
+    "r": "courez",
+    "o": [
+     "courent",
+     "courez"
+    ],
+    "x": "<i>qui</i> reprend <b><i>vous</i></b> : le verbe est à la 2<sup>e</sup> personne du pluriel."
+   },
+   {
+    "n": "G10",
+    "q": "C’est moi qui ___ la vaisselle.",
+    "r": "fais",
+    "o": [
+     "fait",
+     "fais"
+    ],
+    "x": "<i>qui</i> reprend <b><i>moi</i></b> : le verbe est à la 1<sup>re</sup> personne du singulier."
+   }
+  ],
+  [
+   {
+    "n": "H06",
+    "q": "Ce château a ___ huit cents ans.",
+    "r": "quelque",
+    "o": [
+     "quelque",
+     "quelques"
+    ],
+    "x": "Devant un nombre, <i>quelque</i> veut dire <b>environ</b> : il est invariable."
+   },
+   {
+    "n": "H06",
+    "q": "Elle a invité ___ amies.",
+    "r": "quelques",
+    "o": [
+     "quelque",
+     "quelques"
+    ],
+    "x": "<i>quelques amies</i> : un <b>petit nombre</b>, au pluriel."
+   }
+  ],
+  [
+   {
+    "n": "H11",
+    "q": "Le <i>t</i> muet de <i>début</i> se retrouve dans…",
+    "r": "débuter",
+    "o": [
+     "débuter",
+     "débris",
+     "déborder"
+    ],
+    "x": "On entend le <b><i>t</i></b> dans <i>débuter</i>, de la même famille."
+   },
+   {
+    "n": "H11",
+    "q": "Le <i>t</i> muet de <i>respect</i> se retrouve dans…",
+    "r": "respecter",
+    "o": [
+     "respecter",
+     "respirer",
+     "reste"
+    ],
+    "x": "On entend le <b><i>t</i></b> (et le <i>c</i>) dans <i>respecter</i>."
+   }
+  ],
+  [
+   {
+    "n": "L04",
+    "q": "Le mot <i>robot</i> est un emprunt…",
+    "r": "au tchèque",
+    "o": [
+     "au latin",
+     "au tchèque",
+     "au grec"
+    ],
+    "x": "<i>robot</i> vient du tchèque <i>robota</i>, <b>« travail forcé »</b>, inventé par l’écrivain Karel Čapek."
+   },
+   {
+    "n": "L04",
+    "q": "Le mot <i>chocolat</i> est un emprunt…",
+    "r": "au nahuatl, par l’espagnol",
+    "o": [
+     "au latin",
+     "au nahuatl, par l’espagnol",
+     "à l’anglais"
+    ],
+    "x": "<i>chocolat</i> vient de la langue des Aztèques (le nahuatl), <b>par l’espagnol</b>."
+   }
+  ],
+  [
+   {
+    "n": "L13",
+    "q": "Il est mort. Il a cassé sa pipe. La deuxième phrase relève du niveau…",
+    "r": "familier",
+    "o": [
+     "familier",
+     "courant",
+     "soutenu"
+    ],
+    "x": "<i>casser sa pipe</i> est une expression <b>familière</b>."
+   },
+   {
+    "n": "L13",
+    "q": "Il est mort. Il s’est éteint. La deuxième phrase relève du niveau…",
+    "r": "soutenu",
+    "o": [
+     "familier",
+     "courant",
+     "soutenu"
+    ],
+    "x": "<i>s’éteindre</i>, pour mourir, est un <b>euphémisme</b> soutenu."
+   }
+  ],
+  [
+   {
+    "n": "P06",
+    "q": "<i>Je n’irai pas : je suis malade.</i> Les deux-points expriment…",
+    "r": "une cause",
+    "o": [
+     "une cause",
+     "une conséquence",
+     "une opposition"
+    ],
+    "x": "Ce qui suit les deux-points <b>explique pourquoi</b> : la cause."
+   },
+   {
+    "n": "P06",
+    "q": "<i>Il a trop mangé : il est malade.</i> Les deux-points expriment…",
+    "r": "une conséquence",
+    "o": [
+     "une cause",
+     "une conséquence",
+     "une opposition"
+    ],
+    "x": "Il a trop mangé, <b>donc</b> il est malade : une conséquence."
+   }
+  ],
+  [
+   {
+    "n": "P06",
+    "q": "Dans <i>Le directeur (un homme sévère) entra.</i>, les parenthèses…",
+    "r": "isolent une remarque",
+    "o": [
+     "isolent une remarque",
+     "ouvrent un dialogue",
+     "annoncent une liste"
+    ],
+    "x": "On peut <b>supprimer</b> le groupe entre parenthèses : c’est une remarque ajoutée."
+   },
+   {
+    "n": "P06",
+    "q": "Dans un dialogue, le tiret au début d’une ligne…",
+    "r": "indique un changement d’interlocuteur",
+    "o": [
+     "isole une remarque",
+     "indique un changement d’interlocuteur",
+     "annonce une liste"
+    ],
+    "x": "Dans un dialogue, chaque <b>nouvelle réplique</b> commence par un tiret."
+   }
+  ],
+  [
+   {
+    "n": "P29",
+    "q": "<i>Le roi décida de fermer les écoles. Cette décision indigna le peuple.</i> <i>Cette décision</i> reprend…",
+    "r": "toute la phrase précédente",
+    "o": [
+     "toute la phrase précédente",
+     "le nom roi",
+     "le nom écoles"
+    ],
+    "x": "Le groupe nominal <b>résume toute une phrase</b> : c’est une reprise nominale résomptive."
+   },
+   {
+    "n": "P29",
+    "q": "<i>Les élèves se mirent à crier. Ce vacarme dura une heure.</i> <i>Ce vacarme</i> reprend…",
+    "r": "le fait que les élèves crient",
+    "o": [
+     "le fait que les élèves crient",
+     "le nom élèves",
+     "une heure"
+    ],
+    "x": "Le groupe nominal <b>résume l’action</b> de la phrase précédente."
+   },
+   {
+    "n": "P29",
+    "q": "<i>Il a fini par avouer. Cet aveu soulagea tout le monde.</i> <i>Cet aveu</i> reprend…",
+    "r": "toute la phrase précédente",
+    "o": [
+     "toute la phrase précédente",
+     "le pronom il",
+     "tout le monde"
+    ],
+    "x": "<i>aveu</i> est un nom de la famille d’<i>avouer</i> : il <b>résume toute la phrase</b>."
+   }
+  ],
+  [
+   {
+    "n": "P29",
+    "q": "Quelle phrase est ambigüe ?",
+    "r": "Léa a vu Emma avec ses lunettes.",
+    "o": [
+     "Léa a vu Emma avec ses lunettes.",
+     "Léa a vu Hugo avec ses lunettes de soleil.",
+     "Léa a mis ses lunettes pour voir Emma."
+    ],
+    "x": "<i>ses</i> peut renvoyer à <b>Léa ou à Emma</b>, et on ne sait pas qui porte les lunettes."
+   },
+   {
+    "n": "P29",
+    "q": "Quelle phrase est ambigüe ?",
+    "r": "Le professeur a puni l’élève parce qu’il était énervé.",
+    "o": [
+     "Le professeur a puni l’élève parce qu’il était énervé.",
+     "La professeure a puni l’élève parce qu’il était énervé.",
+     "Le professeur a puni l’élève : celui-ci était énervé."
+    ],
+    "x": "<i>il</i> peut <b>reprendre le professeur ou l’élève</b>."
+   },
+   {
+    "n": "P29",
+    "q": "Quelle phrase est ambigüe ?",
+    "r": "Inès a promis à sa sœur qu’elle viendrait.",
+    "o": [
+     "Inès a promis à sa sœur qu’elle viendrait.",
+     "Inès a promis à son frère qu’elle viendrait.",
+     "Inès a promis qu’elle viendrait."
+    ],
+    "x": "<i>elle</i> peut <b>reprendre Inès ou sa sœur</b>."
+   }
+  ]
+ ],
+ "nfle": [
+  [
+   {
+    "n": "P03",
+    "q": "Pour poser une question, on écrit :",
+    "r": "Il pleut ?",
+    "o": [
+     "Il pleut ?",
+     "Il pleut.",
+     "Pleuvoir !"
+    ],
+    "x": "Une question se termine par un <b>point d’interrogation</b>."
+   },
+   {
+    "n": "P03",
+    "q": "Pour poser une question, on écrit :",
+    "r": "Vous habitez ici ?",
+    "o": [
+     "Vous habitez ici.",
+     "Habitez ici !",
+     "Vous habitez ici ?"
+    ],
+    "x": "Une question se termine par un <b>point d’interrogation</b>."
+   }
+  ],
+  [
+   {
+    "n": "P04",
+    "q": "<i>Je mange de la viande.</i> À la forme négative :",
+    "r": "Je ne mange pas de viande.",
+    "o": [
+     "Je ne mange pas de viande.",
+     "Je mange ne pas de viande.",
+     "Je pas mange de viande."
+    ],
+    "x": "La négation <b>entoure le verbe</b> : <i>ne</i> + verbe + <i>pas</i>."
+   },
+   {
+    "n": "P04",
+    "q": "<i>Il regarde la télé.</i> À la forme négative :",
+    "r": "Il ne regarde pas la télé.",
+    "o": [
+     "Il regarde ne pas la télé.",
+     "Il ne regarde pas la télé.",
+     "Il pas regarde la télé."
+    ],
+    "x": "La négation <b>entoure le verbe</b> : <i>ne</i> + verbe + <i>pas</i>."
+   }
+  ],
+  [
+   {
+    "n": "V02",
+    "q": "<i>Vous ___ gentils.</i>",
+    "r": "êtes",
+    "o": [
+     "êtes",
+     "sommes",
+     "sont"
+    ],
+    "x": "<i>être</i> : je suis, tu es, il est, nous sommes, <b>vous êtes</b>, ils sont."
+   },
+   {
+    "n": "V02",
+    "q": "<i>Tu ___ en retard.</i>",
+    "r": "es",
+    "o": [
+     "est",
+     "es",
+     "êtes"
+    ],
+    "x": "<i>être</i> : je suis, <b>tu es</b>, il est."
+   }
+  ],
+  [
+   {
+    "n": "V01",
+    "q": "<i>Tu ___ beaucoup.</i> (parler)",
+    "r": "parles",
+    "o": [
+     "parle",
+     "parles",
+     "parlez"
+    ],
+    "x": "Avec <b><i>tu</i></b>, le verbe en <i>-er</i> se termine par <i>-es</i> : <i>tu parles</i>."
+   },
+   {
+    "n": "V01",
+    "q": "<i>Vous ___ bien.</i> (chanter)",
+    "r": "chantez",
+    "o": [
+     "chante",
+     "chantons",
+     "chantez"
+    ],
+    "x": "Avec <b><i>vous</i></b>, le verbe se termine par <i>-ez</i> : <i>vous chantez</i>."
+   }
+  ],
+  [
+   {
+    "n": "G02",
+    "q": "___ table",
+    "r": "une",
+    "o": [
+     "un",
+     "une"
+    ],
+    "x": "<i>table</i> est un nom <b>féminin</b> : <i>une table</i>."
+   },
+   {
+    "n": "G02",
+    "q": "___ stylo",
+    "r": "un",
+    "o": [
+     "un",
+     "une"
+    ],
+    "x": "<i>stylo</i> est un nom <b>masculin</b> : <i>un stylo</i>."
+   }
+  ],
+  [
+   {
+    "n": "G03",
+    "q": "Au petit déjeuner : <i>Je bois ___ lait.</i>",
+    "r": "du",
+    "o": [
+     "le",
+     "du",
+     "un"
+    ],
+    "x": "Une quantité qu’on ne compte pas : <b><i>du</i></b> lait (un peu de lait)."
+   },
+   {
+    "n": "G03",
+    "q": "<i>Je déteste ___ fromage.</i>",
+    "r": "le",
+    "o": [
+     "le",
+     "un",
+     "du"
+    ],
+    "x": "Après <i>aimer, adorer, détester</i>, on parle <b>en général</b> : <i>le</i> fromage."
+   }
+  ],
+  [
+   {
+    "n": "G10",
+    "q": "<i>des pantalons ___</i> (bleu)",
+    "r": "bleus",
+    "o": [
+     "bleu",
+     "bleue",
+     "bleus"
+    ],
+    "x": "<i>des pantalons</i> : masculin <b>pluriel</b>, on ajoute <i>-s</i>."
+   },
+   {
+    "n": "G10",
+    "q": "<i>une jupe ___</i> (vert)",
+    "r": "verte",
+    "o": [
+     "vert",
+     "verte",
+     "verts"
+    ],
+    "x": "<i>une jupe</i> : <b>féminin</b> singulier, on ajoute <i>-e</i>."
+   }
+  ],
+  [
+   {
+    "n": "L15",
+    "q": "On écrit :",
+    "r": "l’hôpital",
+    "o": [
+     "le hôpital",
+     "l’hôpital"
+    ],
+    "x": "Devant un <b><i>h</i> muet</b>, <i>le</i> devient <i>l’</i>."
+   },
+   {
+    "n": "L15",
+    "q": "On écrit :",
+    "r": "l’eau",
+    "o": [
+     "la eau",
+     "l’eau"
+    ],
+    "x": "Devant une <b>voyelle</b>, <i>la</i> devient <i>l’</i>."
+   }
+  ],
+  [
+   {
+    "n": "V06",
+    "q": "Hier, <i>___ joué au foot.</i>",
+    "r": "ils ont",
+    "o": [
+     "ils ont",
+     "ils sont"
+    ],
+    "x": "<i>jouer</i> se conjugue avec <b><i>avoir</i></b> au passé composé."
+   },
+   {
+    "n": "V06",
+    "q": "Hier, <i>___ venue chez moi.</i>",
+    "r": "elle est",
+    "o": [
+     "elle a",
+     "elle est"
+    ],
+    "x": "<i>venir</i> se conjugue avec <b><i>être</i></b> au passé composé : <i>elle est venue</i>."
+   }
+  ],
+  [
+   {
+    "n": "G14",
+    "q": "Hier, <i>nous sommes ___ à la gare.</i> (des garçons)",
+    "r": "arrivés",
+    "o": [
+     "arrivé",
+     "arrivés",
+     "arriver"
+    ],
+    "x": "Avec <b><i>être</i></b>, on accorde : des garçons, masculin pluriel, <i>arrivés</i>."
+   },
+   {
+    "n": "G14",
+    "q": "Hier, <i>ma tante est ___ en avion.</i>",
+    "r": "partie",
+    "o": [
+     "parti",
+     "partie",
+     "partir"
+    ],
+    "x": "Avec <b><i>être</i></b>, on accorde avec <i>ma tante</i> : féminin, <i>partie</i>."
+   }
+  ],
+  [
+   {
+    "n": "V04",
+    "q": "Bientôt, <i>nous ___ partir en vacances.</i>",
+    "r": "allons",
+    "o": [
+     "allons",
+     "sommes",
+     "avons"
+    ],
+    "x": "<b><i>aller</i> + infinitif</b> : le futur proche. <i>nous allons partir</i>."
+   },
+   {
+    "n": "V04",
+    "q": "Tout à l’heure, <i>ils ___ jouer dehors.</i>",
+    "r": "vont",
+    "o": [
+     "vont",
+     "sont",
+     "ont"
+    ],
+    "x": "<b><i>aller</i> + infinitif</b> : le futur proche. <i>ils vont jouer</i>."
+   }
+  ],
+  [
+   {
+    "n": "V08",
+    "q": "La professeure dit à un élève : <i>« ___ la fenêtre ! »</i>",
+    "r": "Ferme",
+    "o": [
+     "Ferme",
+     "Tu fermes",
+     "Fermer"
+    ],
+    "x": "L’<b>impératif</b> donne un ordre, sans sujet : <i>Ferme !</i>"
+   },
+   {
+    "n": "V08",
+    "q": "Le coach dit à l’équipe : <i>« ___ plus vite ! »</i>",
+    "r": "Courez",
+    "o": [
+     "Courez",
+     "Vous courez",
+     "Courir"
+    ],
+    "x": "L’<b>impératif</b> donne un ordre, sans sujet : <i>Courez !</i>"
+   }
+  ],
+  [
+   {
+    "n": "G07",
+    "q": "<i>J’appelle mes amis.</i> → <i>Je ___ appelle.</i>",
+    "r": "les",
+    "o": [
+     "le",
+     "la",
+     "les"
+    ],
+    "x": "<i>mes amis</i> : pluriel, on dit <b><i>les</i></b>."
+   },
+   {
+    "n": "G07",
+    "q": "<i>Je lave la voiture.</i> → <i>Je ___ lave.</i>",
+    "r": "la",
+    "o": [
+     "le",
+     "la",
+     "lui"
+    ],
+    "x": "<i>la voiture</i> : féminin, on dit <b><i>la</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "H01",
+    "q": "<i>Elle ___ huit ans.</i>",
+    "r": "a",
+    "o": [
+     "a",
+     "à"
+    ],
+    "x": "On peut dire <b><i>elle avait</i></b> huit ans : c’est le verbe <i>avoir</i>, sans accent."
+   },
+   {
+    "n": "H01",
+    "q": "<i>Nous allons ___ Paris.</i>",
+    "r": "à",
+    "o": [
+     "a",
+     "à"
+    ],
+    "x": "On ne peut pas dire <i>avait Paris</i> : c’est la <b>préposition <i>à</i></b>, avec un accent."
+   }
+  ],
+  [
+   {
+    "n": "L05",
+    "q": "Le contraire de <i>jeune</i> :",
+    "r": "vieux",
+    "o": [
+     "vieux",
+     "petit",
+     "joli"
+    ],
+    "x": "<i>jeune</i> ≠ <b><i>vieux</i></b>."
+   },
+   {
+    "n": "L05",
+    "q": "Le contraire de <i>ouvrir</i> :",
+    "r": "fermer",
+    "o": [
+     "fermer",
+     "entrer",
+     "sortir"
+    ],
+    "x": "<i>ouvrir</i> ≠ <b><i>fermer</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "P17",
+    "q": "<i>Voici la ville ___ je suis né.</i>",
+    "r": "où",
+    "o": [
+     "qui",
+     "que",
+     "où"
+    ],
+    "x": "<b><i>où</i></b> pour un lieu : je suis né dans cette ville."
+   },
+   {
+    "n": "P17",
+    "q": "<i>J’ai une sœur ___ chante bien.</i>",
+    "r": "qui",
+    "o": [
+     "qui",
+     "que",
+     "où"
+    ],
+    "x": "<b><i>qui</i></b> est sujet du verbe <i>chante</i> : c’est la sœur qui chante."
+   }
+  ],
+  [
+   {
+    "n": "P30",
+    "q": "<i>J’aime le sport ___ je n’aime pas courir.</i>",
+    "r": "mais",
+    "o": [
+     "mais",
+     "parce que",
+     "donc"
+    ],
+    "x": "<b><i>mais</i></b> marque une opposition."
+   },
+   {
+    "n": "P30",
+    "q": "<i>Je mange ___ j’ai faim.</i>",
+    "r": "parce que",
+    "o": [
+     "mais",
+     "parce que",
+     "donc"
+    ],
+    "x": "<b><i>parce que</i></b> donne la cause : pourquoi je mange ? parce que j’ai faim."
+   }
+  ],
+  [
+   {
+    "n": "V09",
+    "q": "Pour être poli : <i>___-tu m’aider ?</i>",
+    "r": "Pourrais",
+    "o": [
+     "Peux",
+     "Pourrais",
+     "Pourras"
+    ],
+    "x": "Le <b>conditionnel</b> rend la demande plus polie : <i>Pourrais-tu</i>."
+   },
+   {
+    "n": "V09",
+    "q": "Pour être poli : <i>J’___ une question.</i>",
+    "r": "aurais",
+    "o": [
+     "ai",
+     "aurais",
+     "aurai"
+    ],
+    "x": "Le <b>conditionnel</b> rend la demande plus polie : <i>J’aurais une question.</i>"
+   }
+  ],
+  [
+   {
+    "n": "P27",
+    "q": "<i>Le médecin dit : « Restez au lit. »</i> → <i>Le médecin me dit ___ au lit.</i>",
+    "r": "de rester",
+    "o": [
+     "restez",
+     "de rester",
+     "que restez"
+    ],
+    "x": "Un ordre rapporté : <b><i>dire de</i> + infinitif</b>."
+   },
+   {
+    "n": "P27",
+    "q": "<i>Papa dit : « Range ta chambre. »</i> → <i>Papa me dit ___ ma chambre.</i>",
+    "r": "de ranger",
+    "o": [
+     "range",
+     "de ranger",
+     "que range"
+    ],
+    "x": "Un ordre rapporté : <b><i>dire de</i> + infinitif</b>."
+   }
+  ],
+  [
+   {
+    "n": "L11",
+    "q": "<i>Avoir la tête dans la lune</i> veut dire :",
+    "r": "être distrait",
+    "o": [
+     "être distrait",
+     "aller sur la lune"
+    ],
+    "x": "C’est une <b>expression</b> : on ne la comprend pas mot à mot."
+   },
+   {
+    "n": "L11",
+    "q": "<i>Avoir un poil dans la main</i> veut dire :",
+    "r": "être paresseux",
+    "o": [
+     "être paresseux",
+     "avoir des poils"
+    ],
+    "x": "C’est une <b>expression</b> : on ne la comprend pas mot à mot."
+   }
+  ],
+  [
+   {
+    "n": "P01",
+    "q": "Pour donner un ordre, on écrit…",
+    "r": "Viens ici !",
+    "o": [
+     "Tu viens ici ?",
+     "Viens ici !",
+     "Tu viens ici."
+    ],
+    "x": "L’<b>impératif</b> : pas de sujet, souvent un point d’exclamation."
+   },
+   {
+    "n": "P01",
+    "q": "Pour donner un ordre, on écrit…",
+    "r": "Assieds-toi !",
+    "o": [
+     "Tu t’assieds ?",
+     "Assieds-toi !",
+     "Tu t’assieds."
+    ],
+    "x": "L’<b>impératif</b> : pas de sujet, souvent un point d’exclamation."
+   }
+  ],
+  [
+   {
+    "n": "P04",
+    "q": "J’ai des frères. À la forme négative :",
+    "r": "Je n’ai pas de frères.",
+    "o": [
+     "Je n’ai pas des frères.",
+     "Je n’ai pas de frères.",
+     "Je ai pas de frères."
+    ],
+    "x": "Après la négation, <i>un, une, des</i> deviennent <b><i>de</i></b>."
+   },
+   {
+    "n": "P04",
+    "q": "Il mange une pomme. À la forme négative :",
+    "r": "Il ne mange pas de pomme.",
+    "o": [
+     "Il ne mange pas une pomme.",
+     "Il ne mange pas de pomme.",
+     "Il mange pas de pomme."
+    ],
+    "x": "Après la négation, <i>une</i> devient <b><i>de</i></b> ; on écrit <i>ne… pas</i>."
+   }
+  ],
+  [
+   {
+    "n": "G12",
+    "q": "Les enfants ___ fatigués.",
+    "r": "sont",
+    "o": [
+     "est",
+     "sont"
+    ],
+    "x": "<i>les enfants</i> = <i>ils</i> : <b><i>ils sont</i></b>."
+   },
+   {
+    "n": "G12",
+    "q": "Le chien ___ noir.",
+    "r": "est",
+    "o": [
+     "est",
+     "sont"
+    ],
+    "x": "<i>le chien</i> = <i>il</i> : <b><i>il est</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "L15",
+    "q": "Dans <i>les enfants</i>, on entend…",
+    "r": "[lezɑ̃fɑ̃]",
+    "o": [
+     "[leɑ̃fɑ̃]",
+     "[lezɑ̃fɑ̃]"
+    ],
+    "x": "Devant une voyelle, on fait la <b>liaison</b> : le <i>s</i> se prononce [z]."
+   },
+   {
+    "n": "L15",
+    "q": "Dans <i>les arbres</i>, on entend…",
+    "r": "[lezaʁbʁ]",
+    "o": [
+     "[leaʁbʁ]",
+     "[lezaʁbʁ]"
+    ],
+    "x": "Devant une voyelle, on fait la <b>liaison</b> : le <i>s</i> se prononce [z]."
+   }
+  ],
+  [
+   {
+    "n": "P07",
+    "q": "Tu écris à ton grand-père ? Oui, je ___ écris.",
+    "r": "lui",
+    "o": [
+     "le",
+     "lui",
+     "leur"
+    ],
+    "x": "On écrit <b>à</b> quelqu’un, une seule personne : <i>lui</i>."
+   },
+   {
+    "n": "P07",
+    "q": "Tu parles à tes amis ? Oui, je ___ parle.",
+    "r": "leur",
+    "o": [
+     "les",
+     "lui",
+     "leur"
+    ],
+    "x": "On parle <b>à</b> plusieurs personnes : <i>leur</i>."
+   }
+  ],
+  [
+   {
+    "n": "H03",
+    "q": "Le café ___ chaud.",
+    "r": "est",
+    "o": [
+     "et",
+     "est"
+    ],
+    "x": "On peut dire <b><i>le café était chaud</i></b> : c’est le verbe <i>être</i>."
+   },
+   {
+    "n": "H03",
+    "q": "J’ai un chat ___ un chien.",
+    "r": "et",
+    "o": [
+     "et",
+     "est"
+    ],
+    "x": "On peut dire <b><i>et puis</i></b> : <i>un chat et puis un chien</i>."
+   }
+  ],
+  [
+   {
+    "n": "L08",
+    "q": "Quel mot est le mot général pour <i>pantalon, robe, pull</i> ?",
+    "r": "vêtement",
+    "o": [
+     "vêtement",
+     "chaussure",
+     "magasin"
+    ],
+    "x": "Le pantalon, la robe et le pull sont des <b>vêtements</b>."
+   },
+   {
+    "n": "L08",
+    "q": "Quel mot est le mot général pour <i>rouge, bleu, vert</i> ?",
+    "r": "couleur",
+    "o": [
+     "couleur",
+     "peinture",
+     "drapeau"
+    ],
+    "x": "Le rouge, le bleu et le vert sont des <b>couleurs</b>."
+   }
+  ],
+  [
+   {
+    "n": "P26",
+    "q": "Dans un dialogue, quel signe ouvre les paroles ?",
+    "r": "des guillemets",
+    "o": [
+     "des guillemets",
+     "un point",
+     "une virgule"
+    ],
+    "x": "On ouvre les paroles avec <b>« </b> et on les ferme avec <b> »</b>."
+   },
+   {
+    "n": "P26",
+    "q": "Avant les paroles d’un personnage, on met…",
+    "r": "deux-points",
+    "o": [
+     "deux-points",
+     "un point",
+     "un tiret long"
+    ],
+    "x": "<i>Il dit : « Bonjour. »</i> Les <b>deux-points</b> annoncent les paroles."
+   }
+  ],
+  [
+   {
+    "n": "V11",
+    "q": "Il faut que je ___ mes devoirs.",
+    "r": "finisse",
+    "o": [
+     "finis",
+     "finisse",
+     "finirai"
+    ],
+    "x": "Après <b><i>il faut que</i></b> : subjonctif, <i>que je finisse</i>."
+   },
+   {
+    "n": "V11",
+    "q": "Il faut que vous ___ ici.",
+    "r": "veniez",
+    "o": [
+     "venez",
+     "veniez",
+     "viendrez"
+    ],
+    "x": "Après <b><i>il faut que</i></b> : subjonctif, <i>que vous veniez</i>."
+   }
+  ],
+  [
+   {
+    "n": "L12",
+    "q": "Pour écrire au directeur, on commence par…",
+    "r": "Monsieur le directeur,",
+    "o": [
+     "Monsieur le directeur,",
+     "Salut !",
+     "Coucou,"
+    ],
+    "x": "Pour une personne qu’on respecte, on emploie la <b>langue courante ou soutenue</b>."
+   },
+   {
+    "n": "L12",
+    "q": "Avec un ami, on peut dire…",
+    "r": "C’est cool !",
+    "o": [
+     "C’est cool !",
+     "Je vous remercie infiniment.",
+     "Madame, c’est parfait."
+    ],
+    "x": "Entre amis, on peut parler de façon <b>familière</b>."
+   }
+  ]
+ ],
+ "n0": [
+  [
+   {
+    "n": "P01",
+    "q": "Dans <i>Le vent souffle.</i>, le verbe est :",
+    "r": "souffle",
+    "o": [
+     "vent",
+     "souffle"
+    ],
+    "x": "Le verbe change avec le temps : <i>le vent <b>soufflait</b></i>. On peut dire <i>le vent ne souffle pas</i>."
+   },
+   {
+    "n": "P01",
+    "q": "Dans <i>La fillette chante.</i>, le verbe est :",
+    "r": "chante",
+    "o": [
+     "fillette",
+     "chante"
+    ],
+    "x": "Le verbe change avec le temps : <i>la fillette <b>chantait</b></i>. On peut dire <i>la fillette ne chante pas</i>."
+   }
+  ],
+  [
+   {
+    "n": "P01",
+    "q": "Dans <i>Tu bois un jus.</i>, le verbe est :",
+    "r": "bois",
+    "o": [
+     "Tu",
+     "bois",
+     "jus"
+    ],
+    "x": "On peut l’encadrer par <b><i>ne… pas</i></b> : <i>tu ne bois pas</i>."
+   },
+   {
+    "n": "P01",
+    "q": "Dans <i>Ils regardent la mer.</i>, le verbe est :",
+    "r": "regardent",
+    "o": [
+     "Ils",
+     "regardent",
+     "mer"
+    ],
+    "x": "On peut l’encadrer par <b><i>ne… pas</i></b> : <i>ils ne regardent pas</i>."
+   }
+  ],
+  [
+   {
+    "n": "P02",
+    "q": "Dans <i>Mon voisin promène son chien.</i>, le sujet est :",
+    "r": "Mon voisin",
+    "o": [
+     "Mon voisin",
+     "promène",
+     "son chien"
+    ],
+    "x": "<b>C’est mon voisin qui</b> promène son chien."
+   },
+   {
+    "n": "P02",
+    "q": "Dans <i>La maitresse lit une histoire.</i>, le sujet est :",
+    "r": "La maitresse",
+    "o": [
+     "La maitresse",
+     "lit",
+     "une histoire"
+    ],
+    "x": "<b>C’est la maitresse qui</b> lit une histoire."
+   }
+  ],
+  [
+   {
+    "n": "P02",
+    "q": "Dans <i>À midi, les élèves mangent.</i>, le sujet est :",
+    "r": "les élèves",
+    "o": [
+     "À midi",
+     "les élèves",
+     "mangent"
+    ],
+    "x": "<b>Ce sont les élèves qui</b> mangent. <i>À midi</i> dit quand."
+   },
+   {
+    "n": "P02",
+    "q": "Dans <i>Dans la mare, les grenouilles sautent.</i>, le sujet est :",
+    "r": "les grenouilles",
+    "o": [
+     "Dans la mare",
+     "les grenouilles",
+     "sautent"
+    ],
+    "x": "<b>Ce sont les grenouilles qui</b> sautent. <i>Dans la mare</i> dit où."
+   }
+  ],
+  [
+   {
+    "n": "P03",
+    "q": "Quelle phrase est bien écrite ?",
+    "r": "Mon chat dort sur le lit.",
+    "o": [
+     "mon chat dort sur le lit.",
+     "Mon chat dort sur le lit.",
+     "Mon chat dort sur le lit"
+    ],
+    "x": "Une phrase commence par une <b>majuscule</b> et finit par un <b>point</b>."
+   },
+   {
+    "n": "P03",
+    "q": "Quelle phrase est bien écrite ?",
+    "r": "Où est ton cahier ?",
+    "o": [
+     "où est ton cahier ?",
+     "Où est ton cahier ?",
+     "Où est ton cahier."
+    ],
+    "x": "Une question commence par une <b>majuscule</b> et finit par un <b>point d’interrogation</b>."
+   }
+  ],
+  [
+   {
+    "n": "P03",
+    "q": "Pour donner un ordre, on écrit :",
+    "r": "Lave tes mains !",
+    "o": [
+     "Lave tes mains !",
+     "Tu laves tes mains ?",
+     "tu laves tes mains"
+    ],
+    "x": "Pour un ordre, <b>pas de sujet</b> : <i>Lave !</i>"
+   },
+   {
+    "n": "P03",
+    "q": "Pour donner un ordre, on écrit :",
+    "r": "Mets ton manteau !",
+    "o": [
+     "Tu mets ton manteau ?",
+     "Mets ton manteau !",
+     "tu mets ton manteau"
+    ],
+    "x": "Pour un ordre, <b>pas de sujet</b> : <i>Mets !</i>"
+   }
+  ],
+  [
+   {
+    "n": "G01",
+    "q": "Dans <i>Je goute le gouter.</i>, le deuxième <i>gouter</i> est :",
+    "r": "un nom",
+    "o": [
+     "un nom",
+     "un verbe"
+    ],
+    "x": "<i>le gouter</i> : il y a un <b>déterminant</b> devant, c’est un nom."
+   },
+   {
+    "n": "G01",
+    "q": "Dans <i>Je marche sur la marche.</i>, le premier <i>marche</i> est :",
+    "r": "un verbe",
+    "o": [
+     "un verbe",
+     "un nom"
+    ],
+    "x": "On peut dire <b><i>je ne marche pas</i></b> : c’est un verbe. Le second, <i>la marche</i>, a un déterminant : c’est un nom."
+   }
+  ],
+  [
+   {
+    "n": "G01",
+    "q": "Dans <i>Le chat joue.</i>, <i>joue</i> est :",
+    "r": "un verbe",
+    "o": [
+     "un nom",
+     "un verbe"
+    ],
+    "x": "On peut dire <b><i>le chat ne joue pas</i></b> : c’est un verbe."
+   },
+   {
+    "n": "G01",
+    "q": "Dans <i>La course est finie.</i>, <i>course</i> est :",
+    "r": "un nom",
+    "o": [
+     "un nom",
+     "un verbe"
+    ],
+    "x": "Il y a un <b>déterminant</b> devant, <i>la</i> : c’est un nom."
+   }
+  ],
+  [
+   {
+    "n": "G02",
+    "q": "Dans <i>Ton frère court.</i>, le déterminant est :",
+    "r": "Ton",
+    "o": [
+     "Ton",
+     "frère",
+     "court"
+    ],
+    "x": "Le déterminant est <b>devant le nom</b> <i>frère</i>."
+   },
+   {
+    "n": "G02",
+    "q": "Dans <i>Une pomme tombe.</i>, le déterminant est :",
+    "r": "Une",
+    "o": [
+     "Une",
+     "pomme",
+     "tombe"
+    ],
+    "x": "Le déterminant est <b>devant le nom</b> <i>pomme</i>."
+   }
+  ],
+  [
+   {
+    "n": "G02",
+    "q": "___ garçon est grand.",
+    "r": "Ce",
+    "o": [
+     "Ce",
+     "Cette",
+     "Ces"
+    ],
+    "x": "<i>garçon</i> : masculin singulier, <b><i>ce</i></b>."
+   },
+   {
+    "n": "G02",
+    "q": "___ maison est vieille.",
+    "r": "Cette",
+    "o": [
+     "Ce",
+     "Cette",
+     "Ces"
+    ],
+    "x": "<i>maison</i> : féminin singulier, <b><i>cette</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "G10",
+    "q": "<i>des chemises ___</i> (blanc)",
+    "r": "blanches",
+    "o": [
+     "blanc",
+     "blanche",
+     "blanches"
+    ],
+    "x": "<i>des chemises</i> : féminin pluriel. <i>blanc</i> devient <b><i>blanches</i></b>."
+   },
+   {
+    "n": "G10",
+    "q": "<i>des pulls ___</i> (noir)",
+    "r": "noirs",
+    "o": [
+     "noir",
+     "noire",
+     "noirs"
+    ],
+    "x": "<i>des pulls</i> : masculin pluriel, on ajoute <b><i>-s</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "G10",
+    "q": "<i>les ___ filles</i> (petit)",
+    "r": "petites",
+    "o": [
+     "petit",
+     "petits",
+     "petites"
+    ],
+    "x": "<i>les filles</i> : féminin pluriel, on ajoute <b><i>-es</i></b>."
+   },
+   {
+    "n": "G10",
+    "q": "<i>les ___ arbres</i> (vieux)",
+    "r": "vieux",
+    "o": [
+     "vieil",
+     "vieux",
+     "vieilles"
+    ],
+    "x": "<i>vieux</i> se termine déjà par <b><i>x</i></b> : il ne change pas au masculin pluriel."
+   }
+  ],
+  [
+   {
+    "n": "V02",
+    "q": "<i>Tu ___ prêt.</i> (être)",
+    "r": "es",
+    "o": [
+     "suis",
+     "es",
+     "est"
+    ],
+    "x": "<i>être</i> : je suis, <b>tu es</b>, il est."
+   },
+   {
+    "n": "V02",
+    "q": "<i>Vous ___ en avance.</i> (être)",
+    "r": "êtes",
+    "o": [
+     "sommes",
+     "êtes",
+     "sont"
+    ],
+    "x": "<i>être</i> : nous sommes, <b>vous êtes</b>, ils sont."
+   }
+  ],
+  [
+   {
+    "n": "V02",
+    "q": "<i>Ils ___ un gâteau.</i> (faire)",
+    "r": "font",
+    "o": [
+     "faisent",
+     "font",
+     "faites"
+    ],
+    "x": "<i>faire</i> : nous faisons, vous faites, <b>ils font</b>."
+   },
+   {
+    "n": "V02",
+    "q": "<i>Tu ___ du sport.</i> (faire)",
+    "r": "fais",
+    "o": [
+     "fait",
+     "fais",
+     "faites"
+    ],
+    "x": "<i>faire</i> : je fais, <b>tu fais</b>, il fait."
+   }
+  ],
+  [
+   {
+    "n": "H01",
+    "q": "<i>Elle ___ une poupée.</i>",
+    "r": "a",
+    "o": [
+     "a",
+     "à"
+    ],
+    "x": "On peut dire <b><i>elle avait</i></b> une poupée : c’est le verbe <i>avoir</i>."
+   },
+   {
+    "n": "H01",
+    "q": "<i>Nous jouons ___ cache-cache.</i>",
+    "r": "à",
+    "o": [
+     "a",
+     "à"
+    ],
+    "x": "On ne peut pas dire <i>avait cache-cache</i> : c’est <b><i>à</i></b>, avec un accent."
+   }
+  ],
+  [
+   {
+    "n": "H01",
+    "q": "<i>Je pense ___ toi.</i>",
+    "r": "à",
+    "o": [
+     "a",
+     "à"
+    ],
+    "x": "On ne peut pas dire <i>je pense avait toi</i> : c’est <b><i>à</i></b>."
+   },
+   {
+    "n": "H01",
+    "q": "<i>Léo ___ un vélo neuf.</i>",
+    "r": "a",
+    "o": [
+     "a",
+     "à"
+    ],
+    "x": "On peut dire <b><i>Léo avait</i></b> un vélo : c’est le verbe <i>avoir</i>."
+   }
+  ],
+  [
+   {
+    "n": "H01",
+    "q": "<i>La soupe ___ chaude.</i>",
+    "r": "est",
+    "o": [
+     "et",
+     "est"
+    ],
+    "x": "On peut dire <b><i>la soupe était chaude</i></b> : c’est le verbe <i>être</i>."
+   },
+   {
+    "n": "H01",
+    "q": "<i>une fourchette ___ un couteau</i>",
+    "r": "et",
+    "o": [
+     "et",
+     "est"
+    ],
+    "x": "On peut dire <b><i>et puis</i></b> : c’est <i>et</i>, qui relie."
+   }
+  ],
+  [
+   {
+    "n": "H01",
+    "q": "<i>Lina ___ en retard.</i>",
+    "r": "est",
+    "o": [
+     "et",
+     "est"
+    ],
+    "x": "On peut dire <b><i>Lina était en retard</i></b> : c’est le verbe <i>être</i>."
+   },
+   {
+    "n": "H01",
+    "q": "<i>le sel ___ le poivre</i>",
+    "r": "et",
+    "o": [
+     "et",
+     "est"
+    ],
+    "x": "On peut dire <b><i>et puis</i></b> : c’est <i>et</i>, qui relie."
+   }
+  ]
+ ]
+};
+window.SORTIE_VAR = {};
 
 ;
 /* Progression panachée des parcours (Augustin, 30/11/2026). Écrit pour le Laboratoire de la langue (M. Lesage, enseignant de français), licence CC BY-NC-SA 4.0.
@@ -33239,6 +38071,1143 @@ APPRO.nfle = {
 })();
 
 ;
+(function () {
+  const A = window.APPRO = window.APPRO || {};
+  const MME = 'M<sup>me</sup>';
+  const P = { n6: {
+    '6-P1': {
+      c2: [
+        { kind: 'cadre', cadre: ['ne', 'pas'], titre: 'Encadrer le verbe', consigne: 'Touche le groupe qui se laisse encadrer par <i>ne… pas</i>.', err: 'verbe-repere',
+          items: [
+            { p: 'Le facteur / apporte / le courrier.', r: 1, t: 'Le facteur n’apporte pas le courrier.', x: 'On peut dire <i>n’apporte pas</i> : <i>apporte</i> est le verbe conjugué.' },
+            { p: 'Après le repas, / mon grand-père / fait / la sieste.', r: 2, t: 'Après le repas, mon grand-père ne fait pas la sieste.', x: '<i>fait</i> se laisse encadrer ; <i>après le repas</i> est un complément.' },
+            { p: 'Nous / prenons / le métro / tous les jours.', r: 1, t: 'Nous ne prenons pas le métro tous les jours.', x: '<i>prenons</i> change avec le temps : <i>nous prenions</i>.' },
+            { p: 'Les feuilles / tombent / en automne.', r: 1, t: 'Les feuilles ne tombent pas en automne.', x: '<i>tombent</i> est le verbe conjugué.' },
+            { p: 'Ma voisine / arrose / ses tomates / le soir.', r: 1, t: 'Ma voisine n’arrose pas ses tomates le soir.', x: 'Devant une voyelle, <i>ne</i> devient <i>n’</i> : <i>n’arrose pas</i>.' }
+          ] },
+        { kind: 'choice', titre: 'Le sujet, même loin', consigne: 'Encadre par <i>c’est… qui</i> ou <i>ce sont… qui</i> pour trouver le sujet.', err: 'sujet-repere',
+          items: [
+            ['<i>Au fond du jardin pousse un grand cerisier.</i> Le sujet de <i>pousse</i> est…', 'un grand cerisier', '<i>C’est un grand cerisier qui pousse</i> : le sujet est après le verbe.', ['le jardin', 'un grand cerisier', 'au fond du jardin'], 'sujet-inverse'],
+            ['<i>Mes cousins de Marseille arrivent ce soir.</i> Le sujet de <i>arrivent</i> est…', 'mes cousins de Marseille', '<i>Ce sont mes cousins de Marseille qui arrivent</i> : tout le groupe est sujet.', ['Marseille', 'ce soir', 'mes cousins de Marseille']],
+            ['<i>Vous chantez faux !</i> Le sujet de <i>chantez</i> est…', 'vous', 'Un pronom personnel peut être sujet : <i>c’est vous qui chantez</i>.', ['vous', 'faux']],
+            ['<i>Le bruit et la fumée réveillent les habitants.</i> Le sujet de <i>réveillent</i> est…', 'le bruit et la fumée', 'Deux groupes reliés par <i>et</i> : sujet multiple, verbe au pluriel.', ['la fumée', 'le bruit et la fumée', 'les habitants']]
+          ] }
+      ],
+      c3: [
+        { kind: 'choice', titre: 'Changer le temps', consigne: 'Le verbe conjugué est le mot qui change quand on change le temps. Mets la phrase au passé : quel mot change ?', err: 'verbe-repere',
+          items: [
+            ['<i>Aujourd’hui, Inès porte une robe bleue.</i>', 'porte', '<i>Hier, Inès portait une robe bleue</i> : seul <i>porte</i> change.', ['Inès', 'porte', 'robe', 'bleue']],
+            ['<i>Les élèves rangent leurs affaires.</i>', 'rangent', '<i>Les élèves rangeaient leurs affaires</i>.', ['élèves', 'rangent', 'affaires']],
+            ['<i>Le vent souffle fort sur la plage.</i>', 'souffle', '<i>Le vent soufflait fort</i>.', ['vent', 'souffle', 'fort', 'plage']],
+            ['<i>Tu finis ton assiette.</i>', 'finis', '<i>Tu finissais ton assiette</i>.', ['Tu', 'finis', 'assiette']],
+            ['<i>Ce matin, la boulangerie ouvre tard.</i>', 'ouvre', '<i>Hier, la boulangerie ouvrait tard</i> ; <i>ce matin</i> est un complément.', ['matin', 'boulangerie', 'ouvre', 'tard']]
+          ] },
+        { kind: 'cadre', cadre: ['C’est', 'qui'], titre: 'Encadrer le sujet', consigne: 'Touche le groupe qui se laisse encadrer par <i>c’est… qui</i> : c’est le sujet.', err: 'sujet-repere',
+          items: [
+            { p: 'Le chat de Yanis / dort / sur le canapé.', r: 0, t: 'C’est le chat de Yanis qui dort sur le canapé.', x: 'Tout le groupe <i>le chat de Yanis</i> est sujet.' },
+            { p: 'Dans la classe / entre / la directrice.', r: 2, t: 'C’est la directrice qui entre dans la classe.', x: 'Le sujet est placé après le verbe : <i>c’est la directrice qui entre</i>.', err: 'sujet-inverse' },
+            { p: 'Chaque dimanche, / ma tante / prépare / un couscous.', r: 1, t: 'C’est ma tante qui prépare un couscous chaque dimanche.', x: '<i>chaque dimanche</i> est un complément ; <i>ma tante</i> est le sujet.' },
+            { p: 'Elles / jouent / au handball.', r: 0, t: 'Ce sont elles qui jouent au handball.', x: 'Avec un pluriel, on dit <i>ce sont… qui</i>.' }
+          ] }
+      ],
+      d2: [
+        { kind: 'etiqueter', titre: 'Verbe et sujet dans la phrase', consigne: 'Glisse une étiquette sur chaque groupe.', labels: ['sujet', 'verbe conjugué', 'autre'], err: 'sujet-inverse',
+          items: [
+            { g: ['Sur la colline', 'se dresse', 'un vieux château'], l: ['autre', 'verbe conjugué', 'sujet'], x: '<i>C’est un vieux château qui se dresse</i> : le sujet est inversé.' },
+            { g: ['Ma mère et ma sœur', 'regardent', 'un film'], l: ['sujet', 'verbe conjugué', 'autre'], x: 'Sujet multiple : <i>ce sont ma mère et ma sœur qui regardent</i>.', err: 'sujet-repere' },
+            { g: ['Le professeur', 'leur', 'explique', 'la règle'], l: ['sujet', 'autre', 'verbe conjugué', 'autre'], x: '<i>leur</i> est un pronom complément, pas le sujet : <i>c’est le professeur qui explique</i>.', err: 'sujet-repere' },
+            { g: ['Où', 'vont', 'ces oiseaux ?'], l: ['autre', 'verbe conjugué', 'sujet'], x: 'Dans une question, le sujet peut suivre le verbe : <i>ce sont ces oiseaux qui vont</i>.' },
+            { g: ['Soudain', 'surgit', 'un renard'], l: ['autre', 'verbe conjugué', 'sujet'], x: '<i>C’est un renard qui surgit</i>.' }
+          ] },
+        { kind: 'choice', titre: 'Le verbe au temps composé', consigne: 'Au passé composé, le verbe a deux mots. Quel groupe se laisse encadrer par <i>ne… pas</i> ?', err: 'verbe-repere',
+          items: [
+            ['<i>Samir a oublié son cahier.</i>', 'Samir n’a pas oublié son cahier.', '<i>ne… pas</i> encadre l’auxiliaire <i>a</i> : le verbe conjugué est <i>a oublié</i>.', ['Samir n’a pas oublié son cahier.', 'Samir a n’oublié pas son cahier.']],
+            ['<i>Les invités sont partis tôt.</i>', 'Les invités ne sont pas partis tôt.', 'Le verbe <i>sont partis</i> est au passé composé ; <i>ne… pas</i> encadre <i>sont</i>.', ['Les invités sont ne partis pas tôt.', 'Les invités ne sont pas partis tôt.']],
+            ['<i>Nous avons gagné le match.</i>', 'Nous n’avons pas gagné le match.', '<i>avons gagné</i> : auxiliaire + participe passé.', ['Nous n’avons pas gagné le match.', 'Nous avons ne gagné pas le match.']],
+            ['<i>Tu t’es levé tard.</i>', 'Tu ne t’es pas levé tard.', 'Avec un verbe pronominal, <i>ne</i> se place avant le pronom <i>t’</i>.', ['Tu t’es ne levé pas tard.', 'Tu ne t’es pas levé tard.', 'Ne tu t’es pas levé tard.']]
+          ] }
+      ],
+      d3: [
+        { kind: 'input', titre: 'Écrire le sujet', consigne: 'Recopie le sujet du verbe en gras (le groupe entier).', err: 'sujet-repere',
+          items: [
+            ['<i>Derrière la porte <b>attendait</b> un petit garçon.</i> Sujet : ___', 'un petit garçon', '<i>C’est un petit garçon qui attendait</i>.', 'sujet-inverse'],
+            ['<i>Le frère de Lina <b>joue</b> du piano.</i> Sujet : ___', 'le frère de Lina', 'On garde tout le groupe : <i>c’est le frère de Lina qui joue</i>.'],
+            ['<i>Mes parents nous <b>attendent</b> devant l’école.</i> Sujet : ___', 'mes parents', '<i>nous</i> est complément : <i>ce sont mes parents qui attendent</i>.'],
+            ['<i>Que <b>dit</b> la maitresse ?</i> Sujet : ___', 'la maitresse', 'Dans la question, le sujet suit le verbe : <i>c’est la maitresse qui dit</i>.', 'sujet-inverse'],
+            ['<i>Le lion et la lionne <b>dorment</b> à l’ombre.</i> Sujet : ___', 'le lion et la lionne', 'Sujet multiple, verbe au pluriel.']
+          ] },
+        { kind: 'choice', titre: 'Le bon sujet pour le verbe', consigne: 'Le verbe s’accorde avec son sujet. Choisis le sujet qui convient.', err: 'sujet-repere',
+          items: [
+            ['<i>___ partons en vacances demain.</i>', 'Nous', '<i>partons</i> finit par <i>-ons</i> : sujet <i>nous</i>.', ['Ils', 'Nous', 'Vous']],
+            ['<i>___ grandissent vite.</i>', 'Les enfants', '<i>grandissent</i> : pluriel.', ['L’enfant', 'Les enfants']],
+            ['<i>Dans la mare ___ des grenouilles.</i>', 'chantent', 'Le sujet <i>des grenouilles</i> est au pluriel, même placé après le verbe.', ['chante', 'chantent'], 'sujet-inverse'],
+            ['<i>___ faites trop de bruit.</i>', 'Vous', '<i>faites</i> va avec <i>vous</i>.', ['Vous', 'Nous', 'Ils']]
+          ] }
+      ]
+    },
+    '6-P2': {
+      c2: [
+        { kind: 'choice', titre: 'COD ou COI ?', consigne: 'Le COD se construit sans préposition, le COI avec une préposition (<i>à, de</i>).', err: 'cod-coi',
+          items: [
+            ['<i>Rayan écrit <b>une lettre</b>.</i>', 'COD', 'Pas de préposition : <i>Rayan l’écrit</i>.', ['COD', 'COI']],
+            ['<i>Léna téléphone <b>à sa grand-mère</b>.</i>', 'COI', 'Préposition <i>à</i> : <i>Léna lui téléphone</i>.', ['COD', 'COI']],
+            ['<i>Ce cadeau plait <b>à mon cousin</b>.</i>', 'COI', '<i>Ce cadeau lui plait</i>.', ['COD', 'COI']],
+            ['<i>Kenza rêve <b>de son anniversaire</b>.</i>', 'COI', 'Préposition <i>de</i> : <i>Kenza en rêve</i>.', ['COD', 'COI']],
+            ['<i>Mon père répare <b>la voiture</b>.</i>', 'COD', '<i>Mon père la répare</i>.', ['COD', 'COI']]
+          ] },
+        { kind: 'choice', titre: 'Le bon pronom', consigne: 'Remplace le groupe en gras par un pronom.', err: 'pronom-compl',
+          items: [
+            ['<i>Je prête <b>mon vélo</b>.</i> → <i>Je ___ prête.</i>', 'le', 'COD masculin singulier : <i>le</i>.', ['le', 'lui', 'leur']],
+            ['<i>Elle sourit <b>à ses amies</b>.</i> → <i>Elle ___ sourit.</i>', 'leur', 'COI au pluriel : <i>leur</i>.', ['les', 'leur', 'lui']],
+            ['<i>Il ramasse <b>les papiers</b>.</i> → <i>Il ___ ramasse.</i>', 'les', 'COD pluriel : <i>les</i>.', ['leur', 'les']],
+            ['<i>Tu réponds <b>au professeur</b>.</i> → <i>Tu ___ réponds.</i>', 'lui', 'COI singulier : <i>lui</i>.', ['le', 'lui']]
+          ] }
+      ],
+      c3: [
+        { kind: 'choice', titre: 'Attribut du sujet ou COD ?', consigne: 'Remplace le verbe par <i>être</i> : si la phrase garde son sens, c’est un attribut du sujet.', err: 'attribut',
+          items: [
+            ['<i>Ma petite sœur devient <b>grande</b>.</i>', 'attribut du sujet', '<i>Ma petite sœur est grande</i> : <i>devenir</i> est un verbe d’état.', ['attribut du sujet', 'COD']],
+            ['<i>Le boulanger pétrit <b>la pâte</b>.</i>', 'COD', '<i>Le boulanger est la pâte</i> : impossible, c’est un COD.', ['attribut du sujet', 'COD']],
+            ['<i>Ces élèves restent <b>calmes</b>.</i>', 'attribut du sujet', '<i>Ces élèves sont calmes</i>.', ['attribut du sujet', 'COD']],
+            ['<i>Ce chanteur semble <b>timide</b>.</i>', 'attribut du sujet', '<i>Ce chanteur est timide</i>.', ['COD', 'attribut du sujet']],
+            ['<i>Adam mange <b>une orange</b>.</i>', 'COD', '<i>Adam est une orange</i> : impossible.', ['COD', 'attribut du sujet']]
+          ] },
+        { kind: 'transformer', titre: 'Remplacer par un pronom', consigne: 'Récris la phrase en remplaçant le groupe souligné par un pronom (<i>le, la, l’, les, lui, leur</i>).', err: 'pronom-compl',
+          items: [
+            { p: '<i>Je regarde <u>la télévision</u>.</i>', r: 'Je la regarde.', x: 'COD féminin : <i>la</i>, placé devant le verbe.' },
+            { p: '<i>Nous écrivons <u>à nos correspondants</u>.</i>', r: 'Nous leur écrivons.', x: 'COI pluriel : <i>leur</i>, sans <i>-s</i>.' },
+            { p: '<i>Malik aide <u>son petit frère</u>.</i>', r: 'Malik l’aide.', x: 'COD : <i>le</i> devient <i>l’</i> devant une voyelle.' },
+            { p: '<i>La guide parle <u>à la touriste</u>.</i>', r: 'La guide lui parle.', x: 'COI singulier : <i>lui</i>.' }
+          ] }
+      ],
+      d2: [
+        { kind: 'etiqueter', titre: 'Les fonctions dans la phrase', consigne: 'Glisse une étiquette sur chaque groupe.', labels: ['sujet', 'verbe', 'COD', 'COI', 'attribut du sujet'], err: 'cod-coi',
+          items: [
+            { g: ['Mon oncle', 'vend', 'des fruits'], l: ['sujet', 'verbe', 'COD'], x: '<i>Mon oncle les vend</i> : COD.' },
+            { g: ['La salle', 'reste', 'vide'], l: ['sujet', 'verbe', 'attribut du sujet'], x: '<i>La salle est vide</i> : attribut.', err: 'attribut' },
+            { g: ['Les enfants', 'pensent', 'à Noël'], l: ['sujet', 'verbe', 'COI'], x: '<i>Les enfants y pensent</i> : COI introduit par <i>à</i>.' },
+            { g: ['Ce garçon', 'deviendra', 'pompier'], l: ['sujet', 'verbe', 'attribut du sujet'], x: '<i>Ce garçon sera pompier</i> : <i>devenir</i> est un verbe d’état.', err: 'attribut' },
+            { g: ['Inès', 'offre', 'un bouquet', 'à sa mère'], l: ['sujet', 'verbe', 'COD', 'COI'], x: '<i>Inès le lui offre</i> : un COD et un COI.' }
+          ] },
+        { kind: 'transformer', titre: 'Deux compléments, deux pronoms', consigne: 'Remplace les deux groupes soulignés par des pronoms.', err: 'pronom-compl',
+          items: [
+            { p: '<i>Je donne <u>ma gomme</u> <u>à Sofia</u>.</i>', r: 'Je la lui donne.', x: '<i>ma gomme</i> → <i>la</i> ; <i>à Sofia</i> → <i>lui</i>. COD avant COI.' },
+            { p: '<i>Le maire remet <u>les médailles</u> <u>aux sportifs</u>.</i>', r: 'Le maire les leur remet.', x: '<i>les médailles</i> → <i>les</i> ; <i>aux sportifs</i> → <i>leur</i>.' },
+            { p: '<i>Tu rends <u>son ballon</u> <u>à ton voisin</u>.</i>', r: 'Tu le lui rends.', x: '<i>le</i> (COD) puis <i>lui</i> (COI).' }
+          ] }
+      ],
+      d3: [
+        { kind: 'trier', titre: 'Trier les compléments', consigne: 'Range chaque groupe en gras selon sa fonction.', cols: ['COD', 'COI', 'attribut du sujet'], err: 'cod-coi',
+          items: [
+            { q: 'Range chaque groupe en gras.', c: [['<i>Il lit <b>un roman</b>.</i>', 0], ['<i>Il ressemble <b>à son père</b>.</i>', 1], ['<i>Il parait <b>fatigué</b>.</i>', 2], ['<i>Elle cueille <b>des cerises</b>.</i>', 0], ['<i>Elle se souvient <b>de ce jour</b>.</i>', 1], ['<i>Elle est <b>infirmière</b>.</i>', 2]], x: 'Sans préposition : COD ; avec <i>à</i> ou <i>de</i> : COI ; après un verbe d’état : attribut du sujet.' },
+            { q: 'Range chaque groupe en gras.', c: [['<i>Nous attendons <b>le bus</b>.</i>', 0], ['<i>Nous obéissons <b>aux règles</b>.</i>', 1], ['<i>Nous demeurons <b>prudents</b>.</i>', 2], ['<i>Tu manques <b>à tes amis</b>.</i>', 1], ['<i>Tu deviens <b>célèbre</b>.</i>', 2], ['<i>Tu dessines <b>un dragon</b>.</i>', 0]], x: 'Teste <i>être</i> pour l’attribut, cherche la préposition pour le COI.' }
+          ] },
+        { kind: 'choice', titre: 'Pièges de fonctions', consigne: 'Choisis la bonne fonction du groupe en gras.', err: 'attribut',
+          items: [
+            ['<i>Le soir, mon frère semble <b>épuisé</b>.</i>', 'attribut du sujet', '<i>Mon frère est épuisé</i> : <i>sembler</i> est un verbe d’état ; <i>le soir</i> est un CC.', ['CC de temps', 'attribut du sujet', 'COD']],
+            ['<i>Le spectacle a l’air <b>génial</b>.</i>', 'attribut du sujet', '<i>avoir l’air</i> fonctionne comme un verbe d’état : <i>le spectacle est génial</i>.', ['COD', 'attribut du sujet', 'COI']],
+            ['<i>Mes amis <b>me</b> parlent.</i>', 'COI', '<i>parler à quelqu’un</i> : <i>me</i> = <i>à moi</i>.', ['sujet', 'COD', 'COI'], 'cod-coi'],
+            ['<i>Mes amis <b>m’</b>attendent.</i>', 'COD', '<i>attendre quelqu’un</i>, sans préposition : <i>m’</i> = <i>moi</i>, COD.', ['COI', 'COD', 'sujet'], 'cod-coi']
+          ] }
+      ]
+    },
+    '6-P3': {
+      c2: [
+        { kind: 'choice', titre: 'Temps, lieu ou cause ?', consigne: 'Pose la question <i>quand ?</i>, <i>où ?</i> ou <i>pourquoi ?</i>.', err: 'cc-type',
+          items: [
+            ['<i>Nous mangeons <b>à la cantine</b>.</i>', 'lieu', '<i>Où mangeons-nous ?</i> À la cantine.', ['temps', 'lieu', 'cause']],
+            ['<i><b>Pendant les vacances</b>, Yasmine apprend à nager.</i>', 'temps', '<i>Quand ?</i> Pendant les vacances.', ['temps', 'lieu', 'cause']],
+            ['<i>Le match est annulé <b>à cause de la neige</b>.</i>', 'cause', '<i>Pourquoi ?</i> À cause de la neige.', ['temps', 'lieu', 'cause']],
+            ['<i>Il tremble <b>de froid</b>.</i>', 'cause', '<i>Pourquoi tremble-t-il ?</i> De froid.', ['lieu', 'cause', 'temps']],
+            ['<i><b>Demain</b>, nous irons au musée.</i>', 'temps', 'Un adverbe peut être CC de temps.', ['cause', 'temps', 'lieu']],
+            ['<i>Le chat se cache <b>sous l’armoire</b>.</i>', 'lieu', '<i>Où ?</i> Sous l’armoire.', ['lieu', 'temps', 'cause']]
+          ] },
+        { kind: 'choice', titre: 'Déplacer, supprimer', consigne: 'Un CC peut se déplacer ou se supprimer. Quel groupe est un CC ?', err: 'cc-repere',
+          items: [
+            ['<i>Le soir, ma mère lit le journal.</i>', 'le soir', '<i>Ma mère lit le journal le soir</i> ; <i>ma mère lit le journal</i> : on peut le déplacer et le supprimer.', ['ma mère', 'le soir', 'le journal']],
+            ['<i>Les touristes visitent le château en été.</i>', 'en été', '<i>En été, les touristes visitent le château.</i>', ['les touristes', 'le château', 'en été']],
+            ['<i>Grâce à toi, j’ai compris l’exercice.</i>', 'grâce à toi', '<i>J’ai compris l’exercice grâce à toi.</i>', ['grâce à toi', 'l’exercice']]
+          ] }
+      ],
+      c3: [
+        { kind: 'etiqueter', titre: 'Nommer les compléments', consigne: 'Glisse une étiquette sur chaque complément circonstanciel.', labels: ['CC de temps', 'CC de lieu', 'CC de cause'], err: 'cc-type',
+          items: [
+            { g: ['ce matin', 'dans la cuisine'], l: ['CC de temps', 'CC de lieu'], x: '<i>Quand ?</i> ce matin ; <i>où ?</i> dans la cuisine.' },
+            { g: ['par peur', 'cette nuit'], l: ['CC de cause', 'CC de temps'], x: '<i>Pourquoi ?</i> par peur ; <i>quand ?</i> cette nuit.' },
+            { g: ['au stade', 'à cause du vent'], l: ['CC de lieu', 'CC de cause'], x: '<i>Où ?</i> au stade ; <i>pourquoi ?</i> à cause du vent.' },
+            { g: ['ici', 'depuis lundi', 'faute de temps'], l: ['CC de lieu', 'CC de temps', 'CC de cause'], x: 'Un adverbe (<i>ici</i>) peut être CC de lieu.' }
+          ] },
+        { kind: 'transformer', titre: 'Mettre le CC en tête', consigne: 'Récris la phrase en plaçant le complément souligné au début, suivi d’une virgule.', err: 'cc-repere',
+          items: [
+            { p: '<i>Les oiseaux migrent <u>en automne</u>.</i>', r: 'En automne, les oiseaux migrent.', x: 'Le CC se déplace : on met une virgule après lui.' },
+            { p: '<i>Nous avons dormi <u>sous une tente</u>.</i>', r: 'Sous une tente, nous avons dormi.', x: 'CC de lieu déplacé en tête.' },
+            { p: '<i>Le bébé pleure <u>depuis ce matin</u>.</i>', r: 'Depuis ce matin, le bébé pleure.', x: 'CC de temps en tête, suivi d’une virgule.' },
+            { p: '<i>Elle fait ses devoirs <u>après le gouter</u>.</i>', r: 'Après le gouter, elle fait ses devoirs.', x: 'CC de temps en tête, suivi d’une virgule.' },
+            { p: '<i>Mon frère s’entraine <u>au gymnase</u>.</i>', r: 'Au gymnase, mon frère s’entraine.', x: 'CC de lieu en tête.' }
+          ] }
+      ],
+      d2: [
+        { kind: 'etiqueter', titre: 'Analyser la phrase entière', consigne: 'Glisse une étiquette sur chaque groupe.', labels: ['sujet', 'verbe', 'COD', 'CC de temps', 'CC de lieu', 'CC de cause'], err: 'cc-type',
+          items: [
+            { g: ['Chaque été', 'ma famille', 'loue', 'une maison', 'en Bretagne'], l: ['CC de temps', 'sujet', 'verbe', 'COD', 'CC de lieu'], x: '<i>Où ?</i> en Bretagne ; <i>quand ?</i> chaque été.' },
+            { g: ['À cause de la grève', 'nous', 'prenons', 'le vélo'], l: ['CC de cause', 'sujet', 'verbe', 'COD'], x: '<i>Pourquoi ?</i> à cause de la grève.' },
+            { g: ['Le gardien', 'ferme', 'le parc', 'à vingt heures'], l: ['sujet', 'verbe', 'COD', 'CC de temps'], x: '<i>Quand ?</i> à vingt heures.' },
+            { g: ['Dans le grenier', 'Lucas', 'a trouvé', 'un coffre'], l: ['CC de lieu', 'sujet', 'verbe', 'COD'], x: '<i>Où ?</i> dans le grenier.' }
+          ] },
+        { kind: 'choice', titre: 'CC ou COD ?', consigne: 'Un CC se déplace et se supprime ; un COD, non.', err: 'cc-repere',
+          items: [
+            ['<i>Il attend <b>le train</b>.</i>', 'COD', '<i>Le train, il attend</i> : non. <i>Il l’attend</i> : COD.', ['COD', 'CC de temps']],
+            ['<i>Il attend <b>depuis une heure</b>.</i>', 'CC de temps', '<i>Depuis une heure, il attend</i> : déplaçable.', ['COD', 'CC de temps']],
+            ['<i>Nous passons <b>la soirée</b> chez Nora.</i>', 'COD', '<i>Nous la passons chez Nora</i> : COD, même si le mot parle du temps.', ['CC de temps', 'COD']],
+            ['<i>Nous jouons <b>toute la soirée</b>.</i>', 'CC de temps', '<i>Toute la soirée, nous jouons</i> : CC.', ['CC de temps', 'COD']]
+          ] }
+      ],
+      d3: [
+        { kind: 'input', titre: 'Compléter avec un CC', consigne: 'Complète avec un CC du type demandé, choisi dans la liste : <i>à la piscine, hier, par politesse, à cause du bruit, dans trois jours</i>.', err: 'cc-type',
+          items: [
+            ['<i>___, j’ai perdu mes clés.</i> (temps)', 'hier', '<i>Quand ?</i> Hier.'],
+            ['<i>Il nous dit bonjour ___.</i> (cause)', 'par politesse', '<i>Pourquoi ?</i> Par politesse.'],
+            ['<i>Nous nageons ___.</i> (lieu)', 'à la piscine', '<i>Où ?</i> À la piscine.'],
+            ['<i>Je n’arrive pas à dormir ___.</i> (cause)', 'à cause du bruit', '<i>Pourquoi ?</i> À cause du bruit.']
+          ] },
+        { kind: 'choice', titre: 'Le CC sous forme de proposition', consigne: 'Une proposition subordonnée peut aussi être CC. Quel est son sens ?', err: 'cc-type',
+          items: [
+            ['<i>Nous partirons <b>quand le soleil se lèvera</b>.</i>', 'temps', '<i>Quand partirons-nous ?</i>', ['temps', 'cause', 'lieu']],
+            ['<i>Il reste à la maison <b>parce qu’il est malade</b>.</i>', 'cause', '<i>Pourquoi ?</i> <i>parce que</i> introduit une cause.', ['lieu', 'temps', 'cause']],
+            ['<i><b>Lorsque la cloche sonne</b>, les élèves sortent.</i>', 'temps', '<i>lorsque</i> = <i>quand</i>.', ['cause', 'temps']],
+            ['<i><b>Comme il pleuvait</b>, nous sommes restés dedans.</i>', 'cause', 'En tête de phrase, <i>comme</i> peut introduire une cause.', ['temps', 'cause']]
+          ] }
+      ]
+    },
+    '6-P4': {
+      c2: [
+        { kind: 'choice', titre: 'Compter les propositions', consigne: 'Il y a autant de propositions que de verbes conjugués.', err: 'propositions',
+          items: [
+            ['<i>Le réveil sonne, je me lève, je file à la douche.</i>', '3', 'Trois verbes conjugués : <i>sonne</i>, <i>lève</i>, <i>file</i>.', ['1', '2', '3']],
+            ['<i>Mon frère joue aux jeux vidéo tout l’après-midi.</i>', '1', 'Un seul verbe conjugué : phrase simple.', ['1', '2', '3']],
+            ['<i>Je voudrais sortir mais il pleut.</i>', '2', '<i>voudrais</i> et <i>pleut</i> ; <i>sortir</i> est à l’infinitif, il ne compte pas.', ['1', '2', '3']],
+            ['<i>Quand le film commence, tout le monde se tait.</i>', '2', '<i>commence</i> et <i>se tait</i>.', ['1', '2', '3']],
+            ['<i>Elle a mangé une pomme.</i>', '1', '<i>a mangé</i> est un seul verbe conjugué (au passé composé).', ['1', '2', '3']]
+          ] },
+        { kind: 'choice', titre: 'Juxtaposées, coordonnées ou subordonnée ?', consigne: 'Regarde ce qui relie les propositions : une ponctuation, une conjonction de coordination ou une conjonction de subordination.', err: 'liaison-prop',
+          items: [
+            ['<i>Il fait beau ; nous sortons.</i>', 'juxtaposées', 'Un point-virgule relie les deux propositions.', ['juxtaposées', 'coordonnées', 'subordonnée']],
+            ['<i>Il fait beau donc nous sortons.</i>', 'coordonnées', '<i>donc</i> est une conjonction de coordination.', ['juxtaposées', 'coordonnées', 'subordonnée']],
+            ['<i>Nous sortons parce qu’il fait beau.</i>', 'subordonnée', '<i>parce que</i> introduit une subordonnée ; <i>nous sortons</i> reste seule.', ['juxtaposées', 'coordonnées', 'subordonnée']],
+            ['<i>Je cours vite, j’attrape le bus.</i>', 'juxtaposées', 'Une virgule relie les propositions.', ['juxtaposées', 'coordonnées', 'subordonnée']]
+          ] }
+      ],
+      c3: [
+        { kind: 'choice', titre: 'Choisir la conjonction', consigne: 'Choisis la conjonction de coordination qui donne le bon sens (<i>mais, ou, et, donc, or, ni, car</i>).', err: 'conj-coord',
+          items: [
+            ['<i>J’ai froid ___ j’ai oublié mon manteau.</i> (cause)', 'car', '<i>car</i> donne la cause.', ['car', 'donc', 'mais']],
+            ['<i>Il est fort ___ il a perdu.</i> (opposition)', 'mais', '<i>mais</i> marque une opposition.', ['et', 'mais', 'donc']],
+            ['<i>Tu viens ___ tu restes ?</i> (choix)', 'ou', '<i>ou</i> propose un choix.', ['ou', 'or', 'car']],
+            ['<i>Il pleut, ___ le match est annulé.</i> (conséquence)', 'donc', '<i>donc</i> donne la conséquence.', ['car', 'mais', 'donc']],
+            ['<i>Nora chante ___ Elias joue de la guitare.</i> (ajout)', 'et', '<i>et</i> ajoute une information.', ['ni', 'et', 'or']]
+          ] },
+        { kind: 'choice', titre: 'Phrase simple ou complexe ?', consigne: 'Une proposition : phrase simple ; plusieurs : phrase complexe.', err: 'propositions',
+          items: [
+            ['<i>Le chat noir de la voisine dort sur le muret.</i>', 'phrase simple', 'Un seul verbe conjugué : <i>dort</i>.', ['phrase simple', 'phrase complexe']],
+            ['<i>Le chat dort et le chien veille.</i>', 'phrase complexe', 'Deux verbes conjugués.', ['phrase simple', 'phrase complexe']],
+            ['<i>Pour gagner la course, il faut s’entrainer.</i>', 'phrase simple', 'Un seul verbe conjugué : <i>faut</i>. Les infinitifs ne comptent pas.', ['phrase simple', 'phrase complexe']],
+            ['<i>Si tu veux, je t’aide.</i>', 'phrase complexe', '<i>veux</i> et <i>aide</i>.', ['phrase simple', 'phrase complexe']]
+          ] }
+      ],
+      d2: [
+        { kind: 'transformer', titre: 'Coordonner deux phrases', consigne: 'Fais une seule phrase avec la conjonction indiquée entre parenthèses.', err: 'conj-coord',
+          items: [
+            { p: '<i>Je voulais un chien. Mes parents ont refusé.</i> (mais)', r: 'Je voulais un chien mais mes parents ont refusé.|Je voulais un chien, mais mes parents ont refusé.', x: '<i>mais</i> relie deux propositions qui s’opposent.' },
+            { p: '<i>Je reste au lit. J’ai de la fièvre.</i> (car)', r: 'Je reste au lit car j’ai de la fièvre.|Je reste au lit, car j’ai de la fièvre.', x: '<i>car</i> introduit la cause.' },
+            { p: '<i>Le magasin est fermé. Nous reviendrons demain.</i> (donc)', r: 'Le magasin est fermé donc nous reviendrons demain.|Le magasin est fermé, donc nous reviendrons demain.', x: '<i>donc</i> introduit la conséquence.' }
+          ] },
+        { kind: 'trier', titre: 'Trier les phrases', consigne: 'Range chaque phrase selon la façon dont ses propositions sont reliées.', cols: ['juxtaposition', 'coordination', 'subordination'], err: 'liaison-prop',
+          items: [
+            { c: [['<i>Le vent souffle, les volets claquent.</i>', 0], ['<i>Le vent souffle et les volets claquent.</i>', 1], ['<i>Les volets claquent quand le vent souffle.</i>', 2], ['<i>J’ai faim : je mange.</i>', 0], ['<i>J’ai faim mais je ne mange pas.</i>', 1], ['<i>Je mange parce que j’ai faim.</i>', 2]], x: 'Ponctuation : juxtaposition ; <i>et, mais</i> : coordination ; <i>quand, parce que</i> : subordination.' },
+            { c: [['<i>Lisa lit ; Omar dessine.</i>', 0], ['<i>Lisa lit ou elle dessine.</i>', 1], ['<i>Lisa lit pendant qu’Omar dessine.</i>', 2], ['<i>Il a gagné car il s’est entrainé.</i>', 1], ['<i>Il a gagné puisqu’il s’est entrainé.</i>', 2], ['<i>Il s’est entrainé, il a gagné.</i>', 0]], x: '<i>car</i> est une conjonction de coordination ; <i>puisque</i>, une conjonction de subordination.' }
+          ] },
+        { kind: 'choice', titre: 'La proposition principale', consigne: 'Supprime la subordonnée : ce qui reste est la proposition principale.', err: 'liaison-prop',
+          items: [
+            ['<i>Quand il neige, les enfants font des bonshommes.</i>', 'les enfants font des bonshommes', 'Sans <i>quand il neige</i>, la phrase tient debout.', ['quand il neige', 'les enfants font des bonshommes']],
+            ['<i>Je t’appelle si j’ai besoin d’aide.</i>', 'je t’appelle', '<i>si j’ai besoin d’aide</i> est la subordonnée.', ['je t’appelle', 'si j’ai besoin d’aide']],
+            ['<i>Puisque tu es là, aide-moi.</i>', 'aide-moi', '<i>puisque</i> introduit la subordonnée.', ['puisque tu es là', 'aide-moi']]
+          ] }
+      ],
+      d3: [
+        { kind: 'ponctuer', titre: 'Juxtaposer avec la ponctuation', consigne: 'Mets deux-points quand la seconde proposition explique la première ; sinon, une virgule ou un point-virgule.', signes: [',', ';', ':', ''], err: 'liaison-prop',
+          items: [
+            { p: 'Le ciel se couvre [,/;] le vent se lève [,/;] il va pleuvoir.', x: 'Des propositions juxtaposées se suivent, séparées par une virgule ou un point-virgule.' },
+            { p: 'Je ne peux pas venir [:] je suis malade.', x: 'Les deux-points annoncent une explication (la cause).' },
+            { p: 'Le bus est en retard [:] il y a des embouteillages.', x: 'Deux-points : la seconde proposition explique la première.' },
+            { p: 'Les uns rient [;/,] les autres pleurent.', x: 'Point-virgule ou virgule entre deux propositions juxtaposées.' }
+          ] },
+        { kind: 'input', titre: 'Écrire la conjonction', consigne: 'Écris une conjonction de subordination qui convient : <i>quand, parce que, si</i>.', err: 'liaison-prop',
+          items: [
+            ['<i>Je mets un pull ___ j’ai froid.</i>', 'parce que|quand|si', 'Plusieurs réponses : <i>parce que</i> (cause), <i>quand</i> (temps), <i>si</i> (condition).'],
+            ['<i>___ tu finis tôt, viens jouer !</i>', 'Si|Quand', '<i>si</i> pose une condition ; <i>quand</i> marque le temps.'],
+            ['<i>Il rit ___ il est gêné.</i>', 'parce que|quand', '<i>parce qu’il est gêné</i> (cause) ou <i>quand il est gêné</i> (temps).'],
+            ['<i>Nous applaudirons ___ le spectacle sera fini.</i>', 'quand', 'Le futur <i>sera</i> va avec le temps : <i>quand</i>.']
+          ] }
+      ]
+    },
+    '6-V1': {
+      c2: [
+        { kind: 'choice', titre: 'L’impératif : avec ou sans -s ?', consigne: 'Avec les verbes en <i>-er</i> et <i>aller</i>, pas de <i>-s</i> à la 2ᵉ personne du singulier.', err: 'imperatif-s',
+          items: [
+            ['<i>___ la porte, s’il te plait !</i> (fermer)', 'Ferme', 'Verbe en <i>-er</i> : <i>ferme</i>.', ['Ferme', 'Fermes']],
+            ['<i>___ bien la consigne !</i> (lire)', 'Lis', '<i>lire</i> n’est pas en <i>-er</i> : <i>lis</i>.', ['Li', 'Lis', 'Lit']],
+            ['<i>___ ta sœur !</i> (écouter)', 'Écoute', 'Verbe en <i>-er</i> : pas de <i>-s</i>.', ['Écoutes', 'Écoute']],
+            ['<i>___ tes chaussures !</i> (mettre)', 'Mets', '<i>mettre</i> : <i>mets</i>.', ['Met', 'Mets']],
+            ['<i>___ à la boulangerie !</i> (aller)', 'Va', '<i>aller</i> : <i>va</i>, sans <i>-s</i>.', ['Vas', 'Va']]
+          ] },
+        { kind: 'essai', titre: 'Futur ou conditionnel ?', consigne: 'Remplace <i>je</i> par <i>nous</i> pour entendre le temps.', err: 'cond-futur',
+          items: [
+            { p: 'L’an prochain, je ___ au collège Jean-Moulin.', o: ['serai', 'serais'], r: 'serai', nous: 'L’an prochain, nous ___ au collège Jean-Moulin.', on: ['serons', 'serions'], x: '<i>nous serons</i> : futur.' },
+            { p: 'Si j’étais riche, j’___ une grande maison.', o: ['achèterai', 'achèterais'], r: 'achèterais', nous: 'Si nous étions riches, nous ___ une grande maison.', on: ['achèterons', 'achèterions'], x: '<i>nous achèterions</i> : conditionnel, après une condition à l’imparfait.' },
+            { p: 'Je ___ volontiers un autre morceau de gâteau.', o: ['mangerai', 'mangerais'], r: 'mangerais', nous: 'Nous ___ volontiers un autre morceau de gâteau.', on: ['mangerons', 'mangerions'], x: '<i>nous mangerions volontiers</i> : un souhait, au conditionnel.' },
+            { p: 'Ce soir, je te ___ dès que j’arrive.', o: ['téléphonerai', 'téléphonerais'], r: 'téléphonerai', nous: 'Ce soir, nous te ___ dès que nous arrivons.', on: ['téléphonerons', 'téléphonerions'], x: '<i>nous téléphonerons</i> : futur.' }
+          ] }
+      ],
+      c3: [
+        { kind: 'choice', titre: 'Être et avoir à l’impératif', consigne: '<i>être</i> : <i>sois, soyons, soyez</i> ; <i>avoir</i> : <i>aie, ayons, ayez</i>.', err: 'imperatif-forme',
+          items: [
+            ['<i>___ sage pendant mon absence !</i> (être, tu)', 'Sois', '<i>être</i> à l’impératif : <i>sois</i>.', ['Sois', 'Soit', 'Es']],
+            ['<i>___ confiance en vous !</i> (avoir, vous)', 'Ayez', '<i>avoir</i> : <i>ayez</i>.', ['Avez', 'Ayez', 'Aillez']],
+            ['<i>___ patients !</i> (être, nous)', 'Soyons', '<i>être</i> : <i>soyons</i>.', ['Soyons', 'Sommes', 'Soyions']],
+            ['<i>N’___ pas peur !</i> (avoir, tu)', 'aie', '<i>avoir</i> : <i>aie</i>.', ['as', 'aie', 'ait']]
+          ] },
+        { kind: 'choice', titre: 'Former le conditionnel', consigne: 'Radical du futur + terminaisons de l’imparfait (<i>-ais, -ais, -ait, -ions, -iez, -aient</i>).', err: 'cond-forme',
+          items: [
+            ['<i>Vous ___ mieux avec des lunettes.</i> (voir)', 'verriez', 'Futur <i>vous verrez</i> → conditionnel <i>vous verriez</i>.', ['voyiez', 'verriez', 'verrez']],
+            ['<i>Ils ___ venir avec nous.</i> (pouvoir)', 'pourraient', 'Radical <i>pourr-</i> + <i>-aient</i>.', ['pourraient', 'pouvaient', 'pourront']],
+            ['<i>Nous ___ partir à la mer.</i> (aimer)', 'aimerions', 'Radical <i>aimer-</i> + <i>-ions</i>.', ['aimions', 'aimerons', 'aimerions']],
+            ['<i>Tu ___ du temps libre.</i> (avoir)', 'aurais', 'Radical <i>aur-</i> + <i>-ais</i>.', ['aurais', 'avais', 'auras']],
+            ['<i>Elle ___ la course.</i> (faire)', 'ferait', 'Radical <i>fer-</i> + <i>-ait</i>.', ['faisait', 'fera', 'ferait']]
+          ] }
+      ],
+      d2: [
+        { kind: 'transformer', titre: 'Donner un ordre', consigne: 'Récris la phrase à l’impératif, à la même personne.', err: 'imperatif-forme',
+          items: [
+            { p: '<i>Tu ranges tes jouets.</i>', r: 'Range tes jouets.|Range tes jouets !', x: 'Pas de sujet à l’impératif, et pas de <i>-s</i> pour un verbe en <i>-er</i>.' },
+            { p: '<i>Vous écoutez la musique.</i>', r: 'Écoutez la musique.|Écoutez la musique !', x: 'Le sujet <i>vous</i> disparait.' },
+            { p: '<i>Nous partons tout de suite.</i>', r: 'Partons tout de suite.|Partons tout de suite !', x: 'Impératif à la 1<sup>re</sup> personne du pluriel : <i>partons</i>.' },
+            { p: '<i>Tu vas chez le dentiste.</i>', r: 'Va chez le dentiste.|Va chez le dentiste !', x: '<i>aller</i> : <i>va</i>, sans <i>-s</i>.' }
+          ] },
+        { kind: 'input', titre: 'Écrire au conditionnel présent', consigne: 'Écris le verbe entre parenthèses au conditionnel présent.', err: 'cond-forme',
+          items: [
+            ['<i>Avec un peu de chance, je ___ premier.</i> (être)', 'serais', 'Radical <i>ser-</i> + <i>-ais</i>.'],
+            ['<i>Vous ___ me passer le sel ?</i> (pouvoir)', 'pourriez', 'Conditionnel de politesse : <i>pourriez</i>.'],
+            ['<i>Ils ___ bien un chien.</i> (vouloir)', 'voudraient', 'Radical <i>voudr-</i> + <i>-aient</i>.'],
+            ['<i>Nous ___ demain, s’il faisait beau.</i> (venir)', 'viendrions', 'Radical <i>viendr-</i> + <i>-ions</i>.']
+          ] }
+      ],
+      d3: [
+        { kind: 'choice', titre: 'Le sens du conditionnel', consigne: 'Le conditionnel sert à imaginer, souhaiter, demander poliment. Quel est son sens ici ?', err: 'cond-futur',
+          items: [
+            ['<i>Pourrais-tu fermer la fenêtre ?</i>', 'une demande polie', 'Le conditionnel adoucit la demande.', ['une demande polie', 'un fait certain', 'un ordre sec']],
+            ['<i>On serait des chevaliers et tu serais le dragon.</i>', 'un jeu imaginé', 'Les enfants inventent un monde : c’est imaginaire.', ['un fait passé', 'un jeu imaginé', 'une demande polie']],
+            ['<i>J’aimerais tant revoir ma grand-mère.</i>', 'un souhait', '<i>aimerais</i> exprime un souhait.', ['un ordre', 'un fait certain', 'un souhait']]
+          ] },
+        { kind: 'essai', titre: 'Futur ou conditionnel ? (sans aide)', consigne: 'Choisis la bonne forme. Si tu hésites, essaie avec <i>nous</i>.', err: 'cond-futur',
+          items: [
+            { p: 'Si tu m’aidais, je ___ plus vite.', o: ['finirai', 'finirais'], r: 'finirais', nous: 'Si tu nous aidais, nous ___ plus vite.', on: ['finirons', 'finirions'], x: 'Après <i>si</i> + imparfait, le conditionnel : <i>je finirais</i>.' },
+            { p: 'Je ___ mon permis dans deux ans.', o: ['passerai', 'passerais'], r: 'passerai', nous: 'Nous ___ notre permis dans deux ans.', on: ['passerons', 'passerions'], x: 'Un projet sûr dans l’avenir : futur.' },
+            { p: 'Je ___ bien te croire, mais c’est bizarre.', o: ['voudrai', 'voudrais'], r: 'voudrais', nous: 'Nous ___ bien te croire, mais c’est bizarre.', on: ['voudrons', 'voudrions'], x: '<i>nous voudrions bien</i> : conditionnel.' },
+            { p: 'Dès que tu ___ le temps, tu viendras.', o: ['auras', 'aurais'], r: 'auras', nous: 'Dès que nous ___ le temps, nous viendrons.', on: ['aurons', 'aurions'], x: '<i>nous aurons</i> : futur, comme <i>tu viendras</i>.' },
+            { p: 'Sans ton aide, je ___ perdu.', o: ['serai', 'serais'], r: 'serais', nous: 'Sans ton aide, nous ___ perdus.', on: ['serons', 'serions'], x: 'On imagine ce qui arriverait : conditionnel.' }
+          ] }
+      ]
+    },
+    '6-V2': {
+      c2: [
+        { kind: 'choice', titre: 'Le passé simple au singulier', consigne: '1<sup>er</sup> groupe : <i>-a</i> ; 2ᵉ groupe : <i>-it</i>.', err: 'ps-forme',
+          items: [
+            ['<i>Le chevalier ___ son épée.</i> (lever)', 'leva', 'Verbe du 1<sup>er</sup> groupe : <i>il leva</i>.', ['levit', 'leva', 'levait']],
+            ['<i>La princesse ___ par accepter.</i> (finir)', 'finit', '2ᵉ groupe : <i>elle finit</i>.', ['fina', 'finit', 'finissa']],
+            ['<i>Le loup ___ à la porte.</i> (frapper)', 'frappa', '1<sup>er</sup> groupe : <i>il frappa</i>.', ['frappa', 'frappit']],
+            ['<i>Soudain, l’arbre ___.</i> (grandir)', 'grandit', '2ᵉ groupe : <i>il grandit</i>.', ['grandit', 'grandissa', 'granda']],
+            ['<i>Il ___ très peur.</i> (avoir)', 'eut', '<i>avoir</i> : <i>il eut</i>.', ['eu', 'eut', 'avait']]
+          ] },
+        { kind: 'choice', titre: 'Le passé simple au pluriel', consigne: '1<sup>er</sup> groupe : <i>-èrent</i> ; 2ᵉ groupe : <i>-irent</i>.', err: 'ps-forme',
+          items: [
+            ['<i>Les soldats ___ la ville.</i> (encercler)', 'encerclèrent', '1<sup>er</sup> groupe : <i>ils encerclèrent</i>.', ['encerclirent', 'encerclèrent', 'encerclaient']],
+            ['<i>Les enfants ___ de joie.</i> (rougir)', 'rougirent', '2ᵉ groupe : <i>ils rougirent</i>.', ['rougèrent', 'rougirent']],
+            ['<i>Les voyageurs ___ épuisés.</i> (être)', 'furent', '<i>être</i> : <i>ils furent</i>.', ['furent', 'furirent', 'étèrent']],
+            ['<i>Les marins ___ une tempête.</i> (affronter)', 'affrontèrent', '1<sup>er</sup> groupe.', ['affrontirent', 'affrontèrent']]
+          ] }
+      ],
+      c3: [
+        { kind: 'choice', titre: 'Auxiliaire être ou avoir ?', consigne: 'Les verbes de mouvement ou de changement d’état prennent souvent <i>être</i>.', err: 'aux-choix',
+          items: [
+            ['<i>Ma cousine ___ arrivée hier soir.</i>', 'est', '<i>arriver</i> : verbe de mouvement, auxiliaire <i>être</i>.', ['a', 'est']],
+            ['<i>Nous ___ mangé des crêpes.</i>', 'avons', '<i>manger</i> prend <i>avoir</i>.', ['avons', 'sommes']],
+            ['<i>Ils ___ tombés dans l’escalier.</i>', 'sont', '<i>tomber</i> : <i>être</i>.', ['ont', 'sont']],
+            ['<i>Tu ___ couru très vite.</i>', 'as', '<i>courir</i> prend <i>avoir</i>.', ['es', 'as']],
+            ['<i>Mon arrière-grand-père ___ né en Algérie.</i>', 'est', '<i>naitre</i> : changement d’état, <i>être</i>.', ['a', 'est']]
+          ] },
+        { kind: 'choice', titre: 'Quel temps composé ?', consigne: 'Auxiliaire au présent : passé composé ; à l’imparfait : plus-que-parfait.', err: 'temps-compose',
+          items: [
+            ['<i>J’avais fini mes devoirs.</i>', 'plus-que-parfait', '<i>avais</i> : auxiliaire à l’imparfait.', ['passé composé', 'plus-que-parfait']],
+            ['<i>Tu as rangé ta chambre.</i>', 'passé composé', '<i>as</i> : auxiliaire au présent.', ['passé composé', 'plus-que-parfait']],
+            ['<i>Ils étaient partis la veille.</i>', 'plus-que-parfait', '<i>étaient</i> : imparfait de <i>être</i>.', ['plus-que-parfait', 'passé composé']],
+            ['<i>Nous sommes allés au cinéma.</i>', 'passé composé', '<i>sommes</i> : présent de <i>être</i>.', ['plus-que-parfait', 'passé composé']]
+          ] }
+      ],
+      d2: [
+        { kind: 'input', titre: 'Conjuguer au passé simple', consigne: 'Écris le verbe au passé simple.', err: 'ps-forme',
+          items: [
+            ['<i>Le géant ___ un cri terrible.</i> (pousser)', 'poussa', '1<sup>er</sup> groupe : <i>-a</i>.'],
+            ['<i>Les sorcières ___ dans la forêt.</i> (disparaitre)', 'disparurent', '<i>disparaitre</i> : <i>ils disparurent</i>.'],
+            ['<i>La reine ___ un miroir magique.</i> (avoir)', 'eut', '<i>avoir</i> : <i>elle eut</i>.'],
+            ['<i>Les chevaux ___ dans la prairie.</i> (bondir)', 'bondirent', '2ᵉ groupe : <i>-irent</i>.'],
+            ['<i>Le prince ___ la jeune fille.</i> (réveiller)', 'réveilla', '1<sup>er</sup> groupe : <i>-a</i>.']
+          ] },
+        { kind: 'input', titre: 'Écrire au passé composé', consigne: 'Écris le verbe au passé composé. Attention à l’auxiliaire et à l’accord avec <i>être</i>.', err: 'temps-compose',
+          items: [
+            ['<i>Hier, Léa ___ à la piscine.</i> (aller)', 'est allée', 'Auxiliaire <i>être</i> : accord avec <i>Léa</i>.', 'pp-etre'],
+            ['<i>Mes frères ___ leurs devoirs.</i> (finir)', 'ont fini', 'Auxiliaire <i>avoir</i> : pas d’accord avec le sujet.'],
+            ['<i>Nous ___ trop tard.</i> (partir)', 'sommes partis|sommes parties', 'Auxiliaire <i>être</i> : accord avec <i>nous</i>.', 'pp-etre'],
+            ['<i>Tu ___ un beau dessin.</i> (faire)', 'as fait', '<i>faire</i> prend <i>avoir</i>.']
+          ] }
+      ],
+      d3: [
+        { kind: 'trier', titre: 'Trier les formes verbales', consigne: 'Range chaque forme selon son temps.', cols: ['passé simple', 'passé composé', 'plus-que-parfait'], err: 'temps-compose',
+          items: [
+            { c: [['il chanta', 0], ['il a chanté', 1], ['il avait chanté', 2], ['ils vinrent', 0], ['ils sont venus', 1], ['ils étaient venus', 2]], x: 'Le passé simple est en un mot ; les temps composés en deux mots.' },
+            { c: [['nous fîmes', 0], ['nous avions fait', 2], ['nous avons fait', 1], ['elle fut', 0], ['elle a été', 1], ['elle avait été', 2]], x: 'Regarde l’auxiliaire : présent pour le passé composé, imparfait pour le plus-que-parfait.' }
+          ] },
+        { kind: 'choice', titre: 'Les pièges du passé simple', consigne: 'Choisis la forme juste.', err: 'ps-forme',
+          items: [
+            ['<i>Il ___ ses amis à la gare.</i> (voir)', 'vit', '<i>voir</i> : <i>il vit</i>, comme <i>vivre</i> au présent.', ['voya', 'vit', 'vut']],
+            ['<i>Elles ___ une bonne nouvelle.</i> (apprendre)', 'apprirent', '<i>apprendre</i> : <i>elles apprirent</i>.', ['apprendirent', 'apprenèrent', 'apprirent']],
+            ['<i>Le garçon ___ le gâteau en deux.</i> (couper)', 'coupa', '1<sup>er</sup> groupe : jamais de <i>-it</i>.', ['coupa', 'coupit', 'coupat']],
+            ['<i>Ils ___ leur chemin.</i> (poursuivre)', 'poursuivirent', '<i>suivre</i> : <i>ils suivirent</i>.', ['poursuivèrent', 'poursuivirent', 'poursuivrent']]
+          ] }
+      ]
+    },
+    '6-V3': {
+      c2: [
+        { kind: 'choice', titre: 'Récit ou discours ?', consigne: 'Le récit utilise le passé simple et l’imparfait ; le discours, le présent, le passé composé et le futur.', err: 'discours-recit',
+          items: [
+            ['<i>Le chevalier traversa la forêt.</i>', 'récit', 'Passé simple : un récit coupé du moment présent.', ['récit', 'discours']],
+            ['<i>« Je suis arrivé ce matin », dit-il.</i>', 'discours', 'Paroles au passé composé, liées au moment où l’on parle.', ['récit', 'discours']],
+            ['<i>Chère Mamie, nous passons de bonnes vacances.</i>', 'discours', 'Une lettre au présent : discours.', ['récit', 'discours']],
+            ['<i>Il faisait nuit ; le vent soufflait.</i>', 'récit', 'Imparfait de description dans un récit.', ['discours', 'récit']],
+            ['<i>Demain, j’irai voir le match.</i>', 'discours', 'Futur, en lien avec le moment où l’on parle.', ['discours', 'récit']]
+          ] },
+        { kind: 'choice', titre: 'Passé simple ou imparfait ?', consigne: 'Passé simple pour une action soudaine ou une suite d’actions ; imparfait pour le décor ou l’habitude.', err: 'ps-imparfait',
+          items: [
+            ['<i>Il ___ beau ce matin-là.</i> (faire)', 'faisait', 'Le décor : imparfait.', ['fit', 'faisait']],
+            ['<i>Tout à coup, la porte ___.</i> (claquer)', 'claqua', '<i>Tout à coup</i> : action soudaine, passé simple.', ['claquait', 'claqua']],
+            ['<i>Chaque soir, la vieille femme ___ ses poules.</i> (nourrir)', 'nourrissait', 'Une habitude : imparfait.', ['nourrit', 'nourrissait']],
+            ['<i>Il ouvrit le coffre et ___ un trésor.</i> (découvrir)', 'découvrit', 'Une suite d’actions : passé simple.', ['découvrit', 'découvrait']]
+          ] }
+      ],
+      c3: [
+        { kind: 'etiqueter', titre: 'Premier plan ou arrière-plan ?', consigne: 'Glisse une étiquette sur chaque verbe du récit.', labels: ['premier plan (action)', 'arrière-plan (décor)'], err: 'ps-imparfait',
+          items: [
+            { g: ['La pluie tombait', 'Le chat entra', 'Il se secoua'], l: ['arrière-plan (décor)', 'premier plan (action)', 'premier plan (action)'], x: 'L’imparfait plante le décor ; le passé simple fait avancer l’histoire.' },
+            { g: ['Les oiseaux chantaient', 'Le soleil brillait', 'Un coup de feu éclata'], l: ['arrière-plan (décor)', 'arrière-plan (décor)', 'premier plan (action)'], x: 'Le coup de feu est l’action soudaine.' },
+            { g: ['Elle se leva', 'Elle avait froid', 'Elle alluma le feu'], l: ['premier plan (action)', 'arrière-plan (décor)', 'premier plan (action)'], x: '<i>avait froid</i> décrit un état : arrière-plan.' }
+          ] },
+        { kind: 'choice', titre: 'Futur ou conditionnel dans le récit ?', consigne: 'Dans un récit au passé, le futur devient conditionnel.', err: 'discours-recit',
+          items: [
+            ['<i>Il pensait qu’il ___ en retard.</i>', 'serait', 'Récit au passé (<i>pensait</i>) : conditionnel.', ['sera', 'serait']],
+            ['<i>Il pense qu’il ___ en retard.</i>', 'sera', 'Présent (<i>pense</i>) : futur.', ['sera', 'serait']],
+            ['<i>Elle promit qu’elle ___ le lendemain.</i>', 'reviendrait', 'Passé simple <i>promit</i> : conditionnel.', ['reviendra', 'reviendrait']],
+            ['<i>Ils annoncent qu’il ___ demain.</i>', 'neigera', 'Présent : futur.', ['neigera', 'neigerait']],
+            ['<i>On savait que le voyage ___ long.</i>', 'serait', 'Imparfait <i>savait</i> : conditionnel.', ['serait', 'sera']]
+          ] }
+      ],
+      d2: [
+        { kind: 'transformer', titre: 'Passer au récit', consigne: 'Récris la phrase au passé : passé simple pour l’action, imparfait pour le décor.', err: 'transposer',
+          items: [
+            { p: '<i>Il fait froid. Le loup sort du bois.</i>', r: 'Il faisait froid. Le loup sortit du bois.', x: 'Décor à l’imparfait (<i>faisait</i>), action au passé simple (<i>sortit</i>).' },
+            { p: '<i>La mer est calme. Soudain, une vague frappe le bateau.</i>', r: 'La mer était calme. Soudain, une vague frappa le bateau.', x: '<i>était</i> : décor ; <i>frappa</i> : action soudaine.' },
+            { p: '<i>Le roi entre ; tout le monde se lève.</i>', r: 'Le roi entra ; tout le monde se leva.', x: 'Deux actions qui se suivent : passé simple.' }
+          ] },
+        { kind: 'choice', titre: 'Après si, jamais de conditionnel', consigne: 'Choisis la bonne forme.', err: 'discours-recit',
+          items: [
+            ['<i>Si j’___ des ailes, je volerais.</i>', 'avais', 'Après <i>si</i> : imparfait, jamais de conditionnel.', ['aurais', 'avais']],
+            ['<i>S’il ___ beau, nous irions à la plage.</i>', 'faisait', 'Imparfait après <i>si</i>.', ['ferait', 'faisait']],
+            ['<i>Si nous ___ le code, nous ouvririons le coffre.</i>', 'connaissions', 'Imparfait après <i>si</i>.', ['connaitrions', 'connaissions']]
+          ] },
+        { kind: 'choice', titre: 'Le temps qui convient', consigne: 'Choisis la forme qui va avec le reste du texte.', err: 'discours-recit',
+          items: [
+            ['<i>Ce matin-là, le village dormait. Un cavalier ___ au galop.</i>', 'arriva', 'Récit : action au passé simple.', ['arrive', 'arriva', 'est arrivé']],
+            ['<i>« Regarde ! Le bus ___ ! »</i>', 'arrive', 'Paroles au moment où l’on parle : présent.', ['arriva', 'arrive', 'arrivait']]
+          ] }
+      ],
+      d3: [
+        { kind: 'input', titre: 'Compléter un récit', consigne: 'Écris le verbe au passé simple ou à l’imparfait selon le sens.', err: 'ps-imparfait',
+          items: [
+            ['<i>La forêt ___ silencieuse.</i> (être)', 'était', 'Description : imparfait.'],
+            ['<i>Brusquement, une branche ___.</i> (craquer)', 'craqua', 'Action soudaine : passé simple.'],
+            ['<i>Le petit Poucet ___ des cailloux tout le long du chemin.</i> (semer)', 'semait|sema', 'Les deux sont possibles : action qui dure (<i>semait</i>) ou vue comme un tout (<i>sema</i>).'],
+            ['<i>Le loup se retourna et ___ sur sa proie.</i> (bondir)', 'bondit', 'Deux actions qui se suivent : passé simple.']
+          ] },
+        { kind: 'choice', titre: 'Pourquoi ce temps ?', consigne: 'Choisis la raison qui explique le temps du verbe en gras.', err: 'discours-recit',
+          items: [
+            ['<i>Chaque été, nous <b>allions</b> chez nos cousins.</i>', 'une habitude', 'L’imparfait exprime une action répétée.', ['une action soudaine', 'une habitude', 'des paroles']],
+            ['<i>« Où <b>vas</b>-tu ? » demanda la mère.</i>', 'des paroles', 'Dans le dialogue, on utilise le présent : c’est du discours.', ['un décor', 'des paroles', 'une action soudaine']],
+            ['<i>Le dragon <b>cracha</b> des flammes.</i>', 'une action du premier plan', 'Passé simple : l’histoire avance.', ['une action du premier plan', 'une habitude', 'un décor']],
+            ['<i>La maison <b>avait</b> des volets bleus.</i>', 'un décor', 'Description : imparfait.', ['un décor', 'une action soudaine', 'des paroles']]
+          ] }
+      ]
+    },
+    '6-G1': {
+      c2: [
+        { kind: 'choice', titre: 'Le nom noyau', consigne: 'Dans le groupe nominal, cherche le nom principal : c’est lui qui commande les accords.', err: 'expansion',
+          items: [
+            ['<i>une grosse valise rouge</i> : le noyau est…', 'valise', 'Les autres mots précisent <i>valise</i>.', ['grosse', 'valise', 'rouge']],
+            ['<i>le vélo de mon frère</i> : le noyau est…', 'vélo', '<i>de mon frère</i> complète <i>vélo</i>.', ['vélo', 'frère']],
+            ['<i>des chaussettes en laine</i> : le noyau est…', 'chaussettes', '<i>en laine</i> est un complément du nom.', ['laine', 'chaussettes']],
+            ['<i>un joli petit chat noir</i> : le noyau est…', 'chat', 'Trois adjectifs entourent le nom <i>chat</i>.', ['joli', 'petit', 'chat', 'noir']],
+            ['<i>la maison du gardien</i> : le noyau est…', 'maison', '<i>du gardien</i> complète <i>maison</i>.', ['gardien', 'maison']]
+          ] },
+        { kind: 'choice', titre: 'Épithète ou complément du nom ?', consigne: 'L’adjectif épithète est un seul mot qui s’accorde ; le complément du nom commence souvent par une préposition.', err: 'expansion',
+          items: [
+            ['<i>un gâteau <b>au chocolat</b></i>', 'complément du nom', 'Préposition <i>au</i> + nom.', ['adjectif épithète', 'complément du nom']],
+            ['<i>un gâteau <b>délicieux</b></i>', 'adjectif épithète', 'Un adjectif qui s’accorde : <i>des gâteaux délicieux</i>.', ['adjectif épithète', 'complément du nom']],
+            ['<i>une tasse <b>de thé</b></i>', 'complément du nom', 'Préposition <i>de</i> + nom.', ['complément du nom', 'adjectif épithète']],
+            ['<i>une <b>vieille</b> tasse</i>', 'adjectif épithète', 'Un adjectif peut se placer avant le nom.', ['complément du nom', 'adjectif épithète']]
+          ] }
+      ],
+      c3: [
+        { kind: 'choice', titre: 'Accorder dans le groupe nominal', consigne: 'Le déterminant et l’adjectif s’accordent avec le nom noyau.', err: 'gn-accord',
+          items: [
+            ['<i>des baskets ___</i> (blanc)', 'blanches', 'Féminin pluriel : <i>blanches</i>.', ['blanc', 'blancs', 'blanches']],
+            ['<i>une ___ histoire</i> (beau)', 'belle', 'Féminin singulier : <i>belle</i>.', ['beau', 'belle', 'bel']],
+            ['<i>des chiens ___</i> (gentil)', 'gentils', 'Masculin pluriel.', ['gentils', 'gentilles', 'gentil']],
+            ['<i>les ___ voisines</i> (nouveau)', 'nouvelles', 'Féminin pluriel.', ['nouveaux', 'nouvelles', 'nouvelle']],
+            ['<i>un ___ ami</i> (vieux)', 'vieil', 'Devant une voyelle, <i>vieux</i> devient <i>vieil</i>.', ['vieux', 'vieil', 'vieille']]
+          ] },
+        { kind: 'choice', titre: 'Pluriels particuliers', consigne: 'Choisis le bon pluriel.', err: 'pluriel-fem',
+          items: [
+            ['<i>un journal</i> → <i>des ___</i>', 'journaux', '<i>-al</i> → <i>-aux</i>.', ['journals', 'journaux']],
+            ['<i>un caillou</i> → <i>des ___</i>', 'cailloux', '<i>caillou</i> fait partie des sept noms en <i>-ou</i> qui prennent <i>-x</i>.', ['caillous', 'cailloux']],
+            ['<i>un trou</i> → <i>des ___</i>', 'trous', '<i>trou</i> n’est pas dans la liste des sept : <i>-s</i>.', ['trous', 'troux']],
+            ['<i>un oiseau</i> → <i>des ___</i>', 'oiseaux', '<i>-eau</i> → <i>-eaux</i>.', ['oiseaus', 'oiseaux']]
+          ] }
+      ],
+      d2: [
+        { kind: 'transformer', titre: 'Mettre le groupe au pluriel', consigne: 'Récris le groupe nominal au pluriel.', err: 'gn-accord',
+          items: [
+            { p: '<i>un animal sauvage</i>', r: 'des animaux sauvages', x: '<i>-al</i> → <i>-aux</i> ; l’adjectif prend un <i>-s</i>.' },
+            { p: '<i>le beau bateau blanc</i>', r: 'les beaux bateaux blancs', x: '<i>-eau</i> → <i>-eaux</i> pour <i>beau</i> et <i>bateau</i>.' },
+            { p: '<i>une feuille de papier</i>', r: 'des feuilles de papier', x: 'Le complément du nom <i>de papier</i> ne change pas.' },
+            { p: '<i>ce genou écorché</i>', r: 'ces genoux écorchés', x: '<i>genou</i> prend un <i>-x</i>.' }
+          ] },
+        { kind: 'input', titre: 'Accorder l’adjectif', consigne: 'Écris l’adjectif entre parenthèses à la bonne forme.', err: 'gn-accord',
+          items: [
+            ['<i>des fleurs ___ et parfumées</i> (frais)', 'fraiches', '<i>frais</i> → <i>fraiche</i> → <i>fraiches</i> (sans accent circonflexe depuis 1990).'],
+            ['<i>une chemise ___</i> (neuf)', 'neuve', '<i>neuf</i> → <i>neuve</i>.'],
+            ['<i>des élèves ___</i> (attentif)', 'attentifs|attentives', 'Masculin ou féminin pluriel selon les élèves.'],
+            ['<i>la ___ rue</i> (premier)', 'première', 'Féminin : <i>première</i>.']
+          ] }
+      ],
+      d3: [
+        { kind: 'fleche', titre: 'Qui commande l’accord ?', consigne: 'Touche le nom qui commande l’accord de l’adjectif, puis choisis sa forme.', pasAccord: false, err: 'gn-accord',
+          items: [
+            { g: ['une boite', 'de crayons', '…'], pp: 2, cible: 0, o: ['neuve', 'neufs'], r: 'neuve', x: 'C’est la boite qui est neuve : féminin singulier.' },
+            { g: ['des pots', 'de confiture', '…'], pp: 2, cible: 0, o: ['ouverts', 'ouverte'], r: 'ouverts', x: 'Ce sont les pots qui sont ouverts.' },
+            { g: ['un sac', 'de billes', '…'], pp: 2, cible: 1, o: ['colorées', 'coloré'], r: 'colorées', x: 'Ici, ce sont les billes qui sont colorées.' },
+            { g: ['les fenêtres', 'du salon', '…'], pp: 2, cible: 0, o: ['fermées', 'fermé'], r: 'fermées', x: 'Ce sont les fenêtres qui sont fermées.' }
+          ] },
+        { kind: 'etiqueter', titre: 'Les éléments du groupe nominal', consigne: 'Glisse une étiquette sur chaque mot ou groupe.', labels: ['déterminant', 'nom noyau', 'adjectif épithète', 'complément du nom'], err: 'expansion',
+          items: [
+            { g: ['une', 'jolie', 'robe', 'de soirée'], l: ['déterminant', 'adjectif épithète', 'nom noyau', 'complément du nom'], x: '<i>jolie</i> s’accorde avec <i>robe</i> ; <i>de soirée</i> complète le nom.' },
+            { g: ['mon', 'sac', 'à dos', 'bleu'], l: ['déterminant', 'nom noyau', 'complément du nom', 'adjectif épithète'], x: '<i>bleu</i> s’accorde avec <i>sac</i> : <i>mes sacs à dos bleus</i>.' },
+            { g: ['ces', 'grands', 'arbres', 'du parc'], l: ['déterminant', 'adjectif épithète', 'nom noyau', 'complément du nom'], x: '<i>du parc</i> = <i>de le parc</i> : préposition + nom.' },
+            { g: ['le', 'chien', 'noir', 'de Mehdi'], l: ['déterminant', 'nom noyau', 'adjectif épithète', 'complément du nom'], x: 'Le complément du nom peut être un nom propre.' }
+          ] }
+      ]
+    },
+    '6-G2': {
+      c2: [
+        { kind: 'choice', titre: 'Accorder le verbe', consigne: 'Cherche le sujet, puis accorde le verbe.', err: 'accord-sv',
+          items: [
+            ['<i>Les nuages ___ le soleil.</i> (cacher)', 'cachent', 'Sujet <i>les nuages</i> : pluriel.', ['cache', 'cachent']],
+            ['<i>Mon meilleur ami ___ à Lille.</i> (habiter)', 'habite', 'Sujet singulier.', ['habite', 'habitent']],
+            ['<i>Toi et moi ___ ensemble.</i> (partir)', 'partons', '<i>toi et moi</i> = <i>nous</i>.', ['partez', 'partons', 'partent']],
+            ['<i>Vous ___ trop vite.</i> (parler)', 'parlez', 'Sujet <i>vous</i>.', ['parlez', 'parler', 'parlé']],
+            ['<i>Chaque élève ___ son cahier.</i> (ouvrir)', 'ouvre', '<i>chaque</i> est toujours suivi du singulier.', ['ouvre', 'ouvrent']]
+          ] },
+        { kind: 'choice', titre: 'Le sujet éloigné', consigne: 'Le verbe s’accorde avec le noyau du sujet, pas avec le nom le plus proche.', err: 'sv-eloigne',
+          items: [
+            ['<i>Le chant des oiseaux ___ les promeneurs.</i>', 'réjouit', 'C’est le chant qui réjouit : singulier.', ['réjouit', 'réjouissent']],
+            ['<i>Les amis de ma sœur ___ ce soir.</i>', 'viennent', 'Ce sont les amis qui viennent.', ['vient', 'viennent']],
+            ['<i>La couleur de ces murs ___ triste.</i>', 'est', 'C’est la couleur qui est triste.', ['est', 'sont']]
+          ] }
+      ],
+      c3: [
+        { kind: 'choice', titre: 'Le sujet inversé', consigne: 'Le sujet peut être après le verbe : cherche-le avec <i>c’est… qui</i> ou <i>ce sont… qui</i>.', err: 'sujet-inverse',
+          items: [
+            ['<i>Sur la table ___ deux assiettes.</i>', 'restent', 'Ce sont deux assiettes qui restent.', ['reste', 'restent']],
+            ['<i>Au loin ___ une sirène.</i>', 'retentit', 'C’est une sirène qui retentit.', ['retentit', 'retentissent']],
+            ['<i>Que ___ tes parents ?</i>', 'disent', 'Ce sont tes parents qui disent.', ['dit', 'disent']],
+            ['<i>Dans ce lac ___ des truites.</i>', 'nagent', 'Ce sont des truites qui nagent.', ['nage', 'nagent']]
+          ] },
+        { kind: 'choice', titre: 'Le pronom devant le verbe', consigne: 'Un pronom complément devant le verbe n’est pas le sujet.', err: 'accord-sv',
+          items: [
+            ['<i>Mon frère les ___ souvent.</i> (aider)', 'aide', 'Sujet : <i>mon frère</i> ; <i>les</i> est COD.', ['aide', 'aident']],
+            ['<i>Nos voisins nous ___ des fruits.</i> (donner)', 'donnent', 'Sujet : <i>nos voisins</i>.', ['donnons', 'donnent']],
+            ['<i>Le directeur leur ___ la main.</i> (serrer)', 'serre', '<i>leur</i> est COI ; sujet <i>le directeur</i>.', ['serrent', 'serre']],
+            ['<i>Ma tante vous ___ bonjour.</i> (dire)', 'dit', 'Sujet : <i>ma tante</i> ; <i>vous</i> est COI.', ['dites', 'dit']],
+            ['<i>Les élèves la ___ attentivement.</i> (regarder)', 'regardent', 'Sujet : <i>les élèves</i> ; <i>la</i> est COD.', ['regarde', 'regardent']]
+          ] }
+      ],
+      d2: [
+        { kind: 'fleche', titre: 'Accorder avec le bon sujet', consigne: 'Touche le mot qui commande l’accord du verbe, puis choisis la forme.', pasAccord: false, err: 'sv-eloigne',
+          items: [
+            { g: ['Le panier', 'de pommes', '…', 'lourd'], pp: 2, cible: 0, o: ['est', 'sont'], r: 'est', x: 'C’est le panier qui est lourd.' },
+            { g: ['Dans le ciel', '…', 'les étoiles'], pp: 1, cible: 2, o: ['brille', 'brillent'], r: 'brillent', x: 'Sujet inversé : ce sont les étoiles qui brillent.', err: 'sujet-inverse' },
+            { g: ['Les parents', 'de Jade', 'la', '…'], pp: 3, cible: 0, o: ['félicite', 'félicitent'], r: 'félicitent', x: 'Ce sont les parents qui félicitent ; <i>la</i> est COD.' },
+            { g: ['La voix', 'des chanteurs', '…', 'la salle'], pp: 2, cible: 0, o: ['remplit', 'remplissent'], r: 'remplit', x: 'C’est la voix qui remplit la salle.' }
+          ] },
+        { kind: 'input', titre: 'Écrire le verbe accordé', consigne: 'Écris le verbe au présent, bien accordé.', err: 'accord-sv',
+          items: [
+            ['<i>Les feuilles des arbres ___ en automne.</i> (jaunir)', 'jaunissent', 'Sujet : <i>les feuilles</i>.', 'sv-eloigne'],
+            ['<i>Lina et toi ___ au même club.</i> (aller)', 'allez', '<i>Lina et toi</i> = <i>vous</i>.'],
+            ['<i>Derrière la maison ___ un ruisseau.</i> (couler)', 'coule', 'Sujet inversé singulier.', 'sujet-inverse'],
+            ['<i>Ses cousins le ___ à la gare.</i> (chercher)', 'cherchent', '<i>le</i> est COD ; sujet <i>ses cousins</i>.']
+          ] }
+      ],
+      d3: [
+        { kind: 'choice', titre: 'Trouver l’erreur d’accord', consigne: 'Une seule phrase est juste. Laquelle ?', err: 'accord-sv',
+          items: [
+            ['Quelle phrase est juste ?', 'Les élèves de la classe préparent une fête.', 'Le noyau du sujet est <i>élèves</i> : pluriel.', ['Les élèves de la classe prépare une fête.', 'Les élèves de la classe préparent une fête.']],
+            ['Quelle phrase est juste ?', 'Je les regarde jouer.', 'Le sujet est <i>je</i> ; <i>les</i> est COD.', ['Je les regardent jouer.', 'Je les regarde jouer.']],
+            ['Quelle phrase est juste ?', 'Au bout du chemin se trouvent deux cabanes.', 'Sujet inversé pluriel : <i>deux cabanes</i>.', ['Au bout du chemin se trouve deux cabanes.', 'Au bout du chemin se trouvent deux cabanes.'], 'sujet-inverse'],
+            ['Quelle phrase est juste ?', 'Le bruit des moteurs dérange les habitants.', 'C’est le bruit qui dérange.', ['Le bruit des moteurs dérange les habitants.', 'Le bruit des moteurs dérangent les habitants.'], 'sv-eloigne']
+          ] },
+        { kind: 'transformer', titre: 'Changer le sujet', consigne: 'Récris la phrase avec le sujet indiqué entre parenthèses. Accorde le verbe.', err: 'accord-sv',
+          items: [
+            { p: '<i>Le chien aboie après le facteur.</i> (Les chiens)', r: 'Les chiens aboient après le facteur.', x: 'Sujet pluriel : <i>aboient</i>.' },
+            { p: '<i>Ma sœur finit son puzzle.</i> (Ma sœur et moi)', r: 'Ma sœur et moi finissons notre puzzle.|Ma sœur et moi finissons son puzzle.', x: '<i>Ma sœur et moi</i> = <i>nous</i> : <i>finissons</i>.' },
+            { p: '<i>Tu prends le bus.</i> (Vous)', r: 'Vous prenez le bus.', x: '<i>vous prenez</i>.' },
+            { p: '<i>L’enfant de mes voisins joue dehors.</i> (Les enfants)', r: 'Les enfants de mes voisins jouent dehors.', x: 'Le noyau devient pluriel : <i>jouent</i>.' }
+          ] }
+      ]
+    },
+    '6-G3': {
+      c2: [
+        { kind: 'choice', titre: 'Avec l’auxiliaire être', consigne: 'Avec <i>être</i>, le participe passé s’accorde avec le sujet.', err: 'pp-etre',
+          items: [
+            ['<i>Mes deux tantes sont ___ ce matin.</i>', 'arrivées', 'Sujet féminin pluriel : <i>arrivées</i>.', ['arrivé', 'arrivés', 'arrivées']],
+            ['<i>Le spectacle est ___.</i>', 'terminé', 'Sujet masculin singulier.', ['terminé', 'terminée', 'terminés']],
+            ['<i>Nina est ___ de vélo.</i>', 'tombée', 'Sujet féminin singulier.', ['tombé', 'tombée']],
+            ['<i>Les garçons sont ___ au stade.</i>', 'allés', 'Sujet masculin pluriel.', ['allé', 'allés', 'allées']],
+            ['<i>La porte est ___.</i>', 'ouverte', 'Sujet féminin singulier.', ['ouvert', 'ouverte', 'ouverts']]
+          ] },
+        { kind: 'choice', titre: 'Avec l’auxiliaire avoir', consigne: 'Avec <i>avoir</i>, le participe passé ne s’accorde jamais avec le sujet.', err: 'pp-avoir-sujet',
+          items: [
+            ['<i>Mes sœurs ont ___ un gâteau.</i>', 'préparé', 'Auxiliaire <i>avoir</i> : pas d’accord avec <i>mes sœurs</i>.', ['préparé', 'préparées']],
+            ['<i>Les joueuses ont ___ le match.</i>', 'gagné', 'Pas d’accord avec le sujet.', ['gagnées', 'gagné']],
+            ['<i>Elle a ___ sa veste.</i>', 'mis', 'Pas d’accord avec <i>elle</i>.', ['mise', 'mis']],
+            ['<i>Nous avons ___ nos amis.</i>', 'invité', 'Le COD <i>nos amis</i> est après le verbe : pas d’accord.', ['invités', 'invité']]
+          ] }
+      ],
+      c3: [
+        { kind: 'choice', titre: 'Quel auxiliaire ? Quel accord ?', consigne: 'Cherche d’abord l’auxiliaire.', err: 'pp-etre',
+          items: [
+            ['<i>Les filles ___ parties tôt.</i>', 'sont', '<i>partir</i> prend <i>être</i> : <i>parties</i> s’accorde avec le sujet.', ['ont', 'sont'], 'aux-choix'],
+            ['<i>Les filles ont ___ le bus.</i>', 'pris', 'Auxiliaire <i>avoir</i> : pas d’accord avec le sujet.', ['pris', 'prises'], 'pp-avoir-sujet'],
+            ['<i>Ma grand-mère est ___ en 1950.</i>', 'née', 'Avec <i>être</i> : accord avec <i>ma grand-mère</i>.', ['né', 'née']],
+            ['<i>Ma grand-mère a ___ en Italie.</i>', 'vécu', 'Avec <i>avoir</i> : pas d’accord.', ['vécu', 'vécue'], 'pp-avoir-sujet'],
+            ['<i>Vous êtes ___, les garçons ?</i>', 'fatigués', 'Avec <i>être</i> : accord avec <i>vous</i> (les garçons).', ['fatigué', 'fatigués', 'fatiguées']]
+          ] },
+        { kind: 'choice', titre: 'Entendre la marque du féminin', consigne: 'Remplace par <i>prendre</i> ou <i>faire</i> pour entendre l’accord.', err: 'pp-etre',
+          items: [
+            ['<i>La lettre est ___.</i> (écrire)', 'écrite', 'On entend <i>écrite</i> : féminin.', ['écrit', 'écrite']],
+            ['<i>Les tables sont ___.</i> (mettre)', 'mises', 'Comme <i>prises</i> : féminin pluriel.', ['mis', 'mise', 'mises']],
+            ['<i>Le travail est ___.</i> (faire)', 'fait', 'Masculin singulier.', ['fait', 'faite']]
+          ] }
+      ],
+      d2: [
+        { kind: 'fleche', titre: 'Avec quoi accorder ?', consigne: 'Touche le mot qui commande l’accord, ou « Pas d’accord », puis choisis la forme.', err: 'pp-etre',
+          items: [
+            { g: ['Les voitures', 'sont', '…'], pp: 2, cible: 0, o: ['garé', 'garées'], r: 'garées', x: 'Avec <i>être</i>, accord avec le sujet <i>les voitures</i>.' },
+            { g: ['Mes amis', 'ont', '…', 'une cabane'], pp: 2, cible: -1, o: ['construit', 'construits'], r: 'construit', x: 'Avec <i>avoir</i> et un COD placé après : pas d’accord.', err: 'pp-avoir-sujet' },
+            { g: ['Ta robe,', 'tu', 'l’', 'as', '…'], pp: 4, cible: 2, o: ['repassé', 'repassée'], r: 'repassée', x: '<i>l’</i> (= ta robe) est un COD placé avant : accord au féminin.', err: 'pp-avoir-cod' },
+            { g: ['Sarah', 'est', '…', 'au Maroc'], pp: 2, cible: 0, o: ['partie', 'parti'], r: 'partie', x: 'Avec <i>être</i> : accord avec <i>Sarah</i>.' },
+            { g: ['Les élèves', 'ont', '…'], pp: 2, cible: -1, o: ['applaudi', 'applaudis'], r: 'applaudi', x: 'Avec <i>avoir</i> : pas d’accord avec le sujet.', err: 'pp-avoir-sujet' }
+          ] },
+        { kind: 'input', titre: 'Écrire le participe passé', consigne: 'Écris le participe passé du verbe entre parenthèses, bien accordé.', err: 'pp-etre',
+          items: [
+            ['<i>Mes tantes sont ___ du marché.</i> (revenir)', 'revenues', 'Avec <i>être</i> : féminin pluriel.'],
+            ['<i>Les enfants ont ___ toute la nuit.</i> (dormir)', 'dormi', 'Avec <i>avoir</i> : pas d’accord.', 'pp-avoir-sujet'],
+            ['<i>La fenêtre est restée ___.</i> (ouvrir)', 'ouverte', '<i>rester</i> + participe : accord avec <i>la fenêtre</i>.']
+          ] }
+      ],
+      d3: [
+        { kind: 'trier', titre: 'Trier les participes', consigne: 'Range chaque phrase selon l’accord du participe passé.', cols: ['accord avec le sujet', 'pas d’accord', 'accord avec le COD placé avant'], err: 'pp-avoir-cod',
+          items: [
+            { c: [['<i>Elles sont venues.</i>', 0], ['<i>Elles ont chanté.</i>', 1], ['<i>Ces chansons, elles les ont chantées.</i>', 2], ['<i>Il est sorti.</i>', 0], ['<i>Il a ouvert la porte.</i>', 1], ['<i>La porte, il l’a ouverte.</i>', 2]], x: 'Avec <i>être</i> : le sujet ; avec <i>avoir</i> : le COD seulement s’il est placé avant.' }
+          ] },
+        { kind: 'choice', titre: 'Corriger la phrase', consigne: 'Choisis la phrase bien écrite.', err: 'pp-etre',
+          items: [
+            ['Quelle phrase est juste ?', 'Ma mère est rentrée tard.', 'Avec <i>être</i> : accord avec <i>ma mère</i>.', ['Ma mère est rentré tard.', 'Ma mère est rentrée tard.']],
+            ['Quelle phrase est juste ?', 'Les filles ont mangé des crêpes.', 'Avec <i>avoir</i> : pas d’accord avec le sujet.', ['Les filles ont mangé des crêpes.', 'Les filles ont mangées des crêpes.'], 'pp-avoir-sujet'],
+            ['Quelle phrase est juste ?', 'Ces photos, je les ai prises.', '<i>les</i> = ces photos : COD placé avant, accord.', ['Ces photos, je les ai pris.', 'Ces photos, je les ai prises.'], 'pp-avoir-cod'],
+            ['Quelle phrase est juste ?', 'Nous sommes montés au sommet.', 'Avec <i>être</i> : accord avec <i>nous</i> (ici des garçons, ou un groupe mixte).', ['Nous sommes monté au sommet.', 'Nous sommes montés au sommet.']],
+            ['Quelle phrase est juste ?', 'Elle a fini ses devoirs.', 'Avec <i>avoir</i>, pas d’accord avec <i>elle</i>.', ['Elle a finie ses devoirs.', 'Elle a fini ses devoirs.'], 'pp-avoir-sujet']
+          ] }
+      ]
+    },
+    '6-H1': {
+      c2: [
+        { kind: 'essai', titre: 'a ou à ?', consigne: 'Remplace par <i>avait</i> : si la phrase reste correcte, écris <i>a</i>.', err: 'homo-a', essai: 'avait',
+          items: [
+            { p: 'Ilyes ___ un chat roux.', o: ['a', 'à'], r: 'a', x: '<i>Ilyes avait un chat</i> : verbe <i>avoir</i>.' },
+            { p: 'Nous allons ___ Paris.', o: ['a', 'à'], r: 'à', x: '<i>Nous allons avait Paris</i> : impossible, c’est la préposition.' },
+            { p: 'Elle ___ mal ___ la tête.', o: ['a / à', 'à / a', 'a / a'], r: 'a / à', x: '<i>Elle avait mal</i> ; <i>avait la tête</i> est impossible.' },
+            { p: 'C’est un moulin ___ vent.', o: ['a', 'à'], r: 'à', x: 'Préposition : <i>un moulin à vent</i>.' },
+            { p: 'Le bus ___ du retard.', o: ['a', 'à'], r: 'a', x: '<i>Le bus avait du retard</i>.' }
+          ] },
+        { kind: 'essai', titre: 'et ou est ?', consigne: 'Remplace par <i>était</i> : si la phrase reste correcte, écris <i>est</i>.', err: 'homo-et', essai: 'était',
+          items: [
+            { p: 'Le ciel ___ gris.', o: ['et', 'est'], r: 'est', x: '<i>Le ciel était gris</i>.' },
+            { p: 'J’aime les fraises ___ les cerises.', o: ['et', 'est'], r: 'et', x: '<i>et</i> relie deux noms : on peut dire <i>et puis</i>.' },
+            { p: 'Mon père ___ cuisinier.', o: ['et', 'est'], r: 'est', x: '<i>Mon père était cuisinier</i>.' },
+            { p: 'Elle ___ partie ___ elle n’est pas revenue.', o: ['est / et', 'et / est', 'est / est'], r: 'est / et', x: '<i>Elle était partie</i> ; puis <i>et</i> relie les deux propositions.' }
+          ] }
+      ],
+      c3: [
+        { kind: 'essai', titre: 'son ou sont ?', consigne: 'Remplace par <i>étaient</i> : si la phrase reste correcte, écris <i>sont</i>.', err: 'homo-son', essai: 'étaient',
+          items: [
+            { p: 'Les volets ___ fermés.', o: ['son', 'sont'], r: 'sont', x: '<i>Les volets étaient fermés</i>.' },
+            { p: 'Il range ___ cartable.', o: ['son', 'sont'], r: 'son', x: '<i>son</i> = le sien : déterminant.' },
+            { p: 'Où ___ mes lunettes ?', o: ['son', 'sont'], r: 'sont', x: '<i>Où étaient mes lunettes ?</i>' },
+            { p: '___ frère et sa sœur ___ jumeaux.', o: ['Son / sont', 'Sont / son', 'Son / son'], r: 'Son / sont', x: '<i>Son frère</i> (le sien) ; <i>étaient jumeaux</i>.' }
+          ] },
+        { kind: 'choice', titre: 'on ou ont ? ces ou ses ?', consigne: '<i>ont</i> = <i>avaient</i> ; <i>on</i> = <i>il</i>. <i>ses</i> = les siens ; <i>ces</i> = ceux-là.', err: 'homo-on',
+          items: [
+            ['<i>Mes amis ___ gagné.</i>', 'ont', '<i>Mes amis avaient gagné</i>.', ['on', 'ont']],
+            ['<i>___ part en vacances demain.</i>', 'On', '<i>Il part en vacances</i> : pronom <i>on</i>.', ['On', 'Ont']],
+            ['<i>Léo cherche ___ chaussures.</i>', 'ses', 'Les siennes : <i>ses</i>.', ['ces', 'ses'], 'homo-ces'],
+            ['<i>Regarde ___ nuages-là !</i>', 'ces', 'Ceux-là : <i>ces</i>.', ['ses', 'ces'], 'homo-ces'],
+            ['<i>Ils ___ peur du noir.</i>', 'ont', '<i>Ils avaient peur</i>.', ['ont', 'on']]
+          ] }
+      ],
+      d2: [
+        { kind: 'input', titre: 'Écrire le bon homophone', consigne: 'Écris <i>a, à, et, est, son, sont, on, ont, ses</i> ou <i>ces</i>.', err: 'homo-a',
+          items: [
+            ['<i>Le chat ___ sur le toit.</i>', 'est', '<i>Le chat était sur le toit</i>.', 'homo-et'],
+            ['<i>Elle pense ___ toi.</i>', 'à', 'Préposition : on ne peut pas dire <i>avait toi</i>.'],
+            ['<i>Mes parents ___ acheté une voiture.</i>', 'ont', '<i>avaient acheté</i>.', 'homo-on'],
+            ['<i>Il a perdu ___ écharpe.</i>', 'son', 'Devant un nom féminin qui commence par une voyelle, on écrit <i>son</i> : <i>son écharpe</i>.', 'homo-son'],
+            ['<i>___ dit que l’hiver sera froid.</i>', 'On', '<i>Il dit que…</i> : pronom.', 'homo-on']
+          ] },
+        { kind: 'choice', titre: 'Plusieurs homophones dans la phrase', consigne: 'Choisis la suite de mots juste.', err: 'homo-a',
+          items: [
+            ['<i>Il ___ froid ___ il ___ malade.</i>', 'a / et / est', '<i>avait froid</i> ; <i>et puis</i> ; <i>était malade</i>.', ['à / est / et', 'a / et / est', 'a / est / et']],
+            ['<i>___ amis ___ venus ___ vélo.</i>', 'Ses / sont / à', '<i>les siens</i> ; <i>étaient venus</i> ; préposition.', ['Ses / sont / à', 'Ces / son / a', 'Ses / son / à'], 'homo-son'],
+            ['<i>___ a vu ___ chevaux au galop.</i>', 'On / ces', '<i>Il a vu</i> ; <i>ces chevaux-là</i>.', ['Ont / ses', 'On / ces', 'Ont / ces'], 'homo-on']
+          ] }
+      ],
+      d3: [
+        { kind: 'choice', titre: 'Corriger la phrase', consigne: 'Une seule phrase est sans erreur. Laquelle ?', err: 'homo-a',
+          items: [
+            ['Quelle phrase est juste ?', 'Il a un vélo à pédales.', '<i>avait un vélo</i> ; <i>à pédales</i> : préposition.', ['Il à un vélo à pédales.', 'Il a un vélo a pédales.', 'Il a un vélo à pédales.']],
+            ['Quelle phrase est juste ?', 'On sait qu’ils ont raison.', '<i>il sait</i> ; <i>ils avaient raison</i>.', ['Ont sait qu’ils on raison.', 'On sait qu’ils ont raison.', 'On sait qu’ils on raison.'], 'homo-on'],
+            ['Quelle phrase est juste ?', 'Ses frères sont grands et forts.', '<i>les siens</i> ; <i>étaient grands</i> ; <i>et puis</i>.', ['Ses frères sont grands et forts.', 'Ces frères son grands est forts.', 'Ses frères son grands et forts.'], 'homo-son'],
+            ['Quelle phrase est juste ?', 'Ces fleurs sont à ma mère.', '<i>ces fleurs-là</i> ; <i>étaient à ma mère</i>.', ['Ses fleurs son à ma mère.', 'Ces fleurs sont a ma mère.', 'Ces fleurs sont à ma mère.'], 'homo-ces']
+          ] },
+        { kind: 'trier', titre: 'Trier selon la nature', consigne: 'Range chaque mot en gras selon ce qu’il est.', cols: ['verbe (avoir, être)', 'mot invariable (préposition, conjonction)', 'déterminant ou pronom'], err: 'homo-a',
+          items: [
+            { c: [['<i>Il <b>a</b> faim.</i>', 0], ['<i>Il va <b>à</b> l’école.</i>', 1], ['<i>Elle <b>est</b> là.</i>', 0], ['<i>Toi <b>et</b> moi.</i>', 1], ['<i><b>On</b> arrive.</i>', 2], ['<i>Ils <b>ont</b> fini.</i>', 0], ['<i><b>Son</b> chien aboie.</i>', 2]], x: 'Les verbes se remplacent par l’imparfait ; les mots invariables ne changent jamais ; <i>son</i> est déterminant, <i>on</i> pronom.' }
+          ] }
+      ]
+    },
+    '6-H2': {
+      c2: [
+        { kind: 'essai', titre: '-er ou -é ?', consigne: 'Remplace par <i>vendre</i> ou <i>vendu</i> : tu sauras s’il faut l’infinitif ou le participe passé.', err: 'fin-e', essai: ['vendre', 'vendu'],
+          items: [
+            { p: 'Je vais ___ mes devoirs.', o: ['terminer', 'terminé'], r: 'terminer', x: '<i>Je vais vendre</i> : infinitif en <i>-er</i>.' },
+            { p: 'Il a ___ la fenêtre.', o: ['fermer', 'fermé'], r: 'fermé', x: '<i>Il a vendu</i> : participe passé en <i>-é</i>.' },
+            { p: 'Il faut ___ les plantes.', o: ['arroser', 'arrosé'], r: 'arroser', x: '<i>Il faut vendre</i> : infinitif.' },
+            { p: 'Le gâteau est ___.', o: ['bruler', 'brulé'], r: 'brulé', x: '<i>Le gâteau est vendu</i> : participe passé.' },
+            { p: 'Nous sommes partis sans ___.', o: ['manger', 'mangé'], r: 'manger', x: 'Après la préposition <i>sans</i> : infinitif (<i>sans vendre</i>).' }
+          ] },
+        { kind: 'choice', titre: '-é, -er, -ez ou -ait ?', consigne: 'Pense au sujet et au temps.', err: 'fin-e',
+          items: [
+            ['<i>Vous ___ trop tard.</i> (arriver)', 'arrivez', 'Avec <i>vous</i> : <i>-ez</i>.', ['arrivé', 'arriver', 'arrivez']],
+            ['<i>Autrefois, il ___ à pied.</i> (marcher)', 'marchait', 'Imparfait : <i>-ait</i>.', ['marchait', 'marché', 'marcher']],
+            ['<i>J’ai ___ ma chambre.</i> (ranger)', 'rangé', 'Après <i>avoir</i> : participe passé.', ['ranger', 'rangé', 'rangez']],
+            ['<i>Elle veut ___ .</i> (danser)', 'danser', 'Après <i>veut</i> : infinitif.', ['dansé', 'danser', 'dansait']]
+          ] }
+      ],
+      c3: [
+        { kind: 'choice', titre: 'Nom ou verbe ?', consigne: 'Le nom suit un déterminant ; le verbe suit un sujet.', err: 'nom-verbe',
+          items: [
+            ['<i>Mon ___ sonne à sept heures.</i>', 'réveil', 'Après le déterminant <i>mon</i> : le nom <i>réveil</i>.', ['réveil', 'réveille']],
+            ['<i>Ma mère me ___ à sept heures.</i>', 'réveille', 'Sujet <i>ma mère</i> : le verbe <i>réveille</i>.', ['réveil', 'réveille']],
+            ['<i>Il ___ dans un garage.</i>', 'travaille', 'Après le sujet <i>il</i> : verbe.', ['travail', 'travaille']],
+            ['<i>Ce ___ est difficile.</i>', 'travail', 'Après <i>ce</i> : nom.', ['travail', 'travaille']],
+            ['<i>Je ___ un oiseau.</i>', 'dessine', 'Après <i>je</i> : verbe.', ['dessin', 'dessine']]
+          ] },
+        { kind: 'essai', titre: 'Infinitif ou participe ?', consigne: 'Remplace par <i>vendre</i> ou <i>vendu</i>.', err: 'fin-e', essai: ['vendre', 'vendu'],
+          items: [
+            { p: 'Les élèves ont ___ la cour.', o: ['nettoyer', 'nettoyé'], r: 'nettoyé', x: '<i>ont vendu</i> : participe passé.' },
+            { p: 'Tu dois ___ ton frère.', o: ['appeler', 'appelé'], r: 'appeler', x: '<i>Tu dois vendre</i> : infinitif.' },
+            { p: 'Elle aime ___ le soir.', o: ['nager', 'nagé'], r: 'nager', x: '<i>Elle aime vendre</i> : infinitif.' },
+            { p: 'Nous avons ___ un film.', o: ['regarder', 'regardé'], r: 'regardé', x: '<i>Nous avons vendu</i> : participe passé.' }
+          ] }
+      ],
+      d2: [
+        { kind: 'input', titre: 'Écrire la terminaison', consigne: 'Écris la fin du verbe : <i>-er, -é, -ée, -és, -ées, -ez</i> ou <i>-ait</i>.', err: 'fin-e',
+          items: [
+            ['<i>Mes cousines sont arriv___.</i>', 'ées', 'Avec <i>être</i> : accord féminin pluriel.', 'pp-etre'],
+            ['<i>Il faut cherch___ la clé.</i>', 'er', '<i>Il faut vendre</i> : infinitif.'],
+            ['<i>Vous chant___ très bien.</i>', 'ez', 'Avec <i>vous</i> : <i>-ez</i>.'],
+            ['<i>Avant, il jou___ au foot.</i>', 'ait', 'Imparfait.'],
+            ['<i>Nous avons gagn___.</i>', 'é', 'Avec <i>avoir</i> : participe passé non accordé.']
+          ] },
+        { kind: 'choice', titre: 'Phrase sans erreur', consigne: 'Choisis la phrase juste.', err: 'fin-e',
+          items: [
+            ['Quelle phrase est juste ?', 'Il a oublié de fermer la porte.', '<i>a vendu</i> → <i>oublié</i> ; <i>de vendre</i> → <i>fermer</i>.', ['Il a oublier de fermé la porte.', 'Il a oublié de fermer la porte.', 'Il a oublié de fermé la porte.']],
+            ['Quelle phrase est juste ?', 'Vous allez chanter.', '<i>Vous allez</i> (verbe aller) puis l’infinitif.', ['Vous allé chanter.', 'Vous allez chanté.', 'Vous allez chanter.']],
+            ['Quelle phrase est juste ?', 'Le conseil se réunit demain.', '<i>le conseil</i> : nom après un déterminant.', ['Le conseil se réunit demain.', 'Le conseille se réunit demain.'], 'nom-verbe'],
+            ['Quelle phrase est juste ?', 'Je te conseille de lire.', 'Après <i>je te</i> : verbe <i>conseille</i>.', ['Je te conseil de lire.', 'Je te conseille de lire.'], 'nom-verbe']
+          ] }
+      ],
+      d3: [
+        { kind: 'trier', titre: 'Trier les formes en [e]', consigne: 'Range chaque forme en gras selon ce qu’elle est.', cols: ['infinitif (-er)', 'participe passé (-é)', 'présent avec vous (-ez)'], err: 'fin-e',
+          items: [
+            { c: [['<i>sans <b>bouger</b></i>', 0], ['<i>j’ai <b>bougé</b></i>', 1], ['<i>vous <b>bougez</b></i>', 2], ['<i>pour <b>jouer</b></i>', 0], ['<i>il est <b>tombé</b></i>', 1], ['<i>vous <b>tombez</b></i>', 2]], x: 'Après une préposition : infinitif ; après <i>avoir</i> ou <i>être</i> : participe ; avec <i>vous</i> : <i>-ez</i>.' }
+          ] },
+        { kind: 'input', titre: 'Nom ou verbe : écrire le mot', consigne: 'Écris le mot qui manque : <i>appel / appelle, accueil / accueille, travail / travaille, conseil / conseille</i>.', err: 'nom-verbe',
+          items: [
+            ['<i>Le professeur fait l’___.</i>', 'appel', 'Après le déterminant <i>l’</i> : nom.'],
+            ['<i>Ma grand-mère nous ___ toujours avec le sourire.</i>', 'accueille', 'Après le sujet : verbe.'],
+            ['<i>Ce ___ m’a beaucoup aidé.</i>', 'conseil', 'Après <i>ce</i> : nom.'],
+            ['<i>Mon frère ___ le samedi.</i>', 'travaille', 'Après le sujet : verbe.']
+          ] }
+      ]
+    },
+    '6-L1': {
+      c2: [
+        { kind: 'choice', titre: 'Simple, dérivé ou composé ?', consigne: 'Un mot dérivé a un préfixe ou un suffixe ; un mot composé réunit plusieurs mots.', err: 'formation',
+          items: [
+            ['<i>chaise</i>', 'mot simple', 'Il ne se décompose pas.', ['mot simple', 'mot dérivé', 'mot composé']],
+            ['<i>imprudent</i>', 'mot dérivé', 'Préfixe <i>im-</i> + <i>prudent</i>.', ['mot simple', 'mot dérivé', 'mot composé']],
+            ['<i>arc-en-ciel</i>', 'mot composé', 'Trois mots réunis.', ['mot simple', 'mot dérivé', 'mot composé']],
+            ['<i>lavage</i>', 'mot dérivé', 'Radical <i>lav-</i> + suffixe <i>-age</i>.', ['mot composé', 'mot simple', 'mot dérivé']],
+            ['<i>chou-fleur</i>', 'mot composé', 'Deux noms réunis par un trait d’union.', ['mot dérivé', 'mot composé', 'mot simple']]
+          ] },
+        { kind: 'choice', titre: 'Le sens du préfixe', consigne: 'Choisis le sens du préfixe.', err: 'formation',
+          items: [
+            ['<i><b>re</b>lire, <b>re</b>faire</i>', 'de nouveau', '<i>relire</i> = lire de nouveau.', ['de nouveau', 'le contraire', 'avant']],
+            ['<i><b>dé</b>monter, <b>dé</b>coller</i>', 'le contraire', '<i>démonter</i> = le contraire de monter.', ['avant', 'le contraire', 'de nouveau']],
+            ['<i><b>pré</b>voir, <b>pré</b>histoire</i>', 'avant', '<i>prévoir</i> = voir avant.', ['avant', 'de nouveau', 'le contraire']],
+            ['<i><b>in</b>connu, <b>im</b>possible</i>', 'le contraire', '<i>inconnu</i> = pas connu.', ['de nouveau', 'avant', 'le contraire']]
+          ] }
+      ],
+      c3: [
+        { kind: 'choice', titre: 'Le sens du suffixe', consigne: 'Choisis le sens du suffixe.', err: 'formation',
+          items: [
+            ['<i>fleur<b>iste</b>, dent<b>iste</b></i>', 'un métier', 'La personne qui travaille avec les fleurs, les dents.', ['un métier', 'une action', 'une possibilité']],
+            ['<i>lav<b>able</b>, mange<b>able</b></i>', 'une possibilité', '<i>lavable</i> = qu’on peut laver.', ['un métier', 'une possibilité', 'une action']],
+            ['<i>atterriss<b>age</b>, nett<b>oyage</b></i>', 'une action', 'L’action d’atterrir, de nettoyer.', ['une action', 'un métier', 'une possibilité']],
+            ['<i>pomm<b>ier</b>, ceris<b>ier</b></i>', 'un arbre', '<i>-ier</i> peut aussi désigner l’arbre qui porte le fruit.', ['un métier', 'un arbre', 'une action']],
+            ['<i>gliss<b>ement</b>, lanc<b>ement</b></i>', 'une action', '<i>-ment</i> forme des noms d’action.', ['une possibilité', 'une action', 'un arbre']]
+          ] },
+        { kind: 'choice', titre: 'Les racines grecques et latines', consigne: 'Choisis le sens de la racine en gras.', err: 'etymologie',
+          items: [
+            ['<i><b>géo</b>graphie</i>', 'terre', '<i>géo</i> = terre.', ['eau', 'terre', 'vie']],
+            ['<i><b>bio</b>logie</i>', 'vie', '<i>bio</i> = vie.', ['vie', 'voix', 'écrire']],
+            ['<i>télé<b>phone</b></i>', 'voix, son', '<i>phone</i> = voix, son.', ['terre', 'eau', 'voix, son']],
+            ['<i><b>aqua</b>rium</i>', 'eau', '<i>aqua</i> = eau (latin).', ['eau', 'vie', 'terre']]
+          ] }
+      ],
+      d2: [
+        { kind: 'input', titre: 'Former un mot dérivé', consigne: 'Écris le mot dérivé demandé.', err: 'formation',
+          items: [
+            ['<i>Le contraire de <b>poli</b> : ___</i>', 'impoli', 'Préfixe <i>im-</i> devant <i>p</i>.'],
+            ['<i>Celui qui fait le pain : le ___</i>', 'boulanger', 'Suffixe <i>-er</i> de métier.'],
+            ['<i>Qu’on peut boire : ___</i>', 'buvable', 'Suffixe <i>-able</i> : possibilité.'],
+            ['<i>Faire de nouveau : ___</i>', 'refaire', 'Préfixe <i>re-</i>.'],
+            ['<i>L’action de démarrer : le ___</i>', 'démarrage', 'Suffixe <i>-age</i>.']
+          ] },
+        { kind: 'etiqueter', titre: 'Découper le mot', consigne: 'Glisse une étiquette sur chaque morceau du mot.', labels: ['préfixe', 'radical', 'suffixe'], err: 'formation',
+          items: [
+            { g: ['re', 'mont', 'age'], l: ['préfixe', 'radical', 'suffixe'], x: '<i>remontage</i> : <i>re-</i> + <i>mont</i> + <i>-age</i>.' },
+            { g: ['in', 'croy', 'able'], l: ['préfixe', 'radical', 'suffixe'], x: '<i>incroyable</i> : qu’on ne peut pas croire.' },
+            { g: ['dé', 'color', 'ation'], l: ['préfixe', 'radical', 'suffixe'], x: '<i>décoloration</i> : l’action d’enlever la couleur.' }
+          ] }
+      ],
+      d3: [
+        { kind: 'trier', titre: 'Trier les mots', consigne: 'Range chaque mot selon sa formation.', cols: ['mot simple', 'mot dérivé', 'mot composé'], err: 'formation',
+          items: [
+            { c: [['table', 0], ['tablette', 1], ['porte-clé', 2], ['soleil', 0], ['ensoleillé', 1], ['tournesol', 2]], x: '<i>tournesol</i> réunit <i>tourne</i> et <i>sol</i> (soleil) : c’est un mot composé soudé.' },
+            { c: [['mer', 0], ['amerrir', 1], ['sous-marin', 2], ['lune', 0], ['alunir', 1], ['clair de lune', 2]], x: '<i>amerrir, alunir</i> : préfixe <i>a-</i> + radical + suffixe.' }
+          ] },
+        { kind: 'choice', titre: 'Le mot qui n’est pas de la famille', consigne: 'Trouve l’intrus : le mot qui n’a pas le même radical.', err: 'formation',
+          items: [
+            ['<i>terre, terrain, enterrer, terrible</i>', 'terrible', '<i>terrible</i> vient de <i>terreur</i>, pas de <i>terre</i>.', ['terrain', 'enterrer', 'terrible']],
+            ['<i>mer, marin, mairie, amerrir</i>', 'mairie', 'La <i>mairie</i> vient de <i>maire</i>, pas de <i>mer</i>.', ['marin', 'mairie', 'amerrir']],
+            ['<i>lait, laitier, laid, allaiter</i>', 'laid', '<i>laid</i> (pas beau) se prononce pareil mais n’a rien à voir avec le lait.', ['laid', 'laitier', 'allaiter']]
+          ] }
+      ]
+    },
+    '6-L2': {
+      c2: [
+        { kind: 'choice', titre: 'Le sens dans la phrase', consigne: 'Un mot polysémique a plusieurs sens : le contexte donne le bon.', err: 'polysemie',
+          items: [
+            ['<i>Il a cassé la <b>glace</b> de la vitrine.</i>', 'une vitre, un miroir', 'Ici, <i>glace</i> désigne le verre.', ['de l’eau gelée', 'une vitre, un miroir', 'un dessert']],
+            ['<i>Je prends une <b>glace</b> à la vanille.</i>', 'un dessert', 'Au goût vanille : un dessert.', ['un dessert', 'un miroir', 'de l’eau gelée']],
+            ['<i>Le <b>bureau</b> du directeur est au premier étage.</i>', 'une pièce', 'Ici, la pièce où l’on travaille.', ['un meuble', 'une pièce']],
+            ['<i>Pose tes livres sur le <b>bureau</b>.</i>', 'un meuble', 'On pose quelque chose dessus : le meuble.', ['une pièce', 'un meuble']],
+            ['<i>La <b>souris</b> de l’ordinateur ne marche plus.</i>', 'un objet', 'Ici, l’objet relié à l’ordinateur.', ['un animal', 'un objet']]
+          ] },
+        { kind: 'choice', titre: 'Sens propre ou sens figuré ?', consigne: 'Le sens propre est le sens premier, concret ; le sens figuré est une image.', err: 'polysemie',
+          items: [
+            ['<i>Ce bébé a la peau <b>douce</b>.</i>', 'sens propre', 'Douce au toucher : sens concret.', ['sens propre', 'sens figuré']],
+            ['<i>Elle a une voix <b>douce</b>.</i>', 'sens figuré', 'Une voix ne se touche pas : image.', ['sens propre', 'sens figuré']],
+            ['<i>Il a un cœur de <b>pierre</b>.</i>', 'sens figuré', 'Son cœur n’est pas en pierre : il est dur, insensible.', ['sens figuré', 'sens propre']],
+            ['<i>Ce mur est en <b>pierre</b>.</i>', 'sens propre', 'Le matériau : sens concret.', ['sens figuré', 'sens propre']]
+          ] }
+      ],
+      c3: [
+        { kind: 'choice', titre: 'Choisir l’homonyme', consigne: 'Des homonymes se prononcent pareil mais n’ont pas le même sens.', err: 'homonymes',
+          items: [
+            ['<i>Le ___ de la commune inaugure la salle.</i>', 'maire', 'La personne élue : <i>maire</i>.', ['mer', 'mère', 'maire']],
+            ['<i>Elle met du ___ dans ses pâtes.</i>', 'sel', 'Pour assaisonner : <i>sel</i>.', ['selle', 'sel', 'celle']],
+            ['<i>Le cavalier ajuste sa ___.</i>', 'selle', 'Le siège du cheval : <i>selle</i>.', ['sel', 'selle', 'celle']],
+            ['<i>J’ai ___ ans.</i>', 'cent', 'Le nombre : <i>cent</i>.', ['sang', 'cent', 'sans']],
+            ['<i>Il boit son café ___ sucre.</i>', 'sans', 'Préposition : <i>sans</i>.', ['sans', 'sang', 'cent']]
+          ] },
+        { kind: 'choice', titre: 'Hyperonyme et hyponymes', consigne: 'L’hyperonyme est le mot général qui englobe les autres.', err: 'hyper',
+          items: [
+            ['<i>pomme, banane, kiwi</i> : l’hyperonyme est…', 'fruit', '<i>fruit</i> englobe les trois.', ['légume', 'fruit', 'dessert']],
+            ['<i>guitare, piano, violon</i> : l’hyperonyme est…', 'instrument de musique', 'Ce sont des instruments.', ['musique', 'instrument de musique', 'objet en bois']],
+            ['<i>moineau, aigle, pigeon</i> : l’hyperonyme est…', 'oiseau', 'Trois oiseaux.', ['animal de ferme', 'oiseau', 'insecte']],
+            ['Quel mot est un hyponyme de <i>vêtement</i> ?', 'pantalon', 'Un pantalon est un vêtement.', ['valise', 'pantalon', 'bijou']]
+          ] }
+      ],
+      d2: [
+        { kind: 'input', titre: 'Écrire l’homonyme', consigne: 'Écris l’homonyme qui convient.', err: 'homonymes',
+          items: [
+            ['<i>Le ___ de terre creuse des galeries.</i>', 'ver', 'L’animal : <i>ver</i> de terre.'],
+            ['<i>Je bois dans un ___.</i>', 'verre', 'Le récipient : <i>verre</i>.'],
+            ['<i>La ___ est haute aujourd’hui : on ne voit plus la plage.</i>', 'mer', 'L’eau salée : <i>mer</i>.'],
+            ['<i>Il habite au bout de la ___.</i>', 'rue', 'La voie : <i>rue</i> (et pas <i>il rue</i>, le cheval qui donne des coups).']
+          ] },
+        { kind: 'trier', titre: 'Trier sens propre et sens figuré', consigne: 'Range chaque expression.', cols: ['sens propre', 'sens figuré'], err: 'polysemie',
+          items: [
+            { c: [['<i>une soupe salée</i>', 0], ['<i>une facture salée</i>', 1], ['<i>un vent glacial</i>', 0], ['<i>un regard glacial</i>', 1], ['<i>une tempête de neige</i>', 0], ['<i>une tempête d’applaudissements</i>', 1]], x: 'Au sens figuré, le mot garde une image : une facture « qui pique », un regard froid.' }
+          ] }
+      ],
+      d3: [
+        { kind: 'choice', titre: 'Un mot, plusieurs sens', consigne: 'Dans quelle phrase le mot en gras a-t-il le sens indiqué ?', err: 'polysemie',
+          items: [
+            ['<i>pièce</i> = une partie d’un logement', 'L’appartement a quatre <b>pièces</b>.', 'Ici, les chambres, le salon… : des parties du logement.', ['Il me rend une <b>pièce</b> de deux euros.', 'L’appartement a quatre <b>pièces</b>.', 'Nous jouons une <b>pièce</b> de théâtre.']],
+            ['<i>carte</i> = un plan pour se repérer', 'Nous suivons la <b>carte</b> pour trouver le village.', 'Pour se repérer : une carte de géographie.', ['Je tire une <b>carte</b> du jeu.', 'Nous suivons la <b>carte</b> pour trouver le village.', 'Le serveur apporte la <b>carte</b>.']],
+            ['<i>feuille</i> = un morceau de papier', 'Écris ton nom sur la <b>feuille</b>.', 'On écrit sur une feuille de papier.', ['Écris ton nom sur la <b>feuille</b>.', 'Les <b>feuilles</b> tombent en automne.']]
+          ] },
+        { kind: 'etiqueter', titre: 'Classer du général au précis', consigne: 'Glisse une étiquette sur chaque mot.', labels: ['hyperonyme', 'hyponyme'], err: 'hyper',
+          items: [
+            { g: ['meuble', 'armoire', 'chaise'], l: ['hyperonyme', 'hyponyme', 'hyponyme'], x: '<i>meuble</i> est le mot général.' },
+            { g: ['tulipe', 'fleur', 'rose'], l: ['hyponyme', 'hyperonyme', 'hyponyme'], x: '<i>fleur</i> englobe <i>tulipe</i> et <i>rose</i>.' },
+            { g: ['sport', 'judo', 'natation', 'football'], l: ['hyperonyme', 'hyponyme', 'hyponyme', 'hyponyme'], x: '<i>sport</i> est le mot général.' }
+          ] }
+      ]
+    },
+    '6-L3': {
+      c2: [
+        { kind: 'choice', titre: 'Le sens de l’expression', consigne: 'Le sens d’une expression vient de l’ensemble, pas de chaque mot.', err: 'expressions',
+          items: [
+            ['<i>Avoir le cœur sur la main</i>', 'être généreux', 'On donne facilement.', ['être généreux', 'être malade', 'être amoureux']],
+            ['<i>Donner sa langue au chat</i>', 'renoncer à trouver', 'On abandonne la devinette.', ['parler beaucoup', 'renoncer à trouver', 'nourrir un animal']],
+            ['<i>Tomber dans les pommes</i>', 's’évanouir', 'Perdre connaissance.', ['s’évanouir', 'faire une chute', 'manger des fruits']],
+            ['<i>Avoir la tête dans les nuages</i>', 'être distrait', 'Penser à autre chose.', ['être très grand', 'être distrait', 'voyager en avion']],
+            ['<i>Avoir les yeux plus gros que le ventre</i>', 'se servir plus qu’on ne peut manger', 'On croit pouvoir tout manger, mais c’est trop.', ['avoir de grands yeux', 'se servir plus qu’on ne peut manger', 'avoir mal au ventre']]
+          ] },
+        { kind: 'choice', titre: 'Le verbe le plus précis', consigne: 'Remplace <i>dire</i> ou <i>faire</i> par un verbe plus précis.', err: 'vocabulaire',
+          items: [
+            ['<i>Il <b>dit</b> très fort : « Au secours ! »</i>', 'crie', 'Dire très fort : <i>crier</i>.', ['murmure', 'crie', 'répond']],
+            ['<i>Elle <b>dit</b> tout bas un secret à son amie.</i>', 'chuchote', 'Dire tout bas : <i>chuchoter</i>.', ['chuchote', 'affirme', 'hurle']],
+            ['<i>Mon père <b>fait</b> une cabane.</i>', 'construit', 'Faire une cabane : <i>construire</i>.', ['construit', 'dessine']],
+            ['<i>Le cuisinier <b>fait</b> un gâteau.</i>', 'prépare', 'Faire un plat : <i>préparer</i>.', ['range', 'prépare']]
+          ] }
+      ],
+      c3: [
+        { kind: 'input', titre: 'Compléter l’expression', consigne: 'Écris le mot qui manque.', err: 'expressions',
+          items: [
+            ['<i>Être rusé comme un ___.</i>', 'renard', 'Le renard est le symbole de la ruse.'],
+            ['<i>Avoir un ___ dans la gorge.</i> (parler d’une voix enrouée)', 'chat', '<i>Avoir un chat dans la gorge</i>.'],
+            ['<i>Être doux comme un ___.</i>', 'agneau', 'L’agneau est le symbole de la douceur.'],
+            ['<i>Se lever avec les ___.</i> (se lever très tôt)', 'poules', 'Les poules se lèvent avec le jour.'],
+            ['<i>Mettre son grain de ___.</i> (donner son avis sans qu’on le demande)', 'sel', '<i>Mettre son grain de sel</i>.']
+          ] },
+        { kind: 'choice', titre: 'L’adjectif le plus fort', consigne: 'Choisis l’adjectif le plus précis et le plus fort.', err: 'vocabulaire',
+          items: [
+            ['<i>Ce film est <b>très bien</b>.</i>', 'passionnant', 'Plus précis que <i>très bien</i>.', ['passionnant', 'normal']],
+            ['<i>Il fait <b>très chaud</b>.</i>', 'étouffant', 'Une chaleur qui étouffe.', ['tiède', 'étouffant']],
+            ['<i>Ce chemin est <b>très étroit</b>.</i>', 'minuscule', 'Encore plus étroit, très petit.', ['minuscule', 'large']],
+            ['<i>Cette histoire fait <b>très peur</b>.</i>', 'terrifiante', 'Qui terrifie : très forte peur.', ['amusante', 'terrifiante']]
+          ] }
+      ],
+      d2: [
+        { kind: 'choice', titre: 'Expression et situation', consigne: 'Choisis l’expression qui convient à la situation.', err: 'expressions',
+          items: [
+            ['Rayan a dépensé tout son argent de poche en une journée.', 'Il a jeté l’argent par les fenêtres.', 'Dépenser sans compter.', ['Il a jeté l’argent par les fenêtres.', 'Il a mis la main à la pâte.', 'Il a pris ses jambes à son cou.']],
+            ['Lina court très vite pour échapper au chien.', 'Elle prend ses jambes à son cou.', 'S’enfuir en courant.', ['Elle a la tête dans les nuages.', 'Elle prend ses jambes à son cou.', 'Elle donne sa langue au chat.']],
+            ['Tout le monde aide à préparer la fête.', 'Tout le monde met la main à la pâte.', 'Participer au travail.', ['Tout le monde tombe dans les pommes.', 'Tout le monde met la main à la pâte.', 'Tout le monde a un chat dans la gorge.']],
+            ['Yasmine n’arrive pas à dormir, elle pense à son contrôle.', 'Elle se fait du souci.', 'S’inquiéter.', ['Elle se fait du souci.', 'Elle a le cœur sur la main.', 'Elle met son grain de sel.']]
+          ] },
+        { kind: 'input', titre: 'Remplacer par un mot précis', consigne: 'Remplace le mot en gras par un mot plus précis de la liste : <i>escalader, rédiger, murmurer, dévorer</i>.', err: 'vocabulaire',
+          items: [
+            ['<i>Le lion <b>mange</b> sa proie.</i> → <i>Le lion ___ sa proie.</i>', 'dévore', 'Manger avec avidité : <i>dévorer</i>.'],
+            ['<i>Il <b>monte</b> la falaise.</i> → <i>Il ___ la falaise.</i>', 'escalade', 'Monter en grimpant : <i>escalader</i>.'],
+            ['<i>J’<b>écris</b> une lettre.</i> → <i>Je ___ une lettre.</i>', 'rédige', 'Écrire un texte : <i>rédiger</i>.'],
+            ['<i>Elle <b>dit</b> doucement son prénom.</i> → <i>Elle ___ son prénom.</i>', 'murmure', 'Dire doucement : <i>murmurer</i>.']
+          ] }
+      ],
+      d3: [
+        { kind: 'trier', titre: 'Trier les expressions', consigne: 'Range chaque expression selon l’image qu’elle utilise.', cols: ['les animaux', 'le corps', 'la nourriture'], err: 'expressions',
+          items: [
+            { c: [['<i>avoir une faim de loup</i>', 0], ['<i>avoir le bras long</i>', 1], ['<i>raconter des salades</i>', 2], ['<i>poser un lapin</i>', 0], ['<i>se mettre le doigt dans l’œil</i>', 1], ['<i>être haut comme trois pommes</i>', 2]], x: 'Beaucoup d’expressions utilisent des images de la vie quotidienne.' }
+          ] },
+        { kind: 'choice', titre: 'Le vrai sens', consigne: 'Choisis le sens de l’expression en gras.', err: 'expressions',
+          items: [
+            ['<i>Tu me <b>racontes des salades</b> !</i>', 'Tu me mens.', 'Raconter des histoires fausses.', ['Tu me fais rire.', 'Tu me mens.', 'Tu parles de cuisine.']],
+            ['<i>Il <b>a le bras long</b>.</i>', 'Il a beaucoup d’influence.', 'Il connait des gens importants.', ['Il est très grand.', 'Il a beaucoup d’influence.', 'Il est fort au basket.']],
+            ['<i>Tu <b>te mets le doigt dans l’œil</b>.</i>', 'Tu te trompes complètement.', 'Se tromper.', ['Tu te fais mal.', 'Tu pleures.', 'Tu te trompes complètement.']],
+            ['<i>Elle est <b>haute comme trois pommes</b>.</i>', 'Elle est toute petite.', 'Une image de la petite taille.', ['Elle est toute petite.', 'Elle aime les fruits.', 'Elle est très grande.']]
+          ] }
+      ]
+    },
+    '6-P5': {
+      c2: [
+        { kind: 'choice', titre: 'Le bon signe à la fin', consigne: 'Point pour dire, point d’interrogation pour demander, point d’exclamation pour s’exclamer ou ordonner.', err: 'ponct-signes',
+          items: [
+            ['<i>Quelle heure est-il ___</i>', '?', 'Une question : point d’interrogation.', ['.', '?', '!']],
+            ['<i>Que c’est beau ___</i>', '!', 'Une exclamation.', ['.', '?', '!']],
+            ['<i>Le train part à huit heures ___</i>', '.', 'Une phrase qui donne une information.', ['.', '?', '!']],
+            ['<i>Assieds-toi ___</i>', '!', 'Un ordre : point d’exclamation (ou point).', ['?', '!']]
+          ] },
+        { kind: 'ponctuer', titre: 'Couper en phrases', consigne: 'Place les points : une idée, une phrase. Après un point, le mot suivant prend une majuscule.', err: 'ponct-phrase',
+          items: [
+            { p: 'Le chat saute sur la table [.] il renverse le lait [.] maman se fâche [.]', x: 'Trois idées, trois phrases.' },
+            { p: 'Nous sommes allés au marché [.] nous avons acheté des fruits [.]', x: 'Deux idées, deux phrases.' },
+            { p: 'Il pleuvait depuis le matin [.] les enfants restaient à la maison [.]', x: 'On coupe au lieu d’enchainer avec <i>et</i>.' }
+          ] }
+      ],
+      c3: [
+        { kind: 'ponctuer', titre: 'Les virgules de l’énumération', consigne: 'Place les virgules entre les éléments. Pas de virgule devant le dernier <i>et</i>.', err: 'ponct-virgule',
+          items: [
+            { p: 'Dans mon sac, il y a un cahier [,] une trousse [,] une règle [] et un livre.', x: 'Une virgule entre chaque élément, sauf devant <i>et</i>.' },
+            { p: 'Au zoo, nous avons vu des lions [,] des girafes [] et des singes.', x: 'Pas de virgule devant <i>et</i>.' },
+            { p: 'Il faut des œufs [,] de la farine [,] du sucre [] et du beurre.', x: 'Énumération des ingrédients.' }
+          ] },
+        { kind: 'choice', titre: 'Bien ponctué ?', consigne: 'Choisis la phrase bien ponctuée.', err: 'ponct-virgule',
+          items: [
+            ['Quelle phrase est bien ponctuée ?', 'J’ai faim, je mange une pomme.', 'Deux propositions qui vont ensemble : une virgule.', ['J’ai faim je mange, une pomme.', 'J’ai faim, je mange une pomme.']],
+            ['Quelle phrase est bien ponctuée ?', 'Est-ce que tu viens ?', 'Une question : point d’interrogation.', ['Est-ce que tu viens.', 'Est-ce que tu viens ?'], 'ponct-signes'],
+            ['Quelle phrase est bien ponctuée ?', 'Le soir, nous lisons.', 'Une virgule après le complément placé en tête.', ['Le soir, nous lisons.', 'Le soir nous, lisons.']],
+            ['Combien de phrases dans <i>Il neige. Les toits sont blancs. On entend les enfants rire.</i> ?', '3', 'Trois points, trois phrases.', ['1', '2', '3'], 'ponct-phrase']
+          ] }
+      ],
+      d2: [
+        { kind: 'ponctuer', titre: 'Ponctuer un petit texte', consigne: 'Choisis le bon signe à chaque place.', signes: [',', '.', '?', '!', ''], err: 'ponct-phrase',
+          items: [
+            { p: 'Tu viens au parc [?] Il fait beau [,/.] on pourra jouer au ballon [.]', x: 'Une question, puis deux propositions qui vont ensemble.' },
+            { p: 'Attention [!] La route est glissante [.]', x: 'Une exclamation, puis une information.' },
+            { p: 'Le matin [,] je bois un chocolat [.] Ensuite [,] je pars à l’école [.]', x: 'Une virgule après le complément placé en tête.' },
+            { p: 'Quel beau dessin [!] Qui l’a fait [?]', x: 'Une exclamation, puis une question.' }
+          ] },
+        { kind: 'choice', titre: 'Corriger les « et… et… »', consigne: 'Choisis la meilleure version.', err: 'ponct-phrase',
+          items: [
+            ['<i>On est allés à la plage et on a nagé et on a mangé des glaces et on est rentrés.</i>', 'On est allés à la plage. On a nagé, puis on a mangé des glaces. Enfin, on est rentrés.', 'On coupe en phrases et on varie les liens.', ['On est allés à la plage. On a nagé, puis on a mangé des glaces. Enfin, on est rentrés.', 'On est allés à la plage, et on a nagé, et on a mangé des glaces, et on est rentrés.']],
+            ['<i>Le chien aboie et le chat s’enfuit et il grimpe à l’arbre.</i>', 'Le chien aboie. Le chat s’enfuit et grimpe à l’arbre.', 'Deux phrases, un seul <i>et</i>.', ['Le chien aboie et. Le chat s’enfuit et il grimpe à l’arbre.', 'Le chien aboie. Le chat s’enfuit et grimpe à l’arbre.']]
+          ] },
+        { kind: 'choice', titre: 'La voix et la ponctuation', consigne: 'Relis à voix haute pour choisir.', err: 'ponct-sens',
+          items: [
+            ['Où fais-tu une grande pause et descends-tu la voix ?', 'au point', 'Au point, la phrase est finie.', ['à la virgule', 'au point']],
+            ['Où fais-tu une petite pause ?', 'à la virgule', 'La virgule marque une petite pause.', ['à la virgule', 'au point']]
+          ] }
+      ],
+      d3: [
+        { kind: 'ponctuer', titre: 'Rétablir la ponctuation', consigne: 'Place les signes. Après un point, le mot suivant prend une majuscule.', signes: [',', '.', '?', '!', ''], err: 'ponct-phrase',
+          items: [
+            { p: 'Le loup frappa à la porte [.] qui est là [?] demanda la chèvre [.]', x: 'Une question au milieu du récit, puis la suite.' },
+            { p: 'Hier [,] Sami a trouvé un chaton [.] il l’a appelé Pompon [.] quel joli nom [!]', x: 'Complément en tête, deux phrases, puis une exclamation.' },
+            { p: 'Nous avons visité Rome [,] Florence [] et Venise [.] c’était magnifique [!/.]', x: 'Énumération, puis une exclamation (ou un point).' },
+            { p: 'Range tes affaires [!/.] nous partons dans cinq minutes [.]', x: 'Un ordre, puis une information.' }
+          ] },
+        { kind: 'choice', titre: 'La virgule change le sens', consigne: 'Lis les deux phrases et réponds.', err: 'ponct-sens',
+          items: [
+            ['<i>Lina, mange !</i> — Qui doit manger ?', 'Lina', 'La virgule montre qu’on parle à Lina.', ['Lina', 'quelqu’un d’autre']],
+            ['<i>Il mange, puis il dort.</i> Combien de propositions ?', '2', 'Deux verbes conjugués séparés par une virgule.', ['1', '2', '3'], 'ponct-virgule'],
+            ['<i>J’achète des pommes, des poires et des prunes.</i> Combien de fruits différents ?', '3', 'Trois éléments dans l’énumération.', ['2', '3', '4'], 'ponct-virgule'],
+            ['Dans quelle phrase parle-t-on à Papi ?', 'On mange, Papi !', 'La virgule sépare Papi : on lui parle.', ['On mange Papi !', 'On mange, Papi !']]
+          ] }
+      ]
+    },
+    '6-G4': {
+      c2: [
+        { kind: 'choice', titre: 'Qui est repris ?', consigne: 'Choisis le nom que reprend le pronom en gras.', err: 'reprise-antecedent',
+          items: [
+            ['<i>Le renard aperçut un corbeau. <b>Il</b> voulait son fromage.</i>', 'le renard', 'C’est le renard qui veut le fromage.', ['le renard', 'un corbeau']],
+            ['<i>La maitresse distribue les cahiers. Les élèves <b>les</b> ouvrent.</i>', 'les cahiers', 'Ce sont les cahiers qu’on ouvre.', ['les élèves', 'les cahiers']],
+            ['<i>Ma grand-mère appelle souvent ma sœur. Elle <b>lui</b> raconte sa journée.</i>', 'ma sœur', 'Elle raconte sa journée à ma sœur.', ['ma grand-mère', 'ma sœur']],
+            ['<i>Les poussins suivent la poule. <b>Elle</b> les protège.</i>', 'la poule', '<i>elle</i> est au féminin singulier.', ['la poule', 'les poussins']]
+          ] },
+        { kind: 'choice', titre: 'Le bon pronom de reprise', consigne: 'Choisis le pronom qui évite la répétition.', err: 'reprise-choix',
+          items: [
+            ['<i>Mes amis sont arrivés. ___ ont apporté des jeux.</i>', 'Ils', 'Masculin pluriel : <i>ils</i>.', ['Il', 'Ils', 'Elles']],
+            ['<i>J’ai une tortue. Je ___ nourris chaque matin.</i>', 'la', 'COD féminin : <i>la</i>.', ['la', 'le', 'lui']]
+          ] }
+      ],
+      c3: [
+        { kind: 'choice', titre: 'Remplacer pour ne pas répéter', consigne: 'Choisis la phrase qui évite la répétition.', err: 'reprise-choix',
+          items: [
+            ['<i>Le chevalier monte sur son cheval. Le chevalier part au galop.</i>', 'Le chevalier monte sur son cheval. Il part au galop.', 'Le pronom <i>il</i> reprend <i>le chevalier</i>.', ['Le chevalier monte sur son cheval. Il part au galop.', 'Le chevalier monte sur son cheval. Elle part au galop.']],
+            ['<i>Ma sœur a un ballon. Ma sœur prête son ballon à Tom.</i>', 'Ma sœur a un ballon. Elle le prête à Tom.', '<i>elle</i> = ma sœur ; <i>le</i> = le ballon.', ['Ma sœur a un ballon. Elle lui prête à Tom.', 'Ma sœur a un ballon. Elle le prête à Tom.']],
+            ['<i>J’écris à mes cousins. J’écris à mes cousins chaque mois.</i>', 'Je leur écris chaque mois.', '<i>leur</i> = à mes cousins.', ['Je les écris chaque mois.', 'Je leur écris chaque mois.']]
+          ] },
+        { kind: 'fleche', titre: 'Tracer la flèche', consigne: 'Touche le nom que reprend le pronom, puis choisis le pronom.', reprise: true, pasAccord: false, err: 'reprise-antecedent',
+          items: [
+            { g: ['La sorcière', 'prépare', 'une potion.', '…', 'la goute.'], pp: 3, cible: 0, o: ['Elle', 'Il'], r: 'Elle', x: 'C’est la sorcière qui goute la potion.' },
+            { g: ['Les enfants', 'regardent', 'le clown.', '…', 'rient', 'beaucoup.'], pp: 3, cible: 0, o: ['Ils', 'Il'], r: 'Ils', x: 'Ce sont les enfants qui rient.' },
+            { g: ['Le vent', 'secoue', 'les arbres.', 'Il', '…', 'plie.'], pp: 4, cible: 2, o: ['les', 'le'], r: 'les', x: 'Le vent plie les arbres : <i>les</i>.' }
+          ] }
+      ],
+      d2: [
+        { kind: 'choice', titre: 'Phrase ambigüe ?', consigne: 'Quand un pronom peut reprendre deux noms, la phrase est ambigüe.', err: 'reprise-ambigu',
+          items: [
+            ['<i>Léa a téléphoné à Inès : elle était malade.</i> Qui était malade ?', 'Impossible de savoir', '<i>elle</i> peut reprendre Léa ou Inès : il faut répéter le prénom.', ['Léa', 'Inès', 'Impossible de savoir']],
+            ['<i>Tom a téléphoné à Inès : il était malade.</i> Qui était malade ?', 'Tom', '<i>il</i> est masculin : il reprend Tom.', ['Tom', 'Inès', 'Impossible de savoir']],
+            ['<i>Le chien a vu le chat : il s’est enfui.</i> Qui s’est enfui ?', 'Impossible de savoir', '<i>il</i> peut reprendre le chien ou le chat.', ['le chien', 'le chat', 'Impossible de savoir']],
+            ['<i>Le chien a vu la souris : elle s’est enfuie.</i> Qui s’est enfui ?', 'la souris', '<i>elle</i> et <i>enfuie</i> sont au féminin.', ['le chien', 'la souris', 'Impossible de savoir']]
+          ] }
+      ],
+      d3: [
+        { kind: 'choice', titre: 'Lever l’ambigüité', consigne: 'Un élève a écrit une phrase ambigüe. Choisis la correction la plus claire.', err: 'reprise-ambigu',
+          items: [
+            ['Un élève a écrit : <i>Nora parle à sa mère. Elle est fatiguée.</i>', 'Nora parle à sa mère. Sa mère est fatiguée.', 'On répète le nom pour être clair.', ['Nora parle à sa mère. Sa mère est fatiguée.', 'Nora parle à sa mère. Elle, elle est fatiguée.']],
+            ['Un élève a écrit : <i>Le roi reçoit le prince. Il lui donne une épée.</i>', 'Le roi reçoit le prince et lui donne une épée.', 'Avec un seul sujet (<i>le roi</i>), il n’y a plus de doute.', ['Le roi reçoit le prince. Il lui donne une épée.', 'Le roi reçoit le prince et lui donne une épée.']],
+            ['Un élève a écrit : <i>Paul et Hugo jouent. Il gagne.</i>', 'Paul et Hugo jouent. Hugo gagne.', 'On nomme celui qui gagne.', ['Paul et Hugo jouent. Ils gagne.', 'Paul et Hugo jouent. Hugo gagne.']],
+            ['Un élève a écrit : <i>Sofia rend son livre à Maya. Elle est contente.</i>', 'Sofia rend son livre à Maya, qui est contente.', 'La relative avec <i>qui</i> se rapporte au nom juste avant : Maya.', ['Sofia rend son livre à Maya, qui est contente.', 'Sofia rend son livre à Maya. Elle est contente.']]
+          ] }
+      ]
+    }
+  } };
+  /* La bonne réponse des QCM est placée à une position qui varie d'une question à l'autre (toujours la même pour une question donnée),
+     sauf quand l'ordre des options a un sens (nombres, signes de ponctuation). */
+  const ordonne = o => o.every(v => /^(\d+|[.,;:!?…])$/.test(v));
+  const h = s => { let n = 0; for (const c of String(s)) n = (n * 31 + c.charCodeAt(0)) % 9973; return n; };
+  Object.values(P).forEach(etapes => Object.values(etapes).forEach(series => Object.values(series).forEach(L => L.forEach(e => {
+    if (e.kind !== 'choice') return;
+    e.items.forEach(x => { const o = x[3]; if (!o || ordonne(o) || o.indexOf(x[1]) < 0) return;
+      const sans = o.filter(v => v !== x[1]), p = h(x[0]) % o.length; sans.splice(p, 0, x[1]); x[3] = sans; });
+  }))));
+  Object.keys(P).forEach(pid => { A[pid] = A[pid] || {}; Object.keys(P[pid]).forEach(id => { A[pid][id] = Object.assign(A[pid][id] || {}, P[pid][id]); }); });
+})();
+
+;
 /* Généré par cartes_ceintures.py à partir des cartes des flashcards : ne pas modifier à la main. */
 window.CARTES_FC = {"homophones:a-a":[["Mon petit frère <b>……</b> perdu sa dent de lait.","a",["a","à"],"<p><b>a</b> ⇔ <b>avait</b> : <i>Mon petit frère avait perdu…</i></p><p><b>a</b> est le verbe <b>avoir</b> : pas d’accent.</p>"],["Nous partons en vacances <b>……</b> la montagne.","à",["a","à"],"<p><b>à</b> ⇔ <b>avait</b> : impossible ! <i>Nous partons avait la montagne</i> ne veut rien dire.</p><p><b>à</b> est une <b>préposition</b> : il prend un accent.</p>"],["Lina <b>……</b> un chat qui dort toute la journée.","a",["à","a"],"<p><b>a</b> ⇔ <b>avait</b> : <i>Lina avait un chat…</i></p><p><b>a</b> est le verbe <b>avoir</b> : pas d’accent.</p>"],["Après l’école, je vais <b>……</b> la piscine.","à",["a","à"],"<p><b>à</b> ⇔ <b>avait</b> : impossible ! <i>Je vais avait la piscine</i> ne veut rien dire.</p><p><b>à</b> est une <b>préposition</b> : il prend un accent.</p>"],["Mon cousin <b>……</b> appris à nager cet été.","a",["à","a"],"<p><b>a</b> ⇔ <b>avait</b> : <i>Mon cousin avait appris…</i></p><p><b>a</b> est le verbe <b>avoir</b> : pas d’accent.</p>"],["Il commence <b>……</b> pleuvoir sur la ville.","à",["a","à"],"<p><b>à</b> ⇔ <b>avait</b> : impossible ! <i>Il commence avait pleuvoir</i> ne veut rien dire.</p><p><b>à</b> est une <b>préposition</b> : il prend un accent.</p>"]],"homophones:et-est":[["Le ciel <b>……</b> gris ce matin.","est",["et","est"],"<p><b>est</b> ⇔ <b>était</b> : <i>Le ciel était gris…</i></p><p><b>est</b> est le verbe <b>être</b>.</p>"],["J’ai acheté du pain <b>……</b> des croissants.","et",["est","et"],"<p><b>et</b> ⇔ <b>et puis</b> : <i>du pain et puis des croissants</i></p><p><b>et</b> est une <b>conjonction de coordination</b> : il relie deux mots ou deux groupes.</p>"],["Ma sœur <b>……</b> partie tôt ce matin.","est",["est","et"],"<p><b>est</b> ⇔ <b>était</b> : <i>Ma sœur était partie…</i></p><p><b>est</b> est le verbe <b>être</b>.</p>"],["Il ouvre la porte <b>……</b> il sort dans le jardin.","et",["et","est"],"<p><b>et</b> ⇔ <b>et puis</b> : <i>Il ouvre la porte et puis il sort…</i></p><p><b>et</b> est une <b>conjonction de coordination</b> : il relie deux mots ou deux groupes.</p>"],["Le gâteau qui <b>……</b> dans le four sent très bon.","est",["et","est"],"<p><b>est</b> ⇔ <b>était</b> : <i>Le gâteau qui était dans le four…</i></p><p><b>est</b> est le verbe <b>être</b>.</p>"]],"homophones:sa-ca":[["Chloé a oublié <b>……</b> trousse à la maison.","sa",["sa","ça"],"<p><b>sa</b> ⇔ <b>ma / ta</b> : <i>Chloé a oublié ma trousse…</i></p><p><b>sa</b> est un <b>déterminant possessif</b> : il est suivi d’un nom.</p>"],["<b>……</b> ne fait rien, on recommencera !","Ça",["Sa","Ça"],"<p><b>Ça</b> ⇔ <b>Cela</b> : <i>Cela ne fait rien…</i></p><p><b>ça</b> est un <b>pronom démonstratif</b> (abréviation de <i>cela</i>).</p>"],["Tu aimes <b>……</b> ? C’est de la soupe de potiron.","ça",["ça","sa"],"<p><b>ça</b> ⇔ <b>cela</b> : <i>Tu aimes cela ?</i></p><p><b>ça</b> est un <b>pronom démonstratif</b> (abréviation de <i>cela</i>).</p>"],["Le chat lèche <b>……</b> patte avec soin.","sa",["ça","sa"],"<p><b>sa</b> ⇔ <b>ma / ta</b> : <i>Le chat lèche ma patte…</i></p><p><b>sa</b> est un <b>déterminant possessif</b> : il est suivi d’un nom.</p>"],["Regarde <b>……</b> ! Un arc-en-ciel !","ça",["sa","ça"],"<p><b>ça</b> ⇔ <b>cela</b> : <i>Regarde cela !</i></p><p><b>ça</b> est un <b>pronom démonstratif</b> (abréviation de <i>cela</i>).</p>"]],"homophones:son-sont":[["Paul range <b>……</b> vélo dans le garage.","son",["son","sont"],"<p><b>son</b> ⇔ <b>mon / ton</b> : <i>Paul range mon vélo…</i></p><p><b>son</b> est un <b>déterminant possessif</b> : il est suivi d’un nom.</p>"],["Les élèves <b>……</b> sortis en récréation.","sont",["son","sont"],"<p><b>sont</b> ⇔ <b>étaient</b> : <i>Les élèves étaient sortis…</i></p><p><b>sont</b> est le verbe <b>être</b> au présent (3<sup>e</sup> personne du pluriel).</p>"],["Mes parents <b>……</b> fiers de moi.","sont",["sont","son"],"<p><b>sont</b> ⇔ <b>étaient</b> : <i>Mes parents étaient fiers de moi.</i></p><p><b>sont</b> est le verbe <b>être</b> au présent (3<sup>e</sup> personne du pluriel).</p>"],["Le chien attend <b>……</b> maitre devant l’école.","son",["sont","son"],"<p><b>son</b> ⇔ <b>mon / ton</b> : <i>Le chien attend mon maitre…</i></p><p><b>son</b> est un <b>déterminant possessif</b> : il est suivi d’un nom.</p>"],["Les fraises qui <b>……</b> dans le panier viennent du jardin.","sont",["son","sont"],"<p><b>sont</b> ⇔ <b>étaient</b> : <i>Les fraises qui étaient dans le panier…</i></p><p><b>sont</b> est le verbe <b>être</b> au présent (3<sup>e</sup> personne du pluriel).</p>"]],"homophones:ses-ces":[["Max a prêté <b>……</b> feutres à sa voisine.","ses",["ses","ces"],"<p><b>ses</b> ⇔ <b>son</b> : <i>Max a prêté son feutre…</i></p><p><b>ses</b> est un <b>déterminant possessif</b> : les choses lui appartiennent.</p>"],["Regarde <b>……</b> nuages noirs : l’orage arrive !","ces",["ses","ces"],"<p><b>ces</b> ⇔ <b>ces …-ci / -là</b> : <i>Regarde ces nuages-là !</i></p><p><b>ces</b> est un <b>déterminant démonstratif</b> : on montre.</p>"],["Ma grand-mère arrose <b>……</b> rosiers chaque soir.","ses",["ces","ses"],"<p><b>ses</b> ⇔ <b>son</b> : <i>Ma grand-mère arrose son rosier…</i></p><p><b>ses</b> est un <b>déterminant possessif</b> : les choses lui appartiennent.</p>"],["Tu vois <b>……</b> oiseaux sur le fil ?","ces",["ces","ses"],"<p><b>ces</b> ⇔ <b>ces …-ci / -là</b> : <i>Tu vois ces oiseaux-là ?</i></p><p><b>ces</b> est un <b>déterminant démonstratif</b> : on montre.</p>"],["Léo a oublié <b>……</b> affaires de sport chez lui.","ses",["ces","ses"],"<p><b>ses</b> ⇔ <b>son</b> : <i>Léo a oublié son affaire de sport…</i></p><p><b>ses</b> est un <b>déterminant possessif</b> : les choses lui appartiennent.</p>"]],"homophones:cest-sest-sait":[["<b>……</b> un sport que j’adore.","C’est",["C’est","S’est"],"<p><b>C’est</b> ⇔ <b>Cela est</b> : <i>Cela est un sport…</i></p><p><b>c’</b> = <b>cela</b> : c’est un <b>pronom démonstratif</b>.</p>"],["Hugo <b>……</b> assis au premier rang.","s’est",["c’est","s’est"],"<p><b>s’est</b> ⇔ <b>je me suis</b> : <i>Je me suis assis…</i></p><p><b>s’est</b> : c’est un <b>verbe pronominal</b> (se + verbe).</p>"],["Elle <b>……</b> nager depuis l’âge de cinq ans.","sait",["sait","c’est"],"<p><b>sait</b> ⇔ <b>savait</b> : <i>Elle savait nager…</i></p><p><b>sait</b> vient du verbe <b>savoir</b>.</p>"],["<b>……</b> mon meilleur ami qui m’a aidé.","C’est",["S’est","C’est"],"<p><b>C’est</b> ⇔ <b>Cela est</b> : <i>Cela est mon meilleur ami…</i></p><p><b>c’</b> = <b>cela</b> : c’est un <b>pronom démonstratif</b>.</p>"],["Le chat <b>……</b> caché sous le lit.","s’est",["sait","s’est"],"<p><b>s’est</b> ⇔ <b>je me suis</b> : <i>Je me suis caché…</i></p><p><b>s’est</b> : c’est un <b>verbe pronominal</b> (se + verbe).</p>"],["Mon frère <b>……</b> déjà lire l’heure.","sait",["s’est","sait"],"<p><b>sait</b> ⇔ <b>savait</b> : <i>Mon frère savait déjà lire l’heure.</i></p><p><b>sait</b> vient du verbe <b>savoir</b>.</p>"],["Inès <b>……</b> trompée de chemin.","s’est",["s’est","c’est"],"<p><b>s’est</b> ⇔ <b>je me suis</b> : <i>Je me suis trompé·e…</i></p><p><b>s’est</b> : c’est un <b>verbe pronominal</b> (se + verbe).</p>"]],"homophones:e-er":[["Elle sait dessin<b>……</b> des chevaux.","er",["é","er"],"<p><b>-er</b> ⇔ <b>prendre</b> : <i>Elle sait prendre…</i></p><p>Après un verbe conjugué, on met <b>l’infinitif en -er</b>.</p>"],["Nous avons mang<b>……</b> une glace au chocolat.","é",["er","é"],"<p><b>-é</b> ⇔ <b>pris</b> : <i>Nous avons pris une glace…</i></p><p>C’est un <b>participe passé</b> après l’auxiliaire <b>avoir</b>.</p>"],["Il faut ferm<b>……</b> la fenêtre.","er",["er","é"],"<p><b>-er</b> ⇔ <b>prendre</b> : <i>Il faut prendre…</i></p><p>Après un verbe conjugué, on met <b>l’infinitif en -er</b>.</p>"],["Tu as oubli<b>……</b> ton cahier.","é",["é","er"],"<p><b>-é</b> ⇔ <b>pris</b> : <i>Tu as pris ton cahier.</i></p><p>C’est un <b>participe passé</b> après l’auxiliaire <b>avoir</b>.</p>"],["Les enfants vont jou<b>……</b> dans la cour.","er",["é","er"],"<p><b>-er</b> ⇔ <b>prendre</b> : <i>Les enfants vont prendre…</i></p><p>Après un verbe conjugué, on met <b>l’infinitif en -er</b>.</p>"]],"homophones:e-es-ee-ees":[["Les invités sont arriv<b>……</b> en retard.","és",["é","és"],"<p><b>-és</b> ⇔ <b>pris</b> : <i>Les invités sont pris…</i></p><p>Avec <b>être</b>, on accorde avec le sujet (masculin pluriel).</p>"],["Ma tante est rest<b>……</b> chez nous tout l’été.","ée",["ée","é"],"<p><b>-ée</b> ⇔ <b>prise</b> : <i>Ma tante est prise…</i></p><p>Avec <b>être</b>, on accorde avec le sujet (féminin singulier).</p>"],["Les feuilles mouill<b>……</b> collent au trottoir.","ées",["és","ées"],"<p><b>-ées</b> ⇔ <b>prises</b> : <i>Les feuilles prises…</i></p><p>Sans auxiliaire, on accorde avec le nom (féminin pluriel).</p>"],["Mes parents, enchant<b>……</b>, applaudissent le spectacle.","és",["é","és"],"<p><b>-és</b> ⇔ <b>pris</b> : <i>Mes parents, pris, …</i></p><p>Sans auxiliaire, on accorde avec le nom (masculin pluriel).</p>"],["Les filles ont tout rang<b>……</b> avant de partir.","é",["ées","é"],"<p><b>-é</b> ⇔ <b>pris</b> : <i>Les filles ont tout pris…</i></p><p>Avec <b>avoir</b>, pas d’accord du participe passé avec le sujet.</p>"],["La fusée s’est approch<b>……</b> de la Lune.","ée",["é","ée"],"<p><b>-ée</b> ⇔ <b>prise</b> : <i>La fusée s’est prise…</i></p><p>Avec <b>être</b>, on accorde avec le sujet (féminin singulier).</p>"],["Les vacances sont enfin arriv<b>……</b> !","ées",["ées","és"],"<p><b>-ées</b> ⇔ <b>prises</b> : <i>Les vacances sont enfin prises !</i></p><p>Avec <b>être</b>, on accorde avec le sujet (féminin pluriel).</p>"],["Une porte ferm<b>……</b> à clé bloque le passage.","ée",["ée","é"],"<p><b>-ée</b> ⇔ <b>prise</b> : <i>Une porte prise…</i></p><p>Sans auxiliaire, on accorde avec le nom (féminin singulier).</p>"],["Les élèves ont termin<b>……</b> leurs exercices.","é",["és","é"],"<p><b>-é</b> ⇔ <b>pris</b> : <i>Les élèves ont pris leurs exercices.</i></p><p>Avec <b>avoir</b>, pas d’accord du participe passé avec le sujet.</p>"]],"homophones:ez-er":[["Vous chant<b>……</b> très bien.","ez",["er","ez"],"<p><b>-ez</b> ⇔ <b>prenez</b> : <i>Vous prenez…</i></p><p>Avec le sujet <b>vous</b>, le verbe conjugué se termine par <b>-⁠ez</b>.</p>"],["Vous allez rang<b>……</b> vos affaires.","er",["ez","er"],"<p><b>-er</b> ⇔ <b>prendre</b> : <i>Vous allez prendre vos affaires.</i></p><p>Après un verbe conjugué, on met <b>l’infinitif en -er</b>.</p>"],["Vous devez écout<b>……</b> les consignes.","er",["ez","er"],"<p><b>-er</b> ⇔ <b>prendre</b> : <i>Vous devez prendre les consignes.</i></p><p>Après un verbe conjugué, on met <b>l’infinitif en -er</b>. Le sujet <i>vous</i> commande <i>devez</i>, pas le verbe qui suit.</p>"],["Ferm<b>……</b> la porte, s’il vous plait.","ez",["er","ez"],"<p><b>-ez</b> ⇔ <b>prenez</b> : <i>Prenez la porte…</i></p><p>C’est l’<b>impératif présent</b> (2<sup>e</sup> personne du pluriel) : on parle à <i>vous</i>, même si le sujet n’est pas écrit.</p>"]],"homophones:etait-etaient-ete":[["Les enfants <b>……</b> fatigués après la course.","étaient",["était","étaient"],"<p><b>étaient</b> ⇔ <b>sont</b> : <i>Les enfants sont fatigués…</i></p><p><b>étaient</b> est le verbe <b>être</b> à l’<b>imparfait</b> (3<sup>e</sup> personne du pluriel) : le sujet <i>les enfants</i> est au pluriel, donc <b>-⁠aient</b>.</p>"],["Mon frère <b>……</b> en retard ce matin.","était",["été","était"],"<p><b>était</b> ⇔ <b>est</b> : <i>Mon frère est en retard ce matin.</i></p><p><b>était</b> est le verbe <b>être</b> à l’<b>imparfait</b> (3<sup>e</sup> personne du singulier) : le sujet <i>mon frère</i> est au singulier, donc <b>-⁠ait</b>.</p>"],["Ma grand-mère a <b>……</b> infirmière.","été",["était","été"],"<p><b>été</b> ⇔ <b>pris</b> : <i>Ma grand-mère a pris…</i></p><p><b>été</b> est le <b>participe passé</b> du verbe <b>être</b>, après l’auxiliaire <b>avoir</b> : impossible d’écrire <i>a était</i>.</p>"],["Les routes ont <b>……</b> fermées à cause de la neige.","été",["étaient","été"],"<p><b>été</b> ⇔ <b>pris</b> : <i>Les routes ont pris…</i></p><p><b>été</b> est le <b>participe passé</b> du verbe <b>être</b>, après l’auxiliaire <b>avoir</b> : impossible d’écrire <i>a était</i>. Même avec un sujet au pluriel, <b>été</b> ne change jamais.</p>"]],"homophones2:ou-ou":[["Tu préfères le chocolat <b>……</b> la vanille ?","ou",["ou","où"],"<p><b>ou</b> ⇔ <b>ou bien</b> : <i>Tu préfères le chocolat ou bien la vanille ?</i></p><p><b>ou</b> est une <b>conjonction de coordination</b> : il marque un choix.</p>"],["La maison <b>……</b> j’ai grandi a été vendue.","où",["ou","où"],"<p><b>où</b> ⇔ <b>ou bien</b> : impossible ! <i>La maison ou bien j’ai grandi</i> ne veut rien dire.</p><p><b>où</b> indique le <b>lieu</b> ou le <b>moment</b> : il prend un accent grave.</p>"],["<b>……</b> vas-tu ce week-end ?","Où",["Où","Ou"],"<p><b>Où</b> ⇔ <b>Ou bien</b> : impossible ! <i>Ou bien vas-tu ce week-end</i> ne veut rien dire.</p><p>Ici, <b>où</b> pose une question sur le <b>lieu</b> : il prend un accent grave.</p>"],["Tu viens à pied <b>……</b> à vélo ?","ou",["où","ou"],"<p><b>ou</b> ⇔ <b>ou bien</b> : <i>Tu viens à pied ou bien à vélo ?</i></p><p><b>ou</b> est une <b>conjonction de coordination</b> : il marque un choix.</p>"],["Je me souviens du jour <b>……</b> il a neigé.","où",["ou","où"],"<p><b>où</b> ⇔ <b>ou bien</b> : impossible ! <i>le jour ou bien il a neigé</i> ne veut rien dire.</p><p><b>où</b> indique le <b>lieu</b> ou le <b>moment</b> : il prend un accent grave.</p>"]],"homophones2:ce-se-ceux":[["Le chat <b>……</b> cache sous le canapé.","se",["ce","se"],"<p><b>se</b> ⇔ <b>me</b> : <i>Je me cache sous le canapé.</i></p><p><b>se</b> est un <b>pronom personnel</b> réfléchi : il est placé devant le verbe (verbe pronominal).</p>"],["J’adore <b>……</b> film d’aventure.","ce",["se","ce"],"<p><b>ce</b> ⇔ <b>ce …-là</b> : <i>J’adore ce film-là.</i></p><p><b>ce</b> est un <b>déterminant démonstratif</b> : il est suivi d’un nom.</p>"],["Les enfants <b>……</b> lavent les mains avant le repas.","se",["se","ce"],"<p><b>se</b> ⇔ <b>me</b> : <i>Je me lave les mains…</i></p><p><b>se</b> est un <b>pronom personnel</b> réfléchi : il est placé devant le verbe (verbe pronominal).</p>"],["<b>……</b> matin, il fait très froid.","Ce",["Se","Ce"],"<p><b>Ce</b> ⇔ <b>Ce …-là</b> : <i>Ce matin-là, il fait très froid.</i></p><p><b>ce</b> est un <b>déterminant démonstratif</b> : il est suivi d’un nom.</p>"],["Prends tes livres et <b>……</b> de ton frère.","ceux",["ceux","ce"],"<p><b>ceux</b> ⇔ <b>celui</b> : <i>Prends ton livre et celui de ton frère.</i></p><p><b>ceux</b> est un <b>pronom démonstratif</b> au pluriel (au singulier : <i>celui</i>).</p>"],["<b>……</b> qui ont fini peuvent sortir.","Ceux",["Ce","Ceux"],"<p><b>Ceux</b> ⇔ <b>Celui</b> : <i>Celui qui a fini peut sortir.</i></p><p><b>ceux</b> est un <b>pronom démonstratif</b> au pluriel (au singulier : <i>celui</i>).</p>"],["Ils <b>……</b> sont promenés au bord de la mer.","se",["ceux","se"],"<p><b>se</b> ⇔ <b>me</b> : <i>Je me suis promené·e au bord de la mer.</i></p><p><b>se</b> est un <b>pronom personnel</b> réfléchi : il est placé devant le verbe (verbe pronominal).</p>"]],"homophones2:mais-mes":[["J’ai rangé <b>……</b> jouets dans le coffre.","mes",["mais","mes"],"<p><b>mes</b> ⇔ <b>mon</b> : <i>J’ai rangé mon jouet…</i></p><p><b>mes</b> est un <b>déterminant possessif</b> : il est suivi d’un nom au pluriel.</p>"],["Il voulait sortir, <b>……</b> il pleuvait.","mais",["mes","mais"],"<p><b>mais</b> ⇔ <b>pourtant</b> : <i>Il voulait sortir, pourtant il pleuvait.</i></p><p><b>mais</b> est une <b>conjonction de coordination</b> : il marque une opposition.</p>"],["<b>……</b> amis m’attendent devant le collège.","Mes",["Mes","Mais"],"<p><b>Mes</b> ⇔ <b>Mon</b> : <i>Mon ami m’attend…</i></p><p><b>mes</b> est un <b>déterminant possessif</b> : il est suivi d’un nom au pluriel.</p>"],["Ce gâteau est petit, <b>……</b> délicieux.","mais",["mais","mes"],"<p><b>mais</b> ⇔ <b>pourtant</b> : <i>Ce gâteau est petit, pourtant délicieux.</i></p><p><b>mais</b> est une <b>conjonction de coordination</b> : il marque une opposition.</p>"],["Ce sont <b>……</b> affaires, pas les tiennes !","mes",["mais","mes"],"<p><b>mes</b> ⇔ <b>mon</b> : <i>C’est mon affaire, pas la tienne !</i></p><p><b>mes</b> est un <b>déterminant possessif</b> : il est suivi d’un nom au pluriel.</p>"]],"homophones2:la-l’a-la":[["Pose ton sac <b>……</b>, près de la porte.","là",["la","là"],"<p><b>là</b> ⇔ <b>ici</b> : <i>Pose ton sac ici, près de la porte.</i></p><p><b>là</b> est un <b>adverbe</b> de lieu : il prend un accent grave.</p>"],["Ce livre, elle <b>……</b> rangé dans le placard.","l’a",["l’a","la"],"<p><b>l’a</b> ⇔ <b>l’avait</b> : <i>Ce livre, elle l’avait rangé…</i></p><p><b>l’a</b> = <b>l’</b> (pronom personnel) + <b>a</b> (verbe <b>avoir</b>).</p>"],["Ferme <b>……</b> fenêtre, il fait froid.","la",["là","la"],"<p><b>la</b> ⇔ <b>une</b> : <i>Ferme une fenêtre…</i></p><p><b>la</b> est un <b>déterminant</b> (article défini) : il est suivi d’un nom.</p>"],["Mon chien ? Le voisin <b>……</b> retrouvé dans la rue.","l’a",["là","l’a"],"<p><b>l’a</b> ⇔ <b>l’avait</b> : <i>Le voisin l’avait retrouvé…</i></p><p><b>l’a</b> = <b>l’</b> (pronom personnel) + <b>a</b> (verbe <b>avoir</b>).</p>"],["Qui est <b>……</b> ? C’est moi !","là",["là","la"],"<p><b>là</b> ⇔ <b>ici</b> : <i>Qui est ici ?</i></p><p><b>là</b> est un <b>adverbe</b> de lieu : il prend un accent grave.</p>"],["Cette chanson, il <b>……</b> apprise par cœur.","l’a",["la","l’a"],"<p><b>l’a</b> ⇔ <b>l’avait</b> : <i>Cette chanson, il l’avait apprise…</i></p><p><b>l’a</b> = <b>l’</b> (pronom personnel) + <b>a</b> (verbe <b>avoir</b>).</p><p><i>l’</i> remplace <i>cette chanson</i>, placé avant le verbe : d’où l’accord <i>apprise</i>.</p>"]],"homophones2:on-ont":[["Mes cousins <b>……</b> un grand jardin.","ont",["on","ont"],"<p><b>ont</b> ⇔ <b>avaient</b> : <i>Mes cousins avaient un grand jardin.</i></p><p><b>ont</b> est le verbe <b>avoir</b> au présent (3<sup>e</sup> personne du pluriel).</p>"],["Ce soir, <b>……</b> mange des crêpes.","on",["ont","on"],"<p><b>on</b> ⇔ <b>il</b> : <i>Ce soir, il mange des crêpes.</i></p><p><b>on</b> est un <b>pronom personnel</b> : il est sujet du verbe.</p>"],["Les élèves <b>……</b> terminé leur exposé.","ont",["ont","on"],"<p><b>ont</b> ⇔ <b>avaient</b> : <i>Les élèves avaient terminé…</i></p><p><b>ont</b> est le verbe <b>avoir</b> au présent (3<sup>e</sup> personne du pluriel).</p>"],["<b>……</b> a gagné le match !","On",["On","Ont"],"<p><b>On</b> ⇔ <b>Il</b> : <i>Il a gagné le match !</i></p><p><b>on</b> est un <b>pronom personnel</b> : il est sujet du verbe.</p>"],["<b>……</b>-ils fini leurs devoirs ?","Ont",["On","Ont"],"<p><b>Ont</b> ⇔ <b>Avaient</b> : <i>Avaient-ils fini leurs devoirs ?</i></p><p><b>ont</b> est le verbe <b>avoir</b> au présent (3<sup>e</sup> personne du pluriel).</p><p>Le sujet <i>ils</i> est placé après le verbe (phrase interrogative).</p>"]],"homophones2:ons-ont":[["Demain, nous partir<b>……</b> très tôt.","ons",["ont","ons"],"<p>le sujet est <b>nous</b> (1<sup>re</sup> personne du pluriel), donc <b>-⁠ons</b>.</p><p>Au <b>futur</b>, les terminaisons sont celles du verbe <b>avoir</b> au présent : <i>nous av<b>ons</b></i> → <i>nous partir<b>ons</b></i>, <i>ils <b>ont</b></i> → <i>ils partir<b>ont</b></i>.</p>"],["Les élèves rendr<b>……</b> leur exposé lundi.","ont",["ons","ont"],"<p><b>Les élèves</b> ⇔ <b>ils</b> : le sujet est à la 3<sup>e</sup> personne du pluriel, donc <b>-⁠ont</b>.</p><p>Au <b>futur</b>, les terminaisons sont celles du verbe <b>avoir</b> au présent : <i>nous av<b>ons</b></i> → <i>nous partir<b>ons</b></i>, <i>ils <b>ont</b></i> → <i>ils partir<b>ont</b></i>.</p>"],["L’an prochain, elles visiter<b>……</b> Paris.","ont",["ont","ons"],"<p>Le sujet est <b>elles</b> (3<sup>e</sup> personne du pluriel), donc <b>-⁠ont</b>.</p><p>Au <b>futur</b>, les terminaisons sont celles du verbe <b>avoir</b> au présent : <i>nous av<b>ons</b></i> → <i>nous partir<b>ons</b></i>, <i>ils <b>ont</b></i> → <i>ils partir<b>ont</b></i>.</p>"],["Mes cousins ser<b>……</b> là pour Noël.","ont",["ont","ons"],"<p><b>Mes cousins</b> ⇔ <b>ils</b> : le sujet est à la 3<sup>e</sup> personne du pluriel, donc <b>-⁠ont</b>.</p><p>Au <b>futur</b>, les terminaisons sont celles du verbe <b>avoir</b> au présent : <i>nous av<b>ons</b></i> → <i>nous partir<b>ons</b></i>, <i>ils <b>ont</b></i> → <i>ils partir<b>ont</b></i>.</p>"],["Quand partir<b>……</b>-nous ?","ons",["ons","ont"],"<p>le sujet est <b>nous</b> (1<sup>re</sup> personne du pluriel), donc <b>-⁠ons</b>. Il est placé après le verbe (phrase interrogative).</p><p>Au <b>futur</b>, les terminaisons sont celles du verbe <b>avoir</b> au présent : <i>nous av<b>ons</b></i> → <i>nous partir<b>ons</b></i>, <i>ils <b>ont</b></i> → <i>ils partir<b>ont</b></i>.</p>"],["Mes amis et moi ir<b>……</b> au cinéma.","ons",["ont","ons"],"<p><b>Mes amis et moi</b> ⇔ <b>nous</b> : le sujet est <b>nous</b> (1<sup>re</sup> personne du pluriel), donc <b>-⁠ons</b>.</p><p>Au <b>futur</b>, les terminaisons sont celles du verbe <b>avoir</b> au présent : <i>nous av<b>ons</b></i> → <i>nous partir<b>ons</b></i>, <i>ils <b>ont</b></i> → <i>ils partir<b>ont</b></i>.</p>"],["Ce soir, mes parents nous conduir<b>……</b> à la gare.","ont",["ons","ont"],"<p><b>mes parents</b> ⇔ <b>ils</b> : le sujet est à la 3<sup>e</sup> personne du pluriel, donc <b>-⁠ont</b>.</p><p>Attention : ici, <i>nous</i> n’est pas le sujet, c’est un complément (ils conduiront <i>qui</i> ? nous).</p><p>Au <b>futur</b>, les terminaisons sont celles du verbe <b>avoir</b> au présent : <i>nous av<b>ons</b></i> → <i>nous partir<b>ons</b></i>, <i>ils <b>ont</b></i> → <i>ils partir<b>ont</b></i>.</p>"],["Les enfants, nous les attendr<b>……</b> à la sortie.","ons",["ont","ons"],"<p>le sujet est <b>nous</b> (1<sup>re</sup> personne du pluriel), donc <b>-⁠ons</b>. <i>les enfants</i> et <i>les</i> sont des compléments : nous attendrons <i>qui</i> ? les enfants.</p><p>Au <b>futur</b>, les terminaisons sont celles du verbe <b>avoir</b> au présent : <i>nous av<b>ons</b></i> → <i>nous partir<b>ons</b></i>, <i>ils <b>ont</b></i> → <i>ils partir<b>ont</b></i>.</p>"]],"homophones2:ma-m’a":[["<b>……</b> sœur joue du violon.","Ma",["M’a","Ma"],"<p><b>Ma</b> ⇔ <b>Ta</b> : <i>Ta sœur joue du violon.</i></p><p><b>ma</b> est un <b>déterminant possessif</b> : il est suivi d’un nom.</p>"],["Le professeur <b>……</b> félicité·e.","m’a",["m’a","ma"],"<p><b>m’a</b> ⇔ <b>m’avait</b> : <i>Le professeur m’avait félicité·e.</i></p><p><b>m’a</b> = <b>m’</b> (pronom personnel) + <b>a</b> (verbe <b>avoir</b>).</p>"],["J’ai oublié <b>……</b> gourde à la maison.","ma",["m’a","ma"],"<p><b>ma</b> ⇔ <b>ta</b> : <i>J’ai oublié ta gourde…</i></p><p><b>ma</b> est un <b>déterminant possessif</b> : il est suivi d’un nom.</p>"],["Mon oncle <b>……</b> offert un livre.","m’a",["ma","m’a"],"<p><b>m’a</b> ⇔ <b>m’avait</b> : <i>Mon oncle m’avait offert un livre.</i></p><p><b>m’a</b> = <b>m’</b> (pronom personnel) + <b>a</b> (verbe <b>avoir</b>).</p>"],["Ma voisine <b>……</b> appris à jouer aux échecs.","m’a",["m’a","ma"],"<p><b>m’a</b> ⇔ <b>m’avait</b> : <i>Ma voisine m’avait appris…</i></p><p><b>m’a</b> = <b>m’</b> (pronom personnel) + <b>a</b> (verbe <b>avoir</b>).</p>"]],"homophones2:ta-t’a":[["<b>……</b> trousse est restée sur la table.","Ta",["Ta","T’a"],"<p><b>Ta</b> ⇔ <b>Ma</b> : <i>Ma trousse est restée…</i></p><p><b>ta</b> est un <b>déterminant possessif</b> : il est suivi d’un nom.</p>"],["Qui <b>……</b> dit ça ?","t’a",["ta","t’a"],"<p><b>t’a</b> ⇔ <b>t’avait</b> : <i>Qui t’avait dit ça ?</i></p><p><b>t’a</b> = <b>t’</b> (pronom personnel) + <b>a</b> (verbe <b>avoir</b>).</p>"],["Range <b>……</b> chambre avant de sortir !","ta",["t’a","ta"],"<p><b>ta</b> ⇔ <b>ma</b> : <i>Range ma chambre…</i></p><p><b>ta</b> est un <b>déterminant possessif</b> : il est suivi d’un nom.</p>"],["Ton chien <b>……</b> suivi·e jusqu’au collège.","t’a",["t’a","ta"],"<p><b>t’a</b> ⇔ <b>t’avait</b> : <i>Ton chien t’avait suivi·e…</i></p><p><b>t’a</b> = <b>t’</b> (pronom personnel) + <b>a</b> (verbe <b>avoir</b>).</p>"],["Ta mère <b>……</b> attendu·e longtemps.","t’a",["ta","t’a"],"<p><b>t’a</b> ⇔ <b>t’avait</b> : <i>Ta mère t’avait attendu·e longtemps.</i></p><p><b>t’a</b> = <b>t’</b> (pronom personnel) + <b>a</b> (verbe <b>avoir</b>).</p>"]],"homophones2:sans-s’en":[["Il est parti <b>……</b> son manteau.","sans",["s’en","sans"],"<p><b>sans</b> ⇔ <b>avec</b> : <i>Il est parti avec son manteau.</i></p><p><b>sans</b> est une <b>préposition</b> : il indique un manque (le contraire de <i>avec</i>).</p>"],["Le chat <b>……</b> va par la fenêtre.","s’en",["sans","s’en"],"<p><b>s’en</b> ⇔ <b>je m’en</b> : <i>Je m’en vais par la fenêtre.</i></p><p><b>s’en</b> = <b>s’</b> (pronom personnel réfléchi) + <b>en</b> (pronom adverbial).</p>"],["Je bois mon thé <b>……</b> sucre.","sans",["sans","s’en"],"<p><b>sans</b> ⇔ <b>avec</b> : <i>Je bois mon thé avec du sucre.</i></p><p><b>sans</b> est une <b>préposition</b> : il indique un manque (le contraire de <i>avec</i>).</p>"],["Elle <b>……</b> souvient très bien.","s’en",["s’en","sans"],"<p><b>s’en</b> ⇔ <b>je m’en</b> : <i>Je m’en souviens très bien.</i></p><p><b>s’en</b> = <b>s’</b> (pronom personnel réfléchi) + <b>en</b> (pronom adverbial).</p>"],["Les invités <b>……</b> sont allés tard dans la nuit.","s’en",["sans","s’en"],"<p><b>s’en</b> ⇔ <b>je m’en</b> : <i>Je m’en suis allé·e tard…</i></p><p><b>s’en</b> = <b>s’</b> (pronom personnel réfléchi) + <b>en</b> (pronom adverbial).</p>"]],"homophones2:dans-d’en":[["Les clés sont <b>……</b> ma poche.","dans",["d’en","dans"],"<p><b>dans</b> ⇔ <b>à l’intérieur de</b> : <i>Les clés sont à l’intérieur de ma poche.</i></p><p><b>dans</b> est une <b>préposition</b> : il introduit un groupe nominal (lieu ou temps).</p>"],["Ces biscuits sont délicieux : j’ai envie <b>……</b> reprendre.","d’en",["d’en","dans"],"<p><b>en</b> ⇔ <b>des biscuits</b> : <i>j’ai envie de reprendre des biscuits.</i></p><p><b>d’en</b> = <b>d’</b> (préposition <i>de</i>) + <b>en</b> (pronom adverbial), devant un verbe à l’infinitif.</p>"],["Nous partons en vacances <b>……</b> trois jours.","dans",["dans","d’en"],"<p><b>dans</b> est suivi d’un <b>groupe nominal</b> : <i>trois jours</i>. Ici, il indique le temps.</p><p><b>dans</b> est une <b>préposition</b> : il introduit un groupe nominal (lieu ou temps).</p>"],["Des bonbons ? Il vient <b>……</b> manger trois !","d’en",["dans","d’en"],"<p><b>en</b> ⇔ <b>de bonbons</b> : <i>Il vient de manger trois bonbons !</i></p><p><b>d’en</b> = <b>d’</b> (préposition <i>de</i>) + <b>en</b> (pronom adverbial), devant un verbe à l’infinitif.</p>"]],"homophones3:sur-sur":[["Le chat dort <b>……</b> le canapé.","sur",["sûr","sur"],"<p><b>sur</b> ⇔ <b>sous</b> : <i>Le chat dort sous le canapé.</i></p><p><b>sur</b> est une <b>préposition</b> : il indique une position (le contraire de <i>sous</i>).</p>"],["Il est <b>……</b> de sa réponse.","sûr",["sûr","sur"],"<p><b>sûr</b> ⇔ <b>certain</b> : <i>Il est certain de sa réponse.</i></p><p><b>sûr</b> est un <b>adjectif</b> (sûre, sûrs, sûres) : il veut dire <i>certain</i> ou <i>sans danger</i>. Il prend un accent circonflexe.</p>"],["J’ai écrit mon nom <b>……</b> la feuille.","sur",["sur","sûr"],"<p><b>sur</b> ⇔ <b>sous</b> : <i>J’ai écrit mon nom sous la feuille.</i></p><p><b>sur</b> est une <b>préposition</b> : il indique une position (le contraire de <i>sous</i>).</p>"],["Ce vieux pont n’est pas très <b>……</b>","sûr",["sur","sûr"],"<p><b>sûr</b> ⇔ <b>sans danger</b> : <i>Ce vieux pont n’est pas sans danger.</i></p><p><b>sûr</b> est un <b>adjectif</b> (sûre, sûrs, sûres) : il veut dire <i>certain</i> ou <i>sans danger</i>. Il prend un accent circonflexe.</p>"]],"homophones3:pres-pret":[["J’habite <b>……</b> du collège.","près",["près","prêt"],"<p><b>près</b> ⇔ <b>loin</b> : <i>J’habite loin du collège.</i></p><p><b>près</b> est un <b>adverbe</b> : il indique la proximité (le contraire de <i>loin</i>). Il est souvent suivi de <i>de</i>.</p>"],["Le diner est <b>……</b> !","prêt",["près","prêt"],"<p><b>prêt</b> ⇔ <b>préparé</b> : <i>Le diner est préparé !</i></p><p><b>prêt</b> est un <b>adjectif</b> : il veut dire <i>préparé</i> et il s’accorde (prête, prêts, prêtes).</p>"],["Viens t’asseoir <b>……</b> de moi.","près",["prêt","près"],"<p><b>près</b> ⇔ <b>loin</b> : <i>Viens t’asseoir loin de moi.</i></p><p><b>près</b> est un <b>adverbe</b> : il indique la proximité (le contraire de <i>loin</i>). Il est souvent suivi de <i>de</i>.</p>"],["Les coureurs sont <b>……</b> à partir.","prêts",["près","prêts"],"<p><b>prêts</b> ⇔ <b>prêtes</b> : <i>Les coureuses sont prêtes à partir.</i></p><p><b>prêt</b> est un <b>adjectif</b> : il veut dire <i>préparé</i> et il s’accorde (prête, prêts, prêtes).</p><p>Ici, <b>prêts</b> s’accorde avec <i>les coureurs</i> (masculin pluriel).</p>"]],"homophones3:on-on-n’-ont":[["<b>……</b> aime les glaces en été.","On",["On n’","On"],"<p><b>On</b> ⇔ <b>Il</b> : <i>Il aime les glaces en été.</i></p><p><b>on</b> est un <b>pronom personnel</b> : il est sujet du verbe.</p><p>Il n’y a pas de négation, donc pas de <b>n’</b>.</p>"],["<b>……</b> a rien vu de la scène.","On n’",["On","On n’"],"<p><b>On</b> ⇔ <b>Il</b> : <i>Il n’a rien vu de la scène.</i></p><p><b>on n’</b> = <b>on</b> (pronom personnel) + <b>n’</b> (négation). À l’oral, la liaison cache le <b>n’</b> : cherche le 2<sup>e</sup> mot de la négation (<i>pas</i>, <i>rien</i>, <i>jamais</i>…).</p>"],["Mes parents <b>……</b> adopté un chien.","ont",["ont","on"],"<p><b>ont</b> ⇔ <b>avaient</b> : <i>Mes parents avaient adopté un chien.</i></p><p><b>ont</b> est le verbe <b>avoir</b> au présent (3<sup>e</sup> personne du pluriel).</p>"],["<b>……</b> est jamais trop prudent.","On n’",["On n’","On"],"<p><b>On</b> ⇔ <b>Il</b> : <i>Il n’est jamais trop prudent.</i></p><p><b>on n’</b> = <b>on</b> (pronom personnel) + <b>n’</b> (négation). À l’oral, la liaison cache le <b>n’</b> : cherche le 2<sup>e</sup> mot de la négation (<i>pas</i>, <i>rien</i>, <i>jamais</i>…).</p>"],["Dans les couloirs, <b>……</b> a pas le droit de courir.","on n’",["ont","on n’"],"<p><b>ont</b> ⇔ <b>avaient</b> : impossible ! <i>Dans les couloirs, avaient pas le droit</i> ne veut rien dire.</p><p><b>on n’</b> = <b>on</b> (pronom personnel) + <b>n’</b> (négation). À l’oral, la liaison cache le <b>n’</b> : cherche le 2<sup>e</sup> mot de la négation (<i>pas</i>, <i>rien</i>, <i>jamais</i>…).</p>"]],"homophones3:leur-leurs":[["Mes cousins avaient froid : je <b>……</b> ai prêté mes gants.","leur",["leurs","leur"],"<p><b>leur</b> ⇔ <b>lui</b> : <i>je lui ai prêté mes gants.</i></p><p><b>leur</b> est ici un <b>pronom personnel</b> : il est placé devant le verbe et il est <b>toujours invariable</b> (jamais de <i>s</i>).</p>"],["Les enfants rangent <b>……</b> jouets.","leurs",["leurs","leur"],"<p><b>leurs</b> ⇔ <b>ses</b> : <i>L’enfant range ses jouets.</i></p><p><b>leurs</b> est un <b>déterminant possessif</b> pluriel : il est suivi d’un nom au pluriel.</p>"],["Mes voisins promènent <b>……</b> chien chaque soir.","leur",["leur","leurs"],"<p><b>leur</b> ⇔ <b>son</b> : <i>Mon voisin promène son chien…</i></p><p><b>leur</b> est ici un <b>déterminant possessif</b> singulier : il est suivi d’un nom au singulier.</p>"],["Quand mes amis arrivent, je <b>……</b> dis bonjour.","leur",["leurs","leur"],"<p><b>leur</b> ⇔ <b>lui</b> : <i>Quand mon ami arrive, je lui dis bonjour.</i></p><p><b>leur</b> est ici un <b>pronom personnel</b> : il est placé devant le verbe et il est <b>toujours invariable</b> (jamais de <i>s</i>).</p>"]],"homophones3:l’ai-l’est-les":[["Ce dessin, je <b>……</b> fait pour toi.","l’ai",["l’ai","les"],"<p><b>l’ai</b> ⇔ <b>l’avais</b> : <i>Ce dessin, je l’avais fait pour toi.</i></p><p><b>l’ai</b> = <b>l’</b> (pronom personnel) + <b>ai</b> (verbe <b>avoir</b>, 1<sup>re</sup> personne du singulier).</p>"],["Range <b>……</b> livres sur l’étagère.","les",["l’ai","les"],"<p><b>les</b> ⇔ <b>le</b> : <i>Range le livre sur l’étagère.</i></p><p><b>les</b> est un <b>déterminant</b> (article défini pluriel) : il est suivi d’un nom au pluriel.</p>"],["Courageuse ? Elle <b>……</b> vraiment.","l’est",["l’ai","l’est"],"<p><b>l’est</b> ⇔ <b>l’était</b> : <i>Courageuse ? Elle l’était vraiment.</i></p><p><b>l’est</b> = <b>l’</b> (pronom personnel) + <b>est</b> (verbe <b>être</b>, 3<sup>e</sup> personne du singulier).</p><p><i>l’</i> reprend l’adjectif <i>courageuse</i>.</p>"],["Cette clé, je <b>……</b> cherchée partout.","l’ai",["l’est","l’ai"],"<p><b>l’ai</b> ⇔ <b>l’avais</b> : <i>Cette clé, je l’avais cherchée partout.</i></p><p><b>l’ai</b> = <b>l’</b> (pronom personnel) + <b>ai</b> (verbe <b>avoir</b>, 1<sup>re</sup> personne du singulier).</p><p><i>l’</i> remplace <i>cette clé</i>, placé avant le verbe : d’où l’accord <i>cherchée</i>.</p>"],["<b>……</b> assiettes sont déjà sur la table.","Les",["Les","L’est"],"<p><b>Les</b> ⇔ <b>L’</b> : <i>L’assiette est déjà sur la table.</i></p><p><b>les</b> est un <b>déterminant</b> (article défini pluriel) : il est suivi d’un nom au pluriel.</p>"]],"homophones3:tout-tous":[["Il a mangé <b>……</b> le gâteau.","tout",["tous","tout"],"<p><b>tout</b> + <i>le gâteau</i> (masculin singulier).</p><p><b>tout</b> est un <b>déterminant indéfini</b> : il s’accorde avec le nom. Ici, le nom est au <b>singulier</b>.</p>"],["<b>……</b> les élèves sont en récréation.","Tous",["Tous","Tout"],"<p><b>Tous</b> + <i>les élèves</i> (pluriel).</p><p><b>tous</b> est un <b>déterminant indéfini</b> : il s’accorde avec le nom. Ici, le nom est au <b>pluriel</b>.</p>"],["Il a plu <b>……</b> le week-end.","tout",["tout","tous"],"<p><b>tout</b> + <i>le week-end</i> (masculin singulier).</p><p><b>tout</b> est un <b>déterminant indéfini</b> : il s’accorde avec le nom. Ici, le nom est au <b>singulier</b>.</p>"],["Mes amis sont <b>……</b> venus à la fête.","tous",["tout","tous"],"<p><b>tous</b> ⇔ <b>toutes</b> : <i>Mes amies sont toutes venues à la fête.</i></p><p><b>tous</b> est ici un <b>pronom indéfini</b> : il reprend <i>mes amis</i>, au pluriel.</p>"]],"homophones3:mon-m’ont":[["<b>……</b> frère joue au football.","Mon",["M’ont","Mon"],"<p><b>Mon</b> ⇔ <b>Ton</b> : <i>Ton frère joue au football.</i></p><p><b>mon</b> est un <b>déterminant possessif</b> : il est suivi d’un nom.</p>"],["Mes parents <b>……</b> offert un vélo.","m’ont",["m’ont","mon"],"<p><b>m’ont</b> ⇔ <b>m’avaient</b> : <i>Mes parents m’avaient offert un vélo.</i></p><p><b>m’ont</b> = <b>m’</b> (pronom personnel) + <b>ont</b> (verbe <b>avoir</b>, 3<sup>e</sup> personne du pluriel).</p>"],["J’ai perdu <b>……</b> écharpe à la piscine.","mon",["m’ont","mon"],"<p><b>mon</b> ⇔ <b>ton</b> : <i>J’ai perdu ton écharpe…</i></p><p><b>mon</b> est un <b>déterminant possessif</b> : il est suivi d’un nom.</p><p>Devant un nom féminin qui commence par une voyelle, on écrit <b>mon</b> et non <i>ma</i>.</p>"],["Mes amis <b>……</b> aidé·e à porter les cartons.","m’ont",["mon","m’ont"],"<p><b>m’ont</b> ⇔ <b>m’avaient</b> : <i>Mes amis m’avaient aidé·e…</i></p><p><b>m’ont</b> = <b>m’</b> (pronom personnel) + <b>ont</b> (verbe <b>avoir</b>, 3<sup>e</sup> personne du pluriel).</p>"]],"homophones3:ton-t’ont":[["Où as-tu mis <b>……</b> cartable ?","ton",["ton","t’ont"],"<p><b>ton</b> ⇔ <b>mon</b> : <i>Où ai-je mis mon cartable ?</i></p><p><b>ton</b> est un <b>déterminant possessif</b> : il est suivi d’un nom.</p>"],["Tes grands-parents <b>……</b> appelé·e hier ?","t’ont",["ton","t’ont"],"<p><b>t’ont</b> ⇔ <b>t’avaient</b> : <i>Tes grands-parents t’avaient appelé·e ?</i></p><p><b>t’ont</b> = <b>t’</b> (pronom personnel) + <b>ont</b> (verbe <b>avoir</b>, 3<sup>e</sup> personne du pluriel).</p>"],["<b>……</b> amie Léa est arrivée.","Ton",["T’ont","Ton"],"<p><b>Ton</b> ⇔ <b>Mon</b> : <i>Mon amie Léa est arrivée.</i></p><p><b>ton</b> est un <b>déterminant possessif</b> : il est suivi d’un nom.</p><p>Devant un nom féminin qui commence par une voyelle, on écrit <b>ton</b> et non <i>ta</i>.</p>"],["Les voisins <b>……</b> vu·e partir ce matin.","t’ont",["ton","t’ont"],"<p><b>t’ont</b> ⇔ <b>t’avaient</b> : <i>Les voisins t’avaient vu·e partir…</i></p><p><b>t’ont</b> = <b>t’</b> (pronom personnel) + <b>ont</b> (verbe <b>avoir</b>, 3<sup>e</sup> personne du pluriel).</p>"]],"homophones3:plutot-plus-tot":[["Demain, je me lèverai <b>……</b> pour prendre le train.","plus tôt",["plutôt","plus tôt"],"<p><b>plus tôt</b> ⇔ <b>plus tard</b> : <i>Demain, je me lèverai plus tard.</i></p><p><b>plus tôt</b> = <b>plus</b> + <b>tôt</b> (deux adverbes) : c’est le contraire de <i>plus tard</i>.</p>"],["Je prendrai <b>……</b> une glace qu’un gâteau.","plutôt",["plutôt","plus tôt"],"<p><b>plutôt</b> ⇔ <b>de préférence</b> : <i>Je prendrai de préférence une glace…</i></p><p><b>plutôt</b> est un <b>adverbe</b> : il exprime une préférence ou veut dire <i>assez</i>.</p>"],["Ce film est <b>……</b> drôle.","plutôt",["plus tôt","plutôt"],"<p><b>plutôt</b> ⇔ <b>assez</b> : <i>Ce film est assez drôle.</i></p><p><b>plutôt</b> est un <b>adverbe</b> : il exprime une préférence ou veut dire <i>assez</i>.</p>"],["Si tu étais arrivé·e <b>……</b>, tu aurais vu le début.","plus tôt",["plus tôt","plutôt"],"<p><b>plus tôt</b> ⇔ <b>plus tard</b> : <i>Si tu étais arrivé·e plus tard…</i></p><p><b>plus tôt</b> = <b>plus</b> + <b>tôt</b> (deux adverbes) : c’est le contraire de <i>plus tard</i>.</p>"]],"homophones3:tant-t’en-temps-tend":[["Quel <b>……</b> fera-t-il demain ?","temps",["tant","temps"],"<p><b>temps</b> ⇔ <b>météo</b> : <i>Quelle météo fera-t-il demain ?</i></p><p><b>temps</b> est un <b>nom</b> : il désigne la météo ou la durée. Il est précédé d’un déterminant.</p>"],["Il a <b>……</b> couru qu’il est épuisé.","tant",["tant","temps"],"<p><b>tant</b> ⇔ <b>tellement</b> : <i>Il a tellement couru qu’il est épuisé.</i></p><p><b>tant</b> est un <b>adverbe</b> : il veut dire <i>tellement</i>.</p>"],["Le serveur <b>……</b> l’addition au client.","tend",["t’en","tend"],"<p><b>tend</b> ⇔ <b>tendait</b> : <i>Le serveur tendait l’addition…</i></p><p><b>tend</b> est le verbe <b>tendre</b> au présent (3<sup>e</sup> personne du singulier).</p>"],["Ne <b>……</b> fais pas, tout ira bien.","t’en",["tend","t’en"],"<p><b>t’en</b> ⇔ <b>vous en</b> : <i>Ne vous en faites pas, tout ira bien.</i></p><p><b>t’en</b> = <b>t’</b> (pronom personnel) + <b>en</b> (pronom adverbial).</p>"]],"homophones3:mais-mes-m’est-met":[["Il <b>……</b> la table avant le diner.","met",["met","mais"],"<p><b>met</b> ⇔ <b>mettait</b> : <i>Il mettait la table…</i></p><p><b>met</b> est le verbe <b>mettre</b> au présent (3<sup>e</sup> personne du singulier).</p>"],["Ce prénom <b>……</b> familier.","m’est",["mais","m’est"],"<p><b>m’est</b> ⇔ <b>m’était</b> : <i>Ce prénom m’était familier.</i></p><p><b>m’est</b> = <b>m’</b> (pronom personnel) + <b>est</b> (verbe <b>être</b>, 3<sup>e</sup> personne du singulier).</p>"],["Il <b>……</b> arrivé une drôle d’aventure.","m’est",["met","m’est"],"<p><b>m’est</b> ⇔ <b>m’était</b> : <i>Il m’était arrivé une drôle d’aventure.</i></p><p><b>m’est</b> = <b>m’</b> (pronom personnel) + <b>est</b> (verbe <b>être</b>, 3<sup>e</sup> personne du singulier).</p>"],["<b>……</b> chaussures sont trop petites.","Mes",["Mes","Met"],"<p><b>Mes</b> ⇔ <b>Ma</b> : <i>Ma chaussure est trop petite.</i></p><p><b>mes</b> est un <b>déterminant possessif</b> : il est suivi d’un nom au pluriel.</p>"],["Elle est fatiguée, <b>……</b> elle continue.","mais",["met","mais"],"<p><b>mais</b> ⇔ <b>pourtant</b> : <i>Elle est fatiguée, pourtant elle continue.</i></p><p><b>mais</b> est une <b>conjonction de coordination</b> : il marque une opposition.</p>"]],"homophones4:des-des":[["J’ai acheté <b>……</b> pommes au marché.","des",["dès","des"],"<p><b>des</b> ⇔ <b>une</b> : <i>J’ai acheté une pomme au marché.</i></p><p><b>des</b> est un <b>déterminant</b> (article indéfini pluriel) : il est suivi d’un nom au pluriel.</p>"],["Il est parti <b>……</b> l’aube.","dès",["des","dès"],"<p><b>dès</b> ⇔ <b>à partir de</b> : <i>Il est parti à partir de l’aube.</i></p><p><b>dès</b> est une <b>préposition</b> : il indique un point de départ dans le temps (<i>à partir de</i>). Il prend un accent grave.</p>"],["<b>……</b> mon retour, je t’appellerai.","Dès",["Dès","Des"],"<p><b>Dès</b> ⇔ <b>À partir de</b> : <i>À partir de mon retour, je t’appellerai.</i></p><p><b>dès</b> est une <b>préposition</b> : il indique un point de départ dans le temps (<i>à partir de</i>). Il prend un accent grave.</p>"],["Le chat joue avec <b>……</b> pelotes de laine.","des",["des","dès"],"<p><b>des</b> ⇔ <b>une</b> : <i>Le chat joue avec une pelote de laine.</i></p><p><b>des</b> est un <b>déterminant</b> (article indéfini pluriel) : il est suivi d’un nom au pluriel.</p>"],["Elle lit <b>……</b> qu’elle a un moment libre.","dès",["des","dès"],"<p><b>dès que</b> ⇔ <b>aussitôt que</b> : <i>Elle lit aussitôt qu’elle a un moment libre.</i></p><p><b>dès que</b> veut dire <i>aussitôt que</i> : il indique le moment où l’action commence.</p><p><b>dès</b> est une <b>préposition</b> : il indique un point de départ dans le temps (<i>à partir de</i>). Il prend un accent grave.</p>"],["Le professeur parle <b>……</b> élèves de la classe.","des",["dès","des"],"<p><b>des</b> ⇔ <b>de l’</b> : <i>Le professeur parle de l’élève de la classe.</i></p><p><b>des</b> est ici un <b>déterminant</b> (article défini contracté) : <b>des</b> = <i>de</i> + <i>les</i>.</p>"]],"homophones4:ni-n’y":[["Je n’aime <b>……</b> les épinards ni les choux.","ni",["ni","n’y"],"<p><b>ne… ni… ni…</b> ⇔ <b>et</b> : <i>J’aime les épinards et les choux.</i></p><p><b>ni</b> est une <b>conjonction de coordination</b> : il relie des éléments dans une phrase négative (<i>ne… ni… ni…</i>).</p>"],["Il <b>……</b> a personne dans la salle.","n’y",["ni","n’y"],"<p><b>n’y… personne</b> ⇔ <b>y… quelqu’un</b> : <i>Il y a quelqu’un dans la salle.</i></p><p><b>n’y</b> = <b>n’</b> (négation) + <b>y</b> (pronom adverbial). Cherche le 2<sup>e</sup> mot de la négation (<i>pas</i>, <i>jamais</i>, <i>personne</i>…) : sans négation, il reste <b>y</b>.</p>"],["Je <b>……</b> suis jamais allé·e.","n’y",["n’y","ni"],"<p><b>n’y… jamais</b> ⇔ <b>y</b> : <i>J’y suis allé·e.</i></p><p><b>n’y</b> = <b>n’</b> (négation) + <b>y</b> (pronom adverbial). Cherche le 2<sup>e</sup> mot de la négation (<i>pas</i>, <i>jamais</i>, <i>personne</i>…) : sans négation, il reste <b>y</b>.</p>"],["Elle ne veut <b>……</b> sucre ni lait dans son café.","ni",["n’y","ni"],"<p><b>ne… ni… ni…</b> ⇔ <b>et</b> : <i>Elle veut du sucre et du lait dans son café.</i></p><p><b>ni</b> est une <b>conjonction de coordination</b> : il relie des éléments dans une phrase négative (<i>ne… ni… ni…</i>).</p>"],["Ce n’est <b>……</b> le moment ni l’endroit.","ni",["ni","n’y"],"<p><b>ne… ni… ni…</b> ⇔ <b>et</b> : <i>C’est le moment et l’endroit.</i></p><p><b>ni</b> est une <b>conjonction de coordination</b> : il relie des éléments dans une phrase négative (<i>ne… ni… ni…</i>).</p>"],["Tu <b>……</b> penses pas sérieusement ?","n’y",["n’y","ni"],"<p><b>n’y… pas</b> ⇔ <b>y</b> : <i>Tu y penses sérieusement ?</i></p><p><b>n’y</b> = <b>n’</b> (négation) + <b>y</b> (pronom adverbial). Cherche le 2<sup>e</sup> mot de la négation (<i>pas</i>, <i>jamais</i>, <i>personne</i>…) : sans négation, il reste <b>y</b>.</p>"]],"homophones4:si-s’y":[["<b>……</b> tu veux, nous irons à la plage.","Si",["S’y","Si"],"<p><b>Si</b> ⇔ <b>M’y</b> : impossible ! <i>M’y tu veux</i> ne veut rien dire.</p><p><b>si</b> est ici une <b>conjonction de subordination</b> : il introduit une condition.</p>"],["Le musée est ouvert : il <b>……</b> rend chaque samedi.","s’y",["si","s’y"],"<p><b>s’y</b> ⇔ <b>m’y</b> : <i>je m’y rends chaque samedi.</i></p><p><b>s’y</b> = <b>s’</b> (pronom personnel réfléchi) + <b>y</b> (pronom adverbial). On le trouve devant un verbe pronominal (<i>se rendre</i>, <i>s’intéresser</i>…).</p>"],["Ce sac est <b>……</b> lourd !","si",["si","s’y"],"<p><b>si</b> ⇔ <b>tellement</b> : <i>Ce sac est tellement lourd !</i></p><p><b>si</b> est ici un <b>adverbe</b> : il veut dire <i>tellement</i>.</p>"],["Ma sœur adore les étoiles : elle <b>……</b> intéresse depuis toujours.","s’y",["si","s’y"],"<p><b>s’y</b> ⇔ <b>m’y</b> : <i>je m’y intéresse depuis toujours.</i></p><p><b>s’y</b> = <b>s’</b> (pronom personnel réfléchi) + <b>y</b> (pronom adverbial). On le trouve devant un verbe pronominal (<i>se rendre</i>, <i>s’intéresser</i>…).</p>"],["Il fait <b>……</b> froid qu’on reste à la maison.","si",["s’y","si"],"<p><b>si</b> ⇔ <b>tellement</b> : <i>Il fait tellement froid qu’on reste à la maison.</i></p><p><b>si</b> est ici un <b>adverbe</b> : il veut dire <i>tellement</i>.</p>"],["Cette ville est immense : on <b>……</b> perd facilement.","s’y",["s’y","si"],"<p><b>s’y</b> ⇔ <b>m’y</b> : <i>je m’y perds facilement.</i></p><p><b>s’y</b> = <b>s’</b> (pronom personnel réfléchi) + <b>y</b> (pronom adverbial). On le trouve devant un verbe pronominal (<i>se rendre</i>, <i>s’intéresser</i>…).</p>"]],"homophones4:quand-quant-qu’en":[["<b>……</b> il pleut, je prends mon parapluie.","Quand",["Quant","Quand"],"<p><b>Quand</b> ⇔ <b>Lorsqu’</b> : <i>Lorsqu’il pleut, je prends mon parapluie.</i></p><p><b>quand</b> est une <b>conjonction de subordination</b> : il introduit une indication de temps (<i>lorsque</i>).</p>"],["<b>……</b> à moi, je reste ici.","Quant",["Quand","Quant"],"<p><b>Quant à moi</b> ⇔ <b>En ce qui me concerne</b> : <i>En ce qui me concerne, je reste ici.</i></p><p><b>quant</b> est toujours suivi de <b>à</b>, <b>au</b> ou <b>aux</b> : <i>quant à</i> veut dire <i>en ce qui concerne</i>.</p>"],["<b>……</b> penses-tu ?","Qu’en",["Qu’en","Quand"],"<p><b>Qu’en</b> ⇔ <b>Que… de cela</b> : <i>Que penses-tu de cela ?</i></p><p><b>qu’en</b> = <b>qu’</b> (<i>que</i>) + <b>en</b> (pronom adverbial) : <b>en</b> veut dire <i>de cela</i>.</p>"],["<b>……</b> arrives-tu à la gare ?","Quand",["Qu’en","Quand"],"<p><b>Quand</b> ⇔ <b>À quelle heure</b> : <i>À quelle heure arrives-tu à la gare ?</i></p><p><b>quand</b> est ici un <b>adverbe interrogatif</b> : il pose une question sur le moment.</p>"],["<b>……</b> aux résultats, ils seront affichés lundi.","Quant",["Quant","Quand"],"<p><b>Quant aux résultats</b> ⇔ <b>En ce qui concerne les résultats</b> : <i>En ce qui concerne les résultats, ils seront affichés lundi.</i></p><p><b>quant</b> est toujours suivi de <b>à</b>, <b>au</b> ou <b>aux</b> : <i>quant à</i> veut dire <i>en ce qui concerne</i>.</p>"],["Voici mon dessin : <b>……</b> dis-tu ?","qu’en",["quand","qu’en"],"<p><b>qu’en</b> ⇔ <b>que… de cela</b> : <i>que dis-tu de cela ?</i></p><p><b>qu’en</b> = <b>qu’</b> (<i>que</i>) + <b>en</b> (pronom adverbial) : <b>en</b> veut dire <i>de cela</i>.</p>"],["Il était content <b>……</b> il a reçu ta lettre.","quand",["quant","quand"],"<p><b>quand</b> ⇔ <b>lorsqu’</b> : <i>Il était content lorsqu’il a reçu ta lettre.</i></p><p><b>quand</b> est une <b>conjonction de subordination</b> : il introduit une indication de temps (<i>lorsque</i>).</p>"]],"homophones4:sans-s’en-c’en-cent":[["Il est sorti <b>……</b> son manteau.","sans",["sans","cent"],"<p><b>sans</b> ⇔ <b>avec</b> : <i>Il est sorti avec son manteau.</i></p><p><b>sans</b> est une <b>préposition</b> : il indique l’absence (le contraire de <i>avec</i>).</p>"],["Mon arrière-grand-père a presque <b>……</b> ans.","cent",["sans","cent"],"<p><b>cent</b> ⇔ <b>quatre-vingts</b> : <i>Mon arrière-grand-père a presque quatre-vingts ans.</i></p><p><b>cent</b> est un <b>déterminant numéral</b> : il indique le nombre 100.</p>"],["Elle <b>……</b> va tôt chaque matin.","s’en",["s’en","sans"],"<p><b>s’en</b> ⇔ <b>m’en</b> : <i>Je m’en vais tôt chaque matin.</i></p><p><b>s’en</b> = <b>s’</b> (pronom personnel réfléchi) + <b>en</b> (pronom adverbial). On le trouve devant un verbe pronominal (<i>s’en aller</i>, <i>s’en souvenir</i>…).</p>"],["Encore une bêtise ? <b>……</b> est trop !","C’en",["C’en","Sans"],"<p><b>C’en est trop</b> veut dire <i>il y en a trop</i>, <i>cela suffit</i>.</p><p><b>c’en</b> = <b>c’</b> (pronom démonstratif <i>ce</i>) + <b>en</b> (pronom adverbial) : on le trouve surtout dans <i>c’en est trop</i>.</p>"],["Ne pars pas <b>……</b> moi !","sans",["s’en","sans"],"<p><b>sans</b> ⇔ <b>avec</b> : <i>Ne pars pas avec moi !</i></p><p><b>sans</b> est une <b>préposition</b> : il indique l’absence (le contraire de <i>avec</i>).</p>"],["Cette histoire, il <b>……</b> souvient très bien.","s’en",["c’en","s’en"],"<p><b>s’en</b> ⇔ <b>m’en</b> : <i>Cette histoire, je m’en souviens très bien.</i></p><p><b>s’en</b> = <b>s’</b> (pronom personnel réfléchi) + <b>en</b> (pronom adverbial). On le trouve devant un verbe pronominal (<i>s’en aller</i>, <i>s’en souvenir</i>…).</p>"],["La salle peut accueillir <b>……</b> personnes.","cent",["cent","s’en"],"<p><b>cent</b> ⇔ <b>mille</b> : <i>La salle peut accueillir mille personnes.</i></p><p><b>cent</b> est un <b>déterminant numéral</b> : il indique le nombre 100.</p>"],["J’ai payé ce vélo deux <b>……</b> euros.","cents",["sans","cents"],"<p><b>cents</b> ⇔ <b>mille</b> : <i>J’ai payé ce vélo deux mille euros.</i></p><p><b>cent</b> est un <b>déterminant numéral</b> : il indique le nombre 100.</p><p><b>cent</b> prend un <b>s</b> quand il est multiplié (<i>deux cents</i>) et n’est pas suivi d’un autre nombre.</p>"]],"homophones4:dans-d’en-dent":[["Les clés sont <b>……</b> mon sac.","dans",["dans","dent"],"<p><b>dans</b> ⇔ <b>à l’intérieur de</b> : <i>Les clés sont à l’intérieur de mon sac.</i></p><p><b>dans</b> est une <b>préposition</b> : il indique un lieu (<i>à l’intérieur de</i>) ou un moment.</p>"],["J’ai mal à une <b>……</b>","dent",["dent","dans"],"<p><b>une dent</b> ⇔ <b>des dents</b> : <i>J’ai mal aux dents.</i></p><p><b>dent</b> est un <b>nom</b> : il est précédé d’un déterminant et peut se mettre au pluriel.</p>"],["Ces cerises sont délicieuses : je viens <b>……</b> manger.","d’en",["dans","d’en"],"<p><b>en</b> ⇔ <b>des cerises</b> : <i>je viens de manger des cerises.</i></p><p><b>d’en</b> = <b>d’</b> (préposition <i>de</i>) + <b>en</b> (pronom adverbial), devant un verbe à l’infinitif.</p>"],["Nous partirons en vacances <b>……</b> deux jours.","dans",["d’en","dans"],"<p><b>dans</b> ⇔ <b>d’ici</b> : <i>Nous partirons en vacances d’ici deux jours.</i></p><p><b>dans</b> est une <b>préposition</b> : il indique un lieu (<i>à l’intérieur de</i>) ou un moment.</p>"],["Le bébé a percé sa première <b>……</b>","dent",["dans","dent"],"<p><b>sa première dent</b> ⇔ <b>ses premières dents</b> : <i>Le bébé a percé ses premières dents.</i></p><p><b>dent</b> est un <b>nom</b> : il est précédé d’un déterminant et peut se mettre au pluriel.</p>"],["Il n’a pas fini sa soupe et refuse <b>……</b> reprendre.","d’en",["d’en","dent"],"<p><b>en</b> ⇔ <b>de la soupe</b> : <i>il refuse de reprendre de la soupe.</i></p><p><b>d’en</b> = <b>d’</b> (préposition <i>de</i>) + <b>en</b> (pronom adverbial), devant un verbe à l’infinitif.</p>"],["Le requin a plusieurs rangées de <b>……</b> pointues.","dents",["dents","dans"],"<p><b>dents</b> ⇔ <b>crocs</b> : <i>Le requin a plusieurs rangées de crocs pointus.</i></p><p><b>dent</b> est un <b>nom</b> : il est précédé d’un déterminant et peut se mettre au pluriel.</p><p>Ici, <b>dents</b> est au pluriel (<i>plusieurs rangées</i>).</p>"]],"homophones4:quel-quelle-qu’elle":[["<b>……</b> livre lis-tu ?","Quel",["Quelle","Quel"],"<p><b>Quel</b> + <i>livre</i> (masculin singulier).</p><p><b>quel</b> est un <b>déterminant interrogatif</b> : il s’accorde avec le nom. Ici, le nom est <b>masculin singulier</b>.</p>"],["<b>……</b> belle journée !","Quelle",["Quelle","Qu’elle"],"<p><b>Quelle</b> ⇔ <b>Qu’il</b> : impossible ! <i>Qu’il belle journée</i> ne veut rien dire.</p><p><b>quelle</b> est un <b>déterminant exclamatif</b> : il s’accorde avec le nom. Ici, le nom est <b>féminin singulier</b>.</p>"],["Je crois <b>……</b> a raison.","qu’elle",["quelle","qu’elle"],"<p><b>qu’elle</b> ⇔ <b>qu’il</b> : <i>Je crois qu’il a raison.</i></p><p><b>qu’elle</b> = <b>qu’</b> (<i>que</i>) + <b>elle</b> (pronom personnel sujet du verbe).</p>"],["À <b>……</b> heure commence le film ?","quelle",["quel","quelle"],"<p><b>quelle</b> + <i>heure</i> (féminin singulier).</p><p><b>quelle</b> est un <b>déterminant interrogatif</b> : il s’accorde avec le nom. Ici, le nom est <b>féminin singulier</b>.</p>"],["Il faut <b>……</b> range sa chambre.","qu’elle",["qu’elle","quelle"],"<p><b>qu’elle</b> ⇔ <b>qu’il</b> : <i>Il faut qu’il range sa chambre.</i></p><p><b>qu’elle</b> = <b>qu’</b> (<i>que</i>) + <b>elle</b> (pronom personnel sujet du verbe).</p>"],["<b>……</b> beau dessin !","Quel",["Qu’elle","Quel"],"<p><b>Quel</b> ⇔ <b>Qu’il</b> : impossible ! <i>Qu’il beau dessin</i> ne veut rien dire.</p><p><b>quel</b> est un <b>déterminant exclamatif</b> : il s’accorde avec le nom. Ici, le nom est <b>masculin singulier</b>.</p>"],["<b>……</b> fleurs as-tu choisies ?","Quelles",["Qu’elles","Quelles"],"<p><b>Quelles</b> + <i>fleurs</i> (féminin pluriel).</p><p><b>quelles</b> est un <b>déterminant interrogatif</b> : il s’accorde avec le nom. Ici, le nom est <b>féminin pluriel</b>.</p>"]],"homophones5:du-du-dus-dut-dut":[["Je voudrais <b>……</b> pain, s’il vous plait.","du",["dû","du"],"<p><b>du</b> ⇔ <b>un peu de</b> : <i>Je voudrais un peu de pain, s’il vous plait.</i></p><p><b>du</b> est un <b>déterminant</b> (article partitif) : il est suivi d’un nom et indique une quantité qu’on ne compte pas.</p>"],["Il a <b>……</b> partir plus tôt.","dû",["dû","du"],"<p><b>dû</b> ⇔ <b>pu</b> : <i>Il a pu partir plus tôt.</i></p><p><b>dû</b> est le <b>participe passé</b> du verbe <i>devoir</i>. Il ne prend l’accent circonflexe qu’au masculin singulier (pour ne pas le confondre avec <i>du</i>) : <i>dû</i>, mais <i>due</i>, <i>dus</i>, <i>dues</i>.</p>"],["Ces retards sont <b>……</b> à la neige.","dus",["dû","dus"],"<p><b>Ces retards sont dus</b> ⇔ <b>Ce retard est dû</b> : <i>Ce retard est dû à la neige.</i></p><p><b>dus</b> est le participe passé de <i>devoir</i> accordé avec <i>retards</i> (masculin pluriel) : pas d’accent au pluriel.</p>"],["Il <b>……</b> rentrer à pied car le bus était en panne.","dut",["dût","dut"],"<p><b>dut</b> ⇔ <b>a dû</b> : <i>Il a dû rentrer à pied car le bus était en panne.</i></p><p><b>dut</b> est le verbe <i>devoir</i> au <b>passé simple</b> de l’indicatif (3<sup>e</sup> personne du singulier) : pas d’accent. Au pluriel : <i>ils durent</i>.</p>"],["Bien qu’il <b>……</b> se lever tôt, il resta souriant.","dût",["dut","dût"],"<p><b>dût</b> ⇔ <b>doive</b> : <i>Bien qu’il doive se lever tôt, il reste souriant.</i></p><p><b>dût</b> est le verbe <i>devoir</i> au <b>subjonctif imparfait</b> (3<sup>e</sup> personne du singulier) : on le trouve après <i>que</i> (<i>bien que</i>, <i>quoique</i>…). Il prend un accent circonflexe, comme <i>qu’il fût</i> ou <i>qu’il eût</i>.</p>"],["Nous parlons <b>……</b> film d’hier soir.","du",["du","dû"],"<p><b>du film</b> ⇔ <b>de la série</b> : <i>Nous parlons de la série d’hier soir.</i></p><p><b>du</b> est ici un <b>déterminant</b> (article défini contracté) : <b>du</b> = <i>de</i> + <i>le</i>.</p>"],["Il réclame l’argent qui lui est <b>……</b>","dû",["dus","dû"],"<p><b>l’argent qui lui est dû</b> ⇔ <b>la somme qui lui est due</b> : <i>Il réclame la somme qui lui est due.</i></p><p><b>dû</b> est le participe passé de <i>devoir</i> accordé avec <i>argent</i> (masculin singulier) : il garde son accent circonflexe (mais <i>due</i>, <i>dus</i>, <i>dues</i>).</p>"],["Surpris par l’orage, il <b>……</b> s’abriter sous un arbre.","dut",["dut","du"],"<p><b>dut</b> ⇔ <b>a dû</b> : <i>Surpris par l’orage, il a dû s’abriter sous un arbre.</i></p><p><b>dut</b> est le verbe <i>devoir</i> au <b>passé simple</b> de l’indicatif (3<sup>e</sup> personne du singulier) : pas d’accent. Au pluriel : <i>ils durent</i>.</p>"],["Quoiqu’il <b>……</b> partir tôt, il prit le temps de nous saluer.","dût",["dût","dut"],"<p><b>dût</b> ⇔ <b>doive</b> : <i>Quoiqu’il doive partir tôt, il prend le temps de nous saluer.</i></p><p><b>dût</b> est le verbe <i>devoir</i> au <b>subjonctif imparfait</b> (3<sup>e</sup> personne du singulier) : on le trouve après <i>que</i> (<i>bien que</i>, <i>quoique</i>…). Il prend un accent circonflexe, comme <i>qu’il fût</i> ou <i>qu’il eût</i>.</p>"]],"homophones5:cru-cru-crus-crut-crut":[["J’ai <b>……</b> entendre un bruit dans le grenier.","cru",["cru","crû"],"<p><b>cru</b> ⇔ <b>pensé</b> : <i>J’ai pensé entendre un bruit dans le grenier.</i></p><p><b>cru</b> est ici le <b>participe passé</b> du verbe <i>croire</i> : pas d’accent.</p>"],["Avec les orages, la rivière a beaucoup <b>……</b>","crû",["cru","crû"],"<p><b>crû</b> ⇔ <b>grossi</b> : <i>Avec les orages, la rivière a beaucoup grossi.</i></p><p><b>crû</b> est le <b>participe passé</b> du verbe <i>croitre</i> (<i>grandir</i>, <i>augmenter</i>) : l’accent circonflexe le distingue de <i>cru</i> (verbe <i>croire</i>).</p>"],["Je préfère les légumes <b>……</b>","crus",["crus","crû"],"<p><b>crus</b> ⇔ <b>cuits</b> : <i>Je préfère les légumes cuits.</i></p><p><b>crus</b> est ici un <b>adjectif</b> (<i>qui n’est pas cuit</i>) : il s’accorde avec le nom, ici <i>légumes</i> (masculin pluriel).</p>"],["Ce jour-là, je <b>……</b> d’abord qu’il plaisantait.","crus",["crut","crus"],"<p><b>je crus</b> ⇔ <b>j’ai cru</b> : <i>Ce jour-là, j’ai d’abord cru qu’il plaisantait.</i></p><p><b>crus</b> est ici le verbe <i>croire</i> au <b>passé simple</b> (1<sup>re</sup> personne du singulier) : <i>je crus</i>, <i>tu crus</i>, <i>il crut</i>.</p>"],["Il <b>……</b> voir une ombre derrière la fenêtre.","crut",["crut","crût"],"<p><b>crut</b> ⇔ <b>a cru</b> : <i>Il a cru voir une ombre derrière la fenêtre.</i></p><p><b>crut</b> est le verbe <i>croire</i> au <b>passé simple</b> de l’indicatif (3<sup>e</sup> personne du singulier) : pas d’accent. Au pluriel : <i>ils crurent</i>.</p>"],["Bien qu’il ne <b>……</b> pas en ses chances, il tenta l’examen.","crût",["crut","crût"],"<p><b>crût</b> ⇔ <b>croie</b> : <i>Bien qu’il ne croie pas en ses chances, il tente l’examen.</i></p><p><b>crût</b> est le verbe <i>croire</i> au <b>subjonctif imparfait</b> (3<sup>e</sup> personne du singulier) : on le trouve après <i>que</i>. Il prend un accent circonflexe, comme <i>qu’il fût</i>. Attention : <i>il crût</i> est aussi le passé simple de <i>croitre</i>.</p>"],["Le poisson <b>……</b> se mange avec du citron.","cru",["crû","cru"],"<p><b>cru</b> ⇔ <b>cuit</b> : <i>Le poisson cuit se mange avec du citron.</i></p><p><b>cru</b> est ici un <b>adjectif</b> (<i>qui n’est pas cuit</i>) : il s’accorde avec le nom, ici <i>poisson</i> (masculin singulier).</p>"],["En un an, ce jeune chêne a <b>……</b> de plusieurs centimètres.","crû",["crû","cru"],"<p><b>crû</b> ⇔ <b>grandi</b> : <i>En un an, ce jeune chêne a grandi de plusieurs centimètres.</i></p><p><b>crû</b> est le <b>participe passé</b> du verbe <i>croitre</i> (<i>grandir</i>, <i>augmenter</i>) : l’accent circonflexe le distingue de <i>cru</i> (verbe <i>croire</i>).</p>"],["Il fallait qu’on le <b>……</b> sur parole.","crût",["crût","crut"],"<p><b>crût</b> ⇔ <b>croie</b> : <i>Il faut qu’on le croie sur parole.</i></p><p><b>crût</b> est le verbe <i>croire</i> au <b>subjonctif imparfait</b> (3<sup>e</sup> personne du singulier) : on le trouve après <i>que</i>. Il prend un accent circonflexe, comme <i>qu’il fût</i>. Attention : <i>il crût</i> est aussi le passé simple de <i>croitre</i>.</p>"]],"homophones5:quoique-quoi-que":[["<b>……</b> il pleuve, nous irons nous promener.","Quoiqu’",["Quoi qu’","Quoiqu’"],"<p><b>Quoiqu’</b> ⇔ <b>Bien qu’</b> : <i>Bien qu’il pleuve, nous irons nous promener.</i></p><p><b>quoique</b> (en un mot) est une <b>conjonction de subordination</b> : il veut dire <i>bien que</i> et il est suivi du subjonctif. Devant une voyelle, il s’élide : <i>quoiqu’il</i>.</p>"],["<b>……</b> tu fasses, fais-le avec soin.","Quoi que",["Quoique","Quoi que"],"<p><b>Quoi que</b> ⇔ <b>Quelle que soit la chose que</b> : <i>Quelle que soit la chose que tu fasses, fais-le avec soin.</i></p><p><b>quoi que</b> (en deux mots) veut dire <i>quelle que soit la chose que</i> : <b>quoi</b> est un pronom. Test : <i>bien que</i> ne donne pas de sens ici.</p>"],["Il est venu au match, <b>……</b> il fût malade.","quoiqu’",["quoiqu’","quoi qu’"],"<p><b>quoiqu’</b> ⇔ <b>bien qu’</b> : <i>Il est venu au match, bien qu’il fût malade.</i></p><p><b>quoique</b> (en un mot) est une <b>conjonction de subordination</b> : il veut dire <i>bien que</i> et il est suivi du subjonctif. Devant une voyelle, il s’élide : <i>quoiqu’il</i>.</p>"],["<b>……</b> il arrive, garde ton calme.","Quoi qu’",["Quoiqu’","Quoi qu’"],"<p><b>Quoi qu’il arrive</b> ⇔ <b>Quelle que soit la chose qui arrive</b> : <i>Quelle que soit la chose qui arrive, garde ton calme.</i></p><p><b>quoi que</b> (en deux mots) veut dire <i>quelle que soit la chose que</i> : <b>quoi</b> est un pronom. Test : <i>bien que</i> ne donne pas de sens ici.</p>"],["<b>……</b> fatigué, il a terminé la course.","Quoique",["Quoique","Quoi que"],"<p><b>Quoique</b> ⇔ <b>Bien que</b> : <i>Bien que fatigué, il a terminé la course.</i></p><p><b>quoique</b> (en un mot) est une <b>conjonction de subordination</b> : il veut dire <i>bien que</i> et il est suivi du subjonctif. Devant une voyelle, il s’élide : <i>quoiqu’il</i>.</p>"],["Ne réponds pas, <b>……</b> on te dise.","quoi qu’",["quoi qu’","quoiqu’"],"<p><b>quoi qu’on te dise</b> ⇔ <b>quelle que soit la chose qu’on te dise</b> : <i>Ne réponds pas, quelle que soit la chose qu’on te dise.</i></p><p><b>quoi que</b> (en deux mots) veut dire <i>quelle que soit la chose que</i> : <b>quoi</b> est un pronom. Test : <i>bien que</i> ne donne pas de sens ici.</p>"]],"homophones5:quel-que-quelque":[["J’ai lu <b>……</b> pages de ce roman.","quelques",["quelles que","quelques"],"<p><b>quelques</b> ⇔ <b>plusieurs</b> : <i>J’ai lu plusieurs pages de ce roman.</i></p><p><b>quelques</b> est un <b>déterminant indéfini</b> : il est suivi d’un nom (<i>pages</i>).</p>"],["<b>……</b> soit ton choix, je le respecterai.","Quel que",["Quelque","Quel que"],"<p><b>quel que</b> s’écrit en deux mots devant le verbe <i>être</i> au subjonctif (<i>soit</i>, <i>soient</i>) : <b>quel</b> s’accorde avec le sujet du verbe, ici <i>ton choix</i> (masculin singulier).</p>"],["<b>……</b> soient tes raisons, tu dois t’excuser.","Quelles que",["Quelles que","Quelques"],"<p><b>quelles que</b> s’écrit en deux mots devant le verbe <i>être</i> au subjonctif (<i>soit</i>, <i>soient</i>) : <b>quelles</b> s’accorde avec le sujet du verbe, ici <i>tes raisons</i> (féminin pluriel).</p>"],["Mon frère a <b>……</b> difficultés en anglais.","quelques",["quelques","quels que"],"<p><b>quelques</b> ⇔ <b>plusieurs</b> : <i>Mon frère a plusieurs difficultés en anglais.</i></p><p><b>quelques</b> est un <b>déterminant indéfini</b> : il est suivi d’un nom (<i>difficultés</i>).</p>"],["<b>……</b> soit la météo, nous partirons demain.","Quelle que",["Quelle que","Quelque"],"<p><b>quelle que</b> s’écrit en deux mots devant le verbe <i>être</i> au subjonctif (<i>soit</i>, <i>soient</i>) : <b>quelle</b> s’accorde avec le sujet du verbe, ici <i>la météo</i> (féminin singulier).</p>"],["Tu trouveras bien <b>……</b> solution.","quelque",["quel que","quelque"],"<p><b>quelque</b> ⇔ <b>une</b> : <i>Tu trouveras bien une solution.</i></p><p><b>quelque</b> est un <b>déterminant indéfini</b> : il est suivi d’un nom (<i>solution</i>, au singulier).</p>"],["<b>……</b> soient les résultats, bravo pour tes efforts !","Quels que",["Quelques","Quels que"],"<p><b>quels que</b> s’écrit en deux mots devant le verbe <i>être</i> au subjonctif (<i>soit</i>, <i>soient</i>) : <b>quels</b> s’accorde avec le sujet du verbe, ici <i>les résultats</i> (masculin pluriel).</p>"]],"homophones5:quelquefois-quelques-fois":[["Je vais <b>……</b> au cinéma avec mes cousins.","quelquefois",["quelques fois","quelquefois"],"<p><b>quelquefois</b> ⇔ <b>parfois</b> : <i>Je vais parfois au cinéma avec mes cousins.</i></p><p><b>quelquefois</b> (en un mot) est un <b>adverbe</b> : il veut dire <i>parfois</i>.</p>"],["Il a sonné <b>……</b> avant qu’on lui ouvre.","quelques fois",["quelques fois","quelquefois"],"<p><b>quelques fois</b> ⇔ <b>trois fois</b> : <i>Il a sonné trois fois avant qu’on lui ouvre.</i></p><p><b>quelques fois</b> (en deux mots) = <b>quelques</b> (déterminant indéfini) + <b>fois</b> (nom) : il veut dire <i>un petit nombre de fois</i>, qu’on pourrait compter.</p>"],["Il neige <b>……</b> en mars.","quelquefois",["quelquefois","quelques fois"],"<p><b>quelquefois</b> ⇔ <b>parfois</b> : <i>Il neige parfois en mars.</i></p><p><b>quelquefois</b> (en un mot) est un <b>adverbe</b> : il veut dire <i>parfois</i>.</p>"],["Je ne suis venu ici que <b>……</b> : je connais mal le quartier.","quelques fois",["quelquefois","quelques fois"],"<p><b>quelques fois</b> ⇔ <b>deux fois</b> : <i>Je ne suis venu ici que deux fois.</i></p><p><b>quelques fois</b> (en deux mots) = <b>quelques</b> (déterminant indéfini) + <b>fois</b> (nom) : il veut dire <i>un petit nombre de fois</i>, qu’on pourrait compter.</p>"],["Ma grand-mère oublie <b>……</b> ses lunettes chez nous.","quelquefois",["quelquefois","quelques fois"],"<p><b>quelquefois</b> ⇔ <b>parfois</b> : <i>Ma grand-mère oublie parfois ses lunettes chez nous.</i></p><p><b>quelquefois</b> (en un mot) est un <b>adverbe</b> : il veut dire <i>parfois</i>.</p>"]],"homophones5:a-faire-affaire":[["J’ai encore beaucoup de devoirs <b>……</b>","à faire",["affaire","à faire"],"<p><b>à faire</b> ⇔ <b>à terminer</b> : <i>J’ai encore beaucoup de devoirs à terminer.</i></p><p><b>à faire</b> = <b>à</b> (préposition) + <b>faire</b> (verbe à l’infinitif) : on peut le remplacer par un autre verbe à l’infinitif.</p>"],["Ce vieux sac fera l’<b>……</b>","affaire",["affaire","à faire"],"<p><b>fera l’affaire</b> ⇔ <b>conviendra</b> : <i>Ce vieux sac conviendra.</i></p><p><b>affaire</b> est un <b>nom</b> : il peut être précédé d’un déterminant (<i>une affaire</i>, <i>mes affaires</i>).</p>"],["Range tes <b>……</b> dans ton cartable.","affaires",["à faire","affaires"],"<p><b>tes affaires</b> ⇔ <b>tes cahiers</b> : <i>Range tes cahiers dans ton cartable.</i></p><p><b>affaires</b> est un <b>nom</b> : il peut être précédé d’un déterminant (<i>une affaire</i>, <i>mes affaires</i>).</p>"],["Il reste tant de choses <b>……</b> avant le départ !","à faire",["à faire","affaire"],"<p><b>à faire</b> ⇔ <b>à préparer</b> : <i>Il reste tant de choses à préparer avant le départ !</i></p><p><b>à faire</b> = <b>à</b> (préposition) + <b>faire</b> (verbe à l’infinitif) : on peut le remplacer par un autre verbe à l’infinitif.</p>"],["Si tu continues, tu auras <b>……</b> à moi !","affaire",["à faire","affaire"],"<p><b>avoir affaire à quelqu’un</b> ⇔ <b>avoir à traiter avec quelqu’un</b> : <i>Si tu continues, tu auras à traiter avec moi !</i></p><p><b>affaire</b> est un <b>nom</b> : il peut être précédé d’un déterminant (<i>une affaire</i>, <i>mes affaires</i>).</p>"],["Ce cartable en solde, c’est une bonne <b>……</b> !","affaire",["affaire","à faire"],"<p><b>une bonne affaire</b> ⇔ <b>un bon achat</b> : <i>Ce cartable en solde, c’est un bon achat !</i></p><p><b>affaire</b> est un <b>nom</b> : il peut être précédé d’un déterminant (<i>une affaire</i>, <i>mes affaires</i>).</p>"]],"homophones5:davantage-d’avantage":[["Tu devrais lire <b>……</b> pour progresser.","davantage",["d’avantage","davantage"],"<p><b>davantage</b> ⇔ <b>plus</b> : <i>Tu devrais lire plus pour progresser.</i></p><p><b>davantage</b> (en un mot) est un <b>adverbe</b> : il veut dire <i>plus</i>.</p>"],["Je ne vois pas <b>……</b> à partir si tôt.","d’avantage",["davantage","d’avantage"],"<p><b>d’avantage</b> ⇔ <b>d’intérêt</b> : <i>Je ne vois pas d’intérêt à partir si tôt.</i></p><p><b>d’avantage</b> = <b>d’</b> (<i>de</i>) + <b>avantage</b> (nom) : un <i>avantage</i> est un bénéfice, un atout.</p>"],["Ce dessert me plait <b>……</b> que l’autre.","davantage",["davantage","d’avantage"],"<p><b>davantage</b> ⇔ <b>plus</b> : <i>Ce dessert me plait plus que l’autre.</i></p><p><b>davantage</b> (en un mot) est un <b>adverbe</b> : il veut dire <i>plus</i>.</p>"],["Ce téléphone offre beaucoup <b>……</b>","d’avantages",["d’avantages","davantage"],"<p><b>d’avantages</b> ⇔ <b>d’atouts</b> : <i>Ce téléphone offre beaucoup d’atouts.</i></p><p><b>d’avantage</b> = <b>d’</b> (<i>de</i>) + <b>avantage</b> (nom) : un <i>avantage</i> est un bénéfice, un atout.</p><p>Ici, <b>avantages</b> est au pluriel (<i>beaucoup de</i>).</p>"],["Tricher ne procure pas <b>……</b> durable.","d’avantage",["davantage","d’avantage"],"<p><b>d’avantage</b> ⇔ <b>de bénéfice</b> : <i>Tricher ne procure pas de bénéfice durable.</i></p><p><b>d’avantage</b> = <b>d’</b> (<i>de</i>) + <b>avantage</b> (nom) : un <i>avantage</i> est un bénéfice, un atout.</p>"]],"homophones6:voir-voire":[["Viens <b>……</b> mon nouveau vélo !","voir",["voire","voir"],"<p><b>voir</b> ⇔ <b>regarder</b> : <i>Viens regarder mon nouveau vélo !</i></p><p><b>voir</b> est un <b>verbe</b> à l’infinitif : on peut le remplacer par un autre verbe à l’infinitif.</p>"],["Ce travail prendra des heures, <b>……</b> des jours.","voire",["voire","voir"],"<p><b>voire</b> ⇔ <b>et même</b> : <i>Ce travail prendra des heures, et même des jours.</i></p><p><b>voire</b> (avec un <i>e</i>) est un <b>adverbe</b> : il veut dire <i>et même</i> et renforce ce qui précède.</p>"],["D’ici, je n’arrive pas à <b>……</b> le tableau.","voir",["voir","voire"],"<p><b>voir</b> ⇔ <b>lire</b> : <i>D’ici, je n’arrive pas à lire le tableau.</i></p><p><b>voir</b> est un <b>verbe</b> à l’infinitif : on peut le remplacer par un autre verbe à l’infinitif.</p>"],["Grimper là-haut est difficile, <b>……</b> impossible.","voire",["voir","voire"],"<p><b>voire</b> ⇔ <b>et même</b> : <i>Grimper là-haut est difficile, et même impossible.</i></p><p><b>voire</b> (avec un <i>e</i>) est un <b>adverbe</b> : il veut dire <i>et même</i> et renforce ce qui précède.</p>"]],"homophones6:cense-sense":[["Tu es <b>……</b> rendre ton exposé demain.","censé",["censé","sensé"],"<p><b>censé</b> ⇔ <b>supposé</b> : <i>Tu es supposé rendre ton exposé demain.</i></p><p><b>censé</b> (avec un <i>c</i>) est un <b>adjectif</b> qui veut dire <i>supposé</i> : il est suivi d’un verbe à l’infinitif. Il s’accorde avec le nom ou le pronom auquel il se rapporte, ici <i>tu</i> (masculin singulier).</p>"],["Voilà une réponse très <b>……</b>","sensée",["censée","sensée"],"<p><b>sensée</b> ⇔ <b>raisonnable</b> : <i>Voilà une réponse très raisonnable.</i></p><p><b>sensée</b> (avec un <i>s</i>, comme <i>le bon sens</i>) est un <b>adjectif</b> qui veut dire <i>raisonnable</i> : il s’accorde avec le nom auquel il se rapporte, ici <i>réponse</i> (féminin singulier).</p>"],["Les élèves sont <b>……</b> arriver à huit heures.","censés",["censés","sensés"],"<p><b>censés</b> ⇔ <b>supposés</b> : <i>Les élèves sont supposés arriver à huit heures.</i></p><p><b>censés</b> (avec un <i>c</i>) est un <b>adjectif</b> qui veut dire <i>supposé</i> : il est suivi d’un verbe à l’infinitif. Il s’accorde avec le nom ou le pronom auquel il se rapporte, ici <i>élèves</i> (masculin pluriel).</p>"],["C’est un garçon calme et <b>……</b>","sensé",["censé","sensé"],"<p><b>sensé</b> ⇔ <b>raisonnable</b> : <i>C’est un garçon calme et raisonnable.</i></p><p><b>sensé</b> (avec un <i>s</i>, comme <i>le bon sens</i>) est un <b>adjectif</b> qui veut dire <i>raisonnable</i> : il s’accorde avec le nom auquel il se rapporte, ici <i>garçon</i> (masculin singulier).</p>"]],"homophones6:foi-fois-foie":[["Je te l’ai déjà répété trois <b>……</b>","fois",["foi","fois"],"<p><b>trois fois</b> ⇔ <b>quatre fois</b> : <i>Je te l’ai déjà répété quatre fois.</i></p><p><b>fois</b> est un <b>nom</b> féminin qui sert à compter (<i>une fois</i>, <i>deux fois</i>) : il prend toujours un <i>s</i>, même au singulier.</p>"],["Il est de bonne <b>……</b>","foi",["foie","foi"],"<p><b>de bonne foi</b> ⇔ <b>sincère</b> : <i>Il est sincère.</i></p><p><b>foi</b> est un <b>nom</b> féminin : il veut dire <i>la confiance</i> ou <i>la croyance</i> (<i>avoir foi en quelqu’un</i>, <i>être de bonne foi</i>).</p>"],["Le <b>……</b> est un organe qui aide à digérer.","foie",["foie","fois"],"<p><b>Le foie</b> ⇔ <b>L’estomac</b> : <i>L’estomac est un organe qui aide à digérer.</i></p><p><b>foie</b> est un <b>nom</b> masculin (<i>le foie</i>) : c’est un organe du corps qui aide à digérer.</p>"],["Il était une <b>……</b>, dans un pays lointain, un roi très sage.","fois",["fois","foie"],"<p><b>une fois</b> ⇔ <b>un jour</b> : <i>Il était un jour, dans un pays lointain, un roi très sage.</i></p><p><b>fois</b> est un <b>nom</b> féminin qui sert à compter (<i>une fois</i>, <i>deux fois</i>) : il prend toujours un <i>s</i>, même au singulier.</p>"],["J’ai pleinement <b>……</b> en toi.","foi",["fois","foi"],"<p><b>foi</b> ⇔ <b>confiance</b> : <i>J’ai pleinement confiance en toi.</i></p><p><b>foi</b> est un <b>nom</b> féminin : il veut dire <i>la confiance</i> ou <i>la croyance</i> (<i>avoir foi en quelqu’un</i>, <i>être de bonne foi</i>).</p>"],["Mon chat adore le pâté de <b>……</b>","foie",["foie","foi"],"<p><b>de foie</b> ⇔ <b>de lapin</b> : <i>Mon chat adore le pâté de lapin.</i></p><p><b>foie</b> est un <b>nom</b> masculin (<i>le foie</i>) : c’est un organe du corps qui aide à digérer.</p>"]],"homophones6:conte-compte-comte":[["Le soir, ma mère me lit un <b>……</b> de fées.","conte",["compte","conte"],"<p><b>un conte</b> ⇔ <b>une histoire</b> : <i>Le soir, ma mère me lit une histoire de fées.</i></p><p><b>conte</b> est un <b>nom</b> : c’est un récit imaginaire, souvent merveilleux (<i>un conte de fées</i>). Même famille que <i>raconter</i>, <i>conteur</i>.</p>"],["Le <b>……</b> et la comtesse habitaient un château.","comte",["comte","conte"],"<p><b>Le comte et la comtesse</b> ⇔ <b>Le duc et la duchesse</b> : <i>Le duc et la duchesse habitaient un château.</i></p><p><b>comte</b> est un <b>nom</b> : c’est un titre de noblesse. Même famille que <i>comtesse</i>, <i>comté</i>.</p>"],["Avant de jouer, il <b>……</b> ses billes.","compte",["conte","compte"],"<p><b>il compte</b> ⇔ <b>il comptait</b> : <i>Avant de jouer, il comptait ses billes.</i></p><p><b>compte</b> est ici le verbe <i>compter</i> au <b>présent</b> (3<sup>e</sup> personne du singulier) : <i>il compte</i>, comme <i>il chante</i>.</p>"],["Fais le <b>……</b> des invités pour la fête.","compte",["comte","compte"],"<p><b>le compte</b> ⇔ <b>le total</b> : <i>Fais le total des invités pour la fête.</i></p><p><b>compte</b> est ici un <b>nom</b> qui a un rapport avec les nombres : même famille que <i>compter</i>, <i>comptable</i>.</p>"],["<i>Le Petit Chaperon rouge</i> est un <b>……</b> célèbre.","conte",["conte","comte"],"<p><b>un conte</b> ⇔ <b>une histoire</b> : <i><i>Le Petit Chaperon rouge</i> est une histoire célèbre.</i></p><p><b>conte</b> est un <b>nom</b> : c’est un récit imaginaire, souvent merveilleux (<i>un conte de fées</i>). Même famille que <i>raconter</i>, <i>conteur</i>.</p>"],["Le <b>……</b> est arrivé au bal dans un carrosse doré.","comte",["compte","comte"],"<p><b>Le comte</b> ⇔ <b>Le marquis</b> : <i>Le marquis est arrivé au bal dans un carrosse doré.</i></p><p><b>comte</b> est un <b>nom</b> : c’est un titre de noblesse. Même famille que <i>comtesse</i>, <i>comté</i>.</p>"]],"homophones6:tache-tache":[["J’ai fait une <b>……</b> de chocolat sur mon tee-shirt.","tache",["tâche","tache"],"<p><b>une tache</b> ⇔ <b>une marque</b> : <i>J’ai fait une marque de chocolat sur mon tee-shirt.</i></p><p><b>tache</b> (sans accent) est un <b>nom</b> : c’est une marque de saleté ou une petite zone de couleur (<i>une tache d’encre</i>, <i>les taches du guépard</i>).</p>"],["Chacun a reçu une <b>……</b> à accomplir.","tâche",["tâche","tache"],"<p><b>une tâche</b> ⇔ <b>un travail</b> : <i>Chacun a reçu un travail à accomplir.</i></p><p><b>tâche</b> (avec un accent circonflexe) est un <b>nom</b> : il veut dire <i>un travail à faire</i>. Même famille que <i>tâcher de</i> (<i>essayer de</i>).</p>"],["Le pelage du guépard est couvert de <b>……</b> noires.","taches",["tâches","taches"],"<p><b>taches</b> ⇔ <b>marques</b> : <i>Le pelage du guépard est couvert de marques noires.</i></p><p><b>taches</b> (sans accent) est un <b>nom</b> : c’est une marque de saleté ou une petite zone de couleur (<i>une tache d’encre</i>, <i>les taches du guépard</i>).</p>"],["Ranger la classe est une <b>……</b> difficile.","tâche",["tache","tâche"],"<p><b>une tâche</b> ⇔ <b>un travail</b> : <i>Ranger la classe est un travail difficile.</i></p><p><b>tâche</b> (avec un accent circonflexe) est un <b>nom</b> : il veut dire <i>un travail à faire</i>. Même famille que <i>tâcher de</i> (<i>essayer de</i>).</p>"]],"homophones6:mur-mur":[["Ce melon n’est pas encore <b>……</b>","mûr",["mur","mûr"],"<p><b>mûr</b> ⇔ <b>prêt à être mangé</b> : <i>Ce melon n’est pas encore prêt à être mangé.</i></p><p><b>mûr</b> est un <b>adjectif</b> qui veut dire <i>prêt à être mangé</i> : il garde son accent circonflexe au féminin et au pluriel (<i>mûre</i>, <i>mûrs</i>, <i>mûres</i>). Ici, il s’accorde avec <i>melon</i> (masculin singulier).</p>"],["Le ballon a rebondi contre le <b>……</b>","mur",["mur","mûr"],"<p><b>le mur</b> ⇔ <b>la palissade</b> : <i>Le ballon a rebondi contre la palissade.</i></p><p><b>mur</b> est un <b>nom</b> : c’est une construction en pierres, en briques ou en béton.</p>"],["Ces abricots sont bien <b>……</b>","mûrs",["murs","mûrs"],"<p><b>mûrs</b> ⇔ <b>sucrés</b> : <i>Ces abricots sont bien sucrés.</i></p><p><b>mûrs</b> est un <b>adjectif</b> qui veut dire <i>prêt à être mangé</i> : il garde son accent circonflexe au féminin et au pluriel (<i>mûre</i>, <i>mûrs</i>, <i>mûres</i>). Ici, il s’accorde avec <i>abricots</i> (masculin pluriel).</p>"],["Nous avons accroché nos dessins sur les <b>……</b> de la classe.","murs",["mûrs","murs"],"<p><b>les murs</b> ⇔ <b>les portes</b> : <i>Nous avons accroché nos dessins sur les portes de la classe.</i></p><p><b>murs</b> est un <b>nom</b> : c’est une construction en pierres, en briques ou en béton.</p>"]],"homophones6:cour-cours-court":[["Les élèves jouent dans la <b>……</b> de récréation.","cour",["cours","cour"],"<p><b>la cour</b> ⇔ <b>le préau</b> : <i>Les élèves jouent dans le préau.</i></p><p><b>cour</b> est un <b>nom</b> féminin (<i>la cour</i>) : c’est un espace entouré de murs ou de bâtiments, ou l’entourage d’un roi. Pas de lettre finale.</p>"],["Demain, j’ai un <b>……</b> de piano.","cours",["cours","cour"],"<p><b>un cours</b> ⇔ <b>une leçon</b> : <i>Demain, j’ai une leçon de piano.</i></p><p><b>cours</b> est ici un <b>nom</b> masculin : une leçon (<i>un cours de maths</i>) ou le trajet d’une rivière (<i>un cours d’eau</i>). Il prend un <i>s</i>, même au singulier.</p>"],["Ce film est trop <b>……</b>","court",["cours","court"],"<p><b>court</b> ⇔ <b>courte</b> : <i>Cette histoire est trop courte.</i></p><p><b>court</b> est un <b>adjectif</b> qui veut dire <i>pas long</i> : au féminin, on entend le <i>t</i> (<i>courte</i>).</p>"],["Tu <b>……</b> plus vite que moi.","cours",["cours","court"],"<p><b>tu cours</b> ⇔ <b>tu courais</b> : <i>Tu courais plus vite que moi.</i></p><p><b>cours</b> est ici le verbe <i>courir</i> au <b>présent</b> (2<sup>e</sup> personne du singulier) : <i>je cours</i>, <i>tu cours</i>, mais <i>il court</i>.</p>"],["Le chien <b>……</b> après le facteur.","court",["cours","court"],"<p><b>il court</b> ⇔ <b>il courait</b> : <i>Le chien courait après le facteur.</i></p><p><b>court</b> est ici le verbe <i>courir</i> au <b>présent</b> (3<sup>e</sup> personne du singulier) : <i>il court</i>, mais <i>je cours</i>, <i>tu cours</i>.</p>"],["Le roi et sa <b>……</b> s’installèrent à Versailles.","cour",["court","cour"],"<p><b>sa cour</b> ⇔ <b>son entourage</b> : <i>Le roi et son entourage s’installèrent à Versailles.</i></p><p><b>cour</b> est un <b>nom</b> féminin (<i>la cour</i>) : c’est un espace entouré de murs ou de bâtiments, ou l’entourage d’un roi. Pas de lettre finale.</p>"]],"homophones6:verre-vert-vers-ver":[["Je bois un <b>……</b> d’eau.","verre",["verre","vert"],"<p><b>un verre</b> ⇔ <b>une tasse</b> : <i>Je bois une tasse d’eau.</i></p><p><b>verre</b> est un <b>nom</b> : c’est une matière transparente ou un récipient pour boire.</p>"],["Il porte un pull <b>……</b>","vert",["ver","vert"],"<p><b>un pull vert</b> ⇔ <b>une veste verte</b> : <i>Il porte une veste verte.</i></p><p><b>vert</b> est un <b>adjectif</b> de couleur : au féminin, on entend le <i>t</i> (<i>verte</i>).</p>"],["Nous marchons <b>……</b> la plage.","vers",["vers","verre"],"<p><b>vers</b> ⇔ <b>en direction de</b> : <i>Nous marchons en direction de la plage.</i></p><p><b>vers</b> est ici une <b>préposition</b> : elle indique une direction ou un moment approximatif (<i>vers midi</i>).</p>"],["Après la pluie, un <b>……</b> de terre sort du sol.","ver",["vers","ver"],"<p><b>un ver</b> ⇔ <b>un escargot</b> : <i>Après la pluie, un escargot sort du sol.</i></p><p><b>ver</b> est un <b>nom</b> : c’est un petit animal au corps mou et sans pattes (<i>un ver de terre</i>).</p>"],["Ce poème compte douze <b>……</b>","vers",["verres","vers"],"<p><b>douze vers</b> ⇔ <b>douze lignes</b> : <i>Ce poème compte douze lignes.</i></p><p><b>vers</b> est ici un <b>nom</b> : c’est une ligne d’un poème. Il prend un <i>s</i>, même au singulier.</p>"],["Le pêcheur accroche un <b>……</b> à son hameçon.","ver",["ver","verre"],"<p><b>un ver</b> ⇔ <b>un appât</b> : <i>Le pêcheur accroche un appât à son hameçon.</i></p><p><b>ver</b> est un <b>nom</b> : c’est un petit animal au corps mou et sans pattes (<i>un ver de terre</i>).</p>"],["Cette carafe est en <b>……</b> soufflé.","verre",["vers","verre"],"<p><b>en verre</b> ⇔ <b>en plastique</b> : <i>Cette carafe est en plastique.</i></p><p><b>verre</b> est un <b>nom</b> : c’est une matière transparente ou un récipient pour boire.</p>"]],"homophones6:peu-peut-peux":[["Il a très <b>……</b> dormi cette nuit.","peu",["peu","peut"],"<p><b>très peu</b> ⇔ <b>pas beaucoup</b> : <i>Il n’a pas beaucoup dormi cette nuit.</i></p><p><b>peu</b> est un <b>adverbe</b> : il veut dire <i>pas beaucoup</i> (<i>un peu de</i> = <i>une petite quantité de</i>). Il est invariable.</p>"],["Elle <b>……</b> venir avec nous.","peut",["peu","peut"],"<p><b>elle peut</b> ⇔ <b>elle pouvait</b> : <i>Elle pouvait venir avec nous.</i></p><p><b>peut</b> est le verbe <i>pouvoir</i> au <b>présent</b> (3<sup>e</sup> personne du singulier) : <i>il peut</i>, <i>elle peut</i>, <i>on peut</i>.</p>"],["Est-ce que je <b>……</b> sortir ?","peux",["peux","peut"],"<p><b>je peux</b> ⇔ <b>je pouvais</b> : <i>Est-ce que je pouvais sortir ?</i></p><p><b>peux</b> est le verbe <i>pouvoir</i> au <b>présent</b> (1<sup>re</sup> personne du singulier) : <i>je peux</i>, <i>tu peux</i>, mais <i>il peut</i>.</p>"],["Tu <b>……</b> m’aider à porter ce carton ?","peux",["peu","peux"],"<p><b>tu peux</b> ⇔ <b>tu pouvais</b> : <i>Tu pouvais m’aider à porter ce carton ?</i></p><p><b>peux</b> est le verbe <i>pouvoir</i> au <b>présent</b> (2<sup>e</sup> personne du singulier) : <i>je peux</i>, <i>tu peux</i>, mais <i>il peut</i>.</p>"],["On <b>……</b> toujours essayer.","peut",["peux","peut"],"<p><b>on peut</b> ⇔ <b>on pouvait</b> : <i>On pouvait toujours essayer.</i></p><p><b>peut</b> est le verbe <i>pouvoir</i> au <b>présent</b> (3<sup>e</sup> personne du singulier) : <i>il peut</i>, <i>elle peut</i>, <i>on peut</i>.</p>"],["Ajoute un <b>……</b> de sel dans la soupe.","peu",["peux","peu"],"<p><b>un peu de</b> ⇔ <b>une pincée de</b> : <i>Ajoute une pincée de sel dans la soupe.</i></p><p><b>peu</b> est un <b>adverbe</b> : il veut dire <i>pas beaucoup</i> (<i>un peu de</i> = <i>une petite quantité de</i>). Il est invariable.</p>"]],"homophones7:travail-travaille":[["Mon père <b>……</b> dans un hôpital.","travaille",["travail","travaille"],"<p><b>il travaille</b> ⇔ <b>il travaillait</b> : <i>Mon père travaillait dans un hôpital.</i></p><p><b>travaille</b> est le verbe <i>travailler</i> au <b>présent</b> (3<sup>e</sup> personne du singulier) : <i>je travaille</i>, <i>tu travailles</i>, <i>il travaille</i>, <i>ils travaillent</i>. Le verbe conjugué garde le <i>e</i> final.</p>"],["Ce <b>……</b> m’a pris tout l’après-midi.","travail",["travail","travaille"],"<p><b>Ce travail</b> ⇔ <b>Ce devoir</b> : <i>Ce devoir m’a pris tout l’après-midi.</i></p><p><b>travail</b> est un <b>nom</b> masculin, précédé du déterminant <i>ce</i> : les noms masculins en <i>-ail</i> s’écrivent sans <i>e</i> final.</p>"],["Tu <b>……</b> trop tard le soir.","travailles",["travailles","travail"],"<p><b>tu travailles</b> ⇔ <b>tu travaillais</b> : <i>Tu travaillais trop tard le soir.</i></p><p><b>travailles</b> est le verbe <i>travailler</i> au <b>présent</b> (2<sup>e</sup> personne du singulier) : <i>je travaille</i>, <i>tu travailles</i>, <i>il travaille</i>, <i>ils travaillent</i>. Le verbe conjugué garde le <i>e</i> final.</p>"],["Les ouvriers <b>……</b> sur le chantier.","travaillent",["travaillent","travail"],"<p><b>ils travaillent</b> ⇔ <b>ils travaillaient</b> : <i>Les ouvriers travaillaient sur le chantier.</i></p><p><b>travaillent</b> est le verbe <i>travailler</i> au <b>présent</b> (3<sup>e</sup> personne du pluriel) : <i>je travaille</i>, <i>tu travailles</i>, <i>il travaille</i>, <i>ils travaillent</i>. Le verbe conjugué garde le <i>e</i> final.</p>"]],"homophones7:conseil-conseille":[["Je te <b>……</b> de prendre un parapluie.","conseille",["conseil","conseille"],"<p><b>je conseille</b> ⇔ <b>je conseillais</b> : <i>Je te conseillais de prendre un parapluie.</i></p><p><b>conseille</b> est le verbe <i>conseiller</i> au <b>présent</b> (1<sup>re</sup> personne du singulier) : <i>je conseille</i>, <i>tu conseilles</i>, <i>il conseille</i>, <i>ils conseillent</i>. Le verbe conjugué garde le <i>e</i> final.</p>"],["Merci pour ce bon <b>……</b>","conseil",["conseil","conseille"],"<p><b>ce bon conseil</b> ⇔ <b>ce bon plan</b> : <i>Merci pour ce bon plan.</i></p><p><b>conseil</b> est un <b>nom</b> masculin, précédé du déterminant <i>ce</i> : les noms masculins en <i>-eil</i> s’écrivent sans <i>e</i> final.</p>"],["Mes amis me donnent souvent de bons <b>……</b>","conseils",["conseils","conseilles"],"<p><b>de bons conseils</b> ⇔ <b>de bons plans</b> : <i>Mes amis me donnent souvent de bons plans.</i></p><p><b>conseils</b> est un <b>nom</b> masculin, précédé du déterminant <i>de</i> : les noms masculins en <i>-eil</i> s’écrivent sans <i>e</i> final. Ici, il est au pluriel : il prend un <i>s</i>.</p>"]],"homophones7:reveil-reveille":[["Mon <b>……</b> sonne à sept heures.","réveil",["réveil","réveille"],"<p><b>Mon réveil</b> ⇔ <b>Mon téléphone</b> : <i>Mon téléphone sonne à sept heures.</i></p><p><b>réveil</b> est un <b>nom</b> masculin, précédé du déterminant <i>mon</i> : les noms masculins en <i>-eil</i> s’écrivent sans <i>e</i> final.</p>"],["Chut, tu <b>……</b> le bébé !","réveilles",["réveilles","réveils"],"<p><b>tu réveilles</b> ⇔ <b>tu réveillais</b> : <i>Chut, tu réveillais le bébé !</i></p><p><b>réveilles</b> est le verbe <i>réveiller</i> au <b>présent</b> (2<sup>e</sup> personne du singulier) : <i>je réveille</i>, <i>tu réveilles</i>, <i>il réveille</i>, <i>ils réveillent</i>. Le verbe conjugué garde le <i>e</i> final.</p>"],["Les coqs <b>……</b> toute la ferme.","réveillent",["réveil","réveillent"],"<p><b>ils réveillent</b> ⇔ <b>ils réveillaient</b> : <i>Les coqs réveillaient toute la ferme.</i></p><p><b>réveillent</b> est le verbe <i>réveiller</i> au <b>présent</b> (3<sup>e</sup> personne du pluriel) : <i>je réveille</i>, <i>tu réveilles</i>, <i>il réveille</i>, <i>ils réveillent</i>. Le verbe conjugué garde le <i>e</i> final.</p>"],["Ne <b>……</b> pas ton petit frère !","réveille",["réveille","réveil"],"<p><b>ne réveille pas</b> ⇔ <b>ne dérange pas</b> : <i>Ne dérange pas ton petit frère !</i></p><p><b>réveille</b> est le verbe <i>réveiller</i> à l’<b>impératif présent</b> (2<sup>e</sup> personne du singulier) : <i>réveille</i>, <i>réveillons</i>, <i>réveillez</i>. À l’impératif, les verbes en <i>-er</i> ne prennent pas de <i>s</i>.</p>"]],"homophones7:accueil-accueille":[["Adressez-vous à l’<b>……</b> du collège.","accueil",["accueil","accueille"],"<p><b>l’accueil</b> ⇔ <b>le secrétariat</b> : <i>Adressez-vous au secrétariat du collège.</i></p><p><b>accueil</b> est un <b>nom</b> masculin, précédé du déterminant <i>l’</i> : les noms masculins en <i>-ueil</i> s’écrivent sans <i>e</i> final. Attention à l’ordre des lettres après le <i>c</i> : <i>c-u-e-i-l</i>, pour qu’on entende [k] et non [s].</p>"],["Ma grand-mère nous <b>……</b> toujours avec le sourire.","accueille",["accueil","accueille"],"<p><b>elle accueille</b> ⇔ <b>elle accueillait</b> : <i>Ma grand-mère nous accueillait toujours avec le sourire.</i></p><p><b>accueille</b> est le verbe <i>accueillir</i> au <b>présent</b> (3<sup>e</sup> personne du singulier) : <i>j’accueille</i>, <i>tu accueilles</i>, <i>il accueille</i>, <i>ils accueillent</i>. Le verbe conjugué garde le <i>e</i> final. Attention à l’ordre des lettres après le <i>c</i> : <i>c-u-e-i-l</i>, pour qu’on entende [k] et non [s].</p>"],["J’<b>……</b> mes cousins pour les vacances.","accueille",["accueil","accueille"],"<p><b>j’accueille</b> ⇔ <b>j’accueillais</b> : <i>J’accueillais mes cousins pour les vacances.</i></p><p><b>accueille</b> est le verbe <i>accueillir</i> au <b>présent</b> (1<sup>re</sup> personne du singulier) : <i>j’accueille</i>, <i>tu accueilles</i>, <i>il accueille</i>, <i>ils accueillent</i>. Le verbe conjugué garde le <i>e</i> final.</p>"]],"homophones7:detail-detaille":[["Raconte-moi tout, sans oublier un seul <b>……</b>","détail",["détaille","détail"],"<p><b>un seul détail</b> ⇔ <b>un seul moment</b> : <i>Raconte-moi tout, sans oublier un seul moment.</i></p><p><b>détail</b> est un <b>nom</b> masculin, précédé du déterminant <i>un</i> : les noms masculins en <i>-ail</i> s’écrivent sans <i>e</i> final.</p>"],["Le guide <b>……</b> l’histoire du château.","détaille",["détail","détaille"],"<p><b>il détaille</b> ⇔ <b>il détaillait</b> : <i>Le guide détaillait l’histoire du château.</i></p><p><b>détaille</b> est le verbe <i>détailler</i> au <b>présent</b> (3<sup>e</sup> personne du singulier) : <i>je détaille</i>, <i>tu détailles</i>, <i>il détaille</i>, <i>ils détaillent</i>. Le verbe conjugué garde le <i>e</i> final. <i>Détailler</i> veut dire <i>raconter avec précision</i>.</p>"],["Ce dessin est riche en <b>……</b>","détails",["détails","détailles"],"<p><b>en détails</b> ⇔ <b>en couleurs</b> : <i>Ce dessin est riche en couleurs.</i></p><p><b>détails</b> est un <b>nom</b> masculin au pluriel : il prend un <i>s</i>. Les noms masculins en <i>-ail</i> s’écrivent sans <i>e</i> final.</p>"],["Tu <b>……</b> chaque étape de ta recette.","détailles",["détails","détailles"],"<p><b>tu détailles</b> ⇔ <b>tu détaillais</b> : <i>Tu détaillais chaque étape de ta recette.</i></p><p><b>détailles</b> est le verbe <i>détailler</i> au <b>présent</b> (2<sup>e</sup> personne du singulier) : <i>je détaille</i>, <i>tu détailles</i>, <i>il détaille</i>, <i>ils détaillent</i>. Le verbe conjugué garde le <i>e</i> final. <i>Détailler</i> veut dire <i>raconter avec précision</i>.</p>"]],"homophones7:appareil-appareille":[["Le lave-linge est un <b>……</b> électrique.","appareil",["appareille","appareil"],"<p><b>un appareil</b> ⇔ <b>une machine</b> : <i>Le lave-linge est une machine électrique.</i></p><p><b>appareil</b> est un <b>nom</b> masculin, précédé du déterminant <i>un</i> : les noms masculins en <i>-eil</i> s’écrivent sans <i>e</i> final.</p>"],["Le navire <b>……</b> pour l’Amérique.","appareille",["appareil","appareille"],"<p><b>il appareille</b> ⇔ <b>il appareillait</b> : <i>Le navire appareillait pour l’Amérique.</i></p><p><b>appareille</b> est le verbe <i>appareiller</i> au <b>présent</b> (3<sup>e</sup> personne du singulier) : <i>j’appareille</i>, <i>tu appareilles</i>, <i>il appareille</i>, <i>ils appareillent</i>. Le verbe conjugué garde le <i>e</i> final. Ici, <i>appareiller</i> veut dire <i>quitter le port</i> : c’est le même mot que <i>un appareil</i>, mais c’est un verbe.</p>"],["Cet <b>……</b> photo prend de très belles images.","appareil",["appareil","appareille"],"<p><b>Cet appareil photo</b> ⇔ <b>Ce téléphone</b> : <i>Ce téléphone prend de très belles images.</i></p><p><b>appareil</b> est un <b>nom</b> masculin, précédé du déterminant <i>cet</i> : les noms masculins en <i>-eil</i> s’écrivent sans <i>e</i> final.</p>"],["Ce voilier <b>……</b> demain à l’aube.","appareille",["appareille","appareil"],"<p><b>il appareille</b> ⇔ <b>il part</b> : <i>Ce voilier part demain à l’aube.</i></p><p><b>appareille</b> est le verbe <i>appareiller</i> au <b>présent</b> (3<sup>e</sup> personne du singulier) : <i>j’appareille</i>, <i>tu appareilles</i>, <i>il appareille</i>, <i>ils appareillent</i>. Le verbe conjugué garde le <i>e</i> final. Ici, <i>appareiller</i> veut dire <i>quitter le port</i> : c’est le même mot que <i>un appareil</i>, mais c’est un verbe.</p>"]],"homophones7:sommeil-sommeille":[["Les enfants ont besoin de beaucoup de <b>……</b>","sommeil",["sommeil","sommeille"],"<p><b>de sommeil</b> ⇔ <b>de repos</b> : <i>Les enfants ont besoin de beaucoup de repos.</i></p><p><b>sommeil</b> est un <b>nom</b> masculin, précédé du déterminant <i>de</i> : les noms masculins en <i>-eil</i> s’écrivent sans <i>e</i> final.</p>"],["Le chat <b>……</b> près du radiateur.","sommeille",["sommeil","sommeille"],"<p><b>il sommeille</b> ⇔ <b>il sommeillait</b> : <i>Le chat sommeillait près du radiateur.</i></p><p><b>sommeille</b> est le verbe <i>sommeiller</i> au <b>présent</b> (3<sup>e</sup> personne du singulier) : <i>je sommeille</i>, <i>tu sommeilles</i>, <i>il sommeille</i>, <i>ils sommeillent</i>. Le verbe conjugué garde le <i>e</i> final. <i>Sommeiller</i> veut dire <i>dormir d’un sommeil léger</i>.</p>"],["J’ai trop <b>……</b> pour finir ce film.","sommeil",["sommeille","sommeil"],"<p><b>sommeil</b> ⇔ <b>faim</b> : <i>J’ai trop faim pour finir ce film.</i></p><p><b>sommeil</b> est un <b>nom</b> masculin : dans <i>avoir sommeil</i>, il n’a pas de déterminant, comme dans <i>avoir faim</i> ou <i>avoir peur</i>. Les noms masculins en <i>-eil</i> s’écrivent sans <i>e</i> final.</p>"]],"homophones7:eveil-eveille":[["Les bébés aiment les jeux d’<b>……</b>","éveil",["éveil","éveille"],"<p><b>d’éveil</b> ⇔ <b>de découverte</b> : <i>Les bébés aiment les jeux de découverte.</i></p><p><b>éveil</b> est un <b>nom</b> masculin, précédé du déterminant <i>d’ (de)</i> : les noms masculins en <i>-eil</i> s’écrivent sans <i>e</i> final.</p>"],["Le printemps <b>……</b> la nature.","éveille",["éveille","éveil"],"<p><b>il éveille</b> ⇔ <b>il éveillait</b> : <i>Le printemps éveillait la nature.</i></p><p><b>éveille</b> est le verbe <i>éveiller</i> au <b>présent</b> (3<sup>e</sup> personne du singulier) : <i>j’éveille</i>, <i>tu éveilles</i>, <i>il éveille</i>, <i>ils éveillent</i>. Le verbe conjugué garde le <i>e</i> final. <i>Éveiller</i> veut dire ici <i>faire naitre</i> ou <i>réveiller</i>.</p>"],["Tu <b>……</b> notre intérêt avec ton exposé.","éveilles",["éveil","éveilles"],"<p><b>tu éveilles</b> ⇔ <b>tu éveillais</b> : <i>Tu éveillais notre intérêt avec ton exposé.</i></p><p><b>éveilles</b> est le verbe <i>éveiller</i> au <b>présent</b> (2<sup>e</sup> personne du singulier) : <i>j’éveille</i>, <i>tu éveilles</i>, <i>il éveille</i>, <i>ils éveillent</i>. Le verbe conjugué garde le <i>e</i> final. <i>Éveiller</i> veut dire ici <i>faire naitre</i> ou <i>réveiller</i>.</p>"]],"homophones7:recueil-recueille":[["J’ai lu un <b>……</b> de poèmes.","recueil",["recueil","recueille"],"<p><b>un recueil</b> ⇔ <b>un livre</b> : <i>J’ai lu un livre de poèmes.</i></p><p><b>recueil</b> est un <b>nom</b> masculin, précédé du déterminant <i>un</i> : les noms masculins en <i>-ueil</i> s’écrivent sans <i>e</i> final. Attention à l’ordre des lettres après le <i>c</i> : <i>c-u-e-i-l</i>, pour qu’on entende [k] et non [s].</p>"],["Elle <b>……</b> les chats abandonnés.","recueille",["recueil","recueille"],"<p><b>elle recueille</b> ⇔ <b>elle recueillait</b> : <i>Elle recueillait les chats abandonnés.</i></p><p><b>recueille</b> est le verbe <i>recueillir</i> au <b>présent</b> (3<sup>e</sup> personne du singulier) : <i>je recueille</i>, <i>tu recueilles</i>, <i>il recueille</i>, <i>ils recueillent</i>. Le verbe conjugué garde le <i>e</i> final. <i>Recueillir</i> veut dire ici <i>accueillir chez soi</i>.</p>"],["Le journaliste <b>……</b> des témoignages.","recueille",["recueille","recueil"],"<p><b>il recueille</b> ⇔ <b>il recueillait</b> : <i>Le journaliste recueillait des témoignages.</i></p><p><b>recueille</b> est le verbe <i>recueillir</i> au <b>présent</b> (3<sup>e</sup> personne du singulier) : <i>je recueille</i>, <i>tu recueilles</i>, <i>il recueille</i>, <i>ils recueillent</i>. Le verbe conjugué garde le <i>e</i> final. <i>Recueillir</i> veut dire ici <i>rassembler</i>.</p>"]],"homophones7:appel-appelle":[["J’<b>……</b> mon chien pour rentrer.","appelle",["appel","appelle"],"<p><b>j’appelle</b> ⇔ <b>j’appelais</b> : <i>J’appelais mon chien pour rentrer.</i></p><p><b>appelle</b> est le verbe <i>appeler</i> au <b>présent</b> (1<sup>re</sup> personne du singulier) : <i>j’appelle</i>, <i>tu appelles</i>, <i>il appelle</i>, <i>ils appellent</i>. Devant un <i>e</i> muet, le verbe double le <i>l</i> (mais <i>nous appelons</i>, avec un seul <i>l</i>).</p>"],["Je n’ai pas entendu ton <b>……</b>","appel",["appelle","appel"],"<p><b>ton appel</b> ⇔ <b>ton message</b> : <i>Je n’ai pas entendu ton message.</i></p><p><b>appel</b> est un <b>nom</b> masculin, précédé du déterminant <i>ton</i> : il s’écrit avec un seul <i>l</i> et sans <i>e</i> final.</p>"],["En cas d’incendie, les voisins <b>……</b> les pompiers.","appellent",["appel","appellent"],"<p><b>ils appellent</b> ⇔ <b>ils appelaient</b> : <i>En cas d’incendie, les voisins appelaient les pompiers.</i></p><p><b>appellent</b> est le verbe <i>appeler</i> au <b>présent</b> (3<sup>e</sup> personne du pluriel) : <i>j’appelle</i>, <i>tu appelles</i>, <i>il appelle</i>, <i>ils appellent</i>. Devant un <i>e</i> muet, le verbe double le <i>l</i> (mais <i>nous appelons</i>, avec un seul <i>l</i>).</p>"],["Cet <b>……</b> au secours a été entendu.","appel",["appelle","appel"],"<p><b>Cet appel</b> ⇔ <b>Ce cri</b> : <i>Ce cri au secours a été entendu.</i></p><p><b>appel</b> est un <b>nom</b> masculin, précédé du déterminant <i>cet</i> : il s’écrit avec un seul <i>l</i> et sans <i>e</i> final.</p>"]],"homophones7:rappel-rappelle":[["Cette chanson me <b>……</b> mes vacances.","rappelle",["rappel","rappelle"],"<p><b>elle rappelle</b> ⇔ <b>elle rappelait</b> : <i>Cette chanson me rappelait mes vacances.</i></p><p><b>rappelle</b> est le verbe <i>rappeler</i> au <b>présent</b> (3<sup>e</sup> personne du singulier) : <i>je rappelle</i>, <i>tu rappelles</i>, <i>il rappelle</i>, <i>ils rappellent</i>. Devant un <i>e</i> muet, le verbe double le <i>l</i> (mais <i>nous rappelons</i>, avec un seul <i>l</i>).</p>"],["L’infirmière m’a fait un <b>……</b> de vaccin.","rappel",["rappelle","rappel"],"<p><b>un rappel</b> ⇔ <b>une piqure</b> : <i>L’infirmière m’a fait une piqure.</i></p><p><b>rappel</b> est un <b>nom</b> masculin, précédé du déterminant <i>un</i> : il s’écrit avec un seul <i>l</i> et sans <i>e</i> final.</p>"],["Tu me <b>……</b> ce soir ?","rappelles",["rappel","rappelles"],"<p><b>tu me rappelles</b> ⇔ <b>tu me téléphones</b> : <i>Tu me téléphones ce soir ?</i></p><p><b>rappelles</b> est le verbe <i>rappeler</i> au <b>présent</b> (2<sup>e</sup> personne du singulier) : <i>je rappelle</i>, <i>tu rappelles</i>, <i>il rappelle</i>, <i>ils rappellent</i>. Devant un <i>e</i> muet, le verbe double le <i>l</i> (mais <i>nous rappelons</i>, avec un seul <i>l</i>).</p>"],["Petit <b>……</b> : le contrôle a lieu lundi.","rappel",["rappelle","rappel"],"<p><b>Petit rappel</b> ⇔ <b>Petit message</b> : <i>Petit message : le contrôle a lieu lundi.</i></p><p><b>rappel</b> est un <b>nom</b> masculin, précédé de l’adjectif <i>petit</i> : il s’écrit avec un seul <i>l</i> et sans <i>e</i> final.</p>"]],"leur:pronom-personnel":[["Les enfants attendent : je <b>……</b> lis une histoire.","leur",["leur","leurs"],"<p><b>leur</b> ⇔ <b>lui</b> : <i>je lui lis une histoire.</i></p><p><b>leur</b> est ici un <b>pronom personnel</b> (le pluriel de <i>lui</i>) : il est placé <b>devant le verbe</b> et il est <b>toujours invariable</b>.</p>"],["Mes parents m’attendent : je vais <b>……</b> téléphoner.","leur",["leur","leurs"],"<p><b>leur</b> ⇔ <b>lui</b> : <i>je vais lui téléphoner.</i></p><p><b>leur</b> est ici un <b>pronom personnel</b> (le pluriel de <i>lui</i>) : il est placé <b>devant le verbe</b> et il est <b>toujours invariable</b>.</p><p>Ici, il est placé devant un <b>infinitif</b>.</p>"],["J’ai croisé mes cousins et je <b>……</b> ai offert des bonbons.","leur",["leurs","leur"],"<p><b>leur</b> ⇔ <b>lui</b> : <i>je lui ai offert des bonbons.</i></p><p><b>leur</b> est ici un <b>pronom personnel</b> (le pluriel de <i>lui</i>) : il est placé <b>devant le verbe</b> et il est <b>toujours invariable</b>.</p><p>Piège : <i>des bonbons</i> est au pluriel, mais <b>leur</b> complète le <b>verbe</b>, pas le nom.</p>"],["Les témoins ont vu les policiers et ils <b>……</b> ont tout raconté.","leur",["leurs","leur"],"<p><b>leur</b> ⇔ <b>lui</b> : <i>ils lui ont tout raconté.</i></p><p><b>leur</b> est ici un <b>pronom personnel</b> (le pluriel de <i>lui</i>) : il est placé <b>devant le verbe</b> et il est <b>toujours invariable</b>.</p><p>Piège : le sujet <i>ils</i> est au pluriel, mais <b>leur</b> ne s’accorde <b>jamais</b>.</p>"],["Mes parents ne savent rien : je <b>……</b> en parlerai ce soir.","leur",["leurs","leur"],"<p><b>leur</b> ⇔ <b>lui</b> : <i>je lui en parlerai ce soir.</i></p><p><b>leur</b> est ici un <b>pronom personnel</b> (le pluriel de <i>lui</i>) : il est placé <b>devant le verbe</b> et il est <b>toujours invariable</b>.</p>"],["Tes sœurs dorment : ne <b>……</b> fais pas peur !","leur",["leur","leurs"],"<p><b>leur</b> ⇔ <b>lui</b> : <i>ne lui fais pas peur !</i></p><p><b>leur</b> est ici un <b>pronom personnel</b> (le pluriel de <i>lui</i>) : il est placé <b>devant le verbe</b> et il est <b>toujours invariable</b>.</p><p>À l’impératif <b>négatif</b>, le pronom reste devant le verbe.</p>"],["Mes amis veulent ce livre : je le <b>……</b> prêterai demain.","leur",["leurs","leur"],"<p><b>leur</b> ⇔ <b>lui</b> : <i>je le lui prêterai demain.</i></p><p><b>leur</b> est ici un <b>pronom personnel</b> (le pluriel de <i>lui</i>) : il est placé <b>devant le verbe</b> et il est <b>toujours invariable</b>.</p>"],["Tes amis sont partis fâchés : que <b>……</b> as-tu dit ?","leur",["leur","leurs"],"<p><b>leur</b> ⇔ <b>lui</b> : <i>que lui as-tu dit ?</i></p><p><b>leur</b> est ici un <b>pronom personnel</b> (le pluriel de <i>lui</i>) : il est placé <b>devant le verbe</b> et il est <b>toujours invariable</b>.</p><p>Le sujet <i>tu</i> est inversé, mais <b>leur</b> reste devant le verbe.</p>"]],"leur:pronom-imperatif":[["Les oiseaux ont faim : donne-<b>……</b> des graines !","leur",["leurs","leur"],"<p><b>leur</b> ⇔ <b>lui</b> : <i>donne-lui des graines !</i></p><p><b>leur</b> est ici un <b>pronom personnel</b> placé <b>après le verbe à l’impératif</b>, avec un trait d’union : il est <b>toujours invariable</b>.</p>"],["Ces touristes sont perdus : montre-<b>……</b> le chemin !","leur",["leur","leurs"],"<p><b>leur</b> ⇔ <b>lui</b> : <i>montre-lui le chemin !</i></p><p><b>leur</b> est ici un <b>pronom personnel</b> placé <b>après le verbe à l’impératif</b>, avec un trait d’union : il est <b>toujours invariable</b>.</p>"],["Les petits pleurent : rends-<b>……</b> leurs ballons !","leur",["leurs","leur"],"<p><b>leur</b> ⇔ <b>lui</b> : <i>rends-lui ses ballons !</i></p><p><b>leur</b> est ici un <b>pronom personnel</b> placé <b>après le verbe à l’impératif</b>, avec un trait d’union : il est <b>toujours invariable</b>.</p><p>Dans la même phrase, <b>leurs</b> ballons est un <b>déterminant possessif</b> : il est suivi d’un nom au pluriel.</p>"]],"leur:determinant-singulier":[["Mes parents ont repeint <b>……</b> maison.","leur",["leurs","leur"],"<p><b>leur</b> ⇔ <b>sa</b> : <i>Mon père a repeint sa maison.</i></p><p><b>leur</b> est ici un <b>déterminant possessif</b> : il est suivi d’un <b>nom au singulier</b> (<i>maison</i>).</p>"],["Les élèves écoutent <b>……</b> professeur de musique.","leur",["leur","leurs"],"<p><b>leur</b> ⇔ <b>son</b> : <i>L’élève écoute son professeur de musique.</i></p><p><b>leur</b> est ici un <b>déterminant possessif</b> : il est suivi d’un <b>nom au singulier</b> (<i>professeur</i>).</p>"],["Mes voisins ont perdu <b>……</b> chat.","leur",["leurs","leur"],"<p><b>leur</b> ⇔ <b>son</b> : <i>Mon voisin a perdu son chat.</i></p><p><b>leur</b> est ici un <b>déterminant possessif</b> : il est suivi d’un <b>nom au singulier</b> (<i>chat</i>).</p>"],["Les pompiers ont montré <b>……</b> courage.","leur",["leur","leurs"],"<p><b>leur</b> ⇔ <b>son</b> : <i>Le pompier a montré son courage.</i></p><p><b>leur</b> est ici un <b>déterminant possessif</b> : il est suivi d’un <b>nom au singulier</b> (<i>courage</i>).</p>"],["Mes cousins ont vendu <b>……</b> vieille voiture.","leur",["leurs","leur"],"<p><b>leur</b> ⇔ <b>sa</b> : <i>Mon cousin a vendu sa vieille voiture.</i></p><p><b>leur</b> est ici un <b>déterminant possessif</b> : il est suivi d’un <b>nom au singulier</b> (<i>voiture</i>).</p><p>Attention : <i>vieille</i> est un adjectif. Cherche le <b>nom</b>.</p>"],["Au printemps, les hirondelles construisent <b>……</b> nid.","leur",["leurs","leur"],"<p><b>leur</b> ⇔ <b>son</b> : <i>L’hirondelle construit son nid.</i></p><p><b>leur</b> est ici un <b>déterminant possessif</b> : il est suivi d’un <b>nom au singulier</b> (<i>nid</i>).</p>"],["Les joueurs lancent le dé chacun à <b>……</b> tour.","leur",["leurs","leur"],"<p><b>leur</b> ⇔ <b>son</b> : <i>chacun à son tour.</i></p><p><b>leur</b> est ici un <b>déterminant possessif</b> : il est suivi d’un <b>nom au singulier</b> (<i>tour</i>).</p><p>Avec <b>chacun</b>, chaque joueur a <b>un seul</b> tour : le nom reste au singulier.</p>"]],"leur:determinant-pluriel":[["Les élèves ont rangé <b>……</b> affaires.","leurs",["leur","leurs"],"<p><b>leurs</b> ⇔ <b>ses</b> : <i>L’élève a rangé ses affaires.</i></p><p><b>leurs</b> est un <b>déterminant possessif</b> : il est suivi d’un <b>nom au pluriel</b> (<i>affaires</i>).</p>"],["En automne, les écureuils cachent <b>……</b> noisettes.","leurs",["leurs","leur"],"<p><b>leurs</b> ⇔ <b>ses</b> : <i>L’écureuil cache ses noisettes.</i></p><p><b>leurs</b> est un <b>déterminant possessif</b> : il est suivi d’un <b>nom au pluriel</b> (<i>noisettes</i>).</p>"],["Les touristes ont oublié <b>……</b> bagages à l’hôtel.","leurs",["leur","leurs"],"<p><b>leurs</b> ⇔ <b>ses</b> : <i>Le touriste a oublié ses bagages à l’hôtel.</i></p><p><b>leurs</b> est un <b>déterminant possessif</b> : il est suivi d’un <b>nom au pluriel</b> (<i>bagages</i>).</p>"],["Mes parents ont invité tous <b>……</b> amis.","leurs",["leur","leurs"],"<p><b>leurs</b> ⇔ <b>ses</b> : <i>Mon père a invité tous ses amis.</i></p><p><b>leurs</b> est un <b>déterminant possessif</b> : il est suivi d’un <b>nom au pluriel</b> (<i>amis</i>).</p>"],["Mes grands-parents me montrent <b>……</b> vieilles photos.","leurs",["leurs","leur"],"<p><b>leurs</b> ⇔ <b>ses</b> : <i>Mon grand-père me montre ses vieilles photos.</i></p><p><b>leurs</b> est un <b>déterminant possessif</b> : il est suivi d’un <b>nom au pluriel</b> (<i>photos</i>).</p><p>Attention : <i>vieilles</i> est un adjectif. Cherche le <b>nom</b>.</p>"],["Les acteurs saluent <b>……</b> nombreux admirateurs.","leurs",["leur","leurs"],"<p><b>leurs</b> ⇔ <b>ses</b> : <i>L’acteur salue ses nombreux admirateurs.</i></p><p><b>leurs</b> est un <b>déterminant possessif</b> : il est suivi d’un <b>nom au pluriel</b> (<i>admirateurs</i>).</p>"],["Mes cousins m’ont prêté <b>……</b> jeux de société.","leurs",["leurs","leur"],"<p><b>leurs</b> ⇔ <b>ses</b> : <i>Mon cousin m’a prêté ses jeux de société.</i></p><p><b>leurs</b> est un <b>déterminant possessif</b> : il est suivi d’un <b>nom au pluriel</b> (<i>jeux</i>).</p>"],["Les enfants nourrissent <b>……</b> trois souris.","leurs",["leur","leurs"],"<p><b>leurs</b> ⇔ <b>ses</b> : <i>L’enfant nourrit ses trois souris.</i></p><p><b>leurs</b> est un <b>déterminant possessif</b> : il est suivi d’un <b>nom au pluriel</b> (<i>souris</i>).</p><p>Piège : <i>souris</i> s’écrit pareil au singulier et au pluriel. C’est <i>trois</i> qui montre le pluriel.</p>"],["Mes voisins rentrent de <b>……</b> vacances.","leurs",["leur","leurs"],"<p><b>leurs</b> ⇔ <b>ses</b> : <i>Mon voisin rentre de ses vacances.</i></p><p><b>leurs</b> est un <b>déterminant possessif</b> : il est suivi d’un <b>nom au pluriel</b> (<i>vacances</i>).</p>"],["Les pirates comptent <b>……</b> pièces d’or.","leurs",["leurs","leur"],"<p><b>leurs</b> ⇔ <b>ses</b> : <i>Le pirate compte ses pièces d’or.</i></p><p><b>leurs</b> est un <b>déterminant possessif</b> : il est suivi d’un <b>nom au pluriel</b> (<i>pièces</i>).</p>"],["Mes voisins sont gentils, mais <b>……</b> chiens aboient toute la nuit.","leurs",["leur","leurs"],"<p><b>leurs</b> ⇔ <b>ses</b> : <i>mais ses chiens aboient toute la nuit.</i></p><p><b>leurs</b> est un <b>déterminant possessif</b> : il est suivi d’un <b>nom au pluriel</b> (<i>chiens</i>).</p><p>Ici, le mot est suivi d’un <b>nom</b>, pas d’un verbe : ce n’est pas le pronom personnel.</p>"]],"leur:pronom-possessif":[["Nos vélos sont neufs, mais les <b>……</b> sont rouillés.","leurs",["leur","leurs"],"<p><b>les leurs</b> ⇔ <b>les siens</b> : <i>mais les siens sont rouillés.</i></p><p><b>les leurs</b> est un <b>pronom possessif</b> : il remplace <i>leurs vélos</i>, au <b>pluriel</b>.</p>"],["Notre maison est petite : la <b>……</b> est immense.","leur",["leurs","leur"],"<p><b>la leur</b> ⇔ <b>la sienne</b> : <i>la sienne est immense.</i></p><p><b>la leur</b> est un <b>pronom possessif</b> : il remplace <i>leur maison</i>, au <b>singulier</b>.</p>"]],"lm:feminin":[["Le <b>……</b> chat dort sur le canapé.","petit",["petit","petid"],"<p><b>Stratégie — forme féminine :</b> <b>petit → petite</b> : on entend le <b>t</b> au féminin, donc on écrit <b>petit</b> avec un <b>t</b> muet.</p><p>Mets le mot au féminin : la consonne que tu entends alors est la lettre muette du masculin.</p>"],["Un <b>……</b> arbre pousse près de la maison.","grand",["grant","grand"],"<p><b>Stratégie — forme féminine :</b> <b>grand → grande</b> : on entend le <b>d</b> au féminin, donc on écrit <b>grand</b> avec un <b>d</b> muet.</p><p>Mets le mot au féminin : la consonne que tu entends alors est la lettre muette du masculin.</p>"],["En hiver, le vent <b>……</b> souffle sur la plaine.","froid",["froid","froit"],"<p><b>Stratégie — forme féminine :</b> <b>froid → froide</b> : on entend le <b>d</b> au féminin, donc on écrit <b>froid</b> avec un <b>d</b> muet.</p><p>Mets le mot au féminin : la consonne que tu entends alors est la lettre muette du masculin.</p>"],["Le chocolat est encore <b>……</b> .","chaud",["chaut","chaud"],"<p><b>Stratégie — forme féminine :</b> <b>chaud → chaude</b> : on entend le <b>d</b> au féminin, donc on écrit <b>chaud</b> avec un <b>d</b> muet.</p><p>Mets le mot au féminin : la consonne que tu entends alors est la lettre muette du masculin.</p>"],["Le <b>……</b> chemin traverse la forêt.","long",["long","lon"],"<p><b>Stratégie — forme féminine :</b> <b>long → longue</b> : on entend le <b>g</b> au féminin, donc on écrit <b>long</b> avec un <b>g</b> muet. Au féminin, il s’écrit <b>gu</b>.</p><p>Mets le mot au féminin : la consonne que tu entends alors est la lettre muette du masculin.</p>"],["Le ballon <b>……</b> roule dans le jardin.","rond",["ront","rond"],"<p><b>Stratégie — forme féminine :</b> <b>rond → ronde</b> : on entend le <b>d</b> au féminin, donc on écrit <b>rond</b> avec un <b>d</b> muet.</p><p>Mets le mot au féminin : la consonne que tu entends alors est la lettre muette du masculin.</p>"],["Le sac <b>……</b> est difficile à porter.","lourd",["lourd","lourt"],"<p><b>Stratégie — forme féminine :</b> <b>lourd → lourde</b> : on entend le <b>d</b> au féminin, donc on écrit <b>lourd</b> avec un <b>d</b> muet.</p><p>Mets le mot au féminin : la consonne que tu entends alors est la lettre muette du masculin.</p>"],["Ce pantalon est trop <b>……</b> : on voit tes chaussettes !","court",["courd","court"],"<p><b>Stratégie — forme féminine :</b> <b>court → courte</b> : on entend le <b>t</b> au féminin, donc on écrit <b>court</b> avec un <b>t</b> muet.</p><p>Mets le mot au féminin : la consonne que tu entends alors est la lettre muette du masculin.</p>"],["Le <b>……</b> mur entoure le jardin.","haut",["haut","haud"],"<p><b>Stratégie — forme féminine :</b> <b>haut → haute</b> : on entend le <b>t</b> au féminin, donc on écrit <b>haut</b> avec un <b>t</b> muet.</p><p>Mets le mot au féminin : la consonne que tu entends alors est la lettre muette du masculin.</p>"],["Un <b>……</b> chien attend devant la porte.","gros",["grot","gros"],"<p><b>Stratégie — forme féminine :</b> <b>gros → grosse</b> : on entend le <b>s</b> au féminin, donc on écrit <b>gros</b> avec un <b>s</b> muet. Au féminin, il s’écrit <b>ss</b> entre deux voyelles.</p><p>Mets le mot au féminin : la consonne que tu entends alors est la lettre muette du masculin.</p>"],["Le pull <b>……</b> va avec le pantalon noir.","gris",["gris","grit"],"<p><b>Stratégie — forme féminine :</b> <b>gris → grise</b> : on entend le <b>s</b> au féminin, donc on écrit <b>gris</b> avec un <b>s</b> muet.</p><p>Mets le mot au féminin : la consonne que tu entends alors est la lettre muette du masculin.</p>"],["Le plafond de la cave est très <b>……</b> .","bas",["bat","bas"],"<p><b>Stratégie — forme féminine :</b> <b>bas → basse</b> : on entend le <b>s</b> au féminin, donc on écrit <b>bas</b> avec un <b>s</b> muet. Au féminin, il s’écrit <b>ss</b>.</p><p>Mets le mot au féminin : la consonne que tu entends alors est la lettre muette du masculin.</p>"],["Un crayon <b>……</b> est tombé par terre.","vert",["vert","ver"],"<p><b>Stratégie — forme féminine :</b> <b>vert → verte</b> : on entend le <b>t</b> au féminin, donc on écrit <b>vert</b> avec un <b>t</b> muet. Attention, <i>ver</i> (de terre) est un autre mot.</p><p>Mets le mot au féminin : la consonne que tu entends alors est la lettre muette du masculin.</p>"],["Ce joueur est très <b>……</b> .","fort",["for","fort"],"<p><b>Stratégie — forme féminine :</b> <b>fort → forte</b> : on entend le <b>t</b> au féminin, donc on écrit <b>fort</b> avec un <b>t</b> muet.</p><p>Mets le mot au féminin : la consonne que tu entends alors est la lettre muette du masculin.</p>"],["L’escargot <b>……</b> traverse l’allée du jardin.","lent",["lent","lend"],"<p><b>Stratégie — forme féminine :</b> <b>lent → lente</b> : on entend le <b>t</b> au féminin, donc on écrit <b>lent</b> avec un <b>t</b> muet.</p><p>Mets le mot au féminin : la consonne que tu entends alors est la lettre muette du masculin.</p>"],["Son dessin est <b>……</b> !","parfait",["parfais","parfait"],"<p><b>Stratégie — forme féminine :</b> <b>parfait → parfaite</b> : on entend le <b>t</b> au féminin, donc on écrit <b>parfait</b> avec un <b>t</b> muet.</p><p>Mets le mot au féminin : la consonne que tu entends alors est la lettre muette du masculin.</p>"],["Le puits est très <b>……</b> .","profond",["profond","profont"],"<p><b>Stratégie — forme féminine :</b> <b>profond → profonde</b> : on entend le <b>d</b> au féminin, donc on écrit <b>profond</b> avec un <b>d</b> muet.</p><p>Mets le mot au féminin : la consonne que tu entends alors est la lettre muette du masculin.</p>"],["Ce garçon est <b>……</b> de son dessin.","content",["contant","content"],"<p><b>Stratégie — forme féminine :</b> <b>content → contente</b> : on entend le <b>t</b> au féminin, donc on écrit <b>content</b> avec un <b>t</b> muet.</p><p>Mets le mot au féminin : la consonne que tu entends alors est la lettre muette du masculin.</p>"],["Ce chemin est tout <b>……</b> : il ne monte jamais.","plat",["plat","pla"],"<p><b>Stratégie — forme féminine :</b> <b>plat → plate</b> : on entend le <b>t</b> au féminin, donc on écrit <b>plat</b> avec un <b>t</b> muet.</p><p>Mets le mot au féminin : la consonne que tu entends alors est la lettre muette du masculin.</p>"],["Le <b>……</b> jour des vacances, nous rangeons nos affaires.","dernier",["dernié","dernier"],"<p><b>Stratégie — forme féminine :</b> <b>dernier → dernière</b> : on entend le <b>r</b> au féminin, donc on écrit <b>dernier</b> avec un <b>r</b> muet.</p><p>Mets le mot au féminin : la consonne que tu entends alors est la lettre muette du masculin.</p>"],["Le jardin est <b>……</b> de neige.","blanc",["blanc","blan"],"<p><b>Stratégie — forme féminine :</b> <b>blanc → blanche</b> : la forme féminine fait entendre le son « ch » : une consonne se cache à la fin de <b>blanc</b>, c’est un <b>c</b> (comme dans <i>blancheur</i>).</p><p>Mets le mot au féminin : la consonne que tu entends alors est la lettre muette du masculin.</p>"],["Mon voisin est très <b>……</b> : il parle sans arrêt.","bavard",["bavar","bavard"],"<p><b>Stratégie — forme féminine :</b> <b>bavard → bavarde</b> : on entend le <b>d</b> au féminin, donc on écrit <b>bavard</b> avec un <b>d</b> muet.</p><p>Mets le mot au féminin : la consonne que tu entends alors est la lettre muette du masculin.</p>"],["Mon voisin est un peu <b>……</b> : il n’entend pas la sonnette.","sourd",["sourd","sourt"],"<p><b>Stratégie — forme féminine :</b> <b>sourd → sourde</b> : on entend le <b>d</b> au féminin, donc on écrit <b>sourd</b> avec un <b>d</b> muet.</p><p>Mets le mot au féminin : la consonne que tu entends alors est la lettre muette du masculin.</p>"]],"lm:famille":[["Le <b>……</b> des oiseaux me réveille chaque matin.","chant",["champ","chant"],"<p><b>Stratégie — famille de mots :</b> <b>chant → chanter, chanteur</b> : le <b>t</b> s’entend dans les mots de la famille. Attention, <i>champ</i> est un homophone qui désigne un terrain (<i>champêtre</i>).</p><p>Transforme le mot en un mot de sa famille pour faire apparaitre la consonne, puis vérifie que le sens convient à la phrase.</p>"],["Le <b>……</b> coule de la blessure de son genou.","sang",["sang","sans"],"<p><b>Stratégie — famille de mots :</b> <b>sang → sanguin</b> : le <b>g</b> s’entend dans le mot de la même famille. <i>Sans</i> est une préposition et ne convient pas ici.</p><p>Transforme le mot en un mot de sa famille pour faire apparaitre la consonne, puis vérifie que le sens convient à la phrase.</p>"],["Les élèves se mettent en <b>……</b> deux par deux.","rang",["rend","rang"],"<p><b>Stratégie — famille de mots :</b> <b>rang → ranger, rangée</b> : le <b>g</b> s’entend dans les mots de la même famille. <i>Rend</i> vient du verbe <i>rendre</i>.</p><p>Transforme le mot en un mot de sa famille pour faire apparaitre la consonne, puis vérifie que le sens convient à la phrase.</p>"],["Le chat fait un <b>……</b> pour attraper la souris.","bond",["bond","bon"],"<p><b>Stratégie — famille de mots :</b> <b>bond → bondir</b> : le <b>d</b> s’entend dans le verbe de la même famille. <i>Bon</i> est un adjectif (<i>un bon gâteau</i>).</p><p>Transforme le mot en un mot de sa famille pour faire apparaitre la consonne, puis vérifie que le sens convient à la phrase.</p>"],["Les scouts installent leur <b>……</b> au bord du lac.","camp",["quand","camp"],"<p><b>Stratégie — famille de mots :</b> <b>camp → camper, campeur</b> : le <b>p</b> s’entend dans les mots de la même famille. <i>Quand</i> indique le temps (<i>Quand pars-tu ?</i>).</p><p>Transforme le mot en un mot de sa famille pour faire apparaitre la consonne, puis vérifie que le sens convient à la phrase.</p>"],["Le <b>……</b> traverse la cour de la ferme.","porc",["porc","port"],"<p><b>Stratégie — famille de mots :</b> <b>porc → porcin, porcherie</b> : le <b>c</b> s’entend dans les mots de la même famille. <i>Port</i> (<i>porter, portuaire</i>) ne désigne pas l’animal.</p><p>Transforme le mot en un mot de sa famille pour faire apparaitre la consonne, puis vérifie que le sens convient à la phrase.</p>"],["Le <b>……</b> passe vite quand on s’amuse.","temps",["tant","temps"],"<p><b>Stratégie — famille de mots :</b> <b>temps → temporel, temporaire</b> : le <b>p</b> s’entend dans les mots dérivés. <i>Tant</i> est un homophone, mais n’a pas le même sens.</p><p>Transforme le mot en un mot de sa famille pour faire apparaitre la consonne, puis vérifie que le sens convient à la phrase.</p>"],["Il y a <b>……</b> élèves dans la classe.","vingt",["vingt","vin"],"<p><b>Stratégie — famille de mots :</b> <b>vingt → vingtaine, vingtième</b> : le <b>t</b> s’entend dans les mots dérivés. <i>Vin</i> désigne une boisson et ne convient pas ici.</p><p>Transforme le mot en un mot de sa famille pour faire apparaitre la consonne, puis vérifie que le sens convient à la phrase.</p>"],["Il montre du <b>……</b> la direction à suivre.","doigt",["doit","doigt"],"<p><b>Stratégie — famille de mots :</b> <b>doigt → doigté, digital</b> : le <b>t</b> s’entend dans <i>doigté</i>, le <b>g</b> dans <i>digital</i>. <i>Doit</i> vient du verbe <i>devoir</i>.</p><p>Transforme le mot en un mot de sa famille pour faire apparaitre la consonne, puis vérifie que le sens convient à la phrase.</p>"]],"lm:liaison":[["Mon <b>……</b> ami habite en face.","petit",["petid","petit"],"<p><b>Stratégie — liaison :</b> <b>petit‿ami</b> : la liaison fait entendre le <b>t</b> de <b>petit</b>.</p><p>Cherche une liaison avec un mot qui commence par une voyelle : la lettre muette se fait entendre. Attention, <b>s</b> et <b>x</b> s’entendent « z », <b>d</b> s’entend « t ».</p>"],["Mon grand frère fête ses <b>……</b> ans.","vingt",["vingt","vin"],"<p><b>Stratégie — liaison :</b> <b>vingt‿ans</b> : la liaison fait entendre le <b>t</b> de <b>vingt</b>. <i>Vin</i> désigne une boisson.</p><p>Cherche une liaison avec un mot qui commence par une voyelle : la lettre muette se fait entendre. Attention, <b>s</b> et <b>x</b> s’entendent « z », <b>d</b> s’entend « t ».</p>"],["C’est un <b>……</b> avion qui décolle.","gros",["grot","gros"],"<p><b>Stratégie — liaison :</b> <b>gros‿avion</b> : on entend « z », et on écrit un <b>s</b>. Vérifie avec le féminin : <i>grosse</i>.</p><p>Cherche une liaison avec un mot qui commence par une voyelle : la lettre muette se fait entendre. Attention, <b>s</b> et <b>x</b> s’entendent « z », <b>d</b> s’entend « t ».</p>"],["Un <b>……</b> enfant aide les petits.","grand",["grand","grant"],"<p><b>Stratégie — liaison :</b> <b>grand‿enfant</b> : on entend « t », mais on écrit un <b>d</b>. Piège ! Vérifie avec le féminin : <i>grande</i>.</p><p>Cherche une liaison avec un mot qui commence par une voyelle : la lettre muette se fait entendre. Attention, <b>s</b> et <b>x</b> s’entendent « z », <b>d</b> s’entend « t ».</p>"]],"lm:grammaire homophones":[["Tu <b>……</b> au marché avec ta sœur.","vas",["vas","va"],"<p><b>Stratégie — grammaire :</b> Les deux formes se prononcent pareil. Repère le sujet <i>tu</i> : avec <i>tu</i>, le verbe <i>aller</i> s’écrit <b>vas</b>.</p><p>Quand les formes se prononcent pareil, l’oreille ne suffit pas : trouve le sujet et vérifie la terminaison.</p>"],["Il <b>……</b> toujours en avance.","est",["es","est"],"<p><b>Stratégie — grammaire :</b> Les deux formes se prononcent pareil. Le sujet <i>il</i> appelle <b>est</b>, forme du verbe <i>être</i>. Remplace par <i>était</i> pour vérifier.</p><p>Quand les formes se prononcent pareil, l’oreille ne suffit pas : trouve le sujet et vérifie la terminaison.</p>"],["Tu <b>……</b> ton manteau avant de sortir.","prends",["prends","prend"],"<p><b>Stratégie — grammaire :</b> <i>Prends</i> et <i>prend</i> se prononcent pareil. Le sujet <i>tu</i> appelle <b>prends</b> : avec <i>tu</i>, le verbe se termine par <b>-s</b>.</p><p>Quand les formes se prononcent pareil, l’oreille ne suffit pas : trouve le sujet et vérifie la terminaison.</p>"],["Il <b>……</b> son manteau avant de sortir.","prend",["prends","prend"],"<p><b>Stratégie — grammaire :</b> <i>Prend</i> et <i>prends</i> se prononcent pareil. Le sujet <i>il</i> appelle <b>prend</b> : le <b>d</b> final ne s’entend pas.</p><p>Quand les formes se prononcent pareil, l’oreille ne suffit pas : trouve le sujet et vérifie la terminaison.</p>"],["Ma sœur <b>……</b> une lettre à son amie.","écrit",["écrit","écris"],"<p><b>Stratégie — grammaire :</b> <i>Écrit</i> et <i>écris</i> se prononcent pareil. Le sujet <i>ma sœur</i> est à la 3<sup>e</sup> personne du singulier : on écrit <b>écrit</b>.</p><p>Quand les formes se prononcent pareil, l’oreille ne suffit pas : trouve le sujet et vérifie la terminaison.</p>"],["Tu <b>……</b> une lettre à ton amie.","écris",["écrit","écris"],"<p><b>Stratégie — grammaire :</b> <i>Écris</i> et <i>écrit</i> se prononcent pareil. Le sujet <i>tu</i> appelle <b>écris</b> : le <b>s</b> final est une marque grammaticale muette.</p><p>Quand les formes se prononcent pareil, l’oreille ne suffit pas : trouve le sujet et vérifie la terminaison.</p>"],["Les enfants <b>……</b> au ballon dans la cour.","jouent",["jouent","joue"],"<p><b>Stratégie — grammaire :</b> <i>Jouent</i> et <i>joue</i> se prononcent pareil. Repère le sujet pluriel <i>les enfants</i> : on écrit <b>-ent</b>, qui ne s’entend pas.</p><p>Quand les formes se prononcent pareil, l’oreille ne suffit pas : trouve le sujet et vérifie la terminaison.</p>"],["Mon frère <b>……</b> au ballon dans la cour.","joue",["jouent","joue"],"<p><b>Stratégie — grammaire :</b> <i>Joue</i> et <i>jouent</i> se prononcent pareil. Le sujet singulier <i>mon frère</i> appelle <b>-e</b>, sans <b>-nt</b>.</p><p>Quand les formes se prononcent pareil, l’oreille ne suffit pas : trouve le sujet et vérifie la terminaison.</p>"],["Les élèves <b>……</b> les animaux.","aiment",["aiment","aime"],"<p><b>Stratégie — grammaire :</b> <i>Aiment</i> et <i>aime</i> se prononcent pareil. Repère le sujet pluriel <i>les élèves</i> : on écrit <b>-ent</b>, qui ne s’entend pas.</p><p>Quand les formes se prononcent pareil, l’oreille ne suffit pas : trouve le sujet et vérifie la terminaison.</p>"],["Cette enfant <b>……</b> les animaux.","aime",["aiment","aime"],"<p><b>Stratégie — grammaire :</b> <i>Aime</i> et <i>aiment</i> se prononcent pareil. Le sujet singulier <i>cette enfant</i> appelle <b>-e</b>, sans <b>-nt</b>.</p><p>Quand les formes se prononcent pareil, l’oreille ne suffit pas : trouve le sujet et vérifie la terminaison.</p>"],["Tu <b>……</b> à Paris demain.","pars",["pars","part"],"<p><b>Stratégie — grammaire :</b> <i>Pars</i> et <i>part</i> se prononcent pareil. Le sujet <i>tu</i> appelle <b>pars</b> ; l’oreille ne permet pas de choisir.</p><p>Quand les formes se prononcent pareil, l’oreille ne suffit pas : trouve le sujet et vérifie la terminaison.</p>"]],"mi:sans-s":[["Nous avons cherché <b>……</b> les feuilles mortes.","parmi",["parmis","parmi"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>parmi</i> ne prend <b>jamais de s</b>, même devant un pluriel.</p>"],["Il est sorti <b>……</b> la pluie.","malgré",["malgré","malgrés"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>malgré</i> = <i>mal</i> + <i>gré</i> (« contre son gré ») : il finit par <b>é</b>, sans <b>s</b>.</p>"],["Il y a <b>……</b> de monde au marché.","beaucoup",["beaucoups","beaucoup"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>beaucoup</i> = <i>beau</i> + <i>coup</i> : un <b>p</b> muet, jamais de <b>s</b>.</p>"],["<b>……</b>, lave-toi les mains.","D’abord",["D’abords","D’abord"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>d’abord</i> s’écrit sans <b>s</b> : il vient de <i>abord</i> (« l’arrivée »).</p>"],["J’ai cherché mes clés <b>……</b>","partout",["partous","partout"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>partout</i> = <i>par</i> + <i>tout</i> : un <b>t</b> final, jamais de <b>s</b>.</p>"],["Il a <b>……</b> de livres que sa sœur.","autant",["autant","autan"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>autant</i> = <i>au</i> + <i>tant</i> : il finit par un <b>t</b>.</p>"]],"mi:avec-s":[["Il y a <b>……</b> que je ne l’ai pas vu.","longtemps",["longtemps","longtemp"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>longtemps</i> = <i>long</i> + <i>temps</i> : on y retrouve <i>temps</i>, avec son <b>p</b> et son <b>s</b>.</p>"],["Ma grand-mère est <b>……</b> de bonne humeur.","toujours",["toujours","toujour"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>toujours</i> = <i>tous</i> + <i>jours</i> : un <b>s</b> final.</p>"],["Je n’ai <b>……</b> vu la mer.","jamais",["jamai","jamais"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>jamais</i> finit par <b>-ais</b>, comme <i>désormais</i> et <i>mais</i>.</p>"],["<b>……</b>, les chevaliers vivaient dans des châteaux forts.","Autrefois",["Autrefois","Autrefoi"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>autrefois</i> = <i>autre</i> + <i>fois</i> : on y retrouve <i>fois</i>, avec son <b>s</b>.</p>"],["<b>……</b>, tu rangeras ta chambre tous les samedis.","Désormais",["Désormais","Désormait"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>désormais</i> = <i>dès</i> + <i>or</i> (« maintenant ») + <i>mais</i> (« plus ») : il finit par <b>-ais</b>.</p>"],["Il était fatigué ; il a <b>……</b> fini la course.","néanmoins",["néanmoins","néanmoin"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>néanmoins</i> contient le mot <i>moins</i>, avec son <b>s</b>.</p>"],["J’habite ici <b>……</b> trois ans.","depuis",["depuis","depuit"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>depuis</i> = <i>de</i> + <i>puis</i> : il finit par un <b>s</b>, comme <i>puis</i>.</p>"],["Mon chat n’est pas dans la maison : il est <b>……</b>","ailleurs",["ailleur","ailleurs"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>ailleurs</i> finit par un <b>s</b> muet, comme <i>d’ailleurs</i>.</p>"],["Il pleut : ne joue pas <b>……</b>","dehors",["dehors","dehor"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>dehors</i> contient le mot <i>hors</i> (« hors de la maison »), avec son <b>s</b>.</p>"],["Je viendrai <b>……</b> à ton anniversaire.","volontiers",["volontiers","volontier"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>volontiers</i> (« avec plaisir ») finit par un <b>s</b> muet.</p>"]],"mi:en-an":[["Nous allons <b>……</b> à la piscine le mercredi.","souvent",["souvant","souvent"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>souvent</i> s’écrit avec <b>-ent</b>. Astuce : <i>souv<b>ent</b></i> comme le <i>v<b>ent</b></i>.</p>"],["Il a dormi <b>……</b> tout le trajet.","pendant",["pandant","pendant"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>pendant</i> s’écrit avec <b>-en-</b> puis <b>-ant</b>. Même famille : <i>pendre</i>, <i>suspendu</i>.</p>"],["D’abord, on lit la consigne ; <b>……</b>, on répond.","ensuite",["ensuite","ansuite"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>ensuite</i> = <i>en</i> + <i>suite</i> : on écrit <b>en</b>.</p>"],["Il est <b>……</b> huit heures.","environ",["anviron","environ"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>environ</i> commence par <b>en-</b>, comme <i>environnement</i> et <i>environs</i>.</p>"],["Il a beaucoup travaillé ; <b>……</b>, il n’a pas réussi.","cependant",["cependant","sependant"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>cependant</i> = <i>ce</i> + <i>pendant</i> : un <b>c</b> au début.</p>"],["<b>……</b>, tu lèveras le doigt avant de parler.","Dorénavant",["Dorénavent","Dorénavant"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>dorénavant</i> = « d’or en avant » (« à partir de maintenant ») : on retrouve <i>avant</i>, avec <b>-ant</b>.</p>"]],"mi:apostrophe":[["<b>……</b>, il fait très beau.","Aujourd’hui",["Aujourd’hui","Aujourdhui"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>aujourd’hui</i> = « au jour d’hui » (<i>hui</i> voulait dire « ce jour ») : n’oublie pas l’<b>apostrophe</b>.</p>"]],"mi:m-b-p":[["<b>……</b> coute ce livre ?","Combien",["Conbien","Combien"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>combien</i> : on écrit <b>m</b> devant <b>b</b>, comme dans <i>combat</i>, <i>tomber</i>.</p>"]],"mi:autres":[["Il était <b>……</b> minuit quand il est rentré.","presque",["presqe","presque"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>presque</i> s’écrit avec <b>-que</b>. Il ne s’élide que dans <i>presqu’ile</i>.</p>"],["Tu as <b>……</b> mangé de bonbons !","assez",["assez","assé"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>assez</i> finit par <b>-ez</b>, comme <i>chez</i>.</p>"]],"mi:accent":[["Les vacances arrivent <b>……</b>","bientôt",["bientot","bientôt"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>bientôt</i> = <i>bien</i> + <i>tôt</i> : on garde l’accent circonflexe de <i>tôt</i>.</p>"],["Il a fait tomber son verre <b>……</b> pour attirer l’attention.","exprès",["exprès","éxprès"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>exprès</i> (« volontairement ») : pas d’accent sur le premier <b>e</b> devant <b>x</b>, un accent grave à la fin.</p>"]],"mi:trait-union":[["J’ai rangé mes lunettes <b>……</b>, mais je ne sais plus où.","quelque part",["quelque part","quelque-part"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>quelque part</i> s’écrit en <b>deux mots</b>, sans trait d’union, comme <i>nulle part</i> et <i>autre part</i>.</p>"],["Il a <b>……</b> perdu son portefeuille.","peut-être",["peut être","peut-être"],"<p>L’adverbe <b>peut-être</b> (« sans doute ») prend un <b>trait d’union</b>. Sans trait d’union, <i>peut être</i> est le verbe <i>pouvoir</i> suivi de <i>être</i>.</p><p>Astuce : si on peut remplacer par <i>sans doute</i>, c’est <i>peut-être</i>. Ici : <i>Il a sans doute perdu…</i></p>"],["<b>……</b>, le vent se leva.","Tout à coup",["Tout-à-coup","Tout à coup"],"<p>Un <b>mot invariable</b> (adverbe, préposition, conjonction) ne change jamais : ni féminin ni pluriel. Mais il faut apprendre ses <b>lettres muettes</b>.</p><p><i>tout à coup</i> s’écrit en <b>trois mots</b>, sans trait d’union, comme <i>tout de suite</i> et <i>tout à fait</i>.</p>"]],"nb:traits-union":[["Il reste <b>……</b> jours avant les vacances.","dix-sept",["dix-sept","dix sept"],"<p>On met un <b>trait d’union</b> entre les dizaines et les unités (au-dessous de cent), sauf quand il y a <b>et</b>.</p><p>dix-sept = dix + sept → un trait d’union. De même : dix-huit, vingt-deux, trente-cinq.</p>"],["Mon grand-père a <b>……</b> ans.","soixante-dix-huit",["soixante-dix-huit","soixante dix-huit"],"<p>On met un <b>trait d’union</b> entre les dizaines et les unités (au-dessous de cent), sauf quand il y a <b>et</b>.</p><p>soixante-dix-huit = 60 + 18 : tous les morceaux au-dessous de cent sont reliés → soixante<b>-</b>dix<b>-</b>huit.</p>"],["Notre classe compte <b>……</b> élèves.","vingt et un",["vingt-un","vingt et un"],"<p>On dit <b>et</b> pour 21, 31, 41, 51, 61 et 71 : vingt <b>et</b> un, soixante <b>et</b> onze. Mais pas pour 81 et 91 : quatre-vingt-un, quatre-vingt-onze.</p><p>En orthographe rectifiée (1990), on peut aussi écrire <i>vingt-et-un</i>. Mais jamais <i>vingt-un</i>.</p>"],["Ce bus a <b>……</b> places assises.","soixante et onze",["soixante et onze","soixante-onze"],"<p>On dit <b>et</b> pour 21, 31, 41, 51, 61 et 71 : vingt <b>et</b> un, soixante <b>et</b> onze. Mais pas pour 81 et 91 : quatre-vingt-un, quatre-vingt-onze.</p><p>71 = 60 + 11 → soixante <b>et</b> onze. En orthographe rectifiée (1990), on peut aussi écrire <i>soixante-et-onze</i>.</p>"],["La coureuse porte le dossard numéro <b>……</b>.","quatre-vingt-un",["quatre-vingt et un","quatre-vingt-un"],"<p>On dit <b>et</b> pour 21, 31, 41, 51, 61 et 71 : vingt <b>et</b> un, soixante <b>et</b> onze. Mais pas pour 81 et 91 : quatre-vingt-un, quatre-vingt-onze.</p><p>81 = 4 × 20 + 1 : pas de <i>et</i>, des traits d’union → quatre<b>-</b>vingt<b>-</b>un.</p>"],["Le film dure <b>……</b> minutes.","quatre-vingt-onze",["quatre-vingt-onze","quatre-vingt et onze"],"<p>On dit <b>et</b> pour 21, 31, 41, 51, 61 et 71 : vingt <b>et</b> un, soixante <b>et</b> onze. Mais pas pour 81 et 91 : quatre-vingt-un, quatre-vingt-onze.</p><p>91 = 4 × 20 + 11 : pas de <i>et</i> → quatre<b>-</b>vingt<b>-</b>onze. Comparer : soixante <b>et</b> onze (71).</p>"],["Orthographe rectifiée (1990) : ce château a <b>……</b> ans.","deux-cent-quarante",["deux-cent-quarante","deux cent-quarante"],"<p>En <b>orthographe rectifiée (1990)</b>, tous les mots du nombre sont reliés par des <b>traits d’union</b>, même autour de <i>et</i>.</p><p>→ deux<b>-</b>cent<b>-</b>quarante. En orthographe traditionnelle : deux cent quarante (sans aucun trait d’union). Jamais un mélange des deux.</p>"],["Orthographe rectifiée (1990) : la salle contient <b>……</b> chaises.","cent-trente-et-une",["cent-trente et une","cent-trente-et-une"],"<p>En <b>orthographe rectifiée (1990)</b>, tous les mots du nombre sont reliés par des <b>traits d’union</b>, même autour de <i>et</i>.</p><p>→ cent<b>-</b>trente<b>-</b>et<b>-</b>une. En orthographe traditionnelle : cent trente et une.</p>"],["Orthographe rectifiée (1990) : ce vélo coute <b>……</b> euros.","deux-cents",["deux-cents","deux-cent"],"<p>La réforme de 1990 ajoute des traits d’union, mais elle ne change <b>pas</b> l’accord : <b>vingt</b> et <b>cent</b> prennent un <b>s</b> seulement s’ils sont multipliés (un nombre devant) <b>et</b> qu’ils terminent le nombre.</p><p><b>cent</b> est multiplié (2 × 100) et termine le nombre → deux-cent<b>s</b>. En orthographe traditionnelle : deux cent<b>s</b>.</p>"]],"nb:vingt-cent":[["La boulangerie vend <b>……</b> baguettes par jour.","cinq cents",["cinq cents","cinq cent"],"<p><b>vingt</b> et <b>cent</b> prennent un <b>s</b> seulement s’ils sont multipliés (un nombre devant) <b>et</b> qu’ils terminent le nombre.</p><p><b>cent</b> est multiplié (5 × 100) et termine le nombre → cinq cent<b>s</b>.</p>"],["Le stade est à <b>……</b> mètres d’ici.","cent",["cent","cents"],"<p><b>vingt</b> et <b>cent</b> prennent un <b>s</b> seulement s’ils sont multipliés (un nombre devant) <b>et</b> qu’ils terminent le nombre.</p><p>Ici, <b>cent</b> est tout seul : il n’est pas multiplié → pas de s. De même : cent euros, cent ans.</p>"],["Le magasin a reçu <b>……</b> cartons.","six cent douze",["six cent douze","six cents douze"],"<p><b>vingt</b> et <b>cent</b> prennent un <b>s</b> seulement s’ils sont multipliés (un nombre devant) <b>et</b> qu’ils terminent le nombre.</p><p><b>cent</b> est multiplié, mais il est suivi d’un autre nombre (douze) → pas de s.</p>"],["Il y avait <b>……</b> personnes au concert.","quatre-vingt-dix",["quatre-vingt-dix","quatre-vingts-dix"],"<p><b>vingt</b> et <b>cent</b> prennent un <b>s</b> seulement s’ils sont multipliés (un nombre devant) <b>et</b> qu’ils terminent le nombre.</p><p><b>vingt</b> est multiplié (4 × 20), mais il est suivi d’un autre nombre (dix) → pas de s.</p>"],["Ce dictionnaire contient deux mille <b>……</b> illustrations.","huit cents",["huit cent","huit cents"],"<p><b>vingt</b> et <b>cent</b> prennent un <b>s</b> seulement s’ils sont multipliés (un nombre devant) <b>et</b> qu’ils terminent le nombre.</p><p><b>cent</b> est multiplié (8 × 100) et c’est le dernier mot du nombre → huit cent<b>s</b>. Le <i>mille</i> placé avant ne change rien.</p>"],["Mon arrière-grand-mère est née en <b>……</b>.","mille neuf cent quarante",["mille neuf cent quarante","mille neuf cents quarante"],"<p><b>vingt</b> et <b>cent</b> prennent un <b>s</b> seulement s’ils sont multipliés (un nombre devant) <b>et</b> qu’ils terminent le nombre.</p><p>1940 : <b>cent</b> est suivi de <i>quarante</i> → pas de s. Dans les dates, on peut aussi écrire <i>mil</i> neuf cent quarante.</p>"],["Mon cahier a <b>……</b> pages.","cent vingt",["cent vingt","cent vingts"],"<p><b>vingt</b> et <b>cent</b> prennent un <b>s</b> seulement s’ils sont multipliés (un nombre devant) <b>et</b> qu’ils terminent le nombre.</p><p>120 = 100 <b>+</b> 20 : ici <b>vingt</b> est ajouté, pas multiplié → pas de s. Comparer : quatre-vingt<b>s</b> (4 <b>×</b> 20).</p>"],["Mes cousins habitent au numéro <b>……</b> de cette avenue.","deux cent",["deux cents","deux cent"],"<p>Quand le nombre sert de <b>numéro</b> (il indique un rang, pas une quantité), <b>vingt</b> et <b>cent</b> restent invariables.</p><p>« au numéro deux cent » = à la deux-centième maison. Mais : deux cent<b>s</b> maisons (une quantité).</p>"]],"nb:mille-million":[["Cette ville compte deux <b>……</b> d’habitants.","millions",["million","millions"],"<p><b>million</b> et <b>milliard</b> ne sont pas des déterminants numéraux mais des <b>noms</b> : ils prennent un <b>s</b> au pluriel.</p><p>→ deux million<b>s</b>. Au contraire, <b>mille</b> est un déterminant numéral et ne varie jamais : deux mille habitants.</p>"],["La Terre compte environ huit <b>……</b> d’habitants.","milliards",["milliard","milliards"],"<p><b>million</b> et <b>milliard</b> ne sont pas des déterminants numéraux mais des <b>noms</b> : ils prennent un <b>s</b> au pluriel.</p><p>→ huit milliard<b>s</b>, comme on écrit huit maison<b>s</b>.</p>"],["Ma voisine a gagné <b>……</b> au loto.","trois millions d’euros",["trois millions d’euros","trois millions euros"],"<p><b>million</b> et <b>milliard</b> ne sont pas des déterminants numéraux mais des <b>noms</b> : ils prennent un <b>s</b> au pluriel.</p><p>Comme c’est un nom, <b>million</b> se construit avec <b>de</b> devant le nom qui suit : trois millions <b>d’</b>euros, comme trois kilos <b>de</b> pommes. Mais : trois mille euros.</p>"],["Le voilier a parcouru dix <b>……</b> marins avant l’escale.","milles",["mille","milles"],"<p>Attention, piège : le <b>mille marin</b> (environ 1 852 mètres) est un <b>nom</b> (une unité de distance), comme le kilomètre. Il prend donc un <b>s</b> au pluriel.</p><p>→ dix mille<b>s</b> marins. Le déterminant numéral <b>mille</b> (1 000), lui, ne varie jamais : dix mille kilomètres.</p>"]],"nb:un-une":[["Le mois de janvier compte <b>……</b> jours.","trente et un",["trente et un","trente et une"],"<p><b>un</b> est le seul déterminant numéral qui varie en <b>genre</b> : il s’accorde avec le nom qui suit.</p><p>« jours » est masculin → trente et <b>un</b> jours. Mais : trente et <b>une</b> semaines.</p>"],["Ce recueil réunit <b>……</b> histoires de pirates.","vingt et une",["vingt et un","vingt et une"],"<p><b>un</b> est le seul déterminant numéral qui varie en <b>genre</b> : il s’accorde avec le nom qui suit.</p><p>« histoires » est féminin → vingt et <b>une</b> histoires. De même : quarante et <b>une</b> pages.</p>"]],"nb:ordinaux":[["C’est la <b>……</b> fois que je te le répète !","cinquième",["cinquième","cinqième"],"<p>Pour former un ordinal, on ajoute <b>-ième</b> au nombre : cinq → cinq<b>u</b>ième (on ajoute un <b>u</b> pour garder le son [k]).</p><p>Les numéraux ordinaux (premier, deuxième, cinquième…) indiquent un <b>rang</b> : ce sont des adjectifs.</p>"],["Il habite au <b>……</b> étage.","neuvième",["neuvième","neufième"],"<p>neuf → neu<b>v</b>ième : le <b>f</b> devient <b>v</b> devant <i>-ième</i>.</p><p>C’est la seule transformation de ce genre. De même : dix-neuvième, vingt-neuvième.</p>"],["Ma sœur fête son <b>……</b> anniversaire.","vingt et unième",["vingt et unième","vingt-unième"],"<p>L’ordinal se forme sur le nombre cardinal : vingt <b>et</b> un → vingt <b>et</b> unième.</p><p>On garde le <i>et</i> du nombre, et <i>un</i> devient <i>unième</i> (et non <i>premier</i>). En orthographe rectifiée (1990), on peut aussi écrire <i>vingt-et-unième</i>.</p>"],["Mon grand-père a fêté son <b>……</b> anniversaire.","quatre-vingtième",["quatre-vingtième","quatre-vingtsième"],"<p>Dans un ordinal, <b>vingt</b> et <b>cent</b> ne prennent <b>jamais</b> de s : le nombre indique un rang, pas une quantité.</p><p>→ quatre-vingtième, trois-centième. Comparer : quatre-vingt<b>s</b> bougies (une quantité).</p>"]],"nb:chiffres-romains":[["Victor Hugo est né au <b>……</b> siècle.","XIXᵉ",["XIXème","XIXᵉ"],"<p>Les siècles s’écrivent en <b>chiffres romains</b>, suivis d’un <b>e</b> en exposant : le XIX<sup>e</sup> siècle (le dix-neuvième).</p><p>Victor Hugo est né en 1802 → XIX<sup>e</sup> siècle. Rappel : I = 1, V = 5, X = 10 ; XIX = 10 + 9.</p>"],["Le roi Louis <b>……</b> a fait construire le château de Versailles.","XIV",["XIVᵉ","XIV"],"<p>Après le nom d’un roi ou d’un pape, le chiffre romain se lit comme un nombre <b>cardinal</b> : Louis XIV = Louis <i>quatorze</i>. Pas d’exposant.</p><p>Seule exception : le <b>premier</b> → François I<sup>er</sup>. Mais : Henri IV, Louis XVI.</p>"]],"ad:couleurs":[["Ma petite sœur a les yeux <b>……</b>.","bleus",["bleu","bleus"],"<p><b>bleu</b> est un adjectif de couleur simple : il s’accorde avec le nom qu’il qualifie.</p><p>« yeux » est masculin pluriel → bleu<b>s</b>. De même : des robes vert<b>es</b>, des chats noir<b>s</b>.</p>"],["Il porte des chaussures <b>……</b>.","marron",["marrons","marron"],"<p><b>marron</b> est d’abord un nom (le fruit) : employé comme adjectif de couleur, il reste <b>invariable</b>.</p><p>Astuce : on peut dire « des chaussures <i>couleur</i> marron ». De même : des pulls orange, des vestes kaki.</p>"],["Au printemps, les cerisiers se couvrent de fleurs <b>……</b>.","roses",["rose","roses"],"<p><b>rose</b> vient d’un nom (la fleur), mais c’est une exception : il s’accorde.</p><p>Les six exceptions qui s’accordent : <b>rose, mauve, fauve, pourpre, écarlate, incarnat</b>. → des fleurs rose<b>s</b>.</p>"],["Mon chien a de grands yeux <b>……</b>.","noisette",["noisettes","noisette"],"<p><b>noisette</b> est un nom (le fruit) employé comme adjectif de couleur : il reste <b>invariable</b>.</p><p>Astuce : « des yeux <i>couleur</i> noisette ». De même : des gants marron, des tissus citron.</p>"],["Les filles de la chorale portaient des robes <b>……</b>.","bleu clair",["bleues claires","bleu clair"],"<p>Quand l’adjectif de couleur est <b>composé</b> (une couleur + une nuance), il reste <b>invariable</b>.</p><p>On sous-entend « d’un bleu clair ». De même : des yeux vert foncé, des cheveux gris clair.</p>"],["Elle a acheté deux trousses <b>……</b>.","vert pomme",["vertes pomme","vert pomme"],"<p>Une couleur suivie d’un nom qui précise la nuance (vert <i>pomme</i>, rouge <i>brique</i>, bleu <i>ciel</i>) forme un adjectif composé : il reste <b>invariable</b>.</p><p>→ des trousses vert pomme (= d’un vert de pomme).</p>"],["Au coucher du soleil, les nuages devenaient <b>……</b>.","mauves",["mauves","mauve"],"<p><b>mauve</b> vient d’un nom (la fleur), mais il fait partie des exceptions qui s’accordent : <b>rose, mauve, fauve, pourpre, écarlate, incarnat</b>.</p><p>« mauves » est attribut du sujet « les nuages » (masculin pluriel) → mauve<b>s</b>.</p>"],["Ce chat a des yeux <b>……</b> étonnants.","bleu-vert",["bleu-vert","bleus-verts"],"<p>Deux adjectifs de couleur réunis pour dire <b>une seule couleur</b> (un mélange) : l’ensemble reste <b>invariable</b>, avec un trait d’union.</p><p>Chaque œil a la même couleur, entre le bleu et le vert → des yeux bleu-vert.</p>"]],"ad:noms-composes":[["Les bijoux de la famille sont rangés dans deux <b>……</b>.","coffres-forts",["coffre-forts","coffres-forts"],"<p>coffre-fort = <b>nom</b> + <b>adjectif</b> : les deux mots prennent la marque du pluriel.</p><p>→ des coffre<b>s</b>-fort<b>s</b>. De même : des château<b>x</b> fort<b>s</b>.</p>"],["Deux <b>……</b> chantaient dans la haie du jardin.","rouges-gorges",["rouge-gorges","rouges-gorges"],"<p>rouge-gorge = <b>adjectif</b> + <b>nom</b> : les deux mots prennent la marque du pluriel.</p><p>→ des rouge<b>s</b>-gorge<b>s</b> (des oiseaux à la gorge rouge).</p>"],["Range les <b>……</b> dans le tiroir de la cuisine.","tire-bouchons",["tires-bouchons","tire-bouchons"],"<p>tire-bouchon = <b>verbe</b> (tirer) + <b>nom</b> : le verbe ne prend jamais la marque du pluriel, seul le nom varie.</p><p>→ des tire-bouchon<b>s</b> (chacun tire un bouchon).</p>"],["Le salon de coiffure a acheté trois <b>……</b> neufs.","sèche-cheveux",["sèche-cheveux","sèches-cheveux"],"<p>sèche-cheveux = <b>verbe</b> (sécher) + <b>nom</b> : le verbe reste <b>invariable</b>.</p><p>→ des sèche-cheveux (l’appareil sèche les cheveux). Dans un nom composé, seuls les <b>noms</b> et les <b>adjectifs</b> peuvent prendre la marque du pluriel.</p>"],["Après l’orage, nous avons vu deux <b>……</b>.","arcs-en-ciel",["arcs-en-ciel","arc-en-ciels"],"<p>arc-en-ciel = <b>nom</b> + <b>préposition</b> + <b>nom</b> : seul le premier nom prend la marque du pluriel.</p><p>→ des arc<b>s</b>-en-ciel (des arcs dans le ciel : il n’y a qu’un ciel).</p>"],["Ce musée expose les <b>……</b> de grands peintres.","chefs-d’œuvre",["chefs-d’œuvre","chef-d’œuvres"],"<p>chef-d’œuvre = <b>nom</b> + <b>préposition</b> (de) + <b>nom</b> : seul le premier nom varie.</p><p>→ des chef<b>s</b>-d’œuvre. De même : des pomme<b>s</b> de terre, des arc<b>s</b>-en-ciel.</p>"],["Le salon s’ouvre sur le jardin par deux <b>……</b>.","portes-fenêtres",["porte-fenêtres","portes-fenêtres"],"<p>Ici, <i>porte</i> n’est pas le verbe <i>porter</i> mais le nom <i>une porte</i> : porte-fenêtre = <b>nom</b> + <b>nom</b>, les deux varient.</p><p>→ des porte<b>s</b>-fenêtre<b>s</b> (une porte qui est aussi une fenêtre). Comparer : des porte-clés (verbe <i>porter</i>).</p>"],["La musique était si forte que les <b>……</b> grésillaient.","haut-parleurs",["hauts-parleurs","haut-parleurs"],"<p>Dans haut-parleur, <i>haut</i> est un <b>adverbe</b> (il parle haut, fort) : il reste <b>invariable</b>.</p><p>→ des haut-parleur<b>s</b>. Dans un nom composé, seuls les <b>noms</b> et les <b>adjectifs</b> peuvent prendre la marque du pluriel.</p>"]],"ad:nombres":[["Ce vélo coute <b>……</b> euros.","quatre-vingts",["quatre-vingts","quatre-vingt"],"<p><b>vingt</b> et <b>cent</b> prennent un <b>s</b> quand ils sont multipliés (un nombre devant) <b>et</b> qu’ils terminent le nombre.</p><p><b>vingt</b> est multiplié (4 × 20) et termine le nombre → quatre-vingt<b>s</b>.</p>"],["Ma grand-mère fêtera bientôt ses <b>……</b> ans.","quatre-vingt-cinq",["quatre-vingt-cinq","quatre-vingts-cinq"],"<p><b>vingt</b> et <b>cent</b> prennent un <b>s</b> quand ils sont multipliés (un nombre devant) <b>et</b> qu’ils terminent le nombre.</p><p><b>vingt</b> est multiplié, mais il est suivi d’un autre nombre (cinq) → pas de s.</p>"],["Le théâtre compte trois <b>……</b> places.","cents",["cents","cent"],"<p><b>vingt</b> et <b>cent</b> prennent un <b>s</b> quand ils sont multipliés (un nombre devant) <b>et</b> qu’ils terminent le nombre.</p><p><b>cent</b> est multiplié (3 × 100) et termine le nombre → trois cent<b>s</b>.</p>"],["Ce château a été construit il y a <b>……</b> ans.","trois cent cinquante",["trois cents cinquante","trois cent cinquante"],"<p><b>vingt</b> et <b>cent</b> prennent un <b>s</b> quand ils sont multipliés (un nombre devant) <b>et</b> qu’ils terminent le nombre.</p><p><b>cent</b> est multiplié, mais il est suivi d’un autre nombre (cinquante) → pas de s.</p>"],["Pour aller chez ses cousins, il a parcouru deux <b>……</b> kilomètres.","mille",["milles","mille"],"<p>Les déterminants numéraux sont invariables, sauf <b>un(e)</b>, <b>vingt</b> et <b>cent</b>.</p><p><b>mille</b> ne prend donc jamais de s : deux mille, dix mille, cent mille.</p>"],["Le stade peut accueillir <b>……</b> spectateurs.","quatre-vingt mille",["quatre-vingt mille","quatre-vingts mille"],"<p><b>vingt</b> et <b>cent</b> prennent un <b>s</b> quand ils sont multipliés (un nombre devant) <b>et</b> qu’ils terminent le nombre.</p><p><b>vingt</b> est multiplié, mais il est suivi d’un autre nombre (mille) → pas de s. Et <b>mille</b> ne prend jamais de s.</p>"],["Ce jeu vidéo s’est vendu à trois <b>……</b> millions d’exemplaires.","cents",["cent","cents"],"<p><b>million</b> et <b>milliard</b> ne sont pas des déterminants numéraux mais des <b>noms</b> (des million<b>s</b>).</p><p><b>cent</b> est donc bien à la fin du nombre : trois cent<b>s</b> millions. Comparer : trois cent mille (mille est un déterminant numéral).</p>"],["Ouvrez votre livre à la page <b>……</b>.","quatre-vingt",["quatre-vingt","quatre-vingts"],"<p>Quand le nombre indique un <b>rang</b> (la quatre-vingtième page) et non une quantité, <b>vingt</b> et <b>cent</b> restent invariables.</p><p>→ la page quatre-vingt, l’an deux cent. Mais : quatre-vingt<b>s</b> pages (une quantité).</p>"]],"ad:adverbes":[["Mon correspondant parle <b>……</b> le français.","couramment",["couremment","couramment"],"<p><b>courant</b> se termine par <b>-ant</b> → adverbe en <b>-amment</b> : cour<b>amment</b>.</p><p><i>-amment</i> et <i>-emment</i> se prononcent pareil (« a-man ») : pour choisir, retrouve l’adjectif.</p>"],["Regarde à gauche et à droite, puis traverse <b>……</b>.","prudemment",["prudemment","prudamment"],"<p><b>prudent</b> se termine par <b>-ent</b> → adverbe en <b>-emment</b> : prud<b>emment</b>.</p><p><i>-amment</i> et <i>-emment</i> se prononcent pareil (« a-man ») : pour choisir, retrouve l’adjectif.</p>"],["Avec cette pluie, il a <b>……</b> oublié son parapluie !","évidemment",["évidemment","évidamment"],"<p><b>évident</b> se termine par <b>-ent</b> → adverbe en <b>-emment</b> : évide<b>mment</b>.</p><p><i>-amment</i> et <i>-emment</i> se prononcent pareil (« a-man ») : pour choisir, retrouve l’adjectif.</p>"],["Elle a réussi son examen <b>……</b>.","brillamment",["brillemment","brillamment"],"<p><b>brillant</b> se termine par <b>-ant</b> → adverbe en <b>-amment</b> : brill<b>amment</b>.</p><p><i>-amment</i> et <i>-emment</i> se prononcent pareil (« a-man ») : pour choisir, retrouve l’adjectif.</p>"],["Le chat attend <b>……</b> devant le trou de la souris.","patiemment",["patiemment","patiamment"],"<p><b>patient</b> se termine par <b>-ent</b> → adverbe en <b>-emment</b> : pati<b>emment</b>.</p><p><i>-amment</i> et <i>-emment</i> se prononcent pareil (« a-man ») : pour choisir, retrouve l’adjectif.</p>"],["Les élèves sont entrés <b>……</b> dans la classe.","bruyamment",["bruyamment","bruyemment"],"<p><b>bruyant</b> se termine par <b>-ant</b> → adverbe en <b>-amment</b> : bruy<b>amment</b>.</p><p>On garde le <b>y</b> de l’adjectif : bru<b>y</b>ant → bru<b>y</b>amment.</p>"],["La tortue avance <b>……</b> vers la ligne d’arrivée.","lentement",["lemment","lentement"],"<p>Exception : <b>lent</b> se termine par <i>-ent</i>, mais l’adverbe se forme sur le féminin <i>lente</i> → <b>lentement</b>.</p><p>De même : présent → présentement. Les autres adjectifs en <i>-ent</i> donnent <i>-emment</i> (prudemment).</p>"]],"co:accord":[["En automne, les feuilles des arbres deviennent <b>……</b>.","jaunes",["jaunes","jaune"],"<p><b>jaune</b> est un adjectif de couleur simple : il s’accorde en <b>genre</b> et en <b>nombre</b> avec le nom.</p><p>« jaunes » est attribut du sujet « les feuilles » (féminin pluriel) → jaune<b>s</b>.</p>"],["Le magicien fit sortir de son chapeau deux colombes <b>……</b>.","blanches",["blancs","blanches"],"<p><b>blanc</b> est un adjectif de couleur simple : il s’accorde en <b>genre</b> et en <b>nombre</b> avec le nom.</p><p>« colombes » est féminin pluriel. Le féminin de <i>blanc</i> est <b>blanche</b> → blanche<b>s</b>.</p>"],["Ces tomates ne sont pas encore mûres : elles sont <b>……</b>.","vertes",["vert","vertes"],"<p><b>vert</b> est un adjectif de couleur simple : il s’accorde en <b>genre</b> et en <b>nombre</b> avec le nom.</p><p>« vertes » est attribut du sujet « elles » (= les tomates, féminin pluriel) → vert<b>es</b>.</p>"],["Les prunes <b>……</b> sont les plus sucrées.","violettes",["violettes","violets"],"<p><b>violet</b> est un adjectif de couleur simple : il s’accorde en <b>genre</b> et en <b>nombre</b> avec le nom.</p><p>Le féminin de <i>violet</i> double le <b>t</b> : violet<b>te</b> → des prunes violet<b>tes</b>.</p>"],["Mes chaussettes <b>……</b> sont encore au lavage.","grises",["gris","grises"],"<p><b>gris</b> est un adjectif de couleur simple : il s’accorde en <b>genre</b> et en <b>nombre</b> avec le nom.</p><p>Au masculin pluriel, <i>gris</i> ne change pas (des chats gris), mais au féminin : gris<b>e</b>, gris<b>es</b>.</p>"],["Le renard qui traversait la route avait une fourrure <b>……</b>.","rousse",["roux","rousse"],"<p><b>roux</b> est un adjectif de couleur simple : il s’accorde en <b>genre</b> et en <b>nombre</b> avec le nom.</p><p>« fourrure » est féminin singulier. Le féminin de <i>roux</i> est <b>rousse</b> (comme doux → douce, faux → fausse).</p>"]],"co:nom-invariable":[["Les soldats portaient des uniformes <b>……</b>.","kaki",["kaki","kakis"],"<p><b>kaki</b> est d’abord un <b>nom</b> (une couleur venue de l’hindi, « couleur de poussière ») employé comme adjectif de couleur : il reste <b>invariable</b>.</p><p>Astuce : on peut ajouter « couleur » → des uniformes <i>couleur</i> kaki. Pour <i>marron</i> et <i>orange</i>, l’usage hésite ; on les laisse le plus souvent invariables.</p>"],["Pour le mariage, les invitées avaient choisi des robes <b>……</b>.","crème",["crèmes","crème"],"<p><b>crème</b> est d’abord un <b>nom</b> (la crème du lait) employé comme adjectif de couleur : il reste <b>invariable</b>.</p><p>Astuce : on peut ajouter « couleur » → des robes <i>couleur</i> crème.</p>"],["Ma tante a cousu de nouveaux rideaux <b>……</b> pour le salon.","turquoise",["turquoises","turquoise"],"<p><b>turquoise</b> est d’abord un <b>nom</b> (une pierre précieuse) employé comme adjectif de couleur : il reste <b>invariable</b>.</p><p>Astuce : on peut ajouter « couleur » → des rideaux <i>couleur</i> turquoise.</p>"],["Les touches <b>……</b> du vieux piano avaient un peu jauni.","ivoire",["ivoires","ivoire"],"<p><b>ivoire</b> est d’abord un <b>nom</b> (la matière des défenses d’éléphant) employé comme adjectif de couleur : il reste <b>invariable</b>.</p><p>Astuce : on peut ajouter « couleur » → des touches <i>couleur</i> ivoire.</p>"],["Sur la table, la cuisinière a posé des serviettes <b>……</b>.","saumon",["saumon","saumons"],"<p><b>saumon</b> est d’abord un <b>nom</b> (le poisson) employé comme adjectif de couleur : il reste <b>invariable</b>.</p><p>Astuce : on peut ajouter « couleur » → des serviettes <i>couleur</i> saumon. De même : des pulls <i>citron</i>, des sacs <i>prune</i>.</p>"],["Au marché, j’ai acheté deux foulards <b>……</b>.","cerise",["cerise","cerises"],"<p><b>cerise</b> est d’abord un <b>nom</b> (le fruit) employé comme adjectif de couleur : il reste <b>invariable</b>.</p><p>Astuce : on peut ajouter « couleur » → des foulards <i>couleur</i> cerise. De même : des gants <i>framboise</i>, des vestes <i>olive</i>.</p>"],["Elle porte toujours ses vieilles bottes <b>……</b>.","chocolat",["chocolat","chocolats"],"<p><b>chocolat</b> est d’abord un <b>nom</b> (l’aliment) employé comme adjectif de couleur : il reste <b>invariable</b>.</p><p>Astuce : on peut ajouter « couleur » → des bottes <i>couleur</i> chocolat. De même : des chaussures <i>caramel</i>, des murs <i>sable</i>.</p>"],["Les yeux de la princesse étaient <b>……</b>.","émeraude",["émeraudes","émeraude"],"<p><b>émeraude</b> est d’abord un <b>nom</b> (une pierre précieuse) employé comme adjectif de couleur : il reste <b>invariable</b>.</p><p>Même en fonction d’<b>attribut du sujet</b>, le nom employé comme adjectif reste invariable : des yeux émeraude, des bagues or, des cadres argent.</p>"],["Ce poisson tropical a des nageoires <b>……</b>.","corail",["coraux","corail"],"<p><b>corail</b> est d’abord un <b>nom</b> (l’animal marin) employé comme adjectif de couleur : il reste <b>invariable</b>.</p><p>Le piège : le nom <i>corail</i> fait <b>coraux</b> au pluriel (des coraux), mais l’adjectif de couleur ne change pas → des nageoires corail.</p>"]],"co:exceptions":[["Ma petite sœur collectionne les gommes <b>……</b>.","roses",["roses","rose"],"<p><b>rose</b> vient d’un nom (la fleur), mais c’est une exception : il s’accorde.</p><p>Ces anciens noms sont devenus de vrais adjectifs et s’accordent : <b>rose, mauve, fauve, pourpre, écarlate, incarnat</b>.</p>"],["Après la course, ses joues étaient <b>……</b>.","écarlates",["écarlate","écarlates"],"<p><b>écarlate</b> fait partie des exceptions qui s’accordent.</p><p>« écarlates » est attribut du sujet « ses joues » (féminin pluriel). Ces anciens noms sont devenus de vrais adjectifs et s’accordent : <b>rose, mauve, fauve, pourpre, écarlate, incarnat</b>.</p>"],["Dans les hautes herbes, on devinait les pelages <b>……</b> des lionnes.","fauves",["fauve","fauves"],"<p><b>fauve</b> (jaune-roux) fait partie des exceptions qui s’accordent.</p><p>« pelages » est masculin pluriel → fauve<b>s</b>. Ces anciens noms sont devenus de vrais adjectifs et s’accordent : <b>rose, mauve, fauve, pourpre, écarlate, incarnat</b>.</p>"],["Les rois du Moyen Âge portaient des manteaux <b>……</b>.","pourpres",["pourpre","pourpres"],"<p><b>pourpre</b> vient d’un nom (une teinture rouge foncé), mais il fait partie des exceptions qui s’accordent.</p><p>Ces anciens noms sont devenus de vrais adjectifs et s’accordent : <b>rose, mauve, fauve, pourpre, écarlate, incarnat</b>.</p>"]],"co:composes":[["Les marins portaient des pulls <b>……</b>.","bleu marine",["bleus marine","bleu marine"],"<p>Un adjectif de couleur <b>composé</b> (une couleur + un mot qui précise la nuance) reste <b>invariable</b>.</p><p>→ des pulls bleu marine (= d’un bleu marine). Aucun des deux mots ne prend la marque du pluriel.</p>"],["Il a acheté des chaussures <b>……</b> pour la rentrée.","vert foncé",["vert foncé","vertes foncées"],"<p>Un adjectif de couleur <b>composé</b> (une couleur + un mot qui précise la nuance) reste <b>invariable</b>.</p><p>On sous-entend « d’un vert foncé » → des chaussures vert foncé. De même : des yeux gris clair, des robes bleu pâle.</p>"],["Les voitures de course étaient <b>……</b>.","rouge vif",["rouge vif","rouges vives"],"<p>Un adjectif de couleur <b>composé</b> (une couleur + un mot qui précise la nuance) reste <b>invariable</b>.</p><p>Même en fonction d’<b>attribut du sujet</b> : les voitures étaient rouge vif (= d’un rouge vif).</p>"],["Pour la chambre du bébé, le peintre a choisi des teintes <b>……</b>.","bleu ciel",["bleues ciel","bleu ciel"],"<p>Un adjectif de couleur <b>composé</b> (une couleur + un mot qui précise la nuance) reste <b>invariable</b>.</p><p>Une couleur suivie d’un nom qui précise la nuance (bleu <i>ciel</i>, jaune <i>citron</i>, gris <i>souris</i>) reste invariable.</p>"],["Les fées de la pièce de théâtre portaient des capes <b>……</b>.","bleu nuit",["bleu nuit","bleues nuit"],"<p>Un adjectif de couleur <b>composé</b> (une couleur + un mot qui précise la nuance) reste <b>invariable</b>.</p><p>→ des capes bleu nuit (= d’un bleu de nuit). De même : des chemises vert bouteille, des murs jaune paille.</p>"],["Ma grand-mère tricote des chaussons <b>……</b> pour le bébé.","rose bonbon",["rose bonbon","roses bonbon"],"<p>Un adjectif de couleur <b>composé</b> (une couleur + un mot qui précise la nuance) reste <b>invariable</b>. Même <b>rose</b>, qui s’accorde seul, devient invariable dans un composé.</p><p>Comparer : des chaussons rose<b>s</b> / des chaussons rose bonbon, des chaussons rose pâle.</p>"]],"co:plusieurs-couleurs":[["Les supporters agitaient des drapeaux <b>……</b>.","bleu, blanc, rouge",["bleu, blanc, rouge","bleus, blancs, rouges"],"<p>Chaque drapeau porte <b>les trois couleurs à la fois</b> : les adjectifs de couleur restent <b>invariables</b>.</p><p>Aucun drapeau n’est entièrement bleu ni entièrement blanc. Comparer la carte des moutons : chacun d’une seule couleur → accord.</p>"],["Dans le pré, des moutons <b>……</b> broutaient : les uns tout blancs, les autres tout noirs.","blancs et noirs",["blancs et noirs","blanc et noir"],"<p>Chaque mouton n’a <b>qu’une seule couleur</b> : chaque adjectif s’accorde avec le nom.</p><p>Si chaque mouton avait les deux couleurs (des taches), on écrirait : des moutons blanc et noir.</p>"],["Le lac avait ce matin-là des reflets <b>……</b>.","gris-bleu",["gris-bleu","gris-bleus"],"<p>Deux adjectifs de couleur réunis par un trait d’union pour dire <b>une seule couleur</b> (un mélange) : l’ensemble reste <b>invariable</b>.</p><p>→ des reflets gris-bleu (un gris tirant sur le bleu). De même : des yeux bleu-vert, des tuiles brun-rouge.</p>"]],"co:derives-et-noms":[["Le soleil couchant jetait des reflets <b>……</b> sur la mer.","orangés",["orangés","orangé"],"<p><b>orangé</b> n’est pas un nom employé comme adjectif : c’est un vrai <b>adjectif</b> (formé sur <i>orange</i> avec le suffixe <i>-é</i>). Il s’accorde.</p><p>Comparer : des reflets orangé<b>s</b>, des reflets rosé<b>s</b>, des yeux bleuté<b>s</b>.</p>"],["Les eaux de la mare étaient <b>……</b>.","verdâtres",["verdâtre","verdâtres"],"<p><b>verdâtre</b> est un adjectif dérivé de <i>vert</i> avec le suffixe <i>-âtre</i> (« un peu, pas tout à fait ») : il s’accorde.</p><p>« verdâtres » est attribut du sujet « les eaux » (féminin pluriel). De même : des murs blanchâtre<b>s</b>, des lumières jaunâtre<b>s</b>.</p>"],["Dans ce tableau de Van Gogh, les <b>……</b> sont éclatants.","jaunes",["jaune","jaunes"],"<p>Ici, <b>jaune</b> n’est pas un adjectif mais un <b>nom</b> (précédé du déterminant <i>les</i>) : il prend la marque du pluriel comme tous les noms.</p><p>« les jaunes » = les couleurs jaunes. De même : les bleu<b>s</b> de la mer, les vert<b>s</b> de la forêt.</p>"]],"pf:al":[["Le soir, les <b>……</b> hurlent dans la savane.","chacals",["chacals","chacaux"],"<p>Les noms en <b>-al</b> font leur pluriel en <b>-aux</b> (<i>un cheval</i> → <i>des chevaux</i>), sauf <i>bal</i>, <i>carnaval</i>, <i>chacal</i>, <i>festival</i>, <i>récital</i>, <i>régal</i> : ils prennent un <b>s</b>.</p><p><i>un chacal</i> → <i>des chacal<b>s</b></i> : c’est une des exceptions.</p>"],["Notre ville organise deux <b>……</b> de musique.","carnavals",["carnavaux","carnavals"],"<p>Les noms en <b>-al</b> font leur pluriel en <b>-aux</b> (<i>un cheval</i> → <i>des chevaux</i>), sauf <i>bal</i>, <i>carnaval</i>, <i>chacal</i>, <i>festival</i>, <i>récital</i>, <i>régal</i> : ils prennent un <b>s</b>.</p><p><i>un carnaval</i> → <i>des carnaval<b>s</b></i>, comme <i>des bals</i>, <i>des festivals</i>.</p>"],["Le kiosque vend des <b>……</b> et des magazines.","journaux",["journaux","journals"],"<p>Les noms en <b>-al</b> font leur pluriel en <b>-aux</b> (<i>un cheval</i> → <i>des chevaux</i>), sauf <i>bal</i>, <i>carnaval</i>, <i>chacal</i>, <i>festival</i>, <i>récital</i>, <i>régal</i> : ils prennent un <b>s</b>.</p><p><i>un journal</i> → <i>des journ<b>aux</b></i>, comme <i>des animaux</i>, <i>des canaux</i>.</p>"],["Ces <b>……</b> sont vraiment originaux.","récitals",["récitals","récitaux"],"<p>Les noms en <b>-al</b> font leur pluriel en <b>-aux</b> (<i>un cheval</i> → <i>des chevaux</i>), sauf <i>bal</i>, <i>carnaval</i>, <i>chacal</i>, <i>festival</i>, <i>récital</i>, <i>régal</i> : ils prennent un <b>s</b>.</p><p><i>un récital</i> (un concert d’un seul artiste) → <i>des récital<b>s</b></i>.</p>"]],"pf:ail":[["La route est fermée à cause des <b>……</b>","travaux",["travails","travaux"],"<p>Les noms en <b>-ail</b> font leur pluriel en <b>-ails</b> (<i>des rails</i>, <i>des détails</i>), sauf <i>bail</i>, <i>corail</i>, <i>émail</i>, <i>soupirail</i>, <i>travail</i>, <i>vantail</i>, <i>vitrail</i> → <b>-aux</b>.</p><p><i>un travail</i> → <i>des trav<b>aux</b></i>.</p>"],["Les <b>……</b> de la cathédrale brillent au soleil.","vitraux",["vitrails","vitraux"],"<p>Les noms en <b>-ail</b> font leur pluriel en <b>-ails</b> (<i>des rails</i>, <i>des détails</i>), sauf <i>bail</i>, <i>corail</i>, <i>émail</i>, <i>soupirail</i>, <i>travail</i>, <i>vantail</i>, <i>vitrail</i> → <b>-aux</b>.</p><p><i>un vitrail</i> → <i>des vitr<b>aux</b></i>.</p>"],["Raconte-moi tous les <b>……</b> de ton voyage.","détails",["détails","détaux"],"<p>Les noms en <b>-ail</b> font leur pluriel en <b>-ails</b> (<i>des rails</i>, <i>des détails</i>), sauf <i>bail</i>, <i>corail</i>, <i>émail</i>, <i>soupirail</i>, <i>travail</i>, <i>vantail</i>, <i>vitrail</i> → <b>-aux</b>.</p><p><i>un détail</i> → <i>des détail<b>s</b></i>, comme <i>des éventails</i>, <i>des portails</i>.</p>"]],"pf:ou":[["Le trésor contenait des <b>……</b> en or.","bijoux",["bijoux","bijous"],"<p>Les noms en <b>-ou</b> prennent un <b>s</b> au pluriel (<i>des clous</i>, <i>des trous</i>), sauf sept noms qui prennent un <b>x</b> : <i>bijou</i>, <i>caillou</i>, <i>chou</i>, <i>genou</i>, <i>hibou</i>, <i>joujou</i>, <i>pou</i>.</p><p><i>un bijou</i> → <i>des bijou<b>x</b></i>. Astuce pour la liste : « Viens, mon <i>chou</i>, mon <i>bijou</i>, mon <i>joujou</i>, sur mes <i>genoux</i>, et jette des <i>cailloux</i> à ce <i>hibou</i> plein de <i>poux</i> ! »</p>"],["Les <b>……</b> chassent la nuit.","hiboux",["hiboux","hibous"],"<p>Les noms en <b>-ou</b> prennent un <b>s</b> au pluriel (<i>des clous</i>, <i>des trous</i>), sauf sept noms qui prennent un <b>x</b> : <i>bijou</i>, <i>caillou</i>, <i>chou</i>, <i>genou</i>, <i>hibou</i>, <i>joujou</i>, <i>pou</i>.</p><p><i>un hibou</i> → <i>des hibou<b>x</b></i>.</p>"],["Il a planté des <b>……</b> dans la planche.","clous",["clous","cloux"],"<p>Les noms en <b>-ou</b> prennent un <b>s</b> au pluriel (<i>des clous</i>, <i>des trous</i>), sauf sept noms qui prennent un <b>x</b> : <i>bijou</i>, <i>caillou</i>, <i>chou</i>, <i>genou</i>, <i>hibou</i>, <i>joujou</i>, <i>pou</i>.</p><p><i>un clou</i> ne fait pas partie des sept exceptions : <i>des clou<b>s</b></i>, comme <i>des trous</i>, <i>des fous</i>, <i>des kangourous</i>.</p>"],["Il s’est égratigné les deux <b>……</b>","genoux",["genoux","genous"],"<p>Les noms en <b>-ou</b> prennent un <b>s</b> au pluriel (<i>des clous</i>, <i>des trous</i>), sauf sept noms qui prennent un <b>x</b> : <i>bijou</i>, <i>caillou</i>, <i>chou</i>, <i>genou</i>, <i>hibou</i>, <i>joujou</i>, <i>pou</i>.</p><p><i>un genou</i> → <i>des genou<b>x</b></i>.</p>"]],"pf:eu":[["Le garagiste a changé les <b>……</b> de la voiture.","pneus",["pneux","pneus"],"<p>Les noms en <b>-eu</b>, <b>-au</b> et <b>-eau</b> prennent un <b>x</b> au pluriel (<i>des jeux</i>, <i>des tuyaux</i>, <i>des bateaux</i>), sauf <i>bleu</i>, <i>pneu</i>, <i>émeu</i>, <i>landau</i>, <i>sarrau</i> : ils prennent un <b>s</b>.</p><p><i>un pneu</i> → <i>des pneu<b>s</b></i>, comme <i>des bleus</i>.</p>"],["Elle se brosse les <b>……</b> tous les soirs.","cheveux",["cheveus","cheveux"],"<p>Les noms en <b>-eu</b>, <b>-au</b> et <b>-eau</b> prennent un <b>x</b> au pluriel (<i>des jeux</i>, <i>des tuyaux</i>, <i>des bateaux</i>), sauf <i>bleu</i>, <i>pneu</i>, <i>émeu</i>, <i>landau</i>, <i>sarrau</i> : ils prennent un <b>s</b>.</p><p><i>un cheveu</i> → <i>des cheveu<b>x</b></i>, comme <i>des jeux</i>, <i>des feux</i>, <i>des neveux</i>.</p>"],["Le plombier répare les <b>……</b>","tuyaux",["tuyaus","tuyaux"],"<p>Les noms en <b>-eu</b>, <b>-au</b> et <b>-eau</b> prennent un <b>x</b> au pluriel (<i>des jeux</i>, <i>des tuyaux</i>, <i>des bateaux</i>), sauf <i>bleu</i>, <i>pneu</i>, <i>émeu</i>, <i>landau</i>, <i>sarrau</i> : ils prennent un <b>s</b>.</p><p><i>un tuyau</i> → <i>des tuyau<b>x</b></i>, comme <i>des noyaux</i>, <i>des bateaux</i>.</p>"],["Les <b>……</b> des bébés sont garés devant la crèche.","landaus",["landaus","landaux"],"<p>Les noms en <b>-eu</b>, <b>-au</b> et <b>-eau</b> prennent un <b>x</b> au pluriel (<i>des jeux</i>, <i>des tuyaux</i>, <i>des bateaux</i>), sauf <i>bleu</i>, <i>pneu</i>, <i>émeu</i>, <i>landau</i>, <i>sarrau</i> : ils prennent un <b>s</b>.</p><p><i>un landau</i> (une voiture d’enfant) → <i>des landau<b>s</b></i> : c’est une exception.</p>"]],"pf:irreguliers":[["J’ai du sable dans les <b>……</b>","yeux",["yeux","œils"],"<p>Certains pluriels sont <b>irréguliers</b> : le mot change complètement.</p><p><i>un œil</i> → <i>des yeux</i>. De même : <i>le ciel</i> → <i>les cieux</i>, <i>monsieur</i> → <i>messieurs</i>, <i>madame</i> → <i>mesdames</i>.</p>"]],"pf:feminin-noms":[["La <b>……</b> protège ses petits.","louve",["loupe","louve"],"<p>Certains noms d’animaux ont un féminin <b>particulier</b>, qu’il faut apprendre.</p><p><i>un loup</i> → <i>une louve</i>. De même : <i>un cerf</i> → <i>une biche</i>, <i>un lièvre</i> → <i>une hase</i>, <i>un sanglier</i> → <i>une laie</i>.</p>"],["La <b>……</b> surveille ses petits dans la jungle.","tigresse",["tigre","tigresse"],"<p>Certains noms forment leur féminin en <b>-esse</b>.</p><p><i>un tigre</i> → <i>une tigresse</i>. De même : <i>un âne</i> → <i>une ânesse</i>, <i>un prince</i> → <i>une princesse</i>, <i>un maitre</i> → <i>une maitresse</i>.</p>"],["L’<b>……</b> du roman est une jeune fille courageuse.","héroïne",["héroïne","héros"],"<p>Certains noms ont un féminin <b>particulier</b>, qu’il faut apprendre.</p><p><i>un héros</i> → <i>une héroïne</i>, avec un tréma sur le <b>ï</b>.</p>"],["Cette <b>……</b> joue dans un film d’aventure.","actrice",["actrice","acteuse"],"<p>Les noms en <b>-teur</b> font leur féminin en <b>-trice</b> ou en <b>-teuse</b>.</p><p><i>un acteur</i> → <i>une actrice</i>, <i>un directeur</i> → <i>une directrice</i>. Mais <i>chanter</i> → <i>une chanteuse</i>, <i>mentir</i> → <i>une menteuse</i> : <b>-euse</b> quand un verbe de la même famille garde le <b>t</b>.</p>"],["La <b>……</b> salue le public après le concert.","chanteuse",["chantrice","chanteuse"],"<p>Les noms en <b>-eur</b> formés sur un verbe font leur féminin en <b>-euse</b>.</p><p><i>chanter</i> → <i>un chanteur</i> → <i>une chanteuse</i>. De même : <i>une vendeuse</i>, <i>une danseuse</i>, <i>une coiffeuse</i>.</p>"]],"pf:feminin-adj":[["Ma voisine est une <b>……</b> dame très gentille.","vieille",["vieille","vielle"],"<p>Quelques adjectifs ont un féminin très <b>différent</b> du masculin.</p><p><i>vieux</i> → <i>vieille</i>. De même : <i>beau</i> → <i>belle</i>, <i>nouveau</i> → <i>nouvelle</i>, <i>fou</i> → <i>folle</i>, <i>mou</i> → <i>molle</i>.</p>"],["Il a eu une idée complètement <b>……</b>","folle",["fole","folle"],"<p>Quelques adjectifs ont un féminin très <b>différent</b> du masculin.</p><p><i>fou</i> → <i>folle</i>, <i>mou</i> → <i>molle</i> : on retrouve le <b>l</b> de <i>fol</i> et <i>mol</i>, les anciennes formes du masculin.</p>"],["Elle a été très <b>……</b> avec moi : elle m’a dit la vérité.","franche",["franque","franche"],"<p>Certains adjectifs changent leur finale au féminin.</p><p><i>franc</i> → <i>franche</i>. De même : <i>blanc</i> → <i>blanche</i>, <i>frais</i> → <i>fraiche</i> (ou <i>fraiche</i>), <i>sec</i> → <i>sèche</i>.</p>"],["Cette terre est trop <b>……</b> pour les plantes.","sèche",["secque","sèche"],"<p>Certains adjectifs changent leur finale au féminin.</p><p><i>sec</i> → <i>sèche</i>, avec un accent grave.</p>"],["Ma cousine est <b>……</b> comme un écureuil.","rousse",["rouse","rousse"],"<p>Les adjectifs en <b>-x</b> font en général leur féminin en <b>-se</b>, sauf quelques-uns.</p><p><i>jaloux</i> → <i>jalouse</i>, <i>heureux</i> → <i>heureuse</i>. Mais <i>roux</i> → <i>rousse</i>, <i>doux</i> → <i>douce</i>, <i>faux</i> → <i>fausse</i>.</p>"],["Ma sœur est <b>……</b> de mon nouveau vélo.","jalouse",["jalouse","jalousse"],"<p>Les adjectifs en <b>-x</b> font en général leur féminin en <b>-se</b>.</p><p><i>jaloux</i> → <i>jalouse</i>, <i>heureux</i> → <i>heureuse</i>, <i>peureux</i> → <i>peureuse</i>.</p>"],["Nous avons étudié la mythologie <b>……</b>","grecque",["grecque","grècque"],"<p>Certains adjectifs en <b>-c</b> font leur féminin en <b>-que</b>.</p><p><i>grec</i> → <i>grecque</i> (pas d’accent). De même : <i>public</i> → <i>publique</i>, <i>turc</i> → <i>turque</i>.</p>"],["Le maire a lu une annonce <b>……</b>","publique",["publique","publiqe"],"<p>Certains adjectifs en <b>-c</b> font leur féminin en <b>-que</b>.</p><p><i>public</i> → <i>publique</i>, comme <i>une place publique</i>.</p>"],["Cette route de montagne est très <b>……</b>","longue",["longe","longue"],"<p>Les adjectifs en <b>-g</b> font leur féminin en <b>-gue</b>.</p><p><i>long</i> → <i>longue</i> : le <b>u</b> garde le son [g] devant le <i>e</i> (sinon on lirait [ʒ], comme dans <i>longe</i>).</p>"],["Ta sœur est vraiment <b>……</b>","gentille",["gentile","gentille"],"<p>Les adjectifs en <b>-il</b> et <b>-eil</b> doublent le <b>l</b> au féminin.</p><p><i>gentil</i> → <i>gentille</i>, <i>pareil</i> → <i>pareille</i>, <i>vermeil</i> → <i>vermeille</i>.</p>"]],"cd:familles":[["Ce bel acte de courage est tout à son <b>……</b>","honneur",["honneur","honeur"],"<p>Dans une même famille, la consonne peut être <b>double</b> dans un mot et <b>simple</b> dans un autre : il faut les apprendre.</p><p><i>honneur</i>, <i>honnête</i> : deux <b>n</b>. Mais <i>honorer</i>, <i>honorable</i>, <i>honoraire</i> : un seul <b>n</b>.</p>"],["Il faut toujours <b>……</b> ses promesses.","honorer",["honorer","honnorer"],"<p>Dans une même famille, la consonne peut être <b>double</b> dans un mot et <b>simple</b> dans un autre : il faut les apprendre.</p><p><i>honorer</i> n’a qu’un <b>n</b>, alors que <i>honneur</i> en a deux. Même famille, un seul <b>n</b> : <i>honorable</i>, <i>honoraire</i>, <i>honorifique</i>.</p>"],["Sois <b>……</b> : dis-moi la vérité.","honnête",["honnête","honête"],"<p>Dans une même famille, la consonne peut être <b>double</b> dans un mot et <b>simple</b> dans un autre : il faut les apprendre.</p><p><i>honnête</i>, <i>honnêteté</i>, <i>malhonnête</i> : deux <b>n</b>, comme <i>honneur</i>, et un accent circonflexe.</p>"],["Ce haut-parleur a un son très <b>……</b>","sonore",["sonnore","sonore"],"<p>Dans une même famille, la consonne peut être <b>double</b> dans un mot et <b>simple</b> dans un autre : il faut les apprendre.</p><p><i>sonner</i>, <i>sonnerie</i>, <i>sonnette</i> : deux <b>n</b>. Mais <i>sonore</i>, <i>sonorité</i>, <i>sonoriser</i> : un seul <b>n</b>.</p>"],["Un généreux <b>……</b> a offert des livres à la bibliothèque.","donateur",["donnateur","donateur"],"<p>Dans une même famille, la consonne peut être <b>double</b> dans un mot et <b>simple</b> dans un autre : il faut les apprendre.</p><p><i>donner</i>, <i>donnée</i> : deux <b>n</b>. Mais <i>donateur</i>, <i>donation</i> : un seul <b>n</b>.</p>"],["On entend le <b>……</b> gronder au loin.","tonnerre",["tonerre","tonnerre"],"<p><i>tonnerre</i> prend <b>deux n</b> et <b>deux r</b>.</p><p>Même famille : <i>tonner</i> (« il tonne »), <i>détonner</i>. Attention : <i>détonation</i> (une explosion) n’a qu’un <b>n</b>.</p>"],["Ce jeu est d’une <b>……</b> totale.","nullité",["nulité","nullité"],"<p><i>nul</i> n’a qu’un <b>l</b>, mais ses dérivés en ont deux.</p><p><i>nul</i> → <i>nulle</i>, <i>nullité</i>, <i>nullement</i>, <i>annuler</i> : deux <b>l</b>.</p>"]],"cd:appeler-jeter":[["Demain, j’<b>……</b> ma grand-mère pour son anniversaire.","appellerai",["appellerai","appelerai"],"<p>Les verbes <b>appeler</b> et <b>jeter</b> (et leurs composés : <i>rappeler</i>, <i>rejeter</i>, <i>projeter</i>…) <b>doublent</b> la consonne devant un <i>e</i> muet : <i>j’appelle</i>, <i>il jette</i>.</p><p>Au futur, le <i>e</i> devant <i>-rai</i> est muet : <i>j’appe<b>ll</b>erai</i>, comme <i>je jette<b>rai</b></i>.</p>"],["Nous <b>……</b> le chien pour le repas.","appelons",["appellons","appelons"],"<p>Quand le <i>e</i> qui suit se prononce (<i>nous appelons</i>, <i>vous jetez</i>), la consonne reste <b>simple</b>, comme à l’infinitif.</p><p><i>nous appelons</i> : le <i>e</i> se prononce [ə], la consonne reste simple. Mais <i>j’appelle</i>, <i>ils appellent</i>.</p>"],["Il <b>……</b> ses vieux papiers à la poubelle.","jette",["jète","jette"],"<p>Les verbes <b>appeler</b> et <b>jeter</b> (et leurs composés : <i>rappeler</i>, <i>rejeter</i>, <i>projeter</i>…) <b>doublent</b> la consonne devant un <i>e</i> muet : <i>j’appelle</i>, <i>il jette</i>.</p><p><i>il jette</i>, <i>tu jettes</i>, <i>ils jettent</i> : deux <b>t</b>, jamais d’accent grave.</p>"],["Vous <b>……</b> vos déchets dans le bac jaune.","jetez",["jettez","jetez"],"<p>Quand le <i>e</i> qui suit se prononce (<i>nous appelons</i>, <i>vous jetez</i>), la consonne reste <b>simple</b>, comme à l’infinitif.</p><p><i>vous jetez</i>, <i>nous jetons</i> : le <i>e</i> se prononce, un seul <b>t</b>.</p>"],["Ma mère <b>……</b> du pain chaque matin.","achète",["achette","achète"],"<p>Les autres verbes en <b>-eler</b> et <b>-eter</b> ne doublent pas la consonne : ils prennent un <b>accent grave</b> (<i>acheter</i> → <i>il achète</i>, <i>geler</i> → <i>il gèle</i>). Seuls <i>appeler</i> et <i>jeter</i> doublent.</p><p><i>acheter</i> → <i>j’achète</i>, <i>il achète</i>, <i>ils achètent</i>.</p>"],["En hiver, l’eau de la mare <b>……</b>","gèle",["gelle","gèle"],"<p>Les autres verbes en <b>-eler</b> et <b>-eter</b> ne doublent pas la consonne : ils prennent un <b>accent grave</b> (<i>acheter</i> → <i>il achète</i>, <i>geler</i> → <i>il gèle</i>). Seuls <i>appeler</i> et <i>jeter</i> doublent.</p><p><i>geler</i> → <i>il gèle</i>. De même : <i>peler</i> → <i>il pèle</i>, <i>modeler</i> → <i>il modèle</i>.</p>"]],"cd:debut-a":[["Peux-tu <b>……</b> la lumière du couloir ?","allumer",["allumer","alumer"],"<p>Les mots qui commencent par <b>ac-</b>, <b>af-</b>, <b>al-</b>, <b>ap-</b>, <b>ar-</b>, <b>at-</b> doublent souvent la consonne : <i>accrocher</i>, <i>affaire</i>, <i>allumer</i>, <i>apporter</i>, <i>arriver</i>, <i>attendre</i>.</p><p><i>allumer</i>, <i>allumette</i> : deux <b>l</b>.</p>"],["<b>……</b>-moi devant le portail !","Attends",["Attends","Atends"],"<p>Les mots qui commencent par <b>ac-</b>, <b>af-</b>, <b>al-</b>, <b>ap-</b>, <b>ar-</b>, <b>at-</b> doublent souvent la consonne : <i>accrocher</i>, <i>affaire</i>, <i>allumer</i>, <i>apporter</i>, <i>arriver</i>, <i>attendre</i>.</p><p><i>attendre</i>, <i>attente</i>, <i>attentif</i> : deux <b>t</b>.</p>"],["Le chien a <b>……</b> le facteur.","attaqué",["attaqué","ataqué"],"<p>Les mots qui commencent par <b>ac-</b>, <b>af-</b>, <b>al-</b>, <b>ap-</b>, <b>ar-</b>, <b>at-</b> doublent souvent la consonne : <i>accrocher</i>, <i>affaire</i>, <i>allumer</i>, <i>apporter</i>, <i>arriver</i>, <i>attendre</i>.</p><p><i>attaquer</i>, <i>attaque</i> : deux <b>t</b>.</p>"],["Range tes <b>……</b> dans ton sac.","affaires",["afaires","affaires"],"<p>Les mots qui commencent par <b>ac-</b>, <b>af-</b>, <b>al-</b>, <b>ap-</b>, <b>ar-</b>, <b>at-</b> doublent souvent la consonne : <i>accrocher</i>, <i>affaire</i>, <i>allumer</i>, <i>apporter</i>, <i>arriver</i>, <i>attendre</i>.</p><p><i>affaire</i>, <i>affreux</i>, <i>affiche</i> : deux <b>f</b>.</p>"],["J’ai <b>……</b> un bateau au loin.","aperçu",["aperçu","apperçu"],"<p>Mais il y a des <b>exceptions</b> à retenir : <i>apercevoir</i>, <i>apaiser</i>, <i>aplatir</i>, <i>atelier</i>, <i>atout</i>, <i>acrobate</i>…</p><p><i>apercevoir</i> fait exception : un seul <b>p</b>, malgré <i>apporter</i>, <i>appeler</i>, <i>apprendre</i>.</p>"],["Il faut <b>……</b> la pâte avec un rouleau.","aplatir",["applatir","aplatir"],"<p>Mais il y a des <b>exceptions</b> à retenir : <i>apercevoir</i>, <i>apaiser</i>, <i>aplatir</i>, <i>atelier</i>, <i>atout</i>, <i>acrobate</i>…</p><p><i>aplatir</i> = rendre <i>plat</i> (a + plat) : un seul <b>p</b>.</p>"],["Le peintre travaille dans son <b>……</b>","atelier",["attelier","atelier"],"<p>Mais il y a des <b>exceptions</b> à retenir : <i>apercevoir</i>, <i>apaiser</i>, <i>aplatir</i>, <i>atelier</i>, <i>atout</i>, <i>acrobate</i>…</p><p><i>atelier</i> : un seul <b>t</b>. Ne pas confondre avec <i>atteler</i> un cheval (deux <b>t</b>).</p>"]],"cd:ion":[["Nous avons gouté un plat <b>……</b> de la région.","traditionnel",["traditionnel","traditionel"],"<p>Les mots formés sur un nom en <b>-ion</b> doublent le <b>n</b> devant un suffixe : <i>tradition</i> → <i>traditio<b>nn</b>el</i>, <i>question</i> → <i>questio<b>nn</b>aire</i>, <i>addition</i> → <i>additio<b>nn</b>er</i>.</p><p><i>tradition</i> → <i>traditionnel</i>. De même : <i>exceptionnel</i>, <i>professionnel</i>, <i>émotionnel</i>.</p>"],["Remplis ce <b>……</b> avant la fin du cours.","questionnaire",["questionaire","questionnaire"],"<p>Les mots formés sur un nom en <b>-ion</b> doublent le <b>n</b> devant un suffixe : <i>tradition</i> → <i>traditio<b>nn</b>el</i>, <i>question</i> → <i>questio<b>nn</b>aire</i>, <i>addition</i> → <i>additio<b>nn</b>er</i>.</p><p><i>question</i> → <i>questionnaire</i>, <i>questionner</i>. De même : <i>dictionnaire</i>, <i>millionnaire</i>.</p>"],["Le 14 juillet est la fête <b>……</b>","nationale",["nationale","nationnale"],"<p>Exception à la règle de <i>-ion</i> : la famille de <i>nation</i> garde un seul <b>n</b>.</p><p><i>nation</i> → <i>national</i>, <i>nationalité</i>, <i>international</i> : un seul <b>n</b>. Comparer avec <i>tradition</i> → <i>traditionnel</i>.</p>"]],"cd:feminin":[["Cette sorcière est vraiment <b>……</b>","cruelle",["cruele","cruelle"],"<p>Au féminin, les adjectifs en <b>-el</b>, <b>-eil</b>, <b>-en</b>, <b>-on</b> et <b>-et</b> doublent souvent la consonne finale : <i>cruel</i> → <i>cruelle</i>, <i>ancien</i> → <i>ancienne</i>, <i>bon</i> → <i>bonne</i>, <i>muet</i> → <i>muette</i>.</p><p><i>cruel</i> → <i>cruelle</i>. De même : <i>naturel</i> → <i>naturelle</i>, <i>pareil</i> → <i>pareille</i>.</p>"],["Cette église est très <b>……</b>","ancienne",["anciene","ancienne"],"<p>Au féminin, les adjectifs en <b>-el</b>, <b>-eil</b>, <b>-en</b>, <b>-on</b> et <b>-et</b> doublent souvent la consonne finale : <i>cruel</i> → <i>cruelle</i>, <i>ancien</i> → <i>ancienne</i>, <i>bon</i> → <i>bonne</i>, <i>muet</i> → <i>muette</i>.</p><p><i>ancien</i> → <i>ancienne</i>. De même : <i>européen</i> → <i>européenne</i>, <i>moyen</i> → <i>moyenne</i>.</p>"],["Ta réponse est claire et <b>……</b>","nette",["nette","nète"],"<p>Au féminin, les adjectifs en <b>-el</b>, <b>-eil</b>, <b>-en</b>, <b>-on</b> et <b>-et</b> doublent souvent la consonne finale : <i>cruel</i> → <i>cruelle</i>, <i>ancien</i> → <i>ancienne</i>, <i>bon</i> → <i>bonne</i>, <i>muet</i> → <i>muette</i>.</p><p><i>net</i> → <i>nette</i>. De même : <i>muet</i> → <i>muette</i>, <i>violet</i> → <i>violette</i>.</p>"],["La liste des élèves est enfin <b>……</b>","complète",["complette","complète"],"<p>Mais quelques adjectifs en <b>-et</b> prennent un <b>accent grave</b> au lieu de doubler : <i>complet</i> → <i>complète</i>, <i>inquiet</i> → <i>inquiète</i>, <i>secret</i> → <i>secrète</i>, <i>discret</i> → <i>discrète</i>.</p><p><i>complet</i> → <i>complète</i> : accent grave, un seul <b>t</b>.</p>"],["Ma mère est <b>……</b> : je suis en retard.","inquiète",["inquiette","inquiète"],"<p>Mais quelques adjectifs en <b>-et</b> prennent un <b>accent grave</b> au lieu de doubler : <i>complet</i> → <i>complète</i>, <i>inquiet</i> → <i>inquiète</i>, <i>secret</i> → <i>secrète</i>, <i>discret</i> → <i>discrète</i>.</p><p><i>inquiet</i> → <i>inquiète</i>, comme <i>complète</i>, <i>secrète</i>.</p>"],["La <b>……</b> rentre ses moutons à la bergerie.","paysanne",["paysanne","paysane"],"<p>Les noms et adjectifs en <b>-an</b> ne doublent en général pas le <b>n</b> au féminin (<i>persan</i> → <i>persane</i>, <i>gitan</i> → <i>gitane</i>).</p><p>Mais <i>paysan</i> → <i>paysanne</i>, avec deux <b>n</b>, fait exception (comme <i>Jean</i> → <i>Jeanne</i>).</p>"]],"cd:otte":[["La <b>……</b> dort tout l’hiver dans son terrier.","marmotte",["marmote","marmotte"],"<p>Beaucoup de noms féminins en <b>-otte</b> doublent le <b>t</b> : <i>carotte</i>, <i>botte</i>, <i>marmotte</i>, <i>menotte</i>.</p><p>Mais il y a des exceptions : <i>une note</i>, <i>une pelote</i>, <i>une compote</i>, <i>une anecdote</i>.</p>"],["Ce lapin adore les <b>……</b>","carottes",["carottes","carotes"],"<p>Beaucoup de noms féminins en <b>-otte</b> doublent le <b>t</b> : <i>carotte</i>, <i>botte</i>, <i>marmotte</i>, <i>culotte</i>.</p><p>Le masculin en <b>-ot</b> garde un seul <b>t</b> : <i>un sabot</i>, <i>un robot</i>, <i>un escargot</i>.</p>"]],"ev1:present":[["Je <b>……</b> <span class=\"vb-inf\">(prendre · présent)</span> le bus tous les matins.","prends",["prends","prend"],"<p>Au <b>présent</b>, les verbes en <b>-dre</b> se terminent par <b>-ds, -ds, -d</b> : <i>je prends</i>, <i>tu prends</i>, <i>il prend</i>.</p><p>Avec <i>je</i>, toujours un <b>s</b> final (sauf <i>je peux</i>, <i>je veux</i>, <i>je vaux</i> avec <b>x</b>, et les verbes en <i>-er</i>).</p>"],["Ils <b>……</b> <span class=\"vb-inf\">(prendre · présent)</span> le train pour Lyon.","prennent",["prenent","prennent"],"<p><i>prendre</i> double le <b>n</b> devant un <i>e</i> muet : <i>ils pre<b>nn</b>ent</i>, <i>qu’il pre<b>nn</b>e</i>.</p><p>Mais : <i>nous prenons</i>, <i>vous prenez</i> (un seul <b>n</b>).</p>"],["Le peintre <b>……</b> <span class=\"vb-inf\">(peindre · présent)</span> un paysage.","peint",["peint","peind"],"<p>Les verbes en <b>-indre</b> et <b>-soudre</b> perdent le <b>d</b> au singulier du présent : <i>je peins</i>, <i>il peint</i>, <i>il craint</i>, <i>il résout</i>.</p><p>Pluriel : <i>nous peignons</i>, <i>ils peignent</i>.</p>"],["Tu <b>……</b> <span class=\"vb-inf\">(vouloir · présent)</span> encore du gâteau ?","veux",["veut","veux"],"<p><i>vouloir</i>, <i>pouvoir</i> et <i>valoir</i> prennent un <b>x</b> aux deux premières personnes : <i>je veux</i>, <i>tu veux</i>, <i>il veut</i>.</p><p>Le <b>t</b> est réservé à <i>il</i> / <i>elle</i> / <i>on</i>.</p>"],["Il <b>……</b> <span class=\"vb-inf\">(répondre · présent)</span> toujours poliment.","répond",["répond","réponds"],"<p>Au présent, les verbes en <b>-dre</b> gardent le <b>d</b> à la 3<sup>e</sup> personne du singulier : <i>il répond</i>, <i>il prend</i>, <i>il vend</i>.</p><p>Le <b>s</b> est pour <i>je</i> et <i>tu</i> : <i>je réponds</i>, <i>tu réponds</i>.</p>"],["Vous <b>……</b> <span class=\"vb-inf\">(dire · présent)</span> toujours la vérité.","dites",["disez","dites"],"<p>Trois verbes ont une forme en <b>-tes</b> avec <i>vous</i> : <i>vous êtes</i>, <i>vous faites</i>, <i>vous dites</i>.</p><p>Mais attention : <i>vous contredisez</i>, <i>vous interdisez</i>.</p>"],["Vous <b>……</b> <span class=\"vb-inf\">(faire · présent)</span> trop de bruit !","faites",["faisez","faites"],"<p>Trois verbes ont une forme en <b>-tes</b> avec <i>vous</i> : <i>vous êtes</i>, <i>vous faites</i>, <i>vous dites</i>.</p><p>On dit <i>nous faisons</i>, mais jamais <i>vous faisez</i>.</p>"],["Ils <b>……</b> <span class=\"vb-inf\">(aller · présent)</span> à l’école à pied.","vont",["vont","allent"],"<p><i>aller</i> est irrégulier : <i>je vais</i>, <i>tu vas</i>, <i>il va</i>, <i>nous allons</i>, <i>vous allez</i>, <i>ils vont</i>.</p><p>Il n’appartient pas au 1<sup>er</sup> groupe malgré sa terminaison en <i>-er</i> : c’est un verbe du 3<sup>e</sup> groupe.</p>"],["Je <b>……</b> <span class=\"vb-inf\">(croire · présent)</span> que tu as raison.","crois",["croit","crois"],"<p>Avec <i>je</i>, la terminaison est <b>-s</b> (ou <b>-x</b>) : <i>je crois</i>, <i>je vois</i>, <i>je dois</i>.</p><p>Le <b>t</b> est réservé à <i>il</i> : <i>il croit</i>.</p>"]],"ev1:imparfait":[["Nous <b>……</b> <span class=\"vb-inf\">(crier · imparfait)</span> de joie en voyant la mer.","criions",["crions","criions"],"<p>À l’<b>imparfait</b>, on ajoute <b>-ions</b> au radical, même s’il finit par <b>i</b> : <i>cri</i> + <i>ions</i> → <i>nous criions</i>.</p><p><i>nous crions</i> est le présent. De même : <i>nous étudiions</i>, <i>nous riions</i>.</p>"],["Autrefois, vous <b>……</b> <span class=\"vb-inf\">(payer · imparfait)</span> toujours en espèces.","payiez",["payez","payiez"],"<p>À l’<b>imparfait</b>, la terminaison est <b>-iez</b> : <i>pay</i> + <i>iez</i> → <i>vous payiez</i>.</p><p><i>vous payez</i> est le présent. De même : <i>nous essuyions</i>, <i>vous envoyiez</i>.</p>"],["L’été, nous <b>……</b> <span class=\"vb-inf\">(manger · imparfait)</span> dans le jardin.","mangions",["mangeions","mangions"],"<p>Les verbes en <b>-ger</b> gardent un <b>e</b> devant <i>a</i> et <i>o</i> (<i>il mangeait</i>), mais pas devant <i>i</i> : <i>nous mangions</i>.</p><p>Le <b>e</b> sert à garder le son [ʒ] devant <i>a</i> et <i>o</i> ; devant <i>i</i>, le <i>g</i> se prononce déjà [ʒ].</p>"],["Il <b>……</b> <span class=\"vb-inf\">(commencer · imparfait)</span> à pleuvoir quand nous sommes sortis.","commençait",["commencait","commençait"],"<p>Les verbes en <b>-cer</b> prennent une <b>cédille</b> devant <i>a</i> et <i>o</i> : <i>il commençait</i>, <i>nous commençons</i>.</p><p>Sans cédille, on lirait [k] : « commen-<i>kait</i> ».</p>"],["Nous <b>……</b> <span class=\"vb-inf\">(arriver · imparfait)</span> toujours en retard à l’arrêt de bus.","arrivions",["arrivions","arrivons"],"<p>L’<b>imparfait</b> se termine par <b>-ions</b> avec <i>nous</i> : <i>nous arrivions</i>.</p><p><i>nous arrivons</i> est le présent. Le mot <i>toujours</i> peut aller avec les deux : c’est le temps demandé qui compte.</p>"]],"ev1:passe-simple":[["Le chevalier <b>……</b> <span class=\"vb-inf\">(prendre · passé simple)</span> son épée.","prit",["prit","prena"],"<p>Au <b>passé simple</b>, <i>prendre</i> fait <i>je pris</i>, <i>tu pris</i>, <i>il prit</i>, <i>nous prîmes</i>, <i>vous prîtes</i>, <i>ils prirent</i>.</p><p>Seuls les verbes en <i>-er</i> ont un passé simple en <i>-a</i> (<i>il chanta</i>).</p>"],["Les oiseaux <b>……</b> <span class=\"vb-inf\">(chanter · passé simple)</span> jusqu’à l’aube.","chantèrent",["chantairent","chantèrent"],"<p>Au <b>passé simple</b>, les verbes en <b>-er</b> font <i>-ai, -as, -a, -âmes, -âtes, <b>-èrent</b></i>.</p><p><i>ils chantèrent</i>, <i>ils jouèrent</i>, <i>ils marchèrent</i>.</p>"],["Une fée <b>……</b> <span class=\"vb-inf\">(venir · passé simple)</span> au secours de la princesse.","vint",["vint","venit"],"<p><i>venir</i> et <i>tenir</i> ont un passé simple en <b>-in-</b> : <i>je vins</i>, <i>il vint</i>, <i>ils vinrent</i>.</p><p>De même : <i>il tint</i>, <i>il devint</i>, <i>il revint</i>.</p>"],["Ce jour-là, nous <b>……</b> <span class=\"vb-inf\">(marcher · passé simple)</span> pendant des heures.","marchâmes",["marchames","marchâmes"],"<p>Au <b>passé simple</b>, les terminaisons de <i>nous</i> et <i>vous</i> prennent un <b>accent circonflexe</b> : <i>-âmes, -âtes</i>, <i>-îmes, -îtes</i>, <i>-ûmes, -ûtes</i>.</p><p><i>nous marchâmes</i>, <i>vous marchâtes</i>.</p>"]],"ev1:futur":[["Demain, je <b>……</b> <span class=\"vb-inf\">(courir · futur)</span> jusqu’au parc.","courrai",["courirai","courrai"],"<p><i>courir</i>, <i>mourir</i> et <i>voir</i>… ont un futur irrégulier. <i>courir</i> double le <b>r</b> : <i>je cou<b>rr</b>ai</i>.</p><p>De même : <i>je mourrai</i>, <i>j’acquerrai</i>. Au conditionnel : <i>je courrais</i>.</p>"],["J’<b>……</b> <span class=\"vb-inf\">(envoyer · futur)</span> une carte à ma grand-mère.","enverrai",["enverrai","envoierai"],"<p><i>envoyer</i> a un futur irrégulier : <i>j’enverrai</i>, <i>tu enverras</i>, comme <i>voir</i> → <i>je verrai</i>.</p><p><i>employer</i>, <i>nettoyer</i> sont réguliers : <i>j’emploierai</i>.</p>"],["Avec ces lunettes, tu <b>……</b> <span class=\"vb-inf\">(voir · futur)</span> beaucoup mieux.","verras",["verras","voiras"],"<p>Au <b>futur</b>, <i>voir</i> change de radical : <i>je verrai</i>, <i>tu verras</i>, <i>il verra</i>.</p><p>Mais <i>prévoir</i> fait <i>je prévoirai</i>.</p>"],["Ce soir, mon frère <b>……</b> <span class=\"vb-inf\">(jouer · futur)</span> dehors.","jouera",["jouera","joura"],"<p>Au <b>futur</b>, les verbes en <b>-er</b> gardent tout l’infinitif : <i>jouer</i> + <i>a</i> → <i>il jouera</i>.</p><p>Le <b>e</b> ne s’entend presque pas mais s’écrit : <i>il jouera</i>, <i>il criera</i>, <i>il continuera</i>.</p>"]],"ev1:conditionnel":[["Je <b>……</b> <span class=\"vb-inf\">(vouloir · conditionnel présent)</span> un verre d’eau, s’il vous plait.","voudrais",["voudrai","voudrais"],"<p>Le <b>conditionnel présent</b> = radical du futur + terminaisons de l’imparfait : <i>je voudr</i> + <i>ais</i>.</p><p>Pour demander poliment, on emploie le conditionnel. Astuce : avec <i>nous</i>, on dirait <i>nous voudrions</i>.</p>"],["Nous <b>……</b> <span class=\"vb-inf\">(être · conditionnel présent)</span> heureux de venir à ta fête.","serions",["serions","serrions"],"<p>Le futur et le conditionnel d’<i>être</i> se forment sur <b>ser-</b>, avec un seul <b>r</b> : <i>nous serons</i>, <i>nous serions</i>.</p><p><i>serrer</i> (avec deux <b>r</b>) est un autre verbe : <i>serrer la main</i>.</p>"]],"ev1:imperatif":[["<b>……</b> <span class=\"vb-inf\">(manger · impératif)</span> ta soupe avant qu’elle refroidisse !","Mange",["Manges","Mange"],"<p>À l’<b>impératif</b>, les verbes en <b>-er</b> n’ont pas de <b>s</b> à la 2<sup>e</sup> personne du singulier : <i>mange</i>, <i>chante</i>, <i>range</i>.</p><p>Exception : devant <i>en</i> et <i>y</i>, on ajoute un <b>s</b> pour la liaison : <i>manges-en</i>.</p>"],["<b>……</b> <span class=\"vb-inf\">(aller · impératif)</span> au lit, il est tard !","Va",["Va","Vas"],"<p>L’<b>impératif</b> d’<i>aller</i> est <i>va</i>, sans <b>s</b>.</p><p>Mais : <i>vas-y</i>, avec un <b>s</b> pour la liaison devant <i>y</i>.</p>"],["<b>……</b> <span class=\"vb-inf\">(finir · impératif)</span> ton travail avant de sortir !","Finis",["Finit","Finis"],"<p>À l’<b>impératif</b>, les verbes qui ne sont pas en <i>-er</i> gardent le <b>s</b> : <i>finis</i>, <i>prends</i>, <i>fais</i>, <i>dis</i>.</p><p>Jamais de <b>t</b> à l’impératif.</p>"],["<b>……</b> <span class=\"vb-inf\">(être · impératif)</span> attentifs pendant la sortie !","Soyez",["Soyiez","Soyez"],"<p>L’<b>impératif</b> d’<i>être</i> : <i>sois</i>, <i>soyons</i>, <i>soyez</i>, sans <b>i</b> après le <b>y</b>.</p><p>De même pour <i>avoir</i> : <i>aie</i>, <i>ayons</i>, <i>ayez</i>.</p>"]],"ev1:passe-compose":[["Mes cousines <b>……</b> <span class=\"vb-inf\">(venir · passé composé)</span> nous voir hier.","sont venues",["ont venu","sont venues"],"<p><i>venir</i> se conjugue avec l’auxiliaire <b>être</b> aux temps composés : le participe s’accorde avec le sujet.</p><p><i>Mes cousines</i> → féminin pluriel → <i>venu<b>es</b></i>.</p>"],["Ils <b>……</b> <span class=\"vb-inf\">(prendre · passé composé)</span> le dernier train.","ont pris",["ont pris","ont prit"],"<p>Le participe passé de <i>prendre</i> est <b>pris</b>. Astuce : mets-le au féminin, <i>prise</i> → on entend le <b>s</b>.</p><p>De même : <i>mis</i> (<i>mise</i>), <i>appris</i>, <i>compris</i>.</p>"],["Elle <b>……</b> <span class=\"vb-inf\">(mettre · passé composé)</span> son manteau rouge.","a mis",["a mit","a mis"],"<p>Le participe passé de <i>mettre</i> est <b>mis</b> (féminin <i>mise</i>).</p><p><i>il mit</i> (avec un <b>t</b>) est le passé simple, pas le participe passé.</p>"]],"ev2:subjonctif":[["Il faut que tu <b>……</b> <span class=\"vb-inf\">(venir · subjonctif présent)</span> demain.","viennes",["viens","viennes"],"<p>Après <i>il faut que</i>, on emploie le <b>subjonctif</b>. Au singulier, il se termine par <b>-e, -es, -e</b> : <i>que je vienne</i>, <i>que tu viennes</i>.</p><p>Comparer avec l’indicatif : <i>tu viens</i>.</p>"],["Je veux que vous <b>……</b> <span class=\"vb-inf\">(faire · subjonctif présent)</span> attention.","fassiez",["fassiez","faisiez"],"<p><i>faire</i> a un subjonctif irrégulier : <i>que je fasse</i>, <i>que nous fassions</i>, <i>que vous fassiez</i>.</p><p><i>vous faisiez</i> est l’imparfait de l’indicatif.</p>"],["Il faut que nous <b>……</b> <span class=\"vb-inf\">(aller · subjonctif présent)</span> à la mairie.","allions",["aillions","allions"],"<p>Au <b>subjonctif présent</b>, <i>aller</i> fait <i>que j’aille</i>, <i>que tu ailles</i>, <i>qu’il aille</i>, mais <i>que nous allions</i>, <i>que vous alliez</i>.</p><p>Avec <i>nous</i> et <i>vous</i>, on reprend le radical <i>all-</i>.</p>"],["Bien qu’il <b>……</b> <span class=\"vb-inf\">(être · subjonctif présent)</span> tard, la fête continue.","soit",["soit","soie"],"<p><i>être</i> au subjonctif présent : <i>que je sois</i>, <i>que tu sois</i>, <i>qu’il soit</i>.</p><p><i>la soie</i> est un tissu. Après <i>bien que</i>, toujours le subjonctif.</p>"],["Pourvu qu’il <b>……</b> <span class=\"vb-inf\">(faire · subjonctif présent)</span> beau temps demain !","fasse",["fait","fasse"],"<p>Après <i>pourvu que</i> (un souhait), on emploie le <b>subjonctif</b> : <i>qu’il fasse</i>.</p><p><i>il fait</i> est l’indicatif présent.</p>"],["Je doute qu’il <b>……</b> <span class=\"vb-inf\">(pouvoir · subjonctif présent)</span> venir.","puisse",["puisse","peut"],"<p><i>pouvoir</i> au subjonctif : <i>que je puisse</i>, <i>qu’il puisse</i>, <i>que nous puissions</i>.</p><p>Le <b>doute</b> appelle le subjonctif.</p>"],["Il faut que vous <b>……</b> <span class=\"vb-inf\">(voir · subjonctif présent)</span> ce film.","voyiez",["voyez","voyiez"],"<p>Au <b>subjonctif présent</b>, <i>nous</i> et <i>vous</i> ont les mêmes formes qu’à l’imparfait : <i>que nous voyions</i>, <i>que vous voyiez</i>.</p><p>On garde le <b>i</b> après le <b>y</b>. <i>vous voyez</i> est l’indicatif présent.</p>"],["Je crains qu’il ne <b>……</b> <span class=\"vb-inf\">(croire · subjonctif présent)</span> pas ce que je dis.","croie",["croie","croit"],"<p><i>croire</i> au subjonctif : <i>que je croie</i>, <i>qu’il croie</i> (avec un <b>e</b>).</p><p>Après un verbe de <b>crainte</b>, on emploie le subjonctif. <i>il croit</i> est l’indicatif.</p>"],["Je regrette qu’elle <b>……</b> <span class=\"vb-inf\">(partir · passé du subjonctif)</span> si tôt.","soit partie",["est partie","soit partie"],"<p>Le <b>passé du subjonctif</b> = auxiliaire au subjonctif présent + participe passé : <i>qu’elle soit partie</i>, <i>qu’il ait fini</i>.</p><p>Après <i>je regrette que</i>, on emploie le subjonctif.</p>"],["Bien qu’il <b>……</b> <span class=\"vb-inf\">(finir · passé du subjonctif)</span> ses devoirs, il ne sort pas.","ait fini",["ait fini","a fini"],"<p>Après <i>bien que</i>, on emploie le subjonctif. <b>Passé du subjonctif</b> : <i>qu’il ait</i> + participe passé.</p><p><i>il a fini</i> est le passé composé de l’indicatif.</p>"],["Il fallait qu’il <b>……</b> <span class=\"vb-inf\">(venir · imparfait du subjonctif)</span> avant la nuit.","vînt",["vînt","vint"],"<p>À la 3<sup>e</sup> personne du singulier, l’<b>imparfait du subjonctif</b> prend un <b>accent circonflexe</b> : <i>qu’il vînt</i>, <i>qu’il fût</i>, <i>qu’il chantât</i>.</p><p>Sans accent, <i>il vint</i> est le passé simple.</p>"],["Quoiqu’elle <b>……</b> <span class=\"vb-inf\">(être · imparfait du subjonctif)</span> épuisée, elle continua.","fût",["fût","fut"],"<p>Après <i>quoique</i>, le subjonctif. Dans un récit au passé, on trouve l’<b>imparfait du subjonctif</b> : <i>qu’elle fût</i>.</p><p>Repère : l’accent circonflexe (<i>fût</i>) ; <i>elle fut</i> est le passé simple.</p>"],["Je souhaite que vous <b>……</b> <span class=\"vb-inf\">(avoir · subjonctif présent)</span> un bon voyage.","ayez",["ayez","ayiez"],"<p><i>avoir</i> au subjonctif : <i>que j’aie</i>, <i>qu’il ait</i>, <i>que nous ayons</i>, <i>que vous ayez</i>, sans <b>i</b> après le <b>y</b>.</p><p>Même règle pour <i>être</i> : <i>que nous soyons</i>, <i>que vous soyez</i>.</p>"]],"ev2:passe-anterieur":[["Dès qu’il <b>……</b> <span class=\"vb-inf\">(finir · passé antérieur)</span> son repas, il sortit.","eut fini",["eût fini","eut fini"],"<p>Le <b>passé antérieur</b> = auxiliaire au <b>passé simple</b> + participe passé : <i>il eut fini</i>.</p><p><i>il eût fini</i> (avec accent) est le plus-que-parfait du subjonctif.</p>"],["Quand ils <b>……</b> <span class=\"vb-inf\">(arriver · passé antérieur)</span> au château, la nuit tomba.","furent arrivés",["furent arrivés","eurent arrivé"],"<p><i>arriver</i> se conjugue avec <b>être</b> : passé antérieur = <i>ils furent</i> + participe accordé avec le sujet.</p><p>De même : <i>elle fut partie</i>, <i>ils furent venus</i>.</p>"]],"ev2:futur-anterieur":[["Quand tu <b>……</b> <span class=\"vb-inf\">(terminer · futur antérieur)</span> tes exercices, tu pourras jouer.","auras terminé",["auras terminé","aurais terminé"],"<p>Le <b>futur antérieur</b> = auxiliaire au <b>futur</b> + participe passé : <i>tu auras terminé</i>.</p><p>Astuce : avec <i>nous</i>, on dirait <i>nous aurons</i> (futur) et non <i>nous aurions</i> (conditionnel).</p>"],["À midi, mes sœurs <b>……</b> <span class=\"vb-inf\">(partir · futur antérieur)</span> depuis longtemps.","seront parties",["seront parties","seront partis"],"<p>Avec l’auxiliaire <b>être</b>, le participe passé s’accorde avec le sujet : <i>mes sœurs</i> → féminin pluriel.</p><p><i>elles seront parti<b>es</b></i>.</p>"]],"ev2:conditionnel-passe":[["Si j’avais su, je <b>……</b> <span class=\"vb-inf\">(venir · conditionnel passé)</span> plus tôt.","serais venu",["serais venu","aurais venu"],"<p><i>venir</i> se conjugue avec l’auxiliaire <b>être</b> : conditionnel passé = <i>je serais</i> + participe passé.</p><p>Si + plus-que-parfait (<i>si j’avais su</i>) → conditionnel passé.</p>"],["Sans ton aide, nous <b>……</b> <span class=\"vb-inf\">(perdre · conditionnel passé)</span> la partie.","aurions perdu",["aurions perdu","aurons perdu"],"<p>Le <b>conditionnel passé</b> = auxiliaire au <b>conditionnel présent</b> + participe : <i>nous aurions perdu</i>.</p><p><i>nous aurons perdu</i> est le futur antérieur.</p>"]],"ev2:si":[["Si tu <b>……</b> <span class=\"vb-inf\">(travailler · plus-que-parfait)</span>, tu aurais réussi.","avais travaillé",["avais travaillé","aurais travaillé"],"<p>Jamais de conditionnel après <b>si</b> : « les <i>si</i> n’aiment pas les <i>-rais</i> ». Si + <b>plus-que-parfait</b>, puis conditionnel passé.</p><p><i>Si tu avais travaillé, tu aurais réussi.</i></p>"],["Si tu <b>……</b> <span class=\"vb-inf\">(travailler · imparfait)</span> davantage, tu réussirais.","travaillais",["travaillais","travaillerais"],"<p>Jamais de conditionnel après <b>si</b> : « les <i>si</i> n’aiment pas les <i>-rais</i> ». Si + <b>imparfait</b>, puis conditionnel présent.</p><p><i>Si tu travaillais, tu réussirais.</i></p>"]],"ev2:verbes-rares":[["Les enquêteurs <b>……</b> <span class=\"vb-inf\">(résoudre · passé simple)</span> enfin l’énigme.","résolurent",["résoudèrent","résolurent"],"<p><i>résoudre</i> a un passé simple en <b>-us</b> : <i>je résolus</i>, <i>il résolut</i>, <i>ils résolurent</i>.</p><p>Le participe passé est <i>résolu</i>.</p>"],["Le maire <b>……</b> <span class=\"vb-inf\">(conclure · présent)</span> son discours.","conclut",["conclut","conclue"],"<p><i>conclure</i> au présent : <i>je conclus</i>, <i>tu conclus</i>, <i>il conclut</i>.</p><p>Astuce : son participe passé est <i>conclu</i> ; <i>conclue</i> est le subjonctif (<i>qu’il conclue</i>).</p>"],["Il <b>……</b> <span class=\"vb-inf\">(falloir · futur)</span> partir avant la nuit.","faudra",["fallera","faudra"],"<p><i>falloir</i> ne se conjugue qu’avec <i>il</i> : <i>il faut</i>, <i>il fallait</i>, <i>il fallut</i>, <i>il faudra</i>, <i>il faudrait</i>, <i>qu’il faille</i>.</p><p>C’est un verbe <b>impersonnel</b> : <i>il</i> ne désigne personne.</p>"],["Il <b>……</b> <span class=\"vb-inf\">(valoir · conditionnel présent)</span> mieux attendre la fin de l’orage.","vaudrait",["valerait","vaudrait"],"<p><i>valoir</i> a un futur et un conditionnel en <b>vaud-</b> : <i>il vaudra</i>, <i>il vaudrait</i>.</p><p>Au présent : <i>il vaut mieux</i>. Au subjonctif : <i>qu’il vaille</i>.</p>"],["Avec le temps, j’<b>……</b> <span class=\"vb-inf\">(acquérir · présent)</span> de l’expérience.","acquiers",["acquière","acquiers"],"<p><i>acquérir</i> au présent : <i>j’acquiers</i>, <i>il acquiert</i>, <i>nous acquérons</i>, <i>ils acquièrent</i>.</p><p>Le participe passé est <i>acquis</i> : <i>une expérience acquise</i>.</p>"],["Les Gaulois <b>……</b> <span class=\"vb-inf\">(vaincre · passé simple)</span> leurs ennemis.","vainquirent",["vainquèrent","vainquirent"],"<p><i>vaincre</i> a un passé simple en <b>-quis</b> : <i>il vainquit</i>, <i>ils vainquirent</i>.</p><p>Le <b>c</b> devient <b>qu</b> devant une voyelle : <i>nous vainquons</i>.</p>"],["Autrefois, nous <b>……</b> <span class=\"vb-inf\">(craindre · imparfait)</span> les orages.","craignions",["craignons","craignions"],"<p>Les verbes en <b>-indre</b> ont un radical en <b>-gn-</b> au pluriel et à l’imparfait : <i>nous craignions</i>.</p><p>Attention au <b>i</b> après <i>gn</i> : <i>craign</i> + <i>ions</i>. <i>nous craignons</i> est le présent.</p>"],["Mon grand-père <b>……</b> <span class=\"vb-inf\">(s’asseoir · présent)</span> près de la fenêtre.","s’assoit",["s’asseoit","s’assoit"],"<p><i>s’asseoir</i> a deux conjugaisons correctes : <i>il s’assied</i> ou <i>il s’assoit</i>. Mais jamais <i>il s’asseoit</i>.</p><p>Le <b>e</b> de l’infinitif disparait : <i>je m’assois</i>, <i>nous nous assoyons</i>.</p>"],["Ma grand-mère <b>……</b> <span class=\"vb-inf\">(coudre · présent)</span> un bouton à ma veste.","coud",["coût","coud"],"<p><i>coudre</i> garde le <b>d</b> : <i>je couds</i>, <i>il coud</i>, <i>nous cousons</i>.</p><p>Le <i>coût</i> (avec un accent) est un nom : ce qu’une chose coute.</p>"],["Il <b>……</b> <span class=\"vb-inf\">(envoyer · conditionnel présent)</span> une lettre si j’avais son adresse.","enverrait",["envoierait","enverrait"],"<p><i>envoyer</i> a un futur et un conditionnel irréguliers : <i>il enverra</i>, <i>il enverrait</i>.</p><p>Comme <i>voir</i> : <i>il verrait</i>.</p>"]],"fc:futur":[["Demain, je <b>……</b> à la piscine avec mon frère.","nagerai",["nagerai","nagerais"],"<p><b>je nagerai</b> ⇔ <b>nous nagerons</b> ⇔ <b>il nagera</b> : c’est le <b>futur</b>, on écrit <b style=\"white-space:nowrap\">-ai</b>.</p><p>L’action est à venir (<i>Demain</i>) et présentée comme sûre.</p>"],["Ce soir, je <b>……</b> mes devoirs avant le diner.","ferai",["ferai","ferais"],"<p><b>je ferai</b> ⇔ <b>nous ferons</b> ⇔ <b>il fera</b> : c’est le <b>futur</b>, on écrit <b style=\"white-space:nowrap\">-ai</b>.</p><p>L’action est à venir (<i>Ce soir</i>) et présentée comme sûre.</p>"],["Si tu m’aides, je <b>……</b> plus vite.","finirai",["finirai","finirais"],"<p><b>je finirai</b> ⇔ <b>nous finirons</b> ⇔ <b>il finira</b> : c’est le <b>futur</b>, on écrit <b style=\"white-space:nowrap\">-ai</b>.</p><p><i>Si</i> + présent (<i>tu m’aides</i>) : la condition peut se réaliser, la suite est au futur.</p>"],["Quand je <b>……</b> grand, je deviendrai vétérinaire.","serai",["serai","serais"],"<p><b>je serai</b> ⇔ <b>nous serons</b> ⇔ <b>il sera</b> : c’est le <b>futur</b>, on écrit <b style=\"white-space:nowrap\">-ai</b>.</p><p><i>Quand</i> + action à venir : on emploie le futur dans les deux parties de la phrase.</p>"],["Je te promets que je <b>……</b> à l’heure demain.","serai",["serai","serais"],"<p><b>je serai</b> ⇔ <b>nous serons</b> ⇔ <b>il sera</b> : c’est le <b>futur</b>, on écrit <b style=\"white-space:nowrap\">-ai</b>.</p><p>Le verbe <i>promets</i> est au présent : l’action qui suit est à venir, donc au futur.</p>"],["Je t’<b>……</b> une carte postale dès mon arrivée à Marseille.","enverrai",["enverrai","enverrais"],"<p><b>j’enverrai</b> ⇔ <b>nous enverrons</b> ⇔ <b>il enverra</b> : c’est le <b>futur</b>, on écrit <b style=\"white-space:nowrap\">-ai</b>.</p><p>L’action est à venir (<i>dès mon arrivée</i>) et présentée comme sûre.</p>"],["Dès que j’<b>……</b> la réponse, je te l’écrirai.","aurai",["aurai","aurais"],"<p><b>j’aurai</b> ⇔ <b>nous aurons</b> ⇔ <b>il aura</b> : c’est le <b>futur</b>, on écrit <b style=\"white-space:nowrap\">-ai</b>.</p><p><i>Dès que</i> + action à venir : on emploie le futur dans les deux parties de la phrase.</p>"],["Promis, je n’<b>……</b> plus mes clés !","oublierai",["oublierai","oublierais"],"<p><b>j’oublierai</b> ⇔ <b>nous oublierons</b> ⇔ <b>il oubliera</b> : c’est le <b>futur</b>, on écrit <b style=\"white-space:nowrap\">-ai</b>.</p><p>Une promesse engage pour l’avenir : futur. Attention au <i>e</i> muet : j’oubli<b>e</b>rai.</p>"],["Il me demande si je <b>……</b> à sa fête samedi.","viendrai",["viendrai","viendrais"],"<p><b>je viendrai</b> ⇔ <b>nous viendrons</b> ⇔ <b>il viendra</b> : c’est le <b>futur</b>, on écrit <b style=\"white-space:nowrap\">-ai</b>.</p><p>Le verbe <i>demande</i> est au présent : l’action qui suit est à venir, donc au futur.</p>"],["Si tu veux, je te <b>……</b> mon secret.","dirai",["dirai","dirais"],"<p><b>je dirai</b> ⇔ <b>nous dirons</b> ⇔ <b>il dira</b> : c’est le <b>futur</b>, on écrit <b style=\"white-space:nowrap\">-ai</b>.</p><p><i>Si</i> + présent (<i>tu veux</i>) : la condition peut se réaliser, la suite est au futur.</p>"],["Je crois que je <b>……</b> seul ce soir.","serai",["serai","serais"],"<p><b>je serai</b> ⇔ <b>nous serons</b> ⇔ <b>il sera</b> : c’est le <b>futur</b>, on écrit <b style=\"white-space:nowrap\">-ai</b>.</p><p>Le verbe <i>crois</i> est au présent : l’action qui suit est à venir, donc au futur.</p>"],["Je <b>……</b> le bus de 8 heures demain matin.","prendrai",["prendrai","prendrais"],"<p><b>je prendrai</b> ⇔ <b>nous prendrons</b> ⇔ <b>il prendra</b> : c’est le <b>futur</b>, on écrit <b style=\"white-space:nowrap\">-ai</b>.</p><p>L’action est à venir (<i>demain matin</i>) et présentée comme sûre.</p>"]],"fc:conditionnel":[["Si j’avais des ailes, je <b>……</b> jusqu’aux nuages.","volerais",["volerai","volerais"],"<p><b>je volerais</b> ⇔ <b>nous volerions</b> ⇔ <b>il volerait</b> : c’est le <b>conditionnel présent</b>, on écrit <b style=\"white-space:nowrap\">-ais</b>.</p><p><i>Si</i> + imparfait (<i>j’avais</i>) : on imagine une situation qui n’est pas réelle, la suite est au conditionnel.</p>"],["Je <b>……</b> un verre d’eau, s’il vous plait.","voudrais",["voudrai","voudrais"],"<p><b>je voudrais</b> ⇔ <b>nous voudrions</b> ⇔ <b>il voudrait</b> : c’est le <b>conditionnel présent</b>, on écrit <b style=\"white-space:nowrap\">-ais</b>.</p><p>Le conditionnel rend la demande plus polie.</p>"],["À ta place, je <b>……</b> un parapluie.","prendrais",["prendrai","prendrais"],"<p><b>je prendrais</b> ⇔ <b>nous prendrions</b> ⇔ <b>il prendrait</b> : c’est le <b>conditionnel présent</b>, on écrit <b style=\"white-space:nowrap\">-ais</b>.</p><p><i>À ta place</i> cache une hypothèse (= <i>si</i>…) : on imagine, donc conditionnel. Ici, c’est un conseil.</p>"],["J’<b>……</b> tant visiter le Japon un jour !","adorerais",["adorerai","adorerais"],"<p><b>j’adorerais</b> ⇔ <b>nous adorerions</b> ⇔ <b>il adorerait</b> : c’est le <b>conditionnel présent</b>, on écrit <b style=\"white-space:nowrap\">-ais</b>.</p><p>Le conditionnel exprime un souhait, un rêve.</p>"],["Je t’avais promis que je <b>……</b> à l’heure.","serais",["serai","serais"],"<p><b>je serais</b> ⇔ <b>nous serions</b> ⇔ <b>il serait</b> : c’est le <b>conditionnel présent</b>, on écrit <b style=\"white-space:nowrap\">-ais</b>.</p><p>Le verbe <i>avais promis</i> est au passé : l’action qui suit est au conditionnel (c’est le futur dans le passé).</p>"],["Excuse-moi, <b>……</b>-je emprunter ton stylo ?","pourrais",["pourrai","pourrais"],"<p><b>je pourrais</b> ⇔ <b>nous pourrions</b> ⇔ <b>il pourrait</b> : c’est le <b>conditionnel présent</b>, on écrit <b style=\"white-space:nowrap\">-ais</b>.</p><p>Le conditionnel rend la demande plus polie.</p>"],["Sans mes lunettes, je ne <b>……</b> rien.","verrais",["verrai","verrais"],"<p><b>je verrais</b> ⇔ <b>nous verrions</b> ⇔ <b>il verrait</b> : c’est le <b>conditionnel présent</b>, on écrit <b style=\"white-space:nowrap\">-ais</b>.</p><p><i>Sans mes lunettes</i> cache une hypothèse (= <i>si</i>…) : on imagine, donc conditionnel. (= <i>si je n’avais pas mes lunettes</i>)</p>"],["Il m’a demandé si je <b>……</b> à sa fête.","viendrais",["viendrai","viendrais"],"<p><b>je viendrais</b> ⇔ <b>nous viendrions</b> ⇔ <b>il viendrait</b> : c’est le <b>conditionnel présent</b>, on écrit <b style=\"white-space:nowrap\">-ais</b>.</p><p>Le verbe <i>a demandé</i> est au passé : l’action qui suit est au conditionnel (c’est le futur dans le passé).</p>"],["J’<b>……</b> devenir astronaute plus tard.","aimerais",["aimerai","aimerais"],"<p><b>j’aimerais</b> ⇔ <b>nous aimerions</b> ⇔ <b>il aimerait</b> : c’est le <b>conditionnel présent</b>, on écrit <b style=\"white-space:nowrap\">-ais</b>.</p><p>Le conditionnel exprime un souhait, un rêve. Piège fréquent : on écrit toujours <i>j’aimerais</i> pour un souhait.</p>"],["Si tu voulais, je te <b>……</b> mon secret.","dirais",["dirai","dirais"],"<p><b>je dirais</b> ⇔ <b>nous dirions</b> ⇔ <b>il dirait</b> : c’est le <b>conditionnel présent</b>, on écrit <b style=\"white-space:nowrap\">-ais</b>.</p><p><i>Si</i> + imparfait (<i>tu voulais</i>) : on imagine une situation qui n’est pas réelle, la suite est au conditionnel.</p>"],["Je croyais que je <b>……</b> seul ce soir.","serais",["serai","serais"],"<p><b>je serais</b> ⇔ <b>nous serions</b> ⇔ <b>il serait</b> : c’est le <b>conditionnel présent</b>, on écrit <b style=\"white-space:nowrap\">-ais</b>.</p><p>Le verbe <i>croyais</i> est au passé : l’action qui suit est au conditionnel (c’est le futur dans le passé).</p>"]],"nat:conjonction subordination":[["Parle plus fort <u>afin que</u> tout le monde t’entende.","Conjonction de subordination",["Conjonction de subordination","Préposition","Adverbe"],"<b>Remplacement</b> <i><em class=\"fx\">afin que</em> → <em class=\"fx\">pour que</em></i>. Ces mots introduisent <em class=\"fx\">une proposition</em> avec <em class=\"fx\">un verbe conjugué</em> (<i>entende</i>) : conjonction de subordination."],["<u>Si</u> tu viens samedi, nous irons au cinéma.","Conjonction de subordination",["Adverbe","Conjonction de subordination","Pronom"],"<b>Déplacement</b> <i>Nous irons au cinéma <em class=\"fx\">si tu viens samedi</em></i>. Il introduit <em class=\"fx\">une proposition</em> qui <em class=\"fx\">se déplace</em> : conjonction de subordination (dans « <i>si grand</i> », ce serait un adverbe)."],["Il chante <u>ainsi que</u> le faisait son père.","Conjonction de subordination",["Conjonction de coordination","Adverbe","Conjonction de subordination"],"<b>Remplacement</b> <i><em class=\"fx\">ainsi que</em> → <em class=\"fx\">comme</em> le faisait son père</i>. Elle introduit <em class=\"fx\">une proposition</em> avec <em class=\"fx\">un verbe conjugué</em> (<i>faisait</i>) : conjonction de subordination."],["Elle est contente <u>parce que</u> son équipe a gagné.","Conjonction de subordination",["Conjonction de subordination","Préposition","Conjonction de coordination"],"<b>Remplacement</b> <i><em class=\"fx\">parce que</em> → <em class=\"fx\">puisque</em></i>. Ces deux mots forment <em class=\"fx\">une seule conjonction</em> qui introduit une proposition (<i>son équipe a gagné</i>)."],["<u>Quand</u> la cloche sonne, les élèves sortent.","Conjonction de subordination",["Conjonction de subordination","Adverbe","Pronom"],"<b>Remplacement</b> <i><em class=\"fx\">Quand</em> → <em class=\"fx\">Lorsque</em> la cloche sonne</i>. Il introduit <em class=\"fx\">une proposition</em> avec <em class=\"fx\">un verbe conjugué</em> : conjonction de subordination."],["<u>Au moment où</u> le train partait, il est arrivé sur le quai.","Conjonction de subordination",["Préposition","Conjonction de subordination","Adverbe"],"<b>Remplacement</b> <i><em class=\"fx\">Au moment où</em> le train partait → <em class=\"fx\">Quand</em> le train partait</i>. Elle introduit <em class=\"fx\">une proposition</em> : conjonction de subordination en plusieurs mots."],["<u>Comme</u> il pleuvait, nous sommes restés à l’abri.","Conjonction de subordination",["Adverbe","Conjonction de subordination","Préposition"],"<b>Remplacement</b> <i><em class=\"fx\">Comme</em> il pleuvait → <em class=\"fx\">Parce qu’</em>il pleuvait</i>. Il introduit <em class=\"fx\">une proposition</em> avec <em class=\"fx\">un verbe conjugué</em> : conjonction de subordination."],["<u>Bien qu’</u>il soit fatigué, il continue de courir.","Conjonction de subordination",["Conjonction de subordination","Adverbe","Conjonction de coordination"],"<b>Remplacement</b> <i><em class=\"fx\">Bien qu’</em>il soit fatigué → <em class=\"fx\">Même s’</em>il est fatigué</i>. Elle introduit <em class=\"fx\">une proposition</em> (verbe au subjonctif) : conjonction de subordination."]],"nat:nom":[["Nous partons à <u>Paris</u> en train.","Nom",["Nom","Adjectif","Préposition"],"<b>Déplacement</b> « <i><em class=\"fx\">Paris</em> est loin.</i> » / « <i>J’aime <em class=\"fx\">Paris</em>.</i> » Il garde <em class=\"fx\">sa majuscule</em> à n’importe quelle place : c’est un nom propre."],["<u>Madrid</u> est la capitale de l’Espagne.","Nom",["Adjectif","Verbe","Nom"],"<b>Déplacement</b> « <i>J’ai visité <em class=\"fx\">Madrid</em>.</i> » En tête de phrase, la majuscule ne prouve rien : on vérifie qu’elle <em class=\"fx\">reste ailleurs</em>. C’est un nom propre."],["<u>Simone</u> Veil a fait voter une loi importante.","Nom",["Nom","Adjectif","Déterminant"],"<b>Remplacement</b> <i><em class=\"fx\">Simone Veil</em> a fait voter… → <em class=\"fx\">Elle</em> a fait voter…</i> Le groupe se remplace par « <i>elle</i> » ; le prénom garde <em class=\"fx\">sa majuscule</em> : nom propre."],["Ce <u>travail</u> m’a pris toute la soirée.","Nom",["Verbe","Adjectif","Nom"],"<b>Changement de nombre</b> <i>ce <em class=\"fx\">travail</em> → ces <em class=\"fx\">travaux</em></i>. Il est précédé d’<em class=\"fx\">un déterminant</em> et <em class=\"fx\">varie en nombre</em> : c’est un nom. Le verbe s’écrit « <i>il travaille</i> »."],["Mon livre préféré a été écrit par <u>Victor</u> Hugo.","Nom",["Adjectif","Nom","Préposition"],"<b>Déplacement</b> « <i><em class=\"fx\">Victor</em> Hugo a écrit ce livre.</i> » Le prénom garde <em class=\"fx\">sa majuscule</em> à toutes les places : c’est un nom propre."],["Le <u>soleil</u> brille depuis ce matin.","Nom",["Adjectif","Nom","Verbe"],"<b>Remplacement</b> <i><em class=\"fx\">Le soleil</em> brille → <em class=\"fx\">Il</em> brille</i>. Le groupe se remplace par « <i>il</i> » ; son noyau, « <i>soleil</i> », est un nom."],["Mon voisin s’appelle <u>Martin</u>.","Nom",["Nom","Adjectif","Verbe"],"<b>Déplacement</b> « <i><em class=\"fx\">Martin</em> est mon voisin.</i> » Il désigne <em class=\"fx\">une seule personne</em> et garde <em class=\"fx\">sa majuscule</em> partout : c’est un nom propre."],["J’ai oublié ma <u>veste</u> au collège.","Nom",["Nom","Verbe","Déterminant"],"<b>Remplacement</b> <i>ma veste → <em class=\"fx\">une</em> veste</i>. Avec « <i>une</i> », on voit qu’il est féminin ; il désigne <em class=\"fx\">un objet</em> : c’est un nom."],["Ils ont traversé la mer pour aller en <u>Angleterre</u>.","Nom",["Préposition","Nom","Adverbe"],"<b>Déplacement</b> « <i>L’<em class=\"fx\">Angleterre</em> est une ile.</i> » « <i>en</i> » est la préposition ; le mot qui suit garde <em class=\"fx\">sa majuscule</em> partout : c’est un nom propre."],["<u>Rosa</u> Parks a refusé de céder sa place dans le bus.","Nom",["Adjectif","Verbe","Nom"],"<b>Remplacement</b> <i><em class=\"fx\">Rosa Parks</em> a refusé → <em class=\"fx\">Elle</em> a refusé</i>. C’est le prénom d’une personne précise, avec <em class=\"fx\">une majuscule</em> : un nom propre."],["Les bateaux rentrent au <u>port</u> le soir.","Nom",["Nom","Préposition","Adverbe"],"<b>Ajout</b> <i>au port → au <em class=\"fx\">petit</em> port</i>. On peut lui ajouter <em class=\"fx\">un adjectif</em> ; « <i>au</i> » (= <i>à + le</i>) contient son déterminant : c’est un nom."],["Un gros <u>nuage</u> cache la lune.","Nom",["Adjectif","Déterminant","Nom"],"<b>Suppression</b> <i>Un <em class=\"fx\">gros</em> nuage → Un nuage cache la lune</i>. On peut supprimer « <i>gros</i> », <em class=\"fx\">pas</em> « <i>nuage</i> » : c’est le nom, <em class=\"fx\">noyau du groupe</em>."],["Le <u>chat</u> dort sur le canapé.","Nom",["Verbe","Nom","Adjectif"],"<b>Changement de nombre</b> <i><em class=\"fx\">le</em> chat → <em class=\"fx\">les</em> chat<em class=\"fx\">s</em></i>. Il est précédé d’<em class=\"fx\">un déterminant</em> et varie en nombre : c’est un nom."],["Le <u>navire</u> quitte lentement le port.","Nom",["Nom","Adjectif","Adverbe"],"<b>Remplacement</b> <i>le navire → <em class=\"fx\">un</em> navire, <em class=\"fx\">ce</em> navire</i>. On peut changer <em class=\"fx\">son déterminant</em> : c’est un nom, le noyau du groupe."],["N’oublie pas ton <u>parapluie</u> !","Nom",["Nom","Verbe","Pronom"],"<b>Changement de nombre</b> <i><em class=\"fx\">ton</em> parapluie → <em class=\"fx\">tes</em> parapluie<em class=\"fx\">s</em></i>. Il varie en nombre <em class=\"fx\">avec son déterminant</em> : c’est un nom."],["Mamie cherche ses <u>lunettes</u> partout.","Nom",["Nom","Adjectif","Adverbe"],"<b>Remplacement</b> <i><em class=\"fx\">ses</em> lunettes → <em class=\"fx\">les</em> lunettes, <em class=\"fx\">des</em> lunettes</i>. Il est précédé d’<em class=\"fx\">un déterminant</em> : c’est un nom."],["L’<u>Italie</u> a la forme d’une botte.","Nom",["Nom","Adjectif","Verbe"],"<b>Déplacement</b> « <i>On voit l’<em class=\"fx\">Italie</em> sur la carte.</i> » Il garde <em class=\"fx\">sa majuscule</em> ; beaucoup de noms de pays ont un article : c’est un nom propre."]],"nat:verbe":[["Mon frère <u>travaille</u> dans une boulangerie.","Verbe",["Nom","Adjectif","Verbe"],"<b>Changement de temps</b> <i>il travaill<em class=\"fx\">e</em> → il travaill<em class=\"fx\">ait</em></i>. On peut aussi l’encadrer : <i>il <em class=\"fx\">ne</em> travaille <em class=\"fx\">pas</em></i>. C’est un verbe (≠ le nom « <i>travail</i> »)."],["Ce jour-là, nous <u>jouâmes</u> jusqu’au soir.","Verbe",["Nom","Verbe","Adverbe"],"<b>Changement de temps</b> <i>nous jou<em class=\"fx\">âmes</em> → nous jou<em class=\"fx\">ons</em>, nous jou<em class=\"fx\">ions</em></i>. Il <em class=\"fx\">se conjugue</em> avec « <i>nous</i> » : c’est un verbe."],["Le bébé a <u>dormi</u> toute la nuit.","Verbe",["Adjectif","Nom","Verbe"],"<b>Changement de temps</b> <i>a dormi → <em class=\"fx\">dort</em>, <em class=\"fx\">dormira</em></i>. Avec <em class=\"fx\">l’auxiliaire</em> « <i>a</i> », il forme le verbe conjugué : c’est un verbe."],["Le public est venu <u>encourager</u> les joueurs.","Verbe",["Nom","Verbe","Adjectif"],"<b>Remplacement</b> <i><em class=\"fx\">encourager</em> → <em class=\"fx\">applaudir</em></i>. Il se remplace par <em class=\"fx\">un autre verbe</em> à l’infinitif et il a <em class=\"fx\">un COD</em> (<i>les joueurs</i>) : c’est un verbe."],["Les élèves <u>ont lu</u> un roman policier.","Verbe",["Adjectif","Nom","Verbe"],"<b>Changement de temps</b> <i><em class=\"fx\">ont lu</em> → <em class=\"fx\">lisent</em>, <em class=\"fx\">liront</em></i>. Le verbe est ici en <em class=\"fx\">deux mots</em> : l’auxiliaire « <i>ont</i> » + le participe passé « <i>lu</i> »."],["J’<u>écris</u> une lettre à ma grand-mère.","Verbe",["Verbe","Nom","Adjectif"],"<b>Changement de temps</b> <i>j’<em class=\"fx\">écris</em> → j’<em class=\"fx\">écrivais</em>, j’<em class=\"fx\">écrirai</em></i>. Il <em class=\"fx\">se conjugue</em> ; on peut aussi l’encadrer : <i>je <em class=\"fx\">n’</em>écris <em class=\"fx\">pas</em></i>. C’est un verbe."],["Ne parle pas <u>en mangeant</u> !","Verbe",["Verbe","Adverbe","Nom"],"<b>Ajout</b> <i>en mangeant → en mangeant <em class=\"fx\">ta soupe</em></i>. Il peut avoir <em class=\"fx\">un COD</em> : c’est le verbe « <i>manger</i> » au gérondif, une forme qui ne se conjugue pas."],["<u>Trouvant</u> la porte fermée, il a sonné.","Verbe",["Adjectif","Nom","Verbe"],"<b>Encadrement</b> <i><em class=\"fx\">Ne</em> trouvant <em class=\"fx\">pas</em> la porte ouverte…</i> Il accepte <em class=\"fx\">ne… pas</em> et a <em class=\"fx\">un complément</em> (<i>la porte</i>) : c’est une forme du verbe « <i>trouver</i> »."]],"nat:preposition":[["Je vais au parc <u>avec</u> mon cousin.","Préposition",["Conjonction de coordination","Adverbe","Préposition"],"<b>Remplacement</b> <i><em class=\"fx\">avec</em> mon cousin → <em class=\"fx\">sans</em> mon cousin</i>. <em class=\"fx\">Invariable</em>, il introduit le groupe nominal « <i>mon cousin</i> » : c’est une préposition."],["Le chat dort <u>sous</u> la table.","Préposition",["Préposition","Adverbe","Nom"],"<b>Remplacement</b> <i><em class=\"fx\">sous</em> la table → <em class=\"fx\">sur</em> la table, <em class=\"fx\">près de</em> la table</i>. Il introduit <em class=\"fx\">un groupe nominal</em> et <em class=\"fx\">ne varie pas</em> : c’est une préposition."],["J’ai acheté ce cadeau <u>pour</u> toi.","Préposition",["Conjonction de subordination","Préposition","Pronom"],"<b>Remplacement</b> <i>pour <em class=\"fx\">toi</em> → pour <em class=\"fx\">ma sœur</em></i>. Suivi d’<em class=\"fx\">un pronom</em> ou d’<em class=\"fx\">un groupe nominal</em>, jamais d’un verbe conjugué : c’est une préposition."]],"nat:adverbe":[["Le chemin était long ; ils sont <u>néanmoins</u> arrivés à l’heure.","Adverbe",["Conjonction de coordination","Adverbe","Adjectif"],"<b>Déplacement</b> <i><em class=\"fx\">Néanmoins</em>, ils sont arrivés à l’heure</i>. Il <em class=\"fx\">se déplace</em> et se remplace par « <i>pourtant</i> » : c’est un adverbe."],["Il arrive <u>toujours</u> en avance.","Adverbe",["Adjectif","Adverbe","Préposition"],"<b>Suppression</b> <i>Il arrive <em class=\"fx\">toujours</em> en avance → Il arrive en avance</i>. On peut <em class=\"fx\">le supprimer</em> ; il <em class=\"fx\">ne varie pas</em> et modifie le verbe : c’est un adverbe."],["Il a fait ses devoirs, <u>puis</u> il est sorti.","Adverbe",["Conjonction de coordination","Adverbe","Préposition"],"<b>Ajout</b> <i>… <em class=\"fx\">et</em> puis il est sorti</i>. On peut l’employer <em class=\"fx\">avec « <i>et</i> »</em> ; il n’est pas dans la liste <i>mais, ou, et, or, ni, car</i> : c’est un adverbe."],["Le chat s’approche <u>silencieusement</u> de la souris.","Adverbe",["Adjectif","Nom","Adverbe"],"<b>Suppression</b> <i>Le chat s’approche <em class=\"fx\">silencieusement</em> de la souris → Le chat s’approche de la souris</i>. Formé sur l’adjectif « <i>silencieuse</i> » + <em class=\"fx\">-ment</em>, il <em class=\"fx\">ne varie pas</em> : c’est un adverbe."],["Nous allons <u>souvent</u> à la piscine.","Adverbe",["Adverbe","Adjectif","Préposition"],"<b>Remplacement</b> <i><em class=\"fx\">souvent</em> → <em class=\"fx\">parfois</em>, <em class=\"fx\">rarement</em></i>. <em class=\"fx\">Invariable</em>, il se supprime et modifie le verbe : c’est un adverbe."],["La tortue avance <u>lentement</u>.","Adverbe",["Adverbe","Adjectif","Verbe"],"<b>Suppression</b> <i>La tortue avance <em class=\"fx\">lentement</em> → La tortue avance</i>. <em class=\"fx\">Invariable</em>, formé sur « <i>lente</i> » + <em class=\"fx\">-ment</em>, il précise le verbe : c’est un adverbe."],["<u>Où</u> as-tu rangé mes clés ?","Adverbe",["Pronom","Conjonction de subordination","Adverbe"],"<b>Remplacement</b> <i><em class=\"fx\">Où</em> as-tu rangé mes clés ? → Tu les as rangées <em class=\"fx\">là</em></i>. Il interroge sur <em class=\"fx\">le lieu</em> et se remplace par l’adverbe « <i>là</i> » : adverbe interrogatif."],["Je n’ai <u>jamais</u> vu la mer.","Adverbe",["Adverbe","Pronom","Préposition"],"<b>Remplacement</b> <i>ne… <em class=\"fx\">jamais</em> → ne… <em class=\"fx\">pas</em></i>. Il forme <em class=\"fx\">la négation</em> avec « <i>ne</i> » et <em class=\"fx\">ne varie pas</em> : c’est un adverbe."],["Nous avons fait nos devoirs <u>ensemble</u>.","Adverbe",["Nom","Adjectif","Adverbe"],"<b>Changement de nombre</b> « <i>Elles travaillent <em class=\"fx\">ensemble</em>.</i> » Il <em class=\"fx\">ne varie pas</em> et se supprime : c’est un adverbe (dans « <i>un ensemble</i> », ce serait un nom)."],["Il pleut ; nous restons <u>donc</u> à la maison.","Adverbe",["Conjonction de coordination","Adverbe","Préposition"],"<b>Déplacement</b> <i>Il pleut, <em class=\"fx\">donc</em> nous restons… / Nous restons à la maison, <em class=\"fx\">donc</em></i>. Une conjonction de coordination <em class=\"fx\">ne bouge pas</em> : « <i>donc</i> » est un adverbe."],["Il s’est entrainé chaque jour ; il a <u>ainsi</u> gagné la course.","Adverbe",["Conjonction de coordination","Pronom","Adverbe"],"<b>Déplacement</b> <i><em class=\"fx\">Ainsi</em>, il a gagné la course</i>. Il <em class=\"fx\">se déplace</em> dans la phrase, ce qu’une conjonction de coordination ne peut pas faire : c’est un adverbe."]],"nat:adjectif":[["Nous avons passé un séjour <u>merveilleux</u>.","Adjectif",["Nom","Adjectif","Adverbe"],"<b>Changement de genre</b> <i>un <em class=\"fx\">séjour</em> merveilleux → une <em class=\"fx\">semaine</em> merveilleu<em class=\"fx\">se</em></i>. Il <em class=\"fx\">s’accorde avec le nom</em> qu’il qualifie : c’est un adjectif."],["Cette place est-elle <u>libre</u> ?","Adjectif",["Adjectif","Verbe","Adverbe"],"<b>Changement de nombre</b> <i><em class=\"fx\">Ces</em> place<em class=\"fx\">s</em> sont-elles libre<em class=\"fx\">s</em> ?</i> Il <em class=\"fx\">s’accorde</em> avec le nom « <i>place</i> » : c’est un adjectif."],["C’est un livre très <u>plaisant</u> à lire.","Adjectif",["Verbe","Adjectif","Adverbe"],"<b>Changement de genre</b> <i>un <em class=\"fx\">livre</em> plaisant → une <em class=\"fx\">histoire</em> plaisant<em class=\"fx\">e</em></i>. Il accepte « <i>très</i> » et <em class=\"fx\">s’accorde</em> : c’est un adjectif, pas un verbe."],["Ton chien est vraiment <u>gentil</u>.","Adjectif",["Adverbe","Nom","Adjectif"],"<b>Changement de genre</b> <i><em class=\"fx\">ton chien</em> est gentil → <em class=\"fx\">ta chienne</em> est gentil<em class=\"fx\">le</em></i>. Il <em class=\"fx\">s’accorde avec le nom</em> : c’est un adjectif."],["Il a fait une chute <u>terrible</u>.","Adjectif",["Adjectif","Adverbe","Verbe"],"<b>Ajout</b> <i>une chute <em class=\"fx\">vraiment</em> terrible ; la chute <em class=\"fx\">était</em> terrible</i>. Il dit <em class=\"fx\">comment est</em> la chute : c’est un adjectif."],["Nous avons adopté un <u>petit</u> chat.","Adjectif",["Déterminant","Adjectif","Nom"],"<b>Déplacement</b> <i>un <em class=\"fx\">petit</em> chat → ce chat est <em class=\"fx\">petit</em></i>. Il <em class=\"fx\">change de place</em> et vient après le déterminant « <i>un</i> » : c’est un adjectif."],["Un élève <u>attentif</u> retient mieux ses leçons.","Adjectif",["Adverbe","Nom","Adjectif"],"<b>Changement de genre</b> <i><em class=\"fx\">un</em> élève attentif → <em class=\"fx\">une</em> élève attenti<em class=\"fx\">ve</em></i>. Il <em class=\"fx\">s’accorde avec le nom</em> : c’est un adjectif (« <i>attentivement</i> » serait l’adverbe)."],["Cette pompière <u>courageuse</u> a sauvé un enfant.","Adjectif",["Nom","Adjectif","Verbe"],"<b>Ajout</b> <i>cette pompière <em class=\"fx\">très</em> courageuse</i>. On peut <em class=\"fx\">ajouter « <i>très</i> »</em> ou le supprimer ; il précise le nom « <i>pompière</i> » : c’est un adjectif."]],"nat:conjonction coordination":[["Il n’aime <u>ni</u> les épinards ni les choux.","Conjonction de coordination",["Adverbe","Pronom","Conjonction de coordination"],"<b>Remplacement</b> <i>Il n’aime pas <em class=\"fx\">les épinards</em> et il n’aime pas <em class=\"fx\">les choux</em></i>. « <i>ni</i> » <em class=\"fx\">relie deux COD</em> : conjonction de coordination."],["Le chat <u>et</u> le chien dorment ensemble.","Conjonction de coordination",["Verbe","Adverbe","Conjonction de coordination"],"<b>Remplacement</b> <i><em class=\"fx\">et</em> → <em class=\"fx\">était</em></i> : <em class=\"fx\">impossible</em>, ce n’est pas le verbe « <i>est</i> ». Il <em class=\"fx\">relie deux sujets</em> : c’est une conjonction de coordination."],["Il voulait venir, <u>mais</u> il était malade.","Conjonction de coordination",["Adverbe","Préposition","Conjonction de coordination"],"<b>Déplacement</b> « <i>Il voulait venir, il était <em class=\"fx\">mais</em> malade</i> » est <em class=\"fx\">impossible</em>. Il relie deux propositions et <em class=\"fx\">ne bouge pas</em> : conjonction de coordination."],["Prends un pull, <u>car</u> il fait froid.","Conjonction de coordination",["Conjonction de subordination","Conjonction de coordination","Préposition"],"<b>Déplacement</b> « <i><em class=\"fx\">Car</em> il fait froid, prends un pull</i> » est <em class=\"fx\">impossible</em>. Il <em class=\"fx\">ne bouge pas</em> : conjonction de coordination (« <i>parce que</i> » le pourrait)."],["Il devait venir ; <u>or</u> il n’est jamais arrivé.","Conjonction de coordination",["Conjonction de coordination","Nom","Adverbe"],"<b>Déplacement</b> « <i>il n’est <em class=\"fx\">or</em> jamais arrivé</i> » est <em class=\"fx\">impossible</em>. Il <em class=\"fx\">ne bouge pas</em> : conjonction de coordination (≠ le nom « <i>l’or</i> », le métal)."],["Tu veux du thé <u>ou</u> du chocolat ?","Conjonction de coordination",["Pronom","Adverbe","Conjonction de coordination"],"<b>Remplacement</b> <i>ou → <em class=\"fx\">ou bien</em></i>. <em class=\"fx\">Sans accent</em>, il relie deux groupes : conjonction de coordination. <em class=\"fx\">Avec un accent</em>, « <i>où</i> » indique le lieu."]],"nat:determinant":[["J’ai lu <u>plusieurs</u> livres cet été.","Déterminant",["Déterminant","Adjectif","Pronom"],"<b>Remplacement</b> <i><em class=\"fx\">plusieurs</em> livres → <em class=\"fx\">des</em> livres, <em class=\"fx\">trois</em> livres</i>. Il se remplace par « <i>des</i> » <em class=\"fx\">devant le nom</em> : c’est un déterminant indéfini."],["<u>Le</u> chien du voisin aboie.","Déterminant",["Pronom","Nom","Déterminant"],"<b>Remplacement</b> <i><em class=\"fx\">le</em> chien → <em class=\"fx\">un</em> chien, <em class=\"fx\">ce</em> chien</i>. Il se remplace par « <i>un</i> » <em class=\"fx\">devant un nom</em> : c’est un déterminant (dans « <i>je le vois</i> », ce serait un pronom)."],["<u>Nos</u> voisins sont partis en vacances.","Déterminant",["Déterminant","Pronom","Adjectif"],"<b>Remplacement</b> <i><em class=\"fx\">nos</em> voisins → <em class=\"fx\">les</em> voisins</i>. Il se remplace par <em class=\"fx\">un article</em> et dit <em class=\"fx\">à qui</em> sont les voisins : c’est un déterminant possessif."],["<u>Cette</u> fleur sent bon.","Déterminant",["Pronom","Adjectif","Déterminant"],"<b>Remplacement</b> <i><em class=\"fx\">cette</em> fleur → <em class=\"fx\">une</em> fleur</i>. Il se remplace par « <i>une</i> » et montre <em class=\"fx\">de quelle fleur</em> on parle : c’est un déterminant."],["<u>Quel</u> livre as-tu choisi ?","Déterminant",["Pronom","Adverbe","Déterminant"],"<b>Changement de genre</b> <i><em class=\"fx\">Quel</em> livre ? → <em class=\"fx\">Quelle</em> histoire ?</i> Il accompagne le nom et <em class=\"fx\">s’accorde avec lui</em> : c’est un déterminant interrogatif."],["J’ai invité <u>les</u> amis de ma sœur.","Déterminant",["Déterminant","Pronom","Nom"],"<b>Remplacement</b> <i><em class=\"fx\">les</em> amis → <em class=\"fx\">des</em> amis, <em class=\"fx\">ces</em> amis</i>. <em class=\"fx\">Suivi d’un nom</em>, c’est un déterminant ; dans « <i>je les invite</i> », <em class=\"fx\">suivi d’un verbe</em>, ce serait un pronom."],["<u>Un</u> oiseau chante dans le jardin.","Déterminant",["Déterminant","Pronom","Adjectif"],"<b>Changement de nombre</b> <i><em class=\"fx\">Un</em> oiseau chante → <em class=\"fx\">Des</em> oiseaux chantent</i>. Il <em class=\"fx\">varie avec le nom</em> qu’il précède : c’est un déterminant."],["Une voiture a <u>quatre</u> roues.","Déterminant",["Déterminant","Adjectif","Nom"],"<b>Remplacement</b> <i><em class=\"fx\">quatre</em> roues → <em class=\"fx\">des</em> roues</i>. Il se place <em class=\"fx\">devant le nom</em> et se remplace par « <i>des</i> » : c’est un déterminant numéral."]],"nat:pronom":[["<u>Que</u> veux-tu pour ton anniversaire ?","Pronom",["Conjonction de subordination","Pronom","Adverbe"],"<b>Remplacement</b> <i><em class=\"fx\">Que</em> veux-tu ? → Tu veux <em class=\"fx\">quoi</em> ?</i> Il <em class=\"fx\">interroge</em> à la place du <em class=\"fx\">COD</em> du verbe « <i>vouloir</i> » : c’est un pronom interrogatif."],["<u>Chacun</u> range son matériel.","Pronom",["Déterminant","Nom","Pronom"],"<b>Remplacement</b> <i><em class=\"fx\">Chacun</em> → <em class=\"fx\">Chaque élève</em> range…</i> « <i>chacun</i> » tient la place du <em class=\"fx\">groupe entier</em> : pronom ; « <i>chaque</i> », <em class=\"fx\">suivi d’un nom</em>, est le déterminant."],["Mes chaussures sont neuves ; <u>les siennes</u> sont usées.","Pronom",["Déterminant","Pronom","Adjectif"],"<b>Remplacement</b> <i><em class=\"fx\">les siennes</em> → <em class=\"fx\">ses chaussures</em></i>. Ce groupe remplace <em class=\"fx\">un groupe nominal</em> entier, sans nom après lui : c’est un pronom possessif."],["Le professeur <u>leur</u> a rendu les copies.","Pronom",["Déterminant","Pronom","Adjectif"],"<b>Remplacement</b> <i><em class=\"fx\">leur</em> a rendu → a rendu <em class=\"fx\">aux élèves</em></i>. <em class=\"fx\">Devant un verbe</em>, <em class=\"fx\">sans -s</em> : pronom personnel. Dans « <i>leur<em class=\"fx\">s</em> copies</i> », ce serait un déterminant."],["C’est le jeu <u>auquel</u> je pense depuis des semaines.","Pronom",["Déterminant","Pronom","Préposition"],"<b>Remplacement</b> <i>Je pense à ce jeu : <em class=\"fx\">auquel</em> = <em class=\"fx\">à + lequel</em></i>. Il <em class=\"fx\">reprend</em> « <i>le jeu</i> » et introduit <em class=\"fx\">la relative</em> : c’est un pronom relatif."],["<u>Cela</u> me fait très plaisir.","Pronom",["Déterminant","Pronom","Adverbe"],"<b>Remplacement</b> <i><em class=\"fx\">Cela</em> me fait plaisir → <em class=\"fx\">Ton cadeau</em> me fait plaisir</i>. Il remplace <em class=\"fx\">un groupe nominal</em>, sans nom après lui : c’est un pronom démonstratif."],["Voici le livre <u>dont</u> je t’ai parlé.","Pronom",["Conjonction de subordination","Préposition","Pronom"],"<b>Remplacement</b> <i>Voici <em class=\"fx\">le livre</em>. Je t’ai parlé de <em class=\"fx\">ce livre</em></i>. « <i>dont</i> » <em class=\"fx\">reprend</em> « <i>le livre</i> » et introduit <em class=\"fx\">la relative</em> : c’est un pronom relatif."],["J’ai un ami <u>qui</u> habite au Canada.","Pronom",["Conjonction de subordination","Déterminant","Pronom"],"<b>Remplacement</b> <i>J’ai <em class=\"fx\">un ami</em>. <em class=\"fx\">Cet ami</em> habite au Canada</i>. « <i>qui</i> » <em class=\"fx\">reprend</em> « <i>un ami</i> » et introduit <em class=\"fx\">la relative</em> : c’est un pronom relatif."],["<u>Vous</u> jouez très bien du piano.","Pronom",["Déterminant","Pronom","Nom"],"<b>Remplacement</b> <i><em class=\"fx\">Vous</em> jouez → <em class=\"fx\">Ton frère et toi</em> jouez</i>. Il désigne <em class=\"fx\">ceux à qui l’on parle</em> et commande l’accord du verbe : c’est un pronom personnel."],["Des bonbons ? J’<u>en</u> ai mangé trois.","Pronom",["Préposition","Pronom","Déterminant"],"<b>Remplacement</b> <i>J’<em class=\"fx\">en</em> ai mangé trois → J’ai mangé trois <em class=\"fx\">bonbons</em></i>. « <i>en</i> » <em class=\"fx\">remplace un groupe nominal</em> : pronom adverbial (dans « <i>en ville</i> », préposition)."]],"natc:citation verbe":[["Je <u>vois</u> cette photo tous les matins en allumant mon ordinateur […] : mon frère et moi assis sur un muret. <span class=\"small muted\">(Daniel Pennac, <i>Mon frère</i>, 2018)</span>","Verbe",["Verbe","Nom","Adjectif"],"<b>Changement de temps</b> <i>je <em class=\"fx\">vois</em> → je <em class=\"fx\">voyais</em>, je <em class=\"fx\">verrai</em></i>. Il <em class=\"fx\">se conjugue</em> avec « <i>je</i> » : c’est un verbe."],["Assis sur un pupitre, en balançant les jambes, Meaulnes <u>réfléchissait</u>. <span class=\"small muted\">(Alain-Fournier, <i>Le Grand Meaulnes</i>, 1913)</span>","Verbe",["Adjectif","Verbe","Adverbe"],"<b>Encadrement</b> <i>Meaulnes <em class=\"fx\">ne</em> réfléchissait <em class=\"fx\">pas</em></i>. Il s’encadre par <em class=\"fx\">ne… pas</em> et <em class=\"fx\">change de temps</em> (<i>il réfléchit</i>) : c’est un verbe."],["Mon fils, cherche ailleurs un royaume qui <u>soit</u> digne de toi ; la Macédoine ne peut te suffire. <span class=\"small muted\">(Plutarque, <i>Vie d’Alexandre</i>, 100-120 apr. J.-C.)</span>","Verbe",["Verbe","Conjonction de coordination","Nom"],"<b>Changement de temps</b> <i>qui <em class=\"fx\">soit</em> digne → qui <em class=\"fx\">est</em> digne, qui <em class=\"fx\">était</em> digne</i>. C’est le verbe « <i>être</i> », ici au subjonctif : il <em class=\"fx\">se conjugue</em>."],["Vers les trois heures, nous nous <u>remîmes</u> en route <span class=\"small muted\">(Alexandre Dumas, <i>La Fée des eaux</i>, 1841)</span>","Verbe",["Nom","Adjectif","Verbe"],"<b>Changement de temps</b> <i>nous nous <em class=\"fx\">remîmes</em> → nous nous <em class=\"fx\">remettons</em></i>. Il <em class=\"fx\">se conjugue</em> : c’est un verbe au passé simple."]],"natc:citation adverbe":[["M. Davis lança un solennel « <u>hmm</u> ». <span class=\"small muted\">(Louisa May Alcott, <i>Les Quatre Filles du docteur March</i>, trad. 2020)</span>","Interjection",["Nom","Interjection","Adverbe"],"<b>Remplacement</b> « <i><em class=\"fx\">hmm</em></i> » → « <i><em class=\"fx\">hum</em></i> », « <i><em class=\"fx\">euh</em></i> ». Mot <em class=\"fx\">invariable</em> qui <em class=\"fx\">imite un bruit</em> humain : une onomatopée, sorte d’interjection."],["<u>Ah</u> ! mon père ! <span class=\"small muted\">(Molière, <i>L’Avare</i>, 1668)</span>","Interjection",["Adverbe","Conjonction de coordination","Interjection"],"<b>Remplacement</b> <i><em class=\"fx\">Ah</em> ! → <em class=\"fx\">Oh</em> ! <em class=\"fx\">Hélas</em> !</i> Mot <em class=\"fx\">invariable</em> et <em class=\"fx\">autonome</em> qui exprime <em class=\"fx\">une émotion</em> : c’est une interjection."],["Les salles, chambres et corridors sont tout dorés et <u>bellement</u> peints. <span class=\"small muted\">(Marco Polo, <i>Le Livre des merveilles</i>, 1298)</span>","Adverbe",["Adjectif","Adverbe","Verbe"],"<b>Suppression</b> <i>… tout dorés et <em class=\"fx\">bellement</em> peints → … tout dorés et peints</i>. Formé sur « <i>belle</i> » + <em class=\"fx\">-ment</em>, <em class=\"fx\">invariable</em>, il modifie « <i>peints</i> » : c’est un adverbe."],["On y rencontre […] d’immenses montagnes, <u>incomparablement</u> plus hautes que l’ile de Ténériffe. <span class=\"small muted\">(Christophe Colomb, <i>La Découverte de l’Amérique</i>, 1493)</span>","Adverbe",["Adjectif","Préposition","Adverbe"],"<b>Suppression</b> <i>d’immenses montagnes, <em class=\"fx\">incomparablement</em> plus hautes → d’immenses montagnes, plus hautes que l’ile</i>. <em class=\"fx\">Invariable</em>, en <em class=\"fx\">-ment</em>, il modifie l’adjectif : c’est un adverbe."],["J’attendais <u>impatiemment</u> les geishas. <span class=\"small muted\">(Nellie Bly, <i>Le Tour du monde en 72 jours</i>, 1890)</span>","Adverbe",["Adjectif","Adverbe","Nom"],"<b>Suppression</b> <i>J’attendais <em class=\"fx\">impatiemment</em> les geishas → J’attendais les geishas</i>. Il <em class=\"fx\">se supprime</em>, <em class=\"fx\">ne varie pas</em> et vient de « <i>impatient</i> » + <em class=\"fx\">-ment</em> : c’est un adverbe."],["Je vais, je ne sais <u>où</u>. Je vais, je suis heureux. <span class=\"small muted\">(Émile Verhaeren, <i>Les Forces tumultueuses</i>, 1902)</span>","Adverbe",["Pronom relatif","Conjonction de subordination","Adverbe"],"<b>Ajout</b> <i>je ne sais où → je ne sais <em class=\"fx\">pas</em> où je vais</i>. Il pose <em class=\"fx\">une question indirecte</em> sur le lieu : adverbe interrogatif. Avec <em class=\"fx\">un antécédent</em> (<i>la terre où…</i>), ce serait un pronom relatif."],["Gornemant et Perceval arrivèrent <u>ainsi</u> au château. <span class=\"small muted\">(Anne-Marie Cadot-Colin, <i>Perceval ou le Conte du Graal</i>, d’après Chrétien de Troyes, 2005)</span>","Adverbe",["Conjonction de coordination","Pronom","Adverbe"],"<b>Remplacement</b> <i>ainsi → <em class=\"fx\">de cette façon</em></i>. Il se supprime, <em class=\"fx\">ne varie pas</em> et modifie le verbe : c’est un adverbe."],["<u>Voilà</u> le rôle de la poésie. Elle dévoile […]. <span class=\"small muted\">(Jean Cocteau, <i>Le Secret professionnel</i>)</span>","Adverbe",["Adverbe","Verbe","Préposition"],"<b>Remplacement</b> <i><em class=\"fx\">Voilà</em> le rôle de la poésie → <em class=\"fx\">C’est</em> le rôle de la poésie</i>. Il <em class=\"fx\">présente</em> ce qui suit et <em class=\"fx\">ne varie pas</em> : on le range parmi les adverbes (présentatif)."],["La raison du plus fort est <u>toujours</u> la meilleure. <span class=\"small muted\">(Jean de La Fontaine, « Le Loup et l’Agneau », <i>Fables</i>, 1668)</span>","Adverbe",["Adjectif","Pronom","Adverbe"],"<b>Suppression</b> <i>La raison du plus fort est <em class=\"fx\">toujours</em> la meilleure → La raison du plus fort est la meilleure</i>. Il <em class=\"fx\">se supprime</em> et <em class=\"fx\">ne varie pas</em> : c’est un adverbe."],["On ne voit <u>bien</u> qu’avec le cœur. <span class=\"small muted\">(Antoine de Saint-Exupéry, <i>Le Petit Prince</i>, 1943)</span>","Adverbe",["Adjectif","Adverbe","Nom"],"<b>Remplacement</b> <i><em class=\"fx\">bien</em> → <em class=\"fx\">clairement</em></i>. Il <em class=\"fx\">modifie le verbe</em> « <i>voit</i> » et <em class=\"fx\">ne varie pas</em> : adverbe (dans « <i>un bien</i> », ce serait un nom)."]],"natc:citation nom":[["Jusqu’aux bords de ta vie<br>Tu porteras ton <u>enfance</u> <span class=\"small muted\">(Andrée Chedid, « Regarder l’enfance », <i>Épreuves du vivant</i>, 1983)</span>","Nom",["Nom","Verbe","Adjectif"],"<b>Remplacement</b> <i>ton enfance → <em class=\"fx\">une</em> enfance, <em class=\"fx\">ton</em> passé</i>. Précédé d’<em class=\"fx\">un déterminant</em>, il désigne une notion : c’est un nom."],["Le peuple de la Chine est de tous les peuples celui qui a le plus l’<u>habileté</u> et de goût pour les arts. <span class=\"small muted\">(Ibn Battuta, <i>Voyages</i>, 1355)</span>","Nom",["Nom","Adjectif","Adverbe"],"<b>Remplacement</b> <i><em class=\"fx\">l’</em>habileté → <em class=\"fx\">une</em> habileté, <em class=\"fx\">son</em> habileté</i>. On change <em class=\"fx\">son déterminant</em> : c’est un nom (formé sur l’adjectif « <i>habile</i> »)."],["Sur le pays des <u>chimères</u><br>Notre vol s’est arrêté. <span class=\"small muted\">(Gérard de Nerval, <i>Odelettes</i>, 1853)</span>","Nom",["Adjectif","Verbe","Nom"],"<b>Changement de nombre</b> <i><em class=\"fx\">des</em> chimère<em class=\"fx\">s</em> → <em class=\"fx\">une</em> chimère</i>. Il <em class=\"fx\">varie en nombre</em> avec <em class=\"fx\">son déterminant</em> : c’est un nom."],["Nous avons déjà dit que, quand les dieux se partagèrent le monde, chacun d’eux eut pour sa part une <u>contrée</u>. <span class=\"small muted\">(Platon, <i>Critias</i>)</span>","Nom",["Nom","Verbe","Adjectif"],"<b>Remplacement</b> <i><em class=\"fx\">une</em> contrée → <em class=\"fx\">une</em> région, <em class=\"fx\">cette</em> contrée</i>. Précédé d’<em class=\"fx\">un déterminant</em>, il désigne un lieu : c’est un nom."],["Maitre <u>Corbeau</u>, sur un arbre perché,<br>Tenait en son bec un fromage. <span class=\"small muted\">(Jean de La Fontaine, « Le Corbeau et le Renard », <i>Fables</i>, 1668)</span>","Nom",["Adjectif","Verbe","Nom"],"<b>Déplacement</b> « <i>Le <em class=\"fx\">Corbeau</em>, honteux et confus…</i> » Il garde <em class=\"fx\">sa majuscule</em> partout : c’est le nom propre du personnage."]],"natc:citation pronom":[["Vous êtes-vous engagé, mon frère, avec <u>celle</u> que vous aimez ? <span class=\"small muted\">(Molière, <i>L’Avare</i>, 1668)</span>","Pronom",["Déterminant","Pronom","Nom"],"<b>Remplacement</b> <i><em class=\"fx\">celle</em> que vous aimez → <em class=\"fx\">la jeune fille</em> que vous aimez</i>. Il remplace <em class=\"fx\">un groupe nominal</em> : pronom démonstratif (« <i>cette</i> » serait le déterminant)."],["Ces bambous sont gros. […] On <u>les</u> tranche par le milieu de chaque nœud, puis on <u>les</u> fend. <span class=\"small muted\">(Marco Polo, <i>Le Livre des merveilles</i>, 1298)</span>","Pronom",["Déterminant","Pronom","Nom"],"<b>Remplacement</b> <i>On <em class=\"fx\">les</em> tranche → On tranche <em class=\"fx\">ces bambous</em></i>. <em class=\"fx\">Devant un verbe</em>, il remplace un groupe nominal : pronom personnel (<em class=\"fx\">devant un nom</em>, ce serait un déterminant)."],["S’il est encore à Rome <u>quelqu’un</u> qui se souvienne d’Ovide exilé […] qu’on sache que je vis au milieu des peuples barbares ! <span class=\"small muted\">(Ovide, <i>Tristes</i>, 9-12 apr. J.-C.)</span>","Pronom",["Nom","Déterminant","Pronom"],"<b>Remplacement</b> <i><em class=\"fx\">quelqu’un</em> → <em class=\"fx\">un homme</em></i>. Il tient la place d’<em class=\"fx\">un groupe nominal</em> et désigne une personne <em class=\"fx\">non précisée</em> : pronom indéfini."],["Vivre en poésie<br>c’est <u>se</u> garder à la lisière<br>de l’apparent et du réel <span class=\"small muted\">(Andrée Chedid, <i>Terre et poésie</i>)</span>","Pronom",["Déterminant","Pronom","Conjonction de subordination"],"<b>Changement de personne</b> <i><em class=\"fx\">se</em> garder → je <em class=\"fx\">me</em> garde, tu <em class=\"fx\">te</em> gardes</i>. Il <em class=\"fx\">varie avec la personne</em> : pronom personnel réfléchi (≠ « <i>ce</i> », démonstratif)."],["Écoute ! Écoute ! C’est <u>moi</u>, c’est Ondine <span class=\"small muted\">(Aloysius Bertrand, <i>Gaspard de la nuit</i>, 1842)</span>","Pronom",["Pronom","Nom","Déterminant"],"<b>Changement de personne</b> <i>C’est <em class=\"fx\">moi</em> → C’est <em class=\"fx\">toi</em>, c’est <em class=\"fx\">lui</em></i>. Il <em class=\"fx\">varie avec la personne</em> et remplace un nom (<i>c’est Ondine</i>) : pronom personnel."],["C’est ainsi que Robinson constata que la mer cernait de tous côtés la terre où <u>il</u> se trouvait. <span class=\"small muted\">(Michel Tournier, <i>Vendredi ou la Vie sauvage</i>, 1971)</span>","Pronom",["Déterminant","Pronom","Nom"],"<b>Remplacement</b> <i><em class=\"fx\">il</em> se trouvait → <em class=\"fx\">Robinson</em> se trouvait</i>. Il <em class=\"fx\">remplace un nom</em> et commande l’accord du verbe : pronom personnel."],["C’est ainsi que Robinson constata que la mer cernait de tous côtés la terre <u>où</u> il se trouvait. <span class=\"small muted\">(Michel Tournier, <i>Vendredi ou la Vie sauvage</i>, 1971)</span>","Pronom relatif",["Adverbe interrogatif","Conjonction de subordination","Pronom relatif"],"<b>Remplacement</b> <i><em class=\"fx\">la terre où</em> il se trouvait → il se trouvait sur <em class=\"fx\">cette terre</em></i>. « <i>où</i> » <em class=\"fx\">reprend</em> « <i>la terre</i> » et introduit <em class=\"fx\">la relative</em> : pronom relatif."],["Les animaux sauvages <u>qui</u> n’ont jamais vu l’homme ne fuient pas à son approche. <span class=\"small muted\">(Michel Tournier, <i>Vendredi ou la Vie sauvage</i>, 1971)</span>","Pronom relatif",["Pronom interrogatif","Conjonction de subordination","Pronom relatif"],"<b>Remplacement</b> <i><em class=\"fx\">qui</em> n’ont jamais vu l’homme → <em class=\"fx\">ces animaux</em> n’ont jamais vu l’homme</i>. « <i>qui</i> » <em class=\"fx\">reprend son antécédent</em> : pronom relatif."],["Les animaux sauvages qui n’ont jamais vu l’homme ne fuient pas à son approche. Au contraire, ils <u>l’</u>observent avec curiosité. <span class=\"small muted\">(Michel Tournier, <i>Vendredi ou la Vie sauvage</i>, 1971)</span>","Pronom",["Pronom","Déterminant","Préposition"],"<b>Remplacement</b> <i>ils <em class=\"fx\">l’</em>observent → ils observent <em class=\"fx\">l’homme</em></i>. <em class=\"fx\">Devant le verbe</em>, il remplace un groupe nominal : pronom personnel (≠ l’ article, <em class=\"fx\">devant un nom</em>)."],["Le Corbeau, honteux et confus,<br>Jura, mais un peu tard, qu’on ne l’<u>y</u> prendrait plus. <span class=\"small muted\">(Jean de La Fontaine, « Le Corbeau et le Renard », <i>Fables</i>, 1668)</span>","Pronom",["Adverbe","Préposition","Pronom"],"<b>Remplacement</b> <i>on ne <em class=\"fx\">l’y</em> prendrait plus → on ne <em class=\"fx\">le</em> prendrait plus <em class=\"fx\">à ce piège</em></i>. « <i>y</i> » remplace <em class=\"fx\">un groupe introduit par « <i>à</i> »</em> : pronom adverbial, comme « <i>en</i> »."],["<u>Que</u> diable allait-il faire dans cette galère ? <span class=\"small muted\">(Molière, <i>Les Fourberies de Scapin</i>, 1671)</span>","Pronom",["Conjonction de subordination","Adverbe","Pronom"],"<b>Remplacement</b> <i><em class=\"fx\">Que</em> diable allait-il faire ? → Il allait faire <em class=\"fx\">quoi</em> ?</i> « <i>Que</i> » <em class=\"fx\">interroge</em> sur le complément du verbe « <i>faire</i> » : pronom interrogatif."],["<u>Rien</u> ne sert de courir ; il faut partir à point. <span class=\"small muted\">(Jean de La Fontaine, « Le Lièvre et la Tortue », <i>Fables</i>, 1668)</span>","Pronom",["Nom","Pronom","Adverbe"],"<b>Remplacement</b> <i><em class=\"fx\">Rien</em> ne sert de courir → <em class=\"fx\">Aucune chose</em> ne sert…</i> Il tient la place du <em class=\"fx\">groupe nominal sujet</em> : pronom indéfini."]],"natc:citation conjonction subordination":[["Pour vous faire plaisir, mon père, je me résoudrai à l’épouser, <u>si</u> vous voulez. <span class=\"small muted\">(Molière, <i>L’Avare</i>, 1668)</span>","Conjonction de subordination",["Adverbe","Conjonction de coordination","Conjonction de subordination"],"<b>Déplacement</b> <i><em class=\"fx\">Si vous voulez</em>, je me résoudrai à l’épouser</i>. Il introduit <em class=\"fx\">une proposition</em> qui <em class=\"fx\">se déplace</em> : conjonction de subordination."],["<u>Lorsque</u> le grand Christophe Colomb, penché sur l’eau profonde, à travers l’océan crut entrevoir le monde… <span class=\"small muted\">(Guy de Maupassant, 1871)</span>","Conjonction de subordination",["Adverbe","Préposition","Conjonction de subordination"],"<b>Remplacement</b> <i><em class=\"fx\">Lorsque</em> → <em class=\"fx\">Quand</em> le grand Christophe Colomb… crut entrevoir le monde</i>. Il introduit <em class=\"fx\">une proposition</em> : conjonction de subordination."],["La forêt minérale une fois dépassée, j’aperçus le fanal du Nautilus qui brillait <u>comme</u> une étoile. <span class=\"small muted\">(Jules Verne, <i>Vingt mille lieues sous les mers</i>, 1870)</span>","Conjonction de subordination",["Conjonction de subordination","Préposition","Adverbe"],"<b>Ajout</b> <i>comme une étoile → comme <em class=\"fx\">brille</em> une étoile</i>. On <em class=\"fx\">rétablit le verbe</em> sous-entendu : conjonction de subordination (dans « <i>Comme il est grand !</i> », ce serait un adverbe)."]],"natc:citation adjectif":[["Au voleur ! Au voleur ! À l’assassin ! Au meurtrier ! Justice, <u>juste</u> Ciel ! <span class=\"small muted\">(Molière, <i>L’Avare</i>, 1668)</span>","Adjectif",["Adjectif","Adverbe","Nom"],"<b>Déplacement</b> <i><em class=\"fx\">juste</em> Ciel → Ciel <em class=\"fx\">juste</em> ; le Ciel est <em class=\"fx\">juste</em></i>. Il <em class=\"fx\">qualifie le nom</em> : c’est un adjectif (dans « <i>chanter juste</i> », ce serait un adverbe)."],["<u>Heureux</u> qui, comme Ulysse, a fait un beau voyage… <span class=\"small muted\">(Joachim du Bellay, <i>Les Regrets</i>, 1558)</span>","Adjectif",["Adjectif","Nom","Adverbe"],"<b>Changement de genre</b> <i>Heureux qui… → Heureu<em class=\"fx\">se</em> celle qui…</i> Il <em class=\"fx\">varie en genre</em> : c’est un adjectif (= <i>celui qui a fait un beau voyage est heureux</i>)."],["<u>Amer</u> savoir, celui qu’on tire du voyage ! <span class=\"small muted\">(Charles Baudelaire, <i>Les Fleurs du mal</i>, 1857)</span>","Adjectif",["Nom","Adjectif","Verbe"],"<b>Déplacement</b> <i><em class=\"fx\">Amer</em> savoir → un savoir <em class=\"fx\">amer</em></i>. Il <em class=\"fx\">change de place</em> autour du nom : c’est un adjectif. Attention, ici « <i>savoir</i> » est <em class=\"fx\">un nom</em> !"],["Mon fils, cherche ailleurs un royaume qui soit <u>digne</u> de toi ; la Macédoine ne peut te suffire. <span class=\"small muted\">(Plutarque, <i>Vie d’Alexandre</i>, 100-120 apr. J.-C.)</span>","Adjectif",["Nom","Adverbe","Adjectif"],"<b>Ajout</b> <i>digne de toi → <em class=\"fx\">vraiment</em> digne de toi</i>. Il <em class=\"fx\">s’accorde</em> (<i>une reine digne de toi</i>) : c’est un adjectif."],["Il est un pays <u>superbe</u>, un pays de Cocagne, dit-on, que je rêve de visiter <span class=\"small muted\">(Charles Baudelaire, <i>Le Spleen de Paris</i>, 1869)</span>","Adjectif",["Adjectif","Nom","Adverbe"],"<b>Ajout</b> <i>un pays superbe → un pays <em class=\"fx\">vraiment</em> superbe ; ce pays <em class=\"fx\">est</em> superbe</i>. Il dit <em class=\"fx\">comment est</em> le pays : c’est un adjectif."],["Quelle est la nature précise du groupe de mots souligné ?<br>S’il y a un bel arbre, le seigneur le fait venir avec ses racines, même si elles sont <u>très longues</u>. <span class=\"small muted\">(d’après Marco Polo, <i>Le Livre des merveilles</i>, 1298)</span>","Adjectif au degré d’intensité",["Adjectif au superlatif","Adjectif au degré d’intensité","Adverbe"],"<b>Suppression</b> <i><em class=\"fx\">très</em> longues → longues</i>. « <i>très</i> » est <em class=\"fx\">un adverbe d’intensité</em> ; le noyau reste l’adjectif. Ce n’est pas un superlatif : on <em class=\"fx\">ne compare rien</em>."],["Quelle est la nature précise du groupe de mots souligné ?<br>Ces arbres peuvent être <u>aussi grands que</u> le désire le seigneur. <span class=\"small muted\">(d’après Marco Polo, <i>Le Livre des merveilles</i>, 1298)</span>","Adjectif au comparatif d’égalité",["Adjectif au superlatif","Adjectif au comparatif d’égalité","Adjectif au degré d’intensité"],"<b>Remplacement</b> <i><em class=\"fx\">aussi</em> grands <em class=\"fx\">que</em> → <em class=\"fx\">plus</em> grands que, <em class=\"fx\">moins</em> grands que</i>. On <em class=\"fx\">compare</em> la taille des arbres au désir du seigneur : comparatif d’égalité."],["Quelle est la nature précise du groupe de mots souligné ?<br>Voilà pourquoi le seigneur possède <u>les plus beaux</u> arbres du monde. <span class=\"small muted\">(d’après Marco Polo, <i>Le Livre des merveilles</i>, 1298)</span>","Adjectif au superlatif de supériorité",["Adjectif au comparatif de supériorité","Adjectif au degré d’intensité","Adjectif au superlatif de supériorité"],"<b>Suppression</b> <i><em class=\"fx\">les plus</em> beaux arbres → les arbres</i>. <em class=\"fx\">Article + plus + adjectif</em> : superlatif. Sans article (<i>plus beaux que</i>), ce serait un comparatif."]],"natc:citation conjonction coordination":[["Ce monstrueux <u>et</u> épouvantable lézard ouvrit sa gueule. <span class=\"small muted\">(Jean de Léry, <i>Histoire d’un voyage fait en la terre du Brésil</i>, 1578)</span>","Conjonction de coordination",["Verbe","Adverbe","Conjonction de coordination"],"<b>Remplacement</b> <i><em class=\"fx\">et</em> → <em class=\"fx\">était</em></i> : <em class=\"fx\">impossible</em>, ce n’est pas le verbe « <i>est</i> ». Il <em class=\"fx\">relie deux adjectifs</em> : conjonction de coordination."],["Le Corbeau, honteux et confus,<br>Jura, <u>mais</u> un peu tard, qu’on ne l’y prendrait plus. <span class=\"small muted\">(Jean de La Fontaine, « Le Corbeau et le Renard », <i>Fables</i>, 1668)</span>","Conjonction de coordination",["Conjonction de coordination","Adverbe","Préposition"],"<b>Déplacement</b> <em class=\"fx\">impossible</em> : il ne peut pas changer de place. Il fait partie de <em class=\"fx\">la liste</em> <i>mais, ou, et, or, ni, car</i> : conjonction de coordination."],["Je ne regarderai <u>ni</u> l’or du soir qui tombe,<br>Ni les voiles au loin descendant vers Harfleur <span class=\"small muted\">(Victor Hugo, « Demain, dès l’aube… », <i>Les Contemplations</i>, 1856)</span>","Conjonction de coordination",["Adverbe","Déterminant","Conjonction de coordination"],"<b>Remplacement</b> <i>je ne regarderai <em class=\"fx\">pas</em> l’or du soir <em class=\"fx\">et pas</em> les voiles</i>. « <i>ni… ni</i> » <em class=\"fx\">coordonne deux COD</em> : conjonction de coordination."]],"natc:citation determinant":[["<u>Quel</u> goût infect ! <span class=\"small muted\">(Alexandra David-Néel, <i>Voyage d’une Parisienne à Lhassa</i>, 1927)</span>","Déterminant",["Déterminant","Adjectif","Pronom"],"<b>Changement de genre</b> <i><em class=\"fx\">Quel</em> goût infect ! → <em class=\"fx\">Quelle</em> odeur infecte !</i> Il accompagne le nom et <em class=\"fx\">s’accorde avec lui</em> : déterminant exclamatif."],["Ami, vous revenez d’un de <u>ces</u> longs voyages qui nous font vieillir vite… <span class=\"small muted\">(Victor Hugo, <i>Les Feuilles d’automne</i>, 1831)</span>","Déterminant",["Pronom","Déterminant","Adjectif"],"<b>Remplacement</b> <i><em class=\"fx\">ces</em> longs voyages → <em class=\"fx\">de</em> longs voyages</i>. Il <em class=\"fx\">ouvre le groupe nominal</em> : déterminant démonstratif (≠ « <i>ses</i> », possessif)."],["<u>Mon</u> fier et téméraire Pachtoune de père était secoué. <span class=\"small muted\">(Malala Yousafzai et Patricia McCormick, <i>Moi, Malala</i>, 2016)</span>","Déterminant",["Pronom","Déterminant","Adjectif"],"<b>Remplacement</b> <i><em class=\"fx\">Mon</em> fier… père → <em class=\"fx\">Le</em> fier… père</i>. Il <em class=\"fx\">ouvre le groupe nominal</em> et se remplace par <em class=\"fx\">un article</em> : déterminant possessif."],["<u>Toutes</u> les choses ont leur mystère, et la poésie, c’est le mystère de <u>toutes</u> les choses. <span class=\"small muted\">(Federico García Lorca)</span>","Déterminant",["Déterminant","Pronom","Adverbe"],"<b>Suppression</b> <i><em class=\"fx\">Toutes</em> les choses → Les choses ont leur mystère</i>. Il <em class=\"fx\">accompagne le nom</em> avec l’article : déterminant indéfini (seul, « <i>Toutes sont là</i> », ce serait un pronom)."],["Tout fuit,<br>Tout passe<br>L’espace<br>Efface<br><u>Le</u> bruit. <span class=\"small muted\">(Victor Hugo, <i>Les Orientales</i>, « Les Djinns », 1829)</span>","Déterminant",["Pronom","Nom","Déterminant"],"<b>Remplacement</b> <i><em class=\"fx\">Le</em> bruit → <em class=\"fx\">Ce</em> bruit, <em class=\"fx\">un</em> bruit</i>. Il <em class=\"fx\">précède le nom</em> : déterminant (article défini), pas le pronom « <i>le</i> » placé devant un verbe."],["Une <u>des</u> arcades, entièrement creuse depuis son sommet, contenait <u>des</u> pompes qui faisaient monter l’eau du fleuve. <span class=\"small muted\">(Diodore de Sicile, <i>Histoire universelle</i>, I<sup>er</sup> siècle av. J.-C.)</span>","Déterminant",["Préposition","Déterminant","Pronom"],"<b>Remplacement</b> <i>une <em class=\"fx\">des</em> arcades → une <em class=\"fx\">de ces</em> arcades</i> (<em class=\"fx\">des = de + les</em>) ; <i><em class=\"fx\">des</em> pompes → <em class=\"fx\">quelques</em> pompes</i> (article indéfini pluriel)."],["L’un d’eux soufflait dans une trompe de corne d’où sortait un bruit pareil <u>au</u> beuglement d’une bête sauvage. <span class=\"small muted\">(Pierre Loti, <i>Pêcheur d’Islande</i>, 1886)</span>","Déterminant",["Préposition","Pronom","Déterminant"],"<b>Changement de nombre</b> <i><em class=\"fx\">au</em> beuglement → <em class=\"fx\">aux</em> beuglement<em class=\"fx\">s</em></i>. « <i>au</i> » = <em class=\"fx\">à + le</em> : il contient l’article et varie avec le nom. Le guide officiel le classe parmi <em class=\"fx\">les déterminants</em>."],["Si le cri se rapprochait, toutes les oreilles se tendaient vers <u>ce</u> lointain inconnu. <span class=\"small muted\">(Pierre Loti, <i>Pêcheur d’Islande</i>, 1886)</span>","Déterminant",["Pronom","Déterminant","Adverbe"],"<b>Remplacement</b> <i><em class=\"fx\">ce</em> lointain → <em class=\"fx\">un</em> lointain</i>. Ici « <i>lointain</i> » est <em class=\"fx\">un nom</em>, et « <i>ce</i> » le précède : déterminant démonstratif (≠ « <i>se</i> », pronom)."],["Quelquefois, du dehors, <u>du</u> fond des brumes blanches, un autre beuglement lointain répondait à leur appel. <span class=\"small muted\">(Pierre Loti, <i>Pêcheur d’Islande</i>, 1886)</span>","Déterminant",["Préposition","Déterminant","Adverbe"],"<b>Changement de nombre</b> <i><em class=\"fx\">du</em> fond → <em class=\"fx\">des</em> fond<em class=\"fx\">s</em></i>. « <i>du</i> » = <em class=\"fx\">de + le</em>. À ne pas confondre avec l’article partitif (<i>boire du lait</i>)."],["Quelquefois, du dehors, du fond des brumes blanches, un autre beuglement lointain répondait à <u>leur</u> appel. <span class=\"small muted\">(Pierre Loti, <i>Pêcheur d’Islande</i>, 1886)</span>","Déterminant",["Pronom","Nom","Déterminant"],"<b>Changement de nombre</b> <i><em class=\"fx\">leur</em> appel → <em class=\"fx\">leurs</em> appel<em class=\"fx\">s</em></i>. <em class=\"fx\">Devant un nom</em>, il prend <em class=\"fx\">un -s</em> au pluriel : déterminant possessif (devant un verbe, « <i>je leur parle</i> », pronom)."],["Rodrigue, as-tu <u>du</u> cœur ? <span class=\"small muted\">(Pierre Corneille, <i>Le Cid</i>, 1637)</span>","Déterminant",["Préposition","Déterminant","Pronom"],"<b>Remplacement</b> <i><em class=\"fx\">du</em> cœur → <em class=\"fx\">du</em> courage, <em class=\"fx\">un peu de</em> cœur</i>. Il présente <em class=\"fx\">une quantité qu’on ne compte pas</em> : article partitif (≠ « <i>du fond</i> » = de + le)."],["<u>Deux</u> Pigeons s’aimaient d’amour tendre. <span class=\"small muted\">(Jean de La Fontaine, « Les Deux Pigeons », <i>Fables</i>, 1678)</span>","Déterminant",["Déterminant","Adjectif","Nom"],"<b>Remplacement</b> <i><em class=\"fx\">Deux</em> Pigeons → <em class=\"fx\">Des</em> Pigeons</i>. Il <em class=\"fx\">précède le nom</em> et indique <em class=\"fx\">un nombre</em> : déterminant numéral."]],"natc:citation preposition":[["Mont Misen<br>Marcher <u>sous</u> le soleil<br>S’asseoir au-dessus des nuages. <span class=\"small muted\">(Edith Silva, <i>Le Japon, 100 instants de voyage</i>, recueil illustré de haïkus, 2018)</span>","Préposition",["Adverbe","Préposition","Conjonction de coordination"],"<b>Remplacement</b> <i><em class=\"fx\">sous</em> le soleil → <em class=\"fx\">sans</em> le soleil, <em class=\"fx\">vers</em> le soleil</i>. Il introduit le groupe nominal « <i>le soleil</i> » et <em class=\"fx\">ne varie pas</em> : c’est une préposition."],["On apporta la lyre harmonieuse <u>à</u> l’aède. <span class=\"small muted\">(Homère, <i>Odyssée</i>)</span>","Préposition",["Verbe","Préposition","Déterminant"],"<b>Remplacement</b> <i><em class=\"fx\">à</em> → <em class=\"fx\">avait</em></i> : « <i>On apporta la lyre <em class=\"fx\">avait</em> l’aède</i> » est <em class=\"fx\">impossible</em>. Ce n’est pas le verbe « <i>a</i> » : c’est une préposition."],["On descendit <u>dans</u> la plaine pour essayer ce cheval ; mais on le trouva difficile. <span class=\"small muted\">(Plutarque, <i>Vie d’Alexandre</i>, 100-120 apr. J.-C.)</span>","Préposition",["Préposition","Adverbe","Pronom"],"<b>Remplacement</b> <i><em class=\"fx\">dans</em> la plaine → <em class=\"fx\">vers</em> la plaine</i>. Il introduit <em class=\"fx\">un groupe nominal</em> et <em class=\"fx\">ne varie pas</em> : c’est une préposition."],["Je vis d’abord <u>sur</u> moi des fantômes étranges <span class=\"small muted\">(Alfred de Musset, <i>Poésies posthumes</i>, 1888)</span>","Préposition",["Préposition","Adverbe","Adjectif"],"<b>Remplacement</b> <i><em class=\"fx\">sur</em> moi → <em class=\"fx\">près de</em> moi</i>. Suivi du pronom « <i>moi</i> », <em class=\"fx\">invariable</em> : c’est une préposition (« <i>sûr</i> », avec un accent, est l’adjectif)."],["Le même jour, <u>vers</u> le milieu de l’après-midi, Sybil arriva dans ma hutte, à l’improviste. <span class=\"small muted\">(Joseph Kessel, <i>Le Lion</i>, 1958)</span>","Préposition",["Préposition","Nom","Adverbe"],"<b>Remplacement</b> <i><em class=\"fx\">vers</em> le milieu → <em class=\"fx\">pendant</em> le milieu, <em class=\"fx\">au</em> milieu</i>. Il introduit <em class=\"fx\">un groupe nominal</em> : préposition (≠ le nom « <i>un vers</i> »)."],["Le même jour, vers le milieu <u>de</u> l’après-midi, Sybil arriva dans ma hutte, à l’improviste. <span class=\"small muted\">(Joseph Kessel, <i>Le Lion</i>, 1958)</span>","Préposition",["Préposition","Déterminant","Pronom"],"<b>Remplacement</b> <i>le milieu <em class=\"fx\">de</em> l’après-midi → le milieu <em class=\"fx\">de</em> la journée</i>. Il <em class=\"fx\">relie le nom</em> « <i>milieu</i> » à <em class=\"fx\">son complément</em> : c’est une préposition."],["Le même jour, vers le milieu de l’après-midi, Sybil arriva <u>dans</u> ma hutte, à l’improviste. <span class=\"small muted\">(Joseph Kessel, <i>Le Lion</i>, 1958)</span>","Préposition",["Adverbe","Préposition","Déterminant"],"<b>Remplacement</b> <i><em class=\"fx\">dans</em> ma hutte → <em class=\"fx\">devant</em> ma hutte</i>. Il introduit <em class=\"fx\">un groupe nominal</em> de lieu et <em class=\"fx\">ne varie pas</em> : préposition."],["Elle m’a dit qu’elle viendrait <u>chez</u> moi pour un entretien. <span class=\"small muted\">(Joseph Kessel, <i>Le Lion</i>, 1958)</span>","Préposition",["Préposition","Adverbe","Pronom"],"<b>Remplacement</b> <i><em class=\"fx\">chez</em> moi → <em class=\"fx\">près de</em> moi, <em class=\"fx\">chez</em> Sybil</i>. Toujours <em class=\"fx\">suivi d’un nom ou d’un pronom</em> : c’est une préposition."],["Elle m’a dit qu’elle viendrait chez moi <u>pour</u> un entretien. <span class=\"small muted\">(Joseph Kessel, <i>Le Lion</i>, 1958)</span>","Préposition",["Préposition","Conjonction de subordination","Adverbe"],"<b>Remplacement</b> <i><em class=\"fx\">pour</em> un entretien → <em class=\"fx\">en vue d’</em>un entretien</i>. Suivi d’<em class=\"fx\">un groupe nominal</em>, pas d’un verbe conjugué : c’est une préposition."]],"fn:sujet":[["<u>Ma sœur</u> est grande.","Sujet",["Groupe nominal","Sujet","Pronom"],"C’est « ma sœur » qui est grande. Seule la réponse B est une fonction : « groupe nominal » et « pronom » sont des classes grammaticales."],["Avez-<u>vous</u> vu mon livre ?","Sujet",["Nom","Sujet","Pronom personnel"],"Dans une question, le sujet peut se placer après le verbe : « <b>Vous</b> avez vu mon livre. » « Pronom personnel » est sa classe grammaticale."],["<u>Quelques élèves</u> n’avaient pas fini.","Sujet",["Pronom","Sujet","Groupe nominal"],"Ce sont <b>quelques élèves</b> qui n’avaient pas fini. « Groupe nominal » est sa classe grammaticale."],["<u>Certains</u> ont apprécié le spectacle.","Sujet",["Pronom","Sujet","Groupe nominal"],"Qui a apprécié le spectacle ? <b>certains</b>. « Pronom » (indéfini) est sa classe grammaticale."],["<u>Le souper</u> aura lieu à 20 h.","Sujet",["Groupe nominal","Adverbe","Sujet"],"C’est <b>le souper</b> qui aura lieu à 20 h. « Groupe nominal » est sa classe grammaticale."]],"fn:coi":[["J’ai parlé <u>à mon frère</u>.","Complément d’objet indirect (COI)",["Groupe nominal","Complément d’objet direct (COD)","Complément d’objet indirect (COI)"],"J’ai parlé à qui ? <b>à mon frère</b>. Le complément est introduit par la préposition « à » : c’est un COI."],["J’en veux beaucoup <u>à mon ami</u>.","Complément d’objet indirect (COI)",["Complément d’objet indirect (COI)","Complément d’objet direct (COD)","Groupe nominal"],"J’en veux à qui ? <b>à mon ami</b>. Le complément est introduit par la préposition « à » : c’est un COI."],["Je m’en remets <u>à toi</u>.","Complément d’objet indirect (COI)",["Complément d’objet indirect (COI)","Complément d’objet direct (COD)","Attribut du sujet"],"Je m’en remets à qui ? <b>à toi</b>. Le complément est introduit par la préposition « à » : c’est un COI."],["Il ressemble <u>à son frère</u> à un point surprenant !","Complément d’objet indirect (COI)",["Attribut du sujet","Complément d’objet direct (COD)","Complément d’objet indirect (COI)"],"Il ressemble à qui ? <b>à son frère</b>. Le complément est introduit par la préposition « à » : c’est un COI."]],"fn:epithete":[["Il veut acheter une <u>grande</u> maison.","Épithète",["Épithète","Adjectif qualificatif","Nom commun"],"« grande » est un adjectif. Il qualifie le nom « maison » et se trouve juste à côté de lui : sa fonction est épithète."],["Elle avait un chaperon <u>rouge</u> qui lui seyait à merveille.","Épithète",["Adjectif","Épithète","Attribut du sujet"],"« rouge » est un adjectif. Il est placé juste à côté du nom qu’il qualifie, « chaperon » : sa fonction est épithète."]],"fn:cc temps":[["<u>Hier</u>, il a fait très chaud.","Complément circonstanciel",["Adverbe","Adjectif qualificatif","Complément circonstanciel"],"Il a fait chaud quand ? <b>hier</b>. On peut le déplacer ou le supprimer. « Adverbe » est sa classe grammaticale."],["Nous viendrons <u>à Noël</u>.","Complément circonstanciel",["Complément d’objet direct (COD)","Complément d’objet indirect (COI)","Complément circonstanciel"],"Nous viendrons quand ? <b>à Noël</b>. Il répond à la question « quand ? »."]],"fn:cc maniere":[["Elle est venue <u>à pied</u>.","Complément circonstanciel",["Complément d’objet direct (COD)","Complément circonstanciel","Adverbe"],"Elle est venue comment ? <b>à pied</b>. On peut le supprimer : « Elle est venue. »"],["Nous parlions <u>doucement</u>.","Complément circonstanciel",["Complément circonstanciel","Adverbe","Complément d’objet direct (COD)"],"Nous parlions comment ? <b>doucement</b>. « Adverbe » est sa classe grammaticale."],["Ils ont <u>mal</u> travaillé.","Complément circonstanciel",["Complément circonstanciel","Complément d’objet direct (COD)","Adverbe"],"Ils ont travaillé comment ? <b>mal</b>. « Adverbe » est sa classe grammaticale."]],"fn:cod":[["Il m’a révélé <u>son secret</u>.","Complément d’objet direct (COD)",["Complément d’objet direct (COD)","Groupe nominal","Complément circonstanciel"],"On peut le remplacer par <i>l’</i> : <i>Il me <b>l’</b>a révélé.</i> Pas de préposition : c’est un COD. « Groupe nominal » est sa classe grammaticale."]],"fn:cc moyen":[["Nous venons <u>en train</u>.","Complément circonstanciel",["Complément d’objet direct (COD)","Nom commun","Complément circonstanciel"],"Nous venons comment ? <b>en train</b>. Il indique le moyen de transport ; on peut le supprimer : « Nous venons. »"]],"fn:epithete relative":[["Voici la personne <u>dont je te parlais</u>.","Épithète",["Groupe nominal","Complément d’objet direct (COD)","Épithète"],"C’est une proposition subordonnée relative : elle apporte une précision sur le nom « personne » (l’antécédent de « dont »). Selon la terminologie officielle, sa fonction est épithète."]],"fn:cod infinitif":[["Il aime <u>aller au cinéma</u>.","Complément d’objet direct (COD)",["Complément d’objet direct (COD)","Complément du nom","Complément d’objet indirect (COI)"],"On peut le remplacer par <i>cela</i> : <i>Il aime <b>cela</b>.</i> Un groupe de mots construit autour d’un infinitif peut être COD."],["Je voudrais tant <u>apprendre</u> !","Complément d’objet direct (COD)",["Attribut du sujet","Verbe","Complément d’objet direct (COD)"],"On peut le remplacer par <i>cela</i> : <i>Je voudrais tant <b>cela</b> !</i> « Verbe » (à l’infinitif) est sa classe grammaticale."]],"fn:attribut":[["Il est très <u>intelligent</u>.","Attribut du sujet",["Attribut du sujet","Complément d’objet direct (COD)","Adjectif"],"« intelligent » est un adjectif. Il est relié au sujet « il » par le verbe d’état « être » : sa fonction est attribut du sujet."],["Elle est <u>rouge</u> de honte.","Attribut du sujet",["Complément d’objet direct (COD)","Attribut du sujet","Épithète"],"« rouge » est un adjectif. Il est séparé du pronom qu’il qualifie, « elle », par le verbe d’état « être » : sa fonction est attribut du sujet."],["Mes amis semblent <u>fatigués</u>.","Attribut du sujet",["Épithète","Attribut du sujet","Complément d’objet direct (COD)"],"« sembler » est un verbe d’état, comme « être », « paraitre », « devenir », « rester » : l’adjectif qui le suit est attribut du sujet."]],"fn:cod pronom":[["Je <u>la</u> vois qui vient !","Complément d’objet direct (COD)",["Pronom","Complément d’objet direct (COD)","Déterminant"],"Je vois qui ? <b>la</b> (= elle, celle qui vient). « la » est un pronom personnel placé devant le verbe : il est COD."]],"fn:complement-du-nom":[["La tortue <u>du voisin</u> sort dans la rue.","Complément du nom",["Épithète","Groupe nominal","Complément du nom"],"« du voisin » (= de + le voisin) complète le nom « tortue » et lui apporte une précision."]],"fn:complement-d-agent":[["Les salades auront été mangées <u>par la tortue du voisin</u>.","Complément d’agent",["Complément d’agent","Complément d’objet direct (COD)","Attribut du sujet"],"La phrase est à la voix passive. Le groupe introduit par « par » désigne celui qui fait l’action : c’est le complément d’agent."]],"fn:sujet infinitif":[["<u>Boire et prendre le volant</u> est un acte dangereux.","Sujet",["Attribut du sujet","Verbe","Sujet"],"Qu’est-ce qui est un acte dangereux ? <b>boire et prendre le volant</b>. Deux infinitifs reliés par « et » forment ici le sujet."]],"fn:apposition":[["<u>Rouges</u>, les fraises des bois se remarquent plus facilement.","Apposition",["Adjectif","Apposition","Épithète"],"« Rouges » est un adjectif. Il est détaché du nom « fraises » par une virgule : on dit qu’il est apposé. Sa fonction est apposition."],["Ma tante, <u>une excellente cuisinière</u>, prépare le repas.","Apposition",["Sujet","Apposition","Complément du nom"],"Ce groupe nominal est détaché par des virgules et donne une information sur « ma tante » : on peut le supprimer. Sa fonction est apposition."],["<u>Arrivée en retard</u>, Léa s’excusa auprès du professeur.","Apposition",["Complément circonstanciel","Apposition","Épithète"],"Le groupe <b>arrivée en retard</b>, construit autour d’un participe passé, est détaché par une virgule et donne une information sur « Léa » : il est apposé. Le participe s’accorde avec le nom : <i>arrivé<b>e</b></i>."]],"fn:cc lieu":[["Pique-niquons <u>au jardin public</u>.","Complément circonstanciel",["Complément circonstanciel","Complément d’objet direct (COD)","Groupe nominal"],"Pique-niquons où ? <b>au jardin public</b>. On peut le supprimer : « Pique-niquons. »"]],"fn:attribut-du-cod":[["On a élu Alice <u>présidente</u> de l’association.","Attribut du COD",["Épithète","Attribut du COD","Complément d’objet direct (COD)"],"Remplaçons le COD par un pronom : « On <b>l’</b>a élue <b>présidente</b>. » Le mot reste : il n’appartient pas au groupe du COD. Il dit ce qu’est Alice (= Alice est présidente) : c’est un attribut du COD."],["Je trouve ce film <u>passionnant</u>.","Attribut du COD",["Épithète","Attribut du sujet","Attribut du COD"],"Remplaçons le COD par un pronom : « Je <b>le</b> trouve <b>passionnant</b>. » L’adjectif reste après le verbe : il est attribut du COD (= ce film est passionnant). Une épithète partirait avec le nom."]],"fn:cc consequence":[["Le vent soufflait fort, <u>si bien que le match a été annulé</u>.","Complément circonstanciel",["Complément d’objet direct (COD)","Complément circonstanciel","Sujet"],"Qu’est-ce que le vent a entrainé ? <b>le match a été annulé</b>. La proposition donne le résultat de l’action : c’est un complément circonstanciel de conséquence (introduit par <i>si bien que</i>, <i>de sorte que</i>…)."]],"fn:cc concession":[["Nous sommes sortis <u>malgré la pluie</u>.","Complément circonstanciel",["Complément d’objet indirect (COI)","Complément du nom","Complément circonstanciel"],"On s’attendrait à ce qu’on reste à la maison, et pourtant on sort : <b>malgré la pluie</b> exprime une opposition. On peut le déplacer ou le supprimer : c’est un complément circonstanciel de concession."],["<u>Bien qu’il soit fatigué</u>, il termine son travail.","Complément circonstanciel",["Sujet","Complément circonstanciel","Complément d’objet direct (COD)"],"Il est fatigué, et pourtant il termine : <b>bien que</b> introduit une opposition. La proposition se déplace et se supprime : c’est un complément circonstanciel de concession. Après <i>bien que</i>, le verbe est au subjonctif."]],"fn:cc hypothese":[["<u>S’il fait beau demain</u>, nous irons à la plage.","Complément circonstanciel",["Complément circonstanciel","Complément d’objet direct (COD)","Sujet"],"À quelle condition irons-nous à la plage ? <b>s’il fait beau demain</b>. La proposition introduite par <i>si</i> pose une condition : c’est un complément circonstanciel d’hypothèse."]],"fn:cc comparaison":[["Il tremblait <u>comme une feuille</u>.","Complément circonstanciel",["Complément d’objet direct (COD)","Attribut du sujet","Complément circonstanciel"],"Il tremblait comment ? <b>comme une feuille</b>. Le groupe introduit par <i>comme</i> compare sa façon de trembler à une feuille agitée par le vent : c’est un complément circonstanciel de comparaison."]],"rel:synonymes":[["Quelle relation unit les deux mots soulignés ?<br>Les enfants <u>jouent</u> dans la cour : ils <u>s’amusent</u> bien.","Synonymes",["Même famille","Antonymes","Synonymes"],"Des <b>synonymes</b> ont un sens proche : on peut remplacer l’un par l’autre dans la phrase (<i>Les enfants s’amusent dans la cour</i>). Ils sont de la même classe grammaticale : ici, deux verbes."],["Quel mot peut remplacer le mot souligné sans changer le sens ?<br>Le chevalier <u>dissimule</u> son visage sous son casque.","cache",["montre","dissipe","cache"],"Pour trouver un <b>synonyme</b>, on <b>remplace</b> et on vérifie que la phrase garde son sens : <i>Le chevalier cache son visage</i>. <i>montre</i> est un antonyme ; <i>dissipe</i> ressemble au mot mais n’a pas le même sens (paronyme)."]],"rel:antonymes":[["Quelle relation unit les deux mots soulignés ?<br>Hier, l’eau du lac était <u>froide</u> ; aujourd’hui, elle est <u>chaude</u>.","Antonymes",["Antonymes","Synonymes","Même champ lexical"],"Des <b>antonymes</b> (des contraires) ont des sens opposés et sont de la même classe : deux adjectifs. Entre les deux, il y a <i>tiède</i> : ce qui n’est pas chaud n’est pas forcément froid."],["Quel est l’antonyme du mot souligné ?<br>Ce chemin de montagne est très <u>étroit</u>.","large",["long","large","étranglé"],"Le contraire d’<i>étroit</i> est <i>large</i>. <i>long</i> s’oppose à <i>court</i>, pas à <i>étroit</i>. <i>étranglé</i> a un sens proche : c’est presque un synonyme."],["Quel est l’antonyme du mot souligné ?<br>Mon petit frère est très <u>patient</u>.","impatient",["impatient","calme","patience"],"On peut former un antonyme avec un <b>préfixe</b> de sens contraire : <i>im-</i>, <i>in-</i>, <i>dé-</i>, <i>mal-</i>. <i>patience</i> est de la même famille, mais c’est un nom : un antonyme est de la <b>même classe</b> que le mot."],["Quel est l’antonyme du mot souligné ?<br>La boulangerie <u>ouvre</u> à sept heures.","ferme",["ferme","rouvre","déverrouille"],"<i>rouvrir</i> est de la même famille (ouvrir de nouveau) et <i>déverrouiller</i> a un sens proche. Le contraire est <i>fermer</i>."]],"rel:homonymes":[["Quelle relation unit les deux mots soulignés ?<br>Le <u>mousse</u> lave le pont du navire. La <u>mousse</u> pousse sur les pierres.","Homonymes",["Homonymes","Synonymes","Paronymes"],"Des <b>homonymes</b> ont la même forme mais des sens <b>sans aucun rapport</b>. Ici, ils s’écrivent pareil : ce sont des homonymes <b>homographes</b>. Ce sont deux mots différents : le genre change aussi."],["Quelle relation unit les deux mots soulignés ?<br>Le <u>comte</u> lit un <u>conte</u> de fées à sa fille.","Homonymes",["Même famille","Homonymes","Paronymes"],"Ils se prononcent pareil mais s’écrivent différemment et n’ont pas le même sens : ce sont des homonymes <b>homophones</b>. À l’écrit, c’est l’orthographe qui indique le sens."],["Quelle relation unit les deux mots soulignés ?<br>Mes deux <u>fils</u> jouent avec des <u>fils</u> de laine.","Homonymes",["Homonymes","Paronymes","Synonymes"],"Ce sont des homonymes <b>homographes</b> : même écriture, sens sans rapport. Ici, la <b>prononciation</b> change même : on entend le <i>s</i> dans « mes fils » (les enfants), pas dans « des fils » de laine."]],"rel:paronymes":[["Quelle relation unit les deux mots soulignés ?<br>Le voleur est entré par <u>effraction</u> : il a commis une <u>infraction</u>.","Paronymes",["Synonymes","Paronymes","Homonymes"],"Des <b>paronymes</b> se ressemblent <b>presque</b> (une ou deux lettres changent) mais n’ont pas le même sens. On les confond facilement : il faut bien les prononcer et les écrire."],["Quel mot convient ? Attention aux paronymes.<br>Le jury va <u>…</u> le prix au meilleur film.","décerner",["discerner","discuter","décerner"],"Ces <b>paronymes</b> ne diffèrent que par une voyelle. On <i>décerne</i> un prix, une médaille ; on <i>discerne</i> une forme dans le brouillard, ou le vrai du faux."],["Quel mot convient ? Attention aux paronymes.<br>Le guide fait <u>…</u> à une vieille légende du village.","allusion",["illusion","allusion","élision"],"<i>allusion</i> et <i>illusion</i> sont des <b>paronymes</b>. On fait <i>allusion</i> à quelque chose ; on se fait des <i>illusions</i>. L’<i>élision</i> est un mot de grammaire (<i>l’arbre</i>)."],["Quel mot convient ? Attention aux paronymes.<br>Le panda est une espèce menacée d’<u>…</u>.","extinction",["distinction","extinction","extension"],"Une espèce menacée d’<i>extinction</i> risque de <b>disparaitre</b> (comme un feu qu’on éteint). L’<i>extension</i> est un agrandissement : c’est un <b>paronyme</b>."]],"rel:hyperonymes":[["Quelle relation unit les deux mots soulignés ?<br>Ce <u>chêne</u> est le plus vieil <u>arbre</u> du parc.","Hyperonyme et hyponyme",["Synonymes","Hyperonyme et hyponyme","Même famille"],"<i>arbre</i> est l’<b>hyperonyme</b> : le mot <b>général</b>. <i>chêne</i> est un <b>hyponyme</b> : un mot plus <b>précis</b> qu’il englobe. Test : <i>un chêne est un arbre</i> (oui), mais un arbre n’est pas toujours un chêne."],["Quel est l’hyperonyme des mots soulignés ?<br>Au marché, j’ai acheté des <u>pommes</u>, des <u>poires</u> et des <u>cerises</u>.","des fruits",["des fruits","des légumes","des pommiers"],"L’<b>hyperonyme</b> regroupe plusieurs mots précis sous un mot <b>général</b>. Il sert à éviter les répétitions dans un texte : <i>Ces fruits étaient délicieux</i>."],["Quel mot est un hyponyme du mot souligné ?<br>Assieds-toi sur un <u>siège</u>.","un tabouret",["une table","un tabouret","un coussin"],"Un <b>hyponyme</b> est un mot plus <b>précis</b>, inclus dans le mot général. Test : <i>un tabouret est un siège</i> (oui) ; <i>une table est un siège</i> (non)."]],"rel:famille":[["Quelle relation unit les deux mots soulignés ?<br>Le <u>jardinier</u> arrose le <u>jardin</u>.","Même famille",["Même champ lexical","Synonymes","Même famille"],"Des mots de la <b>même famille</b> sont formés sur le <b>même radical</b> (ici <i>jardin</i>). Ils n’ont pas le même sens : ce ne sont pas des synonymes."],["Quelle relation unit les deux mots soulignés ?<br>Le <u>terrain</u> est couvert de <u>terre</u> humide.","Même famille",["Synonymes","Homonymes","Même famille"],"Les deux mots ont le <b>même radical</b> <i>terr-</i> : ils sont de la même famille. Ils n’ont pas le même sens (un terrain n’est pas de la terre) : ce ne sont pas des synonymes."]],"rel:champ-lexical":[["Quelle relation unit les deux mots soulignés ?<br>Dans la <u>forêt</u>, le vent agite les <u>feuilles</u>.","Même champ lexical",["Même champ lexical","Synonymes","Même famille"],"Un <b>champ lexical</b> est un ensemble de mots qui se rapportent au <b>même thème</b>. Ces mots n’ont ni le même sens ni le même radical : ils parlent simplement du même sujet."],["Quel mot n’appartient pas au champ lexical de la mer ?<br>Le <u>navire</u> affronte la <u>tempête</u> au large.","une montagne",["une vague","un marin","une montagne"],"<i>vague</i> et <i>marin</i> se rapportent au <b>thème</b> de la mer, comme <i>navire</i> et <i>large</i>. <i>montagne</i> parle d’un autre paysage."],["Quel est le champ lexical des mots soulignés ?<br>Il <u>frissonne</u>, il <u>tremble</u>, son cœur <u>bat à tout rompre</u>.","la peur",["la colère","la peur","le sommeil"],"Un champ lexical peut réunir des mots de <b>classes différentes</b> (noms, verbes, expressions). Repérer un champ lexical aide à comprendre le <b>thème</b> ou l’émotion d’un texte."],["Quel champ lexical domine dans ce passage ?<br>Les <u>flammes</u> dévorent la grange, la <u>fumée</u> noircit le ciel et les <u>braises</u> crépitent.","le feu",["la nuit","la cuisine","le feu"],"Les mots soulignés, et même les verbes <i>dévorer</i> et <i>crépiter</i>, se rapportent au <b>feu</b>. On nomme le champ lexical par le thème commun."]],"rel:synonymes registre":[["Quel synonyme du mot souligné appartient au registre soutenu ?<br>Le chevalier monte sur son <u>cheval</u>.","destrier",["poney","canasson","destrier"],"Des synonymes peuvent se distinguer par le <b>registre de langue</b> : ils désignent le même animal, mais <i>canasson</i> est familier et moqueur, <i>destrier</i> soutenu (le cheval de bataille du chevalier). Un <i>poney</i> est un autre animal."]],"rel:polysemie":[["Dans quelle phrase le mot « souris » a-t-il son sens premier ?<br>Le mot <u>souris</u> a plusieurs sens.","Le chat guette une souris.",["Ma souris d’ordinateur est sans fil.","Le chat guette une souris.","Je clique avec la souris."],"Un mot <b>polysémique</b> a <b>plusieurs sens liés</b> par une ressemblance : la souris de l’ordinateur a été nommée ainsi à cause de sa forme (un corps et une queue, le fil). Le sens premier est le plus ancien."],["Quelle relation unit les deux mots soulignés ?<br>Une tuile est <u>tombée</u> du toit. La nuit <u>tombe</u> tôt en hiver.","Un seul mot, polysémique",["Un seul mot, polysémique","Deux homonymes","Deux paronymes"],"Les deux sens se ressemblent (quelque chose qui « descend ») : c’est un seul mot, <i>tomber</i>, <b>polysémique</b>. Des homonymes, eux, n’ont <b>aucun lien</b> de sens (<i>le mousse</i> / <i>la mousse</i>)."]],"rel:intensite":[["Quel mot exprime le plus haut degré de fatigue ?<br>Après le cross, Léa ne tient plus debout : elle est <u>…</u>.","épuisée",["fatiguée","lasse","épuisée"],"Des synonymes peuvent marquer des <b>degrés d’intensité</b> différents. « Ne plus tenir debout » demande le mot le plus fort : <i>épuisée</i>."],["Quel mot exprime la colère la plus faible ?<br>Mon père était <u>…</u> en voyant le désordre, mais il s’est vite calmé.","agacé",["furieux","hors de lui","agacé"],"On peut <b>ranger</b> des synonymes du plus faible au plus fort. « Il s’est vite calmé » indique une petite colère : <i>agacé</i>."]],"rel:hyperonymes generalite":[["Quel mot est le plus général ?<br>Une même bête : un <u>renard</u>, un <u>mammifère</u>, un <u>animal</u>.","animal",["renard","mammifère","animal"],"Les mots se rangent en <b>chaine</b>, du plus général au plus précis : <i>animal</i> est l’hyperonyme de <i>mammifère</i>, qui est lui-même l’hyperonyme de <i>renard</i>."]],"rel:synonymes contexte":[["Quel mot peut remplacer le mot souligné dans cette phrase ?<br>Mon frère <u>joue</u> du piano depuis trois ans.","pratique",["pratique","s’amuse","plaisante"],"La synonymie dépend du <b>contexte</b> : <i>s’amuser</i> remplace <i>jouer</i> dans « les enfants jouent dans la cour », mais pas ici. Il faut toujours tester le synonyme dans la phrase."]],"rel:antonymes polysemie":[["Quel est l’antonyme du mot souligné dans cette phrase ?<br>Cette pomme est <u>douce</u>.","acide",["forte","rugueuse","acide"],"Un mot <b>polysémique</b> peut avoir <b>plusieurs antonymes</b>, un pour chaque sens. Pour un goût, le contraire de <i>doux</i> est <i>acide</i> (ou <i>amer</i>)."]],"fm:radical":[["Quel est le radical du mot souligné ?<br>Ce vase est <u>incassable</u>.","cass-",["in-","cass-","-able"],"Le <b>radical</b> porte le sens principal : <i>casser</i>. Le préfixe <i>in-</i> veut dire « pas », le suffixe <i>-able</i> « qu’on peut ». Incassable = qu’on ne peut pas casser."],["Quel est le radical du mot souligné ?<br>Ma tante est <u>dentiste</u>.","dent",["dent","-iste","den-"],"Le radical <i>dent</i> est un mot qui existe seul. Le suffixe <i>-iste</i> désigne une personne et souvent son métier : <i>fleuriste</i>, <i>cycliste</i>, <i>artiste</i>."]],"fm:suffixe":[["Quel est le suffixe du mot souligné ?<br>Le <u>jardinier</u> taille la haie.","-ier",["jardin","jar-","-ier"],"Le <b>suffixe</b> se place après le radical. Ici, <i>-ier</i> indique un métier : celui qui s’occupe du jardin (comme <i>pâtissier</i>, <i>policier</i>)."]],"fm:prefixe":[["Quel est le préfixe du mot souligné ?<br>Ce chien perdu a l’air <u>malheureux</u>.","mal-",["mal-","heur-","-eux"],"Le <b>préfixe</b> se place avant le radical. <i>mal-</i> donne le sens contraire : heureux → malheureux. Un préfixe ne change pas la classe du mot : les deux sont des adjectifs."],["Quel est le préfixe du mot souligné ?<br>Ne <u>surcharge</u> pas ton sac à dos !","sur-",["sur-","charg-","-e"],"<i>sur-</i> veut dire « au-dessus, trop » : surcharger, c’est charger trop. Le <i>-e</i> final est la terminaison du verbe conjugué, pas un suffixe."]],"fm:suffixe flexion":[["Quel est le suffixe du mot souligné ?<br>Les <u>chanteuses</u> saluent le public.","-euse",["chant-","-euse","-s"],"Piège : le <b>-s</b> n’est pas un suffixe, c’est la marque du pluriel (comme le -e du féminin ou les terminaisons des verbes). Le suffixe <i>-euse</i> forme un nom : celle qui chante."]],"fm:suffixe classe":[["Quel est le suffixe du mot souligné ?<br>Le <u>lavage</u> de la voiture a duré une heure.","-age",["lav-","la-","-age"],"Le suffixe <i>-age</i> forme un nom qui désigne une action : laver → le lavage (comme arroser → l’arrosage). Le suffixe a changé la classe : verbe → nom."],["Comment le mot souligné est-il formé ?<br>La <u>blancheur</u> de la neige m’éblouit.","Dérivation par suffixation",["Dérivation par préfixation","Composition","Dérivation par suffixation"],"On a ajouté le suffixe <i>-eur</i> au radical de l’adjectif <i>blanc</i> (blanche). Le mot dérivé est un nom : la blancheur, la douceur, la grandeur."],["Quelle est la classe grammaticale du mot souligné ?<br>Il marche <u>lentement</u>.","Adverbe",["Adjectif","Nom","Adverbe"],"Le suffixe <i>-ment</i>, ajouté à l’adjectif au féminin (<i>lente</i>), forme un <b>adverbe</b>. Le suffixe a changé la classe du mot : adjectif → adverbe."],["Quelle est la classe grammaticale du mot souligné ?<br>Ce discours <u>présidentiel</u> était très long.","Adjectif",["Nom","Adjectif","Verbe"],"Le nom <i>président</i> + le suffixe <i>-iel</i> donne un <b>adjectif</b> : un discours du président. Le suffixe a changé la classe : nom → adjectif."]],"fm:decoupage":[["Quel est le bon découpage du mot souligné ?<br>Ce voyage a été <u>inoubliable</u>.","in + oubli + able",["in + oubli + able","ino + ubli + able","in + oub + liable"],"Deux étapes : oublier → <i>oubliable</i> (suffixe), puis <i>inoubliable</i> (préfixe). Chaque morceau a un sens : « pas » + oublier + « qu’on peut »."]],"fm:composition":[["Comment le mot souligné est-il formé ?<br>Mon frère a perdu son <u>porte-monnaie</u>.","Composition",["Dérivation (préfixe)","Composition","Dérivation (suffixe)"],"Un <b>mot composé</b> est formé de deux mots qui existent seuls : le verbe <i>porter</i> + le nom <i>monnaie</i>. On peut les relier par un trait d’union."],["Quelle sorte de mot est le mot souligné ?<br>Nous mangeons des <u>pommes de terre</u>.","Un mot composé",["Un mot simple","Un mot dérivé","Un mot composé"],"Un mot composé peut être soudé (<i>portefeuille</i>), relié par un trait d’union (<i>chou-fleur</i>) ou séparé par des blancs (<i>pomme de terre</i>). Ici : nom + préposition + nom."]],"fm:mot-simple":[["Lequel de ces mots est un mot simple ?<br>Un mot simple n’a <u>ni préfixe ni suffixe</u>.","table",["table","tablette","attabler"],"<i>table</i> ne se découpe pas : c’est un <b>mot simple</b>. <i>tablette</i> (petite table) et <i>attabler</i> sont des mots complexes, dérivés de <i>table</i>."]],"fm:conversion classe":[["Quelle est la classe grammaticale du mot souligné ?<br>Le <u>diner</u> est prêt !","Nom",["Verbe","Nom","Adjectif"],"Le verbe <i>diner</i> est devenu un nom, sans préfixe ni suffixe : c’est une <b>conversion</b>. Indice : il est précédé du déterminant « le »."]],"fm:conversion":[["Comment le mot souligné est-il formé ?<br>Les <u>passants</u> regardent la vitrine.","Conversion",["Composition","Dérivation par préfixation","Conversion"],"Le participe présent du verbe <i>passer</i> est devenu un nom : <b>conversion</b>, sans rien ajouter au mot. De même : le pouvoir, le rire, le vrai, le pour et le contre."]],"fm:troncation":[["Comment le mot souligné est-il formé ?<br>J’ai pris une <u>photo</u> du coucher de soleil.","Un mot raccourci",["Un mot raccourci","Un mot-valise","Un mot dérivé"],"On a coupé la fin d’un mot long : c’est une <b>troncation</b>. De même : cinématographe → cinéma, métropolitain → métro, vélocipède → vélo."]],"fm:mot-valise":[["Comment le mot souligné est-il formé ?<br>Le <u>franglais</u> mélange le français et l’anglais.","Un mot-valise",["Un mot composé","Un mot-valise","Un sigle"],"Un <b>mot-valise</b> soude le début d’un mot et la fin d’un autre. Autres exemples : <i>courriel</i> (courrier électronique), <i>tapuscrit</i> (taper + manuscrit)."]],"fm:prefixe suffixe":[["Comment le mot souligné est-il formé ?<br>Ce pull a une <u>encolure</u> en V.","Préfixe + suffixe ensemble",["Préfixe seul","Suffixe seul","Préfixe + suffixe ensemble"],"<i>col</i> veut dire « cou ». Ni « encol » ni « colure » n’existent : le préfixe et le suffixe ont été ajoutés <b>en même temps</b>. On dit que le mot est parasynthétique."]],"fm:famille":[["Quel mot n’est pas de la même famille que le mot souligné ?<br>Elle a cueilli une <u>fleur</u>.","fleuve",["fleuriste","fleurette","fleuve"],"Une <b>famille de mots</b> partage le même radical… et le même sens ! <i>fleuve</i> commence pareil, mais vient du latin <i>fluvius</i> (cours d’eau) : rien à voir avec la fleur."],["Quel mot n’est pas de la même famille que le mot souligné ?<br>Ce chocolat est trop <u>chaud</u>.","chaussure",["chauffage","chaussure","réchauffer"],"Le radical peut changer de forme : <i>chaud</i> devient <i>chauff-</i>. Mais <i>chaussure</i> vient de <i>chausser</i> (mettre à son pied) : il n’a pas le sens de « chaud »."],["Quel mot n’est pas de la même famille que le mot souligné ?<br>Le jardinier retourne la <u>terre</u>.","terrible",["terrible","terrasse","enterrer"],"<i>terrible</i> vient de <i>terreur</i> (ce qui fait peur), pas de la terre. Pour vérifier une famille, demande-toi si le sens est commun : enterrer = mettre <b>sous la terre</b>."],["Quel mot est de la même famille que le mot souligné ?<br>Le veau boit du <u>lait</u>.","allaiter",["laid","allaiter","laine"],"<i>allaiter</i>, c’est nourrir de son lait. <i>laid</i> se prononce pareil mais n’a pas le même sens : c’est un homophone, pas un mot de la même famille."],["Quel mot est de la même famille que le mot souligné ?<br>Les bateaux prennent la <u>mer</u>.","maritime",["mère","maritime","mare"],"Le radical latin <i>mar-</i> veut dire « mer » : maritime, marin, marée. <i>mère</i> est un homophone et une <i>mare</i> est une petite étendue d’eau douce : autre famille."]],"fm:famille radical-savant":[["Quel mot est de la même famille que le mot souligné ?<br>J’ai le <u>cœur</u> qui bat très vite.","cardiaque",["chœur","corps","cardiaque"],"Une famille peut avoir plusieurs radicaux : <i>cardi-</i> vient du grec, <i>cord-</i> du latin, et tous deux veulent dire « cœur ». <i>chœur</i> (chanteurs) n’a que le son en commun."],["Quel mot est de la même famille que le mot souligné ?<br>Le hibou chasse la <u>nuit</u>.","nocturne",["nocturne","nuire","nuage"],"Le mot latin <i>nox, noctis</i> a donné <i>nuit</i> et le radical savant <i>noct-</i> : un animal <b>nocturne</b> vit la nuit. <i>nuire</i> et <i>nuage</i> ne parlent pas de la nuit."]],"fm:suffixe classe flexion":[["Quel mot est un nom dérivé du verbe souligné ?<br>Ma sœur adore <u>nager</u>.","nageur",["nageur","nageait","nagé"],"<i>nageait</i> et <i>nagé</i> sont des formes du verbe (terminaisons). Avec le suffixe <i>-eur</i>, on forme un nouveau mot, un nom : le nageur, celui qui nage."]],"fm:prefixe classe":[["Quelle est la classe grammaticale du mot souligné ?<br>Peux-tu <u>défaire</u> ce nœud ?","Verbe",["Nom","Verbe","Adjectif"],"Le préfixe <i>dé-</i> change le sens (le contraire de faire) mais <b>pas la classe</b> : faire et défaire sont deux verbes. Seul un suffixe peut changer la classe."]],"fm:prefixe sens":[["Quel est le contraire du mot souligné ?<br>Ce stationnement est <u>légal</u>.","illégal",["inlégal","délégal","illégal"],"Le préfixe <i>in-</i> change de forme selon la lettre qui suit : <b>il-</b> devant l, <b>ir-</b> devant r, <b>im-</b> devant m, b, p. Illégal, irréel, impossible."],["Quel est le sens du préfixe du mot souligné ?<br>Le client était <u>mécontent</u> du repas.","Pas, mal",["Très","Encore","Pas, mal"],"Le préfixe <i>mé-</i> (<i>més-</i> devant une voyelle) donne un sens négatif : mécontent = pas content, se méfier, une mésaventure."]],"fm:suffixe sens":[["Quel est le sens du suffixe du mot souligné ?<br>Le <u>cerisier</u> est en fleurs.","L’arbre qui porte ce fruit",["L’arbre qui porte ce fruit","Une petite cerise","L’action de cueillir"],"Avec un nom de fruit, <i>-ier</i> désigne l’arbre : pommier, poirier, cerisier. Attention : dans <i>jardinier</i>, le même suffixe désigne un métier."]],"cx:cause":[["Quel connecteur convient ?<br>Le match a été annulé <u>…</u> le terrain était inondé.","parce que",["donc","parce que","pourtant"],"<b>parce que</b> introduit la <b>cause</b> : il explique <i>pourquoi</i> le match est annulé. Avec « donc », on inverserait la cause et la conséquence."],["Quel connecteur convient ?<br>Prends ton manteau, <u>…</u> il fait très froid ce matin.","car",["car","or","pourtant"],"<b>car</b> introduit la <b>cause</b>, la raison du conseil. On le place toujours entre les deux propositions, jamais en tête de phrase (on dirait alors « Comme il fait froid… »)."],["Quel connecteur convient ?<br>Les élèves sont épuisés. <u>…</u>, ils ont couru le cross ce matin.","En effet",["Cependant","En effet","Donc"],"<b>En effet</b> introduit une <b>explication</b>, c’est-à-dire la cause de ce qui vient d’être dit. Piège : « donc » annoncerait une conséquence, à l’envers."],["Quel rapport logique exprime le connecteur souligné ?<br>Nous sommes restés à la maison <u>à cause de</u> la tempête.","Cause",["Cause","Conséquence","But"],"<b>à cause de</b> introduit la <b>cause</b> (un groupe nominal). Astuce : pose la question « pourquoi ? » ; la réponse est la cause."],["Quel rapport logique exprime le connecteur souligné ?<br><u>Puisque</u> tu connais le chemin, guide-nous !","Cause",["Cause","But","Concession"],"<b>Puisque</b> introduit une <b>cause</b> que tout le monde connait déjà. Comme <i>parce que</i>, il répond à la question « pourquoi ? »."]],"cx:consequence":[["Quel connecteur convient ?<br>Il a oublié son parapluie. <u>…</u>, il est arrivé trempé.","Par conséquent",["Car","Cependant","Par conséquent"],"<b>Par conséquent</b> annonce la <b>conséquence</b> (le résultat) : être trempé est la suite logique de l’oubli. Autres connecteurs : donc, c’est pourquoi, alors."],["Quel connecteur convient ?<br>Le vent soufflait très fort, <u>…</u> le bateau n’a pas pu sortir du port.","si bien que",["bien que","si bien que","pour que"],"<b>si bien que</b> introduit la <b>conséquence</b>. Ne le confonds pas avec <i>bien que</i> (concession) : un seul petit mot change tout le sens !"],["Quel rapport logique exprime le connecteur souligné ?<br>Les voitures rejettent des gaz toxiques. <u>Ainsi</u>, l’air des villes devient dangereux.","Conséquence",["Opposition","Addition","Conséquence"],"<b>Ainsi</b> annonce la <b>conséquence</b> : l’air dangereux est le résultat des gaz rejetés. Éduscol le cite parmi les connecteurs argumentatifs."],["Quel rapport logique exprime le connecteur souligné ?<br>Il s’est levé tôt, <u>de sorte qu’</u>il a pu voir le lever du soleil.","Conséquence",["But","Opposition","Conséquence"],"<b>de sorte que</b> + indicatif (<i>il a pu</i>) exprime la <b>conséquence</b>. Suivi du subjonctif (<i>de sorte qu’il puisse</i>), il exprimerait le but."]],"cx:opposition":[["Quel connecteur convient ?<br>Il voulait sortir, <u>…</u> ses parents ont refusé.","mais",["mais","car","donc"],"<b>mais</b> marque l’<b>opposition</b> entre deux idées : son envie et le refus des parents. Sans connecteur, le lecteur devrait deviner le lien."],["Quel connecteur convient ?<br>Mon frère adore le sport ; ma sœur, <u>…</u>, préfère la lecture.","au contraire",["au contraire","donc","ensuite"],"<b>au contraire</b> marque l’<b>opposition</b> entre deux personnes aux gouts différents. Il peut se glisser au milieu de la phrase, entre deux virgules."],["Quel rapport logique exprime le connecteur souligné ?<br>Les uns applaudissent, <u>tandis que</u> les autres sifflent.","Opposition",["Temps","Opposition","Conséquence"],"<b>tandis que</b> peut marquer le temps (pendant que) ou l’<b>opposition</b>. Ici, on oppose deux réactions contraires : c’est l’opposition."]],"cx:addition":[["Quel connecteur convient ?<br>Ce roman est passionnant. <u>…</u>, il est facile à lire.","De plus",["De plus","Pourtant","Ainsi"],"<b>De plus</b> <b>ajoute</b> une deuxième qualité (un deuxième argument) à la première. Autres connecteurs d’addition : et, en outre, aussi, également."],["Quel rapport logique exprime le connecteur souligné ?<br>Il n’a pas de voiture ; <u>d’ailleurs</u>, il n’a même pas son permis.","Addition",["Addition","Opposition","Conséquence"],"<b>d’ailleurs</b> <b>ajoute</b> un argument qui renforce le premier. Éduscol le range parmi les connecteurs argumentatifs, comme <i>ainsi</i> ou <i>en effet</i>."]],"cx:but":[["Quel connecteur convient ?<br>Elle s’entraine chaque jour <u>…</u> gagner la course.","afin de",["parce que","alors","afin de"],"<b>afin de</b> exprime le <b>but</b> : ce qu’elle veut obtenir. Le but est tourné vers l’avenir ; la cause, vers ce qui s’est déjà passé."],["Quel connecteur convient ?<br>Le professeur parle fort <u>…</u> tout le monde l’entende.","pour que",["pour que","parce que","bien que"],"<b>pour que</b> exprime le <b>but</b>, suivi du subjonctif (<i>l’entende</i>). « Parce que » demanderait l’indicatif et donnerait une cause."],["Quel rapport logique exprime le connecteur souligné ?<br>Le loup se cache derrière l’arbre <u>pour</u> surprendre le Petit Chaperon rouge.","But",["Cause","Temps","But"],"<b>pour</b> + infinitif exprime le <b>but</b> : ce que le loup cherche à faire. Astuce : on peut dire « dans le but de surprendre »."]],"cx:hypothese":[["Quel connecteur convient ?<br><u>…</u> tu termines tes devoirs, nous irons au cinéma.","Si",["Si","Car","Mais"],"<b>Si</b> exprime l’<b>hypothèse</b> (la condition) : la sortie au cinéma dépend des devoirs. Éduscol classe <i>si</i> parmi les conjonctions de subordination d’hypothèse."]],"cx:exemple":[["Quel connecteur convient ?<br>Certains animaux hibernent. <u>…</u>, la marmotte dort tout l’hiver.","Par exemple",["Au contraire","Enfin","Par exemple"],"<b>Par exemple</b> annonce une <b>illustration</b> : un cas précis qui rend l’idée générale plus claire. Dans un texte argumentatif, chaque argument gagne à être suivi d’un exemple."]],"cx:chronologie organisateur":[["Quel connecteur convient ?<br><u>…</u>, épluche les pommes. Ensuite, coupe-les en morceaux. Enfin, mets-les au four.","D’abord",["D’abord","Enfin","Pourtant"],"<b>D’abord</b>, <b>ensuite</b>, <b>enfin</b> sont des <b>organisateurs</b> : ils indiquent l’ordre des étapes. Éduscol parle de « balises textuelles »."]],"cx:concession":[["Quel connecteur convient ?<br>Léa a beaucoup révisé. <u>…</u>, elle a raté son contrôle.","Pourtant",["Donc","En effet","Pourtant"],"<b>Pourtant</b> marque la <b>concession</b> : le résultat n’est pas celui qu’on attendait. Avec « donc », on dirait que réviser fait rater : c’est absurde."],["Quel connecteur convient ?<br><u>…</u> il pleuve à verse, les supporters restent dans le stade.","Bien qu’",["Parce qu’","Bien qu’","Afin qu’"],"<b>Bien que</b> exprime la <b>concession</b> : la pluie devrait les faire partir, mais ils restent. Il est suivi du subjonctif (<i>qu’il pleuve</i>)."],["Quel rapport logique exprime le connecteur souligné ?<br><u>Même si</u> le chemin est long, nous arriverons avant la nuit.","Concession",["Hypothèse","Cause","Concession"],"Piège : <b>même si</b> ne pose pas une condition, il exprime la <b>concession</b>. La longueur du chemin devrait nous retarder, mais elle ne nous empêchera pas d’arriver."]],"cx:consequence erreur":[["Le connecteur souligné ne convient pas. Lequel faut-il mettre ?<br>J’avais très faim, <u>pourtant</u> j’ai mangé deux assiettes de pâtes.","alors",["bien que","mais","alors"],"« pourtant » annonce une surprise, comme si manger avec faim était étonnant. La faim est la cause : il faut un connecteur de <b>conséquence</b> (<i>alors</i>, <i>donc</i>)."]],"cx:concession erreur":[["Le connecteur souligné ne convient pas. Lequel faut-il mettre ?<br>Il a gagné la course <u>grâce à</u> sa blessure au pied.","malgré",["malgré","à cause de","pour"],"Une blessure n’aide pas à gagner ! Il faut un connecteur de <b>concession</b> : <i>malgré</i> montre qu’il a gagné bien que blessé. Le mauvais connecteur rend la phrase absurde."]],"cx:chronologie organisateur erreur":[["Le connecteur souligné ne convient pas. Lequel faut-il mettre ?<br><u>Enfin</u>, mélange la farine et les œufs. Ensuite, verse le lait. Pour finir, fais cuire la pâte.","D’abord",["Donc","D’abord","Pourtant"],"« Enfin » annonce la dernière étape : placé au début, il brouille la recette. <b>D’abord</b> ouvre la liste des étapes, <b>ensuite</b> la poursuit, <b>pour finir</b> la ferme."]],"cx:cause erreur":[["Le connecteur souligné ne convient pas. Lequel faut-il mettre ?<br>Je mets un pull <u>pour qu’</u>il fait froid.","parce qu’",["bien qu’","parce qu’","afin qu’"],"Le froid n’est pas un but, c’est la <b>cause</b> : on met un pull <i>parce qu’</i>il fait froid. « Pour que » et « afin que » expriment un but et demandent le subjonctif."]],"cx:implicite consequence":[["Aucun connecteur ne relie ces deux phrases. Quel lien logique les unit ?<br>Le réveil n’a pas sonné. Tom a raté le bus.","Conséquence",["Opposition","Conséquence","But"],"Les deux phrases sont seulement juxtaposées : le lien logique est <b>implicite</b>. Le connecteur <i>donc</i> le rend <b>explicite</b> : le lecteur comprend tout de suite."]],"cx:implicite opposition":[["Aucun connecteur ne relie ces deux phrases. Quel lien logique les unit ?<br>Tout le monde dormait. Moi, je lisais en cachette.","Opposition",["Cause","Addition","Opposition"],"On oppose ce que font les autres et ce que fait le narrateur : c’est une <b>opposition</b> implicite. <i>mais</i> ou <i>au contraire</i> la rendent explicite."]],"cx:sens consequence":[["Quel connecteur montre que Hugo aime la pluie ?<br>Il pleut, <u>…</u> Hugo part se promener.","donc",["pourtant","donc","mais"],"Avec <b>donc</b>, la pluie est la raison de sa promenade : il aime la pluie. Avec « pourtant » ou « mais », il sort <i>malgré</i> la pluie. Mêmes phrases, autre sens !"]],"cx:conclusion organisateur":[["Quel connecteur annonce la conclusion ?<br>Le sport rend plus fort. Il aide aussi à mieux dormir. <u>…</u>, il faut en faire chaque jour.","En conclusion",["D’abord","Par exemple","En conclusion"],"<b>En conclusion</b> annonce la fin du raisonnement. Dans une rédaction, ces balises (<i>d’abord</i>, <i>de plus</i>, <i>en conclusion</i>) guident le lecteur d’un argument à l’autre."]],"rtm:imparfait":[["À quel temps et à quel mode est le verbe souligné ?<br>Hier soir, nous <u>regardions</u> un film.","Imparfait de l’indicatif",["Conditionnel présent (indicatif)","Présent de l’indicatif","Imparfait de l’indicatif"],"L’<b>imparfait</b> se reconnait à ses terminaisons <i>-ais, -ais, -ait, -ions, -iez, -aient</i>. L’indicateur <i>hier soir</i> confirme le passé."]],"rtm:futur":[["À quel temps et à quel mode est le verbe souligné ?<br>Demain, je <u>partirai</u> de bonne heure.","Futur simple de l’indicatif",["Passé simple de l’indicatif","Conditionnel présent (indicatif)","Futur simple de l’indicatif"],"Astuce : remplace <i>je</i> par <i>nous</i>. <i>Nous partirons</i> → c’est le <b>futur</b>. Avec <i>nous partirions</i>, ce serait le conditionnel."],["À quel temps et à quel mode est le verbe souligné ?<br>Je <u>serai</u> au rendez-vous à midi.","Futur simple de l’indicatif",["Conditionnel présent (indicatif)","Présent du subjonctif","Futur simple de l’indicatif"],"Remplace <i>je</i> par <i>nous</i> : <i>nous serons</i> → <b>futur</b>. Le futur d’<i>être</i> se forme sur le radical <i>ser-</i>."]],"rtm:conditionnel":[["À quel temps et à quel mode est le verbe souligné ?<br>Si j’avais le temps, je <u>partirais</u> avec toi.","Conditionnel présent (indicatif)",["Futur simple de l’indicatif","Imparfait de l’indicatif","Conditionnel présent (indicatif)"],"Le <b>conditionnel présent</b> = radical du futur + terminaisons de l’imparfait. Avec <i>si</i> + imparfait, il exprime une <b>hypothèse</b>. Pour la grammaire officielle, c’est un temps de l’indicatif."],["À quel temps et à quel mode est le verbe souligné ?<br>Je <u>serais</u> ravi de venir à ta fête.","Conditionnel présent (indicatif)",["Imparfait de l’indicatif","Conditionnel présent (indicatif)","Futur simple de l’indicatif"],"Remplace <i>je</i> par <i>nous</i> : <i>nous serions</i> → <b>conditionnel présent</b>. Ici, il exprime la politesse ou un souhait."]],"rtm:passe-simple":[["À quel temps et à quel mode est le verbe souligné ?<br>Le chevalier <u>saisit</u> son épée et s’élança vers le dragon.","Passé simple de l’indicatif",["Présent de l’indicatif","Passé composé de l’indicatif","Passé simple de l’indicatif"],"Piège : <i>il saisit</i> a la même forme au présent et au <b>passé simple</b>. C’est le <b>contexte</b> qui tranche : <i>s’élança</i> est au passé simple, l’action est racontée au passé."],["À quel temps et à quel mode est le verbe souligné ?<br>Il <u>fut</u> le premier à franchir la ligne.","Passé simple de l’indicatif",["Imparfait du subjonctif","Imparfait de l’indicatif","Passé simple de l’indicatif"],"<i>Il fut</i> est le <b>passé simple</b> du verbe <i>être</i>. Avec un accent circonflexe (<i>qu’il fût</i>), ce serait l’imparfait du subjonctif."],["À quel temps et à quel mode est le verbe souligné ?<br>Après la promenade, nous <u>mangeâmes</u> au bord du lac.","Passé simple de l’indicatif",["Présent de l’indicatif","Passé simple de l’indicatif","Imparfait de l’indicatif"],"Au <b>passé simple</b>, les verbes en <i>-er</i> se terminent par <i>-ai, -as, -a, -âmes, -âtes, -èrent</i>. L’accent circonflexe est obligatoire à <i>nous</i> et <i>vous</i>."],["À quel temps et à quel mode est le verbe souligné ?<br>Les voyageurs <u>prirent</u> la route à l’aube.","Passé simple de l’indicatif",["Passé simple de l’indicatif","Imparfait de l’indicatif","Présent de l’indicatif"],"Les verbes comme <i>prendre</i> ont un <b>passé simple</b> en <i>-is, -is, -it, -îmes, -îtes, -irent</i> : <i>il prit</i>, <i>ils prirent</i>."]],"rtm:temps-composes":[["À quel temps et à quel mode est le verbe souligné ?<br>Elle <u>a fini</u> ses devoirs avant le diner.","Passé composé de l’indicatif",["Plus-que-parfait de l’indicatif","Passé composé de l’indicatif","Passé simple de l’indicatif"],"Un <b>temps composé</b> = auxiliaire + participe passé. Le temps de l’auxiliaire donne le nom du temps : auxiliaire au <b>présent</b> → <b>passé composé</b>."],["À quel temps et à quel mode est le verbe souligné ?<br>Quand je suis arrivé à la gare, le train <u>était parti</u>.","Plus-que-parfait de l’indicatif",["Passé composé de l’indicatif","Plus-que-parfait de l’indicatif","Imparfait de l’indicatif"],"Auxiliaire à l’<b>imparfait</b> + participe passé → <b>plus-que-parfait</b>. Il exprime une action <b>antérieure</b> à une autre action passée."],["À quel temps et à quel mode est le verbe souligné ?<br>Quand tu <u>auras terminé</u>, tu pourras sortir.","Futur antérieur de l’indicatif",["Passé composé de l’indicatif","Conditionnel passé (indicatif)","Futur antérieur de l’indicatif"],"Auxiliaire au <b>futur</b> + participe passé → <b>futur antérieur</b> : une action future, achevée avant une autre (<i>tu pourras sortir</i>)."],["À quel temps et à quel mode est le verbe souligné ?<br>Sans ton aide, j’<u>aurais échoué</u>.","Conditionnel passé (indicatif)",["Conditionnel passé (indicatif)","Plus-que-parfait de l’indicatif","Futur antérieur de l’indicatif"],"Auxiliaire au <b>conditionnel présent</b> + participe passé → <b>conditionnel passé</b>. Il exprime ce qui aurait pu arriver dans le passé, mais n’est pas arrivé."],["À quel temps et à quel mode est le verbe souligné ?<br>Dès qu’il <u>eut fini</u> son repas, il sortit.","Passé antérieur de l’indicatif",["Plus-que-parfait de l’indicatif","Passé simple de l’indicatif","Passé antérieur de l’indicatif"],"Auxiliaire au <b>passé simple</b> + participe passé → <b>passé antérieur</b>. On le trouve dans les récits, après <i>dès que</i>, <i>quand</i>, <i>lorsque</i>, pour une action juste avant un passé simple."],["À quel temps et à quel mode est le verbe souligné ?<br>Mon petit frère <u>est tombé</u> de vélo.","Passé composé de l’indicatif",["Plus-que-parfait de l’indicatif","Présent de l’indicatif","Passé composé de l’indicatif"],"Piège : <i>est</i> est au présent, mais <i>est tombé</i> forme un seul verbe : auxiliaire <i>être</i> + participe passé → <b>passé composé</b>."],["À quel temps et à quel mode est le verbe souligné ?<br>Elle <u>sera partie</u> avant midi.","Futur antérieur de l’indicatif",["Passé composé de l’indicatif","Futur antérieur de l’indicatif","Conditionnel passé (indicatif)"],"Auxiliaire <i>être</i> au <b>futur</b> + participe passé → <b>futur antérieur</b>. Le participe s’accorde avec le sujet (<i>elle</i> → <i>partie</i>)."]],"rtm:subjonctif":[["À quel temps et à quel mode est le verbe souligné ?<br>Il faut que tu <u>viennes</u> demain.","Présent du subjonctif",["Présent de l’indicatif","Imparfait de l’indicatif","Présent du subjonctif"],"Après <i>il faut que</i>, on emploie le <b>subjonctif</b>. Comparer avec l’indicatif : <i>tu viens</i>."],["À quel temps et à quel mode est le verbe souligné ?<br>Je doute qu’il <u>ait compris</u> la consigne.","Passé du subjonctif",["Passé du subjonctif","Passé composé de l’indicatif","Présent du subjonctif"],"Auxiliaire au <b>subjonctif présent</b> + participe passé → <b>passé du subjonctif</b>. <i>Je doute que</i> appelle le subjonctif ; à l’indicatif, on aurait <i>il a compris</i>."],["À quel temps et à quel mode est le verbe souligné ?<br>Il faut que nous <u>chantions</u> plus fort.","Présent du subjonctif",["Présent du subjonctif","Conditionnel présent (indicatif)","Imparfait de l’indicatif"],"Piège : aux 1<sup>re</sup> et 2<sup>e</sup> personnes du pluriel, le <b>subjonctif présent</b> a la même forme que l’imparfait. Ici, <i>il faut que</i> impose le subjonctif."],["À quel temps et à quel mode est le verbe souligné ?<br>Je ne crois pas qu’il <u>soit</u> malade.","Présent du subjonctif",["Imparfait du subjonctif","Présent du subjonctif","Présent de l’indicatif"],"Après <i>je ne crois pas que</i> (un doute), on emploie le <b>subjonctif</b>. <i>Soit</i> est le subjonctif présent du verbe <i>être</i>."],["À quel temps et à quel mode est le verbe souligné ?<br>Bien qu’il <u>fût</u> très tard, il continuait de lire.","Imparfait du subjonctif",["Plus-que-parfait de l’indicatif","Imparfait du subjonctif","Passé simple de l’indicatif"],"L’<b>imparfait du subjonctif</b> s’emploie surtout dans les textes littéraires, après <i>bien que</i>, <i>il fallait que</i>… À la 3<sup>e</sup> personne du singulier, il prend un <b>accent circonflexe</b> : <i>qu’il fût</i>, <i>qu’il eût</i>, <i>qu’il chantât</i>."],["À quel temps et à quel mode est le verbe souligné ?<br>Qu’ils <u>sortent</u> d’ici immédiatement !","Présent du subjonctif",["Présent de l’impératif","Présent de l’indicatif","Présent du subjonctif"],"L’impératif n’existe qu’à trois personnes (<i>sors</i>, <i>sortons</i>, <i>sortez</i>). Pour donner un ordre à la 3<sup>e</sup> personne, on emploie <i>que</i> + <b>subjonctif</b>."]],"rtm:imperatif":[["À quel temps et à quel mode est le verbe souligné ?<br><u>Range</u> ta chambre tout de suite !","Présent de l’impératif",["Présent de l’indicatif","Présent de l’impératif","Présent du subjonctif"],"L’<b>impératif</b> s’emploie <b>sans pronom sujet</b>. Il donne un ordre, un conseil. Aux verbes en <i>-er</i>, la 2<sup>e</sup> personne du singulier n’a pas de <i>s</i> : <i>range</i>, <i>mange</i>."],["À quel temps et à quel mode est le verbe souligné ?<br><u>Soyez</u> prudents sur la route !","Présent de l’impératif",["Présent du subjonctif","Présent de l’impératif","Présent de l’indicatif"],"<i>Soyez</i> ressemble au subjonctif (<i>que vous soyez</i>), mais il n’y a ni <i>que</i> ni pronom sujet : c’est l’<b>impératif</b> d’<i>être</i> (<i>sois</i>, <i>soyons</i>, <i>soyez</i>)."]],"rtm:participe":[["À quel mode est le verbe souligné ?<br>Elle traverse la rue <u>en courant</u>.","Participe (gérondif)",["Infinitif","Indicatif","Participe (gérondif)"],"Le <b>gérondif</b> (<i>en</i> + participe présent en <i>-ant</i>) est un emploi du <b>participe présent</b>. Il est invariable et indique souvent la manière ou le moment."],["À quel temps et à quel mode est le verbe souligné ?<br><u>Courant</u> vers la porte, il trébucha.","Participe présent",["Participe présent","Infinitif présent","Présent de l’indicatif"],"Le <b>participe présent</b> se termine toujours par <i>-ant</i> et ne varie pas. Le participe est un mode non personnel : il n’a pas de sujet conjugué."]],"rtm:infinitif":[["À quel temps et à quel mode est le verbe souligné ?<br>Mon frère veut <u>partir</u> en vacances.","Infinitif présent",["Présent de l’indicatif","Participe présent","Infinitif présent"],"L’<b>infinitif</b> est la forme du verbe qu’on trouve dans le dictionnaire. Après un verbe comme <i>vouloir</i>, <i>pouvoir</i>, <i>aller</i>, le second verbe est à l’infinitif."]],"rtm:present":[["À quel temps et à quel mode est le verbe souligné ?<br>Tu <u>finis</u> toujours le dernier à la cantine.","Présent de l’indicatif",["Passé simple de l’indicatif","Futur simple de l’indicatif","Présent de l’indicatif"],"Piège : <i>tu finis</i> a la même forme au présent et au passé simple. <i>Toujours</i> et le dialogue (<i>tu</i>) indiquent une habitude actuelle : c’est le <b>présent</b>."]],"rtm:modes":[["Selon la grammaire officielle, le conditionnel est…<br>je chanter<b>ai</b> → je chanter<b>ais</b>","un temps de l’indicatif",["un temps de l’indicatif","un mode à part","un temps du subjonctif"],"Le conditionnel est au futur ce que l’imparfait est au passé simple : c’est un <b>temps de l’indicatif</b>. Les trois modes personnels sont l’<b>indicatif</b>, le <b>subjonctif</b> et l’<b>impératif</b>."],["À quel mode est le verbe souligné ?<br>Je souhaite qu’elle <u>réussisse</u> son examen.","Subjonctif",["Impératif","Indicatif","Subjonctif"],"Le <b>subjonctif</b> présente une action <b>envisagée</b> : souhait, volonté, doute, crainte. Ici, la réussite n’est qu’un souhait."],["À quel mode est le verbe souligné ?<br>Je sais qu’elle <u>réussit</u> toujours ses examens.","Indicatif",["Subjonctif","Indicatif","Impératif"],"Après <i>je sais que</i>, <i>je pense que</i>, <i>je suis sûr que</i>, l’action est présentée comme <b>réelle</b> : on emploie l’<b>indicatif</b>."]],"vag:natures":[["Quel mot de grammaire correspond à cette définition ?<br>Un mot qui désigne un être, une chose ou une idée, souvent précédé d’un déterminant.","un nom",["un verbe","un adverbe","un nom"],"On reconnait un <b>nom</b> parce qu’on peut placer un <b>déterminant</b> devant (<i>le</i>, <i>un</i>, <i>ce</i>…). Les noms propres prennent une majuscule."],["Quel mot de grammaire correspond à cette définition ?<br>Un mot qui se conjugue : il change selon la personne et le temps.","un verbe",["un adjectif","un nom","un verbe"],"Pour reconnaitre un <b>verbe</b> conjugué, on peut <b>changer le temps</b> de la phrase ou l’encadrer par <i>ne… pas</i>."],["Quel mot de grammaire correspond à cette définition ?<br>Un petit mot placé devant le nom, qui indique son genre et son nombre.","un déterminant",["un pronom","un déterminant","une préposition"],"Le <b>déterminant</b> introduit le nom. Il y en a plusieurs sortes : articles (<i>le</i>, <i>un</i>), possessifs (<i>mon</i>), démonstratifs (<i>ce</i>)…"],["Quel mot de grammaire correspond à cette définition ?<br>Un mot qui précise le nom et s’accorde avec lui en genre et en nombre.","un adjectif",["un déterminant","un adjectif","un adverbe"],"L’<b>adjectif</b> s’accorde avec le nom. Pour le vérifier, on peut ajouter <i>très</i> devant (<i>très blanche</i>) ou le <b>supprimer</b> s’il est épithète."],["Quel mot de grammaire correspond à cette définition ?<br>Un mot qui remplace souvent un nom ou un groupe nominal pour éviter une répétition.","un pronom",["un déterminant","un pronom","un nom"],"Le <b>pronom</b> peut reprendre un nom déjà cité (<i>il</i>, <i>le</i>, <i>lui</i>…) ou désigner celui qui parle (<i>je</i>, <i>nous</i>)."],["Quel mot de grammaire correspond à cette définition ?<br>Un mot invariable qui modifie le sens d’un verbe, d’un adjectif ou d’un autre de ces mots.","un adverbe",["une préposition","un adjectif","un adverbe"],"L’<b>adverbe</b> ne s’accorde jamais. Beaucoup se terminent par <i>-ment</i> : <i>lentement</i>, <i>doucement</i>."],["Quel mot de grammaire correspond à cette définition ?<br>Un mot invariable qui introduit un complément : à, de, pour, sans, avec, dans…","une préposition",["une préposition","une conjonction de coordination","un déterminant"],"La <b>préposition</b> relie un mot à son complément. Elle est invariable et souvent courte."],["Quel mot de grammaire correspond à cette définition ?<br>Un mot invariable qui relie deux mots ou deux propositions de même fonction : mais, ou, et, or, ni, car.","une conjonction de coordination",["une préposition","une conjonction de subordination","une conjonction de coordination"],"Les <b>conjonctions de coordination</b> sont six : <i>mais, ou, et, or, ni, car</i>. Elles relient des éléments de même niveau."],["Quel mot de grammaire correspond à cette définition ?<br>Un mot invariable qui introduit une proposition subordonnée : que, quand, si, parce que, lorsque…","une conjonction de subordination",["un pronom relatif","une conjonction de subordination","une conjonction de coordination"],"La <b>conjonction de subordination</b> rattache une proposition subordonnée à la proposition principale. Ne pas la confondre avec le <b>pronom relatif</b>, qui reprend un nom."]],"vag:fonctions":[["Quel mot de grammaire correspond à cette définition ?<br>Le mot ou le groupe de mots qui commande l’accord du verbe.","le sujet",["le complément d’objet direct","le sujet","l’attribut du sujet"],"Le <b>sujet</b> donne au verbe sa personne et son nombre. On le repère en l’encadrant par <i>c’est… qui</i>."],["Quel mot de grammaire correspond à cette définition ?<br>Le complément du verbe construit sans préposition, qu’on peut remplacer par le, la, les.","le complément d’objet direct (COD)",["le complément d’objet indirect (COI)","le complément d’objet direct (COD)","le complément circonstanciel"],"Le <b>COD</b> est relié directement au verbe. Il n’est en général ni supprimable ni déplaçable, et se remplace par <i>le</i>, <i>la</i>, <i>les</i>, <i>en</i>."],["Quel mot de grammaire correspond à cette définition ?<br>Le complément du verbe introduit par une préposition (à, de…), qu’on peut remplacer par lui, leur, en, y.","le complément d’objet indirect (COI)",["le complément du nom","le complément d’objet indirect (COI)","le complément d’objet direct (COD)"],"Le <b>COI</b> est relié au verbe par une <b>préposition</b>. Comme le COD, il n’est en général ni supprimable ni déplaçable."],["Quel mot de grammaire correspond à cette définition ?<br>Le mot ou groupe relié au sujet par un verbe comme être, paraitre, sembler, devenir, rester.","l’attribut du sujet",["le COD","l’attribut du sujet","l’épithète"],"L’<b>attribut du sujet</b> donne une caractéristique du sujet par l’intermédiaire d’un verbe attributif. Adjectif attribut : il s’accorde avec le sujet."],["Quel mot de grammaire correspond à cette définition ?<br>Un complément qu’on peut souvent supprimer ou déplacer, et qui indique le lieu, le temps, la manière, la cause…","le complément circonstanciel",["le sujet","le complément circonstanciel","le complément d’objet direct"],"Le <b>complément circonstanciel</b> est un complément de <b>phrase</b> : on peut le <b>déplacer</b> et souvent le <b>supprimer</b>."],["Quel mot de grammaire correspond à cette définition ?<br>La fonction d’un adjectif placé directement à côté du nom, sans verbe.","épithète",["complément du nom","épithète","attribut du sujet"],"L’adjectif <b>épithète</b> est dans le groupe nominal ; on peut le <b>supprimer</b>. Avec un verbe comme <i>être</i> entre les deux, il serait attribut."],["Quel mot de grammaire correspond à cette définition ?<br>Un groupe de mots, souvent introduit par une préposition, qui précise un nom.","le complément du nom",["le complément d’objet indirect","l’épithète","le complément du nom"],"Le <b>complément du nom</b> fait partie du groupe nominal et précise le nom noyau. On peut le supprimer."]],"vag:notions":[["Quel mot de grammaire correspond à cette définition ?<br>Un groupe de mots organisé autour d’un nom, qui en est le noyau.","un groupe nominal",["une proposition","un groupe nominal","un groupe verbal"],"Le <b>groupe nominal</b> minimal = déterminant + nom. On peut l’<b>enrichir</b> par des expansions : adjectif épithète, complément du nom, proposition relative."],["Quel mot de grammaire correspond à cette définition ?<br>Un ensemble de mots organisé autour d’un verbe conjugué.","une proposition",["une phrase non verbale","une proposition","un groupe nominal"],"Il y a autant de <b>propositions</b> que de <b>verbes conjugués</b>. Pour les compter, on cherche d’abord les verbes conjugués."],["Quel mot de grammaire correspond à cette définition ?<br>Une phrase qui contient plusieurs verbes conjugués, donc plusieurs propositions.","une phrase complexe",["une phrase non verbale","une phrase complexe","une phrase simple"],"La <b>phrase simple</b> a un seul verbe conjugué ; la <b>phrase complexe</b> en a plusieurs, reliés par juxtaposition, coordination ou subordination."],["Quel mot de grammaire correspond à cette définition ?<br>Le nom ou le groupe nominal que reprend un pronom.","l’antécédent",["le complément du nom","le sujet","l’antécédent"],"L’<b>antécédent</b> est placé avant le pronom (<i>ante</i> = « avant » en latin). Il permet de savoir de qui ou de quoi on parle."],["Quel mot de grammaire correspond à cette définition ?<br>La partie finale d’un verbe conjugué, qui change selon la personne et le temps.","la terminaison",["le radical","l’auxiliaire","la terminaison"],"Le verbe conjugué = <b>radical</b> (qui porte le sens) + <b>terminaison</b> (on dit aussi <i>désinence</i>), qui indique la personne, le temps et le mode."]],"vag:manipulations":[["Quelle manipulation a-t-on faite ?<br><i>Le chat de Léa dort.</i> → <i><b>Il</b> dort.</i>","Remplacement",["Remplacement","Déplacement","Suppression"],"On a <b>remplacé</b> le groupe sujet par un pronom (<i>il</i>). Le remplacement par un pronom permet de délimiter un groupe et de trouver sa fonction."],["Quelle manipulation a-t-on faite ?<br><i><b>Le soir</b>, je lis.</i> → <i>Je lis <b>le soir</b>.</i>","Déplacement",["Déplacement","Remplacement","Encadrement"],"On a <b>déplacé</b> <i>le soir</i>. Un groupe qu’on peut déplacer est souvent un <b>complément circonstanciel</b>."],["Quelle manipulation a-t-on faite ?<br><i>Je mange une pomme <b>rouge</b>.</i> → <i>Je mange une pomme.</i>","Suppression",["Remplacement","Déplacement","Suppression"],"On a <b>supprimé</b> l’adjectif. S’il peut être supprimé, l’adjectif est <b>épithète</b> ; un COD ou un attribut, eux, ne se suppriment pas en général."],["Quelle manipulation a-t-on faite ?<br><i>Paul court.</i> → <i><b>C’est</b> Paul <b>qui</b> court.</i>","Encadrement",["Ajout","Encadrement","Déplacement"],"L’<b>encadrement</b> par <i>c’est… qui</i> permet de repérer le <b>sujet</b> du verbe. Avec <i>c’est… que</i>, on repère les compléments."],["Quelle manipulation a-t-on faite ?<br><i>Il chante.</i> → <i>Il <b>ne</b> chante <b>pas</b>.</i>","Encadrement",["Suppression","Ajout","Encadrement"],"L’<b>encadrement</b> par <i>ne… pas</i> permet de repérer le <b>verbe conjugué</b> : la négation se place autour de lui."],["Quelle manipulation a-t-on faite ?<br><i>Il chante.</i> → <i>Hier, il <b>chantait</b>.</i>","Changement de temps",["Remplacement","Changement de nombre","Changement de temps"],"Le <b>changement de temps</b> permet de repérer le <b>verbe</b> : c’est le seul mot qui varie quand on passe au passé ou au futur."],["Quelle manipulation a-t-on faite ?<br><i>une belle fleur</i> → <i>une <b>très</b> belle fleur</i>","Ajout",["Encadrement","Ajout","Remplacement"],"L’<b>ajout</b> de <i>très</i> permet de vérifier qu’un mot est un <b>adjectif</b> (ou un adverbe). On ne peut pas dire <i>très fleur</i>."],["Quelle manipulation a-t-on faite ?<br><i>Le chien de mon voisin aboie.</i> → <i>Les <b>chiens</b> de mon voisin <b>aboient</b>.</i>","Changement de nombre",["Remplacement","Changement de temps","Changement de nombre"],"Le <b>changement de nombre</b> permet de voir quel mot commande l’accord du verbe : c’est le noyau du sujet (<i>chien</i>), pas <i>voisin</i>."]],"vag:manipulations fonctions":[["Quelle fonction cette manipulation fait-elle apparaitre ?<br><i>Je regarde <b>le film</b>.</i> → <i>Je <b>le</b> regarde.</i>","COD",["COD","Sujet","COI"],"Un groupe qu’on remplace par <i>le</i>, <i>la</i>, <i>les</i> (ou <i>en</i>), placé devant le verbe, est <b>COD</b>."],["Quelle fonction cette manipulation fait-elle apparaitre ?<br><i>Il parle <b>à sa sœur</b>.</i> → <i>Il <b>lui</b> parle.</i>","COI",["COD","COI","Complément circonstanciel"],"Un groupe introduit par <i>à</i> qu’on remplace par <i>lui</i> ou <i>leur</i> est <b>COI</b>. Un complément de lieu (<i>à Paris</i>) se remplacerait par <i>y</i>."]],"phr:type":[["Quel est le type de cette phrase ?<br>Combien coute ce livre ?","Interrogative",["Déclarative","Impérative","Interrogative"],"Mot interrogatif « combien », sujet inversé et point d’interrogation."],["Quel est le type de cette phrase ?<br>J’aime cuisiner pour ma famille.","Déclarative",["Déclarative","Impérative","Interrogative"],"Elle donne une information et se termine par un point."],["Quel est le type de cette phrase ?<br>Ne dis plus rien !","Impérative",["Déclarative","Impérative","Interrogative"],"Verbe « dire » à l’impératif, sans sujet exprimé. On dit aussi « phrase injonctive »."],["Quel est le type de cette phrase ?<br>Quelle robe vas-tu porter ce soir ?","Interrogative",["Déclarative","Impérative","Interrogative"],"Déterminant interrogatif « quelle » et sujet « tu » inversé."],["Quel est le type de cette phrase ?<br>Elle ne viendra que si on l’appelle.","Déclarative",["Déclarative","Impérative","Interrogative"],"« ne… que » veut dire « seulement » : la phrase affirme une information."],["Quel est le type de cette phrase ?<br>Marchons rapidement.","Impérative",["Déclarative","Impérative","Interrogative"],"Impératif présent (1<sup>re</sup> personne du pluriel) : c’est un ordre, même sans point d’exclamation."],["Quel est le type de cette phrase ?<br>Qu’as-tu appris aujourd’hui ?","Interrogative",["Déclarative","Impérative","Interrogative"],"Pronom interrogatif « que » (qu’) et sujet « tu » inversé."],["Quel est le type de cette phrase ?<br>Vous pouvez emprunter la voiture rouge.","Déclarative",["Déclarative","Impérative","Interrogative"],"Elle donne une permission sous forme d’affirmation : verbe à l’indicatif et point final."],["Quel est le type de cette phrase ?<br>Soyez à l’heure !","Impérative",["Déclarative","Impérative","Interrogative"],"Verbe « être » à l’impératif présent."],["Quel est le type de cette phrase ?<br>Que personne ne sorte !","Impérative",["Déclarative","Impérative","Interrogative"],"« que » + subjonctif peut aussi exprimer un ordre (comme « Qu’il sorte. »)."]],"phr:forme":[["À quelle(s) forme(s) est cette phrase ?<br>Quel film magnifique !","Forme exclamative",["Forme exclamative","Formes négative et exclamative","Phrase de base"],"Déterminant exclamatif « quel » et point d’exclamation (phrase sans verbe)."],["À quelle(s) forme(s) est cette phrase ?<br>Nous ne viendrons pas demain soir.","Forme négative",["Forme emphatique","Forme négative","Formes négative et exclamative"],"La négation est en deux mots : « ne… pas »."],["À quelle(s) forme(s) est cette phrase ?<br>Ce concert est joué par un orchestre.","Forme passive",["Forme négative","Forme passive","Formes négative et exclamative"],"Le sujet « ce concert » subit l’action ; complément d’agent « par un orchestre ». À l’actif : « Un orchestre joue ce concert. »"],["À quelle(s) forme(s) est cette phrase ?<br>Il neige dehors.","Forme impersonnelle",["Forme emphatique","Forme exclamative","Forme impersonnelle"],"« il » ne représente personne : « neiger » est un verbe impersonnel."],["À quelle(s) forme(s) est cette phrase ?<br>Je suis heureux !","Forme exclamative",["Forme emphatique","Forme exclamative","Formes négative et exclamative"],"Le point d’exclamation exprime une émotion."],["À quelle(s) forme(s) est cette phrase ?<br>Ne nous précipitons pas !","Formes négative et exclamative",["Forme exclamative","Forme impersonnelle","Formes négative et exclamative"],"« ne… pas » + point d’exclamation : les formes peuvent se cumuler."],["À quelle(s) forme(s) est cette phrase ?<br>J’ai été surprise par ce spectacle.","Forme passive",["Forme exclamative","Forme négative","Forme passive"],"« ai été surprise » : passé composé passif ; complément d’agent « par ce spectacle ». À l’actif : « Ce spectacle m’a surprise. »"],["À quelle(s) forme(s) est cette phrase ?<br>Il sera nécessaire de vous présenter.","Forme impersonnelle",["Forme emphatique","Forme impersonnelle","Formes négative et exclamative"],"« il » ne remplace rien : tournure impersonnelle « il est nécessaire de… »."],["À quelle(s) forme(s) est cette phrase ?<br>Il pleut depuis des jours…","Forme impersonnelle",["Forme impersonnelle","Forme négative","Formes négative et exclamative"],"« pleuvoir » est un verbe impersonnel : il ne se conjugue qu’avec « il »."],["À quelle(s) forme(s) est cette phrase ?<br>Le facteur distribue le courrier.","Phrase de base",["Forme exclamative","Forme passive","Phrase de base"],"Ni négative, ni passive, ni exclamative, ni impersonnelle, ni emphatique. On ne parle pas de « forme affirmative » ni de « forme active »."],["À quelle(s) forme(s) est cette phrase ?<br>C’est mon frère qui a préparé le dessert.","Forme emphatique",["Forme emphatique","Forme exclamative","Formes négative et exclamative"],"Le sujet « mon frère » est mis en relief. Phrase de base : « Mon frère a préparé le dessert. »"],["À quelle(s) forme(s) est cette phrase ?<br>Ce film, je l’ai vu trois fois.","Forme emphatique",["Forme emphatique","Forme impersonnelle","Formes négative et exclamative"],"Le COD « ce film » est placé en tête, détaché par une virgule, puis repris par « l’ ». Phrase de base : « J’ai vu ce film trois fois. »"],["À quelle(s) forme(s) est cette phrase ?<br>Ce que je préfère, c’est la lecture.","Forme emphatique",["Forme emphatique","Forme exclamative","Forme négative"],"Le COD « la lecture » est mis en relief par « ce que…, c’est ». Phrase de base : « Je préfère la lecture. »"]],"phr:simple-complexe":[["Phrase simple ou phrase complexe ?<br>Je n’y crois plus.","Phrase simple",["Phrase complexe","Phrase simple"],"Un seul verbe conjugué = une seule proposition."],["Phrase simple ou phrase complexe ?<br>Elle fait de la pâtisserie.","Phrase simple",["Phrase complexe","Phrase simple"],"Un seul verbe conjugué = une seule proposition."],["Phrase simple ou phrase complexe ?<br>J’épluche les pommes que nous avons ramassées hier.","Phrase complexe",["Phrase complexe","Phrase simple"],"Une proposition subordonnée relative, introduite par « que »."],["Phrase simple ou phrase complexe ?<br>Le son de la pluie résonne.","Phrase simple",["Phrase complexe","Phrase simple"],"« pluie » est un nom, pas un verbe !"],["Phrase simple ou phrase complexe ?<br>Les feuilles tombent des arbres et la tempête fait rage.","Phrase complexe",["Phrase complexe","Phrase simple"],"Deux propositions coordonnées par « et »."],["Phrase simple ou phrase complexe ?<br>Il découvre la ville où elle a grandi.","Phrase complexe",["Phrase complexe","Phrase simple"],"Une proposition subordonnée relative, introduite par « où »."],["Phrase simple ou phrase complexe ?<br>Ils regardent un film à la télé.","Phrase simple",["Phrase complexe","Phrase simple"],"Un seul verbe conjugué = une seule proposition."],["Phrase simple ou phrase complexe ?<br>Les vacances se terminent, nous devons retourner à l’école.","Phrase complexe",["Phrase complexe","Phrase simple"],"Deux propositions juxtaposées. « retourner » est à l’infinitif : il ne compte pas."],["Phrase simple ou phrase complexe ?<br>Nous aimerions que tu sois plus aimable.","Phrase complexe",["Phrase complexe","Phrase simple"],"Une proposition subordonnée conjonctive complétive, introduite par « que »."]],"phr:liaison":[["Juxtaposition, coordination ou subordination ?<br>La musique résonne, les festivaliers se déchainent.","Juxtaposition",["Coordination","Juxtaposition","Subordination"],"Deux propositions indépendantes, sans mot de liaison."],["Juxtaposition, coordination ou subordination ?<br>L’hiver arrive et la température diminue.","Coordination",["Coordination","Juxtaposition","Subordination"],"Mais, ou, et, or, ni, car. Attention : « donc » est un adverbe, pas une conjonction."],["Juxtaposition, coordination ou subordination ?<br>Je monte la table que je viens d’acheter.","Subordination",["Coordination","Juxtaposition","Subordination"],"« que je viens d’acheter » complète le nom « table » : elle dépend de la proposition principale."],["Juxtaposition, coordination ou subordination ?<br>La salle est plongée dans le noir, le film peut débuter.","Juxtaposition",["Coordination","Juxtaposition","Subordination"],"Deux propositions indépendantes, sans mot de liaison."],["Juxtaposition, coordination ou subordination ?<br>Je cuisine et je prépare la table.","Coordination",["Coordination","Juxtaposition","Subordination"],"Deux propositions indépendantes reliées par « et »."],["Juxtaposition, coordination ou subordination ?<br>Il s’agit de l’exposition dont tu m’as parlé.","Subordination",["Coordination","Juxtaposition","Subordination"],"« dont » reprend « l’exposition » : la proposition dépend de la principale."],["Juxtaposition, coordination ou subordination ?<br>Je dessine, esquisse des portraits, forme des visages…","Juxtaposition",["Coordination","Juxtaposition","Subordination"],"Trois propositions : le sujet « je » n’est écrit qu’une fois."],["Juxtaposition, coordination ou subordination ?<br>J’ai adoré ce livre mais j’ai préféré le premier tome.","Coordination",["Coordination","Juxtaposition","Subordination"],"Deux propositions indépendantes reliées par « mais »."],["Juxtaposition, coordination ou subordination ?<br>Je pense que tu devrais prendre ton temps.","Subordination",["Coordination","Juxtaposition","Subordination"],"« que tu devrais prendre ton temps » est COD de « pense »."]],"phr:subordonnee":[["Proposition subordonnée relative ou conjonctive complétive ?<br>Je suis l’itinéraire dont tu m’as parlé.","Relative",["Complétive","Relative"],"« dont » est un pronom relatif : il reprend le nom « itinéraire » (antécédent)."],["Proposition subordonnée relative ou conjonctive complétive ?<br>Nous écoutons la musique que tu as produite.","Relative",["Complétive","Relative"],"« que » reprend « la musique » : pronom relatif, COD de « as produite » (d’où l’accord)."],["Proposition subordonnée relative ou conjonctive complétive ?<br>Il nous dit qu’il faut prendre le chemin de droite.","Complétive",["Complétive","Relative"],"« que » (qu’) ne reprend aucun nom : c’est une conjonction. La subordonnée est COD de « dit »."],["Proposition subordonnée relative ou conjonctive complétive ?<br>Il s’agit de la ville où se déroule chaque année un festival.","Relative",["Complétive","Relative"],"« où » est un pronom relatif : il reprend « la ville »."],["Proposition subordonnée relative ou conjonctive complétive ?<br>Nous t’expliquons que tu ne dois pas sortir trop tard.","Complétive",["Complétive","Relative"],"Conjonction « que » ; la subordonnée est COD de « expliquons »."],["Proposition subordonnée relative ou conjonctive complétive ?<br>Ils espèrent que tout s’est bien passé.","Complétive",["Complétive","Relative"],"Conjonction « que » ; la subordonnée est COD de « espèrent »."],["Proposition subordonnée relative ou conjonctive complétive ?<br>J’appelle le taxi qui doit m’emmener à l’aéroport.","Relative",["Complétive","Relative"],"« qui » reprend « le taxi » : pronom relatif, sujet de « doit »."],["Proposition subordonnée relative ou conjonctive complétive ?<br>Elle pense qu’elle devrait partir à l’étranger quelque temps.","Complétive",["Complétive","Relative"],"Conjonction « que » ; la subordonnée est COD de « pense »."],["Proposition subordonnée relative ou conjonctive complétive ?<br>Imaginons qu’elle ne vienne pas…","Complétive",["Complétive","Relative"],"Conjonction « que » ; la subordonnée est COD de « imaginons »."]],"nl:familier":[["À quel niveau de langue appartient cette phrase ?<br>J’en ai marre…","familier",["courant","familier","soutenu"],"« en avoir marre »"],["À quel niveau de langue appartient cette phrase ?<br>Sa copine est vachement sympa !","familier",["courant","familier","soutenu"],"« copine », « vachement », « sympa » (mot abrégé)"],["À quel niveau de langue appartient cette phrase ?<br>Je crève de faim !","familier",["courant","familier","soutenu"],"« crever de faim »"],["À quel niveau de langue appartient cette phrase ?<br>Ça craint…","familier",["courant","familier","soutenu"],"« ça » (= cela), « craindre » au sens de « être mauvais »"],["À quel niveau de langue appartient cette phrase ?<br>J’ai vraiment pas de veine…","familier",["courant","familier","soutenu"],"« veine » (= chance), négation sans « ne »"],["À quel niveau de langue appartient cette phrase ?<br>Je profite des soldes pour m’acheter des fringues !","familier",["courant","familier","soutenu"],"« fringues » (= vêtements)"],["À quel niveau de langue appartient cette phrase ?<br>Mes godasses sont sales.","familier",["courant","familier","soutenu"],"« godasses » (= chaussures)"],["À quel niveau de langue appartient cette phrase ?<br>Je me suis planqué·e et on m’a pas trouvé·e !","familier",["courant","familier","soutenu"],"« se planquer » (= se cacher), négation sans « ne »"],["À quel niveau de langue appartient cette phrase ?<br>Le bahut est fermé à cause de la grève.","familier",["courant","familier","soutenu"],"« bahut » (= collège, lycée)"],["À quel niveau de langue appartient cette phrase ?<br>Mes parents ont commandé une nouvelle bagnole.","familier",["courant","familier","soutenu"],"« bagnole » (= voiture)"],["À quel niveau de langue appartient cette phrase ?<br>Non, mais quel froussard !","familier",["courant","familier","soutenu"],"« froussard » (= peureux)"],["À quel niveau de langue appartient cette phrase ?<br>T’as du fric pour payer le resto ?","familier",["courant","familier","soutenu"],"« t’as », « fric » (= argent), « resto » (mot abrégé)"],["À quel niveau de langue appartient cette phrase ?<br>Tu as le swag !","familier",["courant","familier","soutenu"],"« swag » (mot anglais à la mode)"],["À quel niveau de langue appartient cette phrase ?<br>Il flippe carrément !","familier",["courant","familier","soutenu"],"« flipper » (= avoir peur), « carrément »"],["À quel niveau de langue appartient cette phrase ?<br>C’est chouette comme activité !","familier",["courant","familier","soutenu"],"« chouette » (= bien, agréable)"],["À quel niveau de langue appartient cette phrase ?<br>Mais grouille-toi !","familier",["courant","familier","soutenu"],"« se grouiller » (= se dépêcher)"],["À quel niveau de langue appartient cette phrase ?<br>Je pige rien !","familier",["courant","familier","soutenu"],"« piger » (= comprendre), négation sans « ne »"],["À quel niveau de langue appartient cette phrase ?<br>Elle a été virée. Elle doit chercher un nouveau boulot !","familier",["courant","familier","soutenu"],"« virer » (= renvoyer), « boulot » (= travail)"],["À quel niveau de langue appartient cette phrase ?<br>T’aurais pas une clope ?","familier",["courant","familier","soutenu"],"« t’aurais », « clope » (= cigarette), négation sans « ne »"],["À quel niveau de langue appartient cette phrase ?<br>Je kiffe trop le cours de français !","familier",["courant","familier","soutenu"],"« kiffer » (= aimer), « trop » (= beaucoup)"],["À quel niveau de langue appartient cette phrase ?<br>Ce pantalon est vraiment trop moche sur moi !","familier",["courant","familier","soutenu"],"« moche » (= laid), « trop » (= très)"],["À quel niveau de langue appartient cette phrase ?<br>On m’a piqué mon téléphone !","familier",["courant","familier","soutenu"],"« piquer » (= voler)"],["À quel niveau de langue appartient cette phrase ?<br>J’ai prévu de glander toute la journée !","familier",["courant","familier","soutenu"],"« glander » (= ne rien faire)"],["À quel niveau de langue appartient cette phrase ?<br>C’est chiant !","familier",["courant","familier","soutenu"],"« chiant » : très familier, presque vulgaire"],["À quel niveau de langue appartient cette phrase ?<br>Arrête de gueuler !","familier",["courant","familier","soutenu"],"« gueuler » (= crier)"],["À quel niveau de langue appartient cette phrase ?<br>J’ai trop la dalle !","familier",["courant","familier","soutenu"],"« avoir la dalle » (= avoir faim), « trop » (= très)"],["À quel niveau de langue appartient cette phrase ?<br>On ne bosse pas le week-end, c’est cool !","familier",["courant","familier","soutenu"],"« bosser » (= travailler), « cool » (mot anglais)"],["À quel niveau de langue appartient cette phrase ?<br>J’ai pas un rond !","familier",["courant","familier","soutenu"],"« pas un rond » (= pas d’argent), négation sans « ne »"],["À quel niveau de langue appartient cette phrase ?<br>Tire-toi de là !","familier",["courant","familier","soutenu"],"« se tirer » (= partir)"],["À quel niveau de langue appartient cette phrase ?<br>J’ai loupé mon examen !","familier",["courant","familier","soutenu"],"« louper » (= rater)"],["À quel niveau de langue appartient cette phrase ?<br>Il a pioncé toute la journée…","familier",["courant","familier","soutenu"],"« pioncer » (= dormir)"],["À quel niveau de langue appartient cette phrase ?<br>Ce truc est dingue !","familier",["courant","familier","soutenu"],"« truc » (mot vague), « dingue » (= fou, incroyable)"]],"nl:courant":[["À quel niveau de langue appartient cette phrase ?<br>Je suis très déçu·e de ce que tu as fait.","courant",["courant","familier","soutenu"],"Phrase correcte, mots de tous les jours."],["À quel niveau de langue appartient cette phrase ?<br>Il est tombé de sa chaise.","courant",["courant","familier","soutenu"],"« choir » (= tomber) : verbe ancien, soutenu."],["À quel niveau de langue appartient cette phrase ?<br>En voyant la police, le bandit s’est caché.","courant",["courant","familier","soutenu"],"« flics » (= policiers) et « se planquer » sont familiers."],["À quel niveau de langue appartient cette phrase ?<br>Est-ce que votre mari vous manque ?","courant",["courant","familier","soutenu"],"Question : « est-ce que » = courant ; inversion du sujet = soutenu ; intonation seule = familier."],["À quel niveau de langue appartient cette phrase ?<br>C’est trop tard, je suis fatigué·e.","courant",["courant","familier","soutenu"],"« las, lasse » (= fatigué·e) : soutenu."],["À quel niveau de langue appartient cette phrase ?<br>Le docteur m’a examinée.","courant",["courant","familier","soutenu"],"« praticien », « ausculter » : vocabulaire recherché."],["À quel niveau de langue appartient cette phrase ?<br>La maison est abandonnée.","courant",["courant","familier","soutenu"],"« demeure » (= maison) : soutenu."],["À quel niveau de langue appartient cette phrase ?<br>Au revoir !","courant",["courant","familier","soutenu"],"« À plus » : abrégé, familier."],["À quel niveau de langue appartient cette phrase ?<br>Quand est-ce que tu viens ?","courant",["courant","familier","soutenu"],"Question : « est-ce que » = courant ; inversion du sujet = soutenu ; intonation seule = familier."],["À quel niveau de langue appartient cette phrase ?<br>Qu’est-ce que vous faites ?","courant",["courant","familier","soutenu"],"« quoi » en fin de question : familier."],["À quel niveau de langue appartient cette phrase ?<br>À quelle heure est-ce que nous commençons demain ?","courant",["courant","familier","soutenu"],"Question : « est-ce que » = courant ; inversion du sujet = soutenu ; intonation seule = familier."],["À quel niveau de langue appartient cette phrase ?<br>Il a acheté une nouvelle voiture.","courant",["courant","familier","soutenu"],"« faire l’acquisition de » (= acheter) : soutenu ; « bagnole » : familier."],["À quel niveau de langue appartient cette phrase ?<br>Nous devrions manger.","courant",["courant","familier","soutenu"],"« se restaurer » : soutenu ; « casser la croute » : familier."],["À quel niveau de langue appartient cette phrase ?<br>Ces enfants sont fatigants, ils n’arrêtent pas de se disputer.","courant",["courant","familier","soutenu"],"« se quereller » : soutenu ; « gosses », « crevants » : familier."],["À quel niveau de langue appartient cette phrase ?<br>J’ai cassé la voiture de mon frère.","courant",["courant","familier","soutenu"],"« bousiller », « bagnole », « frangin » : familier."],["À quel niveau de langue appartient cette phrase ?<br>Où est-ce que vous êtes ?","courant",["courant","familier","soutenu"],"Question : « est-ce que » = courant ; inversion du sujet = soutenu ; intonation seule = familier."]],"nl:soutenu":[["À quel niveau de langue appartient cette phrase ?<br>Il réside dans une demeure cossue.","soutenu",["courant","familier","soutenu"],"« résider » (= habiter), « demeure » (= maison), « cossu » (= riche)"],["À quel niveau de langue appartient cette phrase ?<br>Je crains de ne pas avoir compris.","soutenu",["courant","familier","soutenu"],"« je crains de » : tournure polie, soutenue"],["À quel niveau de langue appartient cette phrase ?<br>Ce ne sont que broutilles et billevesées.","soutenu",["courant","familier","soutenu"],"« broutilles » (= choses sans importance), « billevesées » (= idées creuses)"],["À quel niveau de langue appartient cette phrase ?<br>Je vous prie de bien vouloir m’excuser, j’ai subi un contretemps fâcheux.","soutenu",["courant","familier","soutenu"],"« je vous prie de bien vouloir », « contretemps fâcheux »"],["À quel niveau de langue appartient cette phrase ?<br>Tu risques de choir.","soutenu",["courant","familier","soutenu"],"« choir » (= tomber)"],["À quel niveau de langue appartient cette phrase ?<br>Se restaurer était son obsession.","soutenu",["courant","familier","soutenu"],"« se restaurer » (= manger)"],["À quel niveau de langue appartient cette phrase ?<br>Il a extorqué des sommes considérables.","soutenu",["courant","familier","soutenu"],"« extorquer » (= obtenir par la force), « considérables »"],["À quel niveau de langue appartient cette phrase ?<br>Portez discrètement votre regard vers cet homme, là-bas.","soutenu",["courant","familier","soutenu"],"« porter son regard vers » (= regarder)"],["À quel niveau de langue appartient cette phrase ?<br>Il est bien las.","soutenu",["courant","familier","soutenu"],"« las » (= fatigué), « bien » (= très)"],["À quel niveau de langue appartient cette phrase ?<br>J’exerce une activité professionnelle exigeante.","soutenu",["courant","familier","soutenu"],"« exercer une activité professionnelle » (= travailler)"],["À quel niveau de langue appartient cette phrase ?<br>Cet individu ne saisit jamais quoi que ce soit, c’est sidérant.","soutenu",["courant","familier","soutenu"],"« individu », « saisir » (= comprendre), « sidérant » (= stupéfiant)"],["À quel niveau de langue appartient cette phrase ?<br>Pourriez-vous m’indiquer où se trouve la gare, je vous prie ?","soutenu",["courant","familier","soutenu"],"conditionnel de politesse, inversion du sujet, « je vous prie »"],["À quel niveau de langue appartient cette phrase ?<br>Il sied de garder le silence en ces lieux.","soutenu",["courant","familier","soutenu"],"« il sied » (= il convient), « en ces lieux » (= ici)"],["À quel niveau de langue appartient cette phrase ?<br>Je suis navré·e, mais je ne puis accéder à votre requête.","soutenu",["courant","familier","soutenu"],"« navré », « je ne puis », « requête » (= demande)"],["À quel niveau de langue appartient cette phrase ?<br>Mon père s’est assoupi après le repas.","soutenu",["courant","familier","soutenu"],"« s’assoupir » (= s’endormir doucement)"]],"fig:comparaison":[["Quelle figure de style reconnais-tu ?<br><u>La terre est bleue comme une orange</u> / Jamais une erreur les mots ne mentent pas <span class=\"small muted\">(Paul Éluard, <i>L’amour la poésie</i>, 1929)</span>","Comparaison",["Comparaison","Gradation","Litote"],"<b>Effet :</b> la comparaison inattendue surprend le lecteur et lui fait voir la Terre autrement, ronde et lumineuse comme un fruit. <b>Indice :</b> l’outil « comme »."],["Quelle figure de style reconnais-tu ?<br><u>Le Poète est semblable au prince des nuées</u> / Qui hante la tempête et se rit de l’archer <span class=\"small muted\">(Charles Baudelaire, <i>Les Fleurs du mal</i>, « L’Albatros », 1857)</span>","Comparaison",["Anaphore","Comparaison","Personnification"],"<b>Effet :</b> le poète est rapproché de l’albatros : comme lui, il est grand dans le ciel mais maladroit parmi les hommes. <b>Indice :</b> « semblable à »."],["Quelle figure de style reconnais-tu ?<br>Une Grenouille vit un Bœuf / Qui lui sembla de belle taille. / Elle, qui <u>n’était pas grosse en tout comme un œuf</u> <span class=\"small muted\">(Jean de La Fontaine, <i>Fables</i>, « La Grenouille qui se veut faire aussi grosse que le Bœuf », 1668)</span>","Comparaison",["Comparaison","Litote","Oxymore"],"<b>Effet :</b> la grenouille, comparée à un œuf, parait minuscule face au bœuf : le contraste rend son envie ridicule. <b>Indice :</b> « comme »."],["Quelle figure de style reconnais-tu ?<br>Les pieds dans les glaïeuls, il dort. <u>Souriant comme</u> / <u>Sourirait un enfant malade</u>, il fait un somme <span class=\"small muted\">(Arthur Rimbaud, <i>Le Dormeur du val</i>, 1870)</span>","Comparaison",["Assonance","Comparaison","Hyperbole"],"<b>Effet :</b> le soldat est rapproché d’un enfant malade : l’image est douce mais inquiétante et annonce la fin du poème. <b>Indice :</b> « comme »."]],"fig:metaphore":[["Quelle figure de style reconnais-tu ?<br><u>Ma jeunesse ne fut qu’un ténébreux orage</u>, / Traversé çà et là par de brillants soleils <span class=\"small muted\">(Charles Baudelaire, <i>Les Fleurs du mal</i>, « L’Ennemi », 1857)</span>","Métaphore",["Anaphore","Euphémisme","Métaphore"],"<b>Effet :</b> la jeunesse devient un orage sombre : le poète montre une vie agitée et malheureuse. Pas de « comme » : c’est une métaphore."],["Quelle figure de style reconnais-tu ?<br>L’homme n’est qu’un roseau, le plus faible de la nature ; mais <u>c’est un roseau pensant</u>. <span class=\"small muted\">(Blaise Pascal, <i>Pensées</i>, 1670)</span>","Métaphore",["Anaphore","Métaphore","Personnification"],"<b>Effet :</b> l’homme devient un roseau : fragile comme une plante, mais supérieur grâce à sa pensée."],["Quelle figure de style reconnais-tu ?<br><u>La Nature est un temple</u> où de vivants piliers / Laissent parfois sortir de confuses paroles <span class=\"small muted\">(Charles Baudelaire, <i>Les Fleurs du mal</i>, « Correspondances », 1857)</span>","Métaphore",["Métaphore","Oxymore","Personnification"],"<b>Effet :</b> la nature devient un temple et les arbres des piliers : elle parait sacrée et pleine de mystère."],["Quelle figure de style reconnais-tu ?<br><u>Bergère ô tour Eiffel le troupeau des ponts bêle ce matin</u> <span class=\"small muted\">(Guillaume Apollinaire, <i>Alcools</i>, « Zone », 1913)</span>","Métaphore",["Allitération","Assonance","Métaphore"],"<b>Effet :</b> la tour Eiffel devient une bergère et les ponts des moutons : Paris prend vie dans une image moderne et surprenante."]],"fig:personnification":[["Quelle figure de style reconnais-tu ?<br>C’est un trou de verdure <u>où chante une rivière</u> <span class=\"small muted\">(Arthur Rimbaud, <i>Le Dormeur du val</i>, 1870)</span>","Personnification",["Anaphore","Assonance","Personnification"],"<b>Effet :</b> la rivière « chante » comme une personne : le paysage parait vivant, joyeux et paisible."],["Quelle figure de style reconnais-tu ?<br><u>Ô temps, suspends ton vol !</u> et vous, heures propices, / Suspendez votre cours ! <span class=\"small muted\">(Alphonse de Lamartine, <i>Méditations poétiques</i>, « Le Lac », 1820)</span>","Personnification",["Assonance","Gradation","Personnification"],"<b>Effet :</b> le poète parle au temps comme à une personne et le supplie de s’arrêter : il veut faire durer le bonheur."],["Quelle figure de style reconnais-tu ?<br>l’Espoir, / Vaincu, <u>pleure</u>, et l’Angoisse atroce, despotique, / Sur mon crâne incliné <u>plante son drapeau noir</u> <span class=\"small muted\">(Charles Baudelaire, <i>Les Fleurs du mal</i>, « Spleen », 1857)</span>","Personnification",["Antithèse","Oxymore","Personnification"],"<b>Effet :</b> l’Espoir et l’Angoisse se comportent comme des soldats : l’Angoisse a gagné la bataille, le désespoir du poète est total."],["Quelle figure de style reconnais-tu ?<br><u>Le Chêne un jour dit au Roseau</u> : / « Vous avez bien sujet d’accuser la Nature » <span class=\"small muted\">(Jean de La Fontaine, <i>Fables</i>, « Le Chêne et le Roseau », 1668)</span>","Personnification",["Anaphore","Oxymore","Personnification"],"<b>Effet :</b> l’arbre parle comme un homme : la fable met en scène des défauts humains (ici l’orgueil) pour donner une leçon."]],"fig:hyperbole":[["Quelle figure de style reconnais-tu ?<br>Je vous les envoyai tous deux en même temps ; / <u>Et le combat cessa faute de combattants.</u> <span class=\"small muted\">(Pierre Corneille, <i>Le Cid</i>, acte IV, scène 3, 1637)</span>","Hyperbole",["Assonance","Hyperbole","Litote"],"<b>Effet :</b> l’exagération (plus un seul ennemi debout) grandit l’exploit du héros et le rend extraordinaire."],["Quelle figure de style reconnais-tu ?<br>Je suis perdu, je suis assassiné, <u>on m’a coupé la gorge</u>, on m’a dérobé mon argent. <span class=\"small muted\">(Molière, <i>L’Avare</i>, acte IV, scène 7, 1668)</span>","Hyperbole",["Antithèse","Hyperbole","Litote"],"<b>Effet :</b> Harpagon exagère : perdre son argent, c’est pour lui mourir. L’exagération rend l’avare ridicule et fait rire."],["Quelle figure de style reconnais-tu ?<br>Emphatique : « <u>Aucun vent ne peut, nez magistral,</u> / <u>T’enrhumer tout entier</u>, excepté le mistral ! » <span class=\"small muted\">(Edmond Rostand, <i>Cyrano de Bergerac</i>, acte I, scène 4, 1897)</span>","Hyperbole",["Euphémisme","Hyperbole","Litote"],"<b>Effet :</b> le nez est si énorme qu’un seul vent peut l’enrhumer en entier : l’exagération est comique."]],"fig:anaphore":[["Quelle figure de style reconnais-tu ?<br><u>Sur</u> mes cahiers d’écolier / <u>Sur</u> mon pupitre et les arbres / <u>Sur</u> le sable sur la neige / J’écris ton nom <span class=\"small muted\">(Paul Éluard, <i>Liberté</i>, 1942)</span>","Anaphore",["Anaphore","Comparaison","Gradation"],"<b>Effet :</b> la répétition de « Sur » crée un rythme, comme une litanie, et montre que la liberté est écrite partout."],["Quelle figure de style reconnais-tu ?<br><u>Rome</u>, l’unique objet de mon ressentiment ! / <u>Rome</u>, à qui vient ton bras d’immoler mon amant ! <span class=\"small muted\">(Pierre Corneille, <i>Horace</i>, acte IV, scène 5, 1640)</span>","Anaphore",["Anaphore","Gradation","Hyperbole"],"<b>Effet :</b> le nom « Rome » répété en tête de vers martèle la colère de Camille contre la ville qu’elle accuse."],["Quelle figure de style reconnais-tu ?<br><u>Je suis allé au marché</u> aux oiseaux / Et j’ai acheté des oiseaux / Pour toi / Mon amour / <u>Je suis allé au marché</u> aux fleurs <span class=\"small muted\">(Jacques Prévert, <i>Paroles</i>, « Pour toi mon amour », 1946)</span>","Anaphore",["Anaphore","Assonance","Métaphore"],"<b>Effet :</b> la reprise de « Je suis allé au marché » rythme le poème comme une chanson et montre tout ce que l’on fait par amour."]],"fig:antithese":[["Quelle figure de style reconnais-tu ?<br><u>Je vis, je meurs</u> : je me brule et me noie, / J’ai chaud extrême en endurant froidure <span class=\"small muted\">(Louise Labé, <i>Sonnets</i>, sonnet VIII, 1555)</span>","Antithèse",["Antithèse","Comparaison","Litote"],"<b>Effet :</b> vivre / mourir, chaud / froid : les contraires traduisent le trouble de l’amoureuse, tiraillée entre des sentiments opposés."],["Quelle figure de style reconnais-tu ?<br><u>Ver de terre amoureux d’une étoile</u> <span class=\"small muted\">(Victor Hugo, <i>Ruy Blas</i>, acte II, scène 2, 1838)</span>","Antithèse",["Antithèse","Hyperbole","Litote"],"<b>Effet :</b> le ver de terre (en bas, humble) s’oppose à l’étoile (en haut, inaccessible) : Ruy Blas, simple valet, aime une reine."],["Quelle figure de style reconnais-tu ?<br>Selon que vous serez <u>puissant</u> ou <u>misérable</u>, / Les jugements de cour vous rendront <u>blanc</u> ou <u>noir</u>. <span class=\"small muted\">(Jean de La Fontaine, <i>Fables</i>, « Les Animaux malades de la peste », 1678)</span>","Antithèse",["Antithèse","Assonance","Métaphore"],"<b>Effet :</b> puissant / misérable, blanc / noir : l’opposition dénonce l’injustice, qui traite les riches et les pauvres différemment."]],"fig:oxymore":[["Quelle figure de style reconnais-tu ?<br><u>Cette obscure clarté</u> qui tombe des étoiles / Enfin avec le flux nous fait voir trente voiles <span class=\"small muted\">(Pierre Corneille, <i>Le Cid</i>, acte IV, scène 3, 1637)</span>","Oxymore",["Métaphore","Oxymore","Personnification"],"<b>Effet :</b> « obscure » et « clarté » sont contraires mais réunis : l’oxymore crée une image poétique de la faible lumière de la nuit."],["Quelle figure de style reconnais-tu ?<br>Ma seule Étoile est morte, — et mon luth constellé / Porte <u>le Soleil noir</u> de la Mélancolie. <span class=\"small muted\">(Gérard de Nerval, <i>Les Chimères</i>, « El Desdichado », 1854)</span>","Oxymore",["Allitération","Oxymore","Personnification"],"<b>Effet :</b> un soleil devrait briller ; « noir », il ne donne plus de lumière : l’image dit la tristesse profonde du poète."]],"fig:litote":[["Quelle figure de style reconnais-tu ?<br>Va, <u>je ne te hais point</u>. <span class=\"small muted\">(Pierre Corneille, <i>Le Cid</i>, acte III, scène 4, 1637)</span>","Litote",["Allitération","Hyperbole","Litote"],"<b>Effet :</b> Chimène dit « je ne te hais point » pour faire comprendre « je t’aime toujours », qu’elle ne peut pas avouer."],["Quelle figure de style reconnais-tu ?<br>La Fourmi <u>n’est pas prêteuse</u> : / C’est là son moindre défaut. <span class=\"small muted\">(Jean de La Fontaine, <i>Fables</i>, « La Cigale et la Fourmi », 1668)</span>","Litote",["Allitération","Antithèse","Litote"],"<b>Effet :</b> « pas prêteuse » veut dire en réalité « très avare » : dire moins rend la critique plus amusante."]],"fig:gradation":[["Quelle figure de style reconnais-tu ?<br><u>Va, cours, vole</u>, et nous venge. <span class=\"small muted\">(Pierre Corneille, <i>Le Cid</i>, acte I, scène 5, 1637)</span>","Gradation",["Euphémisme","Gradation","Personnification"],"<b>Effet :</b> aller, courir, voler : les verbes sont de plus en plus rapides et traduisent l’urgence de la vengeance."],["Quelle figure de style reconnais-tu ?<br>C’est un roc !… c’est un pic !… c’est un cap ! / Que dis-je, c’est un cap ?… <u>C’est une péninsule !</u> <span class=\"small muted\">(Edmond Rostand, <i>Cyrano de Bergerac</i>, acte I, scène 4, 1897)</span>","Gradation",["Anaphore","Gradation","Hyperbole"],"<b>Effet :</b> roc, pic, cap, péninsule : le nez est comparé à des reliefs de plus en plus grands, ce qui rend la tirade comique."],["Quelle figure de style reconnais-tu ?<br>C’en est fait, je n’en puis plus ; <u>je me meurs, je suis mort, je suis enterré</u>. <span class=\"small muted\">(Molière, <i>L’Avare</i>, acte IV, scène 7, 1668)</span>","Gradation",["Antithèse","Gradation","Métaphore"],"<b>Effet :</b> mourant, mort, puis enterré : chaque étape va plus loin. Harpagon dramatise la perte de son argent, et le spectateur rit."]],"fig:allit":[["Quelle figure de style reconnais-tu ?<br><u>Pour qui sont ces serpents qui sifflent sur vos têtes ?</u> <span class=\"small muted\">(Jean Racine, <i>Andromaque</i>, acte V, scène 5, 1667)</span>","Allitération",["Allitération","Antithèse","Assonance"],"<b>Effet :</b> le son [s] répété imite le sifflement des serpents : on les entend presque."]],"fig:euphemisme":[["Quelle figure de style reconnais-tu ?<br><u>Il dort dans le soleil</u>, la main sur sa poitrine, / Tranquille. Il a deux trous rouges au côté droit. <span class=\"small muted\">(Arthur Rimbaud, <i>Le Dormeur du val</i>, 1870)</span>","Euphémisme",["Antithèse","Euphémisme","Personnification"],"<b>Effet :</b> « il dort » adoucit la réalité : le soldat est mort. Le lecteur ne le comprend qu’au dernier vers, ce qui le choque davantage."]],"fig:asson":[["Quelle figure de style reconnais-tu ?<br><u>Les sanglots longs</u> / <u>Des violons</u> / De l’automne / Blessent mon cœur / D’une langueur / Monotone. <span class=\"small muted\">(Paul Verlaine, <i>Poèmes saturniens</i>, « Chanson d’automne », 1866)</span>","Assonance",["Assonance","Comparaison","Euphémisme"],"<b>Effet :</b> le son [ɔ̃] (on) répété (sanglots, longs, violons) prolonge la musique du vers et donne une impression de tristesse lente."]]};
 
@@ -34369,7 +40338,7 @@ const LABO = (function () {
   function rubriqueDe(h) {
     if (!h || h === 'accueil') return 'accueil';
     if (h === 'revisions') return 'accueil'; /* « Les révisions de la semaine » (16/12/2026, revisions.js) */
-    if (h === 'memos' || h === 'notions' || h === 'homophones' || h === 'affixes') return 'memos'; /* « Notions par niveau » : avec les Mémos (Augustin, 22/11/2026) */
+    if (h === 'memos' || h === 'notions' || h === 'homophones' || h === 'affixes' || /^fiches(-|$)/.test(h)) return 'memos'; /* « Notions par niveau » : avec les Mémos (Augustin, 22/11/2026) */
     if (/^(parcours|diag|etape|sortie|gestes)/.test(h)) return 'parcours'; /* sortie- : examen de fin de parcours ; gestes- : atelier d’ouverture (15/12/2026) */
     if (/^(serie|atelier-ecriture)/.test(h)) return 'approfondissement'; /* séries consolidation/défi (Augustin, 07/12/2026 : l'onglet reste coloré) et atelier de calligraphie (05/12/2026) */
     if (h === 'lecture' || /^lecture-l/.test(h)) return 'approfondissement'; /* ateliers « Lire et comprendre » (lecture.js, 16/12/2026) ; « lectures » = Mes lectures */
@@ -34698,7 +40667,7 @@ const LABO = (function () {
       <span id="reset-zone" hidden><span class="small">Tout effacer sur cet appareil${NB}?</span> <button class="btn small" type="button" id="reset-do">Oui, effacer</button></span></section></div>`;
   };
   /* Notions par niveau : la page de l'appli des flashcards ; les lots s'ouvrent dans les flashcards */
-  const fcpBar = h => `<nav class="fcp-bar" aria-label="Aide"><a href="#memos"${h === 'memos' ? ' aria-current="page"' : ''}>Mémos</a><a href="#homophones"${h === 'homophones' ? ' aria-current="page"' : ''}>Homophones</a><a href="#affixes"${h === 'affixes' ? ' aria-current="page"' : ''}>Préfixes et suffixes</a><a href="#notions"${h === 'notions' ? ' aria-current="page"' : ''}>Notions</a></nav>`;
+  const fcpBar = h => `<nav class="fcp-bar" aria-label="Aide"><a href="#memos"${h === 'memos' ? ' aria-current="page"' : ''}>Mémos</a><a href="#fiches"${h === 'fiches' ? ' aria-current="page"' : ''}>Fiches</a><a href="#homophones"${h === 'homophones' ? ' aria-current="page"' : ''}>Homophones</a><a href="#affixes"${h === 'affixes' ? ' aria-current="page"' : ''}>Préfixes et suffixes</a><a href="#notions"${h === 'notions' ? ' aria-current="page"' : ''}>Notions</a></nav>`;
   vues.notions = h => h === 'notions' ? `${fcpBar('notions')}<div class="fcp">${FCP.notionsHTML(true, S.niveau)}</div>` : null;
   document.addEventListener('click', e => {
     const lv = e.target.closest('[data-nv-lv]');
@@ -34839,7 +40808,7 @@ const LABO = (function () {
       S.forEach(({ s }, i) => {
         (s.manip || []).concat(s.exos || [], s.defi || []).forEach(e => typesExo(e).forEach(t => poser(t, pid, i)));
         if (s.reflexe) poser(s.reflexe.err, pid, i);
-        ['c', 'd'].forEach(c => ((A[s.id] || {})[c] || []).forEach(e => typesExo(e).forEach(t => poser(t, pid, i))));
+        ['c', 'c2', 'c3', 'd', 'd2', 'd3'].forEach(c => ((A[s.id] || {})[c] || []).forEach(e => typesExo(e).forEach(t => poser(t, pid, i))));
       });
       (p.diagnostic || []).concat(p.sortie || []).forEach(q => { if (!q.err) return; const i = S.findIndex(({ s }) => (s.notions || []).includes(q.n)); if (i >= 0) poser(q.err, pid, i); });
     });
@@ -34868,7 +40837,7 @@ const LABO = (function () {
     P = obj(P); R = R || ref();
     const prog = obj(P.prog), diag = obj(P.diag), sortie = obj(P.sortie), err = obj(P.err);
     const pids = ORDRE.filter(pid => R.p[pid]);
-    const actifs = pids.filter(pid => diag[pid] || sortie[pid] || R.p[pid].s.some(s => prog[k(pid, s)] || prog[k(pid, s) + ':c'] || prog[k(pid, s) + ':d']));
+    const actifs = pids.filter(pid => diag[pid] || sortie[pid] || R.p[pid].s.some(s => prog[k(pid, s)] || ['c', 'c2', 'c3', 'd', 'd2', 'd3'].some(c => prog[k(pid, s) + ':' + c])));
     const lastPid = P.last && P.last.pid;
     const conseil = 'n' + (niveau || '6');
     const main = actifs.includes(lastPid) ? lastPid : actifs.includes(conseil) ? conseil : actifs[0] || (R.p[conseil] ? conseil : pids[0]);
@@ -34879,7 +40848,7 @@ const LABO = (function () {
       (actifs.length ? actifs : [main]).forEach(pid => R.p[pid].s.filter(s => s.d === d).forEach(s => {
         total++; const x = prog[k(pid, s)];
         if (x && x.done) { faites++; if (x.total) { somme += x.score / x.total; nr++; } }
-        ['c', 'd'].forEach(c => { const y = prog[k(pid, s) + ':' + c]; if (y && y.total) { somme += y.score / y.total; nr++; } });
+        ['c', 'c2', 'c3', 'd', 'd2', 'd3'].forEach(c => { const y = prog[k(pid, s) + ':' + c]; if (y && y.total) { somme += y.score / y.total; nr++; } });
       }));
       return { d, nom: DOM[d][0], cl: DOM[d][1], moy: nr ? Math.round(100 * somme / nr) : null, faites, total, mesures: nr };
     });
@@ -35114,6 +41083,8 @@ const LABO = (function () {
        fabriquer { m: mot de la banque de « La fabrique des mots », x? }  (exo.mode = construire | decouper ; fabrique.js, 17/12/2026)
    Approfondissement (lot 5) : APPRO[pid][id de l’étape] = { c: [exo], d: [exo] } dans parcours-donnees/a*.js ;
      c = consolidation, d = défi ; route #serie-pid-i-c|d ; résultat dans P.prog['pid:id:c'] = { serie, score, total, date } (sans done).
+     Nuit du 23/12/2026 (Augustin : « le double d’exercices et de défis ») : séries suivantes c2, c3, d2, d3 (même longueur),
+     clés P.prog['pid:id:c2']… ; les séries c et d et leurs résultats ne changent pas.
    Erreurs : chaque réponse fausse est rangée par type (err) dans S.parcours.err pour « Mes bilans » (bilans.js, lot 6) ;
    chaque diagnostic fini s’ajoute à S.parcours.diagH = [{ pid, k: d|s, date, ok, n, a, f, t }].
    Chronomètre : S.parcours.chrono[clé] (secondes par étape, série ou diagnostic) et S.parcours.temps['AAAA-MM-JJ'] (secondes par jour).
@@ -35359,21 +41330,29 @@ const LABO = (function () {
      il a l’autre version de chaque question ; l’ordre des réponses est aussi mêlé. diagRep garde la réponse cliquée ; P.diag[pid].rep garde la réponse ramenée à la
      première version (juste = q.r, « Je ne sais pas », sinon « ≠ » + réponse), si bien que bilans, statuts et tableau de bord ne changent pas. */
   Object.entries(window.DIAG_VAR || {}).forEach(([pid, L]) => { const D = NP[pid] && NP[pid].diagnostic; if (Array.isArray(D)) L.forEach((v, i) => { if (D[i] && v && D[i].n === v.n) D[i].v = v; }); });
+  /* 23/12/2026 (Augustin : « Multiplie par 4 toutes les questions des diagnostics ») : d’autres versions de chaque question,
+     parcours-donnees/diag-variantes-plus.js : DIAG_VAR2[pid][i] (diagnostic d’entrée) et SORTIE_VAR[pid][i] (examen de fin de parcours) = [version, version…].
+     q.vs = toutes les versions autres que la première : q.vs[0] = q.v (seconde version) s’il y en a une, puis les nouvelles.
+     diagVer[i] = 0 (première version) ou k (version q.vs[k - 1]) ; l’élève qui refait le test a une version différente de la dernière fois. */
+  [['diagnostic', window.DIAG_VAR2], ['sortie', window.SORTIE_VAR]].forEach(([cle, VV]) => Object.entries(VV || {}).forEach(([pid, L]) => { const D = NP[pid] && NP[pid][cle]; if (Array.isArray(D)) L.forEach((vs, i) => { const q = D[i]; if (!q || !Array.isArray(vs)) return; const ok = vs.filter(v => v && v.n === q.n && Array.isArray(v.o) && v.o.includes(v.r)); if (ok.length) q.vs = (q.vs || (q.v ? [q.v] : [])).concat(ok); }); }));
   let diagVer = [];
-  const diagQ = (Q, i) => { const q = Q[i]; return diagVer[i] && q.v ? Object.assign({}, q, q.v) : q; };
+  const diagVs = q => q.vs || (q.v ? [q.v] : []);
+  const diagQ = (Q, i) => { const q = Q[i], k = diagVer[i], v = k && diagVs(q)[k - 1]; return v ? Object.assign({}, q, v) : q; };
+  /* tirage d’une version : au hasard parmi toutes, sauf celle de la fois précédente */
+  const diagTirer = (q, avant) => { const n = diagVs(q).length + 1; if (n < 2) return 0; const L = []; for (let k = 0; k < n; k++) if (k !== avant) L.push(k); return L[Math.floor(Math.random() * L.length)]; };
   const diagNorm = (Q, i) => { const v = diagRep[i]; if (v == null || v === NSP || !diagVer[i]) return v; return v === diagQ(Q, i).r ? Q[i].r : '≠' + v; };
   function diag(pid, sortie) {
     const p = NP[pid], Q = sortie ? p.sortie : p.diagnostic;
     diagRep = new Array(Q.length).fill(null); diagCur = 0;
     { const e = P.encours[(sortie ? 'sortie:' : 'diag:') + pid], avant = (sortie ? (P.sortie || {}) : P.diag)[pid];
-      diagVer = e && !e.fin && Array.isArray(e.ver) && e.ver.length === Q.length ? e.ver.map(v => v ? 1 : 0)
-        : Q.map((q, i) => !q.v ? 0 : avant && Array.isArray(avant.ver) && avant.ver[i] != null ? 1 - (avant.ver[i] ? 1 : 0) : Math.random() < .5 ? 1 : 0); }
+      diagVer = e && !e.fin && Array.isArray(e.ver) && e.ver.length === Q.length ? e.ver.map((v, i) => { const k = +v || 0; return k > 0 && k <= diagVs(Q[i]).length ? k : 0; })
+        : Q.map((q, i) => diagTirer(q, avant && Array.isArray(avant.ver) && avant.ver[i] != null ? +avant.ver[i] || 0 : -1)); }
     /* 16/12/2026 : examen complet, au moins deux questions par notion (parcours-donnees/sortie-plus.js) ; environ 20 secondes par question */
     const intro = sortie ? `${Q.length} questions, au moins deux par notion de chaque étape, pour faire le point complet sur ce que tu as appris depuis le début du parcours. Ce n’est pas noté. Compte environ ${Math.max(10, Math.round(Q.length / 3))}${NB}minutes${NB}; tu peux t’arrêter et reprendre plus tard${NB}: tes réponses sont gardées.` : `${Q.length} questions pour savoir où tu en es, notion par notion. Ce n’est pas noté${NB}: réponds « ${NSP} » plutôt que de répondre au hasard.`;
     return `${crumbs(`<a href="#parcours-${pid}">${esc(p.titre)}</a>`, sortie ? 'Examen de fin de parcours' : 'Diagnostic')}
     <div class="page-h"><h2>${sortie ? 'Examen de fin de parcours' : 'Diagnostic'} · ${esc(p.titre)}</h2><p>${intro}</p></div>
     <div class="n-d-prog"><span class="small muted" id="n-d-reste">Question 1 sur ${Q.length}</span><span class="n-d-barre" aria-hidden="true"><span id="n-d-barre" style="width:0"></span></span></div>
-    <div class="exo" id="n-diag" data-pid="${pid}"${sortie ? ' data-sortie="1"' : ''}>${ordreDiag(pid, Q).map((i, rg) => { const q = diagQ(Q, i); return `<div class="item diag-q" data-i="${i}"${diagVer[i] ? ' data-ver="1"' : ''}${rg ? ' hidden' : ''}><p class="q"><span class="n">${rg + 1}.</span>${EC}<span>${fmt(q.q)}</span></p>
+    <div class="exo" id="n-diag" data-pid="${pid}"${sortie ? ' data-sortie="1"' : ''}>${ordreDiag(pid, Q).map((i, rg) => { const q = diagQ(Q, i); return `<div class="item diag-q" data-i="${i}"${diagVer[i] ? ` data-ver="${diagVer[i]}"` : ''}${rg ? ' hidden' : ''}><p class="q"><span class="n">${rg + 1}.</span>${EC}<span>${fmt(q.q)}</span></p>
       <div class="opts">${shuffle(q.o.slice()).concat(NSP).map(o => `<button type="button" class="opt" data-x="d-rep" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><div class="fb" hidden></div></div>`; }).join('')}</div>
     <div class="row n-d-nav"><button class="btn ghost" type="button" data-x="d-prec" id="n-d-prec" disabled>‹${NB}Précédente</button><button class="btn" type="button" data-x="d-suiv" id="n-d-suiv" disabled>Question suivante${NB}›</button><button class="btn" type="button" data-x="d-ok" disabled hidden id="n-d-ok">Voir mes résultats</button></div>
     <div id="n-d-res"></div>`;
@@ -35852,6 +41831,10 @@ const LABO = (function () {
   /* ---------- Approfondissement (lot 5) : deux séries par étape, consolidation (c) et défi (d) ---------- */
   const AP = window.APPRO || {};
   const SERIE_T = { c: ['Consolidation', 'pour revoir la notion pas à pas'], d: ['Défi', 'pour aller plus loin'] };
+  const SERIES = ['c', 'c2', 'c3', 'd', 'd2', 'd3'];
+  /* nom d’une série : « Consolidation », « Consolidation 2 »… ; série suivante de la même sorte */
+  const serT = c => SERIE_T[c[0]][0] + (c[1] ? ' ' + c[1] : '');
+  const serSuiv = c => c[0] + (+(c[1] || 1) + 1);
   const skey = (pid, s, c) => pid + ':' + s.id + ':' + c;
   const nItems = L => L.reduce((a, e) => a + e.items.length, 0);
   const typesSerie = L => new Set(L.flatMap(e => [e.err].concat(e.items.map(x => Array.isArray(x) ? x[e.kind === 'input' ? 3 : 4] : x.err))).filter(Boolean));
@@ -35860,8 +41843,8 @@ const LABO = (function () {
   function approConseils(pid) {
     const A = AP[pid]; if (!A || !NP[pid] || NP[pid].enPreparation) return [];
     const f = flat(pid), r = roles(pid), out = [], vu = new Set();
-    const add = (i, c, pourquoi) => { const s = f[i].s, k = s.id + c; if (vu.has(k) || !A[s.id] || !A[s.id][c] || reussie(P.prog[skey(pid, s, c)])) return; vu.add(k); out.push({ pid, i, s, c, pourquoi }); };
-    Object.entries(P.err || {}).filter(([, e]) => e && e.n >= 2).sort((a, b) => b[1].n - a[1].n).forEach(([type]) => f.forEach(({ s }, i) => { if (A[s.id] && ['c', 'd'].some(c => typesSerie(A[s.id][c] || []).has(type))) add(i, 'c', 'Erreur fréquente' + NB + ': ' + (ERR[type] || type)); }));
+    const add = (i, c0, pourquoi) => { const s = f[i].s, k = s.id + c0; if (vu.has(k) || !A[s.id]) return; const c = SERIES.filter(x => x[0] === c0).find(x => A[s.id][x] && !reussie(P.prog[skey(pid, s, x)])); if (!c) return; vu.add(k); out.push({ pid, i, s, c, pourquoi }); };
+    Object.entries(P.err || {}).filter(([, e]) => e && e.n >= 2).sort((a, b) => b[1].n - a[1].n).forEach(([type]) => f.forEach(({ s }, i) => { if (A[s.id] && SERIES.some(c => typesSerie(A[s.id][c] || []).has(type))) add(i, 'c', 'Erreur fréquente' + NB + ': ' + (ERR[type] || type)); }));
     f.forEach(({ s }, i) => { const pr = P.prog[key(pid, s)]; if (pr && pr.done && pr.total && pr.score / pr.total < .6) add(i, 'c', 'Étape réussie à moins de 60' + NB + '%'); });
     if (r) f.forEach(({ s }, i) => { if (r[s.id] === 'travail') add(i, 'c', 'À travailler d’après ton diagnostic'); });
     if (r) f.forEach(({ s }, i) => { if (r[s.id] === 'verif') add(i, 'c', 'À consolider d’après ton diagnostic'); });
@@ -35877,11 +41860,11 @@ const LABO = (function () {
     const def = 'n' + S.niveau, pid = dispo.includes(apPid) ? apPid : dispo.includes(def) ? def : dispo[0], p = NP[pid], A = AP[pid];
     const filtre = `<div class="levels" role="group" aria-label="Niveau des séries">${ORDRE.filter(apFiltre).map(q => `<button type="button" data-x="ap-niv" data-p="${q}" aria-pressed="${q === pid}"${dispo.includes(q) ? '' : ' disabled title="En préparation"'}>${apNom(q)}</button>`).join('')}</div>`;
     const cons = approConseils(pid).slice(0, 6), d = diagFait(pid);
-    const conseil = cons.length ? `<div class="conseils">${cons.map(x => `<a href="#serie-${pid}-${x.i}-${x.c}"><span><b>${nb(x.s.titre)}</b> · ${SERIE_T[x.c][0]}<span class="small muted ap-pq">${nb(x.pourquoi)}</span></span><span class="tag conseil">Conseillé</span></a>`).join('')}</div>`
+    const conseil = cons.length ? `<div class="conseils">${cons.map(x => `<a href="#serie-${pid}-${x.i}-${x.c}"><span><b>${nb(x.s.titre)}</b> · ${serT(x.c)}<span class="small muted ap-pq">${nb(x.pourquoi)}</span></span><span class="tag conseil">Conseillé</span></a>`).join('')}</div>`
       : `<p class="small muted">${d ? 'Aucune série à reprendre pour l’instant. Choisis un défi dans la liste.' : `Fais le <a href="#diag-${pid}">diagnostic du ${esc(p.titre.replace(/^Parcours /, 'parcours '))}</a>${NB}: les séries utiles pour toi apparaitront ici.`}</p>`;
     const f = flat(pid);
     const res = (s, c) => { const x = P.prog[skey(pid, s, c)]; return x ? ` <span class="ap-sc">${x.score}/${x.total}</span>` : ''; };
-    return `<div class="page-h"><h2>Approfondissement</h2><p>Pour chaque étape du parcours, deux séries${NB}: une <b>consolidation</b> pour revoir la notion pas à pas, un <b>défi</b> pour aller plus loin. Les séries conseillées tiennent compte de ton diagnostic et de tes erreurs.</p></div>
+    return `<div class="page-h"><h2>Approfondissement</h2><p>Pour chaque étape du parcours, des séries${NB}: la <b>consolidation</b> pour revoir la notion pas à pas, le <b>défi</b> pour aller plus loin. Les boutons 2 et 3 donnent d’autres séries de la même sorte. Les séries conseillées tiennent compte de ton diagnostic et de tes erreurs.</p></div>
     ${window.ATELIER ? ATELIER.carte('haut') : ''}
     ${(() => { /* trois tuiles sur une ligne (Augustin, 17/12/2026 : « pour gagner de la place ») */
       const t = [window.LECTURE ? LECTURE.carte() : '', window.FLUENCE ? FLUENCE.carte() : '', window.FABRIQUE ? FABRIQUE.carte() : ''].filter(Boolean);
@@ -35891,42 +41874,42 @@ const LABO = (function () {
     ${vueHTML(pid)}
     <div class="plan">${groupes(pid, 'h2').map(g => `${g.avant}<section class="mod ${g.cl}"><h3>${g.num ? `<span class="tnum">${g.num}</span>` : g.dot ? '<span class="mdot"></span>' : ''}${esc(g.titre)}</h3><ol>${g.ix.map(i => {
       const s = f[i].s, a = A[s.id]; if (!a) return '';
-      return `<li><div class="stp ap-l"><span class="t"><b>${nb(s.titre)}</b><span>${g.num ? pastille(pid, i) + ' ' : ''}${nb(s.sub || '')}</span></span><span class="ap-b">${['c', 'd'].filter(c => a[c]).map(c => `<a class="btn ${c === 'c' ? 'ghost ' : ''}small" href="#serie-${pid}-${i}-${c}">${SERIE_T[c][0]}${res(s, c)}</a>`).join('')}</span></div></li>`;
+      return `<li><div class="stp ap-l"><span class="t"><b>${nb(s.titre)}</b><span>${g.num ? pastille(pid, i) + ' ' : ''}${nb(s.sub || '')}</span></span><span class="ap-b">${SERIES.filter(c => a[c]).map(c => `<a class="btn ${c[0] === 'c' ? 'ghost ' : ''}small${c[1] ? ' ap-n' : ''}" href="#serie-${pid}-${i}-${c}"${c[1] ? ` aria-label="${serT(c)}" title="${serT(c)}"` : ''}>${c[1] ? c[1] : SERIE_T[c][0]}${res(s, c)}</a>`).join('')}</span></div></li>`;
     }).join('')}</ol></section>`).join('')}</div>
     ${window.ATELIER ? ATELIER.carte('bas') : ''}`;
   }
   function serie(pid, i, c) {
     const f = flat(pid), A = AP[pid];
     if (!f[i] || !A || !A[f[i].s.id] || !A[f[i].s.id][c]) return approPage();
-    const { m, s } = f[i], L = A[s.id][c], o = c === 'c' ? 'd' : 'c';
+    const { m, s } = f[i], L = A[s.id][c], o = c[0] === 'c' ? 'd' : 'c', sv = serSuiv(c);
     apPid = pid;
     T = { pid, i, s: { id: s.id, exos: L, notions: s.notions }, step: s, serie: c, main: { total: 0, n: 0, ok: 0, seen: {} }, rappel: { total: 0, n: 0, ok: 0, seen: {} }, bases: { total: 0, n: 0, ok: 0, seen: {} }, defi: { total: 0, n: 0, ok: 0, seen: {} } };
     const x = P.prog[skey(pid, s, c)];
-    return `<nav class="crumbs" aria-label="Fil d’Ariane"><a href="#approfondissement">Approfondissement</a> › ${esc(NP[pid].titre)} › ${SERIE_T[c][0]}</nav>
+    return `<nav class="crumbs" aria-label="Fil d’Ariane"><a href="#approfondissement">Approfondissement</a> › ${esc(NP[pid].titre)} › ${serT(c)}</nav>
     <div class="n-step m-${DOM[domDe(m, s)][1]} ap-serie">
-      <div class="page-h"><div class="row"><span class="pill">${DOM[domDe(m, s)][0]}</span><span class="pill${c === 'd' ? ' warn' : ''}">${SERIE_T[c][0]}</span></div><h2>${nb(s.titre)}</h2>
-        <p>${SERIE_T[c][0]} · ${nItems(L)} questions, ${SERIE_T[c][1]}.${x ? ` Dernier résultat${NB}: ${x.score}/${x.total}.` : ''}</p></div>
+      <div class="page-h"><div class="row"><span class="pill">${DOM[domDe(m, s)][0]}</span><span class="pill${c[0] === 'd' ? ' warn' : ''}">${serT(c)}</span></div><h2>${nb(s.titre)}</h2>
+        <p>${serT(c)} · ${nItems(L)} questions, ${SERIE_T[c[0]][1]}.${x ? ` Dernier résultat${NB}: ${x.score}/${x.total}.` : ''}</p></div>
       ${s.retenir ? `<details class="card n-couche"><summary><b>Relire le mémo</b><span class="small muted">avant de commencer, si tu veux</span></summary><div class="cours memos n-ret">${nb(s.retenir)}</div></details>` : ''}
       ${L.map((e, ei) => exo(e, 'main', 'e' + ei)).join('')}
       <div id="resultat" hidden></div>
-      <p class="small muted"><a href="#etape-${pid}-${i}">Revoir l’étape du parcours</a>${A[s.id][o] ? ` · <a href="#serie-${pid}-${i}-${o}">Série ${SERIE_T[o][0].toLowerCase()}</a>` : ''}</p>
+      <p class="small muted"><a href="#etape-${pid}-${i}">Revoir l’étape du parcours</a>${A[s.id][sv] ? ` · <a href="#serie-${pid}-${i}-${sv}">Série suivante (${serT(sv).toLowerCase()})</a>` : ''}${A[s.id][o] ? ` · <a href="#serie-${pid}-${i}-${o}">Série ${SERIE_T[o][0].toLowerCase()}</a>` : ''}</p>
     </div>`;
   }
   function serieFin() {
-    const { pid, i, step, serie: c } = T, M = T.main, k = skey(pid, step, c), old = P.prog[k], o = c === 'c' ? 'd' : 'c';
+    const { pid, i, step, serie: c } = T, M = T.main, k = skey(pid, step, c), old = P.prog[k], o = c[0] === 'c' ? 'd' : 'c', sv = serSuiv(c);
     if (!old || M.ok >= (+old.score || 0)) P.prog[k] = { serie: c, score: M.ok, total: M.total, date: today() };
     save();
     const ok = M.ok / M.total >= .8, A = AP[pid][step.id];
-    const msg = ok ? (c === 'c' ? 'Notion consolidée. Tu peux tenter le défi.' : 'Défi réussi. Bravo.') : 'Relis le mémo et les explications des réponses manquées, puis refais la série.';
+    const msg = ok ? (c[0] === 'c' ? 'Notion consolidée. Tu peux tenter le défi.' : 'Défi réussi. Bravo.') : 'Relis le mémo et les explications des réponses manquées, puis refais la série.';
     const res = document.getElementById('resultat');
     res.innerHTML = `<div class="result"><span class="big">${etoiles(M.ok, M.total)} <span class="small muted">${M.ok}/${M.total} au premier essai${M.aide ? ` · ${M.aide} de plus avec l’aide` : ''}</span></span><p style="margin:0">${nb(msg)}</p>
-      <div class="row"><button type="button" class="btn ghost" data-x="refaire">Refaire la série</button>${ok && A[o] && c === 'c' ? `<a class="btn" href="#serie-${pid}-${i}-${o}">Série défi →</a>` : ''}<a class="btn${ok && c === 'c' ? ' ghost' : ''}" href="#approfondissement">Autres séries</a></div></div>`;
+      <div class="row"><button type="button" class="btn ghost" data-x="refaire">Refaire la série</button>${ok && A[o] && c[0] === 'c' ? `<a class="btn" href="#serie-${pid}-${i}-${o}">Série défi →</a>` : ''}${A[sv] ? `<a class="btn${ok && c[0] === 'c' ? ' ghost' : ''}" href="#serie-${pid}-${i}-${sv}">${serT(sv)} →</a>` : ''}<a class="btn ghost" href="#approfondissement">Autres séries</a></div></div>`;
     res.hidden = false;
   }
   /* pour l’accueil : quatre séries, conseillées d’abord */
   function approAccueil(n) {
     const pid = 'n' + n; if (!AP[pid] || !NP[pid]) return [];
-    const c = approConseils(pid).map(x => ['#serie-' + pid + '-' + x.i + '-' + x.c, plain(x.s.titre), SERIE_T[x.c][0], true]);
+    const c = approConseils(pid).map(x => ['#serie-' + pid + '-' + x.i + '-' + x.c, plain(x.s.titre), serT(x.c), true]);
     const f = flat(pid), autres = ordreP(pid).map(i => ['#serie-' + pid + '-' + i + '-c', plain(f[i].s.titre), 'Consolidation', false]).filter(a => !c.some(b => b[1] === a[1]));
     return c.concat(autres).slice(0, 4);
   }
@@ -36483,7 +42466,7 @@ const LABO = (function () {
   window.PARC2 = { gammesAReprendre, gestesDe, gestesFait, travailHTML, cartes, flat, progres, roles, statuts, ERR, DOM, NP, approPage, approConseils, approAccueil, prochaines, domDe, diagFait, fait, toutFait };
   vues.parcours2 = h => {
     fleFond();
-    const sm = h.match(/^serie-(n6|n5|n4|n3|nfle|n0)-(\d+)-([cd])$/); if (sm && NP[sm[1]]) { const k = chronoDe(sm[1], Number(sm[2]), sm[3]); if (k) chronoDebut(k); return serie(sm[1], Number(sm[2]), sm[3]); }
+    const sm = h.match(/^serie-(n6|n5|n4|n3|nfle|n0)-(\d+)-([cd][23]?)$/); if (sm && NP[sm[1]]) { const k = chronoDe(sm[1], Number(sm[2]), sm[3]); if (k) chronoDebut(k); return serie(sm[1], Number(sm[2]), sm[3]); }
     const m = h.match(/^(parcours|diag|sortie|etape|gestes)-(n6|n5|n4|n3|nfle|n0)(?:-(\d+))?$/); if (!m || !NP[m[2]]) return null;
     if (m[1] === 'parcours') return plan(m[2]);
     if (m[1] === 'gestes') { if (!gestesDe(m[2]) || NP[m[2]].enPreparation) return plan(m[2]); chronoDebut(m[2] + ':gestes'); return gestes(m[2]); }
@@ -36760,6 +42743,151 @@ const LABO = (function () {
     else ouvrir(pid, f.map((x, k) => k), p.titre + ' · toutes les étapes');
   });
   window.LABO_FICHE = { prof, bouton, etape };
+})();
+
+;
+/* ====================================================================
+   Fiches de grammaire (rubrique Aide, onglet « Fiches » ; Augustin, 23/12/2026 : « Reprendre les fiches de grammaire […], les clarifier
+   et les améliorer, les harmoniser, en créer des versions pour chaque niveau […], dans un nouvel onglet dans Aide du labo »).
+   Contenus : parcours-donnees/fiches.js (écriture et types de blocs décrits en tête du fichier).
+   #fiches = la liste du niveau ; #fiches-<id> = une fiche, au niveau choisi, complète ou « à compléter ».
+   Impression : nouvel onglet, A4, une fiche ou toutes celles du niveau, avec ou sans les réponses de « Je vérifie ».
+   ==================================================================== */
+(function () {
+  const NB = '\u202f', F = window.FICHES || [], L = LABO;
+  const DOMS = { verbe: ['Le verbe', 'gv'], mots: ['Les mots et leurs natures', 'gn'], fonctions: ['Les fonctions', 'ph'], phrase: ['La phrase', 'fm'], ortho: ['L’orthographe et les accords', 'ac'] };
+  const NIV = ['6', '5', '4', '3'], esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  /* niveau affiché : celui de l'élève, ou celui choisi sur la page (le temps de la visite) */
+  const lire = k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, poser = (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) { } };
+  const niveau = () => { const v = lire('labo.fiches.niv') || String(L.S ? L.S.niveau : '6'); return NIV.includes(v) ? v : '6'; };
+  const trous = () => lire('labo.fiches.trous') === '1';
+  const du = n => F.filter(f => f.niv.includes(n)), blocs = (f, n) => f.b.filter(b => !b[0] || b[0].includes(n));
+
+  /* écriture des contenus → HTML : _exemple_, *relief*, {mot à compléter}, ^exposant^ */
+  function M(s) {
+    let o = '', it = false, em = '', sup = false;
+    for (const c of String(s == null ? '' : s)) {
+      if (c === '_') { o += it ? '</i>' : '<i class="ct">'; it = !it; }
+      else if (c === '*') { if (em) { o += '</' + em + '>'; em = ''; } else { em = it ? 'em' : 'b'; o += em === 'em' ? '<em class="fx">' : '<b>'; } }
+      else if (c === '^') { o += sup ? '</sup>' : '<sup>'; sup = !sup; }
+      else if (c === '{') o += '<span class="fg-t"><span>';
+      else if (c === '}') o += '</span></span>';
+      else o += c;
+    }
+    return o;
+  }
+  const tete = L0 => L0.some(Boolean) ? `<thead><tr>${L0.map(c => `<th scope="col">${M(c)}</th>`).join('')}</tr></thead>` : '';
+  const table = (h, r, cl = '') => `<div class="fg-tw"><table class="${cl}">${tete(h)}<tbody>${r.map(l => `<tr>${l.map((c, i) => `<td${h[i] ? ` data-l="${esc(String(h[i]).replace(/[_*{}]/g, ''))}"` : ''}>${M(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  /* arbre de décision : [question ou réponse, [[étiquette de la branche, arbre], …]] */
+  const arbre = a => `<div class="fg-n${a[1].length ? '' : ' fin'}">${M(a[0])}</div>${a[1].length ? `<ul>${a[1].map(([l, s]) => `<li>${l ? `<span class="fg-br">${M(l)}</span>` : ''}${arbre(s)}</li>`).join('')}</ul>` : ''}`;
+  const TYPES = {
+    def: t => `<div class="fg-def"><span class="fg-lab">À retenir</span><p>${M(t)}</p></div>`,
+    h: t => `<h3>${M(t)}</h3>`,
+    p: t => `<p>${M(t)}</p>`,
+    ex: l => `<ul class="fg-ex">${l.map(x => `<li>${M(x)}</li>`).join('')}</ul>`,
+    tests: r => `<h3>Je teste</h3>${table(['Ce que je fais', 'La phrase', 'Après le test', 'Ce que j’en conclus'], r, 'fg-tests')}`,
+    tab: (h, r) => table(h, r),
+    an: g => `<div class="fg-an">${g.map(([t, l, c]) => `<span class="fg-g${c ? ' k-' + c : ''}"><i class="ct">${M(t)}</i>${l ? `<small><span class="fg-t"><span>${M(l)}</span></span></small>` : ''}</span>`).join('')}</div>`,
+    cartes: l => `<div class="fg-cs">${l.map(([t, d, x]) => `<div class="fg-c"><b class="fg-ct">${M(t)}</b><p>${M(d)}</p>${x ? `<p>${M(x)}</p>` : ''}</div>`).join('')}</div>`,
+    arbre: a => `<div class="fg-ar">${arbre(a)}</div>`,
+    att: t => `<div class="fg-att"><span class="fg-lab">Attention</span><p>${M(t)}</p></div>`,
+    astuce: t => `<div class="fg-att fg-as"><span class="fg-lab">Astuce</span><p>${M(t)}</p></div>`,
+    v: (q, l) => `<section class="fg-v"><h3>Je vérifie</h3><p>${M(q)}</p><ol>${l.map(([a, r]) => `<li${r.length > 75 ? ' class="long"' : ''}>${M(a)} <span class="fg-r">${M(r)}</span></li>`).join('')}</ol></section>`
+  };
+  const corps = (f, n) => blocs(f, n).map(b => TYPES[b[1]](...b.slice(2))).join('');
+
+  /* étapes des parcours qui travaillent les mêmes notions, au même niveau */
+  function etapes(f, n) {
+    const P2 = window.PARC2, pid = 'n' + n; if (!P2 || !P2.NP[pid]) return '';
+    const l = P2.flat(pid).map((x, i) => [x.s, i, x.s.notions.filter(k => f.nt.includes(k)).length]).filter(x => x[2]).sort((a, b) => b[2] - a[2] || a[1] - b[1]).slice(0, 3);
+    return l.length ? `<div class="fg-suite"><b>Pour t’entrainer</b><div class="row">${l.map(([s, i]) => `<a class="btn ghost small" href="#etape-${pid}-${i}">${s.titre}</a>`).join('')}</div></div>` : '';
+  }
+  const ICO = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>';
+  const choixNiv = (n, dispo) => `<div class="levels" role="group" aria-label="Niveau de la fiche">${NIV.map(k => `<button type="button" data-fg-niv="${k}" aria-pressed="${k === n}"${dispo.includes(k) ? '' : ' disabled title="Notion étudiée plus tard"'}>${k}ᵉ</button>`).join('')}</div>`;
+
+  function liste() {
+    const n = niveau(), l = du(n);
+    return `${L.fcpBar('fiches')}<div class="page-h"><h2>Fiches de grammaire</h2><p>L’essentiel d’une notion sur une page${NB}: ce qu’il faut retenir, les tests, les pièges et de quoi vérifier.</p></div>
+    <div class="fg-barre">${choixNiv(n, '6543')}<button type="button" class="btn ghost small" data-fg-imp="*">${ICO}${NB}Imprimer les ${l.length} fiches de ${n}ᵉ</button></div>
+    ${Object.entries(DOMS).map(([d, [t, c]]) => { const x = l.filter(f => f.dom === d); return x.length ? `<section class="fg-dom m-${c}"><h3>${t}</h3><ul>${x.map(f => `<li><a href="#fiches-${f.id}">${f.t}</a></li>`).join('')}</ul></section>` : ''; }).join('')}`;
+  }
+  function vue(id) {
+    const f = F.find(x => x.id === id); if (!f) return liste();
+    let n = niveau(); if (!f.niv.includes(n)) n = NIV.filter(k => f.niv.includes(k)).sort((a, b) => Math.abs(a - n) - Math.abs(b - n))[0];
+    const l = du(n), k = l.indexOf(f), d = DOMS[f.dom], tr = trous();
+    const lien = (g, s, sens) => g ? `<a class="btn ghost small" href="#fiches-${g.id}" title="${esc(g.t)}">${sens < 0 ? '‹' + NB : ''}${s}${sens > 0 ? NB + '›' : ''}</a>` : '<span></span>';
+    return `${L.fcpBar('fiches')}<p class="fg-retour"><a href="#fiches">Toutes les fiches</a></p>
+    <div class="fg-barre">${choixNiv(n, f.niv)}<div class="levels" role="group" aria-label="Version de la fiche"><button type="button" data-fg-tr="0" aria-pressed="${!tr}">Complète</button><button type="button" data-fg-tr="1" aria-pressed="${tr}">À compléter</button></div><button type="button" class="btn ghost small" data-fg-imp="${f.id}">${ICO}${NB}Imprimer</button></div>
+    ${tr ? `<p class="small muted fg-aide">Cherche le mot qui manque, puis touche le trou pour vérifier.</p>` : ''}
+    <article class="fg m-${d[1]}${tr ? ' trous' : ''} sans-rep" data-id="${f.id}"><header><p>${d[0]} · ${n}ᵉ</p><h2>${f.t}</h2></header>${corps(f, n)}<div class="row"><button type="button" class="btn ghost small" data-fg-rep>Voir les réponses</button></div></article>
+    ${etapes(f, n)}<div class="fg-nav">${lien(l[k - 1], 'Fiche précédente', -1)}${lien(l[k + 1], 'Fiche suivante', 1)}</div>`;
+  }
+  L.vues.fiches = h => h === 'fiches' ? liste() : /^fiches-/.test(h) ? vue(h.slice(7)) : null;
+  /* trous activables au clavier et au doigt */
+  document.addEventListener('labo:vue', () => document.querySelectorAll('.fg.trous .fg-t').forEach(t => { t.tabIndex = 0; t.setAttribute('role', 'button'); t.setAttribute('aria-label', 'Mot à compléter, toucher pour voir'); }));
+  const ouvrirTrou = t => { t.classList.toggle('vu'); if (t.classList.contains('vu')) t.removeAttribute('aria-label'); else t.setAttribute('aria-label', 'Mot à compléter, toucher pour voir'); };
+  document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.fg.trous .fg-t')) { e.preventDefault(); ouvrirTrou(e.target); } });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-fg-niv],[data-fg-tr],[data-fg-imp],[data-fg-rep],.fg.trous .fg-t'); if (!b) return;
+    if (b.dataset.fgNiv) { poser('labo.fiches.niv', b.dataset.fgNiv); L.route(); refocus(`[data-fg-niv="${b.dataset.fgNiv}"]`); }
+    else if (b.dataset.fgTr) { poser('labo.fiches.trous', b.dataset.fgTr); L.route(); refocus(`[data-fg-tr="${b.dataset.fgTr}"]`); }
+    else if (b.dataset.fgImp) imprimer(b.dataset.fgImp);
+    else if ('fgRep' in b.dataset) { const s = b.closest('.fg').classList.toggle('sans-rep'); b.textContent = s ? 'Voir les réponses' : 'Cacher les réponses'; }
+    else ouvrirTrou(b);
+  });
+  const refocus = s => { const b = document.querySelector(s); if (b) b.focus({ preventScroll: true }); };
+
+  /* ---------- impression ---------- */
+  const ST = 'sty' + 'le'; /* pas de balise écrite en clair : build_ovh.py y insèrerait ses propres styles (voir fiche.js) */
+  const CSS = `
+  @page { size: A4; margin: 11mm 13mm 12mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font: 10.6pt/1.38 "Source Sans 3", "Source Sans Pro", Arial, sans-serif; color: #1d2430; background: #e9edf2; }
+  .barre { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding: 10px 18px; background: #fff; border-bottom: 1px solid #d5dbe3; font-size: 14px; }
+  .barre label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  .barre button { font: inherit; font-weight: 600; padding: 7px 14px; border-radius: 8px; border: 0; background: #2f4f73; color: #fff; cursor: pointer; margin-left: auto; }
+  .pages { max-width: 210mm; margin: 18px auto; }
+  .fg { background: #fff; padding: 11mm 13mm; margin-bottom: 18px; box-shadow: 0 1px 4px rgba(0,0,0,.12); --m: #2f4f73; }
+  .fg + .fg { break-before: page; }
+  .m-gv { --m: #b25751; } .m-gn { --m: #2f7d6d; } .m-ph { --m: #3f6fb5; } .m-fm { --m: #7a5c99; } .m-ac { --m: #a2456f; }
+  header { border-bottom: 2px solid var(--m); padding-bottom: 5px; margin-bottom: 8px; }
+  header p { display: flex; justify-content: space-between; margin: 0; font-size: 9pt; color: #5b6675; text-transform: uppercase; letter-spacing: .04em; } header p i { text-transform: none; letter-spacing: 0; }
+  h2 { margin: 1px 0 0; font-size: 18pt; line-height: 1.15; color: var(--m); }
+  h3 { margin: 11px 0 4px; font-size: 12.5pt; color: var(--m); break-after: avoid; }
+  p { margin: 4px 0; } sup { font-size: .68em; line-height: 0; }
+  i.ct { color: #1d5c96; } em.fx { font-style: inherit; font-weight: 700; color: #a5413a; }
+  .fg-lab { display: block; font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--m); }
+  .fg-def, .fg-att { margin: 7px 0; padding: 6px 11px; border-radius: 7px; break-inside: avoid; } .fg-def p, .fg-att p { margin: 1px 0 0; }
+  .fg-def { border: 1.3px solid var(--m); border-left-width: 5px; } .fg-att { background: #fdf0ee; } .fg-att .fg-lab { color: #a5413a; } .fg-as { background: #eef4ec; } .fg-as .fg-lab { color: #3c6b45; }
+  .fg-ex { margin: 3px 0; padding-left: 18px; } .fg-ex li { margin: 1px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 6px; font-size: 10pt; line-height: 1.32; } tr { break-inside: avoid; }
+  th, td { border: 1px solid #b8c0cc; padding: 3px 7px; text-align: left; vertical-align: top; } th { background: color-mix(in srgb, var(--m) 13%, #fff); font-size: 9.5pt; }
+  .fg-an { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 6px 0; break-inside: avoid; } .fg-g { display: flex; flex-direction: column; align-items: center; } .fg-g > i { padding: 1px 8px 2px; border-radius: 6px; } .fg-g small { margin-top: 1px; font-size: 8.5pt; font-weight: 700; }
+  .k-S > i { background: #dfeafa; } .k-V > i { background: #fbe1df; } .k-O > i { background: #dff0e8; } .k-A > i { background: #f1e6f8; } .k-C > i { background: #fbeed3; } .k-N > i { background: #fbe1df; } .k-E > i { background: #dff0e8; }
+  .fg-cs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 5px 0; } .fg-c { border: 1px solid #b8c0cc; border-top: 3px solid var(--m); border-radius: 6px; padding: 4px 9px 5px; break-inside: avoid; } .fg-c p { margin: 1px 0; font-size: 10pt; line-height: 1.32; } .fg-ct { color: var(--m); }
+  .fg-ar { margin: 7px 0; break-inside: avoid; text-align: center; font-size: 10pt; }
+  .fg-n { display: inline-block; padding: 3px 11px; border: 1.3px solid var(--m); border-radius: 8px; background: #fff; } .fg-n.fin { background: color-mix(in srgb, var(--m) 12%, #fff); } .fg-n small { display: block; color: #4a5563; font-size: 9pt; }
+  .fg-ar ul { display: flex; justify-content: center; gap: 12px; list-style: none; margin: 0; padding: 0; } .fg-ar li { flex: 1 1 0; } .fg-ar li::before { content: ""; display: block; width: 1.3px; height: 9px; margin: 0 auto; background: var(--m); }
+  .fg-ar li { position: relative; } .fg-ar li + li::after { content: ""; position: absolute; top: 0; right: 50%; width: calc(100% + 12px); height: 1.3px; background: var(--m); }
+  .fg-br { display: table; margin: 0 auto 4px; font-size: 9.5pt; font-weight: 600; }
+  .fg-v { margin-top: 10px; padding: 1px 12px 5px; border-radius: 8px; background: #eef1f5; break-inside: avoid; } .fg-v h3 { margin-top: 5px; } .fg-v ol { margin: 3px 0; padding-left: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 26px; } .fg-v li.long { grid-column: 1 / -1; } .sans-rep li.long .fg-r { height: 14mm; } .sans-rep li.long .fg-r::after { content: ""; display: block; height: 7mm; border-bottom: 1.2pt dotted #7a8492; } .fg-v li { margin: 3px 0; } .fg-v li::marker { font-weight: 700; }
+  .fg-r { font-weight: 600; } .fg-r::before { content: "→ "; } .sans-rep .fg-r { display: block; height: 6.2mm; border-bottom: 1.2pt dotted #7a8492; } .sans-rep .fg-r > *, .sans-rep .fg-r::before { display: none; } .sans-rep .fg-r { font-size: 0; }
+  .trous .fg-t { display: inline-block; border-bottom: 1.2pt dotted #4a5563; line-height: 1.2; } .trous .fg-t > span { visibility: hidden; letter-spacing: .28em; } .trous .fg-g small { min-width: 100%; text-align: center; } .trous .fg-g small .fg-t { min-width: 22mm; }
+  @media print { body { background: #fff; } .barre { display: none; } .pages { margin: 0; max-width: none; } .fg { box-shadow: none; padding: 0; margin: 0; } }
+  `;
+  function imprimer(id) {
+    const n = niveau(), seul = F.find(f => f.id === id), nv = seul && !seul.niv.includes(n) ? (document.querySelector('[data-fg-niv][aria-pressed="true"]') || { dataset: { fgNiv: seul.niv[0] } }).dataset.fgNiv : n, l = seul ? [seul] : du(nv);
+    const w = window.open('', '_blank'); if (!w) { alert('Autorise l’ouverture des fenêtres pour imprimer la fiche.'); return; }
+    const titre = seul ? `${seul.t} · ${nv}ᵉ` : `Fiches de grammaire · ${nv}ᵉ`, D = w.document;
+    D.open(); D.write(`<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>${esc(titre)}</title><${ST}>${CSS}</${ST}><div class="barre"><b>${esc(titre)}</b><label><input type="checkbox" id="tr"${trous() ? ' checked' : ''}>À compléter</label><label><input type="checkbox" id="re">Avec les réponses</label><button type="button" id="imp">Imprimer ou enregistrer en PDF</button></div><div class="pages"></div>`); D.close();
+    const rendre = () => { const c = (D.getElementById('tr').checked ? ' trous' : '') + (D.getElementById('re').checked ? '' : ' sans-rep');
+      D.querySelector('.pages').innerHTML = l.map(f => `<article class="fg m-${DOMS[f.dom][1]}${c}"><header><p><span>Fiche de grammaire · ${DOMS[f.dom][0]} · ${nv}ᵉ</span><i>M. Lesage</i></p><h2>${f.t}</h2></header>${corps(f, nv)}</article>`).join('');
+      /* une fiche = une page : si elle dépasse, on la réduit un peu (jusqu'à 78 %) */
+      const mm = D.createElement('div'); mm.style.cssText = 'position:absolute;height:100mm;width:1px'; D.body.appendChild(mm); const page = mm.getBoundingClientRect().height * 2.7; mm.remove();
+      D.querySelectorAll('.fg').forEach(a => { for (let z = 1; z >= .78; z -= .03) { a.style.zoom = z; const s = w.getComputedStyle(a), k = a.getBoundingClientRect(); if (k.height - (parseFloat(s.paddingTop) + parseFloat(s.paddingBottom)) * z <= page) break; } }); };
+    D.querySelectorAll('input').forEach(c => c.addEventListener('change', rendre)); D.getElementById('imp').addEventListener('click', () => w.print()); rendre(); w.focus();
+  }
 })();
 
 ;
@@ -38386,7 +44514,7 @@ window.FABRIQUE = FABRIQUE;
         if (s.bases) deExo({ kind: 'choice', items: s.bases.items }, ns, nv);
         if (s.reflexe && s.reflexe.options) (s.reflexe.items || []).forEach(it => add(ns, { t: 'c', q: cons(s.reflexe) + it[0], r: [it[1]], o: s.reflexe.options, x: '', nv }));
         const a = (AP[pid] || {})[s.id];
-        if (a) ['c', 'd'].forEach(c => (a[c] || []).forEach(e => deExo(e, ns, nv)));
+        if (a) ['c', 'c2', 'c3', 'd', 'd2', 'd3'].forEach(c => (a[c] || []).forEach(e => deExo(e, ns, nv)));
       }));
     }
     return BQ;
@@ -39725,10 +45853,10 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
     }
     /* étapes terminées et séries d’approfondissement (clés pid:id, pid:id:c, pid:id:d) */
     const fin = [], cons = [], parP = {};
-    for (const k in prog) { const x = ob(prog[k]), d = deFr(x.date), m = /^([^:]+):(.+?)(?::([cd]))?$/.exec(k); if (!m || !d) continue;
+    for (const k in prog) { const x = ob(prog[k]), d = deFr(x.date), m = /^([^:]+):(.+?)(?::([cd][23]?))?$/.exec(k); if (!m || !d) continue;
       if (!m[3] && x.done) { fin.push(d); (parP[m[1]] = parP[m[1]] || []).push([m[2], d]); }
-      else if (m[3] === 'c' && +x.total) cons.push(d);
-      else if (m[3] === 'd' && +x.total && x.score / x.total >= .8) pose('lp-defi', d); }
+      else if (/^c/.test(m[3]) && +x.total) cons.push(d);
+      else if (/^d/.test(m[3]) && +x.total && x.score / x.total >= .8) pose('lp-defi', d); }
     fin.sort((a, b) => a - b); cons.sort((a, b) => a - b);
     /* atelier d’ouverture terminé (P.gestes[pid].date) → « Grammairien » */
     for (const pid in ob(P.gestes)) pose('lp-gestes', deFr(ob(ob(P.gestes)[pid]).date));
@@ -40348,7 +46476,7 @@ const LABO_TDB = (function () {
   const majA = () => `<span class="small muted">Mis à jour à ${new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span>`;
   const btnMaj = '<button class="btn ghost small" type="button" data-x="tdb-maj">Actualiser</button>';
   /* envois récents des élèves (7 jours), lus dans leur historique : ce que le professeur peut avoir à regarder */
-  const ENVOI = e => e.t === 'bilan' || e.t === 'explique' || e.t === 'test' || e.t === 'diagnostic' || (e.t === 'ceinture' && e.etat !== 'validee') || (e.t === 'etape' && (e.done || /:[cd]$/.test(e.id || '')));
+  const ENVOI = e => e.t === 'bilan' || e.t === 'explique' || e.t === 'test' || e.t === 'diagnostic' || (e.t === 'ceinture' && e.etat !== 'validee') || (e.t === 'etape' && (e.done || /:[cd][23]?$/.test(e.id || '')));
   function envoisRecents(L, noms) {
     const lim = Date.now() - 7 * JOUR, R = [];
     for (const { e, a } of L) if (a) for (const ev of a.J) { const d = Date.parse(ev.ts); if (d >= lim && ENVOI(ev)) R.push({ e, ev, d }); }
@@ -40357,7 +46485,7 @@ const LABO_TDB = (function () {
   const quand = d => { const x = new Date(d), h = p2(x.getHours()) + NNB + 'h' + NNB + p2(x.getMinutes()); return depuis(d) === 'aujourd’hui' ? 'aujourd’hui à ' + h : depuis(d) === 'hier' ? 'hier à ' + h : 'le ' + frD(x); };
   /* Les quatre parties du Labo (Augustin, 06/12/2026) : Parcours, Approfondissement, Entrainements, Ceintures,
      chacune avec ses chiffres des 7 derniers jours ; les couleurs sont celles des modules du Laboratoire. */
-  const APPRO = e => /:[cd]$/.test(e.id || '');
+  const APPRO = e => /:[cd][23]?$/.test(e.id || '');
   function parties(L, c) {
     const lim = Date.now() - 7 * JOUR, rec = e => Date.parse(e.ts) >= lim, N = c.eleves.length;
     const moy = l => l.length ? Math.round(l.reduce((s, v) => s + v, 0) / l.length) : null;
@@ -40367,7 +46495,7 @@ const LABO_TDB = (function () {
     for (const { a } of L) { if (!a) continue;
       let p = 0, ap = 0;
       for (const e of a.J) { if (!rec(e)) continue;
-        if (e.t === 'etape' && APPRO(e)) { A.s++; ap++; if (/:d$/.test(e.id)) A.defi++; if (e.total) A.sc.push(e.score / e.total * 100); }
+        if (e.t === 'etape' && APPRO(e)) { A.s++; ap++; if (/:d[23]?$/.test(e.id)) A.defi++; if (e.total) A.sc.push(e.score / e.total * 100); }
         else if (e.t === 'etape' && e.done) { P.et++; p++; P.sec += +e.sec || 0; if (e.total) P.sc.push(e.score / e.total * 100); }
         else if (e.t === 'diagnostic') { P.diag++; p++; }
         else if (e.t === 'ceinture' && e.etat !== 'validee') C.r++; }
@@ -40752,8 +46880,8 @@ ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q &
     if (e.t === 'test') return `Test de positionnement${NB}: ${Object.entries(e.doms || {}).map(([d, s]) => `${esc(NOMDOM[d] || d)} ${esc(STN[s] || s)}`).join(', ')}`;
     if (e.t === 'ceinture') { const c = ceintureDe(e.id), ec = (ECH.find(z => z[0] === c.ech) || [, c.ech])[1]; return `Ceinture ${esc(ec)} ${esc(c.nom)} ${e.etat === 'validee' ? 'validée' : 'réussie'}${e.score != null ? ` (${e.score}/${e.total})` : ''}`; }
     /* parcours et étape précis (Augustin, 10/12/2026) : « Parcours 6ᵉ : étape « Verbe conjugué et sujet » terminée », titres pris dans LABO_BILANS_REF */
-    if (e.t === 'etape') { const c = /:([cd])$/.exec(e.id || ''), pn = parcoursNom(e.id), et = `«${NNB}${etapeNomH(e.id)}${NNB}»`, sc = e.score != null && e.total ? `${e.score}/${e.total} bonne${e.score > 1 ? 's' : ''} réponse${e.score > 1 ? 's' : ''}` : '';
-      return `${c ? `Approfondissement${pn ? ' · ' + esc(pn) : ''}${NB}: série ${c[1] === 'c' ? 'de consolidation' : 'défi'} de l’étape ${et}` : `${esc(pn || 'Parcours')}${NB}: étape ${et} ${e.done ? 'terminée' : 'commencée'}`}${sc || e.sec ? ` (${[sc, e.sec ? duree(e.sec) : ''].filter(Boolean).join(', ')})` : ''}`; }
+    if (e.t === 'etape') { const c = /:([cd][23]?)$/.exec(e.id || ''), pn = parcoursNom(e.id), et = `«${NNB}${etapeNomH(e.id)}${NNB}»`, sc = e.score != null && e.total ? `${e.score}/${e.total} bonne${e.score > 1 ? 's' : ''} réponse${e.score > 1 ? 's' : ''}` : '';
+      return `${c ? `Approfondissement${pn ? ' · ' + esc(pn) : ''}${NB}: série ${c[1][0] === 'c' ? 'de consolidation' : 'défi'}${c[1][1] ? ' ' + c[1][1] : ''} de l’étape ${et}` : `${esc(pn || 'Parcours')}${NB}: étape ${et} ${e.done ? 'terminée' : 'commencée'}`}${sc || e.sec ? ` (${[sc, e.sec ? duree(e.sec) : ''].filter(Boolean).join(', ')})` : ''}`; }
     if (e.t === 'diagnostic') return `${esc(parcoursNom(e.id) || 'Parcours')}${NB}: diagnostic d’entrée fait`;
     if (e.t === 'reflexe') return `${esc(parcoursNom(e.id) || 'Parcours')}${NB}: série Réflexe de l’étape «${NNB}${etapeNomH(e.id)}${NNB}» (${e.ok}/10 en ${e.sec}${NNB}s, nouveau meilleur score)`;
     if (e.t === 'explique' && defiId(e.id)) { const r = defiRef(e.id); return `${r && r.k === 'rw' ? 'Réécriture que l’élève dit juste' : 'Défi «' + NNB + esc((r && r.t) || 'J’explique') + NNB + '»'}${NB}: ${r && r.it ? `<i>${esc(plainT(r.it.p))}</i> ` : e.q ? `<i>${esc(e.q)}</i> ` : ''}<span class="tb-expl">«${NNB}${esc(e.txt || '')}${NNB}»</span>`; }
@@ -41049,7 +47177,7 @@ const LABO_MB = (function () {
   const obj = x => x && typeof x === 'object' ? x : {};
   /* étape d'un parcours : « n6:6-G2 » ou « n6:6-G2:c » → { pid, i, t, serie } */
   function etapeDe(R, cle) {
-    const m = /^([^:]+):(.+?)(?::([cd]))?$/.exec(cle || ''); if (!m) return null;
+    const m = /^([^:]+):(.+?)(?::([cd][23]?))?$/.exec(cle || ''); if (!m) return null;
     const p = R && R.p[m[1]]; const i = p ? p.s.findIndex(s => s.id === m[2]) : -1;
     return { pid: m[1], sid: m[2], i, t: i >= 0 ? p.s[i].t : m[2], serie: m[3] || '' };
   }
@@ -41082,19 +47210,19 @@ ${tuiles}${aRevoir}${tab ? `<p class="small mb-mots-l"><b>${Rv.length > L.length
     const P = obj(obj(etat.labo).parcours), prog = obj(P.prog);
     for (const e of a.J) {
       if (e.t !== 'etape' || !e.total) continue;
-      const ap = /:[cd]$/.test(e.id || ''); if (!ap && !e.done) continue;
+      const ap = /:[cd][23]?$/.test(e.id || ''); if (!ap && !e.done) continue;
       dans.add(e.id);
       const sig = e.score + '/' + e.total; if (vu[e.id] === sig) continue; vu[e.id] = sig;
       const et = etapeDe(R, e.id);
       L.push({ p: ap ? 'approfondissement' : 'parcours', pct: Math.round(+e.score / +e.total * 100), d: new Date(e.ts), cle: e.id,
-        lib: et ? (ap ? (et.serie === 'd' ? 'Défi' : 'Consolidation') + ' «' + NB + et.t + NB + '»' : 'Étape «' + NB + et.t + NB + '»') : e.id, sc: `${e.score}/${e.total}` });
+        lib: et ? (ap ? (et.serie[0] === 'd' ? 'Défi' : 'Consolidation') + (et.serie[1] ? ' ' + et.serie[1] : '') + ' «' + NB + et.t + NB + '»' : 'Étape «' + NB + et.t + NB + '»') : e.id, sc: `${e.score}/${e.total}` });
     }
     /* résultats sans trace dans le journal (cet appareil sans compte, anciennes données) */
     for (const [k, x] of Object.entries(prog)) {
-      if (dans.has(k) || !x || !x.total) continue; const ap = /:[cd]$/.test(k); if (!ap && !x.done) continue;
+      if (dans.has(k) || !x || !x.total) continue; const ap = /:[cd][23]?$/.test(k); if (!ap && !x.done) continue;
       const d = deFr(x.date); if (!d) continue; const et = etapeDe(R, k);
       L.push({ p: ap ? 'approfondissement' : 'parcours', pct: Math.round(+x.score / +x.total * 100), d, cle: k,
-        lib: et ? (ap ? (et.serie === 'd' ? 'Défi' : 'Consolidation') + ' «' + NB + et.t + NB + '»' : 'Étape «' + NB + et.t + NB + '»') : k, sc: `${x.score}/${x.total}` });
+        lib: et ? (ap ? (et.serie[0] === 'd' ? 'Défi' : 'Consolidation') + (et.serie[1] ? ' ' + et.serie[1] : '') + ' «' + NB + et.t + NB + '»' : 'Étape «' + NB + et.t + NB + '»') : k, sc: `${x.score}/${x.total}` });
     }
     /* diagnostics d'entrée et examens de fin de parcours (07/12/2026 : ils comptent dans la partie Parcours) ; diagH est l'historique résumé */
     const NP = typeof LABO_BILANS !== 'undefined' && LABO_BILANS.NOMP || {}, vuD = {};
@@ -41133,7 +47261,7 @@ ${tuiles}${aRevoir}${tab ? `<p class="small mb-mots-l"><b>${Rv.length > L.length
     for (const c of a.chrono) if (c.t) add(cleJour(c.d), 2, c.t);
     /* approfondissement : différences du chronomètre de chaque série, jour par jour (journal) */
     const ap = {}, der = {};
-    for (const e of a.J) if (e.t === 'etape' && e.sec != null) { const d = +e.sec - (der[e.id] || 0); der[e.id] = +e.sec; if (d > 0 && /:[cd]$/.test(e.id)) { const k = cleJour(new Date(e.ts)); ap[k] = (ap[k] || 0) + d; } }
+    for (const e of a.J) if (e.t === 'etape' && e.sec != null) { const d = +e.sec - (der[e.id] || 0); der[e.id] = +e.sec; if (d > 0 && /:[cd][23]?$/.test(e.id)) { const k = cleJour(new Date(e.ts)); ap[k] = (ap[k] || 0) + d; } }
     for (const [k, v] of Object.entries(obj(obj(obj(etat.labo).parcours).temps))) { const s = +v || 0; if (!s || !/^\d{4}-\d\d-\d\d$/.test(k)) continue; const x = Math.min(ap[k] || 0, s); add(k, 1, x); add(k, 0, s - x); }
     for (const [k, v] of Object.entries(obj(obj(etat.labo).tempsC))) if (/^\d{4}-\d\d-\d\d$/.test(k)) add(k, 3, +v || 0);
     return T;
@@ -41242,10 +47370,10 @@ ${tuiles}${aRevoir}${tab ? `<p class="small mb-mots-l"><b>${Rv.length > L.length
     /* --- Parcours --- */
     const main = B ? B.main : 'n' + (ctx.niveau || '6'), RP = R && R.p[main];
     const etFaites = RP ? RP.s.filter(s => (prog[main + ':' + s.id] || {}).done).length : 0, etTot = RP ? RP.s.length : 0;
-    const scP = Object.entries(prog).filter(([k, x]) => !/:[cd]$/.test(k) && x && x.done && x.total).map(([, x]) => x.score / x.total * 100);
+    const scP = Object.entries(prog).filter(([k, x]) => !/:[cd][23]?$/.test(k) && x && x.done && x.total).map(([, x]) => x.score / x.total * 100);
     const dg = obj(P.diag)[main];
     /* --- Approfondissement --- */
-    const AP = Object.entries(prog).filter(([k, x]) => /:[cd]$/.test(k) && x && x.total);
+    const AP = Object.entries(prog).filter(([k, x]) => /:[cd][23]?$/.test(k) && x && x.total);
     const defis = AP.filter(([k]) => /:d$/.test(k)).length;
     /* --- Entrainements --- */
     const lots = Object.values(a.lots).filter(l => l.valides);
@@ -41312,7 +47440,7 @@ ${legende(true)}<div class="mb-c" data-c="tout">${courbe(EX, true)}</div>${PARTS
     const tab = (k, contenu) => `<div class="mb-det" data-t="${k}"${k === 'parcours' ? '' : ' hidden'}>${contenu}</div>`;
     const detP = B ? LABO_BILANS.html(B, { seul: ['doms', 'notions'] }) + `<p class="small muted">Tes erreurs qui reviennent souvent sont dans <a href="#erreurs">Mes erreurs</a>, avec le mémo qui explique la règle.</p>` : '';
     const detA = AP.length ? `<div class="tw"><table class="bl-tab"><thead><tr><th>Date</th><th>Étape</th><th>Série</th><th>Meilleur score</th><th></th></tr></thead><tbody>${AP.map(([k, x]) => ({ k, x, e: etapeDe(R, k), d: deFr(x.date) })).sort((p, q) => (q.d || 0) - (p.d || 0)).map(({ k, x, e }) =>
-      `<tr><td>${esc(x.date || '')}</td><td>${escI(e ? e.t : k)} <span class="small muted">(${esc(LABO_BILANS.NOMP[e && e.pid] || '')})</span></td><td>${e && e.serie === 'd' ? 'défi' : 'consolidation'}</td><td class="n">${x.score}/${x.total} <span class="muted small">(${Math.round(x.score / x.total * 100)}${NNB}%)</span></td><td>${e && e.i >= 0 ? `<a href="#serie-${esc(e.pid)}-${e.i}-${e.serie}">Refaire</a>` : ''}</td></tr>`).join('')}</tbody></table></div>`
+      `<tr><td>${esc(x.date || '')}</td><td>${escI(e ? e.t : k)} <span class="small muted">(${esc(LABO_BILANS.NOMP[e && e.pid] || '')})</span></td><td>${e && e.serie[0] === 'd' ? 'défi' : 'consolidation'}${e && e.serie[1] ? ' ' + e.serie[1] : ''}</td><td class="n">${x.score}/${x.total} <span class="muted small">(${Math.round(x.score / x.total * 100)}${NNB}%)</span></td><td>${e && e.i >= 0 ? `<a href="#serie-${esc(e.pid)}-${e.i}-${e.serie}">Refaire</a>` : ''}</td></tr>`).join('')}</tbody></table></div>`
       : `<p class="small muted">Aucune série pour l’instant. Les séries conseillées pour toi sont dans <a href="#approfondissement">Approfondissement</a>.</p>`;
     const detE = lots.length ? `<div class="tw"><table class="bl-tab"><thead><tr><th>Lot</th><th>Séries</th><th>Première</th><th>Dernière</th><th>Meilleure</th><th>Dernière fois</th></tr></thead><tbody>${lots.sort((p, q) => q.series[q.series.length - 1].d - p.series[p.series.length - 1].d).map(l =>
       `<tr><td>${l.id === 'mots-nouveaux' ? `<a href="/mots/">${esc(l.nom)}</a>` : ctx.lienLot ? `<a href="${esc(ctx.lienLot(l.id))}">${esc(l.nom)}</a>` : esc(l.nom)}</td><td class="n">${l.valides}</td><td class="n">${l.premier}${NNB}%</td><td class="n">${l.dernier}${NNB}%</td><td class="n"><b>${l.best}${NNB}%</b></td><td>${esc(l.date || '')}</td></tr>`).join('')}</tbody></table></div>`
@@ -42103,11 +48231,11 @@ const LABO_NOTES = (function () {
     /* Parcours et Approfondissement */
     const S = { parcours: [], approfondissement: [] };
     for (const [k, x] of Object.entries(prog)) {
-      const m = /^([^:]+):([^:]+)(?::([cd]))?$/.exec(k); if (!m || !x || !+x.total || !x.date) continue;
+      const m = /^([^:]+):([^:]+)(?::([cd][23]?))?$/.exec(k); if (!m || !x || !+x.total || !x.date) continue;
       const appro = !!m[3]; if (!appro && !x.done) continue; if (!dans(P, x.date)) continue;
       const e = etapeDe(m[1], m[2]), note = noteSeance(x), p = appro ? 'approfondissement' : 'parcours';
       S[p].push(note);
-      items.push({ p, date: x.date, quoi: `${e.par ? esc(e.par) + ' · ' : ''}${escI(e.etape)}${appro ? ' · ' + (m[3] === 'c' ? 'consolidation' : 'défi') : ''}`,
+      items.push({ p, date: x.date, quoi: `${e.par ? esc(e.par) + ' · ' : ''}${escI(e.etape)}${appro ? ' · ' + (m[3][0] === 'c' ? 'consolidation' : 'défi') + (m[3][1] ? ' ' + m[3][1] : '') : ''}`,
         res: `${+x.score || 0}/${+x.total} du premier coup${+x.aide ? `, ${+x.aide} avec l’aide` : ''}`, note: virg(note) });
     }
     let nbAt = 0;
