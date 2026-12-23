@@ -2310,3 +2310,9 @@ body>.wrap{padding-top:0}
 .tb-proj-t mark{background:color-mix(in srgb,var(--acc,#5d6890) 22%,transparent);color:inherit;border-radius:4px;padding:0 .1em}
 @supports (text-box: trim-both cap alphabetic){.p-maj .btn.small,.tb-cols .btn.small{padding-top:calc(3px + .4em);padding-bottom:calc(3px + .4em)}} /* texte centré (labo.css, 22/12/2026) */
 
+
+/* Menu du compte professeur identique à celui de l’accueil du site (Augustin, 23/12/2026) : liste de liens simples, trait, « Se déconnecter » */
+.compte-menu.cm-liste{padding:8px;gap:2px;width:max-content;min-width:230px;max-width:calc(100vw - 32px);border-radius:12px}
+.compte-menu.cm-liste a,.compte-menu.cm-liste button{display:block;text-align:left;font:inherit;font-size:.92rem;font-weight:400;color:var(--ink);background:none;border:0;border-radius:8px;padding:7px 10px;text-decoration:none;cursor:pointer;min-height:0;box-shadow:none}
+.compte-menu.cm-liste a:hover,.compte-menu.cm-liste button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.compte-menu.cm-liste hr{border:0;border-top:1px solid var(--line);margin:4px 0}
