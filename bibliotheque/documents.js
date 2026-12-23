@@ -62,6 +62,8 @@ const M_ANNEE = {
     ["Février", 7, "Effectuer une révision méthodique et autonome"], ["Mars", 3, "Construire une interprétation argumentée"], ["Avril", 10, "Maitriser un oral construit et vivant"],
     ["Mai", 11, "Synthétiser des documents et présenter une recherche"], ["Juin", 14, "Mettre en place des stratégies de révision efficaces"]]}
 };
+/* « Distinguer les fiches de référence des entrainements » : un entrainement porte la partie « Entrainement » (d.rub) */
+const mEx = d => /^entra[iî]nement/i.test(d.rub || "");
 const mFiche = d => { const n = +d.fiche || 0; return n >= 1 && n < M_FICHES.length ? n : 0; };
 const prof = () => { try{ return sessionStorage.getItem("labo.prof") || ""; }catch(e){ return ""; } };
 const compte = () => { try{ return JSON.parse(localStorage.getItem("labo.compte")) || {}; }catch(e){ return {}; } };
@@ -80,7 +82,7 @@ function monter(z){
   if(z.dataset.monte) return; z.dataset.monte = "1";
   const page = z.dataset.documents, estProf = !!prof(), CLE = "classe.documents." + page, estMeth = page === "methodes";
   /* groupe où un document se range : sa fiche (Méthodes) ou sa partie */
-  const grp = d => estMeth ? mFiche(d) : (d.rub || "");
+  const grp = d => estMeth ? mFiche(d) + (mEx(d) ? "e" : "r") : (d.rub || "");
   let D = null, quand = 0, choix = {};
   try{ choix = JSON.parse(sessionStorage.getItem(CLE)) || {}; }catch(e){}
   /* la classe choisie par l'enseignant est la même sur toutes les pages */
@@ -127,7 +129,7 @@ function monter(z){
     if(estProf) bas += '<button type="button" class="dpg-b" data-modifier="' + esc(d.id) + '" aria-label="Modifier' + nom + '">Modifier</button>'
       + '<span class="dpg-or"><button type="button" data-monter="' + esc(d.id) + '"' + (i ? "" : " disabled") + ' title="Monter" aria-label="Monter' + nom + '">' + HAUT + '</button><button type="button" data-descendre="' + esc(d.id) + '"' + (i < G.length - 1 ? "" : " disabled") + ' title="Descendre" aria-label="Descendre' + nom + '">' + BAS + '</button></span>';
     return '<li class="dpg-ld ' + (estProf ? "dpg-e-" + (e || "varie") : ouvert ? "dpg-e-ouvert" : "dpg-e-gris") + '" data-id="' + esc(d.id) + '"><span class="dpg-no">' + num + '</span>'
-      + '<div class="dpg-lt"><span class="dpg-lti">' + esc(d.titre) + '</span><span class="dpg-lm">' + [infos, niv].filter(Boolean).join(" · ") + '</span></div>'
+      + '<div class="dpg-lt"><span class="dpg-lti">' + esc(d.titre) + '</span><span class="dpg-lm">' + [mEx(d) ? "Entrainement" : "Fiche de référence", infos, niv].filter(Boolean).join(" · ") + '</span></div>'
       + (bas ? '<div class="dpg-a">' + bas + '</div>' : '<span class="dpg-f">Pas encore ouvert</span>')
       + (estProf && !D.seul && visees().length ? '<div class="dpg-et"><div class="dpg-seg" role="group" aria-label="État pour la classe choisie">' + ETATS.map(x => '<button type="button" data-etat="' + x[0] + '" aria-pressed="' + (x[0] === e) + '">' + x[1] + '</button>').join("") + '</div>' + (e ? "" : '<span class="dpg-v">Différent selon les classes</span>') + '</div>' : "")
       + '</li>';
@@ -149,9 +151,9 @@ function monter(z){
     let h = "";
     M_PARTIES.forEach(([l, t, F]) => {
       const it = F.filter(f => col === undefined || M_PALIERS[f][col] || L.some(d => mFiche(d) === f)).map(f => {
-        const G = L.filter(d => mFiche(d) === f), rep = n ? [M_ANNEE[n].l.filter(x => x[1] === f).map(x => x[0]).join(", "), M_PALIERS[f][col]].filter(Boolean).join(" · ") : "";
+        const G = L.filter(d => mFiche(d) === f && !mEx(d)).concat(L.filter(d => mFiche(d) === f && mEx(d))), rep = n ? [M_ANNEE[n].l.filter(x => x[1] === f).map(x => x[0]).join(", "), M_PALIERS[f][col]].filter(Boolean).join(" · ") : "";
         return '<li class="dpg-fi" data-fiche="' + f + '" tabindex="-1"><div class="dpg-fh"><span class="dpg-fn">' + f + '</span><h4>' + esc(M_FICHES[f]) + '</h4>' + (rep ? '<span class="dpg-fr">' + esc(rep) + '</span>' : "") + '</div>'
-          + (G.length ? '<ol class="dpg-fl">' + G.map((d, i) => ligne(d, f + "." + (i + 1), i, G)).join("") + '</ol>' : '<p class="dpg-av">Fiche à venir</p>') + '</li>';
+          + (G.length ? '<ol class="dpg-fl">' + G.map((d, i) => { const S = G.filter(x => mEx(x) === mEx(d)); return ligne(d, f + "." + (i + 1), S.indexOf(d), S); }).join("") + '</ol>' : '<p class="dpg-av">Fiche à venir</p>') + '</li>';
       });
       if(it.length) h += '<section class="dpg-pa"><h3 class="dpg-rub">' + l + '. ' + esc(t) + '</h3><ol class="dpg-fs">' + it.join("") + '</ol></section>';
     });
@@ -257,6 +259,7 @@ function monter(z){
       + (unLien ? '<label>Adresse<input type="url" name="url" maxlength="1000" required placeholder="https://" value="' + esc(d ? d.url : "") + '"></label>' : '<label>' + (d ? "Remplacer le fichier (facultatif)" : "Fichier") + '<input type="file" name="f" accept=".pdf,.png,.jpg,.jpeg,.webp,.mp3,.docx,.pptx,.xlsx,.odt,.odp,.ods"' + (d ? "" : " required") + '><small>PDF, image, Word, PowerPoint, Excel, OpenDocument ou MP3, ' + Math.floor(D.max / 1048576) + '\u00a0Mo au plus</small></label>')
       + '<label>Titre<input type="text" name="titre" maxlength="120" required value="' + esc(d ? d.titre : "") + '"></label>'
       + (estMeth ? '<label>Fiche<select class="dpg-s" name="fiche"><option value="0">Aucune (autres documents)</option>' + M_PARTIES.map(p => '<optgroup label="' + p[0] + '. ' + esc(p[1]) + '">' + p[2].map(f => '<option value="' + f + '"' + (d && mFiche(d) === f ? " selected" : "") + '>' + f + '. ' + esc(M_FICHES[f]) + '</option>').join("") + '</optgroup>').join("") + '</select><small>Le document se range sous cette fiche et prend son numéro.</small></label>'
+        + '<label>Sorte de document<select class="dpg-s" name="sorte"><option value="">Fiche de référence (la même de la 6ᵉ à la 3ᵉ)</option><option value="Entrainement"' + (d && mEx(d) ? " selected" : "") + '>Entrainement (exercices d’application, par niveau)</option></select></label>'
       : '<label>Description (facultatif)<textarea name="desc" rows="2" maxlength="300">' + esc(d ? d.desc : "") + '</textarea></label>'
       + '<label>Partie de la page (facultatif)<input type="text" name="rub" maxlength="60" list="dpg-rubs" value="' + esc(d ? d.rub : "") + '"><small>Par exemple «' + "\u00a0" + '1ᵉʳ trimestre' + "\u00a0" + '»' + NB + ': les documents d’une même partie sont regroupés sous ce titre.</small><datalist id="dpg-rubs">' + [...new Set(D.docs.map(x => x.rub).filter(Boolean))].map(r => '<option value="' + esc(r) + '">').join("") + '</datalist></label>')
       + '<fieldset><legend>Niveaux</legend>' + NIVEAUX.map(n => '<label class="dpg-ca"><input type="checkbox" name="niv" value="' + n[0] + '"' + (nivs.includes(n[0]) ? " checked" : "") + '>' + n[1] + '</label>').join("") + '</fieldset>'
@@ -277,7 +280,7 @@ function monter(z){
       if(x && x.size > D.max) return mal("Ce fichier est trop lourd" + NB + ": " + poids(x.size) + ".");
       occupe(true); const mot = ok.textContent; ok.textContent = x ? "Envoi…" : mot;
       try{
-        const corps = estMeth ? {page, id: d ? d.id : "", titre: f.titre.value, rub: d ? d.rub : "", desc: d ? d.desc : "", fiche: +f.fiche.value, niv: coches("niv"), classes: coches("cl")}
+        const corps = estMeth ? {page, id: d ? d.id : "", titre: f.titre.value, rub: f.sorte.value, desc: d ? d.desc : "", fiche: +f.fiche.value, niv: coches("niv"), classes: coches("cl")}
           : {page, id: d ? d.id : "", titre: f.titre.value, rub: f.rub.value, desc: f.desc.value, niv: coches("niv"), classes: coches("cl")};
         if(unLien) corps.url = f.url.value.trim();
         if(x){ corps.nom = x.name; corps.contenu = await new Promise((oui, non) => { const l = new FileReader(); l.onload = () => oui(l.result.split(",")[1] || ""); l.onerror = () => non(new Error("Ce fichier ne se lit pas.")); l.readAsDataURL(x); }); }

@@ -34,7 +34,8 @@
    ],
    "ext": "pdf",
    "pages": 2,
-   "fiche": 12
+   "fiche": 12,
+   "rub": "Entrainement"
   },
   {
    "id": "critique-booktube",
@@ -47,7 +48,8 @@
    ],
    "ext": "pdf",
    "pages": 2,
-   "fiche": 12
+   "fiche": 12,
+   "rub": "Entrainement"
   },
   {
    "id": "consigne",
@@ -101,7 +103,8 @@
    ],
    "ext": "pdf",
    "pages": 1,
-   "fiche": 7
+   "fiche": 7,
+   "rub": "Entrainement"
   },
   {
    "id": "champ-lexical",
@@ -126,7 +129,8 @@
    ],
    "ext": "pdf",
    "pages": 7,
-   "fiche": 1
+   "fiche": 1,
+   "rub": "Entrainement"
   }
  ]
 }
