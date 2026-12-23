@@ -65189,6 +65189,198 @@ Object.assign(window.CARTES_FC, {
    "Plus-que-parfait d’un verbe pronominal : <b><i>s’étaient</i></b> + participe passé accordé."
   ]
  ],
+ "ceint:conjugaison-4-orange": [
+  [
+   "<i>Quand tu ___ , nous partirons. (finir)</i>",
+   "auras fini",
+   [
+    "auras fini",
+    "aurais fini",
+    "as fini"
+   ],
+   "<b>Futur antérieur</b> : auxiliaire au futur (<i>aurai, serai</i>), action finie avant une autre action future. <b>Conditionnel passé</b> : auxiliaire au conditionnel (<i>aurais, serais</i>), action qui ne s’est pas réalisée ou regret."
+  ],
+  [
+   "<i>Si j’avais su, je ___ . (venir)</i>",
+   "serais venu",
+   [
+    "serais venu",
+    "serai venu",
+    "suis venu"
+   ],
+   "<b>Futur antérieur</b> : auxiliaire au futur (<i>aurai, serai</i>), action finie avant une autre action future. <b>Conditionnel passé</b> : auxiliaire au conditionnel (<i>aurais, serais</i>), action qui ne s’est pas réalisée ou regret."
+  ],
+  [
+   "<i>Dès qu’elle ___ , elle t’appellera. (arriver)</i>",
+   "sera arrivée",
+   [
+    "sera arrivée",
+    "serait arrivée",
+    "est arrivée"
+   ],
+   "<b>Futur antérieur</b> : auxiliaire au futur (<i>aurai, serai</i>), action finie avant une autre action future. <b>Conditionnel passé</b> : auxiliaire au conditionnel (<i>aurais, serais</i>), action qui ne s’est pas réalisée ou regret."
+  ],
+  [
+   "<i>Nous ___ plus tôt si le bus était passé. (arriver)</i>",
+   "serions arrivés",
+   [
+    "serions arrivés",
+    "serons arrivés",
+    "sommes arrivés"
+   ],
+   "<b>Futur antérieur</b> : auxiliaire au futur (<i>aurai, serai</i>), action finie avant une autre action future. <b>Conditionnel passé</b> : auxiliaire au conditionnel (<i>aurais, serais</i>), action qui ne s’est pas réalisée ou regret."
+  ],
+  [
+   "<i>Dans une heure, ils ___ leur travail. (terminer)</i>",
+   "auront terminé",
+   [
+    "auront terminé",
+    "auraient terminé",
+    "ont terminé"
+   ],
+   "<b>Futur antérieur</b> : auxiliaire au futur (<i>aurai, serai</i>), action finie avant une autre action future. <b>Conditionnel passé</b> : auxiliaire au conditionnel (<i>aurais, serais</i>), action qui ne s’est pas réalisée ou regret."
+  ],
+  [
+   "<i>À ta place, j’___ la vérité. (dire)</i>",
+   "aurais dit",
+   [
+    "aurais dit",
+    "aurai dit",
+    "ai dit"
+   ],
+   "<b>Futur antérieur</b> : auxiliaire au futur (<i>aurai, serai</i>), action finie avant une autre action future. <b>Conditionnel passé</b> : auxiliaire au conditionnel (<i>aurais, serais</i>), action qui ne s’est pas réalisée ou regret."
+  ],
+  [
+   "<i>Lorsque vous ___ , vous pourrez sortir. (manger)</i>",
+   "aurez mangé",
+   [
+    "aurez mangé",
+    "auriez mangé",
+    "avez mangé"
+   ],
+   "<b>Futur antérieur</b> : auxiliaire au futur (<i>aurai, serai</i>), action finie avant une autre action future. <b>Conditionnel passé</b> : auxiliaire au conditionnel (<i>aurais, serais</i>), action qui ne s’est pas réalisée ou regret."
+  ],
+  [
+   "<i>Si tu ne l’avais pas aidée, elle ___ . (échouer)</i>",
+   "aurait échoué",
+   [
+    "aurait échoué",
+    "aura échoué",
+    "a échoué"
+   ],
+   "<b>Futur antérieur</b> : auxiliaire au futur (<i>aurai, serai</i>), action finie avant une autre action future. <b>Conditionnel passé</b> : auxiliaire au conditionnel (<i>aurais, serais</i>), action qui ne s’est pas réalisée ou regret."
+  ],
+  [
+   "<i>Demain, à midi, j’___ mon exposé. (présenter)</i>",
+   "aurai présenté",
+   [
+    "aurai présenté",
+    "aurais présenté",
+    "ai présenté"
+   ],
+   "<b>Futur antérieur</b> : auxiliaire au futur (<i>aurai, serai</i>), action finie avant une autre action future. <b>Conditionnel passé</b> : auxiliaire au conditionnel (<i>aurais, serais</i>), action qui ne s’est pas réalisée ou regret."
+  ],
+  [
+   "<i>Si tu avais eu un téléphone, tu ___ m’avertir. (pouvoir)</i>",
+   "aurais pu",
+   [
+    "aurais pu",
+    "auras pu",
+    "as pu"
+   ],
+   "<b>Futur antérieur</b> : auxiliaire au futur (<i>aurai, serai</i>), action finie avant une autre action future. <b>Conditionnel passé</b> : auxiliaire au conditionnel (<i>aurais, serais</i>), action qui ne s’est pas réalisée ou regret."
+  ],
+  [
+   "<i>j’aurai chanté</i> est au…",
+   "futur antérieur",
+   [
+    "futur antérieur",
+    "conditionnel passé"
+   ],
+   "Futur antérieur : <i>aurai, auras, aura…</i> ; conditionnel passé : <b><i>aurais, aurait, aurions…</i></b> (avec un <i>-i-</i>)."
+  ],
+  [
+   "<i>j’aurais chanté</i> est au…",
+   "conditionnel passé",
+   [
+    "futur antérieur",
+    "conditionnel passé"
+   ],
+   "Futur antérieur : <i>aurai, auras, aura…</i> ; conditionnel passé : <b><i>aurais, aurait, aurions…</i></b> (avec un <i>-i-</i>)."
+  ],
+  [
+   "<i>nous serons partis</i> est au…",
+   "futur antérieur",
+   [
+    "futur antérieur",
+    "conditionnel passé"
+   ],
+   "Futur antérieur : <i>aurai, auras, aura…</i> ; conditionnel passé : <b><i>aurais, aurait, aurions…</i></b> (avec un <i>-i-</i>)."
+  ],
+  [
+   "<i>nous serions partis</i> est au…",
+   "conditionnel passé",
+   [
+    "futur antérieur",
+    "conditionnel passé"
+   ],
+   "Futur antérieur : <i>aurai, auras, aura…</i> ; conditionnel passé : <b><i>aurais, aurait, aurions…</i></b> (avec un <i>-i-</i>)."
+  ],
+  [
+   "<i>elle aura lu</i> est au…",
+   "futur antérieur",
+   [
+    "futur antérieur",
+    "conditionnel passé"
+   ],
+   "Futur antérieur : <i>aurai, auras, aura…</i> ; conditionnel passé : <b><i>aurais, aurait, aurions…</i></b> (avec un <i>-i-</i>)."
+  ],
+  [
+   "<i>elle aurait lu</i> est au…",
+   "conditionnel passé",
+   [
+    "futur antérieur",
+    "conditionnel passé"
+   ],
+   "Futur antérieur : <i>aurai, auras, aura…</i> ; conditionnel passé : <b><i>aurais, aurait, aurions…</i></b> (avec un <i>-i-</i>)."
+  ],
+  [
+   "<i>vous auriez vu</i> est au…",
+   "conditionnel passé",
+   [
+    "futur antérieur",
+    "conditionnel passé"
+   ],
+   "Futur antérieur : <i>aurai, auras, aura…</i> ; conditionnel passé : <b><i>aurais, aurait, aurions…</i></b> (avec un <i>-i-</i>)."
+  ],
+  [
+   "<i>ils auront vu</i> est au…",
+   "futur antérieur",
+   [
+    "futur antérieur",
+    "conditionnel passé"
+   ],
+   "Futur antérieur : <i>aurai, auras, aura…</i> ; conditionnel passé : <b><i>aurais, aurait, aurions…</i></b> (avec un <i>-i-</i>)."
+  ],
+  [
+   "<i>tu serais tombé</i> est au…",
+   "conditionnel passé",
+   [
+    "futur antérieur",
+    "conditionnel passé"
+   ],
+   "Futur antérieur : <i>aurai, auras, aura…</i> ; conditionnel passé : <b><i>aurais, aurait, aurions…</i></b> (avec un <i>-i-</i>)."
+  ],
+  [
+   "<i>tu seras tombé</i> est au…",
+   "futur antérieur",
+   [
+    "futur antérieur",
+    "conditionnel passé"
+   ],
+   "Futur antérieur : <i>aurai, auras, aura…</i> ; conditionnel passé : <b><i>aurais, aurait, aurions…</i></b> (avec un <i>-i-</i>)."
+  ]
+ ],
  "ceint:conjugaison-5-blanche": [
   [
    "<i>Le loup ___ la porte d’un coup.</i> (pousser)",
@@ -66785,6 +66977,208 @@ Object.assign(window.CARTES_FC, {
    "<b><i>C’est… que</i></b> encadre le complément <i>à Lyon</i>."
   ]
  ],
+ "ceint:grammaire-3-jaune": [
+  [
+   "Dans <i>Quoiqu’il soit fatigué, il continue.</i>, la subordonnée <i>Quoiqu’il soit fatigué</i> exprime…",
+   "la concession",
+   [
+    "la concession",
+    "la condition",
+    "le temps"
+   ],
+   "<b>Concession</b> : <i>bien que, quoique, même si</i> (le fait n’empêche pas l’autre) ; <b>condition</b> : <i>si, à condition que, pourvu que, au cas où</i> ; <b>temps</b> : <i>avant que, après que, tandis que, alors que</i>."
+  ],
+  [
+   "Dans <i>Si tu te dépêches, tu auras ton bus.</i>, la subordonnée <i>Si tu te dépêches</i> exprime…",
+   "la condition",
+   [
+    "la concession",
+    "la condition",
+    "le temps"
+   ],
+   "<b>Concession</b> : <i>bien que, quoique, même si</i> (le fait n’empêche pas l’autre) ; <b>condition</b> : <i>si, à condition que, pourvu que, au cas où</i> ; <b>temps</b> : <i>avant que, après que, tandis que, alors que</i>."
+  ],
+  [
+   "Dans <i>Avant que la nuit tombe, rentrez.</i>, la subordonnée <i>Avant que la nuit tombe</i> exprime…",
+   "le temps",
+   [
+    "la concession",
+    "la condition",
+    "le temps"
+   ],
+   "<b>Concession</b> : <i>bien que, quoique, même si</i> (le fait n’empêche pas l’autre) ; <b>condition</b> : <i>si, à condition que, pourvu que, au cas où</i> ; <b>temps</b> : <i>avant que, après que, tandis que, alors que</i>."
+  ],
+  [
+   "Dans <i>Même si tu refuses, je viendrai.</i>, la subordonnée <i>Même si tu refuses</i> exprime…",
+   "la concession",
+   [
+    "la concession",
+    "la condition",
+    "le temps"
+   ],
+   "<b>Concession</b> : <i>bien que, quoique, même si</i> (le fait n’empêche pas l’autre) ; <b>condition</b> : <i>si, à condition que, pourvu que, au cas où</i> ; <b>temps</b> : <i>avant que, après que, tandis que, alors que</i>."
+  ],
+  [
+   "Dans <i>À condition que tu m’aides, je finirai.</i>, la subordonnée <i>À condition que tu m’aides</i> exprime…",
+   "la condition",
+   [
+    "la concession",
+    "la condition",
+    "le temps"
+   ],
+   "<b>Concession</b> : <i>bien que, quoique, même si</i> (le fait n’empêche pas l’autre) ; <b>condition</b> : <i>si, à condition que, pourvu que, au cas où</i> ; <b>temps</b> : <i>avant que, après que, tandis que, alors que</i>."
+  ],
+  [
+   "Dans <i>Après qu’il eut parlé, tous se turent.</i>, la subordonnée <i>Après qu’il eut parlé</i> exprime…",
+   "le temps",
+   [
+    "la concession",
+    "la condition",
+    "le temps"
+   ],
+   "<b>Concession</b> : <i>bien que, quoique, même si</i> (le fait n’empêche pas l’autre) ; <b>condition</b> : <i>si, à condition que, pourvu que, au cas où</i> ; <b>temps</b> : <i>avant que, après que, tandis que, alors que</i>."
+  ],
+  [
+   "Dans <i>Bien qu’elle ait peur, elle avance.</i>, la subordonnée <i>Bien qu’elle ait peur</i> exprime…",
+   "la concession",
+   [
+    "la concession",
+    "la condition",
+    "le temps"
+   ],
+   "<b>Concession</b> : <i>bien que, quoique, même si</i> (le fait n’empêche pas l’autre) ; <b>condition</b> : <i>si, à condition que, pourvu que, au cas où</i> ; <b>temps</b> : <i>avant que, après que, tandis que, alors que</i>."
+  ],
+  [
+   "Dans <i>Pourvu qu’il fasse beau, nous irons à la plage.</i>, la subordonnée <i>Pourvu qu’il fasse beau</i> exprime…",
+   "la condition",
+   [
+    "la concession",
+    "la condition",
+    "le temps"
+   ],
+   "<b>Concession</b> : <i>bien que, quoique, même si</i> (le fait n’empêche pas l’autre) ; <b>condition</b> : <i>si, à condition que, pourvu que, au cas où</i> ; <b>temps</b> : <i>avant que, après que, tandis que, alors que</i>."
+  ],
+  [
+   "Dans <i>Tandis qu’il lisait, elle peignait.</i>, la subordonnée <i>Tandis qu’il lisait</i> exprime…",
+   "le temps",
+   [
+    "la concession",
+    "la condition",
+    "le temps"
+   ],
+   "<b>Concession</b> : <i>bien que, quoique, même si</i> (le fait n’empêche pas l’autre) ; <b>condition</b> : <i>si, à condition que, pourvu que, au cas où</i> ; <b>temps</b> : <i>avant que, après que, tandis que, alors que</i>."
+  ],
+  [
+   "Dans <i>Au cas où tu te perdrais, appelle-moi.</i>, la subordonnée <i>Au cas où tu te perdrais</i> exprime…",
+   "la condition",
+   [
+    "la concession",
+    "la condition",
+    "le temps"
+   ],
+   "<b>Concession</b> : <i>bien que, quoique, même si</i> (le fait n’empêche pas l’autre) ; <b>condition</b> : <i>si, à condition que, pourvu que, au cas où</i> ; <b>temps</b> : <i>avant que, après que, tandis que, alors que</i>."
+  ],
+  [
+   "Dans <i>Alors que nous dinions, l’orage éclata.</i>, la subordonnée <i>Alors que nous dinions</i> exprime…",
+   "le temps",
+   [
+    "la concession",
+    "la condition",
+    "le temps"
+   ],
+   "<b>Concession</b> : <i>bien que, quoique, même si</i> (le fait n’empêche pas l’autre) ; <b>condition</b> : <i>si, à condition que, pourvu que, au cas où</i> ; <b>temps</b> : <i>avant que, après que, tandis que, alors que</i>."
+  ],
+  [
+   "Dans <i>Encore que ce soit difficile, essayons.</i>, la subordonnée <i>Encore que ce soit difficile</i> exprime…",
+   "la concession",
+   [
+    "la concession",
+    "la condition",
+    "le temps"
+   ],
+   "<b>Concession</b> : <i>bien que, quoique, même si</i> (le fait n’empêche pas l’autre) ; <b>condition</b> : <i>si, à condition que, pourvu que, au cas où</i> ; <b>temps</b> : <i>avant que, après que, tandis que, alors que</i>."
+  ],
+  [
+   "<i>Bien qu’elle ___ fatiguée, elle sort.</i>",
+   "soit",
+   [
+    "est",
+    "soit",
+    "sera"
+   ],
+   "<i>bien que, quoique, avant que, pourvu que</i> + <b>subjonctif</b> ; <i>après que, même si</i> + indicatif ; <i>si</i> + imparfait → conditionnel ; <i>au cas où</i> + conditionnel."
+  ],
+  [
+   "<i>Avant que tu ___ , range ta chambre.</i>",
+   "partes",
+   [
+    "pars",
+    "partes",
+    "partiras"
+   ],
+   "<i>bien que, quoique, avant que, pourvu que</i> + <b>subjonctif</b> ; <i>après que, même si</i> + indicatif ; <i>si</i> + imparfait → conditionnel ; <i>au cas où</i> + conditionnel."
+  ],
+  [
+   "<i>Après qu’il ___ , nous partirons.</i>",
+   "aura mangé",
+   [
+    "aura mangé",
+    "ait mangé",
+    "mange"
+   ],
+   "<i>bien que, quoique, avant que, pourvu que</i> + <b>subjonctif</b> ; <i>après que, même si</i> + indicatif ; <i>si</i> + imparfait → conditionnel ; <i>au cas où</i> + conditionnel."
+  ],
+  [
+   "<i>Si tu ___ ce livre, tu l’aimerais.</i>",
+   "lisais",
+   [
+    "lirais",
+    "lisais",
+    "liras"
+   ],
+   "<i>bien que, quoique, avant que, pourvu que</i> + <b>subjonctif</b> ; <i>après que, même si</i> + indicatif ; <i>si</i> + imparfait → conditionnel ; <i>au cas où</i> + conditionnel."
+  ],
+  [
+   "<i>Pourvu qu’elle ___ à l’heure !</i>",
+   "arrive",
+   [
+    "arrive",
+    "arrivera",
+    "arrivait"
+   ],
+   "<i>bien que, quoique, avant que, pourvu que</i> + <b>subjonctif</b> ; <i>après que, même si</i> + indicatif ; <i>si</i> + imparfait → conditionnel ; <i>au cas où</i> + conditionnel."
+  ],
+  [
+   "<i>Au cas où il ___ , prends un parapluie.</i>",
+   "pleuvrait",
+   [
+    "pleut",
+    "pleuvrait",
+    "pleuve"
+   ],
+   "<i>bien que, quoique, avant que, pourvu que</i> + <b>subjonctif</b> ; <i>après que, même si</i> + indicatif ; <i>si</i> + imparfait → conditionnel ; <i>au cas où</i> + conditionnel."
+  ],
+  [
+   "<i>Même si tu ___ , je t’attendrai.</i>",
+   "tardes",
+   [
+    "tardes",
+    "tardiez",
+    "tarderais"
+   ],
+   "<i>bien que, quoique, avant que, pourvu que</i> + <b>subjonctif</b> ; <i>après que, même si</i> + indicatif ; <i>si</i> + imparfait → conditionnel ; <i>au cas où</i> + conditionnel."
+  ],
+  [
+   "<i>Quoique nous ___ en retard, on nous a servis.</i>",
+   "soyons",
+   [
+    "sommes",
+    "soyons",
+    "serons"
+   ],
+   "<i>bien que, quoique, avant que, pourvu que</i> + <b>subjonctif</b> ; <i>après que, même si</i> + indicatif ; <i>si</i> + imparfait → conditionnel ; <i>au cas où</i> + conditionnel."
+  ]
+ ],
  "ceint:grammaire-3-orange": [
   [
    "<i>Où as-tu caché le cadeau ?</i> C’est une…",
@@ -66975,6 +67369,404 @@ Object.assign(window.CARTES_FC, {
     "qu’est-ce qui a cassé le vase."
    ],
    "<b><i>qui</i></b> reste <i>qui</i> ; pas de point d’interrogation."
+  ]
+ ],
+ "ceint:grammaire-3-verte": [
+  [
+   "Dans <i>Les élèves ont élu Samia déléguée.</i>, <i>déléguée</i> est…",
+   "attribut du COD",
+   [
+    "épithète",
+    "attribut du sujet",
+    "attribut du COD"
+   ],
+   "L’<b>attribut du COD</b> caractérise le COD par l’intermédiaire du verbe (<i>élire, trouver, rendre, nommer, déclarer, croire, considérer comme</i>) ; on ne peut pas le supprimer sans changer le sens."
+  ],
+  [
+   "Dans <i>Je trouve ce livre passionnant.</i>, <i>passionnant</i> est…",
+   "attribut du COD",
+   [
+    "épithète",
+    "attribut du sujet",
+    "attribut du COD"
+   ],
+   "L’<b>attribut du COD</b> caractérise le COD par l’intermédiaire du verbe (<i>élire, trouver, rendre, nommer, déclarer, croire, considérer comme</i>) ; on ne peut pas le supprimer sans changer le sens."
+  ],
+  [
+   "Dans <i>J’ai acheté un livre passionnant.</i>, <i>passionnant</i> est…",
+   "épithète",
+   [
+    "épithète",
+    "attribut du sujet",
+    "attribut du COD"
+   ],
+   "L’<b>attribut du COD</b> caractérise le COD par l’intermédiaire du verbe (<i>élire, trouver, rendre, nommer, déclarer, croire, considérer comme</i>) ; on ne peut pas le supprimer sans changer le sens."
+  ],
+  [
+   "Dans <i>Ce livre semble passionnant.</i>, <i>passionnant</i> est…",
+   "attribut du sujet",
+   [
+    "épithète",
+    "attribut du sujet",
+    "attribut du COD"
+   ],
+   "L’<b>attribut du COD</b> caractérise le COD par l’intermédiaire du verbe (<i>élire, trouver, rendre, nommer, déclarer, croire, considérer comme</i>) ; on ne peut pas le supprimer sans changer le sens."
+  ],
+  [
+   "Dans <i>Le juge a déclaré l’homme coupable.</i>, <i>coupable</i> est…",
+   "attribut du COD",
+   [
+    "épithète",
+    "attribut du sujet",
+    "attribut du COD"
+   ],
+   "L’<b>attribut du COD</b> caractérise le COD par l’intermédiaire du verbe (<i>élire, trouver, rendre, nommer, déclarer, croire, considérer comme</i>) ; on ne peut pas le supprimer sans changer le sens."
+  ],
+  [
+   "Dans <i>La pluie rend les routes glissantes.</i>, <i>glissantes</i> est…",
+   "attribut du COD",
+   [
+    "épithète",
+    "attribut du sujet",
+    "attribut du COD"
+   ],
+   "L’<b>attribut du COD</b> caractérise le COD par l’intermédiaire du verbe (<i>élire, trouver, rendre, nommer, déclarer, croire, considérer comme</i>) ; on ne peut pas le supprimer sans changer le sens."
+  ],
+  [
+   "Dans <i>Les routes glissantes sont dangereuses.</i>, <i>glissantes</i> est…",
+   "épithète",
+   [
+    "épithète",
+    "attribut du sujet",
+    "attribut du COD"
+   ],
+   "L’<b>attribut du COD</b> caractérise le COD par l’intermédiaire du verbe (<i>élire, trouver, rendre, nommer, déclarer, croire, considérer comme</i>) ; on ne peut pas le supprimer sans changer le sens."
+  ],
+  [
+   "Dans <i>On a nommé Karim capitaine.</i>, <i>capitaine</i> est…",
+   "attribut du COD",
+   [
+    "épithète",
+    "attribut du sujet",
+    "attribut du COD"
+   ],
+   "L’<b>attribut du COD</b> caractérise le COD par l’intermédiaire du verbe (<i>élire, trouver, rendre, nommer, déclarer, croire, considérer comme</i>) ; on ne peut pas le supprimer sans changer le sens."
+  ],
+  [
+   "Dans <i>Karim est devenu capitaine.</i>, <i>capitaine</i> est…",
+   "attribut du sujet",
+   [
+    "épithète",
+    "attribut du sujet",
+    "attribut du COD"
+   ],
+   "L’<b>attribut du COD</b> caractérise le COD par l’intermédiaire du verbe (<i>élire, trouver, rendre, nommer, déclarer, croire, considérer comme</i>) ; on ne peut pas le supprimer sans changer le sens."
+  ],
+  [
+   "Dans <i>Elle croit son frère malade.</i>, <i>malade</i> est…",
+   "attribut du COD",
+   [
+    "épithète",
+    "attribut du sujet",
+    "attribut du COD"
+   ],
+   "L’<b>attribut du COD</b> caractérise le COD par l’intermédiaire du verbe (<i>élire, trouver, rendre, nommer, déclarer, croire, considérer comme</i>) ; on ne peut pas le supprimer sans changer le sens."
+  ],
+  [
+   "Dans <i>Mes amis me trouvent bavard.</i>, <i>bavard</i> est…",
+   "attribut du COD",
+   [
+    "épithète",
+    "attribut du sujet",
+    "attribut du COD"
+   ],
+   "L’<b>attribut du COD</b> caractérise le COD par l’intermédiaire du verbe (<i>élire, trouver, rendre, nommer, déclarer, croire, considérer comme</i>) ; on ne peut pas le supprimer sans changer le sens."
+  ],
+  [
+   "Dans <i>Je considère cette idée comme excellente.</i>, <i>comme excellente</i> est…",
+   "attribut du COD",
+   [
+    "épithète",
+    "attribut du sujet",
+    "attribut du COD"
+   ],
+   "L’<b>attribut du COD</b> caractérise le COD par l’intermédiaire du verbe (<i>élire, trouver, rendre, nommer, déclarer, croire, considérer comme</i>) ; on ne peut pas le supprimer sans changer le sens."
+  ],
+  [
+   "<i>On a jugé ces garçons ___ . (innocent)</i>",
+   "innocents",
+   [
+    "innocent",
+    "innocents",
+    "innocentes"
+   ],
+   "L’attribut du COD s’accorde avec le <b>COD</b>."
+  ],
+  [
+   "<i>Je trouve tes amies ___ . (drôle)</i>",
+   "drôles",
+   [
+    "drôle",
+    "drôles"
+   ],
+   "L’attribut du COD s’accorde avec le <b>COD</b>."
+  ],
+  [
+   "<i>Le soleil rend les fraises ___ . (sucré)</i>",
+   "sucrées",
+   [
+    "sucré",
+    "sucrés",
+    "sucrées"
+   ],
+   "L’attribut du COD s’accorde avec le <b>COD</b>."
+  ],
+  [
+   "<i>On croyait la ville ___ . (désert)</i>",
+   "déserte",
+   [
+    "désert",
+    "déserte",
+    "désertes"
+   ],
+   "L’attribut du COD s’accorde avec le <b>COD</b>."
+  ],
+  [
+   "Quelle phrase contient un attribut du COD ?",
+   "Ses parents l’ont appelée Inès.",
+   [
+    "Inès appelle ses parents.",
+    "Ses parents l’ont appelée Inès.",
+    "Ses parents ont appelé Inès."
+   ],
+   "Cherche un <b>COD</b> suivi d’un mot qui le <b>caractérise</b> grâce au verbe."
+  ],
+  [
+   "Quelle phrase contient un attribut du COD ?",
+   "Le froid rend les mains rouges.",
+   [
+    "Le froid est rouge.",
+    "Le froid rend les mains rouges.",
+    "Les mains rouges ont froid."
+   ],
+   "Cherche un <b>COD</b> suivi d’un mot qui le <b>caractérise</b> grâce au verbe."
+  ],
+  [
+   "Quelle phrase contient un attribut du COD ?",
+   "On l’a choisi comme chef.",
+   [
+    "Il parle au chef.",
+    "Le chef a choisi.",
+    "On l’a choisi comme chef."
+   ],
+   "Cherche un <b>COD</b> suivi d’un mot qui le <b>caractérise</b> grâce au verbe."
+  ],
+  [
+   "Quelle phrase contient un attribut du COD ?",
+   "Tu trouves ce plat trop salé.",
+   [
+    "Ce plat est trop salé.",
+    "Tu manges ce plat salé.",
+    "Tu trouves ce plat trop salé."
+   ],
+   "Cherche un <b>COD</b> suivi d’un mot qui le <b>caractérise</b> grâce au verbe."
+  ]
+ ],
+ "ceint:grammaire-4-bleue": [
+  [
+   "<i>Le chat est nourri par Lina.</i> La phrase est à la voix…",
+   "passive",
+   [
+    "active",
+    "passive"
+   ],
+   "Voix <b>passive</b> : le sujet <b>subit</b> l’action (<i>être</i> + participe, souvent <i>par</i>). Attention : <i>elle est partie</i> est un passé composé actif."
+  ],
+  [
+   "<i>Lina nourrit le chat.</i> La phrase est à la voix…",
+   "active",
+   [
+    "active",
+    "passive"
+   ],
+   "Voix <b>passive</b> : le sujet <b>subit</b> l’action (<i>être</i> + participe, souvent <i>par</i>). Attention : <i>elle est partie</i> est un passé composé actif."
+  ],
+  [
+   "<i>La ville a été détruite par l’orage.</i> La phrase est à la voix…",
+   "passive",
+   [
+    "active",
+    "passive"
+   ],
+   "Voix <b>passive</b> : le sujet <b>subit</b> l’action (<i>être</i> + participe, souvent <i>par</i>). Attention : <i>elle est partie</i> est un passé composé actif."
+  ],
+  [
+   "<i>Le facteur apporte le courrier.</i> La phrase est à la voix…",
+   "active",
+   [
+    "active",
+    "passive"
+   ],
+   "Voix <b>passive</b> : le sujet <b>subit</b> l’action (<i>être</i> + participe, souvent <i>par</i>). Attention : <i>elle est partie</i> est un passé composé actif."
+  ],
+  [
+   "<i>Les élèves seront félicités par le directeur.</i> La phrase est à la voix…",
+   "passive",
+   [
+    "active",
+    "passive"
+   ],
+   "Voix <b>passive</b> : le sujet <b>subit</b> l’action (<i>être</i> + participe, souvent <i>par</i>). Attention : <i>elle est partie</i> est un passé composé actif."
+  ],
+  [
+   "<i>Elle est partie à huit heures.</i> La phrase est à la voix…",
+   "active",
+   [
+    "active",
+    "passive"
+   ],
+   "Voix <b>passive</b> : le sujet <b>subit</b> l’action (<i>être</i> + participe, souvent <i>par</i>). Attention : <i>elle est partie</i> est un passé composé actif."
+  ],
+  [
+   "<i>Le gâteau a été mangé.</i> La phrase est à la voix…",
+   "passive",
+   [
+    "active",
+    "passive"
+   ],
+   "Voix <b>passive</b> : le sujet <b>subit</b> l’action (<i>être</i> + participe, souvent <i>par</i>). Attention : <i>elle est partie</i> est un passé composé actif."
+  ],
+  [
+   "<i>Ils sont arrivés hier.</i> La phrase est à la voix…",
+   "active",
+   [
+    "active",
+    "passive"
+   ],
+   "Voix <b>passive</b> : le sujet <b>subit</b> l’action (<i>être</i> + participe, souvent <i>par</i>). Attention : <i>elle est partie</i> est un passé composé actif."
+  ],
+  [
+   "Mets à la voix passive : <i>Le vent emporte les feuilles.</i>",
+   "Les feuilles sont emportées par le vent.",
+   [
+    "Les feuilles sont emportées par le vent.",
+    "Les feuilles ont emporté le vent.",
+    "Le vent est emporté par les feuilles."
+   ],
+   "Le COD devient sujet ; <i>être</i> se met <b>au temps du verbe actif</b> ; le sujet devient complément d’agent."
+  ],
+  [
+   "Mets à la voix passive : <i>La police arrêtera le voleur.</i>",
+   "Le voleur sera arrêté par la police.",
+   [
+    "Le voleur sera arrêté par la police.",
+    "Le voleur est arrêté par la police.",
+    "La police sera arrêtée par le voleur."
+   ],
+   "Le COD devient sujet ; <i>être</i> se met <b>au temps du verbe actif</b> ; le sujet devient complément d’agent."
+  ],
+  [
+   "Mets à la voix passive : <i>Un enfant a trouvé le trésor.</i>",
+   "Le trésor a été trouvé par un enfant.",
+   [
+    "Le trésor a été trouvé par un enfant.",
+    "Le trésor est trouvé par un enfant.",
+    "Un enfant a été trouvé par le trésor."
+   ],
+   "Le COD devient sujet ; <i>être</i> se met <b>au temps du verbe actif</b> ; le sujet devient complément d’agent."
+  ],
+  [
+   "Mets à la voix passive : <i>Le maire inaugurait la salle.</i>",
+   "La salle était inaugurée par le maire.",
+   [
+    "La salle était inaugurée par le maire.",
+    "La salle a été inaugurée par le maire.",
+    "Le maire était inauguré par la salle."
+   ],
+   "Le COD devient sujet ; <i>être</i> se met <b>au temps du verbe actif</b> ; le sujet devient complément d’agent."
+  ],
+  [
+   "Dans <i>Le match a été gagné par notre équipe.</i>, le complément d’agent est…",
+   "par notre équipe",
+   [
+    "Le match",
+    "a été gagné",
+    "par notre équipe"
+   ],
+   "Le <b>complément d’agent</b> (introduit par <i>par</i> ou <i>de</i>) désigne celui qui fait l’action ; il peut être absent."
+  ],
+  [
+   "Dans <i>La lettre est écrite par Sami.</i>, qui fait l’action ?",
+   "Sami",
+   [
+    "la lettre",
+    "Sami"
+   ],
+   "Le <b>complément d’agent</b> (introduit par <i>par</i> ou <i>de</i>) désigne celui qui fait l’action ; il peut être absent."
+  ],
+  [
+   "Dans <i>Ce château fut bâti au Moyen Âge.</i>, le complément d’agent…",
+   "n’est pas exprimé",
+   [
+    "n’est pas exprimé",
+    "est au Moyen Âge",
+    "est ce château"
+   ],
+   "Le <b>complément d’agent</b> (introduit par <i>par</i> ou <i>de</i>) désigne celui qui fait l’action ; il peut être absent."
+  ],
+  [
+   "Dans <i>Il est aimé de tous.</i>, le complément d’agent est…",
+   "de tous",
+   [
+    "Il",
+    "est aimé",
+    "de tous"
+   ],
+   "Le <b>complément d’agent</b> (introduit par <i>par</i> ou <i>de</i>) désigne celui qui fait l’action ; il peut être absent."
+  ],
+  [
+   "<i>La route sera réparée.</i> À quel temps est le verbe à la voix passive ?",
+   "futur",
+   [
+    "présent",
+    "imparfait",
+    "futur",
+    "passé composé"
+   ],
+   "Le temps d’un verbe passif est celui de l’<b>auxiliaire <i>être</i></b> : <i>sera</i> (futur), <i>est</i> (présent), <i>était</i> (imparfait), <i>a été</i> (passé composé)."
+  ],
+  [
+   "<i>La route est réparée.</i> À quel temps est le verbe à la voix passive ?",
+   "présent",
+   [
+    "présent",
+    "imparfait",
+    "futur",
+    "passé composé"
+   ],
+   "Le temps d’un verbe passif est celui de l’<b>auxiliaire <i>être</i></b> : <i>sera</i> (futur), <i>est</i> (présent), <i>était</i> (imparfait), <i>a été</i> (passé composé)."
+  ],
+  [
+   "<i>La route était réparée.</i> À quel temps est le verbe à la voix passive ?",
+   "imparfait",
+   [
+    "présent",
+    "imparfait",
+    "futur",
+    "passé composé"
+   ],
+   "Le temps d’un verbe passif est celui de l’<b>auxiliaire <i>être</i></b> : <i>sera</i> (futur), <i>est</i> (présent), <i>était</i> (imparfait), <i>a été</i> (passé composé)."
+  ],
+  [
+   "<i>La route a été réparée.</i> À quel temps est le verbe à la voix passive ?",
+   "passé composé",
+   [
+    "présent",
+    "imparfait",
+    "futur",
+    "passé composé"
+   ],
+   "Le temps d’un verbe passif est celui de l’<b>auxiliaire <i>être</i></b> : <i>sera</i> (futur), <i>est</i> (présent), <i>était</i> (imparfait), <i>a été</i> (passé composé)."
   ]
  ],
  "ceint:grammaire-4-jaune": [
@@ -74229,6 +75021,200 @@ Object.assign(window.CARTES_FC, {
    "<i>ton frère et toi</i> = <b><i>vous</i></b>."
   ]
  ],
+ "ceint:orthographe-4-blanche": [
+  [
+   "<i>Les pommes que j’ai ___ étaient sucrées. (cueillir)</i>",
+   "cueillies",
+   [
+    "cueilli",
+    "cueillie",
+    "cueillies"
+   ],
+   "COD <i>que</i> = <i>les pommes</i>, placé <b>avant</b> : accord au féminin pluriel."
+  ],
+  [
+   "<i>Nous avons ___ des cerises. (cueillir)</i>",
+   "cueilli",
+   [
+    "cueilli",
+    "cueillies"
+   ],
+   "Le COD <i>des cerises</i> est placé <b>après</b> : pas d’accord."
+  ],
+  [
+   "<i>Ta lettre, je l’ai ___ hier. (recevoir)</i>",
+   "reçue",
+   [
+    "reçu",
+    "reçue",
+    "reçues"
+   ],
+   "<i>l’</i> = <i>ta lettre</i>, COD placé avant : accord au féminin."
+  ],
+  [
+   "<i>Quelles villes as-tu ___ ? (visiter)</i>",
+   "visitées",
+   [
+    "visité",
+    "visitées"
+   ],
+   "COD <i>quelles villes</i> placé avant : accord."
+  ],
+  [
+   "<i>Elle a ___ ses amies au parc. (retrouver)</i>",
+   "retrouvé",
+   [
+    "retrouvé",
+    "retrouvées"
+   ],
+   "COD placé <b>après</b> le verbe : pas d’accord."
+  ],
+  [
+   "<i>Les chiens que nous avons ___ sont doux. (adopter)</i>",
+   "adoptés",
+   [
+    "adopté",
+    "adoptés"
+   ],
+   "<i>que</i> = <i>les chiens</i>, COD placé avant : accord."
+  ],
+  [
+   "<i>Ces chansons, il les a ___ par cœur. (apprendre)</i>",
+   "apprises",
+   [
+    "appris",
+    "apprise",
+    "apprises"
+   ],
+   "<i>les</i> = <i>ces chansons</i>, COD placé avant : <i>apprises</i>."
+  ],
+  [
+   "<i>Les photos qu’elle a ___ sont floues. (prendre)</i>",
+   "prises",
+   [
+    "pris",
+    "prise",
+    "prises"
+   ],
+   "COD <i>qu’</i> = <i>les photos</i>, avant : accord féminin pluriel."
+  ],
+  [
+   "<i>Ils ont ___ toute la nuit. (marcher)</i>",
+   "marché",
+   [
+    "marché",
+    "marchés"
+   ],
+   "Pas de COD : le participe <b>ne s’accorde pas</b>."
+  ],
+  [
+   "<i>La maison qu’ils ont ___ est grande. (construire)</i>",
+   "construite",
+   [
+    "construit",
+    "construite",
+    "construites"
+   ],
+   "COD <i>qu’</i> = <i>la maison</i>, avant : accord féminin singulier."
+  ],
+  [
+   "<i>Mes clés ? Je les ai ___ ! (perdre)</i>",
+   "perdues",
+   [
+    "perdu",
+    "perdue",
+    "perdues"
+   ],
+   "<i>les</i> = <i>mes clés</i>, avant : accord."
+  ],
+  [
+   "<i>Combien de livres as-tu ___ ? (lire)</i>",
+   "lus",
+   [
+    "lu",
+    "lus"
+   ],
+   "COD <i>combien de livres</i> placé avant : accord."
+  ],
+  [
+   "<i>Elles ont ___ un gâteau. (préparer)</i>",
+   "préparé",
+   [
+    "préparé",
+    "préparées"
+   ],
+   "Avec <i>avoir</i>, on n’accorde <b>jamais avec le sujet</b>."
+  ],
+  [
+   "<i>Les gâteaux qu’il a ___ sont délicieux. (faire)</i>",
+   "faits",
+   [
+    "fait",
+    "faits"
+   ],
+   "COD <i>qu’</i> = <i>les gâteaux</i>, avant : <i>faits</i>."
+  ],
+  [
+   "Quelle phrase est bien écrite ?",
+   "La robe qu’elle a choisie est rouge.",
+   [
+    "La robe qu’elle a choisi est rouge.",
+    "La robe qu’elle a choisie est rouge.",
+    "La robe qu’elle a choisis est rouge."
+   ],
+   "Avec <i>avoir</i>, le participe s’accorde avec le <b>COD placé avant</b> le verbe, jamais avec le sujet."
+  ],
+  [
+   "Quelle phrase est bien écrite ?",
+   "Ces films, je les ai vus.",
+   [
+    "Ces films, je les ai vu.",
+    "Ces films, je les ai vue.",
+    "Ces films, je les ai vus."
+   ],
+   "Avec <i>avoir</i>, le participe s’accorde avec le <b>COD placé avant</b> le verbe, jamais avec le sujet."
+  ],
+  [
+   "Quelle phrase est bien écrite ?",
+   "Nous avons mangé des fraises.",
+   [
+    "Nous avons mangé des fraises.",
+    "Nous avons mangées des fraises.",
+    "Nous avons mangés des fraises."
+   ],
+   "Avec <i>avoir</i>, le participe s’accorde avec le <b>COD placé avant</b> le verbe, jamais avec le sujet."
+  ],
+  [
+   "Quelle phrase est bien écrite ?",
+   "Les amis que j’ai invités arrivent.",
+   [
+    "Les amis que j’ai invité arrivent.",
+    "Les amis que j’ai invitées arrivent.",
+    "Les amis que j’ai invités arrivent."
+   ],
+   "Avec <i>avoir</i>, le participe s’accorde avec le <b>COD placé avant</b> le verbe, jamais avec le sujet."
+  ],
+  [
+   "Quelle phrase est bien écrite ?",
+   "Elles ont beaucoup ri.",
+   [
+    "Elles ont beaucoup ri.",
+    "Elles ont beaucoup ries.",
+    "Elles ont beaucoup rit."
+   ],
+   "Avec <i>avoir</i>, le participe s’accorde avec le <b>COD placé avant</b> le verbe, jamais avec le sujet."
+  ],
+  [
+   "Quelle phrase est bien écrite ?",
+   "Les fautes qu’il a corrigées sont rares.",
+   [
+    "Les fautes qu’il a corrigé sont rares.",
+    "Les fautes qu’il a corrigées sont rares.",
+    "Les fautes qu’il a corrigés sont rares."
+   ],
+   "Avec <i>avoir</i>, le participe s’accorde avec le <b>COD placé avant</b> le verbe, jamais avec le sujet."
+  ]
+ ],
  "ceint:orthographe-4-bleue": [
   [
    "<i>___ les élèves sont sortis.</i>",
@@ -76509,6 +77495,399 @@ Object.assign(window.CARTES_FC, {
    "Le <b>féminin</b> fait entendre la lettre muette du masculin."
   ]
  ],
+ "ceint:orthographe-6-orange": [
+  [
+   "<i>Les enfants ___ dans le jardin. (courir)</i>",
+   "courent",
+   [
+    "court",
+    "courent",
+    "cours"
+   ],
+   "Le verbe s’accorde avec son <b>sujet</b> : on le trouve avec <i>c’est… qui</i>. Attention au nom placé entre les deux, et à <i>les</i> devant le verbe, qui n’est pas le sujet."
+  ],
+  [
+   "<i>Mon frère et ma sœur ___ au cinéma. (aller)</i>",
+   "vont",
+   [
+    "va",
+    "vont",
+    "vas"
+   ],
+   "Le verbe s’accorde avec son <b>sujet</b> : on le trouve avec <i>c’est… qui</i>. Attention au nom placé entre les deux, et à <i>les</i> devant le verbe, qui n’est pas le sujet."
+  ],
+  [
+   "<i>Tu ___ tes devoirs. (finir)</i>",
+   "finis",
+   [
+    "finis",
+    "finit",
+    "finissent"
+   ],
+   "Le verbe s’accorde avec son <b>sujet</b> : on le trouve avec <i>c’est… qui</i>. Attention au nom placé entre les deux, et à <i>les</i> devant le verbe, qui n’est pas le sujet."
+  ],
+  [
+   "<i>Le chat de mes voisins ___ fort. (miauler)</i>",
+   "miaule",
+   [
+    "miaule",
+    "miaulent"
+   ],
+   "Le verbe s’accorde avec son <b>sujet</b> : on le trouve avec <i>c’est… qui</i>. Attention au nom placé entre les deux, et à <i>les</i> devant le verbe, qui n’est pas le sujet."
+  ],
+  [
+   "<i>Nous ___ la table. (mettre)</i>",
+   "mettons",
+   [
+    "mettons",
+    "mettez",
+    "mettent"
+   ],
+   "Le verbe s’accorde avec son <b>sujet</b> : on le trouve avec <i>c’est… qui</i>. Attention au nom placé entre les deux, et à <i>les</i> devant le verbe, qui n’est pas le sujet."
+  ],
+  [
+   "<i>Les feuilles des arbres ___ . (tomber)</i>",
+   "tombent",
+   [
+    "tombe",
+    "tombent"
+   ],
+   "Le verbe s’accorde avec son <b>sujet</b> : on le trouve avec <i>c’est… qui</i>. Attention au nom placé entre les deux, et à <i>les</i> devant le verbe, qui n’est pas le sujet."
+  ],
+  [
+   "<i>Vous ___ très bien. (dessiner)</i>",
+   "dessinez",
+   [
+    "dessinez",
+    "dessinent",
+    "dessiner"
+   ],
+   "Le verbe s’accorde avec son <b>sujet</b> : on le trouve avec <i>c’est… qui</i>. Attention au nom placé entre les deux, et à <i>les</i> devant le verbe, qui n’est pas le sujet."
+  ],
+  [
+   "<i>Les fleurs du jardin ___ bon. (sentir)</i>",
+   "sentent",
+   [
+    "sent",
+    "sentent"
+   ],
+   "Le verbe s’accorde avec son <b>sujet</b> : on le trouve avec <i>c’est… qui</i>. Attention au nom placé entre les deux, et à <i>les</i> devant le verbe, qui n’est pas le sujet."
+  ],
+  [
+   "<i>Lina et toi ___ en retard. (être)</i>",
+   "êtes",
+   [
+    "est",
+    "êtes",
+    "sont"
+   ],
+   "Le verbe s’accorde avec son <b>sujet</b> : on le trouve avec <i>c’est… qui</i>. Attention au nom placé entre les deux, et à <i>les</i> devant le verbe, qui n’est pas le sujet."
+  ],
+  [
+   "<i>Le bruit des voitures ___ le bébé. (réveiller)</i>",
+   "réveille",
+   [
+    "réveille",
+    "réveillent"
+   ],
+   "Le verbe s’accorde avec son <b>sujet</b> : on le trouve avec <i>c’est… qui</i>. Attention au nom placé entre les deux, et à <i>les</i> devant le verbe, qui n’est pas le sujet."
+  ],
+  [
+   "<i>Mes parents ___ tard. (rentrer)</i>",
+   "rentrent",
+   [
+    "rentre",
+    "rentrent"
+   ],
+   "Le verbe s’accorde avec son <b>sujet</b> : on le trouve avec <i>c’est… qui</i>. Attention au nom placé entre les deux, et à <i>les</i> devant le verbe, qui n’est pas le sujet."
+  ],
+  [
+   "<i>Ma cousine et moi ___ amies. (être)</i>",
+   "sommes",
+   [
+    "sont",
+    "sommes",
+    "est"
+   ],
+   "Le verbe s’accorde avec son <b>sujet</b> : on le trouve avec <i>c’est… qui</i>. Attention au nom placé entre les deux, et à <i>les</i> devant le verbe, qui n’est pas le sujet."
+  ],
+  [
+   "<i>Je les ___ souvent. (voir)</i>",
+   "vois",
+   [
+    "vois",
+    "voient",
+    "voit"
+   ],
+   "Le verbe s’accorde avec son <b>sujet</b> : on le trouve avec <i>c’est… qui</i>. Attention au nom placé entre les deux, et à <i>les</i> devant le verbe, qui n’est pas le sujet."
+  ],
+  [
+   "<i>Les élèves de la classe ___ calmes. (rester)</i>",
+   "restent",
+   [
+    "reste",
+    "restent"
+   ],
+   "Le verbe s’accorde avec son <b>sujet</b> : on le trouve avec <i>c’est… qui</i>. Attention au nom placé entre les deux, et à <i>les</i> devant le verbe, qui n’est pas le sujet."
+  ],
+  [
+   "Dans <i>Les amis de Sami jouent.</i>, le verbe s’accorde avec…",
+   "Les amis",
+   [
+    "Les amis",
+    "Sami"
+   ],
+   "On cherche le sujet avec <b><i>c’est… qui</i></b> ou <b><i>ce sont… qui</i></b>."
+  ],
+  [
+   "Dans <i>Le sac des filles est lourd.</i>, le verbe s’accorde avec…",
+   "Le sac",
+   [
+    "Le sac",
+    "des filles"
+   ],
+   "On cherche le sujet avec <b><i>c’est… qui</i></b> ou <b><i>ce sont… qui</i></b>."
+  ],
+  [
+   "Dans <i>Je les appelle.</i>, le verbe s’accorde avec…",
+   "Je",
+   [
+    "Je",
+    "les"
+   ],
+   "On cherche le sujet avec <b><i>c’est… qui</i></b> ou <b><i>ce sont… qui</i></b>."
+  ],
+  [
+   "Dans <i>Le chien et le chat dorment.</i>, le sujet est…",
+   "Le chien et le chat",
+   [
+    "Le chien",
+    "le chat",
+    "Le chien et le chat"
+   ],
+   "On cherche le sujet avec <b><i>c’est… qui</i></b> ou <b><i>ce sont… qui</i></b>."
+  ],
+  [
+   "Dans <i>Ma tante les invite.</i>, le sujet est…",
+   "Ma tante",
+   [
+    "Ma tante",
+    "les"
+   ],
+   "On cherche le sujet avec <b><i>c’est… qui</i></b> ou <b><i>ce sont… qui</i></b>."
+  ],
+  [
+   "Dans <i>La couleur des murs plait.</i>, le verbe s’accorde avec…",
+   "La couleur",
+   [
+    "La couleur",
+    "des murs"
+   ],
+   "On cherche le sujet avec <b><i>c’est… qui</i></b> ou <b><i>ce sont… qui</i></b>."
+  ]
+ ],
+ "ceint:orthographe-6-verte": [
+  [
+   "<i>Mes cousines sont ___ hier. (arriver)</i>",
+   "arrivées",
+   [
+    "arrivé",
+    "arrivée",
+    "arrivées"
+   ],
+   "Avec l’auxiliaire <b><i>être</i></b>, le participe passé s’accorde avec le <b>sujet</b> (féminin <i>-e</i>, pluriel <i>-s</i>)."
+  ],
+  [
+   "<i>Le train est ___ à l’heure. (partir)</i>",
+   "parti",
+   [
+    "parti",
+    "partie",
+    "partis"
+   ],
+   "Avec l’auxiliaire <b><i>être</i></b>, le participe passé s’accorde avec le <b>sujet</b> (féminin <i>-e</i>, pluriel <i>-s</i>)."
+  ],
+  [
+   "<i>Ma tante est ___ au marché. (aller)</i>",
+   "allée",
+   [
+    "allé",
+    "allée",
+    "allés"
+   ],
+   "Avec l’auxiliaire <b><i>être</i></b>, le participe passé s’accorde avec le <b>sujet</b> (féminin <i>-e</i>, pluriel <i>-s</i>)."
+  ],
+  [
+   "<i>Les garçons sont ___ tôt. (rentrer)</i>",
+   "rentrés",
+   [
+    "rentré",
+    "rentrée",
+    "rentrés"
+   ],
+   "Avec l’auxiliaire <b><i>être</i></b>, le participe passé s’accorde avec le <b>sujet</b> (féminin <i>-e</i>, pluriel <i>-s</i>)."
+  ],
+  [
+   "<i>Nina est ___ dans le bus. (monter)</i>",
+   "montée",
+   [
+    "monté",
+    "montée",
+    "montées"
+   ],
+   "Avec l’auxiliaire <b><i>être</i></b>, le participe passé s’accorde avec le <b>sujet</b> (féminin <i>-e</i>, pluriel <i>-s</i>)."
+  ],
+  [
+   "<i>Mes parents sont ___ ce matin. (sortir)</i>",
+   "sortis",
+   [
+    "sorti",
+    "sortie",
+    "sortis"
+   ],
+   "Avec l’auxiliaire <b><i>être</i></b>, le participe passé s’accorde avec le <b>sujet</b> (féminin <i>-e</i>, pluriel <i>-s</i>)."
+  ],
+  [
+   "<i>La fenêtre est ___ . (ouvrir)</i>",
+   "ouverte",
+   [
+    "ouvert",
+    "ouverte",
+    "ouverts"
+   ],
+   "Avec l’auxiliaire <b><i>être</i></b>, le participe passé s’accorde avec le <b>sujet</b> (féminin <i>-e</i>, pluriel <i>-s</i>)."
+  ],
+  [
+   "<i>Les feuilles sont ___ . (tomber)</i>",
+   "tombées",
+   [
+    "tombé",
+    "tombée",
+    "tombées"
+   ],
+   "Avec l’auxiliaire <b><i>être</i></b>, le participe passé s’accorde avec le <b>sujet</b> (féminin <i>-e</i>, pluriel <i>-s</i>)."
+  ],
+  [
+   "<i>Le chien est ___ dans la rue. (rester)</i>",
+   "resté",
+   [
+    "resté",
+    "restée",
+    "restés"
+   ],
+   "Avec l’auxiliaire <b><i>être</i></b>, le participe passé s’accorde avec le <b>sujet</b> (féminin <i>-e</i>, pluriel <i>-s</i>)."
+  ],
+  [
+   "<i>Mes amies sont ___ me voir. (venir)</i>",
+   "venues",
+   [
+    "venu",
+    "venue",
+    "venues"
+   ],
+   "Avec l’auxiliaire <b><i>être</i></b>, le participe passé s’accorde avec le <b>sujet</b> (féminin <i>-e</i>, pluriel <i>-s</i>)."
+  ],
+  [
+   "<i>La lettre est ___ . (arriver)</i>",
+   "arrivée",
+   [
+    "arrivé",
+    "arrivée",
+    "arriver"
+   ],
+   "Avec l’auxiliaire <b><i>être</i></b>, le participe passé s’accorde avec le <b>sujet</b> (féminin <i>-e</i>, pluriel <i>-s</i>)."
+  ],
+  [
+   "<i>Les oiseaux sont ___ . (revenir)</i>",
+   "revenus",
+   [
+    "revenu",
+    "revenue",
+    "revenus"
+   ],
+   "Avec l’auxiliaire <b><i>être</i></b>, le participe passé s’accorde avec le <b>sujet</b> (féminin <i>-e</i>, pluriel <i>-s</i>)."
+  ],
+  [
+   "<i>Ma sœur est ___ en Espagne. (naitre)</i>",
+   "née",
+   [
+    "né",
+    "née",
+    "nées"
+   ],
+   "Avec l’auxiliaire <b><i>être</i></b>, le participe passé s’accorde avec le <b>sujet</b> (féminin <i>-e</i>, pluriel <i>-s</i>)."
+  ],
+  [
+   "<i>Les fleurs sont ___ . (faner)</i>",
+   "fanées",
+   [
+    "fané",
+    "fanée",
+    "fanées"
+   ],
+   "Avec l’auxiliaire <b><i>être</i></b>, le participe passé s’accorde avec le <b>sujet</b> (féminin <i>-e</i>, pluriel <i>-s</i>)."
+  ],
+  [
+   "<i>Lina et Paul sont ___ . (partir)</i>",
+   "partis",
+   [
+    "parti",
+    "partie",
+    "partis"
+   ],
+   "On accorde avec le sujet : on cherche <b>qui</b> il désigne (garçon, fille, plusieurs). Masculin + féminin → <b>masculin pluriel</b>."
+  ],
+  [
+   "<i>Ma mère et ma tante sont ___ . (sortir)</i>",
+   "sorties",
+   [
+    "sorti",
+    "sortis",
+    "sorties"
+   ],
+   "On accorde avec le sujet : on cherche <b>qui</b> il désigne (garçon, fille, plusieurs). Masculin + féminin → <b>masculin pluriel</b>."
+  ],
+  [
+   "<i>Nous sommes ___ en retard, dit Tom. (arriver)</i>",
+   "arrivés",
+   [
+    "arrivé",
+    "arrivées",
+    "arrivés"
+   ],
+   "On accorde avec le sujet : on cherche <b>qui</b> il désigne (garçon, fille, plusieurs). Masculin + féminin → <b>masculin pluriel</b>."
+  ],
+  [
+   "<i>Tu es ___ , Sarah ? (tomber)</i>",
+   "tombée",
+   [
+    "tombé",
+    "tombée",
+    "tombés"
+   ],
+   "On accorde avec le sujet : on cherche <b>qui</b> il désigne (garçon, fille, plusieurs). Masculin + féminin → <b>masculin pluriel</b>."
+  ],
+  [
+   "<i>Vous êtes ___ , les filles ? (rentrer)</i>",
+   "rentrées",
+   [
+    "rentré",
+    "rentrés",
+    "rentrées"
+   ],
+   "On accorde avec le sujet : on cherche <b>qui</b> il désigne (garçon, fille, plusieurs). Masculin + féminin → <b>masculin pluriel</b>."
+  ],
+  [
+   "<i>Je suis ___ , dit Léa. (venir)</i>",
+   "venue",
+   [
+    "venu",
+    "venue",
+    "venus"
+   ],
+   "On accorde avec le sujet : on cherche <b>qui</b> il désigne (garçon, fille, plusieurs). Masculin + féminin → <b>masculin pluriel</b>."
+  ]
+ ],
  "ceint:vocabulaire-3-marron": [
   [
    "Un homme <i>pusillanime</i> est…",
@@ -77315,6 +78694,208 @@ Object.assign(window.CARTES_FC, {
     "habiter"
    ],
    "<b><i>hydr(o)-</i></b> : eau."
+  ]
+ ],
+ "ceint:vocabulaire-4-bleue": [
+  [
+   "Les mots <i>inquiet, effrayé, terrorisé</i> expriment…",
+   "la peur",
+   [
+    "la peur",
+    "la colère",
+    "la tristesse"
+   ],
+   "Ces mots appartiennent au <b>champ lexical</b> d’une même émotion, du plus faible au plus fort."
+  ],
+  [
+   "Les mots <i>agacé, furieux, enragé</i> expriment…",
+   "la colère",
+   [
+    "la peur",
+    "la colère",
+    "la joie"
+   ],
+   "Ces mots appartiennent au <b>champ lexical</b> d’une même émotion, du plus faible au plus fort."
+  ],
+  [
+   "Les mots <i>mélancolique, abattu, désespéré</i> expriment…",
+   "la tristesse",
+   [
+    "la tristesse",
+    "la honte",
+    "la colère"
+   ],
+   "Ces mots appartiennent au <b>champ lexical</b> d’une même émotion, du plus faible au plus fort."
+  ],
+  [
+   "Les mots <i>content, joyeux, euphorique</i> expriment…",
+   "la joie",
+   [
+    "la joie",
+    "la surprise",
+    "la peur"
+   ],
+   "Ces mots appartiennent au <b>champ lexical</b> d’une même émotion, du plus faible au plus fort."
+  ],
+  [
+   "Les mots <i>étonné, stupéfait, sidéré</i> expriment…",
+   "la surprise",
+   [
+    "la surprise",
+    "la joie",
+    "la honte"
+   ],
+   "Ces mots appartiennent au <b>champ lexical</b> d’une même émotion, du plus faible au plus fort."
+  ],
+  [
+   "Les mots <i>gêné, confus, humilié</i> expriment…",
+   "la honte",
+   [
+    "la honte",
+    "la colère",
+    "la surprise"
+   ],
+   "Ces mots appartiennent au <b>champ lexical</b> d’une même émotion, du plus faible au plus fort."
+  ],
+  [
+   "Parmi <i>inquiet, terrorisé, effrayé</i>, quel mot est le plus fort ?",
+   "terrorisé",
+   [
+    "inquiet",
+    "effrayé",
+    "terrorisé"
+   ],
+   "Les mots d’une émotion forment une <b>gradation</b>."
+  ],
+  [
+   "Parmi <i>agacé, furieux, mécontent</i>, quel mot est le plus fort ?",
+   "furieux",
+   [
+    "agacé",
+    "furieux",
+    "mécontent"
+   ],
+   "Les mots d’une émotion forment une <b>gradation</b>."
+  ],
+  [
+   "Parmi <i>triste, désespéré, déçu</i>, quel mot est le plus fort ?",
+   "désespéré",
+   [
+    "triste",
+    "désespéré",
+    "déçu"
+   ],
+   "Les mots d’une émotion forment une <b>gradation</b>."
+  ],
+  [
+   "Parmi <i>content, ravi, euphorique</i>, quel mot est le plus fort ?",
+   "euphorique",
+   [
+    "content",
+    "ravi",
+    "euphorique"
+   ],
+   "Les mots d’une émotion forment une <b>gradation</b>."
+  ],
+  [
+   "Parmi <i>surpris, sidéré, étonné</i>, quel mot est le plus fort ?",
+   "sidéré",
+   [
+    "surpris",
+    "sidéré",
+    "étonné"
+   ],
+   "Les mots d’une émotion forment une <b>gradation</b>."
+  ],
+  [
+   "<i>Il serrait les poings et rougissait.</i> Il ressent…",
+   "de la colère",
+   [
+    "de la colère",
+    "de la joie",
+    "de l’ennui"
+   ],
+   "Un texte peut exprimer une émotion <b>sans la nommer</b>, par les gestes et les réactions du corps."
+  ],
+  [
+   "<i>Ses mains tremblaient, son cœur battait fort.</i> Elle ressent…",
+   "de la peur",
+   [
+    "de la peur",
+    "de la fierté",
+    "de l’ennui"
+   ],
+   "Un texte peut exprimer une émotion <b>sans la nommer</b>, par les gestes et les réactions du corps."
+  ],
+  [
+   "<i>Il bâillait et regardait l’horloge.</i> Il ressent…",
+   "de l’ennui",
+   [
+    "de l’ennui",
+    "de la peur",
+    "de la colère"
+   ],
+   "Un texte peut exprimer une émotion <b>sans la nommer</b>, par les gestes et les réactions du corps."
+  ],
+  [
+   "<i>Elle sautait et applaudissait en criant.</i> Elle ressent…",
+   "de l’enthousiasme",
+   [
+    "de l’enthousiasme",
+    "de la honte",
+    "de la peur"
+   ],
+   "Un texte peut exprimer une émotion <b>sans la nommer</b>, par les gestes et les réactions du corps."
+  ],
+  [
+   "<i>Il baissa les yeux, les joues en feu.</i> Il ressent…",
+   "de la honte",
+   [
+    "de la honte",
+    "de la joie",
+    "de l’ennui"
+   ],
+   "Un texte peut exprimer une émotion <b>sans la nommer</b>, par les gestes et les réactions du corps."
+  ],
+  [
+   "<i>Elle bomba le torse en montrant sa médaille.</i> Elle ressent…",
+   "de la fierté",
+   [
+    "de la fierté",
+    "de la peur",
+    "de la honte"
+   ],
+   "Un texte peut exprimer une émotion <b>sans la nommer</b>, par les gestes et les réactions du corps."
+  ],
+  [
+   "Le contraire de <i>angoissé</i> :",
+   "serein",
+   [
+    "serein",
+    "inquiet",
+    "nerveux"
+   ],
+   "<i>angoissé</i> ≠ <b><i>serein</i></b> ; les deux autres mots sont proches de <i>angoissé</i>."
+  ],
+  [
+   "Le contraire de <i>furieux</i> :",
+   "calme",
+   [
+    "calme",
+    "énervé",
+    "irrité"
+   ],
+   "<i>furieux</i> ≠ <b><i>calme</i></b> ; les deux autres mots sont proches de <i>furieux</i>."
+  ],
+  [
+   "Le contraire de <i>joyeux</i> :",
+   "triste",
+   [
+    "triste",
+    "gai",
+    "content"
+   ],
+   "<i>joyeux</i> ≠ <b><i>triste</i></b> ; les deux autres mots sont proches de <i>joyeux</i>."
   ]
  ],
  "ceint:vocabulaire-4-jaune": [
