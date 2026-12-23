@@ -1,6 +1,173 @@
 {
  "methodes": [
   {
+   "id": "m01",
+   "titre": "Lire et comprendre un texte",
+   "desc": "Un texte ne se comprend pas en une seule lecture.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 1
+  },
+  {
+   "id": "texte-litteraire",
+   "titre": "Analyser un texte littéraire",
+   "desc": "Une grande feuille à compléter, étape par étape.",
+   "niv": [
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 7,
+   "fiche": 1,
+   "rub": "Entrainement"
+  },
+  {
+   "id": "m02",
+   "titre": "Identifier les genres et les formes littéraires",
+   "desc": "Chaque genre a sa carte d’identité.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 2
+  },
+  {
+   "id": "m03",
+   "titre": "Lire et analyser une image",
+   "desc": "Une image se lit, comme un texte.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 3
+  },
+  {
+   "id": "m04",
+   "titre": "Analyser un document audiovisuel",
+   "desc": "Au cinéma, rien n’est dû au hasard.",
+   "niv": [
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 4
+  },
+  {
+   "id": "m05",
+   "titre": "Préparer son travail au brouillon",
+   "desc": "On n’écrit jamais directement au propre.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 5
+  },
+  {
+   "id": "m06",
+   "titre": "Organiser et rédiger un texte",
+   "desc": "Un texte bien construit se lit sans effort.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 6
+  },
+  {
+   "id": "m07",
+   "titre": "Se relire et améliorer son écrit",
+   "desc": "Personne n’écrit parfaitement du premier coup.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 7
+  },
+  {
+   "id": "brouillon",
+   "titre": "Corriger son brouillon",
+   "desc": "Un premier jet n’est jamais un texte fini.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 7
+  },
+  {
+   "id": "soin-copie",
+   "titre": "Prendre soin de sa copie",
+   "desc": "Mets-toi à la place de ton correcteur.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 7
+  },
+  {
+   "id": "erreurs-sous-la-main",
+   "titre": "Mes erreurs sous la main",
+   "desc": "Un tableau à remplir avec les erreurs que tu fais souvent, à garder près de toi.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 7,
+   "rub": "Entrainement"
+  },
+  {
+   "id": "m08",
+   "titre": "Écrire selon une consigne et un type de texte",
+   "desc": "On n’écrit pas une lettre comme un dialogue.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 8
+  },
+  {
    "id": "voix-haute",
    "titre": "Lire à voix haute",
    "desc": "Les cinq critères d’une lecture réussie et la façon de préparer son texte.",
@@ -15,14 +182,55 @@
    "fiche": 9
   },
   {
+   "id": "m10",
+   "titre": "Réussir une présentation orale et un exposé",
+   "desc": "Mets-toi à la place de ceux qui écoutent.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 10
+  },
+  {
+   "id": "m11",
+   "titre": "Prendre des notes et réaliser un diaporama",
+   "desc": "Noter, ce n’est pas tout recopier.",
+   "niv": [
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 11
+  },
+  {
+   "id": "m12",
+   "titre": "Rendre compte de ses lectures",
+   "desc": "Un livre lu, c’est un souvenir à garder.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 12
+  },
+  {
    "id": "presenter-livre",
    "titre": "Présenter un livre à la classe",
-   "desc": "Choisir son livre, construire sa présentation en cinq parties et s’entrainer.",
+   "desc": "Donne à la classe l’envie de lire ton livre.",
    "niv": [
     "6"
    ],
    "ext": "pdf",
-   "pages": 2,
+   "pages": 1,
    "fiche": 12
   },
   {
@@ -52,9 +260,23 @@
    "rub": "Entrainement"
   },
   {
+   "id": "m13",
+   "titre": "Utiliser les outils de la langue",
+   "desc": "Le dictionnaire est ton meilleur allié.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 13
+  },
+  {
    "id": "consigne",
    "titre": "Lire une consigne et y répondre",
-   "desc": "Reconnaitre les deux formes de consignes, avec des exercices.",
+   "desc": "Une consigne te demande un travail précis.",
    "niv": [
     "6",
     "5"
@@ -64,73 +286,45 @@
    "fiche": 13
   },
   {
-   "id": "brouillon",
-   "titre": "Corriger son brouillon",
-   "desc": "Développer, enrichir, corriger et organiser son texte avant de le recopier.",
-   "niv": [
-    "6",
-    "5",
-    "4",
-    "3"
-   ],
-   "ext": "pdf",
-   "pages": 1,
-   "fiche": 7
-  },
-  {
-   "id": "soin-copie",
-   "titre": "Prendre soin de sa copie",
-   "desc": "Deux copies à comparer et les critères d’une copie bien présentée.",
-   "niv": [
-    "6",
-    "5",
-    "4",
-    "3"
-   ],
-   "ext": "pdf",
-   "pages": 1,
-   "fiche": 7
-  },
-  {
-   "id": "erreurs-sous-la-main",
-   "titre": "Mes erreurs sous la main",
-   "desc": "Un tableau à remplir avec les erreurs que tu fais souvent, à garder près de toi.",
-   "niv": [
-    "6",
-    "5",
-    "4",
-    "3"
-   ],
-   "ext": "pdf",
-   "pages": 1,
-   "fiche": 7,
-   "rub": "Entrainement"
-  },
-  {
    "id": "champ-lexical",
    "titre": "Le champ lexical",
-   "desc": "La définition, un exemple et une carte à compléter sur la peur.",
+   "desc": "Des mots qui se ressemblent par le sens.",
    "niv": [
     "6",
     "5",
     "4"
    ],
    "ext": "pdf",
-   "pages": 2,
+   "pages": 1,
    "fiche": 13
   },
   {
-   "id": "texte-litteraire",
-   "titre": "Analyser un texte littéraire",
-   "desc": "Une grande feuille à compléter, étape par étape.",
+   "id": "m14",
+   "titre": "Apprendre une leçon et mémoriser",
+   "desc": "Une leçon ne s’apprend pas la veille.",
    "niv": [
+    "6",
+    "5",
     "4",
     "3"
    ],
    "ext": "pdf",
-   "pages": 7,
-   "fiche": 1,
-   "rub": "Entrainement"
+   "pages": 1,
+   "fiche": 14
+  },
+  {
+   "id": "m15",
+   "titre": "S’organiser pour travailler",
+   "desc": "Bien travailler, c’est d’abord bien s’organiser.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 15
   }
  ]
 }
