@@ -110836,7 +110836,7 @@ const LABO = (function () {
   h2 { margin: 1px 0 0; font-size: 18pt; line-height: 1.15; color: var(--m); }
   h3 { margin: 13px 0 5px; font-size: 12.5pt; color: var(--m); break-after: avoid; }
   p { margin: 4px 0; } sup { font-size: .68em; line-height: 0; }
-  i.ct { color: #1d5c96; } em.fx { font-style: inherit; font-weight: 700; color: #a5413a; } .etiq { display: inline-block; padding: 0 5px; border-radius: 4px; font-style: normal; font-weight: 600; line-height: 1.35; white-space: nowrap; } .fg-no { color: var(--m); } .etiq-p { white-space: nowrap; } .c2 { background: #fbe5d0; color: #8f4c15; }
+  i.ct { color: #1d5c96; } em.fx { font-style: inherit; font-weight: 700; color: #a5413a; } .etiq { display: inline-block; padding: 0 5px; border-radius: 4px; font-style: normal; font-weight: 600; line-height: 1.35; white-space: nowrap; } .fg-no { color: var(--m); } .etiq-p { white-space: nowrap; } .c2 { background: #fbe5d0; color: inherit; }
   ol.pas { margin: 4px 0; padding-left: 18px; } ol.pas > li { margin: 5px 0; } ol.pas > li::marker { font-weight: 700; color: var(--m); } .fg-chaine { text-align: center; margin: 4px 0; }
   .fg-lab { display: block; font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--m); }
   .fg-def, .fg-att { margin: 7px 0; padding: 6px 11px; border-radius: 7px; break-inside: avoid; } .fg-def p, .fg-att p { margin: 1px 0 0; }

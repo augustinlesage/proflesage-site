@@ -1589,10 +1589,12 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
 .fg i.ct{color:var(--ct);font-style:italic}
 .fg em.fx{font-style:inherit;font-weight:700;color:var(--err)}
 .fg b{color:inherit}
-.fg span.etiq{padding:0 6px;line-height:1.45;white-space:nowrap}
+.fg span.etiq{padding:0 6px;line-height:1.45;white-space:nowrap;color:var(--ink)}
 .fg.trous :is(.etiq,.fx) .fg-t{min-width:2.2em;border-bottom-color:currentColor;background:none}
 .fg .fg-v span.etiq{padding:0 4px}
 .fg .etiq-p{white-space:nowrap}
+.fg[data-id="verbe-conjugue"] ul{list-style-type:"›\00a0\00a0"}
+.fg[data-id="verbe-conjugue"] ul>li::marker{color:var(--muted)}
 .fg b.fg-no{color:var(--m,var(--ink))}
 /* « Je vérifie » : la réponse à droite de l'exemple, après une flèche ; à la ligne seulement si elle ne tient pas (Augustin, 24/12/2026, fiche 1 d'abord) */
 .fg:not(.sans-rep)[data-id="verbe-conjugue"] .fg-v .fg-r{display:inline-block;margin-left:.35em;font-weight:400}
@@ -1604,7 +1606,7 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
 /* essai sur la fiche 1 seulement (Augustin, 24/12/2026) : exemples et étiquettes dans la police manuscrite de la fiche imprimée */
 @font-face{font-family:"Playpen Sans";font-weight:100 800;font-display:swap;src:url(/polices/playpen-sans-58fbf15e11.woff2) format("woff2")}
 html:not(.dys) .fg[data-id="verbe-conjugue"] i.ct{font-family:"Playpen Sans",Inter,sans-serif;font-style:normal;font-size:.93em}
-html:not(.dys) .fg[data-id="verbe-conjugue"] .fg-lab{font-family:"Playpen Sans",Inter,sans-serif;font-weight:500;font-size:.92rem;text-transform:none;letter-spacing:0}
+.fg[data-id="verbe-conjugue"] .fg-lab{font-size:.95rem;text-transform:none;letter-spacing:0}
 .fg-lab{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--m,var(--ink));margin-bottom:3px}
 .fg-def{border:1px solid var(--m,var(--icon));border-left-width:5px;border-radius:10px;padding:11px 15px}
 .fg-att{background:color-mix(in srgb,var(--err) 9%,var(--sheet));border-radius:10px;padding:11px 15px}
