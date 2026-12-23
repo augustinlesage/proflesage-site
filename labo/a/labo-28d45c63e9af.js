@@ -19590,6 +19590,50 @@ window.DIAG_VAR2 = {
      "attribut du sujet"
     ],
     "x": "<i>sembler</i> est un <b>verbe d’état</b> : on peut le remplacer par <i>être</i>. <i>heureux</i> dit quelque chose du sujet <i>mon frère</i>."
+   },
+   {
+    "n": "P09",
+    "q": "Dans <i>On a élu Nadia déléguée.</i>, <i>déléguée</i> est…",
+    "r": "attribut du COD",
+    "o": [
+     "épithète",
+     "attribut du COD",
+     "attribut du sujet"
+    ],
+    "x": "<i>élire quelqu’un + qualité</i> : on peut dire <i>Nadia est déléguée</i>. Il qualifie le COD <i>Nadia</i> : <b>attribut du COD</b>."
+   },
+   {
+    "n": "P09",
+    "q": "Dans <i>Je trouve cette histoire étrange.</i>, <i>étrange</i> est…",
+    "r": "attribut du COD",
+    "o": [
+     "épithète",
+     "attribut du COD",
+     "attribut du sujet"
+    ],
+    "x": "<i>cette histoire est étrange</i> : il dit quelque chose du COD par l’intermédiaire du verbe, <b>attribut du COD</b>."
+   },
+   {
+    "n": "P09",
+    "q": "Dans <i>J’ai lu une histoire étrange.</i>, <i>étrange</i> est…",
+    "r": "épithète",
+    "o": [
+     "épithète",
+     "attribut du COD",
+     "attribut du sujet"
+    ],
+    "x": "Directement accolé au nom, sans verbe : <b>épithète</b>. Il fait partie du GN COD."
+   },
+   {
+    "n": "P09",
+    "q": "Dans <i>Mon frère parait fatigué.</i>, <i>fatigué</i> est…",
+    "r": "attribut du sujet",
+    "o": [
+     "épithète",
+     "attribut du COD",
+     "attribut du sujet"
+    ],
+    "x": "<i>paraitre</i> est un verbe d’état : <b>attribut du sujet</b>."
    }
   ],
   [
@@ -19614,6 +19658,50 @@ window.DIAG_VAR2 = {
      "lui"
     ],
     "x": "<i>s’intéresser <b>à</b></i> une chose : <i>Elle s’y intéresse.</i> (<i>lui</i> remplacerait une personne.)"
+   },
+   {
+    "n": "G07",
+    "q": "<i>Il se souvient de cette journée.</i> On remplace <i>de cette journée</i> par…",
+    "r": "en",
+    "o": [
+     "en",
+     "y",
+     "lui"
+    ],
+    "x": "<b><i>se souvenir de</i></b> quelque chose : <i>en</i>."
+   },
+   {
+    "n": "G07",
+    "q": "<i>Nous obéissons à nos parents.</i> On remplace <i>à nos parents</i> par…",
+    "r": "leur",
+    "o": [
+     "en",
+     "y",
+     "leur"
+    ],
+    "x": "<i>à</i> + <b>personnes</b> : <i>leur</i>. <i>y</i> remplace plutôt des choses."
+   },
+   {
+    "n": "G07",
+    "q": "<i>Elle s’intéresse à la peinture.</i> On remplace <i>à la peinture</i> par…",
+    "r": "y",
+    "o": [
+     "en",
+     "y",
+     "lui"
+    ],
+    "x": "<i>à</i> + <b>chose</b> : <i>y</i>."
+   },
+   {
+    "n": "G07",
+    "q": "<i>Tu as besoin de ce livre.</i> On remplace <i>de ce livre</i> par…",
+    "r": "en",
+    "o": [
+     "en",
+     "y",
+     "le"
+    ],
+    "x": "<b><i>avoir besoin de</i></b> : <i>en</i>."
    }
   ],
   [
@@ -19638,6 +19726,50 @@ window.DIAG_VAR2 = {
      "la condition"
     ],
     "x": "<b><i>au cas où</i></b> + conditionnel pose une hypothèse : c’est la condition."
+   },
+   {
+    "n": "P13",
+    "q": "<i>Même s’il pleut, nous partirons.</i> La subordonnée exprime…",
+    "r": "la concession",
+    "o": [
+     "la cause",
+     "la concession",
+     "la condition"
+    ],
+    "x": "<b><i>même si</i></b> : le fait n’empêche pas l’action, concession."
+   },
+   {
+    "n": "P13",
+    "q": "<i>Puisque tu insistes, je viens.</i> La subordonnée exprime…",
+    "r": "la cause",
+    "o": [
+     "la cause",
+     "la concession",
+     "la condition"
+    ],
+    "x": "<b><i>puisque</i></b> : cause connue de tous."
+   },
+   {
+    "n": "P13",
+    "q": "<i>Au cas où tu aurais faim, il y a du pain.</i> La subordonnée exprime…",
+    "r": "la condition",
+    "o": [
+     "la cause",
+     "la concession",
+     "la condition"
+    ],
+    "x": "<b><i>au cas où</i></b> + conditionnel : condition, hypothèse."
+   },
+   {
+    "n": "P13",
+    "q": "<i>Quoiqu’elle soit jeune, elle est très mûre.</i> La subordonnée exprime…",
+    "r": "la concession",
+    "o": [
+     "la cause",
+     "la concession",
+     "la condition"
+    ],
+    "x": "<b><i>quoique</i></b> + subjonctif : concession."
    }
   ],
   [
@@ -19662,6 +19794,50 @@ window.DIAG_VAR2 = {
      "un COD simple"
     ],
     "x": "Elle commence par le <b>pronom relatif <i>qui</i></b> et complète le nom <i>enfants</i>."
+   },
+   {
+    "n": "P21",
+    "q": "Dans <i>Je regarde la pluie tomber.</i>, <i>la pluie tomber</i> est…",
+    "r": "une subordonnée infinitive",
+    "o": [
+     "une subordonnée relative",
+     "une subordonnée infinitive",
+     "un COD simple"
+    ],
+    "x": "Verbe de perception + <b>sujet propre</b> (<i>la pluie</i>) + infinitif : infinitive."
+   },
+   {
+    "n": "P21",
+    "q": "Dans <i>Le film que j’ai vu était long.</i>, <i>que j’ai vu</i> est…",
+    "r": "une subordonnée relative",
+    "o": [
+     "une subordonnée relative",
+     "une subordonnée infinitive",
+     "un COD simple"
+    ],
+    "x": "Introduite par le pronom relatif <i>que</i>, elle complète <i>film</i> : <b>relative</b>."
+   },
+   {
+    "n": "P21",
+    "q": "Dans <i>Il veut partir.</i>, <i>partir</i> est…",
+    "r": "un COD simple",
+    "o": [
+     "une subordonnée relative",
+     "une subordonnée infinitive",
+     "un COD simple"
+    ],
+    "x": "<i>partir</i> n’a pas de sujet propre (c’est <i>il</i> qui part) : <b>infinitif COD</b>, pas une subordonnée."
+   },
+   {
+    "n": "P21",
+    "q": "Dans <i>Nous entendons les enfants rire.</i>, <i>les enfants rire</i> est…",
+    "r": "une subordonnée infinitive",
+    "o": [
+     "une subordonnée relative",
+     "une subordonnée infinitive",
+     "un COD simple"
+    ],
+    "x": "<i>les enfants</i> est le <b>sujet de l’infinitif</b> <i>rire</i> : infinitive."
    }
   ],
   [
@@ -19686,6 +19862,50 @@ window.DIAG_VAR2 = {
      "discours indirect libre"
     ],
     "x": "<b>Pas de guillemets ni de verbe introducteur</b>, mais une vraie question, au temps du récit : discours indirect libre."
+   },
+   {
+    "n": "P28",
+    "q": "<i>Elle hésitait. Partirait-elle demain ? Rien n’était sûr.</i> La question est au…",
+    "r": "discours indirect libre",
+    "o": [
+     "discours direct",
+     "discours indirect",
+     "discours indirect libre"
+    ],
+    "x": "Pas de guillemets ni de verbe introducteur, mais <b>la pensée du personnage</b> avec les temps du récit : indirect libre."
+   },
+   {
+    "n": "P28",
+    "q": "<i>Il demanda : « Où est la gare ? »</i> La question est au…",
+    "r": "discours direct",
+    "o": [
+     "discours direct",
+     "discours indirect",
+     "discours indirect libre"
+    ],
+    "x": "<b>Guillemets</b> et paroles telles quelles : discours direct."
+   },
+   {
+    "n": "P28",
+    "q": "<i>Il demanda où était la gare.</i> La question est au…",
+    "r": "discours indirect",
+    "o": [
+     "discours direct",
+     "discours indirect",
+     "discours indirect libre"
+    ],
+    "x": "Verbe introducteur + <b>subordonnée</b> : discours indirect."
+   },
+   {
+    "n": "P28",
+    "q": "<i>Le soldat attendait. Ah ! comme la guerre était longue !</i> L’exclamation est au…",
+    "r": "discours indirect libre",
+    "o": [
+     "discours direct",
+     "discours indirect",
+     "discours indirect libre"
+    ],
+    "x": "Exclamation du personnage <b>fondue dans le récit</b> : indirect libre."
    }
   ],
   [
@@ -19710,6 +19930,50 @@ window.DIAG_VAR2 = {
      "le suspect est poli"
     ],
     "x": "Le <b>conditionnel</b> sert ici à donner une information <b>non vérifiée</b> : c’est une marque de modalisation."
+   },
+   {
+    "n": "P31",
+    "q": "Quel adverbe exprime la certitude ?",
+    "r": "assurément",
+    "o": [
+     "assurément",
+     "sans doute",
+     "éventuellement"
+    ],
+    "x": "<i>assurément</i> exprime la <b>certitude</b>. Attention : <i>sans doute</i> exprime aujourd’hui une probabilité."
+   },
+   {
+    "n": "P31",
+    "q": "Quel verbe montre que celui qui parle doute ?",
+    "r": "Il semble que",
+    "o": [
+     "Il semble que",
+     "Il est évident que",
+     "Je sais que"
+    ],
+    "x": "<i>il semble que</i> <b>atténue</b> l’affirmation."
+   },
+   {
+    "n": "P31",
+    "q": "Quel mot montre que celui qui parle n’est pas certain ?",
+    "r": "probablement",
+    "o": [
+     "probablement",
+     "toujours",
+     "demain"
+    ],
+    "x": "<i>probablement</i> : <b>probabilité</b>, pas certitude."
+   },
+   {
+    "n": "P31",
+    "q": "Dans <i>Le suspect aurait quitté la ville.</i>, le conditionnel indique…",
+    "r": "une information non vérifiée",
+    "o": [
+     "une information non vérifiée",
+     "un ordre",
+     "une action future certaine"
+    ],
+    "x": "Conditionnel <b>journalistique</b> : on rapporte sans garantir."
    }
   ],
   [
@@ -19734,6 +19998,50 @@ window.DIAG_VAR2 = {
      "au conditionnel"
     ],
     "x": "<i>prit</i>, <b>sans accent circonflexe</b> et sans <i>que</i> : passé simple. Au subjonctif imparfait : <i>qu’il prît</i>."
+   },
+   {
+    "n": "V13",
+    "q": "<i>Le roi ordonna qu’on le suivît.</i> <i>suivît</i> est…",
+    "r": "au subjonctif imparfait",
+    "o": [
+     "au passé simple",
+     "au subjonctif imparfait",
+     "au conditionnel"
+    ],
+    "x": "<i>qu’on le suivît</i>, avec accent circonflexe et après <i>que</i> : <b>subjonctif imparfait</b>."
+   },
+   {
+    "n": "V13",
+    "q": "<i>Il vint me voir.</i> <i>vint</i> est…",
+    "r": "au passé simple",
+    "o": [
+     "au passé simple",
+     "au subjonctif imparfait",
+     "au conditionnel"
+    ],
+    "x": "Sans accent, verbe principal : <b>passé simple</b>."
+   },
+   {
+    "n": "V13",
+    "q": "<i>Il fallait qu’elle eût du courage.</i> <i>eût</i> est…",
+    "r": "au subjonctif imparfait",
+    "o": [
+     "au passé simple",
+     "au subjonctif imparfait",
+     "au conditionnel"
+    ],
+    "x": "Accent circonflexe, après <i>il fallait que</i> : <b>subjonctif imparfait</b>."
+   },
+   {
+    "n": "V13",
+    "q": "<i>Bien qu’il chantât faux, on l’applaudit.</i> <i>chantât</i> est…",
+    "r": "au subjonctif imparfait",
+    "o": [
+     "au passé simple",
+     "au subjonctif imparfait",
+     "au conditionnel"
+    ],
+    "x": "Après <i>bien que</i>, avec <b>-ât</b> : subjonctif imparfait."
    }
   ],
   [
@@ -19758,6 +20066,50 @@ window.DIAG_VAR2 = {
      "le futur"
     ],
     "x": "<b><i>-irent</i></b> est une terminaison du passé simple (<i>ils finissent</i> au présent)."
+   },
+   {
+    "n": "V01",
+    "q": "Dans <i>vous finiriez</i>, la marque <i>-r-</i> + <i>-i-</i> indique…",
+    "r": "le conditionnel présent",
+    "o": [
+     "le futur",
+     "le conditionnel présent",
+     "l’imparfait"
+    ],
+    "x": "<b><i>-r-</i> + <i>-iez</i></b> : conditionnel présent."
+   },
+   {
+    "n": "V01",
+    "q": "Dans <i>ils prendront</i>, la marque <i>-r-</i> + <i>-ont</i> indique…",
+    "r": "le futur",
+    "o": [
+     "le futur",
+     "le conditionnel présent",
+     "l’imparfait"
+    ],
+    "x": "<b><i>-r-</i> + <i>-ont</i></b> : futur."
+   },
+   {
+    "n": "V01",
+    "q": "Dans <i>nous lisions</i>, la marque <i>-i-</i> sans <i>-r-</i> indique…",
+    "r": "l’imparfait",
+    "o": [
+     "le futur",
+     "le conditionnel présent",
+     "l’imparfait"
+    ],
+    "x": "<b><i>-i-</i> sans <i>-r-</i></b> : imparfait."
+   },
+   {
+    "n": "V01",
+    "q": "Dans <i>tu viendrais</i>, la marque <i>-r-</i> + <i>-ais</i> indique…",
+    "r": "le conditionnel présent",
+    "o": [
+     "le futur",
+     "le conditionnel présent",
+     "l’imparfait"
+    ],
+    "x": "<b><i>-r-</i> + terminaison d’imparfait</b> : conditionnel présent."
    }
   ],
   [
@@ -19782,6 +20134,50 @@ window.DIAG_VAR2 = {
      "auras mangé"
     ],
     "x": "<b><i>après que</i></b> + indicatif : l’action est réelle, finie avant l’autre, d’où le futur antérieur."
+   },
+   {
+    "n": "V20",
+    "q": "<i>Je t’attends jusqu’à ce que tu ___.</i> (<i>finir</i>)",
+    "r": "finisses",
+    "o": [
+     "finis",
+     "finisses",
+     "finiras"
+    ],
+    "x": "<b><i>jusqu’à ce que</i></b> + subjonctif."
+   },
+   {
+    "n": "V20",
+    "q": "<i>Rentrons avant que la pluie ne ___ plus forte.</i>",
+    "r": "devienne",
+    "o": [
+     "devient",
+     "devienne",
+     "deviendra"
+    ],
+    "x": "<b><i>avant que</i></b> + subjonctif ; le <i>ne</i> est explétif."
+   },
+   {
+    "n": "V20",
+    "q": "<i>Il réussira pourvu qu’il ___ des efforts.</i>",
+    "r": "fasse",
+    "o": [
+     "fait",
+     "fasse",
+     "fera"
+    ],
+    "x": "<b><i>pourvu que</i></b> + subjonctif."
+   },
+   {
+    "n": "V20",
+    "q": "<i>Je parle lentement de peur qu’il ne ___ pas.</i> (<i>comprendre</i>)",
+    "r": "comprenne",
+    "o": [
+     "comprend",
+     "comprenne",
+     "comprendra"
+    ],
+    "x": "<b><i>de peur que</i></b> + subjonctif."
    }
   ],
   [
@@ -19806,6 +20202,50 @@ window.DIAG_VAR2 = {
      "la date"
     ],
     "x": "À la voix passive, ce qui <b>subit l’action</b> devient sujet et passe en tête : <i>la Joconde</i>."
+   },
+   {
+    "n": "V21",
+    "q": "<i>La maison a été construite en 1920.</i> Pourquoi la voix passive ?",
+    "r": "on met en avant la maison sans nommer les constructeurs",
+    "o": [
+     "on met en avant la maison sans nommer les constructeurs",
+     "la maison a construit quelque chose",
+     "pour parler du futur"
+    ],
+    "x": "Le passif <b>met en avant ce qui subit</b> l’action et permet de taire l’agent."
+   },
+   {
+    "n": "V21",
+    "q": "<i>Le ministre a été interrogé par des journalistes.</i> Qui fait l’action ?",
+    "r": "des journalistes",
+    "o": [
+     "le ministre",
+     "des journalistes",
+     "personne"
+    ],
+    "x": "<b>Complément d’agent</b> introduit par <i>par</i> : c’est lui qui agit."
+   },
+   {
+    "n": "V21",
+    "q": "<i>Les résultats seront publiés demain.</i> Pourquoi le complément d’agent manque-t-il ?",
+    "r": "celui qui publie importe peu",
+    "o": [
+     "celui qui publie importe peu",
+     "la phrase est fausse",
+     "les résultats publient"
+    ],
+    "x": "Le passif permet de <b>passer sous silence l’agent</b>."
+   },
+   {
+    "n": "V21",
+    "q": "<i>Le château est entouré de douves.</i> <i>de douves</i> est…",
+    "r": "un complément d’agent",
+    "o": [
+     "un complément d’agent",
+     "un COD",
+     "un complément du nom"
+    ],
+    "x": "Au passif, l’agent peut être introduit par <b><i>de</i></b> : complément d’agent."
    }
   ],
   [
@@ -19830,6 +20270,50 @@ window.DIAG_VAR2 = {
      "Elle pensait qu’il pleuvait."
     ],
     "x": "Après un verbe au passé, le <b>futur devient conditionnel</b> : c’est le futur dans le passé."
+   },
+   {
+    "n": "V18",
+    "q": "Réécris au passé : <i>Elle dit qu’elle a fini.</i>",
+    "r": "Elle dit qu’elle avait fini.",
+    "o": [
+     "Elle dit qu’elle avait fini.",
+     "Elle dit qu’elle a fini.",
+     "Elle dit qu’elle finira."
+    ],
+    "x": "Au passé, passé composé → <b>plus-que-parfait</b>. (Le passé simple <i>dit</i> s’écrit comme le présent.)"
+   },
+   {
+    "n": "V18",
+    "q": "Réécris au passé : <i>Je pense qu’il pleut.</i>",
+    "r": "Je pensais qu’il pleuvait.",
+    "o": [
+     "Je pensais qu’il pleut.",
+     "Je pensais qu’il pleuvait.",
+     "Je pensais qu’il pleuvra."
+    ],
+    "x": "Simultanéité dans le passé : <b>imparfait</b>."
+   },
+   {
+    "n": "V18",
+    "q": "Réécris au passé : <i>Tu crois que nous gagnerons.</i>",
+    "r": "Tu croyais que nous gagnerions.",
+    "o": [
+     "Tu croyais que nous gagnerons.",
+     "Tu croyais que nous gagnerions.",
+     "Tu croyais que nous gagnions."
+    ],
+    "x": "Futur dans le passé : <b>conditionnel présent</b>."
+   },
+   {
+    "n": "V18",
+    "q": "Réécris au passé : <i>Il affirme qu’il est innocent.</i>",
+    "r": "Il affirmait qu’il était innocent.",
+    "o": [
+     "Il affirmait qu’il était innocent.",
+     "Il affirmait qu’il est innocent.",
+     "Il affirmait qu’il serait innocent."
+    ],
+    "x": "Simultanéité dans le passé : <b>imparfait</b>."
    }
   ],
   [
@@ -19854,6 +20338,50 @@ window.DIAG_VAR2 = {
      "un adjectif qualificatif"
     ],
     "x": "<i>certains</i> est <b>placé devant le nom</b> <i>élèves</i> : déterminant indéfini."
+   },
+   {
+    "n": "G09",
+    "q": "Dans <i>Personne n’est venu.</i>, <i>personne</i> est…",
+    "r": "un pronom indéfini",
+    "o": [
+     "un déterminant indéfini",
+     "un pronom indéfini",
+     "un pronom personnel"
+    ],
+    "x": "Il est <b>sujet</b> et remplace un nom : pronom indéfini."
+   },
+   {
+    "n": "G09",
+    "q": "Dans <i>Chaque soir, il lit un conte.</i>, <i>chaque</i> est…",
+    "r": "un déterminant indéfini",
+    "o": [
+     "un déterminant indéfini",
+     "un pronom indéfini",
+     "un pronom personnel"
+    ],
+    "x": "Il est <b>devant un nom</b> : déterminant indéfini."
+   },
+   {
+    "n": "G09",
+    "q": "Dans <i>Quelqu’un frappe.</i>, <i>quelqu’un</i> est…",
+    "r": "un pronom indéfini",
+    "o": [
+     "un déterminant indéfini",
+     "un pronom indéfini",
+     "un pronom personnel"
+    ],
+    "x": "Sujet, il désigne une personne <b>non précisée</b> : pronom indéfini."
+   },
+   {
+    "n": "G09",
+    "q": "Dans <i>Certains pensent le contraire.</i>, <i>certains</i> est…",
+    "r": "un pronom indéfini",
+    "o": [
+     "un déterminant indéfini",
+     "un pronom indéfini",
+     "un pronom personnel"
+    ],
+    "x": "Employé <b>seul</b>, sujet : pronom indéfini."
    }
   ],
   [
@@ -19878,6 +20406,50 @@ window.DIAG_VAR2 = {
      "apprises"
     ],
     "x": "<i>les</i> = ces chansons, <b>COD placé avant</b> <i>avoir</i> : féminin pluriel."
+   },
+   {
+    "n": "G16",
+    "q": "<i>Les décisions qu’ils ont ___ sont justes.</i>",
+    "r": "prises",
+    "o": [
+     "pris",
+     "prise",
+     "prises"
+    ],
+    "x": "COD <i>qu’</i> (= les décisions) <b>avant</b> <i>avoir</i> : féminin pluriel."
+   },
+   {
+    "n": "G16",
+    "q": "<i>Ces chanteurs, je les ai ___ en concert.</i>",
+    "r": "entendus",
+    "o": [
+     "entendu",
+     "entendus",
+     "entendues"
+    ],
+    "x": "COD <i>les</i> <b>avant</b> : masculin pluriel."
+   },
+   {
+    "n": "G16",
+    "q": "<i>Combien de livres as-tu ___ ?</i>",
+    "r": "lus",
+    "o": [
+     "lu",
+     "lus",
+     "lues"
+    ],
+    "x": "COD <i>combien de livres</i> <b>placé avant</b> : accord masculin pluriel."
+   },
+   {
+    "n": "G16",
+    "q": "<i>Elles ont ___ leurs devoirs.</i>",
+    "r": "fini",
+    "o": [
+     "fini",
+     "finis",
+     "finies"
+    ],
+    "x": "COD <i>leurs devoirs</i> <b>après</b> le verbe : pas d’accord."
    }
   ],
   [
@@ -19902,6 +20474,50 @@ window.DIAG_VAR2 = {
      "Silencieuses"
     ],
     "x": "L’adjectif apposé s’accorde avec <b><i>la ville</i></b> : féminin singulier."
+   },
+   {
+    "n": "G05",
+    "q": "<i>___, les enfants s’endormirent.</i>",
+    "r": "Fatigués",
+    "o": [
+     "Fatigué",
+     "Fatigués",
+     "Fatiguées"
+    ],
+    "x": "Apposé à <i>les enfants</i> (masculin pluriel) : <b><i>fatigués</i></b>."
+   },
+   {
+    "n": "G05",
+    "q": "<i>___, la reine sourit.</i>",
+    "r": "Émue",
+    "o": [
+     "Ému",
+     "Émue",
+     "Émues"
+    ],
+    "x": "Apposé à <i>la reine</i> (féminin singulier) : <b><i>émue</i></b>."
+   },
+   {
+    "n": "G05",
+    "q": "<i>___ par le bruit, les chiennes aboyèrent.</i>",
+    "r": "Réveillées",
+    "o": [
+     "Réveillé",
+     "Réveillés",
+     "Réveillées"
+    ],
+    "x": "Apposé à <i>les chiennes</i> (féminin pluriel) : <b><i>réveillées</i></b>."
+   },
+   {
+    "n": "G05",
+    "q": "<i>___ en retard, le train repartit.</i>",
+    "r": "Arrivé",
+    "o": [
+     "Arrivé",
+     "Arrivée",
+     "Arrivés"
+    ],
+    "x": "Apposé à <i>le train</i> (masculin singulier) : <b><i>arrivé</i></b>."
    }
   ],
   [
@@ -19926,6 +20542,50 @@ window.DIAG_VAR2 = {
      "Quelle"
     ],
     "x": "<b><i>quel que</i> + <i>être</i></b> : <i>quel</i> s’accorde avec <i>la météo</i>, féminin singulier."
+   },
+   {
+    "n": "H06",
+    "q": "<i>___ que soit ton choix, je l’accepte.</i>",
+    "r": "Quel",
+    "o": [
+     "Quelque",
+     "Quel",
+     "Quels"
+    ],
+    "x": "Devant <i>que soit</i>, <b>en deux mots</b>, accordé avec <i>ton choix</i> (masculin singulier)."
+   },
+   {
+    "n": "H06",
+    "q": "<i>___ que soient leurs défauts, je les aime.</i>",
+    "r": "Quels",
+    "o": [
+     "Quelques",
+     "Quelles",
+     "Quels"
+    ],
+    "x": "<b>En deux mots</b>, accordé avec <i>leurs défauts</i> (masculin pluriel)."
+   },
+   {
+    "n": "H06",
+    "q": "<i>Il reste ___ gâteaux.</i>",
+    "r": "quelques",
+    "o": [
+     "quelques",
+     "quels que",
+     "quelles que"
+    ],
+    "x": "Devant un nom pluriel, <b>en un mot</b> : <i>quelques</i>."
+   },
+   {
+    "n": "H06",
+    "q": "<i>___ que soit la météo, on part.</i>",
+    "r": "Quelle",
+    "o": [
+     "Quelque",
+     "Quelle",
+     "Quel"
+    ],
+    "x": "Accordé avec <i>la météo</i> (féminin singulier), <b>en deux mots</b>."
    }
   ],
   [
@@ -19950,6 +20610,50 @@ window.DIAG_VAR2 = {
      "un portemonai"
     ],
     "x": "Les rectifications de 1990 <b>soudent</b> certains noms composés : <i>portemonnaie</i>."
+   },
+   {
+    "n": "H09",
+    "q": "Selon les rectifications de 1990, on peut écrire…",
+    "r": "un nénufar",
+    "o": [
+     "un nénufar",
+     "un nénufare",
+     "un nénuffar"
+    ],
+    "x": "1990 : <i>nénuphar</i> peut s’écrire <b><i>nénufar</i></b>, avec <i>f</i>."
+   },
+   {
+    "n": "H09",
+    "q": "Selon les rectifications de 1990, on peut écrire…",
+    "r": "un weekend",
+    "o": [
+     "un weekend",
+     "un week end",
+     "un wik-end"
+    ],
+    "x": "1990 : les mots empruntés composés peuvent être <b>soudés</b> : <i>un weekend</i>."
+   },
+   {
+    "n": "H09",
+    "q": "Selon les rectifications de 1990, on peut écrire…",
+    "r": "je cèderai",
+    "o": [
+     "je cèderai",
+     "je cédrai",
+     "je cèderrai"
+    ],
+    "x": "1990 : au futur et au conditionnel, <i>céder</i> prend un <b>accent grave</b> : <i>je cèderai</i>."
+   },
+   {
+    "n": "H09",
+    "q": "Selon les rectifications de 1990, on peut écrire…",
+    "r": "des après-midis",
+    "o": [
+     "des après-midis",
+     "des aprèsmidis",
+     "des apres-midi"
+    ],
+    "x": "1990 : les noms composés avec trait d’union prennent la <b>marque du pluriel à la fin</b> : <i>des après-midis</i>."
    }
   ],
   [
@@ -19974,6 +20678,50 @@ window.DIAG_VAR2 = {
      "mesure la vitesse"
     ],
     "x": "<i>khronos</i> : <b>le temps</b> ; <i>-logie</i> : l’étude, le discours (grec)."
+   },
+   {
+    "n": "L03",
+    "q": "Un <i>misanthrope</i>…",
+    "r": "n’aime pas les hommes",
+    "o": [
+     "aime les hommes",
+     "n’aime pas les hommes",
+     "étudie les plantes"
+    ],
+    "x": "<i>mis-</i> : <b>haine</b> ; <i>anthrôpos</i> : homme."
+   },
+   {
+    "n": "L03",
+    "q": "Un <i>hippodrome</i>…",
+    "r": "accueille des courses de chevaux",
+    "o": [
+     "accueille des courses de chevaux",
+     "soigne les chevaux",
+     "vend des chevaux"
+    ],
+    "x": "<i>hippos</i> : <b>cheval</b> ; <i>dromos</i> : course."
+   },
+   {
+    "n": "L03",
+    "q": "Un <i>orthophoniste</i>…",
+    "r": "aide à bien prononcer",
+    "o": [
+     "aide à bien prononcer",
+     "répare les téléphones",
+     "soigne les dents"
+    ],
+    "x": "<i>ortho-</i> : <b>correct</b> ; <i>phônê</i> : voix, son."
+   },
+   {
+    "n": "L03",
+    "q": "Une <i>démocratie</i>…",
+    "r": "donne le pouvoir au peuple",
+    "o": [
+     "donne le pouvoir au peuple",
+     "donne le pouvoir à un roi",
+     "n’a pas de lois"
+    ],
+    "x": "<i>dêmos</i> : peuple ; <i>kratos</i> : <b>pouvoir</b>."
    }
   ],
   [
@@ -19996,6 +20744,46 @@ window.DIAG_VAR2 = {
      "figuré"
     ],
     "x": "Les champs sont <b>réellement recouverts d’eau</b> : sens propre."
+   },
+   {
+    "n": "L07",
+    "q": "<i>Il brule d’impatience.</i> <i>bruler</i> est employé au sens…",
+    "r": "figuré",
+    "o": [
+     "propre",
+     "figuré"
+    ],
+    "x": "Personne ne brule vraiment : sens <b>figuré</b> (désir intense)."
+   },
+   {
+    "n": "L07",
+    "q": "<i>Le bois brule dans la cheminée.</i> <i>bruler</i> est employé au sens…",
+    "r": "propre",
+    "o": [
+     "propre",
+     "figuré"
+    ],
+    "x": "Le bois est <b>réellement</b> en feu : sens propre."
+   },
+   {
+    "n": "L07",
+    "q": "<i>Elle a un cœur de pierre.</i> <i>pierre</i> est employé au sens…",
+    "r": "figuré",
+    "o": [
+     "propre",
+     "figuré"
+    ],
+    "x": "Image de la dureté : sens <b>figuré</b>."
+   },
+   {
+    "n": "L07",
+    "q": "<i>Cette nouvelle m’a glacé.</i> <i>glacer</i> est employé au sens…",
+    "r": "figuré",
+    "o": [
+     "propre",
+     "figuré"
+    ],
+    "x": "Effet de peur, pas de froid réel : sens <b>figuré</b>."
    }
   ],
   [
@@ -20020,6 +20808,50 @@ window.DIAG_VAR2 = {
      "avoir mal à la tête"
     ],
     "x": "<b>Expression figée</b> : rêver, ne pas faire attention."
+   },
+   {
+    "n": "L11",
+    "q": "<i>Avoir les dents longues</i>, c’est…",
+    "r": "être très ambitieux",
+    "o": [
+     "être très ambitieux",
+     "avoir faim",
+     "être méchant"
+    ],
+    "x": "<b>Expression figée</b> : vouloir réussir à tout prix."
+   },
+   {
+    "n": "L11",
+    "q": "<i>Se mettre le doigt dans l’œil</i>, c’est…",
+    "r": "se tromper complètement",
+    "o": [
+     "se tromper complètement",
+     "se blesser",
+     "pleurer"
+    ],
+    "x": "<b>Expression figée</b> : se tromper lourdement."
+   },
+   {
+    "n": "L11",
+    "q": "<i>Avoir un poil dans la main</i>, c’est…",
+    "r": "être paresseux",
+    "o": [
+     "être paresseux",
+     "être poilu",
+     "être adroit"
+    ],
+    "x": "<b>Expression figée</b> : ne pas aimer travailler."
+   },
+   {
+    "n": "L11",
+    "q": "<i>Faire la sourde oreille</i>, c’est…",
+    "r": "faire semblant de ne pas entendre",
+    "o": [
+     "faire semblant de ne pas entendre",
+     "être malentendant",
+     "parler fort"
+    ],
+    "x": "<b>Expression figée</b> : refuser d’écouter une demande."
    }
   ],
   [
@@ -20044,6 +20876,50 @@ window.DIAG_VAR2 = {
      "une litote"
     ],
     "x": "On <b>dit moins pour faire entendre plus</b> : Chimène avoue son amour en l’atténuant."
+   },
+   {
+    "n": "L14",
+    "q": "<i>Cette sombre lumière</i> est…",
+    "r": "un oxymore",
+    "o": [
+     "une antithèse",
+     "un oxymore",
+     "une litote"
+    ],
+    "x": "<b>Deux termes opposés dans le même groupe</b> : oxymore."
+   },
+   {
+    "n": "L14",
+    "q": "<i>Je vis, je meurs.</i> (Louise Labé) est…",
+    "r": "une antithèse",
+    "o": [
+     "une antithèse",
+     "un oxymore",
+     "une litote"
+    ],
+    "x": "Deux idées opposées <b>dans deux propositions</b> : antithèse."
+   },
+   {
+    "n": "L14",
+    "q": "<i>Il n’est pas bête.</i> (pour dire qu’il est intelligent) est…",
+    "r": "une litote",
+    "o": [
+     "une antithèse",
+     "un oxymore",
+     "une litote"
+    ],
+    "x": "On <b>dit moins pour suggérer plus</b> : litote."
+   },
+   {
+    "n": "L14",
+    "q": "<i>Un affreux soleil noir</i> (Hugo) contient…",
+    "r": "un oxymore",
+    "o": [
+     "une antithèse",
+     "un oxymore",
+     "une litote"
+    ],
+    "x": "<i>soleil noir</i> : <b>alliance de mots contradictoires</b>, oxymore."
    }
   ],
   [
@@ -20068,6 +20944,50 @@ window.DIAG_VAR2 = {
      "la concession"
     ],
     "x": "<b><i>quoique</i></b> + subjonctif : on attendrait le contraire, c’est la concession."
+   },
+   {
+    "n": "P13",
+    "q": "<i>Si tu cours, tu l’attraperas.</i> La subordonnée exprime…",
+    "r": "la condition",
+    "o": [
+     "la cause",
+     "la condition",
+     "le but"
+    ],
+    "x": "<b><i>si</i></b> + présent : condition."
+   },
+   {
+    "n": "P13",
+    "q": "<i>Il chuchote pour que le bébé dorme.</i> La subordonnée exprime…",
+    "r": "le but",
+    "o": [
+     "la cause",
+     "la condition",
+     "le but"
+    ],
+    "x": "<b><i>pour que</i></b> + subjonctif : but."
+   },
+   {
+    "n": "P13",
+    "q": "<i>Il est rentré parce qu’il avait froid.</i> La subordonnée exprime…",
+    "r": "la cause",
+    "o": [
+     "la cause",
+     "la condition",
+     "le but"
+    ],
+    "x": "<b><i>parce que</i></b> : cause."
+   },
+   {
+    "n": "P13",
+    "q": "<i>À condition que tu sois sage, tu viendras.</i> La subordonnée exprime…",
+    "r": "la condition",
+    "o": [
+     "la cause",
+     "la condition",
+     "le but"
+    ],
+    "x": "<b><i>à condition que</i></b> : condition."
    }
   ],
   [
@@ -20092,6 +21012,50 @@ window.DIAG_VAR2 = {
      "une subordonnée circonstancielle"
     ],
     "x": "Elle exprime <b>le temps</b> et se déplace : <i>Quand tu seras prêt, je partirai.</i>"
+   },
+   {
+    "n": "P17",
+    "q": "Dans <i>Je crois qu’il ment.</i>, <i>qu’il ment</i> est…",
+    "r": "une subordonnée complétive",
+    "o": [
+     "une subordonnée relative",
+     "une subordonnée complétive",
+     "une subordonnée circonstancielle"
+    ],
+    "x": "Elle est <b>COD du verbe</b> <i>crois</i> : complétive."
+   },
+   {
+    "n": "P17",
+    "q": "Dans <i>Quand il arriva, tout le monde se tut.</i>, <i>quand il arriva</i> est…",
+    "r": "une subordonnée circonstancielle",
+    "o": [
+     "une subordonnée relative",
+     "une subordonnée complétive",
+     "une subordonnée circonstancielle"
+    ],
+    "x": "Elle indique le <b>temps</b> : circonstancielle."
+   },
+   {
+    "n": "P17",
+    "q": "Dans <i>L’ami dont je t’ai parlé arrive.</i>, <i>dont je t’ai parlé</i> est…",
+    "r": "une subordonnée relative",
+    "o": [
+     "une subordonnée relative",
+     "une subordonnée complétive",
+     "une subordonnée circonstancielle"
+    ],
+    "x": "Pronom relatif <i>dont</i>, antécédent <i>l’ami</i> : <b>relative</b>."
+   },
+   {
+    "n": "P17",
+    "q": "Dans <i>Il souhaite que tu réussisses.</i>, <i>que tu réussisses</i> est…",
+    "r": "une subordonnée complétive",
+    "o": [
+     "une subordonnée relative",
+     "une subordonnée complétive",
+     "une subordonnée circonstancielle"
+    ],
+    "x": "COD de <i>souhaite</i>, <i>que</i> sans antécédent : <b>complétive</b>."
    }
   ],
   [
@@ -20116,6 +21080,50 @@ window.DIAG_VAR2 = {
      "sur le point de commencer"
     ],
     "x": "<b><i>aller</i> + infinitif</b> : l’action va commencer."
+   },
+   {
+    "n": "V19",
+    "q": "Dans <i>Elle venait de sortir quand il appela.</i>, l’action de sortir est vue…",
+    "r": "terminée",
+    "o": [
+     "en cours",
+     "terminée",
+     "sur le point de commencer"
+    ],
+    "x": "<b><i>venir de</i></b> : action qui vient de s’achever."
+   },
+   {
+    "n": "V19",
+    "q": "Dans <i>Il était en train de dormir quand l’orage éclata.</i>, l’action de dormir est vue…",
+    "r": "en cours",
+    "o": [
+     "en cours",
+     "terminée",
+     "sur le point de commencer"
+    ],
+    "x": "<b><i>être en train de</i></b> : action en cours."
+   },
+   {
+    "n": "V19",
+    "q": "Dans <i>Le spectacle allait commencer.</i>, l’action est vue…",
+    "r": "sur le point de commencer",
+    "o": [
+     "en cours",
+     "terminée",
+     "sur le point de commencer"
+    ],
+    "x": "<b><i>aller</i></b> + infinitif : imminence."
+   },
+   {
+    "n": "V19",
+    "q": "Dans <i>Quand il eut fini, il partit.</i>, l’action de finir est vue…",
+    "r": "terminée",
+    "o": [
+     "en cours",
+     "terminée",
+     "sur le point de commencer"
+    ],
+    "x": "Le <b>passé antérieur</b> présente l’action comme achevée."
    }
   ],
   [
@@ -20138,6 +21146,46 @@ window.DIAG_VAR2 = {
      "un pronom indéfini"
     ],
     "x": "<i>tous</i> est <b>suivi du groupe nominal</b> <i>les élèves</i> : déterminant (prédéterminant) indéfini."
+   },
+   {
+    "n": "G09",
+    "q": "Dans <i>Chacun doit venir.</i>, <i>chacun</i> est…",
+    "r": "un pronom indéfini",
+    "o": [
+     "un déterminant indéfini",
+     "un pronom indéfini"
+    ],
+    "x": "Employé <b>seul</b>, sujet : pronom."
+   },
+   {
+    "n": "G09",
+    "q": "Dans <i>Certains élèves ont oublié.</i>, <i>certains</i> est…",
+    "r": "un déterminant indéfini",
+    "o": [
+     "un déterminant indéfini",
+     "un pronom indéfini"
+    ],
+    "x": "Devant le nom <i>élèves</i> : <b>déterminant</b>."
+   },
+   {
+    "n": "G09",
+    "q": "Dans <i>Aucun n’a répondu.</i>, <i>aucun</i> est…",
+    "r": "un pronom indéfini",
+    "o": [
+     "un déterminant indéfini",
+     "un pronom indéfini"
+    ],
+    "x": "Seul, sujet : <b>pronom</b>."
+   },
+   {
+    "n": "G09",
+    "q": "Dans <i>Tout homme est mortel.</i>, <i>tout</i> est…",
+    "r": "un déterminant indéfini",
+    "o": [
+     "un déterminant indéfini",
+     "un pronom indéfini"
+    ],
+    "x": "Devant le nom <i>homme</i> : <b>déterminant</b>."
    }
   ],
   [
@@ -20160,6 +21208,46 @@ window.DIAG_VAR2 = {
      "coutés"
     ],
     "x": "<i>que</i> exprime une <b>mesure</b> (combien ?), pas un COD : pas d’accord."
+   },
+   {
+    "n": "G16",
+    "q": "Les vingt euros que ce livre m’a ___ étaient bien dépensés.",
+    "r": "couté",
+    "o": [
+     "couté",
+     "coutés"
+    ],
+    "x": "<i>couter</i> employé avec une mesure (prix) : <b>complément de mesure</b>, pas un COD, pas d’accord."
+   },
+   {
+    "n": "G16",
+    "q": "Les deux heures que le film a ___ m’ont paru longues.",
+    "r": "duré",
+    "o": [
+     "duré",
+     "durées"
+    ],
+    "x": "<i>durer</i> + durée : complément de <b>mesure</b>, pas de COD, pas d’accord."
+   },
+   {
+    "n": "G16",
+    "q": "Les dangers que j’ai ___ m’ont rendu prudent.",
+    "r": "courus",
+    "o": [
+     "couru",
+     "courus"
+    ],
+    "x": "<i>courir un danger</i> : <i>que</i> (= les dangers) est un <b>vrai COD</b> placé avant : accord."
+   },
+   {
+    "n": "G16",
+    "q": "Les cinquante kilos qu’il a ___ l’ont fatigué.",
+    "r": "pesé",
+    "o": [
+     "pesé",
+     "pesés"
+    ],
+    "x": "<i>peser</i> + mesure (<i>il a pesé cinquante kilos</i>) : complément de mesure, <b>pas d’accord</b>."
    }
   ],
   [
@@ -20182,6 +21270,46 @@ window.DIAG_VAR2 = {
      "fais"
     ],
     "x": "<i>qui</i> reprend <b><i>moi</i></b> : le verbe est à la 1<sup>re</sup> personne du singulier."
+   },
+   {
+    "n": "G10",
+    "q": "C’est moi qui ___ raison.",
+    "r": "ai",
+    "o": [
+     "ai",
+     "a"
+    ],
+    "x": "<i>qui</i> reprend <b><i>moi</i></b> (1<sup>re</sup> personne) : <i>j’ai</i> → <i>qui ai</i>."
+   },
+   {
+    "n": "G10",
+    "q": "C’est nous qui ___ gagné.",
+    "r": "avons",
+    "o": [
+     "avons",
+     "ont"
+    ],
+    "x": "<i>qui</i> reprend <b><i>nous</i></b> : <i>avons</i>."
+   },
+   {
+    "n": "G10",
+    "q": "C’est vous qui ___ choisi ce film.",
+    "r": "avez",
+    "o": [
+     "avez",
+     "ont"
+    ],
+    "x": "<i>qui</i> reprend <b><i>vous</i></b> : <i>avez</i>."
+   },
+   {
+    "n": "G10",
+    "q": "C’est toi qui ___ le meilleur.",
+    "r": "es",
+    "o": [
+     "es",
+     "est"
+    ],
+    "x": "<i>qui</i> reprend <b><i>toi</i></b> : <i>tu es</i> → <i>qui es</i>."
    }
   ],
   [
@@ -20204,6 +21332,46 @@ window.DIAG_VAR2 = {
      "quelques"
     ],
     "x": "<i>quelques amies</i> : un <b>petit nombre</b>, au pluriel."
+   },
+   {
+    "n": "H06",
+    "q": "La salle contient ___ deux cents places.",
+    "r": "quelque",
+    "o": [
+     "quelque",
+     "quelques"
+    ],
+    "x": "Devant un nombre, <i>quelque</i> = <b>environ</b>, invariable."
+   },
+   {
+    "n": "H06",
+    "q": "J’ai lu ___ pages hier.",
+    "r": "quelques",
+    "o": [
+     "quelque",
+     "quelques"
+    ],
+    "x": "<b>Petit nombre</b>, nom pluriel : <i>quelques</i>."
+   },
+   {
+    "n": "H06",
+    "q": "Il habite ___ part en Bretagne.",
+    "r": "quelque",
+    "o": [
+     "quelque",
+     "quelques"
+    ],
+    "x": "<i>quelque part</i> : locution, <b>singulier</b>."
+   },
+   {
+    "n": "H06",
+    "q": "Il reste ___ minutes avant la sonnerie.",
+    "r": "quelques",
+    "o": [
+     "quelque",
+     "quelques"
+    ],
+    "x": "Plusieurs minutes : <b>pluriel</b>."
    }
   ],
   [
@@ -20228,6 +21396,50 @@ window.DIAG_VAR2 = {
      "reste"
     ],
     "x": "On entend le <b><i>t</i></b> (et le <i>c</i>) dans <i>respecter</i>."
+   },
+   {
+    "n": "H11",
+    "q": "Le <i>d</i> muet de <i>bavard</i> se retrouve dans…",
+    "r": "bavarder",
+    "o": [
+     "bavarder",
+     "bave",
+     "bavoir"
+    ],
+    "x": "On entend le <b><i>d</i></b> dans <i>bavarder</i>."
+   },
+   {
+    "n": "H11",
+    "q": "Le <i>t</i> muet de <i>chocolat</i> se retrouve dans…",
+    "r": "chocolatier",
+    "o": [
+     "chocolatier",
+     "choc",
+     "chorale"
+    ],
+    "x": "On entend le <b><i>t</i></b> dans <i>chocolatier</i>."
+   },
+   {
+    "n": "H11",
+    "q": "Le <i>t</i> muet de <i>sanglot</i> se retrouve dans…",
+    "r": "sangloter",
+    "o": [
+     "sangloter",
+     "sanglier",
+     "sang"
+    ],
+    "x": "On entend le <b><i>t</i></b> dans <i>sangloter</i>."
+   },
+   {
+    "n": "H11",
+    "q": "Le <i>g</i> muet de <i>sang</i> se retrouve dans…",
+    "r": "sanguin",
+    "o": [
+     "sanguin",
+     "sanglot",
+     "sans"
+    ],
+    "x": "On entend le <b><i>g</i></b> dans <i>sanguin</i>, <i>sanguinaire</i>."
    }
   ],
   [
@@ -20252,6 +21464,50 @@ window.DIAG_VAR2 = {
      "à l’anglais"
     ],
     "x": "<i>chocolat</i> vient de la langue des Aztèques (le nahuatl), <b>par l’espagnol</b>."
+   },
+   {
+    "n": "L04",
+    "q": "Le mot <i>algorithme</i> vient…",
+    "r": "du nom d’un savant arabe",
+    "o": [
+     "du nom d’un savant arabe",
+     "du grec",
+     "de l’anglais"
+    ],
+    "x": "Du nom d’<b>al-Khwarizmi</b>, mathématicien de langue arabe (influencé par le grec <i>arithmos</i>)."
+   },
+   {
+    "n": "L04",
+    "q": "Le mot <i>kayak</i> est un emprunt…",
+    "r": "à l’inuktitut",
+    "o": [
+     "au latin",
+     "à l’inuktitut",
+     "au grec"
+    ],
+    "x": "<i>kayak</i> vient de la langue des <b>Inuits</b>."
+   },
+   {
+    "n": "L04",
+    "q": "Le mot <i>tomate</i> est un emprunt…",
+    "r": "au nahuatl, par l’espagnol",
+    "o": [
+     "au latin",
+     "au nahuatl, par l’espagnol",
+     "à l’anglais"
+    ],
+    "x": "<i>tomatl</i> en <b>nahuatl</b> (langue aztèque), passé par l’espagnol."
+   },
+   {
+    "n": "L04",
+    "q": "Le mot <i>bizarre</i> est un emprunt…",
+    "r": "à l’italien",
+    "o": [
+     "au latin",
+     "à l’italien",
+     "au grec"
+    ],
+    "x": "<i>bizzarro</i> : <b>italien</b> (« coléreux »)."
    }
   ],
   [
@@ -20276,6 +21532,50 @@ window.DIAG_VAR2 = {
      "soutenu"
     ],
     "x": "<i>s’éteindre</i>, pour mourir, est un <b>euphémisme</b> soutenu."
+   },
+   {
+    "n": "L13",
+    "q": "J’ai faim. J’ai la dalle. La deuxième phrase relève du niveau…",
+    "r": "familier",
+    "o": [
+     "familier",
+     "courant",
+     "soutenu"
+    ],
+    "x": "<i>avoir la dalle</i> : <b>familier</b>."
+   },
+   {
+    "n": "L13",
+    "q": "Il a peur. Il est saisi d’effroi. La deuxième phrase relève du niveau…",
+    "r": "soutenu",
+    "o": [
+     "familier",
+     "courant",
+     "soutenu"
+    ],
+    "x": "<i>effroi</i> : <b>soutenu</b>."
+   },
+   {
+    "n": "L13",
+    "q": "C’est nul. C’est décevant. La deuxième phrase relève du niveau…",
+    "r": "courant",
+    "o": [
+     "familier",
+     "courant",
+     "soutenu"
+    ],
+    "x": "<i>décevant</i> : <b>courant</b>."
+   },
+   {
+    "n": "L13",
+    "q": "Il part. Il se casse. La deuxième phrase relève du niveau…",
+    "r": "familier",
+    "o": [
+     "familier",
+     "courant",
+     "soutenu"
+    ],
+    "x": "<i>se casser</i> (partir) : <b>familier</b>."
    }
   ],
   [
@@ -20300,6 +21600,50 @@ window.DIAG_VAR2 = {
      "une opposition"
     ],
     "x": "Il a trop mangé, <b>donc</b> il est malade : une conséquence."
+   },
+   {
+    "n": "P06",
+    "q": "<i>Elle sourit : elle avait réussi.</i> Les deux-points expriment…",
+    "r": "une cause",
+    "o": [
+     "une cause",
+     "une conséquence",
+     "une opposition"
+    ],
+    "x": "Ce qui suit <b>explique</b> le sourire : cause."
+   },
+   {
+    "n": "P06",
+    "q": "<i>Il a plu toute la nuit : la rivière a débordé.</i> Les deux-points expriment…",
+    "r": "une conséquence",
+    "o": [
+     "une cause",
+     "une conséquence",
+     "une opposition"
+    ],
+    "x": "Ce qui suit est le <b>résultat</b> : conséquence."
+   },
+   {
+    "n": "P06",
+    "q": "<i>Je ne sortirai pas : il fait trop froid.</i> Les deux-points expriment…",
+    "r": "une cause",
+    "o": [
+     "une cause",
+     "une conséquence",
+     "une opposition"
+    ],
+    "x": "Ce qui suit <b>justifie</b> : cause."
+   },
+   {
+    "n": "P06",
+    "q": "<i>Il a oublié son billet : il n’a pas pu entrer.</i> Les deux-points expriment…",
+    "r": "une conséquence",
+    "o": [
+     "une cause",
+     "une conséquence",
+     "une opposition"
+    ],
+    "x": "Ce qui suit est le <b>résultat</b> de l’oubli : conséquence."
    }
   ],
   [
@@ -20324,6 +21668,50 @@ window.DIAG_VAR2 = {
      "annonce une liste"
     ],
     "x": "Dans un dialogue, chaque <b>nouvelle réplique</b> commence par un tiret."
+   },
+   {
+    "n": "P06",
+    "q": "Les tirets doubles, dans <i>Ma tante — une femme étonnante — vit seule.</i>, …",
+    "r": "isolent une remarque",
+    "o": [
+     "isolent une remarque",
+     "ouvrent un dialogue",
+     "annoncent une liste"
+    ],
+    "x": "Comme des parenthèses, ils <b>encadrent un ajout</b>."
+   },
+   {
+    "n": "P06",
+    "q": "Dans <i>Il a tout acheté : du pain, du lait, des œufs.</i>, les deux-points…",
+    "r": "annoncent une liste",
+    "o": [
+     "isolent une remarque",
+     "ouvrent un dialogue",
+     "annoncent une liste"
+    ],
+    "x": "Ils <b>annoncent une énumération</b>."
+   },
+   {
+    "n": "P06",
+    "q": "Dans <i>Il dit : « Viens. »</i>, les deux-points…",
+    "r": "ouvrent un dialogue",
+    "o": [
+     "isolent une remarque",
+     "ouvrent un dialogue",
+     "annoncent une liste"
+    ],
+    "x": "Suivis de guillemets, ils <b>introduisent des paroles</b>."
+   },
+   {
+    "n": "P06",
+    "q": "Dans <i>Mon voisin (il a quatre-vingts ans) jardine.</i>, les parenthèses…",
+    "r": "isolent une remarque",
+    "o": [
+     "isolent une remarque",
+     "ouvrent un dialogue",
+     "annoncent une liste"
+    ],
+    "x": "Elles <b>encadrent une précision</b> secondaire."
    }
   ],
   [
@@ -20359,6 +21747,50 @@ window.DIAG_VAR2 = {
      "tout le monde"
     ],
     "x": "<i>aveu</i> est un nom de la famille d’<i>avouer</i> : il <b>résume toute la phrase</b>."
+   },
+   {
+    "n": "P29",
+    "q": "<i>Les ouvriers cessèrent le travail. Cette grève dura un mois.</i> <i>Cette grève</i> reprend…",
+    "r": "toute la phrase précédente",
+    "o": [
+     "toute la phrase précédente",
+     "le nom ouvriers",
+     "le nom travail"
+    ],
+    "x": "Reprise qui <b>résume</b> l’action entière."
+   },
+   {
+    "n": "P29",
+    "q": "<i>Le chien aboya toute la nuit. Ce tapage réveilla le quartier.</i> <i>Ce tapage</i> reprend…",
+    "r": "toute la phrase précédente",
+    "o": [
+     "toute la phrase précédente",
+     "le nom chien",
+     "le nom nuit"
+    ],
+    "x": "Le groupe nominal <b>résume</b> le fait d’aboyer."
+   },
+   {
+    "n": "P29",
+    "q": "<i>Elle refusa de partir. Ce refus surprit ses parents.</i> <i>Ce refus</i> reprend…",
+    "r": "toute la phrase précédente",
+    "o": [
+     "toute la phrase précédente",
+     "le pronom elle",
+     "le verbe partir"
+    ],
+    "x": "Reprise <b>résomptive</b> : le nom condense l’action."
+   },
+   {
+    "n": "P29",
+    "q": "<i>On découvrit un trésor. Cette découverte fit la une des journaux.</i> <i>Cette découverte</i> reprend…",
+    "r": "toute la phrase précédente",
+    "o": [
+     "toute la phrase précédente",
+     "le nom trésor",
+     "le pronom on"
+    ],
+    "x": "Le nom <b>résume</b> l’action de découvrir."
    }
   ],
   [
@@ -20394,6 +21826,50 @@ window.DIAG_VAR2 = {
      "Inès a promis qu’elle viendrait."
     ],
     "x": "<i>elle</i> peut <b>reprendre Inès ou sa sœur</b>."
+   },
+   {
+    "n": "P29",
+    "q": "Quelle phrase est ambigüe ?",
+    "r": "Marc a rencontré Paul quand il sortait de l’école.",
+    "o": [
+     "Marc a rencontré Paul quand il sortait de l’école.",
+     "Marc a rencontré Léa quand elle sortait de l’école.",
+     "Marc sortait de l’école."
+    ],
+    "x": "<i>il</i> peut reprendre <b>Marc ou Paul</b>."
+   },
+   {
+    "n": "P29",
+    "q": "Quelle phrase est ambigüe ?",
+    "r": "J’ai vu la photo de Sarah que tu aimes.",
+    "o": [
+     "J’ai vu la photo de Sarah que tu aimes.",
+     "J’ai vu la photo que tu aimes.",
+     "J’ai vu Sarah."
+    ],
+    "x": "<i>que</i> peut reprendre <b>la photo ou Sarah</b>."
+   },
+   {
+    "n": "P29",
+    "q": "Quelle phrase est ambigüe ?",
+    "r": "Hugo a écrit à son frère pendant qu’il était à l’hôpital.",
+    "o": [
+     "Hugo a écrit à son frère pendant qu’il était à l’hôpital.",
+     "Hugo a écrit à sa sœur pendant qu’elle était à l’hôpital.",
+     "Hugo était à l’hôpital."
+    ],
+    "x": "<i>il</i> : <b>Hugo ou son frère</b>."
+   },
+   {
+    "n": "P29",
+    "q": "Quelle phrase est ambigüe ?",
+    "r": "Nora a parlé à Inès de sa mère.",
+    "o": [
+     "Nora a parlé à Inès de sa mère.",
+     "Nora a parlé à Adam de leur projet.",
+     "Nora a parlé de sa mère."
+    ],
+    "x": "<i>sa mère</i> : celle de <b>Nora ou d’Inès</b>."
    }
   ]
  ],
@@ -20420,6 +21896,50 @@ window.DIAG_VAR2 = {
      "Vous habitez ici ?"
     ],
     "x": "Une question se termine par un <b>point d’interrogation</b>."
+   },
+   {
+    "n": "P03",
+    "q": "Pour poser une question, on écrit :",
+    "r": "Tu as faim ?",
+    "o": [
+     "Tu as faim.",
+     "Tu as faim ?",
+     "Avoir faim !"
+    ],
+    "x": "Une question se termine par un <b>point d’interrogation</b>."
+   },
+   {
+    "n": "P03",
+    "q": "Pour poser une question, on écrit :",
+    "r": "Elle est là ?",
+    "o": [
+     "Elle est là.",
+     "Elle est là ?",
+     "Être là !"
+    ],
+    "x": "Une question se termine par un <b>point d’interrogation</b>."
+   },
+   {
+    "n": "P03",
+    "q": "Pour poser une question, on écrit :",
+    "r": "Vous aimez le sport ?",
+    "o": [
+     "Vous aimez le sport.",
+     "Vous aimez le sport ?",
+     "Aimer le sport !"
+    ],
+    "x": "Une question se termine par un <b>point d’interrogation</b>."
+   },
+   {
+    "n": "P03",
+    "q": "Pour poser une question, on écrit :",
+    "r": "On part ?",
+    "o": [
+     "On part.",
+     "On part ?",
+     "Partir !"
+    ],
+    "x": "Une question se termine par un <b>point d’interrogation</b>."
    }
   ],
   [
@@ -20444,6 +21964,50 @@ window.DIAG_VAR2 = {
      "Il pas regarde la télé."
     ],
     "x": "La négation <b>entoure le verbe</b> : <i>ne</i> + verbe + <i>pas</i>."
+   },
+   {
+    "n": "P04",
+    "q": "<i>Je parle chinois.</i> À la forme négative :",
+    "r": "Je ne parle pas chinois.",
+    "o": [
+     "Je ne parle pas chinois.",
+     "Je parle ne pas chinois.",
+     "Je pas parle chinois."
+    ],
+    "x": "La négation <b>encadre le verbe</b> : <i>ne</i> avant, <i>pas</i> après. Devant une voyelle, <i>ne</i> devient <i>n’</i>."
+   },
+   {
+    "n": "P04",
+    "q": "<i>Nous dansons.</i> À la forme négative :",
+    "r": "Nous ne dansons pas.",
+    "o": [
+     "Nous ne dansons pas.",
+     "Nous dansons ne pas.",
+     "Nous pas dansons."
+    ],
+    "x": "La négation <b>encadre le verbe</b> : <i>ne</i> avant, <i>pas</i> après. Devant une voyelle, <i>ne</i> devient <i>n’</i>."
+   },
+   {
+    "n": "P04",
+    "q": "<i>Elle aime le lait.</i> À la forme négative :",
+    "r": "Elle n’aime pas le lait.",
+    "o": [
+     "Elle n’aime pas le lait.",
+     "Elle ne aime pas le lait.",
+     "Elle aime pas ne le lait."
+    ],
+    "x": "La négation <b>encadre le verbe</b> : <i>ne</i> avant, <i>pas</i> après. Devant une voyelle, <i>ne</i> devient <i>n’</i>."
+   },
+   {
+    "n": "P04",
+    "q": "<i>Tu viens.</i> À la forme négative :",
+    "r": "Tu ne viens pas.",
+    "o": [
+     "Tu ne viens pas.",
+     "Tu viens ne pas.",
+     "Tu pas viens."
+    ],
+    "x": "La négation <b>encadre le verbe</b> : <i>ne</i> avant, <i>pas</i> après. Devant une voyelle, <i>ne</i> devient <i>n’</i>."
    }
   ],
   [
@@ -20468,6 +22032,50 @@ window.DIAG_VAR2 = {
      "êtes"
     ],
     "x": "<i>être</i> : je suis, <b>tu es</b>, il est."
+   },
+   {
+    "n": "V02",
+    "q": "<i>Nous ___ contents.</i>",
+    "r": "sommes",
+    "o": [
+     "sommes",
+     "êtes",
+     "sont"
+    ],
+    "x": "Verbe <i>être</i> : je suis, tu es, il est, nous sommes, vous êtes, ils sont. Ici : <b><i>sommes</i></b>."
+   },
+   {
+    "n": "V02",
+    "q": "<i>Tu ___ gentil.</i>",
+    "r": "es",
+    "o": [
+     "suis",
+     "es",
+     "sont"
+    ],
+    "x": "Verbe <i>être</i> : je suis, tu es, il est, nous sommes, vous êtes, ils sont. Ici : <b><i>es</i></b>."
+   },
+   {
+    "n": "V02",
+    "q": "<i>Vous ___ en retard.</i>",
+    "r": "êtes",
+    "o": [
+     "sommes",
+     "êtes",
+     "sont"
+    ],
+    "x": "Verbe <i>être</i> : je suis, tu es, il est, nous sommes, vous êtes, ils sont. Ici : <b><i>êtes</i></b>."
+   },
+   {
+    "n": "V02",
+    "q": "<i>Ils ___ amis.</i>",
+    "r": "sont",
+    "o": [
+     "est",
+     "sommes",
+     "sont"
+    ],
+    "x": "Verbe <i>être</i> : je suis, tu es, il est, nous sommes, vous êtes, ils sont. Ici : <b><i>sont</i></b>."
    }
   ],
   [
@@ -20492,6 +22100,50 @@ window.DIAG_VAR2 = {
      "chantez"
     ],
     "x": "Avec <b><i>vous</i></b>, le verbe se termine par <i>-ez</i> : <i>vous chantez</i>."
+   },
+   {
+    "n": "V01",
+    "q": "<i>Nous ___ la télé.</i> (regarder)",
+    "r": "regardons",
+    "o": [
+     "regarde",
+     "regardons",
+     "regardent"
+    ],
+    "x": "Avec <i>nous</i> : <b><i>-ons</i></b>."
+   },
+   {
+    "n": "V01",
+    "q": "<i>Vous ___ fort.</i> (crier)",
+    "r": "criez",
+    "o": [
+     "cries",
+     "criez",
+     "crient"
+    ],
+    "x": "Avec <i>vous</i> : <b><i>-ez</i></b>."
+   },
+   {
+    "n": "V01",
+    "q": "<i>Tu ___ le bus.</i> (attendre)",
+    "r": "attends",
+    "o": [
+     "attend",
+     "attends",
+     "attendez"
+    ],
+    "x": "Avec <i>tu</i> : <b><i>-s</i></b>."
+   },
+   {
+    "n": "V01",
+    "q": "<i>Elle ___ à Paris.</i> (habiter)",
+    "r": "habite",
+    "o": [
+     "habite",
+     "habites",
+     "habitent"
+    ],
+    "x": "Avec <i>elle</i> : <b><i>-e</i></b>."
    }
   ],
   [
@@ -20514,6 +22166,46 @@ window.DIAG_VAR2 = {
      "une"
     ],
     "x": "<i>stylo</i> est un nom <b>masculin</b> : <i>un stylo</i>."
+   },
+   {
+    "n": "G02",
+    "q": "___ chaise",
+    "r": "une",
+    "o": [
+     "un",
+     "une"
+    ],
+    "x": "<i>chaise</i> est un nom <b>féminin</b> : <i>une chaise</i>."
+   },
+   {
+    "n": "G02",
+    "q": "___ livre",
+    "r": "un",
+    "o": [
+     "un",
+     "une"
+    ],
+    "x": "<i>livre</i> est un nom <b>masculin</b> : <i>un livre</i>."
+   },
+   {
+    "n": "G02",
+    "q": "___ voiture",
+    "r": "une",
+    "o": [
+     "un",
+     "une"
+    ],
+    "x": "<i>voiture</i> est un nom <b>féminin</b> : <i>une voiture</i>."
+   },
+   {
+    "n": "G02",
+    "q": "___ crayon",
+    "r": "un",
+    "o": [
+     "un",
+     "une"
+    ],
+    "x": "<i>crayon</i> est un nom <b>masculin</b> : <i>un crayon</i>."
    }
   ],
   [
@@ -20538,6 +22230,50 @@ window.DIAG_VAR2 = {
      "du"
     ],
     "x": "Après <i>aimer, adorer, détester</i>, on parle <b>en général</b> : <i>le</i> fromage."
+   },
+   {
+    "n": "G03",
+    "q": "Au gouter : <i>Je mange ___ fromage.</i>",
+    "r": "du",
+    "o": [
+     "le",
+     "du",
+     "un"
+    ],
+    "x": "Une quantité qu’on ne compte pas : <b><i>du</i></b>."
+   },
+   {
+    "n": "G03",
+    "q": "À la cantine : <i>Je mange ___ salade.</i>",
+    "r": "de la",
+    "o": [
+     "la",
+     "de la",
+     "une"
+    ],
+    "x": "Une quantité qu’on ne compte pas, nom féminin : <b><i>de la</i></b>."
+   },
+   {
+    "n": "G03",
+    "q": "<i>J’aime ___ chocolat.</i>",
+    "r": "le",
+    "o": [
+     "le",
+     "du",
+     "un"
+    ],
+    "x": "Après <i>aimer</i>, on parle du chocolat <b>en général</b> : <i>le</i>."
+   },
+   {
+    "n": "G03",
+    "q": "<i>Je veux ___ eau, s’il te plait.</i>",
+    "r": "de l’",
+    "o": [
+     "l’",
+     "de l’",
+     "une"
+    ],
+    "x": "Quantité non comptée, devant une voyelle : <b><i>de l’</i></b>."
    }
   ],
   [
@@ -20562,6 +22298,50 @@ window.DIAG_VAR2 = {
      "verts"
     ],
     "x": "<i>une jupe</i> : <b>féminin</b> singulier, on ajoute <i>-e</i>."
+   },
+   {
+    "n": "G10",
+    "q": "<i>des pantalons ___</i>",
+    "r": "bleus",
+    "o": [
+     "bleu",
+     "bleue",
+     "bleus"
+    ],
+    "x": "<i>pantalons</i> : masculin pluriel, <b>+ s</b>."
+   },
+   {
+    "n": "G10",
+    "q": "<i>une maison ___</i>",
+    "r": "blanche",
+    "o": [
+     "blanc",
+     "blanche",
+     "blancs"
+    ],
+    "x": "<i>maison</i> : féminin. <i>blanc</i> → <b><i>blanche</i></b>."
+   },
+   {
+    "n": "G10",
+    "q": "<i>des filles ___</i>",
+    "r": "petites",
+    "o": [
+     "petit",
+     "petite",
+     "petites"
+    ],
+    "x": "Féminin pluriel : <b>+ es</b>."
+   },
+   {
+    "n": "G10",
+    "q": "<i>un chat ___</i>",
+    "r": "noir",
+    "o": [
+     "noir",
+     "noire",
+     "noirs"
+    ],
+    "x": "Masculin singulier : <b>pas de marque</b>."
    }
   ],
   [
@@ -20584,6 +22364,46 @@ window.DIAG_VAR2 = {
      "l’eau"
     ],
     "x": "Devant une <b>voyelle</b>, <i>la</i> devient <i>l’</i>."
+   },
+   {
+    "n": "L15",
+    "q": "On écrit :",
+    "r": "l’ami",
+    "o": [
+     "le ami",
+     "l’ami"
+    ],
+    "x": "Devant une voyelle : <b><i>l’</i></b>."
+   },
+   {
+    "n": "L15",
+    "q": "On écrit :",
+    "r": "l’heure",
+    "o": [
+     "la heure",
+     "l’heure"
+    ],
+    "x": "Devant un <i>h</i> muet : <b><i>l’</i></b>."
+   },
+   {
+    "n": "L15",
+    "q": "On écrit :",
+    "r": "la table",
+    "o": [
+     "la table",
+     "l’table"
+    ],
+    "x": "Devant une consonne : <b>pas d’élision</b>."
+   },
+   {
+    "n": "L15",
+    "q": "On écrit :",
+    "r": "l’oiseau",
+    "o": [
+     "le oiseau",
+     "l’oiseau"
+    ],
+    "x": "Devant une voyelle : <b><i>l’</i></b>."
    }
   ],
   [
@@ -20606,6 +22426,46 @@ window.DIAG_VAR2 = {
      "elle est"
     ],
     "x": "<i>venir</i> se conjugue avec <b><i>être</i></b> au passé composé : <i>elle est venue</i>."
+   },
+   {
+    "n": "V06",
+    "q": "Hier, <i>tu ___ joué au foot.</i>",
+    "r": "as",
+    "o": [
+     "as",
+     "es"
+    ],
+    "x": "<i>jouer</i> → auxiliaire <b><i>avoir</i></b> : <i>tu as joué</i>."
+   },
+   {
+    "n": "V06",
+    "q": "Hier, <i>nous ___ sortis tôt.</i>",
+    "r": "sommes",
+    "o": [
+     "avons",
+     "sommes"
+    ],
+    "x": "<i>sortir</i> (sans COD) → auxiliaire <b><i>être</i></b>."
+   },
+   {
+    "n": "V06",
+    "q": "Hier, <i>il ___ venu chez moi.</i>",
+    "r": "est",
+    "o": [
+     "a",
+     "est"
+    ],
+    "x": "<i>venir</i> → auxiliaire <b><i>être</i></b>."
+   },
+   {
+    "n": "V06",
+    "q": "Hier, <i>vous ___ fini tôt.</i>",
+    "r": "avez",
+    "o": [
+     "avez",
+     "êtes"
+    ],
+    "x": "<i>finir</i> → auxiliaire <b><i>avoir</i></b>."
    }
   ],
   [
@@ -20630,6 +22490,50 @@ window.DIAG_VAR2 = {
      "partir"
     ],
     "x": "Avec <b><i>être</i></b>, on accorde avec <i>ma tante</i> : féminin, <i>partie</i>."
+   },
+   {
+    "n": "G14",
+    "q": "Hier, <i>ils sont ___ à la piscine.</i>",
+    "r": "allés",
+    "o": [
+     "allé",
+     "allés",
+     "aller"
+    ],
+    "x": "Avec <i>être</i>, accord avec <i>ils</i> : <b>+ s</b>."
+   },
+   {
+    "n": "G14",
+    "q": "Hier, <i>ma sœur est ___.</i>",
+    "r": "partie",
+    "o": [
+     "parti",
+     "partie",
+     "partir"
+    ],
+    "x": "Avec <i>être</i>, accord avec <i>ma sœur</i> : <b>+ e</b>."
+   },
+   {
+    "n": "G14",
+    "q": "Hier, <i>il est ___ tard.</i>",
+    "r": "rentré",
+    "o": [
+     "rentré",
+     "rentrée",
+     "rentrer"
+    ],
+    "x": "Accord avec <i>il</i> : <b>pas de marque</b>."
+   },
+   {
+    "n": "G14",
+    "q": "Hier, <i>les filles sont ___.</i>",
+    "r": "venues",
+    "o": [
+     "venu",
+     "venues",
+     "venir"
+    ],
+    "x": "Accord avec <i>les filles</i> : <b>+ es</b>."
    }
   ],
   [
@@ -20654,6 +22558,50 @@ window.DIAG_VAR2 = {
      "ont"
     ],
     "x": "<b><i>aller</i> + infinitif</b> : le futur proche. <i>ils vont jouer</i>."
+   },
+   {
+    "n": "V04",
+    "q": "Demain, <i>nous ___ partir.</i>",
+    "r": "allons",
+    "o": [
+     "allons",
+     "sommes",
+     "avons"
+    ],
+    "x": "Futur proche : <b><i>aller</i></b> + infinitif."
+   },
+   {
+    "n": "V04",
+    "q": "Demain, <i>ils ___ jouer.</i>",
+    "r": "vont",
+    "o": [
+     "vont",
+     "sont",
+     "ont"
+    ],
+    "x": "Futur proche : <b><i>ils vont</i></b> + infinitif."
+   },
+   {
+    "n": "V04",
+    "q": "Ce soir, <i>vous ___ manger chez Lina.</i>",
+    "r": "allez",
+    "o": [
+     "allez",
+     "êtes",
+     "avez"
+    ],
+    "x": "Futur proche : <b><i>vous allez</i></b> + infinitif."
+   },
+   {
+    "n": "V04",
+    "q": "Bientôt, <i>elle ___ arriver.</i>",
+    "r": "va",
+    "o": [
+     "va",
+     "est",
+     "a"
+    ],
+    "x": "Futur proche : <b><i>elle va</i></b> + infinitif."
    }
   ],
   [
@@ -20678,6 +22626,50 @@ window.DIAG_VAR2 = {
      "Courir"
     ],
     "x": "L’<b>impératif</b> donne un ordre, sans sujet : <i>Courez !</i>"
+   },
+   {
+    "n": "V08",
+    "q": "La maman dit à son fils : <i>« ___ tes dents ! »</i>",
+    "r": "Brosse",
+    "o": [
+     "Brosse",
+     "Tu brosses",
+     "Brosser"
+    ],
+    "x": "Pour donner un ordre : <b>impératif</b>, sans sujet."
+   },
+   {
+    "n": "V08",
+    "q": "Le professeur dit : <i>« ___ le texte ! »</i>",
+    "r": "Lisez",
+    "o": [
+     "Lisez",
+     "Vous lisez",
+     "Lire"
+    ],
+    "x": "Impératif avec <i>vous</i> : <b><i>lisez</i></b>, sans sujet."
+   },
+   {
+    "n": "V08",
+    "q": "Je dis à mes amis : <i>« ___ ensemble ! »</i>",
+    "r": "Jouons",
+    "o": [
+     "Jouons",
+     "Nous jouons",
+     "Jouer"
+    ],
+    "x": "Impératif avec <i>nous</i> : <b><i>jouons</i></b>."
+   },
+   {
+    "n": "V08",
+    "q": "Le médecin dit : <i>« ___ la bouche ! »</i>",
+    "r": "Ouvre",
+    "o": [
+     "Ouvre",
+     "Tu ouvres",
+     "Ouvrir"
+    ],
+    "x": "Impératif : <b><i>ouvre</i></b>, sans sujet."
    }
   ],
   [
@@ -20702,6 +22694,50 @@ window.DIAG_VAR2 = {
      "lui"
     ],
     "x": "<i>la voiture</i> : féminin, on dit <b><i>la</i></b>."
+   },
+   {
+    "n": "G07",
+    "q": "<i>Je coupe le pain.</i> → <i>Je ___ coupe.</i>",
+    "r": "le",
+    "o": [
+     "le",
+     "la",
+     "lui"
+    ],
+    "x": "<i>le pain</i> : masculin → <b><i>le</i></b>."
+   },
+   {
+    "n": "G07",
+    "q": "<i>Tu vois tes amis.</i> → <i>Tu ___ vois.</i>",
+    "r": "les",
+    "o": [
+     "les",
+     "la",
+     "leur"
+    ],
+    "x": "<i>tes amis</i> : pluriel → <b><i>les</i></b>."
+   },
+   {
+    "n": "G07",
+    "q": "<i>Il prend la balle.</i> → <i>Il ___ prend.</i>",
+    "r": "la",
+    "o": [
+     "le",
+     "la",
+     "lui"
+    ],
+    "x": "<i>la balle</i> : féminin → <b><i>la</i></b>."
+   },
+   {
+    "n": "G07",
+    "q": "<i>Nous cherchons le chat.</i> → <i>Nous ___ cherchons.</i>",
+    "r": "le",
+    "o": [
+     "le",
+     "la",
+     "leur"
+    ],
+    "x": "<i>le chat</i> : masculin → <b><i>le</i></b>."
    }
   ],
   [
@@ -20724,6 +22760,46 @@ window.DIAG_VAR2 = {
      "à"
     ],
     "x": "On ne peut pas dire <i>avait Paris</i> : c’est la <b>préposition <i>à</i></b>, avec un accent."
+   },
+   {
+    "n": "H01",
+    "q": "<i>Elle ___ un chat.</i>",
+    "r": "a",
+    "o": [
+     "a",
+     "à"
+    ],
+    "x": "On peut dire <b><i>avait</i></b> : verbe <i>a</i>."
+   },
+   {
+    "n": "H01",
+    "q": "<i>Je vais ___ l’école.</i>",
+    "r": "à",
+    "o": [
+     "a",
+     "à"
+    ],
+    "x": "On ne peut pas dire <i>avait</i> : <b><i>à</i></b>."
+   },
+   {
+    "n": "H01",
+    "q": "<i>Il ___ faim.</i>",
+    "r": "a",
+    "o": [
+     "a",
+     "à"
+    ],
+    "x": "<b><i>il avait faim</i></b> : verbe <i>a</i>."
+   },
+   {
+    "n": "H01",
+    "q": "<i>Nous habitons ___ Lyon.</i>",
+    "r": "à",
+    "o": [
+     "a",
+     "à"
+    ],
+    "x": "Lieu, pas <i>avait</i> : <b><i>à</i></b>."
    }
   ],
   [
@@ -20748,6 +22824,50 @@ window.DIAG_VAR2 = {
      "sortir"
     ],
     "x": "<i>ouvrir</i> ≠ <b><i>fermer</i></b>."
+   },
+   {
+    "n": "L05",
+    "q": "Le contraire de <i>chaud</i> :",
+    "r": "froid",
+    "o": [
+     "tiède",
+     "froid",
+     "sec"
+    ],
+    "x": "<i>chaud</i> ≠ <b><i>froid</i></b>."
+   },
+   {
+    "n": "L05",
+    "q": "Le contraire de <i>gagner</i> :",
+    "r": "perdre",
+    "o": [
+     "perdre",
+     "jouer",
+     "courir"
+    ],
+    "x": "<i>gagner</i> ≠ <b><i>perdre</i></b>."
+   },
+   {
+    "n": "L05",
+    "q": "Le contraire de <i>vieux</i> :",
+    "r": "jeune",
+    "o": [
+     "grand",
+     "jeune",
+     "beau"
+    ],
+    "x": "<i>vieux</i> ≠ <b><i>jeune</i></b>."
+   },
+   {
+    "n": "L05",
+    "q": "Le contraire de <i>rapide</i> :",
+    "r": "lent",
+    "o": [
+     "lent",
+     "fort",
+     "court"
+    ],
+    "x": "<i>rapide</i> ≠ <b><i>lent</i></b>."
    }
   ],
   [
@@ -20772,6 +22892,50 @@ window.DIAG_VAR2 = {
      "où"
     ],
     "x": "<b><i>qui</i></b> est sujet du verbe <i>chante</i> : c’est la sœur qui chante."
+   },
+   {
+    "n": "P17",
+    "q": "<i>Le gâteau ___ je prépare est au chocolat.</i>",
+    "r": "que",
+    "o": [
+     "qui",
+     "que",
+     "où"
+    ],
+    "x": "<i>je prépare le gâteau</i> : COD → <b><i>que</i></b>."
+   },
+   {
+    "n": "P17",
+    "q": "<i>Le parc ___ nous jouons est près d’ici.</i>",
+    "r": "où",
+    "o": [
+     "qui",
+     "que",
+     "où"
+    ],
+    "x": "Un <b>lieu</b> : <i>où</i>."
+   },
+   {
+    "n": "P17",
+    "q": "<i>J’ai un voisin ___ joue du piano.</i>",
+    "r": "qui",
+    "o": [
+     "qui",
+     "que",
+     "où"
+    ],
+    "x": "<i>mon voisin joue</i> : sujet → <b><i>qui</i></b>."
+   },
+   {
+    "n": "P17",
+    "q": "<i>Le film ___ tu regardes est long.</i>",
+    "r": "que",
+    "o": [
+     "qui",
+     "que",
+     "où"
+    ],
+    "x": "<i>tu regardes le film</i> : COD → <b><i>que</i></b>."
    }
   ],
   [
@@ -20796,6 +22960,50 @@ window.DIAG_VAR2 = {
      "donc"
     ],
     "x": "<b><i>parce que</i></b> donne la cause : pourquoi je mange ? parce que j’ai faim."
+   },
+   {
+    "n": "P30",
+    "q": "<i>Il fait froid ___ il fait beau.</i>",
+    "r": "mais",
+    "o": [
+     "mais",
+     "parce que",
+     "donc"
+    ],
+    "x": "Une <b>opposition</b> : <i>mais</i>."
+   },
+   {
+    "n": "P30",
+    "q": "<i>Je suis fatigué, ___ je vais dormir.</i>",
+    "r": "donc",
+    "o": [
+     "mais",
+     "parce que",
+     "donc"
+    ],
+    "x": "Une <b>conséquence</b> : <i>donc</i>."
+   },
+   {
+    "n": "P30",
+    "q": "<i>Il est content ___ il a gagné.</i>",
+    "r": "parce qu’",
+    "o": [
+     "mais",
+     "parce qu’",
+     "donc"
+    ],
+    "x": "Une <b>cause</b> : <i>parce que</i> (devant une voyelle : <i>parce qu’</i>)."
+   },
+   {
+    "n": "P30",
+    "q": "<i>J’aime le foot ___ je n’aime pas le tennis.</i>",
+    "r": "mais",
+    "o": [
+     "mais",
+     "parce que",
+     "donc"
+    ],
+    "x": "Une <b>opposition</b> : <i>mais</i>."
    }
   ],
   [
@@ -20820,6 +23028,50 @@ window.DIAG_VAR2 = {
      "aurai"
     ],
     "x": "Le <b>conditionnel</b> rend la demande plus polie : <i>J’aurais une question.</i>"
+   },
+   {
+    "n": "V09",
+    "q": "Pour être poli : <i>___-vous m’aider, s’il vous plait ?</i>",
+    "r": "Pourriez",
+    "o": [
+     "Pouvez",
+     "Pourriez",
+     "Pourrez"
+    ],
+    "x": "Le <b>conditionnel</b> rend la demande polie."
+   },
+   {
+    "n": "V09",
+    "q": "Pour être poli : <i>Vous ___ l’heure, s’il vous plait ?</i>",
+    "r": "auriez",
+    "o": [
+     "avez",
+     "auriez",
+     "aurez"
+    ],
+    "x": "<i>vous auriez</i> : conditionnel <b>de politesse</b>."
+   },
+   {
+    "n": "V09",
+    "q": "Pour être poli : <i>Nous ___ deux croissants.</i>",
+    "r": "voudrions",
+    "o": [
+     "voulons",
+     "voudrions",
+     "voudrons"
+    ],
+    "x": "<i>nous voudrions</i> : <b>conditionnel</b>."
+   },
+   {
+    "n": "V09",
+    "q": "Pour être poli : <i>J’___ bien un café.</i>",
+    "r": "aimerais",
+    "o": [
+     "aime",
+     "aimerais",
+     "aimerai"
+    ],
+    "x": "<i>j’aimerais</i> : conditionnel <b>de politesse</b>."
    }
   ],
   [
@@ -20844,6 +23096,50 @@ window.DIAG_VAR2 = {
      "que range"
     ],
     "x": "Un ordre rapporté : <b><i>dire de</i> + infinitif</b>."
+   },
+   {
+    "n": "P27",
+    "q": "<i>Maman dit : « Mets ton manteau. »</i> → <i>Maman me dit ___ mon manteau.</i>",
+    "r": "de mettre",
+    "o": [
+     "de mettre",
+     "mets",
+     "que mets"
+    ],
+    "x": "Un ordre rapporté : <b><i>de</i> + infinitif</b>."
+   },
+   {
+    "n": "P27",
+    "q": "<i>Le médecin dit : « Reposez-vous. »</i> → <i>Le médecin nous dit ___.</i>",
+    "r": "de nous reposer",
+    "o": [
+     "de nous reposer",
+     "reposez-vous",
+     "que reposez"
+    ],
+    "x": "Ordre rapporté : <b><i>de</i> + infinitif</b>."
+   },
+   {
+    "n": "P27",
+    "q": "<i>Il me dit : « Viens vite ! »</i> → <i>Il me dit ___ vite.</i>",
+    "r": "de venir",
+    "o": [
+     "de venir",
+     "viens",
+     "que viens"
+    ],
+    "x": "Ordre rapporté : <b><i>de</i> + infinitif</b>."
+   },
+   {
+    "n": "P27",
+    "q": "<i>La directrice dit : « Entrez. »</i> → <i>La directrice nous dit ___.</i>",
+    "r": "d’entrer",
+    "o": [
+     "d’entrer",
+     "entrez",
+     "que entrez"
+    ],
+    "x": "Ordre rapporté : <b><i>de</i> + infinitif</b> (<i>d’</i> devant une voyelle)."
    }
   ],
   [
@@ -20866,6 +23162,46 @@ window.DIAG_VAR2 = {
      "avoir des poils"
     ],
     "x": "C’est une <b>expression</b> : on ne la comprend pas mot à mot."
+   },
+   {
+    "n": "L11",
+    "q": "<i>Avoir un cœur d’or</i> veut dire :",
+    "r": "être très généreux",
+    "o": [
+     "être très généreux",
+     "avoir un bijou"
+    ],
+    "x": "Expression : <b>être très généreux</b>."
+   },
+   {
+    "n": "L11",
+    "q": "<i>Avoir la tête dans les nuages</i> veut dire :",
+    "r": "être distrait",
+    "o": [
+     "être distrait",
+     "voler en avion"
+    ],
+    "x": "Expression : <b>être distrait, rêver</b>."
+   },
+   {
+    "n": "L11",
+    "q": "<i>Avoir la pêche</i> veut dire :",
+    "r": "être en forme",
+    "o": [
+     "être en forme",
+     "manger un fruit"
+    ],
+    "x": "Expression familière : <b>être en forme</b>."
+   },
+   {
+    "n": "L11",
+    "q": "<i>Tomber dans les pommes</i> veut dire :",
+    "r": "s’évanouir",
+    "o": [
+     "s’évanouir",
+     "cueillir des pommes"
+    ],
+    "x": "Expression : <b>perdre connaissance</b>."
    }
   ],
   [
@@ -20890,6 +23226,50 @@ window.DIAG_VAR2 = {
      "Tu t’assieds."
     ],
     "x": "L’<b>impératif</b> : pas de sujet, souvent un point d’exclamation."
+   },
+   {
+    "n": "P01",
+    "q": "Pour donner un ordre, on écrit…",
+    "r": "Ferme les yeux !",
+    "o": [
+     "Tu fermes les yeux ?",
+     "Ferme les yeux !",
+     "Tu fermes les yeux."
+    ],
+    "x": "Un ordre : <b>impératif</b>, sans sujet, souvent avec un point d’exclamation."
+   },
+   {
+    "n": "P01",
+    "q": "Pour donner un ordre, on écrit…",
+    "r": "Tournez la page !",
+    "o": [
+     "Vous tournez la page ?",
+     "Tournez la page !",
+     "Vous tournez la page."
+    ],
+    "x": "Un ordre : <b>impératif</b>, sans sujet, souvent avec un point d’exclamation."
+   },
+   {
+    "n": "P01",
+    "q": "Pour donner un ordre, on écrit…",
+    "r": "Lave-toi les mains !",
+    "o": [
+     "Tu te laves les mains ?",
+     "Lave-toi les mains !",
+     "Tu te laves les mains."
+    ],
+    "x": "Un ordre : <b>impératif</b>, sans sujet, souvent avec un point d’exclamation."
+   },
+   {
+    "n": "P01",
+    "q": "Pour donner un ordre, on écrit…",
+    "r": "Éteignez la lumière !",
+    "o": [
+     "Vous éteignez la lumière ?",
+     "Éteignez la lumière !",
+     "Vous éteignez la lumière."
+    ],
+    "x": "Un ordre : <b>impératif</b>, sans sujet, souvent avec un point d’exclamation."
    }
   ],
   [
@@ -20914,6 +23294,50 @@ window.DIAG_VAR2 = {
      "Il mange pas de pomme."
     ],
     "x": "Après la négation, <i>une</i> devient <b><i>de</i></b> ; on écrit <i>ne… pas</i>."
+   },
+   {
+    "n": "P04",
+    "q": "Elle a une voiture. À la forme négative :",
+    "r": "Elle n’a pas de voiture.",
+    "o": [
+     "Elle n’a pas une voiture.",
+     "Elle n’a pas de voiture.",
+     "Elle a pas de voiture."
+    ],
+    "x": "Après <i>pas</i>, <i>un, une, des</i> deviennent <b><i>de</i></b>."
+   },
+   {
+    "n": "P04",
+    "q": "Nous avons des devoirs. À la forme négative :",
+    "r": "Nous n’avons pas de devoirs.",
+    "o": [
+     "Nous n’avons pas des devoirs.",
+     "Nous n’avons pas de devoirs.",
+     "Nous avons pas de devoirs."
+    ],
+    "x": "Après <i>pas</i> : <b><i>de</i></b>."
+   },
+   {
+    "n": "P04",
+    "q": "Il boit du café. À la forme négative :",
+    "r": "Il ne boit pas de café.",
+    "o": [
+     "Il ne boit pas du café.",
+     "Il ne boit pas de café.",
+     "Il boit pas de café."
+    ],
+    "x": "Après <i>pas</i>, <i>du</i> devient <b><i>de</i></b>."
+   },
+   {
+    "n": "P04",
+    "q": "Tu manges de la viande. À la forme négative :",
+    "r": "Tu ne manges pas de viande.",
+    "o": [
+     "Tu ne manges pas de la viande.",
+     "Tu ne manges pas de viande.",
+     "Tu manges pas de viande."
+    ],
+    "x": "Après <i>pas</i>, <i>de la</i> devient <b><i>de</i></b>."
    }
   ],
   [
@@ -20936,6 +23360,46 @@ window.DIAG_VAR2 = {
      "sont"
     ],
     "x": "<i>le chien</i> = <i>il</i> : <b><i>il est</i></b>."
+   },
+   {
+    "n": "G12",
+    "q": "Mes parents ___ au travail.",
+    "r": "sont",
+    "o": [
+     "est",
+     "sont"
+    ],
+    "x": "<i>mes parents</i> = <i>ils</i> : <b><i>sont</i></b>."
+   },
+   {
+    "n": "G12",
+    "q": "Le chat ___ noir.",
+    "r": "est",
+    "o": [
+     "est",
+     "sont"
+    ],
+    "x": "<i>le chat</i> = <i>il</i> : <b><i>est</i></b>."
+   },
+   {
+    "n": "G12",
+    "q": "Les élèves ___ en classe.",
+    "r": "sont",
+    "o": [
+     "est",
+     "sont"
+    ],
+    "x": "<i>les élèves</i> = <i>ils</i> : <b><i>sont</i></b>."
+   },
+   {
+    "n": "G12",
+    "q": "Ma grand-mère ___ gentille.",
+    "r": "est",
+    "o": [
+     "est",
+     "sont"
+    ],
+    "x": "<i>ma grand-mère</i> = <i>elle</i> : <b><i>est</i></b>."
    }
   ],
   [
@@ -20958,6 +23422,46 @@ window.DIAG_VAR2 = {
      "[lezaʁbʁ]"
     ],
     "x": "Devant une voyelle, on fait la <b>liaison</b> : le <i>s</i> se prononce [z]."
+   },
+   {
+    "n": "L15",
+    "q": "Dans <i>les écoles</i>, on entend…",
+    "r": "[lezekɔl]",
+    "o": [
+     "[leekɔl]",
+     "[lezekɔl]"
+    ],
+    "x": "Devant une voyelle, <b>liaison</b> : [z]."
+   },
+   {
+    "n": "L15",
+    "q": "Dans <i>les livres</i>, on entend…",
+    "r": "[lelivʁ]",
+    "o": [
+     "[lelivʁ]",
+     "[lezlivʁ]"
+    ],
+    "x": "Devant une consonne, <b>pas de liaison</b>."
+   },
+   {
+    "n": "L15",
+    "q": "Dans <i>vous êtes</i>, on entend…",
+    "r": "[vuzɛt]",
+    "o": [
+     "[vuɛt]",
+     "[vuzɛt]"
+    ],
+    "x": "Devant une voyelle, <b>liaison</b> : [z]."
+   },
+   {
+    "n": "L15",
+    "q": "Dans <i>un ami</i>, on entend…",
+    "r": "[œ̃nami]",
+    "o": [
+     "[œ̃ami]",
+     "[œ̃nami]"
+    ],
+    "x": "Liaison en <b>[n]</b>."
    }
   ],
   [
@@ -20982,6 +23486,50 @@ window.DIAG_VAR2 = {
      "leur"
     ],
     "x": "On parle <b>à</b> plusieurs personnes : <i>leur</i>."
+   },
+   {
+    "n": "P07",
+    "q": "Tu téléphones à tes cousins ? Oui, je ___ téléphone.",
+    "r": "leur",
+    "o": [
+     "la",
+     "lui",
+     "leur"
+    ],
+    "x": "<i>à tes cousins</i> : pluriel → <b><i>leur</i></b>."
+   },
+   {
+    "n": "P07",
+    "q": "Tu téléphones à ton père ? Oui, je ___ téléphone.",
+    "r": "lui",
+    "o": [
+     "le",
+     "lui",
+     "leur"
+    ],
+    "x": "<i>à ton père</i> : singulier → <b><i>lui</i></b>."
+   },
+   {
+    "n": "P07",
+    "q": "Tu regardes Inès ? Oui, je ___ regarde.",
+    "r": "la",
+    "o": [
+     "la",
+     "lui",
+     "leur"
+    ],
+    "x": "<i>regarder quelqu’un</i>, sans <i>à</i> : <b><i>la</i></b>."
+   },
+   {
+    "n": "P07",
+    "q": "Tu réponds au professeur ? Oui, je ___ réponds.",
+    "r": "lui",
+    "o": [
+     "le",
+     "lui",
+     "leur"
+    ],
+    "x": "<i>répondre à</i> quelqu’un : <b><i>lui</i></b>."
    }
   ],
   [
@@ -21004,6 +23552,46 @@ window.DIAG_VAR2 = {
      "est"
     ],
     "x": "On peut dire <b><i>et puis</i></b> : <i>un chat et puis un chien</i>."
+   },
+   {
+    "n": "H03",
+    "q": "La soupe ___ chaude.",
+    "r": "est",
+    "o": [
+     "et",
+     "est"
+    ],
+    "x": "On peut dire <b><i>était</i></b> : <i>est</i>."
+   },
+   {
+    "n": "H03",
+    "q": "J’ai un frère ___ une sœur.",
+    "r": "et",
+    "o": [
+     "et",
+     "est"
+    ],
+    "x": "On peut dire <b><i>et puis</i></b> : <i>et</i>."
+   },
+   {
+    "n": "H03",
+    "q": "Le ciel ___ gris.",
+    "r": "est",
+    "o": [
+     "et",
+     "est"
+    ],
+    "x": "<b><i>était</i></b> : <i>est</i>."
+   },
+   {
+    "n": "H03",
+    "q": "Lina ___ Tom jouent.",
+    "r": "et",
+    "o": [
+     "et",
+     "est"
+    ],
+    "x": "<b><i>et puis</i></b> : <i>et</i>."
    }
   ],
   [
@@ -21028,6 +23616,50 @@ window.DIAG_VAR2 = {
      "drapeau"
     ],
     "x": "Le rouge, le bleu et le vert sont des <b>couleurs</b>."
+   },
+   {
+    "n": "L08",
+    "q": "Quel mot est le mot général pour <i>carotte, poireau, navet</i> ?",
+    "r": "légume",
+    "o": [
+     "légume",
+     "fruit",
+     "fleur"
+    ],
+    "x": "Le mot <b>général</b> : <i>légume</i>."
+   },
+   {
+    "n": "L08",
+    "q": "Quel mot est le mot général pour <i>lion, tigre, éléphant</i> ?",
+    "r": "animal",
+    "o": [
+     "animal",
+     "forêt",
+     "zoo"
+    ],
+    "x": "Le mot <b>général</b> : <i>animal</i>."
+   },
+   {
+    "n": "L08",
+    "q": "Quel mot est le mot général pour <i>pull, pantalon, robe</i> ?",
+    "r": "vêtement",
+    "o": [
+     "vêtement",
+     "tissu",
+     "magasin"
+    ],
+    "x": "Le mot <b>général</b> : <i>vêtement</i>."
+   },
+   {
+    "n": "L08",
+    "q": "Quel mot est le mot général pour <i>lundi, mardi, mercredi</i> ?",
+    "r": "jour",
+    "o": [
+     "jour",
+     "mois",
+     "année"
+    ],
+    "x": "Le mot <b>général</b> : <i>jour</i>."
    }
   ],
   [
@@ -21052,6 +23684,50 @@ window.DIAG_VAR2 = {
      "un tiret long"
     ],
     "x": "<i>Il dit : « Bonjour. »</i> Les <b>deux-points</b> annoncent les paroles."
+   },
+   {
+    "n": "P26",
+    "q": "Quel signe ouvre les paroles d’un personnage ?",
+    "r": "le guillemet ouvrant",
+    "o": [
+     "le guillemet ouvrant",
+     "la parenthèse",
+     "le crochet"
+    ],
+    "x": "Les paroles commencent par <b>« </b> et finissent par <b> »</b>."
+   },
+   {
+    "n": "P26",
+    "q": "Dans un dialogue, avant les paroles, on met souvent…",
+    "r": "deux-points",
+    "o": [
+     "deux-points",
+     "un point-virgule",
+     "une virgule"
+    ],
+    "x": "On annonce les paroles par <b>deux-points</b> puis des guillemets."
+   },
+   {
+    "n": "P26",
+    "q": "Pour montrer qu’un autre personnage parle, on va à la ligne et on met…",
+    "r": "un tiret",
+    "o": [
+     "un tiret",
+     "un point",
+     "une étoile"
+    ],
+    "x": "Le <b>tiret</b> signale un nouveau personnage qui parle."
+   },
+   {
+    "n": "P26",
+    "q": "Dans <i>« Bonjour ! » dit Sami.</i>, qui parle ?",
+    "r": "Sami",
+    "o": [
+     "Sami",
+     "le narrateur",
+     "personne"
+    ],
+    "x": "<i>dit Sami</i> indique <b>qui parle</b>."
    }
   ],
   [
@@ -21076,6 +23752,50 @@ window.DIAG_VAR2 = {
      "viendrez"
     ],
     "x": "Après <b><i>il faut que</i></b> : subjonctif, <i>que vous veniez</i>."
+   },
+   {
+    "n": "V11",
+    "q": "Il faut que nous ___ tôt.",
+    "r": "partions",
+    "o": [
+     "partons",
+     "partions",
+     "partirons"
+    ],
+    "x": "Après <b><i>il faut que</i></b> : subjonctif."
+   },
+   {
+    "n": "V11",
+    "q": "Il faut que tu ___ sage.",
+    "r": "sois",
+    "o": [
+     "es",
+     "sois",
+     "seras"
+    ],
+    "x": "Après <b><i>il faut que</i></b> : <i>que tu sois</i>."
+   },
+   {
+    "n": "V11",
+    "q": "Il faut qu’il ___ ses médicaments.",
+    "r": "prenne",
+    "o": [
+     "prend",
+     "prenne",
+     "prendra"
+    ],
+    "x": "Après <b><i>il faut que</i></b> : <i>qu’il prenne</i>."
+   },
+   {
+    "n": "V11",
+    "q": "Il faut que vous ___ attention.",
+    "r": "fassiez",
+    "o": [
+     "faites",
+     "fassiez",
+     "ferez"
+    ],
+    "x": "Après <b><i>il faut que</i></b> : <i>que vous fassiez</i>."
    }
   ],
   [
@@ -21100,6 +23820,50 @@ window.DIAG_VAR2 = {
      "Madame, c’est parfait."
     ],
     "x": "Entre amis, on peut parler de façon <b>familière</b>."
+   },
+   {
+    "n": "L12",
+    "q": "Pour écrire au principal, on termine par…",
+    "r": "Veuillez agréer mes salutations distinguées.",
+    "o": [
+     "Bisous !",
+     "Veuillez agréer mes salutations distinguées.",
+     "À plus !"
+    ],
+    "x": "À l’écrit, à un adulte de l’école : <b>formule soutenue</b>."
+   },
+   {
+    "n": "L12",
+    "q": "Pour demander à un adulte inconnu, on dit…",
+    "r": "Excusez-moi, Monsieur.",
+    "o": [
+     "Hé, toi !",
+     "Excusez-moi, Monsieur.",
+     "Oh !"
+    ],
+    "x": "Avec un adulte inconnu : <b>vouvoiement</b> et formule polie."
+   },
+   {
+    "n": "L12",
+    "q": "Pour dire au revoir à la professeure, on dit…",
+    "r": "Au revoir, Madame.",
+    "o": [
+     "Salut !",
+     "Ciao !",
+     "Au revoir, Madame."
+    ],
+    "x": "Avec une professeure : <b>langage courant poli</b>."
+   },
+   {
+    "n": "L12",
+    "q": "Avec un copain, on peut dire…",
+    "r": "Salut !",
+    "o": [
+     "Salut !",
+     "Je vous salue, Monsieur.",
+     "Veuillez agréer…"
+    ],
+    "x": "Avec un ami : <b>langage familier</b> accepté."
    }
   ]
  ],
@@ -21124,6 +23888,46 @@ window.DIAG_VAR2 = {
      "chante"
     ],
     "x": "Le verbe change avec le temps : <i>la fillette <b>chantait</b></i>. On peut dire <i>la fillette ne chante pas</i>."
+   },
+   {
+    "n": "P01",
+    "q": "Dans <i>Le hibou hulule.</i>, le verbe est :",
+    "r": "hulule",
+    "o": [
+     "hibou",
+     "hulule"
+    ],
+    "x": "On peut dire <b><i>ne… pas</i></b> autour : <i>Le hibou ne hulule pas</i>. C’est le verbe."
+   },
+   {
+    "n": "P01",
+    "q": "Dans <i>La pluie tombe.</i>, le verbe est :",
+    "r": "tombe",
+    "o": [
+     "pluie",
+     "tombe"
+    ],
+    "x": "On peut dire <b><i>ne… pas</i></b> autour : <i>La pluie ne tombe pas</i>. C’est le verbe."
+   },
+   {
+    "n": "P01",
+    "q": "Dans <i>Le lion rugit.</i>, le verbe est :",
+    "r": "rugit",
+    "o": [
+     "lion",
+     "rugit"
+    ],
+    "x": "On peut dire <b><i>ne… pas</i></b> autour : <i>Le lion ne rugit pas</i>. C’est le verbe."
+   },
+   {
+    "n": "P01",
+    "q": "Dans <i>Mon frère court.</i>, le verbe est :",
+    "r": "court",
+    "o": [
+     "frère",
+     "court"
+    ],
+    "x": "On peut dire <b><i>ne… pas</i></b> autour : <i>Mon frère ne court pas</i>. C’est le verbe."
    }
   ],
   [
@@ -21148,6 +23952,50 @@ window.DIAG_VAR2 = {
      "mer"
     ],
     "x": "On peut l’encadrer par <b><i>ne… pas</i></b> : <i>ils ne regardent pas</i>."
+   },
+   {
+    "n": "P01",
+    "q": "Dans <i>Vous buvez de l’eau.</i>, le verbe est :",
+    "r": "buvez",
+    "o": [
+     "Vous",
+     "buvez",
+     "eau"
+    ],
+    "x": "On peut l’encadrer par <b><i>ne… pas</i></b>. Il change avec le temps."
+   },
+   {
+    "n": "P01",
+    "q": "Dans <i>Elle chante une chanson.</i>, le verbe est :",
+    "r": "chante",
+    "o": [
+     "Elle",
+     "chante",
+     "chanson"
+    ],
+    "x": "On peut l’encadrer par <b><i>ne… pas</i></b>. Il change avec le temps."
+   },
+   {
+    "n": "P01",
+    "q": "Dans <i>Je dessine un chat.</i>, le verbe est :",
+    "r": "dessine",
+    "o": [
+     "Je",
+     "dessine",
+     "chat"
+    ],
+    "x": "On peut l’encadrer par <b><i>ne… pas</i></b>. Il change avec le temps."
+   },
+   {
+    "n": "P01",
+    "q": "Dans <i>Les enfants ouvrent la porte.</i>, le verbe est :",
+    "r": "ouvrent",
+    "o": [
+     "enfants",
+     "ouvrent",
+     "porte"
+    ],
+    "x": "On peut l’encadrer par <b><i>ne… pas</i></b>. Il change avec le temps."
    }
   ],
   [
@@ -21172,6 +24020,50 @@ window.DIAG_VAR2 = {
      "une histoire"
     ],
     "x": "<b>C’est la maitresse qui</b> lit une histoire."
+   },
+   {
+    "n": "P02",
+    "q": "Dans <i>Le facteur apporte une lettre.</i>, le sujet est :",
+    "r": "Le facteur",
+    "o": [
+     "Le facteur",
+     "apporte",
+     "une lettre"
+    ],
+    "x": "<b>C’est le facteur qui…</b> : on encadre le sujet par <i>c’est… qui</i>."
+   },
+   {
+    "n": "P02",
+    "q": "Dans <i>Ma mère prépare le diner.</i>, le sujet est :",
+    "r": "Ma mère",
+    "o": [
+     "Ma mère",
+     "prépare",
+     "le diner"
+    ],
+    "x": "<b>C’est ma mère qui…</b> : on encadre le sujet par <i>c’est… qui</i>."
+   },
+   {
+    "n": "P02",
+    "q": "Dans <i>Le chat attrape une souris.</i>, le sujet est :",
+    "r": "Le chat",
+    "o": [
+     "Le chat",
+     "attrape",
+     "une souris"
+    ],
+    "x": "<b>C’est le chat qui…</b> : on encadre le sujet par <i>c’est… qui</i>."
+   },
+   {
+    "n": "P02",
+    "q": "Dans <i>Nina lave la voiture.</i>, le sujet est :",
+    "r": "Nina",
+    "o": [
+     "Nina",
+     "lave",
+     "la voiture"
+    ],
+    "x": "<b>C’est Nina qui…</b> : on encadre le sujet par <i>c’est… qui</i>."
    }
   ],
   [
@@ -21196,6 +24088,50 @@ window.DIAG_VAR2 = {
      "sautent"
     ],
     "x": "<b>Ce sont les grenouilles qui</b> sautent. <i>Dans la mare</i> dit où."
+   },
+   {
+    "n": "P02",
+    "q": "Dans <i>Ce soir, mon père cuisine.</i>, le sujet est :",
+    "r": "mon père",
+    "o": [
+     "Ce soir",
+     "mon père",
+     "cuisine"
+    ],
+    "x": "On encadre par <b><i>c’est… qui</i></b> ; le groupe en tête dit où ou quand."
+   },
+   {
+    "n": "P02",
+    "q": "Dans <i>Au parc, les enfants jouent.</i>, le sujet est :",
+    "r": "les enfants",
+    "o": [
+     "Au parc",
+     "les enfants",
+     "jouent"
+    ],
+    "x": "On encadre par <b><i>c’est… qui</i></b> ; le groupe en tête dit où ou quand."
+   },
+   {
+    "n": "P02",
+    "q": "Dans <i>En hiver, la neige tombe.</i>, le sujet est :",
+    "r": "la neige",
+    "o": [
+     "En hiver",
+     "la neige",
+     "tombe"
+    ],
+    "x": "On encadre par <b><i>c’est… qui</i></b> ; le groupe en tête dit où ou quand."
+   },
+   {
+    "n": "P02",
+    "q": "Dans <i>Dans la cour, Yanis court.</i>, le sujet est :",
+    "r": "Yanis",
+    "o": [
+     "Dans la cour",
+     "Yanis",
+     "court"
+    ],
+    "x": "On encadre par <b><i>c’est… qui</i></b> ; le groupe en tête dit où ou quand."
    }
   ],
   [
@@ -21220,19 +24156,63 @@ window.DIAG_VAR2 = {
      "Où est ton cahier."
     ],
     "x": "Une question commence par une <b>majuscule</b> et finit par un <b>point d’interrogation</b>."
+   },
+   {
+    "n": "P03",
+    "q": "Quelle phrase est bien écrite ?",
+    "r": "Il fait beau aujourd’hui.",
+    "o": [
+     "il fait beau aujourd’hui.",
+     "Il fait beau aujourd’hui.",
+     "Il fait beau aujourd’hui"
+    ],
+    "x": "Une phrase commence par une <b>majuscule</b> et finit par un <b>point</b> (<i>.</i> ou <i>?</i>)."
+   },
+   {
+    "n": "P03",
+    "q": "Quelle phrase est bien écrite ?",
+    "r": "Tu as faim ?",
+    "o": [
+     "tu as faim ?",
+     "Tu as faim ?",
+     "Tu as faim"
+    ],
+    "x": "Une phrase commence par une <b>majuscule</b> et finit par un <b>point</b> (<i>.</i> ou <i>?</i>)."
+   },
+   {
+    "n": "P03",
+    "q": "Quelle phrase est bien écrite ?",
+    "r": "Quelle heure est-il ?",
+    "o": [
+     "quelle heure est-il ?",
+     "Quelle heure est-il ?",
+     "Quelle heure est-il"
+    ],
+    "x": "Une phrase commence par une <b>majuscule</b> et finit par un <b>point</b> (<i>.</i> ou <i>?</i>)."
+   },
+   {
+    "n": "P03",
+    "q": "Quelle phrase est bien écrite ?",
+    "r": "Nous partons demain.",
+    "o": [
+     "nous partons demain.",
+     "Nous partons demain.",
+     "Nous partons demain"
+    ],
+    "x": "Une phrase commence par une <b>majuscule</b> et finit par un <b>point</b> (<i>.</i> ou <i>?</i>)."
    }
   ],
   [
    {
     "n": "P03",
     "q": "Pour donner un ordre, on écrit :",
-    "r": "Lave tes mains !",
+    "r": "Lave-toi les mains !",
     "o": [
-     "Lave tes mains !",
-     "Tu laves tes mains ?",
-     "tu laves tes mains"
+     "Lave-toi les mains !",
+     "Tu te laves les mains ?",
+     "tu te laves les mains"
     ],
-    "x": "Pour un ordre, <b>pas de sujet</b> : <i>Lave !</i>"
+    "x": "Pour un ordre, <b>pas de sujet</b> : <i>Lave-toi !</i>"
    },
    {
     "n": "P03",
@@ -21244,6 +24224,50 @@ window.DIAG_VAR2 = {
      "tu mets ton manteau"
     ],
     "x": "Pour un ordre, <b>pas de sujet</b> : <i>Mets !</i>"
+   },
+   {
+    "n": "P03",
+    "q": "Pour donner un ordre, on écrit :",
+    "r": "Ferme la fenêtre !",
+    "o": [
+     "Ferme la fenêtre !",
+     "Tu fermes la fenêtre ?",
+     "tu fermes la fenêtre"
+    ],
+    "x": "Pour un ordre : <b>pas de sujet</b>, souvent un point d’exclamation."
+   },
+   {
+    "n": "P03",
+    "q": "Pour donner un ordre, on écrit :",
+    "r": "Viens manger !",
+    "o": [
+     "Viens manger !",
+     "Tu viens manger ?",
+     "tu viens manger"
+    ],
+    "x": "Pour un ordre : <b>pas de sujet</b>, souvent un point d’exclamation."
+   },
+   {
+    "n": "P03",
+    "q": "Pour donner un ordre, on écrit :",
+    "r": "Range tes jouets !",
+    "o": [
+     "Range tes jouets !",
+     "Tu ranges tes jouets ?",
+     "tu ranges tes jouets"
+    ],
+    "x": "Pour un ordre : <b>pas de sujet</b>, souvent un point d’exclamation."
+   },
+   {
+    "n": "P03",
+    "q": "Pour donner un ordre, on écrit :",
+    "r": "Écoute-moi !",
+    "o": [
+     "Écoute-moi !",
+     "Tu m’écoutes ?",
+     "tu m’écoutes"
+    ],
+    "x": "Pour un ordre : <b>pas de sujet</b>, souvent un point d’exclamation."
    }
   ],
   [
@@ -21266,6 +24290,46 @@ window.DIAG_VAR2 = {
      "un nom"
     ],
     "x": "On peut dire <b><i>je ne marche pas</i></b> : c’est un verbe. Le second, <i>la marche</i>, a un déterminant : c’est un nom."
+   },
+   {
+    "n": "G01",
+    "q": "Dans <i>Je ferme la ferme.</i>, le deuxième <i>ferme</i> est :",
+    "r": "un nom",
+    "o": [
+     "un nom",
+     "un verbe"
+    ],
+    "x": "<i>la ferme</i> : il y a un <b>déterminant</b> devant, c’est un nom."
+   },
+   {
+    "n": "G01",
+    "q": "Dans <i>Il note sa note.</i>, le premier <i>note</i> est :",
+    "r": "un verbe",
+    "o": [
+     "un nom",
+     "un verbe"
+    ],
+    "x": "On peut dire <b><i>il ne note pas</i></b> : c’est un verbe."
+   },
+   {
+    "n": "G01",
+    "q": "Dans <i>Je lime avec une lime.</i>, le deuxième <i>lime</i> est :",
+    "r": "un nom",
+    "o": [
+     "un nom",
+     "un verbe"
+    ],
+    "x": "<i>une lime</i> : <b>déterminant</b> devant, c’est un nom."
+   },
+   {
+    "n": "G01",
+    "q": "Dans <i>Tu peins une peinture.</i>, <i>peinture</i> est :",
+    "r": "un nom",
+    "o": [
+     "un nom",
+     "un verbe"
+    ],
+    "x": "<i>une peinture</i> : <b>déterminant</b> devant, c’est un nom."
    }
   ],
   [
@@ -21288,6 +24352,46 @@ window.DIAG_VAR2 = {
      "un verbe"
     ],
     "x": "Il y a un <b>déterminant</b> devant, <i>la</i> : c’est un nom."
+   },
+   {
+    "n": "G01",
+    "q": "Dans <i>Il saute haut.</i>, <i>saute</i> est :",
+    "r": "un verbe",
+    "o": [
+     "un nom",
+     "un verbe"
+    ],
+    "x": "<b><i>il ne saute pas</i></b> : c’est un verbe."
+   },
+   {
+    "n": "G01",
+    "q": "Dans <i>Le saut est réussi.</i>, <i>saut</i> est :",
+    "r": "un nom",
+    "o": [
+     "un nom",
+     "un verbe"
+    ],
+    "x": "<b>Déterminant</b> <i>le</i> devant : nom."
+   },
+   {
+    "n": "G01",
+    "q": "Dans <i>Nous rions.</i>, <i>rions</i> est :",
+    "r": "un verbe",
+    "o": [
+     "un nom",
+     "un verbe"
+    ],
+    "x": "<b><i>nous ne rions pas</i></b> : verbe."
+   },
+   {
+    "n": "G01",
+    "q": "Dans <i>Le rire est contagieux.</i>, <i>rire</i> est :",
+    "r": "un nom",
+    "o": [
+     "un nom",
+     "un verbe"
+    ],
+    "x": "<b>Déterminant</b> <i>le</i> devant : ici, <i>rire</i> est un nom."
    }
   ],
   [
@@ -21312,6 +24416,50 @@ window.DIAG_VAR2 = {
      "tombe"
     ],
     "x": "Le déterminant est <b>devant le nom</b> <i>pomme</i>."
+   },
+   {
+    "n": "G02",
+    "q": "Dans <i>Ces fleurs poussent.</i>, le déterminant est :",
+    "r": "Ces",
+    "o": [
+     "Ces",
+     "fleurs",
+     "poussent"
+    ],
+    "x": "Le déterminant est <b>devant le nom</b>."
+   },
+   {
+    "n": "G02",
+    "q": "Dans <i>Notre chien aboie.</i>, le déterminant est :",
+    "r": "Notre",
+    "o": [
+     "Notre",
+     "chien",
+     "aboie"
+    ],
+    "x": "Le déterminant est <b>devant le nom</b>."
+   },
+   {
+    "n": "G02",
+    "q": "Dans <i>Le train part.</i>, le déterminant est :",
+    "r": "Le",
+    "o": [
+     "Le",
+     "train",
+     "part"
+    ],
+    "x": "Le déterminant est <b>devant le nom</b>."
+   },
+   {
+    "n": "G02",
+    "q": "Dans <i>Leurs parents arrivent.</i>, le déterminant est :",
+    "r": "Leurs",
+    "o": [
+     "Leurs",
+     "parents",
+     "arrivent"
+    ],
+    "x": "Le déterminant est <b>devant le nom</b>."
    }
   ],
   [
@@ -21336,6 +24484,50 @@ window.DIAG_VAR2 = {
      "Ces"
     ],
     "x": "<i>maison</i> : féminin singulier, <b><i>cette</i></b>."
+   },
+   {
+    "n": "G02",
+    "q": "___ livres sont à moi.",
+    "r": "Ces",
+    "o": [
+     "Ce",
+     "Cette",
+     "Ces"
+    ],
+    "x": "<i>livres</i> : pluriel, <b><i>ces</i></b>."
+   },
+   {
+    "n": "G02",
+    "q": "___ fille est ma sœur.",
+    "r": "Cette",
+    "o": [
+     "Ce",
+     "Cette",
+     "Ces"
+    ],
+    "x": "<i>fille</i> : féminin singulier, <b><i>cette</i></b>."
+   },
+   {
+    "n": "G02",
+    "q": "___ vélo est neuf.",
+    "r": "Ce",
+    "o": [
+     "Ce",
+     "Cette",
+     "Ces"
+    ],
+    "x": "<i>vélo</i> : masculin singulier, <b><i>ce</i></b>."
+   },
+   {
+    "n": "G02",
+    "q": "___ chaussures sont sales.",
+    "r": "Ces",
+    "o": [
+     "Ce",
+     "Cette",
+     "Ces"
+    ],
+    "x": "<i>chaussures</i> : pluriel, <b><i>ces</i></b>."
    }
   ],
   [
@@ -21360,6 +24552,50 @@ window.DIAG_VAR2 = {
      "noirs"
     ],
     "x": "<i>des pulls</i> : masculin pluriel, on ajoute <b><i>-s</i></b>."
+   },
+   {
+    "n": "G10",
+    "q": "<i>des jupes ___</i> (court)",
+    "r": "courtes",
+    "o": [
+     "court",
+     "courte",
+     "courtes"
+    ],
+    "x": "Féminin pluriel : <b><i>-es</i></b>."
+   },
+   {
+    "n": "G10",
+    "q": "<i>des ballons ___</i> (rond)",
+    "r": "ronds",
+    "o": [
+     "rond",
+     "ronde",
+     "ronds"
+    ],
+    "x": "Masculin pluriel : <b><i>-s</i></b>."
+   },
+   {
+    "n": "G10",
+    "q": "<i>une voiture ___</i> (gris)",
+    "r": "grise",
+    "o": [
+     "gris",
+     "grise",
+     "grises"
+    ],
+    "x": "Féminin singulier : <b><i>-e</i></b>."
+   },
+   {
+    "n": "G10",
+    "q": "<i>des pommes ___</i> (rouge)",
+    "r": "rouges",
+    "o": [
+     "rouge",
+     "rouges",
+     "rougées"
+    ],
+    "x": "<i>rouge</i> finit déjà par <i>e</i> : au pluriel, <b><i>-s</i></b>."
    }
   ],
   [
@@ -21384,6 +24620,50 @@ window.DIAG_VAR2 = {
      "vieilles"
     ],
     "x": "<i>vieux</i> se termine déjà par <b><i>x</i></b> : il ne change pas au masculin pluriel."
+   },
+   {
+    "n": "G10",
+    "q": "<i>les ___ maisons</i> (grand)",
+    "r": "grandes",
+    "o": [
+     "grand",
+     "grands",
+     "grandes"
+    ],
+    "x": "Féminin pluriel : <b><i>-es</i></b>."
+   },
+   {
+    "n": "G10",
+    "q": "<i>une ___ fleur</i> (joli)",
+    "r": "jolie",
+    "o": [
+     "joli",
+     "jolie",
+     "jolis"
+    ],
+    "x": "Féminin singulier : <b><i>-e</i></b>."
+   },
+   {
+    "n": "G10",
+    "q": "<i>les ___ garçons</i> (gentil)",
+    "r": "gentils",
+    "o": [
+     "gentil",
+     "gentils",
+     "gentilles"
+    ],
+    "x": "Masculin pluriel : <b><i>-s</i></b>."
+   },
+   {
+    "n": "G10",
+    "q": "<i>de ___ vacances</i> (bon)",
+    "r": "bonnes",
+    "o": [
+     "bon",
+     "bons",
+     "bonnes"
+    ],
+    "x": "<i>vacances</i> est féminin pluriel : <b><i>bonnes</i></b>."
    }
   ],
   [
@@ -21408,6 +24688,50 @@ window.DIAG_VAR2 = {
      "sont"
     ],
     "x": "<i>être</i> : nous sommes, <b>vous êtes</b>, ils sont."
+   },
+   {
+    "n": "V02",
+    "q": "<i>Ils ___ fatigués.</i> (être)",
+    "r": "sont",
+    "o": [
+     "sommes",
+     "sont",
+     "êtes"
+    ],
+    "x": "<i>être</i> : <b>ils sont</b>."
+   },
+   {
+    "n": "V02",
+    "q": "<i>Elle ___ malade.</i> (être)",
+    "r": "est",
+    "o": [
+     "es",
+     "est",
+     "et"
+    ],
+    "x": "<i>être</i> : <b>elle est</b>."
+   },
+   {
+    "n": "V02",
+    "q": "<i>Je ___ content.</i> (être)",
+    "r": "suis",
+    "o": [
+     "suis",
+     "sommes",
+     "sont"
+    ],
+    "x": "<i>être</i> : <b>je suis</b>."
+   },
+   {
+    "n": "V02",
+    "q": "<i>Tu ___ là ?</i> (être)",
+    "r": "es",
+    "o": [
+     "es",
+     "est",
+     "et"
+    ],
+    "x": "<i>être</i> : <b>tu es</b>."
    }
   ],
   [
@@ -21432,6 +24756,50 @@ window.DIAG_VAR2 = {
      "faites"
     ],
     "x": "<i>faire</i> : je fais, <b>tu fais</b>, il fait."
+   },
+   {
+    "n": "V02",
+    "q": "<i>Nous ___ un dessin.</i> (faire)",
+    "r": "faisons",
+    "o": [
+     "faisons",
+     "faites",
+     "font"
+    ],
+    "x": "<i>faire</i> : <b>nous faisons</b>."
+   },
+   {
+    "n": "V02",
+    "q": "<i>Il ___ froid.</i> (faire)",
+    "r": "fait",
+    "o": [
+     "fais",
+     "fait",
+     "faitent"
+    ],
+    "x": "<i>faire</i> : <b>il fait</b>."
+   },
+   {
+    "n": "V02",
+    "q": "<i>Je ___ mes devoirs.</i> (faire)",
+    "r": "fais",
+    "o": [
+     "fais",
+     "fait",
+     "faisons"
+    ],
+    "x": "<i>faire</i> : <b>je fais</b>."
+   },
+   {
+    "n": "V02",
+    "q": "<i>Vous ___ la cuisine.</i> (faire)",
+    "r": "faites",
+    "o": [
+     "faisez",
+     "faites",
+     "font"
+    ],
+    "x": "<i>faire</i> : <b>vous faites</b> (et non <i>faisez</i>)."
    }
   ],
   [
@@ -21454,6 +24822,46 @@ window.DIAG_VAR2 = {
      "à"
     ],
     "x": "On ne peut pas dire <i>avait cache-cache</i> : c’est <b><i>à</i></b>, avec un accent."
+   },
+   {
+    "n": "H01",
+    "q": "<i>Mon chat ___ faim.</i>",
+    "r": "a",
+    "o": [
+     "a",
+     "à"
+    ],
+    "x": "On peut dire <b><i>avait</i></b> : c’est le verbe <i>avoir</i>."
+   },
+   {
+    "n": "H01",
+    "q": "<i>Paul ___ deux sœurs.</i>",
+    "r": "a",
+    "o": [
+     "a",
+     "à"
+    ],
+    "x": "On peut dire <b><i>avait</i></b> : c’est le verbe <i>avoir</i>."
+   },
+   {
+    "n": "H01",
+    "q": "<i>Il ___ mal au ventre.</i>",
+    "r": "a",
+    "o": [
+     "a",
+     "à"
+    ],
+    "x": "On peut dire <b><i>avait</i></b> : c’est le verbe <i>avoir</i>."
+   },
+   {
+    "n": "H01",
+    "q": "<i>Elle ___ un beau sac.</i>",
+    "r": "a",
+    "o": [
+     "a",
+     "à"
+    ],
+    "x": "On peut dire <b><i>avait</i></b> : c’est le verbe <i>avoir</i>."
    }
   ],
   [
@@ -21476,6 +24884,46 @@ window.DIAG_VAR2 = {
      "à"
     ],
     "x": "On peut dire <b><i>Léo avait</i></b> un vélo : c’est le verbe <i>avoir</i>."
+   },
+   {
+    "n": "H01",
+    "q": "<i>Nous allons ___ Paris.</i>",
+    "r": "à",
+    "o": [
+     "a",
+     "à"
+    ],
+    "x": "On ne peut pas dire <i>avait</i> : c’est <b><i>à</i></b>."
+   },
+   {
+    "n": "H01",
+    "q": "<i>Il parle ___ son ami.</i>",
+    "r": "à",
+    "o": [
+     "a",
+     "à"
+    ],
+    "x": "On ne peut pas dire <i>avait</i> : c’est <b><i>à</i></b>."
+   },
+   {
+    "n": "H01",
+    "q": "<i>Je rentre ___ midi.</i>",
+    "r": "à",
+    "o": [
+     "a",
+     "à"
+    ],
+    "x": "On ne peut pas dire <i>avait</i> : c’est <b><i>à</i></b>."
+   },
+   {
+    "n": "H01",
+    "q": "<i>C’est une tarte ___ la fraise.</i>",
+    "r": "à",
+    "o": [
+     "a",
+     "à"
+    ],
+    "x": "On ne peut pas dire <i>avait</i> : c’est <b><i>à</i></b>."
    }
   ],
   [
@@ -21498,6 +24946,46 @@ window.DIAG_VAR2 = {
      "est"
     ],
     "x": "On peut dire <b><i>et puis</i></b> : c’est <i>et</i>, qui relie."
+   },
+   {
+    "n": "H01",
+    "q": "<i>Le chat ___ noir.</i>",
+    "r": "est",
+    "o": [
+     "et",
+     "est"
+    ],
+    "x": "On peut dire <b><i>était</i></b> : c’est le verbe <i>être</i>."
+   },
+   {
+    "n": "H01",
+    "q": "<i>Mon frère ___ grand.</i>",
+    "r": "est",
+    "o": [
+     "et",
+     "est"
+    ],
+    "x": "On peut dire <b><i>était</i></b> : c’est le verbe <i>être</i>."
+   },
+   {
+    "n": "H01",
+    "q": "<i>La porte ___ ouverte.</i>",
+    "r": "est",
+    "o": [
+     "et",
+     "est"
+    ],
+    "x": "On peut dire <b><i>était</i></b> : c’est le verbe <i>être</i>."
+   },
+   {
+    "n": "H01",
+    "q": "<i>L’eau ___ froide.</i>",
+    "r": "est",
+    "o": [
+     "et",
+     "est"
+    ],
+    "x": "On peut dire <b><i>était</i></b> : c’est le verbe <i>être</i>."
    }
   ],
   [
@@ -21514,6 +25002,46 @@ window.DIAG_VAR2 = {
    {
     "n": "H01",
     "q": "<i>le sel ___ le poivre</i>",
+    "r": "et",
+    "o": [
+     "et",
+     "est"
+    ],
+    "x": "On peut dire <b><i>et puis</i></b> : c’est <i>et</i>, qui relie."
+   },
+   {
+    "n": "H01",
+    "q": "<i>un chien ___ un chat</i>",
+    "r": "et",
+    "o": [
+     "et",
+     "est"
+    ],
+    "x": "On peut dire <b><i>et puis</i></b> : c’est <i>et</i>, qui relie."
+   },
+   {
+    "n": "H01",
+    "q": "<i>Léa ___ Tom</i>",
+    "r": "et",
+    "o": [
+     "et",
+     "est"
+    ],
+    "x": "On peut dire <b><i>et puis</i></b> : c’est <i>et</i>, qui relie."
+   },
+   {
+    "n": "H01",
+    "q": "<i>rouge ___ bleu</i>",
+    "r": "et",
+    "o": [
+     "et",
+     "est"
+    ],
+    "x": "On peut dire <b><i>et puis</i></b> : c’est <i>et</i>, qui relie."
+   },
+   {
+    "n": "H01",
+    "q": "<i>le pain ___ le beurre</i>",
     "r": "et",
     "o": [
      "et",
