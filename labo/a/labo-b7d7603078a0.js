@@ -74116,6 +74116,66 @@ Object.assign(window.CARTES_FC, {
     "t’"
    ],
    "L’<b>antécédent</b> est le nom (ou pronom) que le pronom relatif remplace ; il est placé juste avant lui."
+  ],
+  [
+   "Dans <i>un livre que j’adore</i>, quelle est la nature de l’expansion <i>que j’adore</i> ?",
+   "une proposition subordonnée relative",
+   [
+    "un adjectif",
+    "un groupe nominal prépositionnel",
+    "une proposition subordonnée relative"
+   ],
+   "Le nom peut être enrichi par un <b>adjectif</b> (épithète), un <b>groupe nominal prépositionnel</b> (complément du nom) ou une <b>proposition subordonnée relative</b> (introduite par un pronom relatif : <i>qui, que, dont, où</i>)."
+  ],
+  [
+   "Dans <i>un livre passionnant</i>, quelle est la nature de l’expansion <i>passionnant</i> ?",
+   "un adjectif",
+   [
+    "un adjectif",
+    "un groupe nominal prépositionnel",
+    "une proposition subordonnée relative"
+   ],
+   "Le nom peut être enrichi par un <b>adjectif</b> (épithète), un <b>groupe nominal prépositionnel</b> (complément du nom) ou une <b>proposition subordonnée relative</b> (introduite par un pronom relatif : <i>qui, que, dont, où</i>)."
+  ],
+  [
+   "Dans <i>un livre de cuisine</i>, quelle est la nature de l’expansion <i>de cuisine</i> ?",
+   "un groupe nominal prépositionnel",
+   [
+    "un adjectif",
+    "un groupe nominal prépositionnel",
+    "une proposition subordonnée relative"
+   ],
+   "Le nom peut être enrichi par un <b>adjectif</b> (épithète), un <b>groupe nominal prépositionnel</b> (complément du nom) ou une <b>proposition subordonnée relative</b> (introduite par un pronom relatif : <i>qui, que, dont, où</i>)."
+  ],
+  [
+   "Dans <i>la maison où je suis né</i>, quelle est la nature de l’expansion <i>où je suis né</i> ?",
+   "une proposition subordonnée relative",
+   [
+    "un adjectif",
+    "un groupe nominal prépositionnel",
+    "une proposition subordonnée relative"
+   ],
+   "Le nom peut être enrichi par un <b>adjectif</b> (épithète), un <b>groupe nominal prépositionnel</b> (complément du nom) ou une <b>proposition subordonnée relative</b> (introduite par un pronom relatif : <i>qui, que, dont, où</i>)."
+  ],
+  [
+   "Dans <i>une robe à fleurs</i>, quelle est la nature de l’expansion <i>à fleurs</i> ?",
+   "un groupe nominal prépositionnel",
+   [
+    "un adjectif",
+    "un groupe nominal prépositionnel",
+    "une proposition subordonnée relative"
+   ],
+   "Le nom peut être enrichi par un <b>adjectif</b> (épithète), un <b>groupe nominal prépositionnel</b> (complément du nom) ou une <b>proposition subordonnée relative</b> (introduite par un pronom relatif : <i>qui, que, dont, où</i>)."
+  ],
+  [
+   "Dans <i>une histoire étonnante</i>, quelle est la nature de l’expansion <i>étonnante</i> ?",
+   "un adjectif",
+   [
+    "un adjectif",
+    "un groupe nominal prépositionnel",
+    "une proposition subordonnée relative"
+   ],
+   "Le nom peut être enrichi par un <b>adjectif</b> (épithète), un <b>groupe nominal prépositionnel</b> (complément du nom) ou une <b>proposition subordonnée relative</b> (introduite par un pronom relatif : <i>qui, que, dont, où</i>)."
   ]
  ],
  "ceint:grammaire-4-marron": [
@@ -90399,6 +90459,60 @@ Object.assign(window.CARTES_FC, {
     "demi-finaliste"
    ],
    "Seuls les <b>noms</b> et les <b>adjectifs</b> d’un mot composé prennent la marque du pluriel. Avec les rectifications de 1990, un nom formé d’un <b>verbe + nom</b> prend un <i>s</i> à la fin au pluriel (<i>des ouvre-boites</i>). <i>Haut</i>, <i>nouveau</i> et <i>demi</i> ont ici une valeur d’adverbe et restent invariables."
+  ],
+  [
+   "<i>Les cahiers que tu m’as prêtés <b>……</b> sur la table. (être)</i>",
+   "sont",
+   [
+    "est",
+    "sont"
+   ],
+   "Le verbe s’accorde avec le <b>noyau du sujet</b>, même s’il est éloigné ou placé après le verbe : dans <i>la voix de ces chanteuses</i>, le noyau est <i>voix</i> (singulier)."
+  ],
+  [
+   "<i>Dans la cour <b>……</b> les élèves de 4<sup>e</sup>. (jouer)</i>",
+   "jouent",
+   [
+    "joue",
+    "jouent"
+   ],
+   "Le verbe s’accorde avec le <b>noyau du sujet</b>, même s’il est éloigné ou placé après le verbe : dans <i>la voix de ces chanteuses</i>, le noyau est <i>voix</i> (singulier)."
+  ],
+  [
+   "<i>La voix de ces chanteuses <b>……</b> magnifique. (être)</i>",
+   "est",
+   [
+    "est",
+    "sont"
+   ],
+   "Le verbe s’accorde avec le <b>noyau du sujet</b>, même s’il est éloigné ou placé après le verbe : dans <i>la voix de ces chanteuses</i>, le noyau est <i>voix</i> (singulier)."
+  ],
+  [
+   "<i>Les photos de mon frère <b>……</b> belles. (être)</i>",
+   "sont",
+   [
+    "est",
+    "sont"
+   ],
+   "Le verbe s’accorde avec le <b>noyau du sujet</b>, même s’il est éloigné ou placé après le verbe : dans <i>la voix de ces chanteuses</i>, le noyau est <i>voix</i> (singulier)."
+  ],
+  [
+   "<i>Le père de mes amis <b>……</b> boulanger. (être)</i>",
+   "est",
+   [
+    "est",
+    "sont"
+   ],
+   "Le verbe s’accorde avec le <b>noyau du sujet</b>, même s’il est éloigné ou placé après le verbe : dans <i>la voix de ces chanteuses</i>, le noyau est <i>voix</i> (singulier)."
+  ],
+  [
+   "<i>Où <b>……</b> les clés de la voiture ? (être)</i>",
+   "sont",
+   [
+    "est",
+    "sont"
+   ],
+   "Le verbe s’accorde avec le <b>noyau du sujet</b>, même s’il est éloigné ou placé après le verbe : dans <i>la voix de ces chanteuses</i>, le noyau est <i>voix</i> (singulier)."
   ]
  ],
  "ceint:orthographe-4-marron": [
@@ -99303,13 +99417,21 @@ Object.assign(window.CARTES_FC, {
   [
    "Dans quelle phrase <i>aiguille</i> désigne-t-il une partie de l’horloge ?",
    "L’aiguille indique midi.",
-   ["Elle enfile son aiguille.", "L’aiguille indique midi.", "Les aiguilles du pin piquent."],
+   [
+    "Elle enfile son aiguille.",
+    "L’aiguille indique midi.",
+    "Les aiguilles du pin piquent."
+   ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
    "Dans quelle phrase <i>glace</i> désigne-t-il un dessert ?",
    "Il mange une glace au citron.",
-   ["Il se regarde dans la glace.", "Le lac est couvert de glace.", "Il mange une glace au citron."],
+   [
+    "Il se regarde dans la glace.",
+    "Le lac est couvert de glace.",
+    "Il mange une glace au citron."
+   ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
