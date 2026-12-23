@@ -71307,6 +71307,106 @@ Object.assign(window.CARTES_FC, {
     "Il pleuvait hier."
    ],
    "<b><i>c’est… qui / que</i></b> encadre le groupe mis en valeur."
+  ],
+  [
+   "<i>___, la petite fille s’endormit.</i> (fatigué)",
+   "Fatiguée",
+   [
+    "Fatiguée",
+    "Fatigué",
+    "Fatiguées"
+   ],
+   "Le participe ou l’adjectif <b>apposé</b> (détaché par une virgule) s’accorde avec le nom ou le pronom qu’il caractérise, souvent le <b>sujet</b> de la phrase : <i>Fatiguée, la petite fille…</i>"
+  ],
+  [
+   "<i>___, les soldats rentrèrent au camp.</i> (blessé)",
+   "Blessés",
+   [
+    "Blessés",
+    "Blessé",
+    "Blessées"
+   ],
+   "Le participe ou l’adjectif <b>apposé</b> (détaché par une virgule) s’accorde avec le nom ou le pronom qu’il caractérise, souvent le <b>sujet</b> de la phrase : <i>Fatiguée, la petite fille…</i>"
+  ],
+  [
+   "<i>___, mes sœurs éclatèrent de rire.</i> (amusé)",
+   "Amusées",
+   [
+    "Amusées",
+    "Amusés",
+    "Amusée"
+   ],
+   "Le participe ou l’adjectif <b>apposé</b> (détaché par une virgule) s’accorde avec le nom ou le pronom qu’il caractérise, souvent le <b>sujet</b> de la phrase : <i>Fatiguée, la petite fille…</i>"
+  ],
+  [
+   "<i>___ par le bruit, le chat s’enfuit.</i> (effrayé)",
+   "Effrayé",
+   [
+    "Effrayé",
+    "Effrayée",
+    "Effrayés"
+   ],
+   "Le participe ou l’adjectif <b>apposé</b> (détaché par une virgule) s’accorde avec le nom ou le pronom qu’il caractérise, souvent le <b>sujet</b> de la phrase : <i>Fatiguée, la petite fille…</i>"
+  ],
+  [
+   "<i>___ de joie, les supportrices chantaient.</i> (ivre)",
+   "Ivres",
+   [
+    "Ivres",
+    "Ivre",
+    "Ivresses"
+   ],
+   "Le participe ou l’adjectif <b>apposé</b> (détaché par une virgule) s’accorde avec le nom ou le pronom qu’il caractérise, souvent le <b>sujet</b> de la phrase : <i>Fatiguée, la petite fille…</i>"
+  ],
+  [
+   "<i>___ à temps, Nora put prendre le train.</i> (arrivé)",
+   "Arrivée",
+   [
+    "Arrivée",
+    "Arrivé",
+    "Arrivés"
+   ],
+   "Le participe ou l’adjectif <b>apposé</b> (détaché par une virgule) s’accorde avec le nom ou le pronom qu’il caractérise, souvent le <b>sujet</b> de la phrase : <i>Fatiguée, la petite fille…</i>"
+  ],
+  [
+   "Dans <i>Marseille, grand port de la Méditerranée, accueille des ferrys.</i>, <i>grand port de la Méditerranée</i> est…",
+   "apposé au sujet",
+   [
+    "apposé au sujet",
+    "apposé au COD",
+    "complément du nom"
+   ],
+   "Un groupe <b>apposé</b> est détaché par des virgules et désigne la même réalité que le nom auquel il se rapporte (<i>Paris = la capitale de la France</i>)."
+  ],
+  [
+   "Dans <i>Mon voisin, un ancien marin, raconte des histoires.</i>, <i>un ancien marin</i> est…",
+   "apposé au sujet",
+   [
+    "apposé au sujet",
+    "apposé au COD",
+    "complément du nom"
+   ],
+   "Un groupe <b>apposé</b> est détaché par des virgules et désigne la même réalité que le nom auquel il se rapporte (<i>Paris = la capitale de la France</i>)."
+  ],
+  [
+   "Dans <i>J’ai rencontré Malik, mon meilleur ami.</i>, <i>mon meilleur ami</i> est…",
+   "apposé au COD",
+   [
+    "apposé au sujet",
+    "apposé au COD",
+    "complément du nom"
+   ],
+   "Un groupe <b>apposé</b> est détaché par des virgules et désigne la même réalité que le nom auquel il se rapporte (<i>Paris = la capitale de la France</i>)."
+  ],
+  [
+   "Dans <i>Nous avons visité Rome, ville éternelle.</i>, <i>ville éternelle</i> est…",
+   "apposé au COD",
+   [
+    "apposé au sujet",
+    "apposé au COD",
+    "complément du nom"
+   ],
+   "Un groupe <b>apposé</b> est détaché par des virgules et désigne la même réalité que le nom auquel il se rapporte (<i>Paris = la capitale de la France</i>)."
   ]
  ],
  "ceint:grammaire-3-jaune": [
@@ -76599,6 +76699,86 @@ Object.assign(window.CARTES_FC, {
     "déclaratif, à la forme interrogative"
    ],
    "Chaque phrase a <b>un type</b> (déclaratif, interrogatif, impératif) et peut prendre <b>plusieurs formes</b> (négative, passive, exclamative, emphatique, impersonnelle)."
+  ],
+  [
+   "À quelle(s) forme(s) est cette phrase ?<br>Je n’aime pas les épinards.",
+   "Forme négative",
+   [
+    "Forme négative",
+    "Forme exclamative",
+    "Forme passive"
+   ],
+   "Une phrase peut être à la <b>forme négative</b> (<i>ne… pas, jamais, personne</i>), <b>exclamative</b>, <b>passive</b> ou <b>emphatique</b> (mise en relief avec <i>c’est… qui</i> ou par détachement). Plusieurs formes peuvent se combiner."
+  ],
+  [
+   "À quelle(s) forme(s) est cette phrase ?<br>Que ce paysage est beau !",
+   "Forme exclamative",
+   [
+    "Forme exclamative",
+    "Forme négative",
+    "Forme emphatique"
+   ],
+   "Une phrase peut être à la <b>forme négative</b> (<i>ne… pas, jamais, personne</i>), <b>exclamative</b>, <b>passive</b> ou <b>emphatique</b> (mise en relief avec <i>c’est… qui</i> ou par détachement). Plusieurs formes peuvent se combiner."
+  ],
+  [
+   "À quelle(s) forme(s) est cette phrase ?<br>C’est Lina qui a gagné.",
+   "Forme emphatique",
+   [
+    "Forme emphatique",
+    "Forme passive",
+    "Forme négative"
+   ],
+   "Une phrase peut être à la <b>forme négative</b> (<i>ne… pas, jamais, personne</i>), <b>exclamative</b>, <b>passive</b> ou <b>emphatique</b> (mise en relief avec <i>c’est… qui</i> ou par détachement). Plusieurs formes peuvent se combiner."
+  ],
+  [
+   "À quelle(s) forme(s) est cette phrase ?<br>La porte a été repeinte par mon père.",
+   "Forme passive",
+   [
+    "Forme passive",
+    "Forme emphatique",
+    "Forme exclamative"
+   ],
+   "Une phrase peut être à la <b>forme négative</b> (<i>ne… pas, jamais, personne</i>), <b>exclamative</b>, <b>passive</b> ou <b>emphatique</b> (mise en relief avec <i>c’est… qui</i> ou par détachement). Plusieurs formes peuvent se combiner."
+  ],
+  [
+   "À quelle(s) forme(s) est cette phrase ?<br>Ce film, je l’ai adoré.",
+   "Forme emphatique",
+   [
+    "Forme emphatique",
+    "Forme négative",
+    "Forme passive"
+   ],
+   "Une phrase peut être à la <b>forme négative</b> (<i>ne… pas, jamais, personne</i>), <b>exclamative</b>, <b>passive</b> ou <b>emphatique</b> (mise en relief avec <i>c’est… qui</i> ou par détachement). Plusieurs formes peuvent se combiner."
+  ],
+  [
+   "À quelle(s) forme(s) est cette phrase ?<br>Il ne dit jamais rien !",
+   "Formes négative et exclamative",
+   [
+    "Formes négative et exclamative",
+    "Forme négative",
+    "Forme exclamative"
+   ],
+   "Une phrase peut être à la <b>forme négative</b> (<i>ne… pas, jamais, personne</i>), <b>exclamative</b>, <b>passive</b> ou <b>emphatique</b> (mise en relief avec <i>c’est… qui</i> ou par détachement). Plusieurs formes peuvent se combiner."
+  ],
+  [
+   "À quelle(s) forme(s) est cette phrase ?<br>Le chat dort sur le canapé.",
+   "Phrase de base",
+   [
+    "Phrase de base",
+    "Forme emphatique",
+    "Forme négative"
+   ],
+   "Une phrase peut être à la <b>forme négative</b> (<i>ne… pas, jamais, personne</i>), <b>exclamative</b>, <b>passive</b> ou <b>emphatique</b> (mise en relief avec <i>c’est… qui</i> ou par détachement). Plusieurs formes peuvent se combiner."
+  ],
+  [
+   "À quelle(s) forme(s) est cette phrase ?<br>Personne n’est venu.",
+   "Forme négative",
+   [
+    "Forme négative",
+    "Phrase de base",
+    "Forme passive"
+   ],
+   "Une phrase peut être à la <b>forme négative</b> (<i>ne… pas, jamais, personne</i>), <b>exclamative</b>, <b>passive</b> ou <b>emphatique</b> (mise en relief avec <i>c’est… qui</i> ou par détachement). Plusieurs formes peuvent se combiner."
   ]
  ],
  "ceint:grammaire-6-blanche": [
@@ -79365,6 +79545,96 @@ Object.assign(window.CARTES_FC, {
     "plus tôt"
    ],
    "<b><i>plus tôt</i></b> est le contraire de <i>plus tard</i>."
+  ],
+  [
+   "Prends <b>……</b> le bus que le métro.",
+   "plutôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plutôt</i></b> (en un mot) veut dire « de préférence » ou « assez »."
+  ],
+  [
+   "Le film commence une heure <b>……</b> que prévu.",
+   "plus tôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plus tôt</i></b> (en deux mots) est le contraire de <i>plus tard</i>."
+  ],
+  [
+   "Ton dessin est <b>……</b> joli.",
+   "plutôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plutôt</i></b> (en un mot) veut dire « de préférence » ou « assez »."
+  ],
+  [
+   "Il fait nuit une heure <b>……</b> en décembre.",
+   "plus tôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plus tôt</i></b> (en deux mots) est le contraire de <i>plus tard</i>."
+  ],
+  [
+   "Viens dix minutes <b>……</b> pour m’aider.",
+   "plus tôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plus tôt</i></b> (en deux mots) est le contraire de <i>plus tard</i>."
+  ],
+  [
+   "Elle est <b>……</b> timide.",
+   "plutôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plutôt</i></b> (en un mot) veut dire « de préférence » ou « assez »."
+  ],
+  [
+   "Le magasin ferme deux heures <b>……</b> le samedi.",
+   "plus tôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plus tôt</i></b> (en deux mots) est le contraire de <i>plus tard</i>."
+  ],
+  [
+   "<b>……</b> que de te plaindre, agis !",
+   "Plutôt",
+   [
+    "Plutôt",
+    "Plus tôt"
+   ],
+   "<b><i>plutôt</i></b> (en un mot) veut dire « de préférence » ou « assez »."
+  ],
+  [
+   "Je me suis réveillé <b>……</b> que d’habitude.",
+   "plus tôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plus tôt</i></b> (en deux mots) est le contraire de <i>plus tard</i>."
+  ],
+  [
+   "Cette histoire est <b>……</b> étrange.",
+   "plutôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plutôt</i></b> (en un mot) veut dire « de préférence » ou « assez »."
   ]
  ],
  "ceint:homophones-3-orange": [
@@ -93673,6 +93943,66 @@ Object.assign(window.CARTES_FC, {
     "thème"
    ],
    "L’<b>argument</b> est l’idée ; l’<b>exemple</b> l’illustre."
+  ],
+  [
+   "Quelle phrase exprime un doute ?",
+   "Il est possible qu’il pleuve.",
+   [
+    "Il est possible qu’il pleuve.",
+    "Il pleuvra demain.",
+    "Il pleut."
+   ],
+   "Les <b>modalisateurs</b> montrent le degré de certitude ou le jugement de celui qui parle : adverbes (<i>peut-être, assurément, malheureusement</i>), verbes (<i>sembler, paraitre, savoir</i>), conditionnel (information non vérifiée). Attention : <i>sans doute</i> veut dire aujourd’hui « probablement »."
+  ],
+  [
+   "Quel mot exprime une certitude ?",
+   "assurément",
+   [
+    "assurément",
+    "probablement",
+    "sans doute"
+   ],
+   "Les <b>modalisateurs</b> montrent le degré de certitude ou le jugement de celui qui parle : adverbes (<i>peut-être, assurément, malheureusement</i>), verbes (<i>sembler, paraitre, savoir</i>), conditionnel (information non vérifiée). Attention : <i>sans doute</i> veut dire aujourd’hui « probablement »."
+  ],
+  [
+   "Dans <i>Le ministre aurait démissionné.</i>, le conditionnel indique…",
+   "une information non vérifiée",
+   [
+    "une information non vérifiée",
+    "un ordre",
+    "une action certaine"
+   ],
+   "Les <b>modalisateurs</b> montrent le degré de certitude ou le jugement de celui qui parle : adverbes (<i>peut-être, assurément, malheureusement</i>), verbes (<i>sembler, paraitre, savoir</i>), conditionnel (information non vérifiée). Attention : <i>sans doute</i> veut dire aujourd’hui « probablement »."
+  ],
+  [
+   "Quel verbe montre que celui qui parle doute ?",
+   "Il semble que",
+   [
+    "Il semble que",
+    "Je sais que",
+    "Il est certain que"
+   ],
+   "Les <b>modalisateurs</b> montrent le degré de certitude ou le jugement de celui qui parle : adverbes (<i>peut-être, assurément, malheureusement</i>), verbes (<i>sembler, paraitre, savoir</i>), conditionnel (information non vérifiée). Attention : <i>sans doute</i> veut dire aujourd’hui « probablement »."
+  ],
+  [
+   "Quelle phrase contient un jugement du locuteur ?",
+   "Ce film est malheureusement trop long.",
+   [
+    "Ce film est malheureusement trop long.",
+    "Ce film dure deux heures.",
+    "Ce film sort mercredi."
+   ],
+   "Les <b>modalisateurs</b> montrent le degré de certitude ou le jugement de celui qui parle : adverbes (<i>peut-être, assurément, malheureusement</i>), verbes (<i>sembler, paraitre, savoir</i>), conditionnel (information non vérifiée). Attention : <i>sans doute</i> veut dire aujourd’hui « probablement »."
+  ],
+  [
+   "Quel mot n’exprime pas de certitude ?",
+   "sans doute",
+   [
+    "sans doute",
+    "à coup sûr",
+    "indéniablement"
+   ],
+   "Les <b>modalisateurs</b> montrent le degré de certitude ou le jugement de celui qui parle : adverbes (<i>peut-être, assurément, malheureusement</i>), verbes (<i>sembler, paraitre, savoir</i>), conditionnel (information non vérifiée). Attention : <i>sans doute</i> veut dire aujourd’hui « probablement »."
   ]
  ],
  "ceint:vocabulaire-3-verte": [
@@ -93875,6 +94205,106 @@ Object.assign(window.CARTES_FC, {
     "un autre lieu"
    ],
    "Chaque figure produit un <b>effet</b> : insistance, intensité, image."
+  ],
+  [
+   "Quelle figure de style reconnais-tu dans <i>Le soleil noir de la Mélancolie</i> (Nerval) ?",
+   "un oxymore",
+   [
+    "un oxymore",
+    "une hyperbole",
+    "une comparaison"
+   ],
+   "<b>Oxymore</b> : deux mots contraires côte à côte ; <b>antithèse</b> : deux idées opposées dans la phrase ; <b>gradation</b> : termes de plus en plus forts ; <b>hyperbole</b> : exagération ; <b>litote</b> : dire moins pour suggérer plus ; <b>euphémisme</b> : adoucir une réalité pénible ; <b>allitération</b> : répétition d’un son consonne ; <b>métaphore</b> : comparaison sans outil."
+  ],
+  [
+   "Quelle figure de style reconnais-tu dans <i>Va, cours, vole, et nous venge.</i> (Corneille) ?",
+   "une gradation",
+   [
+    "une gradation",
+    "une litote",
+    "une métaphore"
+   ],
+   "<b>Oxymore</b> : deux mots contraires côte à côte ; <b>antithèse</b> : deux idées opposées dans la phrase ; <b>gradation</b> : termes de plus en plus forts ; <b>hyperbole</b> : exagération ; <b>litote</b> : dire moins pour suggérer plus ; <b>euphémisme</b> : adoucir une réalité pénible ; <b>allitération</b> : répétition d’un son consonne ; <b>métaphore</b> : comparaison sans outil."
+  ],
+  [
+   "Quelle figure de style reconnais-tu dans <i>Pour qui sont ces serpents qui sifflent sur vos têtes ?</i> (Racine) ?",
+   "une allitération",
+   [
+    "une allitération",
+    "une antithèse",
+    "un euphémisme"
+   ],
+   "<b>Oxymore</b> : deux mots contraires côte à côte ; <b>antithèse</b> : deux idées opposées dans la phrase ; <b>gradation</b> : termes de plus en plus forts ; <b>hyperbole</b> : exagération ; <b>litote</b> : dire moins pour suggérer plus ; <b>euphémisme</b> : adoucir une réalité pénible ; <b>allitération</b> : répétition d’un son consonne ; <b>métaphore</b> : comparaison sans outil."
+  ],
+  [
+   "Quelle figure de style reconnais-tu dans <i>La Nature est un temple…</i> (Baudelaire) ?",
+   "une métaphore",
+   [
+    "une métaphore",
+    "une comparaison",
+    "une gradation"
+   ],
+   "<b>Oxymore</b> : deux mots contraires côte à côte ; <b>antithèse</b> : deux idées opposées dans la phrase ; <b>gradation</b> : termes de plus en plus forts ; <b>hyperbole</b> : exagération ; <b>litote</b> : dire moins pour suggérer plus ; <b>euphémisme</b> : adoucir une réalité pénible ; <b>allitération</b> : répétition d’un son consonne ; <b>métaphore</b> : comparaison sans outil."
+  ],
+  [
+   "Quelle figure de style reconnais-tu dans <i>Il pleure dans mon cœur / Comme il pleut sur la ville</i> (Verlaine) ?",
+   "une comparaison",
+   [
+    "une comparaison",
+    "un euphémisme",
+    "une litote"
+   ],
+   "<b>Oxymore</b> : deux mots contraires côte à côte ; <b>antithèse</b> : deux idées opposées dans la phrase ; <b>gradation</b> : termes de plus en plus forts ; <b>hyperbole</b> : exagération ; <b>litote</b> : dire moins pour suggérer plus ; <b>euphémisme</b> : adoucir une réalité pénible ; <b>allitération</b> : répétition d’un son consonne ; <b>métaphore</b> : comparaison sans outil."
+  ],
+  [
+   "Quelle figure de style reconnais-tu dans <i>Je suis la plaie et le couteau !</i> (Baudelaire) ?",
+   "une antithèse",
+   [
+    "une antithèse",
+    "une hyperbole",
+    "une comparaison"
+   ],
+   "<b>Oxymore</b> : deux mots contraires côte à côte ; <b>antithèse</b> : deux idées opposées dans la phrase ; <b>gradation</b> : termes de plus en plus forts ; <b>hyperbole</b> : exagération ; <b>litote</b> : dire moins pour suggérer plus ; <b>euphémisme</b> : adoucir une réalité pénible ; <b>allitération</b> : répétition d’un son consonne ; <b>métaphore</b> : comparaison sans outil."
+  ],
+  [
+   "Quelle figure de style reconnais-tu dans <i>Je me meurs, je suis mort, je suis enterré.</i> (Molière) ?",
+   "une gradation",
+   [
+    "une gradation",
+    "une litote",
+    "un oxymore"
+   ],
+   "<b>Oxymore</b> : deux mots contraires côte à côte ; <b>antithèse</b> : deux idées opposées dans la phrase ; <b>gradation</b> : termes de plus en plus forts ; <b>hyperbole</b> : exagération ; <b>litote</b> : dire moins pour suggérer plus ; <b>euphémisme</b> : adoucir une réalité pénible ; <b>allitération</b> : répétition d’un son consonne ; <b>métaphore</b> : comparaison sans outil."
+  ],
+  [
+   "Quelle figure de style reconnais-tu dans <i>Notre grand-père nous a quittés l’an dernier.</i> ?",
+   "un euphémisme",
+   [
+    "un euphémisme",
+    "une hyperbole",
+    "une antithèse"
+   ],
+   "<b>Oxymore</b> : deux mots contraires côte à côte ; <b>antithèse</b> : deux idées opposées dans la phrase ; <b>gradation</b> : termes de plus en plus forts ; <b>hyperbole</b> : exagération ; <b>litote</b> : dire moins pour suggérer plus ; <b>euphémisme</b> : adoucir une réalité pénible ; <b>allitération</b> : répétition d’un son consonne ; <b>métaphore</b> : comparaison sans outil."
+  ],
+  [
+   "Quelle figure de style reconnais-tu dans <i>Ce n’est pas mauvais du tout !</i> (pour dire « c’est très bon ») ?",
+   "une litote",
+   [
+    "une litote",
+    "une hyperbole",
+    "une métaphore"
+   ],
+   "<b>Oxymore</b> : deux mots contraires côte à côte ; <b>antithèse</b> : deux idées opposées dans la phrase ; <b>gradation</b> : termes de plus en plus forts ; <b>hyperbole</b> : exagération ; <b>litote</b> : dire moins pour suggérer plus ; <b>euphémisme</b> : adoucir une réalité pénible ; <b>allitération</b> : répétition d’un son consonne ; <b>métaphore</b> : comparaison sans outil."
+  ],
+  [
+   "Quelle figure de style reconnais-tu dans <i>Je te l’ai répété un million de fois !</i> ?",
+   "une hyperbole",
+   [
+    "une hyperbole",
+    "une litote",
+    "un euphémisme"
+   ],
+   "<b>Oxymore</b> : deux mots contraires côte à côte ; <b>antithèse</b> : deux idées opposées dans la phrase ; <b>gradation</b> : termes de plus en plus forts ; <b>hyperbole</b> : exagération ; <b>litote</b> : dire moins pour suggérer plus ; <b>euphémisme</b> : adoucir une réalité pénible ; <b>allitération</b> : répétition d’un son consonne ; <b>métaphore</b> : comparaison sans outil."
   ]
  ],
  "ceint:vocabulaire-4-blanche": [
@@ -97366,13 +97796,21 @@ Object.assign(window.CARTES_FC, {
   [
    "Dans quelle phrase <i>aiguille</i> désigne-t-il une partie de l’horloge ?",
    "L’aiguille indique midi.",
-   ["Elle enfile son aiguille.", "L’aiguille indique midi.", "Les aiguilles du pin piquent."],
+   [
+    "Elle enfile son aiguille.",
+    "L’aiguille indique midi.",
+    "Les aiguilles du pin piquent."
+   ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
    "Dans quelle phrase <i>glace</i> désigne-t-il un dessert ?",
    "Il mange une glace au citron.",
-   ["Il se regarde dans la glace.", "Le lac est couvert de glace.", "Il mange une glace au citron."],
+   [
+    "Il se regarde dans la glace.",
+    "Le lac est couvert de glace.",
+    "Il mange une glace au citron."
+   ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
