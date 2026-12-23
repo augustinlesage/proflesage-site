@@ -167,7 +167,8 @@ html.dys .dpg-ld,html.dys .dpg-tw{border-width:2px}
 
 /* Méthodes : cinq domaines en couleur, pictogramme et frise-sommaire (Augustin : « plus visuel » que A. B. C., 23/12/2026) */
 .dpg-frise{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 24px!important}
-.dpg-frise button{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border:1px solid color-mix(in srgb,var(--g) 30%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--g) 8%,var(--card));color:var(--ink);font:inherit;cursor:pointer;text-align:center}
+.dpg-frise button{width:100%;height:100%;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:10px;row-gap:1px;padding:9px 12px;border:1px solid color-mix(in srgb,var(--g) 30%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--g) 8%,var(--card));color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.dpg-frise .dpg-di{grid-row:1/3;width:34px;height:34px}.dpg-frise .dpg-di .dpg-p{width:18px;height:18px}.dpg-frise b{align-self:end}.dpg-frise small{align-self:start}
 .dpg-frise button:hover{border-color:var(--g)}
 .dpg-frise b{font-family:var(--f-titre);font-size:1rem;line-height:1.2;color:var(--g)}
 .dpg-frise small{font-size:.8rem;color:var(--muted)}
@@ -183,5 +184,5 @@ html.dys .dpg-ld,html.dys .dpg-tw{border-width:2px}
 .dpg-pa .dpg-ld.dpg-e-ouvert{border-color:color-mix(in srgb,var(--g) 55%,var(--line))}
 .dpg-pa .dpg-lien{color:var(--g)}
 /* une seule colonne sur petit écran : jamais de colonnes lues en lignes (règle : de haut en bas, puis de gauche à droite) */
-@container (max-width:640px){.dpg-frise{grid-template-columns:minmax(0,1fr);gap:8px}.dpg-frise button{flex-direction:row;justify-content:flex-start;gap:12px;padding:8px 12px;text-align:left}.dpg-frise small{margin-left:auto}.dpg-frise .dpg-di{width:34px;height:34px}.dpg-pa{padding:14px}.dpg-pa .dpg-fl,.dpg-pa .dpg-av{padding-left:0}}
+@container (max-width:640px){.dpg-frise{grid-template-columns:minmax(0,1fr);gap:8px}.dpg-frise button{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto;padding:8px 12px}.dpg-frise .dpg-di{grid-row:auto}.dpg-frise b,.dpg-frise small{align-self:center}.dpg-pa{padding:14px}.dpg-pa .dpg-fl,.dpg-pa .dpg-av{padding-left:0}}
 html.dys .dpg-pa,html.dys .dpg-frise button{border-width:2px}
