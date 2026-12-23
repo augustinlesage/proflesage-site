@@ -64980,6 +64980,108 @@ Object.assign(window.CARTES_FC, {
    "On s’appuie sur les <b>indices</b> : <i>tous les ans</i> (habitude), <i>venir de</i> (passé récent), vérité valable toujours, moment présent."
   ]
  ],
+ "ceint:conjugaison-3-verte": [
+  [
+   "<i>Il dit qu’il viendra. → Il a dit qu’il ___ .</i>",
+   "viendrait",
+   [
+    "viendra",
+    "viendrait",
+    "vient"
+   ],
+   "Quand le verbe principal passe au <b>passé</b> : présent → <b>imparfait</b> ; passé composé → <b>plus-que-parfait</b> ; futur → <b>conditionnel présent</b>. Au subjonctif, on garde le plus souvent le présent."
+  ],
+  [
+   "<i>Je pense qu’elle a raison. → Je pensais qu’elle ___ raison.</i>",
+   "avait",
+   [
+    "a",
+    "avait",
+    "aura"
+   ],
+   "Quand le verbe principal passe au <b>passé</b> : présent → <b>imparfait</b> ; passé composé → <b>plus-que-parfait</b> ; futur → <b>conditionnel présent</b>. Au subjonctif, on garde le plus souvent le présent."
+  ],
+  [
+   "<i>Elle affirme qu’il est parti. → Elle affirmait qu’il ___ parti.</i>",
+   "était",
+   [
+    "est",
+    "était",
+    "sera"
+   ],
+   "Quand le verbe principal passe au <b>passé</b> : présent → <b>imparfait</b> ; passé composé → <b>plus-que-parfait</b> ; futur → <b>conditionnel présent</b>. Au subjonctif, on garde le plus souvent le présent."
+  ],
+  [
+   "<i>Je sais que tu réussiras. → Je savais que tu ___ .</i>",
+   "réussirais",
+   [
+    "réussiras",
+    "réussirais",
+    "réussis"
+   ],
+   "Quand le verbe principal passe au <b>passé</b> : présent → <b>imparfait</b> ; passé composé → <b>plus-que-parfait</b> ; futur → <b>conditionnel présent</b>. Au subjonctif, on garde le plus souvent le présent."
+  ],
+  [
+   "<i>Il croit que nous dormons. → Il croyait que nous ___ .</i>",
+   "dormions",
+   [
+    "dormons",
+    "dormions",
+    "dormirons"
+   ],
+   "Quand le verbe principal passe au <b>passé</b> : présent → <b>imparfait</b> ; passé composé → <b>plus-que-parfait</b> ; futur → <b>conditionnel présent</b>. Au subjonctif, on garde le plus souvent le présent."
+  ],
+  [
+   "<i>On annonce qu’il pleuvra. → On annonçait qu’il ___ .</i>",
+   "pleuvrait",
+   [
+    "pleuvra",
+    "pleuvrait",
+    "pleut"
+   ],
+   "Quand le verbe principal passe au <b>passé</b> : présent → <b>imparfait</b> ; passé composé → <b>plus-que-parfait</b> ; futur → <b>conditionnel présent</b>. Au subjonctif, on garde le plus souvent le présent."
+  ],
+  [
+   "<i>Tu jures que tu as fini. → Tu juras que tu ___ fini.</i>",
+   "avais",
+   [
+    "as",
+    "avais",
+    "auras"
+   ],
+   "Quand le verbe principal passe au <b>passé</b> : présent → <b>imparfait</b> ; passé composé → <b>plus-que-parfait</b> ; futur → <b>conditionnel présent</b>. Au subjonctif, on garde le plus souvent le présent."
+  ],
+  [
+   "<i>Je veux qu’il vienne. → Je voulais qu’il ___ .</i>",
+   "vienne",
+   [
+    "vienne",
+    "viendra",
+    "vient"
+   ],
+   "Quand le verbe principal passe au <b>passé</b> : présent → <b>imparfait</b> ; passé composé → <b>plus-que-parfait</b> ; futur → <b>conditionnel présent</b>. Au subjonctif, on garde le plus souvent le présent."
+  ],
+  [
+   "<i>Elle explique qu’elle est fatiguée. → Elle expliqua qu’elle ___ fatiguée.</i>",
+   "était",
+   [
+    "est",
+    "était",
+    "sera"
+   ],
+   "Quand le verbe principal passe au <b>passé</b> : présent → <b>imparfait</b> ; passé composé → <b>plus-que-parfait</b> ; futur → <b>conditionnel présent</b>. Au subjonctif, on garde le plus souvent le présent."
+  ],
+  [
+   "<i>Il assure qu’il a tout compris. → Il assura qu’il ___ tout compris.</i>",
+   "avait",
+   [
+    "a",
+    "avait",
+    "aura"
+   ],
+   "Quand le verbe principal passe au <b>passé</b> : présent → <b>imparfait</b> ; passé composé → <b>plus-que-parfait</b> ; futur → <b>conditionnel présent</b>. Au subjonctif, on garde le plus souvent le présent."
+  ]
+ ],
  "ceint:conjugaison-4-bleue": [
   [
    "<i>Le gâteau ___ par ma grand-mère.</i> (préparer, passif présent)",
@@ -71085,6 +71187,188 @@ Object.assign(window.CARTES_FC, {
     "où"
    ],
    "Une circonstancielle commence par une <b>conjonction de subordination</b> qui indique la circonstance (<i>quand, parce que, pour que, avant que, si, bien que</i>)."
+  ]
+ ],
+ "ceint:grammaire-4-orange": [
+  [
+   "Dans <i>Je pense que tu as raison.</i>, <i>que tu as raison</i> est une subordonnée…",
+   "complétive",
+   [
+    "complétive",
+    "relative",
+    "circonstancielle"
+   ],
+   "La <b>complétive</b> commence par la conjonction <i>que</i> et complète le <b>verbe</b> (souvent COD : on peut la remplacer par <i>cela</i>) ; la <b>relative</b> complète un <b>nom</b> (<i>que</i> pronom reprend l’antécédent) ; la <b>circonstancielle</b> se déplace."
+  ],
+  [
+   "Dans <i>Le film que tu as choisi est long.</i>, <i>que tu as choisi</i> est une subordonnée…",
+   "relative",
+   [
+    "complétive",
+    "relative",
+    "circonstancielle"
+   ],
+   "La <b>complétive</b> commence par la conjonction <i>que</i> et complète le <b>verbe</b> (souvent COD : on peut la remplacer par <i>cela</i>) ; la <b>relative</b> complète un <b>nom</b> (<i>que</i> pronom reprend l’antécédent) ; la <b>circonstancielle</b> se déplace."
+  ],
+  [
+   "Dans <i>Elle espère que nous viendrons.</i>, <i>que nous viendrons</i> est une subordonnée…",
+   "complétive",
+   [
+    "complétive",
+    "relative",
+    "circonstancielle"
+   ],
+   "La <b>complétive</b> commence par la conjonction <i>que</i> et complète le <b>verbe</b> (souvent COD : on peut la remplacer par <i>cela</i>) ; la <b>relative</b> complète un <b>nom</b> (<i>que</i> pronom reprend l’antécédent) ; la <b>circonstancielle</b> se déplace."
+  ],
+  [
+   "Dans <i>Quand il pleut, je lis.</i>, <i>Quand il pleut</i> est une subordonnée…",
+   "circonstancielle",
+   [
+    "complétive",
+    "relative",
+    "circonstancielle"
+   ],
+   "La <b>complétive</b> commence par la conjonction <i>que</i> et complète le <b>verbe</b> (souvent COD : on peut la remplacer par <i>cela</i>) ; la <b>relative</b> complète un <b>nom</b> (<i>que</i> pronom reprend l’antécédent) ; la <b>circonstancielle</b> se déplace."
+  ],
+  [
+   "Dans <i>Il dit qu’il est malade.</i>, <i>qu’il est malade</i> est une subordonnée…",
+   "complétive",
+   [
+    "complétive",
+    "relative",
+    "circonstancielle"
+   ],
+   "La <b>complétive</b> commence par la conjonction <i>que</i> et complète le <b>verbe</b> (souvent COD : on peut la remplacer par <i>cela</i>) ; la <b>relative</b> complète un <b>nom</b> (<i>que</i> pronom reprend l’antécédent) ; la <b>circonstancielle</b> se déplace."
+  ],
+  [
+   "Dans <i>La maison que j’habite est vieille.</i>, <i>que j’habite</i> est une subordonnée…",
+   "relative",
+   [
+    "complétive",
+    "relative",
+    "circonstancielle"
+   ],
+   "La <b>complétive</b> commence par la conjonction <i>que</i> et complète le <b>verbe</b> (souvent COD : on peut la remplacer par <i>cela</i>) ; la <b>relative</b> complète un <b>nom</b> (<i>que</i> pronom reprend l’antécédent) ; la <b>circonstancielle</b> se déplace."
+  ],
+  [
+   "Dans <i>Je veux que tu m’écoutes.</i>, <i>que tu m’écoutes</i> est une subordonnée…",
+   "complétive",
+   [
+    "complétive",
+    "relative",
+    "circonstancielle"
+   ],
+   "La <b>complétive</b> commence par la conjonction <i>que</i> et complète le <b>verbe</b> (souvent COD : on peut la remplacer par <i>cela</i>) ; la <b>relative</b> complète un <b>nom</b> (<i>que</i> pronom reprend l’antécédent) ; la <b>circonstancielle</b> se déplace."
+  ],
+  [
+   "Dans <i>Il est parti parce qu’il était fatigué.</i>, <i>parce qu’il était fatigué</i> est une subordonnée…",
+   "circonstancielle",
+   [
+    "complétive",
+    "relative",
+    "circonstancielle"
+   ],
+   "La <b>complétive</b> commence par la conjonction <i>que</i> et complète le <b>verbe</b> (souvent COD : on peut la remplacer par <i>cela</i>) ; la <b>relative</b> complète un <b>nom</b> (<i>que</i> pronom reprend l’antécédent) ; la <b>circonstancielle</b> se déplace."
+  ],
+  [
+   "Dans <i>Nous savons que la Terre tourne.</i>, <i>que la Terre tourne</i> est une subordonnée…",
+   "complétive",
+   [
+    "complétive",
+    "relative",
+    "circonstancielle"
+   ],
+   "La <b>complétive</b> commence par la conjonction <i>que</i> et complète le <b>verbe</b> (souvent COD : on peut la remplacer par <i>cela</i>) ; la <b>relative</b> complète un <b>nom</b> (<i>que</i> pronom reprend l’antécédent) ; la <b>circonstancielle</b> se déplace."
+  ],
+  [
+   "Dans <i>C’est un ami que j’aime beaucoup.</i>, <i>que j’aime beaucoup</i> est une subordonnée…",
+   "relative",
+   [
+    "complétive",
+    "relative",
+    "circonstancielle"
+   ],
+   "La <b>complétive</b> commence par la conjonction <i>que</i> et complète le <b>verbe</b> (souvent COD : on peut la remplacer par <i>cela</i>) ; la <b>relative</b> complète un <b>nom</b> (<i>que</i> pronom reprend l’antécédent) ; la <b>circonstancielle</b> se déplace."
+  ],
+  [
+   "Dans <i>Je doute qu’il vienne.</i>, <i>qu’il vienne</i> est une subordonnée…",
+   "complétive",
+   [
+    "complétive",
+    "relative",
+    "circonstancielle"
+   ],
+   "La <b>complétive</b> commence par la conjonction <i>que</i> et complète le <b>verbe</b> (souvent COD : on peut la remplacer par <i>cela</i>) ; la <b>relative</b> complète un <b>nom</b> (<i>que</i> pronom reprend l’antécédent) ; la <b>circonstancielle</b> se déplace."
+  ],
+  [
+   "Dans <i>Elle sourit dès qu’elle le voit.</i>, <i>dès qu’elle le voit</i> est une subordonnée…",
+   "circonstancielle",
+   [
+    "complétive",
+    "relative",
+    "circonstancielle"
+   ],
+   "La <b>complétive</b> commence par la conjonction <i>que</i> et complète le <b>verbe</b> (souvent COD : on peut la remplacer par <i>cela</i>) ; la <b>relative</b> complète un <b>nom</b> (<i>que</i> pronom reprend l’antécédent) ; la <b>circonstancielle</b> se déplace."
+  ],
+  [
+   "Dans <i>Je crois qu’il ment.</i>, la complétive est…",
+   "COD de <i>crois</i>",
+   [
+    "COD de <i>crois</i>",
+    "sujet de <i>crois</i>",
+    "complément du nom"
+   ],
+   "La complétive est le plus souvent <b>COD</b> du verbe principal (on la remplace par <i>cela</i>) ; en tête de phrase, elle peut être <b>sujet</b>."
+  ],
+  [
+   "Dans <i>Qu’il soit en retard m’étonne.</i>, la complétive est…",
+   "sujet de <i>étonne</i>",
+   [
+    "sujet de <i>étonne</i>",
+    "COD de <i>étonne</i>",
+    "complément circonstanciel"
+   ],
+   "La complétive est le plus souvent <b>COD</b> du verbe principal (on la remplace par <i>cela</i>) ; en tête de phrase, elle peut être <b>sujet</b>."
+  ],
+  [
+   "Dans <i>Je souhaite qu’il … .</i>, le verbe se met…",
+   "au subjonctif",
+   [
+    "au subjonctif",
+    "à l’indicatif",
+    "à l’infinitif"
+   ],
+   "Après un verbe de <b>volonté, souhait, doute</b> : subjonctif ; après un verbe de <b>certitude</b> (<i>savoir, penser, dire</i>) : indicatif."
+  ],
+  [
+   "Dans <i>Je sais qu’il … .</i>, le verbe se met…",
+   "à l’indicatif",
+   [
+    "au subjonctif",
+    "à l’indicatif",
+    "à l’infinitif"
+   ],
+   "Après un verbe de <b>volonté, souhait, doute</b> : subjonctif ; après un verbe de <b>certitude</b> (<i>savoir, penser, dire</i>) : indicatif."
+  ],
+  [
+   "Quelle phrase contient une complétive ?",
+   "J’espère que tu vas bien.",
+   [
+    "J’espère le livre que tu lis.",
+    "J’espère quand tu viens.",
+    "J’espère que tu vas bien."
+   ],
+   "La complétive complète le verbe : <i>espérer <b>quoi</b> ?</i> → <i>que tu vas bien</i>."
+  ],
+  [
+   "Quelle phrase contient une complétive ?",
+   "Il annonce qu’il part.",
+   [
+    "Il annonce le départ qu’il prend.",
+    "Il annonce qu’il part.",
+    "Il annonce, puisqu’il part."
+   ],
+   "La complétive complète le verbe : <i>espérer <b>quoi</b> ?</i> → <i>que tu vas bien</i>."
   ]
  ],
  "ceint:grammaire-4-verte": [
@@ -82606,6 +82890,188 @@ Object.assign(window.CARTES_FC, {
    "Les noms féminins en [e] qui ne finissent pas par <i>-té</i> ou <i>-tié</i> s’écrivent en général <b>-ée</b>."
   ]
  ],
+ "ceint:orthographe-5-jaune": [
+  [
+   "<i>Dans le jardin ___ des roses. (pousser)</i>",
+   "poussent",
+   [
+    "pousse",
+    "poussent"
+   ],
+   "Le sujet est <b><i>des roses</i></b> : il est inversé ou éloigné du verbe, il faut le chercher avec <i>qui est-ce qui ?</i> Les pronoms <i>les, leur</i> devant le verbe ne sont pas sujets."
+  ],
+  [
+   "<i>Où ___ tes parents ? (habiter)</i>",
+   "habitent",
+   [
+    "habite",
+    "habitent"
+   ],
+   "Le sujet est <b><i>tes parents</i></b> : il est inversé ou éloigné du verbe, il faut le chercher avec <i>qui est-ce qui ?</i> Les pronoms <i>les, leur</i> devant le verbe ne sont pas sujets."
+  ],
+  [
+   "<i>Les chiens de ma voisine ___ toute la nuit. (aboyer)</i>",
+   "aboient",
+   [
+    "aboie",
+    "aboient"
+   ],
+   "Le sujet est <b><i>Les chiens</i></b> : il est inversé ou éloigné du verbe, il faut le chercher avec <i>qui est-ce qui ?</i> Les pronoms <i>les, leur</i> devant le verbe ne sont pas sujets."
+  ],
+  [
+   "<i>Le bruit des vagues me ___ . (calmer)</i>",
+   "calme",
+   [
+    "calme",
+    "calment"
+   ],
+   "Le sujet est <b><i>Le bruit</i></b> : il est inversé ou éloigné du verbe, il faut le chercher avec <i>qui est-ce qui ?</i> Les pronoms <i>les, leur</i> devant le verbe ne sont pas sujets."
+  ],
+  [
+   "<i>Que ___ les élèves ? (faire)</i>",
+   "font",
+   [
+    "fait",
+    "font"
+   ],
+   "Le sujet est <b><i>les élèves</i></b> : il est inversé ou éloigné du verbe, il faut le chercher avec <i>qui est-ce qui ?</i> Les pronoms <i>les, leur</i> devant le verbe ne sont pas sujets."
+  ],
+  [
+   "<i>Au loin ___ les cloches du village. (sonner)</i>",
+   "sonnent",
+   [
+    "sonne",
+    "sonnent"
+   ],
+   "Le sujet est <b><i>les cloches</i></b> : il est inversé ou éloigné du verbe, il faut le chercher avec <i>qui est-ce qui ?</i> Les pronoms <i>les, leur</i> devant le verbe ne sont pas sujets."
+  ],
+  [
+   "<i>Les feuilles que le vent emporte ___ partout. (voler)</i>",
+   "volent",
+   [
+    "vole",
+    "volent"
+   ],
+   "Le sujet est <b><i>Les feuilles</i></b> : il est inversé ou éloigné du verbe, il faut le chercher avec <i>qui est-ce qui ?</i> Les pronoms <i>les, leur</i> devant le verbe ne sont pas sujets."
+  ],
+  [
+   "<i>La couleur de ses yeux ___ . (changer)</i>",
+   "change",
+   [
+    "change",
+    "changent"
+   ],
+   "Le sujet est <b><i>La couleur</i></b> : il est inversé ou éloigné du verbe, il faut le chercher avec <i>qui est-ce qui ?</i> Les pronoms <i>les, leur</i> devant le verbe ne sont pas sujets."
+  ],
+  [
+   "<i>Sur la table ___ un vase et des fruits. (se trouver)</i>",
+   "se trouvent",
+   [
+    "se trouve",
+    "se trouvent"
+   ],
+   "Le sujet est <b><i>un vase et des fruits</i></b> : il est inversé ou éloigné du verbe, il faut le chercher avec <i>qui est-ce qui ?</i> Les pronoms <i>les, leur</i> devant le verbe ne sont pas sujets."
+  ],
+  [
+   "<i>Quand ___ tes cousins ? (arriver)</i>",
+   "arrivent",
+   [
+    "arrive",
+    "arrivent"
+   ],
+   "Le sujet est <b><i>tes cousins</i></b> : il est inversé ou éloigné du verbe, il faut le chercher avec <i>qui est-ce qui ?</i> Les pronoms <i>les, leur</i> devant le verbe ne sont pas sujets."
+  ],
+  [
+   "<i>Les enfants, que leur mère appelle, ___ . (accourir)</i>",
+   "accourent",
+   [
+    "accourt",
+    "accourent"
+   ],
+   "Le sujet est <b><i>Les enfants</i></b> : il est inversé ou éloigné du verbe, il faut le chercher avec <i>qui est-ce qui ?</i> Les pronoms <i>les, leur</i> devant le verbe ne sont pas sujets."
+  ],
+  [
+   "<i>Le professeur de mes frères ___ sévère. (sembler)</i>",
+   "semble",
+   [
+    "semble",
+    "semblent"
+   ],
+   "Le sujet est <b><i>Le professeur</i></b> : il est inversé ou éloigné du verbe, il faut le chercher avec <i>qui est-ce qui ?</i> Les pronoms <i>les, leur</i> devant le verbe ne sont pas sujets."
+  ],
+  [
+   "<i>Ainsi ___ l’histoire des trois amis. (finir)</i>",
+   "finit",
+   [
+    "finit",
+    "finissent"
+   ],
+   "Le sujet est <b><i>l’histoire</i></b> : il est inversé ou éloigné du verbe, il faut le chercher avec <i>qui est-ce qui ?</i> Les pronoms <i>les, leur</i> devant le verbe ne sont pas sujets."
+  ],
+  [
+   "<i>Les lettres que nous t’envoyons ___ longues. (être)</i>",
+   "sont",
+   [
+    "est",
+    "sont"
+   ],
+   "Le sujet est <b><i>Les lettres</i></b> : il est inversé ou éloigné du verbe, il faut le chercher avec <i>qui est-ce qui ?</i> Les pronoms <i>les, leur</i> devant le verbe ne sont pas sujets."
+  ],
+  [
+   "<i>Je les ___ souvent. (rencontrer)</i>",
+   "rencontre",
+   [
+    "rencontre",
+    "rencontrent"
+   ],
+   "Le sujet est <b><i>Je</i></b> : il est inversé ou éloigné du verbe, il faut le chercher avec <i>qui est-ce qui ?</i> Les pronoms <i>les, leur</i> devant le verbe ne sont pas sujets."
+  ],
+  [
+   "<i>Tu leur ___ une carte. (écrire)</i>",
+   "écris",
+   [
+    "écris",
+    "écrivent"
+   ],
+   "Le sujet est <b><i>Tu</i></b> : il est inversé ou éloigné du verbe, il faut le chercher avec <i>qui est-ce qui ?</i> Les pronoms <i>les, leur</i> devant le verbe ne sont pas sujets."
+  ],
+  [
+   "<i>Dans la forêt vivent des loups qui ___ la nuit. (hurler)</i>",
+   "hurlent",
+   [
+    "hurle",
+    "hurlent"
+   ],
+   "Le sujet est <b><i>qui (= des loups)</i></b> : il est inversé ou éloigné du verbe, il faut le chercher avec <i>qui est-ce qui ?</i> Les pronoms <i>les, leur</i> devant le verbe ne sont pas sujets."
+  ],
+  [
+   "<i>C’est toi qui ___ raison. (avoir)</i>",
+   "as",
+   [
+    "a",
+    "as"
+   ],
+   "Le sujet est <b><i>qui (= toi)</i></b> : il est inversé ou éloigné du verbe, il faut le chercher avec <i>qui est-ce qui ?</i> Les pronoms <i>les, leur</i> devant le verbe ne sont pas sujets."
+  ],
+  [
+   "Quelle phrase est bien accordée ?",
+   "Les amis de mon frère jouent au foot.",
+   [
+    "Les amis de mon frère joue au foot.",
+    "Les amis de mon frère jouent au foot."
+   ],
+   "On cherche le <b>vrai sujet</b>, même s’il est loin du verbe ou placé après lui."
+  ],
+  [
+   "Quelle phrase est bien accordée ?",
+   "Où vont ces enfants ?",
+   [
+    "Où va ces enfants ?",
+    "Où vont ces enfants ?"
+   ],
+   "On cherche le <b>vrai sujet</b>, même s’il est loin du verbe ou placé après lui."
+  ]
+ ],
  "ceint:orthographe-5-marron": [
   [
    "Quel mot est bien écrit ?",
@@ -82788,6 +83254,191 @@ Object.assign(window.CARTES_FC, {
     "jetent"
    ],
    "<i>appeler, jeter</i> doublent la consonne devant un <i>e</i> muet ; avec les rectifications de 1990, les autres verbes en <i>-eler, -eter</i> prennent un <b>accent grave</b> (<i>achète</i>)."
+  ]
+ ],
+ "ceint:orthographe-5-orange": [
+  [
+   "<i>Mes tantes sont ___ hier soir. (arriver)</i>",
+   "arrivées",
+   [
+    "arrivé",
+    "arrivées",
+    "arrivés"
+   ],
+   "Avec <i>être</i> : accord avec le sujet <i>mes tantes</i>. Règle : avec <b><i>être</i></b>, le participe s’accorde avec le <b>sujet</b> ; avec <b><i>avoir</i></b>, jamais avec le sujet."
+  ],
+  [
+   "<i>Mes tantes ont ___ un gâteau. (apporter)</i>",
+   "apporté",
+   [
+    "apporté",
+    "apportées"
+   ],
+   "Avec <i>avoir</i> : pas d’accord avec le sujet. Règle : avec <b><i>être</i></b>, le participe s’accorde avec le <b>sujet</b> ; avec <b><i>avoir</i></b>, jamais avec le sujet."
+  ],
+  [
+   "<i>Les garçons sont ___ en retard. (partir)</i>",
+   "partis",
+   [
+    "parti",
+    "partis",
+    "parties"
+   ],
+   "Avec <i>être</i> : accord avec <i>les garçons</i>. Règle : avec <b><i>être</i></b>, le participe s’accorde avec le <b>sujet</b> ; avec <b><i>avoir</i></b>, jamais avec le sujet."
+  ],
+  [
+   "<i>Les garçons ont ___ leur bus. (rater)</i>",
+   "raté",
+   [
+    "raté",
+    "ratés"
+   ],
+   "Avec <i>avoir</i> : pas d’accord avec le sujet. Règle : avec <b><i>être</i></b>, le participe s’accorde avec le <b>sujet</b> ; avec <b><i>avoir</i></b>, jamais avec le sujet."
+  ],
+  [
+   "<i>Lina est ___ dans l’arbre. (monter)</i>",
+   "montée",
+   [
+    "monté",
+    "montée"
+   ],
+   "Avec <i>être</i> : accord au féminin. Règle : avec <b><i>être</i></b>, le participe s’accorde avec le <b>sujet</b> ; avec <b><i>avoir</i></b>, jamais avec le sujet."
+  ],
+  [
+   "<i>Lina a ___ un poème. (réciter)</i>",
+   "récité",
+   [
+    "récité",
+    "récitée"
+   ],
+   "Avec <i>avoir</i> : pas d’accord avec le sujet. Règle : avec <b><i>être</i></b>, le participe s’accorde avec le <b>sujet</b> ; avec <b><i>avoir</i></b>, jamais avec le sujet."
+  ],
+  [
+   "<i>Ma mère et ma sœur sont ___ au marché. (aller)</i>",
+   "allées",
+   [
+    "allé",
+    "allés",
+    "allées"
+   ],
+   "Deux sujets féminins avec <i>être</i> : féminin pluriel. Règle : avec <b><i>être</i></b>, le participe s’accorde avec le <b>sujet</b> ; avec <b><i>avoir</i></b>, jamais avec le sujet."
+  ],
+  [
+   "<i>Les filles ont ___ toute la soirée. (danser)</i>",
+   "dansé",
+   [
+    "dansé",
+    "dansées"
+   ],
+   "Avec <i>avoir</i> : pas d’accord avec le sujet. Règle : avec <b><i>être</i></b>, le participe s’accorde avec le <b>sujet</b> ; avec <b><i>avoir</i></b>, jamais avec le sujet."
+  ],
+  [
+   "<i>Les fenêtres sont ___ . (fermer)</i>",
+   "fermées",
+   [
+    "fermé",
+    "fermées"
+   ],
+   "Avec <i>être</i> : accord avec <i>les fenêtres</i>. Règle : avec <b><i>être</i></b>, le participe s’accorde avec le <b>sujet</b> ; avec <b><i>avoir</i></b>, jamais avec le sujet."
+  ],
+  [
+   "<i>Mes amis ont ___ un film. (choisir)</i>",
+   "choisi",
+   [
+    "choisi",
+    "choisis"
+   ],
+   "Avec <i>avoir</i> : pas d’accord avec le sujet. Règle : avec <b><i>être</i></b>, le participe s’accorde avec le <b>sujet</b> ; avec <b><i>avoir</i></b>, jamais avec le sujet."
+  ],
+  [
+   "<i>Les oiseaux se sont ___ . (envoler)</i>",
+   "envolés",
+   [
+    "envolé",
+    "envolés"
+   ],
+   "Verbe pronominal, toujours avec <i>être</i> : accord avec le sujet. Règle : avec <b><i>être</i></b>, le participe s’accorde avec le <b>sujet</b> ; avec <b><i>avoir</i></b>, jamais avec le sujet."
+  ],
+  [
+   "<i>Nous avons ___ nos devoirs. (finir)</i>",
+   "fini",
+   [
+    "fini",
+    "finis"
+   ],
+   "Avec <i>avoir</i> : pas d’accord avec le sujet. Règle : avec <b><i>être</i></b>, le participe s’accorde avec le <b>sujet</b> ; avec <b><i>avoir</i></b>, jamais avec le sujet."
+  ],
+  [
+   "<i>La neige est ___ toute la nuit. (tomber)</i>",
+   "tombée",
+   [
+    "tombé",
+    "tombée"
+   ],
+   "Avec <i>être</i> : accord au féminin. Règle : avec <b><i>être</i></b>, le participe s’accorde avec le <b>sujet</b> ; avec <b><i>avoir</i></b>, jamais avec le sujet."
+  ],
+  [
+   "<i>Ma cousine a ___ trois kilomètres. (courir)</i>",
+   "couru",
+   [
+    "couru",
+    "courue"
+   ],
+   "Avec <i>avoir</i> : pas d’accord avec le sujet. Règle : avec <b><i>être</i></b>, le participe s’accorde avec le <b>sujet</b> ; avec <b><i>avoir</i></b>, jamais avec le sujet."
+  ],
+  [
+   "<i>Les feuilles sont ___ vertes. (rester)</i>",
+   "restées",
+   [
+    "resté",
+    "restées"
+   ],
+   "Avec <i>être</i> : accord avec le sujet. Règle : avec <b><i>être</i></b>, le participe s’accorde avec le <b>sujet</b> ; avec <b><i>avoir</i></b>, jamais avec le sujet."
+  ],
+  [
+   "<i>Les élèves ont ___ la cour. (balayer)</i>",
+   "balayé",
+   [
+    "balayé",
+    "balayés"
+   ],
+   "Avec <i>avoir</i> : pas d’accord avec le sujet. Règle : avec <b><i>être</i></b>, le participe s’accorde avec le <b>sujet</b> ; avec <b><i>avoir</i></b>, jamais avec le sujet."
+  ],
+  [
+   "<i>Elles sont venues.</i> L’auxiliaire est…",
+   "être",
+   [
+    "être",
+    "avoir"
+   ],
+   "On repère l’auxiliaire pour savoir s’il faut accorder avec le sujet."
+  ],
+  [
+   "<i>Elles ont vu.</i> L’auxiliaire est…",
+   "avoir",
+   [
+    "être",
+    "avoir"
+   ],
+   "On repère l’auxiliaire pour savoir s’il faut accorder avec le sujet."
+  ],
+  [
+   "<i>Il est né.</i> L’auxiliaire est…",
+   "être",
+   [
+    "être",
+    "avoir"
+   ],
+   "On repère l’auxiliaire pour savoir s’il faut accorder avec le sujet."
+  ],
+  [
+   "<i>Il a nagé.</i> L’auxiliaire est…",
+   "avoir",
+   [
+    "être",
+    "avoir"
+   ],
+   "On repère l’auxiliaire pour savoir s’il faut accorder avec le sujet."
   ]
  ],
  "ceint:orthographe-5-verte": [
@@ -88056,13 +88707,21 @@ Object.assign(window.CARTES_FC, {
   [
    "Dans quelle phrase <i>aiguille</i> désigne-t-il une partie de l’horloge ?",
    "L’aiguille indique midi.",
-   ["Elle enfile son aiguille.", "L’aiguille indique midi.", "Les aiguilles du pin piquent."],
+   [
+    "Elle enfile son aiguille.",
+    "L’aiguille indique midi.",
+    "Les aiguilles du pin piquent."
+   ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
    "Dans quelle phrase <i>glace</i> désigne-t-il un dessert ?",
    "Il mange une glace au citron.",
-   ["Il se regarde dans la glace.", "Le lac est couvert de glace.", "Il mange une glace au citron."],
+   [
+    "Il se regarde dans la glace.",
+    "Le lac est couvert de glace.",
+    "Il mange une glace au citron."
+   ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
