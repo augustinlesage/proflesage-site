@@ -13344,13 +13344,13 @@ window.DIAG_VAR2 = {
    {
     "n": "G10",
     "q": "Quel groupe nominal est bien accordé ?",
-    "r": "des chevaux noirs",
+    "r": "des journaux anciens",
     "o": [
-     "des chevals noirs",
-     "des chevaux noirs",
-     "des chevaux noir"
+     "des journals anciens",
+     "des journaux anciens",
+     "des journaux ancien"
     ],
-    "x": "<i>cheval</i> fait <b><i>chevaux</i></b> au pluriel, et l’adjectif s’accorde : <i>noirs</i>."
+    "x": "<i>journal</i> fait <b><i>journaux</i></b> au pluriel, et l’adjectif s’accorde : <i>anciens</i>."
    },
    {
     "n": "G10",
@@ -16136,12 +16136,12 @@ window.DIAG_VAR2 = {
    {
     "n": "H10",
     "q": "On dit…",
-    "r": "un astérisque",
+    "r": "un armistice",
     "o": [
-     "un astérisque",
-     "une astérisque"
+     "un armistice",
+     "une armistice"
     ],
-    "x": "<i>astérisque</i> est un nom <b>masculin</b>."
+    "x": "<i>armistice</i> est un nom <b>masculin</b>."
    },
    {
     "n": "H10",
@@ -17005,15 +17005,15 @@ window.DIAG_VAR2 = {
    },
    {
     "n": "L09",
-    "q": "Quel mot n’appartient pas au champ lexical de la mer ?",
-    "r": "montagne",
+    "q": "Quel mot n’appartient pas au champ lexical de l’école ?",
+    "r": "forêt",
     "o": [
-     "vague",
-     "marée",
-     "montagne",
-     "plage"
+     "cahier",
+     "cartable",
+     "forêt",
+     "récréation"
     ],
-    "x": "<i>vague, marée, plage</i> renvoient à la mer ; <b><i>montagne</i></b> non."
+    "x": "<i>cahier, cartable, récréation</i> renvoient à l’école ; <b><i>forêt</i></b> non."
    },
    {
     "n": "L09",
@@ -17076,12 +17076,12 @@ window.DIAG_VAR2 = {
    {
     "n": "L15",
     "q": "On écrit…",
-    "r": "l’hiver",
+    "r": "l’horloge",
     "o": [
-     "le hiver",
-     "l’hiver"
+     "la horloge",
+     "l’horloge"
     ],
-    "x": "<i>h</i> <b>muet</b> : élision, <i>l’hiver</i>."
+    "x": "<i>h</i> <b>muet</b> : élision, <i>l’horloge</i>."
    },
    {
     "n": "L15",
@@ -18431,14 +18431,14 @@ window.DIAG_VAR2 = {
    },
    {
     "n": "L04",
-    "q": "Le mot <i>pizza</i> vient…",
+    "q": "Le mot <i>piano</i> vient…",
     "r": "de l’italien",
     "o": [
      "de l’anglais",
      "de l’arabe",
      "de l’italien"
     ],
-    "x": "<i>pizza</i> est un <b>emprunt à l’italien</b>."
+    "x": "<i>piano</i> est un <b>emprunt à l’italien</b>."
    },
    {
     "n": "L04",
@@ -19162,13 +19162,13 @@ window.DIAG_VAR2 = {
    {
     "n": "L10",
     "q": "Quel adjectif est le plus fort ?",
-    "r": "terrifié",
+    "r": "glacial",
     "o": [
-     "inquiet",
-     "effrayé",
-     "terrifié"
+     "frais",
+     "froid",
+     "glacial"
     ],
-    "x": "Gradation : inquiet < effrayé < <b>terrifié</b>."
+    "x": "Gradation : frais < froid < <b>glacial</b>."
    },
    {
     "n": "L10",
@@ -21283,13 +21283,13 @@ window.DIAG_VAR2 = {
    },
    {
     "n": "G10",
-    "q": "C’est nous qui ___ gagné.",
-    "r": "avons",
+    "q": "C’est vous qui ___ gagné.",
+    "r": "avez",
     "o": [
-     "avons",
+     "avez",
      "ont"
     ],
-    "x": "<i>qui</i> reprend <b><i>nous</i></b> : <i>avons</i>."
+    "x": "<i>qui</i> reprend <b><i>vous</i></b> : <i>avez</i>."
    },
    {
     "n": "G10",
@@ -22179,13 +22179,13 @@ window.DIAG_VAR2 = {
    },
    {
     "n": "G02",
-    "q": "___ livre",
+    "q": "___ cahier",
     "r": "un",
     "o": [
      "un",
      "une"
     ],
-    "x": "<i>livre</i> est un nom <b>masculin</b> : <i>un livre</i>."
+    "x": "<i>cahier</i> est un nom <b>masculin</b> : <i>un cahier</i>."
    },
    {
     "n": "G02",
@@ -22255,14 +22255,14 @@ window.DIAG_VAR2 = {
    },
    {
     "n": "G03",
-    "q": "<i>J’aime ___ chocolat.</i>",
-    "r": "le",
+    "q": "<i>J’aime ___ musique.</i>",
+    "r": "la",
     "o": [
-     "le",
-     "du",
-     "un"
+     "la",
+     "de la",
+     "une"
     ],
-    "x": "Après <i>aimer</i>, on parle du chocolat <b>en général</b> : <i>le</i>."
+    "x": "Après <i>aimer</i>, on parle de la musique <b>en général</b> : <i>la</i>."
    },
    {
     "n": "G03",
@@ -22368,10 +22368,10 @@ window.DIAG_VAR2 = {
    {
     "n": "L15",
     "q": "On écrit :",
-    "r": "l’ami",
+    "r": "l’orange",
     "o": [
-     "le ami",
-     "l’ami"
+     "la orange",
+     "l’orange"
     ],
     "x": "Devant une voyelle : <b><i>l’</i></b>."
    },
@@ -22773,7 +22773,7 @@ window.DIAG_VAR2 = {
    },
    {
     "n": "H01",
-    "q": "<i>Je vais ___ l’école.</i>",
+    "q": "<i>Je vais ___ la piscine.</i>",
     "r": "à",
     "o": [
      "a",
@@ -22827,14 +22827,14 @@ window.DIAG_VAR2 = {
    },
    {
     "n": "L05",
-    "q": "Le contraire de <i>chaud</i> :",
-    "r": "froid",
+    "q": "Le contraire de <i>haut</i> :",
+    "r": "bas",
     "o": [
-     "tiède",
-     "froid",
-     "sec"
+     "lourd",
+     "bas",
+     "large"
     ],
-    "x": "<i>chaud</i> ≠ <b><i>froid</i></b>."
+    "x": "<i>haut</i> ≠ <b><i>bas</i></b>."
    },
    {
     "n": "L05",
@@ -23031,7 +23031,7 @@ window.DIAG_VAR2 = {
    },
    {
     "n": "V09",
-    "q": "Pour être poli : <i>___-vous m’aider, s’il vous plait ?</i>",
+    "q": "Pour être poli : <i>___-vous fermer la porte, s’il vous plait ?</i>",
     "r": "Pourriez",
     "o": [
      "Pouvez",
@@ -23555,7 +23555,7 @@ window.DIAG_VAR2 = {
    },
    {
     "n": "H03",
-    "q": "La soupe ___ chaude.",
+    "q": "Le thé ___ chaud.",
     "r": "est",
     "o": [
      "et",
@@ -24160,11 +24160,11 @@ window.DIAG_VAR2 = {
    {
     "n": "P03",
     "q": "Quelle phrase est bien écrite ?",
-    "r": "Il fait beau aujourd’hui.",
+    "r": "Le ciel est bleu.",
     "o": [
-     "il fait beau aujourd’hui.",
-     "Il fait beau aujourd’hui.",
-     "Il fait beau aujourd’hui"
+     "le ciel est bleu.",
+     "Le ciel est bleu.",
+     "Le ciel est bleu"
     ],
     "x": "Une phrase commence par une <b>majuscule</b> et finit par un <b>point</b> (<i>.</i> ou <i>?</i>)."
    },
@@ -24228,11 +24228,11 @@ window.DIAG_VAR2 = {
    {
     "n": "P03",
     "q": "Pour donner un ordre, on écrit :",
-    "r": "Ferme la fenêtre !",
+    "r": "Ouvre la porte !",
     "o": [
-     "Ferme la fenêtre !",
-     "Tu fermes la fenêtre ?",
-     "tu fermes la fenêtre"
+     "Ouvre la porte !",
+     "Tu ouvres la porte ?",
+     "tu ouvres la porte"
     ],
     "x": "Pour un ordre : <b>pas de sujet</b>, souvent un point d’exclamation."
    },
@@ -24887,7 +24887,7 @@ window.DIAG_VAR2 = {
    },
    {
     "n": "H01",
-    "q": "<i>Nous allons ___ Paris.</i>",
+    "q": "<i>Elle va ___ la plage.</i>",
     "r": "à",
     "o": [
      "a",
@@ -24897,7 +24897,7 @@ window.DIAG_VAR2 = {
    },
    {
     "n": "H01",
-    "q": "<i>Il parle ___ son ami.</i>",
+    "q": "<i>Il écrit ___ sa grand-mère.</i>",
     "r": "à",
     "o": [
      "a",
@@ -32011,6 +32011,2166 @@ window.SORTIE_VAR = {
      "un pronom"
     ],
     "x": "Une <b>reprise nominale</b> désigne le même être par un autre groupe nominal."
+   }
+  ]
+ ],
+ "n3": [
+  [
+   {
+    "n": "G07",
+    "q": "<i>Nous pensons à nos vacances.</i> On remplace <i>à nos vacances</i> par…",
+    "r": "y",
+    "o": [
+     "en",
+     "y",
+     "les"
+    ],
+    "x": "<b><i>en</i></b> : <i>de</i> + chose ; <b><i>y</i></b> : <i>à</i> + chose ; COD sans préposition : <b><i>le, la, les</i></b>."
+   },
+   {
+    "n": "G07",
+    "q": "<i>Il a besoin de ce livre.</i> On remplace <i>de ce livre</i> par…",
+    "r": "en",
+    "o": [
+     "en",
+     "y",
+     "le"
+    ],
+    "x": "<b><i>en</i></b> : <i>de</i> + chose ; <b><i>y</i></b> : <i>à</i> + chose ; COD sans préposition : <b><i>le, la, les</i></b>."
+   },
+   {
+    "n": "G07",
+    "q": "<i>Elle connait cette chanson.</i> On remplace <i>cette chanson</i> par…",
+    "r": "la",
+    "o": [
+     "en",
+     "y",
+     "la"
+    ],
+    "x": "<b><i>en</i></b> : <i>de</i> + chose ; <b><i>y</i></b> : <i>à</i> + chose ; COD sans préposition : <b><i>le, la, les</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "P13",
+    "q": "<i>Bien qu’il soit malade, il travaille.</i> La subordonnée exprime…",
+    "r": "la concession",
+    "o": [
+     "la concession",
+     "la condition",
+     "la comparaison"
+    ],
+    "x": "<b><i>bien que</i></b> + subjonctif : concession."
+   },
+   {
+    "n": "P13",
+    "q": "<i>Il court comme s’il avait vu un fantôme.</i> La subordonnée exprime…",
+    "r": "la comparaison",
+    "o": [
+     "la concession",
+     "la condition",
+     "la comparaison"
+    ],
+    "x": "<b><i>comme si</i></b> : comparaison."
+   },
+   {
+    "n": "P13",
+    "q": "<i>Au cas où il pleuvrait, prends un parapluie.</i> La subordonnée exprime…",
+    "r": "la condition",
+    "o": [
+     "la concession",
+     "la condition",
+     "la comparaison"
+    ],
+    "x": "<b><i>au cas où</i></b> : condition."
+   }
+  ],
+  [
+   {
+    "n": "P19",
+    "q": "Dans <i>Dès que le jour se leva, ils partirent.</i>, la subordonnée est…",
+    "r": "CC de temps",
+    "o": [
+     "COD",
+     "CC de temps",
+     "complément de l’antécédent"
+    ],
+    "x": "Introduite par <i>dès que</i>, déplaçable : <b>CC de temps</b>."
+   },
+   {
+    "n": "P19",
+    "q": "Dans <i>Je crois qu’il a raison.</i>, la subordonnée est…",
+    "r": "COD",
+    "o": [
+     "COD",
+     "CC de temps",
+     "complément de l’antécédent"
+    ],
+    "x": "<i>crois quoi ?</i> : complétive <b>COD</b>."
+   },
+   {
+    "n": "P19",
+    "q": "Dans <i>Le chien qui aboie est à moi.</i>, la subordonnée est…",
+    "r": "complément de l’antécédent",
+    "o": [
+     "COD",
+     "CC de temps",
+     "complément de l’antécédent"
+    ],
+    "x": "Relative qui complète le nom <i>chien</i> : <b>complément de l’antécédent</b>."
+   }
+  ],
+  [
+   {
+    "n": "P31",
+    "q": "<i>Selon la presse, le ministre démissionnerait.</i> Le conditionnel sert à…",
+    "r": "ne pas garantir l’information",
+    "o": [
+     "ne pas garantir l’information",
+     "exprimer un ordre",
+     "situer dans le futur par rapport au passé"
+    ],
+    "x": "Le conditionnel peut marquer une <b>information non vérifiée</b> ou un <b>futur dans le passé</b>."
+   },
+   {
+    "n": "P31",
+    "q": "<i>Il a dit qu’il viendrait.</i> Le conditionnel sert à…",
+    "r": "situer dans le futur par rapport au passé",
+    "o": [
+     "ne pas garantir l’information",
+     "exprimer un ordre",
+     "situer dans le futur par rapport au passé"
+    ],
+    "x": "Le conditionnel peut marquer une <b>information non vérifiée</b> ou un <b>futur dans le passé</b>."
+   },
+   {
+    "n": "P31",
+    "q": "<i>Le trésor serait caché dans la grotte.</i> Le conditionnel sert à…",
+    "r": "ne pas garantir l’information",
+    "o": [
+     "ne pas garantir l’information",
+     "exprimer un ordre",
+     "situer dans le futur par rapport au passé"
+    ],
+    "x": "Le conditionnel peut marquer une <b>information non vérifiée</b> ou un <b>futur dans le passé</b>."
+   }
+  ],
+  [
+   {
+    "n": "V13",
+    "q": "<i>Il eut fini avant midi.</i> <i>eut fini</i> est…",
+    "r": "au passé antérieur",
+    "o": [
+     "au passé antérieur",
+     "au subjonctif plus-que-parfait"
+    ],
+    "x": "Avec accent circonflexe (<i>eût</i>) : <b>subjonctif plus-que-parfait</b> ; sans accent (<i>eut</i>) : <b>passé antérieur</b>."
+   },
+   {
+    "n": "V13",
+    "q": "<i>Il eût aimé venir.</i> <i>eût aimé</i> est…",
+    "r": "au subjonctif plus-que-parfait",
+    "o": [
+     "au passé antérieur",
+     "au subjonctif plus-que-parfait"
+    ],
+    "x": "Avec accent circonflexe (<i>eût</i>) : <b>subjonctif plus-que-parfait</b> ; sans accent (<i>eut</i>) : <b>passé antérieur</b>."
+   },
+   {
+    "n": "V13",
+    "q": "<i>Quand elle eut parlé, il partit.</i> <i>eut parlé</i> est…",
+    "r": "au passé antérieur",
+    "o": [
+     "au passé antérieur",
+     "au subjonctif plus-que-parfait"
+    ],
+    "x": "Avec accent circonflexe (<i>eût</i>) : <b>subjonctif plus-que-parfait</b> ; sans accent (<i>eut</i>) : <b>passé antérieur</b>."
+   }
+  ],
+  [
+   {
+    "n": "V20",
+    "q": "<i>Il est parti avant que nous ne le ___.</i>",
+    "r": "sachions",
+    "o": [
+     "savons",
+     "sachions",
+     "saurons"
+    ],
+    "x": "Après <b><i>avant que, pour que, à condition que</i></b> : subjonctif."
+   },
+   {
+    "n": "V20",
+    "q": "<i>Elle chante pour que tu ___.</i>",
+    "r": "dormes",
+    "o": [
+     "dors",
+     "dormes",
+     "dormiras"
+    ],
+    "x": "Après <b><i>avant que, pour que, à condition que</i></b> : subjonctif."
+   },
+   {
+    "n": "V20",
+    "q": "<i>Je l’aiderai à condition qu’il le ___.</i>",
+    "r": "veuille",
+    "o": [
+     "veut",
+     "veuille",
+     "voudra"
+    ],
+    "x": "Après <b><i>avant que, pour que, à condition que</i></b> : subjonctif."
+   }
+  ],
+  [
+   {
+    "n": "V21",
+    "q": "<i>La Joconde a été peinte par Léonard de Vinci.</i> Ce que la phrase met en valeur :",
+    "r": "la Joconde",
+    "o": [
+     "la Joconde",
+     "le peintre",
+     "la date"
+    ],
+    "x": "La voix passive place en tête <b>ce qui subit l’action</b> et peut taire l’agent."
+   },
+   {
+    "n": "V21",
+    "q": "<i>Le pont fut construit en 1900.</i> Ce que la phrase met en valeur :",
+    "r": "le pont",
+    "o": [
+     "le pont",
+     "les ouvriers",
+     "la ville"
+    ],
+    "x": "La voix passive place en tête <b>ce qui subit l’action</b> et peut taire l’agent."
+   },
+   {
+    "n": "V21",
+    "q": "<i>Les résultats ont été publiés ce matin.</i> Ce que la phrase met en valeur :",
+    "r": "les résultats",
+    "o": [
+     "les résultats",
+     "ceux qui publient",
+     "le journal"
+    ],
+    "x": "La voix passive place en tête <b>ce qui subit l’action</b> et peut taire l’agent."
+   }
+  ],
+  [
+   {
+    "n": "G09",
+    "q": "<i>___ de ces robes choisis-tu ?</i>",
+    "r": "Laquelle",
+    "o": [
+     "Quelle",
+     "Laquelle",
+     "Qui"
+    ],
+    "x": "<b><i>lequel, laquelle, lesquels…</i></b> : pronom interrogatif qui remplace un nom ; <i>quel</i> est un déterminant."
+   },
+   {
+    "n": "G09",
+    "q": "<i>___ de ces livres as-tu lus ?</i>",
+    "r": "Lesquels",
+    "o": [
+     "Quels",
+     "Lesquels",
+     "Qui"
+    ],
+    "x": "<b><i>lequel, laquelle, lesquels…</i></b> : pronom interrogatif qui remplace un nom ; <i>quel</i> est un déterminant."
+   },
+   {
+    "n": "G09",
+    "q": "<i>Voici deux pommes : ___ veux-tu ?</i>",
+    "r": "laquelle",
+    "o": [
+     "quelle",
+     "laquelle",
+     "qui"
+    ],
+    "x": "<b><i>lequel, laquelle, lesquels…</i></b> : pronom interrogatif qui remplace un nom ; <i>quel</i> est un déterminant."
+   }
+  ],
+  [
+   {
+    "n": "G16",
+    "q": "<i>Les kilomètres qu’il a ___ l’ont épuisé.</i>",
+    "r": "parcourus",
+    "o": [
+     "parcouru",
+     "parcourus"
+    ],
+    "x": "<i>parcourir des kilomètres</i> : vrai <b>COD</b> placé avant → accord."
+   },
+   {
+    "n": "G16",
+    "q": "<i>Les deux heures que le film a ___ m’ont paru longues.</i>",
+    "r": "duré",
+    "o": [
+     "duré",
+     "durées"
+    ],
+    "x": "<i>durer deux heures</i> : complément de <b>durée</b>, pas de COD → pas d’accord."
+   },
+   {
+    "n": "G16",
+    "q": "<i>Les efforts que cela m’a ___ sont immenses.</i>",
+    "r": "coutés",
+    "o": [
+     "couté",
+     "coutés"
+    ],
+    "x": "<i>couter des efforts</i> (= demander) : vrai <b>COD</b> placé avant → accord."
+   }
+  ],
+  [
+   {
+    "n": "G10",
+    "q": "<i>C’est moi qui ___ raison.</i>",
+    "r": "ai",
+    "o": [
+     "a",
+     "ai",
+     "ont"
+    ],
+    "x": "Après <b><i>c’est … qui</i></b>, le verbe s’accorde avec le pronom repris."
+   },
+   {
+    "n": "G10",
+    "q": "<i>C’est vous qui ___ perdu les clés ?</i>",
+    "r": "avez",
+    "o": [
+     "a",
+     "avez",
+     "ont"
+    ],
+    "x": "Après <b><i>c’est … qui</i></b>, le verbe s’accorde avec le pronom repris."
+   },
+   {
+    "n": "G10",
+    "q": "<i>C’est toi qui ___ appelé ?</i>",
+    "r": "as",
+    "o": [
+     "a",
+     "as",
+     "ont"
+    ],
+    "x": "Après <b><i>c’est … qui</i></b>, le verbe s’accorde avec le pronom repris."
+   }
+  ],
+  [
+   {
+    "n": "H06",
+    "q": "<i>Il a parcouru ___ trente kilomètres.</i>",
+    "r": "quelque",
+    "o": [
+     "quelque",
+     "quelques",
+     "quel que"
+    ],
+    "x": "<b><i>quelque</i></b> + nombre = environ (invariable) ; <b><i>quelques</i></b> + nom pluriel ; <b><i>quel que</i></b> + <i>être</i> au subjonctif."
+   },
+   {
+    "n": "H06",
+    "q": "<i>J’ai ___ amis à Lyon.</i>",
+    "r": "quelques",
+    "o": [
+     "quelque",
+     "quelques",
+     "quel que"
+    ],
+    "x": "<b><i>quelque</i></b> + nombre = environ (invariable) ; <b><i>quelques</i></b> + nom pluriel ; <b><i>quel que</i></b> + <i>être</i> au subjonctif."
+   },
+   {
+    "n": "H06",
+    "q": "<i>___ soit le temps, je sortirai.</i>",
+    "r": "Quel que",
+    "o": [
+     "Quelque",
+     "Quelques",
+     "Quel que"
+    ],
+    "x": "<b><i>quelque</i></b> + nombre = environ (invariable) ; <b><i>quelques</i></b> + nom pluriel ; <b><i>quel que</i></b> + <i>être</i> au subjonctif."
+   }
+  ],
+  [
+   {
+    "n": "H11",
+    "q": "Quel mot est bien écrit ?",
+    "r": "hypothèse",
+    "o": [
+     "hipothèse",
+     "hypothèse",
+     "hypotèse"
+    ],
+    "x": "Mot d’origine grecque : <b><i>h, th, ph, y</i></b> à retenir."
+   },
+   {
+    "n": "H11",
+    "q": "Quel mot est bien écrit ?",
+    "r": "atmosphère",
+    "o": [
+     "atmosfère",
+     "atmosphère",
+     "athmosphère"
+    ],
+    "x": "Mot d’origine grecque : <b><i>h, th, ph, y</i></b> à retenir."
+   },
+   {
+    "n": "H11",
+    "q": "Quel mot est bien écrit ?",
+    "r": "thermomètre",
+    "o": [
+     "termomètre",
+     "thermomètre",
+     "thermomaitre"
+    ],
+    "x": "Mot d’origine grecque : <b><i>h, th, ph, y</i></b> à retenir."
+   }
+  ],
+  [
+   {
+    "n": "L04",
+    "q": "Le mot <i>algèbre</i> vient…",
+    "r": "de l’arabe",
+    "o": [
+     "de l’anglais",
+     "de l’espagnol",
+     "de l’arabe"
+    ],
+    "x": "Le français a <b>emprunté</b> des mots à de nombreuses langues."
+   },
+   {
+    "n": "L04",
+    "q": "Le mot <i>paella</i> vient…",
+    "r": "de l’espagnol",
+    "o": [
+     "de l’anglais",
+     "de l’espagnol",
+     "de l’arabe"
+    ],
+    "x": "Le français a <b>emprunté</b> des mots à de nombreuses langues."
+   },
+   {
+    "n": "L04",
+    "q": "Le mot <i>budget</i> vient…",
+    "r": "de l’anglais",
+    "o": [
+     "de l’anglais",
+     "de l’espagnol",
+     "de l’arabe"
+    ],
+    "x": "Le français a <b>emprunté</b> des mots à de nombreuses langues."
+   }
+  ],
+  [
+   {
+    "n": "L11",
+    "q": "<i>Avoir le bras long</i>, c’est…",
+    "r": "avoir de l’influence",
+    "o": [
+     "avoir de l’influence",
+     "être grand",
+     "être paresseux"
+    ],
+    "x": "Expression figée : il faut connaitre son <b>sens figuré</b>."
+   },
+   {
+    "n": "L11",
+    "q": "<i>Jeter l’éponge</i>, c’est…",
+    "r": "abandonner",
+    "o": [
+     "abandonner",
+     "faire le ménage",
+     "se mettre en colère"
+    ],
+    "x": "Expression figée : il faut connaitre son <b>sens figuré</b>."
+   },
+   {
+    "n": "L11",
+    "q": "<i>Être dans de beaux draps</i>, c’est…",
+    "r": "être dans une situation difficile",
+    "o": [
+     "être dans une situation difficile",
+     "dormir confortablement",
+     "être riche"
+    ],
+    "x": "Expression figée : il faut connaitre son <b>sens figuré</b>."
+   }
+  ],
+  [
+   {
+    "n": "L12",
+    "q": "Équivalent courant de <i>je me casse</i> :",
+    "r": "je m’en vais",
+    "o": [
+     "je me tire",
+     "je m’en vais",
+     "je prends congé"
+    ],
+    "x": "Le niveau <b>courant</b> est neutre ; les autres sont familiers ou soutenus."
+   },
+   {
+    "n": "L12",
+    "q": "Équivalent courant de <i>c’est nul</i> :",
+    "r": "c’est médiocre",
+    "o": [
+     "c’est naze",
+     "c’est médiocre",
+     "c’est pourri"
+    ],
+    "x": "Le niveau <b>courant</b> est neutre ; les autres sont familiers ou soutenus."
+   },
+   {
+    "n": "L12",
+    "q": "Équivalent courant de <i>il pique un somme</i> :",
+    "r": "il fait une sieste",
+    "o": [
+     "il pionce",
+     "il fait une sieste",
+     "il roupille"
+    ],
+    "x": "Le niveau <b>courant</b> est neutre ; les autres sont familiers ou soutenus."
+   }
+  ],
+  [
+   {
+    "n": "P06",
+    "q": "<i>Il est riche ; elle est pauvre.</i> Le point-virgule exprime…",
+    "r": "une opposition",
+    "o": [
+     "une cause",
+     "une conséquence",
+     "une opposition"
+    ],
+    "x": "Le point-virgule relie deux propositions ; le <b>sens</b> dit le lien logique implicite."
+   },
+   {
+    "n": "P06",
+    "q": "<i>Elle a beaucoup travaillé ; elle a réussi.</i> Le point-virgule exprime…",
+    "r": "une conséquence",
+    "o": [
+     "une cause",
+     "une conséquence",
+     "une opposition"
+    ],
+    "x": "Le point-virgule relie deux propositions ; le <b>sens</b> dit le lien logique implicite."
+   },
+   {
+    "n": "P06",
+    "q": "<i>Il reste au lit ; il a de la fièvre.</i> Le point-virgule exprime…",
+    "r": "une cause",
+    "o": [
+     "une cause",
+     "une conséquence",
+     "une opposition"
+    ],
+    "x": "Le point-virgule relie deux propositions ; le <b>sens</b> dit le lien logique implicite."
+   }
+  ],
+  [
+   {
+    "n": "P29",
+    "q": "<i>Le loup, ce monstre affamé, rôdait.</i> : <i>ce monstre affamé</i>…",
+    "r": "reprend le loup en le jugeant",
+    "o": [
+     "reprend le loup en le jugeant",
+     "désigne un autre animal",
+     "est un pronom"
+    ],
+    "x": "Une <b>reprise nominale</b> peut apporter un jugement ou une caractérisation."
+   },
+   {
+    "n": "P29",
+    "q": "<i>Napoléon, ce petit caporal devenu empereur,</i> : ce groupe nominal…",
+    "r": "reprend Napoléon en le caractérisant",
+    "o": [
+     "reprend Napoléon en le caractérisant",
+     "désigne un autre soldat",
+     "est un pronom"
+    ],
+    "x": "Une <b>reprise nominale</b> peut apporter un jugement ou une caractérisation."
+   },
+   {
+    "n": "P29",
+    "q": "<i>La mer, cette immense étendue bleue,</i> : ce groupe nominal…",
+    "r": "reprend la mer en la décrivant",
+    "o": [
+     "reprend la mer en la décrivant",
+     "désigne un lac",
+     "est un pronom"
+    ],
+    "x": "Une <b>reprise nominale</b> peut apporter un jugement ou une caractérisation."
+   }
+  ],
+  [
+   {
+    "n": "P09",
+    "q": "Dans quelle phrase y a-t-il un attribut du COD ?",
+    "r": "Je trouve ce film passionnant.",
+    "o": [
+     "Je trouve ce film passionnant.",
+     "Ce film est passionnant.",
+     "Je regarde un film passionnant."
+    ],
+    "x": "L’attribut du COD dit quelque chose du <b>COD</b> par l’intermédiaire du verbe (<i>trouver, nommer, rendre…</i>)."
+   },
+   {
+    "n": "P09",
+    "q": "Dans quelle phrase y a-t-il un attribut du COD ?",
+    "r": "On l’a nommée directrice.",
+    "o": [
+     "On l’a nommée directrice.",
+     "Elle est devenue directrice.",
+     "Il parle à la directrice."
+    ],
+    "x": "L’attribut du COD dit quelque chose du <b>COD</b> par l’intermédiaire du verbe (<i>trouver, nommer, rendre…</i>)."
+   },
+   {
+    "n": "P09",
+    "q": "Dans quelle phrase y a-t-il un attribut du COD ?",
+    "r": "Ils ont rendu leur mère heureuse.",
+    "o": [
+     "Ils ont rendu leur mère heureuse.",
+     "Leur mère est heureuse.",
+     "Ils parlent à leur mère heureuse."
+    ],
+    "x": "L’attribut du COD dit quelque chose du <b>COD</b> par l’intermédiaire du verbe (<i>trouver, nommer, rendre…</i>)."
+   }
+  ],
+  [
+   {
+    "n": "P09",
+    "q": "Dans <i>On croyait cette histoire vraie.</i>, <i>vraie</i> est…",
+    "r": "attribut du COD",
+    "o": [
+     "épithète",
+     "attribut du COD",
+     "attribut du sujet"
+    ],
+    "x": "Épithète : <b>accolé au nom</b> ; attribut du sujet : après un verbe d’état ; attribut du COD : après <i>croire, trouver, rendre</i>… + COD."
+   },
+   {
+    "n": "P09",
+    "q": "Dans <i>J’ai lu une histoire vraie.</i>, <i>vraie</i> est…",
+    "r": "épithète",
+    "o": [
+     "épithète",
+     "attribut du COD",
+     "attribut du sujet"
+    ],
+    "x": "Épithète : <b>accolé au nom</b> ; attribut du sujet : après un verbe d’état ; attribut du COD : après <i>croire, trouver, rendre</i>… + COD."
+   },
+   {
+    "n": "P09",
+    "q": "Dans <i>Cette histoire semble vraie.</i>, <i>vraie</i> est…",
+    "r": "attribut du sujet",
+    "o": [
+     "épithète",
+     "attribut du COD",
+     "attribut du sujet"
+    ],
+    "x": "Épithète : <b>accolé au nom</b> ; attribut du sujet : après un verbe d’état ; attribut du COD : après <i>croire, trouver, rendre</i>… + COD."
+   }
+  ],
+  [
+   {
+    "n": "G07",
+    "q": "Dans <i>Ces fruits, j’en mange chaque jour.</i>, le pronom <i>en</i> est…",
+    "r": "COD de <i>mange</i>",
+    "o": [
+     "COD de <i>mange</i>",
+     "COI de <i>mange</i>",
+     "CC de lieu"
+    ],
+    "x": "On remplace le pronom par le groupe : <i>manger des fruits</i> (COD partitif), <i>penser à ce problème</i> (COI), <i>aller à Paris</i> (lieu)."
+   },
+   {
+    "n": "G07",
+    "q": "Dans <i>Ce problème, j’y pense souvent.</i>, le pronom <i>y</i> est…",
+    "r": "COI de <i>pense</i>",
+    "o": [
+     "COD de <i>pense</i>",
+     "COI de <i>pense</i>",
+     "CC de lieu"
+    ],
+    "x": "On remplace le pronom par le groupe : <i>manger des fruits</i> (COD partitif), <i>penser à ce problème</i> (COI), <i>aller à Paris</i> (lieu)."
+   },
+   {
+    "n": "G07",
+    "q": "Dans <i>Paris ? J’y vais demain.</i>, le pronom <i>y</i> est…",
+    "r": "CC de lieu",
+    "o": [
+     "COD de <i>vais</i>",
+     "COI de <i>vais</i>",
+     "CC de lieu"
+    ],
+    "x": "On remplace le pronom par le groupe : <i>manger des fruits</i> (COD partitif), <i>penser à ce problème</i> (COI), <i>aller à Paris</i> (lieu)."
+   }
+  ],
+  [
+   {
+    "n": "P13",
+    "q": "<i>Il est aussi courageux que l’était son père.</i> La subordonnée exprime…",
+    "r": "la comparaison",
+    "o": [
+     "la cause",
+     "la comparaison",
+     "la concession"
+    ],
+    "x": "<b><i>aussi… que</i></b> : comparaison ; <b><i>bien que</i></b> : concession ; <b><i>parce que</i></b> : cause."
+   },
+   {
+    "n": "P13",
+    "q": "<i>Il a réussi bien qu’il ait peu travaillé.</i> La subordonnée exprime…",
+    "r": "la concession",
+    "o": [
+     "la cause",
+     "la comparaison",
+     "la concession"
+    ],
+    "x": "<b><i>aussi… que</i></b> : comparaison ; <b><i>bien que</i></b> : concession ; <b><i>parce que</i></b> : cause."
+   },
+   {
+    "n": "P13",
+    "q": "<i>Il dort parce qu’il est fatigué.</i> La subordonnée exprime…",
+    "r": "la cause",
+    "o": [
+     "la cause",
+     "la comparaison",
+     "la concession"
+    ],
+    "x": "<b><i>aussi… que</i></b> : comparaison ; <b><i>bien que</i></b> : concession ; <b><i>parce que</i></b> : cause."
+   }
+  ],
+  [
+   {
+    "n": "P17",
+    "q": "Dans <i>Voici la maison où je suis né.</i>, quel est l’antécédent de <i>où</i> ?",
+    "r": "la maison",
+    "o": [
+     "Voici",
+     "la maison",
+     "je"
+    ],
+    "x": "L’antécédent est le <b>nom repris</b> par le pronom relatif."
+   },
+   {
+    "n": "P17",
+    "q": "Dans <i>C’est le film dont tout le monde parle.</i>, quel est l’antécédent de <i>dont</i> ?",
+    "r": "le film",
+    "o": [
+     "C’",
+     "le film",
+     "tout le monde"
+    ],
+    "x": "L’antécédent est le <b>nom repris</b> par le pronom relatif."
+   },
+   {
+    "n": "P17",
+    "q": "Dans <i>J’ai retrouvé la clé que tu cherchais.</i>, quel est l’antécédent de <i>que</i> ?",
+    "r": "la clé",
+    "o": [
+     "J’",
+     "la clé",
+     "tu"
+    ],
+    "x": "L’antécédent est le <b>nom repris</b> par le pronom relatif."
+   }
+  ],
+  [
+   {
+    "n": "P17",
+    "q": "<i>C’est une question ___ je réfléchis.</i>",
+    "r": "à laquelle",
+    "o": [
+     "que",
+     "dont",
+     "à laquelle"
+    ],
+    "x": "<i>réfléchir <b>à</b></i> → <i>à laquelle</i> ; <i>se servir <b>de</b></i> → <i>dont</i> ; après une préposition : <i>lequel, laquelle</i>."
+   },
+   {
+    "n": "P17",
+    "q": "<i>Voici l’outil ___ je me sers.</i>",
+    "r": "dont",
+    "o": [
+     "que",
+     "dont",
+     "auquel"
+    ],
+    "x": "<i>réfléchir <b>à</b></i> → <i>à laquelle</i> ; <i>se servir <b>de</b></i> → <i>dont</i> ; après une préposition : <i>lequel, laquelle</i>."
+   },
+   {
+    "n": "P17",
+    "q": "<i>C’est la raison pour ___ il est parti.</i>",
+    "r": "laquelle",
+    "o": [
+     "que",
+     "dont",
+     "laquelle"
+    ],
+    "x": "<i>réfléchir <b>à</b></i> → <i>à laquelle</i> ; <i>se servir <b>de</b></i> → <i>dont</i> ; après une préposition : <i>lequel, laquelle</i>."
+   }
+  ],
+  [
+   {
+    "n": "P19",
+    "q": "Dans <i>Comme il pleuvait, nous sommes restés.</i>, la subordonnée est…",
+    "r": "circonstancielle de cause",
+    "o": [
+     "circonstancielle de cause",
+     "complétive",
+     "relative"
+    ],
+    "x": "On identifie le <b>mot introducteur</b> et la <b>fonction</b> de la subordonnée."
+   },
+   {
+    "n": "P19",
+    "q": "Dans <i>Je sais que tu mens.</i>, la subordonnée est…",
+    "r": "complétive",
+    "o": [
+     "circonstancielle de cause",
+     "complétive",
+     "relative"
+    ],
+    "x": "On identifie le <b>mot introducteur</b> et la <b>fonction</b> de la subordonnée."
+   },
+   {
+    "n": "P19",
+    "q": "Dans <i>L’élève que j’aide progresse.</i>, la subordonnée est…",
+    "r": "relative",
+    "o": [
+     "circonstancielle de cause",
+     "complétive",
+     "relative"
+    ],
+    "x": "On identifie le <b>mot introducteur</b> et la <b>fonction</b> de la subordonnée."
+   }
+  ],
+  [
+   {
+    "n": "P21",
+    "q": "Dans <i>La nuit tombée, ils allumèrent un feu.</i>, <i>La nuit tombée</i> est…",
+    "r": "une subordonnée participiale",
+    "o": [
+     "une subordonnée relative",
+     "une subordonnée participiale",
+     "une subordonnée infinitive"
+    ],
+    "x": "Participiale : participe avec <b>son propre sujet</b> ; infinitive : infinitif avec son propre sujet après un verbe de perception."
+   },
+   {
+    "n": "P21",
+    "q": "Dans <i>J’entends les enfants chanter.</i>, <i>les enfants chanter</i> est…",
+    "r": "une subordonnée infinitive",
+    "o": [
+     "une subordonnée relative",
+     "une subordonnée participiale",
+     "une subordonnée infinitive"
+    ],
+    "x": "Participiale : participe avec <b>son propre sujet</b> ; infinitive : infinitif avec son propre sujet après un verbe de perception."
+   },
+   {
+    "n": "P21",
+    "q": "Dans <i>Le garçon qui chante est mon frère.</i>, <i>qui chante</i> est…",
+    "r": "une subordonnée relative",
+    "o": [
+     "une subordonnée relative",
+     "une subordonnée participiale",
+     "une subordonnée infinitive"
+    ],
+    "x": "Participiale : participe avec <b>son propre sujet</b> ; infinitive : infinitif avec son propre sujet après un verbe de perception."
+   }
+  ],
+  [
+   {
+    "n": "P21",
+    "q": "Quelle phrase contient une subordonnée infinitive ?",
+    "r": "Elle sent son cœur battre.",
+    "o": [
+     "Elle sent son cœur battre.",
+     "Elle veut courir.",
+     "Elle doit partir."
+    ],
+    "x": "L’infinitif a <b>son propre sujet</b>, différent de celui du verbe principal."
+   },
+   {
+    "n": "P21",
+    "q": "Quelle phrase contient une subordonnée infinitive ?",
+    "r": "Nous voyons les nuages passer.",
+    "o": [
+     "Nous voyons les nuages passer.",
+     "Nous aimons voyager.",
+     "Nous allons sortir."
+    ],
+    "x": "L’infinitif a <b>son propre sujet</b>, différent de celui du verbe principal."
+   },
+   {
+    "n": "P21",
+    "q": "Quelle phrase contient une subordonnée infinitive ?",
+    "r": "J’écoute les oiseaux chanter.",
+    "o": [
+     "J’écoute les oiseaux chanter.",
+     "J’aime chanter.",
+     "Je vais chanter."
+    ],
+    "x": "L’infinitif a <b>son propre sujet</b>, différent de celui du verbe principal."
+   }
+  ],
+  [
+   {
+    "n": "P28",
+    "q": "Quel passage est au discours indirect libre ?",
+    "r": "Il regarda la route. Comme le voyage serait long !",
+    "o": [
+     "Il regarda la route. Comme le voyage serait long !",
+     "Il pensa que le voyage serait long.",
+     "Il dit : « Le voyage sera long. »"
+    ],
+    "x": "Pas de guillemets ni de verbe introducteur, mais <b>la pensée du personnage</b> avec les temps et personnes du récit."
+   },
+   {
+    "n": "P28",
+    "q": "Quel passage est au discours indirect libre ?",
+    "r": "Elle relut la lettre. Pourquoi ne l’avait-il pas prévenue ?",
+    "o": [
+     "Elle relut la lettre. Pourquoi ne l’avait-il pas prévenue ?",
+     "Elle se demanda pourquoi il ne l’avait pas prévenue.",
+     "Elle dit : « Pourquoi ne m’a-t-il pas prévenue ? »"
+    ],
+    "x": "Pas de guillemets ni de verbe introducteur, mais <b>la pensée du personnage</b> avec les temps et personnes du récit."
+   },
+   {
+    "n": "P28",
+    "q": "Quel passage est au discours indirect libre ?",
+    "r": "Le soldat attendait. Reverrait-il un jour sa famille ?",
+    "o": [
+     "Le soldat attendait. Reverrait-il un jour sa famille ?",
+     "Le soldat se demandait s’il reverrait sa famille.",
+     "Le soldat dit : « Reverrai-je ma famille ? »"
+    ],
+    "x": "Pas de guillemets ni de verbe introducteur, mais <b>la pensée du personnage</b> avec les temps et personnes du récit."
+   }
+  ],
+  [
+   {
+    "n": "P28",
+    "q": "Au discours indirect libre, les paroles…",
+    "r": "ne sont introduites ni par des guillemets ni par un verbe de parole",
+    "o": [
+     "ne sont introduites ni par des guillemets ni par un verbe de parole",
+     "sont entre guillemets",
+     "suivent toujours que"
+    ],
+    "x": "Le discours indirect libre <b>fond</b> la voix du personnage dans celle du narrateur."
+   },
+   {
+    "n": "P28",
+    "q": "Le discours indirect libre garde…",
+    "r": "l’expressivité du personnage (exclamations, questions)",
+    "o": [
+     "l’expressivité du personnage (exclamations, questions)",
+     "les guillemets",
+     "le présent du personnage"
+    ],
+    "x": "Le discours indirect libre <b>fond</b> la voix du personnage dans celle du narrateur."
+   },
+   {
+    "n": "P28",
+    "q": "Dans le discours indirect libre, les temps sont…",
+    "r": "ceux du récit",
+    "o": [
+     "ceux du récit",
+     "toujours au présent",
+     "ceux du dialogue"
+    ],
+    "x": "Le discours indirect libre <b>fond</b> la voix du personnage dans celle du narrateur."
+   }
+  ],
+  [
+   {
+    "n": "P31",
+    "q": "Quelle phrase exprime une certitude ?",
+    "r": "Il est certain qu’elle a menti.",
+    "o": [
+     "Il semble qu’elle ait menti.",
+     "Il est certain qu’elle a menti.",
+     "Elle aurait menti."
+    ],
+    "x": "Les mots <b><i>certain, assurément, sûr</i></b> expriment la certitude ; <i>sembler, peut-être, sans doute</i> nuancent."
+   },
+   {
+    "n": "P31",
+    "q": "Quelle phrase exprime une certitude ?",
+    "r": "Assurément, nous gagnerons.",
+    "o": [
+     "Peut-être gagnerons-nous.",
+     "Assurément, nous gagnerons.",
+     "Nous gagnerions, parait-il."
+    ],
+    "x": "Les mots <b><i>certain, assurément, sûr</i></b> expriment la certitude ; <i>sembler, peut-être, sans doute</i> nuancent."
+   },
+   {
+    "n": "P31",
+    "q": "Quelle phrase exprime une certitude ?",
+    "r": "Je suis sûr qu’il viendra.",
+    "o": [
+     "Je crois qu’il viendra.",
+     "Je suis sûr qu’il viendra.",
+     "Il viendra sans doute."
+    ],
+    "x": "Les mots <b><i>certain, assurément, sûr</i></b> expriment la certitude ; <i>sembler, peut-être, sans doute</i> nuancent."
+   }
+  ],
+  [
+   {
+    "n": "V13",
+    "q": "<i>Il fallait qu’elle partît.</i> <i>partît</i> est…",
+    "r": "au subjonctif imparfait",
+    "o": [
+     "au passé simple",
+     "au subjonctif imparfait",
+     "à l’imparfait"
+    ],
+    "x": "Accent circonflexe et <i>que</i> : <b>subjonctif imparfait</b> ; sans accent : passé simple."
+   },
+   {
+    "n": "V13",
+    "q": "<i>Elle partit à l’aube.</i> <i>partit</i> est…",
+    "r": "au passé simple",
+    "o": [
+     "au passé simple",
+     "au subjonctif imparfait",
+     "à l’imparfait"
+    ],
+    "x": "Accent circonflexe et <i>que</i> : <b>subjonctif imparfait</b> ; sans accent : passé simple."
+   },
+   {
+    "n": "V13",
+    "q": "<i>Elle partait chaque matin.</i> <i>partait</i> est…",
+    "r": "à l’imparfait",
+    "o": [
+     "au passé simple",
+     "au subjonctif imparfait",
+     "à l’imparfait"
+    ],
+    "x": "Accent circonflexe et <i>que</i> : <b>subjonctif imparfait</b> ; sans accent : passé simple."
+   }
+  ],
+  [
+   {
+    "n": "V01",
+    "q": "Dans <i>nous chanterions</i>, quelle est la marque de personne ?",
+    "r": "-ons",
+    "o": [
+     "chant-",
+     "-ri-",
+     "-ons"
+    ],
+    "x": "Le verbe = radical + <b>marque du temps</b> + <b>marque de personne</b>."
+   },
+   {
+    "n": "V01",
+    "q": "Dans <i>ils finiront</i>, quelle est la marque de personne ?",
+    "r": "-ont",
+    "o": [
+     "fini-",
+     "-r-",
+     "-ont"
+    ],
+    "x": "Le verbe = radical + <b>marque du temps</b> + <b>marque de personne</b>."
+   },
+   {
+    "n": "V01",
+    "q": "Dans <i>tu prenais</i>, quelle est la marque de personne ?",
+    "r": "-s",
+    "o": [
+     "pren-",
+     "-ai-",
+     "-s"
+    ],
+    "x": "Le verbe = radical + <b>marque du temps</b> + <b>marque de personne</b>."
+   }
+  ],
+  [
+   {
+    "n": "V01",
+    "q": "Quelle forme est au subjonctif présent ?",
+    "r": "qu’il fasse",
+    "o": [
+     "il fait",
+     "qu’il fasse",
+     "il fera"
+    ],
+    "x": "Formes du <b>subjonctif présent</b> à connaitre : <i>fasse, soyez, ailles</i>."
+   },
+   {
+    "n": "V01",
+    "q": "Quelle forme est au subjonctif présent ?",
+    "r": "que vous soyez",
+    "o": [
+     "vous êtes",
+     "que vous soyez",
+     "vous serez"
+    ],
+    "x": "Formes du <b>subjonctif présent</b> à connaitre : <i>fasse, soyez, ailles</i>."
+   },
+   {
+    "n": "V01",
+    "q": "Quelle forme est au subjonctif présent ?",
+    "r": "que tu ailles",
+    "o": [
+     "tu vas",
+     "que tu ailles",
+     "tu iras"
+    ],
+    "x": "Formes du <b>subjonctif présent</b> à connaitre : <i>fasse, soyez, ailles</i>."
+   }
+  ],
+  [
+   {
+    "n": "V20",
+    "q": "Quelle phrase est correcte ?",
+    "r": "Quoiqu’il soit tard, il travaille.",
+    "o": [
+     "Quoiqu’il est tard, il travaille.",
+     "Quoiqu’il soit tard, il travaille.",
+     "Quoiqu’il sera tard, il travaille."
+    ],
+    "x": "<b><i>quoique, avant que, sans que</i></b> + subjonctif."
+   },
+   {
+    "n": "V20",
+    "q": "Quelle phrase est correcte ?",
+    "r": "Avant qu’il parte, dis-lui au revoir.",
+    "o": [
+     "Avant qu’il part, dis-lui au revoir.",
+     "Avant qu’il parte, dis-lui au revoir.",
+     "Avant qu’il partira, dis-lui au revoir."
+    ],
+    "x": "<b><i>quoique, avant que, sans que</i></b> + subjonctif."
+   },
+   {
+    "n": "V20",
+    "q": "Quelle phrase est correcte ?",
+    "r": "Sans que tu le saches, j’ai tout préparé.",
+    "o": [
+     "Sans que tu le sais, j’ai tout préparé.",
+     "Sans que tu le saches, j’ai tout préparé.",
+     "Sans que tu le sauras, j’ai tout préparé."
+    ],
+    "x": "<b><i>quoique, avant que, sans que</i></b> + subjonctif."
+   }
+  ],
+  [
+   {
+    "n": "V19",
+    "q": "Quelle phrase présente l’action comme accomplie ?",
+    "r": "Elle a fini ses devoirs.",
+    "o": [
+     "Elle finit ses devoirs.",
+     "Elle a fini ses devoirs.",
+     "Elle va finir ses devoirs."
+    ],
+    "x": "Les <b>temps composés</b> présentent l’action comme accomplie."
+   },
+   {
+    "n": "V19",
+    "q": "Quelle phrase présente l’action comme accomplie ?",
+    "r": "Nous avions déjà diné.",
+    "o": [
+     "Nous dinions.",
+     "Nous avions déjà diné.",
+     "Nous allions diner."
+    ],
+    "x": "Les <b>temps composés</b> présentent l’action comme accomplie."
+   },
+   {
+    "n": "V19",
+    "q": "Quelle phrase présente l’action comme accomplie ?",
+    "r": "Ils auront terminé avant midi.",
+    "o": [
+     "Ils terminent avant midi.",
+     "Ils auront terminé avant midi.",
+     "Ils vont terminer avant midi."
+    ],
+    "x": "Les <b>temps composés</b> présentent l’action comme accomplie."
+   }
+  ],
+  [
+   {
+    "n": "V19",
+    "q": "<i>Le soleil se leva.</i> Le passé simple présente l’action…",
+    "r": "achevée et bornée",
+    "o": [
+     "sans limites, en cours",
+     "achevée et bornée",
+     "à venir"
+    ],
+    "x": "L’<b>aspect</b> : action vue en cours (imparfait), globale et bornée (passé simple), imminente."
+   },
+   {
+    "n": "V19",
+    "q": "<i>Le vent soufflait.</i> L’imparfait présente l’action…",
+    "r": "sans limites, en cours",
+    "o": [
+     "sans limites, en cours",
+     "achevée et bornée",
+     "à venir"
+    ],
+    "x": "L’<b>aspect</b> : action vue en cours (imparfait), globale et bornée (passé simple), imminente."
+   },
+   {
+    "n": "V19",
+    "q": "<i>Il allait partir.</i> La périphrase présente l’action…",
+    "r": "à venir",
+    "o": [
+     "sans limites, en cours",
+     "achevée et bornée",
+     "à venir"
+    ],
+    "x": "L’<b>aspect</b> : action vue en cours (imparfait), globale et bornée (passé simple), imminente."
+   }
+  ],
+  [
+   {
+    "n": "V21",
+    "q": "Transforme à la voix active : <i>La maison a été vendue par mes parents.</i>",
+    "r": "Mes parents ont vendu la maison.",
+    "o": [
+     "Mes parents ont vendu la maison.",
+     "Mes parents vendent la maison.",
+     "La maison a vendu mes parents."
+    ],
+    "x": "Le complément d’agent devient sujet ; le verbe garde <b>le même temps</b>."
+   },
+   {
+    "n": "V21",
+    "q": "Transforme à la voix active : <i>Le voleur fut arrêté par un passant.</i>",
+    "r": "Un passant arrêta le voleur.",
+    "o": [
+     "Un passant arrêta le voleur.",
+     "Un passant arrête le voleur.",
+     "Le voleur arrêta un passant."
+    ],
+    "x": "Le complément d’agent devient sujet ; le verbe garde <b>le même temps</b>."
+   },
+   {
+    "n": "V21",
+    "q": "Transforme à la voix active : <i>Le texte sera lu par Inès.</i>",
+    "r": "Inès lira le texte.",
+    "o": [
+     "Inès lira le texte.",
+     "Inès lit le texte.",
+     "Le texte lira Inès."
+    ],
+    "x": "Le complément d’agent devient sujet ; le verbe garde <b>le même temps</b>."
+   }
+  ],
+  [
+   {
+    "n": "V18",
+    "q": "Réécris au passé : <i>Elle assure qu’elle viendra.</i>",
+    "r": "Elle assura qu’elle viendrait.",
+    "o": [
+     "Elle assura qu’elle viendra.",
+     "Elle assura qu’elle viendrait.",
+     "Elle assura qu’elle venait."
+    ],
+    "x": "Futur dans le passé : <b>conditionnel</b>."
+   },
+   {
+    "n": "V18",
+    "q": "Réécris au passé : <i>Ils pensent qu’il pleuvra.</i>",
+    "r": "Ils pensèrent qu’il pleuvrait.",
+    "o": [
+     "Ils pensèrent qu’il pleuvra.",
+     "Ils pensèrent qu’il pleuvrait.",
+     "Ils pensèrent qu’il pleuvait."
+    ],
+    "x": "Futur dans le passé : <b>conditionnel</b>."
+   },
+   {
+    "n": "V18",
+    "q": "Réécris au passé (imparfait) : <i>Tu dis que tu partiras.</i>",
+    "r": "Tu disais que tu partirais.",
+    "o": [
+     "Tu disais que tu partiras.",
+     "Tu disais que tu partirais.",
+     "Tu disais que tu partais."
+    ],
+    "x": "Futur dans le passé : <b>conditionnel</b>."
+   }
+  ],
+  [
+   {
+    "n": "V18",
+    "q": "<i>Je voudrais un renseignement.</i> Le conditionnel exprime…",
+    "r": "une demande polie",
+    "o": [
+     "une hypothèse",
+     "une demande polie",
+     "un futur dans le passé"
+    ],
+    "x": "Valeurs du conditionnel : <b>hypothèse, politesse, futur dans le passé</b>, information incertaine."
+   },
+   {
+    "n": "V18",
+    "q": "<i>Si j’étais riche, je voyagerais.</i> Le conditionnel exprime…",
+    "r": "une hypothèse",
+    "o": [
+     "une hypothèse",
+     "une demande polie",
+     "un futur dans le passé"
+    ],
+    "x": "Valeurs du conditionnel : <b>hypothèse, politesse, futur dans le passé</b>, information incertaine."
+   },
+   {
+    "n": "V18",
+    "q": "<i>Il pensait qu’elle viendrait.</i> Le conditionnel exprime…",
+    "r": "un futur dans le passé",
+    "o": [
+     "une hypothèse",
+     "une demande polie",
+     "un futur dans le passé"
+    ],
+    "x": "Valeurs du conditionnel : <b>hypothèse, politesse, futur dans le passé</b>, information incertaine."
+   }
+  ],
+  [
+   {
+    "n": "G09",
+    "q": "Dans <i>Le livre que je lis est long.</i>, <i>que</i> est un pronom…",
+    "r": "relatif",
+    "o": [
+     "relatif",
+     "interrogatif",
+     "indéfini"
+    ],
+    "x": "<b>Relatif</b> : reprend un antécédent ; <b>interrogatif</b> : pose une question ; <b>indéfini</b> : désigne de façon vague."
+   },
+   {
+    "n": "G09",
+    "q": "Dans <i>Que veux-tu ?</i>, <i>que</i> est un pronom…",
+    "r": "interrogatif",
+    "o": [
+     "relatif",
+     "interrogatif",
+     "indéfini"
+    ],
+    "x": "<b>Relatif</b> : reprend un antécédent ; <b>interrogatif</b> : pose une question ; <b>indéfini</b> : désigne de façon vague."
+   },
+   {
+    "n": "G09",
+    "q": "Dans <i>Quelqu’un a appelé.</i>, <i>quelqu’un</i> est un pronom…",
+    "r": "indéfini",
+    "o": [
+     "relatif",
+     "interrogatif",
+     "indéfini"
+    ],
+    "x": "<b>Relatif</b> : reprend un antécédent ; <b>interrogatif</b> : pose une question ; <b>indéfini</b> : désigne de façon vague."
+   }
+  ],
+  [
+   {
+    "n": "G16",
+    "q": "Quelle phrase est bien écrite ?",
+    "r": "Les fleurs que tu m’as offertes sont fanées.",
+    "o": [
+     "Les fleurs que tu m’as offert sont fanées.",
+     "Les fleurs que tu m’as offertes sont fanées.",
+     "Les fleurs que tu m’as offertes sont fanée."
+    ],
+    "x": "COD <i>que</i> avant <i>avoir</i> : accord du participe ; l’attribut s’accorde avec le sujet."
+   },
+   {
+    "n": "G16",
+    "q": "Quelle phrase est bien écrite ?",
+    "r": "Les décisions qu’ils ont prises sont justes.",
+    "o": [
+     "Les décisions qu’ils ont pris sont justes.",
+     "Les décisions qu’ils ont prises sont justes.",
+     "Les décisions qu’ils ont prises sont juste."
+    ],
+    "x": "COD <i>que</i> avant <i>avoir</i> : accord du participe ; l’attribut s’accorde avec le sujet."
+   },
+   {
+    "n": "G16",
+    "q": "Quelle phrase est bien écrite ?",
+    "r": "La chanson qu’elle a chantée était belle.",
+    "o": [
+     "La chanson qu’elle a chanté était belle.",
+     "La chanson qu’elle a chantée était belle.",
+     "La chanson qu’elle a chantée était beau."
+    ],
+    "x": "COD <i>que</i> avant <i>avoir</i> : accord du participe ; l’attribut s’accorde avec le sujet."
+   }
+  ],
+  [
+   {
+    "n": "G10",
+    "q": "Quel groupe est bien accordé ?",
+    "r": "une bande d’enfants bruyants",
+    "o": [
+     "une bande d’enfants bruyante",
+     "une bande d’enfants bruyants"
+    ],
+    "x": "L’adjectif s’accorde avec le nom qu’il qualifie <b>selon le sens</b>."
+   },
+   {
+    "n": "G10",
+    "q": "Quel groupe est bien accordé ?",
+    "r": "un groupe de touristes perdus",
+    "o": [
+     "un groupe de touristes perdu",
+     "un groupe de touristes perdus"
+    ],
+    "x": "L’adjectif s’accorde avec le nom qu’il qualifie <b>selon le sens</b>."
+   },
+   {
+    "n": "G10",
+    "q": "Quel groupe est bien accordé ?",
+    "r": "une assiette de frites croustillantes",
+    "o": [
+     "une assiette de frites croustillante",
+     "une assiette de frites croustillantes"
+    ],
+    "x": "L’adjectif s’accorde avec le nom qu’il qualifie <b>selon le sens</b>."
+   }
+  ],
+  [
+   {
+    "n": "G05",
+    "q": "Dans <i>Marie Curie, savante polonaise, reçut deux prix Nobel.</i>, <i>savante polonaise</i> est…",
+    "r": "apposé au sujet",
+    "o": [
+     "apposé au sujet",
+     "complément du nom",
+     "attribut du sujet"
+    ],
+    "x": "Apposé : <b>détaché par des virgules</b> ; complément du nom : préposition ; attribut : après un verbe d’état."
+   },
+   {
+    "n": "G05",
+    "q": "Dans <i>La ville de Lyon est belle.</i>, <i>de Lyon</i> est…",
+    "r": "complément du nom",
+    "o": [
+     "apposé au sujet",
+     "complément du nom",
+     "attribut du sujet"
+    ],
+    "x": "Apposé : <b>détaché par des virgules</b> ; complément du nom : préposition ; attribut : après un verbe d’état."
+   },
+   {
+    "n": "G05",
+    "q": "Dans <i>Mon père est médecin.</i>, <i>médecin</i> est…",
+    "r": "attribut du sujet",
+    "o": [
+     "apposé au sujet",
+     "complément du nom",
+     "attribut du sujet"
+    ],
+    "x": "Apposé : <b>détaché par des virgules</b> ; complément du nom : préposition ; attribut : après un verbe d’état."
+   }
+  ],
+  [
+   {
+    "n": "G05",
+    "q": "Quelle phrase est bien accordée ?",
+    "r": "Épuisés par la course, les coureurs s’assirent.",
+    "o": [
+     "Épuisé par la course, les coureurs s’assirent.",
+     "Épuisés par la course, les coureurs s’assirent.",
+     "Épuisées par la course, les coureurs s’assirent."
+    ],
+    "x": "L’adjectif ou le participe apposé s’accorde avec le <b>nom qu’il caractérise</b>."
+   },
+   {
+    "n": "G05",
+    "q": "Quelle phrase est bien accordée ?",
+    "r": "Ravie de son cadeau, Inès sourit.",
+    "o": [
+     "Ravi de son cadeau, Inès sourit.",
+     "Ravie de son cadeau, Inès sourit.",
+     "Ravies de son cadeau, Inès sourit."
+    ],
+    "x": "L’adjectif ou le participe apposé s’accorde avec le <b>nom qu’il caractérise</b>."
+   },
+   {
+    "n": "G05",
+    "q": "Quelle phrase est bien accordée ?",
+    "r": "Perdus dans la forêt, les enfants pleuraient.",
+    "o": [
+     "Perdu dans la forêt, les enfants pleuraient.",
+     "Perdus dans la forêt, les enfants pleuraient.",
+     "Perdues dans la forêt, les enfants pleuraient."
+    ],
+    "x": "L’adjectif ou le participe apposé s’accorde avec le <b>nom qu’il caractérise</b>."
+   }
+  ],
+  [
+   {
+    "n": "H06",
+    "q": "<i>Je préfère ___ partir que rester.</i>",
+    "r": "plutôt",
+    "o": [
+     "plutôt",
+     "plus tôt"
+    ],
+    "x": "<b><i>plus tôt</i></b> ≠ <i>plus tard</i> ; <b><i>plutôt</i></b> = de préférence, assez."
+   },
+   {
+    "n": "H06",
+    "q": "<i>Viens une heure ___ demain.</i>",
+    "r": "plus tôt",
+    "o": [
+     "plutôt",
+     "plus tôt"
+    ],
+    "x": "<b><i>plus tôt</i></b> ≠ <i>plus tard</i> ; <b><i>plutôt</i></b> = de préférence, assez."
+   },
+   {
+    "n": "H06",
+    "q": "<i>Il est ___ timide.</i>",
+    "r": "plutôt",
+    "o": [
+     "plutôt",
+     "plus tôt"
+    ],
+    "x": "<b><i>plus tôt</i></b> ≠ <i>plus tard</i> ; <b><i>plutôt</i></b> = de préférence, assez."
+   }
+  ],
+  [
+   {
+    "n": "H11",
+    "q": "Quel mot est bien écrit ?",
+    "r": "psychologie",
+    "o": [
+     "psicologie",
+     "psychologi",
+     "psychologie"
+    ],
+    "x": "Mot d’origine grecque : <b><i>ps, rh, ch, ph, y</i></b>."
+   },
+   {
+    "n": "H11",
+    "q": "Quel mot est bien écrit ?",
+    "r": "rhinocéros",
+    "o": [
+     "rinocéros",
+     "rhinocérose",
+     "rhinocéros"
+    ],
+    "x": "Mot d’origine grecque : <b><i>ps, rh, ch, ph, y</i></b>."
+   },
+   {
+    "n": "H11",
+    "q": "Quel mot est bien écrit ?",
+    "r": "chlorophylle",
+    "o": [
+     "clorophylle",
+     "chlorofille",
+     "chlorophylle"
+    ],
+    "x": "Mot d’origine grecque : <b><i>ps, rh, ch, ph, y</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "H09",
+    "q": "Quel mot est bien écrit ?",
+    "r": "jeter",
+    "o": [
+     "jetter",
+     "jeter",
+     "jetté"
+    ],
+    "x": "Ces verbes doublent la consonne ou prennent un accent <b>seulement devant un <i>e</i> muet</b> (<i>j’appelle</i>, mais <i>nous appelons</i>)."
+   },
+   {
+    "n": "H09",
+    "q": "Quel mot est bien écrit ?",
+    "r": "nous appelons",
+    "o": [
+     "nous appellons",
+     "nous appelons",
+     "nous apelons"
+    ],
+    "x": "Ces verbes doublent la consonne ou prennent un accent <b>seulement devant un <i>e</i> muet</b> (<i>j’appelle</i>, mais <i>nous appelons</i>)."
+   },
+   {
+    "n": "H09",
+    "q": "Quel mot est bien écrit ?",
+    "r": "acheter",
+    "o": [
+     "achetter",
+     "acheter",
+     "aschetter"
+    ],
+    "x": "Ces verbes doublent la consonne ou prennent un accent <b>seulement devant un <i>e</i> muet</b> (<i>j’appelle</i>, mais <i>nous appelons</i>)."
+   }
+  ],
+  [
+   {
+    "n": "H09",
+    "q": "Avec les rectifications de 1990, comment écrit-on <i>32</i> en lettres ?",
+    "r": "trente-deux",
+    "o": [
+     "trente-deux",
+     "trente deux",
+     "trentedeux"
+    ],
+    "x": "1990 : <b>traits d’union</b> entre tous les éléments des nombres ; <i>cent</i> prend un <i>s</i> s’il est multiplié et termine le nombre."
+   },
+   {
+    "n": "H09",
+    "q": "Avec les rectifications de 1990, comment écrit-on <i>71</i> en lettres ?",
+    "r": "soixante-et-onze",
+    "o": [
+     "soixante-et-onze",
+     "soixante et-onze",
+     "soixanteetonze"
+    ],
+    "x": "1990 : <b>traits d’union</b> entre tous les éléments des nombres ; <i>cent</i> prend un <i>s</i> s’il est multiplié et termine le nombre."
+   },
+   {
+    "n": "H09",
+    "q": "Avec les rectifications de 1990, comment écrit-on <i>200</i> en lettres ?",
+    "r": "deux-cents",
+    "o": [
+     "deux-cents",
+     "deux cent",
+     "deux-cent"
+    ],
+    "x": "1990 : <b>traits d’union</b> entre tous les éléments des nombres ; <i>cent</i> prend un <i>s</i> s’il est multiplié et termine le nombre."
+   }
+  ],
+  [
+   {
+    "n": "L03",
+    "q": "Un <i>autodidacte</i> est une personne qui…",
+    "r": "s’est instruite seule",
+    "o": [
+     "s’est instruite seule",
+     "conduit une auto",
+     "dicte des textes"
+    ],
+    "x": "Racines grecques : <i>autos</i> (soi-même), <i>khronos</i> (temps), <i>pais, paidos</i> (enfant)."
+   },
+   {
+    "n": "L03",
+    "q": "Un <i>anachronisme</i> est…",
+    "r": "une erreur de date",
+    "o": [
+     "une erreur de date",
+     "une maladie",
+     "un instrument"
+    ],
+    "x": "Racines grecques : <i>autos</i> (soi-même), <i>khronos</i> (temps), <i>pais, paidos</i> (enfant)."
+   },
+   {
+    "n": "L03",
+    "q": "Un <i>pédiatre</i> soigne…",
+    "r": "les enfants",
+    "o": [
+     "les enfants",
+     "les pieds",
+     "les animaux"
+    ],
+    "x": "Racines grecques : <i>autos</i> (soi-même), <i>khronos</i> (temps), <i>pais, paidos</i> (enfant)."
+   }
+  ],
+  [
+   {
+    "n": "L03",
+    "q": "Quel mot contient la racine latine <i>video</i> (je vois) ?",
+    "r": "visible",
+    "o": [
+     "visible",
+     "vitesse",
+     "village"
+    ],
+    "x": "Les racines latines forment des <b>familles savantes</b>."
+   },
+   {
+    "n": "L03",
+    "q": "Quel mot contient la racine latine <i>scribere</i> (écrire) ?",
+    "r": "manuscrit",
+    "o": [
+     "manuscrit",
+     "escrime",
+     "scruter"
+    ],
+    "x": "Les racines latines forment des <b>familles savantes</b>."
+   },
+   {
+    "n": "L03",
+    "q": "Quel mot contient la racine latine <i>audire</i> (entendre) ?",
+    "r": "auditeur",
+    "o": [
+     "auditeur",
+     "audace",
+     "autruche"
+    ],
+    "x": "Les racines latines forment des <b>familles savantes</b>."
+   }
+  ],
+  [
+   {
+    "n": "L04",
+    "q": "Le mot <i>clavardage</i> (créé au Québec pour <i>chat</i>) est…",
+    "r": "un néologisme",
+    "o": [
+     "un néologisme",
+     "un emprunt",
+     "un mot ancien"
+    ],
+    "x": "Néologisme : <b>mot créé</b> ; emprunt : mot pris à une autre langue."
+   },
+   {
+    "n": "L04",
+    "q": "Le mot <i>baladodiffusion</i> (pour <i>podcast</i>) est…",
+    "r": "un néologisme",
+    "o": [
+     "un néologisme",
+     "un emprunt",
+     "un mot ancien"
+    ],
+    "x": "Néologisme : <b>mot créé</b> ; emprunt : mot pris à une autre langue."
+   },
+   {
+    "n": "L04",
+    "q": "Le mot <i>pizza</i> est…",
+    "r": "un emprunt",
+    "o": [
+     "un néologisme",
+     "un emprunt",
+     "un mot ancien"
+    ],
+    "x": "Néologisme : <b>mot créé</b> ; emprunt : mot pris à une autre langue."
+   }
+  ],
+  [
+   {
+    "n": "L07",
+    "q": "Dans quelle phrase <i>écraser</i> a-t-il un sens figuré ?",
+    "r": "Il a été écrasé par le chagrin.",
+    "o": [
+     "La voiture a écrasé la canette.",
+     "Il a été écrasé par le chagrin.",
+     "Il écrase des noix."
+    ],
+    "x": "Sens <b>figuré</b> : emploi imagé, abstrait."
+   },
+   {
+    "n": "L07",
+    "q": "Dans quelle phrase <i>germer</i> a-t-il un sens figuré ?",
+    "r": "Cette idée a germé dans son esprit.",
+    "o": [
+     "Les graines ont germé.",
+     "Cette idée a germé dans son esprit.",
+     "Le blé germe au printemps."
+    ],
+    "x": "Sens <b>figuré</b> : emploi imagé, abstrait."
+   },
+   {
+    "n": "L07",
+    "q": "Dans quelle phrase <i>dévorer</i> a-t-il un sens figuré ?",
+    "r": "Elle a dévoré ce roman.",
+    "o": [
+     "Le lion a dévoré la gazelle.",
+     "Elle a dévoré ce roman.",
+     "Les chenilles dévorent les feuilles."
+    ],
+    "x": "Sens <b>figuré</b> : emploi imagé, abstrait."
+   }
+  ],
+  [
+   {
+    "n": "L07",
+    "q": "Le mot <i>bouton</i> a plusieurs sens. Lequel convient dans <i>le bouton de la radio</i> ?",
+    "r": "un interrupteur",
+    "o": [
+     "un interrupteur",
+     "un petit bouton de peau",
+     "une fleur pas éclose"
+    ],
+    "x": "Mot <b>polysémique</b> : le contexte donne le sens."
+   },
+   {
+    "n": "L07",
+    "q": "Le mot <i>pièce</i> a plusieurs sens. Lequel convient dans <i>une pièce de Molière</i> ?",
+    "r": "une œuvre de théâtre",
+    "o": [
+     "une œuvre de théâtre",
+     "une pièce de monnaie",
+     "une salle"
+    ],
+    "x": "Mot <b>polysémique</b> : le contexte donne le sens."
+   },
+   {
+    "n": "L07",
+    "q": "Le mot <i>feuille</i> a plusieurs sens. Lequel convient dans <i>une feuille de papier</i> ?",
+    "r": "une page",
+    "o": [
+     "une page",
+     "une partie de plante",
+     "un journal"
+    ],
+    "x": "Mot <b>polysémique</b> : le contexte donne le sens."
+   }
+  ],
+  [
+   {
+    "n": "L11",
+    "q": "<i>Avoir un poil dans la main</i>, c’est…",
+    "r": "être paresseux",
+    "o": [
+     "être paresseux",
+     "être poilu",
+     "être adroit"
+    ],
+    "x": "Expression figée : sens <b>figuré</b>."
+   },
+   {
+    "n": "L11",
+    "q": "<i>Couper la poire en deux</i>, c’est…",
+    "r": "faire un compromis",
+    "o": [
+     "faire un compromis",
+     "partager un fruit",
+     "se disputer"
+    ],
+    "x": "Expression figée : sens <b>figuré</b>."
+   },
+   {
+    "n": "L11",
+    "q": "<i>Avoir les yeux plus gros que le ventre</i>, c’est…",
+    "r": "être trop gourmand ou trop ambitieux",
+    "o": [
+     "être trop gourmand ou trop ambitieux",
+     "avoir de grands yeux",
+     "avoir mal au ventre"
+    ],
+    "x": "Expression figée : sens <b>figuré</b>."
+   }
+  ],
+  [
+   {
+    "n": "L12",
+    "q": "Quel mot relève du niveau familier ?",
+    "r": "bagnole",
+    "o": [
+     "voiture",
+     "bagnole",
+     "automobile"
+    ],
+    "x": "Le niveau <b>familier</b> s’emploie entre proches, à l’oral."
+   },
+   {
+    "n": "L12",
+    "q": "Quel mot relève du niveau familier ?",
+    "r": "bouquin",
+    "o": [
+     "livre",
+     "bouquin",
+     "ouvrage"
+    ],
+    "x": "Le niveau <b>familier</b> s’emploie entre proches, à l’oral."
+   },
+   {
+    "n": "L12",
+    "q": "Quel mot relève du niveau familier ?",
+    "r": "gamin",
+    "o": [
+     "enfant",
+     "gamin",
+     "bambin"
+    ],
+    "x": "Le niveau <b>familier</b> s’emploie entre proches, à l’oral."
+   }
+  ],
+  [
+   {
+    "n": "L13",
+    "q": "En Belgique et en Suisse, <i>nonante</i> veut dire…",
+    "r": "quatre-vingt-dix",
+    "o": [
+     "quatre-vingt-dix",
+     "neuf cents",
+     "dix-neuf"
+    ],
+    "x": "Le français varie selon les <b>régions et les pays</b> (francophonie)."
+   },
+   {
+    "n": "L13",
+    "q": "En Belgique, <i>une drache</i> désigne…",
+    "r": "une grosse averse",
+    "o": [
+     "une grosse averse",
+     "un drap de lit",
+     "une dispute"
+    ],
+    "x": "Le français varie selon les <b>régions et les pays</b> (francophonie)."
+   },
+   {
+    "n": "L13",
+    "q": "En Afrique francophone, <i>une essencerie</i> est…",
+    "r": "une station-service",
+    "o": [
+     "une station-service",
+     "une parfumerie",
+     "une boulangerie"
+    ],
+    "x": "Le français varie selon les <b>régions et les pays</b> (francophonie)."
+   }
+  ],
+  [
+   {
+    "n": "L13",
+    "q": "Dans quelle situation emploie-t-on plutôt <i>Salut, ça roule ?</i> ?",
+    "r": "un message à un ami",
+    "o": [
+     "un message à un ami",
+     "une lettre officielle",
+     "une conversation au collège"
+    ],
+    "x": "Le <b>registre</b> dépend de la situation et du destinataire."
+   },
+   {
+    "n": "L13",
+    "q": "Dans quelle situation emploie-t-on plutôt <i>Je vous prie d’agréer l’expression de ma considération.</i> ?",
+    "r": "une lettre officielle",
+    "o": [
+     "un message à un ami",
+     "une lettre officielle",
+     "une conversation au collège"
+    ],
+    "x": "Le <b>registre</b> dépend de la situation et du destinataire."
+   },
+   {
+    "n": "L13",
+    "q": "Dans quelle situation emploie-t-on plutôt <i>Bonjour Madame, j’ai oublié mon carnet.</i> ?",
+    "r": "une conversation au collège",
+    "o": [
+     "un message à un ami",
+     "une lettre officielle",
+     "une conversation au collège"
+    ],
+    "x": "Le <b>registre</b> dépend de la situation et du destinataire."
+   }
+  ],
+  [
+   {
+    "n": "L14",
+    "q": "<i>Ce n’est pas désagréable.</i> (pour dire : c’est très agréable) Cette figure est…",
+    "r": "une litote",
+    "o": [
+     "une hyperbole",
+     "une litote",
+     "une métaphore"
+    ],
+    "x": "Litote : <b>dire moins pour suggérer plus</b> ; hyperbole : exagération ; métaphore : image sans outil."
+   },
+   {
+    "n": "L14",
+    "q": "<i>Ça fait mille ans que je t’attends !</i> Cette figure est…",
+    "r": "une hyperbole",
+    "o": [
+     "une hyperbole",
+     "une litote",
+     "une métaphore"
+    ],
+    "x": "Litote : <b>dire moins pour suggérer plus</b> ; hyperbole : exagération ; métaphore : image sans outil."
+   },
+   {
+    "n": "L14",
+    "q": "<i>Ce roc est une tour.</i> Cette figure est…",
+    "r": "une métaphore",
+    "o": [
+     "une hyperbole",
+     "une litote",
+     "une métaphore"
+    ],
+    "x": "Litote : <b>dire moins pour suggérer plus</b> ; hyperbole : exagération ; métaphore : image sans outil."
+   }
+  ],
+  [
+   {
+    "n": "L14",
+    "q": "<i>Une obscure clarté</i> (Corneille). Cette figure est…",
+    "r": "un oxymore",
+    "o": [
+     "une hyperbole",
+     "une litote",
+     "un oxymore"
+    ],
+    "x": "Oxymore : <b>deux mots contraires</b> dans un même groupe."
+   },
+   {
+    "n": "L14",
+    "q": "<i>Je meurs de soif.</i> Cette figure est…",
+    "r": "une hyperbole",
+    "o": [
+     "une hyperbole",
+     "une litote",
+     "un oxymore"
+    ],
+    "x": "Oxymore : <b>deux mots contraires</b> dans un même groupe."
+   },
+   {
+    "n": "L14",
+    "q": "<i>Je ne te hais pas.</i> (pour dire : je t’aime) Cette figure est…",
+    "r": "une litote",
+    "o": [
+     "une hyperbole",
+     "une litote",
+     "un oxymore"
+    ],
+    "x": "Oxymore : <b>deux mots contraires</b> dans un même groupe."
+   }
+  ],
+  [
+   {
+    "n": "P06",
+    "q": "Dans <i>Elle partit (enfin !) vers la gare.</i>, les parenthèses…",
+    "r": "isolent une précision qu’on peut supprimer",
+    "o": [
+     "isolent une précision qu’on peut supprimer",
+     "ouvrent un dialogue",
+     "annoncent une conséquence"
+    ],
+    "x": "Chaque signe de ponctuation a une <b>fonction</b> à identifier."
+   },
+   {
+    "n": "P06",
+    "q": "Dans <i>Il dit : « Je viens. »</i>, les deux-points…",
+    "r": "ouvrent un dialogue",
+    "o": [
+     "isolent une précision qu’on peut supprimer",
+     "ouvrent un dialogue",
+     "annoncent une conséquence"
+    ],
+    "x": "Chaque signe de ponctuation a une <b>fonction</b> à identifier."
+   },
+   {
+    "n": "P06",
+    "q": "Dans <i>Il a trop couru : il est épuisé.</i>, les deux-points…",
+    "r": "annoncent une conséquence",
+    "o": [
+     "isolent une précision qu’on peut supprimer",
+     "ouvrent un dialogue",
+     "annoncent une conséquence"
+    ],
+    "x": "Chaque signe de ponctuation a une <b>fonction</b> à identifier."
+   }
+  ],
+  [
+   {
+    "n": "P29",
+    "q": "<i>Cosette portait un seau trop lourd. La fillette tremblait.</i> <i>La fillette</i> reprend…",
+    "r": "Cosette",
+    "o": [
+     "Cosette",
+     "une autre fille",
+     "le seau"
+    ],
+    "x": "La <b>reprise nominale</b> désigne le même personnage et apporte une information."
+   },
+   {
+    "n": "P29",
+    "q": "<i>Harpagon cacha sa cassette. Le vieil avare tremblait pour son or.</i> <i>Le vieil avare</i> reprend…",
+    "r": "Harpagon",
+    "o": [
+     "Harpagon",
+     "un autre personnage",
+     "la cassette"
+    ],
+    "x": "La <b>reprise nominale</b> désigne le même personnage et apporte une information."
+   },
+   {
+    "n": "P29",
+    "q": "<i>Ulysse s’approcha du Cyclope. Le géant dormait.</i> <i>Le géant</i> reprend…",
+    "r": "le Cyclope",
+    "o": [
+     "Ulysse",
+     "le Cyclope",
+     "un autre géant"
+    ],
+    "x": "La <b>reprise nominale</b> désigne le même personnage et apporte une information."
+   }
+  ],
+  [
+   {
+    "n": "G08",
+    "q": "Dans <i>Ce livre est meilleur que celui de Paul.</i>, <i>celui</i> est un pronom…",
+    "r": "démonstratif",
+    "o": [
+     "démonstratif",
+     "possessif",
+     "relatif"
+    ],
+    "x": "<b>Démonstratif</b> : celui, celle… ; <b>possessif</b> : le mien… ; <b>relatif</b> : qui, que, dont…"
+   },
+   {
+    "n": "G08",
+    "q": "Dans <i>Ton vélo est neuf ; le mien est vieux.</i>, <i>le mien</i> est un pronom…",
+    "r": "possessif",
+    "o": [
+     "démonstratif",
+     "possessif",
+     "relatif"
+    ],
+    "x": "<b>Démonstratif</b> : celui, celle… ; <b>possessif</b> : le mien… ; <b>relatif</b> : qui, que, dont…"
+   },
+   {
+    "n": "G08",
+    "q": "Dans <i>L’ami à qui j’écris vit loin.</i>, <i>qui</i> est un pronom…",
+    "r": "relatif",
+    "o": [
+     "démonstratif",
+     "possessif",
+     "relatif"
+    ],
+    "x": "<b>Démonstratif</b> : celui, celle… ; <b>possessif</b> : le mien… ; <b>relatif</b> : qui, que, dont…"
+   }
+  ],
+  [
+   {
+    "n": "G08",
+    "q": "<i>Mes affaires sont rangées ; ___ trainent encore.</i>",
+    "r": "les tiennes",
+    "o": [
+     "les tiens",
+     "les tiennes",
+     "la tienne"
+    ],
+    "x": "Le pronom possessif prend le <b>genre et le nombre</b> du nom remplacé."
+   },
+   {
+    "n": "G08",
+    "q": "<i>Ma voiture est garée ; où est ___ ?</i>",
+    "r": "la vôtre",
+    "o": [
+     "le vôtre",
+     "la vôtre",
+     "les vôtres"
+    ],
+    "x": "Le pronom possessif prend le <b>genre et le nombre</b> du nom remplacé."
+   },
+   {
+    "n": "G08",
+    "q": "<i>Nos enfants jouent ; ___ dorment.</i>",
+    "r": "les leurs",
+    "o": [
+     "le leur",
+     "la leur",
+     "les leurs"
+    ],
+    "x": "Le pronom possessif prend le <b>genre et le nombre</b> du nom remplacé."
    }
   ]
  ]
