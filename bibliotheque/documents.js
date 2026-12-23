@@ -151,8 +151,8 @@ function monter(z){
     let h = "";
     M_PARTIES.forEach(([l, t, F]) => {
       const it = F.filter(f => col === undefined || M_PALIERS[f][col] || L.some(d => mFiche(d) === f)).map(f => {
-        const G = L.filter(d => mFiche(d) === f && !mEx(d)).concat(L.filter(d => mFiche(d) === f && mEx(d))), rep = n ? [M_ANNEE[n].l.filter(x => x[1] === f).map(x => x[0]).join(", "), M_PALIERS[f][col]].filter(Boolean).join(" · ") : "";
-        return '<li class="dpg-fi" data-fiche="' + f + '" tabindex="-1"><div class="dpg-fh"><span class="dpg-fn">' + f + '</span><h4>' + esc(M_FICHES[f]) + '</h4>' + (rep ? '<span class="dpg-fr">' + esc(rep) + '</span>' : "") + '</div>'
+        const G = L.filter(d => mFiche(d) === f && !mEx(d)).concat(L.filter(d => mFiche(d) === f && mEx(d)));
+        return '<li class="dpg-fi" data-fiche="' + f + '" tabindex="-1"><div class="dpg-fh"><span class="dpg-fn">' + f + '</span><h4>' + esc(M_FICHES[f]) + '</h4></div>'
           + (G.length ? '<ol class="dpg-fl">' + G.map((d, i) => { const S = G.filter(x => mEx(x) === mEx(d)); return ligne(d, f + "." + (i + 1), S.indexOf(d), S); }).join("") + '</ol>' : '<p class="dpg-av">Fiche à venir</p>') + '</li>';
       });
       if(it.length) h += '<section class="dpg-pa"><h3 class="dpg-rub">' + l + '. ' + esc(t) + '</h3><ol class="dpg-fs">' + it.join("") + '</ol></section>';
