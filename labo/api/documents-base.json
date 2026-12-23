@@ -168,6 +168,20 @@
    "fiche": 8
   },
   {
+   "id": "courriel",
+   "titre": "Écrire un courriel",
+   "desc": "Un mail se lit comme une lettre.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 8
+  },
+  {
    "id": "voix-haute",
    "titre": "Lire à voix haute",
    "desc": "Mets-toi à la place de ceux qui écoutent.",
