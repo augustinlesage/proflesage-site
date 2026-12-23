@@ -66463,6 +66463,194 @@ Object.assign(window.CARTES_FC, {
    "Futur antérieur : <i>aurai, auras, aura…</i> ; conditionnel passé : <b><i>aurais, aurait, aurions…</i></b> (avec un <i>-i-</i>)."
   ]
  ],
+ "ceint:conjugaison-4-verte": [
+  [
+   "<i>Elles sont ___ au cinéma. (aller)</i>",
+   "allées",
+   [
+    "allé",
+    "allées",
+    "allés"
+   ],
+   "Avec <i>être</i>, accord avec le sujet <i>elles</i>."
+  ],
+  [
+   "<i>Ils ont ___ la vaisselle. (faire)</i>",
+   "fait",
+   [
+    "fait",
+    "faits"
+   ],
+   "Avec <i>avoir</i>, pas de COD placé avant : pas d’accord."
+  ],
+  [
+   "<i>La robe qu’elle a ___ est jolie. (coudre)</i>",
+   "cousue",
+   [
+    "cousu",
+    "cousue",
+    "cousues"
+   ],
+   "Avec <i>avoir</i>, COD <i>qu’</i> (= la robe) placé avant : accord."
+  ],
+  [
+   "<i>Mes frères se sont ___ tôt. (lever)</i>",
+   "levés",
+   [
+    "levé",
+    "levés"
+   ],
+   "Verbe pronominal : <i>se</i> est COD placé avant, accord avec le sujet."
+  ],
+  [
+   "<i>Les clés, je les ai ___ . (retrouver)</i>",
+   "retrouvées",
+   [
+    "retrouvé",
+    "retrouvées"
+   ],
+   "<i>les</i> (= les clés), COD avant : accord féminin pluriel."
+  ],
+  [
+   "<i>Elle a ___ ses amies. (inviter)</i>",
+   "invité",
+   [
+    "invité",
+    "invitées"
+   ],
+   "COD placé après : pas d’accord."
+  ],
+  [
+   "<i>Les tartes sont ___ . (cuire)</i>",
+   "cuites",
+   [
+    "cuit",
+    "cuites"
+   ],
+   "Avec <i>être</i> : accord avec <i>les tartes</i>."
+  ],
+  [
+   "<i>Quelle chanson as-tu ___ ? (chanter)</i>",
+   "chantée",
+   [
+    "chanté",
+    "chantée"
+   ],
+   "COD <i>quelle chanson</i> placé avant : accord."
+  ],
+  [
+   "<i>Ma mère est ___ à midi. (revenir)</i>",
+   "revenue",
+   [
+    "revenu",
+    "revenue"
+   ],
+   "Avec <i>être</i> : accord au féminin."
+  ],
+  [
+   "<i>Ils ont ___ deux heures. (dormir)</i>",
+   "dormi",
+   [
+    "dormi",
+    "dormis"
+   ],
+   "<i>deux heures</i> est un complément de durée, pas un COD : pas d’accord."
+  ],
+  [
+   "<i>Les dessins que j’ai ___ sont affichés. (faire)</i>",
+   "faits",
+   [
+    "fait",
+    "faits"
+   ],
+   "COD <i>que</i> (= les dessins) avant : accord."
+  ],
+  [
+   "<i>Les filles se sont ___ . (disputer)</i>",
+   "disputées",
+   [
+    "disputé",
+    "disputées"
+   ],
+   "Verbe pronominal : accord avec le sujet."
+  ],
+  [
+   "<i>Mes devoirs ? Je les ai ___ . (finir)</i>",
+   "finis",
+   [
+    "fini",
+    "finis"
+   ],
+   "<i>les</i> (= mes devoirs), COD avant : accord masculin pluriel."
+  ],
+  [
+   "<i>Nous avons ___ nos parents. (appeler)</i>",
+   "appelé",
+   [
+    "appelé",
+    "appelés"
+   ],
+   "COD placé après : pas d’accord."
+  ],
+  [
+   "<i>Les voitures ont été ___ . (réparer)</i>",
+   "réparées",
+   [
+    "réparé",
+    "réparées"
+   ],
+   "Voix passive (<i>été</i>) : accord avec le sujet."
+  ],
+  [
+   "<i>Elle s’est ___ les mains. (laver)</i>",
+   "lavé",
+   [
+    "lavé",
+    "lavée"
+   ],
+   "Le COD <i>les mains</i> est placé après : pas d’accord."
+  ],
+  [
+   "Quelle phrase est bien accordée ?",
+   "Les livres que tu m’as prêtés sont passionnants.",
+   [
+    "Les livres que tu m’as prêté sont passionnants.",
+    "Les livres que tu m’as prêtées sont passionnants.",
+    "Les livres que tu m’as prêtés sont passionnants."
+   ],
+   "Avec <i>être</i> : accord avec le sujet ; avec <i>avoir</i> : accord avec le COD seulement s’il est placé <b>avant</b>."
+  ],
+  [
+   "Quelle phrase est bien accordée ?",
+   "Elles sont arrivées et ont mangé.",
+   [
+    "Elles sont arrivé et ont mangées.",
+    "Elles sont arrivées et ont mangé.",
+    "Elles sont arrivées et ont mangées."
+   ],
+   "Avec <i>être</i> : accord avec le sujet ; avec <i>avoir</i> : accord avec le COD seulement s’il est placé <b>avant</b>."
+  ],
+  [
+   "Quelle phrase est bien accordée ?",
+   "La lettre que j’ai écrite est longue.",
+   [
+    "La lettre que j’ai écrit est longue.",
+    "La lettre que j’ai écrite est longue.",
+    "La lettre que j’ai écrits est longue."
+   ],
+   "Avec <i>être</i> : accord avec le sujet ; avec <i>avoir</i> : accord avec le COD seulement s’il est placé <b>avant</b>."
+  ],
+  [
+   "Quelle phrase est bien accordée ?",
+   "Ils se sont promenés.",
+   [
+    "Ils se sont promené.",
+    "Ils se sont promenées.",
+    "Ils se sont promenés."
+   ],
+   "Avec <i>être</i> : accord avec le sujet ; avec <i>avoir</i> : accord avec le COD seulement s’il est placé <b>avant</b>."
+  ]
+ ],
  "ceint:conjugaison-5-blanche": [
   [
    "<i>Le loup ___ la porte d’un coup.</i> (pousser)",
@@ -80604,6 +80792,280 @@ Object.assign(window.CARTES_FC, {
    "On peut dire <b><i>avaient</i></b> : c’est le verbe <i>avoir</i>, <i>ont</i>."
   ]
  ],
+ "ceint:orthographe-3-blanche": [
+  [
+   "<i>Elles se sont ___ dans le miroir. (regarder)</i>",
+   "regardées",
+   [
+    "regardé",
+    "regardées"
+   ],
+   "<i>se</i> est COD (elles ont regardé <b>elles-mêmes</b>) : accord."
+  ],
+  [
+   "<i>Elles se sont ___ des cadeaux. (offrir)</i>",
+   "offert",
+   [
+    "offert",
+    "offertes"
+   ],
+   "<i>se</i> est COI (offrir <b>à</b> soi) ; le COD <i>des cadeaux</i> est après : pas d’accord."
+  ],
+  [
+   "<i>Ils se sont ___ . (téléphoner)</i>",
+   "téléphoné",
+   [
+    "téléphoné",
+    "téléphonés"
+   ],
+   "On téléphone <b>à</b> quelqu’un : <i>se</i> est COI, pas d’accord."
+  ],
+  [
+   "<i>Paul et moi nous sommes ___ au parc. (promener)</i>",
+   "promenés",
+   [
+    "promené",
+    "promenés"
+   ],
+   "<i>nous</i> est COD : accord au masculin pluriel."
+  ],
+  [
+   "<i>Elle s’est ___ le bras. (casser)</i>",
+   "cassé",
+   [
+    "cassé",
+    "cassée"
+   ],
+   "Le COD est <i>le bras</i>, placé après : pas d’accord."
+  ],
+  [
+   "<i>Ils se sont ___ . (sourire)</i>",
+   "souri",
+   [
+    "souri",
+    "souris"
+   ],
+   "On sourit <b>à</b> quelqu’un : <i>se</i> est COI, pas d’accord."
+  ],
+  [
+   "<i>Elles se sont ___ de lui. (moquer)</i>",
+   "moquées",
+   [
+    "moqué",
+    "moquées"
+   ],
+   "Verbe toujours pronominal (<i>se moquer</i>) : accord avec le sujet."
+  ],
+  [
+   "<i>Les lettres qu’ils se sont ___ sont belles. (écrire)</i>",
+   "écrites",
+   [
+    "écrit",
+    "écrites"
+   ],
+   "COD <i>qu’</i> (= les lettres) placé avant : accord."
+  ],
+  [
+   "<i>Elles se sont ___ du danger. (apercevoir)</i>",
+   "aperçues",
+   [
+    "aperçu",
+    "aperçues"
+   ],
+   "<i>s’apercevoir de</i> veut dire « remarquer » : on ne peut pas analyser <i>se</i>, l’accord se fait avec le sujet."
+  ],
+  [
+   "<i>Ils se sont ___ la main. (serrer)</i>",
+   "serré",
+   [
+    "serré",
+    "serrés"
+   ],
+   "Le COD <i>la main</i> est après : pas d’accord."
+  ],
+  [
+   "<i>Les deux amies se sont ___ . (parler)</i>",
+   "parlé",
+   [
+    "parlé",
+    "parlées"
+   ],
+   "On parle <b>à</b> quelqu’un : pas d’accord."
+  ],
+  [
+   "<i>Ma sœur s’est ___ tôt. (endormir)</i>",
+   "endormie",
+   [
+    "endormi",
+    "endormie"
+   ],
+   "Verbe pronominal : <i>se</i> est COD (endormir quelqu’un) : accord."
+  ],
+  [
+   "<i>Ils se sont ___ . (battre)</i>",
+   "battus",
+   [
+    "battu",
+    "battus"
+   ],
+   "<i>se</i> est COD (battre quelqu’un) : accord."
+  ],
+  [
+   "<i>Elles se sont ___ les cheveux. (couper)</i>",
+   "coupé",
+   [
+    "coupé",
+    "coupées"
+   ],
+   "Le COD <i>les cheveux</i> est après : pas d’accord."
+  ],
+  [
+   "<i>Les années se sont ___ . (succéder)</i>",
+   "succédé",
+   [
+    "succédé",
+    "succédées"
+   ],
+   "On succède <b>à</b> : <i>se</i> est COI, pas d’accord."
+  ],
+  [
+   "<i>Karim et moi nous sommes ___ de partir. (dépêcher)</i>",
+   "dépêchés",
+   [
+    "dépêché",
+    "dépêchés"
+   ],
+   "<i>se dépêcher</i> : accord avec le sujet."
+  ]
+ ],
+ "ceint:orthographe-3-jaune": [
+  [
+   "<i>La chanteuse que j’ai ___ chanter était émouvante. (entendre)</i>",
+   "entendue",
+   [
+    "entendu",
+    "entendue"
+   ],
+   "C’est la chanteuse qui chante : le COD <i>que</i> fait l’action de l’infinitif → accord. Méthode : le COD placé avant fait-il l’action de l’infinitif ?"
+  ],
+  [
+   "<i>La chanson que j’ai ___ chanter était belle. (entendre)</i>",
+   "entendu",
+   [
+    "entendu",
+    "entendue"
+   ],
+   "La chanson ne chante pas, elle <b>est chantée</b> : le COD est complément de l’infinitif → pas d’accord. Méthode : le COD placé avant fait-il l’action de l’infinitif ?"
+  ],
+  [
+   "<i>Les enfants que j’ai ___ jouer étaient joyeux. (regarder)</i>",
+   "regardés",
+   [
+    "regardé",
+    "regardés"
+   ],
+   "Ce sont les enfants qui jouent : accord avec le COD placé avant. Méthode : le COD placé avant fait-il l’action de l’infinitif ?"
+  ],
+  [
+   "<i>Les arbres qu’on a ___ abattre étaient malades. (voir)</i>",
+   "vu",
+   [
+    "vu",
+    "vus"
+   ],
+   "Les arbres n’abattent pas, ils <b>sont abattus</b> : pas d’accord. Méthode : le COD placé avant fait-il l’action de l’infinitif ?"
+  ],
+  [
+   "<i>Elle s’est ___ tomber. (laisser)</i>",
+   "laissé",
+   [
+    "laissé",
+    "laissée"
+   ],
+   "Avec les rectifications de 1990, <i>laissé</i> suivi d’un infinitif reste <b>invariable</b>, comme <i>fait</i>. Méthode : le COD placé avant fait-il l’action de l’infinitif ?"
+  ],
+  [
+   "<i>Les musiciens que nous avons ___ jouer étaient doués. (écouter)</i>",
+   "écoutés",
+   [
+    "écouté",
+    "écoutés"
+   ],
+   "Les musiciens jouent eux-mêmes : accord. Méthode : le COD placé avant fait-il l’action de l’infinitif ?"
+  ],
+  [
+   "<i>Les maisons que j’ai ___ construire sont grandes. (voir)</i>",
+   "vu",
+   [
+    "vu",
+    "vues"
+   ],
+   "Les maisons ne construisent pas : pas d’accord. Méthode : le COD placé avant fait-il l’action de l’infinitif ?"
+  ],
+  [
+   "<i>Elle s’est ___ couper les cheveux. (faire)</i>",
+   "fait",
+   [
+    "fait",
+    "faite"
+   ],
+   "<i>fait</i> suivi d’un infinitif est toujours <b>invariable</b>. Méthode : le COD placé avant fait-il l’action de l’infinitif ?"
+  ],
+  [
+   "<i>Les oiseaux que j’ai ___ chanter ce matin étaient nombreux. (entendre)</i>",
+   "entendus",
+   [
+    "entendu",
+    "entendus"
+   ],
+   "Ce sont les oiseaux qui chantent : accord. Méthode : le COD placé avant fait-il l’action de l’infinitif ?"
+  ],
+  [
+   "<i>Les pommes que j’ai ___ tomber étaient mures. (voir)</i>",
+   "vues",
+   [
+    "vu",
+    "vues"
+   ],
+   "Ce sont les pommes qui tombent : accord avec le COD placé avant. Méthode : le COD placé avant fait-il l’action de l’infinitif ?"
+  ],
+  [
+   "<i>Les lettres que j’ai ___ envoyer sont parties. (faire)</i>",
+   "fait",
+   [
+    "fait",
+    "faites"
+   ],
+   "<i>fait</i> + infinitif : <b>invariable</b>. Méthode : le COD placé avant fait-il l’action de l’infinitif ?"
+  ],
+  [
+   "<i>La pièce que nous avons ___ jouer était drôle. (voir)</i>",
+   "vu",
+   [
+    "vu",
+    "vue"
+   ],
+   "La pièce est jouée par d’autres : pas d’accord. Méthode : le COD placé avant fait-il l’action de l’infinitif ?"
+  ],
+  [
+   "<i>Les actrices que nous avons ___ jouer étaient drôles. (voir)</i>",
+   "vues",
+   [
+    "vu",
+    "vues"
+   ],
+   "Les actrices jouent : accord. Méthode : le COD placé avant fait-il l’action de l’infinitif ?"
+  ],
+  [
+   "<i>Ils se sont ___ surprendre par l’orage. (laisser)</i>",
+   "laissé",
+   [
+    "laissé",
+    "laissés"
+   ],
+   "<i>laissé</i> + infinitif : invariable (rectifications de 1990). Méthode : le COD placé avant fait-il l’action de l’infinitif ?"
+  ]
+ ],
  "ceint:orthographe-3-orange": [
   [
    "<i>Des enfants <u>souriants</u> nous accueillent.</i> Le mot souligné est…",
@@ -84977,6 +85439,198 @@ Object.assign(window.CARTES_FC, {
    "On accorde avec le sujet : on cherche <b>qui</b> il désigne (garçon, fille, plusieurs). Masculin + féminin → <b>masculin pluriel</b>."
   ]
  ],
+ "ceint:vocabulaire-3-jaune": [
+  [
+   "Les mots <i>hôtel</i> et <i>hôpital</i> viennent tous deux du latin <i>hospitalem</i>. Lequel est le mot savant ?",
+   "hôpital",
+   [
+    "hôpital",
+    "hôtel"
+   ],
+   "Dans un <b>doublet</b>, le mot <b>populaire</b> a évolué à l’oral pendant des siècles ; le mot <b>savant</b>, emprunté plus tard au latin écrit, lui ressemble davantage."
+  ],
+  [
+   "Les mots <i>frêle</i> et <i>fragile</i> viennent tous deux du latin <i>fragilem</i>. Lequel est le mot savant ?",
+   "fragile",
+   [
+    "fragile",
+    "frêle"
+   ],
+   "Dans un <b>doublet</b>, le mot <b>populaire</b> a évolué à l’oral pendant des siècles ; le mot <b>savant</b>, emprunté plus tard au latin écrit, lui ressemble davantage."
+  ],
+  [
+   "Les mots <i>poison</i> et <i>potion</i> viennent tous deux du latin <i>potionem</i>. Lequel est le mot savant ?",
+   "potion",
+   [
+    "poison",
+    "potion"
+   ],
+   "Dans un <b>doublet</b>, le mot <b>populaire</b> a évolué à l’oral pendant des siècles ; le mot <b>savant</b>, emprunté plus tard au latin écrit, lui ressemble davantage."
+  ],
+  [
+   "Les mots <i>écouter</i> et <i>ausculter</i> viennent tous deux du latin <i>auscultare</i>. Lequel est le mot savant ?",
+   "ausculter",
+   [
+    "ausculter",
+    "écouter"
+   ],
+   "Dans un <b>doublet</b>, le mot <b>populaire</b> a évolué à l’oral pendant des siècles ; le mot <b>savant</b>, emprunté plus tard au latin écrit, lui ressemble davantage."
+  ],
+  [
+   "Les mots <i>entier</i> et <i>intègre</i> viennent tous deux du latin <i>integrum</i>. Lequel est le mot savant ?",
+   "intègre",
+   [
+    "entier",
+    "intègre"
+   ],
+   "Dans un <b>doublet</b>, le mot <b>populaire</b> a évolué à l’oral pendant des siècles ; le mot <b>savant</b>, emprunté plus tard au latin écrit, lui ressemble davantage."
+  ],
+  [
+   "Les mots <i>livrer</i> et <i>libérer</i> viennent tous deux du latin <i>liberare</i>. Lequel est le mot savant ?",
+   "libérer",
+   [
+    "libérer",
+    "livrer"
+   ],
+   "Dans un <b>doublet</b>, le mot <b>populaire</b> a évolué à l’oral pendant des siècles ; le mot <b>savant</b>, emprunté plus tard au latin écrit, lui ressemble davantage."
+  ],
+  [
+   "Les mots <i>nager</i> et <i>naviguer</i> viennent tous deux du latin <i>navigare</i>. Lequel est le mot savant ?",
+   "naviguer",
+   [
+    "nager",
+    "naviguer"
+   ],
+   "Dans un <b>doublet</b>, le mot <b>populaire</b> a évolué à l’oral pendant des siècles ; le mot <b>savant</b>, emprunté plus tard au latin écrit, lui ressemble davantage."
+  ],
+  [
+   "Les mots <i>chose</i> et <i>cause</i> viennent tous deux du latin <i>causam</i>. Lequel est le mot savant ?",
+   "cause",
+   [
+    "cause",
+    "chose"
+   ],
+   "Dans un <b>doublet</b>, le mot <b>populaire</b> a évolué à l’oral pendant des siècles ; le mot <b>savant</b>, emprunté plus tard au latin écrit, lui ressemble davantage."
+  ],
+  [
+   "Les mots <i>sevrer</i> et <i>séparer</i> viennent tous deux du latin <i>separare</i>. Lequel est le mot savant ?",
+   "séparer",
+   [
+    "sevrer",
+    "séparer"
+   ],
+   "Dans un <b>doublet</b>, le mot <b>populaire</b> a évolué à l’oral pendant des siècles ; le mot <b>savant</b>, emprunté plus tard au latin écrit, lui ressemble davantage."
+  ],
+  [
+   "Les mots <i>forge</i> et <i>fabrique</i> viennent tous deux du latin <i>fabricam</i>. Lequel est le mot savant ?",
+   "fabrique",
+   [
+    "fabrique",
+    "forge"
+   ],
+   "Dans un <b>doublet</b>, le mot <b>populaire</b> a évolué à l’oral pendant des siècles ; le mot <b>savant</b>, emprunté plus tard au latin écrit, lui ressemble davantage."
+  ],
+  [
+   "Un doublet, c’est…",
+   "deux mots issus du même mot latin",
+   [
+    "deux mots issus du même mot latin",
+    "deux synonymes",
+    "deux mots qui riment"
+   ],
+   "Les doublets montrent les deux chemins du latin vers le français : l’<b>usage oral</b> (populaire) et l’<b>emprunt savant</b>."
+  ],
+  [
+   "Dans un doublet, le mot populaire…",
+   "a évolué à l’oral depuis le latin",
+   [
+    "a évolué à l’oral depuis le latin",
+    "a été copié sur le latin écrit",
+    "vient de l’anglais"
+   ],
+   "Les doublets montrent les deux chemins du latin vers le français : l’<b>usage oral</b> (populaire) et l’<b>emprunt savant</b>."
+  ],
+  [
+   "Quel est le doublet savant de <i>droit</i> (latin <i>directum</i>) ?",
+   "direct",
+   [
+    "direct",
+    "adroit",
+    "droite"
+   ],
+   "Les doublets montrent les deux chemins du latin vers le français : l’<b>usage oral</b> (populaire) et l’<b>emprunt savant</b>."
+  ],
+  [
+   "Quel est le doublet savant de <i>raide</i> (latin <i>rigidum</i>) ?",
+   "rigide",
+   [
+    "rigide",
+    "raidir",
+    "ride"
+   ],
+   "Les doublets montrent les deux chemins du latin vers le français : l’<b>usage oral</b> (populaire) et l’<b>emprunt savant</b>."
+  ],
+  [
+   "Quel est le doublet populaire de <i>légal</i> (latin <i>legalem</i>) ?",
+   "loyal",
+   [
+    "loyal",
+    "légalité",
+    "légende"
+   ],
+   "Les doublets montrent les deux chemins du latin vers le français : l’<b>usage oral</b> (populaire) et l’<b>emprunt savant</b>."
+  ],
+  [
+   "Quel est le doublet populaire de <i>mobile</i> (latin <i>mobilem</i>) ?",
+   "meuble",
+   [
+    "meuble",
+    "mobilier",
+    "moto"
+   ],
+   "Les doublets montrent les deux chemins du latin vers le français : l’<b>usage oral</b> (populaire) et l’<b>emprunt savant</b>."
+  ],
+  [
+   "Quel est le doublet populaire de <i>parabole</i> (latin <i>parabolam</i>) ?",
+   "parole",
+   [
+    "parole",
+    "parapluie",
+    "parler"
+   ],
+   "Les doublets montrent les deux chemins du latin vers le français : l’<b>usage oral</b> (populaire) et l’<b>emprunt savant</b>."
+  ],
+  [
+   "Quel est le doublet populaire de <i>examen</i> (latin <i>examen</i>) ?",
+   "essaim",
+   [
+    "essaim",
+    "examiner",
+    "exemple"
+   ],
+   "Les doublets montrent les deux chemins du latin vers le français : l’<b>usage oral</b> (populaire) et l’<b>emprunt savant</b>."
+  ],
+  [
+   "Quel est le doublet savant de <i>sureté</i> (latin <i>securitatem</i>) ?",
+   "sécurité",
+   [
+    "sécurité",
+    "surement",
+    "assurance"
+   ],
+   "Les doublets montrent les deux chemins du latin vers le français : l’<b>usage oral</b> (populaire) et l’<b>emprunt savant</b>."
+  ],
+  [
+   "Quel est le doublet savant de <i>loyal</i> ?",
+   "légal",
+   [
+    "légal",
+    "loi",
+    "royal"
+   ],
+   "Les doublets montrent les deux chemins du latin vers le français : l’<b>usage oral</b> (populaire) et l’<b>emprunt savant</b>."
+  ]
+ ],
  "ceint:vocabulaire-3-marron": [
   [
    "Un homme <i>pusillanime</i> est…",
@@ -88707,21 +89361,13 @@ Object.assign(window.CARTES_FC, {
   [
    "Dans quelle phrase <i>aiguille</i> désigne-t-il une partie de l’horloge ?",
    "L’aiguille indique midi.",
-   [
-    "Elle enfile son aiguille.",
-    "L’aiguille indique midi.",
-    "Les aiguilles du pin piquent."
-   ],
+   ["Elle enfile son aiguille.", "L’aiguille indique midi.", "Les aiguilles du pin piquent."],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
    "Dans quelle phrase <i>glace</i> désigne-t-il un dessert ?",
    "Il mange une glace au citron.",
-   [
-    "Il se regarde dans la glace.",
-    "Le lac est couvert de glace.",
-    "Il mange une glace au citron."
-   ],
+   ["Il se regarde dans la glace.", "Le lac est couvert de glace.", "Il mange une glace au citron."],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
