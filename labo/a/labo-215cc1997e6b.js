@@ -109419,6 +109419,8 @@ const LABO = (function () {
   .icl { width: 5.4mm; height: 5.4mm; color: ${T}; } .sig { white-space: nowrap; }
   .fg-t { font-weight: 700; color: ${T}; } i.ct .fg-t { font-weight: 500; }
   .trous .fg-t { display: inline-block; min-width: 17mm; border-bottom: .9pt solid #333; line-height: 1.15; } .trous .fg-t > span { visibility: hidden; letter-spacing: .3em; } .trous .fg-g small .fg-t { min-width: 14mm; }
+  /* pas de mot orphelin en fin de paragraphe ni de titre coupé maladroitement (Augustin, 23/12/2026 : « Evite ces mots orphelins, retiens-le ») */
+  p, li, td, th, .r, .vq { text-wrap: pretty; } h1, .h, .pill { text-wrap: balance; }
   @media print { body { background: #fff; } .barre { display: none; } .pages { margin: 0; } .pg { margin: 0; box-shadow: none; } }
   `;
   function imprimer(id) {
