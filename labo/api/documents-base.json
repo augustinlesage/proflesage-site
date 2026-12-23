@@ -15,6 +15,20 @@
    "fiche": 1
   },
   {
+   "id": "citer",
+   "titre": "Citer un texte",
+   "desc": "Une citation, c’est une preuve.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 1
+  },
+  {
    "id": "texte-litteraire",
    "titre": "Analyser un texte littéraire",
    "desc": "Une grande feuille à compléter, étape par étape.",
@@ -139,6 +153,19 @@
    "fiche": 7
   },
   {
+   "id": "reecriture",
+   "titre": "Réussir la réécriture",
+   "desc": "Change ce qu’on te demande, et rien d’autre.",
+   "niv": [
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 7
+  },
+  {
    "id": "erreurs-sous-la-main",
    "titre": "Mes erreurs sous la main",
    "desc": "Un tableau à remplir avec les erreurs que tu fais souvent, à garder près de toi.",
@@ -182,6 +209,20 @@
    "fiche": 8
   },
   {
+   "id": "paragraphe",
+   "titre": "Écrire un paragraphe argumenté",
+   "desc": "Donner son avis, c’est le prouver.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 8
+  },
+  {
    "id": "voix-haute",
    "titre": "Lire à voix haute",
    "desc": "Mets-toi à la place de ceux qui écoutent.",
@@ -210,10 +251,38 @@
    "fiche": 10
   },
   {
+   "id": "debat",
+   "titre": "Participer à un débat",
+   "desc": "Débattre, ce n’est pas se disputer.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 10
+  },
+  {
    "id": "m11",
    "titre": "Prendre des notes et réaliser un diaporama",
    "desc": "Noter, ce n’est pas tout recopier.",
    "niv": [
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 11
+  },
+  {
+   "id": "recherche",
+   "titre": "Chercher et vérifier une information",
+   "desc": "Tout ce qui est en ligne n’est pas vrai.",
+   "niv": [
+    "6",
     "5",
     "4",
     "3"
