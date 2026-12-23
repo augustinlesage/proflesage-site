@@ -10,7 +10,7 @@
 @font-face{font-family:"OpenDyslexic";font-style:normal;font-weight:400;font-display:swap;src:url("/polices/opendyslexic-400-db23d80dbc.woff") format("woff")}
 @font-face{font-family:"OpenDyslexic";font-style:normal;font-weight:700;font-display:swap;src:url("/polices/opendyslexic-700-a836157aac.woff") format("woff")}
 /* Mise en page : barre latérale (plan du site, une couleur par partie) + colonne de contenu ; le tableau de la classe en en-tête.
-   Couleurs « La classe de M. Lesage » (Canva) dans la mise en page sobre du Cahier de suivi.
+   Couleurs « La classe de M. Lesage » (Canva) dans la mise en page sobre du Cahier de suivi.
    Code couleur des parties = liserés des fiches (terracotta = langue, violet = méthode, sarcelle = connaissances). */
 :root{
   --paper:#fbf5ee; --card:#fffdf9; --side:#f4ebe0; --line:#eadfd1;
@@ -552,7 +552,7 @@ html.livret-mesure #impression{display:block;position:absolute;left:-10000px;top
   </div><div id="vue"></div></div></main>
 </div>
 
-<!-- Plan du site : copie exacte de « Plan du site.txt » (le fichier qu’Augustin retouche). -->
+<!-- Plan du site : copie exacte de « Plan du site.txt » (le fichier qu’Augustin retouche). -->
 <!-- Contenus des pages : contenus.html -->
 <!-- ===================== MA CLASSE › RÈGLES ===================== -->
 <template data-page="p-ma-classe-regles" data-onglet="Les 15 règles">
@@ -723,7 +723,7 @@ html.livret-mesure #impression{display:block;position:absolute;left:-10000px;top
 </template>
 
 <!-- ===================== MA CLASSE › RENTRÉE ===================== -->
-<!-- Reprise de la présentation Canva « PP | 6ᵉ | Réunion des parents ». Page projetée au tableau : data-diaporama = flèches du clavier et mode Présenter. -->
+<!-- Reprise de la présentation Canva « PP | 6ᵉ | Réunion des parents ». Page projetée au tableau : data-diaporama = flèches du clavier et mode Présenter. -->
 <template data-page="p-ma-classe-rentree" data-onglet="Sommaire" data-diaporama>
 <section class="tableau diapo-titre"><div class="date">Réunion des parents · 6ᵉ</div>
 <h1>Bienvenue au collège</h1>
@@ -1401,7 +1401,7 @@ function lirePlan(txt){
 }
 const {rubs:PLAN, bas:BAS} = lirePlan(document.getElementById("plan-txt").textContent);
 /* Connexion : la même que le Laboratoire (proflesage.fr/labo), partagée par le navigateur.
-   Élève : localStorage « labo.compte » ; enseignant : sessionStorage « labo.prof ». */
+   Élève : localStorage « labo.compte » ; enseignant : sessionStorage « labo.prof ». */
 const lireJ = k => { try{ return JSON.parse(localStorage.getItem(k)) || null; }catch(e){ return null; } };
 const ecrireJ = (k,v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
 let COMPTE = lireJ("labo.compte"), PROF = false;
@@ -1696,7 +1696,7 @@ const SemAB = (function(){
   const NB = " ";
   const pastille = c => '<span class="ab-lettre ab-'+c.toLowerCase()+'">'+c+'</span>';
 
-  // Petit module « Cette semaine »
+  // Petit module « Cette semaine »
   function module(){
     const s = aujourdhui(), x = +d(s), wd = d(s).getUTCDay();
     let titre, lt, detail;
@@ -1888,8 +1888,8 @@ if(!document.fullscreenEnabled){ bp.hidden = true; } else {
   document.addEventListener("fullscreenchange", majPlein); majPlein();
 }
 
-/* Bouton « Se connecter » : ouvre la fenêtre de connexion sur la page (connexion.js).
-   Élève connecté : même menu « Mon espace personnel » que dans le Laboratoire (Augustin, 10/12/2026) : pastille prénom + classe,
+/* Bouton « Se connecter » : ouvre la fenêtre de connexion sur la page (connexion.js).
+   Élève connecté : même menu « Mon espace personnel » que dans le Laboratoire (Augustin, 10/12/2026) : pastille prénom + classe,
    Mes bilans, Mes erreurs, Mes badges, Mon passeport, Mon comportement (pages du Laboratoire), état de la sauvegarde, déconnexion. */
 const ESPACE = [["bilans","Mes bilans"],["notes","Mes notes"],["historique","Mon historique"],["erreurs","Mes erreurs"],["badges","Mes badges"],["passeport","Mon passeport"],["comportement","Mon comportement"],["lectures","Mes lectures"]];
 /* nom de classe affiché « 6ᵉ 6 », « 5ᵉ LCA » : même règle que le Laboratoire (sync.js nomClasse) */

@@ -11,6 +11,7 @@
      return ['prof_mdp' => '…', 'code_connexion' => true];
    ===================================================================== */
 declare(strict_types=1);
+date_default_timezone_set('Europe/Paris'); /* dates « jj/mm/aaaa » des gammes et des écrits au jour de Paris, quel que soit le réglage du serveur (audit 23/12/2026) */
 mb_internal_encoding('UTF-8');
 
 const JOURS_JETON = 60;

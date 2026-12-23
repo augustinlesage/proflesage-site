@@ -1,4 +1,4 @@
-/* Critiques de la revue Lecture Jeune (Augustin, 23/12/2026) : cliquer sur le cartouche « Sélection de Lecture Jeune » ouvre la critique.
+/* Critiques de la revue Lecture Jeune (Augustin, 23/12/2026) : cliquer sur le cartouche « Sélection de Lecture Jeune » ouvre la critique.
    Sert à Lire au collège (lire/index.html) et aux Lectures de vacances (bibliotheque/vacances.js).
    Fichier écrit par site-classe/lecture-jeune/critiques.py (projet) : ne pas modifier les données ici.
    Revue sous droits : ici, un résumé écrit pour les élèves et une courte citation, jamais l'article.

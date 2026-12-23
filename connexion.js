@@ -1,9 +1,9 @@
-/* Fenêtre de connexion commune du site (Augustin, 22/12/2026 : « quand on clique sur Se connecter on arrive sur la fenêtre de login,
-   sans partir vers le laboratoire si on n'est pas déjà dans le laboratoire »).
+/* Fenêtre de connexion commune du site (Augustin, 22/12/2026 : « quand on clique sur Se connecter on arrive sur la fenêtre de login,
+   sans partir vers le laboratoire si on n'est pas déjà dans le laboratoire »).
    Même compte, même serveur et mêmes règles que l'écran d'arrivée du Laboratoire (sync.js) : élève (prénom + code secret) ou enseignant.
    Une fois connecté, la page où l'on est se recharge ; on ne change pas de page.
    Utilisation : window.CONNEXION.ouvrir(), ou un simple lien vers /labo/?retour=… (ouvert ici ; sans JavaScript, il mène au Laboratoire).
-   Dans le Laboratoire, sync.js l'ouvre à l'arrivée d'un visiteur non connecté, avec « Continuer sans me connecter ». */
+   Dans le Laboratoire, sync.js l'ouvre à l'arrivée d'un visiteur non connecté, avec « Continuer sans me connecter ». */
 (function(){
   "use strict";
   if(window.CONNEXION) return;

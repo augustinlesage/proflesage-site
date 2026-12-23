@@ -1,5 +1,5 @@
 /* Lectures de vacances (Augustin, 22/12/2026) : des conseils pour chaque niveau et chaque vacances, pour les trois profils de lecteurs.
-   Monté par la page d'accueil (index.html, preparerContenu) dans <div data-vacances> de la page « Lecture › Lectures de vacances ».
+   Monté par la page d'accueil (index.html, preparerContenu) dans <div data-vacances> de la page « Lecture › Lectures de vacances ».
    Les livres et les choix sont dans vacances.json, écrit par site-classe/vacances/gen_vacances.py (projet).
    Au départ : la classe de l'élève connecté et les vacances en cours ou les prochaines (ANNEE_AB, index.html). */
 (function(){

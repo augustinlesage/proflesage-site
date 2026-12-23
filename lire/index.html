@@ -277,9 +277,9 @@ function toggle(i){
   store.set('liste', liste); updateCount(); LAC.changer();
 }
 
-/* ---------- Ma liste dans le compte du Laboratoire (Augustin, 18/12/2026 : « dans Mes lectures de l'espace élève,
-   ajouter les livres retenus dans Ma liste ») : l'élève connecté au Laboratoire (même site, localStorage « labo.compte »)
-   retrouve sa liste dans Mes lectures et sur tous ses appareils (action biblio-liste). « lac-qui » = élève à qui appartient
+/* ---------- Ma liste dans le compte du Laboratoire (Augustin, 18/12/2026 : « dans Mes lectures de l'espace élève,
+   ajouter les livres retenus dans Ma liste ») : l'élève connecté au Laboratoire (même site, localStorage « labo.compte »)
+   retrouve sa liste dans Mes lectures et sur tous ses appareils (action biblio-liste). « lac-qui » = élève à qui appartient
    la liste de cet appareil : sur les ordinateurs de la classe, la liste d'un élève ne reste pas quand il n'est plus connecté,
    et ne passe jamais dans le compte d'un autre élève. Une liste faite sans compte rejoint le compte à la connexion. */
 const LAC = (() => {
@@ -370,7 +370,7 @@ function home(){
   </section>
   <h2>Six façons de chercher</h2>
   <div class="ways">
-    ${way('#c25','guide','Me laisser guider','Le guide te pose des questions, comme au jeu « Qui est-ce ? ».',true)}
+    ${way('#c25','guide','Me laisser guider','Le guide te pose des questions, comme au jeu « Qui est-ce ? ».',true)}
     ${way('#calcul','calc','Faire le calcul','Choisis tes réponses, additionne les points : le total donne ton chapitre.')}
     ${way('#c132','themes','Choisir un thème','Le sport, l’amitié, la peur, le collège, l’écologie…')}
     ${way('#c93','level','Lecture simple ou classique','Des livres faciles et rapides, ou les grands classiques.')}

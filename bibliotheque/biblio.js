@@ -1,14 +1,14 @@
-/* Bibliothèque de la classe (Augustin, 15/12/2026), d'après la maquette « bibliotheque-classe ».
-   Monté par la page d'accueil (index.html, preparerContenu) dans <div data-biblio> de la page « Lecture › Bibliothèque de la classe ».
-   - Visiteur et élève : catalogue (Grille ou Liste), cartouches « Emprunté » / « Perdu » calculés par le serveur.
-   - Élève connecté : rappel de ses retards + lien vers « Mes lectures » (espace personnel du Laboratoire).
+/* Bibliothèque de la classe (Augustin, 15/12/2026), d'après la maquette « bibliotheque-classe ».
+   Monté par la page d'accueil (index.html, preparerContenu) dans <div data-biblio> de la page « Lecture › Bibliothèque de la classe ».
+   - Visiteur et élève : catalogue (Grille ou Liste), cartouches « Emprunté » / « Perdu » calculés par le serveur.
+   - Élève connecté : rappel de ses retards + lien vers « Mes lectures » (espace personnel du Laboratoire).
    - Enseignant (mot de passe de l'espace professeur, sessionStorage labo.prof) : exemplaires, prêts, retours, états, jeux, ajout par ISBN.
-   - Mots-clés (18/12/2026) : filtre « Mot-clé » pour tous, colonne « Mots-clés » en liste ; l'enseignant les modifie titre par titre,
-     sur tous les titres affichés d'un coup, ou les renomme et les supprime partout (« Gérer les mots-clés »).
-   - Rangement (18/12/2026, « étagères par genre + une gommette par niveau de lecture ») : chaque titre a une étagère (genre, cote « R WOL »)
+   - Mots-clés (18/12/2026) : filtre « Mot-clé » pour tous, colonne « Mots-clés » en liste ; l'enseignant les modifie titre par titre,
+     sur tous les titres affichés d'un coup, ou les renomme et les supprime partout (« Gérer les mots-clés »).
+   - Rangement (18/12/2026, « étagères par genre + une gommette par niveau de lecture ») : chaque titre a une étagère (genre, cote « R WOL »)
      et un niveau ; filtres pour tous ; impression des étiquettes de dos, des pancartes, de la légende et du catalogue à cocher.
-     Le soir, Augustin : couleurs « trop discriminantes : le rouge va faire peur » → pictogrammes noirs sans couleur (plume, boussole, montagne),
-     et étiquettes « trop grosses pour des tranches de poche » → mini-étiquettes Avery 3666 (38 × 21,2 mm, 65 par feuille), collées dans la hauteur. */
+     Le soir, Augustin : couleurs « trop discriminantes : le rouge va faire peur » → pictogrammes noirs sans couleur (plume, boussole, montagne),
+     et étiquettes « trop grosses pour des tranches de poche » → mini-étiquettes Avery 3666 (38 × 21,2 mm, 65 par feuille), collées dans la hauteur. */
 /*
    Serveur : /labo/api (labo/api/biblio.php). Toutes les règles (unicité, dates, droits) y sont vérifiées. */
 (function(){
@@ -330,7 +330,7 @@ function monter(racine){
   }
   function etiquettesMots(b){
     const z = el("div", null, "bib-mots");
-    mots(b).forEach(m => { const x = bouton(m, () => filtrerMot(m), "bib-mot"); x.title = "Afficher les titres « " + m + " »"; z.append(x); });
+    mots(b).forEach(m => { const x = bouton(m, () => filtrerMot(m), "bib-mot"); x.title = "Afficher les titres « " + m + " »"; z.append(x); });
     return z;
   }
   function filtrerMot(m){ $("bib-mot").value = cleMot(m); $("bib-q").value = ""; limite = 30; afficher(); $("bib-mot").scrollIntoView({block: "nearest"}); }
@@ -627,7 +627,7 @@ function monter(racine){
       const r = el("tr"), h = el("th", m.nom); h.scope = "row";
       const act = el("td"), ligne = el("div", null, "bib-mots-act");
       const ren = bouton("Renommer", () => {
-        const i = entree("text", m.nom); i.maxLength = 40; i.setAttribute("aria-label", "Nouveau nom de « " + m.nom + " »");
+        const i = entree("text", m.nom); i.maxLength = 40; i.setAttribute("aria-label", "Nouveau nom de « " + m.nom + " »");
         const ok = bouton("Enregistrer", () => renommer(m.nom, i.value.trim()), "bib-b principal");
         i.addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); ok.click(); } });
         ligne.replaceChildren(i, ok, bouton("Annuler", remplirGestion, "bib-b")); i.focus(); i.select();

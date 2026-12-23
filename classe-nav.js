@@ -1,4 +1,4 @@
-/* Barre latérale de « La classe de M. Lesage », pour les pages du site hors accueil.
+/* Barre latérale de « La classe de M. Lesage », pour les pages du site hors accueil.
    Fichier construit par site-classe/build.py : ne pas modifier à la main. Usage : <script src="/classe-nav.js"></script> en fin de <body>. */
 (function(){
 if(window.__classeNav) return; window.__classeNav = 1;
@@ -114,7 +114,7 @@ function lirePlan(txt){
 }
 const {rubs:PLAN, bas:BAS} = lirePlan(document.getElementById("plan-txt").textContent);
 /* Connexion : la même que le Laboratoire (proflesage.fr/labo), partagée par le navigateur.
-   Élève : localStorage « labo.compte » ; enseignant : sessionStorage « labo.prof ». */
+   Élève : localStorage « labo.compte » ; enseignant : sessionStorage « labo.prof ». */
 const lireJ = k => { try{ return JSON.parse(localStorage.getItem(k)) || null; }catch(e){ return null; } };
 const ecrireJ = (k,v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
 let COMPTE = lireJ("labo.compte"), PROF = false;

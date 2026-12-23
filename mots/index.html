@@ -415,7 +415,7 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
   }
   function saveUi() { ss("mn-ui", ui); }
   /* Deux versions d'une même liste : la version élèves (lien terminé par #eleves, ou toute personne qui ne peut pas modifier la page)
-     n'a ni « Sélectionner », ni « Projeter », ni « Ajouter un mot ». L'enseignant voit tout. */
+     n'a ni « Sélectionner », ni « Projeter », ni « Ajouter un mot ». L'enseignant voit tout. */
   function vueEleve() { return !peutModifier || location.hash === "#eleves"; }
   function prof() { return peutModifier && !vueEleve(); }
   /* Boutons du haut : Dys, plein écran, jour / nuit (mêmes réglages que l'accueil du site) */
@@ -681,15 +681,15 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
           Object.assign(m, rec); delete m.aRelire;
         }
         modifie();
-        if (encore) { editer(null); toast("« " + mot + " » ajouté"); } else fermerFenetre();
+        if (encore) { editer(null); toast("« " + mot + " » ajouté"); } else fermerFenetre();
       });
     });
   }
 
   function confirmerSuppression(ids) {
     var noms = etat.mots.filter(function (m) { return ids.indexOf(m.id) >= 0; }).map(function (m) { return m.mot; });
-    ouvrirFenetre("<h2>Supprimer ?</h2><p style=\"margin:0\">" + (noms.length === 1 ? "Le mot « " + esc(noms[0]) + " » sera retiré de la liste." : noms.length + " mots seront retirés de la liste.") +
-      " Pour les garder de côté, utilisez plutôt « Masquer ».</p>" +
+    ouvrirFenetre("<h2>Supprimer ?</h2><p style=\"margin:0\">" + (noms.length === 1 ? "Le mot « " + esc(noms[0]) + " » sera retiré de la liste." : noms.length + " mots seront retirés de la liste.") +
+      " Pour les garder de côté, utilisez plutôt « Masquer ».</p>" +
       '<div class="actions"><button type="button" class="btn" id="cNon">Annuler</button><button type="button" class="btn plein" id="cOui">Supprimer</button></div>', function () {
         $("#cNon").addEventListener("click", fermerFenetre);
         $("#cOui").addEventListener("click", function () {
@@ -885,11 +885,11 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
     else if (a === "supprimer") confirmerSuppression(Array.from(sel));
   }
 
-  /* ---------- Sauvegarde dans le Laboratoire (Augustin, 10/12/2026 : « quand un élève est connecté et revoit les mots nouveaux,
-     sauvegarder son passage, son entrainement et ses données dans son tableau de bord ») ----------
-     Sur proflesage.fr, l'élève connecté au Laboratoire (même site : localStorage « labo.compte ») a dans son compte
+  /* ---------- Sauvegarde dans le Laboratoire (Augustin, 10/12/2026 : « quand un élève est connecté et revoit les mots nouveaux,
+     sauvegarder son passage, son entrainement et ses données dans son tableau de bord ») ----------
+     Sur proflesage.fr, l'élève connecté au Laboratoire (même site : localStorage « labo.compte ») a dans son compte
      etat.labo.mots = { vis: { 'AAAA-MM-JJ': passages }, m: { id du mot: { s: 'ok'|'ko', d, ts, mot, niv } }, r: [ révisions ] }
-     et une série « mots-nouveaux » dans etat.fc.res (comme un lot de flashcards : partie Entrainements de Mes bilans et du tableau de bord).
+     et une série « mots-nouveaux » dans etat.fc.res (comme un lot de flashcards : partie Entrainements de Mes bilans et du tableau de bord).
      Dans l'artefact Claude (window.claude) ou hors du site : rien ne change. */
   function niveauxDe(ids) {
     var n = {}; ids.forEach(function (i) { var m = etat.mots.find(function (x) { return x.id === i; }); if (m && m.niveau) n[m.niveau] = 1; });

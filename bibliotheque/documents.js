@@ -1,6 +1,6 @@
 /* Documents d'une page, ouverts classe par classe (Augustin, 22/12/2026). Première page : Méthode › Méthodes.
    Monté par la page d'accueil (index.html, preparerContenu) dans <div data-documents="CLÉ">, CLÉ = la vue de la page dans le plan (p-rubrique-page).
-   data-vide : page sans contenu propre (« En cours de construction » tant qu'il n'y a pas de document) ;
+   data-vide : page sans contenu propre (« En cours de construction » tant qu'il n'y a pas de document) ;
    data-suite : documents ajoutés sous le contenu d'une page (rien si la page n'a pas de document).
    - Visiteur : la liste, grisée. Élève (localStorage labo.compte) : les documents ouverts pour sa classe, à consulter ou à télécharger ; les autres grisés.
    - Enseignant (sessionStorage labo.prof) : pour chaque classe, Ouvert / Grisé / Caché ; ajouter, modifier, ranger, supprimer un document ou un lien ;
@@ -203,7 +203,7 @@ function monter(z){
   });
   charger();
 }
-/* ---------- espace « Gérer les pages » (enseignant) ----------
+/* ---------- espace « Gérer les pages » (enseignant) ----------
    rubs : le plan du site [{t, col, pages: [{vue, t, d, prof, contenu, enfant}]}] ; vue : la page ouverte, ou "" pour la liste */
 async function gestion(z, rubs, vue){
   const P = rubs.flatMap(r => r.pages), pg = P.find(p => p.vue === vue);
