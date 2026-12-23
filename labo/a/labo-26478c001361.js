@@ -25257,14 +25257,14 @@ window.SORTIE_VAR = {
    },
    {
     "n": "V05",
-    "q": "<i>Nous ___ très tôt.</i> (<i>partir</i>, passé simple)",
-    "r": "partîmes",
+    "q": "<i>Ils ___ très tôt.</i> (<i>partir</i>, passé simple)",
+    "r": "partirent",
     "o": [
-     "partîmes",
-     "partions",
-     "partons"
+     "partirent",
+     "partaient",
+     "partent"
     ],
-    "x": "Passé simple : <b><i>partîmes</i></b>. L’imparfait (<i>partions</i>) et le présent ne conviennent pas."
+    "x": "Passé simple : <b><i>partirent</i></b>. L’imparfait (<i>partaient</i>) et le présent ne conviennent pas."
    }
   ],
   [
@@ -25630,7 +25630,7 @@ window.SORTIE_VAR = {
    },
    {
     "n": "P29",
-    "q": "<i>Lina appelle Inès. Elle lui répond.</i> Le pronom <i>Elle</i> reprend…",
+    "q": "<i>Lina attend Inès. Elle est très en colère.</i> Le pronom <i>Elle</i> reprend…",
     "r": "Impossible de savoir",
     "o": [
      "Lina",
@@ -26608,23 +26608,23 @@ window.SORTIE_VAR = {
    },
    {
     "n": "G10",
-    "q": "Dans <i>des chiens noir et blancs</i>, quel mot est mal accordé ?",
-    "r": "noir",
+    "q": "Dans <i>des chiens maigre et sales</i>, quel mot est mal accordé ?",
+    "r": "maigre",
     "o": [
      "chiens",
-     "noir",
-     "blancs"
+     "maigre",
+     "sales"
     ],
     "x": "L’adjectif s’accorde en <b>genre et en nombre</b> avec le nom qu’il qualifie."
    },
    {
     "n": "G10",
-    "q": "Dans <i>une robe vert et jaune</i>, quel mot est mal accordé ?",
-    "r": "vert",
+    "q": "Dans <i>une robe long et légère</i>, quel mot est mal accordé ?",
+    "r": "long",
     "o": [
      "robe",
-     "vert",
-     "jaune"
+     "long",
+     "légère"
     ],
     "x": "L’adjectif s’accorde en <b>genre et en nombre</b> avec le nom qu’il qualifie."
    }
@@ -27148,12 +27148,12 @@ window.SORTIE_VAR = {
   [
    {
     "n": "L01",
-    "q": "Dans <i>défaire</i>, quel est le radical ?",
-    "r": "fai",
+    "q": "Dans <i>démonter</i>, quel est le radical ?",
+    "r": "mont",
     "o": [
      "dé",
-     "fai",
-     "re"
+     "mont",
+     "er"
     ],
     "x": "Le radical porte le <b>sens principal</b> ; préfixe avant, suffixe après."
    },
@@ -27170,12 +27170,12 @@ window.SORTIE_VAR = {
    },
    {
     "n": "L01",
-    "q": "Dans <i>impossible</i>, quel est le radical ?",
-    "r": "possible",
+    "q": "Dans <i>refermer</i>, quel est le radical ?",
+    "r": "ferm",
     "o": [
-     "im",
-     "possible",
-     "ible"
+     "re",
+     "er",
+     "ferm"
     ],
     "x": "Le radical porte le <b>sens principal</b> ; préfixe avant, suffixe après."
    }
@@ -27223,9 +27223,9 @@ window.SORTIE_VAR = {
     "o": [
      "cou",
      "coup",
-     "coût"
+     "cout"
     ],
-    "x": "<b><i>cou</i></b> : partie du corps ; <b><i>coup</i></b> : choc ; <b><i>coût</i></b> : prix."
+    "x": "<b><i>cou</i></b> : partie du corps ; <b><i>coup</i></b> : choc ; <b><i>cout</i></b> : prix."
    },
    {
     "n": "L06",
@@ -27234,9 +27234,9 @@ window.SORTIE_VAR = {
     "o": [
      "cou",
      "coup",
-     "coût"
+     "cout"
     ],
-    "x": "<b><i>cou</i></b> : partie du corps ; <b><i>coup</i></b> : choc ; <b><i>coût</i></b> : prix."
+    "x": "<b><i>cou</i></b> : partie du corps ; <b><i>coup</i></b> : choc ; <b><i>cout</i></b> : prix."
    },
    {
     "n": "L06",
@@ -27330,7 +27330,7 @@ window.SORTIE_VAR = {
      "football",
      "ballon"
     ],
-    "x": "Un hyponyme est un mot <b>plus précis</b> que le mot général : un <i>football</i> est un(e) <i>sport</i>."
+    "x": "Un hyponyme est un mot <b>plus précis</b> que le mot général : le <i>football</i> est un <i>sport</i>."
    },
    {
     "n": "L08",
@@ -27341,7 +27341,7 @@ window.SORTIE_VAR = {
      "maison",
      "bois"
     ],
-    "x": "Un hyponyme est un mot <b>plus précis</b> que le mot général : un <i>armoire</i> est un(e) <i>meuble</i>."
+    "x": "Un hyponyme est un mot <b>plus précis</b> que le mot général : une <i>armoire</i> est un <i>meuble</i>."
    },
    {
     "n": "L08",
@@ -27352,7 +27352,7 @@ window.SORTIE_VAR = {
      "tulipe",
      "bouquet"
     ],
-    "x": "Un hyponyme est un mot <b>plus précis</b> que le mot général : un <i>tulipe</i> est un(e) <i>fleur</i>."
+    "x": "Un hyponyme est un mot <b>plus précis</b> que le mot général : une <i>tulipe</i> est une <i>fleur</i>."
    }
   ],
   [
@@ -27538,7 +27538,7 @@ window.SORTIE_VAR = {
     "o": [
      "Elle",
      "L’animal aux longues oreilles",
-     "La lente"
+     "L’animal à la carapace"
     ],
     "x": "Une <b>reprise nominale</b> désigne le même personnage par un autre groupe nominal."
    },
