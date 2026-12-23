@@ -66959,6 +66959,206 @@ Object.assign(window.CARTES_FC, {
     "avions"
    ],
    "<b><i>si</i> + imparfait</b> → conditionnel : <i>nous aurions</i>."
+  ],
+  [
+   "<i>Si j’avais le temps, je ___ un livre. (lire)</i> (conditionnel présent)",
+   "lirais",
+   [
+    "lirais",
+    "lirai",
+    "lisais"
+   ],
+   "Conditionnel présent = radical du <b>futur</b> + terminaisons de l’<b>imparfait</b> (<i>-rais, -rait, -rions, -riez, -raient</i>). Avec <i>je</i> : <i>-rais</i> (conditionnel) ≠ <i>-rai</i> (futur)."
+  ],
+  [
+   "<i>Nous ___ volontiers avec vous. (venir)</i> (conditionnel présent)",
+   "viendrions",
+   [
+    "viendrions",
+    "viendrons",
+    "venions"
+   ],
+   "Conditionnel présent = radical du <b>futur</b> + terminaisons de l’<b>imparfait</b> (<i>-rais, -rait, -rions, -riez, -raient</i>). Avec <i>je</i> : <i>-rais</i> (conditionnel) ≠ <i>-rai</i> (futur)."
+  ],
+  [
+   "<i>Tu ___ m’aider, s’il te plait ? (pouvoir)</i> (conditionnel présent)",
+   "pourrais",
+   [
+    "pourrais",
+    "pourras",
+    "pouvais"
+   ],
+   "Conditionnel présent = radical du <b>futur</b> + terminaisons de l’<b>imparfait</b> (<i>-rais, -rait, -rions, -riez, -raient</i>). Avec <i>je</i> : <i>-rais</i> (conditionnel) ≠ <i>-rai</i> (futur)."
+  ],
+  [
+   "<i>Si elle gagnait, elle ___ un voyage. (faire)</i> (conditionnel présent)",
+   "ferait",
+   [
+    "ferait",
+    "fera",
+    "faisait"
+   ],
+   "Conditionnel présent = radical du <b>futur</b> + terminaisons de l’<b>imparfait</b> (<i>-rais, -rait, -rions, -riez, -raient</i>). Avec <i>je</i> : <i>-rais</i> (conditionnel) ≠ <i>-rai</i> (futur)."
+  ],
+  [
+   "<i>Vous ___ de l’eau ? (vouloir)</i> (conditionnel présent)",
+   "voudriez",
+   [
+    "voudriez",
+    "voudrez",
+    "vouliez"
+   ],
+   "Conditionnel présent = radical du <b>futur</b> + terminaisons de l’<b>imparfait</b> (<i>-rais, -rait, -rions, -riez, -raient</i>). Avec <i>je</i> : <i>-rais</i> (conditionnel) ≠ <i>-rai</i> (futur)."
+  ],
+  [
+   "<i>À sa place, Karim ___ prudent. (être)</i> (conditionnel présent)",
+   "serait",
+   [
+    "serait",
+    "sera",
+    "était"
+   ],
+   "Conditionnel présent = radical du <b>futur</b> + terminaisons de l’<b>imparfait</b> (<i>-rais, -rait, -rions, -riez, -raient</i>). Avec <i>je</i> : <i>-rais</i> (conditionnel) ≠ <i>-rai</i> (futur)."
+  ],
+  [
+   "<i>Ils ___ plus vite à vélo. (aller)</i> (conditionnel présent)",
+   "iraient",
+   [
+    "iraient",
+    "iront",
+    "allaient"
+   ],
+   "Conditionnel présent = radical du <b>futur</b> + terminaisons de l’<b>imparfait</b> (<i>-rais, -rait, -rions, -riez, -raient</i>). Avec <i>je</i> : <i>-rais</i> (conditionnel) ≠ <i>-rai</i> (futur)."
+  ],
+  [
+   "<i>Si tu courais, tu ___ le bus. (avoir)</i> (conditionnel présent)",
+   "aurais",
+   [
+    "aurais",
+    "auras",
+    "avais"
+   ],
+   "Conditionnel présent = radical du <b>futur</b> + terminaisons de l’<b>imparfait</b> (<i>-rais, -rait, -rions, -riez, -raient</i>). Avec <i>je</i> : <i>-rais</i> (conditionnel) ≠ <i>-rai</i> (futur)."
+  ],
+  [
+   "<i>On ___ que le temps s’arrête. (dire)</i> (conditionnel présent)",
+   "dirait",
+   [
+    "dirait",
+    "dira",
+    "disait"
+   ],
+   "Conditionnel présent = radical du <b>futur</b> + terminaisons de l’<b>imparfait</b> (<i>-rais, -rait, -rions, -riez, -raient</i>). Avec <i>je</i> : <i>-rais</i> (conditionnel) ≠ <i>-rai</i> (futur)."
+  ],
+  [
+   "<i>Je ___ bien une glace. (manger)</i> (conditionnel présent)",
+   "mangerais",
+   [
+    "mangerais",
+    "mangerai",
+    "mangeais"
+   ],
+   "Conditionnel présent = radical du <b>futur</b> + terminaisons de l’<b>imparfait</b> (<i>-rais, -rait, -rions, -riez, -raient</i>). Avec <i>je</i> : <i>-rais</i> (conditionnel) ≠ <i>-rai</i> (futur)."
+  ],
+  [
+   "<i>S’il pleuvait, nous ___ à la maison. (rester)</i> (conditionnel présent)",
+   "resterions",
+   [
+    "resterions",
+    "resterons",
+    "restions"
+   ],
+   "Conditionnel présent = radical du <b>futur</b> + terminaisons de l’<b>imparfait</b> (<i>-rais, -rait, -rions, -riez, -raient</i>). Avec <i>je</i> : <i>-rais</i> (conditionnel) ≠ <i>-rai</i> (futur)."
+  ],
+  [
+   "<i>Il ___ qu’elle vienne. (falloir)</i> (conditionnel présent)",
+   "faudrait",
+   [
+    "faudrait",
+    "faudra",
+    "fallait"
+   ],
+   "Conditionnel présent = radical du <b>futur</b> + terminaisons de l’<b>imparfait</b> (<i>-rais, -rait, -rions, -riez, -raient</i>). Avec <i>je</i> : <i>-rais</i> (conditionnel) ≠ <i>-rai</i> (futur)."
+  ],
+  [
+   "<i>Vous ___ la réponse si vous aviez lu. (savoir)</i> (conditionnel présent)",
+   "sauriez",
+   [
+    "sauriez",
+    "saurez",
+    "saviez"
+   ],
+   "Conditionnel présent = radical du <b>futur</b> + terminaisons de l’<b>imparfait</b> (<i>-rais, -rait, -rions, -riez, -raient</i>). Avec <i>je</i> : <i>-rais</i> (conditionnel) ≠ <i>-rai</i> (futur)."
+  ],
+  [
+   "<i>Elles ___ ce film. (aimer)</i> (conditionnel présent)",
+   "aimeraient",
+   [
+    "aimeraient",
+    "aimeront",
+    "aimaient"
+   ],
+   "Conditionnel présent = radical du <b>futur</b> + terminaisons de l’<b>imparfait</b> (<i>-rais, -rait, -rions, -riez, -raient</i>). Avec <i>je</i> : <i>-rais</i> (conditionnel) ≠ <i>-rai</i> (futur)."
+  ],
+  [
+   "<i>Je voudrais un renseignement.</i> Le conditionnel exprime…",
+   "la politesse",
+   [
+    "la politesse",
+    "un fait certain",
+    "un ordre"
+   ],
+   "Le conditionnel exprime ce qui n’est <b>pas certain</b> : hypothèse, souhait, conseil, politesse, information non vérifiée."
+  ],
+  [
+   "<i>Si j’étais un oiseau, je volerais.</i> Le conditionnel exprime…",
+   "une hypothèse",
+   [
+    "un fait certain",
+    "un ordre",
+    "une hypothèse"
+   ],
+   "Le conditionnel exprime ce qui n’est <b>pas certain</b> : hypothèse, souhait, conseil, politesse, information non vérifiée."
+  ],
+  [
+   "<i>Le suspect serait en fuite.</i> Le conditionnel exprime…",
+   "une information non vérifiée",
+   [
+    "un fait certain",
+    "un ordre",
+    "une information non vérifiée"
+   ],
+   "Le conditionnel exprime ce qui n’est <b>pas certain</b> : hypothèse, souhait, conseil, politesse, information non vérifiée."
+  ],
+  [
+   "<i>Tu devrais te reposer.</i> Le conditionnel exprime…",
+   "un conseil",
+   [
+    "un conseil",
+    "un fait certain",
+    "un ordre"
+   ],
+   "Le conditionnel exprime ce qui n’est <b>pas certain</b> : hypothèse, souhait, conseil, politesse, information non vérifiée."
+  ],
+  [
+   "<i>J’aimerais tant partir !</i> Le conditionnel exprime…",
+   "un souhait",
+   [
+    "un fait certain",
+    "un ordre",
+    "un souhait"
+   ],
+   "Le conditionnel exprime ce qui n’est <b>pas certain</b> : hypothèse, souhait, conseil, politesse, information non vérifiée."
+  ],
+  [
+   "<i>Pourriez-vous fermer la porte ?</i> Le conditionnel exprime…",
+   "la politesse",
+   [
+    "la politesse",
+    "un fait certain",
+    "un ordre"
+   ],
+   "Le conditionnel exprime ce qui n’est <b>pas certain</b> : hypothèse, souhait, conseil, politesse, information non vérifiée."
   ]
  ],
  "ceint:conjugaison-5-jaune": [
@@ -68696,6 +68896,206 @@ Object.assign(window.CARTES_FC, {
     "le but"
    ],
    "<b><i>donc</i></b> introduit le résultat."
+  ],
+  [
+   "Dans <i>Il est resté au lit parce qu’il avait de la fièvre.</i>, la subordonnée <i>parce qu’il avait de la fièvre</i> exprime…",
+   "la cause",
+   [
+    "la cause",
+    "la conséquence",
+    "le but"
+   ],
+   "<b>Cause</b> : <i>parce que, puisque, comme, étant donné que</i> (indicatif) ; <b>conséquence</b> : <i>si… que, tellement… que, si bien que</i> (indicatif) ; <b>but</b> : <i>pour que, afin que, de peur que</i>, <i>de sorte que</i> + subjonctif."
+  ],
+  [
+   "Dans <i>Elle parle lentement afin que tous la comprennent.</i>, la subordonnée <i>afin que tous la comprennent</i> exprime…",
+   "le but",
+   [
+    "la cause",
+    "la conséquence",
+    "le but"
+   ],
+   "<b>Cause</b> : <i>parce que, puisque, comme, étant donné que</i> (indicatif) ; <b>conséquence</b> : <i>si… que, tellement… que, si bien que</i> (indicatif) ; <b>but</b> : <i>pour que, afin que, de peur que</i>, <i>de sorte que</i> + subjonctif."
+  ],
+  [
+   "Dans <i>Il a tellement mangé qu’il a mal au ventre.</i>, la subordonnée <i>qu’il a mal au ventre</i> exprime…",
+   "la conséquence",
+   [
+    "la cause",
+    "la conséquence",
+    "le but"
+   ],
+   "<b>Cause</b> : <i>parce que, puisque, comme, étant donné que</i> (indicatif) ; <b>conséquence</b> : <i>si… que, tellement… que, si bien que</i> (indicatif) ; <b>but</b> : <i>pour que, afin que, de peur que</i>, <i>de sorte que</i> + subjonctif."
+  ],
+  [
+   "Dans <i>Puisque tu es là, aide-moi.</i>, la subordonnée <i>Puisque tu es là</i> exprime…",
+   "la cause",
+   [
+    "la cause",
+    "la conséquence",
+    "le but"
+   ],
+   "<b>Cause</b> : <i>parce que, puisque, comme, étant donné que</i> (indicatif) ; <b>conséquence</b> : <i>si… que, tellement… que, si bien que</i> (indicatif) ; <b>but</b> : <i>pour que, afin que, de peur que</i>, <i>de sorte que</i> + subjonctif."
+  ],
+  [
+   "Dans <i>Je me cache de peur qu’on me voie.</i>, la subordonnée <i>de peur qu’on me voie</i> exprime…",
+   "le but",
+   [
+    "la cause",
+    "la conséquence",
+    "le but"
+   ],
+   "<b>Cause</b> : <i>parce que, puisque, comme, étant donné que</i> (indicatif) ; <b>conséquence</b> : <i>si… que, tellement… que, si bien que</i> (indicatif) ; <b>but</b> : <i>pour que, afin que, de peur que</i>, <i>de sorte que</i> + subjonctif."
+  ],
+  [
+   "Dans <i>Il pleuvait si fort que la route fut inondée.</i>, la subordonnée <i>que la route fut inondée</i> exprime…",
+   "la conséquence",
+   [
+    "la cause",
+    "la conséquence",
+    "le but"
+   ],
+   "<b>Cause</b> : <i>parce que, puisque, comme, étant donné que</i> (indicatif) ; <b>conséquence</b> : <i>si… que, tellement… que, si bien que</i> (indicatif) ; <b>but</b> : <i>pour que, afin que, de peur que</i>, <i>de sorte que</i> + subjonctif."
+  ],
+  [
+   "Dans <i>Étant donné qu’il neige, l’école ferme.</i>, la subordonnée <i>Étant donné qu’il neige</i> exprime…",
+   "la cause",
+   [
+    "la cause",
+    "la conséquence",
+    "le but"
+   ],
+   "<b>Cause</b> : <i>parce que, puisque, comme, étant donné que</i> (indicatif) ; <b>conséquence</b> : <i>si… que, tellement… que, si bien que</i> (indicatif) ; <b>but</b> : <i>pour que, afin que, de peur que</i>, <i>de sorte que</i> + subjonctif."
+  ],
+  [
+   "Dans <i>Approche-toi pour que je te voie mieux.</i>, la subordonnée <i>pour que je te voie mieux</i> exprime…",
+   "le but",
+   [
+    "la cause",
+    "la conséquence",
+    "le but"
+   ],
+   "<b>Cause</b> : <i>parce que, puisque, comme, étant donné que</i> (indicatif) ; <b>conséquence</b> : <i>si… que, tellement… que, si bien que</i> (indicatif) ; <b>but</b> : <i>pour que, afin que, de peur que</i>, <i>de sorte que</i> + subjonctif."
+  ],
+  [
+   "Dans <i>Il est si timide qu’il rougit sans cesse.</i>, la subordonnée <i>qu’il rougit sans cesse</i> exprime…",
+   "la conséquence",
+   [
+    "la cause",
+    "la conséquence",
+    "le but"
+   ],
+   "<b>Cause</b> : <i>parce que, puisque, comme, étant donné que</i> (indicatif) ; <b>conséquence</b> : <i>si… que, tellement… que, si bien que</i> (indicatif) ; <b>but</b> : <i>pour que, afin que, de peur que</i>, <i>de sorte que</i> + subjonctif."
+  ],
+  [
+   "Dans <i>Sous prétexte qu’il était fatigué, il n’a rien fait.</i>, la subordonnée <i>Sous prétexte qu’il était fatigué</i> exprime…",
+   "la cause",
+   [
+    "la cause",
+    "la conséquence",
+    "le but"
+   ],
+   "<b>Cause</b> : <i>parce que, puisque, comme, étant donné que</i> (indicatif) ; <b>conséquence</b> : <i>si… que, tellement… que, si bien que</i> (indicatif) ; <b>but</b> : <i>pour que, afin que, de peur que</i>, <i>de sorte que</i> + subjonctif."
+  ],
+  [
+   "Dans <i>Il a travaillé de sorte que tout soit prêt.</i>, la subordonnée <i>de sorte que tout soit prêt</i> exprime…",
+   "le but",
+   [
+    "la cause",
+    "la conséquence",
+    "le but"
+   ],
+   "<b>Cause</b> : <i>parce que, puisque, comme, étant donné que</i> (indicatif) ; <b>conséquence</b> : <i>si… que, tellement… que, si bien que</i> (indicatif) ; <b>but</b> : <i>pour que, afin que, de peur que</i>, <i>de sorte que</i> + subjonctif."
+  ],
+  [
+   "Dans <i>Elle a couru, si bien qu’elle est arrivée à l’heure.</i>, la subordonnée <i>si bien qu’elle est arrivée à l’heure</i> exprime…",
+   "la conséquence",
+   [
+    "la cause",
+    "la conséquence",
+    "le but"
+   ],
+   "<b>Cause</b> : <i>parce que, puisque, comme, étant donné que</i> (indicatif) ; <b>conséquence</b> : <i>si… que, tellement… que, si bien que</i> (indicatif) ; <b>but</b> : <i>pour que, afin que, de peur que</i>, <i>de sorte que</i> + subjonctif."
+  ],
+  [
+   "<i>Il se dépêche pour que nous ne ___ pas le train. (rater)</i>",
+   "rations",
+   [
+    "ratons",
+    "rations",
+    "raterons"
+   ],
+   "Le <b>but</b> se construit avec le <b>subjonctif</b> ; la cause et la conséquence avec l’<b>indicatif</b>."
+  ],
+  [
+   "<i>Il est si drôle que tout le monde ___ . (rire)</i>",
+   "rit",
+   [
+    "rit",
+    "rie",
+    "riant"
+   ],
+   "Le <b>but</b> se construit avec le <b>subjonctif</b> ; la cause et la conséquence avec l’<b>indicatif</b>."
+  ],
+  [
+   "<i>Je te le dis afin que tu le ___ . (savoir)</i>",
+   "saches",
+   [
+    "sais",
+    "saches",
+    "sauras"
+   ],
+   "Le <b>but</b> se construit avec le <b>subjonctif</b> ; la cause et la conséquence avec l’<b>indicatif</b>."
+  ],
+  [
+   "<i>Comme il ___ tard, nous rentrâmes. (être)</i>",
+   "était",
+   [
+    "était",
+    "soit",
+    "sera"
+   ],
+   "Le <b>but</b> se construit avec le <b>subjonctif</b> ; la cause et la conséquence avec l’<b>indicatif</b>."
+  ],
+  [
+   "Quelle phrase exprime correctement le lien logique ?",
+   "Il est content parce qu’il a réussi.",
+   [
+    "Il est content afin qu’il a réussi.",
+    "Il est content parce qu’il a réussi.",
+    "Il est content pour qu’il réussisse."
+   ],
+   "On choisit le <b>subordonnant</b> qui correspond au sens : cause, conséquence ou but."
+  ],
+  [
+   "Quelle phrase exprime correctement le lien logique ?",
+   "Parle plus fort pour qu’on t’entende.",
+   [
+    "Parle plus fort parce qu’on t’entend.",
+    "Parle plus fort pour qu’on t’entende.",
+    "Parle plus fort si bien qu’on t’entend."
+   ],
+   "On choisit le <b>subordonnant</b> qui correspond au sens : cause, conséquence ou but."
+  ],
+  [
+   "Quelle phrase exprime correctement le lien logique ?",
+   "Il fait si chaud que les fleurs fanent.",
+   [
+    "Il fait si chaud afin que les fleurs fanent.",
+    "Il fait si chaud pour que les fleurs fanent.",
+    "Il fait si chaud que les fleurs fanent."
+   ],
+   "On choisit le <b>subordonnant</b> qui correspond au sens : cause, conséquence ou but."
+  ],
+  [
+   "Quelle phrase exprime correctement le lien logique ?",
+   "Elle travaille pour réussir.",
+   [
+    "Elle travaille parce que réussir.",
+    "Elle travaille pour réussir.",
+    "Elle travaille si bien que réussir."
+   ],
+   "On choisit le <b>subordonnant</b> qui correspond au sens : cause, conséquence ou but."
   ]
  ],
  "ceint:grammaire-3-bleue": [
@@ -78477,6 +78877,188 @@ Object.assign(window.CARTES_FC, {
     "glissantes"
    ],
    "Il exprime une <b>action</b>, avec un complément (<i>sur la glace</i>) : participe présent, invariable."
+  ],
+  [
+   "<i>Ce travail est ___ . (fatiguer)</i>",
+   "fatigant",
+   [
+    "fatigant",
+    "fatiguant"
+   ],
+   "Adjectif verbal (on peut dire <i>très fatigant</i>) : orthographe <b><i>fatigant</i></b>. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
+  ],
+  [
+   "<i>Il a couru toute la journée, se ___ beaucoup. (fatiguer)</i>",
+   "fatiguant",
+   [
+    "fatigant",
+    "fatiguant"
+   ],
+   "Participe présent (il a un complément, on ne peut pas dire <i>très</i>) : <b><i>fatiguant</i></b>, invariable. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
+  ],
+  [
+   "<i>Ces deux histoires sont très ___ . (différer)</i>",
+   "différentes",
+   [
+    "différentes",
+    "différantes",
+    "différant"
+   ],
+   "Adjectif verbal accordé : <b><i>différentes</i></b> (avec <i>-ent</i>). Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
+  ],
+  [
+   "<i>Leurs avis ___ sur ce point, ils se disputent. (différer)</i>",
+   "différant",
+   [
+    "différents",
+    "différant"
+   ],
+   "Participe présent suivi d’un complément : <b><i>différant</i></b>, invariable. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
+  ],
+  [
+   "<i>C’est un argument ___ . (convaincre)</i>",
+   "convaincant",
+   [
+    "convaincant",
+    "convainquant"
+   ],
+   "Adjectif verbal : <b><i>convaincant</i></b>. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
+  ],
+  [
+   "<i>C’est en ___ ses parents qu’il a obtenu un chien. (convaincre)</i>",
+   "convainquant",
+   [
+    "convaincant",
+    "convainquant"
+   ],
+   "Gérondif (<i>en</i> + participe présent) : <b><i>convainquant</i></b>. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
+  ],
+  [
+   "<i>Les élèves ___ en retard seront punis. (arriver)</i>",
+   "arrivant",
+   [
+    "arrivant",
+    "arrivants"
+   ],
+   "Participe présent suivi d’un complément : <b>invariable</b>. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
+  ],
+  [
+   "<i>J’ai vu des enfants ___ dans la cour. (courir)</i>",
+   "courant",
+   [
+    "courant",
+    "courants"
+   ],
+   "Participe présent (on peut dire <i>qui couraient</i>) : invariable. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
+  ],
+  [
+   "<i>Ce sont des films ___ . (émouvoir)</i>",
+   "émouvants",
+   [
+    "émouvant",
+    "émouvants"
+   ],
+   "Adjectif verbal (<i>très émouvants</i>) : il s’accorde avec le nom. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
+  ],
+  [
+   "<i>Ces histoires sont ___ . (amuser)</i>",
+   "amusantes",
+   [
+    "amusant",
+    "amusantes"
+   ],
+   "Adjectif verbal qui s’accorde avec <i>histoires</i> : <b><i>amusantes</i></b>. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
+  ],
+  [
+   "<i>Ce professeur est très ___ . (exiger)</i>",
+   "exigeant",
+   [
+    "exigeant",
+    "exigent"
+   ],
+   "Adjectif verbal : <b><i>exigeant</i></b> ; <i>exigent</i> est le verbe (<i>ils exigent</i>). Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
+  ],
+  [
+   "<i>C’est un homme ___ . (négliger)</i>",
+   "négligent",
+   [
+    "négligent",
+    "négligeant"
+   ],
+   "Adjectif verbal : <b><i>négligent</i></b>. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
+  ],
+  [
+   "<i>En ___ ses devoirs, il a eu une mauvaise note. (négliger)</i>",
+   "négligeant",
+   [
+    "négligent",
+    "négligeant"
+   ],
+   "Gérondif : participe présent <b><i>négligeant</i></b>. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
+  ],
+  [
+   "<i>Ce discours est ___ . (provoquer)</i>",
+   "provocant",
+   [
+    "provocant",
+    "provoquant"
+   ],
+   "Adjectif verbal : <b><i>provocant</i></b>. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
+  ],
+  [
+   "<i>Il les a punis, ___ ainsi leur colère. (provoquer)</i>",
+   "provoquant",
+   [
+    "provocant",
+    "provoquant"
+   ],
+   "Participe présent suivi d’un complément : <b><i>provoquant</i></b>. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
+  ],
+  [
+   "<i>Des voitures ___ en Allemagne arrivent. (provenir)</i>",
+   "provenant",
+   [
+    "provenant",
+    "provenantes"
+   ],
+   "Participe présent suivi d’un complément : <b>invariable</b>. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
+  ],
+  [
+   "<i>Ce sont des personnes ___ . (influer)</i>",
+   "influentes",
+   [
+    "influentes",
+    "influantes",
+    "influant"
+   ],
+   "Adjectif verbal : <b><i>influentes</i></b> (avec <i>-ent</i>). Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
+  ],
+  [
+   "<i>Il a parlé aux élèves, ___ leur attention. (attirer)</i>",
+   "attirant",
+   [
+    "attirant",
+    "attirants"
+   ],
+   "Participe présent suivi d’un complément : invariable. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
+  ],
+  [
+   "<i>Ces couleurs sont ___ . (attirer)</i>",
+   "attirantes",
+   [
+    "attirant",
+    "attirantes"
+   ],
+   "Adjectif verbal : accord avec <i>couleurs</i>. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
+  ],
+  [
+   "<i>Le jour ___ , ils partirent. (suivre)</i>",
+   "suivant",
+   [
+    "suivant",
+    "suivants"
+   ],
+   "Adjectif verbal qui s’accorde avec <i>jour</i> (masculin singulier) : <b><i>suivant</i></b>. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
   ]
  ],
  "ceint:orthographe-3-verte": [
@@ -84703,6 +85285,206 @@ Object.assign(window.CARTES_FC, {
     "un nid d’insectes"
    ],
    "Latin <i>-cide</i> (de <i>caedere</i>) : <b>tuer</b>."
+  ],
+  [
+   "Quel mot contient le radical latin <i>aqua</i> (« l’eau ») ?",
+   "aquarium",
+   [
+    "acrobate",
+    "aquarium",
+    "aquilin"
+   ],
+   "Le radical latin <i>aqua</i> signifie <b>l’eau</b>."
+  ],
+  [
+   "Quel mot contient le radical latin <i>terra</i> (« la terre ») ?",
+   "terrestre",
+   [
+    "terrestre",
+    "terreur",
+    "tête"
+   ],
+   "Le radical latin <i>terra</i> signifie <b>la terre</b>."
+  ],
+  [
+   "Quel mot contient le radical latin <i>pes, pedis</i> (« le pied ») ?",
+   "piéton",
+   [
+    "piéton",
+    "pédiatre",
+    "pétale"
+   ],
+   "Le radical latin <i>pes, pedis</i> signifie <b>le pied</b>."
+  ],
+  [
+   "Quel mot contient le radical latin <i>manus</i> (« la main ») ?",
+   "manuel",
+   [
+    "mandarine",
+    "manteau",
+    "manuel"
+   ],
+   "Le radical latin <i>manus</i> signifie <b>la main</b>."
+  ],
+  [
+   "Quel mot contient le radical latin <i>mater</i> (« la mère ») ?",
+   "maternel",
+   [
+    "matelas",
+    "maternel",
+    "matin"
+   ],
+   "Le radical latin <i>mater</i> signifie <b>la mère</b>."
+  ],
+  [
+   "Quel mot contient le radical latin <i>pater</i> (« le père ») ?",
+   "paternel",
+   [
+    "paternel",
+    "patience",
+    "patin"
+   ],
+   "Le radical latin <i>pater</i> signifie <b>le père</b>."
+  ],
+  [
+   "Quel mot contient le radical latin <i>vorare</i> (« manger ») ?",
+   "carnivore",
+   [
+    "carnaval",
+    "carnivore",
+    "vortex"
+   ],
+   "Le radical latin <i>vorare</i> signifie <b>manger</b>."
+  ],
+  [
+   "Quel mot contient le radical latin <i>audire</i> (« entendre ») ?",
+   "audition",
+   [
+    "audace",
+    "audition",
+    "automne"
+   ],
+   "Le radical latin <i>audire</i> signifie <b>entendre</b>."
+  ],
+  [
+   "D’après ses radicaux latins, <i>multicolore</i> signifie…",
+   "de plusieurs couleurs",
+   [
+    "de plusieurs couleurs",
+    "d’une seule couleur",
+    "sans couleur"
+   ],
+   "Radicaux latins : <i>multi</i> (nombreux), <i>quadri</i> (quatre), <i>pes</i> (pied), <i>caedere</i> (tuer), <i>bi</i> (deux), <i>lingua</i> (langue), <i>frater</i> (frère), <i>ager</i> (champ)."
+  ],
+  [
+   "D’après ses radicaux latins, <i>quadrupède</i> signifie…",
+   "qui a quatre pieds",
+   [
+    "qui a quatre pieds",
+    "qui a quatre ailes",
+    "qui a deux pieds"
+   ],
+   "Radicaux latins : <i>multi</i> (nombreux), <i>quadri</i> (quatre), <i>pes</i> (pied), <i>caedere</i> (tuer), <i>bi</i> (deux), <i>lingua</i> (langue), <i>frater</i> (frère), <i>ager</i> (champ)."
+  ],
+  [
+   "D’après ses radicaux latins, <i>insecticide</i> signifie…",
+   "qui tue les insectes",
+   [
+    "qui tue les insectes",
+    "qui nourrit les insectes",
+    "qui attire les insectes"
+   ],
+   "Radicaux latins : <i>multi</i> (nombreux), <i>quadri</i> (quatre), <i>pes</i> (pied), <i>caedere</i> (tuer), <i>bi</i> (deux), <i>lingua</i> (langue), <i>frater</i> (frère), <i>ager</i> (champ)."
+  ],
+  [
+   "D’après ses radicaux latins, <i>bilingue</i> signifie…",
+   "qui parle deux langues",
+   [
+    "qui parle deux langues",
+    "qui a deux bouches",
+    "qui parle beaucoup"
+   ],
+   "Radicaux latins : <i>multi</i> (nombreux), <i>quadri</i> (quatre), <i>pes</i> (pied), <i>caedere</i> (tuer), <i>bi</i> (deux), <i>lingua</i> (langue), <i>frater</i> (frère), <i>ager</i> (champ)."
+  ],
+  [
+   "D’après ses radicaux latins, <i>fratricide</i> signifie…",
+   "le meurtre d’un frère",
+   [
+    "le meurtre d’un frère",
+    "l’amour d’un frère",
+    "la naissance d’un frère"
+   ],
+   "Radicaux latins : <i>multi</i> (nombreux), <i>quadri</i> (quatre), <i>pes</i> (pied), <i>caedere</i> (tuer), <i>bi</i> (deux), <i>lingua</i> (langue), <i>frater</i> (frère), <i>ager</i> (champ)."
+  ],
+  [
+   "D’après ses radicaux latins, <i>agriculture</i> signifie…",
+   "la culture des champs",
+   [
+    "la culture des champs",
+    "la culture des arbres",
+    "l’élevage"
+   ],
+   "Radicaux latins : <i>multi</i> (nombreux), <i>quadri</i> (quatre), <i>pes</i> (pied), <i>caedere</i> (tuer), <i>bi</i> (deux), <i>lingua</i> (langue), <i>frater</i> (frère), <i>ager</i> (champ)."
+  ],
+  [
+   "Que signifie le radical latin <i>vita</i> ?",
+   "la vie",
+   [
+    "la vie",
+    "la vue",
+    "la vitesse"
+   ],
+   "Exemples : <i>vital, lucide, mortel, vidéo, scribe, dortoir</i>."
+  ],
+  [
+   "Que signifie le radical latin <i>lux, lucis</i> ?",
+   "la lumière",
+   [
+    "la lumière",
+    "la lune",
+    "le luxe"
+   ],
+   "Exemples : <i>vital, lucide, mortel, vidéo, scribe, dortoir</i>."
+  ],
+  [
+   "Que signifie le radical latin <i>mors, mortis</i> ?",
+   "la mort",
+   [
+    "la mort",
+    "la morsure",
+    "le mur"
+   ],
+   "Exemples : <i>vital, lucide, mortel, vidéo, scribe, dortoir</i>."
+  ],
+  [
+   "Que signifie le radical latin <i>video</i> ?",
+   "je vois",
+   [
+    "je vois",
+    "je vide",
+    "je vis"
+   ],
+   "Exemples : <i>vital, lucide, mortel, vidéo, scribe, dortoir</i>."
+  ],
+  [
+   "Que signifie le radical latin <i>scribere</i> ?",
+   "écrire",
+   [
+    "écrire",
+    "gratter",
+    "crier"
+   ],
+   "Exemples : <i>vital, lucide, mortel, vidéo, scribe, dortoir</i>."
+  ],
+  [
+   "Que signifie le radical latin <i>dormire</i> ?",
+   "dormir",
+   [
+    "dormir",
+    "dorer",
+    "domestiquer"
+   ],
+   "Exemples : <i>vital, lucide, mortel, vidéo, scribe, dortoir</i>."
   ]
  ],
  "ceint:vocabulaire-5-bleue": [
@@ -85445,21 +86227,13 @@ Object.assign(window.CARTES_FC, {
   [
    "Dans quelle phrase <i>aiguille</i> désigne-t-il une partie de l’horloge ?",
    "L’aiguille indique midi.",
-   [
-    "Elle enfile son aiguille.",
-    "L’aiguille indique midi.",
-    "Les aiguilles du pin piquent."
-   ],
+   ["Elle enfile son aiguille.", "L’aiguille indique midi.", "Les aiguilles du pin piquent."],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
    "Dans quelle phrase <i>glace</i> désigne-t-il un dessert ?",
    "Il mange une glace au citron.",
-   [
-    "Il se regarde dans la glace.",
-    "Le lac est couvert de glace.",
-    "Il mange une glace au citron."
-   ],
+   ["Il se regarde dans la glace.", "Le lac est couvert de glace.", "Il mange une glace au citron."],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
