@@ -3750,7 +3750,7 @@ NPARC.n3 = {
         items: [['afin que', 'subjonctif'], ['lorsque', 'indicatif'], ['quoique', 'subjonctif'], ['puisque', 'indicatif'], ['jusqu’à ce que', 'subjonctif'], ['tandis que', 'indicatif'], ['sans que', 'subjonctif'], ['dès que', 'indicatif'], ['de peur que', 'subjonctif'], ['après que', 'indicatif'], ['pourvu que', 'subjonctif'], ['si bien que', 'indicatif']] },
       loin: { lots: ['conjugaison-modes', 'temps-valeurs'] }
     }, {
-      id: '3-V3', titre: 'Voix passive : effets de sens ; réécriture du brevet', sub: 'Comprendre pourquoi un auteur choisit la voix passive ; réussir les transformations de la réécriture : temps, personne, nombre.', notions: ['V21', 'V18'],
+      id: '3-V3', reecriture: true, titre: 'Voix passive : effets de sens ; réécriture du brevet', sub: 'Comprendre pourquoi un auteur choisit la voix passive ; réussir les transformations de la réécriture : temps, personne, nombre.', notions: ['V21', 'V18'],
       bases: {
         cours: '<p>À la <b>réécriture du brevet</b>, on te demande de transformer un passage : changer le temps, la personne ou le nombre.</p><div class="cle-box"><p class="cle">Je repère <b>tous les mots qui changent</b> en même temps que le mot transformé.</p><div class="ex-resolu"><p><b>Exemple.</b> Réécris au pluriel : <i>Elle est partie, elle était heureuse.</i></p><ol><li>Je change le sujet : <i>elle</i> → <i>elles</i>.</li><li>Je change les verbes : <i>est</i> → <i>sont</i>, <i>était</i> → <i>étaient</i>.</li><li>Je vérifie les accords : <i>parties</i>, <i>heureuses</i>. <em class="fx">Chaque mot lié au sujet change.</em></li></ol></div><div class="cle-sous apres-pas" hidden><i>elles</i> <span class="etiq c1">sujet</span> · <i>sont, étaient</i> <span class="etiq c2">verbes</span> · <i>parties, heureuses</i> <span class="etiq c3">accords</span></div></div>',
         items: [
@@ -106266,6 +106266,608 @@ window.LECTURE_DONNEES = {"c":{"lecture-6-blanche":{"id":"lecture-6-blanche","ti
 window.FLUENCE_TEXTES = [{"id": "f6-poucet", "niv": "6", "titre": "Le Petit Poucet", "a": "Charles Perrault", "o": "Le Petit Poucet", "d": "1697", "p": ["Il était une fois un bucheron et une bucheronne qui avaient sept enfants, tous garçons.", "Ils étaient fort pauvres, et leurs sept enfants les incommodaient beaucoup, parce qu’aucun d’eux ne pouvait encore gagner sa vie. Ce qui les chagrinait encore, c’est que le plus jeune était fort délicat et ne disait mot : prenant pour bêtise ce qui était une marque de la bonté de son esprit. Il était fort petit, et, quand il vint au monde, il n’était guère plus gros que le pouce, ce qui fit qu’on l’appela le Petit Poucet.", "Ce pauvre enfant était le souffre-douleurs de la maison, et on lui donnait toujours le tort. Cependant il était le plus fin et le plus avisé de tous ses frères, et, s’il parlait peu, il écoutait beaucoup.", "Il vint une année très fâcheuse, et la famine fut si grande que ces pauvres gens résolurent de se défaire de leurs enfants. Un soir que ces enfants étaient couchés, et que le bucheron était auprès du feu avec sa femme, il lui dit, le cœur serré de douleur : « Tu vois bien que nous ne pouvons plus nourrir nos enfants ; je ne saurais les voir mourir de faim devant mes yeux, et je suis résolu de les mener perdre demain au bois, ce qui sera bien aisé, car, tandis qu’ils s’amuseront à fagoter, nous n’avons qu’à nous enfuir sans qu’ils nous voient. — Ah ! s’écria la bucheronne, pourrais-tu toi-même mener perdre tes enfants ! » Son mari avait beau lui représenter leur grande pauvreté, elle ne pouvait y consentir ; elle était pauvre, mais elle était leur mère. Cependant, ayant considéré quelle douleur ce lui serait de les voir mourir de faim, elle y consentit, et alla se coucher en pleurant."], "n": 286}, {"id": "f6-chat", "niv": "6", "titre": "Le Chat botté", "a": "Charles Perrault", "o": "Le Maitre Chat ou le Chat botté", "d": "1697", "p": ["Un meunier ne laissa pour tous biens, à trois enfants qu’il avait, que son moulin, son âne et son chat. Les partages furent bientôt faits ; ni le notaire, ni le procureur n’y furent point appelés. Ils auraient eu bientôt mangé tout le pauvre patrimoine. L’ainé eut le moulin, le second eut l’âne, et le plus jeune n’eut que le chat.", "Ce dernier ne pouvait se consoler d’avoir un si pauvre lot : « Mes frères, disait-il, pourront gagner leur vie honnêtement en se mettant ensemble ; pour moi, lorsque j’aurai mangé mon chat, et que je me serai fait un manchon de sa peau, il faudra que je meure de faim. »", "Le Chat, qui entendait ce discours, mais qui n’en fit pas semblant, lui dit d’un air posé et sérieux : « Ne vous affligez point, mon maitre ; vous n’avez qu’à me donner un sac et me faire faire une paire de bottes pour aller dans les broussailles, et vous verrez que vous n’êtes pas si mal partagé que vous croyez. »", "Quoique le maitre du chat ne fît pas grand fond là-dessus, il lui avait vu faire tant de tours de souplesse pour prendre des rats et des souris, comme quand il se pendait par les pieds, ou qu’il se cachait dans la farine pour faire le mort, qu’il ne désespéra pas d’en être secouru dans sa misère.", "Lorsque le Chat eut ce qu’il avait demandé, il se botta bravement, et, mettant son sac à son cou, il en prit les cordons avec ses deux pattes de devant, et s’en alla dans une garenne où il y avait grand nombre de lapins. Il mit du son et des lasserons dans son sac, et s’étendant comme s’il eût été mort, il attendit que quelque jeune lapin, peu instruit encore des ruses de ce monde, vînt se fourrer dans son sac pour manger ce qu’il y avait mis."], "n": 311}, {"id": "f6-seguin", "niv": "6", "titre": "La chèvre de M. Seguin", "a": "Alphonse Daudet", "o": "Lettres de mon moulin", "d": "1869", "p": ["M. Seguin n’avait jamais eu de bonheur avec ses chèvres.", "Il les perdait toutes de la même façon : un beau matin, elles cassaient leur corde, s’en allaient dans la montagne, et là-haut le loup les mangeait. Ni les caresses de leur maitre, ni la peur du loup, rien ne les retenait. C’était, parait-il, des chèvres indépendantes, voulant à tout prix le grand air et la liberté.", "Le brave M. Seguin, qui ne comprenait rien au caractère de ses bêtes, était consterné. Il disait :", "— C’est fini ; les chèvres s’ennuient chez moi, je n’en garderai pas une.", "Cependant il ne se découragea pas, et, après avoir perdu six chèvres de la même manière, il en acheta une septième ; seulement, cette fois, il eut soin de la prendre toute jeune, pour qu’elle s’habituât mieux à demeurer chez lui.", "Ah ! Gringoire, qu’elle était jolie la petite chèvre de M. Seguin ! qu’elle était jolie avec ses yeux doux, sa barbiche de sous-officier, ses sabots noirs et luisants, ses cornes zébrées et ses longs poils blancs qui lui faisaient une houppelande ! C’était presque aussi charmant que le cabri d’Esméralda, tu te rappelles, Gringoire ? — et puis, docile, caressante, se laissant traire sans bouger, sans mettre son pied dans l’écuelle. Un amour de petite chèvre…", "M. Seguin avait derrière sa maison un clos entouré d’aubépines. C’est là qu’il mit sa nouvelle pensionnaire. Il l’attacha à un pieu, au plus bel endroit du pré, en ayant soin de lui laisser beaucoup de corde, et de temps en temps il venait voir si elle était bien. La chèvre se trouvait très heureuse et broutait l’herbe de si bon cœur que M. Seguin était ravi.", "— Enfin, pensait le pauvre homme, en voilà une qui ne s’ennuiera pas chez moi !"], "n": 288}, {"id": "f6-remi", "niv": "6", "titre": "Un enfant trouvé", "a": "Hector Malot", "o": "Sans famille", "d": "1878", "p": ["Je suis un enfant trouvé.", "Mais jusqu’à huit ans j’ai cru que, comme tous les autres enfants, j’avais une mère, car lorsque je pleurais, il y avait une femme qui me serrait si doucement dans ses bras, en me berçant, que mes larmes s’arrêtaient de couler.", "Jamais je ne me couchais dans mon lit, sans qu’une femme vînt m’embrasser, et, quand le vent de décembre collait la neige contre les vitres blanchies, elle me prenait les pieds entre ses deux mains et elle restait à me les réchauffer en me chantant une chanson, dont je retrouve encore dans ma mémoire l’air et quelques paroles.", "Quand je gardais notre vache le long des chemins herbus ou dans les brandes, et que j’étais surpris par une pluie d’orage, elle accourait au-devant de moi et me forçait à m’abriter sous son jupon de laine relevé qu’elle me ramenait sur la tête et sur les épaules.", "Enfin quand j’avais une querelle avec un de mes camarades, elle me faisait conter mes chagrins, et presque toujours elle trouvait de bonnes paroles pour me consoler ou me donner raison.", "Par tout cela et par bien d’autres choses encore, par la façon dont elle me parlait, par la façon dont elle me regardait, par ses caresses, par la douceur qu’elle mettait dans ses gronderies, je croyais qu’elle était ma mère.", "Voici comment j’appris qu’elle n’était que ma nourrice.", "Mon village, ou pour parler plus justement, le village où j’ai été élevé, car je n’ai pas eu de village à moi, pas de lieu de naissance, pas plus que je n’ai eu de père et de mère, le village enfin où j’ai passé mon enfance se nomme Chavanon ; c’est l’un des plus pauvres du centre de la France."], "n": 290}, {"id": "f5-cosette", "niv": "5", "titre": "Cosette dans la nuit", "a": "Victor Hugo", "o": "Les Misérables", "d": "1862", "p": ["Comme l’auberge Thénardier était dans cette partie du village qui est près de l’église, c’était à la source du bois du côté de Chelles que Cosette devait aller puiser de l’eau.", "Elle ne regarda plus un seul étalage de marchand. Tant qu’elle fut dans la ruelle du Boulanger et dans les environs de l’église, les boutiques illuminées éclairaient le chemin, mais bientôt la dernière lueur de la dernière baraque disparut. La pauvre enfant se trouva dans l’obscurité. Elle s’y enfonça. Seulement, comme une certaine émotion la gagnait, tout en marchant elle agitait le plus qu’elle pouvait l’anse du seau. Cela faisait un bruit qui lui tenait compagnie.", "Plus elle cheminait, plus les ténèbres devenaient épaisses. Il n’y avait plus personne dans les rues. Pourtant, elle rencontra une femme qui se retourna en la voyant passer, et qui resta immobile, marmottant entre ses lèvres : Mais où peut donc aller cet enfant ? Est-ce que c’est un enfant-garou ? Puis la femme reconnut Cosette. — Tiens, dit-elle, c’est l’Alouette !", "Cosette traversa ainsi le labyrinthe de rues tortueuses et désertes qui termine du côté de Chelles le village de Montfermeil. Tant qu’elle eut des maisons et même seulement des murs des deux côtés de son chemin, elle alla assez hardiment. De temps en temps, elle voyait le rayonnement d’une chandelle à travers la fente d’un volet, c’était de la lumière et de la vie, il y avait là des gens, cela la rassurait. Cependant, à mesure qu’elle avançait, sa marche se ralentissait comme machinalement. Quand elle eut passé l’angle de la dernière maison, Cosette s’arrêta. Aller au delà de la dernière boutique, cela avait été difficile ; aller plus loin que la dernière maison, cela devenait impossible. Elle posa le seau à terre, plongea sa main dans ses cheveux et se mit à se gratter lentement la tête, geste propre aux enfants terrifiés et indécis."], "n": 308}, {"id": "f5-renart", "niv": "5", "titre": "Renart et Tiécelin", "a": "Anonyme (trad. Paulin Paris)", "o": "Le Roman de Renart", "d": "XIIᵉ siècle", "p": ["Dans une plaine fleurie que bornaient deux montagnes et qu’une eau limpide arrosait, Renart, un jour, aperçut de la rive opposée, un fau solitaire planté loin de tout chemin frayé, à la naissance de la montée. Il franchit le ruisseau, gagne l’arbre, fait autour du tronc ses passes ordinaires, puis se vautre délicieusement sur l’herbe fraiche, en soufflant pour se bien refroidir. Tout dans ce lieu le charmait ; tout, je me trompe, car il sentait un premier aiguillon de faim, et rien ne lui donnait l’espoir de l’apaiser. Pendant qu’il hésitait sur ce qu’il avait à faire, damp Tiecelin, le corbeau, sortait du bois voisin, planait dans la prairie et allait s’abattre dans un plessis qui semblait lui promettre bonne aventure.", "Là se trouvait un millier de fromages qu’on avait exposés, pour les sécher, à un tour de soleil. La gardienne était rentrée pour un moment au logis, et Tiecelin saisissant l’occasion, s’arrêta sur un des plus beaux et reprit son vol au moment où la vieille reparaissait. « Ah ! mon beau monsieur, c’est pour vous que séchaient mes fromages ! » Disant cela, la vieille jetait pierres et cailloux. « Tais-toi, tais-toi, la vieille, » répond Tiecelin ; « quand on demandera qui l’a pris, tu diras : c’est moi, c’est moi ! car la mauvaise garde nourrit le loup. »", "Tiecelin s’éloigne et s’en vient percher sur le fau qui couvrait damp Renart de son frais ombrage. Réunis par le même arbre, leur situation était loin d’être pareille. Tiecelin savourait ce qu’il aimait le mieux ; Renart, également friand du fromage et de celui qui en était le maitre, les regardait sans espoir de les atteindre. Le fromage à demi séché donnait une entrée facile aux coups de bec : Tiecelin en tire le plus jaune et le plus tendre ; puis il attaque la croute dont une parcelle lui échappe et va tomber aux pieds de l’arbre."], "n": 307}, {"id": "f5-monstre", "niv": "5", "titre": "Un monstre marin", "a": "Jules Verne", "o": "Vingt mille lieues sous les mers", "d": "1870", "p": ["L’année 1866 fut marquée par un évènement bizarre, un phénomène inexpliqué et inexplicable que personne n’a sans doute oublié. Sans parler des rumeurs qui agitaient les populations des ports et surexcitaient l’esprit public à l’intérieur des continents, les gens de mer furent particulièrement émus. Les négociants, armateurs, capitaines de navires, skippers et masters de l’Europe et de l’Amérique, officiers des marines militaires de tous pays, et, après eux, les gouvernements des divers États des deux continents, se préoccupèrent de ce fait au plus haut point.", "En effet, depuis quelque temps, plusieurs navires s’étaient rencontrés sur mer avec « une chose énorme, » un objet long, fusiforme, parfois phosphorescent, infiniment plus vaste et plus rapide qu’une baleine.", "Les faits relatifs à cette apparition, consignés aux divers livres de bord, s’accordaient assez exactement sur la structure de l’objet ou de l’être en question, la vitesse inouïe de ses mouvements, la puissance surprenante de sa locomotion, la vie particulière dont il semblait doué. Si c’était un cétacé, il surpassait en volume tous ceux que la science avait classés jusqu’alors. Ni Cuvier, ni Lacépède, ni M. Dumeril, ni M. de Quatrefages n’eussent admis l’existence d’un tel monstre — à moins de l’avoir vu, ce qui s’appelle vu de leurs propres yeux de savants.", "À prendre la moyenne des observations faites à diverses reprises, — en rejetant les évaluations timides qui assignaient à cet objet une longueur de deux cents pieds, et en repoussant les opinions exagérées qui le disaient large d’un mille et long de trois, — on pouvait affirmer, cependant, que cet être phénoménal dépassait de beaucoup toutes les dimensions admises jusqu’à ce jour par les ichthyologistes, — s’il existait toutefois.", "Or, il existait, le fait en lui-même n’était plus niable, et, avec ce penchant qui pousse au merveilleux la cervelle humaine, on comprendra l’émotion produite dans le monde entier par cette surnaturelle apparition. Quant à la rejeter au rang des fables, il fallait y renoncer."], "n": 317}, {"id": "f5-simon", "niv": "5", "titre": "La sortie de l’école", "a": "Guy de Maupassant", "o": "Le Papa de Simon", "d": "1879", "p": ["Midi finissait de sonner. La porte de l’école s’ouvrit, et les gamins se précipitèrent en se bousculant pour sortir plus vite. Mais au lieu de se disperser rapidement et de rentrer diner, comme ils le faisaient chaque jour, ils s’arrêtèrent à quelques pas, se réunirent par groupes et se mirent à chuchoter.", "C’est que, ce matin-là, Simon, le fils de la Blanchotte, était venu à la classe pour la première fois.", "Tous avaient entendu parler de la Blanchotte dans leurs familles ; et quoiqu’on lui fît bon accueil en public, les mères la traitaient entre elles avec une sorte de compassion un peu méprisante qui avait gagné les enfants sans qu’ils sussent du tout pourquoi.", "Quant à Simon, ils ne le connaissaient pas, car il ne sortait jamais et il ne galopinait point avec eux dans les rues du village ou sur les bords de la rivière. Aussi ne l’aimaient-ils guère ; et c’était avec une certaine joie, mêlée d’un étonnement considérable, qu’ils avaient accueilli et qu’ils s’étaient répété l’un à l’autre cette parole dite par un gars de quatorze ou quinze ans qui paraissait en savoir long tant il clignait finement des yeux :", "— Vous savez… Simon… eh bien, il n’a pas de papa.", "Le fils de la Blanchotte parut à son tour sur le seuil de l’école.", "Il avait sept ou huit ans. Il était un peu pâlot, très propre, avec l’air timide, presque gauche.", "Il s’en retournait chez sa mère quand les groupes de ses camarades, chuchotant toujours et le regardant avec les yeux malins et cruels des enfants qui méditent un mauvais coup, l’entourèrent peu à peu et finirent par l’enfermer tout à fait. Il restait là, planté au milieu d’eux, surpris et embarrassé, sans comprendre ce qu’on allait lui faire."], "n": 292}, {"id": "f4-marche", "niv": "4", "titre": "Jour de marché", "a": "Guy de Maupassant", "o": "La Ficelle", "d": "1883", "p": ["Sur toutes les routes autour de Goderville, les paysans et leurs femmes s’en venaient vers le bourg ; car c’était jour de marché. Les mâles allaient, à pas tranquilles, tout le corps en avant à chaque mouvement de leurs longues jambes torses, déformées par les rudes travaux, par la pesée sur la charrue qui fait en même temps monter l’épaule gauche et dévier la taille, par le fauchage des blés qui fait écarter les genoux pour prendre un aplomb solide, par toutes les besognes lentes et pénibles de la campagne. Leur blouse bleue, empesée, brillante, comme vernie, ornée au col et aux poignets d’un petit dessin de fil blanc, gonflée autour de leur torse osseux, semblait un ballon prêt à s’envoler, d’où sortait une tête, deux bras et deux pieds.", "Les uns tiraient au bout d’une corde une vache, un veau. Et leurs femmes, derrière l’animal, lui fouettaient les reins d’une branche encore garnie de feuilles, pour hâter sa marche. Elles portaient au bras de larges paniers d’où sortaient des têtes de poulets par-ci, des têtes de canards par-là. Et elles marchaient d’un pas plus court et plus vif que leurs hommes, la taille sèche, droite et drapée dans un petit châle étriqué, épinglé sur leur poitrine plate, la tête enveloppée d’un linge blanc collé sur les cheveux et surmontée d’un bonnet.", "Puis un char à bancs passait, au trot saccadé d’un bidet, secouant étrangement deux hommes assis côte à côte et une femme dans le fond du véhicule, dont elle tenait le bord pour atténuer les durs cahots.", "Sur la place de Goderville, c’était une foule, une cohue d’humains et de bêtes mélangés. Les cornes des bœufs, les hauts chapeaux à longs poils des paysans riches et les coiffes des paysannes émergeaient à la surface de l’assemblée. Et les voix criardes, aiguës, glapissantes, formaient une clameur continue et sauvage que dominait parfois un grand éclat poussé par la robuste poitrine d’un campagnard en gaieté, ou le long meuglement d’une vache attachée au mur d’une maison."], "n": 335}, {"id": "f4-phare", "niv": "4", "titre": "Le phare des Sanguinaires", "a": "Alphonse Daudet", "o": "Lettres de mon moulin", "d": "1869", "p": ["Cette nuit je n’ai pas pu dormir. Le mistral était en colère, et les éclats de sa grande voix m’ont tenu éveillé jusqu’au matin. Balançant lourdement ses ailes mutilées qui sifflaient à la bise comme les agrès d’un navire, tout le moulin craquait. Des tuiles s’envolaient de sa toiture en déroute. Au loin, les pins serrés dont la colline est couverte s’agitaient et bruissaient dans l’ombre. On se serait cru en pleine mer…", "Cela m’a rappelé tout à fait mes belles insomnies d’il y a trois ans, quand j’habitais le phare des Sanguinaires, là-bas, sur la côte corse, à l’entrée du golfe d’Ajaccio.", "Encore un joli coin que j’avais trouvé là pour rêver et pour être seul.", "Figurez-vous une ile rougeâtre et d’aspect farouche ; le phare à une pointe, à l’autre une vieille tour génoise où, de mon temps, logeait un aigle. En bas, au bord de l’eau, un lazaret en ruine, envahi de partout par les herbes ; puis, des ravins, des maquis, de grandes roches, quelques chèvres sauvages, de petits chevaux corses gambadant la crinière au vent ; enfin là-haut, tout en haut, dans un tourbillon d’oiseaux de mer, la maison du phare, avec sa plate-forme en maçonnerie blanche, où les gardiens se promènent de long en large, la porte verte en ogive, la petite tour de fonte, et au-dessus la grosse lanterne à facettes qui flambe au soleil et fait de la lumière même pendant le jour… Voilà l’ile des Sanguinaires, comme je l’ai revue cette nuit, en entendant ronfler mes pins. C’était dans cette ile enchantée qu’avant d’avoir un moulin j’allais m’enfermer quelquefois, lorsque j’avais besoin de grand air et de solitude.", "Ce que je faisais ?", "Ce que je fais ici, moins encore. Quand le mistral ou la tramontane ne soufflaient pas trop fort, je venais me mettre entre deux roches au ras de l’eau, au milieu des goélands, des merles, des hirondelles, et j’y restais presque tout le jour dans cette espèce de stupeur et d’accablement délicieux que donne la contemplation de la mer."], "n": 337}, {"id": "f4-mer", "niv": "4", "titre": "Une mer sous la terre", "a": "Jules Verne", "o": "Voyage au centre de la Terre", "d": "1864", "p": ["D’abord je ne vis rien. Mes yeux déshabitués de la lumière se fermèrent brusquement. Lorsque je pus les rouvrir, je demeurai encore plus stupéfait qu’émerveillé.", "« La mer ! m’écriai-je.", "— Oui, répondit mon oncle, la mer Lidenbrock, et, j’aime à le croire, aucun navigateur ne me disputera l’honneur de l’avoir découverte et le droit de la nommer de mon nom ! »", "Une vaste nappe d’eau, le commencement d’un lac ou d’un océan, s’étendait au delà des limites de la vue. Le rivage, largement échancré, offrait aux dernières ondulations des vagues un sable fin, doré, parsemé de ces petits coquillages où vécurent les premiers êtres de la création. Les flots s’y brisaient avec ce murmure sonore particulier aux milieux clos et immenses. Une légère écume s’envolait au souffle d’un vent modéré, et quelques embruns m’arrivaient au visage. Sur cette grève légèrement inclinée, à cent toises environ de la lisière des vagues, venaient mourir les contreforts de rochers énormes qui montaient en s’évasant à une incommensurable hauteur. Quelques-uns, déchirant le rivage de leur arête aiguë, formaient des caps et des promontoires rongés par la dent du ressac. Plus loin, l’œil suivait leur masse nettement profilée sur les fonds brumeux de l’horizon.", "C’était un océan véritable, avec le contour capricieux des rivages terrestres, mais désert et d’un aspect effroyablement sauvage.", "Si mes regards pouvaient se promener au loin sur cette mer, c’est qu’une lumière « spéciale » en éclairait les moindres détails. Non pas la lumière du soleil avec ses faisceaux éclatants et l’irradiation splendide de ses rayons, ni la lueur pâle et vague de l’astre des nuits, qui n’est qu’une réflexion sans chaleur. Non. Le pouvoir éclairant de cette lumière, sa diffusion tremblotante, sa blancheur claire et sèche, le peu d’élévation de sa température, son éclat supérieur en réalité à celui de la lune, accusaient évidemment une origine électrique. C’était comme une aurore boréale, un phénomène cosmique continu, qui remplissait cette caverne capable de contenir un océan."], "n": 320}, {"id": "f4-jules", "niv": "4", "titre": "La promenade du dimanche", "a": "Guy de Maupassant", "o": "Mon oncle Jules", "d": "1883", "p": ["Ma famille, originaire du Havre, n’était pas riche. On s’en tirait, voilà tout. Le père travaillait, rentrait tard du bureau et ne gagnait pas grand-chose. J’avais deux sœurs.", "Ma mère souffrait beaucoup de la gêne où nous vivions, et elle trouvait souvent des paroles aigres pour son mari, des reproches voilés et perfides. Le pauvre homme avait alors un geste qui me navrait. Il se passait la main ouverte sur le front, comme pour essuyer une sueur qui n’existait pas, et il ne répondait rien. Je sentais sa douleur impuissante. On économisait sur tout ; on n’acceptait jamais un diner, pour n’avoir pas à le rendre ; on achetait les provisions au rabais, les fonds de boutique. Mes sœurs faisaient leurs robes elles-mêmes et avaient de longues discussions sur le prix du galon qui valait quinze centimes le mètre. Notre nourriture ordinaire consistait en soupe grasse et bœuf accommodé à toutes les sauces. Cela est sain et réconfortant, parait-il ; j’aurais préféré autre chose.", "On me faisait des scènes abominables pour les boutons perdus et les pantalons déchirés.", "Mais chaque dimanche nous allions faire notre tour de jetée en grande tenue. Mon père, en redingote, en grand chapeau, en gants, offrait le bras à ma mère, pavoisée comme un navire un jour de fête. Mes sœurs, prêtes les premières, attendaient le signal du départ ; mais, au dernier moment, on découvrait toujours une tache oubliée sur la redingote du père de famille, et il fallait bien vite l’effacer avec un chiffon mouillé de benzine.", "Mon père, gardant son grand chapeau sur la tête, attendait, en manches de chemise, que l’opération fût terminée, tandis que ma mère se hâtait, ayant ajusté ses lunettes de myope, et ôté ses gants pour ne les pas gâter."], "n": 289}, {"id": "f3-claude", "niv": "3", "titre": "Claude Gueux", "a": "Victor Hugo", "o": "Claude Gueux", "d": "1834", "p": ["Il y a sept ou huit ans, un homme nommé Claude Gueux, pauvre ouvrier, vivait à Paris. Il avait avec lui une fille qui était sa maitresse, et un enfant de cette fille. Je dis les choses comme elles sont, laissant le lecteur ramasser les moralités à mesure que les faits les sèment sur leur chemin. L’ouvrier était capable, habile, intelligent, fort maltraité par l’éducation, fort bien traité par la nature, ne sachant pas lire et sachant penser. Un hiver, l’ouvrage manqua. Pas de feu, ni de pain dans le galetas. L’homme, la fille et l’enfant eurent froid et faim. L’homme vola. Je ne sais ce qu’il vola, je ne sais où il vola. Ce que je sais, c’est que de ce vol il résulta trois jours de pain et de feu pour la femme et pour l’enfant, et cinq ans de prison pour l’homme.", "L’homme fut envoyé faire son temps à la maison centrale de Clairvaux. Clairvaux, abbaye dont on a fait une bastille, cellule dont on a fait un cabanon, autel dont on a fait un pilori. Quand nous parlons de progrès, c’est ainsi que certaines gens le comprennent et l’exécutent. Voilà la chose qu’ils mettent sous notre mot.", "Poursuivons.", "Arrivé là, on le mit dans un cachot pour la nuit et dans un atelier pour le jour. Ce n’est pas l’atelier que je blâme.", "Claude Gueux, honnête ouvrier naguère, voleur désormais, était une figure digne et grave. Il avait le front haut, déjà ridé quoique jeune encore, quelques cheveux gris perdus dans les touffes noires, l’œil doux et fort puissamment enfoncé sous une arcade sourcilière bien modelée, les narines ouvertes, le menton avancé, la lèvre dédaigneuse. C’était une belle tête. On va voir ce que la société en a fait."], "n": 293}, {"id": "f3-geneve", "niv": "3", "titre": "Ma naissance", "a": "Jean-Jacques Rousseau", "o": "Les Confessions", "d": "1782", "p": ["Je suis né à Genève, en 1712, d’Isaac Rousseau, citoyen, et de Susanne Bernard, citoyenne. Un bien fort médiocre, à partager entre quinze enfants, ayant réduit presque à rien la portion de mon père, il n’avait pour subsister que son métier d’horloger, dans lequel il était à la vérité fort habile. Ma mère, fille du ministre Bernard, était plus riche : elle avait de la sagesse et de la beauté. Ce n’était pas sans peine que mon père l’avait obtenue. Leurs amours avaient commencé presque avec leur vie ; dès l’âge de huit à neuf ans ils se promenaient ensemble tous les soirs sur la Treille ; à dix ans ils ne pouvaient plus se quitter. La sympathie, l’accord des âmes, affermit en eux le sentiment qu’avait produit l’habitude. Tous deux, nés tendres et sensibles, n’attendaient que le moment de trouver dans un autre la même disposition, ou plutôt ce moment les attendait eux-mêmes, et chacun d’eux jeta son cœur dans le premier qui s’ouvrit pour le recevoir. Le sort, qui semblait contrarier leur passion, ne fit que l’animer. Le jeune amant, ne pouvant obtenir sa maitresse, se consumait de douleur : elle lui conseilla de voyager pour l’oublier. Il voyagea sans fruit, et revint plus amoureux que jamais. Il retrouva celle qu’il aimait tendre et fidèle. Après cette épreuve, il ne restait qu’à s’aimer toute la vie ; ils le jurèrent, et le ciel bénit leur serment.", "Gabriel Bernard, frère de ma mère, devint amoureux d’une des sœurs de mon père ; mais elle ne consentit à épouser le frère qu’à condition que son frère épouserait la sœur. L’amour arrangea tout, et les deux mariages se firent le même jour. Ainsi mon oncle était le mari de ma tante, et leurs enfants furent doublement mes cousins germains. Il en naquit un de part et d’autre au bout d’une année ; ensuite il fallut encore se séparer."], "n": 310}, {"id": "f3-horla", "niv": "3", "titre": "Le 8 mai", "a": "Guy de Maupassant", "o": "Le Horla", "d": "1887", "p": ["8 mai. — Quelle journée admirable ! J’ai passé toute la matinée étendu sur l’herbe, devant ma maison, sous l’énorme platane qui la couvre, l’abrite et l’ombrage tout entière. J’aime ce pays, et j’aime y vivre parce que j’y ai mes racines, ces profondes et délicates racines, qui attachent un homme à la terre où sont nés et morts ses aïeux, qui l’attachent à ce qu’on pense et à ce qu’on mange, aux usages comme aux nourritures, aux locutions locales, aux intonations des paysans, aux odeurs du sol, des villages et de l’air lui-même.", "J’aime ma maison où j’ai grandi. De mes fenêtres, je vois la Seine qui coule, le long de mon jardin, derrière la route, presque chez moi, la grande et large Seine, qui va de Rouen au Havre, couverte de bateaux qui passent.", "À gauche, là-bas, Rouen, la vaste ville aux toits bleus, sous le peuple pointu des clochers gothiques. Ils sont innombrables, frêles ou larges, dominés par la flèche de fonte de la cathédrale, et pleins de cloches qui sonnent dans l’air bleu des belles matinées, jetant jusqu’à moi leur doux et lointain bourdonnement de fer, leur chant d’airain que la brise m’apporte, tantôt plus fort et tantôt plus affaibli, suivant qu’elle s’éveille ou s’assoupit.", "Comme il faisait bon ce matin !", "Vers onze heures, un long convoi de navires, trainés par un remorqueur, gros comme une mouche, et qui râlait de peine en vomissant une fumée épaisse, défila devant ma grille.", "Après deux goëlettes anglaises, dont le pavillon rouge ondoyait sur le ciel, venait un superbe trois-mâts brésilien, tout blanc, admirablement propre et luisant. Je le saluai, je ne sais pourquoi, tant ce navire me fit plaisir à voir.", "12 mai. — J’ai un peu de fièvre depuis quelques jours ; je me sens souffrant, ou plutôt je me sens triste."], "n": 301}, {"id": "f3-bovary", "niv": "3", "titre": "Le nouveau", "a": "Gustave Flaubert", "o": "Madame Bovary", "d": "1857", "p": ["Nous étions à l’étude, quand le Proviseur entra, suivi d’un nouveau habillé en bourgeois et d’un garçon de classe qui portait un grand pupitre. Ceux qui dormaient se réveillèrent, et chacun se leva comme surpris dans son travail.", "Le Proviseur nous fit signe de nous rasseoir ; puis, se tournant vers le maitre d’études :", "— Monsieur Roger, lui dit-il à demi-voix, voici un élève que je vous recommande, il entre en cinquième. Si son travail et sa conduite sont méritoires, il passera dans les grands, où l’appelle son âge.", "Resté dans l’angle, derrière la porte, si bien qu’on l’apercevait à peine, le nouveau était un gars de la campagne, d’une quinzaine d’années environ, et plus haut de taille qu’aucun de nous tous. Il avait les cheveux coupés droit sur le front, comme un chantre de village, l’air raisonnable et fort embarrassé. Quoiqu’il ne fût pas large des épaules, son habit-veste de drap vert à boutons noirs devait le gêner aux entournures et laissait voir, par la fente des parements, des poignets rouges habitués à être nus. Ses jambes, en bas bleus, sortaient d’un pantalon jaunâtre très tiré par les bretelles. Il était chaussé de souliers forts, mal cirés, garnis de clous.", "On commença la récitation des leçons. Il les écouta de toutes ses oreilles, attentif comme au sermon, n’osant même croiser les cuisses, ni s’appuyer sur le coude, et, à deux heures, quand la cloche sonna, le maitre d’études fut obligé de l’avertir, pour qu’il se mît avec nous dans les rangs.", "Nous avions l’habitude, en entrant en classe, de jeter nos casquettes par terre, afin d’avoir ensuite nos mains plus libres ; il fallait, dès le seuil de la porte, les lancer sous le banc, de façon à frapper contre la muraille, en faisant beaucoup de poussière ; c’était là le genre."], "n": 299}];
 
 ;
+/* Atelier et ceintures de réécriture : passages produits par gen_reecriture/gen.py (ne pas modifier à la main) */
+window.REECRITURE_DONNEES = {
+"a": [
+{
+"id": "r5-1",
+"niv": "5",
+"titre": "Ali sous le pont",
+"type": "nombre",
+"c": "Remplace <i>Ali</i> par <i>Ali et Marcel</i>.",
+"t": "Ce matin-là, {=Ali|Ali et Marcel} {était|étaient#Le sujet est maintenant <i>Ali et Marcel</i> : le verbe se met <em class=\"fx\">au pluriel</em>.} {fatigué|fatigués#L’attribut du sujet s’accorde avec <i>Ali et Marcel</i> : <em class=\"fx\">masculin pluriel</em>.}. {Il pensait|Ils pensaient#Le pronom et son verbe passent ensemble <em class=\"fx\">au pluriel</em> : <i>ils… -aient</i>.} à la bonne lampée de vin qu’{il allait|ils allaient#Ce deuxième <i>il</i> <em class=\"fx\">désigne</em> aussi Ali : <i>ils allaient</i>.} boire avant de se coucher […] sous {sa couverture militaire|leur couverture militaire|leurs couvertures militaires#Le possesseur devient <em class=\"fx\">pluriel</em> : <i>sa</i> devient <i>leur</i> (une couverture pour deux), ou <i>leurs</i> si chacun a la sienne.} […].",
+"a": "J.-M. G. Le Clézio",
+"o": "L’Enfant de sous le pont",
+"d": "2000",
+"notes": [
+[
+"lampée",
+"grande gorgée"
+]
+],
+"n": 5
+},
+{
+"id": "r5-2",
+"niv": "5",
+"titre": "L’homme fier de lui",
+"type": "nombre",
+"c": "Remplace <i>l’homme</i> par <i>les hommes</i>.",
+"t": "Oui, madame !… {=l’homme|les hommes} qui {a|ont#Le sujet de <i>risquer</i> est <i>qui</i>, mis pour <i>les hommes</i> : l’auxiliaire est <em class=\"fx\">au pluriel</em>. <i>Risqué</i>, avec <i>avoir</i>, ne change pas.} risqué {sa vie|leur vie|leurs vies#<em class=\"fx\">Plusieurs possesseurs</em> : <i>sa</i> devient <i>leur</i>.} pour sauver {son semblable|leurs semblables|leur semblable#<em class=\"fx\">Plusieurs possesseurs</em> : <i>son</i> devient <i>leurs</i>, et le nom prend un <i>s</i>.} {peut|peuvent#<em class=\"fx\">Le sujet est</em> <i>les hommes</i>, loin devant le verbe : <i>peuvent</i>.} être {fier de lui-même|fiers d’eux-mêmes#L’attribut <em class=\"fx\">s’accorde</em> (<i>fiers</i>) et <i>lui-même</i> devient <i>eux-mêmes</i>.}…",
+"a": "Eugène Labiche",
+"o": "Le Voyage de monsieur Perrichon",
+"d": "1860",
+"notes": [
+[
+"son semblable",
+"un autre être humain"
+]
+],
+"n": 5
+},
+{
+"id": "r5-3",
+"niv": "5",
+"titre": "La fillette de la filature",
+"type": "nombre",
+"c": "Remplace <i>les fillettes</i> par <i>la fillette</i>.",
+"t": "À l’épouvantable odeur de pourriture qui imprégnait {leurs|ses#<em class=\"fx\">Une seule</em> fillette possède ces vêtements : <i>leurs</i> devient <i>ses</i>.} vêtements, {leurs|ses#<em class=\"fx\">Une seule</em> fillette, mais deux mains : <i>ses mains</i>.} mains […], on reconnaissait {=les fillettes|la fillette} travaillant à la soie. Dans la chaleur d’étuve des filatures, {leur|son#Un seul visage, <em class=\"fx\">une seule</em> fillette : <i>leur</i> devient <i>son</i>.} visage écarlate penché sur les bassinets d’eau bouillante, {elles allaient|elle allait#<i>Elles</i> <em class=\"fx\">désigne</em> les fillettes : <i>elle allait</i>.} chercher de {leurs|ses#Une seule fillette : <i>ses mains</i>. <i>Agiles</i> reste <em class=\"fx\">au pluriel</em>, car il s’accorde avec <i>mains</i>.} mains agiles […] l’extrémité du fil de soie.",
+"a": "Marie Rouanet",
+"o": "Le Crin de Florence",
+"d": "1986",
+"notes": [
+[
+"étuve",
+"pièce très chaude et humide"
+],
+[
+"filature",
+"usine où l’on fabrique du fil"
+],
+[
+"bassinet",
+"petite bassine"
+]
+],
+"n": 5
+},
+{
+"id": "r5-4",
+"niv": "5",
+"titre": "Le baron et sa voiture",
+"type": "personne",
+"c": "Remplace <i>je</i> par <i>il</i>.",
+"t": "{=Je|Il} {descendis|descendit#<em class=\"fx\">Passé simple</em> en <i>-i-</i> : <i>je descendis</i>, <i>il descendit</i>.} aussitôt et {commençai|commença#<em class=\"fx\">Passé simple</em> des verbes en <i>-er</i> : <i>je commençai</i>, <i>il commença</i>.} par dételer les chevaux ; puis {=je|il} {pris|prit#<em class=\"fx\">Passé simple</em> de <i>prendre</i> : <i>je pris</i>, <i>il prit</i>.} sur {mes|ses#<em class=\"fx\">Les épaules sont celles du personnage</em> : <i>mes</i> devient <i>ses</i>.} épaules la voiture avec ses quatre roues et ses bagages, et {sautai|sauta#<em class=\"fx\">Le sujet est</em> encore <i>il</i>, même s’il n’est pas répété : <i>il sauta</i>.} avec cette charge dans les champs […].",
+"a": "Rudolf Erich Raspe",
+"o": "Les Aventures du baron de Münchhausen",
+"d": "1785",
+"notes": [
+[
+"dételer",
+"détacher de la voiture"
+]
+],
+"n": 5
+},
+{
+"id": "r5-5",
+"niv": "5",
+"titre": "Un arbre dans le jardin",
+"type": "temps",
+"c": "Récris ce passage au présent de l’indicatif.",
+"t": "Elle {ouvrit|ouvre#<i>Ouvrir</i> se conjugue au <em class=\"fx\">présent</em> comme un verbe en <i>-er</i> : <i>elle ouvre</i>.} la fenêtre et {examina|examine#<em class=\"fx\">Le sujet est</em> toujours <i>elle</i> : <i>elle examine</i>.} ce bout de terrain qu’elle {connaissait|connait#<em class=\"fx\">Présent</em> de <i>connaitre</i> : <i>elle connait</i>.} herbe par herbe. Ce qu’elle y {voyait|voit#<em class=\"fx\">Présent</em> de <i>voir</i> : <i>elle voit</i>.} lui {faisait|fait#Le sujet est <i>ce qu’elle y voit</i> : <em class=\"fx\">troisième personne du singulier</em>, <i>fait</i>.} froid dans le dos.",
+"a": "Fred Vargas",
+"o": "Debout les morts",
+"d": "1995",
+"notes": [],
+"n": 5
+},
+{
+"id": "r5-6",
+"niv": "5",
+"titre": "Pouce et Poussy",
+"type": "temps",
+"c": "Récris ce passage au présent de l’indicatif.",
+"t": "Les autres filles ne {parlaient|parlent#<em class=\"fx\">Le sujet est</em> <i>les autres filles</i> : <i>-ent</i>.} pas et s’en {allaient|vont#<em class=\"fx\">Présent</em> de <i>aller</i> : <i>elles s’en vont</i>.} très vite […], parce qu’elles {avaient|ont#<em class=\"fx\">Présent</em> de <i>avoir</i> : <i>elles ont</i>.} un fiancé qui {venait|vient#Le sujet est <i>qui</i>, mis pour <i>un fiancé</i> : le verbe est au <em class=\"fx\">singulier</em>.} les chercher en voiture pour les amener danser. Pouce et Poussy, elles, n’{avaient|ont#<em class=\"fx\">Le sujet est</em> <i>Pouce et Poussy</i> : <i>elles n’ont pas</i>.} pas de fiancé.",
+"a": "J.-M. G. Le Clézio",
+"o": "La Ronde et autres faits divers",
+"d": "1982",
+"notes": [],
+"n": 5
+},
+{
+"id": "r5-7",
+"niv": "5",
+"titre": "L’élève qui rêve",
+"type": "genre",
+"c": "Remplace <i>je</i> par <i>elle</i>.",
+"t": "Sans doute {je rêve|elle rêve#<i>Je</i> <em class=\"fx\">devient</em> <i>elle</i> ; le verbe garde ici la même terminaison.}. {Je suis|Elle est#<em class=\"fx\">Présent</em> de <i>être</i> : <i>elle est</i>.} au collège. {J’ai|Elle a#<em class=\"fx\">Présent</em> de <i>avoir</i> : <i>elle a</i>.} quinze ans. {Je résous|Elle résout#<em class=\"fx\">Présent</em> de <i>résoudre</i> : <i>je résous</i>, <i>elle résout</i>.} avec patience {mon|son#Le problème est le sien : <i>mon</i> <em class=\"fx\">devient</em> <i>son</i>.} problème de géométrie. {Accoudé|Accoudée#Ce participe passé se rapporte à <i>elle</i> : <em class=\"fx\">féminin singulier</em>.} sur ce bureau noir, {je me sers|elle se sert#Le pronom <em class=\"fx\">réfléchi</em> change aussi : <i>elle se sert</i>.} sagement du compas, de la règle, du rapporteur. {Je suis|Elle est#<em class=\"fx\">Présent</em> de <i>être</i> : <i>elle est</i>.} {studieux|studieuse#L’attribut s’accorde avec <i>elle</i>. <i>Tranquille</i> a la même forme au masculin et <em class=\"fx\">au féminin</em>.} et tranquille. Des camarades, auprès {de moi|d’elle#Le pronom <i>moi</i> <em class=\"fx\">désigne</em> la même personne que <i>je</i> : <i>elle</i>.}, parlent à voix basse.",
+"a": "Antoine de Saint-Exupéry",
+"o": "Pilote de guerre",
+"d": "1942",
+"notes": [],
+"n": 10
+},
+{
+"id": "r5-8",
+"niv": "5",
+"titre": "Les chats bottés",
+"type": "nombre",
+"c": "Remplace <i>le Chat</i> par <i>les deux Chats</i>.",
+"t": "Lorsque {=le Chat|les deux Chats} {eut|eurent#<em class=\"fx\">Passé simple</em> de <i>avoir</i> au pluriel : <i>ils eurent</i>.} ce qu’{il avait|ils avaient#<i>Il</i> <em class=\"fx\">désigne</em> le Chat : <i>ils avaient</i>.} demandé, {il|ils#Le pronom <em class=\"fx\">reprend</em> <i>les deux Chats</i>.} {se botta|se bottèrent#<em class=\"fx\">Passé simple</em> d’un verbe en <i>-er</i> au pluriel : <i>-èrent</i>.} bravement, et, mettant {son sac|leur sac|leurs sacs#<em class=\"fx\">Deux possesseurs</em> : <i>son</i> devient <i>leur</i> (ou <i>leurs</i>).} à {son cou|leur cou|leurs cous#<em class=\"fx\">Deux possesseurs</em> : <i>son</i> devient <i>leur</i> (ou <i>leurs</i>).}, {il|ils#Le pronom <em class=\"fx\">reprend</em> <i>les deux Chats</i>.} en {prit|prirent#<em class=\"fx\">Passé simple</em> de <i>prendre</i> au pluriel : <i>ils prirent</i>.} les cordons avec {ses|leurs#<em class=\"fx\">Deux possesseurs</em>, plusieurs pattes : <i>leurs</i>.} deux pattes de devant, et {s’en alla|s’en allèrent#<em class=\"fx\">Le sujet est</em> encore <i>ils</i> : <i>-èrent</i>.} dans une garenne […].",
+"a": "Charles Perrault",
+"o": "Le Maitre Chat ou le Chat botté",
+"d": "1697",
+"notes": [
+[
+"se botter",
+"mettre ses bottes"
+],
+[
+"garenne",
+"terrain où vivent des lapins"
+]
+],
+"n": 10
+},
+{
+"id": "r4-1",
+"niv": "4",
+"titre": "Un voyage en Grèce",
+"type": "genre",
+"c": "Remplace <i>je</i> par <i>elle</i>.",
+"t": "{Je|Elle#<i>Je</i> <em class=\"fx\">devient</em> <i>elle</i>.} {me souviens|se souvient#Pronom <em class=\"fx\">réfléchi</em> et verbe changent : <i>elle se souvient</i>.} {m’|s’#Le pronom <em class=\"fx\">réfléchi</em> de <i>elle</i> est <i>se</i>, élidé en <i>s’</i>.}être rendu compte — alors {que j’|qu’elle#Devant <i>elle</i>, <i>que</i> <em class=\"fx\">s’élide</em>.} {étais|était#<em class=\"fx\">Imparfait</em> : <i>elle était</i>.} {assis|assise#Participe avec <i>être</i> : <em class=\"fx\">accord avec</em> <i>elle</i>. En revanche, <i>rendu compte</i> ne s’accorde pas.} sur le théâtre — […] de l’étrangeté de ce voyage en Grèce. {J’|Elle#<i>Je</i> <em class=\"fx\">devient</em> <i>elle</i>.} {étais|était#<em class=\"fx\">Imparfait</em> : <i>elle était</i>.} {venu|venue#Participe avec <i>être</i> : <em class=\"fx\">accord avec</em> <i>elle</i>.} ici, {poussé|poussée#Ce participe se rapporte à <i>elle</i> : <em class=\"fx\">féminin singulier</em>.} par les fantômes et les mirages du passé […].",
+"a": "Jacques Lacarrière",
+"o": "L’Été grec",
+"d": "1976",
+"notes": [
+[
+"théâtre",
+"ici, un théâtre antique en plein air"
+],
+[
+"mirage",
+"illusion"
+]
+],
+"n": 10
+},
+{
+"id": "r4-2",
+"niv": "4",
+"titre": "Une mer sous la terre",
+"type": "personne",
+"c": "Remplace <i>je</i> par <i>nous</i> (le narrateur et son oncle).",
+"t": "D’abord {je ne vis|nous ne vîmes#<em class=\"fx\">Passé simple</em> de <i>voir</i> : <i>nous vîmes</i>, avec un accent circonflexe.} rien. {Mes|Nos#<em class=\"fx\">Les yeux des deux personnages</em> : <i>nos</i>.} yeux déshabitués de la lumière se fermèrent brusquement. Lorsque {je pus|nous pûmes#<em class=\"fx\">Passé simple</em> de <i>pouvoir</i> : <i>nous pûmes</i>.} les rouvrir, {je demeurai|nous demeurâmes#<em class=\"fx\">Passé simple</em> des verbes en <i>-er</i> : <i>nous demeurâmes</i>.} encore plus {stupéfait qu’émerveillé|stupéfaits qu’émerveillés#Les deux adjectifs sont attributs de <i>nous</i> : <em class=\"fx\">masculin pluriel</em>.}.",
+"a": "Jules Verne",
+"o": "Voyage au centre de la Terre",
+"d": "1864",
+"notes": [
+[
+"stupéfait",
+"très étonné"
+]
+],
+"n": 5
+},
+{
+"id": "r4-3",
+"niv": "4",
+"titre": "La route de la mer",
+"type": "temps",
+"c": "Récris ce passage au passé : l’imparfait remplace le présent, le plus-que-parfait remplace le passé composé.",
+"t": "La petite route qui {descend|descendait#Présent → <em class=\"fx\">imparfait</em>.} vers la mer {a changé|avait changé#Passé composé → <em class=\"fx\">plus-que-parfait</em> : l’auxiliaire passe à l’imparfait.}, elle aussi. On l’{a élargie|avait élargie#Plus-que-parfait. <i>Élargie</i> reste <em class=\"fx\">au féminin</em> : le COD <i>l’</i> (la route) est placé avant le verbe.}. {~C’était|C’était|Ç’avait été} une pente buissonnière, {c’est|c’était#Présent → <em class=\"fx\">imparfait</em>.} maintenant une avenue pour touristes. Tous les kilomètres on {a planté|avait planté#Passé composé → <em class=\"fx\">plus-que-parfait</em>.} des musées du débarquement.",
+"a": "Jérôme Garcin",
+"o": "Théâtre intime",
+"d": "2003",
+"notes": [
+[
+"buissonnière",
+"bordée de buissons"
+]
+],
+"n": 5
+},
+{
+"id": "r4-4",
+"niv": "4",
+"titre": "Le criminel change de peau",
+"type": "nombre",
+"c": "Remplace <i>le criminel</i> par <i>les criminels</i>.",
+"t": "Ensuite, eh bien {=le criminel|les criminels} {change|changent#Le sujet est <em class=\"fx\">au pluriel</em> : <i>-ent</i>.} de peau. {Vêtu|Vêtus#Ce participe se rapporte à <i>ils</i> : <em class=\"fx\">masculin pluriel</em>.} de l’uniforme {~du policier|du policier|des policiers}, {il|ils#Le pronom <em class=\"fx\">reprend</em> <i>les criminels</i>.} {se glisse|se glissent#Le verbe <em class=\"fx\">suit son sujet</em> : <i>ils se glissent</i>.} dans {sa vie|leur vie|leurs vies#<em class=\"fx\">Plusieurs possesseurs</em> : <i>sa</i> devient <i>leur</i>.}, et {il|ils#Le pronom <em class=\"fx\">reprend</em> <i>les criminels</i>.} {revient|reviennent#<em class=\"fx\">Présent</em> de <i>revenir</i> au pluriel : <i>ils reviennent</i>, avec deux <i>n</i>.} dans {sa ville|leur ville|leurs villes#<em class=\"fx\">Plusieurs possesseurs</em> : <i>leur</i>.} apportant {ses|leurs#<i>Dépouilles</i> est <em class=\"fx\">au pluriel</em> : <i>leurs propres dépouilles</i>.} propres dépouilles comme preuve que {sa|leur#Une seule mission pour tous : <i>leur mission</i>, donc <i>accomplie</i> <em class=\"fx\">ne change pas</em>.} mission de justicier a été accomplie.",
+"a": "Michel Tournier",
+"o": "Le Vent Paraclet",
+"d": "1977",
+"notes": [
+[
+"dépouille",
+"ici, vêtements que l’on a quittés"
+]
+],
+"n": 10
+},
+{
+"id": "r4-5",
+"niv": "4",
+"titre": "Deux hommes dans la tempête",
+"type": "nombre",
+"c": "Remplace <i>un homme</i> par <i>deux hommes</i>.",
+"t": "{=Un homme|Deux hommes} {parait|paraissent#<em class=\"fx\">Présent</em> de <i>paraitre</i> au pluriel : <i>ils paraissent</i>, avec deux <i>s</i>.}, qui {continue|continuent#Le sujet est <i>qui</i>, mis pour <i>deux hommes</i> : <em class=\"fx\">pluriel</em>.} à parler un instant par l’entrebâillement à des gens restés à l’intérieur. La tempête {le|les#Le pronom COD reprend <i>deux hommes</i> : <i>les</i>. Le sujet reste <i>la tempête</i>, donc <i>happe</i> <em class=\"fx\">ne change pas</em>.} happe, agite les pans de {son manteau|leur manteau|leurs manteaux#<em class=\"fx\">Deux possesseurs</em> : <i>leur</i> (chacun le sien) ou <i>leurs manteaux</i>.}, soulève {son chapeau melon|leur chapeau melon|leurs chapeaux melons|leurs chapeaux melon#<em class=\"fx\">Deux possesseurs</em> : <i>leur</i> ou <i>leurs chapeaux melons</i>.} {qu’il|qu’ils#Le pronom <em class=\"fx\">reprend</em> <i>deux hommes</i>.} {rattrape|rattrapent#<em class=\"fx\">Le sujet est</em> <i>ils</i> : <i>-ent</i>.} à temps et {qu’il|qu’ils#Le pronom <em class=\"fx\">reprend</em> <i>deux hommes</i>.} {maintient|maintiennent#<em class=\"fx\">Présent</em> de <i>maintenir</i> au pluriel : deux <i>n</i> et <i>-ent</i>.} sur {sa tête|leur tête|leurs têtes#<em class=\"fx\">Deux possesseurs</em> : <i>leur tête</i> ou <i>leurs têtes</i>.} tout en marchant.",
+"a": "Georges Simenon",
+"o": "Le Chien jaune",
+"d": "1931",
+"notes": [
+[
+"happer",
+"attraper brusquement"
+]
+],
+"n": 10
+},
+{
+"id": "r4-6",
+"niv": "4",
+"titre": "La visite de Baptiste",
+"type": "genre",
+"c": "Remplace <i>Cécile</i> par <i>Baptiste</i> (un homme).",
+"t": "Angèle ne l’avait pas {entendue|entendu#Le COD <i>l’</i>, <em class=\"fx\">placé avant le verbe</em>, désigne maintenant Baptiste : masculin singulier.} arriver. {=Cécile|Baptiste}, après s’être {changée|changé#Le participe <em class=\"fx\">s’accorde</em> avec <i>Baptiste</i>.}, était {venue|venu#Participe avec <i>être</i> : <em class=\"fx\">accord avec</em> le sujet <i>Baptiste</i>.} voir si elle n’avait besoin de rien. De quoi aurait-elle pu avoir besoin ? Angèle {la|le#Le pronom COD désigne Baptiste : <i>le</i>. <i>Elle</i>, juste avant, désigne Angèle et <em class=\"fx\">ne change pas</em>.} fit asseoir. {Elles|Ils#Une femme et un homme : le <em class=\"fx\">masculin pluriel</em>, <i>ils</i>.} parlèrent. Enfin, {=Cécile|Baptiste} parla.",
+"a": "Pascal Mérigeau",
+"o": "Quand Angèle fut seule",
+"d": "1983",
+"notes": [],
+"n": 5
+},
+{
+"id": "r4-7",
+"niv": "4",
+"titre": "Les chèvres s’ennuient",
+"type": "indirect",
+"c": "Récris les paroles de M. Seguin au discours indirect. Commence par <i>Il disait que…</i>",
+"t": "Il disait{ : — C’est| que c’était#Les deux-points et le tiret disparaissent, <i>que</i> introduit les paroles ; le <em class=\"fx\">présent</em> devient imparfait.} fini ; {les chèvres|que les chèvres|et que les chèvres#On <em class=\"fx\">répète</em> <i>que</i> devant chaque parole rapportée.} {s’ennuient|s’ennuyaient#Verbe introducteur au passé : le <em class=\"fx\">présent</em> devient imparfait. L’<i>y</i> revient devant <i>-aient</i>.} chez {moi|lui#<i>Moi</i> <em class=\"fx\">désigne</em> M. Seguin : <i>lui</i>.}, {je n’en garderai|qu’il n’en garderait|et qu’il n’en garderait#<i>Je</i> devient <i>il</i> et le futur devient <em class=\"fx\">conditionnel présent</em>.} pas une.",
+"a": "Alphonse Daudet",
+"o": "Lettres de mon moulin",
+"d": "1869",
+"notes": [],
+"n": 5
+},
+{
+"id": "r4-8",
+"niv": "4",
+"titre": "Traverser la rivière",
+"type": "indirect",
+"c": "Récris les paroles au discours indirect. Commence les paroles par <i>que</i>.",
+"t": "Elle le tâta d’abord, et puis elle m’appela en me disant{ : « Vous| que je#Les deux-points et les guillemets <em class=\"fx\">disparaissent</em> ; <i>vous</i> désigne la narratrice : <i>je</i>.} {pouvez|pouvais#Le <em class=\"fx\">présent</em> devient imparfait, à la première personne du singulier.} {vous y|m’y#Le pronom <em class=\"fx\">réfléchi</em> suit le sujet : <i>je… m’y risquer</i>.} risquer, {vous n’en|que je n’en|et que je n’en#On <em class=\"fx\">répète</em> <i>que</i> ; <i>vous</i> devient <i>je</i>.} {aurez|aurais#Le futur devient <em class=\"fx\">conditionnel présent</em> : <i>j’aurais</i>, avec un <i>s</i>.} guère plus haut que les genoux.{= »|}",
+"a": "George Sand",
+"o": "Histoire de ma vie",
+"d": "1855",
+"notes": [
+[
+"le tâta",
+"toucha le sable (dans le jeu, une rivière est dessinée à la craie)"
+],
+[
+"guère",
+"pas beaucoup"
+]
+],
+"n": 5
+},
+{
+"id": "r3-1",
+"niv": "3",
+"titre": "À la mairie",
+"type": "double",
+"c": "Remplace <i>je</i> par <i>ils</i> et mets les verbes au passé composé au plus-que-parfait.",
+"t": "En vous voyant entrer, {je me suis|ils s’étaient#Personne et temps changent : l’auxiliaire <i>être</i> passe à l’<em class=\"fx\">imparfait</em>, <i>ils s’étaient</i>.} {douté|doutés#<i>Se douter</i> est <em class=\"fx\">toujours</em> pronominal : le participe s’accorde avec <i>ils</i>.} de quelque chose, {j’ai|ils avaient#L’auxiliaire <i>avoir</i> passe à l’<em class=\"fx\">imparfait</em>. <i>Envoyé</i> ne s’accorde pas avec le sujet.} envoyé à la mairie, et voici ce qu’on {m’|leur#Le <em class=\"fx\">pronom COI</em> <i>me</i> devient <i>leur</i>, sans <i>s</i>.} {a|avait#Le sujet est <i>on</i> : <em class=\"fx\">troisième personne du singulier</em>.} répondu.",
+"a": "Victor Hugo",
+"o": "Les Misérables",
+"d": "1862",
+"notes": [],
+"n": 5
+},
+{
+"id": "r3-2",
+"niv": "3",
+"titre": "La femme imaginaire",
+"type": "double",
+"c": "C’est Robert qui raconte : remplace <i>il</i> et <i>Robert</i> par <i>je</i>, et <i>nous</i> par <i>ils</i>.",
+"t": "Un jour, par exemple, {il était|j’étais#<em class=\"fx\">Imparfait</em> de <i>être</i> à la première personne : <i>j’étais</i>.} entré dans le block mimant l’attitude d’un homme qui donne le bras à une femme. {Nous étions|Ils étaient#<i>Nous</i> (les prisonniers) <em class=\"fx\">devient</em> <i>ils</i>.} écroulés dans {nos|leurs#<em class=\"fx\">Le déterminant suit</em> le possesseur : <i>ils</i>, donc <i>leurs</i>.} coins, sales, écœurés, désespérés […]. {Robert traversa|Je traversai#Robert, c’est maintenant <i>je</i> ; <em class=\"fx\">passé simple</em> : <i>je traversai</i>, sans <i>s</i>.} la baraque, continuant à offrir le bras à la femme imaginaire, sous {nos|leurs#<em class=\"fx\">Les regards des prisonniers</em> : <i>leurs</i>.} regards médusés […].",
+"a": "Romain Gary",
+"o": "Les Racines du ciel",
+"d": "1956",
+"notes": [
+[
+"block",
+"baraque d’un camp de prisonniers"
+],
+[
+"médusé",
+"stupéfait"
+]
+],
+"n": 5
+},
+{
+"id": "r3-3",
+"niv": "3",
+"titre": "Le Livre de ma mère",
+"type": "double",
+"c": "Mets ce passage à la troisième personne du masculin singulier et à l’imparfait. Le passé composé devient un plus-que-parfait.",
+"t": "{Je|Il#<i>Je</i> <em class=\"fx\">devient</em> <i>il</i>.} ne la {veux|voulait#<em class=\"fx\">Imparfait</em> : <i>il voulait</i>.} pas dans les rêves, {je|il#<i>Je</i> <em class=\"fx\">devient</em> <i>il</i>.} la {veux|voulait#<em class=\"fx\">Imparfait</em> : <i>il voulait</i>.} dans la vie, ici, avec {moi|lui#<i>Moi</i> <em class=\"fx\">désigne</em> la même personne que <i>je</i> : <i>lui</i>.}, bien vêtue par son fils. Elle {m’a|l’avait#<i>Me</i> (COD) devient <i>le</i>, élidé en <i>l’</i> ; le <em class=\"fx\">passé composé</em> devient plus-que-parfait.} porté pendant neuf mois et elle n’{est|était#<em class=\"fx\">Le sujet est</em> <i>elle</i> (la mère) : <i>elle n’était</i>.} plus là. {Je suis|Il était#Personne et <em class=\"fx\">temps change</em>nt ensemble.} un fruit sans arbre, un poussin sans poule, un lionceau tout seul dans le désert et {j’|il#<i>Je</i> <em class=\"fx\">devient</em> <i>il</i>.} {ai|avait#<em class=\"fx\">Imparfait</em> de <i>avoir</i> : <i>il avait</i>.} froid.",
+"a": "Albert Cohen",
+"o": "Le Livre de ma mère",
+"d": "1954",
+"notes": [],
+"n": 10
+},
+{
+"id": "r3-4",
+"niv": "3",
+"titre": "Une nuit à Arles",
+"type": "double",
+"c": "Remplace <i>nous</i> par <i>elles</i> et mets les verbes au passé composé.",
+"t": "En dépit de ce double pilotage, {nous arrivâmes|elles sont arrivées#<i>Arriver</i> se conjugue avec <i>être</i> : le participe <em class=\"fx\">s’accorde</em> avec <i>elles</i>.} sans encombre jusqu’à Arles où {nous nous|elles se#Le sujet et le pronom <em class=\"fx\">réfléchi</em> changent ensemble.} {arrêtâmes|sont arrêtées#Verbe pronominal : auxiliaire <i>être</i>, participe <em class=\"fx\">au féminin</em> pluriel.} pour passer la nuit. Peu {habitués|habituées#Ce participe se rapporte à <i>elles</i> : <em class=\"fx\">féminin pluriel</em>.} à fréquenter les hôtels, mis à part le Claridge, {nous choisîmes naïvement|elles ont choisi naïvement|elles ont naïvement choisi#<i>Choisir</i> se conjugue avec <i>avoir</i> : le participe ne <em class=\"fx\">s’accorde</em> pas avec le sujet.} un bouiboui de dernière classe.",
+"a": "Claude Michelet",
+"o": "Une fois sept",
+"d": "1982",
+"notes": [
+[
+"en dépit de",
+"malgré"
+],
+[
+"bouiboui",
+"hôtel ou café de mauvaise qualité (familier)"
+]
+],
+"n": 5
+},
+{
+"id": "r3-5",
+"niv": "3",
+"titre": "Les dix questions",
+"type": "double",
+"c": "Remplace <i>je</i> par <i>ils</i> et mets les verbes au passé composé.",
+"t": "{Je récite|Ils ont récité#<em class=\"fx\">Passé composé</em> avec <i>avoir</i> : le participe ne s’accorde pas avec <i>ils</i>.} tout bas dans {ma tête|leur tête|leurs têtes#<em class=\"fx\">Plusieurs possesseurs</em> : <i>ma</i> devient <i>leur</i>.}. Les dix questions {défilent|ont défilé#<em class=\"fx\">Passé composé</em> avec <i>avoir</i> : pas d’accord avec le sujet <i>les dix questions</i>.} une à une comme un calvaire. {Je les sais|Ils les ont sues#Le COD <i>les</i> (les questions) est <em class=\"fx\">placé avant l’auxiliaire <i>avoir</i> </em>: <i>sues</i>, féminin pluriel.} toutes par cœur. Même pas une tordue pour atténuer {mes|leurs#<em class=\"fx\">Les regrets sont ceux des élèves</em> : <i>leurs regrets</i>.} regrets.",
+"a": "Daniel Picouly",
+"o": "Le Champ de personne",
+"d": "1995",
+"notes": [
+[
+"calvaire",
+"longue souffrance"
+],
+[
+"tordue",
+"ici, question piège"
+]
+],
+"n": 5
+},
+{
+"id": "r3-6",
+"niv": "3",
+"titre": "L’heure de la dictée",
+"type": "double",
+"c": "Remplace <i>je</i> par <i>les élèves</i> et le présent par l’imparfait. Le passé composé devient un plus-que-parfait.",
+"t": "La dictée {est|était#Présent → <em class=\"fx\">imparfait</em>.} le meilleur moyen {qu’a|qu’avait#Passé composé → <em class=\"fx\">plus-que-parfait</em> : <i>qu’avait trouvé le maitre</i> (sujet inversé).} trouvé le maitre pour {~nous|les} calmer au retour de la gymnastique. Dès que {=je|les élèves} {l’aperçois|l’apercevaient#Le sujet est <i>les élèves</i> : <i>-aient</i>. <i>L’</i> désigne le maitre et <em class=\"fx\">ne change pas</em>.} sur le pas de la porte de la classe, la sueur {se glace|se glaçait#Le sujet est <i>la sueur</i> : <em class=\"fx\">singulier</em>. Cédille devant <i>a</i>.} le long de {ma colonne vertébrale|leur colonne vertébrale|leurs colonnes vertébrales#<em class=\"fx\">Plusieurs possesseurs</em> : <i>ma</i> devient <i>leur</i>.}.",
+"a": "Daniel Picouly",
+"o": "Le Champ de personne",
+"d": "1995",
+"notes": [],
+"n": 5
+},
+{
+"id": "r3-7",
+"niv": "3",
+"titre": "Le bucheron et sa femme",
+"type": "indirect",
+"c": "Récris les paroles du bucheron au discours indirect.",
+"t": "Il lui dit, le cœur serré de douleur{ : « Tu|, qu’elle#Les deux-points et les guillemets <em class=\"fx\">disparaissent</em>, <i>que</i> introduit les paroles ; <i>tu</i> désigne la bucheronne : <i>elle</i>.} {vois|voyait#Verbe introducteur au passé : le <em class=\"fx\">présent</em> devient imparfait.} bien {que nous|qu’ils#<i>Nous</i> <em class=\"fx\">désigne</em> le bucheron et sa femme : <i>ils</i>.} ne {pouvons|pouvaient#Présent → <em class=\"fx\">imparfait</em>, au pluriel : <i>ils pouvaient</i>.} plus nourrir {nos|leurs#<em class=\"fx\">Les enfants des deux parents</em> : <i>leurs</i>.} enfants ; {je|qu’il|et qu’il#On <em class=\"fx\">répète</em> <i>que</i> ; <i>je</i> désigne le bucheron : <i>il</i>.} ne {saurais|saurait#Le conditionnel reste au conditionnel ; <em class=\"fx\">seule la personne change</em>.} les voir mourir de faim devant {mes|ses#<em class=\"fx\">Les yeux du bucheron</em> : <i>ses</i>.} yeux, et {que je suis|qu’il était#Présent → <em class=\"fx\">imparfait</em>, troisième personne.} résolu de les mener perdre {demain|le lendemain#L’indication de <em class=\"fx\">temps change</em> : <i>demain</i> devient <i>le lendemain</i>.} au bois […].{= »|}",
+"a": "Charles Perrault",
+"o": "Le Petit Poucet",
+"d": "1697",
+"notes": [
+[
+"je ne saurais",
+"je ne pourrais pas"
+],
+[
+"résolu de",
+"décidé à"
+]
+],
+"n": 10
+},
+{
+"id": "r3-8",
+"niv": "3",
+"titre": "Un reflet de la mer",
+"type": "genre",
+"c": "Remplace la première personne par la troisième personne du féminin singulier.",
+"t": "Pour la connaitre ainsi, la mer, {l’avais-je|l’avait-elle#Sujet inversé : <em class=\"fx\">le verbe et le pronom changent</em>, le trait d’union reste.} déjà vue ? Peut-être, inconsciemment, lorsque vers l’âge de cinq ou six mois, on {m’avait emmené|l’avait emmenée#<i>Me</i> devient <i>l’</i> ; ce COD <em class=\"fx\">féminin</em> est placé avant <i>avoir</i> : <i>emmenée</i>.} dans l’« ile », chez une grand-tante, sœur de {ma|sa#<em class=\"fx\">La grand-mère du personnage</em> : <i>sa</i>.} grand-mère. Ou bien avait-elle été si souvent regardée par {mes|ses#<em class=\"fx\">Les ancêtres du personnage</em> : <i>ses</i>.} ancêtres marins, {que j’étais né|qu’elle était née#<i>Que</i> <em class=\"fx\">s’élide</em> devant <i>elle</i>, et le participe avec <i>être</i> s’accorde : <i>née</i>. Plus haut, <i>avait-elle</i> désigne la mer et ne change pas.} ayant déjà dans la tête un reflet de son immensité.",
+"a": "Pierre Loti",
+"o": "Le Roman d’un enfant",
+"d": "1890",
+"notes": [],
+"n": 5
+}
+],
+"c": {
+"reecriture-3-blanche": {
+"titre": "Changer le genre",
+"p": [
+{
+"titre": "Une passion violente",
+"type": "genre",
+"c": "Remplace <i>je</i> par <i>elle</i>.",
+"t": "{J’|Elle#<i>Je</i> <em class=\"fx\">devient</em> <i>elle</i>.} {avais|avait#<em class=\"fx\">Imparfait</em> : <i>elle avait</i>.} déjà près de neuf ans {lorsque je tombai|lorsqu’elle tomba#<i>Lorsque</i> <em class=\"fx\">s’élide</em> devant <i>elle</i> ; passé simple : <i>elle tomba</i>.} {amoureux|amoureuse#Attribut du sujet <i>elle</i> : <em class=\"fx\">féminin</em>.} pour la première fois. {Je|Elle#<i>Je</i> <em class=\"fx\">devient</em> <i>elle</i>.} {fus|fut#<em class=\"fx\">Passé simple</em> de <i>être</i> : <i>elle fut</i>, sans accent.} {~tout|tout|toute} {entier|entière#L’adjectif <em class=\"fx\">s’accorde</em> avec <i>elle</i>.} {aspiré|aspirée#Participe avec <i>être</i> : <em class=\"fx\">accord avec</em> <i>elle</i>.} par une passion violente, totale, qui {m’|lui#<em class=\"fx\">Pronom COI</em> (empoisonner l’existence <b>à</b> quelqu’un) : <i>lui</i>.} empoisonna complètement l’existence et faillit même {me|lui#<em class=\"fx\">Pronom COI</em> (couter la vie <b>à</b> quelqu’un) : <i>lui</i>.} couter la vie.",
+"a": "Romain Gary",
+"o": "La Promesse de l’aube",
+"d": "1960",
+"notes": [],
+"n": 10
+}
+]
+},
+"reecriture-3-jaune": {
+"titre": "Changer le nombre",
+"p": [
+{
+"titre": "Le jeu de la rivière",
+"type": "nombre",
+"c": "Remplace <i>Hippolyte</i> par <i>ils</i>. Le groupe <i>le rôle du maladroit ou de l’homme ivre</i> ne change pas.",
+"t": "{Hippolyte|Ils#<em class=\"fx\">La consigne donne</em> ce changement ; la majuscule reste en début de phrase.} {s’était|s’étaient#L’auxiliaire <em class=\"fx\">s’accorde</em> avec <i>ils</i>.} déjà {noyé|noyés#Participe d’un verbe pronominal : <em class=\"fx\">accord avec</em> <i>ils</i>.} plusieurs fois, nous {l’|les#Le COD <em class=\"fx\">désigne</em> maintenant plusieurs enfants : <i>les</i>.} aidions à se retirer des grands trous où {il|ils#Le pronom <em class=\"fx\">reprend</em> Hippolyte, donc <i>ils</i>.} {tombait|tombaient#<em class=\"fx\">Imparfait</em> au pluriel : <i>-aient</i>.} toujours, car {il|ils#Le pronom <em class=\"fx\">reprend</em> Hippolyte, donc <i>ils</i>.} {faisait|faisaient#<em class=\"fx\">Imparfait</em> au pluriel : <i>-aient</i>.} le rôle du maladroit ou de l’homme ivre, et {il|ils#Le pronom <em class=\"fx\">reprend</em> Hippolyte, donc <i>ils</i>.} {nageait|nageaient#<em class=\"fx\">Imparfait</em> au pluriel ; l’<i>e</i> reste après le <i>g</i>.} à sec sur le carreau en se débattant et en se lamentant.",
+"a": "George Sand",
+"o": "Histoire de ma vie",
+"d": "1855",
+"notes": [
+[
+"carreau",
+"sol carrelé"
+]
+],
+"n": 10
+}
+]
+},
+"reecriture-3-orange": {
+"titre": "Changer la personne",
+"p": [
+{
+"titre": "La rage de lire",
+"type": "personne",
+"c": "Remplace <i>je</i> par <i>nous</i>.",
+"t": "{Je contractai|Nous contractâmes#<em class=\"fx\">Passé simple</em> : <i>nous contractâmes</i>, avec un accent circonflexe.} la rage de lire, de tout lire, de lire matin, midi et soir. Et lorsque toutes lumières éteintes, {je me confectionnais|nous nous confectionnions#Pronom <em class=\"fx\">réfléchi</em> : <i>nous nous</i>. Imparfait : <i>-ions</i>.} une tente avec {mon drap|notre drap|nos draps#Le possesseur <em class=\"fx\">devient</em> <i>nous</i> : <i>notre</i>.} et un balai et {je m’|nous nous#Le sujet et le pronom <em class=\"fx\">réfléchi</em> changent ensemble.} {usais|usions#<em class=\"fx\">Imparfait</em> : <i>nous usions</i>.} les yeux à la lueur d’une torche électrique.",
+"a": "Ernest Pépin",
+"o": "Coulée d’or",
+"d": "1995",
+"notes": [
+[
+"contracter",
+"attraper, comme une maladie"
+]
+],
+"n": 5
+}
+]
+},
+"reecriture-3-verte": {
+"titre": "Changer le temps",
+"p": [
+{
+"titre": "Quasimodo et Notre-Dame",
+"type": "temps",
+"c": "Transpose les verbes au présent de l’indicatif. Le plus-que-parfait devient un passé composé.",
+"t": "Quasimodo {était|est#Imparfait → <em class=\"fx\">présent</em>.} donc carillonneur de Notre-Dame. Avec le temps, il {s’était|s’est#Plus-que-parfait → <em class=\"fx\">passé composé</em> : l’auxiliaire passe au présent.} formé je ne sais quel lien intime qui {unissait|unit#<em class=\"fx\">Présent</em> de <i>unir</i> : <i>il unit</i>.} le sonneur à l’église. Séparé à jamais du monde par la double fatalité de sa naissance inconnue et de sa nature difforme […], le pauvre malheureux {s’était|s’est#Plus-que-parfait → <em class=\"fx\">passé composé</em>.} accoutumé à ne rien voir dans ce monde au-delà des religieuses murailles qui {l’avaient|l’ont#<em class=\"fx\">Le sujet est</em> <i>qui</i>, mis pour <i>les murailles</i> : <i>ont</i>.} recueilli à leur ombre.",
+"a": "Victor Hugo",
+"o": "Notre-Dame de Paris",
+"d": "1831",
+"notes": [
+[
+"carillonneur",
+"celui qui sonne les cloches"
+],
+[
+"difforme",
+"dont le corps est déformé"
+]
+],
+"n": 5
+}
+]
+},
+"reecriture-3-bleue": {
+"titre": "Passer au discours indirect",
+"p": [
+{
+"titre": "Un si pauvre lot",
+"type": "indirect",
+"c": "Récris les paroles au discours indirect. Commence par <i>Il disait que ses frères…</i>",
+"t": "{=« Mes frères, disait-il,|Il disait que ses frères} {pourront|pourraient#Verbe introducteur au passé : le futur devient <em class=\"fx\">conditionnel présent</em>.} gagner {~leur vie|leur vie} honnêtement en se mettant ensemble ; {~pour|que pour|et que pour} {moi|lui#<i>Moi</i> <em class=\"fx\">désigne</em> le jeune homme : <i>lui</i>.}, {lorsque j’|lorsqu’il#<i>Je</i> devient <i>il</i> ; <i>lorsque</i> <em class=\"fx\">s’élide</em> : <i>lorsqu’il</i>.} {aurai|aurait#Futur antérieur → <em class=\"fx\">conditionnel passé</em>.} mangé {mon|son#<em class=\"fx\">Le chat du jeune homme</em> : <i>son</i>.} chat, et {que je|qu’il#<i>Je</i> devient <i>il</i>, et <i>que</i> <em class=\"fx\">s’élide</em>.} {me|se#Pronom <em class=\"fx\">réfléchi</em> de <i>il</i> : <i>se</i>.} {serai|serait#Futur antérieur → <em class=\"fx\">conditionnel passé</em>.} fait un manchon de sa peau, {~il|il|qu’il|et qu’il} {faudra|faudrait#Futur → <em class=\"fx\">conditionnel présent</em>.} {que je meure|qu’il meure|qu’il mourût#<i>Je</i> <em class=\"fx\">devient</em> <i>il</i>. Le subjonctif reste au subjonctif : <i>qu’il meure</i>.} de faim.{= »|}",
+"a": "Charles Perrault",
+"o": "Le Maitre Chat ou le Chat botté",
+"d": "1697",
+"notes": [
+[
+"manchon",
+"fourrure où l’on glisse ses mains pour les réchauffer"
+]
+],
+"n": 10
+}
+]
+},
+"reecriture-3-marron": {
+"titre": "Deux changements à la fois",
+"p": [
+{
+"titre": "Le frémissement d’aise",
+"type": "double",
+"c": "Mets les verbes au présent de l’indicatif et remplace <i>le grand Michu</i> par <i>les deux garçons</i>.",
+"t": "Aussi, pendant que {le grand Michu|les deux garçons#La consigne donne ce changement : tout ce qui reprend Michu passe <em class=\"fx\">au pluriel</em>.} {parlait|parlent#Le sujet est <i>les deux garçons</i> : <em class=\"fx\">présent</em>, <i>-ent</i>.}, {étais-je|suis-je#Sujet inversé : <i>je</i> <em class=\"fx\">ne change pas</em>, le verbe passe au présent.} en admiration devant {lui|eux#Le pronom <em class=\"fx\">reprend</em> <i>les deux garçons</i> : <i>eux</i>.}. {Il|Ils#Le pronom <em class=\"fx\">reprend</em> <i>les deux garçons</i>.} {m’initia|m’initient#<em class=\"fx\">Présent</em> : <i>ils initient</i>. <i>M’</i> désigne le narrateur et ne change pas.} d’un ton un peu rude, comme un conscrit dans l’énergie duquel on a une médiocre confiance. Cependant, le frémissement d’aise, l’air d’extase enthousiaste que je {devais|dois#<em class=\"fx\">Présent</em> de <i>devoir</i> : <i>je dois</i>.} avoir en {l’|les#Le COD <em class=\"fx\">désigne</em> les deux garçons : <i>les écoutant</i>.} écoutant, {finirent|finissent#Le sujet est <i>le frémissement… l’air…</i> : <em class=\"fx\">pluriel</em>, au présent.} par {lui|leur#<em class=\"fx\">Pronom COI pluriel</em> : <i>leur</i>, sans <i>s</i>.} donner une meilleure opinion de moi.",
+"a": "Émile Zola",
+"o": "« Le Grand Michu »",
+"d": "1874",
+"notes": [
+[
+"conscrit",
+"jeune soldat"
+],
+[
+"médiocre",
+"ici, faible"
+]
+],
+"n": 10
+}
+]
+},
+"reecriture-3-noire": {
+"titre": "Bilan : deux réécritures, comme au brevet",
+"p": [
+{
+"titre": "Marguerite, volontaire",
+"type": "nombre",
+"c": "Remplace <i>Marguerite</i> par <i>elles</i>.",
+"t": "{=Marguerite|Elles} {s’était|s’étaient#L’auxiliaire <em class=\"fx\">s’accorde</em> avec <i>elles</i>.} {portée|portées#Participe d’un verbe pronominal : <em class=\"fx\">féminin pluriel</em>.} {~volontaire|volontaires}. {Elle était|Elles étaient#Le pronom et le verbe passent ensemble <em class=\"fx\">au pluriel</em>.} à cette époque aussi {belle|belles#Attribut du sujet <i>elles</i> : <em class=\"fx\">féminin pluriel</em>.} {qu’inutile|qu’inutiles#Second attribut du même sujet : lui aussi <em class=\"fx\">au pluriel</em>.}. {Son|Leur#Un seul père, plusieurs filles : <i>leur père</i>, <em class=\"fx\">sans <i>s</i></em>.} père était un orfèvre fortuné, et {elle|elles#Le pronom <em class=\"fx\">reprend</em> <i>elles</i>.} ne {manquait|manquaient#<em class=\"fx\">Imparfait</em> au pluriel : <i>-aient</i>.} pas de prétendants, tous réformés ou embusqués. {Elle|Elles#Le pronom <em class=\"fx\">reprend</em> <i>elles</i>.} {rêvait|rêvaient#<em class=\"fx\">Imparfait</em> au pluriel ; l’accent circonflexe de <i>rêver</i> reste.} de s’éprendre d’un homme courageux.",
+"a": "Marc Dugain",
+"o": "La Chambre des officiers",
+"d": "1999",
+"notes": [
+[
+"orfèvre",
+"artisan qui travaille les métaux précieux"
+],
+[
+"embusqué",
+"soldat qui a trouvé un poste loin du danger"
+]
+],
+"n": 10
+},
+{
+"titre": "Le frère inconnu",
+"type": "double",
+"c": "Mets <i>frère</i> au pluriel et remplace <i>je</i> par <i>nous</i>. Mets le premier verbe au plus-que-parfait et fais toutes les modifications nécessaires dans le système du passé.",
+"t": "Comme {j’ai|nous avions#Plus-que-parfait à la <em class=\"fx\">première personne du pluriel</em>.} rêvé de {ce « frère » inconnu|ces « frères » inconnus#Déterminant, nom et adjectif <em class=\"fx\">s’accordent</em> ensemble.} ! Comme {je l’|nous les#<i>Je</i> <em class=\"fx\">devient</em> <i>nous</i> ; le COD désigne maintenant plusieurs frères : <i>les</i>.} {ai|avions#Plus-que-parfait : l’auxiliaire est à l’<em class=\"fx\">imparfait</em>.} {chéri|chéris#Le COD <i>les</i> est <em class=\"fx\">placé avant <i>avoir</i> </em>: masculin pluriel.}, {cet enfant|ces enfants#Le groupe reprend <i>frères</i> : <em class=\"fx\">pluriel</em>.} du bout du monde, {ce petit garçon|ces petits garçons#Le groupe reprend <i>frères</i> : <em class=\"fx\">pluriel</em>.} que {j’avais|nous avions#<em class=\"fx\">Première personne du pluriel</em>.} sans {qu’il le sache|qu’ils le sachent|qu’ils le sussent#Le sujet est <i>ils</i> (les frères). Le subjonctif <em class=\"fx\">présent</em> reste possible ; <i>sussent</i> est aussi admis.} {sauvé|sauvés#Le COD <i>que</i>, mis pour <i>ces petits garçons</i>, est <em class=\"fx\">placé avant <i>avoir</i> </em>: <i>sauvés</i>.} de l’anonymat.",
+"a": "Jean-Bertrand Pontalis",
+"o": "Le Dormeur éveillé",
+"d": "2004",
+"notes": [
+[
+"anonymat",
+"fait d’être inconnu"
+]
+],
+"n": 10
+}
+]
+}
+}
+};
+
+;
 /* La fabrique des mots : banque produite par gen_fabrique/gen.py (ne pas modifier à la main). Sources : guide Éduscol de terminologie grammaticale, tableaux de préfixes, suffixes et radicaux des manuels (voir gen_fabrique/morphemes.txt). */
 window.FABRIQUE_BANQUE = {"M":[{"id":"re","t":"P","f":"re-","v":["ré-","r-"],"s":"de nouveau ; en arrière","n":"6","o":"latin","th":"Temps et ordre"},{"id":"de","t":"P","f":"dé-","v":["dés-","de-"],"s":"défaire, enlever ; le contraire de","n":"6","o":"latin","th":"Négation, contraire"},{"id":"in","t":"P","f":"in-","v":["im-","il-","ir-"],"s":"pas, le contraire de","n":"6","o":"latin","th":"Négation, contraire"},{"id":"inD","t":"P","f":"in-","v":["im-"],"s":"dans, vers l’intérieur","n":"4","o":"latin","th":"Lieu, direction"},{"id":"mal","t":"P","f":"mal-","v":[],"s":"mal, pas bien","n":"6","o":"latin","th":"Négation, contraire"},{"id":"me","t":"P","f":"mé-","v":["més-"],"s":"mal, de travers","n":"5","o":"germanique","th":"Négation, contraire"},{"id":"a","t":"P","f":"a-","v":["an-"],"s":"sans, pas","n":"4","o":"grec","th":"Négation, contraire"},{"id":"anti","t":"P","f":"anti-","v":["ant-"],"s":"contre","n":"5","o":"grec","th":"Négation, contraire"},{"id":"contre","t":"P","f":"contre-","v":["contra-"],"s":"contre, en sens contraire","n":"5","o":"latin","th":"Négation, contraire"},{"id":"non","t":"P","f":"non-","v":[],"s":"pas","n":"5","o":"latin","th":"Négation, contraire"},{"id":"dys","t":"P","f":"dys-","v":[],"s":"mal, avec difficulté","n":"3","o":"grec","th":"Négation, contraire"},{"id":"para","t":"P","f":"para-","v":[],"s":"qui protège contre","n":"5","o":"italien","th":"Négation, contraire"},{"id":"pre","t":"P","f":"pré-","v":[],"s":"avant","n":"6","o":"latin","th":"Temps et ordre"},{"id":"post","t":"P","f":"post-","v":[],"s":"après","n":"4","o":"latin","th":"Temps et ordre"},{"id":"pro","t":"P","f":"pro-","v":[],"s":"en avant ; avant","n":"4","o":"latin","th":"Temps et ordre"},{"id":"retro","t":"P","f":"rétro-","v":[],"s":"en arrière","n":"3","o":"latin","th":"Temps et ordre"},{"id":"neo","t":"P","f":"néo-","v":[],"s":"nouveau","n":"3","o":"grec","th":"Temps et ordre"},{"id":"paleo","t":"P","f":"paléo-","v":[],"s":"ancien","n":"4","o":"grec","th":"Temps et ordre"},{"id":"archeo","t":"P","f":"archéo-","v":[],"s":"ancien","n":"4","o":"grec","th":"Temps et ordre"},{"id":"sous","t":"P","f":"sous-","v":["sou-"],"s":"en dessous","n":"6","o":"latin","th":"Lieu, direction"},{"id":"sur","t":"P","f":"sur-","v":[],"s":"au-dessus ; trop","n":"6","o":"latin","th":"Lieu, direction"},{"id":"super","t":"P","f":"super-","v":[],"s":"au-dessus ; plus que","n":"5","o":"latin","th":"Intensité"},{"id":"hyper","t":"P","f":"hyper-","v":[],"s":"au-delà, beaucoup trop","n":"4","o":"grec","th":"Intensité"},{"id":"hypo","t":"P","f":"hypo-","v":[],"s":"en dessous","n":"3","o":"grec","th":"Lieu, direction"},{"id":"ultra","t":"P","f":"ultra-","v":[],"s":"au-delà, extrêmement","n":"4","o":"latin","th":"Intensité"},{"id":"archi","t":"P","f":"archi-","v":[],"s":"tout à fait, au plus haut point","n":"4","o":"grec","th":"Intensité"},{"id":"extra","t":"P","f":"extra-","v":[],"s":"en dehors de ; très","n":"5","o":"latin","th":"Lieu, direction"},{"id":"inter","t":"P","f":"inter-","v":[],"s":"entre","n":"5","o":"latin","th":"Lieu, direction"},{"id":"entre","t":"P","f":"entre-","v":["entr-"],"s":"entre ; à moitié ; l’un l’autre","n":"5","o":"latin","th":"Lieu, direction"},{"id":"trans","t":"P","f":"trans-","v":[],"s":"à travers, de l’autre côté","n":"4","o":"latin","th":"Lieu, direction"},{"id":"en","t":"P","f":"en-","v":["em-"],"s":"dans, mettre dans","n":"6","o":"latin","th":"Lieu, direction"},{"id":"ex","t":"P","f":"ex-","v":["é-"],"s":"hors de, vers l’extérieur","n":"4","o":"latin","th":"Lieu, direction"},{"id":"ad","t":"P","f":"ad-","v":["a-","ac-","ap-","at-"],"s":"vers, à","n":"5","o":"latin","th":"Lieu, direction"},{"id":"peri","t":"P","f":"péri-","v":[],"s":"autour","n":"3","o":"grec","th":"Lieu, direction"},{"id":"circon","t":"P","f":"circon-","v":[],"s":"autour","n":"3","o":"latin","th":"Lieu, direction"},{"id":"dia","t":"P","f":"dia-","v":[],"s":"à travers","n":"4","o":"grec","th":"Lieu, direction"},{"id":"epi","t":"P","f":"épi-","v":[],"s":"sur, au-dessus","n":"3","o":"grec","th":"Lieu, direction"},{"id":"tele","t":"P","f":"télé-","v":["téle-"],"s":"loin, à distance","n":"5","o":"grec","th":"Lieu, direction"},{"id":"co","t":"P","f":"co-","v":["con-","com-","col-","cor-"],"s":"avec, ensemble","n":"5","o":"latin","th":"Avec, ensemble"},{"id":"syn","t":"P","f":"syn-","v":["sym-"],"s":"avec, ensemble","n":"3","o":"grec","th":"Avec, ensemble"},{"id":"auto","t":"P","f":"auto-","v":[],"s":"soi-même","n":"5","o":"grec","th":"Avec, ensemble"},{"id":"homo","t":"P","f":"homo-","v":[],"s":"même, semblable","n":"3","o":"grec","th":"Avec, ensemble"},{"id":"bien","t":"P","f":"bien-","v":[],"s":"bien","n":"5","o":"latin","th":"Manière"},{"id":"eu","t":"P","f":"eu-","v":[],"s":"bien, agréablement","n":"3","o":"grec","th":"Manière"},{"id":"ortho","t":"P","f":"ortho-","v":[],"s":"droit, correct","n":"4","o":"grec","th":"Manière"},{"id":"vice","t":"P","f":"vice-","v":[],"s":"à la place de","n":"4","o":"latin","th":"Manière"},{"id":"mi","t":"P","f":"mi-","v":[],"s":"à moitié, au milieu","n":"6","o":"latin","th":"Nombre et mesure"},{"id":"demi","t":"P","f":"demi-","v":[],"s":"à moitié","n":"6","o":"latin","th":"Nombre et mesure"},{"id":"semi","t":"P","f":"semi-","v":[],"s":"à moitié","n":"4","o":"latin","th":"Nombre et mesure"},{"id":"hemi","t":"P","f":"hémi-","v":[],"s":"à moitié","n":"3","o":"grec","th":"Nombre et mesure"},{"id":"uni","t":"P","f":"uni-","v":[],"s":"un seul","n":"5","o":"latin","th":"Nombre et mesure"},{"id":"mono","t":"P","f":"mono-","v":["mon-"],"s":"un seul","n":"4","o":"grec","th":"Nombre et mesure"},{"id":"bi","t":"P","f":"bi-","v":["bis-"],"s":"deux","n":"6","o":"latin","th":"Nombre et mesure"},{"id":"tri","t":"P","f":"tri-","v":[],"s":"trois","n":"6","o":"latin","th":"Nombre et mesure"},{"id":"quadri","t":"P","f":"quadri-","v":["quadru-"],"s":"quatre","n":"4","o":"latin","th":"Nombre et mesure"},{"id":"penta","t":"P","f":"penta-","v":[],"s":"cinq","n":"4","o":"grec","th":"Nombre et mesure"},{"id":"hexa","t":"P","f":"hexa-","v":[],"s":"six","n":"4","o":"grec","th":"Nombre et mesure"},{"id":"octo","t":"P","f":"octo-","v":[],"s":"huit","n":"4","o":"grec","th":"Nombre et mesure"},{"id":"cent","t":"P","f":"cent-","v":["centi-"],"s":"cent ; centième","n":"5","o":"latin","th":"Nombre et mesure"},{"id":"milli","t":"P","f":"milli-","v":[],"s":"mille ; millième","n":"5","o":"latin","th":"Nombre et mesure"},{"id":"kilo","t":"P","f":"kilo-","v":[],"s":"mille","n":"5","o":"grec","th":"Nombre et mesure"},{"id":"multi","t":"P","f":"multi-","v":[],"s":"nombreux, plusieurs","n":"5","o":"latin","th":"Nombre et mesure"},{"id":"poly","t":"P","f":"poly-","v":[],"s":"plusieurs","n":"4","o":"grec","th":"Nombre et mesure"},{"id":"micro","t":"P","f":"micro-","v":[],"s":"très petit","n":"5","o":"grec","th":"Nombre et mesure"},{"id":"mini","t":"P","f":"mini-","v":[],"s":"très petit","n":"6","o":"latin","th":"Nombre et mesure"},{"id":"mega","t":"P","f":"méga-","v":[],"s":"très grand","n":"4","o":"grec","th":"Nombre et mesure"},{"id":"equi","t":"P","f":"équi-","v":[],"s":"égal","n":"4","o":"latin","th":"Nombre et mesure"},{"id":"omni","t":"P","f":"omni-","v":[],"s":"tout","n":"3","o":"latin","th":"Nombre et mesure"},{"id":"faire","t":"R","f":"faire","v":["fait"],"s":"réaliser, fabriquer","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"lire","t":"R","f":"lire","v":["lis","lect"],"s":"comprendre un texte écrit","n":"6","o":"latin","th":"Dire, lire, écrire"},{"id":"ecrire","t":"R","f":"écrire","v":["écrit","crire","scrire","script","scrit"],"s":"tracer des lettres, des mots","n":"5","o":"latin","th":"Dire, lire, écrire"},{"id":"dire","t":"R","f":"dire","v":["dict"],"s":"exprimer par la parole","n":"5","o":"latin","th":"Dire, lire, écrire"},{"id":"voc","t":"R","f":"voc-","v":[],"s":"la voix ; appeler","n":"4","o":"latin","th":"Dire, lire, écrire"},{"id":"onyme","t":"R","f":"-onyme","v":["nyme"],"s":"le nom","n":"4","o":"grec","th":"Dire, lire, écrire"},{"id":"lingue","t":"R","f":"-lingue","v":["lingu"],"s":"la langue","n":"4","o":"latin","th":"Dire, lire, écrire"},{"id":"glotte","t":"R","f":"-glotte","v":[],"s":"la langue","n":"3","o":"grec","th":"Dire, lire, écrire"},{"id":"log","t":"R","f":"log-","v":["logue"],"s":"la parole ; la science","n":"4","o":"grec","th":"Dire, lire, écrire"},{"id":"graph","t":"R","f":"graph-","v":["graphe"],"s":"écrire, dessiner","n":"4","o":"grec","th":"Dire, lire, écrire"},{"id":"gramme","t":"R","f":"-gramme","v":[],"s":"la lettre ; le poids","n":"4","o":"grec","th":"Dire, lire, écrire"},{"id":"lex","t":"R","f":"lex-","v":[],"s":"le mot, la lecture","n":"3","o":"grec","th":"Dire, lire, écrire"},{"id":"syllabe","t":"R","f":"syllabe","v":[],"s":"groupe de sons prononcés d’une seule émission de voix","n":"5","o":"grec","th":"Dire, lire, écrire"},{"id":"biblio","t":"R","f":"biblio-","v":[],"s":"le livre","n":"4","o":"grec","th":"Dire, lire, écrire"},{"id":"calli","t":"R","f":"calli-","v":[],"s":"beau","n":"4","o":"grec","th":"Dire, lire, écrire"},{"id":"cri","t":"R","f":"cri","v":[],"s":"son aigu poussé avec la voix","n":"6","o":"latin","th":"Dire, lire, écrire"},{"id":"vanter","t":"R","f":"vanter","v":["vant"],"s":"dire du bien de","n":"5","o":"latin","th":"Dire, lire, écrire"},{"id":"voir","t":"R","f":"voir","v":["voy","vis"],"s":"percevoir avec les yeux","n":"5","o":"latin","th":"Voir, entendre, sentir"},{"id":"aud","t":"R","f":"aud-","v":["audit"],"s":"entendre","n":"4","o":"latin","th":"Voir, entendre, sentir"},{"id":"spect","t":"R","f":"spect-","v":[],"s":"regarder","n":"4","o":"latin","th":"Voir, entendre, sentir"},{"id":"scope","t":"R","f":"-scope","v":[],"s":"observer","n":"4","o":"grec","th":"Voir, entendre, sentir"},{"id":"phon","t":"R","f":"phon-","v":["phone"],"s":"le son, la voix","n":"4","o":"grec","th":"Voir, entendre, sentir"},{"id":"son","t":"R","f":"son","v":[],"s":"ce que l’on entend","n":"5","o":"latin","th":"Voir, entendre, sentir"},{"id":"path","t":"R","f":"-path-","v":[],"s":"ce que l’on ressent, souffrir","n":"3","o":"grec","th":"Voir, entendre, sentir"},{"id":"sensible","t":"R","f":"sensible","v":[],"s":"qui ressent facilement","n":"4","o":"latin","th":"Voir, entendre, sentir"},{"id":"porter","t":"R","f":"porter","v":["port"],"s":"tenir une chose en la déplaçant","n":"5","o":"latin","th":"Mouvement"},{"id":"jeter","t":"R","f":"jeter","v":["jet","ject"],"s":"lancer","n":"4","o":"latin","th":"Mouvement"},{"id":"duire","t":"R","f":"-duire","v":["duc","duct"],"s":"conduire, mener","n":"4","o":"latin","th":"Mouvement"},{"id":"tract","t":"R","f":"tract-","v":[],"s":"tirer","n":"4","o":"latin","th":"Mouvement"},{"id":"rompre","t":"R","f":"rompre","v":["rupt"],"s":"casser, briser","n":"4","o":"latin","th":"Mouvement"},{"id":"mobile","t":"R","f":"mobile","v":["mot"],"s":"qui bouge ; le mouvement","n":"4","o":"latin","th":"Mouvement"},{"id":"courir","t":"R","f":"courir","v":[],"s":"aller vite en courant","n":"5","o":"latin","th":"Mouvement"},{"id":"mener","t":"R","f":"mener","v":["men"],"s":"conduire quelqu’un","n":"5","o":"latin","th":"Mouvement"},{"id":"tirer","t":"R","f":"tirer","v":[],"s":"amener vers soi","n":"5","o":"latin","th":"Mouvement"},{"id":"poser","t":"R","f":"poser","v":[],"s":"mettre quelque part","n":"5","o":"latin","th":"Mouvement"},{"id":"voler","t":"R","f":"voler","v":[],"s":"se déplacer dans l’air","n":"6","o":"latin","th":"Mouvement"},{"id":"monter","t":"R","f":"monter","v":[],"s":"aller vers le haut ; assembler","n":"6","o":"latin","th":"Mouvement"},{"id":"plonger","t":"R","f":"plonger","v":["plonge"],"s":"sauter dans l’eau la tête la première","n":"6","o":"latin","th":"Mouvement"},{"id":"glisser","t":"R","f":"glisser","v":["gliss"],"s":"se déplacer sans frottement","n":"6","o":"latin","th":"Mouvement"},{"id":"patin","t":"R","f":"patin","v":[],"s":"chaussure munie d’une lame ou de roulettes","n":"6","o":"français","th":"Mouvement"},{"id":"exploser","t":"R","f":"exploser","v":["explos"],"s":"éclater brutalement","n":"5","o":"latin","th":"Mouvement"},{"id":"chute","t":"R","f":"chute","v":[],"s":"le fait de tomber","n":"6","o":"latin","th":"Mouvement"},{"id":"loc","t":"R","f":"loc-","v":["loco"],"s":"le lieu","n":"4","o":"latin","th":"Mouvement"},{"id":"naute","t":"R","f":"-naute","v":["naut"],"s":"le navigateur","n":"4","o":"grec","th":"Mouvement"},{"id":"aero","t":"R","f":"aéro-","v":[],"s":"l’air","n":"4","o":"grec","th":"Mouvement"},{"id":"portL","t":"R","f":"port","v":[],"s":"lieu où arrivent bateaux ou avions","n":"5","o":"latin","th":"Mouvement"},{"id":"drome","t":"R","f":"-drome","v":[],"s":"la course, la piste","n":"4","o":"grec","th":"Mouvement"},{"id":"avion","t":"R","f":"avion","v":[],"s":"appareil qui vole","n":"6","o":"latin","th":"Mouvement"},{"id":"velo","t":"R","f":"vélo","v":[],"s":"bicyclette","n":"6","o":"français","th":"Mouvement"},{"id":"bus","t":"R","f":"bus","v":[],"s":"véhicule de transport en commun","n":"6","o":"latin","th":"Mouvement"},{"id":"barque","t":"R","f":"barque","v":["barqu"],"s":"petit bateau","n":"6","o":"latin","th":"Mouvement"},{"id":"cycle","t":"R","f":"cycle","v":["cycl"],"s":"le cercle, la roue","n":"5","o":"grec","th":"Sciences et mesures"},{"id":"metre","t":"R","f":"mètre","v":["métr"],"s":"la mesure","n":"4","o":"grec","th":"Sciences et mesures"},{"id":"gone","t":"R","f":"-gone","v":["gon"],"s":"l’angle","n":"4","o":"grec","th":"Sciences et mesures"},{"id":"angle","t":"R","f":"angle","v":[],"s":"coin formé par deux lignes","n":"5","o":"latin","th":"Sciences et mesures"},{"id":"rect","t":"R","f":"rect-","v":["recti"],"s":"droit","n":"4","o":"latin","th":"Sciences et mesures"},{"id":"ligne","t":"R","f":"ligne","v":[],"s":"trait","n":"5","o":"latin","th":"Sciences et mesures"},{"id":"latere","t":"R","f":"-latère","v":["latér"],"s":"le côté","n":"4","o":"latin","th":"Sciences et mesures"},{"id":"cercle","t":"R","f":"cercle","v":["circul"],"s":"figure ronde","n":"5","o":"latin","th":"Sciences et mesures"},{"id":"sphere","t":"R","f":"sphère","v":[],"s":"la boule","n":"3","o":"grec","th":"Sciences et mesures"},{"id":"fer","t":"R","f":"-fère","v":["fér"],"s":"porter","n":"3","o":"latin","th":"Sciences et mesures"},{"id":"therm","t":"R","f":"therm-","v":["thermo"],"s":"la chaleur","n":"4","o":"grec","th":"Sciences et mesures"},{"id":"chrono","t":"R","f":"chrono-","v":[],"s":"le temps","n":"4","o":"grec","th":"Sciences et mesures"},{"id":"photo","t":"R","f":"photo-","v":[],"s":"la lumière","n":"4","o":"grec","th":"Sciences et mesures"},{"id":"electrique","t":"R","f":"électrique","v":[],"s":"qui fonctionne à l’électricité","n":"5","o":"grec","th":"Sciences et mesures"},{"id":"heure","t":"R","f":"heure","v":[],"s":"durée de soixante minutes","n":"6","o":"latin","th":"Temps"},{"id":"temps","t":"R","f":"temps","v":[],"s":"durée, moment","n":"6","o":"latin","th":"Temps"},{"id":"tempor","t":"R","f":"tempor-","v":[],"s":"le temps","n":"3","o":"latin","th":"Temps"},{"id":"jour","t":"R","f":"jour","v":["journ"],"s":"la journée","n":"6","o":"latin","th":"Temps"},{"id":"nuit","t":"R","f":"nuit","v":[],"s":"moment où il fait noir","n":"6","o":"latin","th":"Temps"},{"id":"soir","t":"R","f":"soir","v":[],"s":"la fin de la journée","n":"6","o":"latin","th":"Temps"},{"id":"matin","t":"R","f":"matin","v":[],"s":"le début de la journée","n":"6","o":"latin","th":"Temps"},{"id":"ann","t":"R","f":"ann-","v":[],"s":"l’année","n":"4","o":"latin","th":"Temps"},{"id":"mens","t":"R","f":"mens-","v":["mestre","mestr"],"s":"le mois","n":"4","o":"latin","th":"Temps"},{"id":"bio","t":"R","f":"bio-","v":[],"s":"la vie","n":"4","o":"grec","th":"Corps et vie"},{"id":"naitre","t":"R","f":"naitre","v":["nat","naiss"],"s":"venir au monde","n":"5","o":"latin","th":"Corps et vie"},{"id":"vivre","t":"R","f":"vivre","v":["viv","vit"],"s":"être en vie","n":"5","o":"latin","th":"Corps et vie"},{"id":"mort","t":"R","f":"mort","v":[],"s":"la fin de la vie","n":"5","o":"latin","th":"Corps et vie"},{"id":"corps","t":"R","f":"corps","v":["corpor"],"s":"le corps","n":"4","o":"latin","th":"Corps et vie"},{"id":"dent","t":"R","f":"dent","v":[],"s":"organe dur de la bouche qui sert à mâcher","n":"6","o":"latin","th":"Corps et vie"},{"id":"bouche","t":"R","f":"bouche","v":["bouch"],"s":"ouverture du visage par où l’on mange","n":"6","o":"latin","th":"Corps et vie"},{"id":"poing","t":"R","f":"poing","v":["poign"],"s":"main fermée","n":"6","o":"latin","th":"Corps et vie"},{"id":"man","t":"R","f":"man-","v":["manu"],"s":"la main","n":"4","o":"latin","th":"Corps et vie"},{"id":"ped","t":"R","f":"péd-","v":["pède","pédi"],"s":"le pied","n":"4","o":"latin","th":"Corps et vie"},{"id":"pedG","t":"R","f":"péd-","v":[],"s":"l’enfant","n":"3","o":"grec","th":"Corps et vie"},{"id":"cure","t":"R","f":"-cure","v":[],"s":"le soin","n":"3","o":"latin","th":"Corps et vie"},{"id":"derme","t":"R","f":"-derme","v":["dermato"],"s":"la peau","n":"3","o":"grec","th":"Corps et vie"},{"id":"pachy","t":"R","f":"pachy-","v":[],"s":"épais","n":"3","o":"grec","th":"Corps et vie"},{"id":"cardio","t":"R","f":"cardio-","v":[],"s":"le cœur","n":"3","o":"grec","th":"Corps et vie"},{"id":"iatre","t":"R","f":"-iatre","v":[],"s":"le médecin","n":"3","o":"grec","th":"Corps et vie"},{"id":"psycho","t":"R","f":"psycho-","v":["psych"],"s":"l’esprit","n":"3","o":"grec","th":"Corps et vie"},{"id":"ophtalmo","t":"R","f":"ophtalmo-","v":[],"s":"l’œil","n":"3","o":"grec","th":"Corps et vie"},{"id":"dont","t":"R","f":"-dont-","v":[],"s":"la dent","n":"3","o":"grec","th":"Corps et vie"},{"id":"dactyle","t":"R","f":"-dactyle","v":[],"s":"le doigt","n":"4","o":"grec","th":"Corps et vie"},{"id":"pharmacie","t":"R","f":"pharmacie","v":["pharmac"],"s":"magasin où l’on vend des médicaments","n":"5","o":"grec","th":"Corps et vie"},{"id":"vore","t":"R","f":"-vore","v":[],"s":"qui mange","n":"4","o":"latin","th":"Nature et animaux"},{"id":"carni","t":"R","f":"carni-","v":[],"s":"la chair, la viande","n":"4","o":"latin","th":"Nature et animaux"},{"id":"herbi","t":"R","f":"herbi-","v":[],"s":"l’herbe","n":"4","o":"latin","th":"Nature et animaux"},{"id":"insecte","t":"R","f":"insecte","v":["insecti"],"s":"petit animal à six pattes","n":"4","o":"latin","th":"Nature et animaux"},{"id":"cide","t":"R","f":"-cide","v":[],"s":"qui tue","n":"4","o":"latin","th":"Nature et animaux"},{"id":"culture","t":"R","f":"culture","v":["cultur"],"s":"action de cultiver ou d’élever","n":"4","o":"latin","th":"Nature et animaux"},{"id":"agri","t":"R","f":"agri-","v":[],"s":"le champ","n":"4","o":"latin","th":"Nature et animaux"},{"id":"api","t":"R","f":"api-","v":[],"s":"l’abeille","n":"3","o":"latin","th":"Nature et animaux"},{"id":"viti","t":"R","f":"viti-","v":[],"s":"la vigne","n":"3","o":"latin","th":"Nature et animaux"},{"id":"pisci","t":"R","f":"pisci-","v":[],"s":"le poisson","n":"3","o":"latin","th":"Nature et animaux"},{"id":"aqua","t":"R","f":"aqua-","v":["aque"],"s":"l’eau","n":"4","o":"latin","th":"Nature et animaux"},{"id":"hydr","t":"R","f":"hydr-","v":["hydro"],"s":"l’eau","n":"4","o":"grec","th":"Nature et animaux"},{"id":"dino","t":"R","f":"dino-","v":[],"s":"terrible","n":"5","o":"grec","th":"Nature et animaux"},{"id":"saure","t":"R","f":"-saure","v":[],"s":"le lézard","n":"5","o":"grec","th":"Nature et animaux"},{"id":"ptero","t":"R","f":"ptéro-","v":[],"s":"l’aile","n":"4","o":"grec","th":"Nature et animaux"},{"id":"hippo","t":"R","f":"hippo-","v":[],"s":"le cheval","n":"4","o":"grec","th":"Nature et animaux"},{"id":"potame","t":"R","f":"-potame","v":[],"s":"le fleuve","n":"4","o":"grec","th":"Nature et animaux"},{"id":"mammi","t":"R","f":"mammi-","v":[],"s":"la mamelle","n":"4","o":"latin","th":"Nature et animaux"},{"id":"zoo","t":"R","f":"zoo-","v":[],"s":"l’animal","n":"4","o":"grec","th":"Nature et animaux"},{"id":"arachno","t":"R","f":"arachno-","v":[],"s":"l’araignée","n":"3","o":"grec","th":"Nature et animaux"},{"id":"lithe","t":"R","f":"-lithe","v":["lith"],"s":"la pierre","n":"4","o":"grec","th":"Nature et animaux"},{"id":"geo","t":"R","f":"géo-","v":[],"s":"la terre","n":"4","o":"grec","th":"Nature et animaux"},{"id":"terre","t":"R","f":"terre","v":["terr"],"s":"le sol ; la planète Terre","n":"6","o":"latin","th":"Nature et animaux"},{"id":"mer","t":"R","f":"mer","v":["mar"],"s":"la grande étendue d’eau salée","n":"6","o":"latin","th":"Nature et animaux"},{"id":"sol","t":"R","f":"sol-","v":[],"s":"le soleil","n":"5","o":"latin","th":"Nature et animaux"},{"id":"lun","t":"R","f":"lun-","v":[],"s":"la lune","n":"5","o":"latin","th":"Nature et animaux"},{"id":"planete","t":"R","f":"planète","v":["planét"],"s":"astre qui tourne autour d’une étoile","n":"5","o":"grec","th":"Nature et animaux"},{"id":"astro","t":"R","f":"astro-","v":[],"s":"l’astre, l’étoile","n":"4","o":"grec","th":"Nature et animaux"},{"id":"cosmo","t":"R","f":"cosmo-","v":[],"s":"l’univers","n":"4","o":"grec","th":"Nature et animaux"},{"id":"nature","t":"R","f":"nature","v":["natur"],"s":"tout ce qui existe sans l’action humaine","n":"5","o":"latin","th":"Nature et animaux"},{"id":"atlantique","t":"R","f":"atlantique","v":[],"s":"l’océan Atlantique","n":"4","o":"nom propre","th":"Nature et animaux"},{"id":"pluie","t":"R","f":"pluie","v":[],"s":"eau qui tombe des nuages","n":"6","o":"latin","th":"Nature et animaux"},{"id":"tonnerre","t":"R","f":"tonnerre","v":[],"s":"bruit de la foudre","n":"6","o":"latin","th":"Nature et animaux"},{"id":"neige","t":"R","f":"neige","v":["neig"],"s":"eau gelée qui tombe en flocons","n":"6","o":"latin","th":"Nature et animaux"},{"id":"fleur","t":"R","f":"fleur","v":["flor"],"s":"partie colorée d’une plante","n":"6","o":"latin","th":"Nature et animaux"},{"id":"pomme","t":"R","f":"pomme","v":["pomm"],"s":"fruit rond à pépins","n":"6","o":"latin","th":"Nature et animaux"},{"id":"cerise","t":"R","f":"cerise","v":["ceris"],"s":"petit fruit rouge à noyau","n":"6","o":"latin","th":"Nature et animaux"},{"id":"poire","t":"R","f":"poire","v":["poir"],"s":"fruit à pépins en forme de goutte","n":"6","o":"latin","th":"Nature et animaux"},{"id":"prune","t":"R","f":"prune","v":["prun"],"s":"fruit à noyau, violet ou jaune","n":"6","o":"latin","th":"Nature et animaux"},{"id":"citron","t":"R","f":"citron","v":["citronn"],"s":"fruit jaune et acide","n":"6","o":"latin","th":"Nature et animaux"},{"id":"noisette","t":"R","f":"noisette","v":["noiset"],"s":"petit fruit sec à coque","n":"6","o":"latin","th":"Nature et animaux"},{"id":"orange","t":"R","f":"orange","v":[],"s":"fruit rond à la peau orange","n":"6","o":"arabe","th":"Nature et animaux"},{"id":"chat","t":"R","f":"chat","v":[],"s":"petit félin domestique","n":"6","o":"latin","th":"Nature et animaux"},{"id":"ours","t":"R","f":"ours","v":[],"s":"gros mammifère au pelage épais","n":"6","o":"latin","th":"Nature et animaux"},{"id":"aigle","t":"R","f":"aigle","v":["aigl"],"s":"grand oiseau de proie","n":"6","o":"latin","th":"Nature et animaux"},{"id":"lion","t":"R","f":"lion","v":[],"s":"grand félin à crinière","n":"6","o":"latin","th":"Nature et animaux"},{"id":"elephant","t":"R","f":"éléphant","v":[],"s":"très grand mammifère à trompe","n":"6","o":"grec","th":"Nature et animaux"},{"id":"renard","t":"R","f":"renard","v":[],"s":"mammifère roux à longue queue","n":"6","o":"germanique","th":"Nature et animaux"},{"id":"baleine","t":"R","f":"baleine","v":["balein"],"s":"très grand mammifère marin","n":"6","o":"latin","th":"Nature et animaux"},{"id":"poisson","t":"R","f":"poisson","v":["poissonn"],"s":"animal qui vit dans l’eau et respire par des branchies","n":"6","o":"latin","th":"Nature et animaux"},{"id":"coller","t":"R","f":"coller","v":["coll"],"s":"faire tenir avec de la colle","n":"6","o":"français","th":"Vie quotidienne"},{"id":"plier","t":"R","f":"plier","v":["pli"],"s":"rabattre une partie sur une autre","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"chanter","t":"R","f":"chanter","v":["chant"],"s":"produire des sons musicaux avec la voix","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"laver","t":"R","f":"laver","v":["lav"],"s":"nettoyer avec de l’eau","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"chauffer","t":"R","f":"chauffer","v":["chauff"],"s":"rendre chaud","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"ouvrir","t":"R","f":"ouvrir","v":[],"s":"rendre accessible ce qui était fermé","n":"5","o":"latin","th":"Vie quotidienne"},{"id":"casser","t":"R","f":"casser","v":["cass"],"s":"briser","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"boire","t":"R","f":"boire","v":["buv"],"s":"avaler un liquide","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"manger","t":"R","f":"manger","v":["mange"],"s":"avaler un aliment","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"reparer","t":"R","f":"réparer","v":["répar"],"s":"remettre en état","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"arroser","t":"R","f":"arroser","v":["arros"],"s":"verser de l’eau sur","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"baigner","t":"R","f":"baigner","v":["baign"],"s":"mettre ou se mettre dans l’eau","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"secher","t":"R","f":"sécher","v":["séch"],"s":"rendre sec","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"habiter","t":"R","f":"habiter","v":[],"s":"vivre dans un lieu","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"aider","t":"R","f":"aider","v":[],"s":"apporter son soutien","n":"5","o":"latin","th":"Vie quotidienne"},{"id":"acte","t":"R","f":"acte","v":["act"],"s":"ce que l’on fait ; agir","n":"5","o":"latin","th":"Vie quotidienne"},{"id":"copie","t":"R","f":"copie","v":[],"s":"reproduction d’un texte, d’un objet","n":"5","o":"latin","th":"Vie quotidienne"},{"id":"charge","t":"R","f":"charge","v":[],"s":"ce que l’on porte","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"jardin","t":"R","f":"jardin","v":[],"s":"terrain où l’on cultive fleurs et légumes","n":"6","o":"germanique","th":"Vie quotidienne"},{"id":"lait","t":"R","f":"lait","v":[],"s":"liquide blanc produit par les mammifères","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"ferme","t":"R","f":"ferme","v":["ferm"],"s":"exploitation agricole","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"pompe","t":"R","f":"pompe","v":["pomp"],"s":"appareil qui aspire ou envoie de l’eau","n":"6","o":"germanique","th":"Vie quotidienne"},{"id":"cuisine","t":"R","f":"cuisine","v":["cuisin"],"s":"pièce où l’on prépare les repas","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"plomb","t":"R","f":"plomb","v":[],"s":"métal gris et lourd","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"epice","t":"R","f":"épice","v":["épic"],"s":"substance qui parfume les plats","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"parfum","t":"R","f":"parfum","v":[],"s":"odeur agréable","n":"6","o":"italien","th":"Vie quotidienne"},{"id":"fromage","t":"R","f":"fromage","v":["fromag"],"s":"aliment fait avec du lait caillé","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"fille","t":"R","f":"fille","v":["fill"],"s":"enfant de sexe féminin","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"garcon","t":"R","f":"garçon","v":["garçonn"],"s":"enfant de sexe masculin","n":"6","o":"germanique","th":"Vie quotidienne"},{"id":"maison","t":"R","f":"maison","v":["maisonn"],"s":"bâtiment où l’on habite","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"camion","t":"R","f":"camion","v":["camionn"],"s":"gros véhicule qui transporte des marchandises","n":"6","o":"français","th":"Vie quotidienne"},{"id":"assiette","t":"R","f":"assiette","v":["assiett"],"s":"pièce de vaisselle où l’on sert la nourriture","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"jupe","t":"R","f":"jupe","v":[],"s":"vêtement qui descend de la taille","n":"6","o":"arabe","th":"Vie quotidienne"},{"id":"portrait","t":"R","f":"portrait","v":[],"s":"image d’une personne","n":"5","o":"français","th":"Vie quotidienne"},{"id":"sport","t":"R","f":"sport","v":[],"s":"activité physique","n":"6","o":"anglais","th":"Vie quotidienne"},{"id":"art","t":"R","f":"art","v":[],"s":"activité qui crée de la beauté","n":"6","o":"latin","th":"Vie quotidienne"},{"id":"musique","t":"R","f":"musique","v":["music"],"s":"art des sons","n":"6","o":"grec","th":"Vie quotidienne"},{"id":"piano","t":"R","f":"piano","v":["pian"],"s":"instrument de musique à clavier","n":"6","o":"italien","th":"Vie quotidienne"},{"id":"theque","t":"R","f":"-thèque","v":[],"s":"le lieu où l’on range","n":"4","o":"grec","th":"Vie quotidienne"},{"id":"disco","t":"R","f":"disco-","v":[],"s":"le disque","n":"4","o":"grec","th":"Vie quotidienne"},{"id":"ludo","t":"R","f":"ludo-","v":[],"s":"le jeu","n":"4","o":"latin","th":"Vie quotidienne"},{"id":"media","t":"R","f":"média-","v":[],"s":"les médias","n":"4","o":"latin","th":"Vie quotidienne"},{"id":"cine","t":"R","f":"ciné-","v":[],"s":"le cinéma","n":"4","o":"grec","th":"Vie quotidienne"},{"id":"marche","t":"R","f":"marché","v":[],"s":"lieu où l’on vend et achète","n":"6","o":"latin","th":"Société"},{"id":"police","t":"R","f":"police","v":["polic"],"s":"service qui fait respecter la loi","n":"6","o":"grec","th":"Société"},{"id":"banque","t":"R","f":"banque","v":["banqu"],"s":"établissement qui garde et prête l’argent","n":"6","o":"italien","th":"Société"},{"id":"equipe","t":"R","f":"équipe","v":["équip"],"s":"groupe qui agit ensemble","n":"6","o":"germanique","th":"Société"},{"id":"ecole","t":"R","f":"école","v":["scol"],"s":"lieu où l’on apprend","n":"5","o":"latin","th":"Société"},{"id":"aliment","t":"R","f":"aliment","v":[],"s":"ce que l’on mange","n":"5","o":"latin","th":"Société"},{"id":"nation","t":"R","f":"nation","v":[],"s":"peuple qui vit sur un territoire et partage une histoire","n":"5","o":"latin","th":"Société"},{"id":"president","t":"R","f":"président","v":[],"s":"personne qui dirige","n":"5","o":"latin","th":"Société"},{"id":"citoyen","t":"R","f":"citoyen","v":[],"s":"membre d’un pays, qui a des droits et des devoirs","n":"5","o":"latin","th":"Société"},{"id":"patriote","t":"R","f":"patriote","v":[],"s":"qui aime son pays","n":"4","o":"grec","th":"Société"},{"id":"ami","t":"R","f":"ami","v":["amic"],"s":"personne que l’on aime bien","n":"6","o":"latin","th":"Société"},{"id":"demo","t":"R","f":"démo-","v":[],"s":"le peuple","n":"3","o":"grec","th":"Société"},{"id":"crat","t":"R","f":"-crat-","v":[],"s":"le pouvoir","n":"3","o":"grec","th":"Société"},{"id":"arch","t":"R","f":"-arch-","v":["arque"],"s":"commander","n":"3","o":"grec","th":"Société"},{"id":"the","t":"R","f":"thé-","v":[],"s":"le dieu","n":"5","o":"grec","th":"Société"},{"id":"nom","t":"R","f":"-nom-","v":[],"s":"la règle, la loi","n":"3","o":"grec","th":"Société"},{"id":"phile","t":"R","f":"-phile","v":["philo","phil"],"s":"qui aime","n":"3","o":"grec","th":"Société"},{"id":"phobe","t":"R","f":"-phobe","v":["phob"],"s":"qui a peur de, qui déteste","n":"3","o":"grec","th":"Société"},{"id":"sophe","t":"R","f":"-sophe","v":[],"s":"la sagesse","n":"3","o":"grec","th":"Société"},{"id":"anthrope","t":"R","f":"-anthrope","v":[],"s":"l’être humain","n":"3","o":"grec","th":"Société"},{"id":"miso","t":"R","f":"mis-","v":[],"s":"détester","n":"3","o":"grec","th":"Société"},{"id":"xeno","t":"R","f":"xéno-","v":[],"s":"l’étranger","n":"3","o":"grec","th":"Société"},{"id":"franco","t":"R","f":"franco-","v":[],"s":"français","n":"4","o":"latin","th":"Société"},{"id":"paris","t":"R","f":"Paris","v":["paris"],"s":"capitale de la France","n":"6","o":"nom propre","th":"Société"},{"id":"japon","t":"R","f":"Japon","v":["japon"],"s":"pays d’Asie","n":"6","o":"nom propre","th":"Société"},{"id":"chine","t":"R","f":"Chine","v":["chin"],"s":"pays d’Asie","n":"6","o":"nom propre","th":"Société"},{"id":"quebec","t":"R","f":"Québec","v":["québéc"],"s":"province du Canada","n":"5","o":"nom propre","th":"Société"},{"id":"lyon","t":"R","f":"Lyon","v":["lyonn"],"s":"ville de France","n":"6","o":"nom propre","th":"Société"},{"id":"heur","t":"R","f":"heur","v":[],"s":"la chance, le sort","n":"5","o":"latin","th":"Qualités"},{"id":"bon","t":"R","f":"bon","v":[],"s":"qui a de la valeur, agréable","n":"6","o":"latin","th":"Qualités"},{"id":"content","t":"R","f":"content","v":[],"s":"satisfait","n":"6","o":"latin","th":"Qualités"},{"id":"honnete","t":"R","f":"honnête","v":[],"s":"qui ne ment pas et ne vole pas","n":"6","o":"latin","th":"Qualités"},{"id":"possible","t":"R","f":"possible","v":["possibil"],"s":"qui peut se faire","n":"6","o":"latin","th":"Qualités"},{"id":"utile","t":"R","f":"utile","v":["util"],"s":"qui sert à quelque chose","n":"6","o":"latin","th":"Qualités"},{"id":"poli","t":"R","f":"poli","v":["polit"],"s":"bien élevé, aimable","n":"6","o":"latin","th":"Qualités"},{"id":"juste","t":"R","f":"juste","v":[],"s":"conforme à ce qui est bien","n":"6","o":"latin","th":"Qualités"},{"id":"egal","t":"R","f":"égal","v":[],"s":"qui a la même valeur","n":"6","o":"latin","th":"Qualités"},{"id":"legal","t":"R","f":"légal","v":[],"s":"permis par la loi","n":"5","o":"latin","th":"Qualités"},{"id":"regulier","t":"R","f":"régulier","v":[],"s":"qui suit une règle","n":"5","o":"latin","th":"Qualités"},{"id":"moral","t":"R","f":"moral","v":[],"s":"qui respecte les règles du bien","n":"4","o":"latin","th":"Qualités"},{"id":"normal","t":"R","f":"normal","v":[],"s":"habituel, ordinaire","n":"5","o":"latin","th":"Qualités"},{"id":"ordinaire","t":"R","f":"ordinaire","v":[],"s":"habituel, courant","n":"5","o":"latin","th":"Qualités"},{"id":"connu","t":"R","f":"connu","v":[],"s":"que beaucoup de gens connaissent","n":"4","o":"latin","th":"Qualités"},{"id":"rapide","t":"R","f":"rapide","v":[],"s":"qui va vite","n":"6","o":"latin","th":"Qualités"},{"id":"lent","t":"R","f":"lent","v":[],"s":"qui ne va pas vite","n":"6","o":"latin","th":"Qualités"},{"id":"doux","t":"R","f":"doux","v":["douc","douce"],"s":"agréable au toucher ; calme","n":"6","o":"latin","th":"Qualités"},{"id":"blanc","t":"R","f":"blanc","v":["blanch"],"s":"de la couleur de la neige","n":"6","o":"germanique","th":"Qualités"},{"id":"rouge","t":"R","f":"rouge","v":["roug"],"s":"de la couleur du sang","n":"6","o":"latin","th":"Qualités"},{"id":"vert","t":"R","f":"vert","v":["verd"],"s":"de la couleur de l’herbe","n":"6","o":"latin","th":"Qualités"},{"id":"jaune","t":"R","f":"jaune","v":["jaun"],"s":"de la couleur du citron","n":"6","o":"latin","th":"Qualités"},{"id":"violet","t":"R","f":"violet","v":[],"s":"couleur entre le bleu et le rouge","n":"5","o":"latin","th":"Qualités"},{"id":"couleur","t":"R","f":"couleur","v":["colore"],"s":"la couleur","n":"5","o":"latin","th":"Qualités"},{"id":"forme","t":"R","f":"forme","v":["former"],"s":"la forme, l’aspect","n":"5","o":"latin","th":"Qualités"},{"id":"grand","t":"R","f":"grand","v":[],"s":"de taille importante","n":"6","o":"latin","th":"Qualités"},{"id":"long","t":"R","f":"long","v":["longu"],"s":"qui s’étend sur une grande distance","n":"6","o":"latin","th":"Qualités"},{"id":"large","t":"R","f":"large","v":["larg"],"s":"qui a une grande étendue d’un côté à l’autre","n":"6","o":"latin","th":"Qualités"},{"id":"haut","t":"R","f":"haut","v":[],"s":"élevé","n":"6","o":"latin","th":"Qualités"},{"id":"froid","t":"R","f":"froid","v":[],"s":"qui a une température basse","n":"6","o":"latin","th":"Qualités"},{"id":"jeune","t":"R","f":"jeune","v":["jeun"],"s":"qui n’est pas âgé","n":"6","o":"latin","th":"Qualités"},{"id":"riche","t":"R","f":"riche","v":["rich"],"s":"qui a beaucoup d’argent","n":"6","o":"germanique","th":"Qualités"},{"id":"sage","t":"R","f":"sage","v":["sag"],"s":"calme et raisonnable","n":"6","o":"latin","th":"Qualités"},{"id":"fier","t":"R","f":"fier","v":[],"s":"content de soi ou de ce que l’on a fait","n":"6","o":"latin","th":"Qualités"},{"id":"beau","t":"R","f":"beau","v":[],"s":"agréable à regarder","n":"6","o":"latin","th":"Qualités"},{"id":"moderne","t":"R","f":"moderne","v":["modern"],"s":"de notre époque","n":"5","o":"latin","th":"Qualités"},{"id":"simple","t":"R","f":"simple","v":["simpl"],"s":"facile, pas compliqué","n":"5","o":"latin","th":"Qualités"},{"id":"solide","t":"R","f":"solide","v":["solid"],"s":"dur, résistant","n":"5","o":"latin","th":"Qualités"},{"id":"pur","t":"R","f":"pur","v":[],"s":"sans mélange","n":"5","o":"latin","th":"Qualités"},{"id":"peur","t":"R","f":"peur","v":[],"s":"sentiment de crainte","n":"6","o":"latin","th":"Qualités"},{"id":"courage","t":"R","f":"courage","v":["courag"],"s":"force face au danger","n":"6","o":"latin","th":"Qualités"},{"id":"danger","t":"R","f":"danger","v":[],"s":"ce qui menace","n":"6","o":"latin","th":"Qualités"},{"id":"joie","t":"R","f":"joie","v":["joy"],"s":"sentiment de bonheur","n":"6","o":"latin","th":"Qualités"},{"id":"eur","t":"S","f":"-eur","v":["-euse","-teur","-ateur","-trice"],"s":"personne qui fait l’action","n":"6","o":"latin","th":"Nom"},{"id":"eurQ","t":"S","f":"-eur","v":[],"s":"qualité, état","n":"5","o":"latin","th":"Nom"},{"id":"ier","t":"S","f":"-ier","v":["-ière"],"s":"personne qui a pour métier","n":"6","o":"latin","th":"Nom"},{"id":"ierA","t":"S","f":"-ier","v":[],"s":"arbre qui porte le fruit","n":"6","o":"latin","th":"Nom"},{"id":"iste","t":"S","f":"-iste","v":[],"s":"personne qui pratique, spécialiste","n":"6","o":"latin","th":"Nom"},{"id":"ien","t":"S","f":"-ien","v":["-ienne"],"s":"habitant de ; spécialiste de","n":"6","o":"latin","th":"Nom"},{"id":"ais","t":"S","f":"-ais","v":["-ois"],"s":"habitant de","n":"6","o":"latin","th":"Nom"},{"id":"age","t":"S","f":"-age","v":[],"s":"action de, résultat de","n":"6","o":"latin","th":"Nom"},{"id":"ment","t":"S","f":"-ment","v":["-ement"],"s":"action de, résultat de","n":"5","o":"latin","th":"Nom"},{"id":"tion","t":"S","f":"-tion","v":["-ion"],"s":"action de, résultat de","n":"5","o":"latin","th":"Nom"},{"id":"ure","t":"S","f":"-ure","v":[],"s":"action, résultat","n":"5","o":"latin","th":"Nom"},{"id":"ance","t":"S","f":"-ance","v":["-ence"],"s":"action, état","n":"5","o":"latin","th":"Nom"},{"id":"ade","t":"S","f":"-ade","v":[],"s":"action ; boisson faite avec","n":"5","o":"latin","th":"Nom"},{"id":"ee","t":"S","f":"-ée","v":[],"s":"contenu ; durée","n":"6","o":"latin","th":"Nom"},{"id":"ette","t":"S","f":"-ette","v":["-et"],"s":"petit","n":"6","o":"latin","th":"Nom"},{"id":"on","t":"S","f":"-on","v":["-eau","-ceau"],"s":"petit de l’animal","n":"6","o":"latin","th":"Nom"},{"id":"erie","t":"S","f":"-erie","v":[],"s":"lieu où l’on fabrique ou vend","n":"6","o":"latin","th":"Nom"},{"id":"oir","t":"S","f":"-oir","v":["-oire"],"s":"lieu ou instrument qui sert à","n":"6","o":"latin","th":"Nom"},{"id":"esse","t":"S","f":"-esse","v":[],"s":"qualité","n":"6","o":"latin","th":"Nom"},{"id":"ite","t":"S","f":"-ité","v":["-té"],"s":"qualité, état","n":"5","o":"latin","th":"Nom"},{"id":"ie","t":"S","f":"-ie","v":[],"s":"science, domaine, état","n":"4","o":"grec","th":"Nom"},{"id":"isme","t":"S","f":"-isme","v":[],"s":"croyance, doctrine","n":"5","o":"grec","th":"Nom"},{"id":"able","t":"S","f":"-able","v":["-ible"],"s":"qu’on peut","n":"6","o":"latin","th":"Adjectif"},{"id":"eux","t":"S","f":"-eux","v":["-euse"],"s":"qui a, plein de","n":"6","o":"latin","th":"Adjectif"},{"id":"al","t":"S","f":"-al","v":["-ale","-el","-iel","-uel"],"s":"qui concerne","n":"5","o":"latin","th":"Adjectif"},{"id":"aire","t":"S","f":"-aire","v":[],"s":"qui concerne","n":"5","o":"latin","th":"Adjectif"},{"id":"ique","t":"S","f":"-ique","v":[],"s":"qui concerne","n":"4","o":"grec","th":"Adjectif"},{"id":"estre","t":"S","f":"-estre","v":[],"s":"qui concerne","n":"4","o":"latin","th":"Adjectif"},{"id":"inS","t":"S","f":"-in","v":[],"s":"qui concerne","n":"5","o":"latin","th":"Adjectif"},{"id":"ain","t":"S","f":"-ain","v":[],"s":"qui est de, qui concerne","n":"4","o":"latin","th":"Adjectif"},{"id":"if","t":"S","f":"-if","v":["-ive"],"s":"qui a tendance à, qui sert à","n":"5","o":"latin","th":"Adjectif"},{"id":"ant","t":"S","f":"-ant","v":[],"s":"qui fait l’action","n":"5","o":"latin","th":"Adjectif"},{"id":"atre","t":"S","f":"-âtre","v":[],"s":"un peu, presque (péjoratif)","n":"5","o":"latin","th":"Adjectif"},{"id":"ard","t":"S","f":"-ard","v":[],"s":"qui a ce défaut (péjoratif)","n":"5","o":"germanique","th":"Adjectif"},{"id":"ment2","t":"S","f":"-ment","v":["-ement"],"s":"de manière","n":"5","o":"latin","th":"Adverbe"},{"id":"iser","t":"S","f":"-iser","v":[],"s":"rendre, faire devenir","n":"4","o":"grec","th":"Verbe"},{"id":"ifier","t":"S","f":"-ifier","v":[],"s":"rendre","n":"4","o":"latin","th":"Verbe"},{"id":"onner","t":"S","f":"-onner","v":[],"s":"faire un peu, souvent","n":"5","o":"latin","th":"Verbe"}],"W":[{"m":"relire","p":[["re","re"],["lire","lire"]],"d":"lire une nouvelle fois","n":"6"},{"m":"refaire","p":[["re","re"],["faire","faire"]],"d":"faire une nouvelle fois","n":"6"},{"m":"revoir","p":[["re","re"],["voir","voir"]],"d":"voir une nouvelle fois","n":"6"},{"m":"remonter","p":[["re","re"],["monter","monter"]],"d":"monter de nouveau ; assembler de nouveau","n":"6"},{"m":"recoller","p":[["re","re"],["coller","coller"]],"d":"coller de nouveau","n":"6"},{"m":"replier","p":[["re","re"],["plier","plier"]],"d":"plier de nouveau","n":"6"},{"m":"réchauffer","p":[["re","ré"],["chauffer","chauffer"]],"d":"rendre chaud de nouveau","n":"6"},{"m":"rouvrir","p":[["re","r"],["ouvrir","ouvrir"]],"d":"ouvrir de nouveau","n":"5"},{"m":"défaire","p":[["de","dé"],["faire","faire"]],"d":"annuler ce qui a été fait","n":"6"},{"m":"démonter","p":[["de","dé"],["monter","monter"]],"d":"séparer les pièces d’un objet assemblé","n":"6"},{"m":"décoller","p":[["de","dé"],["coller","coller"]],"d":"détacher ce qui était collé ; quitter le sol","n":"6"},{"m":"déplier","p":[["de","dé"],["plier","plier"]],"d":"ouvrir ce qui était plié","n":"6"},{"m":"déformer","p":[["de","dé"],["forme","former"]],"d":"changer la forme habituelle de quelque chose","n":"5"},{"m":"mécontent","p":[["me","mé"],["content","content"]],"d":"qui n’est pas satisfait","n":"6"},{"m":"malhonnête","p":[["mal","mal"],["honnete","honnête"]],"d":"qui ment ou qui vole","n":"6"},{"m":"heureux","p":[["heur","heur"],["eux","eux"]],"d":"qui a de la chance, content de son sort","n":"6"},{"m":"malheureux","p":[["mal","mal"],["heur","heur"],["eux","eux"]],"d":"qui n’a pas de chance ; triste","n":"6"},{"m":"heureusement","p":[["heur","heur"],["eux","euse"],["ment2","ment"]],"d":"par chance","n":"5"},{"m":"malheureusement","p":[["mal","mal"],["heur","heur"],["eux","euse"],["ment2","ment"]],"d":"par malchance","n":"5"},{"m":"bonheur","p":[["bon","bon"],["heur","heur"]],"d":"état de celui qui est heureux","n":"6"},{"m":"impossible","p":[["in","im"],["possible","possible"]],"d":"qui ne peut pas se faire","n":"6"},{"m":"inutile","p":[["in","in"],["utile","utile"]],"d":"qui ne sert à rien","n":"6"},{"m":"impoli","p":[["in","im"],["poli","poli"]],"d":"qui n’est pas bien élevé","n":"6"},{"m":"injuste","p":[["in","in"],["juste","juste"]],"d":"qui n’est pas conforme à ce qui est bien","n":"6"},{"m":"inégal","p":[["in","in"],["egal","égal"]],"d":"qui n’a pas la même valeur ; qui n’est pas régulier","n":"6"},{"m":"illégal","p":[["in","il"],["legal","légal"]],"d":"interdit par la loi","n":"5"},{"m":"irrégulier","p":[["in","ir"],["regulier","régulier"]],"d":"qui ne suit pas de règle","n":"5"},{"m":"immoral","p":[["in","im"],["moral","moral"]],"d":"contraire aux règles du bien","n":"4"},{"m":"amoral","p":[["a","a"],["moral","moral"]],"d":"qui ignore les règles du bien","n":"4"},{"m":"anormal","p":[["a","a"],["normal","normal"]],"d":"qui n’est pas habituel","n":"5"},{"m":"lisible","p":[["lire","lis"],["able","ible"]],"d":"qu’on peut lire","n":"6"},{"m":"illisible","p":[["in","il"],["lire","lis"],["able","ible"]],"d":"qu’on ne peut pas lire","n":"6"},{"m":"visible","p":[["voir","vis"],["able","ible"]],"d":"qu’on peut voir","n":"6"},{"m":"invisible","p":[["in","in"],["voir","vis"],["able","ible"]],"d":"qu’on ne peut pas voir","n":"6"},{"m":"lavable","p":[["laver","lav"],["able","able"]],"d":"qu’on peut laver","n":"6"},{"m":"pliable","p":[["plier","pli"],["able","able"]],"d":"qu’on peut plier","n":"6"},{"m":"incassable","p":[["in","in"],["casser","cass"],["able","able"]],"d":"qu’on ne peut pas casser","n":"6"},{"m":"buvable","p":[["boire","buv"],["able","able"]],"d":"qu’on peut boire","n":"6"},{"m":"imbuvable","p":[["in","im"],["boire","buv"],["able","able"]],"d":"qu’on ne peut pas boire","n":"6"},{"m":"mangeable","p":[["manger","mange"],["able","able"]],"d":"qu’on peut manger","n":"6"},{"m":"immangeable","p":[["in","im"],["manger","mange"],["able","able"]],"d":"qu’on ne peut pas manger","n":"6"},{"m":"irréparable","p":[["in","ir"],["reparer","répar"],["able","able"]],"d":"qu’on ne peut pas remettre en état","n":"5"},{"m":"portable","p":[["porter","port"],["able","able"]],"d":"qu’on peut porter facilement","n":"5"},{"m":"transportable","p":[["trans","trans"],["porter","port"],["able","able"]],"d":"qu’on peut déplacer d’un endroit à un autre","n":"5"},{"m":"jetable","p":[["jeter","jet"],["able","able"]],"d":"qu’on jette après usage","n":"5"},{"m":"audible","p":[["aud","aud"],["able","ible"]],"d":"qu’on peut entendre","n":"4"},{"m":"inaudible","p":[["in","in"],["aud","aud"],["able","ible"]],"d":"qu’on ne peut pas entendre","n":"4"},{"m":"chanteur","p":[["chanter","chant"],["eur","eur"]],"d":"personne qui chante","n":"6"},{"m":"lecteur","p":[["lire","lect"],["eur","eur"]],"d":"personne qui lit","n":"6"},{"m":"lecture","p":[["lire","lect"],["ure","ure"]],"d":"action de lire","n":"6"},{"m":"relecture","p":[["re","re"],["lire","lect"],["ure","ure"]],"d":"action de lire de nouveau","n":"6"},{"m":"écriture","p":[["ecrire","écrit"],["ure","ure"]],"d":"action d’écrire ; manière de former les lettres","n":"6"},{"m":"lavage","p":[["laver","lav"],["age","age"]],"d":"action de laver","n":"6"},{"m":"prélavage","p":[["pre","pré"],["laver","lav"],["age","age"]],"d":"lavage fait avant le lavage principal","n":"6"},{"m":"collage","p":[["coller","coll"],["age","age"]],"d":"action de coller ; image faite de morceaux collés","n":"6"},{"m":"pliage","p":[["plier","pli"],["age","age"]],"d":"action de plier","n":"6"},{"m":"chauffage","p":[["chauffer","chauff"],["age","age"]],"d":"appareil qui chauffe une maison","n":"6"},{"m":"jardinage","p":[["jardin","jardin"],["age","age"]],"d":"action de cultiver un jardin","n":"6"},{"m":"jardinier","p":[["jardin","jardin"],["ier","ier"]],"d":"personne dont le métier est de s’occuper des jardins","n":"6"},{"m":"laitier","p":[["lait","lait"],["ier","ier"]],"d":"personne qui vend ou livre du lait","n":"6"},{"m":"fermier","p":[["ferme","ferm"],["ier","ier"]],"d":"personne qui s’occupe d’une exploitation agricole","n":"6"},{"m":"pompier","p":[["pompe","pomp"],["ier","ier"]],"d":"personne qui éteint les incendies","n":"6"},{"m":"policier","p":[["police","polic"],["ier","ier"]],"d":"membre de la police","n":"6"},{"m":"cuisinier","p":[["cuisine","cuisin"],["ier","ier"]],"d":"personne qui prépare les repas","n":"6"},{"m":"banquier","p":[["banque","banqu"],["ier","ier"]],"d":"personne qui dirige une banque","n":"6"},{"m":"plombier","p":[["plomb","plomb"],["ier","ier"]],"d":"personne qui installe et répare les tuyaux d’eau","n":"6"},{"m":"épicier","p":[["epice","épic"],["ier","ier"]],"d":"personne qui tient une épicerie","n":"6"},{"m":"coéquipier","p":[["co","co"],["equipe","équip"],["ier","ier"]],"d":"membre de la même équipe","n":"6"},{"m":"pommier","p":[["pomme","pomm"],["ierA","ier"]],"d":"arbre qui donne des pommes","n":"6"},{"m":"cerisier","p":[["cerise","ceris"],["ierA","ier"]],"d":"arbre qui donne des cerises","n":"6"},{"m":"poirier","p":[["poire","poir"],["ierA","ier"]],"d":"arbre qui donne des poires","n":"6"},{"m":"prunier","p":[["prune","prun"],["ierA","ier"]],"d":"arbre qui donne des prunes","n":"6"},{"m":"citronnier","p":[["citron","citronn"],["ierA","ier"]],"d":"arbre qui donne des citrons","n":"6"},{"m":"noisetier","p":[["noisette","noiset"],["ierA","ier"]],"d":"arbuste qui donne des noisettes","n":"6"},{"m":"dentiste","p":[["dent","dent"],["iste","iste"]],"d":"médecin qui soigne les dents","n":"6"},{"m":"fleuriste","p":[["fleur","fleur"],["iste","iste"]],"d":"personne qui vend des fleurs","n":"6"},{"m":"cycliste","p":[["cycle","cycl"],["iste","iste"]],"d":"personne qui fait du vélo","n":"6"},{"m":"artiste","p":[["art","art"],["iste","iste"]],"d":"personne qui crée des œuvres d’art","n":"6"},{"m":"pianiste","p":[["piano","pian"],["iste","iste"]],"d":"personne qui joue du piano","n":"6"},{"m":"journal","p":[["jour","journ"],["al","al"]],"d":"publication qui donne les nouvelles de chaque jour","n":"5"},{"m":"journaliste","p":[["jour","journ"],["al","al"],["iste","iste"]],"d":"personne qui écrit dans un journal","n":"5"},{"m":"journée","p":[["jour","journ"],["ee","ée"]],"d":"durée d’un jour, du matin au soir","n":"6"},{"m":"soirée","p":[["soir","soir"],["ee","ée"]],"d":"durée du soir","n":"6"},{"m":"matinée","p":[["matin","matin"],["ee","ée"]],"d":"durée du matin","n":"6"},{"m":"année","p":[["ann","ann"],["ee","ée"]],"d":"durée de douze mois","n":"6"},{"m":"bouchée","p":[["bouche","bouch"],["ee","ée"]],"d":"quantité qu’on met dans la bouche en une fois","n":"6"},{"m":"poignée","p":[["poing","poign"],["ee","ée"]],"d":"quantité qu’on tient dans la main fermée","n":"6"},{"m":"assiettée","p":[["assiette","assiett"],["ee","ée"]],"d":"contenu d’une assiette","n":"6"},{"m":"fillette","p":[["fille","fill"],["ette","ette"]],"d":"petite fille","n":"6"},{"m":"maisonnette","p":[["maison","maisonn"],["ette","ette"]],"d":"petite maison","n":"6"},{"m":"camionnette","p":[["camion","camionn"],["ette","ette"]],"d":"petit camion","n":"6"},{"m":"jardinet","p":[["jardin","jardin"],["ette","et"]],"d":"petit jardin","n":"6"},{"m":"garçonnet","p":[["garcon","garçonn"],["ette","et"]],"d":"petit garçon","n":"6"},{"m":"bicyclette","p":[["bi","bi"],["cycle","cycl"],["ette","ette"]],"d":"vélo à deux roues","n":"6"},{"m":"chaton","p":[["chat","chat"],["on","on"]],"d":"petit du chat","n":"6"},{"m":"ourson","p":[["ours","ours"],["on","on"]],"d":"petit de l’ours","n":"6"},{"m":"aiglon","p":[["aigle","aigl"],["on","on"]],"d":"petit de l’aigle","n":"6"},{"m":"lionceau","p":[["lion","lion"],["on","ceau"]],"d":"petit du lion","n":"6"},{"m":"éléphanteau","p":[["elephant","éléphant"],["on","eau"]],"d":"petit de l’éléphant","n":"6"},{"m":"renardeau","p":[["renard","renard"],["on","eau"]],"d":"petit du renard","n":"6"},{"m":"baleineau","p":[["baleine","balein"],["on","eau"]],"d":"petit de la baleine","n":"6"},{"m":"parfumerie","p":[["parfum","parfum"],["erie","erie"]],"d":"magasin où l’on vend des parfums","n":"6"},{"m":"poissonnerie","p":[["poisson","poissonn"],["erie","erie"]],"d":"magasin où l’on vend du poisson","n":"6"},{"m":"fromagerie","p":[["fromage","fromag"],["erie","erie"]],"d":"lieu où l’on fabrique ou vend du fromage","n":"6"},{"m":"arrosoir","p":[["arroser","arros"],["oir","oir"]],"d":"récipient qui sert à arroser","n":"6"},{"m":"lavoir","p":[["laver","lav"],["oir","oir"]],"d":"bassin où l’on lavait le linge","n":"6"},{"m":"séchoir","p":[["secher","séch"],["oir","oir"]],"d":"appareil qui sert à sécher","n":"6"},{"m":"plongeoir","p":[["plonger","plonge"],["oir","oir"]],"d":"plateforme d’où l’on saute dans l’eau","n":"6"},{"m":"baignoire","p":[["baigner","baign"],["oir","oire"]],"d":"grand bac où l’on se lave","n":"6"},{"m":"patinoire","p":[["patin","patin"],["oir","oire"]],"d":"piste de glace où l’on patine","n":"6"},{"m":"politesse","p":[["poli","polit"],["esse","esse"]],"d":"qualité d’une personne bien élevée","n":"6"},{"m":"jeunesse","p":[["jeune","jeun"],["esse","esse"]],"d":"période où l’on est jeune","n":"6"},{"m":"richesse","p":[["riche","rich"],["esse","esse"]],"d":"qualité de celui qui possède beaucoup de biens","n":"6"},{"m":"sagesse","p":[["sage","sag"],["esse","esse"]],"d":"qualité de celui qui est calme et raisonnable","n":"6"},{"m":"égalité","p":[["egal","égal"],["ite","ité"]],"d":"fait d’avoir la même valeur, les mêmes droits","n":"6"},{"m":"utilité","p":[["utile","util"],["ite","ité"]],"d":"qualité de ce qui sert à quelque chose","n":"6"},{"m":"légalité","p":[["legal","légal"],["ite","ité"]],"d":"fait d’être conforme à la loi","n":"5"},{"m":"possibilité","p":[["possible","possibil"],["ite","ité"]],"d":"ce qui peut arriver ou se faire","n":"5"},{"m":"honnêteté","p":[["honnete","honnête"],["ite","té"]],"d":"qualité d’une personne qui ne ment pas","n":"6"},{"m":"fierté","p":[["fier","fier"],["ite","té"]],"d":"sentiment d’être content de soi","n":"6"},{"m":"beauté","p":[["beau","beau"],["ite","té"]],"d":"qualité de ce qui est agréable à regarder","n":"6"},{"m":"blancheur","p":[["blanc","blanch"],["eurQ","eur"]],"d":"qualité de ce qui est blanc","n":"6"},{"m":"douceur","p":[["doux","douc"],["eurQ","eur"]],"d":"qualité de ce qui est doux","n":"6"},{"m":"grandeur","p":[["grand","grand"],["eurQ","eur"]],"d":"qualité de ce qui est grand","n":"6"},{"m":"rougeur","p":[["rouge","roug"],["eurQ","eur"]],"d":"tache rouge sur la peau","n":"6"},{"m":"longueur","p":[["long","longu"],["eurQ","eur"]],"d":"dimension d’une chose d’un bout à l’autre","n":"6"},{"m":"largeur","p":[["large","larg"],["eurQ","eur"]],"d":"dimension d’une chose d’un côté à l’autre","n":"6"},{"m":"hauteur","p":[["haut","haut"],["eurQ","eur"]],"d":"dimension d’une chose de bas en haut","n":"6"},{"m":"froideur","p":[["froid","froid"],["eurQ","eur"]],"d":"manque de chaleur dans le comportement","n":"5"},{"m":"blanchâtre","p":[["blanc","blanch"],["atre","âtre"]],"d":"d’un blanc un peu sale","n":"5"},{"m":"rougeâtre","p":[["rouge","rouge"],["atre","âtre"]],"d":"qui tire sur le rouge","n":"5"},{"m":"verdâtre","p":[["vert","verd"],["atre","âtre"]],"d":"qui tire sur le vert","n":"5"},{"m":"jaunâtre","p":[["jaune","jaun"],["atre","âtre"]],"d":"qui tire sur le jaune","n":"5"},{"m":"vantard","p":[["vanter","vant"],["ard","ard"]],"d":"qui se vante trop","n":"5"},{"m":"criard","p":[["cri","cri"],["ard","ard"]],"d":"qui crie fort et désagréablement","n":"5"},{"m":"chauffard","p":[["chauffer","chauff"],["ard","ard"]],"d":"conducteur dangereux","n":"5"},{"m":"peureux","p":[["peur","peur"],["eux","eux"]],"d":"qui a souvent peur","n":"6"},{"m":"courageux","p":[["courage","courag"],["eux","eux"]],"d":"qui a du courage","n":"6"},{"m":"dangereux","p":[["danger","danger"],["eux","eux"]],"d":"qui présente un danger","n":"6"},{"m":"joyeux","p":[["joie","joy"],["eux","eux"]],"d":"plein de joie","n":"6"},{"m":"neigeux","p":[["neige","neig"],["eux","eux"]],"d":"couvert de neige","n":"6"},{"m":"lentement","p":[["lent","lent"],["ment2","ement"]],"d":"de manière lente","n":"6"},{"m":"rapidement","p":[["rapide","rapide"],["ment2","ment"]],"d":"de manière rapide","n":"6"},{"m":"doucement","p":[["doux","douce"],["ment2","ment"]],"d":"de manière douce","n":"6"},{"m":"normalement","p":[["normal","normal"],["ment2","ement"]],"d":"de manière habituelle","n":"5"},{"m":"parisien","p":[["paris","paris"],["ien","ien"]],"d":"habitant de Paris","n":"6"},{"m":"pharmacien","p":[["pharmacie","pharmac"],["ien","ien"]],"d":"personne qui tient une pharmacie","n":"5"},{"m":"musicien","p":[["musique","music"],["ien","ien"]],"d":"personne qui joue de la musique","n":"6"},{"m":"japonais","p":[["japon","japon"],["ais","ais"]],"d":"habitant du Japon","n":"6"},{"m":"lyonnais","p":[["lyon","lyonn"],["ais","ais"]],"d":"habitant de Lyon","n":"6"},{"m":"chinois","p":[["chine","chin"],["ais","ois"]],"d":"habitant de la Chine","n":"6"},{"m":"québécois","p":[["quebec","québéc"],["ais","ois"]],"d":"habitant du Québec","n":"5"},{"m":"baignade","p":[["baigner","baign"],["ade","ade"]],"d":"action de se baigner","n":"6"},{"m":"glissade","p":[["glisser","gliss"],["ade","ade"]],"d":"action de glisser","n":"6"},{"m":"promenade","p":[["pro","pro"],["mener","men"],["ade","ade"]],"d":"action de se promener","n":"5"},{"m":"orangeade","p":[["orange","orange"],["ade","ade"]],"d":"boisson faite avec du jus d’orange","n":"6"},{"m":"sportif","p":[["sport","sport"],["if","if"]],"d":"qui aime le sport et en pratique","n":"6"},{"m":"explosif","p":[["exploser","explos"],["if","if"]],"d":"qui peut éclater brutalement","n":"5"},{"m":"actif","p":[["acte","act"],["if","if"]],"d":"qui agit beaucoup","n":"5"},{"m":"hyperactif","p":[["hyper","hyper"],["acte","act"],["if","if"]],"d":"qui ne tient pas en place","n":"4"},{"m":"chantonner","p":[["chanter","chant"],["onner","onner"]],"d":"chanter à mi-voix","n":"5"},{"m":"naissance","p":[["naitre","naiss"],["ance","ance"]],"d":"fait de venir au monde","n":"5"},{"m":"renaissance","p":[["re","re"],["naitre","naiss"],["ance","ance"]],"d":"fait de renaitre ; nouveau départ","n":"5"},{"m":"natal","p":[["naitre","nat"],["al","al"]],"d":"où l’on est né","n":"5"},{"m":"prénatal","p":[["pre","pré"],["naitre","nat"],["al","al"]],"d":"qui a lieu avant la naissance","n":"4"},{"m":"postnatal","p":[["post","post"],["naitre","nat"],["al","al"]],"d":"qui a lieu après la naissance","n":"4"},{"m":"natalité","p":[["naitre","nat"],["al","al"],["ite","ité"]],"d":"nombre de naissances dans une population","n":"4"},{"m":"mortel","p":[["mort","mort"],["al","el"]],"d":"qui peut mourir ; qui cause la mort","n":"5"},{"m":"immortel","p":[["in","im"],["mort","mort"],["al","el"]],"d":"qui ne peut pas mourir","n":"5"},{"m":"mortalité","p":[["mort","mort"],["al","al"],["ite","ité"]],"d":"nombre de décès dans une population","n":"4"},{"m":"survivre","p":[["sur","sur"],["vivre","vivre"]],"d":"rester en vie après un danger","n":"5"},{"m":"survivant","p":[["sur","sur"],["vivre","viv"],["ant","ant"]],"d":"personne restée en vie après un danger","n":"5"},{"m":"revivre","p":[["re","re"],["vivre","vivre"]],"d":"vivre de nouveau","n":"5"},{"m":"vital","p":[["vivre","vit"],["al","al"]],"d":"indispensable à la vie","n":"5"},{"m":"prévoir","p":[["pre","pré"],["voir","voir"]],"d":"voir à l’avance ce qui va arriver","n":"5"},{"m":"prévoyant","p":[["pre","pré"],["voir","voy"],["ant","ant"]],"d":"qui sait penser à l’avance à ce qui va arriver","n":"5"},{"m":"non-voyant","p":[["non","non-"],["voir","voy"],["ant","ant"]],"d":"personne aveugle","n":"5"},{"m":"télévision","p":[["tele","télé"],["voir","vis"],["tion","ion"]],"d":"appareil qui montre des images venues de loin","n":"5"},{"m":"rétroviseur","p":[["retro","rétro"],["voir","vis"],["eur","eur"]],"d":"miroir qui permet de voir derrière soi","n":"4"},{"m":"national","p":[["nation","nation"],["al","al"]],"d":"qui concerne une nation","n":"5"},{"m":"international","p":[["inter","inter"],["nation","nation"],["al","al"]],"d":"qui concerne plusieurs nations","n":"5"},{"m":"présidentiel","p":[["president","président"],["al","iel"]],"d":"qui concerne le président","n":"5"},{"m":"vice-président","p":[["vice","vice-"],["president","président"]],"d":"personne qui remplace le président","n":"4"},{"m":"scolaire","p":[["ecole","scol"],["aire","aire"]],"d":"qui concerne l’école","n":"5"},{"m":"alimentaire","p":[["aliment","aliment"],["aire","aire"]],"d":"qui concerne les aliments","n":"5"},{"m":"planétaire","p":[["planete","planét"],["aire","aire"]],"d":"qui concerne les planètes","n":"5"},{"m":"solaire","p":[["sol","sol"],["aire","aire"]],"d":"qui concerne le soleil","n":"5"},{"m":"lunaire","p":[["lun","lun"],["aire","aire"]],"d":"qui concerne la lune","n":"5"},{"m":"dentaire","p":[["dent","dent"],["aire","aire"]],"d":"qui concerne les dents","n":"6"},{"m":"parasol","p":[["para","para"],["sol","sol"]],"d":"grand parapluie qui protège du soleil","n":"5"},{"m":"terrestre","p":[["terre","terr"],["estre","estre"]],"d":"qui concerne la Terre","n":"5"},{"m":"extraterrestre","p":[["extra","extra"],["terre","terr"],["estre","estre"]],"d":"qui vient d’une autre planète que la Terre","n":"5"},{"m":"pédestre","p":[["ped","péd"],["estre","estre"]],"d":"qui se fait à pied","n":"4"},{"m":"souterrain","p":[["sous","sou"],["terre","terr"],["ain","ain"]],"d":"qui est sous la terre","n":"5"},{"m":"contemporain","p":[["co","con"],["tempor","tempor"],["ain","ain"]],"d":"qui vit à la même époque","n":"3"},{"m":"temporaire","p":[["tempor","tempor"],["aire","aire"]],"d":"qui ne dure qu’un temps","n":"4"},{"m":"enterrement","p":[["en","en"],["terre","terr"],["ment","ement"]],"d":"action de mettre un mort en terre","n":"5"},{"m":"embarquement","p":[["en","em"],["barque","barqu"],["ment","ement"]],"d":"action de monter à bord","n":"5"},{"m":"marin","p":[["mer","mar"],["inS","in"]],"d":"qui concerne la mer","n":"6"},{"m":"sous-marin","p":[["sous","sous-"],["mer","mar"],["inS","in"]],"d":"bateau qui navigue sous l’eau","n":"6"},{"m":"floral","p":[["fleur","flor"],["al","al"]],"d":"qui concerne les fleurs","n":"5"},{"m":"amical","p":[["ami","amic"],["al","al"]],"d":"qui montre de l’amitié","n":"5"},{"m":"manuel","p":[["man","man"],["al","uel"]],"d":"qui se fait avec les mains","n":"4"},{"m":"annuel","p":[["ann","ann"],["al","uel"]],"d":"qui a lieu chaque année","n":"4"},{"m":"bisannuel","p":[["bi","bis"],["ann","ann"],["al","uel"]],"d":"qui a lieu tous les deux ans","n":"4"},{"m":"mensuel","p":[["mens","mens"],["al","uel"]],"d":"qui a lieu chaque mois","n":"4"},{"m":"bimensuel","p":[["bi","bi"],["mens","mens"],["al","uel"]],"d":"qui parait deux fois par mois","n":"4"},{"m":"trimestre","p":[["tri","tri"],["mens","mestre"]],"d":"période de trois mois","n":"5"},{"m":"trimestriel","p":[["tri","tri"],["mens","mestr"],["al","iel"]],"d":"qui a lieu tous les trois mois","n":"4"},{"m":"corporel","p":[["corps","corpor"],["al","el"]],"d":"qui concerne le corps","n":"4"},{"m":"culturel","p":[["culture","cultur"],["al","el"]],"d":"qui concerne la culture","n":"4"},{"m":"surnaturel","p":[["sur","sur"],["nature","natur"],["al","el"]],"d":"qui dépasse les lois de la nature","n":"4"},{"m":"local","p":[["loc","loc"],["al","al"]],"d":"qui concerne un lieu précis","n":"4"},{"m":"localiser","p":[["loc","loc"],["al","al"],["iser","iser"]],"d":"trouver le lieu où se trouve quelque chose","n":"4"},{"m":"délocaliser","p":[["de","dé"],["loc","loc"],["al","al"],["iser","iser"]],"d":"déplacer une activité vers un autre lieu","n":"3"},{"m":"utiliser","p":[["utile","util"],["iser","iser"]],"d":"se servir de","n":"5"},{"m":"moderniser","p":[["moderne","modern"],["iser","iser"]],"d":"rendre plus moderne","n":"4"},{"m":"égaliser","p":[["egal","égal"],["iser","iser"]],"d":"rendre égal","n":"4"},{"m":"simplifier","p":[["simple","simpl"],["ifier","ifier"]],"d":"rendre plus facile","n":"4"},{"m":"solidifier","p":[["solide","solid"],["ifier","ifier"]],"d":"rendre dur, résistant","n":"4"},{"m":"purifier","p":[["pur","pur"],["ifier","ifier"]],"d":"rendre sans mélange, nettoyer","n":"4"},{"m":"surcharge","p":[["sur","sur"],["charge","charge"]],"d":"charge trop lourde","n":"6"},{"m":"survoler","p":[["sur","sur"],["voler","voler"]],"d":"voler au-dessus de","n":"6"},{"m":"supermarché","p":[["super","super"],["marche","marché"]],"d":"grand magasin en libre-service","n":"6"},{"m":"hypermarché","p":[["hyper","hyper"],["marche","marché"]],"d":"très grand magasin en libre-service","n":"5"},{"m":"superposer","p":[["super","super"],["poser","poser"]],"d":"poser l’un sur l’autre","n":"5"},{"m":"déposer","p":[["de","dé"],["poser","poser"]],"d":"poser quelque part ce que l’on portait","n":"5"},{"m":"hypersensible","p":[["hyper","hyper"],["sensible","sensible"]],"d":"beaucoup trop sensible","n":"4"},{"m":"hypothermie","p":[["hypo","hypo"],["therm","therm"],["ie","ie"]],"d":"température du corps trop basse","n":"3"},{"m":"ultrason","p":[["ultra","ultra"],["son","son"]],"d":"son trop aigu pour être entendu par l’oreille humaine","n":"4"},{"m":"ultraviolet","p":[["ultra","ultra"],["violet","violet"]],"d":"rayon invisible situé au-delà du violet","n":"4"},{"m":"archiconnu","p":[["archi","archi"],["connu","connu"]],"d":"extrêmement connu","n":"4"},{"m":"extraordinaire","p":[["extra","extra"],["ordinaire","ordinaire"]],"d":"qui sort de l’ordinaire","n":"5"},{"m":"interligne","p":[["inter","inter"],["ligne","ligne"]],"d":"espace entre deux lignes","n":"5"},{"m":"entracte","p":[["entre","entr"],["acte","acte"]],"d":"pause entre deux parties d’un spectacle","n":"5"},{"m":"entrouvrir","p":[["entre","entr"],["ouvrir","ouvrir"]],"d":"ouvrir à moitié","n":"5"},{"m":"entraider","p":[["entre","entr"],["aider","aider"]],"d":"s’aider les uns les autres","n":"5"},{"m":"transporter","p":[["trans","trans"],["porter","porter"]],"d":"porter d’un endroit à un autre","n":"5"},{"m":"transformer","p":[["trans","trans"],["forme","former"]],"d":"changer la forme de quelque chose","n":"5"},{"m":"transatlantique","p":[["trans","trans"],["atlantique","atlantique"]],"d":"qui traverse l’océan Atlantique","n":"4"},{"m":"emporter","p":[["en","em"],["porter","porter"]],"d":"prendre avec soi en partant","n":"5"},{"m":"importer","p":[["inD","im"],["porter","porter"]],"d":"faire entrer des marchandises dans un pays","n":"4"},{"m":"exporter","p":[["ex","ex"],["porter","porter"]],"d":"vendre des marchandises à l’étranger","n":"4"},{"m":"apporter","p":[["ad","ap"],["porter","porter"]],"d":"porter vers quelqu’un","n":"5"},{"m":"accourir","p":[["ad","ac"],["courir","courir"]],"d":"venir en courant","n":"5"},{"m":"amener","p":[["ad","a"],["mener","mener"]],"d":"conduire quelqu’un vers un lieu","n":"5"},{"m":"emmener","p":[["en","em"],["mener","mener"]],"d":"conduire quelqu’un avec soi en partant","n":"5"},{"m":"attirer","p":[["ad","at"],["tirer","tirer"]],"d":"tirer vers soi","n":"5"},{"m":"retirer","p":[["re","re"],["tirer","tirer"]],"d":"tirer en arrière ; enlever","n":"5"},{"m":"parapluie","p":[["para","para"],["pluie","pluie"]],"d":"objet qui protège de la pluie","n":"6"},{"m":"paratonnerre","p":[["para","para"],["tonnerre","tonnerre"]],"d":"tige de métal qui protège de la foudre","n":"5"},{"m":"parachute","p":[["para","para"],["chute","chute"]],"d":"grande toile qui ralentit une chute","n":"5"},{"m":"périmètre","p":[["peri","péri"],["metre","mètre"]],"d":"longueur du tour d’une figure","n":"4"},{"m":"périscope","p":[["peri","péri"],["scope","scope"]],"d":"tube qui permet de voir au-dessus d’un obstacle","n":"4"},{"m":"circonférence","p":[["circon","circon"],["fer","fér"],["ance","ence"]],"d":"longueur du tour d’un cercle","n":"3"},{"m":"diamètre","p":[["dia","dia"],["metre","mètre"]],"d":"segment qui traverse un cercle en passant par son centre","n":"4"},{"m":"diagonale","p":[["dia","dia"],["gone","gon"],["al","ale"]],"d":"segment qui relie deux sommets opposés","n":"4"},{"m":"dialogue","p":[["dia","dia"],["log","logue"]],"d":"conversation entre deux personnes ou plus","n":"4"},{"m":"monologue","p":[["mono","mono"],["log","logue"]],"d":"scène où un personnage parle seul","n":"4"},{"m":"prologue","p":[["pro","pro"],["log","logue"]],"d":"texte qui précède le début d’une œuvre","n":"4"},{"m":"épiderme","p":[["epi","épi"],["derme","derme"]],"d":"couche superficielle de la peau","n":"3"},{"m":"pachyderme","p":[["pachy","pachy"],["derme","derme"]],"d":"animal à la peau épaisse, comme l’éléphant","n":"3"},{"m":"dermatologue","p":[["derme","dermato"],["log","logue"]],"d":"médecin qui soigne la peau","n":"3"},{"m":"cohabiter","p":[["co","co"],["habiter","habiter"]],"d":"habiter ensemble","n":"5"},{"m":"compatriote","p":[["co","com"],["patriote","patriote"]],"d":"personne du même pays","n":"4"},{"m":"concitoyen","p":[["co","con"],["citoyen","citoyen"]],"d":"personne de la même ville ou du même pays","n":"4"},{"m":"conducteur","p":[["co","con"],["duire","duct"],["eur","eur"]],"d":"personne qui conduit un véhicule","n":"4"},{"m":"produire","p":[["pro","pro"],["duire","duire"]],"d":"fabriquer ; faire naitre","n":"4"},{"m":"production","p":[["pro","pro"],["duire","duct"],["tion","ion"]],"d":"action de fabriquer","n":"4"},{"m":"reproduction","p":[["re","re"],["pro","pro"],["duire","duct"],["tion","ion"]],"d":"copie ; fait de donner naissance","n":"4"},{"m":"productif","p":[["pro","pro"],["duire","duct"],["if","if"]],"d":"qui fabrique beaucoup","n":"4"},{"m":"réduire","p":[["re","ré"],["duire","duire"]],"d":"rendre plus petit","n":"4"},{"m":"aqueduc","p":[["aqua","aque"],["duire","duc"]],"d":"canal qui transporte l’eau","n":"4"},{"m":"synonyme","p":[["syn","syn"],["onyme","onyme"]],"d":"mot qui a le même sens qu’un autre","n":"5"},{"m":"antonyme","p":[["anti","ant"],["onyme","onyme"]],"d":"mot de sens contraire","n":"5"},{"m":"homonyme","p":[["homo","homo"],["onyme","nyme"]],"d":"mot qui se prononce ou s’écrit comme un autre mais n’a pas le même sens","n":"4"},{"m":"anonyme","p":[["a","an"],["onyme","onyme"]],"d":"dont on ne connait pas le nom","n":"4"},{"m":"sympathie","p":[["syn","sym"],["path","path"],["ie","ie"]],"d":"sentiment qui attire vers quelqu’un","n":"4"},{"m":"antipathie","p":[["anti","anti"],["path","path"],["ie","ie"]],"d":"sentiment qui éloigne de quelqu’un","n":"4"},{"m":"télépathie","p":[["tele","télé"],["path","path"],["ie","ie"]],"d":"communication de pensée à distance","n":"3"},{"m":"symphonie","p":[["syn","sym"],["phon","phon"],["ie","ie"]],"d":"œuvre pour orchestre où les sons s’accordent","n":"3"},{"m":"euphonie","p":[["eu","eu"],["phon","phon"],["ie","ie"]],"d":"suite de sons agréables à l’oreille","n":"3"},{"m":"téléphone","p":[["tele","télé"],["phon","phone"]],"d":"appareil pour parler à distance","n":"5"},{"m":"microphone","p":[["micro","micro"],["phon","phone"]],"d":"appareil qui capte et amplifie le son","n":"5"},{"m":"mégaphone","p":[["mega","méga"],["phon","phone"]],"d":"appareil qui amplifie la voix","n":"4"},{"m":"francophone","p":[["franco","franco"],["phon","phone"]],"d":"qui parle français","n":"4"},{"m":"homophone","p":[["homo","homo"],["phon","phone"]],"d":"mot qui se prononce comme un autre","n":"4"},{"m":"orthophoniste","p":[["ortho","ortho"],["phon","phon"],["iste","iste"]],"d":"spécialiste qui aide à mieux parler et lire","n":"4"},{"m":"microscope","p":[["micro","micro"],["scope","scope"]],"d":"instrument pour voir les très petits objets","n":"5"},{"m":"télescope","p":[["tele","téle"],["scope","scope"]],"d":"instrument pour observer les objets lointains","n":"5"},{"m":"biologie","p":[["bio","bio"],["log","log"],["ie","ie"]],"d":"science qui étudie les êtres vivants","n":"4"},{"m":"géologie","p":[["geo","géo"],["log","log"],["ie","ie"]],"d":"science qui étudie le sol et les roches","n":"4"},{"m":"zoologie","p":[["zoo","zoo"],["log","log"],["ie","ie"]],"d":"science qui étudie les animaux","n":"4"},{"m":"archéologie","p":[["archeo","archéo"],["log","log"],["ie","ie"]],"d":"science qui étudie les traces des civilisations anciennes","n":"4"},{"m":"chronologie","p":[["chrono","chrono"],["log","log"],["ie","ie"]],"d":"ordre dans lequel les évènements se sont passés","n":"4"},{"m":"astrologie","p":[["astro","astro"],["log","log"],["ie","ie"]],"d":"art de prédire l’avenir d’après les astres","n":"4"},{"m":"cardiologue","p":[["cardio","cardio"],["log","logue"]],"d":"médecin qui soigne le cœur","n":"3"},{"m":"psychologue","p":[["psycho","psycho"],["log","logue"]],"d":"spécialiste de l’esprit et du comportement","n":"3"},{"m":"ophtalmologue","p":[["ophtalmo","ophtalmo"],["log","logue"]],"d":"médecin qui soigne les yeux","n":"3"},{"m":"géographie","p":[["geo","géo"],["graph","graph"],["ie","ie"]],"d":"science qui décrit la Terre","n":"4"},{"m":"biographie","p":[["bio","bio"],["graph","graph"],["ie","ie"]],"d":"récit de la vie d’une personne","n":"4"},{"m":"autobiographie","p":[["auto","auto"],["bio","bio"],["graph","graph"],["ie","ie"]],"d":"récit de sa propre vie","n":"4"},{"m":"calligraphie","p":[["calli","calli"],["graph","graph"],["ie","ie"]],"d":"art de bien former les lettres","n":"4"},{"m":"orthographe","p":[["ortho","ortho"],["graph","graphe"]],"d":"manière correcte d’écrire les mots","n":"4"},{"m":"autographe","p":[["auto","auto"],["graph","graphe"]],"d":"signature d’une personne célèbre","n":"4"},{"m":"photographe","p":[["photo","photo"],["graph","graphe"]],"d":"personne qui prend des photos","n":"4"},{"m":"photocopie","p":[["photo","photo"],["copie","copie"]],"d":"copie faite grâce à la lumière","n":"5"},{"m":"thermomètre","p":[["therm","thermo"],["metre","mètre"]],"d":"instrument qui mesure la température","n":"4"},{"m":"chronomètre","p":[["chrono","chrono"],["metre","mètre"]],"d":"montre qui mesure des durées très précises","n":"4"},{"m":"kilomètre","p":[["kilo","kilo"],["metre","mètre"]],"d":"mille mètres","n":"5"},{"m":"centimètre","p":[["cent","centi"],["metre","mètre"]],"d":"centième partie du mètre","n":"5"},{"m":"millimètre","p":[["milli","milli"],["metre","mètre"]],"d":"millième partie du mètre","n":"5"},{"m":"géomètre","p":[["geo","géo"],["metre","mètre"]],"d":"personne qui mesure les terrains","n":"4"},{"m":"géométrie","p":[["geo","géo"],["metre","métr"],["ie","ie"]],"d":"science des figures et de l’espace","n":"4"},{"m":"kilogramme","p":[["kilo","kilo"],["gramme","gramme"]],"d":"mille grammes","n":"5"},{"m":"télégramme","p":[["tele","télé"],["gramme","gramme"]],"d":"message envoyé à distance","n":"4"},{"m":"thermique","p":[["therm","therm"],["ique","ique"]],"d":"qui concerne la chaleur","n":"4"},{"m":"hydravion","p":[["hydr","hydr"],["avion","avion"]],"d":"avion qui peut se poser sur l’eau","n":"4"},{"m":"hydroélectrique","p":[["hydr","hydro"],["electrique","électrique"]],"d":"qui produit de l’électricité grâce à l’eau","n":"4"},{"m":"hydrophobe","p":[["hydr","hydro"],["phobe","phobe"]],"d":"qui a peur de l’eau ; qui repousse l’eau","n":"3"},{"m":"xénophobe","p":[["xeno","xéno"],["phobe","phobe"]],"d":"qui déteste les étrangers","n":"3"},{"m":"arachnophobie","p":[["arachno","arachno"],["phobe","phob"],["ie","ie"]],"d":"peur des araignées","n":"3"},{"m":"francophile","p":[["franco","franco"],["phile","phile"]],"d":"qui aime la France","n":"4"},{"m":"bibliophile","p":[["biblio","biblio"],["phile","phile"]],"d":"qui aime les livres","n":"3"},{"m":"cinéphile","p":[["cine","ciné"],["phile","phile"]],"d":"qui aime le cinéma","n":"4"},{"m":"philosophe","p":[["phile","philo"],["sophe","sophe"]],"d":"personne qui aime la sagesse et cherche à comprendre le monde","n":"3"},{"m":"philanthrope","p":[["phile","phil"],["anthrope","anthrope"]],"d":"personne qui aime les êtres humains et les aide","n":"3"},{"m":"misanthrope","p":[["miso","mis"],["anthrope","anthrope"]],"d":"personne qui n’aime pas les êtres humains","n":"3"},{"m":"bibliothèque","p":[["biblio","biblio"],["theque","thèque"]],"d":"lieu où l’on range des livres","n":"5"},{"m":"discothèque","p":[["disco","disco"],["theque","thèque"]],"d":"collection de disques","n":"4"},{"m":"ludothèque","p":[["ludo","ludo"],["theque","thèque"]],"d":"lieu où l’on prête des jeux","n":"4"},{"m":"médiathèque","p":[["media","média"],["theque","thèque"]],"d":"lieu où l’on prête livres, films et musique","n":"5"},{"m":"astronaute","p":[["astro","astro"],["naute","naute"]],"d":"personne qui voyage dans l’espace","n":"5"},{"m":"cosmonaute","p":[["cosmo","cosmo"],["naute","naute"]],"d":"astronaute russe","n":"4"},{"m":"internaute","p":[["inter","inter"],["naute","naute"]],"d":"personne qui navigue sur Internet","n":"5"},{"m":"nautique","p":[["naute","naut"],["ique","ique"]],"d":"qui concerne la navigation","n":"4"},{"m":"astronomie","p":[["astro","astro"],["nom","nom"],["ie","ie"]],"d":"science qui étudie les astres","n":"4"},{"m":"autonomie","p":[["auto","auto"],["nom","nom"],["ie","ie"]],"d":"capacité à se débrouiller seul","n":"4"},{"m":"aéroport","p":[["aero","aéro"],["portL","port"]],"d":"lieu où arrivent et d’où partent les avions","n":"5"},{"m":"aérodrome","p":[["aero","aéro"],["drome","drome"]],"d":"terrain pour les avions","n":"4"},{"m":"hippodrome","p":[["hippo","hippo"],["drome","drome"]],"d":"piste pour les courses de chevaux","n":"4"},{"m":"vélodrome","p":[["velo","vélo"],["drome","drome"]],"d":"piste pour les courses de vélo","n":"4"},{"m":"hippopotame","p":[["hippo","hippo"],["potame","potame"]],"d":"gros mammifère qui vit dans les fleuves d’Afrique","n":"5"},{"m":"carnivore","p":[["carni","carni"],["vore","vore"]],"d":"qui mange de la viande","n":"5"},{"m":"herbivore","p":[["herbi","herbi"],["vore","vore"]],"d":"qui mange de l’herbe","n":"5"},{"m":"omnivore","p":[["omni","omni"],["vore","vore"]],"d":"qui mange de tout","n":"5"},{"m":"insectivore","p":[["insecte","insecti"],["vore","vore"]],"d":"qui mange des insectes","n":"4"},{"m":"insecticide","p":[["insecte","insecti"],["cide","cide"]],"d":"produit qui tue les insectes","n":"4"},{"m":"agriculture","p":[["agri","agri"],["culture","culture"]],"d":"culture des champs","n":"5"},{"m":"apiculture","p":[["api","api"],["culture","culture"]],"d":"élevage des abeilles","n":"4"},{"m":"viticulture","p":[["viti","viti"],["culture","culture"]],"d":"culture de la vigne","n":"4"},{"m":"pisciculture","p":[["pisci","pisci"],["culture","culture"]],"d":"élevage des poissons","n":"4"},{"m":"aquaculture","p":[["aqua","aqua"],["culture","culture"]],"d":"élevage d’animaux ou de plantes dans l’eau","n":"4"},{"m":"dinosaure","p":[["dino","dino"],["saure","saure"]],"d":"grand reptile disparu","n":"5"},{"m":"ptérodactyle","p":[["ptero","ptéro"],["dactyle","dactyle"]],"d":"reptile volant disparu, dont l’aile était tendue sur un doigt","n":"4"},{"m":"monolithe","p":[["mono","mono"],["lithe","lithe"]],"d":"monument fait d’un seul bloc de pierre","n":"4"},{"m":"mégalithe","p":[["mega","méga"],["lithe","lithe"]],"d":"monument fait d’énormes pierres","n":"4"},{"m":"paléolithique","p":[["paleo","paléo"],["lithe","lith"],["ique","ique"]],"d":"période de la pierre taillée","n":"4"},{"m":"néolithique","p":[["neo","néo"],["lithe","lith"],["ique","ique"]],"d":"période de la pierre polie","n":"4"},{"m":"mammifère","p":[["mammi","mammi"],["fer","fère"]],"d":"animal dont la femelle allaite ses petits","n":"5"},{"m":"bipède","p":[["bi","bi"],["ped","pède"]],"d":"qui marche sur deux pieds","n":"4"},{"m":"quadrupède","p":[["quadri","quadru"],["ped","pède"]],"d":"qui marche sur quatre pattes","n":"4"},{"m":"manucure","p":[["man","manu"],["cure","cure"]],"d":"soin des mains","n":"3"},{"m":"pédicure","p":[["ped","pédi"],["cure","cure"]],"d":"personne qui soigne les pieds","n":"3"},{"m":"manuscrit","p":[["man","manu"],["ecrire","scrit"]],"d":"texte écrit à la main","n":"4"},{"m":"pédiatre","p":[["pedG","péd"],["iatre","iatre"]],"d":"médecin des enfants","n":"3"},{"m":"psychiatre","p":[["psycho","psych"],["iatre","iatre"]],"d":"médecin qui soigne les maladies de l’esprit","n":"3"},{"m":"orthodontiste","p":[["ortho","ortho"],["dont","dont"],["iste","iste"]],"d":"dentiste qui redresse les dents","n":"3"},{"m":"triangle","p":[["tri","tri"],["angle","angle"]],"d":"figure à trois angles","n":"6"},{"m":"rectangle","p":[["rect","rect"],["angle","angle"]],"d":"figure à quatre angles droits","n":"5"},{"m":"rectiligne","p":[["rect","recti"],["ligne","ligne"]],"d":"en ligne droite","n":"4"},{"m":"quadrilatère","p":[["quadri","quadri"],["latere","latère"]],"d":"figure à quatre côtés","n":"4"},{"m":"équilatéral","p":[["equi","équi"],["latere","latér"],["al","al"]],"d":"dont tous les côtés sont égaux","n":"4"},{"m":"polygone","p":[["poly","poly"],["gone","gone"]],"d":"figure à plusieurs angles","n":"4"},{"m":"pentagone","p":[["penta","penta"],["gone","gone"]],"d":"figure à cinq angles","n":"4"},{"m":"hexagone","p":[["hexa","hexa"],["gone","gone"]],"d":"figure à six angles","n":"4"},{"m":"octogone","p":[["octo","octo"],["gone","gone"]],"d":"figure à huit angles","n":"4"},{"m":"hémisphère","p":[["hemi","hémi"],["sphere","sphère"]],"d":"moitié d’une sphère ; moitié du globe terrestre","n":"3"},{"m":"tricolore","p":[["tri","tri"],["couleur","colore"]],"d":"de trois couleurs","n":"5"},{"m":"multicolore","p":[["multi","multi"],["couleur","colore"]],"d":"de plusieurs couleurs","n":"5"},{"m":"bicolore","p":[["bi","bi"],["couleur","colore"]],"d":"de deux couleurs","n":"5"},{"m":"uniforme","p":[["uni","uni"],["forme","forme"]],"d":"qui a partout le même aspect ; tenue identique pour tous","n":"5"},{"m":"informe","p":[["in","in"],["forme","forme"]],"d":"qui n’a pas de forme précise","n":"5"},{"m":"conforme","p":[["co","con"],["forme","forme"]],"d":"qui correspond à un modèle","n":"4"},{"m":"tricycle","p":[["tri","tri"],["cycle","cycle"]],"d":"vélo à trois roues","n":"6"},{"m":"monocycle","p":[["mono","mono"],["cycle","cycle"]],"d":"vélo à une seule roue","n":"5"},{"m":"bilingue","p":[["bi","bi"],["lingue","lingue"]],"d":"qui parle deux langues","n":"4"},{"m":"trilingue","p":[["tri","tri"],["lingue","lingue"]],"d":"qui parle trois langues","n":"4"},{"m":"multilingue","p":[["multi","multi"],["lingue","lingue"]],"d":"qui parle plusieurs langues","n":"4"},{"m":"linguiste","p":[["lingue","lingu"],["iste","iste"]],"d":"spécialiste des langues","n":"4"},{"m":"polyglotte","p":[["poly","poly"],["glotte","glotte"]],"d":"qui parle plusieurs langues","n":"3"},{"m":"monosyllabe","p":[["mono","mono"],["syllabe","syllabe"]],"d":"mot d’une seule syllabe","n":"5"},{"m":"monothéisme","p":[["mono","mono"],["the","thé"],["isme","isme"]],"d":"croyance en un seul dieu","n":"5"},{"m":"polythéisme","p":[["poly","poly"],["the","thé"],["isme","isme"]],"d":"croyance en plusieurs dieux","n":"5"},{"m":"démocratie","p":[["demo","démo"],["crat","crat"],["ie","ie"]],"d":"régime où le peuple a le pouvoir","n":"4"},{"m":"monarchie","p":[["mono","mon"],["arch","arch"],["ie","ie"]],"d":"régime dirigé par un roi ou une reine","n":"4"},{"m":"monarque","p":[["mono","mon"],["arch","arque"]],"d":"roi, souverain","n":"4"},{"m":"anarchie","p":[["a","an"],["arch","arch"],["ie","ie"]],"d":"absence de chef ; désordre","n":"3"},{"m":"dyslexie","p":[["dys","dys"],["lex","lex"],["ie","ie"]],"d":"trouble de l’apprentissage de la lecture","n":"3"},{"m":"automobile","p":[["auto","auto"],["mobile","mobile"]],"d":"véhicule qui avance de lui-même grâce à un moteur","n":"5"},{"m":"immobile","p":[["in","im"],["mobile","mobile"]],"d":"qui ne bouge pas","n":"5"},{"m":"moteur","p":[["mobile","mot"],["eur","eur"]],"d":"appareil qui produit le mouvement","n":"5"},{"m":"locomotive","p":[["loc","loco"],["mobile","mot"],["if","ive"]],"d":"machine qui tire les wagons","n":"4"},{"m":"autoportrait","p":[["auto","auto"],["portrait","portrait"]],"d":"portrait d’un artiste par lui-même","n":"5"},{"m":"minibus","p":[["mini","mini"],["bus","bus"]],"d":"petit autobus","n":"6"},{"m":"minijupe","p":[["mini","mini"],["jupe","jupe"]],"d":"jupe très courte","n":"6"},{"m":"demi-heure","p":[["demi","demi-"],["heure","heure"]],"d":"moitié d’une heure","n":"6"},{"m":"demi-cercle","p":[["demi","demi-"],["cercle","cercle"]],"d":"moitié d’un cercle","n":"6"},{"m":"semi-circulaire","p":[["semi","semi-"],["cercle","circul"],["aire","aire"]],"d":"en forme de demi-cercle","n":"4"},{"m":"minuit","p":[["mi","mi"],["nuit","nuit"]],"d":"milieu de la nuit","n":"6"},{"m":"mi-temps","p":[["mi","mi-"],["temps","temps"]],"d":"pause au milieu d’un match","n":"6"},{"m":"bienfait","p":[["bien","bien"],["faire","fait"]],"d":"ce qui fait du bien","n":"5"},{"m":"interdire","p":[["inter","inter"],["dire","dire"]],"d":"ne pas permettre","n":"5"},{"m":"prédire","p":[["pre","pré"],["dire","dire"]],"d":"dire à l’avance ce qui va arriver","n":"5"},{"m":"contredire","p":[["contre","contre"],["dire","dire"]],"d":"dire le contraire","n":"5"},{"m":"prédiction","p":[["pre","pré"],["dire","dict"],["tion","ion"]],"d":"ce qui est annoncé à l’avance","n":"4"},{"m":"dictée","p":[["dire","dict"],["ee","ée"]],"d":"exercice où l’on écrit un texte lu à voix haute","n":"6"},{"m":"décrire","p":[["de","dé"],["ecrire","crire"]],"d":"dire comment est quelque chose","n":"5"},{"m":"description","p":[["de","de"],["ecrire","script"],["tion","ion"]],"d":"texte qui dit comment est quelque chose","n":"5"},{"m":"inscrire","p":[["inD","in"],["ecrire","scrire"]],"d":"écrire dans une liste","n":"5"},{"m":"inscription","p":[["inD","in"],["ecrire","script"],["tion","ion"]],"d":"action d’écrire son nom dans une liste","n":"5"},{"m":"auditeur","p":[["aud","audit"],["eur","eur"]],"d":"personne qui écoute","n":"4"},{"m":"audition","p":[["aud","audit"],["tion","ion"]],"d":"fait d’entendre ; séance d’écoute","n":"4"},{"m":"vocal","p":[["voc","voc"],["al","al"]],"d":"qui concerne la voix","n":"4"},{"m":"spectateur","p":[["spect","spect"],["eur","ateur"]],"d":"personne qui regarde un spectacle","n":"4"},{"m":"inspecteur","p":[["inD","in"],["spect","spect"],["eur","eur"]],"d":"personne chargée de surveiller, de contrôler","n":"4"},{"m":"tracteur","p":[["tract","tract"],["eur","eur"]],"d":"véhicule qui tire des machines agricoles","n":"4"},{"m":"attraction","p":[["ad","at"],["tract","tract"],["tion","ion"]],"d":"force qui attire ; manège","n":"4"},{"m":"soustraction","p":[["sous","sous"],["tract","tract"],["tion","ion"]],"d":"opération qui retire un nombre d’un autre","n":"4"},{"m":"extraction","p":[["ex","ex"],["tract","tract"],["tion","ion"]],"d":"action de tirer hors de","n":"4"},{"m":"projecteur","p":[["pro","pro"],["jeter","ject"],["eur","eur"]],"d":"appareil qui envoie de la lumière ou des images","n":"4"},{"m":"projection","p":[["pro","pro"],["jeter","ject"],["tion","ion"]],"d":"action de lancer en avant ; de montrer des images sur un écran","n":"4"},{"m":"projet","p":[["pro","pro"],["jeter","jet"]],"d":"ce que l’on a l’intention de faire","n":"4"},{"m":"rejeter","p":[["re","re"],["jeter","jeter"]],"d":"jeter en arrière ; refuser","n":"5"},{"m":"interrompre","p":[["inter","inter"],["rompre","rompre"]],"d":"couper au milieu","n":"4"},{"m":"interruption","p":[["inter","inter"],["rompre","rupt"],["tion","ion"]],"d":"arrêt de ce qui était en train de se faire","n":"4"},{"m":"éruption","p":[["ex","é"],["rompre","rupt"],["tion","ion"]],"d":"sortie brutale de lave d’un volcan","n":"4"},{"m":"réaction","p":[["re","ré"],["acte","act"],["tion","ion"]],"d":"ce que l’on fait en réponse","n":"4"}],"A":[{"id":"commencer","t":"Pour commencer : re-, dé-, in-, -able","mode":"construire","n":"6","m":["re","de","in","lire","faire","voir","monter","coller","plier","chauffer","casser","boire","manger","laver","utile","possible","juste","egal","poli","able","age"]},{"id":"contraires","t":"Dire le contraire : in-, mal-, mé-, a-","mode":"construire","n":"6","m":["in","de","mal","me","a","heur","eux","content","honnete","possible","utile","poli","juste","egal","legal","regulier","moral","normal","faire","monter","coller","plier","forme"]},{"id":"metiers","t":"Métiers et arbres en -ier, -iste","mode":"construire","n":"6","m":["ier","ierA","iste","jardin","lait","ferme","pompe","police","cuisine","banque","plomb","epice","pomme","cerise","poire","prune","citron","noisette","dent","fleur","art","piano","cycle","co","equipe"]},{"id":"petits","t":"Les petits : -ette, -on, -eau","mode":"construire","n":"6","m":["ette","on","fille","maison","camion","jardin","garcon","chat","ours","aigle","lion","elephant","renard","baleine","bi","cycle"]},{"id":"qualites","t":"Les noms de qualité : -esse, -ité, -eur","mode":"construire","n":"6","m":["esse","ite","eurQ","poli","jeune","riche","sage","egal","utile","legal","possible","honnete","fier","beau","blanc","doux","grand","rouge","long","large","haut","froid"]},{"id":"adjectifs","t":"Les adjectifs : -able, -eux, -âtre, -ard","mode":"construire","n":"6","m":["able","eux","atre","ard","in","laver","plier","lire","voir","casser","boire","manger","reparer","porter","jeter","peur","courage","danger","joie","neige","heur","blanc","rouge","vert","jaune","vanter","cri","chauffer"]},{"id":"orthographe","t":"Quand le préfixe change : il-, im-, ir-, ap-, em-","mode":"decouper","n":"5","m":["in","re","ad","en","co","mal","heur","eux","ment2","able","lire","voir","boire","manger","reparer","legal","regulier","moral","possible","poli","porter","mener","courir","tirer","mort","al","ite","mobile","barque","terre","ment"]},{"id":"habitants","t":"Habitants, lieux et actions : -ien, -ais, -erie, -oir, -ade","mode":"construire","n":"6","m":["ien","ais","paris","japon","chine","quebec","lyon","pharmacie","musique","erie","parfum","poisson","fromage","oir","arroser","laver","secher","plonger","baigner","patin","ade","glisser","orange"]},{"id":"adverbes","t":"Adverbes et verbes : -ment, -iser, -ifier","mode":"construire","n":"5","m":["ment2","lent","rapide","doux","normal","heur","eux","mal","iser","ifier","utile","moderne","egal","loc","al","de","simple","solide","pur","onner","chanter"]},{"id":"temps","t":"Le temps : jour, an, mois, naitre, vivre","mode":"construire","n":"5","m":["jour","ee","soir","matin","ann","mens","al","bi","tri","pre","post","naitre","ance","re","mort","ite","vivre","sur","ant","tempor","aire","co","ain","mi","nuit","temps","demi","heure"]},{"id":"nombres","t":"Les nombres : uni-, bi-, tri-, poly-…","mode":"construire","n":"5","m":["uni","mono","bi","tri","quadri","penta","hexa","octo","multi","poly","cent","milli","kilo","demi","mi","semi","hemi","cycle","couleur","angle","gone","metre","lingue","ped","syllabe","the","isme","latere","forme","heure","cercle","nuit","temps","sphere","ette","aire","gramme","ann","mens","al"]},{"id":"deplacer","t":"Bouger, porter, tirer, conduire","mode":"decouper","n":"4","m":["porter","trans","en","inD","ex","ad","able","jeter","pro","eur","tion","re","tract","sous","duire","co","aqua","if","rompre","inter","mobile","auto","loc","mener","courir","tirer","voler","sur"]},{"id":"dire","t":"Dire, lire, écrire, entendre","mode":"decouper","n":"4","m":["dire","ecrire","lire","pre","inter","contre","de","inD","tion","ee","eur","ure","re","voc","al","aud","able","in","onyme","syn","anti","homo","a","dia","mono","pro","log","man","spect"]},{"id":"grec","t":"Les mots savants grecs : -logie, -graphie, -phone","mode":"decouper","n":"4","m":["bio","geo","zoo","archeo","chrono","astro","log","graph","ie","auto","calli","ortho","photo","tele","micro","mega","phon","franco","homo","iste","eu","scope","peri","syn"]},{"id":"sciences","t":"Sciences : mesurer et observer","mode":"construire","n":"4","m":["therm","metre","chrono","kilo","cent","milli","geo","ie","micro","tele","scope","peri","dia","gone","latere","equi","al","gramme","hydr","avion","electrique","hypo","rect","angle","ligne","quadri","poly","penta","hexa","octo","tri"]},{"id":"nature","t":"Animaux et nature : -vore, -culture, -saure","mode":"construire","n":"4","m":["vore","carni","herbi","omni","insecte","cide","culture","agri","api","viti","pisci","aqua","dino","saure","ptero","dactyle","hippo","potame","mammi","fer","drome","mono","mega","lithe","paleo","neo","ique"]},{"id":"corps","t":"Le corps et la santé","mode":"decouper","n":"3","m":["derme","epi","pachy","cardio","log","pedG","iatre","psycho","ophtalmo","ortho","dont","iste","man","cure","ped","dent","aire","corps","al","bi","quadri","estre","ecrire"]},{"id":"societe","t":"La cité : -cratie, -archie, -phile, -phobe","mode":"construire","n":"3","m":["demo","crat","ie","mono","arch","a","the","isme","poly","nation","inter","al","president","vice","co","patriote","citoyen","phile","anthrope","miso","xeno","phobe","franco","phon","biblio","cine","sophe","hydr","arachno"]}]};
 
@@ -106726,7 +107328,7 @@ const LABO = (function () {
     if ('chemins' in P && !isObj(P.chemins)) delete P.chemins;
     if ('diagH' in P) P.diagH = Array.isArray(P.diagH) ? P.diagH.filter(isObj) : [];
     objets(S.ceintures);
-    for (const k of ['calli', 'exercices', 'lecons', 'tempsC', 'revisions', 'fluence']) if (k in S && !isObj(S[k])) delete S[k];
+    for (const k of ['calli', 'exercices', 'lecons', 'tempsC', 'revisions', 'fluence', 'reecriture']) if (k in S && !isObj(S[k])) delete S[k];
   })(S.parcours);
   const montrerOnglet = () => { const nv = document.querySelector('#labo nav.tabs'), /* pas #nav : la barre latérale du site a aussi un nav#nav */ cur = nv && nv.querySelector('a[aria-current]'); if (cur && nv.scrollWidth > nv.clientWidth + 1) nv.scrollLeft = cur.offsetLeft - (nv.clientWidth - cur.offsetWidth) / 2; suiteOnglets(); };
   /* fondu à droite (sur .top-right : un masque sur la ligne elle-même fausse sa largeur) seulement s'il reste des onglets cachés de ce côté */
@@ -106780,6 +107382,7 @@ const LABO = (function () {
     if (/^(parcours|diag|etape|sortie|gestes)/.test(h)) return 'parcours'; /* sortie- : examen de fin de parcours ; gestes- : atelier d’ouverture (15/12/2026) */
     if (/^(serie|atelier-ecriture)/.test(h)) return 'approfondissement'; /* séries consolidation/défi (Augustin, 07/12/2026 : l'onglet reste coloré) et atelier de calligraphie (05/12/2026) */
     if (h === 'lecture' || /^lecture-l/.test(h)) return 'approfondissement'; /* ateliers « Lire et comprendre » (lecture.js, 16/12/2026) ; « lectures » = Mes lectures */
+    if (/^reecriture/.test(h)) return 'approfondissement'; /* atelier de réécriture (reecriture.js, 23/12/2026) */
     if (/^fluence/.test(h)) return 'approfondissement'; /* atelier de fluence (fluence.js, 16/12/2026) */
     if (/^fabrique/.test(h)) return 'approfondissement'; /* La fabrique des mots (fabrique.js, 17/12/2026) */
     if (ESPACE.some(([e]) => e === h)) return 'espace'; /* « Mon espace personnel » (Augustin, 06/12/2026) : bilans, erreurs, badges, passeport, comportement */
@@ -106979,7 +107582,7 @@ const LABO = (function () {
       ${rub('parcours', 1, 'Parcours', 'Leçon progressive et mise à niveau' + NB + ': un diagnostic, des cours, des exercices, un bilan.', parcItems.slice(0, 6).map(i => li(i[0], i[1], i[2])).join(''), 'Tous les parcours', '#parcours')}
       ${(() => { const A = (window.PARC2 ? window.PARC2.approAccueil(S.niveau) : []).slice(0, 4); const AT = window.ATELIER && ATELIER.accueilLigne(); if (AT) ATELIER.signale() ? A.unshift(AT) : A.push(AT); return rub('approfondissement', 2, 'Approfondissement', 'Deux séries par étape du parcours, consolidation et défi, conseillées selon ton diagnostic et tes erreurs.', A.length ? A.map(a => li(a[0], a[1], a[2], a[3])).join('') : li('#approfondissement', 'Séries de la ' + L, 'Bientôt'), 'Toutes les séries', '#approfondissement'); })()}
       ${rub('entrainements', 3, 'Entrainements', 'Les flashcards, pour acquérir les réflexes.', entr.map(d => li(lienLot(d.id), d.nom, th(d.rub || d.th), conseilles.includes(d.id))).join(''), `Les lots de ${L}`, '#entrainements')}
-      ${rub('ceintures', 4, 'Ceintures', 'Certifier ce que tu sais, en grammaire, en conjugaison, en orthographe, en homophones et en vocabulaire.', C ? C.ECHELLES.map(e => li('#ceintures', e.nom + ' · ' + L, C.compte(e.id, S.niveau) + ' / 7')).join('') : '', 'Mon passeport de grammaire', '#passeport')}
+      ${rub('ceintures', 4, 'Ceintures', 'Certifier ce que tu sais, en grammaire, en conjugaison, en orthographe, en homophones et en vocabulaire.', C ? C.ECHELLES.filter(e => e.niveaux[S.niveau] || e.id !== 'reecriture').map(e => li('#ceintures', e.nom + ' · ' + L, C.compte(e.id, S.niveau) + ' / 7')).join('') : '', 'Mon passeport de grammaire', '#passeport')}
     </div>
   </section>`;
   }
@@ -107887,7 +108490,7 @@ const LABO = (function () {
     const defi = s.defi ? `<details class="card n-couche n-defi" id="n-defi"${ch === 'defi' ? ' open' + ((P.prog[key(pid, s)] || {}).ctl ? '' : ' hidden') : ''}><summary><b>Défi</b><span class="small muted">${ch === 'defi' ? 'ton chemin${NB}: tu as réussi le contrôle' : 'pour aller plus loin, quand tu as fini'}</span>${infoHTML('Le défi sert à aller plus loin' + NB + ': il ne compte ni dans le score de l’étape ni dans ta note.')}</summary>${s.defi.map((x, xi) => exo(x, 'defi', 'd' + xi)).join('')}</details>` : '';
     const lots = ((s.loin || {}).lots || []).map(id => lotPourNiveau(id, NIVP[pid] || S.niveau) || DECKS.find(d => d.id === id || d.base === id)).filter(Boolean);
     const ap = (AP[pid] || {})[s.id] || {};
-    const loin = `<div class="conseils">${['c', 'd'].filter(c => ap[c]).map(c => `<a href="#serie-${pid}-${i}-${c}"><span>Série ${SERIE_T[c][0].toLowerCase()} · ${nItems(ap[c])} questions</span><span class="tag conseil">Approfondissement</span></a>`).join('')}${lots.map(d => `<a href="${LABO.lienLot(d.id)}"><span>${esc(d.nom)}</span><span class="tag conseil">Flashcards</span></a>`).join('')}<a href="#ceintures"><span>Passer la ceinture de ce domaine</span><span class="tag">Ceinture</span></a><a href="#memos"><span>Relire les mémos</span><span class="tag">Mémos</span></a></div>`;
+    const loin = `<div class="conseils">${s.reecriture && window.REECRITURE ? '<a href="#reecriture"><span>Récrire un passage entier, comme au brevet</span><span class="tag conseil">Atelier de réécriture</span></a>' : ''}${['c', 'd'].filter(c => ap[c]).map(c => `<a href="#serie-${pid}-${i}-${c}"><span>Série ${SERIE_T[c][0].toLowerCase()} · ${nItems(ap[c])} questions</span><span class="tag conseil">Approfondissement</span></a>`).join('')}${lots.map(d => `<a href="${LABO.lienLot(d.id)}"><span>${esc(d.nom)}</span><span class="tag conseil">Flashcards</span></a>`).join('')}<a href="#ceintures"><span>Passer la ceinture de ce domaine</span><span class="tag">Ceinture</span></a><a href="#memos"><span>Relire les mémos</span><span class="tag">Mémos</span></a></div>`;
     const F = flat(pid);
     const side = `<div class="card side-plan${NP[pid].fle ? ' carte-fle' : ''}"><b>${esc(NP[pid].titre)}</b>${gestesDe(pid) ? `<a href="#gestes-${pid}" class="side-gestes"><span class="st">Atelier d’ouverture${NB}: les gestes du grammairien</span>${gestesFait(pid) ? '<span class="ok">✓</span>' : ''}</a>` : ''}${groupes(pid, 'div').map(g => `${g.avant}<div class="mh ${g.cl}">${g.num ? `<span class="tnum">${g.num}</span>` : '<span class="mdot"></span>'}${esc(g.titre)}</div>${g.ix.map(k => { const ss = F[k].s, pr = P.prog[key(pid, ss)], dd = domDe(F[k].m, ss); return `<a href="#etape-${pid}-${k}" class="${k === i ? 'cur' : ''}${g.num ? ' m-' + DOM[dd][1] : ''}">${g.num ? '<span class="mdot" title="' + esc(DOM[dd][0]) + '"></span>' : ''}<span class="st">${nb(ss.titre)}</span>${defiIco(pid, ss)}${plume(pid, ss)}${pr && pr.done ? '<span class="ok">✓</span>' : r && r[ss.id] === 'travail' ? '<span class="role-t">!</span>' : ''}</a>`; }).join('')}`).join('')}</div>`;
     const dm = domDe(m, s);
@@ -108311,8 +108914,8 @@ const LABO = (function () {
     const res = (s, c) => { const x = P.prog[skey(pid, s, c)]; return x ? ` <span class="ap-sc">${x.score}/${x.total}</span>` : ''; };
     return `<div class="page-h"><h2>Approfondissement</h2><p>Pour chaque étape du parcours, des séries${NB}: la <b>consolidation</b> pour revoir la notion pas à pas, le <b>défi</b> pour aller plus loin. Les boutons 2 et 3 donnent d’autres séries de la même sorte. Les séries conseillées tiennent compte de ton diagnostic et de tes erreurs.</p></div>
     ${window.ATELIER ? ATELIER.carte('haut') : ''}
-    ${(() => { /* trois tuiles sur une ligne (Augustin, 17/12/2026 : « pour gagner de la place ») */
-      const t = [window.LECTURE ? LECTURE.carte() : '', window.FLUENCE ? FLUENCE.carte() : '', window.FABRIQUE ? FABRIQUE.carte() : ''].filter(Boolean);
+    ${(() => { /* tuiles des ateliers côte à côte ; la réécriture le 23/12/2026 (Augustin, 17/12/2026 : « pour gagner de la place ») */
+      const t = [window.LECTURE ? LECTURE.carte() : '', window.FLUENCE ? FLUENCE.carte() : '', window.REECRITURE ? REECRITURE.carte() : '', window.FABRIQUE ? FABRIQUE.carte() : ''].filter(Boolean);
       return t.length ? `<div class="lt-cartes">${t.join('')}</div>` : ''; })()}
     <div class="levels-row">${filtre}<span class="hint">${esc(p.titre)}</span></div>
     <section class="card ap-cons" aria-labelledby="ap-cons-h"><h3 id="ap-cons-h">Conseillé pour toi</h3>${conseil}</section>
@@ -110129,6 +110732,441 @@ const FLUENCE = (function () {
 window.FLUENCE = FLUENCE;
 
 ;
+/* ====================================================================
+   Réécriture : lecture d’un passage et correction mot par mot (aucune dépendance : sert au Labo et à l’espace professeur).
+   Notation des passages : voir gen_reecriture/gen.py.
+   corriger(p, texte) -> { slots, erreurs, bons, n, pen, score, … } ; barème (Augustin, 23/12/2026) :
+   1 point par forme à modifier, − 0,5 par erreur de copie, jamais au-dessous de 0.
+   ==================================================================== */
+const REECR = (function () {
+  const NB = '\u202f', PEN = 0.5;
+  const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const MOT = () => /[\p{L}\p{N}]+(?:’|-(?=\p{L}))?/gu; /* un mot garde son apostrophe ou son trait d’union : « qu’ », « avait- » */
+  const propre = s => String(s || '').normalize('NFC').replace(/['‘`´′]/g, '’').replace(/[‐‑]/g, '-').replace(/\u00ad/g, '');
+  const jetons = s => { const L = [], r = MOT(); let m; while ((m = r.exec(s))) L.push({ w: m[0], a: m.index, b: m.index + m[0].length }); return L; };
+  const mots = s => jetons(propre(s)).map(x => x.w);
+  /* orthographe d’avant 1990 admise */
+  const TRAD = { connaît: 'connait', connaître: 'connaitre', paraît: 'parait', paraître: 'paraitre', maître: 'maitre', maîtres: 'maitres', île: 'ile', coûter: 'couter' };
+  const cle = w => { const x = w.toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae'); return TRAD[x] || x; };
+  const nu = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  /* a = mot de l’élève, b = mot attendu ; une majuscule sans accent (A, E) est admise */
+  const egal = (a, b) => cle(a) === cle(b) || (/^[AEIOUC]/.test(a) && nu(b[0]) !== b[0] && nu(b[0]).toUpperCase() === a[0] && cle(a).slice(1) === cle(b).slice(1));
+  const egaux = (A, B) => A.length === B.length && A.every((x, i) => egal(x, B[i]));
+
+  /* passage -> segments : f (fixe), m (à modifier, noté), c (donné par la consigne), t (toléré) */
+  const cache = new Map();
+  function lire(p) {
+    if (cache.has(p.t)) return cache.get(p.t);
+    const segs = []; let n = 0;
+    p.t.split(/(\{[^}]*\})/).forEach(s => {
+      if (!s) return;
+      if (s[0] !== '{') { segs.push({ k: 'f', o: s }); return; }
+      const c = s[1], k = c === '=' ? 'c' : c === '~' ? 't' : 'm', brut = s.slice(k === 'm' ? 1 : 2, -1), h = brut.indexOf('#');
+      const L = (h < 0 ? brut : brut.slice(0, h)).split('|');
+      const g = { k, o: L[0], alts: k === 't' ? L : L.slice(1), x: h < 0 ? '' : brut.slice(h + 1) };
+      if (k === 'm') g.i = n++;
+      segs.push(g);
+    });
+    const slots = [];
+    segs.forEach((g, gi) => {
+      if (g.k === 'f') { mots(g.o).forEach(w => slots.push({ k: 'f', w, gi })); return; }
+      g.A = g.alts.map(mots); g.O = mots(g.o);
+      if (g.O.length || g.A.some(a => a.length)) slots.push({ k: g.k, g, gi });
+    });
+    const r = { segs, slots, n }; cache.set(p.t, r); return r;
+  }
+  const origine = p => lire(p).segs.map(g => g.o).join('').replace(/’ (?=[\p{L}])/gu, '’'); /* « j’ » + « avais » : deux formes séparées dans la notation, collées dans le texte */
+  /* texte réécrit : les suppressions de ponctuation laissent parfois une espace en trop */
+  const net = s => s.replace(/ {2,}/g, ' ').replace(/ ([.,…])/g, '$1').trim();
+  const corrige = p => net(lire(p).segs.map(g => g.k === 'f' ? g.o : g.k === 't' ? g.alts[1] : g.alts[0]).join(''));
+
+  function lev(a, b) {
+    let v = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) { const w = [i]; for (let j = 1; j <= b.length; j++) w[j] = Math.min(v[j] + 1, w[j - 1] + 1, v[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); v = w; }
+    return v[b.length];
+  }
+  const OUTILS = [['je', 'j’', 'tu', 'il', 'elle', 'on', 'nous', 'vous', 'ils', 'elles', 'me', 'm’', 'te', 't’', 'se', 's’', 'le', 'la', 'l’', 'les', 'lui', 'leur', 'moi', 'toi', 'eux'], ['le', 'la', 'l’', 'les', 'un', 'une', 'des', 'du', 'mon', 'ma', 'mes', 'ton', 'ta', 'tes', 'son', 'sa', 'ses', 'notre', 'nos', 'votre', 'vos', 'leur', 'leurs', 'ce', 'cet', 'cette', 'ces']];
+  const outils = (a, b) => OUTILS.some(L => L.includes(cle(a)) && L.includes(cle(b)));
+  const FIN = /^(|s|x|e|es|nt|ent|t|a|as|ai|ais|ait|aient|ions|iez|ons|ez|er|é|ée|és|ées|èrent|i|is|it|irent|u|us|ut|urent|ra|rait|ront|raient)$/;
+  /* même mot avec une autre terminaison : l’élève a changé un mot qui ne devait pas l’être */
+  function flexion(a, b) {
+    const x = cle(a).replace(/[’-]$/, ''), y = cle(b).replace(/[’-]$/, ''); if (nu(x) === nu(y)) return false; let p = 0; while (p < x.length && x[p] === y[p]) p++;
+    return p >= 2 && p >= y.length - 5 && FIN.test(x.slice(p)) && FIN.test(y.slice(p));
+  }
+  function cout(a, b) { /* remplacer b (attendu) par a (élève) */
+    if (egal(a, b)) return 0;
+    const x = cle(a), y = cle(b), r = lev(x, y) / Math.max(x.length, y.length);
+    return outils(a, b) || flexion(a, b) ? 0.6 : r <= 0.5 ? 0.6 + 0.6 * r : 1.7;
+  }
+  function ecart(A, B) {
+    let v = Array.from({ length: B.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= A.length; i++) { const w = [i]; for (let j = 1; j <= B.length; j++) w[j] = Math.min(v[j] + 1, w[j - 1] + 1, v[j - 1] + cout(A[i - 1], B[j - 1])); v = w; }
+    return v[B.length];
+  }
+  function coutSeg(M, g) {
+    if (g.A.some(a => egaux(M, a))) return 0;
+    if (egaux(M, g.O)) return 0.2;
+    return 0.3 + Math.min(...g.A.map(a => ecart(M, a)), ecart(M, g.O));
+  }
+
+  function corriger(p, texte) {
+    const { slots, n } = lire(p), src = propre(texte), J = jetons(src), W = J.map(x => x.w), I = slots.length, K = W.length;
+    /* D[i][j] : coût minimal pour aligner les i premiers mots attendus sur les j premiers mots de l’élève */
+    const D = [], Q = [];
+    for (let i = 0; i <= I; i++) { D.push(new Float64Array(K + 1).fill(1e9)); Q.push(new Int16Array(K + 1).fill(-1)); }
+    for (let j = 0; j <= K; j++) { D[0][j] = j; Q[0][j] = -1; } /* -1 : mot ajouté ; k ≥ 0 : k mots pris par le segment */
+    for (let i = 1; i <= I; i++) {
+      const s = slots[i - 1], mx = s.k === 'f' ? 1 : Math.max(s.g.O.length, ...s.g.A.map(a => a.length)) + 1;
+      for (let j = 0; j <= K; j++) {
+        for (let k = 0; k <= Math.min(mx, j); k++) {
+          const c = D[i - 1][j - k] + (s.k === 'f' ? (k ? cout(W[j - 1], s.w) : 1) : coutSeg(W.slice(j - k, j), s.g));
+          if (c < D[i][j] - 1e-9) { D[i][j] = c; Q[i][j] = k; }
+        }
+        if (j && D[i][j - 1] + 1 < D[i][j] - 1e-9) { D[i][j] = D[i][j - 1] + 1; Q[i][j] = -1; }
+      }
+    }
+    const S = []; let i = I, j = K;
+    while (i > 0 || j > 0) {
+      if (i === 0 || Q[i][j] === -1) { j--; S.push({ st: 'ajout', a: j, b: j + 1 }); continue; }
+      const k = Q[i][j]; S.push({ slot: slots[i - 1], a: j - k, b: j }); i--; j -= k;
+    }
+    S.reverse();
+    const txt = (a, b) => b > a ? src.slice(J[a].a, J[b - 1].b) : '';
+    let bons = 0, maj = 0; const erreurs = []; let suite = '';
+    S.forEach(x => {
+      const s = x.slot, M = W.slice(x.a, x.b); x.eleve = txt(x.a, x.b);
+      if (!s) { if (suite !== 'ajout') erreurs.push(x); else x.suite = true; suite = 'ajout'; return; }
+      x.k = s.k; x.attendu = s.k === 'f' ? s.w : court(s.g.alts[s.k === 't' ? 1 : 0]); x.g = s.g;
+      if (s.k === 'm') {
+        x.st = s.g.A.some(a => egaux(M, a)) ? 'juste' : !M.length ? 'manque' : egaux(M, s.g.O) ? 'oubli' : 'faux';
+        if (x.st === 'juste') { bons++; const v = s.g.A.find(a => egaux(M, a)); if (v.join('') !== M.join('') && v.some((w, q) => w.toLowerCase() === M[q].toLowerCase() && w !== M[q])) { maj++; x.maj = true; } }
+        if (x.st !== 'manque') suite = ''; return;
+      }
+      if (s.k === 'f' ? M.length && egal(M[0], s.w) : s.g.A.some(a => egaux(M, a))) {
+        x.st = 'ok'; if (s.k === 'f' && M[0] !== s.w && M[0].toLowerCase() === s.w.toLowerCase()) { maj++; x.maj = true; } suite = ''; return;
+      }
+      if (!M.length) { x.st = 'saute'; if (suite === 'saute') x.suite = true; else erreurs.push(x); suite = 'saute'; return; }
+      x.st = s.k === 'c' ? 'consigne' : s.k === 'f' && (outils(M[0], s.w) || flexion(M[0], s.w)) ? 'tort' : 'copie';
+      erreurs.push(x); suite = '';
+    });
+    /* discours indirect : les guillemets et les tirets du dialogue doivent disparaitre */
+    const guill = p.type === 'indirect' && K > 0 && /[«»"“”]/.test(src); if (guill) erreurs.push({ st: 'ponct' });
+    const signes = s => (s.match(/[.,;:!?…]/g) || []).join('').replace(/\.{3}/g, '…'), bon = corrige(p);
+    const ponct = K > 0 && signes(src.replace(/\[[^\]]*\]/g, '')) !== signes(bon.replace(/\[[^\]]*\]/g, ''));
+    const pen = erreurs.length * PEN;
+    return { p, src, J, S, n, bons, erreurs, pen, score: Math.max(0, bons - pen), maj, ponct: ponct && !guill, parfait: bons === n && !erreurs.length };
+  }
+  const court = s => net(String(s || '').replace(/^[\s,:—«»]+/, '')); /* forme seule, sans la ponctuation du dialogue */
+  const num = v => String(Math.round(v * 100) / 100).replace('.', ',');
+
+  const NOM = { juste: 'Forme juste', oubli: 'Oubli', faux: 'Forme fausse', manque: 'Forme absente', tort: 'Changé à tort', copie: 'Erreur de copie', saute: 'Mot sauté', ajout: 'Mot ajouté', consigne: 'Changement de la consigne', ponct: 'Ponctuation du dialogue' };
+  /* copie de l’élève annotée ; montrer = true : la bonne forme est écrite à côté ; num : numéro de chaque forme à modifier */
+  function copieHTML(r, montrer) {
+    let h = '', pos = 0; const { J, src } = r;
+    const juste = t => montrer ? ` <ins class="ree-at">${esc(t)}</ins>` : '';
+    r.S.forEach((x, q) => {
+      const vide = x.b === x.a;
+      if (!vide) { h += esc(src.slice(pos, J[x.a].a)); pos = J[x.b - 1].b; }
+      const t = esc(x.eleve), no = x.k === 'm' ? `<sup class="ree-no">${x.g.i + 1}</sup>` : '';
+      if (x.st === 'ok') h += t;
+      else if (x.st === 'juste') h += `<span class="ree-m juste">${t}${no}</span>`;
+      else if (x.st === 'saute') { if (!x.suite) { let m = x.attendu; for (let z = q + 1; r.S[z] && r.S[z].st === 'saute' && r.S[z].suite; z++) m += (/[’-]$/.test(m) ? '' : ' ') + r.S[z].attendu; h += ` <span class="ree-m saute">${montrer ? esc(m) : 'mot sauté'}</span> `; } }
+      else if (x.st === 'manque') h += ` <span class="ree-m manque">${montrer ? '' : '…'}${no}${juste(x.attendu)}</span> `;
+      else if (x.st === 'ajout') h += `<span class="ree-m ajout">${t}</span>`;
+      else if (x.st === 'oubli' || x.st === 'faux') h += `<span class="ree-m ${x.st}">${montrer ? `<del>${t}</del>` : t}${no}${juste(x.attendu)}</span>`;
+      else h += `<span class="ree-m ${x.st}">${montrer ? `<del>${t}</del>` : t}${juste(x.attendu)}</span>`;
+    });
+    return '<p>' + (h + esc(src.slice(pos))).replace(/<\/span> ([\s]*[.,])/g, '</span>$1').replace(/ {2,}/g, ' ').replace(/\n+/g, '<br>') + '</p>';
+  }
+  /* tableau « forme par forme » */
+  function formesHTML(r) {
+    return `<ol class="ree-formes">${r.S.filter(x => x.k === 'm').map(x => `<li class="${x.st}"><span class="ree-f-n" aria-hidden="true">${x.g.i + 1}</span><span class="ree-f-c"><span class="ree-f-h"><span class="ree-f-l"><span class="muted">${esc(court(x.g.o))}</span> <span aria-label="devient">→</span> <b>${esc(x.attendu)}</b></span><span class="pill ${x.st === 'juste' ? 'ok' : 'ko'}">${NOM[x.st]}</span></span>${x.st === 'faux' ? `<span class="ree-f-t">Tu as écrit${NB}: <b>${esc(x.eleve)}</b></span>` : ''}<span class="ree-f-x">${x.g.x}</span></span></li>`).join('')}</ol>`;
+  }
+  function erreurHTML(e) {
+    const el = `<b>${esc(e.eleve)}</b>`, at = `<b>${esc(e.attendu)}</b>`;
+    return e.st === 'ponct' ? 'Au discours indirect, les guillemets disparaissent.' : e.st === 'ajout' ? `${el} n’est pas dans le texte.` : e.st === 'saute' ? `Il manque un ou plusieurs mots à partir de ${at}.`
+      : e.st === 'consigne' ? `La consigne demandait ${at}. Tu as écrit ${el}.` : e.st === 'tort' ? `${el}${NB}: ce mot ne devait pas changer. Le texte dit ${at}.` : `${el}${NB}: le mot du texte s’écrit ${at}.`;
+  }
+  const erreursHTML = r => r.erreurs.length ? `<ul class="ree-err">${r.erreurs.map(e => `<li><span class="pill warn">${NOM[e.st]}</span><span>${erreurHTML(e)}</span></li>`).join('')}</ul>` : '';
+  const legendeHTML = () => `<p class="ree-leg"><span><span class="ree-m juste">juste</span> forme juste</span><span><span class="ree-m faux"><del>faux</del> <ins class="ree-at">correction</ins></span> oubli ou forme fausse</span><span><span class="ree-m copie"><del>copie</del> <ins class="ree-at">correction</ins></span> erreur de copie</span></p>`;
+  const D = window.REECRITURE_DONNEES || { a: [], c: {} };
+  const parCle = cle => D.a.find(a => 'Réécriture · ' + a.titre === cle) || null, parId = id => D.a.find(a => a.id === id) || null;
+  return { D, NOM, NB, esc, num, lire, origine, corrige, corriger, court, copieHTML, formesHTML, erreurHTML, erreursHTML, legendeHTML, parCle, parId, mots, jetons };
+})();
+window.REECR = REECR;
+
+;
+/* ====================================================================
+   Atelier de réécriture (Augustin, 23/12/2026 : « l’élève récrit en entier un vrai passage de 4 ou 5 lignes, comme au brevet »).
+   Rubrique Approfondissement : #reecriture (sommaire) et #reecriture-<id> (un passage) ; ceintures de 3ᵉ : #test-reecriture-3-<couleur>.
+   Déroulement : a. repérer (cliquer sur les mots qui vont changer) ; b. récrire tout le passage, le texte d’origine sous les yeux ;
+   c. se relire avec la liste « Je vérifie » de la fiche méthode ; correction mot par mot. Deux essais : le premier dit où sont les
+   erreurs, sans donner les réponses ; le second donne la correction et une explication par forme.
+   Mode brevet (3ᵉ) : ni repérage ni liste, un seul essai. Ceinture : comme au brevet ; ratée, la bonne réponse n’est pas donnée
+   (le passage reste le même au prochain essai).
+   Passages et correction : parcours-donnees/reecriture.js (gen_reecriture/gen.py) et reecriture-corr.js.
+   État : S.reecriture = { h: [{ ts, d, tx: id, m: 'a' atelier | 'b' brevet, s: points, n: formes, e: erreurs de copie, t: texte de l’élève }] } (40 derniers, texte gardé pour les 12 derniers),
+   résumé dans S.exercices['Réécriture · <titre>'] = { date, ok: points, n, done } : note sur 20 (serveur/notes.js) et journal du professeur.
+   ==================================================================== */
+const REECRITURE = (function () {
+  const { S, save, esc, NB, today, niv } = LABO, { D, num } = REECR;
+  const T = D.a, NIVS = ['5', '4', '3'], COUL = ['blanche', 'jaune', 'orange', 'verte', 'bleue', 'marron', 'noire'];
+  const TYPES = { nombre: 'Changer le nombre', personne: 'Changer la personne', genre: 'Changer le genre', temps: 'Changer le temps', indirect: 'Discours indirect', double: 'Deux changements' };
+  const PERS = ['<b>Les pronoms</b> ont changé partout (sujets, compléments, réfléchis).', '<b>Les déterminants et les adjectifs</b> sont accordés en genre et en nombre.', '<b>Chaque verbe</b> est accordé avec son sujet.', '<b>Les participes passés</b> sont bien accordés.'];
+  const TEMPS = ['<b>La valeur des temps</b> est respectée (passé simple, imparfait).', '<b>La concordance des temps</b> est respectée dans tout le passage.', '<b>La terminaison</b> des verbes et l’accord des participes passés sont justes.'];
+  /* listes « Je vérifie » de la fiche méthode d’Augustin */
+  const LISTE = { nombre: PERS, personne: PERS, genre: PERS, temps: TEMPS,
+    indirect: ['<b>La ponctuation</b> du dialogue a disparu (deux-points, guillemets, tirets).', '<b>Les pronoms et les déterminants</b> ont changé.', '<b>La concordance des temps</b> est respectée.', '<b>Les indications de temps et de lieu</b> ont changé (<i>demain</i> → <i>le lendemain</i>).'],
+    double: ['<b>Les pronoms, les déterminants et les adjectifs</b> ont changé partout.', '<b>Tous les verbes</b> sont au temps demandé et accordés avec leur sujet.', '<b>La concordance des temps</b> est respectée.', '<b>Les participes passés</b> sont bien accordés.'] };
+  const COPIE = '<b>Le reste</b> est recopié sans oubli, sans ajout et sans faute.';
+  const liste = p => LISTE[p.type].concat(COPIE);
+  const F = () => { const x = S.reecriture = S.reecriture && typeof S.reecriture === 'object' && !Array.isArray(S.reecriture) ? S.reecriture : {}; if (!Array.isArray(x.h)) x.h = []; return x; };
+  const parId = id => T.find(t => t.id === id) || null;
+  const CLE = p => 'Réécriture · ' + p.titre;
+  const nivDe = () => NIVS.includes(S.niveau) ? S.niveau : '5';
+  const histo = id => F().h.filter(h => h.tx === id);
+  const meilleur = id => histo(id).reduce((m, h) => !m || h.s / h.n > m.s / m.n ? h : m, null);
+  const estProf = () => { try { return !!sessionStorage.getItem('labo.prof') && !localStorage.getItem('labo.compte') && document.documentElement.classList.contains('labo-prof'); } catch (e) { return false; } };
+  const pts = v => `${num(v)} point${v >= 2 ? 's' : ''}`;
+
+  /* ---------- Passage en cours : R = { p, mode: atelier|brevet|test, phase: reperer|repere|ecrire|aide|fin, sel, essai, tx, coches, r } ---------- */
+  let R = null;
+  const cleBr = () => 'labo.ree.' + (S.prenom || '') + '.' + R.cle;
+  const garder = () => { try { sessionStorage.setItem(cleBr(), JSON.stringify({ tx: R.tx, essai: R.essai, phase: R.phase })); } catch (e) { } };
+  const oublier = () => { try { sessionStorage.removeItem(cleBr()); } catch (e) { } };
+  function nouvelle(p, mode, cle) {
+    R = { p, mode, cle: cle || p.id + mode, phase: mode === 'atelier' ? 'reperer' : 'ecrire', sel: new Set(), essai: 1, tx: '', coches: new Set(), r: null };
+    try { const b = JSON.parse(sessionStorage.getItem(cleBr()) || 'null'); if (b && b.tx) { R.tx = b.tx; R.essai = b.essai === 2 ? 2 : 1; R.phase = 'ecrire'; R.repris = true; } } catch (e) { }
+    return R;
+  }
+
+  /* texte d’origine : mots numérotés ; clic = repérage ; après vérification, les formes à modifier restent soulignées */
+  function motsHTML(p, mode) {
+    const { segs } = REECR.lire(p); let k = 0, av = '';
+    return '<p>' + segs.map(g => {
+      const J = REECR.jetons(g.o); let h = '', pos = /’$/.test(av) && g.o[0] === ' ' ? 1 : 0; /* « j’avais » : deux formes, sans espace */
+      av = g.o; if (pos && !J.length) return '';
+      J.forEach(j => {
+        const i = k++; h += esc(g.o.slice(pos, j.a)); pos = j.b;
+        h += mode === 'clic' ? (g.k === 'c' ? esc(j.w) : `<span class="ree-w${R.sel.has(i) ? ' sel' : ''}" role="button" tabindex="0" aria-pressed="${R.sel.has(i)}" data-rw="${i}">${esc(j.w)}</span>`)
+          : mode === 'bilan' && R.sel.has(i) && g.k === 'f' ? `<span class="ree-w ko">${esc(j.w)}</span>` : esc(j.w);
+      });
+      h += esc(g.o.slice(pos));
+      if (g.k === 'c' && J.length) return `<span class="ree-cons" title="Changement donné par la consigne">${h}</span>`;
+      if (g.k !== 'm' || !['bilan', 'marque'].includes(mode)) return h;
+      const vu = J.length && Array.from({ length: J.length }, (_, q) => k - J.length + q).some(i => R.sel.has(i));
+      return mode === 'marque' ? `<span class="ree-w chg">${h}</span>` : `<span class="ree-w ${vu ? 'ok' : 'manque'}">${h}</span>`;
+    }).join('') + '</p>';
+  }
+  function reperage() { /* formes trouvées, manquées, mots cliqués pour rien */
+    const { segs } = REECR.lire(R.p); let k = 0, vu = 0, faux = 0;
+    segs.forEach(g => { let t = 0; REECR.jetons(g.o).forEach(() => { if (R.sel.has(k)) { t = 1; if (g.k === 'f') faux++; } k++; }); if (g.k === 'm' && t) vu++; });
+    return { vu, faux };
+  }
+  const notesHTML = p => p.notes.length ? `<p class="small ree-notes">${p.notes.map(([m, s]) => `<b>${esc(m)}</b>${NB}: ${esc(s)}`).join(' · ')}</p>` : '';
+  const sourceHTML = p => `<p class="ree-src small muted">${esc(p.a)}, <i>${esc(p.o)}</i>, ${esc(p.d)}</p>`;
+  const texteCarte = (p, mode, titre) => `<div class="card lt-texte ree-texte" lang="fr"><h3>${titre}</h3><div class="ree-t">${motsHTML(p, mode)}</div>${sourceHTML(p)}${notesHTML(p)}</div>`;
+  const consigneHTML = p => `<section class="card ree-consigne"><h3>La consigne</h3><p>${p.c}</p><p class="small muted">${p.n} formes à modifier. Récris tout le passage${NB}: chaque forme juste vaut 1 point, chaque erreur de copie enlève 0,5 point.</p></section>`;
+
+  const ETAPES = ['Repérer', 'Récrire', 'Se relire', 'Correction'];
+  function filHTML() {
+    if (R.mode !== 'atelier') return '';
+    const n = { reperer: 0, repere: 0, ecrire: 1, aide: 1, fin: 3 }[R.phase];
+    return `<ol class="ree-fil" aria-label="Étapes">${ETAPES.map((e, i) => `<li class="${i < n ? 'fait' : i === n || (n === 1 && i === 2) ? 'cur' : ''}"${i === n ? ' aria-current="step"' : ''}><span>${i + 1}</span>${e}</li>`).join('')}</ol>`;
+  }
+  const nbMots = s => REECR.mots(s).length;
+  const attendus = () => nbMots(REECR.corrige(R.p));
+  function etatBouton() {
+    const n = nbMots(R.tx), a = attendus(), L = R.mode === 'atelier' ? liste(R.p) : [];
+    if (n < a * 0.7) return `Récris tout le passage${NB}: ${n} mot${n > 1 ? 's' : ''} sur environ ${a}.`;
+    if (R.coches.size < L.length) return 'Relis ton texte et coche chaque point de la liste.';
+    return '';
+  }
+  function majBouton() {
+    const b = document.getElementById('ree-ok'), m = document.getElementById('ree-manque'); if (!b) return;
+    const x = etatBouton(); b.disabled = !!x; m.textContent = x;
+  }
+  function champHTML() {
+    const L = R.mode === 'atelier' ? liste(R.p) : [];
+    return `<div class="card ree-copie"><label for="ree-tx"><b>${R.phase === 'aide' ? 'Corrige ton texte' : 'Ta réécriture'}</b></label>
+      <textarea id="ree-tx" rows="9" lang="fr" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" data-gramm="false" placeholder="Récris ici tout le passage.">${esc(R.tx)}</textarea>
+      <p class="small ree-colle" id="ree-colle" role="status"></p>
+      ${L.length ? `<fieldset class="ree-liste"><legend>Je vérifie</legend>${L.map((x, i) => `<label><input type="checkbox" data-ree-c="${i}"${R.coches.has(i) ? ' checked' : ''}><span>${x}</span></label>`).join('')}</fieldset>` : ''}
+      <div class="row ree-act"><button type="button" class="btn" id="ree-ok" data-ree="corriger">${R.mode === 'test' ? 'Rendre ma copie' : R.essai === 2 ? 'Voir la correction' : 'Corriger'}</button><span class="small muted" id="ree-manque"></span></div></div>`;
+  }
+  /* premier essai : où sont les erreurs, sans la réponse */
+  function aideHTML() {
+    const r = R.r, M = r.S.filter(x => x.k === 'm' && x.st !== 'juste'), E = r.erreurs, q = t => `<b>«${NB}${esc(t)}${NB}»</b>`;
+    const dit = x => x.st === 'oubli' ? `${q(x.eleve)} n’a pas changé.` : x.st === 'manque' ? `La forme qui remplace ${q(REECR.court(x.g.o))} manque.` : `${q(x.eleve)}${NB}: tu as vu qu’il fallait changer, mais la forme n’est pas juste.`;
+    const err = e => e.st === 'ponct' ? 'Il reste des guillemets du dialogue.' : e.st === 'ajout' ? `${q(e.eleve)} n’est pas dans le texte.` : e.st === 'saute' ? `Un ou plusieurs mots manquent${e.a ? ` après ${q(r.src.slice(r.J[e.a - 1].a, r.J[e.a - 1].b))}` : ' au début'}.` : e.st === 'consigne' ? `${q(e.eleve)}${NB}: relis la consigne.` : `${q(e.eleve)}${NB}: compare avec le texte.`;
+    return `<section class="card ree-aide" id="ree-res" tabindex="-1"><h3>Premier essai${NB}: ${r.bons} forme${r.bons > 1 ? 's' : ''} juste${r.bons > 1 ? 's' : ''} sur ${r.n}${E.length ? `, ${E.length} erreur${E.length > 1 ? 's' : ''} de copie` : ''}</h3>
+      <p>Voici où se trouvent les erreurs. Corrige-les dans ton texte, puis demande la correction.</p>
+      <div class="ree-rendu">${REECR.copieHTML(r, false)}</div>
+      <p class="ree-leg"><span><span class="ree-m juste">vert</span> forme juste</span><span><span class="ree-m faux">rouge</span> forme à revoir</span><span><span class="ree-m copie">jaune</span> erreur de copie</span></p>
+      ${M.length || E.length ? `<ul class="ree-err">${M.map(x => `<li><span class="pill ko">Forme ${x.g.i + 1}</span><span>${dit(x)}</span></li>`).join('')}${E.map(e => `<li><span class="pill warn">Copie</span><span>${err(e)}</span></li>`).join('')}</ul>` : ''}</section>`;
+  }
+  function pointsHTML(r) {
+    return `<div class="ree-points"><span class="big">${num(r.score)} / ${r.n}</span><ul><li>${r.bons} forme${r.bons > 1 ? 's' : ''} juste${r.bons > 1 ? 's' : ''} sur ${r.n}<b>${num(r.bons)}</b></li><li>${r.erreurs.length ? `${r.erreurs.length} erreur${r.erreurs.length > 1 ? 's' : ''} de copie` : 'Aucune erreur de copie'}<b>${r.pen ? '− ' + num(r.pen) : '0'}</b></li></ul></div>`;
+  }
+  const remarques = r => (r.ponct || r.maj ? `<p class="small muted">À vérifier, sans perte de points${NB}: ${[r.ponct && 'la ponctuation', r.maj && 'les majuscules'].filter(Boolean).join(' et ')}.</p>` : '');
+  function correctionHTML(r) {
+    return `<section class="card"><h3>Ta copie corrigée</h3><div class="ree-rendu">${REECR.copieHTML(r, true)}</div>${REECR.legendeHTML()}${remarques(r)}</section>
+      <section class="card"><h3>Forme par forme</h3>${REECR.formesHTML(r)}</section>
+      ${r.erreurs.length ? `<section class="card"><h3>Erreurs de copie</h3>${REECR.erreursHTML(r)}<p class="small muted">Les modifications qui ne sont pas demandées par la consigne, les oublis et les fautes sont sanctionnés.</p></section>` : ''}
+      <section class="card ree-modele"><h3>Le passage réécrit</h3><div class="ree-t"><p>${esc(REECR.corrige(r.p))}</p></div></section>`;
+  }
+  function finHTML() {
+    const r = R.r, t = r.score / r.n, suiv = T.filter(x => x.niv === R.p.niv), nx = suiv[suiv.indexOf(R.p) + 1];
+    return `<section class="card ree-bilan" id="ree-res" tabindex="-1"><h3>${r.parfait ? 'Tout est juste. Bravo' + NB + '!' : t >= 0.8 ? 'Très bonne réécriture.' : t >= 0.5 ? 'Bon travail, il reste des formes à revoir.' : 'Lis bien les explications, puis recommence ce passage un autre jour.'}</h3>
+      ${pointsHTML(r)}<div class="row ree-act">${nx ? `<a class="btn" href="#reecriture-${nx.id}">Passage suivant</a>` : ''}<a class="btn ghost" href="#reecriture">Tous les passages</a><button type="button" class="btn ghost" data-ree="refaire">Recommencer</button><button type="button" class="btn ghost" data-ree="imprimer">Imprimer</button></div></section>
+      ${correctionHTML(r)}`;
+  }
+  function corpsHTML() {
+    const p = R.p;
+    if (R.phase === 'fin') return filHTML() + consigneHTML(p) + finHTML();
+    if (R.phase === 'reperer') return `${filHTML()}${consigneHTML(p)}<div class="card lt-texte ree-texte clic" lang="fr"><h3>Clique sur les mots qui vont changer</h3><div class="ree-t">${motsHTML(p, 'clic')}</div>${sourceHTML(p)}${notesHTML(p)}</div>
+      <div class="row ree-act seul"><button type="button" class="btn" data-ree="verif"${R.sel.size ? '' : ' disabled'}>Vérifier</button><span class="small muted" id="ree-nsel" role="status">${nselTxt()}</span></div>`;
+    if (R.phase === 'repere') { const b = reperage(); return `${filHTML()}${consigneHTML(p)}<div class="card lt-texte ree-texte" id="ree-res" tabindex="-1" lang="fr"><h3>${b.vu} forme${b.vu > 1 ? 's' : ''} trouvée${b.vu > 1 ? 's' : ''} sur ${p.n}</h3><div class="ree-t">${motsHTML(p, 'bilan')}</div>
+      <p class="ree-leg"><span><span class="ree-w ok">trouvé</span> va changer</span><span><span class="ree-w manque">oublié</span> va changer aussi</span>${b.faux ? '<span><span class="ree-w ko">barré</span> ne change pas</span>' : ''}</p>${notesHTML(p)}</div>
+      <div class="row ree-act seul"><button type="button" class="btn" data-ree="ecrire">Récrire le passage</button></div>`; }
+    return `${filHTML()}${R.phase === 'aide' ? aideHTML() : ''}${consigneHTML(p)}<div class="ree-deux"><div>${texteCarte(p, R.mode === 'atelier' ? 'marque' : '', 'Le texte')}</div><div>${champHTML()}</div></div>`;
+  }
+  const nselTxt = () => `${R.sel.size} mot${R.sel.size > 1 ? 's' : ''} choisi${R.sel.size > 1 ? 's' : ''}. ${R.p.n} formes vont changer, parfois de plusieurs mots.`;
+  function dessiner(focus) {
+    const z = document.getElementById('ree-zone'); if (!z || !R) return;
+    z.innerHTML = corpsHTML(); majBouton();
+    if (focus) { const e = document.getElementById(focus) || z; e.scrollIntoView({ block: focus === 'ree-tx' ? 'center' : 'start' }); try { e.focus({ preventScroll: true }); } catch (x) { } }
+  }
+
+  function corriger() {
+    if (etatBouton()) return;
+    const r = R.r = REECR.corriger(R.p, R.tx);
+    if (R.mode === 'test') return rendre();
+    if (R.mode === 'atelier' && R.essai === 1 && !r.parfait) { R.essai = 2; R.phase = 'aide'; R.coches = new Set(); garder(); dessiner('ree-res'); return; }
+    R.phase = 'fin'; oublier();
+    const x = F(); x.h.push({ ts: Date.now(), d: today(), tx: R.p.id, m: R.mode === 'brevet' ? 'b' : 'a', s: r.score, n: r.n, e: r.erreurs.length, t: R.tx.slice(0, 1500) }); x.h = x.h.slice(-40); x.h.slice(0, -12).forEach(h => { delete h.t; });
+    S.exercices = S.exercices && typeof S.exercices === 'object' ? S.exercices : {};
+    S.exercices[CLE(R.p)] = { date: today(), ok: r.score, n: r.n, done: true };
+    save(); dessiner('ree-res');
+  }
+
+  /* ---------- Ceintures (3ᵉ) ---------- */
+  let B = null; /* { id, i, res: [] } */
+  const ceintureDe = id => D.c[id] || null;
+  const compte = id => { const c = D.c[id]; if (!c) return null; const n = c.p.reduce((s, p) => s + p.n, 0); return { n, seuil: Math.ceil(n * 0.8), nb: c.p.length }; };
+  const ateliersPour = id => { const m = /^reecriture-3-(\w+)$/.exec(id), c = m && D.c[id]; if (!c) return []; const ty = c.p.map(p => p.type), L = T.filter(t => t.niv === '3' && ty.includes(t.type)); return (L.length ? L : T.filter(t => ty.includes(t.type)).reverse()).slice(0, 3); };
+  function test(id, b) {
+    if (!B || B.id !== id || B.fini) { B = { id, b, i: 0, res: [] }; R = null; }
+    const c = D.c[id], p = c.p[B.i];
+    if (!R || R.p !== p || R.mode !== 'test') nouvelle(p, 'test', id + B.i);
+    setTimeout(() => dessiner());
+    return `<nav class="crumbs"><a href="#ceintures">Ceintures</a> › <a href="#ceinture-${id}">Ceinture ${esc(b.nomComplet)}</a></nav>
+      <div class="ree"><div class="page-h"><h2>Ceinture ${esc(b.nomComplet)}</h2><p>${c.p.length > 1 ? `Passage ${B.i + 1} sur ${c.p.length}. ` : ''}Récris tout le passage, comme au brevet, puis relis-toi avant de rendre ta copie${NB}: tu n’as qu’un essai.</p></div><div id="ree-zone"></div></div>`;
+  }
+  function rendre() {
+    const id = B.id, c = D.c[id]; B.res.push(R.r); oublier();
+    if (B.i + 1 < c.p.length) { B.i++; R = null; LABO.route(); window.scrollTo(0, 0); return; }
+    const k = compte(id), ok = B.res.reduce((s, r) => s + r.score, 0), reussi = ok >= k.seuil, b = window.CEINT.ceinture(id), res = B.res; B.fini = true;
+    window.CEINT.noter(id, ok, k.n, reussi, { rd: res.map((r, i) => [`${i + 1}`, r.src.slice(0, 2000)]) });
+    const at = ateliersPour(id)[0];
+    document.getElementById('vue').innerHTML = `<nav class="crumbs"><a href="#ceintures">Ceintures</a> › <a href="#ceinture-${id}">Ceinture ${esc(b.nomComplet)}</a></nav>
+      <div class="result"><span class="big">${num(ok)} / ${k.n}</span><p style="margin:0">${reussi ? `Bravo, tu as réussi la ceinture ${esc(b.nomComplet)}${NB}! Ton professeur la validera dans son espace.` : `Il faut ${k.seuil} points sur ${k.n} pour obtenir la ceinture. Regarde où sont tes erreurs, entraine-toi, et retente demain.`}</p>
+        <div class="row">${reussi ? window.CEINT.suivanteHTML(id) : ''}<a class="btn${reussi && window.CEINT.suivante(id) ? ' ghost' : ''}" href="#ceinture-${id}">Retour à la ceinture</a>${reussi ? '<a class="btn ghost" href="#ceintures">Toutes mes ceintures</a>' : at ? `<a class="btn ghost" href="#reecriture-${at.id}">M’entrainer avec l’atelier</a>` : ''}</div></div>
+      <div class="ree">${res.map((r, i) => `${res.length > 1 ? `<h3 class="ree-h">Passage ${i + 1}${NB}: ${esc(r.p.titre)}</h3>` : ''}${consigneHTML(r.p)}${reussi ? `<section class="card">${pointsHTML(r)}</section>${correctionHTML(r)}`
+        : `<section class="card">${pointsHTML(r)}<div class="ree-rendu">${REECR.copieHTML(r, false)}</div><p class="ree-leg"><span><span class="ree-m juste">vert</span> forme juste</span><span><span class="ree-m faux">rouge</span> forme à revoir</span><span><span class="ree-m copie">jaune</span> erreur de copie</span></p></section>`}`).join('')}</div>`;
+    R = null; window.scrollTo(0, 0);
+  }
+
+  /* ---------- Impression : sujet, lignes pour écrire, liste ; corrigé pour le professeur ou après la correction ---------- */
+  function imprimer() {
+    const p = R.p, prof = estProf(), avec = prof || R.phase === 'fin', lignes = Math.ceil(REECR.corrige(p).length / 46) + 2;
+    const css = `@page{margin:16mm}*{box-sizing:border-box}body{font:15px/1.5 Georgia,"Times New Roman",serif;color:#222;margin:0}h1{font:700 21px/1.2 system-ui,sans-serif;margin:0 0 4px}h2{font:700 15px/1.2 system-ui,sans-serif;margin:18px 0 6px}
+      .hd{display:flex;justify-content:space-between;font:12px system-ui,sans-serif;color:#555;border-bottom:1px solid #bbb;padding-bottom:6px;margin-bottom:14px}.t{border:1px solid #999;border-radius:8px;padding:12px 16px;font-size:16px;line-height:1.75}.t p{margin:0}.src{text-align:right;font-size:13px;margin:6px 0 0!important}
+      .n{font-size:13px;margin:8px 0 0}.l{border-bottom:1px solid #bbb;height:34px}ul,ol{margin:0;padding:0;list-style:none}.v li{margin:0 0 5px;padding-left:24px;position:relative;font-size:14px}.v li:before{content:"";position:absolute;left:0;top:4px;width:12px;height:12px;border:1.3px solid #555;border-radius:3px}
+      .f li{display:grid;grid-template-columns:22px 1fr;gap:0 6px;margin:0 0 7px;font-size:13.5px;line-height:1.4;break-inside:avoid}.fx{font-style:normal;font-weight:700}.pb{break-before:page}`;
+    const ST = 'sty' + 'le', HE = 'he' + 'ad', BO = 'bo' + 'dy'; /* jamais en clair : build_ovh.py insère la barre du site à leur première occurrence */
+    const tete = `<div class="hd"><span>M. Lesage · Atelier de réécriture · ${niv(p.niv)}</span><span>${prof ? 'Nom, prénom, classe : ......................................' : esc(S.prenom ? S.prenom + ' · ' + today() : today())}</span></div>`;
+    const formes = REECR.lire(p).segs.filter(g => g.k === 'm').map((g, i) => `<li><b>${i + 1}</b><span>${esc(REECR.court(g.o))} → <b>${esc(REECR.court(g.alts[0]))}</b>. ${g.x}</span></li>`).join('');
+    const doc = `<!doctype html><html lang="fr"><${HE}><meta charset="utf-8"><title>${esc(CLE(p))}</title><${ST}>${css}</${ST}></${HE}><${BO}>${tete}<h1>${esc(p.titre)}</h1><h2>Consigne (${p.n} points)</h2><p style="margin:0">${p.c} Recopie tout le passage en faisant toutes les modifications nécessaires.</p>
+      <h2>Texte</h2><div class="t"><p>${esc(REECR.origine(p))}</p><p class="src">${esc(p.a)}, <i>${esc(p.o)}</i>, ${esc(p.d)}</p></div>${p.notes.length ? `<p class="n">${p.notes.map(([m, s]) => `<b>${esc(m)}</b>${NB}: ${esc(s)}`).join(' · ')}</p>` : ''}
+      <h2>Ma réécriture</h2>${'<div class="l"></div>'.repeat(lignes)}<h2>Je vérifie</h2><ul class="v">${liste(p).map(x => `<li>${x}</li>`).join('')}</ul>
+      ${avec ? `<div class="pb"></div>${tete}<h1>${esc(p.titre)}${NB}: corrigé</h1><h2>Le passage réécrit</h2><div class="t"><p>${esc(REECR.corrige(p))}</p></div><h2>Les ${p.n} formes (1 point par forme, − 0,5 par erreur de copie)</h2><ol class="f">${formes}</ol>` : ''}</${BO}></html>`;
+    const f = document.createElement('iframe'); f.className = 'ree-impr'; f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+    document.body.appendChild(f); f.contentDocument.open(); f.contentDocument.write(doc); f.contentDocument.close();
+    setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { } setTimeout(() => f.remove(), 2000); }, 250);
+  }
+
+  /* ---------- Pages ---------- */
+  const crumbs = fin => `<nav class="crumbs" aria-label="Fil d’Ariane"><a href="#approfondissement">Approfondissement</a> › ${fin}</nav>`;
+  let modeVu = 'atelier';
+  function vueTexte(p) {
+    const mode = p.niv === '3' ? modeVu : 'atelier';
+    if (!R || R.p !== p || R.mode !== mode) nouvelle(p, mode);
+    const b = meilleur(p.id);
+    setTimeout(() => dessiner());
+    return `${crumbs(`<a href="#reecriture">Atelier de réécriture</a> › ${niv(p.niv)}`)}
+    <div class="ree"><div class="page-h"><div class="row"><span class="pill">${TYPES[p.type]}</span><span class="pill">${niv(p.niv)}</span></div><h2>${esc(p.titre)}</h2>
+      <p>${esc(p.a)}, <i>${esc(p.o)}</i>${b ? ` · meilleur résultat${NB}: ${num(b.s)}/${b.n}` : ''}</p></div>
+      <div class="levels-row">${p.niv === '3' ? `<div class="levels" role="group" aria-label="Façon de travailler"><button type="button" data-ree-m="atelier" aria-pressed="${mode === 'atelier'}">Pas à pas</button><button type="button" data-ree-m="brevet" aria-pressed="${mode === 'brevet'}">Mode brevet</button></div>` : ''}<button type="button" class="btn ghost small" data-ree="imprimer">Imprimer${estProf() ? ' avec le corrigé' : ''}</button>${p.niv === '3' ? `<span class="hint">${mode === 'brevet' ? 'Comme à l’examen' + NB + ': sans repérage, sans liste, un seul essai.' : 'Tu repères, tu récris, tu te relis. Deux essais.'}</span>` : ''}</div>
+      ${estProf() ? `<details class="card ree-prof"><summary><b>Corrigé</b> <span class="small muted">visible par le professeur seulement</span></summary><p>${esc(REECR.corrige(p))}</p></details>` : ''}
+      <div id="ree-zone"></div></div>`;
+  }
+  function badgesHTML() {
+    const LB = typeof LABO_BADGES !== 'undefined' ? LABO_BADGES : null, L = LB ? LB.PAR.filter(b => b.id === 'lp-reecriture') : [];
+    if (!L.length) return '';
+    const ok = LB.reecriture ? LB.reecriture(F()) : {};
+    return `<section class="card flu-badges" aria-labelledby="ree-badges-h"><h3 id="ree-badges-h">Badge à gagner</h3><ul>${L.map(b => `<li><span class="flu-med">${LB.svg(b, { taille: 56, verrou: !ok[b.id] })}</span><span><span class="row"><b>${esc(b.lib)}</b>${ok[b.id] ? '<span class="pill ok">Obtenu</span>' : ''}</span><span class="small muted">${esc(b.desc)}.</span></span></li>`).join('')}</ul></section>`;
+  }
+  let nivVue = null;
+  function sommaire() {
+    const n = nivVue || nivDe(), L = T.filter(t => t.niv === n);
+    return `${crumbs('Atelier de réécriture')}
+    <div class="ree"><div class="page-h"><div class="row"><span class="pill">Atelier</span><span class="pill">Comme au brevet</span></div><h2>Atelier de réécriture</h2>
+      <p>Récris en entier un passage d’auteur, en suivant la consigne${NB}: change la personne, le genre, le nombre ou le temps${n === '5' ? '' : ', ou passe au discours indirect'}, sans oublier un accord et sans faute de copie.</p></div>
+      <section class="card flu-trois" aria-labelledby="ree-trois-h"><h3 id="ree-trois-h">Trois étapes</h3><ul><li><b>Repérer</b><span class="small muted">Clique sur les mots qui vont changer.</span></li><li><b>Récrire</b><span class="small muted">Recopie tout le passage avec les changements.</span></li><li><b>Se relire</b><span class="small muted">Vérifie chaque point de la liste, puis demande la correction. Tu as deux essais.</span></li></ul></section>
+      <div class="levels-row"><div class="levels" role="group" aria-label="Niveau des passages">${NIVS.map(q => `<button type="button" data-ree-niv="${q}" aria-pressed="${q === n}">${niv(q)}</button>`).join('')}</div>${n === '3' ? `<span class="hint">Le mode brevet et les <a href="#ceinture-reecriture-3-blanche">ceintures de réécriture</a> sont réservés à la 3ᵉ.</span>` : ''}</div>
+      <div class="flu-grille-textes">${L.map(t => { const b = meilleur(t.id); return `<a class="card flu-carte-t" href="#reecriture-${t.id}"><span class="small ree-type">${TYPES[t.type]}</span><b>${esc(t.titre)}</b><span class="small muted">${esc(t.a)}, <i>${esc(t.o)}</i></span>
+        <span class="row">${b ? `<span class="pill${b.s >= b.n * 0.8 ? ' ok' : ''}">Meilleur${NB}: ${num(b.s)}/${b.n}</span>` : `<span class="pill">À faire</span><span class="small muted">${t.n} formes</span>`}</span></a>`; }).join('')}</div>
+      ${badgesHTML()}</div>`;
+  }
+  function carte() {
+    if (!T.length) return '';
+    const n = nivDe(), L = T.filter(t => t.niv === n), f = L.filter(t => meilleur(t.id)).length;
+    return `<a class="card lt-carte" href="#reecriture"><span class="lt-carte-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9"/><path d="M4 11h6"/><path d="M4 20h16"/><path d="M18.4 5.1a1.9 1.9 0 0 1 2.7 2.7l-7.4 7.4-3.4.7.7-3.4z"/></svg></span>
+      <span><span class="row"><span class="pill">Atelier</span></span><b>Atelier de réécriture</b><span class="small muted">Récrire un passage d’auteur, comme au brevet · ${niv(n)}${NB}: ${f} sur ${L.length} faits</span></span></a>`;
+  }
+
+  /* ---------- Évènements ---------- */
+  function clicMot(w) {
+    const i = +w.dataset.rw; R.sel.has(i) ? R.sel.delete(i) : R.sel.add(i); w.classList.toggle('sel', R.sel.has(i)); w.setAttribute('aria-pressed', R.sel.has(i));
+    document.getElementById('ree-nsel').textContent = nselTxt(); document.querySelector('[data-ree="verif"]').disabled = !R.sel.size;
+  }
+  document.addEventListener('click', ev => {
+    if (!ev.target.closest || !ev.target.closest('.ree')) return;
+    const nv = ev.target.closest('[data-ree-niv]'); if (nv) { nivVue = nv.dataset.reeNiv; LABO.route(); return; }
+    const m = ev.target.closest('[data-ree-m]'); if (m) { modeVu = m.dataset.reeM; LABO.route(); return; }
+    if (!R) return;
+    const w = ev.target.closest('[data-rw]'); if (w && R.phase === 'reperer') return clicMot(w);
+    const b = ev.target.closest('[data-ree]'); if (!b) return;
+    const a = b.dataset.ree;
+    if (a === 'verif' && R.sel.size) { R.phase = 'repere'; dessiner('ree-res'); }
+    if (a === 'ecrire') { R.phase = 'ecrire'; dessiner('ree-zone'); }
+    if (a === 'corriger') corriger();
+    if (a === 'refaire') { const { p, mode } = R; oublier(); nouvelle(p, mode); LABO.route(); window.scrollTo(0, 0); }
+    if (a === 'imprimer') imprimer();
+  });
+  document.addEventListener('keydown', ev => { const w = ev.target.closest && ev.target.closest('.ree [data-rw]'); if (w && R && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); clicMot(w); } });
+  document.addEventListener('input', ev => { if (ev.target.id === 'ree-tx' && R) { R.tx = ev.target.value; garder(); majBouton(); } });
+  document.addEventListener('change', ev => { const c = ev.target.closest && ev.target.closest('[data-ree-c]'); if (c && R) { const k = +c.dataset.reeC; c.checked ? R.coches.add(k) : R.coches.delete(k); majBouton(); } });
+  /* recopier fait partie de l’exercice : le collage est désactivé */
+  ['paste', 'drop'].forEach(n => document.addEventListener(n, ev => { if (ev.target.id !== 'ree-tx') return; ev.preventDefault(); const c = document.getElementById('ree-colle'); if (c) c.textContent = `Le collage est désactivé${NB}: recopie le passage toi-même, comme au brevet.`; }));
+  document.addEventListener('labo:vue', ev => { const h = ev.detail || ''; if (R && R.mode !== 'test' && h !== 'reecriture-' + R.p.id) R = null; if (R && R.mode === 'test' && !/^test-reecriture-/.test(h)) R = null; });
+  LABO.vues.reecriture = h => { let m; if (h === 'reecriture') return sommaire(); if ((m = h.match(/^reecriture-(r[543]-\d)$/))) { const p = parId(m[1]); return p ? vueTexte(p) : sommaire(); } return null; };
+  return { carte, ceintureDe, compte, ateliersPour, test, TYPES };
+})();
+window.REECRITURE = REECRITURE;
+
+;
 /* qrcode-generator 1.4.4 (Kazuhiko Arase, licence MIT, https://github.com/kazuhikoarase/qrcode-generator) : QR codes des liens de « La fabrique des mots » (fabrique.js). Version minifiée. */
 // Copyright (c) 2009 Kazuhiko Arase
 // Licensed under the MIT license:
@@ -110817,7 +111855,8 @@ window.FABRIQUE = FABRIQUE;
 
 ;
 /* ====================================================================
-   Rubrique Ceintures : six échelles (grammaire, conjugaison, orthographe, homophones, vocabulaire, lecture).
+   Rubrique Ceintures : six échelles (grammaire, conjugaison, orthographe, homophones, vocabulaire, lecture),
+   et en 3ᵉ seulement une septième, la réécriture (Augustin, 23/12/2026 : reecriture.js, sans Expert).
    Chaque niveau (6ᵉ → 3ᵉ) a sept ceintures : six notions de la blanche à la marron, puis la noire (bilan du niveau).
    Une ceinture « Expert » (noire étincelante) termine chaque échelle : les quatre niveaux mélangés.
    Test : 10 questions tirées au hasard, réussi à 8/10 ; noire et Expert : 20 questions, 16/20.
@@ -110869,24 +111908,31 @@ window.FABRIQUE = FABRIQUE;
       6: ['Qui, où, quand' + NB + '? Repérer les informations', 'Les personnages et ce qu’ils ressentent', 'Comprendre un mot grâce au texte', 'L’ordre des évènements', 'Lire entre les lignes', 'Justifier avec une citation'],
       5: ['Résumer un passage', 'Le narrateur et les personnages', 'Les lieux et l’atmosphère', 'Le dialogue et les paroles rapportées', 'Interpréter le comportement d’un personnage', 'Répondre en un paragraphe argumenté'],
       4: ['Le point de vue', 'Les procédés d’écriture et leurs effets', 'Réaliste ou fantastique' + NB + '?', 'Une scène de théâtre et ses enjeux', 'Les images et les sons d’un poème', 'Formuler des hypothèses de lecture'],
-      3: ['Se raconter' + NB + ': le récit autobiographique', 'Les registres', 'Un texte qui dénonce', 'Expliquer un jeu de mots, un double sens', 'Interpréter la fin d’un texte', 'Une réponse développée, comme au brevet'] } }
+      3: ['Se raconter' + NB + ': le récit autobiographique', 'Les registres', 'Un texte qui dénonce', 'Expliquer un jeu de mots, un double sens', 'Interpréter la fin d’un texte', 'Une réponse développée, comme au brevet'] } },
+    { id: 'reecriture', nom: 'Réécriture', sub: 'Récrire un passage entier, comme au brevet', theme: 'reecriture', niveaux: {
+      3: ['Changer le genre', 'Changer le nombre', 'Changer la personne', 'Changer le temps', 'Passer au discours indirect', 'Deux changements à la fois'] } }
   ];
+  const echDe = n => ECHELLES.filter(e => e.niveaux[n]); /* la réécriture n’existe qu’en 3ᵉ */
   const ech = id => ECHELLES.find(e => e.id === id);
   const deNom = e => (/^[aeiouyéh]/i.test(e.nom) ? 'd’' : 'de ') + e.nom.toLowerCase(); /* « ceinture verte d’orthographe » */
   function ceinture(id) {
     let m = id.match(/^(\w+)-([3456])-(\w+)$/);
     if (m) {
-      const e = ech(m[1]), k = COULEURS.findIndex(c => c[0] === m[3]); if (!e || k < 0) return null;
+      const e = ech(m[1]), k = COULEURS.findIndex(c => c[0] === m[3]); if (!e || k < 0 || !e.niveaux[m[2]]) return null;
       const notions = k < 6 ? e.niveaux[m[2]][k] : 'Bilan de la ' + niv(m[2]) + NB + ': les six ceintures précédentes';
       const b = { id, e, niveau: m[2], k, c: COULEURS[k], notions, nom: COULEURS[k][1], nomComplet: COULEURS[k][1].toLowerCase() + ' ' + deNom(e) + ' ' + niv(m[2]), n: k === 6 ? 20 : 10, seuil: k === 6 ? 16 : 8 };
       return lect(b);
     }
     m = id.match(/^(\w+)-expert$/);
-    if (m && ech(m[1])) { const e = ech(m[1]); return lect({ id, e, niveau: null, k: 7, c: EXPERT, notions: e.id === 'lecture' ? 'Un sujet complet, comme au brevet' : 'Les quatre niveaux mélangés, de la 6ᵉ à la 3ᵉ', nom: 'Expert', nomComplet: 'Expert ' + deNom(e), n: 20, seuil: 16 }); }
+    if (m && ech(m[1]) && m[1] !== 'reecriture') { const e = ech(m[1]); return lect({ id, e, niveau: null, k: 7, c: EXPERT, notions: e.id === 'lecture' ? 'Un sujet complet, comme au brevet' : 'Les quatre niveaux mélangés, de la 6ᵉ à la 3ᵉ', nom: 'Expert', nomComplet: 'Expert ' + deNom(e), n: 20, seuil: 16 }); }
     return null;
   }
   /* ceintures de lecture : nombre de réponses notées et seuil (70 %) selon le texte ; noire de 3ᵉ = sujet type brevet */
   function lect(b) {
+    if (b.e.id === 'reecriture') { /* points de la réécriture : 1 par forme, seuil 80 % */
+      if (b.k === 6) b.notions = 'Bilan de la 3ᵉ' + NB + ': deux réécritures, comme au brevet';
+      const c = window.REECRITURE && REECRITURE.compte(b.id); if (c) { b.n = c.n; b.seuil = c.seuil; b.nb = c.nb; } return b;
+    }
     if (b.e.id !== 'lecture') return b;
     if (b.k === 6 && b.niveau === '3') b.notions = 'Bilan de la 3ᵉ' + NB + ': un sujet type brevet';
     const c = window.LECTURE && LECTURE.compte(b.id); if (c) { b.n = c.n; b.seuil = c.seuil; }
@@ -110896,7 +111942,7 @@ window.FABRIQUE = FABRIQUE;
   const etat = id => (C[id] && C[id].etat) || '';
   const obtenue = id => etat(id) === 'reussie' || etat(id) === 'validee';
   const compte = (e, n) => ids(e, n).filter(obtenue).length;
-  const dispo = id => /^lecture-/.test(id) ? !!(window.LECTURE && LECTURE.ceintureDe(id)) : !!BANQUES[id];
+  const dispo = id => /^reecriture-/.test(id) ? !!(window.REECRITURE && REECRITURE.ceintureDe(id)) : /^lecture-/.test(id) ? !!(window.LECTURE && LECTURE.ceintureDe(id)) : !!BANQUES[id];
   /* ---------- Séance ouverte par le professeur + progression graduelle (07/12/2026) ---------- */
   const API = () => !!window.LABO_API; /* défini après ce fichier par build_ovh.py */
   const ST = { charge: 0, seance: true, ouvert: false, fin: null, ordre: 'strict', niv: '', connexion: false, erreur: '' };
@@ -110953,7 +111999,7 @@ window.FABRIQUE = FABRIQUE;
   }
   function prochaine(n) {
     let best = null;
-    for (const e of ['conjugaison', 'grammaire', 'orthographe', 'homophones', 'vocabulaire', 'lecture']) {
+    for (const e of ['conjugaison', 'grammaire', 'orthographe', 'homophones', 'vocabulaire', 'lecture'].concat(+n === 3 ? ['reecriture'] : [])) {
       const id = ids(e, n).find(x => !obtenue(x));
       if (id && dispo(id)) return ceinture(id);
       if (id && !best) best = ceinture(id);
@@ -111194,10 +112240,10 @@ window.FABRIQUE = FABRIQUE;
     <g clip-path="url(#boxe-c)"><path class="eclat" d="M22 0h7L17 30h-7z" fill="#fff" opacity=".6"/></g></svg>`;
   const beltHTML = (c, cls, titre, label) => `<div class="belt ${cls}" title="${esc(titre)}" style="--bc:${c[2]}">${/expert/.test(cls) ? BOXE : '<i></i>'}<span>${label || c[1]}</span></div>`;
   function pistes(n) {
-    return `<div class="belts">${ECHELLES.map(e => {
+    return `<div class="belts">${echDe(n).map(e => {
       const l = ids(e.id, n); const cur = l.find(x => !obtenue(x));
       const track = l.map(id => { const b = ceinture(id); return `<a href="#ceinture-${id}" style="text-decoration:none">${beltHTML(b.c, obtenue(id) ? 'ok' : id === cur ? 'cur' : 'off', b.nom + ' ' + niv(n) + NB + ': ' + b.notions)}</a>`; }).join('')
-        + `<span class="link-sep" aria-hidden="true"></span><a href="#ceinture-${e.id}-expert" style="text-decoration:none">${beltHTML(EXPERT, 'expert' + (obtenue(e.id + '-expert') ? ' ok' : ' off'), 'Expert' + NB + ': les quatre niveaux mélangés')}</a>`;
+        + (e.id === 'reecriture' ? '' : `<span class="link-sep" aria-hidden="true"></span><a href="#ceinture-${e.id}-expert" style="text-decoration:none">${beltHTML(EXPERT, 'expert' + (obtenue(e.id + '-expert') ? ' ok' : ' off'), 'Expert' + NB + ': les quatre niveaux mélangés')}</a>`);
       const b = cur ? ceinture(cur) : null;
       return `<div class="scale"><h3>${e.nom}<small>${e.sub}</small></h3><div class="track">${track}</div><div class="next">${b ? `Prochaine<b>${esc(b.nom + NB + ': ' + b.notions)}</b>` : `<b>Niveau ${niv(n)} terminé</b>`}</div></div>`;
     }).join('')}</div>`;
@@ -111209,13 +112255,13 @@ window.FABRIQUE = FABRIQUE;
     return `<span class="pill warn">Réussie le ${esc(s.date)} · à faire valider</span>`;
   }
   function vueEchelles() {
-    return `<div class="page-h"><h2>Ceintures</h2><p>Six échelles pour certifier ce que tu sais. Chaque niveau a sept ceintures${NB}: six notions ou compétences, de la blanche à la marron, puis la noire, qui fait le bilan du niveau. La ceinture Expert, au bout de chaque échelle, mélange les quatre niveaux (en lecture, c’est un sujet complet, comme au brevet).</p>
+    return `<div class="page-h"><h2>Ceintures</h2><p>${S.niveau === '3' ? 'Sept' : 'Six'} échelles pour certifier ce que tu sais. Chaque niveau a sept ceintures${NB}: six notions ou compétences, de la blanche à la marron, puis la noire, qui fait le bilan du niveau. La ceinture Expert, au bout de chaque échelle${S.niveau === '3' ? ' sauf la réécriture' : ''}, mélange les quatre niveaux (en lecture, c’est un sujet complet, comme au brevet).</p>
     <p>${regleTxt()}</p></div>
     <div class="levels-row">${'<div class="levels" role="group" aria-label="Niveau">' + LABO.NIVEAUX.map(x => `<button type="button" data-niv="${x}" aria-pressed="${S.niveau === x}">${niv(x)}</button>`).join('') + '</div>'}<a class="btn ghost small" href="#passeport">Mon passeport</a></div>
     ${pistes(S.niveau)}
-    ${ECHELLES.map(e => `<section><div class="section-h"><h2>${e.nom} · ${niv(S.niveau)}</h2><p>${e.sub}</p></div><div class="ladder">${ids(e.id, S.niveau).concat(e.id + '-expert').map(id => {
+    ${echDe(S.niveau).map(e => `<section><div class="section-h"><h2>${e.nom} · ${niv(S.niveau)}</h2><p>${e.sub}</p></div><div class="ladder">${ids(e.id, S.niveau).concat(e.id === 'reecriture' ? [] : e.id + '-expert').map(id => {
       const b = ceinture(id);
-      return `<a class="lrow${dispo(id) ? manque(id) ? ' lock' : '' : ' soon'}" href="#ceinture-${id}">${beltHTML(b.c, b.k === 7 ? 'expert' : '', '', b.nom)}<span class="t"><b>${esc(b.notions)}</b><span>${b.n} questions · réussie à ${b.seuil}/${b.n}</span></span><span class="st">${statutHTML(id)}</span></a>`;
+      return `<a class="lrow${dispo(id) ? manque(id) ? ' lock' : '' : ' soon'}" href="#ceinture-${id}">${beltHTML(b.c, b.k === 7 ? 'expert' : '', '', b.nom)}<span class="t"><b>${esc(b.notions)}</b><span>${b.nb ? `${b.nb > 1 ? b.nb + ' passages' : 'Un passage'}, ${b.n} formes à modifier` : b.n + ' questions'} · réussie à ${b.seuil}/${b.n}</span></span><span class="st">${statutHTML(id)}</span></a>`;
     }).join('')}</div></section>`).join('')}
 `;
   }
@@ -111233,13 +112279,14 @@ window.FABRIQUE = FABRIQUE;
     const b = ceinture(id); if (!b) return null;
     const s = C[id] || {};
     const echecAuj = s.echec === today() && !obtenue(id), avant = manque(id), bAvant = avant && ceinture(avant);
-    const LEC = b.e.id === 'lecture', AT = LEC && window.LECTURE ? LECTURE.ateliersPour(id) : [];
-    const libre = LEC ? (AT.length ? `<a class="btn ghost" href="#lecture-${AT[0].id}">M’entrainer avec l’atelier</a>` : '') : `<a class="btn ghost" href="#test-${id}-libre">M’entrainer sans compter</a>`;
+    const REE = b.e.id === 'reecriture', LEC = b.e.id === 'lecture' || REE; /* ceintures sur un texte, préparées par des ateliers */
+    const AT = REE ? (window.REECRITURE ? REECRITURE.ateliersPour(id).map(p => ({ id: p.id, titre: p.titre, texte: p })) : []) : LEC && window.LECTURE ? LECTURE.ateliersPour(id) : [], RT = REE ? 'reecriture' : 'lecture';
+    const libre = LEC ? (AT.length ? `<a class="btn ghost" href="#${RT}-${AT[0].id}">M’entrainer avec l’atelier</a>` : '') : `<a class="btn ghost" href="#test-${id}-libre">M’entrainer sans compter</a>`;
     const lots = LEC ? [] : lotsPour(b);
     return `<nav class="crumbs"><a href="#ceintures">Ceintures</a> › ${esc(b.e.nom)}${b.niveau ? ' · ' + niv(b.niveau) : ''}</nav>
     <div class="row" style="gap:16px;align-items:center">${beltHTML(b.c, b.k === 7 ? 'expert' : '', '', '')}<div class="page-h"><h2>Ceinture ${esc(b.nomComplet)}</h2><p>${esc(b.notions)}</p></div></div>
     <div class="grid2">
-      <div class="card"><h3>Le test</h3><p class="small">${LEC ? `Un extrait d’auteur et ses questions, sans chrono. ${b.n} réponses (choix et relevés) sont corrigées tout de suite${NB}: la ceinture est réussie à <b>${b.seuil} sur ${b.n}</b>, si tu as aussi écrit toutes les réponses rédigées. Ton professeur les lit avant de valider la ceinture.` : `${b.n} questions tirées au hasard, sans chrono. La ceinture est réussie à <b>${b.seuil} sur ${b.n}</b>. Les corrections s’affichent à la fin.`}</p>
+      <div class="card"><h3>Le test</h3><p class="small">${REE ? `${b.nb > 1 ? 'Deux passages d’auteurs à récrire en entier' : 'Un passage d’auteur à récrire en entier'}, comme au brevet, sans aide et en un seul essai. Chaque forme juste vaut 1 point, chaque erreur de copie enlève 0,5 point${NB}: la ceinture est réussie à <b>${b.seuil} points sur ${b.n}</b>.` : LEC ? `Un extrait d’auteur et ses questions, sans chrono. ${b.n} réponses (choix et relevés) sont corrigées tout de suite${NB}: la ceinture est réussie à <b>${b.seuil} sur ${b.n}</b>, si tu as aussi écrit toutes les réponses rédigées. Ton professeur les lit avant de valider la ceinture.` : `${b.n} questions tirées au hasard, sans chrono. La ceinture est réussie à <b>${b.seuil} sur ${b.n}</b>. Les corrections s’affichent à la fin.`}</p>
         <p>${statutHTML(id)}</p>
         ${!dispo(id) ? '<p class="small muted">Le test de cette ceinture n’est pas encore prêt.</p>'
           : bAvant ? `<p class="small">Pour ouvrir ce test, réussis d’abord la <a href="#ceinture-${avant}">ceinture ${esc(bAvant.nomComplet)}</a>.</p>${libre}`
@@ -111250,7 +112297,7 @@ window.FABRIQUE = FABRIQUE;
         ${ST.erreur ? `<p class="small" role="alert" style="color:var(--brick)">${esc(ST.erreur)}</p>` : ''}
         ${s.etat === 'reussie' ? `<p class="small" style="margin-top:12px">Ton professeur la validera dans son espace.</p>` : ''}
       </div>
-      <div class="card"><h3>Pour se préparer</h3>${LEC ? (AT.length ? `<div class="conseils">${AT.map(a => `<a href="#lecture-${a.id}"><span>${esc(a.titre)}<span class="small muted ap-pq">${esc(a.texte.a)}, <i>${esc(a.texte.o)}</i></span></span><span class="tag">Atelier</span></a>`).join('')}</div><p class="small muted" style="margin-top:10px">Les ateliers se font sur d’autres textes que celui de la ceinture.</p>` : '<p class="small muted">Les ateliers de cette ceinture arrivent bientôt.</p>') : lots.length ? `<div class="conseils">${lots.map(d => `<a href="${LABO.lienLot(d.id)}"><span>${esc(d.nom)}</span><span class="tag">Flashcards</span></a>`).join('')}</div>` : '<p class="small muted">Les entrainements de cette ceinture arrivent bientôt.</p>'}
+      <div class="card"><h3>Pour se préparer</h3>${LEC ? (AT.length ? `<div class="conseils">${AT.map(a => `<a href="#${RT}-${a.id}"><span>${esc(a.titre)}<span class="small muted ap-pq">${esc(a.texte.a)}, <i>${esc(a.texte.o)}</i></span></span><span class="tag">Atelier</span></a>`).join('')}</div><p class="small muted" style="margin-top:10px">Les ateliers se font sur d’autres textes que celui de la ceinture.</p>` : '<p class="small muted">Les ateliers de cette ceinture arrivent bientôt.</p>') : lots.length ? `<div class="conseils">${lots.map(d => `<a href="${LABO.lienLot(d.id)}"><span>${esc(d.nom)}</span><span class="tag">Flashcards</span></a>`).join('')}</div>` : '<p class="small muted">Les entrainements de cette ceinture arrivent bientôt.</p>'}
         ${b.e.id === 'conjugaison' && b.niveau === '6' ? `<p class="small" style="margin-top:10px">Et les étapes « Le verbe » du <a href="#parcours-n6">parcours 6ᵉ</a>.</p>` : ''}</div>
     </div>`;
   }
@@ -111276,6 +112323,11 @@ window.FABRIQUE = FABRIQUE;
   function vueTest(id, libre) {
     const b = ceinture(id); if (!b || !dispo(id)) return vueCeinture(id);
     const enCours = T && T.id === id && !T.libre && !T.fini;
+    if (b.e.id === 'reecriture') { /* réécriture : même règle que la lecture */
+      if (libre) { const a = REECRITURE.ateliersPour(id)[0]; if (a) { setTimeout(() => { location.hash = '#reecriture-' + a.id; }); return ''; } return vueCeinture(id); }
+      if (!TICKETS[id] || manque(id)) return vueCeinture(id);
+      return REECRITURE.test(id, b);
+    }
     if (b.e.id === 'lecture') { /* lecture : jamais d’entrainement sur le texte de la ceinture, on renvoie à l’atelier */
       if (libre) { const a = LECTURE.ateliersPour(id)[0]; if (a) { setTimeout(() => { location.hash = '#lecture-' + a.id; }); return ''; } return vueCeinture(id); }
       if (!TICKETS[id] || manque(id)) return vueCeinture(id);
@@ -111334,7 +112386,7 @@ window.FABRIQUE = FABRIQUE;
     const lignes = Object.keys(C).filter(id => obtenue(id) && ceinture(id)).map(id => [ceinture(id), C[id]]);
     return `<nav class="crumbs"><a href="#ceintures">Ceintures</a> › Passeport</nav>
     <div class="page-h"><h2>Mon passeport des ceintures</h2><p>${S.prenom ? esc(S.prenom) + ' · ' : ''}Toutes tes ceintures réussies, avec leur date et leur score.</p></div>
-    ${lignes.length ? `<div class="card passeport tw"><table><thead><tr><th>Ceinture</th><th>Échelle</th><th>Réussie le</th><th>Score</th><th>État</th></tr></thead><tbody>${lignes.map(([b, s]) => `<tr><td>${beltHTML(b.c, b.k === 7 ? 'expert' : '', '', b.nom + (b.niveau ? ' ' + niv(b.niveau) : ''))}</td><td>${esc(b.e.nom)}</td><td class="pp-num">${esc(s.date)}</td><td class="pp-num">${s.score}/${s.total}</td><td>${s.etat === 'validee' ? `<span class="pill ok">Validée le ${esc(s.valide)}</span>` : '<span class="pill warn">À faire valider</span>'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">Pas encore de ceinture. <a href="#ceintures">Choisis ta première ceinture.</a></p>'}`;
+    ${lignes.length ? `<div class="card passeport tw"><table><thead><tr><th>Ceinture</th><th>Échelle</th><th>Réussie le</th><th>Score</th><th>État</th></tr></thead><tbody>${lignes.map(([b, s]) => `<tr><td>${beltHTML(b.c, b.k === 7 ? 'expert' : '', '', b.nom + (b.niveau ? ' ' + niv(b.niveau) : ''))}</td><td>${esc(b.e.nom)}</td><td class="pp-num">${esc(s.date)}</td><td class="pp-num">${String(s.score).replace('.', ',')}/${s.total}</td><td>${s.etat === 'validee' ? `<span class="pill ok">Validée le ${esc(s.valide)}</span>` : '<span class="pill warn">À faire valider</span>'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">Pas encore de ceinture. <a href="#ceintures">Choisis ta première ceinture.</a></p>'}`;
   }
 
   document.addEventListener('click', ev => {
@@ -112232,6 +113284,11 @@ window.LABO_API='/labo/api';
     const r = new Map(); [obj(a).h, obj(b).h].forEach(L => (Array.isArray(L) ? L : []).forEach(x => { if (x && typeof x === 'object') r.set(String(x.ts), x); }));
     return { h: [...r.values()].sort((p, q) => (+p.ts || 0) - (+q.ts || 0)).slice(-60) };
   }
+  /* atelier de réécriture (23/12/2026, reecriture.js) : passages rendus réunis (ts), les 40 derniers */
+  function reecriture(a, b) {
+    const r = new Map(); [obj(a).h, obj(b).h].forEach(L => (Array.isArray(L) ? L : []).forEach(x => { if (x && typeof x === 'object') r.set(String(x.ts), x); }));
+    return { h: [...r.values()].sort((p, q) => (+p.ts || 0) - (+q.ts || 0)).slice(-40) };
+  }
   /* « Les révisions de la semaine » (16/12/2026, revisions.js) : boite de chaque notion (la plus récente, ts),
      séance de chaque semaine (celle qui est finie, sinon la plus récente) */
   function revisions(a, b) {
@@ -112259,12 +113316,13 @@ window.LABO_API='/labo/api';
     if (la.mots || lb.mots) labo.mots = mots(la.mots, lb.mots);
     if (la.revisions || lb.revisions) labo.revisions = revisions(la.revisions, lb.revisions);
     if (la.fluence || lb.fluence) labo.fluence = fluence(la.fluence, lb.fluence);
+    if (la.reecriture || lb.reecriture) labo.reecriture = reecriture(la.reecriture, lb.reecriture);
     if (la.tempsC || lb.tempsC) labo.tempsC = maxi(la.tempsC, lb.tempsC); /* chronomètre des ceintures (06/12/2026) */
     const fc = Object.assign({}, fa, fb, { res: res(fa.res, fb.res) });
     if (fa.test && (!fb.test || jour(fa.test.date) > jour(fb.test.date))) fc.test = fa.test; /* le test le plus récent */
     return { labo, fc };
   }
-  g.LABO_MERGE = { fusion, mots, revisions, fluence, semaine, RANG, jour };
+  g.LABO_MERGE = { fusion, mots, revisions, fluence, reecriture, semaine, RANG, jour };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
 
 ;
@@ -112276,7 +113334,7 @@ window.LABO_API='/labo/api';
    Toute modification du catalogue se reporte dans le Cahier (LAB_BADGES, LB_TROPHEES).
    ==================================================================== */
 const LABO_BADGES = (function () {
-  const ICO = {"heart": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/>", "book-open": "<path d=\"M12 7v14\"/> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>", "shapes": "<path d=\"M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z\"/> <rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/> <circle cx=\"17.5\" cy=\"17.5\" r=\"3.5\"/>", "calendar-check": "<path d=\"M8 2v4\"/> <path d=\"M16 2v4\"/> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/> <path d=\"M3 10h18\"/> <path d=\"m9 16 2 2 4-4\"/>", "mic": "<path d=\"M12 19v3\"/> <path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/> <rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\"/>", "repeat": "<path d=\"m17 2 4 4-4 4\"/> <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/> <path d=\"m7 22-4-4 4-4\"/> <path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/>", "microscope": "<path d=\"M6 18h8\"/> <path d=\"M3 22h18\"/> <path d=\"M14 22a7 7 0 1 0 0-14h-1\"/> <path d=\"M9 14h2\"/> <path d=\"M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z\"/> <path d=\"M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3\"/>", "search-check": "<path d=\"m8 11 2 2 4-4\"/> <circle cx=\"11\" cy=\"11\" r=\"8\"/> <path d=\"m21 21-4.3-4.3\"/>", "pen-line": "<path d=\"M13 21h8\"/> <path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "library": "<path d=\"m16 6 4 14\" /> <path d=\"M12 6v14\" /> <path d=\"M8 8v12\" /> <path d=\"M4 4v16\" />", "list-checks": "<path d=\"M13 5h8\"/> <path d=\"M13 12h8\"/> <path d=\"M13 19h8\"/> <path d=\"m3 17 2 2 4-4\"/> <path d=\"m3 7 2 2 4-4\"/>", "flame": "<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M12 6v6l4 2\"/>", "hourglass": "<path d=\"M5 22h14\"/> <path d=\"M5 2h14\"/> <path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\"/> <path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\"/>", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>", "feather": "<path d=\"M14.086 18.412A2 2 0 0112.67 19H5v-7.672a2 2 0 01.586-1.414L11.75 3.75a6 6 0 118.49 8.49z\"/> <path d=\"M16 8 2 22\"/> <path d=\"M17.488 15H9\"/>", "sprout": "<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\"/> <path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\"/> <path d=\"M5 21h14\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"/>", "award": "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/> <circle cx=\"12\" cy=\"8\" r=\"6\"/>", "gem": "<path d=\"M10.5 3 8 9l4 13 4-13-2.5-6\"/> <path d=\"M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z\"/> <path d=\"M2 9h20\"/>", "rainbow": "<path d=\"M22 17a10 10 0 0 0-20 0\"/> <path d=\"M6 17a6 6 0 0 1 12 0\"/> <path d=\"M10 17a2 2 0 0 1 4 0\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <circle cx=\"12\" cy=\"12\" r=\"6\"/> <circle cx=\"12\" cy=\"12\" r=\"2\"/>", "rocket": "<path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\"/> <path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09\"/> <path d=\"M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z\"/> <path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05\"/>", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/> <path d=\"m9 12 2 2 4-4\"/>", "mountain": "<path d=\"m8 3 4 8 5-5 5 15H2L8 3z\"/>", "trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\"/> <path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\"/> <path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\"/> <path d=\"M4 22h16\"/> <path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/> <path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\"/>", "crown": "<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\"/> <path d=\"M5 21h14\"/>", "footprints": "<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\"/> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\"/> <path d=\"M16 17h4\"/> <path d=\"M4 13h4\"/>", "milestone": "<path d=\"M12 13v8\"/> <path d=\"M12 3v3\"/> <path d=\"M18.172 6a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z\"/>", "map": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"/> <path d=\"M15 5.764v15\"/> <path d=\"M9 3.236v15\"/>", "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/> <path d=\"M22 10v6\"/> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>", "trending-up": "<path d=\"M16 7h6v6\"/> <path d=\"m22 7-8.5 8.5-5-5L2 17\"/>", "dumbbell": "<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\"/> <path d=\"m2.5 21.5 1.4-1.4\"/> <path d=\"m20.1 3.9 1.4-1.4\"/> <path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\"/> <path d=\"m9.6 14.4 4.8-4.8\"/>", "zap": "<path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\"/>"};
+  const ICO = {"replace": "<path d=\"M14 4a2 2 0 0 1 2-2\"/> <path d=\"M16 10a2 2 0 0 1-2-2\"/> <path d=\"M20 2a2 2 0 0 1 2 2\"/> <path d=\"M22 8a2 2 0 0 1-2 2\"/> <path d=\"m3 7 3 3 3-3\"/> <path d=\"M6 10V5a3 3 0 0 1 3-3h1\"/> <rect x=\"2\" y=\"14\" width=\"8\" height=\"8\" rx=\"2\"/>", "heart": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/>", "book-open": "<path d=\"M12 7v14\"/> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>", "shapes": "<path d=\"M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z\"/> <rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/> <circle cx=\"17.5\" cy=\"17.5\" r=\"3.5\"/>", "calendar-check": "<path d=\"M8 2v4\"/> <path d=\"M16 2v4\"/> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/> <path d=\"M3 10h18\"/> <path d=\"m9 16 2 2 4-4\"/>", "mic": "<path d=\"M12 19v3\"/> <path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/> <rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\"/>", "repeat": "<path d=\"m17 2 4 4-4 4\"/> <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/> <path d=\"m7 22-4-4 4-4\"/> <path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/>", "microscope": "<path d=\"M6 18h8\"/> <path d=\"M3 22h18\"/> <path d=\"M14 22a7 7 0 1 0 0-14h-1\"/> <path d=\"M9 14h2\"/> <path d=\"M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z\"/> <path d=\"M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3\"/>", "search-check": "<path d=\"m8 11 2 2 4-4\"/> <circle cx=\"11\" cy=\"11\" r=\"8\"/> <path d=\"m21 21-4.3-4.3\"/>", "pen-line": "<path d=\"M13 21h8\"/> <path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "library": "<path d=\"m16 6 4 14\" /> <path d=\"M12 6v14\" /> <path d=\"M8 8v12\" /> <path d=\"M4 4v16\" />", "list-checks": "<path d=\"M13 5h8\"/> <path d=\"M13 12h8\"/> <path d=\"M13 19h8\"/> <path d=\"m3 17 2 2 4-4\"/> <path d=\"m3 7 2 2 4-4\"/>", "flame": "<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M12 6v6l4 2\"/>", "hourglass": "<path d=\"M5 22h14\"/> <path d=\"M5 2h14\"/> <path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\"/> <path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\"/>", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>", "feather": "<path d=\"M14.086 18.412A2 2 0 0112.67 19H5v-7.672a2 2 0 01.586-1.414L11.75 3.75a6 6 0 118.49 8.49z\"/> <path d=\"M16 8 2 22\"/> <path d=\"M17.488 15H9\"/>", "sprout": "<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\"/> <path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\"/> <path d=\"M5 21h14\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"/>", "award": "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/> <circle cx=\"12\" cy=\"8\" r=\"6\"/>", "gem": "<path d=\"M10.5 3 8 9l4 13 4-13-2.5-6\"/> <path d=\"M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z\"/> <path d=\"M2 9h20\"/>", "rainbow": "<path d=\"M22 17a10 10 0 0 0-20 0\"/> <path d=\"M6 17a6 6 0 0 1 12 0\"/> <path d=\"M10 17a2 2 0 0 1 4 0\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <circle cx=\"12\" cy=\"12\" r=\"6\"/> <circle cx=\"12\" cy=\"12\" r=\"2\"/>", "rocket": "<path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\"/> <path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09\"/> <path d=\"M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z\"/> <path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05\"/>", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/> <path d=\"m9 12 2 2 4-4\"/>", "mountain": "<path d=\"m8 3 4 8 5-5 5 15H2L8 3z\"/>", "trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\"/> <path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\"/> <path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\"/> <path d=\"M4 22h16\"/> <path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/> <path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\"/>", "crown": "<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\"/> <path d=\"M5 21h14\"/>", "footprints": "<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\"/> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\"/> <path d=\"M16 17h4\"/> <path d=\"M4 13h4\"/>", "milestone": "<path d=\"M12 13v8\"/> <path d=\"M12 3v3\"/> <path d=\"M18.172 6a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z\"/>", "map": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"/> <path d=\"M15 5.764v15\"/> <path d=\"M9 3.236v15\"/>", "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/> <path d=\"M22 10v6\"/> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>", "trending-up": "<path d=\"M16 7h6v6\"/> <path d=\"m22 7-8.5 8.5-5-5L2 17\"/>", "dumbbell": "<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\"/> <path d=\"m2.5 21.5 1.4-1.4\"/> <path d=\"m20.1 3.9 1.4-1.4\"/> <path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\"/> <path d=\"m9.6 14.4 4.8-4.8\"/>", "zap": "<path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\"/>"};
   const BG_COUL = { // [clair, face, bord, encre] : copie du Cahier
     or: ["#fff1c2", "#f4c95a", "#c98d14", "#6b4300"], argent: ["#f4f6f9", "#cfd5de", "#8c96a5", "#3a414d"], bronze: ["#ffe4cc", "#eeaa72", "#b86a2c", "#5c2e0c"],
     rouge: ["#ffe0da", "#f59484", "#d14b38", "#6e1b10"], orange: ["#ffe8d2", "#f9a866", "#e0702a", "#6b3005"], jaune: ["#fff6c6", "#f6d955", "#d1aa15", "#5a4600"],
@@ -112312,6 +113370,8 @@ const LABO_BADGES = (function () {
     /* atelier de fluence (Augustin, 17/12/2026 : « badge à ajouter ») : repère du niveau de la classe, lecture vérifiée (micro ou camarade) ; relectures d’un même texte */
     ["lp-fluence", "Lecteur fluide", "Atteindre en fluence le repère de son niveau (6ᵉ 120, 5ᵉ 130, 4ᵉ 140, 3ᵉ 150 mots correctement lus par minute), avec le micro ou à deux", "mic", "etoile", "ciel"],
     ["lp-relire", "Lectures répétées", "Lire le même texte de fluence trois jours différents", "repeat", "cercle", "menthe"],
+    /* atelier de réécriture (Augustin, 23/12/2026 : « Badge : oui ») */
+    ["lp-reecriture", "Maitre des réécritures", "Réussir 5 passages différents de l’atelier de réécriture à 80 % ou plus", "replace", "bouclier", "bleu"],
     /* « Mes erreurs » (Augustin, 11/12/2026 : « 3 items oui ») : 3 items de la fiche d’aide à la relecture acquis */
     ["lp-relecture", "Bon relecteur", "Acquérir 3 items de sa fiche « Mes erreurs » (réussis à deux contrôles de suite)", "search-check", "octogone", "bleu"]
   ].map(([id, lib, desc, ic, forme, coul]) => ({ id, lib, desc, ic, forme, coul, cat: "Parcours" }));
@@ -112409,7 +113469,13 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
       const k = String(h.tx); (J[k] = J[k] || new Set()).add(h.d); if (J[k].size >= 3) pose('lp-relire', d); }
     return B;
   }
-  function dates(chrono, ceintures, niv, test, P, REF, G, RL, F, PO) {
+  /* atelier de réécriture (23/12/2026) : S.reecriture.h [{ ts, d, tx, s, n }] ; même calcul dans api.php (badgesReecriture) */
+  function reecriture(E) {
+    const H = (E && Array.isArray(E.h) ? E.h : []).filter(h => h && typeof h === 'object').sort((a, b) => (+a.ts || 0) - (+b.ts || 0)), ok = new Set();
+    for (const h of H) { const d = deFr(h.d); if (!d || !+h.n || +h.s / +h.n < 0.8) continue; ok.add(String(h.tx)); if (ok.size >= 5) return { 'lp-reecriture': d }; }
+    return {};
+  }
+  function dates(chrono, ceintures, niv, test, P, REF, G, RL, F, PO, E) {
     const R = {}, pose = (id, d) => { if (!R[id] && d) R[id] = d; };
     const lots = new Set(), jours = new Set(), sem = new Set(), bas = {};
     let temps = 0, ecrites = 0;
@@ -112432,6 +113498,7 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
     if (GD.length >= 5) pose('lp-gammes', GD[4]);
     pose('lp-relecture', relecture(RL));
     const BF = fluence(F, niv); for (const id in BF) pose(id, BF[id]);
+    pose('lp-reecriture', reecriture(E)['lp-reecriture']);
     const BP = parcours(P, REF); for (const id in BP) if (!R[id] || BP[id] < R[id]) R[id] = BP[id];
     for (const b of POE) pose(b.id, deFr((PO || {})[b.id])); /* badges « Poésie » : { id: jj/mm/aaaa } donnés par le serveur */
     const C = ceintures.map(c => Object.assign({ d: deFr(c.s.date) || new Date() }, c)).sort((a, b) => a.d - b.d);
@@ -112502,7 +113569,7 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
       if (L.length >= S.length) pose('lp-fini', L[S.length - 1]); }
     return B;
   }
-  return { LAB, PAR, POE, LB, TOUS, svg, dates, parcours, relecture, fluence };
+  return { LAB, PAR, POE, LB, TOUS, svg, dates, parcours, relecture, fluence, reecriture };
 })();
 
 ;
@@ -112863,13 +113930,27 @@ const LABO_TDB = (function () {
   const domaineDe = id => (DOMAINES.find(d => d[2].test(id)) || ['autre'])[0];
   const NOMDOM = Object.fromEntries(DOMAINES.map(d => [d[0], d[1]]).concat([['autre', 'Autres lots']]));
   const STN = { solide: 'solide', consolider: 'à consolider', travailler: 'à travailler' };
-  const ECH = [['grammaire', 'Grammaire'], ['conjugaison', 'Conjugaison'], ['orthographe', 'Orthographe'], ['homophones', 'Homophones'], ['vocabulaire', 'Vocabulaire'], ['lecture', 'Lecture']];
+  const ECH = [['grammaire', 'Grammaire'], ['conjugaison', 'Conjugaison'], ['orthographe', 'Orthographe'], ['homophones', 'Homophones'], ['vocabulaire', 'Vocabulaire'], ['lecture', 'Lecture'], ['reecriture', 'Réécriture']];
   const COUL = ['blanche', 'jaune', 'orange', 'verte', 'bleue', 'marron', 'noire'];
   const COULN = { blanche: 'Blanche', jaune: 'Jaune', orange: 'Orange', verte: 'Verte', bleue: 'Bleue', marron: 'Marron', noire: 'Noire', expert: 'Expert' };
   /* ceintures de lecture (16/12/2026) : les réponses rédigées de l'élève (C[id].rd = [[« 2.3 », réponse]]) partent avec la ceinture ;
      le professeur les lit, avec la question et ce qui est attendu, avant de valider ou de supprimer le passage. */
+  /* atelier et ceintures de réécriture (23/12/2026) : consigne, points et copie corrigée mot par mot (reecriture-corr.js) */
+  function copieRee(p, t) {
+    const r = REECR.corriger(p, t), v = REECR.num;
+    return `<div class="ree-tb"><p class="small">${p.c}</p><p class="small"><b>${v(r.score)}/${r.n}</b>${NB}: ${r.bons} forme${r.bons > 1 ? 's' : ''} juste${r.bons > 1 ? 's' : ''}, ${r.erreurs.length} erreur${r.erreurs.length > 1 ? 's' : ''} de copie</p><div class="ree-rendu">${REECR.copieHTML(r, true)}</div>${REECR.legendeHTML()}</div>`;
+  }
+  function reecritures(etat) {
+    const H = ((((etat || {}).labo || {}).reecriture || {}).h || []).filter(h => h && h.tx && REECR.parId(h.tx)).slice().reverse();
+    if (!H.length) return '';
+    return `<div class="card" id="tb-ree-el"><h3>Atelier de réécriture <span class="small muted">(${H.length} passage${H.length > 1 ? 's' : ''} rendu${H.length > 1 ? 's' : ''})</span></h3><div class="ree-tb-l">${H.map(h => { const p = REECR.parId(h.tx), tete = `<span><b>${esc(p.titre)}</b> <span class="small muted">${p.niv}ᵉ · ${esc(h.d || '')}${h.m === 'b' ? ' · mode brevet' : ''}</span></span><span class="pill${+h.s >= +h.n * 0.8 ? ' ok' : ''}">${REECR.num(+h.s || 0)}/${esc(h.n)}</span>`; return h.t ? `<details><summary>${tete}</summary>${copieRee(p, String(h.t))}</details>` : `<div class="ree-tb-s">${tete}</div>`; }).join('')}</div></div>`;
+  }
   function copieLecture(id, s) {
     if (!s || !Array.isArray(s.rd) || !s.rd.length) return '';
+    if (/^reecriture-/.test(id)) { /* réécriture (23/12/2026) : la copie annotée, forme par forme */
+      const c = typeof REECR !== 'undefined' && REECR.D.c[id]; if (!c) return '';
+      return `<details class="lt-copie"><summary>Lire la copie</summary>${s.rd.map((r, i) => c.p[i] ? copieRee(c.p[i], String(r && r[1] || '')) : '').join('')}</details>`;
+    }
     const D = window.LECTURE_DONNEES && window.LECTURE_DONNEES.c[id];
     const ligne = r => {
       const lab = String(r && r[0] || ''), rep = String(r && r[1] || ''), m = /^(\d+)(?:\.(\d+))?$/.exec(lab);
@@ -112970,7 +114051,7 @@ const LABO_TDB = (function () {
     const exercices = J.filter(e => e.t === 'exercice').length, lecons = J.filter(e => e.t === 'lecon').length;
     /* badges : même catalogue et mêmes médailles que le Cahier de suivi (badges.js), avec la date d'obtention */
     const t1 = tests.length ? new Date(tests[0].ts) : (test && test.date ? deFr(test.date) : null);
-    const DBB = LABO_BADGES.dates(chrono, ceintures, ctx.niv, t1, (etat.labo || {}).parcours, typeof LABO_BILANS !== 'undefined' ? LABO_BILANS.ref() : null, x.gammes, x.relec, (etat.labo || {}).fluence, (x.poesie || {}).b);
+    const DBB = LABO_BADGES.dates(chrono, ceintures, ctx.niv, t1, (etat.labo || {}).parcours, typeof LABO_BILANS !== 'undefined' ? LABO_BILANS.ref() : null, x.gammes, x.relec, (etat.labo || {}).fluence, (x.poesie || {}).b, (etat.labo || {}).reecriture);
     const B = LABO_BADGES.TOUS.map(b => Object.assign({}, b, { ok: !!DBB[b.id], date: DBB[b.id] || null, aide: b.desc, nom: b.lib }));
     /* note proposée : même calcul que les bilans, à partir de la progression enregistrée et des bilans reçus */
     let k = null;
@@ -113377,7 +114458,7 @@ ${R3.length ? `<p class="small"><b>Notions les plus ratées cette semaine${NB}:<
 ${revisionsHTML(c, data)}
 <div class="tb-cols tb-afaire">
 <div class="card"><h3>Ceintures à valider <span class="small muted">(${AV.length})</span></h3>${AV.length ? `<p class="small muted">Réussies par l’élève, pas encore validées.</p><ul class="tb-envois tb-av">
-${AV.map(({ e, v }) => `<li><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc((ECH.find(z => z[0] === v.ech) || [, v.ech])[1])}, ${esc(v.nom)}${v.s.score != null ? ` (${esc(v.s.score)}/${esc(v.s.total)})` : ''}<br><span class="small muted">${v.s.date ? 'le ' + esc(v.s.date) : ''}</span>${copieLecture(v.id, v.s)}</span><button class="btn ghost small" type="button" data-x="valider" data-el="${esc(e.id)}" data-b="${esc(v.id)}">Valider</button> <button class="btn ghost small danger tb-suppr" type="button" data-x="refuser-ceinture" data-el="${esc(e.id)}" data-b="${esc(v.id)}" title="Effacer ce passage sans le valider : l’élève pourra repasser la ceinture">Supprimer</button></li>`).join('')}</ul>` : '<p class="small muted">Aucune pour cette classe.</p>'}</div>
+${AV.map(({ e, v }) => `<li><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc((ECH.find(z => z[0] === v.ech) || [, v.ech])[1])}, ${esc(v.nom)}${v.s.score != null ? ` (${esc(String(v.s.score).replace('.', ','))}/${esc(v.s.total)})` : ''}<br><span class="small muted">${v.s.date ? 'le ' + esc(v.s.date) : ''}</span>${copieLecture(v.id, v.s)}</span><button class="btn ghost small" type="button" data-x="valider" data-el="${esc(e.id)}" data-b="${esc(v.id)}">Valider</button> <button class="btn ghost small danger tb-suppr" type="button" data-x="refuser-ceinture" data-el="${esc(e.id)}" data-b="${esc(v.id)}" title="Effacer ce passage sans le valider : l’élève pourra repasser la ceinture">Supprimer</button></li>`).join('')}</ul>` : '<p class="small muted">Aucune pour cette classe.</p>'}</div>
 <div class="card"><h3>Gammes d’écriture à valider <span class="small muted">(${GA.length})</span></h3>${GA.length ? `<p class="small muted">Lis le texte, puis valide-le ou écris un mot à l’élève (il le lit sous sa gamme, et tu peux lui demander de la reprendre). Valider donne une plume à l’élève sur l’étape, compte pour son badge et ajoute 0,5 point à sa note Parcours (au plus +2 par période).</p><ul class="tb-gammes">
 ${GA.map(({ e, g }) => gammeHTML(e, g)).join('')}</ul>` : '<p class="small muted">Aucune pour cette classe.</p>'}${GR.length ? `<p class="small muted">${GR.length} à reprendre (${GR.map(x => esc(x.e.prenom)).join(', ')})${NB}: ${GR.length > 1 ? 'elles reviendront' : 'elle reviendra'} ici quand l’élève ${GR.length > 1 ? 'les aura renvoyées' : 'l’aura renvoyée'}.</p>` : ''}</div>
 <div class="card"><h3>Écrits des défis à lire <span class="small muted">(${DA.length})</span></h3>${DA.length ? `<p class="small muted">Pièges, copies corrigées, explications écrites, et réécritures que l’élève dit justes. L’élève s’est relu avec sa liste${NB}: lis son texte, puis marque-le comme lu, corrige-le ou écris-lui un mot. L’élève voit ton retour sous son défi. Pas de plume ni de point de bonus ici.</p><ul class="tb-gammes">
@@ -113524,7 +114605,7 @@ ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q &
     if (e.t === 'serie') return `Série «${NNB}${n(e.id)}${NNB}»${NB}: ${e.ok}/${e.n} (${Math.round(e.ok / e.n * 100)}${NNB}%)${e.sec ? ', ' + duree(e.sec) : ''}${e.mode ? ', ' + ({ clic: 'réponses cliquées', ecrit: 'réponses écrites', honneur: 'sur l’honneur' }[e.mode] || '') : ''}`;
     if (e.t === 'visite' && e.id === 'mots') return `Passage sur la page des mots nouveaux${e.n > 1 ? ` (${e.n}ᵉ de la journée)` : ''}`;
     if (e.t === 'test') return `Test de positionnement${NB}: ${Object.entries(e.doms || {}).map(([d, s]) => `${esc(NOMDOM[d] || d)} ${esc(STN[s] || s)}`).join(', ')}`;
-    if (e.t === 'ceinture') { const c = ceintureDe(e.id), ec = (ECH.find(z => z[0] === c.ech) || [, c.ech])[1]; return `Ceinture ${esc(ec)} ${esc(c.nom)} ${e.etat === 'validee' ? 'validée' : 'réussie'}${e.score != null ? ` (${e.score}/${e.total})` : ''}`; }
+    if (e.t === 'ceinture') { const c = ceintureDe(e.id), ec = (ECH.find(z => z[0] === c.ech) || [, c.ech])[1]; return `Ceinture ${esc(ec)} ${esc(c.nom)} ${e.etat === 'validee' ? 'validée' : 'réussie'}${e.score != null ? ` (${String(e.score).replace('.', ',')}/${e.total})` : ''}`; }
     /* parcours et étape précis (Augustin, 10/12/2026) : « Parcours 6ᵉ : étape « Verbe conjugué et sujet » terminée », titres pris dans LABO_BILANS_REF */
     if (e.t === 'etape') { const c = /:([cd][23]?)$/.exec(e.id || ''), pn = parcoursNom(e.id), et = `«${NNB}${etapeNomH(e.id)}${NNB}»`, sc = e.score != null && e.total ? `${e.score}/${e.total} bonne${e.score > 1 ? 's' : ''} réponse${e.score > 1 ? 's' : ''}` : '';
       return `${c ? `Approfondissement${pn ? ' · ' + esc(pn) : ''}${NB}: série ${c[1][0] === 'c' ? 'de consolidation' : 'défi'}${c[1][1] ? ' ' + c[1][1] : ''} de l’étape ${et}` : `${esc(pn || 'Parcours')}${NB}: étape ${et} ${e.done ? 'terminée' : 'commencée'}`}${sc || e.sec ? ` (${[sc, e.sec ? duree(e.sec) : ''].filter(Boolean).join(', ')})` : ''}`; }
@@ -113535,10 +114616,11 @@ ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q &
     if (e.t === 'explique') return `${/:w\d/.test(e.id || '') ? 'Gamme d’écriture' : 'J’explique'}${e.ia ? ' <span class="tb-g-etat ia">IA probable</span>' : ''}${NB}: ${e.q ? `<i>${esc(e.q)}</i> ` : ''}<span class="tb-expl">«${NNB}${esc(e.txt || '')}${NNB}»</span>`;
     if (e.t === 'recitation') { const T = `«${NNB}${esc(e.nom || '')}${NNB}»`; return e.quoi === 'demande' ? `Demande à réciter ${T} par cœur (Le passeur de poèmes)` : e.quoi === 'valider' ? `Récitation de ${T} validée par le professeur` : e.quoi === 'reprendre' ? `Récitation de ${T} à retravailler` : `Validation de la récitation de ${T} retirée`; }
     if (e.t === 'gamme') return e.ok ? 'Gamme d’écriture validée par le professeur' : 'Validation de la gamme d’écriture retirée';
-    if (e.t === 'ceinture-refus') { const c = ceintureDe(e.id), ec = (ECH.find(z => z[0] === c.ech) || [, c.ech])[1]; return `Ceinture ${esc(ec)} ${esc(c.nom)} supprimée par le professeur${e.date ? ` (passage du ${esc(e.date)}${e.score != null ? `, ${e.score}/${e.total}` : ''})` : ''}`; }
+    if (e.t === 'ceinture-refus') { const c = ceintureDe(e.id), ec = (ECH.find(z => z[0] === c.ech) || [, c.ech])[1]; return `Ceinture ${esc(ec)} ${esc(c.nom)} supprimée par le professeur${e.date ? ` (passage du ${esc(e.date)}${e.score != null ? `, ${String(e.score).replace('.', ',')}/${e.total}` : ''})` : ''}`; }
     if (e.t === 'gamme-corr') return e.ok ? 'Gamme d’écriture corrigée par le professeur (mode révision)' : 'Correction de la gamme d’écriture effacée';
     if (e.t === 'gamme-mot') return `Mot du professeur sur la gamme d’écriture${e.ok ? '' : ' (à reprendre)'}${e.txt ? `${NB}: <span class="tb-expl">«${NNB}${esc(e.txt)}${NNB}»</span>` : ''}`;
     if (e.t === 'exercice' && /^Fluence · /.test(e.id || '') && e.n != null) return `Fluence «${NNB}${esc(e.id.slice(10))}${NNB}»${NB}: ${e.ok} mots correctement lus en une minute${+e.n !== +e.ok ? ` (${e.n} lus, ${e.n - e.ok} erreur${e.n - e.ok > 1 ? 's' : ''})` : ''}`; /* atelier de fluence (16/12/2026) */
+    if (e.t === 'exercice' && /^Réécriture · /.test(e.id || '') && e.n != null) return `Réécriture «${NNB}${esc(e.id.slice(13))}${NNB}»${NB}: ${String(e.ok).replace('.', ',')}/${e.n}`; /* atelier de réécriture (23/12/2026) */
     if (e.t === 'exercice' && /^Fabrique des mots · /.test(e.id || '') && e.n != null) return `Fabrique des mots «${NNB}${esc(e.id.slice(20))}${NNB}»${NB}: ${e.ok} mot${+e.ok > 1 ? 's' : ''} sur ${e.n} réussi${+e.ok > 1 ? 's' : ''} du premier coup${e.sec ? ` (${Math.max(1, Math.round(e.sec / 60))}${NNB}min)` : ''}`; /* La fabrique des mots (17/12/2026) */
     if (e.t === 'exercice') return `Exercice «${NNB}${esc(e.id)}${NNB}»${e.ok != null ? `${NB}: ${e.ok}/${e.n}` : ''}`;
     if (e.t === 'lecon') return `Leçon «${NNB}${esc(e.id)}${NNB}»${e.done ? ' terminée' : ''}`;
@@ -113630,7 +114712,7 @@ ${ESPSEL === 'prof' ? '' : '<p class="small muted p-esp-note">Ce que l’élève
   function passeport(a, id) {
     const L = a ? a.ceintures.slice().sort((p, q) => p.ech.localeCompare(q.ech) || q.rang - p.rang) : [];
     return `<div class="page-h"><h2>Mon passeport des ceintures</h2><p>Toutes ses ceintures réussies, avec leur date et leur score.</p></div>
-${L.length ? `<div class="card passeport tw"><table><thead><tr><th>Ceinture</th><th>Échelle</th><th>Réussie le</th><th>Score</th><th>État</th></tr></thead><tbody>${L.map(b => `<tr><td><div class="belt${b.coul === 'expert' ? ' expert' : ''}" style="--bc:${COULB[b.coul] || 'var(--b-noire)'}"><i></i><span>${esc(b.nom)}</span></div></td><td>${esc((ECH.find(z => z[0] === b.ech) || [, b.ech])[1])}</td><td>${esc(b.s.date || '')}</td><td class="n">${b.s.score != null ? `${b.s.score}/${b.s.total}` : ''}</td><td>${b.s.etat === 'validee' ? `<span class="pill ok">Validée le ${esc(b.s.valide || '')}</span>` : `<span class="pill warn">À faire valider</span>${copieLecture(b.id, b.s)} <button class="btn ghost small" type="button" data-x="valider" data-el="${esc(id)}" data-b="${esc(b.id)}">Valider</button> <button class="btn ghost small danger tb-suppr" type="button" data-x="refuser-ceinture" data-el="${esc(id)}" data-b="${esc(b.id)}" title="Effacer ce passage sans le valider : l’élève pourra repasser la ceinture">Supprimer</button>`}</td></tr>`).join('')}</tbody></table></div>` : '<p class="card small muted">Pas encore de ceinture.</p>'}`;
+${L.length ? `<div class="card passeport tw"><table><thead><tr><th>Ceinture</th><th>Échelle</th><th>Réussie le</th><th>Score</th><th>État</th></tr></thead><tbody>${L.map(b => `<tr><td><div class="belt${b.coul === 'expert' ? ' expert' : ''}" style="--bc:${COULB[b.coul] || 'var(--b-noire)'}"><i></i><span>${esc(b.nom)}</span></div></td><td>${esc((ECH.find(z => z[0] === b.ech) || [, b.ech])[1])}</td><td>${esc(b.s.date || '')}</td><td class="n">${b.s.score != null ? `${String(b.s.score).replace('.', ',')}/${b.s.total}` : ''}</td><td>${b.s.etat === 'validee' ? `<span class="pill ok">Validée le ${esc(b.s.valide || '')}</span>` : `<span class="pill warn">À faire valider</span>${copieLecture(b.id, b.s)} <button class="btn ghost small" type="button" data-x="valider" data-el="${esc(id)}" data-b="${esc(b.id)}">Valider</button> <button class="btn ghost small danger tb-suppr" type="button" data-x="refuser-ceinture" data-el="${esc(id)}" data-b="${esc(b.id)}" title="Effacer ce passage sans le valider : l’élève pourra repasser la ceinture">Supprimer</button>`}</td></tr>`).join('')}</tbody></table></div>` : '<p class="card small muted">Pas encore de ceinture.</p>'}`;
   }
   /* « Mes badges » et « Mon comportement » : lus sur le serveur (badges du Cahier, comportement envoyé par le Cahier) */
   async function espaceDistant(ctx, c, e, quoi) {
@@ -113667,7 +114749,8 @@ ${notesC}
 ${typeof LABO_MB !== 'undefined' ? LABO_MB.fiche(a, (a.x || {}).etat, 'parties') : ''}
 ${typeof LABO_MB !== 'undefined' ? LABO_MB.fiche(a, (a.x || {}).etat, 'graphiques') : ''}
 ${typeof LABO_MB !== 'undefined' && LABO_MB.mots ? LABO_MB.mots((a.x || {}).etat || {}, true) : ''}
-<div class="card"><h3>Ceintures</h3>${a.ceintures.length ? `<div class="tw"><table><thead><tr><th>Échelle</th><th>Ceinture</th><th>Réussie le</th><th>Score</th><th>État</th></tr></thead><tbody>${a.ceintures.slice().sort((p, q) => p.ech.localeCompare(q.ech) || q.rang - p.rang).map(b => `<tr><td>${esc((ECH.find(z => z[0] === b.ech) || [, b.ech])[1])}</td><td>${esc(b.nom)}</td><td>${esc(b.s.date || '')}</td><td class="n">${b.s.score != null ? `${b.s.score}/${b.s.total}` : ''}</td><td>${b.s.etat === 'validee' ? 'validée' + (b.s.valide ? ' le ' + esc(b.s.valide) : '') : `<b>à valider</b>${copieLecture(b.id, b.s)} <button class="btn ghost small" type="button" data-x="valider" data-el="${esc(id)}" data-b="${esc(b.id)}">Valider</button> <button class="btn ghost small danger tb-suppr" type="button" data-x="refuser-ceinture" data-el="${esc(id)}" data-b="${esc(b.id)}" title="Effacer ce passage sans le valider : l’élève pourra repasser la ceinture">Supprimer</button>`}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">Pas encore de ceinture.</p>'}</div>
+${reecritures((a.x || {}).etat)}
+<div class="card"><h3>Ceintures</h3>${a.ceintures.length ? `<div class="tw"><table><thead><tr><th>Échelle</th><th>Ceinture</th><th>Réussie le</th><th>Score</th><th>État</th></tr></thead><tbody>${a.ceintures.slice().sort((p, q) => p.ech.localeCompare(q.ech) || q.rang - p.rang).map(b => `<tr><td>${esc((ECH.find(z => z[0] === b.ech) || [, b.ech])[1])}</td><td>${esc(b.nom)}</td><td>${esc(b.s.date || '')}</td><td class="n">${b.s.score != null ? `${String(b.s.score).replace('.', ',')}/${b.s.total}` : ''}</td><td>${b.s.etat === 'validee' ? 'validée' + (b.s.valide ? ' le ' + esc(b.s.valide) : '') : `<b>à valider</b>${copieLecture(b.id, b.s)} <button class="btn ghost small" type="button" data-x="valider" data-el="${esc(id)}" data-b="${esc(b.id)}">Valider</button> <button class="btn ghost small danger tb-suppr" type="button" data-x="refuser-ceinture" data-el="${esc(id)}" data-b="${esc(b.id)}" title="Effacer ce passage sans le valider : l’élève pourra repasser la ceinture">Supprimer</button>`}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">Pas encore de ceinture.</p>'}</div>
 <div class="card tw"><h3>Lots de flashcards travaillés</h3>${lots.length ? `<table><thead><tr><th>Lot</th><th>Domaine</th><th>Séries</th><th>Première</th><th>Dernière</th><th>Meilleure</th><th>Temps</th><th>Le</th></tr></thead><tbody>${lots.map(l => `<tr${l.valides ? '' : ' class="tb-exclu"'}><td>${l.suspects ? `<span class="tb-vchip g2" title="${l.suspects} série(s) trop rapide(s), non comptée(s)">${ico('zap', 13)}</span> ` : ''}${esc(l.nom)}</td><td>${esc(NOMDOM[l.dom] || '')}</td><td class="n">${l.valides}${l.suspects ? ` <span class="p-exclu">+${l.suspects}</span>` : ''}</td><td class="n">${l.premier == null ? '–' : l.premier + NNB + '%'}</td><td>${barre(l.dernier, 60)}</td><td class="n">${l.valides ? l.best + NNB + '%' : '–'}</td><td class="n">${l.temps ? duree(l.temps) : '–'}</td><td>${esc(l.date)}</td></tr>`).join('')}</tbody></table>` : '<p class="small muted">Aucun lot terminé.</p>'}</div>
 ${code}
 <div class="card"><h3>Historique</h3><p class="small muted">Tout ce qui a été enregistré, du plus récent au plus ancien (${a.J.length} ligne${a.J.length > 1 ? 's' : ''}).</p>
@@ -113869,7 +114952,7 @@ const LABO_MB = (function () {
   const nb = s => String(s == null ? '' : s).replace(/ ([:;!?])/g, NB + '$1');
   const PARTS = [['parcours', 'Parcours'], ['approfondissement', 'Approfondissement'], ['entrainements', 'Entrainements'], ['ceintures', 'Ceintures']];
   const NOMPART = Object.fromEntries(PARTS);
-  const ECH = { grammaire: 'grammaire', conjugaison: 'conjugaison', orthographe: 'orthographe', homophones: 'homophones', vocabulaire: 'vocabulaire', lecture: 'lecture' };
+  const ECH = { grammaire: 'grammaire', conjugaison: 'conjugaison', orthographe: 'orthographe', homophones: 'homophones', vocabulaire: 'vocabulaire', lecture: 'lecture', reecriture: 'réécriture' };
   const COUL = ['blanche', 'jaune', 'orange', 'verte', 'bleue', 'marron', 'noire'];
   function ceinture(id) {
     let m = /^(\w+)-([3456])-(\w+)$/.exec(id);
@@ -113939,22 +115022,22 @@ ${tuiles}${aRevoir}${tab ? `<p class="small mb-mots-l"><b>${Rv.length > L.length
     }
     /* ateliers avec un score (La fabrique des mots 17/12/2026, Lire et comprendre et Les gestes du grammairien 22/12/2026) : chaque séance terminée (journal),
        sinon la dernière gardée dans l'état ; partie Approfondissement */
-    const FABS = [['Fabrique des mots · ', 'Fabrique des mots'], ['Lecture · ', 'Atelier de lecture'], ['Gestes du grammairien · ', 'Gestes du grammairien']], fab = id => FABS.find(f => String(id || '').indexOf(f[0]) === 0), vuF = new Set();
+    const FABS = [['Fabrique des mots · ', 'Fabrique des mots'], ['Lecture · ', 'Atelier de lecture'], ['Réécriture · ', 'Atelier de réécriture'], ['Gestes du grammairien · ', 'Gestes du grammairien']], fab = id => FABS.find(f => String(id || '').indexOf(f[0]) === 0), vuF = new Set();
     for (const e of a.J) {
       const f = e.t === 'exercice' && fab(e.id); if (!f || !+e.n || !e.ts) continue;
       const sig = e.id + '|' + e.date + '|' + e.ok + '/' + e.n + '|' + e.sec; if (vuF.has(sig)) continue; vuF.add(sig); vuF.add(e.id);
-      L.push({ p: 'approfondissement', pct: Math.round(+e.ok / +e.n * 100), d: new Date(e.ts), cle: e.id, lib: f[1] + ' «' + NB + e.id.slice(f[0].length) + NB + '»', sc: `${e.ok}/${e.n}` });
+      L.push({ p: 'approfondissement', pct: Math.round(+e.ok / +e.n * 100), d: new Date(e.ts), cle: e.id, lib: f[1] + ' «' + NB + e.id.slice(f[0].length) + NB + '»', sc: `${String(e.ok).replace('.', ',')}/${e.n}` });
     }
     for (const [k, x] of Object.entries(obj(obj(etat.labo).exercices))) {
       const f = fab(k); if (!f || vuF.has(k) || !x || !+x.n) continue; const d = deFr(x.date); if (!d) continue;
-      L.push({ p: 'approfondissement', pct: Math.round(+x.ok / +x.n * 100), d, cle: k, lib: f[1] + ' «' + NB + k.slice(f[0].length) + NB + '»', sc: `${x.ok}/${x.n}` });
+      L.push({ p: 'approfondissement', pct: Math.round(+x.ok / +x.n * 100), d, cle: k, lib: f[1] + ' «' + NB + k.slice(f[0].length) + NB + '»', sc: `${String(x.ok).replace('.', ',')}/${x.n}` });
     }
     for (const s of a.valides) L.push({ p: 'entrainements', pct: s.pct, d: s.d, lib: 'Lot «' + NB + s.nom + NB + '»', sc: `${s.ok}/${s.n}` });
     for (const [id, s] of Object.entries(obj(obj(etat.labo).ceintures))) {
       if (!s) continue; const c = ceinture(id);
       const H = Array.isArray(s.hist) ? s.hist : [];
-      for (const h of H) { const d = deFr(h.d); if (d && h.n) L.push({ p: 'ceintures', pct: Math.round(+h.sc / +h.n * 100), d, lib: c.long + (h.r ? ' (réussie)' : ''), sc: `${h.sc}/${h.n}`, id }); }
-      if (!H.length && s.score != null && s.total && deFr(s.date)) L.push({ p: 'ceintures', pct: Math.round(+s.score / +s.total * 100), d: deFr(s.date), lib: c.long + ' (réussie)', sc: `${s.score}/${s.total}`, id });
+      for (const h of H) { const d = deFr(h.d); if (d && h.n) L.push({ p: 'ceintures', pct: Math.round(+h.sc / +h.n * 100), d, lib: c.long + (h.r ? ' (réussie)' : ''), sc: `${String(h.sc).replace('.', ',')}/${h.n}`, id }); }
+      if (!H.length && s.score != null && s.total && deFr(s.date)) L.push({ p: 'ceintures', pct: Math.round(+s.score / +s.total * 100), d: deFr(s.date), lib: c.long + ' (réussie)', sc: `${String(s.score).replace('.', ',')}/${s.total}`, id });
     }
     return L.sort((x, y) => x.d - y.d);
   }
@@ -114150,7 +115233,7 @@ ${legende(true)}<div class="mb-c" data-c="tout">${courbe(EX, true)}</div>${PARTS
       `<tr><td>${l.id === 'mots-nouveaux' ? `<a href="/mots/">${esc(l.nom)}</a>` : ctx.lienLot ? `<a href="${esc(ctx.lienLot(l.id))}">${esc(l.nom)}</a>` : esc(l.nom)}</td><td class="n">${l.valides}</td><td class="n">${l.premier}${NNB}%</td><td class="n">${l.dernier}${NNB}%</td><td class="n"><b>${l.best}${NNB}%</b></td><td>${esc(l.date || '')}</td></tr>`).join('')}</tbody></table></div>`
       : `<p class="small muted">Aucune série de flashcards pour l’instant. Les lots conseillés sont en haut des <a href="#entrainements">Entrainements</a>.</p>`;
     const CL = Object.entries(C).filter(([id, s]) => s && !id.startsWith('__') && (s.etat || (s.hist && s.hist.length) || s.essais)).map(([id, s]) => Object.assign({ id, s }, ceinture(id))).sort((p, q) => p.ech.localeCompare(q.ech) || q.rang - p.rang);
-    const detC = CL.length ? `<div class="tw"><table class="bl-tab"><thead><tr><th>Ceinture</th><th>Essais</th><th>Meilleur score</th><th>État</th></tr></thead><tbody>${CL.map(c => { const H = Array.isArray(c.s.hist) ? c.s.hist : [], best = H.reduce((m, h) => h.n && h.sc / h.n > m.v ? { v: h.sc / h.n, t: `${h.sc}/${h.n}` } : m, { v: -1, t: c.s.score != null ? `${c.s.score}/${c.s.total}` : '–' });
+    const detC = CL.length ? `<div class="tw"><table class="bl-tab"><thead><tr><th>Ceinture</th><th>Essais</th><th>Meilleur score</th><th>État</th></tr></thead><tbody>${CL.map(c => { const H = Array.isArray(c.s.hist) ? c.s.hist : [], best = H.reduce((m, h) => h.n && h.sc / h.n > m.v ? { v: h.sc / h.n, t: `${h.sc}/${h.n}` } : m, { v: -1, t: c.s.score != null ? `${String(c.s.score).replace('.', ',')}/${c.s.total}` : '–' });
       return `<tr><td><a href="#ceinture-${esc(c.id)}">${esc(c.long.replace(/^Ceinture /, ''))}</a></td><td class="n">${H.length || c.s.essais || 1}</td><td class="n">${esc(best.t)}</td><td>${c.s.etat === 'validee' ? 'validée par M.' + NB + 'Lesage' : c.s.etat === 'reussie' ? `réussie le ${esc(c.s.date || '')}, <b>à faire valider</b>` : 'pas encore réussie'}</td></tr>`; }).join('')}</tbody></table></div>`
       : `<p class="small muted">Aucun essai pour l’instant. Choisis ta première ceinture dans <a href="#ceintures">Ceintures</a>.</p>`;
     /* ateliers et diagnostics : chacun son onglet (Augustin, 22/12/2026) */
@@ -114885,7 +115968,7 @@ const LABO_NOTES = (function () {
   const PARTIES = [['parcours', 'Parcours'], ['approfondissement', 'Approfondissement'], ['entrainements', 'Entrainements'], ['ceintures', 'Ceintures']];
   const NOMP = Object.assign({ diagnostics: 'Diagnostics' }, Object.fromEntries(PARTIES));
   const UNITE = { parcours: ['étape', 'étapes'], approfondissement: ['série', 'séries'], entrainements: ['lot', 'lots'], ceintures: ['test', 'tests'] };
-  const ECH = { grammaire: 'Grammaire', conjugaison: 'Conjugaison', orthographe: 'Orthographe', homophones: 'Homophones', vocabulaire: 'Vocabulaire', lecture: 'Lecture' };
+  const ECH = { grammaire: 'Grammaire', conjugaison: 'Conjugaison', orthographe: 'Orthographe', homophones: 'Homophones', vocabulaire: 'Vocabulaire', lecture: 'Lecture', reecriture: 'Réécriture' };
   const COUL = ['blanche', 'jaune', 'orange', 'verte', 'bleue', 'marron', 'noire'];
   const COULN = { blanche: 'blanche', jaune: 'jaune', orange: 'orange', verte: 'verte', bleue: 'bleue', marron: 'marron', noire: 'noire' };
 
@@ -114919,8 +116002,9 @@ const LABO_NOTES = (function () {
   const noteSeance = x => +x.total ? Math.min(20, Math.round((+x.score + (+x.aide || 0) / 2) / +x.total * 20 * 2) / 2) : null;
   const noteCeinture = (sc, n) => +n ? Math.round(+sc / +n * 20 * 2) / 2 : null;
   /* ateliers (Augustin, 22/12/2026 : ils s'ajoutent aux notes) : dernier résultat gardé dans labo.exercices. La fabrique des mots, Lire et comprendre et
-     Les gestes du grammairien ont un score, donc une note sur 20 qui compte dans l'Approfondissement ; fluence et calligraphie sont montrées sans note. */
+     Les gestes du grammairien, et depuis le 23/12/2026 l'atelier de réécriture, ont un score, donc une note sur 20 qui compte dans l'Approfondissement ; fluence et calligraphie sont montrées sans note. */
   const ATELIERS = [['Fabrique des mots · ', 'La fabrique des mots', '#fabrique', 1], ['Lecture · ', 'Lire et comprendre', '#lecture', 1], ['Gestes du grammairien · ', 'Les gestes du grammairien', '#approfondissement', 1],
+    ['Réécriture · ', 'Atelier de réécriture', '#reecriture', 1], /* 23/12/2026 : points / formes à modifier */
     ['Fluence · ', 'Atelier de fluence', '#fluence', 0], ['Atelier de calligraphie', 'Atelier de calligraphie', '#atelier-ecriture', 0]];
   function ateliers(labo) {
     const L = [];
@@ -114928,7 +116012,7 @@ const LABO_NOTES = (function () {
       const A = ATELIERS.find(a => k.indexOf(a[0]) === 0); if (!A || !x || !+x.n || !x.date) continue;
       const nom = k.slice(A[0].length), flu = A[2] === '#fluence', cal = A[2] === '#atelier-ecriture';
       L.push({ k, type: A[1], nom, href: A[2], date: x.date, ok: +x.ok || 0, n: +x.n, sec: x.sec != null && !flu ? +x.sec : null, note: A[3] ? noteCeinture(x.ok, x.n) : null,
-        res: flu ? `${+x.ok || 0} mots justes en une minute` : cal ? `${+x.ok || 0}/${+x.n} bases faites` : `${+x.ok || 0}/${+x.n}` });
+        res: flu ? `${+x.ok || 0} mots justes en une minute` : cal ? `${+x.ok || 0}/${+x.n} bases faites` : `${String(+x.ok || 0).replace('.', ',')}/${+x.n}` });
     }
     return L.sort((a, b) => jour(b.date) - jour(a.date));
   }
@@ -114980,7 +116064,7 @@ const LABO_NOTES = (function () {
         const note = noteCeinture(h.sc, h.n); if (note == null || !dans(P, h.date)) continue;
         const compte = !h.ok || !o.validees || s.etat === 'validee';
         if (compte) tests.push(note);
-        items.push({ p: 'ceintures', date: h.date, quoi: `${ECH[c.ech] ? ECH[c.ech] + ' · ' : ''}${esc(c.nom)}`, res: `${+h.sc}/${+h.n} · ${h.ok ? 'réussie' : 'ratée'}${compte ? '' : ' · en attente de validation, pas encore comptée'}`, note: compte ? virg(note) : '', rate: !h.ok, exclu: !compte });
+        items.push({ p: 'ceintures', date: h.date, quoi: `${ECH[c.ech] ? ECH[c.ech] + ' · ' : ''}${esc(c.nom)}`, res: `${String(+h.sc).replace('.', ',')}/${+h.n} · ${h.ok ? 'réussie' : 'ratée'}${compte ? '' : ' · en attente de validation, pas encore comptée'}`, note: compte ? virg(note) : '', rate: !h.ok, exclu: !compte });
       }
     }
     /* Diagnostics d'entrée et examens de fin de parcours (Augustin, 23/12/2026 : « même s'ils ne comptent pas dans la note, c'est bien de les voir ici ») :
@@ -115216,6 +116300,7 @@ ${n > 1 ? `<p class="small">et ${n - 1}${NB}autre${n - 1 > 1 ? 's' : ''}, dans �
       if (m.labo.calli) S.calli = m.labo.calli; /* atelier de calligraphie (05/12/2026) */
       if (m.labo.exercices) S.exercices = m.labo.exercices;
       if (m.labo.revisions) S.revisions = m.labo.revisions; /* « Les révisions de la semaine » (16/12/2026) */
+      if (m.labo.reecriture) S.reecriture = m.labo.reecriture; /* atelier de réécriture (23/12/2026) */
       if (m.labo.fluence) S.fluence = m.labo.fluence; /* atelier de fluence (16/12/2026) */
       if (m.labo.mots) S.mots = m.labo.mots; /* page « Les mots nouveaux » (10/12/2026) : lue par Mes bilans */
       ecrire(KL, S);
