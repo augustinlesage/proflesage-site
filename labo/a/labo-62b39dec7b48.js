@@ -66987,6 +66987,86 @@ Object.assign(window.CARTES_FC, {
     "eûmes couru"
    ],
    "Avec un <b>imparfait</b> dans la phrase (état, explication), on emploie le <b>plus-que-parfait</b> ; avec <i>quand, dès que</i> et un <b>passé simple</b>, le passé antérieur."
+  ],
+  [
+   "Quand tu <b>……</b> <span class=\"vb-inf\">(lire · futur antérieur)</span> ce livre, prête-le-moi.",
+   "auras lu",
+   [
+    "auras lu",
+    "liras",
+    "avais lu"
+   ],
+   "Un <b>temps composé</b> = auxiliaire <i>être</i> ou <i>avoir</i> conjugué + participe passé. L’auxiliaire est au futur pour le <b>futur antérieur</b> (<i>aura fini</i>), au passé simple pour le <b>passé antérieur</b> (<i>eut fini</i>), à l’imparfait pour le <b>plus-que-parfait</b> (<i>avait fini</i>), au conditionnel pour le <b>conditionnel passé</b> (<i>aurait fini</i>)."
+  ],
+  [
+   "Dès que nous <b>……</b> <span class=\"vb-inf\">(arriver · futur antérieur)</span>, nous t’appellerons.",
+   "serons arrivés",
+   [
+    "serons arrivés",
+    "aurons arrivé",
+    "arriverons"
+   ],
+   "Un <b>temps composé</b> = auxiliaire <i>être</i> ou <i>avoir</i> conjugué + participe passé. L’auxiliaire est au futur pour le <b>futur antérieur</b> (<i>aura fini</i>), au passé simple pour le <b>passé antérieur</b> (<i>eut fini</i>), à l’imparfait pour le <b>plus-que-parfait</b> (<i>avait fini</i>), au conditionnel pour le <b>conditionnel passé</b> (<i>aurait fini</i>)."
+  ],
+  [
+   "Lorsqu’il <b>……</b> <span class=\"vb-inf\">(terminer · passé antérieur)</span> sa lettre, il la cacheta.",
+   "eut terminé",
+   [
+    "eut terminé",
+    "eût terminé",
+    "avait terminé"
+   ],
+   "Un <b>temps composé</b> = auxiliaire <i>être</i> ou <i>avoir</i> conjugué + participe passé. L’auxiliaire est au futur pour le <b>futur antérieur</b> (<i>aura fini</i>), au passé simple pour le <b>passé antérieur</b> (<i>eut fini</i>), à l’imparfait pour le <b>plus-que-parfait</b> (<i>avait fini</i>), au conditionnel pour le <b>conditionnel passé</b> (<i>aurait fini</i>)."
+  ],
+  [
+   "Après qu’elles <b>……</b> <span class=\"vb-inf\">(partir · passé antérieur)</span>, le silence revint.",
+   "furent parties",
+   [
+    "furent parties",
+    "eurent parti",
+    "furent partis"
+   ],
+   "Un <b>temps composé</b> = auxiliaire <i>être</i> ou <i>avoir</i> conjugué + participe passé. L’auxiliaire est au futur pour le <b>futur antérieur</b> (<i>aura fini</i>), au passé simple pour le <b>passé antérieur</b> (<i>eut fini</i>), à l’imparfait pour le <b>plus-que-parfait</b> (<i>avait fini</i>), au conditionnel pour le <b>conditionnel passé</b> (<i>aurait fini</i>)."
+  ],
+  [
+   "Hier, Paul était content : il <b>……</b> <span class=\"vb-inf\">(réussir · plus-que-parfait)</span> son examen.",
+   "avait réussi",
+   [
+    "avait réussi",
+    "eut réussi",
+    "aura réussi"
+   ],
+   "Un <b>temps composé</b> = auxiliaire <i>être</i> ou <i>avoir</i> conjugué + participe passé. L’auxiliaire est au futur pour le <b>futur antérieur</b> (<i>aura fini</i>), au passé simple pour le <b>passé antérieur</b> (<i>eut fini</i>), à l’imparfait pour le <b>plus-que-parfait</b> (<i>avait fini</i>), au conditionnel pour le <b>conditionnel passé</b> (<i>aurait fini</i>)."
+  ],
+  [
+   "Si tu m’avais écouté, tu <b>……</b> <span class=\"vb-inf\">(gagner · conditionnel passé)</span>.",
+   "aurais gagné",
+   [
+    "aurais gagné",
+    "aurai gagné",
+    "avais gagné"
+   ],
+   "Un <b>temps composé</b> = auxiliaire <i>être</i> ou <i>avoir</i> conjugué + participe passé. L’auxiliaire est au futur pour le <b>futur antérieur</b> (<i>aura fini</i>), au passé simple pour le <b>passé antérieur</b> (<i>eut fini</i>), à l’imparfait pour le <b>plus-que-parfait</b> (<i>avait fini</i>), au conditionnel pour le <b>conditionnel passé</b> (<i>aurait fini</i>)."
+  ],
+  [
+   "Quand elle <b>……</b> <span class=\"vb-inf\">(finir · futur antérieur)</span>, elle sortira.",
+   "aura fini",
+   [
+    "aura fini",
+    "finira",
+    "aurait fini"
+   ],
+   "Un <b>temps composé</b> = auxiliaire <i>être</i> ou <i>avoir</i> conjugué + participe passé. L’auxiliaire est au futur pour le <b>futur antérieur</b> (<i>aura fini</i>), au passé simple pour le <b>passé antérieur</b> (<i>eut fini</i>), à l’imparfait pour le <b>plus-que-parfait</b> (<i>avait fini</i>), au conditionnel pour le <b>conditionnel passé</b> (<i>aurait fini</i>)."
+  ],
+  [
+   "À peine <b>……</b> <span class=\"vb-inf\">(sortir · passé antérieur)</span> qu’il se mit à pleuvoir.",
+   "fut-il sorti",
+   [
+    "fut-il sorti",
+    "eut-il sorti",
+    "était-il sorti"
+   ],
+   "Un <b>temps composé</b> = auxiliaire <i>être</i> ou <i>avoir</i> conjugué + participe passé. L’auxiliaire est au futur pour le <b>futur antérieur</b> (<i>aura fini</i>), au passé simple pour le <b>passé antérieur</b> (<i>eut fini</i>), à l’imparfait pour le <b>plus-que-parfait</b> (<i>avait fini</i>), au conditionnel pour le <b>conditionnel passé</b> (<i>aurait fini</i>)."
   ]
  ],
  "ceint:conjugaison-4-orange": [
@@ -67765,6 +67845,126 @@ Object.assign(window.CARTES_FC, {
     "passé simple"
    ],
    "Imparfait : <b><i>-ait, -aient</i></b> ; passé simple : <b><i>-a, -èrent, -it, -irent</i></b>."
+  ],
+  [
+   "La princesse <b>……</b> <span class=\"vb-inf\">(ouvrir · passé simple)</span> la fenêtre.",
+   "ouvrit",
+   [
+    "ouvrit",
+    "ouvra",
+    "ouvrât"
+   ],
+   "Au passé simple, les verbes en <i>-er</i> se terminent par <b><i>-a, -èrent</i></b> (avec <i>-ea</i> pour <i>manger</i>) ; les autres par <b><i>-it, -irent</i></b>, <b><i>-ut, -urent</i></b> ou <b><i>-int, -inrent</i></b> (<i>venir</i>)."
+  ],
+  [
+   "Les soldats <b>……</b> <span class=\"vb-inf\">(partir · passé simple)</span> à l’aube.",
+   "partirent",
+   [
+    "partirent",
+    "partèrent",
+    "partâmes"
+   ],
+   "Au passé simple, les verbes en <i>-er</i> se terminent par <b><i>-a, -èrent</i></b> (avec <i>-ea</i> pour <i>manger</i>) ; les autres par <b><i>-it, -irent</i></b>, <b><i>-ut, -urent</i></b> ou <b><i>-int, -inrent</i></b> (<i>venir</i>)."
+  ],
+  [
+   "Le loup <b>……</b> <span class=\"vb-inf\">(voir · passé simple)</span> le petit chaperon.",
+   "vit",
+   [
+    "vit",
+    "voya",
+    "voyut"
+   ],
+   "Au passé simple, les verbes en <i>-er</i> se terminent par <b><i>-a, -èrent</i></b> (avec <i>-ea</i> pour <i>manger</i>) ; les autres par <b><i>-it, -irent</i></b>, <b><i>-ut, -urent</i></b> ou <b><i>-int, -inrent</i></b> (<i>venir</i>)."
+  ],
+  [
+   "Les villageois <b>……</b> <span class=\"vb-inf\">(faire · passé simple)</span> une fête.",
+   "firent",
+   [
+    "firent",
+    "faisirent",
+    "fèrent"
+   ],
+   "Au passé simple, les verbes en <i>-er</i> se terminent par <b><i>-a, -èrent</i></b> (avec <i>-ea</i> pour <i>manger</i>) ; les autres par <b><i>-it, -irent</i></b>, <b><i>-ut, -urent</i></b> ou <b><i>-int, -inrent</i></b> (<i>venir</i>)."
+  ],
+  [
+   "Le roi <b>……</b> <span class=\"vb-inf\">(venir · passé simple)</span> en personne.",
+   "vint",
+   [
+    "vint",
+    "venit",
+    "vena"
+   ],
+   "Au passé simple, les verbes en <i>-er</i> se terminent par <b><i>-a, -èrent</i></b> (avec <i>-ea</i> pour <i>manger</i>) ; les autres par <b><i>-it, -irent</i></b>, <b><i>-ut, -urent</i></b> ou <b><i>-int, -inrent</i></b> (<i>venir</i>)."
+  ],
+  [
+   "Les enfants <b>……</b> <span class=\"vb-inf\">(lancer · passé simple)</span> des cailloux.",
+   "lancèrent",
+   [
+    "lancèrent",
+    "lancirent",
+    "lançèrent"
+   ],
+   "Au passé simple, les verbes en <i>-er</i> se terminent par <b><i>-a, -èrent</i></b> (avec <i>-ea</i> pour <i>manger</i>) ; les autres par <b><i>-it, -irent</i></b>, <b><i>-ut, -urent</i></b> ou <b><i>-int, -inrent</i></b> (<i>venir</i>)."
+  ],
+  [
+   "La sorcière <b>……</b> <span class=\"vb-inf\">(dire · passé simple)</span> une formule.",
+   "dit",
+   [
+    "dit",
+    "disa",
+    "dut"
+   ],
+   "Au passé simple, les verbes en <i>-er</i> se terminent par <b><i>-a, -èrent</i></b> (avec <i>-ea</i> pour <i>manger</i>) ; les autres par <b><i>-it, -irent</i></b>, <b><i>-ut, -urent</i></b> ou <b><i>-int, -inrent</i></b> (<i>venir</i>)."
+  ],
+  [
+   "Les chevaliers <b>……</b> <span class=\"vb-inf\">(être · passé simple)</span> vainqueurs.",
+   "furent",
+   [
+    "furent",
+    "étèrent",
+    "étaient"
+   ],
+   "Au passé simple, les verbes en <i>-er</i> se terminent par <b><i>-a, -èrent</i></b> (avec <i>-ea</i> pour <i>manger</i>) ; les autres par <b><i>-it, -irent</i></b>, <b><i>-ut, -urent</i></b> ou <b><i>-int, -inrent</i></b> (<i>venir</i>)."
+  ],
+  [
+   "Le marchand <b>……</b> <span class=\"vb-inf\">(avoir · passé simple)</span> peur.",
+   "eut",
+   [
+    "eut",
+    "ava",
+    "eût"
+   ],
+   "Au passé simple, les verbes en <i>-er</i> se terminent par <b><i>-a, -èrent</i></b> (avec <i>-ea</i> pour <i>manger</i>) ; les autres par <b><i>-it, -irent</i></b>, <b><i>-ut, -urent</i></b> ou <b><i>-int, -inrent</i></b> (<i>venir</i>)."
+  ],
+  [
+   "Les marins <b>……</b> <span class=\"vb-inf\">(apercevoir · passé simple)</span> une ile.",
+   "aperçurent",
+   [
+    "aperçurent",
+    "apercevèrent",
+    "aperçirent"
+   ],
+   "Au passé simple, les verbes en <i>-er</i> se terminent par <b><i>-a, -èrent</i></b> (avec <i>-ea</i> pour <i>manger</i>) ; les autres par <b><i>-it, -irent</i></b>, <b><i>-ut, -urent</i></b> ou <b><i>-int, -inrent</i></b> (<i>venir</i>)."
+  ],
+  [
+   "La reine <b>……</b> <span class=\"vb-inf\">(manger · passé simple)</span> une pomme.",
+   "mangea",
+   [
+    "mangea",
+    "manga",
+    "mangeat"
+   ],
+   "Au passé simple, les verbes en <i>-er</i> se terminent par <b><i>-a, -èrent</i></b> (avec <i>-ea</i> pour <i>manger</i>) ; les autres par <b><i>-it, -irent</i></b>, <b><i>-ut, -urent</i></b> ou <b><i>-int, -inrent</i></b> (<i>venir</i>)."
+  ],
+  [
+   "Les loups <b>……</b> <span class=\"vb-inf\">(courir · passé simple)</span> dans la neige.",
+   "coururent",
+   [
+    "coururent",
+    "courirent",
+    "courèrent"
+   ],
+   "Au passé simple, les verbes en <i>-er</i> se terminent par <b><i>-a, -èrent</i></b> (avec <i>-ea</i> pour <i>manger</i>) ; les autres par <b><i>-it, -irent</i></b>, <b><i>-ut, -urent</i></b> ou <b><i>-int, -inrent</i></b> (<i>venir</i>)."
   ]
  ],
  "ceint:conjugaison-5-bleue": [
@@ -72535,6 +72735,146 @@ Object.assign(window.CARTES_FC, {
     "sujet de la principale"
    ],
    "Le pronom relatif a une <b>fonction dans la relative</b> ; la relative entière est <b>complément de l’antécédent</b>."
+  ],
+  [
+   "Quelle est la fonction du mot souligné ?<br>Une <u>douce</u> musique s’élève.",
+   "Épithète",
+   [
+    "Épithète",
+    "Attribut du sujet",
+    "Attribut du COD"
+   ],
+   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
+  ],
+  [
+   "Quelle est la fonction du mot souligné ?<br>Cette musique est <u>douce</u>.",
+   "Attribut du sujet",
+   [
+    "Épithète",
+    "Attribut du sujet",
+    "Attribut du COD"
+   ],
+   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
+  ],
+  [
+   "Quelle est la fonction du mot souligné ?<br>Je trouve cette musique <u>douce</u>.",
+   "Attribut du COD",
+   [
+    "Épithète",
+    "Attribut du sujet",
+    "Attribut du COD"
+   ],
+   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
+  ],
+  [
+   "Quelle est la fonction du mot souligné ?<br>Il a un chien <u>noir</u>.",
+   "Épithète",
+   [
+    "Épithète",
+    "Attribut du sujet",
+    "Attribut du COD"
+   ],
+   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
+  ],
+  [
+   "Quelle est la fonction du mot souligné ?<br>Son chien semble <u>malade</u>.",
+   "Attribut du sujet",
+   [
+    "Épithète",
+    "Attribut du sujet",
+    "Attribut du COD"
+   ],
+   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
+  ],
+  [
+   "Quelle est la fonction du mot souligné ?<br>On a nommé Lina <u>déléguée</u>.",
+   "Attribut du COD",
+   [
+    "Épithète",
+    "Attribut du sujet",
+    "Attribut du COD"
+   ],
+   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
+  ],
+  [
+   "Quelle est la fonction du mot souligné ?<br>Les <u>vieilles</u> maisons s’effondrent.",
+   "Épithète",
+   [
+    "Épithète",
+    "Attribut du sujet",
+    "Attribut du COD"
+   ],
+   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
+  ],
+  [
+   "Quelle est la fonction du mot souligné ?<br>Ces maisons deviennent <u>vieilles</u>.",
+   "Attribut du sujet",
+   [
+    "Épithète",
+    "Attribut du sujet",
+    "Attribut du COD"
+   ],
+   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
+  ],
+  [
+   "Quelle est la fonction du mot souligné ?<br>Ses amis le croient <u>malin</u>.",
+   "Attribut du COD",
+   [
+    "Épithète",
+    "Attribut du sujet",
+    "Attribut du COD"
+   ],
+   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
+  ],
+  [
+   "Quelle est la fonction du mot souligné ?<br>Il porte une veste <u>chaude</u>.",
+   "Épithète",
+   [
+    "Épithète",
+    "Attribut du sujet",
+    "Attribut du COD"
+   ],
+   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
+  ],
+  [
+   "Dans <i>L’ami à qui j’écris habite à Lyon.</i>, quel est l’antécédent du pronom relatif ?",
+   "L’ami",
+   [
+    "L’ami",
+    "j’",
+    "Lyon"
+   ],
+   "L’<b>antécédent</b> est le nom (ou pronom) que le pronom relatif remplace ; il est placé juste avant lui."
+  ],
+  [
+   "Dans <i>La rue où nous vivons est calme.</i>, quel est l’antécédent du pronom relatif ?",
+   "La rue",
+   [
+    "La rue",
+    "nous",
+    "calme"
+   ],
+   "L’<b>antécédent</b> est le nom (ou pronom) que le pronom relatif remplace ; il est placé juste avant lui."
+  ],
+  [
+   "Dans <i>Je relis la lettre que Nina m’a envoyée.</i>, quel est l’antécédent du pronom relatif ?",
+   "la lettre",
+   [
+    "la lettre",
+    "Nina",
+    "Je"
+   ],
+   "L’<b>antécédent</b> est le nom (ou pronom) que le pronom relatif remplace ; il est placé juste avant lui."
+  ],
+  [
+   "Dans <i>Le chien dont je t’ai parlé est là.</i>, quel est l’antécédent du pronom relatif ?",
+   "Le chien",
+   [
+    "Le chien",
+    "je",
+    "t’"
+   ],
+   "L’<b>antécédent</b> est le nom (ou pronom) que le pronom relatif remplace ; il est placé juste avant lui."
   ]
  ],
  "ceint:grammaire-4-marron": [
@@ -75020,6 +75360,86 @@ Object.assign(window.CARTES_FC, {
     "leurs"
    ],
    "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
+  ],
+  [
+   "<i>Je donne un livre <u>à Sofia</u>.</i> → <i>Je ___ donne un livre.</i>",
+   "lui",
+   [
+    "lui",
+    "la",
+    "leur"
+   ],
+   "Le pronom dépend de la construction : <b>COD</b> → <i>le, la, les</i> ; <b>COI introduit par à</b> (une personne) → <i>lui, leur</i> ; <b>à + chose ou lieu</b> → <i>y</i> ; <b>de + nom</b> ou partitif (<i>des, du</i>) → <i>en</i>."
+  ],
+  [
+   "<i>Nous parlons <u>de ce film</u>.</i> → <i>Nous ___ parlons.</i>",
+   "en",
+   [
+    "en",
+    "y",
+    "le"
+   ],
+   "Le pronom dépend de la construction : <b>COD</b> → <i>le, la, les</i> ; <b>COI introduit par à</b> (une personne) → <i>lui, leur</i> ; <b>à + chose ou lieu</b> → <i>y</i> ; <b>de + nom</b> ou partitif (<i>des, du</i>) → <i>en</i>."
+  ],
+  [
+   "<i>Il va <u>à la piscine</u>.</i> → <i>Il ___ va.</i>",
+   "y",
+   [
+    "y",
+    "en",
+    "la"
+   ],
+   "Le pronom dépend de la construction : <b>COD</b> → <i>le, la, les</i> ; <b>COI introduit par à</b> (une personne) → <i>lui, leur</i> ; <b>à + chose ou lieu</b> → <i>y</i> ; <b>de + nom</b> ou partitif (<i>des, du</i>) → <i>en</i>."
+  ],
+  [
+   "<i>J’écris <u>à mes cousins</u>.</i> → <i>Je ___ écris.</i>",
+   "leur",
+   [
+    "leur",
+    "les",
+    "leurs"
+   ],
+   "Le pronom dépend de la construction : <b>COD</b> → <i>le, la, les</i> ; <b>COI introduit par à</b> (une personne) → <i>lui, leur</i> ; <b>à + chose ou lieu</b> → <i>y</i> ; <b>de + nom</b> ou partitif (<i>des, du</i>) → <i>en</i>."
+  ],
+  [
+   "<i>Tu regardes <u>la télévision</u>.</i> → <i>Tu ___ regardes.</i>",
+   "la",
+   [
+    "la",
+    "lui",
+    "y"
+   ],
+   "Le pronom dépend de la construction : <b>COD</b> → <i>le, la, les</i> ; <b>COI introduit par à</b> (une personne) → <i>lui, leur</i> ; <b>à + chose ou lieu</b> → <i>y</i> ; <b>de + nom</b> ou partitif (<i>des, du</i>) → <i>en</i>."
+  ],
+  [
+   "<i>Elle mange <u>des cerises</u>.</i> → <i>Elle ___ mange.</i>",
+   "en",
+   [
+    "en",
+    "les",
+    "y"
+   ],
+   "Le pronom dépend de la construction : <b>COD</b> → <i>le, la, les</i> ; <b>COI introduit par à</b> (une personne) → <i>lui, leur</i> ; <b>à + chose ou lieu</b> → <i>y</i> ; <b>de + nom</b> ou partitif (<i>des, du</i>) → <i>en</i>."
+  ],
+  [
+   "<i>Ils réfléchissent <u>à la question</u>.</i> → <i>Ils ___ réfléchissent.</i>",
+   "y",
+   [
+    "y",
+    "lui",
+    "en"
+   ],
+   "Le pronom dépend de la construction : <b>COD</b> → <i>le, la, les</i> ; <b>COI introduit par à</b> (une personne) → <i>lui, leur</i> ; <b>à + chose ou lieu</b> → <i>y</i> ; <b>de + nom</b> ou partitif (<i>des, du</i>) → <i>en</i>."
+  ],
+  [
+   "<i>Nous voyons <u>tes parents</u>.</i> → <i>Nous ___ voyons.</i>",
+   "les",
+   [
+    "les",
+    "leur",
+    "en"
+   ],
+   "Le pronom dépend de la construction : <b>COD</b> → <i>le, la, les</i> ; <b>COI introduit par à</b> (une personne) → <i>lui, leur</i> ; <b>à + chose ou lieu</b> → <i>y</i> ; <b>de + nom</b> ou partitif (<i>des, du</i>) → <i>en</i>."
   ]
  ],
  "ceint:grammaire-5-orange": [
@@ -88492,6 +88912,132 @@ Object.assign(window.CARTES_FC, {
     "des cloux"
    ],
    "<i>clou</i> n’est pas une exception : <b><i>des clous</i></b>."
+  ],
+  [
+   "Quel est le pluriel de <i>un hibou</i> ?",
+   "des hiboux",
+   [
+    "des hiboux",
+    "des hibous"
+   ],
+   "En général, on ajoute <b>-s</b>. Les noms en <i>-au, -eau, -eu</i> prennent <b>-x</b> (sauf <i>landau, pneu, bleu</i>) ; sept noms en <i>-ou</i> prennent <b>-x</b> (<i>bijou, caillou, chou, genou, hibou, joujou, pou</i>) ; les noms en <i>-al</i> font <b>-aux</b> (sauf <i>bal, chacal, festival, carnaval</i>…) ; quelques noms en <i>-ail</i> font <b>-aux</b> (<i>vitrail, travail</i>) ; les noms en <i>-s, -x, -z</i> ne changent pas."
+  ],
+  [
+   "Quel est le pluriel de <i>un verrou</i> ?",
+   "des verrous",
+   [
+    "des verrous",
+    "des verroux"
+   ],
+   "En général, on ajoute <b>-s</b>. Les noms en <i>-au, -eau, -eu</i> prennent <b>-x</b> (sauf <i>landau, pneu, bleu</i>) ; sept noms en <i>-ou</i> prennent <b>-x</b> (<i>bijou, caillou, chou, genou, hibou, joujou, pou</i>) ; les noms en <i>-al</i> font <b>-aux</b> (sauf <i>bal, chacal, festival, carnaval</i>…) ; quelques noms en <i>-ail</i> font <b>-aux</b> (<i>vitrail, travail</i>) ; les noms en <i>-s, -x, -z</i> ne changent pas."
+  ],
+  [
+   "Quel est le pluriel de <i>un cheval</i> ?",
+   "des chevaux",
+   [
+    "des chevaux",
+    "des chevals"
+   ],
+   "En général, on ajoute <b>-s</b>. Les noms en <i>-au, -eau, -eu</i> prennent <b>-x</b> (sauf <i>landau, pneu, bleu</i>) ; sept noms en <i>-ou</i> prennent <b>-x</b> (<i>bijou, caillou, chou, genou, hibou, joujou, pou</i>) ; les noms en <i>-al</i> font <b>-aux</b> (sauf <i>bal, chacal, festival, carnaval</i>…) ; quelques noms en <i>-ail</i> font <b>-aux</b> (<i>vitrail, travail</i>) ; les noms en <i>-s, -x, -z</i> ne changent pas."
+  ],
+  [
+   "Quel est le pluriel de <i>un chacal</i> ?",
+   "des chacals",
+   [
+    "des chacals",
+    "des chacaux"
+   ],
+   "En général, on ajoute <b>-s</b>. Les noms en <i>-au, -eau, -eu</i> prennent <b>-x</b> (sauf <i>landau, pneu, bleu</i>) ; sept noms en <i>-ou</i> prennent <b>-x</b> (<i>bijou, caillou, chou, genou, hibou, joujou, pou</i>) ; les noms en <i>-al</i> font <b>-aux</b> (sauf <i>bal, chacal, festival, carnaval</i>…) ; quelques noms en <i>-ail</i> font <b>-aux</b> (<i>vitrail, travail</i>) ; les noms en <i>-s, -x, -z</i> ne changent pas."
+  ],
+  [
+   "Quel est le pluriel de <i>un vitrail</i> ?",
+   "des vitraux",
+   [
+    "des vitraux",
+    "des vitrails"
+   ],
+   "En général, on ajoute <b>-s</b>. Les noms en <i>-au, -eau, -eu</i> prennent <b>-x</b> (sauf <i>landau, pneu, bleu</i>) ; sept noms en <i>-ou</i> prennent <b>-x</b> (<i>bijou, caillou, chou, genou, hibou, joujou, pou</i>) ; les noms en <i>-al</i> font <b>-aux</b> (sauf <i>bal, chacal, festival, carnaval</i>…) ; quelques noms en <i>-ail</i> font <b>-aux</b> (<i>vitrail, travail</i>) ; les noms en <i>-s, -x, -z</i> ne changent pas."
+  ],
+  [
+   "Quel est le pluriel de <i>un détail</i> ?",
+   "des détails",
+   [
+    "des détails",
+    "des détaux"
+   ],
+   "En général, on ajoute <b>-s</b>. Les noms en <i>-au, -eau, -eu</i> prennent <b>-x</b> (sauf <i>landau, pneu, bleu</i>) ; sept noms en <i>-ou</i> prennent <b>-x</b> (<i>bijou, caillou, chou, genou, hibou, joujou, pou</i>) ; les noms en <i>-al</i> font <b>-aux</b> (sauf <i>bal, chacal, festival, carnaval</i>…) ; quelques noms en <i>-ail</i> font <b>-aux</b> (<i>vitrail, travail</i>) ; les noms en <i>-s, -x, -z</i> ne changent pas."
+  ],
+  [
+   "Quel est le pluriel de <i>un jeu</i> ?",
+   "des jeux",
+   [
+    "des jeux",
+    "des jeus"
+   ],
+   "En général, on ajoute <b>-s</b>. Les noms en <i>-au, -eau, -eu</i> prennent <b>-x</b> (sauf <i>landau, pneu, bleu</i>) ; sept noms en <i>-ou</i> prennent <b>-x</b> (<i>bijou, caillou, chou, genou, hibou, joujou, pou</i>) ; les noms en <i>-al</i> font <b>-aux</b> (sauf <i>bal, chacal, festival, carnaval</i>…) ; quelques noms en <i>-ail</i> font <b>-aux</b> (<i>vitrail, travail</i>) ; les noms en <i>-s, -x, -z</i> ne changent pas."
+  ],
+  [
+   "Quel est le pluriel de <i>un neveu</i> ?",
+   "des neveux",
+   [
+    "des neveux",
+    "des neveus"
+   ],
+   "En général, on ajoute <b>-s</b>. Les noms en <i>-au, -eau, -eu</i> prennent <b>-x</b> (sauf <i>landau, pneu, bleu</i>) ; sept noms en <i>-ou</i> prennent <b>-x</b> (<i>bijou, caillou, chou, genou, hibou, joujou, pou</i>) ; les noms en <i>-al</i> font <b>-aux</b> (sauf <i>bal, chacal, festival, carnaval</i>…) ; quelques noms en <i>-ail</i> font <b>-aux</b> (<i>vitrail, travail</i>) ; les noms en <i>-s, -x, -z</i> ne changent pas."
+  ],
+  [
+   "Quel est le pluriel de <i>un tuyau</i> ?",
+   "des tuyaux",
+   [
+    "des tuyaux",
+    "des tuyaus"
+   ],
+   "En général, on ajoute <b>-s</b>. Les noms en <i>-au, -eau, -eu</i> prennent <b>-x</b> (sauf <i>landau, pneu, bleu</i>) ; sept noms en <i>-ou</i> prennent <b>-x</b> (<i>bijou, caillou, chou, genou, hibou, joujou, pou</i>) ; les noms en <i>-al</i> font <b>-aux</b> (sauf <i>bal, chacal, festival, carnaval</i>…) ; quelques noms en <i>-ail</i> font <b>-aux</b> (<i>vitrail, travail</i>) ; les noms en <i>-s, -x, -z</i> ne changent pas."
+  ],
+  [
+   "Quel est le pluriel de <i>une souris</i> ?",
+   "des souris",
+   [
+    "des souris",
+    "des souriss"
+   ],
+   "En général, on ajoute <b>-s</b>. Les noms en <i>-au, -eau, -eu</i> prennent <b>-x</b> (sauf <i>landau, pneu, bleu</i>) ; sept noms en <i>-ou</i> prennent <b>-x</b> (<i>bijou, caillou, chou, genou, hibou, joujou, pou</i>) ; les noms en <i>-al</i> font <b>-aux</b> (sauf <i>bal, chacal, festival, carnaval</i>…) ; quelques noms en <i>-ail</i> font <b>-aux</b> (<i>vitrail, travail</i>) ; les noms en <i>-s, -x, -z</i> ne changent pas."
+  ],
+  [
+   "Quel est le pluriel de <i>une voix</i> ?",
+   "des voix",
+   [
+    "des voix",
+    "des voixs"
+   ],
+   "En général, on ajoute <b>-s</b>. Les noms en <i>-au, -eau, -eu</i> prennent <b>-x</b> (sauf <i>landau, pneu, bleu</i>) ; sept noms en <i>-ou</i> prennent <b>-x</b> (<i>bijou, caillou, chou, genou, hibou, joujou, pou</i>) ; les noms en <i>-al</i> font <b>-aux</b> (sauf <i>bal, chacal, festival, carnaval</i>…) ; quelques noms en <i>-ail</i> font <b>-aux</b> (<i>vitrail, travail</i>) ; les noms en <i>-s, -x, -z</i> ne changent pas."
+  ],
+  [
+   "Quel est le pluriel de <i>un genou</i> ?",
+   "des genoux",
+   [
+    "des genoux",
+    "des genous"
+   ],
+   "En général, on ajoute <b>-s</b>. Les noms en <i>-au, -eau, -eu</i> prennent <b>-x</b> (sauf <i>landau, pneu, bleu</i>) ; sept noms en <i>-ou</i> prennent <b>-x</b> (<i>bijou, caillou, chou, genou, hibou, joujou, pou</i>) ; les noms en <i>-al</i> font <b>-aux</b> (sauf <i>bal, chacal, festival, carnaval</i>…) ; quelques noms en <i>-ail</i> font <b>-aux</b> (<i>vitrail, travail</i>) ; les noms en <i>-s, -x, -z</i> ne changent pas."
+  ],
+  [
+   "Quel est le pluriel de <i>un landau</i> ?",
+   "des landaus",
+   [
+    "des landaus",
+    "des landaux"
+   ],
+   "En général, on ajoute <b>-s</b>. Les noms en <i>-au, -eau, -eu</i> prennent <b>-x</b> (sauf <i>landau, pneu, bleu</i>) ; sept noms en <i>-ou</i> prennent <b>-x</b> (<i>bijou, caillou, chou, genou, hibou, joujou, pou</i>) ; les noms en <i>-al</i> font <b>-aux</b> (sauf <i>bal, chacal, festival, carnaval</i>…) ; quelques noms en <i>-ail</i> font <b>-aux</b> (<i>vitrail, travail</i>) ; les noms en <i>-s, -x, -z</i> ne changent pas."
+  ],
+  [
+   "Quel est le pluriel de <i>un hôpital</i> ?",
+   "des hôpitaux",
+   [
+    "des hôpitaux",
+    "des hôpitals"
+   ],
+   "En général, on ajoute <b>-s</b>. Les noms en <i>-au, -eau, -eu</i> prennent <b>-x</b> (sauf <i>landau, pneu, bleu</i>) ; sept noms en <i>-ou</i> prennent <b>-x</b> (<i>bijou, caillou, chou, genou, hibou, joujou, pou</i>) ; les noms en <i>-al</i> font <b>-aux</b> (sauf <i>bal, chacal, festival, carnaval</i>…) ; quelques noms en <i>-ail</i> font <b>-aux</b> (<i>vitrail, travail</i>) ; les noms en <i>-s, -x, -z</i> ne changent pas."
   ]
  ],
  "ceint:orthographe-6-bleue": [
@@ -91996,6 +92542,106 @@ Object.assign(window.CARTES_FC, {
     "populaire"
    ],
    "Formation <b>savante</b> : proche du latin ; formation <b>populaire</b> : transformée par l’usage oral au fil des siècles."
+  ],
+  [
+   "Le mot <i>algèbre</i> est un emprunt…",
+   "à l’arabe",
+   [
+    "à l’arabe",
+    "à l’anglais",
+    "au japonais"
+   ],
+   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
+  ],
+  [
+   "Le mot <i>pizza</i> est un emprunt…",
+   "à l’italien",
+   [
+    "à l’italien",
+    "à l’espagnol",
+    "à l’arabe"
+   ],
+   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
+  ],
+  [
+   "Le mot <i>sandwich</i> est un emprunt…",
+   "à l’anglais",
+   [
+    "à l’anglais",
+    "à l’allemand",
+    "à l’italien"
+   ],
+   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
+  ],
+  [
+   "Le mot <i>hamster</i> est un emprunt…",
+   "à l’allemand",
+   [
+    "à l’allemand",
+    "à l’anglais",
+    "au russe"
+   ],
+   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
+  ],
+  [
+   "Le mot <i>judo</i> est un emprunt…",
+   "au japonais",
+   [
+    "au japonais",
+    "au chinois",
+    "à l’anglais"
+   ],
+   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
+  ],
+  [
+   "Le mot <i>parking</i> est un emprunt…",
+   "à l’anglais",
+   [
+    "à l’anglais",
+    "à l’allemand",
+    "à l’italien"
+   ],
+   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
+  ],
+  [
+   "Le mot <i>balcon</i> est un emprunt…",
+   "à l’italien",
+   [
+    "à l’italien",
+    "à l’espagnol",
+    "à l’arabe"
+   ],
+   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
+  ],
+  [
+   "Le mot <i>toubib</i> est un emprunt…",
+   "à l’arabe",
+   [
+    "à l’arabe",
+    "à l’anglais",
+    "au japonais"
+   ],
+   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
+  ],
+  [
+   "Le mot <i>karaté</i> est un emprunt…",
+   "au japonais",
+   [
+    "au japonais",
+    "au chinois",
+    "à l’anglais"
+   ],
+   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
+  ],
+  [
+   "Le mot <i>trinquer</i> est un emprunt…",
+   "à l’allemand",
+   [
+    "à l’allemand",
+    "à l’anglais",
+    "au russe"
+   ],
+   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
   ]
  ],
  "ceint:vocabulaire-4-marron": [
@@ -94146,13 +94792,21 @@ Object.assign(window.CARTES_FC, {
   [
    "Dans quelle phrase <i>aiguille</i> désigne-t-il une partie de l’horloge ?",
    "L’aiguille indique midi.",
-   ["Elle enfile son aiguille.", "L’aiguille indique midi.", "Les aiguilles du pin piquent."],
+   [
+    "Elle enfile son aiguille.",
+    "L’aiguille indique midi.",
+    "Les aiguilles du pin piquent."
+   ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
    "Dans quelle phrase <i>glace</i> désigne-t-il un dessert ?",
    "Il mange une glace au citron.",
-   ["Il se regarde dans la glace.", "Le lac est couvert de glace.", "Il mange une glace au citron."],
+   [
+    "Il se regarde dans la glace.",
+    "Le lac est couvert de glace.",
+    "Il mange une glace au citron."
+   ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
@@ -94164,6 +94818,66 @@ Object.assign(window.CARTES_FC, {
     "Il marche vite."
    ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
+  ],
+  [
+   "Dans quelle phrase le mot <i>feuille</i> a-t-il son sens premier ?",
+   "La feuille du chêne est tombée.",
+   [
+    "J’écris sur une feuille.",
+    "La feuille du chêne est tombée.",
+    "Il a une feuille de match."
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens. Le <b>sens premier</b> est le plus ancien, souvent concret ; les autres en dérivent par ressemblance (<i>le pied de la table</i> ressemble au pied qui soutient le corps)."
+  ],
+  [
+   "Dans quelle phrase le mot <i>bouton</i> a-t-il son sens premier ?",
+   "Le bouton de rose va éclore.",
+   [
+    "Le bouton de rose va éclore.",
+    "J’appuie sur le bouton.",
+    "J’ai recousu un bouton."
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens. Le <b>sens premier</b> est le plus ancien, souvent concret ; les autres en dérivent par ressemblance (<i>le pied de la table</i> ressemble au pied qui soutient le corps)."
+  ],
+  [
+   "Dans quelle phrase le mot <i>aile</i> a-t-il son sens premier ?",
+   "L’aigle déploie ses ailes.",
+   [
+    "L’aile de la voiture est rayée.",
+    "L’aigle déploie ses ailes.",
+    "L’aile gauche du château."
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens. Le <b>sens premier</b> est le plus ancien, souvent concret ; les autres en dérivent par ressemblance (<i>le pied de la table</i> ressemble au pied qui soutient le corps)."
+  ],
+  [
+   "Dans quelle phrase le mot <i>pied</i> a-t-il son sens premier ?",
+   "Je me suis tordu le pied.",
+   [
+    "Le pied de la table est cassé.",
+    "Je me suis tordu le pied.",
+    "Au pied de la montagne."
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens. Le <b>sens premier</b> est le plus ancien, souvent concret ; les autres en dérivent par ressemblance (<i>le pied de la table</i> ressemble au pied qui soutient le corps)."
+  ],
+  [
+   "Dans quelle phrase le mot <i>tête</i> a-t-il son sens premier ?",
+   "Il a mal à la tête.",
+   [
+    "Il a mal à la tête.",
+    "Elle est en tête de la course.",
+    "La tête du cortège."
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens. Le <b>sens premier</b> est le plus ancien, souvent concret ; les autres en dérivent par ressemblance (<i>le pied de la table</i> ressemble au pied qui soutient le corps)."
+  ],
+  [
+   "Dans quelle phrase le mot <i>bras</i> a-t-il son sens premier ?",
+   "Il s’est cassé le bras.",
+   [
+    "Le bras du fleuve.",
+    "Il s’est cassé le bras.",
+    "Le bras du fauteuil."
+   ],
+   "Un mot <b>polysémique</b> a plusieurs sens. Le <b>sens premier</b> est le plus ancien, souvent concret ; les autres en dérivent par ressemblance (<i>le pied de la table</i> ressemble au pied qui soutient le corps)."
   ]
  ],
  "ceint:vocabulaire-5-marron": [
@@ -96748,6 +97462,105 @@ Object.assign(window.CARTES_FC, {
     "Le beurre fond dans la poêle."
    ],
    "Au sens figuré, le mot garde une <b>image</b> du sens propre."
+  ],
+  [
+   "Dans <i>Ce garçon a un cœur de pierre.</i>, l’expression est employée au sens…",
+   "figuré",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Le <b>sens propre</b> est le sens premier, concret. Le <b>sens figuré</b> est un sens imagé, obtenu par comparaison (<i>un cœur de pierre</i> = un cœur dur comme la pierre)."
+  ],
+  [
+   "Dans <i>La pierre roule sur le chemin.</i>, l’expression est employée au sens…",
+   "propre",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Le <b>sens propre</b> est le sens premier, concret. Le <b>sens figuré</b> est un sens imagé, obtenu par comparaison (<i>un cœur de pierre</i> = un cœur dur comme la pierre)."
+  ],
+  [
+   "Dans <i>Elle dévore les romans.</i>, l’expression est employée au sens…",
+   "figuré",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Le <b>sens propre</b> est le sens premier, concret. Le <b>sens figuré</b> est un sens imagé, obtenu par comparaison (<i>un cœur de pierre</i> = un cœur dur comme la pierre)."
+  ],
+  [
+   "Dans <i>Le lion dévore sa proie.</i>, l’expression est employée au sens…",
+   "propre",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Le <b>sens propre</b> est le sens premier, concret. Le <b>sens figuré</b> est un sens imagé, obtenu par comparaison (<i>un cœur de pierre</i> = un cœur dur comme la pierre)."
+  ],
+  [
+   "Dans <i>Il a une faim de loup.</i>, l’expression est employée au sens…",
+   "figuré",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Le <b>sens propre</b> est le sens premier, concret. Le <b>sens figuré</b> est un sens imagé, obtenu par comparaison (<i>un cœur de pierre</i> = un cœur dur comme la pierre)."
+  ],
+  [
+   "Dans <i>Le loup hurle dans la nuit.</i>, l’expression est employée au sens…",
+   "propre",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Le <b>sens propre</b> est le sens premier, concret. Le <b>sens figuré</b> est un sens imagé, obtenu par comparaison (<i>un cœur de pierre</i> = un cœur dur comme la pierre)."
+  ],
+  [
+   "Dans <i>La tempête de ses émotions l’épuise.</i>, l’expression est employée au sens…",
+   "figuré",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Le <b>sens propre</b> est le sens premier, concret. Le <b>sens figuré</b> est un sens imagé, obtenu par comparaison (<i>un cœur de pierre</i> = un cœur dur comme la pierre)."
+  ],
+  [
+   "Dans <i>La tempête a arraché des arbres.</i>, l’expression est employée au sens…",
+   "propre",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Le <b>sens propre</b> est le sens premier, concret. Le <b>sens figuré</b> est un sens imagé, obtenu par comparaison (<i>un cœur de pierre</i> = un cœur dur comme la pierre)."
+  ],
+  [
+   "Dans <i>Ce film est une bombe !</i>, l’expression est employée au sens…",
+   "figuré",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Le <b>sens propre</b> est le sens premier, concret. Le <b>sens figuré</b> est un sens imagé, obtenu par comparaison (<i>un cœur de pierre</i> = un cœur dur comme la pierre)."
+  ],
+  [
+   "Dans <i>Il brule d’impatience.</i>, l’expression est employée au sens…",
+   "figuré",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Le <b>sens propre</b> est le sens premier, concret. Le <b>sens figuré</b> est un sens imagé, obtenu par comparaison (<i>un cœur de pierre</i> = un cœur dur comme la pierre)."
+  ],
+  [
+   "Dans <i>Le bois brule dans la cheminée.</i>, l’expression est employée au sens…",
+   "propre",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Le <b>sens propre</b> est le sens premier, concret. Le <b>sens figuré</b> est un sens imagé, obtenu par comparaison (<i>un cœur de pierre</i> = un cœur dur comme la pierre)."
   ]
  ]
 });
