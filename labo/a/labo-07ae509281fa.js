@@ -64956,174 +64956,6 @@ Object.assign(window.CARTES_FC, {
     "Le ciel était gris ; il pleuvra."
    ],
    "Le premier plan au <b>passé simple</b>, l’arrière-plan à l’<b>imparfait</b>, sans futur au milieu d’un récit au passé."
-  ],
-  [
-   "Dans <i>Elle est en train de lire.</i>, l’action est vue comme…",
-   "en cours",
-   [
-    "en cours",
-    "sur le point de commencer",
-    "tout juste terminée"
-   ],
-   "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
-  ],
-  [
-   "Dans <i>Il vient de partir.</i>, l’action est vue comme…",
-   "tout juste terminée",
-   [
-    "en cours",
-    "sur le point de commencer",
-    "tout juste terminée"
-   ],
-   "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
-  ],
-  [
-   "Dans <i>Nous allons commencer.</i>, l’action est vue comme…",
-   "sur le point de commencer",
-   [
-    "en cours",
-    "sur le point de commencer",
-    "tout juste terminée"
-   ],
-   "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
-  ],
-  [
-   "Dans <i>Le train est sur le point de partir.</i>, l’action est vue comme…",
-   "sur le point de commencer",
-   [
-    "en cours",
-    "sur le point de commencer",
-    "tout juste terminée"
-   ],
-   "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
-  ],
-  [
-   "Dans <i>J’ai terminé mon exposé.</i>, l’action est vue comme…",
-   "accomplie",
-   [
-    "en cours",
-    "sur le point de commencer",
-    "accomplie"
-   ],
-   "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
-  ],
-  [
-   "Dans <i>Il était en train de diner quand on sonna.</i>, l’action est vue comme…",
-   "en cours",
-   [
-    "en cours",
-    "sur le point de commencer",
-    "tout juste terminée"
-   ],
-   "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
-  ],
-  [
-   "Dans <i>Ils viennent d’arriver.</i>, l’action est vue comme…",
-   "tout juste terminée",
-   [
-    "en cours",
-    "sur le point de commencer",
-    "tout juste terminée"
-   ],
-   "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
-  ],
-  [
-   "Dans <i>Elle a déjà fini ses devoirs.</i>, l’action est vue comme…",
-   "accomplie",
-   [
-    "en cours",
-    "sur le point de commencer",
-    "accomplie"
-   ],
-   "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
-  ],
-  [
-   "Dans <i>L’eau bout à 100 degrés.</i>, quelle est la valeur du présent ?",
-   "présent de vérité générale",
-   [
-    "présent d’énonciation",
-    "présent de vérité générale",
-    "présent d’habitude",
-    "présent de narration"
-   ],
-   "Le présent peut exprimer ce qui se passe au moment où l’on parle (<b>énonciation</b>), une vérité toujours vraie (<b>vérité générale</b>), une action répétée (<b>habitude</b>) ou rendre vivant un récit passé (<b>narration</b>)."
-  ],
-  [
-   "Dans <i>Chaque mardi, je vais à la piscine.</i>, quelle est la valeur du présent ?",
-   "présent d’habitude",
-   [
-    "présent d’énonciation",
-    "présent de vérité générale",
-    "présent d’habitude",
-    "présent de narration"
-   ],
-   "Le présent peut exprimer ce qui se passe au moment où l’on parle (<b>énonciation</b>), une vérité toujours vraie (<b>vérité générale</b>), une action répétée (<b>habitude</b>) ou rendre vivant un récit passé (<b>narration</b>)."
-  ],
-  [
-   "Dans <i>En ce moment, je lis un roman.</i>, quelle est la valeur du présent ?",
-   "présent d’énonciation",
-   [
-    "présent d’énonciation",
-    "présent de vérité générale",
-    "présent d’habitude",
-    "présent de narration"
-   ],
-   "Le présent peut exprimer ce qui se passe au moment où l’on parle (<b>énonciation</b>), une vérité toujours vraie (<b>vérité générale</b>), une action répétée (<b>habitude</b>) ou rendre vivant un récit passé (<b>narration</b>)."
-  ],
-  [
-   "Dans <i>Hier, je marchais dans la rue ; soudain, un chien surgit et me mord.</i>, quelle est la valeur du présent ?",
-   "présent de narration",
-   [
-    "présent d’énonciation",
-    "présent de vérité générale",
-    "présent d’habitude",
-    "présent de narration"
-   ],
-   "Le présent peut exprimer ce qui se passe au moment où l’on parle (<b>énonciation</b>), une vérité toujours vraie (<b>vérité générale</b>), une action répétée (<b>habitude</b>) ou rendre vivant un récit passé (<b>narration</b>)."
-  ],
-  [
-   "Dans <i>La Terre tourne autour du Soleil.</i>, quelle est la valeur du présent ?",
-   "présent de vérité générale",
-   [
-    "présent d’énonciation",
-    "présent de vérité générale",
-    "présent d’habitude",
-    "présent de narration"
-   ],
-   "Le présent peut exprimer ce qui se passe au moment où l’on parle (<b>énonciation</b>), une vérité toujours vraie (<b>vérité générale</b>), une action répétée (<b>habitude</b>) ou rendre vivant un récit passé (<b>narration</b>)."
-  ],
-  [
-   "Dans <i>Tous les soirs, elle promène son chien.</i>, quelle est la valeur du présent ?",
-   "présent d’habitude",
-   [
-    "présent d’énonciation",
-    "présent de vérité générale",
-    "présent d’habitude",
-    "présent de narration"
-   ],
-   "Le présent peut exprimer ce qui se passe au moment où l’on parle (<b>énonciation</b>), une vérité toujours vraie (<b>vérité générale</b>), une action répétée (<b>habitude</b>) ou rendre vivant un récit passé (<b>narration</b>)."
-  ],
-  [
-   "Dans <i>Regarde : il neige !</i>, quelle est la valeur du présent ?",
-   "présent d’énonciation",
-   [
-    "présent d’énonciation",
-    "présent de vérité générale",
-    "présent d’habitude",
-    "présent de narration"
-   ],
-   "Le présent peut exprimer ce qui se passe au moment où l’on parle (<b>énonciation</b>), une vérité toujours vraie (<b>vérité générale</b>), une action répétée (<b>habitude</b>) ou rendre vivant un récit passé (<b>narration</b>)."
-  ],
-  [
-   "Dans <i>En 1789, le peuple prend la Bastille.</i>, quelle est la valeur du présent ?",
-   "présent de narration",
-   [
-    "présent d’énonciation",
-    "présent de vérité générale",
-    "présent d’habitude",
-    "présent de narration"
-   ],
-   "Le présent peut exprimer ce qui se passe au moment où l’on parle (<b>énonciation</b>), une vérité toujours vraie (<b>vérité générale</b>), une action répétée (<b>habitude</b>) ou rendre vivant un récit passé (<b>narration</b>)."
   ]
  ],
  "ceint:conjugaison-3-marron": [
@@ -65684,76 +65516,6 @@ Object.assign(window.CARTES_FC, {
    "On s’appuie sur les <b>indices</b> : <i>tous les ans</i> (habitude), <i>venir de</i> (passé récent), vérité valable toujours, moment présent."
   ],
   [
-   "Réécris au passé : <i>Je crois qu’il ment.</i>",
-   "Je croyais qu’il mentait.",
-   [
-    "Je croyais qu’il mentait.",
-    "Je croyais qu’il ment.",
-    "Je croyais qu’il mentira."
-   ],
-   "Quand le verbe principal passe au <b>passé</b>, le présent de la subordonnée devient <b>imparfait</b>, le passé composé devient <b>plus-que-parfait</b> et le futur devient <b>conditionnel présent</b> (futur dans le passé)."
-  ],
-  [
-   "Réécris au passé : <i>Il pense que nous partirons.</i>",
-   "Il pensait que nous partirions.",
-   [
-    "Il pensait que nous partirions.",
-    "Il pensait que nous partirons.",
-    "Il pensait que nous partons."
-   ],
-   "Quand le verbe principal passe au <b>passé</b>, le présent de la subordonnée devient <b>imparfait</b>, le passé composé devient <b>plus-que-parfait</b> et le futur devient <b>conditionnel présent</b> (futur dans le passé)."
-  ],
-  [
-   "Réécris au passé : <i>Tu sais qu’il a menti.</i>",
-   "Tu savais qu’il avait menti.",
-   [
-    "Tu savais qu’il avait menti.",
-    "Tu savais qu’il a menti.",
-    "Tu savais qu’il mentira."
-   ],
-   "Quand le verbe principal passe au <b>passé</b>, le présent de la subordonnée devient <b>imparfait</b>, le passé composé devient <b>plus-que-parfait</b> et le futur devient <b>conditionnel présent</b> (futur dans le passé)."
-  ],
-  [
-   "Réécris au passé : <i>On annonce qu’il neigera.</i>",
-   "On annonçait qu’il neigerait.",
-   [
-    "On annonçait qu’il neigerait.",
-    "On annonçait qu’il neigera.",
-    "On annonçait qu’il neige."
-   ],
-   "Quand le verbe principal passe au <b>passé</b>, le présent de la subordonnée devient <b>imparfait</b>, le passé composé devient <b>plus-que-parfait</b> et le futur devient <b>conditionnel présent</b> (futur dans le passé)."
-  ],
-  [
-   "Réécris au passé : <i>Je vois que tu es fatigué.</i>",
-   "Je voyais que tu étais fatigué.",
-   [
-    "Je voyais que tu étais fatigué.",
-    "Je voyais que tu es fatigué.",
-    "Je voyais que tu seras fatigué."
-   ],
-   "Quand le verbe principal passe au <b>passé</b>, le présent de la subordonnée devient <b>imparfait</b>, le passé composé devient <b>plus-que-parfait</b> et le futur devient <b>conditionnel présent</b> (futur dans le passé)."
-  ],
-  [
-   "Réécris au passé : <i>Nous espérons qu’elle viendra.</i>",
-   "Nous espérions qu’elle viendrait.",
-   [
-    "Nous espérions qu’elle viendrait.",
-    "Nous espérions qu’elle viendra.",
-    "Nous espérions qu’elle vient."
-   ],
-   "Quand le verbe principal passe au <b>passé</b>, le présent de la subordonnée devient <b>imparfait</b>, le passé composé devient <b>plus-que-parfait</b> et le futur devient <b>conditionnel présent</b> (futur dans le passé)."
-  ],
-  [
-   "Réécris au passé : <i>Il affirme qu’il a tout compris.</i>",
-   "Il affirmait qu’il avait tout compris.",
-   [
-    "Il affirmait qu’il avait tout compris.",
-    "Il affirmait qu’il a tout compris.",
-    "Il affirmait qu’il comprendra tout."
-   ],
-   "Quand le verbe principal passe au <b>passé</b>, le présent de la subordonnée devient <b>imparfait</b>, le passé composé devient <b>plus-que-parfait</b> et le futur devient <b>conditionnel présent</b> (futur dans le passé)."
-  ],
-  [
    "Dans <i>Si j’avais le temps, je lirais davantage.</i>, le conditionnel exprime…",
    "une hypothèse",
    [
@@ -65840,6 +65602,174 @@ Object.assign(window.CARTES_FC, {
     "un futur dans le passé"
    ],
    "Le <b>conditionnel</b>, temps de l’indicatif, exprime une <b>hypothèse</b>, une <b>demande polie</b>, une <b>information non vérifiée</b> (presse) ou un <b>futur dans le passé</b> (après un verbe au passé)."
+  ],
+  [
+   "Dans <i>Elle est en train de lire.</i>, l’action est vue comme…",
+   "en cours",
+   [
+    "en cours",
+    "sur le point de commencer",
+    "tout juste terminée"
+   ],
+   "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
+  ],
+  [
+   "Dans <i>Il vient de partir.</i>, l’action est vue comme…",
+   "tout juste terminée",
+   [
+    "en cours",
+    "sur le point de commencer",
+    "tout juste terminée"
+   ],
+   "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
+  ],
+  [
+   "Dans <i>Nous allons commencer.</i>, l’action est vue comme…",
+   "sur le point de commencer",
+   [
+    "en cours",
+    "sur le point de commencer",
+    "tout juste terminée"
+   ],
+   "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
+  ],
+  [
+   "Dans <i>Le train est sur le point de partir.</i>, l’action est vue comme…",
+   "sur le point de commencer",
+   [
+    "en cours",
+    "sur le point de commencer",
+    "tout juste terminée"
+   ],
+   "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
+  ],
+  [
+   "Dans <i>J’ai terminé mon exposé.</i>, l’action est vue comme…",
+   "accomplie",
+   [
+    "en cours",
+    "sur le point de commencer",
+    "accomplie"
+   ],
+   "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
+  ],
+  [
+   "Dans <i>Il était en train de diner quand on sonna.</i>, l’action est vue comme…",
+   "en cours",
+   [
+    "en cours",
+    "sur le point de commencer",
+    "tout juste terminée"
+   ],
+   "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
+  ],
+  [
+   "Dans <i>Ils viennent d’arriver.</i>, l’action est vue comme…",
+   "tout juste terminée",
+   [
+    "en cours",
+    "sur le point de commencer",
+    "tout juste terminée"
+   ],
+   "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
+  ],
+  [
+   "Dans <i>Elle a déjà fini ses devoirs.</i>, l’action est vue comme…",
+   "accomplie",
+   [
+    "en cours",
+    "sur le point de commencer",
+    "accomplie"
+   ],
+   "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
+  ],
+  [
+   "Dans <i>L’eau bout à 100 degrés.</i>, quelle est la valeur du présent ?",
+   "présent de vérité générale",
+   [
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude",
+    "présent de narration"
+   ],
+   "Le présent peut exprimer ce qui se passe au moment où l’on parle (<b>énonciation</b>), une vérité toujours vraie (<b>vérité générale</b>), une action répétée (<b>habitude</b>) ou rendre vivant un récit passé (<b>narration</b>)."
+  ],
+  [
+   "Dans <i>Chaque mardi, je vais à la piscine.</i>, quelle est la valeur du présent ?",
+   "présent d’habitude",
+   [
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude",
+    "présent de narration"
+   ],
+   "Le présent peut exprimer ce qui se passe au moment où l’on parle (<b>énonciation</b>), une vérité toujours vraie (<b>vérité générale</b>), une action répétée (<b>habitude</b>) ou rendre vivant un récit passé (<b>narration</b>)."
+  ],
+  [
+   "Dans <i>En ce moment, je lis un roman.</i>, quelle est la valeur du présent ?",
+   "présent d’énonciation",
+   [
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude",
+    "présent de narration"
+   ],
+   "Le présent peut exprimer ce qui se passe au moment où l’on parle (<b>énonciation</b>), une vérité toujours vraie (<b>vérité générale</b>), une action répétée (<b>habitude</b>) ou rendre vivant un récit passé (<b>narration</b>)."
+  ],
+  [
+   "Dans <i>Hier, je marchais dans la rue ; soudain, un chien surgit et me mord.</i>, quelle est la valeur du présent ?",
+   "présent de narration",
+   [
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude",
+    "présent de narration"
+   ],
+   "Le présent peut exprimer ce qui se passe au moment où l’on parle (<b>énonciation</b>), une vérité toujours vraie (<b>vérité générale</b>), une action répétée (<b>habitude</b>) ou rendre vivant un récit passé (<b>narration</b>)."
+  ],
+  [
+   "Dans <i>La Terre tourne autour du Soleil.</i>, quelle est la valeur du présent ?",
+   "présent de vérité générale",
+   [
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude",
+    "présent de narration"
+   ],
+   "Le présent peut exprimer ce qui se passe au moment où l’on parle (<b>énonciation</b>), une vérité toujours vraie (<b>vérité générale</b>), une action répétée (<b>habitude</b>) ou rendre vivant un récit passé (<b>narration</b>)."
+  ],
+  [
+   "Dans <i>Tous les soirs, elle promène son chien.</i>, quelle est la valeur du présent ?",
+   "présent d’habitude",
+   [
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude",
+    "présent de narration"
+   ],
+   "Le présent peut exprimer ce qui se passe au moment où l’on parle (<b>énonciation</b>), une vérité toujours vraie (<b>vérité générale</b>), une action répétée (<b>habitude</b>) ou rendre vivant un récit passé (<b>narration</b>)."
+  ],
+  [
+   "Dans <i>Regarde : il neige !</i>, quelle est la valeur du présent ?",
+   "présent d’énonciation",
+   [
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude",
+    "présent de narration"
+   ],
+   "Le présent peut exprimer ce qui se passe au moment où l’on parle (<b>énonciation</b>), une vérité toujours vraie (<b>vérité générale</b>), une action répétée (<b>habitude</b>) ou rendre vivant un récit passé (<b>narration</b>)."
+  ],
+  [
+   "Dans <i>En 1789, le peuple prend la Bastille.</i>, quelle est la valeur du présent ?",
+   "présent de narration",
+   [
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude",
+    "présent de narration"
+   ],
+   "Le présent peut exprimer ce qui se passe au moment où l’on parle (<b>énonciation</b>), une vérité toujours vraie (<b>vérité générale</b>), une action répétée (<b>habitude</b>) ou rendre vivant un récit passé (<b>narration</b>)."
   ]
  ],
  "ceint:conjugaison-3-verte": [
@@ -65942,6 +65872,76 @@ Object.assign(window.CARTES_FC, {
     "aura"
    ],
    "Quand le verbe principal passe au <b>passé</b> : présent → <b>imparfait</b> ; passé composé → <b>plus-que-parfait</b> ; futur → <b>conditionnel présent</b>. Au subjonctif, on garde le plus souvent le présent."
+  ],
+  [
+   "Réécris au passé : <i>Je crois qu’il ment.</i>",
+   "Je croyais qu’il mentait.",
+   [
+    "Je croyais qu’il mentait.",
+    "Je croyais qu’il ment.",
+    "Je croyais qu’il mentira."
+   ],
+   "Quand le verbe principal passe au <b>passé</b>, le présent de la subordonnée devient <b>imparfait</b>, le passé composé devient <b>plus-que-parfait</b> et le futur devient <b>conditionnel présent</b> (futur dans le passé)."
+  ],
+  [
+   "Réécris au passé : <i>Il pense que nous partirons.</i>",
+   "Il pensait que nous partirions.",
+   [
+    "Il pensait que nous partirions.",
+    "Il pensait que nous partirons.",
+    "Il pensait que nous partons."
+   ],
+   "Quand le verbe principal passe au <b>passé</b>, le présent de la subordonnée devient <b>imparfait</b>, le passé composé devient <b>plus-que-parfait</b> et le futur devient <b>conditionnel présent</b> (futur dans le passé)."
+  ],
+  [
+   "Réécris au passé : <i>Tu sais qu’il a menti.</i>",
+   "Tu savais qu’il avait menti.",
+   [
+    "Tu savais qu’il avait menti.",
+    "Tu savais qu’il a menti.",
+    "Tu savais qu’il mentira."
+   ],
+   "Quand le verbe principal passe au <b>passé</b>, le présent de la subordonnée devient <b>imparfait</b>, le passé composé devient <b>plus-que-parfait</b> et le futur devient <b>conditionnel présent</b> (futur dans le passé)."
+  ],
+  [
+   "Réécris au passé : <i>On annonce qu’il neigera.</i>",
+   "On annonçait qu’il neigerait.",
+   [
+    "On annonçait qu’il neigerait.",
+    "On annonçait qu’il neigera.",
+    "On annonçait qu’il neige."
+   ],
+   "Quand le verbe principal passe au <b>passé</b>, le présent de la subordonnée devient <b>imparfait</b>, le passé composé devient <b>plus-que-parfait</b> et le futur devient <b>conditionnel présent</b> (futur dans le passé)."
+  ],
+  [
+   "Réécris au passé : <i>Je vois que tu es fatigué.</i>",
+   "Je voyais que tu étais fatigué.",
+   [
+    "Je voyais que tu étais fatigué.",
+    "Je voyais que tu es fatigué.",
+    "Je voyais que tu seras fatigué."
+   ],
+   "Quand le verbe principal passe au <b>passé</b>, le présent de la subordonnée devient <b>imparfait</b>, le passé composé devient <b>plus-que-parfait</b> et le futur devient <b>conditionnel présent</b> (futur dans le passé)."
+  ],
+  [
+   "Réécris au passé : <i>Nous espérons qu’elle viendra.</i>",
+   "Nous espérions qu’elle viendrait.",
+   [
+    "Nous espérions qu’elle viendrait.",
+    "Nous espérions qu’elle viendra.",
+    "Nous espérions qu’elle vient."
+   ],
+   "Quand le verbe principal passe au <b>passé</b>, le présent de la subordonnée devient <b>imparfait</b>, le passé composé devient <b>plus-que-parfait</b> et le futur devient <b>conditionnel présent</b> (futur dans le passé)."
+  ],
+  [
+   "Réécris au passé : <i>Il affirme qu’il a tout compris.</i>",
+   "Il affirmait qu’il avait tout compris.",
+   [
+    "Il affirmait qu’il avait tout compris.",
+    "Il affirmait qu’il a tout compris.",
+    "Il affirmait qu’il comprendra tout."
+   ],
+   "Quand le verbe principal passe au <b>passé</b>, le présent de la subordonnée devient <b>imparfait</b>, le passé composé devient <b>plus-que-parfait</b> et le futur devient <b>conditionnel présent</b> (futur dans le passé)."
   ]
  ],
  "ceint:conjugaison-4-blanche": [
@@ -67515,26 +67515,6 @@ Object.assign(window.CARTES_FC, {
    "Avec un <b>imparfait</b> dans la phrase (état, explication), on emploie le <b>plus-que-parfait</b> ; avec <i>quand, dès que</i> et un <b>passé simple</b>, le passé antérieur."
   ],
   [
-   "Quand tu <b>……</b> <span class=\"vb-inf\">(lire · futur antérieur)</span> ce livre, prête-le-moi.",
-   "auras lu",
-   [
-    "auras lu",
-    "liras",
-    "avais lu"
-   ],
-   "Un <b>temps composé</b> = auxiliaire <i>être</i> ou <i>avoir</i> conjugué + participe passé. L’auxiliaire est au futur pour le <b>futur antérieur</b> (<i>aura fini</i>), au passé simple pour le <b>passé antérieur</b> (<i>eut fini</i>), à l’imparfait pour le <b>plus-que-parfait</b> (<i>avait fini</i>), au conditionnel pour le <b>conditionnel passé</b> (<i>aurait fini</i>)."
-  ],
-  [
-   "Dès que nous <b>……</b> <span class=\"vb-inf\">(arriver · futur antérieur)</span>, nous t’appellerons.",
-   "serons arrivés",
-   [
-    "serons arrivés",
-    "aurons arrivé",
-    "arriverons"
-   ],
-   "Un <b>temps composé</b> = auxiliaire <i>être</i> ou <i>avoir</i> conjugué + participe passé. L’auxiliaire est au futur pour le <b>futur antérieur</b> (<i>aura fini</i>), au passé simple pour le <b>passé antérieur</b> (<i>eut fini</i>), à l’imparfait pour le <b>plus-que-parfait</b> (<i>avait fini</i>), au conditionnel pour le <b>conditionnel passé</b> (<i>aurait fini</i>)."
-  ],
-  [
    "Lorsqu’il <b>……</b> <span class=\"vb-inf\">(terminer · passé antérieur)</span> sa lettre, il la cacheta.",
    "eut terminé",
    [
@@ -67565,26 +67545,6 @@ Object.assign(window.CARTES_FC, {
    "Un <b>temps composé</b> = auxiliaire <i>être</i> ou <i>avoir</i> conjugué + participe passé. L’auxiliaire est au futur pour le <b>futur antérieur</b> (<i>aura fini</i>), au passé simple pour le <b>passé antérieur</b> (<i>eut fini</i>), à l’imparfait pour le <b>plus-que-parfait</b> (<i>avait fini</i>), au conditionnel pour le <b>conditionnel passé</b> (<i>aurait fini</i>)."
   ],
   [
-   "Si tu m’avais écouté, tu <b>……</b> <span class=\"vb-inf\">(gagner · conditionnel passé)</span>.",
-   "aurais gagné",
-   [
-    "aurais gagné",
-    "aurai gagné",
-    "avais gagné"
-   ],
-   "Un <b>temps composé</b> = auxiliaire <i>être</i> ou <i>avoir</i> conjugué + participe passé. L’auxiliaire est au futur pour le <b>futur antérieur</b> (<i>aura fini</i>), au passé simple pour le <b>passé antérieur</b> (<i>eut fini</i>), à l’imparfait pour le <b>plus-que-parfait</b> (<i>avait fini</i>), au conditionnel pour le <b>conditionnel passé</b> (<i>aurait fini</i>)."
-  ],
-  [
-   "Quand elle <b>……</b> <span class=\"vb-inf\">(finir · futur antérieur)</span>, elle sortira.",
-   "aura fini",
-   [
-    "aura fini",
-    "finira",
-    "aurait fini"
-   ],
-   "Un <b>temps composé</b> = auxiliaire <i>être</i> ou <i>avoir</i> conjugué + participe passé. L’auxiliaire est au futur pour le <b>futur antérieur</b> (<i>aura fini</i>), au passé simple pour le <b>passé antérieur</b> (<i>eut fini</i>), à l’imparfait pour le <b>plus-que-parfait</b> (<i>avait fini</i>), au conditionnel pour le <b>conditionnel passé</b> (<i>aurait fini</i>)."
-  ],
-  [
    "À peine <b>……</b> <span class=\"vb-inf\">(sortir · passé antérieur)</span> qu’il se mit à pleuvoir.",
    "fut-il sorti",
    [
@@ -67593,16 +67553,6 @@ Object.assign(window.CARTES_FC, {
     "était-il sorti"
    ],
    "Un <b>temps composé</b> = auxiliaire <i>être</i> ou <i>avoir</i> conjugué + participe passé. L’auxiliaire est au futur pour le <b>futur antérieur</b> (<i>aura fini</i>), au passé simple pour le <b>passé antérieur</b> (<i>eut fini</i>), à l’imparfait pour le <b>plus-que-parfait</b> (<i>avait fini</i>), au conditionnel pour le <b>conditionnel passé</b> (<i>aurait fini</i>)."
-  ],
-  [
-   "Quand nous <b>……</b> <span class=\"vb-inf\">(diner · futur antérieur)</span>, nous jouerons aux cartes.",
-   "aurons diné",
-   [
-    "aurons diné",
-    "dinerons",
-    "avions diné"
-   ],
-   "<b>Plus-que-parfait</b> = auxiliaire à l’imparfait + participe (action antérieure dans le passé). <b>Futur antérieur</b> = auxiliaire au futur + participe (action terminée avant une autre action future). Avec <i>être</i>, le participe s’accorde avec le sujet."
   ],
   [
    "Elle était triste car son chat <b>……</b> <span class=\"vb-inf\">(disparaitre · plus-que-parfait)</span>.",
@@ -67625,32 +67575,12 @@ Object.assign(window.CARTES_FC, {
    "<b>Plus-que-parfait</b> = auxiliaire à l’imparfait + participe (action antérieure dans le passé). <b>Futur antérieur</b> = auxiliaire au futur + participe (action terminée avant une autre action future). Avec <i>être</i>, le participe s’accorde avec le sujet."
   ],
   [
-   "Dans une heure, j’<b>……</b> <span class=\"vb-inf\">(terminer · futur antérieur)</span> mon devoir.",
-   "aurai terminé",
-   [
-    "aurai terminé",
-    "aurais terminé",
-    "avais terminé"
-   ],
-   "<b>Plus-que-parfait</b> = auxiliaire à l’imparfait + participe (action antérieure dans le passé). <b>Futur antérieur</b> = auxiliaire au futur + participe (action terminée avant une autre action future). Avec <i>être</i>, le participe s’accorde avec le sujet."
-  ],
-  [
    "Lina <b>……</b> <span class=\"vb-inf\">(descendre · plus-que-parfait)</span> trop vite et elle était tombée.",
    "était descendue",
    [
     "était descendue",
     "avait descendu",
     "était descendu"
-   ],
-   "<b>Plus-que-parfait</b> = auxiliaire à l’imparfait + participe (action antérieure dans le passé). <b>Futur antérieur</b> = auxiliaire au futur + participe (action terminée avant une autre action future). Avec <i>être</i>, le participe s’accorde avec le sujet."
-  ],
-  [
-   "Lorsque vous <b>……</b> <span class=\"vb-inf\">(lire · futur antérieur)</span> ce roman, rendez-le.",
-   "aurez lu",
-   [
-    "aurez lu",
-    "lirez",
-    "auriez lu"
    ],
    "<b>Plus-que-parfait</b> = auxiliaire à l’imparfait + participe (action antérieure dans le passé). <b>Futur antérieur</b> = auxiliaire au futur + participe (action terminée avant une autre action future). Avec <i>être</i>, le participe s’accorde avec le sujet."
   ]
@@ -67845,6 +67775,76 @@ Object.assign(window.CARTES_FC, {
     "conditionnel passé"
    ],
    "Futur antérieur : <i>aurai, auras, aura…</i> ; conditionnel passé : <b><i>aurais, aurait, aurions…</i></b> (avec un <i>-i-</i>)."
+  ],
+  [
+   "Quand tu <b>……</b> <span class=\"vb-inf\">(lire · futur antérieur)</span> ce livre, prête-le-moi.",
+   "auras lu",
+   [
+    "auras lu",
+    "liras",
+    "avais lu"
+   ],
+   "Un <b>temps composé</b> = auxiliaire <i>être</i> ou <i>avoir</i> conjugué + participe passé. L’auxiliaire est au futur pour le <b>futur antérieur</b> (<i>aura fini</i>), au passé simple pour le <b>passé antérieur</b> (<i>eut fini</i>), à l’imparfait pour le <b>plus-que-parfait</b> (<i>avait fini</i>), au conditionnel pour le <b>conditionnel passé</b> (<i>aurait fini</i>)."
+  ],
+  [
+   "Dès que nous <b>……</b> <span class=\"vb-inf\">(arriver · futur antérieur)</span>, nous t’appellerons.",
+   "serons arrivés",
+   [
+    "serons arrivés",
+    "aurons arrivé",
+    "arriverons"
+   ],
+   "Un <b>temps composé</b> = auxiliaire <i>être</i> ou <i>avoir</i> conjugué + participe passé. L’auxiliaire est au futur pour le <b>futur antérieur</b> (<i>aura fini</i>), au passé simple pour le <b>passé antérieur</b> (<i>eut fini</i>), à l’imparfait pour le <b>plus-que-parfait</b> (<i>avait fini</i>), au conditionnel pour le <b>conditionnel passé</b> (<i>aurait fini</i>)."
+  ],
+  [
+   "Si tu m’avais écouté, tu <b>……</b> <span class=\"vb-inf\">(gagner · conditionnel passé)</span>.",
+   "aurais gagné",
+   [
+    "aurais gagné",
+    "aurai gagné",
+    "avais gagné"
+   ],
+   "Un <b>temps composé</b> = auxiliaire <i>être</i> ou <i>avoir</i> conjugué + participe passé. L’auxiliaire est au futur pour le <b>futur antérieur</b> (<i>aura fini</i>), au passé simple pour le <b>passé antérieur</b> (<i>eut fini</i>), à l’imparfait pour le <b>plus-que-parfait</b> (<i>avait fini</i>), au conditionnel pour le <b>conditionnel passé</b> (<i>aurait fini</i>)."
+  ],
+  [
+   "Quand elle <b>……</b> <span class=\"vb-inf\">(finir · futur antérieur)</span>, elle sortira.",
+   "aura fini",
+   [
+    "aura fini",
+    "finira",
+    "aurait fini"
+   ],
+   "Un <b>temps composé</b> = auxiliaire <i>être</i> ou <i>avoir</i> conjugué + participe passé. L’auxiliaire est au futur pour le <b>futur antérieur</b> (<i>aura fini</i>), au passé simple pour le <b>passé antérieur</b> (<i>eut fini</i>), à l’imparfait pour le <b>plus-que-parfait</b> (<i>avait fini</i>), au conditionnel pour le <b>conditionnel passé</b> (<i>aurait fini</i>)."
+  ],
+  [
+   "Quand nous <b>……</b> <span class=\"vb-inf\">(diner · futur antérieur)</span>, nous jouerons aux cartes.",
+   "aurons diné",
+   [
+    "aurons diné",
+    "dinerons",
+    "avions diné"
+   ],
+   "<b>Plus-que-parfait</b> = auxiliaire à l’imparfait + participe (action antérieure dans le passé). <b>Futur antérieur</b> = auxiliaire au futur + participe (action terminée avant une autre action future). Avec <i>être</i>, le participe s’accorde avec le sujet."
+  ],
+  [
+   "Dans une heure, j’<b>……</b> <span class=\"vb-inf\">(terminer · futur antérieur)</span> mon devoir.",
+   "aurai terminé",
+   [
+    "aurai terminé",
+    "aurais terminé",
+    "avais terminé"
+   ],
+   "<b>Plus-que-parfait</b> = auxiliaire à l’imparfait + participe (action antérieure dans le passé). <b>Futur antérieur</b> = auxiliaire au futur + participe (action terminée avant une autre action future). Avec <i>être</i>, le participe s’accorde avec le sujet."
+  ],
+  [
+   "Lorsque vous <b>……</b> <span class=\"vb-inf\">(lire · futur antérieur)</span> ce roman, rendez-le.",
+   "aurez lu",
+   [
+    "aurez lu",
+    "lirez",
+    "auriez lu"
+   ],
+   "<b>Plus-que-parfait</b> = auxiliaire à l’imparfait + participe (action antérieure dans le passé). <b>Futur antérieur</b> = auxiliaire au futur + participe (action terminée avant une autre action future). Avec <i>être</i>, le participe s’accorde avec le sujet."
   ]
  ],
  "ceint:conjugaison-4-verte": [
@@ -69411,144 +69411,6 @@ Object.assign(window.CARTES_FC, {
     "passé simple"
    ],
    "Avec <i>je</i>, le passé simple des verbes en <i>-er</i> finit par <b><i>-ai</i></b>, l’imparfait par <b><i>-ais</i></b>."
-  ],
-  [
-   "<i>Le ciel <b>……</b> gris ; tout à coup, la foudre tomba. (être)</i>",
-   "était",
-   [
-    "était",
-    "fut"
-   ],
-   "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
-  ],
-  [
-   "<i>Nous marchions depuis une heure quand l’orage <b>……</b> . (éclater)</i>",
-   "éclata",
-   [
-    "éclatait",
-    "éclata"
-   ],
-   "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
-  ],
-  [
-   "<i>Chaque matin, le vieil homme <b>……</b> son jardin. (arroser)</i>",
-   "arrosait",
-   [
-    "arrosait",
-    "arrosa"
-   ],
-   "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
-  ],
-  [
-   "<i>Soudain, un bruit <b>……</b> le silence. (briser)</i>",
-   "brisa",
-   [
-    "brisait",
-    "brisa"
-   ],
-   "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
-  ],
-  [
-   "<i>Le château <b>……</b> sur une colline. (se dresser)</i>",
-   "se dressait",
-   [
-    "se dressait",
-    "se dressa"
-   ],
-   "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
-  ],
-  [
-   "<i>Un jour, le prince <b>……</b> au village. (arriver)</i>",
-   "arriva",
-   [
-    "arrivait",
-    "arriva"
-   ],
-   "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
-  ],
-  [
-   "<i>Les enfants <b>……</b> dans la cour quand la cloche sonna. (jouer)</i>",
-   "jouaient",
-   [
-    "jouaient",
-    "jouèrent"
-   ],
-   "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
-  ],
-  [
-   "<i>Le chevalier ouvrit la porte, <b>……</b> et s’assit. (entrer)</i>",
-   "entra",
-   [
-    "entrait",
-    "entra"
-   ],
-   "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
-  ],
-  [
-   "Dans <i>Le vieux marin <b>racontait</b> toujours la même histoire.</i>, le verbe en gras exprime…",
-   "une habitude",
-   [
-    "une description",
-    "une habitude",
-    "une action en cours",
-    "une action soudaine"
-   ],
-   "L’<b>imparfait</b> sert à décrire, à exprimer une habitude ou une action en cours (arrière-plan). Le <b>passé simple</b> exprime une action brève, soudaine, qui fait avancer le récit (premier plan)."
-  ],
-  [
-   "Dans <i>Soudain, la porte <b>s’ouvrit</b>.</i>, le verbe en gras exprime…",
-   "une action soudaine",
-   [
-    "une description",
-    "une habitude",
-    "une action en cours",
-    "une action soudaine"
-   ],
-   "L’<b>imparfait</b> sert à décrire, à exprimer une habitude ou une action en cours (arrière-plan). Le <b>passé simple</b> exprime une action brève, soudaine, qui fait avancer le récit (premier plan)."
-  ],
-  [
-   "Dans <i>La mer <b>était</b> calme et le ciel bleu.</i>, le verbe en gras exprime…",
-   "une description",
-   [
-    "une description",
-    "une habitude",
-    "une action en cours",
-    "une action soudaine"
-   ],
-   "L’<b>imparfait</b> sert à décrire, à exprimer une habitude ou une action en cours (arrière-plan). Le <b>passé simple</b> exprime une action brève, soudaine, qui fait avancer le récit (premier plan)."
-  ],
-  [
-   "Dans <i>Il <b>lisait</b> quand on frappa.</i>, le verbe en gras exprime…",
-   "une action en cours",
-   [
-    "une description",
-    "une habitude",
-    "une action en cours",
-    "une action soudaine"
-   ],
-   "L’<b>imparfait</b> sert à décrire, à exprimer une habitude ou une action en cours (arrière-plan). Le <b>passé simple</b> exprime une action brève, soudaine, qui fait avancer le récit (premier plan)."
-  ],
-  [
-   "Dans <i>Le chevalier <b>sauta</b> sur son cheval.</i>, le verbe en gras exprime…",
-   "une action soudaine",
-   [
-    "une description",
-    "une habitude",
-    "une action en cours",
-    "une action soudaine"
-   ],
-   "L’<b>imparfait</b> sert à décrire, à exprimer une habitude ou une action en cours (arrière-plan). Le <b>passé simple</b> exprime une action brève, soudaine, qui fait avancer le récit (premier plan)."
-  ],
-  [
-   "Dans <i>Chaque été, nous <b>allions</b> chez nos cousins.</i>, le verbe en gras exprime…",
-   "une habitude",
-   [
-    "une description",
-    "une habitude",
-    "une action en cours",
-    "une action soudaine"
-   ],
-   "L’<b>imparfait</b> sert à décrire, à exprimer une habitude ou une action en cours (arrière-plan). Le <b>passé simple</b> exprime une action brève, soudaine, qui fait avancer le récit (premier plan)."
   ]
  ],
  "ceint:conjugaison-5-marron": [
@@ -69999,6 +69861,144 @@ Object.assign(window.CARTES_FC, {
     "sonna"
    ],
    "Le <b>passé simple</b> exprime les actions de <b>premier plan</b> (brèves, qui font avancer le récit) ; l’<b>imparfait</b> exprime l’<b>arrière-plan</b> (décor, actions en cours)."
+  ],
+  [
+   "<i>Le ciel <b>……</b> gris ; tout à coup, la foudre tomba. (être)</i>",
+   "était",
+   [
+    "était",
+    "fut"
+   ],
+   "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
+  ],
+  [
+   "<i>Nous marchions depuis une heure quand l’orage <b>……</b> . (éclater)</i>",
+   "éclata",
+   [
+    "éclatait",
+    "éclata"
+   ],
+   "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
+  ],
+  [
+   "<i>Chaque matin, le vieil homme <b>……</b> son jardin. (arroser)</i>",
+   "arrosait",
+   [
+    "arrosait",
+    "arrosa"
+   ],
+   "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
+  ],
+  [
+   "<i>Soudain, un bruit <b>……</b> le silence. (briser)</i>",
+   "brisa",
+   [
+    "brisait",
+    "brisa"
+   ],
+   "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
+  ],
+  [
+   "<i>Le château <b>……</b> sur une colline. (se dresser)</i>",
+   "se dressait",
+   [
+    "se dressait",
+    "se dressa"
+   ],
+   "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
+  ],
+  [
+   "<i>Un jour, le prince <b>……</b> au village. (arriver)</i>",
+   "arriva",
+   [
+    "arrivait",
+    "arriva"
+   ],
+   "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
+  ],
+  [
+   "<i>Les enfants <b>……</b> dans la cour quand la cloche sonna. (jouer)</i>",
+   "jouaient",
+   [
+    "jouaient",
+    "jouèrent"
+   ],
+   "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
+  ],
+  [
+   "<i>Le chevalier ouvrit la porte, <b>……</b> et s’assit. (entrer)</i>",
+   "entra",
+   [
+    "entrait",
+    "entra"
+   ],
+   "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
+  ],
+  [
+   "Dans <i>Le vieux marin <b>racontait</b> toujours la même histoire.</i>, le verbe en gras exprime…",
+   "une habitude",
+   [
+    "une description",
+    "une habitude",
+    "une action en cours",
+    "une action soudaine"
+   ],
+   "L’<b>imparfait</b> sert à décrire, à exprimer une habitude ou une action en cours (arrière-plan). Le <b>passé simple</b> exprime une action brève, soudaine, qui fait avancer le récit (premier plan)."
+  ],
+  [
+   "Dans <i>Soudain, la porte <b>s’ouvrit</b>.</i>, le verbe en gras exprime…",
+   "une action soudaine",
+   [
+    "une description",
+    "une habitude",
+    "une action en cours",
+    "une action soudaine"
+   ],
+   "L’<b>imparfait</b> sert à décrire, à exprimer une habitude ou une action en cours (arrière-plan). Le <b>passé simple</b> exprime une action brève, soudaine, qui fait avancer le récit (premier plan)."
+  ],
+  [
+   "Dans <i>La mer <b>était</b> calme et le ciel bleu.</i>, le verbe en gras exprime…",
+   "une description",
+   [
+    "une description",
+    "une habitude",
+    "une action en cours",
+    "une action soudaine"
+   ],
+   "L’<b>imparfait</b> sert à décrire, à exprimer une habitude ou une action en cours (arrière-plan). Le <b>passé simple</b> exprime une action brève, soudaine, qui fait avancer le récit (premier plan)."
+  ],
+  [
+   "Dans <i>Il <b>lisait</b> quand on frappa.</i>, le verbe en gras exprime…",
+   "une action en cours",
+   [
+    "une description",
+    "une habitude",
+    "une action en cours",
+    "une action soudaine"
+   ],
+   "L’<b>imparfait</b> sert à décrire, à exprimer une habitude ou une action en cours (arrière-plan). Le <b>passé simple</b> exprime une action brève, soudaine, qui fait avancer le récit (premier plan)."
+  ],
+  [
+   "Dans <i>Le chevalier <b>sauta</b> sur son cheval.</i>, le verbe en gras exprime…",
+   "une action soudaine",
+   [
+    "une description",
+    "une habitude",
+    "une action en cours",
+    "une action soudaine"
+   ],
+   "L’<b>imparfait</b> sert à décrire, à exprimer une habitude ou une action en cours (arrière-plan). Le <b>passé simple</b> exprime une action brève, soudaine, qui fait avancer le récit (premier plan)."
+  ],
+  [
+   "Dans <i>Chaque été, nous <b>allions</b> chez nos cousins.</i>, le verbe en gras exprime…",
+   "une habitude",
+   [
+    "une description",
+    "une habitude",
+    "une action en cours",
+    "une action soudaine"
+   ],
+   "L’<b>imparfait</b> sert à décrire, à exprimer une habitude ou une action en cours (arrière-plan). Le <b>passé simple</b> exprime une action brève, soudaine, qui fait avancer le récit (premier plan)."
   ]
  ],
  "ceint:conjugaison-5-orange": [
@@ -70401,176 +70401,6 @@ Object.assign(window.CARTES_FC, {
     "plus-que-parfait"
    ],
    "Plus-que-parfait : auxiliaire à l’<b>imparfait</b> + participe ; passé composé : auxiliaire au présent."
-  ],
-  [
-   "<i>Hier, Malik ___ au marché.</i>",
-   "est allé",
-   [
-    "est allé",
-    "a allé",
-    "est allée"
-   ],
-   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Hier, nous ___ nos devoirs.</i>",
-   "avons fait",
-   [
-    "avons fait",
-    "sommes faits",
-    "faisons"
-   ],
-   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Hier, Sarah ___ en retard.</i>",
-   "est arrivée",
-   [
-    "est arrivée",
-    "a arrivé",
-    "est arrivé"
-   ],
-   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Hier, les enfants ___ dans la piscine.</i>",
-   "ont nagé",
-   [
-    "ont nagé",
-    "sont nagés",
-    "ont nagés"
-   ],
-   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Hier, mes cousines ___ à la maison.</i>",
-   "sont restées",
-   [
-    "sont restées",
-    "ont resté",
-    "sont restés"
-   ],
-   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Hier, tu ___ ta grand-mère.</i>",
-   "as appelé",
-   [
-    "as appelé",
-    "es appelé",
-    "as appeler"
-   ],
-   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Hier, le chat ___ du toit.</i>",
-   "est tombé",
-   [
-    "est tombé",
-    "a tombé",
-    "tombé"
-   ],
-   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Hier, vous ___ un gâteau.</i>",
-   "avez préparé",
-   [
-    "avez préparé",
-    "êtes préparés",
-    "avez préparer"
-   ],
-   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Hier, mon père ___ très tard.</i>",
-   "est rentré",
-   [
-    "est rentré",
-    "a rentré",
-    "rentré"
-   ],
-   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Hier, nous ___ un bon film.</i>",
-   "avons vu",
-   [
-    "avons vu",
-    "sommes vus",
-    "avons vus"
-   ],
-   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Hier, ma sœur ___ à 7 heures.</i>",
-   "est née",
-   [
-    "est née",
-    "a né",
-    "est né"
-   ],
-   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Hier, Adam et Lou ___ de chez eux à 8 heures.</i>",
-   "sont sortis",
-   [
-    "sont sortis",
-    "ont sorti",
-    "sont sorti"
-   ],
-   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Ce matin, Inès ___ de bonne heure.</i>",
-   "s’est levée",
-   [
-    "s’est levée",
-    "a levé",
-    "s’est levé"
-   ],
-   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Ce matin, nous ___ le bus.</i>",
-   "avons pris",
-   [
-    "avons pris",
-    "sommes pris",
-    "avons prit"
-   ],
-   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Ce matin, mes frères ___ à l’école à pied.</i>",
-   "sont allés",
-   [
-    "sont allés",
-    "ont allé",
-    "sont allé"
-   ],
-   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Ce matin, tu ___ ton petit déjeuner.</i>",
-   "as mangé",
-   [
-    "as mangé",
-    "es mangé",
-    "as manger"
-   ],
-   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Ce matin, les filles ___ en retard.</i>",
-   "sont arrivées",
-   [
-    "sont arrivées",
-    "ont arrivé",
-    "sont arrivés"
-   ],
-   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
   ]
  ],
  "ceint:conjugaison-5-verte": [
@@ -71547,42 +71377,12 @@ Object.assign(window.CARTES_FC, {
    "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
   ],
   [
-   "Dans <i>Bien qu’elle soit fatiguée, elle continue.</i>, la subordonnée <i>Bien qu’elle soit fatiguée</i> exprime…",
-   "la concession",
-   [
-    "la concession",
-    "la cause",
-    "le temps"
-   ],
-   "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
-  ],
-  [
-   "Dans <i>Si tu viens, je serai content.</i>, la subordonnée <i>Si tu viens</i> exprime…",
-   "la condition",
-   [
-    "la condition",
-    "la cause",
-    "le temps"
-   ],
-   "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
-  ],
-  [
    "Dans <i>Elle a tellement ri qu’elle en pleure.</i>, la subordonnée <i>qu’elle en pleure</i> exprime…",
    "la conséquence",
    [
     "la conséquence",
     "la cause",
     "le temps"
-   ],
-   "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
-  ],
-  [
-   "Dans <i>Dès que le film commence, on se tait.</i>, la subordonnée <i>Dès que le film commence</i> exprime…",
-   "le temps",
-   [
-    "le temps",
-    "la cause",
-    "la conséquence"
    ],
    "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
   ],
@@ -71607,40 +71407,10 @@ Object.assign(window.CARTES_FC, {
    "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
   ],
   [
-   "Dans <i>Même si tu insistes, je ne cèderai pas.</i>, la subordonnée <i>Même si tu insistes</i> exprime…",
-   "la concession",
-   [
-    "la concession",
-    "la cause",
-    "le temps"
-   ],
-   "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
-  ],
-  [
-   "Dans <i>Avant que la nuit tombe, rentrons.</i>, la subordonnée <i>Avant que la nuit tombe</i> exprime…",
-   "le temps",
-   [
-    "le temps",
-    "la cause",
-    "la conséquence"
-   ],
-   "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
-  ],
-  [
    "Dans <i>Il parle si fort que tout le monde l’entend.</i>, la subordonnée <i>que tout le monde l’entend</i> exprime…",
    "la conséquence",
    [
     "la conséquence",
-    "la cause",
-    "le temps"
-   ],
-   "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
-  ],
-  [
-   "Dans <i>Au cas où il pleuvrait, prends un parapluie.</i>, la subordonnée <i>Au cas où il pleuvrait</i> exprime…",
-   "la condition",
-   [
-    "la condition",
     "la cause",
     "le temps"
    ],
@@ -72348,6 +72118,66 @@ Object.assign(window.CARTES_FC, {
     "serons"
    ],
    "<i>bien que, quoique, avant que, pourvu que</i> + <b>subjonctif</b> ; <i>après que, même si</i> + indicatif ; <i>si</i> + imparfait → conditionnel ; <i>au cas où</i> + conditionnel."
+  ],
+  [
+   "Dans <i>Bien qu’elle soit fatiguée, elle continue.</i>, la subordonnée <i>Bien qu’elle soit fatiguée</i> exprime…",
+   "la concession",
+   [
+    "la concession",
+    "la cause",
+    "le temps"
+   ],
+   "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
+  ],
+  [
+   "Dans <i>Si tu viens, je serai content.</i>, la subordonnée <i>Si tu viens</i> exprime…",
+   "la condition",
+   [
+    "la condition",
+    "la cause",
+    "le temps"
+   ],
+   "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
+  ],
+  [
+   "Dans <i>Dès que le film commence, on se tait.</i>, la subordonnée <i>Dès que le film commence</i> exprime…",
+   "le temps",
+   [
+    "le temps",
+    "la cause",
+    "la conséquence"
+   ],
+   "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
+  ],
+  [
+   "Dans <i>Même si tu insistes, je ne cèderai pas.</i>, la subordonnée <i>Même si tu insistes</i> exprime…",
+   "la concession",
+   [
+    "la concession",
+    "la cause",
+    "le temps"
+   ],
+   "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
+  ],
+  [
+   "Dans <i>Avant que la nuit tombe, rentrons.</i>, la subordonnée <i>Avant que la nuit tombe</i> exprime…",
+   "le temps",
+   [
+    "le temps",
+    "la cause",
+    "la conséquence"
+   ],
+   "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
+  ],
+  [
+   "Dans <i>Au cas où il pleuvrait, prends un parapluie.</i>, la subordonnée <i>Au cas où il pleuvrait</i> exprime…",
+   "la condition",
+   [
+    "la condition",
+    "la cause",
+    "le temps"
+   ],
+   "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
   ]
  ],
  "ceint:grammaire-3-marron": [
@@ -73026,6 +72856,78 @@ Object.assign(window.CARTES_FC, {
     "Elle dit qu’elle aimerait partir loin."
    ],
    "Quand le verbe introducteur est au <b>passé</b>, les temps changent (futur → conditionnel, passé composé → plus-que-parfait) et les indicateurs de temps aussi (<i>demain → le lendemain, hier → la veille</i>). Le <b>discours indirect libre</b> rapporte les pensées sans verbe introducteur ni guillemets."
+  ],
+  [
+   "<i>Je me demande pourquoi il est parti.</i> L’interrogation est…",
+   "indirecte",
+   [
+    "directe",
+    "indirecte"
+   ],
+   "L’<b>interrogation directe</b> forme une phrase autonome terminée par un point d’interrogation. L’<b>interrogation indirecte</b> est une subordonnée qui dépend d’un verbe (<i>se demander, ignorer, savoir, dire</i>) : pas d’inversion du sujet, pas de point d’interrogation."
+  ],
+  [
+   "<i>Pourquoi est-il parti ?</i> L’interrogation est…",
+   "directe",
+   [
+    "directe",
+    "indirecte"
+   ],
+   "L’<b>interrogation directe</b> forme une phrase autonome terminée par un point d’interrogation. L’<b>interrogation indirecte</b> est une subordonnée qui dépend d’un verbe (<i>se demander, ignorer, savoir, dire</i>) : pas d’inversion du sujet, pas de point d’interrogation."
+  ],
+  [
+   "<i>Dis-moi ce que tu veux.</i> L’interrogation est…",
+   "indirecte",
+   [
+    "directe",
+    "indirecte"
+   ],
+   "L’<b>interrogation directe</b> forme une phrase autonome terminée par un point d’interrogation. L’<b>interrogation indirecte</b> est une subordonnée qui dépend d’un verbe (<i>se demander, ignorer, savoir, dire</i>) : pas d’inversion du sujet, pas de point d’interrogation."
+  ],
+  [
+   "<i>Que veux-tu ?</i> L’interrogation est…",
+   "directe",
+   [
+    "directe",
+    "indirecte"
+   ],
+   "L’<b>interrogation directe</b> forme une phrase autonome terminée par un point d’interrogation. L’<b>interrogation indirecte</b> est une subordonnée qui dépend d’un verbe (<i>se demander, ignorer, savoir, dire</i>) : pas d’inversion du sujet, pas de point d’interrogation."
+  ],
+  [
+   "<i>J’ignore s’il viendra.</i> L’interrogation est…",
+   "indirecte",
+   [
+    "directe",
+    "indirecte"
+   ],
+   "L’<b>interrogation directe</b> forme une phrase autonome terminée par un point d’interrogation. L’<b>interrogation indirecte</b> est une subordonnée qui dépend d’un verbe (<i>se demander, ignorer, savoir, dire</i>) : pas d’inversion du sujet, pas de point d’interrogation."
+  ],
+  [
+   "<i>Arrivera-t-elle à l’heure ?</i> L’interrogation est…",
+   "directe",
+   [
+    "directe",
+    "indirecte"
+   ],
+   "L’<b>interrogation directe</b> forme une phrase autonome terminée par un point d’interrogation. L’<b>interrogation indirecte</b> est une subordonnée qui dépend d’un verbe (<i>se demander, ignorer, savoir, dire</i>) : pas d’inversion du sujet, pas de point d’interrogation."
+  ],
+  [
+   "<i>Elle voudrait savoir qui a gagné.</i> L’interrogation est…",
+   "indirecte",
+   [
+    "directe",
+    "indirecte"
+   ],
+   "L’<b>interrogation directe</b> forme une phrase autonome terminée par un point d’interrogation. L’<b>interrogation indirecte</b> est une subordonnée qui dépend d’un verbe (<i>se demander, ignorer, savoir, dire</i>) : pas d’inversion du sujet, pas de point d’interrogation."
+  ],
+  [
+   "<i>Qui a gagné ?</i> L’interrogation est…",
+   "directe",
+   [
+    "directe",
+    "indirecte"
+   ],
+   "L’<b>interrogation directe</b> forme une phrase autonome terminée par un point d’interrogation. L’<b>interrogation indirecte</b> est une subordonnée qui dépend d’un verbe (<i>se demander, ignorer, savoir, dire</i>) : pas d’inversion du sujet, pas de point d’interrogation."
   ]
  ],
  "ceint:grammaire-3-verte": [
@@ -73227,6 +73129,106 @@ Object.assign(window.CARTES_FC, {
     "Tu trouves ce plat trop salé."
    ],
    "Cherche un <b>COD</b> suivi d’un mot qui le <b>caractérise</b> grâce au verbe."
+  ],
+  [
+   "Quelle est la fonction du mot souligné ?<br>Une <u>douce</u> musique s’élève.",
+   "Épithète",
+   [
+    "Épithète",
+    "Attribut du sujet",
+    "Attribut du COD"
+   ],
+   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
+  ],
+  [
+   "Quelle est la fonction du mot souligné ?<br>Cette musique est <u>douce</u>.",
+   "Attribut du sujet",
+   [
+    "Épithète",
+    "Attribut du sujet",
+    "Attribut du COD"
+   ],
+   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
+  ],
+  [
+   "Quelle est la fonction du mot souligné ?<br>Je trouve cette musique <u>douce</u>.",
+   "Attribut du COD",
+   [
+    "Épithète",
+    "Attribut du sujet",
+    "Attribut du COD"
+   ],
+   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
+  ],
+  [
+   "Quelle est la fonction du mot souligné ?<br>Il a un chien <u>noir</u>.",
+   "Épithète",
+   [
+    "Épithète",
+    "Attribut du sujet",
+    "Attribut du COD"
+   ],
+   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
+  ],
+  [
+   "Quelle est la fonction du mot souligné ?<br>Son chien semble <u>malade</u>.",
+   "Attribut du sujet",
+   [
+    "Épithète",
+    "Attribut du sujet",
+    "Attribut du COD"
+   ],
+   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
+  ],
+  [
+   "Quelle est la fonction du mot souligné ?<br>On a nommé Lina <u>déléguée</u>.",
+   "Attribut du COD",
+   [
+    "Épithète",
+    "Attribut du sujet",
+    "Attribut du COD"
+   ],
+   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
+  ],
+  [
+   "Quelle est la fonction du mot souligné ?<br>Les <u>vieilles</u> maisons s’effondrent.",
+   "Épithète",
+   [
+    "Épithète",
+    "Attribut du sujet",
+    "Attribut du COD"
+   ],
+   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
+  ],
+  [
+   "Quelle est la fonction du mot souligné ?<br>Ces maisons deviennent <u>vieilles</u>.",
+   "Attribut du sujet",
+   [
+    "Épithète",
+    "Attribut du sujet",
+    "Attribut du COD"
+   ],
+   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
+  ],
+  [
+   "Quelle est la fonction du mot souligné ?<br>Ses amis le croient <u>malin</u>.",
+   "Attribut du COD",
+   [
+    "Épithète",
+    "Attribut du sujet",
+    "Attribut du COD"
+   ],
+   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
+  ],
+  [
+   "Quelle est la fonction du mot souligné ?<br>Il porte une veste <u>chaude</u>.",
+   "Épithète",
+   [
+    "Épithète",
+    "Attribut du sujet",
+    "Attribut du COD"
+   ],
+   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
   ]
  ],
  "ceint:grammaire-4-blanche": [
@@ -73379,6 +73381,126 @@ Object.assign(window.CARTES_FC, {
     "il pleuve"
    ],
    "Il y a autant de <b>propositions</b> que de verbes conjugués. Elles peuvent être juxtaposées (ponctuation), coordonnées (<i>mais, ou, et, or, ni, car</i>) ou subordonnées (mot subordonnant)."
+  ],
+  [
+   "Combien de propositions dans <i>Je pense que tu as raison.</i> ?",
+   "2",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   "On compte les <b>verbes conjugués</b> : il y a autant de propositions que de verbes conjugués."
+  ],
+  [
+   "Combien de propositions dans <i>Le soleil se lève.</i> ?",
+   "1",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   "On compte les <b>verbes conjugués</b> : il y a autant de propositions que de verbes conjugués."
+  ],
+  [
+   "Combien de propositions dans <i>Il dit qu’il viendra quand il aura fini.</i> ?",
+   "3",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   "On compte les <b>verbes conjugués</b> : il y a autant de propositions que de verbes conjugués."
+  ],
+  [
+   "Combien de propositions dans <i>Elle lit, son frère dessine, leur mère cuisine.</i> ?",
+   "3",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   "On compte les <b>verbes conjugués</b> : il y a autant de propositions que de verbes conjugués."
+  ],
+  [
+   "Combien de propositions dans <i>Le garçon qui parle est mon cousin.</i> ?",
+   "2",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   "On compte les <b>verbes conjugués</b> : il y a autant de propositions que de verbes conjugués."
+  ],
+  [
+   "Combien de propositions dans <i>Nous partirons demain matin.</i> ?",
+   "1",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   "On compte les <b>verbes conjugués</b> : il y a autant de propositions que de verbes conjugués."
+  ],
+  [
+   "Combien de propositions dans <i>Si tu veux, nous irons au parc quand il fera beau.</i> ?",
+   "3",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   "On compte les <b>verbes conjugués</b> : il y a autant de propositions que de verbes conjugués."
+  ],
+  [
+   "Combien de propositions dans <i>Il court vite mais il perd.</i> ?",
+   "2",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   "On compte les <b>verbes conjugués</b> : il y a autant de propositions que de verbes conjugués."
+  ],
+  [
+   "Dans <i>Quand la nuit tombe, les chouettes chassent.</i>, quelle est la proposition principale ?",
+   "les chouettes chassent",
+   [
+    "les chouettes chassent",
+    "Quand la nuit tombe",
+    "la nuit tombe"
+   ],
+   "La <b>principale</b> ne commence pas par un mot subordonnant et ne dépend d’aucune autre proposition. Quand on supprime la subordonnée, il reste la principale."
+  ],
+  [
+   "Dans <i>Le gâteau que tu as fait est délicieux.</i>, quelle est la proposition principale ?",
+   "Le gâteau est délicieux",
+   [
+    "Le gâteau est délicieux",
+    "que tu as fait",
+    "tu as fait"
+   ],
+   "La <b>principale</b> ne commence pas par un mot subordonnant et ne dépend d’aucune autre proposition. Quand on supprime la subordonnée, il reste la principale."
+  ],
+  [
+   "Dans <i>Je crois qu’il va pleuvoir.</i>, quelle est la proposition principale ?",
+   "Je crois",
+   [
+    "Je crois",
+    "qu’il va pleuvoir",
+    "il va pleuvoir"
+   ],
+   "La <b>principale</b> ne commence pas par un mot subordonnant et ne dépend d’aucune autre proposition. Quand on supprime la subordonnée, il reste la principale."
+  ],
+  [
+   "Dans <i>Puisque tu insistes, je viens.</i>, quelle est la proposition principale ?",
+   "je viens",
+   [
+    "je viens",
+    "Puisque tu insistes",
+    "tu insistes"
+   ],
+   "La <b>principale</b> ne commence pas par un mot subordonnant et ne dépend d’aucune autre proposition. Quand on supprime la subordonnée, il reste la principale."
   ]
  ],
  "ceint:grammaire-4-bleue": [
@@ -73978,106 +74100,6 @@ Object.assign(window.CARTES_FC, {
    "Le pronom relatif a une <b>fonction dans la relative</b> ; la relative entière est <b>complément de l’antécédent</b>."
   ],
   [
-   "Quelle est la fonction du mot souligné ?<br>Une <u>douce</u> musique s’élève.",
-   "Épithète",
-   [
-    "Épithète",
-    "Attribut du sujet",
-    "Attribut du COD"
-   ],
-   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
-  ],
-  [
-   "Quelle est la fonction du mot souligné ?<br>Cette musique est <u>douce</u>.",
-   "Attribut du sujet",
-   [
-    "Épithète",
-    "Attribut du sujet",
-    "Attribut du COD"
-   ],
-   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
-  ],
-  [
-   "Quelle est la fonction du mot souligné ?<br>Je trouve cette musique <u>douce</u>.",
-   "Attribut du COD",
-   [
-    "Épithète",
-    "Attribut du sujet",
-    "Attribut du COD"
-   ],
-   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
-  ],
-  [
-   "Quelle est la fonction du mot souligné ?<br>Il a un chien <u>noir</u>.",
-   "Épithète",
-   [
-    "Épithète",
-    "Attribut du sujet",
-    "Attribut du COD"
-   ],
-   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
-  ],
-  [
-   "Quelle est la fonction du mot souligné ?<br>Son chien semble <u>malade</u>.",
-   "Attribut du sujet",
-   [
-    "Épithète",
-    "Attribut du sujet",
-    "Attribut du COD"
-   ],
-   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
-  ],
-  [
-   "Quelle est la fonction du mot souligné ?<br>On a nommé Lina <u>déléguée</u>.",
-   "Attribut du COD",
-   [
-    "Épithète",
-    "Attribut du sujet",
-    "Attribut du COD"
-   ],
-   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
-  ],
-  [
-   "Quelle est la fonction du mot souligné ?<br>Les <u>vieilles</u> maisons s’effondrent.",
-   "Épithète",
-   [
-    "Épithète",
-    "Attribut du sujet",
-    "Attribut du COD"
-   ],
-   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
-  ],
-  [
-   "Quelle est la fonction du mot souligné ?<br>Ces maisons deviennent <u>vieilles</u>.",
-   "Attribut du sujet",
-   [
-    "Épithète",
-    "Attribut du sujet",
-    "Attribut du COD"
-   ],
-   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
-  ],
-  [
-   "Quelle est la fonction du mot souligné ?<br>Ses amis le croient <u>malin</u>.",
-   "Attribut du COD",
-   [
-    "Épithète",
-    "Attribut du sujet",
-    "Attribut du COD"
-   ],
-   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
-  ],
-  [
-   "Quelle est la fonction du mot souligné ?<br>Il porte une veste <u>chaude</u>.",
-   "Épithète",
-   [
-    "Épithète",
-    "Attribut du sujet",
-    "Attribut du COD"
-   ],
-   "L’<b>épithète</b> est placée à côté du nom, sans verbe. L’<b>attribut du sujet</b> suit un verbe d’état. L’<b>attribut du COD</b> donne une caractéristique du COD après des verbes comme <i>trouver, nommer, croire, rendre</i>."
-  ],
-  [
    "Dans <i>L’ami à qui j’écris habite à Lyon.</i>, quel est l’antécédent du pronom relatif ?",
    "L’ami",
    [
@@ -74378,126 +74400,6 @@ Object.assign(window.CARTES_FC, {
     "où"
    ],
    "Une circonstancielle commence par une <b>conjonction de subordination</b> qui indique la circonstance (<i>quand, parce que, pour que, avant que, si, bien que</i>)."
-  ],
-  [
-   "Combien de propositions dans <i>Je pense que tu as raison.</i> ?",
-   "2",
-   [
-    "1",
-    "2",
-    "3"
-   ],
-   "On compte les <b>verbes conjugués</b> : il y a autant de propositions que de verbes conjugués."
-  ],
-  [
-   "Combien de propositions dans <i>Le soleil se lève.</i> ?",
-   "1",
-   [
-    "1",
-    "2",
-    "3"
-   ],
-   "On compte les <b>verbes conjugués</b> : il y a autant de propositions que de verbes conjugués."
-  ],
-  [
-   "Combien de propositions dans <i>Il dit qu’il viendra quand il aura fini.</i> ?",
-   "3",
-   [
-    "1",
-    "2",
-    "3"
-   ],
-   "On compte les <b>verbes conjugués</b> : il y a autant de propositions que de verbes conjugués."
-  ],
-  [
-   "Combien de propositions dans <i>Elle lit, son frère dessine, leur mère cuisine.</i> ?",
-   "3",
-   [
-    "1",
-    "2",
-    "3"
-   ],
-   "On compte les <b>verbes conjugués</b> : il y a autant de propositions que de verbes conjugués."
-  ],
-  [
-   "Combien de propositions dans <i>Le garçon qui parle est mon cousin.</i> ?",
-   "2",
-   [
-    "1",
-    "2",
-    "3"
-   ],
-   "On compte les <b>verbes conjugués</b> : il y a autant de propositions que de verbes conjugués."
-  ],
-  [
-   "Combien de propositions dans <i>Nous partirons demain matin.</i> ?",
-   "1",
-   [
-    "1",
-    "2",
-    "3"
-   ],
-   "On compte les <b>verbes conjugués</b> : il y a autant de propositions que de verbes conjugués."
-  ],
-  [
-   "Combien de propositions dans <i>Si tu veux, nous irons au parc quand il fera beau.</i> ?",
-   "3",
-   [
-    "1",
-    "2",
-    "3"
-   ],
-   "On compte les <b>verbes conjugués</b> : il y a autant de propositions que de verbes conjugués."
-  ],
-  [
-   "Combien de propositions dans <i>Il court vite mais il perd.</i> ?",
-   "2",
-   [
-    "1",
-    "2",
-    "3"
-   ],
-   "On compte les <b>verbes conjugués</b> : il y a autant de propositions que de verbes conjugués."
-  ],
-  [
-   "Dans <i>Quand la nuit tombe, les chouettes chassent.</i>, quelle est la proposition principale ?",
-   "les chouettes chassent",
-   [
-    "les chouettes chassent",
-    "Quand la nuit tombe",
-    "la nuit tombe"
-   ],
-   "La <b>principale</b> ne commence pas par un mot subordonnant et ne dépend d’aucune autre proposition. Quand on supprime la subordonnée, il reste la principale."
-  ],
-  [
-   "Dans <i>Le gâteau que tu as fait est délicieux.</i>, quelle est la proposition principale ?",
-   "Le gâteau est délicieux",
-   [
-    "Le gâteau est délicieux",
-    "que tu as fait",
-    "tu as fait"
-   ],
-   "La <b>principale</b> ne commence pas par un mot subordonnant et ne dépend d’aucune autre proposition. Quand on supprime la subordonnée, il reste la principale."
-  ],
-  [
-   "Dans <i>Je crois qu’il va pleuvoir.</i>, quelle est la proposition principale ?",
-   "Je crois",
-   [
-    "Je crois",
-    "qu’il va pleuvoir",
-    "il va pleuvoir"
-   ],
-   "La <b>principale</b> ne commence pas par un mot subordonnant et ne dépend d’aucune autre proposition. Quand on supprime la subordonnée, il reste la principale."
-  ],
-  [
-   "Dans <i>Puisque tu insistes, je viens.</i>, quelle est la proposition principale ?",
-   "je viens",
-   [
-    "je viens",
-    "Puisque tu insistes",
-    "tu insistes"
-   ],
-   "La <b>principale</b> ne commence pas par un mot subordonnant et ne dépend d’aucune autre proposition. Quand on supprime la subordonnée, il reste la principale."
   ]
  ],
  "ceint:grammaire-4-orange": [
@@ -88710,6 +88612,168 @@ Object.assign(window.CARTES_FC, {
     "tous"
    ],
    "L’adjectif de couleur s’accorde, sauf s’il est <b>composé</b> (<i>bleu foncé</i>) ou s’il vient d’un <b>nom</b> (<i>marron</i>) ; <i>rose, mauve, fauve</i> s’accordent. <i>Tout</i> devant un adjectif féminin commençant par une consonne s’accorde (<i>toutes contentes</i>)."
+  ],
+  [
+   "<i>La couleur de ces fleurs ___ . (changer)</i>",
+   "change",
+   [
+    "change",
+    "changent"
+   ],
+   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
+  ],
+  [
+   "<i>C’est nous qui ___ le gâteau. (apporter)</i>",
+   "apportons",
+   [
+    "apportons",
+    "apportent"
+   ],
+   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
+  ],
+  [
+   "<i>C’est vous qui ___ choisi. (avoir)</i>",
+   "avez",
+   [
+    "avez",
+    "ont"
+   ],
+   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
+  ],
+  [
+   "<i>Les clés que mon père ___ sont sur la table. (chercher)</i>",
+   "cherche",
+   [
+    "cherche",
+    "cherchent"
+   ],
+   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
+  ],
+  [
+   "<i>Dans la forêt ___ des loups. (vivre)</i>",
+   "vivent",
+   [
+    "vit",
+    "vivent"
+   ],
+   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
+  ],
+  [
+   "<i>Nous qui ___ ici depuis longtemps, nous savons. (habiter)</i>",
+   "habitons",
+   [
+    "habitons",
+    "habitent"
+   ],
+   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
+  ],
+  [
+   "<i>Le bruit des moteurs ___ les oiseaux. (effrayer)</i>",
+   "effraie",
+   [
+    "effraie",
+    "effraient"
+   ],
+   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
+  ],
+  [
+   "<i>Où ___ tes parents ? (travailler)</i>",
+   "travaillent",
+   [
+    "travaille",
+    "travaillent"
+   ],
+   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
+  ],
+  [
+   "<i>Chacun des joueurs ___ son maillot. (porter)</i>",
+   "porte",
+   [
+    "porte",
+    "portent"
+   ],
+   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
+  ],
+  [
+   "<i>Les élèves de la classe de Lucas ___ . (chanter)</i>",
+   "chantent",
+   [
+    "chante",
+    "chantent"
+   ],
+   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
+  ],
+  [
+   "<i>Ces livres, je les ___ . (adorer)</i>",
+   "adore",
+   [
+    "adore",
+    "adorent"
+   ],
+   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
+  ],
+  [
+   "<i>La plupart des élèves <b>……</b> à l’heure. (arriver)</i>",
+   "arrivent",
+   [
+    "arrive",
+    "arrivent"
+   ],
+   "On cherche le <b>vrai sujet</b> (encadrement par <i>c’est… qui</i>). Avec <i>la plupart</i>, <i>beaucoup</i>, <i>peu</i>, le verbe s’accorde avec le nom complément (souvent au pluriel). Avec <i>chacun</i>, <i>personne</i>, <i>rien</i>, il reste au singulier."
+  ],
+  [
+   "<i>Beaucoup de gens <b>……</b> ce film. (aimer)</i>",
+   "aiment",
+   [
+    "aime",
+    "aiment"
+   ],
+   "On cherche le <b>vrai sujet</b> (encadrement par <i>c’est… qui</i>). Avec <i>la plupart</i>, <i>beaucoup</i>, <i>peu</i>, le verbe s’accorde avec le nom complément (souvent au pluriel). Avec <i>chacun</i>, <i>personne</i>, <i>rien</i>, il reste au singulier."
+  ],
+  [
+   "<i>Personne ne <b>……</b> la réponse. (connaitre)</i>",
+   "connait",
+   [
+    "connait",
+    "connaissent"
+   ],
+   "On cherche le <b>vrai sujet</b> (encadrement par <i>c’est… qui</i>). Avec <i>la plupart</i>, <i>beaucoup</i>, <i>peu</i>, le verbe s’accorde avec le nom complément (souvent au pluriel). Avec <i>chacun</i>, <i>personne</i>, <i>rien</i>, il reste au singulier."
+  ],
+  [
+   "<i>Chacune des filles <b>……</b> un cadeau. (recevoir)</i>",
+   "reçoit",
+   [
+    "reçoit",
+    "reçoivent"
+   ],
+   "On cherche le <b>vrai sujet</b> (encadrement par <i>c’est… qui</i>). Avec <i>la plupart</i>, <i>beaucoup</i>, <i>peu</i>, le verbe s’accorde avec le nom complément (souvent au pluriel). Avec <i>chacun</i>, <i>personne</i>, <i>rien</i>, il reste au singulier."
+  ],
+  [
+   "<i>Rien ne <b>……</b> ici. (bouger)</i>",
+   "bouge",
+   [
+    "bouge",
+    "bougent"
+   ],
+   "On cherche le <b>vrai sujet</b> (encadrement par <i>c’est… qui</i>). Avec <i>la plupart</i>, <i>beaucoup</i>, <i>peu</i>, le verbe s’accorde avec le nom complément (souvent au pluriel). Avec <i>chacun</i>, <i>personne</i>, <i>rien</i>, il reste au singulier."
+  ],
+  [
+   "<i>Peu de touristes <b>……</b> ce village. (visiter)</i>",
+   "visitent",
+   [
+    "visite",
+    "visitent"
+   ],
+   "On cherche le <b>vrai sujet</b> (encadrement par <i>c’est… qui</i>). Avec <i>la plupart</i>, <i>beaucoup</i>, <i>peu</i>, le verbe s’accorde avec le nom complément (souvent au pluriel). Avec <i>chacun</i>, <i>personne</i>, <i>rien</i>, il reste au singulier."
+  ],
+  [
+   "<i>Que <b>……</b> ces enfants ? (faire)</i>",
+   "font",
+   [
+    "fait",
+    "font"
+   ],
+   "On cherche le <b>vrai sujet</b> (encadrement par <i>c’est… qui</i>). Avec <i>la plupart</i>, <i>beaucoup</i>, <i>peu</i>, le verbe s’accorde avec le nom complément (souvent au pluriel). Avec <i>chacun</i>, <i>personne</i>, <i>rien</i>, il reste au singulier."
   ]
  ],
  "ceint:orthographe-3-orange": [
@@ -89469,92 +89533,11 @@ Object.assign(window.CARTES_FC, {
    "<i>ton frère et toi</i> = <b><i>vous</i></b>."
   ],
   [
-   "<i>La couleur de ces fleurs ___ . (changer)</i>",
-   "change",
-   [
-    "change",
-    "changent"
-   ],
-   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
-  ],
-  [
-   "<i>C’est nous qui ___ le gâteau. (apporter)</i>",
-   "apportons",
-   [
-    "apportons",
-    "apportent"
-   ],
-   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
-  ],
-  [
-   "<i>C’est vous qui ___ choisi. (avoir)</i>",
-   "avez",
-   [
-    "avez",
-    "ont"
-   ],
-   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
-  ],
-  [
-   "<i>Les clés que mon père ___ sont sur la table. (chercher)</i>",
-   "cherche",
-   [
-    "cherche",
-    "cherchent"
-   ],
-   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
-  ],
-  [
-   "<i>Dans la forêt ___ des loups. (vivre)</i>",
-   "vivent",
-   [
-    "vit",
-    "vivent"
-   ],
-   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
-  ],
-  [
    "<i>Ma mère et mon oncle ___ au marché. (aller)</i>",
    "vont",
    [
     "va",
     "vont"
-   ],
-   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
-  ],
-  [
-   "<i>Nous qui ___ ici depuis longtemps, nous savons. (habiter)</i>",
-   "habitons",
-   [
-    "habitons",
-    "habitent"
-   ],
-   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
-  ],
-  [
-   "<i>Le bruit des moteurs ___ les oiseaux. (effrayer)</i>",
-   "effraie",
-   [
-    "effraie",
-    "effraient"
-   ],
-   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
-  ],
-  [
-   "<i>Où ___ tes parents ? (travailler)</i>",
-   "travaillent",
-   [
-    "travaille",
-    "travaillent"
-   ],
-   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
-  ],
-  [
-   "<i>Chacun des joueurs ___ son maillot. (porter)</i>",
-   "porte",
-   [
-    "porte",
-    "portent"
    ],
    "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
   ],
@@ -89568,92 +89551,11 @@ Object.assign(window.CARTES_FC, {
    "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
   ],
   [
-   "<i>Les élèves de la classe de Lucas ___ . (chanter)</i>",
-   "chantent",
-   [
-    "chante",
-    "chantent"
-   ],
-   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
-  ],
-  [
-   "<i>Ces livres, je les ___ . (adorer)</i>",
-   "adore",
-   [
-    "adore",
-    "adorent"
-   ],
-   "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
-  ],
-  [
-   "<i>La plupart des élèves <b>……</b> à l’heure. (arriver)</i>",
-   "arrivent",
-   [
-    "arrive",
-    "arrivent"
-   ],
-   "On cherche le <b>vrai sujet</b> (encadrement par <i>c’est… qui</i>). Avec <i>la plupart</i>, <i>beaucoup</i>, <i>peu</i>, le verbe s’accorde avec le nom complément (souvent au pluriel). Avec <i>chacun</i>, <i>personne</i>, <i>rien</i>, il reste au singulier."
-  ],
-  [
-   "<i>Beaucoup de gens <b>……</b> ce film. (aimer)</i>",
-   "aiment",
-   [
-    "aime",
-    "aiment"
-   ],
-   "On cherche le <b>vrai sujet</b> (encadrement par <i>c’est… qui</i>). Avec <i>la plupart</i>, <i>beaucoup</i>, <i>peu</i>, le verbe s’accorde avec le nom complément (souvent au pluriel). Avec <i>chacun</i>, <i>personne</i>, <i>rien</i>, il reste au singulier."
-  ],
-  [
-   "<i>Personne ne <b>……</b> la réponse. (connaitre)</i>",
-   "connait",
-   [
-    "connait",
-    "connaissent"
-   ],
-   "On cherche le <b>vrai sujet</b> (encadrement par <i>c’est… qui</i>). Avec <i>la plupart</i>, <i>beaucoup</i>, <i>peu</i>, le verbe s’accorde avec le nom complément (souvent au pluriel). Avec <i>chacun</i>, <i>personne</i>, <i>rien</i>, il reste au singulier."
-  ],
-  [
-   "<i>Chacune des filles <b>……</b> un cadeau. (recevoir)</i>",
-   "reçoit",
-   [
-    "reçoit",
-    "reçoivent"
-   ],
-   "On cherche le <b>vrai sujet</b> (encadrement par <i>c’est… qui</i>). Avec <i>la plupart</i>, <i>beaucoup</i>, <i>peu</i>, le verbe s’accorde avec le nom complément (souvent au pluriel). Avec <i>chacun</i>, <i>personne</i>, <i>rien</i>, il reste au singulier."
-  ],
-  [
-   "<i>Rien ne <b>……</b> ici. (bouger)</i>",
-   "bouge",
-   [
-    "bouge",
-    "bougent"
-   ],
-   "On cherche le <b>vrai sujet</b> (encadrement par <i>c’est… qui</i>). Avec <i>la plupart</i>, <i>beaucoup</i>, <i>peu</i>, le verbe s’accorde avec le nom complément (souvent au pluriel). Avec <i>chacun</i>, <i>personne</i>, <i>rien</i>, il reste au singulier."
-  ],
-  [
-   "<i>Peu de touristes <b>……</b> ce village. (visiter)</i>",
-   "visitent",
-   [
-    "visite",
-    "visitent"
-   ],
-   "On cherche le <b>vrai sujet</b> (encadrement par <i>c’est… qui</i>). Avec <i>la plupart</i>, <i>beaucoup</i>, <i>peu</i>, le verbe s’accorde avec le nom complément (souvent au pluriel). Avec <i>chacun</i>, <i>personne</i>, <i>rien</i>, il reste au singulier."
-  ],
-  [
    "<i>Le chat et le chien <b>……</b> ensemble. (dormir)</i>",
    "dorment",
    [
     "dort",
     "dorment"
-   ],
-   "On cherche le <b>vrai sujet</b> (encadrement par <i>c’est… qui</i>). Avec <i>la plupart</i>, <i>beaucoup</i>, <i>peu</i>, le verbe s’accorde avec le nom complément (souvent au pluriel). Avec <i>chacun</i>, <i>personne</i>, <i>rien</i>, il reste au singulier."
-  ],
-  [
-   "<i>Que <b>……</b> ces enfants ? (faire)</i>",
-   "font",
-   [
-    "fait",
-    "font"
    ],
    "On cherche le <b>vrai sujet</b> (encadrement par <i>c’est… qui</i>). Avec <i>la plupart</i>, <i>beaucoup</i>, <i>peu</i>, le verbe s’accorde avec le nom complément (souvent au pluriel). Avec <i>chacun</i>, <i>personne</i>, <i>rien</i>, il reste au singulier."
   ]
@@ -90459,60 +90361,6 @@ Object.assign(window.CARTES_FC, {
     "demi-finaliste"
    ],
    "Seuls les <b>noms</b> et les <b>adjectifs</b> d’un mot composé prennent la marque du pluriel. Avec les rectifications de 1990, un nom formé d’un <b>verbe + nom</b> prend un <i>s</i> à la fin au pluriel (<i>des ouvre-boites</i>). <i>Haut</i>, <i>nouveau</i> et <i>demi</i> ont ici une valeur d’adverbe et restent invariables."
-  ],
-  [
-   "<i>Les cahiers que tu m’as prêtés <b>……</b> sur la table. (être)</i>",
-   "sont",
-   [
-    "est",
-    "sont"
-   ],
-   "Le verbe s’accorde avec le <b>noyau du sujet</b>, même s’il est éloigné ou placé après le verbe : dans <i>la voix de ces chanteuses</i>, le noyau est <i>voix</i> (singulier)."
-  ],
-  [
-   "<i>Dans la cour <b>……</b> les élèves de 4<sup>e</sup>. (jouer)</i>",
-   "jouent",
-   [
-    "joue",
-    "jouent"
-   ],
-   "Le verbe s’accorde avec le <b>noyau du sujet</b>, même s’il est éloigné ou placé après le verbe : dans <i>la voix de ces chanteuses</i>, le noyau est <i>voix</i> (singulier)."
-  ],
-  [
-   "<i>La voix de ces chanteuses <b>……</b> magnifique. (être)</i>",
-   "est",
-   [
-    "est",
-    "sont"
-   ],
-   "Le verbe s’accorde avec le <b>noyau du sujet</b>, même s’il est éloigné ou placé après le verbe : dans <i>la voix de ces chanteuses</i>, le noyau est <i>voix</i> (singulier)."
-  ],
-  [
-   "<i>Les photos de mon frère <b>……</b> belles. (être)</i>",
-   "sont",
-   [
-    "est",
-    "sont"
-   ],
-   "Le verbe s’accorde avec le <b>noyau du sujet</b>, même s’il est éloigné ou placé après le verbe : dans <i>la voix de ces chanteuses</i>, le noyau est <i>voix</i> (singulier)."
-  ],
-  [
-   "<i>Le père de mes amis <b>……</b> boulanger. (être)</i>",
-   "est",
-   [
-    "est",
-    "sont"
-   ],
-   "Le verbe s’accorde avec le <b>noyau du sujet</b>, même s’il est éloigné ou placé après le verbe : dans <i>la voix de ces chanteuses</i>, le noyau est <i>voix</i> (singulier)."
-  ],
-  [
-   "<i>Où <b>……</b> les clés de la voiture ? (être)</i>",
-   "sont",
-   [
-    "est",
-    "sont"
-   ],
-   "Le verbe s’accorde avec le <b>noyau du sujet</b>, même s’il est éloigné ou placé après le verbe : dans <i>la voix de ces chanteuses</i>, le noyau est <i>voix</i> (singulier)."
   ]
  ],
  "ceint:orthographe-4-marron": [
@@ -92003,6 +91851,60 @@ Object.assign(window.CARTES_FC, {
     "Où vont ces enfants ?"
    ],
    "On cherche le <b>vrai sujet</b>, même s’il est loin du verbe ou placé après lui."
+  ],
+  [
+   "<i>Les cahiers que tu m’as prêtés <b>……</b> sur la table. (être)</i>",
+   "sont",
+   [
+    "est",
+    "sont"
+   ],
+   "Le verbe s’accorde avec le <b>noyau du sujet</b>, même s’il est éloigné ou placé après le verbe : dans <i>la voix de ces chanteuses</i>, le noyau est <i>voix</i> (singulier)."
+  ],
+  [
+   "<i>Dans la cour <b>……</b> les élèves de 4<sup>e</sup>. (jouer)</i>",
+   "jouent",
+   [
+    "joue",
+    "jouent"
+   ],
+   "Le verbe s’accorde avec le <b>noyau du sujet</b>, même s’il est éloigné ou placé après le verbe : dans <i>la voix de ces chanteuses</i>, le noyau est <i>voix</i> (singulier)."
+  ],
+  [
+   "<i>La voix de ces chanteuses <b>……</b> magnifique. (être)</i>",
+   "est",
+   [
+    "est",
+    "sont"
+   ],
+   "Le verbe s’accorde avec le <b>noyau du sujet</b>, même s’il est éloigné ou placé après le verbe : dans <i>la voix de ces chanteuses</i>, le noyau est <i>voix</i> (singulier)."
+  ],
+  [
+   "<i>Les photos de mon frère <b>……</b> belles. (être)</i>",
+   "sont",
+   [
+    "est",
+    "sont"
+   ],
+   "Le verbe s’accorde avec le <b>noyau du sujet</b>, même s’il est éloigné ou placé après le verbe : dans <i>la voix de ces chanteuses</i>, le noyau est <i>voix</i> (singulier)."
+  ],
+  [
+   "<i>Le père de mes amis <b>……</b> boulanger. (être)</i>",
+   "est",
+   [
+    "est",
+    "sont"
+   ],
+   "Le verbe s’accorde avec le <b>noyau du sujet</b>, même s’il est éloigné ou placé après le verbe : dans <i>la voix de ces chanteuses</i>, le noyau est <i>voix</i> (singulier)."
+  ],
+  [
+   "<i>Où <b>……</b> les clés de la voiture ? (être)</i>",
+   "sont",
+   [
+    "est",
+    "sont"
+   ],
+   "Le verbe s’accorde avec le <b>noyau du sujet</b>, même s’il est éloigné ou placé après le verbe : dans <i>la voix de ces chanteuses</i>, le noyau est <i>voix</i> (singulier)."
   ]
  ],
  "ceint:orthographe-5-marron": [
@@ -95142,166 +95044,6 @@ Object.assign(window.CARTES_FC, {
     "désagréable"
    ],
    "Mot rare du registre <b>soutenu</b> : à retenir avec son sens."
-  ],
-  [
-   "<i>Avoir maille à partir avec quelqu’un</i>, c’est…",
-   "avoir un différend avec lui",
-   [
-    "avoir un différend avec lui",
-    "partir en voyage avec lui",
-    "tricoter avec lui"
-   ],
-   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
-  ],
-  [
-   "<i>Tirer le diable par la queue</i>, c’est…",
-   "avoir des difficultés d’argent",
-   [
-    "avoir des difficultés d’argent",
-    "faire une bêtise",
-    "avoir très peur"
-   ],
-   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
-  ],
-  [
-   "<i>Être sur les dents</i>, c’est…",
-   "être très occupé, tendu",
-   [
-    "être très occupé, tendu",
-    "avoir mal aux dents",
-    "sourire largement"
-   ],
-   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
-  ],
-  [
-   "<i>Faire chou blanc</i>, c’est…",
-   "échouer",
-   [
-    "échouer",
-    "cuisiner",
-    "se déguiser"
-   ],
-   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
-  ],
-  [
-   "<i>Couper la poire en deux</i>, c’est…",
-   "faire un compromis",
-   [
-    "faire un compromis",
-    "partager un dessert",
-    "trancher net"
-   ],
-   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
-  ],
-  [
-   "<i>Prendre la mouche</i>, c’est…",
-   "se vexer brusquement",
-   [
-    "se vexer brusquement",
-    "attraper un insecte",
-    "s’enfuir"
-   ],
-   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
-  ],
-  [
-   "<i>Battre le fer pendant qu’il est chaud</i>, c’est…",
-   "agir au bon moment",
-   [
-    "agir au bon moment",
-    "travailler dur",
-    "se mettre en colère"
-   ],
-   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
-  ],
-  [
-   "<i>Jeter de l’huile sur le feu</i>, c’est…",
-   "aggraver une dispute",
-   [
-    "aggraver une dispute",
-    "cuisiner vite",
-    "allumer un feu"
-   ],
-   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
-  ],
-  [
-   "<i>Se mettre le doigt dans l’œil</i>, c’est…",
-   "se tromper complètement",
-   [
-    "se tromper complètement",
-    "se blesser",
-    "regarder de près"
-   ],
-   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
-  ],
-  [
-   "<i>Ménager la chèvre et le chou</i>, c’est…",
-   "ne pas prendre parti",
-   [
-    "ne pas prendre parti",
-    "être fermier",
-    "être économe"
-   ],
-   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
-  ],
-  [
-   "<i>Il ne faut pas vendre la peau de l’ours avant de l’avoir tué.</i> : quel est le sens ?",
-   "il ne faut pas se réjouir trop tôt",
-   [
-    "il ne faut pas se réjouir trop tôt",
-    "il faut protéger les animaux",
-    "il faut chasser prudemment"
-   ],
-   "Un <b>proverbe</b> ou une <b>expression figée</b> transmet une idée générale sous une image ; il faut chercher le <b>sens figuré</b>."
-  ],
-  [
-   "<i>Qui sème le vent récolte la tempête.</i> : quel est le sens ?",
-   "qui provoque le désordre en subit les conséquences",
-   [
-    "qui provoque le désordre en subit les conséquences",
-    "le climat change vite",
-    "il faut planter au printemps"
-   ],
-   "Un <b>proverbe</b> ou une <b>expression figée</b> transmet une idée générale sous une image ; il faut chercher le <b>sens figuré</b>."
-  ],
-  [
-   "<i>Pierre qui roule n’amasse pas mousse.</i> : quel est le sens ?",
-   "qui change sans cesse ne s’enrichit pas",
-   [
-    "qui change sans cesse ne s’enrichit pas",
-    "les pierres sont propres",
-    "il faut voyager"
-   ],
-   "Un <b>proverbe</b> ou une <b>expression figée</b> transmet une idée générale sous une image ; il faut chercher le <b>sens figuré</b>."
-  ],
-  [
-   "<i>L’habit ne fait pas le moine.</i> : quel est le sens ?",
-   "il ne faut pas juger sur l’apparence",
-   [
-    "il ne faut pas juger sur l’apparence",
-    "il faut bien s’habiller",
-    "les moines sont pauvres"
-   ],
-   "Un <b>proverbe</b> ou une <b>expression figée</b> transmet une idée générale sous une image ; il faut chercher le <b>sens figuré</b>."
-  ],
-  [
-   "<i>Être au pied du mur</i> : quel est le sens ?",
-   "ne plus pouvoir reculer",
-   [
-    "ne plus pouvoir reculer",
-    "construire une maison",
-    "être fatigué"
-   ],
-   "Un <b>proverbe</b> ou une <b>expression figée</b> transmet une idée générale sous une image ; il faut chercher le <b>sens figuré</b>."
-  ],
-  [
-   "<i>Avoir plusieurs cordes à son arc</i> : quel est le sens ?",
-   "avoir plusieurs talents",
-   [
-    "avoir plusieurs talents",
-    "faire du tir à l’arc",
-    "être prudent"
-   ],
-   "Un <b>proverbe</b> ou une <b>expression figée</b> transmet une idée générale sous une image ; il faut chercher le <b>sens figuré</b>."
   ]
  ],
  "ceint:vocabulaire-3-orange": [
@@ -96368,6 +96110,106 @@ Object.assign(window.CARTES_FC, {
     "haut"
    ],
    "Beaucoup de mots savants sont formés avec des <b>éléments grecs ou latins</b> : <i>géo</i> (terre), <i>logie</i> (étude), <i>hydro</i> (eau), <i>phile</i> (qui aime), <i>micro</i> (petit), <i>cide</i> (qui tue), <i>ortho</i> (droit), <i>vore</i> (qui mange), <i>pan</i> (tout)."
+  ],
+  [
+   "Aide-toi des racines.<br><i>télescope</i> (<i>télé</i> + <i>scope</i>) signifie…",
+   "qui sert à voir loin",
+   [
+    "qui sert à voir loin",
+    "qui sert à entendre",
+    "qui sert à écrire"
+   ],
+   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+  ],
+  [
+   "Aide-toi des racines.<br><i>microbe</i> (<i>micro</i> + <i>bios</i>) signifie…",
+   "un être vivant très petit",
+   [
+    "un être vivant très petit",
+    "une grande plante",
+    "un outil de mesure"
+   ],
+   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+  ],
+  [
+   "Aide-toi des racines.<br><i>hydrophobe</i> (<i>hydro</i> + <i>phobe</i>) signifie…",
+   "qui craint l’eau",
+   [
+    "qui craint l’eau",
+    "qui aime l’eau",
+    "qui vit dans l’eau"
+   ],
+   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+  ],
+  [
+   "Aide-toi des racines.<br><i>anthropophage</i> (<i>anthropo</i> + <i>phage</i>) signifie…",
+   "qui mange des humains",
+   [
+    "qui mange des humains",
+    "qui aime les humains",
+    "qui étudie les humains"
+   ],
+   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+  ],
+  [
+   "Aide-toi des racines.<br><i>biographie</i> (<i>bio</i> + <i>graphie</i>) signifie…",
+   "le récit d’une vie",
+   [
+    "le récit d’une vie",
+    "l’étude des plantes",
+    "un dessin de la Terre"
+   ],
+   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+  ],
+  [
+   "Aide-toi des racines.<br><i>polygone</i> (<i>poly</i> + <i>gone</i>) signifie…",
+   "une figure à plusieurs angles",
+   [
+    "une figure à plusieurs angles",
+    "une figure ronde",
+    "une ligne droite"
+   ],
+   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+  ],
+  [
+   "Aide-toi des racines.<br><i>xénophobe</i> (<i>xéno</i> + <i>phobe</i>) signifie…",
+   "qui rejette les étrangers",
+   [
+    "qui rejette les étrangers",
+    "qui aime voyager",
+    "qui parle plusieurs langues"
+   ],
+   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+  ],
+  [
+   "Aide-toi des racines.<br><i>chronologie</i> (<i>chrono</i> + <i>logie</i>) signifie…",
+   "l’ordre des évènements dans le temps",
+   [
+    "l’ordre des évènements dans le temps",
+    "l’étude des montres",
+    "la vitesse d’un coureur"
+   ],
+   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+  ],
+  [
+   "Aide-toi des racines.<br><i>téléphone</i> (<i>télé</i> + <i>phone</i>) signifie…",
+   "qui transporte la voix au loin",
+   [
+    "qui transporte la voix au loin",
+    "qui montre des images",
+    "qui écrit à distance"
+   ],
+   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+  ],
+  [
+   "Aide-toi des racines.<br><i>autographe</i> (<i>auto</i> + <i>graphe</i>) signifie…",
+   "écrit de sa propre main",
+   [
+    "écrit de sa propre main",
+    "écrit par une machine",
+    "écrit en voiture"
+   ],
+   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
   ]
  ],
  "ceint:vocabulaire-4-bleue": [
@@ -96944,166 +96786,6 @@ Object.assign(window.CARTES_FC, {
     "populaire"
    ],
    "Formation <b>savante</b> : proche du latin ; formation <b>populaire</b> : transformée par l’usage oral au fil des siècles."
-  ],
-  [
-   "Le mot <i>algèbre</i> est un emprunt…",
-   "à l’arabe",
-   [
-    "à l’arabe",
-    "à l’anglais",
-    "au japonais"
-   ],
-   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
-  ],
-  [
-   "Le mot <i>pizza</i> est un emprunt…",
-   "à l’italien",
-   [
-    "à l’italien",
-    "à l’espagnol",
-    "à l’arabe"
-   ],
-   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
-  ],
-  [
-   "Le mot <i>sandwich</i> est un emprunt…",
-   "à l’anglais",
-   [
-    "à l’anglais",
-    "à l’allemand",
-    "à l’italien"
-   ],
-   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
-  ],
-  [
-   "Le mot <i>hamster</i> est un emprunt…",
-   "à l’allemand",
-   [
-    "à l’allemand",
-    "à l’anglais",
-    "au russe"
-   ],
-   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
-  ],
-  [
-   "Le mot <i>judo</i> est un emprunt…",
-   "au japonais",
-   [
-    "au japonais",
-    "au chinois",
-    "à l’anglais"
-   ],
-   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
-  ],
-  [
-   "Le mot <i>parking</i> est un emprunt…",
-   "à l’anglais",
-   [
-    "à l’anglais",
-    "à l’allemand",
-    "à l’italien"
-   ],
-   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
-  ],
-  [
-   "Le mot <i>balcon</i> est un emprunt…",
-   "à l’italien",
-   [
-    "à l’italien",
-    "à l’espagnol",
-    "à l’arabe"
-   ],
-   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
-  ],
-  [
-   "Le mot <i>toubib</i> est un emprunt…",
-   "à l’arabe",
-   [
-    "à l’arabe",
-    "à l’anglais",
-    "au japonais"
-   ],
-   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
-  ],
-  [
-   "Le mot <i>karaté</i> est un emprunt…",
-   "au japonais",
-   [
-    "au japonais",
-    "au chinois",
-    "à l’anglais"
-   ],
-   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
-  ],
-  [
-   "Le mot <i>trinquer</i> est un emprunt…",
-   "à l’allemand",
-   [
-    "à l’allemand",
-    "à l’anglais",
-    "au russe"
-   ],
-   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
-  ],
-  [
-   "<i>Courriel</i> (courrier + électronique) est formé par…",
-   "mot-valise",
-   [
-    "mot-valise",
-    "emprunt",
-    "dérivation"
-   ],
-   "Pour créer des mots, on peut <b>emprunter</b> à une autre langue, <b>dériver</b> (préfixe, suffixe), <b>composer</b>, <b>tronquer</b> (couper un mot : <i>vélo</i>), former un <b>sigle</b> (initiales : <i>SNCF</i>) ou un <b>mot-valise</b> (deux mots fondus : <i>courriel</i>)."
-  ],
-  [
-   "<i>Vélo</i> (vélocipède) est formé par…",
-   "troncation",
-   [
-    "troncation",
-    "mot-valise",
-    "emprunt"
-   ],
-   "Pour créer des mots, on peut <b>emprunter</b> à une autre langue, <b>dériver</b> (préfixe, suffixe), <b>composer</b>, <b>tronquer</b> (couper un mot : <i>vélo</i>), former un <b>sigle</b> (initiales : <i>SNCF</i>) ou un <b>mot-valise</b> (deux mots fondus : <i>courriel</i>)."
-  ],
-  [
-   "<i>SNCF</i> est…",
-   "un sigle",
-   [
-    "un sigle",
-    "un emprunt",
-    "un mot-valise"
-   ],
-   "Pour créer des mots, on peut <b>emprunter</b> à une autre langue, <b>dériver</b> (préfixe, suffixe), <b>composer</b>, <b>tronquer</b> (couper un mot : <i>vélo</i>), former un <b>sigle</b> (initiales : <i>SNCF</i>) ou un <b>mot-valise</b> (deux mots fondus : <i>courriel</i>)."
-  ],
-  [
-   "<i>Covoiturage</i> est formé par…",
-   "dérivation (préfixe co-)",
-   [
-    "dérivation (préfixe co-)",
-    "emprunt",
-    "troncation"
-   ],
-   "Pour créer des mots, on peut <b>emprunter</b> à une autre langue, <b>dériver</b> (préfixe, suffixe), <b>composer</b>, <b>tronquer</b> (couper un mot : <i>vélo</i>), former un <b>sigle</b> (initiales : <i>SNCF</i>) ou un <b>mot-valise</b> (deux mots fondus : <i>courriel</i>)."
-  ],
-  [
-   "<i>Ado</i> (adolescent) est formé par…",
-   "troncation",
-   [
-    "troncation",
-    "sigle",
-    "dérivation"
-   ],
-   "Pour créer des mots, on peut <b>emprunter</b> à une autre langue, <b>dériver</b> (préfixe, suffixe), <b>composer</b>, <b>tronquer</b> (couper un mot : <i>vélo</i>), former un <b>sigle</b> (initiales : <i>SNCF</i>) ou un <b>mot-valise</b> (deux mots fondus : <i>courriel</i>)."
-  ],
-  [
-   "<i>Football</i> est…",
-   "un emprunt à l’anglais",
-   [
-    "un emprunt à l’anglais",
-    "un mot-valise",
-    "un sigle"
-   ],
-   "Pour créer des mots, on peut <b>emprunter</b> à une autre langue, <b>dériver</b> (préfixe, suffixe), <b>composer</b>, <b>tronquer</b> (couper un mot : <i>vélo</i>), former un <b>sigle</b> (initiales : <i>SNCF</i>) ou un <b>mot-valise</b> (deux mots fondus : <i>courriel</i>)."
   ]
  ],
  "ceint:vocabulaire-4-marron": [
@@ -97506,6 +97188,66 @@ Object.assign(window.CARTES_FC, {
     "pépinière"
    ],
    "Ces <b>néologismes</b> ont été créés en France ou au Québec pour remplacer des anglicismes."
+  ],
+  [
+   "<i>Courriel</i> (courrier + électronique) est formé par…",
+   "mot-valise",
+   [
+    "mot-valise",
+    "emprunt",
+    "dérivation"
+   ],
+   "Pour créer des mots, on peut <b>emprunter</b> à une autre langue, <b>dériver</b> (préfixe, suffixe), <b>composer</b>, <b>tronquer</b> (couper un mot : <i>vélo</i>), former un <b>sigle</b> (initiales : <i>SNCF</i>) ou un <b>mot-valise</b> (deux mots fondus : <i>courriel</i>)."
+  ],
+  [
+   "<i>Vélo</i> (vélocipède) est formé par…",
+   "troncation",
+   [
+    "troncation",
+    "mot-valise",
+    "emprunt"
+   ],
+   "Pour créer des mots, on peut <b>emprunter</b> à une autre langue, <b>dériver</b> (préfixe, suffixe), <b>composer</b>, <b>tronquer</b> (couper un mot : <i>vélo</i>), former un <b>sigle</b> (initiales : <i>SNCF</i>) ou un <b>mot-valise</b> (deux mots fondus : <i>courriel</i>)."
+  ],
+  [
+   "<i>SNCF</i> est…",
+   "un sigle",
+   [
+    "un sigle",
+    "un emprunt",
+    "un mot-valise"
+   ],
+   "Pour créer des mots, on peut <b>emprunter</b> à une autre langue, <b>dériver</b> (préfixe, suffixe), <b>composer</b>, <b>tronquer</b> (couper un mot : <i>vélo</i>), former un <b>sigle</b> (initiales : <i>SNCF</i>) ou un <b>mot-valise</b> (deux mots fondus : <i>courriel</i>)."
+  ],
+  [
+   "<i>Covoiturage</i> est formé par…",
+   "dérivation (préfixe co-)",
+   [
+    "dérivation (préfixe co-)",
+    "emprunt",
+    "troncation"
+   ],
+   "Pour créer des mots, on peut <b>emprunter</b> à une autre langue, <b>dériver</b> (préfixe, suffixe), <b>composer</b>, <b>tronquer</b> (couper un mot : <i>vélo</i>), former un <b>sigle</b> (initiales : <i>SNCF</i>) ou un <b>mot-valise</b> (deux mots fondus : <i>courriel</i>)."
+  ],
+  [
+   "<i>Ado</i> (adolescent) est formé par…",
+   "troncation",
+   [
+    "troncation",
+    "sigle",
+    "dérivation"
+   ],
+   "Pour créer des mots, on peut <b>emprunter</b> à une autre langue, <b>dériver</b> (préfixe, suffixe), <b>composer</b>, <b>tronquer</b> (couper un mot : <i>vélo</i>), former un <b>sigle</b> (initiales : <i>SNCF</i>) ou un <b>mot-valise</b> (deux mots fondus : <i>courriel</i>)."
+  ],
+  [
+   "<i>Football</i> est…",
+   "un emprunt à l’anglais",
+   [
+    "un emprunt à l’anglais",
+    "un mot-valise",
+    "un sigle"
+   ],
+   "Pour créer des mots, on peut <b>emprunter</b> à une autre langue, <b>dériver</b> (préfixe, suffixe), <b>composer</b>, <b>tronquer</b> (couper un mot : <i>vélo</i>), former un <b>sigle</b> (initiales : <i>SNCF</i>) ou un <b>mot-valise</b> (deux mots fondus : <i>courriel</i>)."
   ]
  ],
  "ceint:vocabulaire-4-orange": [
@@ -98110,69 +97852,6 @@ Object.assign(window.CARTES_FC, {
     "Je sens qu’il va pleuvoir."
    ],
    "On choisit le sens à partir des <b>mots qui accompagnent</b> le mot."
-  ],
-  [
-   "<i>Le voleur a fait <b>……</b> dans la maison.</i>",
-   "irruption",
-   [
-    "irruption",
-    "éruption"
-   ],
-   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens : <i>irruption</i> (entrée brusque) / <i>éruption</i> (d’un volcan) ; <i>évoquer</i> (rappeler à l’esprit) / <i>invoquer</i> (appeler à l’aide) ; <i>délice</i> (plaisir) / <i>délit</i> (infraction)."
-  ],
-  [
-   "<i>Le juge a prononcé une <b>……</b> contre lui.</i>",
-   "sanction",
-   [
-    "sanction",
-    "section"
-   ],
-   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens : <i>irruption</i> (entrée brusque) / <i>éruption</i> (d’un volcan) ; <i>évoquer</i> (rappeler à l’esprit) / <i>invoquer</i> (appeler à l’aide) ; <i>délice</i> (plaisir) / <i>délit</i> (infraction)."
-  ],
-  [
-   "<i>Le médecin a fait une <b>……</b> du patient.</i>",
-   "auscultation",
-   [
-    "auscultation",
-    "occultation"
-   ],
-   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens : <i>irruption</i> (entrée brusque) / <i>éruption</i> (d’un volcan) ; <i>évoquer</i> (rappeler à l’esprit) / <i>invoquer</i> (appeler à l’aide) ; <i>délice</i> (plaisir) / <i>délit</i> (infraction)."
-  ],
-  [
-   "<i>Ce parfum <b>……</b> mes vacances d’été.</i>",
-   "évoque",
-   [
-    "évoque",
-    "invoque"
-   ],
-   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens : <i>irruption</i> (entrée brusque) / <i>éruption</i> (d’un volcan) ; <i>évoquer</i> (rappeler à l’esprit) / <i>invoquer</i> (appeler à l’aide) ; <i>délice</i> (plaisir) / <i>délit</i> (infraction)."
-  ],
-  [
-   "<i>La police a <b>……</b> le suspect.</i>",
-   "appréhendé",
-   [
-    "appréhendé",
-    "apprécié"
-   ],
-   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens : <i>irruption</i> (entrée brusque) / <i>éruption</i> (d’un volcan) ; <i>évoquer</i> (rappeler à l’esprit) / <i>invoquer</i> (appeler à l’aide) ; <i>délice</i> (plaisir) / <i>délit</i> (infraction)."
-  ],
-  [
-   "<i>Ce plat est un vrai <b>……</b> !</i>",
-   "délice",
-   [
-    "délice",
-    "délit"
-   ],
-   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens : <i>irruption</i> (entrée brusque) / <i>éruption</i> (d’un volcan) ; <i>évoquer</i> (rappeler à l’esprit) / <i>invoquer</i> (appeler à l’aide) ; <i>délice</i> (plaisir) / <i>délit</i> (infraction)."
-  ],
-  [
-   "<i>Voler est un <b>……</b> puni par la loi.</i>",
-   "délit",
-   [
-    "délit",
-    "délice"
-   ],
-   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens : <i>irruption</i> (entrée brusque) / <i>éruption</i> (d’un volcan) ; <i>évoquer</i> (rappeler à l’esprit) / <i>invoquer</i> (appeler à l’aide) ; <i>délice</i> (plaisir) / <i>délit</i> (infraction)."
   ]
  ],
  "ceint:vocabulaire-5-blanche": [
@@ -98963,104 +98642,104 @@ Object.assign(window.CARTES_FC, {
    "Les emprunts viennent souvent d’un même domaine : cuisine, musique, sciences, sport…"
   ],
   [
-   "Aide-toi des racines.<br><i>télescope</i> (<i>télé</i> + <i>scope</i>) signifie…",
-   "qui sert à voir loin",
+   "Le mot <i>algèbre</i> est un emprunt…",
+   "à l’arabe",
    [
-    "qui sert à voir loin",
-    "qui sert à entendre",
-    "qui sert à écrire"
+    "à l’arabe",
+    "à l’anglais",
+    "au japonais"
    ],
-   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
   ],
   [
-   "Aide-toi des racines.<br><i>microbe</i> (<i>micro</i> + <i>bios</i>) signifie…",
-   "un être vivant très petit",
+   "Le mot <i>pizza</i> est un emprunt…",
+   "à l’italien",
    [
-    "un être vivant très petit",
-    "une grande plante",
-    "un outil de mesure"
+    "à l’italien",
+    "à l’espagnol",
+    "à l’arabe"
    ],
-   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
   ],
   [
-   "Aide-toi des racines.<br><i>hydrophobe</i> (<i>hydro</i> + <i>phobe</i>) signifie…",
-   "qui craint l’eau",
+   "Le mot <i>sandwich</i> est un emprunt…",
+   "à l’anglais",
    [
-    "qui craint l’eau",
-    "qui aime l’eau",
-    "qui vit dans l’eau"
+    "à l’anglais",
+    "à l’allemand",
+    "à l’italien"
    ],
-   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
   ],
   [
-   "Aide-toi des racines.<br><i>anthropophage</i> (<i>anthropo</i> + <i>phage</i>) signifie…",
-   "qui mange des humains",
+   "Le mot <i>hamster</i> est un emprunt…",
+   "à l’allemand",
    [
-    "qui mange des humains",
-    "qui aime les humains",
-    "qui étudie les humains"
+    "à l’allemand",
+    "à l’anglais",
+    "au russe"
    ],
-   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
   ],
   [
-   "Aide-toi des racines.<br><i>biographie</i> (<i>bio</i> + <i>graphie</i>) signifie…",
-   "le récit d’une vie",
+   "Le mot <i>judo</i> est un emprunt…",
+   "au japonais",
    [
-    "le récit d’une vie",
-    "l’étude des plantes",
-    "un dessin de la Terre"
+    "au japonais",
+    "au chinois",
+    "à l’anglais"
    ],
-   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
   ],
   [
-   "Aide-toi des racines.<br><i>polygone</i> (<i>poly</i> + <i>gone</i>) signifie…",
-   "une figure à plusieurs angles",
+   "Le mot <i>parking</i> est un emprunt…",
+   "à l’anglais",
    [
-    "une figure à plusieurs angles",
-    "une figure ronde",
-    "une ligne droite"
+    "à l’anglais",
+    "à l’allemand",
+    "à l’italien"
    ],
-   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
   ],
   [
-   "Aide-toi des racines.<br><i>xénophobe</i> (<i>xéno</i> + <i>phobe</i>) signifie…",
-   "qui rejette les étrangers",
+   "Le mot <i>balcon</i> est un emprunt…",
+   "à l’italien",
    [
-    "qui rejette les étrangers",
-    "qui aime voyager",
-    "qui parle plusieurs langues"
+    "à l’italien",
+    "à l’espagnol",
+    "à l’arabe"
    ],
-   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
   ],
   [
-   "Aide-toi des racines.<br><i>chronologie</i> (<i>chrono</i> + <i>logie</i>) signifie…",
-   "l’ordre des évènements dans le temps",
+   "Le mot <i>toubib</i> est un emprunt…",
+   "à l’arabe",
    [
-    "l’ordre des évènements dans le temps",
-    "l’étude des montres",
-    "la vitesse d’un coureur"
+    "à l’arabe",
+    "à l’anglais",
+    "au japonais"
    ],
-   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
   ],
   [
-   "Aide-toi des racines.<br><i>téléphone</i> (<i>télé</i> + <i>phone</i>) signifie…",
-   "qui transporte la voix au loin",
+   "Le mot <i>karaté</i> est un emprunt…",
+   "au japonais",
    [
-    "qui transporte la voix au loin",
-    "qui montre des images",
-    "qui écrit à distance"
+    "au japonais",
+    "au chinois",
+    "à l’anglais"
    ],
-   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
   ],
   [
-   "Aide-toi des racines.<br><i>autographe</i> (<i>auto</i> + <i>graphe</i>) signifie…",
-   "écrit de sa propre main",
+   "Le mot <i>trinquer</i> est un emprunt…",
+   "à l’allemand",
    [
-    "écrit de sa propre main",
-    "écrit par une machine",
-    "écrit en voiture"
+    "à l’allemand",
+    "à l’anglais",
+    "au russe"
    ],
-   "Beaucoup de mots savants sont formés de <b>racines grecques</b> : <i>télé</i> (loin), <i>scope</i> (voir), <i>bio</i> (vie), <i>graphie</i> (écrire), <i>phobe</i> (qui craint), <i>phage</i> (qui mange), <i>poly</i> (plusieurs), <i>chrono</i> (temps), <i>phone</i> (voix, son), <i>auto</i> (soi-même)."
+   "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
   ]
  ],
  "ceint:vocabulaire-5-jaune": [
@@ -100175,6 +99854,166 @@ Object.assign(window.CARTES_FC, {
     "avoir trop mangé"
    ],
    "Une <b>expression imagée</b> a un <b>sens figuré</b> : on ne la comprend pas mot à mot."
+  ],
+  [
+   "<i>Avoir maille à partir avec quelqu’un</i>, c’est…",
+   "avoir un différend avec lui",
+   [
+    "avoir un différend avec lui",
+    "partir en voyage avec lui",
+    "tricoter avec lui"
+   ],
+   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
+  ],
+  [
+   "<i>Tirer le diable par la queue</i>, c’est…",
+   "avoir des difficultés d’argent",
+   [
+    "avoir des difficultés d’argent",
+    "faire une bêtise",
+    "avoir très peur"
+   ],
+   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
+  ],
+  [
+   "<i>Être sur les dents</i>, c’est…",
+   "être très occupé, tendu",
+   [
+    "être très occupé, tendu",
+    "avoir mal aux dents",
+    "sourire largement"
+   ],
+   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
+  ],
+  [
+   "<i>Faire chou blanc</i>, c’est…",
+   "échouer",
+   [
+    "échouer",
+    "cuisiner",
+    "se déguiser"
+   ],
+   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
+  ],
+  [
+   "<i>Couper la poire en deux</i>, c’est…",
+   "faire un compromis",
+   [
+    "faire un compromis",
+    "partager un dessert",
+    "trancher net"
+   ],
+   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
+  ],
+  [
+   "<i>Prendre la mouche</i>, c’est…",
+   "se vexer brusquement",
+   [
+    "se vexer brusquement",
+    "attraper un insecte",
+    "s’enfuir"
+   ],
+   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
+  ],
+  [
+   "<i>Battre le fer pendant qu’il est chaud</i>, c’est…",
+   "agir au bon moment",
+   [
+    "agir au bon moment",
+    "travailler dur",
+    "se mettre en colère"
+   ],
+   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
+  ],
+  [
+   "<i>Jeter de l’huile sur le feu</i>, c’est…",
+   "aggraver une dispute",
+   [
+    "aggraver une dispute",
+    "cuisiner vite",
+    "allumer un feu"
+   ],
+   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
+  ],
+  [
+   "<i>Se mettre le doigt dans l’œil</i>, c’est…",
+   "se tromper complètement",
+   [
+    "se tromper complètement",
+    "se blesser",
+    "regarder de près"
+   ],
+   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
+  ],
+  [
+   "<i>Ménager la chèvre et le chou</i>, c’est…",
+   "ne pas prendre parti",
+   [
+    "ne pas prendre parti",
+    "être fermier",
+    "être économe"
+   ],
+   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
+  ],
+  [
+   "<i>Il ne faut pas vendre la peau de l’ours avant de l’avoir tué.</i> : quel est le sens ?",
+   "il ne faut pas se réjouir trop tôt",
+   [
+    "il ne faut pas se réjouir trop tôt",
+    "il faut protéger les animaux",
+    "il faut chasser prudemment"
+   ],
+   "Un <b>proverbe</b> ou une <b>expression figée</b> transmet une idée générale sous une image ; il faut chercher le <b>sens figuré</b>."
+  ],
+  [
+   "<i>Qui sème le vent récolte la tempête.</i> : quel est le sens ?",
+   "qui provoque le désordre en subit les conséquences",
+   [
+    "qui provoque le désordre en subit les conséquences",
+    "le climat change vite",
+    "il faut planter au printemps"
+   ],
+   "Un <b>proverbe</b> ou une <b>expression figée</b> transmet une idée générale sous une image ; il faut chercher le <b>sens figuré</b>."
+  ],
+  [
+   "<i>Pierre qui roule n’amasse pas mousse.</i> : quel est le sens ?",
+   "qui change sans cesse ne s’enrichit pas",
+   [
+    "qui change sans cesse ne s’enrichit pas",
+    "les pierres sont propres",
+    "il faut voyager"
+   ],
+   "Un <b>proverbe</b> ou une <b>expression figée</b> transmet une idée générale sous une image ; il faut chercher le <b>sens figuré</b>."
+  ],
+  [
+   "<i>L’habit ne fait pas le moine.</i> : quel est le sens ?",
+   "il ne faut pas juger sur l’apparence",
+   [
+    "il ne faut pas juger sur l’apparence",
+    "il faut bien s’habiller",
+    "les moines sont pauvres"
+   ],
+   "Un <b>proverbe</b> ou une <b>expression figée</b> transmet une idée générale sous une image ; il faut chercher le <b>sens figuré</b>."
+  ],
+  [
+   "<i>Être au pied du mur</i> : quel est le sens ?",
+   "ne plus pouvoir reculer",
+   [
+    "ne plus pouvoir reculer",
+    "construire une maison",
+    "être fatigué"
+   ],
+   "Un <b>proverbe</b> ou une <b>expression figée</b> transmet une idée générale sous une image ; il faut chercher le <b>sens figuré</b>."
+  ],
+  [
+   "<i>Avoir plusieurs cordes à son arc</i> : quel est le sens ?",
+   "avoir plusieurs talents",
+   [
+    "avoir plusieurs talents",
+    "faire du tir à l’arc",
+    "être prudent"
+   ],
+   "Un <b>proverbe</b> ou une <b>expression figée</b> transmet une idée générale sous une image ; il faut chercher le <b>sens figuré</b>."
   ]
  ],
  "ceint:vocabulaire-5-orange": [
@@ -100707,6 +100546,173 @@ Object.assign(window.CARTES_FC, {
     "Synonymes"
    ],
    "Les <b>homonymes</b> se prononcent de la même façon mais ont des sens différents ; les <b>paronymes</b> se ressemblent sans être identiques ; les <b>synonymes</b> ont un sens proche."
+  ],
+  [
+   "Quel mot convient ? Attention aux paronymes.<br>Mozart était un enfant <u>…</u> : il composait à cinq ans.",
+   "prodige",
+   [
+    "prodige",
+    "prodigue",
+    "prestige"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens. Il faut s’appuyer sur le <b>contexte</b>. <i>prodige</i> : extraordinaire ; <i>prodigue</i> : qui dépense sans compter."
+  ],
+  [
+   "Quel mot convient ? Attention aux paronymes.<br>Ce mot a plusieurs <u>…</u> : il a plusieurs sens.",
+   "acceptions",
+   [
+    "acceptions",
+    "acceptations",
+    "exceptions"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens. Il faut s’appuyer sur le <b>contexte</b>. <i>acception</i> : sens d’un mot ; <i>acceptation</i> : fait d’accepter."
+  ],
+  [
+   "Quel mot convient ? Attention aux paronymes.<br>La forêt tropicale a une végétation <u>…</u>.",
+   "luxuriante",
+   [
+    "luxuriante",
+    "luxueuse",
+    "lumineuse"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens. Il faut s’appuyer sur le <b>contexte</b>. <i>luxuriant</i> : qui pousse en abondance ; <i>luxueux</i> : qui montre du luxe."
+  ],
+  [
+   "Quel mot convient ? Attention aux paronymes.<br>Elle a passé la nuit dans un hôtel <u>…</u>.",
+   "luxueux",
+   [
+    "luxueux",
+    "luxuriant",
+    "lucide"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens. Il faut s’appuyer sur le <b>contexte</b>. <i>luxueux</i> : plein de luxe ; <i>luxuriant</i> : abondant (pour la végétation)."
+  ],
+  [
+   "Quel mot convient ? Attention aux paronymes.<br>Chaque mois, la famille reçoit une <u>…</u> logement.",
+   "allocation",
+   [
+    "allocation",
+    "allocution",
+    "location"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens. Il faut s’appuyer sur le <b>contexte</b>. <i>allocation</i> : somme d’argent versée ; <i>allocution</i> : discours bref."
+  ],
+  [
+   "<i>Le voleur a fait <b>……</b> dans la maison.</i>",
+   "irruption",
+   [
+    "irruption",
+    "éruption"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens : <i>irruption</i> (entrée brusque) / <i>éruption</i> (d’un volcan) ; <i>évoquer</i> (rappeler à l’esprit) / <i>invoquer</i> (appeler à l’aide) ; <i>délice</i> (plaisir) / <i>délit</i> (infraction)."
+  ],
+  [
+   "<i>Le juge a prononcé une <b>……</b> contre lui.</i>",
+   "sanction",
+   [
+    "sanction",
+    "section"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens : <i>irruption</i> (entrée brusque) / <i>éruption</i> (d’un volcan) ; <i>évoquer</i> (rappeler à l’esprit) / <i>invoquer</i> (appeler à l’aide) ; <i>délice</i> (plaisir) / <i>délit</i> (infraction)."
+  ],
+  [
+   "<i>Le médecin a fait une <b>……</b> du patient.</i>",
+   "auscultation",
+   [
+    "auscultation",
+    "occultation"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens : <i>irruption</i> (entrée brusque) / <i>éruption</i> (d’un volcan) ; <i>évoquer</i> (rappeler à l’esprit) / <i>invoquer</i> (appeler à l’aide) ; <i>délice</i> (plaisir) / <i>délit</i> (infraction)."
+  ],
+  [
+   "<i>Ce parfum <b>……</b> mes vacances d’été.</i>",
+   "évoque",
+   [
+    "évoque",
+    "invoque"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens : <i>irruption</i> (entrée brusque) / <i>éruption</i> (d’un volcan) ; <i>évoquer</i> (rappeler à l’esprit) / <i>invoquer</i> (appeler à l’aide) ; <i>délice</i> (plaisir) / <i>délit</i> (infraction)."
+  ],
+  [
+   "<i>La police a <b>……</b> le suspect.</i>",
+   "appréhendé",
+   [
+    "appréhendé",
+    "apprécié"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens : <i>irruption</i> (entrée brusque) / <i>éruption</i> (d’un volcan) ; <i>évoquer</i> (rappeler à l’esprit) / <i>invoquer</i> (appeler à l’aide) ; <i>délice</i> (plaisir) / <i>délit</i> (infraction)."
+  ],
+  [
+   "<i>Ce plat est un vrai <b>……</b> !</i>",
+   "délice",
+   [
+    "délice",
+    "délit"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens : <i>irruption</i> (entrée brusque) / <i>éruption</i> (d’un volcan) ; <i>évoquer</i> (rappeler à l’esprit) / <i>invoquer</i> (appeler à l’aide) ; <i>délice</i> (plaisir) / <i>délit</i> (infraction)."
+  ],
+  [
+   "<i>Voler est un <b>……</b> puni par la loi.</i>",
+   "délit",
+   [
+    "délit",
+    "délice"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens : <i>irruption</i> (entrée brusque) / <i>éruption</i> (d’un volcan) ; <i>évoquer</i> (rappeler à l’esprit) / <i>invoquer</i> (appeler à l’aide) ; <i>délice</i> (plaisir) / <i>délit</i> (infraction)."
+  ],
+  [
+   "<i>Les deux voitures sont entrées en <b>……</b>.</i>",
+   "collision",
+   [
+    "collision",
+    "collusion"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens. Il faut s’appuyer sur le <b>contexte</b>. <i>collision</i> : choc ; <i>collusion</i> : entente secrète."
+  ],
+  [
+   "<i>La <b>……</b> économique est difficile cette année.</i>",
+   "conjoncture",
+   [
+    "conjoncture",
+    "conjecture"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens. Il faut s’appuyer sur le <b>contexte</b>. <i>conjoncture</i> : situation du moment ; <i>conjecture</i> : supposition."
+  ],
+  [
+   "<i>Ce n’est qu’une <b>……</b> : rien n’est prouvé.</i>",
+   "conjecture",
+   [
+    "conjecture",
+    "conjoncture"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens. Il faut s’appuyer sur le <b>contexte</b>. <i>conjecture</i> : supposition ; <i>conjoncture</i> : situation du moment."
+  ],
+  [
+   "<i>Le <b>……</b> enseignait le latin au jeune prince.</i>",
+   "précepteur",
+   [
+    "précepteur",
+    "percepteur"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens. Il faut s’appuyer sur le <b>contexte</b>. <i>précepteur</i> : professeur particulier ; <i>percepteur</i> : agent qui perçoit les impôts."
+  ],
+  [
+   "<i>Autrefois, le <b>……</b> passait chez les habitants pour réclamer les impôts.</i>",
+   "percepteur",
+   [
+    "percepteur",
+    "précepteur"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens. Il faut s’appuyer sur le <b>contexte</b>. <i>percepteur</i> : agent qui perçoit les impôts ; <i>précepteur</i> : professeur particulier."
+  ],
+  [
+   "<i>Le président a prononcé une courte <b>……</b>.</i>",
+   "allocution",
+   [
+    "allocution",
+    "allocation"
+   ],
+   "Les <b>paronymes</b> se ressemblent par la forme mais n’ont pas le même sens. Il faut s’appuyer sur le <b>contexte</b>. <i>allocution</i> : discours bref ; <i>allocation</i> : somme d’argent versée."
   ]
  ],
  "ceint:vocabulaire-6-blanche": [
@@ -102636,6 +102642,178 @@ Object.assign(window.CARTES_FC, {
     "très long"
    ],
    "Au <b>sens figuré</b>, le mot garde une image de son sens propre : la <i>mine d’or</i> donne des richesses, comme ce professeur donne des connaissances."
+  ]
+ ],
+ "ceint:conjugaison-6-bleue": [
+  [
+   "<i>Hier, Malik ___ au marché.</i>",
+   "est allé",
+   [
+    "est allé",
+    "a allé",
+    "est allée"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, nous ___ nos devoirs.</i>",
+   "avons fait",
+   [
+    "avons fait",
+    "sommes faits",
+    "faisons"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, Sarah ___ en retard.</i>",
+   "est arrivée",
+   [
+    "est arrivée",
+    "a arrivé",
+    "est arrivé"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, les enfants ___ dans la piscine.</i>",
+   "ont nagé",
+   [
+    "ont nagé",
+    "sont nagés",
+    "ont nagés"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, mes cousines ___ à la maison.</i>",
+   "sont restées",
+   [
+    "sont restées",
+    "ont resté",
+    "sont restés"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, tu ___ ta grand-mère.</i>",
+   "as appelé",
+   [
+    "as appelé",
+    "es appelé",
+    "as appeler"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, le chat ___ du toit.</i>",
+   "est tombé",
+   [
+    "est tombé",
+    "a tombé",
+    "tombé"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, vous ___ un gâteau.</i>",
+   "avez préparé",
+   [
+    "avez préparé",
+    "êtes préparés",
+    "avez préparer"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, mon père ___ très tard.</i>",
+   "est rentré",
+   [
+    "est rentré",
+    "a rentré",
+    "rentré"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, nous ___ un bon film.</i>",
+   "avons vu",
+   [
+    "avons vu",
+    "sommes vus",
+    "avons vus"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, ma sœur ___ à 7 heures.</i>",
+   "est née",
+   [
+    "est née",
+    "a né",
+    "est né"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, Adam et Lou ___ de chez eux à 8 heures.</i>",
+   "sont sortis",
+   [
+    "sont sortis",
+    "ont sorti",
+    "sont sorti"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Ce matin, Inès ___ de bonne heure.</i>",
+   "s’est levée",
+   [
+    "s’est levée",
+    "a levé",
+    "s’est levé"
+   ],
+   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Ce matin, nous ___ le bus.</i>",
+   "avons pris",
+   [
+    "avons pris",
+    "sommes pris",
+    "avons prit"
+   ],
+   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Ce matin, mes frères ___ à l’école à pied.</i>",
+   "sont allés",
+   [
+    "sont allés",
+    "ont allé",
+    "sont allé"
+   ],
+   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Ce matin, tu ___ ton petit déjeuner.</i>",
+   "as mangé",
+   [
+    "as mangé",
+    "es mangé",
+    "as manger"
+   ],
+   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Ce matin, les filles ___ en retard.</i>",
+   "sont arrivées",
+   [
+    "sont arrivées",
+    "ont arrivé",
+    "sont arrivés"
+   ],
+   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
   ]
  ]
 });
