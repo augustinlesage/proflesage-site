@@ -24,6 +24,12 @@ declare(strict_types=1);
 
 /* pages réservées à l'enseignant ([prof] et [contenu prof] du plan) : leurs documents ne sont jamais donnés aux élèves */
 const DOC_PROF = ['p-ma-classe-progressions', 'p-ma-classe-vie-de-classe--sequences', 'p-ma-classe-vie-de-classe--responsabilites'];
+/* une page réservée l'est aussi pour ses onglets (« p-…-progressions--6e ») ; une page marquée [prof] ou [contenu prof] dans le plan
+   du site doit être ajoutée à DOC_PROF (audit 23/12/2026 : sinon ses documents seraient montrés aux élèves, en grisé aux visiteurs) */
+function docSeulProf(string $p): bool {
+  foreach (DOC_PROF as $q) if ($p === $q || strpos($p, $q . '--') === 0) return true;
+  return false;
+}
 const DOC_ETATS = ['ouvert', 'gris', 'cache'];
 const DOC_NIVEAUX = ['6', '5', '4', '3'];
 const DOC_MAX = 15 * 1024 * 1024;
@@ -102,7 +108,7 @@ function docServir(): void {
   $qui = docPasseLu($_GET['p'] ?? '');
   if ($qui === null) erreur('Ce lien n’est plus valable : retourne sur la page et recharge-la.', 401);
   $d = docLire($page); $x = okId($id) ? (docTous($page, $d)[$id] ?? null) : null;
-  if (!$x || $x['ext'] === 'lien' || ($qui !== '*' && in_array($page, DOC_PROF, true)) || ($qui !== '*' && docEtat($d, $id, $qui) !== 'ouvert')) erreur('Ce document n’est pas ouvert pour ta classe.', 403);
+  if (!$x || $x['ext'] === 'lien' || ($qui !== '*' && docSeulProf($page)) || ($qui !== '*' && docEtat($d, $id, $qui) !== 'ouvert')) erreur('Ce document n’est pas ouvert pour ta classe.', 403);
   $f = docFichier($x); if (!is_file($f)) erreur('Fichier introuvable.', 404);
   $nom = trim(preg_replace('#[\\\\/:*?"<>|\x00-\x1f]+#u', ' ', (string) $x['titre'])) . '.' . $x['ext'];
   $joint = isset($_GET['dl']) || !in_array($x['ext'], DOC_A_LIRE, true);
@@ -122,7 +128,7 @@ function docPages(bool $prof): array {
   $T = lireJ('documents.json', []); $T = is_array($T) ? $T : []; $T += ['methodes' => []];
   $ids = array_column(classes()['list'], 'id'); $R = [];
   foreach (array_keys($T) as $p) {
-    $p = (string) $p; if (!$prof && in_array($p, DOC_PROF, true)) continue;
+    $p = (string) $p; if (!$prof && docSeulProf($p)) continue;
     $d = docLire($p); $n = 0; $ouv = [];
     foreach (docTous($p, $d) as $id => $x) {
       if ($prof || docPublic($d, (string) $id, $ids)) $n++;
@@ -143,7 +149,7 @@ function docEleve(string $action, array $body): void {
     if ($rec && (int) ($rec['pv'] ?? 0) === $j['pv']) $cl = $j['cl']; else $expire = true;
   }
   $ids = array_column(classes()['list'], 'id'); $L = [];
-  if (in_array($page, DOC_PROF, true)) repondre(['intro' => '', 'docs' => [], 'classe' => null, 'expire' => false, 'passe' => null]);
+  if (docSeulProf($page)) repondre(['intro' => '', 'docs' => [], 'classe' => null, 'expire' => false, 'passe' => null]);
   foreach (docTous($page, $d) as $id => $x) {
     if ($cl !== '') $e = docEtat($d, (string) $id, $cl);
     else $e = docPublic($d, (string) $id, $ids) ? 'gris' : 'cache';
@@ -161,7 +167,7 @@ function docMax(): int {
 function docListeProf(string $page): array {
   $d = docLire($page); $L = [];
   foreach (docTous($page, $d) as $id => $x) $L[] = docVue($x, true) + ['base' => !empty($x['base']), 'etats' => (object) ($d['etats'][$id] ?? [])];
-  return ['intro' => $d['intro'], 'seul' => in_array($page, DOC_PROF, true), 'docs' => $L, 'classes' => array_map(fn($c) => ['id' => $c['id'], 'nom' => $c['nom']], classes()['list']),
+  return ['intro' => $d['intro'], 'seul' => docSeulProf($page), 'docs' => $L, 'classes' => array_map(fn($c) => ['id' => $c['id'], 'nom' => $c['nom']], classes()['list']),
     'retires' => count(array_intersect(array_column(docBase($page), 'id'), $d['retires'])), 'passe' => docPasse('*'), 'max' => docMax()];
 }
 /* le contenu doit correspondre à l'extension : un fichier renommé est refusé */
