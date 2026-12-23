@@ -64786,6 +64786,206 @@ Object.assign(window.CARTES_FC, {
     "a lu"
    ],
    "<b><i>est</i> + <i>lu</i></b> : passif au présent."
+  ],
+  [
+   "<i>Le colis ___ demain. (livrer, futur, passif)</i>",
+   "sera livré",
+   [
+    "sera livré",
+    "est livré",
+    "a livré"
+   ],
+   "Voix passive : <b><i>être</i> au temps demandé</b> + participe passé accordé avec le sujet."
+  ],
+  [
+   "<i>Les élèves ___ par le principal. (recevoir, passé composé, passif)</i>",
+   "ont été reçus",
+   [
+    "ont été reçus",
+    "ont reçu",
+    "sont reçus"
+   ],
+   "Voix passive : <b><i>être</i> au temps demandé</b> + participe passé accordé avec le sujet."
+  ],
+  [
+   "<i>La porte ___ chaque soir. (fermer, présent, passif)</i>",
+   "est fermée",
+   [
+    "est fermée",
+    "ferme",
+    "a fermé"
+   ],
+   "Voix passive : <b><i>être</i> au temps demandé</b> + participe passé accordé avec le sujet."
+  ],
+  [
+   "<i>Ces maisons ___ au XIXᵉ siècle. (construire, passé simple, passif)</i>",
+   "furent construites",
+   [
+    "furent construites",
+    "étaient construites",
+    "construisirent"
+   ],
+   "Voix passive : <b><i>être</i> au temps demandé</b> + participe passé accordé avec le sujet."
+  ],
+  [
+   "<i>Le voleur ___ par un passant. (voir, plus-que-parfait, passif)</i>",
+   "avait été vu",
+   [
+    "avait été vu",
+    "était vu",
+    "avait vu"
+   ],
+   "Voix passive : <b><i>être</i> au temps demandé</b> + participe passé accordé avec le sujet."
+  ],
+  [
+   "<i>Tu ___ par tes amis. (applaudir, imparfait, passif)</i>",
+   "étais applaudi",
+   [
+    "étais applaudi",
+    "as été applaudi",
+    "applaudissais"
+   ],
+   "Voix passive : <b><i>être</i> au temps demandé</b> + participe passé accordé avec le sujet."
+  ],
+  [
+   "<i>Les lettres ___ demain. (envoyer, futur, passif)</i>",
+   "seront envoyées",
+   [
+    "seront envoyées",
+    "seront envoyés",
+    "enverront"
+   ],
+   "Voix passive : <b><i>être</i> au temps demandé</b> + participe passé accordé avec le sujet."
+  ],
+  [
+   "<i>La salle ___ par les élèves. (décorer, passé composé, passif)</i>",
+   "a été décorée",
+   [
+    "a été décorée",
+    "a décoré",
+    "est décorée"
+   ],
+   "Voix passive : <b><i>être</i> au temps demandé</b> + participe passé accordé avec le sujet."
+  ],
+  [
+   "<i>Nous ___ par le bruit. (réveiller, passé composé, passif)</i>",
+   "avons été réveillés",
+   [
+    "avons été réveillés",
+    "sommes réveillés",
+    "avons réveillé"
+   ],
+   "Voix passive : <b><i>être</i> au temps demandé</b> + participe passé accordé avec le sujet."
+  ],
+  [
+   "<i>Le match ___ si la pluie continuait. (annuler, conditionnel, passif)</i>",
+   "serait annulé",
+   [
+    "serait annulé",
+    "sera annulé",
+    "annulerait"
+   ],
+   "Voix passive : <b><i>être</i> au temps demandé</b> + participe passé accordé avec le sujet."
+  ],
+  [
+   "<i>il est aimé</i> : à quel temps est ce verbe passif ?",
+   "présent",
+   [
+    "imparfait",
+    "passé composé",
+    "présent"
+   ],
+   "Le temps d’un verbe passif est celui de l’<b>auxiliaire <i>être</i></b>."
+  ],
+  [
+   "<i>il était aimé</i> : à quel temps est ce verbe passif ?",
+   "imparfait",
+   [
+    "futur",
+    "imparfait",
+    "passé simple"
+   ],
+   "Le temps d’un verbe passif est celui de l’<b>auxiliaire <i>être</i></b>."
+  ],
+  [
+   "<i>il sera aimé</i> : à quel temps est ce verbe passif ?",
+   "futur",
+   [
+    "futur",
+    "passé composé",
+    "plus-que-parfait"
+   ],
+   "Le temps d’un verbe passif est celui de l’<b>auxiliaire <i>être</i></b>."
+  ],
+  [
+   "<i>il a été aimé</i> : à quel temps est ce verbe passif ?",
+   "passé composé",
+   [
+    "conditionnel présent",
+    "passé composé",
+    "passé simple"
+   ],
+   "Le temps d’un verbe passif est celui de l’<b>auxiliaire <i>être</i></b>."
+  ],
+  [
+   "<i>il fut aimé</i> : à quel temps est ce verbe passif ?",
+   "passé simple",
+   [
+    "futur antérieur",
+    "passé simple",
+    "plus-que-parfait"
+   ],
+   "Le temps d’un verbe passif est celui de l’<b>auxiliaire <i>être</i></b>."
+  ],
+  [
+   "<i>il avait été aimé</i> : à quel temps est ce verbe passif ?",
+   "plus-que-parfait",
+   [
+    "conditionnel présent",
+    "plus-que-parfait",
+    "présent"
+   ],
+   "Le temps d’un verbe passif est celui de l’<b>auxiliaire <i>être</i></b>."
+  ],
+  [
+   "<i>il serait aimé</i> : à quel temps est ce verbe passif ?",
+   "conditionnel présent",
+   [
+    "conditionnel présent",
+    "futur antérieur",
+    "imparfait"
+   ],
+   "Le temps d’un verbe passif est celui de l’<b>auxiliaire <i>être</i></b>."
+  ],
+  [
+   "<i>il aura été aimé</i> : à quel temps est ce verbe passif ?",
+   "futur antérieur",
+   [
+    "futur",
+    "futur antérieur",
+    "présent"
+   ],
+   "Le temps d’un verbe passif est celui de l’<b>auxiliaire <i>être</i></b>."
+  ],
+  [
+   "<i>Les chiens sont ___ . (nourrir)</i>",
+   "nourris",
+   [
+    "nourri",
+    "nourris",
+    "nourrit"
+   ],
+   "À la voix passive, le participe passé s’accorde avec le <b>sujet</b>."
+  ],
+  [
+   "<i>La lettre a été ___ . (écrire)</i>",
+   "écrite",
+   [
+    "écrit",
+    "écrite",
+    "écrites"
+   ],
+   "À la voix passive, le participe passé s’accorde avec le <b>sujet</b>."
   ]
  ],
  "ceint:conjugaison-4-jaune": [
@@ -65187,6 +65387,196 @@ Object.assign(window.CARTES_FC, {
     "s’avaient trompé"
    ],
    "Plus-que-parfait d’un verbe pronominal : <b><i>s’étaient</i></b> + participe passé accordé."
+  ],
+  [
+   "<i>Quand il ___ , il se coucha. (diner)</i> (passé antérieur)",
+   "eut diné",
+   [
+    "eut diné",
+    "avait diné",
+    "a diné"
+   ],
+   "Passé antérieur = <b>auxiliaire au passé simple</b> (<i>eut, fut, eûmes</i>) + participe ; il marque une action finie juste avant une autre au passé simple. <i>eût, fût</i> (avec accent) sont au subjonctif."
+  ],
+  [
+   "<i>Dès qu’elle ___ , la pluie tomba. (sortir)</i> (passé antérieur)",
+   "fut sortie",
+   [
+    "fut sortie",
+    "était sortie",
+    "est sortie"
+   ],
+   "Passé antérieur = <b>auxiliaire au passé simple</b> (<i>eut, fut, eûmes</i>) + participe ; il marque une action finie juste avant une autre au passé simple. <i>eût, fût</i> (avec accent) sont au subjonctif."
+  ],
+  [
+   "<i>Lorsqu’ils ___ , ils repartirent. (se reposer)</i> (passé antérieur)",
+   "se furent reposés",
+   [
+    "se furent reposés",
+    "s’étaient reposés",
+    "se sont reposés"
+   ],
+   "Passé antérieur = <b>auxiliaire au passé simple</b> (<i>eut, fut, eûmes</i>) + participe ; il marque une action finie juste avant une autre au passé simple. <i>eût, fût</i> (avec accent) sont au subjonctif."
+  ],
+  [
+   "<i>Après qu’il ___ la lettre, il pleura. (lire)</i> (passé antérieur)",
+   "eut lu",
+   [
+    "eut lu",
+    "eût lu",
+    "a lu"
+   ],
+   "Passé antérieur = <b>auxiliaire au passé simple</b> (<i>eut, fut, eûmes</i>) + participe ; il marque une action finie juste avant une autre au passé simple. <i>eût, fût</i> (avec accent) sont au subjonctif."
+  ],
+  [
+   "<i>Aussitôt qu’elle ___ , elle téléphona. (rentrer)</i> (passé antérieur)",
+   "fut rentrée",
+   [
+    "fut rentrée",
+    "fût rentrée",
+    "est rentrée"
+   ],
+   "Passé antérieur = <b>auxiliaire au passé simple</b> (<i>eut, fut, eûmes</i>) + participe ; il marque une action finie juste avant une autre au passé simple. <i>eût, fût</i> (avec accent) sont au subjonctif."
+  ],
+  [
+   "<i>Quand nous ___ le repas, nous sortîmes. (finir)</i> (passé antérieur)",
+   "eûmes fini",
+   [
+    "eûmes fini",
+    "avions fini",
+    "avons fini"
+   ],
+   "Passé antérieur = <b>auxiliaire au passé simple</b> (<i>eut, fut, eûmes</i>) + participe ; il marque une action finie juste avant une autre au passé simple. <i>eût, fût</i> (avec accent) sont au subjonctif."
+  ],
+  [
+   "<i>il eut chanté</i> est au…",
+   "passé antérieur",
+   [
+    "passé antérieur",
+    "plus-que-parfait"
+   ],
+   "Auxiliaire au <b>passé simple</b> → passé antérieur ; à l’<b>imparfait</b> → plus-que-parfait."
+  ],
+  [
+   "<i>il avait chanté</i> est au…",
+   "plus-que-parfait",
+   [
+    "passé antérieur",
+    "plus-que-parfait"
+   ],
+   "Auxiliaire au <b>passé simple</b> → passé antérieur ; à l’<b>imparfait</b> → plus-que-parfait."
+  ],
+  [
+   "<i>elles furent parties</i> est au…",
+   "passé antérieur",
+   [
+    "passé antérieur",
+    "plus-que-parfait"
+   ],
+   "Auxiliaire au <b>passé simple</b> → passé antérieur ; à l’<b>imparfait</b> → plus-que-parfait."
+  ],
+  [
+   "<i>elles étaient parties</i> est au…",
+   "plus-que-parfait",
+   [
+    "passé antérieur",
+    "plus-que-parfait"
+   ],
+   "Auxiliaire au <b>passé simple</b> → passé antérieur ; à l’<b>imparfait</b> → plus-que-parfait."
+  ],
+  [
+   "<i>nous eûmes vu</i> est au…",
+   "passé antérieur",
+   [
+    "passé antérieur",
+    "plus-que-parfait"
+   ],
+   "Auxiliaire au <b>passé simple</b> → passé antérieur ; à l’<b>imparfait</b> → plus-que-parfait."
+  ],
+  [
+   "<i>nous avions vu</i> est au…",
+   "plus-que-parfait",
+   [
+    "passé antérieur",
+    "plus-que-parfait"
+   ],
+   "Auxiliaire au <b>passé simple</b> → passé antérieur ; à l’<b>imparfait</b> → plus-que-parfait."
+  ],
+  [
+   "<i>Quand elle ___ , elle s’endormit. (se coucher)</i> (passé antérieur)",
+   "se fut couchée",
+   [
+    "se fut couchée",
+    "s’était couchée",
+    "s’est couchée"
+   ],
+   "Passé antérieur : <b>auxiliaire au passé simple</b> + participe passé ; action achevée juste avant une autre action au passé simple."
+  ],
+  [
+   "<i>Quand le roi ___ , la foule applaudit. (parler)</i> (passé antérieur)",
+   "eut parlé",
+   [
+    "eut parlé",
+    "avait parlé",
+    "a parlé"
+   ],
+   "Passé antérieur : <b>auxiliaire au passé simple</b> + participe passé ; action achevée juste avant une autre action au passé simple."
+  ],
+  [
+   "<i>Dès que tu ___ , nous partîmes. (arriver)</i> (passé antérieur)",
+   "fus arrivé",
+   [
+    "fus arrivé",
+    "étais arrivé",
+    "es arrivé"
+   ],
+   "Passé antérieur : <b>auxiliaire au passé simple</b> + participe passé ; action achevée juste avant une autre action au passé simple."
+  ],
+  [
+   "<i>Lorsque vous ___ , vous vous assîtes. (entrer)</i> (passé antérieur)",
+   "fûtes entrés",
+   [
+    "fûtes entrés",
+    "étiez entrés",
+    "êtes entrés"
+   ],
+   "Passé antérieur : <b>auxiliaire au passé simple</b> + participe passé ; action achevée juste avant une autre action au passé simple."
+  ],
+  [
+   "<i>Il pleurait car il ___ son chien. (perdre)</i>",
+   "avait perdu",
+   [
+    "avait perdu",
+    "eut perdu"
+   ],
+   "Avec un <b>imparfait</b> dans la phrase (état, explication), on emploie le <b>plus-que-parfait</b> ; avec <i>quand, dès que</i> et un <b>passé simple</b>, le passé antérieur."
+  ],
+  [
+   "<i>Elle était heureuse : elle ___ son examen. (réussir)</i>",
+   "avait réussi",
+   [
+    "avait réussi",
+    "eut réussi"
+   ],
+   "Avec un <b>imparfait</b> dans la phrase (état, explication), on emploie le <b>plus-que-parfait</b> ; avec <i>quand, dès que</i> et un <b>passé simple</b>, le passé antérieur."
+  ],
+  [
+   "<i>Quand il ___ son repas, il sortit. (finir)</i>",
+   "eut fini",
+   [
+    "eut fini",
+    "avait fini"
+   ],
+   "Avec un <b>imparfait</b> dans la phrase (état, explication), on emploie le <b>plus-que-parfait</b> ; avec <i>quand, dès que</i> et un <b>passé simple</b>, le passé antérieur."
+  ],
+  [
+   "<i>Nous étions fatigués : nous ___ toute la journée. (courir)</i>",
+   "avions couru",
+   [
+    "avions couru",
+    "eûmes couru"
+   ],
+   "Avec un <b>imparfait</b> dans la phrase (état, explication), on emploie le <b>plus-que-parfait</b> ; avec <i>quand, dès que</i> et un <b>passé simple</b>, le passé antérieur."
   ]
  ],
  "ceint:conjugaison-4-orange": [
@@ -66370,6 +66760,206 @@ Object.assign(window.CARTES_FC, {
     "avait vu"
    ],
    "<b><i>j’avais vu</i></b> : imparfait de <i>avoir</i> + participe passé."
+  ],
+  [
+   "<i>Il ___ ses lunettes, il ne voyait rien. (casser)</i> (plus-que-parfait)",
+   "avait cassé",
+   [
+    "avait cassé",
+    "a cassé",
+    "cassait"
+   ],
+   "Plus-que-parfait = <b>auxiliaire à l’imparfait</b> (<i>avais, étais</i>) + participe passé ; avec <i>être</i>, accord avec le sujet."
+  ],
+  [
+   "<i>Nous ___ la veille. (arriver)</i> (plus-que-parfait)",
+   "étions arrivés",
+   [
+    "étions arrivés",
+    "avions arrivé",
+    "sommes arrivés"
+   ],
+   "Plus-que-parfait = <b>auxiliaire à l’imparfait</b> (<i>avais, étais</i>) + participe passé ; avec <i>être</i>, accord avec le sujet."
+  ],
+  [
+   "<i>Tu ___ ce film deux fois. (voir)</i> (plus-que-parfait)",
+   "avais vu",
+   [
+    "avais vu",
+    "as vu",
+    "voyais"
+   ],
+   "Plus-que-parfait = <b>auxiliaire à l’imparfait</b> (<i>avais, étais</i>) + participe passé ; avec <i>être</i>, accord avec le sujet."
+  ],
+  [
+   "<i>Elles ___ avant l’orage. (rentrer)</i> (plus-que-parfait)",
+   "étaient rentrées",
+   [
+    "étaient rentrées",
+    "avaient rentré",
+    "sont rentrées"
+   ],
+   "Plus-que-parfait = <b>auxiliaire à l’imparfait</b> (<i>avais, étais</i>) + participe passé ; avec <i>être</i>, accord avec le sujet."
+  ],
+  [
+   "<i>J’___ mon cahier à la maison. (laisser)</i> (plus-que-parfait)",
+   "avais laissé",
+   [
+    "avais laissé",
+    "avait laissé",
+    "ai laissé"
+   ],
+   "Plus-que-parfait = <b>auxiliaire à l’imparfait</b> (<i>avais, étais</i>) + participe passé ; avec <i>être</i>, accord avec le sujet."
+  ],
+  [
+   "<i>Vous ___ la bonne réponse. (trouver)</i> (plus-que-parfait)",
+   "aviez trouvé",
+   [
+    "aviez trouvé",
+    "avez trouvé",
+    "trouviez"
+   ],
+   "Plus-que-parfait = <b>auxiliaire à l’imparfait</b> (<i>avais, étais</i>) + participe passé ; avec <i>être</i>, accord avec le sujet."
+  ],
+  [
+   "<i>Le chat ___ par la fenêtre. (sortir)</i> (plus-que-parfait)",
+   "était sorti",
+   [
+    "était sorti",
+    "avait sorti",
+    "est sorti"
+   ],
+   "Plus-que-parfait = <b>auxiliaire à l’imparfait</b> (<i>avais, étais</i>) + participe passé ; avec <i>être</i>, accord avec le sujet."
+  ],
+  [
+   "<i>Ils ___ toute la nuit. (marcher)</i> (plus-que-parfait)",
+   "avaient marché",
+   [
+    "avaient marché",
+    "étaient marchés",
+    "ont marché"
+   ],
+   "Plus-que-parfait = <b>auxiliaire à l’imparfait</b> (<i>avais, étais</i>) + participe passé ; avec <i>être</i>, accord avec le sujet."
+  ],
+  [
+   "<i>Ma mère ___ un gâteau. (faire)</i> (plus-que-parfait)",
+   "avait fait",
+   [
+    "avait fait",
+    "a fait",
+    "faisait"
+   ],
+   "Plus-que-parfait = <b>auxiliaire à l’imparfait</b> (<i>avais, étais</i>) + participe passé ; avec <i>être</i>, accord avec le sujet."
+  ],
+  [
+   "<i>Nous ___ très froid. (avoir)</i> (plus-que-parfait)",
+   "avions eu",
+   [
+    "avions eu",
+    "avons eu",
+    "avions été"
+   ],
+   "Plus-que-parfait = <b>auxiliaire à l’imparfait</b> (<i>avais, étais</i>) + participe passé ; avec <i>être</i>, accord avec le sujet."
+  ],
+  [
+   "<i>Les enfants ___ très tôt. (se lever)</i> (plus-que-parfait)",
+   "s’étaient levés",
+   [
+    "s’étaient levés",
+    "s’avaient levé",
+    "se sont levés"
+   ],
+   "Plus-que-parfait = <b>auxiliaire à l’imparfait</b> (<i>avais, étais</i>) + participe passé ; avec <i>être</i>, accord avec le sujet."
+  ],
+  [
+   "<i>Tu ___ ta leçon. (apprendre)</i> (plus-que-parfait)",
+   "avais appris",
+   [
+    "avais appris",
+    "as appris",
+    "apprenais"
+   ],
+   "Plus-que-parfait = <b>auxiliaire à l’imparfait</b> (<i>avais, étais</i>) + participe passé ; avec <i>être</i>, accord avec le sujet."
+  ],
+  [
+   "<i>il avait dormi</i> est au…",
+   "plus-que-parfait",
+   [
+    "imparfait",
+    "passé composé",
+    "plus-que-parfait"
+   ],
+   "Plus-que-parfait : auxiliaire à l’<b>imparfait</b> + participe ; passé composé : auxiliaire au présent."
+  ],
+  [
+   "<i>il a dormi</i> est au…",
+   "passé composé",
+   [
+    "imparfait",
+    "passé composé",
+    "plus-que-parfait"
+   ],
+   "Plus-que-parfait : auxiliaire à l’<b>imparfait</b> + participe ; passé composé : auxiliaire au présent."
+  ],
+  [
+   "<i>il dormait</i> est au…",
+   "imparfait",
+   [
+    "imparfait",
+    "passé composé",
+    "plus-que-parfait"
+   ],
+   "Plus-que-parfait : auxiliaire à l’<b>imparfait</b> + participe ; passé composé : auxiliaire au présent."
+  ],
+  [
+   "<i>nous étions venus</i> est au…",
+   "plus-que-parfait",
+   [
+    "imparfait",
+    "passé composé",
+    "plus-que-parfait"
+   ],
+   "Plus-que-parfait : auxiliaire à l’<b>imparfait</b> + participe ; passé composé : auxiliaire au présent."
+  ],
+  [
+   "<i>nous sommes venus</i> est au…",
+   "passé composé",
+   [
+    "imparfait",
+    "passé composé",
+    "plus-que-parfait"
+   ],
+   "Plus-que-parfait : auxiliaire à l’<b>imparfait</b> + participe ; passé composé : auxiliaire au présent."
+  ],
+  [
+   "<i>elle avait pris</i> est au…",
+   "plus-que-parfait",
+   [
+    "imparfait",
+    "passé composé",
+    "plus-que-parfait"
+   ],
+   "Plus-que-parfait : auxiliaire à l’<b>imparfait</b> + participe ; passé composé : auxiliaire au présent."
+  ],
+  [
+   "<i>elle prenait</i> est au…",
+   "imparfait",
+   [
+    "imparfait",
+    "passé composé",
+    "plus-que-parfait"
+   ],
+   "Plus-que-parfait : auxiliaire à l’<b>imparfait</b> + participe ; passé composé : auxiliaire au présent."
+  ],
+  [
+   "<i>vous aviez su</i> est au…",
+   "plus-que-parfait",
+   [
+    "imparfait",
+    "passé composé",
+    "plus-que-parfait"
+   ],
+   "Plus-que-parfait : auxiliaire à l’<b>imparfait</b> + participe ; passé composé : auxiliaire au présent."
   ]
  ],
  "ceint:conjugaison-5-verte": [
@@ -67369,6 +67959,200 @@ Object.assign(window.CARTES_FC, {
     "qu’est-ce qui a cassé le vase."
    ],
    "<b><i>qui</i></b> reste <i>qui</i> ; pas de point d’interrogation."
+  ],
+  [
+   "Transforme en interrogation indirecte : « Où vas-tu ? » → Il me demande…",
+   "où je vais.",
+   [
+    "où je vais.",
+    "où vais-je ?",
+    "où est-ce que je vais."
+   ],
+   "Interrogation indirecte : <b>pas d’inversion</b>, <b>pas de point d’interrogation</b>, pas de <i>est-ce que</i> ; <i>est-ce que</i> → <i>si</i>, <i>qu’est-ce que</i> → <i>ce que</i>, <i>qu’est-ce qui</i> → <i>ce qui</i>."
+  ],
+  [
+   "Transforme en interrogation indirecte : « Qu’est-ce que tu veux ? » → Elle me demande…",
+   "ce que je veux.",
+   [
+    "ce que je veux.",
+    "qu’est-ce que je veux.",
+    "que je veux ?"
+   ],
+   "Interrogation indirecte : <b>pas d’inversion</b>, <b>pas de point d’interrogation</b>, pas de <i>est-ce que</i> ; <i>est-ce que</i> → <i>si</i>, <i>qu’est-ce que</i> → <i>ce que</i>, <i>qu’est-ce qui</i> → <i>ce qui</i>."
+  ],
+  [
+   "Transforme en interrogation indirecte : « Est-ce que tu viens ? » → Il me demande…",
+   "si je viens.",
+   [
+    "si je viens.",
+    "est-ce que je viens.",
+    "que je viens."
+   ],
+   "Interrogation indirecte : <b>pas d’inversion</b>, <b>pas de point d’interrogation</b>, pas de <i>est-ce que</i> ; <i>est-ce que</i> → <i>si</i>, <i>qu’est-ce que</i> → <i>ce que</i>, <i>qu’est-ce qui</i> → <i>ce qui</i>."
+  ],
+  [
+   "Transforme en interrogation indirecte : « Qui a gagné ? » → Elle demande…",
+   "qui a gagné.",
+   [
+    "qui a gagné.",
+    "qui a gagné ?",
+    "qu’est-ce qui a gagné."
+   ],
+   "Interrogation indirecte : <b>pas d’inversion</b>, <b>pas de point d’interrogation</b>, pas de <i>est-ce que</i> ; <i>est-ce que</i> → <i>si</i>, <i>qu’est-ce que</i> → <i>ce que</i>, <i>qu’est-ce qui</i> → <i>ce qui</i>."
+  ],
+  [
+   "Transforme en interrogation indirecte : « Quand partez-vous ? » → Il nous demande…",
+   "quand nous partons.",
+   [
+    "quand nous partons.",
+    "quand partons-nous ?",
+    "quand est-ce que nous partons."
+   ],
+   "Interrogation indirecte : <b>pas d’inversion</b>, <b>pas de point d’interrogation</b>, pas de <i>est-ce que</i> ; <i>est-ce que</i> → <i>si</i>, <i>qu’est-ce que</i> → <i>ce que</i>, <i>qu’est-ce qui</i> → <i>ce qui</i>."
+  ],
+  [
+   "Transforme en interrogation indirecte : « Pourquoi pleures-tu ? » → Elle me demande…",
+   "pourquoi je pleure.",
+   [
+    "pourquoi je pleure.",
+    "pourquoi pleuré-je ?",
+    "pourquoi est-ce que je pleure."
+   ],
+   "Interrogation indirecte : <b>pas d’inversion</b>, <b>pas de point d’interrogation</b>, pas de <i>est-ce que</i> ; <i>est-ce que</i> → <i>si</i>, <i>qu’est-ce que</i> → <i>ce que</i>, <i>qu’est-ce qui</i> → <i>ce qui</i>."
+  ],
+  [
+   "Transforme en interrogation indirecte : « Qu’est-ce qui te fait peur ? » → Il me demande…",
+   "ce qui me fait peur.",
+   [
+    "ce qui me fait peur.",
+    "qu’est-ce qui me fait peur.",
+    "que me fait peur."
+   ],
+   "Interrogation indirecte : <b>pas d’inversion</b>, <b>pas de point d’interrogation</b>, pas de <i>est-ce que</i> ; <i>est-ce que</i> → <i>si</i>, <i>qu’est-ce que</i> → <i>ce que</i>, <i>qu’est-ce qui</i> → <i>ce qui</i>."
+  ],
+  [
+   "Transforme en interrogation indirecte : « Comment t’appelles-tu ? » → Elle me demande…",
+   "comment je m’appelle.",
+   [
+    "comment je m’appelle.",
+    "comment m’appelle-je ?",
+    "comment est-ce que je m’appelle."
+   ],
+   "Interrogation indirecte : <b>pas d’inversion</b>, <b>pas de point d’interrogation</b>, pas de <i>est-ce que</i> ; <i>est-ce que</i> → <i>si</i>, <i>qu’est-ce que</i> → <i>ce que</i>, <i>qu’est-ce qui</i> → <i>ce qui</i>."
+  ],
+  [
+   "<i>Je me demande s’il viendra.</i> L’interrogation est…",
+   "indirecte",
+   [
+    "directe",
+    "indirecte"
+   ],
+   "<b>Directe</b> : la question est posée, avec un point d’interrogation. <b>Indirecte</b> : elle dépend d’un verbe (<i>se demander, dire, ignorer</i>), sans point d’interrogation."
+  ],
+  [
+   "<i>Viendra-t-il ?</i> L’interrogation est…",
+   "directe",
+   [
+    "directe",
+    "indirecte"
+   ],
+   "<b>Directe</b> : la question est posée, avec un point d’interrogation. <b>Indirecte</b> : elle dépend d’un verbe (<i>se demander, dire, ignorer</i>), sans point d’interrogation."
+  ],
+  [
+   "<i>Dis-moi pourquoi tu ris.</i> L’interrogation est…",
+   "indirecte",
+   [
+    "directe",
+    "indirecte"
+   ],
+   "<b>Directe</b> : la question est posée, avec un point d’interrogation. <b>Indirecte</b> : elle dépend d’un verbe (<i>se demander, dire, ignorer</i>), sans point d’interrogation."
+  ],
+  [
+   "<i>Pourquoi ris-tu ?</i> L’interrogation est…",
+   "directe",
+   [
+    "directe",
+    "indirecte"
+   ],
+   "<b>Directe</b> : la question est posée, avec un point d’interrogation. <b>Indirecte</b> : elle dépend d’un verbe (<i>se demander, dire, ignorer</i>), sans point d’interrogation."
+  ],
+  [
+   "<i>Est-ce que tu as faim ?</i> L’interrogation est…",
+   "directe",
+   [
+    "directe",
+    "indirecte"
+   ],
+   "<b>Directe</b> : la question est posée, avec un point d’interrogation. <b>Indirecte</b> : elle dépend d’un verbe (<i>se demander, dire, ignorer</i>), sans point d’interrogation."
+  ],
+  [
+   "<i>J’ignore où elle habite.</i> L’interrogation est…",
+   "indirecte",
+   [
+    "directe",
+    "indirecte"
+   ],
+   "<b>Directe</b> : la question est posée, avec un point d’interrogation. <b>Indirecte</b> : elle dépend d’un verbe (<i>se demander, dire, ignorer</i>), sans point d’interrogation."
+  ],
+  [
+   "Dans <i>Je me demande si tu as raison.</i>, la subordonnée interrogative est COD de…",
+   "demande",
+   [
+    "demande",
+    "as",
+    "raison"
+   ],
+   "Interrogation <b>totale</b> : réponse oui ou non ; <b>partielle</b> : porte sur un élément (<i>où, quand, qui</i>). L’inversion relève du niveau <b>soutenu</b>, l’intonation seule du niveau <b>familier</b>."
+  ],
+  [
+   "Quelle phrase est une interrogation totale (réponse oui ou non) ?",
+   "Viens-tu avec nous ?",
+   [
+    "Viens-tu avec nous ?",
+    "Où vas-tu ?",
+    "Qui vient ?"
+   ],
+   "Interrogation <b>totale</b> : réponse oui ou non ; <b>partielle</b> : porte sur un élément (<i>où, quand, qui</i>). L’inversion relève du niveau <b>soutenu</b>, l’intonation seule du niveau <b>familier</b>."
+  ],
+  [
+   "Quelle phrase est une interrogation partielle ?",
+   "Quand arrives-tu ?",
+   [
+    "Quand arrives-tu ?",
+    "Arrives-tu demain ?",
+    "Est-ce que tu arrives ?"
+   ],
+   "Interrogation <b>totale</b> : réponse oui ou non ; <b>partielle</b> : porte sur un élément (<i>où, quand, qui</i>). L’inversion relève du niveau <b>soutenu</b>, l’intonation seule du niveau <b>familier</b>."
+  ],
+  [
+   "Dans <i>Avez-vous fini ?</i>, l’interrogation est marquée par…",
+   "l’inversion du sujet",
+   [
+    "l’inversion du sujet",
+    "un mot interrogatif",
+    "est-ce que"
+   ],
+   "Interrogation <b>totale</b> : réponse oui ou non ; <b>partielle</b> : porte sur un élément (<i>où, quand, qui</i>). L’inversion relève du niveau <b>soutenu</b>, l’intonation seule du niveau <b>familier</b>."
+  ],
+  [
+   "Quelle phrase est au niveau de langue soutenu ?",
+   "Où allez-vous ?",
+   [
+    "Où allez-vous ?",
+    "Vous allez où ?",
+    "Où est-ce que vous allez ?"
+   ],
+   "Interrogation <b>totale</b> : réponse oui ou non ; <b>partielle</b> : porte sur un élément (<i>où, quand, qui</i>). L’inversion relève du niveau <b>soutenu</b>, l’intonation seule du niveau <b>familier</b>."
+  ],
+  [
+   "Quelle phrase est au niveau de langue familier ?",
+   "Tu fais quoi ?",
+   [
+    "Tu fais quoi ?",
+    "Que fais-tu ?",
+    "Qu’est-ce que tu fais ?"
+   ],
+   "Interrogation <b>totale</b> : réponse oui ou non ; <b>partielle</b> : porte sur un élément (<i>où, quand, qui</i>). L’inversion relève du niveau <b>soutenu</b>, l’intonation seule du niveau <b>familier</b>."
   ]
  ],
  "ceint:grammaire-3-verte": [
@@ -67968,6 +68752,206 @@ Object.assign(window.CARTES_FC, {
     "quoi"
    ],
    "Après <i>pour</i>, <b><i>lequel</i></b> s’accorde avec <i>la raison</i> : <i>laquelle</i>."
+  ],
+  [
+   "<i>Le gâteau ___ tu as fait est délicieux.</i>",
+   "que",
+   [
+    "qui",
+    "que",
+    "dont"
+   ],
+   "<b><i>qui</i></b> : sujet ; <b><i>que</i></b> : COD ; <b><i>dont</i></b> : complément avec <i>de</i> ; <b><i>où</i></b> : lieu ou temps ; après une préposition : <i>lequel, auquel</i>."
+  ],
+  [
+   "<i>L’élève ___ parle est nouveau.</i>",
+   "qui",
+   [
+    "qui",
+    "que",
+    "dont"
+   ],
+   "<b><i>qui</i></b> : sujet ; <b><i>que</i></b> : COD ; <b><i>dont</i></b> : complément avec <i>de</i> ; <b><i>où</i></b> : lieu ou temps ; après une préposition : <i>lequel, auquel</i>."
+  ],
+  [
+   "<i>Le livre ___ je t’ai parlé est épuisé.</i>",
+   "dont",
+   [
+    "que",
+    "dont",
+    "où"
+   ],
+   "<b><i>qui</i></b> : sujet ; <b><i>que</i></b> : COD ; <b><i>dont</i></b> : complément avec <i>de</i> ; <b><i>où</i></b> : lieu ou temps ; après une préposition : <i>lequel, auquel</i>."
+  ],
+  [
+   "<i>La ville ___ je suis née est au bord de la mer.</i>",
+   "où",
+   [
+    "que",
+    "dont",
+    "où"
+   ],
+   "<b><i>qui</i></b> : sujet ; <b><i>que</i></b> : COD ; <b><i>dont</i></b> : complément avec <i>de</i> ; <b><i>où</i></b> : lieu ou temps ; après une préposition : <i>lequel, auquel</i>."
+  ],
+  [
+   "<i>Le stylo avec ___ j’écris fuit.</i>",
+   "lequel",
+   [
+    "lequel",
+    "que",
+    "dont"
+   ],
+   "<b><i>qui</i></b> : sujet ; <b><i>que</i></b> : COD ; <b><i>dont</i></b> : complément avec <i>de</i> ; <b><i>où</i></b> : lieu ou temps ; après une préposition : <i>lequel, auquel</i>."
+  ],
+  [
+   "<i>Les amis ___ je pense sont loin.</i>",
+   "auxquels",
+   [
+    "auxquels",
+    "que",
+    "dont"
+   ],
+   "<b><i>qui</i></b> : sujet ; <b><i>que</i></b> : COD ; <b><i>dont</i></b> : complément avec <i>de</i> ; <b><i>où</i></b> : lieu ou temps ; après une préposition : <i>lequel, auquel</i>."
+  ],
+  [
+   "<i>C’est un film ___ la fin est triste.</i>",
+   "dont",
+   [
+    "que",
+    "dont",
+    "où"
+   ],
+   "<b><i>qui</i></b> : sujet ; <b><i>que</i></b> : COD ; <b><i>dont</i></b> : complément avec <i>de</i> ; <b><i>où</i></b> : lieu ou temps ; après une préposition : <i>lequel, auquel</i>."
+  ],
+  [
+   "<i>La maison ___ il a grandi est vendue.</i>",
+   "où",
+   [
+    "que",
+    "dont",
+    "où"
+   ],
+   "<b><i>qui</i></b> : sujet ; <b><i>que</i></b> : COD ; <b><i>dont</i></b> : complément avec <i>de</i> ; <b><i>où</i></b> : lieu ou temps ; après une préposition : <i>lequel, auquel</i>."
+  ],
+  [
+   "<i>La chanson ___ passe à la radio me plait.</i>",
+   "qui",
+   [
+    "qui",
+    "que",
+    "dont"
+   ],
+   "<b><i>qui</i></b> : sujet ; <b><i>que</i></b> : COD ; <b><i>dont</i></b> : complément avec <i>de</i> ; <b><i>où</i></b> : lieu ou temps ; après une préposition : <i>lequel, auquel</i>."
+  ],
+  [
+   "<i>Les fleurs ___ tu m’as offertes sentent bon.</i>",
+   "que",
+   [
+    "qui",
+    "que",
+    "dont"
+   ],
+   "<b><i>qui</i></b> : sujet ; <b><i>que</i></b> : COD ; <b><i>dont</i></b> : complément avec <i>de</i> ; <b><i>où</i></b> : lieu ou temps ; après une préposition : <i>lequel, auquel</i>."
+  ],
+  [
+   "Dans <i>Le chien que j’ai adopté est joueur.</i>, l’antécédent est…",
+   "Le chien",
+   [
+    "Le chien",
+    "j’",
+    "joueur"
+   ],
+   "La relative commence par le <b>pronom relatif</b> et complète le nom qu’il reprend, l’<b>antécédent</b>."
+  ],
+  [
+   "Dans <i>J’aime la maison où tu habites.</i>, l’antécédent est…",
+   "la maison",
+   [
+    "J’",
+    "la maison",
+    "tu"
+   ],
+   "La relative commence par le <b>pronom relatif</b> et complète le nom qu’il reprend, l’<b>antécédent</b>."
+  ],
+  [
+   "Dans <i>Voici la fille dont je connais le frère.</i>, l’antécédent est…",
+   "la fille",
+   [
+    "Voici",
+    "la fille",
+    "le frère"
+   ],
+   "La relative commence par le <b>pronom relatif</b> et complète le nom qu’il reprend, l’<b>antécédent</b>."
+  ],
+  [
+   "Dans <i>Le garçon qui chante est mon cousin.</i>, la relative est…",
+   "qui chante",
+   [
+    "Le garçon",
+    "qui chante",
+    "est mon cousin"
+   ],
+   "La relative commence par le <b>pronom relatif</b> et complète le nom qu’il reprend, l’<b>antécédent</b>."
+  ],
+  [
+   "Dans <i>La tarte que Lina a faite est bonne.</i>, la relative est…",
+   "que Lina a faite",
+   [
+    "La tarte",
+    "que Lina a faite",
+    "est bonne"
+   ],
+   "La relative commence par le <b>pronom relatif</b> et complète le nom qu’il reprend, l’<b>antécédent</b>."
+  ],
+  [
+   "Dans <i>Le film que nous avons vu était long.</i>, <i>que</i> est…",
+   "COD de <i>avons vu</i>",
+   [
+    "sujet de <i>avons vu</i>",
+    "COD de <i>avons vu</i>",
+    "complément du nom"
+   ],
+   "Le pronom relatif a une <b>fonction dans la relative</b> ; la relative entière est <b>complément de l’antécédent</b>."
+  ],
+  [
+   "Dans <i>L’homme qui court est pressé.</i>, <i>qui</i> est…",
+   "sujet de <i>court</i>",
+   [
+    "sujet de <i>court</i>",
+    "COD de <i>court</i>",
+    "attribut"
+   ],
+   "Le pronom relatif a une <b>fonction dans la relative</b> ; la relative entière est <b>complément de l’antécédent</b>."
+  ],
+  [
+   "Dans <i>La rue où j’habite est calme.</i>, <i>où</i> est…",
+   "complément de lieu de <i>habite</i>",
+   [
+    "sujet de <i>habite</i>",
+    "COD de <i>habite</i>",
+    "complément de lieu de <i>habite</i>"
+   ],
+   "Le pronom relatif a une <b>fonction dans la relative</b> ; la relative entière est <b>complément de l’antécédent</b>."
+  ],
+  [
+   "Dans <i>Le sac dont j’ai besoin est rouge.</i>, <i>dont</i> est…",
+   "complément de <i>avoir besoin</i>",
+   [
+    "sujet de <i>ai</i>",
+    "COD de <i>ai</i>",
+    "complément de <i>avoir besoin</i>"
+   ],
+   "Le pronom relatif a une <b>fonction dans la relative</b> ; la relative entière est <b>complément de l’antécédent</b>."
+  ],
+  [
+   "Une relative est en général…",
+   "complément de l’antécédent",
+   [
+    "complément de l’antécédent",
+    "COD du verbe principal",
+    "sujet de la principale"
+   ],
+   "Le pronom relatif a une <b>fonction dans la relative</b> ; la relative entière est <b>complément de l’antécédent</b>."
   ]
  ],
  "ceint:grammaire-4-marron": [
@@ -74832,6 +75816,202 @@ Object.assign(window.CARTES_FC, {
  ],
  "ceint:orthographe-3-verte": [
   [
+   "<i>Le vent et la pluie ___ toute la nuit. (durer)</i>",
+   "ont duré",
+   [
+    "a duré",
+    "ont duré"
+   ],
+   "Deux sujets coordonnés par <i>et</i> : verbe au <b>pluriel</b>."
+  ],
+  [
+   "<i>Toi et moi ___ partir. (devoir, présent)</i>",
+   "devons",
+   [
+    "doivent",
+    "devons",
+    "devez"
+   ],
+   "<i>toi et moi</i> = <b><i>nous</i></b>."
+  ],
+  [
+   "<i>Ton frère et toi ___ en retard. (être, présent)</i>",
+   "êtes",
+   [
+    "sont",
+    "êtes",
+    "est"
+   ],
+   "<i>ton frère et toi</i> = <b><i>vous</i></b>."
+  ],
+  [
+   "<i>Lina et lui ___ voisins. (être, présent)</i>",
+   "sont",
+   [
+    "sont",
+    "est",
+    "sommes"
+   ],
+   "<i>Lina et lui</i> = <b><i>ils</i></b>."
+  ],
+  [
+   "<i>Ma sœur, mon frère et moi ___ en vacances. (partir, présent)</i>",
+   "partons",
+   [
+    "partent",
+    "partons",
+    "part"
+   ],
+   "Avec <i>moi</i> parmi les sujets : <b><i>nous</i></b>."
+  ],
+  [
+   "<i>La fille et le garçon sont ___ . (arriver)</i>",
+   "arrivés",
+   [
+    "arrivés",
+    "arrivées",
+    "arrivé"
+   ],
+   "Sujets masculin + féminin : accord au <b>masculin pluriel</b>."
+  ],
+  [
+   "<i>La mère et la fille sont ___ . (sortir)</i>",
+   "sorties",
+   [
+    "sortis",
+    "sorties",
+    "sortie"
+   ],
+   "Deux sujets féminins : accord au <b>féminin pluriel</b>."
+  ],
+  [
+   "<i>Mon oncle et ma tante ___ à Lyon. (habiter, présent)</i>",
+   "habitent",
+   [
+    "habite",
+    "habitent"
+   ],
+   "Deux sujets coordonnés : verbe au <b>pluriel</b>."
+  ],
+  [
+   "<i>Un chien et deux chats ___ dans le jardin. (jouer, présent)</i>",
+   "jouent",
+   [
+    "joue",
+    "jouent"
+   ],
+   "Sujets coordonnés : <b>pluriel</b>."
+  ],
+  [
+   "<i>Une jupe et un pull ___ . (neuf)</i>",
+   "neufs",
+   [
+    "neuf",
+    "neuve",
+    "neufs"
+   ],
+   "Un nom féminin + un nom masculin : adjectif au <b>masculin pluriel</b>."
+  ],
+  [
+   "<i>Leur courage et leur patience ___ admirables. (être, présent)</i>",
+   "sont",
+   [
+    "est",
+    "sont"
+   ],
+   "Deux sujets : <b>pluriel</b>."
+  ],
+  [
+   "<i>Elle et moi ___ toujours ensemble. (rire, présent)</i>",
+   "rions",
+   [
+    "rient",
+    "rions",
+    "riez"
+   ],
+   "<i>elle et moi</i> = <b><i>nous</i></b>."
+  ],
+  [
+   "Quelle phrase est bien accordée ?",
+   "Ma cousine et mon oncle sont partis.",
+   [
+    "Ma cousine et mon oncle est parti.",
+    "Ma cousine et mon oncle sont parties.",
+    "Ma cousine et mon oncle sont partis."
+   ],
+   "Plusieurs sujets : verbe au <b>pluriel</b>, à la personne qui l’emporte (<i>moi</i> → <i>nous</i>, <i>toi</i> → <i>vous</i>) ; masculin + féminin → <b>masculin pluriel</b>."
+  ],
+  [
+   "Quelle phrase est bien accordée ?",
+   "Toi et ton frère êtes invités.",
+   [
+    "Toi et ton frère es invité.",
+    "Toi et ton frère sont invités.",
+    "Toi et ton frère êtes invités."
+   ],
+   "Plusieurs sujets : verbe au <b>pluriel</b>, à la personne qui l’emporte (<i>moi</i> → <i>nous</i>, <i>toi</i> → <i>vous</i>) ; masculin + féminin → <b>masculin pluriel</b>."
+  ],
+  [
+   "Quelle phrase est bien accordée ?",
+   "Nora et moi chantons.",
+   [
+    "Nora et moi chante.",
+    "Nora et moi chantent.",
+    "Nora et moi chantons."
+   ],
+   "Plusieurs sujets : verbe au <b>pluriel</b>, à la personne qui l’emporte (<i>moi</i> → <i>nous</i>, <i>toi</i> → <i>vous</i>) ; masculin + féminin → <b>masculin pluriel</b>."
+  ],
+  [
+   "Quelle phrase est bien accordée ?",
+   "Le père et le fils se ressemblent.",
+   [
+    "Le père et le fils se ressemble.",
+    "Le père et le fils se ressemblent.",
+    "Le père et le fils se ressembles."
+   ],
+   "Plusieurs sujets : verbe au <b>pluriel</b>, à la personne qui l’emporte (<i>moi</i> → <i>nous</i>, <i>toi</i> → <i>vous</i>) ; masculin + féminin → <b>masculin pluriel</b>."
+  ],
+  [
+   "Dans <i>Ton ami et toi viendrez.</i>, le sujet peut être remplacé par…",
+   "vous",
+   [
+    "vous",
+    "ils",
+    "nous"
+   ],
+   "On remplace l’ensemble des sujets par <b>un seul pronom</b> pour trouver la personne du verbe."
+  ],
+  [
+   "Dans <i>Sami et moi chantons.</i>, le sujet peut être remplacé par…",
+   "nous",
+   [
+    "nous",
+    "ils",
+    "vous"
+   ],
+   "On remplace l’ensemble des sujets par <b>un seul pronom</b> pour trouver la personne du verbe."
+  ],
+  [
+   "Dans <i>Lina et sa mère cuisinent.</i>, le sujet peut être remplacé par…",
+   "elles",
+   [
+    "elles",
+    "ils",
+    "nous"
+   ],
+   "On remplace l’ensemble des sujets par <b>un seul pronom</b> pour trouver la personne du verbe."
+  ],
+  [
+   "Dans <i>Le chat et la souris jouent.</i>, le sujet peut être remplacé par…",
+   "ils",
+   [
+    "ils",
+    "elles",
+    "il"
+   ],
+   "On remplace l’ensemble des sujets par <b>un seul pronom</b> pour trouver la personne du verbe."
+  ],
+  [
    "<i>Ma sœur et mon frère ___ au cinéma.</i>",
    "vont",
    [
@@ -78088,6 +79268,206 @@ Object.assign(window.CARTES_FC, {
     "une comparaison"
    ],
    "Le <b>pléonasme</b> répète une idée déjà exprimée."
+  ],
+  [
+   "Que signifie <i>pusillanime</i> ?",
+   "qui manque de courage",
+   [
+    "qui manque de courage",
+    "très généreux",
+    "très bavard"
+   ],
+   "Mot rare du registre <b>soutenu</b> : à retenir avec son sens."
+  ],
+  [
+   "Que signifie <i>prolixe</i> ?",
+   "trop long, bavard",
+   [
+    "trop long, bavard",
+    "très bref",
+    "très lent"
+   ],
+   "Mot rare du registre <b>soutenu</b> : à retenir avec son sens."
+  ],
+  [
+   "Que signifie <i>acrimonie</i> ?",
+   "aigreur, mauvaise humeur",
+   [
+    "aigreur, mauvaise humeur",
+    "grande joie",
+    "fatigue"
+   ],
+   "Mot rare du registre <b>soutenu</b> : à retenir avec son sens."
+  ],
+  [
+   "Que signifie <i>diaphane</i> ?",
+   "presque transparent",
+   [
+    "presque transparent",
+    "très foncé",
+    "bruyant"
+   ],
+   "Mot rare du registre <b>soutenu</b> : à retenir avec son sens."
+  ],
+  [
+   "Que signifie <i>sibyllin</i> ?",
+   "obscur, difficile à comprendre",
+   [
+    "obscur, difficile à comprendre",
+    "très clair",
+    "plein d’humour"
+   ],
+   "Mot rare du registre <b>soutenu</b> : à retenir avec son sens."
+  ],
+  [
+   "Que signifie <i>opiniâtre</i> ?",
+   "obstiné, tenace",
+   [
+    "obstiné, tenace",
+    "paresseux",
+    "indifférent"
+   ],
+   "Mot rare du registre <b>soutenu</b> : à retenir avec son sens."
+  ],
+  [
+   "Que signifie <i>dithyrambique</i> ?",
+   "très élogieux",
+   [
+    "très élogieux",
+    "très critique",
+    "très court"
+   ],
+   "Mot rare du registre <b>soutenu</b> : à retenir avec son sens."
+  ],
+  [
+   "Que signifie <i>fallacieux</i> ?",
+   "trompeur",
+   [
+    "trompeur",
+    "honnête",
+    "joyeux"
+   ],
+   "Mot rare du registre <b>soutenu</b> : à retenir avec son sens."
+  ],
+  [
+   "Que signifie <i>inextricable</i> ?",
+   "dont on ne peut se sortir",
+   [
+    "dont on ne peut se sortir",
+    "très facile",
+    "impossible à voir"
+   ],
+   "Mot rare du registre <b>soutenu</b> : à retenir avec son sens."
+  ],
+  [
+   "Que signifie <i>truculent</i> ?",
+   "haut en couleur, savoureux",
+   [
+    "haut en couleur, savoureux",
+    "triste et terne",
+    "dangereux"
+   ],
+   "Mot rare du registre <b>soutenu</b> : à retenir avec son sens."
+  ],
+  [
+   "Que signifie <i>éphémère</i> ?",
+   "qui dure peu",
+   [
+    "qui dure peu",
+    "qui dure toujours",
+    "très ancien"
+   ],
+   "Mot rare du registre <b>soutenu</b> : à retenir avec son sens."
+  ],
+  [
+   "Que signifie <i>intrépide</i> ?",
+   "qui n’a pas peur",
+   [
+    "qui n’a pas peur",
+    "très peureux",
+    "très lent"
+   ],
+   "Mot rare du registre <b>soutenu</b> : à retenir avec son sens."
+  ],
+  [
+   "<i>Sa réponse ___ ne nous apprit rien.</i> (difficile à comprendre)",
+   "sibylline",
+   [
+    "sibylline",
+    "prolixe",
+    "diaphane"
+   ],
+   "On choisit le mot rare dont le <b>sens</b> correspond à l’indication."
+  ],
+  [
+   "<i>Ce critique a écrit un article ___ sur le film.</i> (très élogieux)",
+   "dithyrambique",
+   [
+    "dithyrambique",
+    "fallacieux",
+    "éphémère"
+   ],
+   "On choisit le mot rare dont le <b>sens</b> correspond à l’indication."
+  ],
+  [
+   "<i>Un argument ___ m’a presque convaincu.</i> (trompeur)",
+   "fallacieux",
+   [
+    "fallacieux",
+    "truculent",
+    "intrépide"
+   ],
+   "On choisit le mot rare dont le <b>sens</b> correspond à l’indication."
+  ],
+  [
+   "Que signifie <i>laconique</i> ?",
+   "qui s’exprime en peu de mots",
+   [
+    "qui s’exprime en peu de mots",
+    "très bavard",
+    "très en colère"
+   ],
+   "Mot rare du registre <b>soutenu</b> : à retenir avec son sens."
+  ],
+  [
+   "Que signifie <i>prodigue</i> ?",
+   "qui dépense sans compter",
+   [
+    "qui dépense sans compter",
+    "très économe",
+    "très doué"
+   ],
+   "Mot rare du registre <b>soutenu</b> : à retenir avec son sens."
+  ],
+  [
+   "Que signifie <i>pérenne</i> ?",
+   "qui dure longtemps",
+   [
+    "qui dure longtemps",
+    "qui dure peu",
+    "très ancien"
+   ],
+   "Mot rare du registre <b>soutenu</b> : à retenir avec son sens."
+  ],
+  [
+   "Que signifie <i>impavide</i> ?",
+   "qui ne montre aucune peur",
+   [
+    "qui ne montre aucune peur",
+    "très pâle",
+    "sans appétit"
+   ],
+   "Mot rare du registre <b>soutenu</b> : à retenir avec son sens."
+  ],
+  [
+   "Que signifie <i>affable</i> ?",
+   "aimable, accueillant",
+   [
+    "aimable, accueillant",
+    "très faible",
+    "désagréable"
+   ],
+   "Mot rare du registre <b>soutenu</b> : à retenir avec son sens."
   ]
  ],
  "ceint:vocabulaire-3-orange": [
@@ -80302,6 +81682,206 @@ Object.assign(window.CARTES_FC, {
     "être léger"
    ],
    "<b>Expression familière</b> : un prix très élevé."
+  ],
+  [
+   "<i>Avoir la puce à l’oreille</i>, c’est…",
+   "se douter de quelque chose",
+   [
+    "se douter de quelque chose",
+    "avoir mal à l’oreille",
+    "entendre mal"
+   ],
+   "Une expression imagée a un <b>sens figuré</b> : on ne la comprend pas mot à mot."
+  ],
+  [
+   "<i>Mettre la main à la pâte</i>, c’est…",
+   "participer au travail",
+   [
+    "participer au travail",
+    "faire un gâteau",
+    "se salir les mains"
+   ],
+   "Une expression imagée a un <b>sens figuré</b> : on ne la comprend pas mot à mot."
+  ],
+  [
+   "<i>Avoir le compas dans l’œil</i>, c’est…",
+   "mesurer juste à vue d’œil",
+   [
+    "mesurer juste à vue d’œil",
+    "avoir mal à l’œil",
+    "faire des maths"
+   ],
+   "Une expression imagée a un <b>sens figuré</b> : on ne la comprend pas mot à mot."
+  ],
+  [
+   "<i>Avoir un cœur d’artichaut</i>, c’est…",
+   "tomber facilement amoureux",
+   [
+    "tomber facilement amoureux",
+    "être malade",
+    "aimer les légumes"
+   ],
+   "Une expression imagée a un <b>sens figuré</b> : on ne la comprend pas mot à mot."
+  ],
+  [
+   "<i>Couter un bras</i>, c’est…",
+   "être très cher",
+   [
+    "être très cher",
+    "se blesser",
+    "travailler dur"
+   ],
+   "Une expression imagée a un <b>sens figuré</b> : on ne la comprend pas mot à mot."
+  ],
+  [
+   "<i>Être muet comme une carpe</i>, c’est…",
+   "ne rien dire",
+   [
+    "ne rien dire",
+    "savoir nager",
+    "avoir peur"
+   ],
+   "Une expression imagée a un <b>sens figuré</b> : on ne la comprend pas mot à mot."
+  ],
+  [
+   "<i>Avoir les mains pleines de doigts</i>, c’est…",
+   "être maladroit",
+   [
+    "être maladroit",
+    "être habile",
+    "avoir froid aux mains"
+   ],
+   "Une expression imagée a un <b>sens figuré</b> : on ne la comprend pas mot à mot."
+  ],
+  [
+   "<i>Faire la sourde oreille</i>, c’est…",
+   "faire semblant de ne pas entendre",
+   [
+    "faire semblant de ne pas entendre",
+    "être sourd",
+    "écouter attentivement"
+   ],
+   "Une expression imagée a un <b>sens figuré</b> : on ne la comprend pas mot à mot."
+  ],
+  [
+   "<i>Se serrer la ceinture</i>, c’est…",
+   "faire des économies",
+   [
+    "faire des économies",
+    "maigrir",
+    "s’habiller"
+   ],
+   "Une expression imagée a un <b>sens figuré</b> : on ne la comprend pas mot à mot."
+  ],
+  [
+   "<i>Avoir la langue bien pendue</i>, c’est…",
+   "parler beaucoup",
+   [
+    "parler beaucoup",
+    "tirer la langue",
+    "être malade"
+   ],
+   "Une expression imagée a un <b>sens figuré</b> : on ne la comprend pas mot à mot."
+  ],
+  [
+   "<i>Monter sur ses grands chevaux</i>, c’est…",
+   "s’emporter, se fâcher",
+   [
+    "s’emporter, se fâcher",
+    "faire du cheval",
+    "se vanter de sa taille"
+   ],
+   "Une expression imagée a un <b>sens figuré</b> : on ne la comprend pas mot à mot."
+  ],
+  [
+   "<i>Être sur la même longueur d’onde</i>, c’est…",
+   "bien se comprendre",
+   [
+    "bien se comprendre",
+    "écouter la radio",
+    "être du même âge"
+   ],
+   "Une expression imagée a un <b>sens figuré</b> : on ne la comprend pas mot à mot."
+  ],
+  [
+   "<i>Tirer les vers du nez</i>, c’est…",
+   "faire parler quelqu’un",
+   [
+    "faire parler quelqu’un",
+    "soigner un rhume",
+    "pêcher"
+   ],
+   "Une expression imagée a un <b>sens figuré</b> : on ne la comprend pas mot à mot."
+  ],
+  [
+   "<i>Avoir une mémoire d’éléphant</i>, c’est…",
+   "se souvenir de tout",
+   [
+    "se souvenir de tout",
+    "être très grand",
+    "oublier vite"
+   ],
+   "Une expression imagée a un <b>sens figuré</b> : on ne la comprend pas mot à mot."
+  ],
+  [
+   "<i>Raconter des salades</i>, c’est…",
+   "mentir",
+   [
+    "mentir",
+    "cuisiner",
+    "parler de légumes"
+   ],
+   "Une expression imagée a un <b>sens figuré</b> : on ne la comprend pas mot à mot."
+  ],
+  [
+   "<i>Avoir du pain sur la planche</i>, c’est…",
+   "avoir beaucoup de travail",
+   [
+    "avoir beaucoup de travail",
+    "préparer un sandwich",
+    "être boulanger"
+   ],
+   "Une expression imagée a un <b>sens figuré</b> : on ne la comprend pas mot à mot."
+  ],
+  [
+   "<i>Il ne dit rien du tout : il est muet comme…</i>",
+   "une carpe",
+   [
+    "une carpe",
+    "un poisson rouge",
+    "une pierre"
+   ],
+   "Ces <b>comparaisons figées</b> associent une qualité à un animal ou à un objet."
+  ],
+  [
+   "<i>Elle est rusée comme…</i>",
+   "un renard",
+   [
+    "un renard",
+    "un lion",
+    "un mouton"
+   ],
+   "Ces <b>comparaisons figées</b> associent une qualité à un animal ou à un objet."
+  ],
+  [
+   "<i>Il est têtu comme…</i>",
+   "une mule",
+   [
+    "une mule",
+    "un chat",
+    "une vache"
+   ],
+   "Ces <b>comparaisons figées</b> associent une qualité à un animal ou à un objet."
+  ],
+  [
+   "<i>Il est doux comme…</i>",
+   "un agneau",
+   [
+    "un agneau",
+    "un loup",
+    "un ours"
+   ],
+   "Ces <b>comparaisons figées</b> associent une qualité à un animal ou à un objet."
   ]
  ],
  "ceint:vocabulaire-5-verte": [
@@ -81080,6 +82660,190 @@ Object.assign(window.CARTES_FC, {
     "un mot inventé"
    ],
    "Le sens figuré est une <b>image</b> construite à partir du sens propre."
+  ],
+  [
+   "Dans <i>La lampe éclaire la pièce.</i>, <i>éclaire</i> est employé au sens…",
+   "propre",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Sens <b>propre</b> : le sens premier, concret ; sens <b>figuré</b> : un sens imagé, abstrait."
+  ],
+  [
+   "Dans <i>Elle a un cœur de pierre.</i>, <i>pierre</i> est employé au sens…",
+   "figuré",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Sens <b>propre</b> : le sens premier, concret ; sens <b>figuré</b> : un sens imagé, abstrait."
+  ],
+  [
+   "Dans <i>Il a cassé une pierre.</i>, <i>pierre</i> est employé au sens…",
+   "propre",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Sens <b>propre</b> : le sens premier, concret ; sens <b>figuré</b> : un sens imagé, abstrait."
+  ],
+  [
+   "Dans <i>Je suis noyé sous les devoirs.</i>, <i>noyé</i> est employé au sens…",
+   "figuré",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Sens <b>propre</b> : le sens premier, concret ; sens <b>figuré</b> : un sens imagé, abstrait."
+  ],
+  [
+   "Dans <i>Une vague de froid arrive.</i>, <i>vague</i> est employé au sens…",
+   "figuré",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Sens <b>propre</b> : le sens premier, concret ; sens <b>figuré</b> : un sens imagé, abstrait."
+  ],
+  [
+   "Dans <i>Une vague a renversé le château de sable.</i>, <i>vague</i> est employé au sens…",
+   "propre",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Sens <b>propre</b> : le sens premier, concret ; sens <b>figuré</b> : un sens imagé, abstrait."
+  ],
+  [
+   "Dans <i>Il a les mains glacées.</i>, <i>glacées</i> est employé au sens…",
+   "propre",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Sens <b>propre</b> : le sens premier, concret ; sens <b>figuré</b> : un sens imagé, abstrait."
+  ],
+  [
+   "Dans <i>Elle m’a lancé un regard glacé.</i>, <i>glacé</i> est employé au sens…",
+   "figuré",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Sens <b>propre</b> : le sens premier, concret ; sens <b>figuré</b> : un sens imagé, abstrait."
+  ],
+  [
+   "Dans <i>Ce chemin est très étroit.</i>, <i>étroit</i> est employé au sens…",
+   "propre",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Sens <b>propre</b> : le sens premier, concret ; sens <b>figuré</b> : un sens imagé, abstrait."
+  ],
+  [
+   "Dans <i>Il a l’esprit étroit.</i>, <i>étroit</i> est employé au sens…",
+   "figuré",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Sens <b>propre</b> : le sens premier, concret ; sens <b>figuré</b> : un sens imagé, abstrait."
+  ],
+  [
+   "Dans <i>Le professeur éclaire la leçon par un exemple.</i>, <i>éclaire</i> est employé au sens…",
+   "figuré",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Sens <b>propre</b> : le sens premier, concret ; sens <b>figuré</b> : un sens imagé, abstrait."
+  ],
+  [
+   "Dans <i>Le feu brule le bois.</i>, <i>brule</i> est employé au sens…",
+   "propre",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Sens <b>propre</b> : le sens premier, concret ; sens <b>figuré</b> : un sens imagé, abstrait."
+  ],
+  [
+   "Dans <i>Elle brule d’envie de partir.</i>, <i>brule</i> est employé au sens…",
+   "figuré",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Sens <b>propre</b> : le sens premier, concret ; sens <b>figuré</b> : un sens imagé, abstrait."
+  ],
+  [
+   "Dans <i>Il porte un sac lourd.</i>, <i>lourd</i> est employé au sens…",
+   "propre",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Sens <b>propre</b> : le sens premier, concret ; sens <b>figuré</b> : un sens imagé, abstrait."
+  ],
+  [
+   "Dans <i>Il a un secret lourd à porter.</i>, <i>lourd</i> est employé au sens…",
+   "figuré",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Sens <b>propre</b> : le sens premier, concret ; sens <b>figuré</b> : un sens imagé, abstrait."
+  ],
+  [
+   "Dans <i>Le bateau a coulé.</i>, <i>coulé</i> est employé au sens…",
+   "propre",
+   [
+    "propre",
+    "figuré"
+   ],
+   "Sens <b>propre</b> : le sens premier, concret ; sens <b>figuré</b> : un sens imagé, abstrait."
+  ],
+  [
+   "Dans quelle phrase <i>dévorer</i> est-il employé au sens figuré ?",
+   "Elle dévore les romans.",
+   [
+    "Elle dévore les romans.",
+    "Le chien dévore sa pâtée.",
+    "Le lion dévore sa proie."
+   ],
+   "Au sens figuré, le mot garde une <b>image</b> du sens propre."
+  ],
+  [
+   "Dans quelle phrase <i>tempête</i> est-il employé au sens figuré ?",
+   "Une tempête d’applaudissements éclata.",
+   [
+    "La tempête a arraché les arbres.",
+    "Les bateaux restent au port à cause de la tempête.",
+    "Une tempête d’applaudissements éclata."
+   ],
+   "Au sens figuré, le mot garde une <b>image</b> du sens propre."
+  ],
+  [
+   "Dans quelle phrase <i>racine</i> est-il employé au sens figuré ?",
+   "Il faut trouver la racine du problème.",
+   [
+    "Il faut trouver la racine du problème.",
+    "Les racines de l’arbre sont profondes.",
+    "On mange la racine de la carotte."
+   ],
+   "Au sens figuré, le mot garde une <b>image</b> du sens propre."
+  ],
+  [
+   "Dans quelle phrase <i>fondre</i> est-il employé au sens figuré ?",
+   "Elle fond devant les chatons.",
+   [
+    "Elle fond devant les chatons.",
+    "La glace fond au soleil.",
+    "Le beurre fond dans la poêle."
+   ],
+   "Au sens figuré, le mot garde une <b>image</b> du sens propre."
   ]
  ]
 });
