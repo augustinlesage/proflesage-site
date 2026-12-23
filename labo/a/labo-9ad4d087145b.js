@@ -67417,6 +67417,66 @@ Object.assign(window.CARTES_FC, {
     "était-il sorti"
    ],
    "Un <b>temps composé</b> = auxiliaire <i>être</i> ou <i>avoir</i> conjugué + participe passé. L’auxiliaire est au futur pour le <b>futur antérieur</b> (<i>aura fini</i>), au passé simple pour le <b>passé antérieur</b> (<i>eut fini</i>), à l’imparfait pour le <b>plus-que-parfait</b> (<i>avait fini</i>), au conditionnel pour le <b>conditionnel passé</b> (<i>aurait fini</i>)."
+  ],
+  [
+   "Quand nous <b>……</b> <span class=\"vb-inf\">(diner · futur antérieur)</span>, nous jouerons aux cartes.",
+   "aurons diné",
+   [
+    "aurons diné",
+    "dinerons",
+    "avions diné"
+   ],
+   "<b>Plus-que-parfait</b> = auxiliaire à l’imparfait + participe (action antérieure dans le passé). <b>Futur antérieur</b> = auxiliaire au futur + participe (action terminée avant une autre action future). Avec <i>être</i>, le participe s’accorde avec le sujet."
+  ],
+  [
+   "Elle était triste car son chat <b>……</b> <span class=\"vb-inf\">(disparaitre · plus-que-parfait)</span>.",
+   "avait disparu",
+   [
+    "avait disparu",
+    "a disparu",
+    "aura disparu"
+   ],
+   "<b>Plus-que-parfait</b> = auxiliaire à l’imparfait + participe (action antérieure dans le passé). <b>Futur antérieur</b> = auxiliaire au futur + participe (action terminée avant une autre action future). Avec <i>être</i>, le participe s’accorde avec le sujet."
+  ],
+  [
+   "Ils <b>……</b> <span class=\"vb-inf\">(partir · plus-que-parfait)</span> avant notre arrivée.",
+   "étaient partis",
+   [
+    "étaient partis",
+    "avaient parti",
+    "seraient partis"
+   ],
+   "<b>Plus-que-parfait</b> = auxiliaire à l’imparfait + participe (action antérieure dans le passé). <b>Futur antérieur</b> = auxiliaire au futur + participe (action terminée avant une autre action future). Avec <i>être</i>, le participe s’accorde avec le sujet."
+  ],
+  [
+   "Dans une heure, j’<b>……</b> <span class=\"vb-inf\">(terminer · futur antérieur)</span> mon devoir.",
+   "aurai terminé",
+   [
+    "aurai terminé",
+    "aurais terminé",
+    "avais terminé"
+   ],
+   "<b>Plus-que-parfait</b> = auxiliaire à l’imparfait + participe (action antérieure dans le passé). <b>Futur antérieur</b> = auxiliaire au futur + participe (action terminée avant une autre action future). Avec <i>être</i>, le participe s’accorde avec le sujet."
+  ],
+  [
+   "Lina <b>……</b> <span class=\"vb-inf\">(descendre · plus-que-parfait)</span> trop vite et elle était tombée.",
+   "était descendue",
+   [
+    "était descendue",
+    "avait descendu",
+    "était descendu"
+   ],
+   "<b>Plus-que-parfait</b> = auxiliaire à l’imparfait + participe (action antérieure dans le passé). <b>Futur antérieur</b> = auxiliaire au futur + participe (action terminée avant une autre action future). Avec <i>être</i>, le participe s’accorde avec le sujet."
+  ],
+  [
+   "Lorsque vous <b>……</b> <span class=\"vb-inf\">(lire · futur antérieur)</span> ce roman, rendez-le.",
+   "aurez lu",
+   [
+    "aurez lu",
+    "lirez",
+    "auriez lu"
+   ],
+   "<b>Plus-que-parfait</b> = auxiliaire à l’imparfait + participe (action antérieure dans le passé). <b>Futur antérieur</b> = auxiliaire au futur + participe (action terminée avant une autre action future). Avec <i>être</i>, le participe s’accorde avec le sujet."
   ]
  ],
  "ceint:conjugaison-4-orange": [
@@ -70219,6 +70279,56 @@ Object.assign(window.CARTES_FC, {
     "sont sorti"
    ],
    "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Ce matin, Inès ___ de bonne heure.</i>",
+   "s’est levée",
+   [
+    "s’est levée",
+    "a levé",
+    "s’est levé"
+   ],
+   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Ce matin, nous ___ le bus.</i>",
+   "avons pris",
+   [
+    "avons pris",
+    "sommes pris",
+    "avons prit"
+   ],
+   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Ce matin, mes frères ___ à l’école à pied.</i>",
+   "sont allés",
+   [
+    "sont allés",
+    "ont allé",
+    "sont allé"
+   ],
+   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Ce matin, tu ___ ton petit déjeuner.</i>",
+   "as mangé",
+   [
+    "as mangé",
+    "es mangé",
+    "as manger"
+   ],
+   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Ce matin, les filles ___ en retard.</i>",
+   "sont arrivées",
+   [
+    "sont arrivées",
+    "ont arrivé",
+    "sont arrivés"
+   ],
+   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
   ]
  ],
  "ceint:conjugaison-5-verte": [
@@ -70711,6 +70821,66 @@ Object.assign(window.CARTES_FC, {
     "Coure"
    ],
    "L’impératif n’a que <b>trois personnes</b> et pas de sujet. Les verbes en <i>-er</i> (et <i>ouvrir, cueillir, offrir</i>) n’ont pas de <i>-s</i> à la 2<sup>e</sup> personne du singulier : <i>range, ouvre</i>. Formes à retenir : <i>sois, aie, sache, veuillez, faites, dites</i>."
+  ],
+  [
+   "<i>Ton chocolat ? <b>……</b> avant qu’il refroidisse ! (boire, 2<sup>e</sup> pers. sg. + le)</i>",
+   "Bois-le",
+   [
+    "Bois-le",
+    "Bois le",
+    "Boit-le"
+   ],
+   "À l’impératif, le pronom complément se place <b>après le verbe</b>, relié par un <b>trait d’union</b> (<i>bois-le, dites-le-moi</i>). Devant <i>en</i> et <i>y</i>, la 2<sup>e</sup> personne du singulier des verbes en <i>-er</i> reprend un <b>-s</b> pour la liaison : <i>manges-en, vas-y</i>."
+  ],
+  [
+   "<i>Ces fruits ? <b>……</b> ! (manger, 2<sup>e</sup> pers. sg. + en)</i>",
+   "Manges-en",
+   [
+    "Manges-en",
+    "Mange-en",
+    "Mange en"
+   ],
+   "À l’impératif, le pronom complément se place <b>après le verbe</b>, relié par un <b>trait d’union</b> (<i>bois-le, dites-le-moi</i>). Devant <i>en</i> et <i>y</i>, la 2<sup>e</sup> personne du singulier des verbes en <i>-er</i> reprend un <b>-s</b> pour la liaison : <i>manges-en, vas-y</i>."
+  ],
+  [
+   "<i>Au parc ? <b>……</b> ! (aller, 2<sup>e</sup> pers. sg. + y)</i>",
+   "Vas-y",
+   [
+    "Vas-y",
+    "Va-y",
+    "Va y"
+   ],
+   "À l’impératif, le pronom complément se place <b>après le verbe</b>, relié par un <b>trait d’union</b> (<i>bois-le, dites-le-moi</i>). Devant <i>en</i> et <i>y</i>, la 2<sup>e</sup> personne du singulier des verbes en <i>-er</i> reprend un <b>-s</b> pour la liaison : <i>manges-en, vas-y</i>."
+  ],
+  [
+   "<i>Ta grand-mère ? <b>……</b> ! (téléphoner, 2<sup>e</sup> pers. sg. + lui)</i>",
+   "Téléphone-lui",
+   [
+    "Téléphone-lui",
+    "Téléphones-lui",
+    "Téléphone lui"
+   ],
+   "À l’impératif, le pronom complément se place <b>après le verbe</b>, relié par un <b>trait d’union</b> (<i>bois-le, dites-le-moi</i>). Devant <i>en</i> et <i>y</i>, la 2<sup>e</sup> personne du singulier des verbes en <i>-er</i> reprend un <b>-s</b> pour la liaison : <i>manges-en, vas-y</i>."
+  ],
+  [
+   "<i>Ce secret ? <b>……</b> ! (dire, 2<sup>e</sup> pers. pl. + le + moi)</i>",
+   "Dites-le-moi",
+   [
+    "Dites-le-moi",
+    "Dites-moi-le",
+    "Disez-le-moi"
+   ],
+   "À l’impératif, le pronom complément se place <b>après le verbe</b>, relié par un <b>trait d’union</b> (<i>bois-le, dites-le-moi</i>). Devant <i>en</i> et <i>y</i>, la 2<sup>e</sup> personne du singulier des verbes en <i>-er</i> reprend un <b>-s</b> pour la liaison : <i>manges-en, vas-y</i>."
+  ],
+  [
+   "<i>Tes affaires ? <b>……</b> ! (ranger, 1<sup>re</sup> pers. pl. + les)</i>",
+   "Rangeons-les",
+   [
+    "Rangeons-les",
+    "Rangons-les",
+    "Rangeons les"
+   ],
+   "À l’impératif, le pronom complément se place <b>après le verbe</b>, relié par un <b>trait d’union</b> (<i>bois-le, dites-le-moi</i>). Devant <i>en</i> et <i>y</i>, la 2<sup>e</sup> personne du singulier des verbes en <i>-er</i> reprend un <b>-s</b> pour la liaison : <i>manges-en, vas-y</i>."
   ]
  ],
  "ceint:grammaire-3-blanche": [
@@ -76463,6 +76633,66 @@ Object.assign(window.CARTES_FC, {
     "en"
    ],
    "Le pronom dépend de la construction : <b>COD</b> → <i>le, la, les</i> ; <b>COI introduit par à</b> (une personne) → <i>lui, leur</i> ; <b>à + chose ou lieu</b> → <i>y</i> ; <b>de + nom</b> ou partitif (<i>des, du</i>) → <i>en</i>."
+  ],
+  [
+   "<i>Tu offres des fleurs <u>à ta mère</u>.</i> → <i>Tu ___ offres des fleurs.</i>",
+   "lui",
+   [
+    "lui",
+    "la",
+    "leur"
+   ],
+   "<b>COD</b> → <i>le, la, les</i> ; <b>à + personne</b> → <i>lui, leur</i> ; <b>à + chose ou lieu</b> → <i>y</i> ; <b>de + nom</b>, partitif (<i>du, de la, des</i>) → <i>en</i>."
+  ],
+  [
+   "<i>Nous revenons <u>de Lyon</u>.</i> → <i>Nous ___ revenons.</i>",
+   "en",
+   [
+    "en",
+    "y",
+    "le"
+   ],
+   "<b>COD</b> → <i>le, la, les</i> ; <b>à + personne</b> → <i>lui, leur</i> ; <b>à + chose ou lieu</b> → <i>y</i> ; <b>de + nom</b>, partitif (<i>du, de la, des</i>) → <i>en</i>."
+  ],
+  [
+   "<i>Elle pense <u>à son examen</u>.</i> → <i>Elle ___ pense.</i>",
+   "y",
+   [
+    "y",
+    "lui",
+    "en"
+   ],
+   "<b>COD</b> → <i>le, la, les</i> ; <b>à + personne</b> → <i>lui, leur</i> ; <b>à + chose ou lieu</b> → <i>y</i> ; <b>de + nom</b>, partitif (<i>du, de la, des</i>) → <i>en</i>."
+  ],
+  [
+   "<i>Vous lisez <u>ce livre</u>.</i> → <i>Vous ___ lisez.</i>",
+   "le",
+   [
+    "le",
+    "lui",
+    "en"
+   ],
+   "<b>COD</b> → <i>le, la, les</i> ; <b>à + personne</b> → <i>lui, leur</i> ; <b>à + chose ou lieu</b> → <i>y</i> ; <b>de + nom</b>, partitif (<i>du, de la, des</i>) → <i>en</i>."
+  ],
+  [
+   "<i>Ils parlent <u>à leurs voisins</u>.</i> → <i>Ils ___ parlent.</i>",
+   "leur",
+   [
+    "leur",
+    "les",
+    "leurs"
+   ],
+   "<b>COD</b> → <i>le, la, les</i> ; <b>à + personne</b> → <i>lui, leur</i> ; <b>à + chose ou lieu</b> → <i>y</i> ; <b>de + nom</b>, partitif (<i>du, de la, des</i>) → <i>en</i>."
+  ],
+  [
+   "<i>Tu bois <u>du jus</u>.</i> → <i>Tu ___ bois.</i>",
+   "en",
+   [
+    "en",
+    "le",
+    "y"
+   ],
+   "<b>COD</b> → <i>le, la, les</i> ; <b>à + personne</b> → <i>lui, leur</i> ; <b>à + chose ou lieu</b> → <i>y</i> ; <b>de + nom</b>, partitif (<i>du, de la, des</i>) → <i>en</i>."
   ]
  ],
  "ceint:grammaire-5-orange": [
@@ -88784,6 +89014,78 @@ Object.assign(window.CARTES_FC, {
     "adorent"
    ],
    "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
+  ],
+  [
+   "<i>La plupart des élèves <b>……</b> à l’heure. (arriver)</i>",
+   "arrivent",
+   [
+    "arrive",
+    "arrivent"
+   ],
+   "On cherche le <b>vrai sujet</b> (encadrement par <i>c’est… qui</i>). Avec <i>la plupart</i>, <i>beaucoup</i>, <i>peu</i>, le verbe s’accorde avec le nom complément (souvent au pluriel). Avec <i>chacun</i>, <i>personne</i>, <i>rien</i>, il reste au singulier."
+  ],
+  [
+   "<i>Beaucoup de gens <b>……</b> ce film. (aimer)</i>",
+   "aiment",
+   [
+    "aime",
+    "aiment"
+   ],
+   "On cherche le <b>vrai sujet</b> (encadrement par <i>c’est… qui</i>). Avec <i>la plupart</i>, <i>beaucoup</i>, <i>peu</i>, le verbe s’accorde avec le nom complément (souvent au pluriel). Avec <i>chacun</i>, <i>personne</i>, <i>rien</i>, il reste au singulier."
+  ],
+  [
+   "<i>Personne ne <b>……</b> la réponse. (connaitre)</i>",
+   "connait",
+   [
+    "connait",
+    "connaissent"
+   ],
+   "On cherche le <b>vrai sujet</b> (encadrement par <i>c’est… qui</i>). Avec <i>la plupart</i>, <i>beaucoup</i>, <i>peu</i>, le verbe s’accorde avec le nom complément (souvent au pluriel). Avec <i>chacun</i>, <i>personne</i>, <i>rien</i>, il reste au singulier."
+  ],
+  [
+   "<i>Chacune des filles <b>……</b> un cadeau. (recevoir)</i>",
+   "reçoit",
+   [
+    "reçoit",
+    "reçoivent"
+   ],
+   "On cherche le <b>vrai sujet</b> (encadrement par <i>c’est… qui</i>). Avec <i>la plupart</i>, <i>beaucoup</i>, <i>peu</i>, le verbe s’accorde avec le nom complément (souvent au pluriel). Avec <i>chacun</i>, <i>personne</i>, <i>rien</i>, il reste au singulier."
+  ],
+  [
+   "<i>Rien ne <b>……</b> ici. (bouger)</i>",
+   "bouge",
+   [
+    "bouge",
+    "bougent"
+   ],
+   "On cherche le <b>vrai sujet</b> (encadrement par <i>c’est… qui</i>). Avec <i>la plupart</i>, <i>beaucoup</i>, <i>peu</i>, le verbe s’accorde avec le nom complément (souvent au pluriel). Avec <i>chacun</i>, <i>personne</i>, <i>rien</i>, il reste au singulier."
+  ],
+  [
+   "<i>Peu de touristes <b>……</b> ce village. (visiter)</i>",
+   "visitent",
+   [
+    "visite",
+    "visitent"
+   ],
+   "On cherche le <b>vrai sujet</b> (encadrement par <i>c’est… qui</i>). Avec <i>la plupart</i>, <i>beaucoup</i>, <i>peu</i>, le verbe s’accorde avec le nom complément (souvent au pluriel). Avec <i>chacun</i>, <i>personne</i>, <i>rien</i>, il reste au singulier."
+  ],
+  [
+   "<i>Le chat et le chien <b>……</b> ensemble. (dormir)</i>",
+   "dorment",
+   [
+    "dort",
+    "dorment"
+   ],
+   "On cherche le <b>vrai sujet</b> (encadrement par <i>c’est… qui</i>). Avec <i>la plupart</i>, <i>beaucoup</i>, <i>peu</i>, le verbe s’accorde avec le nom complément (souvent au pluriel). Avec <i>chacun</i>, <i>personne</i>, <i>rien</i>, il reste au singulier."
+  ],
+  [
+   "<i>Que <b>……</b> ces enfants ? (faire)</i>",
+   "font",
+   [
+    "fait",
+    "font"
+   ],
+   "On cherche le <b>vrai sujet</b> (encadrement par <i>c’est… qui</i>). Avec <i>la plupart</i>, <i>beaucoup</i>, <i>peu</i>, le verbe s’accorde avec le nom complément (souvent au pluriel). Avec <i>chacun</i>, <i>personne</i>, <i>rien</i>, il reste au singulier."
   ]
  ],
  "ceint:orthographe-4-blanche": [
@@ -98371,21 +98673,13 @@ Object.assign(window.CARTES_FC, {
   [
    "Dans quelle phrase <i>aiguille</i> désigne-t-il une partie de l’horloge ?",
    "L’aiguille indique midi.",
-   [
-    "Elle enfile son aiguille.",
-    "L’aiguille indique midi.",
-    "Les aiguilles du pin piquent."
-   ],
+   ["Elle enfile son aiguille.", "L’aiguille indique midi.", "Les aiguilles du pin piquent."],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
    "Dans quelle phrase <i>glace</i> désigne-t-il un dessert ?",
    "Il mange une glace au citron.",
-   [
-    "Il se regarde dans la glace.",
-    "Le lac est couvert de glace.",
-    "Il mange une glace au citron."
-   ],
+   ["Il se regarde dans la glace.", "Le lac est couvert de glace.", "Il mange une glace au citron."],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
