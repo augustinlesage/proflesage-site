@@ -75173,6 +75173,226 @@ Object.assign(window.CARTES_FC, {
     "dût"
    ],
    "Passé simple de <i>devoir</i> : <b><i>il dut</i></b> (= il fut obligé de)."
+  ],
+  [
+   "Elle a <b>……</b> courir pour attraper le bus.",
+   "dû",
+   [
+    "du",
+    "dû",
+    "due",
+    "dus"
+   ],
+   "Participe passé de <i>devoir</i>, masculin singulier : <b><i>dû</i></b> garde l’accent."
+  ],
+  [
+   "Il prend <b>……</b> sucre dans son thé.",
+   "du",
+   [
+    "du",
+    "dû",
+    "due",
+    "dus"
+   ],
+   "<b><i>du</i></b> est un déterminant (= <i>de le</i>) : on peut dire <i>de la</i> ou <i>un</i>."
+  ],
+  [
+   "Cette chute est <b>……</b> au verglas.",
+   "due",
+   [
+    "du",
+    "dû",
+    "due",
+    "dus"
+   ],
+   "Participe passé de <i>devoir</i>, accordé au féminin singulier : <b><i>due</i></b>, sans accent."
+  ],
+  [
+   "Les retards sont <b>……</b> aux travaux.",
+   "dus",
+   [
+    "du",
+    "dû",
+    "due",
+    "dus"
+   ],
+   "Participe passé de <i>devoir</i>, masculin pluriel : <b><i>dus</i></b>, sans accent."
+  ],
+  [
+   "Ses absences sont <b>……</b> à une maladie.",
+   "dues",
+   [
+    "du",
+    "dû",
+    "dus",
+    "dues"
+   ],
+   "Participe passé de <i>devoir</i>, féminin pluriel : <b><i>dues</i></b>, sans accent."
+  ],
+  [
+   "Nous avons <b>……</b> rentrer à pied.",
+   "dû",
+   [
+    "du",
+    "dû",
+    "due",
+    "dus"
+   ],
+   "Participe passé de <i>devoir</i>, masculin singulier : <b><i>dû</i></b> garde l’accent."
+  ],
+  [
+   "Je sors <b>……</b> cinéma.",
+   "du",
+   [
+    "du",
+    "dû",
+    "due",
+    "dus"
+   ],
+   "<b><i>du</i></b> est un déterminant (= <i>de le</i>) : on peut dire <i>de la</i> ou <i>un</i>."
+  ],
+  [
+   "Son succès est <b>……</b> à son talent.",
+   "dû",
+   [
+    "du",
+    "dû",
+    "due",
+    "dus"
+   ],
+   "Participe passé de <i>devoir</i>, masculin singulier : <b><i>dû</i></b> garde l’accent."
+  ],
+  [
+   "Tu as <b>……</b> te tromper.",
+   "dû",
+   [
+    "du",
+    "dû",
+    "due",
+    "dus"
+   ],
+   "Participe passé de <i>devoir</i>, masculin singulier : <b><i>dû</i></b> garde l’accent."
+  ],
+  [
+   "Il a acheté <b>……</b> fromage.",
+   "du",
+   [
+    "du",
+    "dû",
+    "due",
+    "dus"
+   ],
+   "<b><i>du</i></b> est un déterminant (= <i>de le</i>) : on peut dire <i>de la</i> ou <i>un</i>."
+  ],
+  [
+   "Cette panne est <b>……</b> à un court-circuit.",
+   "due",
+   [
+    "du",
+    "dû",
+    "due",
+    "dus"
+   ],
+   "Participe passé de <i>devoir</i>, accordé au féminin singulier : <b><i>due</i></b>, sans accent."
+  ],
+  [
+   "Les dégâts sont <b>……</b> à la tempête.",
+   "dus",
+   [
+    "du",
+    "dû",
+    "due",
+    "dus"
+   ],
+   "Participe passé de <i>devoir</i>, masculin pluriel : <b><i>dus</i></b>, sans accent."
+  ],
+  [
+   "Ils ont <b>……</b> attendre la fin de la pluie.",
+   "dû",
+   [
+    "du",
+    "dû",
+    "due",
+    "dus"
+   ],
+   "Participe passé de <i>devoir</i>, masculin singulier : <b><i>dû</i></b> garde l’accent."
+  ],
+  [
+   "Le prix <b>……</b> billet a augmenté.",
+   "du",
+   [
+    "du",
+    "dû",
+    "due",
+    "dus"
+   ],
+   "<b><i>du</i></b> est un déterminant (= <i>de le</i>) : on peut dire <i>de la</i> ou <i>un</i>."
+  ],
+  [
+   "Les fautes <b>……</b> à l’inattention sont nombreuses.",
+   "dues",
+   [
+    "du",
+    "dû",
+    "dus",
+    "dues"
+   ],
+   "Participe passé de <i>devoir</i>, féminin pluriel : <b><i>dues</i></b>, sans accent."
+  ],
+  [
+   "Vous avez <b>……</b> avoir peur.",
+   "dû",
+   [
+    "du",
+    "dû",
+    "due",
+    "dus"
+   ],
+   "Participe passé de <i>devoir</i>, masculin singulier : <b><i>dû</i></b> garde l’accent."
+  ],
+  [
+   "Elle parle <b>……</b> voyage.",
+   "du",
+   [
+    "du",
+    "dû",
+    "due",
+    "dus"
+   ],
+   "<b><i>du</i></b> est un déterminant (= <i>de le</i>) : on peut dire <i>de la</i> ou <i>un</i>."
+  ],
+  [
+   "La somme <b>……</b> sera remboursée.",
+   "due",
+   [
+    "du",
+    "dû",
+    "due",
+    "dus"
+   ],
+   "Participe passé de <i>devoir</i>, accordé au féminin singulier : <b><i>due</i></b>, sans accent."
+  ],
+  [
+   "Il rentre <b>……</b> travail.",
+   "du",
+   [
+    "du",
+    "dû",
+    "due",
+    "dus"
+   ],
+   "<b><i>du</i></b> est un déterminant (= <i>de le</i>) : on peut dire <i>de la</i> ou <i>un</i>."
+  ],
+  [
+   "Les remerciements <b>……</b> à nos amis sont sincères.",
+   "dus",
+   [
+    "du",
+    "dû",
+    "due",
+    "dus"
+   ],
+   "Participe passé de <i>devoir</i>, masculin pluriel : <b><i>dus</i></b>, sans accent."
   ]
  ],
  "ceint:homophones-4-blanche": [
@@ -75575,6 +75795,226 @@ Object.assign(window.CARTES_FC, {
     "Quelle",
     "Quelles",
     "Qu’elle"
+   ],
+   "Déterminant ou attribut exclamatif / interrogatif, accordé avec le nom (masculin singulier) : <b><i>quel</i></b>."
+  ],
+  [
+   "<b>……</b> heure est-il ?",
+   "Quelle",
+   [
+    "Quel",
+    "Quelle",
+    "Quelles",
+    "Qu’elle"
+   ],
+   "Accordé avec un nom féminin singulier : <b><i>quelle</i></b>."
+  ],
+  [
+   "Je trouve <b>……</b> a du talent.",
+   "qu’elle",
+   [
+    "quel",
+    "quelle",
+    "qu’elle",
+    "qu’elles"
+   ],
+   "On peut dire <b><i>qu’il</i></b> : <i>que</i> + <i>elle</i>."
+  ],
+  [
+   "<b>……</b> livres préfères-tu ?",
+   "Quels",
+   [
+    "Quel",
+    "Quelle",
+    "Quels",
+    "Qu’elle"
+   ],
+   "Accordé avec un nom masculin pluriel : <b><i>quels</i></b>."
+  ],
+  [
+   "<b>……</b> belles fleurs !",
+   "Quelles",
+   [
+    "Quel",
+    "Quelle",
+    "Quelles",
+    "Qu’elle"
+   ],
+   "Accordé avec un nom féminin pluriel : <b><i>quelles</i></b>."
+  ],
+  [
+   "<b>……</b> temps fera-t-il demain ?",
+   "Quel",
+   [
+    "Quel",
+    "Quelle",
+    "Quelles",
+    "Qu’elle"
+   ],
+   "Déterminant ou attribut exclamatif / interrogatif, accordé avec le nom (masculin singulier) : <b><i>quel</i></b>."
+  ],
+  [
+   "Il faut <b>……</b> vienne.",
+   "qu’elle",
+   [
+    "quel",
+    "quelle",
+    "qu’elle",
+    "qu’elles"
+   ],
+   "On peut dire <b><i>qu’il</i></b> : <i>que</i> + <i>elle</i>."
+  ],
+  [
+   "Je sais <b>……</b> sont parties.",
+   "qu’elles",
+   [
+    "quel",
+    "quelle",
+    "qu’elle",
+    "qu’elles"
+   ],
+   "On peut dire <b><i>qu’ils</i></b> : <i>que</i> + <i>elles</i>."
+  ],
+  [
+   "<b>……</b> chance tu as !",
+   "Quelle",
+   [
+    "Quel",
+    "Quelle",
+    "Quelles",
+    "Qu’elle"
+   ],
+   "Accordé avec un nom féminin singulier : <b><i>quelle</i></b>."
+  ],
+  [
+   "Dans <b>……</b> ville habites-tu ?",
+   "quelle",
+   [
+    "quel",
+    "quelle",
+    "quelles",
+    "qu’elle"
+   ],
+   "Accordé avec un nom féminin singulier : <b><i>quelle</i></b>."
+  ],
+  [
+   "Il parait <b>……</b> part demain.",
+   "qu’elle",
+   [
+    "quel",
+    "quelle",
+    "qu’elle",
+    "qu’elles"
+   ],
+   "On peut dire <b><i>qu’il</i></b> : <i>que</i> + <i>elle</i>."
+  ],
+  [
+   "<b>……</b> sont tes couleurs préférées ?",
+   "Quelles",
+   [
+    "Quel",
+    "Quelle",
+    "Quelles",
+    "Qu’elle"
+   ],
+   "Accordé avec un nom féminin pluriel : <b><i>quelles</i></b>."
+  ],
+  [
+   "<b>……</b> beau dessin !",
+   "Quel",
+   [
+    "Quel",
+    "Quelle",
+    "Quelles",
+    "Qu’elle"
+   ],
+   "Déterminant ou attribut exclamatif / interrogatif, accordé avec le nom (masculin singulier) : <b><i>quel</i></b>."
+  ],
+  [
+   "À <b>……</b> jeux jouez-vous ?",
+   "quels",
+   [
+    "quel",
+    "quelle",
+    "quels",
+    "qu’elle"
+   ],
+   "Accordé avec un nom masculin pluriel : <b><i>quels</i></b>."
+  ],
+  [
+   "J’espère <b>……</b> guérira vite.",
+   "qu’elle",
+   [
+    "quel",
+    "quelle",
+    "qu’elle",
+    "qu’elles"
+   ],
+   "On peut dire <b><i>qu’il</i></b> : <i>que</i> + <i>elle</i>."
+  ],
+  [
+   "<b>……</b> joie de te revoir !",
+   "Quelle",
+   [
+    "Quel",
+    "Quelle",
+    "Quelles",
+    "Qu’elle"
+   ],
+   "Accordé avec un nom féminin singulier : <b><i>quelle</i></b>."
+  ],
+  [
+   "Je pense <b>……</b> dorment déjà.",
+   "qu’elles",
+   [
+    "quel",
+    "quelle",
+    "qu’elle",
+    "qu’elles"
+   ],
+   "On peut dire <b><i>qu’ils</i></b> : <i>que</i> + <i>elles</i>."
+  ],
+  [
+   "<b>……</b> est ton prénom ?",
+   "Quel",
+   [
+    "Quel",
+    "Quelle",
+    "Quelles",
+    "Qu’elle"
+   ],
+   "Déterminant ou attribut exclamatif / interrogatif, accordé avec le nom (masculin singulier) : <b><i>quel</i></b>."
+  ],
+  [
+   "<b>……</b> histoires connais-tu ?",
+   "Quelles",
+   [
+    "Quel",
+    "Quelle",
+    "Quelles",
+    "Qu’elle"
+   ],
+   "Accordé avec un nom féminin pluriel : <b><i>quelles</i></b>."
+  ],
+  [
+   "On dit <b>……</b> est malade.",
+   "qu’elle",
+   [
+    "quel",
+    "quelle",
+    "qu’elle",
+    "qu’elles"
+   ],
+   "On peut dire <b><i>qu’il</i></b> : <i>que</i> + <i>elle</i>."
+  ],
+  [
+   "De <b>……</b> côté vas-tu ?",
+   "quel",
+   [
+    "quel",
+    "quelle",
+    "quelles",
+    "qu’elle"
    ],
    "Déterminant ou attribut exclamatif / interrogatif, accordé avec le nom (masculin singulier) : <b><i>quel</i></b>."
   ]
@@ -76013,6 +76453,215 @@ Object.assign(window.CARTES_FC, {
   ],
   [
    "À peu <b>……</b> vingt élèves sont venus.",
+   "près",
+   [
+    "près",
+    "prêt",
+    "prête",
+    "prêts"
+   ],
+   "<b><i>près</i></b> veut dire « proche de » : souvent suivi de <i>de</i>, il est invariable."
+  ],
+  [
+   "Le stade est tout <b>……</b> d’ici.",
+   "près",
+   [
+    "près",
+    "prêt",
+    "prête",
+    "prêts"
+   ],
+   "<b><i>près</i></b> veut dire « proche de » : souvent suivi de <i>de</i>, il est invariable."
+  ],
+  [
+   "Ton costume est <b>……</b> pour la fête.",
+   "prêt",
+   [
+    "près",
+    "prêt",
+    "prêts",
+    "prêtes"
+   ],
+   "<b><i>prêt</i></b> veut dire « préparé », adjectif accordé (masculin singulier), souvent suivi de <i>à</i>."
+  ],
+  [
+   "Lina est <b>……</b> pour l’interrogation.",
+   "prête",
+   [
+    "près",
+    "prête",
+    "prêts",
+    "prêtes"
+   ],
+   "<b><i>prête</i></b> : adjectif « préparé », accordé au féminin singulier."
+  ],
+  [
+   "Les joueurs sont <b>……</b> à entrer.",
+   "prêts",
+   [
+    "près",
+    "prête",
+    "prêts",
+    "prêtes"
+   ],
+   "<b><i>prêts</i></b> : adjectif « préparé », accordé au masculin pluriel."
+  ],
+  [
+   "Les tartes sont <b>……</b> à être servies.",
+   "prêtes",
+   [
+    "près",
+    "prête",
+    "prêts",
+    "prêtes"
+   ],
+   "<b><i>prêtes</i></b> : adjectif « préparé », accordé au féminin pluriel."
+  ],
+  [
+   "Viens <b>……</b> de la fenêtre.",
+   "près",
+   [
+    "près",
+    "prêt",
+    "prête",
+    "prêts"
+   ],
+   "<b><i>près</i></b> veut dire « proche de » : souvent suivi de <i>de</i>, il est invariable."
+  ],
+  [
+   "Le dossier sera <b>……</b> demain.",
+   "prêt",
+   [
+    "près",
+    "prêt",
+    "prêts",
+    "prêtes"
+   ],
+   "<b><i>prêt</i></b> veut dire « préparé », adjectif accordé (masculin singulier), souvent suivi de <i>à</i>."
+  ],
+  [
+   "Ma valise est <b>……</b> depuis hier.",
+   "prête",
+   [
+    "près",
+    "prête",
+    "prêts",
+    "prêtes"
+   ],
+   "<b><i>prête</i></b> : adjectif « préparé », accordé au féminin singulier."
+  ],
+  [
+   "Les soldats étaient <b>……</b> au combat.",
+   "prêts",
+   [
+    "près",
+    "prête",
+    "prêts",
+    "prêtes"
+   ],
+   "<b><i>prêts</i></b> : adjectif « préparé », accordé au masculin pluriel."
+  ],
+  [
+   "Mes copines sont <b>……</b> à chanter.",
+   "prêtes",
+   [
+    "près",
+    "prête",
+    "prêts",
+    "prêtes"
+   ],
+   "<b><i>prêtes</i></b> : adjectif « préparé », accordé au féminin pluriel."
+  ],
+  [
+   "Il vit <b>……</b> de la mer.",
+   "près",
+   [
+    "près",
+    "prêt",
+    "prête",
+    "prêts"
+   ],
+   "<b><i>près</i></b> veut dire « proche de » : souvent suivi de <i>de</i>, il est invariable."
+  ],
+  [
+   "Nous avons dormi <b>……</b> du feu.",
+   "près",
+   [
+    "près",
+    "prêt",
+    "prête",
+    "prêts"
+   ],
+   "<b><i>près</i></b> veut dire « proche de » : souvent suivi de <i>de</i>, il est invariable."
+  ],
+  [
+   "Le café est <b>……</b> !",
+   "prêt",
+   [
+    "près",
+    "prêt",
+    "prêts",
+    "prêtes"
+   ],
+   "<b><i>prêt</i></b> veut dire « préparé », adjectif accordé (masculin singulier), souvent suivi de <i>à</i>."
+  ],
+  [
+   "La salle n’est pas <b>……</b> pour le spectacle.",
+   "prête",
+   [
+    "près",
+    "prête",
+    "prêts",
+    "prêtes"
+   ],
+   "<b><i>prête</i></b> : adjectif « préparé », accordé au féminin singulier."
+  ],
+  [
+   "Les enfants sont <b>……</b> à partir.",
+   "prêts",
+   [
+    "près",
+    "prête",
+    "prêts",
+    "prêtes"
+   ],
+   "<b><i>prêts</i></b> : adjectif « préparé », accordé au masculin pluriel."
+  ],
+  [
+   "Il habite tout <b>……</b> du collège.",
+   "près",
+   [
+    "près",
+    "prêt",
+    "prête",
+    "prêts"
+   ],
+   "<b><i>près</i></b> veut dire « proche de » : souvent suivi de <i>de</i>, il est invariable."
+  ],
+  [
+   "Les copies sont <b>……</b> à être rendues.",
+   "prêtes",
+   [
+    "près",
+    "prête",
+    "prêts",
+    "prêtes"
+   ],
+   "<b><i>prêtes</i></b> : adjectif « préparé », accordé au féminin pluriel."
+  ],
+  [
+   "Il est <b>……</b> à tout pour réussir.",
+   "prêt",
+   [
+    "près",
+    "prêt",
+    "prêts",
+    "prêtes"
+   ],
+   "<b><i>prêt</i></b> veut dire « préparé », adjectif accordé (masculin singulier), souvent suivi de <i>à</i>."
+  ],
+  [
+   "Elle s’est assise <b>……</b> du radiateur.",
    "près",
    [
     "près",
@@ -85661,6 +86310,206 @@ Object.assign(window.CARTES_FC, {
     "pour faire des fautes"
    ],
    "Une réalité nouvelle a besoin d’un <b>mot nouveau</b>."
+  ],
+  [
+   "<i>courriel</i> est…",
+   "un néologisme formé par mot-valise (<i>courrier électronique</i>)",
+   [
+    "un néologisme formé par mot-valise (<i>courrier électronique</i>)",
+    "un mot ancien",
+    "un emprunt à l’anglais"
+   ],
+   "Un <b>néologisme</b> est un mot nouveau : il peut être créé par composition, dérivation, mot-valise ou abréviation."
+  ],
+  [
+   "<i>franglais</i> est…",
+   "un mot-valise (<i>français</i> + <i>anglais</i>)",
+   [
+    "un mot-valise (<i>français</i> + <i>anglais</i>)",
+    "un emprunt à l’anglais",
+    "un mot ancien"
+   ],
+   "Un <b>néologisme</b> est un mot nouveau : il peut être créé par composition, dérivation, mot-valise ou abréviation."
+  ],
+  [
+   "<i>texto</i> est…",
+   "un néologisme",
+   [
+    "un néologisme",
+    "un mot latin",
+    "un mot ancien"
+   ],
+   "Un <b>néologisme</b> est un mot nouveau : il peut être créé par composition, dérivation, mot-valise ou abréviation."
+  ],
+  [
+   "<i>ordinateur</i> (créé en 1955) est…",
+   "un néologisme devenu courant",
+   [
+    "un néologisme devenu courant",
+    "un mot-valise",
+    "un emprunt à l’anglais"
+   ],
+   "Un <b>néologisme</b> est un mot nouveau : il peut être créé par composition, dérivation, mot-valise ou abréviation."
+  ],
+  [
+   "Comment a été formé <i>restoroute</i> ?",
+   "par mot-valise (<i>restaurant</i> + <i>route</i>)",
+   [
+    "par mot-valise (<i>restaurant</i> + <i>route</i>)",
+    "par emprunt",
+    "par dérivation"
+   ],
+   "Procédés de création : <b>dérivation</b> (préfixe, suffixe), <b>composition</b> (deux mots), <b>troncation</b> (mot raccourci), <b>mot-valise</b>, <b>emprunt</b>."
+  ],
+  [
+   "Comment a été formé <i>pollueur</i> ?",
+   "par dérivation (<i>polluer</i> + <i>-eur</i>)",
+   [
+    "par dérivation (<i>polluer</i> + <i>-eur</i>)",
+    "par emprunt",
+    "par composition"
+   ],
+   "Procédés de création : <b>dérivation</b> (préfixe, suffixe), <b>composition</b> (deux mots), <b>troncation</b> (mot raccourci), <b>mot-valise</b>, <b>emprunt</b>."
+  ],
+  [
+   "Comment a été formé <i>covoiturage</i> ?",
+   "par dérivation et composition (<i>co-</i> + <i>voiture</i> + <i>-age</i>)",
+   [
+    "par dérivation et composition (<i>co-</i> + <i>voiture</i> + <i>-age</i>)",
+    "par emprunt à l’anglais",
+    "par abréviation"
+   ],
+   "Procédés de création : <b>dérivation</b> (préfixe, suffixe), <b>composition</b> (deux mots), <b>troncation</b> (mot raccourci), <b>mot-valise</b>, <b>emprunt</b>."
+  ],
+  [
+   "Comment a été formé <i>ado</i> ?",
+   "par abréviation (troncation)",
+   [
+    "par abréviation (troncation)",
+    "par emprunt",
+    "par composition"
+   ],
+   "Procédés de création : <b>dérivation</b> (préfixe, suffixe), <b>composition</b> (deux mots), <b>troncation</b> (mot raccourci), <b>mot-valise</b>, <b>emprunt</b>."
+  ],
+  [
+   "Comment a été formé <i>photocopier</i> ?",
+   "par composition (<i>photo</i> + <i>copier</i>)",
+   [
+    "par composition (<i>photo</i> + <i>copier</i>)",
+    "par emprunt",
+    "par troncation"
+   ],
+   "Procédés de création : <b>dérivation</b> (préfixe, suffixe), <b>composition</b> (deux mots), <b>troncation</b> (mot raccourci), <b>mot-valise</b>, <b>emprunt</b>."
+  ],
+  [
+   "Comment a été formé <i>alunir</i> ?",
+   "par dérivation sur le modèle d’<i>atterrir</i>",
+   [
+    "par dérivation sur le modèle d’<i>atterrir</i>",
+    "par emprunt",
+    "par abréviation"
+   ],
+   "Procédés de création : <b>dérivation</b> (préfixe, suffixe), <b>composition</b> (deux mots), <b>troncation</b> (mot raccourci), <b>mot-valise</b>, <b>emprunt</b>."
+  ],
+  [
+   "Comment a été formé <i>téléréalité</i> ?",
+   "par composition",
+   [
+    "par composition",
+    "par troncation",
+    "par emprunt"
+   ],
+   "Procédés de création : <b>dérivation</b> (préfixe, suffixe), <b>composition</b> (deux mots), <b>troncation</b> (mot raccourci), <b>mot-valise</b>, <b>emprunt</b>."
+  ],
+  [
+   "Comment a été formé <i>dico</i> ?",
+   "par troncation de <i>dictionnaire</i>",
+   [
+    "par troncation de <i>dictionnaire</i>",
+    "par emprunt",
+    "par dérivation"
+   ],
+   "Procédés de création : <b>dérivation</b> (préfixe, suffixe), <b>composition</b> (deux mots), <b>troncation</b> (mot raccourci), <b>mot-valise</b>, <b>emprunt</b>."
+  ],
+  [
+   "Quel néologisme français est recommandé pour remplacer <i>e-mail</i> ?",
+   "courriel",
+   [
+    "courriel",
+    "texto",
+    "message"
+   ],
+   "Ces <b>néologismes</b> ont été créés en France ou au Québec pour remplacer des anglicismes."
+  ],
+  [
+   "Quel néologisme français est recommandé pour remplacer <i>chat</i> (sur internet) ?",
+   "clavardage",
+   [
+    "clavardage",
+    "bavardage",
+    "messagerie"
+   ],
+   "Ces <b>néologismes</b> ont été créés en France ou au Québec pour remplacer des anglicismes."
+  ],
+  [
+   "Quel néologisme français est recommandé pour remplacer <i>hashtag</i> ?",
+   "mot-dièse",
+   [
+    "mot-dièse",
+    "mot-clé",
+    "étiquette"
+   ],
+   "Ces <b>néologismes</b> ont été créés en France ou au Québec pour remplacer des anglicismes."
+  ],
+  [
+   "Quel néologisme français est recommandé pour remplacer <i>podcast</i> ?",
+   "balado",
+   [
+    "balado",
+    "émission",
+    "radio"
+   ],
+   "Ces <b>néologismes</b> ont été créés en France ou au Québec pour remplacer des anglicismes."
+  ],
+  [
+   "Quel néologisme français est recommandé pour remplacer <i>fake news</i> ?",
+   "infox",
+   [
+    "infox",
+    "rumeur",
+    "mensonge"
+   ],
+   "Ces <b>néologismes</b> ont été créés en France ou au Québec pour remplacer des anglicismes."
+  ],
+  [
+   "Quel néologisme français est recommandé pour remplacer <i>spoiler</i> ?",
+   "divulgâcher",
+   [
+    "divulgâcher",
+    "révéler",
+    "raconter"
+   ],
+   "Ces <b>néologismes</b> ont été créés en France ou au Québec pour remplacer des anglicismes."
+  ],
+  [
+   "Quel néologisme français est recommandé pour remplacer <i>selfie</i> ?",
+   "égoportrait",
+   [
+    "égoportrait",
+    "autoportrait",
+    "photo"
+   ],
+   "Ces <b>néologismes</b> ont été créés en France ou au Québec pour remplacer des anglicismes."
+  ],
+  [
+   "Quel néologisme français est recommandé pour remplacer <i>start-up</i> ?",
+   "jeune pousse",
+   [
+    "jeune pousse",
+    "entreprise",
+    "pépinière"
+   ],
+   "Ces <b>néologismes</b> ont été créés en France ou au Québec pour remplacer des anglicismes."
   ]
  ],
  "ceint:vocabulaire-4-verte": [
@@ -87207,21 +88056,13 @@ Object.assign(window.CARTES_FC, {
   [
    "Dans quelle phrase <i>aiguille</i> désigne-t-il une partie de l’horloge ?",
    "L’aiguille indique midi.",
-   [
-    "Elle enfile son aiguille.",
-    "L’aiguille indique midi.",
-    "Les aiguilles du pin piquent."
-   ],
+   ["Elle enfile son aiguille.", "L’aiguille indique midi.", "Les aiguilles du pin piquent."],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
    "Dans quelle phrase <i>glace</i> désigne-t-il un dessert ?",
    "Il mange une glace au citron.",
-   [
-    "Il se regarde dans la glace.",
-    "Le lac est couvert de glace.",
-    "Il mange une glace au citron."
-   ],
+   ["Il se regarde dans la glace.", "Le lac est couvert de glace.", "Il mange une glace au citron."],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
