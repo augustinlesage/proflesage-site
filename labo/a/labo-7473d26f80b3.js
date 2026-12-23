@@ -74589,6 +74589,186 @@ Object.assign(window.CARTES_FC, {
     "plus tôt"
    ],
    "<b><i>plus tôt</i></b> est le contraire de <i>plus tard</i>."
+  ],
+  [
+   "Ce livre est <b>……</b> facile à lire.",
+   "plutôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plutôt</i></b> marque une préférence ou veut dire « assez » ; on ne peut pas dire <i>plus tard</i>."
+  ],
+  [
+   "Demain, lève-toi une heure <b>……</b>.",
+   "plus tôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plus tôt</i></b> est le contraire de <i>plus tard</i>."
+  ],
+  [
+   "Je prendrai <b>……</b> du thé que du café.",
+   "plutôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plutôt</i></b> marque une préférence ou veut dire « assez » ; on ne peut pas dire <i>plus tard</i>."
+  ],
+  [
+   "L’hiver, la nuit tombe <b>……</b> qu’en été.",
+   "plus tôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plus tôt</i></b> est le contraire de <i>plus tard</i>."
+  ],
+  [
+   "Elle est <b>……</b> grande pour son âge.",
+   "plutôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plutôt</i></b> marque une préférence ou veut dire « assez » ; on ne peut pas dire <i>plus tard</i>."
+  ],
+  [
+   "Le spectacle a commencé une demi-heure <b>……</b> que prévu.",
+   "plus tôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plus tôt</i></b> est le contraire de <i>plus tard</i>."
+  ],
+  [
+   "<b>……</b> que de te plaindre, aide-nous.",
+   "Plutôt",
+   [
+    "Plutôt",
+    "Plus tôt"
+   ],
+   "<b><i>plutôt</i></b> marque une préférence ou veut dire « assez » ; on ne peut pas dire <i>plus tard</i>."
+  ],
+  [
+   "Si tu étais venu cinq minutes <b>……</b>, tu l’aurais vu.",
+   "plus tôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plus tôt</i></b> est le contraire de <i>plus tard</i>."
+  ],
+  [
+   "Ces chaussures sont <b>……</b> confortables.",
+   "plutôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plutôt</i></b> marque une préférence ou veut dire « assez » ; on ne peut pas dire <i>plus tard</i>."
+  ],
+  [
+   "Nous avons diné une heure <b>……</b> que d’habitude.",
+   "plus tôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plus tôt</i></b> est le contraire de <i>plus tard</i>."
+  ],
+  [
+   "Il ressemble <b>……</b> à sa mère qu’à son père.",
+   "plutôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plutôt</i></b> marque une préférence ou veut dire « assez » ; on ne peut pas dire <i>plus tard</i>."
+  ],
+  [
+   "Le dimanche, le marché ferme deux heures <b>……</b>.",
+   "plus tôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plus tôt</i></b> est le contraire de <i>plus tard</i>."
+  ],
+  [
+   "Ton dessin est <b>……</b> réussi.",
+   "plutôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plutôt</i></b> marque une préférence ou veut dire « assez » ; on ne peut pas dire <i>plus tard</i>."
+  ],
+  [
+   "Elle a fini ses devoirs une heure <b>……</b> que son frère.",
+   "plus tôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plus tôt</i></b> est le contraire de <i>plus tard</i>."
+  ],
+  [
+   "Allons <b>……</b> au parc qu’au cinéma.",
+   "plutôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plutôt</i></b> marque une préférence ou veut dire « assez » ; on ne peut pas dire <i>plus tard</i>."
+  ],
+  [
+   "Je me suis réveillé deux heures <b>……</b> que mon réveil.",
+   "plus tôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plus tôt</i></b> est le contraire de <i>plus tard</i>."
+  ],
+  [
+   "C’est <b>……</b> calme aujourd’hui.",
+   "plutôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plutôt</i></b> marque une préférence ou veut dire « assez » ; on ne peut pas dire <i>plus tard</i>."
+  ],
+  [
+   "Les vacances commencent trois jours <b>……</b> cette année.",
+   "plus tôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plus tôt</i></b> est le contraire de <i>plus tard</i>."
+  ],
+  [
+   "Je choisis <b>……</b> la robe verte que la rouge.",
+   "plutôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plutôt</i></b> marque une préférence ou veut dire « assez » ; on ne peut pas dire <i>plus tard</i>."
+  ],
+  [
+   "Le médecin est arrivé <b>……</b> que prévu.",
+   "plus tôt",
+   [
+    "plutôt",
+    "plus tôt"
+   ],
+   "<b><i>plus tôt</i></b> est le contraire de <i>plus tard</i>."
   ]
  ],
  "ceint:homophones-3-orange": [
@@ -76043,6 +76223,206 @@ Object.assign(window.CARTES_FC, {
     "Qu’en"
    ],
    "<b><i>quant à</i></b> veut dire « en ce qui concerne » : toujours suivi de <i>à, au, aux</i>."
+  ],
+  [
+   "<b>……</b> reviendras-tu ?",
+   "Quand",
+   [
+    "Quand",
+    "Quant",
+    "Qu’en"
+   ],
+   "On peut dire <b>lorsque</b> (temps) ou poser une question sur le temps : <i>quand</i>."
+  ],
+  [
+   "<b>……</b> à ton frère, il viendra plus tard.",
+   "Quant",
+   [
+    "Quand",
+    "Quant",
+    "Qu’en"
+   ],
+   "<b><i>quant à</i></b> veut dire « en ce qui concerne » : toujours suivi de <i>à, au, aux</i>."
+  ],
+  [
+   "Il ne voyage <b>……</b> train.",
+   "qu’en",
+   [
+    "quand",
+    "quant",
+    "qu’en"
+   ],
+   "On peut dire <b><i>que … en</i></b> : <i>que</i> + <i>en</i> (pronom ou préposition)."
+  ],
+  [
+   "Je lis <b>……</b> il pleut.",
+   "quand",
+   [
+    "quand",
+    "quant",
+    "qu’en"
+   ],
+   "On peut dire <b>lorsque</b> (temps) ou poser une question sur le temps : <i>quand</i>."
+  ],
+  [
+   "<b>……</b> aux devoirs, ils sont pour lundi.",
+   "Quant",
+   [
+    "Quand",
+    "Quant",
+    "Qu’en"
+   ],
+   "<b><i>quant à</i></b> veut dire « en ce qui concerne » : toujours suivi de <i>à, au, aux</i>."
+  ],
+  [
+   "Elle ne sort <b>……</b> été.",
+   "qu’en",
+   [
+    "quand",
+    "quant",
+    "qu’en"
+   ],
+   "On peut dire <b><i>que … en</i></b> : <i>que</i> + <i>en</i> (pronom ou préposition)."
+  ],
+  [
+   "Préviens-moi <b>……</b> tu seras prêt.",
+   "quand",
+   [
+    "quand",
+    "quant",
+    "qu’en"
+   ],
+   "On peut dire <b>lorsque</b> (temps) ou poser une question sur le temps : <i>quand</i>."
+  ],
+  [
+   "<b>……</b> penses-tu ?",
+   "Qu’en",
+   [
+    "Quand",
+    "Quant",
+    "Qu’en"
+   ],
+   "On peut dire <b><i>que … en</i></b> : <i>que</i> + <i>en</i> (pronom ou préposition)."
+  ],
+  [
+   "Il ne s’habille <b>……</b> noir.",
+   "qu’en",
+   [
+    "quand",
+    "quant",
+    "qu’en"
+   ],
+   "On peut dire <b><i>que … en</i></b> : <i>que</i> + <i>en</i> (pronom ou préposition)."
+  ],
+  [
+   "<b>……</b> à moi, je préfère la mer.",
+   "Quant",
+   [
+    "Quand",
+    "Quant",
+    "Qu’en"
+   ],
+   "<b><i>quant à</i></b> veut dire « en ce qui concerne » : toujours suivi de <i>à, au, aux</i>."
+  ],
+  [
+   "Je ne sais pas <b>……</b> il arrive.",
+   "quand",
+   [
+    "quand",
+    "quant",
+    "qu’en"
+   ],
+   "On peut dire <b>lorsque</b> (temps) ou poser une question sur le temps : <i>quand</i>."
+  ],
+  [
+   "Ce n’est <b>……</b> lisant qu’on progresse.",
+   "qu’en",
+   [
+    "quand",
+    "quant",
+    "qu’en"
+   ],
+   "On peut dire <b><i>que … en</i></b> : <i>que</i> + <i>en</i> (pronom ou préposition)."
+  ],
+  [
+   "<b>……</b> le chat dort, la souris danse.",
+   "Quand",
+   [
+    "Quand",
+    "Quant",
+    "Qu’en"
+   ],
+   "On peut dire <b>lorsque</b> (temps) ou poser une question sur le temps : <i>quand</i>."
+  ],
+  [
+   "<b>……</b> au directeur, il est absent.",
+   "Quant",
+   [
+    "Quand",
+    "Quant",
+    "Qu’en"
+   ],
+   "<b><i>quant à</i></b> veut dire « en ce qui concerne » : toujours suivi de <i>à, au, aux</i>."
+  ],
+  [
+   "Il ne parle <b>……</b> chuchotant.",
+   "qu’en",
+   [
+    "quand",
+    "quant",
+    "qu’en"
+   ],
+   "On peut dire <b><i>que … en</i></b> : <i>que</i> + <i>en</i> (pronom ou préposition)."
+  ],
+  [
+   "Dis-moi <b>……</b> tu es libre.",
+   "quand",
+   [
+    "quand",
+    "quant",
+    "qu’en"
+   ],
+   "On peut dire <b>lorsque</b> (temps) ou poser une question sur le temps : <i>quand</i>."
+  ],
+  [
+   "<b>……</b> aux autres élèves, ils attendent.",
+   "Quant",
+   [
+    "Quand",
+    "Quant",
+    "Qu’en"
+   ],
+   "<b><i>quant à</i></b> veut dire « en ce qui concerne » : toujours suivi de <i>à, au, aux</i>."
+  ],
+  [
+   "Je n’ai confiance <b>……</b> toi.",
+   "qu’en",
+   [
+    "quand",
+    "quant",
+    "qu’en"
+   ],
+   "On peut dire <b><i>que … en</i></b> : <i>que</i> + <i>en</i> (pronom ou préposition)."
+  ],
+  [
+   "<b>……</b> il neige, tout est silencieux.",
+   "Quand",
+   [
+    "Quand",
+    "Quant",
+    "Qu’en"
+   ],
+   "On peut dire <b>lorsque</b> (temps) ou poser une question sur le temps : <i>quand</i>."
+  ],
+  [
+   "Il ne se déplace <b>……</b> vélo.",
+   "qu’en",
+   [
+    "quand",
+    "quant",
+    "qu’en"
+   ],
+   "On peut dire <b><i>que … en</i></b> : <i>que</i> + <i>en</i> (pronom ou préposition)."
   ]
  ],
  "ceint:homophones-4-verte": [
@@ -76265,6 +76645,226 @@ Object.assign(window.CARTES_FC, {
     "cent"
    ],
    "<b><i>c’en</i></b> = <i>cela en</i> : <i>c’en est trop</i>."
+  ],
+  [
+   "Il est sorti <b>……</b> parapluie.",
+   "sans",
+   [
+    "sans",
+    "s’en",
+    "c’en",
+    "cent"
+   ],
+   "<b><i>sans</i></b> est une préposition, contraire de <i>avec</i>."
+  ],
+  [
+   "Ce vélo vaut <b>……</b> euros.",
+   "cent",
+   [
+    "sans",
+    "s’en",
+    "c’en",
+    "cent"
+   ],
+   "<b><i>cent</i></b> est un nombre : 100."
+  ],
+  [
+   "Mon frère <b>……</b> va ce soir.",
+   "s’en",
+   [
+    "sans",
+    "s’en",
+    "c’en",
+    "cent"
+   ],
+   "<b><i>s’en</i></b> = <i>se</i> + <i>en</i> devant un verbe : on peut dire <i>je m’en</i>."
+  ],
+  [
+   "Il travaille <b>……</b> s’arrêter.",
+   "sans",
+   [
+    "sans",
+    "s’en",
+    "c’en",
+    "cent"
+   ],
+   "<b><i>sans</i></b> est une préposition, contraire de <i>avec</i>."
+  ],
+  [
+   "La salle contient <b>……</b> places.",
+   "cent",
+   [
+    "sans",
+    "s’en",
+    "c’en",
+    "cent"
+   ],
+   "<b><i>cent</i></b> est un nombre : 100."
+  ],
+  [
+   "Elle <b>……</b> occupe très bien.",
+   "s’en",
+   [
+    "sans",
+    "s’en",
+    "c’en",
+    "cent"
+   ],
+   "<b><i>s’en</i></b> = <i>se</i> + <i>en</i> devant un verbe : on peut dire <i>je m’en</i>."
+  ],
+  [
+   "Encore une dispute ? <b>……</b> est assez !",
+   "C’en",
+   [
+    "Sans",
+    "S’en",
+    "C’en",
+    "Cent"
+   ],
+   "<b><i>c’en</i></b> = <i>cela en</i> : <i>c’en est trop</i>."
+  ],
+  [
+   "Un enfant <b>……</b> peur, ça n’existe pas.",
+   "sans",
+   [
+    "sans",
+    "s’en",
+    "c’en",
+    "cent"
+   ],
+   "<b><i>sans</i></b> est une préposition, contraire de <i>avec</i>."
+  ],
+  [
+   "Il <b>……</b> rend compte trop tard.",
+   "s’en",
+   [
+    "sans",
+    "s’en",
+    "c’en",
+    "cent"
+   ],
+   "<b><i>s’en</i></b> = <i>se</i> + <i>en</i> devant un verbe : on peut dire <i>je m’en</i>."
+  ],
+  [
+   "Ma grand-mère a presque <b>……</b> ans.",
+   "cent",
+   [
+    "sans",
+    "s’en",
+    "c’en",
+    "cent"
+   ],
+   "<b><i>cent</i></b> est un nombre : 100."
+  ],
+  [
+   "Les oiseaux <b>……</b> vont vers le sud.",
+   "s’en",
+   [
+    "sans",
+    "s’en",
+    "c’en",
+    "cent"
+   ],
+   "<b><i>s’en</i></b> = <i>se</i> + <i>en</i> devant un verbe : on peut dire <i>je m’en</i>."
+  ],
+  [
+   "Elle chante <b>……</b> fausse note.",
+   "sans",
+   [
+    "sans",
+    "s’en",
+    "c’en",
+    "cent"
+   ],
+   "<b><i>sans</i></b> est une préposition, contraire de <i>avec</i>."
+  ],
+  [
+   "Il a couru le <b>……</b> mètres.",
+   "cent",
+   [
+    "sans",
+    "s’en",
+    "c’en",
+    "cent"
+   ],
+   "<b><i>cent</i></b> est un nombre : 100."
+  ],
+  [
+   "Le chat <b>……</b> approche doucement.",
+   "s’en",
+   [
+    "sans",
+    "s’en",
+    "c’en",
+    "cent"
+   ],
+   "<b><i>s’en</i></b> = <i>se</i> + <i>en</i> devant un verbe : on peut dire <i>je m’en</i>."
+  ],
+  [
+   "<b>……</b> toi, je serais perdu.",
+   "Sans",
+   [
+    "Sans",
+    "S’en",
+    "C’en",
+    "Cent"
+   ],
+   "<b><i>sans</i></b> est une préposition, contraire de <i>avec</i>."
+  ],
+  [
+   "Il y a <b>……</b> élèves dans la cour.",
+   "cent",
+   [
+    "sans",
+    "s’en",
+    "c’en",
+    "cent"
+   ],
+   "<b><i>cent</i></b> est un nombre : 100."
+  ],
+  [
+   "Personne ne <b>……</b> souvient.",
+   "s’en",
+   [
+    "sans",
+    "s’en",
+    "c’en",
+    "cent"
+   ],
+   "<b><i>s’en</i></b> = <i>se</i> + <i>en</i> devant un verbe : on peut dire <i>je m’en</i>."
+  ],
+  [
+   "Ils ont fini <b>……</b> aide.",
+   "sans",
+   [
+    "sans",
+    "s’en",
+    "c’en",
+    "cent"
+   ],
+   "<b><i>sans</i></b> est une préposition, contraire de <i>avec</i>."
+  ],
+  [
+   "Le bus <b>……</b> va sans nous.",
+   "s’en",
+   [
+    "sans",
+    "s’en",
+    "c’en",
+    "cent"
+   ],
+   "<b><i>s’en</i></b> = <i>se</i> + <i>en</i> devant un verbe : on peut dire <i>je m’en</i>."
+  ],
+  [
+   "Je l’ai fait <b>……</b> le vouloir.",
+   "sans",
+   [
+    "sans",
+    "s’en",
+    "c’en",
+    "cent"
+   ],
+   "<b><i>sans</i></b> est une préposition, contraire de <i>avec</i>."
   ]
  ],
  "ceint:homophones-5-blanche": [
@@ -77537,6 +78137,206 @@ Object.assign(window.CARTES_FC, {
     "hésitez"
    ],
    "On peut remplacer par <b><i>vendre</i></b> (ou <i>prendre</i>) : infinitif en <i>-er</i>."
+  ],
+  [
+   "Il faut <b>……</b> (mang…) des légumes.",
+   "manger",
+   [
+    "manger",
+    "mangé",
+    "mangez"
+   ],
+   "On peut remplacer par <b><i>vendre</i></b> (infinitif) : <i>-er</i>."
+  ],
+  [
+   "J’ai <b>……</b> (mang…) une pomme.",
+   "mangé",
+   [
+    "manger",
+    "mangé",
+    "mangez"
+   ],
+   "On peut remplacer par <b><i>vendu</i></b> (participe passé) : <i>-é</i>."
+  ],
+  [
+   "Vous <b>……</b> (mang…) trop vite.",
+   "mangez",
+   [
+    "manger",
+    "mangé",
+    "mangez"
+   ],
+   "Le sujet est <b><i>vous</i></b> : <i>-ez</i>."
+  ],
+  [
+   "Elle veut <b>……</b> (jou…) dehors.",
+   "jouer",
+   [
+    "jouer",
+    "joué",
+    "jouez"
+   ],
+   "On peut remplacer par <b><i>vendre</i></b> (infinitif) : <i>-er</i>."
+  ],
+  [
+   "Nous avons <b>……</b> (jou…) au ballon.",
+   "joué",
+   [
+    "jouer",
+    "joué",
+    "jouez"
+   ],
+   "On peut remplacer par <b><i>vendu</i></b> (participe passé) : <i>-é</i>."
+  ],
+  [
+   "Vous <b>……</b> (jou…) très bien.",
+   "jouez",
+   [
+    "jouer",
+    "joué",
+    "jouez"
+   ],
+   "Le sujet est <b><i>vous</i></b> : <i>-ez</i>."
+  ],
+  [
+   "Le chat est <b>……</b> (cach…) sous le lit.",
+   "caché",
+   [
+    "cacher",
+    "caché",
+    "cachez"
+   ],
+   "On peut remplacer par <b><i>vendu</i></b> (participe passé) : <i>-é</i>."
+  ],
+  [
+   "Il aime se <b>……</b> (cach…) dans le placard.",
+   "cacher",
+   [
+    "cacher",
+    "caché",
+    "cachez"
+   ],
+   "On peut remplacer par <b><i>vendre</i></b> (infinitif) : <i>-er</i>."
+  ],
+  [
+   "Vous <b>……</b> (chant…) faux.",
+   "chantez",
+   [
+    "chanter",
+    "chanté",
+    "chantez"
+   ],
+   "Le sujet est <b><i>vous</i></b> : <i>-ez</i>."
+  ],
+  [
+   "Ils vont <b>……</b> (chant…) demain.",
+   "chanter",
+   [
+    "chanter",
+    "chanté",
+    "chantez"
+   ],
+   "On peut remplacer par <b><i>vendre</i></b> (infinitif) : <i>-er</i>."
+  ],
+  [
+   "Le portail est <b>……</b> (ferm…) à clé.",
+   "fermé",
+   [
+    "fermer",
+    "fermé",
+    "fermez"
+   ],
+   "On peut remplacer par <b><i>vendu</i></b> (participe passé) : <i>-é</i>."
+  ],
+  [
+   "Pensez à <b>……</b> (ferm…) la fenêtre.",
+   "fermer",
+   [
+    "fermer",
+    "fermé",
+    "fermez"
+   ],
+   "On peut remplacer par <b><i>vendre</i></b> (infinitif) : <i>-er</i>."
+  ],
+  [
+   "Si vous <b>……</b> (arriv…) tôt, attendez-moi.",
+   "arrivez",
+   [
+    "arriver",
+    "arrivé",
+    "arrivez"
+   ],
+   "Le sujet est <b><i>vous</i></b> : <i>-ez</i>."
+  ],
+  [
+   "Le train est <b>……</b> (arriv…) en retard.",
+   "arrivé",
+   [
+    "arriver",
+    "arrivé",
+    "arrivez"
+   ],
+   "On peut remplacer par <b><i>vendu</i></b> (participe passé) : <i>-é</i>."
+  ],
+  [
+   "Elle vient de <b>……</b> (rentr…) chez elle.",
+   "rentrer",
+   [
+    "rentrer",
+    "rentré",
+    "rentrez"
+   ],
+   "On peut remplacer par <b><i>vendre</i></b> (infinitif) : <i>-er</i>."
+  ],
+  [
+   "Tu as <b>……</b> (trouv…) la réponse.",
+   "trouvé",
+   [
+    "trouver",
+    "trouvé",
+    "trouvez"
+   ],
+   "On peut remplacer par <b><i>vendu</i></b> (participe passé) : <i>-é</i>."
+  ],
+  [
+   "Vous <b>……</b> (trouv…) toujours une solution.",
+   "trouvez",
+   [
+    "trouver",
+    "trouvé",
+    "trouvez"
+   ],
+   "Le sujet est <b><i>vous</i></b> : <i>-ez</i>."
+  ],
+  [
+   "Il faut <b>……</b> (trouv…) une idée.",
+   "trouver",
+   [
+    "trouver",
+    "trouvé",
+    "trouvez"
+   ],
+   "On peut remplacer par <b><i>vendre</i></b> (infinitif) : <i>-er</i>."
+  ],
+  [
+   "Mon frère a <b>……</b> (dessin…) un dragon.",
+   "dessiné",
+   [
+    "dessiner",
+    "dessiné",
+    "dessinez"
+   ],
+   "On peut remplacer par <b><i>vendu</i></b> (participe passé) : <i>-é</i>."
+  ],
+  [
+   "J’adore <b>……</b> (dessin…) des animaux.",
+   "dessiner",
+   [
+    "dessiner",
+    "dessiné",
+    "dessinez"
+   ],
+   "On peut remplacer par <b><i>vendre</i></b> (infinitif) : <i>-er</i>."
   ]
  ],
  "ceint:homophones-6-blanche": [
@@ -77713,6 +78513,186 @@ Object.assign(window.CARTES_FC, {
   ],
   [
    "Nous partons <b>……</b> huit heures.",
+   "à",
+   [
+    "a",
+    "à"
+   ],
+   "On ne peut pas dire <i>avait</i> : c’est la préposition <b><i>à</i></b>, avec accent."
+  ],
+  [
+   "Karim <b>……</b> oublié son cahier.",
+   "a",
+   [
+    "a",
+    "à"
+   ],
+   "On peut dire <b>avait</b> : c’est le verbe <i>avoir</i>, sans accent."
+  ],
+  [
+   "Je vais <b>……</b> la boulangerie.",
+   "à",
+   [
+    "a",
+    "à"
+   ],
+   "On ne peut pas dire <i>avait</i> : c’est la préposition <b><i>à</i></b>, avec accent."
+  ],
+  [
+   "Mon cousin <b>……</b> un chien.",
+   "a",
+   [
+    "a",
+    "à"
+   ],
+   "On peut dire <b>avait</b> : c’est le verbe <i>avoir</i>, sans accent."
+  ],
+  [
+   "Elle téléphone <b>……</b> sa tante.",
+   "à",
+   [
+    "a",
+    "à"
+   ],
+   "On ne peut pas dire <i>avait</i> : c’est la préposition <b><i>à</i></b>, avec accent."
+  ],
+  [
+   "La maitresse <b>……</b> raison.",
+   "a",
+   [
+    "a",
+    "à"
+   ],
+   "On peut dire <b>avait</b> : c’est le verbe <i>avoir</i>, sans accent."
+  ],
+  [
+   "C’est une tasse <b>……</b> café.",
+   "à",
+   [
+    "a",
+    "à"
+   ],
+   "On ne peut pas dire <i>avait</i> : c’est la préposition <b><i>à</i></b>, avec accent."
+  ],
+  [
+   "Le film <b>……</b> commencé.",
+   "a",
+   [
+    "a",
+    "à"
+   ],
+   "On peut dire <b>avait</b> : c’est le verbe <i>avoir</i>, sans accent."
+  ],
+  [
+   "Nous rentrons <b>……</b> pied.",
+   "à",
+   [
+    "a",
+    "à"
+   ],
+   "On ne peut pas dire <i>avait</i> : c’est la préposition <b><i>à</i></b>, avec accent."
+  ],
+  [
+   "Sami <b>……</b> mal aux dents.",
+   "a",
+   [
+    "a",
+    "à"
+   ],
+   "On peut dire <b>avait</b> : c’est le verbe <i>avoir</i>, sans accent."
+  ],
+  [
+   "Il ressemble <b>……</b> son père.",
+   "à",
+   [
+    "a",
+    "à"
+   ],
+   "On ne peut pas dire <i>avait</i> : c’est la préposition <b><i>à</i></b>, avec accent."
+  ],
+  [
+   "Cette maison <b>……</b> un grand jardin.",
+   "a",
+   [
+    "a",
+    "à"
+   ],
+   "On peut dire <b>avait</b> : c’est le verbe <i>avoir</i>, sans accent."
+  ],
+  [
+   "Rendez-vous <b>……</b> la gare.",
+   "à",
+   [
+    "a",
+    "à"
+   ],
+   "On ne peut pas dire <i>avait</i> : c’est la préposition <b><i>à</i></b>, avec accent."
+  ],
+  [
+   "Qui <b>……</b> gagné le match ?",
+   "a",
+   [
+    "a",
+    "à"
+   ],
+   "On peut dire <b>avait</b> : c’est le verbe <i>avoir</i>, sans accent."
+  ],
+  [
+   "Elle joue <b>……</b> la poupée.",
+   "à",
+   [
+    "a",
+    "à"
+   ],
+   "On ne peut pas dire <i>avait</i> : c’est la préposition <b><i>à</i></b>, avec accent."
+  ],
+  [
+   "Il <b>……</b> peur du noir.",
+   "a",
+   [
+    "a",
+    "à"
+   ],
+   "On peut dire <b>avait</b> : c’est le verbe <i>avoir</i>, sans accent."
+  ],
+  [
+   "J’ai un problème <b>……</b> résoudre.",
+   "à",
+   [
+    "a",
+    "à"
+   ],
+   "On ne peut pas dire <i>avait</i> : c’est la préposition <b><i>à</i></b>, avec accent."
+  ],
+  [
+   "Ma mère <b>……</b> préparé un gâteau.",
+   "a",
+   [
+    "a",
+    "à"
+   ],
+   "On peut dire <b>avait</b> : c’est le verbe <i>avoir</i>, sans accent."
+  ],
+  [
+   "Il part <b>……</b> Lyon demain.",
+   "à",
+   [
+    "a",
+    "à"
+   ],
+   "On ne peut pas dire <i>avait</i> : c’est la préposition <b><i>à</i></b>, avec accent."
+  ],
+  [
+   "Le chien <b>……</b> aboyé toute la nuit.",
+   "a",
+   [
+    "a",
+    "à"
+   ],
+   "On peut dire <b>avait</b> : c’est le verbe <i>avoir</i>, sans accent."
+  ],
+  [
+   "Un pull <b>……</b> rayures.",
    "à",
    [
     "a",
@@ -86227,13 +87207,21 @@ Object.assign(window.CARTES_FC, {
   [
    "Dans quelle phrase <i>aiguille</i> désigne-t-il une partie de l’horloge ?",
    "L’aiguille indique midi.",
-   ["Elle enfile son aiguille.", "L’aiguille indique midi.", "Les aiguilles du pin piquent."],
+   [
+    "Elle enfile son aiguille.",
+    "L’aiguille indique midi.",
+    "Les aiguilles du pin piquent."
+   ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
    "Dans quelle phrase <i>glace</i> désigne-t-il un dessert ?",
    "Il mange une glace au citron.",
-   ["Il se regarde dans la glace.", "Le lac est couvert de glace.", "Il mange une glace au citron."],
+   [
+    "Il se regarde dans la glace.",
+    "Le lac est couvert de glace.",
+    "Il mange une glace au citron."
+   ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
