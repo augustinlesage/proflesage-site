@@ -65579,6 +65579,202 @@ Object.assign(window.CARTES_FC, {
     "pars"
    ],
    "Un <b>sentiment</b> (<i>regretter que</i>) + subjonctif : <i>que tu partes</i>."
+  ],
+  [
+   "<i>Il faut que tu ___ à l’heure. (venir)</i>",
+   "viennes",
+   [
+    "viennes",
+    "viens",
+    "viendras"
+   ],
+   "Après un verbe de <b>volonté, d’obligation, de souhait, de doute</b> (<i>il faut que, je veux que, je doute que</i>) ou après <i>bien que, pour que, avant que</i> : <b>subjonctif</b>."
+  ],
+  [
+   "<i>Je veux que vous ___ silence. (faire)</i>",
+   "fassiez",
+   [
+    "fassiez",
+    "faites",
+    "ferez"
+   ],
+   "Après un verbe de <b>volonté, d’obligation, de souhait, de doute</b> (<i>il faut que, je veux que, je doute que</i>) ou après <i>bien que, pour que, avant que</i> : <b>subjonctif</b>."
+  ],
+  [
+   "<i>Il faut que nous ___ la vérité. (dire)</i>",
+   "disions",
+   [
+    "disions",
+    "disons",
+    "dirons"
+   ],
+   "Après un verbe de <b>volonté, d’obligation, de souhait, de doute</b> (<i>il faut que, je veux que, je doute que</i>) ou après <i>bien que, pour que, avant que</i> : <b>subjonctif</b>."
+  ],
+  [
+   "<i>Elle souhaite que je ___ avec elle. (partir)</i>",
+   "parte",
+   [
+    "parte",
+    "pars",
+    "partirai"
+   ],
+   "Après un verbe de <b>volonté, d’obligation, de souhait, de doute</b> (<i>il faut que, je veux que, je doute que</i>) ou après <i>bien que, pour que, avant que</i> : <b>subjonctif</b>."
+  ],
+  [
+   "<i>Il faut qu’ils ___ leurs devoirs. (finir)</i>",
+   "finissent",
+   [
+    "finissent",
+    "finissaient",
+    "finiront"
+   ],
+   "Après un verbe de <b>volonté, d’obligation, de souhait, de doute</b> (<i>il faut que, je veux que, je doute que</i>) ou après <i>bien que, pour que, avant que</i> : <b>subjonctif</b>."
+  ],
+  [
+   "<i>Je doute qu’elle ___ le temps. (avoir)</i>",
+   "ait",
+   [
+    "ait",
+    "a",
+    "aura"
+   ],
+   "Après un verbe de <b>volonté, d’obligation, de souhait, de doute</b> (<i>il faut que, je veux que, je doute que</i>) ou après <i>bien que, pour que, avant que</i> : <b>subjonctif</b>."
+  ],
+  [
+   "<i>Bien que tu ___ fatigué, tu continues. (être)</i>",
+   "sois",
+   [
+    "sois",
+    "es",
+    "seras"
+   ],
+   "Après un verbe de <b>volonté, d’obligation, de souhait, de doute</b> (<i>il faut que, je veux que, je doute que</i>) ou après <i>bien que, pour que, avant que</i> : <b>subjonctif</b>."
+  ],
+  [
+   "<i>Il faut que vous ___ cette lettre. (écrire)</i>",
+   "écriviez",
+   [
+    "écriviez",
+    "écrivez",
+    "écrirez"
+   ],
+   "Après un verbe de <b>volonté, d’obligation, de souhait, de doute</b> (<i>il faut que, je veux que, je doute que</i>) ou après <i>bien que, pour que, avant que</i> : <b>subjonctif</b>."
+  ],
+  [
+   "<i>Je souhaite qu’elle ___ guérir. (pouvoir)</i>",
+   "puisse",
+   [
+    "puisse",
+    "peut",
+    "pourra"
+   ],
+   "Après un verbe de <b>volonté, d’obligation, de souhait, de doute</b> (<i>il faut que, je veux que, je doute que</i>) ou après <i>bien que, pour que, avant que</i> : <b>subjonctif</b>."
+  ],
+  [
+   "<i>Il faut que nous ___ à la gare. (aller)</i>",
+   "allions",
+   [
+    "allions",
+    "allons",
+    "irons"
+   ],
+   "Après un verbe de <b>volonté, d’obligation, de souhait, de doute</b> (<i>il faut que, je veux que, je doute que</i>) ou après <i>bien que, pour que, avant que</i> : <b>subjonctif</b>."
+  ],
+  [
+   "<i>Pour que tu ___ , je parle lentement. (comprendre)</i>",
+   "comprennes",
+   [
+    "comprennes",
+    "comprends",
+    "comprendras"
+   ],
+   "Après un verbe de <b>volonté, d’obligation, de souhait, de doute</b> (<i>il faut que, je veux que, je doute que</i>) ou après <i>bien que, pour que, avant que</i> : <b>subjonctif</b>."
+  ],
+  [
+   "<i>Il est possible qu’il ___ . (pleuvoir)</i>",
+   "pleuve",
+   [
+    "pleuve",
+    "pleut",
+    "pleuvra"
+   ],
+   "Après un verbe de <b>volonté, d’obligation, de souhait, de doute</b> (<i>il faut que, je veux que, je doute que</i>) ou après <i>bien que, pour que, avant que</i> : <b>subjonctif</b>."
+  ],
+  [
+   "<i>Je veux que tu ___ la réponse. (savoir)</i>",
+   "saches",
+   [
+    "saches",
+    "sais",
+    "sauras"
+   ],
+   "Après un verbe de <b>volonté, d’obligation, de souhait, de doute</b> (<i>il faut que, je veux que, je doute que</i>) ou après <i>bien que, pour que, avant que</i> : <b>subjonctif</b>."
+  ],
+  [
+   "<i>Avant qu’ils ___ , dites-leur au revoir. (s’en aller)</i>",
+   "s’en aillent",
+   [
+    "s’en aillent",
+    "s’en vont",
+    "s’en iront"
+   ],
+   "Après un verbe de <b>volonté, d’obligation, de souhait, de doute</b> (<i>il faut que, je veux que, je doute que</i>) ou après <i>bien que, pour que, avant que</i> : <b>subjonctif</b>."
+  ],
+  [
+   "<i>Il faut que je ___ mon train. (prendre)</i>",
+   "prenne",
+   [
+    "prenne",
+    "prends",
+    "prendrai"
+   ],
+   "Après un verbe de <b>volonté, d’obligation, de souhait, de doute</b> (<i>il faut que, je veux que, je doute que</i>) ou après <i>bien que, pour que, avant que</i> : <b>subjonctif</b>."
+  ],
+  [
+   "<i>J’aimerais que vous ___ . (venir)</i>",
+   "veniez",
+   [
+    "veniez",
+    "venez",
+    "viendrez"
+   ],
+   "Après un verbe de <b>volonté, d’obligation, de souhait, de doute</b> (<i>il faut que, je veux que, je doute que</i>) ou après <i>bien que, pour que, avant que</i> : <b>subjonctif</b>."
+  ],
+  [
+   "<i>que nous voyions</i> est au…",
+   "subjonctif présent",
+   [
+    "indicatif présent",
+    "subjonctif présent"
+   ],
+   "Au subjonctif, <i>nous</i> et <i>vous</i> prennent souvent <b><i>-ions, -iez</i></b> (<i>voyions, voyiez</i>, mais <i>ayons, ayez</i>)."
+  ],
+  [
+   "<i>nous voyons</i> est au…",
+   "indicatif présent",
+   [
+    "indicatif présent",
+    "subjonctif présent"
+   ],
+   "Au subjonctif, <i>nous</i> et <i>vous</i> prennent souvent <b><i>-ions, -iez</i></b> (<i>voyions, voyiez</i>, mais <i>ayons, ayez</i>)."
+  ],
+  [
+   "<i>que vous ayez</i> est au…",
+   "subjonctif présent",
+   [
+    "indicatif présent",
+    "subjonctif présent"
+   ],
+   "Au subjonctif, <i>nous</i> et <i>vous</i> prennent souvent <b><i>-ions, -iez</i></b> (<i>voyions, voyiez</i>, mais <i>ayons, ayez</i>)."
+  ],
+  [
+   "<i>vous avez</i> est au…",
+   "indicatif présent",
+   [
+    "indicatif présent",
+    "subjonctif présent"
+   ],
+   "Au subjonctif, <i>nous</i> et <i>vous</i> prennent souvent <b><i>-ions, -iez</i></b> (<i>voyions, voyiez</i>, mais <i>ayons, ayez</i>)."
   ]
  ],
  "ceint:conjugaison-4-marron": [
@@ -67344,6 +67540,186 @@ Object.assign(window.CARTES_FC, {
     "fit"
    ],
    "<b>Actions successives</b> : passé simple."
+  ],
+  [
+   "<i>Il faisait beau. Soudain, le tonnerre ___ . (gronder)</i>",
+   "gronda",
+   [
+    "gronda",
+    "grondait"
+   ],
+   "<b>Passé simple</b> : action brève, de premier plan, souvent avec <i>soudain, un jour, tout à coup</i>. <b>Imparfait</b> : description, habitude (<i>tous les soirs, autrefois</i>), action en cours."
+  ],
+  [
+   "<i>Autrefois, les gens ___ à la bougie. (s’éclairer)</i>",
+   "s’éclairaient",
+   [
+    "s’éclairèrent",
+    "s’éclairaient"
+   ],
+   "<b>Passé simple</b> : action brève, de premier plan, souvent avec <i>soudain, un jour, tout à coup</i>. <b>Imparfait</b> : description, habitude (<i>tous les soirs, autrefois</i>), action en cours."
+  ],
+  [
+   "<i>Le chevalier ___ son armure, monta sur son cheval et partit. (enfiler)</i>",
+   "enfila",
+   [
+    "enfila",
+    "enfilait"
+   ],
+   "<b>Passé simple</b> : action brève, de premier plan, souvent avec <i>soudain, un jour, tout à coup</i>. <b>Imparfait</b> : description, habitude (<i>tous les soirs, autrefois</i>), action en cours."
+  ],
+  [
+   "<i>La princesse ___ de longs cheveux noirs. (avoir)</i>",
+   "avait",
+   [
+    "eut",
+    "avait"
+   ],
+   "<b>Passé simple</b> : action brève, de premier plan, souvent avec <i>soudain, un jour, tout à coup</i>. <b>Imparfait</b> : description, habitude (<i>tous les soirs, autrefois</i>), action en cours."
+  ],
+  [
+   "<i>Un jour, un étranger ___ au village. (arriver)</i>",
+   "arriva",
+   [
+    "arriva",
+    "arrivait"
+   ],
+   "<b>Passé simple</b> : action brève, de premier plan, souvent avec <i>soudain, un jour, tout à coup</i>. <b>Imparfait</b> : description, habitude (<i>tous les soirs, autrefois</i>), action en cours."
+  ],
+  [
+   "<i>Le château ___ sur une colline. (se dresser)</i>",
+   "se dressait",
+   [
+    "se dressa",
+    "se dressait"
+   ],
+   "<b>Passé simple</b> : action brève, de premier plan, souvent avec <i>soudain, un jour, tout à coup</i>. <b>Imparfait</b> : description, habitude (<i>tous les soirs, autrefois</i>), action en cours."
+  ],
+  [
+   "<i>Tous les soirs, la vieille femme ___ des histoires. (raconter)</i>",
+   "racontait",
+   [
+    "raconta",
+    "racontait"
+   ],
+   "<b>Passé simple</b> : action brève, de premier plan, souvent avec <i>soudain, un jour, tout à coup</i>. <b>Imparfait</b> : description, habitude (<i>tous les soirs, autrefois</i>), action en cours."
+  ],
+  [
+   "<i>Tout à coup, le loup ___ du bois. (surgir)</i>",
+   "surgit",
+   [
+    "surgit",
+    "surgissait"
+   ],
+   "<b>Passé simple</b> : action brève, de premier plan, souvent avec <i>soudain, un jour, tout à coup</i>. <b>Imparfait</b> : description, habitude (<i>tous les soirs, autrefois</i>), action en cours."
+  ],
+  [
+   "<i>Elle ___ quand le téléphone sonna. (dormir)</i>",
+   "dormait",
+   [
+    "dormit",
+    "dormait"
+   ],
+   "<b>Passé simple</b> : action brève, de premier plan, souvent avec <i>soudain, un jour, tout à coup</i>. <b>Imparfait</b> : description, habitude (<i>tous les soirs, autrefois</i>), action en cours."
+  ],
+  [
+   "<i>Chaque matin, le coq ___ . (chanter)</i>",
+   "chantait",
+   [
+    "chanta",
+    "chantait"
+   ],
+   "<b>Passé simple</b> : action brève, de premier plan, souvent avec <i>soudain, un jour, tout à coup</i>. <b>Imparfait</b> : description, habitude (<i>tous les soirs, autrefois</i>), action en cours."
+  ],
+  [
+   "<i>Il ouvrit la boite : elle ___ vide. (être)</i>",
+   "était",
+   [
+    "fut",
+    "était"
+   ],
+   "<b>Passé simple</b> : action brève, de premier plan, souvent avec <i>soudain, un jour, tout à coup</i>. <b>Imparfait</b> : description, habitude (<i>tous les soirs, autrefois</i>), action en cours."
+  ],
+  [
+   "<i>Soudain, la cloche ___ douze coups. (sonner)</i>",
+   "sonna",
+   [
+    "sonna",
+    "sonnait"
+   ],
+   "<b>Passé simple</b> : action brève, de premier plan, souvent avec <i>soudain, un jour, tout à coup</i>. <b>Imparfait</b> : description, habitude (<i>tous les soirs, autrefois</i>), action en cours."
+  ],
+  [
+   "<i>Il pleuvait.</i> Le verbe est à…",
+   "imparfait",
+   [
+    "imparfait",
+    "passé simple"
+   ],
+   "Imparfait : <i>-ais, -ait, -ions, -iez, -aient</i> ; passé simple : <i>-a, -âmes, -èrent, -it, -ut, -urent</i>."
+  ],
+  [
+   "<i>Il plut.</i> Le verbe est à…",
+   "passé simple",
+   [
+    "imparfait",
+    "passé simple"
+   ],
+   "Imparfait : <i>-ais, -ait, -ions, -iez, -aient</i> ; passé simple : <i>-a, -âmes, -èrent, -it, -ut, -urent</i>."
+  ],
+  [
+   "<i>Nous mangions.</i> Le verbe est à…",
+   "imparfait",
+   [
+    "imparfait",
+    "passé simple"
+   ],
+   "Imparfait : <i>-ais, -ait, -ions, -iez, -aient</i> ; passé simple : <i>-a, -âmes, -èrent, -it, -ut, -urent</i>."
+  ],
+  [
+   "<i>Nous mangeâmes.</i> Le verbe est à…",
+   "passé simple",
+   [
+    "imparfait",
+    "passé simple"
+   ],
+   "Imparfait : <i>-ais, -ait, -ions, -iez, -aient</i> ; passé simple : <i>-a, -âmes, -èrent, -it, -ut, -urent</i>."
+  ],
+  [
+   "<i>Ils couraient.</i> Le verbe est à…",
+   "imparfait",
+   [
+    "imparfait",
+    "passé simple"
+   ],
+   "Imparfait : <i>-ais, -ait, -ions, -iez, -aient</i> ; passé simple : <i>-a, -âmes, -èrent, -it, -ut, -urent</i>."
+  ],
+  [
+   "<i>Ils coururent.</i> Le verbe est à…",
+   "passé simple",
+   [
+    "imparfait",
+    "passé simple"
+   ],
+   "Imparfait : <i>-ais, -ait, -ions, -iez, -aient</i> ; passé simple : <i>-a, -âmes, -èrent, -it, -ut, -urent</i>."
+  ],
+  [
+   "<i>Elle sut.</i> Le verbe est à…",
+   "passé simple",
+   [
+    "imparfait",
+    "passé simple"
+   ],
+   "Imparfait : <i>-ais, -ait, -ions, -iez, -aient</i> ; passé simple : <i>-a, -âmes, -èrent, -it, -ut, -urent</i>."
+  ],
+  [
+   "<i>Elle savait.</i> Le verbe est à…",
+   "imparfait",
+   [
+    "imparfait",
+    "passé simple"
+   ],
+   "Imparfait : <i>-ais, -ait, -ions, -iez, -aient</i> ; passé simple : <i>-a, -âmes, -èrent, -it, -ut, -urent</i>."
   ]
  ],
  "ceint:conjugaison-5-orange": [
@@ -70884,6 +71260,206 @@ Object.assign(window.CARTES_FC, {
     "Rayan mange dans la cour."
    ],
    "Il mange <b>quoi</b> ? <i>une pomme</i> : COD. <i>à midi</i> et <i>dans la cour</i> sont des compléments circonstanciels."
+  ],
+  [
+   "Dans <i>Lina mange une pomme.</i>, <i>une pomme</i> est…",
+   "COD",
+   [
+    "COD",
+    "COI",
+    "complément circonstanciel"
+   ],
+   "Le <b>COD</b> se rattache au verbe sans préposition (<i>manger quoi ?</i>) ; le <b>COI</b> avec une préposition, <i>à</i> ou <i>de</i> (<i>parler à qui ?</i>). On ne peut ni le déplacer ni le supprimer sans changer le sens."
+  ],
+  [
+   "Dans <i>Il parle à son voisin.</i>, <i>à son voisin</i> est…",
+   "COI",
+   [
+    "COD",
+    "COI",
+    "complément circonstanciel"
+   ],
+   "Le <b>COD</b> se rattache au verbe sans préposition (<i>manger quoi ?</i>) ; le <b>COI</b> avec une préposition, <i>à</i> ou <i>de</i> (<i>parler à qui ?</i>). On ne peut ni le déplacer ni le supprimer sans changer le sens."
+  ],
+  [
+   "Dans <i>Nous rêvons de vacances.</i>, <i>de vacances</i> est…",
+   "COI",
+   [
+    "COD",
+    "COI",
+    "complément circonstanciel"
+   ],
+   "Le <b>COD</b> se rattache au verbe sans préposition (<i>manger quoi ?</i>) ; le <b>COI</b> avec une préposition, <i>à</i> ou <i>de</i> (<i>parler à qui ?</i>). On ne peut ni le déplacer ni le supprimer sans changer le sens."
+  ],
+  [
+   "Dans <i>Tu regardes la télévision.</i>, <i>la télévision</i> est…",
+   "COD",
+   [
+    "COD",
+    "COI",
+    "complément circonstanciel"
+   ],
+   "Le <b>COD</b> se rattache au verbe sans préposition (<i>manger quoi ?</i>) ; le <b>COI</b> avec une préposition, <i>à</i> ou <i>de</i> (<i>parler à qui ?</i>). On ne peut ni le déplacer ni le supprimer sans changer le sens."
+  ],
+  [
+   "Dans <i>Elle pense à son examen.</i>, <i>à son examen</i> est…",
+   "COI",
+   [
+    "COD",
+    "COI",
+    "complément circonstanciel"
+   ],
+   "Le <b>COD</b> se rattache au verbe sans préposition (<i>manger quoi ?</i>) ; le <b>COI</b> avec une préposition, <i>à</i> ou <i>de</i> (<i>parler à qui ?</i>). On ne peut ni le déplacer ni le supprimer sans changer le sens."
+  ],
+  [
+   "Dans <i>Ils construisent une cabane.</i>, <i>une cabane</i> est…",
+   "COD",
+   [
+    "COD",
+    "COI",
+    "complément circonstanciel"
+   ],
+   "Le <b>COD</b> se rattache au verbe sans préposition (<i>manger quoi ?</i>) ; le <b>COI</b> avec une préposition, <i>à</i> ou <i>de</i> (<i>parler à qui ?</i>). On ne peut ni le déplacer ni le supprimer sans changer le sens."
+  ],
+  [
+   "Dans <i>Je me souviens de ce jour.</i>, <i>de ce jour</i> est…",
+   "COI",
+   [
+    "COD",
+    "COI",
+    "complément circonstanciel"
+   ],
+   "Le <b>COD</b> se rattache au verbe sans préposition (<i>manger quoi ?</i>) ; le <b>COI</b> avec une préposition, <i>à</i> ou <i>de</i> (<i>parler à qui ?</i>). On ne peut ni le déplacer ni le supprimer sans changer le sens."
+  ],
+  [
+   "Dans <i>Le chien obéit à son maitre.</i>, <i>à son maitre</i> est…",
+   "COI",
+   [
+    "COD",
+    "COI",
+    "complément circonstanciel"
+   ],
+   "Le <b>COD</b> se rattache au verbe sans préposition (<i>manger quoi ?</i>) ; le <b>COI</b> avec une préposition, <i>à</i> ou <i>de</i> (<i>parler à qui ?</i>). On ne peut ni le déplacer ni le supprimer sans changer le sens."
+  ],
+  [
+   "Dans <i>Mon père répare le vélo.</i>, <i>le vélo</i> est…",
+   "COD",
+   [
+    "COD",
+    "COI",
+    "complément circonstanciel"
+   ],
+   "Le <b>COD</b> se rattache au verbe sans préposition (<i>manger quoi ?</i>) ; le <b>COI</b> avec une préposition, <i>à</i> ou <i>de</i> (<i>parler à qui ?</i>). On ne peut ni le déplacer ni le supprimer sans changer le sens."
+  ],
+  [
+   "Dans <i>Elle doute de sa réussite.</i>, <i>de sa réussite</i> est…",
+   "COI",
+   [
+    "COD",
+    "COI",
+    "complément circonstanciel"
+   ],
+   "Le <b>COD</b> se rattache au verbe sans préposition (<i>manger quoi ?</i>) ; le <b>COI</b> avec une préposition, <i>à</i> ou <i>de</i> (<i>parler à qui ?</i>). On ne peut ni le déplacer ni le supprimer sans changer le sens."
+  ],
+  [
+   "Dans <i>Vous aimez les bonbons.</i>, <i>les bonbons</i> est…",
+   "COD",
+   [
+    "COD",
+    "COI",
+    "complément circonstanciel"
+   ],
+   "Le <b>COD</b> se rattache au verbe sans préposition (<i>manger quoi ?</i>) ; le <b>COI</b> avec une préposition, <i>à</i> ou <i>de</i> (<i>parler à qui ?</i>). On ne peut ni le déplacer ni le supprimer sans changer le sens."
+  ],
+  [
+   "Dans <i>Il ressemble à sa mère.</i>, <i>à sa mère</i> est…",
+   "COI",
+   [
+    "COD",
+    "COI",
+    "complément circonstanciel"
+   ],
+   "Le <b>COD</b> se rattache au verbe sans préposition (<i>manger quoi ?</i>) ; le <b>COI</b> avec une préposition, <i>à</i> ou <i>de</i> (<i>parler à qui ?</i>). On ne peut ni le déplacer ni le supprimer sans changer le sens."
+  ],
+  [
+   "Dans <i>Elle offre un livre à son frère.</i>, quel est le COD ?",
+   "un livre",
+   [
+    "un livre",
+    "à son frère",
+    "Elle"
+   ],
+   "On pose la question <b><i>quoi ? qui ?</i></b> (COD), <b><i>à qui ? de quoi ?</i></b> (COI) après le verbe. <i>Où ? quand ?</i> indiquent un complément circonstanciel, qu’on peut déplacer."
+  ],
+  [
+   "Dans <i>Elle offre un livre à son frère.</i>, quel est le COI ?",
+   "à son frère",
+   [
+    "un livre",
+    "à son frère",
+    "offre"
+   ],
+   "On pose la question <b><i>quoi ? qui ?</i></b> (COD), <b><i>à qui ? de quoi ?</i></b> (COI) après le verbe. <i>Où ? quand ?</i> indiquent un complément circonstanciel, qu’on peut déplacer."
+  ],
+  [
+   "Dans <i>Il joue au foot le mercredi.</i>, <i>le mercredi</i> est…",
+   "complément circonstanciel",
+   [
+    "COD",
+    "COI",
+    "complément circonstanciel"
+   ],
+   "On pose la question <b><i>quoi ? qui ?</i></b> (COD), <b><i>à qui ? de quoi ?</i></b> (COI) après le verbe. <i>Où ? quand ?</i> indiquent un complément circonstanciel, qu’on peut déplacer."
+  ],
+  [
+   "Dans <i>Nous jouons dans la cour.</i>, <i>dans la cour</i> est…",
+   "complément circonstanciel",
+   [
+    "COD",
+    "COI",
+    "complément circonstanciel"
+   ],
+   "On pose la question <b><i>quoi ? qui ?</i></b> (COD), <b><i>à qui ? de quoi ?</i></b> (COI) après le verbe. <i>Où ? quand ?</i> indiquent un complément circonstanciel, qu’on peut déplacer."
+  ],
+  [
+   "Quel verbe se construit avec un COI ?",
+   "obéir",
+   [
+    "obéir",
+    "regarder",
+    "manger"
+   ],
+   "On pose la question <b><i>quoi ? qui ?</i></b> (COD), <b><i>à qui ? de quoi ?</i></b> (COI) après le verbe. <i>Où ? quand ?</i> indiquent un complément circonstanciel, qu’on peut déplacer."
+  ],
+  [
+   "Quel verbe se construit avec un COD ?",
+   "construire",
+   [
+    "construire",
+    "ressembler",
+    "penser"
+   ],
+   "On pose la question <b><i>quoi ? qui ?</i></b> (COD), <b><i>à qui ? de quoi ?</i></b> (COI) après le verbe. <i>Où ? quand ?</i> indiquent un complément circonstanciel, qu’on peut déplacer."
+  ],
+  [
+   "Dans <i>Il mange.</i>, le verbe…",
+   "n’a pas de complément",
+   [
+    "n’a pas de complément",
+    "a un COD",
+    "a un COI"
+   ],
+   "On pose la question <b><i>quoi ? qui ?</i></b> (COD), <b><i>à qui ? de quoi ?</i></b> (COI) après le verbe. <i>Où ? quand ?</i> indiquent un complément circonstanciel, qu’on peut déplacer."
+  ],
+  [
+   "Dans <i>Je la regarde.</i>, <i>la</i> est…",
+   "COD",
+   [
+    "COD",
+    "COI",
+    "sujet"
+   ],
+   "On pose la question <b><i>quoi ? qui ?</i></b> (COD), <b><i>à qui ? de quoi ?</i></b> (COI) après le verbe. <i>Où ? quand ?</i> indiquent un complément circonstanciel, qu’on peut déplacer."
   ]
  ],
  "ceint:grammaire-5-bleue": [
@@ -72032,6 +72608,205 @@ Object.assign(window.CARTES_FC, {
     "exclamative"
    ],
    "<i>il</i> ne désigne personne : <b>forme impersonnelle</b> (<i>il est interdit de…</i>)."
+  ],
+  [
+   "<i>Il ne pleut jamais ici.</i> Quelle forme de phrase est marquée ici ?",
+   "négative",
+   [
+    "négative",
+    "passive",
+    "impersonnelle"
+   ],
+   "Formes : <b>négative</b> (<i>ne… pas, jamais, personne</i>), <b>passive</b> (<i>être</i> + participe), <b>exclamative</b>, <b>emphatique</b> (mise en relief), <b>impersonnelle</b> (<i>il</i> ne désigne rien)."
+  ],
+  [
+   "<i>Le gâteau a été mangé par Sami.</i> Quelle forme de phrase est marquée ici ?",
+   "passive",
+   [
+    "passive",
+    "négative",
+    "emphatique"
+   ],
+   "Formes : <b>négative</b> (<i>ne… pas, jamais, personne</i>), <b>passive</b> (<i>être</i> + participe), <b>exclamative</b>, <b>emphatique</b> (mise en relief), <b>impersonnelle</b> (<i>il</i> ne désigne rien)."
+  ],
+  [
+   "<i>Quel beau temps !</i> Quelle forme de phrase est marquée ici ?",
+   "exclamative",
+   [
+    "exclamative",
+    "négative",
+    "passive"
+   ],
+   "Formes : <b>négative</b> (<i>ne… pas, jamais, personne</i>), <b>passive</b> (<i>être</i> + participe), <b>exclamative</b>, <b>emphatique</b> (mise en relief), <b>impersonnelle</b> (<i>il</i> ne désigne rien)."
+  ],
+  [
+   "<i>C’est Inès qui a gagné.</i> Quelle forme de phrase est marquée ici ?",
+   "emphatique",
+   [
+    "emphatique",
+    "passive",
+    "négative"
+   ],
+   "Formes : <b>négative</b> (<i>ne… pas, jamais, personne</i>), <b>passive</b> (<i>être</i> + participe), <b>exclamative</b>, <b>emphatique</b> (mise en relief), <b>impersonnelle</b> (<i>il</i> ne désigne rien)."
+  ],
+  [
+   "<i>Il manque deux élèves.</i> Quelle forme de phrase est marquée ici ?",
+   "impersonnelle",
+   [
+    "impersonnelle",
+    "passive",
+    "emphatique"
+   ],
+   "Formes : <b>négative</b> (<i>ne… pas, jamais, personne</i>), <b>passive</b> (<i>être</i> + participe), <b>exclamative</b>, <b>emphatique</b> (mise en relief), <b>impersonnelle</b> (<i>il</i> ne désigne rien)."
+  ],
+  [
+   "<i>Personne n’est venu.</i> Quelle forme de phrase est marquée ici ?",
+   "négative",
+   [
+    "négative",
+    "impersonnelle",
+    "exclamative"
+   ],
+   "Formes : <b>négative</b> (<i>ne… pas, jamais, personne</i>), <b>passive</b> (<i>être</i> + participe), <b>exclamative</b>, <b>emphatique</b> (mise en relief), <b>impersonnelle</b> (<i>il</i> ne désigne rien)."
+  ],
+  [
+   "<i>La ville fut détruite par un incendie.</i> Quelle forme de phrase est marquée ici ?",
+   "passive",
+   [
+    "passive",
+    "impersonnelle",
+    "exclamative"
+   ],
+   "Formes : <b>négative</b> (<i>ne… pas, jamais, personne</i>), <b>passive</b> (<i>être</i> + participe), <b>exclamative</b>, <b>emphatique</b> (mise en relief), <b>impersonnelle</b> (<i>il</i> ne désigne rien)."
+  ],
+  [
+   "<i>Ce livre, je l’adore.</i> Quelle forme de phrase est marquée ici ?",
+   "emphatique",
+   [
+    "emphatique",
+    "négative",
+    "passive"
+   ],
+   "Formes : <b>négative</b> (<i>ne… pas, jamais, personne</i>), <b>passive</b> (<i>être</i> + participe), <b>exclamative</b>, <b>emphatique</b> (mise en relief), <b>impersonnelle</b> (<i>il</i> ne désigne rien)."
+  ],
+  [
+   "<i>Il est arrivé un accident.</i> Quelle forme de phrase est marquée ici ?",
+   "impersonnelle",
+   [
+    "impersonnelle",
+    "passive",
+    "négative"
+   ],
+   "Formes : <b>négative</b> (<i>ne… pas, jamais, personne</i>), <b>passive</b> (<i>être</i> + participe), <b>exclamative</b>, <b>emphatique</b> (mise en relief), <b>impersonnelle</b> (<i>il</i> ne désigne rien)."
+  ],
+  [
+   "<i>Comme tu as grandi !</i> Quelle forme de phrase est marquée ici ?",
+   "exclamative",
+   [
+    "exclamative",
+    "emphatique",
+    "passive"
+   ],
+   "Formes : <b>négative</b> (<i>ne… pas, jamais, personne</i>), <b>passive</b> (<i>être</i> + participe), <b>exclamative</b>, <b>emphatique</b> (mise en relief), <b>impersonnelle</b> (<i>il</i> ne désigne rien)."
+  ],
+  [
+   "Mets à la forme négative : <i>Il y a encore du lait.</i>",
+   "Il n’y a plus de lait.",
+   [
+    "Il n’y a plus de lait.",
+    "Il y a plus de lait.",
+    "Il n’y a plus du lait."
+   ],
+   "Une même phrase peut changer de <b>forme</b> sans changer de type ; à l’écrit, la négation a toujours ses <b>deux éléments</b> (<i>ne… plus, ne… jamais</i>)."
+  ],
+  [
+   "Mets à la forme négative : <i>Quelqu’un frappe.</i>",
+   "Personne ne frappe.",
+   [
+    "Personne ne frappe.",
+    "Quelqu’un ne frappe.",
+    "Personne frappe pas."
+   ],
+   "Une même phrase peut changer de <b>forme</b> sans changer de type ; à l’écrit, la négation a toujours ses <b>deux éléments</b> (<i>ne… plus, ne… jamais</i>)."
+  ],
+  [
+   "Mets à la forme impersonnelle : <i>Un orage arrive.</i>",
+   "Il arrive un orage.",
+   [
+    "Il arrive un orage.",
+    "L’orage arrive.",
+    "Un orage, il arrive."
+   ],
+   "Une même phrase peut changer de <b>forme</b> sans changer de type ; à l’écrit, la négation a toujours ses <b>deux éléments</b> (<i>ne… plus, ne… jamais</i>)."
+  ],
+  [
+   "Mets à la forme emphatique : <i>Tom a cassé la vitre.</i>",
+   "C’est Tom qui a cassé la vitre.",
+   [
+    "C’est Tom qui a cassé la vitre.",
+    "Tom n’a pas cassé la vitre.",
+    "La vitre a été cassée par Tom."
+   ],
+   "Une même phrase peut changer de <b>forme</b> sans changer de type ; à l’écrit, la négation a toujours ses <b>deux éléments</b> (<i>ne… plus, ne… jamais</i>)."
+  ],
+  [
+   "Mets à la forme exclamative : <i>Il fait très froid.</i>",
+   "Qu’il fait froid !",
+   [
+    "Qu’il fait froid !",
+    "Fait-il froid ?",
+    "Il ne fait pas froid."
+   ],
+   "Une même phrase peut changer de <b>forme</b> sans changer de type ; à l’écrit, la négation a toujours ses <b>deux éléments</b> (<i>ne… plus, ne… jamais</i>)."
+  ],
+  [
+   "Mets à la forme négative : <i>J’ai déjà vu ce film.</i>",
+   "Je n’ai jamais vu ce film.",
+   [
+    "Je n’ai jamais vu ce film.",
+    "Je n’ai déjà pas vu ce film.",
+    "J’ai jamais vu ce film."
+   ],
+   "Une même phrase peut changer de <b>forme</b> sans changer de type ; à l’écrit, la négation a toujours ses <b>deux éléments</b> (<i>ne… plus, ne… jamais</i>)."
+  ],
+  [
+   "Dans <i>Il neige.</i>, <i>il</i>…",
+   "ne désigne personne",
+   [
+    "ne désigne personne",
+    "désigne un garçon",
+    "désigne le ciel"
+   ],
+   "Chaque phrase a <b>un type</b> (déclaratif, interrogatif, impératif) et peut prendre <b>plusieurs formes</b> (négative, passive, exclamative, emphatique, impersonnelle)."
+  ],
+  [
+   "Une phrase peut-elle être à la fois négative et passive ?",
+   "oui",
+   [
+    "oui",
+    "non"
+   ],
+   "Chaque phrase a <b>un type</b> (déclaratif, interrogatif, impératif) et peut prendre <b>plusieurs formes</b> (négative, passive, exclamative, emphatique, impersonnelle)."
+  ],
+  [
+   "<i>Ne cours pas !</i> est de type…",
+   "impératif, à la forme négative et exclamative",
+   [
+    "impératif, à la forme négative et exclamative",
+    "exclamatif",
+    "déclaratif, à la forme négative"
+   ],
+   "Chaque phrase a <b>un type</b> (déclaratif, interrogatif, impératif) et peut prendre <b>plusieurs formes</b> (négative, passive, exclamative, emphatique, impersonnelle)."
+  ],
+  [
+   "<i>N’as-tu pas faim ?</i> est de type…",
+   "interrogatif, à la forme négative",
+   [
+    "interrogatif, à la forme négative",
+    "négatif",
+    "déclaratif, à la forme interrogative"
+   ],
+   "Chaque phrase a <b>un type</b> (déclaratif, interrogatif, impératif) et peut prendre <b>plusieurs formes</b> (négative, passive, exclamative, emphatique, impersonnelle)."
   ]
  ],
  "ceint:grammaire-6-bleue": [
@@ -80366,6 +81141,206 @@ Object.assign(window.CARTES_FC, {
  ],
  "ceint:orthographe-6-jaune": [
   [
+   "<i>des ___ chiens (petit)</i>",
+   "petits",
+   [
+    "petit",
+    "petits",
+    "petites"
+   ],
+   "Dans le GN, le déterminant et l’adjectif s’accordent en <b>genre et en nombre avec le nom</b> : on cherche le nom et on regarde s’il est féminin, pluriel."
+  ],
+  [
+   "<i>une ___ nouvelle (bon)</i>",
+   "bonne",
+   [
+    "bon",
+    "bonne",
+    "bonnes"
+   ],
+   "Dans le GN, le déterminant et l’adjectif s’accordent en <b>genre et en nombre avec le nom</b> : on cherche le nom et on regarde s’il est féminin, pluriel."
+  ],
+  [
+   "<i>des fleurs ___ (parfumé)</i>",
+   "parfumées",
+   [
+    "parfumé",
+    "parfumés",
+    "parfumées"
+   ],
+   "Dans le GN, le déterminant et l’adjectif s’accordent en <b>genre et en nombre avec le nom</b> : on cherche le nom et on regarde s’il est féminin, pluriel."
+  ],
+  [
+   "<i>un ___ voyage (long)</i>",
+   "long",
+   [
+    "long",
+    "longue",
+    "longs"
+   ],
+   "Dans le GN, le déterminant et l’adjectif s’accordent en <b>genre et en nombre avec le nom</b> : on cherche le nom et on regarde s’il est féminin, pluriel."
+  ],
+  [
+   "<i>des voitures ___ (neuf)</i>",
+   "neuves",
+   [
+    "neuf",
+    "neufs",
+    "neuves"
+   ],
+   "Dans le GN, le déterminant et l’adjectif s’accordent en <b>genre et en nombre avec le nom</b> : on cherche le nom et on regarde s’il est féminin, pluriel."
+  ],
+  [
+   "<i>de ___ arbres (beau)</i>",
+   "beaux",
+   [
+    "beau",
+    "beaux",
+    "belles"
+   ],
+   "Dans le GN, le déterminant et l’adjectif s’accordent en <b>genre et en nombre avec le nom</b> : on cherche le nom et on regarde s’il est féminin, pluriel."
+  ],
+  [
+   "<i>une veste ___ (gris)</i>",
+   "grise",
+   [
+    "gris",
+    "grise",
+    "grises"
+   ],
+   "Dans le GN, le déterminant et l’adjectif s’accordent en <b>genre et en nombre avec le nom</b> : on cherche le nom et on regarde s’il est féminin, pluriel."
+  ],
+  [
+   "<i>des ___ amies (vieux)</i>",
+   "vieilles",
+   [
+    "vieux",
+    "vieille",
+    "vieilles"
+   ],
+   "Dans le GN, le déterminant et l’adjectif s’accordent en <b>genre et en nombre avec le nom</b> : on cherche le nom et on regarde s’il est féminin, pluriel."
+  ],
+  [
+   "<i>des enfants ___ (heureux)</i>",
+   "heureux",
+   [
+    "heureux",
+    "heureuse",
+    "heureuses"
+   ],
+   "Dans le GN, le déterminant et l’adjectif s’accordent en <b>genre et en nombre avec le nom</b> : on cherche le nom et on regarde s’il est féminin, pluriel."
+  ],
+  [
+   "<i>une ___ histoire (vrai)</i>",
+   "vraie",
+   [
+    "vrai",
+    "vraie",
+    "vraies"
+   ],
+   "Dans le GN, le déterminant et l’adjectif s’accordent en <b>genre et en nombre avec le nom</b> : on cherche le nom et on regarde s’il est féminin, pluriel."
+  ],
+  [
+   "<i>des chemins ___ (étroit)</i>",
+   "étroits",
+   [
+    "étroit",
+    "étroite",
+    "étroits"
+   ],
+   "Dans le GN, le déterminant et l’adjectif s’accordent en <b>genre et en nombre avec le nom</b> : on cherche le nom et on regarde s’il est féminin, pluriel."
+  ],
+  [
+   "<i>une soirée ___ (génial)</i>",
+   "géniale",
+   [
+    "génial",
+    "géniale",
+    "géniaux"
+   ],
+   "Dans le GN, le déterminant et l’adjectif s’accordent en <b>genre et en nombre avec le nom</b> : on cherche le nom et on regarde s’il est féminin, pluriel."
+  ],
+  [
+   "Quel groupe nominal est bien accordé ?",
+   "des lapins blancs",
+   [
+    "des lapin blancs",
+    "des lapins blanc",
+    "des lapins blancs"
+   ],
+   "Tous les mots du GN prennent les marques du nom : <b>-e</b> au féminin, <b>-s</b> ou <b>-x</b> au pluriel."
+  ],
+  [
+   "Quel groupe nominal est bien accordé ?",
+   "une grande maison blanche",
+   [
+    "une grand maison blanche",
+    "une grande maison blanc",
+    "une grande maison blanche"
+   ],
+   "Tous les mots du GN prennent les marques du nom : <b>-e</b> au féminin, <b>-s</b> ou <b>-x</b> au pluriel."
+  ],
+  [
+   "Quel groupe nominal est bien accordé ?",
+   "les belles robes rouges",
+   [
+    "les belle robes rouges",
+    "les belles robes rouge",
+    "les belles robes rouges"
+   ],
+   "Tous les mots du GN prennent les marques du nom : <b>-e</b> au féminin, <b>-s</b> ou <b>-x</b> au pluriel."
+  ],
+  [
+   "Quel groupe nominal est bien accordé ?",
+   "mes nouveaux amis",
+   [
+    "mes nouveau amis",
+    "mes nouveaux amis",
+    "mes nouvel amis"
+   ],
+   "Tous les mots du GN prennent les marques du nom : <b>-e</b> au féminin, <b>-s</b> ou <b>-x</b> au pluriel."
+  ],
+  [
+   "Quel groupe nominal est bien accordé ?",
+   "ces jolies fleurs",
+   [
+    "ces jolie fleurs",
+    "ces jolies fleurs",
+    "ces jolis fleurs"
+   ],
+   "Tous les mots du GN prennent les marques du nom : <b>-e</b> au féminin, <b>-s</b> ou <b>-x</b> au pluriel."
+  ],
+  [
+   "Quel groupe nominal est bien accordé ?",
+   "un ballon rond et léger",
+   [
+    "un ballon rond et léger",
+    "un ballon rond et légère",
+    "un ballon ronde et léger"
+   ],
+   "Tous les mots du GN prennent les marques du nom : <b>-e</b> au féminin, <b>-s</b> ou <b>-x</b> au pluriel."
+  ],
+  [
+   "Quel groupe nominal est bien accordé ?",
+   "des chaussures neuves et propres",
+   [
+    "des chaussures neuve et propres",
+    "des chaussures neuves et propre",
+    "des chaussures neuves et propres"
+   ],
+   "Tous les mots du GN prennent les marques du nom : <b>-e</b> au féminin, <b>-s</b> ou <b>-x</b> au pluriel."
+  ],
+  [
+   "Quel groupe nominal est bien accordé ?",
+   "quelques livres anciens",
+   [
+    "quelque livres anciens",
+    "quelques livres ancien",
+    "quelques livres anciens"
+   ],
+   "Tous les mots du GN prennent les marques du nom : <b>-e</b> au féminin, <b>-s</b> ou <b>-x</b> au pluriel."
+  ],
+  [
    "Quel groupe nominal est bien accordé ?",
    "une petite maison blanche",
    [
@@ -84470,13 +85445,21 @@ Object.assign(window.CARTES_FC, {
   [
    "Dans quelle phrase <i>aiguille</i> désigne-t-il une partie de l’horloge ?",
    "L’aiguille indique midi.",
-   ["Elle enfile son aiguille.", "L’aiguille indique midi.", "Les aiguilles du pin piquent."],
+   [
+    "Elle enfile son aiguille.",
+    "L’aiguille indique midi.",
+    "Les aiguilles du pin piquent."
+   ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
    "Dans quelle phrase <i>glace</i> désigne-t-il un dessert ?",
    "Il mange une glace au citron.",
-   ["Il se regarde dans la glace.", "Le lac est couvert de glace.", "Il mange une glace au citron."],
+   [
+    "Il se regarde dans la glace.",
+    "Le lac est couvert de glace.",
+    "Il mange une glace au citron."
+   ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
