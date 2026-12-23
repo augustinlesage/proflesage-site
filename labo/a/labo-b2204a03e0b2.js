@@ -68657,6 +68657,66 @@ Object.assign(window.CARTES_FC, {
     "un ordre"
    ],
    "Le conditionnel exprime ce qui n’est <b>pas certain</b> : hypothèse, souhait, conseil, politesse, information non vérifiée."
+  ],
+  [
+   "Si j’étais riche, je <b>……</b> <span class=\"vb-inf\">(voyager · conditionnel présent)</span> partout.",
+   "voyagerais",
+   [
+    "voyagerais",
+    "voyagerai",
+    "voyageais"
+   ],
+   "Le <b>conditionnel présent</b> = radical du futur + terminaisons de l’imparfait (<i>-ais, -ais, -ait, -ions, -iez, -aient</i>). Il exprime une hypothèse, un souhait, une demande polie ou un futur dans le passé."
+  ],
+  [
+   "Tu <b>……</b> <span class=\"vb-inf\">(pouvoir · conditionnel présent)</span> m’aider, s’il te plait ?",
+   "pourrais",
+   [
+    "pourrais",
+    "pourras",
+    "pouvais"
+   ],
+   "Le <b>conditionnel présent</b> = radical du futur + terminaisons de l’imparfait (<i>-ais, -ais, -ait, -ions, -iez, -aient</i>). Il exprime une hypothèse, un souhait, une demande polie ou un futur dans le passé."
+  ],
+  [
+   "Nous <b>……</b> <span class=\"vb-inf\">(aimer · conditionnel présent)</span> partir avec vous.",
+   "aimerions",
+   [
+    "aimerions",
+    "aimerons",
+    "aimions"
+   ],
+   "Le <b>conditionnel présent</b> = radical du futur + terminaisons de l’imparfait (<i>-ais, -ais, -ait, -ions, -iez, -aient</i>). Il exprime une hypothèse, un souhait, une demande polie ou un futur dans le passé."
+  ],
+  [
+   "À votre place, vous <b>……</b> <span class=\"vb-inf\">(accepter · conditionnel présent)</span> cette offre.",
+   "accepteriez",
+   [
+    "accepteriez",
+    "accepterez",
+    "acceptiez"
+   ],
+   "Le <b>conditionnel présent</b> = radical du futur + terminaisons de l’imparfait (<i>-ais, -ais, -ait, -ions, -iez, -aient</i>). Il exprime une hypothèse, un souhait, une demande polie ou un futur dans le passé."
+  ],
+  [
+   "S’il faisait beau, ils <b>……</b> <span class=\"vb-inf\">(aller · conditionnel présent)</span> à la plage.",
+   "iraient",
+   [
+    "iraient",
+    "iront",
+    "allaient"
+   ],
+   "Le <b>conditionnel présent</b> = radical du futur + terminaisons de l’imparfait (<i>-ais, -ais, -ait, -ions, -iez, -aient</i>). Il exprime une hypothèse, un souhait, une demande polie ou un futur dans le passé."
+  ],
+  [
+   "Elle a promis qu’elle <b>……</b> <span class=\"vb-inf\">(venir · conditionnel présent)</span> demain.",
+   "viendrait",
+   [
+    "viendrait",
+    "viendra",
+    "venait"
+   ],
+   "Le <b>conditionnel présent</b> = radical du futur + terminaisons de l’imparfait (<i>-ais, -ais, -ait, -ions, -iez, -aient</i>). Il exprime une hypothèse, un souhait, une demande polie ou un futur dans le passé."
   ]
  ],
  "ceint:conjugaison-5-jaune": [
@@ -69490,6 +69550,93 @@ Object.assign(window.CARTES_FC, {
     "passé simple"
    ],
    "Imparfait : <i>-ais, -ait, -ions, -iez, -aient</i> ; passé simple : <i>-a, -âmes, -èrent, -it, -ut, -urent</i>."
+  ],
+  [
+   "Nous <b>……</b> <span class=\"vb-inf\">(étudier · imparfait)</span> tous les soirs.",
+   "étudiions",
+   [
+    "étudiions",
+    "étudions",
+    "étudiont"
+   ],
+   "À l’imparfait, les terminaisons sont <i>-ais, -ais, -ait, -ions, -iez, -aient</i>. Les verbes en <i>-ier</i>, <i>-yer</i> et <i>rire</i> gardent le <i>i</i> ou le <i>y</i> du radical devant <i>-ions, -iez</i> (<i>nous étudiions, vous riiez</i>). On écrit <b>ç</b> ou <b>ge</b> devant <i>a</i> (<i>lançaient, mangeais</i>), mais pas devant <i>i</i> (<i>commencions</i>)."
+  ],
+  [
+   "Vous <b>……</b> <span class=\"vb-inf\">(payer · imparfait)</span> toujours en espèces.",
+   "payiez",
+   [
+    "payiez",
+    "payez",
+    "paiez"
+   ],
+   "À l’imparfait, les terminaisons sont <i>-ais, -ais, -ait, -ions, -iez, -aient</i>. Les verbes en <i>-ier</i>, <i>-yer</i> et <i>rire</i> gardent le <i>i</i> ou le <i>y</i> du radical devant <i>-ions, -iez</i> (<i>nous étudiions, vous riiez</i>). On écrit <b>ç</b> ou <b>ge</b> devant <i>a</i> (<i>lançaient, mangeais</i>), mais pas devant <i>i</i> (<i>commencions</i>)."
+  ],
+  [
+   "Nous <b>……</b> <span class=\"vb-inf\">(commencer · imparfait)</span> à huit heures.",
+   "commencions",
+   [
+    "commencions",
+    "commençions",
+    "commencons"
+   ],
+   "À l’imparfait, les terminaisons sont <i>-ais, -ais, -ait, -ions, -iez, -aient</i>. Les verbes en <i>-ier</i>, <i>-yer</i> et <i>rire</i> gardent le <i>i</i> ou le <i>y</i> du radical devant <i>-ions, -iez</i> (<i>nous étudiions, vous riiez</i>). On écrit <b>ç</b> ou <b>ge</b> devant <i>a</i> (<i>lançaient, mangeais</i>), mais pas devant <i>i</i> (<i>commencions</i>)."
+  ],
+  [
+   "Tu <b>……</b> <span class=\"vb-inf\">(manger · imparfait)</span> trop vite.",
+   "mangeais",
+   [
+    "mangeais",
+    "mangais",
+    "mangeait"
+   ],
+   "À l’imparfait, les terminaisons sont <i>-ais, -ais, -ait, -ions, -iez, -aient</i>. Les verbes en <i>-ier</i>, <i>-yer</i> et <i>rire</i> gardent le <i>i</i> ou le <i>y</i> du radical devant <i>-ions, -iez</i> (<i>nous étudiions, vous riiez</i>). On écrit <b>ç</b> ou <b>ge</b> devant <i>a</i> (<i>lançaient, mangeais</i>), mais pas devant <i>i</i> (<i>commencions</i>)."
+  ],
+  [
+   "Elles <b>……</b> <span class=\"vb-inf\">(lancer · imparfait)</span> des cailloux dans l’eau.",
+   "lançaient",
+   [
+    "lançaient",
+    "lancaient",
+    "lançait"
+   ],
+   "À l’imparfait, les terminaisons sont <i>-ais, -ais, -ait, -ions, -iez, -aient</i>. Les verbes en <i>-ier</i>, <i>-yer</i> et <i>rire</i> gardent le <i>i</i> ou le <i>y</i> du radical devant <i>-ions, -iez</i> (<i>nous étudiions, vous riiez</i>). On écrit <b>ç</b> ou <b>ge</b> devant <i>a</i> (<i>lançaient, mangeais</i>), mais pas devant <i>i</i> (<i>commencions</i>)."
+  ],
+  [
+   "Vous <b>……</b> <span class=\"vb-inf\">(rire · imparfait)</span> de bon cœur.",
+   "riiez",
+   [
+    "riiez",
+    "riez",
+    "rillez"
+   ],
+   "À l’imparfait, les terminaisons sont <i>-ais, -ais, -ait, -ions, -iez, -aient</i>. Les verbes en <i>-ier</i>, <i>-yer</i> et <i>rire</i> gardent le <i>i</i> ou le <i>y</i> du radical devant <i>-ions, -iez</i> (<i>nous étudiions, vous riiez</i>). On écrit <b>ç</b> ou <b>ge</b> devant <i>a</i> (<i>lançaient, mangeais</i>), mais pas devant <i>i</i> (<i>commencions</i>)."
+  ],
+  [
+   "Dans <i>Le vent soufflait quand la porte claqua.</i>, quel verbe dit l’action de premier plan ?",
+   "claqua",
+   [
+    "soufflait",
+    "claqua"
+   ],
+   "Le <b>passé simple</b> exprime les actions de <b>premier plan</b> (brèves, qui font avancer le récit) ; l’<b>imparfait</b> exprime l’<b>arrière-plan</b> (décor, actions en cours)."
+  ],
+  [
+   "Dans <i>Les oiseaux chantaient ; tout à coup, un coup de feu retentit.</i>, quel verbe est à l’arrière-plan ?",
+   "chantaient",
+   [
+    "chantaient",
+    "retentit"
+   ],
+   "Le <b>passé simple</b> exprime les actions de <b>premier plan</b> (brèves, qui font avancer le récit) ; l’<b>imparfait</b> exprime l’<b>arrière-plan</b> (décor, actions en cours)."
+  ],
+  [
+   "Dans <i>Elle lisait lorsque le téléphone sonna.</i>, quel verbe dit l’action de premier plan ?",
+   "sonna",
+   [
+    "lisait",
+    "sonna"
+   ],
+   "Le <b>passé simple</b> exprime les actions de <b>premier plan</b> (brèves, qui font avancer le récit) ; l’<b>imparfait</b> exprime l’<b>arrière-plan</b> (décor, actions en cours)."
   ]
  ],
  "ceint:conjugaison-5-orange": [
@@ -70906,6 +71053,126 @@ Object.assign(window.CARTES_FC, {
     "Elle travaille si bien que réussir."
    ],
    "On choisit le <b>subordonnant</b> qui correspond au sens : cause, conséquence ou but."
+  ],
+  [
+   "Dans <i>Puisqu’il fait beau, nous sortons.</i>, la subordonnée <i>Puisqu’il fait beau</i> exprime…",
+   "la cause",
+   [
+    "la cause",
+    "le temps",
+    "la conséquence"
+   ],
+   "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
+  ],
+  [
+   "Dans <i>Je travaille pour que tu sois fier.</i>, la subordonnée <i>pour que tu sois fier</i> exprime…",
+   "le but",
+   [
+    "le but",
+    "la cause",
+    "le temps"
+   ],
+   "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
+  ],
+  [
+   "Dans <i>Bien qu’elle soit fatiguée, elle continue.</i>, la subordonnée <i>Bien qu’elle soit fatiguée</i> exprime…",
+   "la concession",
+   [
+    "la concession",
+    "la cause",
+    "le temps"
+   ],
+   "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
+  ],
+  [
+   "Dans <i>Si tu viens, je serai content.</i>, la subordonnée <i>Si tu viens</i> exprime…",
+   "la condition",
+   [
+    "la condition",
+    "la cause",
+    "le temps"
+   ],
+   "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
+  ],
+  [
+   "Dans <i>Elle a tellement ri qu’elle en pleure.</i>, la subordonnée <i>qu’elle en pleure</i> exprime…",
+   "la conséquence",
+   [
+    "la conséquence",
+    "la cause",
+    "le temps"
+   ],
+   "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
+  ],
+  [
+   "Dans <i>Dès que le film commence, on se tait.</i>, la subordonnée <i>Dès que le film commence</i> exprime…",
+   "le temps",
+   [
+    "le temps",
+    "la cause",
+    "la conséquence"
+   ],
+   "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
+  ],
+  [
+   "Dans <i>Parce qu’il a menti, il est puni.</i>, la subordonnée <i>Parce qu’il a menti</i> exprime…",
+   "la cause",
+   [
+    "la cause",
+    "le temps",
+    "la conséquence"
+   ],
+   "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
+  ],
+  [
+   "Dans <i>Afin que tout le monde entende, parle fort.</i>, la subordonnée <i>Afin que tout le monde entende</i> exprime…",
+   "le but",
+   [
+    "le but",
+    "la cause",
+    "le temps"
+   ],
+   "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
+  ],
+  [
+   "Dans <i>Même si tu insistes, je ne cèderai pas.</i>, la subordonnée <i>Même si tu insistes</i> exprime…",
+   "la concession",
+   [
+    "la concession",
+    "la cause",
+    "le temps"
+   ],
+   "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
+  ],
+  [
+   "Dans <i>Avant que la nuit tombe, rentrons.</i>, la subordonnée <i>Avant que la nuit tombe</i> exprime…",
+   "le temps",
+   [
+    "le temps",
+    "la cause",
+    "la conséquence"
+   ],
+   "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
+  ],
+  [
+   "Dans <i>Il parle si fort que tout le monde l’entend.</i>, la subordonnée <i>que tout le monde l’entend</i> exprime…",
+   "la conséquence",
+   [
+    "la conséquence",
+    "la cause",
+    "le temps"
+   ],
+   "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
+  ],
+  [
+   "Dans <i>Au cas où il pleuvrait, prends un parapluie.</i>, la subordonnée <i>Au cas où il pleuvrait</i> exprime…",
+   "la condition",
+   [
+    "la condition",
+    "la cause",
+    "le temps"
+   ],
+   "La <b>subordonnée circonstancielle</b> est complément de phrase. Son <b>mot subordonnant</b> indique le sens : temps (<i>quand, dès que, pendant que</i>), cause (<i>parce que, comme, puisque</i>), conséquence (<i>si… que, tant… que</i>), but (<i>pour que, afin que</i>), concession (<i>bien que, même si</i>), condition (<i>si, au cas où</i>)."
   ]
  ],
  "ceint:grammaire-3-bleue": [
@@ -80531,6 +80798,114 @@ Object.assign(window.CARTES_FC, {
     "leurs"
    ],
    "Devant un nom singulier, le déterminant s’écrit <b><i>leur</i></b>, sans <i>s</i>."
+  ],
+  [
+   "Mes voisins promènent <b>……</b> chiens.",
+   "leurs",
+   [
+    "leur",
+    "leurs"
+   ],
+   "Devant un nom pluriel, <b><i>leurs</i></b> est un déterminant possessif : on peut dire <i>ses</i> ou <i>mes</i>."
+  ],
+  [
+   "Les élèves posent une question : je <b>……</b> réponds.",
+   "leur",
+   [
+    "leur",
+    "leurs"
+   ],
+   "Devant un verbe, <b><i>leur</i></b> est un pronom (= <i>à eux, à elles</i>) : il est toujours invariable. Devant un nom singulier, le déterminant <i>leur</i> reste au singulier."
+  ],
+  [
+   "Mes cousines ont perdu <b>……</b> clés.",
+   "leurs",
+   [
+    "leur",
+    "leurs"
+   ],
+   "Devant un nom pluriel, <b><i>leurs</i></b> est un déterminant possessif : on peut dire <i>ses</i> ou <i>mes</i>."
+  ],
+  [
+   "Les joueurs écoutent <b>……</b> entraineur.",
+   "leur",
+   [
+    "leur",
+    "leurs"
+   ],
+   "Devant un verbe, <b><i>leur</i></b> est un pronom (= <i>à eux, à elles</i>) : il est toujours invariable. Devant un nom singulier, le déterminant <i>leur</i> reste au singulier."
+  ],
+  [
+   "Mes amis sont tristes : je <b>……</b> écris une lettre.",
+   "leur",
+   [
+    "leur",
+    "leurs"
+   ],
+   "Devant un verbe, <b><i>leur</i></b> est un pronom (= <i>à eux, à elles</i>) : il est toujours invariable. Devant un nom singulier, le déterminant <i>leur</i> reste au singulier."
+  ],
+  [
+   "Les enfants rangent <b>……</b> jouets.",
+   "leurs",
+   [
+    "leur",
+    "leurs"
+   ],
+   "Devant un nom pluriel, <b><i>leurs</i></b> est un déterminant possessif : on peut dire <i>ses</i> ou <i>mes</i>."
+  ],
+  [
+   "Les oiseaux construisent <b>……</b> nid.",
+   "leur",
+   [
+    "leur",
+    "leurs"
+   ],
+   "Devant un verbe, <b><i>leur</i></b> est un pronom (= <i>à eux, à elles</i>) : il est toujours invariable. Devant un nom singulier, le déterminant <i>leur</i> reste au singulier."
+  ],
+  [
+   "Nos grands-parents nous montrent <b>……</b> photos.",
+   "leurs",
+   [
+    "leur",
+    "leurs"
+   ],
+   "Devant un nom pluriel, <b><i>leurs</i></b> est un déterminant possessif : on peut dire <i>ses</i> ou <i>mes</i>."
+  ],
+  [
+   "Les touristes sont perdus : montre-<b>……</b> le chemin.",
+   "leur",
+   [
+    "leur",
+    "leurs"
+   ],
+   "Devant un verbe, <b><i>leur</i></b> est un pronom (= <i>à eux, à elles</i>) : il est toujours invariable. Devant un nom singulier, le déterminant <i>leur</i> reste au singulier."
+  ],
+  [
+   "Les chats lèchent <b>……</b> pattes.",
+   "leurs",
+   [
+    "leur",
+    "leurs"
+   ],
+   "Devant un nom pluriel, <b><i>leurs</i></b> est un déterminant possessif : on peut dire <i>ses</i> ou <i>mes</i>."
+  ],
+  [
+   "Mes sœurs ont invité <b>……</b> amies.",
+   "leurs",
+   [
+    "leur",
+    "leurs"
+   ],
+   "Devant un nom pluriel, <b><i>leurs</i></b> est un déterminant possessif : on peut dire <i>ses</i> ou <i>mes</i>."
+  ],
+  [
+   "Ces fleurs ont perdu <b>……</b> parfum.",
+   "leur",
+   [
+    "leur",
+    "leurs"
+   ],
+   "Devant un verbe, <b><i>leur</i></b> est un pronom (= <i>à eux, à elles</i>) : il est toujours invariable. Devant un nom singulier, le déterminant <i>leur</i> reste au singulier."
   ]
  ],
  "ceint:homophones-4-bleue": [
@@ -82182,6 +82557,106 @@ Object.assign(window.CARTES_FC, {
     "qu’en"
    ],
    "On peut dire <b><i>que … en</i></b> : <i>que</i> + <i>en</i> (pronom ou préposition)."
+  ],
+  [
+   "Je partirai <b>……</b> tu seras prêt.",
+   "quand",
+   [
+    "quand",
+    "quant",
+    "qu’en"
+   ],
+   "<b><i>quand</i></b> indique le temps : on peut dire <i>lorsque</i> ou poser la question « à quel moment ? »."
+  ],
+  [
+   "<b>……</b> à ma sœur, elle viendra demain.",
+   "Quant",
+   [
+    "Quand",
+    "Quant",
+    "Qu’en"
+   ],
+   "<b><i>quant</i></b> est toujours suivi de <i>à, au, aux</i> : <i>quant à moi</i> = « en ce qui me concerne »."
+  ],
+  [
+   "<b>……</b> pensez-vous, de ce livre ?",
+   "Qu’en",
+   [
+    "Quand",
+    "Quant",
+    "Qu’en"
+   ],
+   "<b><i>qu’en</i></b> = <i>que</i> + <i>en</i> : on peut le décomposer (<i>que penses-tu de cela ?</i>)."
+  ],
+  [
+   "<b>……</b> viendras-tu me voir ?",
+   "Quand",
+   [
+    "Quand",
+    "Quant",
+    "Qu’en"
+   ],
+   "<b><i>quand</i></b> indique le temps : on peut dire <i>lorsque</i> ou poser la question « à quel moment ? »."
+  ],
+  [
+   "<b>……</b> aux devoirs, ils sont pour jeudi.",
+   "Quant",
+   [
+    "Quand",
+    "Quant",
+    "Qu’en"
+   ],
+   "<b><i>quant</i></b> est toujours suivi de <i>à, au, aux</i> : <i>quant à moi</i> = « en ce qui me concerne »."
+  ],
+  [
+   "<b>……</b> le chat dort, la maison est calme.",
+   "Quand",
+   [
+    "Quand",
+    "Quant",
+    "Qu’en"
+   ],
+   "<b><i>quand</i></b> indique le temps : on peut dire <i>lorsque</i> ou poser la question « à quel moment ? »."
+  ],
+  [
+   "<b>……</b> retiens-tu, de cette leçon ?",
+   "Qu’en",
+   [
+    "Quand",
+    "Quant",
+    "Qu’en"
+   ],
+   "<b><i>qu’en</i></b> = <i>que</i> + <i>en</i> : on peut le décomposer (<i>que penses-tu de cela ?</i>)."
+  ],
+  [
+   "<b>……</b> à mon frère, il dort encore.",
+   "Quant",
+   [
+    "Quand",
+    "Quant",
+    "Qu’en"
+   ],
+   "<b><i>quant</i></b> est toujours suivi de <i>à, au, aux</i> : <i>quant à moi</i> = « en ce qui me concerne »."
+  ],
+  [
+   "Il rit <b>……</b> on le chatouille.",
+   "quand",
+   [
+    "quand",
+    "quant",
+    "qu’en"
+   ],
+   "<b><i>quand</i></b> indique le temps : on peut dire <i>lorsque</i> ou poser la question « à quel moment ? »."
+  ],
+  [
+   "Dis-moi ce <b>……</b> pense ta mère.",
+   "qu’en",
+   [
+    "quand",
+    "quant",
+    "qu’en"
+   ],
+   "<b><i>qu’en</i></b> = <i>que</i> + <i>en</i> : on peut le décomposer (<i>que penses-tu de cela ?</i>)."
   ]
  ],
  "ceint:homophones-4-verte": [
@@ -97796,21 +98271,13 @@ Object.assign(window.CARTES_FC, {
   [
    "Dans quelle phrase <i>aiguille</i> désigne-t-il une partie de l’horloge ?",
    "L’aiguille indique midi.",
-   [
-    "Elle enfile son aiguille.",
-    "L’aiguille indique midi.",
-    "Les aiguilles du pin piquent."
-   ],
+   ["Elle enfile son aiguille.", "L’aiguille indique midi.", "Les aiguilles du pin piquent."],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
    "Dans quelle phrase <i>glace</i> désigne-t-il un dessert ?",
    "Il mange une glace au citron.",
-   [
-    "Il se regarde dans la glace.",
-    "Le lac est couvert de glace.",
-    "Il mange une glace au citron."
-   ],
+   ["Il se regarde dans la glace.", "Le lac est couvert de glace.", "Il mange une glace au citron."],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
