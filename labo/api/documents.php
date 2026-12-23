@@ -13,6 +13,8 @@
    - Élève : la liste pour SA classe, tirée du jeton de session (jamais envoyée par la page).
    - Enseignant (mot de passe vérifié par traiter() pour toute action prof/…) : tout, avec les états de toutes les classes.
 
+   « prof » : true dans documents-base.json (24/12/2026) : corrigé réservé à l'enseignant, jamais listé ni servi à un élève ou à un visiteur.
+
    Fichiers : jamais dans le dossier public. Ceux que l'enseignant ajoute sont dans documents/ du dossier privé ; les fiches de
    départ (documents-base.json) sont dans documents-base/, chiffrées dans le dépôt et interdites par .htaccess.
    Lecture d'un fichier : GET documents-fichier?page=…&id=…&p=<passe>. Le passe est signé, donné avec la liste, limité à une
@@ -78,6 +80,8 @@ function docTous(string $page, array $d): array {
   $O = []; foreach ($d['ordre'] as $id) if (isset($R[$id])) $O[$id] = $R[$id];
   return $O + $R;
 }
+/* corrigé réservé à l'enseignant : lu dans la fiche de départ seule, une modification ne peut pas l'ouvrir aux élèves */
+function docReserve(array $x): bool { return !empty($x['prof']); }
 function docFichier(array $x): string {
   if (!empty($x['fichier'])) return chemin('documents/' . basename((string) $x['fichier']));
   return __DIR__ . '/documents-base/' . basename((string) $x['id']) . '.' . $x['ext'];
@@ -89,7 +93,7 @@ function docEtat(array $d, string $id, string $cl): string {
 function docVue(array $x, bool $ouvert): array {
   if ($x['ext'] === 'lien') return ['id' => $x['id'], 'titre' => $x['titre'], 'desc' => $x['desc'] ?? '', 'rub' => $x['rub'] ?? '', 'fiche' => (int) ($x['fiche'] ?? 0), 'niv' => array_values($x['niv'] ?? []), 'ext' => 'lien'] + ($ouvert ? ['url' => $x['url']] : []);
   $f = docFichier($x);
-  return ['rub' => $x['rub'] ?? '', 'fiche' => (int) ($x['fiche'] ?? 0), 'id' => $x['id'], 'titre' => $x['titre'], 'desc' => $x['desc'] ?? '', 'niv' => array_values($x['niv'] ?? []), 'ext' => $x['ext'],
+  return ['rub' => $x['rub'] ?? '', 'fiche' => (int) ($x['fiche'] ?? 0), 'prof' => docReserve($x), 'id' => $x['id'], 'titre' => $x['titre'], 'desc' => $x['desc'] ?? '', 'niv' => array_values($x['niv'] ?? []), 'ext' => $x['ext'],
     'pages' => (int) ($x['pages'] ?? 0), 'taille' => is_file($f) ? (int) filesize($f) : 0, 'lire' => in_array($x['ext'], DOC_A_LIRE, true)];
 }
 
@@ -108,7 +112,7 @@ function docServir(): void {
   $qui = docPasseLu($_GET['p'] ?? '');
   if ($qui === null) erreur('Ce lien n’est plus valable : retourne sur la page et recharge-la.', 401);
   $d = docLire($page); $x = okId($id) ? (docTous($page, $d)[$id] ?? null) : null;
-  if (!$x || $x['ext'] === 'lien' || ($qui !== '*' && docSeulProf($page)) || ($qui !== '*' && docEtat($d, $id, $qui) !== 'ouvert')) erreur('Ce document n’est pas ouvert pour ta classe.', 403);
+  if (!$x || $x['ext'] === 'lien' || ($qui !== '*' && (docSeulProf($page) || docReserve($x))) || ($qui !== '*' && docEtat($d, $id, $qui) !== 'ouvert')) erreur('Ce document n’est pas ouvert pour ta classe.', 403);
   $f = docFichier($x); if (!is_file($f)) erreur('Fichier introuvable.', 404);
   $nom = trim(preg_replace('#[\\\\/:*?"<>|\x00-\x1f]+#u', ' ', (string) $x['titre'])) . '.' . $x['ext'];
   $joint = isset($_GET['dl']) || !in_array($x['ext'], DOC_A_LIRE, true);
@@ -131,6 +135,7 @@ function docPages(bool $prof): array {
     $p = (string) $p; if (!$prof && docSeulProf($p)) continue;
     $d = docLire($p); $n = 0; $ouv = [];
     foreach (docTous($p, $d) as $id => $x) {
+      if (!$prof && docReserve($x)) continue;
       if ($prof || docPublic($d, (string) $id, $ids)) $n++;
       foreach ($ids as $c) if (docEtat($d, (string) $id, (string) $c) === 'ouvert') $ouv[$c] = ($ouv[$c] ?? 0) + 1;
     }
@@ -151,6 +156,7 @@ function docEleve(string $action, array $body): void {
   $ids = array_column(classes()['list'], 'id'); $L = [];
   if (docSeulProf($page)) repondre(['intro' => '', 'docs' => [], 'classe' => null, 'expire' => false, 'passe' => null]);
   foreach (docTous($page, $d) as $id => $x) {
+    if (docReserve($x)) continue;
     if ($cl !== '') $e = docEtat($d, (string) $id, $cl);
     else $e = docPublic($d, (string) $id, $ids) ? 'gris' : 'cache';
     if ($e !== 'cache') $L[] = docVue($x, $e === 'ouvert') + ['etat' => $e];
@@ -200,7 +206,8 @@ function docProf(string $action, array $body): void {
     $cls = array_values(array_intersect(array_column(classes()['list'], 'id'), is_array($body['classes'] ?? null) ? $body['classes'] : []));
     if (!$cls) erreur('Classe inconnue.');
     docModifier($page, function (&$d) use ($page, $id, $e, $cls) {
-      if (!okId($id) || !isset(docTous($page, $d)[$id])) erreur('Document inconnu.', 404);
+      $x = okId($id) ? (docTous($page, $d)[$id] ?? null) : null; if (!$x) erreur('Document inconnu.', 404);
+      if (docReserve($x)) erreur('Ce document est réservé à l’enseignant.');
       foreach ($cls as $c) { if ($e === 'gris') unset($d['etats'][$id][$c]); else $d['etats'][$id][$c] = $e; }
       if (empty($d['etats'][$id])) unset($d['etats'][$id]);
     });
