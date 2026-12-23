@@ -64384,194 +64384,194 @@ Object.assign(window.CARTES_FC, {
    "Le passé simple présente des actions <b>achevées</b>, avec un début et une fin."
   ],
   [
-   "<i>La mer <u>était</u> calme et le ciel <u>semblait</u> immense.</i> Quelle est la valeur de l’imparfait ?",
-   "description",
+   "Dans <i>Le soleil se couchait ; soudain, un cri retentit.</i>, quelle est la valeur de <i>retentit</i> ?",
+   "action de premier plan, brève",
    [
-    "action de premier plan",
-    "description",
-    "habitude"
+    "action de premier plan, brève",
+    "arrière-plan, description",
+    "habitude dans le passé"
    ],
-   "L’imparfait pose le <b>décor</b>, à l’arrière-plan."
+   "Dans un récit au passé : <b>passé simple</b> pour les actions de premier plan, <b>imparfait</b> pour l’arrière-plan (description, habitude, action en cours), <b>plus-que-parfait</b> et <b>passé antérieur</b> pour l’antériorité."
   ],
   [
-   "<i>Chaque été, il <u>retournait</u> dans son village.</i> Quelle est la valeur de l’imparfait ?",
-   "habitude",
+   "Dans <i>Le soleil se couchait ; soudain, un cri retentit.</i>, quelle est la valeur de <i>se couchait</i> ?",
+   "arrière-plan, description",
    [
-    "action de premier plan",
-    "description",
-    "habitude"
+    "arrière-plan, description",
+    "habitude dans le passé",
+    "succession d’actions de premier plan"
    ],
-   "<i>Chaque été</i> : action <b>répétée</b>, imparfait d’habitude."
+   "Dans un récit au passé : <b>passé simple</b> pour les actions de premier plan, <b>imparfait</b> pour l’arrière-plan (description, habitude, action en cours), <b>plus-que-parfait</b> et <b>passé antérieur</b> pour l’antériorité."
   ],
   [
-   "<i>Elle <u>se leva</u>, <u>prit</u> son manteau et <u>sortit</u>.</i> Quelle est la valeur du passé simple ?",
-   "action de premier plan",
+   "Dans <i>Chaque matin, il allait à la fontaine.</i>, quelle est la valeur de <i>allait</i> ?",
+   "habitude dans le passé",
    [
-    "action de premier plan",
-    "description",
-    "habitude"
+    "action antérieure à un moment du passé",
+    "habitude dans le passé",
+    "succession d’actions de premier plan"
    ],
-   "<b>Succession d’actions</b> qui font avancer le récit."
+   "Dans un récit au passé : <b>passé simple</b> pour les actions de premier plan, <b>imparfait</b> pour l’arrière-plan (description, habitude, action en cours), <b>plus-que-parfait</b> et <b>passé antérieur</b> pour l’antériorité."
   ],
   [
-   "<i>Le vieil homme <u>portait</u> une barbe blanche.</i> Quelle est la valeur de l’imparfait ?",
-   "description",
+   "Dans <i>Il ouvrit la porte, entra et s’assit.</i>, quelle est la valeur de <i>ouvrit, entra, s’assit</i> ?",
+   "succession d’actions de premier plan",
    [
-    "action de premier plan",
-    "description",
-    "habitude"
+    "action antérieure à un moment du passé",
+    "action en cours, interrompue",
+    "succession d’actions de premier plan"
    ],
-   "<b>Portrait</b> d’un personnage : imparfait de description."
+   "Dans un récit au passé : <b>passé simple</b> pour les actions de premier plan, <b>imparfait</b> pour l’arrière-plan (description, habitude, action en cours), <b>plus-que-parfait</b> et <b>passé antérieur</b> pour l’antériorité."
   ],
   [
-   "<i>Le dimanche, toute la famille <u>déjeunait</u> chez ma tante.</i> Quelle est la valeur de l’imparfait ?",
-   "habitude",
+   "Dans <i>La maison était grande et sombre.</i>, quelle est la valeur de <i>était</i> ?",
+   "arrière-plan, description",
    [
-    "action de premier plan",
-    "description",
-    "habitude"
+    "arrière-plan, description",
+    "habitude dans le passé",
+    "succession d’actions de premier plan"
    ],
-   "<i>Le dimanche</i> = tous les dimanches : <b>habitude</b>."
+   "Dans un récit au passé : <b>passé simple</b> pour les actions de premier plan, <b>imparfait</b> pour l’arrière-plan (description, habitude, action en cours), <b>plus-que-parfait</b> et <b>passé antérieur</b> pour l’antériorité."
   ],
   [
-   "<i>Il <u>marchait</u> depuis une heure quand l’orage éclata.</i> Quelle est la valeur de l’imparfait ?",
+   "Dans <i>Il avait plu toute la nuit ; les routes étaient boueuses.</i>, quelle est la valeur de <i>avait plu</i> ?",
+   "action antérieure à un moment du passé",
+   [
+    "action achevée juste avant une autre",
+    "action antérieure à un moment du passé",
+    "action en cours, interrompue"
+   ],
+   "Dans un récit au passé : <b>passé simple</b> pour les actions de premier plan, <b>imparfait</b> pour l’arrière-plan (description, habitude, action en cours), <b>plus-que-parfait</b> et <b>passé antérieur</b> pour l’antériorité."
+  ],
+  [
+   "Dans <i>Elle lisait quand le téléphone sonna.</i>, quelle est la valeur de <i>lisait</i> ?",
    "action en cours, interrompue",
    [
-    "action en cours, interrompue",
-    "action de premier plan",
-    "habitude"
+    "action achevée juste avant une autre",
+    "action de premier plan, brève",
+    "action en cours, interrompue"
    ],
-   "L’imparfait montre une <b>action en train de se dérouler</b>, interrompue par une action au passé simple."
+   "Dans un récit au passé : <b>passé simple</b> pour les actions de premier plan, <b>imparfait</b> pour l’arrière-plan (description, habitude, action en cours), <b>plus-que-parfait</b> et <b>passé antérieur</b> pour l’antériorité."
   ],
   [
-   "<i>Une minute plus tard, le train <u>déraillait</u>.</i> Quel effet produit cet imparfait ?",
-   "il met en valeur un évènement soudain",
+   "Dans <i>Elle lisait quand le téléphone sonna.</i>, quelle est la valeur de <i>sonna</i> ?",
+   "action de premier plan, brève",
    [
-    "il met en valeur un évènement soudain",
-    "il décrit le décor",
-    "il exprime une habitude"
+    "action de premier plan, brève",
+    "arrière-plan, description",
+    "habitude dans le passé"
    ],
-   "C’est un <b>imparfait de rupture</b> (ou narratif) : à la place d’un passé simple, il fait durer l’évènement et le met en valeur."
+   "Dans un récit au passé : <b>passé simple</b> pour les actions de premier plan, <b>imparfait</b> pour l’arrière-plan (description, habitude, action en cours), <b>plus-que-parfait</b> et <b>passé antérieur</b> pour l’antériorité."
   ],
   [
-   "<i>Il <u>avait</u> toujours <u>rêvé</u> de voir la mer.</i> Quelle est la valeur du plus-que-parfait ?",
-   "antériorité dans le passé",
+   "Dans <i>Tous les dimanches, nous rendions visite à mamie.</i>, quelle est la valeur de <i>rendions</i> ?",
+   "habitude dans le passé",
    [
-    "antériorité dans le passé",
-    "action de premier plan",
-    "futur dans le passé"
+    "action antérieure à un moment du passé",
+    "habitude dans le passé",
+    "succession d’actions de premier plan"
    ],
-   "Le plus-que-parfait exprime une action <b>antérieure</b> à d’autres actions passées."
+   "Dans un récit au passé : <b>passé simple</b> pour les actions de premier plan, <b>imparfait</b> pour l’arrière-plan (description, habitude, action en cours), <b>plus-que-parfait</b> et <b>passé antérieur</b> pour l’antériorité."
   ],
   [
-   "<i>Il savait qu’elle <u>viendrait</u>.</i> Quelle est la valeur du conditionnel ?",
-   "futur dans le passé",
+   "Dans <i>Quand il eut fini, il sortit.</i>, quelle est la valeur de <i>eut fini</i> ?",
+   "action achevée juste avant une autre",
    [
-    "futur dans le passé",
-    "politesse",
-    "hypothèse"
+    "action achevée juste avant une autre",
+    "action de premier plan, brève",
+    "arrière-plan, description"
    ],
-   "Dans un récit au passé, le conditionnel exprime un <b>futur vu depuis le passé</b>."
+   "Dans un récit au passé : <b>passé simple</b> pour les actions de premier plan, <b>imparfait</b> pour l’arrière-plan (description, habitude, action en cours), <b>plus-que-parfait</b> et <b>passé antérieur</b> pour l’antériorité."
   ],
   [
-   "<i>Quand il <u>eut fini</u>, il partit.</i> Quelle est la valeur du passé antérieur ?",
-   "action juste antérieure à une autre",
+   "<i>Il marchait depuis une heure quand il ___ une cabane. (apercevoir)</i>",
+   "aperçut",
    [
-    "action juste antérieure à une autre",
-    "description",
-    "habitude"
+    "aperçut",
+    "apercevra",
+    "aperçoit"
    ],
-   "Le passé antérieur exprime une action <b>achevée juste avant</b> une action au passé simple."
+   "On choisit le temps selon sa <b>valeur</b> : action ponctuelle de premier plan (passé simple), arrière-plan ou durée (imparfait), antériorité (plus-que-parfait)."
   ],
   [
-   "Dans un récit au passé, quel temps exprime les actions de premier plan ?",
-   "le passé simple",
+   "<i>Il ouvrit les volets : la nuit ___ noire et froide. (être)</i>",
+   "était",
    [
-    "le passé simple",
-    "l’imparfait",
-    "le plus-que-parfait"
+    "était",
+    "sera",
+    "soit"
    ],
-   "Le <b>passé simple</b> fait avancer l’histoire ; l’imparfait est le temps de l’arrière-plan."
+   "On choisit le temps selon sa <b>valeur</b> : action ponctuelle de premier plan (passé simple), arrière-plan ou durée (imparfait), antériorité (plus-que-parfait)."
   ],
   [
-   "<i>En 1789, le peuple <u>prend</u> la Bastille.</i> Quelle est la valeur du présent ?",
-   "présent de narration",
+   "<i>Autrefois, les enfants ___ à pied à l’école. (aller)</i>",
+   "allaient",
    [
-    "présent de narration",
-    "présent d’habitude",
-    "présent de vérité générale"
+    "allaient",
+    "allèrent",
+    "iront"
    ],
-   "Un fait <b>passé raconté au présent</b>, pour le rendre plus vivant."
+   "On choisit le temps selon sa <b>valeur</b> : action ponctuelle de premier plan (passé simple), arrière-plan ou durée (imparfait), antériorité (plus-que-parfait)."
   ],
   [
-   "<i>Il marchait dans la nuit. Soudain, une ombre <u>surgit</u> devant lui.</i> Pourquoi le passé simple ?",
-   "l’action est brève et soudaine",
+   "<i>Soudain, la porte ___ . (claquer)</i>",
+   "claqua",
    [
-    "l’action est brève et soudaine",
-    "l’action se répète",
-    "c’est une description"
+    "claqua",
+    "claquait",
+    "claquera"
    ],
-   "<i>Soudain</i> : <b>action brève</b> qui rompt l’arrière-plan."
+   "On choisit le temps selon sa <b>valeur</b> : action ponctuelle de premier plan (passé simple), arrière-plan ou durée (imparfait), antériorité (plus-que-parfait)."
   ],
   [
-   "Quel temps sert de base à un récit au passé, avec l’imparfait ?",
-   "le passé simple",
+   "<i>Ils ___ la veille, ils étaient fatigués. (voyager)</i>",
+   "avaient voyagé",
    [
-    "le passé simple",
-    "le futur",
-    "le présent d’énonciation"
+    "avaient voyagé",
+    "voyagèrent",
+    "voyageront"
    ],
-   "Le <b>couple passé simple / imparfait</b> est le système des temps du récit."
+   "On choisit le temps selon sa <b>valeur</b> : action ponctuelle de premier plan (passé simple), arrière-plan ou durée (imparfait), antériorité (plus-que-parfait)."
   ],
   [
-   "<i>Il était une fois une princesse qui <u>vivait</u> dans un château.</i> Quelle est la valeur de l’imparfait ?",
-   "description",
+   "<i>Chaque été, nous ___ à la mer. (partir)</i>",
+   "partions",
    [
-    "action de premier plan",
-    "description",
-    "habitude"
+    "partions",
+    "partirons",
+    "partons"
    ],
-   "La situation initiale : l’imparfait pose <b>le cadre</b> de l’histoire."
+   "On choisit le temps selon sa <b>valeur</b> : action ponctuelle de premier plan (passé simple), arrière-plan ou durée (imparfait), antériorité (plus-que-parfait)."
   ],
   [
-   "Quelle phrase contient un imparfait d’habitude ?",
-   "Tous les soirs, il lisait au lit.",
+   "Quelle phrase respecte l’emploi des temps du récit ?",
+   "Il dormait quand l’orage éclata.",
    [
-    "Tous les soirs, il lisait au lit.",
-    "Il lisait quand on frappa.",
-    "La chambre était sombre."
+    "Il dormait quand l’orage éclata.",
+    "Il dormait quand l’orage éclatera.",
+    "Il dormira quand l’orage éclata."
    ],
-   "<i>Tous les soirs</i> : <b>répétition</b>."
+   "Le premier plan au <b>passé simple</b>, l’arrière-plan à l’<b>imparfait</b>, sans futur au milieu d’un récit au passé."
   ],
   [
-   "Quelle phrase contient un imparfait de description ?",
-   "Le jardin était plein de roses.",
+   "Quelle phrase respecte l’emploi des temps du récit ?",
+   "Elle traversa la rue et entra dans le café.",
    [
-    "Le jardin était plein de roses.",
-    "Chaque matin, il arrosait le jardin.",
-    "Il arrosait quand il se mit à pleuvoir."
+    "Elle traversa la rue et entra dans le café.",
+    "Elle traversait la rue et entrera dans le café.",
+    "Elle traversera la rue et entrait dans le café."
    ],
-   "On décrit <b>le décor</b>."
+   "Le premier plan au <b>passé simple</b>, l’arrière-plan à l’<b>imparfait</b>, sans futur au milieu d’un récit au passé."
   ],
   [
-   "<i>Il se tut. Il <u>avait compris</u>.</i> Quelle est la valeur du plus-que-parfait ?",
-   "antériorité dans le passé",
+   "Quelle phrase respecte l’emploi des temps du récit ?",
+   "Le ciel était gris ; il pleuvait.",
    [
-    "antériorité dans le passé",
-    "action de premier plan",
-    "habitude"
+    "Le ciel sera gris ; il pleuvait.",
+    "Le ciel était gris ; il pleuvait.",
+    "Le ciel était gris ; il pleuvra."
    ],
-   "Il a compris <b>avant</b> de se taire : antériorité."
-  ],
-  [
-   "<i>Elle <u>naquit</u> en 1900 et <u>mourut</u> en 1980.</i> Quelle est la valeur du passé simple ?",
-   "faits achevés, délimités dans le temps",
-   [
-    "faits achevés, délimités dans le temps",
-    "description",
-    "habitude"
-   ],
-   "Le passé simple présente des actions <b>achevées</b>, avec un début et une fin."
+   "Le premier plan au <b>passé simple</b>, l’arrière-plan à l’<b>imparfait</b>, sans futur au milieu d’un récit au passé."
   ]
  ],
  "ceint:conjugaison-3-orange": [
@@ -64776,204 +64776,208 @@ Object.assign(window.CARTES_FC, {
    "Dans les <b>paroles d’un personnage</b>, on emploie le système du discours."
   ],
   [
-   "<i>Chut ! Le bébé <u>dort</u>.</i> Quelle est la valeur du présent ?",
+   "Dans <i>Regarde : il neige !</i>, quelle est la valeur du présent <i>neige</i> ?",
    "présent d’énonciation",
    [
-    "présent d’énonciation",
+    "présent de narration",
     "présent de vérité générale",
-    "présent d’habitude"
+    "présent d’énonciation"
    ],
-   "L’action a lieu <b>au moment où l’on parle</b>."
+   "Le présent peut exprimer ce qui se passe <b>au moment où l’on parle</b>, une <b>vérité générale</b>, une <b>habitude</b>, un fait passé raconté de façon vivante (<b>narration</b>), un futur ou un passé proches."
   ],
   [
-   "<i>Qui <u>vole</u> un œuf <u>vole</u> un bœuf.</i> Quelle est la valeur du présent ?",
+   "Dans <i>L’eau bout à cent degrés.</i>, quelle est la valeur du présent <i>bout</i> ?",
    "présent de vérité générale",
    [
-    "présent d’énonciation",
+    "futur proche",
     "présent de vérité générale",
     "présent d’habitude"
    ],
-   "Un proverbe : c’est <b>vrai de tout temps</b>."
+   "Le présent peut exprimer ce qui se passe <b>au moment où l’on parle</b>, une <b>vérité générale</b>, une <b>habitude</b>, un fait passé raconté de façon vivante (<b>narration</b>), un futur ou un passé proches."
   ],
   [
-   "<i>Le mercredi, je <u>vais</u> à la piscine.</i> Quelle est la valeur du présent ?",
+   "Dans <i>Le mercredi, je fais du judo.</i>, quelle est la valeur du présent <i>fais</i> ?",
    "présent d’habitude",
    [
-    "présent d’énonciation",
-    "présent de vérité générale",
+    "passé récent",
+    "présent de narration",
     "présent d’habitude"
    ],
-   "<i>Le mercredi</i> = tous les mercredis : <b>habitude</b>."
+   "Le présent peut exprimer ce qui se passe <b>au moment où l’on parle</b>, une <b>vérité générale</b>, une <b>habitude</b>, un fait passé raconté de façon vivante (<b>narration</b>), un futur ou un passé proches."
   ],
   [
-   "<i>Les angles d’un triangle <u>font</u> 180 degrés.</i> Quelle est la valeur du présent ?",
-   "présent de vérité générale",
+   "Dans <i>En 1789, le peuple prend la Bastille.</i>, quelle est la valeur du présent <i>prend</i> ?",
+   "présent de narration",
    [
-    "présent d’énonciation",
-    "présent de vérité générale",
-    "présent d’habitude"
+    "futur proche",
+    "présent de narration",
+    "présent d’énonciation"
    ],
-   "Une règle de mathématiques, <b>toujours vraie</b>."
+   "Le présent peut exprimer ce qui se passe <b>au moment où l’on parle</b>, une <b>vérité générale</b>, une <b>habitude</b>, un fait passé raconté de façon vivante (<b>narration</b>), un futur ou un passé proches."
   ],
   [
-   "<i>Regarde, il <u>neige</u> !</i> Quelle est la valeur du présent ?",
-   "présent d’énonciation",
-   [
-    "présent d’énonciation",
-    "présent de vérité générale",
-    "présent d’habitude"
-   ],
-   "Cela se passe <b>maintenant</b>, pendant qu’on parle."
-  ],
-  [
-   "<i>Tous les matins, mon père <u>boit</u> un café.</i> Quelle est la valeur du présent ?",
-   "présent d’habitude",
-   [
-    "présent d’énonciation",
-    "présent de vérité générale",
-    "présent d’habitude"
-   ],
-   "<i>Tous les matins</i> : <b>action répétée</b>."
-  ],
-  [
-   "<i>Je <u>pars</u> demain pour Lyon.</i> Quelle est la valeur du présent ?",
+   "Dans <i>Je pars dans cinq minutes.</i>, quelle est la valeur du présent <i>pars</i> ?",
    "futur proche",
    [
     "futur proche",
     "passé récent",
-    "vérité générale"
+    "présent de vérité générale"
    ],
-   "Le présent peut exprimer un <b>futur proche</b>, avec un indicateur de temps (<i>demain</i>)."
+   "Le présent peut exprimer ce qui se passe <b>au moment où l’on parle</b>, une <b>vérité générale</b>, une <b>habitude</b>, un fait passé raconté de façon vivante (<b>narration</b>), un futur ou un passé proches."
   ],
   [
-   "<i>Je <u>sors</u> à l’instant de chez le médecin.</i> Quelle est la valeur du présent ?",
+   "Dans <i>J’arrive à l’instant de Lyon.</i>, quelle est la valeur du présent <i>arrive</i> ?",
    "passé récent",
    [
-    "futur proche",
     "passé récent",
-    "habitude"
+    "présent d’habitude",
+    "présent d’énonciation"
    ],
-   "<i>à l’instant</i> : le présent exprime un <b>passé très proche</b>."
+   "Le présent peut exprimer ce qui se passe <b>au moment où l’on parle</b>, une <b>vérité générale</b>, une <b>habitude</b>, un fait passé raconté de façon vivante (<b>narration</b>), un futur ou un passé proches."
   ],
   [
-   "<i>J’<u>ai fini</u> mes devoirs.</i> Quelle est la valeur du passé composé ?",
-   "action passée et achevée",
-   [
-    "action passée et achevée",
-    "futur",
-    "habitude"
-   ],
-   "Dans le discours, le passé composé exprime une <b>action passée</b>, liée au présent."
-  ],
-  [
-   "<i>Tu <u>rangeras</u> ta chambre.</i> Quelle est la valeur du futur ?",
-   "un ordre",
-   [
-    "un ordre",
-    "une hypothèse",
-    "une habitude"
-   ],
-   "Le futur peut exprimer un <b>ordre</b> atténué ou ferme."
-  ],
-  [
-   "<i>Demain, il <u>fera</u> beau.</i> Quelle est la valeur du futur ?",
-   "action à venir",
-   [
-    "action à venir",
-    "ordre",
-    "vérité générale"
-   ],
-   "Le futur situe l’action <b>après le moment où l’on parle</b>."
-  ],
-  [
-   "<i>Je <u>voudrais</u> un renseignement.</i> Quelle est la valeur du conditionnel ?",
-   "politesse",
-   [
-    "politesse",
-    "futur dans le passé",
-    "certitude"
-   ],
-   "Le conditionnel <b>atténue</b> la demande."
-  ],
-  [
-   "<i>Selon la radio, l’accident <u>aurait fait</u> deux blessés.</i> Quelle est la valeur du conditionnel ?",
-   "information non vérifiée",
-   [
-    "information non vérifiée",
-    "politesse",
-    "ordre"
-   ],
-   "Le journaliste ne <b>prend pas en charge</b> l’information."
-  ],
-  [
-   "Quels temps appartiennent au système du discours ?",
-   "présent, passé composé, futur",
-   [
-    "présent, passé composé, futur",
-    "passé simple, imparfait, plus-que-parfait",
-    "passé antérieur, passé simple"
-   ],
-   "Le discours s’organise autour du <b>moment où l’on parle</b> : présent, passé composé, futur."
-  ],
-  [
-   "<i>Quand tu <u>auras fini</u>, tu m’appelleras.</i> Quelle est la valeur du futur antérieur ?",
-   "action future achevée avant une autre",
-   [
-    "action future achevée avant une autre",
-    "action passée",
-    "hypothèse"
-   ],
-   "Le futur antérieur exprime une action <b>achevée avant</b> une autre action future."
-  ],
-  [
-   "<i>L’eau <u>bout</u> à 100 degrés.</i> Quelle est la valeur du présent ?",
+   "Dans <i>Qui veut voyager loin ménage sa monture.</i>, quelle est la valeur du présent <i>ménage</i> ?",
    "présent de vérité générale",
    [
-    "présent d’énonciation",
+    "futur proche",
     "présent de vérité générale",
     "présent d’habitude"
    ],
-   "Une loi physique : <b>toujours vraie</b>."
+   "Le présent peut exprimer ce qui se passe <b>au moment où l’on parle</b>, une <b>vérité générale</b>, une <b>habitude</b>, un fait passé raconté de façon vivante (<b>narration</b>), un futur ou un passé proches."
   ],
   [
-   "Dans une lettre, <i>Je t’<u>écris</u> depuis ma chambre.</i> Quelle est la valeur du présent ?",
+   "Dans <i>En ce moment, je lis un roman.</i>, quelle est la valeur du présent <i>lis</i> ?",
+   "présent d’énonciation",
+   [
+    "présent de narration",
+    "présent de vérité générale",
+    "présent d’énonciation"
+   ],
+   "Le présent peut exprimer ce qui se passe <b>au moment où l’on parle</b>, une <b>vérité générale</b>, une <b>habitude</b>, un fait passé raconté de façon vivante (<b>narration</b>), un futur ou un passé proches."
+  ],
+  [
+   "Dans <i>Chaque soir, elle promène son chien.</i>, quelle est la valeur du présent <i>promène</i> ?",
+   "présent d’habitude",
+   [
+    "passé récent",
+    "présent de narration",
+    "présent d’habitude"
+   ],
+   "Le présent peut exprimer ce qui se passe <b>au moment où l’on parle</b>, une <b>vérité générale</b>, une <b>habitude</b>, un fait passé raconté de façon vivante (<b>narration</b>), un futur ou un passé proches."
+  ],
+  [
+   "Dans <i>Hier, je marche dans la rue, et soudain je vois un renard !</i>, quelle est la valeur du présent <i>vois</i> ?",
+   "présent de narration",
+   [
+    "futur proche",
+    "présent de narration",
+    "présent d’énonciation"
+   ],
+   "Le présent peut exprimer ce qui se passe <b>au moment où l’on parle</b>, une <b>vérité générale</b>, une <b>habitude</b>, un fait passé raconté de façon vivante (<b>narration</b>), un futur ou un passé proches."
+  ],
+  [
+   "Dans <i>Le train part demain à huit heures.</i>, quelle est la valeur du présent <i>part</i> ?",
+   "futur proche",
+   [
+    "futur proche",
+    "passé récent",
+    "présent de vérité générale"
+   ],
+   "Le présent peut exprimer ce qui se passe <b>au moment où l’on parle</b>, une <b>vérité générale</b>, une <b>habitude</b>, un fait passé raconté de façon vivante (<b>narration</b>), un futur ou un passé proches."
+  ],
+  [
+   "Dans <i>Il sort à peine de l’hôpital.</i>, quelle est la valeur du présent <i>sort</i> ?",
+   "passé récent",
+   [
+    "passé récent",
+    "présent d’habitude",
+    "présent d’énonciation"
+   ],
+   "Le présent peut exprimer ce qui se passe <b>au moment où l’on parle</b>, une <b>vérité générale</b>, une <b>habitude</b>, un fait passé raconté de façon vivante (<b>narration</b>), un futur ou un passé proches."
+  ],
+  [
+   "Dans <i>Demain, tu ranges ta chambre.</i>, <i>ranges</i> exprime…",
+   "un ordre",
+   [
+    "un ordre",
+    "une habitude",
+    "une vérité générale"
+   ],
+   "Dans le discours, le futur (et parfois le présent) peut exprimer un <b>ordre</b> ou une <b>probabilité</b> ; le passé composé un <b>fait accompli</b> lié au présent."
+  ],
+  [
+   "Dans <i>Tu feras tes devoirs avant de sortir.</i>, <i>feras</i> exprime…",
+   "un ordre",
+   [
+    "un ordre",
+    "un fait passé",
+    "une hypothèse"
+   ],
+   "Dans le discours, le futur (et parfois le présent) peut exprimer un <b>ordre</b> ou une <b>probabilité</b> ; le passé composé un <b>fait accompli</b> lié au présent."
+  ],
+  [
+   "Dans <i>Il sera sans doute en retard.</i>, <i>sera</i> exprime…",
+   "une probabilité",
+   [
+    "une probabilité",
+    "un fait passé",
+    "un ordre"
+   ],
+   "Dans le discours, le futur (et parfois le présent) peut exprimer un <b>ordre</b> ou une <b>probabilité</b> ; le passé composé un <b>fait accompli</b> lié au présent."
+  ],
+  [
+   "Dans <i>J’ai fini mes devoirs : je peux jouer.</i>, <i>ai fini</i> exprime…",
+   "un fait accompli dont le résultat compte maintenant",
+   [
+    "un fait accompli dont le résultat compte maintenant",
+    "une habitude",
+    "un futur"
+   ],
+   "Dans le discours, le futur (et parfois le présent) peut exprimer un <b>ordre</b> ou une <b>probabilité</b> ; le passé composé un <b>fait accompli</b> lié au présent."
+  ],
+  [
+   "<i>Je vous écris pour vous remercier.</i> Quelle valeur temporelle ?",
    "présent d’énonciation",
    [
     "présent d’énonciation",
     "présent de vérité générale",
-    "présent d’habitude"
+    "présent d’habitude",
+    "passé récent"
    ],
-   "L’action se passe <b>au moment où l’on écrit</b>."
+   "On s’appuie sur les <b>indices</b> : <i>tous les ans</i> (habitude), <i>venir de</i> (passé récent), vérité valable toujours, moment présent."
   ],
   [
-   "<i>Il <u>aura</u> sans doute oublié.</i> Quelle est la valeur du futur antérieur ?",
-   "une supposition",
+   "<i>Les chats retombent sur leurs pattes.</i> Quelle valeur temporelle ?",
+   "présent de vérité générale",
    [
-    "une supposition",
-    "un ordre",
-    "une action future"
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude",
+    "passé récent"
    ],
-   "Le futur antérieur peut exprimer une <b>hypothèse</b> sur un fait passé."
+   "On s’appuie sur les <b>indices</b> : <i>tous les ans</i> (habitude), <i>venir de</i> (passé récent), vérité valable toujours, moment présent."
   ],
   [
-   "<i>Mais où <u>ai</u>-je <u>mis</u> mes clés ?</i> Quel temps est employé ?",
-   "passé composé",
+   "<i>Tous les ans, nous partons en juillet.</i> Quelle valeur temporelle ?",
+   "présent d’habitude",
    [
-    "passé composé",
-    "passé simple",
-    "plus-que-parfait"
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude",
+    "passé récent"
    ],
-   "<b><i>ai mis</i></b> : passé composé, le temps du passé dans le discours."
+   "On s’appuie sur les <b>indices</b> : <i>tous les ans</i> (habitude), <i>venir de</i> (passé récent), vérité valable toujours, moment présent."
   ],
   [
-   "Pourquoi le passé composé dans <i>« Je suis arrivé hier », dit-il.</i> ?",
-   "on est dans le discours d’un personnage",
+   "<i>Je viens de manger.</i> Quelle valeur temporelle ?",
+   "passé récent",
    [
-    "on est dans le discours d’un personnage",
-    "on décrit le décor",
-    "on raconte une légende"
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude",
+    "passé récent"
    ],
-   "Dans les <b>paroles d’un personnage</b>, on emploie le système du discours."
+   "On s’appuie sur les <b>indices</b> : <i>tous les ans</i> (habitude), <i>venir de</i> (passé récent), vérité valable toujours, moment présent."
   ]
  ],
  "ceint:conjugaison-4-bleue": [
@@ -68320,6 +68324,205 @@ Object.assign(window.CARTES_FC, {
  ],
  "ceint:grammaire-3-bleue": [
   [
+   "Dans <i>Ma tante, une grande voyageuse, a visité trente pays.</i>, le groupe apposé est…",
+   "une grande voyageuse",
+   [
+    "Ma tante",
+    "une grande voyageuse",
+    "trente pays"
+   ],
+   "Détaché par des virgules, il désigne <b>la même personne</b> que <i>ma tante</i>."
+  ],
+  [
+   "Dans <i>Inquiète, la mère attendait son fils.</i>, <i>Inquiète</i> est…",
+   "apposé à la mère",
+   [
+    "épithète de fils",
+    "apposé à la mère",
+    "attribut du sujet"
+   ],
+   "Adjectif <b>détaché</b> par une virgule, il se rapporte à <i>la mère</i> : apposition."
+  ],
+  [
+   "Dans <i>Le lion, roi des animaux, rugit.</i>, <i>roi des animaux</i> est…",
+   "apposé",
+   [
+    "sujet",
+    "apposé",
+    "complément du nom"
+   ],
+   "Entre virgules, il désigne la <b>même réalité</b> que <i>le lion</i>."
+  ],
+  [
+   "Dans <i>Arrivés au sommet, les randonneurs admirèrent la vue.</i>, le groupe apposé se rapporte à…",
+   "les randonneurs",
+   [
+    "le sommet",
+    "les randonneurs",
+    "la vue"
+   ],
+   "Le participe <b>apposé</b> s’accorde avec le nom qu’il qualifie : <i>arrivés</i> (masculin pluriel)."
+  ],
+  [
+   "<i>___ par la pluie, les spectatrices rentrèrent.</i>",
+   "Surprises",
+   [
+    "Surpris",
+    "Surprise",
+    "Surprises"
+   ],
+   "L’apposition s’accorde avec <b><i>les spectatrices</i></b> : féminin pluriel."
+  ],
+  [
+   "<i>___ de sa victoire, Sofia leva les bras.</i>",
+   "Fière",
+   [
+    "Fier",
+    "Fière",
+    "Fières"
+   ],
+   "L’adjectif apposé s’accorde avec <b><i>Sofia</i></b> : féminin singulier."
+  ],
+  [
+   "Dans <i>C’est ce livre que je préfère.</i>, quel groupe est mis en relief ?",
+   "ce livre",
+   [
+    "C’est",
+    "ce livre",
+    "je"
+   ],
+   "<b><i>C’est… que</i></b> encadre le groupe mis en valeur."
+  ],
+  [
+   "Dans <i>Mon frère, lui, n’a peur de rien.</i>, quel mot met <i>mon frère</i> en relief ?",
+   "lui",
+   [
+    "lui",
+    "n’",
+    "rien"
+   ],
+   "Le pronom <b><i>lui</i></b> reprend et souligne le sujet : c’est une mise en relief."
+  ],
+  [
+   "Dans <i>Cette chanson, je l’adore.</i>, le procédé de mise en relief est…",
+   "le détachement en tête de phrase",
+   [
+    "le détachement en tête de phrase",
+    "l’encadrement par c’est… qui",
+    "l’apposition d’un adjectif"
+   ],
+   "Le groupe est <b>détaché en tête</b> et repris par le pronom <i>l’</i>."
+  ],
+  [
+   "Dans <i>C’est Yanis qui a marqué.</i>, le procédé de mise en relief est…",
+   "l’encadrement par c’est… qui",
+   [
+    "le détachement en tête de phrase",
+    "l’encadrement par c’est… qui",
+    "l’apposition d’un adjectif"
+   ],
+   "<b><i>C’est… qui</i></b> encadre le sujet mis en valeur."
+  ],
+  [
+   "Mets en relief le sujet : <i>Nora a trouvé la solution.</i>",
+   "C’est Nora qui a trouvé la solution.",
+   [
+    "C’est Nora qui a trouvé la solution.",
+    "C’est Nora que a trouvé la solution.",
+    "Nora, c’est la solution qu’elle a trouvé."
+   ],
+   "Pour le sujet : <b><i>C’est… qui</i></b>."
+  ],
+  [
+   "Mets en relief le COD : <i>J’ai oublié mon cahier.</i>",
+   "C’est mon cahier que j’ai oublié.",
+   [
+    "C’est mon cahier qui j’ai oublié.",
+    "C’est mon cahier que j’ai oublié.",
+    "Mon cahier, c’est qui j’ai oublié."
+   ],
+   "Pour le COD : <b><i>C’est… que</i></b>."
+  ],
+  [
+   "Dans <i>Paris, je l’aime.</i>, la virgule…",
+   "détache le mot mis en relief",
+   [
+    "sépare deux propositions",
+    "détache le mot mis en relief",
+    "introduit un dialogue"
+   ],
+   "La virgule <b>détache</b> <i>Paris</i>, repris ensuite par <i>l’</i>."
+  ],
+  [
+   "Quelle phrase contient une apposition ?",
+   "Victor Hugo, poète engagé, s’exila à Guernesey.",
+   [
+    "Victor Hugo, poète engagé, s’exila à Guernesey.",
+    "Le poète engagé s’exila à Guernesey.",
+    "Victor Hugo s’exila, car il était engagé."
+   ],
+   "<i>poète engagé</i>, entre virgules, désigne <b>la même personne</b> que <i>Victor Hugo</i>."
+  ],
+  [
+   "Peut-on supprimer l’apposition dans <i>Lucie, ma voisine, joue du piano.</i> ?",
+   "oui",
+   [
+    "oui",
+    "non"
+   ],
+   "<i>Lucie joue du piano.</i> reste correct : l’apposition <b>se supprime</b>."
+  ],
+  [
+   "Dans <i>Mon grand-père, très fatigué, s’endormit.</i>, <i>très fatigué</i> est…",
+   "apposé",
+   [
+    "apposé",
+    "épithète",
+    "COD"
+   ],
+   "Détaché par des virgules, le groupe adjectival <b>se rapporte au nom</b> <i>mon grand-père</i> : apposition."
+  ],
+  [
+   "Dans <i>Moi, je préfère le thé.</i>, <i>Moi</i>…",
+   "met en relief le sujet je",
+   [
+    "est le sujet du verbe",
+    "met en relief le sujet je",
+    "est un COD"
+   ],
+   "Le pronom <b>tonique</b> <i>moi</i>, détaché, insiste sur le sujet <i>je</i>."
+  ],
+  [
+   "<i>___, les vieilles portes grinçaient.</i>",
+   "Rouillées",
+   [
+    "Rouillé",
+    "Rouillés",
+    "Rouillées"
+   ],
+   "L’apposition s’accorde avec <b><i>les vieilles portes</i></b> : féminin pluriel."
+  ],
+  [
+   "Dans <i>Son rêve : devenir pilote.</i>, les deux-points introduisent…",
+   "une explication du mot rêve",
+   [
+    "une énumération",
+    "une explication du mot rêve",
+    "des paroles"
+   ],
+   "Les deux-points annoncent ce qu’est le rêve : <i>devenir pilote</i> <b>précise</b> le nom."
+  ],
+  [
+   "Quelle phrase met le complément de lieu en relief ?",
+   "C’est à Lyon que je suis né.",
+   [
+    "C’est à Lyon que je suis né.",
+    "Je suis né à Lyon.",
+    "Lyon est ma ville natale."
+   ],
+   "<b><i>C’est… que</i></b> encadre le complément <i>à Lyon</i>."
+  ],
+  [
    "Dans <i>Dakar, capitale du Sénégal, borde l’océan.</i>, <i>capitale du Sénégal</i> est…",
    "apposé à <i>Dakar</i>",
    [
@@ -68518,205 +68721,6 @@ Object.assign(window.CARTES_FC, {
     "Il pleuvait hier."
    ],
    "<b><i>c’est… qui / que</i></b> encadre le groupe mis en valeur."
-  ],
-  [
-   "Dans <i>Ma tante, une grande voyageuse, a visité trente pays.</i>, le groupe apposé est…",
-   "une grande voyageuse",
-   [
-    "Ma tante",
-    "une grande voyageuse",
-    "trente pays"
-   ],
-   "Détaché par des virgules, il désigne <b>la même personne</b> que <i>ma tante</i>."
-  ],
-  [
-   "Dans <i>Inquiète, la mère attendait son fils.</i>, <i>Inquiète</i> est…",
-   "apposé à la mère",
-   [
-    "épithète de fils",
-    "apposé à la mère",
-    "attribut du sujet"
-   ],
-   "Adjectif <b>détaché</b> par une virgule, il se rapporte à <i>la mère</i> : apposition."
-  ],
-  [
-   "Dans <i>Le lion, roi des animaux, rugit.</i>, <i>roi des animaux</i> est…",
-   "apposé",
-   [
-    "sujet",
-    "apposé",
-    "complément du nom"
-   ],
-   "Entre virgules, il désigne la <b>même réalité</b> que <i>le lion</i>."
-  ],
-  [
-   "Dans <i>Arrivés au sommet, les randonneurs admirèrent la vue.</i>, le groupe apposé se rapporte à…",
-   "les randonneurs",
-   [
-    "le sommet",
-    "les randonneurs",
-    "la vue"
-   ],
-   "Le participe <b>apposé</b> s’accorde avec le nom qu’il qualifie : <i>arrivés</i> (masculin pluriel)."
-  ],
-  [
-   "<i>___ par la pluie, les spectatrices rentrèrent.</i>",
-   "Surprises",
-   [
-    "Surpris",
-    "Surprise",
-    "Surprises"
-   ],
-   "L’apposition s’accorde avec <b><i>les spectatrices</i></b> : féminin pluriel."
-  ],
-  [
-   "<i>___ de sa victoire, Sofia leva les bras.</i>",
-   "Fière",
-   [
-    "Fier",
-    "Fière",
-    "Fières"
-   ],
-   "L’adjectif apposé s’accorde avec <b><i>Sofia</i></b> : féminin singulier."
-  ],
-  [
-   "Dans <i>C’est ce livre que je préfère.</i>, quel groupe est mis en relief ?",
-   "ce livre",
-   [
-    "C’est",
-    "ce livre",
-    "je"
-   ],
-   "<b><i>C’est… que</i></b> encadre le groupe mis en valeur."
-  ],
-  [
-   "Dans <i>Mon frère, lui, n’a peur de rien.</i>, quel mot met <i>mon frère</i> en relief ?",
-   "lui",
-   [
-    "lui",
-    "n’",
-    "rien"
-   ],
-   "Le pronom <b><i>lui</i></b> reprend et souligne le sujet : c’est une mise en relief."
-  ],
-  [
-   "Dans <i>Cette chanson, je l’adore.</i>, le procédé de mise en relief est…",
-   "le détachement en tête de phrase",
-   [
-    "le détachement en tête de phrase",
-    "l’encadrement par c’est… qui",
-    "l’apposition d’un adjectif"
-   ],
-   "Le groupe est <b>détaché en tête</b> et repris par le pronom <i>l’</i>."
-  ],
-  [
-   "Dans <i>C’est Yanis qui a marqué.</i>, le procédé de mise en relief est…",
-   "l’encadrement par c’est… qui",
-   [
-    "le détachement en tête de phrase",
-    "l’encadrement par c’est… qui",
-    "l’apposition d’un adjectif"
-   ],
-   "<b><i>C’est… qui</i></b> encadre le sujet mis en valeur."
-  ],
-  [
-   "Mets en relief le sujet : <i>Nora a trouvé la solution.</i>",
-   "C’est Nora qui a trouvé la solution.",
-   [
-    "C’est Nora qui a trouvé la solution.",
-    "C’est Nora que a trouvé la solution.",
-    "Nora, c’est la solution qu’elle a trouvé."
-   ],
-   "Pour le sujet : <b><i>C’est… qui</i></b>."
-  ],
-  [
-   "Mets en relief le COD : <i>J’ai oublié mon cahier.</i>",
-   "C’est mon cahier que j’ai oublié.",
-   [
-    "C’est mon cahier qui j’ai oublié.",
-    "C’est mon cahier que j’ai oublié.",
-    "Mon cahier, c’est qui j’ai oublié."
-   ],
-   "Pour le COD : <b><i>C’est… que</i></b>."
-  ],
-  [
-   "Dans <i>Paris, je l’aime.</i>, la virgule…",
-   "détache le mot mis en relief",
-   [
-    "sépare deux propositions",
-    "détache le mot mis en relief",
-    "introduit un dialogue"
-   ],
-   "La virgule <b>détache</b> <i>Paris</i>, repris ensuite par <i>l’</i>."
-  ],
-  [
-   "Quelle phrase contient une apposition ?",
-   "Victor Hugo, poète engagé, s’exila à Guernesey.",
-   [
-    "Victor Hugo, poète engagé, s’exila à Guernesey.",
-    "Le poète engagé s’exila à Guernesey.",
-    "Victor Hugo s’exila, car il était engagé."
-   ],
-   "<i>poète engagé</i>, entre virgules, désigne <b>la même personne</b> que <i>Victor Hugo</i>."
-  ],
-  [
-   "Peut-on supprimer l’apposition dans <i>Lucie, ma voisine, joue du piano.</i> ?",
-   "oui",
-   [
-    "oui",
-    "non"
-   ],
-   "<i>Lucie joue du piano.</i> reste correct : l’apposition <b>se supprime</b>."
-  ],
-  [
-   "Dans <i>Mon grand-père, très fatigué, s’endormit.</i>, <i>très fatigué</i> est…",
-   "apposé",
-   [
-    "apposé",
-    "épithète",
-    "COD"
-   ],
-   "Détaché par des virgules, le groupe adjectival <b>se rapporte au nom</b> <i>mon grand-père</i> : apposition."
-  ],
-  [
-   "Dans <i>Moi, je préfère le thé.</i>, <i>Moi</i>…",
-   "met en relief le sujet je",
-   [
-    "est le sujet du verbe",
-    "met en relief le sujet je",
-    "est un COD"
-   ],
-   "Le pronom <b>tonique</b> <i>moi</i>, détaché, insiste sur le sujet <i>je</i>."
-  ],
-  [
-   "<i>___, les vieilles portes grinçaient.</i>",
-   "Rouillées",
-   [
-    "Rouillé",
-    "Rouillés",
-    "Rouillées"
-   ],
-   "L’apposition s’accorde avec <b><i>les vieilles portes</i></b> : féminin pluriel."
-  ],
-  [
-   "Dans <i>Son rêve : devenir pilote.</i>, les deux-points introduisent…",
-   "une explication du mot rêve",
-   [
-    "une énumération",
-    "une explication du mot rêve",
-    "des paroles"
-   ],
-   "Les deux-points annoncent ce qu’est le rêve : <i>devenir pilote</i> <b>précise</b> le nom."
-  ],
-  [
-   "Quelle phrase met le complément de lieu en relief ?",
-   "C’est à Lyon que je suis né.",
-   [
-    "C’est à Lyon que je suis né.",
-    "Je suis né à Lyon.",
-    "Lyon est ma ville natale."
-   ],
-   "<b><i>C’est… que</i></b> encadre le complément <i>à Lyon</i>."
   ]
  ],
  "ceint:grammaire-3-jaune": [
@@ -71428,206 +71432,6 @@ Object.assign(window.CARTES_FC, {
  ],
  "ceint:grammaire-5-marron": [
   [
-   "Dans <i>Je la vois chaque jour.</i>, quelle est la fonction de <i>la</i> ?",
-   "COD",
-   [
-    "sujet",
-    "COD",
-    "COI"
-   ],
-   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
-  ],
-  [
-   "Dans <i>Il lui parle doucement.</i>, quelle est la fonction de <i>lui</i> ?",
-   "COI",
-   [
-    "sujet",
-    "COD",
-    "COI"
-   ],
-   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
-  ],
-  [
-   "Dans <i>Nous les cherchons.</i>, quelle est la fonction de <i>les</i> ?",
-   "COD",
-   [
-    "sujet",
-    "COD",
-    "COI"
-   ],
-   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
-  ],
-  [
-   "Dans <i>Elle leur écrit souvent.</i>, quelle est la fonction de <i>leur</i> ?",
-   "COI",
-   [
-    "sujet",
-    "COD",
-    "COI"
-   ],
-   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
-  ],
-  [
-   "Dans <i>Tu me regardes.</i>, quelle est la fonction de <i>me</i> ?",
-   "COD",
-   [
-    "sujet",
-    "COD",
-    "COI"
-   ],
-   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
-  ],
-  [
-   "Dans <i>Il nous répond.</i>, quelle est la fonction de <i>nous</i> ?",
-   "COI",
-   [
-    "sujet",
-    "COD",
-    "COI"
-   ],
-   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
-  ],
-  [
-   "Dans <i>Ils chantent fort.</i>, quelle est la fonction de <i>Ils</i> ?",
-   "sujet",
-   [
-    "sujet",
-    "COD",
-    "COI"
-   ],
-   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
-  ],
-  [
-   "Dans <i>Je te téléphone ce soir.</i>, quelle est la fonction de <i>te</i> ?",
-   "COI",
-   [
-    "sujet",
-    "COD",
-    "COI"
-   ],
-   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
-  ],
-  [
-   "Dans <i>Mon frère le connait.</i>, quelle est la fonction de <i>le</i> ?",
-   "COD",
-   [
-    "sujet",
-    "COD",
-    "COI"
-   ],
-   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
-  ],
-  [
-   "Dans <i>Vous partez tôt.</i>, quelle est la fonction de <i>Vous</i> ?",
-   "sujet",
-   [
-    "sujet",
-    "COD",
-    "COI"
-   ],
-   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
-  ],
-  [
-   "Dans <i>Je vous remercie.</i>, quelle est la fonction de <i>vous</i> ?",
-   "COD",
-   [
-    "sujet",
-    "COD",
-    "COI"
-   ],
-   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
-  ],
-  [
-   "Dans <i>Elle lui offre un cadeau.</i>, quelle est la fonction de <i>lui</i> ?",
-   "COI",
-   [
-    "sujet",
-    "COD",
-    "COI"
-   ],
-   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
-  ],
-  [
-   "<i>Je parle à Sami. → Je ___ parle.</i>",
-   "lui",
-   [
-    "le",
-    "lui",
-    "leur"
-   ],
-   "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
-  ],
-  [
-   "<i>Je vois mes cousins. → Je ___ vois.</i>",
-   "les",
-   [
-    "les",
-    "leur",
-    "lui"
-   ],
-   "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
-  ],
-  [
-   "<i>Elle aide sa mère. → Elle ___ aide.</i>",
-   "l’",
-   [
-    "l’",
-    "lui",
-    "leur"
-   ],
-   "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
-  ],
-  [
-   "<i>Il obéit à ses parents. → Il ___ obéit.</i>",
-   "leur",
-   [
-    "les",
-    "leur",
-    "lui"
-   ],
-   "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
-  ],
-  [
-   "<i>Nous attendons le bus. → Nous ___ attendons.</i>",
-   "l’",
-   [
-    "l’",
-    "lui",
-    "leur"
-   ],
-   "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
-  ],
-  [
-   "<i>Tu ressembles à ton père. → Tu ___ ressembles.</i>",
-   "lui",
-   [
-    "le",
-    "lui",
-    "leur"
-   ],
-   "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
-  ],
-  [
-   "<i>Ils invitent leurs amis. → Ils ___ invitent.</i>",
-   "les",
-   [
-    "les",
-    "leur",
-    "lui"
-   ],
-   "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
-  ],
-  [
-   "<i>Je souris à mes voisines. → Je ___ souris.</i>",
-   "leur",
-   [
-    "les",
-    "leur",
-    "leurs"
-   ],
-   "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
-  ],
-  [
    "Dans <i>Nous les attendons.</i>, quelle est la fonction de <i>les</i> ?",
    "COD",
    [
@@ -71826,6 +71630,206 @@ Object.assign(window.CARTES_FC, {
     "un nom"
    ],
    "<i>se lever</i> est un verbe pronominal : <b><i>toi</i></b> renvoie au même que le sujet."
+  ],
+  [
+   "Dans <i>Je la vois chaque jour.</i>, quelle est la fonction de <i>la</i> ?",
+   "COD",
+   [
+    "sujet",
+    "COD",
+    "COI"
+   ],
+   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
+  ],
+  [
+   "Dans <i>Il lui parle doucement.</i>, quelle est la fonction de <i>lui</i> ?",
+   "COI",
+   [
+    "sujet",
+    "COD",
+    "COI"
+   ],
+   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
+  ],
+  [
+   "Dans <i>Nous les cherchons.</i>, quelle est la fonction de <i>les</i> ?",
+   "COD",
+   [
+    "sujet",
+    "COD",
+    "COI"
+   ],
+   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
+  ],
+  [
+   "Dans <i>Elle leur écrit souvent.</i>, quelle est la fonction de <i>leur</i> ?",
+   "COI",
+   [
+    "sujet",
+    "COD",
+    "COI"
+   ],
+   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
+  ],
+  [
+   "Dans <i>Tu me regardes.</i>, quelle est la fonction de <i>me</i> ?",
+   "COD",
+   [
+    "sujet",
+    "COD",
+    "COI"
+   ],
+   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
+  ],
+  [
+   "Dans <i>Il nous répond.</i>, quelle est la fonction de <i>nous</i> ?",
+   "COI",
+   [
+    "sujet",
+    "COD",
+    "COI"
+   ],
+   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
+  ],
+  [
+   "Dans <i>Ils chantent fort.</i>, quelle est la fonction de <i>Ils</i> ?",
+   "sujet",
+   [
+    "sujet",
+    "COD",
+    "COI"
+   ],
+   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
+  ],
+  [
+   "Dans <i>Je te téléphone ce soir.</i>, quelle est la fonction de <i>te</i> ?",
+   "COI",
+   [
+    "sujet",
+    "COD",
+    "COI"
+   ],
+   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
+  ],
+  [
+   "Dans <i>Mon frère le connait.</i>, quelle est la fonction de <i>le</i> ?",
+   "COD",
+   [
+    "sujet",
+    "COD",
+    "COI"
+   ],
+   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
+  ],
+  [
+   "Dans <i>Vous partez tôt.</i>, quelle est la fonction de <i>Vous</i> ?",
+   "sujet",
+   [
+    "sujet",
+    "COD",
+    "COI"
+   ],
+   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
+  ],
+  [
+   "Dans <i>Je vous remercie.</i>, quelle est la fonction de <i>vous</i> ?",
+   "COD",
+   [
+    "sujet",
+    "COD",
+    "COI"
+   ],
+   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
+  ],
+  [
+   "Dans <i>Elle lui offre un cadeau.</i>, quelle est la fonction de <i>lui</i> ?",
+   "COI",
+   [
+    "sujet",
+    "COD",
+    "COI"
+   ],
+   "On remplace le pronom par un groupe : <i>voir quelqu’un</i> (COD), <i>parler <b>à</b> quelqu’un</i> (COI). <i>le, la, les</i> sont COD ; <i>lui, leur</i> sont COI."
+  ],
+  [
+   "<i>Je parle à Sami. → Je ___ parle.</i>",
+   "lui",
+   [
+    "le",
+    "lui",
+    "leur"
+   ],
+   "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
+  ],
+  [
+   "<i>Je vois mes cousins. → Je ___ vois.</i>",
+   "les",
+   [
+    "les",
+    "leur",
+    "lui"
+   ],
+   "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
+  ],
+  [
+   "<i>Elle aide sa mère. → Elle ___ aide.</i>",
+   "l’",
+   [
+    "l’",
+    "lui",
+    "leur"
+   ],
+   "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
+  ],
+  [
+   "<i>Il obéit à ses parents. → Il ___ obéit.</i>",
+   "leur",
+   [
+    "les",
+    "leur",
+    "lui"
+   ],
+   "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
+  ],
+  [
+   "<i>Nous attendons le bus. → Nous ___ attendons.</i>",
+   "l’",
+   [
+    "l’",
+    "lui",
+    "leur"
+   ],
+   "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
+  ],
+  [
+   "<i>Tu ressembles à ton père. → Tu ___ ressembles.</i>",
+   "lui",
+   [
+    "le",
+    "lui",
+    "leur"
+   ],
+   "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
+  ],
+  [
+   "<i>Ils invitent leurs amis. → Ils ___ invitent.</i>",
+   "les",
+   [
+    "les",
+    "leur",
+    "lui"
+   ],
+   "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
+  ],
+  [
+   "<i>Je souris à mes voisines. → Je ___ souris.</i>",
+   "leur",
+   [
+    "les",
+    "leur",
+    "leurs"
+   ],
+   "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
   ]
  ],
  "ceint:grammaire-5-verte": [
@@ -81944,206 +81948,6 @@ Object.assign(window.CARTES_FC, {
  ],
  "ceint:vocabulaire-4-blanche": [
   [
-   "Quel mot contient le radical grec <i>bio</i> (« la vie ») ?",
-   "biologie",
-   [
-    "bibliothèque",
-    "bicyclette",
-    "biologie"
-   ],
-   "Le radical grec <i>bio</i> signifie <b>la vie</b>."
-  ],
-  [
-   "Quel mot contient le radical grec <i>géo</i> (« la terre ») ?",
-   "géographie",
-   [
-    "géant",
-    "génie",
-    "géographie"
-   ],
-   "Le radical grec <i>géo</i> signifie <b>la terre</b>."
-  ],
-  [
-   "Quel mot contient le radical grec <i>thermo</i> (« la chaleur ») ?",
-   "thermomètre",
-   [
-    "terminal",
-    "thermomètre",
-    "théâtre"
-   ],
-   "Le radical grec <i>thermo</i> signifie <b>la chaleur</b>."
-  ],
-  [
-   "Quel mot contient le radical grec <i>chrono</i> (« le temps ») ?",
-   "chronomètre",
-   [
-    "chorale",
-    "chrome",
-    "chronomètre"
-   ],
-   "Le radical grec <i>chrono</i> signifie <b>le temps</b>."
-  ],
-  [
-   "Quel mot contient le radical grec <i>hydro</i> (« l’eau ») ?",
-   "hydravion",
-   [
-    "hydravion",
-    "hymne",
-    "hyène"
-   ],
-   "Le radical grec <i>hydro</i> signifie <b>l’eau</b>."
-  ],
-  [
-   "Quel mot contient le radical grec <i>micro</i> (« petit ») ?",
-   "microbe",
-   [
-    "microbe",
-    "midi",
-    "miroir"
-   ],
-   "Le radical grec <i>micro</i> signifie <b>petit</b>."
-  ],
-  [
-   "Quel mot contient le radical grec <i>phobie</i> (« la peur ») ?",
-   "claustrophobie",
-   [
-    "claustrophobie",
-    "philosophie",
-    "photographie"
-   ],
-   "Le radical grec <i>phobie</i> signifie <b>la peur</b>."
-  ],
-  [
-   "Quel mot contient le radical grec <i>graphie</i> (« l’écriture ») ?",
-   "calligraphie",
-   [
-    "orchestre",
-    "orthodontiste",
-    "calligraphie"
-   ],
-   "Le radical grec <i>graphie</i> signifie <b>l’écriture</b>."
-  ],
-  [
-   "D’après ses radicaux grecs, <i>polyglotte</i> signifie…",
-   "qui parle plusieurs langues",
-   [
-    "qui parle plusieurs langues",
-    "qui a plusieurs maisons",
-    "qui mange beaucoup"
-   ],
-   "On découpe le mot en <b>radicaux grecs</b> : <i>poly</i> (plusieurs), <i>glotte</i> (langue), <i>dêmos</i> (peuple), <i>kratos</i> (pouvoir), <i>anthropos</i> (homme), <i>logos</i> (étude), <i>têle</i> (loin), <i>phônê</i> (voix), <i>philo</i> (aimer), <i>autos</i> (soi), <i>bios</i> (vie), <i>graphein</i> (écrire)."
-  ],
-  [
-   "D’après ses radicaux grecs, <i>démocratie</i> signifie…",
-   "le pouvoir du peuple",
-   [
-    "le pouvoir du peuple",
-    "le pouvoir d’un roi",
-    "la science du peuple"
-   ],
-   "On découpe le mot en <b>radicaux grecs</b> : <i>poly</i> (plusieurs), <i>glotte</i> (langue), <i>dêmos</i> (peuple), <i>kratos</i> (pouvoir), <i>anthropos</i> (homme), <i>logos</i> (étude), <i>têle</i> (loin), <i>phônê</i> (voix), <i>philo</i> (aimer), <i>autos</i> (soi), <i>bios</i> (vie), <i>graphein</i> (écrire)."
-  ],
-  [
-   "D’après ses radicaux grecs, <i>anthropologie</i> signifie…",
-   "l’étude de l’être humain",
-   [
-    "l’étude de l’être humain",
-    "l’étude des animaux",
-    "l’étude des plantes"
-   ],
-   "On découpe le mot en <b>radicaux grecs</b> : <i>poly</i> (plusieurs), <i>glotte</i> (langue), <i>dêmos</i> (peuple), <i>kratos</i> (pouvoir), <i>anthropos</i> (homme), <i>logos</i> (étude), <i>têle</i> (loin), <i>phônê</i> (voix), <i>philo</i> (aimer), <i>autos</i> (soi), <i>bios</i> (vie), <i>graphein</i> (écrire)."
-  ],
-  [
-   "D’après ses radicaux grecs, <i>téléphone</i> signifie…",
-   "la voix de loin",
-   [
-    "la voix de loin",
-    "la lumière de loin",
-    "l’écriture de loin"
-   ],
-   "On découpe le mot en <b>radicaux grecs</b> : <i>poly</i> (plusieurs), <i>glotte</i> (langue), <i>dêmos</i> (peuple), <i>kratos</i> (pouvoir), <i>anthropos</i> (homme), <i>logos</i> (étude), <i>têle</i> (loin), <i>phônê</i> (voix), <i>philo</i> (aimer), <i>autos</i> (soi), <i>bios</i> (vie), <i>graphein</i> (écrire)."
-  ],
-  [
-   "D’après ses radicaux grecs, <i>philanthrope</i> signifie…",
-   "qui aime les êtres humains",
-   [
-    "qui aime les êtres humains",
-    "qui aime les chevaux",
-    "qui déteste les gens"
-   ],
-   "On découpe le mot en <b>radicaux grecs</b> : <i>poly</i> (plusieurs), <i>glotte</i> (langue), <i>dêmos</i> (peuple), <i>kratos</i> (pouvoir), <i>anthropos</i> (homme), <i>logos</i> (étude), <i>têle</i> (loin), <i>phônê</i> (voix), <i>philo</i> (aimer), <i>autos</i> (soi), <i>bios</i> (vie), <i>graphein</i> (écrire)."
-  ],
-  [
-   "D’après ses radicaux grecs, <i>autobiographie</i> signifie…",
-   "l’écriture de sa propre vie",
-   [
-    "l’écriture de sa propre vie",
-    "la vie d’une voiture",
-    "l’écriture d’un autre"
-   ],
-   "On découpe le mot en <b>radicaux grecs</b> : <i>poly</i> (plusieurs), <i>glotte</i> (langue), <i>dêmos</i> (peuple), <i>kratos</i> (pouvoir), <i>anthropos</i> (homme), <i>logos</i> (étude), <i>têle</i> (loin), <i>phônê</i> (voix), <i>philo</i> (aimer), <i>autos</i> (soi), <i>bios</i> (vie), <i>graphein</i> (écrire)."
-  ],
-  [
-   "Que signifie le radical grec <i>hippo</i> ?",
-   "le cheval",
-   [
-    "le cheval",
-    "le fleuve",
-    "la vitesse"
-   ],
-   "Exemples : <i>hippopotame, pyromane, orthographe, pédiatre, céphalée, dermatologue</i>."
-  ],
-  [
-   "Que signifie le radical grec <i>pyro</i> ?",
-   "le feu",
-   [
-    "le feu",
-    "la pierre",
-    "l’air"
-   ],
-   "Exemples : <i>hippopotame, pyromane, orthographe, pédiatre, céphalée, dermatologue</i>."
-  ],
-  [
-   "Que signifie le radical grec <i>ortho</i> ?",
-   "droit, correct",
-   [
-    "droit, correct",
-    "rond",
-    "tordu"
-   ],
-   "Exemples : <i>hippopotame, pyromane, orthographe, pédiatre, céphalée, dermatologue</i>."
-  ],
-  [
-   "Que signifie le radical grec <i>pédo</i> ?",
-   "l’enfant",
-   [
-    "l’enfant",
-    "le pied",
-    "le père"
-   ],
-   "Exemples : <i>hippopotame, pyromane, orthographe, pédiatre, céphalée, dermatologue</i>."
-  ],
-  [
-   "Que signifie le radical grec <i>céphale</i> ?",
-   "la tête",
-   [
-    "la tête",
-    "le cœur",
-    "la main"
-   ],
-   "Exemples : <i>hippopotame, pyromane, orthographe, pédiatre, céphalée, dermatologue</i>."
-  ],
-  [
-   "Que signifie le radical grec <i>derme</i> ?",
-   "la peau",
-   [
-    "la peau",
-    "l’os",
-    "le sang"
-   ],
-   "Exemples : <i>hippopotame, pyromane, orthographe, pédiatre, céphalée, dermatologue</i>."
-  ],
-  [
    "Le radical grec <i>chrono-</i> veut dire…",
    "temps",
    [
@@ -82342,6 +82146,206 @@ Object.assign(window.CARTES_FC, {
     "habiter"
    ],
    "<b><i>hydr(o)-</i></b> : eau."
+  ],
+  [
+   "Quel mot contient le radical grec <i>bio</i> (« la vie ») ?",
+   "biologie",
+   [
+    "bibliothèque",
+    "bicyclette",
+    "biologie"
+   ],
+   "Le radical grec <i>bio</i> signifie <b>la vie</b>."
+  ],
+  [
+   "Quel mot contient le radical grec <i>géo</i> (« la terre ») ?",
+   "géographie",
+   [
+    "géant",
+    "génie",
+    "géographie"
+   ],
+   "Le radical grec <i>géo</i> signifie <b>la terre</b>."
+  ],
+  [
+   "Quel mot contient le radical grec <i>thermo</i> (« la chaleur ») ?",
+   "thermomètre",
+   [
+    "terminal",
+    "thermomètre",
+    "théâtre"
+   ],
+   "Le radical grec <i>thermo</i> signifie <b>la chaleur</b>."
+  ],
+  [
+   "Quel mot contient le radical grec <i>chrono</i> (« le temps ») ?",
+   "chronomètre",
+   [
+    "chorale",
+    "chrome",
+    "chronomètre"
+   ],
+   "Le radical grec <i>chrono</i> signifie <b>le temps</b>."
+  ],
+  [
+   "Quel mot contient le radical grec <i>hydro</i> (« l’eau ») ?",
+   "hydravion",
+   [
+    "hydravion",
+    "hymne",
+    "hyène"
+   ],
+   "Le radical grec <i>hydro</i> signifie <b>l’eau</b>."
+  ],
+  [
+   "Quel mot contient le radical grec <i>micro</i> (« petit ») ?",
+   "microbe",
+   [
+    "microbe",
+    "midi",
+    "miroir"
+   ],
+   "Le radical grec <i>micro</i> signifie <b>petit</b>."
+  ],
+  [
+   "Quel mot contient le radical grec <i>phobie</i> (« la peur ») ?",
+   "claustrophobie",
+   [
+    "claustrophobie",
+    "philosophie",
+    "photographie"
+   ],
+   "Le radical grec <i>phobie</i> signifie <b>la peur</b>."
+  ],
+  [
+   "Quel mot contient le radical grec <i>graphie</i> (« l’écriture ») ?",
+   "calligraphie",
+   [
+    "orchestre",
+    "orthodontiste",
+    "calligraphie"
+   ],
+   "Le radical grec <i>graphie</i> signifie <b>l’écriture</b>."
+  ],
+  [
+   "D’après ses radicaux grecs, <i>polyglotte</i> signifie…",
+   "qui parle plusieurs langues",
+   [
+    "qui parle plusieurs langues",
+    "qui a plusieurs maisons",
+    "qui mange beaucoup"
+   ],
+   "On découpe le mot en <b>radicaux grecs</b> : <i>poly</i> (plusieurs), <i>glotte</i> (langue), <i>dêmos</i> (peuple), <i>kratos</i> (pouvoir), <i>anthropos</i> (homme), <i>logos</i> (étude), <i>têle</i> (loin), <i>phônê</i> (voix), <i>philo</i> (aimer), <i>autos</i> (soi), <i>bios</i> (vie), <i>graphein</i> (écrire)."
+  ],
+  [
+   "D’après ses radicaux grecs, <i>démocratie</i> signifie…",
+   "le pouvoir du peuple",
+   [
+    "le pouvoir du peuple",
+    "le pouvoir d’un roi",
+    "la science du peuple"
+   ],
+   "On découpe le mot en <b>radicaux grecs</b> : <i>poly</i> (plusieurs), <i>glotte</i> (langue), <i>dêmos</i> (peuple), <i>kratos</i> (pouvoir), <i>anthropos</i> (homme), <i>logos</i> (étude), <i>têle</i> (loin), <i>phônê</i> (voix), <i>philo</i> (aimer), <i>autos</i> (soi), <i>bios</i> (vie), <i>graphein</i> (écrire)."
+  ],
+  [
+   "D’après ses radicaux grecs, <i>anthropologie</i> signifie…",
+   "l’étude de l’être humain",
+   [
+    "l’étude de l’être humain",
+    "l’étude des animaux",
+    "l’étude des plantes"
+   ],
+   "On découpe le mot en <b>radicaux grecs</b> : <i>poly</i> (plusieurs), <i>glotte</i> (langue), <i>dêmos</i> (peuple), <i>kratos</i> (pouvoir), <i>anthropos</i> (homme), <i>logos</i> (étude), <i>têle</i> (loin), <i>phônê</i> (voix), <i>philo</i> (aimer), <i>autos</i> (soi), <i>bios</i> (vie), <i>graphein</i> (écrire)."
+  ],
+  [
+   "D’après ses radicaux grecs, <i>téléphone</i> signifie…",
+   "la voix de loin",
+   [
+    "la voix de loin",
+    "la lumière de loin",
+    "l’écriture de loin"
+   ],
+   "On découpe le mot en <b>radicaux grecs</b> : <i>poly</i> (plusieurs), <i>glotte</i> (langue), <i>dêmos</i> (peuple), <i>kratos</i> (pouvoir), <i>anthropos</i> (homme), <i>logos</i> (étude), <i>têle</i> (loin), <i>phônê</i> (voix), <i>philo</i> (aimer), <i>autos</i> (soi), <i>bios</i> (vie), <i>graphein</i> (écrire)."
+  ],
+  [
+   "D’après ses radicaux grecs, <i>philanthrope</i> signifie…",
+   "qui aime les êtres humains",
+   [
+    "qui aime les êtres humains",
+    "qui aime les chevaux",
+    "qui déteste les gens"
+   ],
+   "On découpe le mot en <b>radicaux grecs</b> : <i>poly</i> (plusieurs), <i>glotte</i> (langue), <i>dêmos</i> (peuple), <i>kratos</i> (pouvoir), <i>anthropos</i> (homme), <i>logos</i> (étude), <i>têle</i> (loin), <i>phônê</i> (voix), <i>philo</i> (aimer), <i>autos</i> (soi), <i>bios</i> (vie), <i>graphein</i> (écrire)."
+  ],
+  [
+   "D’après ses radicaux grecs, <i>autobiographie</i> signifie…",
+   "l’écriture de sa propre vie",
+   [
+    "l’écriture de sa propre vie",
+    "la vie d’une voiture",
+    "l’écriture d’un autre"
+   ],
+   "On découpe le mot en <b>radicaux grecs</b> : <i>poly</i> (plusieurs), <i>glotte</i> (langue), <i>dêmos</i> (peuple), <i>kratos</i> (pouvoir), <i>anthropos</i> (homme), <i>logos</i> (étude), <i>têle</i> (loin), <i>phônê</i> (voix), <i>philo</i> (aimer), <i>autos</i> (soi), <i>bios</i> (vie), <i>graphein</i> (écrire)."
+  ],
+  [
+   "Que signifie le radical grec <i>hippo</i> ?",
+   "le cheval",
+   [
+    "le cheval",
+    "le fleuve",
+    "la vitesse"
+   ],
+   "Exemples : <i>hippopotame, pyromane, orthographe, pédiatre, céphalée, dermatologue</i>."
+  ],
+  [
+   "Que signifie le radical grec <i>pyro</i> ?",
+   "le feu",
+   [
+    "le feu",
+    "la pierre",
+    "l’air"
+   ],
+   "Exemples : <i>hippopotame, pyromane, orthographe, pédiatre, céphalée, dermatologue</i>."
+  ],
+  [
+   "Que signifie le radical grec <i>ortho</i> ?",
+   "droit, correct",
+   [
+    "droit, correct",
+    "rond",
+    "tordu"
+   ],
+   "Exemples : <i>hippopotame, pyromane, orthographe, pédiatre, céphalée, dermatologue</i>."
+  ],
+  [
+   "Que signifie le radical grec <i>pédo</i> ?",
+   "l’enfant",
+   [
+    "l’enfant",
+    "le pied",
+    "le père"
+   ],
+   "Exemples : <i>hippopotame, pyromane, orthographe, pédiatre, céphalée, dermatologue</i>."
+  ],
+  [
+   "Que signifie le radical grec <i>céphale</i> ?",
+   "la tête",
+   [
+    "la tête",
+    "le cœur",
+    "la main"
+   ],
+   "Exemples : <i>hippopotame, pyromane, orthographe, pédiatre, céphalée, dermatologue</i>."
+  ],
+  [
+   "Que signifie le radical grec <i>derme</i> ?",
+   "la peau",
+   [
+    "la peau",
+    "l’os",
+    "le sang"
+   ],
+   "Exemples : <i>hippopotame, pyromane, orthographe, pédiatre, céphalée, dermatologue</i>."
   ]
  ],
  "ceint:vocabulaire-4-bleue": [
@@ -82548,186 +82552,6 @@ Object.assign(window.CARTES_FC, {
  ],
  "ceint:vocabulaire-4-jaune": [
   [
-   "Du latin <i>fragilis</i> viennent la forme populaire <i>frêle</i> et la forme savante…",
-   "fragile",
-   [
-    "fragile",
-    "fraise"
-   ],
-   "Formation <b>savante</b> : mot repris du latin par les savants, proche du mot latin (<i>fragile</i>) ; formation <b>populaire</b> : mot transformé par l’usage oral (<i>frêle</i>)."
-  ],
-  [
-   "Du latin <i>auscultare</i> viennent la forme populaire <i>écouter</i> et la forme savante…",
-   "ausculter",
-   [
-    "ausculter",
-    "écureuil"
-   ],
-   "Formation <b>savante</b> : mot repris du latin par les savants, proche du mot latin (<i>ausculter</i>) ; formation <b>populaire</b> : mot transformé par l’usage oral (<i>écouter</i>)."
-  ],
-  [
-   "Du latin <i>potionem</i> viennent la forme populaire <i>poison</i> et la forme savante…",
-   "potion",
-   [
-    "poisson",
-    "potion"
-   ],
-   "Formation <b>savante</b> : mot repris du latin par les savants, proche du mot latin (<i>potion</i>) ; formation <b>populaire</b> : mot transformé par l’usage oral (<i>poison</i>)."
-  ],
-  [
-   "Du latin <i>hospitalem</i> viennent la forme populaire <i>hôtel</i> et la forme savante…",
-   "hôpital",
-   [
-    "hotte",
-    "hôpital"
-   ],
-   "Formation <b>savante</b> : mot repris du latin par les savants, proche du mot latin (<i>hôpital</i>) ; formation <b>populaire</b> : mot transformé par l’usage oral (<i>hôtel</i>)."
-  ],
-  [
-   "Du latin <i>directum</i> viennent la forme populaire <i>droit</i> et la forme savante…",
-   "direct",
-   [
-    "direct",
-    "doigt"
-   ],
-   "Formation <b>savante</b> : mot repris du latin par les savants, proche du mot latin (<i>direct</i>) ; formation <b>populaire</b> : mot transformé par l’usage oral (<i>droit</i>)."
-  ],
-  [
-   "Du latin <i>fabricam</i> viennent la forme populaire <i>forge</i> et la forme savante…",
-   "fabrique",
-   [
-    "fabrique",
-    "forme"
-   ],
-   "Formation <b>savante</b> : mot repris du latin par les savants, proche du mot latin (<i>fabrique</i>) ; formation <b>populaire</b> : mot transformé par l’usage oral (<i>forge</i>)."
-  ],
-  [
-   "Du latin <i>rigidum</i> viennent la forme populaire <i>raide</i> et la forme savante…",
-   "rigide",
-   [
-    "ride",
-    "rigide"
-   ],
-   "Formation <b>savante</b> : mot repris du latin par les savants, proche du mot latin (<i>rigide</i>) ; formation <b>populaire</b> : mot transformé par l’usage oral (<i>raide</i>)."
-  ],
-  [
-   "Du latin <i>legalem</i> viennent la forme populaire <i>loyal</i> et la forme savante…",
-   "légal",
-   [
-    "légal",
-    "royal"
-   ],
-   "Formation <b>savante</b> : mot repris du latin par les savants, proche du mot latin (<i>légal</i>) ; formation <b>populaire</b> : mot transformé par l’usage oral (<i>loyal</i>)."
-  ],
-  [
-   "Parmi les doublets <i>mâcher</i> / <i>mastiquer</i>, quel mot est de formation savante ?",
-   "mastiquer",
-   [
-    "mastiquer",
-    "mâcher"
-   ],
-   "Le mot <b>savant</b> est le plus proche du latin et souvent le plus long ; le mot populaire a été usé par l’oral."
-  ],
-  [
-   "Parmi les doublets <i>sevrer</i> / <i>séparer</i>, quel mot est de formation savante ?",
-   "séparer",
-   [
-    "sevrer",
-    "séparer"
-   ],
-   "Le mot <b>savant</b> est le plus proche du latin et souvent le plus long ; le mot populaire a été usé par l’oral."
-  ],
-  [
-   "Parmi les doublets <i>nager</i> / <i>naviguer</i>, quel mot est de formation savante ?",
-   "naviguer",
-   [
-    "nager",
-    "naviguer"
-   ],
-   "Le mot <b>savant</b> est le plus proche du latin et souvent le plus long ; le mot populaire a été usé par l’oral."
-  ],
-  [
-   "Parmi les doublets <i>chose</i> / <i>cause</i>, quel mot est de formation savante ?",
-   "cause",
-   [
-    "cause",
-    "chose"
-   ],
-   "Le mot <b>savant</b> est le plus proche du latin et souvent le plus long ; le mot populaire a été usé par l’oral."
-  ],
-  [
-   "Parmi les doublets <i>entier</i> / <i>intègre</i>, quel mot est de formation savante ?",
-   "intègre",
-   [
-    "entier",
-    "intègre"
-   ],
-   "Le mot <b>savant</b> est le plus proche du latin et souvent le plus long ; le mot populaire a été usé par l’oral."
-  ],
-  [
-   "Parmi les doublets <i>livrer</i> / <i>libérer</i>, quel mot est de formation savante ?",
-   "libérer",
-   [
-    "libérer",
-    "livrer"
-   ],
-   "Le mot <b>savant</b> est le plus proche du latin et souvent le plus long ; le mot populaire a été usé par l’oral."
-  ],
-  [
-   "<i>ausculter</i> est un mot de formation…",
-   "savante",
-   [
-    "savante",
-    "populaire"
-   ],
-   "Formation <b>savante</b> : proche du latin ; formation <b>populaire</b> : transformée par l’usage oral au fil des siècles."
-  ],
-  [
-   "<i>écouter</i> est un mot de formation…",
-   "populaire",
-   [
-    "savante",
-    "populaire"
-   ],
-   "Formation <b>savante</b> : proche du latin ; formation <b>populaire</b> : transformée par l’usage oral au fil des siècles."
-  ],
-  [
-   "<i>fragile</i> est un mot de formation…",
-   "savante",
-   [
-    "savante",
-    "populaire"
-   ],
-   "Formation <b>savante</b> : proche du latin ; formation <b>populaire</b> : transformée par l’usage oral au fil des siècles."
-  ],
-  [
-   "<i>frêle</i> est un mot de formation…",
-   "populaire",
-   [
-    "savante",
-    "populaire"
-   ],
-   "Formation <b>savante</b> : proche du latin ; formation <b>populaire</b> : transformée par l’usage oral au fil des siècles."
-  ],
-  [
-   "<i>hôpital</i> est un mot de formation…",
-   "savante",
-   [
-    "savante",
-    "populaire"
-   ],
-   "Formation <b>savante</b> : proche du latin ; formation <b>populaire</b> : transformée par l’usage oral au fil des siècles."
-  ],
-  [
-   "<i>hôtel</i> est un mot de formation…",
-   "populaire",
-   [
-    "savante",
-    "populaire"
-   ],
-   "Formation <b>savante</b> : proche du latin ; formation <b>populaire</b> : transformée par l’usage oral au fil des siècles."
-  ],
-  [
    "Le mot <i>auriculaire</i> (le petit doigt) vient du latin <i>auricula</i> sans beaucoup changer. C’est…",
    "un mot savant",
    [
@@ -82918,6 +82742,186 @@ Object.assign(window.CARTES_FC, {
     "saignant"
    ],
    "Latin <i>sanguis</i> : <b><i>sanguin</i></b> (un groupe sanguin)."
+  ],
+  [
+   "Du latin <i>fragilis</i> viennent la forme populaire <i>frêle</i> et la forme savante…",
+   "fragile",
+   [
+    "fragile",
+    "fraise"
+   ],
+   "Formation <b>savante</b> : mot repris du latin par les savants, proche du mot latin (<i>fragile</i>) ; formation <b>populaire</b> : mot transformé par l’usage oral (<i>frêle</i>)."
+  ],
+  [
+   "Du latin <i>auscultare</i> viennent la forme populaire <i>écouter</i> et la forme savante…",
+   "ausculter",
+   [
+    "ausculter",
+    "écureuil"
+   ],
+   "Formation <b>savante</b> : mot repris du latin par les savants, proche du mot latin (<i>ausculter</i>) ; formation <b>populaire</b> : mot transformé par l’usage oral (<i>écouter</i>)."
+  ],
+  [
+   "Du latin <i>potionem</i> viennent la forme populaire <i>poison</i> et la forme savante…",
+   "potion",
+   [
+    "poisson",
+    "potion"
+   ],
+   "Formation <b>savante</b> : mot repris du latin par les savants, proche du mot latin (<i>potion</i>) ; formation <b>populaire</b> : mot transformé par l’usage oral (<i>poison</i>)."
+  ],
+  [
+   "Du latin <i>hospitalem</i> viennent la forme populaire <i>hôtel</i> et la forme savante…",
+   "hôpital",
+   [
+    "hotte",
+    "hôpital"
+   ],
+   "Formation <b>savante</b> : mot repris du latin par les savants, proche du mot latin (<i>hôpital</i>) ; formation <b>populaire</b> : mot transformé par l’usage oral (<i>hôtel</i>)."
+  ],
+  [
+   "Du latin <i>directum</i> viennent la forme populaire <i>droit</i> et la forme savante…",
+   "direct",
+   [
+    "direct",
+    "doigt"
+   ],
+   "Formation <b>savante</b> : mot repris du latin par les savants, proche du mot latin (<i>direct</i>) ; formation <b>populaire</b> : mot transformé par l’usage oral (<i>droit</i>)."
+  ],
+  [
+   "Du latin <i>fabricam</i> viennent la forme populaire <i>forge</i> et la forme savante…",
+   "fabrique",
+   [
+    "fabrique",
+    "forme"
+   ],
+   "Formation <b>savante</b> : mot repris du latin par les savants, proche du mot latin (<i>fabrique</i>) ; formation <b>populaire</b> : mot transformé par l’usage oral (<i>forge</i>)."
+  ],
+  [
+   "Du latin <i>rigidum</i> viennent la forme populaire <i>raide</i> et la forme savante…",
+   "rigide",
+   [
+    "ride",
+    "rigide"
+   ],
+   "Formation <b>savante</b> : mot repris du latin par les savants, proche du mot latin (<i>rigide</i>) ; formation <b>populaire</b> : mot transformé par l’usage oral (<i>raide</i>)."
+  ],
+  [
+   "Du latin <i>legalem</i> viennent la forme populaire <i>loyal</i> et la forme savante…",
+   "légal",
+   [
+    "légal",
+    "royal"
+   ],
+   "Formation <b>savante</b> : mot repris du latin par les savants, proche du mot latin (<i>légal</i>) ; formation <b>populaire</b> : mot transformé par l’usage oral (<i>loyal</i>)."
+  ],
+  [
+   "Parmi les doublets <i>mâcher</i> / <i>mastiquer</i>, quel mot est de formation savante ?",
+   "mastiquer",
+   [
+    "mastiquer",
+    "mâcher"
+   ],
+   "Le mot <b>savant</b> est le plus proche du latin et souvent le plus long ; le mot populaire a été usé par l’oral."
+  ],
+  [
+   "Parmi les doublets <i>sevrer</i> / <i>séparer</i>, quel mot est de formation savante ?",
+   "séparer",
+   [
+    "sevrer",
+    "séparer"
+   ],
+   "Le mot <b>savant</b> est le plus proche du latin et souvent le plus long ; le mot populaire a été usé par l’oral."
+  ],
+  [
+   "Parmi les doublets <i>nager</i> / <i>naviguer</i>, quel mot est de formation savante ?",
+   "naviguer",
+   [
+    "nager",
+    "naviguer"
+   ],
+   "Le mot <b>savant</b> est le plus proche du latin et souvent le plus long ; le mot populaire a été usé par l’oral."
+  ],
+  [
+   "Parmi les doublets <i>chose</i> / <i>cause</i>, quel mot est de formation savante ?",
+   "cause",
+   [
+    "cause",
+    "chose"
+   ],
+   "Le mot <b>savant</b> est le plus proche du latin et souvent le plus long ; le mot populaire a été usé par l’oral."
+  ],
+  [
+   "Parmi les doublets <i>entier</i> / <i>intègre</i>, quel mot est de formation savante ?",
+   "intègre",
+   [
+    "entier",
+    "intègre"
+   ],
+   "Le mot <b>savant</b> est le plus proche du latin et souvent le plus long ; le mot populaire a été usé par l’oral."
+  ],
+  [
+   "Parmi les doublets <i>livrer</i> / <i>libérer</i>, quel mot est de formation savante ?",
+   "libérer",
+   [
+    "libérer",
+    "livrer"
+   ],
+   "Le mot <b>savant</b> est le plus proche du latin et souvent le plus long ; le mot populaire a été usé par l’oral."
+  ],
+  [
+   "<i>ausculter</i> est un mot de formation…",
+   "savante",
+   [
+    "savante",
+    "populaire"
+   ],
+   "Formation <b>savante</b> : proche du latin ; formation <b>populaire</b> : transformée par l’usage oral au fil des siècles."
+  ],
+  [
+   "<i>écouter</i> est un mot de formation…",
+   "populaire",
+   [
+    "savante",
+    "populaire"
+   ],
+   "Formation <b>savante</b> : proche du latin ; formation <b>populaire</b> : transformée par l’usage oral au fil des siècles."
+  ],
+  [
+   "<i>fragile</i> est un mot de formation…",
+   "savante",
+   [
+    "savante",
+    "populaire"
+   ],
+   "Formation <b>savante</b> : proche du latin ; formation <b>populaire</b> : transformée par l’usage oral au fil des siècles."
+  ],
+  [
+   "<i>frêle</i> est un mot de formation…",
+   "populaire",
+   [
+    "savante",
+    "populaire"
+   ],
+   "Formation <b>savante</b> : proche du latin ; formation <b>populaire</b> : transformée par l’usage oral au fil des siècles."
+  ],
+  [
+   "<i>hôpital</i> est un mot de formation…",
+   "savante",
+   [
+    "savante",
+    "populaire"
+   ],
+   "Formation <b>savante</b> : proche du latin ; formation <b>populaire</b> : transformée par l’usage oral au fil des siècles."
+  ],
+  [
+   "<i>hôtel</i> est un mot de formation…",
+   "populaire",
+   [
+    "savante",
+    "populaire"
+   ],
+   "Formation <b>savante</b> : proche du latin ; formation <b>populaire</b> : transformée par l’usage oral au fil des siècles."
   ]
  ],
  "ceint:vocabulaire-4-marron": [
@@ -83124,206 +83128,6 @@ Object.assign(window.CARTES_FC, {
  ],
  "ceint:vocabulaire-4-verte": [
   [
-   "Dans <i>Le juge a <b>levé</b> la séance.</i>, <i>levé</i> signifie…",
-   "terminé",
-   [
-    "terminé",
-    "soulevé",
-    "réveillé"
-   ],
-   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
-  ],
-  [
-   "Dans <i>Le vent s’est <b>levé</b> dans la nuit.</i>, <i>levé</i> signifie…",
-   "s’est mis à souffler",
-   [
-    "s’est mis à souffler",
-    "s’est réveillé",
-    "s’est mis debout"
-   ],
-   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
-  ],
-  [
-   "Dans <i>Ce roman m’a <b>touché</b>.</i>, <i>touché</i> signifie…",
-   "ému",
-   [
-    "ému",
-    "frôlé",
-    "atteint d’une balle"
-   ],
-   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
-  ],
-  [
-   "Dans <i>Il a <b>touché</b> son salaire.</i>, <i>touché</i> signifie…",
-   "reçu",
-   [
-    "reçu",
-    "ému",
-    "effleuré"
-   ],
-   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
-  ],
-  [
-   "Dans <i>Elle a <b>saisi</b> l’occasion.</i>, <i>saisi</i> signifie…",
-   "profité de",
-   [
-    "profité de",
-    "attrapé avec la main",
-    "compris"
-   ],
-   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
-  ],
-  [
-   "Dans <i>Je n’ai pas <b>saisi</b> ton explication.</i>, <i>saisi</i> signifie…",
-   "compris",
-   [
-    "compris",
-    "attrapé",
-    "confisqué"
-   ],
-   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
-  ],
-  [
-   "Dans <i>La police a <b>saisi</b> la marchandise.</i>, <i>saisi</i> signifie…",
-   "confisqué",
-   [
-    "confisqué",
-    "compris",
-    "cuisiné"
-   ],
-   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
-  ],
-  [
-   "Dans <i>Ce professeur est très <b>clair</b>.</i>, <i>clair</i> signifie…",
-   "facile à comprendre",
-   [
-    "facile à comprendre",
-    "lumineux",
-    "pâle"
-   ],
-   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
-  ],
-  [
-   "Dans <i>Elle porte une robe bleu <b>clair</b>.</i>, <i>clair</i> signifie…",
-   "pâle",
-   [
-    "pâle",
-    "facile à comprendre",
-    "transparent"
-   ],
-   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
-  ],
-  [
-   "Dans <i>Il a <b>tiré</b> une conclusion.</i>, <i>tiré</i> signifie…",
-   "déduit",
-   [
-    "déduit",
-    "tracté",
-    "lancé"
-   ],
-   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
-  ],
-  [
-   "Dans <i>Le livre a été <b>tiré</b> à mille exemplaires.</i>, <i>tiré</i> signifie…",
-   "imprimé",
-   [
-    "imprimé",
-    "déduit",
-    "lancé"
-   ],
-   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
-  ],
-  [
-   "Dans <i>Les deux équipes ont <b>fait match nul</b>.</i>, <i>fait match nul</i> signifie…",
-   "fini à égalité",
-   [
-    "fini à égalité",
-    "très mal joué",
-    "annulé le match"
-   ],
-   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
-  ],
-  [
-   "Dans <i>Ce travail est <b>nul</b>.</i>, <i>nul</i> signifie…",
-   "très mauvais",
-   [
-    "très mauvais",
-    "égal à zéro",
-    "annulé"
-   ],
-   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
-  ],
-  [
-   "Dans <i>Il a une <b>voix</b> grave.</i>, <i>voix</i> signifie…",
-   "un son produit en parlant",
-   [
-    "un son produit en parlant",
-    "un vote",
-    "une forme du verbe"
-   ],
-   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
-  ],
-  [
-   "Dans <i>Le candidat a obtenu mille <b>voix</b>.</i>, <i>voix</i> signifie…",
-   "des votes",
-   [
-    "des votes",
-    "des sons",
-    "des chansons"
-   ],
-   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
-  ],
-  [
-   "Dans <i>Ce verbe est à la <b>voix</b> passive.</i>, <i>voix</i> signifie…",
-   "une forme du verbe",
-   [
-    "une forme du verbe",
-    "un vote",
-    "un son"
-   ],
-   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
-  ],
-  [
-   "Dans quelle phrase <i>grave</i> signifie-t-il « sérieux, important » ?",
-   "C’est une maladie grave.",
-   [
-    "C’est une maladie grave.",
-    "Il a une voix grave.",
-    "Le son est grave."
-   ],
-   "On choisit le sens à partir des <b>mots qui accompagnent</b> le mot."
-  ],
-  [
-   "Dans quelle phrase <i>fin</i> signifie-t-il « mince » ?",
-   "Ce fil est très fin.",
-   [
-    "Ce fil est très fin.",
-    "C’est la fin du film.",
-    "C’est un esprit fin."
-   ],
-   "On choisit le sens à partir des <b>mots qui accompagnent</b> le mot."
-  ],
-  [
-   "Dans quelle phrase <i>pousser</i> signifie-t-il « grandir » ?",
-   "Les tomates poussent vite.",
-   [
-    "Elle pousse un cri.",
-    "Il pousse la porte.",
-    "Les tomates poussent vite."
-   ],
-   "On choisit le sens à partir des <b>mots qui accompagnent</b> le mot."
-  ],
-  [
-   "Dans quelle phrase <i>sentir</i> signifie-t-il « avoir une odeur » ?",
-   "Ces roses sentent bon.",
-   [
-    "Ces roses sentent bon.",
-    "Je sens le froid.",
-    "Je sens qu’il va pleuvoir."
-   ],
-   "On choisit le sens à partir des <b>mots qui accompagnent</b> le mot."
-  ],
-  [
    "« Ce film est <b>chouette</b>. » Ici, <i>chouette</i> veut dire…",
    "très bien",
    [
@@ -83522,6 +83326,206 @@ Object.assign(window.CARTES_FC, {
     "très lentes"
    ],
    "Des paroles ne sont pas de la glace : sens figuré, <b>dures, froides</b>."
+  ],
+  [
+   "Dans <i>Le juge a <b>levé</b> la séance.</i>, <i>levé</i> signifie…",
+   "terminé",
+   [
+    "terminé",
+    "soulevé",
+    "réveillé"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Le vent s’est <b>levé</b> dans la nuit.</i>, <i>levé</i> signifie…",
+   "s’est mis à souffler",
+   [
+    "s’est mis à souffler",
+    "s’est réveillé",
+    "s’est mis debout"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Ce roman m’a <b>touché</b>.</i>, <i>touché</i> signifie…",
+   "ému",
+   [
+    "ému",
+    "frôlé",
+    "atteint d’une balle"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Il a <b>touché</b> son salaire.</i>, <i>touché</i> signifie…",
+   "reçu",
+   [
+    "reçu",
+    "ému",
+    "effleuré"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Elle a <b>saisi</b> l’occasion.</i>, <i>saisi</i> signifie…",
+   "profité de",
+   [
+    "profité de",
+    "attrapé avec la main",
+    "compris"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Je n’ai pas <b>saisi</b> ton explication.</i>, <i>saisi</i> signifie…",
+   "compris",
+   [
+    "compris",
+    "attrapé",
+    "confisqué"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>La police a <b>saisi</b> la marchandise.</i>, <i>saisi</i> signifie…",
+   "confisqué",
+   [
+    "confisqué",
+    "compris",
+    "cuisiné"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Ce professeur est très <b>clair</b>.</i>, <i>clair</i> signifie…",
+   "facile à comprendre",
+   [
+    "facile à comprendre",
+    "lumineux",
+    "pâle"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Elle porte une robe bleu <b>clair</b>.</i>, <i>clair</i> signifie…",
+   "pâle",
+   [
+    "pâle",
+    "facile à comprendre",
+    "transparent"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Il a <b>tiré</b> une conclusion.</i>, <i>tiré</i> signifie…",
+   "déduit",
+   [
+    "déduit",
+    "tracté",
+    "lancé"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Le livre a été <b>tiré</b> à mille exemplaires.</i>, <i>tiré</i> signifie…",
+   "imprimé",
+   [
+    "imprimé",
+    "déduit",
+    "lancé"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Les deux équipes ont <b>fait match nul</b>.</i>, <i>fait match nul</i> signifie…",
+   "fini à égalité",
+   [
+    "fini à égalité",
+    "très mal joué",
+    "annulé le match"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Ce travail est <b>nul</b>.</i>, <i>nul</i> signifie…",
+   "très mauvais",
+   [
+    "très mauvais",
+    "égal à zéro",
+    "annulé"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Il a une <b>voix</b> grave.</i>, <i>voix</i> signifie…",
+   "un son produit en parlant",
+   [
+    "un son produit en parlant",
+    "un vote",
+    "une forme du verbe"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Le candidat a obtenu mille <b>voix</b>.</i>, <i>voix</i> signifie…",
+   "des votes",
+   [
+    "des votes",
+    "des sons",
+    "des chansons"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans <i>Ce verbe est à la <b>voix</b> passive.</i>, <i>voix</i> signifie…",
+   "une forme du verbe",
+   [
+    "une forme du verbe",
+    "un vote",
+    "un son"
+   ],
+   "Le <b>contexte</b> (les mots autour, la situation) indique lequel des sens du mot convient."
+  ],
+  [
+   "Dans quelle phrase <i>grave</i> signifie-t-il « sérieux, important » ?",
+   "C’est une maladie grave.",
+   [
+    "C’est une maladie grave.",
+    "Il a une voix grave.",
+    "Le son est grave."
+   ],
+   "On choisit le sens à partir des <b>mots qui accompagnent</b> le mot."
+  ],
+  [
+   "Dans quelle phrase <i>fin</i> signifie-t-il « mince » ?",
+   "Ce fil est très fin.",
+   [
+    "Ce fil est très fin.",
+    "C’est la fin du film.",
+    "C’est un esprit fin."
+   ],
+   "On choisit le sens à partir des <b>mots qui accompagnent</b> le mot."
+  ],
+  [
+   "Dans quelle phrase <i>pousser</i> signifie-t-il « grandir » ?",
+   "Les tomates poussent vite.",
+   [
+    "Elle pousse un cri.",
+    "Il pousse la porte.",
+    "Les tomates poussent vite."
+   ],
+   "On choisit le sens à partir des <b>mots qui accompagnent</b> le mot."
+  ],
+  [
+   "Dans quelle phrase <i>sentir</i> signifie-t-il « avoir une odeur » ?",
+   "Ces roses sentent bon.",
+   [
+    "Ces roses sentent bon.",
+    "Je sens le froid.",
+    "Je sens qu’il va pleuvoir."
+   ],
+   "On choisit le sens à partir des <b>mots qui accompagnent</b> le mot."
   ]
  ],
  "ceint:vocabulaire-5-blanche": [
@@ -83729,190 +83733,6 @@ Object.assign(window.CARTES_FC, {
  "ceint:vocabulaire-5-bleue": [
   [
    "Le mot <i>kayak</i> vient…",
-   "de l’inuit",
-   [
-    "de l’inuit",
-    "de l’italien",
-    "du turc"
-   ],
-   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
-  ],
-  [
-   "Le mot <i>chocolat</i> vient…",
-   "du nahuatl (Mexique)",
-   [
-    "de l’anglais",
-    "du hindi",
-    "du nahuatl (Mexique)"
-   ],
-   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
-  ],
-  [
-   "Le mot <i>sofa</i> vient…",
-   "de l’arabe",
-   [
-    "de l’arabe",
-    "de l’espagnol",
-    "d’une langue africaine"
-   ],
-   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
-  ],
-  [
-   "Le mot <i>yaourt</i> vient…",
-   "du turc",
-   [
-    "de l’italien",
-    "du breton",
-    "du turc"
-   ],
-   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
-  ],
-  [
-   "Le mot <i>pyjama</i> vient…",
-   "du hindi",
-   [
-    "de l’anglais",
-    "du hindi",
-    "de l’inuit"
-   ],
-   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
-  ],
-  [
-   "Le mot <i>banane</i> vient…",
-   "d’une langue africaine",
-   [
-    "de l’espagnol",
-    "du nahuatl (Mexique)",
-    "d’une langue africaine"
-   ],
-   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
-  ],
-  [
-   "Le mot <i>graffiti</i> vient…",
-   "de l’italien",
-   [
-    "de l’arabe",
-    "de l’italien",
-    "du breton"
-   ],
-   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
-  ],
-  [
-   "Le mot <i>week-end</i> vient…",
-   "de l’anglais",
-   [
-    "de l’anglais",
-    "de l’inuit",
-    "du turc"
-   ],
-   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
-  ],
-  [
-   "Le mot <i>sieste</i> vient…",
-   "de l’espagnol",
-   [
-    "de l’espagnol",
-    "du hindi",
-    "du nahuatl (Mexique)"
-   ],
-   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
-  ],
-  [
-   "Le mot <i>bijou</i> vient…",
-   "du breton",
-   [
-    "de l’arabe",
-    "du breton",
-    "d’une langue africaine"
-   ],
-   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
-  ],
-  [
-   "Quel équivalent français est proposé pour <i>email</i> (recommandé au Québec) ?",
-   "courriel",
-   [
-    "courriel",
-    "lettre",
-    "texto"
-   ],
-   "Pour certains <b>anglicismes</b>, des équivalents français sont recommandés."
-  ],
-  [
-   "Quel équivalent français est proposé pour <i>parking</i> ?",
-   "parc de stationnement",
-   [
-    "parc de stationnement",
-    "garage à vélos",
-    "rond-point"
-   ],
-   "Pour certains <b>anglicismes</b>, des équivalents français sont recommandés."
-  ],
-  [
-   "Quel équivalent français est proposé pour <i>start-up</i> ?",
-   "jeune pousse",
-   [
-    "jeune pousse",
-    "grande entreprise",
-    "magasin"
-   ],
-   "Pour certains <b>anglicismes</b>, des équivalents français sont recommandés."
-  ],
-  [
-   "Quel équivalent français est proposé pour <i>best-seller</i> ?",
-   "succès de librairie",
-   [
-    "succès de librairie",
-    "meilleur vendeur",
-    "livre ancien"
-   ],
-   "Pour certains <b>anglicismes</b>, des équivalents français sont recommandés."
-  ],
-  [
-   "Les mots <i>la paella, le chorizo, la sieste</i> sont empruntés à…",
-   "l’espagnol",
-   [
-    "l’espagnol",
-    "l’italien",
-    "l’arabe",
-    "l’anglais"
-   ],
-   "Les emprunts viennent souvent d’un même domaine : cuisine, musique, sciences, sport…"
-  ],
-  [
-   "Les mots <i>le piano, le spaghetti, la gondole</i> sont empruntés à…",
-   "l’italien",
-   [
-    "l’espagnol",
-    "l’italien",
-    "l’arabe",
-    "l’anglais"
-   ],
-   "Les emprunts viennent souvent d’un même domaine : cuisine, musique, sciences, sport…"
-  ],
-  [
-   "Les mots <i>l’algèbre, le zéro, le chiffre</i> sont empruntés à…",
-   "l’arabe",
-   [
-    "l’espagnol",
-    "l’italien",
-    "l’arabe",
-    "l’anglais"
-   ],
-   "Les emprunts viennent souvent d’un même domaine : cuisine, musique, sciences, sport…"
-  ],
-  [
-   "Les mots <i>le football, le sandwich, le parking</i> sont empruntés à…",
-   "l’anglais",
-   [
-    "l’espagnol",
-    "l’italien",
-    "l’arabe",
-    "l’anglais"
-   ],
-   "Les emprunts viennent souvent d’un même domaine : cuisine, musique, sciences, sport…"
-  ],
-  [
-   "Le mot <i>kayak</i> vient…",
    "de l’inuktitut (langue inuite)",
    [
     "de l’inuktitut (langue inuite)",
@@ -84110,6 +83930,190 @@ Object.assign(window.CARTES_FC, {
     "qui a plusieurs sens"
    ],
    "On parle d’<b>emprunt</b> quand le français prend un mot à une autre langue."
+  ],
+  [
+   "Le mot <i>kayak</i> vient…",
+   "de l’inuit",
+   [
+    "de l’inuit",
+    "de l’italien",
+    "du turc"
+   ],
+   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
+  ],
+  [
+   "Le mot <i>chocolat</i> vient…",
+   "du nahuatl (Mexique)",
+   [
+    "de l’anglais",
+    "du hindi",
+    "du nahuatl (Mexique)"
+   ],
+   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
+  ],
+  [
+   "Le mot <i>sofa</i> vient…",
+   "de l’arabe",
+   [
+    "de l’arabe",
+    "de l’espagnol",
+    "d’une langue africaine"
+   ],
+   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
+  ],
+  [
+   "Le mot <i>yaourt</i> vient…",
+   "du turc",
+   [
+    "de l’italien",
+    "du breton",
+    "du turc"
+   ],
+   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
+  ],
+  [
+   "Le mot <i>pyjama</i> vient…",
+   "du hindi",
+   [
+    "de l’anglais",
+    "du hindi",
+    "de l’inuit"
+   ],
+   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
+  ],
+  [
+   "Le mot <i>banane</i> vient…",
+   "d’une langue africaine",
+   [
+    "de l’espagnol",
+    "du nahuatl (Mexique)",
+    "d’une langue africaine"
+   ],
+   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
+  ],
+  [
+   "Le mot <i>graffiti</i> vient…",
+   "de l’italien",
+   [
+    "de l’arabe",
+    "de l’italien",
+    "du breton"
+   ],
+   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
+  ],
+  [
+   "Le mot <i>week-end</i> vient…",
+   "de l’anglais",
+   [
+    "de l’anglais",
+    "de l’inuit",
+    "du turc"
+   ],
+   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
+  ],
+  [
+   "Le mot <i>sieste</i> vient…",
+   "de l’espagnol",
+   [
+    "de l’espagnol",
+    "du hindi",
+    "du nahuatl (Mexique)"
+   ],
+   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
+  ],
+  [
+   "Le mot <i>bijou</i> vient…",
+   "du breton",
+   [
+    "de l’arabe",
+    "du breton",
+    "d’une langue africaine"
+   ],
+   "Le français a <b>emprunté</b> des mots à de nombreuses langues, au fil des échanges, des voyages et des découvertes."
+  ],
+  [
+   "Quel équivalent français est proposé pour <i>email</i> (recommandé au Québec) ?",
+   "courriel",
+   [
+    "courriel",
+    "lettre",
+    "texto"
+   ],
+   "Pour certains <b>anglicismes</b>, des équivalents français sont recommandés."
+  ],
+  [
+   "Quel équivalent français est proposé pour <i>parking</i> ?",
+   "parc de stationnement",
+   [
+    "parc de stationnement",
+    "garage à vélos",
+    "rond-point"
+   ],
+   "Pour certains <b>anglicismes</b>, des équivalents français sont recommandés."
+  ],
+  [
+   "Quel équivalent français est proposé pour <i>start-up</i> ?",
+   "jeune pousse",
+   [
+    "jeune pousse",
+    "grande entreprise",
+    "magasin"
+   ],
+   "Pour certains <b>anglicismes</b>, des équivalents français sont recommandés."
+  ],
+  [
+   "Quel équivalent français est proposé pour <i>best-seller</i> ?",
+   "succès de librairie",
+   [
+    "succès de librairie",
+    "meilleur vendeur",
+    "livre ancien"
+   ],
+   "Pour certains <b>anglicismes</b>, des équivalents français sont recommandés."
+  ],
+  [
+   "Les mots <i>la paella, le chorizo, la sieste</i> sont empruntés à…",
+   "l’espagnol",
+   [
+    "l’espagnol",
+    "l’italien",
+    "l’arabe",
+    "l’anglais"
+   ],
+   "Les emprunts viennent souvent d’un même domaine : cuisine, musique, sciences, sport…"
+  ],
+  [
+   "Les mots <i>le piano, le spaghetti, la gondole</i> sont empruntés à…",
+   "l’italien",
+   [
+    "l’espagnol",
+    "l’italien",
+    "l’arabe",
+    "l’anglais"
+   ],
+   "Les emprunts viennent souvent d’un même domaine : cuisine, musique, sciences, sport…"
+  ],
+  [
+   "Les mots <i>l’algèbre, le zéro, le chiffre</i> sont empruntés à…",
+   "l’arabe",
+   [
+    "l’espagnol",
+    "l’italien",
+    "l’arabe",
+    "l’anglais"
+   ],
+   "Les emprunts viennent souvent d’un même domaine : cuisine, musique, sciences, sport…"
+  ],
+  [
+   "Les mots <i>le football, le sandwich, le parking</i> sont empruntés à…",
+   "l’anglais",
+   [
+    "l’espagnol",
+    "l’italien",
+    "l’arabe",
+    "l’anglais"
+   ],
+   "Les emprunts viennent souvent d’un même domaine : cuisine, musique, sciences, sport…"
   ]
  ],
  "ceint:vocabulaire-5-jaune": [
@@ -94597,7 +94601,7 @@ const LABO_SYNC = (function () {
     return !k || k.jeton !== compte.jeton || (!!L._compte && L._compte !== idCompte(compte));
   }
   let recharge = false;
-  function recharger() { if (recharge) return; recharge = true; compte = null; clearTimeout(minuterie); location.reload(); }
+  function recharger() { if (recharge) return; recharge = true; window.LABO_FIGE = true; /* audit 23/12/2026 : comme deconnexion(), ne pas réécrire en partant la progression d’un compte qui n’est plus celui du navigateur */ compte = null; clearTimeout(minuterie); location.reload(); }
   window.addEventListener('storage', e => { if ((e.key === KC || e.key === null) && compteChange()) recharger(); });
   const etatLocal = () => ({ labo: lire(KL) || {}, fc: lire(KF) || {} });
 
