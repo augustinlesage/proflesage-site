@@ -24,6 +24,16 @@ RewriteRule ^(.*)$ https://proflesage.fr/$1 [R=301,L]
   </FilesMatch>
 </IfModule>
 
+# Sécurité (audit 23/12/2026) : le navigateur respecte le type déclaré de chaque fichier (pas de devinette) ;
+# l’espace enseignant ne peut pas être affiché dans un cadre d’un autre site (clics piégés). Le site n’utilise aucun iframe.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  <FilesMatch "^prof\.html$">
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Content-Security-Policy "frame-ancestors 'self'"
+  </FilesMatch>
+</IfModule>
+
 # Empêcher l’indexation du site et de ses fichiers
 <IfModule mod_headers.c>
     Header always set X-Robots-Tag "noindex"

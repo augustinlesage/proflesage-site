@@ -155,6 +155,11 @@ def main(racine: Path) -> None:
     # redirection https / sans www : rester dans /brouillon/
     ht = racine / ".htaccess"
     ht.write_text(ht.read_text(encoding="utf-8").replace("https://proflesage.fr/$1", "https://proflesage.fr/brouillon/$1"), encoding="utf-8")
+    # appli des flashcards hors connexion (audit 23/12/2026) : même origine que le vrai site, donc mêmes caches ;
+    # sans préfixe propre, chaque service worker effacerait à son activation les caches « fc-… » de l'autre
+    sw = racine / "flashcards" / "sw.js"
+    if sw.is_file():
+        sw.write_text(sw.read_text(encoding="utf-8").replace("'fc-", "'brouillon-fc-"), encoding="utf-8")
     print(f"brouillon : {n} fichiers adaptés dans {racine}")
     mdp = os.environ.get("PROF_MDP", "")
     if mdp:
