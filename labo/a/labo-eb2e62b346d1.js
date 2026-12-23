@@ -109347,7 +109347,7 @@ const LABO = (function () {
   function page(f, n) {
     const s = suite(f, n);
     return `<article class="pg"><div class="cadre"><div class="in">
-      <div class="onglet">${ONGLET(f)}<small>${n}ᵉ · n°${NB}${numero(f, n)}</small></div>
+      <div class="onglet"><span>${ONGLET(f)}</span></div>
       <h1>${titre(f)}</h1>
       <div class="corps">${rendu(blocs(f, n))}</div>
       <div class="pied">${ICL}<p>${s.length ? `Pour t’entrainer dans le Labo${NB}: ${s.map(t => `«${NB}${esc(t)}${NB}»`).join(' et ')}.` : `Dans le Labo${NB}: Aide › Fiches.`}</p><span class="sig">M. Lesage</span></div>
@@ -109368,9 +109368,9 @@ const LABO = (function () {
   .pg.demi .cadre + .cadre::before { content: ""; position: absolute; left: -8mm; right: -8mm; top: -6.2mm; border-top: .8pt dashed #c9b9b7; }
   .pg.demi .cadre + .cadre { overflow: visible; } .pg.demi .cadre + .cadre .in { overflow: hidden; }
   .in { display: flex; flex-direction: column; padding: 5.5mm 7mm 4.5mm; transform-origin: 0 0; }
-  .onglet { position: absolute; top: 0; right: 0; padding: 1.6mm 5mm 2mm; background: ${T}; color: #fff; border-bottom-left-radius: 2mm; font: 500 12pt/1 "Playpen Sans", "Clear Sans", sans-serif; white-space: nowrap; }
-  .onglet small { font-size: 9pt; margin-left: 2.2mm; opacity: .9; }
-  h1 { margin: 0 46mm 4mm 0; font: 700 19pt/1.15 "Clear Sans", sans-serif; color: ${T}; text-shadow: 1.1pt 1.1pt 0 #efcfcc; }
+  .onglet { position: absolute; top: 0; right: 0; min-width: 34.4mm; height: 12mm; padding: 0 5.5mm; display: grid; place-items: center; background: ${T}; color: #fff; border-bottom-left-radius: 3mm; font: 400 20pt/1 "Caveat Brush", "Playpen Sans", cursive; white-space: nowrap; }
+  .onglet span { display: inline-block; transform: skewX(-10deg); } /* comme le cartouche « Méthode » des fiches méthode, sans classe ni numéro (Augustin, 23/12/2026) */
+  h1 { margin: 0 44mm 4mm 0; font: 700 19pt/1.15 "Clear Sans", sans-serif; color: ${T}; text-shadow: 1.1pt 1.1pt 0 #efcfcc; }
   h2, h3 { margin: 0; }
   p { margin: 0; } sup { font-size: .68em; line-height: 0; }
   b { font-weight: 700; color: ${T}; }
@@ -109430,7 +109430,7 @@ const LABO = (function () {
     const titre = seul ? `${titre(seul)} · ${nv}ᵉ` : `Fiches · ${nv}ᵉ`, D = w.document;
     /* élève ou visiteur : seulement la version à compléter, sans les réponses */
     const opts = P ? `<label><input type="checkbox" id="tr"${trous() ? ' checked' : ''}>À compléter</label><label><input type="checkbox" id="re">Avec les réponses</label>` : '';
-    D.open(); D.write(`<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>${esc(titre)}</title><link rel="stylesheet" href="/polices/fiches-bd235b4119.css"><${ST}>${CSS}</${ST}><div class="barre"><b>${esc(titre)}</b>${opts}<button type="button" id="imp">Imprimer ou enregistrer en PDF</button></div><div class="pages"></div>`); D.close();
+    D.open(); D.write(`<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>${esc(titre)}</title><link rel="stylesheet" href="/polices/fiches-d1ccc36c80.css"><${ST}>${CSS}</${ST}><div class="barre"><b>${esc(titre)}</b>${opts}<button type="button" id="imp">Imprimer ou enregistrer en PDF</button></div><div class="pages"></div>`); D.close();
     const coche = k => { const c = D.getElementById(k); return c ? c.checked : null; };
     const rendre = () => {
       const tr = P ? coche('tr') : true, re = P ? coche('re') : false;
