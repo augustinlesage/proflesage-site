@@ -66805,6 +66805,86 @@ Object.assign(window.CARTES_FC, {
     "subjonctif présent"
    ],
    "Au subjonctif, <i>nous</i> et <i>vous</i> prennent souvent <b><i>-ions, -iez</i></b> (<i>voyions, voyiez</i>, mais <i>ayons, ayez</i>)."
+  ],
+  [
+   "Il faut que je <b>……</b> <span class=\"vb-inf\">(partir · subjonctif présent)</span>.",
+   "parte",
+   [
+    "parte",
+    "pars",
+    "partisse"
+   ],
+   "Le <b>subjonctif présent</b> se forme sur le radical de la 3<sup>e</sup> personne du pluriel du présent + <i>-e, -es, -e, -ions, -iez, -ent</i> (<i>ils prennent → que tu prennes</i>). Formes irrégulières à retenir : <i>que je sois, que j’aie, que je puisse, que je sache, que je veuille, que j’aille, que je fasse</i>."
+  ],
+  [
+   "Je veux que tu <b>……</b> <span class=\"vb-inf\">(être · subjonctif présent)</span>.",
+   "sois",
+   [
+    "sois",
+    "es",
+    "soit"
+   ],
+   "Le <b>subjonctif présent</b> se forme sur le radical de la 3<sup>e</sup> personne du pluriel du présent + <i>-e, -es, -e, -ions, -iez, -ent</i> (<i>ils prennent → que tu prennes</i>). Formes irrégulières à retenir : <i>que je sois, que j’aie, que je puisse, que je sache, que je veuille, que j’aille, que je fasse</i>."
+  ],
+  [
+   "Il faut que nous <b>……</b> <span class=\"vb-inf\">(avoir · subjonctif présent)</span>.",
+   "ayons",
+   [
+    "ayons",
+    "avons",
+    "ayions"
+   ],
+   "Le <b>subjonctif présent</b> se forme sur le radical de la 3<sup>e</sup> personne du pluriel du présent + <i>-e, -es, -e, -ions, -iez, -ent</i> (<i>ils prennent → que tu prennes</i>). Formes irrégulières à retenir : <i>que je sois, que j’aie, que je puisse, que je sache, que je veuille, que j’aille, que je fasse</i>."
+  ],
+  [
+   "Elle souhaite que vous <b>……</b> <span class=\"vb-inf\">(pouvoir · subjonctif présent)</span>.",
+   "puissiez",
+   [
+    "puissiez",
+    "pouvez",
+    "pouviez"
+   ],
+   "Le <b>subjonctif présent</b> se forme sur le radical de la 3<sup>e</sup> personne du pluriel du présent + <i>-e, -es, -e, -ions, -iez, -ent</i> (<i>ils prennent → que tu prennes</i>). Formes irrégulières à retenir : <i>que je sois, que j’aie, que je puisse, que je sache, que je veuille, que j’aille, que je fasse</i>."
+  ],
+  [
+   "Il faut qu’ils <b>……</b> <span class=\"vb-inf\">(savoir · subjonctif présent)</span>.",
+   "sachent",
+   [
+    "sachent",
+    "savent",
+    "sachient"
+   ],
+   "Le <b>subjonctif présent</b> se forme sur le radical de la 3<sup>e</sup> personne du pluriel du présent + <i>-e, -es, -e, -ions, -iez, -ent</i> (<i>ils prennent → que tu prennes</i>). Formes irrégulières à retenir : <i>que je sois, que j’aie, que je puisse, que je sache, que je veuille, que j’aille, que je fasse</i>."
+  ],
+  [
+   "Je doute qu’elle <b>……</b> <span class=\"vb-inf\">(vouloir · subjonctif présent)</span>.",
+   "veuille",
+   [
+    "veuille",
+    "veut",
+    "voudrait"
+   ],
+   "Le <b>subjonctif présent</b> se forme sur le radical de la 3<sup>e</sup> personne du pluriel du présent + <i>-e, -es, -e, -ions, -iez, -ent</i> (<i>ils prennent → que tu prennes</i>). Formes irrégulières à retenir : <i>que je sois, que j’aie, que je puisse, que je sache, que je veuille, que j’aille, que je fasse</i>."
+  ],
+  [
+   "Il faut que tu <b>……</b> <span class=\"vb-inf\">(prendre · subjonctif présent)</span>.",
+   "prennes",
+   [
+    "prennes",
+    "prends",
+    "prendes"
+   ],
+   "Le <b>subjonctif présent</b> se forme sur le radical de la 3<sup>e</sup> personne du pluriel du présent + <i>-e, -es, -e, -ions, -iez, -ent</i> (<i>ils prennent → que tu prennes</i>). Formes irrégulières à retenir : <i>que je sois, que j’aie, que je puisse, que je sache, que je veuille, que j’aille, que je fasse</i>."
+  ],
+  [
+   "Attends que je <b>……</b> <span class=\"vb-inf\">(finir · subjonctif présent)</span>.",
+   "finisse",
+   [
+    "finisse",
+    "finis",
+    "finit"
+   ],
+   "Le <b>subjonctif présent</b> se forme sur le radical de la 3<sup>e</sup> personne du pluriel du présent + <i>-e, -es, -e, -ions, -iez, -ent</i> (<i>ils prennent → que tu prennes</i>). Formes irrégulières à retenir : <i>que je sois, que j’aie, que je puisse, que je sache, que je veuille, que j’aille, que je fasse</i>."
   ]
  ],
  "ceint:conjugaison-4-marron": [
@@ -77925,6 +78005,106 @@ Object.assign(window.CARTES_FC, {
     "un livre"
    ],
    "On enrichit un GN avec une <b>épithète</b> ou un <b>complément du nom</b> ; un verbe forme une phrase."
+  ],
+  [
+   "Dans <i>un pull en laine</i>, <i>en laine</i> est…",
+   "un complément du nom",
+   [
+    "un adjectif épithète",
+    "un complément du nom",
+    "un COD"
+   ],
+   "L’<b>adjectif épithète</b> est un seul mot qui s’accorde avec le nom. Le <b>complément du nom</b> est introduit par une <b>préposition</b> (<i>de, à, en</i>) et ne s’accorde pas."
+  ],
+  [
+   "Dans <i>un pull chaud</i>, <i>chaud</i> est…",
+   "un adjectif épithète",
+   [
+    "un adjectif épithète",
+    "un complément du nom",
+    "un COD"
+   ],
+   "L’<b>adjectif épithète</b> est un seul mot qui s’accorde avec le nom. Le <b>complément du nom</b> est introduit par une <b>préposition</b> (<i>de, à, en</i>) et ne s’accorde pas."
+  ],
+  [
+   "Dans <i>le vélo de ma cousine</i>, <i>de ma cousine</i> est…",
+   "un complément du nom",
+   [
+    "un adjectif épithète",
+    "un complément du nom",
+    "un COD"
+   ],
+   "L’<b>adjectif épithète</b> est un seul mot qui s’accorde avec le nom. Le <b>complément du nom</b> est introduit par une <b>préposition</b> (<i>de, à, en</i>) et ne s’accorde pas."
+  ],
+  [
+   "Dans <i>une soirée magnifique</i>, <i>magnifique</i> est…",
+   "un adjectif épithète",
+   [
+    "un adjectif épithète",
+    "un complément du nom",
+    "un COD"
+   ],
+   "L’<b>adjectif épithète</b> est un seul mot qui s’accorde avec le nom. Le <b>complément du nom</b> est introduit par une <b>préposition</b> (<i>de, à, en</i>) et ne s’accorde pas."
+  ],
+  [
+   "Dans <i>une tasse à café</i>, <i>à café</i> est…",
+   "un complément du nom",
+   [
+    "un adjectif épithète",
+    "un complément du nom",
+    "un COD"
+   ],
+   "L’<b>adjectif épithète</b> est un seul mot qui s’accorde avec le nom. Le <b>complément du nom</b> est introduit par une <b>préposition</b> (<i>de, à, en</i>) et ne s’accorde pas."
+  ],
+  [
+   "Dans <i>un énorme gâteau</i>, <i>énorme</i> est…",
+   "un adjectif épithète",
+   [
+    "un adjectif épithète",
+    "un complément du nom",
+    "un COD"
+   ],
+   "L’<b>adjectif épithète</b> est un seul mot qui s’accorde avec le nom. Le <b>complément du nom</b> est introduit par une <b>préposition</b> (<i>de, à, en</i>) et ne s’accorde pas."
+  ],
+  [
+   "Dans <i>le chant des oiseaux</i>, <i>des oiseaux</i> est…",
+   "un complément du nom",
+   [
+    "un adjectif épithète",
+    "un complément du nom",
+    "un COD"
+   ],
+   "L’<b>adjectif épithète</b> est un seul mot qui s’accorde avec le nom. Le <b>complément du nom</b> est introduit par une <b>préposition</b> (<i>de, à, en</i>) et ne s’accorde pas."
+  ],
+  [
+   "Dans <i>une voiture rouge</i>, <i>rouge</i> est…",
+   "un adjectif épithète",
+   [
+    "un adjectif épithète",
+    "un complément du nom",
+    "un COD"
+   ],
+   "L’<b>adjectif épithète</b> est un seul mot qui s’accorde avec le nom. Le <b>complément du nom</b> est introduit par une <b>préposition</b> (<i>de, à, en</i>) et ne s’accorde pas."
+  ],
+  [
+   "Dans <i>une machine à laver</i>, <i>à laver</i> est…",
+   "un complément du nom",
+   [
+    "un adjectif épithète",
+    "un complément du nom",
+    "un COD"
+   ],
+   "L’<b>adjectif épithète</b> est un seul mot qui s’accorde avec le nom. Le <b>complément du nom</b> est introduit par une <b>préposition</b> (<i>de, à, en</i>) et ne s’accorde pas."
+  ],
+  [
+   "Dans <i>des fleurs parfumées</i>, <i>parfumées</i> est…",
+   "un adjectif épithète",
+   [
+    "un adjectif épithète",
+    "un complément du nom",
+    "un COD"
+   ],
+   "L’<b>adjectif épithète</b> est un seul mot qui s’accorde avec le nom. Le <b>complément du nom</b> est introduit par une <b>préposition</b> (<i>de, à, en</i>) et ne s’accorde pas."
   ]
  ],
  "ceint:homophones-3-blanche": [
@@ -82174,6 +82354,126 @@ Object.assign(window.CARTES_FC, {
     "cent"
    ],
    "<b><i>sans</i></b> est une préposition, contraire de <i>avec</i>."
+  ],
+  [
+   "Nous sommes sortis <b>……</b> parapluie.",
+   "sans",
+   [
+    "sans",
+    "cent",
+    "s’en",
+    "sent",
+    "sang"
+   ],
+   "<b><i>sans</i></b> est une préposition, contraire de <i>avec</i>."
+  ],
+  [
+   "Mon arrière-grand-mère a fêté ses <b>……</b> ans.",
+   "cent",
+   [
+    "sans",
+    "cent",
+    "s’en",
+    "sent",
+    "sang"
+   ],
+   "<b><i>cent</i></b> est un nombre (100)."
+  ],
+  [
+   "Le chat <b>……</b> va par la fenêtre.",
+   "s’en",
+   [
+    "sans",
+    "cent",
+    "s’en",
+    "sent",
+    "sang"
+   ],
+   "<b><i>s’en</i></b> = <i>se</i> + <i>en</i> : on peut conjuguer (<i>je m’en, tu t’en</i>)."
+  ],
+  [
+   "Cette fleur <b>……</b> bon.",
+   "sent",
+   [
+    "sans",
+    "cent",
+    "s’en",
+    "sent",
+    "sang"
+   ],
+   "<b><i>sent</i></b> est le verbe <i>sentir</i> : on peut dire <i>sentait</i>."
+  ],
+  [
+   "Il s’est coupé : le <b>……</b> coule.",
+   "sang",
+   [
+    "sans",
+    "cent",
+    "s’en",
+    "sent",
+    "sang"
+   ],
+   "<b><i>sang</i></b> est le nom du liquide rouge qui circule dans le corps."
+  ],
+  [
+   "Elle part <b>……</b> dire au revoir.",
+   "sans",
+   [
+    "sans",
+    "cent",
+    "s’en",
+    "sent",
+    "sang"
+   ],
+   "<b><i>sans</i></b> est une préposition, contraire de <i>avec</i>."
+  ],
+  [
+   "Il <b>……</b> souvient très bien.",
+   "s’en",
+   [
+    "sans",
+    "cent",
+    "s’en",
+    "sent",
+    "sang"
+   ],
+   "<b><i>s’en</i></b> = <i>se</i> + <i>en</i> : on peut conjuguer (<i>je m’en, tu t’en</i>)."
+  ],
+  [
+   "Ce gâteau <b>……</b> la vanille.",
+   "sent",
+   [
+    "sans",
+    "cent",
+    "s’en",
+    "sent",
+    "sang"
+   ],
+   "<b><i>sent</i></b> est le verbe <i>sentir</i> : on peut dire <i>sentait</i>."
+  ],
+  [
+   "Le stade peut accueillir <b>……</b> personnes de plus.",
+   "cent",
+   [
+    "sans",
+    "cent",
+    "s’en",
+    "sent",
+    "sang"
+   ],
+   "<b><i>cent</i></b> est un nombre (100)."
+  ],
+  [
+   "Il a donné son <b>……</b> à l’hôpital.",
+   "sang",
+   [
+    "sans",
+    "cent",
+    "s’en",
+    "sent",
+    "sang"
+   ],
+   "<b><i>sang</i></b> est le nom du liquide rouge qui circule dans le corps."
   ]
  ],
  "ceint:homophones-5-blanche": [
@@ -88638,6 +88938,114 @@ Object.assign(window.CARTES_FC, {
     "tendis"
    ],
    "Les mots invariables ne prennent <b>jamais de marque d’accord</b> ; leur orthographe se mémorise."
+  ],
+  [
+   "Il travaille <b>……</b> : il réussira.",
+   "beaucoup",
+   [
+    "beaucoup",
+    "beaucoups"
+   ],
+   "Les <b>mots invariables</b> (adverbes, prépositions, conjonctions) ne s’accordent jamais : ils ne prennent ni <i>-s</i> ni <i>-e</i>. Leur orthographe s’apprend par cœur (<i>beaucoup, après, depuis, toujours, déjà, très, malgré</i>)."
+  ],
+  [
+   "Nous partirons <b>……</b> le repas.",
+   "après",
+   [
+    "après",
+    "aprés"
+   ],
+   "Les <b>mots invariables</b> (adverbes, prépositions, conjonctions) ne s’accordent jamais : ils ne prennent ni <i>-s</i> ni <i>-e</i>. Leur orthographe s’apprend par cœur (<i>beaucoup, après, depuis, toujours, déjà, très, malgré</i>)."
+  ],
+  [
+   "Il pleut <b>……</b> ce matin.",
+   "depuis",
+   [
+    "depuis",
+    "depuit"
+   ],
+   "Les <b>mots invariables</b> (adverbes, prépositions, conjonctions) ne s’accordent jamais : ils ne prennent ni <i>-s</i> ni <i>-e</i>. Leur orthographe s’apprend par cœur (<i>beaucoup, après, depuis, toujours, déjà, très, malgré</i>)."
+  ],
+  [
+   "Range ta chambre <b>……</b> !",
+   "aussitôt",
+   [
+    "aussitôt",
+    "aussitot"
+   ],
+   "Les <b>mots invariables</b> (adverbes, prépositions, conjonctions) ne s’accordent jamais : ils ne prennent ni <i>-s</i> ni <i>-e</i>. Leur orthographe s’apprend par cœur (<i>beaucoup, après, depuis, toujours, déjà, très, malgré</i>)."
+  ],
+  [
+   "Ce film est <b>……</b> trop long.",
+   "vraiment",
+   [
+    "vraiment",
+    "vraiement"
+   ],
+   "Les <b>mots invariables</b> (adverbes, prépositions, conjonctions) ne s’accordent jamais : ils ne prennent ni <i>-s</i> ni <i>-e</i>. Leur orthographe s’apprend par cœur (<i>beaucoup, après, depuis, toujours, déjà, très, malgré</i>)."
+  ],
+  [
+   "Ils sont arrivés <b>……</b> en même temps.",
+   "presque",
+   [
+    "presque",
+    "presques"
+   ],
+   "Les <b>mots invariables</b> (adverbes, prépositions, conjonctions) ne s’accordent jamais : ils ne prennent ni <i>-s</i> ni <i>-e</i>. Leur orthographe s’apprend par cœur (<i>beaucoup, après, depuis, toujours, déjà, très, malgré</i>)."
+  ],
+  [
+   "Il faut <b>……</b> se brosser les dents.",
+   "toujours",
+   [
+    "toujours",
+    "toujour"
+   ],
+   "Les <b>mots invariables</b> (adverbes, prépositions, conjonctions) ne s’accordent jamais : ils ne prennent ni <i>-s</i> ni <i>-e</i>. Leur orthographe s’apprend par cœur (<i>beaucoup, après, depuis, toujours, déjà, très, malgré</i>)."
+  ],
+  [
+   "Je me suis levé <b>……</b> tôt.",
+   "très",
+   [
+    "très",
+    "trés"
+   ],
+   "Les <b>mots invariables</b> (adverbes, prépositions, conjonctions) ne s’accordent jamais : ils ne prennent ni <i>-s</i> ni <i>-e</i>. Leur orthographe s’apprend par cœur (<i>beaucoup, après, depuis, toujours, déjà, très, malgré</i>)."
+  ],
+  [
+   "Elle a <b>……</b> fini ses devoirs.",
+   "déjà",
+   [
+    "déjà",
+    "déja"
+   ],
+   "Les <b>mots invariables</b> (adverbes, prépositions, conjonctions) ne s’accordent jamais : ils ne prennent ni <i>-s</i> ni <i>-e</i>. Leur orthographe s’apprend par cœur (<i>beaucoup, après, depuis, toujours, déjà, très, malgré</i>)."
+  ],
+  [
+   "Il est arrivé <b>……</b> moi.",
+   "avant",
+   [
+    "avant",
+    "avent"
+   ],
+   "Les <b>mots invariables</b> (adverbes, prépositions, conjonctions) ne s’accordent jamais : ils ne prennent ni <i>-s</i> ni <i>-e</i>. Leur orthographe s’apprend par cœur (<i>beaucoup, après, depuis, toujours, déjà, très, malgré</i>)."
+  ],
+  [
+   "Nous mangeons <b>……</b> à midi.",
+   "ensemble",
+   [
+    "ensemble",
+    "ensembles"
+   ],
+   "Les <b>mots invariables</b> (adverbes, prépositions, conjonctions) ne s’accordent jamais : ils ne prennent ni <i>-s</i> ni <i>-e</i>. Leur orthographe s’apprend par cœur (<i>beaucoup, après, depuis, toujours, déjà, très, malgré</i>)."
+  ],
+  [
+   "<b>……</b> la pluie, nous sommes sortis.",
+   "Malgré",
+   [
+    "Malgré",
+    "Malgrés"
+   ],
+   "Les <b>mots invariables</b> (adverbes, prépositions, conjonctions) ne s’accordent jamais : ils ne prennent ni <i>-s</i> ni <i>-e</i>. Leur orthographe s’apprend par cœur (<i>beaucoup, après, depuis, toujours, déjà, très, malgré</i>)."
   ]
  ],
  "ceint:orthographe-4-orange": [
@@ -91622,6 +92030,96 @@ Object.assign(window.CARTES_FC, {
     "là"
    ],
    "L’accent grave distingue des mots : <b><i>à</i></b> (préposition) / <i>a</i> (verbe avoir), <b><i>là</i></b> (lieu) / <i>la</i>, <b><i>où</i></b> (lieu) / <i>ou</i> (choix)."
+  ],
+  [
+   "Ma <b>……</b> prépare le repas.",
+   "mère",
+   [
+    "mère",
+    "mére",
+    "mêre"
+   ],
+   "L’<b>accent aigu</b> (<i>é</i>) se prononce [e] fermé ; l’<b>accent grave</b> (<i>è</i>) se prononce [ɛ] ouvert, souvent devant une syllabe avec un <i>e</i> muet (<i>mère, lièvre</i>) ; l’<b>accent circonflexe</b> remplace souvent un ancien <i>s</i> (<i>fête → festival, tête</i>). Pas d’accent sur un <i>e</i> suivi de deux consonnes (<i>fauvette</i>)."
+  ],
+  [
+   "Il fait très chaud en <b>……</b>.",
+   "été",
+   [
+    "été",
+    "èté",
+    "étè"
+   ],
+   "L’<b>accent aigu</b> (<i>é</i>) se prononce [e] fermé ; l’<b>accent grave</b> (<i>è</i>) se prononce [ɛ] ouvert, souvent devant une syllabe avec un <i>e</i> muet (<i>mère, lièvre</i>) ; l’<b>accent circonflexe</b> remplace souvent un ancien <i>s</i> (<i>fête → festival, tête</i>). Pas d’accent sur un <i>e</i> suivi de deux consonnes (<i>fauvette</i>)."
+  ],
+  [
+   "Le <b>……</b> mange des carottes.",
+   "lièvre",
+   [
+    "lièvre",
+    "liévre",
+    "lievre"
+   ],
+   "L’<b>accent aigu</b> (<i>é</i>) se prononce [e] fermé ; l’<b>accent grave</b> (<i>è</i>) se prononce [ɛ] ouvert, souvent devant une syllabe avec un <i>e</i> muet (<i>mère, lièvre</i>) ; l’<b>accent circonflexe</b> remplace souvent un ancien <i>s</i> (<i>fête → festival, tête</i>). Pas d’accent sur un <i>e</i> suivi de deux consonnes (<i>fauvette</i>)."
+  ],
+  [
+   "Nous allons à la <b>……</b>.",
+   "fête",
+   [
+    "fête",
+    "féte",
+    "fète"
+   ],
+   "L’<b>accent aigu</b> (<i>é</i>) se prononce [e] fermé ; l’<b>accent grave</b> (<i>è</i>) se prononce [ɛ] ouvert, souvent devant une syllabe avec un <i>e</i> muet (<i>mère, lièvre</i>) ; l’<b>accent circonflexe</b> remplace souvent un ancien <i>s</i> (<i>fête → festival, tête</i>). Pas d’accent sur un <i>e</i> suivi de deux consonnes (<i>fauvette</i>)."
+  ],
+  [
+   "Elle a les cheveux <b>……</b>.",
+   "très longs",
+   [
+    "très longs",
+    "trés longs",
+    "tres longs"
+   ],
+   "L’<b>accent aigu</b> (<i>é</i>) se prononce [e] fermé ; l’<b>accent grave</b> (<i>è</i>) se prononce [ɛ] ouvert, souvent devant une syllabe avec un <i>e</i> muet (<i>mère, lièvre</i>) ; l’<b>accent circonflexe</b> remplace souvent un ancien <i>s</i> (<i>fête → festival, tête</i>). Pas d’accent sur un <i>e</i> suivi de deux consonnes (<i>fauvette</i>)."
+  ],
+  [
+   "La <b>……</b> est tombée cette nuit.",
+   "neige",
+   [
+    "neige",
+    "néige",
+    "nèige"
+   ],
+   "L’<b>accent aigu</b> (<i>é</i>) se prononce [e] fermé ; l’<b>accent grave</b> (<i>è</i>) se prononce [ɛ] ouvert, souvent devant une syllabe avec un <i>e</i> muet (<i>mère, lièvre</i>) ; l’<b>accent circonflexe</b> remplace souvent un ancien <i>s</i> (<i>fête → festival, tête</i>). Pas d’accent sur un <i>e</i> suivi de deux consonnes (<i>fauvette</i>)."
+  ],
+  [
+   "Ce <b>……</b> est délicieux.",
+   "gâteau",
+   [
+    "gâteau",
+    "gateau",
+    "gàteau"
+   ],
+   "L’<b>accent aigu</b> (<i>é</i>) se prononce [e] fermé ; l’<b>accent grave</b> (<i>è</i>) se prononce [ɛ] ouvert, souvent devant une syllabe avec un <i>e</i> muet (<i>mère, lièvre</i>) ; l’<b>accent circonflexe</b> remplace souvent un ancien <i>s</i> (<i>fête → festival, tête</i>). Pas d’accent sur un <i>e</i> suivi de deux consonnes (<i>fauvette</i>)."
+  ],
+  [
+   "J’ai mal à la <b>……</b>.",
+   "tête",
+   [
+    "tête",
+    "téte",
+    "tète"
+   ],
+   "L’<b>accent aigu</b> (<i>é</i>) se prononce [e] fermé ; l’<b>accent grave</b> (<i>è</i>) se prononce [ɛ] ouvert, souvent devant une syllabe avec un <i>e</i> muet (<i>mère, lièvre</i>) ; l’<b>accent circonflexe</b> remplace souvent un ancien <i>s</i> (<i>fête → festival, tête</i>). Pas d’accent sur un <i>e</i> suivi de deux consonnes (<i>fauvette</i>)."
+  ],
+  [
+   "La <b>……</b> chante dans l’arbre.",
+   "fauvette",
+   [
+    "fauvette",
+    "fauvétte",
+    "fauvète"
+   ],
+   "L’<b>accent aigu</b> (<i>é</i>) se prononce [e] fermé ; l’<b>accent grave</b> (<i>è</i>) se prononce [ɛ] ouvert, souvent devant une syllabe avec un <i>e</i> muet (<i>mère, lièvre</i>) ; l’<b>accent circonflexe</b> remplace souvent un ancien <i>s</i> (<i>fête → festival, tête</i>). Pas d’accent sur un <i>e</i> suivi de deux consonnes (<i>fauvette</i>)."
   ]
  ],
  "ceint:orthographe-6-orange": [
@@ -96868,21 +97366,13 @@ Object.assign(window.CARTES_FC, {
   [
    "Dans quelle phrase <i>aiguille</i> désigne-t-il une partie de l’horloge ?",
    "L’aiguille indique midi.",
-   [
-    "Elle enfile son aiguille.",
-    "L’aiguille indique midi.",
-    "Les aiguilles du pin piquent."
-   ],
+   ["Elle enfile son aiguille.", "L’aiguille indique midi.", "Les aiguilles du pin piquent."],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
    "Dans quelle phrase <i>glace</i> désigne-t-il un dessert ?",
    "Il mange une glace au citron.",
-   [
-    "Il se regarde dans la glace.",
-    "Le lac est couvert de glace.",
-    "Il mange une glace au citron."
-   ],
+   ["Il se regarde dans la glace.", "Le lac est couvert de glace.", "Il mange une glace au citron."],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
@@ -98412,6 +98902,126 @@ Object.assign(window.CARTES_FC, {
     "rond"
    ],
    "Les autres mots ont le <b>même générique</b> ; l’intrus n’en fait pas partie."
+  ],
+  [
+   "Quel mot est l’hyperonyme de <i>pomme, poire, banane</i> ?",
+   "fruit",
+   [
+    "fruit",
+    "arbre",
+    "dessert"
+   ],
+   "L’<b>hyperonyme</b> est le mot général qui désigne toute une catégorie (<i>fruit</i>) ; les <b>hyponymes</b> sont les mots particuliers de cette catégorie (<i>pomme, poire</i>). Attention : <i>arbre</i> ou <i>dessert</i> sont liés au thème, mais ne désignent pas la catégorie."
+  ],
+  [
+   "Quel mot est l’hyperonyme de <i>marteau, tournevis, scie</i> ?",
+   "outil",
+   [
+    "outil",
+    "bricolage",
+    "atelier"
+   ],
+   "L’<b>hyperonyme</b> est le mot général qui désigne toute une catégorie (<i>fruit</i>) ; les <b>hyponymes</b> sont les mots particuliers de cette catégorie (<i>pomme, poire</i>). Attention : <i>arbre</i> ou <i>dessert</i> sont liés au thème, mais ne désignent pas la catégorie."
+  ],
+  [
+   "Quel mot est l’hyperonyme de <i>chêne, sapin, bouleau</i> ?",
+   "arbre",
+   [
+    "arbre",
+    "forêt",
+    "bois"
+   ],
+   "L’<b>hyperonyme</b> est le mot général qui désigne toute une catégorie (<i>fruit</i>) ; les <b>hyponymes</b> sont les mots particuliers de cette catégorie (<i>pomme, poire</i>). Attention : <i>arbre</i> ou <i>dessert</i> sont liés au thème, mais ne désignent pas la catégorie."
+  ],
+  [
+   "Quel mot est l’hyperonyme de <i>moineau, merle, pigeon</i> ?",
+   "oiseau",
+   [
+    "oiseau",
+    "nid",
+    "plume"
+   ],
+   "L’<b>hyperonyme</b> est le mot général qui désigne toute une catégorie (<i>fruit</i>) ; les <b>hyponymes</b> sont les mots particuliers de cette catégorie (<i>pomme, poire</i>). Attention : <i>arbre</i> ou <i>dessert</i> sont liés au thème, mais ne désignent pas la catégorie."
+  ],
+  [
+   "Quel mot est l’hyperonyme de <i>jupe, pantalon, chemise</i> ?",
+   "vêtement",
+   [
+    "vêtement",
+    "armoire",
+    "tissu"
+   ],
+   "L’<b>hyperonyme</b> est le mot général qui désigne toute une catégorie (<i>fruit</i>) ; les <b>hyponymes</b> sont les mots particuliers de cette catégorie (<i>pomme, poire</i>). Attention : <i>arbre</i> ou <i>dessert</i> sont liés au thème, mais ne désignent pas la catégorie."
+  ],
+  [
+   "Quel mot est l’hyperonyme de <i>bleu, rouge, jaune</i> ?",
+   "couleur",
+   [
+    "couleur",
+    "peinture",
+    "arc-en-ciel"
+   ],
+   "L’<b>hyperonyme</b> est le mot général qui désigne toute une catégorie (<i>fruit</i>) ; les <b>hyponymes</b> sont les mots particuliers de cette catégorie (<i>pomme, poire</i>). Attention : <i>arbre</i> ou <i>dessert</i> sont liés au thème, mais ne désignent pas la catégorie."
+  ],
+  [
+   "Quel mot est l’hyperonyme de <i>lundi, mardi, jeudi</i> ?",
+   "jour",
+   [
+    "jour",
+    "semaine",
+    "calendrier"
+   ],
+   "L’<b>hyperonyme</b> est le mot général qui désigne toute une catégorie (<i>fruit</i>) ; les <b>hyponymes</b> sont les mots particuliers de cette catégorie (<i>pomme, poire</i>). Attention : <i>arbre</i> ou <i>dessert</i> sont liés au thème, mais ne désignent pas la catégorie."
+  ],
+  [
+   "Quel mot est l’hyperonyme de <i>voiture, bus, train</i> ?",
+   "véhicule",
+   [
+    "véhicule",
+    "route",
+    "voyage"
+   ],
+   "L’<b>hyperonyme</b> est le mot général qui désigne toute une catégorie (<i>fruit</i>) ; les <b>hyponymes</b> sont les mots particuliers de cette catégorie (<i>pomme, poire</i>). Attention : <i>arbre</i> ou <i>dessert</i> sont liés au thème, mais ne désignent pas la catégorie."
+  ],
+  [
+   "Quel mot est un hyponyme de <i>sport</i> ?",
+   "le judo",
+   [
+    "le judo",
+    "le stade",
+    "le ballon"
+   ],
+   "Un <b>hyponyme</b> désigne un élément particulier d’une catégorie : <i>le judo</i> est un sport, <i>la baleine</i> est un mammifère (le requin est un poisson)."
+  ],
+  [
+   "Quel mot est un hyponyme de <i>meuble</i> ?",
+   "une armoire",
+   [
+    "une armoire",
+    "une maison",
+    "un tapis"
+   ],
+   "Un <b>hyponyme</b> désigne un élément particulier d’une catégorie : <i>le judo</i> est un sport, <i>la baleine</i> est un mammifère (le requin est un poisson)."
+  ],
+  [
+   "Quel mot est un hyponyme de <i>métier</i> ?",
+   "boulanger",
+   [
+    "boulanger",
+    "travail",
+    "usine"
+   ],
+   "Un <b>hyponyme</b> désigne un élément particulier d’une catégorie : <i>le judo</i> est un sport, <i>la baleine</i> est un mammifère (le requin est un poisson)."
+  ],
+  [
+   "Quel mot est un hyponyme de <i>mammifère</i> ?",
+   "la baleine",
+   [
+    "la baleine",
+    "le requin",
+    "la tortue"
+   ],
+   "Un <b>hyponyme</b> désigne un élément particulier d’une catégorie : <i>le judo</i> est un sport, <i>la baleine</i> est un mammifère (le requin est un poisson)."
   ]
  ],
  "ceint:vocabulaire-6-jaune": [
