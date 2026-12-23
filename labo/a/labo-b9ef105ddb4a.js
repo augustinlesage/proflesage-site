@@ -64182,6 +64182,208 @@ Object.assign(window.CARTES_FC, {
    ==================================================================== */
 window.CARTES_FC = window.CARTES_FC || {};
 Object.assign(window.CARTES_FC, {
+ "ceint:conjugaison-3-bleue": [
+  [
+   "<i>Je suis content que tu ___ ton examen. (réussir)</i> (subjonctif passé)",
+   "aies réussi",
+   [
+    "aies réussi",
+    "as réussi",
+    "réussisses"
+   ],
+   "Subjonctif passé = <b>auxiliaire au subjonctif présent</b> (<i>aie, ait, ayons… / sois, soit, soyons…</i>) + participe passé. Il présente l’action comme <b>accomplie</b>."
+  ],
+  [
+   "<i>Il faut que vous ___ avant midi. (finir)</i> (subjonctif passé)",
+   "ayez fini",
+   [
+    "ayez fini",
+    "avez fini",
+    "aurez fini"
+   ],
+   "Subjonctif passé = <b>auxiliaire au subjonctif présent</b> (<i>aie, ait, ayons… / sois, soit, soyons…</i>) + participe passé. Il présente l’action comme <b>accomplie</b>."
+  ],
+  [
+   "<i>Bien qu’elle ___ tôt, elle est fatiguée. (se coucher)</i> (subjonctif passé)",
+   "se soit couchée",
+   [
+    "se soit couchée",
+    "s’est couchée",
+    "se couche"
+   ],
+   "Subjonctif passé = <b>auxiliaire au subjonctif présent</b> (<i>aie, ait, ayons… / sois, soit, soyons…</i>) + participe passé. Il présente l’action comme <b>accomplie</b>."
+  ],
+  [
+   "<i>Je regrette qu’ils ___ si vite. (partir)</i> (subjonctif passé)",
+   "soient partis",
+   [
+    "soient partis",
+    "sont partis",
+    "partent"
+   ],
+   "Subjonctif passé = <b>auxiliaire au subjonctif présent</b> (<i>aie, ait, ayons… / sois, soit, soyons…</i>) + participe passé. Il présente l’action comme <b>accomplie</b>."
+  ],
+  [
+   "<i>Il est possible qu’il ___ son train. (rater)</i> (subjonctif passé)",
+   "ait raté",
+   [
+    "ait raté",
+    "a raté",
+    "aura raté"
+   ],
+   "Subjonctif passé = <b>auxiliaire au subjonctif présent</b> (<i>aie, ait, ayons… / sois, soit, soyons…</i>) + participe passé. Il présente l’action comme <b>accomplie</b>."
+  ],
+  [
+   "<i>Je doute que nous ___ assez. (travailler)</i> (subjonctif passé)",
+   "ayons travaillé",
+   [
+    "ayons travaillé",
+    "avons travaillé",
+    "aurons travaillé"
+   ],
+   "Subjonctif passé = <b>auxiliaire au subjonctif présent</b> (<i>aie, ait, ayons… / sois, soit, soyons…</i>) + participe passé. Il présente l’action comme <b>accomplie</b>."
+  ],
+  [
+   "<i>Avant que tu ___ , range tes affaires. (sortir)</i> (subjonctif passé)",
+   "sois sorti",
+   [
+    "sois sorti",
+    "es sorti",
+    "seras sorti"
+   ],
+   "Subjonctif passé = <b>auxiliaire au subjonctif présent</b> (<i>aie, ait, ayons… / sois, soit, soyons…</i>) + participe passé. Il présente l’action comme <b>accomplie</b>."
+  ],
+  [
+   "<i>Je ne crois pas qu’elle ___ ce livre. (lire)</i> (subjonctif passé)",
+   "ait lu",
+   [
+    "ait lu",
+    "a lu",
+    "lira"
+   ],
+   "Subjonctif passé = <b>auxiliaire au subjonctif présent</b> (<i>aie, ait, ayons… / sois, soit, soyons…</i>) + participe passé. Il présente l’action comme <b>accomplie</b>."
+  ],
+  [
+   "<i>Il faut que les invités ___ avant huit heures. (arriver)</i> (subjonctif passé)",
+   "soient arrivés",
+   [
+    "soient arrivés",
+    "sont arrivés",
+    "seront arrivés"
+   ],
+   "Subjonctif passé = <b>auxiliaire au subjonctif présent</b> (<i>aie, ait, ayons… / sois, soit, soyons…</i>) + participe passé. Il présente l’action comme <b>accomplie</b>."
+  ],
+  [
+   "<i>Je suis heureux que vous ___ . (venir)</i> (subjonctif passé)",
+   "soyez venus",
+   [
+    "soyez venus",
+    "êtes venus",
+    "viendrez"
+   ],
+   "Subjonctif passé = <b>auxiliaire au subjonctif présent</b> (<i>aie, ait, ayons… / sois, soit, soyons…</i>) + participe passé. Il présente l’action comme <b>accomplie</b>."
+  ],
+  [
+   "<i>Bien qu’il ___ , il continue. (échouer)</i> (subjonctif passé)",
+   "ait échoué",
+   [
+    "ait échoué",
+    "a échoué",
+    "échouera"
+   ],
+   "Subjonctif passé = <b>auxiliaire au subjonctif présent</b> (<i>aie, ait, ayons… / sois, soit, soyons…</i>) + participe passé. Il présente l’action comme <b>accomplie</b>."
+  ],
+  [
+   "<i>Elle attendra jusqu’à ce que tu ___ . (rentrer)</i> (subjonctif passé)",
+   "sois rentré",
+   [
+    "sois rentré",
+    "es rentré",
+    "rentreras"
+   ],
+   "Subjonctif passé = <b>auxiliaire au subjonctif présent</b> (<i>aie, ait, ayons… / sois, soit, soyons…</i>) + participe passé. Il présente l’action comme <b>accomplie</b>."
+  ],
+  [
+   "<i>qu’il ait chanté</i> est au…",
+   "subjonctif passé",
+   [
+    "subjonctif présent",
+    "subjonctif passé",
+    "indicatif passé composé"
+   ],
+   "Auxiliaire au <b>subjonctif</b> (<i>ait, soyons, aies</i>) + participe → subjonctif passé ; auxiliaire à l’indicatif (<i>a, sommes</i>) → passé composé."
+  ],
+  [
+   "<i>qu’il chante</i> est au…",
+   "subjonctif présent",
+   [
+    "subjonctif présent",
+    "subjonctif passé",
+    "indicatif passé composé"
+   ],
+   "Auxiliaire au <b>subjonctif</b> (<i>ait, soyons, aies</i>) + participe → subjonctif passé ; auxiliaire à l’indicatif (<i>a, sommes</i>) → passé composé."
+  ],
+  [
+   "<i>qu’il a chanté</i> est au…",
+   "indicatif passé composé",
+   [
+    "subjonctif présent",
+    "subjonctif passé",
+    "indicatif passé composé"
+   ],
+   "Auxiliaire au <b>subjonctif</b> (<i>ait, soyons, aies</i>) + participe → subjonctif passé ; auxiliaire à l’indicatif (<i>a, sommes</i>) → passé composé."
+  ],
+  [
+   "<i>que nous soyons partis</i> est au…",
+   "subjonctif passé",
+   [
+    "subjonctif présent",
+    "subjonctif passé",
+    "indicatif passé composé"
+   ],
+   "Auxiliaire au <b>subjonctif</b> (<i>ait, soyons, aies</i>) + participe → subjonctif passé ; auxiliaire à l’indicatif (<i>a, sommes</i>) → passé composé."
+  ],
+  [
+   "<i>que nous partions</i> est au…",
+   "subjonctif présent",
+   [
+    "subjonctif présent",
+    "subjonctif passé",
+    "indicatif passé composé"
+   ],
+   "Auxiliaire au <b>subjonctif</b> (<i>ait, soyons, aies</i>) + participe → subjonctif passé ; auxiliaire à l’indicatif (<i>a, sommes</i>) → passé composé."
+  ],
+  [
+   "<i>que nous sommes partis</i> est au…",
+   "indicatif passé composé",
+   [
+    "subjonctif présent",
+    "subjonctif passé",
+    "indicatif passé composé"
+   ],
+   "Auxiliaire au <b>subjonctif</b> (<i>ait, soyons, aies</i>) + participe → subjonctif passé ; auxiliaire à l’indicatif (<i>a, sommes</i>) → passé composé."
+  ],
+  [
+   "<i>que tu aies vu</i> est au…",
+   "subjonctif passé",
+   [
+    "subjonctif présent",
+    "subjonctif passé",
+    "indicatif passé composé"
+   ],
+   "Auxiliaire au <b>subjonctif</b> (<i>ait, soyons, aies</i>) + participe → subjonctif passé ; auxiliaire à l’indicatif (<i>a, sommes</i>) → passé composé."
+  ],
+  [
+   "<i>que tu voies</i> est au…",
+   "subjonctif présent",
+   [
+    "subjonctif présent",
+    "subjonctif passé",
+    "indicatif passé composé"
+   ],
+   "Auxiliaire au <b>subjonctif</b> (<i>ait, soyons, aies</i>) + participe → subjonctif passé ; auxiliaire à l’indicatif (<i>a, sommes</i>) → passé composé."
+  ]
+ ],
  "ceint:conjugaison-3-jaune": [
   [
    "<i>Il <u>ouvrit</u> la lettre d’une main tremblante.</i> Quelle est la valeur du passé simple ?",
@@ -74081,6 +74283,410 @@ Object.assign(window.CARTES_FC, {
     "quatre"
    ],
    "Il y a <b>trois types</b> de phrases : déclarative, interrogative, impérative. L’exclamation est une <b>forme</b> qui peut s’ajouter à chacun."
+  ]
+ ],
+ "ceint:grammaire-6-jaune": [
+  [
+   "Dans <i>Elle chante doucement.</i>, <i>doucement</i> est…",
+   "un adverbe",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ; l’<b>adverbe</b> est invariable et précise un verbe, un adjectif ou un autre adverbe ; la <b>préposition</b> introduit un complément (<i>à, de, dans, pour, avec, sous</i>)."
+  ],
+  [
+   "Dans <i>Le chat dort sous la table.</i>, <i>sous</i> est…",
+   "une préposition",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ; l’<b>adverbe</b> est invariable et précise un verbe, un adjectif ou un autre adverbe ; la <b>préposition</b> introduit un complément (<i>à, de, dans, pour, avec, sous</i>)."
+  ],
+  [
+   "Dans <i>Nous partons demain.</i>, <i>Nous</i> est…",
+   "un pronom",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ; l’<b>adverbe</b> est invariable et précise un verbe, un adjectif ou un autre adverbe ; la <b>préposition</b> introduit un complément (<i>à, de, dans, pour, avec, sous</i>)."
+  ],
+  [
+   "Dans <i>Il marche vite.</i>, <i>vite</i> est…",
+   "un adverbe",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ; l’<b>adverbe</b> est invariable et précise un verbe, un adjectif ou un autre adverbe ; la <b>préposition</b> introduit un complément (<i>à, de, dans, pour, avec, sous</i>)."
+  ],
+  [
+   "Dans <i>Je pense à toi.</i>, <i>à</i> est…",
+   "une préposition",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ; l’<b>adverbe</b> est invariable et précise un verbe, un adjectif ou un autre adverbe ; la <b>préposition</b> introduit un complément (<i>à, de, dans, pour, avec, sous</i>)."
+  ],
+  [
+   "Dans <i>Ils jouent dehors.</i>, <i>Ils</i> est…",
+   "un pronom",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ; l’<b>adverbe</b> est invariable et précise un verbe, un adjectif ou un autre adverbe ; la <b>préposition</b> introduit un complément (<i>à, de, dans, pour, avec, sous</i>)."
+  ],
+  [
+   "Dans <i>C’est très beau.</i>, <i>très</i> est…",
+   "un adverbe",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ; l’<b>adverbe</b> est invariable et précise un verbe, un adjectif ou un autre adverbe ; la <b>préposition</b> introduit un complément (<i>à, de, dans, pour, avec, sous</i>)."
+  ],
+  [
+   "Dans <i>Le cadeau est pour Lina.</i>, <i>pour</i> est…",
+   "une préposition",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ; l’<b>adverbe</b> est invariable et précise un verbe, un adjectif ou un autre adverbe ; la <b>préposition</b> introduit un complément (<i>à, de, dans, pour, avec, sous</i>)."
+  ],
+  [
+   "Dans <i>Je la vois.</i>, <i>la</i> est…",
+   "un pronom",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ; l’<b>adverbe</b> est invariable et précise un verbe, un adjectif ou un autre adverbe ; la <b>préposition</b> introduit un complément (<i>à, de, dans, pour, avec, sous</i>)."
+  ],
+  [
+   "Dans <i>Il est souvent en retard.</i>, <i>souvent</i> est…",
+   "un adverbe",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ; l’<b>adverbe</b> est invariable et précise un verbe, un adjectif ou un autre adverbe ; la <b>préposition</b> introduit un complément (<i>à, de, dans, pour, avec, sous</i>)."
+  ],
+  [
+   "Dans <i>Elle part avec son frère.</i>, <i>avec</i> est…",
+   "une préposition",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ; l’<b>adverbe</b> est invariable et précise un verbe, un adjectif ou un autre adverbe ; la <b>préposition</b> introduit un complément (<i>à, de, dans, pour, avec, sous</i>)."
+  ],
+  [
+   "Dans <i>Tu viens ?</i>, <i>Tu</i> est…",
+   "un pronom",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ; l’<b>adverbe</b> est invariable et précise un verbe, un adjectif ou un autre adverbe ; la <b>préposition</b> introduit un complément (<i>à, de, dans, pour, avec, sous</i>)."
+  ],
+  [
+   "Dans <i>Nous habitons ici.</i>, <i>ici</i> est…",
+   "un adverbe",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ; l’<b>adverbe</b> est invariable et précise un verbe, un adjectif ou un autre adverbe ; la <b>préposition</b> introduit un complément (<i>à, de, dans, pour, avec, sous</i>)."
+  ],
+  [
+   "Dans <i>Il a rangé ses livres dans son cartable.</i>, <i>dans</i> est…",
+   "une préposition",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ; l’<b>adverbe</b> est invariable et précise un verbe, un adjectif ou un autre adverbe ; la <b>préposition</b> introduit un complément (<i>à, de, dans, pour, avec, sous</i>)."
+  ],
+  [
+   "Dans <i>Ce stylo est le mien.</i>, <i>le mien</i> est…",
+   "un pronom",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ; l’<b>adverbe</b> est invariable et précise un verbe, un adjectif ou un autre adverbe ; la <b>préposition</b> introduit un complément (<i>à, de, dans, pour, avec, sous</i>)."
+  ],
+  [
+   "Dans <i>Il ne mange jamais de viande.</i>, <i>jamais</i> est…",
+   "un adverbe",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ; l’<b>adverbe</b> est invariable et précise un verbe, un adjectif ou un autre adverbe ; la <b>préposition</b> introduit un complément (<i>à, de, dans, pour, avec, sous</i>)."
+  ],
+  [
+   "Quel mot est une préposition ?",
+   "chez",
+   [
+    "chez",
+    "bien",
+    "elle"
+   ],
+   "On reconnait la classe d’un mot à son <b>rôle</b> dans la phrase."
+  ],
+  [
+   "Quel mot est un adverbe ?",
+   "lentement",
+   [
+    "lentement",
+    "lent",
+    "lenteur"
+   ],
+   "On reconnait la classe d’un mot à son <b>rôle</b> dans la phrase."
+  ],
+  [
+   "Quel mot est un pronom ?",
+   "nous",
+   [
+    "nous",
+    "notre",
+    "nos"
+   ],
+   "On reconnait la classe d’un mot à son <b>rôle</b> dans la phrase."
+  ],
+  [
+   "Dans <i>Sami mange une pomme. Il la trouve bonne.</i>, <i>la</i> remplace…",
+   "une pomme",
+   [
+    "une pomme",
+    "Sami",
+    "bonne"
+   ],
+   "On reconnait la classe d’un mot à son <b>rôle</b> dans la phrase."
+  ]
+ ],
+ "ceint:grammaire-6-orange": [
+  [
+   "Dans <i>Le soir, mon grand-père raconte des histoires.</i>, le sujet est…",
+   "mon grand-père",
+   [
+    "Le soir",
+    "mon grand-père",
+    "des histoires"
+   ],
+   "On trouve le sujet avec <b><i>c’est… qui</i></b> ou <b><i>qui est-ce qui ?</i></b> avant le verbe. Il peut être placé <b>après</b> le verbe ou loin de lui."
+  ],
+  [
+   "Dans <i>Dans la mare nagent des canards.</i>, le sujet est…",
+   "des canards",
+   [
+    "la mare",
+    "nagent",
+    "des canards"
+   ],
+   "On trouve le sujet avec <b><i>c’est… qui</i></b> ou <b><i>qui est-ce qui ?</i></b> avant le verbe. Il peut être placé <b>après</b> le verbe ou loin de lui."
+  ],
+  [
+   "Dans <i>Les élèves de la classe préparent un spectacle.</i>, le sujet est…",
+   "Les élèves de la classe",
+   [
+    "Les élèves de la classe",
+    "la classe",
+    "un spectacle"
+   ],
+   "On trouve le sujet avec <b><i>c’est… qui</i></b> ou <b><i>qui est-ce qui ?</i></b> avant le verbe. Il peut être placé <b>après</b> le verbe ou loin de lui."
+  ],
+  [
+   "Dans <i>Courir vite fatigue.</i>, le sujet est…",
+   "Courir vite",
+   [
+    "Courir vite",
+    "fatigue",
+    "vite"
+   ],
+   "On trouve le sujet avec <b><i>c’est… qui</i></b> ou <b><i>qui est-ce qui ?</i></b> avant le verbe. Il peut être placé <b>après</b> le verbe ou loin de lui."
+  ],
+  [
+   "Dans <i>Ma sœur et mon frère jouent.</i>, le sujet est…",
+   "Ma sœur et mon frère",
+   [
+    "Ma sœur",
+    "mon frère",
+    "Ma sœur et mon frère"
+   ],
+   "On trouve le sujet avec <b><i>c’est… qui</i></b> ou <b><i>qui est-ce qui ?</i></b> avant le verbe. Il peut être placé <b>après</b> le verbe ou loin de lui."
+  ],
+  [
+   "Dans <i>Elle les appelle.</i>, le sujet est…",
+   "Elle",
+   [
+    "Elle",
+    "les",
+    "appelle"
+   ],
+   "On trouve le sujet avec <b><i>c’est… qui</i></b> ou <b><i>qui est-ce qui ?</i></b> avant le verbe. Il peut être placé <b>après</b> le verbe ou loin de lui."
+  ],
+  [
+   "Dans <i>Qui a mangé le gâteau ?</i>, le sujet est…",
+   "Qui",
+   [
+    "Qui",
+    "le gâteau",
+    "mangé"
+   ],
+   "On trouve le sujet avec <b><i>c’est… qui</i></b> ou <b><i>qui est-ce qui ?</i></b> avant le verbe. Il peut être placé <b>après</b> le verbe ou loin de lui."
+  ],
+  [
+   "Dans <i>Au fond du jardin se trouve une cabane.</i>, le sujet est…",
+   "une cabane",
+   [
+    "Au fond du jardin",
+    "se trouve",
+    "une cabane"
+   ],
+   "On trouve le sujet avec <b><i>c’est… qui</i></b> ou <b><i>qui est-ce qui ?</i></b> avant le verbe. Il peut être placé <b>après</b> le verbe ou loin de lui."
+  ],
+  [
+   "Dans <i>Le chien de mes voisins aboie toute la nuit.</i>, le verbe conjugué est…",
+   "aboie",
+   [
+    "chien",
+    "voisins",
+    "aboie"
+   ],
+   "Le verbe conjugué <b>change avec le temps</b> et la personne ; on l’encadre par <i>ne… pas</i>. Aux temps composés, il comprend l’auxiliaire et le participe."
+  ],
+  [
+   "Dans <i>Hier, nous avons visité un musée.</i>, le verbe conjugué est…",
+   "avons visité",
+   [
+    "Hier",
+    "avons visité",
+    "un musée"
+   ],
+   "Le verbe conjugué <b>change avec le temps</b> et la personne ; on l’encadre par <i>ne… pas</i>. Aux temps composés, il comprend l’auxiliaire et le participe."
+  ],
+  [
+   "Dans <i>Elle aime lire des romans.</i>, le verbe conjugué est…",
+   "aime",
+   [
+    "aime",
+    "lire",
+    "romans"
+   ],
+   "Le verbe conjugué <b>change avec le temps</b> et la personne ; on l’encadre par <i>ne… pas</i>. Aux temps composés, il comprend l’auxiliaire et le participe."
+  ],
+  [
+   "Dans <i>Tu partiras demain.</i>, le verbe conjugué est…",
+   "partiras",
+   [
+    "partiras",
+    "Tu",
+    "demain"
+   ],
+   "Le verbe conjugué <b>change avec le temps</b> et la personne ; on l’encadre par <i>ne… pas</i>. Aux temps composés, il comprend l’auxiliaire et le participe."
+  ],
+  [
+   "Dans <i>Les fleurs du jardin fanent.</i>, le verbe conjugué est…",
+   "fanent",
+   [
+    "fleurs",
+    "jardin",
+    "fanent"
+   ],
+   "Le verbe conjugué <b>change avec le temps</b> et la personne ; on l’encadre par <i>ne… pas</i>. Aux temps composés, il comprend l’auxiliaire et le participe."
+  ],
+  [
+   "Dans <i>Je n’ai pas compris la question.</i>, le verbe conjugué est…",
+   "ai compris",
+   [
+    "n’",
+    "ai compris",
+    "la question"
+   ],
+   "Le verbe conjugué <b>change avec le temps</b> et la personne ; on l’encadre par <i>ne… pas</i>. Aux temps composés, il comprend l’auxiliaire et le participe."
+  ],
+  [
+   "Combien de verbes conjugués dans <i>Le chat miaule et le chien aboie.</i> ?",
+   "2",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   "Un <b>infinitif</b> n’est pas un verbe conjugué ; le verbe s’accorde avec la <b>personne</b> du sujet."
+  ],
+  [
+   "Combien de verbes conjugués dans <i>Il veut apprendre à nager.</i> ?",
+   "1",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   "Un <b>infinitif</b> n’est pas un verbe conjugué ; le verbe s’accorde avec la <b>personne</b> du sujet."
+  ],
+  [
+   "Dans <i>Nous partons.</i>, le sujet est à la…",
+   "1<sup>re</sup> personne du pluriel",
+   [
+    "1<sup>re</sup> personne du pluriel",
+    "3ᵉ personne du pluriel",
+    "2ᵉ personne du pluriel"
+   ],
+   "Un <b>infinitif</b> n’est pas un verbe conjugué ; le verbe s’accorde avec la <b>personne</b> du sujet."
+  ],
+  [
+   "Dans <i>Les enfants rient.</i>, le sujet est à la…",
+   "3ᵉ personne du pluriel",
+   [
+    "1<sup>re</sup> personne du pluriel",
+    "3ᵉ personne du pluriel",
+    "3ᵉ personne du singulier"
+   ],
+   "Un <b>infinitif</b> n’est pas un verbe conjugué ; le verbe s’accorde avec la <b>personne</b> du sujet."
+  ],
+  [
+   "Dans <i>Vous chantez bien.</i>, le sujet est à la…",
+   "2ᵉ personne du pluriel",
+   [
+    "2ᵉ personne du singulier",
+    "2ᵉ personne du pluriel",
+    "1<sup>re</sup> personne du pluriel"
+   ],
+   "Un <b>infinitif</b> n’est pas un verbe conjugué ; le verbe s’accorde avec la <b>personne</b> du sujet."
+  ],
+  [
+   "Quel groupe peut être sujet du verbe <i>brillent</i> ?",
+   "Les étoiles",
+   [
+    "Les étoiles",
+    "L’étoile",
+    "La lune"
+   ],
+   "Un <b>infinitif</b> n’est pas un verbe conjugué ; le verbe s’accorde avec la <b>personne</b> du sujet."
   ]
  ],
  "ceint:grammaire-6-verte": [
@@ -89361,13 +89967,21 @@ Object.assign(window.CARTES_FC, {
   [
    "Dans quelle phrase <i>aiguille</i> désigne-t-il une partie de l’horloge ?",
    "L’aiguille indique midi.",
-   ["Elle enfile son aiguille.", "L’aiguille indique midi.", "Les aiguilles du pin piquent."],
+   [
+    "Elle enfile son aiguille.",
+    "L’aiguille indique midi.",
+    "Les aiguilles du pin piquent."
+   ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
    "Dans quelle phrase <i>glace</i> désigne-t-il un dessert ?",
    "Il mange une glace au citron.",
-   ["Il se regarde dans la glace.", "Le lac est couvert de glace.", "Il mange une glace au citron."],
+   [
+    "Il se regarde dans la glace.",
+    "Le lac est couvert de glace.",
+    "Il mange une glace au citron."
+   ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
@@ -89783,6 +90397,214 @@ Object.assign(window.CARTES_FC, {
    "Ces <b>comparaisons figées</b> associent une qualité à un animal ou à un objet."
   ]
  ],
+ "ceint:vocabulaire-5-orange": [
+  [
+   "Quel mot appartient au champ lexical de la mer ?",
+   "marée",
+   [
+    "forêt",
+    "marée",
+    "montagne"
+   ],
+   "Un <b>champ lexical</b> regroupe les mots qui se rapportent à un même thème."
+  ],
+  [
+   "Quel mot appartient au champ lexical de l’école ?",
+   "cartable",
+   [
+    "cartable",
+    "casserole",
+    "tracteur"
+   ],
+   "Un <b>champ lexical</b> regroupe les mots qui se rapportent à un même thème."
+  ],
+  [
+   "Quel mot appartient au champ lexical de la peur ?",
+   "frisson",
+   [
+    "frisson",
+    "rire",
+    "sieste"
+   ],
+   "Un <b>champ lexical</b> regroupe les mots qui se rapportent à un même thème."
+  ],
+  [
+   "Quel mot appartient au champ lexical du sport ?",
+   "entrainement",
+   [
+    "bibliothèque",
+    "cuisine",
+    "entrainement"
+   ],
+   "Un <b>champ lexical</b> regroupe les mots qui se rapportent à un même thème."
+  ],
+  [
+   "Quel mot appartient au champ lexical de la nuit ?",
+   "obscurité",
+   [
+    "midi",
+    "obscurité",
+    "soleil"
+   ],
+   "Un <b>champ lexical</b> regroupe les mots qui se rapportent à un même thème."
+  ],
+  [
+   "Quel mot appartient au champ lexical de la guerre ?",
+   "bataille",
+   [
+    "bataille",
+    "berceuse",
+    "récolte"
+   ],
+   "Un <b>champ lexical</b> regroupe les mots qui se rapportent à un même thème."
+  ],
+  [
+   "Quel mot appartient au champ lexical de la joie ?",
+   "sourire",
+   [
+    "colère",
+    "larme",
+    "sourire"
+   ],
+   "Un <b>champ lexical</b> regroupe les mots qui se rapportent à un même thème."
+  ],
+  [
+   "Quel mot appartient au champ lexical du théâtre ?",
+   "scène",
+   [
+    "marché",
+    "scène",
+    "stade"
+   ],
+   "Un <b>champ lexical</b> regroupe les mots qui se rapportent à un même thème."
+  ],
+  [
+   "Quel mot est l’intrus dans ce champ lexical ? <i>vague, plage, sable, tracteur</i>",
+   "tracteur",
+   [
+    "vague",
+    "plage",
+    "sable",
+    "tracteur"
+   ],
+   "L’intrus ne se rapporte pas au <b>thème commun</b>."
+  ],
+  [
+   "Quel mot est l’intrus dans ce champ lexical ? <i>neige, flocon, glace, chaleur</i>",
+   "chaleur",
+   [
+    "neige",
+    "flocon",
+    "glace",
+    "chaleur"
+   ],
+   "L’intrus ne se rapporte pas au <b>thème commun</b>."
+  ],
+  [
+   "Quel mot est l’intrus dans ce champ lexical ? <i>chevalier, épée, armure, ordinateur</i>",
+   "ordinateur",
+   [
+    "chevalier",
+    "épée",
+    "armure",
+    "ordinateur"
+   ],
+   "L’intrus ne se rapporte pas au <b>thème commun</b>."
+  ],
+  [
+   "Quel mot est l’intrus dans ce champ lexical ? <i>pinceau, toile, peintre, marteau</i>",
+   "marteau",
+   [
+    "pinceau",
+    "toile",
+    "peintre",
+    "marteau"
+   ],
+   "L’intrus ne se rapporte pas au <b>thème commun</b>."
+  ],
+  [
+   "Quel mot est l’intrus dans ce champ lexical ? <i>larmes, chagrin, sanglot, fête</i>",
+   "fête",
+   [
+    "larmes",
+    "chagrin",
+    "sanglot",
+    "fête"
+   ],
+   "L’intrus ne se rapporte pas au <b>thème commun</b>."
+  ],
+  [
+   "Quel mot est l’intrus dans ce champ lexical ? <i>forêt, arbre, feuille, voiture</i>",
+   "voiture",
+   [
+    "forêt",
+    "arbre",
+    "feuille",
+    "voiture"
+   ],
+   "L’intrus ne se rapporte pas au <b>thème commun</b>."
+  ],
+  [
+   "Ces mots forment le champ lexical de… <i>gâteau, bougies, cadeaux, invités</i>",
+   "l’anniversaire",
+   [
+    "l’anniversaire",
+    "l’école",
+    "la mer"
+   ],
+   "On trouve le <b>thème</b> qui réunit tous les mots."
+  ],
+  [
+   "Ces mots forment le champ lexical de… <i>urgence, ordonnance, infirmière, piqure</i>",
+   "la médecine",
+   [
+    "la médecine",
+    "le sport",
+    "la cuisine"
+   ],
+   "On trouve le <b>thème</b> qui réunit tous les mots."
+  ],
+  [
+   "Ces mots forment le champ lexical de… <i>ballon, but, arbitre, terrain</i>",
+   "le football",
+   [
+    "le football",
+    "la musique",
+    "la cuisine"
+   ],
+   "On trouve le <b>thème</b> qui réunit tous les mots."
+  ],
+  [
+   "Ces mots forment le champ lexical de… <i>tonnerre, éclair, pluie, nuages</i>",
+   "l’orage",
+   [
+    "l’orage",
+    "l’été",
+    "la fête"
+   ],
+   "On trouve le <b>thème</b> qui réunit tous les mots."
+  ],
+  [
+   "Ces mots forment le champ lexical de… <i>trembler, crier, s’enfuir, pâlir</i>",
+   "la peur",
+   [
+    "la peur",
+    "la joie",
+    "la fatigue"
+   ],
+   "On trouve le <b>thème</b> qui réunit tous les mots."
+  ],
+  [
+   "Ces mots forment le champ lexical de… <i>casserole, recette, four, épices</i>",
+   "la cuisine",
+   [
+    "la cuisine",
+    "le jardin",
+    "l’école"
+   ],
+   "On trouve le <b>thème</b> qui réunit tous les mots."
+  ]
+ ],
  "ceint:vocabulaire-5-verte": [
   [
    "<i>Le magicien a fait une ___ étonnante.</i>",
@@ -90167,6 +90989,194 @@ Object.assign(window.CARTES_FC, {
     "rond"
    ],
    "Les autres mots ont le <b>même générique</b> ; l’intrus n’en fait pas partie."
+  ]
+ ],
+ "ceint:vocabulaire-6-jaune": [
+  [
+   "Quel mot est de la même famille que <i>terre</i> ?",
+   "terrain",
+   [
+    "tard",
+    "terrain",
+    "tirelire"
+   ],
+   "Les mots d’une même famille ont le même <b>radical</b> et un sens lié à <i>terre</i>."
+  ],
+  [
+   "Quel mot est de la même famille que <i>mer</i> ?",
+   "marin",
+   [
+    "marin",
+    "merci",
+    "mère"
+   ],
+   "Les mots d’une même famille ont le même <b>radical</b> et un sens lié à <i>mer</i>."
+  ],
+  [
+   "Quel mot est de la même famille que <i>fleur</i> ?",
+   "fleuriste",
+   [
+    "fleuriste",
+    "fleuve",
+    "flèche"
+   ],
+   "Les mots d’une même famille ont le même <b>radical</b> et un sens lié à <i>fleur</i>."
+  ],
+  [
+   "Quel mot est de la même famille que <i>chant</i> ?",
+   "chanteur",
+   [
+    "champion",
+    "chance",
+    "chanteur"
+   ],
+   "Les mots d’une même famille ont le même <b>radical</b> et un sens lié à <i>chant</i>."
+  ],
+  [
+   "Quel mot est de la même famille que <i>lait</i> ?",
+   "laitier",
+   [
+    "laid",
+    "laisser",
+    "laitier"
+   ],
+   "Les mots d’une même famille ont le même <b>radical</b> et un sens lié à <i>lait</i>."
+  ],
+  [
+   "Quel mot est de la même famille que <i>vent</i> ?",
+   "ventilateur",
+   [
+    "vendre",
+    "ventilateur",
+    "ventre"
+   ],
+   "Les mots d’une même famille ont le même <b>radical</b> et un sens lié à <i>vent</i>."
+  ],
+  [
+   "Quel mot est de la même famille que <i>dent</i> ?",
+   "édenté",
+   [
+    "danse",
+    "dinde",
+    "édenté"
+   ],
+   "<i>édenté</i> = qui n’a plus de dents : même radical <b><i>dent</i></b>."
+  ],
+  [
+   "Quel est le radical commun à <i>jardin, jardinier, jardinage, jardiner</i> ?",
+   "jardin",
+   [
+    "jardin",
+    "jardinier",
+    "-age"
+   ],
+   "Le <b>radical</b> est la partie commune à tous les mots de la famille."
+  ],
+  [
+   "Quel est le radical commun à <i>dent, dentiste, dentifrice, dentaire</i> ?",
+   "dent",
+   [
+    "dent",
+    "dentiste",
+    "-iste"
+   ],
+   "Le <b>radical</b> est la partie commune à tous les mots de la famille."
+  ],
+  [
+   "Quel est le radical commun à <i>lait, laitier, laiterie, allaiter</i> ?",
+   "lait",
+   [
+    "lait",
+    "laiterie",
+    "al-"
+   ],
+   "Le <b>radical</b> est la partie commune à tous les mots de la famille."
+  ],
+  [
+   "Quel mot n’est pas de la même famille ? <i>pommier, pommeraie, pomme, pompier</i>",
+   "pompier",
+   [
+    "pommier",
+    "pommeraie",
+    "pomme",
+    "pompier"
+   ],
+   "Un mot qui ressemble par la forme n’est pas forcément de la même famille : il faut aussi un <b>sens commun</b>."
+  ],
+  [
+   "Quel mot n’est pas de la même famille ? <i>boulanger, boulangerie, bouleau, boulangère</i>",
+   "bouleau",
+   [
+    "boulanger",
+    "boulangerie",
+    "bouleau",
+    "boulangère"
+   ],
+   "Un mot qui ressemble par la forme n’est pas forcément de la même famille : il faut aussi un <b>sens commun</b>."
+  ],
+  [
+   "Quel mot n’est pas de la même famille ? <i>nager, nageur, nage, neige</i>",
+   "neige",
+   [
+    "nager",
+    "nageur",
+    "nage",
+    "neige"
+   ],
+   "Un mot qui ressemble par la forme n’est pas forcément de la même famille : il faut aussi un <b>sens commun</b>."
+  ],
+  [
+   "Quel mot n’est pas de la même famille ? <i>lire, lecture, lecteur, lisse</i>",
+   "lisse",
+   [
+    "lire",
+    "lecture",
+    "lecteur",
+    "lisse"
+   ],
+   "Un mot qui ressemble par la forme n’est pas forcément de la même famille : il faut aussi un <b>sens commun</b>."
+  ],
+  [
+   "Quel mot n’est pas de la même famille ? <i>froid, froideur, refroidir, frottoir</i>",
+   "frottoir",
+   [
+    "froid",
+    "froideur",
+    "refroidir",
+    "frottoir"
+   ],
+   "Un mot qui ressemble par la forme n’est pas forcément de la même famille : il faut aussi un <b>sens commun</b>."
+  ],
+  [
+   "Quel mot n’est pas de la même famille ? <i>glace, glacier, glacial, glaïeul</i>",
+   "glaïeul",
+   [
+    "glace",
+    "glacier",
+    "glacial",
+    "glaïeul"
+   ],
+   "Un mot qui ressemble par la forme n’est pas forcément de la même famille : il faut aussi un <b>sens commun</b>."
+  ],
+  [
+   "<i>long</i> : le nom de la même famille est…",
+   "longueur",
+   [
+    "longueur",
+    "longtemps",
+    "lent"
+   ],
+   "On forme des mots de la même famille avec des <b>suffixes</b> : <i>-eur</i> (nom), <i>-ir</i> (verbe)."
+  ],
+  [
+   "<i>blanc</i> : le verbe de la même famille est…",
+   "blanchir",
+   [
+    "blanchir",
+    "blanchisserie",
+    "blé"
+   ],
+   "On forme des mots de la même famille avec des <b>suffixes</b> : <i>-eur</i> (nom), <i>-ir</i> (verbe)."
   ]
  ],
  "ceint:vocabulaire-6-orange": [
