@@ -106285,7 +106285,34 @@ window.REECRITURE_DONNEES = {
 "grande gorgée"
 ]
 ],
-"n": 5
+"n": 5,
+"ch": [
+[
+"étais",
+"étaient",
+"était"
+],
+[
+"fatigué",
+"fatiguer",
+"fatigués"
+],
+[
+"Ils pensaient",
+"Il pensait",
+"Ils pensait"
+],
+[
+"il allait",
+"ils allait",
+"ils allaient"
+],
+[
+"leur couverture militaire",
+"leurs couverture militaire",
+"sa couverture militaire"
+]
+]
 },
 {
 "id": "r5-2",
@@ -106303,7 +106330,34 @@ window.REECRITURE_DONNEES = {
 "un autre être humain"
 ]
 ],
-"n": 5
+"n": 5,
+"ch": [
+[
+"a",
+"ont",
+"on"
+],
+[
+"leurs vie",
+"sa vie",
+"leur vie"
+],
+[
+"leurs semblables",
+"leurs semblable",
+"son semblable"
+],
+[
+"peut",
+"peuvent",
+"peux"
+],
+[
+"fiers de lui-même",
+"fier d’eux-mêmes",
+"fiers d’eux-mêmes"
+]
+]
 },
 {
 "id": "r5-3",
@@ -106329,7 +106383,34 @@ window.REECRITURE_DONNEES = {
 "petite bassine"
 ]
 ],
-"n": 5
+"n": 5,
+"ch": [
+[
+"leurs",
+"ses",
+"son"
+],
+[
+"leurs",
+"sa",
+"ses"
+],
+[
+"son",
+"leur",
+"sont"
+],
+[
+"elles allaient",
+"elle allaient",
+"elle allait"
+],
+[
+"ses",
+"leur",
+"leurs"
+]
+]
 },
 {
 "id": "r5-4",
@@ -106347,7 +106428,34 @@ window.REECRITURE_DONNEES = {
 "détacher de la voiture"
 ]
 ],
-"n": 5
+"n": 5,
+"ch": [
+[
+"descendis",
+"descendit",
+"descendirent"
+],
+[
+"commençai",
+"commençais",
+"commença"
+],
+[
+"prit",
+"prirent",
+"pris"
+],
+[
+"son",
+"ses",
+"mes"
+],
+[
+"sautas",
+"sautai",
+"sauta"
+]
+]
 },
 {
 "id": "r5-5",
@@ -106360,7 +106468,34 @@ window.REECRITURE_DONNEES = {
 "o": "Debout les morts",
 "d": "1995",
 "notes": [],
-"n": 5
+"n": 5,
+"ch": [
+[
+"ouvres",
+"ouvre",
+"ouvrit"
+],
+[
+"examine",
+"examina",
+"examines"
+],
+[
+"connais",
+"connaissait",
+"connait"
+],
+[
+"voit",
+"voyait",
+"vois"
+],
+[
+"faisait",
+"fait",
+"fais"
+]
+]
 },
 {
 "id": "r5-6",
@@ -106373,7 +106508,34 @@ window.REECRITURE_DONNEES = {
 "o": "La Ronde et autres faits divers",
 "d": "1982",
 "notes": [],
-"n": 5
+"n": 5,
+"ch": [
+[
+"parlent",
+"parlaient",
+"parle"
+],
+[
+"va",
+"vont",
+"allaient"
+],
+[
+"avaient",
+"on",
+"ont"
+],
+[
+"vient",
+"venait",
+"viennent"
+],
+[
+"avaient",
+"ont",
+"a"
+]
+]
 },
 {
 "id": "r5-7",
@@ -106386,7 +106548,59 @@ window.REECRITURE_DONNEES = {
 "o": "Pilote de guerre",
 "d": "1942",
 "notes": [],
-"n": 10
+"n": 10,
+"ch": [
+[
+"elle rêve",
+"elle rêves",
+"je rêve"
+],
+[
+"Elle es",
+"Elle est",
+"Je suis"
+],
+[
+"J’ai",
+"Elle à",
+"Elle a"
+],
+[
+"Elle résous",
+"Elle résout",
+"Je résous"
+],
+[
+"sa",
+"mon",
+"son"
+],
+[
+"Accoudée",
+"Accoudé",
+"Accouder"
+],
+[
+"elle me sert",
+"elle se sert",
+"je me sers"
+],
+[
+"Elle est",
+"Elle et",
+"Je suis"
+],
+[
+"studieux",
+"studieuses",
+"studieuse"
+],
+[
+"d’elle",
+"de lui",
+"de moi"
+]
+]
 },
 {
 "id": "r5-8",
@@ -106408,7 +106622,59 @@ window.REECRITURE_DONNEES = {
 "terrain où vivent des lapins"
 ]
 ],
-"n": 10
+"n": 10,
+"ch": [
+[
+"eu",
+"eut",
+"eurent"
+],
+[
+"ils avaient",
+"ils avait",
+"il avait"
+],
+[
+"elles",
+"ils",
+"il"
+],
+[
+"se botta",
+"se bottère",
+"se bottèrent"
+],
+[
+"son sac",
+"leur sac",
+"leurs sac"
+],
+[
+"leur cou",
+"leurs cou",
+"son cou"
+],
+[
+"il",
+"leur",
+"ils"
+],
+[
+"prirent",
+"prit",
+"prient"
+],
+[
+"ses",
+"leurs",
+"leur"
+],
+[
+"s’en alla",
+"s’en allère",
+"s’en allèrent"
+]
+]
 },
 {
 "id": "r4-1",
@@ -106430,7 +106696,59 @@ window.REECRITURE_DONNEES = {
 "illusion"
 ]
 ],
-"n": 10
+"n": 10,
+"ch": [
+[
+"Je",
+"Il",
+"Elle"
+],
+[
+"se souvient",
+"me souviens",
+"se souviens"
+],
+[
+"c’",
+"s’",
+"m’"
+],
+[
+"que j’",
+"que elle",
+"qu’elle"
+],
+[
+"étaient",
+"était",
+"étais"
+],
+[
+"assise",
+"assises",
+"assis"
+],
+[
+"J’",
+"Elle",
+"Il"
+],
+[
+"était",
+"été",
+"étais"
+],
+[
+"venues",
+"venu",
+"venue"
+],
+[
+"poussée",
+"poussé",
+"pousser"
+]
+]
 },
 {
 "id": "r4-2",
@@ -106448,7 +106766,34 @@ window.REECRITURE_DONNEES = {
 "très étonné"
 ]
 ],
-"n": 5
+"n": 5,
+"ch": [
+[
+"je ne vis",
+"nous ne virent",
+"nous ne vîmes"
+],
+[
+"Nos",
+"Notre",
+"Mes"
+],
+[
+"nous purent",
+"nous pûmes",
+"je pus"
+],
+[
+"je demeurai",
+"nous demeurèrent",
+"nous demeurâmes"
+],
+[
+"stupéfaits qu’émerveillés",
+"stupéfaits qu’émerveillé",
+"stupéfait qu’émerveillé"
+]
+]
 },
 {
 "id": "r4-3",
@@ -106466,7 +106811,34 @@ window.REECRITURE_DONNEES = {
 "bordée de buissons"
 ]
 ],
-"n": 5
+"n": 5,
+"ch": [
+[
+"descendaient",
+"descend",
+"descendait"
+],
+[
+"avait changé",
+"avait changer",
+"a changé"
+],
+[
+"a élargie",
+"avait élargie",
+"avait élargi"
+],
+[
+"s’était",
+"c’est",
+"c’était"
+],
+[
+"avait planté",
+"avait plantés",
+"a planté"
+]
+]
 },
 {
 "id": "r4-4",
@@ -106484,7 +106856,59 @@ window.REECRITURE_DONNEES = {
 "ici, vêtements que l’on a quittés"
 ]
 ],
-"n": 10
+"n": 10,
+"ch": [
+[
+"changes",
+"changent",
+"change"
+],
+[
+"Vêtue",
+"Vêtu",
+"Vêtus"
+],
+[
+"ils",
+"elles",
+"il"
+],
+[
+"se glisse",
+"se glisses",
+"se glissent"
+],
+[
+"leur vie",
+"sa vie",
+"leurs vie"
+],
+[
+"il",
+"ils",
+"eux"
+],
+[
+"revienne",
+"revient",
+"reviennent"
+],
+[
+"leur ville",
+"leurs ville",
+"sa ville"
+],
+[
+"leur",
+"leurs",
+"ses"
+],
+[
+"leurs",
+"sa",
+"leur"
+]
+]
 },
 {
 "id": "r4-5",
@@ -106502,7 +106926,59 @@ window.REECRITURE_DONNEES = {
 "attraper brusquement"
 ]
 ],
-"n": 10
+"n": 10,
+"ch": [
+[
+"paraissent",
+"paraisse",
+"parait"
+],
+[
+"continue",
+"continuent",
+"continues"
+],
+[
+"le",
+"leur",
+"les"
+],
+[
+"leur manteau",
+"leurs manteau",
+"son manteau"
+],
+[
+"leurs chapeau melon",
+"leur chapeau melon",
+"son chapeau melon"
+],
+[
+"qu’il",
+"qu’elles",
+"qu’ils"
+],
+[
+"rattrapent",
+"rattrapes",
+"rattrape"
+],
+[
+"qui",
+"qu’ils",
+"qu’il"
+],
+[
+"maintienne",
+"maintient",
+"maintiennent"
+],
+[
+"leur tête",
+"leurs tête",
+"sa tête"
+]
+]
 },
 {
 "id": "r4-6",
@@ -106515,7 +106991,34 @@ window.REECRITURE_DONNEES = {
 "o": "Quand Angèle fut seule",
 "d": "1983",
 "notes": [],
-"n": 5
+"n": 5,
+"ch": [
+[
+"entendu",
+"entendue",
+"entendus"
+],
+[
+"changer",
+"changé",
+"changée"
+],
+[
+"venue",
+"venus",
+"venu"
+],
+[
+"le",
+"lui",
+"la"
+],
+[
+"Elles",
+"Ils",
+"Il"
+]
+]
 },
 {
 "id": "r4-7",
@@ -106528,7 +107031,34 @@ window.REECRITURE_DONNEES = {
 "o": "Lettres de mon moulin",
 "d": "1869",
 "notes": [],
-"n": 5
+"n": 5,
+"ch": [
+[
+"que c’était",
+"qu’il était",
+"que c’est"
+],
+[
+"qui les chèvres",
+"que les chèvres",
+"si les chèvres"
+],
+[
+"s’ennuyait",
+"s’ennuient",
+"s’ennuyaient"
+],
+[
+"lui",
+"moi",
+"eux"
+],
+[
+"que je n’en garderai",
+"qu’il n’en garderait",
+"qu’il n’en gardera"
+]
+]
 },
 {
 "id": "r4-8",
@@ -106550,7 +107080,34 @@ window.REECRITURE_DONNEES = {
 "pas beaucoup"
 ]
 ],
-"n": 5
+"n": 5,
+"ch": [
+[
+"que tu",
+"que je",
+"que vous"
+],
+[
+"pouvais",
+"pouvez",
+"pouvait"
+],
+[
+"s’y",
+"vous y",
+"m’y"
+],
+[
+"que je n’en",
+"vous n’en",
+"que vous n’en"
+],
+[
+"aurez",
+"aurait",
+"aurais"
+]
+]
 },
 {
 "id": "r3-1",
@@ -106563,7 +107120,34 @@ window.REECRITURE_DONNEES = {
 "o": "Les Misérables",
 "d": "1862",
 "notes": [],
-"n": 5
+"n": 5,
+"ch": [
+[
+"je m’étais",
+"ils s’étaient",
+"ils se sont"
+],
+[
+"douté",
+"douter",
+"doutés"
+],
+[
+"ils avaient",
+"j’avais",
+"ils ont"
+],
+[
+"m’",
+"leur",
+"leurs"
+],
+[
+"a",
+"avaient",
+"avait"
+]
+]
 },
 {
 "id": "r3-2",
@@ -106585,7 +107169,34 @@ window.REECRITURE_DONNEES = {
 "stupéfait"
 ]
 ],
-"n": 5
+"n": 5,
+"ch": [
+[
+"j’étais",
+"il était",
+"j’était"
+],
+[
+"Ils était",
+"Ils étaient",
+"Nous étions"
+],
+[
+"nos",
+"leur",
+"leurs"
+],
+[
+"Robert traversa",
+"Je traversai",
+"Je traversa"
+],
+[
+"nos",
+"ses",
+"leurs"
+]
+]
 },
 {
 "id": "r3-3",
@@ -106598,7 +107209,59 @@ window.REECRITURE_DONNEES = {
 "o": "Le Livre de ma mère",
 "d": "1954",
 "notes": [],
-"n": 10
+"n": 10,
+"ch": [
+[
+"Je",
+"Elle",
+"Il"
+],
+[
+"veut",
+"voulait",
+"voulais"
+],
+[
+"il",
+"je",
+"ils"
+],
+[
+"voulaient",
+"voulait",
+"veut"
+],
+[
+"moi",
+"il",
+"lui"
+],
+[
+"l’avait",
+"l’a",
+"m’avait"
+],
+[
+"est",
+"était",
+"étais"
+],
+[
+"Il est",
+"J’étais",
+"Il était"
+],
+[
+"il",
+"j’",
+"ils"
+],
+[
+"avais",
+"avait",
+"a"
+]
+]
 },
 {
 "id": "r3-4",
@@ -106620,7 +107283,34 @@ window.REECRITURE_DONNEES = {
 "hôtel ou café de mauvaise qualité (familier)"
 ]
 ],
-"n": 5
+"n": 5,
+"ch": [
+[
+"elles sont arrivées",
+"elles ont arrivé",
+"elles sont arrivés"
+],
+[
+"elles nous",
+"elles se",
+"ils se"
+],
+[
+"ont arrêté",
+"sont arrêtés",
+"sont arrêtées"
+],
+[
+"habitués",
+"habituées",
+"habituer"
+],
+[
+"elles choisirent naïvement",
+"elles ont choisies naïvement",
+"elles ont choisi naïvement"
+]
+]
 },
 {
 "id": "r3-5",
@@ -106642,7 +107332,34 @@ window.REECRITURE_DONNEES = {
 "ici, question piège"
 ]
 ],
-"n": 5
+"n": 5,
+"ch": [
+[
+"Ils ont récité",
+"Ils récitent",
+"Ils ont récités"
+],
+[
+"leurs tête",
+"leur tête",
+"ma tête"
+],
+[
+"défilent",
+"ont défilés",
+"ont défilé"
+],
+[
+"Ils les ont su",
+"Ils les ont sues",
+"Ils les ont sus"
+],
+[
+"leurs",
+"mes",
+"leur"
+]
+]
 },
 {
 "id": "r3-6",
@@ -106655,7 +107372,34 @@ window.REECRITURE_DONNEES = {
 "o": "Le Champ de personne",
 "d": "1995",
 "notes": [],
-"n": 5
+"n": 5,
+"ch": [
+[
+"était",
+"est",
+"étaient"
+],
+[
+"qu’a",
+"qu’avaient",
+"qu’avait"
+],
+[
+"l’aperçoivent",
+"l’apercevaient",
+"l’apercevait"
+],
+[
+"se glace",
+"se glaçaient",
+"se glaçait"
+],
+[
+"leur colonne vertébrale",
+"leurs colonne vertébrale",
+"ma colonne vertébrale"
+]
+]
 },
 {
 "id": "r3-7",
@@ -106677,7 +107421,59 @@ window.REECRITURE_DONNEES = {
 "décidé à"
 ]
 ],
-"n": 10
+"n": 10,
+"ch": [
+[
+"qu’elle",
+"que tu",
+"qu’il"
+],
+[
+"voyais",
+"vois",
+"voyait"
+],
+[
+"qu’il",
+"qu’ils",
+"que nous"
+],
+[
+"pouvait",
+"pouvons",
+"pouvaient"
+],
+[
+"leurs",
+"nos",
+"leur"
+],
+[
+"qu’ils",
+"qu’il",
+"que je"
+],
+[
+"saurais",
+"sauraient",
+"saurait"
+],
+[
+"ses",
+"leurs",
+"mes"
+],
+[
+"qu’il est",
+"qu’il était",
+"que je suis"
+],
+[
+"la veille",
+"demain",
+"le lendemain"
+]
+]
 },
 {
 "id": "r3-8",
@@ -106690,7 +107486,34 @@ window.REECRITURE_DONNEES = {
 "o": "Le Roman d’un enfant",
 "d": "1890",
 "notes": [],
-"n": 5
+"n": 5,
+"ch": [
+[
+"l’avais-je",
+"l’avait-elle",
+"l’avait-il"
+],
+[
+"l’avait emmenée",
+"l’avait emmené",
+"m’avait emmené"
+],
+[
+"leur",
+"ma",
+"sa"
+],
+[
+"ses",
+"sa",
+"mes"
+],
+[
+"que j’étais né",
+"qu’elle était né",
+"qu’elle était née"
+]
+]
 }
 ],
 "c": {
@@ -110786,6 +111609,26 @@ const REECR = (function () {
   const net = s => s.replace(/ {2,}/g, ' ').replace(/ ([.,…])/g, '$1').trim();
   const corrige = p => net(lire(p).segs.map(g => g.k === 'f' ? g.o : g.k === 't' ? g.alts[1] : g.alts[0]).join(''));
 
+  /* sujet adapté (Augustin, 24/12/2026) : p.ch = trois formes par blanc ; le texte est déjà recopié. morceaux() -> texte fixe et blancs ;
+     texteChoix() -> le passage complété, corrigé ensuite comme une copie ordinaire */
+  const morceaux = p => { let i = 0; return lire(p).segs.map(g => { if (g.k !== 'm') return { t: g.k === 'f' ? g.o : g.k === 't' ? g.alts[1] : g.alts[0] }; const L = p.ch[i], av = g.alts[0].match(/^[\s,]*/)[0]; return { av, i: i++, L, j: L.indexOf(g.alts[0].slice(av.length)) }; }); };
+  const texteChoix = (p, sel) => net(morceaux(p).map(m => m.L ? m.av + (m.L[sel[m.i]] || '') : m.t).join('')).replace(/’ (?=[\p{L}])/gu, '’');
+  /* copie d’un sujet adapté : les formes choisies sont relues dans le texte, puis placées sans alignement ; null si le texte n’en vient pas */
+  function corrigerChoix(p, texte) {
+    if (!p.ch) return null;
+    const serre = s => propre(s).replace(/\s+/g, ''), ex = s => serre(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), M = morceaux(p), src = propre(texte);
+    const m = new RegExp('^' + M.map(x => x.L ? ex(x.av) + '(' + x.L.map(ex).join('|') + ')' : ex(x.t)).join('') + '$', 'u').exec(serre(src)); if (!m) return null;
+    const J = jetons(src), S = []; let j = 0, bons = 0; const { slots, n } = lire(p);
+    slots.forEach(s => {
+      const c = s.k === 'm' ? M[s.gi].L.find(x => serre(x) === m[s.g.i + 1]) : '', juste = s.k === 'm' && c === M[s.gi].L[M[s.gi].j];
+      const k = s.k === 'f' ? 1 : s.k === 'm' ? mots(c).length : mots(s.g.alts[s.k === 't' ? 1 : 0]).length, x = { slot: s, k: s.k, g: s.g, a: j, b: j += k, st: 'ok' };
+      x.eleve = k ? src.slice(J[x.a].a, J[x.b - 1].b) : ''; x.attendu = s.k === 'f' ? s.w : court(s.g.alts[s.k === 't' ? 1 : 0]);
+      if (s.k === 'm') { x.st = juste ? 'juste' : egaux(mots(c), s.g.O) ? 'oubli' : 'faux'; if (juste) bons++; }
+      S.push(x);
+    });
+    return { p, src, J, S, n, bons, choix: true, erreurs: [], pen: 0, score: bons, maj: 0, ponct: false, parfait: bons === n };
+  }
+
   function lev(a, b) {
     let v = Array.from({ length: b.length + 1 }, (_, j) => j);
     for (let i = 1; i <= a.length; i++) { const w = [i]; for (let j = 1; j <= b.length; j++) w[j] = Math.min(v[j] + 1, w[j - 1] + 1, v[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); v = w; }
@@ -110886,7 +111729,7 @@ const REECR = (function () {
   }
   /* tableau « forme par forme » */
   function formesHTML(r) {
-    return `<ol class="ree-formes">${r.S.filter(x => x.k === 'm').map(x => `<li class="${x.st}"><span class="ree-f-n" aria-hidden="true">${x.g.i + 1}</span><span class="ree-f-c"><span class="ree-f-h"><span class="ree-f-l"><span class="muted">${esc(court(x.g.o))}</span> <span aria-label="devient">→</span> <b>${esc(x.attendu)}</b></span><span class="pill ${x.st === 'juste' ? 'ok' : 'ko'}">${NOM[x.st]}</span></span>${x.st === 'faux' ? `<span class="ree-f-t">Tu as écrit${NB}: <b>${esc(x.eleve)}</b></span>` : ''}<span class="ree-f-x">${x.g.x}</span></span></li>`).join('')}</ol>`;
+    return `<ol class="ree-formes">${r.S.filter(x => x.k === 'm').map(x => `<li class="${x.st}"><span class="ree-f-n" aria-hidden="true">${x.g.i + 1}</span><span class="ree-f-c"><span class="ree-f-h"><span class="ree-f-l"><span class="muted">${esc(court(x.g.o))}</span> <span aria-label="devient">→</span> <b>${esc(x.attendu)}</b></span><span class="pill ${x.st === 'juste' ? 'ok' : 'ko'}">${NOM[x.st]}</span></span>${x.st === 'faux' ? `<span class="ree-f-t">${r.choix ? 'Tu as choisi' : 'Tu as écrit'}${NB}: <b>${esc(x.eleve)}</b></span>` : ''}<span class="ree-f-x">${x.g.x}</span></span></li>`).join('')}</ol>`;
   }
   function erreurHTML(e) {
     const el = `<b>${esc(e.eleve)}</b>`, at = `<b>${esc(e.attendu)}</b>`;
@@ -110894,10 +111737,10 @@ const REECR = (function () {
       : e.st === 'consigne' ? `La consigne demandait ${at}. Tu as écrit ${el}.` : e.st === 'tort' ? `${el}${NB}: ce mot ne devait pas changer. Le texte dit ${at}.` : `${el}${NB}: le mot du texte s’écrit ${at}.`;
   }
   const erreursHTML = r => r.erreurs.length ? `<ul class="ree-err">${r.erreurs.map(e => `<li><span class="pill warn">${NOM[e.st]}</span><span>${erreurHTML(e)}</span></li>`).join('')}</ul>` : '';
-  const legendeHTML = () => `<p class="ree-leg"><span><span class="ree-m juste">juste</span> forme juste</span><span><span class="ree-m faux"><del>faux</del> <ins class="ree-at">correction</ins></span> oubli ou forme fausse</span><span><span class="ree-m copie"><del>copie</del> <ins class="ree-at">correction</ins></span> erreur de copie</span></p>`;
+  const legendeHTML = adapte => `<p class="ree-leg"><span><span class="ree-m juste">juste</span> forme juste</span><span><span class="ree-m faux"><del>faux</del> <ins class="ree-at">correction</ins></span> oubli ou forme fausse</span>${adapte ? '' : `<span><span class="ree-m copie"><del>copie</del> <ins class="ree-at">correction</ins></span> erreur de copie</span>`}</p>`;
   const D = window.REECRITURE_DONNEES || { a: [], c: {} };
   const parCle = cle => D.a.find(a => 'Réécriture · ' + a.titre === cle) || null, parId = id => D.a.find(a => a.id === id) || null;
-  return { D, NOM, NB, esc, num, lire, origine, corrige, corriger, court, copieHTML, formesHTML, erreurHTML, erreursHTML, legendeHTML, parCle, parId, mots, jetons };
+  return { D, NOM, NB, esc, num, lire, origine, corrige, morceaux, texteChoix, corrigerChoix, corriger, court, copieHTML, formesHTML, erreurHTML, erreursHTML, legendeHTML, parCle, parId, mots, jetons };
 })();
 window.REECR = REECR;
 
@@ -110910,8 +111753,10 @@ window.REECR = REECR;
    erreurs, sans donner les réponses ; le second donne la correction et une explication par forme.
    Mode brevet (3ᵉ) : ni repérage ni liste, un seul essai. Ceinture : comme au brevet ; ratée, la bonne réponse n’est pas donnée
    (le passage reste le même au prochain essai).
+   Sujet adapté (24/12/2026, tous les niveaux, sur le modèle de la dictée aménagée du brevet) : le texte est déjà recopié, trois formes
+   sont proposées pour chaque blanc ; deux essais, 1 point par forme, rien pour la copie. Compte comme les autres modes.
    Passages et correction : parcours-donnees/reecriture.js (gen_reecriture/gen.py) et reecriture-corr.js.
-   État : S.reecriture = { h: [{ ts, d, tx: id, m: 'a' atelier | 'b' brevet, s: points, n: formes, e: erreurs de copie, t: texte de l’élève }] } (40 derniers, texte gardé pour les 12 derniers),
+   État : S.reecriture = { h: [{ ts, d, tx: id, m: 'a' atelier | 'b' brevet | 'd' sujet adapté, s: points, n: formes, e: erreurs de copie, t: texte de l’élève }] } (40 derniers, texte gardé pour les 12 derniers),
    résumé dans S.exercices['Réécriture · <titre>'] = { date, ok: points, n, done } : note sur 20 (serveur/notes.js) et journal du professeur.
    ==================================================================== */
 const REECRITURE = (function () {
@@ -110925,24 +111770,24 @@ const REECRITURE = (function () {
     indirect: ['<b>La ponctuation</b> du dialogue a disparu (deux-points, guillemets, tirets).', '<b>Les pronoms et les déterminants</b> ont changé.', '<b>La concordance des temps</b> est respectée.', '<b>Les indications de temps et de lieu</b> ont changé (<i>demain</i> → <i>le lendemain</i>).'],
     double: ['<b>Les pronoms, les déterminants et les adjectifs</b> ont changé partout.', '<b>Tous les verbes</b> sont au temps demandé et accordés avec leur sujet.', '<b>La concordance des temps</b> est respectée.', '<b>Les participes passés</b> sont bien accordés.'] };
   const COPIE = '<b>Le reste</b> est recopié sans oubli, sans ajout et sans faute.';
-  const liste = p => LISTE[p.type].concat(COPIE);
+  const liste = p => LISTE[p.type].concat(COPIE), listeAd = p => LISTE[p.type].slice(p.type === 'indirect' ? 1 : 0); /* sujet adapté : ponctuation et copie sont déjà faites */
   const F = () => { const x = S.reecriture = S.reecriture && typeof S.reecriture === 'object' && !Array.isArray(S.reecriture) ? S.reecriture : {}; if (!Array.isArray(x.h)) x.h = []; return x; };
   const parId = id => T.find(t => t.id === id) || null;
-  const CLE = p => 'Réécriture · ' + p.titre;
+  const CLE = (p, m) => 'Réécriture · ' + p.titre + (m === 'adapte' ? ' (sujet adapté)' : '');
   const nivDe = () => NIVS.includes(S.niveau) ? S.niveau : '5';
   const histo = id => F().h.filter(h => h.tx === id);
   const meilleur = id => histo(id).reduce((m, h) => !m || h.s / h.n > m.s / m.n ? h : m, null);
   const estProf = () => { try { return !!sessionStorage.getItem('labo.prof') && !localStorage.getItem('labo.compte') && document.documentElement.classList.contains('labo-prof'); } catch (e) { return false; } };
   const pts = v => `${num(v)} point${v >= 2 ? 's' : ''}`;
 
-  /* ---------- Passage en cours : R = { p, mode: atelier|brevet|test, phase: reperer|repere|ecrire|aide|fin, sel, essai, tx, coches, r } ---------- */
+  /* ---------- Passage en cours : R = { p, mode: atelier|adapte|brevet|test, phase: reperer|repere|ecrire|aide|fin, sel, ch: formes choisies (sujet adapté), essai, tx, coches, r } ---------- */
   let R = null;
   const cleBr = () => 'labo.ree.' + (S.prenom || '') + '.' + R.cle;
-  const garder = () => { try { sessionStorage.setItem(cleBr(), JSON.stringify({ tx: R.tx, essai: R.essai, phase: R.phase })); } catch (e) { } };
+  const garder = () => { try { sessionStorage.setItem(cleBr(), JSON.stringify({ tx: R.tx, ch: R.ch, ch1: R.ch1, essai: R.essai, phase: R.phase })); } catch (e) { } };
   const oublier = () => { try { sessionStorage.removeItem(cleBr()); } catch (e) { } };
   function nouvelle(p, mode, cle) {
-    R = { p, mode, cle: cle || p.id + mode, phase: mode === 'atelier' ? 'reperer' : 'ecrire', sel: new Set(), essai: 1, tx: '', coches: new Set(), r: null };
-    try { const b = JSON.parse(sessionStorage.getItem(cleBr()) || 'null'); if (b && b.tx) { R.tx = b.tx; R.essai = b.essai === 2 ? 2 : 1; R.phase = 'ecrire'; R.repris = true; } } catch (e) { }
+    R = { p, mode, cle: cle || p.id + mode, phase: mode === 'atelier' ? 'reperer' : 'ecrire', sel: new Set(), ch: {}, essai: 1, tx: '', coches: new Set(), r: null };
+    try { const b = JSON.parse(sessionStorage.getItem(cleBr()) || 'null'); if (b && b.tx) { R.tx = b.tx; R.essai = b.essai === 2 ? 2 : 1; R.phase = 'ecrire'; R.repris = true; } if (mode === 'adapte' && b && b.ch) { R.ch = b.ch; if (b.essai === 2) { R.essai = 2; R.phase = 'aide'; R.r = corrigeAdapte(b.ch1 || b.ch); R.ch1 = b.ch1; } } } catch (e) { }
     return R;
   }
 
@@ -110972,7 +111817,7 @@ const REECRITURE = (function () {
   const notesHTML = p => p.notes.length ? `<p class="small ree-notes">${p.notes.map(([m, s]) => `<b>${esc(m)}</b>${NB}: ${esc(s)}`).join(' · ')}</p>` : '';
   const sourceHTML = p => `<p class="ree-src small muted">${esc(p.a)}, <i>${esc(p.o)}</i>, ${esc(p.d)}</p>`;
   const texteCarte = (p, mode, titre) => `<div class="card lt-texte ree-texte" lang="fr"><h3>${titre}</h3><div class="ree-t">${motsHTML(p, mode)}</div>${sourceHTML(p)}${notesHTML(p)}</div>`;
-  const consigneHTML = p => `<section class="card ree-consigne"><h3>La consigne</h3><p>${p.c}</p><p class="small muted">${p.n} formes à modifier. Récris tout le passage${NB}: chaque forme juste vaut 1 point, chaque erreur de copie enlève 0,5 point.</p></section>`;
+  const consigneHTML = p => `<section class="card ree-consigne"><h3>La consigne</h3><p>${p.c}</p><p class="small muted">${R && R.mode === 'adapte' ? `${p.n} formes à compléter. Chaque forme juste vaut 1 point${NB}: le reste du texte est déjà recopié.` : `${p.n} formes à modifier. Récris tout le passage${NB}: chaque forme juste vaut 1 point, chaque erreur de copie enlève 0,5 point.`}</p></section>`;
 
   const ETAPES = ['Repérer', 'Récrire', 'Se relire', 'Correction'];
   function filHTML() {
@@ -110980,9 +111825,39 @@ const REECRITURE = (function () {
     const n = { reperer: 0, repere: 0, ecrire: 1, aide: 1, fin: 3 }[R.phase];
     return `<ol class="ree-fil" aria-label="Étapes">${ETAPES.map((e, i) => `<li class="${i < n ? 'fait' : i === n || (n === 1 && i === 2) ? 'cur' : ''}"${i === n ? ' aria-current="step"' : ''}><span>${i + 1}</span>${e}</li>`).join('')}</ol>`;
   }
+  /* ---------- Sujet adapté : le passage recopié, trois formes au-dessus de chaque blanc ---------- */
+  const corrigeAdapte = ch => REECR.corrigerChoix(R.p, REECR.texteChoix(R.p, ch));
+  function trouHTML(p, papier) {
+    const M = REECR.morceaux(p), r = R.phase === 'aide' ? R.r : null, etat = i => r ? r.S.find(x => x.k === 'm' && x.g.i === i).st === 'juste' : null;
+    const blanc = m => {
+      const e = papier ? null : etat(m.i), c = R.ch[m.i], n = Math.max(...m.L.map(x => x.length));
+      if (papier) return `<span class="q">${m.L.map(x => `<span>${esc(x)}</span>`).join('')}<span class="r" style="min-width:${(n * 0.62 + 1.2).toFixed(1)}em"><i>${m.i + 1}</i></span></span>`;
+      return `<span class="ree-bl${e === true ? ' ok' : e === false && R.ch1 && R.ch1[m.i] === c ? ' ko' : ''}" role="group" aria-label="Blanc ${m.i + 1}">${m.L.map((x, k) => `<button type="button" data-ree-ch="${m.i}.${k}" aria-pressed="${c === k}"${e === true || (e === false && R.ch1 && R.ch1[m.i] === k) ? ' disabled' : ''}>${esc(x)}</button>`).join('')}<span class="ree-slot"><sup>${m.i + 1}</sup><span>${c == null ? '' : esc(m.L[c])}</span></span></span>`;
+    };
+    const t = M.map(m => m.L ? m.av + '\ue000' + m.i + '\ue001' : m.t).join('').replace(/’ (?=[\p{L}\ue000])/gu, '’').replace(/ {2,}/g, ' ').trim(), B = M.filter(m => m.L);
+    return '<p>' + esc(t).replace(/(\S*)\ue000(\d+)\ue001(\S*(?:\u202f[;:!?»])?)/g, (_, a, i, b) => `<span class="ree-nb${/^[.,]/.test(b) ? ' serre' : ''}">${a}${blanc(B[+i])}${b}</span>`) + '</p>';
+  }
+  const reste = () => R.p.n - Object.keys(R.ch).length;
+  function adapteHTML() {
+    const p = R.p, r = R.r, L = listeAd(p), n = r ? r.n - r.bons : 0;
+    return `${consigneHTML(p)}${texteCarte(p, 'marque', 'Le texte de départ')}
+      <section class="card ree-trous" id="ree-res" tabindex="-1"><h3>${R.phase === 'aide' ? `Premier essai${NB}: ${r.bons} forme${r.bons > 1 ? 's' : ''} juste${r.bons > 1 ? 's' : ''} sur ${r.n}` : 'Choisis la bonne forme pour chaque blanc'}</h3>
+      ${R.phase === 'aide' ? `<p class="ree-trous-a">Les formes justes sont en vert. Choisis une autre forme pour ${n > 1 ? `les ${n} blancs encadrés en rouge` : 'le blanc encadré en rouge'}.</p>` : ''}
+      <div class="ree-t ree-tt" lang="fr">${trouHTML(p)}</div>
+      <div class="ree-rappel"><b>Je vérifie</b><ul>${L.map(x => `<li>${x}</li>`).join('')}</ul></div>
+      <div class="row ree-act"><button type="button" class="btn" id="ree-ok" data-ree="corriger">${R.essai === 2 ? 'Voir la correction' : 'Corriger'}</button><span class="small muted" id="ree-manque" role="status"></span></div></section>`;
+  }
+  function choisir(b) {
+    const [i, k] = b.dataset.reeCh.split('.').map(Number), g = b.closest('.ree-bl'); R.ch[i] = k;
+    g.querySelectorAll('button').forEach((x, q) => x.setAttribute('aria-pressed', q === k)); g.querySelector('.ree-slot>span').textContent = b.textContent; g.classList.remove('ko'); garder(); majBouton();
+  }
   const nbMots = s => REECR.mots(s).length;
   const attendus = () => nbMots(REECR.corrige(R.p));
   function etatBouton() {
+    if (R.mode === 'adapte') {
+      const k = reste(), z = R.phase === 'aide' ? Object.keys(R.ch).filter(i => R.ch[i] === R.ch1[i] && REECR.morceaux(R.p).filter(m => m.L)[i].j !== R.ch[i]).length : 0;
+      return k ? `Encore ${k} blanc${k > 1 ? 's' : ''} à compléter.` : z ? `Encore ${z} forme${z > 1 ? 's' : ''} à changer.` : '';
+    }
     const n = nbMots(R.tx), a = attendus(), L = R.mode === 'atelier' ? liste(R.p) : [];
     if (n < a * 0.7) return `Récris tout le passage${NB}: ${n} mot${n > 1 ? 's' : ''} sur environ ${a}.`;
     if (R.coches.size < L.length) return 'Relis ton texte et coche chaque point de la liste.';
@@ -111012,11 +111887,11 @@ const REECRITURE = (function () {
       ${M.length || E.length ? `<ul class="ree-err">${M.map(x => `<li><span class="pill ko">Forme ${x.g.i + 1}</span><span>${dit(x)}</span></li>`).join('')}${E.map(e => `<li><span class="pill warn">Copie</span><span>${err(e)}</span></li>`).join('')}</ul>` : ''}</section>`;
   }
   function pointsHTML(r) {
-    return `<div class="ree-points"><span class="big">${num(r.score)} / ${r.n}</span><ul><li>${r.bons} forme${r.bons > 1 ? 's' : ''} juste${r.bons > 1 ? 's' : ''} sur ${r.n}<b>${num(r.bons)}</b></li><li>${r.erreurs.length ? `${r.erreurs.length} erreur${r.erreurs.length > 1 ? 's' : ''} de copie` : 'Aucune erreur de copie'}<b>${r.pen ? '− ' + num(r.pen) : '0'}</b></li></ul></div>`;
+    return `<div class="ree-points"><span class="big">${num(r.score)} / ${r.n}</span><ul><li>${r.bons} forme${r.bons > 1 ? 's' : ''} juste${r.bons > 1 ? 's' : ''} sur ${r.n}<b>${num(r.bons)}</b></li>${R && R.mode === 'adapte' ? '' : `<li>${r.erreurs.length ? `${r.erreurs.length} erreur${r.erreurs.length > 1 ? 's' : ''} de copie` : 'Aucune erreur de copie'}<b>${r.pen ? '− ' + num(r.pen) : '0'}</b></li>`}</ul></div>`;
   }
   const remarques = r => (r.ponct || r.maj ? `<p class="small muted">À vérifier, sans perte de points${NB}: ${[r.ponct && 'la ponctuation', r.maj && 'les majuscules'].filter(Boolean).join(' et ')}.</p>` : '');
   function correctionHTML(r) {
-    return `<section class="card"><h3>Ta copie corrigée</h3><div class="ree-rendu">${REECR.copieHTML(r, true)}</div>${REECR.legendeHTML()}${remarques(r)}</section>
+    return `<section class="card"><h3>${R && R.mode === 'adapte' ? 'Ton texte corrigé' : 'Ta copie corrigée'}</h3><div class="ree-rendu">${REECR.copieHTML(r, true)}</div>${REECR.legendeHTML(R && R.mode === 'adapte')}${remarques(r)}</section>
       <section class="card"><h3>Forme par forme</h3>${REECR.formesHTML(r)}</section>
       ${r.erreurs.length ? `<section class="card"><h3>Erreurs de copie</h3>${REECR.erreursHTML(r)}<p class="small muted">Les modifications qui ne sont pas demandées par la consigne, les oublis et les fautes sont sanctionnés.</p></section>` : ''}
       <section class="card ree-modele"><h3>Le passage réécrit</h3><div class="ree-t"><p>${esc(REECR.corrige(r.p))}</p></div></section>`;
@@ -111030,6 +111905,7 @@ const REECRITURE = (function () {
   function corpsHTML() {
     const p = R.p;
     if (R.phase === 'fin') return filHTML() + consigneHTML(p) + finHTML();
+    if (R.mode === 'adapte') return adapteHTML();
     if (R.phase === 'reperer') return `${filHTML()}${consigneHTML(p)}<div class="card lt-texte ree-texte clic" lang="fr"><h3>Clique sur les mots qui vont changer</h3><div class="ree-t">${motsHTML(p, 'clic')}</div>${sourceHTML(p)}${notesHTML(p)}</div>
       <div class="row ree-act seul"><button type="button" class="btn" data-ree="verif"${R.sel.size ? '' : ' disabled'}>Vérifier</button><span class="small muted" id="ree-nsel" role="status">${nselTxt()}</span></div>`;
     if (R.phase === 'repere') { const b = reperage(); return `${filHTML()}${consigneHTML(p)}<div class="card lt-texte ree-texte" id="ree-res" tabindex="-1" lang="fr"><h3>${b.vu} forme${b.vu > 1 ? 's' : ''} trouvée${b.vu > 1 ? 's' : ''} sur ${p.n}</h3><div class="ree-t">${motsHTML(p, 'bilan')}</div>
@@ -111046,13 +111922,15 @@ const REECRITURE = (function () {
 
   function corriger() {
     if (etatBouton()) return;
-    const r = R.r = REECR.corriger(R.p, R.tx);
+    if (R.mode === 'adapte') R.tx = REECR.texteChoix(R.p, R.ch);
+    const r = R.r = R.mode === 'adapte' ? corrigeAdapte(R.ch) : REECR.corriger(R.p, R.tx);
+    if (R.mode === 'adapte' && R.essai === 1 && !r.parfait) { R.essai = 2; R.phase = 'aide'; R.tx = ''; R.ch1 = Object.assign({}, R.ch); garder(); dessiner('ree-res'); return; }
     if (R.mode === 'test') return rendre();
     if (R.mode === 'atelier' && R.essai === 1 && !r.parfait) { R.essai = 2; R.phase = 'aide'; R.coches = new Set(); garder(); dessiner('ree-res'); return; }
     R.phase = 'fin'; oublier();
-    const x = F(); x.h.push({ ts: Date.now(), d: today(), tx: R.p.id, m: R.mode === 'brevet' ? 'b' : 'a', s: r.score, n: r.n, e: r.erreurs.length, t: R.tx.slice(0, 1500) }); x.h = x.h.slice(-40); x.h.slice(0, -12).forEach(h => { delete h.t; });
+    const x = F(); x.h.push({ ts: Date.now(), d: today(), tx: R.p.id, m: { brevet: 'b', adapte: 'd' }[R.mode] || 'a', s: r.score, n: r.n, e: r.erreurs.length, t: R.tx.slice(0, 1500) }); x.h = x.h.slice(-40); x.h.slice(0, -12).forEach(h => { delete h.t; });
     S.exercices = S.exercices && typeof S.exercices === 'object' ? S.exercices : {};
-    S.exercices[CLE(R.p)] = { date: today(), ok: r.score, n: r.n, done: true };
+    S.exercices[CLE(R.p, R.mode)] = { date: today(), ok: r.score, n: r.n, done: true };
     save(); dessiner('ree-res');
   }
 
@@ -111084,21 +111962,29 @@ const REECRITURE = (function () {
   }
 
   /* ---------- Impression : sujet, lignes pour écrire, liste ; corrigé pour le professeur ou après la correction ---------- */
+  const departHTML = p => '<p>' + REECR.lire(p).segs.map(g => { if (g.k !== 'm') return esc(g.o); const c = REECR.court(g.o), q = g.o.lastIndexOf(c); return `${esc(g.o.slice(0, q))}<span class="w">${esc(c)}</span><sup>${g.i + 1}</sup>${esc(g.o.slice(q + c.length))}`; }).join('').replace(/’<\/span><sup>(\d+)<\/sup> <span/g, '’</span><sup>$1</sup><span') + '</p>';
   function imprimer() {
-    const p = R.p, prof = estProf(), avec = prof || R.phase === 'fin', lignes = Math.ceil(REECR.corrige(p).length / 46) + 2;
+    const p = R.p, ad = R.mode === 'adapte', prof = estProf(), avec = prof || R.phase === 'fin', lignes = Math.ceil(REECR.corrige(p).length / 46) + 2;
     const css = `@page{margin:16mm}*{box-sizing:border-box}body{font:15px/1.5 Georgia,"Times New Roman",serif;color:#222;margin:0}h1{font:700 21px/1.2 system-ui,sans-serif;margin:0 0 4px}h2{font:700 15px/1.2 system-ui,sans-serif;margin:18px 0 6px}
       .hd{display:flex;justify-content:space-between;font:12px system-ui,sans-serif;color:#555;border-bottom:1px solid #bbb;padding-bottom:6px;margin-bottom:14px}.t{border:1px solid #999;border-radius:8px;padding:12px 16px;font-size:16px;line-height:1.75}.t p{margin:0}.src{text-align:right;font-size:13px;margin:6px 0 0!important}
       .n{font-size:13px;margin:8px 0 0}.l{border-bottom:1px solid #bbb;height:34px}ul,ol{margin:0;padding:0;list-style:none}.v li{margin:0 0 5px;padding-left:24px;position:relative;font-size:14px}.v li:before{content:"";position:absolute;left:0;top:4px;width:12px;height:12px;border:1.3px solid #555;border-radius:3px}
-      .f li{display:grid;grid-template-columns:22px 1fr;gap:0 6px;margin:0 0 7px;font-size:13.5px;line-height:1.4;break-inside:avoid}.fx{font-style:normal;font-weight:700}.pb{break-before:page}`;
+      .f li{display:grid;grid-template-columns:22px 1fr;gap:0 6px;margin:0 0 7px;font-size:13.5px;line-height:1.4;break-inside:avoid}.fx{font-style:normal;font-weight:700}.pb{break-before:page}`
+      + (ad ? `body{font:14pt/1.5 Arial,"Liberation Sans",sans-serif;color:#1c1c1c}@page{margin:12mm 16mm}h1{font-size:18pt}h2{font-size:13pt;margin:12px 0 4px}.t{font-size:14pt;line-height:1.6;padding:7px 14px}.src{font-size:11pt}.n{font-size:12pt}.v li{font-size:12pt;margin:0 0 3px}.f li{font-size:11.5pt}
+      .w{text-decoration:underline;text-underline-offset:4px;font-weight:700}sup{font-size:9pt;line-height:0;margin-left:1px}.a{line-height:1.9}.a p{margin:0}.ree-nb{white-space:nowrap}.q{display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;line-height:1.35;margin:5px 3px 0;font-size:13.5pt;break-inside:avoid}
+      .r{border-bottom:2px dotted #333;height:1.75em;margin-bottom:.42em;position:relative}.r i{position:absolute;left:0;bottom:1px;font:9pt Arial,sans-serif}` : '');
     const ST = 'sty' + 'le', HE = 'he' + 'ad', BO = 'bo' + 'dy'; /* jamais en clair : build_ovh.py insère la barre du site à leur première occurrence */
-    const tete = `<div class="hd"><span>M. Lesage · Atelier de réécriture · ${niv(p.niv)}</span><span>${prof ? 'Nom, prénom, classe : ......................................' : esc(S.prenom ? S.prenom + ' · ' + today() : today())}</span></div>`;
+    const tete = `<div class="hd"><span>M. Lesage · Atelier de réécriture${ad ? ', sujet adapté' : ''} · ${niv(p.niv)}</span><span>${prof ? 'Nom, prénom, classe : ......................................' : esc(S.prenom ? S.prenom + ' · ' + today() : today())}</span></div>`;
     const formes = REECR.lire(p).segs.filter(g => g.k === 'm').map((g, i) => `<li><b>${i + 1}</b><span>${esc(REECR.court(g.o))} → <b>${esc(REECR.court(g.alts[0]))}</b>. ${g.x}</span></li>`).join('');
-    const doc = `<!doctype html><html lang="fr"><${HE}><meta charset="utf-8"><title>${esc(CLE(p))}</title><${ST}>${css}</${ST}></${HE}><${BO}>${tete}<h1>${esc(p.titre)}</h1><h2>Consigne (${p.n} points)</h2><p style="margin:0">${p.c} Recopie tout le passage en faisant toutes les modifications nécessaires.</p>
-      <h2>Texte</h2><div class="t"><p>${esc(REECR.origine(p))}</p><p class="src">${esc(p.a)}, <i>${esc(p.o)}</i>, ${esc(p.d)}</p></div>${p.notes.length ? `<p class="n">${p.notes.map(([m, s]) => `<b>${esc(m)}</b>${NB}: ${esc(s)}`).join(' · ')}</p>` : ''}
-      <h2>Ma réécriture</h2>${'<div class="l"></div>'.repeat(lignes)}<h2>Je vérifie</h2><ul class="v">${liste(p).map(x => `<li>${x}</li>`).join('')}</ul>
-      ${avec ? `<div class="pb"></div>${tete}<h1>${esc(p.titre)}${NB}: corrigé</h1><h2>Le passage réécrit</h2><div class="t"><p>${esc(REECR.corrige(p))}</p></div><h2>Les ${p.n} formes (1 point par forme, − 0,5 par erreur de copie)</h2><ol class="f">${formes}</ol>` : ''}</${BO}></html>`;
+    const doc = `<!doctype html><html lang="fr"><${HE}><meta charset="utf-8"><title>${esc(CLE(p, R.mode))}</title><${ST}>${css}</${ST}></${HE}><${BO}><div class="s">${tete}<h1>${esc(p.titre)}</h1><h2>Consigne (${p.n} points)</h2><p style="margin:0">${p.c}${ad ? '' : ' Recopie tout le passage en faisant toutes les modifications nécessaires.'}</p>
+      <h2>${ad ? `Texte de départ${NB}: les mots soulignés vont changer` : 'Texte'}</h2><div class="t">${ad ? departHTML(p) : `<p>${esc(REECR.origine(p))}</p>`}<p class="src">${esc(p.a)}, <i>${esc(p.o)}</i>, ${esc(p.d)}</p></div>${p.notes.length ? `<p class="n">${p.notes.map(([m, s]) => `<b>${esc(m)}</b>${NB}: ${esc(s)}`).join(' · ')}</p>` : ''}
+      ${ad ? `<h2>Complète la réécriture${NB}: recopie la bonne forme sur les pointillés</h2><div class="a">${trouHTML(p, true)}</div>` : `<h2>Ma réécriture</h2>${'<div class="l"></div>'.repeat(lignes)}`}<h2>Je vérifie</h2><ul class="v">${(ad ? listeAd(p) : liste(p)).map(x => `<li>${x}</li>`).join('')}</ul></div>
+      ${avec ? `<div class="pb"></div>${tete}<h1>${esc(p.titre)}${NB}: corrigé</h1><h2>Le passage réécrit</h2><div class="t"><p>${esc(REECR.corrige(p))}</p></div><h2>Les ${p.n} formes (1 point par forme${ad ? '' : ', − 0,5 par erreur de copie'})</h2><ol class="f">${formes}</ol>` : ''}</${BO}></html>`;
     const f = document.createElement('iframe'); f.className = 'ree-impr'; f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
     document.body.appendChild(f); f.contentDocument.open(); f.contentDocument.write(doc); f.contentDocument.close();
+    if (ad) { /* le sujet adapté tient sur une page A4 : taille réduite peu à peu si besoin, jamais au-dessous de 12 points */
+      const e = f.contentDocument.querySelector('.s'), mm = 96 / 25.4; e.style.width = 178 * mm + 'px'; let z = 1;
+      while (z > 0.86 && e.getBoundingClientRect().height > 268 * mm) { z -= 0.02; e.style.zoom = z; e.style.width = 178 * mm / z + 'px'; }
+    }
     setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { } setTimeout(() => f.remove(), 2000); }, 250);
   }
 
@@ -111106,14 +111992,15 @@ const REECRITURE = (function () {
   const crumbs = fin => `<nav class="crumbs" aria-label="Fil d’Ariane"><a href="#approfondissement">Approfondissement</a> › ${fin}</nav>`;
   let modeVu = 'atelier';
   function vueTexte(p) {
-    const mode = p.niv === '3' ? modeVu : 'atelier';
+    const mode = p.niv !== '3' && modeVu === 'brevet' ? 'atelier' : modeVu;
+    const MODES = [['atelier', 'Pas à pas'], ['adapte', 'Sujet adapté']].concat(p.niv === '3' ? [['brevet', 'Mode brevet']] : []);
     if (!R || R.p !== p || R.mode !== mode) nouvelle(p, mode);
     const b = meilleur(p.id);
     setTimeout(() => dessiner());
     return `${crumbs(`<a href="#reecriture">Atelier de réécriture</a> › ${niv(p.niv)}`)}
     <div class="ree"><div class="page-h"><div class="row"><span class="pill">${TYPES[p.type]}</span><span class="pill">${niv(p.niv)}</span></div><h2>${esc(p.titre)}</h2>
       <p>${esc(p.a)}, <i>${esc(p.o)}</i>${b ? ` · meilleur résultat${NB}: ${num(b.s)}/${b.n}` : ''}</p></div>
-      <div class="levels-row">${p.niv === '3' ? `<div class="levels" role="group" aria-label="Façon de travailler"><button type="button" data-ree-m="atelier" aria-pressed="${mode === 'atelier'}">Pas à pas</button><button type="button" data-ree-m="brevet" aria-pressed="${mode === 'brevet'}">Mode brevet</button></div>` : ''}<button type="button" class="btn ghost small" data-ree="imprimer">Imprimer${estProf() ? ' avec le corrigé' : ''}</button>${p.niv === '3' ? `<span class="hint">${mode === 'brevet' ? 'Comme à l’examen' + NB + ': sans repérage, sans liste, un seul essai.' : 'Tu repères, tu récris, tu te relis. Deux essais.'}</span>` : ''}</div>
+      <div class="levels-row"><div class="levels" role="group" aria-label="Façon de travailler">${MODES.map(([k, l]) => `<button type="button" data-ree-m="${k}" aria-pressed="${mode === k}">${l}</button>`).join('')}</div><button type="button" class="btn ghost small" data-ree="imprimer">Imprimer${estProf() ? ' avec le corrigé' : ''}</button><span class="hint">${mode === 'brevet' ? 'Comme à l’examen' + NB + ': sans repérage, sans liste, un seul essai.' : mode === 'adapte' ? 'Le texte est déjà recopié, tu choisis les formes qui changent. Deux essais.' : 'Tu repères, tu récris, tu te relis. Deux essais.'}</span></div>
       ${estProf() ? `<details class="card ree-prof"><summary><b>Corrigé</b> <span class="small muted">visible par le professeur seulement</span></summary><p>${esc(REECR.corrige(p))}</p></details>` : ''}
       <div id="ree-zone"></div></div>`;
   }
@@ -111129,7 +112016,7 @@ const REECRITURE = (function () {
     return `${crumbs('Atelier de réécriture')}
     <div class="ree"><div class="page-h"><div class="row"><span class="pill">Atelier</span><span class="pill">Comme au brevet</span></div><h2>Atelier de réécriture</h2>
       <p>Récris en entier un passage d’auteur, en suivant la consigne${NB}: change la personne, le genre, le nombre ou le temps${n === '5' ? '' : ', ou passe au discours indirect'}, sans oublier un accord et sans faute de copie.</p></div>
-      <section class="card flu-trois" aria-labelledby="ree-trois-h"><h3 id="ree-trois-h">Trois étapes</h3><ul><li><b>Repérer</b><span class="small muted">Clique sur les mots qui vont changer.</span></li><li><b>Récrire</b><span class="small muted">Recopie tout le passage avec les changements.</span></li><li><b>Se relire</b><span class="small muted">Vérifie chaque point de la liste, puis demande la correction. Tu as deux essais.</span></li></ul></section>
+      <section class="card flu-trois" aria-labelledby="ree-trois-h"><h3 id="ree-trois-h">Trois étapes</h3><ul><li><b>Repérer</b><span class="small muted">Clique sur les mots qui vont changer.</span></li><li><b>Récrire</b><span class="small muted">Recopie tout le passage avec les changements.</span></li><li><b>Se relire</b><span class="small muted">Vérifie chaque point de la liste, puis demande la correction. Tu as deux essais.</span></li></ul><p class="small muted ree-adp">Chaque passage a aussi son <b>sujet adapté</b>${NB}: le texte est déjà recopié, et tu choisis entre trois formes pour chaque blanc.</p></section>
       <div class="levels-row"><div class="levels" role="group" aria-label="Niveau des passages">${NIVS.map(q => `<button type="button" data-ree-niv="${q}" aria-pressed="${q === n}">${niv(q)}</button>`).join('')}</div>${n === '3' ? `<span class="hint">Le mode brevet et les <a href="#ceinture-reecriture-3-blanche">ceintures de réécriture</a> sont réservés à la 3ᵉ.</span>` : ''}</div>
       <div class="flu-grille-textes">${L.map(t => { const b = meilleur(t.id); return `<a class="card flu-carte-t" href="#reecriture-${t.id}"><span class="small ree-type">${TYPES[t.type]}</span><b>${esc(t.titre)}</b><span class="small muted">${esc(t.a)}, <i>${esc(t.o)}</i></span>
         <span class="row">${b ? `<span class="pill${b.s >= b.n * 0.8 ? ' ok' : ''}">Meilleur${NB}: ${num(b.s)}/${b.n}</span>` : `<span class="pill">À faire</span><span class="small muted">${t.n} formes</span>`}</span></a>`; }).join('')}</div>
@@ -111153,6 +112040,7 @@ const REECRITURE = (function () {
     const m = ev.target.closest('[data-ree-m]'); if (m) { modeVu = m.dataset.reeM; LABO.route(); return; }
     if (!R) return;
     const w = ev.target.closest('[data-rw]'); if (w && R.phase === 'reperer') return clicMot(w);
+    const cx = ev.target.closest('[data-ree-ch]'); if (cx) return choisir(cx);
     const b = ev.target.closest('[data-ree]'); if (!b) return;
     const a = b.dataset.ree;
     if (a === 'verif' && R.sel.size) { R.phase = 'repere'; dessiner('ree-res'); }
@@ -113942,14 +114830,14 @@ const LABO_TDB = (function () {
   /* ceintures de lecture (16/12/2026) : les réponses rédigées de l'élève (C[id].rd = [[« 2.3 », réponse]]) partent avec la ceinture ;
      le professeur les lit, avec la question et ce qui est attendu, avant de valider ou de supprimer le passage. */
   /* atelier et ceintures de réécriture (23/12/2026) : consigne, points et copie corrigée mot par mot (reecriture-corr.js) */
-  function copieRee(p, t) {
-    const r = REECR.corriger(p, t), v = REECR.num;
-    return `<div class="ree-tb"><p class="small">${p.c}</p><p class="small"><b>${v(r.score)}/${r.n}</b>${NB}: ${r.bons} forme${r.bons > 1 ? 's' : ''} juste${r.bons > 1 ? 's' : ''}, ${r.erreurs.length} erreur${r.erreurs.length > 1 ? 's' : ''} de copie</p><div class="ree-rendu">${REECR.copieHTML(r, true)}</div>${REECR.legendeHTML()}</div>`;
+  function copieRee(p, t, adapte) { /* adapte (24/12/2026) : sujet adapté, formes choisies parmi trois */
+    const rc = adapte ? REECR.corrigerChoix(p, t) : null, r = rc || REECR.corriger(p, t), v = REECR.num;
+    return `<div class="ree-tb"><p class="small">${p.c}</p><p class="small"><b>${v(r.score)}/${r.n}</b>${NB}: ${r.bons} forme${r.bons > 1 ? 's' : ''} juste${r.bons > 1 ? 's' : ''}${rc ? '' : `, ${r.erreurs.length} erreur${r.erreurs.length > 1 ? 's' : ''} de copie`}</p><div class="ree-rendu">${REECR.copieHTML(r, true)}</div>${REECR.legendeHTML(!!rc)}</div>`;
   }
   function reecritures(etat) {
     const H = ((((etat || {}).labo || {}).reecriture || {}).h || []).filter(h => h && h.tx && REECR.parId(h.tx)).slice().reverse();
     if (!H.length) return '';
-    return `<div class="card" id="tb-ree-el"><h3>Atelier de réécriture <span class="small muted">(${H.length} passage${H.length > 1 ? 's' : ''} rendu${H.length > 1 ? 's' : ''})</span></h3><div class="ree-tb-l">${H.map(h => { const p = REECR.parId(h.tx), tete = `<span><b>${esc(p.titre)}</b> <span class="small muted">${p.niv}ᵉ · ${esc(h.d || '')}${h.m === 'b' ? ' · mode brevet' : ''}</span></span><span class="pill${+h.s >= +h.n * 0.8 ? ' ok' : ''}">${REECR.num(+h.s || 0)}/${esc(h.n)}</span>`; return h.t ? `<details><summary>${tete}</summary>${copieRee(p, String(h.t))}</details>` : `<div class="ree-tb-s">${tete}</div>`; }).join('')}</div></div>`;
+    return `<div class="card" id="tb-ree-el"><h3>Atelier de réécriture <span class="small muted">(${H.length} passage${H.length > 1 ? 's' : ''} rendu${H.length > 1 ? 's' : ''})</span></h3><div class="ree-tb-l">${H.map(h => { const p = REECR.parId(h.tx), tete = `<span><b>${esc(p.titre)}</b> <span class="small muted">${p.niv}ᵉ · ${esc(h.d || '')}${h.m === 'b' ? ' · mode brevet' : h.m === 'd' ? ' · sujet adapté' : ''}</span></span><span class="pill${+h.s >= +h.n * 0.8 ? ' ok' : ''}">${REECR.num(+h.s || 0)}/${esc(h.n)}</span>`; return h.t ? `<details><summary>${tete}</summary>${copieRee(p, String(h.t), h.m === 'd')}</details>` : `<div class="ree-tb-s">${tete}</div>`; }).join('')}</div></div>`;
   }
   function copieLecture(id, s) {
     if (!s || !Array.isArray(s.rd) || !s.rd.length) return '';

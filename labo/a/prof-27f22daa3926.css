@@ -1744,6 +1744,27 @@ html:root.dys .pill.ok{color:var(--ink)}
 .ree-f-t b{color:var(--brick)}
 .ree-f-x{font-size:.92rem;line-height:1.5;text-wrap:pretty}
 .ree-prof p{margin:10px 0 0}
+/* sujet adapté (24/12/2026) : trois formes au-dessus de chaque blanc, comme sur la dictée aménagée du brevet */
+.ree-tt{line-height:2.4}
+.ree-nb{white-space:nowrap}
+.ree-bl{display:inline-flex;flex-direction:column;align-items:stretch;gap:5px;vertical-align:bottom;margin:14px 5px 0;line-height:1.3}
+.ree-bl button{font:inherit;font-size:.92em;line-height:1.25;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:9px;padding:6px 12px;min-height:36px;cursor:pointer;text-align:center}
+.ree-bl button:hover:not(:disabled){border-color:var(--acc)}
+.ree-bl button[aria-pressed="true"]{background:var(--sun-soft);border-color:var(--sun-ink);font-weight:700}
+.ree-bl button:disabled{cursor:default;opacity:.5}
+.ree-bl.ok button[aria-pressed="true"]{opacity:1;background:rgba(79,154,94,.2);border-color:rgb(79,154,94)}
+.ree-bl.ko button[aria-pressed="true"]{opacity:1;background:var(--brick-soft);border-color:var(--brick);color:var(--brick);text-decoration:line-through}
+.ree-slot{display:flex;align-items:baseline;gap:4px;min-height:2.3em;padding:.45em 2px 0;border-bottom:2px dotted var(--muted);font-weight:700}
+.ree-slot sup{font:700 .7rem/1 system-ui,sans-serif;color:var(--muted);align-self:flex-end;margin-bottom:5px}
+.ree-slot>span{flex:1;text-align:center}
+.ree-bl.ok .ree-slot{border-bottom:2px solid rgb(79,154,94)}
+.ree-bl.ko .ree-slot{border-bottom:2px solid var(--brick)}
+.ree-bl.ko .ree-slot>span{color:var(--brick)}
+.ree-trous-a{margin:0 0 4px}
+.ree-rappel{margin:22px 0 0;padding:12px 16px 14px;border:1px solid var(--line);border-radius:12px;font-size:.95rem;line-height:1.45}
+.ree-rappel ul{margin:6px 0 0;padding-left:1.15em;display:flex;flex-direction:column;gap:5px}
+.ree .flu-trois>.ree-adp{margin:16px 0 0}
+.ree-nb.serre .ree-bl{margin-right:1px}
 .ree-h{margin:12px 0 0}
 /* espace professeur : copies des élèves */
 .ree-tb{margin:10px 0 10px}
@@ -1759,6 +1780,7 @@ html:root.dys .pill.ok{color:var(--ink)}
 html.dys .ree-deux{grid-template-columns:1fr}
 html.dys .ree-deux>div:first-child{position:static}
 html.dys .ree-formes{columns:1}
+html.dys .ree-bl button{border-width:2px;border-color:var(--ink)}
 html.dys :is(.ree-t,.ree-rendu,.ree-copie textarea){font-family:inherit}
 @media (max-width:899px){
   .ree-deux{grid-template-columns:1fr}
@@ -1767,6 +1789,7 @@ html.dys :is(.ree-t,.ree-rendu,.ree-copie textarea){font-family:inherit}
 @media (max-width:600px){
   .ree-t,.ree-rendu{font-size:1.06rem}
   .ree-fil{gap:8px;justify-content:space-between}
+  .ree .levels-row .levels button{white-space:nowrap;padding-inline:11px}
   .ree-fil li{font-size:.8rem;gap:5px}
   .ree-fil span{width:21px;height:21px;font-size:.75rem}
 }
