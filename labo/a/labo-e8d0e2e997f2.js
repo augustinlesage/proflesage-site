@@ -72737,6 +72737,126 @@ Object.assign(window.CARTES_FC, {
     "où"
    ],
    "Une circonstancielle commence par une <b>conjonction de subordination</b> qui indique la circonstance (<i>quand, parce que, pour que, avant que, si, bien que</i>)."
+  ],
+  [
+   "Combien de propositions dans <i>Je pense que tu as raison.</i> ?",
+   "2",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   "On compte les <b>verbes conjugués</b> : il y a autant de propositions que de verbes conjugués."
+  ],
+  [
+   "Combien de propositions dans <i>Le soleil se lève.</i> ?",
+   "1",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   "On compte les <b>verbes conjugués</b> : il y a autant de propositions que de verbes conjugués."
+  ],
+  [
+   "Combien de propositions dans <i>Il dit qu’il viendra quand il aura fini.</i> ?",
+   "3",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   "On compte les <b>verbes conjugués</b> : il y a autant de propositions que de verbes conjugués."
+  ],
+  [
+   "Combien de propositions dans <i>Elle lit, son frère dessine, leur mère cuisine.</i> ?",
+   "3",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   "On compte les <b>verbes conjugués</b> : il y a autant de propositions que de verbes conjugués."
+  ],
+  [
+   "Combien de propositions dans <i>Le garçon qui parle est mon cousin.</i> ?",
+   "2",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   "On compte les <b>verbes conjugués</b> : il y a autant de propositions que de verbes conjugués."
+  ],
+  [
+   "Combien de propositions dans <i>Nous partirons demain matin.</i> ?",
+   "1",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   "On compte les <b>verbes conjugués</b> : il y a autant de propositions que de verbes conjugués."
+  ],
+  [
+   "Combien de propositions dans <i>Si tu veux, nous irons au parc quand il fera beau.</i> ?",
+   "3",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   "On compte les <b>verbes conjugués</b> : il y a autant de propositions que de verbes conjugués."
+  ],
+  [
+   "Combien de propositions dans <i>Il court vite mais il perd.</i> ?",
+   "2",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   "On compte les <b>verbes conjugués</b> : il y a autant de propositions que de verbes conjugués."
+  ],
+  [
+   "Dans <i>Quand la nuit tombe, les chouettes chassent.</i>, quelle est la proposition principale ?",
+   "les chouettes chassent",
+   [
+    "les chouettes chassent",
+    "Quand la nuit tombe",
+    "la nuit tombe"
+   ],
+   "La <b>principale</b> ne commence pas par un mot subordonnant et ne dépend d’aucune autre proposition. Quand on supprime la subordonnée, il reste la principale."
+  ],
+  [
+   "Dans <i>Le gâteau que tu as fait est délicieux.</i>, quelle est la proposition principale ?",
+   "Le gâteau est délicieux",
+   [
+    "Le gâteau est délicieux",
+    "que tu as fait",
+    "tu as fait"
+   ],
+   "La <b>principale</b> ne commence pas par un mot subordonnant et ne dépend d’aucune autre proposition. Quand on supprime la subordonnée, il reste la principale."
+  ],
+  [
+   "Dans <i>Je crois qu’il va pleuvoir.</i>, quelle est la proposition principale ?",
+   "Je crois",
+   [
+    "Je crois",
+    "qu’il va pleuvoir",
+    "il va pleuvoir"
+   ],
+   "La <b>principale</b> ne commence pas par un mot subordonnant et ne dépend d’aucune autre proposition. Quand on supprime la subordonnée, il reste la principale."
+  ],
+  [
+   "Dans <i>Puisque tu insistes, je viens.</i>, quelle est la proposition principale ?",
+   "je viens",
+   [
+    "je viens",
+    "Puisque tu insistes",
+    "tu insistes"
+   ],
+   "La <b>principale</b> ne commence pas par un mot subordonnant et ne dépend d’aucune autre proposition. Quand on supprime la subordonnée, il reste la principale."
   ]
  ],
  "ceint:grammaire-4-orange": [
@@ -74036,6 +74156,126 @@ Object.assign(window.CARTES_FC, {
     "une préposition"
    ],
    "Les conjonctions de coordination sont <b><i>mais, ou, et, or, ni, car</i></b>. <i>donc</i> est un <b>adverbe</b> de liaison (on peut le déplacer : <i>il est donc parti</i>)."
+  ],
+  [
+   "Juxtaposition, coordination ou subordination ?<br>Le vent souffle, les volets claquent.",
+   "Juxtaposition",
+   [
+    "Juxtaposition",
+    "Coordination",
+    "Subordination"
+   ],
+   "<b>Juxtaposition</b> : propositions séparées par une virgule, un point-virgule ou deux-points. <b>Coordination</b> : reliées par <i>mais, ou, et, or, ni, car</i>. <b>Subordination</b> : une proposition dépend d’une autre grâce à un mot subordonnant (<i>que, qui, quand, si</i>…)."
+  ],
+  [
+   "Juxtaposition, coordination ou subordination ?<br>Il pleut mais nous sortons.",
+   "Coordination",
+   [
+    "Juxtaposition",
+    "Coordination",
+    "Subordination"
+   ],
+   "<b>Juxtaposition</b> : propositions séparées par une virgule, un point-virgule ou deux-points. <b>Coordination</b> : reliées par <i>mais, ou, et, or, ni, car</i>. <b>Subordination</b> : une proposition dépend d’une autre grâce à un mot subordonnant (<i>que, qui, quand, si</i>…)."
+  ],
+  [
+   "Juxtaposition, coordination ou subordination ?<br>Je sais que tu mens.",
+   "Subordination",
+   [
+    "Juxtaposition",
+    "Coordination",
+    "Subordination"
+   ],
+   "<b>Juxtaposition</b> : propositions séparées par une virgule, un point-virgule ou deux-points. <b>Coordination</b> : reliées par <i>mais, ou, et, or, ni, car</i>. <b>Subordination</b> : une proposition dépend d’une autre grâce à un mot subordonnant (<i>que, qui, quand, si</i>…)."
+  ],
+  [
+   "Juxtaposition, coordination ou subordination ?<br>Elle chante ; son frère danse.",
+   "Juxtaposition",
+   [
+    "Juxtaposition",
+    "Coordination",
+    "Subordination"
+   ],
+   "<b>Juxtaposition</b> : propositions séparées par une virgule, un point-virgule ou deux-points. <b>Coordination</b> : reliées par <i>mais, ou, et, or, ni, car</i>. <b>Subordination</b> : une proposition dépend d’une autre grâce à un mot subordonnant (<i>que, qui, quand, si</i>…)."
+  ],
+  [
+   "Juxtaposition, coordination ou subordination ?<br>Il est fatigué car il a couru.",
+   "Coordination",
+   [
+    "Juxtaposition",
+    "Coordination",
+    "Subordination"
+   ],
+   "<b>Juxtaposition</b> : propositions séparées par une virgule, un point-virgule ou deux-points. <b>Coordination</b> : reliées par <i>mais, ou, et, or, ni, car</i>. <b>Subordination</b> : une proposition dépend d’une autre grâce à un mot subordonnant (<i>que, qui, quand, si</i>…)."
+  ],
+  [
+   "Juxtaposition, coordination ou subordination ?<br>Le livre qu’elle lit est passionnant.",
+   "Subordination",
+   [
+    "Juxtaposition",
+    "Coordination",
+    "Subordination"
+   ],
+   "<b>Juxtaposition</b> : propositions séparées par une virgule, un point-virgule ou deux-points. <b>Coordination</b> : reliées par <i>mais, ou, et, or, ni, car</i>. <b>Subordination</b> : une proposition dépend d’une autre grâce à un mot subordonnant (<i>que, qui, quand, si</i>…)."
+  ],
+  [
+   "Juxtaposition, coordination ou subordination ?<br>Tu viens ou tu restes ?",
+   "Coordination",
+   [
+    "Juxtaposition",
+    "Coordination",
+    "Subordination"
+   ],
+   "<b>Juxtaposition</b> : propositions séparées par une virgule, un point-virgule ou deux-points. <b>Coordination</b> : reliées par <i>mais, ou, et, or, ni, car</i>. <b>Subordination</b> : une proposition dépend d’une autre grâce à un mot subordonnant (<i>que, qui, quand, si</i>…)."
+  ],
+  [
+   "Juxtaposition, coordination ou subordination ?<br>Quand le film commence, on éteint.",
+   "Subordination",
+   [
+    "Juxtaposition",
+    "Coordination",
+    "Subordination"
+   ],
+   "<b>Juxtaposition</b> : propositions séparées par une virgule, un point-virgule ou deux-points. <b>Coordination</b> : reliées par <i>mais, ou, et, or, ni, car</i>. <b>Subordination</b> : une proposition dépend d’une autre grâce à un mot subordonnant (<i>que, qui, quand, si</i>…)."
+  ],
+  [
+   "Juxtaposition, coordination ou subordination ?<br>Je cours, je saute, je nage.",
+   "Juxtaposition",
+   [
+    "Juxtaposition",
+    "Coordination",
+    "Subordination"
+   ],
+   "<b>Juxtaposition</b> : propositions séparées par une virgule, un point-virgule ou deux-points. <b>Coordination</b> : reliées par <i>mais, ou, et, or, ni, car</i>. <b>Subordination</b> : une proposition dépend d’une autre grâce à un mot subordonnant (<i>que, qui, quand, si</i>…)."
+  ],
+  [
+   "Juxtaposition, coordination ou subordination ?<br>Il a faim, il n’a rien mangé.",
+   "Juxtaposition",
+   [
+    "Juxtaposition",
+    "Coordination",
+    "Subordination"
+   ],
+   "<b>Juxtaposition</b> : propositions séparées par une virgule, un point-virgule ou deux-points. <b>Coordination</b> : reliées par <i>mais, ou, et, or, ni, car</i>. <b>Subordination</b> : une proposition dépend d’une autre grâce à un mot subordonnant (<i>que, qui, quand, si</i>…)."
+  ],
+  [
+   "Juxtaposition, coordination ou subordination ?<br>Nous partirons si le temps le permet.",
+   "Subordination",
+   [
+    "Juxtaposition",
+    "Coordination",
+    "Subordination"
+   ],
+   "<b>Juxtaposition</b> : propositions séparées par une virgule, un point-virgule ou deux-points. <b>Coordination</b> : reliées par <i>mais, ou, et, or, ni, car</i>. <b>Subordination</b> : une proposition dépend d’une autre grâce à un mot subordonnant (<i>que, qui, quand, si</i>…)."
+  ],
+  [
+   "Juxtaposition, coordination ou subordination ?<br>La cloche sonne et les élèves sortent.",
+   "Coordination",
+   [
+    "Juxtaposition",
+    "Coordination",
+    "Subordination"
+   ],
+   "<b>Juxtaposition</b> : propositions séparées par une virgule, un point-virgule ou deux-points. <b>Coordination</b> : reliées par <i>mais, ou, et, or, ni, car</i>. <b>Subordination</b> : une proposition dépend d’une autre grâce à un mot subordonnant (<i>que, qui, quand, si</i>…)."
   ]
  ],
  "ceint:grammaire-5-jaune": [
@@ -76911,6 +77151,118 @@ Object.assign(window.CARTES_FC, {
     "quelle que"
    ],
    "Devant un nom pluriel : <b><i>quelques</i></b> (= plusieurs), en un mot."
+  ],
+  [
+   "Il a invité <b>……</b> amis.",
+   "quelques",
+   [
+    "quelque",
+    "quelques"
+   ],
+   "<b><i>quelques</i></b> veut dire « plusieurs » : déterminant pluriel, devant un nom pluriel."
+  ],
+  [
+   "La tour mesure <b>……</b> cinquante mètres.",
+   "quelque",
+   [
+    "quelque",
+    "quelques"
+   ],
+   "<b><i>quelque</i></b> devant un nombre veut dire « environ » : il est invariable (ou singulier : « un certain »)."
+  ],
+  [
+   "<b>……</b> soit ton avis, je l’écouterai.",
+   "Quel que",
+   [
+    "Quel que",
+    "Quelle que",
+    "Quelque"
+   ],
+   "<b><i>quel que</i></b> (en deux mots) est suivi du verbe <i>être</i> au subjonctif : il s’accorde avec le sujet."
+  ],
+  [
+   "J’ai acheté <b>……</b> pommes.",
+   "quelques",
+   [
+    "quelque",
+    "quelques"
+   ],
+   "<b><i>quelques</i></b> veut dire « plusieurs » : déterminant pluriel, devant un nom pluriel."
+  ],
+  [
+   "<b>……</b> soit la météo, nous partirons.",
+   "Quelle que",
+   [
+    "Quel que",
+    "Quelle que",
+    "Quelque"
+   ],
+   "<b><i>quelle que</i></b> (en deux mots) est suivi du verbe <i>être</i> au subjonctif : il s’accorde avec le sujet féminin."
+  ],
+  [
+   "Ce château a <b>……</b> trois cents ans.",
+   "quelque",
+   [
+    "quelque",
+    "quelques"
+   ],
+   "<b><i>quelque</i></b> devant un nombre veut dire « environ » : il est invariable (ou singulier : « un certain »)."
+  ],
+  [
+   "Il reste <b>……</b> places.",
+   "quelques",
+   [
+    "quelque",
+    "quelques"
+   ],
+   "<b><i>quelques</i></b> veut dire « plusieurs » : déterminant pluriel, devant un nom pluriel."
+  ],
+  [
+   "<b>……</b> soit le prix, je l’achète.",
+   "Quel que",
+   [
+    "Quel que",
+    "Quelle que",
+    "Quelque"
+   ],
+   "<b><i>quel que</i></b> (en deux mots) est suivi du verbe <i>être</i> au subjonctif : il s’accorde avec le sujet."
+  ],
+  [
+   "<b>……</b> jours plus tard, il revint.",
+   "Quelques",
+   [
+    "Quelque",
+    "Quelques"
+   ],
+   "<b><i>quelques</i></b> veut dire « plusieurs » : déterminant pluriel, devant un nom pluriel."
+  ],
+  [
+   "Elle a parcouru <b>……</b> vingt kilomètres.",
+   "quelque",
+   [
+    "quelque",
+    "quelques"
+   ],
+   "<b><i>quelque</i></b> devant un nombre veut dire « environ » : il est invariable (ou singulier : « un certain »)."
+  ],
+  [
+   "<b>……</b> soit ta réponse, dis-la.",
+   "Quelle que",
+   [
+    "Quel que",
+    "Quelle que",
+    "Quelque"
+   ],
+   "<b><i>quelle que</i></b> (en deux mots) est suivi du verbe <i>être</i> au subjonctif : il s’accorde avec le sujet féminin."
+  ],
+  [
+   "Prends <b>……</b> biscuits.",
+   "quelques",
+   [
+    "quelque",
+    "quelques"
+   ],
+   "<b><i>quelques</i></b> veut dire « plusieurs » : déterminant pluriel, devant un nom pluriel."
   ]
  ],
  "ceint:homophones-3-bleue": [
@@ -77965,6 +78317,96 @@ Object.assign(window.CARTES_FC, {
     "quelques fois"
    ],
    "Précédé de <i>les, ces</i>, on parle de <b>fois que l’on peut compter</b> : <i>quelques fois</i> en deux mots."
+  ],
+  [
+   "Il m’arrive <b>……</b> de me tromper.",
+   "quelquefois",
+   [
+    "quelquefois",
+    "quelques fois"
+   ],
+   "<b><i>quelquefois</i></b> (en un mot) veut dire « parfois »."
+  ],
+  [
+   "Je suis allé à Paris <b>……</b> dans ma vie : trois ou quatre.",
+   "quelques fois",
+   [
+    "quelquefois",
+    "quelques fois"
+   ],
+   "<b><i>quelques fois</i></b> (en deux mots) veut dire « plusieurs fois », un petit nombre de fois que l’on pourrait compter."
+  ],
+  [
+   "<b>……</b>, le chat dort sur mon lit.",
+   "Quelquefois",
+   [
+    "Quelquefois",
+    "Quelques fois"
+   ],
+   "<b><i>quelquefois</i></b> (en un mot) veut dire « parfois »."
+  ],
+  [
+   "J’ai relu ce passage <b>……</b> avant de comprendre.",
+   "quelques fois",
+   [
+    "quelquefois",
+    "quelques fois"
+   ],
+   "<b><i>quelques fois</i></b> (en deux mots) veut dire « plusieurs fois », un petit nombre de fois que l’on pourrait compter."
+  ],
+  [
+   "Nous dinons <b>……</b> chez nos voisins.",
+   "quelquefois",
+   [
+    "quelquefois",
+    "quelques fois"
+   ],
+   "<b><i>quelquefois</i></b> (en un mot) veut dire « parfois »."
+  ],
+  [
+   "Elle a sonné <b>……</b>, puis elle est partie.",
+   "quelques fois",
+   [
+    "quelquefois",
+    "quelques fois"
+   ],
+   "<b><i>quelques fois</i></b> (en deux mots) veut dire « plusieurs fois », un petit nombre de fois que l’on pourrait compter."
+  ],
+  [
+   "Il pleut <b>……</b> en été.",
+   "quelquefois",
+   [
+    "quelquefois",
+    "quelques fois"
+   ],
+   "<b><i>quelquefois</i></b> (en un mot) veut dire « parfois »."
+  ],
+  [
+   "Les <b>……</b> où je l’ai vu, il riait.",
+   "quelques fois",
+   [
+    "quelquefois",
+    "quelques fois"
+   ],
+   "<b><i>quelques fois</i></b> (en deux mots) veut dire « plusieurs fois », un petit nombre de fois que l’on pourrait compter."
+  ],
+  [
+   "<b>……</b>, je doute de tout.",
+   "Quelquefois",
+   [
+    "Quelquefois",
+    "Quelques fois"
+   ],
+   "<b><i>quelquefois</i></b> (en un mot) veut dire « parfois »."
+  ],
+  [
+   "Il a gagné <b>……</b> cette saison : trois matchs.",
+   "quelques fois",
+   [
+    "quelquefois",
+    "quelques fois"
+   ],
+   "<b><i>quelques fois</i></b> (en deux mots) veut dire « plusieurs fois », un petit nombre de fois que l’on pourrait compter."
   ]
  ],
  "ceint:homophones-3-verte": [
@@ -79253,6 +79695,160 @@ Object.assign(window.CARTES_FC, {
     "toutes"
    ],
    "Masculin singulier, ou adverbe (= <i>tout à fait</i>) devant un adjectif masculin ou commençant par une voyelle : <b><i>tout</i></b>."
+  ],
+  [
+   "Il a lu <b>……</b> la journée.",
+   "toute",
+   [
+    "tout",
+    "tous",
+    "toute",
+    "toutes"
+   ],
+   "<b><i>toute</i></b> : féminin singulier, devant un nom féminin singulier."
+  ],
+  [
+   "<b>……</b> les filles de la classe chantent.",
+   "Toutes",
+   [
+    "Tout",
+    "Tous",
+    "Toute",
+    "Toutes"
+   ],
+   "<b><i>toutes</i></b> : féminin pluriel, devant un nom féminin pluriel."
+  ],
+  [
+   "Nous avons couru <b>……</b> le matin.",
+   "tout",
+   [
+    "tout",
+    "tous",
+    "toute",
+    "toutes"
+   ],
+   "<b><i>tout</i></b> : masculin singulier (devant un nom masculin singulier) ou adverbe invariable (« tout à fait »)."
+  ],
+  [
+   "Elle invite <b>……</b> ses cousins.",
+   "tous",
+   [
+    "tout",
+    "tous",
+    "toute",
+    "toutes"
+   ],
+   "<b><i>tous</i></b> : masculin pluriel, devant un nom ou un pronom masculin pluriel."
+  ],
+  [
+   "J’ai rangé <b>……</b> mes chemises.",
+   "toutes",
+   [
+    "tout",
+    "tous",
+    "toute",
+    "toutes"
+   ],
+   "<b><i>toutes</i></b> : féminin pluriel, devant un nom féminin pluriel."
+  ],
+  [
+   "Il a neigé <b>……</b> la nuit.",
+   "toute",
+   [
+    "tout",
+    "tous",
+    "toute",
+    "toutes"
+   ],
+   "<b><i>toute</i></b> : féminin singulier, devant un nom féminin singulier."
+  ],
+  [
+   "<b>……</b> le monde est là.",
+   "Tout",
+   [
+    "Tout",
+    "Tous",
+    "Toute",
+    "Toutes"
+   ],
+   "<b><i>tout</i></b> : masculin singulier (devant un nom masculin singulier) ou adverbe invariable (« tout à fait »)."
+  ],
+  [
+   "Ils sont <b>……</b> partis en vacances.",
+   "tous",
+   [
+    "tout",
+    "tous",
+    "toute",
+    "toutes"
+   ],
+   "<b><i>tous</i></b> : masculin pluriel, devant un nom ou un pronom masculin pluriel."
+  ],
+  [
+   "Elle a mangé <b>……</b> la tarte.",
+   "toute",
+   [
+    "tout",
+    "tous",
+    "toute",
+    "toutes"
+   ],
+   "<b><i>toute</i></b> : féminin singulier, devant un nom féminin singulier."
+  ],
+  [
+   "Je connais <b>……</b> les réponses.",
+   "toutes",
+   [
+    "tout",
+    "tous",
+    "toute",
+    "toutes"
+   ],
+   "<b><i>toutes</i></b> : féminin pluriel, devant un nom féminin pluriel."
+  ],
+  [
+   "<b>……</b> les jours, il marche.",
+   "Tous",
+   [
+    "Tout",
+    "Tous",
+    "Toute",
+    "Toutes"
+   ],
+   "<b><i>tous</i></b> : masculin pluriel, devant un nom ou un pronom masculin pluriel."
+  ],
+  [
+   "Ce gâteau est <b>……</b> chaud.",
+   "tout",
+   [
+    "tout",
+    "tous",
+    "toute",
+    "toutes"
+   ],
+   "<b><i>tout</i></b> : masculin singulier (devant un nom masculin singulier) ou adverbe invariable (« tout à fait »)."
+  ],
+  [
+   "<b>……</b> la ville dort.",
+   "Toute",
+   [
+    "Tout",
+    "Tous",
+    "Toute",
+    "Toutes"
+   ],
+   "<b><i>toute</i></b> : féminin singulier, devant un nom féminin singulier."
+  ],
+  [
+   "Tu as fini <b>……</b> tes exercices ?",
+   "tous",
+   [
+    "tout",
+    "tous",
+    "toute",
+    "toutes"
+   ],
+   "<b><i>tous</i></b> : masculin pluriel, devant un nom ou un pronom masculin pluriel."
   ]
  ],
  "ceint:homophones-4-marron": [
@@ -80730,6 +81326,132 @@ Object.assign(window.CARTES_FC, {
     "Ceux"
    ],
    "Devant un nom, on peut dire <b><i>ce … -ci</i></b> ; devant <i>qui, que, sont</i>, on peut dire <i>cela</i> : <i>ce</i>."
+  ],
+  [
+   "Mon frère <b>……</b> réveille tôt.",
+   "se",
+   [
+    "ce",
+    "se"
+   ],
+   "On peut conjuguer avec <i>je me, tu te</i> : <b><i>se</i></b> est un pronom, devant un verbe."
+  ],
+  [
+   "Je n’aime pas <b>……</b> jeu.",
+   "ce",
+   [
+    "ce",
+    "se"
+   ],
+   "On peut dire <i>ce… -ci</i> ou remplacer par <i>un</i> : <b><i>ce</i></b> est un déterminant, devant un nom."
+  ],
+  [
+   "Les oiseaux <b>……</b> posent sur le fil.",
+   "se",
+   [
+    "ce",
+    "se"
+   ],
+   "On peut conjuguer avec <i>je me, tu te</i> : <b><i>se</i></b> est un pronom, devant un verbe."
+  ],
+  [
+   "<b>……</b> matin, il pleut.",
+   "Ce",
+   [
+    "Ce",
+    "Se"
+   ],
+   "On peut dire <i>ce… -ci</i> ou remplacer par <i>un</i> : <b><i>ce</i></b> est un déterminant, devant un nom."
+  ],
+  [
+   "Mes cousins <b>……</b> cachent dans le grenier.",
+   "se",
+   [
+    "ce",
+    "se"
+   ],
+   "On peut conjuguer avec <i>je me, tu te</i> : <b><i>se</i></b> est un pronom, devant un verbe."
+  ],
+  [
+   "Prête-moi <b>……</b> crayon.",
+   "ce",
+   [
+    "ce",
+    "se"
+   ],
+   "On peut dire <i>ce… -ci</i> ou remplacer par <i>un</i> : <b><i>ce</i></b> est un déterminant, devant un nom."
+  ],
+  [
+   "Yasmine <b>……</b> coiffe devant le miroir.",
+   "se",
+   [
+    "ce",
+    "se"
+   ],
+   "On peut conjuguer avec <i>je me, tu te</i> : <b><i>se</i></b> est un pronom, devant un verbe."
+  ],
+  [
+   "<b>……</b> chemin mène au lac.",
+   "Ce",
+   [
+    "Ce",
+    "Se"
+   ],
+   "On peut dire <i>ce… -ci</i> ou remplacer par <i>un</i> : <b><i>ce</i></b> est un déterminant, devant un nom."
+  ],
+  [
+   "Le soleil <b>……</b> couche derrière la colline.",
+   "se",
+   [
+    "ce",
+    "se"
+   ],
+   "On peut conjuguer avec <i>je me, tu te</i> : <b><i>se</i></b> est un pronom, devant un verbe."
+  ],
+  [
+   "Tu connais <b>……</b> garçon ?",
+   "ce",
+   [
+    "ce",
+    "se"
+   ],
+   "On peut dire <i>ce… -ci</i> ou remplacer par <i>un</i> : <b><i>ce</i></b> est un déterminant, devant un nom."
+  ],
+  [
+   "Nos voisins <b>……</b> promènent le dimanche.",
+   "se",
+   [
+    "ce",
+    "se"
+   ],
+   "On peut conjuguer avec <i>je me, tu te</i> : <b><i>se</i></b> est un pronom, devant un verbe."
+  ],
+  [
+   "Regarde <b>……</b> tableau.",
+   "ce",
+   [
+    "ce",
+    "se"
+   ],
+   "On peut dire <i>ce… -ci</i> ou remplacer par <i>un</i> : <b><i>ce</i></b> est un déterminant, devant un nom."
+  ],
+  [
+   "Le bébé <b>……</b> met à pleurer.",
+   "se",
+   [
+    "ce",
+    "se"
+   ],
+   "On peut conjuguer avec <i>je me, tu te</i> : <b><i>se</i></b> est un pronom, devant un verbe."
+  ],
+  [
+   "Qui a cassé <b>……</b> verre ?",
+   "ce",
+   [
+    "ce",
+    "se"
+   ],
+   "On peut dire <i>ce… -ci</i> ou remplacer par <i>un</i> : <b><i>ce</i></b> est un déterminant, devant un nom."
   ]
  ],
  "ceint:homophones-5-bleue": [
@@ -80932,6 +81654,146 @@ Object.assign(window.CARTES_FC, {
     "peux"
    ],
    "On peut dire <b><i>pouvais</i></b>, avec <i>je</i> ou <i>tu</i> : <i>peux</i>."
+  ],
+  [
+   "Il reste un <b>……</b> de pain.",
+   "peu",
+   [
+    "peu",
+    "peut",
+    "peux"
+   ],
+   "On peut remplacer par <i>beaucoup</i> (sens contraire) : <b><i>peu</i></b> est un adverbe."
+  ],
+  [
+   "Tu <b>……</b> m’aider ?",
+   "peux",
+   [
+    "peu",
+    "peut",
+    "peux"
+   ],
+   "On peut dire <i>pouvais</i> : <b><i>peux</i></b> est le verbe <i>pouvoir</i>, avec <i>je</i> ou <i>tu</i>."
+  ],
+  [
+   "Nora <b>……</b> courir très vite.",
+   "peut",
+   [
+    "peu",
+    "peut",
+    "peux"
+   ],
+   "On peut dire <i>pouvait</i> : <b><i>peut</i></b> est le verbe <i>pouvoir</i>, avec <i>il, elle, on</i>."
+  ],
+  [
+   "Ce plat est <b>……</b> salé.",
+   "peu",
+   [
+    "peu",
+    "peut",
+    "peux"
+   ],
+   "On peut remplacer par <i>beaucoup</i> (sens contraire) : <b><i>peu</i></b> est un adverbe."
+  ],
+  [
+   "Je ne <b>……</b> pas venir.",
+   "peux",
+   [
+    "peu",
+    "peut",
+    "peux"
+   ],
+   "On peut dire <i>pouvais</i> : <b><i>peux</i></b> est le verbe <i>pouvoir</i>, avec <i>je</i> ou <i>tu</i>."
+  ],
+  [
+   "Ma sœur <b>……</b> nager longtemps.",
+   "peut",
+   [
+    "peu",
+    "peut",
+    "peux"
+   ],
+   "On peut dire <i>pouvait</i> : <b><i>peut</i></b> est le verbe <i>pouvoir</i>, avec <i>il, elle, on</i>."
+  ],
+  [
+   "Elle mange très <b>……</b> le soir.",
+   "peu",
+   [
+    "peu",
+    "peut",
+    "peux"
+   ],
+   "On peut remplacer par <i>beaucoup</i> (sens contraire) : <b><i>peu</i></b> est un adverbe."
+  ],
+  [
+   "Je <b>……</b> porter ce sac seul.",
+   "peux",
+   [
+    "peu",
+    "peut",
+    "peux"
+   ],
+   "On peut dire <i>pouvais</i> : <b><i>peux</i></b> est le verbe <i>pouvoir</i>, avec <i>je</i> ou <i>tu</i>."
+  ],
+  [
+   "Mon frère ne <b>……</b> pas dormir.",
+   "peut",
+   [
+    "peu",
+    "peut",
+    "peux"
+   ],
+   "On peut dire <i>pouvait</i> : <b><i>peut</i></b> est le verbe <i>pouvoir</i>, avec <i>il, elle, on</i>."
+  ],
+  [
+   "J’ai <b>……</b> de temps.",
+   "peu",
+   [
+    "peu",
+    "peut",
+    "peux"
+   ],
+   "On peut remplacer par <i>beaucoup</i> (sens contraire) : <b><i>peu</i></b> est un adverbe."
+  ],
+  [
+   "Tu ne <b>……</b> pas savoir.",
+   "peux",
+   [
+    "peu",
+    "peut",
+    "peux"
+   ],
+   "On peut dire <i>pouvais</i> : <b><i>peux</i></b> est le verbe <i>pouvoir</i>, avec <i>je</i> ou <i>tu</i>."
+  ],
+  [
+   "Le bus <b>……</b> arriver en retard.",
+   "peut",
+   [
+    "peu",
+    "peut",
+    "peux"
+   ],
+   "On peut dire <i>pouvait</i> : <b><i>peut</i></b> est le verbe <i>pouvoir</i>, avec <i>il, elle, on</i>."
+  ],
+  [
+   "Attends un <b>……</b> !",
+   "peu",
+   [
+    "peu",
+    "peut",
+    "peux"
+   ],
+   "On peut remplacer par <i>beaucoup</i> (sens contraire) : <b><i>peu</i></b> est un adverbe."
+  ],
+  [
+   "Qui <b>……</b> répondre ?",
+   "peut",
+   [
+    "peu",
+    "peut",
+    "peux"
+   ],
+   "On peut dire <i>pouvait</i> : <b><i>peut</i></b> est le verbe <i>pouvoir</i>, avec <i>il, elle, on</i>."
   ]
  ],
  "ceint:homophones-5-jaune": [
@@ -81174,6 +82036,132 @@ Object.assign(window.CARTES_FC, {
     "sait"
    ],
    "On peut dire <b><i>savait</i></b> : verbe <i>savoir</i>, <i>il sait</i>."
+  ],
+  [
+   "Ali range <b>……</b> propres affaires.",
+   "ses",
+   [
+    "ses",
+    "ces"
+   ],
+   "On peut dire <i>son, sa</i> (ou <i>les siens</i>) : <b><i>ses</i></b> marque la possession."
+  ],
+  [
+   "Tu vois <b>……</b> montagnes-là, au loin ?",
+   "ces",
+   [
+    "ses",
+    "ces"
+   ],
+   "On peut dire <i>ces… -là</i> ou <i>ce, cette</i> : <b><i>ces</i></b> montre, désigne."
+  ],
+  [
+   "Le bébé ferme <b>……</b> yeux.",
+   "ses",
+   [
+    "ses",
+    "ces"
+   ],
+   "On peut dire <i>son, sa</i> (ou <i>les siens</i>) : <b><i>ses</i></b> marque la possession."
+  ],
+  [
+   "<b>……</b> chaussures-ci sont trop petites.",
+   "Ces",
+   [
+    "Ses",
+    "Ces"
+   ],
+   "On peut dire <i>ces… -là</i> ou <i>ce, cette</i> : <b><i>ces</i></b> montre, désigne."
+  ],
+  [
+   "Hugo rend visite à <b>……</b> grands-parents.",
+   "ses",
+   [
+    "ses",
+    "ces"
+   ],
+   "On peut dire <i>son, sa</i> (ou <i>les siens</i>) : <b><i>ses</i></b> marque la possession."
+  ],
+  [
+   "Goute <b>……</b> fraises-ci, elles sont sucrées !",
+   "ces",
+   [
+    "ses",
+    "ces"
+   ],
+   "On peut dire <i>ces… -là</i> ou <i>ce, cette</i> : <b><i>ces</i></b> montre, désigne."
+  ],
+  [
+   "Léna brosse <b>……</b> longs cheveux.",
+   "ses",
+   [
+    "ses",
+    "ces"
+   ],
+   "On peut dire <i>son, sa</i> (ou <i>les siens</i>) : <b><i>ses</i></b> marque la possession."
+  ],
+  [
+   "À qui sont <b>……</b> papiers-là ?",
+   "ces",
+   [
+    "ses",
+    "ces"
+   ],
+   "On peut dire <i>ces… -là</i> ou <i>ce, cette</i> : <b><i>ces</i></b> montre, désigne."
+  ],
+  [
+   "Le chat lèche <b>……</b> pattes.",
+   "ses",
+   [
+    "ses",
+    "ces"
+   ],
+   "On peut dire <i>son, sa</i> (ou <i>les siens</i>) : <b><i>ses</i></b> marque la possession."
+  ],
+  [
+   "<b>……</b> nuages-là annoncent la pluie.",
+   "Ces",
+   [
+    "Ses",
+    "Ces"
+   ],
+   "On peut dire <i>ces… -là</i> ou <i>ce, cette</i> : <b><i>ces</i></b> montre, désigne."
+  ],
+  [
+   "Mon oncle vend <b>……</b> propres légumes.",
+   "ses",
+   [
+    "ses",
+    "ces"
+   ],
+   "On peut dire <i>son, sa</i> (ou <i>les siens</i>) : <b><i>ses</i></b> marque la possession."
+  ],
+  [
+   "Écoute <b>……</b> chansons-ci.",
+   "ces",
+   [
+    "ses",
+    "ces"
+   ],
+   "On peut dire <i>ces… -là</i> ou <i>ce, cette</i> : <b><i>ces</i></b> montre, désigne."
+  ],
+  [
+   "L’oiseau déploie <b>……</b> ailes.",
+   "ses",
+   [
+    "ses",
+    "ces"
+   ],
+   "On peut dire <i>son, sa</i> (ou <i>les siens</i>) : <b><i>ses</i></b> marque la possession."
+  ],
+  [
+   "Ne touche pas à <b>……</b> fils-là, c’est dangereux !",
+   "ces",
+   [
+    "ses",
+    "ces"
+   ],
+   "On peut dire <i>ces… -là</i> ou <i>ce, cette</i> : <b><i>ces</i></b> montre, désigne."
   ]
  ],
  "ceint:homophones-5-marron": [
@@ -83292,6 +84280,132 @@ Object.assign(window.CARTES_FC, {
     "sont"
    ],
    "On peut dire <b><i>mon</i></b> : c’est un déterminant, <i>son</i>."
+  ],
+  [
+   "Mes parents <b>……</b> au travail.",
+   "sont",
+   [
+    "son",
+    "sont"
+   ],
+   "On peut dire <i>étaient</i> : <b><i>sont</i></b> est le verbe <i>être</i>."
+  ],
+  [
+   "Lucas cherche <b>……</b> cartable.",
+   "son",
+   [
+    "son",
+    "sont"
+   ],
+   "On peut dire <i>mon</i> : <b><i>son</i></b> est un déterminant possessif."
+  ],
+  [
+   "Les fleurs <b>……</b> fanées.",
+   "sont",
+   [
+    "son",
+    "sont"
+   ],
+   "On peut dire <i>étaient</i> : <b><i>sont</i></b> est le verbe <i>être</i>."
+  ],
+  [
+   "Elle a perdu <b>……</b> bonnet.",
+   "son",
+   [
+    "son",
+    "sont"
+   ],
+   "On peut dire <i>mon</i> : <b><i>son</i></b> est un déterminant possessif."
+  ],
+  [
+   "Les élèves <b>……</b> en sortie.",
+   "sont",
+   [
+    "son",
+    "sont"
+   ],
+   "On peut dire <i>étaient</i> : <b><i>sont</i></b> est le verbe <i>être</i>."
+  ],
+  [
+   "Le chien remue <b>……</b> panier.",
+   "son",
+   [
+    "son",
+    "sont"
+   ],
+   "On peut dire <i>mon</i> : <b><i>son</i></b> est un déterminant possessif."
+  ],
+  [
+   "Où <b>……</b> mes chaussettes ?",
+   "sont",
+   [
+    "son",
+    "sont"
+   ],
+   "On peut dire <i>étaient</i> : <b><i>sont</i></b> est le verbe <i>être</i>."
+  ],
+  [
+   "Malik prête <b>……</b> vélo.",
+   "son",
+   [
+    "son",
+    "sont"
+   ],
+   "On peut dire <i>mon</i> : <b><i>son</i></b> est un déterminant possessif."
+  ],
+  [
+   "Les pommes <b>……</b> rouges.",
+   "sont",
+   [
+    "son",
+    "sont"
+   ],
+   "On peut dire <i>étaient</i> : <b><i>sont</i></b> est le verbe <i>être</i>."
+  ],
+  [
+   "Inès range <b>……</b> bureau.",
+   "son",
+   [
+    "son",
+    "sont"
+   ],
+   "On peut dire <i>mon</i> : <b><i>son</i></b> est un déterminant possessif."
+  ],
+  [
+   "Les portes <b>……</b> fermées.",
+   "sont",
+   [
+    "son",
+    "sont"
+   ],
+   "On peut dire <i>étaient</i> : <b><i>sont</i></b> est le verbe <i>être</i>."
+  ],
+  [
+   "Le roi monte sur <b>……</b> cheval.",
+   "son",
+   [
+    "son",
+    "sont"
+   ],
+   "On peut dire <i>mon</i> : <b><i>son</i></b> est un déterminant possessif."
+  ],
+  [
+   "Les jours <b>……</b> courts en hiver.",
+   "sont",
+   [
+    "son",
+    "sont"
+   ],
+   "On peut dire <i>étaient</i> : <b><i>sont</i></b> est le verbe <i>être</i>."
+  ],
+  [
+   "Ma voisine promène <b>……</b> chien.",
+   "son",
+   [
+    "son",
+    "sont"
+   ],
+   "On peut dire <i>mon</i> : <b><i>son</i></b> est un déterminant possessif."
   ]
  ],
  "ceint:homophones-6-verte": [
@@ -89400,6 +90514,106 @@ Object.assign(window.CARTES_FC, {
     "désagréable"
    ],
    "Mot rare du registre <b>soutenu</b> : à retenir avec son sens."
+  ],
+  [
+   "<i>Avoir maille à partir avec quelqu’un</i>, c’est…",
+   "avoir un différend avec lui",
+   [
+    "avoir un différend avec lui",
+    "partir en voyage avec lui",
+    "tricoter avec lui"
+   ],
+   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
+  ],
+  [
+   "<i>Tirer le diable par la queue</i>, c’est…",
+   "avoir des difficultés d’argent",
+   [
+    "avoir des difficultés d’argent",
+    "faire une bêtise",
+    "avoir très peur"
+   ],
+   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
+  ],
+  [
+   "<i>Être sur les dents</i>, c’est…",
+   "être très occupé, tendu",
+   [
+    "être très occupé, tendu",
+    "avoir mal aux dents",
+    "sourire largement"
+   ],
+   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
+  ],
+  [
+   "<i>Faire chou blanc</i>, c’est…",
+   "échouer",
+   [
+    "échouer",
+    "cuisiner",
+    "se déguiser"
+   ],
+   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
+  ],
+  [
+   "<i>Couper la poire en deux</i>, c’est…",
+   "faire un compromis",
+   [
+    "faire un compromis",
+    "partager un dessert",
+    "trancher net"
+   ],
+   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
+  ],
+  [
+   "<i>Prendre la mouche</i>, c’est…",
+   "se vexer brusquement",
+   [
+    "se vexer brusquement",
+    "attraper un insecte",
+    "s’enfuir"
+   ],
+   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
+  ],
+  [
+   "<i>Battre le fer pendant qu’il est chaud</i>, c’est…",
+   "agir au bon moment",
+   [
+    "agir au bon moment",
+    "travailler dur",
+    "se mettre en colère"
+   ],
+   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
+  ],
+  [
+   "<i>Jeter de l’huile sur le feu</i>, c’est…",
+   "aggraver une dispute",
+   [
+    "aggraver une dispute",
+    "cuisiner vite",
+    "allumer un feu"
+   ],
+   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
+  ],
+  [
+   "<i>Se mettre le doigt dans l’œil</i>, c’est…",
+   "se tromper complètement",
+   [
+    "se tromper complètement",
+    "se blesser",
+    "regarder de près"
+   ],
+   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
+  ],
+  [
+   "<i>Ménager la chèvre et le chou</i>, c’est…",
+   "ne pas prendre parti",
+   [
+    "ne pas prendre parti",
+    "être fermier",
+    "être économe"
+   ],
+   "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
   ]
  ],
  "ceint:vocabulaire-3-orange": [
@@ -92932,21 +94146,13 @@ Object.assign(window.CARTES_FC, {
   [
    "Dans quelle phrase <i>aiguille</i> désigne-t-il une partie de l’horloge ?",
    "L’aiguille indique midi.",
-   [
-    "Elle enfile son aiguille.",
-    "L’aiguille indique midi.",
-    "Les aiguilles du pin piquent."
-   ],
+   ["Elle enfile son aiguille.", "L’aiguille indique midi.", "Les aiguilles du pin piquent."],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
    "Dans quelle phrase <i>glace</i> désigne-t-il un dessert ?",
    "Il mange une glace au citron.",
-   [
-    "Il se regarde dans la glace.",
-    "Le lac est couvert de glace.",
-    "Il mange une glace au citron."
-   ],
+   ["Il se regarde dans la glace.", "Le lac est couvert de glace.", "Il mange une glace au citron."],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
