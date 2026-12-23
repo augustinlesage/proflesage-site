@@ -563,6 +563,7 @@ html.dys .q i.phr{background:none;text-decoration:underline;text-decoration-thic
 .bl-ncol.travail{border-top-color:var(--brick)}.bl-ncol.fragile{border-top-color:#c48a1c}.bl-ncol.acquis{border-top-color:#3f7d4e}
 .bl-ncol h4{margin:0 0 6px;font-size:.92rem;display:flex;justify-content:space-between}.bl-ncol h4 span{color:var(--muted)}
 .bl-ncol ul{margin:0;padding-left:18px;font-size:.9rem}.bl-ncol li{margin:2px 0}
+.bl-ncol .bl-plus{margin-top:10px}@media screen{.bl-ncol:not(.ouvert) .bl-sup{display:none}}@media print{.bl-plus{display:none}}
 .bl-errs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .bl-errs li{border-left:3px solid var(--brick);padding:4px 0 4px 12px}
 .bl-eh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
@@ -1160,13 +1161,15 @@ p.centre{text-align:center}.ex-ligne.centre{margin-left:0;justify-content:center
 .btn.btn-fiche:hover{background:color-mix(in srgb,var(--mod,var(--ink)) 20%,var(--paper,#fff))}
 /* « Les mots nouveaux » dans Mes bilans et la fiche élève (10/12/2026, serveur/mes-bilans.js mots()) */
 .mb-mots{border-left:5px solid var(--m-entrainements)}
-.mb-mots .mb-tuiles{margin:10px 0 4px}
-.mb-mots-l{margin:12px 0 6px}
-.mb-mots-ko{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
-.mb-mots-ko li{font-size:.88rem;padding:2px 10px;border-radius:99px;background:var(--m-entrainements-soft);color:var(--m-entrainements);font-weight:600}
+.mb-mots .mb-tuiles{margin:14px 0 0}
+.mb-mots .mb-mots-l{margin:20px 0 10px}
+.mb-mots-ko{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.mb-mots-ko li{font-size:.88rem;padding:4px 12px;border-radius:99px;background:var(--m-entrainements-soft);color:var(--m-entrainements);font-weight:600}
 .mb-mots-ko li.muted{background:none;color:var(--muted);font-weight:500}
 html.dys .mb-mots-ko li{background:none;border:1px solid var(--line);color:inherit}
-.mb-mots-ko+.mb-mots-l{margin-top:18px}
+.mb-mots .mb-mots-b{margin-top:20px}
+/* une ligne sous des tuiles n’est jamais collée (Augustin, 23/12/2026) */
+.card .tb-tuiles+p:not(.mb-mots-l){margin-top:14px}
 /* gamme d'écriture qui semble venir de l'IA (15/12/2026) */
 .fb.ia-alerte{border:2px solid var(--brick,#b4442c);border-left-width:6px}
 .fb.ia-alerte .ia-choix{margin-top:8px;gap:8px;flex-wrap:wrap}
@@ -1207,7 +1210,7 @@ html.dys .cart-geste{border-color:var(--ink)}html.dys .cart-geste .cart-l{backgr
 .rv-ret{margin:10px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px}
 .rv-ret summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .rv-conseil{margin:6px 0 12px;padding:10px 14px;border-left:4px solid var(--mod);background:var(--soft);border-radius:0 8px 8px 0}.rv-conseil p{margin:0 0 4px}
-.rv-ecrit{align-items:flex-end}.rv-ecrit .field{flex:1 1 220px;display:flex;flex-direction:column;gap:3px}.rv-ecrit input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);color:var(--ink)}
+.rv-ecrit{align-items:flex-end}.row>.field~.btn{align-self:flex-end}.rv-ecrit .field{flex:1 1 220px;display:flex;flex-direction:column;gap:3px}.rv-ecrit input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--sheet);color:var(--ink)}
 .rv-liste{margin:8px 0 10px;padding-left:22px}.rv-liste li{margin:3px 0}
 .rv-res{list-style:none;padding:0;margin:12px 0}.rv-res li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}
 .rv-res .rv-ico{font-weight:700;width:1.2em;text-align:center}.rv-res li.ok .rv-ico{color:#2f7d6d}.rv-res li.ko .rv-ico{color:#b25751}
@@ -1852,7 +1855,8 @@ html.dys .cpt-leg-col h4,html.dys .cpt-leg-col li b{color:var(--ink)}
 .rl-tag{font-size:.72rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:25px}
 .rl-tag.rl-labo{color:var(--icon);border-color:var(--clay)}
 .rl-perso{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-top:14px}
-.rl-perso .field{max-width:420px;flex:1 1 260px}
+.rl-perso .field{max-width:420px;flex:1 1 260px;margin:0}
+.rl-perso .field input{margin:0;height:42px;box-sizing:border-box}.rl-perso .btn{margin:0;align-self:flex-end;height:42px;box-sizing:border-box;padding-block:0;display:inline-flex;align-items:center;text-box:normal}
 .rl-etat{margin:0;min-height:1.2em}
 html.dys .rl-items{grid-template-columns:1fr}
 html.dys .rl-ch small,html.dys .rl-tag{font-size:.85rem}
@@ -2033,7 +2037,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.9em}
 .tb-vchip.g2,.tb-vchip.g3{color:var(--tb-ko);background:color-mix(in srgb,var(--tb-ko) 14%,transparent)}
 .tb-vchip.g3{outline:1.5px solid var(--tb-ko)}
 .tb-vlist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-.tb-v{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font-size:.9rem}
+.tb-v{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font-size:.9rem}
 .tb-v a{color:inherit}
 .tb-vd{color:var(--muted);font-size:.85em;white-space:nowrap}
 .tb-vi{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:999px;flex:none;color:var(--muted);background:var(--soft)}
@@ -2041,6 +2045,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.9em}
 .tb-v.g2 .tb-vi,.tb-v.g3 .tb-vi{color:var(--tb-ko);background:color-mix(in srgb,var(--tb-ko) 14%,transparent)}
 .tb-v.g3{border-color:var(--tb-ko)}
 .tb-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start}
+.tb-cols.tb-afaire{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))} /* À faire : 4 cartes en 2 × 2, jamais une seule sur sa ligne (Augustin, 23/12/2026) */
 .tb-badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:8px}
 .tb-badge{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 12px;border-radius:12px;border:1px dashed var(--line);color:var(--muted);opacity:.62}
 .tb-badge .small{font-size:.76rem}
@@ -2072,6 +2077,8 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:.9em}
 /* lot D2 : plan de travail */
 .pl-grs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
 .pl-gr h3{margin:0}
+.pl-auto td{vertical-align:middle}.pl-auto td .row{margin:0}.pl-ed td{background:var(--soft)}.pl-ed .p-row{align-items:flex-end;flex-wrap:wrap}
+.pl-grp>summary{cursor:pointer;font-weight:700}.pl-grp[open]>summary{margin-bottom:0}.pl-grp:not([open]){display:block}.pl-grp>summary{margin:0!important}
 .pl-el{list-style:none;padding:0;margin:8px 0;max-height:260px;overflow:auto}
 .pl-el li{margin:2px 0}
 .pl-bases{border-top:4px solid #c0563f}.pl-commun{border-top:4px solid #2f6f9f}.pl-defi{border-top:4px solid #2a7d4f}.pl-sans{border-top:4px solid #9aa0ad}
@@ -2309,3 +2316,12 @@ body>.wrap{padding-top:0}
 .tb-proj-t mark{background:color-mix(in srgb,var(--acc,#5d6890) 22%,transparent);color:inherit;border-radius:4px;padding:0 .1em}
 @supports (text-box: trim-both cap alphabetic){.p-maj .btn.small,.tb-cols .btn.small{padding-top:calc(3px + .4em);padding-bottom:calc(3px + .4em)}} /* texte centré (labo.css, 22/12/2026) */
 
+
+/* Menu du compte professeur identique à celui de l’accueil du site (Augustin, 23/12/2026) : liste de liens simples, trait, « Se déconnecter » */
+.compte-menu.cm-liste{padding:8px;gap:2px;width:max-content;min-width:230px;max-width:calc(100vw - 32px);border-radius:12px}
+.compte-menu.cm-liste a,.compte-menu.cm-liste button{display:block;text-align:left;font:inherit;font-size:.92rem;font-weight:400;color:var(--ink);background:none;border:0;border-radius:8px;padding:7px 10px;text-decoration:none;cursor:pointer;min-height:0;box-shadow:none}
+.compte-menu.cm-liste a:hover,.compte-menu.cm-liste button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.compte-menu.cm-liste hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+
+/* récitations à écouter (À faire, 23/12/2026) */
+.tb-recit-b{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}

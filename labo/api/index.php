@@ -775,7 +775,7 @@ function gammesDe($r) { $g = is_array($r['gammes'] ?? null) ? $r['gammes'] : [];
 function gammesMotDe($r) { $g = is_array($r['gammesMot'] ?? null) ? $r['gammesMot'] : []; return $g ?: new stdClass(); }
 function prof(string $action, array $body): void {
   if (strpos($action, 'biblio') === 0) biblioProf($action, $body);
-  if (strpos($action, 'poesie-') === 0) poesieProf($action);
+  if (strpos($action, 'poesie-') === 0) poesieProf($action, $body);
   if ($action === 'critique-lj') critiqueProf($action, $body);
   if (strpos($action, 'documents') === 0) docProf($action, $body);
   /* autoriser un élève à refaire le diagnostic d'entrée d'un parcours (08/12/2026) ; retirer = annuler */
@@ -866,7 +866,11 @@ function prof(string $action, array $body): void {
     $cl = $body['cl'] ?? null; if (!okId($cl) || !classeParId($cl)) erreur('Classe inconnue.');
     avecVerrou('plans', function () use ($action, $body, $cl) {
       $P = plans(); $L = is_array($P[$cl] ?? null) ? array_values($P[$cl]) : [];
-      if ($action === 'plan-retirer') $L = array_values(array_filter($L, fn($x) => ($x['id'] ?? '') !== ($body['id'] ?? '')));
+      if ($action === 'plan-retirer' && isset($body['el'])) { /* retirer un seul élève de tous les travaux donnés (23/12/2026) */
+        foreach ($L as &$x) $x['el'] = array_values(array_filter($x['el'] ?? [], fn($e) => $e !== $body['el']));
+        unset($x); $L = array_values(array_filter($L, fn($x) => (bool) $x['el']));
+      }
+      elseif ($action === 'plan-retirer') $L = array_values(array_filter($L, fn($x) => ($x['id'] ?? '') !== ($body['id'] ?? '')));
       else {
         $pid = $body['pid'] ?? ''; $sid = $body['sid'] ?? ''; $ch = $body['ch'] ?? '';
         if (!preg_match('/^n[a-z0-9]{1,6}$/', (string) $pid) || !preg_match('/^[A-Za-z0-9-]{1,12}$/', (string) $sid) || !in_array($ch, ['bases', 'commun', 'defi'], true)) erreur('Étape inconnue.');
@@ -978,7 +982,7 @@ function prof(string $action, array $body): void {
       reparerBilans($cl, $e['id']);
       $r = lireJ(recRel($cl, $e['id']));
       $out[] = ['el' => $e['id'], 'etat' => $r ? etatPropre($r['etat'] ?? []) : null, 'cree' => $r['cree'] ?? null, 'vu' => $r['vu'] ?? null, 'maj' => $r['maj'] ?? null, 'code' => codeBilansDe($r, $e['id']) !== '', 'bcode' => codeBilansDe($r, $e['id']),
-        'journal' => lireJournal($cl, $e['id']), 'bilans' => listeBilans($cl, $e['id']), 'gammes' => $r ? gammesDe($r) : new stdClass(), 'gammesMot' => $r ? gammesMotDe($r) : new stdClass(), 'diagOK' => $r ? diagOKDe($r) : new stdClass(), 'relec' => lireJ(relRel($cl, $e['id']))];
+        'journal' => lireJournal($cl, $e['id']), 'bilans' => listeBilans($cl, $e['id']), 'gammes' => $r ? gammesDe($r) : new stdClass(), 'gammesMot' => $r ? gammesMotDe($r) : new stdClass(), 'diagOK' => $r ? diagOKDe($r) : new stdClass(), 'relec' => lireJ(relRel($cl, $e['id'])), 'poesie' => poesieTableau($r)];
     }
     repondre(['eleves' => $out, 'maintenant' => maintenant()]);
   }
@@ -1371,6 +1375,7 @@ function eleveCahier(array $c, array $e, string $niv): array {
   $t1 = null; foreach ($J as $x) if (($x['t'] ?? '') === 'test') { $t1 = dateTs($x['ts'] ?? null); break; }
   if (!$t1 && !empty($etat['fc']['test']['date'])) $t1 = dateFrMidi($etat['fc']['test']['date']);
   $B = datesBadges($chrono, $cein, $niv, $t1, objA($etat['labo']['parcours'] ?? []), is_array($r['gammes'] ?? null) ? $r['gammes'] : [], lireJ(relRel($c['id'], $e['id'])) ?: [], objA($etat['labo']['fluence'] ?? []));
+  foreach (poesieDe($r)['b'] as $id => $d) if ($d = dateFrMidi($d)) $B[$id] = $d; /* badges « Poésie » (23/12/2026), calculés dans poesie.php */
   rsort($dates);
   /* atelier de calligraphie : le badge « Belle écriture » (f-ecriture) n'est plus donné à la fin de l'atelier ; seul le professeur
      l'attribue, dans le Cahier de suivi (Augustin, 17/12/2026). « ateliers » reste vide pour le format labo-cahier-1. */

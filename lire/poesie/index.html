@@ -188,6 +188,25 @@ ul.list .info a{text-decoration:none;font-weight:700}
 .x:hover{background:var(--blush);color:var(--ink-navy)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink-navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
+.poeme-save{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+.poeme-save .save{margin-top:0}
+.rec-etat{font-size:15px;color:var(--sage)}
+.rec-etat.ok{font-weight:700;color:var(--ink-navy)}
+.recueil-suite{margin-top:28px}
+.po-grille{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0 0 16px}
+@media (max-width:760px){.po-grille{grid-template-columns:repeat(2,1fr);gap:12px}}
+.po-b{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:#fff;border:2px solid var(--blush);border-radius:var(--radius-panel);padding:14px 12px}
+.po-b svg{margin-bottom:4px}
+.po-b small{font-size:14px;line-height:1.35;color:var(--sage)}
+.po-p{font-size:14px;font-weight:700;margin-top:auto;padding-top:4px}
+#nv-badge{position:fixed;right:20px;bottom:20px;z-index:60;max-width:min(380px,calc(100vw - 40px));max-height:calc(100vh - 40px);overflow:auto;background:#fff;border:3px solid var(--clay);border-radius:var(--radius-card);padding:18px 20px;box-shadow:0 10px 30px rgb(0 0 0 / .18)}
+#nv-badge[hidden]{display:none}
+.nv-t{font-family:var(--font-display);font-weight:700;font-size:20px;margin:0 0 10px;text-align:center}
+.nv-l{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.nv-l>div{display:flex;flex-direction:column;align-items:center;text-align:center;width:150px}
+.nv-l small{font-size:14px;line-height:1.35;color:var(--sage)}
+.nv-b{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 0}
+@media print{#nv-badge,.recueil-suite{display:none!important}}
 
 @media (max-width:700px){
   .hero .ill-wrap{max-width:220px;margin:0 auto}
@@ -325,16 +344,101 @@ const store = {
   get(k, d){ try{ const v = localStorage.getItem('lap-'+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem('lap-'+k, JSON.stringify(v)); }catch(e){} }
 };
-let recueil = store.get('recueil', []).filter(i => PO[i]);
+/* sans connexion : recueil gardé sur cet appareil ; élève connecté : recueil, jours de lecture, récitations et badges gardés
+   sur son compte du Laboratoire (/labo/api/poesie-compte, 23/12/2026). Les deux ne sont jamais mélangés sans son accord (ordinateurs partagés). */
+const compteLabo = () => { try{ const c = JSON.parse(localStorage.getItem('labo.compte')); return c && c.jeton ? c : null; }catch(e){ return null; } };
+const cleCompte = () => { const c = API && compteLabo(); return c ? c.cl + '/' + c.el : ''; };
+const API = /^https?:$/.test(location.protocol) ? '/labo/api' : null;
+const MOI = cleCompte();
+let K = MOI ? store.get('compte', null) : null;      /* copie du compte : { k, r: [ids], j, pc, b, file: [opérations à envoyer], lu } */
+if(MOI && (!K || K.k !== MOI)) K = { k: MOI, r: [], j: 0, pc: {}, b: {}, file: [], lu: '' };
+if(!MOI) store.set('compte', null);
+let expire = false, envoiEnCours = false;
+const local = () => store.get('recueil', []).filter(i => PO[i]);
+let recueil = K ? K.r.filter(i => PO[i]) : local();
 const inR = i => recueil.includes(i);
-function toggle(i){ recueil = inR(i) ? recueil.filter(x => x !== i) : recueil.concat([i]); store.set('recueil', recueil); updateCount(); }
+function garder(){ if(K){ K.r = recueil; store.set('compte', K); } else store.set('recueil', recueil); updateCount(); }
+function toggle(i){ const on = !inR(i); recueil = on ? recueil.concat([i]) : recueil.filter(x => x !== i); garder(); if(K) operer([{ o: on ? '+' : '-', i }]); }
+function operer(ops){
+  if(cleCompte() !== MOI){ location.reload(); return; }   /* connexion ou déconnexion dans un autre onglet */
+  K.file = K.file.concat(ops).slice(-300); store.set('compte', K); envoyer();
+}
+function envoyer(){
+  if(!K || envoiEnCours || expire) return;
+  const c = compteLabo(); if(!c || cleCompte() !== MOI) return;
+  envoiEnCours = true; const n = K.file.length;
+  fetch(API + '/poesie-compte', { method:'POST', headers:{ 'content-type':'application/json' }, body: JSON.stringify({ jeton: c.jeton, ops: K.file.slice(0, n) }) })
+    .then(r => r.json().catch(() => ({})).then(d => {
+      if(r.status === 401){ expire = true; if(location.hash === '#mon-recueil') route(); return; }
+      if(!r.ok || !d.poesie) return;
+      const avant = JSON.stringify([K.r, K.pc, K.b, K.j]);
+      K.file = K.file.slice(n);
+      recueil = Object.entries(d.poesie.r).sort((a, b) => a[1].localeCompare(b[1])).map(x => +x[0]).filter(i => PO[i]);
+      K.file.forEach(x => { if(x.o === '+' && !inR(x.i)) recueil.push(x.i); if(x.o === '-') recueil = recueil.filter(y => y !== x.i); });
+      K.pc = d.poesie.pc; K.b = d.poesie.b; K.j = d.poesie.j; garder();
+      if(d.nv && d.nv.length) annoncer(d.nv);
+      if(avant !== JSON.stringify([K.r, K.pc, K.b, K.j])) rafraichir();
+    })).catch(() => {}).finally(() => { envoiEnCours = false; if(K.file.length && K.file.length !== n) envoyer(); });
+}
+addEventListener('online', envoyer);
+/* met à jour la page ouverte sans remonter en haut */
+function rafraichir(){
+  const h = location.hash;
+  if(h === '#mon-recueil'){ route(true); return; }
+  const m = h.match(/^#c(\d+)$/), z = document.getElementById('garde');
+  if(m && z && PO[+m[1]]) z.innerHTML = nb(gardeHTML(+m[1]));
+}
+/* badges : mêmes médailles que dans le Laboratoire (badges-labo.js = copie de laboratoire/src/serveur/badges.js) */
+let medPret = null;
+function medailles(){
+  return medPret || (medPret = new Promise(ok => { const s = document.createElement('script'); s.src = 'badges-labo.js?v=1'; s.onload = () => ok(true); s.onerror = () => ok(false); document.head.appendChild(s); })
+    .then(ok => ok && typeof LABO_BADGES !== 'undefined' ? LABO_BADGES : null));
+}
+function annoncer(ids){
+  medailles().then(L => { if(!L) return; const B = ids.map(id => L.POE.find(b => b.id === id)).filter(Boolean); if(!B.length) return;
+    let z = document.getElementById('nv-badge'); if(!z){ z = document.createElement('aside'); z.id = 'nv-badge'; z.setAttribute('role', 'status'); document.body.appendChild(z); z.addEventListener('click', e => { if(e.target.closest('button,a')) z.hidden = true; }); }
+    z.innerHTML = nb('<p class="nv-t">' + (B.length > 1 ? 'Nouveaux badges !' : 'Nouveau badge !') + '</p><div class="nv-l">' + B.map(b => '<div>' + L.svg(b, { taille: 76 }) + '<b>' + esc(b.lib) + '</b><small>' + esc(b.desc) + '</small></div>').join('') + '</div><p class="nv-b"><a class="btn primary" href="#mon-recueil">Voir mes badges</a><button class="btn" type="button">Fermer</button></p>');
+    z.hidden = false; });
+}
+/* où en est chaque badge */
+function progres(){
+  const n = recueil.length, s = new Set(recueil.map(siecle).filter(Boolean)).size, f = new Set(recueil.map(i => PO[i].f)).size, r = recueil.filter(i => PO[i].nm <= 1).length;
+  return { 'po-premier':[n,1], 'po-10':[n,10], 'po-25':[n,25], 'po-siecles':[s,5], 'po-formes':[f,4], 'po-perles':[r,5], 'po-5jours':[K.j,5] };
+}
+function remplirMedailles(){
+  const z = document.getElementById('po-badges'); if(!z || !K) return;
+  medailles().then(L => { if(!L || !document.body.contains(z)) return; const P = progres();
+    const nOk = L.POE.filter(b => K.b[b.id]).length;
+    z.innerHTML = nb('<h2>Mes badges <span class="note">' + nOk + '/' + L.POE.length + '</span></h2><div class="po-grille">' + L.POE.map(b => { const d = K.b[b.id], p = P[b.id];
+      return '<div class="po-b' + (d ? '' : ' off') + '">' + L.svg(b, { taille: 84, verrou: !d }) + '<b>' + esc(b.lib) + '</b><small>' + (d ? 'obtenu le ' + esc(d) : esc(b.desc)) + '</small>' + (!d && p ? '<span class="po-p">' + Math.min(p[0], p[1]) + '/' + p[1] + '</span>' : '') + '</div>'; }).join('') +
+      '</div><p class="note">Tu les retrouves aussi dans le Laboratoire, page <a href="/labo/#badges">Mes badges</a>.</p>'); });
+}
+/* une lecture compte quand le poème reste affiché 15 secondes (une fois par jour suffit) */
+let minuteur = null;
+const aujourdhui = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+function compterLecture(){
+  clearTimeout(minuteur); const m = location.hash.match(/^#c(\d+)$/), i = m && +m[1];
+  if(!K || !i || !PO[i] || K.lu === aujourdhui()) return;
+  minuteur = setTimeout(() => {
+    if(document.hidden || !document.querySelector('#view .poeme')) return compterLecture();
+    K.lu = aujourdhui(); operer([{ o:'lu', i }]);
+  }, 15000);
+}
+const jFr = s => String(s || '').split('-').reverse().join('/');
+/* sous le poème : recueil et récitation */
+function gardeHTML(i){
+  const on = inR(i), p = K && K.pc[i];
+  let h = '<button class="save" type="button" data-save="'+i+'" aria-pressed="'+on+'">'+svg('heart')+'<span>'+(on?'Dans mon recueil':'Ajouter à mon recueil')+'</span></button>';
+  if(!K) return h;
+  if(p && p.v) return h + '<span class="rec-etat ok">Su par cœur, validé le ' + jFr(p.v) + '</span>';
+  if(p && !p.r) return h + '<span class="rec-etat">Récitation demandée : ton professeur t’écoutera en classe. <button class="x" type="button" data-rx="'+i+'">Annuler</button></span>';
+  return h + '<button class="btn" type="button" data-rec="'+i+'">'+svg('coeur')+'Je le sais par cœur</button>' + (p && p.r ? '<span class="rec-etat">À retravailler : redemande à le réciter quand tu es prêt.</span>' : '');
+}
 function updateCount(){ $('#count').textContent = recueil.length; }
 
 /* ---------- textes réservés (poèmes encore protégés par le droit d'auteur) : donnés par le Laboratoire
    aux élèves connectés (labo.compte) ou au professeur (mot de passe, gardé pour cet onglet comme dans le Labo) */
-const API = /^https?:$/.test(location.protocol) ? '/labo/api' : null;
 let PROT = null, protEtat = 'aucun';   /* aucun | charge | ok | refus */
-const compteLabo = () => { try{ const c = JSON.parse(localStorage.getItem('labo.compte')); return c && c.jeton ? c : null; }catch(e){ return null; } };
 const mdpProf = () => { try{ return sessionStorage.getItem('labo.prof') || ''; }catch(e){ return ''; } };
 const estProf = () => !!mdpProf() && protEtat === 'ok';
 function chargerProt(){
@@ -493,8 +597,8 @@ function poemeHTML(p){
   return '<div class="poeme avec-notes' + (prose ? ' prose' : '') + ce + '">' + rows.map(([h, ns]) =>
     (prose ? '<p class="v">'+h+'</p>' : '<div class="v">'+(h || ' ')+'</div>') + '<div class="n">' + (ns.length ? '<div class="in">' + ns.map(note).join('') + '</div>' : '') + '</div>').join('') + '</div>';
 }
-function renderPoem(i){
-  const p0 = PO[i], on = inR(i);
+function renderPoem(i, impr){
+  const p0 = PO[i];
   const p = (p0.pr && PROT && PROT[i]) ? Object.assign({}, p0, { x: PROT[i].x, ex: PROT[i].ex, gl: PROT[i].gl }) : p0;
   let h = '<header class="poeme-head"><h1>'+esc(p.t)+'</h1><p class="by">'+esc(p.a)+'</p>' +
     '<p class="rec">'+(p.r?'<em>'+esc(p.r)+'</em>':'')+(p.r&&p.y?', ':'')+(p.y?esc(p.y):'')+'</p></header>';
@@ -514,7 +618,7 @@ function renderPoem(i){
     h += '<div class="ou absent"><b>'+(p.f==='calligramme'?'Ce poème se regarde autant qu’il se lit':'Ce poème n’est pas recopié ici')+'</b>' +
       (p.f==='calligramme'?'C’est un calligramme : ses mots dessinent une forme. Demande à ton professeur de te le montrer.':'Demande à ton professeur, ou cherche au CDI un recueil de '+esc(p.a)+'.') + (estProf() ? srcList(p) : '') + '</div>';
   }
-  h += '<p class="poeme-save"><button class="save" type="button" data-save="'+i+'" aria-pressed="'+on+'">'+svg('heart')+'<span>'+(on?'Dans mon recueil':'Ajouter à mon recueil')+'</span></button></p>';
+  if(!impr) h += '<p class="poeme-save" id="garde">'+gardeHTML(i)+'</p>';
   return nb(h);
 }
 
@@ -584,12 +688,21 @@ function fillGrid(){
   g.innerHTML = '<nav class="frise" aria-label="Frise chronologique"><ol>' + cs.map(c => '<li><a href="#poemes" data-siecle="'+c+'"><span class="pt"></span><b>'+(c ? ROM[c]+'<sup>e</sup>' : '?')+'</b><small>'+par[c].length+' poème'+(par[c].length>1?'s':'')+'</small></a></li>').join('') + '</ol></nav>' +
     cs.map(c => '<section class="siecle" id="s'+c+'"><h2>'+nomSiecle(c)+'</h2><div class="grid">' + par[c].map(i => tile(i, true)).join('') + '</div></section>').join('');
 }
+/* fin de la page « Mon recueil » : badges de l'élève connecté, sinon comment les gagner */
+function suiteRecueil(){
+  if(!API) return '';
+  if(!K) return '<p class="note recueil-suite">Connecté au Laboratoire, tu gardes ton recueil sur ton compte et tu gagnes des badges de poésie. <a href="/labo/">Me connecter</a></p>';
+  const L = local().filter(i => !inR(i));
+  return (expire ? '<p class="recueil-suite rec-etat">Ta connexion a expiré : <a href="/labo/">reconnecte-toi au Laboratoire</a> pour enregistrer ton recueil.</p>' : '') +
+    (L.length ? '<div class="ou recueil-suite"><b>' + L.length + ' poème' + (L.length > 1 ? 's sont gardés' : ' est gardé') + ' sur cet appareil</b><p>' + (L.length > 1 ? 'S’ils sont' : 'S’il est') + ' à toi, ajoute-' + (L.length > 1 ? 'les' : 'le') + ' au recueil de ton compte.</p><p><button class="btn" type="button" data-act="importer">Ajouter à mon compte</button></p></div>' : '') +
+    '<section id="po-badges" class="recueil-suite"></section>';
+}
 function monRecueil(){
-  if(!recueil.length) return '<h1>Mon recueil</h1><p class="sub">Ton recueil est vide pour l’instant.</p><p>Quand un poème te plait, clique sur « Ajouter à mon recueil ». Il est gardé sur cet appareil.</p><p><a class="btn primary" href="#c0">'+svg('guide')+'Commencer</a></p>';
-  return nb('<h1>Mon recueil</h1><p class="sub">'+recueil.length+' poème'+(recueil.length>1?'s':'')+' gardé'+(recueil.length>1?'s':'')+' sur cet appareil.</p><ul class="list">' + recueil.map(i => {
+  if(!recueil.length) return '<h1>Mon recueil</h1><p class="sub">Ton recueil est vide pour l’instant.</p><p>Quand un poème te plait, clique sur « Ajouter à mon recueil ». Il est gardé '+(K?'sur ton compte du Laboratoire':'sur cet appareil')+'.</p><p><a class="btn primary" href="#c0">'+svg('guide')+'Commencer</a></p>' + suiteRecueil();
+  return nb('<h1>Mon recueil</h1><p class="sub">'+recueil.length+' poème'+(recueil.length>1?'s':'')+' gardé'+(recueil.length>1?'s':'')+' sur '+(K?'ton compte du Laboratoire':'cet appareil')+'.</p><ul class="list">' + recueil.map(i => {
     const p = PO[i];
     return '<li><span class="cover"><span class="ph m'+p.m+'"></span></span><span class="info"><a href="#c'+i+'">'+esc(p.t)+'</a><br><span class="note">'+esc(p.a)+'</span></span><button class="x" type="button" data-save="'+i+'">Retirer</button></li>';
-  }).join('') + '</ul><div class="tools"><button class="btn" type="button" data-act="copy">'+svg('copy')+'Copier la liste</button><button class="btn" type="button" data-act="print">'+svg('print')+'Imprimer mon recueil</button></div><div id="impr" hidden></div>');
+  }).join('') + '</ul><div class="tools"><button class="btn" type="button" data-act="copy">'+svg('copy')+'Copier la liste</button><button class="btn" type="button" data-act="print">'+svg('print')+'Imprimer mon recueil</button></div>' + suiteRecueil() + '<div id="impr" hidden></div>');
 }
 function credits(){
   const ws = IDS.filter(i => PO[i].ws).length, man = IDS.filter(i => PO[i].x && !PO[i].ws).length, abs = IDS.filter(i => !PO[i].x).length;
@@ -603,7 +716,7 @@ function credits(){
 function notFound(){ return '<article class="card"><h1>Page introuvable</h1><p>Ce chapitre n’existe pas.</p><p><a class="btn primary" href="#accueil">Revenir à l’accueil</a></p></article>'; }
 
 /* ---------- routeur */
-function route(){
+function route(sansHaut){
   let h = (location.hash || '#accueil').slice(1), html, nav = '';
   if(h === 'hasard'){
     const pool = IDS.filter(i => PO[i].x || PO[i].pr);
@@ -623,6 +736,8 @@ function route(){
   view.innerHTML = html; requestAnimationFrame(placerNotes);
   document.querySelectorAll('nav.main a').forEach(a => { if(a.dataset.nav === nav) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   fillGrid(); updateCalc();
+  remplirMedailles(); compterLecture();
+  if(sansHaut === true) return;
   window.scrollTo(0, 0);
   $('#main').focus({preventScroll:true});
 }
@@ -638,6 +753,12 @@ document.addEventListener('click', e => {
     } else route();
     return;
   }
+  const rc = e.target.closest('[data-rec],[data-rx]');
+  if(rc && K){
+    const id = +(rc.dataset.rec || rc.dataset.rx), dem = !!rc.dataset.rec;
+    if(dem) K.pc[id] = { d: new Date().toISOString().slice(0, 10) }; else delete K.pc[id];
+    operer([{ o: dem ? 'rec' : 'rx', i: id }]); rafraichir(); toast(dem ? 'Demande envoyée à ton professeur' : 'Demande annulée'); return;
+  }
   const vb = e.target.closest('[data-vue]');
   if(vb){ vue = vb.dataset.vue; document.querySelectorAll('[data-vue]').forEach(c => c.setAttribute('aria-pressed', c === vb)); fillGrid(); return; }
   const sb = e.target.closest('[data-siecle]');
@@ -648,13 +769,17 @@ document.addEventListener('click', e => {
   if(!a) return;
   if(a.dataset.act === 'back'){ if(history.length > 1) history.back(); else location.hash = '#accueil'; }
   if(a.dataset.act === 'restart'){ trail = []; }
+  if(a.dataset.act === 'importer' && K){
+    const L = local().filter(i => !inR(i)); recueil = recueil.concat(L); garder(); store.set('recueil', []);
+    operer(L.map(i => ({ o:'+', i }))); route(true); toast('Ajouté à ton recueil');
+  }
   if(a.dataset.act === 'copy'){
     const txt = 'Mon recueil de poèmes\n' + recueil.map(i => '- ' + PO[i].t + ' (' + PO[i].a + ')').join('\n');
     try{ navigator.clipboard.writeText(txt).then(() => toast('Liste copiée'), () => toast('La copie n’a pas fonctionné')); }catch(err){ toast('La copie n’a pas fonctionné'); }
   }
   if(a.dataset.act === 'print'){
     const d = $('#impr');
-    d.innerHTML = recueil.map(i => '<article class="card">' + renderPoem(i) + '</article>').join('');
+    d.innerHTML = recueil.map(i => '<article class="card">' + renderPoem(i, true) + '</article>').join('');
     d.hidden = false; document.querySelectorAll('#view > :not(#impr)').forEach(x => x.style.display = 'none');
     window.print();
     setTimeout(route, 300);
@@ -675,6 +800,7 @@ window.addEventListener('hashchange', route);
 updateCount();
 chargerProt();
 route();
+envoyer();
 })();
 </script>
 <script src="/classe-nav.js"></script>
