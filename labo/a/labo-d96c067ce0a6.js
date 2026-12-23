@@ -64220,7 +64220,7 @@ Object.assign(window.CARTES_FC, {
    "<b>Indicatif</b> : fait présenté comme réel ou certain (<i>je pense, je sais, j’espère, après que, puisque</i>). <b>Subjonctif</b> : fait envisagé, voulu, douteux ou craint (<i>il faut, je souhaite, je ne pense pas, bien que, avant que, pour que</i>)."
   ],
   [
-   "<i>Je suis sûr qu’elle ___ . (venir)</i>",
+   "<i>Je suis sûr qu’elle ___. (venir)</i>",
    "viendra",
    [
     "viendra",
@@ -64229,7 +64229,7 @@ Object.assign(window.CARTES_FC, {
    "<b>Indicatif</b> : fait présenté comme réel ou certain (<i>je pense, je sais, j’espère, après que, puisque</i>). <b>Subjonctif</b> : fait envisagé, voulu, douteux ou craint (<i>il faut, je souhaite, je ne pense pas, bien que, avant que, pour que</i>)."
   ],
   [
-   "<i>Je souhaite qu’elle ___ . (venir)</i>",
+   "<i>Je souhaite qu’elle ___. (venir)</i>",
    "vienne",
    [
     "viendra",
@@ -64256,7 +64256,7 @@ Object.assign(window.CARTES_FC, {
    "<b>Indicatif</b> : fait présenté comme réel ou certain (<i>je pense, je sais, j’espère, après que, puisque</i>). <b>Subjonctif</b> : fait envisagé, voulu, douteux ou craint (<i>il faut, je souhaite, je ne pense pas, bien que, avant que, pour que</i>)."
   ],
   [
-   "<i>Il est certain que nous ___ . (réussir)</i>",
+   "<i>Il est certain que nous ___. (réussir)</i>",
    "réussirons",
    [
     "réussirons",
@@ -64265,7 +64265,7 @@ Object.assign(window.CARTES_FC, {
    "<b>Indicatif</b> : fait présenté comme réel ou certain (<i>je pense, je sais, j’espère, après que, puisque</i>). <b>Subjonctif</b> : fait envisagé, voulu, douteux ou craint (<i>il faut, je souhaite, je ne pense pas, bien que, avant que, pour que</i>)."
   ],
   [
-   "<i>Il est possible que nous ___ . (réussir)</i>",
+   "<i>Il est possible que nous ___. (réussir)</i>",
    "réussissions",
    [
     "réussirons",
@@ -64409,7 +64409,7 @@ Object.assign(window.CARTES_FC, {
    "On emploie l’<b>indicatif</b> pour un fait présenté comme réel ou certain (<i>je sais que, je constate que, parce que, pendant que, après que</i>) et le <b>subjonctif</b> pour un fait voulu, souhaité, douteux, craint ou envisagé (<i>je veux que, il faut que, je doute que, bien que, pour que, avant que, à condition que</i>)."
   ],
   [
-   "<i>Pour que tu <b>……</b> , je t’explique. (comprendre)</i>",
+   "<i>Pour que tu <b>……</b>, je t’explique. (comprendre)</i>",
    "comprennes",
    [
     "comprends",
@@ -64610,7 +64610,7 @@ Object.assign(window.CARTES_FC, {
    "Subjonctif passé = <b>auxiliaire au subjonctif présent</b> (<i>aie, ait, ayons… / sois, soit, soyons…</i>) + participe passé. Il présente l’action comme <b>accomplie</b>."
   ],
   [
-   "<i>Avant que tu ___ , range tes affaires. (sortir)</i> (subjonctif passé)",
+   "<i>Avant que tu ___, range tes affaires. (sortir)</i> (subjonctif passé)",
    "sois sorti",
    [
     "sois sorti",
@@ -64640,7 +64640,7 @@ Object.assign(window.CARTES_FC, {
    "Subjonctif passé = <b>auxiliaire au subjonctif présent</b> (<i>aie, ait, ayons… / sois, soit, soyons…</i>) + participe passé. Il présente l’action comme <b>accomplie</b>."
   ],
   [
-   "<i>Je suis heureux que vous ___ . (venir)</i> (subjonctif passé)",
+   "<i>Je suis heureux que vous ___. (venir)</i> (subjonctif passé)",
    "soyez venus",
    [
     "soyez venus",
@@ -64650,7 +64650,7 @@ Object.assign(window.CARTES_FC, {
    "Subjonctif passé = <b>auxiliaire au subjonctif présent</b> (<i>aie, ait, ayons… / sois, soit, soyons…</i>) + participe passé. Il présente l’action comme <b>accomplie</b>."
   ],
   [
-   "<i>Bien qu’il ___ , il continue. (échouer)</i> (subjonctif passé)",
+   "<i>Bien qu’il ___, il continue. (échouer)</i> (subjonctif passé)",
    "ait échoué",
    [
     "ait échoué",
@@ -64660,7 +64660,7 @@ Object.assign(window.CARTES_FC, {
    "Subjonctif passé = <b>auxiliaire au subjonctif présent</b> (<i>aie, ait, ayons… / sois, soit, soyons…</i>) + participe passé. Il présente l’action comme <b>accomplie</b>."
   ],
   [
-   "<i>Elle attendra jusqu’à ce que tu ___ . (rentrer)</i> (subjonctif passé)",
+   "<i>Elle attendra jusqu’à ce que tu ___. (rentrer)</i> (subjonctif passé)",
    "sois rentré",
    [
     "sois rentré",
@@ -65082,7 +65082,7 @@ Object.assign(window.CARTES_FC, {
    "On choisit le temps selon sa <b>valeur</b> : action ponctuelle de premier plan (passé simple), arrière-plan ou durée (imparfait), antériorité (plus-que-parfait)."
   ],
   [
-   "<i>Soudain, la porte ___ . (claquer)</i>",
+   "<i>Soudain, la porte ___. (claquer)</i>",
    "claqua",
    [
     "claqua",
@@ -65958,7 +65958,7 @@ Object.assign(window.CARTES_FC, {
  ],
  "ceint:conjugaison-3-verte": [
   [
-   "<i>Il dit qu’il viendra. → Il a dit qu’il ___ .</i>",
+   "<i>Il dit qu’il viendra. → Il a dit qu’il ___.</i>",
    "viendrait",
    [
     "viendra",
@@ -65988,7 +65988,7 @@ Object.assign(window.CARTES_FC, {
    "Quand le verbe principal passe au <b>passé</b> : présent → <b>imparfait</b> ; passé composé → <b>plus-que-parfait</b> ; futur → <b>conditionnel présent</b>. Au subjonctif, on garde le plus souvent le présent."
   ],
   [
-   "<i>Je sais que tu réussiras. → Je savais que tu ___ .</i>",
+   "<i>Je sais que tu réussiras. → Je savais que tu ___.</i>",
    "réussirais",
    [
     "réussiras",
@@ -65998,7 +65998,7 @@ Object.assign(window.CARTES_FC, {
    "Quand le verbe principal passe au <b>passé</b> : présent → <b>imparfait</b> ; passé composé → <b>plus-que-parfait</b> ; futur → <b>conditionnel présent</b>. Au subjonctif, on garde le plus souvent le présent."
   ],
   [
-   "<i>Il croit que nous dormons. → Il croyait que nous ___ .</i>",
+   "<i>Il croit que nous dormons. → Il croyait que nous ___.</i>",
    "dormions",
    [
     "dormons",
@@ -66008,7 +66008,7 @@ Object.assign(window.CARTES_FC, {
    "Quand le verbe principal passe au <b>passé</b> : présent → <b>imparfait</b> ; passé composé → <b>plus-que-parfait</b> ; futur → <b>conditionnel présent</b>. Au subjonctif, on garde le plus souvent le présent."
   ],
   [
-   "<i>On annonce qu’il pleuvra. → On annonçait qu’il ___ .</i>",
+   "<i>On annonce qu’il pleuvra. → On annonçait qu’il ___.</i>",
    "pleuvrait",
    [
     "pleuvra",
@@ -66028,7 +66028,7 @@ Object.assign(window.CARTES_FC, {
    "Quand le verbe principal passe au <b>passé</b> : présent → <b>imparfait</b> ; passé composé → <b>plus-que-parfait</b> ; futur → <b>conditionnel présent</b>. Au subjonctif, on garde le plus souvent le présent."
   ],
   [
-   "<i>Je veux qu’il vienne. → Je voulais qu’il ___ .</i>",
+   "<i>Je veux qu’il vienne. → Je voulais qu’il ___.</i>",
    "vienne",
    [
     "vienne",
@@ -66184,7 +66184,7 @@ Object.assign(window.CARTES_FC, {
    "Avec <i>je</i> : <b><i>-rai</i></b> = futur (action certaine à venir) ; <b><i>-rais</i></b> = conditionnel (hypothèse, souhait, politesse, futur dans le passé). Astuce : on remplace par <i>nous</i> : <i>nous irons</i> (futur) / <i>nous irions</i> (conditionnel)."
   ],
   [
-   "<i>À ta place, j’___ . (attendre)</i>",
+   "<i>À ta place, j’___. (attendre)</i>",
    "attendrais",
    [
     "attendrai",
@@ -66247,7 +66247,7 @@ Object.assign(window.CARTES_FC, {
    "Avec <i>je</i> : <b><i>-rai</i></b> = futur (action certaine à venir) ; <b><i>-rais</i></b> = conditionnel (hypothèse, souhait, politesse, futur dans le passé). Astuce : on remplace par <i>nous</i> : <i>nous irons</i> (futur) / <i>nous irions</i> (conditionnel)."
   ],
   [
-   "<i>Je savais que je ___ . (gagner)</i>",
+   "<i>Je savais que je ___. (gagner)</i>",
    "gagnerais",
    [
     "gagnerai",
@@ -66692,7 +66692,7 @@ Object.assign(window.CARTES_FC, {
    "Le temps d’un verbe passif est celui de l’<b>auxiliaire <i>être</i></b>."
   ],
   [
-   "<i>Les chiens sont ___ . (nourrir)</i>",
+   "<i>Les chiens sont ___. (nourrir)</i>",
    "nourris",
    [
     "nourri",
@@ -66702,7 +66702,7 @@ Object.assign(window.CARTES_FC, {
    "À la voix passive, le participe passé s’accorde avec le <b>sujet</b>."
   ],
   [
-   "<i>La lettre a été ___ . (écrire)</i>",
+   "<i>La lettre a été ___. (écrire)</i>",
    "écrite",
    [
     "écrit",
@@ -67131,7 +67131,7 @@ Object.assign(window.CARTES_FC, {
    "Après un verbe de <b>volonté, d’obligation, de souhait, de doute</b> (<i>il faut que, je veux que, je doute que</i>) ou après <i>bien que, pour que, avant que</i> : <b>subjonctif</b>."
   ],
   [
-   "<i>Pour que tu ___ , je parle lentement. (comprendre)</i>",
+   "<i>Pour que tu ___, je parle lentement. (comprendre)</i>",
    "comprennes",
    [
     "comprennes",
@@ -67141,7 +67141,7 @@ Object.assign(window.CARTES_FC, {
    "Après un verbe de <b>volonté, d’obligation, de souhait, de doute</b> (<i>il faut que, je veux que, je doute que</i>) ou après <i>bien que, pour que, avant que</i> : <b>subjonctif</b>."
   ],
   [
-   "<i>Il est possible qu’il ___ . (pleuvoir)</i>",
+   "<i>Il est possible qu’il ___. (pleuvoir)</i>",
    "pleuve",
    [
     "pleuve",
@@ -67161,7 +67161,7 @@ Object.assign(window.CARTES_FC, {
    "Après un verbe de <b>volonté, d’obligation, de souhait, de doute</b> (<i>il faut que, je veux que, je doute que</i>) ou après <i>bien que, pour que, avant que</i> : <b>subjonctif</b>."
   ],
   [
-   "<i>Avant qu’ils ___ , dites-leur au revoir. (s’en aller)</i>",
+   "<i>Avant qu’ils ___, dites-leur au revoir. (s’en aller)</i>",
    "s’en aillent",
    [
     "s’en aillent",
@@ -67181,7 +67181,7 @@ Object.assign(window.CARTES_FC, {
    "Après un verbe de <b>volonté, d’obligation, de souhait, de doute</b> (<i>il faut que, je veux que, je doute que</i>) ou après <i>bien que, pour que, avant que</i> : <b>subjonctif</b>."
   ],
   [
-   "<i>J’aimerais que vous ___ . (venir)</i>",
+   "<i>J’aimerais que vous ___. (venir)</i>",
    "veniez",
    [
     "veniez",
@@ -67509,7 +67509,7 @@ Object.assign(window.CARTES_FC, {
    "Plus-que-parfait d’un verbe pronominal : <b><i>s’étaient</i></b> + participe passé accordé."
   ],
   [
-   "<i>Quand il ___ , il se coucha. (diner)</i> (passé antérieur)",
+   "<i>Quand il ___, il se coucha. (diner)</i> (passé antérieur)",
    "eut diné",
    [
     "eut diné",
@@ -67519,7 +67519,7 @@ Object.assign(window.CARTES_FC, {
    "Passé antérieur = <b>auxiliaire au passé simple</b> (<i>eut, fut, eûmes</i>) + participe ; il marque une action finie juste avant une autre au passé simple. <i>eût, fût</i> (avec accent) sont au subjonctif."
   ],
   [
-   "<i>Dès qu’elle ___ , la pluie tomba. (sortir)</i> (passé antérieur)",
+   "<i>Dès qu’elle ___, la pluie tomba. (sortir)</i> (passé antérieur)",
    "fut sortie",
    [
     "fut sortie",
@@ -67529,7 +67529,7 @@ Object.assign(window.CARTES_FC, {
    "Passé antérieur = <b>auxiliaire au passé simple</b> (<i>eut, fut, eûmes</i>) + participe ; il marque une action finie juste avant une autre au passé simple. <i>eût, fût</i> (avec accent) sont au subjonctif."
   ],
   [
-   "<i>Lorsqu’ils ___ , ils repartirent. (se reposer)</i> (passé antérieur)",
+   "<i>Lorsqu’ils ___, ils repartirent. (se reposer)</i> (passé antérieur)",
    "se furent reposés",
    [
     "se furent reposés",
@@ -67549,7 +67549,7 @@ Object.assign(window.CARTES_FC, {
    "Passé antérieur = <b>auxiliaire au passé simple</b> (<i>eut, fut, eûmes</i>) + participe ; il marque une action finie juste avant une autre au passé simple. <i>eût, fût</i> (avec accent) sont au subjonctif."
   ],
   [
-   "<i>Aussitôt qu’elle ___ , elle téléphona. (rentrer)</i> (passé antérieur)",
+   "<i>Aussitôt qu’elle ___, elle téléphona. (rentrer)</i> (passé antérieur)",
    "fut rentrée",
    [
     "fut rentrée",
@@ -67623,7 +67623,7 @@ Object.assign(window.CARTES_FC, {
    "Auxiliaire au <b>passé simple</b> → passé antérieur ; à l’<b>imparfait</b> → plus-que-parfait."
   ],
   [
-   "<i>Quand elle ___ , elle s’endormit. (se coucher)</i> (passé antérieur)",
+   "<i>Quand elle ___, elle s’endormit. (se coucher)</i> (passé antérieur)",
    "se fut couchée",
    [
     "se fut couchée",
@@ -67633,7 +67633,7 @@ Object.assign(window.CARTES_FC, {
    "Passé antérieur : <b>auxiliaire au passé simple</b> + participe passé ; action achevée juste avant une autre action au passé simple."
   ],
   [
-   "<i>Quand le roi ___ , la foule applaudit. (parler)</i> (passé antérieur)",
+   "<i>Quand le roi ___, la foule applaudit. (parler)</i> (passé antérieur)",
    "eut parlé",
    [
     "eut parlé",
@@ -67643,7 +67643,7 @@ Object.assign(window.CARTES_FC, {
    "Passé antérieur : <b>auxiliaire au passé simple</b> + participe passé ; action achevée juste avant une autre action au passé simple."
   ],
   [
-   "<i>Dès que tu ___ , nous partîmes. (arriver)</i> (passé antérieur)",
+   "<i>Dès que tu ___, nous partîmes. (arriver)</i> (passé antérieur)",
    "fus arrivé",
    [
     "fus arrivé",
@@ -67653,7 +67653,7 @@ Object.assign(window.CARTES_FC, {
    "Passé antérieur : <b>auxiliaire au passé simple</b> + participe passé ; action achevée juste avant une autre action au passé simple."
   ],
   [
-   "<i>Lorsque vous ___ , vous vous assîtes. (entrer)</i> (passé antérieur)",
+   "<i>Lorsque vous ___, vous vous assîtes. (entrer)</i> (passé antérieur)",
    "fûtes entrés",
    [
     "fûtes entrés",
@@ -67771,7 +67771,7 @@ Object.assign(window.CARTES_FC, {
  ],
  "ceint:conjugaison-4-orange": [
   [
-   "<i>Quand tu ___ , nous partirons. (finir)</i>",
+   "<i>Quand tu ___, nous partirons. (finir)</i>",
    "auras fini",
    [
     "auras fini",
@@ -67781,7 +67781,7 @@ Object.assign(window.CARTES_FC, {
    "<b>Futur antérieur</b> : auxiliaire au futur (<i>aurai, serai</i>), action finie avant une autre action future. <b>Conditionnel passé</b> : auxiliaire au conditionnel (<i>aurais, serais</i>), action qui ne s’est pas réalisée ou regret."
   ],
   [
-   "<i>Si j’avais su, je ___ . (venir)</i>",
+   "<i>Si j’avais su, je ___. (venir)</i>",
    "serais venu",
    [
     "serais venu",
@@ -67791,7 +67791,7 @@ Object.assign(window.CARTES_FC, {
    "<b>Futur antérieur</b> : auxiliaire au futur (<i>aurai, serai</i>), action finie avant une autre action future. <b>Conditionnel passé</b> : auxiliaire au conditionnel (<i>aurais, serais</i>), action qui ne s’est pas réalisée ou regret."
   ],
   [
-   "<i>Dès qu’elle ___ , elle t’appellera. (arriver)</i>",
+   "<i>Dès qu’elle ___, elle t’appellera. (arriver)</i>",
    "sera arrivée",
    [
     "sera arrivée",
@@ -67831,7 +67831,7 @@ Object.assign(window.CARTES_FC, {
    "<b>Futur antérieur</b> : auxiliaire au futur (<i>aurai, serai</i>), action finie avant une autre action future. <b>Conditionnel passé</b> : auxiliaire au conditionnel (<i>aurais, serais</i>), action qui ne s’est pas réalisée ou regret."
   ],
   [
-   "<i>Lorsque vous ___ , vous pourrez sortir. (manger)</i>",
+   "<i>Lorsque vous ___, vous pourrez sortir. (manger)</i>",
    "aurez mangé",
    [
     "aurez mangé",
@@ -67841,7 +67841,7 @@ Object.assign(window.CARTES_FC, {
    "<b>Futur antérieur</b> : auxiliaire au futur (<i>aurai, serai</i>), action finie avant une autre action future. <b>Conditionnel passé</b> : auxiliaire au conditionnel (<i>aurais, serais</i>), action qui ne s’est pas réalisée ou regret."
   ],
   [
-   "<i>Si tu ne l’avais pas aidée, elle ___ . (échouer)</i>",
+   "<i>Si tu ne l’avais pas aidée, elle ___. (échouer)</i>",
    "aurait échoué",
    [
     "aurait échoué",
@@ -68071,7 +68071,7 @@ Object.assign(window.CARTES_FC, {
    "Verbe pronominal : <i>se</i> est COD placé avant, accord avec le sujet."
   ],
   [
-   "<i>Les clés, je les ai ___ . (retrouver)</i>",
+   "<i>Les clés, je les ai ___. (retrouver)</i>",
    "retrouvées",
    [
     "retrouvé",
@@ -68089,7 +68089,7 @@ Object.assign(window.CARTES_FC, {
    "COD placé après : pas d’accord."
   ],
   [
-   "<i>Les tartes sont ___ . (cuire)</i>",
+   "<i>Les tartes sont ___. (cuire)</i>",
    "cuites",
    [
     "cuit",
@@ -68134,7 +68134,7 @@ Object.assign(window.CARTES_FC, {
    "COD <i>que</i> (= les dessins) avant : accord."
   ],
   [
-   "<i>Les filles se sont ___ . (disputer)</i>",
+   "<i>Les filles se sont ___. (disputer)</i>",
    "disputées",
    [
     "disputé",
@@ -68143,7 +68143,7 @@ Object.assign(window.CARTES_FC, {
    "Verbe pronominal : accord avec le sujet."
   ],
   [
-   "<i>Mes devoirs ? Je les ai ___ . (finir)</i>",
+   "<i>Mes devoirs ? Je les ai ___. (finir)</i>",
    "finis",
    [
     "fini",
@@ -68161,7 +68161,7 @@ Object.assign(window.CARTES_FC, {
    "COD placé après : pas d’accord."
   ],
   [
-   "<i>Les voitures ont été ___ . (réparer)</i>",
+   "<i>Les voitures ont été ___. (réparer)</i>",
    "réparées",
    [
     "réparé",
@@ -68491,7 +68491,7 @@ Object.assign(window.CARTES_FC, {
    "Passé simple, 3ᵉ personne : verbes en <i>-er</i> → <b><i>-a, -èrent</i></b> ; autres verbes → <b><i>-it, -irent</i></b> ou <b><i>-ut, -urent</i></b> ; <i>venir</i> → <i>vint, vinrent</i>."
   ],
   [
-   "<i>Le magicien ___ . (disparaitre)</i> (passé simple)",
+   "<i>Le magicien ___. (disparaitre)</i> (passé simple)",
    "disparut",
    [
     "disparut",
@@ -68541,7 +68541,7 @@ Object.assign(window.CARTES_FC, {
    "Passé simple, 3ᵉ personne : verbes en <i>-er</i> → <b><i>-a, -èrent</i></b> ; autres verbes → <b><i>-it, -irent</i></b> ou <b><i>-ut, -urent</i></b> ; <i>venir</i> → <i>vint, vinrent</i>."
   ],
   [
-   "<i>Les oiseaux ___ . (s’envoler)</i> (passé simple)",
+   "<i>Les oiseaux ___. (s’envoler)</i> (passé simple)",
    "s’envolèrent",
    [
     "s’envolèrent",
@@ -69840,7 +69840,7 @@ Object.assign(window.CARTES_FC, {
    "<b>Actions successives</b> : passé simple."
   ],
   [
-   "<i>Il faisait beau. Soudain, le tonnerre ___ . (gronder)</i>",
+   "<i>Il faisait beau. Soudain, le tonnerre ___. (gronder)</i>",
    "gronda",
    [
     "gronda",
@@ -69921,7 +69921,7 @@ Object.assign(window.CARTES_FC, {
    "<b>Passé simple</b> : action brève, de premier plan, souvent avec <i>soudain, un jour, tout à coup</i>. <b>Imparfait</b> : description, habitude (<i>tous les soirs, autrefois</i>), action en cours."
   ],
   [
-   "<i>Chaque matin, le coq ___ . (chanter)</i>",
+   "<i>Chaque matin, le coq ___. (chanter)</i>",
    "chantait",
    [
     "chanta",
@@ -70116,7 +70116,7 @@ Object.assign(window.CARTES_FC, {
    "Dans un récit au passé, l’<b>imparfait</b> sert au décor, aux habitudes, aux actions en cours (arrière-plan) ; le <b>passé simple</b> sert aux actions soudaines, brèves, qui font avancer l’histoire (premier plan)."
   ],
   [
-   "<i>Nous marchions depuis une heure quand l’orage <b>……</b> . (éclater)</i>",
+   "<i>Nous marchions depuis une heure quand l’orage <b>……</b>. (éclater)</i>",
    "éclata",
    [
     "éclatait",
@@ -71703,7 +71703,7 @@ Object.assign(window.CARTES_FC, {
    "Le <b>but</b> se construit avec le <b>subjonctif</b> ; la cause et la conséquence avec l’<b>indicatif</b>."
   ],
   [
-   "<i>Il est si drôle que tout le monde ___ . (rire)</i>",
+   "<i>Il est si drôle que tout le monde ___. (rire)</i>",
    "rit",
    [
     "rit",
@@ -71713,7 +71713,7 @@ Object.assign(window.CARTES_FC, {
    "Le <b>but</b> se construit avec le <b>subjonctif</b> ; la cause et la conséquence avec l’<b>indicatif</b>."
   ],
   [
-   "<i>Je te le dis afin que tu le ___ . (savoir)</i>",
+   "<i>Je te le dis afin que tu le ___. (savoir)</i>",
    "saches",
    [
     "sais",
@@ -72466,7 +72466,7 @@ Object.assign(window.CARTES_FC, {
    "<i>bien que, quoique, avant que, pourvu que</i> + <b>subjonctif</b> ; <i>après que, même si</i> + indicatif ; <i>si</i> + imparfait → conditionnel ; <i>au cas où</i> + conditionnel."
   ],
   [
-   "<i>Avant que tu ___ , range ta chambre.</i>",
+   "<i>Avant que tu ___, range ta chambre.</i>",
    "partes",
    [
     "pars",
@@ -72476,7 +72476,7 @@ Object.assign(window.CARTES_FC, {
    "<i>bien que, quoique, avant que, pourvu que</i> + <b>subjonctif</b> ; <i>après que, même si</i> + indicatif ; <i>si</i> + imparfait → conditionnel ; <i>au cas où</i> + conditionnel."
   ],
   [
-   "<i>Après qu’il ___ , nous partirons.</i>",
+   "<i>Après qu’il ___, nous partirons.</i>",
    "aura mangé",
    [
     "aura mangé",
@@ -72506,7 +72506,7 @@ Object.assign(window.CARTES_FC, {
    "<i>bien que, quoique, avant que, pourvu que</i> + <b>subjonctif</b> ; <i>après que, même si</i> + indicatif ; <i>si</i> + imparfait → conditionnel ; <i>au cas où</i> + conditionnel."
   ],
   [
-   "<i>Au cas où il ___ , prends un parapluie.</i>",
+   "<i>Au cas où il ___, prends un parapluie.</i>",
    "pleuvrait",
    [
     "pleut",
@@ -72516,7 +72516,7 @@ Object.assign(window.CARTES_FC, {
    "<i>bien que, quoique, avant que, pourvu que</i> + <b>subjonctif</b> ; <i>après que, même si</i> + indicatif ; <i>si</i> + imparfait → conditionnel ; <i>au cas où</i> + conditionnel."
   ],
   [
-   "<i>Même si tu ___ , je t’attendrai.</i>",
+   "<i>Même si tu ___, je t’attendrai.</i>",
    "tardes",
    [
     "tardes",
@@ -73668,7 +73668,7 @@ Object.assign(window.CARTES_FC, {
    "L’<b>attribut du COD</b> caractérise le COD par l’intermédiaire du verbe (<i>élire, trouver, rendre, nommer, déclarer, croire, considérer comme</i>) ; on ne peut pas le supprimer sans changer le sens."
   ],
   [
-   "<i>On a jugé ces garçons ___ . (innocent)</i>",
+   "<i>On a jugé ces garçons ___. (innocent)</i>",
    "innocents",
    [
     "innocent",
@@ -73678,7 +73678,7 @@ Object.assign(window.CARTES_FC, {
    "L’attribut du COD s’accorde avec le <b>COD</b>."
   ],
   [
-   "<i>Je trouve tes amies ___ . (drôle)</i>",
+   "<i>Je trouve tes amies ___. (drôle)</i>",
    "drôles",
    [
     "drôle",
@@ -73687,7 +73687,7 @@ Object.assign(window.CARTES_FC, {
    "L’attribut du COD s’accorde avec le <b>COD</b>."
   ],
   [
-   "<i>Le soleil rend les fraises ___ . (sucré)</i>",
+   "<i>Le soleil rend les fraises ___. (sucré)</i>",
    "sucrées",
    [
     "sucré",
@@ -73697,7 +73697,7 @@ Object.assign(window.CARTES_FC, {
    "L’attribut du COD s’accorde avec le <b>COD</b>."
   ],
   [
-   "<i>On croyait la ville ___ . (désert)</i>",
+   "<i>On croyait la ville ___. (désert)</i>",
    "déserte",
    [
     "désert",
@@ -77063,7 +77063,7 @@ Object.assign(window.CARTES_FC, {
    "Il faut un <b>verbe d’état</b> : <i>sembler, rester, devenir, paraitre</i>."
   ],
   [
-   "<i>Les filles sont ___ . (prudent)</i>",
+   "<i>Les filles sont ___. (prudent)</i>",
    "prudentes",
    [
     "prudent",
@@ -77073,7 +77073,7 @@ Object.assign(window.CARTES_FC, {
    "L’attribut du sujet s’accorde en <b>genre et en nombre avec le sujet</b>."
   ],
   [
-   "<i>Mon frère semble ___ . (inquiet)</i>",
+   "<i>Mon frère semble ___. (inquiet)</i>",
    "inquiet",
    [
     "inquiet",
@@ -77083,7 +77083,7 @@ Object.assign(window.CARTES_FC, {
    "L’attribut du sujet s’accorde en <b>genre et en nombre avec le sujet</b>."
   ],
   [
-   "<i>Ces maisons paraissent ___ . (ancien)</i>",
+   "<i>Ces maisons paraissent ___. (ancien)</i>",
    "anciennes",
    [
     "ancien",
@@ -77093,7 +77093,7 @@ Object.assign(window.CARTES_FC, {
    "L’attribut du sujet s’accorde en <b>genre et en nombre avec le sujet</b>."
   ],
   [
-   "<i>Ta mère est ___ . (fier)</i>",
+   "<i>Ta mère est ___. (fier)</i>",
    "fière",
    [
     "fier",
@@ -77103,7 +77103,7 @@ Object.assign(window.CARTES_FC, {
    "L’attribut du sujet s’accorde en <b>genre et en nombre avec le sujet</b>."
   ],
   [
-   "<i>Les garçons restent ___ . (sérieux)</i>",
+   "<i>Les garçons restent ___. (sérieux)</i>",
    "sérieux",
    [
     "sérieux",
@@ -77113,7 +77113,7 @@ Object.assign(window.CARTES_FC, {
    "L’attribut du sujet s’accorde en <b>genre et en nombre avec le sujet</b>."
   ],
   [
-   "<i>Inès devient ___ . (gentil)</i>",
+   "<i>Inès devient ___. (gentil)</i>",
    "gentille",
    [
     "gentil",
@@ -89068,7 +89068,7 @@ Object.assign(window.CARTES_FC, {
    "<i>se</i> est COI (offrir <b>à</b> soi) ; le COD <i>des cadeaux</i> est après : pas d’accord."
   ],
   [
-   "<i>Ils se sont ___ . (téléphoner)</i>",
+   "<i>Ils se sont ___. (téléphoner)</i>",
    "téléphoné",
    [
     "téléphoné",
@@ -89095,7 +89095,7 @@ Object.assign(window.CARTES_FC, {
    "Le COD est <i>le bras</i>, placé après : pas d’accord."
   ],
   [
-   "<i>Ils se sont ___ . (sourire)</i>",
+   "<i>Ils se sont ___. (sourire)</i>",
    "souri",
    [
     "souri",
@@ -89140,7 +89140,7 @@ Object.assign(window.CARTES_FC, {
    "Le COD <i>la main</i> est après : pas d’accord."
   ],
   [
-   "<i>Les deux amies se sont ___ . (parler)</i>",
+   "<i>Les deux amies se sont ___. (parler)</i>",
    "parlé",
    [
     "parlé",
@@ -89158,7 +89158,7 @@ Object.assign(window.CARTES_FC, {
    "Verbe pronominal : <i>se</i> est COD (endormir quelqu’un) : accord."
   ],
   [
-   "<i>Ils se sont ___ . (battre)</i>",
+   "<i>Ils se sont ___. (battre)</i>",
    "battus",
    [
     "battu",
@@ -89176,7 +89176,7 @@ Object.assign(window.CARTES_FC, {
    "Le COD <i>les cheveux</i> est après : pas d’accord."
   ],
   [
-   "<i>Les années se sont ___ . (succéder)</i>",
+   "<i>Les années se sont ___. (succéder)</i>",
    "succédé",
    [
     "succédé",
@@ -89192,6 +89192,206 @@ Object.assign(window.CARTES_FC, {
     "dépêchés"
    ],
    "<i>se dépêcher</i> : accord avec le sujet."
+  ],
+  [
+   "<i>Les filles se sont <b>……</b> tôt. (réveiller)</i>",
+   "réveillées",
+   [
+    "réveillées",
+    "réveillé",
+    "réveillés"
+   ],
+   "Pour un verbe pronominal, on accorde avec le <b>COD</b> s’il est placé <b>avant</b> : <i>se</i> COD (<i>elles se sont lavées</i>) ou <i>que</i> COD (<i>les lettres qu’ils se sont écrites</i>). Pas d’accord si le COD est <b>après</b> (<i>elles se sont lavé les mains</i>) ou si <i>se</i> est COI (<i>ils se sont parlé</i>). Les verbes toujours pronominaux s’accordent avec le sujet (<i>elles se sont souvenues</i>)."
+  ],
+  [
+   "<i>Elles se sont <b>……</b> les cheveux. (brosser)</i>",
+   "brossé",
+   [
+    "brossé",
+    "brossées",
+    "brossés"
+   ],
+   "Pour un verbe pronominal, on accorde avec le <b>COD</b> s’il est placé <b>avant</b> : <i>se</i> COD (<i>elles se sont lavées</i>) ou <i>que</i> COD (<i>les lettres qu’ils se sont écrites</i>). Pas d’accord si le COD est <b>après</b> (<i>elles se sont lavé les mains</i>) ou si <i>se</i> est COI (<i>ils se sont parlé</i>). Les verbes toujours pronominaux s’accordent avec le sujet (<i>elles se sont souvenues</i>)."
+  ],
+  [
+   "<i>Ils se sont <b>……</b> pendant des heures. (parler)</i>",
+   "parlé",
+   [
+    "parlé",
+    "parlés",
+    "parlées"
+   ],
+   "Pour un verbe pronominal, on accorde avec le <b>COD</b> s’il est placé <b>avant</b> : <i>se</i> COD (<i>elles se sont lavées</i>) ou <i>que</i> COD (<i>les lettres qu’ils se sont écrites</i>). Pas d’accord si le COD est <b>après</b> (<i>elles se sont lavé les mains</i>) ou si <i>se</i> est COI (<i>ils se sont parlé</i>). Les verbes toujours pronominaux s’accordent avec le sujet (<i>elles se sont souvenues</i>)."
+  ],
+  [
+   "<i>Mes tantes se sont <b>……</b> de cette fête. (souvenir)</i>",
+   "souvenues",
+   [
+    "souvenues",
+    "souvenu",
+    "souvenus"
+   ],
+   "Pour un verbe pronominal, on accorde avec le <b>COD</b> s’il est placé <b>avant</b> : <i>se</i> COD (<i>elles se sont lavées</i>) ou <i>que</i> COD (<i>les lettres qu’ils se sont écrites</i>). Pas d’accord si le COD est <b>après</b> (<i>elles se sont lavé les mains</i>) ou si <i>se</i> est COI (<i>ils se sont parlé</i>). Les verbes toujours pronominaux s’accordent avec le sujet (<i>elles se sont souvenues</i>)."
+  ],
+  [
+   "<i>Les lettres qu’elles se sont <b>……</b> sont perdues. (écrire)</i>",
+   "écrites",
+   [
+    "écrites",
+    "écrit",
+    "écrits"
+   ],
+   "Pour un verbe pronominal, on accorde avec le <b>COD</b> s’il est placé <b>avant</b> : <i>se</i> COD (<i>elles se sont lavées</i>) ou <i>que</i> COD (<i>les lettres qu’ils se sont écrites</i>). Pas d’accord si le COD est <b>après</b> (<i>elles se sont lavé les mains</i>) ou si <i>se</i> est COI (<i>ils se sont parlé</i>). Les verbes toujours pronominaux s’accordent avec le sujet (<i>elles se sont souvenues</i>)."
+  ],
+  [
+   "<i>Nos parents se sont <b>……</b> hier soir. (téléphoner)</i>",
+   "téléphoné",
+   [
+    "téléphoné",
+    "téléphonés",
+    "téléphonées"
+   ],
+   "Pour un verbe pronominal, on accorde avec le <b>COD</b> s’il est placé <b>avant</b> : <i>se</i> COD (<i>elles se sont lavées</i>) ou <i>que</i> COD (<i>les lettres qu’ils se sont écrites</i>). Pas d’accord si le COD est <b>après</b> (<i>elles se sont lavé les mains</i>) ou si <i>se</i> est COI (<i>ils se sont parlé</i>). Les verbes toujours pronominaux s’accordent avec le sujet (<i>elles se sont souvenues</i>)."
+  ],
+  [
+   "<i>Elle s’est <b>……</b> de son erreur. (rendre compte)</i>",
+   "rendu compte",
+   [
+    "rendu compte",
+    "rendue compte",
+    "rendus compte"
+   ],
+   "Pour un verbe pronominal, on accorde avec le <b>COD</b> s’il est placé <b>avant</b> : <i>se</i> COD (<i>elles se sont lavées</i>) ou <i>que</i> COD (<i>les lettres qu’ils se sont écrites</i>). Pas d’accord si le COD est <b>après</b> (<i>elles se sont lavé les mains</i>) ou si <i>se</i> est COI (<i>ils se sont parlé</i>). Les verbes toujours pronominaux s’accordent avec le sujet (<i>elles se sont souvenues</i>)."
+  ],
+  [
+   "<i>Les années se sont <b>……</b>. (succéder)</i>",
+   "succédé",
+   [
+    "succédé",
+    "succédées",
+    "succédés"
+   ],
+   "Pour un verbe pronominal, on accorde avec le <b>COD</b> s’il est placé <b>avant</b> : <i>se</i> COD (<i>elles se sont lavées</i>) ou <i>que</i> COD (<i>les lettres qu’ils se sont écrites</i>). Pas d’accord si le COD est <b>après</b> (<i>elles se sont lavé les mains</i>) ou si <i>se</i> est COI (<i>ils se sont parlé</i>). Les verbes toujours pronominaux s’accordent avec le sujet (<i>elles se sont souvenues</i>)."
+  ],
+  [
+   "<i>Lina et Sarah se sont <b>……</b> dans la cour. (disputer)</i>",
+   "disputées",
+   [
+    "disputées",
+    "disputé",
+    "disputés"
+   ],
+   "Pour un verbe pronominal, on accorde avec le <b>COD</b> s’il est placé <b>avant</b> : <i>se</i> COD (<i>elles se sont lavées</i>) ou <i>que</i> COD (<i>les lettres qu’ils se sont écrites</i>). Pas d’accord si le COD est <b>après</b> (<i>elles se sont lavé les mains</i>) ou si <i>se</i> est COI (<i>ils se sont parlé</i>). Les verbes toujours pronominaux s’accordent avec le sujet (<i>elles se sont souvenues</i>)."
+  ],
+  [
+   "<i>Ces deux sœurs se sont toujours <b>……</b>. (plaire)</i>",
+   "plu",
+   [
+    "plu",
+    "plues",
+    "plus"
+   ],
+   "Pour un verbe pronominal, on accorde avec le <b>COD</b> s’il est placé <b>avant</b> : <i>se</i> COD (<i>elles se sont lavées</i>) ou <i>que</i> COD (<i>les lettres qu’ils se sont écrites</i>). Pas d’accord si le COD est <b>après</b> (<i>elles se sont lavé les mains</i>) ou si <i>se</i> est COI (<i>ils se sont parlé</i>). Les verbes toujours pronominaux s’accordent avec le sujet (<i>elles se sont souvenues</i>)."
+  ],
+  [
+   "<i>Elles se sont <b>……</b> un cadeau. (offrir)</i>",
+   "offert",
+   [
+    "offert",
+    "offertes",
+    "offerts"
+   ],
+   "Pour un verbe pronominal, on accorde avec le <b>COD</b> s’il est placé <b>avant</b> : <i>se</i> COD (<i>elles se sont lavées</i>) ou <i>que</i> COD (<i>les lettres qu’ils se sont écrites</i>). Pas d’accord si le COD est <b>après</b> (<i>elles se sont lavé les mains</i>) ou si <i>se</i> est COI (<i>ils se sont parlé</i>). Les verbes toujours pronominaux s’accordent avec le sujet (<i>elles se sont souvenues</i>)."
+  ],
+  [
+   "<i>Les cadeaux qu’elles se sont <b>……</b> étaient beaux. (offrir)</i>",
+   "offerts",
+   [
+    "offerts",
+    "offert",
+    "offertes"
+   ],
+   "Pour un verbe pronominal, on accorde avec le <b>COD</b> s’il est placé <b>avant</b> : <i>se</i> COD (<i>elles se sont lavées</i>) ou <i>que</i> COD (<i>les lettres qu’ils se sont écrites</i>). Pas d’accord si le COD est <b>après</b> (<i>elles se sont lavé les mains</i>) ou si <i>se</i> est COI (<i>ils se sont parlé</i>). Les verbes toujours pronominaux s’accordent avec le sujet (<i>elles se sont souvenues</i>)."
+  ],
+  [
+   "<i>Ma sœur s’est <b>……</b> au genou. (blesser)</i>",
+   "blessée",
+   [
+    "blessée",
+    "blessé",
+    "blessés"
+   ],
+   "Pour un verbe pronominal, on accorde avec le <b>COD</b> s’il est placé <b>avant</b> : <i>se</i> COD (<i>elles se sont lavées</i>) ou <i>que</i> COD (<i>les lettres qu’ils se sont écrites</i>). Pas d’accord si le COD est <b>après</b> (<i>elles se sont lavé les mains</i>) ou si <i>se</i> est COI (<i>ils se sont parlé</i>). Les verbes toujours pronominaux s’accordent avec le sujet (<i>elles se sont souvenues</i>)."
+  ],
+  [
+   "<i>Les oiseaux se sont <b>……</b>. (envoler)</i>",
+   "envolés",
+   [
+    "envolés",
+    "envolé",
+    "envolées"
+   ],
+   "Pour un verbe pronominal, on accorde avec le <b>COD</b> s’il est placé <b>avant</b> : <i>se</i> COD (<i>elles se sont lavées</i>) ou <i>que</i> COD (<i>les lettres qu’ils se sont écrites</i>). Pas d’accord si le COD est <b>après</b> (<i>elles se sont lavé les mains</i>) ou si <i>se</i> est COI (<i>ils se sont parlé</i>). Les verbes toujours pronominaux s’accordent avec le sujet (<i>elles se sont souvenues</i>)."
+  ],
+  [
+   "<i>Elles se sont <b>……</b> des secrets. (confier)</i>",
+   "confié",
+   [
+    "confié",
+    "confiées",
+    "confiés"
+   ],
+   "Pour un verbe pronominal, on accorde avec le <b>COD</b> s’il est placé <b>avant</b> : <i>se</i> COD (<i>elles se sont lavées</i>) ou <i>que</i> COD (<i>les lettres qu’ils se sont écrites</i>). Pas d’accord si le COD est <b>après</b> (<i>elles se sont lavé les mains</i>) ou si <i>se</i> est COI (<i>ils se sont parlé</i>). Les verbes toujours pronominaux s’accordent avec le sujet (<i>elles se sont souvenues</i>)."
+  ],
+  [
+   "<i>Inès s’est <b>……</b> le doigt. (couper)</i>",
+   "coupé",
+   [
+    "coupé",
+    "coupée",
+    "coupés"
+   ],
+   "Pour un verbe pronominal, on accorde avec le <b>COD</b> s’il est placé <b>avant</b> : <i>se</i> COD (<i>elles se sont lavées</i>) ou <i>que</i> COD (<i>les lettres qu’ils se sont écrites</i>). Pas d’accord si le COD est <b>après</b> (<i>elles se sont lavé les mains</i>) ou si <i>se</i> est COI (<i>ils se sont parlé</i>). Les verbes toujours pronominaux s’accordent avec le sujet (<i>elles se sont souvenues</i>)."
+  ],
+  [
+   "<i>Les voleurs se sont <b>……</b>. (enfuir)</i>",
+   "enfuis",
+   [
+    "enfuis",
+    "enfui",
+    "enfuies"
+   ],
+   "Pour un verbe pronominal, on accorde avec le <b>COD</b> s’il est placé <b>avant</b> : <i>se</i> COD (<i>elles se sont lavées</i>) ou <i>que</i> COD (<i>les lettres qu’ils se sont écrites</i>). Pas d’accord si le COD est <b>après</b> (<i>elles se sont lavé les mains</i>) ou si <i>se</i> est COI (<i>ils se sont parlé</i>). Les verbes toujours pronominaux s’accordent avec le sujet (<i>elles se sont souvenues</i>)."
+  ],
+  [
+   "<i>Elles se sont <b>……</b> au soleil. (allonger)</i>",
+   "allongées",
+   [
+    "allongées",
+    "allongé",
+    "allongés"
+   ],
+   "Pour un verbe pronominal, on accorde avec le <b>COD</b> s’il est placé <b>avant</b> : <i>se</i> COD (<i>elles se sont lavées</i>) ou <i>que</i> COD (<i>les lettres qu’ils se sont écrites</i>). Pas d’accord si le COD est <b>après</b> (<i>elles se sont lavé les mains</i>) ou si <i>se</i> est COI (<i>ils se sont parlé</i>). Les verbes toujours pronominaux s’accordent avec le sujet (<i>elles se sont souvenues</i>)."
+  ],
+  [
+   "<i>Ils se sont <b>……</b> la main. (serrer)</i>",
+   "serré",
+   [
+    "serré",
+    "serrés",
+    "serrées"
+   ],
+   "Pour un verbe pronominal, on accorde avec le <b>COD</b> s’il est placé <b>avant</b> : <i>se</i> COD (<i>elles se sont lavées</i>) ou <i>que</i> COD (<i>les lettres qu’ils se sont écrites</i>). Pas d’accord si le COD est <b>après</b> (<i>elles se sont lavé les mains</i>) ou si <i>se</i> est COI (<i>ils se sont parlé</i>). Les verbes toujours pronominaux s’accordent avec le sujet (<i>elles se sont souvenues</i>)."
+  ],
+  [
+   "<i>Les deux amies se sont <b>……</b> de loin. (sourire)</i>",
+   "souri",
+   [
+    "souri",
+    "souries",
+    "sourit"
+   ],
+   "Pour un verbe pronominal, on accorde avec le <b>COD</b> s’il est placé <b>avant</b> : <i>se</i> COD (<i>elles se sont lavées</i>) ou <i>que</i> COD (<i>les lettres qu’ils se sont écrites</i>). Pas d’accord si le COD est <b>après</b> (<i>elles se sont lavé les mains</i>) ou si <i>se</i> est COI (<i>ils se sont parlé</i>). Les verbes toujours pronominaux s’accordent avec le sujet (<i>elles se sont souvenues</i>)."
   ]
  ],
  "ceint:orthographe-3-bleue": [
@@ -89422,6 +89622,186 @@ Object.assign(window.CARTES_FC, {
     "laissés"
    ],
    "<i>laissé</i> + infinitif : invariable (rectifications de 1990). Méthode : le COD placé avant fait-il l’action de l’infinitif ?"
+  ],
+  [
+   "<i>Les enfants que j’ai <b>……</b> courir riaient. (voir)</i>",
+   "vus",
+   [
+    "vus",
+    "vu",
+    "vues"
+   ],
+   "Participe passé suivi d’un <b>infinitif</b> : on l’accorde avec le COD placé avant si ce COD <b>fait l’action</b> de l’infinitif (<i>les musiciens que j’ai entendus jouer</i> : les musiciens jouent). Sinon, pas d’accord (<i>les airs que j’ai entendu jouer</i> : les airs sont joués). <i>Fait</i> et, depuis les rectifications de 1990, <i>laissé</i> suivis d’un infinitif restent <b>invariables</b>."
+  ],
+  [
+   "<i>Les chansons que j’ai <b>……</b> chanter étaient belles. (entendre)</i>",
+   "entendu",
+   [
+    "entendu",
+    "entendues",
+    "entendus"
+   ],
+   "Participe passé suivi d’un <b>infinitif</b> : on l’accorde avec le COD placé avant si ce COD <b>fait l’action</b> de l’infinitif (<i>les musiciens que j’ai entendus jouer</i> : les musiciens jouent). Sinon, pas d’accord (<i>les airs que j’ai entendu jouer</i> : les airs sont joués). <i>Fait</i> et, depuis les rectifications de 1990, <i>laissé</i> suivis d’un infinitif restent <b>invariables</b>."
+  ],
+  [
+   "<i>La maison qu’il a <b>……</b> construire est grande. (faire)</i>",
+   "fait",
+   [
+    "fait",
+    "faite",
+    "faits"
+   ],
+   "Participe passé suivi d’un <b>infinitif</b> : on l’accorde avec le COD placé avant si ce COD <b>fait l’action</b> de l’infinitif (<i>les musiciens que j’ai entendus jouer</i> : les musiciens jouent). Sinon, pas d’accord (<i>les airs que j’ai entendu jouer</i> : les airs sont joués). <i>Fait</i> et, depuis les rectifications de 1990, <i>laissé</i> suivis d’un infinitif restent <b>invariables</b>."
+  ],
+  [
+   "<i>Les oiseaux que nous avons <b>……</b> chanter sont partis. (écouter)</i>",
+   "écoutés",
+   [
+    "écoutés",
+    "écouté",
+    "écoutées"
+   ],
+   "Participe passé suivi d’un <b>infinitif</b> : on l’accorde avec le COD placé avant si ce COD <b>fait l’action</b> de l’infinitif (<i>les musiciens que j’ai entendus jouer</i> : les musiciens jouent). Sinon, pas d’accord (<i>les airs que j’ai entendu jouer</i> : les airs sont joués). <i>Fait</i> et, depuis les rectifications de 1990, <i>laissé</i> suivis d’un infinitif restent <b>invariables</b>."
+  ],
+  [
+   "<i>La pianiste que j’ai <b>……</b> jouer est célèbre. (entendre)</i>",
+   "entendue",
+   [
+    "entendue",
+    "entendu",
+    "entendues"
+   ],
+   "Participe passé suivi d’un <b>infinitif</b> : on l’accorde avec le COD placé avant si ce COD <b>fait l’action</b> de l’infinitif (<i>les musiciens que j’ai entendus jouer</i> : les musiciens jouent). Sinon, pas d’accord (<i>les airs que j’ai entendu jouer</i> : les airs sont joués). <i>Fait</i> et, depuis les rectifications de 1990, <i>laissé</i> suivis d’un infinitif restent <b>invariables</b>."
+  ],
+  [
+   "<i>Les arbres qu’on a <b>……</b> abattre étaient malades. (voir)</i>",
+   "vu",
+   [
+    "vu",
+    "vus",
+    "vues"
+   ],
+   "Participe passé suivi d’un <b>infinitif</b> : on l’accorde avec le COD placé avant si ce COD <b>fait l’action</b> de l’infinitif (<i>les musiciens que j’ai entendus jouer</i> : les musiciens jouent). Sinon, pas d’accord (<i>les airs que j’ai entendu jouer</i> : les airs sont joués). <i>Fait</i> et, depuis les rectifications de 1990, <i>laissé</i> suivis d’un infinitif restent <b>invariables</b>."
+  ],
+  [
+   "<i>Elle s’est <b>……</b> couper les cheveux. (faire)</i>",
+   "fait",
+   [
+    "fait",
+    "faite",
+    "faits"
+   ],
+   "Participe passé suivi d’un <b>infinitif</b> : on l’accorde avec le COD placé avant si ce COD <b>fait l’action</b> de l’infinitif (<i>les musiciens que j’ai entendus jouer</i> : les musiciens jouent). Sinon, pas d’accord (<i>les airs que j’ai entendu jouer</i> : les airs sont joués). <i>Fait</i> et, depuis les rectifications de 1990, <i>laissé</i> suivis d’un infinitif restent <b>invariables</b>."
+  ],
+  [
+   "<i>Les danseuses que nous avons <b>……</b> danser étaient gracieuses. (regarder)</i>",
+   "regardées",
+   [
+    "regardées",
+    "regardé",
+    "regardés"
+   ],
+   "Participe passé suivi d’un <b>infinitif</b> : on l’accorde avec le COD placé avant si ce COD <b>fait l’action</b> de l’infinitif (<i>les musiciens que j’ai entendus jouer</i> : les musiciens jouent). Sinon, pas d’accord (<i>les airs que j’ai entendu jouer</i> : les airs sont joués). <i>Fait</i> et, depuis les rectifications de 1990, <i>laissé</i> suivis d’un infinitif restent <b>invariables</b>."
+  ],
+  [
+   "<i>Les montagnes que nous avons <b>……</b> apparaitre étaient enneigées. (voir)</i>",
+   "vues",
+   [
+    "vues",
+    "vu",
+    "vus"
+   ],
+   "Participe passé suivi d’un <b>infinitif</b> : on l’accorde avec le COD placé avant si ce COD <b>fait l’action</b> de l’infinitif (<i>les musiciens que j’ai entendus jouer</i> : les musiciens jouent). Sinon, pas d’accord (<i>les airs que j’ai entendu jouer</i> : les airs sont joués). <i>Fait</i> et, depuis les rectifications de 1990, <i>laissé</i> suivis d’un infinitif restent <b>invariables</b>."
+  ],
+  [
+   "<i>Les joueuses que nous avons <b>……</b> s’entrainer sont fortes. (voir)</i>",
+   "vues",
+   [
+    "vues",
+    "vu",
+    "vus"
+   ],
+   "Participe passé suivi d’un <b>infinitif</b> : on l’accorde avec le COD placé avant si ce COD <b>fait l’action</b> de l’infinitif (<i>les musiciens que j’ai entendus jouer</i> : les musiciens jouent). Sinon, pas d’accord (<i>les airs que j’ai entendu jouer</i> : les airs sont joués). <i>Fait</i> et, depuis les rectifications de 1990, <i>laissé</i> suivis d’un infinitif restent <b>invariables</b>."
+  ],
+  [
+   "<i>Les voitures que j’ai <b>……</b> passer étaient rapides. (regarder)</i>",
+   "regardées",
+   [
+    "regardées",
+    "regardé",
+    "regardés"
+   ],
+   "Participe passé suivi d’un <b>infinitif</b> : on l’accorde avec le COD placé avant si ce COD <b>fait l’action</b> de l’infinitif (<i>les musiciens que j’ai entendus jouer</i> : les musiciens jouent). Sinon, pas d’accord (<i>les airs que j’ai entendu jouer</i> : les airs sont joués). <i>Fait</i> et, depuis les rectifications de 1990, <i>laissé</i> suivis d’un infinitif restent <b>invariables</b>."
+  ],
+  [
+   "<i>Les tableaux qu’il a <b>……</b> restaurer sont exposés. (faire)</i>",
+   "fait",
+   [
+    "fait",
+    "faits",
+    "faites"
+   ],
+   "Participe passé suivi d’un <b>infinitif</b> : on l’accorde avec le COD placé avant si ce COD <b>fait l’action</b> de l’infinitif (<i>les musiciens que j’ai entendus jouer</i> : les musiciens jouent). Sinon, pas d’accord (<i>les airs que j’ai entendu jouer</i> : les airs sont joués). <i>Fait</i> et, depuis les rectifications de 1990, <i>laissé</i> suivis d’un infinitif restent <b>invariables</b>."
+  ],
+  [
+   "<i>Les comédiens que j’ai <b>……</b> répéter étaient drôles. (regarder)</i>",
+   "regardés",
+   [
+    "regardés",
+    "regardé",
+    "regardées"
+   ],
+   "Participe passé suivi d’un <b>infinitif</b> : on l’accorde avec le COD placé avant si ce COD <b>fait l’action</b> de l’infinitif (<i>les musiciens que j’ai entendus jouer</i> : les musiciens jouent). Sinon, pas d’accord (<i>les airs que j’ai entendu jouer</i> : les airs sont joués). <i>Fait</i> et, depuis les rectifications de 1990, <i>laissé</i> suivis d’un infinitif restent <b>invariables</b>."
+  ],
+  [
+   "<i>La chanteuse qu’on a <b>……</b> applaudir était émue. (entendre)</i>",
+   "entendu",
+   [
+    "entendu",
+    "entendue",
+    "entendues"
+   ],
+   "Participe passé suivi d’un <b>infinitif</b> : on l’accorde avec le COD placé avant si ce COD <b>fait l’action</b> de l’infinitif (<i>les musiciens que j’ai entendus jouer</i> : les musiciens jouent). Sinon, pas d’accord (<i>les airs que j’ai entendu jouer</i> : les airs sont joués). <i>Fait</i> et, depuis les rectifications de 1990, <i>laissé</i> suivis d’un infinitif restent <b>invariables</b>."
+  ],
+  [
+   "Dans <i>Les musiciens que j’ai entendus jouer</i>, pourquoi accorde-t-on <i>entendus</i> ?",
+   "parce que les musiciens jouent",
+   [
+    "parce que les musiciens jouent",
+    "parce que le verbe est avoir",
+    "parce que l’infinitif est au pluriel"
+   ],
+   "Participe passé suivi d’un <b>infinitif</b> : on l’accorde avec le COD placé avant si ce COD <b>fait l’action</b> de l’infinitif (<i>les musiciens que j’ai entendus jouer</i> : les musiciens jouent). Sinon, pas d’accord (<i>les airs que j’ai entendu jouer</i> : les airs sont joués). <i>Fait</i> et, depuis les rectifications de 1990, <i>laissé</i> suivis d’un infinitif restent <b>invariables</b>."
+  ],
+  [
+   "Quel participe reste toujours invariable devant un infinitif ?",
+   "fait",
+   [
+    "fait",
+    "vu",
+    "entendu"
+   ],
+   "Participe passé suivi d’un <b>infinitif</b> : on l’accorde avec le COD placé avant si ce COD <b>fait l’action</b> de l’infinitif (<i>les musiciens que j’ai entendus jouer</i> : les musiciens jouent). Sinon, pas d’accord (<i>les airs que j’ai entendu jouer</i> : les airs sont joués). <i>Fait</i> et, depuis les rectifications de 1990, <i>laissé</i> suivis d’un infinitif restent <b>invariables</b>."
+  ],
+  [
+   "Avec les rectifications de 1990, quel participe suivi d’un infinitif est invariable, comme <i>fait</i> ?",
+   "laissé",
+   [
+    "laissé",
+    "vu",
+    "regardé"
+   ],
+   "Participe passé suivi d’un <b>infinitif</b> : on l’accorde avec le COD placé avant si ce COD <b>fait l’action</b> de l’infinitif (<i>les musiciens que j’ai entendus jouer</i> : les musiciens jouent). Sinon, pas d’accord (<i>les airs que j’ai entendu jouer</i> : les airs sont joués). <i>Fait</i> et, depuis les rectifications de 1990, <i>laissé</i> suivis d’un infinitif restent <b>invariables</b>."
+  ],
+  [
+   "Dans <i>Les airs que j’ai entendu jouer</i>, qui fait l’action de jouer ?",
+   "quelqu’un d’autre que les airs",
+   [
+    "quelqu’un d’autre que les airs",
+    "les airs",
+    "je"
+   ],
+   "Participe passé suivi d’un <b>infinitif</b> : on l’accorde avec le COD placé avant si ce COD <b>fait l’action</b> de l’infinitif (<i>les musiciens que j’ai entendus jouer</i> : les musiciens jouent). Sinon, pas d’accord (<i>les airs que j’ai entendu jouer</i> : les airs sont joués). <i>Fait</i> et, depuis les rectifications de 1990, <i>laissé</i> suivis d’un infinitif restent <b>invariables</b>."
   ]
  ],
  "ceint:orthographe-3-marron": [
@@ -89486,7 +89866,7 @@ Object.assign(window.CARTES_FC, {
    "<b>Avec être</b> : accord avec le sujet. <b>Avec avoir</b> : accord avec le COD seulement s’il est placé <b>avant</b> le verbe (<i>les photos que tu as prises</i>). <b>Verbe pronominal</b> : pas d’accord si un COD suit (<i>elles se sont lavé les mains</i>). Employé seul, le participe s’accorde comme un adjectif."
   ],
   [
-   "<i>Mes sœurs se sont ___ . (disputer)</i>",
+   "<i>Mes sœurs se sont ___. (disputer)</i>",
    "disputées",
    [
     "disputées",
@@ -89606,7 +89986,7 @@ Object.assign(window.CARTES_FC, {
    "L’adjectif de couleur s’accorde, sauf s’il est <b>composé</b> (<i>bleu foncé</i>) ou s’il vient d’un <b>nom</b> (<i>marron</i>) ; <i>rose, mauve, fauve</i> s’accordent. <i>Tout</i> devant un adjectif féminin commençant par une consonne s’accorde (<i>toutes contentes</i>)."
   ],
   [
-   "<i>La couleur de ces fleurs ___ . (changer)</i>",
+   "<i>La couleur de ces fleurs ___. (changer)</i>",
    "change",
    [
     "change",
@@ -89687,7 +90067,7 @@ Object.assign(window.CARTES_FC, {
    "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
   ],
   [
-   "<i>Les élèves de la classe de Lucas ___ . (chanter)</i>",
+   "<i>Les élèves de la classe de Lucas ___. (chanter)</i>",
    "chantent",
    [
     "chante",
@@ -89696,7 +90076,7 @@ Object.assign(window.CARTES_FC, {
    "Pour accorder, on cherche le <b>vrai sujet</b> : on l’encadre par <i>c’est… qui</i>. Il peut être éloigné, inversé ou être un pronom relatif <i>qui</i> (le verbe s’accorde alors avec l’antécédent). Plusieurs sujets coordonnés donnent un pluriel."
   ],
   [
-   "<i>Ces livres, je les ___ . (adorer)</i>",
+   "<i>Ces livres, je les ___. (adorer)</i>",
    "adore",
    [
     "adore",
@@ -89956,7 +90336,7 @@ Object.assign(window.CARTES_FC, {
    "Il exprime une <b>action</b>, avec un complément (<i>sur la glace</i>) : participe présent, invariable."
   ],
   [
-   "<i>Ce travail est ___ . (fatiguer)</i>",
+   "<i>Ce travail est ___. (fatiguer)</i>",
    "fatigant",
    [
     "fatigant",
@@ -89974,7 +90354,7 @@ Object.assign(window.CARTES_FC, {
    "Participe présent (il a un complément, on ne peut pas dire <i>très</i>) : <b><i>fatiguant</i></b>, invariable. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
   ],
   [
-   "<i>Ces deux histoires sont très ___ . (différer)</i>",
+   "<i>Ces deux histoires sont très ___. (différer)</i>",
    "différentes",
    [
     "différentes",
@@ -89993,7 +90373,7 @@ Object.assign(window.CARTES_FC, {
    "Participe présent suivi d’un complément : <b><i>différant</i></b>, invariable. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
   ],
   [
-   "<i>C’est un argument ___ . (convaincre)</i>",
+   "<i>C’est un argument ___. (convaincre)</i>",
    "convaincant",
    [
     "convaincant",
@@ -90029,7 +90409,7 @@ Object.assign(window.CARTES_FC, {
    "Participe présent (on peut dire <i>qui couraient</i>) : invariable. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
   ],
   [
-   "<i>Ce sont des films ___ . (émouvoir)</i>",
+   "<i>Ce sont des films ___. (émouvoir)</i>",
    "émouvants",
    [
     "émouvant",
@@ -90038,7 +90418,7 @@ Object.assign(window.CARTES_FC, {
    "Adjectif verbal (<i>très émouvants</i>) : il s’accorde avec le nom. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
   ],
   [
-   "<i>Ces histoires sont ___ . (amuser)</i>",
+   "<i>Ces histoires sont ___. (amuser)</i>",
    "amusantes",
    [
     "amusant",
@@ -90047,7 +90427,7 @@ Object.assign(window.CARTES_FC, {
    "Adjectif verbal qui s’accorde avec <i>histoires</i> : <b><i>amusantes</i></b>. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
   ],
   [
-   "<i>Ce professeur est très ___ . (exiger)</i>",
+   "<i>Ce professeur est très ___. (exiger)</i>",
    "exigeant",
    [
     "exigeant",
@@ -90056,7 +90436,7 @@ Object.assign(window.CARTES_FC, {
    "Adjectif verbal : <b><i>exigeant</i></b> ; <i>exigent</i> est le verbe (<i>ils exigent</i>). Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
   ],
   [
-   "<i>C’est un homme ___ . (négliger)</i>",
+   "<i>C’est un homme ___. (négliger)</i>",
    "négligent",
    [
     "négligent",
@@ -90074,7 +90454,7 @@ Object.assign(window.CARTES_FC, {
    "Gérondif : participe présent <b><i>négligeant</i></b>. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
   ],
   [
-   "<i>Ce discours est ___ . (provoquer)</i>",
+   "<i>Ce discours est ___. (provoquer)</i>",
    "provocant",
    [
     "provocant",
@@ -90101,7 +90481,7 @@ Object.assign(window.CARTES_FC, {
    "Participe présent suivi d’un complément : <b>invariable</b>. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
   ],
   [
-   "<i>Ce sont des personnes ___ . (influer)</i>",
+   "<i>Ce sont des personnes ___. (influer)</i>",
    "influentes",
    [
     "influentes",
@@ -90120,7 +90500,7 @@ Object.assign(window.CARTES_FC, {
    "Participe présent suivi d’un complément : invariable. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
   ],
   [
-   "<i>Ces couleurs sont ___ . (attirer)</i>",
+   "<i>Ces couleurs sont ___. (attirer)</i>",
    "attirantes",
    [
     "attirant",
@@ -90129,7 +90509,7 @@ Object.assign(window.CARTES_FC, {
    "Adjectif verbal : accord avec <i>couleurs</i>. Le <b>participe présent</b> est invariable et peut avoir des compléments ; l’<b>adjectif verbal</b> s’accorde et peut être précédé de <i>très</i>."
   ],
   [
-   "<i>Le jour ___ , ils partirent. (suivre)</i>",
+   "<i>Le jour ___, ils partirent. (suivre)</i>",
    "suivant",
    [
     "suivant",
@@ -90189,7 +90569,7 @@ Object.assign(window.CARTES_FC, {
    "Avec <i>moi</i> parmi les sujets : <b><i>nous</i></b>."
   ],
   [
-   "<i>La fille et le garçon sont ___ . (arriver)</i>",
+   "<i>La fille et le garçon sont ___. (arriver)</i>",
    "arrivés",
    [
     "arrivés",
@@ -90199,7 +90579,7 @@ Object.assign(window.CARTES_FC, {
    "Sujets masculin + féminin : accord au <b>masculin pluriel</b>."
   ],
   [
-   "<i>La mère et la fille sont ___ . (sortir)</i>",
+   "<i>La mère et la fille sont ___. (sortir)</i>",
    "sorties",
    [
     "sortis",
@@ -90227,7 +90607,7 @@ Object.assign(window.CARTES_FC, {
    "Sujets coordonnés : <b>pluriel</b>."
   ],
   [
-   "<i>Une jupe et un pull ___ . (neuf)</i>",
+   "<i>Une jupe et un pull ___. (neuf)</i>",
    "neufs",
    [
     "neuf",
@@ -91515,7 +91895,7 @@ Object.assign(window.CARTES_FC, {
    "Les mots invariables ne prennent <b>jamais de marque d’accord</b> ; leur orthographe se mémorise."
   ],
   [
-   "<i>Je l’attends depuis ___ .</i>",
+   "<i>Je l’attends depuis ___.</i>",
    "longtemps",
    [
     "longtemps",
@@ -91524,7 +91904,7 @@ Object.assign(window.CARTES_FC, {
    "Les mots invariables ne prennent <b>jamais de marque d’accord</b> ; leur orthographe se mémorise."
   ],
   [
-   "<i>___ , il neige en avril.</i>",
+   "<i>___, il neige en avril.</i>",
    "Parfois",
    [
     "Parfois",
@@ -91814,7 +92194,7 @@ Object.assign(window.CARTES_FC, {
    "<i>-ant</i> → <b>-amment</b> ; <i>-ent</i> → <b>-emment</b>. Les deux se prononcent [amɑ̃]."
   ],
   [
-   "<i>Nous avons attendu ___ .</i>",
+   "<i>Nous avons attendu ___.</i>",
    "patiemment",
    [
     "patiemment",
@@ -91832,7 +92212,7 @@ Object.assign(window.CARTES_FC, {
    "<i>-ant</i> → <b>-amment</b> ; <i>-ent</i> → <b>-emment</b>. Les deux se prononcent [amɑ̃]."
   ],
   [
-   "<i>La porte a claqué ___ .</i>",
+   "<i>La porte a claqué ___.</i>",
    "violemment",
    [
     "violemment",
@@ -92692,7 +93072,7 @@ Object.assign(window.CARTES_FC, {
    "Le sujet est <b><i>Les chiens</i></b> : il est inversé ou éloigné du verbe, il faut le chercher avec <i>qui est-ce qui ?</i> Les pronoms <i>les, leur</i> devant le verbe ne sont pas sujets."
   ],
   [
-   "<i>Le bruit des vagues me ___ . (calmer)</i>",
+   "<i>Le bruit des vagues me ___. (calmer)</i>",
    "calme",
    [
     "calme",
@@ -92728,7 +93108,7 @@ Object.assign(window.CARTES_FC, {
    "Le sujet est <b><i>Les feuilles</i></b> : il est inversé ou éloigné du verbe, il faut le chercher avec <i>qui est-ce qui ?</i> Les pronoms <i>les, leur</i> devant le verbe ne sont pas sujets."
   ],
   [
-   "<i>La couleur de ses yeux ___ . (changer)</i>",
+   "<i>La couleur de ses yeux ___. (changer)</i>",
    "change",
    [
     "change",
@@ -92755,7 +93135,7 @@ Object.assign(window.CARTES_FC, {
    "Le sujet est <b><i>tes cousins</i></b> : il est inversé ou éloigné du verbe, il faut le chercher avec <i>qui est-ce qui ?</i> Les pronoms <i>les, leur</i> devant le verbe ne sont pas sujets."
   ],
   [
-   "<i>Les enfants, que leur mère appelle, ___ . (accourir)</i>",
+   "<i>Les enfants, que leur mère appelle, ___. (accourir)</i>",
    "accourent",
    [
     "accourt",
@@ -93250,7 +93630,7 @@ Object.assign(window.CARTES_FC, {
    "Avec <i>avoir</i> : pas d’accord avec le sujet. Règle : avec <b><i>être</i></b>, le participe s’accorde avec le <b>sujet</b> ; avec <b><i>avoir</i></b>, jamais avec le sujet."
   ],
   [
-   "<i>Les fenêtres sont ___ . (fermer)</i>",
+   "<i>Les fenêtres sont ___. (fermer)</i>",
    "fermées",
    [
     "fermé",
@@ -93268,7 +93648,7 @@ Object.assign(window.CARTES_FC, {
    "Avec <i>avoir</i> : pas d’accord avec le sujet. Règle : avec <b><i>être</i></b>, le participe s’accorde avec le <b>sujet</b> ; avec <b><i>avoir</i></b>, jamais avec le sujet."
   ],
   [
-   "<i>Les oiseaux se sont ___ . (envoler)</i>",
+   "<i>Les oiseaux se sont ___. (envoler)</i>",
    "envolés",
    [
     "envolé",
@@ -94652,7 +95032,7 @@ Object.assign(window.CARTES_FC, {
    "L’accent grave distingue des mots : <b><i>à</i></b> (préposition) / <i>a</i> (verbe avoir), <b><i>là</i></b> (lieu) / <i>la</i>, <b><i>où</i></b> (lieu) / <i>ou</i> (choix)."
   ],
   [
-   "<i>Mets-le ___ .</i>",
+   "<i>Mets-le ___.</i>",
    "là",
    [
     "la",
@@ -94838,7 +95218,7 @@ Object.assign(window.CARTES_FC, {
    "Le verbe s’accorde avec son <b>sujet</b> : on le trouve avec <i>c’est… qui</i>. Attention au nom placé entre les deux, et à <i>les</i> devant le verbe, qui n’est pas le sujet."
   ],
   [
-   "<i>Les feuilles des arbres ___ . (tomber)</i>",
+   "<i>Les feuilles des arbres ___. (tomber)</i>",
    "tombent",
    [
     "tombe",
@@ -95040,7 +95420,7 @@ Object.assign(window.CARTES_FC, {
    "Avec l’auxiliaire <b><i>être</i></b>, le participe passé s’accorde avec le <b>sujet</b> (féminin <i>-e</i>, pluriel <i>-s</i>)."
   ],
   [
-   "<i>La fenêtre est ___ . (ouvrir)</i>",
+   "<i>La fenêtre est ___. (ouvrir)</i>",
    "ouverte",
    [
     "ouvert",
@@ -95050,7 +95430,7 @@ Object.assign(window.CARTES_FC, {
    "Avec l’auxiliaire <b><i>être</i></b>, le participe passé s’accorde avec le <b>sujet</b> (féminin <i>-e</i>, pluriel <i>-s</i>)."
   ],
   [
-   "<i>Les feuilles sont ___ . (tomber)</i>",
+   "<i>Les feuilles sont ___. (tomber)</i>",
    "tombées",
    [
     "tombé",
@@ -95080,7 +95460,7 @@ Object.assign(window.CARTES_FC, {
    "Avec l’auxiliaire <b><i>être</i></b>, le participe passé s’accorde avec le <b>sujet</b> (féminin <i>-e</i>, pluriel <i>-s</i>)."
   ],
   [
-   "<i>La lettre est ___ . (arriver)</i>",
+   "<i>La lettre est ___. (arriver)</i>",
    "arrivée",
    [
     "arrivé",
@@ -95090,7 +95470,7 @@ Object.assign(window.CARTES_FC, {
    "Avec l’auxiliaire <b><i>être</i></b>, le participe passé s’accorde avec le <b>sujet</b> (féminin <i>-e</i>, pluriel <i>-s</i>)."
   ],
   [
-   "<i>Les oiseaux sont ___ . (revenir)</i>",
+   "<i>Les oiseaux sont ___. (revenir)</i>",
    "revenus",
    [
     "revenu",
@@ -95110,7 +95490,7 @@ Object.assign(window.CARTES_FC, {
    "Avec l’auxiliaire <b><i>être</i></b>, le participe passé s’accorde avec le <b>sujet</b> (féminin <i>-e</i>, pluriel <i>-s</i>)."
   ],
   [
-   "<i>Les fleurs sont ___ . (faner)</i>",
+   "<i>Les fleurs sont ___. (faner)</i>",
    "fanées",
    [
     "fané",
@@ -95120,7 +95500,7 @@ Object.assign(window.CARTES_FC, {
    "Avec l’auxiliaire <b><i>être</i></b>, le participe passé s’accorde avec le <b>sujet</b> (féminin <i>-e</i>, pluriel <i>-s</i>)."
   ],
   [
-   "<i>Lina et Paul sont ___ . (partir)</i>",
+   "<i>Lina et Paul sont ___. (partir)</i>",
    "partis",
    [
     "parti",
@@ -95130,7 +95510,7 @@ Object.assign(window.CARTES_FC, {
    "On accorde avec le sujet : on cherche <b>qui</b> il désigne (garçon, fille, plusieurs). Masculin + féminin → <b>masculin pluriel</b>."
   ],
   [
-   "<i>Ma mère et ma tante sont ___ . (sortir)</i>",
+   "<i>Ma mère et ma tante sont ___. (sortir)</i>",
    "sorties",
    [
     "sorti",
@@ -95150,7 +95530,7 @@ Object.assign(window.CARTES_FC, {
    "On accorde avec le sujet : on cherche <b>qui</b> il désigne (garçon, fille, plusieurs). Masculin + féminin → <b>masculin pluriel</b>."
   ],
   [
-   "<i>Tu es ___ , Sarah ? (tomber)</i>",
+   "<i>Tu es ___, Sarah ? (tomber)</i>",
    "tombée",
    [
     "tombé",
@@ -95160,7 +95540,7 @@ Object.assign(window.CARTES_FC, {
    "On accorde avec le sujet : on cherche <b>qui</b> il désigne (garçon, fille, plusieurs). Masculin + féminin → <b>masculin pluriel</b>."
   ],
   [
-   "<i>Vous êtes ___ , les filles ? (rentrer)</i>",
+   "<i>Vous êtes ___, les filles ? (rentrer)</i>",
    "rentrées",
    [
     "rentré",
@@ -95170,7 +95550,7 @@ Object.assign(window.CARTES_FC, {
    "On accorde avec le sujet : on cherche <b>qui</b> il désigne (garçon, fille, plusieurs). Masculin + féminin → <b>masculin pluriel</b>."
   ],
   [
-   "<i>Je suis ___ , dit Léa. (venir)</i>",
+   "<i>Je suis ___, dit Léa. (venir)</i>",
    "venue",
    [
     "venu",
@@ -95442,6 +95822,206 @@ Object.assign(window.CARTES_FC, {
     "soutenu"
    ],
    "Le registre <b>familier</b> s’emploie entre proches (<i>bosser</i>) ; le registre <b>courant</b> convient partout (<i>travailler</i>) ; le registre <b>soutenu</b> est recherché, surtout à l’écrit (<i>œuvrer</i>)."
+  ],
+  [
+   "Un texte qui exprime les sentiments intimes du poète relève du registre…",
+   "lyrique",
+   [
+    "lyrique",
+    "épique",
+    "polémique"
+   ],
+   "Le <b>registre</b> est l’effet qu’un texte cherche à produire sur le lecteur : faire rire (<b>comique</b>), émouvoir et faire pitié (<b>pathétique</b>), exprimer des sentiments personnels (<b>lyrique</b>), montrer un héros face à un destin fatal (<b>tragique</b>), grandir des exploits (<b>épique</b>), installer le doute entre réel et surnaturel (<b>fantastique</b>), attaquer, critiquer (<b>polémique</b>)."
+  ],
+  [
+   "Un récit de bataille qui grandit les exploits d’un héros relève du registre…",
+   "épique",
+   [
+    "épique",
+    "lyrique",
+    "comique"
+   ],
+   "Le <b>registre</b> est l’effet qu’un texte cherche à produire sur le lecteur : faire rire (<b>comique</b>), émouvoir et faire pitié (<b>pathétique</b>), exprimer des sentiments personnels (<b>lyrique</b>), montrer un héros face à un destin fatal (<b>tragique</b>), grandir des exploits (<b>épique</b>), installer le doute entre réel et surnaturel (<b>fantastique</b>), attaquer, critiquer (<b>polémique</b>)."
+  ],
+  [
+   "Un texte qui cherche à faire rire relève du registre…",
+   "comique",
+   [
+    "comique",
+    "tragique",
+    "pathétique"
+   ],
+   "Le <b>registre</b> est l’effet qu’un texte cherche à produire sur le lecteur : faire rire (<b>comique</b>), émouvoir et faire pitié (<b>pathétique</b>), exprimer des sentiments personnels (<b>lyrique</b>), montrer un héros face à un destin fatal (<b>tragique</b>), grandir des exploits (<b>épique</b>), installer le doute entre réel et surnaturel (<b>fantastique</b>), attaquer, critiquer (<b>polémique</b>)."
+  ],
+  [
+   "Un texte qui veut provoquer la pitié du lecteur relève du registre…",
+   "pathétique",
+   [
+    "pathétique",
+    "comique",
+    "épique"
+   ],
+   "Le <b>registre</b> est l’effet qu’un texte cherche à produire sur le lecteur : faire rire (<b>comique</b>), émouvoir et faire pitié (<b>pathétique</b>), exprimer des sentiments personnels (<b>lyrique</b>), montrer un héros face à un destin fatal (<b>tragique</b>), grandir des exploits (<b>épique</b>), installer le doute entre réel et surnaturel (<b>fantastique</b>), attaquer, critiquer (<b>polémique</b>)."
+  ],
+  [
+   "Un texte qui hésite entre explication rationnelle et surnaturel relève du registre…",
+   "fantastique",
+   [
+    "fantastique",
+    "merveilleux",
+    "réaliste"
+   ],
+   "Le <b>registre</b> est l’effet qu’un texte cherche à produire sur le lecteur : faire rire (<b>comique</b>), émouvoir et faire pitié (<b>pathétique</b>), exprimer des sentiments personnels (<b>lyrique</b>), montrer un héros face à un destin fatal (<b>tragique</b>), grandir des exploits (<b>épique</b>), installer le doute entre réel et surnaturel (<b>fantastique</b>), attaquer, critiquer (<b>polémique</b>)."
+  ],
+  [
+   "Un texte qui attaque violemment une idée ou une personne relève du registre…",
+   "polémique",
+   [
+    "polémique",
+    "lyrique",
+    "fantastique"
+   ],
+   "Le <b>registre</b> est l’effet qu’un texte cherche à produire sur le lecteur : faire rire (<b>comique</b>), émouvoir et faire pitié (<b>pathétique</b>), exprimer des sentiments personnels (<b>lyrique</b>), montrer un héros face à un destin fatal (<b>tragique</b>), grandir des exploits (<b>épique</b>), installer le doute entre réel et surnaturel (<b>fantastique</b>), attaquer, critiquer (<b>polémique</b>)."
+  ],
+  [
+   "Un héros écrasé par un destin auquel il ne peut échapper : registre…",
+   "tragique",
+   [
+    "tragique",
+    "comique",
+    "lyrique"
+   ],
+   "Le <b>registre</b> est l’effet qu’un texte cherche à produire sur le lecteur : faire rire (<b>comique</b>), émouvoir et faire pitié (<b>pathétique</b>), exprimer des sentiments personnels (<b>lyrique</b>), montrer un héros face à un destin fatal (<b>tragique</b>), grandir des exploits (<b>épique</b>), installer le doute entre réel et surnaturel (<b>fantastique</b>), attaquer, critiquer (<b>polémique</b>)."
+  ],
+  [
+   "Quel registre domine dans une plainte amoureuse en vers à la première personne ?",
+   "lyrique",
+   [
+    "lyrique",
+    "polémique",
+    "épique"
+   ],
+   "Le <b>registre</b> est l’effet qu’un texte cherche à produire sur le lecteur : faire rire (<b>comique</b>), émouvoir et faire pitié (<b>pathétique</b>), exprimer des sentiments personnels (<b>lyrique</b>), montrer un héros face à un destin fatal (<b>tragique</b>), grandir des exploits (<b>épique</b>), installer le doute entre réel et surnaturel (<b>fantastique</b>), attaquer, critiquer (<b>polémique</b>)."
+  ],
+  [
+   "Quel indice est typique du registre comique ?",
+   "un quiproquo",
+   [
+    "un quiproquo",
+    "une fatalité",
+    "une hésitation entre réel et surnaturel"
+   ],
+   "Le <b>registre</b> est l’effet qu’un texte cherche à produire sur le lecteur : faire rire (<b>comique</b>), émouvoir et faire pitié (<b>pathétique</b>), exprimer des sentiments personnels (<b>lyrique</b>), montrer un héros face à un destin fatal (<b>tragique</b>), grandir des exploits (<b>épique</b>), installer le doute entre réel et surnaturel (<b>fantastique</b>), attaquer, critiquer (<b>polémique</b>)."
+  ],
+  [
+   "Quel indice est typique du registre fantastique ?",
+   "une hésitation entre réel et surnaturel",
+   [
+    "une hésitation entre réel et surnaturel",
+    "un quiproquo",
+    "une hyperbole guerrière"
+   ],
+   "Le <b>registre</b> est l’effet qu’un texte cherche à produire sur le lecteur : faire rire (<b>comique</b>), émouvoir et faire pitié (<b>pathétique</b>), exprimer des sentiments personnels (<b>lyrique</b>), montrer un héros face à un destin fatal (<b>tragique</b>), grandir des exploits (<b>épique</b>), installer le doute entre réel et surnaturel (<b>fantastique</b>), attaquer, critiquer (<b>polémique</b>)."
+  ],
+  [
+   "Quel indice est typique du registre épique ?",
+   "l’hyperbole et l’exagération des combats",
+   [
+    "l’hyperbole et l’exagération des combats",
+    "les jeux de mots",
+    "le vocabulaire du doute"
+   ],
+   "Le <b>registre</b> est l’effet qu’un texte cherche à produire sur le lecteur : faire rire (<b>comique</b>), émouvoir et faire pitié (<b>pathétique</b>), exprimer des sentiments personnels (<b>lyrique</b>), montrer un héros face à un destin fatal (<b>tragique</b>), grandir des exploits (<b>épique</b>), installer le doute entre réel et surnaturel (<b>fantastique</b>), attaquer, critiquer (<b>polémique</b>)."
+  ],
+  [
+   "Quel indice est typique du registre pathétique ?",
+   "le vocabulaire de la souffrance",
+   [
+    "le vocabulaire de la souffrance",
+    "les jeux de mots",
+    "le vocabulaire guerrier"
+   ],
+   "Le <b>registre</b> est l’effet qu’un texte cherche à produire sur le lecteur : faire rire (<b>comique</b>), émouvoir et faire pitié (<b>pathétique</b>), exprimer des sentiments personnels (<b>lyrique</b>), montrer un héros face à un destin fatal (<b>tragique</b>), grandir des exploits (<b>épique</b>), installer le doute entre réel et surnaturel (<b>fantastique</b>), attaquer, critiquer (<b>polémique</b>)."
+  ],
+  [
+   "Quel indice est typique du registre polémique ?",
+   "des questions rhétoriques et des attaques",
+   [
+    "des questions rhétoriques et des attaques",
+    "un quiproquo",
+    "l’expression de la nostalgie"
+   ],
+   "Le <b>registre</b> est l’effet qu’un texte cherche à produire sur le lecteur : faire rire (<b>comique</b>), émouvoir et faire pitié (<b>pathétique</b>), exprimer des sentiments personnels (<b>lyrique</b>), montrer un héros face à un destin fatal (<b>tragique</b>), grandir des exploits (<b>épique</b>), installer le doute entre réel et surnaturel (<b>fantastique</b>), attaquer, critiquer (<b>polémique</b>)."
+  ],
+  [
+   "Quel indice est typique du registre lyrique ?",
+   "la première personne et l’expression des émotions",
+   [
+    "la première personne et l’expression des émotions",
+    "le vocabulaire guerrier",
+    "le quiproquo"
+   ],
+   "Le <b>registre</b> est l’effet qu’un texte cherche à produire sur le lecteur : faire rire (<b>comique</b>), émouvoir et faire pitié (<b>pathétique</b>), exprimer des sentiments personnels (<b>lyrique</b>), montrer un héros face à un destin fatal (<b>tragique</b>), grandir des exploits (<b>épique</b>), installer le doute entre réel et surnaturel (<b>fantastique</b>), attaquer, critiquer (<b>polémique</b>)."
+  ],
+  [
+   "Quel est le registre dominant ?<br><i>Ô temps, suspends ton vol !</i> (Lamartine)",
+   "lyrique",
+   [
+    "lyrique",
+    "comique",
+    "polémique"
+   ],
+   "Le <b>registre</b> est l’effet qu’un texte cherche à produire sur le lecteur : faire rire (<b>comique</b>), émouvoir et faire pitié (<b>pathétique</b>), exprimer des sentiments personnels (<b>lyrique</b>), montrer un héros face à un destin fatal (<b>tragique</b>), grandir des exploits (<b>épique</b>), installer le doute entre réel et surnaturel (<b>fantastique</b>), attaquer, critiquer (<b>polémique</b>)."
+  ],
+  [
+   "Quel est le registre dominant ?<br><i>Le pauvre homme !</i> répété par Orgon (Molière, <i>Tartuffe</i>)",
+   "comique",
+   [
+    "comique",
+    "tragique",
+    "épique"
+   ],
+   "Le <b>registre</b> est l’effet qu’un texte cherche à produire sur le lecteur : faire rire (<b>comique</b>), émouvoir et faire pitié (<b>pathétique</b>), exprimer des sentiments personnels (<b>lyrique</b>), montrer un héros face à un destin fatal (<b>tragique</b>), grandir des exploits (<b>épique</b>), installer le doute entre réel et surnaturel (<b>fantastique</b>), attaquer, critiquer (<b>polémique</b>)."
+  ],
+  [
+   "Quel est le registre dominant ?<br><i>J’accuse…</i> (Zola, lettre sur l’affaire Dreyfus)",
+   "polémique",
+   [
+    "polémique",
+    "lyrique",
+    "fantastique"
+   ],
+   "Le <b>registre</b> est l’effet qu’un texte cherche à produire sur le lecteur : faire rire (<b>comique</b>), émouvoir et faire pitié (<b>pathétique</b>), exprimer des sentiments personnels (<b>lyrique</b>), montrer un héros face à un destin fatal (<b>tragique</b>), grandir des exploits (<b>épique</b>), installer le doute entre réel et surnaturel (<b>fantastique</b>), attaquer, critiquer (<b>polémique</b>)."
+  ],
+  [
+   "Quel est le registre dominant ?<br><i>Le Horla</i> : le narrateur se demande s’il devient fou ou si un être invisible le hante (Maupassant)",
+   "fantastique",
+   [
+    "fantastique",
+    "comique",
+    "épique"
+   ],
+   "Le <b>registre</b> est l’effet qu’un texte cherche à produire sur le lecteur : faire rire (<b>comique</b>), émouvoir et faire pitié (<b>pathétique</b>), exprimer des sentiments personnels (<b>lyrique</b>), montrer un héros face à un destin fatal (<b>tragique</b>), grandir des exploits (<b>épique</b>), installer le doute entre réel et surnaturel (<b>fantastique</b>), attaquer, critiquer (<b>polémique</b>)."
+  ],
+  [
+   "Quel est le registre dominant ?<br>Roland frappe de son épée et tue des milliers d’ennemis (<i>La Chanson de Roland</i>)",
+   "épique",
+   [
+    "épique",
+    "pathétique",
+    "comique"
+   ],
+   "Le <b>registre</b> est l’effet qu’un texte cherche à produire sur le lecteur : faire rire (<b>comique</b>), émouvoir et faire pitié (<b>pathétique</b>), exprimer des sentiments personnels (<b>lyrique</b>), montrer un héros face à un destin fatal (<b>tragique</b>), grandir des exploits (<b>épique</b>), installer le doute entre réel et surnaturel (<b>fantastique</b>), attaquer, critiquer (<b>polémique</b>)."
+  ],
+  [
+   "Quel est le registre dominant ?<br>Fantine vend ses cheveux et ses dents pour nourrir sa fille (Hugo, <i>Les Misérables</i>)",
+   "pathétique",
+   [
+    "pathétique",
+    "comique",
+    "épique"
+   ],
+   "Le <b>registre</b> est l’effet qu’un texte cherche à produire sur le lecteur : faire rire (<b>comique</b>), émouvoir et faire pitié (<b>pathétique</b>), exprimer des sentiments personnels (<b>lyrique</b>), montrer un héros face à un destin fatal (<b>tragique</b>), grandir des exploits (<b>épique</b>), installer le doute entre réel et surnaturel (<b>fantastique</b>), attaquer, critiquer (<b>polémique</b>)."
   ]
  ],
  "ceint:vocabulaire-3-jaune": [
@@ -101341,7 +101921,7 @@ Object.assign(window.CARTES_FC, {
    "Des <b>paronymes</b> se ressemblent mais n’ont pas le même sens : <i>effet</i> = résultat, impression ; <i>méfait</i> = mauvaise action."
   ],
   [
-   "<i>Le voleur a avoué tous ses ___ .</i>",
+   "<i>Le voleur a avoué tous ses ___.</i>",
    "méfaits",
    [
     "effets",
@@ -101359,7 +101939,7 @@ Object.assign(window.CARTES_FC, {
    "Des <b>paronymes</b> se ressemblent mais n’ont pas le même sens : <i>accueillir</i> = recevoir quelqu’un ; <i>cueillir</i> = ramasser des fleurs ou des fruits."
   ],
   [
-   "<i>Ce gâteau est vraiment ___ .</i>",
+   "<i>Ce gâteau est vraiment ___.</i>",
    "délicieux",
    [
     "délicieux",
@@ -101395,7 +101975,7 @@ Object.assign(window.CARTES_FC, {
    "Des <b>paronymes</b> se ressemblent mais n’ont pas le même sens : <i>emprunter</i> = prendre pour rendre ensuite ; <i>emporter</i> = prendre avec soi."
   ],
   [
-   "<i>Le juge doit rester ___ .</i>",
+   "<i>Le juge doit rester ___.</i>",
    "impartial",
    [
     "impartial",
@@ -101404,7 +101984,7 @@ Object.assign(window.CARTES_FC, {
    "Des <b>paronymes</b> se ressemblent mais n’ont pas le même sens : <i>impartial</i> = juste, qui ne prend pas parti ; <i>partiel</i> = incomplet."
   ],
   [
-   "<i>C’est un savant ___ , connu dans le monde entier.</i>",
+   "<i>C’est un savant ___, connu dans le monde entier.</i>",
    "éminent",
    [
     "éminent",
@@ -101442,7 +102022,7 @@ Object.assign(window.CARTES_FC, {
    "Des <b>paronymes</b> : mots presque identiques à l’oral, de sens différent."
   ],
   [
-   "<i>Le volcan est entré en ___ .</i>",
+   "<i>Le volcan est entré en ___.</i>",
    "éruption",
    [
     "éruption",
@@ -101520,7 +102100,7 @@ Object.assign(window.CARTES_FC, {
    "Les <b>paronymes</b> se ressemblent mais n’ont pas le même sens. <i>Infliger</i> : imposer une peine ; <i>affliger</i> : rendre triste."
   ],
   [
-   "Quel mot convient ? Attention aux paronymes.<br>Cette triste nouvelle m’a <u>…</u> .",
+   "Quel mot convient ? Attention aux paronymes.<br>Cette triste nouvelle m’a <u>…</u>.",
    "affligé",
    [
     "infligé",
@@ -102477,6 +103057,166 @@ Object.assign(window.CARTES_FC, {
     "blé"
    ],
    "On forme des mots de la même famille avec des <b>suffixes</b> : <i>-eur</i> (nom), <i>-ir</i> (verbe)."
+  ],
+  [
+   "Quel mot appartient à la famille de <i>dent</i> ?",
+   "dentiste",
+   [
+    "dentiste",
+    "dense",
+    "danse"
+   ],
+   "Les mots d’une même <b>famille</b> sont formés sur le même <b>radical</b> et ont un lien de sens : <i>terre, terrain, enterrer, terrestre</i>. Attention aux mots qui se ressemblent sans être de la famille."
+  ],
+  [
+   "Quel mot appartient à la famille de <i>lait</i> ?",
+   "laitier",
+   [
+    "laitier",
+    "laid",
+    "laisser"
+   ],
+   "Les mots d’une même <b>famille</b> sont formés sur le même <b>radical</b> et ont un lien de sens : <i>terre, terrain, enterrer, terrestre</i>. Attention aux mots qui se ressemblent sans être de la famille."
+  ],
+  [
+   "Quel mot appartient à la famille de <i>mer</i> ?",
+   "marin",
+   [
+    "marin",
+    "mère",
+    "maire"
+   ],
+   "Les mots d’une même <b>famille</b> sont formés sur le même <b>radical</b> et ont un lien de sens : <i>terre, terrain, enterrer, terrestre</i>. Attention aux mots qui se ressemblent sans être de la famille."
+  ],
+  [
+   "Quel mot appartient à la famille de <i>chant</i> ?",
+   "chanteur",
+   [
+    "chanteur",
+    "champ",
+    "chance"
+   ],
+   "Les mots d’une même <b>famille</b> sont formés sur le même <b>radical</b> et ont un lien de sens : <i>terre, terrain, enterrer, terrestre</i>. Attention aux mots qui se ressemblent sans être de la famille."
+  ],
+  [
+   "Quel mot appartient à la famille de <i>pain</i> ?",
+   "panier",
+   [
+    "panier",
+    "peine",
+    "pin"
+   ],
+   "Les mots d’une même <b>famille</b> sont formés sur le même <b>radical</b> et ont un lien de sens : <i>terre, terrain, enterrer, terrestre</i>. Attention aux mots qui se ressemblent sans être de la famille."
+  ],
+  [
+   "Quel mot appartient à la famille de <i>fleur</i> ?",
+   "fleuriste",
+   [
+    "fleuriste",
+    "flute",
+    "fleuve"
+   ],
+   "Les mots d’une même <b>famille</b> sont formés sur le même <b>radical</b> et ont un lien de sens : <i>terre, terrain, enterrer, terrestre</i>. Attention aux mots qui se ressemblent sans être de la famille."
+  ],
+  [
+   "Quel mot appartient à la famille de <i>terre</i> ?",
+   "terrain",
+   [
+    "terrain",
+    "terreur",
+    "tarte"
+   ],
+   "Les mots d’une même <b>famille</b> sont formés sur le même <b>radical</b> et ont un lien de sens : <i>terre, terrain, enterrer, terrestre</i>. Attention aux mots qui se ressemblent sans être de la famille."
+  ],
+  [
+   "Quel mot appartient à la famille de <i>long</i> ?",
+   "longueur",
+   [
+    "longueur",
+    "loup",
+    "lent"
+   ],
+   "Les mots d’une même <b>famille</b> sont formés sur le même <b>radical</b> et ont un lien de sens : <i>terre, terrain, enterrer, terrestre</i>. Attention aux mots qui se ressemblent sans être de la famille."
+  ],
+  [
+   "Quel mot appartient à la famille de <i>froid</i> ?",
+   "refroidir",
+   [
+    "refroidir",
+    "fruit",
+    "froisser"
+   ],
+   "Les mots d’une même <b>famille</b> sont formés sur le même <b>radical</b> et ont un lien de sens : <i>terre, terrain, enterrer, terrestre</i>. Attention aux mots qui se ressemblent sans être de la famille."
+  ],
+  [
+   "Quel mot appartient à la famille de <i>jour</i> ?",
+   "journal",
+   [
+    "journal",
+    "jouer",
+    "joue"
+   ],
+   "Les mots d’une même <b>famille</b> sont formés sur le même <b>radical</b> et ont un lien de sens : <i>terre, terrain, enterrer, terrestre</i>. Attention aux mots qui se ressemblent sans être de la famille."
+  ],
+  [
+   "Quel est le radical commun à <i>terrain, enterrer, terrestre</i> ?",
+   "terr",
+   [
+    "terr",
+    "ter",
+    "rain"
+   ],
+   "Les mots d’une même <b>famille</b> sont formés sur le même <b>radical</b> et ont un lien de sens : <i>terre, terrain, enterrer, terrestre</i>. Attention aux mots qui se ressemblent sans être de la famille."
+  ],
+  [
+   "Quel mot n’est pas de la famille de <i>porter</i> ?",
+   "portail",
+   [
+    "portail",
+    "porteur",
+    "transporter"
+   ],
+   "Les mots d’une même <b>famille</b> sont formés sur le même <b>radical</b> et ont un lien de sens : <i>terre, terrain, enterrer, terrestre</i>. Attention aux mots qui se ressemblent sans être de la famille."
+  ],
+  [
+   "Quel mot n’est pas de la famille de <i>dent</i> ?",
+   "danse",
+   [
+    "danse",
+    "dentition",
+    "édenté"
+   ],
+   "Les mots d’une même <b>famille</b> sont formés sur le même <b>radical</b> et ont un lien de sens : <i>terre, terrain, enterrer, terrestre</i>. Attention aux mots qui se ressemblent sans être de la famille."
+  ],
+  [
+   "Quel mot est de la même famille que <i>laver</i> ?",
+   "un lavabo",
+   [
+    "un lavabo",
+    "la lave",
+    "une larve"
+   ],
+   "Les mots d’une même <b>famille</b> sont formés sur le même <b>radical</b> et ont un lien de sens : <i>terre, terrain, enterrer, terrestre</i>. Attention aux mots qui se ressemblent sans être de la famille."
+  ],
+  [
+   "Quel mot est de la même famille que <i>vendre</i> ?",
+   "un vendeur",
+   [
+    "un vendeur",
+    "le vent",
+    "une vendange"
+   ],
+   "Les mots d’une même <b>famille</b> sont formés sur le même <b>radical</b> et ont un lien de sens : <i>terre, terrain, enterrer, terrestre</i>. Attention aux mots qui se ressemblent sans être de la famille."
+  ],
+  [
+   "Quel mot est de la même famille que <i>grand</i> ?",
+   "grandir",
+   [
+    "grandir",
+    "graine",
+    "grange"
+   ],
+   "Les mots d’une même <b>famille</b> sont formés sur le même <b>radical</b> et ont un lien de sens : <i>terre, terrain, enterrer, terrestre</i>. Attention aux mots qui se ressemblent sans être de la famille."
   ]
  ],
  "ceint:vocabulaire-6-marron": [
@@ -102639,6 +103379,206 @@ Object.assign(window.CARTES_FC, {
     "c’est le pied"
    ],
    "On adapte le <b>niveau de langue</b> à la situation et à la personne à qui l’on parle."
+  ],
+  [
+   "À quel niveau de langue appartient le mot <i>bouffer</i> ?",
+   "familier",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le niveau <b>familier</b> s’emploie entre amis, à l’oral (<i>bouffer, un pote</i>) ; le niveau <b>courant</b> convient à tout le monde (<i>manger, un ami</i>) ; le niveau <b>soutenu</b> est recherché, surtout à l’écrit (<i>se restaurer, un compagnon</i>)."
+  ],
+  [
+   "À quel niveau de langue appartient le mot <i>manger</i> ?",
+   "courant",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le niveau <b>familier</b> s’emploie entre amis, à l’oral (<i>bouffer, un pote</i>) ; le niveau <b>courant</b> convient à tout le monde (<i>manger, un ami</i>) ; le niveau <b>soutenu</b> est recherché, surtout à l’écrit (<i>se restaurer, un compagnon</i>)."
+  ],
+  [
+   "À quel niveau de langue appartient le mot <i>se restaurer</i> ?",
+   "soutenu",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le niveau <b>familier</b> s’emploie entre amis, à l’oral (<i>bouffer, un pote</i>) ; le niveau <b>courant</b> convient à tout le monde (<i>manger, un ami</i>) ; le niveau <b>soutenu</b> est recherché, surtout à l’écrit (<i>se restaurer, un compagnon</i>)."
+  ],
+  [
+   "À quel niveau de langue appartient le mot <i>un pote</i> ?",
+   "familier",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le niveau <b>familier</b> s’emploie entre amis, à l’oral (<i>bouffer, un pote</i>) ; le niveau <b>courant</b> convient à tout le monde (<i>manger, un ami</i>) ; le niveau <b>soutenu</b> est recherché, surtout à l’écrit (<i>se restaurer, un compagnon</i>)."
+  ],
+  [
+   "À quel niveau de langue appartient le mot <i>un ami</i> ?",
+   "courant",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le niveau <b>familier</b> s’emploie entre amis, à l’oral (<i>bouffer, un pote</i>) ; le niveau <b>courant</b> convient à tout le monde (<i>manger, un ami</i>) ; le niveau <b>soutenu</b> est recherché, surtout à l’écrit (<i>se restaurer, un compagnon</i>)."
+  ],
+  [
+   "À quel niveau de langue appartient le mot <i>une godasse</i> ?",
+   "familier",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le niveau <b>familier</b> s’emploie entre amis, à l’oral (<i>bouffer, un pote</i>) ; le niveau <b>courant</b> convient à tout le monde (<i>manger, un ami</i>) ; le niveau <b>soutenu</b> est recherché, surtout à l’écrit (<i>se restaurer, un compagnon</i>)."
+  ],
+  [
+   "À quel niveau de langue appartient le mot <i>une chaussure</i> ?",
+   "courant",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le niveau <b>familier</b> s’emploie entre amis, à l’oral (<i>bouffer, un pote</i>) ; le niveau <b>courant</b> convient à tout le monde (<i>manger, un ami</i>) ; le niveau <b>soutenu</b> est recherché, surtout à l’écrit (<i>se restaurer, un compagnon</i>)."
+  ],
+  [
+   "À quel niveau de langue appartient le mot <i>le boulot</i> ?",
+   "familier",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le niveau <b>familier</b> s’emploie entre amis, à l’oral (<i>bouffer, un pote</i>) ; le niveau <b>courant</b> convient à tout le monde (<i>manger, un ami</i>) ; le niveau <b>soutenu</b> est recherché, surtout à l’écrit (<i>se restaurer, un compagnon</i>)."
+  ],
+  [
+   "À quel niveau de langue appartient le mot <i>le travail</i> ?",
+   "courant",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le niveau <b>familier</b> s’emploie entre amis, à l’oral (<i>bouffer, un pote</i>) ; le niveau <b>courant</b> convient à tout le monde (<i>manger, un ami</i>) ; le niveau <b>soutenu</b> est recherché, surtout à l’écrit (<i>se restaurer, un compagnon</i>)."
+  ],
+  [
+   "À quel niveau de langue appartient le mot <i>un logis</i> ?",
+   "soutenu",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le niveau <b>familier</b> s’emploie entre amis, à l’oral (<i>bouffer, un pote</i>) ; le niveau <b>courant</b> convient à tout le monde (<i>manger, un ami</i>) ; le niveau <b>soutenu</b> est recherché, surtout à l’écrit (<i>se restaurer, un compagnon</i>)."
+  ],
+  [
+   "À quel niveau de langue appartient le mot <i>une baraque</i> ?",
+   "familier",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le niveau <b>familier</b> s’emploie entre amis, à l’oral (<i>bouffer, un pote</i>) ; le niveau <b>courant</b> convient à tout le monde (<i>manger, un ami</i>) ; le niveau <b>soutenu</b> est recherché, surtout à l’écrit (<i>se restaurer, un compagnon</i>)."
+  ],
+  [
+   "À quel niveau de langue appartient le mot <i>une demeure</i> ?",
+   "soutenu",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le niveau <b>familier</b> s’emploie entre amis, à l’oral (<i>bouffer, un pote</i>) ; le niveau <b>courant</b> convient à tout le monde (<i>manger, un ami</i>) ; le niveau <b>soutenu</b> est recherché, surtout à l’écrit (<i>se restaurer, un compagnon</i>)."
+  ],
+  [
+   "À quel niveau de langue appartient le mot <i>flemmarder</i> ?",
+   "familier",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le niveau <b>familier</b> s’emploie entre amis, à l’oral (<i>bouffer, un pote</i>) ; le niveau <b>courant</b> convient à tout le monde (<i>manger, un ami</i>) ; le niveau <b>soutenu</b> est recherché, surtout à l’écrit (<i>se restaurer, un compagnon</i>)."
+  ],
+  [
+   "À quel niveau de langue appartient le mot <i>paresser</i> ?",
+   "courant",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Le niveau <b>familier</b> s’emploie entre amis, à l’oral (<i>bouffer, un pote</i>) ; le niveau <b>courant</b> convient à tout le monde (<i>manger, un ami</i>) ; le niveau <b>soutenu</b> est recherché, surtout à l’écrit (<i>se restaurer, un compagnon</i>)."
+  ],
+  [
+   "Comment dire <i>Je me casse</i> au niveau courant ?",
+   "Je pars.",
+   [
+    "Je pars.",
+    "Je m’en vais, mec.",
+    "Je me tire."
+   ],
+   "Le niveau <b>familier</b> s’emploie entre amis, à l’oral (<i>bouffer, un pote</i>) ; le niveau <b>courant</b> convient à tout le monde (<i>manger, un ami</i>) ; le niveau <b>soutenu</b> est recherché, surtout à l’écrit (<i>se restaurer, un compagnon</i>)."
+  ],
+  [
+   "Comment dire <i>T’as vu le film ?</i> au niveau courant ?",
+   "As-tu vu le film ?",
+   [
+    "As-tu vu le film ?",
+    "T’as maté le film ?",
+    "Le film, t’as vu ?"
+   ],
+   "Le niveau <b>familier</b> s’emploie entre amis, à l’oral (<i>bouffer, un pote</i>) ; le niveau <b>courant</b> convient à tout le monde (<i>manger, un ami</i>) ; le niveau <b>soutenu</b> est recherché, surtout à l’écrit (<i>se restaurer, un compagnon</i>)."
+  ],
+  [
+   "Comment dire <i>C’est trop bien !</i> au niveau soutenu ?",
+   "C’est remarquable !",
+   [
+    "C’est remarquable !",
+    "C’est grave bien !",
+    "C’est ouf !"
+   ],
+   "Le niveau <b>familier</b> s’emploie entre amis, à l’oral (<i>bouffer, un pote</i>) ; le niveau <b>courant</b> convient à tout le monde (<i>manger, un ami</i>) ; le niveau <b>soutenu</b> est recherché, surtout à l’écrit (<i>se restaurer, un compagnon</i>)."
+  ],
+  [
+   "Quel mot est un synonyme soutenu de <i>avoir peur</i> ?",
+   "redouter",
+   [
+    "redouter",
+    "flipper",
+    "avoir la trouille"
+   ],
+   "Le niveau <b>familier</b> s’emploie entre amis, à l’oral (<i>bouffer, un pote</i>) ; le niveau <b>courant</b> convient à tout le monde (<i>manger, un ami</i>) ; le niveau <b>soutenu</b> est recherché, surtout à l’écrit (<i>se restaurer, un compagnon</i>)."
+  ],
+  [
+   "Quel mot est un synonyme familier de <i>argent</i> ?",
+   "la thune",
+   [
+    "la thune",
+    "la fortune",
+    "la monnaie"
+   ],
+   "Le niveau <b>familier</b> s’emploie entre amis, à l’oral (<i>bouffer, un pote</i>) ; le niveau <b>courant</b> convient à tout le monde (<i>manger, un ami</i>) ; le niveau <b>soutenu</b> est recherché, surtout à l’écrit (<i>se restaurer, un compagnon</i>)."
+  ],
+  [
+   "Dans quelle situation emploie-t-on le niveau soutenu ?",
+   "dans une lettre au principal",
+   [
+    "dans une lettre au principal",
+    "dans un texto à un ami",
+    "dans la cour de récréation"
+   ],
+   "Le niveau <b>familier</b> s’emploie entre amis, à l’oral (<i>bouffer, un pote</i>) ; le niveau <b>courant</b> convient à tout le monde (<i>manger, un ami</i>) ; le niveau <b>soutenu</b> est recherché, surtout à l’écrit (<i>se restaurer, un compagnon</i>)."
   ]
  ],
  "ceint:vocabulaire-6-orange": [
