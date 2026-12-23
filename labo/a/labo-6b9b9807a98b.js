@@ -74861,6 +74861,66 @@ Object.assign(window.CARTES_FC, {
     "passive"
    ],
    "Attention : <i>être</i> + participe n’est pas toujours un passif. C’est une <b>voix passive</b> si on peut retrouver la phrase active (<i>Les enfants mangent le gâteau</i>). <i>Ils sont partis</i> est le passé composé actif d’un verbe qui se conjugue avec <i>être</i>."
+  ],
+  [
+   "Dans <i>Le voleur a été arrêté par la police.</i>, <i>par la police</i> est…",
+   "complément d’agent",
+   [
+    "complément d’agent",
+    "complément de lieu",
+    "complément de moyen"
+   ],
+   "Le <b>complément d’agent</b> n’existe qu’avec un verbe à la <b>voix passive</b> : il indique qui fait l’action et devient sujet à la voix active (<i>La police a arrêté le voleur</i>). Tous les groupes introduits par <i>par</i> ne sont pas des compléments d’agent."
+  ],
+  [
+   "Dans <i>Il est passé par la fenêtre.</i>, <i>par la fenêtre</i> est…",
+   "complément de lieu",
+   [
+    "complément de lieu",
+    "complément d’agent",
+    "complément de moyen"
+   ],
+   "Le <b>complément d’agent</b> n’existe qu’avec un verbe à la <b>voix passive</b> : il indique qui fait l’action et devient sujet à la voix active (<i>La police a arrêté le voleur</i>). Tous les groupes introduits par <i>par</i> ne sont pas des compléments d’agent."
+  ],
+  [
+   "Dans <i>Cette chanteuse est aimée de tous.</i>, <i>de tous</i> est…",
+   "complément d’agent",
+   [
+    "complément d’agent",
+    "complément de lieu",
+    "complément de moyen"
+   ],
+   "Le <b>complément d’agent</b> n’existe qu’avec un verbe à la <b>voix passive</b> : il indique qui fait l’action et devient sujet à la voix active (<i>La police a arrêté le voleur</i>). Tous les groupes introduits par <i>par</i> ne sont pas des compléments d’agent."
+  ],
+  [
+   "Dans <i>Le colis est arrivé par la poste.</i>, <i>par la poste</i> est…",
+   "complément de moyen",
+   [
+    "complément de moyen",
+    "complément d’agent",
+    "complément de lieu"
+   ],
+   "Le <b>complément d’agent</b> n’existe qu’avec un verbe à la <b>voix passive</b> : il indique qui fait l’action et devient sujet à la voix active (<i>La police a arrêté le voleur</i>). Tous les groupes introduits par <i>par</i> ne sont pas des compléments d’agent."
+  ],
+  [
+   "Dans <i>La ville fut détruite par un incendie.</i>, <i>par un incendie</i> est…",
+   "complément d’agent",
+   [
+    "complément d’agent",
+    "complément de lieu",
+    "complément de moyen"
+   ],
+   "Le <b>complément d’agent</b> n’existe qu’avec un verbe à la <b>voix passive</b> : il indique qui fait l’action et devient sujet à la voix active (<i>La police a arrêté le voleur</i>). Tous les groupes introduits par <i>par</i> ne sont pas des compléments d’agent."
+  ],
+  [
+   "Dans <i>Nous voyageons par le train.</i>, <i>par le train</i> est…",
+   "complément de moyen",
+   [
+    "complément de moyen",
+    "complément d’agent",
+    "complément de lieu"
+   ],
+   "Le <b>complément d’agent</b> n’existe qu’avec un verbe à la <b>voix passive</b> : il indique qui fait l’action et devient sujet à la voix active (<i>La police a arrêté le voleur</i>). Tous les groupes introduits par <i>par</i> ne sont pas des compléments d’agent."
   ]
  ],
  "ceint:grammaire-5-blanche": [
@@ -94618,6 +94678,66 @@ Object.assign(window.CARTES_FC, {
     "être économe"
    ],
    "Une <b>expression figée</b> a un <b>sens figuré</b> qu’on ne peut pas déduire mot à mot ; son origine éclaire souvent ce sens."
+  ],
+  [
+   "<i>Il ne faut pas vendre la peau de l’ours avant de l’avoir tué.</i> : quel est le sens ?",
+   "il ne faut pas se réjouir trop tôt",
+   [
+    "il ne faut pas se réjouir trop tôt",
+    "il faut protéger les animaux",
+    "il faut chasser prudemment"
+   ],
+   "Un <b>proverbe</b> ou une <b>expression figée</b> transmet une idée générale sous une image ; il faut chercher le <b>sens figuré</b>."
+  ],
+  [
+   "<i>Qui sème le vent récolte la tempête.</i> : quel est le sens ?",
+   "qui provoque le désordre en subit les conséquences",
+   [
+    "qui provoque le désordre en subit les conséquences",
+    "le climat change vite",
+    "il faut planter au printemps"
+   ],
+   "Un <b>proverbe</b> ou une <b>expression figée</b> transmet une idée générale sous une image ; il faut chercher le <b>sens figuré</b>."
+  ],
+  [
+   "<i>Pierre qui roule n’amasse pas mousse.</i> : quel est le sens ?",
+   "qui change sans cesse ne s’enrichit pas",
+   [
+    "qui change sans cesse ne s’enrichit pas",
+    "les pierres sont propres",
+    "il faut voyager"
+   ],
+   "Un <b>proverbe</b> ou une <b>expression figée</b> transmet une idée générale sous une image ; il faut chercher le <b>sens figuré</b>."
+  ],
+  [
+   "<i>L’habit ne fait pas le moine.</i> : quel est le sens ?",
+   "il ne faut pas juger sur l’apparence",
+   [
+    "il ne faut pas juger sur l’apparence",
+    "il faut bien s’habiller",
+    "les moines sont pauvres"
+   ],
+   "Un <b>proverbe</b> ou une <b>expression figée</b> transmet une idée générale sous une image ; il faut chercher le <b>sens figuré</b>."
+  ],
+  [
+   "<i>Être au pied du mur</i> : quel est le sens ?",
+   "ne plus pouvoir reculer",
+   [
+    "ne plus pouvoir reculer",
+    "construire une maison",
+    "être fatigué"
+   ],
+   "Un <b>proverbe</b> ou une <b>expression figée</b> transmet une idée générale sous une image ; il faut chercher le <b>sens figuré</b>."
+  ],
+  [
+   "<i>Avoir plusieurs cordes à son arc</i> : quel est le sens ?",
+   "avoir plusieurs talents",
+   [
+    "avoir plusieurs talents",
+    "faire du tir à l’arc",
+    "être prudent"
+   ],
+   "Un <b>proverbe</b> ou une <b>expression figée</b> transmet une idée générale sous une image ; il faut chercher le <b>sens figuré</b>."
   ]
  ],
  "ceint:vocabulaire-3-orange": [
@@ -98673,13 +98793,21 @@ Object.assign(window.CARTES_FC, {
   [
    "Dans quelle phrase <i>aiguille</i> désigne-t-il une partie de l’horloge ?",
    "L’aiguille indique midi.",
-   ["Elle enfile son aiguille.", "L’aiguille indique midi.", "Les aiguilles du pin piquent."],
+   [
+    "Elle enfile son aiguille.",
+    "L’aiguille indique midi.",
+    "Les aiguilles du pin piquent."
+   ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
    "Dans quelle phrase <i>glace</i> désigne-t-il un dessert ?",
    "Il mange une glace au citron.",
-   ["Il se regarde dans la glace.", "Le lac est couvert de glace.", "Il mange une glace au citron."],
+   [
+    "Il se regarde dans la glace.",
+    "Le lac est couvert de glace.",
+    "Il mange une glace au citron."
+   ],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
@@ -101844,6 +101972,46 @@ Object.assign(window.CARTES_FC, {
     "figuré"
    ],
    "Le <b>sens propre</b> est le sens premier, concret. Le <b>sens figuré</b> est un sens imagé, obtenu par comparaison (<i>un cœur de pierre</i> = un cœur dur comme la pierre)."
+  ],
+  [
+   "Dans <i>Ce professeur est une mine d’or.</i>, que veut dire <i>une mine d’or</i> ?",
+   "une source précieuse de connaissances",
+   [
+    "une source précieuse de connaissances",
+    "un lieu où l’on trouve de l’or",
+    "une personne riche"
+   ],
+   "Au <b>sens figuré</b>, le mot garde une image de son sens propre : la <i>mine d’or</i> donne des richesses, comme ce professeur donne des connaissances."
+  ],
+  [
+   "Dans <i>Il a la tête dans les nuages.</i>, que veut dire <i>la tête dans les nuages</i> ?",
+   "il est distrait, il rêve",
+   [
+    "il est distrait, il rêve",
+    "il est très grand",
+    "il prend l’avion"
+   ],
+   "Au <b>sens figuré</b>, le mot garde une image de son sens propre : la <i>mine d’or</i> donne des richesses, comme ce professeur donne des connaissances."
+  ],
+  [
+   "Dans <i>Elle a un caractère de feu.</i>, que veut dire <i>de feu</i> ?",
+   "vif, passionné",
+   [
+    "vif, passionné",
+    "dangereux",
+    "rouge"
+   ],
+   "Au <b>sens figuré</b>, le mot garde une image de son sens propre : la <i>mine d’or</i> donne des richesses, comme ce professeur donne des connaissances."
+  ],
+  [
+   "Dans <i>Ce discours est glacial.</i>, que veut dire <i>glacial</i> ?",
+   "froid, sans chaleur humaine",
+   [
+    "froid, sans chaleur humaine",
+    "prononcé en hiver",
+    "très long"
+   ],
+   "Au <b>sens figuré</b>, le mot garde une image de son sens propre : la <i>mine d’or</i> donne des richesses, comme ce professeur donne des connaissances."
   ]
  ]
 });
