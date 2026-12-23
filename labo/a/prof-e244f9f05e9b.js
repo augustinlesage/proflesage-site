@@ -3690,10 +3690,12 @@ const LABO_NOTES = (function () {
   let mdp = ''; try { mdp = sessionStorage.getItem('labo.prof') || ''; } catch (e) { }
   let CL = { list: [] }, SUIVI = [], onglet = 'afaire', clSel = '', modif = false;
   /* espace réorganisé (Augustin, 06/12/2026) : cinq onglets, deux d'entre eux avec des sous-onglets ; dernière vue et dernière classe gardées sur cet ordinateur */
-  const ONGLETS = ['afaire', 'tdb', 'historique', 'eleves', 'travail', 'notes', 'gestion'];
+  const ONGLETS = ['afaire', 'tdb', 'historique', 'eleves', 'travail', 'notes', 'gestion', 'flashcards'];
   const SOUS = { notes: 'synthese', gestion: 'classes' };
   try { const v = JSON.parse(localStorage.getItem('labo.prof.vue')) || {}; if (ONGLETS.includes(v.o)) onglet = v.o; Object.assign(SOUS, v.sous || {}); if (v.cl) clSel = v.cl; } catch (e) { }
-  const garderVue = () => { try { localStorage.setItem('labo.prof.vue', JSON.stringify({ o: onglet, sous: SOUS, cl: clSel })); } catch (e) { } };
+  /* #flashcards (ou un autre onglet) dans l’adresse : ancienne page /labo/flashcards-prof/, liens du site */
+  { const h = location.hash.slice(1); if (ONGLETS.includes(h)) { onglet = h; history.replaceState(null, '', location.pathname + location.search); } }
+  const garderVue = () => { modeFlashcards(); try { localStorage.setItem('labo.prof.vue', JSON.stringify({ o: onglet, sous: SOUS, cl: clSel })); } catch (e) { } };
   let REG = { du: '', au: '', objectif: 10, validees: false };
   try { Object.assign(REG, JSON.parse(localStorage.getItem('labo.prof.reglages')) || {}); } catch (e) { }
   const garderReg = () => { try { localStorage.setItem('labo.prof.reglages', JSON.stringify(REG)); } catch (e) { } envoyerBaremes(); };
@@ -3784,6 +3786,7 @@ const LABO_NOTES = (function () {
   /* ---------- rendu ---------- */
   function cadre(html) { $('#p-vue').innerHTML = html; }
   function connexion() {
+    fermerFlashcards();
     $('#p-tabs').hidden = true; $('#p-compte').hidden = true; $('#p-compte-menu').hidden = true; $('#p-classe').hidden = true;
     cadre(`<form class="card p-login"><div class="page-h"><h2>Espace professeur</h2><p>Classes, codes, suivi des élèves et export des notes.</p></div>
 <label class="field">Mot de passe enseignant<input id="p-mdp" type="password" autocomplete="current-password"></label>
@@ -3812,6 +3815,7 @@ const LABO_NOTES = (function () {
   function rendre() {
     document.querySelectorAll('#p-tabs [data-o]').forEach(b => { if (b.dataset.o === onglet) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     centrerOnglet(); garderVue();
+    if (onglet === 'flashcards') return; /* affiché par garderVue → modeFlashcards */
     if (onglet === 'tdb') return LABO_TDB.tableau(ctx).catch(err => erreurAppel(err));
     if (onglet === 'historique') return LABO_TDB.historique(ctx).catch(err => erreurAppel(err));
     if (onglet === 'eleves') return LABO_TDB.eleves(ctx).catch(err => erreurAppel(err));
@@ -4125,14 +4129,35 @@ ${((x.bilan || {}).lots || []).length ? `<table><thead><tr><th>Lot</th><th>Score
     telecharger(`Laboratoire - ceintures ${c.nom}.csv`, t);
   }
 
-  /* ---------- flashcards version professeur (23/11/2026) : nouvel onglet, protégée par le mot de passe enseignant ----------
-     Le formulaire envoie le mot de passe à /labo/flashcards-prof/, qui pose un cookie de session puis affiche l'appli complète. */
+  /* ---------- flashcards version professeur (23/11/2026) : onglet de l’espace professeur (Augustin, 23/12/2026) ----------
+     L’appli complète reste une page à part, protégée par le mot de passe, affichée dans un cadre sous l’en-tête (elle cache alors le sien).
+     Le formulaire envoie le mot de passe à /labo/flashcards-prof/, qui pose un cookie de session. Le cadre est gardé quand on change
+     d’onglet : le travail en cours n’est pas perdu. */
+  let cadreFc = null, fcOk = false, fcLe = 0;
   function ouvrirFlashcards() {
+    const z = $('#p-fc');
+    if (!cadreFc) {
+      cadreFc = document.createElement('iframe'); cadreFc.name = 'p-fc-cadre'; cadreFc.title = 'Flashcards, version professeur'; cadreFc.allow = 'fullscreen; clipboard-write; clipboard-read';
+      cadreFc.addEventListener('load', () => { let d = null; try { d = cadreFc.contentDocument; } catch (e) { } fcOk = !!(d && d.getElementById('sidebar')); if (fcOk || (d && d.body && d.body.childElementCount)) z.classList.add('pret'); });
+      z.appendChild(cadreFc);
+    }
+    /* la session dure 12 h : prolongée sans recharger le cadre quand l’onglet est rouvert plus tard */
+    if (fcOk) { if (Date.now() - fcLe > 36e5) { fcLe = Date.now(); fetch('/labo/flashcards-prof/', { method: 'POST', body: new URLSearchParams({ mdp }) }).catch(() => { }); } return; }
+    fcLe = Date.now(); z.classList.remove('pret');
     const f = document.createElement('form');
-    f.method = 'post'; f.action = '/labo/flashcards-prof/'; f.target = '_blank'; f.hidden = true;
+    f.method = 'post'; f.action = '/labo/flashcards-prof/'; f.target = 'p-fc-cadre'; f.hidden = true;
     const i = document.createElement('input'); i.type = 'hidden'; i.name = 'mdp'; i.value = mdp; f.appendChild(i);
     document.body.appendChild(f); f.submit(); f.remove();
   }
+  function modeFlashcards() {
+    const on = onglet === 'flashcards' && !!mdp;
+    document.documentElement.classList.toggle('mode-fc', on); $('#p-fc').hidden = !on;
+    if (on) { $('#p-vue').innerHTML = ''; window.scrollTo(0, 0); hauteurFc(); ouvrirFlashcards(); }
+  }
+  function hauteurFc() { document.documentElement.style.setProperty('--p-ent', Math.ceil($('header.top').getBoundingClientRect().bottom) + 3 + 'px'); }
+  if (window.ResizeObserver) new ResizeObserver(hauteurFc).observe($('header.top'));
+  window.addEventListener('resize', hauteurFc);
+  function fermerFlashcards() { if (cadreFc) cadreFc.remove(); cadreFc = null; fcOk = false; document.documentElement.classList.remove('mode-fc'); $('#p-fc').hidden = true; }
   /* menu du compte (comme la pastille de l'élève dans le Laboratoire) */
   (function () {
     const b = $('#p-compte-b'), m = $('#p-compte-menu');
@@ -4310,7 +4335,6 @@ ${sousOnglets('gestion')}
     if (t.tagName === 'A' && t.getAttribute('href') === '#') ev.preventDefault();
     if (t.dataset.o) { if (onglet === 'gestion' && SOUS.gestion === 'classes') lireForm(); const [o, so] = t.dataset.o.split(':'); onglet = o; if (so) SOUS[o] = so; window.scrollTo(0, 0); return rendre(); }
     const x = t.dataset.x, c = CL.list.find(z => z.id === clSel);
-    if (x === 'flashcards') { ev.preventDefault(); return ouvrirFlashcards(); }
     try {
       if (x === 'deconnexion') { arreterVeille(); RECUS = []; panneau(); mdp = ''; try { sessionStorage.removeItem('labo.prof'); } catch (e) { } fetch('/labo/flashcards-prof/?sortir=1').catch(() => { }); return connexion(); }
       if (x === 'notif-fermer') { RECUS = []; return panneau(); }
@@ -4331,7 +4355,6 @@ ${sousOnglets('gestion')}
       if (x === 'diag-refaire') { const ret = !!t.dataset.retirer; await appel('diag-refaire', { cl: clSel, el: t.dataset.el, pid: t.dataset.pid, retirer: ret }); LABO_TDB.vider(); await LABO_TDB.eleve(ctx, t.dataset.el); return flash(ret ? 'Autorisation annulée.' : 'L’élève peut refaire ce diagnostic une fois.'); }
       if (x && x.startsWith('plan-')) return await LABO_TDB.planAction(ctx, x, t);
       if (x === 'tdb-maj') { LABO_TDB.vider(); await charger(); return flash('À jour.'); }
-      if (x === 'flashcards-prof') return ouvrirFlashcards();
       if (x === 'tdb-csv') { const l = LABO_TDB.lignesCSV(ctx); if (l) telecharger(`Laboratoire - tableau de bord ${c ? c.nom : ''} ${aujourdhui().replace(/\//g, '-')}.csv`, l); return; }
       if (x === 'sauvegarde') { flash('Préparation de la sauvegarde…'); const d = await appel('exporter');
         const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(d)], { type: 'application/json' })); a.download = `Laboratoire - sauvegarde ${aujourdhui().replace(/\//g, '-')}.json`;
@@ -4445,6 +4468,7 @@ ${sousOnglets('gestion')}
   $('#theme').addEventListener('click', () => {
     const t = sombre() ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', t);
     try { const L = JSON.parse(localStorage.getItem('labo')) || {}; L.theme = t; localStorage.setItem('labo', JSON.stringify(L)); localStorage.setItem('flashcards.theme', t); localStorage.setItem('classe.theme', t); } catch (e) { }
+    try { if (cadreFc) cadreFc.contentDocument.documentElement.setAttribute('data-theme', t); } catch (e) { }
     iconeTheme();
   });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', iconeTheme); iconeTheme();
