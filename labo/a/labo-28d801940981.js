@@ -78084,7 +78084,7 @@ const LABO = (function () {
      c = consolidation, d = défi ; route #serie-pid-i-c|d ; résultat dans P.prog['pid:id:c'] = { serie, score, total, date } (sans done).
      Nuit du 23/12/2026 (Augustin : « le double d’exercices et de défis ») : séries suivantes c2, c3, d2, d3 (même longueur),
      clés P.prog['pid:id:c2']… ; les séries c et d et leurs résultats ne changent pas.
-   Erreurs : chaque réponse fausse est rangée par type (err) dans S.parcours.err pour « Mes bilans » (bilans.js, lot 6) ;
+   Erreurs : chaque réponse fausse est rangée par type (err) dans S.parcours.err pour « Mes bilans » (bilans.js, lot 6) ;
    chaque diagnostic fini s’ajoute à S.parcours.diagH = [{ pid, k: d|s, date, ok, n, a, f, t }].
    Chronomètre : S.parcours.chrono[clé] (secondes par étape, série ou diagnostic) et S.parcours.temps['AAAA-MM-JJ'] (secondes par jour).
    ==================================================================== */
@@ -78585,7 +78585,7 @@ const LABO = (function () {
     else if (e.kind === 'cadre') items = e.items.map((x, ii) => it(ii, `<span class="grps">${grp(x.p.split(' / '), ii)}</span></p><p class="essai" aria-live="polite"></p><div class="row acts"><button type="button" class="btn small" data-x="cadre-ok" disabled>Valider cette phrase</button></div><div class="fb" hidden></div>`)).join('');
     /* relier (Augustin, 09/12/2026) : phrases à gauche, étiquettes à droite, un trait pour chaque lien ; même correction que etiqueter */
     else if (e.kind === 'etiqueter' && e.relier) items = e.items.map((x, ii) => it(ii, `</p><div class="rel"><div class="rel-g">${x.g.map((g, gi) => `<button type="button" class="rel-p" data-x="rel-p" data-g="${gi}">${nb(g)}</button>`).join('')}</div><svg class="rel-svg" aria-hidden="true"></svg><div class="rel-l" role="group" aria-label="Étiquettes">${e.labels.map(l => `<button type="button" class="rel-lab" data-x="rel-lab" data-v="${esc(l)}">${nb(l)}</button>`).join('')}</div></div><div class="row acts"><button type="button" class="btn small" data-x="rel-ok">Valider</button></div><div class="fb" hidden></div>`)).join('');
-    else if (e.kind === 'etiqueter') items = e.items.map((x, ii) => it(ii, `</p><div class="etq-banc" role="group" aria-label="Étiquettes">${e.labels.map(l => `<button type="button" class="etq-lab" data-x="etq-lab" data-v="${esc(l)}">${nb(l)}</button>`).join('')}</div><div class="etiq">${x.g.map((g, gi) => `<div class="etq"><span>${nb(g)}</span><button type="button" class="etq-slot" data-x="etq-slot" data-g="${gi}" aria-label="Étiquette de « ${esc(plain(g))} »">dépose ici</button></div>`).join('')}</div><div class="row acts"><button type="button" class="btn small" data-x="etq-ok">Valider</button></div><div class="fb" hidden></div>`)).join('');
+    else if (e.kind === 'etiqueter') items = e.items.map((x, ii) => it(ii, `</p><div class="etq-banc" role="group" aria-label="Étiquettes">${e.labels.map(l => `<button type="button" class="etq-lab" data-x="etq-lab" data-v="${esc(l)}">${nb(l)}</button>`).join('')}</div><div class="etiq">${x.g.map((g, gi) => `<div class="etq"><span>${nb(g)}</span><button type="button" class="etq-slot" data-x="etq-slot" data-g="${gi}" data-n="${esc(plain(g))}" aria-label="dépose ici, pour « ${esc(plain(g))} »">dépose ici</button></div>`).join('')}</div><div class="row acts"><button type="button" class="btn small" data-x="etq-ok">Valider</button></div><div class="fb" hidden></div>`)).join('');
     else if (e.kind === 'fleche') items = e.items.map((x, ii) => it(ii, `</p><div class="grps fl">${x.g.map((g, gi) => gi === x.pp ? `<span class="grp pp" data-g="${gi}">…</span>` : `<button type="button" class="grp" data-x="fl-cible" data-g="${gi}">${nb(g)}</button>`).join('')}<svg class="fl-svg" aria-hidden="true"></svg></div>${e.pasAccord === false ? '' : `<div class="row"><button type="button" class="btn ghost small" data-x="fl-cible" data-g="-1">Pas d’accord</button></div>`}<div class="opts" hidden>${x.o.map(o => `<button type="button" class="opt" data-x="fl-forme" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><div class="fb" hidden></div>`)).join('');
     else if (e.kind === 'essai') items = e.items.map((x, ii) => { if (x.trous) return it(ii, essaiTrous(x)); const ess = [].concat(x.essais || x.essai || e.essai); return it(ii, `<span class="phr">${fmt(x.p.replace(/___/g, '<span class="trou">___</span>'))}</span></p><div class="row">${x.nous ? `<button type="button" class="btn ghost small" data-x="essai-nous">Essayer avec <i>nous</i></button>` : `<button type="button" class="btn ghost small" data-x="essai" data-w="${esc(ess.join('|'))}" data-i="0">Essayer avec <i>${esc(ess[0])}</i></button>`}</div><p class="essai" aria-live="polite"></p><div class="opts">${x.o.map(o => `<button type="button" class="opt" data-x="choix" data-v="${esc(o)}">${nb(o)}</button>`).join('')}</div><div class="fb" hidden></div>`); }).join('');
     else if (e.kind === 'trier') items = e.items.map((x, ii) => it(ii, triHTML(e, x))).join('');
@@ -78950,6 +78950,7 @@ const LABO = (function () {
   /* étiquettes à glisser-déposer (souris ou doigt) ; un toucher sur l’étiquette puis sur le groupe marche aussi */
   function poserEtq(slot, v) {
     slot.dataset.v = v; slot.textContent = v || 'dépose ici'; slot.classList.toggle('plein', !!v);
+    slot.setAttribute('aria-label', (v || 'dépose ici') + ', pour « ' + (slot.dataset.n || '') + ' »'); /* le nom accessible commence par le texte visible (audit 23/12/2026, WCAG 2.5.3) */
     const it = slot.closest('.item'), f = it && it.querySelector('.fb'); if (f && !f.classList.contains('ok')) f.hidden = true;
   }
   /* relier : traits entre chaque phrase et son étiquette (SVG recalculé à chaque lien et au redimensionnement) */
@@ -85513,6 +85514,7 @@ ${n > 1 ? `<p class="small">et ${n - 1}${NB}autre${n - 1 > 1 ? 's' : ''}, dans �
 
   /* ---------- déconnexion : on vide la progression de ce navigateur ---------- */
   function deconnexion(expire) {
+    window.LABO_FIGE = true; /* audit 23/12/2026 : sinon, au rechargement, la page (pagehide → chronoTic → save) réécrit la progression de l’élève qui part, et l’invité suivant la voit */
     const L = lire(KL) || {}, F = lire(KF) || {};
     localStorage.removeItem(KC); try { localStorage.removeItem('labo.gammes'); localStorage.removeItem('labo.gammesmot'); localStorage.removeItem('labo.diagok'); } catch (e) { } window.LABO_GAMMES = {}; window.LABO_GAMMES_MOT = {}; window.LABO_DIAG_OK = {};
     ecrire(KL, { theme: L.theme, dys: L.dys, niveau: L.niveau });

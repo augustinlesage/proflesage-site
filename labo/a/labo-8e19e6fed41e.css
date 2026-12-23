@@ -1039,6 +1039,7 @@ html.dys .mb-parts{grid-template-columns:minmax(0,1fr)!important}
 /* Relecture d'Augustin, leçon 1 de 6ᵉ (07/12/2026) */
 .chemins-t{margin:0 0 0 6px}
 .exo-h .no{color:var(--m,var(--icon))}
+.exo-h .no{color:color-mix(in srgb,var(--m,var(--icon)) 80%,var(--ink))} /* audit 23/12/2026 : petit texte, contraste 4,5 sur fond de section (4,2 à 4,4 avant) ; navigateurs anciens : ligne au-dessus */
 .n-bases>.exo-h{margin:12px 0 6px;padding-left:16px}
 .n-sec-h{font-size:20px}
 .item .opts,.g-pas .opts{justify-content:center}
