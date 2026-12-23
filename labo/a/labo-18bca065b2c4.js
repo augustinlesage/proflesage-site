@@ -74460,6 +74460,106 @@ Object.assign(window.CARTES_FC, {
     "sujet"
    ],
    "On pose la question <b><i>quoi ? qui ?</i></b> (COD), <b><i>à qui ? de quoi ?</i></b> (COI) après le verbe. <i>Où ? quand ?</i> indiquent un complément circonstanciel, qu’on peut déplacer."
+  ],
+  [
+   "Dans <i>Elle téléphone à sa grand-mère.</i>, <i>à sa grand-mère</i> est…",
+   "COI",
+   [
+    "COD",
+    "COI",
+    "complément de phrase"
+   ],
+   "Le <b>COD</b> se rattache directement au verbe (<i>préparer quoi ?</i>) ; le <b>COI</b> est introduit par une préposition, <i>à</i> ou <i>de</i> (<i>téléphoner à qui ?</i>). Les deux sont des compléments du verbe : on ne peut ni les déplacer ni, souvent, les supprimer."
+  ],
+  [
+   "Dans <i>Nous préparons un exposé.</i>, <i>un exposé</i> est…",
+   "COD",
+   [
+    "COD",
+    "COI",
+    "complément de phrase"
+   ],
+   "Le <b>COD</b> se rattache directement au verbe (<i>préparer quoi ?</i>) ; le <b>COI</b> est introduit par une préposition, <i>à</i> ou <i>de</i> (<i>téléphoner à qui ?</i>). Les deux sont des compléments du verbe : on ne peut ni les déplacer ni, souvent, les supprimer."
+  ],
+  [
+   "Dans <i>Il se souvient de ses vacances.</i>, <i>de ses vacances</i> est…",
+   "COI",
+   [
+    "COD",
+    "COI",
+    "complément de phrase"
+   ],
+   "Le <b>COD</b> se rattache directement au verbe (<i>préparer quoi ?</i>) ; le <b>COI</b> est introduit par une préposition, <i>à</i> ou <i>de</i> (<i>téléphoner à qui ?</i>). Les deux sont des compléments du verbe : on ne peut ni les déplacer ni, souvent, les supprimer."
+  ],
+  [
+   "Dans <i>Le chat chasse les souris.</i>, <i>les souris</i> est…",
+   "COD",
+   [
+    "COD",
+    "COI",
+    "complément de phrase"
+   ],
+   "Le <b>COD</b> se rattache directement au verbe (<i>préparer quoi ?</i>) ; le <b>COI</b> est introduit par une préposition, <i>à</i> ou <i>de</i> (<i>téléphoner à qui ?</i>). Les deux sont des compléments du verbe : on ne peut ni les déplacer ni, souvent, les supprimer."
+  ],
+  [
+   "Dans <i>Tu obéis à tes parents.</i>, <i>à tes parents</i> est…",
+   "COI",
+   [
+    "COD",
+    "COI",
+    "complément de phrase"
+   ],
+   "Le <b>COD</b> se rattache directement au verbe (<i>préparer quoi ?</i>) ; le <b>COI</b> est introduit par une préposition, <i>à</i> ou <i>de</i> (<i>téléphoner à qui ?</i>). Les deux sont des compléments du verbe : on ne peut ni les déplacer ni, souvent, les supprimer."
+  ],
+  [
+   "Dans <i>Je les connais bien.</i>, <i>les</i> est…",
+   "COD",
+   [
+    "COD",
+    "COI",
+    "complément de phrase"
+   ],
+   "Le <b>COD</b> se rattache directement au verbe (<i>préparer quoi ?</i>) ; le <b>COI</b> est introduit par une préposition, <i>à</i> ou <i>de</i> (<i>téléphoner à qui ?</i>). Les deux sont des compléments du verbe : on ne peut ni les déplacer ni, souvent, les supprimer."
+  ],
+  [
+   "Dans <i>Elle lui sourit.</i>, <i>lui</i> est…",
+   "COI",
+   [
+    "COD",
+    "COI",
+    "complément de phrase"
+   ],
+   "Le <b>COD</b> se rattache directement au verbe (<i>préparer quoi ?</i>) ; le <b>COI</b> est introduit par une préposition, <i>à</i> ou <i>de</i> (<i>téléphoner à qui ?</i>). Les deux sont des compléments du verbe : on ne peut ni les déplacer ni, souvent, les supprimer."
+  ],
+  [
+   "Dans <i>Ils ont besoin de calme.</i>, <i>de calme</i> est…",
+   "COI",
+   [
+    "COD",
+    "COI",
+    "complément de phrase"
+   ],
+   "Le <b>COD</b> se rattache directement au verbe (<i>préparer quoi ?</i>) ; le <b>COI</b> est introduit par une préposition, <i>à</i> ou <i>de</i> (<i>téléphoner à qui ?</i>). Les deux sont des compléments du verbe : on ne peut ni les déplacer ni, souvent, les supprimer."
+  ],
+  [
+   "Dans <i>Nous écoutons la radio.</i>, <i>la radio</i> est…",
+   "COD",
+   [
+    "COD",
+    "COI",
+    "complément de phrase"
+   ],
+   "Le <b>COD</b> se rattache directement au verbe (<i>préparer quoi ?</i>) ; le <b>COI</b> est introduit par une préposition, <i>à</i> ou <i>de</i> (<i>téléphoner à qui ?</i>). Les deux sont des compléments du verbe : on ne peut ni les déplacer ni, souvent, les supprimer."
+  ],
+  [
+   "Dans <i>Il nous a vus.</i>, <i>nous</i> est…",
+   "COD",
+   [
+    "COD",
+    "COI",
+    "complément de phrase"
+   ],
+   "Le <b>COD</b> se rattache directement au verbe (<i>préparer quoi ?</i>) ; le <b>COI</b> est introduit par une préposition, <i>à</i> ou <i>de</i> (<i>téléphoner à qui ?</i>). Les deux sont des compléments du verbe : on ne peut ni les déplacer ni, souvent, les supprimer."
   ]
  ],
  "ceint:grammaire-5-bleue": [
@@ -84966,6 +85066,114 @@ Object.assign(window.CARTES_FC, {
     "est"
    ],
    "On peut dire <b><i>était</i></b> : c’est le verbe <i>être</i>, <i>est</i>."
+  ],
+  [
+   "Mon frère <b>……</b> grand.",
+   "est",
+   [
+    "et",
+    "est"
+   ],
+   "On peut dire <i>était</i> : <b><i>est</i></b> est le verbe <i>être</i>."
+  ],
+  [
+   "Un chat <b>……</b> un chien dorment.",
+   "et",
+   [
+    "et",
+    "est"
+   ],
+   "On peut dire <i>et puis</i> : <b><i>et</i></b> relie deux mots ou deux groupes."
+  ],
+  [
+   "Le lait <b>……</b> froid.",
+   "est",
+   [
+    "et",
+    "est"
+   ],
+   "On peut dire <i>était</i> : <b><i>est</i></b> est le verbe <i>être</i>."
+  ],
+  [
+   "J’ai acheté des pommes <b>……</b> des poires.",
+   "et",
+   [
+    "et",
+    "est"
+   ],
+   "On peut dire <i>et puis</i> : <b><i>et</i></b> relie deux mots ou deux groupes."
+  ],
+  [
+   "Le film <b>……</b> drôle.",
+   "est",
+   [
+    "et",
+    "est"
+   ],
+   "On peut dire <i>était</i> : <b><i>est</i></b> est le verbe <i>être</i>."
+  ],
+  [
+   "Rania <b>……</b> Bilal sont jumeaux.",
+   "et",
+   [
+    "et",
+    "est"
+   ],
+   "On peut dire <i>et puis</i> : <b><i>et</i></b> relie deux mots ou deux groupes."
+  ],
+  [
+   "La porte <b>……</b> fermée.",
+   "est",
+   [
+    "et",
+    "est"
+   ],
+   "On peut dire <i>était</i> : <b><i>est</i></b> est le verbe <i>être</i>."
+  ],
+  [
+   "Il chante <b>……</b> il danse.",
+   "et",
+   [
+    "et",
+    "est"
+   ],
+   "On peut dire <i>et puis</i> : <b><i>et</i></b> relie deux mots ou deux groupes."
+  ],
+  [
+   "Le chien <b>……</b> dans le jardin.",
+   "est",
+   [
+    "et",
+    "est"
+   ],
+   "On peut dire <i>était</i> : <b><i>est</i></b> est le verbe <i>être</i>."
+  ],
+  [
+   "Prends ton sac <b>……</b> ton manteau.",
+   "et",
+   [
+    "et",
+    "est"
+   ],
+   "On peut dire <i>et puis</i> : <b><i>et</i></b> relie deux mots ou deux groupes."
+  ],
+  [
+   "Ce livre <b>……</b> passionnant.",
+   "est",
+   [
+    "et",
+    "est"
+   ],
+   "On peut dire <i>était</i> : <b><i>est</i></b> est le verbe <i>être</i>."
+  ],
+  [
+   "Il pleut <b>……</b> il fait froid.",
+   "et",
+   [
+    "et",
+    "est"
+   ],
+   "On peut dire <i>et puis</i> : <b><i>et</i></b> relie deux mots ou deux groupes."
   ]
  ],
  "ceint:homophones-6-marron": [
@@ -85188,6 +85396,138 @@ Object.assign(window.CARTES_FC, {
     "m’est"
    ],
    "On peut dire <b><i>t’est</i></b> : <i>me</i> + verbe <i>être</i>, <i>m’est</i>."
+  ],
+  [
+   "J’ai oublié <b>……</b> clés.",
+   "mes",
+   [
+    "mes",
+    "mais",
+    "met",
+    "mets"
+   ],
+   "On peut dire <i>les miens</i> ou <i>ton, tes</i> : <b><i>mes</i></b> est un déterminant possessif."
+  ],
+  [
+   "Il est fatigué, <b>……</b> il continue.",
+   "mais",
+   [
+    "mes",
+    "mais",
+    "met",
+    "mets"
+   ],
+   "On peut dire <i>pourtant</i> : <b><i>mais</i></b> marque une opposition."
+  ],
+  [
+   "Le cuisinier <b>……</b> du sel dans la sauce.",
+   "met",
+   [
+    "mes",
+    "mais",
+    "met",
+    "mets"
+   ],
+   "On peut dire <i>mettait</i> : <b><i>met</i></b> est le verbe <i>mettre</i> (avec <i>il, elle, on</i>)."
+  ],
+  [
+   "Je <b>……</b> la table.",
+   "mets",
+   [
+    "mes",
+    "mais",
+    "met",
+    "mets"
+   ],
+   "On peut dire <i>mettais</i> : <b><i>mets</i></b> est le verbe <i>mettre</i> (avec <i>je, tu</i>)."
+  ],
+  [
+   "<b>……</b> cousins arrivent demain.",
+   "Mes",
+   [
+    "Mes",
+    "Mais",
+    "Met",
+    "Mets"
+   ],
+   "On peut dire <i>les miens</i> ou <i>ton, tes</i> : <b><i>mes</i></b> est un déterminant possessif."
+  ],
+  [
+   "C’est cher, <b>……</b> c’est beau.",
+   "mais",
+   [
+    "mes",
+    "mais",
+    "met",
+    "mets"
+   ],
+   "On peut dire <i>pourtant</i> : <b><i>mais</i></b> marque une opposition."
+  ],
+  [
+   "Tu <b>……</b> tes chaussures ?",
+   "mets",
+   [
+    "mes",
+    "mais",
+    "met",
+    "mets"
+   ],
+   "On peut dire <i>mettais</i> : <b><i>mets</i></b> est le verbe <i>mettre</i> (avec <i>je, tu</i>)."
+  ],
+  [
+   "Papa <b>……</b> de la musique.",
+   "met",
+   [
+    "mes",
+    "mais",
+    "met",
+    "mets"
+   ],
+   "On peut dire <i>mettait</i> : <b><i>met</i></b> est le verbe <i>mettre</i> (avec <i>il, elle, on</i>)."
+  ],
+  [
+   "Range <b>……</b> livres, s’il te plait.",
+   "mes",
+   [
+    "mes",
+    "mais",
+    "met",
+    "mets"
+   ],
+   "On peut dire <i>les miens</i> ou <i>ton, tes</i> : <b><i>mes</i></b> est un déterminant possessif."
+  ],
+  [
+   "Nous voulions jouer, <b>……</b> il pleuvait.",
+   "mais",
+   [
+    "mes",
+    "mais",
+    "met",
+    "mets"
+   ],
+   "On peut dire <i>pourtant</i> : <b><i>mais</i></b> marque une opposition."
+  ],
+  [
+   "On <b>……</b> la radio.",
+   "met",
+   [
+    "mes",
+    "mais",
+    "met",
+    "mets"
+   ],
+   "On peut dire <i>mettait</i> : <b><i>met</i></b> est le verbe <i>mettre</i> (avec <i>il, elle, on</i>)."
+  ],
+  [
+   "Je <b>……</b> mon pull.",
+   "mets",
+   [
+    "mes",
+    "mais",
+    "met",
+    "mets"
+   ],
+   "On peut dire <i>mettais</i> : <b><i>mets</i></b> est le verbe <i>mettre</i> (avec <i>je, tu</i>)."
   ]
  ],
  "ceint:homophones-6-orange": [
@@ -88766,6 +89106,78 @@ Object.assign(window.CARTES_FC, {
     "canals"
    ],
    "On applique la règle du pluriel en <i>-al, -ail, -eu, -ou</i> en pensant aux <b>exceptions</b>."
+  ],
+  [
+   "Les <b>……</b> galopent dans le pré. (cheval)",
+   "chevaux",
+   [
+    "chevaux",
+    "chevals"
+   ],
+   "La plupart des noms en <b>-al</b> font <b>-aux</b> au pluriel, sauf <i>bal, carnaval, chacal, festival, récital, régal</i>. Les noms en <b>-ail</b> prennent un <b>-s</b>, sauf quelques-uns qui font <b>-aux</b> : <i>bail, corail, émail, soupirail, travail, vantail, vitrail</i>."
+  ],
+  [
+   "Les <b>……</b> de la ville sont modernes. (hôpital)",
+   "hôpitaux",
+   [
+    "hôpitaux",
+    "hôpitals"
+   ],
+   "La plupart des noms en <b>-al</b> font <b>-aux</b> au pluriel, sauf <i>bal, carnaval, chacal, festival, récital, régal</i>. Les noms en <b>-ail</b> prennent un <b>-s</b>, sauf quelques-uns qui font <b>-aux</b> : <i>bail, corail, émail, soupirail, travail, vantail, vitrail</i>."
+  ],
+  [
+   "On danse dans les <b>……</b> du village. (bal)",
+   "bals",
+   [
+    "bals",
+    "baux"
+   ],
+   "La plupart des noms en <b>-al</b> font <b>-aux</b> au pluriel, sauf <i>bal, carnaval, chacal, festival, récital, régal</i>. Les noms en <b>-ail</b> prennent un <b>-s</b>, sauf quelques-uns qui font <b>-aux</b> : <i>bail, corail, émail, soupirail, travail, vantail, vitrail</i>."
+  ],
+  [
+   "Les <b>……</b> sont décorés pour la fête. (portail)",
+   "portails",
+   [
+    "portails",
+    "portaux"
+   ],
+   "La plupart des noms en <b>-al</b> font <b>-aux</b> au pluriel, sauf <i>bal, carnaval, chacal, festival, récital, régal</i>. Les noms en <b>-ail</b> prennent un <b>-s</b>, sauf quelques-uns qui font <b>-aux</b> : <i>bail, corail, émail, soupirail, travail, vantail, vitrail</i>."
+  ],
+  [
+   "Le fermier nourrit les <b>……</b>. (animal)",
+   "animaux",
+   [
+    "animaux",
+    "animals"
+   ],
+   "La plupart des noms en <b>-al</b> font <b>-aux</b> au pluriel, sauf <i>bal, carnaval, chacal, festival, récital, régal</i>. Les noms en <b>-ail</b> prennent un <b>-s</b>, sauf quelques-uns qui font <b>-aux</b> : <i>bail, corail, émail, soupirail, travail, vantail, vitrail</i>."
+  ],
+  [
+   "Les <b>……</b> de la mer sont nombreux. (corail)",
+   "coraux",
+   [
+    "coraux",
+    "corails"
+   ],
+   "La plupart des noms en <b>-al</b> font <b>-aux</b> au pluriel, sauf <i>bal, carnaval, chacal, festival, récital, régal</i>. Les noms en <b>-ail</b> prennent un <b>-s</b>, sauf quelques-uns qui font <b>-aux</b> : <i>bail, corail, émail, soupirail, travail, vantail, vitrail</i>."
+  ],
+  [
+   "Ma grand-mère collectionne les <b>……</b>. (éventail)",
+   "éventails",
+   [
+    "éventails",
+    "éventaux"
+   ],
+   "La plupart des noms en <b>-al</b> font <b>-aux</b> au pluriel, sauf <i>bal, carnaval, chacal, festival, récital, régal</i>. Les noms en <b>-ail</b> prennent un <b>-s</b>, sauf quelques-uns qui font <b>-aux</b> : <i>bail, corail, émail, soupirail, travail, vantail, vitrail</i>."
+  ],
+  [
+   "Les <b>……</b> se battent pour le pouvoir. (général)",
+   "généraux",
+   [
+    "généraux",
+    "générals"
+   ],
+   "La plupart des noms en <b>-al</b> font <b>-aux</b> au pluriel, sauf <i>bal, carnaval, chacal, festival, récital, régal</i>. Les noms en <b>-ail</b> prennent un <b>-s</b>, sauf quelques-uns qui font <b>-aux</b> : <i>bail, corail, émail, soupirail, travail, vantail, vitrail</i>."
   ]
  ],
  "ceint:orthographe-5-bleue": [
@@ -89314,6 +89726,96 @@ Object.assign(window.CARTES_FC, {
     "jetent"
    ],
    "<i>appeler, jeter</i> doublent la consonne devant un <i>e</i> muet ; avec les rectifications de 1990, les autres verbes en <i>-eler, -eter</i> prennent un <b>accent grave</b> (<i>achète</i>)."
+  ],
+  [
+   "Les <b>……</b> de sang sauvent des vies.",
+   "donneurs",
+   [
+    "donneurs",
+    "doneurs"
+   ],
+   "Dans une même famille, la consonne n’est pas toujours doublée : <i>sonner, sonnette</i> mais <i>sonore, sonorisation</i> ; <i>nommer, renommé</i> mais <i>nomination, prénom</i> ; <i>honneur, honnête</i> mais <i>honorer</i>. Il faut apprendre chaque mot."
+  ],
+  [
+   "La <b>……</b> sonne : on ouvre.",
+   "sonnette",
+   [
+    "sonnette",
+    "sonette"
+   ],
+   "Dans une même famille, la consonne n’est pas toujours doublée : <i>sonner, sonnette</i> mais <i>sonore, sonorisation</i> ; <i>nommer, renommé</i> mais <i>nomination, prénom</i> ; <i>honneur, honnête</i> mais <i>honorer</i>. Il faut apprendre chaque mot."
+  ],
+  [
+   "Ce champion a reçu une <b>……</b>.",
+   "nomination",
+   [
+    "nomination",
+    "nommination"
+   ],
+   "Dans une même famille, la consonne n’est pas toujours doublée : <i>sonner, sonnette</i> mais <i>sonore, sonorisation</i> ; <i>nommer, renommé</i> mais <i>nomination, prénom</i> ; <i>honneur, honnête</i> mais <i>honorer</i>. Il faut apprendre chaque mot."
+  ],
+  [
+   "Le <b>……</b> de cette personne est Karim.",
+   "prénom",
+   [
+    "prénom",
+    "prénnom"
+   ],
+   "Dans une même famille, la consonne n’est pas toujours doublée : <i>sonner, sonnette</i> mais <i>sonore, sonorisation</i> ; <i>nommer, renommé</i> mais <i>nomination, prénom</i> ; <i>honneur, honnête</i> mais <i>honorer</i>. Il faut apprendre chaque mot."
+  ],
+  [
+   "Il faut <b>……</b> ce chat : comment l’appelles-tu ?",
+   "nommer",
+   [
+    "nommer",
+    "nomer"
+   ],
+   "Dans une même famille, la consonne n’est pas toujours doublée : <i>sonner, sonnette</i> mais <i>sonore, sonorisation</i> ; <i>nommer, renommé</i> mais <i>nomination, prénom</i> ; <i>honneur, honnête</i> mais <i>honorer</i>. Il faut apprendre chaque mot."
+  ],
+  [
+   "La <b>……</b> du film est réussie.",
+   "sonorisation",
+   [
+    "sonorisation",
+    "sonnorisation"
+   ],
+   "Dans une même famille, la consonne n’est pas toujours doublée : <i>sonner, sonnette</i> mais <i>sonore, sonorisation</i> ; <i>nommer, renommé</i> mais <i>nomination, prénom</i> ; <i>honneur, honnête</i> mais <i>honorer</i>. Il faut apprendre chaque mot."
+  ],
+  [
+   "Cet homme est un <b>……</b> : il sonne les cloches.",
+   "sonneur",
+   [
+    "sonneur",
+    "soneur"
+   ],
+   "Dans une même famille, la consonne n’est pas toujours doublée : <i>sonner, sonnette</i> mais <i>sonore, sonorisation</i> ; <i>nommer, renommé</i> mais <i>nomination, prénom</i> ; <i>honneur, honnête</i> mais <i>honorer</i>. Il faut apprendre chaque mot."
+  ],
+  [
+   "Ce discours est un <b>……</b> rendu aux héros.",
+   "hommage",
+   [
+    "hommage",
+    "homage"
+   ],
+   "Dans une même famille, la consonne n’est pas toujours doublée : <i>sonner, sonnette</i> mais <i>sonore, sonorisation</i> ; <i>nommer, renommé</i> mais <i>nomination, prénom</i> ; <i>honneur, honnête</i> mais <i>honorer</i>. Il faut apprendre chaque mot."
+  ],
+  [
+   "Il a agi en <b>……</b> : il a dit la vérité.",
+   "honnête homme",
+   [
+    "honnête homme",
+    "honête homme"
+   ],
+   "Dans une même famille, la consonne n’est pas toujours doublée : <i>sonner, sonnette</i> mais <i>sonore, sonorisation</i> ; <i>nommer, renommé</i> mais <i>nomination, prénom</i> ; <i>honneur, honnête</i> mais <i>honorer</i>. Il faut apprendre chaque mot."
+  ],
+  [
+   "Un sportif <b>……</b> gagne souvent des trophées.",
+   "renommé",
+   [
+    "renommé",
+    "renomé"
+   ],
+   "Dans une même famille, la consonne n’est pas toujours doublée : <i>sonner, sonnette</i> mais <i>sonore, sonorisation</i> ; <i>nommer, renommé</i> mais <i>nomination, prénom</i> ; <i>honneur, honnête</i> mais <i>honorer</i>. Il faut apprendre chaque mot."
   ]
  ],
  "ceint:orthographe-5-orange": [
@@ -90586,6 +91088,76 @@ Object.assign(window.CARTES_FC, {
     "brillantes"
    ],
    "<i>yeux</i> : masculin pluriel, <b><i>brillants</i></b>."
+  ],
+  [
+   "Quel groupe nominal est bien accordé ?",
+   "des chiens noirs",
+   [
+    "des chiens noirs",
+    "des chiens noir",
+    "des chien noirs"
+   ],
+   "Dans le groupe nominal, le <b>déterminant</b> et l’<b>adjectif</b> s’accordent en genre et en nombre avec le <b>nom</b>. Au féminin : <i>-if → -ive</i>, <i>-eux → -euse</i>, <i>-el → -elle</i>. Au pluriel : <i>-al → -aux</i>, <i>-eau → -eaux</i>."
+  ],
+  [
+   "Quel groupe nominal est bien accordé ?",
+   "une veste neuve",
+   [
+    "une veste neuve",
+    "une veste neuf",
+    "une veste neuves"
+   ],
+   "Dans le groupe nominal, le <b>déterminant</b> et l’<b>adjectif</b> s’accordent en genre et en nombre avec le <b>nom</b>. Au féminin : <i>-if → -ive</i>, <i>-eux → -euse</i>, <i>-el → -elle</i>. Au pluriel : <i>-al → -aux</i>, <i>-eau → -eaux</i>."
+  ],
+  [
+   "Quel groupe nominal est bien accordé ?",
+   "de beaux jouets",
+   [
+    "de beaux jouets",
+    "de beau jouets",
+    "de beaus jouets"
+   ],
+   "Dans le groupe nominal, le <b>déterminant</b> et l’<b>adjectif</b> s’accordent en genre et en nombre avec le <b>nom</b>. Au féminin : <i>-if → -ive</i>, <i>-eux → -euse</i>, <i>-el → -elle</i>. Au pluriel : <i>-al → -aux</i>, <i>-eau → -eaux</i>."
+  ],
+  [
+   "Quel groupe nominal est bien accordé ?",
+   "des chevaux blancs",
+   [
+    "des chevaux blancs",
+    "des chevals blancs",
+    "des chevaux blanc"
+   ],
+   "Dans le groupe nominal, le <b>déterminant</b> et l’<b>adjectif</b> s’accordent en genre et en nombre avec le <b>nom</b>. Au féminin : <i>-if → -ive</i>, <i>-eux → -euse</i>, <i>-el → -elle</i>. Au pluriel : <i>-al → -aux</i>, <i>-eau → -eaux</i>."
+  ],
+  [
+   "Mets au féminin : <i>un ami sportif et joyeux</i>",
+   "une amie sportive et joyeuse",
+   [
+    "une amie sportive et joyeuse",
+    "une amie sportif et joyeux",
+    "une ami sportive et joyeuse"
+   ],
+   "Dans le groupe nominal, le <b>déterminant</b> et l’<b>adjectif</b> s’accordent en genre et en nombre avec le <b>nom</b>. Au féminin : <i>-if → -ive</i>, <i>-eux → -euse</i>, <i>-el → -elle</i>. Au pluriel : <i>-al → -aux</i>, <i>-eau → -eaux</i>."
+  ],
+  [
+   "Mets au pluriel : <i>le vieux château</i>",
+   "les vieux châteaux",
+   [
+    "les vieux châteaux",
+    "les vieuxs châteaux",
+    "les vieux châteaus"
+   ],
+   "Dans le groupe nominal, le <b>déterminant</b> et l’<b>adjectif</b> s’accordent en genre et en nombre avec le <b>nom</b>. Au féminin : <i>-if → -ive</i>, <i>-eux → -euse</i>, <i>-el → -elle</i>. Au pluriel : <i>-al → -aux</i>, <i>-eau → -eaux</i>."
+  ],
+  [
+   "Mets au féminin : <i>un loup gris et cruel</i>",
+   "une louve grise et cruelle",
+   [
+    "une louve grise et cruelle",
+    "une louve grise et cruel",
+    "une loup grise et cruelle"
+   ],
+   "Dans le groupe nominal, le <b>déterminant</b> et l’<b>adjectif</b> s’accordent en genre et en nombre avec le <b>nom</b>. Au féminin : <i>-if → -ive</i>, <i>-eux → -euse</i>, <i>-el → -elle</i>. Au pluriel : <i>-al → -aux</i>, <i>-eau → -eaux</i>."
   ]
  ],
  "ceint:orthographe-6-marron": [
@@ -95851,21 +96423,13 @@ Object.assign(window.CARTES_FC, {
   [
    "Dans quelle phrase <i>aiguille</i> désigne-t-il une partie de l’horloge ?",
    "L’aiguille indique midi.",
-   [
-    "Elle enfile son aiguille.",
-    "L’aiguille indique midi.",
-    "Les aiguilles du pin piquent."
-   ],
+   ["Elle enfile son aiguille.", "L’aiguille indique midi.", "Les aiguilles du pin piquent."],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
    "Dans quelle phrase <i>glace</i> désigne-t-il un dessert ?",
    "Il mange une glace au citron.",
-   [
-    "Il se regarde dans la glace.",
-    "Le lac est couvert de glace.",
-    "Il mange une glace au citron."
-   ],
+   ["Il se regarde dans la glace.", "Le lac est couvert de glace.", "Il mange une glace au citron."],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
@@ -98147,6 +98711,146 @@ Object.assign(window.CARTES_FC, {
     "court"
    ],
    "L’antonyme dépend du <b>sens du mot dans la phrase</b> : <i>doux</i> s’oppose à <i>violent</i> pour un caractère, à <i>amer</i> pour un goût."
+  ],
+  [
+   "Quel mot peut remplacer le mot souligné sans changer le sens ?<br>Le chevalier <u>affronte</u> le dragon.",
+   "combat",
+   [
+    "combat",
+    "fuit",
+    "appelle"
+   ],
+   "Un <b>synonyme</b> a un sens très proche et peut remplacer le mot dans la phrase sans en changer le sens."
+  ],
+  [
+   "Quel mot peut remplacer le mot souligné sans changer le sens ?<br>La princesse est <u>effrayée</u> par l’orage.",
+   "apeurée",
+   [
+    "apeurée",
+    "amusée",
+    "mouillée"
+   ],
+   "Un <b>synonyme</b> a un sens très proche et peut remplacer le mot dans la phrase sans en changer le sens."
+  ],
+  [
+   "Quel mot peut remplacer le mot souligné sans changer le sens ?<br>Le roi <u>ordonne</u> le silence.",
+   "exige",
+   [
+    "exige",
+    "refuse",
+    "oublie"
+   ],
+   "Un <b>synonyme</b> a un sens très proche et peut remplacer le mot dans la phrase sans en changer le sens."
+  ],
+  [
+   "Quel mot peut remplacer le mot souligné sans changer le sens ?<br>Ce repas est <u>délicieux</u>.",
+   "savoureux",
+   [
+    "savoureux",
+    "fade",
+    "copieux"
+   ],
+   "Un <b>synonyme</b> a un sens très proche et peut remplacer le mot dans la phrase sans en changer le sens."
+  ],
+  [
+   "Quel mot peut remplacer le mot souligné sans changer le sens ?<br>Le voyageur est <u>épuisé</u>.",
+   "exténué",
+   [
+    "exténué",
+    "énervé",
+    "égaré"
+   ],
+   "Un <b>synonyme</b> a un sens très proche et peut remplacer le mot dans la phrase sans en changer le sens."
+  ],
+  [
+   "Quel mot peut remplacer le mot souligné sans changer le sens ?<br>La forêt est <u>immense</u>.",
+   "gigantesque",
+   [
+    "gigantesque",
+    "sombre",
+    "minuscule"
+   ],
+   "Un <b>synonyme</b> a un sens très proche et peut remplacer le mot dans la phrase sans en changer le sens."
+  ],
+  [
+   "Quel mot peut remplacer le mot souligné sans changer le sens ?<br>Il <u>dissimule</u> le trésor.",
+   "cache",
+   [
+    "cache",
+    "montre",
+    "dépense"
+   ],
+   "Un <b>synonyme</b> a un sens très proche et peut remplacer le mot dans la phrase sans en changer le sens."
+  ],
+  [
+   "Quel mot peut remplacer le mot souligné sans changer le sens ?<br>Le héros <u>parvient</u> au sommet.",
+   "arrive",
+   [
+    "arrive",
+    "renonce",
+    "tombe"
+   ],
+   "Un <b>synonyme</b> a un sens très proche et peut remplacer le mot dans la phrase sans en changer le sens."
+  ],
+  [
+   "Quel est l’antonyme de <i>fragile</i> ?",
+   "solide",
+   [
+    "solide",
+    "cassant",
+    "délicat"
+   ],
+   "Un <b>antonyme</b> a un sens contraire. Attention à ne pas confondre avec un synonyme (<i>courageux / brave</i>)."
+  ],
+  [
+   "Quel est l’antonyme de <i>courageux</i> ?",
+   "lâche",
+   [
+    "lâche",
+    "fort",
+    "brave"
+   ],
+   "Un <b>antonyme</b> a un sens contraire. Attention à ne pas confondre avec un synonyme (<i>courageux / brave</i>)."
+  ],
+  [
+   "Quel est l’antonyme de <i>rapide</i> ?",
+   "lent",
+   [
+    "lent",
+    "vif",
+    "pressé"
+   ],
+   "Un <b>antonyme</b> a un sens contraire. Attention à ne pas confondre avec un synonyme (<i>courageux / brave</i>)."
+  ],
+  [
+   "Quel est l’antonyme de <i>joyeux</i> ?",
+   "triste",
+   [
+    "triste",
+    "gai",
+    "content"
+   ],
+   "Un <b>antonyme</b> a un sens contraire. Attention à ne pas confondre avec un synonyme (<i>courageux / brave</i>)."
+  ],
+  [
+   "Quel est l’antonyme de <i>bavard</i> ?",
+   "silencieux",
+   [
+    "silencieux",
+    "causant",
+    "curieux"
+   ],
+   "Un <b>antonyme</b> a un sens contraire. Attention à ne pas confondre avec un synonyme (<i>courageux / brave</i>)."
+  ],
+  [
+   "Quel est l’antonyme de <i>accepter</i> ?",
+   "refuser",
+   [
+    "refuser",
+    "recevoir",
+    "admettre"
+   ],
+   "Un <b>antonyme</b> a un sens contraire. Attention à ne pas confondre avec un synonyme (<i>courageux / brave</i>)."
   ]
  ],
  "ceint:vocabulaire-6-verte": [
