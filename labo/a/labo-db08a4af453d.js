@@ -70780,6 +70780,158 @@ Object.assign(window.CARTES_FC, {
    "Cherche un <b>COD</b> suivi d’un mot qui le <b>caractérise</b> grâce au verbe."
   ]
  ],
+ "ceint:grammaire-4-blanche": [
+  [
+   "<i>Le soleil brille.</i> Cette phrase est…",
+   "simple",
+   [
+    "simple",
+    "complexe"
+   ],
+   "Phrase <b>simple</b> : un seul verbe conjugué ; phrase <b>complexe</b> : plusieurs verbes conjugués, donc plusieurs propositions. Un infinitif ne compte pas."
+  ],
+  [
+   "<i>Le soleil brille et les oiseaux chantent.</i> Cette phrase est…",
+   "complexe",
+   [
+    "simple",
+    "complexe"
+   ],
+   "Phrase <b>simple</b> : un seul verbe conjugué ; phrase <b>complexe</b> : plusieurs verbes conjugués, donc plusieurs propositions. Un infinitif ne compte pas."
+  ],
+  [
+   "<i>Quand il pleut, je reste à la maison.</i> Cette phrase est…",
+   "complexe",
+   [
+    "simple",
+    "complexe"
+   ],
+   "Phrase <b>simple</b> : un seul verbe conjugué ; phrase <b>complexe</b> : plusieurs verbes conjugués, donc plusieurs propositions. Un infinitif ne compte pas."
+  ],
+  [
+   "<i>Ce matin, mon petit frère a mangé trois croissants.</i> Cette phrase est…",
+   "simple",
+   [
+    "simple",
+    "complexe"
+   ],
+   "Phrase <b>simple</b> : un seul verbe conjugué ; phrase <b>complexe</b> : plusieurs verbes conjugués, donc plusieurs propositions. Un infinitif ne compte pas."
+  ],
+  [
+   "<i>Je pense que tu as raison.</i> Cette phrase est…",
+   "complexe",
+   [
+    "simple",
+    "complexe"
+   ],
+   "Phrase <b>simple</b> : un seul verbe conjugué ; phrase <b>complexe</b> : plusieurs verbes conjugués, donc plusieurs propositions. Un infinitif ne compte pas."
+  ],
+  [
+   "<i>Nous partirons demain matin avec nos amis.</i> Cette phrase est…",
+   "simple",
+   [
+    "simple",
+    "complexe"
+   ],
+   "Phrase <b>simple</b> : un seul verbe conjugué ; phrase <b>complexe</b> : plusieurs verbes conjugués, donc plusieurs propositions. Un infinitif ne compte pas."
+  ],
+  [
+   "<i>Il court, il saute, il rit.</i> Cette phrase est…",
+   "complexe",
+   [
+    "simple",
+    "complexe"
+   ],
+   "Phrase <b>simple</b> : un seul verbe conjugué ; phrase <b>complexe</b> : plusieurs verbes conjugués, donc plusieurs propositions. Un infinitif ne compte pas."
+  ],
+  [
+   "<i>La maison de mes grands-parents est très grande.</i> Cette phrase est…",
+   "simple",
+   [
+    "simple",
+    "complexe"
+   ],
+   "Phrase <b>simple</b> : un seul verbe conjugué ; phrase <b>complexe</b> : plusieurs verbes conjugués, donc plusieurs propositions. Un infinitif ne compte pas."
+  ],
+  [
+   "<i>Le livre que je lis est passionnant.</i> Cette phrase est…",
+   "complexe",
+   [
+    "simple",
+    "complexe"
+   ],
+   "Phrase <b>simple</b> : un seul verbe conjugué ; phrase <b>complexe</b> : plusieurs verbes conjugués, donc plusieurs propositions. Un infinitif ne compte pas."
+  ],
+  [
+   "<i>Aimer lire est une chance.</i> Cette phrase est…",
+   "simple",
+   [
+    "simple",
+    "complexe"
+   ],
+   "Phrase <b>simple</b> : un seul verbe conjugué ; phrase <b>complexe</b> : plusieurs verbes conjugués, donc plusieurs propositions. Un infinitif ne compte pas."
+  ],
+  [
+   "Combien de propositions dans <i>Je sais qu’il viendra quand il pourra.</i> ?",
+   "3",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   "Il y a autant de <b>propositions</b> que de verbes conjugués. Elles peuvent être juxtaposées (ponctuation), coordonnées (<i>mais, ou, et, or, ni, car</i>) ou subordonnées (mot subordonnant)."
+  ],
+  [
+   "Combien de propositions dans <i>Il veut partir.</i> ?",
+   "1",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   "Il y a autant de <b>propositions</b> que de verbes conjugués. Elles peuvent être juxtaposées (ponctuation), coordonnées (<i>mais, ou, et, or, ni, car</i>) ou subordonnées (mot subordonnant)."
+  ],
+  [
+   "Dans <i>Il pleut, je reste.</i>, les propositions sont…",
+   "juxtaposées",
+   [
+    "juxtaposées",
+    "coordonnées",
+    "subordonnées"
+   ],
+   "Il y a autant de <b>propositions</b> que de verbes conjugués. Elles peuvent être juxtaposées (ponctuation), coordonnées (<i>mais, ou, et, or, ni, car</i>) ou subordonnées (mot subordonnant)."
+  ],
+  [
+   "Dans <i>Il pleut mais je sors.</i>, les propositions sont…",
+   "coordonnées",
+   [
+    "juxtaposées",
+    "coordonnées",
+    "subordonnées"
+   ],
+   "Il y a autant de <b>propositions</b> que de verbes conjugués. Elles peuvent être juxtaposées (ponctuation), coordonnées (<i>mais, ou, et, or, ni, car</i>) ou subordonnées (mot subordonnant)."
+  ],
+  [
+   "Dans <i>Je sors bien qu’il pleuve.</i>, <i>bien qu’il pleuve</i> est…",
+   "une proposition subordonnée",
+   [
+    "une proposition subordonnée",
+    "une proposition juxtaposée",
+    "une proposition coordonnée"
+   ],
+   "Il y a autant de <b>propositions</b> que de verbes conjugués. Elles peuvent être juxtaposées (ponctuation), coordonnées (<i>mais, ou, et, or, ni, car</i>) ou subordonnées (mot subordonnant)."
+  ],
+  [
+   "Dans <i>Je sors bien qu’il pleuve.</i>, la proposition principale est…",
+   "Je sors",
+   [
+    "Je sors",
+    "bien qu’il pleuve",
+    "il pleuve"
+   ],
+   "Il y a autant de <b>propositions</b> que de verbes conjugués. Elles peuvent être juxtaposées (ponctuation), coordonnées (<i>mais, ou, et, or, ni, car</i>) ou subordonnées (mot subordonnant)."
+  ]
+ ],
  "ceint:grammaire-4-bleue": [
   [
    "Transforme au discours indirect : <i>Il dit : « Je suis fatigué. »</i>",
@@ -73480,6 +73632,208 @@ Object.assign(window.CARTES_FC, {
     "leurs"
    ],
    "<i>aider, voir, écouter, inviter quelqu’un</i> → COD (<i>le, la, l’, les</i>) ; <i>parler, obéir, ressembler, sourire <b>à</b> quelqu’un</i> → COI (<i>lui, leur</i>). <i>leur</i> pronom ne prend jamais de <i>-s</i>."
+  ]
+ ],
+ "ceint:grammaire-5-orange": [
+  [
+   "Dans <i>Chaque matin, je cours au parc.</i>, le complément circonstanciel <i>Chaque matin</i> exprime…",
+   "le temps",
+   [
+    "la cause",
+    "le lieu",
+    "le temps"
+   ],
+   "Les compléments circonstanciels donnent les <b>circonstances</b> : quand ? où ? pourquoi ? comment ? avec quoi ? dans quel but ? On peut souvent les <b>déplacer</b> ou les <b>supprimer</b>."
+  ],
+  [
+   "Dans <i>Il a réussi grâce à ton aide.</i>, le complément circonstanciel <i>grâce à ton aide</i> exprime…",
+   "la cause",
+   [
+    "la cause",
+    "la manière",
+    "le moyen"
+   ],
+   "Les compléments circonstanciels donnent les <b>circonstances</b> : quand ? où ? pourquoi ? comment ? avec quoi ? dans quel but ? On peut souvent les <b>déplacer</b> ou les <b>supprimer</b>."
+  ],
+  [
+   "Dans <i>Elle écrit avec un stylo plume.</i>, le complément circonstanciel <i>avec un stylo plume</i> exprime…",
+   "le moyen",
+   [
+    "le but",
+    "le moyen",
+    "le temps"
+   ],
+   "Les compléments circonstanciels donnent les <b>circonstances</b> : quand ? où ? pourquoi ? comment ? avec quoi ? dans quel but ? On peut souvent les <b>déplacer</b> ou les <b>supprimer</b>."
+  ],
+  [
+   "Dans <i>Nous dinons dans le jardin.</i>, le complément circonstanciel <i>dans le jardin</i> exprime…",
+   "le lieu",
+   [
+    "la cause",
+    "le lieu",
+    "la manière"
+   ],
+   "Les compléments circonstanciels donnent les <b>circonstances</b> : quand ? où ? pourquoi ? comment ? avec quoi ? dans quel but ? On peut souvent les <b>déplacer</b> ou les <b>supprimer</b>."
+  ],
+  [
+   "Dans <i>Il parle avec douceur.</i>, le complément circonstanciel <i>avec douceur</i> exprime…",
+   "la manière",
+   [
+    "le but",
+    "la manière",
+    "le moyen"
+   ],
+   "Les compléments circonstanciels donnent les <b>circonstances</b> : quand ? où ? pourquoi ? comment ? avec quoi ? dans quel but ? On peut souvent les <b>déplacer</b> ou les <b>supprimer</b>."
+  ],
+  [
+   "Dans <i>Pendant les vacances, nous lisons.</i>, le complément circonstanciel <i>Pendant les vacances</i> exprime…",
+   "le temps",
+   [
+    "la cause",
+    "le lieu",
+    "le temps"
+   ],
+   "Les compléments circonstanciels donnent les <b>circonstances</b> : quand ? où ? pourquoi ? comment ? avec quoi ? dans quel but ? On peut souvent les <b>déplacer</b> ou les <b>supprimer</b>."
+  ],
+  [
+   "Dans <i>Il tremble de froid.</i>, le complément circonstanciel <i>de froid</i> exprime…",
+   "la cause",
+   [
+    "la cause",
+    "la manière",
+    "le moyen"
+   ],
+   "Les compléments circonstanciels donnent les <b>circonstances</b> : quand ? où ? pourquoi ? comment ? avec quoi ? dans quel but ? On peut souvent les <b>déplacer</b> ou les <b>supprimer</b>."
+  ],
+  [
+   "Dans <i>Elle coupe le pain avec un couteau.</i>, le complément circonstanciel <i>avec un couteau</i> exprime…",
+   "le moyen",
+   [
+    "le but",
+    "le moyen",
+    "le temps"
+   ],
+   "Les compléments circonstanciels donnent les <b>circonstances</b> : quand ? où ? pourquoi ? comment ? avec quoi ? dans quel but ? On peut souvent les <b>déplacer</b> ou les <b>supprimer</b>."
+  ],
+  [
+   "Dans <i>Les enfants jouent sous le préau.</i>, le complément circonstanciel <i>sous le préau</i> exprime…",
+   "le lieu",
+   [
+    "la cause",
+    "le lieu",
+    "la manière"
+   ],
+   "Les compléments circonstanciels donnent les <b>circonstances</b> : quand ? où ? pourquoi ? comment ? avec quoi ? dans quel but ? On peut souvent les <b>déplacer</b> ou les <b>supprimer</b>."
+  ],
+  [
+   "Dans <i>Il marche à pas lents.</i>, le complément circonstanciel <i>à pas lents</i> exprime…",
+   "la manière",
+   [
+    "le but",
+    "la manière",
+    "le moyen"
+   ],
+   "Les compléments circonstanciels donnent les <b>circonstances</b> : quand ? où ? pourquoi ? comment ? avec quoi ? dans quel but ? On peut souvent les <b>déplacer</b> ou les <b>supprimer</b>."
+  ],
+  [
+   "Dans <i>À cause de la pluie, le match est annulé.</i>, le complément circonstanciel <i>À cause de la pluie</i> exprime…",
+   "la cause",
+   [
+    "la cause",
+    "la manière",
+    "le moyen"
+   ],
+   "Les compléments circonstanciels donnent les <b>circonstances</b> : quand ? où ? pourquoi ? comment ? avec quoi ? dans quel but ? On peut souvent les <b>déplacer</b> ou les <b>supprimer</b>."
+  ],
+  [
+   "Dans <i>Elle travaille pour réussir.</i>, le complément circonstanciel <i>pour réussir</i> exprime…",
+   "le but",
+   [
+    "le but",
+    "le lieu",
+    "le temps"
+   ],
+   "Les compléments circonstanciels donnent les <b>circonstances</b> : quand ? où ? pourquoi ? comment ? avec quoi ? dans quel but ? On peut souvent les <b>déplacer</b> ou les <b>supprimer</b>."
+  ],
+  [
+   "Dans <i>Le soir, Lina lit un livre.</i>, quel groupe peut être déplacé ou supprimé ?",
+   "Le soir",
+   [
+    "Le soir",
+    "Lina",
+    "un livre"
+   ],
+   "Le complément <b>circonstanciel</b> se déplace et se supprime ; après <i>aller</i>, le lieu est un complément <b>essentiel</b> (on ne peut pas le supprimer)."
+  ],
+  [
+   "Dans <i>Nous mangeons une pizza au restaurant.</i>, quel groupe peut être déplacé ou supprimé ?",
+   "au restaurant",
+   [
+    "Nous",
+    "une pizza",
+    "au restaurant"
+   ],
+   "Le complément <b>circonstanciel</b> se déplace et se supprime ; après <i>aller</i>, le lieu est un complément <b>essentiel</b> (on ne peut pas le supprimer)."
+  ],
+  [
+   "Dans <i>Il va à Paris.</i>, <i>à Paris</i> est…",
+   "un complément essentiel de lieu",
+   [
+    "un complément essentiel de lieu",
+    "un complément circonstanciel supprimable",
+    "un COD"
+   ],
+   "Le complément <b>circonstanciel</b> se déplace et se supprime ; après <i>aller</i>, le lieu est un complément <b>essentiel</b> (on ne peut pas le supprimer)."
+  ],
+  [
+   "Quelle phrase contient un complément circonstanciel de manière ?",
+   "Elle danse avec grâce.",
+   [
+    "Elle danse avec grâce.",
+    "Elle danse avec Tom.",
+    "Elle danse le soir."
+   ],
+   "Le complément <b>circonstanciel</b> se déplace et se supprime ; après <i>aller</i>, le lieu est un complément <b>essentiel</b> (on ne peut pas le supprimer)."
+  ],
+  [
+   "Ajoute un complément de temps : <i>Nous partons … .</i>",
+   "demain",
+   [
+    "demain",
+    "à la mer",
+    "en voiture"
+   ],
+   "Chaque complément circonstanciel répond à une question : <b>quand, où, comment, pourquoi</b>."
+  ],
+  [
+   "Ajoute un complément de lieu : <i>Le chat dort … .</i>",
+   "sur le canapé",
+   [
+    "sur le canapé",
+    "toute la journée",
+    "paisiblement"
+   ],
+   "Chaque complément circonstanciel répond à une question : <b>quand, où, comment, pourquoi</b>."
+  ],
+  [
+   "Ajoute un complément de manière : <i>Il parle … .</i>",
+   "calmement",
+   [
+    "calmement",
+    "ce matin",
+    "dans la cour"
+   ],
+   "Chaque complément circonstanciel répond à une question : <b>quand, où, comment, pourquoi</b>."
+  ],
+  [
+   "Ajoute un complément de cause : <i>Il est resté chez lui … .</i>",
+   "à cause de la grippe",
+   [
+    "à cause de la grippe",
+    "toute la semaine",
+    "dans sa chambre"
+   ],
+   "Chaque complément circonstanciel répond à une question : <b>quand, où, comment, pourquoi</b>."
   ]
  ],
  "ceint:grammaire-5-verte": [
@@ -89967,21 +90321,13 @@ Object.assign(window.CARTES_FC, {
   [
    "Dans quelle phrase <i>aiguille</i> désigne-t-il une partie de l’horloge ?",
    "L’aiguille indique midi.",
-   [
-    "Elle enfile son aiguille.",
-    "L’aiguille indique midi.",
-    "Les aiguilles du pin piquent."
-   ],
+   ["Elle enfile son aiguille.", "L’aiguille indique midi.", "Les aiguilles du pin piquent."],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
    "Dans quelle phrase <i>glace</i> désigne-t-il un dessert ?",
    "Il mange une glace au citron.",
-   [
-    "Il se regarde dans la glace.",
-    "Le lac est couvert de glace.",
-    "Il mange une glace au citron."
-   ],
+   ["Il se regarde dans la glace.", "Le lac est couvert de glace.", "Il mange une glace au citron."],
    "Le <b>contexte</b> (les mots autour) indique le sens du mot polysémique."
   ],
   [
@@ -90789,6 +91135,208 @@ Object.assign(window.CARTES_FC, {
    "<i>faire irruption</i> = entrer brutalement."
   ]
  ],
+ "ceint:vocabulaire-6-blanche": [
+  [
+   "Quel est le préfixe de <i>impoli</i> ?",
+   "im-",
+   [
+    "im-",
+    "-li",
+    "po-"
+   ],
+   "Le <b>préfixe</b> se place <b>avant</b> le radical et change le sens du mot."
+  ],
+  [
+   "Quel est le préfixe de <i>relire</i> ?",
+   "re-",
+   [
+    "re-",
+    "-ire",
+    "li-"
+   ],
+   "Le <b>préfixe</b> se place <b>avant</b> le radical et change le sens du mot."
+  ],
+  [
+   "Quel est le préfixe de <i>défaire</i> ?",
+   "dé-",
+   [
+    "dé-",
+    "-aire",
+    "fai-"
+   ],
+   "Le <b>préfixe</b> se place <b>avant</b> le radical et change le sens du mot."
+  ],
+  [
+   "Quel est le préfixe de <i>préhistoire</i> ?",
+   "pré-",
+   [
+    "pré-",
+    "-oire",
+    "his-"
+   ],
+   "Le <b>préfixe</b> se place <b>avant</b> le radical et change le sens du mot."
+  ],
+  [
+   "Quel est le préfixe de <i>malheureux</i> ?",
+   "mal-",
+   [
+    "mal-",
+    "-eux",
+    "heur-"
+   ],
+   "Le <b>préfixe</b> se place <b>avant</b> le radical et change le sens du mot."
+  ],
+  [
+   "Quel est le préfixe de <i>incroyable</i> ?",
+   "in-",
+   [
+    "in-",
+    "-able",
+    "croy-"
+   ],
+   "Le <b>préfixe</b> se place <b>avant</b> le radical et change le sens du mot."
+  ],
+  [
+   "Quel est le suffixe de <i>gentiment</i> ?",
+   "-ment",
+   [
+    "-ment",
+    "gen-",
+    "-ti"
+   ],
+   "Le <b>suffixe</b> se place <b>après</b> le radical et change souvent la classe du mot."
+  ],
+  [
+   "Quel est le suffixe de <i>boulangerie</i> ?",
+   "-erie",
+   [
+    "-erie",
+    "boul-",
+    "-ang"
+   ],
+   "Le <b>suffixe</b> se place <b>après</b> le radical et change souvent la classe du mot."
+  ],
+  [
+   "Quel est le suffixe de <i>chanteur</i> ?",
+   "-eur",
+   [
+    "-eur",
+    "chan-",
+    "-te"
+   ],
+   "Le <b>suffixe</b> se place <b>après</b> le radical et change souvent la classe du mot."
+  ],
+  [
+   "Quel est le suffixe de <i>lavable</i> ?",
+   "-able",
+   [
+    "-able",
+    "la-",
+    "-va"
+   ],
+   "Le <b>suffixe</b> se place <b>après</b> le radical et change souvent la classe du mot."
+  ],
+  [
+   "Quel est le suffixe de <i>maisonnette</i> ?",
+   "-ette",
+   [
+    "-ette",
+    "mai-",
+    "-son"
+   ],
+   "Le <b>suffixe</b> se place <b>après</b> le radical et change souvent la classe du mot."
+  ],
+  [
+   "Quel est le suffixe de <i>dentiste</i> ?",
+   "-iste",
+   [
+    "-iste",
+    "den-",
+    "-ti"
+   ],
+   "Le <b>suffixe</b> se place <b>après</b> le radical et change souvent la classe du mot."
+  ],
+  [
+   "Le préfixe <i>re-</i> dans <i>refaire</i> signifie…",
+   "de nouveau",
+   [
+    "de nouveau",
+    "pas",
+    "avant"
+   ],
+   "Les préfixes et suffixes ont un <b>sens</b> : les connaitre aide à comprendre les mots nouveaux."
+  ],
+  [
+   "Le préfixe <i>in-</i> dans <i>inutile</i> signifie…",
+   "pas, le contraire",
+   [
+    "pas, le contraire",
+    "dans",
+    "de nouveau"
+   ],
+   "Les préfixes et suffixes ont un <b>sens</b> : les connaitre aide à comprendre les mots nouveaux."
+  ],
+  [
+   "Le suffixe <i>-ette</i> dans <i>fillette</i> signifie…",
+   "petit",
+   [
+    "petit",
+    "métier",
+    "qui peut être"
+   ],
+   "Les préfixes et suffixes ont un <b>sens</b> : les connaitre aide à comprendre les mots nouveaux."
+  ],
+  [
+   "Le suffixe <i>-able</i> dans <i>mangeable</i> signifie…",
+   "qui peut être",
+   [
+    "qui peut être",
+    "petit",
+    "métier"
+   ],
+   "Les préfixes et suffixes ont un <b>sens</b> : les connaitre aide à comprendre les mots nouveaux."
+  ],
+  [
+   "Le préfixe <i>pré-</i> dans <i>prévoir</i> signifie…",
+   "avant",
+   [
+    "avant",
+    "après",
+    "contre"
+   ],
+   "Les préfixes et suffixes ont un <b>sens</b> : les connaitre aide à comprendre les mots nouveaux."
+  ],
+  [
+   "Le suffixe <i>-ier</i> dans <i>pompier</i> indique…",
+   "un métier",
+   [
+    "un métier",
+    "un lieu",
+    "une qualité"
+   ],
+   "Les préfixes et suffixes ont un <b>sens</b> : les connaitre aide à comprendre les mots nouveaux."
+  ],
+  [
+   "Quel mot a un préfixe qui signifie « le contraire » ?",
+   "déplaire",
+   [
+    "déplaire",
+    "décider",
+    "dessiner"
+   ],
+   "Les préfixes et suffixes ont un <b>sens</b> : les connaitre aide à comprendre les mots nouveaux."
+  ],
+  [
+   "Quel mot n’a pas de préfixe ?",
+   "renard",
+   [
+    "renard",
+    "refaire",
+    "relire"
+   ],
+   "Les préfixes et suffixes ont un <b>sens</b> : les connaitre aide à comprendre les mots nouveaux."
+  ]
+ ],
  "ceint:vocabulaire-6-bleue": [
   [
    "Quel est le mot générique pour <i>marteau, scie, tournevis</i> ?",
@@ -91177,6 +91725,168 @@ Object.assign(window.CARTES_FC, {
     "blé"
    ],
    "On forme des mots de la même famille avec des <b>suffixes</b> : <i>-eur</i> (nom), <i>-ir</i> (verbe)."
+  ]
+ ],
+ "ceint:vocabulaire-6-marron": [
+  [
+   "<i>bouffer</i> appartient au niveau de langue…",
+   "familier",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Niveau <b>familier</b> : entre amis ; <b>courant</b> : neutre, partout ; <b>soutenu</b> : écrit soigné, situation officielle."
+  ],
+  [
+   "<i>manger</i> appartient au niveau de langue…",
+   "courant",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Niveau <b>familier</b> : entre amis ; <b>courant</b> : neutre, partout ; <b>soutenu</b> : écrit soigné, situation officielle."
+  ],
+  [
+   "<i>se restaurer</i> appartient au niveau de langue…",
+   "soutenu",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Niveau <b>familier</b> : entre amis ; <b>courant</b> : neutre, partout ; <b>soutenu</b> : écrit soigné, situation officielle."
+  ],
+  [
+   "<i>un flic</i> appartient au niveau de langue…",
+   "familier",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Niveau <b>familier</b> : entre amis ; <b>courant</b> : neutre, partout ; <b>soutenu</b> : écrit soigné, situation officielle."
+  ],
+  [
+   "<i>un policier</i> appartient au niveau de langue…",
+   "courant",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Niveau <b>familier</b> : entre amis ; <b>courant</b> : neutre, partout ; <b>soutenu</b> : écrit soigné, situation officielle."
+  ],
+  [
+   "<i>une demeure</i> appartient au niveau de langue…",
+   "soutenu",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Niveau <b>familier</b> : entre amis ; <b>courant</b> : neutre, partout ; <b>soutenu</b> : écrit soigné, situation officielle."
+  ],
+  [
+   "<i>un bouquin</i> appartient au niveau de langue…",
+   "familier",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Niveau <b>familier</b> : entre amis ; <b>courant</b> : neutre, partout ; <b>soutenu</b> : écrit soigné, situation officielle."
+  ],
+  [
+   "<i>un mets</i> appartient au niveau de langue…",
+   "soutenu",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Niveau <b>familier</b> : entre amis ; <b>courant</b> : neutre, partout ; <b>soutenu</b> : écrit soigné, situation officielle."
+  ],
+  [
+   "<i>se marrer</i> appartient au niveau de langue…",
+   "familier",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Niveau <b>familier</b> : entre amis ; <b>courant</b> : neutre, partout ; <b>soutenu</b> : écrit soigné, situation officielle."
+  ],
+  [
+   "<i>rire</i> appartient au niveau de langue…",
+   "courant",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Niveau <b>familier</b> : entre amis ; <b>courant</b> : neutre, partout ; <b>soutenu</b> : écrit soigné, situation officielle."
+  ],
+  [
+   "<i>un gamin</i> appartient au niveau de langue…",
+   "familier",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Niveau <b>familier</b> : entre amis ; <b>courant</b> : neutre, partout ; <b>soutenu</b> : écrit soigné, situation officielle."
+  ],
+  [
+   "<i>un enfant</i> appartient au niveau de langue…",
+   "courant",
+   [
+    "familier",
+    "courant",
+    "soutenu"
+   ],
+   "Niveau <b>familier</b> : entre amis ; <b>courant</b> : neutre, partout ; <b>soutenu</b> : écrit soigné, situation officielle."
+  ],
+  [
+   "Pour écrire au principal, on choisit plutôt…",
+   "Je vous prie de bien vouloir m’excuser.",
+   [
+    "Je vous prie de bien vouloir m’excuser.",
+    "Désolé, j’ai zappé.",
+    "Pardon, j’ai oublié."
+   ],
+   "On adapte le <b>niveau de langue</b> à la situation et à la personne à qui l’on parle."
+  ],
+  [
+   "Quelle phrase est au niveau familier ?",
+   "T’as vu ce film ?",
+   [
+    "T’as vu ce film ?",
+    "As-tu vu ce film ?",
+    "Tu as vu ce film ?"
+   ],
+   "On adapte le <b>niveau de langue</b> à la situation et à la personne à qui l’on parle."
+  ],
+  [
+   "Quelle phrase est au niveau soutenu ?",
+   "Je ne sais point.",
+   [
+    "Je ne sais point.",
+    "J’sais pas.",
+    "Je ne sais pas."
+   ],
+   "On adapte le <b>niveau de langue</b> à la situation et à la personne à qui l’on parle."
+  ],
+  [
+   "Équivalent courant de <i>c’est chouette</i> :",
+   "c’est bien",
+   [
+    "c’est bien",
+    "c’est trop bien",
+    "c’est le pied"
+   ],
+   "On adapte le <b>niveau de langue</b> à la situation et à la personne à qui l’on parle."
   ]
  ],
  "ceint:vocabulaire-6-orange": [
