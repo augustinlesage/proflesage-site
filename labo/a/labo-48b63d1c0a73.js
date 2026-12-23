@@ -29341,11 +29341,11 @@ window.SORTIE_VAR = {
    {
     "n": "H11",
     "q": "Quel mot est bien écrit ?",
-    "r": "rythme",
+    "r": "cycle",
     "o": [
-     "ritme",
-     "rythme",
-     "rythm"
+     "sicle",
+     "cycle",
+     "cicle"
     ],
     "x": "Mot d’origine grecque : il garde <b>la trace de son origine</b> dans l’orthographe."
    },
@@ -29969,12 +29969,12 @@ window.SORTIE_VAR = {
   [
    {
     "n": "G15",
-    "q": "<i>Les lettres qu’il a ___ sont touchantes.</i>",
-    "r": "écrites",
+    "q": "<i>Les chansons qu’il a ___ sont touchantes.</i>",
+    "r": "composées",
     "o": [
-     "écrit",
-     "écrite",
-     "écrites"
+     "composé",
+     "composée",
+     "composées"
     ],
     "x": "Le COD <i>que</i> est placé <b>avant</b> <i>avoir</i> : accord avec l’antécédent."
    },
@@ -31017,11 +31017,11 @@ window.SORTIE_VAR = {
    {
     "n": "V21",
     "q": "Quelle phrase est à la voix passive ?",
-    "r": "Le voleur a été arrêté par la police.",
+    "r": "Le cambrioleur a été surpris par un voisin.",
     "o": [
-     "La police a arrêté le voleur.",
-     "Le voleur a été arrêté par la police.",
-     "Le voleur est allé en prison."
+     "Un voisin a surpris le cambrioleur.",
+     "Le cambrioleur a été surpris par un voisin.",
+     "Le cambrioleur est parti par la fenêtre."
     ],
     "x": "Le sujet <b>subit</b> l’action ; <i>être</i> + participe passé, souvent un complément d’agent."
    },
@@ -32075,7 +32075,7 @@ window.SORTIE_VAR = {
    },
    {
     "n": "P13",
-    "q": "<i>Au cas où il pleuvrait, prends un parapluie.</i> La subordonnée exprime…",
+    "q": "<i>Au cas où tu aurais froid, prends un pull.</i> La subordonnée exprime…",
     "r": "la condition",
     "o": [
      "la concession",
@@ -32327,7 +32327,7 @@ window.SORTIE_VAR = {
   [
    {
     "n": "G10",
-    "q": "<i>C’est moi qui ___ raison.</i>",
+    "q": "<i>C’est moi qui ___ commencé.</i>",
     "r": "ai",
     "o": [
      "a",
@@ -32398,11 +32398,11 @@ window.SORTIE_VAR = {
    {
     "n": "H11",
     "q": "Quel mot est bien écrit ?",
-    "r": "hypothèse",
+    "r": "sympathique",
     "o": [
-     "hipothèse",
-     "hypothèse",
-     "hypotèse"
+     "sympatique",
+     "sympathique",
+     "simpathique"
     ],
     "x": "Mot d’origine grecque : <b><i>h, th, ph, y</i></b> à retenir."
    },
@@ -32432,7 +32432,7 @@ window.SORTIE_VAR = {
   [
    {
     "n": "L04",
-    "q": "Le mot <i>algèbre</i> vient…",
+    "q": "Le mot <i>sirop</i> vient…",
     "r": "de l’arabe",
     "o": [
      "de l’anglais",
@@ -33027,7 +33027,7 @@ window.SORTIE_VAR = {
   [
    {
     "n": "V13",
-    "q": "<i>Il fallait qu’elle partît.</i> <i>partît</i> est…",
+    "q": "<i>Il voulait qu’elle sortît.</i> <i>sortît</i> est…",
     "r": "au subjonctif imparfait",
     "o": [
      "au passé simple",
@@ -33826,12 +33826,12 @@ window.SORTIE_VAR = {
   [
    {
     "n": "L11",
-    "q": "<i>Avoir un poil dans la main</i>, c’est…",
-    "r": "être paresseux",
+    "q": "<i>Avoir les dents longues</i>, c’est…",
+    "r": "être très ambitieux",
     "o": [
-     "être paresseux",
-     "être poilu",
-     "être adroit"
+     "être très ambitieux",
+     "avoir mal aux dents",
+     "être gourmand"
     ],
     "x": "Expression figée : sens <b>figuré</b>."
    },
@@ -34171,6 +34171,2975 @@ window.SORTIE_VAR = {
      "les leurs"
     ],
     "x": "Le pronom possessif prend le <b>genre et le nombre</b> du nom remplacé."
+   }
+  ]
+ ],
+ "nfle": [
+  [
+   {
+    "n": "P03",
+    "q": "Pour donner un ordre, on écrit :",
+    "r": "Ouvre ton livre !",
+    "o": [
+     "Ouvre ton livre !",
+     "Tu ouvres ton livre ?",
+     "Tu ouvres ton livre."
+    ],
+    "x": "Pour un ordre : <b>impératif</b>, sans sujet, et souvent un point d’exclamation."
+   },
+   {
+    "n": "P03",
+    "q": "Pour donner un ordre, on écrit :",
+    "r": "Mange ta soupe !",
+    "o": [
+     "Mange ta soupe !",
+     "Tu manges ta soupe ?",
+     "Tu manges ta soupe."
+    ],
+    "x": "Pour un ordre : <b>impératif</b>, sans sujet, et souvent un point d’exclamation."
+   },
+   {
+    "n": "P03",
+    "q": "Pour donner un ordre, on écrit :",
+    "r": "Viens ici !",
+    "o": [
+     "Viens ici !",
+     "Tu viens ici ?",
+     "Tu viens ici."
+    ],
+    "x": "Pour un ordre : <b>impératif</b>, sans sujet, et souvent un point d’exclamation."
+   }
+  ],
+  [
+   {
+    "n": "P04",
+    "q": "<i>Elle a un chat.</i> À la forme négative :",
+    "r": "Elle n’a pas de chat.",
+    "o": [
+     "Elle n’a pas de chat.",
+     "Elle n’a pas un chat.",
+     "Elle a pas chat."
+    ],
+    "x": "Après <b><i>ne… pas</i></b>, <i>un, une, des, du</i> deviennent <b><i>de</i></b>."
+   },
+   {
+    "n": "P04",
+    "q": "<i>Nous avons des livres.</i> À la forme négative :",
+    "r": "Nous n’avons pas de livres.",
+    "o": [
+     "Nous n’avons pas de livres.",
+     "Nous n’avons pas des livres.",
+     "Nous avons pas livres."
+    ],
+    "x": "Après <b><i>ne… pas</i></b>, <i>un, une, des, du</i> deviennent <b><i>de</i></b>."
+   },
+   {
+    "n": "P04",
+    "q": "<i>Tu manges du pain.</i> À la forme négative :",
+    "r": "Tu ne manges pas de pain.",
+    "o": [
+     "Tu ne manges pas de pain.",
+     "Tu ne manges pas du pain.",
+     "Tu manges pas pain."
+    ],
+    "x": "Après <b><i>ne… pas</i></b>, <i>un, une, des, du</i> deviennent <b><i>de</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "V02",
+    "q": "<i>Nous ___ une voiture.</i>",
+    "r": "avons",
+    "o": [
+     "avons",
+     "avez",
+     "ont"
+    ],
+    "x": "<i>avoir</i> : <b>j’ai, tu as, il a, nous avons, vous avez, ils ont</b>."
+   },
+   {
+    "n": "V02",
+    "q": "<i>Ils ___ deux chiens.</i>",
+    "r": "ont",
+    "o": [
+     "avons",
+     "avez",
+     "ont"
+    ],
+    "x": "<i>avoir</i> : <b>j’ai, tu as, il a, nous avons, vous avez, ils ont</b>."
+   },
+   {
+    "n": "V02",
+    "q": "<i>Tu ___ un stylo ?</i>",
+    "r": "as",
+    "o": [
+     "as",
+     "a",
+     "ai"
+    ],
+    "x": "<i>avoir</i> : <b>j’ai, tu as, il a, nous avons, vous avez, ils ont</b>."
+   }
+  ],
+  [
+   {
+    "n": "G03",
+    "q": "<i>Je mange ___ riz.</i>",
+    "r": "du",
+    "o": [
+     "du",
+     "de l’",
+     "des"
+    ],
+    "x": "Quantité qu’on ne compte pas : <b><i>du</i></b> (masculin), <b><i>de l’</i></b> devant une voyelle ou un <i>h</i> muet."
+   },
+   {
+    "n": "G03",
+    "q": "<i>Elle boit ___ lait.</i>",
+    "r": "du",
+    "o": [
+     "du",
+     "de l’",
+     "des"
+    ],
+    "x": "Quantité qu’on ne compte pas : <b><i>du</i></b> (masculin), <b><i>de l’</i></b> devant une voyelle ou un <i>h</i> muet."
+   },
+   {
+    "n": "G03",
+    "q": "<i>Nous achetons ___ huile.</i>",
+    "r": "de l’",
+    "o": [
+     "du",
+     "de l’",
+     "des"
+    ],
+    "x": "Quantité qu’on ne compte pas : <b><i>du</i></b> (masculin), <b><i>de l’</i></b> devant une voyelle ou un <i>h</i> muet."
+   }
+  ],
+  [
+   {
+    "n": "G10",
+    "q": "<i>une ___ maison (grand)</i>",
+    "r": "grande",
+    "o": [
+     "grand",
+     "grande",
+     "grands"
+    ],
+    "x": "L’adjectif s’accorde avec le nom : <b>féminin <i>-e</i></b>, <b>pluriel <i>-s</i></b>."
+   },
+   {
+    "n": "G10",
+    "q": "<i>des ___ chats (petit)</i>",
+    "r": "petits",
+    "o": [
+     "petit",
+     "petite",
+     "petits"
+    ],
+    "x": "L’adjectif s’accorde avec le nom : <b>féminin <i>-e</i></b>, <b>pluriel <i>-s</i></b>."
+   },
+   {
+    "n": "G10",
+    "q": "<i>une robe ___ (noir)</i>",
+    "r": "noire",
+    "o": [
+     "noir",
+     "noire",
+     "noirs"
+    ],
+    "x": "L’adjectif s’accorde avec le nom : <b>féminin <i>-e</i></b>, <b>pluriel <i>-s</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "V06",
+    "q": "Hier, elle ___ allée au marché.",
+    "r": "est",
+    "o": [
+     "a",
+     "est",
+     "sont"
+    ],
+    "x": "<i>aller, arriver, venir, partir…</i> : passé composé avec <b><i>être</i></b>."
+   },
+   {
+    "n": "V06",
+    "q": "Hier, nous ___ arrivés en retard.",
+    "r": "sommes",
+    "o": [
+     "avons",
+     "sommes",
+     "sont"
+    ],
+    "x": "<i>aller, arriver, venir, partir…</i> : passé composé avec <b><i>être</i></b>."
+   },
+   {
+    "n": "V06",
+    "q": "Hier, ils ___ venus chez moi.",
+    "r": "sont",
+    "o": [
+     "ont",
+     "sont",
+     "est"
+    ],
+    "x": "<i>aller, arriver, venir, partir…</i> : passé composé avec <b><i>être</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "V03",
+    "q": "Quand j’étais petit, je ___ du vélo.",
+    "r": "faisais",
+    "o": [
+     "fais",
+     "faisais",
+     "ferai"
+    ],
+    "x": "Une habitude dans le passé : <b>imparfait</b> (<i>-ais, -ait, -ions…</i>)."
+   },
+   {
+    "n": "V03",
+    "q": "Avant, elle ___ à Paris.",
+    "r": "habitait",
+    "o": [
+     "habite",
+     "habitait",
+     "habitera"
+    ],
+    "x": "Une habitude dans le passé : <b>imparfait</b> (<i>-ais, -ait, -ions…</i>)."
+   },
+   {
+    "n": "V03",
+    "q": "Quand nous étions petits, nous ___ beaucoup.",
+    "r": "jouions",
+    "o": [
+     "jouons",
+     "jouions",
+     "jouerons"
+    ],
+    "x": "Une habitude dans le passé : <b>imparfait</b> (<i>-ais, -ait, -ions…</i>)."
+   }
+  ],
+  [
+   {
+    "n": "G07",
+    "q": "<i>Je téléphone à mon père.</i> → <i>Je ___ téléphone.</i>",
+    "r": "lui",
+    "o": [
+     "le",
+     "lui",
+     "leur"
+    ],
+    "x": "<i>à</i> + une personne : <b><i>lui</i></b> (un) ou <b><i>leur</i></b> (plusieurs) ; sans <i>à</i> : <i>le, la, les</i>."
+   },
+   {
+    "n": "G07",
+    "q": "<i>J’écris à mes cousins.</i> → <i>Je ___ écris.</i>",
+    "r": "leur",
+    "o": [
+     "les",
+     "lui",
+     "leur"
+    ],
+    "x": "<i>à</i> + une personne : <b><i>lui</i></b> (un) ou <b><i>leur</i></b> (plusieurs) ; sans <i>à</i> : <i>le, la, les</i>."
+   },
+   {
+    "n": "G07",
+    "q": "<i>Je regarde la télévision.</i> → <i>Je ___ regarde.</i>",
+    "r": "la",
+    "o": [
+     "la",
+     "lui",
+     "leur"
+    ],
+    "x": "<i>à</i> + une personne : <b><i>lui</i></b> (un) ou <b><i>leur</i></b> (plusieurs) ; sans <i>à</i> : <i>le, la, les</i>."
+   }
+  ],
+  [
+   {
+    "n": "H01",
+    "q": "<i>Elles ___ froid.</i>",
+    "r": "ont",
+    "o": [
+     "on",
+     "ont"
+    ],
+    "x": "<b><i>ont</i></b> = verbe <i>avoir</i> (on peut dire <i>avaient</i>) ; <b><i>on</i></b> = pronom sujet (on peut dire <i>il</i>)."
+   },
+   {
+    "n": "H01",
+    "q": "<i>___ part à la plage.</i>",
+    "r": "On",
+    "o": [
+     "On",
+     "Ont"
+    ],
+    "x": "<b><i>ont</i></b> = verbe <i>avoir</i> (on peut dire <i>avaient</i>) ; <b><i>on</i></b> = pronom sujet (on peut dire <i>il</i>)."
+   },
+   {
+    "n": "H01",
+    "q": "<i>Mes voisins ___ un jardin.</i>",
+    "r": "ont",
+    "o": [
+     "on",
+     "ont"
+    ],
+    "x": "<b><i>ont</i></b> = verbe <i>avoir</i> (on peut dire <i>avaient</i>) ; <b><i>on</i></b> = pronom sujet (on peut dire <i>il</i>)."
+   }
+  ],
+  [
+   {
+    "n": "L08",
+    "q": "Le mot le plus général :",
+    "r": "vêtement",
+    "o": [
+     "pantalon",
+     "vêtement",
+     "chemise"
+    ],
+    "x": "<b><i>vêtement</i></b> regroupe les autres mots."
+   },
+   {
+    "n": "L08",
+    "q": "Le mot le plus général :",
+    "r": "couleur",
+    "o": [
+     "rouge",
+     "couleur",
+     "vert"
+    ],
+    "x": "<b><i>couleur</i></b> regroupe les autres mots."
+   },
+   {
+    "n": "L08",
+    "q": "Le mot le plus général :",
+    "r": "meuble",
+    "o": [
+     "chaise",
+     "meuble",
+     "table"
+    ],
+    "x": "<b><i>meuble</i></b> regroupe les autres mots."
+   }
+  ],
+  [
+   {
+    "n": "P16",
+    "q": "Dans <i>Je reste à la maison quand il pleut.</i>, la subordonnée est :",
+    "r": "quand il pleut",
+    "o": [
+     "Je reste à la maison",
+     "quand il pleut"
+    ],
+    "x": "La subordonnée commence par un <b>mot subordonnant</b> (<i>quand</i>)."
+   },
+   {
+    "n": "P16",
+    "q": "Dans <i>Il sourit quand il voit sa mère.</i>, la subordonnée est :",
+    "r": "quand il voit sa mère",
+    "o": [
+     "Il sourit",
+     "quand il voit sa mère"
+    ],
+    "x": "La subordonnée commence par un <b>mot subordonnant</b> (<i>quand</i>)."
+   },
+   {
+    "n": "P16",
+    "q": "Dans <i>Nous jouons quand le soleil brille.</i>, la subordonnée est :",
+    "r": "quand le soleil brille",
+    "o": [
+     "Nous jouons",
+     "quand le soleil brille"
+    ],
+    "x": "La subordonnée commence par un <b>mot subordonnant</b> (<i>quand</i>)."
+   }
+  ],
+  [
+   {
+    "n": "V11",
+    "q": "<i>Il faut que vous ___ prudents.</i>",
+    "r": "soyez",
+    "o": [
+     "êtes",
+     "soyez",
+     "serez"
+    ],
+    "x": "Après <b><i>il faut que</i></b> : subjonctif."
+   },
+   {
+    "n": "V11",
+    "q": "<i>Il faut qu’elle ___ ses devoirs.</i>",
+    "r": "fasse",
+    "o": [
+     "fait",
+     "fasse",
+     "fera"
+    ],
+    "x": "Après <b><i>il faut que</i></b> : subjonctif."
+   },
+   {
+    "n": "V11",
+    "q": "<i>Il faut que tu ___ ton lit.</i>",
+    "r": "fasses",
+    "o": [
+     "fais",
+     "fasses",
+     "feras"
+    ],
+    "x": "Après <b><i>il faut que</i></b> : subjonctif."
+   }
+  ],
+  [
+   {
+    "n": "P26",
+    "q": "Quelle phrase est bien ponctuée ?",
+    "r": "« Merci ! » dit Lina.",
+    "o": [
+     "« Merci ! » dit Lina.",
+     "Merci ! dit Lina.",
+     "« Merci ! dit Lina. »"
+    ],
+    "x": "Les paroles sont <b>entre guillemets</b> ; le verbe de parole reste dehors."
+   },
+   {
+    "n": "P26",
+    "q": "Quelle phrase est bien ponctuée ?",
+    "r": "« Au revoir ! » crie Tom.",
+    "o": [
+     "« Au revoir ! » crie Tom.",
+     "Au revoir ! crie Tom.",
+     "« Au revoir ! crie Tom. »"
+    ],
+    "x": "Les paroles sont <b>entre guillemets</b> ; le verbe de parole reste dehors."
+   },
+   {
+    "n": "P26",
+    "q": "Quelle phrase est bien ponctuée ?",
+    "r": "« J’arrive ! » répond Inès.",
+    "o": [
+     "« J’arrive ! » répond Inès.",
+     "J’arrive ! répond Inès.",
+     "« J’arrive ! répond Inès. »"
+    ],
+    "x": "Les paroles sont <b>entre guillemets</b> ; le verbe de parole reste dehors."
+   }
+  ],
+  [
+   {
+    "n": "L12",
+    "q": "<i>Ouais !</i> est :",
+    "r": "familier",
+    "o": [
+     "familier",
+     "soutenu"
+    ],
+    "x": "Le niveau de langue dépend de la <b>situation</b> : entre amis (familier) ou dans une lettre officielle (soutenu)."
+   },
+   {
+    "n": "L12",
+    "q": "<i>Je vous prie de m’excuser.</i> est :",
+    "r": "soutenu",
+    "o": [
+     "familier",
+     "soutenu"
+    ],
+    "x": "Le niveau de langue dépend de la <b>situation</b> : entre amis (familier) ou dans une lettre officielle (soutenu)."
+   },
+   {
+    "n": "L12",
+    "q": "<i>C’est cool !</i> est :",
+    "r": "familier",
+    "o": [
+     "familier",
+     "soutenu"
+    ],
+    "x": "Le niveau de langue dépend de la <b>situation</b> : entre amis (familier) ou dans une lettre officielle (soutenu)."
+   }
+  ],
+  [
+   {
+    "n": "L07",
+    "q": "<i>Le clavier de l’ordinateur</i> : <i>clavier</i> désigne…",
+    "r": "un objet",
+    "o": [
+     "un objet",
+     "un animal"
+    ],
+    "x": "Un mot peut avoir <b>plusieurs sens</b> : le contexte aide à choisir."
+   },
+   {
+    "n": "L07",
+    "q": "<i>Une pomme de terre</i> : c’est…",
+    "r": "un légume",
+    "o": [
+     "un fruit",
+     "un légume"
+    ],
+    "x": "Un mot peut avoir <b>plusieurs sens</b> : le contexte aide à choisir."
+   },
+   {
+    "n": "L07",
+    "q": "<i>Le pied de la table</i> : <i>pied</i> désigne…",
+    "r": "une partie de la table",
+    "o": [
+     "une partie du corps",
+     "une partie de la table"
+    ],
+    "x": "Un mot peut avoir <b>plusieurs sens</b> : le contexte aide à choisir."
+   }
+  ],
+  [
+   {
+    "n": "P03",
+    "q": "Pour poser une question, on écrit :",
+    "r": "Est-ce que tu viens ?",
+    "o": [
+     "Est-ce que tu viens ?",
+     "Tu viens.",
+     "Viens !"
+    ],
+    "x": "Une question : <b><i>est-ce que</i></b> ou un mot interrogatif, et un <b>point d’interrogation</b>."
+   },
+   {
+    "n": "P03",
+    "q": "Pour poser une question, on écrit :",
+    "r": "Où habites-tu ?",
+    "o": [
+     "Où habites-tu ?",
+     "Tu habites ici.",
+     "Habite ici !"
+    ],
+    "x": "Une question : <b><i>est-ce que</i></b> ou un mot interrogatif, et un <b>point d’interrogation</b>."
+   },
+   {
+    "n": "P03",
+    "q": "Pour poser une question, on écrit :",
+    "r": "Est-ce qu’il pleut ?",
+    "o": [
+     "Est-ce qu’il pleut ?",
+     "Il pleut.",
+     "Pleuvoir !"
+    ],
+    "x": "Une question : <b><i>est-ce que</i></b> ou un mot interrogatif, et un <b>point d’interrogation</b>."
+   }
+  ],
+  [
+   {
+    "n": "P01",
+    "q": "Dans <i>Le chat miaule.</i>, le verbe est :",
+    "r": "miaule",
+    "o": [
+     "Le",
+     "chat",
+     "miaule"
+    ],
+    "x": "On peut dire <b><i>ne… pas</i></b> autour du verbe."
+   },
+   {
+    "n": "P01",
+    "q": "Dans <i>La fille lit.</i>, le verbe est :",
+    "r": "lit",
+    "o": [
+     "La",
+     "fille",
+     "lit"
+    ],
+    "x": "On peut dire <b><i>ne… pas</i></b> autour du verbe."
+   },
+   {
+    "n": "P01",
+    "q": "Dans <i>Le train arrive.</i>, le verbe est :",
+    "r": "arrive",
+    "o": [
+     "Le",
+     "train",
+     "arrive"
+    ],
+    "x": "On peut dire <b><i>ne… pas</i></b> autour du verbe."
+   }
+  ],
+  [
+   {
+    "n": "P01",
+    "q": "Dans <i>Mes sœurs dansent bien.</i>, le verbe est :",
+    "r": "dansent",
+    "o": [
+     "Mes sœurs",
+     "dansent",
+     "bien"
+    ],
+    "x": "On encadre le verbe par <b><i>ne… pas</i></b>."
+   },
+   {
+    "n": "P01",
+    "q": "Dans <i>Les oiseaux chantent le matin.</i>, le verbe est :",
+    "r": "chantent",
+    "o": [
+     "Les oiseaux",
+     "chantent",
+     "le matin"
+    ],
+    "x": "On encadre le verbe par <b><i>ne… pas</i></b>."
+   },
+   {
+    "n": "P01",
+    "q": "Dans <i>Nos voisins partent demain.</i>, le verbe est :",
+    "r": "partent",
+    "o": [
+     "Nos voisins",
+     "partent",
+     "demain"
+    ],
+    "x": "On encadre le verbe par <b><i>ne… pas</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "P04",
+    "q": "Quelle phrase est à la forme négative ?",
+    "r": "Il ne mange rien.",
+    "o": [
+     "Il mange tout.",
+     "Il ne mange rien.",
+     "Il mange beaucoup."
+    ],
+    "x": "Forme négative : <b><i>ne… pas, ne… rien, ne… personne</i></b>."
+   },
+   {
+    "n": "P04",
+    "q": "Quelle phrase est à la forme négative ?",
+    "r": "Nous ne sortons pas.",
+    "o": [
+     "Nous sortons souvent.",
+     "Nous ne sortons pas.",
+     "Nous sortons ce soir."
+    ],
+    "x": "Forme négative : <b><i>ne… pas, ne… rien, ne… personne</i></b>."
+   },
+   {
+    "n": "P04",
+    "q": "Quelle phrase est à la forme négative ?",
+    "r": "Je ne vois personne.",
+    "o": [
+     "Je vois tout le monde.",
+     "Je ne vois personne.",
+     "Je vois mes amis."
+    ],
+    "x": "Forme négative : <b><i>ne… pas, ne… rien, ne… personne</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "V02",
+    "q": "Vous ___ au cinéma. (<i>aller</i>)",
+    "r": "allez",
+    "o": [
+     "allons",
+     "allez",
+     "vont"
+    ],
+    "x": "<i>aller</i> : <b>je vais, tu vas, il va, nous allons, vous allez, ils vont</b>."
+   },
+   {
+    "n": "V02",
+    "q": "Elles ___ au marché. (<i>aller</i>)",
+    "r": "vont",
+    "o": [
+     "allons",
+     "allez",
+     "vont"
+    ],
+    "x": "<i>aller</i> : <b>je vais, tu vas, il va, nous allons, vous allez, ils vont</b>."
+   },
+   {
+    "n": "V02",
+    "q": "Je ___ à la piscine. (<i>aller</i>)",
+    "r": "vais",
+    "o": [
+     "vais",
+     "va",
+     "vont"
+    ],
+    "x": "<i>aller</i> : <b>je vais, tu vas, il va, nous allons, vous allez, ils vont</b>."
+   }
+  ],
+  [
+   {
+    "n": "V01",
+    "q": "Nous ___ la radio. (<i>écouter</i>)",
+    "r": "écoutons",
+    "o": [
+     "écoute",
+     "écoutons",
+     "écoutez"
+    ],
+    "x": "La terminaison change avec la <b>personne</b> : <i>nous -ons</i>, <i>il/elle -e</i>, <i>ils -ent</i>."
+   },
+   {
+    "n": "V01",
+    "q": "Elle ___ une pomme. (<i>manger</i>)",
+    "r": "mange",
+    "o": [
+     "mange",
+     "manges",
+     "mangent"
+    ],
+    "x": "La terminaison change avec la <b>personne</b> : <i>nous -ons</i>, <i>il/elle -e</i>, <i>ils -ent</i>."
+   },
+   {
+    "n": "V01",
+    "q": "Ils ___ le bus. (<i>attendre</i>)",
+    "r": "attendent",
+    "o": [
+     "attend",
+     "attends",
+     "attendent"
+    ],
+    "x": "La terminaison change avec la <b>personne</b> : <i>nous -ons</i>, <i>il/elle -e</i>, <i>ils -ent</i>."
+   }
+  ],
+  [
+   {
+    "n": "V01",
+    "q": "Tu ___ vite. (<i>marcher</i>)",
+    "r": "marches",
+    "o": [
+     "marches",
+     "marchez",
+     "marcher"
+    ],
+    "x": "Présent des verbes en <i>-er</i> : <b>tu -es, nous -ons, vous -ez</b>."
+   },
+   {
+    "n": "V01",
+    "q": "Nous ___ du sport. (<i>jouer</i>)",
+    "r": "jouons",
+    "o": [
+     "jouons",
+     "jouez",
+     "jouer"
+    ],
+    "x": "Présent des verbes en <i>-er</i> : <b>tu -es, nous -ons, vous -ez</b>."
+   },
+   {
+    "n": "V01",
+    "q": "Vous ___ beaucoup. (<i>parler</i>)",
+    "r": "parlez",
+    "o": [
+     "parlez",
+     "parlons",
+     "parler"
+    ],
+    "x": "Présent des verbes en <i>-er</i> : <b>tu -es, nous -ons, vous -ez</b>."
+   }
+  ],
+  [
+   {
+    "n": "G01",
+    "q": "Quel mot est un nom ?",
+    "r": "le cahier",
+    "o": [
+     "le cahier",
+     "écrire",
+     "petit"
+    ],
+    "x": "Un nom peut avoir un <b>déterminant</b> devant lui (<i>le, la, une</i>)."
+   },
+   {
+    "n": "G01",
+    "q": "Quel mot est un nom ?",
+    "r": "une fleur",
+    "o": [
+     "une fleur",
+     "sentir",
+     "jolie"
+    ],
+    "x": "Un nom peut avoir un <b>déterminant</b> devant lui (<i>le, la, une</i>)."
+   },
+   {
+    "n": "G01",
+    "q": "Quel mot est un nom ?",
+    "r": "la maison",
+    "o": [
+     "la maison",
+     "habiter",
+     "grande"
+    ],
+    "x": "Un nom peut avoir un <b>déterminant</b> devant lui (<i>le, la, une</i>)."
+   }
+  ],
+  [
+   {
+    "n": "G01",
+    "q": "Dans <i>La porte ferme mal.</i>, <i>ferme</i> est :",
+    "r": "un verbe",
+    "o": [
+     "un nom",
+     "un verbe"
+    ],
+    "x": "Un nom a un <b>déterminant</b> ; un verbe change avec le temps (<i>fermait, marchait</i>)."
+   },
+   {
+    "n": "G01",
+    "q": "Dans <i>Ma tante a une ferme.</i>, <i>ferme</i> est :",
+    "r": "un nom",
+    "o": [
+     "un nom",
+     "un verbe"
+    ],
+    "x": "Un nom a un <b>déterminant</b> ; un verbe change avec le temps (<i>fermait, marchait</i>)."
+   },
+   {
+    "n": "G01",
+    "q": "Dans <i>Il marche vite.</i>, <i>marche</i> est :",
+    "r": "un verbe",
+    "o": [
+     "un nom",
+     "un verbe"
+    ],
+    "x": "Un nom a un <b>déterminant</b> ; un verbe change avec le temps (<i>fermait, marchait</i>)."
+   }
+  ],
+  [
+   {
+    "n": "G02",
+    "q": "___ porte",
+    "r": "une",
+    "o": [
+     "un",
+     "une"
+    ],
+    "x": "<i>porte</i> est un nom <b>féminin</b> : <i>une porte</i>."
+   },
+   {
+    "n": "G02",
+    "q": "___ vélo",
+    "r": "un",
+    "o": [
+     "un",
+     "une"
+    ],
+    "x": "<i>vélo</i> est un nom <b>masculin</b> : <i>un vélo</i>."
+   },
+   {
+    "n": "G02",
+    "q": "___ fenêtre",
+    "r": "une",
+    "o": [
+     "un",
+     "une"
+    ],
+    "x": "<i>fenêtre</i> est un nom <b>féminin</b> : <i>une fenêtre</i>."
+   }
+  ],
+  [
+   {
+    "n": "G02",
+    "q": "Il aime ___ football.",
+    "r": "le",
+    "o": [
+     "le",
+     "du",
+     "un"
+    ],
+    "x": "Après <i>aimer, adorer, détester</i>, on parle de la chose <b>en général</b> : <i>le, la</i>."
+   },
+   {
+    "n": "G02",
+    "q": "Nous adorons ___ glace.",
+    "r": "la",
+    "o": [
+     "la",
+     "de la",
+     "une"
+    ],
+    "x": "Après <i>aimer, adorer, détester</i>, on parle de la chose <b>en général</b> : <i>le, la</i>."
+   },
+   {
+    "n": "G02",
+    "q": "Tu détestes ___ poisson ?",
+    "r": "le",
+    "o": [
+     "le",
+     "du",
+     "un"
+    ],
+    "x": "Après <i>aimer, adorer, détester</i>, on parle de la chose <b>en général</b> : <i>le, la</i>."
+   }
+  ],
+  [
+   {
+    "n": "G03",
+    "q": "Je mange ___ pâtes.",
+    "r": "des",
+    "o": [
+     "du",
+     "des",
+     "de la"
+    ],
+    "x": "<b><i>du</i></b> (masculin), <b><i>de la</i></b> (féminin), <b><i>des</i></b> (pluriel)."
+   },
+   {
+    "n": "G03",
+    "q": "Elle prend ___ confiture.",
+    "r": "de la",
+    "o": [
+     "du",
+     "des",
+     "de la"
+    ],
+    "x": "<b><i>du</i></b> (masculin), <b><i>de la</i></b> (féminin), <b><i>des</i></b> (pluriel)."
+   },
+   {
+    "n": "G03",
+    "q": "Nous buvons ___ jus d’orange.",
+    "r": "du",
+    "o": [
+     "du",
+     "des",
+     "de la"
+    ],
+    "x": "<b><i>du</i></b> (masculin), <b><i>de la</i></b> (féminin), <b><i>des</i></b> (pluriel)."
+   }
+  ],
+  [
+   {
+    "n": "G10",
+    "q": "des filles ___ (content)",
+    "r": "contentes",
+    "o": [
+     "content",
+     "contente",
+     "contentes"
+    ],
+    "x": "L’adjectif prend le <b>genre et le nombre</b> du nom."
+   },
+   {
+    "n": "G10",
+    "q": "une voiture ___ (rapide)",
+    "r": "rapide",
+    "o": [
+     "rapide",
+     "rapides"
+    ],
+    "x": "L’adjectif prend le <b>genre et le nombre</b> du nom."
+   },
+   {
+    "n": "G10",
+    "q": "des livres ___ (vert)",
+    "r": "verts",
+    "o": [
+     "vert",
+     "verte",
+     "verts"
+    ],
+    "x": "L’adjectif prend le <b>genre et le nombre</b> du nom."
+   }
+  ],
+  [
+   {
+    "n": "G12",
+    "q": "Les filles ___ au ballon.",
+    "r": "jouent",
+    "o": [
+     "joue",
+     "jouent"
+    ],
+    "x": "Sujet au pluriel : verbe en <b><i>-ent</i></b>."
+   },
+   {
+    "n": "G12",
+    "q": "Les chats ___ beaucoup.",
+    "r": "dorment",
+    "o": [
+     "dort",
+     "dorment"
+    ],
+    "x": "Sujet au pluriel : verbe en <b><i>-ent</i></b>."
+   },
+   {
+    "n": "G12",
+    "q": "Mes parents ___ tard.",
+    "r": "travaillent",
+    "o": [
+     "travaille",
+     "travaillent"
+    ],
+    "x": "Sujet au pluriel : verbe en <b><i>-ent</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "G12",
+    "q": "Ma sœur et moi ___ fatigués.",
+    "r": "sommes",
+    "o": [
+     "sommes",
+     "sont",
+     "est"
+    ],
+    "x": "<i>… et moi</i> = <b><i>nous</i></b> ; <i>… et toi</i> = <b><i>vous</i></b>."
+   },
+   {
+    "n": "G12",
+    "q": "Lina et moi ___ voisines.",
+    "r": "sommes",
+    "o": [
+     "sommes",
+     "sont",
+     "est"
+    ],
+    "x": "<i>… et moi</i> = <b><i>nous</i></b> ; <i>… et toi</i> = <b><i>vous</i></b>."
+   },
+   {
+    "n": "G12",
+    "q": "Paul et toi ___ en retard.",
+    "r": "êtes",
+    "o": [
+     "êtes",
+     "sont",
+     "est"
+    ],
+    "x": "<i>… et moi</i> = <b><i>nous</i></b> ; <i>… et toi</i> = <b><i>vous</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "L15",
+    "q": "Dans <i>Je n’aime pas ça.</i>, pourquoi écrit-on <i>n’</i> ?",
+    "r": "parce que <i>aime</i> commence par une voyelle",
+    "o": [
+     "parce que <i>aime</i> commence par une voyelle",
+     "parce que la phrase est courte"
+    ],
+    "x": "Devant une <b>voyelle</b>, <i>ne</i> devient <b><i>n’</i></b>."
+   },
+   {
+    "n": "L15",
+    "q": "Dans <i>Elle n’est pas là.</i>, pourquoi écrit-on <i>n’</i> ?",
+    "r": "parce que <i>est</i> commence par une voyelle",
+    "o": [
+     "parce que <i>est</i> commence par une voyelle",
+     "parce que la phrase est courte"
+    ],
+    "x": "Devant une <b>voyelle</b>, <i>ne</i> devient <b><i>n’</i></b>."
+   },
+   {
+    "n": "L15",
+    "q": "Dans <i>Tu n’as rien.</i>, pourquoi écrit-on <i>n’</i> ?",
+    "r": "parce que <i>as</i> commence par une voyelle",
+    "o": [
+     "parce que <i>as</i> commence par une voyelle",
+     "parce que la phrase est courte"
+    ],
+    "x": "Devant une <b>voyelle</b>, <i>ne</i> devient <b><i>n’</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "L15",
+    "q": "Dans <i>vous avez</i>, on entend…",
+    "r": "[vuzave]",
+    "o": [
+     "[vuave]",
+     "[vuzave]"
+    ],
+    "x": "Devant une voyelle, on fait la <b>liaison</b> avec le son [z]."
+   },
+   {
+    "n": "L15",
+    "q": "Dans <i>les enfants</i>, on entend…",
+    "r": "[lezɑ̃fɑ̃]",
+    "o": [
+     "[leɑ̃fɑ̃]",
+     "[lezɑ̃fɑ̃]"
+    ],
+    "x": "Devant une voyelle, on fait la <b>liaison</b> avec le son [z]."
+   },
+   {
+    "n": "L15",
+    "q": "Dans <i>ils ont</i>, on entend…",
+    "r": "[ilzɔ̃]",
+    "o": [
+     "[ilɔ̃]",
+     "[ilzɔ̃]"
+    ],
+    "x": "Devant une voyelle, on fait la <b>liaison</b> avec le son [z]."
+   }
+  ],
+  [
+   {
+    "n": "V06",
+    "q": "Hier, nous ___ au parc.",
+    "r": "avons joué",
+    "o": [
+     "avons joué",
+     "sommes joué",
+     "jouons"
+    ],
+    "x": "La plupart des verbes : passé composé avec <b><i>avoir</i></b>."
+   },
+   {
+    "n": "V06",
+    "q": "Hier, elle ___ une lettre.",
+    "r": "a écrit",
+    "o": [
+     "a écrit",
+     "est écrit",
+     "écrit"
+    ],
+    "x": "La plupart des verbes : passé composé avec <b><i>avoir</i></b>."
+   },
+   {
+    "n": "V06",
+    "q": "Hier, tu ___ ton repas.",
+    "r": "as fini",
+    "o": [
+     "as fini",
+     "es fini",
+     "finis"
+    ],
+    "x": "La plupart des verbes : passé composé avec <b><i>avoir</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "G14",
+    "q": "Mes tantes sont ___ hier.",
+    "r": "venues",
+    "o": [
+     "venu",
+     "venue",
+     "venues"
+    ],
+    "x": "Avec <i>être</i>, le participe passé s’accorde avec le <b>sujet</b>."
+   },
+   {
+    "n": "G14",
+    "q": "Ma mère est ___ tard.",
+    "r": "rentrée",
+    "o": [
+     "rentré",
+     "rentrée",
+     "rentrées"
+    ],
+    "x": "Avec <i>être</i>, le participe passé s’accorde avec le <b>sujet</b>."
+   },
+   {
+    "n": "G14",
+    "q": "Les garçons sont ___ au stade.",
+    "r": "allés",
+    "o": [
+     "allé",
+     "allée",
+     "allés"
+    ],
+    "x": "Avec <i>être</i>, le participe passé s’accorde avec le <b>sujet</b>."
+   }
+  ],
+  [
+   {
+    "n": "G14",
+    "q": "Hier, Lina est ___ à midi.",
+    "r": "arrivée",
+    "o": [
+     "arrivé",
+     "arrivée",
+     "arriver"
+    ],
+    "x": "Avec <i>être</i>, accord avec le sujet ; ce n’est pas l’<b>infinitif</b>."
+   },
+   {
+    "n": "G14",
+    "q": "Hier, Karim est ___ au marché.",
+    "r": "allé",
+    "o": [
+     "allé",
+     "allée",
+     "aller"
+    ],
+    "x": "Avec <i>être</i>, accord avec le sujet ; ce n’est pas l’<b>infinitif</b>."
+   },
+   {
+    "n": "G14",
+    "q": "Hier, Nora est ___ tôt.",
+    "r": "sortie",
+    "o": [
+     "sorti",
+     "sortie",
+     "sortir"
+    ],
+    "x": "Avec <i>être</i>, accord avec le sujet ; ce n’est pas l’<b>infinitif</b>."
+   }
+  ],
+  [
+   {
+    "n": "V03",
+    "q": "Avant, je ___ au Sénégal.",
+    "r": "vivais",
+    "o": [
+     "vis",
+     "vivais",
+     "vivrai"
+    ],
+    "x": "<i>Avant</i> + habitude : <b>imparfait</b>."
+   },
+   {
+    "n": "V03",
+    "q": "Avant, vous ___ loin.",
+    "r": "habitiez",
+    "o": [
+     "habitez",
+     "habitiez",
+     "habiterez"
+    ],
+    "x": "<i>Avant</i> + habitude : <b>imparfait</b>."
+   },
+   {
+    "n": "V03",
+    "q": "Avant, ils ___ le bus.",
+    "r": "prenaient",
+    "o": [
+     "prennent",
+     "prenaient",
+     "prendront"
+    ],
+    "x": "<i>Avant</i> + habitude : <b>imparfait</b>."
+   }
+  ],
+  [
+   {
+    "n": "V04",
+    "q": "Ce soir, nous ___ regarder un film.",
+    "r": "allons",
+    "o": [
+     "allons",
+     "sommes",
+     "avons"
+    ],
+    "x": "Futur proche : <b><i>aller</i> + infinitif</b>."
+   },
+   {
+    "n": "V04",
+    "q": "Demain, tu ___ voir ta tante.",
+    "r": "vas",
+    "o": [
+     "vas",
+     "es",
+     "as"
+    ],
+    "x": "Futur proche : <b><i>aller</i> + infinitif</b>."
+   },
+   {
+    "n": "V04",
+    "q": "Bientôt, ils ___ partir.",
+    "r": "vont",
+    "o": [
+     "vont",
+     "sont",
+     "ont"
+    ],
+    "x": "Futur proche : <b><i>aller</i> + infinitif</b>."
+   }
+  ],
+  [
+   {
+    "n": "V04",
+    "q": "Demain, tu ___ à la mer. (<i>aller</i>, futur simple)",
+    "r": "iras",
+    "o": [
+     "vas",
+     "iras",
+     "allais"
+    ],
+    "x": "Futur de <i>aller</i> : <b>j’irai, tu iras, ils iront</b>."
+   },
+   {
+    "n": "V04",
+    "q": "Demain, ils ___ à Lyon. (<i>aller</i>, futur simple)",
+    "r": "iront",
+    "o": [
+     "vont",
+     "iront",
+     "allaient"
+    ],
+    "x": "Futur de <i>aller</i> : <b>j’irai, tu iras, ils iront</b>."
+   },
+   {
+    "n": "V04",
+    "q": "Demain, nous ___ chez le médecin. (<i>aller</i>, futur simple)",
+    "r": "irons",
+    "o": [
+     "allons",
+     "irons",
+     "allions"
+    ],
+    "x": "Futur de <i>aller</i> : <b>j’irai, tu iras, ils iront</b>."
+   }
+  ],
+  [
+   {
+    "n": "V08",
+    "q": "La maitresse dit : « ___ ta trousse, s’il te plait ! »",
+    "r": "Range",
+    "o": [
+     "Range",
+     "Ranges",
+     "Tu ranges"
+    ],
+    "x": "Impératif à la 2ᵉ personne du singulier : <b>pas de sujet</b> ; les verbes en <i>-er</i> n’ont <b>pas de <i>-s</i></b>."
+   },
+   {
+    "n": "V08",
+    "q": "Le père dit : « ___ ton manteau ! »",
+    "r": "Ferme",
+    "o": [
+     "Fermes",
+     "Ferme",
+     "Tu fermes"
+    ],
+    "x": "Impératif à la 2ᵉ personne du singulier : <b>pas de sujet</b> ; les verbes en <i>-er</i> n’ont <b>pas de <i>-s</i></b>."
+   },
+   {
+    "n": "V08",
+    "q": "La mère dit : « ___ la lumière ! »",
+    "r": "Éteins",
+    "o": [
+     "Éteins",
+     "Éteint",
+     "Tu éteins"
+    ],
+    "x": "Impératif à la 2ᵉ personne du singulier : <b>pas de sujet</b> ; les verbes en <i>-er</i> n’ont <b>pas de <i>-s</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "V08",
+    "q": "Dans une consigne, <i>Entourez les noms.</i> veut dire :",
+    "r": "Fais un cercle autour des noms.",
+    "o": [
+     "Fais un cercle autour des noms.",
+     "Tire un trait sous les noms.",
+     "Recopie les noms."
+    ],
+    "x": "Il faut connaitre les <b>verbes des consignes</b>."
+   },
+   {
+    "n": "V08",
+    "q": "Dans une consigne, <i>Recopiez la phrase.</i> veut dire :",
+    "r": "Écris la phrase une autre fois.",
+    "o": [
+     "Écris la phrase une autre fois.",
+     "Lis la phrase.",
+     "Souligne la phrase."
+    ],
+    "x": "Il faut connaitre les <b>verbes des consignes</b>."
+   },
+   {
+    "n": "V08",
+    "q": "Dans une consigne, <i>Complétez le tableau.</i> veut dire :",
+    "r": "Écris ce qui manque dans le tableau.",
+    "o": [
+     "Écris ce qui manque dans le tableau.",
+     "Dessine un tableau.",
+     "Lis le tableau."
+    ],
+    "x": "Il faut connaitre les <b>verbes des consignes</b>."
+   }
+  ],
+  [
+   {
+    "n": "G07",
+    "q": "Tu connais ma sœur ? Oui, je ___ connais.",
+    "r": "la",
+    "o": [
+     "la",
+     "lui",
+     "leur"
+    ],
+    "x": "Le pronom remplace un <b>COD</b> (sans <i>à</i>) : <i>le, la, les</i>."
+   },
+   {
+    "n": "G07",
+    "q": "Tu aimes ces films ? Oui, je ___ regarde souvent.",
+    "r": "les",
+    "o": [
+     "les",
+     "leur",
+     "lui"
+    ],
+    "x": "COD au pluriel : <b><i>les</i></b>."
+   },
+   {
+    "n": "G07",
+    "q": "Tu vois ton frère ? Oui, je ___ vois.",
+    "r": "le",
+    "o": [
+     "le",
+     "lui",
+     "leur"
+    ],
+    "x": "Le pronom remplace un <b>COD</b> (sans <i>à</i>) : <i>le, la, les</i>."
+   }
+  ],
+  [
+   {
+    "n": "P07",
+    "q": "Dans <i>Je lis un livre.</i>, quel groupe complète le verbe ?",
+    "r": "un livre",
+    "o": [
+     "Je",
+     "lis",
+     "un livre"
+    ],
+    "x": "On pose la question <b><i>quoi ?</i></b> après le verbe."
+   },
+   {
+    "n": "P07",
+    "q": "Dans <i>Elle prépare le repas.</i>, quel groupe complète le verbe ?",
+    "r": "le repas",
+    "o": [
+     "Elle",
+     "prépare",
+     "le repas"
+    ],
+    "x": "On pose la question <b><i>quoi ?</i></b> après le verbe."
+   },
+   {
+    "n": "P07",
+    "q": "Dans <i>Nous regardons la mer.</i>, quel groupe complète le verbe ?",
+    "r": "la mer",
+    "o": [
+     "Nous",
+     "regardons",
+     "la mer"
+    ],
+    "x": "On pose la question <b><i>quoi ?</i></b> après le verbe."
+   }
+  ],
+  [
+   {
+    "n": "P07",
+    "q": "Tu vas à la plage ? Oui, j’___ vais.",
+    "r": "y",
+    "o": [
+     "en",
+     "y"
+    ],
+    "x": "<b><i>y</i></b> remplace un lieu (<i>à, en</i>) ; <b><i>en</i></b> remplace <i>du, de la, des</i>."
+   },
+   {
+    "n": "P07",
+    "q": "Vous allez en Espagne ? Oui, nous ___ allons.",
+    "r": "y",
+    "o": [
+     "en",
+     "y",
+     "lui"
+    ],
+    "x": "<b><i>y</i></b> remplace un lieu (<i>à, en</i>) ; <b><i>en</i></b> remplace <i>du, de la, des</i>."
+   },
+   {
+    "n": "P07",
+    "q": "Tu veux du gâteau ? Oui, j’___ veux.",
+    "r": "en",
+    "o": [
+     "en",
+     "y"
+    ],
+    "x": "<b><i>y</i></b> remplace un lieu (<i>à, en</i>) ; <b><i>en</i></b> remplace <i>du, de la, des</i>."
+   }
+  ],
+  [
+   {
+    "n": "H01",
+    "q": "Elles ___ mangé.",
+    "r": "ont",
+    "o": [
+     "on",
+     "ont"
+    ],
+    "x": "On peut dire <b><i>avaient</i></b> : c’est le verbe <i>avoir</i>."
+   },
+   {
+    "n": "H01",
+    "q": "Ils ___ gagné.",
+    "r": "ont",
+    "o": [
+     "on",
+     "ont"
+    ],
+    "x": "On peut dire <b><i>avaient</i></b> : c’est le verbe <i>avoir</i>."
+   },
+   {
+    "n": "H01",
+    "q": "Mes amis ___ dormi.",
+    "r": "ont",
+    "o": [
+     "on",
+     "ont"
+    ],
+    "x": "On peut dire <b><i>avaient</i></b> : c’est le verbe <i>avoir</i>."
+   }
+  ],
+  [
+   {
+    "n": "H03",
+    "q": "La rue ___ calme ___ propre.",
+    "r": "est / et",
+    "o": [
+     "est / et",
+     "et / est",
+     "est / est"
+    ],
+    "x": "<i>est</i> = <i>était</i> ; <i>et</i> = <i>et puis</i>."
+   },
+   {
+    "n": "H03",
+    "q": "Le ciel ___ gris ___ froid.",
+    "r": "est / et",
+    "o": [
+     "est / et",
+     "et / est",
+     "est / est"
+    ],
+    "x": "<i>est</i> = <i>était</i> ; <i>et</i> = <i>et puis</i>."
+   },
+   {
+    "n": "H03",
+    "q": "Mon frère ___ grand ___ fort.",
+    "r": "est / et",
+    "o": [
+     "est / et",
+     "et / est",
+     "est / est"
+    ],
+    "x": "<i>est</i> = <i>était</i> ; <i>et</i> = <i>et puis</i>."
+   }
+  ],
+  [
+   {
+    "n": "H03",
+    "q": "Mes frères ___ partis avec ___ chien.",
+    "r": "sont / leur",
+    "o": [
+     "sont / leur",
+     "son / leur",
+     "sont / sont"
+    ],
+    "x": "<i>sont</i> = <i>étaient</i> ; le chien est à eux : <b><i>leur</i></b>."
+   },
+   {
+    "n": "H03",
+    "q": "Ma cousine ___ arrivée avec ___ frère.",
+    "r": "est / son",
+    "o": [
+     "est / son",
+     "et / son",
+     "est / sont"
+    ],
+    "x": "<i>est</i> = <i>était</i> ; <i>son</i> = le sien."
+   },
+   {
+    "n": "H03",
+    "q": "Les filles ___ arrivées avec ___ mère.",
+    "r": "sont / leur",
+    "o": [
+     "sont / leur",
+     "son / leur",
+     "sont / sont"
+    ],
+    "x": "<i>sont</i> = <i>étaient</i> ; la mère est à elles : <b><i>leur</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "L05",
+    "q": "Le contraire de <i>monter</i> :",
+    "r": "descendre",
+    "o": [
+     "descendre",
+     "marcher",
+     "sauter"
+    ],
+    "x": "<i>monter</i> ≠ <b><i>descendre</i></b>."
+   },
+   {
+    "n": "L05",
+    "q": "Le contraire de <i>allumer</i> :",
+    "r": "éteindre",
+    "o": [
+     "éteindre",
+     "briller",
+     "chauffer"
+    ],
+    "x": "<i>allumer</i> ≠ <b><i>éteindre</i></b>."
+   },
+   {
+    "n": "L05",
+    "q": "Le contraire de <i>commencer</i> :",
+    "r": "finir",
+    "o": [
+     "finir",
+     "essayer",
+     "partir"
+    ],
+    "x": "<i>commencer</i> ≠ <b><i>finir</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "L05",
+    "q": "Un synonyme de <i>joli</i> :",
+    "r": "beau",
+    "o": [
+     "beau",
+     "laid",
+     "petit"
+    ],
+    "x": "Synonyme = <b>même sens</b>."
+   },
+   {
+    "n": "L05",
+    "q": "Un synonyme de <i>effrayé</i> :",
+    "r": "apeuré",
+    "o": [
+     "courageux",
+     "apeuré",
+     "calme"
+    ],
+    "x": "Synonyme = <b>même sens</b>."
+   },
+   {
+    "n": "L05",
+    "q": "Un synonyme de <i>commencer</i> :",
+    "r": "débuter",
+    "o": [
+     "finir",
+     "débuter",
+     "arrêter"
+    ],
+    "x": "Synonyme = <b>même sens</b>."
+   }
+  ],
+  [
+   {
+    "n": "L02",
+    "q": "Quel mot est de la même famille que <i>dent</i> ?",
+    "r": "dentiste",
+    "o": [
+     "dentiste",
+     "danse",
+     "bouche"
+    ],
+    "x": "Même famille : <b>même radical</b> <i>dent-</i>."
+   },
+   {
+    "n": "L02",
+    "q": "Quel mot est de la même famille que <i>chant</i> ?",
+    "r": "chanteur",
+    "o": [
+     "chanteur",
+     "champ",
+     "musique"
+    ],
+    "x": "Même famille : <b>même radical</b> <i>chant-</i>."
+   },
+   {
+    "n": "L02",
+    "q": "Quel mot est de la même famille que <i>terre</i> ?",
+    "r": "terrain",
+    "o": [
+     "terrain",
+     "tiroir",
+     "sol"
+    ],
+    "x": "Même famille : <b>même radical</b> <i>terr-</i>."
+   }
+  ],
+  [
+   {
+    "n": "L02",
+    "q": "Dans <i>refaire</i>, <i>re-</i> est :",
+    "r": "un préfixe",
+    "o": [
+     "un préfixe",
+     "un suffixe",
+     "un verbe"
+    ],
+    "x": "<b>Préfixe</b> : avant le radical ; <b>suffixe</b> : après."
+   },
+   {
+    "n": "L02",
+    "q": "Dans <i>lavage</i>, <i>-age</i> est :",
+    "r": "un suffixe",
+    "o": [
+     "un préfixe",
+     "un suffixe",
+     "un verbe"
+    ],
+    "x": "<b>Préfixe</b> : avant le radical ; <b>suffixe</b> : après."
+   },
+   {
+    "n": "L02",
+    "q": "Dans <i>impossible</i>, <i>im-</i> est :",
+    "r": "un préfixe",
+    "o": [
+     "un préfixe",
+     "un suffixe",
+     "un verbe"
+    ],
+    "x": "<b>Préfixe</b> : avant le radical ; <b>suffixe</b> : après."
+   }
+  ],
+  [
+   {
+    "n": "L08",
+    "q": "Quel mot est le mot général pour <i>rose, tulipe, marguerite</i> ?",
+    "r": "fleur",
+    "o": [
+     "fleur",
+     "fruit",
+     "arbre"
+    ],
+    "x": "<b><i>fleur</i></b> regroupe tous ces mots."
+   },
+   {
+    "n": "L08",
+    "q": "Quel mot est le mot général pour <i>lundi, mardi, jeudi</i> ?",
+    "r": "jour",
+    "o": [
+     "jour",
+     "mois",
+     "saison"
+    ],
+    "x": "<b><i>jour</i></b> regroupe tous ces mots."
+   },
+   {
+    "n": "L08",
+    "q": "Quel mot est le mot général pour <i>piano, guitare, violon</i> ?",
+    "r": "instrument",
+    "o": [
+     "instrument",
+     "meuble",
+     "outil"
+    ],
+    "x": "<b><i>instrument</i></b> regroupe tous ces mots."
+   }
+  ],
+  [
+   {
+    "n": "P16",
+    "q": "Dans <i>Je dors parce que je suis fatigué.</i>, combien de verbes conjugués ?",
+    "r": "2",
+    "o": [
+     "1",
+     "2",
+     "3"
+    ],
+    "x": "Un verbe conjugué = <b>une proposition</b>."
+   },
+   {
+    "n": "P16",
+    "q": "Dans <i>Il court vite.</i>, combien de verbes conjugués ?",
+    "r": "1",
+    "o": [
+     "1",
+     "2",
+     "3"
+    ],
+    "x": "Un verbe conjugué = <b>une proposition</b>."
+   },
+   {
+    "n": "P16",
+    "q": "Dans <i>Elle chante quand elle cuisine et quand elle se lave.</i>, combien de verbes conjugués ?",
+    "r": "3",
+    "o": [
+     "1",
+     "2",
+     "3"
+    ],
+    "x": "Un verbe conjugué = <b>une proposition</b>."
+   }
+  ],
+  [
+   {
+    "n": "P17",
+    "q": "Le film ___ nous regardons est long.",
+    "r": "que",
+    "o": [
+     "qui",
+     "que",
+     "où"
+    ],
+    "x": "<b><i>qui</i></b> est sujet du verbe ; <b><i>que</i></b> est COD (il y a déjà un sujet)."
+   },
+   {
+    "n": "P17",
+    "q": "Le garçon ___ danse est mon cousin.",
+    "r": "qui",
+    "o": [
+     "qui",
+     "que",
+     "où"
+    ],
+    "x": "<b><i>qui</i></b> est sujet du verbe ; <b><i>que</i></b> est COD (il y a déjà un sujet)."
+   },
+   {
+    "n": "P17",
+    "q": "Le gâteau ___ tu manges est bon.",
+    "r": "que",
+    "o": [
+     "qui",
+     "que",
+     "où"
+    ],
+    "x": "<b><i>qui</i></b> est sujet du verbe ; <b><i>que</i></b> est COD (il y a déjà un sujet)."
+   }
+  ],
+  [
+   {
+    "n": "P17",
+    "q": "Le parc ___ je joue est grand.",
+    "r": "où",
+    "o": [
+     "qui",
+     "que",
+     "où"
+    ],
+    "x": "<b><i>où</i></b> remplace un lieu ; <b><i>qui</i></b> est sujet."
+   },
+   {
+    "n": "P17",
+    "q": "La maison ___ il vit est petite.",
+    "r": "où",
+    "o": [
+     "qui",
+     "que",
+     "où"
+    ],
+    "x": "<b><i>où</i></b> remplace un lieu ; <b><i>qui</i></b> est sujet."
+   },
+   {
+    "n": "P17",
+    "q": "Le garçon ___ parle est mon frère.",
+    "r": "qui",
+    "o": [
+     "qui",
+     "que",
+     "où"
+    ],
+    "x": "<b><i>où</i></b> remplace un lieu ; <b><i>qui</i></b> est sujet."
+   }
+  ],
+  [
+   {
+    "n": "P30",
+    "q": "J’ai faim, ___ je mange une pomme.",
+    "r": "alors",
+    "o": [
+     "alors",
+     "mais",
+     "parce que"
+    ],
+    "x": "<b><i>alors</i></b> annonce une conséquence ; <b><i>mais</i></b> une opposition ; <b><i>parce que</i></b> une cause."
+   },
+   {
+    "n": "P30",
+    "q": "Il fait froid, ___ je mets un bonnet.",
+    "r": "alors",
+    "o": [
+     "alors",
+     "mais",
+     "parce que"
+    ],
+    "x": "<b><i>alors</i></b> annonce une conséquence ; <b><i>mais</i></b> une opposition ; <b><i>parce que</i></b> une cause."
+   },
+   {
+    "n": "P30",
+    "q": "Je suis fatigué, ___ je travaille encore.",
+    "r": "mais",
+    "o": [
+     "alors",
+     "mais",
+     "parce que"
+    ],
+    "x": "<b><i>alors</i></b> annonce une conséquence ; <b><i>mais</i></b> une opposition ; <b><i>parce que</i></b> une cause."
+   }
+  ],
+  [
+   {
+    "n": "P30",
+    "q": "D’abord, je mets mes chaussettes. ___, je mets mes chaussures.",
+    "r": "Ensuite",
+    "o": [
+     "Ensuite",
+     "Mais",
+     "Car"
+    ],
+    "x": "Pour l’<b>ordre</b> des actions : <i>d’abord, ensuite, puis, enfin</i>."
+   },
+   {
+    "n": "P30",
+    "q": "D’abord, on coupe le pain. ___, on met le beurre.",
+    "r": "Puis",
+    "o": [
+     "Puis",
+     "Car",
+     "Mais"
+    ],
+    "x": "Pour l’<b>ordre</b> des actions : <i>d’abord, ensuite, puis, enfin</i>."
+   },
+   {
+    "n": "P30",
+    "q": "D’abord, je range mon cahier. ___, je sors.",
+    "r": "Après",
+    "o": [
+     "Après",
+     "Car",
+     "Mais"
+    ],
+    "x": "Pour l’<b>ordre</b> des actions : <i>d’abord, ensuite, puis, enfin</i>."
+   }
+  ],
+  [
+   {
+    "n": "P26",
+    "q": "Le titre d’un livre s’écrit en…",
+    "r": "italique",
+    "o": [
+     "italique",
+     "guillemets",
+     "parenthèses"
+    ],
+    "x": "Chaque signe de ponctuation a un <b>rôle</b>."
+   },
+   {
+    "n": "P26",
+    "q": "Pour montrer la surprise à la fin d’une phrase, on met…",
+    "r": "un point d’exclamation",
+    "o": [
+     "un point d’exclamation",
+     "une virgule",
+     "un point-virgule"
+    ],
+    "x": "Chaque signe de ponctuation a un <b>rôle</b>."
+   },
+   {
+    "n": "P26",
+    "q": "Le tiret dans un dialogue indique…",
+    "r": "un changement de personne qui parle",
+    "o": [
+     "un changement de personne qui parle",
+     "la fin du texte",
+     "une question"
+    ],
+    "x": "Chaque signe de ponctuation a un <b>rôle</b>."
+   }
+  ],
+  [
+   {
+    "n": "P27",
+    "q": "Lina dit : « Je suis contente. » → Lina dit…",
+    "r": "qu’elle est contente.",
+    "o": [
+     "qu’elle est contente.",
+     "que je suis contente.",
+     "qu’elle est contente ?"
+    ],
+    "x": "Au discours indirect : <b><i>que</i></b>, et <i>je</i> devient <i>il</i> ou <i>elle</i>."
+   },
+   {
+    "n": "P27",
+    "q": "Tom dit : « J’ai faim. » → Tom dit…",
+    "r": "qu’il a faim.",
+    "o": [
+     "qu’il a faim.",
+     "que j’ai faim.",
+     "qu’il a faim ?"
+    ],
+    "x": "Au discours indirect : <b><i>que</i></b>, et <i>je</i> devient <i>il</i> ou <i>elle</i>."
+   },
+   {
+    "n": "P27",
+    "q": "Ils disent : « Nous partons. » → Ils disent…",
+    "r": "qu’ils partent.",
+    "o": [
+     "qu’ils partent.",
+     "que nous partons.",
+     "qu’ils partent ?"
+    ],
+    "x": "Au discours indirect : <b><i>que</i></b>, et <i>je</i> devient <i>il</i> ou <i>elle</i>."
+   }
+  ],
+  [
+   {
+    "n": "P27",
+    "q": "Il me demande : « Tu as faim ? » → Il me demande…",
+    "r": "si j’ai faim.",
+    "o": [
+     "si j’ai faim.",
+     "tu as faim.",
+     "que tu as faim ?"
+    ],
+    "x": "Question au discours indirect : <b><i>si</i></b>, sans point d’interrogation."
+   },
+   {
+    "n": "P27",
+    "q": "Elle te demande : « Tu dors ? » → Elle te demande…",
+    "r": "si tu dors.",
+    "o": [
+     "si tu dors.",
+     "tu dors ?",
+     "que je dors ?"
+    ],
+    "x": "Question au discours indirect : <b><i>si</i></b>, sans point d’interrogation."
+   },
+   {
+    "n": "P27",
+    "q": "Il nous demande : « Vous venez ? » → Il nous demande…",
+    "r": "si nous venons.",
+    "o": [
+     "si nous venons.",
+     "vous venez.",
+     "que vous venez ?"
+    ],
+    "x": "Question au discours indirect : <b><i>si</i></b>, sans point d’interrogation."
+   }
+  ],
+  [
+   {
+    "n": "P25",
+    "q": "Dans une consigne, <i>Expliquez pourquoi.</i> veut dire :",
+    "r": "Donne la raison.",
+    "o": [
+     "Donne la raison.",
+     "Recopie la question.",
+     "Réponds par oui."
+    ],
+    "x": "Il faut connaitre les <b>verbes des consignes</b>."
+   },
+   {
+    "n": "P25",
+    "q": "Dans une consigne, <i>Relevez deux verbes.</i> veut dire :",
+    "r": "Recopie deux verbes du texte.",
+    "o": [
+     "Recopie deux verbes du texte.",
+     "Invente deux verbes.",
+     "Souligne le texte."
+    ],
+    "x": "Il faut connaitre les <b>verbes des consignes</b>."
+   },
+   {
+    "n": "P25",
+    "q": "Dans une consigne, <i>Résumez le texte.</i> veut dire :",
+    "r": "Dis l’essentiel en peu de mots.",
+    "o": [
+     "Dis l’essentiel en peu de mots.",
+     "Recopie tout le texte.",
+     "Lis le texte à voix haute."
+    ],
+    "x": "Il faut connaitre les <b>verbes des consignes</b>."
+   }
+  ],
+  [
+   {
+    "n": "P25",
+    "q": "Le message dit : <i>Nous arrivons à midi.</i> Le mot <i>nous</i> désigne…",
+    "r": "les personnes qui écrivent",
+    "o": [
+     "les personnes qui écrivent",
+     "les personnes qui lisent",
+     "d’autres personnes"
+    ],
+    "x": "<i>je, nous</i> : qui écrit ; <i>tu, vous</i> : qui lit ; <i>il, elle</i> : <b>une autre personne</b>."
+   },
+   {
+    "n": "P25",
+    "q": "Le message dit : <i>Tu viens demain ?</i> Le mot <i>tu</i> désigne…",
+    "r": "la personne qui lit",
+    "o": [
+     "la personne qui écrit",
+     "la personne qui lit",
+     "une autre personne"
+    ],
+    "x": "<i>je, nous</i> : qui écrit ; <i>tu, vous</i> : qui lit ; <i>il, elle</i> : <b>une autre personne</b>."
+   },
+   {
+    "n": "P25",
+    "q": "Le message dit : <i>Elle est malade.</i> Le mot <i>elle</i> désigne…",
+    "r": "une autre personne",
+    "o": [
+     "la personne qui écrit",
+     "la personne qui lit",
+     "une autre personne"
+    ],
+    "x": "<i>je, nous</i> : qui écrit ; <i>tu, vous</i> : qui lit ; <i>il, elle</i> : <b>une autre personne</b>."
+   }
+  ],
+  [
+   {
+    "n": "V09",
+    "q": "Pour être poli : ___-vous répéter ?",
+    "r": "Pourriez",
+    "o": [
+     "Pouvez",
+     "Pourriez",
+     "Pourrez"
+    ],
+    "x": "Le <b>conditionnel</b> rend la demande polie."
+   },
+   {
+    "n": "V09",
+    "q": "Pour être poli : je ___ un café, s’il vous plait.",
+    "r": "voudrais",
+    "o": [
+     "veux",
+     "voudrais",
+     "voudrai"
+    ],
+    "x": "Le <b>conditionnel</b> rend la demande polie."
+   },
+   {
+    "n": "V09",
+    "q": "Pour être poli : ___-tu ouvrir la porte ?",
+    "r": "Pourrais",
+    "o": [
+     "Peux",
+     "Pourrais",
+     "Pourras"
+    ],
+    "x": "Le <b>conditionnel</b> rend la demande polie."
+   }
+  ],
+  [
+   {
+    "n": "V09",
+    "q": "Si j’avais un chien, je le ___ chaque jour.",
+    "r": "promènerais",
+    "o": [
+     "promène",
+     "promènerai",
+     "promènerais"
+    ],
+    "x": "<i>Si</i> + imparfait → <b>conditionnel</b> (<i>-rais, -rions</i>)."
+   },
+   {
+    "n": "V09",
+    "q": "Si nous étions en vacances, nous ___ à la mer.",
+    "r": "irions",
+    "o": [
+     "allons",
+     "irons",
+     "irions"
+    ],
+    "x": "<i>Si</i> + imparfait → <b>conditionnel</b> (<i>-rais, -rions</i>)."
+   },
+   {
+    "n": "V09",
+    "q": "Si tu avais le temps, tu ___ ce livre.",
+    "r": "lirais",
+    "o": [
+     "lis",
+     "liras",
+     "lirais"
+    ],
+    "x": "<i>Si</i> + imparfait → <b>conditionnel</b> (<i>-rais, -rions</i>)."
+   }
+  ],
+  [
+   {
+    "n": "V11",
+    "q": "Je veux que vous ___ calmes. (<i>être</i>)",
+    "r": "soyez",
+    "o": [
+     "êtes",
+     "soyez",
+     "serez"
+    ],
+    "x": "Après <b><i>je veux que</i></b> : subjonctif."
+   },
+   {
+    "n": "V11",
+    "q": "Je veux qu’il ___ raison. (<i>avoir</i>)",
+    "r": "ait",
+    "o": [
+     "a",
+     "ait",
+     "aura"
+    ],
+    "x": "Après <b><i>je veux que</i></b> : subjonctif."
+   },
+   {
+    "n": "V11",
+    "q": "Je veux que nous ___ à l’heure. (<i>être</i>)",
+    "r": "soyons",
+    "o": [
+     "sommes",
+     "soyons",
+     "serons"
+    ],
+    "x": "Après <b><i>je veux que</i></b> : subjonctif."
+   }
+  ],
+  [
+   {
+    "n": "L07",
+    "q": "<i>Il pleut des cordes.</i> veut dire :",
+    "r": "il pleut très fort",
+    "o": [
+     "il pleut très fort",
+     "il tombe des cordes",
+     "il fait beau"
+    ],
+    "x": "Une expression a un <b>sens imagé</b> : on ne la comprend pas mot à mot."
+   },
+   {
+    "n": "L07",
+    "q": "<i>Casser les pieds</i> veut dire :",
+    "r": "ennuyer quelqu’un",
+    "o": [
+     "ennuyer quelqu’un",
+     "se faire mal",
+     "danser"
+    ],
+    "x": "Une expression a un <b>sens imagé</b> : on ne la comprend pas mot à mot."
+   },
+   {
+    "n": "L07",
+    "q": "<i>Avoir le cœur gros</i> veut dire :",
+    "r": "être triste",
+    "o": [
+     "être triste",
+     "être malade",
+     "avoir grandi"
+    ],
+    "x": "Une expression a un <b>sens imagé</b> : on ne la comprend pas mot à mot."
+   }
+  ],
+  [
+   {
+    "n": "L11",
+    "q": "<i>Avoir le fou rire</i> veut dire :",
+    "r": "ne pas pouvoir s’arrêter de rire",
+    "o": [
+     "ne pas pouvoir s’arrêter de rire",
+     "être fou",
+     "pleurer"
+    ],
+    "x": "Une expression a un <b>sens imagé</b>."
+   },
+   {
+    "n": "L11",
+    "q": "<i>Être dans la lune</i> veut dire :",
+    "r": "être distrait",
+    "o": [
+     "être distrait",
+     "voyager dans l’espace",
+     "dormir"
+    ],
+    "x": "Une expression a un <b>sens imagé</b>."
+   },
+   {
+    "n": "L11",
+    "q": "<i>Poser un lapin</i> veut dire :",
+    "r": "ne pas venir au rendez-vous",
+    "o": [
+     "ne pas venir au rendez-vous",
+     "acheter un lapin",
+     "arriver en avance"
+    ],
+    "x": "Une expression a un <b>sens imagé</b>."
+   }
+  ],
+  [
+   {
+    "n": "L11",
+    "q": "<i>Mettre son grain de sel</i> veut dire :",
+    "r": "donner son avis sans qu’on le demande",
+    "o": [
+     "donner son avis sans qu’on le demande",
+     "saler la soupe",
+     "cuisiner"
+    ],
+    "x": "Une expression a un <b>sens imagé</b>."
+   },
+   {
+    "n": "L11",
+    "q": "<i>Avoir la tête dure</i> veut dire :",
+    "r": "être têtu",
+    "o": [
+     "être têtu",
+     "avoir mal à la tête",
+     "être intelligent"
+    ],
+    "x": "Une expression a un <b>sens imagé</b>."
+   },
+   {
+    "n": "L11",
+    "q": "<i>Tourner autour du pot</i> veut dire :",
+    "r": "ne pas dire les choses directement",
+    "o": [
+     "ne pas dire les choses directement",
+     "faire la cuisine",
+     "danser"
+    ],
+    "x": "Une expression a un <b>sens imagé</b>."
+   }
+  ],
+  [
+   {
+    "n": "L12",
+    "q": "Quel mot est familier ?",
+    "r": "une bagnole",
+    "o": [
+     "une voiture",
+     "une bagnole",
+     "une automobile"
+    ],
+    "x": "Le mot <b>familier</b> s’emploie entre amis."
+   },
+   {
+    "n": "L12",
+    "q": "Quel mot est familier ?",
+    "r": "un bouquin",
+    "o": [
+     "un livre",
+     "un bouquin",
+     "un ouvrage"
+    ],
+    "x": "Le mot <b>familier</b> s’emploie entre amis."
+   },
+   {
+    "n": "L12",
+    "q": "Quel mot est familier ?",
+    "r": "bosser",
+    "o": [
+     "travailler",
+     "bosser",
+     "œuvrer"
+    ],
+    "x": "Le mot <b>familier</b> s’emploie entre amis."
+   }
+  ]
+ ],
+ "n0": [
+  [
+   {
+    "n": "P01",
+    "q": "Dans <i>Les oiseaux volent.</i>, le verbe est :",
+    "r": "volent",
+    "o": [
+     "oiseaux",
+     "volent"
+    ],
+    "x": "Le verbe change avec le temps : hier, on dirait autrement (<b>ne… pas</b> autour du verbe)."
+   },
+   {
+    "n": "P01",
+    "q": "Dans <i>Mes amis rient.</i>, le verbe est :",
+    "r": "rient",
+    "o": [
+     "amis",
+     "rient"
+    ],
+    "x": "Le verbe change avec le temps : hier, on dirait autrement (<b>ne… pas</b> autour du verbe)."
+   },
+   {
+    "n": "P01",
+    "q": "Dans <i>Les bébés pleurent.</i>, le verbe est :",
+    "r": "pleurent",
+    "o": [
+     "bébés",
+     "pleurent"
+    ],
+    "x": "Le verbe change avec le temps : hier, on dirait autrement (<b>ne… pas</b> autour du verbe)."
+   }
+  ],
+  [
+   {
+    "n": "P02",
+    "q": "Dans <i>Au marché, ma tante choisit des fruits.</i>, le sujet est :",
+    "r": "ma tante",
+    "o": [
+     "le marché",
+     "ma tante",
+     "choisit"
+    ],
+    "x": "On encadre par <b><i>c’est… qui</i></b>."
+   },
+   {
+    "n": "P02",
+    "q": "Dans <i>Dans le jardin, mon chien court.</i>, le sujet est :",
+    "r": "mon chien",
+    "o": [
+     "le jardin",
+     "mon chien",
+     "court"
+    ],
+    "x": "On encadre par <b><i>c’est… qui</i></b>."
+   },
+   {
+    "n": "P02",
+    "q": "Dans <i>Le matin, le boulanger travaille.</i>, le sujet est :",
+    "r": "le boulanger",
+    "o": [
+     "Le matin",
+     "le boulanger",
+     "travaille"
+    ],
+    "x": "On encadre par <b><i>c’est… qui</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "P03",
+    "q": "Quelle phrase est bien écrite ?",
+    "r": "Quel beau dessin !",
+    "o": [
+     "quel beau dessin !",
+     "Quel beau dessin !",
+     "Quel beau dessin"
+    ],
+    "x": "Une phrase commence par une <b>majuscule</b> et finit par un point (ici <b><i>!</i></b>)."
+   },
+   {
+    "n": "P03",
+    "q": "Quelle phrase est bien écrite ?",
+    "r": "Comme il fait chaud !",
+    "o": [
+     "comme il fait chaud !",
+     "Comme il fait chaud !",
+     "Comme il fait chaud"
+    ],
+    "x": "Une phrase commence par une <b>majuscule</b> et finit par un point (ici <b><i>!</i></b>)."
+   },
+   {
+    "n": "P03",
+    "q": "Quelle phrase est bien écrite ?",
+    "r": "Quelle bonne idée !",
+    "o": [
+     "quelle bonne idée !",
+     "Quelle bonne idée !",
+     "Quelle bonne idée"
+    ],
+    "x": "Une phrase commence par une <b>majuscule</b> et finit par un point (ici <b><i>!</i></b>)."
+   }
+  ],
+  [
+   {
+    "n": "G01",
+    "q": "Dans <i>Le repas est prêt.</i>, <i>repas</i> est :",
+    "r": "un nom",
+    "o": [
+     "un nom",
+     "un verbe"
+    ],
+    "x": "Un nom a un <b>déterminant</b> devant lui ; un verbe change avec le temps."
+   },
+   {
+    "n": "G01",
+    "q": "Dans <i>Nous dansons ce soir.</i>, <i>dansons</i> est :",
+    "r": "un verbe",
+    "o": [
+     "un nom",
+     "un verbe"
+    ],
+    "x": "Un nom a un <b>déterminant</b> devant lui ; un verbe change avec le temps."
+   },
+   {
+    "n": "G01",
+    "q": "Dans <i>La chanson est belle.</i>, <i>chanson</i> est :",
+    "r": "un nom",
+    "o": [
+     "un nom",
+     "un verbe"
+    ],
+    "x": "Un nom a un <b>déterminant</b> devant lui ; un verbe change avec le temps."
+   }
+  ],
+  [
+   {
+    "n": "G02",
+    "q": "___ chaussures sont sales.",
+    "r": "Mes",
+    "o": [
+     "Mon",
+     "Ma",
+     "Mes"
+    ],
+    "x": "<b><i>mon</i></b> : masculin ; <b><i>ma</i></b> : féminin ; <b><i>mes</i></b> : pluriel."
+   },
+   {
+    "n": "G02",
+    "q": "___ vélo est rouge.",
+    "r": "Mon",
+    "o": [
+     "Mon",
+     "Ma",
+     "Mes"
+    ],
+    "x": "<b><i>mon</i></b> : masculin ; <b><i>ma</i></b> : féminin ; <b><i>mes</i></b> : pluriel."
+   },
+   {
+    "n": "G02",
+    "q": "___ trousse est pleine.",
+    "r": "Ma",
+    "o": [
+     "Mon",
+     "Ma",
+     "Mes"
+    ],
+    "x": "<b><i>mon</i></b> : masculin ; <b><i>ma</i></b> : féminin ; <b><i>mes</i></b> : pluriel."
+   }
+  ],
+  [
+   {
+    "n": "G10",
+    "q": "<i>une chemise ___ (blanc)</i>",
+    "r": "blanche",
+    "o": [
+     "blanc",
+     "blanche",
+     "blancs"
+    ],
+    "x": "L’adjectif s’accorde avec le nom : <b>féminin</b>, <b>pluriel</b>."
+   },
+   {
+    "n": "G10",
+    "q": "<i>une table ___ (rond)</i>",
+    "r": "ronde",
+    "o": [
+     "rond",
+     "ronde",
+     "ronds"
+    ],
+    "x": "L’adjectif s’accorde avec le nom : <b>féminin</b>, <b>pluriel</b>."
+   },
+   {
+    "n": "G10",
+    "q": "<i>des pulls ___ (gris)</i>",
+    "r": "gris",
+    "o": [
+     "gris",
+     "grise",
+     "grises"
+    ],
+    "x": "L’adjectif s’accorde avec le nom : <b>féminin</b>, <b>pluriel</b>."
+   }
+  ],
+  [
+   {
+    "n": "V02",
+    "q": "<i>Nous ___ à la bibliothèque. (aller)</i>",
+    "r": "allons",
+    "o": [
+     "allez",
+     "allons",
+     "vont"
+    ],
+    "x": "<i>aller</i> : <b>je vais, nous allons, vous allez, ils vont</b>."
+   },
+   {
+    "n": "V02",
+    "q": "<i>Je ___ au parc. (aller)</i>",
+    "r": "vais",
+    "o": [
+     "va",
+     "vais",
+     "vont"
+    ],
+    "x": "<i>aller</i> : <b>je vais, nous allons, vous allez, ils vont</b>."
+   },
+   {
+    "n": "V02",
+    "q": "<i>Vous ___ à Marseille. (aller)</i>",
+    "r": "allez",
+    "o": [
+     "allez",
+     "allons",
+     "allaient"
+    ],
+    "x": "<i>aller</i> : <b>je vais, nous allons, vous allez, ils vont</b>."
+   }
+  ],
+  [
+   {
+    "n": "H01",
+    "q": "<i>Il ___ mal ___ la tête.</i>",
+    "r": "a / à",
+    "o": [
+     "a / a",
+     "a / à",
+     "à / à"
+    ],
+    "x": "Il <i>avait</i> mal : <i>a</i>. Puis <i>à la tête</i>. On remplace par <b><i>avait</i></b>."
+   },
+   {
+    "n": "H01",
+    "q": "<i>Léa ___ froid ___ la maison.</i>",
+    "r": "a / à",
+    "o": [
+     "a / a",
+     "a / à",
+     "à / à"
+    ],
+    "x": "Léa <i>avait</i> froid : <i>a</i>. Puis <i>à la maison</i>. On remplace par <b><i>avait</i></b>."
+   },
+   {
+    "n": "H01",
+    "q": "<i>Tom ___ rendez-vous ___ midi.</i>",
+    "r": "a / à",
+    "o": [
+     "a / a",
+     "a / à",
+     "à / à"
+    ],
+    "x": "Tom <i>avait</i> rendez-vous : <i>a</i>. Puis <i>à midi</i>. On remplace par <b><i>avait</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "H01",
+    "q": "<i>Le chien ___ noir ___ blanc.</i>",
+    "r": "est / et",
+    "o": [
+     "et / est",
+     "est / et"
+    ],
+    "x": "<i>est</i> = <b><i>était</i></b> ; <i>et</i> = <b><i>et puis</i></b>."
+   },
+   {
+    "n": "H01",
+    "q": "<i>Ma sœur ___ petite ___ drôle.</i>",
+    "r": "est / et",
+    "o": [
+     "et / est",
+     "est / et"
+    ],
+    "x": "<i>est</i> = <b><i>était</i></b> ; <i>et</i> = <b><i>et puis</i></b>."
+   },
+   {
+    "n": "H01",
+    "q": "<i>Le gâteau ___ bon ___ chaud.</i>",
+    "r": "est / et",
+    "o": [
+     "et / est",
+     "est / et"
+    ],
+    "x": "<i>est</i> = <b><i>était</i></b> ; <i>et</i> = <b><i>et puis</i></b>."
+   }
+  ],
+  [
+   {
+    "n": "P01",
+    "q": "Dans <i>Le matin, mon père boit un café.</i>, le verbe est :",
+    "r": "boit",
+    "o": [
+     "matin",
+     "père",
+     "boit",
+     "café"
+    ],
+    "x": "On peut dire <b><i>ne boit pas</i></b> : <i>boit</i> est le verbe."
+   },
+   {
+    "n": "P01",
+    "q": "Dans <i>Le soir, ma mère regarde un film.</i>, le verbe est :",
+    "r": "regarde",
+    "o": [
+     "soir",
+     "mère",
+     "regarde",
+     "film"
+    ],
+    "x": "On peut dire <b><i>ne regarde pas</i></b> : <i>regarde</i> est le verbe."
+   },
+   {
+    "n": "P01",
+    "q": "Dans <i>En hiver, mon frère porte un bonnet.</i>, le verbe est :",
+    "r": "porte",
+    "o": [
+     "hiver",
+     "frère",
+     "porte",
+     "bonnet"
+    ],
+    "x": "On peut dire <b><i>ne porte pas</i></b> : <i>porte</i> est le verbe."
+   }
+  ],
+  [
+   {
+    "n": "P02",
+    "q": "Dans <i>Les enfants jouent dans la cour.</i>, qui joue ?",
+    "r": "Les enfants",
+    "o": [
+     "Les enfants",
+     "jouent",
+     "dans la cour"
+    ],
+    "x": "On encadre par <b><i>c’est… qui</i></b> : c’est le sujet."
+   },
+   {
+    "n": "P02",
+    "q": "Dans <i>Le vent souffle sur la ville.</i>, qu’est-ce qui souffle ?",
+    "r": "Le vent",
+    "o": [
+     "Le vent",
+     "souffle",
+     "sur la ville"
+    ],
+    "x": "On encadre par <b><i>c’est… qui</i></b> : c’est le sujet."
+   },
+   {
+    "n": "P02",
+    "q": "Dans <i>Mes cousins arrivent en train.</i>, qui arrive ?",
+    "r": "Mes cousins",
+    "o": [
+     "Mes cousins",
+     "arrivent",
+     "en train"
+    ],
+    "x": "On encadre par <b><i>c’est… qui</i></b> : c’est le sujet."
+   }
+  ],
+  [
+   {
+    "n": "P03",
+    "q": "Combien de phrases dans <i>Il fait nuit. Je dors. Tout est calme.</i> ?",
+    "r": "3",
+    "o": [
+     "1",
+     "2",
+     "3"
+    ],
+    "x": "On compte les <b>majuscules</b> et les <b>points</b>."
+   },
+   {
+    "n": "P03",
+    "q": "Combien de phrases dans <i>Le chat mange.</i> ?",
+    "r": "1",
+    "o": [
+     "1",
+     "2",
+     "3"
+    ],
+    "x": "On compte les <b>majuscules</b> et les <b>points</b>."
+   },
+   {
+    "n": "P03",
+    "q": "Combien de phrases dans <i>Elle chante. Il danse.</i> ?",
+    "r": "2",
+    "o": [
+     "1",
+     "2",
+     "3"
+    ],
+    "x": "On compte les <b>majuscules</b> et les <b>points</b>."
+   }
+  ],
+  [
+   {
+    "n": "G01",
+    "q": "Dans <i>Elle porte un sac.</i>, <i>porte</i> est :",
+    "r": "un verbe",
+    "o": [
+     "un nom",
+     "un verbe"
+    ],
+    "x": "Après un <b>sujet</b> : un verbe ; après un <b>déterminant</b> : un nom."
+   },
+   {
+    "n": "G01",
+    "q": "Dans <i>La porte est ouverte.</i>, <i>porte</i> est :",
+    "r": "un nom",
+    "o": [
+     "un nom",
+     "un verbe"
+    ],
+    "x": "Après un <b>sujet</b> : un verbe ; après un <b>déterminant</b> : un nom."
+   },
+   {
+    "n": "G01",
+    "q": "Dans <i>Tu danses bien.</i>, <i>danses</i> est :",
+    "r": "un verbe",
+    "o": [
+     "un nom",
+     "un verbe"
+    ],
+    "x": "Après un <b>sujet</b> : un verbe ; après un <b>déterminant</b> : un nom."
+   }
+  ],
+  [
+   {
+    "n": "G02",
+    "q": "___ oiseau chante.",
+    "r": "Cet",
+    "o": [
+     "Ce",
+     "Cet",
+     "Cette"
+    ],
+    "x": "<b><i>ce</i></b> : masculin ; <b><i>cet</i></b> : masculin devant une voyelle ; <b><i>cette</i></b> : féminin."
+   },
+   {
+    "n": "G02",
+    "q": "___ fille est gentille.",
+    "r": "Cette",
+    "o": [
+     "Ce",
+     "Cet",
+     "Cette"
+    ],
+    "x": "<b><i>ce</i></b> : masculin ; <b><i>cet</i></b> : masculin devant une voyelle ; <b><i>cette</i></b> : féminin."
+   },
+   {
+    "n": "G02",
+    "q": "___ garçon est drôle.",
+    "r": "Ce",
+    "o": [
+     "Ce",
+     "Cet",
+     "Cette"
+    ],
+    "x": "<b><i>ce</i></b> : masculin ; <b><i>cet</i></b> : masculin devant une voyelle ; <b><i>cette</i></b> : féminin."
+   }
+  ],
+  [
+   {
+    "n": "G10",
+    "q": "des maisons ___ (grand)",
+    "r": "grandes",
+    "o": [
+     "grand",
+     "grande",
+     "grandes"
+    ],
+    "x": "Nom <b>féminin pluriel</b> : l’adjectif prend <i>-es</i>."
+   },
+   {
+    "n": "G10",
+    "q": "des voitures ___ (petit)",
+    "r": "petites",
+    "o": [
+     "petit",
+     "petite",
+     "petites"
+    ],
+    "x": "Nom <b>féminin pluriel</b> : l’adjectif prend <i>-es</i>."
+   },
+   {
+    "n": "G10",
+    "q": "des chemises ___ (vert)",
+    "r": "vertes",
+    "o": [
+     "vert",
+     "verte",
+     "vertes"
+    ],
+    "x": "Nom <b>féminin pluriel</b> : l’adjectif prend <i>-es</i>."
+   }
+  ],
+  [
+   {
+    "n": "V02",
+    "q": "Nous ___ un chat. (<i>avoir</i>)",
+    "r": "avons",
+    "o": [
+     "avez",
+     "avons",
+     "ont"
+    ],
+    "x": "<i>avoir</i> : <b>j’ai, tu as, il a, nous avons, vous avez, ils ont</b>."
+   },
+   {
+    "n": "V02",
+    "q": "J’___ une sœur. (<i>avoir</i>)",
+    "r": "ai",
+    "o": [
+     "ai",
+     "as",
+     "a"
+    ],
+    "x": "<i>avoir</i> : <b>j’ai, tu as, il a, nous avons, vous avez, ils ont</b>."
+   },
+   {
+    "n": "V02",
+    "q": "Vous ___ un jardin. (<i>avoir</i>)",
+    "r": "avez",
+    "o": [
+     "avez",
+     "avons",
+     "ont"
+    ],
+    "x": "<i>avoir</i> : <b>j’ai, tu as, il a, nous avons, vous avez, ils ont</b>."
+   }
+  ],
+  [
+   {
+    "n": "H01",
+    "q": "Ma sœur ___ dix ans.",
+    "r": "a",
+    "o": [
+     "a",
+     "à"
+    ],
+    "x": "On peut dire <b><i>avait</i></b> : <i>a</i> est le verbe <i>avoir</i>."
+   },
+   {
+    "n": "H01",
+    "q": "Le chat ___ soif.",
+    "r": "a",
+    "o": [
+     "a",
+     "à"
+    ],
+    "x": "On peut dire <b><i>avait</i></b> : <i>a</i> est le verbe <i>avoir</i>."
+   },
+   {
+    "n": "H01",
+    "q": "Sami ___ un ballon.",
+    "r": "a",
+    "o": [
+     "a",
+     "à"
+    ],
+    "x": "On peut dire <b><i>avait</i></b> : <i>a</i> est le verbe <i>avoir</i>."
+   }
+  ],
+  [
+   {
+    "n": "H01",
+    "q": "La mer ___ calme ___ bleue.",
+    "r": "est / et",
+    "o": [
+     "est / et",
+     "et / est",
+     "est / est"
+    ],
+    "x": "<i>est</i> = <b><i>était</i></b> ; <i>et</i> = <b><i>et puis</i></b>."
+   },
+   {
+    "n": "H01",
+    "q": "Le film ___ long ___ triste.",
+    "r": "est / et",
+    "o": [
+     "est / et",
+     "et / est",
+     "est / est"
+    ],
+    "x": "<i>est</i> = <b><i>était</i></b> ; <i>et</i> = <b><i>et puis</i></b>."
+   },
+   {
+    "n": "H01",
+    "q": "Mon chat ___ gros ___ doux.",
+    "r": "est / et",
+    "o": [
+     "est / et",
+     "et / est",
+     "est / est"
+    ],
+    "x": "<i>est</i> = <b><i>était</i></b> ; <i>et</i> = <b><i>et puis</i></b>."
    }
   ]
  ]
