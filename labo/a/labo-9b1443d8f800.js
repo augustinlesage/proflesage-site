@@ -64362,6 +64362,190 @@ Object.assign(window.CARTES_FC, {
     "subjonctif"
    ],
    "Le mode dépend du <b>verbe principal</b> : certitude → indicatif ; volonté, doute → subjonctif."
+  ],
+  [
+   "<i>Je constate que tu <b>……</b> en retard. (être)</i>",
+   "es",
+   [
+    "es",
+    "sois"
+   ],
+   "On emploie l’<b>indicatif</b> pour un fait présenté comme réel ou certain (<i>je sais que, je constate que, parce que, pendant que, après que</i>) et le <b>subjonctif</b> pour un fait voulu, souhaité, douteux, craint ou envisagé (<i>je veux que, il faut que, je doute que, bien que, pour que, avant que, à condition que</i>)."
+  ],
+  [
+   "<i>J’exige que tu <b>……</b> à l’heure. (être)</i>",
+   "sois",
+   [
+    "es",
+    "sois"
+   ],
+   "On emploie l’<b>indicatif</b> pour un fait présenté comme réel ou certain (<i>je sais que, je constate que, parce que, pendant que, après que</i>) et le <b>subjonctif</b> pour un fait voulu, souhaité, douteux, craint ou envisagé (<i>je veux que, il faut que, je doute que, bien que, pour que, avant que, à condition que</i>)."
+  ],
+  [
+   "<i>Nous savons qu’il <b>……</b> la vérité. (dire)</i>",
+   "dit",
+   [
+    "dit",
+    "dise"
+   ],
+   "On emploie l’<b>indicatif</b> pour un fait présenté comme réel ou certain (<i>je sais que, je constate que, parce que, pendant que, après que</i>) et le <b>subjonctif</b> pour un fait voulu, souhaité, douteux, craint ou envisagé (<i>je veux que, il faut que, je doute que, bien que, pour que, avant que, à condition que</i>)."
+  ],
+  [
+   "<i>Nous voulons qu’il <b>……</b> la vérité. (dire)</i>",
+   "dise",
+   [
+    "dit",
+    "dise"
+   ],
+   "On emploie l’<b>indicatif</b> pour un fait présenté comme réel ou certain (<i>je sais que, je constate que, parce que, pendant que, après que</i>) et le <b>subjonctif</b> pour un fait voulu, souhaité, douteux, craint ou envisagé (<i>je veux que, il faut que, je doute que, bien que, pour que, avant que, à condition que</i>)."
+  ],
+  [
+   "<i>Pendant que tu <b>……</b>, je cuisine. (lire)</i>",
+   "lis",
+   [
+    "lis",
+    "lises"
+   ],
+   "On emploie l’<b>indicatif</b> pour un fait présenté comme réel ou certain (<i>je sais que, je constate que, parce que, pendant que, après que</i>) et le <b>subjonctif</b> pour un fait voulu, souhaité, douteux, craint ou envisagé (<i>je veux que, il faut que, je doute que, bien que, pour que, avant que, à condition que</i>)."
+  ],
+  [
+   "<i>Pour que tu <b>……</b> , je t’explique. (comprendre)</i>",
+   "comprennes",
+   [
+    "comprends",
+    "comprennes"
+   ],
+   "On emploie l’<b>indicatif</b> pour un fait présenté comme réel ou certain (<i>je sais que, je constate que, parce que, pendant que, après que</i>) et le <b>subjonctif</b> pour un fait voulu, souhaité, douteux, craint ou envisagé (<i>je veux que, il faut que, je doute que, bien que, pour que, avant que, à condition que</i>)."
+  ],
+  [
+   "<i>Il est évident qu’elle <b>……</b> fatiguée. (être)</i>",
+   "est",
+   [
+    "est",
+    "soit"
+   ],
+   "On emploie l’<b>indicatif</b> pour un fait présenté comme réel ou certain (<i>je sais que, je constate que, parce que, pendant que, après que</i>) et le <b>subjonctif</b> pour un fait voulu, souhaité, douteux, craint ou envisagé (<i>je veux que, il faut que, je doute que, bien que, pour que, avant que, à condition que</i>)."
+  ],
+  [
+   "<i>Il est dommage qu’elle <b>……</b> fatiguée. (être)</i>",
+   "soit",
+   [
+    "est",
+    "soit"
+   ],
+   "On emploie l’<b>indicatif</b> pour un fait présenté comme réel ou certain (<i>je sais que, je constate que, parce que, pendant que, après que</i>) et le <b>subjonctif</b> pour un fait voulu, souhaité, douteux, craint ou envisagé (<i>je veux que, il faut que, je doute que, bien que, pour que, avant que, à condition que</i>)."
+  ],
+  [
+   "<i>Parce qu’il <b>……</b> froid, je mets un bonnet. (faire)</i>",
+   "fait",
+   [
+    "fait",
+    "fasse"
+   ],
+   "On emploie l’<b>indicatif</b> pour un fait présenté comme réel ou certain (<i>je sais que, je constate que, parce que, pendant que, après que</i>) et le <b>subjonctif</b> pour un fait voulu, souhaité, douteux, craint ou envisagé (<i>je veux que, il faut que, je doute que, bien que, pour que, avant que, à condition que</i>)."
+  ],
+  [
+   "<i>À condition qu’il <b>……</b> beau, nous irons. (faire)</i>",
+   "fasse",
+   [
+    "fait",
+    "fasse"
+   ],
+   "On emploie l’<b>indicatif</b> pour un fait présenté comme réel ou certain (<i>je sais que, je constate que, parce que, pendant que, après que</i>) et le <b>subjonctif</b> pour un fait voulu, souhaité, douteux, craint ou envisagé (<i>je veux que, il faut que, je doute que, bien que, pour que, avant que, à condition que</i>)."
+  ],
+  [
+   "<i>Je suis sûr que tu <b>……</b> réussir. (pouvoir)</i>",
+   "peux",
+   [
+    "peux",
+    "puisses"
+   ],
+   "On emploie l’<b>indicatif</b> pour un fait présenté comme réel ou certain (<i>je sais que, je constate que, parce que, pendant que, après que</i>) et le <b>subjonctif</b> pour un fait voulu, souhaité, douteux, craint ou envisagé (<i>je veux que, il faut que, je doute que, bien que, pour que, avant que, à condition que</i>)."
+  ],
+  [
+   "<i>Je doute que tu <b>……</b> réussir. (pouvoir)</i>",
+   "puisses",
+   [
+    "peux",
+    "puisses"
+   ],
+   "On emploie l’<b>indicatif</b> pour un fait présenté comme réel ou certain (<i>je sais que, je constate que, parce que, pendant que, après que</i>) et le <b>subjonctif</b> pour un fait voulu, souhaité, douteux, craint ou envisagé (<i>je veux que, il faut que, je doute que, bien que, pour que, avant que, à condition que</i>)."
+  ],
+  [
+   "<i>Je remarque qu’il <b>……</b> souvent. (sourire)</i>",
+   "sourit",
+   [
+    "sourit",
+    "sourie"
+   ],
+   "On emploie l’<b>indicatif</b> pour un fait présenté comme réel ou certain (<i>je sais que, je constate que, parce que, pendant que, après que</i>) et le <b>subjonctif</b> pour un fait voulu, souhaité, douteux, craint ou envisagé (<i>je veux que, il faut que, je doute que, bien que, pour que, avant que, à condition que</i>)."
+  ],
+  [
+   "<i>Il faut que vous <b>……</b> ce livre. (lire)</i>",
+   "lisiez",
+   [
+    "lisez",
+    "lisiez"
+   ],
+   "On emploie l’<b>indicatif</b> pour un fait présenté comme réel ou certain (<i>je sais que, je constate que, parce que, pendant que, après que</i>) et le <b>subjonctif</b> pour un fait voulu, souhaité, douteux, craint ou envisagé (<i>je veux que, il faut que, je doute que, bien que, pour que, avant que, à condition que</i>)."
+  ],
+  [
+   "<i>Tu affirmes qu’elle <b>……</b> partie. (être)</i>",
+   "est",
+   [
+    "est",
+    "soit"
+   ],
+   "On emploie l’<b>indicatif</b> pour un fait présenté comme réel ou certain (<i>je sais que, je constate que, parce que, pendant que, après que</i>) et le <b>subjonctif</b> pour un fait voulu, souhaité, douteux, craint ou envisagé (<i>je veux que, il faut que, je doute que, bien que, pour que, avant que, à condition que</i>)."
+  ],
+  [
+   "<i>J’attends qu’elle <b>……</b> revenue. (être)</i>",
+   "soit",
+   [
+    "est",
+    "soit"
+   ],
+   "On emploie l’<b>indicatif</b> pour un fait présenté comme réel ou certain (<i>je sais que, je constate que, parce que, pendant que, après que</i>) et le <b>subjonctif</b> pour un fait voulu, souhaité, douteux, craint ou envisagé (<i>je veux que, il faut que, je doute que, bien que, pour que, avant que, à condition que</i>)."
+  ],
+  [
+   "Quelle phrase contient un verbe au subjonctif ?",
+   "Il faut que tu viennes.",
+   [
+    "Il faut que tu viennes.",
+    "Je sais que tu viens.",
+    "Tu viendras demain."
+   ],
+   "On emploie l’<b>indicatif</b> pour un fait présenté comme réel ou certain (<i>je sais que, je constate que, parce que, pendant que, après que</i>) et le <b>subjonctif</b> pour un fait voulu, souhaité, douteux, craint ou envisagé (<i>je veux que, il faut que, je doute que, bien que, pour que, avant que, à condition que</i>)."
+  ],
+  [
+   "Quelle expression est suivie de l’indicatif ?",
+   "après que",
+   [
+    "après que",
+    "avant que",
+    "bien que"
+   ],
+   "On emploie l’<b>indicatif</b> pour un fait présenté comme réel ou certain (<i>je sais que, je constate que, parce que, pendant que, après que</i>) et le <b>subjonctif</b> pour un fait voulu, souhaité, douteux, craint ou envisagé (<i>je veux que, il faut que, je doute que, bien que, pour que, avant que, à condition que</i>)."
+  ],
+  [
+   "Quelle expression est suivie du subjonctif ?",
+   "pour que",
+   [
+    "pour que",
+    "parce que",
+    "pendant que"
+   ],
+   "On emploie l’<b>indicatif</b> pour un fait présenté comme réel ou certain (<i>je sais que, je constate que, parce que, pendant que, après que</i>) et le <b>subjonctif</b> pour un fait voulu, souhaité, douteux, craint ou envisagé (<i>je veux que, il faut que, je doute que, bien que, pour que, avant que, à condition que</i>)."
+  ],
+  [
+   "Quelle phrase contient un verbe à l’indicatif ?",
+   "Je vois que tu ris.",
+   [
+    "Je vois que tu ris.",
+    "Je veux que tu ries.",
+    "Il faut que tu ries."
+   ],
+   "On emploie l’<b>indicatif</b> pour un fait présenté comme réel ou certain (<i>je sais que, je constate que, parce que, pendant que, après que</i>) et le <b>subjonctif</b> pour un fait voulu, souhaité, douteux, craint ou envisagé (<i>je veux que, il faut que, je doute que, bien que, pour que, avant que, à condition que</i>)."
   ]
  ],
  "ceint:conjugaison-3-bleue": [
@@ -68551,6 +68735,66 @@ Object.assign(window.CARTES_FC, {
     "courèrent"
    ],
    "Au passé simple, les verbes en <i>-er</i> se terminent par <b><i>-a, -èrent</i></b> (avec <i>-ea</i> pour <i>manger</i>) ; les autres par <b><i>-it, -irent</i></b>, <b><i>-ut, -urent</i></b> ou <b><i>-int, -inrent</i></b> (<i>venir</i>)."
+  ],
+  [
+   "Le géant <b>……</b> <span class=\"vb-inf\">(tendre · passé simple)</span> la main.",
+   "tendit",
+   [
+    "tendit",
+    "tenda",
+    "tendut"
+   ],
+   "Au passé simple, les terminaisons des 3<sup>es</sup> personnes sont <b>-a / -èrent</b> (verbes en <i>-er</i>), <b>-it / -irent</b> ou <b>-ut / -urent</b> (autres verbes) : <i>il tendit, ils apparurent, il but, ils crurent</i>."
+  ],
+  [
+   "Les fées <b>……</b> <span class=\"vb-inf\">(apparaitre · passé simple)</span> dans la clairière.",
+   "apparurent",
+   [
+    "apparurent",
+    "apparaissèrent",
+    "apparirent"
+   ],
+   "Au passé simple, les terminaisons des 3<sup>es</sup> personnes sont <b>-a / -èrent</b> (verbes en <i>-er</i>), <b>-it / -irent</b> ou <b>-ut / -urent</b> (autres verbes) : <i>il tendit, ils apparurent, il but, ils crurent</i>."
+  ],
+  [
+   "L’ogre <b>……</b> <span class=\"vb-inf\">(boire · passé simple)</span> un tonneau de vin.",
+   "but",
+   [
+    "but",
+    "boit",
+    "buva"
+   ],
+   "Au passé simple, les terminaisons des 3<sup>es</sup> personnes sont <b>-a / -èrent</b> (verbes en <i>-er</i>), <b>-it / -irent</b> ou <b>-ut / -urent</b> (autres verbes) : <i>il tendit, ils apparurent, il but, ils crurent</i>."
+  ],
+  [
+   "Les paysans <b>……</b> <span class=\"vb-inf\">(croire · passé simple)</span> le marchand.",
+   "crurent",
+   [
+    "crurent",
+    "croyèrent",
+    "crurirent"
+   ],
+   "Au passé simple, les terminaisons des 3<sup>es</sup> personnes sont <b>-a / -èrent</b> (verbes en <i>-er</i>), <b>-it / -irent</b> ou <b>-ut / -urent</b> (autres verbes) : <i>il tendit, ils apparurent, il but, ils crurent</i>."
+  ],
+  [
+   "La reine <b>……</b> <span class=\"vb-inf\">(lire · passé simple)</span> la lettre.",
+   "lut",
+   [
+    "lut",
+    "lit",
+    "lisa"
+   ],
+   "Au passé simple, les terminaisons des 3<sup>es</sup> personnes sont <b>-a / -èrent</b> (verbes en <i>-er</i>), <b>-it / -irent</b> ou <b>-ut / -urent</b> (autres verbes) : <i>il tendit, ils apparurent, il but, ils crurent</i>."
+  ],
+  [
+   "Les loups <b>……</b> <span class=\"vb-inf\">(s’enfuir · passé simple)</span> dans la forêt.",
+   "s’enfuirent",
+   [
+    "s’enfuirent",
+    "s’enfuyèrent",
+    "s’enfurent"
+   ],
+   "Au passé simple, les terminaisons des 3<sup>es</sup> personnes sont <b>-a / -èrent</b> (verbes en <i>-er</i>), <b>-it / -irent</b> ou <b>-ut / -urent</b> (autres verbes) : <i>il tendit, ils apparurent, il but, ils crurent</i>."
   ]
  ],
  "ceint:conjugaison-5-bleue": [
@@ -70955,6 +71199,178 @@ Object.assign(window.CARTES_FC, {
    "À l’impératif, le pronom complément se place <b>après le verbe</b>, relié par un <b>trait d’union</b> (<i>bois-le, dites-le-moi</i>). Devant <i>en</i> et <i>y</i>, la 2<sup>e</sup> personne du singulier des verbes en <i>-er</i> reprend un <b>-s</b> pour la liaison : <i>manges-en, vas-y</i>."
   ]
  ],
+ "ceint:conjugaison-6-bleue": [
+  [
+   "<i>Hier, Malik ___ au marché.</i>",
+   "est allé",
+   [
+    "est allé",
+    "a allé",
+    "est allée"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, nous ___ nos devoirs.</i>",
+   "avons fait",
+   [
+    "avons fait",
+    "sommes faits",
+    "faisons"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, Sarah ___ en retard.</i>",
+   "est arrivée",
+   [
+    "est arrivée",
+    "a arrivé",
+    "est arrivé"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, les enfants ___ dans la piscine.</i>",
+   "ont nagé",
+   [
+    "ont nagé",
+    "sont nagés",
+    "ont nagés"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, mes cousines ___ à la maison.</i>",
+   "sont restées",
+   [
+    "sont restées",
+    "ont resté",
+    "sont restés"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, tu ___ ta grand-mère.</i>",
+   "as appelé",
+   [
+    "as appelé",
+    "es appelé",
+    "as appeler"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, le chat ___ du toit.</i>",
+   "est tombé",
+   [
+    "est tombé",
+    "a tombé",
+    "tombé"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, vous ___ un gâteau.</i>",
+   "avez préparé",
+   [
+    "avez préparé",
+    "êtes préparés",
+    "avez préparer"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, mon père ___ très tard.</i>",
+   "est rentré",
+   [
+    "est rentré",
+    "a rentré",
+    "rentré"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, nous ___ un bon film.</i>",
+   "avons vu",
+   [
+    "avons vu",
+    "sommes vus",
+    "avons vus"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, ma sœur ___ à 7 heures.</i>",
+   "est née",
+   [
+    "est née",
+    "a né",
+    "est né"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Hier, Adam et Lou ___ de chez eux à 8 heures.</i>",
+   "sont sortis",
+   [
+    "sont sortis",
+    "ont sorti",
+    "sont sorti"
+   ],
+   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Ce matin, Inès ___ de bonne heure.</i>",
+   "s’est levée",
+   [
+    "s’est levée",
+    "a levé",
+    "s’est levé"
+   ],
+   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Ce matin, nous ___ le bus.</i>",
+   "avons pris",
+   [
+    "avons pris",
+    "sommes pris",
+    "avons prit"
+   ],
+   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Ce matin, mes frères ___ à l’école à pied.</i>",
+   "sont allés",
+   [
+    "sont allés",
+    "ont allé",
+    "sont allé"
+   ],
+   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Ce matin, tu ___ ton petit déjeuner.</i>",
+   "as mangé",
+   [
+    "as mangé",
+    "es mangé",
+    "as manger"
+   ],
+   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
+  ],
+  [
+   "<i>Ce matin, les filles ___ en retard.</i>",
+   "sont arrivées",
+   [
+    "sont arrivées",
+    "ont arrivé",
+    "sont arrivés"
+   ],
+   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
+  ]
+ ],
  "ceint:grammaire-3-blanche": [
   [
    "<i>Il s’est couvert parce qu’il avait froid.</i> La subordonnée exprime…",
@@ -72320,6 +72736,206 @@ Object.assign(window.CARTES_FC, {
     "apposition"
    ],
    "Pour trouver une fonction, on observe le <b>mot complété</b> (nom ou verbe), le <b>verbe</b> (attributif, transitif, au passif) et les <b>manipulations</b> : déplacer, supprimer, remplacer par un pronom."
+  ],
+  [
+   "Dans <i>L’élève qui a gagné recevra un prix.</i>, analyse <i>qui a gagné</i> :",
+   "relative, complément de l’antécédent <i>élève</i>",
+   [
+    "relative, complément de l’antécédent <i>élève</i>",
+    "complétive, COD",
+    "circonstancielle de cause"
+   ],
+   "Pour analyser une phrase complexe : 1) repérer les <b>verbes conjugués</b> ; 2) délimiter les <b>propositions</b> ; 3) trouver les <b>mots subordonnants</b> ; 4) donner la <b>nature</b> et la <b>fonction</b> de chaque subordonnée."
+  ],
+  [
+   "Dans <i>Je crains qu’il ne soit trop tard.</i>, analyse <i>qu’il ne soit trop tard</i> :",
+   "complétive, COD de <i>crains</i>",
+   [
+    "complétive, COD de <i>crains</i>",
+    "relative, complément de l’antécédent",
+    "circonstancielle de temps"
+   ],
+   "Pour analyser une phrase complexe : 1) repérer les <b>verbes conjugués</b> ; 2) délimiter les <b>propositions</b> ; 3) trouver les <b>mots subordonnants</b> ; 4) donner la <b>nature</b> et la <b>fonction</b> de chaque subordonnée."
+  ],
+  [
+   "Dans <i>Comme il était malade, il est resté chez lui.</i>, analyse <i>Comme il était malade</i> :",
+   "circonstancielle de cause",
+   [
+    "circonstancielle de cause",
+    "complétive, COD",
+    "relative"
+   ],
+   "Pour analyser une phrase complexe : 1) repérer les <b>verbes conjugués</b> ; 2) délimiter les <b>propositions</b> ; 3) trouver les <b>mots subordonnants</b> ; 4) donner la <b>nature</b> et la <b>fonction</b> de chaque subordonnée."
+  ],
+  [
+   "Dans <i>Nous partirons dès que le soleil se lèvera.</i>, analyse <i>dès que le soleil se lèvera</i> :",
+   "circonstancielle de temps",
+   [
+    "circonstancielle de temps",
+    "circonstancielle de cause",
+    "complétive, COD"
+   ],
+   "Pour analyser une phrase complexe : 1) repérer les <b>verbes conjugués</b> ; 2) délimiter les <b>propositions</b> ; 3) trouver les <b>mots subordonnants</b> ; 4) donner la <b>nature</b> et la <b>fonction</b> de chaque subordonnée."
+  ],
+  [
+   "Dans <i>Il travaille pour que ses enfants soient heureux.</i>, analyse <i>pour que ses enfants soient heureux</i> :",
+   "circonstancielle de but",
+   [
+    "circonstancielle de but",
+    "circonstancielle de conséquence",
+    "complétive, COD"
+   ],
+   "Pour analyser une phrase complexe : 1) repérer les <b>verbes conjugués</b> ; 2) délimiter les <b>propositions</b> ; 3) trouver les <b>mots subordonnants</b> ; 4) donner la <b>nature</b> et la <b>fonction</b> de chaque subordonnée."
+  ],
+  [
+   "Dans <i>Bien qu’elle soit timide, elle a chanté.</i>, analyse <i>Bien qu’elle soit timide</i> :",
+   "circonstancielle de concession",
+   [
+    "circonstancielle de concession",
+    "circonstancielle de cause",
+    "relative"
+   ],
+   "Pour analyser une phrase complexe : 1) repérer les <b>verbes conjugués</b> ; 2) délimiter les <b>propositions</b> ; 3) trouver les <b>mots subordonnants</b> ; 4) donner la <b>nature</b> et la <b>fonction</b> de chaque subordonnée."
+  ],
+  [
+   "Dans <i>Je me demande où il habite.</i>, analyse <i>où il habite</i> :",
+   "interrogative indirecte, COD",
+   [
+    "interrogative indirecte, COD",
+    "relative, complément de l’antécédent",
+    "circonstancielle de lieu"
+   ],
+   "Pour analyser une phrase complexe : 1) repérer les <b>verbes conjugués</b> ; 2) délimiter les <b>propositions</b> ; 3) trouver les <b>mots subordonnants</b> ; 4) donner la <b>nature</b> et la <b>fonction</b> de chaque subordonnée."
+  ],
+  [
+   "Dans <i>La maison où il habite est ancienne.</i>, analyse <i>où il habite</i> :",
+   "relative, complément de l’antécédent <i>maison</i>",
+   [
+    "relative, complément de l’antécédent <i>maison</i>",
+    "interrogative indirecte, COD",
+    "circonstancielle de lieu"
+   ],
+   "Pour analyser une phrase complexe : 1) repérer les <b>verbes conjugués</b> ; 2) délimiter les <b>propositions</b> ; 3) trouver les <b>mots subordonnants</b> ; 4) donner la <b>nature</b> et la <b>fonction</b> de chaque subordonnée."
+  ],
+  [
+   "Dans <i>Ce gâteau semble délicieux.</i>, quelle est la fonction de <i>délicieux</i> ?",
+   "attribut du sujet",
+   [
+    "attribut du sujet",
+    "épithète",
+    "COD"
+   ],
+   "Pour analyser une phrase complexe : 1) repérer les <b>verbes conjugués</b> ; 2) délimiter les <b>propositions</b> ; 3) trouver les <b>mots subordonnants</b> ; 4) donner la <b>nature</b> et la <b>fonction</b> de chaque subordonnée."
+  ],
+  [
+   "Dans <i>Le juge a déclaré l’accusé innocent.</i>, quelle est la fonction de <i>innocent</i> ?",
+   "attribut du COD",
+   [
+    "attribut du COD",
+    "attribut du sujet",
+    "épithète"
+   ],
+   "Pour analyser une phrase complexe : 1) repérer les <b>verbes conjugués</b> ; 2) délimiter les <b>propositions</b> ; 3) trouver les <b>mots subordonnants</b> ; 4) donner la <b>nature</b> et la <b>fonction</b> de chaque subordonnée."
+  ],
+  [
+   "Dans <i>Le château a été construit par un roi.</i>, quelle est la fonction de <i>par un roi</i> ?",
+   "complément d’agent",
+   [
+    "complément d’agent",
+    "complément de lieu",
+    "COI"
+   ],
+   "Pour analyser une phrase complexe : 1) repérer les <b>verbes conjugués</b> ; 2) délimiter les <b>propositions</b> ; 3) trouver les <b>mots subordonnants</b> ; 4) donner la <b>nature</b> et la <b>fonction</b> de chaque subordonnée."
+  ],
+  [
+   "Dans <i>Elle s’en souvient très bien.</i>, quelle est la fonction de <i>en</i> ?",
+   "COI",
+   [
+    "COI",
+    "COD",
+    "complément de phrase"
+   ],
+   "Pour analyser une phrase complexe : 1) repérer les <b>verbes conjugués</b> ; 2) délimiter les <b>propositions</b> ; 3) trouver les <b>mots subordonnants</b> ; 4) donner la <b>nature</b> et la <b>fonction</b> de chaque subordonnée."
+  ],
+  [
+   "Dans <i>Il marchait vite car il était en retard.</i>, quelle est la nature de <i>car</i> ?",
+   "conjonction de coordination",
+   [
+    "conjonction de coordination",
+    "conjonction de subordination",
+    "adverbe"
+   ],
+   "Les mots de liaison n’ont pas tous la même nature : <b>conjonctions de coordination</b> (<i>mais, ou, et, or, ni, car</i>), <b>conjonctions de subordination</b> (<i>que, quand, puisque, si</i>…), <b>pronoms relatifs</b> (<i>qui, que, dont, où</i>), <b>adverbes</b> (<i>donc, souvent</i>), <b>prépositions</b> (<i>malgré, avec, de</i>)."
+  ],
+  [
+   "Dans <i>Puisque tu es là, aide-moi.</i>, quelle est la nature de <i>Puisque</i> ?",
+   "conjonction de subordination",
+   [
+    "conjonction de subordination",
+    "conjonction de coordination",
+    "pronom relatif"
+   ],
+   "Les mots de liaison n’ont pas tous la même nature : <b>conjonctions de coordination</b> (<i>mais, ou, et, or, ni, car</i>), <b>conjonctions de subordination</b> (<i>que, quand, puisque, si</i>…), <b>pronoms relatifs</b> (<i>qui, que, dont, où</i>), <b>adverbes</b> (<i>donc, souvent</i>), <b>prépositions</b> (<i>malgré, avec, de</i>)."
+  ],
+  [
+   "Dans <i>C’est le stylo dont j’ai besoin.</i>, quelle est la nature de <i>dont</i> ?",
+   "pronom relatif",
+   [
+    "pronom relatif",
+    "conjonction de subordination",
+    "préposition"
+   ],
+   "Les mots de liaison n’ont pas tous la même nature : <b>conjonctions de coordination</b> (<i>mais, ou, et, or, ni, car</i>), <b>conjonctions de subordination</b> (<i>que, quand, puisque, si</i>…), <b>pronoms relatifs</b> (<i>qui, que, dont, où</i>), <b>adverbes</b> (<i>donc, souvent</i>), <b>prépositions</b> (<i>malgré, avec, de</i>)."
+  ],
+  [
+   "Dans <i>Il est donc parti.</i>, quelle est la nature de <i>donc</i> ?",
+   "adverbe",
+   [
+    "adverbe",
+    "conjonction de coordination",
+    "préposition"
+   ],
+   "Les mots de liaison n’ont pas tous la même nature : <b>conjonctions de coordination</b> (<i>mais, ou, et, or, ni, car</i>), <b>conjonctions de subordination</b> (<i>que, quand, puisque, si</i>…), <b>pronoms relatifs</b> (<i>qui, que, dont, où</i>), <b>adverbes</b> (<i>donc, souvent</i>), <b>prépositions</b> (<i>malgré, avec, de</i>)."
+  ],
+  [
+   "Dans <i>Elle chante souvent.</i>, quelle est la nature de <i>souvent</i> ?",
+   "adverbe",
+   [
+    "adverbe",
+    "adjectif",
+    "préposition"
+   ],
+   "Les mots de liaison n’ont pas tous la même nature : <b>conjonctions de coordination</b> (<i>mais, ou, et, or, ni, car</i>), <b>conjonctions de subordination</b> (<i>que, quand, puisque, si</i>…), <b>pronoms relatifs</b> (<i>qui, que, dont, où</i>), <b>adverbes</b> (<i>donc, souvent</i>), <b>prépositions</b> (<i>malgré, avec, de</i>)."
+  ],
+  [
+   "Dans <i>Il a agi malgré le danger.</i>, quelle est la nature de <i>malgré</i> ?",
+   "préposition",
+   [
+    "préposition",
+    "adverbe",
+    "conjonction de subordination"
+   ],
+   "Les mots de liaison n’ont pas tous la même nature : <b>conjonctions de coordination</b> (<i>mais, ou, et, or, ni, car</i>), <b>conjonctions de subordination</b> (<i>que, quand, puisque, si</i>…), <b>pronoms relatifs</b> (<i>qui, que, dont, où</i>), <b>adverbes</b> (<i>donc, souvent</i>), <b>prépositions</b> (<i>malgré, avec, de</i>)."
+  ],
+  [
+   "Dans <i>Je ne sais pas si elle viendra.</i>, quelle est la nature de <i>si</i> ?",
+   "conjonction de subordination",
+   [
+    "conjonction de subordination",
+    "pronom relatif",
+    "adverbe d’intensité"
+   ],
+   "Les mots de liaison n’ont pas tous la même nature : <b>conjonctions de coordination</b> (<i>mais, ou, et, or, ni, car</i>), <b>conjonctions de subordination</b> (<i>que, quand, puisque, si</i>…), <b>pronoms relatifs</b> (<i>qui, que, dont, où</i>), <b>adverbes</b> (<i>donc, souvent</i>), <b>prépositions</b> (<i>malgré, avec, de</i>)."
+  ],
+  [
+   "Dans <i>Lequel veux-tu ?</i>, quelle est la nature de <i>Lequel</i> ?",
+   "pronom interrogatif",
+   [
+    "pronom interrogatif",
+    "pronom relatif",
+    "déterminant"
+   ],
+   "Les mots de liaison n’ont pas tous la même nature : <b>conjonctions de coordination</b> (<i>mais, ou, et, or, ni, car</i>), <b>conjonctions de subordination</b> (<i>que, quand, puisque, si</i>…), <b>pronoms relatifs</b> (<i>qui, que, dont, où</i>), <b>adverbes</b> (<i>donc, souvent</i>), <b>prépositions</b> (<i>malgré, avec, de</i>)."
   ]
  ],
  "ceint:grammaire-3-orange": [
@@ -74582,6 +75198,196 @@ Object.assign(window.CARTES_FC, {
     "Il annonce, puisqu’il part."
    ],
    "La complétive complète le verbe : <i>espérer <b>quoi</b> ?</i> → <i>que tu vas bien</i>."
+  ],
+  [
+   "Dans <i>Je sais que tu as raison.</i>, la subordonnée introduite par <i>que</i> est…",
+   "complétive",
+   [
+    "complétive",
+    "relative"
+   ],
+   "La <b>subordonnée complétive</b> est introduite par la conjonction <b><i>que</i></b> (ou <i>qu’</i>) et complète un verbe : elle est le plus souvent <b>COD</b> (<i>Je crois que…</i> → <i>Je le crois</i>). Ne pas confondre avec la <b>relative</b>, introduite par un pronom relatif qui reprend un nom (antécédent)."
+  ],
+  [
+   "Dans <i>Le livre que tu lis est passionnant.</i>, la subordonnée introduite par <i>que</i> est…",
+   "relative",
+   [
+    "complétive",
+    "relative"
+   ],
+   "La <b>subordonnée complétive</b> est introduite par la conjonction <b><i>que</i></b> (ou <i>qu’</i>) et complète un verbe : elle est le plus souvent <b>COD</b> (<i>Je crois que…</i> → <i>Je le crois</i>). Ne pas confondre avec la <b>relative</b>, introduite par un pronom relatif qui reprend un nom (antécédent)."
+  ],
+  [
+   "Dans <i>Elle espère que nous viendrons.</i>, la subordonnée introduite par <i>que</i> est…",
+   "complétive",
+   [
+    "complétive",
+    "relative"
+   ],
+   "La <b>subordonnée complétive</b> est introduite par la conjonction <b><i>que</i></b> (ou <i>qu’</i>) et complète un verbe : elle est le plus souvent <b>COD</b> (<i>Je crois que…</i> → <i>Je le crois</i>). Ne pas confondre avec la <b>relative</b>, introduite par un pronom relatif qui reprend un nom (antécédent)."
+  ],
+  [
+   "Dans <i>La chanson que j’écoute est triste.</i>, la subordonnée introduite par <i>que</i> est…",
+   "relative",
+   [
+    "complétive",
+    "relative"
+   ],
+   "La <b>subordonnée complétive</b> est introduite par la conjonction <b><i>que</i></b> (ou <i>qu’</i>) et complète un verbe : elle est le plus souvent <b>COD</b> (<i>Je crois que…</i> → <i>Je le crois</i>). Ne pas confondre avec la <b>relative</b>, introduite par un pronom relatif qui reprend un nom (antécédent)."
+  ],
+  [
+   "Dans <i>Il dit qu’il est malade.</i>, la subordonnée introduite par <i>que</i> est…",
+   "complétive",
+   [
+    "complétive",
+    "relative"
+   ],
+   "La <b>subordonnée complétive</b> est introduite par la conjonction <b><i>que</i></b> (ou <i>qu’</i>) et complète un verbe : elle est le plus souvent <b>COD</b> (<i>Je crois que…</i> → <i>Je le crois</i>). Ne pas confondre avec la <b>relative</b>, introduite par un pronom relatif qui reprend un nom (antécédent)."
+  ],
+  [
+   "Dans <i>Le gâteau que maman a fait est délicieux.</i>, la subordonnée introduite par <i>que</i> est…",
+   "relative",
+   [
+    "complétive",
+    "relative"
+   ],
+   "La <b>subordonnée complétive</b> est introduite par la conjonction <b><i>que</i></b> (ou <i>qu’</i>) et complète un verbe : elle est le plus souvent <b>COD</b> (<i>Je crois que…</i> → <i>Je le crois</i>). Ne pas confondre avec la <b>relative</b>, introduite par un pronom relatif qui reprend un nom (antécédent)."
+  ],
+  [
+   "Dans <i>Nous pensons que le film va plaire.</i>, la subordonnée introduite par <i>que</i> est…",
+   "complétive",
+   [
+    "complétive",
+    "relative"
+   ],
+   "La <b>subordonnée complétive</b> est introduite par la conjonction <b><i>que</i></b> (ou <i>qu’</i>) et complète un verbe : elle est le plus souvent <b>COD</b> (<i>Je crois que…</i> → <i>Je le crois</i>). Ne pas confondre avec la <b>relative</b>, introduite par un pronom relatif qui reprend un nom (antécédent)."
+  ],
+  [
+   "Dans <i>Les amis que j’ai invités sont arrivés.</i>, la subordonnée introduite par <i>que</i> est…",
+   "relative",
+   [
+    "complétive",
+    "relative"
+   ],
+   "La <b>subordonnée complétive</b> est introduite par la conjonction <b><i>que</i></b> (ou <i>qu’</i>) et complète un verbe : elle est le plus souvent <b>COD</b> (<i>Je crois que…</i> → <i>Je le crois</i>). Ne pas confondre avec la <b>relative</b>, introduite par un pronom relatif qui reprend un nom (antécédent)."
+  ],
+  [
+   "Dans <i>On raconte que ce château est hanté.</i>, la subordonnée introduite par <i>que</i> est…",
+   "complétive",
+   [
+    "complétive",
+    "relative"
+   ],
+   "La <b>subordonnée complétive</b> est introduite par la conjonction <b><i>que</i></b> (ou <i>qu’</i>) et complète un verbe : elle est le plus souvent <b>COD</b> (<i>Je crois que…</i> → <i>Je le crois</i>). Ne pas confondre avec la <b>relative</b>, introduite par un pronom relatif qui reprend un nom (antécédent)."
+  ],
+  [
+   "Dans <i>Je veux que tu ranges ta chambre.</i>, la subordonnée introduite par <i>que</i> est…",
+   "complétive",
+   [
+    "complétive",
+    "relative"
+   ],
+   "La <b>subordonnée complétive</b> est introduite par la conjonction <b><i>que</i></b> (ou <i>qu’</i>) et complète un verbe : elle est le plus souvent <b>COD</b> (<i>Je crois que…</i> → <i>Je le crois</i>). Ne pas confondre avec la <b>relative</b>, introduite par un pronom relatif qui reprend un nom (antécédent)."
+  ],
+  [
+   "Dans <i>Je crois qu’il pleuvra.</i>, quelle est la fonction de la subordonnée ?",
+   "COD du verbe <i>crois</i>",
+   [
+    "COD du verbe <i>crois</i>",
+    "sujet du verbe",
+    "complément de phrase"
+   ],
+   "La <b>subordonnée complétive</b> est introduite par la conjonction <b><i>que</i></b> (ou <i>qu’</i>) et complète un verbe : elle est le plus souvent <b>COD</b> (<i>Je crois que…</i> → <i>Je le crois</i>). Ne pas confondre avec la <b>relative</b>, introduite par un pronom relatif qui reprend un nom (antécédent)."
+  ],
+  [
+   "Dans <i>Je souhaite que tu réussisses.</i>, le mot <i>que</i> est…",
+   "une conjonction de subordination",
+   [
+    "une conjonction de subordination",
+    "un pronom relatif",
+    "un adverbe"
+   ],
+   "La <b>subordonnée complétive</b> est introduite par la conjonction <b><i>que</i></b> (ou <i>qu’</i>) et complète un verbe : elle est le plus souvent <b>COD</b> (<i>Je crois que…</i> → <i>Je le crois</i>). Ne pas confondre avec la <b>relative</b>, introduite par un pronom relatif qui reprend un nom (antécédent)."
+  ],
+  [
+   "Dans <i>Le film que j’ai vu était drôle.</i>, le mot <i>que</i> est…",
+   "un pronom relatif",
+   [
+    "un pronom relatif",
+    "une conjonction de subordination",
+    "un déterminant"
+   ],
+   "La <b>subordonnée complétive</b> est introduite par la conjonction <b><i>que</i></b> (ou <i>qu’</i>) et complète un verbe : elle est le plus souvent <b>COD</b> (<i>Je crois que…</i> → <i>Je le crois</i>). Ne pas confondre avec la <b>relative</b>, introduite par un pronom relatif qui reprend un nom (antécédent)."
+  ],
+  [
+   "Par quel pronom peut-on remplacer la complétive dans <i>Il annonce qu’il part.</i> ?",
+   "le (<i>Il l’annonce</i>)",
+   [
+    "le (<i>Il l’annonce</i>)",
+    "lui (<i>Il lui annonce</i>)",
+    "y (<i>Il y annonce</i>)"
+   ],
+   "La <b>subordonnée complétive</b> est introduite par la conjonction <b><i>que</i></b> (ou <i>qu’</i>) et complète un verbe : elle est le plus souvent <b>COD</b> (<i>Je crois que…</i> → <i>Je le crois</i>). Ne pas confondre avec la <b>relative</b>, introduite par un pronom relatif qui reprend un nom (antécédent)."
+  ],
+  [
+   "Quelle phrase contient une subordonnée complétive ?",
+   "Je constate que tu es en retard.",
+   [
+    "Je constate que tu es en retard.",
+    "La voiture que tu conduis est neuve.",
+    "Quand tu arrives, préviens-moi."
+   ],
+   "La <b>subordonnée complétive</b> est introduite par la conjonction <b><i>que</i></b> (ou <i>qu’</i>) et complète un verbe : elle est le plus souvent <b>COD</b> (<i>Je crois que…</i> → <i>Je le crois</i>). Ne pas confondre avec la <b>relative</b>, introduite par un pronom relatif qui reprend un nom (antécédent)."
+  ],
+  [
+   "Quelle phrase contient une subordonnée complétive ?",
+   "Elle affirme que tout va bien.",
+   [
+    "Elle affirme que tout va bien.",
+    "Elle affirme cela avec force.",
+    "La lettre qu’elle affirme avoir reçue a disparu."
+   ],
+   "La <b>subordonnée complétive</b> est introduite par la conjonction <b><i>que</i></b> (ou <i>qu’</i>) et complète un verbe : elle est le plus souvent <b>COD</b> (<i>Je crois que…</i> → <i>Je le crois</i>). Ne pas confondre avec la <b>relative</b>, introduite par un pronom relatif qui reprend un nom (antécédent)."
+  ],
+  [
+   "Combien de propositions dans <i>Je pense qu’elle sait que tu viens.</i> ?",
+   "3",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   "La <b>subordonnée complétive</b> est introduite par la conjonction <b><i>que</i></b> (ou <i>qu’</i>) et complète un verbe : elle est le plus souvent <b>COD</b> (<i>Je crois que…</i> → <i>Je le crois</i>). Ne pas confondre avec la <b>relative</b>, introduite par un pronom relatif qui reprend un nom (antécédent)."
+  ],
+  [
+   "Dans <i>Il faut que tu partes.</i>, la complétive est au…",
+   "subjonctif",
+   [
+    "subjonctif",
+    "indicatif",
+    "conditionnel"
+   ],
+   "La <b>subordonnée complétive</b> est introduite par la conjonction <b><i>que</i></b> (ou <i>qu’</i>) et complète un verbe : elle est le plus souvent <b>COD</b> (<i>Je crois que…</i> → <i>Je le crois</i>). Ne pas confondre avec la <b>relative</b>, introduite par un pronom relatif qui reprend un nom (antécédent)."
+  ],
+  [
+   "Dans <i>Je doute qu’il vienne.</i>, le verbe principal est…",
+   "doute",
+   [
+    "doute",
+    "vienne",
+    "il"
+   ],
+   "La <b>subordonnée complétive</b> est introduite par la conjonction <b><i>que</i></b> (ou <i>qu’</i>) et complète un verbe : elle est le plus souvent <b>COD</b> (<i>Je crois que…</i> → <i>Je le crois</i>). Ne pas confondre avec la <b>relative</b>, introduite par un pronom relatif qui reprend un nom (antécédent)."
+  ],
+  [
+   "Dans <i>Tu sais bien que je t’aime.</i>, la complétive est…",
+   "que je t’aime",
+   [
+    "que je t’aime",
+    "Tu sais bien",
+    "je t’aime"
+   ],
+   "La <b>subordonnée complétive</b> est introduite par la conjonction <b><i>que</i></b> (ou <i>qu’</i>) et complète un verbe : elle est le plus souvent <b>COD</b> (<i>Je crois que…</i> → <i>Je le crois</i>). Ne pas confondre avec la <b>relative</b>, introduite par un pronom relatif qui reprend un nom (antécédent)."
   ]
  ],
  "ceint:grammaire-4-verte": [
@@ -78752,6 +79558,192 @@ Object.assign(window.CARTES_FC, {
     "complément de phrase"
    ],
    "Le <b>complément de phrase</b> se déplace et se supprime ; le <b>complément du verbe</b> (COD, COI) reste près du verbe et ne se supprime pas sans changer le sens."
+  ],
+  [
+   "Dans <i>Pendant les vacances, Lina lit des BD.</i>, <i>Pendant les vacances</i> est…",
+   "complément de phrase",
+   [
+    "complément du verbe",
+    "complément de phrase"
+   ],
+   "Le <b>complément de phrase</b> peut être <b>déplacé</b> et <b>supprimé</b> (<i>Le soir, je lis</i> → <i>Je lis le soir</i> → <i>Je lis</i>). Le <b>complément du verbe</b> ne se déplace pas et, souvent, ne se supprime pas."
+  ],
+  [
+   "Dans <i>Pendant les vacances, Lina lit des BD.</i>, <i>des BD</i> est…",
+   "complément du verbe",
+   [
+    "complément du verbe",
+    "complément de phrase"
+   ],
+   "Le <b>complément de phrase</b> peut être <b>déplacé</b> et <b>supprimé</b> (<i>Le soir, je lis</i> → <i>Je lis le soir</i> → <i>Je lis</i>). Le <b>complément du verbe</b> ne se déplace pas et, souvent, ne se supprime pas."
+  ],
+  [
+   "Dans <i>Mon père répare la voiture dans le garage.</i>, <i>la voiture</i> est…",
+   "complément du verbe",
+   [
+    "complément du verbe",
+    "complément de phrase"
+   ],
+   "Le <b>complément de phrase</b> peut être <b>déplacé</b> et <b>supprimé</b> (<i>Le soir, je lis</i> → <i>Je lis le soir</i> → <i>Je lis</i>). Le <b>complément du verbe</b> ne se déplace pas et, souvent, ne se supprime pas."
+  ],
+  [
+   "Dans <i>Mon père répare la voiture dans le garage.</i>, <i>dans le garage</i> est…",
+   "complément de phrase",
+   [
+    "complément du verbe",
+    "complément de phrase"
+   ],
+   "Le <b>complément de phrase</b> peut être <b>déplacé</b> et <b>supprimé</b> (<i>Le soir, je lis</i> → <i>Je lis le soir</i> → <i>Je lis</i>). Le <b>complément du verbe</b> ne se déplace pas et, souvent, ne se supprime pas."
+  ],
+  [
+   "Dans <i>Nous obéissons au règlement.</i>, <i>au règlement</i> est…",
+   "complément du verbe",
+   [
+    "complément du verbe",
+    "complément de phrase"
+   ],
+   "Le <b>complément de phrase</b> peut être <b>déplacé</b> et <b>supprimé</b> (<i>Le soir, je lis</i> → <i>Je lis le soir</i> → <i>Je lis</i>). Le <b>complément du verbe</b> ne se déplace pas et, souvent, ne se supprime pas."
+  ],
+  [
+   "Dans <i>À midi, nous mangeons à la cantine.</i>, <i>À midi</i> est…",
+   "complément de phrase",
+   [
+    "complément du verbe",
+    "complément de phrase"
+   ],
+   "Le <b>complément de phrase</b> peut être <b>déplacé</b> et <b>supprimé</b> (<i>Le soir, je lis</i> → <i>Je lis le soir</i> → <i>Je lis</i>). Le <b>complément du verbe</b> ne se déplace pas et, souvent, ne se supprime pas."
+  ],
+  [
+   "Dans <i>Elle ressemble à sa mère.</i>, <i>à sa mère</i> est…",
+   "complément du verbe",
+   [
+    "complément du verbe",
+    "complément de phrase"
+   ],
+   "Le <b>complément de phrase</b> peut être <b>déplacé</b> et <b>supprimé</b> (<i>Le soir, je lis</i> → <i>Je lis le soir</i> → <i>Je lis</i>). Le <b>complément du verbe</b> ne se déplace pas et, souvent, ne se supprime pas."
+  ],
+  [
+   "Dans <i>Hier soir, il a regardé un match.</i>, <i>Hier soir</i> est…",
+   "complément de phrase",
+   [
+    "complément du verbe",
+    "complément de phrase"
+   ],
+   "Le <b>complément de phrase</b> peut être <b>déplacé</b> et <b>supprimé</b> (<i>Le soir, je lis</i> → <i>Je lis le soir</i> → <i>Je lis</i>). Le <b>complément du verbe</b> ne se déplace pas et, souvent, ne se supprime pas."
+  ],
+  [
+   "Dans <i>Hier soir, il a regardé un match.</i>, <i>un match</i> est…",
+   "complément du verbe",
+   [
+    "complément du verbe",
+    "complément de phrase"
+   ],
+   "Le <b>complément de phrase</b> peut être <b>déplacé</b> et <b>supprimé</b> (<i>Le soir, je lis</i> → <i>Je lis le soir</i> → <i>Je lis</i>). Le <b>complément du verbe</b> ne se déplace pas et, souvent, ne se supprime pas."
+  ],
+  [
+   "Dans <i>Le chat dort sur le canapé depuis ce matin.</i>, <i>depuis ce matin</i> est…",
+   "complément de phrase",
+   [
+    "complément du verbe",
+    "complément de phrase"
+   ],
+   "Le <b>complément de phrase</b> peut être <b>déplacé</b> et <b>supprimé</b> (<i>Le soir, je lis</i> → <i>Je lis le soir</i> → <i>Je lis</i>). Le <b>complément du verbe</b> ne se déplace pas et, souvent, ne se supprime pas."
+  ],
+  [
+   "Dans <i>J’ai besoin de ton aide.</i>, <i>de ton aide</i> est…",
+   "complément du verbe",
+   [
+    "complément du verbe",
+    "complément de phrase"
+   ],
+   "Le <b>complément de phrase</b> peut être <b>déplacé</b> et <b>supprimé</b> (<i>Le soir, je lis</i> → <i>Je lis le soir</i> → <i>Je lis</i>). Le <b>complément du verbe</b> ne se déplace pas et, souvent, ne se supprime pas."
+  ],
+  [
+   "Dans <i>Avec un grand sourire, elle salue ses amis.</i>, <i>Avec un grand sourire</i> est…",
+   "complément de phrase",
+   [
+    "complément du verbe",
+    "complément de phrase"
+   ],
+   "Le <b>complément de phrase</b> peut être <b>déplacé</b> et <b>supprimé</b> (<i>Le soir, je lis</i> → <i>Je lis le soir</i> → <i>Je lis</i>). Le <b>complément du verbe</b> ne se déplace pas et, souvent, ne se supprime pas."
+  ],
+  [
+   "Dans <i>Avec un grand sourire, elle salue ses amis.</i>, <i>ses amis</i> est…",
+   "complément du verbe",
+   [
+    "complément du verbe",
+    "complément de phrase"
+   ],
+   "Le <b>complément de phrase</b> peut être <b>déplacé</b> et <b>supprimé</b> (<i>Le soir, je lis</i> → <i>Je lis le soir</i> → <i>Je lis</i>). Le <b>complément du verbe</b> ne se déplace pas et, souvent, ne se supprime pas."
+  ],
+  [
+   "Dans <i>Je pense souvent à mes grands-parents.</i>, <i>à mes grands-parents</i> est…",
+   "complément du verbe",
+   [
+    "complément du verbe",
+    "complément de phrase"
+   ],
+   "Le <b>complément de phrase</b> peut être <b>déplacé</b> et <b>supprimé</b> (<i>Le soir, je lis</i> → <i>Je lis le soir</i> → <i>Je lis</i>). Le <b>complément du verbe</b> ne se déplace pas et, souvent, ne se supprime pas."
+  ],
+  [
+   "Quel groupe peut-on supprimer dans <i>Chaque matin, Sami prend le bus.</i> ?",
+   "Chaque matin",
+   [
+    "Chaque matin",
+    "le bus",
+    "Sami"
+   ],
+   "Le <b>complément de phrase</b> peut être <b>déplacé</b> et <b>supprimé</b> (<i>Le soir, je lis</i> → <i>Je lis le soir</i> → <i>Je lis</i>). Le <b>complément du verbe</b> ne se déplace pas et, souvent, ne se supprime pas."
+  ],
+  [
+   "Quel groupe peut-on déplacer dans <i>Les enfants jouent au ballon dans la cour.</i> ?",
+   "dans la cour",
+   [
+    "dans la cour",
+    "au ballon",
+    "Les enfants"
+   ],
+   "Le <b>complément de phrase</b> peut être <b>déplacé</b> et <b>supprimé</b> (<i>Le soir, je lis</i> → <i>Je lis le soir</i> → <i>Je lis</i>). Le <b>complément du verbe</b> ne se déplace pas et, souvent, ne se supprime pas."
+  ],
+  [
+   "Quelle phrase contient un complément de phrase ?",
+   "Ce soir, nous irons au cinéma.",
+   [
+    "Ce soir, nous irons au cinéma.",
+    "Nous aimons le cinéma.",
+    "Le cinéma est fermé."
+   ],
+   "Le <b>complément de phrase</b> peut être <b>déplacé</b> et <b>supprimé</b> (<i>Le soir, je lis</i> → <i>Je lis le soir</i> → <i>Je lis</i>). Le <b>complément du verbe</b> ne se déplace pas et, souvent, ne se supprime pas."
+  ],
+  [
+   "Quelle phrase ne contient pas de complément de phrase ?",
+   "Malik offre un livre à Inès.",
+   [
+    "Malik offre un livre à Inès.",
+    "Demain, Malik offrira un livre.",
+    "Malik lit dans sa chambre."
+   ],
+   "Le <b>complément de phrase</b> peut être <b>déplacé</b> et <b>supprimé</b> (<i>Le soir, je lis</i> → <i>Je lis le soir</i> → <i>Je lis</i>). Le <b>complément du verbe</b> ne se déplace pas et, souvent, ne se supprime pas."
+  ],
+  [
+   "Dans <i>Elle téléphone à son frère tous les soirs.</i>, combien y a-t-il de compléments de phrase ?",
+   "1",
+   [
+    "0",
+    "1",
+    "2"
+   ],
+   "Le <b>complément de phrase</b> peut être <b>déplacé</b> et <b>supprimé</b> (<i>Le soir, je lis</i> → <i>Je lis le soir</i> → <i>Je lis</i>). Le <b>complément du verbe</b> ne se déplace pas et, souvent, ne se supprime pas."
+  ],
+  [
+   "Dans <i>Le matin, dans la cuisine, maman prépare le café.</i>, combien y a-t-il de compléments de phrase ?",
+   "2",
+   [
+    "1",
+    "2",
+    "3"
+   ],
+   "Le <b>complément de phrase</b> peut être <b>déplacé</b> et <b>supprimé</b> (<i>Le soir, je lis</i> → <i>Je lis le soir</i> → <i>Je lis</i>). Le <b>complément du verbe</b> ne se déplace pas et, souvent, ne se supprime pas."
   ]
  ],
  "ceint:grammaire-6-orange": [
@@ -98254,6 +99246,66 @@ Object.assign(window.CARTES_FC, {
     "domestiquer"
    ],
    "Exemples : <i>vital, lucide, mortel, vidéo, scribe, dortoir</i>."
+  ],
+  [
+   "Aide-toi des racines.<br><i>aquatique</i> (lat. <i>aqua</i>) signifie…",
+   "qui vit dans l’eau",
+   [
+    "qui vit dans l’eau",
+    "qui vit dans les arbres",
+    "qui vit la nuit"
+   ],
+   "Beaucoup de mots viennent du <b>latin</b> : <i>aqua</i> (eau), <i>omnis</i> (tout), <i>vorare</i> (manger), <i>credere</i> (croire), <i>manus</i> (main), <i>scribere</i> (écrire), <i>lingua</i> (langue), <i>videre</i> (voir)."
+  ],
+  [
+   "Aide-toi des racines.<br><i>omnivore</i> (lat. <i>omnis</i> + <i>vorare</i>) signifie…",
+   "qui mange de tout",
+   [
+    "qui mange de tout",
+    "qui ne mange que des plantes",
+    "qui mange peu"
+   ],
+   "Beaucoup de mots viennent du <b>latin</b> : <i>aqua</i> (eau), <i>omnis</i> (tout), <i>vorare</i> (manger), <i>credere</i> (croire), <i>manus</i> (main), <i>scribere</i> (écrire), <i>lingua</i> (langue), <i>videre</i> (voir)."
+  ],
+  [
+   "Aide-toi des racines.<br><i>incrédule</i> (lat. <i>credere</i>) signifie…",
+   "qui ne croit pas facilement",
+   [
+    "qui ne croit pas facilement",
+    "qui croit tout",
+    "qui ne sait rien"
+   ],
+   "Beaucoup de mots viennent du <b>latin</b> : <i>aqua</i> (eau), <i>omnis</i> (tout), <i>vorare</i> (manger), <i>credere</i> (croire), <i>manus</i> (main), <i>scribere</i> (écrire), <i>lingua</i> (langue), <i>videre</i> (voir)."
+  ],
+  [
+   "Aide-toi des racines.<br><i>manuscrit</i> (lat. <i>manus</i> + <i>scriptum</i>) signifie…",
+   "écrit à la main",
+   [
+    "écrit à la main",
+    "écrit à la machine",
+    "écrit en latin"
+   ],
+   "Beaucoup de mots viennent du <b>latin</b> : <i>aqua</i> (eau), <i>omnis</i> (tout), <i>vorare</i> (manger), <i>credere</i> (croire), <i>manus</i> (main), <i>scribere</i> (écrire), <i>lingua</i> (langue), <i>videre</i> (voir)."
+  ],
+  [
+   "Aide-toi des racines.<br><i>bilingue</i> (lat. <i>bi</i> + <i>lingua</i>) signifie…",
+   "qui parle deux langues",
+   [
+    "qui parle deux langues",
+    "qui parle beaucoup",
+    "qui a deux bouches"
+   ],
+   "Beaucoup de mots viennent du <b>latin</b> : <i>aqua</i> (eau), <i>omnis</i> (tout), <i>vorare</i> (manger), <i>credere</i> (croire), <i>manus</i> (main), <i>scribere</i> (écrire), <i>lingua</i> (langue), <i>videre</i> (voir)."
+  ],
+  [
+   "Aide-toi des racines.<br><i>visible</i> (lat. <i>videre</i>) signifie…",
+   "que l’on peut voir",
+   [
+    "que l’on peut voir",
+    "que l’on peut toucher",
+    "que l’on peut entendre"
+   ],
+   "Beaucoup de mots viennent du <b>latin</b> : <i>aqua</i> (eau), <i>omnis</i> (tout), <i>vorare</i> (manger), <i>credere</i> (croire), <i>manus</i> (main), <i>scribere</i> (écrire), <i>lingua</i> (langue), <i>videre</i> (voir)."
   ]
  ],
  "ceint:vocabulaire-5-bleue": [
@@ -102642,178 +103694,6 @@ Object.assign(window.CARTES_FC, {
     "très long"
    ],
    "Au <b>sens figuré</b>, le mot garde une image de son sens propre : la <i>mine d’or</i> donne des richesses, comme ce professeur donne des connaissances."
-  ]
- ],
- "ceint:conjugaison-6-bleue": [
-  [
-   "<i>Hier, Malik ___ au marché.</i>",
-   "est allé",
-   [
-    "est allé",
-    "a allé",
-    "est allée"
-   ],
-   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Hier, nous ___ nos devoirs.</i>",
-   "avons fait",
-   [
-    "avons fait",
-    "sommes faits",
-    "faisons"
-   ],
-   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Hier, Sarah ___ en retard.</i>",
-   "est arrivée",
-   [
-    "est arrivée",
-    "a arrivé",
-    "est arrivé"
-   ],
-   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Hier, les enfants ___ dans la piscine.</i>",
-   "ont nagé",
-   [
-    "ont nagé",
-    "sont nagés",
-    "ont nagés"
-   ],
-   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Hier, mes cousines ___ à la maison.</i>",
-   "sont restées",
-   [
-    "sont restées",
-    "ont resté",
-    "sont restés"
-   ],
-   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Hier, tu ___ ta grand-mère.</i>",
-   "as appelé",
-   [
-    "as appelé",
-    "es appelé",
-    "as appeler"
-   ],
-   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Hier, le chat ___ du toit.</i>",
-   "est tombé",
-   [
-    "est tombé",
-    "a tombé",
-    "tombé"
-   ],
-   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Hier, vous ___ un gâteau.</i>",
-   "avez préparé",
-   [
-    "avez préparé",
-    "êtes préparés",
-    "avez préparer"
-   ],
-   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Hier, mon père ___ très tard.</i>",
-   "est rentré",
-   [
-    "est rentré",
-    "a rentré",
-    "rentré"
-   ],
-   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Hier, nous ___ un bon film.</i>",
-   "avons vu",
-   [
-    "avons vu",
-    "sommes vus",
-    "avons vus"
-   ],
-   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Hier, ma sœur ___ à 7 heures.</i>",
-   "est née",
-   [
-    "est née",
-    "a né",
-    "est né"
-   ],
-   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Hier, Adam et Lou ___ de chez eux à 8 heures.</i>",
-   "sont sortis",
-   [
-    "sont sortis",
-    "ont sorti",
-    "sont sorti"
-   ],
-   "La plupart des verbes se conjuguent avec <b>avoir</b>. Les verbes de mouvement ou de changement d’état (<i>aller, venir, arriver, partir, tomber, rester, naitre, mourir, entrer, sortir, rentrer</i>) prennent <b>être</b> : le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Ce matin, Inès ___ de bonne heure.</i>",
-   "s’est levée",
-   [
-    "s’est levée",
-    "a levé",
-    "s’est levé"
-   ],
-   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Ce matin, nous ___ le bus.</i>",
-   "avons pris",
-   [
-    "avons pris",
-    "sommes pris",
-    "avons prit"
-   ],
-   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Ce matin, mes frères ___ à l’école à pied.</i>",
-   "sont allés",
-   [
-    "sont allés",
-    "ont allé",
-    "sont allé"
-   ],
-   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Ce matin, tu ___ ton petit déjeuner.</i>",
-   "as mangé",
-   [
-    "as mangé",
-    "es mangé",
-    "as manger"
-   ],
-   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
-  ],
-  [
-   "<i>Ce matin, les filles ___ en retard.</i>",
-   "sont arrivées",
-   [
-    "sont arrivées",
-    "ont arrivé",
-    "sont arrivés"
-   ],
-   "Au passé composé, la plupart des verbes prennent <b>avoir</b> ; les verbes de mouvement ou de changement d’état et les verbes <b>pronominaux</b> prennent <b>être</b>, et le participe s’accorde alors avec le sujet."
   ]
  ]
 });
