@@ -80066,6 +80066,206 @@ Object.assign(window.CARTES_FC, {
     "bonne"
    ],
    "On reconnait la classe d’un mot à son <b>rôle</b> dans la phrase."
+  ],
+  [
+   "Dans <i>Elle chante souvent.</i>, <i>souvent</i> est…",
+   "un adverbe",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ou un groupe nominal (<i>il, elle, le, lui, celui-ci</i>). L’<b>adverbe</b> est invariable et modifie un verbe, un adjectif ou un autre adverbe (<i>vite, très, souvent</i>). La <b>préposition</b> est invariable et introduit un complément (<i>à, de, dans, avec, pour, sans</i>)."
+  ],
+  [
+   "Dans <i>Je pars avec mon frère.</i>, <i>avec</i> est…",
+   "une préposition",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ou un groupe nominal (<i>il, elle, le, lui, celui-ci</i>). L’<b>adverbe</b> est invariable et modifie un verbe, un adjectif ou un autre adverbe (<i>vite, très, souvent</i>). La <b>préposition</b> est invariable et introduit un complément (<i>à, de, dans, avec, pour, sans</i>)."
+  ],
+  [
+   "Dans <i>Mon chien ? Je le promène.</i>, <i>le</i> est…",
+   "un pronom",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ou un groupe nominal (<i>il, elle, le, lui, celui-ci</i>). L’<b>adverbe</b> est invariable et modifie un verbe, un adjectif ou un autre adverbe (<i>vite, très, souvent</i>). La <b>préposition</b> est invariable et introduit un complément (<i>à, de, dans, avec, pour, sans</i>)."
+  ],
+  [
+   "Dans <i>Il court très vite.</i>, <i>très</i> est…",
+   "un adverbe",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ou un groupe nominal (<i>il, elle, le, lui, celui-ci</i>). L’<b>adverbe</b> est invariable et modifie un verbe, un adjectif ou un autre adverbe (<i>vite, très, souvent</i>). La <b>préposition</b> est invariable et introduit un complément (<i>à, de, dans, avec, pour, sans</i>)."
+  ],
+  [
+   "Dans <i>Le livre est sur la table.</i>, <i>sur</i> est…",
+   "une préposition",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ou un groupe nominal (<i>il, elle, le, lui, celui-ci</i>). L’<b>adverbe</b> est invariable et modifie un verbe, un adjectif ou un autre adverbe (<i>vite, très, souvent</i>). La <b>préposition</b> est invariable et introduit un complément (<i>à, de, dans, avec, pour, sans</i>)."
+  ],
+  [
+   "Dans <i>Vous partez demain.</i>, <i>Vous</i> est…",
+   "un pronom",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ou un groupe nominal (<i>il, elle, le, lui, celui-ci</i>). L’<b>adverbe</b> est invariable et modifie un verbe, un adjectif ou un autre adverbe (<i>vite, très, souvent</i>). La <b>préposition</b> est invariable et introduit un complément (<i>à, de, dans, avec, pour, sans</i>)."
+  ],
+  [
+   "Dans <i>Ils marchent lentement.</i>, <i>lentement</i> est…",
+   "un adverbe",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ou un groupe nominal (<i>il, elle, le, lui, celui-ci</i>). L’<b>adverbe</b> est invariable et modifie un verbe, un adjectif ou un autre adverbe (<i>vite, très, souvent</i>). La <b>préposition</b> est invariable et introduit un complément (<i>à, de, dans, avec, pour, sans</i>)."
+  ],
+  [
+   "Dans <i>C’est un cadeau pour toi.</i>, <i>pour</i> est…",
+   "une préposition",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ou un groupe nominal (<i>il, elle, le, lui, celui-ci</i>). L’<b>adverbe</b> est invariable et modifie un verbe, un adjectif ou un autre adverbe (<i>vite, très, souvent</i>). La <b>préposition</b> est invariable et introduit un complément (<i>à, de, dans, avec, pour, sans</i>)."
+  ],
+  [
+   "Dans <i>Où est Lina ? Je lui parle.</i>, <i>lui</i> est…",
+   "un pronom",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ou un groupe nominal (<i>il, elle, le, lui, celui-ci</i>). L’<b>adverbe</b> est invariable et modifie un verbe, un adjectif ou un autre adverbe (<i>vite, très, souvent</i>). La <b>préposition</b> est invariable et introduit un complément (<i>à, de, dans, avec, pour, sans</i>)."
+  ],
+  [
+   "Dans <i>Elle travaille bien.</i>, <i>bien</i> est…",
+   "un adverbe",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ou un groupe nominal (<i>il, elle, le, lui, celui-ci</i>). L’<b>adverbe</b> est invariable et modifie un verbe, un adjectif ou un autre adverbe (<i>vite, très, souvent</i>). La <b>préposition</b> est invariable et introduit un complément (<i>à, de, dans, avec, pour, sans</i>)."
+  ],
+  [
+   "Dans <i>Il est sorti sans parapluie.</i>, <i>sans</i> est…",
+   "une préposition",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ou un groupe nominal (<i>il, elle, le, lui, celui-ci</i>). L’<b>adverbe</b> est invariable et modifie un verbe, un adjectif ou un autre adverbe (<i>vite, très, souvent</i>). La <b>préposition</b> est invariable et introduit un complément (<i>à, de, dans, avec, pour, sans</i>)."
+  ],
+  [
+   "Dans <i>Ces gâteaux ? Je les adore.</i>, <i>les</i> est…",
+   "un pronom",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ou un groupe nominal (<i>il, elle, le, lui, celui-ci</i>). L’<b>adverbe</b> est invariable et modifie un verbe, un adjectif ou un autre adverbe (<i>vite, très, souvent</i>). La <b>préposition</b> est invariable et introduit un complément (<i>à, de, dans, avec, pour, sans</i>)."
+  ],
+  [
+   "Dans <i>Viens ici !</i>, <i>ici</i> est…",
+   "un adverbe",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ou un groupe nominal (<i>il, elle, le, lui, celui-ci</i>). L’<b>adverbe</b> est invariable et modifie un verbe, un adjectif ou un autre adverbe (<i>vite, très, souvent</i>). La <b>préposition</b> est invariable et introduit un complément (<i>à, de, dans, avec, pour, sans</i>)."
+  ],
+  [
+   "Dans <i>Le chat dort sous le lit.</i>, <i>sous</i> est…",
+   "une préposition",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ou un groupe nominal (<i>il, elle, le, lui, celui-ci</i>). L’<b>adverbe</b> est invariable et modifie un verbe, un adjectif ou un autre adverbe (<i>vite, très, souvent</i>). La <b>préposition</b> est invariable et introduit un complément (<i>à, de, dans, avec, pour, sans</i>)."
+  ],
+  [
+   "Dans <i>Tu es en retard.</i>, <i>Tu</i> est…",
+   "un pronom",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ou un groupe nominal (<i>il, elle, le, lui, celui-ci</i>). L’<b>adverbe</b> est invariable et modifie un verbe, un adjectif ou un autre adverbe (<i>vite, très, souvent</i>). La <b>préposition</b> est invariable et introduit un complément (<i>à, de, dans, avec, pour, sans</i>)."
+  ],
+  [
+   "Dans <i>Nous habitons près de l’école.</i>, <i>près de</i> est…",
+   "une préposition",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ou un groupe nominal (<i>il, elle, le, lui, celui-ci</i>). L’<b>adverbe</b> est invariable et modifie un verbe, un adjectif ou un autre adverbe (<i>vite, très, souvent</i>). La <b>préposition</b> est invariable et introduit un complément (<i>à, de, dans, avec, pour, sans</i>)."
+  ],
+  [
+   "Dans <i>C’est trop cher.</i>, <i>trop</i> est…",
+   "un adverbe",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ou un groupe nominal (<i>il, elle, le, lui, celui-ci</i>). L’<b>adverbe</b> est invariable et modifie un verbe, un adjectif ou un autre adverbe (<i>vite, très, souvent</i>). La <b>préposition</b> est invariable et introduit un complément (<i>à, de, dans, avec, pour, sans</i>)."
+  ],
+  [
+   "Dans <i>Celui-ci est à moi.</i>, <i>Celui-ci</i> est…",
+   "un pronom",
+   [
+    "un pronom",
+    "un adverbe",
+    "une préposition"
+   ],
+   "Le <b>pronom</b> remplace un nom ou un groupe nominal (<i>il, elle, le, lui, celui-ci</i>). L’<b>adverbe</b> est invariable et modifie un verbe, un adjectif ou un autre adverbe (<i>vite, très, souvent</i>). La <b>préposition</b> est invariable et introduit un complément (<i>à, de, dans, avec, pour, sans</i>)."
+  ],
+  [
+   "Dans <i>Je le vois</i> et <i>le livre</i>, <i>le</i> est d’abord…",
+   "un pronom, puis un déterminant",
+   [
+    "un pronom, puis un déterminant",
+    "un déterminant, puis un pronom",
+    "deux fois un pronom"
+   ],
+   "Le <b>pronom</b> remplace un nom ou un groupe nominal (<i>il, elle, le, lui, celui-ci</i>). L’<b>adverbe</b> est invariable et modifie un verbe, un adjectif ou un autre adverbe (<i>vite, très, souvent</i>). La <b>préposition</b> est invariable et introduit un complément (<i>à, de, dans, avec, pour, sans</i>)."
+  ],
+  [
+   "Quel mot est un adverbe ?",
+   "toujours",
+   [
+    "toujours",
+    "pendant",
+    "celui"
+   ],
+   "Le <b>pronom</b> remplace un nom ou un groupe nominal (<i>il, elle, le, lui, celui-ci</i>). L’<b>adverbe</b> est invariable et modifie un verbe, un adjectif ou un autre adverbe (<i>vite, très, souvent</i>). La <b>préposition</b> est invariable et introduit un complément (<i>à, de, dans, avec, pour, sans</i>)."
   ]
  ],
  "ceint:grammaire-6-marron": [
@@ -80546,6 +80746,126 @@ Object.assign(window.CARTES_FC, {
     "La lune"
    ],
    "Un <b>infinitif</b> n’est pas un verbe conjugué ; le verbe s’accorde avec la <b>personne</b> du sujet."
+  ],
+  [
+   "Quel est le sujet du verbe principal dans <i>Les enfants jouent dans la cour.</i> ?",
+   "Les enfants",
+   [
+    "Les enfants",
+    "jouent",
+    "la cour"
+   ],
+   "Le <b>verbe conjugué</b> change avec le temps (<i>hier, demain</i>) et s’encadre par <i>ne… pas</i>. Le <b>sujet</b> répond à la question « Qui est-ce qui… ? » et s’encadre par <i>c’est… qui</i>."
+  ],
+  [
+   "Quel est le sujet du verbe principal dans <i>Dans la cour jouent les enfants.</i> ?",
+   "les enfants",
+   [
+    "les enfants",
+    "la cour",
+    "jouent"
+   ],
+   "Le <b>verbe conjugué</b> change avec le temps (<i>hier, demain</i>) et s’encadre par <i>ne… pas</i>. Le <b>sujet</b> répond à la question « Qui est-ce qui… ? » et s’encadre par <i>c’est… qui</i>."
+  ],
+  [
+   "Quel est le sujet du verbe principal dans <i>Mon frère et ma sœur regardent un film.</i> ?",
+   "Mon frère et ma sœur",
+   [
+    "Mon frère et ma sœur",
+    "Mon frère",
+    "un film"
+   ],
+   "Le <b>verbe conjugué</b> change avec le temps (<i>hier, demain</i>) et s’encadre par <i>ne… pas</i>. Le <b>sujet</b> répond à la question « Qui est-ce qui… ? » et s’encadre par <i>c’est… qui</i>."
+  ],
+  [
+   "Quel est le sujet du verbe principal dans <i>Le chat de mes voisins miaule.</i> ?",
+   "Le chat de mes voisins",
+   [
+    "Le chat de mes voisins",
+    "mes voisins",
+    "miaule"
+   ],
+   "Le <b>verbe conjugué</b> change avec le temps (<i>hier, demain</i>) et s’encadre par <i>ne… pas</i>. Le <b>sujet</b> répond à la question « Qui est-ce qui… ? » et s’encadre par <i>c’est… qui</i>."
+  ],
+  [
+   "Quel est le sujet du verbe principal dans <i>Demain, nous irons au parc.</i> ?",
+   "nous",
+   [
+    "nous",
+    "Demain",
+    "le parc"
+   ],
+   "Le <b>verbe conjugué</b> change avec le temps (<i>hier, demain</i>) et s’encadre par <i>ne… pas</i>. Le <b>sujet</b> répond à la question « Qui est-ce qui… ? » et s’encadre par <i>c’est… qui</i>."
+  ],
+  [
+   "Quel est le sujet du verbe principal dans <i>Courir fait du bien.</i> ?",
+   "Courir",
+   [
+    "Courir",
+    "fait",
+    "du bien"
+   ],
+   "Le <b>verbe conjugué</b> change avec le temps (<i>hier, demain</i>) et s’encadre par <i>ne… pas</i>. Le <b>sujet</b> répond à la question « Qui est-ce qui… ? » et s’encadre par <i>c’est… qui</i>."
+  ],
+  [
+   "Quel est le sujet du verbe principal dans <i>Où vas-tu ?</i> ?",
+   "tu",
+   [
+    "tu",
+    "Où",
+    "vas"
+   ],
+   "Le <b>verbe conjugué</b> change avec le temps (<i>hier, demain</i>) et s’encadre par <i>ne… pas</i>. Le <b>sujet</b> répond à la question « Qui est-ce qui… ? » et s’encadre par <i>c’est… qui</i>."
+  ],
+  [
+   "Quel est le sujet du verbe principal dans <i>Les élèves que je connais travaillent.</i> ?",
+   "Les élèves que je connais",
+   [
+    "Les élèves que je connais",
+    "je",
+    "Les élèves"
+   ],
+   "Le <b>verbe conjugué</b> change avec le temps (<i>hier, demain</i>) et s’encadre par <i>ne… pas</i>. Le <b>sujet</b> répond à la question « Qui est-ce qui… ? » et s’encadre par <i>c’est… qui</i>."
+  ],
+  [
+   "Quel est le verbe conjugué dans <i>Le soleil brille.</i> ?",
+   "brille",
+   [
+    "brille",
+    "soleil",
+    "Le"
+   ],
+   "Le <b>verbe conjugué</b> change avec le temps (<i>hier, demain</i>) et s’encadre par <i>ne… pas</i>. Le <b>sujet</b> répond à la question « Qui est-ce qui… ? » et s’encadre par <i>c’est… qui</i>."
+  ],
+  [
+   "Quel est le verbe conjugué dans <i>Nous mangeons à midi.</i> ?",
+   "mangeons",
+   [
+    "mangeons",
+    "midi",
+    "Nous"
+   ],
+   "Le <b>verbe conjugué</b> change avec le temps (<i>hier, demain</i>) et s’encadre par <i>ne… pas</i>. Le <b>sujet</b> répond à la question « Qui est-ce qui… ? » et s’encadre par <i>c’est… qui</i>."
+  ],
+  [
+   "Quel est le verbe conjugué dans <i>Ma tante prépare un gâteau.</i> ?",
+   "prépare",
+   [
+    "prépare",
+    "tante",
+    "gâteau"
+   ],
+   "Le <b>verbe conjugué</b> change avec le temps (<i>hier, demain</i>) et s’encadre par <i>ne… pas</i>. Le <b>sujet</b> répond à la question « Qui est-ce qui… ? » et s’encadre par <i>c’est… qui</i>."
+  ],
+  [
+   "Quel est le verbe conjugué dans <i>Les oiseaux chantent le matin.</i> ?",
+   "chantent",
+   [
+    "chantent",
+    "oiseaux",
+    "matin"
+   ],
+   "Le <b>verbe conjugué</b> change avec le temps (<i>hier, demain</i>) et s’encadre par <i>ne… pas</i>. Le <b>sujet</b> répond à la question « Qui est-ce qui… ? » et s’encadre par <i>c’est… qui</i>."
   ]
  ],
  "ceint:grammaire-6-verte": [
@@ -94886,6 +95206,198 @@ Object.assign(window.CARTES_FC, {
     "des bonnets marrons"
    ],
    "Couleur composée ou venue d’un nom : <b>invariable</b>."
+  ],
+  [
+   "<i>des chaussettes <b>……</b> (noir)</i>",
+   "noires",
+   [
+    "noires",
+    "noir",
+    "noirs"
+   ],
+   "L’adjectif de couleur <b>simple</b> s’accorde (<i>des robes vertes</i>). Il reste <b>invariable</b> s’il est <b>composé</b> (<i>des yeux bleu clair</i>) ou s’il vient d’un <b>nom</b> (<i>des gants marron, des rubans orange</i>). Exceptions : <i>rose, mauve, fauve, pourpre, écarlate</i> s’accordent."
+  ],
+  [
+   "<i>des yeux <b>……</b> (bleu clair)</i>",
+   "bleu clair",
+   [
+    "bleu clair",
+    "bleus clairs",
+    "bleus clair"
+   ],
+   "L’adjectif de couleur <b>simple</b> s’accorde (<i>des robes vertes</i>). Il reste <b>invariable</b> s’il est <b>composé</b> (<i>des yeux bleu clair</i>) ou s’il vient d’un <b>nom</b> (<i>des gants marron, des rubans orange</i>). Exceptions : <i>rose, mauve, fauve, pourpre, écarlate</i> s’accordent."
+  ],
+  [
+   "<i>des pulls <b>……</b> (orange)</i>",
+   "orange",
+   [
+    "orange",
+    "oranges",
+    "orangées"
+   ],
+   "L’adjectif de couleur <b>simple</b> s’accorde (<i>des robes vertes</i>). Il reste <b>invariable</b> s’il est <b>composé</b> (<i>des yeux bleu clair</i>) ou s’il vient d’un <b>nom</b> (<i>des gants marron, des rubans orange</i>). Exceptions : <i>rose, mauve, fauve, pourpre, écarlate</i> s’accordent."
+  ],
+  [
+   "<i>des joues <b>……</b> (rose)</i>",
+   "roses",
+   [
+    "roses",
+    "rose",
+    "rosés"
+   ],
+   "L’adjectif de couleur <b>simple</b> s’accorde (<i>des robes vertes</i>). Il reste <b>invariable</b> s’il est <b>composé</b> (<i>des yeux bleu clair</i>) ou s’il vient d’un <b>nom</b> (<i>des gants marron, des rubans orange</i>). Exceptions : <i>rose, mauve, fauve, pourpre, écarlate</i> s’accordent."
+  ],
+  [
+   "<i>des cheveux <b>……</b> (châtain)</i>",
+   "châtains",
+   [
+    "châtains",
+    "châtain",
+    "châtaines"
+   ],
+   "L’adjectif de couleur <b>simple</b> s’accorde (<i>des robes vertes</i>). Il reste <b>invariable</b> s’il est <b>composé</b> (<i>des yeux bleu clair</i>) ou s’il vient d’un <b>nom</b> (<i>des gants marron, des rubans orange</i>). Exceptions : <i>rose, mauve, fauve, pourpre, écarlate</i> s’accordent."
+  ],
+  [
+   "<i>des vestes <b>……</b> (kaki)</i>",
+   "kaki",
+   [
+    "kaki",
+    "kakis"
+   ],
+   "L’adjectif de couleur <b>simple</b> s’accorde (<i>des robes vertes</i>). Il reste <b>invariable</b> s’il est <b>composé</b> (<i>des yeux bleu clair</i>) ou s’il vient d’un <b>nom</b> (<i>des gants marron, des rubans orange</i>). Exceptions : <i>rose, mauve, fauve, pourpre, écarlate</i> s’accordent."
+  ],
+  [
+   "<i>des fleurs <b>……</b> (mauve)</i>",
+   "mauves",
+   [
+    "mauves",
+    "mauve"
+   ],
+   "L’adjectif de couleur <b>simple</b> s’accorde (<i>des robes vertes</i>). Il reste <b>invariable</b> s’il est <b>composé</b> (<i>des yeux bleu clair</i>) ou s’il vient d’un <b>nom</b> (<i>des gants marron, des rubans orange</i>). Exceptions : <i>rose, mauve, fauve, pourpre, écarlate</i> s’accordent."
+  ],
+  [
+   "<i>des murs <b>……</b> (gris foncé)</i>",
+   "gris foncé",
+   [
+    "gris foncé",
+    "gris foncés",
+    "grise foncée"
+   ],
+   "L’adjectif de couleur <b>simple</b> s’accorde (<i>des robes vertes</i>). Il reste <b>invariable</b> s’il est <b>composé</b> (<i>des yeux bleu clair</i>) ou s’il vient d’un <b>nom</b> (<i>des gants marron, des rubans orange</i>). Exceptions : <i>rose, mauve, fauve, pourpre, écarlate</i> s’accordent."
+  ],
+  [
+   "<i>des robes <b>……</b> (turquoise)</i>",
+   "turquoise",
+   [
+    "turquoise",
+    "turquoises"
+   ],
+   "L’adjectif de couleur <b>simple</b> s’accorde (<i>des robes vertes</i>). Il reste <b>invariable</b> s’il est <b>composé</b> (<i>des yeux bleu clair</i>) ou s’il vient d’un <b>nom</b> (<i>des gants marron, des rubans orange</i>). Exceptions : <i>rose, mauve, fauve, pourpre, écarlate</i> s’accordent."
+  ],
+  [
+   "<i>des feuilles <b>……</b> (jaune)</i>",
+   "jaunes",
+   [
+    "jaunes",
+    "jaune",
+    "jaunis"
+   ],
+   "L’adjectif de couleur <b>simple</b> s’accorde (<i>des robes vertes</i>). Il reste <b>invariable</b> s’il est <b>composé</b> (<i>des yeux bleu clair</i>) ou s’il vient d’un <b>nom</b> (<i>des gants marron, des rubans orange</i>). Exceptions : <i>rose, mauve, fauve, pourpre, écarlate</i> s’accordent."
+  ],
+  [
+   "<i>des sacs <b>……</b> (marron)</i>",
+   "marron",
+   [
+    "marron",
+    "marrons"
+   ],
+   "L’adjectif de couleur <b>simple</b> s’accorde (<i>des robes vertes</i>). Il reste <b>invariable</b> s’il est <b>composé</b> (<i>des yeux bleu clair</i>) ou s’il vient d’un <b>nom</b> (<i>des gants marron, des rubans orange</i>). Exceptions : <i>rose, mauve, fauve, pourpre, écarlate</i> s’accordent."
+  ],
+  [
+   "<i>des rideaux <b>……</b> (vert pomme)</i>",
+   "vert pomme",
+   [
+    "vert pomme",
+    "verts pomme",
+    "verts pommes"
+   ],
+   "L’adjectif de couleur <b>simple</b> s’accorde (<i>des robes vertes</i>). Il reste <b>invariable</b> s’il est <b>composé</b> (<i>des yeux bleu clair</i>) ou s’il vient d’un <b>nom</b> (<i>des gants marron, des rubans orange</i>). Exceptions : <i>rose, mauve, fauve, pourpre, écarlate</i> s’accordent."
+  ],
+  [
+   "<i>des lèvres <b>……</b> (écarlate)</i>",
+   "écarlates",
+   [
+    "écarlates",
+    "écarlate"
+   ],
+   "L’adjectif de couleur <b>simple</b> s’accorde (<i>des robes vertes</i>). Il reste <b>invariable</b> s’il est <b>composé</b> (<i>des yeux bleu clair</i>) ou s’il vient d’un <b>nom</b> (<i>des gants marron, des rubans orange</i>). Exceptions : <i>rose, mauve, fauve, pourpre, écarlate</i> s’accordent."
+  ],
+  [
+   "<i>des tissus <b>……</b> (crème)</i>",
+   "crème",
+   [
+    "crème",
+    "crèmes"
+   ],
+   "L’adjectif de couleur <b>simple</b> s’accorde (<i>des robes vertes</i>). Il reste <b>invariable</b> s’il est <b>composé</b> (<i>des yeux bleu clair</i>) ou s’il vient d’un <b>nom</b> (<i>des gants marron, des rubans orange</i>). Exceptions : <i>rose, mauve, fauve, pourpre, écarlate</i> s’accordent."
+  ],
+  [
+   "<i>des voitures <b>……</b> (blanc)</i>",
+   "blanches",
+   [
+    "blanches",
+    "blanc",
+    "blancs"
+   ],
+   "L’adjectif de couleur <b>simple</b> s’accorde (<i>des robes vertes</i>). Il reste <b>invariable</b> s’il est <b>composé</b> (<i>des yeux bleu clair</i>) ou s’il vient d’un <b>nom</b> (<i>des gants marron, des rubans orange</i>). Exceptions : <i>rose, mauve, fauve, pourpre, écarlate</i> s’accordent."
+  ],
+  [
+   "<i>des pantalons <b>……</b> (bleu marine)</i>",
+   "bleu marine",
+   [
+    "bleu marine",
+    "bleus marine",
+    "bleus marines"
+   ],
+   "L’adjectif de couleur <b>simple</b> s’accorde (<i>des robes vertes</i>). Il reste <b>invariable</b> s’il est <b>composé</b> (<i>des yeux bleu clair</i>) ou s’il vient d’un <b>nom</b> (<i>des gants marron, des rubans orange</i>). Exceptions : <i>rose, mauve, fauve, pourpre, écarlate</i> s’accordent."
+  ],
+  [
+   "Quel groupe est bien accordé ?",
+   "des chemises bleu ciel",
+   [
+    "des chemises bleu ciel",
+    "des chemises bleues ciel",
+    "des chemises bleues ciels"
+   ],
+   "L’adjectif de couleur <b>simple</b> s’accorde (<i>des robes vertes</i>). Il reste <b>invariable</b> s’il est <b>composé</b> (<i>des yeux bleu clair</i>) ou s’il vient d’un <b>nom</b> (<i>des gants marron, des rubans orange</i>). Exceptions : <i>rose, mauve, fauve, pourpre, écarlate</i> s’accordent."
+  ],
+  [
+   "Quel groupe est bien accordé ?",
+   "des écharpes fauves",
+   [
+    "des écharpes fauves",
+    "des écharpes fauve"
+   ],
+   "L’adjectif de couleur <b>simple</b> s’accorde (<i>des robes vertes</i>). Il reste <b>invariable</b> s’il est <b>composé</b> (<i>des yeux bleu clair</i>) ou s’il vient d’un <b>nom</b> (<i>des gants marron, des rubans orange</i>). Exceptions : <i>rose, mauve, fauve, pourpre, écarlate</i> s’accordent."
+  ],
+  [
+   "Quel groupe est bien accordé ?",
+   "des tee-shirts cerise",
+   [
+    "des tee-shirts cerise",
+    "des tee-shirts cerises"
+   ],
+   "L’adjectif de couleur <b>simple</b> s’accorde (<i>des robes vertes</i>). Il reste <b>invariable</b> s’il est <b>composé</b> (<i>des yeux bleu clair</i>) ou s’il vient d’un <b>nom</b> (<i>des gants marron, des rubans orange</i>). Exceptions : <i>rose, mauve, fauve, pourpre, écarlate</i> s’accordent."
+  ],
+  [
+   "Pourquoi <i>marron</i> reste-t-il invariable ?",
+   "parce qu’il vient d’un nom (le fruit)",
+   [
+    "parce qu’il vient d’un nom (le fruit)",
+    "parce qu’il est composé",
+    "parce qu’il est au masculin"
+   ],
+   "L’adjectif de couleur <b>simple</b> s’accorde (<i>des robes vertes</i>). Il reste <b>invariable</b> s’il est <b>composé</b> (<i>des yeux bleu clair</i>) ou s’il vient d’un <b>nom</b> (<i>des gants marron, des rubans orange</i>). Exceptions : <i>rose, mauve, fauve, pourpre, écarlate</i> s’accordent."
   ]
  ],
  "ceint:orthographe-6-blanche": [
