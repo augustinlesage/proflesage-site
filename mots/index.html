@@ -750,7 +750,7 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
     var verso = rev.inverse ? faceMot : faceDef;
     R.innerHTML = haut +
       '<div class="carte-zone"><button type="button" class="carte' + (rev.retournee ? " retournee" : "") + '" id="carte" aria-label="Retourner la carte">' +
-      '<div class="face recto">' + recto + '<span class="indice">Touchez la carte ou appuyez sur Espace pour la retourner</span></div>' +
+      '<div class="face recto">' + recto + '<span class="indice">Touche la carte ou appuie sur Espace pour la retourner</span></div>' +
       '<div class="face verso">' + verso + "</div></button></div>" +
       '<div class="rev-boutons">' + (rev.retournee
         ? '<button type="button" class="btn revoir" data-rev="ko">À revoir</button><button type="button" class="btn sais" data-rev="ok">Je savais</button>'

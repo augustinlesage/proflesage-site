@@ -15463,7 +15463,7 @@ window.DIAG_VAR2 = {
    },
    {
     "n": "V07",
-    "q": "<i>Dès que nous ___ , nous partirons.</i>",
+    "q": "<i>Dès que nous ___, nous partirons.</i>",
     "r": "aurons mangé",
     "o": [
      "mangerons",
@@ -15485,7 +15485,7 @@ window.DIAG_VAR2 = {
    },
    {
     "n": "V07",
-    "q": "<i>Quand ils ___ , le film commencera.</i>",
+    "q": "<i>Quand ils ___, le film commencera.</i>",
     "r": "seront arrivés",
     "o": [
      "arriveront",
@@ -58845,7 +58845,7 @@ APPRO.nfle = {
             ['<i>Vous ___ trop tard.</i> (arriver)', 'arrivez', 'Avec <i>vous</i> : <i>-ez</i>.', ['arrivé', 'arriver', 'arrivez']],
             ['<i>Autrefois, il ___ à pied.</i> (marcher)', 'marchait', 'Imparfait : <i>-ait</i>.', ['marchait', 'marché', 'marcher']],
             ['<i>J’ai ___ ma chambre.</i> (ranger)', 'rangé', 'Après <i>avoir</i> : participe passé.', ['ranger', 'rangé', 'rangez']],
-            ['<i>Elle veut ___ .</i> (danser)', 'danser', 'Après <i>veut</i> : infinitif.', ['dansé', 'danser', 'dansait']]
+            ['<i>Elle veut ___.</i> (danser)', 'danser', 'Après <i>veut</i> : infinitif.', ['dansé', 'danser', 'dansait']]
           ] }
       ],
       c3: [
@@ -60535,18 +60535,18 @@ APPRO.nfle = {
       c2: [
         { kind: 'choice', titre: 'Former le conditionnel passé', consigne: 'Auxiliaire au conditionnel présent + participe passé.', err: 'cond-passe',
           items: [
-            ['<i>Si tu étais venu, tu ___ .</i> (s’amuser)', 'te serais amusé', '<i>s’amuser</i> prend <i>être</i> : <i>tu te serais amusé</i>.', ['t’amuserais', 'te serais amusé', 't’aurais amusé']],
-            ['<i>Sans ton aide, nous ___ .</i> (échouer)', 'aurions échoué', '<i>avoir</i> au conditionnel + participe.', ['aurions échoué', 'échouerions', 'avions échoué']],
+            ['<i>Si tu étais venu, tu ___.</i> (s’amuser)', 'te serais amusé', '<i>s’amuser</i> prend <i>être</i> : <i>tu te serais amusé</i>.', ['t’amuserais', 'te serais amusé', 't’aurais amusé']],
+            ['<i>Sans ton aide, nous ___.</i> (échouer)', 'aurions échoué', '<i>avoir</i> au conditionnel + participe.', ['aurions échoué', 'échouerions', 'avions échoué']],
             ['<i>Elle ___ plus tôt si elle avait su.</i> (partir)', 'serait partie', '<i>partir</i> prend <i>être</i> ; accord au féminin.', ['aurait parti', 'serait partie', 'partirait']],
             ['<i>J’___ ce film.</i> (aimer, regret)', 'aurais aimé', 'Un regret : conditionnel passé.', ['aurais aimé', 'aimerais', 'avais aimé']],
             ['<i>Vous ___ le train sans moi.</i> (rater)', 'auriez raté', '<i>vous auriez</i> + participe.', ['auriez raté', 'aurez raté', 'avez raté']]
           ] },
         { kind: 'choice', titre: 'Le subjonctif passé', consigne: 'Auxiliaire au subjonctif présent + participe passé.', err: 'subj-forme',
           items: [
-            ['<i>Je suis content que tu ___ .</i> (réussir)', 'aies réussi', 'Subjonctif de <i>avoir</i> : <i>que tu aies</i>.', ['as réussi', 'aies réussi', 'ais réussi']],
+            ['<i>Je suis content que tu ___.</i> (réussir)', 'aies réussi', 'Subjonctif de <i>avoir</i> : <i>que tu aies</i>.', ['as réussi', 'aies réussi', 'ais réussi']],
             ['<i>Il faut que nous ___ avant midi.</i> (finir)', 'ayons fini', '<i>que nous ayons</i>, sans <i>i</i> après le <i>y</i>.', ['ayons fini', 'ayions fini', 'avons fini']],
             ['<i>Bien qu’elle ___ en retard, elle a tout compris.</i> (arriver)', 'soit arrivée', '<i>arriver</i> prend <i>être</i> : <i>qu’elle soit arrivée</i>.', ['est arrivée', 'soit arrivée', 'ait arrivé']],
-            ['<i>Je regrette qu’ils ___ .</i> (partir)', 'soient partis', '<i>qu’ils soient partis</i>.', ['soient partis', 'sont partis', 'aient parti']]
+            ['<i>Je regrette qu’ils ___.</i> (partir)', 'soient partis', '<i>qu’ils soient partis</i>.', ['soient partis', 'sont partis', 'aient parti']]
           ] }
       ],
       c3: [
@@ -60569,7 +60569,7 @@ APPRO.nfle = {
       d2: [
         { kind: 'input', titre: 'Écrire au conditionnel passé', consigne: 'Écris le verbe au conditionnel passé.', err: 'cond-passe',
           items: [
-            ['<i>Si j’avais su, je ___ .</i> (venir)', 'serais venu|serais venue', '<i>venir</i> prend <i>être</i>.'],
+            ['<i>Si j’avais su, je ___.</i> (venir)', 'serais venu|serais venue', '<i>venir</i> prend <i>être</i>.'],
             ['<i>À ta place, j’___ la vérité.</i> (dire)', 'aurais dit', '<i>avoir</i> + <i>dit</i>.'],
             ['<i>Ils ___ si nous ne les avions pas aidés.</i> (perdre)', 'auraient perdu', '<i>ils auraient perdu</i>.'],
             ['<i>Nous ___ volontiers avec vous.</i> (partir)', 'serions partis|serions parties', '<i>partir</i> prend <i>être</i> : accord avec <i>nous</i>.'],
@@ -60647,8 +60647,8 @@ APPRO.nfle = {
             ['<i>Je ___ te parler, s’il te plait.</i> (vouloir, politesse)', 'voudrais', 'Conditionnel de politesse.'],
             ['<i>Je souhaite que vous ___ un bon voyage.</i> (avoir)', 'ayez', 'Souhait : subjonctif.'],
             ['<i>Elle pensait qu’il ___ le lendemain.</i> (pleuvoir)', 'pleuvrait', 'Futur dans le passé : conditionnel.'],
-            ['<i>Avant que tu ___ , range ta chambre.</i> (sortir)', 'sortes', '<i>avant que</i> : subjonctif.'],
-            ['<i>Je parle lentement pour que vous me ___ .</i> (comprendre)', 'compreniez', '<i>pour que</i> : subjonctif.']
+            ['<i>Avant que tu ___, range ta chambre.</i> (sortir)', 'sortes', '<i>avant que</i> : subjonctif.'],
+            ['<i>Je parle lentement pour que vous me ___.</i> (comprendre)', 'compreniez', '<i>pour que</i> : subjonctif.']
           ] },
         { kind: 'trier', titre: 'Présent, subjonctif ou conditionnel ?', consigne: 'Range chaque verbe en gras. Le conditionnel est un temps de l’indicatif.', cols: ['présent de l’indicatif', 'subjonctif', 'conditionnel'], err: 'emplois-modes',
           items: [
@@ -60736,7 +60736,7 @@ APPRO.nfle = {
             ['<i>Quand il ___ ses devoirs, il alla jouer.</i>', 'eut fini', 'Action terminée avant l’autre : passé antérieur.', ['finissait', 'eut fini', 'finira']],
             ['<i>Ne pars pas, le gâteau ___ sortir du four !</i>', 'vient de', 'Il est tout juste sorti.', ['vient de', 'a fini de', 'se met à']],
             ['<i>Chaque soir, il ___ un chapitre avant de dormir.</i> (habitude passée)', 'lisait', 'Une habitude dans le passé : imparfait.', ['lut', 'lisait', 'eut lu']],
-            ['<i>Soudain, la porte ___ .</i> (action brève)', 'claqua', 'Action brève et soudaine au premier plan : passé simple.', ['claquait', 'claqua', 'avait claqué']]
+            ['<i>Soudain, la porte ___.</i> (action brève)', 'claqua', 'Action brève et soudaine au premier plan : passé simple.', ['claquait', 'claqua', 'avait claqué']]
           ] }
       ]
     },
@@ -60785,7 +60785,7 @@ APPRO.nfle = {
           ] },
         { kind: 'input', titre: 'Écrire le comparatif ou le superlatif', consigne: 'Écris la forme demandée de l’adjectif entre parenthèses.', err: 'degres-adj',
           items: [
-            ['<i>L’éléphant est l’animal terrestre ___ .</i> (lourd, superlatif)', 'le plus lourd', '<i>le plus</i> + adjectif.'],
+            ['<i>L’éléphant est l’animal terrestre ___.</i> (lourd, superlatif)', 'le plus lourd', '<i>le plus</i> + adjectif.'],
             ['<i>Ce chemin est ___ l’autre.</i> (long, égalité)', 'aussi long que', '<i>aussi… que</i>.'],
             ['<i>Cette pizza est ___ que la tienne.</i> (bon, supériorité)', 'meilleure', '<i>meilleure</i> au féminin.'],
             ['<i>C’est la ville ___ du pays.</i> (peuplé, infériorité, superlatif)', 'la moins peuplée', '<i>la moins</i> + adjectif accordé.']
@@ -60804,9 +60804,9 @@ APPRO.nfle = {
           ] },
         { kind: 'input', titre: 'Accorder l’adjectif apposé', consigne: 'Écris l’adjectif entre parenthèses correctement accordé.', err: 'accord-apposition',
           items: [
-            ['<i>___ , les filles quittèrent la salle.</i> (furieux)', 'Furieuses', 'L’adjectif apposé s’accorde avec <i>les filles</i> : féminin pluriel.'],
+            ['<i>___, les filles quittèrent la salle.</i> (furieux)', 'Furieuses', 'L’adjectif apposé s’accorde avec <i>les filles</i> : féminin pluriel.'],
             ['<i>___ de leur victoire, les joueurs dansaient.</i> (fier)', 'Fiers', 'Masculin pluriel, comme <i>les joueurs</i>.'],
-            ['<i>Ma grand-mère, ___ , dormait dans son fauteuil.</i> (fatigué)', 'fatiguée', 'Féminin singulier, comme <i>ma grand-mère</i>.'],
+            ['<i>Ma grand-mère, ___, dormait dans son fauteuil.</i> (fatigué)', 'fatiguée', 'Féminin singulier, comme <i>ma grand-mère</i>.'],
             ['<i>___ par l’orage, les poules se cachèrent.</i> (effrayé)', 'Effrayées', 'Féminin pluriel, comme <i>les poules</i>.']
           ] }
       ]
@@ -60815,15 +60815,15 @@ APPRO.nfle = {
       c2: [
         { kind: 'choice', titre: 'Pronom possessif ou déterminant ?', consigne: 'Le déterminant possessif est suivi d’un nom ; le pronom possessif le remplace (<i>le mien, la nôtre, les leurs</i>).', err: 'pronoms-demo-poss',
           items: [
-            ['<i>J’ai oublié ma trousse, prête-moi ___ .</i>', 'la tienne', 'Pronom : il remplace <i>ta trousse</i>.', ['la tienne', 'ta', 'le tien']],
+            ['<i>J’ai oublié ma trousse, prête-moi ___.</i>', 'la tienne', 'Pronom : il remplace <i>ta trousse</i>.', ['la tienne', 'ta', 'le tien']],
             ['<i>Ce sont ___ cahiers.</i> (à eux)', 'leurs', 'Déterminant suivi du nom <i>cahiers</i>.', ['les leurs', 'leurs', 'leur']],
             ['<i>Vos idées sont bonnes, mais ___ aussi.</i> (à nous)', 'les nôtres', 'Pronom pluriel, avec accent.', ['les nôtres', 'les notres', 'nos']],
-            ['<i>Cette place n’est pas ___ , c’est celle d’Ilyes.</i> (à toi)', 'la tienne', 'Pronom féminin singulier.', ['ta', 'la tienne', 'le tien']],
-            ['<i>Notre équipe a battu ___ .</i> (à vous)', 'la vôtre', 'Pronom : accent circonflexe sur <i>vôtre</i>.', ['votre', 'la votre', 'la vôtre']]
+            ['<i>Cette place n’est pas ___, c’est celle d’Ilyes.</i> (à toi)', 'la tienne', 'Pronom féminin singulier.', ['ta', 'la tienne', 'le tien']],
+            ['<i>Notre équipe a battu ___.</i> (à vous)', 'la vôtre', 'Pronom : accent circonflexe sur <i>vôtre</i>.', ['votre', 'la votre', 'la vôtre']]
           ] },
         { kind: 'choice', titre: 'Celui-ci, celle-là, ceux…', consigne: 'Le pronom démonstratif prend le genre et le nombre du nom qu’il remplace.', err: 'pronoms-demo-poss',
           items: [
-            ['<i>De ces deux robes, je préfère ___ .</i>', 'celle-ci', 'Féminin singulier, comme <i>robe</i>.', ['celui-ci', 'celle-ci', 'ceux-ci']],
+            ['<i>De ces deux robes, je préfère ___.</i>', 'celle-ci', 'Féminin singulier, comme <i>robe</i>.', ['celui-ci', 'celle-ci', 'ceux-ci']],
             ['<i>Les élèves de 4<sup>e</sup> A et ___ de 4<sup>e</sup> B partent ensemble.</i>', 'ceux', 'Masculin pluriel suivi d’un complément.', ['ceux', 'ceux-là', 'celles']],
             ['<i>Parmi tous ces gâteaux, prends ___ qui te plait.</i>', 'celui', 'Suivi d’une relative : pas de <i>-ci</i> ni de <i>-là</i>.', ['celui', 'celui-là', 'ce']],
             ['<i>Mes baskets sont usées ; ___ de Nour sont neuves.</i>', 'celles', 'Féminin pluriel.', ['ceux', 'celle', 'celles']]
@@ -60884,7 +60884,7 @@ APPRO.nfle = {
         { kind: 'choice', titre: 'Accorder le participe passé avec avoir', consigne: 'Le participe s’accorde avec le COD seulement s’il est placé <b>avant</b> le verbe.', err: 'pp-avoir-cod',
           items: [
             ['<i>La lettre que j’ai ___ est partie.</i> (écrire)', 'écrite', '<i>que</i> = la lettre, COD placé avant.', ['écrit', 'écrite', 'écrits']],
-            ['<i>Mes clés, je les ai ___ .</i> (perdre)', 'perdues', '<i>les</i> = mes clés, féminin pluriel.', ['perdu', 'perdus', 'perdues']],
+            ['<i>Mes clés, je les ai ___.</i> (perdre)', 'perdues', '<i>les</i> = mes clés, féminin pluriel.', ['perdu', 'perdus', 'perdues']],
             ['<i>Elles ont ___ toute la soirée.</i> (danser)', 'dansé', 'Pas de COD : pas d’accord.', ['dansé', 'dansées', 'dansés'], 'pp-avoir-sujet'],
             ['<i>Combien de livres as-tu ___ ?</i> (lire)', 'lus', 'COD <i>combien de livres</i> placé avant.', ['lu', 'lus', 'lues']],
             ['<i>Nous avons ___ nos amies au stade.</i> (retrouver)', 'retrouvé', 'COD placé après : pas d’accord.', ['retrouvées', 'retrouvé', 'retrouvés'], 'pp-avoir-sujet']
@@ -60959,8 +60959,8 @@ APPRO.nfle = {
           ] },
         { kind: 'choice', titre: 'Davantage ou d’avantage ?', consigne: '<i>davantage</i> = plus ; <i>d’avantage</i> = de bénéfice.', err: 'homo-rares',
           items: [
-            ['<i>Il faut travailler ___ .</i>', 'davantage', 'On peut dire <i>plus</i>.', ['davantage', 'd’avantage']],
-            ['<i>Cette solution n’offre pas ___ .</i>', 'd’avantage', 'Pas de bénéfice : on peut dire <i>d’intérêt</i>.', ['davantage', 'd’avantage']],
+            ['<i>Il faut travailler ___.</i>', 'davantage', 'On peut dire <i>plus</i>.', ['davantage', 'd’avantage']],
+            ['<i>Cette solution n’offre pas ___.</i>', 'd’avantage', 'Pas de bénéfice : on peut dire <i>d’intérêt</i>.', ['davantage', 'd’avantage']],
             ['<i>Je voudrais ___ de temps.</i>', 'davantage', '<i>plus de temps</i>.', ['d’avantage', 'davantage']],
             ['<i>Il n’y a pas ___ à partir si tôt.</i>', 'd’avantage', '<i>pas d’intérêt</i> à partir si tôt.', ['davantage', 'd’avantage']]
           ] }
@@ -60987,7 +60987,7 @@ APPRO.nfle = {
           items: [
             { p: '___ elle soit fatiguée, elle continue.', o: ['Quoiqu’', 'Quoi qu’'], r: 'Quoiqu’', essais: ['Bien qu’', 'Quelle que soit la chose qu’'], x: '<i>Bien qu’elle soit fatiguée</i> fonctionne : <i>quoique</i> en un mot.' },
             { p: '___ elle dise, il ne l’écoute pas.', o: ['Quoiqu’', 'Quoi qu’'], r: 'Quoi qu’', essais: ['Bien qu’', 'Quelle que soit la chose qu’'], x: '<i>Quelle que soit la chose qu’elle dise</i> : <i>quoi que</i> en deux mots.' },
-            { p: 'Il faut lire ___ .', o: ['davantage', 'd’avantage'], r: 'davantage', essais: ['plus', 'd’intérêt'], x: '<i>Il faut lire plus</i> : <i>davantage</i>.' },
+            { p: 'Il faut lire ___.', o: ['davantage', 'd’avantage'], r: 'davantage', essais: ['plus', 'd’intérêt'], x: '<i>Il faut lire plus</i> : <i>davantage</i>.' },
             { p: 'Je ne vois pas ___ à cette méthode.', o: ['davantage', 'd’avantage'], r: 'd’avantage', essais: ['plus', 'd’intérêt'], x: '<i>pas d’intérêt</i> : <i>d’avantage</i>.' }
           ] },
         { kind: 'input', titre: 'Écrire l’homophone rare', consigne: 'Écris le mot ou le groupe qui convient.', err: 'homo-rares',
@@ -61190,7 +61190,7 @@ APPRO.nfle = {
         { kind: 'choice', titre: 'Le paronyme juste', consigne: 'Choisis le mot qui convient au sens.', err: 'paronymes',
           items: [
             ['<i>Le directeur a ___ une nouvelle règle.</i> (mis en place)', 'instauré', '<i>instaurer</i> = établir.', ['instauré', 'restauré']],
-            ['<i>Le château a été ___ .</i> (remis en état)', 'restauré', '<i>restaurer</i> = remettre en état.', ['instauré', 'restauré']],
+            ['<i>Le château a été ___.</i> (remis en état)', 'restauré', '<i>restaurer</i> = remettre en état.', ['instauré', 'restauré']],
             ['<i>N’y touche pas : cette plante est ___ !</i>', 'vénéneuse', '<i>vénéneux</i> se dit d’une plante ou d’un champignon ; <i>venimeux</i>, d’un animal.', ['vénéneuse', 'venimeuse']],
             ['<i>Il a reçu une ___ pour son travail.</i> (récompense)', 'gratification', '<i>gratification</i> = récompense ; <i>gratitude</i> = reconnaissance.', ['gratitude', 'gratification']]
           ] }
@@ -61205,9 +61205,9 @@ APPRO.nfle = {
         { kind: 'input', titre: 'Le bon paronyme', consigne: 'Écris le mot qui convient.', err: 'paronymes',
           items: [
             ['<i>Beaucoup de familles ___ en France chaque année.</i> (émigrer ou immigrer ?)', 'immigrent', '<i>immigrer</i> = venir s’installer dans un pays.'],
-            ['<i>Les voleurs sont entrés par ___ .</i> (effraction ou infraction ?)', 'effraction', '<i>effraction</i> = bris d’une serrure ; <i>infraction</i> = faute contre la loi.'],
+            ['<i>Les voleurs sont entrés par ___.</i> (effraction ou infraction ?)', 'effraction', '<i>effraction</i> = bris d’une serrure ; <i>infraction</i> = faute contre la loi.'],
             ['<i>Dans son discours, il a ___ ses souvenirs d’enfance.</i> (évoquer ou invoquer ?)', 'évoqué', '<i>évoquer</i> = rappeler à la mémoire ; <i>invoquer</i> = appeler à l’aide, avancer comme argument.'],
-            ['<i>Le médecin a fait une ___ .</i> (prescription ou proscription ?)', 'prescription', '<i>prescription</i> = ordonnance.'],
+            ['<i>Le médecin a fait une ___.</i> (prescription ou proscription ?)', 'prescription', '<i>prescription</i> = ordonnance.'],
             ['<i>La ___ entre les deux voitures a fait un blessé.</i> (collision ou collusion ?)', 'collision', '<i>collision</i> = choc ; <i>collusion</i> = entente secrète.']
           ] }
       ],
@@ -61476,10 +61476,10 @@ APPRO.nfle = {
           ] },
         { kind: 'choice', titre: 'Accorder l’attribut du COD', consigne: 'L’attribut du COD s’accorde avec le COD.', err: 'attribut-cod',
           items: [
-            ['<i>Je trouve ces filles très ___ .</i> (gentil)', 'gentilles', 'Accord avec <i>ces filles</i>.', ['gentil', 'gentilles', 'gentils']],
-            ['<i>On a jugé ces mesures ___ .</i> (inutile)', 'inutiles', 'Accord avec <i>ces mesures</i>.', ['inutile', 'inutiles', 'inutilles']],
-            ['<i>Le froid rend la peau ___ .</i> (sec)', 'sèche', 'Accord avec <i>la peau</i>, féminin singulier.', ['sec', 'sèche', 'sèches']],
-            ['<i>Ces nouvelles me rendent ___ .</i> (Léa parle : heureux)', 'heureuse', '<i>me</i> désigne Léa : féminin singulier.', ['heureux', 'heureuse', 'heureuses']]
+            ['<i>Je trouve ces filles très ___.</i> (gentil)', 'gentilles', 'Accord avec <i>ces filles</i>.', ['gentil', 'gentilles', 'gentils']],
+            ['<i>On a jugé ces mesures ___.</i> (inutile)', 'inutiles', 'Accord avec <i>ces mesures</i>.', ['inutile', 'inutiles', 'inutilles']],
+            ['<i>Le froid rend la peau ___.</i> (sec)', 'sèche', 'Accord avec <i>la peau</i>, féminin singulier.', ['sec', 'sèche', 'sèches']],
+            ['<i>Ces nouvelles me rendent ___.</i> (Léa parle : heureux)', 'heureuse', '<i>me</i> désigne Léa : féminin singulier.', ['heureux', 'heureuse', 'heureuses']]
           ] }
       ]
     },
@@ -61504,8 +61504,8 @@ APPRO.nfle = {
       c3: [
         { kind: 'choice', titre: 'Le mode dans la subordonnée', consigne: 'Choisis la forme verbale qui convient.', err: 'cc-type',
           items: [
-            ['<i>Je te prête mon livre pour que tu le ___ .</i>', 'lises', '<i>pour que</i> (but) + subjonctif.', ['lis', 'lises', 'liras']],
-            ['<i>Je reste à la maison parce qu’il ___ .</i>', 'pleut', '<i>parce que</i> (cause) + indicatif.', ['pleut', 'pleuve', 'pleuvoir']],
+            ['<i>Je te prête mon livre pour que tu le ___.</i>', 'lises', '<i>pour que</i> (but) + subjonctif.', ['lis', 'lises', 'liras']],
+            ['<i>Je reste à la maison parce qu’il ___.</i>', 'pleut', '<i>parce que</i> (cause) + indicatif.', ['pleut', 'pleuve', 'pleuvoir']],
             ['<i>Bien qu’il ___ tard, nous continuons.</i>', 'soit', '<i>bien que</i> (concession) + subjonctif.', ['est', 'soit', 'sera']],
             ['<i>Si tu ___ plus tôt, tu aurais vu le début.</i>', 'étais venu', '<i>si</i> + plus-que-parfait, puis conditionnel passé.', ['serais venu', 'étais venu', 'es venu']],
             ['<i>Nous partirons après que tu ___ fini.</i>', 'auras', '<i>après que</i> + indicatif (le fait est accompli).', ['auras', 'aies', 'aurais']]
@@ -61728,10 +61728,10 @@ APPRO.nfle = {
       d2: [
         { kind: 'input', titre: 'Écrire le subjonctif imparfait', consigne: 'Écris le verbe au subjonctif imparfait.', err: 'subj-imparfait',
           items: [
-            ['<i>Elle voulait qu’il ___ .</i> (partir)', 'partît', '<i>il partit</i> → <i>qu’il partît</i>.'],
+            ['<i>Elle voulait qu’il ___.</i> (partir)', 'partît', '<i>il partit</i> → <i>qu’il partît</i>.'],
             ['<i>Il fallait qu’il ___ raison.</i> (avoir)', 'eût', '<i>qu’il eût</i>.'],
             ['<i>On craignait qu’il ne ___ trop tard.</i> (être)', 'fût', '<i>qu’il fût</i>. Le <i>ne</i> est explétif.'],
-            ['<i>Je souhaitais qu’elle ___ .</i> (réussir)', 'réussît', '<i>elle réussit</i> → <i>qu’elle réussît</i>.']
+            ['<i>Je souhaitais qu’elle ___.</i> (réussir)', 'réussît', '<i>elle réussit</i> → <i>qu’elle réussît</i>.']
           ] },
         { kind: 'choice', titre: 'Avec ou sans accent ?', consigne: 'Choisis la forme qui convient.', err: 'subj-imparfait',
           items: [
@@ -61762,11 +61762,11 @@ APPRO.nfle = {
       c2: [
         { kind: 'choice', titre: 'Le mode après la conjonction', consigne: 'Le but, la concession, la crainte et l’antériorité (<i>avant que</i>) appellent le subjonctif ; la cause, la conséquence et le temps (sauf <i>avant que</i>), l’indicatif.', err: 'emplois-modes',
           items: [
-            ['<i>Afin que tu ___ , je répète.</i> (comprendre)', 'comprennes', '<i>afin que</i> : but, subjonctif.', ['comprends', 'comprennes']],
-            ['<i>Puisque tu ___ , je me tais.</i> (comprendre)', 'comprends', '<i>puisque</i> : cause, indicatif.', ['comprends', 'comprennes']],
+            ['<i>Afin que tu ___, je répète.</i> (comprendre)', 'comprennes', '<i>afin que</i> : but, subjonctif.', ['comprends', 'comprennes']],
+            ['<i>Puisque tu ___, je me tais.</i> (comprendre)', 'comprends', '<i>puisque</i> : cause, indicatif.', ['comprends', 'comprennes']],
             ['<i>Il est parti si vite que personne ne l’___ vu.</i>', 'a', '<i>si… que</i> : conséquence réelle, indicatif.', ['a', 'ait']],
-            ['<i>Jusqu’à ce que tu ___ , je resterai.</i> (revenir)', 'reviennes', '<i>jusqu’à ce que</i> + subjonctif.', ['reviens', 'reviennes']],
-            ['<i>Pendant que tu ___ , je cuisine.</i> (lire)', 'lis', '<i>pendant que</i> : temps, indicatif.', ['lis', 'lises']]
+            ['<i>Jusqu’à ce que tu ___, je resterai.</i> (revenir)', 'reviennes', '<i>jusqu’à ce que</i> + subjonctif.', ['reviens', 'reviennes']],
+            ['<i>Pendant que tu ___, je cuisine.</i> (lire)', 'lis', '<i>pendant que</i> : temps, indicatif.', ['lis', 'lises']]
           ] },
         { kind: 'choice', titre: 'L’aspect du verbe', options: ['accompli', 'inaccompli', 'itératif (répété)'], consigne: 'Choisis l’aspect de l’action.', err: 'aspect',
           items: [
@@ -61796,9 +61796,9 @@ APPRO.nfle = {
       d2: [
         { kind: 'input', titre: 'Écrire le verbe au bon mode', consigne: 'Écris le verbe au présent du mode qui convient.', err: 'emplois-modes',
           items: [
-            ['<i>De crainte qu’il ne ___ , couvre-le bien.</i> (prendre froid : prendre)', 'prenne', '<i>de crainte que</i> + subjonctif ; <i>ne</i> explétif.'],
+            ['<i>De crainte qu’il ne ___, couvre-le bien.</i> (prendre froid : prendre)', 'prenne', '<i>de crainte que</i> + subjonctif ; <i>ne</i> explétif.'],
             ['<i>Comme il ___ beau, nous sortons.</i> (faire)', 'fait', '<i>comme</i> (cause) + indicatif.'],
-            ['<i>À moins que tu ne ___ , je pars seul.</i> (venir)', 'viennes', '<i>à moins que</i> + subjonctif.'],
+            ['<i>À moins que tu ne ___, je pars seul.</i> (venir)', 'viennes', '<i>à moins que</i> + subjonctif.'],
             ['<i>Il travaille de sorte que tout ___ prêt demain.</i> (être, but)', 'soit', '<i>de sorte que</i> (but) + subjonctif.'],
             ['<i>Il a travaillé, si bien que tout ___ prêt.</i> (être, conséquence)', 'est', '<i>si bien que</i> (conséquence) + indicatif.']
           ] },
@@ -61907,7 +61907,7 @@ APPRO.nfle = {
           ] },
         { kind: 'choice', titre: 'Accorder avec un indéfini', consigne: 'Choisis la forme correcte.', err: 'accord-sv',
           items: [
-            ['<i>Rien ne ___ .</i> (changer, présent)', 'change', '<i>rien</i> : singulier.', ['change', 'changent']],
+            ['<i>Rien ne ___.</i> (changer, présent)', 'change', '<i>rien</i> : singulier.', ['change', 'changent']],
             ['<i>Quelques-uns ___ en retard.</i>', 'sont', '<i>quelques-uns</i> : pluriel.', ['est', 'sont']],
             ['<i>Chacune des filles ___ son tour.</i> (attendre)', 'attend', '<i>chacune</i> : singulier.', ['attend', 'attendent']],
             ['<i>Nul n’___ parfait.</i>', 'est', '<i>nul</i> : singulier.', ['est', 'sont']]
@@ -61992,7 +61992,7 @@ APPRO.nfle = {
         { kind: 'choice', titre: 'Le participe et le pronom l’', consigne: '<i>l’</i> peut reprendre un nom (accord) ou toute une idée (masculin singulier).', err: 'pp-relatif',
           items: [
             ['<i>Cette chanson, je l’ai ___ cent fois.</i> (écouter)', 'écoutée', '<i>l’</i> = cette chanson.', ['écouté', 'écoutée']],
-            ['<i>La fête fut plus belle qu’on ne l’avait ___ .</i> (imaginer)', 'imaginé', '<i>l’</i> reprend l’idée (que la fête serait belle) : masculin singulier.', ['imaginé', 'imaginée']],
+            ['<i>La fête fut plus belle qu’on ne l’avait ___.</i> (imaginer)', 'imaginé', '<i>l’</i> reprend l’idée (que la fête serait belle) : masculin singulier.', ['imaginé', 'imaginée']],
             ['<i>Ma tante, je l’ai ___ à la gare.</i> (accompagner)', 'accompagnée', '<i>l’</i> = ma tante.', ['accompagné', 'accompagnée']]
           ] }
       ],
@@ -62044,7 +62044,7 @@ APPRO.nfle = {
             ['<i>La directrice, ___ par la nouvelle, quitta la salle.</i> (bouleversé)', 'bouleversée', 'Féminin singulier.', ['bouleversé', 'bouleversée', 'bouleversées']],
             ['<i>___ dans la cour, les élèves attendaient.</i> (rassemblé)', 'Rassemblés', 'Masculin pluriel.', ['Rassemblés', 'Rassemblé', 'Rassemblées']],
             ['<i>Mes tantes, ___ en Algérie, viennent cet été.</i> (installé)', 'installées', 'Féminin pluriel.', ['installés', 'installé', 'installées']],
-            ['<i>Mon père et ma mère, ___ , se reposent.</i> (épuisé)', 'épuisés', 'Masculin et féminin : masculin pluriel.', ['épuisées', 'épuisés', 'épuisé']]
+            ['<i>Mon père et ma mère, ___, se reposent.</i> (épuisé)', 'épuisés', 'Masculin et féminin : masculin pluriel.', ['épuisées', 'épuisés', 'épuisé']]
           ] }
       ],
       c3: [
@@ -62058,7 +62058,7 @@ APPRO.nfle = {
         { kind: 'choice', titre: 'Accorder le verbe de la relative', consigne: 'Choisis la forme qui convient.', err: 'accord-sv',
           items: [
             ['<i>C’est nous qui ___ en retard.</i>', 'sommes', '<i>qui</i> = nous.', ['sont', 'sommes', 'est']],
-            ['<i>Vous qui ___ , écoutez-moi.</i> (passer)', 'passez', '<i>qui</i> = vous.', ['passe', 'passent', 'passez']],
+            ['<i>Vous qui ___, écoutez-moi.</i> (passer)', 'passez', '<i>qui</i> = vous.', ['passe', 'passent', 'passez']],
             ['<i>Ce n’est pas moi qui ___ commencé !</i>', 'ai', '<i>qui</i> = moi.', ['ai', 'a', 'as']],
             ['<i>Les livres de mon frère, qui ___ rangés sur l’étagère, sont neufs.</i>', 'sont', 'Ce sont les livres qui sont rangés sur l’étagère.', ['est', 'sont', 'es']],
             ['<i>C’est toi qui ___ le gâteau ?</i> (faire, passé composé)', 'as fait', '<i>qui</i> = toi.', ['a fait', 'as fait', 'ont fait']]
@@ -62077,7 +62077,7 @@ APPRO.nfle = {
             ['<i>C’est toi qui ___ raison.</i> (avoir)', 'as', '<i>qui</i> = toi.', 'accord-sv'],
             ['<i>Les voisines, ___ par le bruit, appelèrent la police.</i> (réveillé)', 'réveillées', 'Féminin pluriel.'],
             ['<i>Vous et lui, qui ___ frères, vous vous ressemblez.</i> (être)', 'êtes', '<i>vous et lui</i> = <i>vous</i>.', 'accord-sv'],
-            ['<i>Les chiens, ___ , aboyaient.</i> (affamé)', 'affamés', 'Masculin pluriel.']
+            ['<i>Les chiens, ___, aboyaient.</i> (affamé)', 'affamés', 'Masculin pluriel.']
           ] }
       ],
       d3: [
@@ -62103,9 +62103,9 @@ APPRO.nfle = {
           items: [
             ['<i>Il vient ___ diner chez nous.</i> (parfois)', 'quelquefois', 'En un mot : parfois.', ['quelquefois', 'quelques fois']],
             ['<i>Je ne l’ai vu que ___ dans ma vie.</i> (un petit nombre de fois)', 'quelques fois', 'En deux mots : quelques occasions.', ['quelquefois', 'quelques fois']],
-            ['<i>___ , le soir, on entend les grillons.</i> (parfois)', 'Quelquefois', 'Parfois.', ['Quelquefois', 'Quelques fois']],
-            ['<i>J’ai relu ce passage ___ , trois ou quatre peut-être.</i>', 'quelques fois', 'Un petit nombre de fois.', ['quelquefois', 'quelques fois']],
-            ['<i>Elle se trompe ___ , comme tout le monde.</i> (parfois)', 'quelquefois', 'Parfois.', ['quelques fois', 'quelquefois']]
+            ['<i>___, le soir, on entend les grillons.</i> (parfois)', 'Quelquefois', 'Parfois.', ['Quelquefois', 'Quelques fois']],
+            ['<i>J’ai relu ce passage ___, trois ou quatre peut-être.</i>', 'quelques fois', 'Un petit nombre de fois.', ['quelquefois', 'quelques fois']],
+            ['<i>Elle se trompe ___, comme tout le monde.</i> (parfois)', 'quelquefois', 'Parfois.', ['quelques fois', 'quelquefois']]
           ] },
         { kind: 'choice', titre: 'Accent ou pas ?', consigne: '<i>dû, mûr, sûr, crû</i> gardent l’accent circonflexe pour se distinguer d’un homonyme.', err: 'homo-rares',
           items: [
@@ -62127,7 +62127,7 @@ APPRO.nfle = {
         { kind: 'choice', titre: 'Censé ou sensé ?', consigne: '<i>censé</i> = supposé ; <i>sensé</i> = qui a du bon sens.', err: 'homo-rares',
           items: [
             ['<i>Tu es ___ rendre ton devoir demain.</i>', 'censé', 'Supposé rendre.', ['censé', 'sensé']],
-            ['<i>C’est une remarque très ___ .</i>', 'sensée', 'Pleine de bon sens.', ['censée', 'sensée']],
+            ['<i>C’est une remarque très ___.</i>', 'sensée', 'Pleine de bon sens.', ['censée', 'sensée']],
             ['<i>Nul n’est ___ ignorer la loi.</i>', 'censé', 'Supposé.', ['censé', 'sensé']],
             ['<i>Agis de façon ___ !</i>', 'sensée', 'Raisonnable.', ['sensée', 'censée']]
           ] }
@@ -62136,14 +62136,14 @@ APPRO.nfle = {
         { kind: 'essai', titre: 'Remplacer pour choisir', consigne: 'Essaie les remplacements, puis choisis.', err: 'homo-rares',
           items: [
             { p: 'Il est ___ arriver à midi.', o: ['censé', 'sensé'], r: 'censé', essais: ['supposé', 'raisonnable'], x: '<i>supposé arriver</i> : <i>censé</i>.' },
-            { p: 'Voilà un garçon ___ .', o: ['censé', 'sensé'], r: 'sensé', essais: ['supposé', 'raisonnable'], x: '<i>un garçon raisonnable</i> : <i>sensé</i>.' },
+            { p: 'Voilà un garçon ___.', o: ['censé', 'sensé'], r: 'sensé', essais: ['supposé', 'raisonnable'], x: '<i>un garçon raisonnable</i> : <i>sensé</i>.' },
             { p: 'Le ballon est tombé tout ___ du but.', o: ['près', 'prêt'], r: 'près', essais: ['préparé', 'proche'], x: '<i>tout proche du but</i> : <i>près</i>.' },
-            { p: 'Le repas est ___ .', o: ['près', 'prêt'], r: 'prêt', essais: ['préparé', 'proche'], x: '<i>Le repas est préparé</i> : <i>prêt</i>.' }
+            { p: 'Le repas est ___.', o: ['près', 'prêt'], r: 'prêt', essais: ['préparé', 'proche'], x: '<i>Le repas est préparé</i> : <i>prêt</i>.' }
           ] },
         { kind: 'input', titre: 'Écrire juste', consigne: 'Écris le mot ou le groupe qui convient.', err: 'homo-rares',
           items: [
             ['<i>Elles sont ___ à partir.</i> (prêt ou près ?)', 'prêtes', 'Préparées : <i>prêtes</i>, accordé.'],
-            ['<i>Ces poires sont bien ___ .</i> (mûr)', 'mûres', '<i>mûr</i> garde l’accent.'],
+            ['<i>Ces poires sont bien ___.</i> (mûr)', 'mûres', '<i>mûr</i> garde l’accent.'],
             ['<i>___ soient vos choix, réfléchissez.</i> (quel que)', 'Quels que', 'Accord avec <i>vos choix</i> ; en deux mots.'],
             ['<i>Ils étaient ___ être là à huit heures.</i> (censé ou sensé ?)', 'censés', 'Supposés : <i>censés</i>, accordé.'],
             ['<i>Le niveau de la rivière a ___ toute la nuit.</i> (croitre)', 'crû', 'Participe de <i>croitre</i> : accent.']
@@ -62161,8 +62161,8 @@ APPRO.nfle = {
           items: [
             ['<i>Ma sœur est ___ de toi.</i> (sûr ou sur ?)', 'sûre', 'Certaine : <i>sûre</i>, avec accent, accordé.'],
             ['<i>Ce champignon est-il ___ ?</i> (comestible, sans danger : sûr ou sur ?)', 'sûr', 'Sans danger : <i>sûr</i>.'],
-            ['<i>Ces remarques sont très ___ .</i> (censé ou sensé ?)', 'sensées', 'Pleines de bon sens : <i>sensées</i>.'],
-            ['<i>Il vient nous voir ___ .</i> (parfois : quelquefois ou quelques fois ?)', 'quelquefois', 'Parfois : en un mot.'],
+            ['<i>Ces remarques sont très ___.</i> (censé ou sensé ?)', 'sensées', 'Pleines de bon sens : <i>sensées</i>.'],
+            ['<i>Il vient nous voir ___.</i> (parfois : quelquefois ou quelques fois ?)', 'quelquefois', 'Parfois : en un mot.'],
             ['<i>Nous sommes ___ de la gare.</i> (près ou prêt ?)', 'près', 'Proches : <i>près</i>, invariable.']
           ] }
       ]
@@ -62205,10 +62205,10 @@ APPRO.nfle = {
       d2: [
         { kind: 'input', titre: 'Mini-dictée', consigne: 'Écris le mot entier.', err: 'dictee',
           items: [
-            ['<i>Il a eu un grave ___ .</i> (accident, avec <i>cc</i>)', 'accident', 'Deux <i>c</i>, prononcés [ks].'],
+            ['<i>Il a eu un grave ___.</i> (accident, avec <i>cc</i>)', 'accident', 'Deux <i>c</i>, prononcés [ks].'],
             ['<i>Le ___ ralentit.</i> (le fait de ralentir)', 'ralentissement', 'Deux <i>s</i>.'],
             ['<i>Un ___ de rire.</i> (accès brusque, avec <i>cc</i>)', 'accès', 'Deux <i>c</i>, accent grave.'],
-            ['<i>Une grande ___ .</i> (coup de vent violent, avec <i>rr</i>)', 'bourrasque', 'Deux <i>r</i>.'],
+            ['<i>Une grande ___.</i> (coup de vent violent, avec <i>rr</i>)', 'bourrasque', 'Deux <i>r</i>.'],
             ['<i>Elle a ___ son chien.</i> (appeler, passé composé)', 'appelé', 'Deux <i>p</i>, un <i>l</i>.']
           ] },
         { kind: 'etiqueter', titre: 'D’où vient la lettre ?', consigne: 'Glisse sur chaque mot l’explication de sa lettre difficile.', labels: ['famille de mots', 'origine grecque', 'origine latine'], err: 'ortho-etym',
@@ -62221,10 +62221,10 @@ APPRO.nfle = {
       d3: [
         { kind: 'input', titre: 'Écrire le mot savant', consigne: 'Écris le mot complet.', err: 'ortho-etym',
           items: [
-            ['<i>Une ___ .</i> (science de l’âme et du comportement, grec <i>psukhê</i>)', 'psychologie', '<i>psy</i> + <i>ch</i> prononcé [k].'],
-            ['<i>Un ___ .</i> (figure à plusieurs côtés)', 'polygone', 'Grec <i>polus</i> : <i>y</i>.'],
-            ['<i>Une ___ .</i> (le pouvoir au peuple)', 'démocratie', 'Grec <i>dêmos</i> et <i>kratos</i>.'],
-            ['<i>Un ___ .</i> (récipient qui garde la chaleur, grec <i>thermos</i>)', 'thermos', '<i>th</i>.']
+            ['<i>Une ___.</i> (science de l’âme et du comportement, grec <i>psukhê</i>)', 'psychologie', '<i>psy</i> + <i>ch</i> prononcé [k].'],
+            ['<i>Un ___.</i> (figure à plusieurs côtés)', 'polygone', 'Grec <i>polus</i> : <i>y</i>.'],
+            ['<i>Une ___.</i> (le pouvoir au peuple)', 'démocratie', 'Grec <i>dêmos</i> et <i>kratos</i>.'],
+            ['<i>Un ___.</i> (récipient qui garde la chaleur, grec <i>thermos</i>)', 'thermos', '<i>th</i>.']
           ] },
         { kind: 'choice', titre: 'Le mot bien écrit', consigne: 'Choisis la graphie correcte.', err: 'ortho-etym',
           items: [
@@ -62352,10 +62352,10 @@ APPRO.nfle = {
           ] },
         { kind: 'input', titre: 'Compléter l’expression', consigne: 'Écris le mot qui manque.', err: 'expressions',
           items: [
-            ['<i>Tomber dans les ___ .</i> (s’évanouir)', 'pommes', 'Perdre connaissance.'],
+            ['<i>Tomber dans les ___.</i> (s’évanouir)', 'pommes', 'Perdre connaissance.'],
             ['<i>Casser les ___ à quelqu’un.</i> (l’ennuyer, familier)', 'pieds', 'Importuner quelqu’un.'],
-            ['<i>Avoir la main ___ .</i> (réussir le jardinage)', 'verte', 'Être doué pour les plantes.'],
-            ['<i>Être dans la ___ .</i> (rêvasser)', 'lune', 'Être distrait.'],
+            ['<i>Avoir la main ___.</i> (réussir le jardinage)', 'verte', 'Être doué pour les plantes.'],
+            ['<i>Être dans la ___.</i> (rêvasser)', 'lune', 'Être distrait.'],
             ['<i>Avoir une ___ de retard.</i> (ne pas avoir compris ce que les autres savent déjà)', 'guerre', 'Être en retard sur les autres.'],
             ['<i>Couper l’___ sous le pied de quelqu’un.</i> (le devancer)', 'herbe', 'Prendre l’avantage en le devançant.']
           ] }
@@ -62363,17 +62363,17 @@ APPRO.nfle = {
       d3: [
         { kind: 'choice', titre: 'L’expression en contexte', consigne: 'Choisis l’expression qui convient.', err: 'expressions',
           items: [
-            ['<i>Il a réussi son examen sans réviser : il ___ .</i>', 'a eu de la chance', 'Le sens correspond au contexte.', ['a eu de la chance', 'a mis la puce à l’oreille', 'a posé un lapin']],
-            ['<i>Elle a beaucoup de travail cette semaine : elle ___ .</i>', 'a du pain sur la planche', 'Beaucoup de travail.', ['a la main verte', 'a du pain sur la planche', 'est dans la lune']],
-            ['<i>Il n’est pas venu au rendez-vous : il m’a ___ .</i>', 'posé un lapin', 'Ne pas venir.', ['tiré l’oreille', 'cassé les pieds', 'posé un lapin']],
-            ['<i>À la vue du chien, le voleur ___ .</i>', 'prit ses jambes à son cou', 'Il s’enfuit.', ['prit ses jambes à son cou', 'jeta l’éponge', 'donna sa langue au chat']]
+            ['<i>Il a réussi son examen sans réviser : il ___.</i>', 'a eu de la chance', 'Le sens correspond au contexte.', ['a eu de la chance', 'a mis la puce à l’oreille', 'a posé un lapin']],
+            ['<i>Elle a beaucoup de travail cette semaine : elle ___.</i>', 'a du pain sur la planche', 'Beaucoup de travail.', ['a la main verte', 'a du pain sur la planche', 'est dans la lune']],
+            ['<i>Il n’est pas venu au rendez-vous : il m’a ___.</i>', 'posé un lapin', 'Ne pas venir.', ['tiré l’oreille', 'cassé les pieds', 'posé un lapin']],
+            ['<i>À la vue du chien, le voleur ___.</i>', 'prit ses jambes à son cou', 'Il s’enfuit.', ['prit ses jambes à son cou', 'jeta l’éponge', 'donna sa langue au chat']]
           ] },
         { kind: 'input', titre: 'Le sens figuré', consigne: 'Écris un mot de sens proche qui explique le mot en gras.', err: 'sens-figure',
           items: [
-            ['<i>Ce professeur est un <b>puits</b> de science.</i> Il est très ___ .', 'savant|cultivé|instruit', 'Un puits profond : un grand savoir.'],
-            ['<i>Elle <b>bouillonne</b> d’idées.</i> Elle est pleine d’___ .', 'idées|imagination|énergie', 'L’eau qui bout : une agitation créatrice.'],
-            ['<i>Le public était <b>glacial</b>.</i> Il était très ___ .', 'froid|distant|hostile', 'Le froid exprime l’absence de chaleur humaine.'],
-            ['<i>Il a une <b>mémoire d’éléphant</b>.</i> Il a une très bonne ___ .', 'mémoire', 'L’éléphant est réputé ne rien oublier.']
+            ['<i>Ce professeur est un <b>puits</b> de science.</i> Il est très ___.', 'savant|cultivé|instruit', 'Un puits profond : un grand savoir.'],
+            ['<i>Elle <b>bouillonne</b> d’idées.</i> Elle est pleine d’___.', 'idées|imagination|énergie', 'L’eau qui bout : une agitation créatrice.'],
+            ['<i>Le public était <b>glacial</b>.</i> Il était très ___.', 'froid|distant|hostile', 'Le froid exprime l’absence de chaleur humaine.'],
+            ['<i>Il a une <b>mémoire d’éléphant</b>.</i> Il a une très bonne ___.', 'mémoire', 'L’éléphant est réputé ne rien oublier.']
           ] }
       ]
     },
@@ -62834,10 +62834,10 @@ APPRO.nfle = {
           ] },
         { kind: 'choice', titre: 'Décrire une personne', consigne: 'Choisis la forme juste.', err: 'gn-accord',
           items: [
-            ['<i>Ma tante est ___ .</i> (gentil)', 'gentille', '<i>gentil</i> → <i>gentille</i>.', ['gentil', 'gentile', 'gentille']],
-            ['<i>Mon cousin est ___ .</i> (sportif)', 'sportif', 'Masculin : <i>sportif</i>.', ['sportif', 'sportive', 'sportifs']],
-            ['<i>Mes sœurs sont ___ .</i> (blond)', 'blondes', 'Féminin pluriel.', ['blonds', 'blonde', 'blondes']],
-            ['<i>Elle a les cheveux ___ .</i> (long)', 'longs', '<i>les cheveux</i> : masculin pluriel.', ['longs', 'longues', 'long']]
+            ['<i>Ma tante est ___.</i> (gentil)', 'gentille', '<i>gentil</i> → <i>gentille</i>.', ['gentil', 'gentile', 'gentille']],
+            ['<i>Mon cousin est ___.</i> (sportif)', 'sportif', 'Masculin : <i>sportif</i>.', ['sportif', 'sportive', 'sportifs']],
+            ['<i>Mes sœurs sont ___.</i> (blond)', 'blondes', 'Féminin pluriel.', ['blonds', 'blonde', 'blondes']],
+            ['<i>Elle a les cheveux ___.</i> (long)', 'longs', '<i>les cheveux</i> : masculin pluriel.', ['longs', 'longues', 'long']]
           ] }
       ],
       c3: [
@@ -62859,9 +62859,9 @@ APPRO.nfle = {
       d2: [
         { kind: 'input', titre: 'Écrire l’adjectif accordé', consigne: 'Écris l’adjectif entre parenthèses accordé.', err: 'gn-accord',
           items: [
-            ['<i>Mes baskets sont ___ .</i> (blanc)', 'blanches', '<i>blanc</i> → <i>blanche</i> → <i>blanches</i>.'],
-            ['<i>Ma grand-mère est très ___ .</i> (actif)', 'active', '<i>-f</i> → <i>-ve</i>.'],
-            ['<i>Ces exercices sont ___ .</i> (facile)', 'faciles', 'Masculin pluriel ; <i>facile</i> finit déjà par <i>e</i>.'],
+            ['<i>Mes baskets sont ___.</i> (blanc)', 'blanches', '<i>blanc</i> → <i>blanche</i> → <i>blanches</i>.'],
+            ['<i>Ma grand-mère est très ___.</i> (actif)', 'active', '<i>-f</i> → <i>-ve</i>.'],
+            ['<i>Ces exercices sont ___.</i> (facile)', 'faciles', 'Masculin pluriel ; <i>facile</i> finit déjà par <i>e</i>.'],
             ['<i>Une ___ amie.</i> (nouveau)', 'nouvelle', '<i>nouveau</i> → <i>nouvelle</i>.']
           ] },
         { kind: 'transformer', titre: 'Décrire au féminin', consigne: 'Récris la phrase en remplaçant <i>mon frère</i> par <i>ma sœur</i>.', err: 'gn-accord',
@@ -62926,7 +62926,7 @@ APPRO.nfle = {
         { kind: 'input', titre: 'Écrire avec élision', consigne: 'Écris les deux mots en faisant l’élision si besoin.', err: 'liaison-elision',
           items: [
             ['<i>Il ne + aime pas les épinards.</i> → <i>Il ___ pas les épinards.</i>', 'n’aime', '<i>ne</i> → <i>n’</i> devant une voyelle.'],
-            ['<i>Je + écoute.</i> → <i>___ .</i>', 'J’écoute', '<i>je</i> → <i>j’</i>.'],
+            ['<i>Je + écoute.</i> → <i>___.</i>', 'J’écoute', '<i>je</i> → <i>j’</i>.'],
             ['<i>la + amie de Lina</i> → <i>___ de Lina</i>', 'l’amie', '<i>la</i> → <i>l’</i>.'],
             ['<i>un verre de + eau</i> → <i>un verre ___</i>', 'd’eau', '<i>de</i> → <i>d’</i>.']
           ] },
@@ -62983,7 +62983,7 @@ APPRO.nfle = {
         { kind: 'choice', titre: 'Accorder avec être', consigne: 'Avec <i>être</i>, le participe s’accorde avec le sujet.', err: 'temps-compose',
           items: [
             ['<i>Ma mère est ___ tôt.</i> (partir)', 'partie', 'Sujet féminin : <i>partie</i>.', ['parti', 'partie', 'partis']],
-            ['<i>Les garçons sont ___ .</i> (tomber)', 'tombés', 'Masculin pluriel : <i>tombés</i>.', ['tombé', 'tombées', 'tombés']],
+            ['<i>Les garçons sont ___.</i> (tomber)', 'tombés', 'Masculin pluriel : <i>tombés</i>.', ['tombé', 'tombées', 'tombés']],
             ['<i>Mes cousines sont ___ hier soir.</i> (rentrer)', 'rentrées', 'Féminin pluriel.', ['rentrés', 'rentrées', 'rentré']],
             ['<i>Mon père est ___ à 7 h.</i> (sortir)', 'sorti', 'Masculin singulier.', ['sorti', 'sortie', 'sortis']]
           ] }
@@ -63079,7 +63079,7 @@ APPRO.nfle = {
         { kind: 'choice', titre: 'Le bon temps', consigne: 'Choisis la forme qui convient.', err: 'temps-forme',
           items: [
             ['<i>Quand j’avais cinq ans, j’___ à Alger.</i>', 'habitais', 'Situation passée qui dure : imparfait.', ['habiterai', 'habitais', 'vais habiter']],
-            ['<i>Si tu travailles, tu ___ .</i>', 'réussiras', '<i>si</i> + présent → futur.', ['réussissais', 'réussiras', 'réussirais']],
+            ['<i>Si tu travailles, tu ___.</i>', 'réussiras', '<i>si</i> + présent → futur.', ['réussissais', 'réussiras', 'réussirais']],
             ['<i>Regarde ces nuages : il ___ pleuvoir.</i>', 'va', 'Futur proche : c’est pour bientôt.', ['va', 'allait', 'ira']],
             ['<i>Chaque été, nous ___ chez ma tante.</i> (souvenir)', 'allions', 'Habitude passée : imparfait.', ['irons', 'allions', 'allons aller']],
             ['<i>Dans dix ans, tu ___ ton bac.</i>', 'auras', 'Futur.', ['avais', 'auras', 'as']],
@@ -63429,9 +63429,9 @@ APPRO.nfle = {
         { kind: 'choice', titre: 'Imaginer', consigne: '<i>si</i> + imparfait, puis conditionnel.', err: 'cond-forme',
           items: [
             ['<i>Si j’étais riche, j’___ une maison.</i> (acheter)', 'achèterais', 'Conditionnel : <i>j’achèterais</i>.', ['achèterai', 'achèterais', 'achetais']],
-            ['<i>Si tu avais un chien, tu le ___ .</i> (promener)', 'promènerais', '<i>tu promènerais</i>.', ['promènerais', 'promèneras', 'promenais']],
+            ['<i>Si tu avais un chien, tu le ___.</i> (promener)', 'promènerais', '<i>tu promènerais</i>.', ['promènerais', 'promèneras', 'promenais']],
             ['<i>S’il faisait beau, nous ___ dehors.</i> (manger)', 'mangerions', '<i>nous mangerions</i>.', ['mangeons', 'mangerons', 'mangerions']],
-            ['<i>Si elle pouvait, elle ___ .</i> (voyager)', 'voyagerait', '<i>elle voyagerait</i>.', ['voyagera', 'voyagerait', 'voyageait']]
+            ['<i>Si elle pouvait, elle ___.</i> (voyager)', 'voyagerait', '<i>elle voyagerait</i>.', ['voyagera', 'voyagerait', 'voyageait']]
           ] }
       ],
       c3: [
@@ -63455,12 +63455,12 @@ APPRO.nfle = {
           items: [
             ['<i>J’___ partir en Espagne.</i> (aimer)', 'aimerais', '<i>j’aimerais</i>.'],
             ['<i>Vous ___ me prêter un stylo ?</i> (pouvoir)', 'pourriez', '<i>vous pourriez</i>.'],
-            ['<i>À ta place, je ___ .</i> (dormir)', 'dormirais', '<i>je dormirais</i>.'],
+            ['<i>À ta place, je ___.</i> (dormir)', 'dormirais', '<i>je dormirais</i>.'],
             ['<i>Si nous gagnions, nous ___ contents.</i> (être)', 'serions', '<i>nous serions</i>.']
           ] },
         { kind: 'input', titre: 'Écrire au subjonctif', consigne: 'Écris le verbe au subjonctif présent.', err: 'subj-forme',
           items: [
-            ['<i>Il faut que tu ___ .</i> (venir)', 'viennes', '<i>que tu viennes</i>.'],
+            ['<i>Il faut que tu ___.</i> (venir)', 'viennes', '<i>que tu viennes</i>.'],
             ['<i>Il faut que j’___ à la poste.</i> (aller)', 'aille', '<i>que j’aille</i>.'],
             ['<i>Mes parents veulent que je ___ bien.</i> (travailler)', 'travaille', '<i>que je travaille</i>.'],
             ['<i>Il faut qu’elles ___ leur chambre.</i> (ranger)', 'rangent', '<i>qu’elles rangent</i>.']
@@ -63519,10 +63519,10 @@ APPRO.nfle = {
       d2: [
         { kind: 'input', titre: 'Compléter l’expression', consigne: 'Écris le mot qui manque.', err: 'expressions',
           items: [
-            ['<i>Il pleut des ___ .</i> (il pleut très fort)', 'cordes', 'Une expression imagée.'],
-            ['<i>Avoir une faim de ___ .</i> (avoir très faim)', 'loup', 'Comme un loup affamé.'],
-            ['<i>Dormir comme un ___ .</i> (dormir profondément)', 'loir|bébé', 'Le loir dort tout l’hiver.'],
-            ['<i>Être muet comme une ___ .</i> (ne rien dire)', 'carpe', 'Le poisson ne fait pas de bruit.']
+            ['<i>Il pleut des ___.</i> (il pleut très fort)', 'cordes', 'Une expression imagée.'],
+            ['<i>Avoir une faim de ___.</i> (avoir très faim)', 'loup', 'Comme un loup affamé.'],
+            ['<i>Dormir comme un ___.</i> (dormir profondément)', 'loir|bébé', 'Le loir dort tout l’hiver.'],
+            ['<i>Être muet comme une ___.</i> (ne rien dire)', 'carpe', 'Le poisson ne fait pas de bruit.']
           ] },
         { kind: 'transformer', titre: 'Dire en langage courant', consigne: 'Récris la phrase en langage courant.', err: 'niveaux-langue',
           items: [
@@ -63535,10 +63535,10 @@ APPRO.nfle = {
       d3: [
         { kind: 'choice', titre: 'L’expression en contexte', consigne: 'Choisis l’expression qui convient.', err: 'expressions',
           items: [
-            ['<i>Sami n’écoute pas la leçon, il regarde par la fenêtre : il ___ .</i>', 'a la tête dans les nuages', 'Il est distrait.', ['a la tête dans les nuages', 'a le cœur sur la main', 'pleut des cordes']],
-            ['<i>Ma voisine donne toujours ses gâteaux : elle ___ .</i>', 'a le cœur sur la main', 'Elle est généreuse.', ['a un chat dans la gorge', 'a le cœur sur la main', 'met les pieds dans le plat']],
-            ['<i>Après le match, j’ai mangé trois assiettes : j’avais ___ .</i>', 'une faim de loup', 'Très faim.', ['une faim de loup', 'la tête dans les nuages', 'un cœur d’or']],
-            ['<i>Il a parlé du cadeau surprise devant Lina : il ___ .</i>', 'a mis les pieds dans le plat', 'Il a dit une chose qu’il ne fallait pas dire.', ['a eu un chat dans la gorge', 'a mis les pieds dans le plat', 'a dormi comme un loir']]
+            ['<i>Sami n’écoute pas la leçon, il regarde par la fenêtre : il ___.</i>', 'a la tête dans les nuages', 'Il est distrait.', ['a la tête dans les nuages', 'a le cœur sur la main', 'pleut des cordes']],
+            ['<i>Ma voisine donne toujours ses gâteaux : elle ___.</i>', 'a le cœur sur la main', 'Elle est généreuse.', ['a un chat dans la gorge', 'a le cœur sur la main', 'met les pieds dans le plat']],
+            ['<i>Après le match, j’ai mangé trois assiettes : j’avais ___.</i>', 'une faim de loup', 'Très faim.', ['une faim de loup', 'la tête dans les nuages', 'un cœur d’or']],
+            ['<i>Il a parlé du cadeau surprise devant Lina : il ___.</i>', 'a mis les pieds dans le plat', 'Il a dit une chose qu’il ne fallait pas dire.', ['a eu un chat dans la gorge', 'a mis les pieds dans le plat', 'a dormi comme un loir']]
           ] },
         { kind: 'choice', titre: 'Le bon niveau de langue', consigne: 'Choisis la phrase adaptée à la situation.', err: 'niveaux-langue',
           items: [
@@ -102457,7 +102457,7 @@ window.FABRIQUE = FABRIQUE;
         : reussi ? `Bravo, tu as réussi la ceinture ${esc(b.nomComplet)}${NB}! Ton professeur la validera dans son espace.`
         : `Il faut ${b.seuil} bonnes réponses pour obtenir la ceinture. Relis les corrections, entraine-toi, et retente demain.`}</p>
       <div class="row">${reussi && !T.libre ? suivanteHTML(T.id) : ''}<a class="btn${reussi && !T.libre && suivante(T.id) ? ' ghost' : ''}" href="#ceinture-${T.id}">Retour à la ceinture</a>${reussi && !T.libre ? '<a class="btn ghost" href="#ceintures">Toutes mes ceintures</a>' : `<a class="btn ghost" href="#test-${T.id}-libre">M’entrainer encore</a>`}</div></div>
-    ${erreurs.length ? `<section><div class="section-h"><h2>Les corrections</h2></div><div class="exo">${erreurs.map(([q, r]) => `<div class="item"><p class="q">${q.q}${q.avant ? ` <b>${esc(q.avant)}…</b>` : ''}</p><div class="fb ko"><b>Ta réponse${NB}:</b> ${esc(r.v || '(vide)')} · <b>Réponse attendue${NB}:</b> ${esc(q.rep.join(' / '))}<br>${q.expl}</div></div>`).join('')}</div></section>` : ''}`;
+    ${erreurs.length ? `<section><div class="section-h"><h2>Les corrections</h2></div><div class="exo">${erreurs.map(([q, r]) => `<div class="item"><p class="q"><span>${q.q}${q.avant ? ` <b>${esc(q.avant)}…</b>` : ''}</span></p><div class="fb ko"><b>Ta réponse${NB}:</b> ${esc(r.v || '(vide)')} · <b>Réponse attendue${NB}:</b> ${esc(q.rep.join(' / '))}<br>${q.expl}</div></div>`).join('')}</div></section>` : ''}`;
     window.scrollTo(0, 0);
   }
 
