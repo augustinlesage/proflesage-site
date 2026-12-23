@@ -108967,7 +108967,7 @@ const LABO = (function () {
       C = it.map(x => [rep(x[1]), x[2], 1]);
     } else if (k === 'transformer') {
       F = consigne(e, 'Récris la phrase.') + `<ol class="items">${it.map(x => li(`${fmt(x.p)}${lignes(x.r && plain(x.r).length > 70 ? 2 : 1)}`)).join('')}</ol>`;
-      C = it.map(x => [x.r, x.x]);
+      C = it.map(x => [String(x.r == null ? '' : x.r).split('|')[0], x.x]); /* une seule réponse modèle : les variantes acceptées à l’écran restent hors du corrigé */
     } else if (k === 'cadre') {
       const c = e.cadre || ['ne', 'pas'];
       F = consigne(e, `Essaie d’encadrer chaque groupe par <i>${c[0]}… ${c[1]}</i>. Entoure le groupe qui donne une phrase correcte, puis récris cette phrase.`) +
@@ -109188,7 +109188,7 @@ const LABO = (function () {
     if (i != null) ouvrir(pid, [+i], plain(f[+i].s.titre) + ' · fiche');
     else ouvrir(pid, f.map((x, k) => k), p.titre + ' · toutes les étapes');
   });
-  window.LABO_FICHE = { prof, bouton, etape };
+  window.LABO_FICHE = { prof, bouton, etape, exo, plain }; /* exo : aussi pour le verso « Exercices » des fiches de l'Aide (fiches.js) */
 })();
 
 ;
@@ -109210,7 +109210,9 @@ const LABO = (function () {
   const niveau = () => { const v = lire('labo.fiches.niv') || String(L.S ? L.S.niveau : '6'); return NIV.includes(v) ? v : '6'; };
   /* la version complétée (mots des trous, réponses de « Je vérifie ») n'est montrée qu'à l'enseignant connecté (Augustin, 23/12/2026) */
   const prof = () => !!(window.LABO_FICHE && LABO_FICHE.prof());
-  const trous = () => !prof() || lire('labo.fiches.trous') === '1';
+  const trous = () => !prof() || ['1', '2'].includes(lire('labo.fiches.trous'));
+  /* 3ᵉ version « Avec exercices » (Augustin, 23/12/2026) : la fiche à compléter, et au verso des exercices tirés des parcours ou des approfondissements */
+  const avecEx = () => lire('labo.fiches.trous') === '2';
   const du = n => F.filter(f => f.niv.includes(n)), blocs = (f, n) => f.b.filter(b => !b[0] || b[0].includes(n));
   /* tri « par progression » (numéroté, ordre de FICHES_PROG) ou « par notion » (domaines) */
   const PROG = window.FICHES_PROG || {}, tri = () => lire('labo.fiches.tri') === 'notion' ? 'notion' : 'prog';
@@ -109286,8 +109288,9 @@ const LABO = (function () {
     const l = tri() === 'prog' ? ordre(n) : du(n), k = l.indexOf(f), d = DOMS[f.dom], tr = trous(), P = prof();
     const lien = (g, s, sens) => g ? `<a class="btn ghost small" href="#fiches-${g.id}" title="${esc(g.t)}">${sens < 0 ? '‹' + NB : ''}${s}${sens > 0 ? NB + '›' : ''}</a>` : '<span></span>';
     return `${L.fcpBar('fiches')}<p class="fg-retour"><a href="#fiches">Toutes les fiches</a></p>
-    <div class="fg-barre">${choixNiv(n, f.niv)}${P ? `<div class="levels" role="group" aria-label="Version de la fiche"><button type="button" data-fg-tr="0" aria-pressed="${!tr}">Complète</button><button type="button" data-fg-tr="1" aria-pressed="${tr}">À compléter</button></div>` : ''}<button type="button" class="btn ghost small" data-fg-imp="${f.id}">${ICO}${NB}Imprimer</button></div>
+    <div class="fg-barre">${choixNiv(n, f.niv)}${P ? `<div class="levels" role="group" aria-label="Version de la fiche"><button type="button" data-fg-tr="0" aria-pressed="${!tr}">Complète</button><button type="button" data-fg-tr="1" aria-pressed="${tr && !avecEx()}">À compléter</button><button type="button" data-fg-tr="2" aria-pressed="${avecEx()}">Avec exercices</button></div>` : ''}<button type="button" class="btn ghost small" data-fg-imp="${f.id}">${ICO}${NB}Imprimer</button></div>
     ${tr ? `<p class="small muted fg-aide">${P ? 'Cherche le mot qui manque, puis touche le trou pour vérifier.' : `Cherche le mot qui manque à chaque trou. Imprime la fiche pour la compléter${NB}: la correction se fait en classe.`}</p>` : ''}
+    ${P && avecEx() ? (x => `<p class="small muted fg-aide">${x.l.length ? `Au verso de la fiche imprimée${NB}: des exercices tirés de ${x.st.map(t => `«${NB}${esc(t)}${NB}»`).join(' et de ')}.` : `Aucun exercice sur cette notion en ${n}ᵉ pour l’instant${NB}: la fiche s’imprime sans verso.`}</p>`)(exercices(f, n)) : ''}
     <article class="fg m-${d[1]}${tr ? ' trous' : ''} sans-rep" data-id="${f.id}"><header><p>Fiche ${numero(f, n)} · ${ONGLET(f)} · ${d[0]} · ${n}ᵉ</p><h2>${titre(f)}</h2></header>${corps(f, n)}${P ? `<div class="row"><button type="button" class="btn ghost small" data-fg-rep>Voir les réponses</button></div>` : ''}</article>
     ${etapes(f, n)}<div class="fg-nav">${lien(l[k - 1], 'Fiche précédente', -1)}${lien(l[k + 1], 'Fiche suivante', 1)}</div>`;
   }
@@ -109343,6 +109346,73 @@ const LABO = (function () {
   function suite(f, n) {
     const P2 = window.PARC2, pid = 'n' + n; if (!P2 || !P2.NP[pid]) return [];
     return P2.flat(pid).map((x, i) => [x.s, i, x.s.notions.filter(k => f.nt.includes(k)).length]).filter(x => x[2]).sort((a, b) => b[2] - a[2] || a[1] - b[1]).slice(0, 2).map(x => String(x[0].titre).replace(/<[^>]+>/g, ''));
+  }
+  /* Exercices du verso. Chaque question du Labo porte un code (« sujet-repere », « cod-coi »…) : on ne garde que les questions dont le code
+     correspond à la fiche (codes les plus proches d'abord), donc pas tout l'exercice d'une étape qui mêle plusieurs notions.
+     Source : étapes et approfondissements du niveau, sinon ceux du niveau le plus proche. Sont écartés les exercices qui renvoient à un texte
+     ou demandent un long écrit. 5 questions au plus par exercice, des sortes d'exercices variées d'abord. */
+  const EXO_KO = ['explique', 'trier', 'guide', 'fabriquer'];
+  const CODES = {
+    'verbe-conjugue': 'verbe-repere', 'carte-verbe': 'temps-compose modes-impersonnels voix-passive verbe-repere', 'temps-recit-formation': 'ps-forme',
+    'temps-recit-valeurs': 'ps-imparfait', 'participe-passe': 'temps-compose pp-etre pp-avoir-sujet', natures: 'nom-verbe nom-ou-verbe determinant prep-conj article',
+    prepositions: 'prep-conj', conjonctions: 'conj-coord liaison-prop prep-conj', sujet: 'sujet-repere sujet-inverse sv-eloigne accord-sv',
+    'complements-objet': 'cod-coi pronom-compl', attribut: 'attribut', 'complements-circonstanciels': 'cc-repere cc-type', 'expansions-nom': 'expansion relative apposition',
+    fonctions: 'cod-coi attribut cc-repere sujet-repere', 'analyser-groupe-verbal': 'verbe-repere sujet-repere cod-coi attribut', 'types-formes': 'types-phrase negation voix-passive',
+    'phrase-complexe': 'propositions liaison-prop conj-coord relative completive', 'er-ou-e': 'fin-e', 'accord-participe': 'pp-etre pp-avoir-sujet pp-avoir-cod pp-relatif',
+    'homophones-cles': 'homo-a homo-et homo-ces', 'adjectifs-couleur': 'pluriel-fem gn-accord', present: 'present-forme', imperatif: 'imperatif-forme imperatif-s', futur: 'cond-futur',
+    'passe-compose': 'temps-compose aux-choix pp-etre', adjectif: 'degres-adj intensite gn-accord', relative: 'relative', reprises: 'reprise-choix reprise-antecedent reprise-nominale',
+    'formation-mots': 'formation', 'notions-vocabulaire': 'champ-lexical polysemie sens-figure niveaux-langue', 'figures-style': 'figures'
+  };
+  /* niveau où commencer à chercher (sinon : celui de la fiche) ; questions écartées ; questions reconnues à leurs mots plutôt qu'à leur code */
+  const DEPUIS = { 'passe-compose': '6', 'participe-passe': '6' }, SAUF = { 'passe-compose': /plus-que-parfait|antérieur|avai[st]|avions/, 'participe-passe': /antérieur/ };
+  const COULEUR = /\b(marrons?|oranges?|turquoises?|vert|verts|vertes?|bleus?|bleues?|gris|grises?|blancs?|blanches?|roses?|noirs?|noires?)\b/i;
+  function exercices(f, n) {
+    const P2 = window.PARC2, LF = window.LABO_FICHE, codes = (CODES[f.id] || '').split(' ').filter(Boolean); if (!P2 || !LF || !LF.exo) return { st: [], l: [] };
+    const texte = e => LF.plain((e.titre || '') + ' ' + (e.consigne || '')), out = [];
+    const d = DEPUIS[f.id] || n, niveaux = [d, ...['6', '5', '4', '3'].filter(k => k !== d).sort((a, b) => Math.abs(a - d) - Math.abs(b - d) || b - a), '0', 'fle'], deja = new Set();
+    for (const k of niveaux) {
+      const pid = 'n' + k, A = (window.APPRO || {})[pid] || {}; if (!P2.NP[pid]) continue;
+      if (out.length >= 4 && out.some(o => !o.r)) break; /* assez d'exercices, dont sur le point principal : inutile d'aller chercher un autre niveau */
+      P2.flat(pid).forEach(({ s }) => [].concat(s.manip || [], s.exos || [], Object.values(A[s.id] || {}).flat()).forEach(e => {
+        if (!e || !e.kind || EXO_KO.includes(e.kind) || e.libre || !e.items || /\btextes?\b|extrait/i.test(texte(e))) return;
+        const code = x => (Array.isArray(x) ? x[4] : x.err) || e.err || "", cle = x => LF.plain(Array.isArray(x) ? x[0] : x.p || JSON.stringify(x.g || x));
+        const it = e.items.filter(x => codes.includes(code(x)) && !(SAUF[f.id] && SAUF[f.id].test(JSON.stringify(x))) && !deja.has(cle(x)));
+        if (it.length < 3) return;
+        it.slice(0, 8).forEach(x => deja.add(cle(x)));
+        out.push({ e: Object.assign({}, e, { items: it.slice(0, 8) }), s, r: Math.min(...it.map(x => codes.indexOf(code(x)))) });
+      }));
+    }
+    if (f.id === 'adjectifs-couleur') { /* questions dispersées dans plusieurs exercices : rassemblées par sorte */
+      out.length = 0; const g = { choice: [], transformer: [] }, vus = new Set(), src = {};
+      niveaux.forEach(k => { const pid = 'n' + k, A = (window.APPRO || {})[pid] || {}; if (P2.NP[pid]) P2.flat(pid).forEach(({ s }) => [].concat({ kind: 'choice', items: s.rappel || [] }, s.manip || [], s.exos || [], s.defi || [], Object.values(A[s.id] || {}).flat()).forEach(e => e && g[e.kind] && (e.items || []).forEach(x => {
+        const q = LF.plain(e.kind === 'choice' ? x[0] : x.p), t = q + ' ' + LF.plain(e.kind === 'choice' ? x[1] : x.r); if (!/^(gn-accord|pluriel-fem)?$/.test((Array.isArray(x) ? x[4] : x.err) || '') || !COULEUR.test(t) || vus.has(q) || q.length > 60 || (e.kind === 'choice' && (!x[3] || !/_{3}/.test(q) || !(COULEUR.test(x[1]) || /^(clair|fonc)/.test(x[1]))))) return;
+        vus.add(q); g[e.kind].push(x); src[e.kind] = src[e.kind] || s; }))); });
+      if (g.choice.length) out.push({ e: { kind: 'choice', titre: 'Choisir la bonne forme', consigne: 'Coche la forme correcte.', items: g.choice.slice(0, 8) }, s: src.choice, r: 0 });
+      if (g.transformer.length) out.push({ e: { kind: 'transformer', titre: 'Passer au pluriel', consigne: 'Récris le groupe au pluriel.', items: g.transformer.slice(0, 8) }, s: src.transformer, r: 1 });
+    }
+    /* sortes et codes variés d'abord */
+    const l = [], vu = {}; const note = o => (vu['k' + o.e.kind] || 0) * 2 + (vu['r' + o.r] || 0) * 2 + o.r * .5;
+    while (out.length && l.length < 8) { let m = 0; out.forEach((o, i) => { if (note(o) < note(out[m])) m = i; }); const [o] = out.splice(m, 1); l.push(o); vu['k' + o.e.kind] = (vu['k' + o.e.kind] || 0) + 1; vu['r' + o.r] = (vu['r' + o.r] || 0) + 1; }
+    return { l: l.map(o => o.e), src: l.map(o => LF.plain(o.s.titre)), st: [...new Set(l.map(o => LF.plain(o.s.titre)))].slice(0, 2) };
+  }
+  function verso(f, n, X, k, m) {
+    const LF = window.LABO_FICHE, long = s => LF.plain(s).length;
+    const R = X.l.slice(0, k).map((e, i) => {
+      const ch = e.kind === 'choice', c = e.consigne || '', faire = ch ? 'Coche la bonne réponse. ' : e.kind === 'input' ? 'Complète. ' : '';
+      /* la consigne dit toujours quoi faire, pas seulement la règle à se rappeler */
+      const x = Object.assign({}, e, { items: e.items.slice(0, m), consigne: c && !/chois|coche|compl[èe]t|écri|remplac|trouv|transform|conjugu|mets /i.test(c) ? faire + c : c });
+      const [h, cor] = LF.exo(x, i + 1);
+      /* question et réponses sur une seule ligne dès qu'elles y tiennent toutes (Augustin, 23/12/2026) */
+      const o = y => y[3] || e.options || [], ligne = ch && x.items.every(y => Array.isArray(o(y)) && o(y).length) && Math.max(...x.items.map(y => long(y[0]))) + Math.max(...x.items.map(y => o(y).reduce((t, z) => t + long(z) + 5, 0))) <= 84;
+      let H = h.replace('<div class="exo', `<div class="exo k-${e.kind}${ligne ? ' ligne' : ''}`).replace(/_{3,}/g, '<span class="trou court"></span>').replace(/<p class="cons">[\s\S]*?<\/p>/, t => t.replace(/ \/ /g, NB + '/' + NB).replace(/plus-que-parfait/g, '<span class="nw">$&</span>'));
+      const une = H.replace('</ol></div><ol class="items suite" start="2">', ''); if (une !== H) H = une + '</div>';
+      return [H, cor];
+    });
+    return { html: `<div class="cadre"><div class="in"><div class="onglet"><span>Exercices</span></div>
+      <h1>Je m’entraine</h1><p class="sous">${titre(f)}</p><p class="nom"><span>Prénom${NB}:</span><span>Classe${NB}:</span><span>Date${NB}:</span></p>
+      <div class="exos">${R.map(r => r[0]).join('')}</div>
+      <div class="pied">${ICL}<p>Exercices du Labo${NB}: ${[...new Set(X.src.slice(0, k))].map(t => `«${NB}${esc(t)}${NB}»`).join(' et ')}.</p><span class="sig">M. Lesage</span></div></div></div>`,
+      cor: `<section class="cor"><h2 class="h">${titre(f)}</h2>${R.map(r => r[1]).join('')}</section>` };
   }
   function page(f, n) {
     const s = suite(f, n);
@@ -109421,21 +109491,53 @@ const LABO = (function () {
   .trous .fg-t { display: inline-block; min-width: 17mm; border-bottom: .9pt solid #333; line-height: 1.15; } .trous .fg-t > span { visibility: hidden; letter-spacing: .3em; } .trous .fg-g small .fg-t { min-width: 14mm; }
   /* pas de mot orphelin en fin de paragraphe ni de titre coupé maladroitement (Augustin, 23/12/2026 : « Evite ces mots orphelins, retiens-le ») */
   p, li, td, th, .r, .vq { text-wrap: pretty; } h1, .h, .pill { text-wrap: balance; }
+  /* verso « Exercices » */
+  .sous { margin: -2.4mm 0 2mm; font: 500 12.5pt/1.3 "Playpen Sans", sans-serif; color: #5d5050; }
+  .nom { display: flex; gap: 8mm; margin-bottom: 3mm; } .nom span { flex: 1; border-bottom: .8pt solid #b9a9a7; padding-bottom: .5mm; } .nom span:first-child { flex: 2; }
+  .exo { position: relative; margin-top: 4.4mm; padding: 3mm 4mm 2mm; background: #fff; border: 1.1pt solid #e3c3c1; border-radius: 1.6mm; break-inside: avoid; }
+  .exo h4 { display: flex; align-items: center; gap: 2mm; margin: 0 0 1.4mm; font: 700 11.6pt/1.3 "Clear Sans", sans-serif; color: ${T}; }
+  .no { display: inline-grid; place-items: center; min-width: 6.4mm; height: 6.4mm; border-radius: 1.6mm; background: ${T}; color: #fff; font: 500 10.5pt/1 "Playpen Sans", sans-serif; }
+  .cons { margin: 0 0 1.8mm; padding: 1mm 3mm; border-radius: 1.2mm; background: #ffedb8; font-size: 10pt; }
+  ol.items { margin: 0; padding-left: 5.4mm; } ol.items > li { margin: 0 0 1.8mm; break-inside: avoid; } ol.items > li::marker { color: ${T}; font-weight: 700; } ol.items.suite { margin-top: 0; }
+  .exo i { color: #4f74ad; font-family: "Playpen Sans", sans-serif; font-style: normal; font-size: .95em; }
+  .q { display: block; } .opts { display: flex; flex-wrap: wrap; gap: .4mm 5mm; margin-top: .4mm; } .opt { display: inline-flex; align-items: baseline; gap: 1.6mm; }
+  .case { flex: none; display: inline-block; width: 3.2mm; height: 3.2mm; border: 1pt solid #4a4040; border-radius: .4mm; transform: translateY(.4mm); }
+  .trou { display: inline-block; min-width: 26mm; border-bottom: .9pt solid #4a4040; height: 1em; } .lignes span { display: block; height: 7.4mm; border-bottom: .9pt solid #8a7a78; }
+  .grp { display: flex; flex-wrap: wrap; gap: 1mm 1.6mm; margin: .6mm 0; } .grp span { padding: .2mm 2mm; border: .8pt solid #cfaeab; border-radius: 1.2mm; background: #fbf4f3; } .grp .pp { border-style: dashed; }
+  .etq { margin: 0 0 1.6mm; } .etq span { display: inline-block; margin: 0 1mm; padding: 0 2mm; border: .8pt solid ${T}; border-radius: 3mm; }
+  .t-etq { width: 100%; border-spacing: 1pt; } .t-etq td { text-align: center; } .t-etq td.vide { height: 7.4mm; background: #fff; border: .8pt solid #cfaeab; }
+  .ponct { line-height: 1.9; } .pc { display: inline-block; width: 4.4mm; height: 5mm; border: 1pt solid #4a4040; border-radius: .4mm; vertical-align: -1mm; } .trou-o { display: flex; gap: 1.6mm; align-items: baseline; } .aide { font-size: 9.6pt; color: #5d5050; }
+  b.ev { background: #ffedb8; color: inherit; padding: 0 .6mm; }
+  .verso .in { font-size: 12pt; } .verso .exo h4 { font-size: 13pt; } .verso .cons { font-size: 11.4pt; } .verso .aide { font-size: 11pt; } .verso .pied { font-size: 9pt; }
+  .verso .exo { margin-top: 0; padding: 3mm 4.4mm 2.4mm; } .verso .exos { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 4mm; }
+  .verso .exo i, .cor-pg i { font-family: inherit; font-style: italic; font-size: 1em; color: inherit; } .verso .q { font-weight: 400; margin: 0 !important; }
+  .verso ol.items { list-style: none; padding: 0; counter-reset: q; } .verso ol.items > li { position: relative; padding-left: 7mm; margin-bottom: 2mm; counter-increment: q; } .verso ol.items > li::before { content: counter(q) "."; position: absolute; left: 0; font-weight: 700; color: ${T}; }
+  .verso .ligne ol.items { display: grid; grid-template-columns: auto 1fr; column-gap: 9mm; } .verso .ligne ol.items > li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; } .verso .ligne .q, .verso .ligne .opts { white-space: nowrap; flex-wrap: nowrap; margin: 0 !important; }
+  .verso .serre ol.items { column-gap: 5mm; } .verso .serre .opts { gap: 0 3mm; }
+  .nw { white-space: nowrap; } .verso .k-essai .aide { display: inline-block; }
+  .trou.court { min-width: 13mm; } .verso .lignes span { height: 8.4mm; } .verso .opt { white-space: nowrap; }
+  @page corrige { size: A4; margin: 12mm 0; }
+  .cor h2 { break-after: avoid; }
+  .pg.cor-pg { display: block; height: auto; min-height: 0; overflow: visible; padding: 12mm; page: corrige; } @media print { .pg.cor-pg { padding: 0 12mm; } } .cor { margin-bottom: 5mm; } .cor h5 { margin: 1.8mm 0 .6mm; font-size: 10.6pt; } .cor-exo { break-inside: avoid; } .cor ol.items > li { margin-bottom: .6mm; font-size: 10pt; } .cor .x { color: #5d5050; } .cor h5 .no { margin-right: 1.6mm; }
   @media print { body { background: #fff; } .barre { display: none; } .pages { margin: 0; } .pg { margin: 0; box-shadow: none; } }
   `;
+  window.LABO_FICHES_AIDE = { exercices };
   function imprimer(id) {
     const n = niveau(), seul = F.find(f => f.id === id), nv = seul && !seul.niv.includes(n) ? (document.querySelector('[data-fg-niv][aria-pressed="true"]') || { dataset: { fgNiv: seul.niv[0] } }).dataset.fgNiv : n;
     const ids = (seul ? [seul] : (tri() === 'prog' ? ordre(nv) : du(nv))).map(f => f.id), P = prof();
     const w = window.open('', '_blank'); if (!w) { alert('Autorise l’ouverture des fenêtres pour imprimer la fiche.'); return; }
-    const titre = seul ? `${titre(seul)} · ${nv}ᵉ` : `Fiches · ${nv}ᵉ`, D = w.document;
+    const nom = seul ? `${window.LABO_FICHE.plain(titre(seul))} · ${nv}ᵉ` : `Fiches · ${nv}ᵉ`, D = w.document;
     /* élève ou visiteur : seulement la version à compléter, sans les réponses */
     const opts = P ? `<label><input type="checkbox" id="tr"${trous() ? ' checked' : ''}>À compléter</label><label><input type="checkbox" id="re">Avec les réponses</label>` : '';
-    D.open(); D.write(`<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>${esc(titre)}</title><link rel="stylesheet" href="/polices/fiches-d1ccc36c80.css"><${ST}>${CSS}</${ST}><div class="barre"><b>${esc(titre)}</b>${opts}<button type="button" id="imp">Imprimer ou enregistrer en PDF</button></div><div class="pages"></div>`); D.close();
+    const optEx = `<label><input type="checkbox" id="ex"${avecEx() ? ' checked' : ''}>Avec exercices (au verso)</label>`;
+    D.open(); D.write(`<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>${esc(nom)}</title><link rel="stylesheet" href="/polices/fiches-d1ccc36c80.css"><${ST}>${CSS}</${ST}><div class="barre"><b>${esc(nom)}</b>${opts}${optEx}<button type="button" id="imp">Imprimer ou enregistrer en PDF</button></div><div class="pages"></div>`); D.close();
     const coche = k => { const c = D.getElementById(k); return c ? c.checked : null; };
     const rendre = () => {
       const tr = P ? coche('tr') : true, re = P ? coche('re') : false;
       const pages = D.querySelector('.pages'); pages.className = 'pages' + (tr ? ' trous' : '') + (re ? '' : ' sans-rep');
-      pages.innerHTML = ids.map(i => page(F.find(f => f.id === i), nv)).join('');
+      const fiches = ids.map(i => F.find(f => f.id === i)), EX = coche('ex') ? fiches.map(f => exercices(f, nv)) : [];
+      /* une fiche sans exercice garde un verso blanc quand on imprime toutes les fiches (recto verso) */
+      pages.innerHTML = fiches.map((f, i) => page(f, nv) + (EX[i] && (EX[i].l.length || fiches.length > 1) ? `<article class="pg verso" data-i="${i}"></article>` : '')).join('');
       /* une fiche = un recto A4. Si elle tient dans une demi-page (réduite au plus à 92 %), elle est imprimée deux fois (demi-pages à découper, comme
          les PDF d'Augustin) ; sinon elle occupe la page, réduite jusqu'à 70 % ou agrandie jusqu'à 125 % pour remplir le cadre. */
       const ajuster = (c, kmax) => {
@@ -109443,12 +109545,27 @@ const LABO = (function () {
         for (; k >= .7; k -= .02) { x.style.transform = `scale(${k})`; x.style.width = W / k + 'px'; x.style.minHeight = H / k + 'px'; if (x.scrollHeight * k <= H + .5) break; }
         return k;
       };
+      const cors = [];
       pages.querySelectorAll('.pg').forEach(pg => {
+        if (pg.classList.contains('verso')) { /* autant d'exercices que la page peut en contenir sans que le texte descende sous 11 points */
+          const i = +pg.dataset.i, X = EX[i]; let v = null;
+          const essai = (k, m) => { v = verso(fiches[i], nv, X, k, m); pg.innerHTML = v.html; const c = pg.querySelector('.cadre'); let z = ajuster(c, 1.1);
+            /* réponses trop larges pour rester à côté de la question : resserrées, sinon sur la ligne du dessous */
+            const large = () => [...pg.querySelectorAll('.ligne')].filter(x => [...x.querySelectorAll('.opts')].some(o => o.lastElementChild.getBoundingClientRect().right > x.getBoundingClientRect().right - 8));
+            let l = large(); if (l.length) { l.forEach(x => x.classList.add('serre')); l = large(); if (l.length) { l.forEach(x => x.classList.remove('ligne')); z = ajuster(c, 1.1); } }
+            return z >= .92; };
+          for (let k = Math.min(X.l.length, 6); k > 0; k--) if ((k < 3 && (essai(k, 8) || essai(k, 6))) || essai(k, 5) || (k < 5 && essai(k, 4)) || (k < 4 && essai(k, 3))) break;
+          const xs = pg.querySelector('.exos'), n = xs.children.length; /* peu d'exercices : espacés de 9 mm au plus, pas étirés sur toute la page */
+          if (n > 1 && (xs.clientHeight - [...xs.children].reduce((t, x) => t + x.offsetHeight, 0)) / (n - 1) > 34) { xs.style.justifyContent = 'flex-start'; xs.style.gap = '9mm'; }
+          if (v) cors.push(v.cor); return;
+        }
         const c = pg.querySelector('.cadre'), d = c.cloneNode(true);
+        if (EX.length) { ajuster(c, 1.25); return; } /* avec un verso, pas de demi-pages à découper */
         pg.classList.add('demi'); pg.append(d);
         if (ajuster(c, 1.05) >= .92) ajuster(d, 1.05);
         else { d.remove(); pg.classList.remove('demi'); ajuster(c, 1.25); }
       });
+      if (P && re && cors.length) pages.insertAdjacentHTML('beforeend', `<article class="pg cor-pg"><h1>Corrigé des exercices</h1>${cors.join('')}</article>`);
     };
     D.querySelectorAll('input').forEach(c => c.addEventListener('change', rendre)); D.getElementById('imp').addEventListener('click', () => w.print());
     rendre(); if (D.fonts) D.fonts.ready.then(rendre); if (P) Promise.resolve(charger()).then(rendre); w.focus();
