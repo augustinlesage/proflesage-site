@@ -1625,6 +1625,8 @@ html.dys .fg-dom li a,html.dys .fg,html.dys .fg-dom,html.dys .fg-c,html.dys .fg-
   .fg-ar li+li::after{display:none}
   .fg-ar ul{flex-direction:column;align-items:stretch;gap:0}.fg-ar li{min-width:0}
 }
+.tw th{color:color-mix(in srgb,var(--icon) 80%,var(--ink))} /* audit 23/12/2026 : contraste 4,5 des titres de tableaux (4,4 avant) */
+html.dys .tw th{color:var(--ink)}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}

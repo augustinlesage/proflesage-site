@@ -1622,6 +1622,8 @@ html.dys .fg-dom li a,html.dys .fg,html.dys .fg-dom,html.dys .fg-c,html.dys .fg-
   .fg-ar li+li::after{display:none}
   .fg-ar ul{flex-direction:column;align-items:stretch;gap:0}.fg-ar li{min-width:0}
 }
+.tw th{color:color-mix(in srgb,var(--icon) 80%,var(--ink))} /* audit 23/12/2026 : contraste 4,5 des titres de tableaux (4,4 avant) */
+html.dys .tw th{color:var(--ink)}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}

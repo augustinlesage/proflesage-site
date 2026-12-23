@@ -65036,6 +65036,94 @@ Object.assign(window.CARTES_FC, {
     "accomplie"
    ],
    "Les <b>périphrases verbales</b> précisent le moment de l’action : <i>aller</i> + infinitif (sur le point de commencer), <i>être en train de</i> (en cours), <i>venir de</i> (tout juste terminée). Les <b>temps composés</b> présentent l’action comme accomplie."
+  ],
+  [
+   "Dans <i>L’eau bout à 100 degrés.</i>, quelle est la valeur du présent ?",
+   "présent de vérité générale",
+   [
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude",
+    "présent de narration"
+   ],
+   "Le présent peut exprimer ce qui se passe au moment où l’on parle (<b>énonciation</b>), une vérité toujours vraie (<b>vérité générale</b>), une action répétée (<b>habitude</b>) ou rendre vivant un récit passé (<b>narration</b>)."
+  ],
+  [
+   "Dans <i>Chaque mardi, je vais à la piscine.</i>, quelle est la valeur du présent ?",
+   "présent d’habitude",
+   [
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude",
+    "présent de narration"
+   ],
+   "Le présent peut exprimer ce qui se passe au moment où l’on parle (<b>énonciation</b>), une vérité toujours vraie (<b>vérité générale</b>), une action répétée (<b>habitude</b>) ou rendre vivant un récit passé (<b>narration</b>)."
+  ],
+  [
+   "Dans <i>En ce moment, je lis un roman.</i>, quelle est la valeur du présent ?",
+   "présent d’énonciation",
+   [
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude",
+    "présent de narration"
+   ],
+   "Le présent peut exprimer ce qui se passe au moment où l’on parle (<b>énonciation</b>), une vérité toujours vraie (<b>vérité générale</b>), une action répétée (<b>habitude</b>) ou rendre vivant un récit passé (<b>narration</b>)."
+  ],
+  [
+   "Dans <i>Hier, je marchais dans la rue ; soudain, un chien surgit et me mord.</i>, quelle est la valeur du présent ?",
+   "présent de narration",
+   [
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude",
+    "présent de narration"
+   ],
+   "Le présent peut exprimer ce qui se passe au moment où l’on parle (<b>énonciation</b>), une vérité toujours vraie (<b>vérité générale</b>), une action répétée (<b>habitude</b>) ou rendre vivant un récit passé (<b>narration</b>)."
+  ],
+  [
+   "Dans <i>La Terre tourne autour du Soleil.</i>, quelle est la valeur du présent ?",
+   "présent de vérité générale",
+   [
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude",
+    "présent de narration"
+   ],
+   "Le présent peut exprimer ce qui se passe au moment où l’on parle (<b>énonciation</b>), une vérité toujours vraie (<b>vérité générale</b>), une action répétée (<b>habitude</b>) ou rendre vivant un récit passé (<b>narration</b>)."
+  ],
+  [
+   "Dans <i>Tous les soirs, elle promène son chien.</i>, quelle est la valeur du présent ?",
+   "présent d’habitude",
+   [
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude",
+    "présent de narration"
+   ],
+   "Le présent peut exprimer ce qui se passe au moment où l’on parle (<b>énonciation</b>), une vérité toujours vraie (<b>vérité générale</b>), une action répétée (<b>habitude</b>) ou rendre vivant un récit passé (<b>narration</b>)."
+  ],
+  [
+   "Dans <i>Regarde : il neige !</i>, quelle est la valeur du présent ?",
+   "présent d’énonciation",
+   [
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude",
+    "présent de narration"
+   ],
+   "Le présent peut exprimer ce qui se passe au moment où l’on parle (<b>énonciation</b>), une vérité toujours vraie (<b>vérité générale</b>), une action répétée (<b>habitude</b>) ou rendre vivant un récit passé (<b>narration</b>)."
+  ],
+  [
+   "Dans <i>En 1789, le peuple prend la Bastille.</i>, quelle est la valeur du présent ?",
+   "présent de narration",
+   [
+    "présent d’énonciation",
+    "présent de vérité générale",
+    "présent d’habitude",
+    "présent de narration"
+   ],
+   "Le présent peut exprimer ce qui se passe au moment où l’on parle (<b>énonciation</b>), une vérité toujours vraie (<b>vérité générale</b>), une action répétée (<b>habitude</b>) ou rendre vivant un récit passé (<b>narration</b>)."
   ]
  ],
  "ceint:conjugaison-3-marron": [
@@ -65664,6 +65752,94 @@ Object.assign(window.CARTES_FC, {
     "Il affirmait qu’il comprendra tout."
    ],
    "Quand le verbe principal passe au <b>passé</b>, le présent de la subordonnée devient <b>imparfait</b>, le passé composé devient <b>plus-que-parfait</b> et le futur devient <b>conditionnel présent</b> (futur dans le passé)."
+  ],
+  [
+   "Dans <i>Si j’avais le temps, je lirais davantage.</i>, le conditionnel exprime…",
+   "une hypothèse",
+   [
+    "une hypothèse",
+    "une demande polie",
+    "une information non vérifiée",
+    "un futur dans le passé"
+   ],
+   "Le <b>conditionnel</b>, temps de l’indicatif, exprime une <b>hypothèse</b>, une <b>demande polie</b>, une <b>information non vérifiée</b> (presse) ou un <b>futur dans le passé</b> (après un verbe au passé)."
+  ],
+  [
+   "Dans <i>Pourrais-tu fermer la fenêtre ?</i>, le conditionnel exprime…",
+   "une demande polie",
+   [
+    "une hypothèse",
+    "une demande polie",
+    "une information non vérifiée",
+    "un futur dans le passé"
+   ],
+   "Le <b>conditionnel</b>, temps de l’indicatif, exprime une <b>hypothèse</b>, une <b>demande polie</b>, une <b>information non vérifiée</b> (presse) ou un <b>futur dans le passé</b> (après un verbe au passé)."
+  ],
+  [
+   "Dans <i>Selon la presse, l’acteur serait malade.</i>, le conditionnel exprime…",
+   "une information non vérifiée",
+   [
+    "une hypothèse",
+    "une demande polie",
+    "une information non vérifiée",
+    "un futur dans le passé"
+   ],
+   "Le <b>conditionnel</b>, temps de l’indicatif, exprime une <b>hypothèse</b>, une <b>demande polie</b>, une <b>information non vérifiée</b> (presse) ou un <b>futur dans le passé</b> (après un verbe au passé)."
+  ],
+  [
+   "Dans <i>Il m’a promis qu’il reviendrait.</i>, le conditionnel exprime…",
+   "un futur dans le passé",
+   [
+    "une hypothèse",
+    "une demande polie",
+    "une information non vérifiée",
+    "un futur dans le passé"
+   ],
+   "Le <b>conditionnel</b>, temps de l’indicatif, exprime une <b>hypothèse</b>, une <b>demande polie</b>, une <b>information non vérifiée</b> (presse) ou un <b>futur dans le passé</b> (après un verbe au passé)."
+  ],
+  [
+   "Dans <i>Voudriez-vous un peu de thé ?</i>, le conditionnel exprime…",
+   "une demande polie",
+   [
+    "une hypothèse",
+    "une demande polie",
+    "une information non vérifiée",
+    "un futur dans le passé"
+   ],
+   "Le <b>conditionnel</b>, temps de l’indicatif, exprime une <b>hypothèse</b>, une <b>demande polie</b>, une <b>information non vérifiée</b> (presse) ou un <b>futur dans le passé</b> (après un verbe au passé)."
+  ],
+  [
+   "Dans <i>D’après les témoins, le voleur aurait fui en voiture.</i>, le conditionnel exprime…",
+   "une information non vérifiée",
+   [
+    "une hypothèse",
+    "une demande polie",
+    "une information non vérifiée",
+    "un futur dans le passé"
+   ],
+   "Le <b>conditionnel</b>, temps de l’indicatif, exprime une <b>hypothèse</b>, une <b>demande polie</b>, une <b>information non vérifiée</b> (presse) ou un <b>futur dans le passé</b> (après un verbe au passé)."
+  ],
+  [
+   "Dans <i>Nous pensions qu’il pleuvrait.</i>, le conditionnel exprime…",
+   "un futur dans le passé",
+   [
+    "une hypothèse",
+    "une demande polie",
+    "une information non vérifiée",
+    "un futur dans le passé"
+   ],
+   "Le <b>conditionnel</b>, temps de l’indicatif, exprime une <b>hypothèse</b>, une <b>demande polie</b>, une <b>information non vérifiée</b> (presse) ou un <b>futur dans le passé</b> (après un verbe au passé)."
+  ],
+  [
+   "Dans <i>Au cas où tu viendrais, préviens-moi.</i>, le conditionnel exprime…",
+   "une hypothèse",
+   [
+    "une hypothèse",
+    "une demande polie",
+    "une information non vérifiée",
+    "un futur dans le passé"
+   ],
+   "Le <b>conditionnel</b>, temps de l’indicatif, exprime une <b>hypothèse</b>, une <b>demande polie</b>, une <b>information non vérifiée</b> (presse) ou un <b>futur dans le passé</b> (après un verbe au passé)."
   ]
  ],
  "ceint:conjugaison-3-verte": [
@@ -75869,6 +76045,46 @@ Object.assign(window.CARTES_FC, {
     "Subordination"
    ],
    "<b>Juxtaposition</b> : propositions séparées par une virgule, un point-virgule ou deux-points. <b>Coordination</b> : reliées par <i>mais, ou, et, or, ni, car</i>. <b>Subordination</b> : une proposition dépend d’une autre grâce à un mot subordonnant (<i>que, qui, quand, si</i>…)."
+  ],
+  [
+   "Quel mot relie le mieux les deux propositions ?<br><i>Il pleut, <u>…</u> nous restons à l’intérieur.</i>",
+   "alors",
+   [
+    "alors",
+    "mais",
+    "car"
+   ],
+   "Le mot de liaison indique le rapport logique : <b>mais</b> (opposition), <b>car</b> (cause), <b>alors</b> ou l’adverbe <b>donc</b> (conséquence), <b>ou</b> (choix)."
+  ],
+  [
+   "Quel mot relie le mieux les deux propositions ?<br><i>Je suis en retard <u>…</u> le bus était plein.</i>",
+   "car",
+   [
+    "car",
+    "donc",
+    "or"
+   ],
+   "Le mot de liaison indique le rapport logique : <b>mais</b> (opposition), <b>car</b> (cause), <b>alors</b> ou l’adverbe <b>donc</b> (conséquence), <b>ou</b> (choix)."
+  ],
+  [
+   "Quel mot relie le mieux les deux propositions ?<br><i>Elle voulait sortir, <u>…</u> elle était malade.</i>",
+   "mais",
+   [
+    "mais",
+    "car",
+    "donc"
+   ],
+   "Le mot de liaison indique le rapport logique : <b>mais</b> (opposition), <b>car</b> (cause), <b>alors</b> ou l’adverbe <b>donc</b> (conséquence), <b>ou</b> (choix)."
+  ],
+  [
+   "Quel mot relie le mieux les deux propositions ?<br><i>Veux-tu du thé <u>…</u> du café ?</i>",
+   "ou",
+   [
+    "ou",
+    "car",
+    "mais"
+   ],
+   "Le mot de liaison indique le rapport logique : <b>mais</b> (opposition), <b>car</b> (cause), <b>alors</b> ou l’adverbe <b>donc</b> (conséquence), <b>ou</b> (choix)."
   ]
  ],
  "ceint:grammaire-5-jaune": [
@@ -84279,6 +84495,78 @@ Object.assign(window.CARTES_FC, {
     "peux"
    ],
    "On peut dire <i>pouvait</i> : <b><i>peut</i></b> est le verbe <i>pouvoir</i>, avec <i>il, elle, on</i>."
+  ],
+  [
+   "Il viendra <b>……</b> demain.",
+   "peut-être",
+   [
+    "peut-être",
+    "peut être"
+   ],
+   "<b><i>peut-être</i></b> (avec trait d’union) est un adverbe : on peut le remplacer par <i>sans doute</i>."
+  ],
+  [
+   "Ce chien <b>……</b> dangereux.",
+   "peut être",
+   [
+    "peut-être",
+    "peut être"
+   ],
+   "<b><i>peut être</i></b> (sans trait d’union) = verbe <i>pouvoir</i> + verbe <i>être</i> : on peut dire <i>pouvait être</i>."
+  ],
+  [
+   "<b>……</b> as-tu raison.",
+   "Peut-être",
+   [
+    "Peut-être",
+    "Peut être"
+   ],
+   "<b><i>peut-être</i></b> (avec trait d’union) est un adverbe : on peut le remplacer par <i>sans doute</i>."
+  ],
+  [
+   "Cette histoire <b>……</b> vraie.",
+   "peut être",
+   [
+    "peut-être",
+    "peut être"
+   ],
+   "<b><i>peut être</i></b> (sans trait d’union) = verbe <i>pouvoir</i> + verbe <i>être</i> : on peut dire <i>pouvait être</i>."
+  ],
+  [
+   "Elle est <b>……</b> malade.",
+   "peut-être",
+   [
+    "peut-être",
+    "peut être"
+   ],
+   "<b><i>peut-être</i></b> (avec trait d’union) est un adverbe : on peut le remplacer par <i>sans doute</i>."
+  ],
+  [
+   "Le film <b>……</b> intéressant.",
+   "peut être",
+   [
+    "peut-être",
+    "peut être"
+   ],
+   "<b><i>peut être</i></b> (sans trait d’union) = verbe <i>pouvoir</i> + verbe <i>être</i> : on peut dire <i>pouvait être</i>."
+  ],
+  [
+   "Nous partirons <b>……</b> en avance.",
+   "peut-être",
+   [
+    "peut-être",
+    "peut être"
+   ],
+   "<b><i>peut-être</i></b> (avec trait d’union) est un adverbe : on peut le remplacer par <i>sans doute</i>."
+  ],
+  [
+   "Ton frère <b>……</b> fier de toi.",
+   "peut être",
+   [
+    "peut-être",
+    "peut être"
+   ],
+   "<b><i>peut être</i></b> (sans trait d’union) = verbe <i>pouvoir</i> + verbe <i>être</i> : on peut dire <i>pouvait être</i>."
   ]
  ],
  "ceint:homophones-5-jaune": [
@@ -96480,6 +96768,66 @@ Object.assign(window.CARTES_FC, {
     "au russe"
    ],
    "Un <b>emprunt</b> est un mot pris à une autre langue. Le français a emprunté à l’<b>arabe</b> (<i>algèbre, toubib</i>), à l’<b>italien</b> (<i>balcon, pizza</i>), à l’<b>anglais</b> (<i>sandwich, parking</i>), à l’<b>allemand</b> (<i>hamster, trinquer</i>), au <b>japonais</b> (<i>judo, karaté</i>)."
+  ],
+  [
+   "<i>Courriel</i> (courrier + électronique) est formé par…",
+   "mot-valise",
+   [
+    "mot-valise",
+    "emprunt",
+    "dérivation"
+   ],
+   "Pour créer des mots, on peut <b>emprunter</b> à une autre langue, <b>dériver</b> (préfixe, suffixe), <b>composer</b>, <b>tronquer</b> (couper un mot : <i>vélo</i>), former un <b>sigle</b> (initiales : <i>SNCF</i>) ou un <b>mot-valise</b> (deux mots fondus : <i>courriel</i>)."
+  ],
+  [
+   "<i>Vélo</i> (vélocipède) est formé par…",
+   "troncation",
+   [
+    "troncation",
+    "mot-valise",
+    "emprunt"
+   ],
+   "Pour créer des mots, on peut <b>emprunter</b> à une autre langue, <b>dériver</b> (préfixe, suffixe), <b>composer</b>, <b>tronquer</b> (couper un mot : <i>vélo</i>), former un <b>sigle</b> (initiales : <i>SNCF</i>) ou un <b>mot-valise</b> (deux mots fondus : <i>courriel</i>)."
+  ],
+  [
+   "<i>SNCF</i> est…",
+   "un sigle",
+   [
+    "un sigle",
+    "un emprunt",
+    "un mot-valise"
+   ],
+   "Pour créer des mots, on peut <b>emprunter</b> à une autre langue, <b>dériver</b> (préfixe, suffixe), <b>composer</b>, <b>tronquer</b> (couper un mot : <i>vélo</i>), former un <b>sigle</b> (initiales : <i>SNCF</i>) ou un <b>mot-valise</b> (deux mots fondus : <i>courriel</i>)."
+  ],
+  [
+   "<i>Covoiturage</i> est formé par…",
+   "dérivation (préfixe co-)",
+   [
+    "dérivation (préfixe co-)",
+    "emprunt",
+    "troncation"
+   ],
+   "Pour créer des mots, on peut <b>emprunter</b> à une autre langue, <b>dériver</b> (préfixe, suffixe), <b>composer</b>, <b>tronquer</b> (couper un mot : <i>vélo</i>), former un <b>sigle</b> (initiales : <i>SNCF</i>) ou un <b>mot-valise</b> (deux mots fondus : <i>courriel</i>)."
+  ],
+  [
+   "<i>Ado</i> (adolescent) est formé par…",
+   "troncation",
+   [
+    "troncation",
+    "sigle",
+    "dérivation"
+   ],
+   "Pour créer des mots, on peut <b>emprunter</b> à une autre langue, <b>dériver</b> (préfixe, suffixe), <b>composer</b>, <b>tronquer</b> (couper un mot : <i>vélo</i>), former un <b>sigle</b> (initiales : <i>SNCF</i>) ou un <b>mot-valise</b> (deux mots fondus : <i>courriel</i>)."
+  ],
+  [
+   "<i>Football</i> est…",
+   "un emprunt à l’anglais",
+   [
+    "un emprunt à l’anglais",
+    "un mot-valise",
+    "un sigle"
+   ],
+   "Pour créer des mots, on peut <b>emprunter</b> à une autre langue, <b>dériver</b> (préfixe, suffixe), <b>composer</b>, <b>tronquer</b> (couper un mot : <i>vélo</i>), former un <b>sigle</b> (initiales : <i>SNCF</i>) ou un <b>mot-valise</b> (deux mots fondus : <i>courriel</i>)."
   ]
  ],
  "ceint:vocabulaire-4-marron": [
@@ -103298,7 +103646,7 @@ const LABO = (function () {
   const NSP = 'Je ne sais pas';
   /* domaines et types d’erreurs : bilans.js (communs avec le tableau de bord) */
   const { DOM, ERR } = window.LABO_BILANS;
-  const nb0 = s => String(s == null ? '' : s).replace(/ ([:;!?])/g, ' $1');
+  const nb0 = s => String(s == null ? '' : s).replace(/ ([:;!?])/g, ' $1').replace(/« /g, '« ').replace(/ »/g, ' »');
   /* phrase citée entière (majuscule … point) : classe phr, surlignée dans les questions (p.q) */
   const nb = s => nb0(s).replace(/<i>([A-ZÀÂÉÈÊÎÔÛÇ«…_—](?:(?!<\/i>).)*?[.!?…»_])<\/i>/g, '<i class="phr">$1</i>');
   const fmt = s => nb(String(s).replace(/\*\*(.+?)\*\*/g, '<mark>$1</mark>'));
