@@ -2316,3 +2316,6 @@ body>.wrap{padding-top:0}
 .compte-menu.cm-liste a,.compte-menu.cm-liste button{display:block;text-align:left;font:inherit;font-size:.92rem;font-weight:400;color:var(--ink);background:none;border:0;border-radius:8px;padding:7px 10px;text-decoration:none;cursor:pointer;min-height:0;box-shadow:none}
 .compte-menu.cm-liste a:hover,.compte-menu.cm-liste button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
 .compte-menu.cm-liste hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+
+/* récitations à écouter (À faire, 23/12/2026) */
+.tb-recit-b{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}

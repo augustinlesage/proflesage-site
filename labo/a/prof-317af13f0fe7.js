@@ -1025,7 +1025,7 @@ const LABO_BILAN = (function () {
    Toute modification du catalogue se reporte dans le Cahier (LAB_BADGES, LB_TROPHEES).
    ==================================================================== */
 const LABO_BADGES = (function () {
-  const ICO = {"mic": "<path d=\"M12 19v3\"/> <path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/> <rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\"/>", "repeat": "<path d=\"m17 2 4 4-4 4\"/> <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/> <path d=\"m7 22-4-4 4-4\"/> <path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/>", "microscope": "<path d=\"M6 18h8\"/> <path d=\"M3 22h18\"/> <path d=\"M14 22a7 7 0 1 0 0-14h-1\"/> <path d=\"M9 14h2\"/> <path d=\"M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z\"/> <path d=\"M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3\"/>", "search-check": "<path d=\"m8 11 2 2 4-4\"/> <circle cx=\"11\" cy=\"11\" r=\"8\"/> <path d=\"m21 21-4.3-4.3\"/>", "pen-line": "<path d=\"M13 21h8\"/> <path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "library": "<path d=\"m16 6 4 14\" /> <path d=\"M12 6v14\" /> <path d=\"M8 8v12\" /> <path d=\"M4 4v16\" />", "list-checks": "<path d=\"M13 5h8\"/> <path d=\"M13 12h8\"/> <path d=\"M13 19h8\"/> <path d=\"m3 17 2 2 4-4\"/> <path d=\"m3 7 2 2 4-4\"/>", "flame": "<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M12 6v6l4 2\"/>", "hourglass": "<path d=\"M5 22h14\"/> <path d=\"M5 2h14\"/> <path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\"/> <path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\"/>", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>", "feather": "<path d=\"M14.086 18.412A2 2 0 0112.67 19H5v-7.672a2 2 0 01.586-1.414L11.75 3.75a6 6 0 118.49 8.49z\"/> <path d=\"M16 8 2 22\"/> <path d=\"M17.488 15H9\"/>", "sprout": "<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\"/> <path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\"/> <path d=\"M5 21h14\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"/>", "award": "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/> <circle cx=\"12\" cy=\"8\" r=\"6\"/>", "gem": "<path d=\"M10.5 3 8 9l4 13 4-13-2.5-6\"/> <path d=\"M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z\"/> <path d=\"M2 9h20\"/>", "rainbow": "<path d=\"M22 17a10 10 0 0 0-20 0\"/> <path d=\"M6 17a6 6 0 0 1 12 0\"/> <path d=\"M10 17a2 2 0 0 1 4 0\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <circle cx=\"12\" cy=\"12\" r=\"6\"/> <circle cx=\"12\" cy=\"12\" r=\"2\"/>", "rocket": "<path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\"/> <path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09\"/> <path d=\"M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z\"/> <path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05\"/>", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/> <path d=\"m9 12 2 2 4-4\"/>", "mountain": "<path d=\"m8 3 4 8 5-5 5 15H2L8 3z\"/>", "trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\"/> <path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\"/> <path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\"/> <path d=\"M4 22h16\"/> <path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/> <path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\"/>", "crown": "<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\"/> <path d=\"M5 21h14\"/>", "footprints": "<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\"/> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\"/> <path d=\"M16 17h4\"/> <path d=\"M4 13h4\"/>", "milestone": "<path d=\"M12 13v8\"/> <path d=\"M12 3v3\"/> <path d=\"M18.172 6a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z\"/>", "map": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"/> <path d=\"M15 5.764v15\"/> <path d=\"M9 3.236v15\"/>", "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/> <path d=\"M22 10v6\"/> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>", "trending-up": "<path d=\"M16 7h6v6\"/> <path d=\"m22 7-8.5 8.5-5-5L2 17\"/>", "dumbbell": "<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\"/> <path d=\"m2.5 21.5 1.4-1.4\"/> <path d=\"m20.1 3.9 1.4-1.4\"/> <path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\"/> <path d=\"m9.6 14.4 4.8-4.8\"/>", "zap": "<path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\"/>"};
+  const ICO = {"heart": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/>", "book-open": "<path d=\"M12 7v14\"/> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>", "shapes": "<path d=\"M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z\"/> <rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/> <circle cx=\"17.5\" cy=\"17.5\" r=\"3.5\"/>", "calendar-check": "<path d=\"M8 2v4\"/> <path d=\"M16 2v4\"/> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/> <path d=\"M3 10h18\"/> <path d=\"m9 16 2 2 4-4\"/>", "mic": "<path d=\"M12 19v3\"/> <path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/> <rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\"/>", "repeat": "<path d=\"m17 2 4 4-4 4\"/> <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/> <path d=\"m7 22-4-4 4-4\"/> <path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/>", "microscope": "<path d=\"M6 18h8\"/> <path d=\"M3 22h18\"/> <path d=\"M14 22a7 7 0 1 0 0-14h-1\"/> <path d=\"M9 14h2\"/> <path d=\"M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z\"/> <path d=\"M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3\"/>", "search-check": "<path d=\"m8 11 2 2 4-4\"/> <circle cx=\"11\" cy=\"11\" r=\"8\"/> <path d=\"m21 21-4.3-4.3\"/>", "pen-line": "<path d=\"M13 21h8\"/> <path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "library": "<path d=\"m16 6 4 14\" /> <path d=\"M12 6v14\" /> <path d=\"M8 8v12\" /> <path d=\"M4 4v16\" />", "list-checks": "<path d=\"M13 5h8\"/> <path d=\"M13 12h8\"/> <path d=\"M13 19h8\"/> <path d=\"m3 17 2 2 4-4\"/> <path d=\"m3 7 2 2 4-4\"/>", "flame": "<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M12 6v6l4 2\"/>", "hourglass": "<path d=\"M5 22h14\"/> <path d=\"M5 2h14\"/> <path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\"/> <path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\"/>", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>", "feather": "<path d=\"M14.086 18.412A2 2 0 0112.67 19H5v-7.672a2 2 0 01.586-1.414L11.75 3.75a6 6 0 118.49 8.49z\"/> <path d=\"M16 8 2 22\"/> <path d=\"M17.488 15H9\"/>", "sprout": "<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\"/> <path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\"/> <path d=\"M5 21h14\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"/>", "award": "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/> <circle cx=\"12\" cy=\"8\" r=\"6\"/>", "gem": "<path d=\"M10.5 3 8 9l4 13 4-13-2.5-6\"/> <path d=\"M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z\"/> <path d=\"M2 9h20\"/>", "rainbow": "<path d=\"M22 17a10 10 0 0 0-20 0\"/> <path d=\"M6 17a6 6 0 0 1 12 0\"/> <path d=\"M10 17a2 2 0 0 1 4 0\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <circle cx=\"12\" cy=\"12\" r=\"6\"/> <circle cx=\"12\" cy=\"12\" r=\"2\"/>", "rocket": "<path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\"/> <path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09\"/> <path d=\"M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z\"/> <path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05\"/>", "shield-check": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/> <path d=\"m9 12 2 2 4-4\"/>", "mountain": "<path d=\"m8 3 4 8 5-5 5 15H2L8 3z\"/>", "trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\"/> <path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\"/> <path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\"/> <path d=\"M4 22h16\"/> <path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/> <path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\"/>", "crown": "<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\"/> <path d=\"M5 21h14\"/>", "footprints": "<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\"/> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\"/> <path d=\"M16 17h4\"/> <path d=\"M4 13h4\"/>", "milestone": "<path d=\"M12 13v8\"/> <path d=\"M12 3v3\"/> <path d=\"M18.172 6a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z\"/>", "map": "<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"/> <path d=\"M15 5.764v15\"/> <path d=\"M9 3.236v15\"/>", "flag": "<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>", "graduation-cap": "<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/> <path d=\"M22 10v6\"/> <path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>", "trending-up": "<path d=\"M16 7h6v6\"/> <path d=\"m22 7-8.5 8.5-5-5L2 17\"/>", "dumbbell": "<path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\"/> <path d=\"m2.5 21.5 1.4-1.4\"/> <path d=\"m20.1 3.9 1.4-1.4\"/> <path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\"/> <path d=\"m9.6 14.4 4.8-4.8\"/>", "zap": "<path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\"/>"};
   const BG_COUL = { // [clair, face, bord, encre] : copie du Cahier
     or: ["#fff1c2", "#f4c95a", "#c98d14", "#6b4300"], argent: ["#f4f6f9", "#cfd5de", "#8c96a5", "#3a414d"], bronze: ["#ffe4cc", "#eeaa72", "#b86a2c", "#5c2e0c"],
     rouge: ["#ffe0da", "#f59484", "#d14b38", "#6e1b10"], orange: ["#ffe8d2", "#f9a866", "#e0702a", "#6b3005"], jaune: ["#fff6c6", "#f6d955", "#d1aa15", "#5a4600"],
@@ -1064,6 +1064,18 @@ const LABO_BADGES = (function () {
     /* « Mes erreurs » (Augustin, 11/12/2026 : « 3 items oui ») : 3 items de la fiche d’aide à la relecture acquis */
     ["lp-relecture", "Bon relecteur", "Acquérir 3 items de sa fiche « Mes erreurs » (réussis à deux contrôles de suite)", "search-check", "octogone", "bleu"]
   ].map(([id, lib, desc, ic, forme, coul]) => ({ id, lib, desc, ic, forme, coul, cat: "Parcours" }));
+  /* « Le passeur de poèmes » (/lire/poesie/, Augustin, 23/12/2026 : « imaginer des badges ») : calculés par le serveur (api/poesie.php, poesieBadges)
+     et gardés avec leur date dans la fiche de l’élève ; un badge obtenu reste acquis */
+  const POE = [
+    ["po-premier", "Premier poème", "Ajouter un premier poème à son recueil", "feather", "cercle", "bronze"],
+    ["po-10", "Petit recueil", "Garder 10 poèmes dans son recueil", "book-open", "hexagone", "ciel"],
+    ["po-25", "Anthologie", "Garder 25 poèmes dans son recueil", "library", "etoile", "or"],
+    ["po-siecles", "Voyageur des siècles", "Garder des poèmes de 5 siècles différents", "hourglass", "octogone", "violet"],
+    ["po-formes", "Toutes les formes", "Garder des poèmes de 4 formes différentes (sonnet, fable, vers libres…)", "shapes", "carre", "menthe"],
+    ["po-perles", "Chercheur de perles", "Garder 5 poèmes parmi les plus rares", "gem", "losange", "bleu"],
+    ["po-5jours", "Lecteur de poèmes", "Lire des poèmes 5 jours différents", "calendar-check", "bouclier", "vert"],
+    ["po-coeur", "Par cœur", "Réciter un poème par cœur devant son professeur", "heart", "etoile", "rose"]
+  ].map(([id, lib, desc, ic, forme, coul]) => ({ id, lib, desc, ic, forme, coul, cat: "Poésie" }));
   const LB = [
     ["lb-1", "Première ceinture", "Obtenir une première ceinture du Laboratoire", "award", "cercle", "bronze"],
     ["lb-5", "Cinq ceintures", "Obtenir 5 ceintures", "flame", "cercle", "argent"],
@@ -1076,7 +1088,7 @@ const LABO_BADGES = (function () {
     ["lb-expert", "Champion", "Obtenir une ceinture Expert", "trophy", "etoile", "or"],
     ["lb-expert5", "Champion toutes catégories", "Les 5 ceintures Expert", "crown", "etoile", "nuit"]
   ].map(([id, lib, desc, ic, forme, coul]) => ({ id, lib, desc, ic, forme, coul, cat: "Ceintures" }));
-  const TOUS = LAB.concat(PAR, LB);
+  const TOUS = LAB.concat(PAR, POE, LB);
 
   /* ---------- dessin : copie de bgForme / bgMotif (trophées) / bgSvg du Cahier ---------- */
   function forme(f, r) {
@@ -1146,7 +1158,7 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
       const k = String(h.tx); (J[k] = J[k] || new Set()).add(h.d); if (J[k].size >= 3) pose('lp-relire', d); }
     return B;
   }
-  function dates(chrono, ceintures, niv, test, P, REF, G, RL, F) {
+  function dates(chrono, ceintures, niv, test, P, REF, G, RL, F, PO) {
     const R = {}, pose = (id, d) => { if (!R[id] && d) R[id] = d; };
     const lots = new Set(), jours = new Set(), sem = new Set(), bas = {};
     let temps = 0, ecrites = 0;
@@ -1170,6 +1182,7 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
     pose('lp-relecture', relecture(RL));
     const BF = fluence(F, niv); for (const id in BF) pose(id, BF[id]);
     const BP = parcours(P, REF); for (const id in BP) if (!R[id] || BP[id] < R[id]) R[id] = BP[id];
+    for (const b of POE) pose(b.id, deFr((PO || {})[b.id])); /* badges « Poésie » : { id: jj/mm/aaaa } donnés par le serveur */
     const C = ceintures.map(c => Object.assign({ d: deFr(c.s.date) || new Date() }, c)).sort((a, b) => a.d - b.d);
     const par = {}, nc = +niv || 0;
     for (const c of C) {
@@ -1238,7 +1251,7 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
       if (L.length >= S.length) pose('lp-fini', L[S.length - 1]); }
     return B;
   }
-  return { LAB, PAR, LB, TOUS, svg, dates, parcours, relecture, fluence };
+  return { LAB, PAR, POE, LB, TOUS, svg, dates, parcours, relecture, fluence };
 })();
 
 ;
@@ -1974,7 +1987,7 @@ const LABO_TDB = (function () {
     const exercices = J.filter(e => e.t === 'exercice').length, lecons = J.filter(e => e.t === 'lecon').length;
     /* badges : même catalogue et mêmes médailles que le Cahier de suivi (badges.js), avec la date d'obtention */
     const t1 = tests.length ? new Date(tests[0].ts) : (test && test.date ? deFr(test.date) : null);
-    const DBB = LABO_BADGES.dates(chrono, ceintures, ctx.niv, t1, (etat.labo || {}).parcours, typeof LABO_BILANS !== 'undefined' ? LABO_BILANS.ref() : null, x.gammes, x.relec, (etat.labo || {}).fluence);
+    const DBB = LABO_BADGES.dates(chrono, ceintures, ctx.niv, t1, (etat.labo || {}).parcours, typeof LABO_BILANS !== 'undefined' ? LABO_BILANS.ref() : null, x.gammes, x.relec, (etat.labo || {}).fluence, (x.poesie || {}).b);
     const B = LABO_BADGES.TOUS.map(b => Object.assign({}, b, { ok: !!DBB[b.id], date: DBB[b.id] || null, aide: b.desc, nom: b.lib }));
     /* note proposée : même calcul que les bilans, à partir de la progression enregistrée et des bilans reçus */
     let k = null;
@@ -2027,7 +2040,7 @@ const LABO_TDB = (function () {
     if (aValider.length) V.push([0, 'award', `${aValider.length} ceinture${aValider.length > 1 ? 's' : ''} à valider`, (aValider.length > 1 ? 'la dernière ' : '') + leD(aValider.map(c => deFr(c.s.date)).filter(Boolean).sort((a, b) => b - a)[0])]);
     V.sort((a, b) => b[0] - a[0]);
     return { chrono, x, J, series, valides, reussite, tendance, derniere, tempsTotal, tempsParcours, tempsCeintures, temps7, series7, jours: jours.size, tempsJour, lots, doms, testDoms, tests, test,
-      ceintures, hautes, etapes, exercices, lecons, badges: B, k, V, aValider, gammes, gammesAV, defis, defisAL };
+      ceintures, hautes, etapes, exercices, lecons, badges: B, k, V, aValider, gammes, gammesAV, defis, defisAL, recit: (x.poesie || {}).pc || [] };
   }
 
   /* ---------- petits éléments graphiques ---------- */
@@ -2113,7 +2126,17 @@ const LABO_TDB = (function () {
   const majA = () => `<span class="small muted">Mis à jour à ${new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span>`;
   const btnMaj = '<button class="btn ghost small" type="button" data-x="tdb-maj">Actualiser</button>';
   /* envois récents des élèves (7 jours), lus dans leur historique : ce que le professeur peut avoir à regarder */
-  const ENVOI = e => e.t === 'bilan' || e.t === 'explique' || e.t === 'test' || e.t === 'diagnostic' || (e.t === 'ceinture' && e.etat !== 'validee') || (e.t === 'etape' && (e.done || /:[cd][23]?$/.test(e.id || '')));
+  const ENVOI = e => e.t === 'bilan' || e.t === 'explique' || (e.t === 'recitation' && e.quoi === 'demande') || e.t === 'test' || e.t === 'diagnostic' || (e.t === 'ceinture' && e.etat !== 'validee') || (e.t === 'etape' && (e.done || /:[cd][23]?$/.test(e.id || '')));
+  /* Récitations à écouter en classe : la carte n'apparait que s'il y en a (À faire) */
+  const jIso = s => String(s || '').split('-').reverse().join('/');
+  function recitHTML(RE, RV) {
+    if (!RE.length && !RV.length) return '';
+    const qui = ({ e, r }) => `<a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · <i>${esc(r.t)}</i>, ${esc(r.a)}`;
+    const bt = ({ e, r }, op, txt, cl) => `<button class="btn small${cl}" type="button" data-x="recitation" data-op="${op}" data-el="${esc(e.id)}" data-i="${esc(r.id)}">${txt}</button>`;
+    return `<div class="card"><h3>Récitations à écouter <span class="small muted">(${RE.length})</span></h3>${RE.length ? `<p class="small muted">Ces élèves disent savoir un poème par cœur (Le passeur de poèmes). Écoute-les en classe${NB}: valider donne le badge «${NNB}Par cœur${NNB}».</p><ul class="tb-envois tb-av tb-recit">
+${RE.map(x => `<li><span>${qui(x)}<br><span class="small muted">demandé le ${jIso(x.r.d)}</span></span><span class="tb-recit-b">${bt(x, 'valider', 'Valider', '')}${bt(x, 'reprendre', 'À retravailler', ' ghost')}</span></li>`).join('')}</ul>` : '<p class="small muted">Aucune demande pour cette classe.</p>'}${RV.length ? `<details class="tb-plus"><summary>Validées ces 7 derniers jours (${RV.length})</summary><ul class="tb-envois tb-av tb-recit">${RV.map(x => `<li><span>${qui(x)}<br><span class="small muted">validé le ${jIso(x.r.v)}</span></span><span class="tb-recit-b">${bt(x, 'retirer', 'Retirer la validation', ' ghost')}</span></li>`).join('')}</ul></details>` : ''}</div>
+`;
+  }
   function envoisRecents(L, noms) {
     const lim = Date.now() - 7 * JOUR, R = [];
     for (const { e, a } of L) if (a) for (const ev of a.J) { const d = Date.parse(ev.ts); if (d >= lim && ENVOI(ev)) R.push({ e, ev, d }); }
@@ -2362,7 +2385,10 @@ ${R3.length ? `<p class="small"><b>Notions les plus ratées cette semaine${NB}:<
     const DR = L.flatMap(x => x.a ? x.a.defis.filter(g => g.rep).map(g => ({ e: x.e, g })) : []);
     PIEGES = L.flatMap(x => x.a ? x.a.defis.filter(g => g.piege) : []).sort((p, q) => (p.ts || '').localeCompare(q.ts || ''));
     const [SE, RG] = await Promise.all([ctx.appel('seances').catch(() => null), ctx.appel('reglages').catch(() => null)]);
-    ctx.badge(AV.length + GA.length + DA.length);
+    /* récitations demandées depuis Le passeur de poèmes (Augustin, 23/12/2026 : badge « Par cœur » validé par le professeur) */
+    const RT = L.flatMap(x => x.a ? x.a.recit.map(r => ({ e: x.e, r })) : []), RE = RT.filter(x => !x.r.v && !x.r.r).sort((p, q) => p.r.d.localeCompare(q.r.d));
+    const RV = RT.filter(x => x.r.v && Date.now() - Date.parse(x.r.v) < 8 * JOUR);
+    ctx.badge(AV.length + GA.length + DA.length + RE.length);
     ctx.cadre(`<div class="page-h"><h2>À faire</h2><p>Ce qui attend une action de ta part${NB}: ceintures à valider, travaux envoyés par les élèves et points de vigilance. Clique sur un prénom pour ouvrir la fiche de l’élève.</p></div>
 <div class="p-row p-maj">${majA()}${btnMaj}</div>
 ${revisionsHTML(c, data)}
@@ -2375,7 +2401,7 @@ ${GA.map(({ e, g }) => gammeHTML(e, g)).join('')}</ul>` : '<p class="small muted
 ${DA.slice(0, 8).map(({ e, g }) => defiHTML(e, g)).join('')}</ul>${DA.length > 8 ? `<details class="tb-plus"><summary>Voir les ${DA.length - 8} autres</summary><ul class="tb-gammes">${DA.slice(8).map(({ e, g }) => defiHTML(e, g)).join('')}</ul></details>` : ''}` : '<p class="small muted">Aucun pour cette classe.</p>'}${DR.length ? `<p class="small muted">${DR.length} à reprendre (${DR.map(x => esc(x.e.prenom)).join(', ')}).</p>` : ''}${PIEGES.length ? `<div class="row tb-pieges"><span class="small">${PIEGES.length} piège${PIEGES.length > 1 ? 's' : ''} proposé${PIEGES.length > 1 ? 's' : ''} à la classe</span><button class="btn ghost small" type="button" data-x="pieges-projeter">Projeter les pièges</button></div>` : ''}</div>
 <div class="card"><h3>Envois récents <span class="small muted">(7 derniers jours, ${EN.length})</span></h3>${EN.length ? `<ul class="tb-envois tb-envois-tous">${EN.map(({ e, ev, d }) => `<li><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${JOURNAL_TXT(ev, noms)} <span class="small muted">· ${quand(d)}</span></li>`).join('')}</ul>` : '<p class="small muted">Rien cette semaine.</p>'}<p class="small"><a href="#" data-o="historique">Tout l’historique de la classe →</a></p></div>
 </div>
-<div class="card"><h3>Points de vigilance <span class="small muted">(${vigs.length})</span></h3>${vigs.length ? (() => { const V = vigs.sort((p, q) => q.v[0] - p.v[0]), li = ({ e, v }) => `<li class="tb-v g${v[0]}"><span class="tb-vi">${ico(v[1], 16)}</span><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc(v[2])}${vDate(v)}</span></li>`, MAXV = 6;
+${recitHTML(RE, RV)}<div class="card"><h3>Points de vigilance <span class="small muted">(${vigs.length})</span></h3>${vigs.length ? (() => { const V = vigs.sort((p, q) => q.v[0] - p.v[0]), li = ({ e, v }) => `<li class="tb-v g${v[0]}"><span class="tb-vi">${ico(v[1], 16)}</span><span><a href="#" data-x="tdb-eleve" data-el="${esc(e.id)}"><b>${esc(e.prenom)}</b></a> · ${esc(v[2])}${vDate(v)}</span></li>`, MAXV = 6;
   return `<ul class="tb-vlist">${V.slice(0, MAXV).map(li).join('')}</ul>${V.length > MAXV ? `<details class="tb-plus"><summary>Voir les ${V.length - MAXV} autres</summary><ul class="tb-vlist">${V.slice(MAXV).map(li).join('')}</ul></details>` : ''}`; })() : '<p class="small muted">Rien à signaler.</p>'}</div>
 ${seanceHTML(c, SE, RG)}
 <p class="small muted p-vers-tdb">L’activité de la classe, partie par partie, est dans le <a href="#" data-o="tdb">Tableau de bord</a>.</p>`);
@@ -2391,7 +2417,7 @@ ${seanceHTML(c, SE, RG)}
     appro: e => e.t === 'etape' && APPRO(e),
     flash: e => e.t === 'serie' || e.t === 'bilan' || e.t === 'test',
     ceintures: e => e.t === 'ceinture' || e.t === 'ceinture-refus',
-    prof: e => e.t === 'gamme' || e.t === 'gamme-mot' || e.t === 'gamme-corr' || e.t === 'ecrit' || e.t === 'code' || e.t === 'remise'
+    prof: e => e.t === 'gamme' || e.t === 'gamme-mot' || e.t === 'gamme-corr' || e.t === 'ecrit' || (e.t === 'recitation' && e.quoi !== 'demande') || e.t === 'code' || e.t === 'remise'
   };
   const HIS_P = [[1, 'Aujourd’hui'], [7, '7 derniers jours'], [30, '30 derniers jours'], [0, 'Depuis le début']];
   let HIS = { t: 'tout', el: '', j: 7, n: 200 };
@@ -2524,6 +2550,7 @@ ${PARTS.map((p, i) => { const Q = actifs.map(l => l.P && l.P[i]).filter(q => q &
     if (e.t === 'explique' && defiId(e.id)) { const r = defiRef(e.id); return `${r && r.k === 'rw' ? 'Réécriture que l’élève dit juste' : 'Défi «' + NNB + esc((r && r.t) || 'J’explique') + NNB + '»'}${NB}: ${r && r.it ? `<i>${esc(plainT(r.it.p))}</i> ` : e.q ? `<i>${esc(e.q)}</i> ` : ''}<span class="tb-expl">«${NNB}${esc(e.txt || '')}${NNB}»</span>`; }
     if (e.t === 'ecrit') return e.quoi === 'lu' ? (e.ok ? 'Écrit d’un défi lu par le professeur' : 'Écrit d’un défi remis à lire') : e.quoi === 'piege' ? (e.ok ? 'Piège proposé à la classe par le professeur' : 'Piège retiré des pièges de la classe') : e.val === -1 ? 'Vérification d’une réécriture annulée' : `Réécriture vérifiée par le professeur${NB}: ${e.ok ? 'juste' : 'pas juste'}`;
     if (e.t === 'explique') return `${/:w\d/.test(e.id || '') ? 'Gamme d’écriture' : 'J’explique'}${e.ia ? ' <span class="tb-g-etat ia">IA probable</span>' : ''}${NB}: ${e.q ? `<i>${esc(e.q)}</i> ` : ''}<span class="tb-expl">«${NNB}${esc(e.txt || '')}${NNB}»</span>`;
+    if (e.t === 'recitation') { const T = `«${NNB}${esc(e.nom || '')}${NNB}»`; return e.quoi === 'demande' ? `Demande à réciter ${T} par cœur (Le passeur de poèmes)` : e.quoi === 'valider' ? `Récitation de ${T} validée par le professeur` : e.quoi === 'reprendre' ? `Récitation de ${T} à retravailler` : `Validation de la récitation de ${T} retirée`; }
     if (e.t === 'gamme') return e.ok ? 'Gamme d’écriture validée par le professeur' : 'Validation de la gamme d’écriture retirée';
     if (e.t === 'ceinture-refus') { const c = ceintureDe(e.id), ec = (ECH.find(z => z[0] === c.ech) || [, c.ech])[1]; return `Ceinture ${esc(ec)} ${esc(c.nom)} supprimée par le professeur${e.date ? ` (passage du ${esc(e.date)}${e.score != null ? `, ${e.score}/${e.total}` : ''})` : ''}`; }
     if (e.t === 'gamme-corr') return e.ok ? 'Gamme d’écriture corrigée par le professeur (mode révision)' : 'Correction de la gamme d’écriture effacée';
@@ -3273,11 +3300,13 @@ const LABO_ESP = (function () {
     h += `<h3 class="bg-h pp-h">Badges du Laboratoire <span>${k1}/${LB.LAB.length}</span></h3>` + grille(LB.LAB.map(b => it(b, !!lab[b.id], lab[b.id])));
     /* badges des parcours (07/12/2026) */
     if (LB.PAR) h += `<h3 class="bg-h pp-h">Badges des parcours <span>${LB.PAR.filter(b => lab[b.id]).length}/${LB.PAR.length}</span></h3>` + grille(LB.PAR.map(b => it(b, !!lab[b.id], lab[b.id])));
+    /* badges du passeur de poèmes (23/12/2026) */
+    if (LB.POE) h += `<h3 class="bg-h pp-h">Badges du passeur de poèmes <span>${LB.POE.filter(b => lab[b.id]).length}/${LB.POE.length}</span></h3>` + grille(LB.POE.map(b => it(b, !!lab[b.id], lab[b.id])));
     const eus = {}, tro = {};
     ((C && C.badges) || []).forEach(b => { eus[b.id] = b; });
     ((C && C.trophees) || []).forEach(b => { tro[b.id] = b; });
     /* passeports : badges du Cahier + badges du Laboratoire (Augustin, 10/12/2026 : « compte les badges du laboratoire aussi dans les passeports ») */
-    const nLab = k1 + k2 + (LB.PAR ? LB.PAR.filter(b => lab[b.id]).length : 0), PASS = 10;
+    const nLab = k1 + k2 + (LB.PAR ? LB.PAR.filter(b => lab[b.id]).length : 0) + (LB.POE ? LB.POE.filter(b => lab[b.id]).length : 0), PASS = 10;
     const nPass = C ? Math.max(C.pass || 0, Math.floor(((C.n || 0) + nLab) / PASS)) : 0;
     const resume = C ? ` · ${plur(C.n, 'badge')}${C.actif ? ` · ${plur(nPass, 'passeport')} complet${nPass > 1 ? 's' : ''}` : ''}` : '';
     if (K && (K.badges || []).length) {
@@ -4262,6 +4291,10 @@ ${sousOnglets('gestion')}
       if (x === 'notes-bilans') return notesBilans();
       if (x === 'bilans-maj') { await bilans(true); return flash('À jour.'); }
       if (x === 'effacer-bilan') { if (!confirm('Supprimer ce bilan ?')) return; await appel('effacer-bilan', { cle: t.dataset.cle }); await bilans(true); return flash('Bilan supprimé.'); }
+      if (x === 'recitation') { /* poème su par cœur, récité en classe (23/12/2026) */
+        const y = window.scrollY, op = t.dataset.op;
+        await appel('poesie-recitation', { cl: clSel, el: t.dataset.el, id: t.dataset.i, op }); LABO_TDB.vider(); await charger(); setTimeout(() => window.scrollTo(0, y), 60);
+        return flash(op === 'valider' ? 'Récitation validée.' : op === 'reprendre' ? 'L’élève verra que son poème est à retravailler.' : 'Validation retirée.'); }
       if (x === 'valider-gamme') { /* la page se redessine : on garde la position */
         const y = window.scrollY, ret = !!t.dataset.retirer;
         await appel('valider-gamme', { cl: clSel, el: t.dataset.el, id: t.dataset.g, date: aujourdhui(), retirer: ret }); LABO_TDB.vider(); await charger(); setTimeout(() => window.scrollTo(0, y), 60);
