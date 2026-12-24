@@ -1654,6 +1654,8 @@ html.dys .fg ul.fg-ex{list-style-type:"› "}
 @container (min-width:590px){.fg-cs{grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--r2),auto)}}
 .fg-c{border:1px solid var(--line);border-top:3px solid var(--m,var(--icon));border-radius:10px;padding:10px 14px 12px;display:flex;flex-direction:column;gap:4px;background:var(--paper)}
 .fg-ct{color:var(--m,var(--ink))!important}
+/* exemples centrés dans les cartes et les cases ; auxiliaire et participe passé fléchés (Augustin, 24/12/2026) */
+.fg .fg-exc{display:block;text-align:center;text-wrap:balance}.fg .fg-exl{display:block;padding-left:3em;position:relative}.fg .fg-exl::before{content:"›";position:absolute;left:2.1em;color:var(--muted)}.fg .fg-deux{padding-bottom:2.15em;word-spacing:.15em;white-space:nowrap}.fg .fg-ann{position:relative;display:inline-block;line-height:1.25;border-bottom:1.5px solid var(--m);word-spacing:0}.fg .fg-bas{position:absolute;left:calc(50% - .3em);top:calc(100% + 2px);width:.6em;height:.8em;fill:none;stroke:var(--m);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.fg .fg-ann small{position:absolute;top:calc(100% + 1.05em);right:-.1em;font-size:.84em;font-weight:600;line-height:1.3;color:var(--m)}.fg .fg-ann.m-gn small{right:auto;left:-.1em}.fg .fg-nc{white-space:nowrap}.fg .fg-exc>.ct{display:inline-block}.fg .fg-ann .fg-t{color:inherit}.fg.trous .fg-ann .fg-t{display:block;min-width:0;max-width:none;width:5.2em;height:1.6em;overflow:hidden;white-space:nowrap}.fg.trous .fg-ann.m-gn .fg-t{width:7.6em}
 .fg-ar{text-align:center;overflow-x:auto;padding-bottom:2px}
 .fg-n{display:inline-block;padding:7px 14px;border:1.5px solid var(--m,var(--icon));border-radius:10px;background:var(--sheet);line-height:1.4}
 .fg-n.fin{background:color-mix(in srgb,var(--m,var(--icon)) 13%,var(--sheet))}
@@ -1674,7 +1676,7 @@ html.dys .fg ul.fg-ex{list-style-type:"› "}
 .fg.trous .fg-t{display:inline-block;border-bottom:2px dotted var(--m,var(--icon));cursor:pointer;min-width:2.6em;text-align:center;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--m,var(--icon)) 8%,transparent)}
 .fg.trous .fg-t:not(.vu)>span{visibility:hidden}
 /* trou dans un mot, lien vers une autre fiche */
-.fg .fg-mot{white-space:nowrap}.fg.trous .fg-mot>.fg-t.court{min-width:1.7em}.fg.trous .ent .fg-t{background:none}.fg .fg-ren{color:var(--m);font-weight:600;text-decoration:underline;text-underline-offset:3px}.fg .fg-ren:hover{text-decoration-thickness:2px}
+.fg .fg-mot{white-space:nowrap}.fg.trous .fg-mot>.fg-t.court{min-width:1.7em}.fg.trous .ent .fg-t{background:none}.fg.trous .fg-lien .ent:has(.fg-t){padding:0 .55em .22em}.fg .fg-ren{color:var(--m);font-weight:600;text-decoration:underline;text-underline-offset:3px}.fg .fg-ren:hover{text-decoration-thickness:2px}
 .fg.trous .fg-t:focus-visible{outline:2px solid var(--m,var(--icon));outline-offset:2px}
 .fg-tir{list-style:none;margin:4px 0 0;padding-left:1.3em}.fg-tir li{position:relative;margin:3px 0}.fg-tir li::before{content:"–";position:absolute;left:-1em;color:var(--muted)}
 .fg p,.fg li,.fg td{text-wrap:pretty}.fg :is(h2,h3,h4){text-wrap:balance}
