@@ -110721,6 +110721,11 @@ const LABO = (function () {
       return fin + TYPES[b[1]](...b.slice(2));
     }).join('') + (dans ? '</section>' : '');
   };
+  /* enseignant : « Voir les réponses », en bas à droite de « Je vérifie » (dernier bloc de la fiche) */
+  const avecBouton = (h, P) => {
+    const b = '<div class="row fg-voir"><button type="button" class="btn ghost small" data-fg-rep>Voir les réponses</button></div>', i = h.lastIndexOf('</section>');
+    return !P ? h : i > 0 && h.lastIndexOf('<section class="fg-v">') > 0 ? h.slice(0, i) + b + h.slice(i) : h + b;
+  };
 
   /* étapes des parcours qui travaillent les mêmes notions, au même niveau */
   function etapes(f, n) {
@@ -110746,7 +110751,7 @@ const LABO = (function () {
     <div class="fg-barre">${choixNiv(n, f.niv)}${P ? `<div class="levels" role="group" aria-label="Version de la fiche"><button type="button" data-fg-tr="0" aria-pressed="${!tr}">Complète</button><button type="button" data-fg-tr="1" aria-pressed="${tr && !avecEx()}">À compléter</button><button type="button" data-fg-tr="2" aria-pressed="${avecEx()}">Avec exercices</button></div>` : ''}<button type="button" class="btn ghost small" data-fg-imp="${f.id}">${ICO}${NB}Imprimer</button></div>
     ${tr ? `<p class="small muted fg-aide">${P ? 'Cherche le mot qui manque, puis touche le trou pour vérifier.' : `Cherche le mot qui manque à chaque trou. Imprime la fiche pour la compléter${NB}: la correction se fait en classe.`}</p>` : ''}
     ${P && avecEx() ? (x => `<p class="small muted fg-aide">${x.l.length ? `Au verso de la fiche imprimée${NB}: des exercices tirés de ${x.st.map(t => `«${NB}${esc(t)}${NB}»`).join(' et de ')}.` : `Aucun exercice sur cette notion en ${n}ᵉ pour l’instant${NB}: la fiche s’imprime sans verso.`}</p>`)(exercices(f, n)) : ''}
-    <article class="fg m-${d[1]}${tr ? ' trous' : ''} sans-rep" data-id="${f.id}"><header><p>Fiche ${numero(f, n)} · ${ONGLET(f)} · ${d[0]} · ${n}ᵉ</p><h2>${titre(f)}</h2></header>${corps(f, n)}${P ? `<div class="row"><button type="button" class="btn ghost small" data-fg-rep>Voir les réponses</button></div>` : ''}</article>
+    <article class="fg m-${d[1]}${tr ? ' trous' : ''} sans-rep" data-id="${f.id}"><header><p>Fiche ${numero(f, n)} · ${ONGLET(f)} · ${d[0]} · ${n}ᵉ</p><h2>${titre(f)}</h2></header>${avecBouton(corps(f, n), P)}</article>
     ${etapes(f, n)}<div class="fg-nav">${lien(l[k - 1], 'Fiche précédente', -1)}${lien(l[k + 1], 'Fiche suivante', 1)}</div>`;
   }
   L.vues.fiches = h => h === 'fiches' ? liste() : /^fiches-/.test(h) ? vue(h.slice(7)) : null;
