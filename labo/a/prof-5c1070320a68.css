@@ -1589,7 +1589,7 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
 .fg span.etiq{padding:0 6px;line-height:1.45;white-space:nowrap;color:var(--ink)}
 .fg.trous :is(.etiq,.fx) .fg-t{min-width:2.2em;border-bottom-color:currentColor;background:none}
 .fg .fg-v span.etiq{padding:0 4px}
-.fg span.etiq.c2{background:#ffd28c}.fg .etiq-p{white-space:nowrap}.fg-demi{display:inline-block}
+.fg span.etiq.c2{background:#ffd28c}.fg .etiq-p{white-space:nowrap}.fg .etiq-p:has(>.fg-t){white-space:normal}.fg-demi{display:inline-block}
 .fg ul.fg-ex{list-style-type:"›\00a0\00a0"}
 .fg ul.fg-ex>li::marker{color:var(--muted)}
 .fg b.fg-no{color:var(--m,var(--ink))}
@@ -1813,9 +1813,56 @@ html.dys :is(.ree-t,.ree-rendu,.ree-copie textarea){font-family:inherit}
   .ree-fil span{width:21px;height:21px;font-size:.75rem}
 }
 
-/* page « Fiches » du site (/fiches/, Augustin, 24/12/2026) : les fiches de l’Aide sans les onglets du Laboratoire */
-.fiches-site #labo :is(nav.tabs,#vue>.fcp-bar,.page-h>h2,#pied>span:last-child){display:none}
-.fiches-site #labo .top-right{justify-content:flex-end;width:auto}
+/* page « Fiches » du site (/fiches/, Augustin, 24/12/2026 : « que la page s’affiche sur le modèle du site principal, comme Vie de classe ») :
+   couleurs, en-tête, onglets et pied des pages du site ; les fiches gardent leur modèle */
+:root.fiches-site{--haut:0px!important}
+:root.fiches-site:not(.dys){--paper:#fbf5ee;--sheet:#fffdf9;--soft:#f4ebe0;--line:#eadfd1;--ink:#373e56;--muted:#62666f;--clay:#b27560;--icon:#b25751;--acc:#373e56;--acc-soft:rgba(178,87,81,.1);--labo:#b25751}
+@media (prefers-color-scheme:dark){:root.fiches-site:not(.dys):not([data-theme="light"]){--paper:#1b1d23;--sheet:#24272f;--soft:#202229;--line:#363944;--ink:#ece6dc;--muted:#a9a8a6;--clay:#c99079;--icon:#e08a83;--acc:#ece6dc;--acc-soft:rgba(224,138,131,.14);--labo:#e08a83}
+  .fiches-site:not(.dys):not([data-theme="light"]) aside.side{--paper:#1b1d23;--card:#24272f;--side:#202229;--line:#363944;--ink:#ece6dc;--muted:#a9a8a6;--clay:#c99079;--sun:#e7bc62;--board:#3f5a4c;--chalk:#f2efe6;--ok:#79c095;--c-ardoise:#aeb6d4;--c-bois:#d39a82;--c-terracotta:#e08a83;--c-violet:#b9a6d8;--c-sarcelle:#7fc6ba;--c-bleu:#8fb3e0;--c-vert:#a6c77f;--c-ocre:#e0b55c;--c-rose:#e391b4;--c-prune:#c58fb6;color-scheme:dark}}
+:root.fiches-site:not(.dys)[data-theme="dark"]{--paper:#1b1d23;--sheet:#24272f;--soft:#202229;--line:#363944;--ink:#ece6dc;--muted:#a9a8a6;--clay:#c99079;--icon:#e08a83;--acc:#ece6dc;--acc-soft:rgba(224,138,131,.14);--labo:#e08a83}
+.fiches-site:not(.dys)[data-theme="dark"] aside.side{--paper:#1b1d23;--card:#24272f;--side:#202229;--line:#363944;--ink:#ece6dc;--muted:#a9a8a6;--clay:#c99079;--sun:#e7bc62;--board:#3f5a4c;--chalk:#f2efe6;--ok:#79c095;--c-ardoise:#aeb6d4;--c-bois:#d39a82;--c-terracotta:#e08a83;--c-violet:#b9a6d8;--c-sarcelle:#7fc6ba;--c-bleu:#8fb3e0;--c-vert:#a6c77f;--c-ocre:#e0b55c;--c-rose:#e391b4;--c-prune:#c58fb6;color-scheme:dark}
+.fiches-site.dys aside.side{--paper:#fbf8ef;--card:#fffdf7;--side:#f3efe3;--line:#c9c3b3;--ink:#1d1d1d;--muted:#4a4a4a;--clay:#1d1d1d;--c-ardoise:#1d1d1d;--c-bois:#1d1d1d;--c-terracotta:#1d1d1d;--c-violet:#1d1d1d;--c-sarcelle:#1d1d1d;--c-bleu:#1d1d1d;--c-vert:#1d1d1d;--c-ocre:#1d1d1d;--c-rose:#1d1d1d;--c-prune:#1d1d1d;--f-titre:"OpenDyslexic",Verdana,Arial,sans-serif;--f-texte:"OpenDyslexic",Verdana,Arial,sans-serif}
+.fiches-site body{margin:0}
+.fiches-site #labo :is(nav.tabs,.brand small,#vue>.fcp-bar,.page-h>h2){display:none}
+.fiches-site #labo.wrap{max-width:1056px;gap:0;padding:28px max(28px,env(safe-area-inset-right,0px)) 56px max(28px,env(safe-area-inset-left,0px));min-height:0}
+.fiches-site #labo>header.top{position:static;background:none;padding:0 0 12px;margin:0 0 16px;gap:0 8px;justify-content:flex-end;border-bottom:2px solid var(--labo)}
+.fiches-site #labo>header.top::before,.fiches-site #labo>header.top::after,.fiches-site #labo>footer::before{content:none}
+.fiches-site #labo .top-right{order:1;flex:none;width:auto}
+.fiches-site #labo .top-outils{order:2;flex:none;width:auto;margin:0}
+.fiches-site #labo .brand{order:3;flex:1 1 100%;margin-top:18px;gap:12px}
+.fiches-site #labo .mark{display:flex;width:40px;height:40px;border:0;border-radius:10px;background:color-mix(in srgb,var(--labo) 14%,transparent)}
+.fiches-site #labo h1{font-size:1.7rem;line-height:1.3;color:var(--labo)}
+.fiches-site #labo>header.top :is(.theme,.dys-btn){width:34px;height:34px;background:var(--sheet)}
+.fiches-site #labo>header.top .dys-btn{width:auto;padding:0 10px;font-size:.8rem}
+.fiches-site:not(.dys) #labo>header.top .dys-btn{font-family:var(--font-display)}
+.fiches-site #labo>header.top :is(.theme,.dys-btn):hover{border-color:var(--clay)}
+.fiches-site #labo .compte{margin:0}
+.fiches-site #labo .compte-b{min-height:34px;justify-content:center;padding:4px 14px;max-width:170px;text-decoration:none}
+.fiches-site #labo #compte-in{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.fiches-site #labo #compte-in .compte-n{font-weight:600;font-size:.88rem}
+.fiches-site #labo .top-outils .compte-menu{left:auto;right:0}
+.fiches-site #labo .page-h p{color:var(--ink);font-size:1.05rem;line-height:1.55;max-width:72ch}
+.fiches-site #labo #vue .levels{border:0;background:color-mix(in srgb,var(--labo) 9%,transparent)}
+.fiches-site #labo #vue .levels button{border:1px solid transparent;font-weight:400;font-size:.92rem;color:var(--muted)}
+.fiches-site #labo #vue .levels button:hover{color:var(--ink)}
+.fiches-site #labo #vue .levels button[aria-pressed="true"]{background:var(--sheet);border-color:var(--line);color:var(--ink);font-weight:600}
+.fiches-site.dys #labo #vue .levels button[aria-pressed="true"]{border-color:var(--ink)}
+.fiches-site:not(.dys) #labo .fg-barre .btn.ghost{background:var(--sheet)}
+.fiches-site #labo>footer{margin-top:44px;padding:16px 0 0;background:none;border-image:none;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;font-size:.85rem}
+.fiches-site #labo .fg-dom li a{padding-inline:10px;gap:10px;font-size:.92rem;text-wrap:balance}
+.fiches-site #labo .fg-dom{padding-inline:16px}
+.fiches-site:not(.dys) .fg[data-id] .fg-pas{background:color-mix(in srgb,var(--p) 11%,var(--sheet))}
+.fiches-site #labo>footer>:is(*,span:first-child){font-weight:400;color:var(--muted)}
+.fs-haut{display:none}
+@media (max-width:600px){
+  .fiches-site .cn-menu-b{display:none}
+  .fs-haut{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;background:var(--soft);border-bottom:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+  .fs-haut b{font:700 1rem var(--font-display)}
+  .fs-haut button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--sheet);color:var(--ink);display:grid;place-items:center;padding:0;cursor:pointer}
+  .fiches-site #labo.wrap{padding:18px max(16px,env(safe-area-inset-right,0px)) 44px max(16px,env(safe-area-inset-left,0px))}
+  .fiches-site #labo .brand{margin-top:14px}
+  .fiches-site:not(.dys) #labo #vue .levels button{white-space:nowrap;padding-inline:11px;font-size:.88rem}
+}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
