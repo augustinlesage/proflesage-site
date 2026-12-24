@@ -1607,14 +1607,14 @@ html:not(.dys) .fg[data-id="verbe-conjugue"] i.ct{font-family:"Playpen Sans",Int
 .fg-lab{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--m,var(--ink));margin-bottom:3px}
 .fg-def{border:1px solid var(--m,var(--icon));border-left-width:5px;border-radius:10px;padding:11px 15px}
 .fg[data-id="verbe-conjugue"] :is(.fg-def,.fg-pas,.fg-v,.fg-dif){margin-top:8px;padding:12px 16px 14px}
-.fg[data-id="verbe-conjugue"] .fg-def{border:0;border-left:5px solid var(--m,var(--icon));border-radius:0 10px 10px 0}
-.fg[data-id="verbe-conjugue"] .fg-pas{--p:#4a5d9b;border:0;border-left:5px solid var(--p);border-radius:0 10px 10px 0}
+.fg[data-id="verbe-conjugue"] .fg-def{border:0;border-left:5px solid var(--m,var(--icon));border-radius:10px}
+.fg[data-id="verbe-conjugue"] .fg-pas{--p:#4a5d9b;border:0;border-left:5px solid var(--p);border-radius:10px}
 .fg[data-id="verbe-conjugue"] :is(.fg-def,.fg-pas,.fg-v,.fg-dif)>.fg-lab{display:block;margin:0 0 8px;line-height:1.4}
-.fg[data-id="verbe-conjugue"] .fg-v{--v:color-mix(in srgb,#3c8b55 72%,var(--ink));--vf:color-mix(in srgb,#3c8b55 10%,var(--sheet));background:var(--vf);border:0;border-left:5px solid var(--v);border-radius:0 10px 10px 0}
+.fg[data-id="verbe-conjugue"] .fg-v{--v:color-mix(in srgb,#3c8b55 72%,var(--ink));--vf:color-mix(in srgb,#3c8b55 10%,var(--sheet));background:var(--vf);border:0;border-left:5px solid var(--v);border-radius:10px}
 .fg[data-id="verbe-conjugue"] .fg-v>.fg-lab{color:var(--v)}
 .fg[data-id="verbe-conjugue"] .fg-def>.fg-tw{margin-top:10px}
 html.dys .fg[data-id="verbe-conjugue"] ul{list-style-type:"› "}
-.fg[data-id="verbe-conjugue"] .fg-dif{--d:color-mix(in srgb,#c8372f 88%,var(--ink));--df:color-mix(in srgb,#c8372f 9%,var(--sheet));display:flex;flex-direction:column;gap:9px;background:var(--df);border:0;border-left:5px solid var(--d);border-radius:0 10px 10px 0}
+.fg[data-id="verbe-conjugue"] .fg-dif{--d:color-mix(in srgb,#c8372f 88%,var(--ink));--df:color-mix(in srgb,#c8372f 9%,var(--sheet));display:flex;flex-direction:column;gap:9px;background:var(--df);border:0;border-left:5px solid var(--d);border-radius:10px}
 .fg[data-id="verbe-conjugue"] :is(.fg-dif,.fg-v)>.fg-lab{margin:0}.fg[data-id="verbe-conjugue"] .fg-dif>:not(.fg-lab){margin:0}.fg[data-id="verbe-conjugue"] .fg-dif>.fg-ex+p{margin-top:7px}.fg[data-id="verbe-conjugue"] .fg-dif>.fg-att{background:var(--sheet)}
 .fg[data-id="verbe-conjugue"] .fg-dif>.fg-lab{color:var(--d)}
 :root[data-theme="dark"] .fg[data-id="verbe-conjugue"] .fg-dif{--d:#f2776f}:root[data-theme="dark"] .fg[data-id="verbe-conjugue"] .fg-pas{--p:#a9b8ea}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fg[data-id="verbe-conjugue"] .fg-dif{--d:#f2776f}:root:not([data-theme="light"]) .fg[data-id="verbe-conjugue"] .fg-pas{--p:#a9b8ea}}
