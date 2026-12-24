@@ -10435,7 +10435,7 @@ NPARC.n0 = {
       ['<i>Elles ont l’air ___, ces pommes.</i> Avec <i>avoir l’air</i>, pour une chose, on écrit…', 'bonnes', 'Les pommes ont l’air <i>d’être bonnes</i> : on accorde avec <i>elles</i>.', ['bons', 'bon']]
     ])],
     rappel: [
-      ['Dans <i>Ma sœur est malade.</i>, <i>malade</i> est…', 'attribut du sujet', 'Il est relié au sujet par le verbe <i>être</i>.', ['COD', 'CC de manière'], 'attribut'],
+      ['Dans <i>Ma sœur est malade.</i>, <i>malade</i> est…', 'attribut du sujet', 'Il est relié au sujet par le verbe <i>être</i>.', ['COD', 'CC de temps'], 'attribut'],
       ['Quel verbe est un verbe d’état ?', 'devenir', '<i>être, sembler, paraitre, devenir, rester, demeurer</i>.', ['manger', 'courir'], 'attribut'],
       ['Le féminin de <i>heureux</i> est…', 'heureuse', '<i>-eux</i> devient <i>-euse</i>.', ['heureue', 'heureuxe'], 'pluriel-fem']
     ],
@@ -67792,7 +67792,7 @@ APPRO.nfle = {
         ['<i>Il ne pense qu’à son argent.</i>', 'restriction', 'Il pense seulement à son argent.'],
         ['<i>Il ne pense plus à son fils.</i>', 'négation', '<i>ne… plus</i>.'],
         ['<i>Je n’ai que cinq-cents écus.</i>', 'restriction', 'J’ai seulement cinq-cents écus.'],
-        ['<i>Je ne crois pas que tu mentes.</i>', 'négation', '<i>ne… pas</i> ; <i>que</i> introduit la subordonnée.'],
+        ['<i>Je ne crois pas à ton histoire.</i>', 'négation', '<i>ne… pas</i> encadre le verbe.'],
         ['<i>Tu ne fais que crier.</i>', 'restriction', 'Tu cries seulement, tu cries sans arrêt.']
       ], ['négation', 'restriction'])],
       d2: [recrire('Nier un élément', 'Récris la phrase à la forme négative avec le mot donné.', 'negation', [
