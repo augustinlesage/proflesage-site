@@ -1866,6 +1866,8 @@ html.dys :is(.ree-t,.ree-rendu,.ree-copie textarea){font-family:inherit}
   .fiches-site #labo .brand{margin-top:14px}
   .fiches-site:not(.dys) #labo #vue .levels button{white-space:nowrap;padding-inline:11px;font-size:.88rem}
 }
+/* Mode Dys sur téléphone : le choix de la version tient dans la largeur */
+@media (max-width:480px){.dys .fg-barre .levels{max-width:100%;flex-wrap:wrap;border-radius:22px}.dys .fg-barre .levels button{padding-inline:.7em}}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
