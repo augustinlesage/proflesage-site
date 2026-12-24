@@ -1640,6 +1640,10 @@ html.dys .fg ul.fg-ex{list-style-type:"› "}
 .fg-ex{padding-left:20px}
 .fg-ex li{margin:3px 0}
 .fg .fg-cas>li{margin:9px 0}.fg .fg-cas>li:first-child{margin-top:0}.fg .fg-cas>li:last-child{margin-bottom:0}
+/* schéma dessiné (accord du participe passé) */
+.fg .fg-sch-l{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}.fg .fg-sch{position:relative;line-height:1.3}.fg .fg-sch svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--ink);stroke-width:.11;stroke-linecap:round;stroke-linejoin:round}.fg .fg-sn{position:absolute;box-sizing:border-box;text-align:center}.fg .fg-sn small{display:block;margin-top:.25em;font-size:1em}.fg .fg-sn small i.ct{font-size:.84em}.fg .fg-sn:is(.vert,.rouge){border-radius:99px;line-height:2em}.fg .fg-sn.vert{background:#a5b872;color:#1c1c1c}.fg .fg-sn.rouge{background:#a55a54;color:#fff}.fg .fg-sn.fin{border:.11em dashed #1c1c1c;border-radius:.7em;background:#fae79a;color:#1c1c1c;padding:.35em .2em .45em}.fg .fg-sch-c{display:flex;flex-direction:column;gap:7px}.fg[data-id] .fg-sch-c>*{margin:0}html.dys .fg .fg-sn{letter-spacing:0;word-spacing:0}html.dys .fg .fg-sn>span{font-size:.82em}html.dys .fg .fg-sn small{margin-top:0}html.dys .fg .fg-sn:not(.fin){white-space:nowrap}html.dys .fg .fg-sn:not(.fin)>span{display:inline-block;margin-inline:-3em}html.dys .fg .fg-sch-l{grid-template-columns:minmax(0,1fr)}html.dys .fg .fg-sch-z{justify-self:center}.fg[data-id] .fg-sch-c>*+h4{margin-top:14px}
+.fg .fg-sn.fin i.ct{color:#1d5c96}.fg .fg-sn.fin em.fx{color:#a1463f}.fg .fg-sch-z{container-type:inline-size;width:27em;max-width:100%}.fg .fg-sch{font-size:min(1em,calc(100cqw / 27))}
+@media (max-width:900px){.fg .fg-sch-l{grid-template-columns:minmax(0,1fr)}.fg .fg-sch-z{justify-self:center}}
 .fg-tw{overflow-x:auto}
 .fg-tw table{width:auto;max-width:100%;margin-inline:auto;border-collapse:collapse;font-size:.95rem}
 .fg-tw th,.fg-tw td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top}
