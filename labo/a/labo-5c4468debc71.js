@@ -1258,7 +1258,7 @@ NPARC.n6 = {
 
   /* ---------- Le lexique ---------- */
   ADD.L.push({
-    id: '6-L1', titre: 'Former les mots ; l’étymologie', sub: 'Décomposer un mot en préfixe, radical et suffixe ; deviner le sens grâce aux racines grecques et latines.', notions: ['L01', 'L03'],
+    id: '6-L1', titre: 'Former les mots ; l’étymologie', sub: 'Décomposer un mot en préfixe, radical et suffixe ; deviner le sens grâce aux racines grecques et latines.', notions: ['L01', 'L03', 'L02'],
     bases: {
       cours: '<div class="cle-box"><p class="cle">Beaucoup de mots sont faits de <b>morceaux</b> : un <span class="etiq c1">préfixe</span>, un <span class="etiq c2">radical</span>, un <span class="etiq c3">suffixe</span>.</p><div class="ex-resolu"><p><b>Exemple.</b> <span class="mots"><span class="sl sl1">in</span><span class="sl sl2">croy</span><span class="sl sl3">able</span></span></p><ol><li>Je cherche un mot connu dedans : <i>croire</i>, <span class="etiq c2">radical</span> <span class="sl sl2">croy-</span>.</li><li>Devant, il y a <span class="sl sl1">in-</span> : il veut dire <em class="fx">« pas »</em>. C’est un <span class="etiq c1">préfixe</span>.</li><li>Derrière, il y a <span class="sl sl3">-able</span> : « que l’on peut ». C’est un <span class="etiq c3">suffixe</span>.</li><li><i>incroyable</i> = que l’on ne peut pas croire.</li></ol></div><div class="cle-sous apres-pas" hidden><p class="ex-etq"><span class="mot"><span class="sl sl1">in-</span><span class="fl f1">↓</span><span class="etiq c1">préfixe</span></span><span class="mot plus">+</span><span class="mot"><span class="sl sl2">croy-</span><span class="fl f2">↓</span><span class="etiq c2">radical</span></span><span class="mot plus">+</span><span class="mot"><span class="sl sl3">-able</span><span class="fl f3">↓</span><span class="etiq c3">suffixe</span></span></p></div></div>',
       items: [
@@ -1838,7 +1838,7 @@ NPARC.n5 = {
         items: [['que je fasse', 'subjonctif'], ['je fais', 'indicatif'], ['qu’il soit', 'subjonctif'], ['il est', 'indicatif'], ['que nous allions', 'subjonctif'], ['nous allons', 'indicatif'], ['que tu aies', 'subjonctif'], ['tu as', 'indicatif'], ['qu’elles puissent', 'subjonctif'], ['elles peuvent', 'indicatif'], ['que vous sachiez', 'subjonctif'], ['vous savez', 'indicatif']] },
       loin: { lots: ['conjugaison-modes', 'futur-conditionnel'] }
     }, {
-      id: '5-V3', titre: 'Valeurs du présent ; premier plan et arrière-plan', sub: 'Remplacer par un autre temps pour trouver la valeur du présent ; distinguer l’action et le décor dans un récit.', notions: ['V16', 'V17', 'V18'],
+      id: '5-V3', titre: 'Valeurs du présent ; premier plan et arrière-plan', sub: 'Remplacer par un autre temps pour trouver la valeur du présent ; distinguer l’action et le décor dans un récit.', notions: ['V16', 'V17', 'V18', 'V05'],
       bases: {
         cours: '<div class="cle-box"><p class="cle">Le <b>présent</b> ne parle pas seulement de maintenant : il peut dire une <b>habitude</b> ou une chose <b>toujours vraie</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Le lundi, je mange à la cantine.</i></p><ol><li>Est-ce que je mange en ce moment ? Pas forcément.</li><li><i>Le lundi</i> veut dire : chaque lundi.</li><li>Le présent dit ici une <em class="fx">habitude</em>.</li></ol></div><div class="cle-sous apres-pas" hidden><i>Je mange.</i> → <span class="etiq c1">maintenant</span> · <i>Le lundi, je mange…</i> → <span class="etiq c2">habitude</span> · <i>L’eau bout à 100 degrés.</i> → <span class="etiq c3">toujours vrai</span></div></div><div class="cle-box"><p class="cle">Dans une histoire au passé, l’<b>imparfait</b> décrit le décor, le <b>passé simple</b> raconte les actions.</p><ul class="fl-puces"><li><i>Il faisait froid.</i> → <span class="etiq c1">imparfait</span> : l’arrière-plan</li><li><i>Il entra.</i> → <span class="etiq c2">passé simple</span> : le premier plan</li></ul></div>',
         items: [
@@ -2136,7 +2136,7 @@ NPARC.n5 = {
         items: [['Il ___ va.', 's’en'], ['___ toi', 'sans'], ['Elle ___ souvient.', 's’en'], ['___ bruit', 'sans'], ['Il ___ moque.', 's’en'], ['___ doute', 'sans'], ['Elle ___ sort.', 's’en'], ['___ sucre', 'sans'], ['Il ___ occupe.', 's’en'], ['___ cesse', 'sans'], ['Ils ___ vont.', 's’en'], ['___ peur', 'sans']] },
       loin: { lots: ['homophones-4', 'homophones-3'] }
     }, {
-      id: '5-H2', titre: 'Orthographe par l’étymologie ; genre des noms', sub: 'Retrouver la racine grecque pour écrire <i>ph, th, y, ch</i> ; vérifier le genre d’un nom avec un adjectif.', notions: ['H10', 'H11'],
+      id: '5-H2', titre: 'Orthographe par l’étymologie ; genre des noms', sub: 'Retrouver la racine grecque pour écrire <i>ph, th, y, ch</i> ; vérifier le genre d’un nom avec un adjectif.', notions: ['H10', 'H11', 'H08'],
       bases: {
         cours: '<div class="cle-box"><p class="cle">Des lettres étonnantes viennent souvent d’une <b>langue ancienne</b>, comme le grec.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>la ___oto</i> (<i>f</i> ou <i>ph</i> ?)</p><ol><li><i>photo</i> vient du grec <i>phôs</i>, la lumière.</li><li>En grec, ce son s’écrivait avec la lettre <i>phi</i>.</li><li>En français, on l’écrit <em class="fx">ph</em> : <i>photo, photographie</i>.</li></ol></div><div class="cle-sous apres-pas" hidden><i>ph</i> → <span class="etiq c1">origine grecque</span> : <i>photo, photographie</i></div></div><div class="cle-box"><p class="cle">Pour trouver le <b>genre</b> d’un nom, je dis <i>un</i> ou <i>une</i> devant, avec un adjectif.</p><p class="ex-ligne"><i><b>un</b> orage violent</i> → <span class="etiq c2">masculin</span></p></div>',
         items: [
@@ -2430,7 +2430,7 @@ NPARC.n4 = {
   ],
   modules: [
     { dom: 'P', steps: [{
-      id: '4-P1', titre: 'Sujet éloigné ; forme impersonnelle', sub: 'Retrouver le sujet même loin du verbe ; reconnaitre le <i>il</i> qui ne désigne personne.', notions: ['P02', 'P05'],
+      id: '4-P1', titre: 'Sujet éloigné ; forme impersonnelle', sub: 'Retrouver le sujet même loin du verbe ; reconnaitre le <i>il</i> qui ne désigne personne.', notions: ['P02', 'P05', 'G12'],
       bases: {
         cours: '<p>Le <b>sujet</b> dit <b>qui</b> fait l’action. Je le trouve en encadrant par <i>c’est… qui</i>.</p><div class="cle-box"><p class="cle">Dans un groupe sujet long, <b>un seul mot</b> commande l’accord du verbe : le <b>nom noyau</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Les clés de ma voisine ___ sur la table.</i></p><ol><li>Je cherche qui est sur la table : <i>les clés de ma voisine</i>.</li><li>Le noyau est <i>clés</i> : c’est lui qui est sur la table, pas la voisine.</li><li><i>clés</i> est au pluriel : <em class="fx">les clés sont</em>.</li></ol></div><div class="cle-sous apres-pas" hidden><i>Les <b>clés</b></i> <span class="etiq c1">nom noyau</span> <i>de ma voisine</i> <span class="etiq c2">complément du nom</span> <i><b>sont</b></i> <span class="etiq c3">accord avec clés</span></div></div>',
         items: [
@@ -3099,7 +3099,7 @@ NPARC.n4 = {
         items: [['Viens cinq minutes ___.', 'plus tôt'], ['J’irais ___ à la mer.', 'plutôt'], ['Il fait ___ froid.', 'plutôt'], ['Couche-toi ___.', 'plus tôt'], ['Il est parti ___ que prévu.', 'plus tôt'], ['Prends ___ celui-ci.', 'plutôt'], ['Le film est ___ drôle.', 'plutôt'], ['Le train part une heure ___.', 'plus tôt'], ['Choisis ___ le rouge.', 'plutôt'], ['Lève-toi ___ !', 'plus tôt'], ['Elle est ___ grande.', 'plutôt'], ['Rentre ___ que ta sœur.', 'plus tôt']] },
       loin: { lots: ['homophones-5', 'ou-est-l-erreur-expert'] }
     }, {
-      id: '4-H2', titre: 'Écrire par l’étymologie', sub: 'Retrouver la racine grecque ou latine pour écrire <i>ph</i>, <i>th</i>, <i>y</i>, <i>h</i> et les lettres muettes.', notions: ['H11'],
+      id: '4-H2', titre: 'Écrire par l’étymologie', sub: 'Retrouver la racine grecque ou latine pour écrire <i>ph</i>, <i>th</i>, <i>y</i>, <i>h</i> et les lettres muettes.', notions: ['H11', 'H08', 'L02', 'L03'],
       bases: {
         cours: '<div class="cle-box"><p class="cle">Beaucoup de mots viennent du <b>grec</b> ou du <b>latin</b>. Un mot de la <b>même famille</b> explique les lettres étonnantes.</p><p class="ex-ligne"><i>ph</i>, <i>th</i>, <i>y</i>, <i>h</i> → <span class="etiq c1">souvent d’origine grecque</span></p><div class="ex-resolu"><p><b>Exemple.</b> <i>une ___otographie</i> (f ou ph ?)</p><ol><li>Je cherche un mot de la même famille : <i>photo</i>, <i>photocopie</i>.</li><li>La racine grecque <i>phôs, phôtos</i> veut dire « lumière ».</li><li>Les mots grecs s’écrivent souvent avec <em class="fx">ph</em> : <i>photographie</i>.</li></ol></div><div class="cle-sous apres-pas" hidden><i>phôs</i> <span class="etiq c2">lumière</span> → <i>photo, photocopie, photographie</i></div></div>',
         items: [
@@ -3160,7 +3160,7 @@ NPARC.n4 = {
       loin: { lots: ['mots-grec-latin', 'etymologie-dominos', 'latin-4e'] }
     }] },
     { dom: 'L', steps: [{
-      id: '4-L1', titre: 'Dérivation et changement de classe ; néologismes, emprunts', sub: 'Former un mot d’une autre classe avec un suffixe ; retrouver la langue d’origine d’un emprunt ; comprendre comment naissent les mots nouveaux.', notions: ['L01', 'L04'],
+      id: '4-L1', titre: 'Dérivation et changement de classe ; néologismes, emprunts', sub: 'Former un mot d’une autre classe avec un suffixe ; retrouver la langue d’origine d’un emprunt ; comprendre comment naissent les mots nouveaux.', notions: ['L01', 'L04', 'P22'],
       bases: {
         cours: '<div class="cle-box"><p class="cle">Avec un <b>suffixe</b>, je change la <b>classe</b> d’un mot. Le <b>radical</b> reste le même.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>rapide</i> → ?</p><ol><li><i>rapide</i> est un adjectif.</li><li>J’ajoute le suffixe <i>-ment</i> : <i>rapidement</i>, un adverbe.</li><li>J’ajoute le suffixe <i>-ité</i> : <i>rapidité</i>, un nom. Le <em class="fx">radical</em> reste le même.</li></ol></div><div class="cle-sous apres-pas" hidden><i>rapide</i> <span class="etiq c3">adjectif</span> → <i>rapide<b>ment</b></i> <span class="etiq c1">adverbe</span> → <i>rapid<b>ité</b></i> <span class="etiq c2">nom</span></div></div>',
         items: [
@@ -3511,7 +3511,7 @@ NPARC.n3 = {
         items: [['bien que', 'concession'], ['si (+ présent)', 'condition'], ['malgré', 'concession'], ['à condition que', 'condition'], ['quoique', 'concession'], ['au cas où', 'condition'], ['même si', 'concession'], ['en cas de', 'condition'], ['pourtant', 'concession'], ['pourvu que', 'condition'], ['en dépit de', 'concession'], ['à moins que', 'condition']] },
       loin: { lots: ['fonctions', 'connecteurs-logiques', 'brevet-langue'] }
     }, {
-      id: '3-P3', titre: 'Fonction des subordonnées ; infinitive et participiale', sub: 'Donner la fonction d’une subordonnée et du pronom relatif ; reconnaitre l’infinitive et la participiale à leur sujet propre.', notions: ['P17', 'P19', 'P21'],
+      id: '3-P3', titre: 'Fonction des subordonnées ; infinitive et participiale', sub: 'Donner la fonction d’une subordonnée et du pronom relatif ; reconnaitre l’infinitive et la participiale à leur sujet propre.', notions: ['P17', 'P19', 'P21', 'P16'],
       bases: {
         cours: '<div class="cle-box"><p class="cle">Une subordonnée a une <b>fonction</b>, comme un groupe de mots. Je la trouve en la <b>remplaçant</b> par un mot simple.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Je sais que tu viendras.</i></p><ol><li>Je remplace la subordonnée par <i>cela</i> : <i>Je sais cela.</i></li><li><i>cela</i> est le COD de <i>sais</i>.</li><li>La subordonnée complétive est donc <em class="fx">COD du verbe</em> <i>sais</i>.</li></ol></div><div class="cle-sous apres-pas" hidden><i>que tu viendras</i> = <i>cela</i> → <span class="etiq c1">COD du verbe sais</span></div></div>',
         items: [
@@ -3570,7 +3570,7 @@ NPARC.n3 = {
         items: [['le garçon **qui** chante', 'sujet'], ['le garçon **que** je vois', 'COD'], ['la lettre **que** j’écris', 'COD'], ['la lettre **qui** arrive', 'sujet'], ['le film **qui** sort', 'sujet'], ['le film **que** tu regardes', 'COD'], ['les amis **que** j’invite', 'COD'], ['les amis **qui** viennent', 'sujet'], ['la chanson **qui** passe', 'sujet'], ['la chanson **que** j’aime', 'COD'], ['l’homme **qui** rit', 'sujet'], ['l’homme **que** tu cherches', 'COD']] },
       loin: { lots: ['propositions-analyse', 'natures-difficulte', 'propositions-crochets'] }
     }, {
-      id: '3-P4', titre: 'Discours indirect libre ; modalisation', sub: 'Repérer le discours indirect libre, mélange d’indirect et de direct ; repérer les mots qui disent le degré de certitude de celui qui parle.', notions: ['P28', 'P31'],
+      id: '3-P4', titre: 'Discours indirect libre ; modalisation', sub: 'Repérer le discours indirect libre, mélange d’indirect et de direct ; repérer les mots qui disent le degré de certitude de celui qui parle.', notions: ['P28', 'P31', 'P27'],
       bases: {
         cours: '<div class="cle-box"><p class="cle">On rapporte les paroles ou les pensées d’un personnage de <b>trois façons</b>.</p><ul class="fl-puces"><li><i>Elle pensa : « Il revient ! »</i> → <span class="etiq c1">discours direct</span> : guillemets</li><li><i>Elle pensa qu’il revenait.</i> → <span class="etiq c2">discours indirect</span> : verbe + <i>que</i></li><li><i>Il revenait enfin !</i> → <span class="etiq c3">discours indirect libre</span> : ni guillemets ni <i>que</i>, mais on entend le personnage</li></ul><div class="ex-resolu"><p><b>Exemple.</b> <i>Elle ouvrit la lettre. Quelle surprise ! Il revenait enfin !</i></p><ol><li>Pas de guillemets, pas de verbe introducteur comme <i>elle pensa que</i> : ce n’est ni du direct ni de l’indirect.</li><li>Mais on entend la pensée du personnage : exclamations, <i>enfin</i>.</li><li>Les temps et la personne sont ceux du récit (<i>il revenait</i>) : c’est le <em class="fx">discours indirect libre</em>.</li></ol></div></div>',
         items: [
@@ -10004,6 +10004,1446 @@ NPARC.n0 = {
     p.sortie0 = p.sortie.length;
     p.sortie = p.sortie.concat(PLUS[pid]);
   });
+})();
+
+;
+/* Étapes ajoutées pour compléter les parcours de la 6ᵉ à la 3ᵉ (24/12/2026, Augustin : « Les 19 étapes » ; puis « ajoute à la liste » pour le nom
+   et les déterminants, et « Aborde l’adverbe dans chaque niveau »). Notions qui n’avaient aucune étape : G01 G02, P03 P04, P22, P30, V02 à V07,
+   G13, H08, L02, L05. Contenus : completer-6.js, -5, -4, -3 (étapes et examen) et completer-appro-6.js, -5, -4, -3 (séries d’approfondissement).
+   Écrit pour le Laboratoire de la langue (M. Lesage, enseignant de français), licence CC BY-NC-SA 4.0. Format des étapes : voir parcours2.js.
+   Leçons consultées avant d’écrire : guide Éduscol de terminologie, programme de cycle 3 (2025), Au bonheur des mots 6ᵉ et 5ᵉ, Invitation au voyage
+   6ᵉ et 5ᵉ, Fleurs d’encre 4ᵉ, Mission Plumes 4ᵉ, Lelivrescolaire 4ᵉ, Colibris 3ᵉ. Textes, « Dans le texte », défis écrits et gammes : gen_lotd/completer.py.
+   Ce fichier donne seulement les fonctions d’écriture communes :
+   - dans une question à choix, on écrit la réponse puis les autres propositions ; l’ordre affiché varie d’une question à l’autre, toujours le même
+     pour une question donnée (avec des options communes à tout l’exercice, l’ordre écrit est gardé) ;
+   - chaque étape entre dans un module à la fin du parcours : les indices #etape-pid-i des anciennes étapes ne changent pas ;
+   - les questions d’examen s’ajoutent à la fin de NPARC[pid].sortie ; le diagnostic d’entrée ne change pas (personne ne doit le refaire).
+   Chargé après sortie-plus.js, avant progression.js et lot-b.js. */
+(function () {
+  const NP = window.NPARC || {};
+  const HEURES = { n6: 9, n5: 7, n4: 7, n3: 7 };
+  const h = s => { let n = 0; for (const c of String(s)) n = (n * 31 + c.charCodeAt(0)) % 9973; return n; };
+  const melange = (q, r, autres) => { const o = autres.slice(); o.splice(h(q) % (o.length + 1), 0, r); return o; };
+  /* question [énoncé, réponse, explication, autres propositions, erreur] */
+  const qcm = x => { const y = x.slice(); if (Array.isArray(y[3])) y[3] = melange(y[0], y[1], y[3]); return y; };
+  const F = {
+    choix: (titre, consigne, err, items, options) => Object.assign({ kind: 'choice', titre, consigne, err, items: items.map(qcm) }, options ? { options } : {}),
+    ecrire: (titre, consigne, err, items) => ({ kind: 'input', titre, consigne, err, items }),
+    recrire: (titre, consigne, err, items) => ({ kind: 'transformer', titre, consigne, err, items: items.map(([p, r, x]) => ({ p, r, x })) }),
+    etiqueter: (titre, consigne, err, labels, items) => ({ kind: 'etiqueter', titre, consigne, err, labels, items: items.map(([g, l, x]) => ({ g, l: l.map(v => typeof v === 'number' ? labels[v] : v), x })) }),
+    trier: (err, cols, c, criteres, x) => ({ kind: 'trier', titre: 'Trier un corpus', info: 'Touche un élément, puis touche sa colonne (ou fais-le glisser). Quand tout est rangé, valide, puis dis quel critère tu as utilisé.',
+      cols, err, items: [{ c, crit: { o: criteres, r: 0 }, x }] }),
+    /* étapes : [{ dom, s: étape, sortie: [[notion, question, réponse, explication, autres propositions, erreur]] }] */
+    etapes: (pid, L) => {
+      const p = NP[pid]; if (!p || !Array.isArray(p.modules)) return;
+      L.forEach(({ dom, s, sortie }) => {
+        s.bases.items = s.bases.items.map(qcm); s.rappel = s.rappel.map(qcm);
+        p.modules.push({ dom, steps: [s] });
+        if (Array.isArray(p.sortie)) p.sortie = p.sortie.concat(sortie.map(([n, q, r, x, autres, err]) => ({ n, q, r, o: melange(q, r, autres), x, err: err || s.reflexe.err })));
+      });
+      const n = p.modules.reduce((t, m) => t + m.steps.length, 0), N = { 21: 'Vingt-et-une', 20: 'Vingt', 19: 'Dix-neuf', 22: 'Vingt-deux', 25: 'Vingt-cinq', 26: 'Vingt-six', 18: 'Dix-huit', 23: 'Vingt-trois', 24: 'Vingt-quatre' };
+      if (p.duree) p.duree = p.duree.replace(/^\d+ étapes/, n + ' étapes').replace(/environ \d+/, 'environ ' + HEURES[pid]);
+      if (p.resume && N[n]) p.resume = p.resume.replace(/^\S+ étapes/, N[n] + ' étapes');
+    },
+    /* séries d’approfondissement : { id: { c: [exos], d, c2, c3, d2, d3 } } */
+    series: (pid, L) => { const A = window.APPRO = window.APPRO || {}; A[pid] = A[pid] || {}; Object.keys(L).forEach(id => { A[pid][id] = Object.assign(A[pid][id] || {}, L[id]); }); }
+  };
+  window.COMPLETER = F;
+})();
+
+;
+/* 6ᵉ : huit étapes ajoutées (24/12/2026). Voir completer.js. Extraits : Perrault, Renard, La Fontaine, Daudet. */
+(function () {
+  const F = window.COMPLETER, { choix, ecrire, recrire, etiqueter, trier } = F;
+  const VERS = t => 'Si tu as fait une erreur sur une question, relis l’étape « ' + t + ' ».';
+  const PIEGES = 'Des phrases plus difficiles, avec des pièges.';
+
+  F.etapes('n6', [
+  /* ------------------------------------------------------------ Le nom et ses déterminants */
+  { dom: 'G', s: {
+    id: '6-G5', titre: 'Le nom et ses déterminants', sub: 'Reconnaitre un nom commun, un nom propre ; reconnaitre les articles, les déterminants possessifs et démonstratifs ; remplacer un déterminant par un autre.', notions: ['G01', 'G02'],
+    bases: {
+      cours: '<div class="cle-box"><p class="cle">Un <span class="etiq c1">nom</span> désigne une personne, un animal, une chose ou une idée. Le petit mot placé devant lui est son <span class="etiq c2">déterminant</span> : <i>un, le, mon, ce</i>…</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Cet homme avait la barbe bleue.</i></p><ol><li>Je cherche les noms : <i>homme</i>, <i>barbe</i>.</li><li>Je regarde le mot placé devant : <i>Cet</i> homme, <i>la</i> barbe.</li><li>Je vérifie en le remplaçant : <em class="fx"><i>un</i> homme, <i>ma</i> barbe</em>. <i>Cet</i> et <i>la</i> sont des déterminants.</li></ol></div></div>',
+      items: [
+        ['Dans <i>une petite clef</i>, quel mot est le nom ?', 'clef', 'La clef est une chose : c’est le nom.', ['une', 'petite'], 'nom-ou-verbe'],
+        ['Dans <i>une petite clef</i>, quel mot est le déterminant ?', 'une', 'On peut dire <i>la petite clef, ma petite clef</i> : <i>une</i> est le déterminant.', ['petite', 'clef']],
+        ['Quel mot peut remplacer <i>la</i> dans <i>la porte</i> ?', 'cette', '<i>cette porte</i> : on remplace un déterminant par un autre.', ['petite', 'ouvrir']],
+        ['<i>Anne</i>, c’est le nom d’une seule personne. C’est…', 'un nom propre', 'Le nom propre commence par une majuscule.', ['un nom commun', 'un déterminant']]
+      ]
+    },
+    defi: [choix('Les pièges', PIEGES, 'determinant', [
+      ['<i>Elle prit la clef et <b>la</b> regarda.</i> Le mot en gras est…', 'un pronom', 'Il est devant un verbe et remplace <i>la clef</i> : c’est un pronom, pas un déterminant.', ['un déterminant', 'un nom']],
+      ['Dans quel groupe <i>leur</i> est-il un déterminant ?', 'leur maison', 'Devant le nom <i>maison</i>, <i>leur</i> est un déterminant possessif. Devant un verbe, c’est un pronom.', ['il leur parle', 'je leur écris']],
+      ['<i>Au bout du couloir</i> : combien y a-t-il de déterminants ?', 'deux', '<i>au</i> = <i>à + le</i> et <i>du</i> = <i>de + le</i> : l’article est caché dans chaque mot. On dit que ce sont des articles contractés.', ['un', 'aucun']],
+      ['<i>Une de ses voisines avait deux filles.</i> (Perrault) Le mot <i>deux</i> est…', 'un déterminant', '<i>des filles, ses filles, deux filles</i> : <i>deux</i> se remplace par un déterminant. Il indique le nombre.', ['un nom', 'un adjectif']]
+    ])],
+    rappel: [
+      ['<i>Le chat dort.</i> Le nom est…', 'chat', 'Le chat est un animal : c’est un nom.', ['Le', 'dort'], 'nom-ou-verbe'],
+      ['<i>Les enfants jouent.</i> Le verbe est…', 'jouent', '<i>Les enfants ne jouent pas</i> : c’est le verbe.', ['Les', 'enfants'], 'verbe-repere'],
+      ['Au pluriel, <i>la maison</i> devient…', 'les maisons', 'Le déterminant et le nom changent ensemble.', ['la maisons', 'les maison'], 'gn-accord']
+    ],
+    rappelVers: VERS('Verbe conjugué et sujet'),
+    observer: {
+      obs: '<p>Compare ces deux débuts de conte.</p><ul><li>Un élève a recopié sans certains mots : <i>Il était une fois homme qui avait belles maisons à ville et à campagne.</i></li><li>Perrault a écrit : <i>Il était une fois <b>un</b> homme qui avait <b>de</b> belles maisons à <b>la</b> ville et à <b>la</b> campagne […]. Mais, par malheur, <b>cet</b> homme avait <b>la</b> barbe bleue.</i></li></ul>',
+      regle: '<ul><li>Le <b>nom commun</b> a presque toujours un <b>déterminant</b> devant lui.</li><li>Au début du conte, on ne connait pas l’homme : <i>un homme</i>. Ensuite, on le connait : <i>cet homme</i>.</li><li>Tous les déterminants prennent la même place : on peut les <b>remplacer</b> l’un par l’autre.</li></ul>',
+      hyp: { q: 'Qu’as-tu remarqué ?', o: ['Il manque un petit mot devant les noms ; ce mot change quand on connait déjà le personnage.', 'Il manque les verbes dans la phrase de l’élève.', 'Les deux phrases sont aussi correctes l’une que l’autre.'], r: 0 }
+    },
+    manip: [
+      trier('determinant', ['article', 'possessif', 'démonstratif'], [['**un** cabinet', 0], ['**ma** clef', 1], ['**cette** porte', 2], ['**les** carrosses', 0], ['**son** mari', 1], ['**ces** richesses', 2], ['**l’**escalier', 0], ['**leurs** amies', 1], ['**cet** homme', 2]],
+        ['Ce que dit le déterminant : il présente, il dit à qui est la chose, ou il montre.', 'Le genre du nom qui suit.', 'La longueur du nom.'],
+        'L’article présente le nom ; le <em class="fx">possessif</em> dit à qui il est (<i>ma, son, leurs</i>) ; le <em class="fx">démonstratif</em> montre (<i>ce, cet, cette, ces</i>).'),
+      ecrire('Remplacer le déterminant', 'Remplace le déterminant en gras par celui qu’on te demande.', 'determinant', [
+        ['<b>un</b> homme → article défini : ___ homme', 'l’|l\'', 'Devant une voyelle ou un <i>h</i> muet, <i>le</i> devient <i>l’</i>.'],
+        ['<b>la</b> porte → démonstratif : ___ porte', 'cette', '<i>porte</i> est féminin singulier : <i>cette</i>.'],
+        ['<b>un</b> escalier → démonstratif : ___ escalier', 'cet', 'Masculin devant une voyelle : <i>cet</i>.'],
+        ['<b>les</b> frères de la dame → possessif : ___ frères', 'ses', 'Les frères de la dame, ce sont <i>ses</i> frères.']
+      ])
+    ],
+    retenir: '<p class="ex-ligne centre"><b>un</b> homme · <b>l’</b>homme · <b>cet</b> homme · <b>son</b> mari</p><ul><li>Le <b class="notion">nom commun</b> désigne une personne, un animal, une chose, une idée : <i>une clef, la peur</i>. Le <b class="notion">nom propre</b> désigne un seul être ou un seul lieu ; il prend une majuscule : <i>Anne, Paris</i>.</li><li>Les <b>articles définis</b> (<i>le, la, l’, les</i>) : on sait de qui ou de quoi on parle. Les <b>articles indéfinis</b> (<i>un, une, des</i>) : on ne le connait pas encore.</li><li>Les <b>déterminants possessifs</b> (<i>mon, ta, ses, notre, leurs</i>…) disent à qui est la chose. Les <b>démonstratifs</b> (<i>ce, cet, cette, ces</i>) montrent.</li><li><em class="fx">Pour reconnaitre un déterminant, je le remplace par un autre</em> : <i>la clef → ma clef, cette clef</i>.</li></ul>',
+    exos: [
+      choix('Quel déterminant ?', 'Dis à quelle classe appartient le déterminant en gras.', 'determinant', [
+        ['<i>« Voilà <b>les</b> clefs des deux grands garde-meubles. »</i>', 'article défini', 'La dame connait ces meubles : on précise desquels on parle.'],
+        ['<i><b>Ses</b> meilleures amies n’attendirent pas.</i>', 'déterminant possessif', 'Ce sont les amies de la dame.'],
+        ['<i>Pour <b>ce</b> petit cabinet, je vous défends d’y entrer.</i>', 'déterminant démonstratif', 'Barbe-Bleue montre la pièce interdite.'],
+        ['<i>Elle descendit par <b>un</b> petit escalier dérobé.</i>', 'article indéfini', 'On parle de cet escalier pour la première fois.'],
+        ['<i>Je leur fais signe de se hâter ; ce sont <b>mes</b> frères.</i>', 'déterminant possessif', 'Les frères de celle qui parle.']
+      ], ['article défini', 'article indéfini', 'déterminant possessif', 'déterminant démonstratif']),
+      etiqueter('Étiqueter le groupe nominal', 'Pose la bonne étiquette sous chaque mot.', 'determinant', ['déterminant', 'nom', 'adjectif'], [
+        [['cette', 'petite', 'clef'], ['déterminant', 'adjectif', 'nom'], '<i>cette</i> se remplace par <i>une</i> ; <i>petite</i> se supprime.'],
+        [['une', 'grosse', 'poussière'], ['déterminant', 'adjectif', 'nom'], '<i>poussière</i> est le nom : c’est la chose dont on parle.'],
+        [['ses', 'frères', 'courageux'], ['déterminant', 'nom', 'adjectif'], 'L’adjectif peut suivre le nom.']
+      ]),
+      choix('Un ou le ?', 'Choisis le déterminant qui convient au sens.', 'determinant', [
+        ['<i>Il était une fois ___ roi. Un jour, ce roi partit.</i>', 'un', 'On présente le roi : article indéfini.', ['le', 'ce']],
+        ['<i>J’ai vu un chien. ___ chien boitait.</i>', 'Ce', 'On en a déjà parlé : <i>ce chien</i>. On pourrait aussi dire <i>le chien</i>.', ['Un', 'Des']],
+        ['<i>Range ___ affaires, elles sont à toi !</i>', 'tes', 'Les affaires sont à la personne à qui l’on parle.', ['ses', 'ces']],
+        ['<i>Regarde ___ oiseau, là-bas, sur la branche !</i>', 'cet', 'On montre ; <i>oiseau</i> est masculin et commence par une voyelle.', ['ce', 'cette']]
+      ])
+    ],
+    reflexe: { consigne: 'Quel déterminant ?', options: ['article', 'possessif', 'démonstratif'], err: 'determinant', cible: 40,
+      items: [['ma clef', 'possessif'], ['une porte', 'article'], ['cet homme', 'démonstratif'], ['leurs amies', 'possessif'], ['les frères', 'article'], ['cette tour', 'démonstratif'], ['l’escalier', 'article'], ['notre maison', 'possessif'], ['ces moutons', 'démonstratif'], ['des cavaliers', 'article'], ['ton épée', 'possessif'], ['ce château', 'démonstratif']] },
+    loin: { lots: ['natures-de-mots-6e', 'natures-de-mots'] }
+  }, sortie: [
+    ['G01', 'Quel groupe contient un nom propre ?', 'le château de Versailles', '<i>Versailles</i> désigne une seule ville : majuscule.', ['le château du roi', 'un très beau château'], 'nom-ou-verbe'],
+    ['G01', 'Dans <i>Sa grande peur disparut.</i>, quel est le nom ?', 'peur', 'La peur est un sentiment : un nom peut désigner une idée.', ['grande', 'disparut'], 'nom-ou-verbe'],
+    ['G02', 'Dans quel groupe le déterminant est-il démonstratif ?', 'cet arbre', '<i>cet</i> sert à montrer.', ['son arbre', 'un arbre']],
+    ['G02', 'Dans <i>Ils rangent leurs livres.</i>, <i>leurs</i> est…', 'un déterminant possessif', 'Les livres sont à eux.', ['un pronom personnel', 'un article défini']]
+  ] },
+
+  /* ------------------------------------------------------------ Reconnaitre l'adverbe */
+  { dom: 'P', s: {
+    id: '6-P6', titre: 'Reconnaitre l’adverbe', sub: 'Reconnaitre un mot invariable qui précise la phrase ou un mot ; trouver ce qu’il indique : le temps, le lieu, la manière, l’intensité, la négation.', notions: ['P22'],
+    bases: {
+      cours: '<div class="cle-box"><p class="cle">Un <span class="etiq c1">adverbe</span> est un mot qui <b>ne change jamais</b>. Il ajoute une précision : <i>vite, ici, demain, très</i>…</p><div class="ex-resolu"><p><b>Exemple.</b> <i>L’enfant marche lentement.</i></p><ol><li>Je mets au pluriel : <i>Les enfants marchent lentement.</i></li><li>Le mot <i>lentement</i> n’a pas changé : il est <em class="fx">invariable</em>.</li><li>Il dit comment l’enfant marche : c’est un adverbe de manière.</li></ol></div></div>',
+      items: [
+        ['<i>Elle court vite.</i> Au pluriel : <i>Elles courent ___.</i>', 'vite', 'L’adverbe ne change jamais.', ['vites', 'vitent']],
+        ['Dans <i>Il viendra demain.</i>, quel mot dit quand ?', 'demain', '<i>demain</i> est un adverbe de temps.', ['Il', 'viendra']],
+        ['Dans <i>Viens ici !</i>, <i>ici</i> dit…', 'où', '<i>ici</i> est un adverbe de lieu.', ['quand', 'comment']],
+        ['Quel mot est toujours invariable ?', 'toujours', 'On ne peut pas le mettre au pluriel ni au féminin.', ['joli', 'jardin']]
+      ]
+    },
+    defi: [choix('Les pièges', PIEGES, 'adverbe', [
+      ['<i>Il était <b>fort</b> petit.</i> (Perrault) Ici, <i>fort</i> veut dire…', 'très', '<i>fort</i> précise l’adjectif <i>petit</i> : c’est un adverbe d’intensité. Il reste invariable : <i>elles étaient fort petites</i>.', ['musclé', 'gros']],
+      ['Dans quelle phrase <i>dur</i> est-il un adverbe ?', 'Elles travaillent dur.', 'Au féminin pluriel, il ne change pas : c’est un adverbe. Un adjectif s’accorderait.', ['Le pain est dur.', 'C’est un métier dur.']],
+      ['Un élève a écrit : <i>Ils sont partis ensembles.</i> Où est l’erreur ?', 'ensembles', '<i>ensemble</i> est ici un adverbe : il est invariable, jamais de <i>-s</i>.', ['sont', 'partis']],
+      ['Quel mot en <i>-ment</i> n’est pas un adverbe ?', 'un vêtement', 'Il a un déterminant : c’est un nom.', ['doucement', 'rarement']]
+    ])],
+    rappel: [
+      ['<i>Une robe bleue</i> : <i>bleue</i> est…', 'un adjectif', 'Il s’accorde avec le nom <i>robe</i>.', ['un verbe', 'un nom'], 'expansion'],
+      ['Quel groupe est un CC de temps dans <i>Le soir, il lit au lit.</i> ?', 'Le soir', 'Il dit quand ; on peut le déplacer et le supprimer.', ['au lit', 'il lit'], 'cc-type'],
+      ['Dans <i>Il ne dort pas.</i>, la négation est faite de…', 'deux mots', '<i>ne</i> et <i>pas</i> entourent le verbe.', ['un mot', 'trois mots'], 'negation']
+    ],
+    rappelVers: VERS('CC de temps, de lieu, de cause'),
+    observer: {
+      obs: '<p>Lis ces phrases du « Petit Poucet », puis relis-les sans les mots en gras.</p><ul><li><i>Il était <b>fort</b> petit […]. S’il parlait <b>peu</b>, il écoutait <b>beaucoup</b>.</i></li><li><i>Je suis résolu de les mener perdre <b>demain</b> au bois.</i></li><li><i>Aucun d’eux <b>ne</b> pouvait <b>encore</b> gagner sa vie.</i></li></ul>',
+      regle: '<ul><li>Les mots en gras sont des <b>adverbes</b>. Ils ne s’accordent avec rien : ils sont <b>invariables</b>.</li><li>Ils précisent un verbe (<i>écoutait beaucoup</i>), un adjectif (<i>fort petit</i>) ou toute la phrase.</li><li>Souvent, on peut les supprimer : la phrase reste correcte, mais elle dit <b>moins de choses</b>.</li></ul>',
+      hyp: { q: 'Qu’as-tu remarqué ?', o: ['Sans les mots en gras, on perd une précision : quand, combien, comment.', 'Les mots en gras sont les verbes de la phrase.', 'Les mots en gras s’accordent avec le nom.'], r: 0 }
+    },
+    manip: [
+      trier('adverbe', ['temps', 'lieu', 'manière'], [['Il arrive **demain**.', 0], ['Pose ton sac **ici**.', 1], ['Elle parle **doucement**.', 2], ['**Hier**, il neigeait.', 0], ['Va jouer **dehors**.', 1], ['Tu écris **bien**.', 2], ['Je pars **bientôt**.', 0], ['On te cherche **partout**.', 1], ['Il conduit **prudemment**.', 2]],
+        ['La question à laquelle l’adverbe répond : quand ? où ? comment ?', 'La place de l’adverbe dans la phrase.', 'Le nombre de lettres de l’adverbe.'],
+        'L’adverbe de <em class="fx">temps</em> dit quand, l’adverbe de <em class="fx">lieu</em> dit où, l’adverbe de <em class="fx">manière</em> dit comment.'),
+      choix('Changer le nombre pour vérifier', 'Mets la phrase au pluriel dans ta tête. Quel mot ne change pas ?', 'adverbe', [
+        ['<i>Le bucheron marche lentement.</i>', 'lentement', '<i>Les bucherons marchent lentement.</i> Seul l’adverbe ne change pas.', ['bucheron', 'marche']],
+        ['<i>La forêt est très sombre.</i>', 'très', '<i>Les forêts sont très sombres.</i>', ['forêt', 'sombre']],
+        ['<i>Mon frère dort encore.</i>', 'encore', '<i>Mes frères dorment encore.</i>', ['Mon', 'dort']],
+        ['<i>L’ogre arrive déjà.</i>', 'déjà', '<i>Les ogres arrivent déjà.</i>', ['ogre', 'arrive']]
+      ])
+    ],
+    retenir: '<p class="ex-ligne centre">Il parlait <b>peu</b>, il écoutait <b>beaucoup</b>.</p><ul><li>L’<b class="notion">adverbe</b> est un mot <em class="fx">invariable</em> : il ne prend jamais la marque du pluriel ni du féminin.</li><li>Il précise un verbe, un adjectif, un autre adverbe ou toute la phrase.</li><li>Il indique le <b>temps</b> (<i>hier, bientôt</i>), le <b>lieu</b> (<i>ici, dehors</i>), la <b>manière</b> (<i>bien, vite, doucement</i>), l’<b>intensité</b> (<i>très, trop, beaucoup</i>) ou la <b>négation</b> (<i>ne… pas, ne… jamais</i>).</li><li>Pour le reconnaitre, je change le nombre de la phrase : <em class="fx">l’adverbe est le mot qui ne bouge pas</em>. Souvent, je peux aussi le supprimer ou le remplacer par un autre adverbe.</li></ul>',
+    exos: [
+      choix('Trouver l’adverbe', 'Quel mot est un adverbe ?', 'adverbe', [
+        ['<i>Il était un peu pâlot, très propre, avec l’air timide.</i> (Maupassant)', 'très', '<i>très</i> précise l’adjectif <i>propre</i> et ne change jamais.', ['propre', 'air', 'timide']],
+        ['<i>Descends vite, ou je monterai là-haut.</i> (Perrault) Relève l’adverbe de manière.', 'vite', '<i>vite</i> dit comment descendre ; <i>là-haut</i> est un adverbe de lieu.', ['là-haut', 'Descends', 'monterai']],
+        ['<i>La petite sœur chante souvent sous la douche.</i>', 'souvent', '<i>Les petites sœurs chantent souvent</i> : <i>souvent</i> ne change pas.', ['petite', 'chante', 'douche']],
+        ['<i>Ce gros chien aboie trop.</i>', 'trop', '<i>trop</i> précise le verbe <i>aboie</i>.', ['gros', 'chien', 'aboie']],
+        ['<i>Demain, nous visiterons un beau musée.</i>', 'Demain', '<i>Demain</i> dit quand ; il est invariable.', ['nous', 'beau', 'musée']]
+      ]),
+      choix('Que dit l’adverbe ?', 'Dis ce qu’indique l’adverbe en gras.', 'adverbe', [
+        ['<i>Mes frères viendront <b>aujourd’hui</b>.</i>', 'le temps', 'Il répond à la question <i>quand ?</i>'],
+        ['<i>Je l’ai laissée <b>là-haut</b>, sur ma table.</i>', 'le lieu', 'Il répond à la question <i>où ?</i>'],
+        ['<i>Il referma <b>doucement</b> la porte.</i>', 'la manière', 'Il répond à la question <i>comment ?</i>'],
+        ['<i>La tentation était <b>si</b> forte !</i>', 'l’intensité', '<i>si</i> veut dire <i>tellement</i> : il renforce <i>forte</i>.'],
+        ['<i>Elle <b>n’</b>entendait <b>pas</b> ses frères.</i>', 'la négation', '<i>ne… pas</i> : adverbes de négation.']
+      ], ['le temps', 'le lieu', 'la manière', 'l’intensité', 'la négation']),
+      ecrire('Remplacer par un adverbe', 'Écris l’adverbe en <i>-ment</i> qui remplace le groupe en gras.', 'adverbe', [
+        ['<i>Il parle <b>avec calme</b>.</i> → <i>Il parle ___.</i>', 'calmement', '<i>calme</i> + <i>-ment</i>.'],
+        ['<i>Elle sort <b>avec rapidité</b>.</i> → <i>Elle sort ___.</i>', 'rapidement', '<i>rapide</i> + <i>-ment</i>.'],
+        ['<i>Le chat avance <b>avec lenteur</b>.</i> → <i>Le chat avance ___.</i>', 'lentement', '<i>lente</i> + <i>-ment</i>.']
+      ])
+    ],
+    reflexe: { consigne: 'Adverbe ou non ?', options: ['adverbe', 'autre mot'], err: 'adverbe', cible: 40,
+      items: [['toujours', 'adverbe'], ['jolie', 'autre mot'], ['vite', 'adverbe'], ['très', 'adverbe'], ['bâtiment', 'autre mot'], ['demain', 'adverbe'], ['courir', 'autre mot'], ['dehors', 'adverbe'], ['forêt', 'autre mot'], ['doucement', 'adverbe'], ['pauvre', 'autre mot'], ['jamais', 'adverbe']] },
+    loin: { lots: ['natures-de-mots-6e', 'natures-de-mots'] }
+  }, sortie: [
+    ['P22', 'Quel mot est un adverbe dans <i>Les petits oiseaux chantent déjà.</i> ?', 'déjà', 'Au singulier : <i>Le petit oiseau chante déjà.</i> <i>déjà</i> n’a pas changé.', ['petits', 'chantent']],
+    ['P22', 'Dans <i>Elle travaille ailleurs.</i>, l’adverbe indique…', 'le lieu', '<i>ailleurs</i> répond à la question <i>où ?</i>', ['le temps', 'la manière']],
+    ['P22', 'Quelle phrase est bien écrite ?', 'Elles parlent trop fort.', '<i>fort</i> est ici un adverbe : invariable.', ['Elles parlent trop fortes.', 'Elles parlent trops fort.']]
+  ] },
+
+  /* ------------------------------------------------------------ Types et formes */
+  { dom: 'P', s: {
+    id: '6-P7', titre: 'Les types et les formes de phrases', sub: 'Dire, demander, ordonner : déclarative, interrogative, impérative ; mettre une phrase à la forme négative avec deux mots, même au passé composé ; exprimer un sentiment avec la forme exclamative.', notions: ['P03', 'P04'],
+    bases: {
+      cours: '<div class="cle-box"><p class="cle">Quand je parle, je peux <span class="etiq c1">dire</span> quelque chose, <span class="etiq c2">demander</span> quelque chose ou <span class="etiq c3">donner un ordre</span>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Ma sœur Anne, vois-tu mes frères ?</i></p><ol><li>Je me demande : que veut celui qui parle ? Il attend une <b>réponse</b>.</li><li>Je regarde le point : <b>?</b></li><li><em class="fx">C’est une question</em> : la phrase est interrogative.</li></ol></div></div>',
+      items: [
+        ['<i>Ouvre la porte.</i> Celui qui parle…', 'donne un ordre', 'Il veut que l’autre fasse quelque chose : phrase impérative.', ['pose une question', 'raconte quelque chose']],
+        ['<i>Où est la clef ?</i> Celui qui parle…', 'pose une question', 'Il attend une réponse : phrase interrogative.', ['donne un ordre', 'raconte quelque chose']],
+        ['<i>La clef est sur la table.</i> Celui qui parle…', 'donne une information', 'Phrase déclarative.', ['pose une question', 'donne un ordre']],
+        ['Le contraire de <i>Je vois mes frères.</i>, c’est…', 'Je ne vois pas mes frères.', '<i>ne</i> et <i>pas</i> entourent le verbe.', ['Je vois tes frères.', 'Je vois ne pas mes frères.'], 'negation']
+      ]
+    },
+    defi: [choix('Les pièges', PIEGES, 'types-phrase', [
+      ['<i>Vous n’entrerez pas dans ce cabinet !</i> Barbe-Bleue donne un ordre, mais le verbe est…', 'au futur', 'On peut ordonner sans l’impératif : au futur (<i>vous n’entrerez pas</i>) ou à l’infinitif (<i>Ne pas entrer</i>).', ['à l’impératif', 'à l’imparfait']],
+      ['<i>Que la tour est haute !</i> Cette phrase est…', 'déclarative, à la forme exclamative', 'Elle ne pose pas de question : <i>Que… !</i> exprime un sentiment.', ['interrogative', 'impérative']],
+      ['Un élève a écrit : <i>Il a pas fini.</i> À l’écrit, il manque…', 'n’', 'La négation a deux mots : <i>Il <b>n’</b>a <b>pas</b> fini.</i>', ['pas', 'un point d’interrogation'], 'negation'],
+      ['Une phrase peut-elle être à la fois interrogative et négative ?', 'oui : Ne vois-tu rien venir ?', 'Une phrase a <b>un seul type</b>, mais elle peut avoir une ou plusieurs <b>formes</b>.', ['non, c’est impossible', 'oui : Vois-tu mes frères ?']]
+    ])],
+    rappel: [
+      ['Une phrase se termine toujours par…', 'une ponctuation forte', 'Un point, un point d’interrogation, un point d’exclamation ou des points de suspension.', ['une virgule', 'un verbe'], 'ponct-phrase'],
+      ['<i>Mange ta soupe.</i> Le verbe est…', 'à l’impératif', 'Il n’y a pas de sujet écrit : c’est un ordre.', ['au futur', 'à l’imparfait'], 'imperatif-forme'],
+      ['Quel est le verbe conjugué dans <i>Elle a fermé la porte.</i> ?', 'a fermé', 'Au passé composé, le verbe a deux mots.', ['a', 'porte'], 'verbe-repere']
+    ],
+    rappelVers: VERS('Impératif et conditionnel présents'),
+    observer: {
+      obs: '<p>La femme de Barbe-Bleue attend ses frères. Lis ces répliques à voix haute.</p><ul><li><i>Anne, ma sœur Anne, ne vois-tu rien venir ?</i></li><li><i>Je vois une grosse poussière qui vient de ce côté-ci.</i></li><li><i>Descends donc vite !</i></li><li><i>Je ne vois rien que le soleil qui poudroie.</i></li></ul>',
+      regle: '<ul><li>On parle pour <b>demander</b> (?), pour <b>donner une information</b> (.) ou pour <b>donner un ordre</b> (. ou !) : ce sont les trois <b>types</b> de phrases.</li><li>Une phrase peut aussi être <b>négative</b> (<i>je ne vois rien</i>) ou <b>exclamative</b> (elle montre un sentiment) : ce sont des <b>formes</b>.</li></ul>',
+      hyp: { q: 'Qu’as-tu remarqué ?', o: ['Selon ce qu’on veut (savoir, dire, ordonner), la phrase et sa ponctuation changent.', 'Toutes les répliques servent à poser une question.', 'Le point d’exclamation veut toujours dire qu’on pose une question.'], r: 0 }
+    },
+    manip: [
+      trier('types-phrase', ['déclarative', 'interrogative', 'impérative'], [['Les frères arrivent demain.', 0], ['As-tu perdu la clef ?', 1], ['Montez à la tour.', 2], ['Sa barbe est bleue.', 0], ['Pourquoi pleures-tu ?', 1], ['N’ouvre pas cette porte.', 2], ['Je n’ai pas peur.', 0], ['Est-ce que tu viens ?', 1], ['Faites-leur signe.', 2]],
+        ['Ce que veut celui qui parle : informer, demander, ordonner.', 'La longueur de la phrase.', 'Le temps du verbe.'],
+        'Le <em class="fx">type</em> dépend de l’intention : informer (déclarative), demander (interrogative), ordonner ou conseiller (impérative).'),
+      recrire('Transformer la phrase', 'Écris la phrase demandée.', 'negation', [
+        ['<i>Elle ouvre la porte.</i> (forme négative)', 'Elle n’ouvre pas la porte.', 'Devant une voyelle, <i>ne</i> devient <i>n’</i>.'],
+        ['<i>Elle a ouvert la porte.</i> (forme négative)', 'Elle n’a pas ouvert la porte.', 'Au passé composé, <i>n’… pas</i> entoure l’<b>auxiliaire</b> <i>a</i>.'],
+        ['<i>Tu montes à la tour.</i> (phrase impérative)', 'Monte à la tour.|Monte à la tour !', 'À l’impératif, pas de sujet et pas de <i>-s</i> à <i>monte</i>.'],
+        ['<i>Tu vois mes frères.</i> (question avec le sujet après le verbe)', 'Vois-tu mes frères ?', 'On met le sujet après le verbe, avec un trait d’union.']
+      ])
+    ],
+    retenir: '<p class="ex-ligne centre">Je vois. · Vois-tu ? · Regarde ! · Je <b>ne</b> vois <b>pas</b>.</p><ul><li>Une phrase a <b>un seul type</b> : <b class="notion">déclarative</b> (elle informe), <b class="notion">interrogative</b> (elle demande) ou <b class="notion">impérative</b> (elle donne un ordre, un conseil).</li><li>Elle peut aussi être à la <b>forme négative</b>, à la <b>forme exclamative</b>, ou aux deux.</li><li><em class="fx">La négation a deux mots qui entourent le verbe</em> : <i>elle n’ouvre pas</i>. Au passé composé, ils entourent l’auxiliaire : <i>elle n’a pas ouvert</i>.</li><li>La <b>forme exclamative</b> montre un sentiment (joie, peur, surprise) : <i>Que cette clef est belle !</i></li></ul>',
+    exos: [
+      choix('Quel type de phrase ?', 'Demande-toi ce que veut celui qui parle.', 'types-phrase', [
+        ['<i>Pourquoi y a-t-il du sang sur cette clef ?</i>', 'interrogative', 'Barbe-Bleue attend une réponse.'],
+        ['<i>Ouvrez tout, allez partout.</i>', 'impérative', 'Il donne une permission, comme un ordre : verbes à l’impératif.'],
+        ['<i>Je vous donne un demi-quart d’heure.</i>', 'déclarative', 'Il donne une information.'],
+        ['<i>Je n’en sais rien.</i>', 'déclarative', 'La phrase informe ; elle est à la forme négative.'],
+        ['<i>Donnez-moi un peu de temps.</i>', 'impérative', 'Une demande avec un verbe à l’impératif.']
+      ], ['déclarative', 'interrogative', 'impérative']),
+      choix('Placer la négation', 'Choisis la phrase négative bien écrite.', 'negation', [
+        ['<i>Les amies ont attendu.</i>', 'Les amies n’ont pas attendu.', '<i>n’… pas</i> entoure l’auxiliaire <i>ont</i>.', ['Les amies ont pas attendu.', 'Les amies n’ont attendu pas.']],
+        ['<i>Il est parti.</i>', 'Il n’est pas parti.', '<i>n’… pas</i> entoure l’auxiliaire <i>est</i>.', ['Il est pas parti.', 'Il n’est parti pas.']],
+        ['<i>Nous avons encore du temps.</i>', 'Nous n’avons plus de temps.', 'Le contraire de <i>encore</i> est <i>ne… plus</i>.', ['Nous avons plus de temps.', 'Nous n’avons encore de temps.']],
+        ['<i>On ouvre toujours cette porte.</i>', 'On n’ouvre jamais cette porte.', 'Le contraire de <i>toujours</i> est <i>ne… jamais</i> ; après <i>on</i>, on entend le <i>n</i>, mais il faut l’écrire.', ['On ouvre jamais cette porte.', 'On n’ouvre toujours cette porte.']]
+      ]),
+      recrire('Montrer un sentiment', 'Transforme en phrase exclamative avec le mot entre parenthèses.', 'types-phrase', [
+        ['<i>Cette clef est petite.</i> (Que)', 'Que cette clef est petite !', '<i>Que</i> en tête, <i>!</i> à la fin.'],
+        ['<i>C’est un beau château.</i> (Quel)', 'Quel beau château !', '<i>Quel</i> s’accorde avec <i>château</i> : masculin singulier.'],
+        ['<i>Tu es courageuse.</i> (Comme)', 'Comme tu es courageuse !', '<i>Comme</i> en tête, <i>!</i> à la fin.']
+      ])
+    ],
+    reflexe: { consigne: 'Quel type de phrase ?', options: ['déclarative', 'interrogative', 'impérative'], err: 'types-phrase', cible: 45,
+      items: [['Où vas-tu ?', 'interrogative'], ['Ferme la porte.', 'impérative'], ['Il fait nuit.', 'déclarative'], ['Est-ce que tu dors ?', 'interrogative'], ['Ne cours pas.', 'impérative'], ['Je n’ai pas faim.', 'déclarative'], ['Prends ton sac.', 'impérative'], ['Qui a crié ?', 'interrogative'], ['La clef est tombée.', 'déclarative'], ['Venez vite !', 'impérative'], ['As-tu fini ?', 'interrogative'], ['Mes frères arrivent.', 'déclarative']] },
+    loin: { lots: ['la-phrase-6e'] }
+  }, sortie: [
+    ['P03', '<i>Ne touchez pas à cette clef.</i> Cette phrase est…', 'impérative', 'C’est une interdiction, à l’impératif. Elle est aussi à la forme négative.', ['déclarative', 'interrogative']],
+    ['P03', 'Quelle phrase est interrogative ?', 'Quand reviendras-tu ?', 'Elle attend une réponse.', ['Je ne sais pas quand il reviendra.', 'Reviens quand tu veux.']],
+    ['P04', 'Mets à la forme négative : <i>Il a répondu.</i>', 'Il n’a pas répondu.', '<i>n’… pas</i> entoure l’auxiliaire.', ['Il a pas répondu.', 'Il n’a répondu pas.'], 'negation'],
+    ['P04', 'Quelle phrase est à la forme exclamative ?', 'Comme il fait froid !', 'Elle exprime un sentiment, avec <i>Comme</i> et <i>!</i>', ['Fait-il froid ?', 'Il fait froid.']]
+  ] },
+
+  /* ------------------------------------------------------------ Le présent */
+  { dom: 'V', s: {
+    id: '6-V4', titre: 'Conjuguer au présent de l’indicatif', sub: 'Trouver la bonne terminaison avec chaque sujet ; conjuguer les verbes en <i>-er</i>, en <i>-ir</i> et les verbes irréguliers ; écrire les radicaux qui changent : <i>nous mangeons, j’appelle</i>.', notions: ['V02'],
+    bases: {
+      cours: '<div class="cle-box"><p class="cle">Au présent, le début du verbe s’appelle le <span class="etiq c1">radical</span>. La fin change avec la personne : c’est la <span class="etiq c2">terminaison</span>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>La souris trott… sur les carreaux.</i></p><ol><li>Je cherche l’infinitif : <i>trotter</i>, un verbe en <i>-er</i>.</li><li>Je cherche le sujet : <i>la souris</i> = <i>elle</i>.</li><li>Avec <i>elle</i>, un verbe en <i>-er</i> se termine par <em class="fx">-e</em> : <i>elle trotte</i>.</li></ol></div></div>',
+      items: [
+        ['<i>Tu ___ dans la cour.</i> (jouer)', 'joues', 'Avec <i>tu</i>, il y a toujours un <i>-s</i> (sauf <i>tu peux, tu veux</i> : <i>-x</i>).', ['joue', 'jouent']],
+        ['<i>Les souris ___.</i> (trotter)', 'trottent', '<i>Les souris</i> = <i>elles</i> : <i>-ent</i>.', ['trotte', 'trottes']],
+        ['<i>Nous ___ un bruit.</i> (écouter)', 'écoutons', 'Avec <i>nous</i> : <i>-ons</i>.', ['écoutez', 'écoutent']],
+        ['<i>Je ___ mon devoir.</i> (finir)', 'finis', 'Les verbes comme <i>finir</i> prennent <i>-s</i> avec <i>je</i>.', ['fini', 'finit']]
+      ]
+    },
+    defi: [choix('Les pièges', PIEGES, 'present-forme', [
+      ['<i>Je ___ que la souris a peur.</i>', 'vois', '<i>voir</i> n’est pas un verbe en <i>-er</i> : <i>je vois</i>, avec <i>-s</i>.', ['voit', 'voie']],
+      ['<i>Vous ___ toujours la vérité.</i>', 'dites', '<i>vous dites, vous faites, vous êtes</i> : trois verbes sans <i>-ez</i>.', ['disez', 'ditez']],
+      ['<i>Mon père ___ la lampe.</i> (éteindre)', 'éteint', 'Les verbes en <i>-eindre</i> perdent le <i>d</i> : <i>il éteint</i>.', ['éteind', 'éteins']],
+      ['Un élève a écrit : <i>Nous mangons du fromage.</i> Il faut écrire…', 'mangeons', 'On garde un <i>e</i> pour entendre [ʒ] : <i>nous mangeons</i>.', ['mangeont', 'mengons']]
+    ])],
+    rappel: [
+      ['Le sujet de <i>trotte</i> dans <i>La souris trotte.</i> est…', 'La souris', '<i>C’est la souris qui trotte.</i>', ['trotte', 'La'], 'sujet-repere'],
+      ['<i>je, tu, il, nous, vous, ils</i> sont…', 'des pronoms personnels', 'Ils indiquent la personne du verbe.', ['des noms', 'des déterminants'], 'temps-forme'],
+      ['L’infinitif de <i>nous faisons</i> est…', 'faire', '<i>il faut faire</i>.', ['faiser', 'fait'], 'verbe-repere']
+    ],
+    rappelVers: VERS('Verbe conjugué et sujet'),
+    observer: {
+      obs: '<p>Observe les verbes dans ce texte de Jules Renard.</p><p><i>Elle <b>saute</b> par terre et <b>trotte</b> sur les carreaux de la cuisine. Elle <b>passe</b> près de la cheminée […]. Puis je ne la <b>vois</b> plus. Elle <b>est</b> sous ma table.</i></p><p>Puis compare : <i>elles sautent, elles trottent, elles passent</i> · <i>je saute, je vois, je finis</i>.</p>',
+      regle: '<ul><li>La fin du verbe change avec la <b>personne</b> : <i>elle saute, elles sautent</i>.</li><li>Avec <i>je</i>, il y a deux grandes familles : <b>-e</b> pour les verbes en <i>-er</i> (<i>je saute</i>), <b>-s</b> pour presque tous les autres (<i>je vois, je finis</i>).</li></ul>',
+      hyp: { q: 'Qu’as-tu remarqué ?', o: ['Avec « je », les verbes en -er finissent par -e, les autres presque toujours par -s.', 'Avec « je », tous les verbes finissent par -e.', 'La fin du verbe ne change jamais.'], r: 0 }
+    },
+    manip: [
+      trier('present-forme', ['verbes en -er', 'verbes comme finir', 'autres verbes'], [['nous **trottons**', 0], ['nous **grandissons**', 1], ['nous **prenons**', 2], ['ils **jouent**', 0], ['ils **choisissent**', 1], ['ils **viennent**', 2], ['vous **chantez**', 0], ['vous **réussissez**', 1], ['vous **faites**', 2]],
+        ['L’infinitif du verbe, et le -ss- qu’on entend avec nous, vous, ils.', 'La personne du verbe.', 'Le sens du verbe.'],
+        'Les verbes comme <i>finir</i> ont <em class="fx">-ss-</em> au pluriel : <i>nous choisissons</i>. Les autres verbes ont souvent un radical qui change : <i>je viens, nous venons, ils viennent</i>.'),
+      ecrire('Changer de personne', 'Écris le verbe avec le nouveau sujet.', 'present-forme', [
+        ['<i>elle trotte</i> → <i>elles ___</i>', 'trottent', '<i>-ent</i> ne s’entend pas, mais s’écrit.'],
+        ['<i>je vois</i> → <i>nous ___</i>', 'voyons', 'Devant une voyelle prononcée, <i>i</i> devient <i>y</i>.'],
+        ['<i>je prends</i> → <i>ils ___</i>', 'prennent', 'Au pluriel, plus de <i>d</i>, et deux <i>n</i> avec <i>ils</i>.'],
+        ['<i>nous finissons</i> → <i>tu ___</i>', 'finis', 'Au singulier, le <i>-ss-</i> disparait.']
+      ])
+    ],
+    retenir: '<div class="tw"><table><tr><th></th><th>verbes en <i>-er</i></th><th>verbes comme <i>finir</i></th><th>beaucoup d’autres</th></tr><tr><td>je</td><td>saut<b>e</b></td><td>fini<b>s</b></td><td>voi<b>s</b></td></tr><tr><td>tu</td><td>saut<b>es</b></td><td>fini<b>s</b></td><td>voi<b>s</b></td></tr><tr><td>il, elle, on</td><td>saut<b>e</b></td><td>fini<b>t</b></td><td>voi<b>t</b></td></tr><tr><td>nous</td><td>saut<b>ons</b></td><td>finiss<b>ons</b></td><td>voy<b>ons</b></td></tr><tr><td>vous</td><td>saut<b>ez</b></td><td>finiss<b>ez</b></td><td>voy<b>ez</b></td></tr><tr><td>ils, elles</td><td>saut<b>ent</b></td><td>finiss<b>ent</b></td><td>voi<b>ent</b></td></tr></table></div><ul><li><em class="fx">Je cherche l’infinitif, puis le sujet</em> : ils me donnent la terminaison.</li><li>À savoir par cœur : <i>être, avoir, aller, faire, dire, venir, prendre, pouvoir, vouloir</i>. <i>Je peux, tu veux</i> prennent <i>-x</i> ; <i>il prend</i> garde son <i>d</i>.</li><li>Radicaux à surveiller : <i>nous man<b>ge</b>ons, nous lan<b>ç</b>ons, j’appe<b>ll</b>e, j’ach<b>è</b>te, je netto<b>i</b>e</i>.</li></ul>',
+    exos: [
+      choix('La bonne terminaison', 'Choisis la forme qui convient.', 'present-forme', [
+        ['<i>Le chat ___ la souris.</i>', 'guette', '<i>guetter</i>, avec <i>il</i> : <i>-e</i>.', ['guettes', 'guettent']],
+        ['<i>Les nuages ___ dans l’eau.</i>', 'bougent', '<i>Les nuages</i> = <i>ils</i> : <i>-ent</i>.', ['bouge', 'bouges']],
+        ['<i>Tu ___ ton livre.</i>', 'prends', 'Avec <i>tu</i> : <i>-s</i>.', ['prend', 'prent']],
+        ['<i>On ___ un léger bruit.</i>', 'entend', '<i>on</i> = <i>il</i> : les verbes en <i>-dre</i> gardent le <i>d</i>, sans <i>-t</i>.', ['entends', 'entent']],
+        ['<i>Mes parents ___ d’accord.</i>', 'sont', 'Verbe <i>être</i>, avec <i>ils</i>.', ['son', 'ont']]
+      ]),
+      ecrire('Verbes irréguliers', 'Écris le verbe au présent.', 'present-forme', [
+        ['<i>Vous ___ un dessin.</i> (faire)', 'faites', '<i>vous faites</i>, jamais <i>vous faisez</i>.'],
+        ['<i>Ils ___ à l’école à pied.</i> (aller)', 'vont', '<i>je vais, tu vas, il va, nous allons, vous allez, ils vont</i>.'],
+        ['<i>Je ne ___ pas sortir.</i> (pouvoir)', 'peux', '<i>je peux, tu peux</i> : <i>-x</i>.'],
+        ['<i>Elles ___ avec nous.</i> (venir)', 'viennent', 'Deux <i>n</i> avec <i>ils, elles</i>.'],
+        ['<i>Nous ___ la vérité.</i> (dire)', 'disons', 'Mais <i>vous dites</i>.']
+      ]),
+      ecrire('Le radical change', 'Attention à la lettre qui change devant la terminaison.', 'present-forme', [
+        ['<i>Nous ___ la balle.</i> (lancer)', 'lançons', '<i>ç</i> devant <i>o</i> pour garder le son [s].'],
+        ['<i>Nous ___ dans le lac.</i> (nager)', 'nageons', '<i>ge</i> devant <i>o</i> pour garder le son [ʒ].'],
+        ['<i>Tu ___ ton chien.</i> (appeler)', 'appelles', 'On entend [ɛ] : deux <i>l</i>.'],
+        ['<i>Il ___ ses chaussures.</i> (nettoyer)', 'nettoie', '<i>y</i> devient <i>i</i> devant un <i>e</i> muet.']
+      ])
+    ],
+    reflexe: { consigne: 'Quelle terminaison ?', options: ['-e', '-s', '-t', '-ent'], err: 'present-forme', cible: 45,
+      items: [['je chant…', '-e'], ['tu fini…', '-s'], ['il voi…', '-t'], ['elles jou…', '-ent'], ['je sor…', '-s'], ['elle saut…', '-e'], ['ils prenn…', '-ent'], ['il par… (partir)', '-t'], ['tu di…', '-s'], ['le chat dor…', '-t'], ['je jou…', '-e'], ['les souris trott…', '-ent']] },
+    loin: { lots: ['conjugaisons', 'ecrire-verbes-6e5e'] }
+  }, sortie: [
+    ['V02', '<i>Vous ___ trop de bruit.</i>', 'faites', '<i>vous faites</i> : verbe irrégulier.', ['faisez', 'faite']],
+    ['V02', '<i>Mon frère ___ le bus.</i>', 'prend', 'Les verbes en <i>-dre</i> gardent le <i>d</i> avec <i>il</i>.', ['prends', 'prent']],
+    ['V02', '<i>Nous ___ le ménage.</i>', 'commençons', '<i>ç</i> devant <i>o</i>.', ['commencons', 'commencent']],
+    ['V02', 'Quelle forme est juste ?', 'je peux', '<i>je peux, tu peux, il peut</i>.', ['je peut', 'je peus']]
+  ] },
+
+  /* ------------------------------------------------------------ Imparfait et futur */
+  { dom: 'V', s: {
+    id: '6-V5', titre: 'L’imparfait et le futur simple', sub: 'Former l’imparfait et le futur ; repérer la marque du temps (<i>-ai-, -i-, -r-</i>) et la marque de la personne ; changer un verbe de personne sans se tromper.', notions: ['V03', 'V04'],
+    bases: {
+      cours: '<div class="cle-box"><p class="cle">L’<span class="etiq c1">imparfait</span> parle d’<b>avant</b> : <i>hier, je jouais</i>. Le <span class="etiq c2">futur</span> parle d’<b>après</b> : <i>demain, je jouerai</i>.</p><div class="ex-resolu"><p><b>Exemple.</b> Je conjugue <i>jouer</i> avec <i>il</i>.</p><ol><li>Je dis <i>Hier</i> : <i>il jou<b>ait</b></i>. J’entends [ɛ] : c’est l’imparfait.</li><li>Je dis <i>Demain</i> : <i>il joue<b>ra</b></i>. J’entends <b>r</b> : c’est le futur.</li><li><em class="fx">Au futur, on entend toujours un <i>r</i> avant la terminaison.</em></li></ol></div></div>',
+      items: [
+        ['<i>Demain, je ___ ma grand-mère.</i>', 'verrai', '<i>Demain</i> : futur. On entend le <i>r</i>.', ['voyais', 'vois']],
+        ['<i>Avant, nous ___ à Lyon.</i>', 'habitions', '<i>Avant</i> : imparfait.', ['habiterons', 'habitons']],
+        ['<i>il chantait</i> : le verbe est…', 'à l’imparfait', '<i>Hier, il chantait.</i>', ['au futur', 'au présent']],
+        ['<i>tu finiras</i> : le verbe est…', 'au futur', '<i>Demain, tu finiras.</i>', ['à l’imparfait', 'au présent']]
+      ]
+    },
+    defi: [choix('Les pièges', PIEGES, 'temps-simples', [
+      ['Quelle forme est à l’imparfait ?', 'nous criions', 'Radical <i>cri-</i> + <i>-ions</i> : deux <i>i</i>. <i>nous crions</i> est au présent.', ['nous crions', 'nous crierons']],
+      ['<i>Il préparait le repas.</i> Le verbe est à l’imparfait : le <i>r</i> qu’on entend…', 'est dans le radical', '<i>prépar-</i> : ce <i>r</i> appartient au verbe <i>préparer</i>. Au futur : <i>il prépare<b>r</b>a</i>.', ['est la marque du futur', 'est une erreur']],
+      ['<i>Demain, tu ___ la vaisselle.</i> (essuyer)', 'essuieras', 'Futur, avec un <i>e</i> qu’on n’entend pas : <i>essuie-r-as</i>.', ['essuiras', 'essuyais']],
+      ['<i>Un jour, tu ___ ton courage.</i> (montrer)', 'montreras', 'Infinitif <i>montrer</i> + <i>-as</i>.', ['montrera', 'montrais']]
+    ])],
+    rappel: [
+      ['<i>nous finissons</i> : le radical est…', 'finiss-', 'On enlève la terminaison <i>-ons</i>.', ['fin-', 'finissons'], 'temps-forme'],
+      ['<i>nous prenons</i> : l’infinitif est…', 'prendre', '<i>il faut prendre</i>.', ['prener', 'pris'], 'present-forme'],
+      ['Avec <i>tu</i>, le verbe se termine presque toujours par…', '-s', '<i>tu joues, tu jouais, tu joueras</i>.', ['-t', '-e'], 'temps-forme']
+    ],
+    rappelVers: VERS('Conjuguer au présent de l’indicatif'),
+    observer: {
+      obs: '<p>Le plus jeune fils du meunier n’a eu qu’un chat. Observe les verbes.</p><ul><li><i>Ce dernier ne <b>pouvait</b> se consoler d’avoir un si pauvre lot.</i></li><li><i>« Mes frères, <b>disait</b>-il, <b>pourront</b> gagner leur vie […] ; pour moi, […] il <b>faudra</b> que je meure de faim. »</i></li><li><i>« Vous <b>verrez</b> que vous n’êtes pas si mal partagé que vous croyez. »</i></li></ul>',
+      regle: '<ul><li>Le narrateur décrit le passé à l’<b>imparfait</b> : <i>pouv<b>ait</b>, dis<b>ait</b></i>.</li><li>Le garçon et le chat parlent de l’avenir au <b>futur</b> : <i>pour<b>r</b>ont, faud<b>r</b>a, ver<b>r</b>ez</i>. On entend <b>r</b>.</li></ul>',
+      hyp: { q: 'Qu’as-tu remarqué ?', o: ['Les verbes qui parlent de l’avenir ont tous un r avant la terminaison.', 'Tous les verbes en gras parlent du même moment.', 'Les verbes en gras sont tous au présent.'], r: 0 }
+    },
+    manip: [
+      trier('temps-simples', ['imparfait', 'futur'], [['je **pouvais**', 0], ['je **pourrai**', 1], ['nous **donnions**', 0], ['nous **donnerons**', 1], ['ils **finissaient**', 0], ['ils **finiront**', 1], ['vous **étiez**', 0], ['vous **serez**', 1]],
+        ['Ce qu’on entend avant la terminaison : -ai- ou -i-, ou bien -r-.', 'La personne du verbe.', 'Le nombre de syllabes.'],
+        'Marque de l’imparfait : <em class="fx">-ai-</em> ou <em class="fx">-i-</em> ; marque du futur : <em class="fx">-r-</em>.'),
+      ecrire('Changer de personne', 'Garde le même temps, change seulement la personne.', 'temps-simples', [
+        ['<i>il pouvait</i> → <i>nous ___</i>', 'pouvions', 'Imparfait : <i>pouv-</i> + <i>-i-</i> + <i>-ons</i>.'],
+        ['<i>vous verrez</i> → <i>tu ___</i>', 'verras', 'Futur : <i>verr-</i> + <i>-as</i>.'],
+        ['<i>je marchais</i> → <i>ils ___</i>', 'marchaient', 'Imparfait : <i>-aient</i> avec <i>ils</i>.'],
+        ['<i>elle finira</i> → <i>elles ___</i>', 'finiront', 'Futur : <i>-ont</i> avec <i>elles</i>.']
+      ])
+    ],
+    retenir: '<div class="tw"><table><tr><th></th><th>imparfait</th><th>futur simple</th></tr><tr><td>je</td><td>donn<b>ais</b></td><td>donne<b>rai</b></td></tr><tr><td>tu</td><td>donn<b>ais</b></td><td>donne<b>ras</b></td></tr><tr><td>il, elle, on</td><td>donn<b>ait</b></td><td>donne<b>ra</b></td></tr><tr><td>nous</td><td>donn<b>ions</b></td><td>donne<b>rons</b></td></tr><tr><td>vous</td><td>donn<b>iez</b></td><td>donne<b>rez</b></td></tr><tr><td>ils, elles</td><td>donn<b>aient</b></td><td>donne<b>ront</b></td></tr></table></div><ul><li><b class="notion">Imparfait</b> : je prends le radical de <i>nous</i> au présent (<i>nous finiss-ons → je finiss-ais</i>). Une seule exception : <i>être → j’étais</i>.</li><li><b class="notion">Futur</b> : je prends l’infinitif (<i>finir → je finir-ai</i> ; <i>prendre → je prendr-ai</i>) et j’ajoute <i>-ai, -as, -a, -ons, -ez, -ont</i>.</li><li><em class="fx">J’entends <i>r</i> juste avant la terminaison ? C’est le futur.</em></li><li>Futurs à savoir : <i>je serai, j’aurai, j’irai, je ferai, je verrai, je viendrai, je pourrai, je voudrai</i>.</li></ul>',
+    exos: [
+      choix('Imparfait ou futur ?', 'Aide-toi des mots qui indiquent le moment.', 'temps-simples', [
+        ['<i>Quand j’étais petit, je ___ peur du noir.</i>', 'n’avais pas', 'Le passé : imparfait.', ['n’aurai pas', 'n’ai pas']],
+        ['<i>L’année prochaine, vous ___ en cinquième.</i>', 'serez', '<i>L’année prochaine</i> : futur.', ['étiez', 'êtes']],
+        ['<i>Autrefois, les paysans ___ le blé à la main.</i>', 'coupaient', '<i>Autrefois</i> : imparfait.', ['couperont', 'coupent']],
+        ['<i>Bientôt, le chat ___ ses bottes.</i>', 'mettra', '<i>Bientôt</i> : futur.', ['mettait', 'mettras']]
+      ]),
+      ecrire('Écrire l’imparfait', 'Conjugue le verbe à l’imparfait.', 'temps-simples', [
+        ['<i>Nous ___ du pain.</i> (manger)', 'mangions', 'Devant <i>i</i>, pas besoin de <i>e</i>.'],
+        ['<i>Je ___ mon livre.</i> (finir)', 'finissais', '<i>nous finissons → je finissais</i>.'],
+        ['<i>Il ___ froid.</i> (faire)', 'faisait', '<i>nous faisons → il faisait</i>.'],
+        ['<i>Elles ___ fatiguées.</i> (être)', 'étaient', 'Radical spécial : <i>ét-</i>.']
+      ]),
+      ecrire('Écrire le futur', 'Conjugue le verbe au futur simple.', 'temps-simples', [
+        ['<i>Tu ___ la porte.</i> (fermer)', 'fermeras', 'Infinitif + <i>-as</i>.'],
+        ['<i>Je ___ te voir.</i> (venir)', 'viendrai', 'Radical spécial : <i>viendr-</i>.'],
+        ['<i>Nous ___ une surprise.</i> (avoir)', 'aurons', 'Radical spécial : <i>aur-</i>.'],
+        ['<i>Ils ___ en train.</i> (aller)', 'iront', 'Radical spécial : <i>ir-</i>.']
+      ])
+    ],
+    reflexe: { consigne: 'Imparfait ou futur ?', options: ['imparfait', 'futur'], err: 'temps-simples', cible: 40,
+      items: [['je jouerai', 'futur'], ['tu jouais', 'imparfait'], ['il viendra', 'futur'], ['nous étions', 'imparfait'], ['vous irez', 'futur'], ['ils préparaient', 'imparfait'], ['on fera', 'futur'], ['je riais', 'imparfait'], ['tu pourras', 'futur'], ['elle courait', 'imparfait'], ['nous rirons', 'futur'], ['vous entriez', 'imparfait']] },
+    loin: { lots: ['conjugaisons', 'futur-conditionnel'] }
+  }, sortie: [
+    ['V03', '<i>Avant, nous ___ souvent.</i> (voyager)', 'voyagions', 'Imparfait : <i>voyag-</i> + <i>-ions</i>.', ['voyageons', 'voyagerons']],
+    ['V03', 'Quelle forme est à l’imparfait ?', 'il espérait', 'Le <i>r</i> est dans le radical <i>espér-</i> ; la marque de l’imparfait est <i>-ai-</i>.', ['il espèrera', 'il espère']],
+    ['V04', '<i>Demain, elle ___ ses cousins.</i> (voir)', 'verra', 'Radical du futur : <i>verr-</i>.', ['voira', 'voyait']],
+    ['V04', '<i>Tu ___ ta chambre ce soir.</i> (ranger, au futur)', 'rangeras', 'Infinitif <i>ranger</i> + <i>-as</i>.', ['rangera', 'rangerais']]
+  ] },
+
+  /* ------------------------------------------------------------ Accord de l'attribut */
+  { dom: 'A', s: {
+    id: '6-G6', titre: 'Accorder l’attribut du sujet', sub: 'Après <i>être, sembler, paraitre, devenir, rester</i>, accorder l’adjectif avec le sujet, même quand il est loin ou qu’il y a plusieurs sujets.', notions: ['G13', 'P08'],
+    bases: {
+      cours: '<div class="cle-box"><p class="cle">Après le verbe <i>être</i>, l’adjectif parle du <span class="etiq c1">sujet</span>. Il prend le même <b>genre</b> et le même <b>nombre</b> que lui : c’est l’<span class="etiq c2">attribut du sujet</span>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Ses filles étaient orgueilleu…</i></p><ol><li>Qui est orgueilleux ? <i>Ses filles</i>.</li><li><i>filles</i> : féminin pluriel.</li><li>J’accorde : <em class="fx"><i>orgueilleu<b>ses</b></i></em>.</li></ol></div></div>',
+      items: [
+        ['<i>La soupe est ___.</i>', 'chaude', '<i>La soupe</i> : féminin singulier.', ['chaud', 'chaudes']],
+        ['<i>Mes frères sont ___.</i>', 'grands', '<i>Mes frères</i> : masculin pluriel.', ['grand', 'grandes']],
+        ['Dans <i>Le lait est froid.</i>, <i>froid</i> parle…', 'du lait', '<i>froid</i> est attribut du sujet <i>le lait</i>.', ['du verbe', 'de personne'], 'attribut'],
+        ['<i>Les poires sont ___.</i>', 'mures', '<i>Les poires</i> : féminin pluriel.', ['mur', 'mure']]
+      ]
+    },
+    defi: [choix('Les pièges', PIEGES, 'attribut-accord', [
+      ['<i>La porte et le portail sont ___.</i>', 'ouverts', 'Un nom féminin et un nom masculin : on accorde au masculin pluriel.', ['ouvertes', 'ouverte']],
+      ['<i>Les fleurs du jardin paraissent ___.</i>', 'fanées', 'Ce sont <i>les fleurs</i> qui sont fanées, pas le jardin.', ['fané', 'fanés']],
+      ['Une fille écrit : <i>Je suis ___ de te voir.</i>', 'contente', '<i>je</i> désigne une fille : féminin singulier.', ['content', 'contents']],
+      ['<i>Elles ont l’air ___, ces pommes.</i> Avec <i>avoir l’air</i>, pour une chose, on écrit…', 'bonnes', 'Les pommes ont l’air <i>d’être bonnes</i> : on accorde avec <i>elles</i>.', ['bons', 'bon']]
+    ])],
+    rappel: [
+      ['Dans <i>Ma sœur est malade.</i>, <i>malade</i> est…', 'attribut du sujet', 'Il est relié au sujet par le verbe <i>être</i>.', ['COD', 'CC de manière'], 'attribut'],
+      ['Quel verbe est un verbe d’état ?', 'devenir', '<i>être, sembler, paraitre, devenir, rester, demeurer</i>.', ['manger', 'courir'], 'attribut'],
+      ['Le féminin de <i>heureux</i> est…', 'heureuse', '<i>-eux</i> devient <i>-euse</i>.', ['heureue', 'heureuxe'], 'pluriel-fem']
+    ],
+    rappelVers: VERS('COD, COI, attribut du sujet'),
+    observer: {
+      obs: '<p>Lis le début des « Fées ».</p><ul><li><i>Il était une fois une veuve qui avait deux filles. […] Elles étaient toutes deux si <b>désagréables</b> et si <b>orgueilleuses</b> qu’on ne pouvait vivre avec elles.</i></li><li>Avec un garçon, on écrirait : <i>Il était si <b>désagréable</b> et si <b>orgueilleux</b>.</i></li></ul>',
+      regle: '<ul><li>Les adjectifs placés après <i>étaient</i> parlent du <b>sujet</b> <i>Elles</i>.</li><li>Quand le sujet change, l’adjectif change aussi : <i>elles → orgueilleu<b>ses</b></i> ; <i>il → orgueilleu<b>x</b></i>.</li></ul>',
+      hyp: { q: 'Qu’as-tu remarqué ?', o: ['L’adjectif placé après être change avec le sujet, comme s’il était collé à lui.', 'L’adjectif placé après être ne change jamais.', 'L’adjectif s’accorde avec le verbe.'], r: 0 }
+    },
+    manip: [
+      trier('attribut-accord', ['s’accorde au féminin', 's’accorde au masculin'], [['La fontaine est **profonde**.', 0], ['Le puits est **profond**.', 1], ['Ma cruche semble **lourde**.', 0], ['Son sac semble **lourd**.', 1], ['Ces roses restent **fraiches**.', 0], ['Ces diamants restent **brillants**.', 1]],
+        ['Le genre du sujet du verbe.', 'Le verbe employé.', 'La place de la phrase dans le texte.'],
+        'L’attribut prend le <em class="fx">genre et le nombre du sujet</em>, quel que soit le verbe d’état.'),
+      recrire('Changer le sujet', 'Récris la phrase avec le sujet entre parenthèses.', 'attribut-accord', [
+        ['<i>Le garçon est poli.</i> (Les filles)', 'Les filles sont polies.', 'Verbe au pluriel, attribut au féminin pluriel.'],
+        ['<i>La mère semble étonnée.</i> (Les parents)', 'Les parents semblent étonnés.', '<i>Les parents</i> : masculin pluriel.'],
+        ['<i>Mon frère est devenu grand.</i> (Ma sœur)', 'Ma sœur est devenue grande.', '<i>devenue</i> et <i>grande</i> s’accordent avec <i>ma sœur</i>.']
+      ])
+    ],
+    retenir: '<p class="ex-ligne centre"><span class="arc inv"><b>Elles</b> étaient <b>orgueilleuses</b></span></p><ul><li>L’adjectif <b class="notion">attribut du sujet</b> est relié au sujet par un <b>verbe d’état</b> : <i>être, sembler, paraitre, devenir, rester, demeurer, avoir l’air</i>.</li><li><em class="fx">Il s’accorde en genre et en nombre avec le sujet.</em></li><li>Pour ne pas me tromper, je pose la question : <i>Qui est-ce qui est… ?</i> et je trace une flèche de l’adjectif au sujet.</li><li>Sujets féminin + masculin : <b>masculin pluriel</b>. <i>Léa et Tom sont content<b>s</b>.</i></li></ul>',
+    exos: [
+      choix('Choisir la bonne forme', 'Cherche d’abord le sujet.', 'attribut-accord', [
+        ['<i>La cadette était ___.</i> (Perrault)', 'douce', '<i>La cadette</i> : féminin singulier.', ['doux', 'douces']],
+        ['<i>Les perles et les roses paraissent ___.</i>', 'précieuses', 'Deux noms féminins : féminin pluriel.', ['précieux', 'précieuse']],
+        ['<i>Mes chaussures sont encore ___.</i>', 'mouillées', '<i>Mes chaussures</i> : féminin pluriel.', ['mouillés', 'mouillée']],
+        ['<i>Le ciel devient ___.</i>', 'gris', '<i>Le ciel</i> : masculin singulier.', ['grise', 'grises']],
+        ['<i>Ta voix et ton rire sont ___.</i>', 'joyeux', 'Féminin + masculin : masculin pluriel.', ['joyeuses', 'joyeuse']]
+      ]),
+      ecrire('Accorder l’adjectif', 'Écris l’adjectif entre parenthèses.', 'attribut-accord', [
+        ['<i>Ces histoires sont ___.</i> (long)', 'longues', 'Féminin : <i>longue</i> ; pluriel : <i>longues</i>.'],
+        ['<i>La forêt semble ___.</i> (dangereux)', 'dangereuse', 'Féminin singulier.'],
+        ['<i>Les rois étaient ___.</i> (cruel)', 'cruels', 'Masculin pluriel.'],
+        ['<i>Ma grand-mère reste ___.</i> (actif)', 'active', '<i>-if</i> devient <i>-ive</i>.']
+      ]),
+      choix('Attribut ou épithète ?', 'Dis comment l’adjectif en gras est relié au nom.', 'attribut', [
+        ['<i>Elle a une <b>grande</b> cruche.</i>', 'épithète', 'Il est collé au nom <i>cruche</i>, sans verbe.'],
+        ['<i>La cruche est <b>grande</b>.</i>', 'attribut du sujet', 'Il est relié par le verbe <i>être</i>.'],
+        ['<i>Cette fée paraissait <b>pauvre</b>.</i>', 'attribut du sujet', '<i>paraitre</i> est un verbe d’état.'],
+        ['<i>Une <b>pauvre</b> femme demanda à boire.</i>', 'épithète', 'Il est dans le groupe nominal.']
+      ], ['attribut du sujet', 'épithète'])
+    ],
+    reflexe: { consigne: 'Quel accord pour l’adjectif <i>petit</i> ?', options: ['petit', 'petite', 'petits', 'petites'], err: 'attribut-accord', cible: 45,
+      items: [['Le chat est…', 'petit'], ['Les tables sont…', 'petites'], ['Ma chambre est…', 'petite'], ['Les livres sont…', 'petits'], ['La ville semble…', 'petite'], ['Mes sœurs sont…', 'petites'], ['Léa et Tom sont…', 'petits'], ['Le jardin parait…', 'petit'], ['Ces portes sont…', 'petites'], ['Ton sac est…', 'petit'], ['La cour devient…', 'petite'], ['Les murs restent…', 'petits']] },
+    loin: { lots: ['pluriels-feminins', 'accords-difficiles'] }
+  }, sortie: [
+    ['G13', '<i>Les rues du village sont ___.</i>', 'désertes', 'Ce sont <i>les rues</i> qui sont désertes : féminin pluriel.', ['désert', 'déserts']],
+    ['G13', 'Quelle phrase est bien accordée ?', 'Ma tante et mon oncle sont arrivés contents.', 'Féminin + masculin : masculin pluriel.', ['Ma tante et mon oncle sont arrivées contentes.', 'Ma tante et mon oncle sont arrivé content.']],
+    ['P08', 'Dans quelle phrase <i>calme</i> est-il attribut du sujet ?', 'La mer reste calme.', '<i>rester</i> est un verbe d’état.', ['J’aime la mer calme.', 'Il regarde une mer calme.'], 'attribut']
+  ] },
+
+  /* ------------------------------------------------------------ Lettres muettes */
+  { dom: 'H', s: {
+    id: '6-H3', titre: 'Les lettres muettes et les familles de mots', sub: 'Trouver la lettre qu’on n’entend pas à la fin d’un mot grâce au féminin ou à un mot de la même famille : <i>blanc, blanche ; dent, dentiste</i>.', notions: ['H08', 'L02'],
+    bases: {
+      cours: '<div class="cle-box"><p class="cle">Une <span class="etiq c1">lettre muette</span> s’écrit, mais ne s’entend pas. Pour la trouver, je cherche un <span class="etiq c2">mot de la même famille</span> où on l’entend.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>le lai…</i></p><ol><li>Je n’entends rien à la fin.</li><li>Je cherche la famille : <i>lai<b>t</b>ier, lai<b>t</b>age</i>. J’entends <b>t</b>.</li><li>J’écris <em class="fx"><i>le lai<b>t</b></i></em>.</li></ol></div></div>',
+      items: [
+        ['Dans <i>petit</i>, quelle lettre est muette ?', 't', 'On l’entend au féminin : <i>petite</i>.', ['p', 'i']],
+        ['Quel mot est de la même famille que <i>dent</i> ?', 'dentiste', 'Même radical et même idée.', ['danser', 'devant'], 'formation'],
+        ['Le féminin <i>grande</i> m’aide à écrire…', 'grand', 'On entend le <i>d</i> dans <i>grande</i>.', ['grant', 'gran']],
+        ['<i>chanteur, chanter</i> m’aident à écrire…', 'un chant', 'On entend le <i>t</i> dans <i>chanter</i>.', ['un chan', 'un champ']]
+      ]
+    },
+    defi: [choix('Les pièges', PIEGES, 'lettre-muette', [
+      ['Pour écrire <i>un champ</i>, quel mot aide ?', 'champêtre', 'On entend le <i>p</i> dans <i>champêtre</i>.', ['chanter', 'méchant']],
+      ['Quel mot a une lettre finale qu’aucun mot de la famille ne fait entendre ?', 'toujours', 'Certains mots s’apprennent par cœur : <i>toujours, jamais, alors, dehors, souris</i>.', ['un bras', 'le bois']],
+      ['Un élève a écrit : <i>un abrit</i>. Pourtant, il faut écrire…', 'un abri', '<i>abriter</i> fait croire à un <i>t</i>, mais <i>abri</i> n’en a pas : c’est une exception à retenir.', ['un abris', 'un abrie']],
+      ['Quel mot <b>n’est pas</b> de la famille de <i>terre</i> ?', 'terrible', '<i>terrible</i> vient d’une autre racine : il parle de peur (<i>terreur</i>), pas de la terre.', ['terrasse', 'enterrer'], 'formation']
+    ])],
+    rappel: [
+      ['Dans <i>dentiste</i>, le radical est…', 'dent', '<i>dent</i> + le suffixe <i>-iste</i>.', ['iste', 'den'], 'formation'],
+      ['Le féminin de <i>gris</i> est…', 'grise', 'On entend alors le <i>s</i>.', ['gris', 'grite'], 'pluriel-fem'],
+      ['<i>Ils jouent</i> : les lettres <i>-ent</i>…', 'ne s’entendent pas', 'Elles marquent la personne : on les écrit sans les entendre.', ['s’entendent', 'sont une erreur'], 'temps-forme']
+    ],
+    rappelVers: VERS('Former les mots ; l’étymologie'),
+    observer: {
+      obs: '<p>Lis à voix haute, puis cherche les lettres que tu n’entends pas.</p><ul><li><i>Il glisse sur le bassin, comme un traineau <b>blanc</b>, de nuage en nuage. Car il n’a <b>faim</b> que des nuages floconneux.</i> (Renard)</li><li><i>blan<b>c</b></i> : <i>blan<b>ch</b>e, blan<b>ch</b>ir</i> · <i>dan<b>s</b></i> · <i>il fai<b>t</b></i> · <i>fai<b>m</b></i> : <i>fa<b>m</b>ine</i></li></ul>',
+      regle: '<ul><li>Beaucoup de lettres finales sont <b>muettes</b> : <i>blanc, dent, petit, bras</i>.</li><li>Un mot de la <b>même famille</b> ou le <b>féminin</b> les fait souvent entendre.</li><li>D’autres lettres muettes marquent la grammaire : le <i>-s</i> du pluriel, le <i>-ent</i> du verbe.</li></ul>',
+      hyp: { q: 'Qu’as-tu remarqué ?', o: ['On retrouve la lettre qu’on n’entend pas dans un autre mot de la famille.', 'Les lettres muettes sont mises au hasard.', 'On écrit seulement ce qu’on entend.'], r: 0 }
+    },
+    manip: [
+      trier('formation', ['famille de TERRE', 'famille de DENT', 'famille de LAIT'], [['terrain', 0], ['dentiste', 1], ['laitier', 2], ['enterrer', 0], ['dentier', 1], ['laitage', 2], ['terrasse', 0], ['édenté', 1], ['allaiter', 2]],
+        ['Le radical commun et l’idée commune.', 'Le nombre de syllabes.', 'La première lettre du mot.'],
+        'Les mots d’une <em class="fx">même famille</em> ont le même radical et une idée commune.'),
+      ecrire('Le mot qui aide', 'Écris le mot en entier : le mot entre parenthèses te donne la lettre muette.', 'lettre-muette', [
+        ['<i>le ___</i> (sauter)', 'saut', '<i>sau<b>t</b>er → saut</i>.'],
+        ['<i>le ___</i> (débarrasser, embrasser)', 'bras', '<i>embra<b>ss</b>er → bras</i>.', 'lettre-muette'],
+        ['<i>un ___</i> (reposer)', 'repos', '<i>repo<b>s</b>er → repos</i>.'],
+        ['<i>le ___</i> (sanguin)', 'sang', '<i>san<b>g</b>uin → sang</i>.']
+      ])
+    ],
+    retenir: '<p class="ex-ligne centre">blan<b>c</b> → blan<b>ch</b>e · den<b>t</b> → den<b>t</b>iste · fai<b>m</b> → fa<b>m</b>ine</p><ul><li>Une <b class="notion">famille de mots</b> réunit les mots qui ont le <b>même radical</b> et une <b>idée commune</b> : <i>dent, dentiste, dentaire</i>.</li><li><em class="fx">Pour trouver une lettre muette, je cherche le féminin ou un mot de la famille</em> : <i>grand → grande ; sport → sportif</i>.</li><li>Certaines lettres muettes sont <b>grammaticales</b> : <i>les chat<b>s</b>, tu joue<b>s</b>, ils joue<b>nt</b>, joli<b>e</b></i>.</li><li>À savoir par cœur : <i>toujours, jamais, alors, dehors, souris, corps, temps, un abri</i>.</li></ul>',
+    exos: [
+      choix('Trouver la lettre', 'Quelle lettre muette faut-il écrire ? Cherche un mot de la famille.', 'lettre-muette', [
+        ['<i>un tapi_</i>', 's', '<i>tapisser, tapisserie</i>.', ['t', 'd']],
+        ['<i>le ven_</i>', 't', '<i>venteux, ventiler</i>.', ['d', 's']],
+        ['<i>chau_</i>', 'd', '<i>chaude, chaudière</i>.', ['t', 'x']],
+        ['<i>un galo_</i>', 'p', '<i>galoper</i>.', ['t', 's']],
+        ['<i>lon_</i>', 'g', '<i>longue, longueur</i>.', ['t', 'd']]
+      ]),
+      ecrire('Trouver l’adjectif au masculin', 'Écris le masculin : le féminin fait entendre la lettre.', 'lettre-muette', [
+        ['<i>une histoire courte</i> → <i>un récit ___</i>', 'court', 'On entend <i>t</i> au féminin.'],
+        ['<i>une voix basse</i> → <i>un mur ___</i>', 'bas', 'On entend <i>s</i> au féminin.'],
+        ['<i>une nuit froide</i> → <i>un vent ___</i>', 'froid', 'On entend <i>d</i> au féminin.'],
+        ['<i>une boisson épaisse</i> → <i>un brouillard ___</i>', 'épais', 'On entend <i>s</i> au féminin.']
+      ]),
+      choix('Lettre du mot ou lettre de grammaire ?', 'La lettre en gras appartient-elle au mot, ou marque-t-elle un accord ?', 'lettre-muette', [
+        ['<i>un peti<b>t</b> chat</i>', 'lettre du mot', 'On la retrouve dans <i>petite</i>.'],
+        ['<i>les nuage<b>s</b></i>', 'marque de grammaire', 'C’est la marque du pluriel.'],
+        ['<i>les cygnes plonge<b>nt</b></i>', 'marque de grammaire', 'C’est la terminaison du verbe avec <i>ils</i>.'],
+        ['<i>un den<b>t</b> de lait</i> : dans <i>dent</i>', 'lettre du mot', 'On la retrouve dans <i>dentiste</i>.'],
+        ['<i>une plume joli<b>e</b></i>', 'marque de grammaire', 'C’est la marque du féminin.']
+      ], ['lettre du mot', 'marque de grammaire'])
+    ],
+    reflexe: { consigne: 'Quelle lettre muette à la fin ?', options: ['t', 'd', 's'], err: 'lettre-muette', cible: 45,
+      items: [['un tapi_', 's'], ['le lai_', 't'], ['gran_', 'd'], ['un chan_ d’oiseau', 't'], ['gro_', 's'], ['froi_', 'd'], ['un sau_ en hauteur', 't'], ['un regar_', 'd'], ['le repo_', 's'], ['un tou_ petit chien', 't'], ['un bor_ de mer', 'd'], ['gri_', 's']] },
+    loin: { lots: ['lettres-muettes', 'formation-des-mots'] }
+  }, sortie: [
+    ['H08', 'Quelle est la bonne orthographe ?', 'un retard', 'On entend <i>d</i> dans <i>retarder</i>.', ['un retar', 'un retart']],
+    ['H08', '<i>galoper</i> m’aide à écrire…', 'au galop', 'On entend <i>p</i> dans <i>galoper</i>.', ['au galot', 'au galo']],
+    ['L02', 'Quel mot est de la même famille que <i>fleur</i> ?', 'fleuriste', 'Même radical, même idée.', ['fleuve', 'flotter'], 'formation'],
+    ['L02', 'Quel mot <b>n’est pas</b> de la famille de <i>jour</i> ?', 'ajouter', '<i>journal</i> et <i>journée</i> contiennent l’idée de <i>jour</i> ; <i>ajouter</i>, non.', ['journal', 'journée'], 'formation']
+  ] },
+
+  /* ------------------------------------------------------------ Synonymes et antonymes */
+  { dom: 'L', s: {
+    id: '6-L4', titre: 'Synonymes et antonymes', sub: 'Trouver un mot de sens proche ou de sens contraire, de la même classe grammaticale, qui convient dans la phrase.', notions: ['L05'],
+    bases: {
+      cours: '<div class="cle-box"><p class="cle">Deux <span class="etiq c1">synonymes</span> ont presque le <b>même sens</b> : <i>content, joyeux</i>. Deux <span class="etiq c2">antonymes</span> ont un sens <b>contraire</b> : <i>content, triste</i>.</p><div class="ex-resolu"><p><b>Exemple.</b> Je cherche un synonyme de <i>il regarde</i>.</p><ol><li><i>regarde</i> est un verbe : je cherche un <b>verbe</b>.</li><li>J’essaie : <i>il observe</i>. Le sens est proche.</li><li>Je relis la phrase : <em class="fx">elle garde le même sens</em>. <i>Observer</i> est un synonyme de <i>regarder</i>.</li></ol></div></div>',
+      items: [
+        ['Un synonyme de <i>gentil</i> est…', 'aimable', 'Sens proche.', ['méchant', 'gentillesse']],
+        ['L’antonyme de <i>grand</i> est…', 'petit', 'Sens contraire.', ['immense', 'grandir']],
+        ['<i>monter / descendre</i> sont…', 'des antonymes', 'Deux verbes de sens contraire.', ['des synonymes', 'des mots de la même famille']],
+        ['<i>maison / habitation</i> sont…', 'des synonymes', 'Deux noms de sens proche.', ['des antonymes', 'des homonymes']]
+      ]
+    },
+    defi: [choix('Les pièges', PIEGES, 'synonymes', [
+      ['Quel est le contraire de <i>frais</i> dans <i>du pain frais</i> ?', 'rassis', 'Le contraire dépend du nom : <i>du pain rassis</i>, mais <i>un vent chaud</i>.', ['chaud', 'sale']],
+      ['Pourquoi <i>courage</i> n’est-il pas un synonyme de <i>courageux</i> ?', 'Ce n’est pas la même classe de mots.', '<i>courage</i> est un nom, <i>courageux</i> un adjectif. Synonyme : <i>brave</i>.', ['Le sens est contraire.', 'Il est trop long.']],
+      ['Quel mot est le plus fort ?', 'terrifié', '<i>inquiet → effrayé → terrifié</i> : trois mots proches, du plus faible au plus fort.', ['inquiet', 'effrayé'], 'intensite'],
+      ['<i>Il a <b>gagné</b> de l’argent.</i> Quel antonyme convient ?', 'perdu', 'Même classe, même temps, sens contraire dans cette phrase.', ['raté', 'perdre']]
+    ])],
+    rappel: [
+      ['<i>une pièce de théâtre / une pièce de un euro</i> : le mot <i>pièce</i> a…', 'plusieurs sens', 'C’est un mot polysémique.', ['un seul sens', 'aucun sens'], 'polysemie'],
+      ['<i>malheureux</i> = <i>mal-</i> + <i>heureux</i>. Le début <i>mal-</i> est…', 'un préfixe', 'Il se place avant le radical et change le sens.', ['un suffixe', 'un radical'], 'formation'],
+      ['<i>rapidement</i> est…', 'un adverbe', 'Il est invariable.', ['un verbe', 'un nom'], 'adverbe']
+    ],
+    rappelVers: VERS('Polysémie, homonymes, hyperonymes'),
+    observer: {
+      obs: '<p>Jules Renard décrit un paon. Un élève a remplacé un mot dans chaque phrase.</p><ul><li>Renard : <i><b>Glorieux</b>, il se promène avec une allure de prince indien.</i> · Élève : <i><b>Fier</b>, il se promène avec une allure de prince indien.</i></li><li>Renard : <i>Il <b>monte</b> au haut du toit.</i> · Élève : <i>Il <b>descend</b> du haut du toit.</i></li></ul>',
+      regle: '<ul><li><i>glorieux</i> et <i>fier</i> ont un sens proche : ce sont des <b>synonymes</b>. La phrase garde presque le même sens.</li><li><i>monter</i> et <i>descendre</i> ont un sens contraire : ce sont des <b>antonymes</b>. La phrase dit l’inverse.</li><li>On remplace toujours un mot par un mot de la <b>même classe</b> : un adjectif par un adjectif, un verbe par un verbe.</li></ul>',
+      hyp: { q: 'Qu’as-tu remarqué ?', o: ['Le premier remplacement garde le sens, le second dit le contraire.', 'Les deux remplacements gardent le même sens.', 'Les deux remplacements disent le contraire.'], r: 0 }
+    },
+    manip: [
+      trier('synonymes', ['synonymes', 'antonymes'], [['beau / splendide', 0], ['lourd / léger', 1], ['commencer / débuter', 0], ['ouvrir / fermer', 1], ['peur / crainte', 0], ['jour / nuit', 1], ['vite / rapidement', 0], ['souvent / rarement', 1]],
+        ['Le sens : proche ou contraire.', 'La classe des mots.', 'La longueur des mots.'],
+        '<em class="fx">Synonymes</em> : sens proche. <em class="fx">Antonymes</em> : sens contraire. Dans les deux cas, les mots sont de la même classe.'),
+      ecrire('Former un contraire', 'Forme l’antonyme avec le préfixe donné.', 'synonymes', [
+        ['<i>possible</i> (im-) → ___', 'impossible', '<i>im-</i> devant <i>p, b, m</i>.'],
+        ['<i>heureux</i> (mal-) → ___', 'malheureux', 'Le préfixe <i>mal-</i> dit le contraire.'],
+        ['<i>faire</i> (dé-) → ___', 'défaire', 'Le préfixe <i>dé-</i> dit l’action inverse.'],
+        ['<i>visible</i> (in-) → ___', 'invisible', '<i>in-</i> veut dire <i>pas</i>.']
+      ])
+    ],
+    retenir: '<p class="ex-ligne centre"><b>glorieux</b> = fier · <b>glorieux</b> ≠ modeste</p><ul><li>Des <b class="notion">synonymes</b> ont un sens <b>proche</b> : <i>glorieux, fier</i>. Ils n’ont presque jamais exactement le même sens : je choisis le plus <b>précis</b>.</li><li>Des <b class="notion">antonymes</b> ont un sens <b>contraire</b> : <i>monter, descendre</i>. On en forme souvent avec un préfixe : <i>heureux, <b>mal</b>heureux</i>.</li><li><em class="fx">Un mot se remplace par un mot de la même classe grammaticale</em> : un nom par un nom, un verbe par un verbe.</li><li>Je relis toujours la phrase entière : le bon synonyme dépend du <b>contexte</b>.</li></ul>',
+    exos: [
+      choix('Le synonyme qui convient', 'Quel mot peut remplacer le mot en gras dans la phrase ?', 'synonymes', [
+        ['<i>Il porte sur lui de <b>riches</b> présents.</i>', 'précieux', 'Des cadeaux qui ont beaucoup de valeur.', ['pauvres', 'richesses', 'bruyants']],
+        ['<i>Son aigrette <b>tremble</b> comme une lyre.</i>', 'frissonne', 'Un verbe de sens proche.', ['tremblement', 's’arrête', 'brille']],
+        ['<i>Les volailles sont <b>lasses</b> de l’admirer.</i>', 'fatiguées', '<i>las, lasse</i> : fatigué.', ['contentes', 'fatigue', 'capables']],
+        ['<i>Il ne reste qu’un <b>instant</b> désabusé.</i>', 'moment', 'Deux noms de sens proche.', ['oiseau', 'instantané', 'siècle']]
+      ]),
+      choix('L’antonyme qui convient', 'Quel mot dit le contraire du mot en gras, dans cette phrase ?', 'synonymes', [
+        ['<i>Sa robe est <b>lourde</b>.</i>', 'légère', 'Même classe, même accord, sens contraire.', ['pesante', 'léger', 'longue']],
+        ['<i>Il <b>répète</b> toujours la <b>même</b> cérémonie.</i> Contraire de <i>toujours</i> :', 'jamais', 'Deux adverbes de temps.', ['souvent', 'encore', 'parfois']],
+        ['<i>La fiancée <b>arrive</b>.</i>', 'part', 'Deux verbes au présent.', ['vient', 'départ', 'approche']],
+        ['<i>Un exercice <b>facile</b>.</i>', 'difficile', 'Le préfixe <i>dif-</i> forme le contraire.', ['simple', 'difficulté', 'court']]
+      ]),
+      recrire('Récrire avec un synonyme', 'Récris la phrase en remplaçant le mot en gras par celui entre parenthèses. Accorde-le si nécessaire.', 'synonymes', [
+        ['<i>Une <b>belle</b> plume.</i> (magnifique)', 'Une magnifique plume.|Une plume magnifique.', '<i>magnifique</i> a la même forme au féminin.'],
+        ['<i>Les poules <b>regardent</b> le paon.</i> (observer)', 'Les poules observent le paon.', 'Même temps, même personne.'],
+        ['<i>Il pousse un cri <b>étrange</b>.</i> (bizarre)', 'Il pousse un cri bizarre.', 'Un adjectif remplace un adjectif.']
+      ])
+    ],
+    reflexe: { consigne: 'Synonymes ou antonymes ?', options: ['synonymes', 'antonymes'], err: 'synonymes', cible: 40,
+      items: [['froid / chaud', 'antonymes'], ['bateau / navire', 'synonymes'], ['dire / affirmer', 'synonymes'], ['vide / plein', 'antonymes'], ['jeune / vieux', 'antonymes'], ['finir / terminer', 'synonymes'], ['aimer / détester', 'antonymes'], ['calme / tranquille', 'synonymes'], ['début / fin', 'antonymes'], ['colère / fureur', 'synonymes'], ['rapide / lent', 'antonymes'], ['choisir / sélectionner', 'synonymes']] },
+    loin: { lots: ['relations-mots', 'vocabulaire-6e'] }
+  }, sortie: [
+    ['L05', 'Quel est un synonyme de <i>crainte</i> ?', 'peur', 'Deux noms de sens proche.', ['craindre', 'courage']],
+    ['L05', 'Quel est l’antonyme de <i>patient</i> ?', 'impatient', 'Le préfixe <i>im-</i> forme le contraire.', ['patience', 'calme']],
+    ['L05', '<i>Le vent est <b>fort</b>.</i> Quel synonyme convient ?', 'violent', 'Pour le vent, <i>fort</i> veut dire <i>violent</i>.', ['musclé', 'faible']]
+  ] }
+  ]);
+})();
+
+;
+/* 5ᵉ : quatre étapes ajoutées (24/12/2026). Voir completer.js. Extraits : Maupassant (« Le Papa de Simon »), Verne, Molière. */
+(function () {
+  const F = window.COMPLETER, { choix, ecrire, recrire, etiqueter, trier } = F;
+  const VERS = t => 'Si tu as fait une erreur sur une question, relis l’étape « ' + t + ' ».';
+  const PIEGES = 'Des phrases plus difficiles, avec des pièges.';
+
+  F.etapes('n5', [
+  /* ------------------------------------------------------------ L'adverbe */
+  { dom: 'P', s: {
+    id: '5-P5', titre: 'L’adverbe', sub: 'Trouver le mot que précise l’adverbe ; le supprimer, le déplacer pour changer l’effet de la phrase ; former un adverbe en <i>-ment</i> à partir d’un adjectif.', notions: ['P22'],
+    bases: {
+      cours: '<div class="cle-box"><p class="cle">L’<span class="etiq c1">adverbe</span> est <b>invariable</b>. Pour former beaucoup d’adverbes, je prends l’adjectif au <span class="etiq c2">féminin</span> et j’ajoute <b>-ment</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> Je forme l’adverbe de <i>doux</i>.</p><ol><li>Masculin : <i>doux</i>.</li><li>Féminin : <i>dou<b>ce</b></i>.</li><li>J’ajoute <i>-ment</i> : <em class="fx"><i>dou<b>cement</b></i></em>.</li></ol></div></div>',
+      items: [
+        ['L’adverbe de <i>lent</i> est…', 'lentement', 'Féminin <i>lente</i> + <i>-ment</i>.', ['lentment', 'lentemment'], 'adverbe-ment'],
+        ['<i>Ils sortent rapidement.</i> Le mot qui ne change pas au singulier est…', 'rapidement', '<i>Il sort rapidement</i> : l’adverbe est invariable.', ['sortent', 'Ils']],
+        ['Dans <i>Il parle doucement.</i>, <i>doucement</i> précise…', 'le verbe parle', 'Il dit comment il parle.', ['le pronom Il', 'un nom']],
+        ['Dans <i>Il est très propre.</i>, <i>très</i> précise…', 'l’adjectif propre', '<i>très propre</i> : l’adverbe d’intensité est devant l’adjectif.', ['le verbe est', 'le pronom Il']]
+      ]
+    },
+    defi: [choix('Les pièges', PIEGES, 'adverbe', [
+      ['<i>Heureusement, il a parlé.</i> et <i>Il a parlé heureusement.</i> La première phrase veut dire…', 'C’est une chance qu’il ait parlé.', 'En tête et détaché par une virgule, l’adverbe donne l’avis de celui qui parle sur toute la phrase.', ['Il a parlé d’une voix heureuse.', 'Il a peu parlé.']],
+      ['Quelle phrase contient un adverbe qu’on ne peut pas supprimer ?', 'Ma tante va bien.', '<i>Ma tante va</i> est incorrect : l’adverbe complète le verbe et reste nécessaire.', ['Ma tante chante bien.', 'Ma tante mange peu.']],
+      ['L’adverbe de <i>gentil</i> s’écrit…', 'gentiment', 'Exception : on ne dit pas <i>gentillement</i>.', ['gentillement', 'gentilment'], 'adverbe-ment'],
+      ['Dans quelle phrase <i>vite</i> porte-t-il sur un autre adverbe ?', 'Il court trop vite.', 'Attention : c’est <i>trop</i> qui précise <i>vite</i>. Un adverbe peut préciser un autre adverbe.', ['Il court vite.', 'Viens vite !']]
+    ])],
+    rappel: [
+      ['Quel mot est un adverbe ?', 'souvent', 'Il est invariable et indique le temps.', ['content', 'le vent'], 'adverbe'],
+      ['Le féminin de <i>sérieux</i> est…', 'sérieuse', '<i>-eux → -euse</i>.', ['sérieue', 'sérieusse'], 'pluriel-fem'],
+      ['Dans <i>Il marche avec prudence.</i>, <i>avec prudence</i> est un CC de…', 'manière', 'Il dit comment il marche.', ['lieu', 'temps'], 'cc-type']
+    ],
+    rappelVers: VERS('CC de moyen, de manière, de but'),
+    observer: {
+      obs: '<p>Simon arrive à l’école. Lis le passage, puis relis-le sans les mots en gras.</p><ul><li><i>Au lieu de se disperser <b>rapidement</b> […], ils s’arrêtèrent à quelques pas.</i></li><li><i>Il ne sortait <b>jamais</b>.</i></li><li><i>Il était un peu pâlot, <b>très</b> propre, avec l’air timide, <b>presque</b> gauche.</i></li><li><i>Il clignait <b>finement</b> des yeux.</i></li></ul>',
+      regle: '<ul><li>L’adverbe se rapporte à un <b>verbe</b> (<i>clignait finement</i>), à un <b>adjectif</b> (<i>très propre</i>) ou à un <b>autre adverbe</b>.</li><li>Quand on le supprime, la phrase est souvent correcte, mais elle perd une nuance : <i>presque gauche</i> n’est pas <i>gauche</i>. Avec <i>jamais</i>, on dirait même le contraire.</li><li><i>rapide → rapidement</i>, <i>fine → finement</i> : beaucoup d’adverbes viennent d’un adjectif au féminin.</li></ul>',
+      hyp: { q: 'Qu’as-tu remarqué ?', o: ['Les mots en gras nuancent un verbe ou un adjectif ; plusieurs viennent d’un adjectif.', 'Les mots en gras s’accordent avec le nom.', 'Les mots en gras ne changent rien au sens.'], r: 0 }
+    },
+    manip: [
+      trier('adverbe', ['précise un verbe', 'précise un adjectif'], [['Il parle **doucement**.', 0], ['Il est **très** timide.', 1], ['Ils crient **fort**.', 0], ['Une cour **trop** petite.', 1], ['Elle travaille **bien**.', 0], ['Un air **presque** triste.', 1], ['Il pleure **souvent**.', 0], ['Des yeux **vraiment** cruels.', 1]],
+        ['Le mot auquel l’adverbe se rapporte.', 'La longueur de l’adverbe.', 'Le temps du verbe.'],
+        'Pour trouver le mot précisé, je demande : <i>fait quoi, comment ?</i> ou <i>timide à quel point ?</i> L’adverbe se rapporte à un <em class="fx">verbe</em>, à un <em class="fx">adjectif</em> ou à un <em class="fx">adverbe</em>.'),
+      choix('Déplacer l’adverbe', 'Déplace l’adverbe, puis choisis ce qui change.', 'adverbe', [
+        ['<i>Lentement, la porte s’ouvrit.</i> / <i>La porte s’ouvrit lentement.</i>', 'La première phrase met la lenteur en valeur.', 'En tête, l’adverbe attire l’attention et crée une attente.', ['La deuxième phrase est fausse.', 'Le sens est contraire.']],
+        ['<i>Seul Simon a pleuré.</i> / <i>Simon a seulement pleuré.</i>', 'Dans la seconde, il n’a rien fait d’autre que pleurer.', 'L’adverbe <i>seulement</i> porte sur le verbe.', ['Les deux phrases disent la même chose.', 'Dans la seconde, les autres ont pleuré aussi.']],
+        ['Où placer <i>déjà</i> au passé composé ? <i>Il est parti.</i>', 'Il est déjà parti.', 'Beaucoup d’adverbes courts se placent entre l’auxiliaire et le participe.', ['Il déjà est parti.', 'Déjà il parti est.']]
+      ])
+    ],
+    retenir: '<p class="ex-ligne centre">douce → <b>doucement</b> · vraie, vrai → <b>vraiment</b></p><ul><li>L’<b class="notion">adverbe</b> est invariable. Il se rapporte à un <b>verbe</b>, à un <b>adjectif</b>, à un <b>autre adverbe</b> ou à toute la phrase.</li><li>Souvent, on peut le <b>supprimer</b> ou le <b>déplacer</b> : en tête de phrase, il est mis en valeur.</li><li><em class="fx">Adverbe en <i>-ment</i> : adjectif au féminin + <i>-ment</i></em> : <i>sérieuse → sérieusement</i>.</li><li>Si l’adjectif se termine par une <b>voyelle</b> au masculin, je pars du masculin : <i>vrai → vraiment, poli → poliment, absolu → absolument</i>.</li><li>À savoir : <i>gentil → gentiment, bref → brièvement, précis → précisément, énorme → énormément</i>.</li></ul>',
+    exos: [
+      choix('Quel mot est précisé ?', 'À quel mot l’adverbe en gras se rapporte-t-il ?', 'adverbe', [
+        ['<i>Les gamins sortaient <b>bruyamment</b> de la classe.</i>', 'sortaient', 'Ils sortaient comment ? Bruyamment.', ['gamins', 'classe']],
+        ['<i>Simon était <b>tout à fait</b> seul.</i>', 'seul', 'Seul à quel point ? Tout à fait : c’est une locution adverbiale.', ['Simon', 'était']],
+        ['<i>Il restait là, <b>si</b> embarrassé !</i>', 'embarrassé', '<i>si</i> renforce l’adjectif.', ['là', 'restait']],
+        ['<i>Ils riaient <b>beaucoup</b> trop.</i>', 'trop', 'Un adverbe précise ici un autre adverbe.', ['Ils', 'riaient']]
+      ]),
+      ecrire('Former l’adverbe en -ment', 'Écris l’adverbe formé sur l’adjectif.', 'adverbe-ment', [
+        ['<i>cruel</i> → ___', 'cruellement', 'Féminin <i>cruelle</i> + <i>-ment</i>.'],
+        ['<i>vif</i> → ___', 'vivement', 'Féminin <i>vive</i> + <i>-ment</i>.'],
+        ['<i>joli</i> → ___', 'joliment', 'Voyelle au masculin : <i>joli</i> + <i>-ment</i>, sans <i>e</i>.'],
+        ['<i>franc</i> → ___', 'franchement', 'Féminin <i>franche</i> + <i>-ment</i>.'],
+        ['<i>absolu</i> → ___', 'absolument', 'Voyelle au masculin : pas de <i>e</i>.']
+      ]),
+      recrire('Remplacer par un adverbe', 'Récris la phrase avec un adverbe en <i>-ment</i> à la place du groupe en gras.', 'adverbe-ment', [
+        ['<i>Il répondit <b>avec politesse</b>.</i>', 'Il répondit poliment.', '<i>poli → poliment</i>.'],
+        ['<i>Les élèves le regardaient <b>avec curiosité</b>.</i>', 'Les élèves le regardaient curieusement.', '<i>curieuse → curieusement</i>.'],
+        ['<i>Elle ferma la porte <b>en silence</b>.</i>', 'Elle ferma la porte silencieusement.|Elle ferma silencieusement la porte.', '<i>silencieuse → silencieusement</i>.']
+      ])
+    ],
+    reflexe: { consigne: 'Faut-il un <i>e</i> devant <i>-ment</i> ?', options: ['oui', 'non'], err: 'adverbe-ment', cible: 45,
+      items: [['douc_ment', 'oui'], ['vrai_ment', 'non'], ['poli_ment', 'non'], ['lent_ment', 'oui'], ['joli_ment', 'non'], ['heureus_ment', 'oui'], ['absolu_ment', 'non'], ['viv_ment', 'oui'], ['hardi_ment', 'non'], ['franch_ment', 'oui'], ['fort_ment', 'oui'], ['genti_ment', 'non']] },
+    loin: { lots: ['natures-de-mots', 'formation-des-mots'] }
+  }, sortie: [
+    ['P22', 'Dans <i>Il est vraiment courageux.</i>, <i>vraiment</i> se rapporte à…', 'courageux', 'Courageux à quel point ? Vraiment.', ['Il', 'est'], 'adverbe'],
+    ['P22', 'L’adverbe formé sur <i>long</i> est…', 'longuement', 'Féminin <i>longue</i> + <i>-ment</i>.', ['longement', 'longment']],
+    ['P22', 'Dans quelle phrase l’adverbe est-il mis en valeur ?', 'Soudain, la cloche sonna.', 'Il est placé en tête, détaché par une virgule.', ['La cloche sonna soudain.', 'La cloche a sonné.'], 'adverbe']
+  ] },
+
+  /* ------------------------------------------------------------ Les quatre temps simples */
+  { dom: 'V', s: {
+    id: '5-V4', titre: 'Conjuguer les quatre temps simples', sub: 'Conjuguer sans hésiter au présent, à l’imparfait, au passé simple et au futur ; trouver le bon radical ; ne plus confondre <i>je dirai, je disais</i> et <i>je dis</i>.', notions: ['V02', 'V03', 'V04', 'V05'],
+    bases: {
+      cours: '<div class="cle-box"><p class="cle">Un <span class="etiq c1">temps simple</span> tient en <b>un seul mot</b>. Il y en a quatre à savoir bien conjuguer : présent, imparfait, passé simple, futur.</p><div class="ex-resolu"><p><b>Exemple.</b> Je conjugue <i>rentrer</i> avec <i>il</i>.</p><ol><li>Aujourd’hui : <i>il rentr<b>e</b></i>. Autrefois : <i>il rentr<b>ait</b></i>. Demain : <i>il rentre<b>ra</b></i>.</li><li>Dans un récit au passé, pour une action soudaine : <i>il rentr<b>a</b></i>, passé simple.</li><li><em class="fx">Un seul verbe, quatre terminaisons</em> : <i>-e, -ait, -ra, -a</i>.</li></ol></div></div>',
+      items: [
+        ['<i>il demanda</i> est…', 'au passé simple', 'Action racontée dans un récit : <i>-a</i>, sans <i>r</i> de futur.', ['au futur', 'à l’imparfait']],
+        ['<i>il demandera</i> est…', 'au futur', 'On entend <i>-ra</i>.', ['au passé simple', 'au présent']],
+        ['<i>ils arrivaient</i> est…', 'à l’imparfait', '<i>-aient</i>.', ['au présent', 'au futur']],
+        ['Combien de mots dans un temps simple (sans le sujet) ?', 'un seul', '<i>il a demandé</i> a deux mots : c’est un temps composé.', ['deux', 'trois'], 'temps-compose']
+      ]
+    },
+    defi: [choix('Les pièges', PIEGES, 'temps-simples', [
+      ['<i>Il finit son repas et sort.</i> <i>finit</i> et <i>sort</i> sont…', 'au présent tous les deux', '<i>finit</i> a la même forme au présent et au passé simple ; <i>sort</i> est au présent (<i>sortit</i> au passé simple), donc <i>finit</i> l’est aussi.', ['au passé simple tous les deux', 'à deux temps différents']],
+      ['<i>Dès qu’il me ___, il cria.</i>', 'vit', 'Récit au passé : <i>voir</i> au passé simple fait <i>il vit</i>.', ['voit', 'verra']],
+      ['Au passé simple, <i>venir</i> donne…', 'ils vinrent', '<i>il vint, ils vinrent</i> (et <i>tenir</i> : <i>il tint, ils tinrent</i>).', ['ils venèrent', 'ils viendrent']],
+      ['<i>Je ___ la porte et je sortis.</i>', 'fermai', '<i>je sortis</i> est au passé simple : <i>je fermai</i>, <i>-ai</i> sans <i>s</i>.', ['fermais', 'fermerai']]
+    ])],
+    rappel: [
+      ['Au présent, <i>nous</i> et <i>prendre</i> donnent…', 'nous prenons', 'Pas de <i>d</i> au pluriel.', ['nous prendons', 'nous prennons'], 'present-forme'],
+      ['La marque de l’imparfait dans <i>nous chantions</i> est…', '-i-', '<i>chant-i-ons</i>.', ['-ons', '-chant-'], 'temps-forme'],
+      ['La marque du futur dans <i>tu partiras</i> est…', '-r-', '<i>parti-r-as</i>.', ['-as', '-i-'], 'temps-forme']
+    ],
+    rappelVers: VERS('Former les temps ; futur antérieur et passé antérieur'),
+    observer: {
+      obs: '<p>Phileas Fogg et le colonel Proctor se défient dans un train.</p><ul><li><i>— C’<b>est</b> la station prochaine. Le train y <b>sera</b> dans une heure. Il y <b>stationnera</b> dix minutes.</i></li><li><i>— Soit, <b>répondit</b> Mr. Fogg. Je m’<b>arrêterai</b> à Plum-Creek.</i></li><li><i>Fix ne <b>pouvait</b> refuser, et Phileas Fogg <b>reprit</b> tranquillement son jeu interrompu.</i></li></ul>',
+      regle: '<ul><li>Les personnages parlent au <b>présent</b> (<i>est</i>) et au <b>futur</b> (<i>sera, m’arrêterai</i>).</li><li>Le narrateur raconte au <b>passé simple</b> (<i>répondit, reprit</i>) et décrit à l’<b>imparfait</b> (<i>pouvait</i>).</li><li>Chaque temps a ses marques : je les reconnais à la fin du verbe.</li></ul>',
+      hyp: { q: 'Qu’as-tu remarqué ?', o: ['Quatre temps différents se partagent le passage, et chacun a sa terminaison.', 'Tous les verbes sont au même temps.', 'Les personnages parlent au passé simple.'], r: 0 }
+    },
+    manip: [
+      trier('temps-simples', ['présent', 'imparfait', 'passé simple', 'futur'], [['il **rentre**', 0], ['il **rentrait**', 1], ['il **rentra**', 2], ['il **rentrera**', 3], ['ils **peuvent**', 0], ['ils **pouvaient**', 1], ['ils **purent**', 2], ['ils **pourront**', 3]],
+        ['La marque du temps à la fin du verbe.', 'La personne du verbe.', 'Le sens du verbe.'],
+        'Je regarde la fin : <em class="fx">-ait, -aient</em> (imparfait), <em class="fx">-ra, -ront</em> (futur), <em class="fx">-a, -it, -ut, -rent</em> (passé simple).'),
+      recrire('Changer le temps', 'Récris la phrase au temps demandé.', 'temps-simples', [
+        ['<i>Mr. Fogg se lève.</i> (passé simple)', 'Mr. Fogg se leva.|M. Fogg se leva.', '<i>-a</i> avec les verbes en <i>-er</i>.'],
+        ['<i>Le train s’arrête ici.</i> (futur)', 'Le train s’arrêtera ici.', 'Infinitif <i>arrêter</i> + <i>-a</i>.'],
+        ['<i>Les adversaires prennent leurs revolvers.</i> (imparfait)', 'Les adversaires prenaient leurs revolvers.', '<i>nous pren-ons → ils pren-aient</i>.'],
+        ['<i>Ils font un pari.</i> (passé simple)', 'Ils firent un pari.', '<i>faire</i> : <i>il fit, ils firent</i>.']
+      ])
+    ],
+    retenir: '<div class="tw"><table><tr><th></th><th>présent</th><th>imparfait</th><th>passé simple</th><th>futur</th></tr><tr><td>je</td><td>-e / -s</td><td>-ais</td><td>-ai / -is / -us</td><td>-rai</td></tr><tr><td>il, elle</td><td>-e / -t / -d</td><td>-ait</td><td>-a / -it / -ut</td><td>-ra</td></tr><tr><td>nous</td><td>-ons</td><td>-ions</td><td>-âmes / -îmes / -ûmes</td><td>-rons</td></tr><tr><td>ils, elles</td><td>-ent</td><td>-aient</td><td>-èrent / -irent / -urent</td><td>-ront</td></tr></table></div><ul><li><em class="fx">Je trouve d’abord le radical, puis j’ajoute la terminaison.</em></li><li><b class="notion">Imparfait</b> : radical de <i>nous</i> au présent (<i>nous prenons → je prenais</i>). <b class="notion">Futur</b> : infinitif, sauf radicaux spéciaux (<i>ser-, aur-, ir-, fer-, verr-, pourr-</i>).</li><li><b class="notion">Passé simple</b> à savoir : <i>il fut, il eut, il fit, il vit, il prit, il vint, il put, il sut</i>.</li><li><i>je</i> : <i>-ai</i> au passé simple (<i>je fermai</i>), <i>-ais</i> à l’imparfait (<i>je fermais</i>). Je remplace par <i>il</i> : <i>il ferma</i> ou <i>il fermait</i> ?</li></ul>',
+    exos: [
+      choix('À quel temps ?', 'Donne le temps du verbe en gras.', 'temps-simples', [
+        ['<i>Le conducteur <b>accourut</b>.</i>', 'passé simple', '<i>-ut</i> : passé simple de <i>accourir</i>.'],
+        ['<i>Passepartout l’<b>accompagnait</b>.</i>', 'imparfait', '<i>-ait</i>.'],
+        ['<i>Vous y <b>resterez</b> !</i>', 'futur', '<i>-rez</i>.'],
+        ['<i>Je <b>dis</b> six mois, répondit Mr. Fogg.</i>', 'présent', 'Fogg parle : <i>je dis</i>, au moment où il parle.'],
+        ['<i>À onze heures, le sifflet <b>annonça</b> l’arrivée.</i>', 'passé simple', '<i>-a</i>, sans <i>-r-</i> de futur.']
+      ], ['présent', 'imparfait', 'passé simple', 'futur']),
+      ecrire('Conjuguer', 'Écris le verbe au temps demandé.', 'temps-simples', [
+        ['<i>Soudain, ils ___ un cri.</i> (entendre, passé simple)', 'entendirent', '<i>il entendit, ils entendirent</i>.'],
+        ['<i>Demain, nous ___ le train.</i> (prendre, futur)', 'prendrons', 'Infinitif sans <i>e</i> : <i>prendr-ons</i>.'],
+        ['<i>Autrefois, vous ___ en bateau.</i> (voyager, imparfait)', 'voyagiez', 'Pas de <i>e</i> devant <i>i</i>.'],
+        ['<i>Aujourd’hui, le héros ___ sa valise.</i> (faire, présent)', 'fait', '<i>il fait</i>.'],
+        ['<i>Le lendemain, il ___ malade.</i> (être, passé simple)', 'fut', '<i>il fut, ils furent</i>.']
+      ]),
+      choix('Imparfait ou passé simple avec <i>je</i>', 'Remplace <i>je</i> par <i>il</i> pour entendre la différence.', 'ps-imparfait', [
+        ['<i>Tout à coup, je ___ une ombre.</i>', 'remarquai', '<i>Tout à coup, il remarqua</i> : passé simple, <i>-ai</i>.', ['remarquais', 'remarquerai']],
+        ['<i>Chaque matin, je ___ les wagons.</i>', 'comptais', '<i>Chaque matin, il comptait</i> : habitude, imparfait.', ['comptai', 'compterai']],
+        ['<i>Je ___ quand le train s’arrêta.</i>', 'rêvais', '<i>Il rêvait quand…</i> : action en cours, imparfait.', ['rêvai', 'rêverai']],
+        ['<i>Ce jour-là, je ___ mon chapeau et je partis.</i>', 'posai', '<i>Il posa et il partit</i> : passé simple.', ['posais', 'poserai']]
+      ])
+    ],
+    reflexe: { consigne: 'Quel temps ?', options: ['présent', 'imparfait', 'passé simple', 'futur'], err: 'temps-simples', cible: 50,
+      items: [['il fera', 'futur'], ['il fit', 'passé simple'], ['il faisait', 'imparfait'], ['il fait', 'présent'], ['ils purent', 'passé simple'], ['nous prenions', 'imparfait'], ['tu verras', 'futur'], ['elle prend', 'présent'], ['il vint', 'passé simple'], ['je saurai', 'futur'], ['vous dites', 'présent'], ['ils étaient', 'imparfait']] },
+    loin: { lots: ['conjugaisons', 'passe-simple', 'temps-valeurs'] }
+  }, sortie: [
+    ['V02', '<i>Ils ___ la vérité.</i> (connaitre, présent)', 'connaissent', '<i>il connait, ils connaissent</i>.', ['connaient', 'connaitront'], 'present-forme'],
+    ['V02', '<i>Elle ___ son pain.</i> (couper, présent)', 'coupe', '<i>-e</i> pour un verbe en <i>-er</i>.', ['coupa', 'coupait'], 'present-forme'],
+    ['V03', '<i>nous étudions</i> à l’imparfait donne…', 'nous étudiions', 'Radical <i>étudi-</i> + <i>-ions</i> : deux <i>i</i>.', ['nous étudions', 'nous étudierons']],
+    ['V04', 'Le futur de <i>il envoie</i> est…', 'il enverra', 'Radical spécial : <i>enverr-</i>.', ['il envoiera', 'il envoya']],
+    ['V05', 'Le passé simple de <i>ils voient</i> est…', 'ils virent', '<i>voir</i> : <i>il vit, ils virent</i>.', ['ils voyèrent', 'ils verront'], 'ps-forme']
+  ] },
+
+  /* ------------------------------------------------------------ Négation et exclamation */
+  { dom: 'P', s: {
+    id: '5-P6', titre: 'Varier la négation, s’exclamer', sub: 'Choisir entre <i>ne… pas, jamais, plus, rien, personne, que</i> ; ne pas oublier <i>ne</i> à l’écrit ; faire sentir une émotion avec la forme exclamative.', notions: ['P04', 'P03'],
+    bases: {
+      cours: '<div class="cle-box"><p class="cle">La <span class="etiq c1">négation</span> a <b>deux mots</b>. Le premier est toujours <b>ne</b> (ou <b>n’</b>). Le deuxième change le sens : <i>pas, jamais, plus, rien, personne</i>.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Il mange encore.</i> Je veux dire le contraire.</p><ol><li>Je repère le verbe : <i>mange</i>.</li><li>Le contraire de <i>encore</i>, c’est <i>ne… plus</i>.</li><li>J’entoure le verbe : <em class="fx"><i>Il <b>ne</b> mange <b>plus</b>.</i></em></li></ol></div></div>',
+      items: [
+        ['Le contraire de <i>toujours</i> est…', 'ne… jamais', '<i>Il rit toujours / Il ne rit jamais.</i>', ['ne… plus', 'ne… rien']],
+        ['Le contraire de <i>quelque chose</i> est…', 'ne… rien', '<i>Il voit quelque chose / Il ne voit rien.</i>', ['ne… personne', 'ne… pas encore']],
+        ['Quelle phrase est bien écrite ?', 'Je ne sais pas.', 'À l’écrit, on met les deux mots.', ['Je sais pas.', 'Je ne pas sais.']],
+        ['<i>Quelle chance !</i> exprime…', 'un sentiment', 'C’est la forme exclamative.', ['une question', 'un ordre'], 'types-phrase']
+      ]
+    },
+    defi: [choix('Les pièges', PIEGES, 'negation', [
+      ['<i>Il <b>ne</b> m’a donné <b>que</b> deux heures.</i> (d’après Molière) Cette phrase veut dire…', 'Il m’a donné seulement deux heures.', '<i>ne… que</i> n’est pas une vraie négation : il veut dire <i>seulement</i>.', ['Il ne m’a pas donné deux heures.', 'Il m’a donné plus de deux heures.']],
+      ['<i>Je crains qu’il <b>ne</b> vienne.</i> Celui qui parle a peur…', 'qu’il vienne', 'Ici, <i>ne</i> seul ne nie rien : on peut le supprimer.', ['qu’il ne vienne pas', 'de venir']],
+      ['Quelle phrase est correcte ?', 'Personne n’est venu.', '<i>Personne</i> peut être sujet, mais il faut toujours <i>ne</i> (<i>n’</i>), et pas de <i>pas</i>.', ['Personne est venu.', 'Personne n’est pas venu.']],
+      ['<i>On … entend rien.</i> Que manque-t-il ?', 'n’', 'On entend la liaison <i>on [n] entend</i>, mais il y a une négation (<i>rien</i>) : <i>on <b>n’</b>entend rien</i>.', ['rien ne manque', 'en']]
+    ])],
+    rappel: [
+      ['<i>Va racheter mon fils.</i> est une phrase…', 'impérative', 'Géronte donne un ordre.', ['déclarative', 'interrogative'], 'types-phrase'],
+      ['Au passé composé, <i>ne… pas</i> entoure…', 'l’auxiliaire', '<i>Il n’<b>a</b> pas compris.</i>', ['le participe passé', 'le sujet']],
+      ['<i>Quel</i> dans <i>Quel malheur !</i> s’accorde avec…', 'malheur', 'Masculin singulier.', ['rien', 'le verbe'], 'gn-accord']
+    ],
+    rappelVers: VERS('Énonciation, discours direct, ponctuation'),
+    observer: {
+      obs: '<p>Scapin fait croire à Géronte que des Turcs ont enlevé son fils. Lis à voix haute.</p><ul><li><i>GÉRONTE. — Ah ! le pendard de Turc ! m’assassiner de la façon !</i></li><li><i>SCAPIN. — Ce sont des gens qui <b>n’</b>entendent <b>point</b> de raison.</i></li><li><i>SCAPIN. — Il <b>ne</b> m’a donné <b>que</b> deux heures.</i></li><li><i>GÉRONTE. — Que diable allait-il faire dans cette galère ?</i></li></ul>',
+      regle: '<ul><li>La négation a deux mots : <i>ne… point</i> (ancien), <i>ne… pas</i>, <i>ne… jamais</i>…</li><li><i>ne… que</i> veut dire <i>seulement</i>.</li><li>La <b>forme exclamative</b> fait sentir la colère, la peur ou la joie : <i>Ah ! le pendard de Turc !</i> Elle peut se passer de verbe.</li></ul>',
+      hyp: { q: 'Qu’as-tu remarqué ?', o: ['La négation n’a pas toujours le mot « pas », et les exclamations montrent l’émotion de Géronte.', 'Toutes les phrases négatives contiennent « pas ».', 'Les phrases exclamatives posent des questions.'], r: 0 }
+    },
+    manip: [
+      trier('negation', ['négation', 'restriction (seulement)'], [['Il **ne** donne **pas** son argent.', 0], ['Il **ne** lui reste **qu’**un écu.', 1], ['Je **ne** le reverrai **jamais**.', 0], ['Il **n’**aime **que** l’argent.', 1], ['Il **n’**a **plus** d’espoir.', 0], ['Je **ne** veux **que** la vérité.', 1]],
+        ['Le sens : non, ou bien seulement.', 'La place du verbe.', 'La présence de ne.'],
+        '<i>ne… que</i> se remplace par <em class="fx">seulement</em> : <i>Il aime seulement l’argent.</i> Les autres disent <em class="fx">non</em>.'),
+      recrire('Dire le contraire', 'Récris à la forme négative, avec le contraire du mot en gras.', 'negation', [
+        ['<i>Géronte donne <b>toujours</b> de l’argent.</i>', 'Géronte ne donne jamais d’argent.|Géronte ne donne jamais de l’argent.', '<i>toujours / ne… jamais</i> ; <i>de l’argent</i> devient <i>d’argent</i>.'],
+        ['<i>Il voit <b>quelqu’un</b>.</i>', 'Il ne voit personne.', '<i>quelqu’un / ne… personne</i>.'],
+        ['<i>Il a <b>tout</b> compris.</i>', 'Il n’a rien compris.', '<i>tout / ne… rien</i> ; <i>rien</i> se place après l’auxiliaire.'],
+        ['<i>Son fils est <b>encore</b> prisonnier.</i>', 'Son fils n’est plus prisonnier.', '<i>encore / ne… plus</i>.']
+      ])
+    ],
+    retenir: '<p class="ex-ligne centre">Il <b>ne</b> rit <b>pas</b> · <b>jamais</b> · <b>plus</b> · Il <b>ne</b> dit <b>rien</b> · Il <b>ne</b> voit <b>personne</b></p><ul><li>La <b class="notion">forme négative</b> a <b>deux mots</b>. <em class="fx">À l’écrit, je n’oublie jamais <i>ne</i> ou <i>n’</i></em>, même après <i>on</i> : <i>on n’entend rien</i>.</li><li>Je choisis le second mot selon le sens : <i>toujours / ne… jamais ; encore / ne… plus ; quelque chose / ne… rien ; quelqu’un / ne… personne</i>.</li><li><i>Personne, rien, aucun</i> peuvent être en tête : <i>Personne <b>ne</b> répond.</i></li><li><i>ne… que</i> veut dire <b>seulement</b> : c’est une restriction.</li><li>La <b class="notion">forme exclamative</b> exprime une émotion : <i>Quel… ! Que… ! Comme… !</i>, ou une phrase sans verbe : <i>Maudite galère !</i></li></ul>',
+    exos: [
+      choix('Choisir la négation', 'Choisis ce qui convient au sens.', 'negation', [
+        ['<i>J’ai cherché partout, mais je ___ ma bourse.</i>', 'ne trouve plus', 'Je l’avais, je ne l’ai plus.', ['trouve plus', 'ne trouve que']],
+        ['<i>Il est seul : il ___ à qui parler.</i>', 'n’a personne', '<i>ne… personne</i> : aucun être humain.', ['n’a rien', 'a personne']],
+        ['<i>Avare, il ___ aux pauvres.</i>', 'ne donne jamais rien', 'On peut combiner <i>jamais</i> et <i>rien</i> avec un seul <i>ne</i>.', ['donne jamais rien', 'ne donne pas jamais rien']],
+        ['<i>Elle est petite : elle ___ trois ans.</i>', 'n’a que', 'Elle a seulement trois ans.', ['n’a pas que', 'n’a plus']]
+      ]),
+      ecrire('Ne ou n’ ? ou rien ?', 'Complète par <i>ne</i> ou <i>n’</i>. Si rien ne manque, écris <i>0</i>.', 'negation', [
+        ['<i>On ___ a pas le choix.</i>', 'n’|n\'', '<i>pas</i> : il y a une négation, donc <i>n’</i>.'],
+        ['<i>On ___ arrive bientôt.</i>', '0|rien', 'Pas de négation : <i>il arrive bientôt</i>. On entend seulement la liaison.'],
+        ['<i>Rien ___ va plus.</i>', 'ne', '<i>Rien</i> est sujet : il faut quand même <i>ne</i>.'],
+        ['<i>Je ___ parlerai à personne.</i>', 'ne', '<i>ne… personne</i>.']
+      ]),
+      recrire('S’exclamer comme Géronte', 'Transforme en phrase exclamative avec le mot entre parenthèses.', 'types-phrase', [
+        ['<i>Cette galère est maudite.</i> (Quelle)', 'Quelle maudite galère !|Quelle galère maudite !', '<i>Quelle</i> s’accorde avec <i>galère</i>.'],
+        ['<i>Il est avare.</i> (Comme)', 'Comme il est avare !', '<i>Comme</i> en tête, <i>!</i> à la fin.'],
+        ['<i>Vous êtes cruel.</i> (Que)', 'Que vous êtes cruel !', '<i>Que</i> en tête, le sujet reste avant le verbe.']
+      ])
+    ],
+    reflexe: { consigne: 'La phrase est-elle bien écrite ?', options: ['oui', 'non'], err: 'negation', cible: 45,
+      items: [['Je sais pas.', 'non'], ['Il ne viendra plus.', 'oui'], ['Personne a répondu.', 'non'], ['On n’a rien vu.', 'oui'], ['Il a pas dormi.', 'non'], ['Rien ne bouge.', 'oui'], ['Je n’ai que toi.', 'oui'], ['Tu manges jamais.', 'non'], ['Aucun élève n’est absent.', 'oui'], ['On a jamais peur.', 'non'], ['Elle ne parle à personne.', 'oui'], ['C’est pas vrai.', 'non']] },
+    loin: { lots: ['la-phrase-5e', 'la-phrase'] }
+  }, sortie: [
+    ['P04', '<i>Il travaille encore.</i> à la forme négative donne…', 'Il ne travaille plus.', '<i>encore / ne… plus</i>.', ['Il ne travaille jamais.', 'Il travaille plus.']],
+    ['P04', 'Quelle phrase veut dire <i>seulement</i> ?', 'Je ne bois que de l’eau.', '<i>ne… que</i> = seulement.', ['Je ne bois pas d’eau.', 'Je ne bois plus d’eau.']],
+    ['P04', 'Quelle phrase est bien écrite ?', 'On n’entend personne.', 'Il y a une négation : il faut <i>n’</i>.', ['On entend personne.', 'On n’entend pas personne.']],
+    ['P03', '<i>Que diable allait-il faire dans cette galère ?</i> est une phrase…', 'interrogative', 'Point d’interrogation et sujet après le verbe ; on y sent aussi la colère.', ['déclarative', 'impérative'], 'types-phrase'],
+    ['P03', '<i>Je vous prie de vous taire.</i> Le type de cette phrase est…', 'déclaratif, mais elle sert à donner un ordre', 'Un même but peut passer par plusieurs types de phrases.', ['impératif', 'interrogatif'], 'types-phrase']
+  ] },
+
+  /* ------------------------------------------------------------ Synonymes et antonymes */
+  { dom: 'L', s: {
+    id: '5-L4', titre: 'Nuancer avec les synonymes et les antonymes', sub: 'Choisir entre des synonymes selon la force, le jugement ou le niveau de langue ; trouver l’antonyme qui convient au contexte ; éviter <i>faire, dire, avoir, chose</i>.', notions: ['L05'],
+    bases: {
+      cours: '<div class="cle-box"><p class="cle">Deux <span class="etiq c1">synonymes</span> ont un sens proche, mais ils ne sont pas toujours <b>interchangeables</b>. Je choisis celui qui convient à la phrase.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Phileas Fogg parlait peu. C’était un homme…</i></p><ol><li>Je cherche des adjectifs proches : <i>muet, silencieux</i>.</li><li><i>muet</i> : il ne peut pas parler. <i>silencieux</i> : il parle peu.</li><li>Fogg peut parler : <em class="fx">j’écris <i>silencieux</i></em>.</li></ol></div></div>',
+      items: [
+        ['Un synonyme de <i>mystérieux</i> est…', 'énigmatique', 'Qu’on ne comprend pas bien.', ['clair', 'mystère']],
+        ['L’antonyme de <i>avare</i> est…', 'généreux', 'Qui donne facilement.', ['radin', 'pauvre']],
+        ['Lequel est familier ?', 'un bouquin', '<i>bouquin</i> est familier, <i>livre</i> est courant.', ['un livre', 'un ouvrage'], 'niveaux-langue'],
+        ['Lequel est le plus fort ?', 'furieux', '<i>mécontent → fâché → furieux</i>.', ['mécontent', 'fâché'], 'intensite']
+      ]
+    },
+    defi: [choix('Les pièges', PIEGES, 'synonymes', [
+      ['Dans <i>un homme maigre</i> et <i>un homme mince</i>, quel adjectif est plutôt un reproche ?', 'maigre', 'Les deux ont un sens proche, mais <i>maigre</i> est péjoratif et <i>mince</i> mélioratif.', ['mince', 'aucun des deux']],
+      ['<i>une réponse sèche</i> : l’antonyme de <i>sèche</i> est…', 'aimable', 'Au sens figuré, une réponse sèche est froide, peu aimable.', ['mouillée', 'humide']],
+      ['<i>Il a <b>fait</b> une faute.</i> Quel verbe plus précis convient ?', 'commis', 'On <i>commet</i> une faute ; les autres verbes ne vont pas avec ce nom.', ['fabriqué', 'construit']],
+      ['Quel couple <b>n’est pas</b> formé d’antonymes ?', 'prodigue / dépensier', 'Les deux mots désignent quelqu’un qui dépense trop : ce sont des synonymes.', ['prodigue / avare', 'bref / long']]
+    ])],
+    rappel: [
+      ['Des synonymes sont des mots…', 'de sens proche', 'Et de la même classe grammaticale.', ['de sens contraire', 'qui se prononcent pareil']],
+      ['Le préfixe de <i>invisible</i> forme…', 'un antonyme', '<i>in-</i> : pas visible.', ['un synonyme', 'un homonyme'], 'formation'],
+      ['<i>silencieusement</i> est de la même famille que…', 'silence', 'Même radical.', ['cil', 'science'], 'formation']
+    ],
+    rappelVers: VERS('Champ lexical ; figures de style'),
+    observer: {
+      obs: '<p>Jules Verne présente Phileas Fogg.</p><ul><li><i>À l’un des plus grands orateurs qui honorent l’Angleterre, succédait donc ce Phileas Fogg, personnage <b>énigmatique</b>, dont on ne savait rien.</i></li><li><i>Il parlait aussi peu que possible, et semblait d’autant plus <b>mystérieux</b> qu’il était <b>silencieux</b>.</i></li><li><i>Il n’était <b>prodigue</b> de rien, mais non <b>avare</b>.</i></li></ul>',
+      regle: '<ul><li><i>énigmatique</i> et <i>mystérieux</i> sont des <b>synonymes</b> : Verne varie ses mots pour insister sans se répéter.</li><li><i>prodigue</i> (qui dépense sans compter) et <i>avare</i> (qui ne dépense rien) sont des <b>antonymes</b> : ils situent Fogg entre les deux.</li></ul>',
+      hyp: { q: 'Qu’as-tu remarqué ?', o: ['L’auteur emploie des mots proches et des mots contraires pour faire un portrait précis.', 'L’auteur répète toujours le même adjectif.', 'Tous les mots en gras ont le même sens.'], r: 0 }
+    },
+    manip: [
+      trier('synonymes', ['neutre', 'mélioratif (éloge)', 'péjoratif (reproche)'], [['un livre', 0], ['un chef-d’œuvre', 1], ['un torchon', 2], ['une maison', 0], ['un palais', 1], ['un taudis', 2], ['parler', 0], ['charmer son public', 1], ['bavasser', 2]],
+        ['Le jugement que porte le mot.', 'La classe du mot.', 'La longueur du mot.'],
+        'Des mots de sens proche peuvent être <em class="fx">neutres</em>, faire un <em class="fx">éloge</em> ou un <em class="fx">reproche</em>.'),
+      choix('Essayer dans la phrase', 'Un seul synonyme convient dans la phrase. Essaie-les tous.', 'synonymes', [
+        ['<i>Fogg menait une vie <b>réglée</b> comme une horloge.</i>', 'régulière', 'Toujours les mêmes gestes, aux mêmes heures.', ['payée', 'résolue']],
+        ['<i>Il habitait une maison <b>calme</b>.</i>', 'tranquille', 'Pour un lieu, <i>tranquille</i> convient.', ['patiente', 'immobile']],
+        ['<i>Il donnait des réponses <b>brèves</b>.</i>', 'courtes', 'Pour des paroles : <i>courtes</i>.', ['petites', 'basses']],
+        ['<i>Son <b>visage</b> ne montrait rien.</i> (langue soutenue)', 'physionomie', '<i>physionomie</i> est soutenu ; <i>frimousse</i> est affectueux, <i>tronche</i> familier.', ['tronche', 'frimousse'], 'niveaux-langue']
+      ])
+    ],
+    retenir: '<p class="ex-ligne centre">mécontent → fâché → <b>furieux</b> · prodigue ≠ <b>avare</b></p><ul><li>Des <b class="notion">synonymes</b> ont un sens proche, mais diffèrent par leur <b>force</b> (<i>fâché, furieux</i>), leur <b>jugement</b> (<i>mince, maigre</i>) ou leur <b>niveau de langue</b> (<i>livre, bouquin</i>).</li><li>Des <b class="notion">antonymes</b> s’opposent. <em class="fx">L’antonyme dépend du contexte</em> : <i>un pain sec / moelleux, une réponse sèche / aimable</i>.</li><li>Pour choisir, j’<b>essaie le mot dans la phrase</b>, puis je relis.</li><li>Je remplace <i>faire, dire, avoir, être, chose</i> par des mots <b>précis</b> : <i>faire une erreur → commettre une erreur</i>.</li></ul>',
+    exos: [
+      choix('Du plus faible au plus fort', 'Quel mot est le plus fort ?', 'intensite', [
+        ['<i>surpris, stupéfait, étonné</i>', 'stupéfait', 'On ne peut plus rien dire tant on est surpris.', ['surpris', 'étonné']],
+        ['<i>une dispute, une bataille, une guerre</i>', 'une guerre', 'Elle dure et oppose des peuples.', ['une dispute', 'une bataille']],
+        ['<i>épuisé, las, fatigué</i>', 'épuisé', 'On n’a plus aucune force.', ['las', 'fatigué']],
+        ['<i>apprécier, adorer, aimer</i>', 'adorer', 'Aimer énormément.', ['apprécier', 'aimer']]
+      ]),
+      choix('L’antonyme en contexte', 'Quel mot dit le contraire, dans cette phrase ?', 'synonymes', [
+        ['<i>un homme <b>habile</b></i>', 'maladroit', 'Contraire de celui qui réussit ce qu’il fait.', ['malade', 'agile']],
+        ['<i>une voix <b>claire</b></i>', 'sourde', 'Une voix qu’on entend mal.', ['sombre', 'foncée']],
+        ['<i>un élève <b>brillant</b></i>', 'médiocre', 'Sens figuré : dont les résultats sont faibles.', ['terne', 'éteint']],
+        ['<i>un caractère <b>doux</b></i>', 'violent', 'Pour une personne : violent, dur.', ['salé', 'rugueux']]
+      ]),
+      recrire('Remplacer un mot trop vague', 'Récris la phrase avec le verbe précis entre parenthèses, au même temps.', 'vocabulaire', [
+        ['<i>Fogg <b>fait</b> un long voyage.</i> (entreprendre)', 'Fogg entreprend un long voyage.', '<i>entreprendre</i> se conjugue comme <i>prendre</i>.'],
+        ['<i>Il <b>avait</b> une grande maison.</i> (posséder)', 'Il possédait une grande maison.', 'Imparfait : <i>-ait</i>.'],
+        ['<i>« Je pars », <b>dit</b>-il tout bas.</i> (murmurer, au passé simple)', '« Je pars », murmura-t-il tout bas.|« Je pars », murmura-t-il.', 'Avec <i>-a</i>, on ajoute <i>-t-</i> devant <i>il</i>.']
+      ])
+    ],
+    reflexe: { consigne: 'Synonymes ou antonymes ?', options: ['synonymes', 'antonymes'], err: 'synonymes', cible: 40,
+      items: [['bref / court', 'synonymes'], ['avare / généreux', 'antonymes'], ['énigme / mystère', 'synonymes'], ['humble / orgueilleux', 'antonymes'], ['accroitre / diminuer', 'antonymes'], ['courage / bravoure', 'synonymes'], ['fréquent / rare', 'antonymes'], ['demeurer / habiter', 'synonymes'], ['audacieux / timide', 'antonymes'], ['réussite / échec', 'antonymes'], ['pénible / difficile', 'synonymes'], ['ôter / enlever', 'synonymes']] },
+    loin: { lots: ['relations-mots', 'vocabulaire-5e'] }
+  }, sortie: [
+    ['L05', 'Quel synonyme de <i>vieux</i> est un reproche ?', 'vieillot', 'Le suffixe <i>-ot</i> rend le mot péjoratif.', ['ancien', 'âgé']],
+    ['L05', 'Dans <i>une explication obscure</i>, l’antonyme de <i>obscure</i> est…', 'claire', 'Une explication qu’on comprend bien.', ['éclairée', 'sombre']],
+    ['L05', 'Dans quelle série les mots vont-ils du plus faible au plus fort ?', 'inquiet, effrayé, terrifié', 'La peur augmente.', ['terrifié, effrayé, inquiet', 'effrayé, inquiet, terrifié'], 'intensite']
+  ] }
+  ]);
+})();
+
+;
+/* 4ᵉ : trois étapes ajoutées (24/12/2026). Voir completer.js. Extraits : Maupassant (« Le Horla »), Montesquieu (Lettres persanes). */
+(function () {
+  const F = window.COMPLETER, { choix, ecrire, recrire, etiqueter, trier } = F;
+  const VERS = t => 'Si tu as fait une erreur sur une question, relis l’étape « ' + t + ' ».';
+  const PIEGES = 'Des phrases plus difficiles, avec des pièges.';
+
+  F.etapes('n4', [
+  /* ------------------------------------------------------------ L'adverbe : intensité et orthographe */
+  { dom: 'P', s: {
+    id: '4-P6', titre: 'L’adverbe : intensité et orthographe', sub: 'Dire quel mot l’adverbe modifie ; graduer l’intensité avec <i>peu, assez, très, trop, si, tellement</i> ; écrire <i>-amment</i> ou <i>-emment</i>.', notions: ['P22'],
+    bases: {
+      cours: '<div class="cle-box"><p class="cle">Un <span class="etiq c1">adverbe</span> est invariable. Pour écrire un adverbe où j’entends <b>[amɑ̃]</b>, je regarde la fin de l’<span class="etiq c2">adjectif</span>.</p><div class="ex-resolu"><p><b>Exemple.</b> J’écris l’adverbe de <i>violent</i>.</p><ol><li>L’adjectif : <i>viol<b>ent</b></i>, avec un <b>e</b>.</li><li>Je garde cette voyelle : <i>viol<b>e</b>…</i></li><li>J’ajoute <i>-mment</i> : <em class="fx"><i>viol<b>emment</b></i></em>. On prononce pourtant [amɑ̃].</li></ol></div></div>',
+      items: [
+        ['<i>méchant</i> donne…', 'méchamment', 'Adjectif en <i>-ant</i> : <i>-amment</i>.', ['méchemment', 'méchantment']],
+        ['<i>prudent</i> donne…', 'prudemment', 'Adjectif en <i>-ent</i> : <i>-emment</i>.', ['prudamment', 'prudentement']],
+        ['Dans <i>une allée très étroite</i>, <i>très</i> modifie…', 'étroite', 'Étroite à quel point ? Très.', ['allée', 'une'], 'adverbe'],
+        ['Quel adverbe marque la plus forte intensité ?', 'extrêmement', '<i>peu → assez → très → extrêmement</i>.', ['assez', 'peu'], 'adverbe']
+      ]
+    },
+    defi: [choix('Les pièges', PIEGES, 'adverbe-ment', [
+      ['L’adverbe de <i>lent</i> est…', 'lentement', 'Exception : <i>lent</i> suit la règle du féminin, <i>lente → lentement</i>.', ['lemment', 'lenment']],
+      ['<i>Il est <b>trop</b> fatigué pour marcher.</i> Cette phrase veut dire…', 'qu’il ne marchera pas', '<i>trop</i> dépasse la limite : il annonce une conséquence négative. <i>très</i> ne le dit pas.', ['qu’il marchera quand même', 'qu’il est un peu fatigué'], 'adverbe'],
+      ['Dans quelle phrase <i>si</i> est-il un adverbe d’intensité ?', 'Mon corps était si las !', '<i>si las</i> = <i>tellement las</i>. Ailleurs, <i>si</i> introduit une condition ou une question.', ['Si je dors, je rêve.', 'Je me demande si je suis fou.'], 'adverbe'],
+      ['<i>notamment</i> s’écrit avec un <i>a</i> parce qu’il vient…', 'du verbe noter (notant)', 'Même règle que <i>-ant</i> : <i>notant → notamment</i>.', ['de l’adjectif notent', 'du nom note'], 'adverbe-ment']
+    ])],
+    rappel: [
+      ['L’adverbe de <i>sérieux</i> est…', 'sérieusement', 'Féminin <i>sérieuse</i> + <i>-ment</i>.', ['sérieument', 'sérieuxment']],
+      ['L’adverbe de <i>poli</i> est…', 'poliment', 'Voyelle au masculin : pas de <i>e</i>.', ['poliement', 'polimment']],
+      ['Un adverbe est toujours…', 'invariable', 'Il ne s’accorde jamais (sauf <i>tout</i>, vu en 3ᵉ).', ['au pluriel', 'devant un nom'], 'adverbe']
+    ],
+    rappelVers: VERS('Dérivation et changement de classe ; néologismes, emprunts'),
+    observer: {
+      obs: '<p>Le narrateur du « Horla » se promène en forêt. Observe les adverbes.</p><ul><li><i>[…] entre deux armées d’arbres <b>démesurément</b> hauts qui mettaient un toit vert, épais, <b>presque</b> noir, entre le ciel et moi.</i></li><li><i>Je me retournai <b>brusquement</b>. […] Je ne vis derrière moi que la droite et large allée, vide, haute, <b>redoutablement</b> vide.</i></li><li><i>Je me mis à tourner sur un talon, <b>très vite</b>, comme une toupie.</i></li></ul>',
+      regle: '<ul><li><i>démesurément, presque, redoutablement</i> modifient des <b>adjectifs</b> : ils en règlent la force.</li><li><i>brusquement</i> modifie un <b>verbe</b> ; <i>très</i> modifie l’adverbe <i>vite</i>.</li><li>L’adverbe d’intensité fait monter l’angoisse : <i>vide, haute, <b>redoutablement</b> vide</i>.</li></ul>',
+      hyp: { q: 'Qu’as-tu remarqué ?', o: ['Certains adverbes règlent la force de l’adjectif et rendent la forêt plus inquiétante.', 'Tous les adverbes modifient un verbe.', 'Les adverbes décrivent des couleurs.'], r: 0 }
+    },
+    manip: [
+      trier('adverbe-ment', ['-amment', '-emment'], [['élégant', 0], ['patient', 1], ['brillant', 0], ['fréquent', 1], ['constant', 0], ['évident', 1], ['bruyant', 0], ['récent', 1]],
+        ['La voyelle de la fin de l’adjectif : -ant ou -ent.', 'Le son qu’on entend à la fin de l’adverbe.', 'Le nombre de syllabes.'],
+        'On entend [amɑ̃] dans les deux cas. Seule la fin de l’<em class="fx">adjectif</em> aide : <i>élégant → élégamment, patient → patiemment</i>.'),
+      choix('Quel mot est modifié ?', 'Trouve le mot que modifie l’adverbe en gras.', 'adverbe', [
+        ['<i>Je me sens <b>vraiment</b> souffrant.</i>', 'souffrant', 'Il renforce l’adjectif.', ['Je', 'sens']],
+        ['<i>Il me sembla qu’on marchait <b>tout</b> près.</i>', 'près', 'L’adverbe <i>tout</i> renforce l’adverbe <i>près</i>.', ['marchait', 'sembla']],
+        ['<i>J’essaye <b>vainement</b> de crier.</i>', 'essaye', 'J’essaye comment ? Vainement.', ['crier', 'J’']],
+        ['<i>La forêt était <b>trop</b> silencieuse.</i>', 'silencieuse', 'Silencieuse à quel point ? Trop.', ['forêt', 'était']]
+      ])
+    ],
+    retenir: '<p class="ex-ligne centre">brill<b>ant</b> → brill<b>amment</b> · viol<b>ent</b> → viol<b>emment</b></p><ul><li>L’<b class="notion">adverbe</b> modifie un <b>verbe</b>, un <b>adjectif</b>, un autre <b>adverbe</b> ou toute la phrase.</li><li>Les <b>adverbes d’intensité</b> règlent la force d’un mot : <i>à peine, peu, assez, très, si, trop, extrêmement</i>.</li><li><em class="fx">J’entends [amɑ̃] : je regarde l’adjectif</em>. <i>-ant</i> donne <b>-amment</b> ; <i>-ent</i> donne <b>-emment</b>. Toujours deux <i>m</i>.</li><li>Exceptions : <i>lent → lentement, présent → présentement</i>.</li></ul>',
+    exos: [
+      ecrire('Écrire l’adverbe', 'Forme l’adverbe à partir de l’adjectif.', 'adverbe-ment', [
+        ['<i>constant</i> → ___', 'constamment', '<i>-ant → -amment</i>.'],
+        ['<i>différent</i> → ___', 'différemment', '<i>-ent → -emment</i>.'],
+        ['<i>puissant</i> → ___', 'puissamment', '<i>-ant → -amment</i>.'],
+        ['<i>apparent</i> → ___', 'apparemment', '<i>-ent → -emment</i>.'],
+        ['<i>confus</i> → ___', 'confusément', 'Quelques adverbes prennent un <i>é</i> : <i>confusément, précisément, profondément</i>.']
+      ]),
+      choix('Régler l’intensité', 'Choisis l’adverbe qui convient au sens.', 'adverbe', [
+        ['<i>Je distinguais ___ les lettres : je ne pouvais plus lire.</i>', 'à peine', 'Presque pas.', ['très', 'beaucoup']],
+        ['<i>Il était ___ effrayé qu’il s’assit.</i>', 'si', '<i>si… que</i> : intensité et conséquence.', ['très', 'assez']],
+        ['<i>Ce bruit est ___ léger pour me réveiller.</i>', 'trop', '<i>trop… pour</i> : la limite est dépassée.', ['très', 'si']],
+        ['<i>Il était ___ fatigué : il marcha encore deux heures sans peine.</i>', 'peu', 'La suite montre que la fatigue est faible.', ['trop', 'extrêmement']]
+      ]),
+      recrire('Remplacer par un adverbe', 'Remplace le groupe en gras par un adverbe en <i>-ment</i>.', 'adverbe-ment', [
+        ['<i>Il attendit <b>avec patience</b>.</i>', 'Il attendit patiemment.', '<i>patient → patiemment</i>.'],
+        ['<i>Il ferma la porte <b>avec prudence</b>.</i>', 'Il ferma la porte prudemment.|Il ferma prudemment la porte.', '<i>prudent → prudemment</i>.'],
+        ['<i>Il parlait <b>avec élégance</b>.</i>', 'Il parlait élégamment.', '<i>élégant → élégamment</i>.']
+      ])
+    ],
+    reflexe: { consigne: 'Comment finit l’adverbe ?', options: ['-amment', '-emment', '-ement'], err: 'adverbe-ment', cible: 45,
+      items: [['violent', '-emment'], ['courant', '-amment'], ['doux', '-ement'], ['récent', '-emment'], ['lent', '-ement'], ['savant', '-amment'], ['brusque', '-ement'], ['fréquent', '-emment'], ['méchant', '-amment'], ['prudent', '-emment'], ['froid', '-ement'], ['abondant', '-amment']] },
+    loin: { lots: ['natures-de-mots', 'formation-des-mots'] }
+  }, sortie: [
+    ['P22', 'L’adverbe de <i>intelligent</i> s’écrit…', 'intelligemment', '<i>-ent → -emment</i>.', ['intelligamment', 'intelligement']],
+    ['P22', 'L’adverbe de <i>bruyant</i> s’écrit…', 'bruyamment', '<i>-ant → -amment</i>.', ['bruyemment', 'bruyament']],
+    ['P22', 'Dans <i>une nuit affreusement longue</i>, l’adverbe modifie…', 'longue', 'Il renforce l’adjectif.', ['nuit', 'une'], 'adverbe'],
+    ['P22', 'Quelle phrase exprime l’intensité et sa conséquence ?', 'Il avait si peur qu’il ne dormait plus.', '<i>si… que</i>.', ['Il avait très peur.', 'S’il a peur, il ne dort plus.'], 'adverbe']
+  ] },
+
+  /* ------------------------------------------------------------ Types et formes : effets de sens */
+  { dom: 'P', s: {
+    id: '4-P7', titre: 'Les types et les formes : effets de sens', sub: 'Reconnaitre une question rhétorique ; donner un ordre sans l’impératif ; distinguer négation totale et négation partielle ; retrouver la forme impersonnelle.', notions: ['P03', 'P04', 'P05'],
+    bases: {
+      cours: '<div class="cle-box"><p class="cle">Le <span class="etiq c1">type</span> dit comment la phrase est construite. L’<span class="etiq c2">effet</span> dit ce que veut vraiment celui qui parle. Les deux peuvent être différents.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Peux-tu fermer la fenêtre ?</i></p><ol><li>Le point d’interrogation et le sujet après le verbe : phrase <b>interrogative</b>.</li><li>Est-ce que j’attends <i>oui</i> ou <i>non</i> ? Non : je veux que tu fermes la fenêtre.</li><li><em class="fx">C’est une question par la forme, une demande par le sens.</em></li></ol></div></div>',
+      items: [
+        ['<i>Tu viendras à huit heures.</i> dit le professeur. Il veut…', 'donner un ordre', 'La phrase est déclarative, au futur, mais elle ordonne.', ['raconter', 'poser une question']],
+        ['<i>Où est la gare ?</i> Celui qui parle…', 'attend une vraie réponse', 'C’est une vraie question.', ['connait la réponse', 'donne un ordre']],
+        ['<i>Il ne dort pas.</i> La négation porte sur…', 'toute la phrase', '<i>Il est faux qu’il dorme</i> : négation totale.', ['un seul moment', 'une seule personne'], 'negation'],
+        ['Dans <i>Il pleut.</i>, <i>il</i> remplace…', 'rien', 'C’est un <i>il</i> impersonnel.', ['un homme', 'un nuage'], 'impersonnel']
+      ]
+    },
+    defi: [choix('Les pièges', PIEGES, 'types-phrase', [
+      ['<i>Qui n’a jamais eu peur ?</i> Cette question veut dire…', 'Tout le monde a déjà eu peur.', 'Question rhétorique à la forme négative : elle affirme le contraire.', ['Personne n’a jamais eu peur.', 'Je cherche quelqu’un qui a eu peur.']],
+      ['<i>Je ne sortais presque jamais de ma chambre.</i> La négation est…', 'partielle : elle porte sur la fréquence', '<i>ne… jamais</i> porte sur le temps ; <i>presque</i> l’atténue encore.', ['totale', 'une restriction'], 'negation'],
+      ['Dans quelle phrase <i>il</i> est-il impersonnel ?', 'Il me semble que tu mens.', '<i>Il me semble que…</i> : <i>il</i> ne désigne personne.', ['Il me semble étrange, ce monsieur.', 'Il me regarde.'], 'impersonnel'],
+      ['<i>Tous les invités ne sont pas venus.</i> Cela veut dire…', 'Certains sont venus.', 'La négation porte sur <i>tous</i>. Pour dire zéro : <i>Aucun invité n’est venu.</i>', ['Aucun n’est venu.', 'Ils sont tous venus.'], 'negation']
+    ])],
+    rappel: [
+      ['Les trois types de phrases sont…', 'déclaratif, interrogatif, impératif', 'Négative, exclamative, passive, impersonnelle sont des formes.', ['négatif, passif, exclamatif', 'simple, complexe, verbale']],
+      ['<i>ne… que</i> veut dire…', 'seulement', 'C’est une restriction.', ['jamais', 'pas du tout'], 'negation'],
+      ['Dans <i>Il faut partir.</i>, le verbe est…', 'impersonnel', '<i>il</i> ne remplace aucun nom.', ['à l’impératif', 'au futur'], 'impersonnel']
+    ],
+    rappelVers: VERS('Sujet éloigné ; forme impersonnelle'),
+    observer: {
+      obs: '<p>Rica, un Persan, visite Paris au 18<sup>e</sup> siècle. Lis les réactions des Parisiens.</p><ul><li><i><b>Il faut avouer</b> qu’il a l’air bien persan.</i></li><li><i>Ah ! ah ! Monsieur est Persan ? C’est une chose bien extraordinaire ! <b>Comment peut-on être Persan ?</b></i></li><li><i>Jamais homme <b>n’</b>a tant été vu <b>que</b> moi.</i></li></ul>',
+      regle: '<ul><li><i>Comment peut-on être Persan ?</i> n’attend <b>pas de réponse</b> : les Parisiens affirment qu’il est étrange de ne pas être comme eux. C’est une <b>question rhétorique</b>. Montesquieu se moque d’eux.</li><li><i>Il faut avouer</i> : forme <b>impersonnelle</b>. Personne n’assume le jugement.</li><li>La <b>négation partielle</b> (<i>jamais homme n’a…</i>) porte sur un élément de la phrase.</li></ul>',
+      hyp: { q: 'Qu’as-tu remarqué ?', o: ['La dernière question ne demande rien : elle révèle ce que pensent les Parisiens.', 'Les Parisiens veulent savoir comment devenir persan.', 'Rica répond à la question.'], r: 0 }
+    },
+    manip: [
+      trier('types-phrase', ['vraie question', 'question rhétorique'], [['À quelle heure ouvre le musée ?', 0], ['Est-ce ma faute s’il pleut ?', 1], ['As-tu vu mes lunettes ?', 0], ['Qui oserait dire le contraire ?', 1], ['Où habitez-vous ?', 0], ['À quoi bon se plaindre ?', 1], ['Qui a appelé ce matin ?', 0], ['Ne vous l’avais-je pas dit ?', 1]],
+        ['Attend-on une réponse, ou affirme-t-on quelque chose ?', 'La présence d’un point d’interrogation.', 'La place du sujet.'],
+        'La <em class="fx">question rhétorique</em> n’attend pas de réponse : elle affirme avec force. <i>Qui oserait ?</i> = <i>personne n’oserait</i>.'),
+      recrire('Ordonner autrement', 'Récris l’ordre sans l’impératif, avec la forme demandée.', 'types-phrase', [
+        ['<i>Taisez-vous.</i> (futur, avec <i>vous</i>)', 'Vous vous tairez.|Vous vous tairez !', 'Le futur impose : l’ordre parait inévitable.'],
+        ['<i>Ne marche pas sur la pelouse.</i> (infinitif)', 'Ne pas marcher sur la pelouse.', 'À l’infinitif, <i>ne pas</i> est groupé devant le verbe.'],
+        ['<i>Sortez.</i> (<i>Qu’il…</i>, à lui)', 'Qu’il sorte.|Qu’il sorte !', 'Pour <i>il</i>, on ordonne avec le subjonctif.'],
+        ['<i>Aide-moi.</i> (question avec <i>pouvoir</i>, avec <i>tu</i>)', 'Peux-tu m’aider ?', 'La question adoucit l’ordre.']
+      ])
+    ],
+    retenir: '<p class="ex-ligne centre">Comment peut-on être Persan ? = <b>C’est étrange d’être persan !</b></p><ul><li>Une <b class="notion">question rhétorique</b> n’attend pas de réponse : <em class="fx">elle affirme le contraire de ce qu’elle demande</em>. <i>Qui l’ignore ?</i> = <i>tout le monde le sait</i>.</li><li>On peut <b>ordonner</b> sans l’impératif : futur (<i>Tu viendras</i>), infinitif (<i>Ne pas toucher</i>), subjonctif (<i>Qu’il entre</i>), question (<i>Peux-tu… ?</i>), groupe nominal (<i>Silence !</i>).</li><li><b class="notion">Négation totale</b> (<i>ne… pas</i>) : elle porte sur toute la phrase. <b class="notion">Négation partielle</b> (<i>ne… jamais, plus, rien, personne, aucun</i>) : elle porte sur un élément.</li><li><b class="notion">Forme impersonnelle</b> : <i>il</i> ne désigne personne (<i>il faut, il semble que, il arrive un train</i>).</li></ul>',
+    exos: [
+      choix('Que fait vraiment la phrase ?', 'Dis quel est l’effet de la phrase.', 'types-phrase', [
+        ['<i>Vous me copierez ce texte pour lundi.</i>', 'elle donne un ordre', 'Déclarative au futur, valeur d’ordre.', ['elle raconte un projet', 'elle pose une question']],
+        ['<i>À quoi sert de se mettre aux fenêtres pour voir un étranger ?</i>', 'elle critique', 'Question rhétorique : <i>cela ne sert à rien</i>.', ['elle demande un renseignement', 'elle donne un ordre']],
+        ['<i>Pourriez-vous parler moins fort ?</i>', 'elle demande poliment', 'Question par la forme, demande par le sens.', ['elle interroge sur une capacité', 'elle félicite']],
+        ['<i>Chose admirable ! Je trouvais de mes portraits partout.</i> <i>Chose admirable !</i> exprime…', 'l’étonnement', 'Phrase exclamative sans verbe.', ['un ordre', 'une question']]
+      ]),
+      choix('Totale ou partielle ?', 'La négation porte-t-elle sur toute la phrase ou sur un élément ?', 'negation', [
+        ['<i>Je ne me croyais pas si curieux.</i>', 'totale', '<i>ne… pas</i>.'],
+        ['<i>Ces gens n’étaient jamais sortis de leur chambre.</i>', 'partielle', '<i>ne… jamais</i> porte sur le temps.'],
+        ['<i>Personne ne me regardait plus.</i>', 'partielle', '<i>personne… ne, ne… plus</i>.'],
+        ['<i>Mon tailleur ne m’a pas compris.</i>', 'totale', '<i>ne… pas</i>.'],
+        ['<i>On ne voyait aucun habit persan.</i>', 'partielle', '<i>ne… aucun</i> porte sur <i>habit</i>.']
+      ], ['totale', 'partielle']),
+      recrire('Mettre à la forme impersonnelle', 'Récris la phrase en commençant par <i>Il</i>.', 'impersonnel', [
+        ['<i>Des curieux arrivent.</i>', 'Il arrive des curieux.', 'Le verbe reste au singulier avec <i>il</i>.'],
+        ['<i>Une heure manque.</i>', 'Il manque une heure.', '<i>il</i> est le sujet grammatical ; <i>une heure</i> passe après le verbe.'],
+        ['<i>Partir est nécessaire.</i> (<i>de</i>)', 'Il est nécessaire de partir.', '<i>Il est nécessaire de</i> + infinitif.']
+      ])
+    ],
+    reflexe: { consigne: 'La négation est…', options: ['totale', 'partielle', 'une restriction'], err: 'negation', cible: 50,
+      items: [['Il ne vient pas.', 'totale'], ['Il ne vient jamais.', 'partielle'], ['Il ne boit que de l’eau.', 'une restriction'], ['Je ne vois personne.', 'partielle'], ['Elle n’a pas compris.', 'totale'], ['Nous n’avons qu’un but.', 'une restriction'], ['Rien ne bouge.', 'partielle'], ['Tu ne m’écoutes pas.', 'totale'], ['Je ne pense qu’à toi.', 'une restriction'], ['Il ne pleut plus.', 'partielle'], ['Ils ne savent pas.', 'totale'], ['Aucun train ne passe.', 'partielle']] },
+    loin: { lots: ['la-phrase', 'analyser-un-texte'] }
+  }, sortie: [
+    ['P03', '<i>Qui ne connait pas Paris ?</i> Cette question veut dire…', 'Tout le monde connait Paris.', 'Question rhétorique négative : elle affirme.', ['Personne ne connait Paris.', 'Je cherche quelqu’un qui ne connait pas Paris.']],
+    ['P03', 'Quelle phrase donne un ordre sans l’impératif ?', 'Tu rangeras ta chambre avant midi.', 'Déclarative au futur.', ['Range ta chambre.', 'Ta chambre est rangée.']],
+    ['P04', 'Dans quelle phrase la négation est-elle partielle ?', 'Il ne parle à personne.', '<i>ne… personne</i> porte sur les personnes.', ['Il ne parle pas.', 'Il ne parle que le persan.'], 'negation'],
+    ['P05', 'Quelle phrase est à la forme impersonnelle ?', 'Il reste deux places.', '<i>il</i> ne désigne personne.', ['Il reste ici ce soir.', 'Il a deux places.'], 'impersonnel']
+  ] },
+
+  /* ------------------------------------------------------------ Les temps simples des irréguliers */
+  { dom: 'V', s: {
+    id: '4-V4', titre: 'Les temps simples des verbes irréguliers', sub: 'Conjuguer <i>faire, aller, dire, venir, pouvoir, voir, vouloir, prendre, savoir</i> au présent, à l’imparfait, au passé simple et au futur ; trouver tous leurs radicaux.', notions: ['V02', 'V03', 'V04', 'V05'],
+    bases: {
+      cours: '<div class="cle-box"><p class="cle">Un <span class="etiq c1">verbe irrégulier</span> change de <span class="etiq c2">radical</span> : <i>je <b>peux</b>, nous <b>pouv</b>ons, je <b>pourr</b>ai, je <b>pus</b></i>. Les terminaisons, elles, sont celles que tu connais.</p><div class="ex-resolu"><p><b>Exemple.</b> Je conjugue <i>voir</i> avec <i>il</i>.</p><ol><li>Présent : <i>il <b>voi</b>t</i>. Imparfait (radical de <i>nous <b>voy</b>ons</i>) : <i>il <b>voy</b>ait</i>.</li><li>Futur : <i>il <b>verr</b>a</i>. Passé simple : <i>il <b>vi</b>t</i>.</li><li><em class="fx">J’apprends quatre radicaux : <i>voi-/voy-, verr-, vi-</i></em>.</li></ol></div></div>',
+      items: [
+        ['<i>Demain, je ___ venir.</i> (pouvoir)', 'pourrai', 'Futur : <i>pourr-</i>, deux <i>r</i>.', ['pouvrai', 'pouvais']],
+        ['<i>Ils ___ la vérité.</i> (savoir, présent)', 'savent', '<i>je sais, nous savons, ils savent</i>.', ['saient', 'savons'], 'present-forme'],
+        ['<i>Hier, il ___ froid.</i> (faire, imparfait)', 'faisait', 'On prononce [fəzɛ], mais on écrit <i>fai-</i>.', ['fesait', 'fera']],
+        ['<i>Soudain, il ___ s’enfuir.</i> (vouloir)', 'voulut', '<i>Soudain</i>, dans un récit au passé : <i>il voulut</i>.', ['voulit', 'voudra']]
+      ]
+    },
+    defi: [choix('Les pièges', PIEGES, 'temps-simples', [
+      ['Quelle phrase est au passé simple ?', 'Je fis un pas.', '<i>faire</i> : <i>je fis</i> ; <i>finir</i> : <i>je finis</i> ; <i>se fier</i> : <i>je me fie</i>.', ['Je fais un pas.', 'Je me fie à lui.']],
+      ['<i>il courra</i> et <i>il courait</i> : le futur a…', 'deux r', 'Un <i>r</i> du radical, un <i>r</i> du futur : <i>cour-ra</i>. De même <i>il mourra, il pourra, il verra</i>.', ['un seul r', 'un accent']],
+      ['Quel verbe a la même forme <i>il vit</i> au présent et au passé simple d’un autre verbe ?', 'vivre et voir', '<i>il vit</i> : présent de <i>vivre</i>, passé simple de <i>voir</i>.', ['venir et voir', 'vouloir et vivre']],
+      ['<i>Il faut que je le ___ : je le ferai.</i> La première forme est…', 'fasse, au subjonctif', 'Après <i>il faut que</i> : subjonctif. Les quatre temps de cette étape sont à l’indicatif.', ['fais, à l’indicatif', 'ferai, au futur'], 'subj-forme']
+    ])],
+    rappel: [
+      ['<i>nous ___</i> (dire, présent)', 'disons', 'Mais <i>vous dites</i>.', ['dites', 'dirons'], 'present-forme'],
+      ['La terminaison de l’imparfait avec <i>ils</i> est…', '-aient', '<i>ils prenaient</i>.', ['-ent', '-èrent'], 'temps-forme'],
+      ['Quel est le futur de <i>être</i> avec <i>tu</i> ?', 'tu seras', 'Radical <i>ser-</i>.', ['tu êtras', 'tu étais']]
+    ],
+    rappelVers: VERS('Conditionnel passé, subjonctif passé, modes impersonnels'),
+    observer: {
+      obs: '<p>Le narrateur du « Horla » fait le même cauchemar chaque nuit. Il raconte au présent.</p><p><i>Moi, je me <b>débats</b>, lié par cette impuissance atroce […] ; je <b>veux</b> crier, — je ne <b>peux</b> pas ; — je <b>veux</b> remuer, — je ne <b>peux</b> pas.</i></p><p>Au passé, il aurait écrit : <i>je me <b>débattais</b>, je <b>voulais</b> crier, je ne <b>pouvais</b> pas.</i> S’il annonçait la nuit suivante : <i>je <b>voudrai</b> crier, je ne <b>pourrai</b> pas.</i></p>',
+      regle: '<ul><li>Le verbe <i>pouvoir</i> a plusieurs radicaux : <i><b>peu</b>x, <b>pouv</b>ais, <b>pourr</b>ai, <b>pu</b>s</i>.</li><li>Les terminaisons, elles, restent les mêmes que pour les autres verbes.</li></ul>',
+      hyp: { q: 'Qu’as-tu remarqué ?', o: ['Quand le temps change, le début du verbe change aussi, pas seulement la fin.', 'Seule la terminaison change.', 'Le verbe pouvoir ne se conjugue pas au futur.'], r: 0 }
+    },
+    manip: [
+      trier('temps-simples', ['faire', 'voir', 'venir', 'pouvoir'], [['il **fit**', 0], ['il **verra**', 1], ['ils **vinrent**', 2], ['nous **pûmes**', 3], ['vous **faites**', 0], ['nous **voyions**', 1], ['je **viendrai**', 2], ['ils **peuvent**', 3], ['elles **feront**', 0], ['il **vit** la lune', 1], ['il **venait**', 2], ['tu **pourras**', 3]],
+        ['L’infinitif qui se cache derrière chaque radical.', 'Le temps du verbe.', 'La personne du verbe.'],
+        'Je retrouve l’infinitif avec <em class="fx"><i>il faut…</i></em> : <i>il fit → il faut faire</i>.'),
+      ecrire('Un verbe, quatre temps', 'Écris la forme demandée.', 'temps-simples', [
+        ['<i>savoir</i>, futur : <i>nous ___</i>', 'saurons', 'Radical <i>saur-</i>.'],
+        ['<i>prendre</i>, passé simple : <i>ils ___</i>', 'prirent', '<i>il prit, ils prirent</i>.'],
+        ['<i>vouloir</i>, présent : <i>ils ___</i>', 'veulent', '<i>je veux, nous voulons, ils veulent</i>.'],
+        ['<i>aller</i>, passé simple : <i>il ___</i>', 'alla', '<i>aller</i> suit les verbes en <i>-er</i> au passé simple.'],
+        ['<i>dire</i>, imparfait : <i>je ___</i>', 'disais', '<i>nous disons → je disais</i>.']
+      ])
+    ],
+    retenir: '<div class="tw"><table><tr><th>infinitif</th><th>présent</th><th>imparfait</th><th>passé simple</th><th>futur</th></tr><tr><td>faire</td><td>il fait, ils font</td><td>il faisait</td><td>il fit</td><td>il fera</td></tr><tr><td>aller</td><td>il va, ils vont</td><td>il allait</td><td>il alla</td><td>il ira</td></tr><tr><td>dire</td><td>il dit, vous dites</td><td>il disait</td><td>il dit</td><td>il dira</td></tr><tr><td>venir</td><td>il vient, ils viennent</td><td>il venait</td><td>il vint</td><td>il viendra</td></tr><tr><td>pouvoir</td><td>il peut, ils peuvent</td><td>il pouvait</td><td>il put</td><td>il pourra</td></tr><tr><td>voir</td><td>il voit, ils voient</td><td>il voyait</td><td>il vit</td><td>il verra</td></tr><tr><td>vouloir</td><td>il veut, ils veulent</td><td>il voulait</td><td>il voulut</td><td>il voudra</td></tr><tr><td>prendre</td><td>il prend, ils prennent</td><td>il prenait</td><td>il prit</td><td>il prendra</td></tr><tr><td>savoir</td><td>il sait, ils savent</td><td>il savait</td><td>il sut</td><td>il saura</td></tr></table></div><ul><li><em class="fx">Je retiens un radical par temps ; les terminaisons ne changent pas.</em></li><li>L’imparfait se forme toujours sur <i>nous</i> au présent : <i>nous <b>voy</b>ons → je <b>voy</b>ais</i>.</li><li>Futurs avec deux <i>r</i> : <i>verra, pourra, courra, mourra, enverra</i>.</li></ul>',
+    exos: [
+      ecrire('Récrire au passé', 'Mets le verbe entre parenthèses au passé simple.', 'ps-forme', [
+        ['<i>Il ___ la bougie.</i> (prendre)', 'prit', '<i>il prit</i>.'],
+        ['<i>Je ne ___ pas crier.</i> (pouvoir)', 'pus', '<i>je pus, il put</i>.'],
+        ['<i>Des bruits lui ___ aux oreilles.</i> (venir)', 'vinrent', '<i>il vint, ils vinrent</i>.'],
+        ['<i>Elle ___ une ombre au plafond.</i> (voir)', 'vit', '<i>il vit</i>.'],
+        ['<i>Ils ne ___ pas répondre.</i> (savoir)', 'surent', '<i>il sut, ils surent</i>.']
+      ]),
+      choix('Choisir la bonne forme', 'Repère le moment, puis choisis.', 'temps-simples', [
+        ['<i>La nuit prochaine, l’Être ___.</i>', 'reviendra', '<i>La nuit prochaine</i> : futur de <i>revenir</i>.', ['revenira', 'revint']],
+        ['<i>À l’époque, on ne ___ pas soigner cette maladie.</i>', 'savait', '<i>À l’époque</i> : imparfait.', ['saura', 'savaient']],
+        ['<i>Vous ___ toujours les mêmes erreurs !</i>', 'faites', 'Présent.', ['faisez', 'fîtes']],
+        ['<i>Si tu ___, je t’aiderai.</i>', 'veux', 'Après <i>si</i>, pas de futur : présent.', ['voudras', 'veut']],
+        ['<i>Le lendemain, nous ___ chez le médecin.</i> (récit au passé simple)', 'allâmes', '<i>aller</i> : <i>nous allâmes</i>.', ['allèrent', 'irons']]
+      ]),
+      recrire('Changer de temps', 'Récris la phrase au temps demandé.', 'temps-simples', [
+        ['<i>Je veux remuer, mais je ne peux pas.</i> (imparfait)', 'Je voulais remuer, mais je ne pouvais pas.', 'Radicaux <i>voul-</i> et <i>pouv-</i>.'],
+        ['<i>Il fait un pas et prend la lampe.</i> (passé simple)', 'Il fit un pas et prit la lampe.', '<i>il fit, il prit</i>.'],
+        ['<i>Je vois la porte et je dis son nom.</i> (futur)', 'Je verrai la porte et je dirai son nom.', 'Radicaux <i>verr-</i> et <i>dir-</i>.']
+      ])
+    ],
+    reflexe: { consigne: 'Quel temps ?', options: ['présent', 'imparfait', 'passé simple', 'futur'], err: 'temps-simples', cible: 50,
+      items: [['je pus', 'passé simple'], ['je peux', 'présent'], ['il verra', 'futur'], ['nous voyions', 'imparfait'], ['ils vinrent', 'passé simple'], ['ils viennent', 'présent'], ['tu sauras', 'futur'], ['elle sut', 'passé simple'], ['vous disiez', 'imparfait'], ['ils font', 'présent'], ['ils firent', 'passé simple'], ['j’irai', 'futur']] },
+    loin: { lots: ['conjugaisons', 'passe-simple'] }
+  }, sortie: [
+    ['V02', '<i>Elles ___ leur temps.</i> (prendre, présent)', 'prennent', 'Deux <i>n</i> avec <i>ils, elles</i>.', ['prendent', 'prenent'], 'present-forme'],
+    ['V03', '<i>Nous le ___ venir de loin.</i> (voir, imparfait)', 'voyions', 'Radical <i>voy-</i> + <i>-ions</i>.', ['voyons', 'verrions']],
+    ['V04', '<i>Je ___ plus fort que lui.</i> (courir, futur)', 'courrai', 'Deux <i>r</i>.', ['courai', 'courirai']],
+    ['V05', '<i>Le narrateur ___ de fuir.</i> (devoir ; passé simple)', 'dut', '<i>il dut</i>. On dit <i>il dut fuir</i> : ici, <i>il dut</i> est la forme demandée.', ['devut', 'doit'], 'ps-forme']
+  ] }
+  ]);
+})();
+
+;
+/* 3ᵉ : quatre étapes ajoutées (24/12/2026). Voir completer.js. Extraits : Maupassant (« Le Horla »), Voltaire (Candide), Rousseau (Les Confessions), Hugo (« Melancholia »). */
+(function () {
+  const F = window.COMPLETER, { choix, ecrire, recrire, etiqueter, trier } = F;
+  const VERS = t => 'Si tu as fait une erreur sur une question, relis l’étape « ' + t + ' ».';
+  const PIEGES = 'Des phrases plus difficiles, avec des pièges.';
+
+  F.etapes('n3', [
+  /* ------------------------------------------------------------ L'adverbe dans le texte */
+  { dom: 'P', s: {
+    id: '3-P6', titre: 'L’adverbe dans le texte : nuancer, organiser', sub: 'Reconnaitre l’adverbe qui commente (<i>peut-être, heureusement</i>) et celui qui organise le texte (<i>d’abord, enfin, donc</i>) ; accorder <i>tout</i> ; expliquer l’effet d’un adverbe.', notions: ['P22'],
+    bases: {
+      cours: '<div class="cle-box"><p class="cle">Un <span class="etiq c1">adverbe</span> peut modifier un mot. Il peut aussi porter sur <span class="etiq c2">toute la phrase</span> : je peux alors le mettre en tête et l’isoler avec une virgule.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Heureusement, il a dormi.</i></p><ol><li>A-t-il dormi « d’une façon heureuse » ? Non.</li><li>Qui trouve cela heureux ? Celui qui parle.</li><li><em class="fx"><i>Heureusement</i> commente toute la phrase</em> : <i>il a dormi, et j’en suis content</i>.</li></ol></div></div>',
+      items: [
+        ['<i>Il a <b>peut-être</b> rêvé.</i> L’adverbe dit que celui qui parle…', 'n’est pas sûr', '<i>peut-être</i> marque le doute.', ['est certain', 'est en colère']],
+        ['<i><b>Enfin</b>, il ouvrit la porte.</i> L’adverbe sert à…', 'marquer la dernière étape', '<i>d’abord… ensuite… enfin</i>.', ['exprimer un doute', 'renforcer un adjectif']],
+        ['Quel adverbe marque la certitude ?', 'assurément', '<i>assurément = c’est sûr</i>.', ['peut-être', 'probablement']],
+        ['<i>Il était <b>tout</b> pâle.</i> <i>tout</i> veut dire…', 'complètement', 'Devant un adjectif, <i>tout</i> est un adverbe.', ['chaque', 'l’ensemble']]
+      ]
+    },
+    defi: [choix('Les pièges', PIEGES, 'adverbe', [
+      ['Quelle phrase est bien écrite ?', 'Elles étaient toutes honteuses.', '<i>tout</i> adverbe s’accorde devant un adjectif féminin qui commence par une consonne ou un <i>h</i> aspiré.', ['Elles étaient tout honteuses.', 'Elles étaient toute honteuses.'], 'adverbe-tout'],
+      ['<i>Il répondit simplement.</i> / <i>Simplement, il avait peur.</i> Dans la seconde phrase, <i>simplement</i>…', 'porte sur toute la phrase', 'Il veut dire <i>seulement voilà</i>. Dans la première, il modifie <i>répondit</i>.', ['modifie avait', 'modifie peur']],
+      ['<i>La fleur était restée là, <b>même</b> après l’orage.</i> <i>même</i> est…', 'un adverbe', 'Il modifie <i>après l’orage</i>. Il est invariable.', ['un déterminant', 'un adjectif']],
+      ['Dans <i>Peut-être ___ rêvé.</i>, quelle suite est correcte à l’écrit soutenu ?', 'ai-je', 'Après <i>peut-être</i> en tête de phrase : sujet inversé, ou <i>peut-être que j’ai</i>.', ['j’ai', 'que ai-je']]
+    ])],
+    rappel: [
+      ['L’adverbe de <i>évident</i> est…', 'évidemment', '<i>-ent → -emment</i>.', ['évidamment', 'évidentement'], 'adverbe-ment'],
+      ['Dans <i>très vite</i>, <i>très</i> modifie…', 'un adverbe', '<i>vite</i> est un adverbe.', ['un adjectif', 'un nom']],
+      ['<i>Il est si faible qu’il tombe.</i> <i>si</i> marque…', 'l’intensité', '<i>si… que</i>.', ['une condition', 'une question']]
+    ],
+    rappelVers: VERS('L’adverbe : intensité et orthographe'),
+    observer: {
+      obs: '<p>Le narrateur du « Horla » a vu une fleur se cueillir sans personne. Observe les adverbes.</p><ul><li><i>je vis, je vis <b>distinctement</b>, <b>tout</b> près de moi, la tige d’une de ces roses se plier</i></li><li><i>elle resta suspendue dans l’air transparent, <b>toute</b> seule, immobile</i></li><li><i>Mais était-ce <b>bien</b> une hallucination ? Je me retournai pour chercher la tige, et je la retrouvai <b>immédiatement</b> sur l’arbuste, <b>fraichement</b> brisée</i></li></ul>',
+      regle: '<ul><li><i>distinctement</i> insiste : le narrateur veut <b>convaincre</b> qu’il n’est pas fou.</li><li><i>bien</i> met en doute la première explication.</li><li><i><b>tout</b> près</i>, mais <i><b>toute</b> seule</i> : devant un adjectif féminin qui commence par une consonne, <i>tout</i> s’accorde.</li></ul>',
+      hyp: { q: 'Qu’as-tu remarqué ?', o: ['Les adverbes montrent l’opinion et l’état du narrateur, pas seulement la manière.', 'Les adverbes servent seulement à décrire la rose.', 'Le mot tout ne change jamais.'], r: 0 }
+    },
+    manip: [
+      trier('adverbe', ['commente la phrase', 'organise le texte', 'modifie un mot'], [['**Malheureusement**, la rose a disparu.', 0], ['**D’abord**, il crut rêver.', 1], ['Il recula **lentement**.', 2], ['Il est **sans doute** malade.', 0], ['**Ensuite**, il rentra chez lui.', 1], ['Une tige **fraichement** brisée.', 2], ['Il est **certainement** souffrant.', 0], ['**Finalement**, il quitta la maison.', 1]],
+        ['Ce que l’adverbe fait : donner un avis, ordonner, préciser un mot.', 'La place de l’adverbe dans la phrase.', 'La terminaison en -ment.'],
+        'La forme ne suffit pas : <i>lentement</i> et <i>malheureusement</i> finissent pareil. Je me demande <em class="fx">sur quoi porte l’adverbe</em>.'),
+      choix('Tout, toute ou toutes ?', 'Remplace par <i>complètement</i>, puis regarde la première lettre de l’adjectif.', 'adverbe-tout', [
+        ['<i>La maison était ___ blanche.</i>', 'toute', 'Féminin + consonne : on accorde.', ['tout', 'toutes']],
+        ['<i>Elle rentra ___ émue.</i>', 'tout', 'Féminin + voyelle : <i>tout</i> reste invariable.', ['toutes', 'tous']],
+        ['<i>Les volets étaient ___ sales.</i>', 'tout', '<i>volets</i> est masculin : l’adverbe <i>tout</i> est invariable. <i>tous sales</i> voudrait dire <i>chacun des volets</i>.', ['toutes', 'toute']],
+        ['<i>Les roses étaient ___ fraiches.</i>', 'toutes', 'Féminin pluriel + consonne : on accorde.', ['tout', 'tous']]
+      ])
+    ],
+    retenir: '<p class="ex-ligne centre">Il parle <b>franchement</b>. · <b>Franchement</b>, il a tort.</p><ul><li>L’<b class="notion">adverbe de commentaire</b> porte sur toute la phrase et donne l’avis de celui qui parle : <i>heureusement, hélas</i> (sentiment) ; <i>peut-être, sans doute, certainement</i> (degré de certitude).</li><li>L’<b class="notion">adverbe organisateur</b> relie les phrases : <i>d’abord, puis, ensuite, enfin ; donc, ainsi, pourtant, cependant</i>.</li><li><em class="fx"><i>sans doute</i> ne veut pas dire <i>c’est sûr</i></em> : il veut dire <i>probablement</i>. La certitude, c’est <i>sans aucun doute</i>.</li><li><b><i>tout</i></b> adverbe (= <i>complètement</i>) est invariable, <b>sauf</b> devant un adjectif féminin qui commence par une consonne ou un <i>h</i> aspiré : <i>tout étonnée, toute surprise, toutes honteuses</i>.</li><li>Au brevet, je dis <b>ce que l’adverbe modifie</b>, puis <b>son effet</b>.</li></ul>',
+    exos: [
+      choix('Sûr, probable ou incertain ?', 'Que dit l’adverbe sur la certitude de celui qui parle ?', 'adverbe', [
+        ['<i>Il y a <b>assurément</b> quelqu’un ici.</i>', 'sûr', '<i>assurément</i> = c’est certain.'],
+        ['<i>Il reviendra <b>sans doute</b> demain.</i>', 'probable', '<i>sans doute</i> = probablement.'],
+        ['<i>Il s’est <b>peut-être</b> trompé.</i>', 'incertain', '<i>peut-être</i> = c’est possible, rien de plus.'],
+        ['<i>Vous avez <b>incontestablement</b> raison.</i>', 'sûr', '<i>incontestablement</i> = on ne peut pas le contester.'],
+        ['<i>Il a <b>vraisemblablement</b> pris froid.</i>', 'probable', '<i>vraisemblablement</i> = cela semble vrai.']
+      ], ['sûr', 'probable', 'incertain']),
+      choix('Quel est l’effet ?', 'Trouve ce que l’adverbe apporte au texte.', 'adverbe', [
+        ['<i>Je me croirais fou, <b>absolument</b> fou.</i>', 'Il pousse l’idée à son maximum.', 'Adverbe d’intensité, avec répétition de l’adjectif.', ['Il adoucit l’idée.', 'Il situe l’action dans le temps.']],
+        ['<i>Il n’est <b>malheureusement</b> pas venu.</i>', 'Il montre un regret.', 'Il commente toute la phrase.', ['Il montre une manière de venir.', 'Il marque un ordre d’étapes.']],
+        ['<i>Je ne savais plus <b>du tout</b>.</i>', 'Il renforce la négation.', '<i>ne… plus du tout</i>.', ['Il exprime un doute.', 'Il relie deux phrases.']],
+        ['<i>Il était seul. Il entendit <b>pourtant</b> marcher.</i>', 'Il marque une opposition.', 'Le second fait contredit le premier.', ['Il marque une cause.', 'Il marque un but.']]
+      ]),
+      ecrire('Accorder <i>tout</i>', 'Écris <i>tout, toute</i> ou <i>toutes</i>.', 'adverbe-tout', [
+        ['<i>Elle restait ___ seule dans l’air.</i>', 'toute', 'Féminin + consonne.'],
+        ['<i>Il marchait ___ doucement.</i>', 'tout', 'Devant un adverbe : invariable.'],
+        ['<i>Ses mains étaient ___ rouges.</i>', 'toutes', 'Féminin pluriel + consonne.'],
+        ['<i>Elles partirent ___ heureuses.</i>', 'tout', '<i>heureuses</i> a un <i>h</i> muet : comme une voyelle.']
+      ])
+    ],
+    reflexe: { consigne: 'À quoi sert l’adverbe en gras ?', options: ['donner un avis', 'organiser', 'préciser un mot'], err: 'adverbe', cible: 60,
+      items: [['**Heureusement**, il pleut.', 'donner un avis'], ['Il court **vite**.', 'préciser un mot'], ['**Puis** il se tut.', 'organiser'], ['Il est **peut-être** là.', 'donner un avis'], ['Une rue **très** sombre.', 'préciser un mot'], ['**Enfin**, elle parla.', 'organiser'], ['Il a **sans doute** peur.', 'donner un avis'], ['Il sourit **tristement**.', 'préciser un mot'], ['**D’abord**, il refusa.', 'organiser'], ['**Hélas**, tout brula.', 'donner un avis'], ['Il parle **trop** fort.', 'préciser un mot'], ['**Ensuite**, il partit.', 'organiser']] },
+    loin: { lots: ['natures-difficulte', 'analyser-un-texte', 'brevet-langue'] }
+  }, sortie: [
+    ['P22', 'Dans quelle phrase l’adverbe donne-t-il l’avis de celui qui parle ?', 'Heureusement, il est rentré.', 'Il commente toute la phrase.', ['Il est rentré lentement.', 'Il est rentré très tard.']],
+    ['P22', '<i>Elle fut ___ surprise de le voir.</i>', 'toute', '<i>tout</i> adverbe + féminin commençant par une consonne.', ['tout', 'toutes'], 'adverbe-tout'],
+    ['P22', '<i>Il viendra sans doute.</i> Cela veut dire…', 'Il viendra probablement.', 'La certitude serait <i>sans aucun doute</i>.', ['Il viendra, c’est certain.', 'Il ne viendra pas.']],
+    ['P22', 'Quel adverbe organise un raisonnement et marque une conséquence ?', 'donc', '<i>donc</i> est un adverbe de liaison.', ['pourtant', 'peut-être']]
+  ] },
+
+  /* ------------------------------------------------------------ Les connecteurs */
+  { dom: 'P', s: {
+    id: '3-P7', titre: 'Les connecteurs : relier et argumenter', sub: 'Choisir le connecteur qui exprime le bon lien (temps, addition, cause, conséquence, but, opposition) ; construire un paragraphe argumenté.', notions: ['P30'],
+    bases: {
+      cours: '<div class="cle-box"><p class="cle">Un <span class="etiq c1">connecteur</span> est un mot qui relie deux idées. Il dit <span class="etiq c2">quel lien</span> elles ont.</p><div class="ex-resolu"><p><b>Exemple.</b> <i>Il pleut. Je prends un parapluie.</i></p><ol><li>Quelle idée vient en premier ? La pluie. C’est la <b>cause</b>.</li><li>La seconde est le résultat : la <b>conséquence</b>.</li><li>Je peux écrire : <em class="fx"><i>Il pleut, <b>donc</b> je prends un parapluie.</i></em> ou <em class="fx"><i>Je prends un parapluie, <b>car</b> il pleut.</i></em></li></ol></div></div>',
+      items: [
+        ['<i>Il a froid, ___ il met un manteau.</i>', 'donc', 'Le manteau est la conséquence du froid.', ['car', 'mais']],
+        ['<i>Il met un manteau, ___ il a froid.</i>', 'car', 'Le froid est la cause.', ['donc', 'puis']],
+        ['<i>Il neige, ___ il sort sans manteau.</i>', 'pourtant', 'Les deux idées s’opposent.', ['donc', 'car']],
+        ['<i>D’abord, je lis ; ___, je réponds.</i>', 'ensuite', 'Ordre des actions.', ['pourtant', 'en effet']]
+      ]
+    },
+    defi: [choix('Les pièges', PIEGES, 'connecteurs', [
+      ['<i>Il parle fort <b>pour que</b> tout le monde l’entende.</i> Le lien est…', 'le but', 'Le but est voulu, et le verbe est au subjonctif.', ['la conséquence', 'la cause']],
+      ['<i>Il parla <b>si</b> fort <b>que</b> tout le monde l’entendit.</i> Le lien est…', 'la conséquence', 'Le résultat est réel, et le verbe est à l’indicatif.', ['le but', 'la condition']],
+      ['Dans quelle phrase <i>alors que</i> exprime-t-il une opposition ?', 'Il rit alors que tout le monde pleure.', 'On peut dire <i>tandis que, au contraire</i>.', ['Il est arrivé alors que je sortais de chez moi.', 'Il entra alors que midi sonnait.']],
+      ['<i>Il est absent. ___, il est malade.</i> Quel connecteur annonce une explication ?', 'En effet', '<i>En effet</i> confirme et explique. <i>En fait</i> corrige.', ['En fait', 'En revanche']]
+    ])],
+    rappel: [
+      ['<i>donc</i> est…', 'un adverbe', 'On peut le déplacer : <i>il est donc parti</i>. Une conjonction de coordination ne se déplace pas.', ['une préposition', 'un pronom']],
+      ['<i>parce que</i> introduit…', 'une cause', 'Il répond à <i>pourquoi ?</i>', ['une conséquence', 'une opposition']],
+      ['Quel mot est une conjonction de coordination ?', 'or', '<i>mais, ou, et, or, ni, car</i>.', ['ensuite', 'parce que']]
+    ],
+    rappelVers: VERS('CC de conséquence ; connecteurs'),
+    observer: {
+      obs: '<p>Pangloss veut prouver que tout va pour le mieux. Observe les connecteurs.</p><ul><li><i>les choses ne peuvent être autrement : <b>car</b> tout étant fait pour une fin, tout est nécessairement pour la meilleure fin.</i></li><li><i>Remarquez bien que les nez ont été faits pour porter des lunettes ; <b>aussi</b> avons-nous des lunettes.</i></li><li><i><b>Par conséquent</b>, ceux qui ont avancé que tout est bien ont dit une sottise : il fallait dire que tout est au mieux.</i></li></ul>',
+      regle: '<ul><li><i>car</i> donne une cause ; <i>aussi</i> (en tête, avec le sujet inversé) et <i>par conséquent</i> donnent une conséquence.</li><li>Les connecteurs donnent au discours l’<b>air</b> d’un raisonnement. Mais la cause et la conséquence sont inversées : on a fait les lunettes pour les nez, pas les nez pour les lunettes !</li><li>Voltaire se moque ainsi de Pangloss. <em class="fx">Un connecteur ne suffit pas : le lien doit être vrai.</em></li></ul>',
+      hyp: { q: 'Qu’as-tu remarqué ?', o: ['Le discours a l’air logique grâce aux connecteurs, mais le raisonnement est faux.', 'Le raisonnement est juste, car il contient des connecteurs.', 'Les connecteurs marquent seulement le temps.'], r: 0 }
+    },
+    manip: [
+      trier('connecteurs', ['cause', 'conséquence', 'opposition', 'addition'], [['car', 0], ['par conséquent', 1], ['cependant', 2], ['de plus', 3], ['puisque', 0], ['c’est pourquoi', 1], ['en revanche', 2], ['en outre', 3], ['en effet', 0], ['ainsi', 1], ['néanmoins', 2], ['également', 3]],
+        ['Le lien logique que le mot exprime.', 'La longueur du mot.', 'La classe grammaticale du mot.'],
+        'Je fais l’essai avec un connecteur simple : <i>parce que</i> (cause), <i>donc</i> (conséquence), <i>mais</i> (opposition), <i>et aussi</i> (addition).'),
+      recrire('Inverser le lien', 'Relie les deux phrases avec le connecteur donné. Garde l’ordre qui a du sens.', 'connecteurs', [
+        ['<i>Candide est chassé. Il a embrassé Cunégonde.</i> (car)', 'Candide est chassé, car il a embrassé Cunégonde.', 'Après <i>car</i>, la cause.'],
+        ['<i>Il a embrassé Cunégonde. Candide est chassé.</i> (donc ; commence par <i>Candide</i>)', 'Candide a embrassé Cunégonde, donc il est chassé.|Candide a embrassé Cunégonde, il est donc chassé.|Candide a embrassé Cunégonde ; il est donc chassé.', 'Après <i>donc</i>, la conséquence.'],
+        ['<i>Il souffre. Il croit que tout va bien.</i> (bien que ; commence par <i>Bien</i>)', 'Bien qu’il souffre, il croit que tout va bien.', '<i>bien que</i> + subjonctif : <i>souffre</i> a la même forme aux deux modes.']
+      ])
+    ],
+    retenir: '<div class="tw"><table><tr><th>lien</th><th>conjonctions, adverbes</th><th>subordination, prépositions</th></tr><tr><td>temps, ordre</td><td>d’abord, puis, ensuite, enfin</td><td>quand, dès que, avant de</td></tr><tr><td>addition</td><td>et, de plus, en outre, également</td><td>outre, en plus de</td></tr><tr><td>cause</td><td>car, en effet</td><td>parce que, puisque, à cause de, grâce à</td></tr><tr><td>conséquence</td><td>donc, ainsi, aussi, par conséquent</td><td>si bien que, si… que</td></tr><tr><td>but</td><td></td><td>pour, afin de, pour que</td></tr><tr><td>opposition, concession</td><td>mais, or, pourtant, cependant, en revanche</td><td>alors que, bien que, malgré</td></tr></table></div><ul><li><b>Un paragraphe argumenté</b> : une idée (<i>D’abord,</i>), une raison (<i>en effet</i>), un exemple (<i>par exemple, ainsi</i>), une conclusion (<i>donc</i>).</li><li><em class="fx">Je vérifie le lien : cause ou conséquence ?</em> <i>car</i> va vers la cause ; <i>donc</i> va vers la conséquence.</li><li><i>aussi</i> en tête de phrase, avec le sujet inversé, veut dire <i>c’est pourquoi</i>.</li><li>Un seul connecteur suffit : <i>mais</i> <b>ou</b> <i>pourtant</i>.</li></ul>',
+    exos: [
+      choix('Choisir le connecteur', 'Lis les deux idées, puis choisis.', 'connecteurs', [
+        ['<i>Pangloss parle bien ; ___, il se trompe.</i>', 'cependant', 'Opposition.', ['par conséquent', 'en effet']],
+        ['<i>Le château avait une porte et des fenêtres ; ___ le baron se croyait puissant.</i>', 'c’est pourquoi', 'Conséquence.', ['en revanche', 'de plus']],
+        ['<i>Candide l’écoute ___ il le croit savant.</i>', 'parce qu’', 'Cause. Devant une voyelle, <i>parce que</i> s’élide.', ['afin qu’', 'bien qu’']],
+        ['<i>Il voyage ___ retrouver Cunégonde.</i>', 'pour', 'But : ce qu’il veut faire.', ['à cause de', 'malgré']],
+        ['<i>___ la guerre, il reste optimiste.</i>', 'Malgré', 'Concession : la guerre devrait l’en empêcher.', ['Grâce à', 'Afin de']]
+      ]),
+      choix('Construire le paragraphe', 'Complète ce paragraphe, phrase après phrase. Sujet : la lecture aide-t-elle à penser ?', 'connecteurs', [
+        ['<i>___, lire fait découvrir d’autres façons de vivre.</i> (première idée)', 'D’abord', 'Premier argument.', ['Enfin', 'Donc']],
+        ['<i>___, on y suit les pensées de personnages différents de nous.</i> (explication)', 'En effet', 'On explique l’idée précédente.', ['En revanche', 'Pourtant']],
+        ['<i>___, dans </i>Candide<i>, on voit le monde avec les yeux d’un naïf.</i> (exemple)', 'Par exemple', 'On illustre.', ['Par conséquent', 'Malgré tout']],
+        ['<i>___, certains lisent peu et réfléchissent très bien.</i> (objection)', 'Certes', '<i>Certes</i> admet une objection avant d’y répondre par <i>mais</i>.', ['Ainsi', 'De plus']],
+        ['<i>La lecture est ___ une aide, pas une obligation.</i> (conclusion)', 'donc', 'On conclut.', ['car', 'or']]
+      ]),
+      recrire('Changer de connecteur', 'Récris la phrase avec le connecteur donné, sans changer le sens.', 'connecteurs', [
+        ['<i>Il est chassé parce qu’il a désobéi.</i> (à cause de sa désobéissance)', 'Il est chassé à cause de sa désobéissance.', 'Préposition + groupe nominal.'],
+        ['<i>Il est fatigué, mais il marche.</i> (malgré sa fatigue ; commence par <i>Malgré</i>)', 'Malgré sa fatigue, il marche.', '<i>malgré</i> + groupe nominal.'],
+        ['<i>Il fait si froid qu’il grelotte.</i> (donc ; <i>très froid</i>)', 'Il fait très froid, donc il grelotte.|Il fait très froid, il grelotte donc.|Il fait très froid ; il grelotte donc.', '<i>si… que</i> devient <i>très</i> + <i>donc</i>.']
+      ])
+    ],
+    reflexe: { consigne: 'Quel lien ?', options: ['cause', 'conséquence', 'but', 'opposition'], err: 'connecteurs', cible: 50,
+      items: [['car', 'cause'], ['donc', 'conséquence'], ['mais', 'opposition'], ['afin de', 'but'], ['puisque', 'cause'], ['par conséquent', 'conséquence'], ['pour que', 'but'], ['cependant', 'opposition'], ['si bien que', 'conséquence'], ['à cause de', 'cause'], ['bien que', 'opposition'], ['afin que', 'but']] },
+    loin: { lots: ['connecteurs-logiques', 'choisir-la-suite', 'brevet-langue'] }
+  }, sortie: [
+    ['P30', '<i>Il a beaucoup travaillé ; ___, il a échoué.</i>', 'pourtant', 'Opposition entre l’effort et le résultat.', ['par conséquent', 'en effet']],
+    ['P30', '<i>Il se tait <b>de peur de</b> blesser son ami.</i> Le lien est…', 'le but', 'But négatif : pour ne pas le blesser.', ['l’opposition', 'la conséquence']],
+    ['P30', '<i>Il pleuvait ; aussi restèrent-ils chez eux.</i> <i>aussi</i> veut dire…', 'c’est pourquoi', 'En tête, avec sujet inversé : conséquence.', ['également', 'pourtant']],
+    ['P30', 'Quel connecteur annonce une explication ?', 'en effet', '<i>en effet</i> confirme ou explique ce qui précède.', ['en revanche', 'enfin']]
+  ] },
+
+  /* ------------------------------------------------------------ Les temps de l'indicatif */
+  { dom: 'V', s: {
+    id: '3-V4', titre: 'Les temps de l’indicatif : simples et composés', sub: 'Associer chaque temps simple à son temps composé ; identifier et former le présent, l’imparfait, le passé simple, le futur, le passé composé, le plus-que-parfait, le passé antérieur et le futur antérieur.', notions: ['V02', 'V03', 'V04', 'V05', 'V06', 'V07'],
+    bases: {
+      cours: '<div class="cle-box"><p class="cle">Un <span class="etiq c1">temps composé</span> = <b>avoir</b> ou <b>être</b> à un <span class="etiq c2">temps simple</span> + le <b>participe passé</b>.</p><div class="ex-resolu"><p><b>Exemple.</b> Quel est le temps de <i>il avait fini</i> ?</p><ol><li>Il y a deux mots : temps composé.</li><li>L’auxiliaire <i>avait</i> est à l’<b>imparfait</b>.</li><li><em class="fx">Auxiliaire à l’imparfait = plus-que-parfait.</em></li></ol></div></div>',
+      items: [
+        ['<i>il a couru</i> est au…', 'passé composé', 'Auxiliaire au présent.', ['plus-que-parfait', 'présent']],
+        ['<i>il aura fini</i> est au…', 'futur antérieur', 'Auxiliaire au futur.', ['futur', 'passé antérieur']],
+        ['<i>il voyagea</i> est au…', 'passé simple', 'Un seul mot, terminaison <i>-a</i>.', ['futur', 'imparfait']],
+        ['Le plus-que-parfait de <i>partir</i> avec <i>il</i> est…', 'il était parti', '<i>partir</i> prend <i>être</i>.', ['il avait parti', 'il fut parti']]
+      ]
+    },
+    defi: [choix('Les pièges', PIEGES, 'temps-compose', [
+      ['<i>Il est aimé de tous.</i> Le verbe est…', 'au présent, à la voix passive', '<i>être</i> au présent + participe d’un verbe qui prend <i>avoir</i> : c’est du passif. <i>On l’aime</i>.', ['au passé composé', 'au plus-que-parfait'], 'voix-passive'],
+      ['Dans <i>Dès qu’il eut parlé, elle sortit</i>, <i>eut parlé</i> est…', 'au passé antérieur', 'Auxiliaire au passé simple. L’action est finie juste avant <i>sortit</i>.', ['au passé composé', 'au plus-que-parfait']],
+      ['<i>nous finissions</i> et <i>nous finissons</i> : le second est…', 'au présent', '<i>-ions</i> marque l’imparfait.', ['à l’imparfait', 'au passé simple'], 'temps-simples'],
+      ['Quelle forme n’est pas à l’indicatif ?', 'qu’il eût obtenu', 'L’accent circonflexe : subjonctif plus-que-parfait. <i>il eut obtenu</i> est au passé antérieur.', ['il eut obtenu', 'il aura obtenu'], 'subj-imparfait']
+    ])],
+    rappel: [
+      ['<i>il prit</i> est au…', 'passé simple', '<i>prendre : il prend, il prit</i>.', ['présent', 'imparfait'], 'temps-simples'],
+      ['Le participe passé de <i>voir</i> est…', 'vu', '<i>j’ai vu</i>.', ['voyé', 'vit']],
+      ['<i>elle est venue</i> : l’auxiliaire est…', 'être', '<i>venir</i> prend <i>être</i> ; le participe s’accorde.', ['avoir', 'venir']]
+    ],
+    rappelVers: VERS('Les temps simples des verbes irréguliers'),
+    observer: {
+      obs: '<p>Rousseau raconte l’amour de ses parents. Observe les verbes.</p><ul><li><i>Ma mère […] <b>était</b> plus riche. […] Ce n’était pas sans peine que mon père l’<b>avait obtenue</b>.</i></li><li><i>Leurs amours <b>avaient commencé</b> presque avec leur vie ; […] à dix ans ils ne <b>pouvaient</b> plus se quitter.</i></li><li><i>Il <b>voyagea</b> sans fruit, et <b>revint</b> plus amoureux que jamais.</i></li></ul>',
+      regle: '<ul><li><i>était, pouvaient</i> : <b>imparfait</b>, le décor. <i>voyagea, revint</i> : <b>passé simple</b>, les évènements.</li><li><i>avait obtenue, avaient commencé</i> : <b>plus-que-parfait</b>. L’action est finie <b>avant</b> le moment raconté.</li><li>L’auxiliaire du plus-que-parfait est à l’imparfait.</li></ul>',
+      hyp: { q: 'Qu’as-tu remarqué ?', o: ['Les verbes en deux mots racontent ce qui s’est passé avant les autres actions.', 'Les verbes en deux mots racontent ce qui se passera après.', 'Tous les verbes sont au même temps.'], r: 0 }
+    },
+    manip: [
+      trier('temps-compose', ['passé composé', 'plus-que-parfait', 'passé antérieur', 'futur antérieur'], [['il a voyagé', 0], ['il avait obtenu', 1], ['il eut retrouvé', 2], ['il aura conseillé', 3], ['elles sont venues', 0], ['ils étaient nés', 1], ['elle fut partie', 2], ['nous serons rentrés', 3]],
+        ['Le temps de l’auxiliaire.', 'Le choix entre être et avoir.', 'L’accord du participe passé.'],
+        'Je cache le participe et je lis <em class="fx">l’auxiliaire</em> : <i>a</i> (présent), <i>avait</i> (imparfait), <i>eut</i> (passé simple), <i>aura</i> (futur).'),
+      ecrire('Du simple au composé', 'Écris le temps composé qui correspond au temps simple. Exemple : <i>il finit</i> (présent) → <i>il a fini</i>.', 'temps-compose', [
+        ['<i>il voyageait</i> (imparfait) → <i>il ___</i>', 'avait voyagé', 'Imparfait → plus-que-parfait.'],
+        ['<i>elle conseillera</i> (futur) → <i>elle ___</i>', 'aura conseillé', 'Futur → futur antérieur.'],
+        ['<i>il revint</i> (passé simple) → <i>il ___</i>', 'fut revenu', 'Passé simple → passé antérieur, avec <i>être</i>.'],
+        ['<i>nous jurons</i> (présent) → <i>nous ___</i>', 'avons juré', 'Présent → passé composé.']
+      ])
+    ],
+    retenir: '<div class="tw"><table><tr><th>temps simple</th><th>temps composé</th></tr><tr><td>présent : <i>il aime, il part</i></td><td>passé composé : <i>il <b>a</b> aimé, il <b>est</b> parti</i></td></tr><tr><td>imparfait : <i>il aimait</i></td><td>plus-que-parfait : <i>il <b>avait</b> aimé, il <b>était</b> parti</i></td></tr><tr><td>passé simple : <i>il aima</i></td><td>passé antérieur : <i>il <b>eut</b> aimé, il <b>fut</b> parti</i></td></tr><tr><td>futur : <i>il aimera</i></td><td>futur antérieur : <i>il <b>aura</b> aimé, il <b>sera</b> parti</i></td></tr></table></div><ul><li><em class="fx">Le temps de l’auxiliaire donne le nom du temps composé.</em></li><li>Le temps composé dit qu’une action est <b>finie</b>, souvent avant une autre : <i>Quand il <b>eut fini</b>, il sortit.</i></li><li>Le <b>conditionnel</b> complète l’indicatif : <i>il aimerait</i> (présent), <i>il aurait aimé</i> (passé).</li><li>Ne confonds pas <i>il est parti</i> (passé composé) et <i>il est aimé</i> (présent passif).</li></ul>',
+    exos: [
+      choix('Nommer le temps', 'Donne le temps du verbe en gras.', 'temps-compose', [
+        ['<i>Ils ne <b>pouvaient</b> plus se quitter.</i>', 'imparfait', '<i>pouv-</i> + <i>-aient</i>.', ['passé simple', 'plus-que-parfait']],
+        ['<i>Elle lui <b>conseilla</b> de voyager.</i>', 'passé simple', 'Évènement du récit.', ['futur', 'imparfait']],
+        ['<i>Il l’<b>avait obtenue</b> avec peine.</i>', 'plus-que-parfait', 'Auxiliaire à l’imparfait.', ['passé antérieur', 'imparfait']],
+        ['<i>Je <b>suis né</b> à Genève.</i>', 'passé composé', 'Auxiliaire <i>être</i> au présent.', ['présent', 'passé antérieur']],
+        ['<i>Quand tu <b>auras lu</b> ce livre, tu comprendras.</i>', 'futur antérieur', 'Auxiliaire au futur.', ['futur', 'passé composé']]
+      ]),
+      ecrire('Former les temps composés', 'Écris le verbe au temps demandé.', 'temps-compose', [
+        ['<i>Dès qu’il ___ sa lettre, il partit.</i> (finir, passé antérieur)', 'eut fini', 'Auxiliaire au passé simple.'],
+        ['<i>Elle ___ avant la nuit.</i> (rentrer, futur antérieur)', 'sera rentrée', '<i>être</i> au futur ; accord avec <i>elle</i>.'],
+        ['<i>Ils ___ la même année.</i> (naitre, plus-que-parfait)', 'étaient nés', '<i>être</i> à l’imparfait ; accord avec <i>ils</i>.'],
+        ['<i>Nous ___ une promesse.</i> (faire, passé composé)', 'avons fait', '<i>avoir</i> au présent.']
+      ]),
+      recrire('Reculer d’un temps', 'Récris la phrase comme indiqué.', 'temps-compose', [
+        ['<i>Il voyage et il revient amoureux.</i> (passé composé)', 'Il a voyagé et il est revenu amoureux.', '<i>voyager</i> prend <i>avoir</i>, <i>revenir</i> prend <i>être</i>.'],
+        ['<i>Il voyagea et il revint amoureux.</i> (futur)', 'Il voyagera et il reviendra amoureux.', 'Radical <i>reviendr-</i>.'],
+        ['<i>Quand il a parlé, elle répond.</i> (premier verbe au futur antérieur, second au futur)', 'Quand il aura parlé, elle répondra.', 'L’action finie d’abord : futur antérieur.']
+      ])
+    ],
+    reflexe: { consigne: 'Quel temps composé ?', options: ['passé composé', 'plus-que-parfait', 'passé antérieur', 'futur antérieur'], err: 'temps-compose', cible: 60,
+      items: [['j’ai lu', 'passé composé'], ['il avait dit', 'plus-que-parfait'], ['tu auras vu', 'futur antérieur'], ['il eut fini', 'passé antérieur'], ['elles étaient parties', 'plus-que-parfait'], ['nous sommes nés', 'passé composé'], ['ils furent sortis', 'passé antérieur'], ['il sera venu', 'futur antérieur'], ['vous aviez cru', 'plus-que-parfait'], ['elle a promis', 'passé composé'], ['ils auront compris', 'futur antérieur'], ['nous eûmes mangé', 'passé antérieur']] },
+    loin: { lots: ['conjugaisons', 'temps-modes', 'temps-valeurs'] }
+  }, sortie: [
+    ['V07', '<i>Dès qu’elle eut parlé, il se leva.</i> Le premier verbe est au…', 'passé antérieur', 'Auxiliaire au passé simple.', ['plus-que-parfait', 'passé composé']],
+    ['V06', 'Quelle phrase est au plus-que-parfait ?', 'Ils s’étaient promis de s’aimer.', 'Auxiliaire à l’imparfait.', ['Ils se sont promis de s’aimer.', 'Ils se promettaient de s’aimer.']],
+    ['V05', '<i>Ils le ___, et le ciel les entendit.</i> (jurer, passé simple)', 'jurèrent', '<i>-èrent</i> avec <i>ils</i>.', ['juraient', 'jurerons'], 'ps-forme'],
+    ['V04', '<i>Quand tu auras fini, tu ___.</i> (revenir, futur)', 'reviendras', 'Radical <i>reviendr-</i>.', ['revenais', 'reviendrais'], 'temps-simples'],
+    ['V02', '<i>Le sort ___ leur passion.</i> (interrompre, présent)', 'interrompt', '<i>-ompt</i> : <i>il rompt, il interrompt</i>.', ['interromps', 'interrompe'], 'present-forme'],
+    ['V03', '<i>Nous nous ___ chaque soir.</i> (confier, imparfait)', 'confiions', '<i>confi-</i> + <i>-ions</i> : deux <i>i</i>.', ['confions', 'confierons'], 'temps-simples']
+  ] },
+
+  /* ------------------------------------------------------------ Les types et les formes au brevet */
+  { dom: 'P', s: {
+    id: '3-P8', titre: 'Les types et les formes au brevet', sub: 'Donner le type et toutes les formes d’une phrase ; analyser et transformer une question ; relever les négations ; expliquer l’effet sur le lecteur.', notions: ['P03', 'P04'],
+    bases: {
+      cours: '<div class="cle-box"><p class="cle">Une phrase a <span class="etiq c1">un seul type</span> (déclaratif, interrogatif ou impératif). Elle peut avoir <span class="etiq c2">plusieurs formes</span> (négative, exclamative, passive, impersonnelle, emphatique).</p><div class="ex-resolu"><p><b>Exemple.</b> <i>N’oublie jamais ces enfants !</i></p><ol><li>Type : le verbe n’a pas de sujet écrit, il ordonne → <b>impératif</b>.</li><li>Forme : <i>n’… jamais</i> → <b>négative</b>.</li><li>Forme : point d’exclamation et émotion → <b>exclamative</b>.</li></ol></div></div>',
+      items: [
+        ['<i>Pourquoi ne rit-il pas ?</i> Le type est…', 'interrogatif', 'La phrase pose une question. Elle est aussi à la forme négative.', ['négatif', 'déclaratif']],
+        ['<i>C’est ici qu’ils travaillent.</i> La forme est…', 'emphatique', '<i>C’est… que</i> met <i>ici</i> en relief.', ['passive', 'impersonnelle']],
+        ['<i>Les machines sont surveillées par des enfants.</i> La forme est…', 'passive', 'Le sujet ne fait pas l’action : on surveille les machines.', ['négative', 'emphatique']],
+        ['<i>Tout est de fer.</i> Le type est…', 'déclaratif', 'La phrase affirme.', ['impératif', 'interrogatif']]
+      ]
+    },
+    defi: [choix('Les pièges', PIEGES, 'types-phrase', [
+      ['<i>Que ne ferait-on pas pour ses enfants !</i> Le sens est…', 'On ferait tout.', 'La négation, dans une exclamation, affirme fortement.', ['On ne ferait rien.', 'On se demande que faire.']],
+      ['<i>Je crains qu’il <b>ne</b> tombe.</i> <i>ne</i> est ici…', 'explétif : la phrase n’est pas négative', 'On peut le supprimer : <i>Je crains qu’il tombe</i>.', ['une négation totale', 'une restriction'], 'negation'],
+      ['<i>Il arrive des enfants dès l’aube.</i> La phrase est à la forme…', 'impersonnelle', '<i>il</i> ne désigne personne. <i>Des enfants arrivent.</i>', ['passive', 'emphatique'], 'impersonnel'],
+      ['Combien de formes compte <i>Ce n’est pas lui que l’on punira !</i> ?', 'trois', 'Négative, exclamative, emphatique (<i>ce n’est pas… que</i>). Le type est déclaratif.', ['une', 'deux']]
+    ])],
+    rappel: [
+      ['Une question rhétorique…', 'n’attend pas de réponse', 'Elle affirme avec force.', ['attend oui ou non', 'donne un ordre']],
+      ['<i>ne… que</i> exprime…', 'une restriction', '= <i>seulement</i>.', ['une négation totale', 'une opposition'], 'negation'],
+      ['<i>Est-il venu ?</i> est une interrogation…', 'totale', 'On répond par <i>oui</i> ou <i>non</i>.', ['partielle', 'indirecte']]
+    ],
+    rappelVers: VERS('Les types et les formes : effets de sens'),
+    observer: {
+      obs: '<p>Victor Hugo dénonce le travail des enfants.</p><ul><li><i><b>Où vont tous ces enfants</b> dont pas un seul ne rit <b>?</b></i></li><li><i>Tout est d’airain, tout est de fer. / <b>Jamais on ne s’arrête et jamais on ne joue.</b></i></li><li><i><b>Ô servitude infâme imposée à l’enfant !</b></i></li></ul>',
+      regle: '<ul><li>La <b>question</b> interpelle le lecteur : il est obligé de regarder ces enfants.</li><li>Les <b>négations</b> (<i>pas un seul, jamais… jamais</i>) disent tout ce que ces enfants n’ont pas : le rire, le repos, le jeu.</li><li>L’<b>exclamation</b>, sans verbe conjugué, laisse éclater l’indignation du poète.</li></ul>',
+      hyp: { q: 'Qu’as-tu remarqué ?', o: ['Le poète change de types et de formes pour toucher le lecteur et l’indigner.', 'Le poète pose des questions parce qu’il ne connait pas la réponse.', 'Toutes les phrases sont neutres.'], r: 0 }
+    },
+    manip: [
+      etiqueter('Type ou forme ?', 'Donne à chaque étiquette sa place : est-ce un type ou une forme ?', 'types-phrase', ['type', 'forme'], [
+        [['interrogatif', 'négative', 'impératif', 'passive'], [0, 1, 0, 1], 'Il n’y a que <em class="fx">trois types</em> : déclaratif, interrogatif, impératif.'],
+        [['exclamative', 'déclaratif', 'emphatique', 'impersonnelle'], [1, 0, 1, 1], 'L’exclamation est une <em class="fx">forme</em> : elle s’ajoute à un type.']
+      ]),
+      recrire('Transformer', 'Récris la phrase à la forme ou au type demandé.', 'types-phrase', [
+        ['<i>Ils vont à l’usine.</i> (interrogation avec inversion du sujet)', 'Vont-ils à l’usine ?', 'Trait d’union entre le verbe et le pronom.'],
+        ['<i>On s’arrête toujours.</i> (négation, contraire de <i>toujours</i>)', 'On ne s’arrête jamais.', '<i>toujours → ne… jamais</i>. N’oublie pas <i>ne</i> après <i>on</i>.'],
+        ['<i>La fièvre maigrit ces enfants.</i> (mise en relief de <i>la fièvre</i>)', 'C’est la fièvre qui maigrit ces enfants.', 'Sujet : <i>c’est… qui</i>.'],
+        ['<i>Tout le monde les plaint.</i> (négation, contraire de <i>tout le monde</i>)', 'Personne ne les plaint.', '<i>tout le monde → personne ne</i>.']
+      ])
+    ],
+    retenir: '<p class="ex-ligne centre">1 type + 0, 1 ou plusieurs formes</p><ul><li><b class="notion">Trois types</b> : déclaratif, interrogatif, impératif.</li><li><b class="notion">Des formes</b> qui s’ajoutent : négative, exclamative, passive, impersonnelle, emphatique (<i>c’est… qui, c’est… que</i> ; <i>Ces enfants, <b>ils</b> travaillent</i>).</li><li><b>Interrogation totale</b> : on répond <i>oui</i> ou <i>non</i>. <b>Partielle</b> : elle porte sur un élément (<i>où, qui, quand, pourquoi…</i>).</li><li><b>Négation</b> : je relève <em class="fx">tous les mots</em> : <i>ne… pas, ne… jamais, ne… rien, aucun… ne, personne ne, ni… ni</i>.</li><li><b>Pour répondre au brevet</b> : je nomme le type ou la forme, je cite, je dis l’effet. <i>La question rhétorique « … » interpelle le lecteur.</i></li></ul>',
+    exos: [
+      choix('Tout nommer', 'Trouve le type et la ou les formes.', 'types-phrase', [
+        ['<i>Jamais on ne s’arrête.</i>', 'type déclaratif, forme négative', 'Elle affirme un fait négatif.', ['type négatif, forme déclarative', 'type impératif, forme négative']],
+        ['<i>Voyez ce que nous font les hommes !</i>', 'type impératif, forme exclamative', '<i>Voyez</i> : verbe à l’impératif.', ['type exclamatif, forme impérative', 'type déclaratif, forme passive']],
+        ['<i>Ne sont-ils pas fatigués ?</i>', 'type interrogatif, forme négative', 'Question rhétorique : oui, ils sont fatigués.', ['type déclaratif, forme négative', 'type négatif, forme interrogative']],
+        ['<i>Ces enfants ont été oubliés de tous.</i>', 'type déclaratif, forme passive', '<i>de tous</i> est le complément d’agent.', ['type déclaratif, forme emphatique', 'type passif, forme déclarative']]
+      ]),
+      choix('Totale ou partielle ?', 'Quelle interrogation ?', 'types-phrase', [
+        ['<i>Où vont tous ces enfants ?</i>', 'partielle', 'Elle porte sur le lieu.'],
+        ['<i>Travaillent-ils la nuit ?</i>', 'totale', 'On répond <i>oui</i> ou <i>non</i>.'],
+        ['<i>Qui leur a pris leur enfance ?</i>', 'partielle', 'Elle porte sur le sujet.'],
+        ['<i>Est-ce que quelqu’un les entend ?</i>', 'totale', '<i>est-ce que</i> + réponse <i>oui</i> ou <i>non</i>.'],
+        ['<i>Combien d’heures travaillent-ils ?</i>', 'partielle', 'Elle porte sur la quantité.']
+      ], ['totale', 'partielle']),
+      choix('Expliquer l’effet', 'Choisis l’explication qui convient, comme au brevet.', 'types-phrase', [
+        ['<i>Où vont tous ces enfants dont pas un seul ne rit ?</i>', 'La question interpelle le lecteur et éveille sa pitié.', 'Je nomme, puis je dis l’effet.', ['La question donne un ordre au lecteur.', 'La question demande un chemin.']],
+        ['<i>Jamais on ne s’arrête et jamais on ne joue.</i>', 'La négation répétée insiste sur ce qui manque aux enfants.', '<i>jamais</i> est placé en tête et répété.', ['La négation montre que tout va bien.', 'La négation adoucit la réalité.']],
+        ['<i>Ô servitude infâme imposée à l’enfant !</i>', 'L’exclamation montre la colère du poète.', 'Forme exclamative, sans verbe conjugué.', ['L’exclamation montre la joie du poète.', 'L’exclamation pose une question.']]
+      ])
+    ],
+    reflexe: { consigne: 'Quelle forme ?', options: ['négative', 'passive', 'emphatique', 'impersonnelle'], err: 'types-phrase', cible: 60,
+      items: [['Il manque un enfant.', 'impersonnelle'], ['C’est lui qui travaille.', 'emphatique'], ['Rien ne bouge.', 'négative'], ['La porte est fermée par le gardien.', 'passive'], ['Personne ne rit.', 'négative'], ['Il est tard.', 'impersonnelle'], ['C’est demain que je pars.', 'emphatique'], ['Ils furent punis par le maitre.', 'passive'], ['Il faut les aider.', 'impersonnelle'], ['Je n’ai aucun repos.', 'négative'], ['Moi, je refuse.', 'emphatique'], ['Il a été vu par un voisin.', 'passive']] },
+    loin: { lots: ['brevet-langue', 'la-phrase', 'analyser-un-texte'] }
+  }, sortie: [
+    ['P03', 'Quel est le type de <i>Ne regardez plus ces machines !</i> ?', 'impératif', 'Formes : négative et exclamative.', ['négatif', 'exclamatif']],
+    ['P03', 'Quelle phrase contient une interrogation partielle ?', 'Quand se reposent-ils ?', 'Elle porte sur le temps.', ['Se reposent-ils ?', 'Est-ce qu’ils se reposent ?']],
+    ['P04', 'Quelle phrase est à la forme emphatique ?', 'C’est la machine qui les épuise.', '<i>C’est… qui</i> met le sujet en relief.', ['La machine les épuise.', 'Ils sont épuisés par la machine.']],
+    ['P04', 'Quels mots forment la négation dans <i>Pas un seul de ces enfants ne rit.</i> ?', 'pas un seul… ne', 'Négation partielle : elle porte sur le sujet.', ['ne', 'seul… rit'], 'negation']
+  ] }
+  ]);
 })();
 
 ;
@@ -36773,34 +38213,34 @@ window.SORTIE_VAR = {
       { t: 'Le groupe nominal', e: ['S-G2', 'S-G3'] }
     ],
     n6: [
-      { t: 'Le verbe et son sujet', e: ['6-P1', '6-H2', '6-G2', '6-L1'] },
-      { t: 'Le groupe nominal', e: ['6-G1', '6-H1', '6-L2'] },
-      { t: 'Les compléments', e: ['6-P2', '6-P3', '6-V2', '6-G3'] },
-      { t: 'Raconter et dire', e: ['6-V3', '6-V1', '6-L3'] },
+      { t: 'Le verbe et son sujet', e: ['6-P1', '6-V4', '6-H2', '6-G2', '6-L1'] },
+      { t: 'Le groupe nominal', e: ['6-G5', '6-G1', '6-H1', '6-H3', '6-L2'] },
+      { t: 'Les compléments', e: ['6-P2', '6-G6', '6-P3', '6-P6', '6-V2', '6-G3'] },
+      { t: 'Raconter et dire', e: ['6-V5', '6-V3', '6-P7', '6-V1', '6-L4', '6-L3'] },
       { t: 'La phrase complexe', e: ['6-P4', '6-P5', '6-G4'] }
     ],
     n5: [
-      { t: 'Le verbe et son sujet', e: ['5-V1', '5-P1', '5-G3', '5-L1'] },
+      { t: 'Le verbe et son sujet', e: ['5-V4', '5-V1', '5-P1', '5-G3', '5-L1'] },
       { t: 'Le groupe nominal', e: ['5-G1', '5-H1', '5-H2'] },
-      { t: 'Les compléments et la voix', e: ['5-P2', '5-G2', '5-V2'] },
-      { t: 'Décrire et raconter', e: ['5-P3', '5-G4', '5-V3', '5-L2'] },
-      { t: 'Dire et rapporter', e: ['5-P4', '5-L3'] }
+      { t: 'Les compléments et la voix', e: ['5-P2', '5-P5', '5-G2', '5-V2'] },
+      { t: 'Décrire et raconter', e: ['5-P3', '5-G4', '5-V3', '5-L4', '5-L2'] },
+      { t: 'Dire et rapporter', e: ['5-P6', '5-P4', '5-L3'] }
     ],
     n4: [
-      { t: 'Le verbe et son sujet', e: ['4-P1', '4-V1', '4-H2', '4-L1'] },
-      { t: 'Le groupe nominal', e: ['4-G1', '4-G3', '4-L2'] },
+      { t: 'Le verbe et son sujet', e: ['4-V4', '4-P1', '4-V1', '4-H2', '4-L1'] },
+      { t: 'Le groupe nominal', e: ['4-G1', '4-G3', '4-P6', '4-L2'] },
       { t: 'La phrase complexe', e: ['4-G2', '4-P3', '4-V2', '4-P2', '4-P5', '4-G4'] },
-      { t: 'Rapporter et raconter', e: ['4-P4', '4-V3', '4-H1', '4-L3'] }
+      { t: 'Rapporter et raconter', e: ['4-P7', '4-P4', '4-V3', '4-H1', '4-L3'] }
     ],
     n3: [
       { t: 'Les fonctions', e: ['3-P1', '3-G1', '3-P2', '3-L1'] },
-      { t: 'Le verbe', e: ['3-V1', '3-V3', '3-H1'] },
-      { t: 'La phrase complexe', e: ['3-P3', '3-V2', '3-G3', '3-G2', '3-G4'] },
-      { t: 'Le texte et le brevet', e: ['3-P4', '3-P5', '3-L2', '3-L3', '3-H2'] }
+      { t: 'Le verbe', e: ['3-V4', '3-V1', '3-V3', '3-H1'] },
+      { t: 'La phrase complexe', e: ['3-P3', '3-P7', '3-V2', '3-G3', '3-G2', '3-G4'] },
+      { t: 'Le texte et le brevet', e: ['3-P8', '3-P6', '3-P4', '3-P5', '3-L2', '3-L3', '3-H2'] }
     ]
   };
   /* étapes rangées dans « Les accords » (orthographe grammaticale), séparé du « Groupe nominal » */
-  const ACCORDS = ['S-G3', '6-G2', '6-G3', '5-G2', '5-G3', '4-G3', '3-G2', '3-G3'];
+  const ACCORDS = ['S-G3', '6-G2', '6-G3', '6-G6', '5-G2', '5-G3', '4-G3', '3-G2', '3-G3'];
   Object.keys(TEMPS).forEach(pid => {
     if (!NP[pid]) return;
     NP[pid].temps = TEMPS[pid];
@@ -36979,6 +38419,13 @@ window.SORTIE_VAR = {
     'sujet-inverse': 'Le sujet peut être placé après le verbe : cherche qui fait l’action avec c’est… qui.',
     'imperatif-s': 'Pense au présent : les verbes en -er perdent le -s à la 2ᵉ personne de l’impératif (sauf devant en et y).',
     'imperatif-forme': 'À l’impératif, il n’y a pas de sujet : pars du présent et enlève le pronom.',
+    'adverbe': 'Mets la phrase au pluriel : un adverbe ne change pas. Puis cherche quel mot il précise.',
+    'adverbe-ment': 'Pars de l’adjectif au féminin. S’il finit par -ant ou -ent, garde la voyelle a ou e, puis double le m.',
+    'adverbe-tout': 'Remplace tout par complètement. Puis regarde l’adjectif : est-il féminin, et par quel son commence-t-il ?',
+    'temps-simples': 'Trouve le moment de l’action, puis vérifie le radical et la terminaison qui vont avec ce temps.',
+    'attribut-accord': 'Cherche le sujet avec c’est… qui, puis donne à l’attribut le même genre et le même nombre.',
+    'lettre-muette': 'Cherche le féminin ou un mot de la même famille : on y entend souvent la lettre.',
+    'synonymes': 'Essaie le mot dans la phrase : la classe et le sens doivent convenir.',
     'cond-futur': 'Remplace je par nous : nous ferons (futur) ou nous ferions (conditionnel) ? La phrase te dit lequel convient.',
     'cond-forme': 'Conditionnel = radical du futur + terminaisons de l’imparfait (-ais, -ait, -ions…).',
     'pp-etre': 'Avec être, cherche le sujet et accorde le participe avec lui.',
@@ -37606,7 +39053,7 @@ window.SORTIE_VAR = {
 })();
 
 ;
-/* Laboratoire — lot D3 étendu (30/11/2026) : texte du module (affiché dans la gamme d’écriture), exercice « Dans le texte »,
+/* Laboratoire — lot D3 étendu (30/11/2026) : texte du module (affiché dans la gamme d’écriture), exercice « Dans le texte »,
    défis de production (réécrire, piéger, corriger une copie) et gamme d’écriture pour toutes les étapes. Généré par gen_lotd/gen.py.
    Textes : extraits d’auteurs du domaine public, source indiquée sous chaque texte. */
 (function () {
@@ -37817,6 +39264,101 @@ window.SORTIE_VAR = {
   "titre": "Les Confessions (le peigne cassé)",
   "html": "<p>J’étudiais un jour seul ma leçon dans la chambre contigüe à la cuisine. La servante avait mis sécher à la plaque les peignes de mademoiselle Lambercier. Quand elle revint les prendre, il s’en trouva un dont tout un côté de dents était brisé. À qui s’en prendre de ce dégât ? personne autre que moi n’était entré dans la chambre. On m’interroge : je nie d’avoir touché le peigne. M. et mademoiselle Lambercier se réunissent, m’exhortent, me pressent, me menacent : je persiste avec opiniâtreté ; mais la conviction était trop forte, elle l’emporta sur toutes mes protestations, quoique ce fût la première fois qu’on m’eût trouvé tant d’audace à mentir. La chose fut prise au sérieux ; elle méritait de l’être. […] On écrivit à mon oncle Bernard : il vint. […]</p><p>On ne put m’arracher l’aveu qu’on exigeait. Repris à plusieurs fois et mis dans l’état le plus affreux, je fus inébranlable. J’aurais souffert la mort, et j’y étais résolu. Il fallut que la force même cédât au diabolique entêtement d’un enfant ; car on n’appela pas autrement ma constance. Enfin je sortis de cette cruelle épreuve en pièces, mais triomphant.</p><p>Il y a maintenant près de cinquante ans de cette aventure, et je n’ai pas peur d’être puni derechef pour le même fait : hé bien ! je déclare à la face du ciel que j’en étais innocent, que je n’avais ni cassé ni touché le peigne, que je n’avais pas approché de la plaque, et que je n’y avais pas même songé. Qu’on ne me demande pas comment le dégât se fit, je l’ignore et ne le puis comprendre ; ce que je sais très certainement, c’est que j’en étais innocent.</p><p>Qu’on se figure un caractère timide et docile dans la vie ordinaire, mais ardent, fier, indomptable dans les passions ; un enfant toujours gouverné par la voix de la raison, toujours traité avec douceur, équité, complaisance, qui n’avait pas même l’idée de l’injustice, et qui pour la première fois en éprouve une si terrible de la part précisément des gens qu’il chérit et qu’il respecte le plus : quel renversement d’idées ! quel désordre de sentiments ! quel bouleversement dans son cœur, dans sa cervelle, dans tout son petit être intelligent et moral !</p>",
   "source": "Jean-Jacques Rousseau, Les Confessions, livre I (écrit vers 1765, publié en 1782). Enfant, Rousseau est en pension chez le pasteur Lambercier et sa sœur. Orthographe modernisée."
+ },
+ "6-G5": {
+  "titre": "La Barbe-Bleue (les clefs)",
+  "html": "<p>Il était une fois un homme qui avait de belles maisons à la ville et à la campagne, de la vaisselle d’or et d’argent, des meubles en broderies, et des carrosses tout dorés. Mais, par malheur, cet homme avait la barbe bleue : cela le rendait si laid et si terrible, qu’il n’était personne qui ne s’enfuît de devant lui.</p><p>[…]</p><p>« Voilà, lui dit-il, les clefs des deux grands garde-meubles ; voilà celles de la vaisselle d’or et d’argent, qui ne sert pas tous les jours ; voilà celles de mes coffres-forts où est mon or et mon argent ; celles des cassettes où sont mes pierreries, et voilà le passe-partout de tous les appartements. Pour cette petite clef-ci, c’est la clef du cabinet au bout de la grande galerie de l’appartement bas : ouvrez tout, allez partout ; mais, pour ce petit cabinet, je vous défends d’y entrer, et je vous le défends de telle sorte que, s’il vous arrive de l’ouvrir, il n’y a rien que vous ne deviez attendre de ma colère. »</p>",
+  "source": "Charles Perrault, « La Barbe-Bleue », Contes (1697). Orthographe modernisée."
+ },
+ "6-P6": {
+  "titre": "Le Petit Poucet",
+  "html": "<p>Il était une fois un bucheron et une bucheronne qui avaient sept enfants, tous garçons.</p><p>Ils étaient fort pauvres, et leurs sept enfants les incommodaient beaucoup, parce qu’aucun d’eux ne pouvait encore gagner sa vie. Ce qui les chagrinait encore, c’est que le plus jeune était fort délicat et ne disait mot : prenant pour bêtise ce qui était une marque de la bonté de son esprit. Il était fort petit, et, quand il vint au monde, il n’était guère plus gros que le pouce, ce qui fit qu’on l’appela le Petit Poucet.</p><p>Ce pauvre enfant était le souffre-douleurs de la maison, et on lui donnait toujours le tort. Cependant il était le plus fin et le plus avisé de tous ses frères, et, s’il parlait peu, il écoutait beaucoup.</p>",
+  "source": "Charles Perrault, « Le Petit Poucet », Contes (1697). Orthographe modernisée."
+ },
+ "6-P7": {
+  "titre": "La Barbe-Bleue (la tour)",
+  "html": "<p>« Anne, ma sœur Anne, ne vois-tu rien venir ? »</p><p>Et la sœur Anne lui répondait : « Je ne vois rien que le soleil qui poudroie, et l’herbe qui verdoie. »</p><p>Cependant la Barbe-Bleue, tenant un grand coutelas à sa main, criait de toute sa force à sa femme : « Descends vite, ou je monterai là-haut.</p><p>— Encore un moment, s’il vous plait », lui répondait sa femme ; et aussitôt elle criait tout bas : « Anne, ma sœur Anne, ne vois-tu rien venir ? » […]</p><p>« Descends donc vite, criait la Barbe-Bleue, ou je monterai là-haut.</p><p>— Je m’en vais », répondait la femme ; et puis elle criait : « Anne, ma sœur Anne, ne vois-tu rien venir ?</p><p>— Je vois, répondit la sœur Anne, une grosse poussière qui vient de ce côté-ci…</p><p>— Sont-ce mes frères ?</p><p>— Hélas ! non, ma sœur : c’est un troupeau de moutons…</p><p>— Ne veux-tu pas descendre ? criait la Barbe-Bleue.</p><p>— Encore un moment », répondait sa femme ; et puis elle criait : « Anne, ma sœur Anne, ne vois-tu rien venir ?</p><p>— Je vois, répondit-elle, deux cavaliers qui viennent de ce côté-ci, mais ils sont bien loin encore… Dieu soit loué ! s’écria-t-elle un moment après ; ce sont mes frères. Je leur fais signe tant que je puis de se hâter. »</p>",
+  "source": "Charles Perrault, « La Barbe-Bleue », Contes (1697). Barbe-Bleue veut tuer sa femme, qui a ouvert le cabinet interdit. Elle attend ses frères. Orthographe modernisée. Ponctuation des dialogues modernisée."
+ },
+ "6-V4": {
+  "titre": "La Souris",
+  "html": "<p>Comme, à la clarté d’une lampe, je fais ma quotidienne page d’écriture, j’entends un léger bruit. Si je m’arrête, il cesse. Il recommence, dès que je gratte le papier.</p><p>C’est une souris qui s’éveille.</p><p>Je devine ses va-et-vient au bord du trou obscur où notre servante met ses torchons et ses brosses.</p><p>Elle saute par terre et trotte sur les carreaux de la cuisine. Elle passe près de la cheminée, sous l’évier, se perd dans la vaisselle, et par une série de reconnaissances qu’elle pousse de plus en plus loin, elle se rapproche de moi.</p><p>Chaque fois que je pose mon porte-plume, ce silence l’inquiète. Chaque fois que je m’en sers, elle croit peut-être qu’il y a une autre souris quelque part, et elle se rassure.</p><p>Puis je ne la vois plus. Elle est sous ma table, dans mes jambes. Elle circule d’un pied de chaise à l’autre. Elle frôle mes sabots, en mordille le bois, ou hardiment, la voilà dessus !</p><p>Et il ne faut pas que je bouge la jambe, que je respire trop fort : elle filerait.</p>",
+  "source": "Jules Renard, « La Souris », Histoires naturelles (1896)."
+ },
+ "6-V5": {
+  "titre": "Le Chat botté",
+  "html": "<p>Un meunier ne laissa pour tous biens, à trois enfants qu’il avait, que son moulin, son âne et son chat. Les partages furent bientôt faits ; ni le notaire, ni le procureur n’y furent point appelés. Ils auraient eu bientôt mangé tout le pauvre patrimoine. L’ainé eut le moulin, le second eut l’âne, et le plus jeune n’eut que le chat.</p><p>Ce dernier ne pouvait se consoler d’avoir un si pauvre lot : « Mes frères, disait-il, pourront gagner leur vie honnêtement en se mettant ensemble ; pour moi, lorsque j’aurai mangé mon chat, et que je me serai fait un manchon de sa peau, il faudra que je meure de faim. »</p><p>Le Chat, qui entendait ce discours, mais qui n’en fit pas semblant, lui dit d’un air posé et sérieux : « Ne vous affligez point, mon maitre ; vous n’avez qu’à me donner un sac et me faire faire une paire de bottes pour aller dans les broussailles, et vous verrez que vous n’êtes pas si mal partagé que vous croyez. »</p>",
+  "source": "Charles Perrault, « Le Maitre Chat ou le Chat botté », Contes (1697). Orthographe modernisée."
+ },
+ "6-G6": {
+  "titre": "Les Fées",
+  "html": "<p>Il était une fois une veuve qui avait deux filles : l’ainée lui ressemblait si fort d’humeur et de visage, que, qui la voyait, voyait la mère. Elles étaient toutes deux si désagréables et si orgueilleuses, qu’on ne pouvait vivre avec elles. La cadette était le vrai portrait de son père pour la douceur et l’honnêteté. Comme on aime naturellement son semblable, cette mère était folle de sa fille ainée et, en même temps, avait une aversion effroyable pour la cadette. Elle la faisait manger à la cuisine et travailler sans cesse.</p><p>Il fallait, entre autres choses, que cette pauvre enfant allât, deux fois le jour, puiser de l’eau à une grande demi-lieue du logis, et qu’elle en rapportât plein une grande cruche. Un jour qu’elle était à cette fontaine, il vint à elle une pauvre femme qui la pria de lui donner à boire.</p><p>« Oui dà, ma bonne mère, » lui dit la jeune fille ; et, rinçant aussitôt sa cruche, elle puisa de l’eau au plus bel endroit de la fontaine et la lui présenta, soutenant toujours la cruche, afin qu’elle bût plus aisément.</p>",
+  "source": "Charles Perrault, « Les Fées », Contes (1697). Orthographe modernisée."
+ },
+ "6-H3": {
+  "titre": "Le Cygne",
+  "html": "<p>Il glisse sur le bassin, comme un traineau blanc, de nuage en nuage. Car il n’a faim que des nuages floconneux qu’il voit naitre, bouger, et se perdre dans l’eau. C’est l’un d’eux qu’il désire. Il le vise du bec, et il plonge tout à coup son col vêtu de neige.</p><p>Puis, tel un bras de femme sort d’une manche, il retire.</p><p>Il n’a rien.</p><p>Il regarde : les nuages effarouchés ont disparu.</p><p>Il ne reste qu’un instant désabusé, car les nuages tardent peu à revenir, et, là-bas, où meurent les ondulations de l’eau, en voici un qui se reforme.</p><p>Doucement, sur son léger coussin de plumes, le cygne rame et s’approche…</p><p>Il s’épuise à pêcher de vains reflets, et peut-être qu’il mourra, victime de cette illusion, avant d’attraper un seul morceau de nuage.</p><p>Mais qu’est-ce que je dis ?</p><p>Chaque fois qu’il plonge, il fouille du bec la vase nourrissante et ramène un ver.</p><p>Il engraisse comme une oie.</p>",
+  "source": "Jules Renard, « Le Cygne », Histoires naturelles (1896). Orthographe modernisée."
+ },
+ "6-L4": {
+  "titre": "Le Paon",
+  "html": "<p>Il va surement se marier aujourd’hui.</p><p>Ce devait être pour hier. En habit de gala, il était prêt. Il n’attendait que sa fiancée. Elle n’est pas venue. Elle ne peut tarder.</p><p>Glorieux, il se promène avec une allure de prince indien et porte sur lui les riches présents d’usage. L’amour avive l’éclat de ses couleurs et son aigrette tremble comme une lyre.</p><p>La fiancée n’arrive pas.</p><p>Il monte au haut du toit et regarde du côté du soleil. Il jette son cri diabolique :</p><p>Léon ! Léon !</p><p>C’est ainsi qu’il appelle sa fiancée. Il ne voit rien venir et personne ne répond. Les volailles habituées ne lèvent même point la tête. Elles sont lasses de l’admirer. Il redescend dans la cour, si sûr d’être beau qu’il est incapable de rancune.</p><p>Son mariage sera pour demain.</p><p>Et, ne sachant que faire du reste de la journée, il se dirige vers le perron. Il gravit les marches, comme des marches de temple, d’un pas officiel.</p><p>Il relève sa robe à queue toute lourde des yeux qui n’ont pu se détacher d’elle.</p><p>Il répète encore une fois la cérémonie.</p>",
+  "source": "Jules Renard, « Le Paon », Histoires naturelles (1896)."
+ },
+ "5-P5": {
+  "titre": "Le Papa de Simon (la sortie de l’école)",
+  "html": "<p>Midi finissait de sonner. La porte de l’école s’ouvrit, et les gamins se précipitèrent en se bousculant pour sortir plus vite. Mais au lieu de se disperser rapidement et de rentrer diner, comme ils le faisaient chaque jour, ils s’arrêtèrent à quelques pas, se réunirent par groupes et se mirent à chuchoter.</p><p>[…]</p><p>— Vous savez… Simon… eh bien, il n’a pas de papa.</p><p>Le fils de la Blanchotte parut à son tour sur le seuil de l’école.</p><p>Il avait sept ou huit ans. Il était un peu pâlot, très propre, avec l’air timide, presque gauche.</p><p>Il s’en retournait chez sa mère quand les groupes de ses camarades, chuchotant toujours et le regardant avec les yeux malins et cruels des enfants qui méditent un mauvais coup, l’entourèrent peu à peu et finirent par l’enfermer tout à fait. Il restait là, planté au milieu d’eux, surpris et embarrassé, sans comprendre ce qu’on allait lui faire.</p>",
+  "source": "Guy de Maupassant, « Le Papa de Simon » (1879). Orthographe modernisée."
+ },
+ "5-V4": {
+  "titre": "Le duel dans le train",
+  "html": "<p>À onze heures, le sifflet de la locomotive annonça l’approche de la station de Plum-Creek. Mr. Fogg se leva, et, suivi de Fix, il se rendit sur la passerelle. Passepartout l’accompagnait, portant une paire de revolvers. Mrs. Aouda était restée dans le wagon, pâle comme une morte.</p><p>En ce moment, la porte de l’autre wagon s’ouvrit, et le colonel Proctor apparut également sur la passerelle, suivi de son témoin, un Yankee de sa trempe. Mais à l’instant où les deux adversaires allaient descendre sur la voie, le conducteur accourut et leur cria :</p><p>« On ne descend pas, messieurs.</p><p>— Et pourquoi ? demanda le colonel.</p><p>— Nous avons vingt minutes de retard, et le train ne s’arrête pas.</p><p>— Mais je dois me battre avec monsieur.</p><p>— Je le regrette, répondit l’employé, mais nous repartons immédiatement. Voici la cloche qui sonne ! »</p><p>La cloche sonnait, en effet, et le train se remit en route.</p><p>« Je suis vraiment désolé, messieurs, dit alors le conducteur. En toute autre circonstance, j’aurais pu vous obliger. Mais, après tout, puisque vous n’avez pas eu le temps de vous battre ici, qui vous empêche de vous battre en route ?</p><p>— Cela ne conviendra peut-être pas à monsieur ! dit le colonel Proctor d’un air goguenard.</p><p>— Cela me convient parfaitement, répondit Phileas Fogg.</p><p>— Allons, décidément, nous sommes en Amérique ! pensa Passepartout, et le conducteur de train est un gentleman du meilleur monde ! »</p>",
+  "source": "Jules Verne, Le Tour du monde en quatre-vingts jours, chapitre 29 (1873). Phileas Fogg et le colonel Proctor veulent se battre en duel. Orthographe modernisée."
+ },
+ "5-L4": {
+  "titre": "Portrait de Phileas Fogg",
+  "html": "<p>En l’année 1872, la maison portant le numéro 7 de Saville-row, Burlington Gardens, — maison dans laquelle Shéridan mourut en 1814, — était habitée par Phileas Fogg, esq., l’un des membres les plus singuliers et les plus remarqués du Reform-Club de Londres, bien qu’il semblât prendre à tâche de ne rien faire qui pût attirer l’attention.</p><p>À l’un des plus grands orateurs qui honorent l’Angleterre, succédait donc ce Phileas Fogg, personnage énigmatique, dont on ne savait rien, sinon que c’était un fort galant homme et l’un des plus beaux gentlemen de la haute société anglaise.</p><p>On disait qu’il ressemblait à Byron, — par la tête, car il était irréprochable quant aux pieds, — mais un Byron à moustaches et à favoris, un Byron impassible, qui aurait vécu mille ans sans vieillir.</p><p>[…]</p><p>Ce Phileas Fogg était-il riche ? Incontestablement. Mais comment il avait fait fortune, c’est ce que les mieux informés ne pouvaient dire, et Mr. Fogg était le dernier auquel il convînt de s’adresser pour l’apprendre. En tout cas, il n’était prodigue de rien, mais non avare, car partout où il manquait un appoint pour une chose noble, utile ou généreuse, il l’apportait silencieusement et même anonymement.</p>",
+  "source": "Jules Verne, Le Tour du monde en quatre-vingts jours, chapitre 1 (1873). Orthographe modernisée."
+ },
+ "4-P6": {
+  "titre": "Le Horla (la forêt)",
+  "html": "<p>2 juin. — Mon état s’est encore aggravé. Qu’ai-je donc ? Le bromure n’y fait rien ; les douches n’y font rien. Tantôt, pour fatiguer mon corps, si las pourtant, j’allai faire un tour dans la forêt de Roumare. Je crus d’abord que l’air frais, léger et doux, plein d’odeur d’herbes et de feuilles, me versait aux veines un sang nouveau, au cœur une énergie nouvelle. Je pris une grande avenue de chasse, puis je tournai vers La Bouille, par une allée étroite, entre deux armées d’arbres démesurément hauts qui mettaient un toit vert, épais, presque noir, entre le ciel et moi.</p><p>Un frisson me saisit soudain, non pas un frisson de froid, mais un étrange frisson d’angoisse.</p><p>Je hâtai le pas, inquiet d’être seul dans ce bois, apeuré sans raison, stupidement, par la profonde solitude. Tout à coup, il me sembla que j’étais suivi, qu’on marchait sur mes talons, tout près, à me toucher.</p><p>Je me retournai brusquement. J’étais seul. Je ne vis derrière moi que la droite et large allée, vide, haute, redoutablement vide ; et de l’autre côté elle s’étendait aussi à perte de vue, toute pareille, effrayante.</p><p>Je fermai les yeux. Pourquoi ? Et je me mis à tourner sur un talon, très vite, comme une toupie. Je faillis tomber ; je rouvris les yeux ; les arbres dansaient ; la terre flottait ; je dus m’asseoir. Puis, ah ! je ne savais plus par où j’étais venu ! Bizarre idée ! Bizarre ! Bizarre idée ! Je ne savais plus du tout. Je partis par le côté qui se trouvait à ma droite, et je revins dans l’avenue qui m’avait amené au milieu de la forêt.</p>",
+  "source": "Guy de Maupassant, « Le Horla » (1887). Le narrateur tient son journal ; il se sent malade. Orthographe modernisée."
+ },
+ "4-P7": {
+  "titre": "Comment peut-on être Persan ?",
+  "html": "<p>Les habitants de Paris sont d’une curiosité qui va jusqu’à l’extravagance. Lorsque j’arrivai, je fus regardé comme si j’avais été envoyé du ciel : vieillards, hommes, femmes, enfants, tous voulaient me voir. Si je sortais, tout le monde se mettait aux fenêtres ; si j’étais aux Tuileries, je voyais aussitôt un cercle se former autour de moi ; les femmes mêmes faisaient un arc-en-ciel nuancé de mille couleurs, qui m’entourait ; si j’étais aux spectacles, je trouvais d’abord cent lorgnettes dressées contre ma figure : enfin jamais homme n’a tant été vu que moi. Je souriais quelquefois d’entendre des gens qui n’étaient presque jamais sortis de leur chambre, qui disaient entre eux : Il faut avouer qu’il a l’air bien persan. Chose admirable ! Je trouvais de mes portraits partout ; je me voyais multiplié dans toutes les boutiques, sur toutes les cheminées, tant on craignait de ne m’avoir pas assez vu.</p><p>Tant d’honneurs ne laissent pas d’être à charge : je ne me croyais pas un homme si curieux et si rare ; et, quoique j’aie très bonne opinion de moi, je ne me serais jamais imaginé que je dusse troubler le repos d’une grande ville où je n’étais point connu. Cela me fit résoudre à quitter l’habit persan et à en endosser un à l’européenne, pour voir s’il resterait encore dans ma physionomie quelque chose d’admirable. Cet essai me fit connaitre ce que je valais réellement : libre de tous les ornements étrangers, je me vis apprécié au plus juste. […] Je demeurais quelquefois une heure dans une compagnie sans qu’on m’eût regardé, et qu’on m’eût mis en occasion d’ouvrir la bouche. Mais, si quelqu’un, par hasard, apprenait à la compagnie que j’étais Persan, j’entendais aussitôt autour de moi un bourdonnement : Ah ! ah ! Monsieur est Persan ? C’est une chose bien extraordinaire ! Comment peut-on être Persan ?</p>",
+  "source": "Montesquieu, Lettres persanes, lettre 30 (1721). Rica, un Persan, raconte son séjour à Paris. Orthographe modernisée."
+ },
+ "4-V4": {
+  "titre": "Le Horla (le cauchemar)",
+  "html": "<p>Vers dix heures, je monte dans ma chambre. À peine entré, je donne deux tours de clef, et je pousse les verrous ; j’ai peur… de quoi ?…</p><p>[…]</p><p>Je dors — longtemps — deux ou trois heures — puis un rêve — non — un cauchemar m’étreint. Je sens bien que je suis couché et que je dors,… je le sens et je le sais… et je sens aussi que quelqu’un s’approche de moi, me regarde, me palpe, monte sur mon lit, s’agenouille sur ma poitrine, me prend le cou entre ses mains et serre… serre… de toute sa force pour m’étrangler.</p><p>Moi, je me débats, lié par cette impuissance atroce, qui nous paralyse dans les songes ; je veux crier, — je ne peux pas ; — je veux remuer, — je ne peux pas ; — j’essaye, avec des efforts affreux, en haletant, de me tourner, de rejeter cet être qui m’écrase et qui m’étouffe, — je ne peux pas !</p>",
+  "source": "Guy de Maupassant, « Le Horla », 25 mai (1887). Orthographe modernisée."
+ },
+ "3-P6": {
+  "titre": "Le Horla (la rose)",
+  "html": "<p>Je me promenais à deux heures, en plein soleil, dans mon parterre de rosiers… dans l’allée des rosiers d’automne qui commencent à fleurir.</p><p>Comme je m’arrêtais à regarder un géant des batailles, qui portait trois fleurs magnifiques, je vis, je vis distinctement, tout près de moi, la tige d’une de ces roses se plier, comme si une main invisible l’eût tordue, puis se casser comme si cette main l’eût cueillie ! Puis la fleur s’éleva, suivant la courbe qu’aurait décrite un bras en la portant vers une bouche, et elle resta suspendue dans l’air transparent, toute seule, immobile, effrayante tache rouge à trois pas de mes yeux.</p><p>Éperdu, je me jetai sur elle pour la saisir ! Je ne trouvai rien ; elle avait disparu. Alors je fus pris d’une colère furieuse contre moi-même ; car il n’est pas permis à un homme raisonnable et sérieux d’avoir de pareilles hallucinations.</p><p>Mais était-ce bien une hallucination ? Je me retournai pour chercher la tige, et je la retrouvai immédiatement sur l’arbuste, fraichement brisée, entre les deux autres roses demeurées à la branche.</p>",
+  "source": "Guy de Maupassant, « Le Horla », 6 aout (1887). Orthographe modernisée."
+ },
+ "3-P7": {
+  "titre": "Candide (la leçon de Pangloss)",
+  "html": "<p>Pangloss enseignait la métaphysico-théologo-cosmolo-nigologie. Il prouvait admirablement qu’il n’y a point d’effet sans cause, et que, dans ce meilleur des mondes possibles, le château de monseigneur le baron était le plus beau des châteaux, et madame la meilleure des baronnes possibles.</p><p>« Il est démontré, disait-il, que les choses ne peuvent être autrement : car tout étant fait pour une fin, tout est nécessairement pour la meilleure fin. Remarquez bien que les nez ont été faits pour porter des lunettes ; aussi avons-nous des lunettes. Les jambes sont visiblement instituées pour être chaussées, et nous avons des chausses. Les pierres ont été formées pour être taillées et pour en faire des châteaux ; aussi monseigneur a un très beau château : le plus grand baron de la province doit être le mieux logé ; et les cochons étant faits pour être mangés, nous mangeons du porc toute l’année. Par conséquent, ceux qui ont avancé que tout est bien ont dit une sottise : il fallait dire que tout est au mieux. »</p>",
+  "source": "Voltaire, Candide ou l’Optimisme, chapitre 1 (1759). Pangloss est le précepteur de Candide. Orthographe modernisée."
+ },
+ "3-V4": {
+  "titre": "Ma naissance",
+  "html": "<p>Je suis né à Genève, en 1712, d’Isaac Rousseau, citoyen, et de Susanne Bernard, citoyenne. Un bien fort médiocre, à partager entre quinze enfants, ayant réduit presque à rien la portion de mon père, il n’avait pour subsister que son métier d’horloger, dans lequel il était à la vérité fort habile. Ma mère, fille du ministre Bernard, était plus riche : elle avait de la sagesse et de la beauté. Ce n’était pas sans peine que mon père l’avait obtenue. Leurs amours avaient commencé presque avec leur vie ; dès l’âge de huit à neuf ans ils se promenaient ensemble tous les soirs sur la Treille ; à dix ans ils ne pouvaient plus se quitter. La sympathie, l’accord des âmes, affermit en eux le sentiment qu’avait produit l’habitude. Tous deux, nés tendres et sensibles, n’attendaient que le moment de trouver dans un autre la même disposition, ou plutôt ce moment les attendait eux-mêmes, et chacun d’eux jeta son cœur dans le premier qui s’ouvrit pour le recevoir. Le sort, qui semblait contrarier leur passion, ne fit que l’animer. Le jeune amant, ne pouvant obtenir sa maitresse, se consumait de douleur : elle lui conseilla de voyager pour l’oublier. Il voyagea sans fruit, et revint plus amoureux que jamais. Il retrouva celle qu’il aimait tendre et fidèle. Après cette épreuve, il ne restait qu’à s’aimer toute la vie ; ils le jurèrent, et le ciel bénit leur serment.</p>",
+  "source": "Jean-Jacques Rousseau, Les Confessions, livre I (1782). Orthographe modernisée."
+ },
+ "5-P6": {
+  "titre": "Les Fourberies de Scapin (la galère)",
+  "html": "<p><b>SCAPIN.</b> […] Il m’a fait mettre dans un esquif, et m’envoie vous dire que si vous ne lui envoyez par moi, tout à l’heure, cinq-cents écus, il va vous emmener votre fils en Alger.</p><p><b>GÉRONTE.</b> Comment, diantre ! cinq-cents écus !</p><p><b>SCAPIN.</b> Oui, monsieur ; et, de plus, il ne m’a donné pour cela que deux heures. […]</p><p><b>GÉRONTE.</b> Que diable allait-il faire dans cette galère ?</p><p><b>SCAPIN.</b> Il ne songeait pas à ce qui est arrivé. […]</p><p><b>GÉRONTE.</b> Que diable allait-il faire dans cette galère ?</p><p><b>SCAPIN.</b> Une méchante destinée conduit quelquefois les personnes. […]</p><p><b>GÉRONTE.</b> Que diable allait-il faire dans cette galère ?</p><p><b>SCAPIN.</b> Il ne devinait pas ce malheur. Songez, monsieur, qu’il ne m’a donné que deux heures.</p><p><b>GÉRONTE.</b> Tu dis qu’il demande…</p><p><b>SCAPIN.</b> Cinq-cents écus.</p>",
+  "source": "Molière, Les Fourberies de Scapin, acte II, scène 7 (1671). Scapin invente un enlèvement pour obtenir l’argent de Géronte. Tout à l’heure veut dire « tout de suite ». Orthographe modernisée."
+ },
+ "3-P8": {
+  "titre": "Melancholia (extrait)",
+  "html": "<p class=\"vers\">Où vont tous ces enfants dont pas un seul ne rit ?<br>Ces doux êtres pensifs que la fièvre maigrit ?<br>Ces filles de huit ans qu’on voit cheminer seules ?<br>Ils s’en vont travailler quinze heures sous des meules ;<br>Ils vont, de l’aube au soir, faire éternellement<br>Dans la même prison le même mouvement.<br>Accroupis sous les dents d’une machine sombre,<br>Monstre hideux qui mâche on ne sait quoi dans l’ombre,<br>Innocents dans un bagne, anges dans un enfer,<br>Ils travaillent. Tout est d’airain, tout est de fer.<br>Jamais on ne s’arrête et jamais on ne joue.<br>Aussi quelle pâleur ! La cendre est sur leur joue.<br>Il fait à peine jour, ils sont déjà bien las.<br>Ils ne comprennent rien à leur destin, hélas !<br>Ils semblent dire à Dieu : — Petits comme nous sommes,<br>Notre père, voyez ce que nous font les hommes ! —<br>Ô servitude infâme imposée à l’enfant !<br>Rachitisme ! travail dont le souffle étouffant<br>Défait ce qu’a fait Dieu ; qui tue, œuvre insensée,<br>La beauté sur les fronts, dans les cœurs la pensée,<br>Et qui ferait — c’est là son fruit le plus certain ! —<br>D’Apollon un bossu, de Voltaire un crétin !</p>",
+  "source": "Victor Hugo, « Melancholia », Les Contemplations, livre III (1856). Hugo dénonce le travail des enfants dans les usines."
  }
 };
   const D = {
@@ -49892,6 +51434,2575 @@ window.SORTIE_VAR = {
     "J’ai relu l’orthographe et la ponctuation."
    ],
    "x": "<i>La servante trouve un peigne cassé. [Elle] accuse Jean-Jacques. [L’enfant] nie. Les adultes ne [le] croient pas et [le] punissent. Toute sa vie, [il] garde le souvenir de [cette injustice].</i>",
+   "crochets": true
+  }
+ },
+ "6-G5": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": [
+     "article",
+     "déterminant possessif",
+     "déterminant démonstratif"
+    ],
+    "items": [
+     [
+      "<i>voilà celles de <b>mes</b> coffres-forts</i>",
+      "déterminant possessif",
+      "Les coffres-forts sont à lui.",
+      null,
+      "determinant"
+     ],
+     [
+      "<i>pour <b>ce</b> petit cabinet, je vous défends d’y entrer</i>",
+      "déterminant démonstratif",
+      "Il montre un cabinet précis.",
+      null,
+      "determinant"
+     ],
+     [
+      "<i>c’est <b>la</b> clef du cabinet</i>",
+      "article",
+      "Article défini : on sait de quelle clef il parle.",
+      null,
+      "determinant"
+     ],
+     [
+      "<i><b>cet</b> homme avait la barbe bleue</i>",
+      "déterminant démonstratif",
+      "<i>cet</i> devant une voyelle ou un <i>h</i> muet.",
+      null,
+      "determinant"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris le groupe nominal avec le déterminant demandé.",
+    "err": "determinant",
+    "items": [
+     {
+      "p": "<i>la clef</i> (démonstratif)",
+      "r": "cette clef",
+      "x": "Féminin singulier : <i>cette</i>."
+     },
+     {
+      "p": "<i>un homme</i> (démonstratif)",
+      "r": "cet homme",
+      "x": "Devant un <i>h</i> muet : <i>cet</i>."
+     },
+     {
+      "p": "<i>les maisons</i> (possessif : elles sont à lui)",
+      "r": "ses maisons",
+      "x": "Plusieurs maisons, un seul propriétaire : <i>ses</i>."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "determinant",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente une phrase où <i>leur</i> est un déterminant, et une phrase où <i>leur</i> n’en est pas un.",
+      "q": "Mets les deux <i>leur</i> entre crochets, puis explique la différence.",
+      "amorce": "Phrase 1 : … Phrase 2 : … Dans la première, [leur]…",
+      "crit": [
+       "Mes deux phrases sont correctes.",
+       "Un seul <i>leur</i> est devant un nom.",
+       "J’explique comment je le sais."
+      ],
+      "x": "<i>[Leur] maison est grande : [leur] accompagne le nom maison. Je [leur] parle : [leur] est devant un verbe et veut dire à eux.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "determinant",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « Dans <i>il la rendait laide</i>, <i>la</i> est un déterminant. »",
+      "q": "Explique son erreur et corrige-la.",
+      "amorce": "Il s’est trompé parce que… Le mot qui suit la est… Donc…",
+      "crit": [
+       "Je dis ce qui est faux.",
+       "Je regarde le mot qui suit.",
+       "Je donne la bonne classe."
+      ],
+      "x": "<i>Après <b>la</b>, il y a le verbe <b>rendait</b>, pas un nom. <b>la</b> remplace quelqu’un : c’est un pronom.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Continuer le texte",
+   "p": "La jeune femme ouvre une des chambres. Écris trois phrases pour décrire ce qu’elle voit.",
+   "q": "Emploie un article, un déterminant possessif et un déterminant démonstratif. Mets-les entre crochets avec le bouton.",
+   "amorce": "Elle prit [la] clef…",
+   "crit": [
+    "Mes phrases continuent l’histoire.",
+    "Il y a trois sortes de déterminants entre crochets.",
+    "Chaque déterminant s’accorde avec son nom.",
+    "Je ne répète pas les noms : je les reprends par des pronoms clairs.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>Elle prit [la] clef dorée. Dans [cette] chambre brillaient des miroirs. Elle posa [sa] main sur un tapis de soie.</i>",
+   "crochets": true
+  }
+ },
+ "6-P6": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": null,
+    "items": [
+     [
+      "<i>Ils étaient <b>fort</b> pauvres.</i> Ici, <i>fort</i> veut dire…",
+      "très",
+      "C’est un adverbe : il précise <i>pauvres</i>.",
+      [
+       "très",
+       "musclés",
+       "peu"
+      ],
+      "adverbe"
+     ],
+     [
+      "<i>leurs sept enfants les incommodaient <b>beaucoup</b></i>. L’adverbe précise…",
+      "le verbe incommodaient",
+      "Ils les gênaient à quel point ? Beaucoup.",
+      [
+       "le nom enfants",
+       "le déterminant leurs",
+       "le verbe incommodaient"
+      ],
+      "adverbe"
+     ],
+     [
+      "<i>on lui donnait <b>toujours</b> le tort</i>. L’adverbe dit…",
+      "le temps",
+      "Quand ? Toujours.",
+      [
+       "le lieu",
+       "le temps",
+       "la manière"
+      ],
+      "adverbe"
+     ],
+     [
+      "<i>s’il parlait peu, il écoutait beaucoup.</i> Combien d’adverbes ?",
+      "2",
+      "<i>peu</i> et <i>beaucoup</i>.",
+      [
+       "1",
+       "2",
+       "3"
+      ],
+      "adverbe"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris la phrase en ajoutant l’adverbe donné à la bonne place.",
+    "err": "adverbe",
+    "items": [
+     {
+      "p": "<i>Le Petit Poucet écoutait.</i> (attentivement)",
+      "r": "Le Petit Poucet écoutait attentivement.",
+      "x": "L’adverbe suit le verbe."
+     },
+     {
+      "p": "<i>Ses frères parlaient fort.</i> (trop)",
+      "r": "Ses frères parlaient trop fort.",
+      "x": "<i>trop</i> précise <i>fort</i> : il se place devant."
+     },
+     {
+      "p": "<i>Ils ont mangé.</i> (peu)",
+      "r": "Ils ont peu mangé.",
+      "x": "Entre l’auxiliaire et le participe."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "adverbe",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente une phrase où le mot <i>bien</i> ou le mot <i>fort</i> est un adverbe.",
+      "q": "Mets l’adverbe entre crochets, puis prouve qu’il est invariable.",
+      "amorce": "Ma phrase : … Au pluriel : …",
+      "crit": [
+       "Ma phrase est correcte.",
+       "L’adverbe précise un autre mot.",
+       "Je mets la phrase au pluriel pour prouver."
+      ],
+      "x": "<i>Ma sœur chante [fort]. Au pluriel : Mes sœurs chantent [fort]. Le mot ne change pas : c’est un adverbe.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "adverbe",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « Ils marchent vites. »",
+      "q": "Explique son erreur et corrige-la.",
+      "amorce": "Il s’est trompé parce que… Le mot vite est… Donc…",
+      "crit": [
+       "Je dis ce qui est faux.",
+       "Je donne la classe du mot.",
+       "J’écris la phrase corrigée."
+      ],
+      "x": "<i>Il a ajouté un <b>s</b> parce que la phrase est au pluriel. Mais <b>vite</b> est un adverbe : il est invariable. Il faut écrire : Ils marchent <b>vite</b>.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Continuer le texte",
+   "p": "Écris trois phrases : le Petit Poucet marche dans la forêt avec ses frères.",
+   "q": "Emploie au moins trois adverbes de sens différents (temps, lieu, manière…). Mets-les entre crochets.",
+   "amorce": "[Bientôt], la forêt…",
+   "crit": [
+    "Mes phrases continuent l’histoire.",
+    "Il y a trois adverbes entre crochets.",
+    "Mes adverbes sont invariables.",
+    "Je ne répète pas les noms : je les reprends par des pronoms clairs.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>[Bientôt], la forêt devint sombre. Le Petit Poucet avançait [prudemment]. Ses frères pleuraient [beaucoup].</i>",
+   "crochets": true
+  }
+ },
+ "6-P7": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": [
+     "déclarative",
+     "interrogative",
+     "impérative"
+    ],
+    "items": [
+     [
+      "<i>Sont-ce mes frères ?</i>",
+      "interrogative",
+      "Elle pose une question.",
+      null,
+      "types-phrase"
+     ],
+     [
+      "<i>Descends vite, ou je monterai là-haut.</i> La première partie, <i>Descends vite</i>, est…",
+      "impérative",
+      "Elle donne un ordre, sans sujet écrit.",
+      null,
+      "types-phrase"
+     ],
+     [
+      "<i>Je ne vois rien que le soleil qui poudroie.</i>",
+      "déclarative",
+      "Elle affirme ce que voit la sœur Anne.",
+      null,
+      "types-phrase"
+     ],
+     [
+      "<i>Ne veux-tu pas descendre ?</i>",
+      "interrogative",
+      "Question à la forme négative.",
+      null,
+      "types-phrase"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris la phrase comme indiqué.",
+    "err": "types-phrase",
+    "items": [
+     {
+      "p": "<i>Tu descends vite.</i> (phrase impérative)",
+      "r": "Descends vite.|Descends vite !",
+      "x": "Le sujet disparait."
+     },
+     {
+      "p": "<i>Tu vois mes frères.</i> (forme négative)",
+      "r": "Tu ne vois pas mes frères.",
+      "x": "<i>ne… pas</i> entoure le verbe."
+     },
+     {
+      "p": "<i>Ils sont loin.</i> (question avec le sujet après le verbe)",
+      "r": "Sont-ils loin ?",
+      "x": "Trait d’union et point d’interrogation."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "types-phrase",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente une phrase qui donne un ordre, mais qui n’est pas impérative.",
+      "q": "Mets le verbe entre crochets, puis explique le piège.",
+      "amorce": "Ma phrase : … Le verbe […] est…",
+      "crit": [
+       "Ma phrase donne un ordre.",
+       "Le verbe a un sujet.",
+       "J’explique pourquoi elle est déclarative ou interrogative."
+      ],
+      "x": "<i>Tu [rangeras] ta chambre. C’est un ordre, mais le verbe a un sujet et il est au futur : la phrase est déclarative.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "negation",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « Je vois rien venir. »",
+      "q": "Explique ce qui manque à l’écrit et corrige la phrase.",
+      "amorce": "Il manque… À l’écrit, la négation… Donc…",
+      "crit": [
+       "Je dis ce qui manque.",
+       "Je rappelle les deux mots de la négation.",
+       "J’écris la phrase corrigée."
+      ],
+      "x": "<i>Il manque <b>ne</b>. À l’oral, on l’oublie souvent, mais à l’écrit la négation a deux mots : <b>ne… rien</b>. Je <b>ne</b> vois <b>rien</b> venir.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Continuer le texte",
+   "p": "Les frères arrivent à la porte. Écris un court dialogue de quatre répliques.",
+   "q": "Emploie une phrase interrogative, une phrase impérative et une phrase à la forme négative.",
+   "amorce": "— Qui frappe si fort ?",
+   "crit": [
+    "Mon dialogue continue l’histoire.",
+    "Il y a une question, un ordre et une négation.",
+    "Je change de ligne et je mets un tiret à chaque réplique.",
+    "Je ne répète pas les noms : je les reprends par des pronoms clairs.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>— Qui frappe si fort ?<br>— Ouvrez cette porte !<br>— Je n’attends personne.<br>— Nous sommes les frères de ta femme.</i>"
+  }
+ },
+ "6-V4": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": null,
+    "items": [
+     [
+      "<i>Je <b>devine</b> ses va-et-vient.</i> L’infinitif est…",
+      "deviner",
+      "Verbe en <i>-er</i> : <i>-e</i> avec <i>je</i>.",
+      [
+       "deviner",
+       "devenir",
+       "devoir"
+      ],
+      "present-forme"
+     ],
+     [
+      "<i>Elle <b>saute</b> par terre et trotte.</i> Avec <i>elles</i>, on écrit…",
+      "elles sautent",
+      "<i>-ent</i> au pluriel, qu’on n’entend pas.",
+      [
+       "elles sautes",
+       "elles saute",
+       "elles sautent"
+      ],
+      "present-forme"
+     ],
+     [
+      "<i>notre servante <b>met</b> ses torchons</i>. Avec <i>nous</i>, on écrit…",
+      "nous mettons",
+      "<i>mettre</i> : <i>il met, nous mettons</i>.",
+      [
+       "nous metons",
+       "nous mettons",
+       "nous mettez"
+      ],
+      "present-forme"
+     ],
+     [
+      "<i>Elle <b>croit</b> qu’il y a une autre souris.</i> Ici, le verbe est au présent parce que…",
+      "l’action se passe sous nos yeux",
+      "Le narrateur décrit ce qu’il entend en ce moment.",
+      [
+       "l’action est finie depuis longtemps",
+       "l’action se passe sous nos yeux",
+       "l’action arrivera demain"
+      ],
+      "present-forme"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris la phrase en changeant le sujet.",
+    "err": "present-forme",
+    "items": [
+     {
+      "p": "<i>Elle saute par terre et trotte.</i> (Les souris)",
+      "r": "Les souris sautent par terre et trottent.",
+      "x": "Deux verbes à mettre au pluriel."
+     },
+     {
+      "p": "<i>J’entends un léger bruit.</i> (Nous)",
+      "r": "Nous entendons un léger bruit.",
+      "x": "<i>-ons</i>."
+     },
+     {
+      "p": "<i>Elle passe près de la cheminée.</i> (Tu)",
+      "r": "Tu passes près de la cheminée.",
+      "x": "<i>-es</i> avec <i>tu</i>."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "present-forme",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente une phrase au présent où l’on n’entend pas la terminaison du verbe.",
+      "q": "Mets le verbe entre crochets, puis explique comment tu trouves sa terminaison.",
+      "amorce": "Ma phrase : … Le verbe […] s’écrit… parce que…",
+      "crit": [
+       "Ma phrase est au présent.",
+       "La terminaison est juste.",
+       "J’explique avec le sujet."
+      ],
+      "x": "<i>Les souris [grignotent] mon pain. Le sujet est les souris (elles) : on écrit -ent, même si on ne l’entend pas.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "present-forme",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « Tu prend ton livre et tu écrit. »",
+      "q": "Explique ses deux erreurs et corrige-les.",
+      "amorce": "Avec tu, … Donc…",
+      "crit": [
+       "Je dis ce qui est faux.",
+       "Je rappelle la terminaison avec <i>tu</i>.",
+       "J’écris la phrase corrigée."
+      ],
+      "x": "<i>Avec <b>tu</b>, le verbe finit presque toujours par <b>-s</b>. Il faut écrire : Tu <b>prends</b> ton livre et tu <b>écris</b>.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Écrire à la manière de Jules Renard",
+   "p": "Un petit animal entre dans ta chambre. Décris ce qu’il fait, au présent, en trois ou quatre phrases.",
+   "q": "Mets chaque verbe conjugué entre crochets.",
+   "amorce": "Une mouche [se pose]…",
+   "crit": [
+    "Mon texte est au présent.",
+    "Chaque verbe conjugué est entre crochets.",
+    "Chaque terminaison va avec son sujet.",
+    "Je ne répète pas les noms : je les reprends par des pronoms clairs.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>Une mouche [se pose] sur mon cahier. Elle [frotte] ses pattes. Je [retiens] mon souffle. Elle [part].</i>",
+   "crochets": true
+  }
+ },
+ "6-V5": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": [
+     "imparfait",
+     "futur"
+    ],
+    "items": [
+     [
+      "<i>Ce dernier ne <b>pouvait</b> se consoler.</i>",
+      "imparfait",
+      "<i>-ait</i>.",
+      null,
+      "temps-simples"
+     ],
+     [
+      "<i>Mes frères <b>pourront</b> gagner leur vie honnêtement.</i>",
+      "futur",
+      "<i>pourr-</i> + <i>-ont</i>.",
+      null,
+      "temps-simples"
+     ],
+     [
+      "<i>il <b>faudra</b> que je meure de faim</i>",
+      "futur",
+      "Futur de <i>falloir</i>.",
+      null,
+      "temps-simples"
+     ],
+     [
+      "<i>Le Chat, qui <b>entendait</b> ce discours…</i>",
+      "imparfait",
+      "<i>-ait</i>.",
+      null,
+      "temps-simples"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris la phrase au temps demandé.",
+    "err": "temps-simples",
+    "items": [
+     {
+      "p": "<i>Le Chat entendait ce discours.</i> (futur)",
+      "r": "Le Chat entendra ce discours.",
+      "x": "<i>entendre</i> perd son <i>e</i>."
+     },
+     {
+      "p": "<i>Vous verrez.</i> (imparfait)",
+      "r": "Vous voyiez.",
+      "x": "<i>voy-</i> + <i>-iez</i>."
+     },
+     {
+      "p": "<i>Mes frères pourront gagner leur vie.</i> (imparfait)",
+      "r": "Mes frères pouvaient gagner leur vie.",
+      "x": "<i>pouv-</i> + <i>-aient</i>."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "temps-simples",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Trouve un verbe où l’on entend un <i>r</i> à l’imparfait.",
+      "q": "Écris une phrase, mets le verbe entre crochets et explique d’où vient ce <i>r</i>.",
+      "amorce": "Ma phrase : … Le verbe […] …",
+      "crit": [
+       "Mon verbe est à l’imparfait.",
+       "Son infinitif contient un <i>r</i> dans le radical.",
+       "J’explique le piège."
+      ],
+      "x": "<i>Il [tirait] la corde. Le r vient de l’infinitif tirer : il est dans le radical. La terminaison est -ait : c’est l’imparfait.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "cond-futur",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « Demain, je mangerais mon chat. »",
+      "q": "Explique son erreur et corrige-la.",
+      "amorce": "Il s’est trompé parce que… Avec nous, on dirait… Donc…",
+      "crit": [
+       "Je dis ce qui est faux.",
+       "Je change de personne pour entendre la différence.",
+       "J’écris la phrase corrigée."
+      ],
+      "x": "<i>Il parle de demain : il faut le futur. Avec <b>nous</b>, on dirait <b>nous mangerons</b>. Au futur, <b>je</b> prend <b>-ai</b> : je <b>mangerai</b>.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Continuer le texte",
+   "p": "Le Chat explique à son maitre ce qu’il fera avec ses bottes. Écris trois phrases.",
+   "q": "Emploie au moins trois verbes au futur et mets-les entre crochets.",
+   "amorce": "« Mon maitre, je [mettrai] mes bottes…",
+   "crit": [
+    "Mes phrases continuent l’histoire.",
+    "Il y a trois verbes au futur entre crochets.",
+    "Avec <i>je</i>, j’écris <i>-rai</i>.",
+    "Je ne répète pas les noms : je les reprends par des pronoms clairs.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>« Mon maitre, je [mettrai] mes bottes et j’[irai] dans les bois. Les lapins ne me [verront] pas. »</i>",
+   "crochets": true
+  }
+ },
+ "6-G6": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": null,
+    "items": [
+     [
+      "<i>Elles étaient toutes deux si <b>désagréables</b>…</i> L’adjectif est au pluriel parce que le sujet est…",
+      "elles",
+      "L’attribut s’accorde avec le sujet <i>elles</i>.",
+      [
+       "elles",
+       "si",
+       "étaient"
+      ],
+      "attribut-accord"
+     ],
+     [
+      "<i>Cette mère était <b>folle</b> de sa fille ainée.</i> Le mot <i>folle</i> est…",
+      "attribut du sujet",
+      "Il est relié à <i>cette mère</i> par <i>était</i>.",
+      [
+       "attribut du sujet",
+       "épithète",
+       "COD"
+      ],
+      "attribut-accord"
+     ],
+     [
+      "<i>une pauvre <b>femme</b> qui la pria</i>. Avec <i>La femme était…</i>, on écrit :",
+      "pauvre",
+      "Féminin singulier ; <i>pauvre</i> finit déjà par <i>e</i>.",
+      [
+       "pauvre",
+       "pauvres",
+       "pauvré"
+      ],
+      "attribut-accord"
+     ],
+     [
+      "<i>« Vous êtes si <b>bonne</b> et si honnête. »</i> Pourquoi <i>bonne</i> sans <i>s</i> ?",
+      "vous désigne une seule fille",
+      "<i>vous</i> de politesse : une seule personne, au féminin.",
+      [
+       "vous est toujours singulier",
+       "vous désigne une seule fille",
+       "bonne est invariable"
+      ],
+      "attribut-accord"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris la phrase avec le nouveau sujet. Accorde le verbe et l’attribut.",
+    "err": "attribut-accord",
+    "items": [
+     {
+      "p": "<i>La mère était orgueilleuse.</i> (Les deux filles)",
+      "r": "Les deux filles étaient orgueilleuses.",
+      "x": "Féminin pluriel."
+     },
+     {
+      "p": "<i>La cadette est douce.</i> (Son père)",
+      "r": "Son père est doux.",
+      "x": "<i>doux, douce</i>."
+     },
+     {
+      "p": "<i>Le puits semble profond.</i> (La fontaine)",
+      "r": "La fontaine semble profonde.",
+      "x": "Féminin singulier."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "attribut-accord",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente une phrase où un autre nom se glisse entre le sujet et l’attribut.",
+      "q": "Mets le sujet entre crochets, puis explique l’accord.",
+      "amorce": "Ma phrase : [Les perles de la fille]…",
+      "crit": [
+       "Ma phrase est correcte.",
+       "L’attribut s’accorde avec le bon nom.",
+       "J’explique avec <i>c’est… qui</i>."
+      ],
+      "x": "<i>[Les roses de la jeune fille] sont fraiches. Ce sont les roses qui sont fraiches, pas la jeune fille.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "attribut-accord",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « Les deux sœurs étaient méchante. »",
+      "q": "Explique son erreur et corrige-la.",
+      "amorce": "Il s’est trompé parce que… Le sujet est… Donc…",
+      "crit": [
+       "Je dis ce qui est faux.",
+       "Je trouve le sujet.",
+       "J’écris la phrase corrigée."
+      ],
+      "x": "<i>L’adjectif <b>méchante</b> est attribut : il s’accorde avec le sujet <b>les deux sœurs</b>, féminin pluriel. Il faut écrire <b>méchantes</b>.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Continuer le texte",
+   "p": "L’ainée va à son tour à la fontaine. Décris-la en trois phrases.",
+   "q": "Emploie trois attributs du sujet avec des verbes différents (<i>être, paraitre, sembler, devenir, rester</i>). Mets les attributs entre crochets.",
+   "amorce": "L’ainée semblait [fâchée]…",
+   "crit": [
+    "Mes phrases continuent l’histoire.",
+    "Il y a trois attributs entre crochets.",
+    "Chaque attribut est bien accordé.",
+    "Je ne répète pas les noms : je les reprends par des pronoms clairs.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>L’ainée semblait [fâchée]. Ses paroles étaient [dures]. La fée resta [calme].</i>",
+   "crochets": true
+  }
+ },
+ "6-H3": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": null,
+    "items": [
+     [
+      "<i>un traineau <b>blanc</b></i>. Quel mot fait entendre la lettre muette autrement ?",
+      "blanche",
+      "Le féminin <i>blanche</i> rappelle le <i>c</i>.",
+      [
+       "blanche",
+       "bleu",
+       "banc"
+      ],
+      "formation"
+     ],
+     [
+      "<i>sur son léger <b>coussin</b></i>. Quel mot est de la même famille ?",
+      "coussinet",
+      "Un petit coussin.",
+      [
+       "coussinet",
+       "cousin",
+       "cuisine"
+      ],
+      "formation"
+     ],
+     [
+      "<i>sur le <b>bassin</b></i>. Quel mot est de la même famille ?",
+      "bassine",
+      "Un <i>bassin</i>, une <i>bassine</i>.",
+      [
+       "basse",
+       "basket",
+       "bassine"
+      ],
+      "formation"
+     ],
+     [
+      "<i>le <b>bec</b></i>. Quel mot est de la même famille ?",
+      "becqueter",
+      "<i>becqueter</i> : manger avec le bec.",
+      [
+       "becqueter",
+       "bêcher",
+       "bête"
+      ],
+      "formation"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris le groupe au masculin singulier. Attention à la lettre muette.",
+    "err": "lettre-muette",
+    "items": [
+     {
+      "p": "<i>une plume blanche</i> (un duvet)",
+      "r": "un duvet blanc",
+      "x": "Un <i>c</i> muet."
+     },
+     {
+      "p": "<i>une eau profonde</i> (un bassin)",
+      "r": "un bassin profond",
+      "x": "Un <i>d</i> muet."
+     },
+     {
+      "p": "<i>une grosse oie</i> (un canard)",
+      "r": "un gros canard",
+      "x": "Un <i>s</i> muet."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "lettre-muette",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Choisis un nom qui finit par une lettre muette.",
+      "q": "Écris une phrase avec ce nom entre crochets, puis donne un mot de la famille qui fait entendre la lettre.",
+      "amorce": "Ma phrase : … Le mot […] finit par… On l’entend dans…",
+      "crit": [
+       "Ma phrase est correcte.",
+       "Le nom finit par une lettre muette.",
+       "Le mot de la famille est juste."
+      ],
+      "x": "<i>Le chat fait un [bond]. Le mot finit par un d muet. On l’entend dans bondir.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "lettre-muette",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « Le cygne a un cou lon. »",
+      "q": "Explique comment trouver la lettre qui manque.",
+      "amorce": "Il manque… On l’entend dans… Donc…",
+      "crit": [
+       "Je dis ce qui manque.",
+       "Je donne un mot de la famille.",
+       "J’écris la phrase corrigée."
+      ],
+      "x": "<i>Il manque un <b>g</b>. On l’entend dans <b>longue</b> et dans <b>allonger</b>. Il faut écrire : un cou <b>long</b>.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Écrire à la manière de Jules Renard",
+   "p": "Choisis un oiseau et décris-le en trois phrases, avec une comparaison.",
+   "q": "Emploie au moins deux mots qui finissent par une lettre muette. Mets-les entre crochets.",
+   "amorce": "Le héron, [grand] et…",
+   "crit": [
+    "Mon texte décrit un oiseau.",
+    "Il y a une comparaison.",
+    "Deux mots à lettre muette sont entre crochets, bien écrits.",
+    "Je ne répète pas les noms : je les reprends par des pronoms clairs.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>Le héron, [gris] et maigre, attend. Son cou est [long] comme une canne à pêche. D’un [bond], il s’envole.</i>",
+   "crochets": true
+  }
+ },
+ "6-L4": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": null,
+    "items": [
+     [
+      "<i><b>Glorieux</b>, il se promène.</i> Quel synonyme convient ?",
+      "fier",
+      "Il est fier de sa beauté.",
+      [
+       "honteux",
+       "fatigué",
+       "fier"
+      ],
+      "synonymes"
+     ],
+     [
+      "<i>Il <b>gravit</b> les marches.</i> Quel synonyme convient ?",
+      "monte",
+      "<i>gravir</i> = monter.",
+      [
+       "monte",
+       "compte",
+       "grave"
+      ],
+      "synonymes"
+     ],
+     [
+      "<i>Il <b>redescend</b> dans la cour.</i> Quel est l’antonyme ?",
+      "remonte",
+      "<i>descendre / monter</i>.",
+      [
+       "retombe",
+       "répond",
+       "remonte"
+      ],
+      "synonymes"
+     ],
+     [
+      "<i>Sa robe à queue toute <b>lourde</b>.</i> Quel est l’antonyme ?",
+      "légère",
+      "<i>lourd / léger</i>.",
+      [
+       "lente",
+       "pesante",
+       "légère"
+      ],
+      "synonymes"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris la phrase en remplaçant le mot en gras par le synonyme donné.",
+    "err": "synonymes",
+    "items": [
+     {
+      "p": "<i>Il <b>gravit</b> les marches.</i> (monter)",
+      "r": "Il monte les marches.",
+      "x": "<i>monter</i> : <i>il monte</i>."
+     },
+     {
+      "p": "<i>Sa <b>fiancée</b> n’arrive pas.</i> (promise)",
+      "r": "Sa promise n’arrive pas.",
+      "x": "<i>promise</i> : mot plus ancien."
+     },
+     {
+      "p": "<i>Il <b>répète</b> la cérémonie.</i> (recommencer)",
+      "r": "Il recommence la cérémonie.",
+      "x": "Présent de <i>recommencer</i>."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "synonymes",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Trouve un mot qui a deux antonymes différents selon la phrase.",
+      "q": "Écris deux phrases, mets le mot entre crochets et donne ses deux antonymes.",
+      "amorce": "Phrase 1 : … Phrase 2 : … Le contraire est…",
+      "crit": [
+       "Mes deux phrases emploient le même mot.",
+       "Le mot n’a pas le même sens.",
+       "Les deux antonymes sont justes."
+      ],
+      "x": "<i>Un pain [frais] : le contraire est rassis. Un vent [frais] : le contraire est chaud.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "synonymes",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « Le contraire de <i>beau</i> est <i>laideur</i>. »",
+      "q": "Explique son erreur et corrige-la.",
+      "amorce": "Il s’est trompé parce que… Beau est… Laideur est… Donc…",
+      "crit": [
+       "Je dis ce qui est faux.",
+       "Je donne la classe des deux mots.",
+       "Je donne le bon antonyme."
+      ],
+      "x": "<i><b>beau</b> est un adjectif et <b>laideur</b> est un nom. Deux antonymes sont de la même classe : le contraire de <b>beau</b> est <b>laid</b>.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Continuer le texte",
+   "p": "Le lendemain, la fiancée arrive enfin. Écris trois phrases.",
+   "q": "Emploie deux synonymes de <i>beau</i> et un antonyme. Mets-les entre crochets.",
+   "amorce": "Le paon, [splendide]…",
+   "crit": [
+    "Mes phrases continuent l’histoire.",
+    "Il y a deux synonymes et un antonyme entre crochets.",
+    "Je ne répète pas le mot <i>beau</i>.",
+    "Je ne répète pas les noms : je les reprends par des pronoms clairs.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>Le paon, [splendide], ouvrit sa queue. La paonne regarda ces plumes [magnifiques]. Mais son cri était si [laid] qu’elle s’enfuit.</i>",
+   "crochets": true
+  }
+ },
+ "5-P5": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": null,
+    "items": [
+     [
+      "<i>au lieu de se disperser <b>rapidement</b></i>. L’adverbe est formé sur…",
+      "rapide",
+      "<i>rapide + ment</i>.",
+      [
+       "rapide",
+       "ralentir",
+       "rapidité"
+      ],
+      "adverbe"
+     ],
+     [
+      "<i>il clignait <b>finement</b> des yeux</i>. L’adverbe est formé sur…",
+      "fine",
+      "Féminin <i>fine + ment</i>.",
+      [
+       "fine",
+       "finir",
+       "enfin"
+      ],
+      "adverbe"
+     ],
+     [
+      "<i>Il était un peu pâlot, <b>très</b> propre</i>. L’adverbe modifie…",
+      "propre",
+      "Il précise l’adjectif.",
+      [
+       "pâlot",
+       "il",
+       "propre"
+      ],
+      "adverbe"
+     ],
+     [
+      "<i>ils finirent par l’enfermer <b>tout à fait</b></i>. Cette locution adverbiale veut dire…",
+      "complètement",
+      "Plusieurs mots, un seul adverbe : <i>tout à fait</i>.",
+      [
+       "presque",
+       "complètement",
+       "jamais"
+      ],
+      "adverbe"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Remplace le groupe en gras par un adverbe en <i>-ment</i>.",
+    "err": "adverbe-ment",
+    "items": [
+     {
+      "p": "<i>Il restait là <b>en silence</b>.</i>",
+      "r": "Il restait là silencieusement.",
+      "x": "<i>silencieuse + ment</i>."
+     },
+     {
+      "p": "<i>Ils le regardaient <b>avec cruauté</b>.</i>",
+      "r": "Ils le regardaient cruellement.",
+      "x": "<i>cruelle + ment</i>."
+     },
+     {
+      "p": "<i>Sa mère le consola <b>avec tendresse</b>.</i>",
+      "r": "Sa mère le consola tendrement.",
+      "x": "<i>tendre + ment</i>."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "adverbe",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Trouve un mot en <i>-ment</i> qui n’est pas un adverbe.",
+      "q": "Écris une phrase avec ce mot entre crochets, puis prouve sa classe.",
+      "amorce": "Ma phrase : … Le mot […] est… parce que…",
+      "crit": [
+       "Ma phrase est correcte.",
+       "Le mot finit par <i>-ment</i>.",
+       "Je le prouve avec un déterminant."
+      ],
+      "x": "<i>Simon cachait son [étonnement]. On dit un étonnement, son étonnement : c’est un nom.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "adverbe-ment",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « Simon marche douxment. »",
+      "q": "Explique la règle et corrige-le.",
+      "amorce": "Il est parti de… Il fallait partir de… Donc…",
+      "crit": [
+       "Je dis ce qui est faux.",
+       "Je donne le féminin de l’adjectif.",
+       "J’écris le bon adverbe."
+      ],
+      "x": "<i>Il est parti du masculin <b>doux</b>. On part du féminin <b>douce</b> et on ajoute <b>-ment</b> : <b>doucement</b>.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Continuer le texte",
+   "p": "Un élève s’approche de Simon pour l’aider. Raconte en quatre phrases.",
+   "q": "Emploie au moins trois adverbes, dont deux en <i>-ment</i>. Mets-les entre crochets.",
+   "amorce": "[Soudain], un garçon…",
+   "crit": [
+    "Mon texte continue l’histoire.",
+    "Il y a trois adverbes entre crochets, dont deux en <i>-ment</i>.",
+    "Mes adverbes sont bien écrits.",
+    "Je reprends les personnages par des pronoms ou des groupes nominaux, sans répétition ni ambigüité.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>[Soudain], un garçon sortit du groupe. Il marcha [calmement] vers Simon. « Viens jouer », dit-il [gentiment].</i>",
+   "crochets": true
+  }
+ },
+ "5-V4": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": [
+     "présent",
+     "imparfait",
+     "passé simple",
+     "futur"
+    ],
+    "items": [
+     [
+      "<i>Mr. Fogg <b>se leva</b>.</i>",
+      "passé simple",
+      "Action soudaine, terminaison <i>-a</i>.",
+      null,
+      "temps-simples"
+     ],
+     [
+      "<i>La cloche <b>sonnait</b>, en effet.</i>",
+      "imparfait",
+      "L’action dure.",
+      null,
+      "temps-simples"
+     ],
+     [
+      "<i>nous <b>repartons</b> immédiatement</i>",
+      "présent",
+      "Paroles du conducteur.",
+      null,
+      "temps-simples"
+     ],
+     [
+      "<i>Cela ne <b>conviendra</b> peut-être pas à monsieur !</i>",
+      "futur",
+      "<i>-ra</i>, radical <i>conviendr-</i>.",
+      null,
+      "temps-simples"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris la phrase au temps demandé.",
+    "err": "temps-simples",
+    "items": [
+     {
+      "p": "<i>Le train se remit en route.</i> (futur)",
+      "r": "Le train se remettra en route.",
+      "x": "<i>remettre → remettra</i>."
+     },
+     {
+      "p": "<i>Le conducteur accourut et leur cria.</i> (présent)",
+      "r": "Le conducteur accourt et leur crie.",
+      "x": "<i>il accourt, il crie</i>."
+     },
+     {
+      "p": "<i>Nous repartons.</i> (passé simple, avec <i>ils</i>)",
+      "r": "Ils repartirent.",
+      "x": "<i>-irent</i>."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "temps-simples",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente deux phrases où le même verbe est écrit pareil, une fois au présent, une fois au passé simple.",
+      "q": "Mets les verbes entre crochets et explique ce qui montre le temps.",
+      "amorce": "Phrase 1 : … Phrase 2 : …",
+      "crit": [
+       "Le verbe a la même forme.",
+       "Les deux temps sont différents.",
+       "Je montre les mots qui aident."
+      ],
+      "x": "<i>Aujourd’hui, il [finit] tôt (présent). Ce jour-là, il [finit] tôt et partit (passé simple, comme partit).</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "ps-imparfait",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « Soudain, la porte s’ouvrait et le colonel apparaissait. »",
+      "q": "Explique quel temps il fallait employer.",
+      "amorce": "Le mot soudain… Donc…",
+      "crit": [
+       "Je dis ce qui ne va pas.",
+       "Je m’appuie sur <i>soudain</i>.",
+       "J’écris la phrase corrigée."
+      ],
+      "x": "<i><b>Soudain</b> annonce une action brusque : il faut le passé simple. Soudain, la porte s’<b>ouvrit</b> et le colonel <b>apparut</b>.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Continuer le texte",
+   "p": "Le duel va commencer dans le wagon. Raconte en quatre ou cinq phrases ce qui l’interrompt.",
+   "q": "Emploie deux imparfaits et trois passés simples. Mets les verbes au passé simple entre crochets.",
+   "amorce": "Les deux hommes se faisaient face…",
+   "crit": [
+    "Mon texte continue l’histoire.",
+    "L’imparfait décrit, le passé simple raconte.",
+    "Les verbes au passé simple sont entre crochets.",
+    "Je reprends les personnages par des pronoms ou des groupes nominaux, sans répétition ni ambigüité.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>Les deux hommes se faisaient face et le train roulait vite. Soudain, des cris [éclatèrent]. Phileas Fogg [ouvrit] la porte. Les voyageurs [coururent] vers l’avant.</i>",
+   "crochets": true
+  }
+ },
+ "5-P6": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": null,
+    "items": [
+     [
+      "<i>il ne m’a donné pour cela <b>que</b> deux heures.</i> Cela veut dire…",
+      "il m’a donné seulement deux heures",
+      "<i>ne… que</i> : restriction.",
+      [
+       "il ne m’a pas donné deux heures",
+       "il m’a donné plus de deux heures",
+       "il m’a donné seulement deux heures"
+      ],
+      "negation"
+     ],
+     [
+      "<i>Il <b>ne</b> songeait <b>pas</b> à ce qui est arrivé.</i> C’est…",
+      "une négation",
+      "<i>ne… pas</i>.",
+      [
+       "une restriction",
+       "une négation",
+       "une exclamation"
+      ],
+      "negation"
+     ],
+     [
+      "<i>Comment, diantre ! cinq-cents écus !</i> Géronte exprime…",
+      "l’indignation",
+      "La somme lui parait énorme.",
+      [
+       "l’indignation",
+       "la joie",
+       "l’admiration"
+      ],
+      "negation"
+     ],
+     [
+      "<i>Que diable allait-il faire dans cette galère ?</i> En répétant cette question, Géronte…",
+      "se plaint",
+      "Il ne cherche pas de réponse : il évite de payer.",
+      [
+       "demande le chemin",
+       "félicite Scapin",
+       "se plaint"
+      ],
+      "negation"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris la phrase comme indiqué.",
+    "err": "negation",
+    "items": [
+     {
+      "p": "<i>Il demande seulement cinq-cents écus.</i> (ne… que)",
+      "r": "Il ne demande que cinq-cents écus.",
+      "x": "<i>ne</i> devant le verbe, <i>que</i> devant ce qu’on limite."
+     },
+     {
+      "p": "<i>Il devinait quelque chose.</i> (ne… rien)",
+      "r": "Il ne devinait rien.",
+      "x": "<i>quelque chose → rien</i>."
+     },
+     {
+      "p": "<i>C’est une méchante destinée.</i> (Quelle)",
+      "r": "Quelle méchante destinée !",
+      "x": "Phrase exclamative sans verbe."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "negation",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente une phrase avec <i>ne… que</i> qu’on pourrait prendre pour une négation.",
+      "q": "Mets <i>ne</i> et <i>que</i> entre crochets, puis dis ce que la phrase veut vraiment dire.",
+      "amorce": "Ma phrase : … Elle veut dire…",
+      "crit": [
+       "Ma phrase est correcte.",
+       "Elle contient <i>ne… que</i>.",
+       "Je la traduis avec <i>seulement</i>."
+      ],
+      "x": "<i>Géronte [n’]aime [que] son argent. Elle veut dire : il aime seulement son argent. Il aime donc quelque chose.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "negation",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « Personne n’est pas venu. »",
+      "q": "Explique son erreur et corrige-la.",
+      "amorce": "Il y a deux… Donc…",
+      "crit": [
+       "Je dis ce qui est faux.",
+       "Je compte les mots de négation.",
+       "J’écris la phrase corrigée."
+      ],
+      "x": "<i><b>Personne</b> suffit avec <b>ne</b> : on n’ajoute pas <b>pas</b>. Il faut écrire : Personne <b>n’est venu</b>.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Continuer la scène",
+   "p": "Géronte cherche une excuse pour ne pas payer ; Scapin insiste. Écris quatre répliques.",
+   "q": "Emploie deux négations différentes, une restriction (<i>ne… que</i>) et une phrase exclamative.",
+   "amorce": "GÉRONTE. Je n’ai plus…",
+   "crit": [
+    "Ma scène continue le texte.",
+    "Le nom du personnage est écrit devant chaque réplique.",
+    "Il y a deux négations, une restriction et une exclamation.",
+    "Je reprends les personnages par des pronoms ou des groupes nominaux, sans répétition ni ambigüité.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>GÉRONTE. Je n’ai plus d’argent !<br>SCAPIN. Monsieur, il ne reste qu’une heure.<br>GÉRONTE. Ah ! quel voleur que ce Turc !<br>SCAPIN. Personne ne sauvera votre fils, sauf vous.</i>"
+  }
+ },
+ "5-L4": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": null,
+    "items": [
+     [
+      "<i>personnage <b>énigmatique</b></i>. Quel synonyme convient ?",
+      "mystérieux",
+      "On ne sait rien de lui.",
+      [
+       "célèbre",
+       "mystérieux",
+       "énervé"
+      ],
+      "synonymes"
+     ],
+     [
+      "<i>un Byron <b>impassible</b></i>. Quel est le sens le plus proche ?",
+      "qui ne montre aucune émotion",
+      "Rien ne le trouble.",
+      [
+       "qui ne peut pas passer",
+       "qui ne montre aucune émotion",
+       "qui s’impatiente"
+      ],
+      "synonymes"
+     ],
+     [
+      "<i>il n’était <b>prodigue</b> de rien, mais non <b>avare</b></i>. Ces deux mots sont…",
+      "antonymes",
+      "Le prodigue dépense trop, l’avare ne dépense rien.",
+      [
+       "synonymes",
+       "antonymes",
+       "de la même famille"
+      ],
+      "synonymes"
+     ],
+     [
+      "<i>un fort <b>galant</b> homme</i>. Au temps de Verne, cela veut dire…",
+      "un homme honnête et poli",
+      "Le sens a changé.",
+      [
+       "un homme très musclé",
+       "un homme honnête et poli",
+       "un homme avare"
+      ],
+      "synonymes"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris la phrase avec le mot donné.",
+    "err": "synonymes",
+    "items": [
+     {
+      "p": "<i>Il <b>fait</b> un don anonyme.</i> (offrir)",
+      "r": "Il offre un don anonyme.",
+      "x": "Un verbe plus précis."
+     },
+     {
+      "p": "<i>C’est un homme <b>étrange</b>.</i> (singulier)",
+      "r": "C’est un homme singulier.",
+      "x": "<i>singulier</i> : qui ne ressemble à personne."
+     },
+     {
+      "p": "<i>Il est <b>riche</b>.</i> (plus fort : richissime)",
+      "r": "Il est richissime.",
+      "x": "<i>-issime</i> marque le plus haut degré."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "synonymes",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Trouve deux synonymes qui ne donnent pas la même image d’une personne.",
+      "q": "Écris deux phrases, mets les deux mots entre crochets et explique la différence.",
+      "amorce": "Phrase 1 : … Phrase 2 : … Le premier mot est plutôt…",
+      "crit": [
+       "Mes deux mots sont synonymes.",
+       "L’un est plus positif que l’autre.",
+       "J’explique la nuance."
+      ],
+      "x": "<i>Cet homme est [économe] : c’est une qualité. Cet homme est [avare] : c’est un défaut. Les deux dépensent peu.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "vocabulaire",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « Phileas Fogg fait une grande maison et fait un manteau noir. » Il voulait dire qu’il <b>habite</b> et qu’il <b>porte</b>.",
+      "q": "Explique pourquoi il faut un verbe précis et corrige.",
+      "amorce": "Le verbe faire veut dire… Donc…",
+      "crit": [
+       "Je dis ce que la phrase veut dire.",
+       "Je propose deux verbes précis.",
+       "J’écris la phrase corrigée."
+      ],
+      "x": "<i>Avec <b>faire</b>, on comprend qu’il fabrique la maison et le manteau. Il faut écrire : Phileas Fogg <b>habite</b> une grande maison et <b>porte</b> un manteau noir.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Écrire un portrait",
+   "p": "Fais le portrait d’un voisin ou d’une voisine mystérieuse en quatre phrases.",
+   "q": "N’emploie ni <i>faire</i>, ni <i>avoir</i>, ni <i>il y a</i>. Mets entre crochets deux synonymes de <i>mystérieux</i> ou d’<i>étrange</i>.",
+   "amorce": "Personne ne connait cette femme [énigmatique]…",
+   "crit": [
+    "Mon portrait donne une image nette du personnage.",
+    "Deux synonymes sont entre crochets.",
+    "Mes verbes sont précis.",
+    "Je reprends les personnages par des pronoms ou des groupes nominaux, sans répétition ni ambigüité.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>Personne ne connait cette femme [énigmatique]. Elle porte toujours un chapeau vert. La nuit, une lumière [insolite] éclaire sa fenêtre. Elle sourit, mais ne répond jamais.</i>",
+   "crochets": true
+  }
+ },
+ "4-P6": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": null,
+    "items": [
+     [
+      "<i>deux armées d’arbres <b>démesurément</b> hauts</i>. L’adverbe modifie…",
+      "hauts",
+      "Il règle la force de l’adjectif.",
+      [
+       "arbres",
+       "armées",
+       "hauts"
+      ],
+      "adverbe"
+     ],
+     [
+      "<i>Je me retournai <b>brusquement</b>.</i> L’adverbe modifie…",
+      "retournai",
+      "Il précise la manière.",
+      [
+       "je",
+       "toute la forêt",
+       "retournai"
+      ],
+      "adverbe"
+     ],
+     [
+      "<i>tout à coup, il me sembla que j’étais suivi</i> <i>tout à coup</i> est…",
+      "une locution adverbiale",
+      "Plusieurs mots, un seul sens : <i>soudain</i>.",
+      [
+       "un nom",
+       "une conjonction",
+       "une locution adverbiale"
+      ],
+      "adverbe"
+     ],
+     [
+      "<i>vide, haute, <b>redoutablement</b> vide</i>. L’effet est…",
+      "de rendre le vide menaçant",
+      "<i>redoutable</i> = qui fait peur.",
+      [
+       "de rassurer",
+       "de rendre le vide menaçant",
+       "de montrer que la forêt est belle"
+      ],
+      "adverbe"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris la phrase en remplaçant le groupe en gras par un adverbe en <i>-ment</i>.",
+    "err": "adverbe-ment",
+    "items": [
+     {
+      "p": "<i>Le vent soufflait <b>avec violence</b>.</i>",
+      "r": "Le vent soufflait violemment.",
+      "x": "<i>violent → violemment</i>."
+     },
+     {
+      "p": "<i>Les branches craquaient <b>avec bruit</b>.</i> (bruyant)",
+      "r": "Les branches craquaient bruyamment.",
+      "x": "<i>bruyant → bruyamment</i>."
+     },
+     {
+      "p": "<i>Il attendait <b>avec patience</b>.</i>",
+      "r": "Il attendait patiemment.",
+      "x": "<i>patient → patiemment</i>."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "adverbe-ment",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente une phrase avec un adverbe en <i>-emment</i> qu’on risque d’écrire avec un <i>a</i>.",
+      "q": "Mets l’adverbe entre crochets, puis donne le moyen de ne pas se tromper.",
+      "amorce": "Ma phrase : … […] vient de l’adjectif…",
+      "crit": [
+       "L’adverbe se termine par <i>-emment</i>.",
+       "Je donne l’adjectif.",
+       "Ma phrase est correcte."
+      ],
+      "x": "<i>Il avance [prudemment]. L’adverbe vient de prudent, avec un e : on écrit -emment, même si on entend [amɑ̃].</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "adverbe-ment",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « Il était très terrifié et il marchait lemment. »",
+      "q": "Explique les deux maladresses et corrige.",
+      "amorce": "Terrifié veut déjà dire… L’adverbe de lent est…",
+      "crit": [
+       "Je dis pourquoi <i>très</i> est inutile.",
+       "Je donne l’adverbe de <i>lent</i>.",
+       "J’écris la phrase corrigée."
+      ],
+      "x": "<i><b>terrifié</b> veut déjà dire très effrayé : <b>très</b> est inutile. <b>lent</b> est une exception : <b>lentement</b>. Il était <b>terrifié</b> et il marchait <b>lentement</b>.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Continuer le texte",
+   "p": "Le narrateur entend un bruit derrière lui. Continue son journal en cinq phrases.",
+   "q": "Fais monter la peur avec trois adverbes d’intensité ou de manière, dont un en <i>-amment</i> ou <i>-emment</i>. Mets-les entre crochets.",
+   "amorce": "Le bruit reprit, [très] faible…",
+   "crit": [
+    "Mon texte garde la première personne.",
+    "La peur augmente.",
+    "Il y a trois adverbes entre crochets, dont un en <i>-amment</i> ou <i>-emment</i>.",
+    "Je reprends les personnages par des pronoms ou des groupes nominaux, sans répétition ni ambigüité.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>Le bruit reprit, [très] faible. Une branche craqua, puis une autre, [violemment]. Je n’osais [plus] bouger. Rien. J’avançai pourtant, [prudemment]. Quelque chose avançait avec moi.</i>",
+   "crochets": true
+  }
+ },
+ "4-P7": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": null,
+    "items": [
+     [
+      "<i>Comment peut-on être Persan ?</i> Cette question…",
+      "montre l’étonnement naïf des Parisiens",
+      "Elle n’attend pas de réponse : question rhétorique.",
+      [
+       "demande une méthode",
+       "donne un ordre",
+       "montre l’étonnement naïf des Parisiens"
+      ],
+      "types-phrase"
+     ],
+     [
+      "<i><b>Il</b> faut avouer qu’il a l’air bien persan.</i> Le premier <i>il</i>…",
+      "ne désigne personne",
+      "<i>il faut</i> : forme impersonnelle.",
+      [
+       "désigne Rica",
+       "ne désigne personne",
+       "désigne un Parisien"
+      ],
+      "types-phrase"
+     ],
+     [
+      "<i>des gens qui n’étaient <b>presque jamais</b> sortis de leur chambre</i>. La négation porte sur…",
+      "le temps",
+      "<i>ne… jamais</i> : négation partielle.",
+      [
+       "le lieu",
+       "la personne",
+       "le temps"
+      ],
+      "types-phrase"
+     ],
+     [
+      "<i>Chose admirable !</i> Cette phrase est…",
+      "exclamative, sans verbe",
+      "Phrase non verbale à la forme exclamative.",
+      [
+       "interrogative",
+       "exclamative, sans verbe",
+       "impérative"
+      ],
+      "types-phrase"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris la phrase comme indiqué.",
+    "err": "types-phrase",
+    "items": [
+     {
+      "p": "<i>Regardez cet homme.</i> (ordre au futur, avec <i>vous</i>)",
+      "r": "Vous regarderez cet homme.",
+      "x": "Déclarative au futur, valeur d’ordre."
+     },
+     {
+      "p": "<i>Tout le monde le connaissait.</i> (négation : <i>personne</i>)",
+      "r": "Personne ne le connaissait.",
+      "x": "<i>tout le monde → personne ne</i>."
+     },
+     {
+      "p": "<i>Un cercle se formait autour de moi.</i> (forme impersonnelle)",
+      "r": "Il se formait un cercle autour de moi.",
+      "x": "<i>il</i> + verbe au singulier + sujet réel."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "types-phrase",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente une question rhétorique qui a la forme d’une question négative.",
+      "q": "Mets la négation entre crochets, puis écris ce que la question affirme.",
+      "amorce": "Ma question : … Elle veut dire…",
+      "crit": [
+       "Ma question n’attend pas de réponse.",
+       "Elle contient une négation.",
+       "Je dis ce qu’elle affirme."
+      ],
+      "x": "<i>Qui [n’]a [jamais] menti ? Elle veut dire : tout le monde a déjà menti.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "types-phrase",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « <i>Pourriez-vous vous taire ?</i> est une phrase impérative, car c’est un ordre. »",
+      "q": "Explique ce qu’il confond.",
+      "amorce": "Il confond… La phrase est construite comme… Mais elle sert à…",
+      "crit": [
+       "Je distingue la construction et le sens.",
+       "Je donne le bon type.",
+       "Je dis ce que veut celui qui parle."
+      ],
+      "x": "<i>Il confond le type et l’effet. Le sujet est après le verbe et il y a un point d’interrogation : la phrase est <b>interrogative</b>. Mais elle sert à demander le silence.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Écrire à la manière de Montesquieu",
+   "p": "Un visiteur venu de très loin découvre ton collège. Il raconte, étonné, ce qu’il voit et ce qu’on lui dit, en cinq ou six phrases.",
+   "q": "Emploie une question rhétorique, une négation partielle et une forme impersonnelle. Mets-les entre crochets.",
+   "amorce": "Lorsque j’entrai dans la cour…",
+   "crit": [
+    "Mon visiteur s’étonne de choses qui nous paraissent normales.",
+    "Il y a une question rhétorique, une négation partielle et une forme impersonnelle entre crochets.",
+    "Le lecteur sourit de nos habitudes.",
+    "Je reprends les personnages par des pronoms ou des groupes nominaux, sans répétition ni ambigüité.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>Lorsque j’entrai dans la cour, une cloche hurla. [Il fallut] courir. Deux-cents enfants regardaient leur main, où brillait un petit miroir. [Personne ne] parlait. Je demandai pourquoi. [Comment peut-on vivre sans téléphone ?] me répondit-on.</i>",
+   "crochets": true
+  }
+ },
+ "4-V4": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": null,
+    "items": [
+     [
+      "<i>je <b>veux</b> crier</i>. Au futur, on écrit…",
+      "je voudrai",
+      "Radical <i>voudr-</i>.",
+      [
+       "je voulrai",
+       "je veuerai",
+       "je voudrai"
+      ],
+      "temps-simples"
+     ],
+     [
+      "<i>je ne <b>peux</b> pas</i>. À l’imparfait, on écrit…",
+      "je ne pouvais pas",
+      "Radical <i>pouv-</i>.",
+      [
+       "je ne pouvais pas",
+       "je ne peuvais pas",
+       "je ne pourrai pas"
+      ],
+      "temps-simples"
+     ],
+     [
+      "<i>je le <b>sais</b></i>. Au passé simple, on écrit…",
+      "je le sus",
+      "<i>savoir : je sus</i>.",
+      [
+       "je le sus",
+       "je le savai",
+       "je le saurai"
+      ],
+      "temps-simples"
+     ],
+     [
+      "<i>quelqu’un me <b>prend</b> le cou</i>. Au passé simple, on écrit…",
+      "quelqu’un me prit le cou",
+      "<i>prendre : il prit</i>.",
+      [
+       "quelqu’un me prena le cou",
+       "quelqu’un me prit le cou",
+       "quelqu’un me prendra le cou"
+      ],
+      "temps-simples"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris la phrase au temps demandé.",
+    "err": "temps-simples",
+    "items": [
+     {
+      "p": "<i>Je veux crier et je ne peux pas.</i> (futur)",
+      "r": "Je voudrai crier et je ne pourrai pas.",
+      "x": "<i>voudr-, pourr-</i>."
+     },
+     {
+      "p": "<i>Quelqu’un vient et me prend le cou.</i> (passé simple)",
+      "r": "Quelqu’un vint et me prit le cou.",
+      "x": "<i>il vint, il prit</i>."
+     },
+     {
+      "p": "<i>Je sais que je dors.</i> (imparfait)",
+      "r": "Je savais que je dormais.",
+      "x": "Deux verbes à changer."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "temps-simples",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Choisis un verbe irrégulier et invente une phrase où l’on risque de se tromper de radical.",
+      "q": "Mets le verbe entre crochets, puis donne la forme fausse que l’on entend souvent.",
+      "amorce": "Ma phrase : … On risque d’écrire…",
+      "crit": [
+       "Mon verbe est bien conjugué.",
+       "Il est irrégulier.",
+       "J’explique l’erreur possible."
+      ],
+      "x": "<i>Demain, il [enverra] une lettre. On risque d’écrire « envoiera », sur le radical du présent. Le futur d’envoyer est irrégulier.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "ps-forme",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « Ils voyèrent une ombre et ils prendèrent peur. »",
+      "q": "Explique ses erreurs et corrige-les.",
+      "amorce": "Il a ajouté… Mais voir et prendre… Donc…",
+      "crit": [
+       "Je dis ce qui est faux.",
+       "Je donne le passé simple des deux verbes.",
+       "J’écris la phrase corrigée."
+      ],
+      "x": "<i>Il a mis la terminaison <b>-èrent</b> des verbes en <b>-er</b>. Mais <b>voir</b> et <b>prendre</b> changent de radical : Ils <b>virent</b> une ombre et ils <b>prirent</b> peur.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Réécrire au passé",
+   "p": "Raconte ce cauchemar au passé, à la troisième personne, en cinq phrases.",
+   "q": "Emploie au moins trois verbes parmi <i>vouloir, pouvoir, savoir, venir, prendre, voir</i>. Mets-les entre crochets.",
+   "amorce": "L’homme dormait. Soudain, il [vit]…",
+   "crit": [
+    "Mon texte est au passé et à la troisième personne.",
+    "Trois verbes irréguliers sont entre crochets.",
+    "L’imparfait décrit, le passé simple raconte.",
+    "Je reprends les personnages par des pronoms ou des groupes nominaux, sans répétition ni ambigüité.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>L’homme dormait. Soudain, une ombre [vint] s’assoir sur sa poitrine. Elle lui [prit] le cou. Il [voulait] crier, mais il ne [pouvait] pas. Au matin, il ne [sut] pas s’il avait rêvé.</i>",
+   "crochets": true
+  }
+ },
+ "3-P6": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": null,
+    "items": [
+     [
+      "<i>je vis, je vis <b>distinctement</b></i>. L’adverbe sert à…",
+      "convaincre le lecteur",
+      "Le narrateur affirme qu’il a bien vu.",
+      [
+       "convaincre le lecteur",
+       "exprimer un doute",
+       "indiquer un lieu"
+      ],
+      "adverbe"
+     ],
+     [
+      "<i>elle resta suspendue […] <b>toute</b> seule</i>. Pourquoi <i>toute</i> et non <i>tout</i> ?",
+      "seule est féminin et commence par une consonne",
+      "<i>tout</i> adverbe s’accorde dans ce seul cas.",
+      [
+       "toute est un déterminant",
+       "il y a plusieurs fleurs",
+       "seule est féminin et commence par une consonne"
+      ],
+      "adverbe"
+     ],
+     [
+      "<i>Mais était-ce <b>bien</b> une hallucination ?</i> L’adverbe…",
+      "met en doute l’explication",
+      "<i>bien</i> = vraiment.",
+      [
+       "dit que l’hallucination est agréable",
+       "marque une conséquence",
+       "met en doute l’explication"
+      ],
+      "adverbe"
+     ],
+     [
+      "<i>fraichement brisée</i>. L’adverbe modifie…",
+      "brisée",
+      "Brisée depuis peu.",
+      [
+       "roses",
+       "branche",
+       "brisée"
+      ],
+      "adverbe"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Ajoute l’adverbe donné en tête de phrase, suivi d’une virgule.",
+    "err": "adverbe",
+    "items": [
+     {
+      "p": "<i>La rose avait disparu.</i> (étrangement)",
+      "r": "Étrangement, la rose avait disparu.",
+      "x": "L’adverbe porte sur toute la phrase."
+     },
+     {
+      "p": "<i>Personne ne me croira.</i> (malheureusement)",
+      "r": "Malheureusement, personne ne me croira.",
+      "x": "Il donne l’avis du narrateur."
+     },
+     {
+      "p": "<i>Je retrouvai la tige.</i> (finalement)",
+      "r": "Finalement, je retrouvai la tige.",
+      "x": "Il organise le récit."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "adverbe",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente deux phrases avec le même adverbe : dans l’une, il modifie un verbe ; dans l’autre, il commente toute la phrase.",
+      "q": "Mets les deux adverbes entre crochets, puis explique la différence.",
+      "amorce": "Phrase 1 : … Phrase 2 : …",
+      "crit": [
+       "Le même adverbe est employé deux fois.",
+       "Il ne porte pas sur le même élément.",
+       "J’explique avec une reformulation."
+      ],
+      "x": "<i>Il répond [curieusement] (d’une manière curieuse). [Curieusement], il répond (je trouve cela étonnant).</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "adverbe",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « <i>Il est sans doute coupable</i> veut dire que c’est certain. »",
+      "q": "Explique son erreur.",
+      "amorce": "Sans doute ne veut pas dire… Pour la certitude, on dirait…",
+      "crit": [
+       "Je dis le vrai sens de <i>sans doute</i>.",
+       "Je donne un synonyme.",
+       "Je dis comment exprimer la certitude."
+      ],
+      "x": "<i><b>sans doute</b> veut dire <b>probablement</b> : il reste un doute. Pour la certitude, on dit <b>sans aucun doute</b> ou <b>assurément</b>.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Donner deux versions",
+   "p": "Un journal raconte l’affaire de la rose. Écris deux versions de trois phrases : une qui croit le narrateur, une qui en doute.",
+   "q": "Emploie dans chaque version deux adverbes de commentaire (<i>assurément, peut-être, évidemment, sans doute, étrangement…</i>). Mets-les entre crochets.",
+   "amorce": "Version 1 : [Assurément]… Version 2 : …",
+   "crit": [
+    "Les deux versions racontent le même fait.",
+    "Les adverbes montrent deux avis opposés.",
+    "Quatre adverbes sont entre crochets.",
+    "Je reprends les personnages par des pronoms ou des groupes nominaux, sans répétition ni ambigüité.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>Version 1 : [Assurément], une main invisible a cueilli cette rose. Le témoin l’a [clairement] vue. Un être inconnu vit parmi nous. Version 2 : Cet homme a [peut-être] rêvé. Le vent a [sans doute] cassé la tige. Il ferait mieux de dormir.</i>",
+   "crochets": true
+  }
+ },
+ "3-P7": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": [
+     "cause",
+     "conséquence",
+     "but"
+    ],
+    "items": [
+     [
+      "<i>les choses ne peuvent être autrement : <b>car</b> tout étant fait pour une fin…</i>",
+      "cause",
+      "<i>car</i> annonce la raison.",
+      null,
+      "connecteurs"
+     ],
+     [
+      "<i><b>aussi</b> avons-nous des lunettes</i>",
+      "conséquence",
+      "<i>aussi</i> en tête + sujet inversé = <i>c’est pourquoi</i>.",
+      null,
+      "connecteurs"
+     ],
+     [
+      "<i>Les pierres ont été formées <b>pour</b> être taillées.</i>",
+      "but",
+      "<i>pour</i> + infinitif.",
+      null,
+      "connecteurs"
+     ],
+     [
+      "<i><b>Par conséquent</b>, ceux qui ont avancé que tout est bien ont dit une sottise.</i>",
+      "conséquence",
+      "Il annonce la conclusion.",
+      null,
+      "connecteurs"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Relie les deux phrases en une seule avec le connecteur donné.",
+    "err": "connecteurs",
+    "items": [
+     {
+      "p": "<i>Pangloss parle bien. Candide le croit.</i> (si bien que)",
+      "r": "Pangloss parle bien, si bien que Candide le croit.|Pangloss parle bien si bien que Candide le croit.",
+      "x": "Conséquence."
+     },
+     {
+      "p": "<i>Candide écoute. Il admire son maitre.</i> (parce que)",
+      "r": "Candide écoute parce qu’il admire son maitre.",
+      "x": "Cause ; <i>que</i> s’élide."
+     },
+     {
+      "p": "<i>Le raisonnement est faux. Candide l’applaudit.</i> (pourtant ; garde le point-virgule)",
+      "r": "Le raisonnement est faux ; pourtant, Candide l’applaudit.|Le raisonnement est faux ; pourtant Candide l’applaudit.",
+      "x": "Opposition."
+     }
+    ],
+    "ouvert": true
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "connecteurs",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente un faux raisonnement à la manière de Pangloss, avec <i>donc</i>.",
+      "q": "Mets le connecteur entre crochets, puis explique pourquoi le raisonnement est faux.",
+      "amorce": "Mon raisonnement : … Il est faux parce que…",
+      "crit": [
+       "Mon raisonnement a l’air logique.",
+       "Le lien de cause ou de conséquence est faux.",
+       "J’explique l’erreur."
+      ],
+      "x": "<i>Les oreilles tiennent les écouteurs, [donc] elles ont été faites pour cela. C’est faux : on a inventé les écouteurs pour les oreilles, et non l’inverse.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "connecteurs",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « J’ai aimé ce livre, donc les personnages sont touchants. »",
+      "q": "Explique pourquoi le connecteur ne convient pas et corrige.",
+      "amorce": "Après donc, on attend… Or ici… Il faut…",
+      "crit": [
+       "Je dis ce que <i>donc</i> annonce.",
+       "Je trouve la cause.",
+       "J’écris la phrase corrigée."
+      ],
+      "x": "<i>Après <b>donc</b>, on attend une conséquence. Or les personnages touchants sont la <b>cause</b> du plaisir : J’ai aimé ce livre, <b>car</b> les personnages sont touchants.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Écrire un paragraphe argumenté",
+   "p": "Réponds à Pangloss : « Tout est-il vraiment pour le mieux dans le monde ? » Écris un paragraphe de cinq ou six phrases.",
+   "q": "Suis ce plan : une idée, une explication, un exemple, une objection, une conclusion. Mets chaque connecteur entre crochets.",
+   "amorce": "[D’abord], il suffit d’ouvrir les yeux…",
+   "crit": [
+    "Mon paragraphe défend une idée claire.",
+    "Il y a une explication, un exemple, une objection et une conclusion.",
+    "Quatre connecteurs différents sont entre crochets.",
+    "Je reprends les personnages par des pronoms ou des groupes nominaux, sans répétition ni ambigüité.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>[D’abord], il suffit d’ouvrir les yeux pour voir que tout ne va pas bien. [En effet], des enfants ont faim. [Par exemple], une sècheresse peut ruiner un village entier. [Certes], il existe aussi de belles choses, comme l’amitié. [Mais] dire que tout est parfait empêche d’agir. Il faut [donc] regarder le monde tel qu’il est.</i>",
+   "crochets": true
+  }
+ },
+ "3-V4": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": [
+     "imparfait",
+     "passé simple",
+     "passé composé",
+     "plus-que-parfait"
+    ],
+    "items": [
+     [
+      "<i>Je <b>suis né</b> à Genève, en 1712.</i>",
+      "passé composé",
+      "Auxiliaire <i>être</i> au présent.",
+      null,
+      "temps-compose"
+     ],
+     [
+      "<i>mon père l’<b>avait obtenue</b></i>",
+      "plus-que-parfait",
+      "Auxiliaire à l’imparfait.",
+      null,
+      "temps-compose"
+     ],
+     [
+      "<i>ils <b>se promenaient</b> ensemble tous les soirs</i>",
+      "imparfait",
+      "Habitude du passé.",
+      null,
+      "temps-compose"
+     ],
+     [
+      "<i>Il <b>retrouva</b> celle qu’il aimait.</i>",
+      "passé simple",
+      "Évènement du récit.",
+      null,
+      "temps-compose"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Récris la phrase au temps demandé.",
+    "err": "temps-compose",
+    "items": [
+     {
+      "p": "<i>Il voyagea sans fruit.</i> (plus-que-parfait)",
+      "r": "Il avait voyagé sans fruit.",
+      "x": "Auxiliaire à l’imparfait."
+     },
+     {
+      "p": "<i>Ils le jurèrent.</i> (passé composé)",
+      "r": "Ils l’ont juré.",
+      "x": "<i>le</i> s’élide devant <i>ont</i>."
+     },
+     {
+      "p": "<i>L’amour arrangea tout.</i> (futur antérieur)",
+      "r": "L’amour aura tout arrangé.|L’amour aura arrangé tout.",
+      "x": "Auxiliaire au futur ; <i>tout</i> se place avant le participe."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "voix-passive",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente une phrase où un verbe à deux mots n’est pas à un temps composé.",
+      "q": "Mets le verbe entre crochets, puis explique le piège.",
+      "amorce": "Ma phrase : … […] n’est pas…",
+      "crit": [
+       "Ma phrase est correcte.",
+       "Elle contient <i>être</i> + participe, au passif, ou <i>être</i> + adjectif.",
+       "J’explique avec une transformation."
+      ],
+      "x": "<i>Leur serment [est béni] par le ciel. C’est du présent passif : le ciel bénit leur serment.</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "temps-compose",
+    "items": [
+     {
+      "libre": true,
+      "p": "Un élève a écrit : « Quand il a fini son voyage, il était revenu. » Il veut raconter que l’homme finit d’abord son voyage, puis revient.",
+      "q": "Explique le problème de temps et corrige.",
+      "amorce": "La première action est… Le temps composé sert à… Donc…",
+      "crit": [
+       "Je trouve l’action qui se passe en premier.",
+       "Je dis quel temps marque l’action déjà finie.",
+       "J’écris la phrase corrigée."
+      ],
+      "x": "<i>L’action finie d’abord prend le temps composé, l’autre le temps simple qui va avec : Quand il <b>eut fini</b> son voyage, il <b>revint</b>.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Raconter un souvenir de famille",
+   "p": "Raconte en six phrases comment deux personnes se sont rencontrées. Tu peux inventer.",
+   "q": "Emploie un imparfait, un passé simple et un plus-que-parfait, ou bien un imparfait, un passé composé et un plus-que-parfait. Mets les trois verbes entre crochets.",
+   "amorce": "Ils [habitaient] le même village…",
+   "crit": [
+    "Mon récit est clair.",
+    "Le plus-que-parfait raconte ce qui s’est passé avant.",
+    "Je garde le même système de temps.",
+    "Je reprends les personnages par des pronoms ou des groupes nominaux, sans répétition ni ambigüité.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>Ils [habitaient] le même village, mais ne se parlaient pas. Leurs familles s’[étaient fâchées] autrefois. Un soir d’orage, la jeune fille [frappa] à la première porte. Le garçon ouvrit. Ils burent un thé en silence. Le lendemain, tout le village savait.</i>",
+   "crochets": true
+  }
+ },
+ "3-P8": {
+  "texte": [
+   {
+    "kind": "choice",
+    "titre": "Dans le texte",
+    "consigne": "Ces phrases viennent du texte que tu liras dans la gamme d’écriture. Fais la manipulation avant de répondre.",
+    "options": null,
+    "items": [
+     [
+      "<i>Où vont tous ces enfants […] ?</i> Cette interrogation est…",
+      "partielle",
+      "Elle porte sur le lieu (<i>où</i>).",
+      [
+       "partielle",
+       "totale",
+       "indirecte"
+      ],
+      "types-phrase"
+     ],
+     [
+      "<i>Jamais on ne s’arrête et jamais on ne joue.</i> La forme est…",
+      "négative",
+      "<i>jamais… ne</i>.",
+      [
+       "emphatique",
+       "passive",
+       "négative"
+      ],
+      "types-phrase"
+     ],
+     [
+      "<i>voyez ce que nous font les hommes !</i> Le type est…",
+      "impératif",
+      "<i>voyez</i>, sans sujet.",
+      [
+       "impératif",
+       "interrogatif",
+       "déclaratif"
+      ],
+      "types-phrase"
+     ],
+     [
+      "<i>Ô servitude infâme imposée à l’enfant !</i> L’effet est…",
+      "de faire partager l’indignation",
+      "Exclamation sans verbe conjugué.",
+      [
+       "de poser une question",
+       "de faire partager l’indignation",
+       "d’adoucir la critique"
+      ],
+      "types-phrase"
+     ]
+    ]
+   }
+  ],
+  "defi": [
+   {
+    "kind": "transformer",
+    "titre": "Réécrire le texte",
+    "consigne": "Fais la transformation demandée.",
+    "err": "types-phrase",
+    "items": [
+     {
+      "p": "<i>La machine maigrit ces enfants.</i> (forme emphatique, <i>la machine</i> en relief)",
+      "r": "C’est la machine qui maigrit ces enfants.",
+      "x": "<i>C’est… qui</i>."
+     },
+     {
+      "p": "<i>Ces enfants vont travailler.</i> (interrogation totale, avec <i>est-ce que</i>)",
+      "r": "Est-ce que ces enfants vont travailler ?",
+      "x": "<i>Est-ce que</i> + phrase déclarative."
+     },
+     {
+      "p": "<i>Les hommes imposent ce travail.</i> (forme passive)",
+      "r": "Ce travail est imposé par les hommes.",
+      "x": "COD → sujet."
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Piéger un camarade",
+    "consigne": "Écris ton piège. Il est envoyé à ton professeur, qui pourra le proposer à la classe.",
+    "err": "types-phrase",
+    "items": [
+     {
+      "libre": true,
+      "crochets": true,
+      "p": "Invente une phrase qui a un type et au moins deux formes.",
+      "q": "Mets entre crochets les mots qui montrent les formes, puis nomme-les.",
+      "amorce": "Ma phrase : … Type : … Formes : …",
+      "crit": [
+       "Ma phrase est correcte.",
+       "Le type est juste.",
+       "Les deux formes sont nommées."
+      ],
+      "x": "<i>[Ce n’est pas] eux [qui] ont choisi. Type déclaratif ; formes négative (ne… pas) et emphatique (c’est… qui).</i>"
+     }
+    ]
+   },
+   {
+    "kind": "explique",
+    "libre": true,
+    "titre": "Corriger une copie",
+    "consigne": "Explique l’erreur comme si tu parlais à cet élève. Ton explication est envoyée à ton professeur.",
+    "err": "types-phrase",
+    "items": [
+     {
+      "libre": true,
+      "p": "Au brevet, un élève a écrit : « <i>Où vont tous ces enfants ?</i> est de type exclamatif, le poète pose une question. »",
+      "q": "Explique son erreur et complète sa réponse avec l’effet.",
+      "amorce": "Le type est… car… Cette question sert à…",
+      "crit": [
+       "Je donne le bon type.",
+       "Je rappelle que l’exclamation est une forme.",
+       "J’explique l’effet sur le lecteur."
+      ],
+      "x": "<i>Le type est <b>interrogatif</b> : il y a un mot interrogatif et un point d’interrogation. L’exclamation est une forme, pas un type. Cette question interpelle le lecteur et éveille sa pitié.</i>"
+     }
+    ]
+   }
+  ],
+  "gamme": {
+   "titre": "Dénoncer une injustice",
+   "p": "Comme Hugo, écris un texte de six à huit lignes contre une injustice qui te touche.",
+   "q": "Emploie une question rhétorique, une négation répétée, une phrase exclamative et une phrase à l’impératif. Mets-les entre crochets.",
+   "amorce": "[Où dorment ceux qui n’ont pas de toit ?]…",
+   "crit": [
+    "L’injustice est claire.",
+    "Les quatre procédés sont entre crochets.",
+    "Chaque procédé cherche à toucher le lecteur.",
+    "Je reprends les personnages par des pronoms ou des groupes nominaux, sans répétition ni ambigüité.",
+    "J’ai relu l’orthographe et la ponctuation."
+   ],
+   "x": "<i>[Où dorment ceux qui n’ont pas de toit ?] Sous un porche, sous un pont. [Jamais on ne les salue, jamais on ne les écoute.] [Quelle honte pour une ville si riche !] Leurs mains sont rouges de froid. [Regardez-les.] Ils ont un nom, eux aussi.</i>",
    "crochets": true
   }
  }
@@ -63172,6 +67283,907 @@ APPRO.nfle = {
       const sans = o.filter(v => v !== x[1]), p = h(x[0] + x[1]) % o.length; sans.splice(p, 0, x[1]); x[3] = sans; });
   }))));
   Object.keys(P).forEach(pid => { A[pid] = A[pid] || {}; Object.keys(P[pid]).forEach(id => { A[pid][id] = Object.assign(A[pid][id] || {}, P[pid][id]); }); });
+})();
+
+;
+/* Séries d’approfondissement des étapes ajoutées en 6ᵉ (24/12/2026). c, c2, c3 : consolider ; d, d2, d3 : aller plus loin. Voir completer.js. */
+(function () {
+  const F = window.COMPLETER, { choix, ecrire, recrire, etiqueter } = F;
+  F.series('n6', {
+    '6-G5': {
+      c: [choix('Nom ou pas ?', 'Mets <i>un, une</i> ou <i>des</i> devant le mot en gras. Est-ce un nom ?', 'determinant', [
+        ['<i>Le <b>jardin</b> est fermé.</i>', 'un nom', '<i>un jardin</i>.'],
+        ['<i>Elle <b>ferme</b> la porte.</i>', 'un autre mot', 'C’est le verbe <i>fermer</i>.'],
+        ['<i>Il habite dans une <b>ferme</b>.</i>', 'un nom', '<i>une ferme</i>.'],
+        ['<i>Sa <b>peur</b> grandit.</i>', 'un nom', '<i>une peur</i> : on ne la touche pas, mais c’est un nom.'],
+        ['<i>Il est <b>peureux</b>.</i>', 'un autre mot', 'C’est un adjectif : <i>il est très peureux</i>.'],
+        ['<i><b>Paris</b> est grand.</i>', 'un nom', 'Nom propre : une majuscule, souvent pas de déterminant.']
+      ], ['un nom', 'un autre mot'])],
+      c2: [ecrire('Changer le déterminant', 'Écris le déterminant demandé.', 'determinant', [
+        ['article défini : ___ fée', 'la', '<i>la fée</i>.'],
+        ['article indéfini : ___ fées', 'des', 'Pluriel de <i>une</i>.'],
+        ['démonstratif : ___ ogre', 'cet', 'Masculin + voyelle : <i>cet</i>.'],
+        ['possessif (à toi) : ___ épée', 'ton', 'Féminin + voyelle : <i>ton épée</i>.'],
+        ['possessif (à eux) : ___ maison', 'leur', 'Une seule maison : <i>leur</i>.'],
+        ['démonstratif : ___ rois', 'ces', 'Pluriel : <i>ces</i>.']
+      ])],
+      c3: [choix('De quelle sorte ?', 'Donne la sorte du déterminant en gras.', 'determinant', [
+        ['<i><b>Mon</b> frère dort.</i>', 'possessif', 'Il dit à qui.'],
+        ['<i><b>Ce</b> château est vide.</i>', 'démonstratif', 'Il montre.'],
+        ['<i><b>Une</b> souris passe.</i>', 'article', 'Article indéfini.'],
+        ['<i><b>Leurs</b> bottes sont neuves.</i>', 'possessif', 'Les bottes sont à eux.'],
+        ['<i><b>L’</b>ogre ronfle.</i>', 'article', 'Article défini élidé.'],
+        ['<i><b>Cette</b> nuit est longue.</i>', 'démonstratif', 'Féminin de <i>ce</i>.']
+      ], ['article', 'démonstratif', 'possessif'])],
+      d: [choix('Déterminant ou pronom ?', 'Le mot en gras accompagne-t-il un nom, ou en remplace-t-il un ?', 'determinant', [
+        ['<i>Il ouvre <b>la</b> porte.</i>', 'déterminant', 'Il accompagne <i>porte</i>.'],
+        ['<i>Cette porte, il <b>la</b> ferme.</i>', 'pronom', 'Il remplace <i>cette porte</i>.'],
+        ['<i>Je <b>leur</b> parle.</i>', 'pronom', '<i>leur</i> devant un verbe = <i>à eux</i>.'],
+        ['<i><b>Leur</b> chien aboie.</i>', 'déterminant', 'Il accompagne <i>chien</i>.'],
+        ['<i>Tu <b>les</b> vois ?</i>', 'pronom', 'Il est devant un verbe.']
+      ], ['déterminant', 'pronom'])],
+      d2: [choix('L’article caché', '<i>du, des, au, aux</i> peuvent cacher <i>de le, de les, à le, à les</i>.', 'determinant', [
+        ['<i>Il parle <b>au</b> roi.</i> <i>au</i> veut dire…', 'à le', '<i>à + le = au</i>.', ['à la', 'de le']],
+        ['<i>La fin <b>du</b> conte.</i> <i>du</i> veut dire…', 'de le', '<i>de + le = du</i>.', ['à le', 'un peu de']],
+        ['<i>Il sort <b>des</b> bois.</i> <i>des</i> veut dire…', 'de les', '<i>de + les = des</i>.', ['à les', 'plusieurs']],
+        ['<i>Il pense <b>aux</b> vacances.</i> <i>aux</i> veut dire…', 'à les', '<i>à + les = aux</i>.', ['de les', 'au']],
+        ['<i>Je mange <b>du</b> pain.</i> <i>du</i> veut dire…', 'un peu de', 'Article partitif : une quantité qu’on ne compte pas.', ['à le', 'chaque']]
+      ])],
+      d3: [choix('Pourquoi ce déterminant ?', 'Choisis l’explication juste.', 'determinant', [
+        ['<i>Il était une fois <b>un</b> loup. <b>Le</b> loup avait faim.</i> On passe à <i>le</i> parce que…', 'on connait déjà ce loup', '<i>un</i> présente, <i>le</i> reprend.', ['il y a un autre loup', 'le loup est grand']],
+        ['<i><b>Chaque</b> enfant reçoit un pain.</i> <i>chaque</i> veut dire…', 'tous, un par un', 'Déterminant indéfini, toujours au singulier.', ['un seul enfant', 'quelques enfants']],
+        ['<i><b>Quel</b> livre lis-tu ?</i> <i>quel</i> est…', 'un déterminant interrogatif', 'Il accompagne <i>livre</i> dans une question.', ['un pronom', 'un adverbe']],
+        ['<i>Il y a <b>trois</b> clefs.</i> <i>trois</i> est…', 'un déterminant numéral', 'Il donne le nombre.', ['un adjectif', 'un nom']],
+        ['<i>son amie</i> : pourquoi <i>son</i> et pas <i>sa</i> ?', 'à cause de la voyelle', 'Devant une voyelle, <i>sa</i> devient <i>son</i>. Le nom reste féminin.', ['parce que amie est masculin', 'parce qu’il y a plusieurs amies']]
+      ])]
+    },
+    '6-P6': {
+      c: [choix('Invariable ou non ?', 'Le mot en gras change-t-il au pluriel ?', 'adverbe', [
+        ['<i>Il court <b>vite</b>.</i>', 'invariable', '<i>Ils courent vite.</i>'],
+        ['<i>Il est <b>rapide</b>.</i>', 'variable', '<i>Ils sont rapides.</i>'],
+        ['<i>Elle est <b>souvent</b> absente.</i>', 'invariable', '<i>Elles sont souvent absentes.</i>'],
+        ['<i>Le <b>temps</b> passe.</i>', 'variable', '<i>temps</i> est un nom : <i>un temps, des temps</i> (il finit déjà par <i>s</i>).'],
+        ['<i>Il mange <b>trop</b>.</i>', 'invariable', '<i>Ils mangent trop.</i>'],
+        ['<i>Une fille <b>calme</b>.</i>', 'variable', '<i>Des filles calmes.</i>']
+      ], ['invariable', 'variable'])],
+      c2: [choix('Quel adverbe ?', 'Choisis l’adverbe qui convient au sens.', 'adverbe', [
+        ['<i>Le Petit Poucet marchait ___ pour ne pas réveiller l’ogre.</i>', 'doucement', 'Adverbe de manière.', ['bruyamment', 'demain']],
+        ['<i>___, nous étions en vacances.</i>', 'Hier', '<i>étions</i> est au passé.', ['Demain', 'Bientôt']],
+        ['<i>Viens ___, à côté de moi.</i>', 'ici', 'Adverbe de lieu.', ['hier', 'très']],
+        ['<i>Ce sac est ___ lourd : je ne peux pas le porter.</i>', 'trop', 'Adverbe d’intensité.', ['peu', 'ailleurs']],
+        ['<i>Il ne ment ___.</i>', 'jamais', '<i>ne… jamais</i>.', ['souvent', 'très']],
+        ['<i>Elle est malade ; elle se sent ___.</i>', 'mal', 'Contraire de <i>bien</i>.', ['mauvais', 'bien']]
+      ])],
+      c3: [ecrire('Relever l’adverbe', 'Recopie l’adverbe de la phrase.', 'adverbe', [
+        ['<i>Le vent souffle fort.</i> ___', 'fort', '<i>Les vents soufflent fort</i> : il ne change pas.'],
+        ['<i>Nous partirons tôt.</i> ___', 'tôt', 'Adverbe de temps.'],
+        ['<i>Elle porte une robe très longue.</i> ___', 'très', 'Il précise <i>longue</i>.'],
+        ['<i>Les enfants jouent dehors.</i> ___', 'dehors', 'Adverbe de lieu.'],
+        ['<i>Il a peu mangé.</i> ___', 'peu', 'Adverbe de quantité.'],
+        ['<i>Ma voisine crie toujours.</i> ___', 'toujours', 'Adverbe de temps.']
+      ])],
+      d: [choix('Adverbe ou adjectif ?', 'Mets la phrase au pluriel pour vérifier.', 'adverbe', [
+        ['<i>Ce parfum sent <b>bon</b>.</i>', 'adverbe', '<i>Ces parfums sentent bon.</i>'],
+        ['<i>Ce gâteau est <b>bon</b>.</i>', 'adjectif', '<i>Ces gâteaux sont bons.</i>'],
+        ['<i>Il parle <b>bas</b>.</i>', 'adverbe', '<i>Ils parlent bas.</i>'],
+        ['<i>Le mur est <b>bas</b>.</i>', 'adjectif', '<i>La porte est basse</i> : il varie.'],
+        ['<i>Elle chante <b>faux</b>.</i>', 'adverbe', '<i>Elles chantent faux.</i> On ne dit pas <i>fausse</i>.']
+      ], ['adverbe', 'adjectif'])],
+      d2: [recrire('Ajouter un adverbe', 'Récris la phrase en ajoutant l’adverbe à la bonne place, juste après le verbe ou l’auxiliaire.', 'adverbe', [
+        ['<i>Il mange.</i> (beaucoup)', 'Il mange beaucoup.', 'Après le verbe.'],
+        ['<i>Il a mangé.</i> (beaucoup)', 'Il a beaucoup mangé.', 'Entre l’auxiliaire et le participe.'],
+        ['<i>Elle a dormi.</i> (bien)', 'Elle a bien dormi.', 'Entre l’auxiliaire et le participe.'],
+        ['<i>Tu es parti.</i> (déjà)', 'Tu es déjà parti.', 'Entre l’auxiliaire et le participe.'],
+        ['<i>Nous arrivons.</i> (bientôt)', 'Nous arrivons bientôt.|Bientôt, nous arrivons.|Bientôt nous arrivons.', 'Un adverbe de temps se déplace.']
+      ])],
+      d3: [choix('Ce que l’adverbe change', 'Que devient le sens de la phrase ?', 'adverbe', [
+        ['<i>L’ogre dort.</i> → <i>L’ogre dort <b>encore</b>.</i>', 'Il n’est pas réveillé, et cela dure.', '<i>encore</i> : l’action continue.', ['Il va se réveiller tout de suite.', 'Il ne dort plus.']],
+        ['<i>Il a <b>presque</b> gagné.</i>', 'Il n’a pas gagné.', '<i>presque</i> : il s’en est fallu de peu.', ['Il a gagné.', 'Il a gagné deux fois.']],
+        ['<i>Elle est <b>assez</b> grande.</i>', 'Elle est plutôt grande.', '<i>assez</i> est moins fort que <i>très</i>.', ['Elle est immense.', 'Elle est petite.']],
+        ['<i>Il vient <b>rarement</b>.</i>', 'Il ne vient pas souvent.', '<i>rarement</i> est le contraire de <i>souvent</i>.', ['Il ne vient jamais.', 'Il vient tous les jours.']],
+        ['<i>Il pleure <b>aussi</b>.</i>', 'Quelqu’un d’autre pleure.', '<i>aussi</i> ajoute.', ['Il est seul à pleurer.', 'Il pleure trop.']]
+      ])]
+    },
+    '6-P7': {
+      c: [choix('Affirmative ou négative ?', 'Cherche les deux morceaux de la négation.', 'negation', [
+        ['<i>Je n’ai plus de pain.</i>', 'négative', '<i>n’… plus</i>.'],
+        ['<i>Il y a encore du pain.</i>', 'affirmative', 'Pas de <i>ne</i>.'],
+        ['<i>Elle ne répond rien.</i>', 'négative', '<i>ne… rien</i>.'],
+        ['<i>Nous sommes en retard.</i>', 'affirmative', 'Pas de négation.'],
+        ['<i>Ne crie pas.</i>', 'négative', '<i>Ne… pas</i>.'],
+        ['<i>Il neige beaucoup.</i>', 'affirmative', '<i>neige</i> contient <i>ne</i>, mais ce n’est pas une négation.']
+      ], ['affirmative', 'négative'])],
+      c2: [choix('Trois types', 'Donne le type de la phrase.', 'types-phrase', [
+        ['<i>Descends vite !</i>', 'impérative', 'Un ordre, sans sujet écrit.'],
+        ['<i>Où est la clef ?</i>', 'interrogative', 'Une question.'],
+        ['<i>La dame monte à la tour.</i>', 'déclarative', 'Elle raconte.'],
+        ['<i>Prenez vos cahiers.</i>', 'impérative', 'Un ordre.'],
+        ['<i>As-tu faim ?</i>', 'interrogative', 'Une question.'],
+        ['<i>Il ne pleut pas.</i>', 'déclarative', 'Elle affirme un fait, à la forme négative.']
+      ], ['déclarative', 'interrogative', 'impérative'])],
+      c3: [recrire('Mettre à la forme négative', 'Récris la phrase avec <i>ne… pas</i>.', 'negation', [
+        ['<i>Je dors.</i>', 'Je ne dors pas.', '<i>ne</i> avant le verbe, <i>pas</i> après.'],
+        ['<i>Il aime la soupe.</i>', 'Il n’aime pas la soupe.', '<i>n’</i> devant une voyelle.'],
+        ['<i>On entend la mer.</i>', 'On n’entend pas la mer.', 'On ne l’entend pas à l’oral, mais on écrit <i>n’</i>.'],
+        ['<i>Tu as crié.</i>', 'Tu n’as pas crié.', 'Autour de l’auxiliaire.'],
+        ['<i>Ouvre la porte.</i>', 'N’ouvre pas la porte.', 'À l’impératif aussi.']
+      ])],
+      d: [recrire('Trois façons de demander', 'Récris la question comme indiqué.', 'types-phrase', [
+        ['<i>Tu viens ?</i> (est-ce que)', 'Est-ce que tu viens ?', '<i>est-ce que</i> + sujet + verbe.'],
+        ['<i>Est-ce que tu viens ?</i> (sujet après le verbe)', 'Viens-tu ?', 'Trait d’union.'],
+        ['<i>Est-ce qu’il arrive ?</i> (sujet après le verbe)', 'Arrive-t-il ?', 'Entre deux voyelles, on ajoute <i>-t-</i>.'],
+        ['<i>Est-ce que vous avez vu l’ogre ?</i> (sujet après l’auxiliaire)', 'Avez-vous vu l’ogre ?', 'On inverse le pronom et l’auxiliaire.'],
+        ['<i>Il part.</i> (quand ; est-ce que)', 'Quand est-ce qu’il part ?', 'Mot interrogatif en tête.']
+      ])],
+      d2: [choix('Le contraire exact', 'Choisis la phrase négative qui dit le contraire.', 'negation', [
+        ['<i>Il mange toujours à midi.</i>', 'Il ne mange jamais à midi.', '<i>toujours → jamais</i>.', ['Il ne mange rien à midi.', 'Il mange à midi.']],
+        ['<i>Quelqu’un frappe.</i>', 'Personne ne frappe.', '<i>quelqu’un → personne</i>.', ['Rien ne frappe.', 'Quelqu’un ne frappe pas.']],
+        ['<i>Tout est prêt.</i>', 'Rien n’est prêt.', '<i>tout → rien</i>.', ['Personne n’est prêt.', 'Tout n’est jamais prêt.']],
+        ['<i>Il est déjà là.</i>', 'Il n’est pas encore là.', '<i>déjà → pas encore</i>.', ['Il n’est plus là.', 'Il n’est jamais là.']],
+        ['<i>Elle vit encore ici.</i>', 'Elle ne vit plus ici.', '<i>encore → plus</i>.', ['Elle ne vit pas encore ici.', 'Elle ne vit rien ici.']]
+      ])],
+      d3: [choix('Type et forme', 'Une phrase a un type, et parfois une forme en plus.', 'types-phrase', [
+        ['<i>N’as-tu pas honte ?</i>', 'interrogative et négative', 'Question avec <i>n’… pas</i>.', ['déclarative et négative', 'interrogative et affirmative']],
+        ['<i>Ne touchez à rien !</i>', 'impérative et négative', 'Ordre avec <i>ne… rien</i>.', ['impérative et affirmative', 'déclarative et négative']],
+        ['<i>Comme il fait froid !</i>', 'déclarative et exclamative', 'L’exclamation est une forme.', ['interrogative et exclamative', 'impérative et négative']],
+        ['<i>Je n’y vois rien.</i>', 'déclarative et négative', '<i>n’… rien</i>.', ['déclarative et affirmative', 'impérative et négative']],
+        ['<i>Entre donc !</i>', 'impérative et affirmative', 'Verbe sans sujet : un ordre.', ['déclarative et exclamative', 'interrogative et affirmative']]
+      ])]
+    },
+    '6-V4': {
+      c: [choix('La bonne personne', 'Choisis le sujet qui convient.', 'present-forme', [
+        ['<i>___ chantes bien.</i>', 'Tu', '<i>-es</i> avec <i>tu</i>.', ['Il', 'Ils']],
+        ['<i>___ chantent bien.</i>', 'Elles', '<i>-ent</i> au pluriel.', ['Elle', 'Tu']],
+        ['<i>___ finit son livre.</i>', 'On', '<i>-t</i> avec <i>il, elle, on</i>.', ['Tu', 'Ils']],
+        ['<i>___ prenons le bus.</i>', 'Nous', '<i>-ons</i>.', ['Vous', 'On']],
+        ['<i>___ êtes en avance.</i>', 'Vous', '<i>vous êtes</i>.', ['Tu', 'Nous']],
+        ['<i>___ ont faim.</i>', 'Ils', '<i>ils ont</i> (avoir).', ['Il', 'Vous']]
+      ])],
+      c2: [ecrire('Verbes en -er', 'Conjugue au présent.', 'present-forme', [
+        ['<i>Je ___ la porte.</i> (fermer)', 'ferme', '<i>-e</i>.'],
+        ['<i>Tu ___ un conte.</i> (raconter)', 'racontes', '<i>-es</i>.'],
+        ['<i>Les souris ___ le fromage.</i> (grignoter)', 'grignotent', '<i>-ent</i>.'],
+        ['<i>On ___ la lumière.</i> (allumer)', 'allume', '<i>-e</i>.'],
+        ['<i>Vous ___ à voix basse.</i> (parler)', 'parlez', '<i>-ez</i>.'],
+        ['<i>Il ___ ses amis.</i> (oublier)', 'oublie', 'On garde le <i>i</i> du radical : <i>oubli-e</i>.']
+      ])],
+      c3: [ecrire('Être, avoir, aller, faire', 'Conjugue au présent.', 'present-forme', [
+        ['<i>Je ___ au marché.</i> (aller)', 'vais', '<i>je vais, tu vas, il va</i>.'],
+        ['<i>Tu ___ raison.</i> (avoir)', 'as', '<i>tu as</i>.'],
+        ['<i>Ils ___ du bruit.</i> (faire)', 'font', '<i>ils font</i>.'],
+        ['<i>Vous ___ fatigués.</i> (être)', 'êtes', '<i>vous êtes</i>.'],
+        ['<i>On ___ au cinéma.</i> (aller)', 'va', '<i>on va</i>.'],
+        ['<i>Nous ___ un gâteau.</i> (faire)', 'faisons', 'On prononce [fəzɔ̃], on écrit <i>fai-</i>.']
+      ])],
+      d: [choix('Même son, autre fin', 'Quelle est la bonne terminaison ?', 'present-forme', [
+        ['<i>Il ___ (crier) très fort.</i>', 'crie', 'Verbe en <i>-er</i> : <i>-e</i>.', ['crit', 'cris']],
+        ['<i>Il ___ (écrire) une lettre.</i>', 'écrit', 'Verbe en <i>-re</i> : <i>-t</i>.', ['écrie', 'écris']],
+        ['<i>Tu ___ (rendre) les clefs.</i>', 'rends', '<i>-ds</i> avec <i>tu</i>.', ['rend', 'rents']],
+        ['<i>Il ___ (peindre) un paon.</i>', 'peint', 'Verbes en <i>-indre</i> : pas de <i>d</i>.', ['peind', 'peins']],
+        ['<i>Je ___ (vouloir) partir.</i>', 'veux', '<i>je veux, tu peux</i> : <i>-x</i>.', ['veus', 'veut']]
+      ])],
+      d2: [recrire('Tout au pluriel', 'Récris la phrase au pluriel.', 'present-forme', [
+        ['<i>Le chat dort et rêve.</i>', 'Les chats dorment et rêvent.', 'Deux verbes à accorder.'],
+        ['<i>La souris sort de son trou.</i>', 'Les souris sortent de leur trou.|Les souris sortent de leurs trous.', '<i>elles sortent</i>.'],
+        ['<i>Je sais ma leçon.</i>', 'Nous savons notre leçon.|Nous savons nos leçons.', '<i>je sais, nous savons</i>.'],
+        ['<i>Tu dis la vérité.</i>', 'Vous dites la vérité.', '<i>vous dites</i>, sans <i>-ez</i>.'],
+        ['<i>Il veut jouer.</i>', 'Ils veulent jouer.', '<i>il veut, ils veulent</i>.']
+      ])],
+      d3: [choix('À quoi sert ce présent ?', 'Quel moment le présent exprime-t-il ?', 'valeur-present', [
+        ['<i>Chut ! Le chat <b>dort</b>.</i>', 'ce qui se passe maintenant', 'On peut ajouter <i>en ce moment</i>.', ['ce qui est toujours vrai', 'ce qui va se passer']],
+        ['<i>La Terre <b>tourne</b> autour du Soleil.</i>', 'ce qui est toujours vrai', 'Présent de vérité générale.', ['ce qui se passe seulement maintenant', 'ce qui est fini']],
+        ['<i>Tous les soirs, il <b>lit</b>.</i>', 'une habitude', '<i>Tous les soirs</i>.', ['une seule action', 'une vérité générale']],
+        ['<i>Attends, j’<b>arrive</b> dans une minute.</i>', 'ce qui va se passer', 'Futur très proche.', ['ce qui est fini', 'une habitude']],
+        ['<i>Hier, je me promène et soudain un chien <b>surgit</b>.</i>', 'un fait passé rendu vivant', 'Présent de narration.', ['une vérité générale', 'une habitude']]
+      ])]
+    },
+    '6-V5': {
+      c: [choix('Reconnaitre la terminaison', 'Imparfait ou futur ?', 'temps-simples', [
+        ['<i>nous chantions</i>', 'imparfait', '<i>-ions</i>.'],
+        ['<i>nous chanterons</i>', 'futur', '<i>-er-ons</i>.'],
+        ['<i>il pleuvait</i>', 'imparfait', '<i>-ait</i>.'],
+        ['<i>il pleuvra</i>', 'futur', '<i>-ra</i>.'],
+        ['<i>tu entrais</i>', 'imparfait', 'Le <i>r</i> est dans le radical : <i>entr-er</i>.'],
+        ['<i>tu entreras</i>', 'futur', '<i>-eras</i>.']
+      ], ['imparfait', 'futur'])],
+      c2: [ecrire('Imparfait : les terminaisons', 'Conjugue à l’imparfait.', 'temps-simples', [
+        ['<i>Je ___ au foot.</i> (jouer)', 'jouais', '<i>-ais</i>.'],
+        ['<i>Il ___ très faim.</i> (avoir)', 'avait', '<i>-ait</i>.'],
+        ['<i>Nous ___ dans la même rue.</i> (habiter)', 'habitions', '<i>-ions</i>.'],
+        ['<i>Vous ___ souvent.</i> (venir)', 'veniez', '<i>-iez</i>.'],
+        ['<i>Les ogres ___ les enfants.</i> (manger)', 'mangeaient', '<i>e</i> devant <i>a</i>, puis <i>-aient</i>.'],
+        ['<i>Tu ___ du lait.</i> (boire)', 'buvais', '<i>nous buvons → tu buvais</i>.']
+      ])],
+      c3: [ecrire('Futur : les terminaisons', 'Conjugue au futur simple.', 'temps-simples', [
+        ['<i>Je ___ mon dessin ce soir.</i> (finir)', 'finirai', 'Infinitif + <i>-ai</i>.'],
+        ['<i>Tu ___ la porte.</i> (ouvrir)', 'ouvriras', 'Infinitif + <i>-as</i>.'],
+        ['<i>Il ___ le train.</i> (prendre)', 'prendra', '<i>prendre</i> perd son <i>e</i>.'],
+        ['<i>Nous ___ contents.</i> (être)', 'serons', 'Radical <i>ser-</i>.'],
+        ['<i>Vous ___ vos amis.</i> (inviter)', 'inviterez', 'Infinitif + <i>-ez</i>.'],
+        ['<i>Ils ___ un gâteau.</i> (faire)', 'feront', 'Radical <i>fer-</i>.']
+      ])],
+      d: [choix('Futur ou imparfait : une lettre change tout', 'Choisis la forme qui convient au sens.', 'temps-simples', [
+        ['<i>Quand tu seras grand, tu ___ tout seul.</i>', 'voyageras', 'Futur.', ['voyageais', 'voyages']],
+        ['<i>Autrefois, nous ___ chaque été en Bretagne.</i>', 'allions', 'Habitude du passé.', ['irons', 'allons']],
+        ['<i>Demain, je ___ mes affaires.</i>', 'rangerai', 'Avec <i>je</i> : <i>-rai</i>.', ['rangerais', 'rangeais']],
+        ['<i>Hier encore, vous ___ non.</i>', 'disiez', 'Imparfait.', ['direz', 'dites']],
+        ['<i>Bientôt, nous ___ la mer.</i>', 'verrons', 'Futur de <i>voir</i> : deux <i>r</i>.', ['voyions', 'voirons']]
+      ])],
+      d2: [recrire('Du passé au futur', 'Récris la phrase au futur simple.', 'temps-simples', [
+        ['<i>Le chat portait des bottes.</i>', 'Le chat portera des bottes.', '<i>porter + a</i>.'],
+        ['<i>Nous avions un grand jardin.</i>', 'Nous aurons un grand jardin.', 'Radical <i>aur-</i>.'],
+        ['<i>Ils pouvaient sortir.</i>', 'Ils pourront sortir.', 'Radical <i>pourr-</i>.'],
+        ['<i>Je venais à pied.</i>', 'Je viendrai à pied.', 'Radical <i>viendr-</i>.'],
+        ['<i>Tu étais le plus rusé.</i>', 'Tu seras le plus rusé.', 'Radical <i>ser-</i>.']
+      ])],
+      d3: [choix('À quoi sert cet imparfait ?', 'Trouve ce que l’imparfait exprime.', 'temps-simples', [
+        ['<i>La maison <b>était</b> vieille et sombre.</i>', 'une description', 'L’imparfait plante le décor.', ['une action soudaine', 'un ordre']],
+        ['<i>Chaque soir, il <b>comptait</b> ses moutons.</i>', 'une habitude', '<i>Chaque soir</i>.', ['une action unique', 'un futur']],
+        ['<i>Il <b>dormait</b> quand le chat sauta sur le lit.</i>', 'une action en train de durer', 'Le saut l’interrompt.', ['une action très courte', 'une vérité générale']],
+        ['<i>Tu <b>finiras</b> ta soupe !</i> (futur)', 'un ordre', 'Le futur peut ordonner.', ['une description', 'une habitude']],
+        ['<i>Demain, il <b>pleuvra</b>.</i> (futur)', 'une prévision', 'Le fait est à venir.', ['un souvenir', 'une description']]
+      ])]
+    },
+    '6-G6': {
+      c: [choix('Trouver l’attribut', 'Quel mot dit comment est le sujet ?', 'attribut', [
+        ['<i>La jeune fille est aimable.</i>', 'aimable', 'Après <i>est</i>.', ['jeune', 'fille']],
+        ['<i>Ce vieux chien semble triste.</i>', 'triste', 'Après <i>semble</i>.', ['vieux', 'chien']],
+        ['<i>Les nuits deviennent froides.</i>', 'froides', 'Après <i>deviennent</i>.', ['nuits', 'les']],
+        ['<i>Mon grand frère est un champion.</i>', 'un champion', 'L’attribut peut être un groupe nominal.', ['grand', 'mon']],
+        ['<i>Tes mains restent sales.</i>', 'sales', 'Après <i>restent</i>.', ['mains', 'tes']]
+      ])],
+      c2: [ecrire('Féminin, pluriel', 'Accorde l’adjectif avec le sujet.', 'attribut-accord', [
+        ['<i>La soupe est ___.</i> (chaud)', 'chaude', 'Féminin singulier.'],
+        ['<i>Les soupes sont ___.</i> (chaud)', 'chaudes', 'Féminin pluriel.'],
+        ['<i>Mes frères sont ___.</i> (petit)', 'petits', 'Masculin pluriel.'],
+        ['<i>La route est ___.</i> (long)', 'longue', '<i>long, longue</i>.'],
+        ['<i>Ces filles sont ___.</i> (heureux)', 'heureuses', '<i>heureux, heureuse</i>.'],
+        ['<i>La neige est ___.</i> (blanc)', 'blanche', '<i>blanc, blanche</i>.']
+      ])],
+      c3: [choix('Avec qui l’accorder ?', 'Cherche le sujet : <i>qui est… ?</i>', 'attribut-accord', [
+        ['<i>Les clefs de la maison sont ___.</i>', 'perdues', 'Ce sont les clefs.', ['perdue', 'perdus']],
+        ['<i>Le toit des maisons est ___.</i>', 'rouge', 'C’est le toit.', ['rouges', 'rougent']],
+        ['<i>Marie et Paul sont ___.</i>', 'contents', 'Féminin + masculin = masculin pluriel.', ['contentes', 'content']],
+        ['<i>Ma sœur et sa voisine sont ___.</i>', 'bavardes', 'Deux filles : féminin pluriel.', ['bavards', 'bavarde']],
+        ['<i>Tout le monde est ___.</i>', 'prêt', '<i>Tout le monde</i> est au singulier.', ['prêts', 'prêtes']],
+        ['<i>La plupart des élèves sont ___.</i>', 'présents', '<i>La plupart des élèves</i> : pluriel.', ['présent', 'présente']]
+      ])],
+      d: [choix('Verbe attributif ou non ?', 'Remplace le verbe par <i>être</i>. Le sens tient-il ?', 'attribut', [
+        ['<i>Il parait malade.</i>', 'attribut', '<i>Il est malade.</i>'],
+        ['<i>Il soigne un malade.</i>', 'COD', '<i>Il est un malade</i> : autre sens. On peut dire <i>il le soigne</i>.'],
+        ['<i>Elle est devenue médecin.</i>', 'attribut', '<i>Elle est médecin.</i>'],
+        ['<i>Elle appelle un médecin.</i>', 'COD', '<i>Elle l’appelle.</i>'],
+        ['<i>Il passe pour un sage.</i>', 'attribut', '<i>Il est un sage</i> (aux yeux des autres).']
+      ], ['attribut', 'COD'])],
+      d2: [recrire('Changer le sujet', 'Récris la phrase avec le nouveau sujet.', 'attribut-accord', [
+        ['<i>Ce conte est merveilleux.</i> (Ces histoires)', 'Ces histoires sont merveilleuses.', 'Féminin pluriel.'],
+        ['<i>L’ainée parait orgueilleuse.</i> (Le prince)', 'Le prince parait orgueilleux.', 'Masculin singulier.'],
+        ['<i>Les garçons restent muets.</i> (La reine)', 'La reine reste muette.', '<i>muet, muette</i>.'],
+        ['<i>Mon ami est nouveau.</i> (Mes amies)', 'Mes amies sont nouvelles.', '<i>nouveau, nouvelle</i>.'],
+        ['<i>Le vent devient frais.</i> (La nuit)', 'La nuit devient fraiche.', '<i>frais, fraiche</i>.']
+      ])],
+      d3: [choix('Accords délicats', 'Réfléchis à la personne ou au nom caché.', 'attribut-accord', [
+        ['<i>« Vous êtes ___, madame. »</i>', 'bonne', '<i>vous</i> désigne une seule femme.', ['bonnes', 'bon']],
+        ['<i>« Nous sommes ___ », dirent les deux sœurs.</i>', 'prêtes', '<i>nous</i> = deux filles.', ['prêts', 'prête']],
+        ['<i>C’est ___, la confiture !</i>', 'bon', 'Avec <i>c’est</i>, l’adjectif reste au masculin singulier.', ['bonne', 'bons']],
+        ['<i>Le loup et la chèvre étaient ___.</i>', 'voisins', 'Masculin + féminin = masculin pluriel.', ['voisines', 'voisin']],
+        ['<i>On est ___, disent Lina et Sarah.</i>', 'arrivées', '<i>on</i> veut dire <i>nous</i> : deux filles, féminin pluriel.', ['arrivée', 'arrivés']]
+      ])]
+    },
+    '6-H3': {
+      c: [ecrire('Écouter le féminin', 'Écris le masculin, avec sa lettre muette.', 'lettre-muette', [
+        ['<i>grande → ___</i>', 'grand', 'On entend le <i>d</i> au féminin.'],
+        ['<i>petite → ___</i>', 'petit', 'On entend le <i>t</i>.'],
+        ['<i>grosse → ___</i>', 'gros', 'On entend le son [s].'],
+        ['<i>blanche → ___</i>', 'blanc', 'Un <i>c</i> muet, comme dans <i>blancheur</i>.'],
+        ['<i>chaude → ___</i>', 'chaud', 'On entend le <i>d</i>.'],
+        ['<i>bavarde → ___</i>', 'bavard', 'On entend le <i>d</i>.']
+      ])],
+      c2: [ecrire('Le mot de la famille', 'Aide-toi du mot entre parenthèses pour écrire le nom.', 'lettre-muette', [
+        ['<i>le ___</i> (chanter)', 'chant', 'On entend le <i>t</i> dans <i>chanter</i>.'],
+        ['<i>le ___</i> (border)', 'bord', 'On entend le <i>d</i>.'],
+        ['<i>le ___</i> (regarder)', 'regard', 'On entend le <i>d</i>.'],
+        ['<i>le ___</i> (plomber, plombier)', 'plomb', 'On entend le <i>b</i>.'],
+        ['<i>le ___</i> (rangement, ranger)', 'rang', 'On retrouve le <i>g</i>.'],
+        ['<i>le ___</i> (laitier)', 'lait', 'On entend le <i>t</i>.']
+      ])],
+      c3: [choix('Même famille ?', 'Trouve le mot qui n’est pas de la famille.', 'formation', [
+        ['<i>dent, dentaire, dentelle, dedans</i>', 'dedans', '<i>dedans</i> vient de <i>dans</i>. La dentelle a de petites dents.', ['dentaire', 'dentelle']],
+        ['<i>fleur, fleuriste, fleuve, fleurir</i>', 'fleuve', 'Un fleuve n’a pas de rapport avec une fleur.', ['fleuriste', 'fleurir']],
+        ['<i>porter, porteur, portable, portrait</i>', 'portrait', 'Un portrait représente quelqu’un.', ['porteur', 'portable']],
+        ['<i>long, longueur, longer, loger</i>', 'loger', '<i>loger</i> est de la famille de <i>logement</i>.', ['longueur', 'longer']],
+        ['<i>jour, journal, journée, joueur</i>', 'joueur', '<i>joueur</i> vient de <i>jouer</i>.', ['journal', 'journée']]
+      ])],
+      d: [choix('Lettre finale à retenir', 'Aucun mot de la famille n’aide toujours. Choisis la bonne écriture.', 'lettre-muette', [
+        ['<i>Je bois un peu de…</i>', 'sirop', 'Un <i>p</i> muet, à retenir.', ['sirot', 'siro']],
+        ['<i>Il pleut ___.</i>', 'souvent', 'Adverbe : <i>-ent</i>.', ['souvant', 'souven']],
+        ['<i>Un ___ rouge.</i>', 'foulard', '<i>-ard</i> : <i>d</i> muet.', ['foular', 'foulart']],
+        ['<i>Une ___ rouge traverse le chemin.</i>', 'fourmi', 'Pas de lettre muette.', ['fourmie', 'fourmis']],
+        ['<i>Il a ___ peur.</i>', 'toujours', '<i>s</i> muet, à retenir.', ['toujour', 'toujourt']]
+      ])],
+      d2: [etiqueter('Découper la famille', 'Trouve le radical, le préfixe et le suffixe.', 'formation', ['préfixe', 'radical', 'suffixe'], [
+        [['en', 'terr', 'er'], [0, 1, 2], 'Radical <i>terr-</i> : <i>terre, terrain</i>.'],
+        [['em', 'bras', 'ser'], [0, 1, 2], 'Radical <i>bras</i> : prendre dans ses bras.'],
+        [['re', 'long', 'er'], [0, 1, 2], 'Radical <i>long</i>.'],
+        [['in', 'dent', 'ation'], [0, 1, 2], 'Radical <i>dent</i>.']
+      ])],
+      d3: [choix('Le radical qui change', 'Certaines familles ont deux radicaux. Trouve le mot de la même famille.', 'formation', [
+        ['<i>fleur</i>', 'floral', 'Radicaux <i>fleur-</i> et <i>flor-</i>.', ['affleurer', 'fluide']],
+        ['<i>mer</i>', 'marin', 'Radicaux <i>mer</i> et <i>mar-</i>.', ['merci', 'marier']],
+        ['<i>main</i>', 'manuel', 'Radicaux <i>main</i> et <i>man-</i>.', ['maintenant', 'manger']],
+        ['<i>sel</i>', 'saler', 'Radicaux <i>sel</i> et <i>sal-</i>.', ['selle', 'salir']],
+        ['<i>œil</i>', 'oculaire', 'Radicaux <i>œil</i> et <i>ocul-</i> (latin).', ['orteil', 'occuper']]
+      ])]
+    },
+    '6-L4': {
+      c: [choix('Synonyme ou antonyme ?', 'Les deux mots disent-ils presque la même chose, ou le contraire ?', 'synonymes', [
+        ['<i>rapide / lent</i>', 'antonymes', 'Sens contraires.'],
+        ['<i>joyeux / gai</i>', 'synonymes', 'Sens proches.'],
+        ['<i>monter / descendre</i>', 'antonymes', 'Sens contraires.'],
+        ['<i>finir / terminer</i>', 'synonymes', 'Sens proches.'],
+        ['<i>ami / ennemi</i>', 'antonymes', 'Sens contraires.'],
+        ['<i>maison / demeure</i>', 'synonymes', 'Sens proches.']
+      ], ['synonymes', 'antonymes'])],
+      c2: [choix('Trouver un synonyme', 'Choisis le mot qui a presque le même sens.', 'synonymes', [
+        ['<i>content</i>', 'heureux', 'Sens proche.', ['triste', 'contenu']],
+        ['<i>un bruit</i>', 'un son', 'Sens proche.', ['un silence', 'une brute']],
+        ['<i>casser</i>', 'briser', 'Sens proche.', ['réparer', 'caser']],
+        ['<i>méchant</i>', 'cruel', '<i>cruel</i> est plus fort.', ['gentil', 'mèche']],
+        ['<i>regarder</i>', 'observer', '<i>observer</i> = regarder avec attention.', ['garder', 'ignorer']],
+        ['<i>un trésor</i>', 'une fortune', 'Sens proche.', ['une misère', 'un très']]
+      ])],
+      c3: [ecrire('Former le contraire', 'Ajoute le préfixe donné.', 'synonymes', [
+        ['<i>juste</i> (in-) → ___', 'injuste', '<i>in-</i> + <i>juste</i>.'],
+        ['<i>patient</i> (im-) → ___', 'impatient', '<i>im-</i> devant <i>p, b, m</i>.'],
+        ['<i>régulier</i> (ir-) → ___', 'irrégulier', '<i>ir-</i> devant <i>r</i> : deux <i>r</i>.'],
+        ['<i>adroit</i> (mal-) → ___', 'maladroit', '<i>mal-</i> + <i>adroit</i>.'],
+        ['<i>habiller</i> (dés-) → ___', 'déshabiller', '<i>dés-</i> devant une voyelle ou un <i>h</i> muet.'],
+        ['<i>content</i> (mé-) → ___', 'mécontent', '<i>mé-</i> + <i>content</i>.']
+      ])],
+      d: [choix('Le bon mot au bon endroit', 'Les synonymes ne vont pas dans toutes les phrases.', 'synonymes', [
+        ['<i>un élève ___ en maths</i>', 'fort', 'On dit <i>fort en maths</i>.', ['robuste', 'costaud']],
+        ['<i>___ un verre d’eau</i>', 'renverser', 'On renverse un liquide.', ['chuter', 'tomber']],
+        ['<i>une viande ___</i> (contraire de <i>dure</i>)', 'tendre', 'Une viande <i>tendre</i>.', ['douce', 'facile']],
+        ['<i>une question ___</i> (contraire de <i>facile</i>)', 'difficile', 'Une question <i>difficile</i>.', ['lourde', 'raide']],
+        ['<i>un vent ___</i> (contraire de <i>léger</i>)', 'violent', 'Un vent <i>violent</i>.', ['lourd', 'épais']]
+      ])],
+      d2: [choix('Du plus faible au plus fort', 'Range les trois mots.', 'intensite', [
+        ['<i>gelé, frais, froid</i>', 'frais, froid, gelé', 'De moins en moins chaud.', ['froid, frais, gelé', 'gelé, froid, frais']],
+        ['<i>crier, parler, hurler</i>', 'parler, crier, hurler', 'De plus en plus fort.', ['crier, parler, hurler', 'hurler, parler, crier']],
+        ['<i>magnifique, joli, beau</i>', 'joli, beau, magnifique', '<i>magnifique</i> est le plus fort.', ['beau, magnifique, joli', 'magnifique, beau, joli']],
+        ['<i>peur, terreur, inquiétude</i>', 'inquiétude, peur, terreur', '<i>terreur</i> = très grande peur.', ['peur, inquiétude, terreur', 'terreur, inquiétude, peur']],
+        ['<i>aimer, adorer, apprécier</i>', 'apprécier, aimer, adorer', '<i>adorer</i> est le plus fort.', ['aimer, apprécier, adorer', 'adorer, apprécier, aimer']]
+      ])],
+      d3: [recrire('Éviter la répétition', 'Récris la phrase en remplaçant le mot en gras par le mot donné, sans rien oublier.', 'synonymes', [
+        ['<i>Le paon est un bel oiseau. Cet <b>oiseau</b> est fier.</i> (animal ; écris la seconde phrase)', 'Cet animal est fier.', '<i>animal</i> reprend <i>oiseau</i>.'],
+        ['<i>Une <b>jolie</b> maison.</i> (beau)', 'Une belle maison.', 'On accorde : <i>beau, belle</i>.'],
+        ['<i>Il <b>dit</b> qu’il viendra.</i> (affirmer)', 'Il affirme qu’il viendra.', 'Présent de <i>affirmer</i>.'],
+        ['<i>Ces <b>vieux</b> murs.</i> (ancien)', 'Ces anciens murs.|Ces murs anciens.', 'Masculin pluriel.'],
+        ['<i>Elle <b>a</b> une bague.</i> (porter)', 'Elle porte une bague.', 'Un verbe plus précis que <i>avoir</i>.']
+      ])]
+    }
+  });
+})();
+
+;
+/* Séries d’approfondissement des étapes ajoutées en 5ᵉ (24/12/2026). c, c2, c3 : consolider ; d, d2, d3 : aller plus loin. Voir completer.js. */
+(function () {
+  const F = window.COMPLETER, { choix, ecrire, recrire } = F;
+  F.series('n5', {
+    '5-P5': {
+      c: [ecrire('Passer par le féminin', 'Forme l’adverbe : adjectif au féminin + <i>-ment</i>.', 'adverbe-ment', [
+        ['<i>lent, lente → ___</i>', 'lentement', '<i>lente + ment</i>.'],
+        ['<i>doux, douce → ___</i>', 'doucement', '<i>douce + ment</i>.'],
+        ['<i>léger, légère → ___</i>', 'légèrement', '<i>légère + ment</i>.'],
+        ['<i>sec, sèche → ___</i>', 'sèchement', '<i>sèche + ment</i>.'],
+        ['<i>fier, fière → ___</i>', 'fièrement', '<i>fière + ment</i>.'],
+        ['<i>long, longue → ___</i>', 'longuement', '<i>longue + ment</i>.']
+      ])],
+      c2: [choix('Que précise l’adverbe ?', 'Quel mot l’adverbe en gras modifie-t-il ?', 'adverbe', [
+        ['<i>Simon marche <b>lentement</b>.</i>', 'marche', 'Il précise le verbe.', ['Simon', 'aucun mot']],
+        ['<i>Une cour <b>assez</b> grande.</i>', 'grande', 'Il précise l’adjectif.', ['cour', 'une']],
+        ['<i>Ils crient <b>très</b> fort.</i>', 'fort', 'Il précise l’adverbe <i>fort</i>.', ['crient', 'ils']],
+        ['<i>Il était <b>complètement</b> seul.</i>', 'seul', 'Seul à quel point ?', ['il', 'était']],
+        ['<i>La Blanchotte travaillait <b>beaucoup</b>.</i>', 'travaillait', 'Il précise le verbe.', ['la', 'Blanchotte']],
+        ['<i>Il répond <b>trop</b> vite.</i>', 'vite', 'Il précise l’adverbe <i>vite</i>.', ['il', 'répond']]
+      ])],
+      c3: [choix('Quel sens ?', 'Donne le sens de l’adverbe en gras.', 'adverbe', [
+        ['<i>Il viendra <b>demain</b>.</i>', 'temps', 'Quand ?'],
+        ['<i>Il attend <b>dehors</b>.</i>', 'lieu', 'Où ?'],
+        ['<i>Il sourit <b>gentiment</b>.</i>', 'manière', 'Comment ?'],
+        ['<i>Il a <b>autrefois</b> vécu ici.</i>', 'temps', 'Quand ?'],
+        ['<i>On cherche <b>partout</b>.</i>', 'lieu', 'Où ?'],
+        ['<i>Ils se battent <b>furieusement</b>.</i>', 'manière', 'Comment ?']
+      ], ['temps', 'lieu', 'manière'])],
+      d: [choix('Adverbe ou nom en -ment ?', 'Mets un déterminant devant. Si c’est possible, c’est un nom.', 'adverbe', [
+        ['<i>mouvement</i>', 'nom', '<i>un mouvement</i>.'],
+        ['<i>rarement</i>', 'adverbe', 'On ne dit pas <i>un rarement</i>.'],
+        ['<i>étonnement</i>', 'nom', '<i>son étonnement</i>.'],
+        ['<i>bruyamment</i>', 'adverbe', 'Il vient de l’adjectif <i>bruyant</i>.'],
+        ['<i>sentiment</i>', 'nom', '<i>un sentiment</i>.']
+      ], ['adverbe', 'nom'])],
+      d2: [recrire('Adjectif contre adverbe', 'Récris le groupe en gras avec un verbe et un adverbe.', 'adverbe-ment', [
+        ['<i>Il fait <b>une réponse brusque</b>.</i> (répondre)', 'Il répond brusquement.', 'Le nom devient verbe, l’adjectif devient adverbe.'],
+        ['<i>Il a <b>une marche rapide</b>.</i> (marcher)', 'Il marche rapidement.', '<i>rapide → rapidement</i>.'],
+        ['<i>Elle a <b>un sourire tendre</b>.</i> (sourire)', 'Elle sourit tendrement.', '<i>tendre → tendrement</i>.'],
+        ['<i>Il pousse <b>un cri fort</b>.</i> (crier)', 'Il crie fort.', '<i>fort</i> est l’adverbe ; <i>fortement</i> ne va pas avec <i>crier</i>.'],
+        ['<i>Ils ont <b>un travail sérieux</b>.</i> (travailler)', 'Ils travaillent sérieusement.', '<i>sérieuse + ment</i>.']
+      ])],
+      d3: [choix('L’adverbe donne un avis', 'Que pense celui qui parle ?', 'adverbe', [
+        ['<i><b>Malheureusement</b>, Simon n’a pas d’ami.</i>', 'Il trouve cela triste.', 'L’adverbe porte sur toute la phrase.', ['Il n’en est pas sûr.', 'Il s’en moque.']],
+        ['<i>Il est <b>peut-être</b> timide.</i>', 'Il n’en est pas sûr.', 'Doute.', ['Il en est certain.', 'Il trouve cela triste.']],
+        ['<i>Il a <b>évidemment</b> refusé.</i>', 'Cela ne le surprend pas.', '<i>évidemment</i> = c’était à prévoir.', ['Il est très surpris.', 'Il en doute.']],
+        ['<i>Il est <b>vraiment</b> courageux.</i>', 'Il insiste.', 'L’adverbe renforce.', ['Il hésite.', 'Il se moque.']],
+        ['<i>Il est <b>soi-disant</b> malade.</i>', 'Il n’y croit pas.', '<i>soi-disant</i> : c’est ce qu’on prétend.', ['Il est inquiet.', 'Il en est sûr.']]
+      ])]
+    },
+    '5-V4': {
+      c: [choix('Quel infinitif ?', 'Retrouve l’infinitif du verbe.', 'temps-simples', [
+        ['<i>il vint</i>', 'venir', 'Passé simple de <i>venir</i>.', ['vaincre', 'voir']],
+        ['<i>il verra</i>', 'voir', 'Futur de <i>voir</i>.', ['venir', 'verser']],
+        ['<i>il fut</i>', 'être', 'Passé simple d’<i>être</i>.', ['fuir', 'faire']],
+        ['<i>il eut</i>', 'avoir', 'Passé simple d’<i>avoir</i>.', ['être', 'aller']],
+        ['<i>il fera</i>', 'faire', 'Futur de <i>faire</i>.', ['fermer', 'être']],
+        ['<i>ils purent</i>', 'pouvoir', 'Passé simple de <i>pouvoir</i>.', ['prendre', 'punir']]
+      ])],
+      c2: [ecrire('Passé simple : avec il et ils', 'Conjugue au passé simple.', 'ps-forme', [
+        ['<i>Il ___ le train.</i> (regarder)', 'regarda', 'Verbe en <i>-er</i> : <i>-a</i>.'],
+        ['<i>Ils ___ le train.</i> (regarder)', 'regardèrent', '<i>-èrent</i>.'],
+        ['<i>Elle ___ son récit.</i> (finir)', 'finit', '<i>-it</i>.'],
+        ['<i>Ils ___ leurs valises.</i> (prendre)', 'prirent', '<i>-irent</i>.'],
+        ['<i>Il ___ peur.</i> (avoir)', 'eut', '<i>il eut</i>.'],
+        ['<i>Ils ___ surpris.</i> (être)', 'furent', '<i>ils furent</i>.']
+      ])],
+      c3: [choix('Quel temps ?', 'Regarde la terminaison et le radical.', 'temps-simples', [
+        ['<i>nous partions</i>', 'imparfait', '<i>-ions</i>.'],
+        ['<i>nous partirons</i>', 'futur', '<i>-ir-ons</i>.'],
+        ['<i>nous partîmes</i>', 'passé simple', '<i>-îmes</i>.'],
+        ['<i>nous partons</i>', 'présent', '<i>-ons</i>.'],
+        ['<i>ils montèrent</i>', 'passé simple', '<i>-èrent</i>.'],
+        ['<i>ils monteront</i>', 'futur', '<i>-er-ont</i>.']
+      ], ['présent', 'imparfait', 'passé simple', 'futur'])],
+      d: [choix('Une forme, deux temps', 'Le contexte décide.', 'temps-simples', [
+        ['<i>Hier, il <b>grandit</b> d’un coup dans mon estime.</i>', 'passé simple', '<i>Hier</i> + action unique.'],
+        ['<i>Chaque année, il <b>grandit</b> de six centimètres.</i>', 'présent', '<i>Chaque année</i> : on dirait <i>il pousse</i>, au présent.'],
+        ['<i>Soudain, il <b>dit</b> non et sortit.</i>', 'passé simple', 'Il suit la même conjugaison que <i>sortit</i>.'],
+        ['<i>Tais-toi, il <b>dit</b> la vérité.</i>', 'présent', 'En ce moment.'],
+        ['<i>À ces mots, je <b>réfléchis</b>, puis je répondis.</i>', 'passé simple', 'Comme <i>répondis</i>.']
+      ], ['présent', 'passé simple'])],
+      d2: [recrire('Réécrire un récit', 'Mets les verbes au temps demandé.', 'temps-simples', [
+        ['<i>Le train siffle et repart.</i> (passé simple)', 'Le train siffla et repartit.', '<i>siffla, repartit</i>.'],
+        ['<i>Les voyageurs descendent et courent.</i> (passé simple)', 'Les voyageurs descendirent et coururent.', '<i>courir : ils coururent</i>.'],
+        ['<i>Il voulait partir, mais il attendait.</i> (futur)', 'Il voudra partir, mais il attendra.', '<i>voudr-, attendr-</i>.'],
+        ['<i>Nous voyons la gare.</i> (imparfait)', 'Nous voyions la gare.', '<i>voy-ions</i> : <i>y</i> et <i>i</i>.'],
+        ['<i>Je fus surpris.</i> (présent)', 'Je suis surpris.', '<i>être</i> au présent.']
+      ])],
+      d3: [choix('Imparfait ou passé simple ?', 'Décor ou évènement ?', 'ps-imparfait', [
+        ['<i>La neige ___ depuis des heures.</i>', 'tombait', 'Durée, décor.', ['tomba', 'tombèrent']],
+        ['<i>Soudain, un coup de feu ___.</i>', 'éclata', '<i>Soudain</i> : évènement.', ['éclatait', 'éclatèrent']],
+        ['<i>Le conducteur ___ quand la cloche sonna.</i>', 'dormait', 'Action en cours.', ['dormit', 'dormira']],
+        ['<i>Il se leva, ___ son chapeau et sortit.</i>', 'prit', 'Suite d’actions.', ['prenait', 'prenaient']],
+        ['<i>Chaque jour, il ___ à la même heure.</i>', 'déjeunait', 'Habitude.', ['déjeuna', 'déjeunèrent']]
+      ])]
+    },
+    '5-P6': {
+      c: [choix('Le bon mot de négation', 'Complète avec le mot qui convient.', 'negation', [
+        ['<i>Avant, il fumait ; il ne fume ___.</i>', 'plus', '<i>avant… ne… plus</i>.', ['jamais', 'personne']],
+        ['<i>La rue est vide : je ne vois ___.</i>', 'personne', 'Aucun être humain.', ['plus', 'que']],
+        ['<i>La boite est vide : il n’y a ___.</i>', 'rien', 'Aucune chose.', ['personne', 'jamais']],
+        ['<i>Il est honnête : il ne ment ___.</i>', 'jamais', 'À aucun moment.', ['rien', 'personne']],
+        ['<i>Il n’a ___ ami.</i>', 'aucun', '<i>ne… aucun</i> + nom.', ['rien', 'personne']],
+        ['<i>Il n’est ___ grand ni petit.</i>', 'ni', '<i>ne… ni… ni</i>.', ['pas', 'aucun']]
+      ])],
+      c2: [recrire('Remettre <i>ne</i> à l’écrit', 'Un élève a écrit ces phrases comme on parle. Récris-les correctement.', 'negation', [
+        ['<i>Je sais pas.</i>', 'Je ne sais pas.', '<i>ne</i> devant le verbe.'],
+        ['<i>Il a rien dit.</i>', 'Il n’a rien dit.', '<i>n’</i> devant une voyelle.'],
+        ['<i>Tu écoutes jamais.</i>', 'Tu n’écoutes jamais.', '<i>n’… jamais</i>.'],
+        ['<i>On a plus de pain.</i>', 'On n’a plus de pain.', 'Après <i>on</i>, le <i>n’</i> ne s’entend pas.'],
+        ['<i>Personne est venu.</i>', 'Personne n’est venu.', '<i>personne ne</i>.']
+      ])],
+      c3: [choix('Exclamation', 'Quel mot exclamatif convient ?', 'types-phrase', [
+        ['<i>___ belle galère !</i>', 'Quelle', 'Féminin singulier devant un nom.', ['Quel', 'Comme']],
+        ['<i>___ il est rusé, ce Scapin !</i>', 'Comme', 'Devant une phrase.', ['Quel', 'Quelle']],
+        ['<i>___ cris il pousse !</i>', 'Quels', 'Masculin pluriel.', ['Quel', 'Comme']],
+        ['<i>___ de mensonges !</i>', 'Que', '<i>Que de</i> + nom : beaucoup.', ['Quels', 'Comme']],
+        ['<i>___ histoires tu racontes !</i>', 'Quelles', 'Féminin pluriel.', ['Quels', 'Quel']],
+        ['<i>___ malheur !</i>', 'Quel', 'Masculin singulier.', ['Quelle', 'Comme']]
+      ])],
+      d: [choix('Restriction ou négation ?', 'Remplace <i>ne… que</i> par <i>seulement</i>.', 'negation', [
+        ['<i>Il ne pense qu’à son argent.</i>', 'restriction', 'Il pense seulement à son argent.'],
+        ['<i>Il ne pense plus à son fils.</i>', 'négation', '<i>ne… plus</i>.'],
+        ['<i>Je n’ai que cinq-cents écus.</i>', 'restriction', 'J’ai seulement cinq-cents écus.'],
+        ['<i>Je ne crois pas que tu mentes.</i>', 'négation', '<i>ne… pas</i> ; <i>que</i> introduit la subordonnée.'],
+        ['<i>Tu ne fais que crier.</i>', 'restriction', 'Tu cries seulement, tu cries sans arrêt.']
+      ], ['négation', 'restriction'])],
+      d2: [recrire('Nier un élément', 'Récris la phrase à la forme négative avec le mot donné.', 'negation', [
+        ['<i>Tout le monde le plaint.</i> (personne)', 'Personne ne le plaint.', '<i>personne ne</i>.'],
+        ['<i>Il aime le vin et la bière.</i> (ni… ni)', 'Il n’aime ni le vin ni la bière.', '<i>ne… ni… ni</i>.'],
+        ['<i>Tout l’intéresse.</i> (rien)', 'Rien ne l’intéresse.', '<i>rien ne</i>.'],
+        ['<i>Il a un remords.</i> (aucun)', 'Il n’a aucun remords.', '<i>ne… aucun</i>.'],
+        ['<i>Il rend de l’argent.</i> (ne… que ; <i>une pièce</i>)', 'Il ne rend qu’une pièce.', '<i>que</i> s’élide.']
+      ])],
+      d3: [choix('Quel sentiment ?', 'Que montre la phrase exclamative ?', 'types-phrase', [
+        ['<i>Ah ! le pauvre garçon !</i>', 'la pitié', 'On le plaint.', ['la colère', 'la joie']],
+        ['<i>Quel menteur !</i>', 'le reproche', 'On l’accuse.', ['l’admiration', 'la peur']],
+        ['<i>Que c’est beau !</i>', 'l’admiration', 'On trouve cela beau.', ['le regret', 'la colère']],
+        ['<i>Cinq-cents écus ! Tu te moques !</i>', 'l’indignation', 'La somme parait énorme.', ['la joie', 'la pitié']],
+        ['<i>Si seulement je l’avais su !</i>', 'le regret', '<i>Si seulement</i> + plus-que-parfait.', ['l’admiration', 'le dégout']]
+      ])]
+    },
+    '5-L4': {
+      c: [choix('Trouver l’intrus', 'Quel mot n’est pas un synonyme des autres ?', 'synonymes', [
+        ['<i>calme, tranquille, agité, paisible</i>', 'agité', 'C’est un antonyme.', ['tranquille', 'paisible']],
+        ['<i>courageux, brave, vaillant, lâche</i>', 'lâche', 'C’est un antonyme.', ['brave', 'vaillant']],
+        ['<i>marcher, avancer, cheminer, marchander</i>', 'marchander', '<i>marchander</i> = discuter un prix.', ['avancer', 'cheminer']],
+        ['<i>exact, précis, ponctuel, vague</i>', 'vague', 'C’est le contraire de <i>précis</i>.', ['ponctuel', 'précis']],
+        ['<i>riche, fortuné, aisé, avare</i>', 'avare', 'Un avare n’est pas forcément riche.', ['fortuné', 'aisé']],
+        ['<i>parler, bavarder, se taire, discuter</i>', 'se taire', 'C’est un antonyme.', ['bavarder', 'discuter']]
+      ])],
+      c2: [choix('Positif, neutre ou négatif ?', 'Quel avis le mot donne-t-il ?', 'synonymes', [
+        ['<i>un chef-d’œuvre</i>', 'positif', 'Il admire.'],
+        ['<i>un bouquin sans intérêt</i>', 'négatif', '<i>sans intérêt</i> critique.'],
+        ['<i>une voiture</i>', 'neutre', 'Aucun avis.'],
+        ['<i>une ruine</i> (pour une maison habitée)', 'négatif', 'Il critique.'],
+        ['<i>un délice</i>', 'positif', 'Il apprécie.'],
+        ['<i>un repas</i>', 'neutre', 'Aucun avis.']
+      ], ['positif', 'neutre', 'négatif'])],
+      c3: [ecrire('Un seul antonyme', 'Écris le contraire avec le préfixe donné.', 'synonymes', [
+        ['<i>exact</i> (in-) → ___', 'inexact', '<i>in- + exact</i>.'],
+        ['<i>mobile</i> (im-) → ___', 'immobile', 'Deux <i>m</i>.'],
+        ['<i>réel</i> (ir-) → ___', 'irréel', 'Deux <i>r</i>.'],
+        ['<i>lisible</i> (il-) → ___', 'illisible', 'Deux <i>l</i>.'],
+        ['<i>obéir</i> (dés-) → ___', 'désobéir', '<i>dés-</i> devant une voyelle.'],
+        ['<i>connu</i> (in-) → ___', 'inconnu', '<i>in- + connu</i>.']
+      ])],
+      d: [choix('Le verbe précis', 'Remplace <i>faire, avoir, dire, mettre</i> par un verbe précis.', 'vocabulaire', [
+        ['<i><b>faire</b> une erreur</i>', 'commettre', 'On commet une erreur.', ['fabriquer', 'exercer']],
+        ['<i><b>faire</b> un métier</i>', 'exercer', 'On exerce un métier.', ['commettre', 'construire']],
+        ['<i><b>avoir</b> une maladie grave</i>', 'souffrir de', 'On souffre d’une maladie.', ['jouir de', 'détenir']],
+        ['<i><b>mettre</b> un manteau</i>', 'enfiler', 'On enfile un vêtement.', ['poser', 'plier']],
+        ['<i><b>dire</b> un secret</i>', 'révéler', 'On révèle un secret.', ['réciter', 'affirmer']]
+      ])],
+      d2: [choix('Synonyme selon le contexte', 'Le même mot, plusieurs sens.', 'synonymes', [
+        ['<i>une affaire <b>grave</b></i>', 'sérieuse', 'Qui a des conséquences.', ['basse', 'légère']],
+        ['<i>une voix <b>grave</b></i>', 'basse', 'Contraire de <i>aigüe</i>.', ['sérieuse', 'triste']],
+        ['<i>un esprit <b>vif</b></i>', 'rapide', 'Qui comprend vite.', ['coloré', 'vivant']],
+        ['<i>un rouge <b>vif</b></i>', 'éclatant', 'Très coloré.', ['rapide', 'pâle']],
+        ['<i>un homme <b>droit</b></i> (caractère)', 'honnête', 'Sens figuré.', ['vertical', 'debout']]
+      ])],
+      d3: [recrire('Adoucir ou renforcer', 'Récris la phrase avec le mot demandé.', 'intensite', [
+        ['<i>Il est maigre.</i> (moins critique : mince)', 'Il est mince.', '<i>mince</i> est moins négatif.'],
+        ['<i>Elle est fatiguée.</i> (plus fort : épuisé)', 'Elle est épuisée.', 'On accorde au féminin.'],
+        ['<i>Ce plat est mauvais.</i> (plus fort : infect)', 'Ce plat est infect.', '<i>infect</i> = très mauvais.'],
+        ['<i>Ils ont peur.</i> (plus fort : être terrifié)', 'Ils sont terrifiés.', '<i>être</i> + adjectif accordé.'],
+        ['<i>Il aime les voyages.</i> (plus fort : adorer)', 'Il adore les voyages.', '<i>adorer</i> est plus fort.']
+      ])]
+    }
+  });
+})();
+
+;
+/* Séries d’approfondissement des étapes ajoutées en 4ᵉ (24/12/2026). c, c2, c3 : consolider ; d, d2, d3 : aller plus loin. Voir completer.js. */
+(function () {
+  const F = window.COMPLETER, { choix, ecrire, recrire } = F;
+  F.series('n4', {
+    '4-P6': {
+      c: [ecrire('-amment ou -emment', 'Regarde la fin de l’adjectif, puis écris l’adverbe.', 'adverbe-ment', [
+        ['<i>élégant → ___</i>', 'élégamment', '<i>-ant → -amment</i>.'],
+        ['<i>patient → ___</i>', 'patiemment', '<i>-ent → -emment</i>.'],
+        ['<i>savant → ___</i>', 'savamment', '<i>-ant → -amment</i>.'],
+        ['<i>fréquent → ___</i>', 'fréquemment', '<i>-ent → -emment</i>.'],
+        ['<i>vaillant → ___</i>', 'vaillamment', '<i>-ant → -amment</i>.'],
+        ['<i>décent → ___</i>', 'décemment', '<i>-ent → -emment</i>.']
+      ])],
+      c2: [choix('Quel mot est modifié ?', 'Trouve le mot que précise l’adverbe en gras.', 'adverbe', [
+        ['<i>Je suis <b>décidément</b> malade.</i>', 'toute la phrase', '<i>décidément</i> commente : c’est bien vrai, je suis malade.', ['je', 'suis']],
+        ['<i>Une nuit <b>terriblement</b> longue.</i>', 'longue', 'Il précise l’adjectif.', ['nuit', 'une']],
+        ['<i>Il marche <b>assez</b> vite.</i>', 'vite', 'Il précise l’adverbe.', ['marche', 'il']],
+        ['<i>Il ferma <b>soigneusement</b> la porte.</i>', 'ferma', 'Il précise le verbe.', ['porte', 'la']],
+        ['<i>Elle est <b>si</b> pâle !</i>', 'pâle', 'Il précise l’adjectif.', ['elle', 'est']],
+        ['<i>Il a <b>mal</b> dormi.</i>', 'dormi', 'Il précise le verbe <i>a dormi</i>.', ['il', 'aucun mot']]
+      ])],
+      c3: [choix('Régler la force', 'Quelle phrase est la plus forte ?', 'adverbe', [
+        ['<i>la peur du narrateur</i>', 'Il est extrêmement inquiet.', '<i>extrêmement</i> est au sommet.', ['Il est assez inquiet.', 'Il est un peu inquiet.']],
+        ['<i>le silence de la nuit</i>', 'Tout est absolument silencieux.', '<i>absolument</i> = totalement.', ['Tout est plutôt silencieux.', 'Tout est presque silencieux.']],
+        ['<i>la fatigue</i>', 'Je suis complètement épuisé.', '<i>complètement</i> + <i>épuisé</i>.', ['Je suis légèrement fatigué.', 'Je suis assez fatigué.']],
+        ['<i>le bruit</i>', 'Il crie trop fort.', '<i>trop</i> dépasse la limite.', ['Il crie assez fort.', 'Il crie peu fort.']],
+        ['<i>l’amour du voyage</i>', 'Il aime énormément voyager.', '<i>énormément</i> est le plus fort.', ['Il aime bien voyager.', 'Il aime un peu voyager.']]
+      ])],
+      d: [choix('Un accent, une exception', 'Quel adverbe est bien écrit ?', 'adverbe-ment', [
+        ['<i>précis</i>', 'précisément', 'Un <i>é</i> : <i>précisément, profondément, énormément</i>.', ['précisement', 'précismant']],
+        ['<i>gentil</i>', 'gentiment', 'Forme particulière.', ['gentillement', 'gentilment']],
+        ['<i>bref</i>', 'brièvement', 'Forme particulière.', ['brefement', 'brèvement']],
+        ['<i>aveugle</i>', 'aveuglément', 'L’adverbe prend un <i>é</i>. <i>aveuglement</i> est un nom.', ['aveuglement', 'aveuglamment']],
+        ['<i>lent</i>', 'lentement', 'Exception à <i>-ent → -emment</i>.', ['lemment', 'lentemment']]
+      ])],
+      d2: [recrire('<i>si… que, trop… pour</i>', 'Relie les deux phrases avec l’adverbe d’intensité donné.', 'adverbe', [
+        ['<i>Il a peur. Il tremble.</i> (si… que ; garde <i>Il a… peur</i>)', 'Il a si peur qu’il tremble.', '<i>si… que</i> + indicatif.'],
+        ['<i>Il est fatigué. Il ne peut pas marcher.</i> (trop… pour)', 'Il est trop fatigué pour marcher.', '<i>trop… pour</i> + infinitif, sans négation.'],
+        ['<i>La nuit est noire. On ne voit rien.</i> (tellement… que)', 'La nuit est tellement noire qu’on ne voit rien.', '<i>tellement… que</i>.'],
+        ['<i>Il est fort. Il peut porter ce sac.</i> (assez… pour)', 'Il est assez fort pour porter ce sac.', '<i>assez… pour</i> + infinitif.']
+      ])],
+      d3: [choix('L’effet de l’adverbe', 'Que cherche l’auteur ?', 'adverbe', [
+        ['<i>[…] vide, haute, <b>redoutablement</b> vide.</i> (Maupassant)', 'faire monter l’angoisse', 'Le vide devient une menace.', ['rassurer le lecteur', 'décrire une couleur']],
+        ['<i>[…] <b>stupidement</b>, par la profonde solitude.</i> (Maupassant)', 'montrer que le narrateur se juge', 'Il sait que sa peur est sans raison.', ['montrer que la forêt est bête', 'faire rire']],
+        ['<i>un toit vert, épais, <b>presque</b> noir</i> (Maupassant)', 'assombrir le décor avec nuance', '<i>presque</i> : pas tout à fait noir, mais inquiétant.', ['dire que le toit est noir', 'dire que le toit est clair']],
+        ['<i>Un <b>tout</b> petit bruit.</i>', 'insister sur la faiblesse du bruit', '<i>tout</i> = vraiment.', ['dire qu’il y a plusieurs bruits', 'dire que le bruit est fort']],
+        ['<i>Il est <b>plutôt</b> étrange, ton ami.</i>', 'atténuer une critique', '<i>plutôt</i> adoucit.', ['renforcer au maximum', 'exprimer le temps']]
+      ])]
+    },
+    '4-P7': {
+      c: [choix('Le type de la phrase', 'Donne le type, sans te laisser tromper par le sens.', 'types-phrase', [
+        ['<i>Tu fermeras la porte.</i>', 'déclaratif', 'Elle ordonne, mais sa construction est déclarative.'],
+        ['<i>Ferme la porte.</i>', 'impératif', 'Verbe sans sujet.'],
+        ['<i>Peux-tu fermer la porte ?</i>', 'interrogatif', 'Sujet inversé et <i>?</i>.'],
+        ['<i>Monsieur est Persan ?</i>', 'interrogatif', 'L’intonation et le <i>?</i> suffisent.'],
+        ['<i>Quelle chose extraordinaire !</i>', 'déclaratif', 'L’exclamation est une forme, pas un type.'],
+        ['<i>Entrons.</i>', 'impératif', '<i>nous</i> à l’impératif.']
+      ], ['déclaratif', 'interrogatif', 'impératif'])],
+      c2: [choix('Question totale ou partielle ?', 'Peut-on répondre par <i>oui</i> ou <i>non</i> ?', 'types-phrase', [
+        ['<i>Êtes-vous Persan ?</i>', 'totale', 'Oui ou non.'],
+        ['<i>D’où venez-vous ?</i>', 'partielle', 'Elle porte sur le lieu.'],
+        ['<i>Est-ce qu’il parle français ?</i>', 'totale', 'Oui ou non.'],
+        ['<i>Qui regardez-vous ?</i>', 'partielle', 'Elle porte sur le COD.'],
+        ['<i>Pourquoi rient-ils ?</i>', 'partielle', 'Elle porte sur la cause.'],
+        ['<i>N’a-t-il pas l’air étrange ?</i>', 'totale', 'Oui, non ou si.']
+      ], ['totale', 'partielle'])],
+      c3: [recrire('Ordonner avec <i>il faut</i>', 'Transforme l’ordre avec <i>Il faut</i> + infinitif.', 'impersonnel', [
+        ['<i>Écoutez.</i>', 'Il faut écouter.', 'Forme impersonnelle.'],
+        ['<i>Ne ris pas.</i>', 'Il ne faut pas rire.', 'La négation entoure <i>faut</i>.'],
+        ['<i>Prenez le train.</i>', 'Il faut prendre le train.', '<i>prendre</i> à l’infinitif.'],
+        ['<i>Ne touchez rien.</i>', 'Il ne faut rien toucher.', '<i>rien</i> se place avant l’infinitif.'],
+        ['<i>Soyez patients.</i>', 'Il faut être patients.|Il faut être patient.', '<i>être</i> à l’infinitif.']
+      ])],
+      d: [recrire('Déplier la question rhétorique', 'Écris ce que la question affirme vraiment, avec les mots donnés.', 'types-phrase', [
+        ['<i>Qui ne connait pas Molière ?</i> (Tout le monde)', 'Tout le monde connait Molière.', 'Question négative : elle affirme.'],
+        ['<i>Qui voudrait mourir de faim ?</i> (Personne)', 'Personne ne voudrait mourir de faim.', 'Question affirmative : elle nie.'],
+        ['<i>À quoi sert de crier ?</i> (Cela)', 'Cela ne sert à rien de crier.|Cela ne sert à rien.', '<i>à quoi → à rien</i>.'],
+        ['<i>Ne suis-je pas ton ami ?</i> (Je)', 'Je suis ton ami.', 'Question négative : elle affirme.']
+      ])],
+      d2: [choix('Personnel ou impersonnel ?', 'Peut-on remplacer <i>il</i> par un nom ?', 'impersonnel', [
+        ['<i>Il semble que tout le monde le regarde.</i>', 'impersonnel', '<i>il</i> ne désigne personne.'],
+        ['<i>Il semble fatigué.</i>', 'personnel', '<i>Rica semble fatigué.</i>'],
+        ['<i>Il est tombé trois tuiles.</i>', 'impersonnel', '<i>Trois tuiles sont tombées.</i>'],
+        ['<i>Il est tombé dans l’escalier.</i>', 'personnel', '<i>Paul est tombé.</i>'],
+        ['<i>Il est interdit de fumer.</i>', 'impersonnel', '<i>Fumer est interdit.</i>']
+      ], ['personnel', 'impersonnel'])],
+      d3: [choix('Sur quoi porte la négation ?', 'Choisis la bonne explication.', 'negation', [
+        ['<i>Il ne m’a rien donné.</i>', 'sur la chose donnée', '<i>rien</i> : aucune chose.', ['sur la personne', 'sur le moment']],
+        ['<i>Nul ne le savait.</i>', 'sur la personne', '<i>nul ne</i> = <i>personne ne</i>, langue soutenue.', ['sur la chose', 'sur le lieu']],
+        ['<i>Je ne le trouve nulle part.</i>', 'sur le lieu', '<i>nulle part</i> : en aucun lieu.', ['sur le moment', 'sur la personne']],
+        ['<i>Il ne reviendra plus.</i>', 'sur le moment', '<i>plus</i> : à partir de maintenant.', ['sur le lieu', 'sur la chose']],
+        ['<i>Je ne saurais le dire.</i>', 'sur toute la phrase', 'Avec <i>savoir</i>, <i>pas</i> peut manquer en langue soutenue.', ['sur rien : la phrase est affirmative', 'sur la personne']]
+      ])]
+    },
+    '4-V4': {
+      c: [choix('Retrouver l’infinitif', 'De quel verbe vient cette forme ?', 'temps-simples', [
+        ['<i>je sus</i>', 'savoir', 'Passé simple de <i>savoir</i>.', ['suivre', 'être']],
+        ['<i>il ira</i>', 'aller', 'Futur d’<i>aller</i>.', ['irriter', 'avoir']],
+        ['<i>ils vinrent</i>', 'venir', 'Passé simple de <i>venir</i>.', ['voir', 'vivre']],
+        ['<i>nous verrons</i>', 'voir', 'Futur de <i>voir</i>.', ['venir', 'verser']],
+        ['<i>il prit</i>', 'prendre', 'Passé simple de <i>prendre</i>.', ['prier', 'priver']],
+        ['<i>je fis</i>', 'faire', 'Passé simple de <i>faire</i>.', ['fuir', 'finir']]
+      ])],
+      c2: [ecrire('Au présent', 'Conjugue au présent.', 'present-forme', [
+        ['<i>Vous ___ la vérité.</i> (dire)', 'dites', '<i>vous dites</i>.'],
+        ['<i>Ils ___ le journal.</i> (prendre)', 'prennent', 'Deux <i>n</i>.'],
+        ['<i>Je ne ___ pas bouger.</i> (pouvoir)', 'peux', '<i>je peux</i>.'],
+        ['<i>Elles ___ demain.</i> (venir)', 'viennent', 'Deux <i>n</i>.'],
+        ['<i>Nous ___ une ombre.</i> (voir)', 'voyons', '<i>nous voyons</i>.'],
+        ['<i>Il ___ partir.</i> (vouloir)', 'veut', '<i>il veut</i>.']
+      ])],
+      c3: [ecrire('Au futur', 'Conjugue au futur.', 'temps-simples', [
+        ['<i>Tu ___ le voir.</i> (aller)', 'iras', 'Radical <i>ir-</i>.'],
+        ['<i>Nous ___ la réponse.</i> (savoir)', 'saurons', 'Radical <i>saur-</i>.'],
+        ['<i>Ils ___ partir.</i> (vouloir)', 'voudront', 'Radical <i>voudr-</i>.'],
+        ['<i>Tu ___ le docteur.</i> (voir)', 'verras', 'Radical <i>verr-</i>.'],
+        ['<i>Vous ___ avec moi.</i> (venir)', 'viendrez', 'Radical <i>viendr-</i>.'],
+        ['<i>On ___ une promenade.</i> (faire)', 'fera', 'Radical <i>fer-</i>.']
+      ])],
+      d: [ecrire('D’autres verbes difficiles', 'Conjugue au passé simple.', 'ps-forme', [
+        ['<i>Il ___ une longue lettre.</i> (écrire)', 'écrivit', '<i>il écrivit</i>.'],
+        ['<i>Je ___ longtemps.</i> (vivre)', 'vécus', '<i>je vécus</i>.'],
+        ['<i>Elle ___ son verre d’eau.</i> (boire)', 'but', '<i>elle but</i>.'],
+        ['<i>Ils ___ la fenêtre.</i> (ouvrir)', 'ouvrirent', '<i>ils ouvrirent</i>.'],
+        ['<i>Il ___ devenir fou.</i> (croire)', 'crut', '<i>il crut</i>.']
+      ])],
+      d2: [recrire('Du présent au passé', 'Récris au temps demandé.', 'temps-simples', [
+        ['<i>Je sens qu’on vient et je veux crier.</i> (imparfait)', 'Je sentais qu’on venait et je voulais crier.', 'Trois verbes à changer.'],
+        ['<i>Il fait nuit ; je prends ma lampe.</i> (imparfait puis passé simple)', 'Il faisait nuit ; je pris ma lampe.', 'Décor, puis action.'],
+        ['<i>Ils voient une ombre et s’enfuient.</i> (passé simple)', 'Ils virent une ombre et s’enfuirent.', '<i>s’enfuir : ils s’enfuirent</i>.'],
+        ['<i>Tu sais tout et tu ne dis rien.</i> (futur)', 'Tu sauras tout et tu ne diras rien.', '<i>saur-, dir-</i>.']
+      ])],
+      d3: [choix('Les formes jumelles', 'Une seule lettre ou un accent change le sens.', 'temps-simples', [
+        ['<i>Hier, il ___ sa clef dans la serrure.</i>', 'mit', 'Passé simple de <i>mettre</i>.', ['mis', 'met']],
+        ['<i>Autrefois, nous ___ la mer chaque été.</i>', 'voyions', 'Imparfait : <i>y</i> + <i>i</i>.', ['voyons', 'verrions']],
+        ['<i>Demain, il ___ dans les bois.</i>', 'courra', 'Futur : deux <i>r</i>.', ['courait', 'coura']],
+        ['<i>Il ___ de peur quand il vit l’ombre.</i>', 'pâlit', 'Passé simple de <i>pâlir</i>.', ['pâlie', 'palît']],
+        ['<i>Autrefois, chaque soir, vous ___ du lait.</i>', 'buviez', 'Imparfait de <i>boire</i>.', ['bûtes', 'boirez']]
+      ])]
+    }
+  });
+})();
+
+;
+/* Séries d’approfondissement des étapes ajoutées en 3ᵉ (24/12/2026). c, c2, c3 : consolider ; d, d2, d3 : aller plus loin. Voir completer.js. */
+(function () {
+  const F = window.COMPLETER, { choix, ecrire, recrire } = F;
+  F.series('n3', {
+    '3-P6': {
+      c: [choix('Trois rôles', 'Que fait l’adverbe en gras ?', 'adverbe', [
+        ['<i><b>Ensuite</b>, il examina la rose.</i>', 'il organise', 'Ordre des actions.'],
+        ['<i>Il parle <b>calmement</b>.</i>', 'il précise un mot', 'Il précise <i>parle</i>.'],
+        ['<i><b>Heureusement</b>, tout va bien.</i>', 'il donne un avis', 'Celui qui parle est content.'],
+        ['<i>Il est <b>probablement</b> parti.</i>', 'il donne un avis', 'Degré de certitude.'],
+        ['<i>Une tige <b>à peine</b> brisée.</i>', 'il précise un mot', 'Il précise <i>brisée</i>.'],
+        ['<i>Il a peur ; <b>cependant</b>, il reste.</i>', 'il organise', 'Il oppose deux idées.']
+      ], ['il précise un mot', 'il donne un avis', 'il organise'])],
+      c2: [choix('Degré de certitude', 'Quel adverbe correspond ?', 'adverbe', [
+        ['<i>C’est tout à fait sûr.</i>', 'assurément', 'Certitude.', ['peut-être', 'probablement']],
+        ['<i>C’est possible, rien de plus.</i>', 'peut-être', 'Doute.', ['forcément', 'évidemment']],
+        ['<i>C’est très possible.</i>', 'probablement', 'Forte chance.', ['aucunement', 'certainement pas']],
+        ['<i>C’est faux de toute façon.</i>', 'absolument pas', 'Négation totale renforcée.', ['sans doute', 'peut-être pas']],
+        ['<i>Il ne pouvait en être autrement.</i>', 'forcément', 'Nécessité.', ['éventuellement', 'peut-être']]
+      ])],
+      c3: [ecrire('Tout adverbe', 'Écris <i>tout, toute</i> ou <i>toutes</i>.', 'adverbe-tout', [
+        ['<i>La fleur est ___ petite.</i>', 'toute', 'Féminin + consonne.'],
+        ['<i>Il est ___ content.</i>', 'tout', 'Masculin singulier.'],
+        ['<i>Ils sont ___ pâles.</i> (complètement pâles)', 'tout', 'Masculin pluriel : l’adverbe est invariable.'],
+        ['<i>Les tiges sont ___ cassées.</i> (complètement)', 'toutes', 'Féminin pluriel + consonne.'],
+        ['<i>Elle est ___ étonnée.</i>', 'tout', 'Féminin + voyelle : invariable.'],
+        ['<i>Elle était ___ honteuse.</i>', 'toute', '<i>h</i> aspiré : on accorde.']
+      ])],
+      d: [choix('Quelle classe pour <i>tout</i> ?', 'Remplace par <i>complètement</i>, par <i>chaque</i>, ou par <i>toutes les choses</i>.', 'adverbe-tout', [
+        ['<i>Il a <b>tout</b> vu.</i>', 'pronom', '= <i>toutes les choses</i>.'],
+        ['<i><b>Tout</b> homme est mortel.</i>', 'déterminant', '= <i>chaque homme</i>.'],
+        ['<i>Elle parle <b>tout</b> doucement.</i>', 'adverbe', '= <i>très doucement</i>.'],
+        ['<i><b>Toute</b> la nuit, il a veillé.</i>', 'déterminant', 'Il accompagne <i>la nuit</i>.'],
+        ['<i>Elle est <b>toute</b> triste.</i>', 'adverbe', '= <i>complètement triste</i>.']
+      ], ['déterminant', 'pronom', 'adverbe'])],
+      d2: [recrire('Mettre l’avis en tête', 'Remplace la proposition en gras par un adverbe en tête de phrase, suivi d’une virgule.', 'adverbe', [
+        ['<i><b>Je regrette que</b> la rose soit morte.</i> (malheureusement)', 'Malheureusement, la rose est morte.', 'Le subjonctif disparait.'],
+        ['<i><b>Il est évident qu’</b>il ment.</i> (évidemment)', 'Évidemment, il ment.', 'L’adverbe dit la certitude.'],
+        ['<i><b>C’est une chance que</b> tu sois là.</i> (heureusement)', 'Heureusement, tu es là.', 'Retour à l’indicatif.'],
+        ['<i><b>On ne s’attendait pas à ce qu’</b>il réponde.</i> (curieusement ; présent)', 'Curieusement, il répond.', 'L’adverbe dit l’étonnement.']
+      ])],
+      d3: [choix('Expliquer au brevet', 'Choisis l’explication la plus précise.', 'adverbe', [
+        ['<i>je vis, je vis <b>distinctement</b></i> (Maupassant)', 'Le narrateur insiste sur la netteté de ce qu’il a vu, pour qu’on le croie.', 'L’adverbe est renforcé par la répétition de <i>je vis</i>.', ['Le narrateur doute de ses yeux.', 'Le narrateur dit où se trouve la rose.']],
+        ['<i>je la retrouvai <b>immédiatement</b></i> (Maupassant)', 'La preuve arrive sans délai : l’hallucination devient impossible.', 'L’adverbe de temps sert l’argument.', ['Le narrateur cherche longtemps.', 'Le narrateur se moque de la rose.']],
+        ['<i><b>Certes</b>, il est riche, mais il est seul.</i>', 'L’auteur accorde un point avant de le dépasser.', '<i>certes… mais</i> : concession.', ['L’auteur donne une cause.', 'L’auteur exprime un doute.']],
+        ['<i>Il a <b>même</b> refusé de manger.</i>', 'Ce fait est présenté comme le plus surprenant.', '<i>même</i> marque un degré de plus.', ['Ce fait est présenté comme banal.', 'Ce fait vient en premier.']]
+      ])]
+    },
+    '3-P7': {
+      c: [choix('Cause ou conséquence ?', 'Que vient après le connecteur ?', 'connecteurs', [
+        ['<i>Il reste, <b>car</b> il a peur.</i>', 'cause', '<i>Il a peur</i> explique.'],
+        ['<i>Il a peur, <b>donc</b> il reste.</i>', 'conséquence', '<i>Il reste</i> est le résultat.'],
+        ['<i>Il pleut ; <b>c’est pourquoi</b> je rentre.</i>', 'conséquence', 'Je rentre : résultat.'],
+        ['<i>Je rentre <b>parce qu’</b>il pleut.</i>', 'cause', 'La pluie explique.'],
+        ['<i>Il a couru <b>si bien qu’</b>il est essoufflé.</i>', 'conséquence', 'L’essoufflement est le résultat.'],
+        ['<i><b>Puisque</b> tu insistes, je viens.</i>', 'cause', 'Ton insistance explique.']
+      ], ['cause', 'conséquence'])],
+      c2: [choix('Opposer ou ajouter ?', 'Choisis le connecteur.', 'connecteurs', [
+        ['<i>Il est savant ; ___, il est généreux.</i>', 'de plus', 'Deux qualités : on ajoute.', ['en revanche', 'car']],
+        ['<i>Il est savant ; ___, il est cruel.</i>', 'en revanche', 'On oppose.', ['de plus', 'donc']],
+        ['<i>___ ses efforts, il a perdu.</i>', 'Malgré', '+ groupe nominal.', ['Bien que', 'Grâce à']],
+        ['<i>___ ses efforts, il a gagné.</i>', 'Grâce à', 'Cause positive.', ['Malgré', 'Afin de']],
+        ['<i>___ il soit jeune, il est sage.</i>', 'Bien qu’', '+ subjonctif.', ['Parce qu’', 'Dès qu’']]
+      ])],
+      c3: [choix('Dans quel ordre ?', 'Choisis le connecteur de temps ou d’ordre.', 'connecteurs', [
+        ['<i>___, je présenterai le texte ; ensuite, je l’expliquerai.</i>', 'D’abord', 'Première étape.', ['Enfin', 'Puis']],
+        ['<i>D’une part, le livre est court ; ___, il est drôle.</i>', 'd’autre part', '<i>d’une part… d’autre part</i>.', ['en effet', 'pourtant']],
+        ['<i>Il frappa, attendit, ___ entra.</i>', 'puis', 'Étape suivante.', ['car', 'donc']],
+        ['<i>___, pour conclure, la lecture libère.</i>', 'Enfin', 'Dernière étape.', ['D’abord', 'Ensuite']],
+        ['<i>Il mangea ___ dormir.</i>', 'avant de', '+ infinitif.', ['avant que', 'après']]
+      ])],
+      d: [choix('But ou conséquence ?', 'Le résultat est-il voulu ou constaté ?', 'connecteurs', [
+        ['<i>Il se cache <b>pour qu’</b>on ne le voie pas.</i>', 'but', 'Voulu ; subjonctif <i>voie</i>.'],
+        ['<i>Il se cache <b>si bien qu’</b>on ne le voit pas.</i>', 'conséquence', 'Constaté ; indicatif <i>voit</i>.'],
+        ['<i>Il parle bas <b>afin de</b> ne réveiller personne.</i>', 'but', 'Voulu.'],
+        ['<i>Il parle <b>trop</b> bas <b>pour</b> être entendu.</i>', 'conséquence', 'Résultat constaté : on ne l’entend pas.'],
+        ['<i>Il écrit <b>de sorte qu’</b>on puisse le lire.</i>', 'but', 'Subjonctif <i>puisse</i> : voulu.']
+      ], ['but', 'conséquence'])],
+      d2: [recrire('Varier la concession', 'Récris la phrase avec le connecteur donné.', 'connecteurs', [
+        ['<i>Il est pauvre, mais il est heureux.</i> (bien que ; commence par <i>Bien</i>)', 'Bien qu’il soit pauvre, il est heureux.', '<i>bien que</i> + subjonctif.'],
+        ['<i>Il pleut, mais ils jouent.</i> (malgré la pluie ; commence par <i>Malgré</i>)', 'Malgré la pluie, ils jouent.', '<i>malgré</i> + groupe nominal.'],
+        ['<i>Bien qu’il ait froid, il sourit.</i> (pourtant ; deux phrases)', 'Il a froid. Pourtant, il sourit.|Il a froid. Pourtant il sourit.|Il a froid. Il sourit pourtant.', 'Retour à l’indicatif.'],
+        ['<i>Il a beau crier, personne ne vient.</i> (mais ; <i>Il crie</i>)', 'Il crie, mais personne ne vient.', '<i>avoir beau</i> marque la concession.']
+      ])],
+      d3: [choix('Faux raisonnement', 'Pourquoi le lien ne tient-il pas ?', 'connecteurs', [
+        ['<i>Les nez portent des lunettes, <b>donc</b> ils ont été faits pour cela.</i>', 'La conséquence est prise pour le but.', 'C’est l’erreur de Pangloss.', ['Il manque un exemple.', 'Les deux idées s’opposent.']],
+        ['<i>Mon voisin est roux et méchant, <b>donc</b> tous les roux sont méchants.</i>', 'Un seul cas ne prouve pas une règle.', 'Généralisation abusive.', ['Le connecteur devrait être <i>afin de</i>.', 'La cause vient après la conséquence.']],
+        ['<i>Le coq chante, <b>puis</b> le soleil se lève. <b>Donc</b> le coq fait lever le soleil.</i>', 'Une suite dans le temps n’est pas une cause.', 'Venir avant ne veut pas dire causer.', ['Le coq ne chante jamais.', 'Il manque une opposition.']],
+        ['<i>Il a raison, <b>car</b> il a raison.</i>', 'La cause répète l’idée au lieu de l’expliquer.', 'Raisonnement qui tourne en rond.', ['La cause est trop longue.', 'La cause contredit l’idée.']]
+      ])]
+    },
+    '3-V4': {
+      c: [choix('Simple ou composé ?', 'Le temps est-il simple ou composé ?', 'temps-compose', [
+        ['<i>il avait froid</i>', 'simple', '<i>avoir</i> est ici le verbe, à l’imparfait.'],
+        ['<i>il avait couru</i>', 'composé', 'Auxiliaire + participe passé.'],
+        ['<i>nous serons prêts</i>', 'simple', '<i>prêts</i> est un adjectif attribut.'],
+        ['<i>nous serons partis</i>', 'composé', '<i>partis</i> est un participe : futur antérieur.'],
+        ['<i>elle est née</i>', 'composé', 'Passé composé de <i>naitre</i>.'],
+        ['<i>elle est tendre</i>', 'simple', '<i>tendre</i> est un adjectif attribut.']
+      ], ['simple', 'composé'])],
+      c2: [ecrire('Quatre temps simples', 'Conjugue <i>revenir</i> au temps demandé.', 'temps-simples', [
+        ['<i>Il ___.</i> (présent)', 'revient', 'Présent.'],
+        ['<i>Il ___.</i> (imparfait)', 'revenait', 'Radical <i>reven-</i>.'],
+        ['<i>Il ___.</i> (passé simple)', 'revint', '<i>il revint, ils revinrent</i>.'],
+        ['<i>Il ___.</i> (futur)', 'reviendra', 'Radical <i>reviendr-</i>.'],
+        ['<i>Ils ___.</i> (présent)', 'reviennent', 'Deux <i>n</i>.'],
+        ['<i>Ils ___.</i> (passé simple)', 'revinrent', '<i>-inrent</i>.']
+      ])],
+      c3: [ecrire('Quatre temps composés', 'Conjugue <i>obtenir</i> au temps demandé.', 'temps-compose', [
+        ['<i>Il ___ sa main.</i> (passé composé)', 'a obtenu', 'Auxiliaire au présent.'],
+        ['<i>Il ___ sa main.</i> (plus-que-parfait)', 'avait obtenu', 'Auxiliaire à l’imparfait.'],
+        ['<i>Il ___ sa main.</i> (futur antérieur)', 'aura obtenu', 'Auxiliaire au futur.'],
+        ['<i>Dès qu’il ___ sa main, il fut heureux.</i> (passé antérieur)', 'eut obtenu', 'Auxiliaire au passé simple, sans accent.'],
+        ['<i>Ils ___ sa main.</i> (plus-que-parfait)', 'avaient obtenu', '<i>avaient</i> au pluriel.']
+      ])],
+      d: [choix('Passé composé ou présent passif ?', 'Le sujet fait-il l’action ?', 'voix-passive', [
+        ['<i>Elle est revenue de voyage.</i>', 'passé composé', '<i>revenir</i> prend <i>être</i>.'],
+        ['<i>Elle est respectée de tous.</i>', 'présent passif', '<i>Tous la respectent.</i>'],
+        ['<i>Ils sont nés à Genève.</i>', 'passé composé', '<i>naitre</i> prend <i>être</i>.'],
+        ['<i>Les montres sont réparées par mon père.</i>', 'présent passif', '<i>Mon père répare les montres.</i>'],
+        ['<i>Nous sommes montés sur la Treille.</i>', 'passé composé', '<i>monter</i> prend ici <i>être</i>.']
+      ], ['passé composé', 'présent passif'])],
+      d2: [recrire('Marquer l’antériorité', 'Récris la phrase en mettant le premier verbe au temps composé qui correspond au second.', 'temps-compose', [
+        ['<i>Quand il finit son travail, il sort.</i> (premier verbe au passé composé)', 'Quand il a fini son travail, il sort.', 'Présent → passé composé.'],
+        ['<i>Quand il finissait son travail, il sortait.</i> (plus-que-parfait)', 'Quand il avait fini son travail, il sortait.', 'Imparfait → plus-que-parfait.'],
+        ['<i>Quand il finit son travail, il sortit.</i> (passé antérieur)', 'Quand il eut fini son travail, il sortit.', 'Passé simple → passé antérieur.'],
+        ['<i>Quand il finira son travail, il sortira.</i> (futur antérieur)', 'Quand il aura fini son travail, il sortira.', 'Futur → futur antérieur.']
+      ])],
+      d3: [choix('Ce que dit le temps', 'Quelle nuance ce temps apporte-t-il ?', 'temps-compose', [
+        ['<i>Il n’est pas là : il <b>aura manqué</b> son train.</i>', 'une supposition', 'Le futur antérieur peut exprimer le probable.', ['un ordre', 'une habitude']],
+        ['<i>Mon père l’<b>avait obtenue</b> avec peine.</i>', 'un fait antérieur au récit', 'Plus-que-parfait : retour en arrière.', ['un fait à venir', 'une supposition']],
+        ['<i>Demain, à midi, j’<b>aurai fini</b>.</i>', 'un fait futur déjà accompli à ce moment', 'Futur antérieur.', ['un fait passé', 'une habitude']],
+        ['<i>En un instant, il <b>eut compris</b>.</i>', 'une action accomplie très vite', 'Le passé antérieur insiste sur le résultat rapide.', ['une action qui dure', 'une action future']],
+        ['<i>Ils <b>se promenaient</b> tous les soirs.</i>', 'une habitude', 'Imparfait + <i>tous les soirs</i>.', ['une action unique', 'une supposition']]
+      ])]
+    },
+    '3-P8': {
+      c: [choix('Quelle forme ?', 'Trouve la forme de la phrase.', 'types-phrase', [
+        ['<i>C’est l’usine qui les use.</i>', 'emphatique', '<i>C’est… qui</i>.'],
+        ['<i>Ils sont usés par l’usine.</i>', 'passive', 'Complément d’agent : <i>par l’usine</i>.'],
+        ['<i>Ils ne jouent jamais.</i>', 'négative', '<i>ne… jamais</i>.'],
+        ['<i>Leur misère, tout le monde la voit.</i>', 'emphatique', 'Groupe détaché, repris par <i>la</i>.'],
+        ['<i>Ils furent libérés par une loi.</i>', 'passive', '<i>Une loi les libéra.</i>'],
+        ['<i>Aucun d’eux ne rit.</i>', 'négative', '<i>aucun… ne</i>.']
+      ], ['négative', 'passive', 'emphatique'])],
+      c2: [recrire('Mettre à la forme négative', 'Dis le contraire avec les mots donnés.', 'negation', [
+        ['<i>Ils ont tout compris.</i> (rien)', 'Ils n’ont rien compris.', '<i>tout → rien</i>.'],
+        ['<i>Ils dorment et ils mangent.</i> (ni… ni ; un seul <i>ils</i>)', 'Ils ne dorment ni ne mangent.', '<i>ne… ni ne</i> : langue soutenue.'],
+        ['<i>Quelqu’un les aide.</i> (personne)', 'Personne ne les aide.', '<i>personne ne</i>.'],
+        ['<i>Ils jouent encore.</i> (plus)', 'Ils ne jouent plus.', '<i>encore → plus</i>.'],
+        ['<i>On entend un rire.</i> (aucun)', 'On n’entend aucun rire.', 'N’oublie pas <i>n’</i> après <i>on</i>.']
+      ])],
+      c3: [recrire('Mettre en relief', 'Récris la phrase avec <i>c’est… qui</i> ou <i>c’est… que</i>.', 'types-phrase', [
+        ['<i>Hugo défend les enfants.</i> (<i>Hugo</i>)', 'C’est Hugo qui défend les enfants.', 'Sujet : <i>qui</i>.'],
+        ['<i>Hugo défend les enfants.</i> (<i>les enfants</i>)', 'Ce sont les enfants que Hugo défend.|C’est les enfants que Hugo défend.|Ce sont les enfants qu’Hugo défend.', 'COD : <i>que</i>.'],
+        ['<i>Ils travaillent la nuit.</i> (<i>la nuit</i>)', 'C’est la nuit qu’ils travaillent.', 'CC : <i>que</i>.'],
+        ['<i>Je l’ai écrit.</i> (<i>moi</i>)', 'C’est moi qui l’ai écrit.', 'Le verbe s’accorde avec <i>moi</i> : <i>ai</i>.']
+      ])],
+      d: [choix('Relever la négation', 'Quels mots forment la négation ? Le relevé doit être complet.', 'negation', [
+        ['<i>Ils ne comprennent rien à leur destin.</i>', 'ne… rien', 'Deux mots.', ['rien', 'ne']],
+        ['<i>Nul enfant ne devrait souffrir.</i>', 'nul… ne', '<i>nul</i> = <i>aucun</i>.', ['ne', 'nul']],
+        ['<i>Il n’a ni père ni mère.</i>', 'n’… ni… ni', 'Trois mots.', ['ni… ni', 'n’… ni']],
+        ['<i>Il ne les voit guère.</i>', 'ne… guère', '<i>guère</i> = pas beaucoup.', ['guère', 'ne les']],
+        ['<i>Jamais il ne se plaint.</i>', 'jamais… ne', '<i>jamais</i> peut passer en tête.', ['jamais', 'ne se']]
+      ])],
+      d2: [recrire('Transformer pour le brevet', 'Fais la transformation demandée.', 'types-phrase', [
+        ['<i>La machine broie les enfants.</i> (forme passive)', 'Les enfants sont broyés par la machine.', 'COD → sujet ; accord du participe.'],
+        ['<i>Les enfants étaient surveillés par un gardien.</i> (voix active)', 'Un gardien surveillait les enfants.', 'L’imparfait reste à l’imparfait.'],
+        ['<i>Les hommes ont-ils oublié ces enfants ?</i> (phrase déclarative négative ; <i>pas</i>)', 'Les hommes n’ont pas oublié ces enfants.', 'Le sujet repasse devant, sans reprise.'],
+        ['<i>Vous devez protéger ces enfants.</i> (type impératif)', 'Protégez ces enfants.|Protégez ces enfants !', 'Le verbe sans sujet.']
+      ])],
+      d3: [choix('Expliquer un effet', 'Choisis la réponse la plus complète, comme au brevet.', 'types-phrase', [
+        ['<i>Aussi quelle pâleur ! La cendre est sur leur joue.</i>', 'L’exclamation fait partager au lecteur la pitié du poète.', 'Je nomme la forme, puis l’effet.', ['L’exclamation est amusante.', 'Il y a un point d’exclamation.']],
+        ['<i>Ils ne comprennent rien à leur destin, hélas !</i>', 'La négation montre l’innocence des enfants, et <i>hélas</i> la tristesse du poète.', 'Deux procédés, deux effets.', ['La négation montre que les enfants sont paresseux.', 'La phrase est longue.']],
+        ['<i>Notre père, voyez ce que nous font les hommes !</i>', 'Les enfants prennent la parole : l’impératif devient une prière.', 'Le type impératif n’ordonne pas toujours.', ['Les enfants donnent un ordre à leur père.', 'L’impératif marque une question.']],
+        ['<i>Tout est d’airain, tout est de fer.</i>', 'Deux phrases déclaratives, brèves et semblables, imitent la dureté de l’usine.', 'La construction répétée frappe l’oreille.', ['Les phrases négatives décrivent un jardin.', 'La question interpelle le lecteur.']]
+      ])]
+    }
+  });
 })();
 
 ;
@@ -108718,7 +113730,14 @@ const LABO = (function () {
     'present-forme': 'Le présent',
     'article': 'Les articles',
     'futur-proche': 'Futur proche et futur',
-    'consignes': 'Comprendre une consigne'
+    'consignes': 'Comprendre une consigne',
+    'adverbe': 'Reconnaitre et employer l’adverbe',
+    'adverbe-ment': 'Former les adverbes en <i>-ment</i>',
+    'adverbe-tout': '<i>tout</i> adverbe',
+    'temps-simples': 'Présent, imparfait, passé simple, futur',
+    'attribut-accord': 'Accord de l’attribut du sujet',
+    'lettre-muette': 'Lettres muettes',
+    'synonymes': 'Synonymes et antonymes'
   };
   const ORDRE = ['n6', 'n0', 'n5', 'n4', 'n3', 'nfle'];
   const NOMP = { n6: '6ᵉ', n5: '5ᵉ', n4: '4ᵉ', n3: '3ᵉ', nfle: 'FLE', n0: 'Socle' };
@@ -114608,6 +119627,8 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
     if (A.length < 3) return null;
     const m = A.sort()[2].split('-'); return new Date(+m[0], +m[1] - 1, +m[2], 12);
   }
+  /* étapes ajoutées le 24/12/2026 : un badge gagné sur l’ancien parcours (sans elles) avant FIN_ANCIEN reste acquis. Mêmes valeurs dans php/index.php et php/api.php. */
+  const AJOUTEES = ['3-P6', '3-P7', '3-P8', '3-V4', '4-P6', '4-P7', '4-V4', '5-L4', '5-P5', '5-P6', '5-V4', '6-G5', '6-G6', '6-H3', '6-L4', '6-P6', '6-P7', '6-V4', '6-V5'], FIN_ANCIEN = new Date(2027, 1, 1);
   /* badges des parcours et nouveau « Positionné » (diagnostic d’entrée), à partir de S.parcours. Même calcul dans api.php (badgesParcours).
      Dates des parcours : dd/MM/yyyy. Une étape compte quand elle est terminée (done) ; l’examen et le diagnostic se lisent dans diagH
      (historique, avec ok/n) et dans diag/sortie (dernier passage, réponses comparées au référentiel). */
@@ -114642,9 +119663,10 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
     if (fin.length >= 10) pose('lp-10', fin[9]);
     if (cons.length >= 5) pose('lp-conso', cons[4]);
     for (const pid in parP) { const S = R.p[pid] && R.p[pid].s; if (!S || !S.length) continue;
-      const ids = new Set(S.map(s => s.id)), L = parP[pid].filter(([id]) => ids.has(id)).map(([, d]) => d).sort((a, b) => a - b);
-      if (L.length >= Math.ceil(S.length / 2)) pose('lp-moitie', L[Math.ceil(S.length / 2) - 1]);
-      if (L.length >= S.length) pose('lp-fini', L[S.length - 1]); }
+      const calc = (S, fin) => { const ids = new Set(S.map(s => s.id)), L = parP[pid].filter(([id]) => ids.has(id)).map(([, d]) => d).sort((a, b) => a - b), n = Math.ceil(S.length / 2);
+        if (L.length >= n && !(fin && L[n - 1] >= fin)) pose('lp-moitie', L[n - 1]);
+        if (L.length >= S.length && !(fin && L[S.length - 1] >= fin)) pose('lp-fini', L[S.length - 1]); };
+      calc(S); calc(S.filter(s => !AJOUTEES.includes(s.id)), FIN_ANCIEN); }
     return B;
   }
   return { LAB, PAR, POE, LB, TOUS, svg, dates, parcours, relecture, fluence, reecriture };

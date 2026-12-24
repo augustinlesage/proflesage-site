@@ -1280,6 +1280,8 @@ function ceintureInfo(string $id): array {
 /* badges des parcours et « Positionné » = diagnostic d'entrée (07/12/2026) : même calcul que badges.js (parcours) ;
    parcours-ref.json (écrit par build_ovh.py) donne les étapes et les réponses attendues des diagnostics de chaque parcours. */
 function refParcours(): array { static $R = null; if ($R === null) { $R = json_decode((string) @file_get_contents(__DIR__ . '/parcours-ref.json'), true); if (!is_array($R)) $R = []; } return $R; }
+/* étapes ajoutées le 24/12/2026 : un badge gagné sur l’ancien parcours (sans elles) avant le 01/02/2027 reste acquis. Mêmes valeurs dans badges.js (AJOUTEES, FIN_ANCIEN). */
+const ETAPES_AJOUTEES = ['3-P6', '3-P7', '3-P8', '3-V4', '4-P6', '4-P7', '4-V4', '5-L4', '5-P5', '5-P6', '5-V4', '6-G5', '6-G6', '6-H3', '6-L4', '6-P6', '6-P7', '6-V4', '6-V5'];
 function badgesParcours(array $P): array {
   $B = []; $pose = function (string $id, $d) use (&$B) { if ($d && (!isset($B[$id]) || $d < $B[$id])) $B[$id] = $d; };
   $REF = refParcours(); $prog = objA($P['prog'] ?? []);
@@ -1309,10 +1311,11 @@ function badgesParcours(array $P): array {
   if (count($fin) >= 10) $pose('lp-10', $fin[9]);
   if (count($cons) >= 5) $pose('lp-conso', $cons[4]);
   foreach ($parP as $pid => $L) { $S = $REF[$pid]['s'] ?? []; if (!$S) continue;
-    $L = array_values(array_map(fn($x) => $x[1], array_filter($L, fn($x) => in_array($x[0], $S, true)))); sort($L);
-    $moitie = (int) ceil(count($S) / 2);
-    if (count($L) >= $moitie) $pose('lp-moitie', $L[$moitie - 1]);
-    if (count($L) >= count($S)) $pose('lp-fini', $L[count($S) - 1]); }
+    foreach ([[$S, null], [array_values(array_diff($S, ETAPES_AJOUTEES)), new DateTimeImmutable('2027-02-01 00:00:00', new DateTimeZone('Europe/Paris'))]] as [$T, $fin]) {
+      $D = array_values(array_map(fn($x) => $x[1], array_filter($L, fn($x) => in_array($x[0], $T, true)))); sort($D);
+      $moitie = (int) ceil(count($T) / 2); $n = count($T);
+      if (count($D) >= $moitie && !($fin && $D[$moitie - 1] >= $fin)) $pose('lp-moitie', $D[$moitie - 1]);
+      if (count($D) >= $n && !($fin && $D[$n - 1] >= $fin)) $pose('lp-fini', $D[$n - 1]); } }
   return $B;
 }
 /* « Bon relecteur » (Augustin, 11/12/2026) : date du contrôle où un 3e item de la fiche « Mes erreurs » devient acquis

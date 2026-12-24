@@ -202,6 +202,8 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
     if (A.length < 3) return null;
     const m = A.sort()[2].split('-'); return new Date(+m[0], +m[1] - 1, +m[2], 12);
   }
+  /* étapes ajoutées le 24/12/2026 : un badge gagné sur l’ancien parcours (sans elles) avant FIN_ANCIEN reste acquis. Mêmes valeurs dans php/index.php et php/api.php. */
+  const AJOUTEES = ['3-P6', '3-P7', '3-P8', '3-V4', '4-P6', '4-P7', '4-V4', '5-L4', '5-P5', '5-P6', '5-V4', '6-G5', '6-G6', '6-H3', '6-L4', '6-P6', '6-P7', '6-V4', '6-V5'], FIN_ANCIEN = new Date(2027, 1, 1);
   /* badges des parcours et nouveau « Positionné » (diagnostic d’entrée), à partir de S.parcours. Même calcul dans api.php (badgesParcours).
      Dates des parcours : dd/MM/yyyy. Une étape compte quand elle est terminée (done) ; l’examen et le diagnostic se lisent dans diagH
      (historique, avec ok/n) et dans diag/sortie (dernier passage, réponses comparées au référentiel). */
@@ -236,9 +238,10 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
     if (fin.length >= 10) pose('lp-10', fin[9]);
     if (cons.length >= 5) pose('lp-conso', cons[4]);
     for (const pid in parP) { const S = R.p[pid] && R.p[pid].s; if (!S || !S.length) continue;
-      const ids = new Set(S.map(s => s.id)), L = parP[pid].filter(([id]) => ids.has(id)).map(([, d]) => d).sort((a, b) => a - b);
-      if (L.length >= Math.ceil(S.length / 2)) pose('lp-moitie', L[Math.ceil(S.length / 2) - 1]);
-      if (L.length >= S.length) pose('lp-fini', L[S.length - 1]); }
+      const calc = (S, fin) => { const ids = new Set(S.map(s => s.id)), L = parP[pid].filter(([id]) => ids.has(id)).map(([, d]) => d).sort((a, b) => a - b), n = Math.ceil(S.length / 2);
+        if (L.length >= n && !(fin && L[n - 1] >= fin)) pose('lp-moitie', L[n - 1]);
+        if (L.length >= S.length && !(fin && L[S.length - 1] >= fin)) pose('lp-fini', L[S.length - 1]); };
+      calc(S); calc(S.filter(s => !AJOUTEES.includes(s.id)), FIN_ANCIEN); }
     return B;
   }
   return { LAB, PAR, POE, LB, TOUS, svg, dates, parcours, relecture, fluence, reecriture };
