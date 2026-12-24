@@ -1589,7 +1589,7 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
 .fg span.etiq{padding:0 6px;line-height:1.45;white-space:nowrap;color:var(--ink)}
 .fg.trous :is(.etiq,.fx) .fg-t{min-width:2.2em;border-bottom-color:currentColor;background:none}
 .fg .fg-v span.etiq{padding:0 4px}
-.fg .etiq-p{white-space:nowrap}.fg-demi{display:inline-block}
+.fg span.etiq.c2{background:#ffd28c}.fg .etiq-p{white-space:nowrap}.fg-demi{display:inline-block}
 .fg[data-id="verbe-conjugue"] ul{list-style-type:"›\00a0\00a0"}
 .fg[data-id="verbe-conjugue"] ul>li::marker{color:var(--muted)}
 .fg b.fg-no{color:var(--m,var(--ink))}
