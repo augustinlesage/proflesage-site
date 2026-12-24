@@ -1606,11 +1606,13 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
 /* essai sur la fiche 1 seulement (Augustin, 24/12/2026) : exemples et étiquettes dans la police manuscrite de la fiche imprimée */
 @font-face{font-family:"Playpen Sans";font-weight:100 800;font-display:swap;src:url(/polices/playpen-sans-58fbf15e11.woff2) format("woff2")}
 html:not(.dys) .fg[data-id="verbe-conjugue"] i.ct{font-family:"Playpen Sans",Inter,sans-serif;font-style:normal;font-size:.93em}
-.fg[data-id="verbe-conjugue"] .fg-lab{font-size:.95rem;text-transform:none;letter-spacing:0}
+.fg[data-id="verbe-conjugue"] .fg-lab{font-size:1rem;text-transform:none;letter-spacing:0}
 .fg-lab{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--m,var(--ink));margin-bottom:3px}
 .fg-def{border:1px solid var(--m,var(--icon));border-left-width:5px;border-radius:10px;padding:11px 15px}
-.fg[data-id="verbe-conjugue"] .fg-def{position:relative;margin-top:22px;padding:16px 15px 12px}
-.fg[data-id="verbe-conjugue"] .fg-def>.fg-lab{position:absolute;top:0;left:7px;transform:translateY(-50%);margin:0;padding:0 8px;background:var(--sheet);line-height:1.4;white-space:nowrap}
+.fg[data-id="verbe-conjugue"] :is(.fg-def,.fg-pas){position:relative;margin-top:22px;padding:16px 15px 12px}
+.fg[data-id="verbe-conjugue"] .fg-pas{border:1px solid var(--m,var(--icon));border-left-width:5px;border-radius:10px;padding-top:20px}
+.fg[data-id="verbe-conjugue"] :is(.fg-def,.fg-pas)>.fg-lab{position:absolute;top:0;left:7px;transform:translateY(-50%);margin:0;padding:0 8px;background:var(--sheet);line-height:1.4;white-space:nowrap}
+.fg[data-id="verbe-conjugue"] .fg-pas>.fg-lab{background:linear-gradient(var(--sheet) 50%,var(--paper) 50%)}
 .fg-att{background:color-mix(in srgb,var(--err) 9%,var(--sheet));border-radius:10px;padding:11px 15px}
 .fg-att .fg-lab{color:var(--err)}
 .fg-as{background:color-mix(in srgb,#3c8b55 11%,var(--sheet))}
@@ -1659,7 +1661,7 @@ html:not(.dys) .fg[data-id="verbe-conjugue"] i.ct{font-family:"Playpen Sans",Int
 .fg p,.fg li,.fg td{text-wrap:pretty}.fg h2,.fg h3{text-wrap:balance}
 .fg-suite{display:flex;flex-direction:column;gap:10px}
 .fg-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-html.dys .fg-dom li a,html.dys .fg,html.dys .fg-dom,html.dys .fg-c,html.dys .fg-n,html.dys .fg-def{border-color:var(--ink)}
+html.dys .fg-dom li a,html.dys .fg,html.dys .fg-dom,html.dys .fg-c,html.dys .fg-n,html.dys .fg-def,html.dys .fg .fg-pas{border-color:var(--ink)}
 @media (max-width:640px){
   .fg{padding:14px 14px 16px}
   .fg-tw{overflow:visible}.fg-tw table,.fg-tw tbody,.fg-tw tr,.fg-tw td{display:block}.fg-tw thead{display:none}
