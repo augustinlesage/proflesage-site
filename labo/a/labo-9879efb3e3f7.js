@@ -107850,6 +107850,64 @@ const FCP = (function () {
   const deckLevels = d => d.niveaux || [];
   const levelsText = d => { const o = LEVELS.filter(x => deckLevels(d).includes(x)), i = '6543'.indexOf(o[0]); return o.length >= 3 && '6543'.substr(i, o.length) === o.join('') ? lvLabel(o[0]) + '–' + lvLabel(o[o.length - 1]) : o.map(lvLabel).join(' '); };
 
+  /* Tableau des notions croisé avec tout le Laboratoire (24/12/2026, Augustin) : étapes des parcours et séries d’approfondissement
+     (notions de chaque étape, NPARC et APPRO), fiches de l’Aide (FICHES, champ nt), ateliers (table AT ci-dessous), lots de flashcards.
+     Une nouvelle étape, série ou fiche apparait toute seule grâce à ses notions ; un nouvel atelier s’ajoute dans AT. */
+  const nvPlus = (function () {
+    const NBS = '\u202f', rien = '<span class="nv-none">—</span>';
+    const PIDS = [['n0', '6', 'Socle'], ['n6', '6', '6ᵉ'], ['n5', '5', '5ᵉ'], ['n4', '4', '4ᵉ'], ['n3', '3', '3ᵉ'], ['nfle', '', 'FLE']];
+    const ni = t => `<span class="nv-ni">${t}</span>`;
+    const sansBalise = t => String(t).replace(/<[^>]+>/g, '');
+    /* étapes d’un niveau ('' = tous, FLE compris) qui travaillent une des notions */
+    const etapes = (nt, lv) => PIDS.filter(p => !lv || p[1] === lv).flatMap(([pid, , nom]) => {
+      const N = (window.NPARC || {})[pid], A = (window.APPRO || {})[pid] || {}; if (!N) return [];
+      return (N.modules || []).flatMap(m => m.steps).map((s, i) => ({ s, i, pid, nom, a: A[s.id] || {} })).filter(x => (x.s.notions || []).some(n => nt.includes(n)));
+    });
+    const fiches = (nt, lv) => (window.FICHES || []).filter(f => (!lv || f.niv.includes(lv)) && (f.nt || []).some(n => nt.includes(n)));
+    /* ateliers : [clé k de la ligne du tableau, niveaux, adresse, titre] ; @ = niveau */
+    const AT = [
+      ...['verbe-sujet', 'complements', 'cc', 'gn'].map(l => [l, '6543', 'gestes-n@', 'Les gestes du grammairien']),
+      ['voix', '43', 'gestes-n@', 'Les gestes du grammairien'],
+      ...['accords', 'litteraire'].map(l => [l, '543', 'reecriture', 'Réécriture']),
+      ['conjugaison', '54', 'reecriture', 'Réécriture'],
+      ['formation', '6543', 'fabrique', 'La fabrique des mots'],
+      ['voix-haute', '6543', 'fluence', 'Atelier de fluence'],
+      ['main', '6', 'atelier-ecriture', 'Atelier de calligraphie']
+    ];
+    /* ateliers « Lire et comprendre » : lignes de langue ou d’analyse qu’ils travaillent aussi (tous sont sur la ligne « Comprendre un texte ») */
+    const LECT = { 'l6-3': 'sens', 'l3-4': 'sens', 'l5-4': 'enonciation', 'l4-2': 'litteraire', 'l4-5': 'litteraire', 'l3-2': 'litteraire', 'l3-6': 'litteraire',
+      'l6-2': 'analyser', 'l5-2': 'analyser', 'l4-1': 'analyser', 'l4-3': 'analyser', 'l4-4': 'analyser', 'l3-1': 'analyser' };
+    const ateliers = (nom, lv) => {
+      const o = [];
+      AT.forEach(([l, nv, h, t]) => { if (l !== nom || (lv && !nv.includes(lv))) return;
+        if (h.includes('@')) (lv ? [lv] : [...nv]).forEach(n => o.push([h.replace('@', n), t, lvLabel(n)])); else o.push([h, t, '']); });
+      Object.values((window.LECTURE_DONNEES || {}).a || {}).forEach(a => { if ((!lv || a.niv === lv) && (nom === 'comprendre' || LECT[a.id] === nom)) o.push(['lecture-' + a.id, a.titre, lvLabel(a.niv)]); });
+      if (nom === 'enonciation') ((window.REECRITURE_DONNEES || {}).a || []).forEach(a => { if (a.type === 'indirect' && (!lv || a.niv === lv)) o.push(['reecriture-' + a.id, 'Réécriture' + NBS + ': ' + a.titre, lvLabel(a.niv)]); });
+      return o.sort((a, b) => b[2].localeCompare(a[2])); /* 6ᵉ avant 3ᵉ */
+    };
+    const bloc = (t, l) => `<div><h4>${t}</h4>${l.length ? `<ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>` : rien}</div>`;
+    const pl = (n, m) => `${n} ${m}${n > 1 ? 's' : ''}`;
+    function ligne(r, lv, lots) {
+      const nt = (r.nt || '').split(' ').filter(Boolean), E = etapes(nt, lv), F = fiches(nt, lv), A = ateliers(r.k, lv);
+      const serie = x => ['c', 'd'].map(k => { const n = Object.keys(x.a).filter(c => c[0] === k).length; return n ? `<a href="#serie-${x.pid}-${x.i}-${k}" title="${pl(n, 'série')}">${k === 'c' ? 'Consolidation' : 'Défi'}</a>` : ''; }).filter(Boolean).join(' · ');
+      const corps = `<div class="nv-rs">${bloc('Parcours et approfondissement', E.map(x => { const s = serie(x); return `${!lv || x.pid === 'n0' ? ni(x.nom) : ''}<a href="#etape-${x.pid}-${x.i}">${nvNB(x.s.titre)}</a>${s ? `<span class="nv-se">Approfondir${NBS}: ${s}</span>` : ''}`; }))}${
+        bloc('Ateliers', A.map(([h, t, n]) => `${!lv && n ? ni(n) : ''}<a href="#${h}">${nvNB(t)}</a>`))}${
+        bloc('Fiches', F.map(f => `<a href="#fiches-${f.id}" data-nv-fiche="${lv}">${nvNB(f.t)}</a>`))}<div><h4>Flashcards</h4>${lots}</div></div>`;
+      if (lv) return corps;
+      const nl = (lots.match(/nv-lot"/g) || []).length, ap = E.filter(x => Object.keys(x.a).length).length;
+      const c = [E.length && pl(E.length, 'étape'), ap && `${ap} en approfondissement`, A.length && pl(A.length, 'atelier'), F.length && pl(F.length, 'fiche'), nl && pl(nl, 'lot')].filter(Boolean).join(' · ');
+      return `<details class="nv-plus"><summary><b>Où la travailler</b> <span>${c}</span></summary>${corps}</details>`;
+    }
+    /* colonnes « Parcours » et « Fiches » du détail des notions */
+    function detail(id, lv) {
+      const E = etapes([id], lv), F = fiches([id], lv);
+      return `<td class="nv-pa">${E.map(x => `<a href="#etape-${x.pid}-${x.i}" title="${esc(sansBalise(x.s.titre))}"${lv ? '' : ` aria-label="${x.nom}, ${esc(sansBalise(x.s.titre))}"`}>${lv ? (x.pid === 'n0' ? 'Socle' + NBS + ': ' : '') + nvNB(x.s.titre) : x.nom}</a>`).join(lv ? '<br>' : '') || rien}</td><td>${F.map(f => `<a href="#fiches-${f.id}" data-nv-fiche="${lv}">${nvNB(f.t)}</a>`).join('<br>') || rien}</td>`;
+    }
+    /* la fiche s’ouvre au niveau choisi dans le tableau (réglage lu par fiches.js) */
+    document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-nv-fiche]'); if (a && a.dataset.nvFiche) try { sessionStorage.setItem('labo.fiches.niv', a.dataset.nvFiche); } catch (x) { } }, true);
+    return { ligne, detail };
+  })();
+
   const ABOUT_SOURCES = [
   { t: 'Une prof au pays du flexi', d: 'Site Wix', u: 'https://classesdelg.wixsite.com/uneprofaupaysduflexi' },
   { t: 'Les outils de l’Écrin des mots', d: 'Padlet', u: 'https://padlet.com/madamelm/les-outils-de-at-ecrin-des-mots-23sbgjnmgz4dwgsl' },
@@ -107897,143 +107955,161 @@ function aboutHTML(eleve) {
 
   const NOTIONS = [
   { dom: 'La phrase, ses fonctions et le texte', ref: 'P', rows: [
-    { n: 'Verbe conjugué et sujet', l: {
+    { k: 'verbe-sujet', n: 'Verbe conjugué et sujet', nt: 'P01 P02', l: {
       6: 'Repérer à coup sûr le verbe conjugué, y compris dans les cas difficiles (verbe pronominal, négation, temps composés). Sujet composé de plusieurs GN, sujet inversé. Manipulations : <i>c’est… qui</i>, remplacement par un pronom.',
       5: '+Sujet séparé du verbe par un complément, un pronom ou un groupe nominal.',
       4: '+Sujet éloigné du verbe par plusieurs compléments.',
       3: 'Consolidation, dans des phrases longues et complexes.' },
       lots: ['verbe-sujet'] },
-    { n: 'Compléments du verbe : COD, COI, attribut du sujet', l: {
+    { k: 'complements', n: 'Compléments du verbe : COD, COI, attribut du sujet', nt: 'P07 P08 P09', l: {
       6: 'Identifier COD et COI ; opposer et distinguer attribut du sujet et COD. Construction du verbe et manipulations : pronominalisation, encadrement par <i>c’est… que</i>, impossibilité de déplacer ou de supprimer.',
       5: '+COD et COI pronoms ; verbes à plusieurs compléments.',
       4: 'Consolidation.',
       3: '+Attribut du COD (<i>Ils l’ont élu délégué</i>). Pronoms adverbiaux <i>en</i> et <i>y</i>.' },
       lots: ['fonctions-6e', 'fonctions-5e', 'fonctions'] },
-    { n: 'Compléments circonstanciels', l: {
+    { k: 'cc', n: 'Compléments circonstanciels', nt: 'P10 P11 P12 P13', l: {
       6: 'CC de temps, de lieu, de cause (distingués dès le CM2, maitrisés en fin de 6ᵉ). Ils se déplacent et se suppriment.',
       5: '+CC de moyen, de manière, de but.',
       4: '+CC de conséquence.',
       3: '+Tous les CC (dont opposition, concession, condition, comparaison).' },
       lots: ['fonctions-6e', 'fonctions-5e', 'fonctions'] },
-    { n: 'Types et formes de phrases', l: {
+    { k: 'types-formes', n: 'Types et formes de phrases', nt: 'P03 P04 P05 P06', l: {
       6: 'Trois types (déclarative, interrogative, impérative) ; formes négative et exclamative.',
       5: '+Forme passive. Rôle syntaxique des signes de ponctuation.',
       4: '+Forme impersonnelle (<i>Il pleut</i>, <i>Il manque deux élèves</i>).',
       3: 'Consolidation ; rôle de tous les signes de ponctuation.' },
       lots: ['la-phrase-6e', 'la-phrase-5e', 'la-phrase'] },
-    { n: 'Phrase simple et phrase complexe', l: {
+    { k: 'complexe', n: 'Phrase simple et phrase complexe', nt: 'P14 P15 P16 P17 P18 P19 P20 P21', l: {
       6: 'Notion de proposition ; phrase simple et phrase complexe repérées par les propositions. Juxtaposition, coordination, subordination ; rôle de la conjonction de coordination et de la conjonction de subordination.',
       5: 'Juxtaposition, coordination et subordination consolidées.',
       4: '+Subordonnée relative ou conjonctive ; interrogative indirecte (<i>Je me demande s’il viendra</i>).',
       3: '+Subordonnées infinitive et participiale ; fonction des subordonnées dans la phrase.' },
       lots: ['la-phrase-6e', 'la-phrase-5e', 'la-phrase', 'propositions-analyse', 'propositions-crochets'] },
-    { n: 'Natures des mots', l: {
+    { k: 'natures', n: 'Natures des mots', nt: 'P22 P23 P24 G01 G02 G03 G06 G07 G08 G09', l: {
       6: 'Nom commun et propre, verbe, adjectif, déterminant (article défini et indéfini, possessif, démonstratif), pronom (pronom personnel et sa fonction), adverbe, préposition, conjonctions de coordination et de subordination.',
       5: '+Article partitif ; déterminants interrogatifs, exclamatifs, indéfinis, numéraux ; pronom relatif.',
       4: '+Pronoms démonstratifs et possessifs ; degrés de l’adjectif (comparatif, superlatif) ; toutes les conjonctions de coordination, prépositions les plus fréquentes.',
       3: '+Tous les autres pronoms : indéfinis, interrogatifs, adverbiaux (<i>en</i>, <i>y</i>) et relatifs.' },
       lots: ['natures-de-mots-6e', 'natures-de-mots', 'natures-difficulte', 'analyse-grammaticale'] },
-    { n: 'Énonciation et paroles rapportées', l: {
+    { k: 'enonciation', n: 'Énonciation et paroles rapportées', nt: 'P25 P26 P27 P28 P31', l: {
       6: 'Insérer un court dialogue dans un récit (dès le CM) ; pronoms personnels et leur antécédent.',
       5: '+Situation d’énonciation (qui parle à qui, où, quand) ; paroles rapportées au discours direct.',
       4: '+Paroles rapportées au discours indirect.',
       3: '+Discours indirect libre ; marques de modalisation.' },
       lots: ['discours-rapporte'] },
-    { n: 'Organisation du texte : reprises et connecteurs', l: {
+    { k: 'organisation', n: 'Organisation du texte : reprises et connecteurs', nt: 'P29 P30', l: {
       6: 'Cohérence du texte ; mettre un pronom personnel en relation avec son antécédent.',
       5: 'Marques d’organisation : mise en page, ponctuation, indicateurs de temps, de lieu, de cause.',
       4: '+Éléments de reprise ; indicateurs de conséquence.',
       3: '+Tous les connecteurs.' },
       lots: ['reprises-pronominales-6e', 'reprises-pronominales', 'connecteurs-logiques-6e', 'connecteurs-logiques', 'choisir-la-suite'] }] },
   { dom: 'Le verbe', ref: 'V', rows: [
-    { n: 'Conjugaison', l: {
+    { k: 'conjugaison', n: 'Conjugaison', nt: 'V01 V02 V03 V04 V05 V06 V07 V08 V09 V10 V11 V12 V13 V14', l: {
       6: '+Impératif présent et conditionnel présent à mémoriser (<i>être</i>, <i>avoir</i>, 1ᵉʳ et 2ᵉ groupes, <i>faire, aller, dire, venir, pouvoir, voir, vouloir, prendre</i>). Temps composés consolidés (passé composé, plus-que-parfait : auxiliaire + participe passé). Marques de temps et de personne des temps du CM (présent, imparfait, futur, passé simple) ; variations du radical (<i>-cer, -ger, -yer, -eler, -eter</i>).',
       5: '+Les quatre temps simples et les quatre temps composés de l’indicatif, dont futur antérieur et passé antérieur ; subjonctif présent. Règles de formation des temps simples (indicatif, conditionnel, impératif).',
       4: '+Passé du subjonctif, passé du conditionnel. Tous les temps de l’indicatif, l’impératif, le conditionnel et le subjonctif présents, à toutes les personnes.',
       3: '+Imparfait et plus-que-parfait du subjonctif ; formation des temps simples et composés à tous les modes ; <i>falloir</i> et <i>valoir</i>.' },
       lots: ['conjugaisons-6e', 'conjugaisons', 'auxiliaire-etre-avoir', 'passe-simple-6e', 'passe-simple', 'passe-simple-textes', 'conjugaison-modes', 'ecrire-verbes-6e5e', 'ecrire-verbes-4e3e'] },
-    { n: 'Valeurs des temps, emplois des modes', l: {
+    { k: 'valeurs', n: 'Valeurs des temps, emplois des modes', nt: 'V15 V16 V17 V18 V19 V20', l: {
       6: '+Initiation aux valeurs des temps : temps du discours, puis temps du récit ; ne pas confondre temps chronologique (passé, présent, futur) et temps verbal.',
       5: '+Premier plan et arrière-plan (passé simple / imparfait) ; emplois de l’indicatif et de l’impératif.',
       4: '+Aspect : accompli / non accompli, borné / non borné. Emplois du conditionnel ; du subjonctif pour un souhait, un désir, un ordre, un doute.',
       3: '+Subjonctif après certaines conjonctions (<i>bien que</i>, <i>pour que</i>, <i>à condition que</i>…). Approfondissement de l’aspect.' },
       lots: ['temps-modes', 'temps-valeurs', 'futur-conditionnel', 'conjugaison-modes'] },
-    { n: 'Voix active et voix passive', l: {
+    { k: 'voix', n: 'Voix active et voix passive', nt: 'V21', l: {
       6: '',
       5: '+Identifier la forme passive.',
       4: '+Construire la voix passive ; complément d’agent.',
       3: 'Analyser les effets de sens de l’actif et du passif.' },
       lots: ['voix-active-passive', 'etre-temps-compose-passif'] }] },
   { dom: 'Le groupe nominal et les accords', ref: 'G', rows: [
-    { n: 'Le groupe nominal et ses expansions', l: {
+    { k: 'gn', n: 'Le groupe nominal et ses expansions', nt: 'G04 G05 P17', l: {
       6: 'Distinguer sans ambiguïté l’adjectif (ou groupe adjectival) épithète et le groupe nominal prépositionnel complément du nom. Repérer le GN quelle que soit sa fonction.',
       5: '+Proposition subordonnée relative : nature du pronom relatif, lien avec son antécédent.',
       4: '+Apposition, à distinguer de l’épithète et du complément du nom.',
       3: '+Fonction du pronom relatif dans la subordonnée.' },
       lots: ['fonctions-6e', 'fonctions-5e', 'fonctions', 'natures-difficulte'] },
-    { n: 'Accords dans le groupe nominal et accord du verbe', l: {
+    { k: 'accords', n: 'Accords dans le groupe nominal et accord du verbe', nt: 'G10 G11 G12 G13', l: {
       6: 'Chaine d’accords dans le GN ; pluriels irréguliers (<i>-x</i>, <i>-al / -aux</i>) et marques du féminin ; accord sujet-verbe (sujets multiples ou inversés) et sujet-attribut.',
       5: 'Chaines d’accord maitrisées ; accord du verbe dans quelques cas complexes.',
       4: '+Accord dans le GN complexe ; accord du verbe dans les cas complexes.',
       3: '+Accord dans un GN avec relative ; adjectif et participe en apposition.' },
       lots: ['ou-est-l-erreur-6e', 'ou-est-l-erreur', 'ou-est-l-erreur-expert', 'accords-difficiles', 'adjectifs-couleur', 'ecriture-des-nombres', 'pluriels-feminins'] },
-    { n: 'Accord du participe passé', l: {
+    { k: 'participe', n: 'Accord du participe passé', nt: 'G14 G15 G16', l: {
       6: 'Avec <i>être</i>. Avec <i>avoir</i> quand le COD est un pronom personnel placé avant (verbes étudiés).',
       5: 'Avec <i>être</i> ; avec <i>avoir</i> quand le COD est placé après (pas d’accord) ou est un pronom personnel placé avant (<i>je les ai vus</i>).',
       4: '+Avec <i>avoir</i> quand le COD est placé avant ou est un pronom personnel.',
       3: '+Avec <i>avoir</i> quand le COD est un pronom relatif (<i>les fleurs que j’ai cueillies</i>).' },
       lots: ['accords-participe-passe-6e', 'accords-participe-passe-5e', 'accords-participe-passe-4e', 'accords-participe-passe'] }] },
   { dom: 'Les homophones et l’orthographe lexicale', ref: 'H', rows: [
-    { n: 'Homophones grammaticaux', l: {
+    { k: 'homophones', n: 'Homophones grammaticaux', nt: 'H01 H02 H04 H05 H06 H07', l: {
       6: 'Distinguer <i>a / à</i>, <i>et / est</i>, <i>on / ont</i>, <i>son / sont</i>, <i>ou / où</i>, <i>ces / ses / c’est / s’est</i>, <i>leur / leurs</i>… par la nature du mot et le remplacement. Homophones nom / verbe (<i>travail / travaille</i>).',
       5: '+Homophones à décomposer : <i>sans / s’en</i>, <i>dans / d’en</i>, <i>quand / quant / qu’en</i>, <i>ni / n’y</i>, <i>si / s’y</i>.',
       4: '+Homophones plus rares : <i>quel que / quelque</i>, <i>quoique / quoi que</i>, <i>plutôt / plus tôt</i>, <i>du / dû</i>.',
       3: 'Consolidation, en dictée et en réécriture.' },
       lots: ['homophones', 'homophones-2', 'homophones-3', 'homophones-4', 'homophones-5', 'homophones-6', 'homophones-7', 'leur-leurs'] },
-    { n: 'Fins de verbes en [e] : <i>é, er, ez, ait</i>', l: {
+    { k: 'er-e', n: 'Fins de verbes en [e] : <i>é, er, ez, ait</i>', nt: 'H03', l: {
       6: 'Choisir la bonne terminaison en remplaçant par un verbe du 3ᵉ groupe (<i>vendre / vendu</i>) ou en changeant de personne.',
       5: 'Consolidation dans ses écrits (relecture, dictées).',
       4: 'Consolidation, avec les temps composés et le passif.',
       3: 'Consolidation, en dictée et en réécriture.' },
       lots: ['ecrire-verbes-6e5e', 'ecrire-verbes-4e3e'] },
-    { n: 'Orthographe lexicale', l: {
+    { k: 'lexicale', n: 'Orthographe lexicale', nt: 'H08 H09 H10 H11', l: {
       6: 'Mots fréquents ; s’appuyer sur la formation des mots et l’étymologie (lettres muettes, <i>-mane / -man</i>, <i>hippo- / hypo-</i>).',
       5: 'Justifier l’orthographe d’un mot par son étymologie ; préfixes et suffixes les plus fréquents.',
       4: 'Utiliser l’étymologie pour orthographier ; analogies, régularités, réflexes orthographiques.',
       3: 'Orthographe des racines les plus productives ; s’appuyer sur les régularités pour écrire des mots inconnus.' },
       lots: ['lettres-muettes', 'consonnes-doubles', 'mots-invariables', 'genre-des-noms', 'dictees'] }] },
   { dom: 'Le lexique', ref: 'L', rows: [
-    { n: 'Formation des mots et étymologie', l: {
+    { k: 'formation', n: 'Formation des mots et étymologie', nt: 'L01 L02 L03 L04', l: {
       6: 'Mots simples, dérivés, composés ; déduire le sens de préfixes et de suffixes ; étymologie et évolution du sens des mots.',
       5: 'Dérivation et composition consolidées ; sens de quelques préfixes, suffixes et racines latines et grecques.',
       4: '+Changements de classe grammaticale dus à la dérivation ; néologismes ; préfixes, suffixes et racines plus nombreux.',
       3: '+Préfixes et suffixes moins fréquents ; racines grecques et latines ; emprunts aux langues étrangères.' },
       lots: ['formation-des-mots', 'etymologie-flashcards', 'etymologie-dominos', 'mots-grec-latin', 'mots-ailleurs', 'latin-5e', 'latin-4e', 'latin-3e'] },
-    { n: 'Sens des mots', l: {
+    { k: 'sens', n: 'Sens des mots', nt: 'L05 L06 L07 L08 L09 L10 L11 L16', l: {
       6: 'Synonymes et antonymes de même classe grammaticale ; homonymes ; polysémie ; expressions (<i>poule mouillée</i>) ; mots rangés en réseaux (hyperonymes et hyponymes).',
       5: '+Champ lexical et champ sémantique ; polysémie, synonymie, antonymie.',
       4: '+Classer les mots par degré d’intensité et de généralité.',
       3: '+Nuances et glissements de sens, expressions figées, construction des verbes et variations de sens.' },
       lots: ['relations-mots', 'sens-figure-flashcards', 'sens-figure-memory', 'expressions', 'expressions-expert', 'vocabulaire-6e', 'vocabulaire-5e', 'vocabulaire-4e', 'vocabulaire-3e', 'vocabulaire-expert'] },
-    { n: 'Niveaux de langue et variation', l: {
+    { k: 'niveaux', n: 'Niveaux de langue et variation', nt: 'L12 L13 L15', l: {
       6: 'Utiliser le vocabulaire en respectant le registre de langue.',
       5: '+Ce qui détermine un niveau de langue (situation, enjeu) et ce qui le caractérise (lexique, syntaxe). Oral et écrit : liaison, élision.',
       4: '+Évolution du sens des mots selon les époques, néologie, emprunts. À l’oral, niveau courant plutôt que familier.',
       3: '+Variation selon le lieu, le contexte, le moyen de communication. À l’oral, mots de niveau soutenu.' },
       lots: ['niveaux-de-langue', 'liaisons', 'francais-ici-ailleurs', 'argot-jeunes', 'mots-ailleurs'] }] },
-  { dom: 'Lire et analyser les textes', ref: '', rows: [
-    { n: 'Langue littéraire et brevet', l: {
+  { dom: 'Lire et écrire les textes', ref: '', rows: [
+    { k: 'voix-haute', n: 'Lire à voix haute', nt: '', l: {
+      6: 'Lire avec fluidité, en respectant les groupes de mots, la ponctuation et les liaisons (130 mots par minute en moyenne) ; lire avec expressivité un texte de 10 à 20 lignes.',
+      5: 'Gagner en aisance : ressources de la voix ; s’enregistrer pour progresser.',
+      4: 'Lire un texte à voix haute, seul ou à plusieurs (scène de théâtre, poème enregistré).',
+      3: 'Mettre en voix de manière expressive un texte littéraire d’une page au moins.' },
+      lots: ['liaisons'] },
+    { k: 'comprendre', n: 'Comprendre un texte', nt: '', l: {
+      6: 'Dégager le sens global ; repérer les informations explicites et implicites ; justifier sa réponse en s’appuyant sur le texte.',
+      5: 'Se représenter ce qu’on lit et le reformuler ; repérer les informations explicites et implicites.',
+      4: 'Affiner la compréhension de l’implicite : ellipses, pensées des personnages, inférences.',
+      3: 'Expliquer ses stratégies pour comprendre des textes de plus en plus complexes.' },
+      lots: ['analyser-un-texte'] },
+    { k: 'litteraire', n: 'Langue littéraire et brevet', nt: 'L14', l: {
       6: '',
       5: 'Remarquer les effets de la langue littéraire.',
       4: 'Percevoir les effets des choix d’écriture (figures de style) ; réécritures.',
       3: 'Interpréter ces effets ; épreuve du brevet : questions de langue, réécriture, dictée.' },
       lots: ['figures-de-style', 'reecritures', 'dictees', 'brevet-langue'] },
-    { n: 'Le vocabulaire pour analyser les textes', l: {
+    { k: 'analyser', n: 'Le vocabulaire pour analyser les textes', nt: '', l: {
       6: 'Narrateur et personnages ; étapes du récit (conte) ; vers, strophe, rime ; fable et morale ; réplique et didascalie.',
       5: '+Point de vue du narrateur ; comédie et procédés comiques (Molière) ; monologue, aparté, quiproquo.',
       4: '+Nouvelle et chute, fantastique ; ellipse et retour en arrière ; formes poétiques (sonnet, alexandrin) ; thèse et argument.',
       3: '+Autobiographie ; registres lyrique et épique ; tragédie, double énonciation ; argumentation.' },
-      lots: ['analyser-un-texte', 'vocabulaire-theatre'] }] }
+      lots: ['analyser-un-texte', 'vocabulaire-theatre'] },
+    { k: 'main', n: 'Écrire à la main', nt: '', l: {
+      6: 'Copier un texte de façon lisible, régulière et soignée, sans erreur ; produire des textes lisibles et bien mis en forme.',
+      5: '',
+      4: '',
+      3: '' },
+      lots: [] }] }
 ];
 /* Référentiel détaillé des notions (lot 0 de la refonte des parcours du Laboratoire, validé par Augustin le 22/11/2026).
    Source : laboratoire/referentiel/notions.txt. Par notion : [id, nom, statuts 6ᵉ 5ᵉ 4ᵉ 3ᵉ (N nouveau, A approfondi, R rappel, - absent), étape FLE]. */
@@ -108051,15 +108127,19 @@ let nvLevel = null; /* niveau choisi sur la page (null = niveau du filtre de l�
 const nvNB = s => String(s).replace(/ ([:;!?])/g, ' $1'); /* espace fine insécable avant : ; ! ? */
 /* détail repliable sous chaque domaine : les notions du référentiel, avec leur statut par niveau */
 const NV_ST = { N: 'nouveau', A: 'approfondi', R: 'rappel' };
+/* Laboratoire (24/12/2026, Augustin : le tableau « devrait prendre en compte les parcours, les ateliers, les approfondissements, les fiches ») :
+   fcpages.js fournit nvPlus = { ligne(r, lv, lots), detail(id, lv) } ; r.nt = notions du référentiel travaillées par la ligne. */
+const NV_PLUS = typeof nvPlus === 'object' ? nvPlus : null;
+const nvCols = lv => (lv ? 3 : 6) - (NV_PLUS ? 1 : 0);
 function nvDetail(g, lv) {
   const L = NOTIONS_REF[g.ref]; if (!L) return '';
   const idx = n => LEVELS.indexOf(n);
   const st = (x, n) => { const c = x[2][idx(n)]; return c === '-' ? '<span class="nv-none">—</span>' : `<span class="nv-st nv-st-${c}">${NV_ST[c]}</span>`; };
   const list = L.filter(x => !lv || x[2][idx(lv)] !== '-');
   if (!list.length) return '';
-  const head = `<tr><th>Notion</th>${(lv ? [lv] : LEVELS).map(n => `<th>${lvLabel(n)}</th>`).join('')}<th>FLE</th></tr>`;
-  const rows = list.map(x => `<tr><td>${nvNB(x[1])}</td>${(lv ? [lv] : LEVELS).map(n => `<td>${st(x, n)}</td>`).join('')}<td>${x[3] || '<span class="nv-none">—</span>'}</td></tr>`).join('');
-  return `<tr class="nv-det"><td colspan="${lv ? 3 : 6}"><details><summary>Le détail des notions (${list.length})</summary><table class="nv-mini"><thead>${head}</thead><tbody>${rows}</tbody></table></details></td></tr>`;
+  const head = `<tr><th>Notion</th>${(lv ? [lv] : LEVELS).map(n => `<th>${lvLabel(n)}</th>`).join('')}<th>FLE</th>${NV_PLUS ? '<th>Parcours</th><th>Fiches</th>' : ''}</tr>`;
+  const rows = list.map(x => `<tr><td>${nvNB(x[1])}</td>${(lv ? [lv] : LEVELS).map(n => `<td>${st(x, n)}</td>`).join('')}<td>${x[3] || '<span class="nv-none">—</span>'}</td>${NV_PLUS ? NV_PLUS.detail(x[0], lv) : ''}</tr>`).join('');
+  return `<tr class="nv-det"><td colspan="${nvCols(lv)}"><details><summary>Le détail des notions (${list.length})</summary><table class="nv-mini"><thead>${head}</thead><tbody>${rows}</tbody></table></details></td></tr>`;
 }
 function notionsHTML(eleve, defLv) {
   const lv = nvLevel !== null ? nvLevel : (LEVELS.includes(defLv) ? defLv : '');
@@ -108067,23 +108147,23 @@ function notionsHTML(eleve, defLv) {
   const lotChips = r => {
     const ds = r.lots.map(byId).filter(d => d && (!lv || deckLevels(d).includes(lv)));
     if (!ds.length) return '<span class="nv-none">—</span>';
-    return `<span class="nv-lots">${ds.map(d => `<button class="nv-lot" ${eleve ? 'data-el-deck' : 'data-deck'}="${esc(d.id)}" title="${esc(levelsText(d) ? 'Niveaux : ' + levelsText(d) : '')}">${esc(d.name.replace(/::.*/, ''))}</button>`).join('')}</span>`;
+    return `<span class="nv-lots">${ds.map(d => `<button class="nv-lot" ${eleve ? 'data-el-deck' : 'data-deck'}="${esc(d.id)}" title="${esc(levelsText(d) ? 'Niveaux : ' + levelsText(d) : '')}">${esc(d.name.replace(/::.*/, '').replace(/ — (\S+)$/, '\u00a0—\u00a0$1'))}</button>`).join('')}</span>`;
   };
   const cell = s => !s ? '<span class="nv-none">—</span>' : s[0] === '+' ? `<span class="nv-new">nouveau</span> ${nvNB(s.slice(1))}` : nvNB(s);
   const syn = n => { const S = NOTIONS_SYN.lv[n]; return `<div class="nv-syn${lv === n ? ' on' : ''}"><div class="nv-syn-h"><b>${S.t}</b><span>${S.st}</span></div><p>${nvNB(S.d)}</p><ul>${S.li.map(x => `<li>${nvNB(x)}</li>`).join('')}</ul></div>`; };
-  const head = lv ? `<tr><th>Notion</th><th>En ${lvLabel(lv)}</th><th>Lots pour s’entrainer</th></tr>` : `<tr><th>Notion</th>${LEVELS.map(n => `<th>${lvLabel(n)}</th>`).join('')}<th>Lots</th></tr>`;
+  const head = lv ? `<tr><th>Notion</th><th>En ${lvLabel(lv)}</th>${NV_PLUS ? '' : '<th>Lots pour s’entrainer</th>'}</tr>` : `<tr><th>Notion</th>${LEVELS.map(n => `<th>${lvLabel(n)}</th>`).join('')}${NV_PLUS ? '' : '<th>Lots</th>'}</tr>`;
   const body = NOTIONS.map(g => {
     const rows = g.rows.filter(r => !lv || r.l[lv]);
     if (!rows.length) return '';
-    return `<tr class="nv-dom"><th colspan="${lv ? 3 : 6}">${g.dom}</th></tr>` + rows.map(r => `<tr><th class="nv-n" scope="row">${nvNB(r.n)}</th>${(lv ? [lv] : LEVELS).map(n => `<td data-lv="${lvLabel(n)}">${cell(r.l[n])}</td>`).join('')}<td class="nv-l">${lotChips(r)}</td></tr>`).join('') + nvDetail(g, lv);
+    return `<tr class="nv-dom"><th colspan="${nvCols(lv)}">${g.dom}</th></tr>` + rows.map(r => `<tr${NV_PLUS ? ' class="nv-haut"' : ''}><th class="nv-n" scope="row"${NV_PLUS && lv ? ' rowspan="2"' : ''}>${nvNB(r.n)}</th>${(lv ? [lv] : LEVELS).map(n => `<td data-lv="${lvLabel(n)}">${cell(r.l[n])}</td>`).join('')}${NV_PLUS ? `</tr><tr class="nv-r"><td colspan="${lv ? 1 : nvCols(lv)}">${NV_PLUS.ligne(r, lv, lotChips(r))}</td>` : `<td class="nv-l">${lotChips(r)}</td>`}</tr>`).join('') + nvDetail(g, lv);
   }).join('');
   return `<div class="res-page nv-page" data-eleve="${eleve ? 1 : 0}" data-def="${esc(defLv || '')}">
-    <div class="deck-head"><div class="deck-title"><div class="res-kicker">Programmes</div><h1>Notions par niveau</h1><div class="muted">${eleve ? 'Ce que tu apprends en étude de la langue, de la 6ᵉ à la 3ᵉ, et les lots pour t’entrainer.' : 'Les notions de langue à voir de la 6ᵉ à la 3ᵉ, d’après les textes officiels, et les lots de l’appli qui les travaillent.'}</div></div></div>
+    <div class="deck-head"><div class="deck-title"><div class="res-kicker">Programmes</div><h1>Notions par niveau</h1><div class="muted">${eleve ? 'Ce que tu apprends en étude de la langue, de la 6ᵉ à la 3ᵉ, et ' + (NV_PLUS ? 'où le travailler : parcours, approfondissement, ateliers, fiches et flashcards.' : 'les lots pour t’entrainer.') : 'Les notions de langue à voir de la 6ᵉ à la 3ᵉ, d’après les textes officiels, et les lots de l’appli qui les travaillent.'}</div></div></div>
     <section class="res-group"><h2>Synthèse des programmes</h2><p class="nv-intro">${nvNB(NOTIONS_SYN.intro)}</p><div class="nv-syns">${LEVELS.map(syn).join('')}</div></section>
     <section class="res-group"><h2>Tableau des notions</h2>
       <div class="nv-bar" role="group" aria-label="Choisir un niveau"><span>Niveau</span><button class="lv-chip ${lv ? '' : 'on'}" data-nv-lv="">Tous</button>${LEVELS.map(n => `<button class="lv-chip ${lv === n ? 'on' : ''}" data-nv-lv="${n}">${lvLabel(n)}</button>`).join('')}<span class="nv-leg"><span class="nv-new">nouveau</span> = notion nouvelle cette année-là</span></div>
       <div class="nv-scroll"><table class="nv-table ${lv ? 'nv-one' : 'nv-all'}"><thead>${head}</thead><tbody>${body}</tbody></table></div>
-      <p class="muted small">${eleve ? 'Touche un lot pour t’entrainer.' : 'Cliquer sur un lot l’ouvre.'}${lv ? '' : eleve ? ' Choisis ta classe pour une vue plus lisible.' : ' Choisir un niveau donne une vue plus lisible et ne garde que les lots de ce niveau.'}</p></section>
+      <p class="muted small">${NV_PLUS ? 'Touche une étape, une série, un atelier, une fiche ou un lot pour l’ouvrir.' : eleve ? 'Touche un lot pour t’entrainer.' : 'Cliquer sur un lot l’ouvre.'}${lv ? '' : eleve ? ' Choisis un niveau pour une vue plus lisible.' : ' Choisir un niveau donne une vue plus lisible et ne garde que les lots de ce niveau.'}</p></section>
     <p class="muted small res-src">Sources${' '}: ${NV_SRC}</p>
   </div>`;
 }
