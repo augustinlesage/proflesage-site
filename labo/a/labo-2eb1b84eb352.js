@@ -110695,8 +110695,8 @@ const LABO = (function () {
     p: t => `<p>${M(t)}</p>`,
     ex: l => `<ul class="fg-ex">${l.map(x => `<li>${M(x)}</li>`).join('')}</ul>`,
     tests: r => `<h3>Je teste</h3>${table(['Ce que je fais', 'La phrase', 'Après le test', 'Ce que j’en conclus'], r, 'fg-tests')}`,
-    /* tests en étapes numérotées, comme dans les leçons des parcours : [consigne et conclusion, phrase, phrase après le test] */
-    pas: r => `<h3>Je teste</h3><div class="cle-box fg-pas"><ol class="pas">${r.map(([t, a, b]) => `<li><div>${M(t)}</div><p class="fg-chaine">${M(a)} <span aria-hidden="true">→</span> ${M(b)}</p></li>`).join('')}</ol></div>`,
+    /* manipulations en étapes numérotées, comme dans les leçons des parcours : [consigne et conclusion, phrase, phrase après le test] */
+    pas: r => `<div class="cle-box fg-pas"><h3 class="fg-lab">Je manipule</h3><ol class="pas">${r.map(([t, a, b]) => `<li><div>${M(t)}</div><p class="fg-chaine">${M(a)} <span aria-hidden="true">→</span> ${M(b)}</p></li>`).join('')}</ol></div>`,
     tab: (h, r) => table(h, r),
     an: g => `<div class="fg-an">${g.map(([t, l, c]) => `<span class="fg-g${c ? ' k-' + c : ''}"><i class="ct">${M(t)}</i>${l ? `<small><span class="fg-t"><span>${M(l)}</span></span></small>` : ''}</span>`).join('')}</div>`,
     cartes: l => `<div class="fg-cs"${rang(l.length)}>${l.map(([t, d, x]) => `<div class="fg-c"><b class="fg-ct">${M(t)}</b><p>${M(d)}</p>${x ? `<p>${M(x)}</p>` : ''}</div>`).join('')}</div>`,
@@ -110847,7 +110847,7 @@ const LABO = (function () {
   h2 { margin: 1px 0 0; font-size: 18pt; line-height: 1.15; color: var(--m); }
   h3 { margin: 13px 0 5px; font-size: 12.5pt; color: var(--m); break-after: avoid; }
   p { margin: 4px 0; } sup { font-size: .68em; line-height: 0; }
-  i.ct { color: #1d5c96; } em.fx { font-style: inherit; font-weight: 700; color: #a5413a; } .etiq { display: inline-block; padding: 0 5px; border-radius: 4px; font-style: normal; font-weight: 600; line-height: 1.35; white-space: nowrap; } .fg-no { color: var(--m); } .etiq-p { white-space: nowrap; } .c2 { background: #fbe5d0; color: inherit; }
+  i.ct { color: #1d5c96; } em.fx { font-style: inherit; font-weight: 700; color: #a5413a; } .etiq { display: inline-block; padding: 0 5px; border-radius: 4px; font-style: normal; font-weight: 600; line-height: 1.35; white-space: nowrap; } .fg-no { color: var(--m); } .etiq-p { white-space: nowrap; } .c2 { background: #fbe5d0; color: #1d2430; }
   ol.pas { margin: 4px 0; padding-left: 18px; } ol.pas > li { margin: 5px 0; } ol.pas > li::marker { font-weight: 700; color: var(--m); } .fg-chaine { text-align: center; margin: 4px 0; }
   .fg-lab { display: block; font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--m); }
   .fg-def, .fg-att { margin: 7px 0; padding: 6px 11px; border-radius: 7px; break-inside: avoid; } .fg-def p, .fg-att p { margin: 1px 0 0; }
@@ -110863,7 +110863,7 @@ const LABO = (function () {
   .fg-ar ul { display: flex; justify-content: center; gap: 12px; list-style: none; margin: 0; padding: 0; } .fg-ar li { flex: 1 1 0; } .fg-ar li::before { content: ""; display: block; width: 1.3px; height: 9px; margin: 0 auto; background: var(--m); }
   .fg-ar li { position: relative; } .fg-ar li + li::after { content: ""; position: absolute; top: 0; right: 50%; width: calc(100% + 12px); height: 1.3px; background: var(--m); }
   .fg-br { display: table; margin: 0 auto 4px; font-size: 9.5pt; font-weight: 600; }
-  .fg-v { margin-top: 10px; padding: 1px 12px 5px; border-radius: 8px; background: #eef1f5; break-inside: avoid; } .fg-v h3 { margin-top: 5px; } .fg-v ol { margin: 3px 0; padding-left: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 26px; } .fg-v li.long { grid-column: 1 / -1; } .sans-rep li.long .fg-r { height: 14mm; } .sans-rep li.long .fg-r::after { content: ""; display: block; height: 7mm; border-bottom: 1.2pt dotted #7a8492; } .fg-v li { margin: 3px 0; } .fg-v li::marker { font-weight: 700; }
+  .fg-v { margin-top: 10px; padding: 1px 12px 5px; border-radius: 8px; background: #eef1f5; break-inside: avoid; } .fg-v h3 { margin-top: 5px; } .fg-pas h3 { margin-top: 0; font-size: 12.5pt; text-transform: none; letter-spacing: 0; } .fg-v ol { margin: 3px 0; padding-left: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 26px; } .fg-v li.long { grid-column: 1 / -1; } .sans-rep li.long .fg-r { height: 14mm; } .sans-rep li.long .fg-r::after { content: ""; display: block; height: 7mm; border-bottom: 1.2pt dotted #7a8492; } .fg-v li { margin: 3px 0; } .fg-v li::marker { font-weight: 700; }
   .fg-r { font-weight: 600; } .fg-r::before { content: "→ "; } .sans-rep .fg-r { display: block; height: 6.2mm; border-bottom: 1.2pt dotted #7a8492; } .sans-rep .fg-r > *, .sans-rep .fg-r::before { display: none; } .sans-rep .fg-r { font-size: 0; }
   .trous .fg-t { display: inline-block; border-bottom: 1.2pt dotted #4a5563; line-height: 1.2; } .trous .fg-t > span { visibility: hidden; letter-spacing: .28em; } .trous .fg-g small { min-width: 100%; text-align: center; } .trous .fg-g small .fg-t { min-width: 22mm; }
   p, li, td, th { text-wrap: pretty; } h2, h3 { text-wrap: balance; } .un { white-space: nowrap; } .fg-v ol { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .fg-tests td:last-child { min-width: 34mm; } .fg-v ol.une { grid-template-columns: 1fr; }
