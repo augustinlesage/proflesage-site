@@ -189,6 +189,8 @@ footer a{color:var(--muted)}
    Spécificité nulle (:where) : une marge posée ailleurs reste prioritaire. */
 :where(.p-row,.row,.field,label,textarea,select,input:not([type=checkbox],[type=radio])):where(:has(textarea,select,input:not([type=checkbox],[type=radio])),textarea,select,input,.field)+:where(.row,.p-row):where(:has(>:is(.btn,button):first-child)),
 :where(.field,textarea,select,input:not([type=checkbox],[type=radio]))+:where(.btn,button){margin-top:1rem}
+/* mot en italique ou exposant dans un bouton : sur la même ligne que le reste du texte */
+:where(.btn,.chemin)>:where(i,em):not(:empty){margin-inline:0;vertical-align:baseline}:where(.btn,.chemin)>sup{margin-inline:0;vertical-align:super}
 .muted{color:var(--muted)}
 .small{font-size:.85rem}
 .empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--r)}
