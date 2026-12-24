@@ -1598,14 +1598,16 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
 .fg-to{width:.95em;height:.57em;vertical-align:middle;position:relative;top:-.07em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .fg-r>.fg-to{margin-right:.45em}
 /* remplacement : groupe encadré relié au mot qui le remplace ; sur un écran étroit ou en mode Dys, la flèche simple revient */
-.fg-lien .rel{position:relative;display:inline-block;line-height:1.25;vertical-align:baseline}.fg-lien .ent{padding:0 .3em;outline:1.5px solid var(--m,#b25751);border-radius:.4em}
-.fg-lien.fg-chaine{padding-bottom:.75em}.fg-lien .lg{white-space:nowrap}.fg-lien .cib{margin-left:1.1em}.fg-lien .mil{margin-left:.45em}.fg-lien .mil .fg-to{display:none}
+.fg-lien .rel{position:relative;display:inline-block;line-height:1.25;vertical-align:baseline}.fg-lien .ent{margin:0 .1em;padding:0 .3em;outline:1.5px solid var(--m,#b25751);border-radius:.4em}
+.fg-lien.fg-chaine{padding-bottom:.75em}.fg-lien .lg{white-space:nowrap}.fg-lien .b{margin-left:1.4em}.fg-lien .mil{white-space:pre}.fg-lien .fl{display:none}
 .fg-lien .rel::after{content:"";position:absolute;top:calc(100% + 1.5px);height:.5em;border:0 solid var(--m,#b25751);border-bottom-width:1.5px}
-.fg-lien .ent::after{left:50%;right:0;border-left-width:1.5px;border-bottom-left-radius:.35em}.fg-lien .mil::after{left:-.5em;right:-1.6em}.fg-lien .cib::after{left:-.5em;right:50%;border-right-width:1.5px;border-bottom-right-radius:.35em}
-.fg-lien .cib::before{content:"";position:absolute;left:50%;top:calc(100% + 1.5px);width:.62em;height:.42em;margin-left:calc(-.31em - .75px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 6.5 6 1.5l4.5 5' fill='none' stroke='%23b25751' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.fg-lien .ent::after{left:50%;right:-.1em;border-left-width:1.5px;border-bottom-left-radius:.35em}.fg-lien .mil::after{left:0;right:0}.fg-lien .cib::after{left:0;right:50%;border-right-width:1.5px;border-bottom-right-radius:.35em}
+.fg-lien .av::after{left:-1.9em}.fg-lien .cib::before{content:"";position:absolute;left:50%;top:calc(100% + 1.5px);width:.62em;height:.42em;margin-left:calc(-.31em - .75px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 6.5 6 1.5l4.5 5' fill='none' stroke='%23b25751' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 .fg-pas ol.pas>li{align-items:start}.fg-pas ol.pas:not(.seul)>li>div{margin-top:calc((1.9rem - 1.55em)/2);margin-top:calc((1.9rem - 1lh)/2)}
-@media (max-width:620px){.fg-lien.fg-chaine{padding-bottom:0}.fg-lien .rel::after,.fg-lien .cib::before{display:none}.fg-lien .mil .fg-to{display:inline}.fg-lien .cib{margin-left:0}.fg-lien .lg{white-space:normal}.fg-lien .mil{display:inline}}
-.dys .fg-lien.fg-chaine{padding-bottom:0}.dys .fg-lien .rel::after,.dys .fg-lien .cib::before{display:none}.dys .fg-lien .mil .fg-to{display:inline}.dys .fg-lien .cib{margin-left:0}
+@media (max-width:620px){.fg-lien.fg-chaine{padding-bottom:0}.fg-lien .rel::after,.fg-lien .cib::before{display:none}.fg-lien .fl{display:inline}.fg-lien .b{margin-left:0}.fg-lien .lg{white-space:normal}.fg-lien .mil{display:inline;white-space:normal}}
+.fg-pas{container:fgpas/inline-size}
+@container fgpas (max-width:640px){.fg-lien.fg-chaine{padding-bottom:0}.fg-lien .rel::after,.fg-lien .cib::before{display:none}.fg-lien .fl{display:inline}.fg-lien .b{margin-left:0}.fg-lien .lg{white-space:normal}.fg-lien .mil{display:inline;white-space:normal}}
+.dys .fg-lien.fg-chaine{padding-bottom:0}.dys .fg-lien .rel::after,.dys .fg-lien .cib::before{display:none}.dys .fg-lien .fl{display:inline}.dys .fg-lien .b{margin-left:0}
 .fg-pas ol.pas.seul>li{grid-template-columns:minmax(0,1fr)}.fg-pas ol.pas.seul>li::before{display:none}.fg-pas ol.pas.seul .fg-chaine{grid-column:1}
 .fg-pas ol.pas{margin:0}.fg-pas ol.pas>li{display:grid;grid-template-columns:1.9rem minmax(0,1fr);column-gap:.7rem;align-items:start;padding-left:0}
 .fg-pas ol.pas>li::before{position:static}.fg-pas .fg-chaine{grid-column:2}
@@ -1677,6 +1679,7 @@ html.dys .fg ul.fg-ex{list-style-type:"› "}
 .fg-fl>span{opacity:.35}
 .fg-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 html.dys .fg-dom li a,html.dys .fg,html.dys .fg-dom,html.dys .fg-c,html.dys .fg-n,html.dys .fg-def,html.dys .fg .fg-pas,html.dys .fg[data-id] .fg-def,html.dys .fg[data-id] .fg-v,html.dys .fg[data-id] .fg-dif{border-color:var(--ink)}
+@media (min-width:641px) and (max-width:860px){.fg-tw table{font-size:.86rem}.fg-tw th,.fg-tw td{padding:6px 5px}.fg.trous .fg-tw .fg-t{white-space:normal}.fg-ar ul{gap:8px}.fg-ar li{min-width:0}}
 @media (max-width:640px){
   .fg{padding:14px 14px 16px}.fg.trous .fg-t{max-width:calc(100% - .6em);white-space:normal;overflow-wrap:anywhere}.fg.trous .fg-g .fg-t{max-width:none;white-space:nowrap}
   .fg-tw{overflow:visible}.fg-tw table,.fg-tw tbody,.fg-tw tr,.fg-tw td{display:block}.fg-tw thead{display:none}
