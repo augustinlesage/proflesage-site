@@ -115826,9 +115826,10 @@ const LABO = (function () {
   const tracer = R => R.querySelectorAll('.fg-lien').forEach(p => {
     p.querySelectorAll('.fg-fil').forEach(x => x.remove()); p.classList.remove('simple');
     const e = p.querySelector('.ent'), c = p.querySelector('.cib'); if (!p.offsetWidth || p.querySelector('.fl').getClientRects().length) return; /* écran étroit, mode Dys : flèche simple */
-    const P = p.getBoundingClientRect(), a = e.getBoundingClientRect(), b = c.getBoundingClientRect(), u = parseFloat(getComputedStyle(p).fontSize) * P.width / p.offsetWidth, r = v => Math.round(v * 100) / 100;
+    /* fiche à compléter : la pointe vise le milieu des pointillés, pas celui du groupe entier (« Il faut … ») */
+    const T = p.closest('.trous') && c.querySelector('.fg-t'), P = p.getBoundingClientRect(), a = e.getBoundingClientRect(), b = c.getBoundingClientRect(), v = T ? T.getBoundingClientRect() : b, u = parseFloat(getComputedStyle(p).fontSize) * P.width / p.offsetWidth, r = v => Math.round(v * 100) / 100;
     if (Math.abs(a.top - b.top) > u || b.right > P.right + 1) { p.classList.add('simple'); return; }
-    const x1 = r(a.left + a.width / 2 - P.left), x2 = r(b.left + b.width / 2 - P.left), y1 = r(a.bottom - P.top + u * .09), y2 = r(b.bottom - P.top + u * .12), y = r(Math.max(y1, y2) + u * .66), q = r(u * .22), h = r(u * .27);
+    const x1 = r(a.left + a.width / 2 - P.left), x2 = r(v.left + v.width / 2 - P.left), y1 = r(a.bottom - P.top + u * .09), y2 = r(b.bottom - P.top + u * .12), y = r(Math.max(y1, y2) + u * .66), q = r(u * .22), h = r(u * .27);
     p.insertAdjacentHTML('beforeend', `<svg class="fg-fil" viewBox="0 0 ${r(P.width)} ${r(P.height)}" preserveAspectRatio="none" aria-hidden="true"><path d="M${x1} ${y1}V${r(y - q)}Q${x1} ${y} ${r(x1 + q)} ${y}H${r(x2 - q)}Q${x2} ${y} ${x2} ${r(y - q)}V${y2}M${r(x2 - h)} ${r(y2 + h)}L${x2} ${y2}L${r(x2 + h)} ${r(y2 + h)}"/></svg>`);
   });
   const etapesPas = r => r.length ? `<ol class="pas${r.length > 1 ? '' : ' seul'}">${r.map(([t, a, b]) => `<li><div>${M(t)}</div>${lien(a, b) || `<p class="fg-chaine"><span class="fg-demi">${M(a)} ${FL}</span> <span class="fg-demi">${M(b)}</span></p>`}</li>`).join('')}</ol>` : '';
