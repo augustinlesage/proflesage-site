@@ -1867,6 +1867,15 @@ html.dys :is(.ree-t,.ree-rendu,.ree-copie textarea){font-family:inherit}
 .nv-table .nv-dom th{background:var(--soft);color:var(--brand);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;padding-top:10px}
 .nv-new{display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:0 6px;border-radius:99px;background:var(--acc);color:var(--acc-ink);vertical-align:1px}
 .nv-none{color:var(--muted)}
+.nv-table .nv-haut>*{border-bottom:0;padding-bottom:4px}.nv-table.nv-one .nv-haut>.nv-n{border-bottom:1px solid var(--line)}.nv-r>td{padding-top:4px!important;padding-bottom:12px!important}
+.nv-rs{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:12px 18px}
+.nv-rs h4{margin:0 0 5px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.nv-rs ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}.nv-rs li{margin:0;line-height:1.35}.nv-rs li a{font-size:13px}
+.nv-rs .nv-se{display:block;font-size:12px;color:var(--muted)}.nv-rs .nv-se a{font-size:12px;color:var(--muted)}.nv-rs .nv-se a:hover{color:var(--brand)}
+.nv-ni{display:inline-block;min-width:2.1em;margin-right:5px;padding:0 5px;border-radius:99px;background:var(--soft);color:var(--muted);font-size:11px;font-weight:700;text-align:center}
+.nv-plus>summary{cursor:pointer;font-size:12.5px;padding:2px 0}.nv-plus>summary b{color:var(--brand)}.nv-plus>summary span{color:var(--muted)}.nv-plus[open]>summary{margin-bottom:10px}
+.nv-lot{text-wrap:balance}.nv-table.nv-all .nv-mini td:last-child{width:22%}.nv-mini .nv-pa a{display:inline-block;margin:1px 8px 1px 0}
+@media (max-width:900px){.nv-rs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:640px){.nv-rs{grid-template-columns:minmax(0,1fr)}.nv-det td{overflow-x:auto}.nv-table.nv-one .nv-haut{border-bottom:0}.nv-table.nv-one .nv-haut>.nv-n{border-bottom:0}}
 .nv-det td{padding:4px 10px 10px;background:var(--panel)}.nv-det summary{cursor:pointer;color:var(--brand);font-size:12.5px;font-weight:600;padding:4px 0}
 .nv-mini{border-collapse:collapse;width:100%;font-size:12.5px;margin-top:4px}.nv-mini th,.nv-mini td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}.nv-mini thead th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:none;position:static}
 .nv-st{font-size:11.5px;white-space:nowrap}.nv-st-N{font-weight:700;color:var(--brand)}.nv-st-A{font-style:italic}.nv-st-R{color:var(--muted)}
