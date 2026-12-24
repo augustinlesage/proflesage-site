@@ -1609,6 +1609,8 @@ html:not(.dys) .fg[data-id="verbe-conjugue"] i.ct{font-family:"Playpen Sans",Int
 .fg[data-id="verbe-conjugue"] .fg-lab{font-size:.95rem;text-transform:none;letter-spacing:0}
 .fg-lab{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--m,var(--ink));margin-bottom:3px}
 .fg-def{border:1px solid var(--m,var(--icon));border-left-width:5px;border-radius:10px;padding:11px 15px}
+.fg[data-id="verbe-conjugue"] .fg-def{position:relative;margin-top:26px;padding:20px 15px 12px}
+.fg[data-id="verbe-conjugue"] .fg-def>.fg-lab{position:absolute;top:0;left:14px;transform:translateY(-50%);margin:0;padding:2px 13px 3px;border-radius:99px;background:var(--m,var(--ink));color:var(--sheet);font-size:.88rem;line-height:1.4;white-space:nowrap}
 .fg-att{background:color-mix(in srgb,var(--err) 9%,var(--sheet));border-radius:10px;padding:11px 15px}
 .fg-att .fg-lab{color:var(--err)}
 .fg-as{background:color-mix(in srgb,#3c8b55 11%,var(--sheet))}
