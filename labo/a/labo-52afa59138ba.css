@@ -1640,7 +1640,7 @@ html.dys .fg ul.fg-ex{list-style-type:"› "}
 .fg-ex{padding-left:20px}
 .fg-ex li{margin:3px 0}
 .fg-tw{overflow-x:auto}
-.fg-tw table{width:auto;max-width:100%;border-collapse:collapse;font-size:.95rem}
+.fg-tw table{width:auto;max-width:100%;margin-inline:auto;border-collapse:collapse;font-size:.95rem}
 .fg-tw th,.fg-tw td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top}
 .fg-tw table.aere :is(th,td){padding-right:28px}
 .fg-tw th .fg-leg{font-weight:400}
