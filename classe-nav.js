@@ -173,7 +173,8 @@ function construireNav(){
 const RAIL_AUTO = 1180, TIROIR = 600;
 /* Sur les autres pages du site (Lire au collège, Laboratoire, Les mots nouveaux), le menu est toujours réduit à l’ouverture :
    le bouton l’agrandit pour la visite en cours seulement, rien n’est mémorisé */
-const APPS = !!window.CLASSE_BASE; let railApps = "1";
+/* sauf la page « Fiches » (/fiches/), qui se présente comme une page du site : menu ouvert, comme à l’accueil (Augustin, 24/12/2026) */
+const APPS = !!window.CLASSE_BASE && !window.FICHES_SITE; let railApps = "1";
 const SOURIS = matchMedia("(any-hover:hover) and (any-pointer:fine)");
 /* certains navigateurs (Safari) n’annoncent pas toujours la souris : le premier mouvement de souris réel suffit */
 let sourisVue = false;
