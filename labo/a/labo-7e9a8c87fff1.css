@@ -1671,7 +1671,7 @@ html.dys .fg ul.fg-ex{list-style-type:"› "}
 .fg-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 html.dys .fg-dom li a,html.dys .fg,html.dys .fg-dom,html.dys .fg-c,html.dys .fg-n,html.dys .fg-def,html.dys .fg .fg-pas,html.dys .fg[data-id] .fg-def,html.dys .fg[data-id] .fg-v,html.dys .fg[data-id] .fg-dif{border-color:var(--ink)}
 @media (max-width:640px){
-  .fg{padding:14px 14px 16px}.fg .etiq-p:has(.fg-t){white-space:normal}.fg.trous .fg-t{max-width:100%;overflow-wrap:anywhere}
+  .fg{padding:14px 14px 16px}.fg.trous .fg-t{max-width:calc(100% - .6em);white-space:normal;overflow-wrap:anywhere}
   .fg-tw{overflow:visible}.fg-tw table,.fg-tw tbody,.fg-tw tr,.fg-tw td{display:block}.fg-tw thead{display:none}
   .fg-tw tr{border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:8px;background:var(--paper)}.fg-tw tr:last-child{margin-bottom:0}
   .fg-tw td{border:0;padding:3px 0}.fg-tw td[data-l]::before{content:attr(data-l);display:block;font-size:.72rem;font-weight:700;color:var(--muted)}
