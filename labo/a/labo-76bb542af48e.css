@@ -1672,6 +1672,12 @@ html.dys .fg[data-id="verbe-conjugue"] ul{list-style-type:"› "}
 .fg-chg-f{display:grid;grid-template-columns:2em 1fr;column-gap:4px}.fg-chg-f .fc{grid-row:span 2;width:1.8em;height:1.3em;margin-top:.3em}.fg-chg-f i{grid-column:2}
 .fg p,.fg li,.fg td{text-wrap:pretty}.fg h2,.fg h3{text-wrap:balance}
 .fg-suite{display:flex;flex-direction:column;gap:10px}
+.fg header{position:relative;padding-right:96px}.fg header p{text-wrap:balance}
+.fg-fl{position:absolute;top:0;right:0;display:flex;gap:8px}
+.fg-fl>*{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;color:var(--m,var(--ink));background:var(--sheet)}
+.fg-fl>a:hover{background:color-mix(in srgb,var(--m,var(--icon)) 10%,var(--sheet));border-color:var(--m,var(--icon))}
+.fg-fl>a:focus-visible{outline:2px solid var(--m,var(--icon));outline-offset:2px}
+.fg-fl>span{opacity:.35}
 .fg-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 html.dys .fg-dom li a,html.dys .fg,html.dys .fg-dom,html.dys .fg-c,html.dys .fg-n,html.dys .fg-def,html.dys .fg .fg-pas,html.dys .fg[data-id] .fg-def,html.dys .fg[data-id] .fg-v,html.dys .fg[data-id] .fg-dif{border-color:var(--ink)}
 @media (max-width:640px){

@@ -110654,6 +110654,8 @@ const LABO = (function () {
   /* tri « par progression » (numéroté, ordre de FICHES_PROG) ou « par notion » (domaines) */
   const PROG = window.FICHES_PROG || {}, tri = () => lire('labo.fiches.tri') === 'notion' ? 'notion' : 'prog';
   const ordre = n => { const p = PROG[n] || [], r = f => { const i = p.indexOf(f.id); return i < 0 ? 999 : i; }; return du(n).slice().sort((a, b) => r(a) - r(b)); };
+  /* fiches dans l'ordre affiché par la liste : progression, ou notion par notion */
+  const suite = n => tri() === 'prog' ? ordre(n) : Object.keys(DOMS).flatMap(d => du(n).filter(f => f.dom === d));
   const numero = (f, n) => ordre(n).indexOf(f) + 1;
   /* la page ne contient que la version à compléter (fiches_proteger.js) : la version complète est demandée au serveur, avec le mot de passe enseignant */
   let complet = null;
@@ -110736,6 +110738,9 @@ const LABO = (function () {
   const ICO = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>';
   const choixNiv = (n, dispo) => `<div class="levels" role="group" aria-label="Niveau de la fiche">${NIV.map(k => `<button type="button" data-fg-niv="${k}" aria-pressed="${k === n}"${dispo.includes(k) ? '' : ' disabled title="Notion étudiée plus tard"'}>${k}ᵉ</button>`).join('')}</div>`;
 
+  const chevron = p => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
+  const CHEV = { '-1': chevron('m15 5-7 7 7 7'), 1: chevron('m9 5 7 7-7 7') };
+
   function liste() {
     const n = niveau(), l = du(n);
     return `${L.fcpBar('fiches')}<div class="page-h"><h2>Fiches de langue</h2><p>Grammaire, conjugaison, vocabulaire et texte${NB}: l’essentiel d’une notion sur une page, ce qu’il faut retenir, les tests, les pièges et de quoi vérifier.</p></div>
@@ -110745,13 +110750,14 @@ const LABO = (function () {
   function vue(id) {
     const f = F.find(x => x.id === id); if (!f) return liste();
     let n = niveau(); if (!f.niv.includes(n)) n = NIV.filter(k => f.niv.includes(k)).sort((a, b) => Math.abs(a - n) - Math.abs(b - n))[0];
-    const l = tri() === 'prog' ? ordre(n) : du(n), k = l.indexOf(f), d = DOMS[f.dom], tr = trous(), P = prof();
+    const l = suite(n), k = l.indexOf(f), d = DOMS[f.dom], tr = trous(), P = prof();
     const lien = (g, s, sens) => g ? `<a class="btn ghost small" href="#fiches-${g.id}" title="${esc(g.t)}">${sens < 0 ? '‹' + NB : ''}${s}${sens > 0 ? NB + '›' : ''}</a>` : '<span></span>';
+    const fleche = (g, s, t, ch) => g ? `<a href="#fiches-${g.id}" data-fg-aller="${s}" aria-label="${t}${NB}: ${esc(g.t)}" title="${t}${NB}: ${esc(g.t)} (touche ${ch})">${CHEV[s]}</a>` : `<span aria-hidden="true">${CHEV[s]}</span>`;
     return `${L.fcpBar('fiches')}<p class="fg-retour"><a href="#fiches">Toutes les fiches</a></p>
     <div class="fg-barre">${choixNiv(n, f.niv)}${P ? `<div class="levels" role="group" aria-label="Version de la fiche"><button type="button" data-fg-tr="0" aria-pressed="${!tr}">Complète</button><button type="button" data-fg-tr="1" aria-pressed="${tr && !avecEx()}">À compléter</button><button type="button" data-fg-tr="2" aria-pressed="${avecEx()}">Avec exercices</button></div>` : ''}<button type="button" class="btn ghost small" data-fg-imp="${f.id}">${ICO}${NB}Imprimer</button></div>
     ${tr ? `<p class="small muted fg-aide">${P ? 'Cherche le mot qui manque, puis touche le trou pour vérifier.' : `Cherche le mot qui manque à chaque trou. Imprime la fiche pour la compléter${NB}: la correction se fait en classe.`}</p>` : ''}
     ${P && avecEx() ? (x => `<p class="small muted fg-aide">${x.l.length ? `Au verso de la fiche imprimée${NB}: des exercices tirés de ${x.st.map(t => `«${NB}${esc(t)}${NB}»`).join(' et de ')}.` : `Aucun exercice sur cette notion en ${n}ᵉ pour l’instant${NB}: la fiche s’imprime sans verso.`}</p>`)(exercices(f, n)) : ''}
-    <article class="fg m-${d[1]}${tr ? ' trous' : ''} sans-rep" data-id="${f.id}"><header><p>Fiche ${numero(f, n)} · ${ONGLET(f)} · ${d[0]} · ${n}ᵉ</p><h2>${titre(f)}</h2></header>${avecBouton(corps(f, n), P)}</article>
+    <article class="fg m-${d[1]}${tr ? ' trous' : ''} sans-rep" data-id="${f.id}"><header><p>Fiche ${numero(f, n)} · ${ONGLET(f)} · ${d[0]} · ${n}ᵉ</p><h2>${titre(f)}</h2><nav class="fg-fl" aria-label="Changer de fiche">${fleche(l[k - 1], '-1', 'Fiche précédente', '←')}${fleche(l[k + 1], '1', 'Fiche suivante', '→')}</nav></header>${avecBouton(corps(f, n), P)}</article>
     ${etapes(f, n)}<div class="fg-nav">${lien(l[k - 1], 'Fiche précédente', -1)}${lien(l[k + 1], 'Fiche suivante', 1)}</div>`;
   }
   L.vues.fiches = h => h === 'fiches' ? liste() : /^fiches-/.test(h) ? vue(h.slice(7)) : null;
@@ -110769,6 +110775,18 @@ const LABO = (function () {
     else if (b.dataset.fgImp) imprimer(b.dataset.fgImp);
     else if ('fgRep' in b.dataset) { const s = b.closest('.fg').classList.toggle('sans-rep'); b.textContent = s ? 'Voir les réponses' : 'Cacher les réponses'; }
     else ouvrirTrou(b);
+  });
+  /* flèches ‹ › de la fiche, et touches ← → du clavier (Augustin, 24/12/2026) : la flèche reste sous la souris ; si le titre n'était plus visible, la page remonte */
+  const aller = a => {
+    const s = a.dataset.fgAller, y = window.scrollY, foc = document.activeElement === a, vu = a.getBoundingClientRect().top >= 0;
+    window.addEventListener('hashchange', () => { if (vu) window.scrollTo(0, y); if (foc) refocus(`[data-fg-aller="${s}"]`); }, { once: true });
+    location.hash = a.getAttribute('href');
+  };
+  document.addEventListener('click', e => { const a = e.target.closest('a[data-fg-aller]'); if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.button) { e.preventDefault(); aller(a); } });
+  document.addEventListener('keydown', e => {
+    if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented || !/^#fiches-/.test(location.hash)) return;
+    if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable="true"],dialog,[role="dialog"]') || document.querySelector('dialog[open]')) return;
+    const a = document.querySelector(`a[data-fg-aller="${e.key === 'ArrowLeft' ? '-1' : '1'}"]`); if (a) { e.preventDefault(); aller(a); }
   });
   const refocus = s => { const b = document.querySelector(s); if (b) b.focus({ preventScroll: true }); };
 
