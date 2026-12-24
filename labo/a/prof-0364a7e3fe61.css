@@ -1589,7 +1589,7 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
 .fg span.etiq{padding:0 6px;line-height:1.45;white-space:nowrap;color:var(--ink)}
 .fg.trous :is(.etiq,.fx) .fg-t{min-width:2.2em;border-bottom-color:currentColor;background:none}
 .fg .fg-v span.etiq{padding:0 4px}
-.fg .etiq-p{white-space:nowrap}
+.fg .etiq-p{white-space:nowrap}.fg-demi{display:inline-block}
 .fg[data-id="verbe-conjugue"] ul{list-style-type:"›\00a0\00a0"}
 .fg[data-id="verbe-conjugue"] ul>li::marker{color:var(--muted)}
 .fg b.fg-no{color:var(--m,var(--ink))}
@@ -1606,9 +1606,19 @@ html:not(.dys) .fg[data-id="verbe-conjugue"] i.ct{font-family:"Playpen Sans",Int
 .fg[data-id="verbe-conjugue"] .fg-lab{font-size:1rem;text-transform:none;letter-spacing:0}
 .fg-lab{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--m,var(--ink));margin-bottom:3px}
 .fg-def{border:1px solid var(--m,var(--icon));border-left-width:5px;border-radius:10px;padding:11px 15px}
-.fg[data-id="verbe-conjugue"] :is(.fg-def,.fg-pas){position:relative;margin-top:22px;padding:16px 15px 12px}
+.fg[data-id="verbe-conjugue"] :is(.fg-def,.fg-pas,.fg-v,.fg-dif){position:relative;margin-top:22px;padding:16px 15px 12px}
 .fg[data-id="verbe-conjugue"] .fg-pas{border:1px solid var(--m,var(--icon));border-left-width:5px;border-radius:10px;padding-top:20px}
-.fg[data-id="verbe-conjugue"] :is(.fg-def,.fg-pas)>.fg-lab{position:absolute;top:0;left:7px;transform:translateY(-50%);margin:0;padding:0 8px;background:var(--sheet);line-height:1.4;white-space:nowrap}
+.fg[data-id="verbe-conjugue"] :is(.fg-def,.fg-pas,.fg-v,.fg-dif)>.fg-lab{position:absolute;top:0;left:7px;transform:translateY(-50%);margin:0;padding:0 8px;background:var(--sheet);line-height:1.4;white-space:nowrap}
+.fg[data-id="verbe-conjugue"] .fg-def{border-color:var(--ct)}.fg[data-id="verbe-conjugue"] .fg-def>.fg-lab{color:var(--ct)}
+.fg[data-id="verbe-conjugue"] .fg-v{--v:color-mix(in srgb,#3c8b55 72%,var(--ink));--vf:color-mix(in srgb,#3c8b55 10%,var(--sheet));background:var(--vf);border:1px solid var(--v);border-left-width:5px;border-radius:10px;padding-top:20px}
+.fg[data-id="verbe-conjugue"] .fg-v>.fg-lab{color:var(--v);background:linear-gradient(var(--sheet) 50%,var(--vf) 50%)}
+.fg[data-id="verbe-conjugue"] .fg-def>.fg-tw{margin-top:10px}.fg[data-id="verbe-conjugue"] .fg-def th{background:color-mix(in srgb,var(--ct) 9%,var(--sheet))}
+html.dys .fg[data-id="verbe-conjugue"] ul{list-style-type:"› "}
+.fg[data-id="verbe-conjugue"] .fg-dif{--d:color-mix(in srgb,#c8372f 88%,var(--ink));--df:color-mix(in srgb,#c8372f 9%,var(--sheet));display:flex;flex-direction:column;gap:9px;background:var(--df);border:1px solid var(--d);border-left-width:5px;border-radius:10px;padding-top:20px}
+.fg[data-id="verbe-conjugue"] .fg-dif>*{margin:0}.fg[data-id="verbe-conjugue"] .fg-dif>.fg-ex+p{margin-top:7px}.fg[data-id="verbe-conjugue"] .fg-dif>.fg-att{background:var(--sheet)}
+.fg[data-id="verbe-conjugue"] .fg-dif>.fg-lab{color:var(--d);background:linear-gradient(var(--sheet) 50%,var(--df) 50%)}
+:root[data-theme="dark"] .fg[data-id="verbe-conjugue"] .fg-dif{--d:#f2776f}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fg[data-id="verbe-conjugue"] .fg-dif{--d:#f2776f}}
+@media (max-width:480px){.fg[data-id="verbe-conjugue"] .fg-dif{padding-inline:11px 8px}.fg[data-id="verbe-conjugue"] .fg-dif>.fg-lab{left:3px}.fg[data-id="verbe-conjugue"] .fg-dif ul{padding-left:14px}.fg[data-id="verbe-conjugue"] .fg-dif span.etiq{padding:0 4px}}
 .fg[data-id="verbe-conjugue"] .fg-pas>.fg-lab{background:linear-gradient(var(--sheet) 50%,var(--paper) 50%)}
 .fg-att{background:color-mix(in srgb,var(--err) 9%,var(--sheet));border-radius:10px;padding:11px 15px}
 .fg-att .fg-lab{color:var(--err)}
@@ -1639,7 +1649,7 @@ html:not(.dys) .fg[data-id="verbe-conjugue"] i.ct{font-family:"Playpen Sans",Int
 .fg-ar li{position:relative}.fg-ar li+li::after{content:"";position:absolute;top:0;right:50%;width:calc(100% + 16px);height:2px;background:var(--m,var(--icon))}
 .fg-br{display:table;margin:0 auto 6px;font-size:.9rem;font-weight:600}
 .fg-v{background:var(--soft);border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
-.fg-v h3{margin:0}
+.fg-v h3{margin:0;font-size:1.08rem;text-transform:none;letter-spacing:0}
 .fg-v ol{margin:0;padding-left:22px}
 .fg-v li{margin:4px 0}
 .fg-r{display:block;font-weight:600}
@@ -1658,7 +1668,7 @@ html:not(.dys) .fg[data-id="verbe-conjugue"] i.ct{font-family:"Playpen Sans",Int
 .fg p,.fg li,.fg td{text-wrap:pretty}.fg h2,.fg h3{text-wrap:balance}
 .fg-suite{display:flex;flex-direction:column;gap:10px}
 .fg-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-html.dys .fg-dom li a,html.dys .fg,html.dys .fg-dom,html.dys .fg-c,html.dys .fg-n,html.dys .fg-def,html.dys .fg .fg-pas{border-color:var(--ink)}
+html.dys .fg-dom li a,html.dys .fg,html.dys .fg-dom,html.dys .fg-c,html.dys .fg-n,html.dys .fg-def,html.dys .fg .fg-pas,html.dys .fg[data-id] .fg-v,html.dys .fg[data-id] .fg-dif{border-color:var(--ink)}
 @media (max-width:640px){
   .fg{padding:14px 14px 16px}
   .fg-tw{overflow:visible}.fg-tw table,.fg-tw tbody,.fg-tw tr,.fg-tw td{display:block}.fg-tw thead{display:none}
