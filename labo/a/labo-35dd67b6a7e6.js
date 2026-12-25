@@ -115850,7 +115850,7 @@ const LABO = (function () {
     /* seulement sur le papier : à l’écran, le schéma cliquable le montre */
     papier: l => l.map(b => TYPES[b[0]](...b.slice(1)).replace(/^<(\w+)(?: class="([^"]*)")?/, '<$1 class="$2 fg-papier"')).join(''),
     /* à droite du schéma cliquable, à l’écran seulement : chaque bulle touchée fait avancer l’analyse des phrases (Augustin, 25/12/2026) ; [[groupes [texte, fonction, couleur, étape]], [[étape, numéro, manipulation]]] */
-    suivi: l => `<div class="fg-suivi" aria-live="polite">${l.map(([g, m]) => `<div class="fg-ph"><div class="fg-an">${g.map(([t, f, c, si]) => `<span class="fg-g k-${c}" data-si="${si}"><i class="ct">${M(t)}</i><small>${M(f)}</small></span>`).join('')}</div><ol>${m.map(([si, n, t]) => `<li data-si="${si}"><b>${n}</b><span>${M(t)}</span></li>`).join('')}</ol></div>`).join('')}</div>`,
+    suivi: l => `<div class="fg-suivi"><div class="levels" role="group" aria-label="Phrase analysée">${l.map((x, i) => `<button type="button" data-fg-ph="${i}" aria-pressed="${!i}">Phrase ${i + 1}</button>`).join('')}</div>${l.map(([g, m], i) => `<div class="fg-ph" aria-live="polite"${i ? ' hidden' : ''}><div class="fg-an">${g.map(([t, f, c, si]) => `<span class="fg-g k-${c}" data-si="${si}"><i class="ct">${M(t)}</i><small>${M(f)}</small></span>`).join('')}</div><ol>${m.map(([si, n, t]) => `<li data-si="${si}"><b>${n}</b><span>${M(t)}</span></li>`).join('')}</ol></div>`).join('')}</div>`,
     cartes: l => `<div class="fg-cs${l.length > 4 ? ' trois' : ''}"${rang(l.length)}>${l.map(([t, d, x]) => `<div class="fg-c"><b class="fg-ct">${M(t)}</b><p>${M(d)}</p>${x ? `<p class="fg-exc">${M(x)}</p>` : ''}</div>`).join('')}</div>`,
     arbre: a => `<div class="fg-ar">${arbre(a)}</div>`,
     /* schéma dessiné : traits et flèches en svg, textes posés dessus ; ce qui se lit à côté passe en dessous sur un écran étroit */
@@ -116223,7 +116223,10 @@ const LABO = (function () {
   /* tableau étroit : plus d'espace dans les cases, sans aller à la ligne */
   const aerer = () => document.querySelectorAll('.fg-tw table').forEach(t => { t.classList.remove('aere'); const W = t.parentNode.clientWidth, C = [...t.querySelectorAll('tbody td:first-child')].filter(x => x.textContent.length <= 24); C.forEach(x => { x.style.whiteSpace = window.innerWidth > 860 ? 'nowrap' : ''; }); if (t.offsetWidth > W) C.forEach(x => { x.style.whiteSpace = ''; }); const h = t.offsetHeight; if (window.innerWidth > 860 && t.offsetWidth < W * .82) { t.classList.add('aere'); if (t.offsetHeight > h || t.offsetWidth > W) t.classList.remove('aere'); } });
   /* schéma cliquable (Augustin, 24/12/2026) : chaque bulle fait apparaitre la suite ; la toucher à nouveau la referme, avec tout ce qui en dépend */
+  /* une phrase analysée par onglet (Augustin, 26/12/2026) */
+  const phrase = (s, i) => { s.querySelectorAll('.fg-ph').forEach((x, j) => { x.hidden = j !== i; }); s.querySelectorAll('[data-fg-ph]').forEach((x, j) => x.setAttribute('aria-pressed', j === i)); };
   document.addEventListener('click', e => {
+    const o = e.target.closest && e.target.closest('[data-fg-ph]'); if (o) { phrase(o.closest('.fg-suivi'), +o.dataset.fgPh); return; }
     const b = e.target.closest && e.target.closest('.fg-sch [data-sch], .fg-sch [data-sch-tout]'); if (!b) return;
     const s = b.closest('.fg-sch-l'), B = [...s.querySelectorAll('[data-sch]')], tout = s.querySelector('[data-sch-tout]');
     let O = new Set(B.filter(x => x.getAttribute('aria-expanded') === 'true').map(x => x.dataset.sch));
@@ -116232,7 +116235,11 @@ const LABO = (function () {
     else if (!O.delete(b.dataset.sch)) O.add(b.dataset.sch);
     B.forEach(x => { if (!visible(x)) O.delete(x.dataset.sch); }); /* les boutons sont écrits de haut en bas */
     B.forEach(x => x.setAttribute('aria-expanded', O.has(x.dataset.sch)));
+    const P = [...s.querySelectorAll('.fg-ph')], vus = x => x.querySelectorAll('.vu').length, avant = P.map(vus);
     s.querySelectorAll('[data-si]').forEach(x => x.classList.toggle('vu', visible(x)));
+    /* l'étape ouverte ne concerne que l'autre phrase : son onglet s'ouvre */
+    const avance = P.map((x, i) => vus(x) > avant[i]), k = P.findIndex(x => !x.hidden);
+    if (b !== tout && k >= 0 && !avance[k] && avance.includes(true)) phrase(s, avance.indexOf(true));
     tout.textContent = O.size === B.length ? 'Recommencer' : 'Tout afficher';
   });
   const ajusterEcran = () => { aerer(); tracer(document); };
