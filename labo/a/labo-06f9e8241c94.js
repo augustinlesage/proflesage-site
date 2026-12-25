@@ -36643,7 +36643,7 @@ window.SORTIE_VAR = {
      "lis",
      "un livre"
     ],
-    "x": "On pose la question <b><i>quoi ?</i></b> après le verbe."
+    "x": "<i>Je <b>le</b> lis</i> : <i>le</i> remplace <i>un livre</i>."
    },
    {
     "n": "P07",
@@ -36654,7 +36654,7 @@ window.SORTIE_VAR = {
      "prépare",
      "le repas"
     ],
-    "x": "On pose la question <b><i>quoi ?</i></b> après le verbe."
+    "x": "<i>Elle <b>le</b> prépare</i> : <i>le</i> remplace <i>le repas</i>."
    },
    {
     "n": "P07",
@@ -36665,7 +36665,7 @@ window.SORTIE_VAR = {
      "regardons",
      "la mer"
     ],
-    "x": "On pose la question <b><i>quoi ?</i></b> après le verbe."
+    "x": "<i>Nous <b>la</b> regardons</i> : <i>la</i> remplace <i>la mer</i>."
    }
   ],
   [
@@ -80411,7 +80411,7 @@ Object.assign(window.CARTES_FC, {
     "J’espère quand tu viens.",
     "J’espère que tu vas bien."
    ],
-   "La complétive complète le verbe : <i>espérer <b>quoi</b> ?</i> → <i>que tu vas bien</i>."
+   "La complétive complète le verbe et se remplace par <i>le</i> : <i>J’espère que tu vas bien → je <b>l’</b>espère</i>."
   ],
   [
    "Quelle phrase contient une complétive ?",
@@ -80421,7 +80421,7 @@ Object.assign(window.CARTES_FC, {
     "Il annonce qu’il part.",
     "Il annonce, puisqu’il part."
    ],
-   "La complétive complète le verbe : <i>espérer <b>quoi</b> ?</i> → <i>que tu vas bien</i>."
+   "La complétive complète le verbe et se remplace par <i>le</i> : <i>Il annonce qu’il part → il <b>l’</b>annonce</i>."
   ],
   [
    "Dans <i>Je sais que tu as raison.</i>, la subordonnée introduite par <i>que</i> est…",
