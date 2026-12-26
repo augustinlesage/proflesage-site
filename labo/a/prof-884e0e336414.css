@@ -1673,6 +1673,7 @@ html.dys .fg .fg-sens.iss{grid-template-columns:1fr;margin-left:0}html.dys .fg .
 .fg .fg-pn>:nth-child(-n+3),.fg .fg-pn>:nth-child(3n+1){color:#636977;font-size:.86em;font-weight:600}
 html.dys .fg .fg-pn{max-width:100%;word-spacing:0;letter-spacing:.02em}html.dys .fg .fg-pn>span{white-space:normal;padding:.3em .3em;font-size:.88em}html.dys .fg .fg-pn *{letter-spacing:.01em;word-spacing:0}
 .fg .fg-mod.nom{grid-template-columns:auto auto;width:fit-content;column-gap:1.6em;margin-left:1.2em}
+html.dys .fg .fg-mod.exp{grid-template-columns:1fr}html.dys .fg .fg-mod.exp>:nth-child(2n){margin-bottom:.4em}@media (max-width:620px){.fg .fg-mod.exp{grid-template-columns:1fr}.fg .fg-mod.exp>:nth-child(2n){margin-bottom:.4em}}
 .fg .fg-c2{display:grid;gap:.8em 28px}.fg .fg-c2 p{margin:0}.fg .fg-c2 .fg-mod{margin-top:.4em}
 @media (min-width:621px){.fg .fg-c2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 html.dys .fg .fg-mod:not(.nom){grid-template-columns:1fr}html.dys .fg .fg-mod:not(.nom)>:nth-child(2n){margin-bottom:.4em}
