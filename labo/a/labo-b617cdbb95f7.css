@@ -1678,7 +1678,12 @@ html.dys .fg .fg-pn{max-width:100%;word-spacing:0;letter-spacing:.02em}html.dys 
 .fg .fg-mod.nom{grid-template-columns:auto auto;width:fit-content;column-gap:1.6em;margin-left:1.2em}
 html.dys .fg .fg-mod.exp{grid-template-columns:1fr}html.dys .fg .fg-mod.exp>:nth-child(2n){margin-bottom:.4em}@media (max-width:620px){.fg .fg-mod.exp{grid-template-columns:1fr}.fg .fg-mod.exp>:nth-child(2n){margin-bottom:.4em}}
 /* flèches du temps simple à l’auxiliaire, sur demande (Augustin, 26/12/2026) */
-.fg .btn[data-fg-fl]{display:block;width:fit-content;margin:2px auto 8px;align-self:center;justify-self:center}
+.fg .fg-cot{grid-column:2;display:grid;grid-template-columns:repeat(3,auto);width:fit-content;align-items:baseline;gap:.25em .5em;margin:.4em auto 0}
+@container fgpas (min-width:641px){.fg .fg-pas ol.pas>li.a-cot{grid-template-columns:1.9rem minmax(0,1fr) auto}.fg .a-cot>.fg-cot{grid-column:3;grid-row:1/span 2;align-self:center;margin:0 1.2em 0 0}}
+html.dys .fg .fg-chaine s.r{margin-top:.5em}html.dys .fg .fg-chaine s.r::after{transform:rotate(-4deg)}@media (max-width:620px){html.dys .fg .fg-chaine s.r{font-size:.82em;letter-spacing:-.02em!important;word-spacing:-.15em!important}}
+.fg .fg-ill>img{display:block;width:100%;max-width:440px;height:auto;margin:14px auto 0;border-radius:10px}.fg .fg-ill>img[hidden]{display:none}
+@container (min-width:760px){.fg .fg-ill.ouv{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:0 22px;align-items:center}.fg .fg-ill.ouv>.btn{grid-column:1/-1}.fg .fg-ill.ouv>img{margin:0}.fg .fg-ill.ouv .fg-tw :is(th,td){padding-inline:9px}}
+.fg .btn[data-fg-ill],.fg .btn[data-fg-fl]{display:block;width:fit-content;margin:2px auto 8px;align-self:center;justify-self:center}
 @media (min-width:641px){html.dys .fg table.fl :is(th,td){white-space:nowrap!important;padding-inline:7px!important;font-size:.8rem!important;letter-spacing:-.01em!important;word-spacing:-.08em!important}html.dys .fg table.fl :is(th,td) *{letter-spacing:-.01em!important;word-spacing:-.08em!important}}
 .fg .fg-tw:has(>table.fl){position:relative}.fg .fg-tw.vu table.fl tbody td{padding-bottom:20px}
 .fg-tfl{position:absolute;left:0;top:0;pointer-events:none;fill:none;stroke:var(--m,#b25751);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -1788,9 +1793,10 @@ html.dys .fg ul.fg-ex{list-style-type:"› "}
 .fg .k-S>i,.fg .fg-k.k-S.vu{background:color-mix(in srgb,#3f6fb5 20%,var(--sheet))}.fg :is(.k-V,.k-N)>i,.fg .fg-k.k-V.vu{background:color-mix(in srgb,#b25751 21%,var(--sheet))}.fg :is(.k-O,.k-E)>i,.fg .fg-k.k-O.vu{background:color-mix(in srgb,#2f7d6d 20%,var(--sheet))}.fg .k-A>i,.fg .fg-k.k-A.vu{background:color-mix(in srgb,#7a5c99 22%,var(--sheet))}.fg .k-C>i,.fg .fg-k.k-C.vu{background:color-mix(in srgb,#c08a1e 24%,var(--sheet))}
 .fg-ph .fg-k{display:inline-block;padding:0 .25em;margin:0 -.05em;border-radius:6px;line-height:1.5;transition:background .3s}
 /* les remarques dans une bulle, pointe vers le tableau (Augustin, 26/12/2026) */
-.fg .fg-cote>.fg-ex{position:relative;margin:18px 0 6px;padding:12px 18px 12px 36px;border:1.5px solid #b25751;border-radius:18px;background:color-mix(in srgb,#b25751 7%,var(--sheet))}
-.fg .fg-cote>.fg-ex::before{content:"";position:absolute;top:-8.5px;left:calc(50% - 7px);width:14px;height:14px;box-sizing:border-box;border:solid #b25751;border-width:1.5px 0 0 1.5px;transform:rotate(45deg);background:color-mix(in srgb,#b25751 7%,var(--sheet))}
-@container (min-width:760px){.fg-cote{display:flex;justify-content:center;align-items:center;gap:26px}.fg-cote>.fg-tw{flex:none}.fg .fg-cote>.fg-ex{flex:0 1 auto;margin:0}.fg .fg-cote>.fg-ex::before{top:calc(50% - 7px);left:-8.5px;transform:rotate(-45deg)}}
+.fg .fg-reg>p{margin:0}.fg .fg-cote>.fg-ex>li{padding:0;margin:0}.fg .fg-cote>.fg-ex>li::before{display:none!important}
+.fg .fg-cote>.fg-ex,.fg .fg-reg>.fg-bl{position:relative;width:fit-content;box-sizing:border-box;margin:18px auto 6px;padding:10px 18px;border:1.5px solid #b25751;border-radius:18px;background:color-mix(in srgb,#b25751 7%,var(--sheet))}
+.fg .fg-cote>.fg-ex::before,.fg .fg-reg>.fg-bl::before{content:"";position:absolute;top:-8.5px;left:calc(50% - 7px);width:14px;height:14px;box-sizing:border-box;border:solid #b25751;border-width:1.5px 0 0 1.5px;transform:rotate(45deg);background:color-mix(in srgb,#b25751 7%,var(--sheet))}
+@container (min-width:760px){.fg-reg{display:flex;align-items:center;gap:26px}.fg-reg>p:first-child{flex:none}.fg-cote{display:flex;justify-content:center;align-items:end;gap:26px}.fg-cote>.fg-tw{flex:none}.fg .fg-cote>.fg-ex,.fg .fg-reg>.fg-bl{flex:0 1 auto;margin:0}.fg .fg-cote>.fg-ex::before,.fg .fg-reg>.fg-bl::before{top:calc(50% - 7px);left:-8.5px;transform:rotate(-45deg)}.fg .fg-cote>.fg-ex::before{top:auto;bottom:47px}}
 .fg-cs{display:grid;gap:10px}
 /* du sujet à la terminaison, en terre cuite ; les deux images de la voix (Augustin, 26/12/2026) */
 .fg .fg-ims.cache .fg-im{display:none}.fg [data-fg-im]{margin:2px auto 8px}.fg [data-fg-im]+.fg-ims .fg-im{max-width:120px}
