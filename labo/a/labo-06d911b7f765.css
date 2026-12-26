@@ -1617,6 +1617,7 @@ html.dys .fg .fg-par{grid-template-columns:1fr;margin-left:0}html.dys .fg .fg-pa
 .fg .fg-tw td:has(>.fg-bc){position:relative}
 .fg .fg-bc{position:absolute;left:calc(100% + 14px);top:50%;transform:translateY(-50%);width:11.6em;margin:0;box-sizing:border-box;text-align:left}
 .fg .fg-bc::before{content:"";position:absolute;top:calc(50% - 6px);left:-7px;width:12px;height:12px;box-sizing:border-box;border:solid #b25751;border-width:1.5px 0 0 1.5px;transform:rotate(-45deg);background:color-mix(in srgb,#b25751 7%,var(--sheet))}
+.fg .fg-bc.bas{top:auto;bottom:0;transform:none}.fg .fg-bc.bas::before{top:auto;bottom:13px}
 }
 html.dys .fg .fg-tw:has(.fg-bc) td{white-space:normal!important}
 html.dys .fg .fg-bc{padding:.35em .5em;font-size:.9em}
