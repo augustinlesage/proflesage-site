@@ -1664,10 +1664,13 @@ html.dys .fg .fg-sens.iss{grid-template-columns:1fr;margin-left:0}html.dys .fg .
 .fg .fg-mod{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1em;row-gap:.1em;align-items:baseline}
 /* tableau des personnes, d’après celui d’Augustin (26/12/2026) */
 .fg .fg-pn{display:grid;grid-template-columns:repeat(3,auto);width:fit-content;margin:.5em auto 0;text-align:center;line-height:1.3}
-.fg .fg-pn>span{padding:.22em .85em;border:0 solid #b9bfce;border-width:1px 0 0 1px;white-space:nowrap}
+.fg .fg-pn>span{padding:.22em .85em;border:0 solid #d0d5e0;align-content:center;border-width:1px 0 0 1px;white-space:nowrap}
 .fg .fg-pn>:nth-child(-n+3){border-top:0}
-.fg .fg-pn>:nth-child(3n+1){border-left:0;font-weight:700;text-align:left}
-.fg .fg-pn .ct{font-weight:700}
+.fg .fg-pn>:nth-child(3n+1){border-left:0;text-align:left}
+.fg .fg-pn.cache{display:none}
+.fg .fg-pn b{font-weight:600}
+.fg .fg-pn sup{line-height:0}
+.fg .fg-pn>:nth-child(-n+3),.fg .fg-pn>:nth-child(3n+1){color:#636977;font-size:.86em;font-weight:600}
 html.dys .fg .fg-pn{max-width:100%;word-spacing:0;letter-spacing:.02em}html.dys .fg .fg-pn>span{white-space:normal;padding:.3em .3em;font-size:.88em}html.dys .fg .fg-pn *{letter-spacing:.01em;word-spacing:0}
 .fg .fg-mod.nom{grid-template-columns:auto auto;width:fit-content;column-gap:1.6em;margin-left:1.2em}
 .fg .fg-c2{display:grid;gap:.8em 28px}.fg .fg-c2 p{margin:0}.fg .fg-c2 .fg-mod{margin-top:.4em}
@@ -1782,6 +1785,7 @@ html.dys .fg ul.fg-ex{list-style-type:"› "}
 /* du sujet à la terminaison, en terre cuite ; les deux images de la voix (Augustin, 26/12/2026) */
 .fg .fg-ims.cache .fg-im{display:none}.fg [data-fg-im]{margin:2px auto 8px}.fg [data-fg-im]+.fg-ims .fg-im{max-width:120px}
 /* bouton des dessins : en haut à droite du bloc, sur la ligne du titre (Augustin, 26/12/2026) */.fg .fg-c:has([data-fg-im]){position:relative}.fg .fg-c [data-fg-im]{position:absolute;top:.55em;right:.6em;margin:0}
+html.dys .fg .fg-c [data-fg-im]:has(+.fg-pn){position:static;display:block;width:fit-content;margin:6px auto 2px}@media (max-width:760px){.fg .fg-c [data-fg-im]:has(+.fg-pn){position:static;display:block;width:fit-content;margin:6px auto 2px}}
 .fg .fg-ims.large{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));max-width:600px;margin:4px auto}
 /* exemples superposés d’une même manipulation : alignés en colonnes */
 .fg-sur{grid-column:2}.fg-pas ol.pas.seul .fg-sur{grid-column:1}.fg-de{white-space:nowrap;margin-left:.35em}
