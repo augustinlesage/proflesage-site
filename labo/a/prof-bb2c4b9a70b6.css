@@ -1678,6 +1678,7 @@ html.dys .fg ul.fg-ex{list-style-type:"› "}
 @container (min-width:760px){.fg-cote{display:flex;justify-content:center;align-items:center;gap:26px}.fg-cote>.fg-tw{flex:none}.fg .fg-cote>.fg-ex{flex:0 1 auto;margin:0}.fg .fg-cote>.fg-ex::before{top:calc(50% - 7px);left:-8.5px;transform:rotate(-45deg)}}
 .fg-cs{display:grid;gap:10px}
 /* du sujet à la terminaison, en terre cuite ; les deux images de la voix (Augustin, 26/12/2026) */
+.fg .fg-ims.large{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));max-width:600px;margin:4px auto}
 .fg-paire{display:grid;gap:14px}html.dys .fg .fg-paire :is(th,td){padding:6px}
 .fg .fg-lie.suj{font-size:1em;margin-bottom:.75em}.fg .fg-lie.suj>i>span:first-child{box-shadow:none;border-radius:0;padding:0;margin-left:0}.fg .fg-lie.suj>i>span::after,.fg .fg-lie.suj>i>span::before{border-color:#b25751!important}
 .fg .fg-ims{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}.fg .fg-ims>span{display:block;text-wrap:balance}.fg .fg-im{display:block;width:100%;max-width:190px;height:auto;margin:2px auto 4px}
