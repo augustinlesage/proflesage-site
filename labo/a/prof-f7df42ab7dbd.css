@@ -1786,7 +1786,7 @@ html.dys .fg ul.fg-ex{list-style-type:"› "}
 .fg-ph li>b{width:1.5rem;height:1.5rem;box-sizing:border-box;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:.8rem;line-height:1;font-weight:600}.fg-ph li>b.bis{font-size:.56rem;letter-spacing:-.02em;white-space:nowrap}html.dys .fg-ph li>b.bis{font-size:.5rem;letter-spacing:-.03em!important;word-spacing:0!important;white-space:normal;text-align:center;width:1.5rem;line-height:1.05;padding:0 .3rem}
 @media (min-width:1001px){.fg .fg-sch-l.avec{grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}}
 @media (max-width:1000px){.fg .fg-sch-l.avec .fg-suivi{margin-top:8px}}
-.fg-g{display:flex;flex-direction:column;align-items:center;gap:2px}
+.fg-g{display:flex;flex-direction:column;align-items:center;gap:2px}.fg-inv{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 6px}@media (max-width:620px){.fg-inv{gap:4px 3px;font-size:.94em}.fg .fg-inv .fg-g>i.ct{padding:2px 6px}.fg-ims.large{row-gap:18px!important}html.dys .fg-inv{letter-spacing:-.01em;word-spacing:-.1em;font-size:.84em}}
 .fg-g>i.ct{padding:3px 11px;border-radius:8px;color:var(--ink)}
 .fg-g small{font-weight:700;font-size:.78rem;color:var(--ink)}
 .fg .k-S>i,.fg .fg-k.k-S.vu{background:color-mix(in srgb,#3f6fb5 20%,var(--sheet))}.fg :is(.k-V,.k-N)>i,.fg .fg-k.k-V.vu{background:color-mix(in srgb,#b25751 21%,var(--sheet))}.fg :is(.k-O,.k-E)>i,.fg .fg-k.k-O.vu{background:color-mix(in srgb,#2f7d6d 20%,var(--sheet))}.fg .k-A>i,.fg .fg-k.k-A.vu{background:color-mix(in srgb,#7a5c99 22%,var(--sheet))}.fg .k-C>i,.fg .fg-k.k-C.vu{background:color-mix(in srgb,#c08a1e 24%,var(--sheet))}
@@ -1801,7 +1801,7 @@ html.dys .fg ul.fg-ex{list-style-type:"› "}
 .fg .fg-ims.cache .fg-im{display:none}.fg [data-fg-im]{margin:2px auto 8px}.fg [data-fg-im]+.fg-ims .fg-im{max-width:120px}
 /* bouton des dessins : en haut à droite du bloc, sur la ligne du titre (Augustin, 26/12/2026) */.fg .fg-c:has([data-fg-im]){position:relative}.fg .fg-c [data-fg-im]{position:absolute;top:.55em;right:.6em;margin:0}
 html.dys .fg .fg-c [data-fg-im]:has(+.fg-pn){position:static;display:block;width:fit-content;margin:6px auto 2px}@media (max-width:760px){.fg .fg-c [data-fg-im]:has(+.fg-pn){position:static;display:block;width:fit-content;margin:6px auto 2px}}
-.fg .fg-ims.large{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));max-width:600px;margin:4px auto}
+.fg .fg-ims.large{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));max-width:720px;margin:4px auto}.fg-vt{display:block;margin-bottom:8px}
 /* exemples superposés d’une même manipulation : alignés en colonnes */
 .fg-sur{grid-column:2}.fg-pas ol.pas.seul .fg-sur{grid-column:1}.fg-de{white-space:nowrap;margin-left:.35em}
 @container fgpas (min-width:641px){html:not(.dys) .fg-sur{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;column-gap:.4em}html:not(.dys) .fg-pas .fg-sur>.fg-chaine{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:baseline;text-align:left}html:not(.dys) .fg-sur>.fg-chaine>.ct{display:contents}}
