@@ -1662,14 +1662,15 @@ html.dys .fg ul.fg-ex{list-style-type:"› "}
 .fg-ph .fg-an{gap:4px 5px;font-size:clamp(12px,3.05cqw,1em)}.fg-ph .fg-g small{font-size:.82em}.fg-ph .fg-g>i.ct{padding-inline:5px;transition:background .3s}
 .fg .fg-ph .fg-g:not(.vu)>i{background:transparent}.fg-ph .fg-g:not(.vu) small{visibility:hidden}
 .fg .fg-ph ol{list-style:none;margin:0;padding:0;display:grid}
-.fg .fg-ph li{display:none;grid-template-columns:1.5rem minmax(0,1fr);gap:.5rem;align-items:start;margin:.5rem 0 0;font-size:.95em}.fg .fg-ph li.vu{display:grid}
+.fg .fg-ph li{display:none;grid-template-columns:1.5rem minmax(0,1fr);gap:.5rem;align-items:start;margin:.5rem 0 0;font-size:.95em;line-height:1.7}.fg .fg-ph li.vu{display:grid}@media (min-width:1001px){html:not(.dys) .fg .fg-ph li{font-size:clamp(12.3px,2.96cqw,.95em)}}
 .fg-ph li>b{width:1.5rem;height:1.5rem;box-sizing:border-box;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:.8rem;line-height:1;font-weight:600}.fg-ph li>b.bis{font-size:.56rem;letter-spacing:-.02em;white-space:nowrap}html.dys .fg-ph li>b.bis{font-size:.5rem;letter-spacing:-.03em!important;word-spacing:0!important;white-space:normal;text-align:center;width:1.5rem;line-height:1.05;padding:0 .3rem}
 @media (min-width:1001px){.fg .fg-sch-l.avec{grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}}
 @media (max-width:1000px){.fg .fg-sch-l.avec .fg-suivi{margin-top:8px}}
 .fg-g{display:flex;flex-direction:column;align-items:center;gap:2px}
 .fg-g>i.ct{padding:3px 11px;border-radius:8px;color:var(--ink)}
 .fg-g small{font-weight:700;font-size:.78rem;color:var(--ink)}
-.fg .k-S>i{background:color-mix(in srgb,#3f6fb5 20%,var(--sheet))}.fg :is(.k-V,.k-N)>i{background:color-mix(in srgb,#b25751 21%,var(--sheet))}.fg :is(.k-O,.k-E)>i{background:color-mix(in srgb,#2f7d6d 20%,var(--sheet))}.fg .k-A>i{background:color-mix(in srgb,#7a5c99 22%,var(--sheet))}.fg .k-C>i{background:color-mix(in srgb,#c08a1e 24%,var(--sheet))}
+.fg .k-S>i,.fg .fg-k.k-S.vu{background:color-mix(in srgb,#3f6fb5 20%,var(--sheet))}.fg :is(.k-V,.k-N)>i,.fg .fg-k.k-V.vu{background:color-mix(in srgb,#b25751 21%,var(--sheet))}.fg :is(.k-O,.k-E)>i,.fg .fg-k.k-O.vu{background:color-mix(in srgb,#2f7d6d 20%,var(--sheet))}.fg .k-A>i,.fg .fg-k.k-A.vu{background:color-mix(in srgb,#7a5c99 22%,var(--sheet))}.fg .k-C>i,.fg .fg-k.k-C.vu{background:color-mix(in srgb,#c08a1e 24%,var(--sheet))}
+.fg-ph .fg-k{display:inline-block;padding:0 .25em;margin:0 -.05em;border-radius:6px;line-height:1.5;transition:background .3s}
 .fg-cs{display:grid;gap:10px}
 @container (min-width:590px){.fg-cs{grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--r2),auto)}}
 .fg-c{border:1px solid var(--line);border-top:3px solid var(--m,var(--icon));border-radius:10px;padding:10px 14px 12px;display:flex;flex-direction:column;gap:4px;background:var(--paper)}
@@ -1939,6 +1940,7 @@ html.dys :is(.ree-t,.ree-rendu,.ree-copie textarea){font-family:inherit}
 }
 /* Mode Dys sur téléphone : le choix de la version tient dans la largeur */
 @media (max-width:480px){.dys .fg-barre .levels{max-width:100%;flex-wrap:wrap;border-radius:22px}.dys .fg-barre .levels button{padding-inline:.7em}}
+.fg-ph .etiq{padding:0 .3em}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
