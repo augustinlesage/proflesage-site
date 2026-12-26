@@ -1677,6 +1677,12 @@ html.dys .fg .fg-sens.iss{grid-template-columns:1fr;margin-left:0}html.dys .fg .
 html.dys .fg .fg-pn{max-width:100%;word-spacing:0;letter-spacing:.02em}html.dys .fg .fg-pn>span{white-space:normal;padding:.3em .3em;font-size:.88em}html.dys .fg .fg-pn *{letter-spacing:.01em;word-spacing:0}
 .fg .fg-mod.nom{grid-template-columns:auto auto;width:fit-content;column-gap:1.6em;margin-left:1.2em}
 html.dys .fg .fg-mod.exp{grid-template-columns:1fr}html.dys .fg .fg-mod.exp>:nth-child(2n){margin-bottom:.4em}@media (max-width:620px){.fg .fg-mod.exp{grid-template-columns:1fr}.fg .fg-mod.exp>:nth-child(2n){margin-bottom:.4em}}
+/* flèches du temps simple à l’auxiliaire, sur demande (Augustin, 26/12/2026) */
+.fg .btn[data-fg-fl]{display:block;width:fit-content;margin:2px auto 8px;align-self:center;justify-self:center}
+@media (min-width:641px){html.dys .fg table.fl :is(th,td){white-space:nowrap!important;padding-inline:7px!important;font-size:.8rem!important;letter-spacing:-.01em!important;word-spacing:-.08em!important}html.dys .fg table.fl :is(th,td) *{letter-spacing:-.01em!important;word-spacing:-.08em!important}}
+.fg .fg-tw:has(>table.fl){position:relative}.fg .fg-tw.vu table.fl tbody td{padding-bottom:20px}
+.fg-tfl{position:absolute;left:0;top:0;pointer-events:none;fill:none;stroke:var(--m,#b25751);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.fg .fg-tw.vu table.fl tbody td{padding-bottom:3px}.fg .fg-tw.vu table.fl tbody td:last-child{padding-bottom:16px}}
 .fg .fg-c2{display:grid;gap:.8em 28px}.fg .fg-c2 p{margin:0}.fg .fg-c2 .fg-mod{margin-top:.4em}
 @media (min-width:621px){.fg .fg-c2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 html.dys .fg .fg-mod:not(.nom){grid-template-columns:1fr}html.dys .fg .fg-mod:not(.nom)>:nth-child(2n){margin-bottom:.4em}
