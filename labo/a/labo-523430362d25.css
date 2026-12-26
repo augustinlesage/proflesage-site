@@ -1621,14 +1621,21 @@ html.dys .fg .fg-par{grid-template-columns:1fr;margin-left:0}html.dys .fg .fg-pa
 html.dys .fg .fg-tw:has(.fg-bc) td{white-space:normal!important}
 html.dys .fg .fg-bc{padding:.35em .5em;font-size:.9em}
 .fg .fg-sens{display:grid;grid-template-columns:auto auto;column-gap:.5em;width:fit-content;margin:.3em auto .1em}
+.fg .fg-cod.prop{background:#c9dcf5}
+.fg .fg-sens.lg{row-gap:.5em}
+.fg .fg-sens .fg-cod{white-space:nowrap}
+html.dys .fg .fg-sens.lg{grid-template-columns:1fr}html.dys .fg .fg-sens.lg>:nth-child(2n){margin-bottom:.45em}
+@media (max-width:620px){.fg .fg-sens.lg{grid-template-columns:1fr;row-gap:.2em}.fg .fg-sens.lg>:nth-child(odd){line-height:2.05}html.dys .fg .fg-sens.lg>:nth-child(odd){line-height:2.5}.fg .fg-sens.lg>:nth-child(2n){margin-bottom:.45em}}
 .fg .fg-vers{display:block;position:relative;width:fit-content;margin:.3em auto 1.5em;white-space:nowrap}
 .fg .fg-vers span{position:relative}
 .fg .fg-vers span::after{content:"";position:absolute;left:0;right:0;top:calc(100% + .8em);border-top:1.5px solid var(--m,#b25751)}
 .fg .fg-vers span:has(~.d)::after{display:none}
 .fg .fg-vers .d::after{left:50%;top:calc(100% + .1em);height:.7em;border:solid var(--m,#b25751);border-width:0 0 1.5px 1.5px;border-radius:0 0 0 .4em}
+.fg .fg-vers .cad{padding:.02em .32em .12em;margin-right:.1em;border-radius:.4em;outline:1.5px solid var(--m,#b25751)}
+.fg .fg-vers .cad::after{height:.58em;right:-.12em}
 .fg .fg-vers .fin::after{right:50%}
 .fg .fg-vers .fg-bas{position:absolute;left:50%;top:100%;width:.7em;height:.9em;margin:0;transform:translateX(-50%) rotate(180deg)}
-@media (max-width:620px){.fg .fg-vers{font-size:.86em}html.dys .fg .fg-vers{white-space:normal;margin-bottom:.3em}html.dys .fg .fg-vers span::after,html.dys .fg .fg-vers .fg-bas{display:none}}
+@media (max-width:620px){.fg .fg-vers{font-size:.86em}html.dys .fg .fg-vers{white-space:normal;line-height:2;margin-bottom:.3em}html.dys .fg .fg-vers span::after,html.dys .fg .fg-vers .fg-bas{display:none}}
 .fg .fg-aux::before{content:"";grid-area:1/2/2/4;align-self:stretch;margin:-.22em -.5em -.22em -.3em;border:1.5px solid #b25751;border-radius:99px;background:#fff}
 .fg .fg-aux>i{grid-row:1;position:relative}
 .fg .fg-aux>i:nth-of-type(1){margin-right:.35em}
