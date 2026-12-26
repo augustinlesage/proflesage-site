@@ -1672,7 +1672,11 @@ html.dys .fg ul.fg-ex{list-style-type:"› "}
 .fg-g small{font-weight:700;font-size:.78rem;color:var(--ink)}
 .fg .k-S>i,.fg .fg-k.k-S.vu{background:color-mix(in srgb,#3f6fb5 20%,var(--sheet))}.fg :is(.k-V,.k-N)>i,.fg .fg-k.k-V.vu{background:color-mix(in srgb,#b25751 21%,var(--sheet))}.fg :is(.k-O,.k-E)>i,.fg .fg-k.k-O.vu{background:color-mix(in srgb,#2f7d6d 20%,var(--sheet))}.fg .k-A>i,.fg .fg-k.k-A.vu{background:color-mix(in srgb,#7a5c99 22%,var(--sheet))}.fg .k-C>i,.fg .fg-k.k-C.vu{background:color-mix(in srgb,#c08a1e 24%,var(--sheet))}
 .fg-ph .fg-k{display:inline-block;padding:0 .25em;margin:0 -.05em;border-radius:6px;line-height:1.5;transition:background .3s}
+.fg-cote>.fg-ex{margin-top:12px}@container (min-width:760px){.fg-cote{display:flex;justify-content:center;align-items:center;gap:26px}.fg-cote>.fg-tw{flex:none}.fg-cote>.fg-ex{flex:0 1 auto;margin:0}}
 .fg-cs{display:grid;gap:10px}
+/* du sujet à la terminaison, en terre cuite ; les deux images de la voix (Augustin, 26/12/2026) */
+.fg .fg-lie.suj{font-size:1em;margin-bottom:.75em}.fg .fg-lie.suj>i>span:first-child{box-shadow:none;border-radius:0;padding:0;margin-left:0}.fg .fg-lie.suj>i>span::after,.fg .fg-lie.suj>i>span::before{border-color:#b25751!important}
+.fg .fg-ims{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}.fg .fg-ims>span{display:block;text-wrap:balance}.fg .fg-im{display:block;width:100%;max-width:190px;height:auto;margin:2px auto 4px}
 @container (min-width:590px){.fg-cs{grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--r2),auto)}}
 .fg-c{border:1px solid var(--line);border-top:3px solid var(--m,var(--icon));border-radius:10px;padding:10px 14px 12px;display:flex;flex-direction:column;gap:4px;background:var(--paper)}
 .fg-ct{color:var(--m,var(--ink))!important}
