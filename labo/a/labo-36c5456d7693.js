@@ -115864,7 +115864,7 @@ const LABO = (function () {
       /* une flèche entre deux groupes de la phrase : sujet ↑ verbe ↑ COD ↑ COI */
       return `<div class="fg-depz"><div aria-live="polite" class="fg-dep${plus ? ' plus' : ''}" style="grid-template-columns:auto${' auto 26px'.repeat(m.length - 1)} auto auto"><div class="cc g k-C">${b(g.slice(0, n))}</div>`
         + m.map((x, k) => b([x]).replace('<span class="fg-g', `<span style="grid-column:${2 * k + 2}" class="fg-g`)).join('') + `<div class="cc d k-C" style="grid-column:${fin}">${b(g.slice(r))}</div>` + col(1, pli + h)
-        + m.map((x, k) => k < m.length - 1 ? col(2 * k + 2, h) + col(2 * k + 3, fourche) : col(2 * k + 2, h + (plus ? svg('b', 9, '<path d="M0 24H7"/><path class="t" d="M3 20L8 24L3 28"/>') : ''))).join('') + (plus ? '' : col(fin, h + pli)) + `</div><button type="button" class="btn ghost small" data-fg-dep="${ordres}">Déplacer les CC</button></div>`;
+        + m.map((x, k) => k < m.length - 1 ? col(2 * k + 2, h) + col(2 * k + 3, fourche) : col(2 * k + 2, h + (plus ? svg('b', 9, '<path d="M0 24H7"/><path class="t" d="M3 20L8 24L3 28"/>') : ''))).join('') + (plus ? '' : col(fin, h + pli)) + `</div><div class="fg-depb"><button type="button" class="btn ghost small" data-fg-dep="${ordres}">Déplacer les CC</button><button type="button" class="btn ghost small" data-fg-sup>Supprimer les CC</button></div></div>`;
     },
     an: g => `<div class="fg-an">${g.map(([t, l, c]) => `<span class="fg-g${c ? ' k-' + c : ''}"><i class="ct">${M(t)}</i>${l ? `<small><span class="fg-t"><span>${M(l)}</span></span></small>` : ''}</span>`).join('')}</div>`,
     /* petits tableaux côte à côte, mêmes colonnes */
@@ -116062,27 +116062,42 @@ const LABO = (function () {
   }
   L.vues.fiches = h => h === 'fiches' ? liste() : /^fiches-/.test(h) ? vue(h.slice(7)) : null;
   /* « Déplacer les CC » : à chaque clic, un ou deux compléments glissent vers une autre place de la phrase ; majuscule, virgules et point suivent (Augustin, 27/12/2026).
-     data-fg-dep = les ordres successifs, un chiffre par groupe ; le dernier clic revient au schéma */
+     data-fg-dep = les ordres successifs, un chiffre par groupe ; le dernier clic revient au schéma. « Supprimer les CC » : il ne reste que la phrase, un second clic remet le schéma */
   const deplacer = b => {
-    const z = b.closest('.fg-depz'), d = z.firstElementChild, g = [...d.querySelectorAll('.fg-g')], ordres = b.dataset.fgDep.split(' ');
+    const z = b.closest('.fg-depz'), d = z.firstElementChild, g = [...d.querySelectorAll('.fg-g')], bd = z.querySelector('[data-fg-dep]'), bs = z.querySelector('[data-fg-sup]'), ordres = bd.dataset.fgDep.split(' ');
+    if (z.dataset.occupe) return;
     const cc = i => g[i].classList.contains('k-C'), place = o => { let n = 0; return Object.fromEntries(o.map(i => [i, cc(i) ? n : n++])); };
-    const initial = g.map((x, i) => i), ancien = +b.dataset.k || 0, k = (ancien + 1) % (ordres.length + 1), ordre = n => n ? [...ordres[n - 1]].map(Number) : initial;
-    const avant = g.map(x => x.getBoundingClientRect()), p0 = place(ordre(ancien)), o = ordre(k), p1 = place(o), noyau = g.length - initial.filter(cc).length;
-    if (!ancien) { z.style.minHeight = z.offsetHeight + 'px'; g.forEach(x => { x.dataset.t = x.querySelector('i.ct').textContent; }); }
-    d.classList.toggle('mv', k > 0);
-    o.forEach((i, r) => {
-      const t = g[i].dataset.t, suit = o[r + 1], milieu = n => p1[n] > 0 && p1[n] < noyau;
-      let m = t;
-      if (k) {
-        m = t.replace(/[.,]$/, ''); if (!i) m = m[0].toLowerCase() + m.slice(1); if (!r) m = m[0].toUpperCase() + m.slice(1);
-        m += suit === undefined ? '.' : (cc(i) ? p1[i] < noyau || cc(suit) : cc(suit) && milieu(suit)) ? ',' : '';
-      }
-      g[i].querySelector('i.ct').textContent = m; g[i].style.order = k ? r : ''; g[i].classList.toggle('bg', k > 0 && cc(i) && p0[i] !== p1[i]);
-    });
-    if (!k) z.style.minHeight = '';
-    b.dataset.k = k; b.textContent = !k ? 'Déplacer les CC' : k < ordres.length ? 'Déplacer encore' : 'Revenir au schéma';
-    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-    g.forEach((x, i) => { const r = x.getBoundingClientRect(), dx = avant[i].left - r.left, dy = avant[i].top - r.top; if (dx || dy) x.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 800, easing: 'cubic-bezier(.4,0,.2,1)' }); });
+    const initial = g.map((x, i) => i), sans = initial.filter(i => !cc(i)), ancien = z.dataset.k || '0', noyau = sans.length;
+    const ordre = k => k === 's' ? sans : +k ? [...ordres[k - 1]].map(Number) : initial;
+    const k = b === bs ? (ancien === 's' ? '0' : 's') : ancien === 's' ? '1' : String((+ancien + 1) % (ordres.length + 1));
+    const calme = matchMedia('(prefers-reduced-motion:reduce)').matches, p0 = place(ancien === 's' ? initial : ordre(ancien)), o = ordre(k), p1 = place(o), mv = k !== '0';
+    const poser = () => {
+      const avant = g.map(x => x.getBoundingClientRect());
+      if (ancien === '0') { z.style.minHeight = z.offsetHeight + 'px'; g.forEach(x => { x.dataset.t = x.querySelector('i.ct').textContent; }); }
+      d.classList.toggle('mv', mv); d.classList.toggle('sans', k === 's');
+      o.forEach((i, r) => {
+        const t = g[i].dataset.t, suit = o[r + 1], milieu = n => p1[n] > 0 && p1[n] < noyau;
+        let m = t;
+        if (mv) {
+          m = t.replace(/[.,]$/, ''); if (!i) m = m[0].toLowerCase() + m.slice(1); if (!r) m = m[0].toUpperCase() + m.slice(1);
+          m += suit === undefined ? '.' : (cc(i) ? p1[i] < noyau || cc(suit) : cc(suit) && milieu(suit)) ? ',' : '';
+        }
+        g[i].querySelector('i.ct').textContent = m; g[i].style.order = mv ? r : ''; g[i].classList.toggle('bg', mv && cc(i) && p0[i] !== p1[i]);
+      });
+      if (!mv) z.style.minHeight = '';
+      z.dataset.k = k; bd.textContent = !mv || k === 's' ? 'Déplacer les CC' : +k < ordres.length ? 'Déplacer encore' : 'Revenir au schéma'; bs.textContent = k === 's' ? 'Remettre les CC' : 'Supprimer les CC';
+      if (calme) return;
+      g.forEach((x, i) => {
+        const r = x.getBoundingClientRect(), dx = avant[i].left - r.left, dy = avant[i].top - r.top;
+        if (!r.width) return;
+        if (!avant[i].width) x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500 });
+        else if (dx || dy) x.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 800, easing: 'cubic-bezier(.4,0,.2,1)' });
+      });
+    };
+    if (k !== 's' || calme) return poser();
+    /* les compléments s’effacent, puis la phrase se resserre */
+    z.dataset.occupe = 1; const f = [...d.querySelectorAll(d.classList.contains('mv') ? '.k-C.fg-g' : '.cc,.fl')].map(x => x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: 'forwards' }));
+    Promise.allSettled(f.map(x => x.finished)).then(() => { delete z.dataset.occupe; poser(); f.forEach(x => x.cancel()); });
   };
   /* trous activables au clavier et au doigt */
   document.addEventListener('labo:vue', () => /^#fiches/.test(location.hash) && charger());
@@ -116322,7 +116337,7 @@ td .fg-vers{margin:.1em 0 1.15em}
   .fg-cot { display: grid; grid-template-columns: repeat(3, auto); width: fit-content; align-items: baseline; gap: .15em .4em; } ol.pas > li.a-cot { grid-template-columns: 7mm 1fr auto; } .a-cot > .fg-cot { grid-column: 3; grid-row: 1 / span 2; align-self: center; margin-left: 5mm; } .fg-reg { display: flex; align-items: end; gap: 4mm; } .fg-reg > p { margin: 0; } .fg-reg > p:first-child { flex: 0 1 auto; } .fg-reg > p.fg-bl { flex: none; width: max-content; max-width: 62mm; margin: -14mm 0 0; border-radius: 2.4mm; } .fg-reg > p.fg-bl::before { top: auto; bottom: 1.9mm; } .fg-cote { display: flex; justify-content: center; align-items: end; gap: 4mm; margin-top: 2.5mm; } .fg-cote > ul.fg-ex { font-size: .95em; padding: 1.6mm 2.4mm; } .fg-cote .fg-tw { flex: none; } .fg-cote .fg-tw :is(th, td) { white-space: nowrap; } .fg-cote > .fg-ex > li { padding: 0; } .fg-cote > .fg-ex > li::before { display: none; } .fg-cote > .fg-ex, .fg-reg > .fg-bl { flex: 0 1 auto; margin: 0; position: relative; padding: 1.6mm 3mm; border: 1.1pt solid #b25751; border-radius: 4mm; background: #fbf1f0; } .fg-cote > .fg-ex::before, .fg-reg > .fg-bl::before { content: ""; position: absolute; top: calc(50% - 1.5mm); left: -1.72mm; width: 3mm; height: 3mm; box-sizing: border-box; border: solid #b25751; border-width: 1.1pt 0 0 1.1pt; background: #fbf1f0; transform: rotate(-45deg); } .fg-cote > .fg-ex::before { top: auto; bottom: 5.4mm; }
   table :is(th, td) { vertical-align: baseline !important; } sup { line-height: 0; }
   .fg-lie.suj { font-size: 1em; } .fg-lie.suj > i > span:first-child { box-shadow: none; border-radius: 0; padding: 0; margin-left: 0; } .fg-lie.suj > i > span::after, .fg-lie.suj > i > span::before { border-color: #b25751 !important; }
-  .fg-ims { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2mm; } .fg-ims > span { display: block; text-wrap: balance; } .fg-ims .ct { white-space: normal !important; } ul.fg-ex.fg-cen { padding: 0; text-align: center; } ul.fg-ex.fg-cen > li { padding: 0; text-wrap: balance; } ul.fg-ex.fg-cen > li::before { display: none; } [data-fg-im], [data-fg-fl], [data-fg-dep], [data-fg-ill], .fg-ill > img { display: none; } .fg-sur { grid-column: 2; display: grid; grid-template-columns: repeat(3, auto); justify-content: center; column-gap: .4em; } ol.seul .fg-sur { grid-column: 1; } .fg-sur > .fg-chaine { grid-column: 1 / -1 !important; display: grid; grid-template-columns: subgrid; align-items: baseline; text-align: left; } .fg-sur > .fg-chaine > .ct { display: contents; } .fg-de { white-space: nowrap; } .fg-exc.fg-ims { display: grid; } .fg-ims.large { max-width: 164mm; margin: 1mm auto; } .fg-vt { display: block; margin-bottom: 1mm; white-space: nowrap; font-size: .94em; } .fg-inv { display: inline-flex; align-items: baseline; gap: .35em; white-space: nowrap; } .fg-inv > .fg-g { display: inline-flex; } .fg-ims.large .fg-im { max-width: 32mm; } .fg-im { display: block; width: 100%; max-width: 26mm; height: auto; margin: .6mm auto; }
+  .fg-ims { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2mm; } .fg-ims > span { display: block; text-wrap: balance; } .fg-ims .ct { white-space: normal !important; } ul.fg-ex.fg-cen { padding: 0; text-align: center; } ul.fg-ex.fg-cen > li { padding: 0; text-wrap: balance; } ul.fg-ex.fg-cen > li::before { display: none; } [data-fg-im], [data-fg-fl], .fg-depb, [data-fg-ill], .fg-ill > img { display: none; } .fg-sur { grid-column: 2; display: grid; grid-template-columns: repeat(3, auto); justify-content: center; column-gap: .4em; } ol.seul .fg-sur { grid-column: 1; } .fg-sur > .fg-chaine { grid-column: 1 / -1 !important; display: grid; grid-template-columns: subgrid; align-items: baseline; text-align: left; } .fg-sur > .fg-chaine > .ct { display: contents; } .fg-de { white-space: nowrap; } .fg-exc.fg-ims { display: grid; } .fg-ims.large { max-width: 164mm; margin: 1mm auto; } .fg-vt { display: block; margin-bottom: 1mm; white-space: nowrap; font-size: .94em; } .fg-inv { display: inline-flex; align-items: baseline; gap: .35em; white-space: nowrap; } .fg-inv > .fg-g { display: inline-flex; } .fg-ims.large .fg-im { max-width: 32mm; } .fg-im { display: block; width: 100%; max-width: 26mm; height: auto; margin: .6mm auto; }
   .fg-duo { display: flex; justify-content: center; gap: 10mm; } .fg-duo .fg-tw :is(th, td) { padding-right: 7mm; white-space: nowrap; }
   .fg-tw table { margin-inline: auto; } table { width: auto; max-width: 100%; border-collapse: collapse; font-size: 12.2pt; line-height: 1.34; background: #fff; } th, td { border: .8pt solid #d9dce5; padding: 1mm 2.6mm; text-align: left; vertical-align: top; font-weight: 400; } th { background: #f5e9e8; font-size: 11.4pt; font-weight: 700; } th .fg-leg { display: inline; font-weight: 400; } table.aere :is(th, td) { padding-right: 9mm; padding-left: 3.4mm; } table.t-etq, table.t-tri { width: 100%; } th i.ct { font-weight: 600; }
   .fg-suivi { display: none; }
@@ -116455,7 +116470,7 @@ td .fg-vers{margin:.1em 0 1.15em}
     /* dessins montrés à la demande (Augustin, 26/12/2026) ; toujours visibles sur le papier */
     const im = e.target.closest && e.target.closest('[data-fg-im]'); if (im) { const n = im.nextElementSibling.classList.toggle('cache'); im.setAttribute('aria-expanded', !n); im.parentNode.classList.toggle('ouv', !n); if (!im.dataset.fgIm) im.textContent = im.textContent.replace(/^\S+/, n ? 'Voir' : 'Cacher'); return; }
     const il = e.target.closest && e.target.closest('[data-fg-ill]'); if (il) { const d = il.closest('.fg-ill'), m = d.querySelector('img'), v = d.classList.toggle('ouv'); if (!m.src) m.src = m.dataset.src; m.hidden = !v; il.setAttribute('aria-expanded', v); il.textContent = v ? 'Cacher l’image' : 'Voir l’image'; aerer(); return; }
-    const dp = e.target.closest && e.target.closest('[data-fg-dep]'); if (dp) { deplacer(dp); return; }
+    const dp = e.target.closest && e.target.closest('[data-fg-dep],[data-fg-sup]'); if (dp) { deplacer(dp); return; }
     const fl = e.target.closest && e.target.closest('[data-fg-fl]'); if (fl) { const v = fl.closest('.fg').querySelector('.fg-tw:has(>table.fl)').classList.toggle('vu'); fl.setAttribute('aria-expanded', v); fl.title = `${v ? 'Cacher' : 'Voir'} les flèches`; fl.setAttribute('aria-label', fl.title); tracerTab(); return; }
     const o = e.target.closest && e.target.closest('[data-fg-ph]'); if (o) { phrase(o.closest('.fg-suivi'), +o.dataset.fgPh); return; }
     const b = e.target.closest && e.target.closest('.fg-sch [data-sch], .fg-sch [data-sch-tout]'); if (!b) return;
