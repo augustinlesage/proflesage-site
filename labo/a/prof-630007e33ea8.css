@@ -1748,6 +1748,8 @@ html.dys .fg .fg-npc{grid-template-columns:1fr;row-gap:.1em}html.dys .fg .fg-npc
 .fg .fg-ls{position:relative}
 .fg .fg-ls::after{content:"";position:absolute;left:50%;top:calc(100% - .3em);width:.95em;height:.48em;transform:translateX(-50%);border:.15em solid #2f8f3e;border-top:0;border-radius:0 0 .5em .5em;box-sizing:border-box}
 @media (min-width:900px){html:not(.dys) .fg .fg-vrs{white-space:nowrap}}
+/* première case vide : la ligne continue le groupe du dessus, sans trait entre les deux (Augustin, 27/12/2026) */
+.fg .fg-tw tr:has(+tr>td:first-child:empty)>td{border-bottom:0}.fg .fg-tw tr:has(>td:first-child:empty)>td{border-top:0}
 /* groupe nominal : flèches du nom encadré vers les terminaisons des autres mots (Augustin, 27/12/2026) */
 .fg .fg-gn{display:inline-block;position:relative;white-space:nowrap;margin-bottom:1.25em}
 html.dys .fg .fg-gn{margin-bottom:1.7em}
