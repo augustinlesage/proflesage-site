@@ -1739,6 +1739,15 @@ html.dys .fg .fg-npc{grid-template-columns:1fr;row-gap:.1em}html.dys .fg .fg-npc
 /* « Déplacer les CC » (Augustin, 27/12/2026) */
 .fg .fg-depz{display:flex;flex-direction:column;justify-content:space-between;gap:8px}.fg .fg-depb{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}.fg .fg-dep.mv .fg-g.ot{display:none}.fg .fg-dep i.ct{white-space:nowrap}
 .fg .fg-dep.mv{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 8px;width:auto;margin-block:auto}.fg .fg-dep.mv .cc{display:contents}.fg .fg-dep.mv .fl{display:none}.fg .fg-dep.mv .fg-g{align-items:center;align-self:flex-start}.fg .fg-dep.mv .k-C.fg-g>i.ct{background:color-mix(in srgb,#c08a1e 24%,var(--sheet))}.fg .fg-dep.mv .bg{z-index:1}.fg .fg-dep.mv .bg>i.ct{box-shadow:0 0 0 2px var(--m,#b25751)}
+/* vers découpé en syllabes, numéro sous chacune (Augustin, 27/12/2026) */
+.fg .fg-syl{line-height:1.3}
+.fg .fg-syl>span{display:inline-grid;justify-items:center;white-space:nowrap;margin-inline:.12em}
+.fg .fg-syl small{font-size:.78em;line-height:1.3}
+.fg.trous .fg-syl .fg-t{min-width:0;width:1.5em;height:1.3em;overflow:hidden}
+/* liaison : trait vert sous les deux lettres, comme dans la fiche méthode « Lire à voix haute » (Augustin, 27/12/2026) */
+.fg .fg-ls{position:relative}
+.fg .fg-ls::after{content:"";position:absolute;left:50%;top:calc(100% - .3em);width:.95em;height:.48em;transform:translateX(-50%);border:.15em solid #2f8f3e;border-top:0;border-radius:0 0 .5em .5em;box-sizing:border-box}
+@media (min-width:900px){html:not(.dys) .fg .fg-vrs{white-space:nowrap}}
 /* groupe nominal : flèches du nom encadré vers les terminaisons des autres mots (Augustin, 27/12/2026) */
 .fg .fg-gn{display:inline-block;position:relative;white-space:nowrap;margin-bottom:1.25em}
 html.dys .fg .fg-gn{margin-bottom:1.7em}
