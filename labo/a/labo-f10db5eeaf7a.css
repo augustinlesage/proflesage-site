@@ -1742,6 +1742,19 @@ html.dys .fg .fg-npc{grid-template-columns:1fr;row-gap:.1em}html.dys .fg .fg-npc
 /* « Déplacer les CC » (Augustin, 27/12/2026) */
 .fg .fg-depz{display:flex;flex-direction:column;justify-content:space-between;gap:8px}.fg .fg-depb{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}.fg .fg-dep.mv .fg-g.ot{display:none}.fg .fg-dep i.ct{white-space:nowrap}
 .fg .fg-dep.mv{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 8px;width:auto;margin-block:auto}.fg .fg-dep.mv .cc{display:contents}.fg .fg-dep.mv .fl{display:none}.fg .fg-dep.mv .fg-g{align-items:center;align-self:flex-start}.fg .fg-dep.mv .k-C.fg-g>i.ct{background:color-mix(in srgb,#c08a1e 24%,var(--sheet))}.fg .fg-dep.mv .bg{z-index:1}.fg .fg-dep.mv .bg>i.ct{box-shadow:0 0 0 2px var(--m,#b25751)}
+/* groupe nominal : flèches du nom encadré vers les terminaisons des autres mots (Augustin, 27/12/2026) */
+.fg .fg-gn{display:inline-block;position:relative;white-space:nowrap;margin-bottom:1.25em}
+html.dys .fg .fg-gn{margin-bottom:1.7em}
+@media (max-width:620px){html.dys .fg .fg-gn{font-size:.88em;margin-top:.45em}}
+.fg .fg-gn span{position:relative}
+.fg .fg-gn span::after{content:"";position:absolute;left:0;right:0;top:calc(100% + .8em);border-top:1.5px solid var(--m,#b25751)}
+.fg .fg-gn>span:first-child::after{display:none}
+.fg .fg-gn .deb::after{left:50%}
+.fg .fg-gn .fin::after{right:50%}
+.fg .fg-gn .cad{padding:.02em .32em .12em;margin-inline:.1em;border-radius:.4em;outline:1.5px solid var(--m,#b25751)}
+.fg .fg-gn .cad::after{left:-.12em;right:-.12em;top:calc(100% + .68em)}
+.fg .fg-gn .cad::before{content:"";position:absolute;left:50%;top:calc(100% + 1px);height:.68em;border-left:1.5px solid var(--m,#b25751)}
+.fg .fg-gn .fg-bas{position:absolute;left:50%;top:100%;width:.7em;height:.9em;margin:0;transform:translateX(-50%) rotate(180deg)}
 /* fiches complètes : les mots à trouver en gras noir ; restent en couleur les terminaisons et les étiquettes liées à une bulle ou à une flèche (Augustin, 27/12/2026) */
 .fg:not(.trous) .fg-t,.fg:not(.trous) .fg-t :is(.ct,.fx,b){color:var(--ink);font-weight:700}.fg:not(.trous) :is(.fg-ann,.fg-aux) .fg-t{color:inherit}.fg:not(.trous) :is(.fx,b) .fg-t.lt{color:inherit}
 /* vue d’ensemble des fonctions : panneaux de couleur (Augustin, 27/12/2026) */
