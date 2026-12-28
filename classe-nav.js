@@ -229,5 +229,15 @@ function initRail(){
 construireNav(); initRail();
 })();
 var ici = location.pathname;
-side.querySelectorAll("a.lien").forEach(function(a){ var u = new URL(a.href, location.href); if(u.pathname === ici && !u.hash && u.host === location.host){ a.setAttribute("aria-current", "page"); var d = a.closest("details"); if(d) d.open = true; } });
+/* page « Fiches » : une fiche de Connaissances se range dans Méthode › Connaissances, pas dans Langue › Fiches (Augustin, 28/12/2026) */
+var H = document.documentElement, marque = null;
+function marquer(){
+  var c = H.classList.contains("fg-conn"); if(c === marque) return; marque = c;
+  side.querySelectorAll("a.lien").forEach(function(a){
+    var u = new URL(a.href, location.href), oui = c ? a.dataset.vue === "p-methode-connaissances" : u.pathname === ici && !u.hash && u.host === location.host;
+    if(oui){ a.setAttribute("aria-current", "page"); var d = a.closest("details"); if(d) d.open = true; }
+    else if(a.getAttribute("aria-current")) a.removeAttribute("aria-current");
+  });
+}
+marquer(); if(window.FICHES_SITE) new MutationObserver(marquer).observe(H, {attributes:true, attributeFilter:["class"]});
 })();

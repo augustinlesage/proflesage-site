@@ -116088,7 +116088,8 @@ const LABO = (function () {
   L.vues.fiches = h => {
     if (h !== 'fiches' && !/^fiches-/.test(h)) return null;
     /* page « Fiches » du site : l’en-tête prend le nom et le jaune des Connaissances */
-    if (window.FICHES_SITE) { const c = F.some(f => conn(f) && h === 'fiches-' + f.id), t = document.querySelector('#labo h1'); document.documentElement.classList.toggle('fg-conn', c); if (t) t.textContent = c ? 'Connaissances' : 'Fiches de langue'; }
+    if (window.FICHES_SITE) { const c = F.some(f => conn(f) && h === 'fiches-' + f.id), t = document.querySelector('#labo h1'); document.documentElement.classList.toggle('fg-conn', c); if (t) t.textContent = c ? 'Connaissances' : 'Fiches de langue';
+      const m = document.querySelector('#labo .mark'); if (m) { if (!m.fiole) m.fiole = m.innerHTML; m.innerHTML = c ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>' : m.fiole; } }
     return h === 'fiches' ? liste() : vue(h.slice(7));
   };
   /* « Déplacer les CC » : à chaque clic, un ou deux compléments glissent vers une autre place de la phrase ; majuscule, virgules et point suivent (Augustin, 27/12/2026).
