@@ -1773,6 +1773,7 @@ html.dys .fg .fg-gn{margin-bottom:1.7em}
 @media (max-width:620px){html.dys .fg .fg-no,html.dys .fg .fg-no *{white-space:normal}html.dys .fg .fg-phl .cn::before,html.dys .fg .fg-phl .cn::after{display:none}html.dys .fg .fg-pz .fg-phb{margin-top:.6em}}
 html.dys .fg .fg-pz~.fg-tw :is(td,th){padding-inline:7px}
 html.dys .fg .fg-dxp,html.dys .fg .fg-arb>div{grid-template-columns:1fr}html.dys .fg .fg-arb svg,html.dys .fg .fg-arb .br::before{display:none}html.dys .fg .fg-arb .ra{margin-bottom:.9em}
+/* titres d’œuvre toujours en italique (Augustin, 28/12/2026) */.fg i.oe,.fg-exos i.oe,html:not(.dys) .fg[data-id] i.oe{font-style:italic!important}
 .fg .fg-gn .pt::after{display:none}
 .fg td:has(.fg-cadre){line-height:1.75}
 @media (min-width:621px){html:not(.dys) .fg td .fg-cadre{white-space:nowrap}}
