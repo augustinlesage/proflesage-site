@@ -1764,6 +1764,7 @@ html.dys .fg .fg-gn{margin-bottom:1.7em}
 .fg .fg-gn .fin::after{right:50%}
 .fg .fg-gn .cad{padding:.02em .32em .12em;margin-inline:.1em;border-radius:.4em;outline:1.5px solid var(--m,#b25751)}
 .fg .fg-gn .cad::after{left:-.12em;right:-.12em;top:calc(100% + .68em)}
+.fg .fg-gn .cad.fin::after{right:50%}
 .fg .fg-gn .cad::before{content:"";position:absolute;left:50%;top:calc(100% + 1px);height:.68em;border-left:1.5px solid var(--m,#b25751)}
 .fg .fg-gn .fg-bas{position:absolute;left:50%;top:100%;width:.7em;height:.9em;margin:0;transform:translateX(-50%) rotate(180deg)}
 /* fiches complètes : les mots à trouver en gras noir ; restent en couleur les terminaisons et les étiquettes liées à une bulle ou à une flèche (Augustin, 27/12/2026) */
