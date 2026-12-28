@@ -1772,11 +1772,11 @@ html.dys .fg .fg-pz~.fg-tw :is(td,th){padding-inline:7px}
 html.dys .fg .fg-dxp,html.dys .fg .fg-arb>div{grid-template-columns:1fr}html.dys .fg .fg-arb svg,html.dys .fg .fg-arb .br::before{display:none}html.dys .fg .fg-arb .ra{margin-bottom:.9em}
 /* titres d’œuvre toujours en italique (Augustin, 28/12/2026) */.fg i.oe,.fg-exos i.oe,html:not(.dys) .fg[data-id] i.oe{font-style:italic!important}
 .fg .fg-gn .pt::after{display:none}
-.fg td:has(.fg-cadre){line-height:1.75}
+.fg td:has(.fg-cadre){line-height:2.15}
 @media (min-width:621px){html:not(.dys) .fg td .fg-cadre{white-space:nowrap}}
-.fg li:has(.fg-cadre){line-height:1.8}
+.fg li:has(.fg-cadre){line-height:2.15}
 html.dys .fg td:has(.fg-cadre),html.dys .fg li:has(.fg-cadre){line-height:2.15}
-@media (max-width:620px){.fg td:has(.fg-cadre){line-height:1.9}.fg .fg-gn.long{font-size:.93em}html.dys .fg .fg-gn.long{white-space:normal;line-height:2.15;margin-bottom:.3em}html.dys .fg .fg-gn.long span::after,html.dys .fg .fg-gn.long .cad::before,html.dys .fg .fg-gn.long .fg-bas{display:none}html.dys .fg .fg-gn.long .cad{-webkit-box-decoration-break:clone;box-decoration-break:clone;outline:0;border:1.5px solid var(--m,#b25751)}}
+@media (max-width:620px){.fg td:has(.fg-cadre){line-height:2.15}.fg .fg-gn.long{font-size:.93em}html.dys .fg .fg-gn.long{white-space:normal;line-height:2.15;margin-bottom:.3em}html.dys .fg .fg-gn.long span::after,html.dys .fg .fg-gn.long .cad::before,html.dys .fg .fg-gn.long .fg-bas{display:none}html.dys .fg .fg-gn.long .cad{-webkit-box-decoration-break:clone;box-decoration-break:clone;outline:0;border:1.5px solid var(--m,#b25751)}}
 .fg .fg-gn .cad.fin::after{right:50%}
 .fg .fg-gn .cad::before{content:"";position:absolute;left:50%;top:calc(100% + 1px);height:.68em;border-left:1.5px solid var(--m,#b25751)}
 .fg .fg-gn .fg-bas{position:absolute;left:50%;top:100%;width:.7em;height:.9em;margin:0;transform:translateX(-50%) rotate(180deg)}
@@ -2163,13 +2163,12 @@ html:not(.dys) .fg.m-cn,html:not(.dys) .fg-exos.m-cn{border-top-color:var(--j)}h
 .m-cn .fg-tw th{background:color-mix(in srgb,var(--j) 24%,var(--sheet))}html.dys .m-cn .fg-tw th{background:var(--soft)}
 html:not(.dys) .fg.m-cn .ct em.fx:not(.fg-t *),html:not(.dys) .fg-exos.m-cn .ct em.fx{color:var(--m)}
 
-/* « À retenir » et leçons des parcours : exemples dans la police des fiches, notions espacées, bulles, cadres et flèches (Augustin, 28/12/2026) */
+/* « À retenir » et leçons des parcours : exemples en italique, notions espacées, bulles, cadres et flèches (Augustin, 28/12/2026) */
 .cours i.oe{font-style:italic!important;font-family:inherit!important}
-html:not(.dys) .cours:not(.n-texte-c) i:not(.oe),html:not(.dys) .cours:not(.n-texte-c) .mots,html:not(.dys) .cours:not(.n-texte-c) .sl{font-family:"Playpen Sans",Inter,sans-serif;font-style:normal;font-size:.95em;color:var(--ink)}
-html:not(.dys) .cours:not(.n-texte-c) :is(i,.mots,.sl) :is(i,.sl){font-size:1em}
+html:not(.dys) .cours :is(i,.mots){font-style:italic}
 .n-ret>p{margin:8px 0}
 .n-ret>*+.r-n{margin-top:18px}
-.n-ret>.r-h{margin:20px 0 6px;font-size:1.02rem;color:var(--ink)}
+.n-ret>.r-h{margin:20px 0 6px;font-size:1.02rem;color:var(--m,var(--icon))}
 .n-ret>.r-h:first-of-type{margin-top:0}
 .n-ret .r-h+.r-n{margin-top:6px}
 .n-ret p.r-ex{margin:4px 0 8px 1.3em;line-height:1.65}
@@ -2181,7 +2180,7 @@ html:not(.dys) .cours:not(.n-texte-c) :is(i,.mots,.sl) :is(i,.sl){font-size:1em}
 .r-t table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--sheet);font-size:.95rem;max-width:100%}
 .r-t th,.r-t td{padding:6px 14px;text-align:left;vertical-align:baseline;border-top:1px solid var(--line);font-weight:400}
 .r-t tr:first-child>*{border-top:0}
-.r-t th{background:color-mix(in srgb,var(--m,var(--icon)) 12%,var(--sheet));color:var(--ink);font-size:.86rem;font-weight:700}
+.r-t th{background:color-mix(in srgb,var(--ink) 6%,var(--sheet));color:var(--muted);font-size:.86rem;font-weight:600}
 .r-t tr.fb td{background:color-mix(in srgb,var(--m,var(--icon)) 8%,var(--sheet))}
 .r-t tr:is(.fa,.fb)+tr.fa td,.r-t tr.fa+tr.fb td{border-top-color:var(--line)}
 .r-t.r-fd tr.fa+tr.fa td,.r-t.r-fd tr.fb+tr.fb td{border-top-color:transparent}
@@ -2203,11 +2202,35 @@ html.dys .r-gn{white-space:normal;display:inline;margin:0}html.dys .r-gn>span::b
 html.dys .r-t td{line-height:1.9}html.dys .r-t :is(th,td){padding-inline:10px 9px}html.dys .cours span.etiq{white-space:normal}
 .n-ret p,.n-ret li{text-wrap:pretty}.r-t td{text-wrap:balance}
 @media (min-width:601px){.r-t td:first-child{white-space:nowrap}}
-.n-ret .tw th{background:color-mix(in srgb,var(--m,var(--icon)) 12%,var(--sheet));color:var(--ink);border-bottom:0;font-size:.86rem;text-transform:none;letter-spacing:0}
-.n-ret .tw :is(th,td){border-left:0}.n-ret .tw tr:nth-child(even) td{background:none}
+.n-ret .tw th{background:color-mix(in srgb,var(--ink) 6%,var(--sheet));color:var(--muted);font-weight:600;border-bottom:0;font-size:.86rem;text-transform:none;letter-spacing:0}
+.n-ret .tw :is(th,td){border-left:0}
+/* tableaux simples : un fond sur deux, dans la couleur du domaine (Augustin, 29/12/2026) */
+.r-t:not(.r-fd) tr:nth-child(even) td,.r-t:not(.r-fd):has(th) tr:nth-child(odd) td{background:color-mix(in srgb,var(--m,var(--icon)) 7%,var(--sheet))}
+.r-t:not(.r-fd):has(th) tr:nth-child(even) td,.n-ret .tw tr:nth-child(even) td{background:none}
+.n-ret .tw tr:nth-child(odd) td{background:color-mix(in srgb,var(--m,var(--icon)) 7%,var(--sheet))}
+/* couleur du domaine pour les mots-clés ; le noir reste pour le critère écrit à côté d’une notion déjà en couleur */
+.n-ret p:not(:has(.notion,.etiq)) em.fx,.n-ret li:not(:has(>b,.notion)) em.fx,.r-t td:first-child em.fx,.r-t tr:not(:has(td:first-child :is(.notion,em.fx))) em.fx{color:var(--m,var(--icon))}
+.cours-bases :is(p,li):not(:has(.notion,.etiq)):not(.ex-resolu *)>b,.cours-bases .ex-resolu li em.fx,.cart.cours li:not(:has(.notion,.etiq))>b{color:var(--m,var(--icon))}
+.n-ret .tw td:first-child{font-weight:400}.n-ret .tw table:not(.conj,.cmp) td:first-child:not(:has(i)){font-weight:600;color:var(--m,var(--icon))}
+.r-l>li>p.r-ex{display:inline-block;margin:0 0 0 1.6em!important}
+.etiq.c4{background:#eadff5;color:#643a91}.sl4{background:#eadff5}
+:root[data-theme="dark"] .etiq.c4{background:#3a2a50;color:#d3b8f2}:root[data-theme="dark"] .sl4{background:#3a2a50}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .etiq.c4{background:#3a2a50;color:#d3b8f2}:root:not([data-theme="light"]) .sl4{background:#3a2a50}}
+/* mots barrés : le trait passe au milieu des lettres minuscules */
+.cours s{text-decoration:none;background:linear-gradient(var(--err),var(--err)) 0 59%/100% 1.5px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.r-tps .r-c,.r-t td:first-child .mots{white-space:nowrap}
+@media (max-width:600px){.r-t:is(.r-emp,:has(td:nth-child(3)):has(.r-gn)):not(.r-fd) tr:nth-child(n) td{background:none}
+.r-t:is(.r-emp,:has(td:nth-child(3)):has(.r-gn)):not(.r-fd,:has(th)) tr:nth-child(even),.r-t:is(.r-emp,:has(td:nth-child(3)):has(.r-gn)):not(.r-fd):has(th) tr:nth-child(odd):not(.r-tt){background:color-mix(in srgb,var(--m,var(--icon)) 7%,var(--sheet))}
+.r-tps .r-fl{min-width:5.6em}.r-tps td:first-child{white-space:nowrap}.r-tps :is(td,th){padding-inline:5px!important}}
+/* actif → passif : verbe et auxiliaire encadrés, le temps sous la flèche */
+.r-tps{--r:var(--m,var(--icon))}.r-tps td{line-height:1.9;vertical-align:middle}
+.r-fl{position:relative;top:.5em;display:inline-block;min-width:7em;padding-top:.75em;text-align:center;line-height:1.2}
+.r-fl::before{content:"";position:absolute;left:0;right:2px;top:.42em;border-top:1.5px solid var(--r)}
+.r-fl::after{content:"";position:absolute;right:1px;top:calc(.42em - 3.5px);width:7px;height:7px;border:solid var(--r);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.r-fl small{font-size:.8em;color:var(--muted)}
 @media (max-width:600px){
   .n-ret p.r-ex{margin-left:.7em}
-  .r-t th,.r-t td{padding:6px 7px}
+  .r-t th,.r-t td{padding:6px 7px}.r-t td i{font-size:.95em}.r-t td i i{font-size:1em}
   .r-t.r-cj :is(th,td){padding:6px 5px;font-size:.86rem}.r-t:has(td:nth-child(5)) :is(th,td){padding-inline:4px}
   .r-t:is(.r-emp,:has(td:nth-child(3)):has(.r-gn)) table,.r-t:is(.r-emp,:has(td:nth-child(3)):has(.r-gn)) tbody,.r-t:is(.r-emp,:has(td:nth-child(3)):has(.r-gn)) tr,.r-t:is(.r-emp,:has(td:nth-child(3)):has(.r-gn)) td{display:block}
   .r-t:is(.r-emp,:has(td:nth-child(3)):has(.r-gn)) .r-tt{display:none}
