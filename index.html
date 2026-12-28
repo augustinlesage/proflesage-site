@@ -180,6 +180,8 @@ h2.grand{font:700 1.7rem var(--f-titre);margin:4px 0 10px}
 .tuiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 a.tuile{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;transition:border-color .15s,transform .15s}
 a.tuile:hover{border-color:var(--g);transform:translateY(-2px)}
+/* tuiles lues de haut en bas, puis de gauche à droite */
+@media (min-width:760px){.tuiles.en-col{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,auto);grid-auto-flow:column}}
 .tuile .puce{width:40px;height:40px;border-radius:10px;margin-bottom:6px}
 .tuile .puce svg.i{width:22px;height:22px}
 .tuile b{font:700 1.05rem var(--f-titre)}
@@ -1069,6 +1071,17 @@ html.livret-mesure #impression{display:block;position:absolute;left:-10000px;top
 <div class="bib" data-biblio><p class="bib-compte">Chargement du catalogue…</p></div>
 </template>
 
+<template data-page="p-methode-connaissances">
+<p class="chapo">Les mots à connaitre pour parler d’un poème, d’une pièce, d’un film, d’un journal ou d’un texte qui défend une opinion. Chaque fiche tient sur une page, à compléter et à imprimer.</p>
+<div class="tuiles en-col">
+<a class="tuile" href="/fiches/#fiches-vocabulaire-poesie"><b>La poésie</b><span>Vers, strophes, rimes, sons</span></a>
+<a class="tuile" href="/fiches/#fiches-vocabulaire-theatre"><b>Le théâtre</b><span>Répliques, didascalies, mise en scène</span></a>
+<a class="tuile" href="/fiches/#fiches-vocabulaire-cinema"><b>Le cinéma</b><span>Plans, angles, mouvements</span></a>
+<a class="tuile" href="/fiches/#fiches-vocabulaire-presse"><b>La presse</b><span>Une, titres, genres d’articles</span></a>
+<a class="tuile" href="/fiches/#fiches-vocabulaire-argumentation"><b>L’argumentation</b><span>Thèse, arguments, exemples</span></a>
+</div>
+</template>
+
 <template data-page="p-methode-methodes">
 <p class="chapo"><em>Les outils pour réussir en français</em>, de la 6ᵉ à la 3ᵉ : quinze fiches de référence, numérotées, que tu retrouves chaque année. Celles que ton professeur a ouvertes pour ta classe se consultent et se téléchargent ; les autres s’ouvriront au fil de l’année.</p>
 <div class="dpg" data-documents="methodes"><p>Chargement des fiches…</p></div>
@@ -1276,7 +1289,7 @@ var BADGES_CAHIER = {"cats":["Travail","Participation","Coopération","Responsab
 - Outils pour la rédaction | Grilles, listes de mots, aides
 # Méthode | violet
 - Méthodes | Les 15 fiches méthode, de la 6ᵉ à la 3ᵉ, et leur progression
-- Connaissances | La poésie, les figures de style
+- Connaissances | La poésie, le théâtre, le cinéma, la presse, l’argumentation
 - Fiches, affiches et cartes mentales | Les mémos à imprimer
 # Brevet | prune
 - Présentation de l’épreuve

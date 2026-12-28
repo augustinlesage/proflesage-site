@@ -2137,6 +2137,13 @@ html.dys :is(.ree-t,.ree-rendu,.ree-copie textarea){font-family:inherit}
 /* Mode Dys sur téléphone : le choix de la version tient dans la largeur */
 @media (max-width:480px){.dys .fg-barre .levels{max-width:100%;flex-wrap:wrap;border-radius:22px}.dys .fg-barre .levels button{padding-inline:.7em}}
 .fg-ph .etiq{padding:0 .3em}
+/* Connaissances : modèle jaune (Augustin, 28/12/2026) ; jaune vif pour les liserés, jaune foncé et lisible pour les mots */
+.m-cn{--m:#8a6100;--j:#f2c230}.fiches-site.fg-conn:not(.dys){--labo:#8a6100}.fiches-site.fg-conn:not(.dys) #labo>header.top{border-bottom-color:#f2c230}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .m-cn{--m:#f0cb5e;--j:#d9a92a}:root.fiches-site.fg-conn:not(.dys):not([data-theme="light"]){--labo:#f0cb5e}}
+:root[data-theme="dark"] .m-cn{--m:#f0cb5e;--j:#d9a92a}:root.fiches-site.fg-conn:not(.dys)[data-theme="dark"]{--labo:#f0cb5e}
+html:not(.dys) .fg.m-cn,html:not(.dys) .fg-exos.m-cn{border-top-color:var(--j)}html:not(.dys) .fg.m-cn[data-id] .fg-def,html:not(.dys) .fg-exos.m-cn .x-exo{border-left-color:var(--j)}
+.m-cn .fg-tw th{background:color-mix(in srgb,var(--j) 24%,var(--sheet))}html.dys .m-cn .fg-tw th{background:var(--soft)}
+html:not(.dys) .fg.m-cn .ct em.fx:not(.fg-t *),html:not(.dys) .fg-exos.m-cn .ct em.fx{color:var(--m)}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
