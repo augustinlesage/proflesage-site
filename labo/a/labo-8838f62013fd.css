@@ -1764,6 +1764,21 @@ html.dys .fg .fg-gn{margin-bottom:1.7em}
 .fg .fg-gn .fin::after{right:50%}
 .fg .fg-gn .cad{padding:.02em .32em .12em;margin-inline:.1em;border-radius:.4em;outline:1.5px solid var(--m,#b25751)}
 .fg .fg-gn .cad::after{left:-.12em;right:-.12em;top:calc(100% + .68em)}
+.fg .fg-cadre{padding:.02em .32em .12em;margin-inline:.1em;border:1.5px solid var(--m,#b25751);border-radius:.4em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.fg .fg-arb{text-align:center;margin:.5em 0 .3em}.fg .fg-arb .ra,.fg .fg-arb .br{background:color-mix(in srgb,var(--m,#b25751) 17%,var(--sheet));border-radius:.6em}.fg .fg-arb .ra{display:inline-block;padding:.25em 1.2em}.fg .fg-arb svg{display:block;width:100%;height:1.7em;fill:none;stroke:#8d97a8;stroke-width:2;overflow:visible}.fg .fg-arb svg path{vector-effect:non-scaling-stroke}.fg .fg-arb>div{display:grid;grid-template-columns:1fr 1fr;gap:.9em}.fg .fg-arb .br{position:relative;padding:.4em .6em .7em}.fg .fg-arb .br::before{content:"";position:absolute;left:50%;top:-.62em;width:.5em;height:.5em;margin-left:-.27em;border:solid #8d97a8;border-width:0 2px 2px 0;transform:rotate(45deg)}.fg .fg-arb .br p{margin:.1em 0 0}.fg .fg-arb .br>b{font-size:1.08em}.fg .fg-arb .pr{color:#4c6a1d}
+.fg .fg-pp{display:inline-block;position:relative;white-space:nowrap;padding-bottom:.34em}.fg .fg-pp::after{content:"";position:absolute;left:0;right:0;top:1.62em;height:.42em;box-sizing:border-box;border:solid #7d9c45;border-width:0 1.6px;background:linear-gradient(#7d9c45,#7d9c45) 0 50%/100% 1.6px no-repeat}.fg .fg-pp small{display:block;text-align:center;padding-top:.62em;font:inherit;font-family:var(--fgt,inherit);font-size:.9em;font-style:normal;color:var(--ink)}
+.fg .fg-dxp{display:grid;grid-template-columns:1fr 1fr;gap:.9em;margin:.5em 0 .6em}.fg .fg-dxp .fg-pz{margin:0!important}.fg .fg-pz .fg-phl{margin:0;text-align:center;line-height:1.6}.fg .fg-pz .fg-phb{position:relative;width:fit-content;margin:1.15em auto 0;padding:.3em .8em;border:1.5px solid var(--p);border-radius:.6em;background:var(--sheet,#fff)}.fg .fg-phb p{margin:0!important}.fg .fg-phl .cn{position:relative}.fg .fg-phl .cn::before{content:"";position:absolute;left:50%;top:calc(100% + .1em);height:1.45em;border-left:1.6px solid var(--p)}.fg .fg-phl .cn::after{content:"";position:absolute;left:50%;top:calc(100% + .16em);width:.42em;height:.42em;margin-left:-.19em;border:solid var(--p);border-width:1.6px 0 0 1.6px;transform:rotate(45deg)}.fg .fg-phl+p{margin:.5em 0 0!important}
+.fg .fg-pp small{font-family:var(--f-ui,inherit)}
+@container (max-width:680px){.fg .fg-dxp,.fg .fg-arb>div{grid-template-columns:1fr}.fg .fg-arb svg{display:none}.fg .fg-arb .ra{margin-bottom:.9em}.fg .fg-arb .br::before{display:none}}
+@media (max-width:620px){html.dys .fg .fg-no,html.dys .fg .fg-no *{white-space:normal}html.dys .fg .fg-phl .cn::before,html.dys .fg .fg-phl .cn::after{display:none}html.dys .fg .fg-pz .fg-phb{margin-top:.6em}}
+html.dys .fg .fg-pz~.fg-tw :is(td,th){padding-inline:7px}
+html.dys .fg .fg-dxp,html.dys .fg .fg-arb>div{grid-template-columns:1fr}html.dys .fg .fg-arb svg,html.dys .fg .fg-arb .br::before{display:none}html.dys .fg .fg-arb .ra{margin-bottom:.9em}
+.fg .fg-gn .pt::after{display:none}
+.fg td:has(.fg-cadre){line-height:1.75}
+@media (min-width:621px){html:not(.dys) .fg td .fg-cadre{white-space:nowrap}}
+.fg li:has(.fg-cadre){line-height:1.8}
+html.dys .fg td:has(.fg-cadre),html.dys .fg li:has(.fg-cadre){line-height:2.15}
+@media (max-width:620px){.fg td:has(.fg-cadre){line-height:1.9}.fg .fg-gn.long{font-size:.93em}html.dys .fg .fg-gn.long{white-space:normal;line-height:2.15;margin-bottom:.3em}html.dys .fg .fg-gn.long span::after,html.dys .fg .fg-gn.long .cad::before,html.dys .fg .fg-gn.long .fg-bas{display:none}html.dys .fg .fg-gn.long .cad{-webkit-box-decoration-break:clone;box-decoration-break:clone;outline:0;border:1.5px solid var(--m,#b25751)}}
 .fg .fg-gn .cad.fin::after{right:50%}
 .fg .fg-gn .cad::before{content:"";position:absolute;left:50%;top:calc(100% + 1px);height:.68em;border-left:1.5px solid var(--m,#b25751)}
 .fg .fg-gn .fg-bas{position:absolute;left:50%;top:100%;width:.7em;height:.9em;margin:0;transform:translateX(-50%) rotate(180deg)}
