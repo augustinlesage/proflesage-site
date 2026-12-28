@@ -2166,6 +2166,69 @@ html:not(.dys) .fg.m-cn,html:not(.dys) .fg-exos.m-cn{border-top-color:var(--j)}h
 .m-cn .fg-tw th{background:color-mix(in srgb,var(--j) 24%,var(--sheet))}html.dys .m-cn .fg-tw th{background:var(--soft)}
 html:not(.dys) .fg.m-cn .ct em.fx:not(.fg-t *),html:not(.dys) .fg-exos.m-cn .ct em.fx{color:var(--m)}
 
+/* « À retenir » et leçons des parcours : exemples dans la police des fiches, notions espacées, bulles, cadres et flèches (Augustin, 28/12/2026) */
+.cours i.oe{font-style:italic!important;font-family:inherit!important}
+html:not(.dys) .cours:not(.n-texte-c) i:not(.oe),html:not(.dys) .cours:not(.n-texte-c) .mots,html:not(.dys) .cours:not(.n-texte-c) .sl{font-family:"Playpen Sans",Inter,sans-serif;font-style:normal;font-size:.95em;color:var(--ink)}
+html:not(.dys) .cours:not(.n-texte-c) :is(i,.mots,.sl) :is(i,.sl){font-size:1em}
+.n-ret>p{margin:8px 0}
+.n-ret>*+.r-n{margin-top:18px}
+.n-ret>.r-h{margin:20px 0 6px;font-size:1.02rem;color:var(--ink)}
+.n-ret>.r-h:first-of-type{margin-top:0}
+.n-ret .r-h+.r-n{margin-top:6px}
+.n-ret p.r-ex{margin:4px 0 8px 1.3em;line-height:1.65}
+.n-ret li>p.r-ex{margin:2px 0 6px}
+.n-ret .r-l{margin:4px 0 8px;padding-left:1.5em}
+.n-ret .r-l>li{margin:5px 0}
+.n-ret .etiq{white-space:nowrap}
+.r-t{overflow-x:auto;margin:10px 0 14px}
+.r-t table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--sheet);font-size:.95rem;max-width:100%}
+.r-t th,.r-t td{padding:6px 14px;text-align:left;vertical-align:baseline;border-top:1px solid var(--line);font-weight:400}
+.r-t tr:first-child>*{border-top:0}
+.r-t th{background:color-mix(in srgb,var(--m,var(--icon)) 12%,var(--sheet));color:var(--ink);font-size:.86rem;font-weight:700}
+.r-t tr.fb td{background:color-mix(in srgb,var(--m,var(--icon)) 8%,var(--sheet))}
+.r-t tr:is(.fa,.fb)+tr.fa td,.r-t tr.fa+tr.fb td{border-top-color:var(--line)}
+.r-t.r-fd tr.fa+tr.fa td,.r-t.r-fd tr.fb+tr.fb td{border-top-color:transparent}
+.r-t td:has(.r-gn){padding-bottom:4px}
+.r-gn{display:inline-block;position:relative;white-space:pre;line-height:1.6;margin-bottom:1.15em;--r:var(--m,var(--icon))}
+.r-gn>span{position:relative}
+.r-c{padding:.02em .3em .1em;margin-inline:.08em;border-radius:.4em;outline:1.5px solid var(--r)}
+.r-gn>:is(.r-c,.mil,.r-a)::after{content:"";position:absolute;left:0;right:0;top:calc(100% + .6em);border-top:1.5px solid var(--r)}
+.r-gn>.r-c::after{left:-.1em;right:-.1em;top:calc(100% + .5em)}
+.r-gn>.deb::after{left:50%}
+.r-gn>.fin::after{right:50%}
+.r-gn>.r-c::before{content:"";position:absolute;left:50%;top:calc(100% + 1px);height:.5em;border-left:1.5px solid var(--r)}
+.r-gn>.r-a::before{content:"";position:absolute;left:50%;top:calc(100% + .02em);width:.62em;height:.62em;margin-left:calc(-.31em + .75px);background:var(--r);clip-path:polygon(50% 0,100% 58%,calc(50% + .75px) 40%,calc(50% + .75px) 100%,calc(50% - .75px) 100%,calc(50% - .75px) 40%,0 58%)}
+.r-li{position:relative;white-space:pre}
+.r-li::after{content:"";position:absolute;left:50%;top:calc(100% - .3em);width:.95em;height:.48em;transform:translateX(-50%);border:.13em solid #2f8f3e;border-top:0;border-radius:0 0 .5em .5em;box-sizing:border-box}
+.r-ex:has(.r-li){line-height:1.9}
+.prec-l+.r-n{margin-top:0}
+html.dys .r-gn{white-space:normal;display:inline;margin:0}html.dys .r-gn>span::before,html.dys .r-gn>span::after{display:none}
+html.dys .r-t td{line-height:1.9}html.dys .r-t :is(th,td){padding-inline:10px 9px}html.dys .cours span.etiq{white-space:normal}
+.n-ret p,.n-ret li{text-wrap:pretty}.r-t td{text-wrap:balance}
+@media (min-width:601px){.r-t td:first-child{white-space:nowrap}}
+.n-ret .tw th{background:color-mix(in srgb,var(--m,var(--icon)) 12%,var(--sheet));color:var(--ink);border-bottom:0;font-size:.86rem;text-transform:none;letter-spacing:0}
+.n-ret .tw :is(th,td){border-left:0}.n-ret .tw tr:nth-child(even) td{background:none}
+@media (max-width:600px){
+  .n-ret p.r-ex{margin-left:.7em}
+  .r-t th,.r-t td{padding:6px 7px}
+  .r-t.r-cj :is(th,td){padding:6px 5px;font-size:.86rem}.r-t:has(td:nth-child(5)) :is(th,td){padding-inline:4px}
+  .r-t:is(.r-emp,:has(td:nth-child(3)):has(.r-gn)) table,.r-t:is(.r-emp,:has(td:nth-child(3)):has(.r-gn)) tbody,.r-t:is(.r-emp,:has(td:nth-child(3)):has(.r-gn)) tr,.r-t:is(.r-emp,:has(td:nth-child(3)):has(.r-gn)) td{display:block}
+  .r-t:is(.r-emp,:has(td:nth-child(3)):has(.r-gn)) .r-tt{display:none}
+  .r-t:is(.r-emp,:has(td:nth-child(3)):has(.r-gn)) tr{padding:8px 12px;border-top:1px solid var(--line)}.r-t:is(.r-emp,:has(td:nth-child(3)):has(.r-gn)) .r-tt+tr{border-top:0}
+  .r-t:is(.r-emp,:has(td:nth-child(3)):has(.r-gn)) td{border:0;padding:2px 0}
+  .r-t:is(.r-emp,:has(td:nth-child(3)):has(.r-gn)) td[data-l]::before{content:attr(data-l) "\202f: ";font-size:.84rem;color:var(--muted)}
+  .r-t.r-emp td:empty{display:none!important}
+  .r-t:has(td:nth-child(3)):has(.r-gn) td:has(.r-gn){padding-bottom:0}
+  .r-t.r-fd tr.fb{background:color-mix(in srgb,var(--m,var(--icon)) 8%,var(--sheet))}.r-t.r-fd tr.fb td{background:none}
+  .r-gn.long{white-space:normal;display:inline;margin:0}.r-gn.long>span::before,.r-gn.long>span::after{display:none}
+}
+/* la pointe de la flèche ne touche plus le mot ; termes à droite d’un schéma : dessous sur un téléphone */
+.arc{padding-top:1.05em}
+@media (max-width:600px){html.dys .g-choix{white-space:normal}html.dys .r-t :is(th,td){padding-inline:5px}.hy-t{position:static;display:block;margin:2px 0 0}}
+/* fiches : les homophones qui vont ensemble partagent le même fond (Augustin, 28/12/2026) */
+.fg-tw table.fd tr.gb td{background:color-mix(in srgb,var(--m,var(--icon)) 9%,var(--sheet))}
+@media (max-width:640px){.fg-tw table.fd tr.gb{background:color-mix(in srgb,var(--m,var(--icon)) 9%,var(--sheet))}.fg-tw table.fd tr.gb td{background:none}}
+
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
 /* Réglages des élèves (25/11/2026) */
