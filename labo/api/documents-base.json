@@ -1,65 +1,162 @@
 {
  "methodes": [
   {
-   "id": "voix-haute",
-   "titre": "Lire à voix haute",
-   "desc": "Les cinq critères d’une lecture réussie et la façon de préparer son texte.",
-   "niv": [
-    "6",
-    "5",
-    "4",
-    "3"
-   ],
-   "ext": "pdf",
-   "pages": 1
-  },
-  {
-   "id": "presenter-livre",
-   "titre": "Présenter un livre à la classe",
-   "desc": "Choisir son livre, construire sa présentation en cinq parties et s’entrainer.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "pages": 2
-  },
-  {
-   "id": "presenter-livre-notes",
-   "titre": "Présenter un livre : ma feuille de notes",
-   "desc": "À remplir pour préparer sa présentation, avec la grille de réussite.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "pages": 2
-  },
-  {
-   "id": "critique-booktube",
-   "titre": "Rédiger une critique à la manière d’un booktubeur",
-   "desc": "Une fiche à compléter : accroche, avis personnel, extrait et conclusion.",
-   "niv": [
-    "5",
-    "4",
-    "3"
-   ],
-   "ext": "pdf",
-   "pages": 2
-  },
-  {
-   "id": "consigne",
-   "titre": "Lire une consigne et y répondre",
-   "desc": "Reconnaitre les deux formes de consignes, avec des exercices.",
+   "id": "m01",
+   "titre": "Lire et comprendre un texte",
+   "desc": "Un texte ne se comprend pas en une seule lecture.",
    "niv": [
     "6",
     "5"
    ],
    "ext": "pdf",
-   "pages": 1
+   "pages": 1,
+   "fiche": 1
   },
   {
-   "id": "brouillon",
-   "titre": "Corriger son brouillon",
-   "desc": "Développer, enrichir, corriger et organiser son texte avant de le recopier.",
+   "id": "m01-43",
+   "titre": "Lire et interpréter un texte",
+   "desc": "Comprendre, c’est aussi interpréter.",
+   "niv": [
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 1
+  },
+  {
+   "id": "citer",
+   "titre": "Citer un texte",
+   "desc": "Une citation, c’est une preuve.",
+   "niv": [
+    "6",
+    "5"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 1
+  },
+  {
+   "id": "citer-43",
+   "titre": "Citer et commenter un texte",
+   "desc": "Une citation se choisit et se commente.",
+   "niv": [
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 1
+  },
+  {
+   "id": "texte-litteraire",
+   "titre": "Analyser un texte littéraire",
+   "desc": "Une grande feuille à compléter, étape par étape.",
+   "niv": [
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 7,
+   "fiche": 1,
+   "rub": "Entrainement"
+  },
+  {
+   "id": "m02",
+   "titre": "Identifier les genres et les formes littéraires",
+   "desc": "Chaque genre a sa carte d’identité.",
+   "niv": [
+    "6",
+    "5"
+   ],
+   "ext": "pdf",
+   "pages": 2,
+   "fiche": 2
+  },
+  {
+   "id": "m02-43",
+   "titre": "Préciser un genre et un registre",
+   "desc": "Un genre, c’est aussi une vision du monde.",
+   "niv": [
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 2,
+   "fiche": 2
+  },
+  {
+   "id": "m03",
+   "titre": "Lire et analyser une image (6ᵉ)",
+   "desc": "Une image se lit, comme un texte.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "pages": 2,
+   "fiche": 3
+  },
+  {
+   "id": "m03-54",
+   "titre": "Lire et analyser une image (5ᵉ et 4ᵉ)",
+   "desc": "Une image se lit, comme un texte.",
+   "niv": [
+    "5",
+    "4"
+   ],
+   "ext": "pdf",
+   "pages": 2,
+   "fiche": 3
+  },
+  {
+   "id": "m03-3",
+   "titre": "Lire et analyser une image (3ᵉ)",
+   "desc": "Une image peut défendre une idée.",
+   "niv": [
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 2,
+   "fiche": 3
+  },
+  {
+   "id": "m04",
+   "titre": "Analyser un document audiovisuel (6ᵉ)",
+   "desc": "Au cinéma, rien n’est dû au hasard.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "pages": 2,
+   "fiche": 4
+  },
+  {
+   "id": "m04-54",
+   "titre": "Analyser un document audiovisuel (5ᵉ et 4ᵉ)",
+   "desc": "Au cinéma, rien n’est dû au hasard.",
+   "niv": [
+    "5",
+    "4"
+   ],
+   "ext": "pdf",
+   "pages": 2,
+   "fiche": 4
+  },
+  {
+   "id": "m04-3",
+   "titre": "Analyser un document audiovisuel (3ᵉ)",
+   "desc": "Le sens d’un film nait du montage.",
+   "niv": [
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 2,
+   "fiche": 4
+  },
+  {
+   "id": "m05",
+   "titre": "Préparer son travail au brouillon",
+   "desc": "On n’écrit jamais directement au propre.",
    "niv": [
     "6",
     "5",
@@ -67,12 +164,41 @@
     "3"
    ],
    "ext": "pdf",
-   "pages": 1
+   "pages": 1,
+   "fiche": 5
+  },
+  {
+   "id": "m06",
+   "titre": "Organiser et rédiger un texte",
+   "desc": "Un texte bien construit se lit sans effort.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 6
+  },
+  {
+   "id": "m07",
+   "titre": "Se relire et améliorer son écrit",
+   "desc": "Un premier jet n’est jamais un texte fini.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 2,
+   "fiche": 7
   },
   {
    "id": "soin-copie",
    "titre": "Prendre soin de sa copie",
-   "desc": "Deux copies à comparer et les critères d’une copie bien présentée.",
+   "desc": "Mets-toi à la place de ton correcteur.",
    "niv": [
     "6",
     "5",
@@ -80,7 +206,21 @@
     "3"
    ],
    "ext": "pdf",
-   "pages": 1
+   "pages": 1,
+   "fiche": 7
+  },
+  {
+   "id": "reecriture",
+   "titre": "Réussir la réécriture",
+   "desc": "Change ce qu’on te demande, et rien d’autre.",
+   "niv": [
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 7
   },
   {
    "id": "erreurs-sous-la-main",
@@ -93,30 +233,332 @@
     "3"
    ],
    "ext": "pdf",
-   "pages": 1
+   "pages": 1,
+   "fiche": 7,
+   "rub": "Entrainement"
+  },
+  {
+   "id": "m08",
+   "titre": "Écrire selon une consigne et un type de texte",
+   "desc": "On n’écrit pas une lettre comme un dialogue.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 8
+  },
+  {
+   "id": "courriel",
+   "titre": "Écrire un courriel",
+   "desc": "Un mail se lit comme une lettre.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 8
+  },
+  {
+   "id": "paragraphe",
+   "titre": "Écrire un paragraphe argumenté",
+   "desc": "Donner son avis, c’est le prouver.",
+   "niv": [
+    "6",
+    "5"
+   ],
+   "ext": "pdf",
+   "pages": 2,
+   "fiche": 8
+  },
+  {
+   "id": "paragraphe-43",
+   "titre": "Développer une argumentation",
+   "desc": "Argumenter, c’est penser avec les autres.",
+   "niv": [
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 2,
+   "fiche": 8
+  },
+  {
+   "id": "voix-haute",
+   "titre": "Lire à voix haute",
+   "desc": "Mets-toi à la place de ceux qui écoutent.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 9
+  },
+  {
+   "id": "voix-haute-bareme",
+   "titre": "Lire à voix haute : le barème",
+   "desc": "La grille d’évaluation de la lecture à voix haute, sur 20.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 9
+  },
+  {
+   "id": "m10",
+   "titre": "Réussir une présentation orale et un exposé",
+   "desc": "Mets-toi à la place de ceux qui écoutent.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 10
+  },
+  {
+   "id": "m10-3",
+   "titre": "Réussir l’oral du brevet",
+   "desc": "Cinq minutes pour convaincre.",
+   "niv": [
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 10
+  },
+  {
+   "id": "debat",
+   "titre": "Participer à un débat",
+   "desc": "Débattre, ce n’est pas se disputer.",
+   "niv": [
+    "6",
+    "5"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 10
+  },
+  {
+   "id": "debat-43",
+   "titre": "Débattre et animer un débat",
+   "desc": "Un bon débat fait avancer les idées.",
+   "niv": [
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 10
+  },
+  {
+   "id": "m11",
+   "titre": "Prendre des notes et réaliser un diaporama",
+   "desc": "Noter, ce n’est pas tout recopier.",
+   "niv": [
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 11
+  },
+  {
+   "id": "recherche",
+   "titre": "Chercher et vérifier une information",
+   "desc": "Tout ce qui est en ligne n’est pas vrai.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 11
+  },
+  {
+   "id": "ia",
+   "titre": "Se méfier des réponses d’une IA",
+   "desc": "Une IA répond toujours, même quand elle se trompe.",
+   "niv": [
+    "6",
+    "5"
+   ],
+   "ext": "pdf",
+   "pages": 2,
+   "fiche": 11
+  },
+  {
+   "id": "ia-43",
+   "titre": "Vérifier et utiliser une IA",
+   "desc": "L’IA propose, c’est toi qui juges.",
+   "niv": [
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 2,
+   "fiche": 11
+  },
+  {
+   "id": "m12",
+   "titre": "Rendre compte de ses lectures",
+   "desc": "Un livre lu, c’est un souvenir à garder.",
+   "niv": [
+    "6",
+    "5"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 12
+  },
+  {
+   "id": "m12-43",
+   "titre": "Rédiger une critique de livre",
+   "desc": "Critiquer, ce n’est pas dire du mal.",
+   "niv": [
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 12
+  },
+  {
+   "id": "presenter-livre",
+   "titre": "Présenter un livre à la classe",
+   "desc": "Donne à la classe l’envie de lire ton livre.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "pages": 2,
+   "fiche": 12
+  },
+  {
+   "id": "presenter-livre-notes",
+   "titre": "Présenter un livre : ma feuille de notes",
+   "desc": "À remplir pour préparer sa présentation, avec la grille de réussite.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "pages": 2,
+   "fiche": 12,
+   "rub": "Entrainement"
+  },
+  {
+   "id": "critique-booktube",
+   "titre": "Rédiger une critique à la manière d’un booktubeur",
+   "desc": "Une fiche à compléter : accroche, avis personnel, extrait et conclusion.",
+   "niv": [
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 2,
+   "fiche": 12,
+   "rub": "Entrainement"
+  },
+  {
+   "id": "m13",
+   "titre": "Utiliser les outils de la langue",
+   "desc": "Le dictionnaire est ton meilleur allié.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 13
+  },
+  {
+   "id": "consigne",
+   "titre": "Lire une consigne et y répondre",
+   "desc": "Une consigne te demande un travail précis.",
+   "niv": [
+    "6",
+    "5"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 13
   },
   {
    "id": "champ-lexical",
    "titre": "Le champ lexical",
-   "desc": "La définition, un exemple et une carte à compléter sur la peur.",
+   "desc": "Des mots qui parlent du même thème.",
    "niv": [
     "6",
     "5",
     "4"
    ],
    "ext": "pdf",
-   "pages": 2
+   "pages": 1,
+   "fiche": 13
   },
   {
-   "id": "texte-litteraire",
-   "titre": "Analyser un texte littéraire",
-   "desc": "Une grande feuille à compléter, étape par étape.",
+   "id": "m14",
+   "titre": "Apprendre une leçon et mémoriser",
+   "desc": "Une leçon ne s’apprend pas la veille.",
    "niv": [
+    "6",
+    "5",
     "4",
     "3"
    ],
    "ext": "pdf",
-   "pages": 7
+   "pages": 1,
+   "fiche": 14
+  },
+  {
+   "id": "m15",
+   "titre": "S’organiser pour travailler",
+   "desc": "Bien travailler, c’est d’abord bien s’organiser.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 1,
+   "fiche": 15
+  },
+  {
+   "id": "corriges",
+   "titre": "Corrigés des exercices « À toi ! »",
+   "desc": "Une réponse possible pour chaque exercice des fiches.",
+   "niv": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "ext": "pdf",
+   "pages": 3,
+   "fiche": 0,
+   "prof": true
   }
  ]
 }
