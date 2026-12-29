@@ -2252,10 +2252,10 @@ html.dys .r-t td{line-height:1.9}html.dys .r-t :is(th,td){padding-inline:10px 9p
 .fg-tw table.fd tr.gb td{background:color-mix(in srgb,var(--m,var(--icon)) 9%,var(--sheet))}
 @media (max-width:640px){.fg-tw table.fd tr.gb{background:color-mix(in srgb,var(--m,var(--icon)) 9%,var(--sheet))}.fg-tw table.fd tr.gb td{background:none}}
 /* flèches aux angles arrondis ; actif → passif relié par le bas ; bulles accolées (Augustin, 29/12/2026) */
-.r-gn>:is(.r-c,.r-a).deb::after{left:50%;right:-.1em;top:calc(100% + 1px);height:calc(.5em + .5px);box-sizing:border-box;border:solid var(--r);border-width:0 0 1.5px 1.5px;border-radius:0 0 0 .42em}
-.r-gn>:is(.r-c,.r-a).fin::after{left:-.1em;right:calc(50% - 1.5px);top:calc(100% + 1px);height:calc(.5em + .5px);box-sizing:border-box;border:solid var(--r);border-width:0 1.5px 1.5px 0;border-radius:0 0 .42em 0}
+.r-gn>:is(.r-c,.r-a).deb::after{left:50%;right:-.1em;top:calc(100% + .12em);height:calc(.38em + 1.5px);box-sizing:border-box;border:solid var(--r);border-width:0 0 1.5px 1.5px;border-radius:0 0 0 .42em}
+.r-gn>:is(.r-c,.r-a).fin::after{left:-.1em;right:calc(50% - 1.5px);top:calc(100% + .12em);height:calc(.38em + 1.5px);box-sizing:border-box;border:solid var(--r);border-width:0 1.5px 1.5px 0;border-radius:0 0 .42em 0}
 .r-gn>.r-a:is(.deb,.fin)::after{top:calc(100% + .22em);height:calc(.38em + 1.5px)}
-.r-gn>.r-a.deb::after{right:0}.r-gn>.r-a.fin::after{left:0}
+.r-gn>.mil::after,.r-gn>.r-a:not(.deb,.fin)::after{box-sizing:border-box;top:calc(100% + .22em);height:calc(.38em + 1.5px);border:solid var(--r);border-width:0 0 1.5px}.r-gn>.r-a.deb::after{right:0}.r-gn>.r-a.fin::after{left:0}
 .r-gn>.r-c:is(.deb,.fin)::before{display:none}
 .r-gn>.r-a:is(.deb,.fin)::before{width:.62em;height:.34em;margin-left:-.31em;clip-path:polygon(50% 0,100% 100%,calc(50% + .75px) 45%,calc(50% - .75px) 45%,0 100%)}
 .r-gn>.r-a.deb::before{margin-left:calc(-.31em + 1.5px / 2)}.r-gn>.r-a.fin::before{margin-left:calc(-.31em + 1.5px / 2)}
