@@ -2251,6 +2251,33 @@ html.dys .r-t td{line-height:1.9}html.dys .r-t :is(th,td){padding-inline:10px 9p
 /* fiches : les homophones qui vont ensemble partagent le même fond (Augustin, 28/12/2026) */
 .fg-tw table.fd tr.gb td{background:color-mix(in srgb,var(--m,var(--icon)) 9%,var(--sheet))}
 @media (max-width:640px){.fg-tw table.fd tr.gb{background:color-mix(in srgb,var(--m,var(--icon)) 9%,var(--sheet))}.fg-tw table.fd tr.gb td{background:none}}
+/* flèches aux angles arrondis ; actif → passif relié par le bas ; bulles accolées (Augustin, 29/12/2026) */
+.r-gn>:is(.r-c,.r-a).deb::after{left:50%;right:-.1em;top:calc(100% + 1px);height:calc(.5em + .5px);box-sizing:border-box;border:solid var(--r);border-width:0 0 1.5px 1.5px;border-radius:0 0 0 .42em}
+.r-gn>:is(.r-c,.r-a).fin::after{left:-.1em;right:calc(50% - 1.5px);top:calc(100% + 1px);height:calc(.5em + .5px);box-sizing:border-box;border:solid var(--r);border-width:0 1.5px 1.5px 0;border-radius:0 0 .42em 0}
+.r-gn>.r-a:is(.deb,.fin)::after{top:calc(100% + .22em);height:calc(.38em + 1.5px)}
+.r-gn>.r-a.deb::after{right:0}.r-gn>.r-a.fin::after{left:0}
+.r-gn>.r-c:is(.deb,.fin)::before{display:none}
+.r-gn>.r-a:is(.deb,.fin)::before{width:.62em;height:.34em;margin-left:-.31em;clip-path:polygon(50% 0,100% 100%,calc(50% + .75px) 45%,calc(50% - .75px) 45%,0 100%)}
+.r-gn>.r-a.deb::before{margin-left:calc(-.31em + 1.5px / 2)}.r-gn>.r-a.fin::before{margin-left:calc(-.31em + 1.5px / 2)}
+.r-pa{display:inline-flex;width:20.5em;max-width:100%;margin-bottom:1.75em;font-style:italic;line-height:1.3}
+.r-pa i{display:flex;flex:none}.r-pa .p2{width:8.6em}.r-pa>.mil{flex:1}.r-pa span{position:relative}
+.r-pa :is(.mil,.r-c)::after{content:"";position:absolute;box-sizing:border-box;left:0;right:0;top:calc(100% + 1.5px);height:.55em;border:solid var(--r);border-width:0 0 1.5px}
+.r-pa .r-c.deb::after{left:50%;right:-.09em;border-width:0 0 1.5px 1.5px;border-radius:0 0 0 .42em}
+.r-pa .r-c.fin::after{left:-.09em;right:calc(50% - 1.5px);top:calc(100% + 1.5px + .2em);height:.35em;border-width:0 1.5px 1.5px 0;border-radius:0 0 .35em 0}
+.r-pa .r-c.fin::before{content:"";position:absolute;left:50%;top:calc(100% + 2.5px);width:.62em;height:.34em;margin-left:calc(-.31em + 1.5px / 2);background:var(--r);clip-path:polygon(50% 0,100% 100%,calc(50% + .75px) 45%,calc(50% - .75px) 45%,0 100%)}
+.r-pa small{position:absolute;left:50%;top:calc(100% + .95em);transform:translateX(-50%);font-size:.8em;font-style:normal;line-height:1.2;white-space:nowrap;color:var(--muted)}
+.r-em{display:inline-flex}.r-em>.etiq{border-radius:0;padding:.1em .8em;margin:0}.r-em>.etiq:first-child{border-radius:.5em 0 0 .5em}.r-em>.etiq:last-child{border-radius:0 .5em .5em 0}
+.r-fl.nu{min-width:4.5em;height:1em}
+.ex-etq.serre{flex-wrap:nowrap;gap:.35em;justify-content:flex-start}.ex-etq.serre .mot.g{align-items:flex-end}.ex-etq.serre .mot.d{align-items:flex-start}
+.ex-etq.serre .hd{display:inline-flex;gap:.3em}.ex-etq.serre .w{display:inline-flex;flex-direction:column;align-items:center}
+.cours s.diag{background:linear-gradient(to top right,transparent calc(50% - 1px),var(--err) calc(50% - .9px),var(--err) calc(50% + .9px),transparent calc(50% + 1px))}
+.r-t.r-22 td{padding-right:26px}.r-t.r-gp td:first-child:empty,.r-t.r-gp tr:has(td:first-child:empty) td{border-top-color:transparent}
+.r-ex br+i>.r-gn{margin-top:0}
+html.dys .r-pa{display:inline;width:auto;line-height:2.2}html.dys .r-pa i{display:inline-block;white-space:nowrap;width:auto}html.dys .r-pa :is(span,i)::before,html.dys .r-pa :is(span,i)::after{display:none!important}html.dys .r-pa small{position:static;transform:none;margin:0 .5em}html.dys .r-pa small::before{content:"→ "}html.dys .r-pa small::after{content:" →"}html.dys .r-pa .p2{width:auto}
+@media (max-width:600px){.r-pa{width:18em}.r-pa .p2{width:7.7em}.n-ret .etiq:has(b){white-space:normal}.ex-etq.serre .etiq{font-size:.8em;padding-inline:4px}.r-fl.nu{min-width:3em}}
+.cours .etiq:has(b){font-weight:500}.cours .etiq b{color:inherit!important;font-weight:800}
+html.dys .r-em{flex-wrap:wrap}html.dys .r-fl.nu{min-width:1.8em}
+html.dys .r-t.r-tps td:has(.r-pa){line-height:2.2}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
