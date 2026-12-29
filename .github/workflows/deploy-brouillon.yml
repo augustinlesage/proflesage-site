@@ -27,6 +27,7 @@ jobs:
           git archive HEAD | tar -x -C _brouillon
           rm -rf _brouillon/.github _brouillon/README.md
           python3 outils/brouillon.py _brouillon
+          rm -rf _brouillon/outils
           php -l _brouillon/labo/api/config.php
           php -l _brouillon/entree.php
 
