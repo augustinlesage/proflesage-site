@@ -2279,7 +2279,7 @@ html.dys .r-pa{display:inline;width:auto;line-height:2.2}html.dys .r-pa i{displa
 html.dys .r-t.r-tps td:has(.r-pa){line-height:2.2}
 /* tableau simple à deux colonnes : divisé en parties côte à côte quand il y a la place, sinon tableau normal (Augustin, 29/12/2026) */
 .r-dv{container-type:inline-size}
-.r-dv.n3 .r-t tr:nth-child(n) td{background:none}.r-dv.n3 .r-t tr:nth-child(3n+2) td{background:color-mix(in srgb,var(--m,var(--icon)) 7%,var(--sheet))}
+@container (min-width:610px){.r-dv.s.n3 .r-t tr:nth-child(n) td{background:none}.r-dv.s.n3 .r-t tr:nth-child(3n+2) td{background:color-mix(in srgb,var(--m,var(--icon)) 7%,var(--sheet))}}@container (min-width:640px){.r-dv.m.n3 .r-t tr:nth-child(n) td{background:none}.r-dv.m.n3 .r-t tr:nth-child(3n+2) td{background:color-mix(in srgb,var(--m,var(--icon)) 7%,var(--sheet))}}@container (min-width:680px){.r-dv.l.n3 .r-t tr:nth-child(n) td{background:none}.r-dv.l.n3 .r-t tr:nth-child(3n+2) td{background:color-mix(in srgb,var(--m,var(--icon)) 7%,var(--sheet))}}
 @supports (grid-template-columns:subgrid){
 @container (min-width:610px){
 .r-dv.s table{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--n),auto);width:max-content;border:0;border-radius:0;background:none;overflow:visible}
@@ -2303,7 +2303,7 @@ html.dys .r-t.r-tps td:has(.r-pa){line-height:2.2}
 .r-dv.l td{border:0;align-content:center}
 }
 }
-.r-dv.n2{--n:2}.r-dv.n3{--n:3}.r-dv.n4{--n:4}
+.r-dv.c3 .r-t tr{grid-column:span 3}.r-dv.n2{--n:2}.r-dv.n3{--n:3}.r-dv.n4{--n:4}
 .r-dv{margin:10px 0 14px}.r-dv>.r-t{margin:0}
 html.dys .r-ex:has(.r-c){line-height:2.3}
 
