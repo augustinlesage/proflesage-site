@@ -2266,18 +2266,46 @@ html.dys .r-t td{line-height:1.9}html.dys .r-t :is(th,td){padding-inline:10px 9p
 .r-pa .r-c.fin::after{left:-.09em;right:calc(50% - 1.5px);top:calc(100% + 1.5px + .2em);height:.35em;border-width:0 1.5px 1.5px 0;border-radius:0 0 .35em 0}
 .r-pa .r-c.fin::before{content:"";position:absolute;left:50%;top:calc(100% + 2.5px);width:.62em;height:.34em;margin-left:calc(-.31em + 1.5px / 2);background:var(--r);clip-path:polygon(50% 0,100% 100%,calc(50% + .75px) 45%,calc(50% - .75px) 45%,0 100%)}
 .r-pa small{position:absolute;left:50%;top:calc(100% + .95em);transform:translateX(-50%);font-size:.8em;font-style:normal;line-height:1.2;white-space:nowrap;color:var(--muted)}
-.r-em{display:inline-flex}.r-em>.etiq{border-radius:0;padding:.1em .8em;margin:0}.r-em>.etiq:first-child{border-radius:.5em 0 0 .5em}.r-em>.etiq:last-child{border-radius:0 .5em .5em 0}
-.r-fl.nu{min-width:4.5em;height:1em}
+.r-em .etiq{display:inline-flex;align-items:center;gap:.7em;margin:0;padding:.3em .4em .3em .8em;border-radius:.7em;white-space:nowrap}.r-em .etiq .etiq{border-radius:.55em}.r-em .etiq .etiq .etiq{padding:.1em .7em;border-radius:.4em}
+.r-fl.nu{min-width:1.7em;height:1em;padding-top:0;top:.12em}.r-fl.nu::before{top:.5em}.r-fl.nu::after{top:calc(.5em - 2.5px);width:5px;height:5px}
 .ex-etq.serre{flex-wrap:nowrap;gap:.35em;justify-content:flex-start}.ex-etq.serre .mot.g{align-items:flex-end}.ex-etq.serre .mot.d{align-items:flex-start}
 .ex-etq.serre .hd{display:inline-flex;gap:.3em}.ex-etq.serre .w{display:inline-flex;flex-direction:column;align-items:center}
 .cours s.diag{background:linear-gradient(to top right,transparent calc(50% - 1px),var(--err) calc(50% - .9px),var(--err) calc(50% + .9px),transparent calc(50% + 1px))}
 .r-t.r-22 td{padding-right:26px}.r-t.r-gp td:first-child:empty,.r-t.r-gp tr:has(td:first-child:empty) td{border-top-color:transparent}
 .r-ex br+i>.r-gn{margin-top:0}
 html.dys .r-pa{display:inline;width:auto;line-height:2.2}html.dys .r-pa i{display:inline-block;white-space:nowrap;width:auto}html.dys .r-pa :is(span,i)::before,html.dys .r-pa :is(span,i)::after{display:none!important}html.dys .r-pa small{position:static;transform:none;margin:0 .5em}html.dys .r-pa small::before{content:"→ "}html.dys .r-pa small::after{content:" →"}html.dys .r-pa .p2{width:auto}
-@media (max-width:600px){.r-pa{width:18em}.r-pa .p2{width:7.7em}.n-ret .etiq:has(b){white-space:normal}.ex-etq.serre .etiq{font-size:.8em;padding-inline:4px}.r-fl.nu{min-width:3em}}
+@media (max-width:600px){.r-pa{width:18em}.r-pa .p2{width:7.7em}.n-ret .etiq:has(b){white-space:normal}.ex-etq.serre .etiq{font-size:.8em;padding-inline:4px}}
 .cours .etiq:has(b){font-weight:500}.cours .etiq b{color:inherit!important;font-weight:800}
-html.dys .r-em{flex-wrap:wrap}html.dys .r-fl.nu{min-width:1.8em}
 html.dys .r-t.r-tps td:has(.r-pa){line-height:2.2}
+/* tableau simple à deux colonnes : divisé en parties côte à côte quand il y a la place, sinon tableau normal (Augustin, 29/12/2026) */
+.r-dv{container-type:inline-size}
+.r-dv.n3 .r-t tr:nth-child(n) td{background:none}.r-dv.n3 .r-t tr:nth-child(3n+2) td{background:color-mix(in srgb,var(--m,var(--icon)) 7%,var(--sheet))}
+@supports (grid-template-columns:subgrid){
+@container (min-width:610px){
+.r-dv.s table{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--n),auto);width:max-content;border:0;border-radius:0;background:none;overflow:visible}
+.r-dv.s tbody{display:contents}.r-dv.s tr{display:grid;grid-template-columns:subgrid;grid-column:span 2;margin-right:18px;border:solid var(--line);border-width:1px 1px 0;background:var(--sheet);overflow:hidden}
+.r-dv.s tr:last-child,.r-dv.s.n2 tr:nth-child(2n),.r-dv.s.n3 tr:nth-child(3n),.r-dv.s.n4 tr:nth-child(4n){border-bottom-width:1px;border-radius:0 0 10px 10px}
+.r-dv.s.n2 tr:nth-child(2n+1),.r-dv.s.n3 tr:nth-child(3n+1),.r-dv.s.n4 tr:nth-child(4n+1){border-radius:10px 10px 0 0}
+.r-dv.s td{border:0;align-content:center}
+}
+@container (min-width:640px){
+.r-dv.m table{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--n),auto);width:max-content;border:0;border-radius:0;background:none;overflow:visible}
+.r-dv.m tbody{display:contents}.r-dv.m tr{display:grid;grid-template-columns:subgrid;grid-column:span 2;margin-right:18px;border:solid var(--line);border-width:1px 1px 0;background:var(--sheet);overflow:hidden}
+.r-dv.m tr:last-child,.r-dv.m.n2 tr:nth-child(2n),.r-dv.m.n3 tr:nth-child(3n),.r-dv.m.n4 tr:nth-child(4n){border-bottom-width:1px;border-radius:0 0 10px 10px}
+.r-dv.m.n2 tr:nth-child(2n+1),.r-dv.m.n3 tr:nth-child(3n+1),.r-dv.m.n4 tr:nth-child(4n+1){border-radius:10px 10px 0 0}
+.r-dv.m td{border:0;align-content:center}
+}
+@container (min-width:680px){
+.r-dv.l table{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--n),auto);width:max-content;border:0;border-radius:0;background:none;overflow:visible}
+.r-dv.l tbody{display:contents}.r-dv.l tr{display:grid;grid-template-columns:subgrid;grid-column:span 2;margin-right:18px;border:solid var(--line);border-width:1px 1px 0;background:var(--sheet);overflow:hidden}
+.r-dv.l tr:last-child,.r-dv.l.n2 tr:nth-child(2n),.r-dv.l.n3 tr:nth-child(3n),.r-dv.l.n4 tr:nth-child(4n){border-bottom-width:1px;border-radius:0 0 10px 10px}
+.r-dv.l.n2 tr:nth-child(2n+1),.r-dv.l.n3 tr:nth-child(3n+1),.r-dv.l.n4 tr:nth-child(4n+1){border-radius:10px 10px 0 0}
+.r-dv.l td{border:0;align-content:center}
+}
+}
+.r-dv.n2{--n:2}.r-dv.n3{--n:3}.r-dv.n4{--n:4}
+.r-dv{margin:10px 0 14px}.r-dv>.r-t{margin:0}
+html.dys .r-ex:has(.r-c){line-height:2.3}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
