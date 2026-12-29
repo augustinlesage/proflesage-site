@@ -115713,10 +115713,10 @@ const LABO = (function () {
   .r-gn > *:is(.r-c, .mil, .r-a)::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% + .6em); border-top: 1.2pt solid var(--r); } .r-gn > .r-c::after { left: -.1em; right: -.1em; top: calc(100% + .5em); } .r-gn > .deb::after { left: 50%; } .r-gn > .fin::after { right: 50%; }
   .r-gn > .r-c::before { content: ""; position: absolute; left: 50%; top: calc(100% + 1px); height: .5em; border-left: 1.2pt solid var(--r); }
   .r-gn > .r-a::before { content: ""; position: absolute; left: 50%; top: calc(100% + .02em); width: .62em; height: .62em; margin-left: calc(-.31em + .6pt); background: var(--r); clip-path: polygon(50% 0, 100% 58%, calc(50% + .6pt) 40%, calc(50% + .6pt) 100%, calc(50% - .6pt) 100%, calc(50% - .6pt) 40%, 0 58%); }
-  .r-gn > *:is(.r-c, .r-a).deb::after{left:50%;right:-.1em;top:calc(100% + 1px);height:calc(.5em + .5px);box-sizing:border-box;border:solid var(--r);border-width:0 0 1.2pt 1.2pt;border-radius:0 0 0 .42em}
-  .r-gn > *:is(.r-c, .r-a).fin::after{left:-.1em;right:calc(50% - 1.2pt);top:calc(100% + 1px);height:calc(.5em + .5px);box-sizing:border-box;border:solid var(--r);border-width:0 1.2pt 1.2pt 0;border-radius:0 0 .42em 0}
+  .r-gn > *:is(.r-c, .r-a).deb::after{left:50%;right:-.1em;top:calc(100% + .12em);height:calc(.38em + 1.2pt);box-sizing:border-box;border:solid var(--r);border-width:0 0 1.2pt 1.2pt;border-radius:0 0 0 .42em}
+  .r-gn > *:is(.r-c, .r-a).fin::after{left:-.1em;right:calc(50% - 1.2pt);top:calc(100% + .12em);height:calc(.38em + 1.2pt);box-sizing:border-box;border:solid var(--r);border-width:0 1.2pt 1.2pt 0;border-radius:0 0 .42em 0}
   .r-gn>.r-a:is(.deb,.fin)::after{top:calc(100% + .22em);height:calc(.38em + 1.2pt)}
-  .r-gn>.r-a.deb::after{right:0}.r-gn>.r-a.fin::after{left:0}
+  .r-gn>.mil::after,.r-gn>.r-a:not(.deb,.fin)::after{box-sizing:border-box;top:calc(100% + .22em);height:calc(.38em + 1.2pt);border:solid var(--r);border-width:0 0 1.2pt}.r-gn>.r-a.deb::after{right:0}.r-gn>.r-a.fin::after{left:0}
   .r-gn>.r-c:is(.deb,.fin)::before{display:none}
   .r-gn>.r-a:is(.deb,.fin)::before{width:.62em;height:.34em;margin-left:-.31em;clip-path:polygon(50% 0,100% 100%,calc(50% + .75px) 45%,calc(50% - .75px) 45%,0 100%)}
   .r-gn>.r-a.deb::before{margin-left:calc(-.31em + 1.2pt / 2)}.r-gn>.r-a.fin::before{margin-left:calc(-.31em + 1.2pt / 2)}
