@@ -2350,6 +2350,10 @@ html.dys .r-ex:has(.r-c){line-height:2.3}
 }
 .fg .fg-pn{border:1px solid var(--line);border-radius:10px}
 .fg .fg-pn>span{border-left:0}
+.fg .fg-tw th{background:color-mix(in srgb,var(--ink) 6%,var(--sheet));color:var(--muted);font-weight:600}
+@media (min-width:641px){.fg .fg-tw tr.pb td{background:color-mix(in srgb,var(--m,var(--icon)) 7%,var(--sheet))}}
+@media (max-width:640px){.fg .fg-tw tr.pb{background:color-mix(in srgb,var(--m,var(--icon)) 7%,var(--sheet))}.fg .fg-tw tr:is(.pa,.ga){background:var(--sheet)}.fg .fg-duo .fg-tw tr.pb{background:none}.fg .fg-duo .fg-tw tr.pb td{background:color-mix(in srgb,var(--m,var(--icon)) 7%,var(--sheet))}}
+.fg .fg-pn{overflow:hidden}.fg .fg-pn>:nth-child(-n+3){background:color-mix(in srgb,var(--ink) 6%,var(--sheet))}.fg .fg-pn>:nth-child(n+7):nth-child(-n+9){background:color-mix(in srgb,var(--m,var(--icon)) 7%,var(--sheet))}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}

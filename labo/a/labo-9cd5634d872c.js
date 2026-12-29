@@ -115914,7 +115914,9 @@ const LABO = (function () {
   const tete = L0 => L0.some(Boolean) ? `<thead><tr>${L0.map(c => `<th scope="col">${M(mi(c))}</th>`).join('')}</tr></thead>` : '';
   /* cl « fd 2,3,2 » : les lignes qui vont ensemble (homophones) partagent le même fond (Augustin, 28/12/2026) */
   const fonds = cl => { const m = /^fd ([\d,]+)$/.exec(cl); return m ? m[1].split(',').flatMap((n, k) => Array(+n).fill(k % 2 ? 'gb' : 'ga')) : null; };
-  const table = (h, r, cl = '', g = fonds(cl)) => `<div class="fg-tw"><table class="${g ? 'fd' : cl}">${tete(h)}<tbody>${r.map((l, k) => `<tr${g ? ` class="${g[k]}"` : ''}>${l.map((c, i) => `<td${h[i] ? ` data-l="${esc(mi(h[i]).replace(/<[^>]+>|[_*{}§¤^]/g, ''))}"` : ''}>${M(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  /* une ligne sur deux teintée ; les lignes sans titre gardent le fond de la précédente (Augustin, 29/12/2026) */
+  const alt = r => { let k = -1; return r.map((l, i) => { if (l[0] || !i) k++; return k % 2 ? 'pb' : 'pa'; }); };
+  const table = (h, r, cl = '', G = fonds(cl), g = G || (/sobre/.test(cl) ? null : alt(r))) => `<div class="fg-tw"><table class="${G ? 'fd' : cl}">${tete(h)}<tbody>${r.map((l, k) => `<tr${g ? ` class="${g[k]}"` : ''}>${l.map((c, i) => `<td${h[i] ? ` data-l="${esc(mi(h[i]).replace(/<[^>]+>|[_*{}§¤^]/g, ''))}"` : ''}>${M(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   /* arbre de décision : [question ou réponse, [[étiquette de la branche, arbre], …]] */
   const arbre = a => `<div class="fg-n${a[1].length ? '' : ' fin'}">${M(a[0])}</div>${a[1].length ? `<ul>${a[1].map(([l, s]) => `<li>${l ? `<span class="fg-br">${M(l)}</span>` : ''}${arbre(s)}</li>`).join('')}</ul>` : ''}`;
   const complement = ([mot, nature, fonction, test]) => `<span class="mo">${M(mot)}</span><span class="fo"><span>${nature ? M(nature) + ' ' : ''}<b>${M(fonction)}</b></span><small>${M(test)}</small></span>`;
@@ -116390,6 +116392,7 @@ const LABO = (function () {
 .fg-pn>:nth-child(3n+1){border-left:0;text-align:left}
 .fg-pn{border:.8pt solid #d9dce5;border-radius:2.4mm}
 .fg-pn>span{border-left:0}
+.fg-pn{overflow:hidden}.fg-pn>:nth-child(-n+3){background:#f2f3f5}.fg-pn>:nth-child(n+7):nth-child(-n+9){background:#fbf3f2}
 .fg-pn b{font-weight:600}
 .fg-pn sup{line-height:0}
 .fg-pn>:nth-child(-n+3),.fg-pn>:nth-child(3n+1){color:#636977;font-size:.86em;font-weight:600}
@@ -116476,6 +116479,8 @@ td:has(.fg-cadre){line-height:2.1}
 .fg-tw table>:last-child>tr:last-child>:first-child{border-bottom-left-radius:2.1mm}
 .fg-tw table>:last-child>tr:last-child>:last-child{border-bottom-right-radius:2.1mm}
 .fg-tw tr:has(>td:first-child:empty)>td{border-top:0}
+.fg-tw th{background:#f2f3f5;color:#5a6070;font-weight:600}
+.fg-tw tr.pb td{background:#fbf3f2}
 .fg-tw table.sobre,.fg-tw table.sobre tr:first-child td{border:0}
 .fg-org{display:inline-flex;align-items:baseline;gap:.5em;max-width:100%}.fg-org>span:first-child{flex:none}.fg-org>span+span>span{display:block}
 .fg-tw table.sobre{border:0}.fg-tw table.sobre td{border:0;border-top:1px solid #dfe2ea;padding-block:.3em;background:none}.fg-tw table.sobre tr:first-child td{border-top:0}
