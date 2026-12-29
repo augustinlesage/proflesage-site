@@ -1113,7 +1113,7 @@ table.conj{width:auto;min-width:220px}table.conj td:first-child{color:var(--mute
 /* étiquettes sous les mots d’un exemple, avec flèche de la même couleur */
 .ex-etq{display:flex;flex-wrap:wrap;gap:6px 22px;margin:8px 0 12px 20px}
 .ex-etq .mot{display:inline-flex;flex-direction:column;align-items:center;gap:0}.ex-etq .mot>i{font-size:1.08em}
-.ex-etq .fl{font-weight:700;line-height:1.1}.fl.f1{color:#2b5590}.fl.f2{color:#8f4c15}.fl.f3{color:#2a6b3e}
+.ex-etq .fl{font-weight:700;line-height:1.1}.fl.f1{color:#2b5590}.fl.f2{color:#8f4c15}.fl.f3{color:#2a6b3e}.fl.f4{color:#643a91}
 /* sujet entouré + flèche colorée vers la terminaison */
 b.ent{border:1.5px solid currentColor;border-radius:999px;padding:0 5px}
 .arc.a1{--m:#2b5590}.arc.a2{--m:#8f4c15}.arc.a3{--m:#2a6b3e}
