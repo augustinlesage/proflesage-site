@@ -158,6 +158,9 @@ function seancesC(): array {
   foreach (['cl', 'el'] as $k) foreach ((is_array($S[$k] ?? null) ? $S[$k] : []) as $id => $fin) if (is_string($fin) && strtotime($fin) > $now) $out[$k][$id] = $fin;
   return $out;
 }
+/* Sujet adapté de l'atelier de réécriture (Augustin, 24/12/2026) : fermé à tous les élèves, sauf à ceux que le professeur désigne
+   dans Gestion › Réglages. adaptes.json : {"classe/élève": date de l'ouverture}. */
+function adaptes(): array { $A = lireJ('adaptes.json', []); return is_array($A) ? array_filter($A, 'is_string') : []; }
 /* fin de la séance ouverte pour cet élève (la plus tardive entre la classe et l'élève seul), ou null */
 function seanceDe(string $cl, string $el): ?string {
   $S = seancesC(); $f = array_filter([$S['cl'][$cl] ?? null, $S['el']["$cl/$el"] ?? null]);
@@ -312,6 +315,7 @@ function typerLabo(array $l): array {
   if (array_key_exists('mots', $l)) $l['mots'] = typerMots($l['mots']);
   if (array_key_exists('revisions', $l)) $l['revisions'] = typerRevisions($l['revisions']);
   if (array_key_exists('fluence', $l)) $l['fluence'] = typerFluence($l['fluence']);
+  if (array_key_exists('reecriture', $l)) $l['reecriture'] = typerReecriture($l['reecriture']);
   return $l;
 }
 /* « Les révisions de la semaine » (16/12/2026, revisions.js) : boite de chaque notion et séance de chaque semaine */
@@ -325,6 +329,14 @@ function typerFluence($f): array {
   $f = is_array($f) ? objA($f) : [];
   return ['h' => array_slice(typerListe($f['h'] ?? [], function ($x) { $x = typer($x, ['ts', 'l', 'e', 'p'], ['d', 'tx', 'm']);
     return array_intersect_key($x, array_flip(['ts', 'd', 'tx', 'm', 'l', 'e', 'p'])); }), -60)];
+}
+/* atelier de réécriture (23/12/2026, reecriture.js) : { ts, d, tx: passage, m: mode, s: points, n: formes, e: erreurs de copie, t: texte de l’élève (12 derniers) } */
+function typerReecriture($f): array {
+  $f = is_array($f) ? objA($f) : [];
+  $h = array_slice(typerListe($f['h'] ?? [], function ($x) { $x = typer($x, ['ts', 's', 'n', 'e'], ['d', 'tx', 'm', 't']); if (isset($x['t'])) $x['t'] = mb_substr($x['t'], 0, 1500);
+    return array_intersect_key($x, array_flip(['ts', 'd', 'tx', 'm', 's', 'n', 'e', 't'])); }), -40);
+  for ($i = 0; $i < count($h) - 12; $i++) unset($h[$i]['t']);
+  return ['h' => $h];
 }
 /* « Les mots nouveaux » (/mots/, Augustin 10/12/2026) : passages par jour, état de chaque mot, dernières révisions */
 function typerMots($m): array {
@@ -405,6 +417,11 @@ function fusion($A, $B): array {
     foreach ([objA($la['fluence'] ?? [])['h'] ?? [], objA($lb['fluence'] ?? [])['h'] ?? []] as $h) foreach (is_array($h) ? array_values($h) : [] as $x) if (is_array($x)) $L[(string) ($x['ts'] ?? '')] = $x;
     usort($L, fn($p, $q) => (float) ($p['ts'] ?? 0) <=> (float) ($q['ts'] ?? 0));
     $labo['fluence'] = ['h' => array_slice(array_values($L), -60)]; }
+  /* atelier de réécriture (23/12/2026) : même réunion que merge.js reecriture() */
+  if (isset($la['reecriture']) || isset($lb['reecriture'])) { $L = [];
+    foreach ([objA($la['reecriture'] ?? [])['h'] ?? [], objA($lb['reecriture'] ?? [])['h'] ?? []] as $h) foreach (is_array($h) ? array_values($h) : [] as $x) if (is_array($x)) $L[(string) ($x['ts'] ?? '')] = $x;
+    usort($L, fn($p, $q) => (float) ($p['ts'] ?? 0) <=> (float) ($q['ts'] ?? 0));
+    $labo['reecriture'] = ['h' => array_slice(array_values($L), -40)]; }
   if (isset($la['mots']) || isset($lb['mots'])) $labo['mots'] = fusionMots($la['mots'] ?? [], $lb['mots'] ?? [], $maxi);
   /* révisions de la semaine (16/12/2026) : même réunion que merge.js revisions() */
   if (isset($la['revisions']) || isset($lb['revisions'])) { $a = objA($la['revisions'] ?? []); $b = objA($lb['revisions'] ?? []);
@@ -596,7 +613,7 @@ function eleve(string $action, array $body): void {
       repondre(['jeton' => jeton($cl, $el, (int) ($rec['pv'] ?? 0)), 'etat' => etatPropre($rec['etat'] ?? []), 'prenom' => $e['prenom'], 'classe' => $c['nom']]);
     });
   }
-  if ($action === 'charger' || $action === 'sauver' || $action === 'ceintures-statut' || $action === 'ceinture-debut' || $action === 'journal' || $action === 'badges' || $action === 'badges-vus' || $action === 'comportement' || $action === 'travail' || $action === 'relecture' || $action === 'relecture-sauver' || $action === 'notes') {
+  if ($action === 'charger' || $action === 'sauver' || $action === 'ceintures-statut' || $action === 'ceinture-debut' || $action === 'adapte-statut' || $action === 'journal' || $action === 'badges' || $action === 'badges-vus' || $action === 'comportement' || $action === 'travail' || $action === 'relecture' || $action === 'relecture-sauver' || $action === 'notes') {
     $j = lireJeton($body['jeton'] ?? ''); if (!$j) erreur('Session expirée : reconnecte-toi.', 401);
     avecVerrou("{$j['cl']}-{$j['el']}", function () use ($j, $action, $body) {
       $rec = lireJ(recRel($j['cl'], $j['el']));
@@ -623,6 +640,7 @@ function eleve(string $action, array $body): void {
       if ($action === 'relecture') repondre(['relec' => lireJ(relRel($j['cl'], $j['el'])), 'cat' => relecCatalogue()]);
       if ($action === 'relecture-sauver') { $n = relecPropre($body['relec'] ?? [], lireJ(relRel($j['cl'], $j['el'])), false); ecrireJ(relRel($j['cl'], $j['el']), $n); repondre(['relec' => $n]); }
       if ($action === 'journal') repondre(['journal' => array_slice(lireJournal($j['cl'], $j['el']), -500), 'bilans' => listeBilans($j['cl'], $j['el'])]);
+      if ($action === 'adapte-statut') repondre(['ouvert' => isset(adaptes()["{$j['cl']}/{$j['el']}"])]);
       /* séances de ceintures (07/12/2026) : état de la séance pour cet élève, puis ticket au début d'un test compté */
       if ($action === 'ceintures-statut' || $action === 'ceinture-debut') {
         $g = reglages(); $fin = $g['ceintSeance'] ? seanceDe($j['cl'], $j['el']) : null;
@@ -777,6 +795,13 @@ function prof(string $action, array $body): void {
   if (strpos($action, 'biblio') === 0) biblioProf($action, $body);
   if (strpos($action, 'poesie-') === 0) poesieProf($action, $body);
   if ($action === 'critique-lj') critiqueProf($action, $body);
+  /* fiches de l'Aide avec les réponses (« Je vérifie », exercices) : réservées à l'enseignant (23/12/2026) ;
+     fiches-completes.json est déchiffré à la publication (.htaccess interdit de le lire directement) */
+  if ($action === 'fiches-completes') {
+    $T = json_decode((string) @file_get_contents(__DIR__ . '/fiches-completes.json'), true);
+    if (!is_array($T)) erreur('Les fiches complètes ne sont pas installées sur ce serveur.', 503);
+    repondre(['fiches' => $T]);
+  }
   if (strpos($action, 'documents') === 0) docProf($action, $body);
   /* autoriser un élève à refaire le diagnostic d'entrée d'un parcours (08/12/2026) ; retirer = annuler */
   if ($action === 'diag-refaire') {
@@ -942,6 +967,17 @@ function prof(string $action, array $body): void {
     });
     repondre(seancesC() + ['maintenant' => maintenant()]);
   }
+  if ($action === 'adaptes') repondre(['adaptes' => adaptes() ?: new stdClass()]);
+  if ($action === 'adapte') { /* ouvrir ou fermer le sujet adapté à un élève */
+    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $ouvrir = $body['ouvert'] ?? null;
+    if (!okId($cl) || !okId($el) || !($c = classeParId($cl)) || !in_array($el, array_column($c['eleves'], 'id'), true)) erreur('Élève inconnu.');
+    if (!is_bool($ouvrir)) erreur('Réglage invalide.');
+    avecVerrou('adaptes', function () use ($cl, $el, $ouvrir) {
+      $A = adaptes(); if ($ouvrir) $A["$cl/$el"] = maintenant(); else unset($A["$cl/$el"]);
+      ecrireJ('adaptes.json', $A ?: new stdClass());
+    });
+    repondre(['adaptes' => adaptes() ?: new stdClass()]);
+  }
   if ($action === 'classes') repondre(classes());
   if ($action === 'reglages') repondre(majReglages($body));
   if ($action === 'composition') { $R = lireJ('cahier-classes.json', []); repondre(is_array($R) && $R ? $R : ['date' => null]); }
@@ -1057,6 +1093,8 @@ function prof(string $action, array $body): void {
           $L['mots'] = $Mo; }
         if (isset($L['fluence']) && is_array($L['fluence']) && is_array($L['fluence']['h'] ?? null)) { $a = count($L['fluence']['h']); /* atelier de fluence (16/12/2026) */
           $L['fluence']['h'] = array_values(array_filter($L['fluence']['h'], fn($h) => !$du($h, 'd'))); $n += $a - count($L['fluence']['h']); }
+        if (isset($L['reecriture']) && is_array($L['reecriture']) && is_array($L['reecriture']['h'] ?? null)) { $a = count($L['reecriture']['h']); /* atelier de réécriture (23/12/2026) */
+          $L['reecriture']['h'] = array_values(array_filter($L['reecriture']['h'], fn($h) => !$du($h, 'd'))); $n += $a - count($L['reecriture']['h']); }
         if (isset($L['parcours']) && is_array($L['parcours'])) {
           $P = $L['parcours'];
           foreach (['prog', 'diag', 'sortie'] as $k) if (isset($P[$k])) $P[$k] = $filtre($P[$k]);
@@ -1242,6 +1280,8 @@ function ceintureInfo(string $id): array {
 /* badges des parcours et « Positionné » = diagnostic d'entrée (07/12/2026) : même calcul que badges.js (parcours) ;
    parcours-ref.json (écrit par build_ovh.py) donne les étapes et les réponses attendues des diagnostics de chaque parcours. */
 function refParcours(): array { static $R = null; if ($R === null) { $R = json_decode((string) @file_get_contents(__DIR__ . '/parcours-ref.json'), true); if (!is_array($R)) $R = []; } return $R; }
+/* étapes ajoutées le 24/12/2026 : un badge gagné sur l’ancien parcours (sans elles) avant le 01/02/2027 reste acquis. Mêmes valeurs dans badges.js (AJOUTEES, FIN_ANCIEN). */
+const ETAPES_AJOUTEES = ['3-P6', '3-P7', '3-P8', '3-V4', '4-P6', '4-P7', '4-V4', '5-L4', '5-P5', '5-P6', '5-V4', '6-G5', '6-G6', '6-H3', '6-L4', '6-P6', '6-P7', '6-V4', '6-V5'];
 function badgesParcours(array $P): array {
   $B = []; $pose = function (string $id, $d) use (&$B) { if ($d && (!isset($B[$id]) || $d < $B[$id])) $B[$id] = $d; };
   $REF = refParcours(); $prog = objA($P['prog'] ?? []);
@@ -1271,10 +1311,11 @@ function badgesParcours(array $P): array {
   if (count($fin) >= 10) $pose('lp-10', $fin[9]);
   if (count($cons) >= 5) $pose('lp-conso', $cons[4]);
   foreach ($parP as $pid => $L) { $S = $REF[$pid]['s'] ?? []; if (!$S) continue;
-    $L = array_values(array_map(fn($x) => $x[1], array_filter($L, fn($x) => in_array($x[0], $S, true)))); sort($L);
-    $moitie = (int) ceil(count($S) / 2);
-    if (count($L) >= $moitie) $pose('lp-moitie', $L[$moitie - 1]);
-    if (count($L) >= count($S)) $pose('lp-fini', $L[count($S) - 1]); }
+    foreach ([[$S, null], [array_values(array_diff($S, ETAPES_AJOUTEES)), new DateTimeImmutable('2027-02-01 00:00:00', new DateTimeZone('Europe/Paris'))]] as [$T, $fin]) {
+      $D = array_values(array_map(fn($x) => $x[1], array_filter($L, fn($x) => in_array($x[0], $T, true)))); sort($D);
+      $moitie = (int) ceil(count($T) / 2); $n = count($T);
+      if (count($D) >= $moitie && !($fin && $D[$moitie - 1] >= $fin)) $pose('lp-moitie', $D[$moitie - 1]);
+      if (count($D) >= $n && !($fin && $D[$n - 1] >= $fin)) $pose('lp-fini', $D[$n - 1]); } }
   return $B;
 }
 /* « Bon relecteur » (Augustin, 11/12/2026) : date du contrôle où un 3e item de la fiche « Mes erreurs » devient acquis
@@ -1299,7 +1340,15 @@ function badgesFluence($F, string $niv): array {
     $k = (string) ($h['tx'] ?? ''); $J[$k][$jr] = 1; if (count($J[$k]) >= 3) $pose('lp-relire', $d); }
   return $B;
 }
-function datesBadges(array $chrono, array $ceintures, string $niv, ?DateTimeImmutable $test, array $P = [], array $G = [], array $RL = [], array $F = []): array {
+/* atelier de réécriture (23/12/2026) : « Maitre des réécritures » = 5 passages différents réussis à 80 %. Même calcul que badges.js reecriture() */
+function badgeReecriture($E): ?DateTimeImmutable {
+  $H = array_values(array_filter(is_array(objA($E)['h'] ?? null) ? objA($E)['h'] : [], 'is_array')); $ok = [];
+  usort($H, fn($a, $b) => (float) ($a['ts'] ?? 0) <=> (float) ($b['ts'] ?? 0));
+  foreach ($H as $h) { $d = dateFrMidi((string) ($h['d'] ?? '')); $n = (float) ($h['n'] ?? 0);
+    if (!$d || !$n || (float) ($h['s'] ?? 0) / $n < 0.8) continue; $ok[(string) ($h['tx'] ?? '')] = 1; if (count($ok) >= 5) return $d; }
+  return null;
+}
+function datesBadges(array $chrono, array $ceintures, string $niv, ?DateTimeImmutable $test, array $P = [], array $G = [], array $RL = [], array $F = [], array $E = []): array {
   $R = []; $pose = function (string $id, $d) use (&$R) { if (!isset($R[$id]) && $d) $R[$id] = $d; };
   $lots = []; $jours = []; $sem = []; $bas = []; $temps = 0; $ecrites = 0;
   foreach ($chrono as $e) {
@@ -1321,6 +1370,7 @@ function datesBadges(array $chrono, array $ceintures, string $niv, ?DateTimeImmu
   $GD = array_values(array_filter(array_map('dateFrMidi', $G))); sort($GD); if (count($GD) >= 5) $pose('lp-gammes', $GD[4]);
   $pose('lp-relecture', badgeRelecture($RL));
   foreach (badgesFluence($F, $niv) as $id => $d) $pose($id, $d);
+  $pose('lp-reecriture', badgeReecriture($E));
   foreach (badgesParcours($P) as $id => $d) if (!isset($R[$id]) || $d < $R[$id]) $R[$id] = $d;
   $C = array_map(fn($c) => $c + ['d' => dateFrMidi($c['s']['date'] ?? '') ?: new DateTimeImmutable('now', new DateTimeZone('Europe/Paris'))], $ceintures);
   usort($C, fn($a, $b) => $a['d'] <=> $b['d']);
@@ -1374,7 +1424,7 @@ function eleveCahier(array $c, array $e, string $niv): array {
   }
   $t1 = null; foreach ($J as $x) if (($x['t'] ?? '') === 'test') { $t1 = dateTs($x['ts'] ?? null); break; }
   if (!$t1 && !empty($etat['fc']['test']['date'])) $t1 = dateFrMidi($etat['fc']['test']['date']);
-  $B = datesBadges($chrono, $cein, $niv, $t1, objA($etat['labo']['parcours'] ?? []), is_array($r['gammes'] ?? null) ? $r['gammes'] : [], lireJ(relRel($c['id'], $e['id'])) ?: [], objA($etat['labo']['fluence'] ?? []));
+  $B = datesBadges($chrono, $cein, $niv, $t1, objA($etat['labo']['parcours'] ?? []), is_array($r['gammes'] ?? null) ? $r['gammes'] : [], lireJ(relRel($c['id'], $e['id'])) ?: [], objA($etat['labo']['fluence'] ?? []), objA($etat['labo']['reecriture'] ?? []));
   foreach (poesieDe($r)['b'] as $id => $d) if ($d = dateFrMidi($d)) $B[$id] = $d; /* badges « Poésie » (23/12/2026), calculés dans poesie.php */
   rsort($dates);
   /* atelier de calligraphie : le badge « Belle écriture » (f-ecriture) n'est plus donné à la fin de l'atelier ; seul le professeur
