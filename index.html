@@ -180,6 +180,16 @@ h2.grand{font:700 1.7rem var(--f-titre);margin:4px 0 10px}
 .tuiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 a.tuile{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;transition:border-color .15s,transform .15s}
 a.tuile:hover{border-color:var(--g);transform:translateY(-2px)}
+/* Connaissances : page en jaune, comme ses fiches (Augustin, 28/12/2026) ; jaune vif pour les traits, jaune foncé et lisible pour les mots */
+[data-g].en-jaune{--g:#8a6100!important;--j:#f2c230}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) [data-g].en-jaune{--g:#f0cb5e!important;--j:#d9a92a}}
+:root[data-theme="dark"] [data-g].en-jaune{--g:#f0cb5e!important;--j:#d9a92a}
+html:root.dys [data-g].en-jaune{--g:#1d1d1d!important;--j:#1d1d1d}
+.en-jaune .page-h{border-bottom-color:var(--j)}
+html:not(.dys) .en-jaune a.tuile{border-top:4px solid var(--j)}
+html:not(.dys) .en-jaune a.tuile:hover{border-color:var(--j)}
+/* tuiles lues de haut en bas, puis de gauche à droite */
+@media (min-width:760px){.tuiles.en-col{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,auto);grid-auto-flow:column}}
 .tuile .puce{width:40px;height:40px;border-radius:10px;margin-bottom:6px}
 .tuile .puce svg.i{width:22px;height:22px}
 .tuile b{font:700 1.05rem var(--f-titre)}
@@ -1069,8 +1079,19 @@ html.livret-mesure #impression{display:block;position:absolute;left:-10000px;top
 <div class="bib" data-biblio><p class="bib-compte">Chargement du catalogue…</p></div>
 </template>
 
+<template data-page="p-methode-connaissances" data-jaune>
+<p class="chapo">Les mots à connaitre pour parler d’un poème, d’une pièce, d’un film, d’un journal ou d’un texte qui défend une opinion. Chaque fiche tient sur une page, à compléter et à imprimer.</p>
+<div class="tuiles en-col">
+<a class="tuile" href="/fiches/#fiches-vocabulaire-poesie"><b>La poésie</b><span>Vers, strophes, rimes, sons</span></a>
+<a class="tuile" href="/fiches/#fiches-vocabulaire-theatre"><b>Le théâtre</b><span>Répliques, didascalies, mise en scène</span></a>
+<a class="tuile" href="/fiches/#fiches-vocabulaire-cinema"><b>Le cinéma</b><span>Plans, angles, mouvements</span></a>
+<a class="tuile" href="/fiches/#fiches-vocabulaire-presse"><b>La presse</b><span>Une, titres, genres d’articles</span></a>
+<a class="tuile" href="/fiches/#fiches-vocabulaire-argumentation"><b>L’argumentation</b><span>Thèse, arguments, exemples</span></a>
+</div>
+</template>
+
 <template data-page="p-methode-methodes">
-<p class="chapo">Les fiches méthode, pour savoir comment faire. Celles que ton professeur a ouvertes pour ta classe se consultent et se téléchargent ; les autres s’ouvriront au fil de l’année.</p>
+<p class="chapo"><em>Les outils pour réussir en français</em>, de la 6ᵉ à la 3ᵉ : quinze fiches de référence, numérotées, que tu retrouves chaque année. Celles que ton professeur a ouvertes pour ta classe se consultent et se téléchargent ; les autres s’ouvriront au fil de l’année.</p>
 <div class="dpg" data-documents="methodes"><p>Chargement des fiches…</p></div>
 </template>
 
@@ -1253,6 +1274,7 @@ var BADGES_CAHIER = {"cats":["Travail","Participation","Coopération","Responsab
 - Laboratoire | Parcours, ateliers, approfondissements et ceintures | /labo/
 - Flashcards | Grammaire, conjugaison, homophones, vocabulaire | /flashcards/
 - Mots nouveaux | Les mots appris en classe, avec leur définition | /mots/
+- Fiches | Grammaire, conjugaison, vocabulaire : une notion par page, à imprimer | /fiches/
 - Dictées | Dictées préparées et d’entrainement
 - Chantiers
 - Histoire du français | La frise de l’ATILF, des Gaulois à nos jours | /histoire-du-francais/
@@ -1262,7 +1284,7 @@ var BADGES_CAHIER = {"cats":["Travail","Participation","Coopération","Responsab
 - Langues et cultures | Les mots venus d’ailleurs
 # Lecture | bleu
 - Lire au collège | Un guide pour trouver le livre qui te plaira | /lire/
-- Le passeur de poèmes | 256 poèmes, de Ronsard à Grand Corps Malade | /lire/poesie/
+- Le passeur de poèmes | 257 poèmes, de Ronsard à Grand Corps Malade | /lire/poesie/
 - Lectures de vacances | Des conseils pour chaque classe et chaque vacances
 - Bibliothèque de la classe | Emprunter un livre ou un jeu de la classe
 - Carnet de lecture | Le carnet et les fiches de lecture
@@ -1274,8 +1296,8 @@ var BADGES_CAHIER = {"cats":["Travail","Participation","Coopération","Responsab
 - Images d’inspiration | Des images pour lancer l’écriture
 - Outils pour la rédaction | Grilles, listes de mots, aides
 # Méthode | violet
-- Méthodes | Consignes, brouillon, réécriture, portrait, champ lexical, soin de la copie
-- Connaissances | La poésie, les figures de style
+- Méthodes | Les 15 fiches méthode, de la 6ᵉ à la 3ᵉ, et leur progression
+- Connaissances | La poésie, le théâtre, le cinéma, la presse, l’argumentation
 - Fiches, affiches et cartes mentales | Les mémos à imprimer
 # Brevet | prune
 - Présentation de l’épreuve
@@ -1582,7 +1604,8 @@ function vuePage(v){
   if(cache) return '<h2 class="grand">'+esc(cache.t)+'</h2><div class="vide"><b>Page réservée</b>Cette page est réservée à l’enseignant.</div>'+pied();
   const actif = ongl.find(e=>slug(e.t)===sous) || null;
   const qui = actif || it;
-  let h = '<div data-g style="--g:var(--c-'+r.col+')">'+
+  const jaune = document.querySelector('template[data-page="'+it.vue+'"][data-jaune]');
+  let h = '<div data-g'+(jaune?' class="en-jaune"':'')+' style="--g:var(--c-'+r.col+')">'+
     '<div class="page-h"><span class="puce">'+ic(ICO_RUB[r.t.toLowerCase()])+'</span><h2>'+esc(it.t)+'</h2></div>';
   const long = ongl.length >= ONGLETS_SOMMAIRE;
   if(ongl.length && !(long && !actif)){
@@ -1790,9 +1813,9 @@ function preparerContenu(z){
     if((await D.pages())[b.dataset.documents]) D.monter(b); };
   if(doc || ges){
     const R = SUR_SITE ? "" : SITE;
-    if(!document.getElementById("doc-css")){ const l = document.createElement("link"); l.id = "doc-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/documents.css?v=2"; document.head.appendChild(l); }
+    if(!document.getElementById("doc-css")){ const l = document.createElement("link"); l.id = "doc-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/documents.css?v=8"; document.head.appendChild(l); }
     if(window.DOCUMENTS) monterDoc();
-    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/documents.js?v=2"; sc.onload = monterDoc; document.head.appendChild(sc); }
+    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/documents.js?v=6"; sc.onload = monterDoc; document.head.appendChild(sc); }
   }
   remplirVitrines(z);
   SemAB.remplir(z);
