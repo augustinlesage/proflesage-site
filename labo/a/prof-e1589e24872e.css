@@ -2354,6 +2354,15 @@ html.dys .r-ex:has(.r-c){line-height:2.3}
 @media (min-width:641px){.fg .fg-tw tr.pb td{background:color-mix(in srgb,var(--m,var(--icon)) 7%,var(--sheet))}}
 @media (max-width:640px){.fg .fg-tw tr.pb{background:color-mix(in srgb,var(--m,var(--icon)) 7%,var(--sheet))}.fg .fg-tw tr:is(.pa,.ga){background:var(--sheet)}.fg .fg-duo .fg-tw tr.pb{background:none}.fg .fg-duo .fg-tw tr.pb td{background:color-mix(in srgb,var(--m,var(--icon)) 7%,var(--sheet))}}
 .fg .fg-pn{overflow:hidden}.fg .fg-pn>:nth-child(-n+3){background:color-mix(in srgb,var(--ink) 6%,var(--sheet))}.fg .fg-pn>:nth-child(n+7):nth-child(-n+9){background:color-mix(in srgb,var(--m,var(--icon)) 7%,var(--sheet))}
+@media (min-width:641px){.fg .fg-tw table:not(.sobre){background:var(--sheet)}}
+@media (max-width:640px){.fg .fg-tw:has(>table.cj){overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fg .fg-tw table.cj{display:table;width:max-content;max-width:none;margin:0}.fg .fg-tw table.cj thead{display:table-header-group}.fg .fg-tw table.cj tbody{display:table-row-group}.fg .fg-tw table.cj tr{display:table-row;border:0;background:none}
+.fg .fg-tw table.cj :is(th,td){display:table-cell;border:0;border-top:1px solid var(--line);padding:7px 10px;white-space:nowrap}.fg .fg-tw table.cj th{border-top:0;font-size:.86rem}.fg .fg-tw table.cj td[data-l]::before{content:none}
+.fg .fg-tw table.cj tr>*{background:var(--sheet)}.fg .fg-tw table.cj tr.pb td{background:color-mix(in srgb,var(--m,var(--icon)) 7%,var(--sheet))}.fg .fg-tw table.cj th{background:color-mix(in srgb,var(--ink) 6%,var(--sheet))}
+.fg .fg-tw table.cj tr>:first-child{position:sticky;left:0;z-index:1;border-right:1px solid var(--line)}
+@media (max-width:480px){.fg .fg-tw:has(>table.cj)::after{content:"Fais glisser le tableau →";display:block;position:sticky;left:0;width:fit-content;margin-top:4px;font-size:.78rem;color:var(--muted)}}
+.fg .fg-tw table.cj{border:1px solid var(--line);border-collapse:separate;border-spacing:0;border-radius:10px}
+.fg .fg-tw table.cj thead th:first-child{border-top-left-radius:9px}.fg .fg-tw table.cj thead th:last-child{border-top-right-radius:9px}.fg .fg-tw table.cj tr:last-child td:first-child{border-bottom-left-radius:9px}.fg .fg-tw table.cj tr:last-child td:last-child{border-bottom-right-radius:9px}}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
