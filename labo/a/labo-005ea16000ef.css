@@ -2310,6 +2310,49 @@ html.dys .r-ex:has(.r-c){line-height:2.3}
 @media (max-width:600px){.r-cc4 :is(table,tbody){display:block}.r-cc4 tr{display:grid;grid-template-columns:minmax(0,1.08fr) auto minmax(0,1.12fr);align-items:stretch}.r-cc4 :is(td,th){border-top:0!important;align-content:center}.r-cc4 td:nth-child(2){padding-inline:0!important}.r-cc4 tr+tr{border-top:1px solid var(--line)}.r-cc4 :is(td,th):nth-child(4){grid-column:1/-1}.r-cc4 th:nth-child(4){display:none}.r-cc4 td:nth-child(4){padding-top:0;line-height:1.6}
 /* formes conjuguées d’une même case à la suite ; première ligne gardée quand le tableau n’a pas d’entête */
 .r-t:not(.r-tps) td[data-l] br:has(+i){display:none}.r-t:not(.r-tps) td[data-l] br+i::before{content:", "}.memos .tw tr:first-child:not(:has(th)){display:block}}
+/* toutes les flèches ont des coins arrondis (Augustin, 29/12/2026) */
+.fg .fg-gn span::after,.fg .fg-vers span::after{box-sizing:border-box;top:calc(100% + .4em);height:calc(.4em + 1.5px);border:solid var(--m,#b25751);border-width:0 0 1.5px}
+.fg .fg-gn .cad::after{top:100%;height:calc(.68em + 1.5px)}
+.fg .fg-vers .d::after{left:50%;top:calc(100% + .1em);height:calc(.7em + 1.5px);border-width:0 0 1.5px 1.5px;border-radius:0 0 0 .4em}
+.fg .fg-vers .cad.d::after{top:100%;height:calc(.68em + 1.5px)}
+.fg .fg-gn .deb::after,.fg .fg-gn .fin::after{box-sizing:border-box;border:solid var(--m,#b25751);top:calc(100% + .4em);height:calc(.4em + 1.5px)}
+.fg .fg-gn .deb::after{left:50%;right:0;border-width:0 0 1.5px 1.5px;border-radius:0 0 0 .4em}
+.fg .fg-gn .fin::after{left:0;right:calc(50% - 1.5px);border-width:0 1.5px 1.5px 0;border-radius:0 0 .4em 0}
+.fg .fg-gn .cad.deb::after,.fg .fg-gn .cad.fin::after{top:100%;height:calc(.68em + 1.5px)}
+.fg .fg-gn .cad.deb::after{left:50%;right:-.12em}
+.fg .fg-gn .cad.fin::after{left:-.12em;right:calc(50% - 1.5px)}
+.fg .fg-gn .cad:is(.deb,.fin)::before{display:none}
+.fg .fg-gn :is(.deb,.fin) .fg-bas{clip-path:inset(45% -20% 0 -20%);margin-left:.75px}
+.fg .fg-vers .fin::after{box-sizing:border-box;left:0;right:calc(50% - 1.5px);top:calc(100% + .4em);height:calc(.4em + 1.5px);border:solid var(--m,#b25751);border-width:0 1.5px 1.5px 0;border-radius:0 0 .4em 0}
+.fg .fg-vers .fin .fg-bas{clip-path:inset(45% -20% 0 -20%);margin-left:.75px}
+.fg .fg-org{display:inline-flex;align-items:baseline;gap:.5em;max-width:100%}.fg .fg-org>span:first-child{flex:none}.fg .fg-org>span+span>span{display:block}
+.fg .fg-tw table.sobre{border:0}.fg .fg-tw table.sobre td{border:0;border-top:1px solid var(--line);padding-block:.3em;background:none}.fg .fg-tw table.sobre tr:first-child td{border-top:0}
+.r-gn.a1{--r:color-mix(in srgb,#3e6fb5 78%,var(--ink))}.r-gn.a2{--r:color-mix(in srgb,#b8651f 82%,var(--ink))}
+.r-gn>.r-c{white-space:nowrap}
+@media (max-width:600px){.r-t tr:is(.fa,.fb){width:auto;max-width:none;margin:0;border-radius:0}.fg .fg-org{display:block}.fg .fg-org>span+span{display:block}.fg .fg-tw table.sobre tr{border:0;border-top:1px solid var(--line);border-radius:0;padding:6px 0;margin:0;background:none}.fg .fg-tw table.sobre tr:first-child{border-top:0}.fg .fg-tw table.sobre td{border:0;padding:1px 0}}
+/* tableaux des fiches : coins arrondis, sans bordures verticales intérieures (Augustin, 29/12/2026) */
+@media (min-width:641px){
+.fg .fg-tw table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:10px}
+.fg .fg-tw :is(th,td){border:0;border-top:1px solid var(--line)}
+.fg .fg-tw :is(thead tr,table:not(:has(thead)) tr:first-child)>*{border-top:0}
+.fg .fg-tw table>:first-child>tr:first-child>:first-child{border-top-left-radius:9px}
+.fg .fg-tw table>:first-child>tr:first-child>:last-child{border-top-right-radius:9px}
+.fg .fg-tw table>:last-child>tr:last-child>:first-child{border-bottom-left-radius:9px}
+.fg .fg-tw table>:last-child>tr:last-child>:last-child{border-bottom-right-radius:9px}
+.fg .fg-tw tr:has(>td:first-child:empty)>td{border-top:0}
+.fg .fg-tw table.sobre,.fg-tw table.sobre tr:first-child td{border:0}
+}
+@media (max-width:640px){
+.fg .fg-duo .fg-tw table{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:10px}
+.fg .fg-duo .fg-tw :is(th,td){border:0;border-top:1px solid var(--line)}
+.fg .fg-duo .fg-tw :is(thead tr,table:not(:has(thead)) tr:first-child)>*{border-top:0}
+.fg .fg-duo .fg-tw table>:first-child>tr:first-child>:first-child{border-top-left-radius:9px}
+.fg .fg-duo .fg-tw table>:first-child>tr:first-child>:last-child{border-top-right-radius:9px}
+.fg .fg-duo .fg-tw table>:last-child>tr:last-child>:first-child{border-bottom-left-radius:9px}
+.fg .fg-duo .fg-tw table>:last-child>tr:last-child>:last-child{border-bottom-right-radius:9px}
+}
+.fg .fg-pn{border:1px solid var(--line);border-radius:10px}
+.fg .fg-pn>span{border-left:0}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
