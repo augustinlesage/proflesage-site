@@ -116345,7 +116345,8 @@ const LABO = (function () {
       <p class="pied"><span>${X.src.length ? `Exercices du Labo${NB}: ${[...new Set(X.src.slice(0, k))].map(t => `«${NB}${esc(t)}${NB}»`).join(', ')}` : ''}</span><span>M. Lesage</span></p></div></div></div>`,
       cor: `<section class="cor"><h2>${titre(f)}</h2>${R.map(r => r[1]).join('')}</section>` };
   }
-  const page = (f, n, seule) => `<article class="pg${conn(f) ? ' conn' : ''}${seule && enRoue && aRoue(f) ? ' en-roue' : ''}"><div class="cadre"><div class="onglet"><span>${ONGLET(f)}</span></div><h1>${titre(f)}</h1><div class="zone"><div class="in">${corps(f, n)}</div></div></div></article>`;
+  const DEUX_PAGES = ['phrase-complexe', 'homophones-cles'];
+  const page = (f, n, seule) => `<article${DEUX_PAGES.includes(f.id) ? ' data-deux="1"' : ''} class="pg${conn(f) ? ' conn' : ''}${seule && enRoue && aRoue(f) ? ' en-roue' : ''}"><div class="cadre"><div class="onglet"><span>${ONGLET(f)}</span></div><h1>${titre(f)}</h1><div class="zone"><div class="in">${corps(f, n)}</div></div></div></article>`;
   const CSS = `
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; }
@@ -116506,6 +116507,7 @@ td:has(.fg-cadre){line-height:2.1}
   /* cadre, cartouche, titre, de taille fixe */
   .cadre { position: relative; height: 100%; border: 2.4pt solid var(--m); border-radius: 2mm; padding: 6.7mm 8mm 6mm; display: flex; flex-direction: column; }
   .onglet { position: absolute; top: 0; right: 0; min-width: 34.4mm; height: 12mm; padding: 0 5.5mm; display: grid; place-items: center; background: var(--m); color: #fff; border-bottom-left-radius: 3mm; font: 400 20pt/1 "Caveat Brush", cursive; } .onglet span { transform: skewX(-10deg); }
+  h1 .suite { font-weight: 400; font-size: .7em; text-shadow: none; white-space: nowrap; }
   h1 { margin: 0; padding-right: 38mm; font: 700 24pt/1.2 "Clear Sans", Arial, sans-serif; color: var(--m); text-shadow: 1.1pt 1.1pt 0 #efcfcc; text-wrap: balance; }
   .zone { flex: 1; min-height: 0; margin-top: 3.4mm; } .in { transform-origin: 0 0; display: flex; flex-direction: column; justify-content: space-between; gap: 3mm; }
   .tete { display: flex; flex-wrap: wrap; align-items: center; gap: 2mm 5mm; padding-right: 36mm; } .tete h1 { padding: 0; } .sous { margin: .6mm 0 0; padding: .9mm 4mm 1.1mm; border-radius: 5mm; background: #f5e4e2; color: #a5413a; font: 700 13pt/1.3 "Clear Sans", Arial, sans-serif; white-space: nowrap; }
@@ -116709,12 +116711,23 @@ td:has(.fg-cadre){line-height:2.1}
       /* une fiche sans exercice garde un verso blanc quand on imprime toutes les fiches (recto verso) */
       pages.innerHTML = fiches.map((f, i) => page(f, nv, fiches.length === 1) + (EX[i] && (EX[i].l.length || fiches.length > 1) ? `<article class="pg verso${conn(f) ? ' conn' : ''}" data-i="${i}"></article>` : '')).join('');
       const cors = [];
-      pages.querySelectorAll('.pg').forEach(pg => {
+      const poser = pg => {
         if (pg.classList.contains('verso')) {
           const i = +pg.dataset.i, v = poserVerso(pg, fiches[i], nv, EX[i]).v;
           if (v) cors.push(v.cor); return;
         }
-        const c = pg.querySelector('.zone'); ajuster(c, 1.155); lier(c); const k = ajuster(c, 1.155);
+        const brut = pg.innerHTML, max = +pg.dataset.max || 1.155, c = pg.querySelector('.zone'); ajuster(c, max); lier(c); const k = ajuster(c, max);
+        /* texte sous 9,6 points : « À retenir » sur la première page, la suite sur la seconde (seulement les fiches de DEUX_PAGES, Augustin, 29/12/2026) */
+        if (k < .74 && pg.dataset.deux) {
+          const p2 = pg.cloneNode(false); delete pg.dataset.deux; delete p2.dataset.deux; pg.innerHTML = brut; p2.innerHTML = brut;
+          const garder = (p, f) => { const y = p.querySelector('.in'); y.replaceChildren(...[...y.children].filter(f)); };
+          garder(pg, x => x.matches('.fg-def')); garder(p2, x => !x.matches('.fg-def'));
+          p2.querySelector('h1').insertAdjacentHTML('beforeend', ' <span class="suite">(suite)</span>'); pg.after(p2);
+          poser(pg); p2.dataset.max = Math.min(1.155, parseFloat(pg.querySelector('.in').style.transform.slice(6)) * 1.06); poser(p2);
+          /* toutes les fiches avec exercices : une page blanche garde le recto verso */
+          const v = p2.nextElementSibling; if (fiches.length > 1 && v && v.classList.contains('verso')) v.insertAdjacentHTML('afterend', '<article class="pg"></article>');
+          return;
+        }
         /* la page a été agrandie : un tableau devenu trop large relâche ses exemples les plus longs */
         let relache = false; c.querySelectorAll('table').forEach(t => { const l = [...t.querySelectorAll('.un')].sort((a, b) => b.textContent.length - a.textContent.length); while (l.length && t.offsetWidth > t.parentNode.clientWidth + 1) { l.shift().classList.remove('un'); relache = true; } });
         if (relache) ajuster(c, k);
@@ -116722,7 +116735,8 @@ td:has(.fg-cadre){line-height:2.1}
         /* fiche courte : parties espacées de 9 mm au plus */
         const y = pg.querySelector('.in'), z = [...y.children]; if (z.length > 1 && (y.clientHeight - z.reduce((t, e) => t + e.offsetHeight, 0)) / (z.length - 1) > 34) { y.style.justifyContent = 'flex-start'; y.style.gap = '9mm'; }
         tracer(pg);
-      });
+      };
+      pages.querySelectorAll('.pg').forEach(poser);
       if (P && re && cors.length) pages.insertAdjacentHTML('beforeend', `<article class="pg cor-pg"><h2>Corrigé des exercices</h2>${cors.join('')}</article>`);
     };
     D.querySelectorAll('input').forEach(c => c.addEventListener('change', rendre)); D.getElementById('imp').addEventListener('click', () => w.print());
