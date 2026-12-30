@@ -5140,6 +5140,8 @@ const LABO = (function () {
   const NB = ' ';
   /* réservé au professeur (09/12/2026) : jamais quand un élève est connecté sur ce navigateur, même si un onglet ouvert depuis l’espace professeur a gardé la session */
   const prof = () => { try { return !!sessionStorage.getItem('labo.prof') && !localStorage.getItem('labo.compte') && document.documentElement.classList.contains('labo-prof'); } catch (e) { return false; } };
+  /* « Touche « Essayer » pour supprimer… » : sur le papier, « Essaie de supprimer… » (Augustin, 30/12/2026) */
+  const papier = s => String(s == null ? '' : s).replace(/Touche «[\s\u202f\u00a0]*Essayer[\s\u202f\u00a0]*» (pour|avec)/g, (t, m) => 'Essaie ' + (m === 'pour' ? 'de' : m));
   const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   /* textes des données : HTML maitrisé (italiques, gras, listes) ; **mot** = mot mis en évidence */
   const fmt = s => String(s == null ? '' : s).replace(/\*\*(.+?)\*\*/g, '<b class="ev">$1</b>').replace(/ ([:;!?»])/g, NB + '$1').replace(/« /g, '«' + NB);
@@ -5215,7 +5217,7 @@ const LABO = (function () {
         C = W.map(w => [`<b>${esc(w.m)}</b> = ${w.p.map(p => esc(aff(p))).join(' + ')}`, '', 1]);
       }
     } else if (k === 'guide') {
-      F = consigne(e, 'Réponds aux questions une par une.') + it.map(x => `<p class="ph">${fmt(x.p)}</p>${x.essais && x.essais.length ? `<p class="aide">Essais${NB}: ${x.essais.map(s => `<i>${fmt(s[1])}</i>`).join(' · ')}</p>` : ''}<ol class="items">${(x.pas || []).map(p => li(`<span class="q">${fmt(p.q)}</span>${cases(p.o)}`)).join('')}</ol>`).join('');
+      F = consigne(e, 'Réponds aux questions une par une.') + it.map(x => `<p class="ph">${fmt(x.p)}</p>${x.essais && x.essais.length ? `<p class="aide">Essais${NB}: ${x.essais.map(s => `<i>${fmt(s[1])}</i>`).join(' · ')}</p>` : ''}<ol class="items">${(x.pas || []).map(p => li(`<span class="q">${fmt(papier(p.q))}</span>${cases(p.o)}`)).join('')}</ol>`).join('');
       C = [].concat(...it.map(x => (x.pas || []).map(p => [p.r, ''])));
     } else if (k === 'explique' || e.libre) {
       F = it.map(x => `${consigne(e, '')}<p class="q">${fmt(x.p)}</p>${x.q ? `<p class="q">${fmt(String(x.q).replace(/ avec le bouton/g, ''))}</p>` : ''}${x.amorce ? `<p class="aide">Pour commencer${NB}: <i>${fmt(x.amorce)}</i></p>` : ''}${lignes(3)}<div class="ecrire">${lignes(2)}${x.crit ? `<div class="verif"><p class="aide">Je vérifie${NB}:</p><div class="v-cases">${x.crit.map(c => `<span class="opt bloc"><span class="case"></span><span class="ot">${fmt(c)}</span></span>`).join('')}</div></div>` : ''}</div>`).join('');
@@ -5227,35 +5229,72 @@ const LABO = (function () {
     const cor = `<div class="cor-exo"><h5><span class="no">${num}</span>${fmt(e.titre || nom || '')}</h5><ol class="items">${C.map(([r, x, brut]) => `<li>${brut ? fmt(r) : `<b>${fmt(r)}</b>`}${x ? ` <span class="x">${fmt(x)}</span>` : ''}</li>`).join('')}</ol></div>`;
     /* deux colonnes (Augustin, 09/12/2026) : les exercices à tableau, à écriture longue ou aux phrases très longues gardent toute la largeur */
     const long = it.some(x => plain(Array.isArray(x) ? x[0] : (x && (x.p || x.q)) || '').length > 150);
-    const large = k === 'trier' || k === 'explique' || e.libre || (k === 'etiqueter' && it.some(x => x.g && x.g.length > 4)) || long;
+    /* réponses à côté des questions dès qu’elles y tiennent toutes, au besoin sur toute la largeur de la feuille ; phrases à encadrer, à manipuler ou à flécher : toute la largeur (Augustin, 30/12/2026) */
+    const lo = x => plain(x).replace(/_{3,}/g, '______________').length, oo = x => x[3] || e.options || [];
+    const cote = k === 'choice' && it.length && it.every(x => Array.isArray(oo(x)) && oo(x).length) ? Math.max(...it.map(x => lo(x[0]))) + Math.max(...it.map(x => oo(x).reduce((t, z) => t + lo(z) + 5, 0))) : 999;
+    const large = (cote > 36 && cote <= 80) || ['cadre', 'manipuler', 'fleche'].includes(k) || k === 'trier' || k === 'explique' || e.libre || (k === 'etiqueter' && it.some(x => x.g && x.g.length > 4)) || long;
     /* titre + consigne + première question dans un bloc insécable : jamais seuls en bas de colonne ou de page (Augustin, 09/12/2026) */
     const m1 = F.match(/^([\s\S]*?)<ol class="items( tri)?">(<li>[\s\S]*?<\/li>)([\s\S]*)$/);
-    if (k === 'trier') F = T + F;
+    if (cote <= 80) F = `<div class="debut">${T}${F}</div>`;
+    else if (k === 'trier') F = T + F;
     else if (m1 && !m1[1].includes('<li>') && !m1[1].includes('<div')) {
       const suite = m1[4].startsWith('</ol>') ? m1[4].slice(5) : `<ol class="items${m1[2] || ''} suite" start="2">${m1[4]}`;
       F = `<div class="debut">${T}${m1[1]}<ol class="items${m1[2] || ''}">${m1[3]}</ol></div>${suite}`;
     } else F = `<div class="debut">${T}${F.match(/^<p class="cons">[\s\S]*?<\/p>/) ? F.match(/^<p class="cons">[\s\S]*?<\/p>/)[0] : ''}</div>${F.replace(/^<p class="cons">[\s\S]*?<\/p>/, '')}`;
-    return [`<div class="exo${large ? ' large' : ''}">${F}</div>`, cor];
+    return [`<div class="exo${large ? ' large' : ''}${cote <= 80 ? ' cote' : ''}${k === 'fleche' ? ' a-fl' : ''}">${F}</div>`, cor];
   }
 
   /* ---------- version courte (Augustin, 30/12/2026) : « Retenir » et les exercices principaux, sur deux pages ---------- */
   const court = (s, N) => ({ id: s.id, titre: s.titre, sub: s.sub, retenir: s.retenir,
     exos: (s.exos || []).slice(0, N.ex).map(e => (e.items || []).length > N.it ? Object.assign({}, e, { items: e.items.slice(0, N.it) }) : e) });
-  /* de la plus complète à la plus courte : on garde la première qui tient sur deux pages (mesurée dans l’aperçu, à la largeur de la feuille) */
+  /* ---------- pages d’une étape (Augustin, 30/12/2026) ----------
+     L’étape est posée dans des colonnes de la taille d’une page utile (182 x 257 mm, sur 267, car les lignes imprimées sont un peu plus hautes qu’à l’écran) : le navigateur y coupe le texte comme à l’impression.
+     On connait ainsi le nombre de pages et la hauteur occupée sur la dernière. */
+  const MM = 96 / 25.4, LP = 182, HP = 257, TAILLES = [1, .96, .92, .89];
+  function mesure(D, art, z) {
+    let H = D.querySelector('.mesure'); if (!H) { H = D.createElement('div'); H.className = 'mesure'; H.setAttribute('aria-hidden', 'true'); D.body.append(H); }
+    if (art.parentElement !== H) H.replaceChildren(art);
+    art.style.zoom = z; art.style.setProperty('--z', z);
+    const R = H.getBoundingClientRect(), page = r => Math.floor((r.left - R.left + 2) / MM / (LP + 10));
+    let p = 0, bas = 0; art.querySelectorAll('.exo, .cadre, h3, .lignes, .verif, .hyp, li').forEach(e => { for (const r of e.getClientRects()) { const q = page(r), y = (r.bottom - R.top) / MM; if (q > p) { p = q; bas = y; } else if (q === p) bas = Math.max(bas, y); } });
+    return { n: p + 1, bas };
+  }
+  const poids = m => m.n * HP + m.bas;
+  /* gamme : autant de lignes que la page en laisse (4 au moins, 16 au plus, sans compter les deux dernières), « Je vérifie » compris */
+  function lignesGamme(D, art, z, n) { const L = art.querySelector('section.gamme .lignes'); if (L) L.innerHTML = '<span></span>'.repeat(n); return L; }
+  function composer(D, art) {
+    const place = D.createComment(''); art.replaceWith(place); lignesGamme(D, art, 1, 4);
+    mesure(D, art, 1); ajuster(D.querySelector('.mesure'));
+    /* un exercice plus haut que la page peut seul être coupé */
+    art.querySelectorAll('.exo').forEach(e => e.classList.toggle('coupe', [...e.getClientRects()].reduce((t, r) => t + r.height, 0) > HP * MM * .9));
+    const M = TAILLES.map(z => mesure(D, art, z)); let i = M.findIndex(m => m.n === Math.min(...M.map(x => x.n))); const z = TAILLES[i], n0 = M[i].n; mesure(D, art, z);
+    /* un exercice resté seul dans sa colonne en bas de page, le suivant étant passé à la page d’après : il prend toute la largeur */
+    [...art.querySelectorAll('.cols')].forEach(c => { const e = c.firstElementChild, s = e.nextElementSibling; if (!s) return; const H = D.querySelector('.mesure').getBoundingClientRect(), pg = x => Math.floor((x.getClientRects()[0].left - H.left + 2) / MM / (LP + 10));
+      if (pg(e) === pg(s)) return; c.before(e); const seul = c.children.length === 1; if (seul) c.before(s); if (mesure(D, art, z).n > n0) { if (seul) c.append(s); c.prepend(e); mesure(D, art, z); } else if (seul) c.remove(); });
+    [...art.querySelectorAll('.cols')].forEach(c => { const e = c.lastElementChild, s = e.previousElementSibling; if (!s) return; const H = D.querySelector('.mesure').getBoundingClientRect(), pg = x => Math.floor((x.getClientRects()[0].left - H.left + 2) / MM / (LP + 10));
+      if (pg(e) === pg(s)) return; c.after(e); if (mesure(D, art, z).n > n0) { c.append(e); mesure(D, art, z); } });
+    if (art.querySelector('section.gamme')) { let n = 4; for (let k = 5; k <= 16; k++) { lignesGamme(D, art, z, k); if (mesure(D, art, z).n > n0) break; n = k; } lignesGamme(D, art, z, n); }
+    /* filet de séparation tombé en haut ou en bas d’une page : masqué */
+    const H = D.querySelector('.mesure').getBoundingClientRect(), pg = (x, d) => { const r = [...x.getClientRects()]; return Math.floor(((d ? r[r.length - 1] : r[0]).left - H.left + 2) / MM / (LP + 10)); };
+    art.querySelectorAll('hr.sep').forEach(h => { const a = h.previousElementSibling, b = h.nextElementSibling; if (a && b && a.getClientRects().length && b.getClientRects().length && pg(a, 1) !== pg(b)) h.style.visibility = 'hidden'; });
+    place.replaceWith(art); return { z, n: n0 };
+  }
+  /* version courte, de la plus complète à la plus courte : la première qui tient sur deux pages ; sur une seule si peu de texte reste pour la seconde, en réduisant un peu les lettres */
   function deuxPages(D, pid, i, opt) {
-    const Z = D.querySelector('.pages'), n = (window.PARC2.flat(pid)[i].s.exos || []).length || 1, MM = 96 / 25.4; let R, G = null;
+    const n = (window.PARC2.flat(pid)[i].s.exos || []).length || 1; let R, G = null;
+    const pose = R => { const b = D.createElement('div'); b.innerHTML = R.fiche; const a = b.firstElementChild; mesure(D, a, 1); ajuster(D.querySelector('.mesure')); return a; };
     for (let ex = n; ex >= 1; ex--) for (const it of [8, 6, 5, 4, 3]) {
+      if (G && ex < G.ex) return G.R;
       R = etape(pid, i, Object.assign({}, opt, { court: { ex, it } }));
-      Z.innerHTML = R.fiche; ajuster(D);
-      const a = Z.querySelector('article'); const h = a.getBoundingClientRect().height / MM - 28;
-      if (G && (ex < G.ex || h <= 263)) { if (ex === G.ex) return R; Z.innerHTML = G.R.fiche; ajuster(D); return G.R; }
-      if (G || h > HMAX) continue;
-      if (h <= 263 || h > 263 + 45) return R;
+      const a = pose(R), m = mesure(D, a, 1); if (m.n > 3) continue;
+      const m2 = m.n > 1 ? mesure(D, a, TAILLES[TAILLES.length - 1]) : m;
+      if (m2.n === 1) return R;
+      if (G || m2.n > 2) continue;
+      if (m.n === 2 && m.bas > 110) return R;
       G = { R, ex }; /* une ou deux questions seules en page 2 : on en retire quelques-unes si cela suffit pour tenir sur une page */
     }
     return G ? G.R : R;
   }
-  const HMAX = 505; /* deux pages utiles de 267 mm, moins les blancs laissés par les blocs insécables */
   /* étiquettes sous des groupes de mots : tableau trop large pour la feuille -> coupé en deux lignes (Augustin, 30/12/2026) */
   function ajuster(D) {
     for (let tour = 0; tour < 3; tour++) D.querySelectorAll('.t-etq').forEach(t => {
@@ -5277,9 +5316,9 @@ const LABO = (function () {
     /* filet horizontal quand on passe de la pleine largeur aux colonnes, ou l'inverse (Augustin, 10/12/2026) */
     const C2 = l => { if (!opt.cols) return l.join(''); let o = '', g = [], der = ''; const HR = '<hr class="sep">';
       const pose = (h, t) => { if (der && der !== t) o += HR; o += h; der = t; };
-      const fin = () => { if (!g.length) return; const c = g.length > 1 || plain(g[0]).length > 400 || (g[0].match(/<li>/g) || []).length >= 4; pose(c ? `<div class="cols">${g.join('')}</div>` : g[0], c ? 'c' : 'p'); g = []; };
-      l.forEach(h => { if (h.startsWith('<div class="exo"')) g.push(h); else { fin(); pose(h, 'p'); } }); fin(); return o; };
-    const S = (titre, h) => h ? `<section><h3><span class="sn">${++sec}</span>${titre}</h3>${h}</section>` : '';
+      const fin = () => { if (!g.length) return; const c = g.length > 1; pose(c ? `<div class="cols">${g.join('')}</div>` : g[0], c ? 'c' : 'p'); g = []; };
+      l.forEach(h => { if (/^<div class="exo(?! large)/.test(h)) g.push(h); else { fin(); pose(h, 'p'); } }); fin(); return o; };
+    const S = (titre, h, cl) => h ? `<section${cl ? ` class="${cl}"` : ''}><h3><span class="sn">${++sec}</span>${titre}</h3>${h}</section>` : '';
     const X = (e, ou, nom) => { const [h, c] = exo(e, ++n, nom); cor.push([ou, c]); return h; };
     const choix = (titre, items) => ({ kind: 'choice', titre, items });
     const O = s.observer;
@@ -5295,7 +5334,7 @@ const LABO = (function () {
     const reflexe = rf && rf.items && rf.items.length ? S('Réflexe', C2([X({ kind: 'choice', titre: '', consigne: rf.consigne, options: rf.options, items: rf.items.slice(0, 10).map(x => [x[0], x[1], '']) }, 'reflexe', 'Réflexe')])) : '';
     const defi = opt.defi && s.defi && s.defi.length ? S('Défi', C2(s.defi.map(e => X(e, 'defi')))) : '';
     const g = s.gamme, tx = m.texte;
-    const gamme = opt.gamme && g ? S('Gamme d’écriture', `${tx ? `<div class="cadre texte"><p class="lab">${fmt(tx.titre)}</p>${fmt(tx.html)}<p class="src">${fmt(tx.source)}</p></div>` : ''}${X(Object.assign({ kind: 'explique', libre: true, titre: g.titre || 'J’écris' }, { items: [Object.assign({}, g)] }), 'gamme').replace('<div class="lignes">' + '<span></span>'.repeat(3), '<div class="lignes">' + '<span></span>'.repeat(8))}`) : '';
+    const gamme = opt.gamme && g ? S('Gamme d’écriture', `${tx ? `<div class="cadre texte"><p class="lab">${fmt(tx.titre)}</p>${fmt(tx.html)}<p class="src">${fmt(tx.source)}</p></div>` : ''}${X(Object.assign({ kind: 'explique', libre: true, titre: g.titre || 'J’écris' }, { items: [Object.assign({}, g)] }), 'gamme').replace('<div class="lignes">' + '<span></span>'.repeat(3), '<div class="lignes">' + '<span></span>'.repeat(8))}`, 'gamme') : '';
     const fiche = `<article class="fiche m-${d[1]}">
       <header><p class="sur"><span>Laboratoire de la langue · ${esc(p.titre)} · ${esc(d[0])}</span><span class="auteur">M. Lesage</span></p><h2>${fmt(s.titre)}</h2>${s.sub ? `<p class="sub">${fmt(s.sub)}</p>` : ''}
         <p class="nom"><span>Prénom${NB}: </span><span>Classe${NB}: </span><span>Date${NB}: </span></p></header>
@@ -5310,7 +5349,7 @@ const LABO = (function () {
   @page { size: A4; margin: 14mm 14mm 16mm; }
   * { box-sizing: border-box; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { margin: 0; font: 11.5pt/1.45 "Source Sans 3", "Source Sans Pro", Arial, sans-serif; color: #1d2430; background: #e9edf2; }
+  body { margin: 0; font: 11pt/1.42 "Clear Sans", Arial, sans-serif; color: #1d2430; background: #e9edf2; }
   .barre { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding: 10px 18px; background: #fff; border-bottom: 1px solid #d5dbe3; font-size: 14px; }
   .barre b { margin-right: 6px; } .barre label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
   .barre label.off { opacity: .45; cursor: default; }
@@ -5446,6 +5485,19 @@ const LABO = (function () {
   .v-cases { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; } .v-cases .opt.bloc { margin: 0; }
   .cols .v-cases { grid-template-columns: 1fr; }
   table.t-etq { width: 100%; table-layout: auto; } .t-etq td { padding: 4px 6px; }
+  /* Augustin, 30/12/2026, exercices entiers, réponses à côté, tableaux dessinés comme dans les fiches, aide sur sa ligne */
+  .mesure { position: absolute; left: 0; top: 0; visibility: hidden; width: 182mm; height: 257mm; columns: 182mm auto; column-gap: 10mm; column-fill: auto; } .mesure > article { padding: 0; margin: 0; box-shadow: none; }
+  .exo, .cols .exo { break-inside: avoid; } .exo.coupe, .cols .exo.coupe { break-inside: auto; } section.gamme { break-inside: avoid; }
+  .fiche .lignes span { height: calc(9mm / var(--z, 1)); }
+  .cote ol.items { display: grid; grid-template-columns: auto auto 1fr; column-gap: 3mm; padding: 0; counter-reset: q; } .cote ol.items > li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; counter-increment: q; margin-bottom: 5px; } .cote ol.items > li::before { content: counter(q) "."; }
+  .cote .opts { margin: 0 0 0 4mm; flex-wrap: nowrap; } .cote .opt, .cote .q { white-space: nowrap; } .cols .cote ol.items { column-gap: 2mm; } .cols .cote .opts { margin-left: 1mm; }
+  .a-fl ol.items > li:not(#z) { margin-bottom: 8mm; }
+  ol.items .aide { display: block; margin-top: 1px; } .trou-o { flex-wrap: wrap; } .trou-o .aide { flex-basis: 100%; margin-left: 18px; } .trou-o sup { font-size: .95em; line-height: 1; vertical-align: baseline; }
+  .v-cases { display: block; columns: 2; column-gap: 14px; } .v-cases .opt.bloc { break-inside: avoid; margin: 0 0 2px; } .cols .v-cases { columns: 1; }
+  *:is(.t-etq, .t-tri), .lecon *:is(.r-t:not(.r-dv *), .tw) table { border-collapse: separate; border-spacing: 0; border: 1px solid #c3cbd6; border-radius: 7px; overflow: hidden; }
+  *:is(.t-etq, .t-tri) *:is(td, th) { border: 0 solid #d3d8e0; border-top-width: 1px; border-left-width: 1px; } *:is(.t-etq, .t-tri) tr:first-child > * { border-top: 0; background: #eff1f4; } *:is(.t-etq, .t-tri) tr > *:first-child { border-left: 0; } .t-tri th { color: #55606f; font-weight: 600; }
+  table.t-etq { width: auto; max-width: 100%; } .t-etq td { min-width: 21mm; } .t-etq td.vide { height: 9.5mm; } .cols .t-etq td { min-width: 17mm; }
+  .lecon *:is(.r-t:not(.r-dv *), .tw) *:is(td, th) { border-width: 1px 0 0; } .lecon *:is(.r-t:not(.r-dv *), .tw) table > *:first-child > tr:first-child > * { border-top: 0; }
   .texte .src { text-align: right; font-style: italic; margin-top: 4px; }
   @media print { body { background: #fff; } .barre { display: none; } .pages { margin: 0; max-width: none; } article { box-shadow: none; padding: 0; margin: 0; } }
   `;
@@ -5455,7 +5507,7 @@ const LABO = (function () {
     let opt = { court: false, bases: false, defi: true, gamme: true, corrige: true, cols: true }; try { Object.assign(opt, JSON.parse(localStorage.getItem('labo.fiche') || '{}')); } catch (e) { }
     const P = prof(); if (!P) opt.corrige = false;
     const D = w.document;
-    D.open(); D.write(`<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>${esc(titre)}</title><${ST}>${CSS}</${ST}>
+    D.open(); D.write(`<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>${esc(titre)}</title><link rel="stylesheet" href="/polices/fiches-d1ccc36c80.css"><${ST}>${CSS}</${ST}>
       <div class="barre"><b>${esc(titre)}</b>
         <label><input type="checkbox" data-o="court">Version courte (2 pages)</label><label><input type="checkbox" data-o="bases">Je reprends les bases</label><label><input type="checkbox" data-o="defi">Défi</label>
         <label><input type="checkbox" data-o="gamme">Gamme d’écriture</label><label><input type="checkbox" data-o="cols">Deux colonnes</label>${P ? '<label><input type="checkbox" data-o="corrige">Corrigé (pages à part)</label>' : ''}
@@ -5466,10 +5518,12 @@ const LABO = (function () {
       D.querySelector('.pages').innerHTML = R.map(r => r.fiche).join('') + (P && opt.corrige ? R.map(r => r.corrige).join('') : '');
       D.querySelector('.n').textContent = liste.length > 1 ? liste.length + ' étapes' : '';
       ajuster(D);
+      D.querySelectorAll('article.fiche').forEach(a => composer(D, a)); const H = D.querySelector('.mesure'); if (H) H.remove();
     };
     D.querySelectorAll('[data-o]').forEach(c => { c.checked = !!opt[c.dataset.o]; c.addEventListener('change', () => { opt[c.dataset.o] = c.checked; try { localStorage.setItem('labo.fiche', JSON.stringify(opt)); } catch (e) { } rendre(); }); });
     D.getElementById('imp').addEventListener('click', () => w.print());
-    rendre(); w.focus();
+    if (!D.fonts) rendre(); else Promise.all(['400 11pt', '700 11pt', 'italic 400 11pt', 'italic 700 11pt'].map(f => D.fonts.load(f + ' "Clear Sans"'))).catch(() => { }).then(rendre); /* la mise en page se mesure une fois la police chargée */
+    w.focus();
   }
 
   /* bouton « Imprimer » (étape : data-fiche="pid:i" ; plan : data-fiche="pid") */
@@ -5488,7 +5542,7 @@ const LABO = (function () {
   function page({ titre, options, rendre, css, apres }) {
     const w = window.open('', '_blank'); if (!w) { alert('Autorise l’ouverture des fenêtres pour imprimer la fiche.'); return; }
     const opt = Object.fromEntries(options.map(o => [o[0], !!o[2]])), D = w.document;
-    D.open(); D.write(`<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>${esc(titre)}</title><${ST}>${CSS}${css || ''}</${ST}>
+    D.open(); D.write(`<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>${esc(titre)}</title><link rel="stylesheet" href="/polices/fiches-d1ccc36c80.css"><${ST}>${CSS}${css || ''}</${ST}>
       <div class="barre"><b>${esc(titre)}</b>${options.map(o => `<label><input type="checkbox" data-o="${o[0]}"${o[2] ? ' checked' : ''}>${o[1]}</label>`).join('')}<button type="button" id="imp">Imprimer ou enregistrer en PDF</button></div><div class="pages"></div>`); D.close();
     const maj = () => { D.querySelector('.pages').innerHTML = rendre(opt); D.getElementById('imp').disabled = !D.querySelector('article'); if (apres) apres(D); };
     D.querySelectorAll('[data-o]').forEach(c => c.addEventListener('change', () => { opt[c.dataset.o] = c.checked; maj(); }));
@@ -5999,7 +6053,7 @@ const LABO = (function () {
     return X.l.slice(0, k).map((e, i) => {
       const ch = e.kind === 'choice', c = e.consigne || '', faire = ch ? 'Coche la bonne réponse. ' : e.kind === 'input' ? 'Complète. ' : '';
       /* la consigne dit toujours quoi faire, pas seulement la règle à se rappeler */
-      const x = Object.assign({}, e, { items: e.items.slice(0, m), consigne: c && !/chois|coche|compl[èe]t|écri|remplac|trouv|transform|conjugu|mets /i.test(c) ? faire + c : c });
+      const x = Object.assign({}, e, { items: e.items.slice(0, m), consigne: c && ch && !/chois|coche|entoure/i.test(c) ? faire + c : c && !/chois|coche|compl[èe]t|écri|remplac|trouv|transform|conjugu|mets /i.test(c) ? faire + c : c });
       const [h, cor] = LF.exo(x, i + 1);
       /* question et réponses sur une seule ligne dès qu'elles y tiennent toutes (Augustin, 23/12/2026) */
       const o = y => y[3] || e.options || [], ligne = ch && x.items.every(y => Array.isArray(o(y)) && o(y).length) && Math.max(...x.items.map(y => long(y[0]))) + Math.max(...x.items.map(y => o(y).reduce((t, z) => t + long(z) + 5, 0))) <= 84;
@@ -6204,7 +6258,7 @@ td:has(.fg-cadre){line-height:2.1}
   .fg-lie.suj { font-size: 1em; } .fg-lie.suj > i > span:first-child { box-shadow: none; border-radius: 0; padding: 0; margin-left: 0; } .fg-lie.suj > i > span::after, .fg-lie.suj > i > span::before { border-color: #b25751 !important; }
   .fg-ims { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2mm; } .fg-ims > span { display: block; text-wrap: balance; } .fg-ims .ct { white-space: normal !important; } ul.fg-ex.fg-cen { padding: 0; text-align: center; } ul.fg-ex.fg-cen > li { padding: 0; text-wrap: balance; } ul.fg-ex.fg-cen > li::before { display: none; } [data-fg-im], [data-fg-fl], .fg-depb, [data-fg-ill], .fg-ill > img { display: none; } .fg-sur { grid-column: 2; display: grid; grid-template-columns: repeat(3, auto); justify-content: center; column-gap: .4em; } ol.seul .fg-sur { grid-column: 1; } .fg-sur > .fg-chaine { grid-column: 1 / -1 !important; display: grid; grid-template-columns: subgrid; align-items: baseline; text-align: left; } .fg-sur > .fg-chaine > .ct { display: contents; } .fg-de { white-space: nowrap; } .fg-exc.fg-ims { display: grid; } .fg-ims.large { max-width: 164mm; margin: 1mm auto; } .fg-vt { display: block; margin-bottom: 1mm; white-space: nowrap; font-size: .94em; } .fg-inv { display: inline-flex; align-items: baseline; gap: .35em; white-space: nowrap; } .fg-inv > .fg-g { display: inline-flex; } .fg-ims.large .fg-im { max-width: 32mm; } .fg-im { display: block; width: 100%; max-width: 26mm; height: auto; margin: .6mm auto; }
   .fg-duo { display: flex; justify-content: center; gap: 10mm; } .fg-duo .fg-tw :is(th, td) { padding-right: 7mm; white-space: nowrap; }
-  .fg-tw table { margin-inline: auto; } table { width: auto; max-width: 100%; border-collapse: collapse; font-size: 12.2pt; line-height: 1.34; background: #fff; } th, td { border: .8pt solid #d9dce5; padding: 1mm 2.6mm; text-align: left; vertical-align: top; font-weight: 400; } th { background: #f5e9e8; font-size: 11.4pt; font-weight: 700; } th .fg-leg { display: inline; font-weight: 400; } table.aere :is(th, td) { padding-right: 9mm; padding-left: 3.4mm; } table.t-etq, table.t-tri { width: 100%; } th i.ct { font-weight: 600; }
+  .fg-tw table { margin-inline: auto; } table { width: auto; max-width: 100%; border-collapse: collapse; font-size: 12.2pt; line-height: 1.34; background: #fff; } th, td { border: .8pt solid #d9dce5; padding: 1mm 2.6mm; text-align: left; vertical-align: top; font-weight: 400; } th { background: #f5e9e8; font-size: 11.4pt; font-weight: 700; } th .fg-leg { display: inline; font-weight: 400; } table.aere :is(th, td) { padding-right: 9mm; padding-left: 3.4mm; } table.t-tri { width: 100%; } table.t-etq { width: auto; } .t-etq td { min-width: 27mm; } th i.ct { font-weight: 600; }
   .fg-suivi { display: none; }
   .fg-an { display: flex; flex-wrap: wrap; gap: 1.6mm; } .fg-g { display: flex; flex-direction: column; align-items: center; gap: .4mm; } .fg-g > i.ct { padding: .4mm 2.4mm; border-radius: 1.4mm; color: #1c1c1c; } .fg-g small { font-size: 10pt; font-weight: 700; line-height: 1.3; }
   .k-S > i { background: #dfeafa; } .k-V > i, .k-N > i { background: #fbe1df; } .k-O > i, .k-E > i { background: #dff0e8; } .k-A > i { background: #f1e6f8; } .k-C > i { background: #fbeed3; }
@@ -6220,7 +6274,10 @@ td:has(.fg-cadre){line-height:2.1}
   /* lignes à écrire, posées juste sous la base du texte, un interligne de 7,2 mm sur le papier quelle que soit la réduction (--k) de la page (Augustin, 30/12/2026) */
   .sans-rep .fg-v ol { row-gap: 0; } .sans-rep .fg-r { font-size: 0; line-height: 0; } .sans-rep .fg-r::before { content: ""; display: inline-block; box-sizing: border-box; width: 100%; font-size: 13pt; height: calc(7.2mm / var(--k, 1) - .22em); vertical-align: -.2em; border-bottom: .9pt solid #4a4040; }
   .sans-rep .dessous .fg-r::before { height: calc(5.4mm / var(--k, 1)); } .sans-rep .dessous > li { padding-bottom: .5mm; }
-  .sans-rep li.long .fg-r::before { height: 14.2mm; background: linear-gradient(#4a4040, #4a4040) 0 6.7mm / 100% .9pt no-repeat; }
+  .sans-rep .fg-v ol.droite { display: block; } .fg-v ol.droite > li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 3mm; } .fg-v ol.droite > li::before { flex: none; width: 6mm; margin-right: -1mm; } .droite .fg-q { flex: 0 1 auto; max-width: calc(100% - 9mm); } .droite .fg-r { flex: 1 1 20mm; min-width: 0; }
+  .sans-rep .droite > li:not(.sous) .fg-r::before { height: calc(7.2mm / var(--k, 1) - .22em); } .droite > li.sous .fg-r { flex: none; width: calc(100% - 8mm); margin-left: 8mm; } .droite > li.suite::after { content: ""; box-sizing: border-box; flex: none; width: calc(100% - 8mm); height: calc(7.2mm / var(--k, 1)); margin-left: 8mm; border-bottom: .9pt solid #4a4040; }
+  .fg-2c { columns: 2; column-gap: 8mm; } .fg-2c > li { break-inside: avoid; }
+  .fg-dep.papier { position: relative; } .fg-dep.papier > .fl { visibility: hidden; } .fg-dep.papier .cc.d > .fg-g + .fg-g { margin: 1.6mm 0 0 8mm; } .fg-dep.papier .cc.g > .fg-g:first-child { margin-right: 6mm; } .fg-fdep { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: #4b5162; stroke-linecap: round; stroke-linejoin: round; }
   .fg-t, .fg-t :is(.ct, .fx, b) { color: #1c1c1c; font-weight: 700; } :is(.fx, b) .fg-t.lt { color: var(--m); } .fg-no .fg-t { color: var(--m); } .fg-t.sb { color: inherit; font-weight: inherit; } .etiq .fg-t { color: inherit; } .trous .fg-t { display: inline-block; min-width: 3.6em; border-bottom: .9pt solid #333; line-height: 1.2; text-align: center; } .trous .fg-t > span { visibility: hidden; letter-spacing: .1em; } .trous .etiq .fg-t { min-width: 2.6em; } .fg-mot { white-space: nowrap; } .trous .fg-lien .ent:has(.fg-t) { padding: 0 .55em .22em; } .trous .fg-t.court { min-width: 2em; } .fg-ren { color: inherit; text-decoration: none; } .trous .fg-g small { min-width: 100%; text-align: center; } .trous .fg-g small .fg-t { min-width: 20mm; }
   p, li, td, th, div { text-wrap: pretty; } h3, h4 { text-wrap: balance; } .un, .nw { white-space: nowrap; }
   /* verso « Je m’entraine » */
@@ -6235,15 +6292,17 @@ td:has(.fg-cadre){line-height:2.1}
   .case { flex: none; display: inline-block; width: 3.6mm; height: 3.6mm; border: .9pt solid #4a4040; border-radius: .6mm; transform: translateY(.4mm); }
   .trou { display: inline-block; min-width: 26mm; border-bottom: .9pt solid #4a4040; height: 1em; } .trou.court { min-width: 15mm; } .lignes span { display: block; height: 8.4mm; border-bottom: .9pt solid #4a4040; }
   .grp { display: flex; flex-wrap: wrap; gap: 1mm 2.2mm; margin: .6mm 0; color: #1c1c1c; } .grp span { padding: .1mm 2.2mm; border: .9pt solid #dcb5b2; border-radius: 1.2mm; background: #fdf6f5; } .grp .pp { border-style: dashed; }
-  .etq { display: flex; flex-wrap: wrap; align-items: center; gap: 1.8mm 2mm; margin: 0 0 2mm; } .etq span { padding: 0 2mm; border: .9pt solid var(--m); border-radius: 3mm; } .t-etq { margin: 0; } .t-etq td { text-align: center; } .t-etq tr:first-child td { background: #fdf6f5; } .t-etq td.vide { height: 7.8mm; }
-  .ponct { line-height: 1.9; } .pc { display: inline-block; width: 4.4mm; height: 5mm; border: .9pt solid #4a4040; border-radius: 1px; vertical-align: -1mm; } .trou-o { display: flex; gap: 1.6mm; align-items: baseline; }
+  .etq { display: flex; flex-wrap: wrap; align-items: center; gap: 1.8mm 2mm; margin: 0 0 2mm; } .etq span { padding: 0 2mm; border: .9pt solid var(--m); border-radius: 3mm; } .t-etq { margin: 0; } .t-etq td { text-align: center; } .t-etq tr:first-child td { background: #fdf6f5; } .t-etq td.vide { height: 10.5mm; }
+  /* place pour tracer la flèche sous chaque phrase, case détachée du mot (Augustin, 30/12/2026) */
+  .verso .k-fleche ol.items > li:not(#z) { margin-bottom: 8.5mm; }
+  .ponct { line-height: 1.9; } .pc { display: inline-block; width: 4.4mm; height: 5mm; margin: 0 .5mm 0 1.4mm; border: .9pt solid #4a4040; border-radius: 1px; vertical-align: -1mm; } .trou-o { display: flex; gap: 1.6mm; align-items: baseline; }
   .verso b.ev { background: #ffd28c; padding: 0 .8mm; border-radius: .8mm; } .verso ol.items b.ev { color: #1c1c1c; }
   /* Connaissances, modèle jaune (Augustin, 28/12/2026), le jaune vif pour les cadres et les fonds, un jaune foncé et lisible pour les mots */
   .conn { --m: #8a6100; --j: #f2c230; } .conn .cadre, .conn .exo { border-color: var(--j); } .conn .onglet { background: var(--j); color: #4a3500; } .conn h1 { text-shadow: 1.1pt 1.1pt 0 #fbe49a; } .conn .sous { background: #fdf0c4; color: #7a5500; }
   .conn .fg-def { --c: #8a6100; } .conn .in > .fg-def { border-left-color: var(--j); } .conn th { background: #fdf3d0; } .conn .no { background: var(--j); color: #4a3500; } .conn .grp span { border-color: #e6cf8a; background: #fffaea; } .conn .t-etq tr:first-child td { background: #fffaea; }
   /* corrigé des exercices (enseignant) */
   @page corrige { size: A4; margin: 12mm 0; }
-  .pg.cor-pg { height: auto; overflow: visible; padding: 12mm 13mm; page: corrige; font-size: 11pt; } .cor-pg h2 { margin: 0; font-size: 17pt; color: var(--m); } .cor { margin-top: 5mm; } .cor h2 { font-size: 14pt; break-after: avoid; } .cor h5 { margin: 1.8mm 0 .6mm; font-size: 11.4pt; } .cor h5 .no { min-width: 5.6mm; height: 5.6mm; font-size: 10pt; margin-right: 1.6mm; } .cor-exo { break-inside: avoid; } .cor ol.items { margin: 0; padding-left: 5.4mm; } .cor ol.items > li { margin-bottom: .6mm; font-size: 10.6pt; } .cor .x { color: #4a4040; }
+  .pg.cor-pg { height: auto; overflow: visible; padding: 12mm 13mm; page: corrige; font-size: 11pt; } .cor-pg h2 { margin: 0; font-size: 17pt; color: var(--m); } .cors { margin-top: 4mm; columns: 2; column-gap: 9mm; column-rule: .6pt solid #dcd3d2; } .cor + .cor { margin-top: 5mm; } .cor h2 { font-size: 14pt; break-after: avoid; } .cor h5 { margin: 1.8mm 0 .6mm; font-size: 11.4pt; } .cor h5 .no { min-width: 5.6mm; height: 5.6mm; font-size: 10pt; margin-right: 1.6mm; } .cor-exo { break-inside: avoid; } .cor ol.items { margin: 0; padding-left: 5.4mm; } .cor ol.items > li { margin-bottom: .6mm; font-size: 10.6pt; } .cor .x { color: #4a4040; }
   @media print { body { background: #fff; } .barre { display: none; } .pages { margin: 0; } .pg { margin: 0; box-shadow: none; } .pg.cor-pg { padding: 0 13mm; } }
   `;
   /* un exemple court (45 signes au plus) reste entier sur sa ligne ; dans un tableau, seulement si le tableau tient encore dans la page */
@@ -6255,7 +6314,54 @@ td:has(.fg-cadre){line-height:2.1}
       const d = [...k.querySelectorAll('tbody td:first-child')].filter(x => x.textContent.length <= 20); d.forEach(x => x.classList.add('un')); if (large()) d.forEach(x => x.classList.remove('un')); });
     /* « Je vérifie » : la réponse à droite des questions, ou dessous si une question est trop longue */
     c.querySelectorAll('.fg-v ol').forEach(o => { if ([...o.querySelectorAll('.fg-q')].some(q => q.offsetWidth > o.clientWidth * .56 || q.offsetHeight > 34)) o.classList.add('dessous'); });
+    c.querySelectorAll('.fg-v ol:has(>.long)').forEach(o => o.classList.add('dessous'));
   };
+  /* lignes à écrire des questions longues (Augustin, 30/12/2026) : la première commence à droite de l'exemple, une seconde ligne seulement si la réponse en a besoin */
+  const lignesV = c => {
+    if (!c.closest('.sans-rep')) return;
+    c.querySelectorAll('.fg-v ol.dessous').forEach(o => {
+      const k = parseFloat(c.querySelector('.in').style.transform.slice(6)) || 1, mm = v => v * k * 25.4 / 96, L = [...o.children], W = o.clientWidth - 34, q = L.map(l => l.querySelector('.fg-q')), larg = q.map(x => x.offsetWidth), besoin = L.map(l => l.querySelector('.fg-r').textContent.length * 2.35);
+      const une = q.map((x, i) => x.offsetHeight < 34 && mm(W - larg[i]) >= 32), M = Math.max(0, ...larg.filter((x, i) => une[i]));
+      const aligne = L.every((l, i) => !une[i] || mm(W - M) >= Math.min(besoin[i], 60) || mm(W - larg[i]) < besoin[i]) && mm(W - M) >= 45;
+      let doubles = 0;
+      L.forEach((l, i) => {
+        const suite = l.classList.contains('long') && doubles < 2 && mm(W - (aligne ? M : larg[i])) < besoin[i]; if (suite) doubles++;
+        l.classList.toggle('sous', !une[i]); l.classList.toggle('suite', suite || (une[i] && mm(W - larg[i]) < besoin[i] * .8 && !l.classList.contains('long')));
+        q[i].style.minWidth = une[i] && aligne ? M + 'px' : '';
+      });
+      o.classList.add('droite');
+    });
+  };
+  /* puces courtes, quatre au moins : deux colonnes quand chaque puce tient sur une demi-largeur (Augustin, 30/12/2026) */
+  const puces = c => c.querySelectorAll('.in>section>ul.fg-ex:not(.fg-cen,.fg-cas,.fg-2c)').forEach(u => {
+    const L = [...u.children]; if (L.length < 4 || u.querySelector('ul,ol,table,.fg-lien,.fg-gn,.fg-vers,.fg-ann,.fg-im')) return;
+    const R = document.createRange(), z = L.map(l => { R.selectNodeContents(l); return R.getBoundingClientRect(); }), e = u.getBoundingClientRect(), k = e.width / u.offsetWidth;
+    if (L.every((l, i) => l.offsetHeight < 38 && z[i].width < e.width * .5 - 30 * k)) u.classList.add('fg-2c');
+  });
+  /* schéma des compléments circonstanciels : agrandi si la largeur le permet, et une flèche vers chaque complément (Augustin, 30/12/2026) */
+  const grandir = c => c.querySelectorAll('.fg-dep').forEach(d => {
+    d.classList.add('papier'); d.style.zoom = 1; const l = d.parentElement.getBoundingClientRect().width, w = d.getBoundingClientRect().width; if (w) d.style.zoom = Math.max(1, Math.min(1.22, Math.floor(l * .975 / w * 100) / 100));
+  });
+  const flechesDep = c => c.querySelectorAll('.fg-dep').forEach(d => {
+    d.querySelectorAll('.fg-fdep').forEach(x => x.remove()); const P = d.getBoundingClientRect(); if (!P.width) return;
+    const n = v => Math.round(v * 10) / 10, B = x => { const b = x.querySelector('i.ct').getBoundingClientRect(), t = x.querySelector('small').getBoundingClientRect(); return { g: b.left - P.left, d: b.right - P.left, h: b.top - P.top, b: b.bottom - P.top, m: (t.left + t.right) / 2 - P.left, s: t.bottom - P.top }; };
+    const l = s => [...d.querySelectorAll(s)].map(B), G = l('.cc.g>.fg-g'), M = l(':scope>.fg-g'), D = l('.cc.d>.fg-g'), u = (M[0].b - M[0].h) / 26;
+    const bas = Math.max(...M.map(x => x.s), G[1].s), y = D[1] ? (D[1].h + D[1].b) / 2 : bas + 24 * u, q = 7 * u, t = 4.5 * u, haut = (x, y2) => `M${n(x - t)} ${n(y2 + t)}L${n(x)} ${n(y2)}L${n(x + t)} ${n(y2 + t)}`;
+    let T = '', H = ''; const monte = (x, y2, sens) => { T += `M${n(x + sens * q)} ${n(y)}Q${n(x)} ${n(y)} ${n(x)} ${n(y - q)}V${n(y2)}`; H += haut(x, y2); };
+    const x0 = Math.min(G[0].g + 11 * u, G[1].g - 9 * u), x1 = G[1].m, fin = D[1] ? D[1].g - 5 * u : D[0].m;
+    monte(x0, G[0].b + 4 * u, 1); monte(x1, G[1].s + 4 * u, 1);
+    M.slice(1).forEach((z, i) => { const x = (M[i].d + z.g) / 2; T += `M${n(x)} ${n(y - q)}V${n(M[0].b - 7 * u)}M${n(x - q)} ${n(y)}Q${n(x)} ${n(y)} ${n(x)} ${n(y - q)}Q${n(x)} ${n(y)} ${n(x + q)} ${n(y)}`; H += haut(x, M[0].b - 7 * u); });
+    if (D[1]) { const x = D[0].g + 9 * u; T += `M${n(x - q)} ${n(y)}Q${n(x)} ${n(y)} ${n(x)} ${n(y - q)}V${n(D[0].b + 4 * u)}`; H += haut(x, D[0].b + 4 * u) + `M${n(fin - t)} ${n(y - t)}L${n(fin)} ${n(y)}L${n(fin - t)} ${n(y + t)}`; T += `M${n(x0 + q)} ${n(y)}H${n(fin)}`; }
+    else { monte(fin, D[0].s + 4 * u, -1); T += `M${n(x0 + q)} ${n(y)}H${n(fin - q)}`; }
+    d.insertAdjacentHTML('beforeend', `<svg class="fg-fdep" viewBox="0 0 ${n(P.width)} ${n(P.height)}" preserveAspectRatio="none" aria-hidden="true" style="stroke-width:${n(1.7 * u)}"><path style="stroke-dasharray:${n(4.6 * u)} ${n(3.6 * u)}" d="${T}"/><path d="${H}"/></svg>`);
+  });
+  /* fiche à compléter : lignes allongées tant que le texte ne prend pas une ligne de plus (Augustin, 30/12/2026) */
+  const allonger = c => { const T = [...c.querySelectorAll('.trous .fg-t')].filter(t => !t.closest('.fg-dep,.fg-g,.fg-lien,.fg-ann,.fg-arb,.fg-sch,.fg-gn,.fg-vers,.etiq,.fg-pz,.fg-aux'));
+    const bloc = t => t.closest('td,th,li,p') || t.parentElement, V = new Map(); T.forEach(t => { const b = bloc(t); V.set(b, [...(V.get(b) || []), t]); });
+    V.forEach((l, b) => { const tab = b.closest('table'), Z = tab || b, h = Z.offsetHeight, w = tab ? tab.offsetWidth : 0, L = l.map(t => t.getBoundingClientRect().width / (b.getBoundingClientRect().width / b.offsetWidth || 1)); if (!Z.offsetWidth) return;
+      const max = tab ? tab.parentElement.clientWidth : 0, l1 = b.scrollWidth;
+      for (const f of [2.2, 1.9, 1.6, 1.4, 1.2, 0]) { l.forEach((t, i) => { t.style.minWidth = f ? Math.min(L[i] * f, Math.max(L[i], 210)) + 'px' : ''; }); if (!f || (Z.offsetHeight <= h && b.scrollWidth <= Math.max(l1, b.clientWidth) && (!tab || tab.offsetWidth <= Math.max(w, max)))) break; }
+    }); };
   window.LABO_FICHES_AIDE = { exercices };
   const feuille = (nom, corps) => `<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>${esc(nom)}</title><link rel="stylesheet" href="/polices/fiches-d1ccc36c80.css"><${ST}>${CSS}</${ST}>${corps}`;
   /* une page = un A4 : texte à 15 points au plus, réduit si la page dépasse */
@@ -6393,7 +6499,7 @@ td:has(.fg-cadre){line-height:2.1}
           const i = +pg.dataset.i, v = poserVerso(pg, fiches[i], nv, EX[i]).v;
           if (v) cors.push(v.cor); return;
         }
-        const brut = pg.innerHTML, max = +pg.dataset.max || 1.155, c = pg.querySelector('.zone'); ajuster(c, max); lier(c); const k = ajuster(c, max);
+        const brut = pg.innerHTML, max = +pg.dataset.max || 1.155, c = pg.querySelector('.zone'); ajuster(c, max); lier(c); let k = ajuster(c, max); if (c.querySelector('.fg-dep')) { const k0 = k; grandir(c); k = ajuster(c, max); if (k < k0 - .01) { c.querySelectorAll('.fg-dep').forEach(d => { d.style.zoom = 1; }); k = ajuster(c, max); } } puces(c); lignesV(c); k = ajuster(c, max); if (c.querySelector('.fg-v ol.droite')) { lignesV(c); k = ajuster(c, max); }
         /* texte sous 9,6 points (10 points pour la phrase complexe) : « À retenir » sur la première page, la suite sur la seconde (seulement les fiches de DEUX_PAGES, Augustin, 29/12/2026) */
         if (k < +pg.dataset.deux) {
           const p2 = pg.cloneNode(false); delete pg.dataset.deux; delete p2.dataset.deux; pg.innerHTML = brut; p2.innerHTML = brut;
@@ -6411,10 +6517,10 @@ td:has(.fg-cadre){line-height:2.1}
         c.querySelectorAll('table').forEach(t => { const W = t.parentNode.clientWidth - (parseFloat(getComputedStyle(t.parentNode).paddingRight) || 0), h = t.offsetHeight; if (t.offsetWidth < W * .82) { t.classList.add('aere'); if (t.offsetHeight > h || t.offsetWidth > W) t.classList.remove('aere'); } });
         /* fiche courte : parties espacées de 9 mm au plus */
         const y = pg.querySelector('.in'), z = [...y.children]; if (z.length > 1 && (y.clientHeight - z.reduce((t, e) => t + e.offsetHeight, 0)) / (z.length - 1) > 34) { y.style.justifyContent = 'flex-start'; y.style.gap = '9mm'; }
-        tracer(pg);
+        allonger(c); tracer(pg); flechesDep(c);
       };
       pages.querySelectorAll('.pg').forEach(poser);
-      if (P && re && cors.length) pages.insertAdjacentHTML('beforeend', `<article class="pg cor-pg"><h2>Corrigé des exercices</h2>${cors.join('')}</article>`);
+      if (P && re && cors.length) pages.insertAdjacentHTML('beforeend', `<article class="pg cor-pg"><h2>Corrigé des exercices</h2><div class="cors">${cors.join('')}</div></article>`);
     };
     D.querySelectorAll('input').forEach(c => c.addEventListener('change', rendre)); D.getElementById('imp').addEventListener('click', () => w.print());
     rendre(); if (D.fonts) D.fonts.ready.then(rendre); if (P) Promise.resolve(charger()).then(rendre); w.focus();
