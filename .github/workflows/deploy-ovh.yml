@@ -68,6 +68,7 @@ jobs:
             **/.git*/**
             .github/**
             README.md
+            outils/**
 
       - name: Vérifier la compression et le cache (flashcards)
         continue-on-error: true

@@ -37,7 +37,7 @@ const LABO_BADGES = (function () {
     ["lp-conso", "Consolidation", "Terminer 5 séries de consolidation de l’Approfondissement", "dumbbell", "carre", "orange"],
     ["lp-defi", "Défi relevé", "Réussir un défi de l’Approfondissement à 80 % ou plus", "zap", "etoile", "rouge"],
     /* atelier d’ouverture « Les gestes du grammairien » (Augustin, 15/12/2026 : « l’atelier donne un badge ») */
-    ["lp-gestes", "Grammairien", "Terminer l’atelier d’ouverture « Les gestes du grammairien » d’un parcours", "microscope", "hexagone", "jaune"],
+    ["lp-gestes", "Grammairien", "Terminer l’atelier d’ouverture « Les gestes du grammairien » d’un parcours", "microscope", "hexagone", "jaune"],
     ["lp-gammes", "Cinq gammes", "Faire valider 5 gammes d’écriture par le professeur", "pen-line", "bouclier", "rose"],
     /* atelier de fluence (Augustin, 17/12/2026 : « badge à ajouter ») : repère du niveau de la classe, lecture vérifiée (micro ou camarade) ; relectures d’un même texte */
     ["lp-fluence", "Lecteur fluide", "Atteindre en fluence le repère de son niveau (6ᵉ 120, 5ᵉ 130, 4ᵉ 140, 3ᵉ 150 mots correctement lus par minute), avec le micro ou à deux", "mic", "etoile", "ciel"],
@@ -63,13 +63,13 @@ const LABO_BADGES = (function () {
     ["lb-1", "Première ceinture", "Obtenir une première ceinture du Laboratoire", "award", "cercle", "bronze"],
     ["lb-5", "Cinq ceintures", "Obtenir 5 ceintures", "flame", "cercle", "argent"],
     ["lb-15", "Quinze ceintures", "Obtenir 15 ceintures", "gem", "cercle", "or"],
-    ["lb-ech", "Toutes les échelles", "Une ceinture dans chacune des 6 échelles", "rainbow", "octogone", "rose"],
+    ["lb-ech", "Toutes les échelles", "Une ceinture dans six échelles différentes", "rainbow", "octogone", "rose"],
     ["lb-parfait", "Sans faute", "Réussir une ceinture avec 10/10 ou 20/20", "target", "etoile", "rouge"],
     ["lb-avance", "En avance", "Réussir une ceinture d'un niveau au-dessus de sa classe", "rocket", "losange", "violet"],
     ["lb-noire", "Ceinture noire", "Réussir le bilan d'un niveau (ceinture noire)", "shield-check", "bouclier", "nuit"],
     ["lb-complet", "Niveau complet", "Les 7 ceintures d'un niveau dans une échelle", "mountain", "hexagone", "vert"],
     ["lb-expert", "Champion", "Obtenir une ceinture Expert", "trophy", "etoile", "or"],
-    ["lb-expert5", "Champion toutes catégories", "Les 5 ceintures Expert", "crown", "etoile", "nuit"]
+    ["lb-expert5", "Champion toutes catégories", "Cinq ceintures Expert, au choix", "crown", "etoile", "nuit"]
   ].map(([id, lib, desc, ic, forme, coul]) => ({ id, lib, desc, ic, forme, coul, cat: "Ceintures" }));
   const TOUS = LAB.concat(PAR, POE, LB);
 

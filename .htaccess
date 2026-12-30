@@ -1,4 +1,8 @@
 # proflesage.fr (hébergement OVH)
+
+# Un dossier sans page d’accueil ne montre pas la liste de ses fichiers (audit du 29/12/2026)
+Options -Indexes
+
 RewriteEngine On
 
 # Toujours en https, sans « www »
