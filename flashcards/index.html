@@ -9496,7 +9496,7 @@ const nvCols = lv => (lv ? 3 : 6) - (NV_PLUS ? 1 : 0);
 function nvDetail(g, lv, prof) {
   const L = NOTIONS_REF[g.ref]; if (!L) return '';
   const idx = n => LEVELS.indexOf(n);
-  const st = (x, n) => { const c = x[2][idx(n)]; return c === '-' ? '<span class="nv-none">—</span>' : `<span class="nv-st nv-st-${c}">${NV_ST[c]}</span>${prof && (NV_AVANCE[n] || {})[x[0]] != null ? `<span class="nv-av">élèves avancés${NV_AVANCE[n][x[0]] ? ' : ' + NV_AVANCE[n][x[0]] : ''}</span>` : ''}`; };
+  const st = (x, n) => { const c = x[2][idx(n)]; return c === '-' ? '<span class="nv-none">—</span>' : `<span class="nv-st nv-st-${c}">${NV_ST[c]}</span>${prof && (NV_AVANCE[n] || {})[x[0]] != null ? `<span class="nv-av">initiation, élèves avancés${NV_AVANCE[n][x[0]] ? ' : ' + NV_AVANCE[n][x[0]] : ''}</span>` : ''}`; };
   const list = L.filter(x => !lv || x[2][idx(lv)] !== '-');
   if (!list.length) return '';
   const head = `<tr><th>Notion</th>${(lv ? [lv] : LEVELS).map(n => `<th>${lvLabel(n)}</th>`).join('')}<th>FLE</th>${NV_PLUS ? '<th>Parcours</th><th>Fiches</th>' : ''}</tr>`;
@@ -9518,7 +9518,7 @@ function notionsHTML(eleve, defLv) {
   const body = NOTIONS.map(g => {
     const rows = g.rows.filter(r => !lv || r.l[lv]);
     if (!rows.length) return '';
-    return `<tr class="nv-dom"><th colspan="${nvCols(lv)}">${g.dom}</th></tr>` + rows.map(r => `<tr${NV_PLUS ? ' class="nv-haut"' : ''}><th class="nv-n" scope="row"${NV_PLUS && lv ? ' rowspan="2"' : ''}>${nvNB(r.n)}</th>${(lv ? [lv] : LEVELS).map(n => `<td data-lv="${lvLabel(n)}">${cell(r.l[n])}${prof && r.av && r.av[n] ? `<span class="nv-av">Pour les élèves avancés : ${nvNB(r.av[n])}</span>` : ''}</td>`).join('')}${NV_PLUS ? `</tr><tr class="nv-r"><td colspan="${lv ? 1 : nvCols(lv)}">${NV_PLUS.ligne(r, lv, lotChips(r))}</td>` : `<td class="nv-l">${lotChips(r)}</td>`}</tr>`).join('') + nvDetail(g, lv, prof);
+    return `<tr class="nv-dom"><th colspan="${nvCols(lv)}">${g.dom}</th></tr>` + rows.map(r => `<tr${NV_PLUS ? ' class="nv-haut"' : ''}><th class="nv-n" scope="row"${NV_PLUS && lv ? ' rowspan="2"' : ''}>${nvNB(r.n)}</th>${(lv ? [lv] : LEVELS).map(n => `<td data-lv="${lvLabel(n)}">${cell(r.l[n])}${prof && r.av && r.av[n] ? `<span class="nv-av">Initiation, pour les élèves avancés : ${nvNB(r.av[n])}</span>` : ''}</td>`).join('')}${NV_PLUS ? `</tr><tr class="nv-r"><td colspan="${lv ? 1 : nvCols(lv)}">${NV_PLUS.ligne(r, lv, lotChips(r))}</td>` : `<td class="nv-l">${lotChips(r)}</td>`}</tr>`).join('') + nvDetail(g, lv, prof);
   }).join('');
   return `<div class="res-page nv-page" data-eleve="${eleve ? 1 : 0}" data-def="${esc(defLv || '')}">
     <div class="deck-head"><div class="deck-title"><div class="res-kicker">Programmes</div><h1>Notions par niveau</h1><div class="muted">${eleve ? 'Ce que tu apprends en étude de la langue, de la 6ᵉ à la 3ᵉ, et ' + (NV_PLUS ? 'où le travailler : parcours, approfondissement, ateliers, fiches et flashcards.' : 'les lots pour t’entrainer.') : 'Les notions de langue à voir de la 6ᵉ à la 3ᵉ, d’après les textes officiels, et les lots de l’appli qui les travaillent.'}</div></div></div>
