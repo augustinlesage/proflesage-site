@@ -5,6 +5,9 @@ Options -Indexes
 
 RewriteEngine On
 
+# Anciens scripts de construction restés sur le serveur : jamais montrés (audit du 30/12/2026)
+RewriteRule ^outils(/|$) - [F,L]
+
 # Toujours en https, sans « www »
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
