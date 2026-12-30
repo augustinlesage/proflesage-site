@@ -2273,7 +2273,7 @@ window.LABO_METHODE = {"verbe-repere":"Encadre chaque mot par ne… pas, ou chan
    Un champ pas encore chargé, lu par erreur, lève une exception « paquet » : route() charge le paquet puis redessine la vue.
    ==================================================================== */
 window.PAQUETS = (function () {
-  const URLS = {"ceintures": "/labo/a/d-ceintures-25a79071b1ff.json", "fiches": "/labo/a/d-fiches-904f2e059577.json", "n0": "/labo/a/d-n0-ee9a002c3fbf.json", "n3": "/labo/a/d-n3-c12c2a18c3fe.json", "n4": "/labo/a/d-n4-9b8b3e9d2fc6.json", "n5": "/labo/a/d-n5-2aa807e661d4.json", "n6": "/labo/a/d-n6-cedcebe56a79.json", "nfle": "/labo/a/d-nfle-1cdf34856d97.json", "x-n0": "/labo/a/d-x-n0-05154ab2fd53.json", "x-n3": "/labo/a/d-x-n3-9ed1c4924510.json", "x-n4": "/labo/a/d-x-n4-bc33e0230e81.json", "x-n5": "/labo/a/d-x-n5-aac799896e3d.json", "x-n6": "/labo/a/d-x-n6-fda068560b49.json", "x-nfle": "/labo/a/d-x-nfle-cd7b63382cfc.json"};
+  const URLS = {"ceintures": "/labo/a/d-ceintures-25a79071b1ff.json", "fiches": "/labo/a/d-fiches-7b400cbe32f2.json", "n0": "/labo/a/d-n0-ee9a002c3fbf.json", "n3": "/labo/a/d-n3-c12c2a18c3fe.json", "n4": "/labo/a/d-n4-9b8b3e9d2fc6.json", "n5": "/labo/a/d-n5-2aa807e661d4.json", "n6": "/labo/a/d-n6-cedcebe56a79.json", "nfle": "/labo/a/d-nfle-1cdf34856d97.json", "x-n0": "/labo/a/d-x-n0-05154ab2fd53.json", "x-n3": "/labo/a/d-x-n3-9ed1c4924510.json", "x-n4": "/labo/a/d-x-n4-bc33e0230e81.json", "x-n5": "/labo/a/d-x-n5-aac799896e3d.json", "x-n6": "/labo/a/d-x-n6-fda068560b49.json", "x-nfle": "/labo/a/d-x-nfle-cd7b63382cfc.json"};
   const NP = window.NPARC, AP = window.APPRO, la = {}, enCours = {};
   const LOURD_S = ['rappel', 'rappelVers', 'bases', 'observer', 'manip', 'retenir', 'exos'];
   const manque = k => { const e = new Error('paquet ' + k + ' pas encore chargé'); e.paquet = k; throw e; };
@@ -6123,7 +6123,7 @@ const LABO = (function () {
 .fg-pn b{font-weight:600}
 .fg-pn sup{line-height:0}
 .fg-pn>:nth-child(-n+3),.fg-pn>:nth-child(3n+1){color:#636977;font-size:.86em;font-weight:600}
-/* exemples à droite du tableau, en face de leur personne (Augustin, 30/12/2026) */
+/* exemples à gauche du tableau, en face de leur personne (Augustin, 30/12/2026) */
 .fg-pnx{display:grid;grid-template-columns:auto auto;grid-template-rows:repeat(4,auto);justify-content:center;column-gap:5mm;margin-top:1.2mm}.fg-pnx>.fg-pn,.fg-pnx>.fg-pne{grid-row:1/5;grid-template-rows:subgrid;margin:0}.fg-pnx .fg-pn>:nth-child(n+4){padding-block:.42em}.fg-pne{display:grid;justify-items:start}.fg-pne>.fg-mot{align-self:center;padding-top:.32em}.fg-pne>:nth-child(1){grid-row:2}.fg-pne>:nth-child(2){grid-row:3}.fg-pne>:nth-child(3){grid-row:4}
 .fg-cs.trois .fg-pn>span{padding:.2em .32em;font-size:.94em}
 .fg-mod.nom{grid-template-columns:auto auto;width:fit-content;column-gap:1.6em;margin-left:1.2em}

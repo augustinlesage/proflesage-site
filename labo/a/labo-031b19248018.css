@@ -2394,7 +2394,7 @@ html.dys .r-ex:has(.r-c){line-height:2.3}
 @media (max-width:640px){.fg .fg-c.large .fg-c2{grid-template-columns:minmax(0,1fr)}.fg .fg-c .fg-tw :is(th,td){padding:6px}.fg .fg-c .fg-tw table{font-size:.86rem}.fg .fg-c .fg-tw td:last-child{white-space:normal}.fg .fg-cs>.fg-c{min-width:0;padding-inline:10px}}
 .fg .fg-c2>div{display:flex;flex-direction:column;justify-content:space-between}.fg .fg-c2>div>p>span:last-child{display:block}
 @media (max-width:360px){.fg .fg-c .fg-tw :is(th,td){padding:6px 3px}.fg .fg-c .fg-tw th{font-size:.7rem}.fg .fg-c .fg-tw table{font-size:.77rem}.fg .fg-c.a-tab [data-fg-im]{position:static;width:fit-content;margin:0}}
-/* exemples à droite du tableau, en face de leur personne (Augustin, 30/12/2026) */
+/* exemples à gauche du tableau, en face de leur personne (Augustin, 30/12/2026) */
 .fg .fg-pnx{display:grid;grid-template-columns:auto auto;grid-template-rows:repeat(4,auto);justify-content:center;column-gap:22px;margin-top:6px}
 .fg .fg-pnx>:is(.fg-pn,.fg-pne){grid-row:1/5;grid-template-rows:subgrid;margin:0}
 .fg .fg-pne{display:grid;justify-items:start}.fg .fg-pne>.fg-mot{align-self:center}
@@ -2402,7 +2402,7 @@ html.dys .r-ex:has(.r-c){line-height:2.3}
 .fg .fg-c:has(.fg-pnx){container-type:inline-size}
 .fg .fg-pnx .fg-pn>:nth-child(n+4):not(:nth-child(n+7):nth-child(-n+9)){background:var(--sheet)}.fg .fg-pnx .fg-pn>:nth-child(3n+1){padding-top:.5em}.fg .fg-pne>.fg-mot{padding-top:.35em}
 @container (max-width:400px){.fg .fg-pnx{column-gap:9px;font-size:.86em}.fg .fg-pnx .fg-pn>span{padding-inline:.42em}}
-@container (max-width:312px){.fg .fg-pnx{display:block;font-size:.94em}.fg .fg-pnx>.fg-pn{margin-inline:auto}.fg .fg-pnx>.fg-pne{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:8px}}
+@container (max-width:312px){.fg .fg-pnx{display:block;font-size:.94em}.fg .fg-pnx>.fg-pn{margin-inline:auto}.fg .fg-pnx>.fg-pne{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-bottom:8px}}
 @container (max-width:240px){.fg .fg-pnx{font-size:.8em}.fg .fg-pnx .fg-pn>span{padding-inline:.26em}}
 
 /* styles des pages de l'appli des flashcards (app.html) */
