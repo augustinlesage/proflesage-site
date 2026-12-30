@@ -203,7 +203,7 @@ ${nb > 1 ? `<g transform="translate(38 40)"><circle r="14" fill="${(BG_COUL[b.co
     const m = A.sort()[2].split('-'); return new Date(+m[0], +m[1] - 1, +m[2], 12);
   }
   /* étapes ajoutées le 24/12/2026 : un badge gagné sur l’ancien parcours (sans elles) avant FIN_ANCIEN reste acquis. Mêmes valeurs dans php/index.php et php/api.php. */
-  const AJOUTEES = ['3-P6', '3-P7', '3-P8', '3-V4', '4-P6', '4-P7', '4-V4', '5-L4', '5-P5', '5-P6', '5-V4', '6-G5', '6-G6', '6-H3', '6-L4', '6-P6', '6-P7', '6-V4', '6-V5'], FIN_ANCIEN = new Date(2027, 1, 1);
+  const AJOUTEES = ['3-P6', '3-P7', '3-P8', '3-V4', '4-P6', '4-P7', '4-V4', '5-L4', '5-P5', '5-P6', '5-V4', '6-G5', '6-G6', '6-H3', '6-L4', '6-P6', '6-P7', '6-V4', '6-V5', '5-G5', '5-L5', '5-P7', '5-P8', '4-P8'], FIN_ANCIEN = new Date(2027, 1, 1);
   /* badges des parcours et nouveau « Positionné » (diagnostic d’entrée), à partir de S.parcours. Même calcul dans api.php (badgesParcours).
      Dates des parcours : dd/MM/yyyy. Une étape compte quand elle est terminée (done) ; l’examen et le diagnostic se lisent dans diagH
      (historique, avec ok/n) et dans diag/sortie (dernier passage, réponses comparées au référentiel). */

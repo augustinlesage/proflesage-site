@@ -2156,6 +2156,13 @@ html.dys :is(.ree-t,.ree-rendu,.ree-copie textarea){font-family:inherit}
   .fiches-site #labo .brand{margin-top:14px}
   .fiches-site:not(.dys) #labo #vue .levels button{white-space:nowrap;padding-inline:11px;font-size:.88rem}
 }
+/* Très petit écran (320 points) : les quatre niveaux tiennent sur la ligne, la page ne glisse plus (audit du 30/12/2026) */
+@media (max-width:360px){
+  #labo #vue .fg-barre .levels{max-width:100%;gap:0}
+  .fiches-site:not(.dys) #labo #vue .fg-barre .levels button,#labo #vue .fg-barre .levels button{padding-inline:7px}
+}
+/* « On écrit aussi … depuis 1990 » : petite ligne sous une réponse juste */
+.g90{display:block;margin-top:4px;font-size:.88em;color:var(--muted)}
 /* Mode Dys sur téléphone : le choix de la version tient dans la largeur */
 @media (max-width:480px){.dys .fg-barre .levels{max-width:100%;flex-wrap:wrap;border-radius:22px}.dys .fg-barre .levels button{padding-inline:.7em}}
 .fg-ph .etiq{padding:0 .3em}
@@ -2369,7 +2376,7 @@ html.dys .r-ex:has(.r-c){line-height:2.3}
 .fg .fg-tw table.cj thead th:first-child{border-top-left-radius:9px}.fg .fg-tw table.cj thead th:last-child{border-top-right-radius:9px}.fg .fg-tw table.cj tr:last-child td:first-child{border-bottom-left-radius:9px}.fg .fg-tw table.cj tr:last-child td:last-child{border-bottom-right-radius:9px}}
 
 /* très petits téléphones (320 points) : étiquettes et choix à la ligne (audit du 29/12/2026) */
-@media (max-width:360px){.g-choix{white-space:normal}.tag{white-space:normal;flex:0 1 auto}.g-phr>*{min-width:0;max-width:100%}}
+@media (max-width:360px){.q>span>i{overflow-wrap:anywhere}.g-choix{white-space:normal}.tag{white-space:normal;flex:0 1 auto}.g-phr>*{min-width:0;max-width:100%}}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
@@ -2413,6 +2420,7 @@ html.dys .r-ex:has(.r-c){line-height:2.3}
 .nv-table thead th{background:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0}
 .nv-table.nv-all td{width:17%}.nv-table .nv-n{font-weight:600;width:14%}.nv-table.nv-one .nv-n{width:22%}
 .nv-table .nv-dom th{background:var(--soft);color:color-mix(in srgb,var(--brand) 82%,var(--ink));font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;padding-top:10px}
+.nv-av{display:block;width:fit-content;margin-top:5px;padding:2px 7px;border:1px dashed currentColor;border-radius:6px;font-size:11.5px;font-weight:600;line-height:1.35;color:var(--muted);text-align:left}
 .nv-new{display:inline-block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:0 6px;border-radius:99px;background:var(--acc);color:var(--acc-ink);vertical-align:1px}
 .nv-none{color:var(--muted)}
 .nv-table .nv-haut>*{border-bottom:0;padding-bottom:4px}.nv-table.nv-one .nv-haut>.nv-n{border-bottom:1px solid var(--line)}.nv-r>td{padding-top:4px!important;padding-bottom:12px!important}

@@ -26,7 +26,7 @@
 {"id":"ou-est-l-erreur","nom":"Où est l’erreur ? — 4ᵉ-3ᵉ","rub":"orthographe","niv":["4","3"],"n":31,"titre":"Où est l’erreur ? — 4ᵉ-3ᵉ","couv":"couv/ou-est-l-erreur-715ae7a6.jpg"},
 {"id":"ou-est-l-erreur-expert","nom":"Où est l’erreur ? — Expert","rub":"orthographe","niv":["4","3"],"n":31,"titre":"Où est l’erreur ? — Expert","couv":"couv/ou-est-l-erreur-expert-9b67df56.jpg"},
 {"id":"accords-difficiles","nom":"Accords difficiles","rub":"orthographe","niv":["5","4","3"],"n":31,"couv":"couv/accords-difficiles-b3a86e12.jpg"},
-{"id":"ecriture-des-nombres","nom":"L’écriture des nombres","rub":"orthographe","niv":["6","5","4"],"n":31,"couv":"couv/ecriture-des-nombres-739cfd58.jpg"},
+{"id":"ecriture-des-nombres","nom":"L’écriture des nombres","rub":"orthographe","niv":["6","5","4"],"n":31,"couv":"couv/ecriture-des-nombres-b0929260.jpg"},
 {"id":"adjectifs-couleur","nom":"Les adjectifs de couleur","rub":"orthographe","niv":["5","4","3"],"n":31,"couv":"couv/adjectifs-couleur-e8f986f5.jpg"},
 {"id":"consonnes-doubles","nom":"Consonne simple ou double ?","rub":"orthographe","niv":["6","5","4"],"n":31,"titre":"Consonne simple ou double ?","couv":"couv/consonnes-doubles-daf130d0.jpg"},
 {"id":"mots-invariables","nom":"Les mots invariables","rub":"orthographe","niv":["6","5"],"n":31,"couv":"couv/mots-invariables-e7fa823a.jpg"},
@@ -97,4 +97,4 @@
 {"id":"chiffres-romains","nom":"Lire les chiffres romains","rub":"divers","niv":["6","5"],"n":31,"couv":"couv/chiffres-romains-3fd9b75e.jpg"}],"liens":[{"id":"lire-au-college","nom":"Lire au collège","sous":"Un guide pour choisir un livre","url":"https://proflesage.fr/lire/","rub":"divers","couv":"couv/lien-lire-au-college-b66141bc.jpg"},
 {"id":"cemantix","nom":"Cémantix","sous":"Trouver le mot secret par le sens","url":"https://cemantix.certitudes.org","rub":"jeux","couv":"couv/lien-cemantix-b93c65cc.jpg"},
 {"id":"wordle","nom":"Wordle","sous":"Trouver un mot de cinq lettres","url":"https://wordle.louan.me","rub":"jeux","couv":"couv/lien-wordle-d33c7af6.jpg"},
-{"id":"sutom","nom":"Sutom","sous":"Le mot du jour, lettre par lettre","url":"https://sutom.nocle.fr","rub":"jeux","couv":"couv/lien-sutom-91e23c20.jpg"}],"maj":"29/12/2026"}
+{"id":"sutom","nom":"Sutom","sous":"Le mot du jour, lettre par lettre","url":"https://sutom.nocle.fr","rub":"jeux","couv":"couv/lien-sutom-91e23c20.jpg"}],"maj":"30/12/2026"}

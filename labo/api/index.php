@@ -200,6 +200,18 @@ function filtrerCeintures(array &$rec, array $avant, array $neuf): array {
   $neuf['labo']['ceintures'] = $Cn ?: new stdClass();
   return $neuf;
 }
+/* liste des classes : copie de la liste précédente à chaque enregistrement (30 dernières, dossier classes-avant), audit du 30/12/2026 */
+function ecrireClasses(array $v): void {
+  $f = chemin('classes.json');
+  if (is_file($f) && filesize($f) > 2) {
+    $d = chemin('classes-avant'); if (!is_dir($d)) mkdir($d, 0700, true);
+    if (@copy($f, $d . '/' . gmdate('Y-m-d-His') . '-' . bin2hex(random_bytes(2)) . '.json')) {
+      $L = glob($d . '/*.json') ?: []; sort($L); foreach (array_slice($L, 0, max(0, count($L) - 30)) as $x) @unlink($x);
+    }
+  }
+  ecrireJ('classes.json', $v);
+}
+function nbEleves(array $list): int { $n = 0; foreach ($list as $c) $n += count($c['eleves'] ?? []); return $n; }
 function classes(): array { $c = lireJ('classes.json', null); return is_array($c) && isset($c['list']) ? $c : ['list' => []]; }
 function classeParCode($code): ?array { foreach (classes()['list'] as $c) if (!empty($c['code']) && norm($c['code']) === norm($code)) return $c; return null; }
 function classeParId($id): ?array { foreach (classes()['list'] as $c) if ($c['id'] === $id) return $c; return null; }
@@ -991,7 +1003,8 @@ function prof(string $action, array $body): void {
     if ($ok) foreach ($list as $c) { if (!okId($c['id'] ?? null) || !is_string($c['nom'] ?? null) || !is_array($c['eleves'] ?? null)) { $ok = false; break; }
       foreach ($c['eleves'] as $e) if (!okId($e['id'] ?? null) || !is_string($e['prenom'] ?? null)) { $ok = false; break 2; } }
     if (!$ok) erreur('Liste de classes invalide.');
-    ecrireJ('classes.json', ['list' => array_map(fn($c) => ['id' => $c['id'], 'nom' => mb_substr($c['nom'], 0, 40), 'code' => mb_substr((string) ($c['code'] ?? ''), 0, 40),
+    if (!$list || (!nbEleves($list) && nbEleves(classes()['list']))) erreur('La liste de classes est vide : rien n’a été enregistré. Recharge la page.');
+    ecrireClasses(['list' => array_map(fn($c) => ['id' => $c['id'], 'nom' => mb_substr($c['nom'], 0, 40), 'code' => mb_substr((string) ($c['code'] ?? ''), 0, 40),
       'eleves' => array_map(fn($e) => ['id' => $e['id'], 'prenom' => mb_substr($e['prenom'], 0, 60)] + (($e['src'] ?? '') === 'cahier' ? ['src' => 'cahier'] : []), $c['eleves'])], $list)]);
     repondre(['ok' => true]);
   }
@@ -1225,7 +1238,7 @@ function importer(array $D): void {
       foreach ($c['eleves'] ?? [] as $e) if (okId($e['id'] ?? null) && !in_array($e['id'], $ids, true)) $par[$c['id']]['eleves'][] = ['id' => $e['id'], 'prenom' => (string) $e['prenom']];
       if (empty($par[$c['id']]['code']) && !empty($c['code'])) $par[$c['id']]['code'] = $c['code'];
     }
-    ecrireJ('classes.json', ['list' => array_values($par)]);
+    ecrireClasses(['list' => array_values($par)]);
   }
   if (is_array($D['plans'] ?? null) && $D['plans'] && !plans()) ecrireJ('plans.json', $D['plans']); /* lot D2 : plans de travail */
   /* « Mes erreurs » (06/12/2026) : fiches d'aide à la relecture, seulement pour les élèves qui n'en ont pas encore ici */
@@ -1281,7 +1294,7 @@ function ceintureInfo(string $id): array {
    parcours-ref.json (écrit par build_ovh.py) donne les étapes et les réponses attendues des diagnostics de chaque parcours. */
 function refParcours(): array { static $R = null; if ($R === null) { $R = json_decode((string) @file_get_contents(__DIR__ . '/parcours-ref.json'), true); if (!is_array($R)) $R = []; } return $R; }
 /* étapes ajoutées le 24/12/2026 : un badge gagné sur l’ancien parcours (sans elles) avant le 01/02/2027 reste acquis. Mêmes valeurs dans badges.js (AJOUTEES, FIN_ANCIEN). */
-const ETAPES_AJOUTEES = ['3-P6', '3-P7', '3-P8', '3-V4', '4-P6', '4-P7', '4-V4', '5-L4', '5-P5', '5-P6', '5-V4', '6-G5', '6-G6', '6-H3', '6-L4', '6-P6', '6-P7', '6-V4', '6-V5'];
+const ETAPES_AJOUTEES = ['3-P6', '3-P7', '3-P8', '3-V4', '4-P6', '4-P7', '4-V4', '5-L4', '5-P5', '5-P6', '5-V4', '6-G5', '6-G6', '6-H3', '6-L4', '6-P6', '6-P7', '6-V4', '6-V5', '5-G5', '5-L5', '5-P7', '5-P8', '4-P8']; /* les cinq dernières : 30/12/2026 */
 function badgesParcours(array $P): array {
   $B = []; $pose = function (string $id, $d) use (&$B) { if ($d && (!isset($B[$id]) || $d < $B[$id])) $B[$id] = $d; };
   $REF = refParcours(); $prog = objA($P['prog'] ?? []);
@@ -1501,7 +1514,7 @@ function composerClasses(array $CC, array &$codes): array {
     foreach ($cl['eleves'] as $e) if (!isset($vus[$e['id']])) $absents[] = ['cl' => $cl['id'], 'el' => $e['id'], 'prenom' => $e['prenom'], 'classe' => $cl['nom']];
     unset($cl);
   }
-  if ($ajouts || $nouvClasses) ecrireJ('classes.json', $C);
+  if ($ajouts || $nouvClasses) ecrireClasses($C);
   $R = lireJ('cahier-classes.json', []); $R = is_array($R) ? $R : [];
   $hist = array_slice(array_merge($R['ajouts'] ?? [], array_map(fn($a) => $a + ['le' => maintenant()], $ajouts)), -200);
   ecrireJ('cahier-classes.json', ['date' => maintenant(), 'classes' => array_values(array_map(fn($k) => (string) ($k['nom'] ?? ''), $CC)), 'ajouts' => $hist, 'absents' => $absents]);
