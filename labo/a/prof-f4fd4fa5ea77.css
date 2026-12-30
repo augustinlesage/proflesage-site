@@ -2153,6 +2153,13 @@ html.dys :is(.ree-t,.ree-rendu,.ree-copie textarea){font-family:inherit}
   .fiches-site #labo .brand{margin-top:14px}
   .fiches-site:not(.dys) #labo #vue .levels button{white-space:nowrap;padding-inline:11px;font-size:.88rem}
 }
+/* Très petit écran (320 points) : les quatre niveaux tiennent sur la ligne, la page ne glisse plus (audit du 30/12/2026) */
+@media (max-width:360px){
+  #labo #vue .fg-barre .levels{max-width:100%;gap:0}
+  .fiches-site:not(.dys) #labo #vue .fg-barre .levels button,#labo #vue .fg-barre .levels button{padding-inline:7px}
+}
+/* « On écrit aussi … depuis 1990 » : petite ligne sous une réponse juste */
+.g90{display:block;margin-top:4px;font-size:.88em;color:var(--muted)}
 /* Mode Dys sur téléphone : le choix de la version tient dans la largeur */
 @media (max-width:480px){.dys .fg-barre .levels{max-width:100%;flex-wrap:wrap;border-radius:22px}.dys .fg-barre .levels button{padding-inline:.7em}}
 .fg-ph .etiq{padding:0 .3em}
@@ -2366,7 +2373,7 @@ html.dys .r-ex:has(.r-c){line-height:2.3}
 .fg .fg-tw table.cj thead th:first-child{border-top-left-radius:9px}.fg .fg-tw table.cj thead th:last-child{border-top-right-radius:9px}.fg .fg-tw table.cj tr:last-child td:first-child{border-bottom-left-radius:9px}.fg .fg-tw table.cj tr:last-child td:last-child{border-bottom-right-radius:9px}}
 
 /* très petits téléphones (320 points) : étiquettes et choix à la ligne (audit du 29/12/2026) */
-@media (max-width:360px){.g-choix{white-space:normal}.tag{white-space:normal;flex:0 1 auto}.g-phr>*{min-width:0;max-width:100%}}
+@media (max-width:360px){.q>span>i{overflow-wrap:anywhere}.g-choix{white-space:normal}.tag{white-space:normal;flex:0 1 auto}.g-phr>*{min-width:0;max-width:100%}}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
