@@ -1402,6 +1402,7 @@ window.LABO_BILANS_REF={"p":{"n6":{"t":"Parcours 6ᵉ","s":[{"id":"6-P1","t":"Ve
       R.p[pid] = { t: p.titre, s: S.map(({ s, d }) => ({ id: s.id, t: s.titre, d, n: s.notions || [], c: !!(A[s.id] && A[s.id].c), x: !!(A[s.id] && A[s.id].d) })),
         o, dg: (p.diagnostic || []).map(q => [q.n, q.r]), so: (p.sortie || []).map(q => [q.n, q.r]) };
       S.forEach(({ s }, i) => {
+        if (s.ty) { s.ty.forEach(t => poser(t, pid, i)); return; } /* page du Labo : types d’erreurs relevés à la construction (decouper.js) */
         (s.manip || []).concat(s.exos || [], s.defi || []).forEach(e => typesExo(e).forEach(t => poser(t, pid, i)));
         if (s.reflexe) poser(s.reflexe.err, pid, i);
         ['c', 'c2', 'c3', 'd', 'd2', 'd3'].forEach(c => ((A[s.id] || {})[c] || []).forEach(e => typesExo(e).forEach(t => poser(t, pid, i))));
