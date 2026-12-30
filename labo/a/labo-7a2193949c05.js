@@ -6018,7 +6018,7 @@ const LABO = (function () {
       cor: `<section class="cor"><h2>${titre(f)}</h2>${R.map(r => r[1]).join('')}</section>` };
   }
   const DEUX_PAGES = ['phrase-complexe', 'homophones-cles'];
-  const page = (f, n, seule) => `<article${DEUX_PAGES.includes(f.id) ? ' data-deux="1"' : ''} class="pg${conn(f) ? ' conn' : ''}${seule && enRoue && aRoue(f) ? ' en-roue' : ''}"><div class="cadre"><div class="onglet"><span>${ONGLET(f)}</span></div><h1>${titre(f)}</h1><div class="zone"><div class="in">${corps(f, n)}</div></div></div></article>`;
+  const page = (f, n, seule) => `<article${DEUX_PAGES.includes(f.id) ? ` data-deux="${f.id === 'phrase-complexe' ? .77 : .74}"` : ''} class="pg${conn(f) ? ' conn' : ''}${seule && enRoue && aRoue(f) ? ' en-roue' : ''}"><div class="cadre"><div class="onglet"><span>${ONGLET(f)}</span></div><h1>${titre(f)}</h1><div class="zone"><div class="in">${corps(f, n)}</div></div></div></article>`;
   const CSS = `
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; }
@@ -6216,7 +6216,11 @@ td:has(.fg-cadre){line-height:2.1}
   /* « Je vérifie » (question, puis ligne à écrire ou réponse) */
   .fg-v ol { list-style: none; padding: 0; counter-reset: q; display: grid; grid-template-columns: auto fit-content(58%) 1fr; gap: 1.2mm 3mm; } .fg-v li { counter-increment: q; display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; } .fg-v li::before { content: counter(q) "."; }
   .fg-v .dessous > li > *, .fg-v li.long > * { grid-column: 2 / -1; }
-  .fg-to { width: .95em; height: .57em; vertical-align: middle; position: relative; top: -.07em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .fg-r > .fg-to { margin-right: 1.6mm; } .fg-r em.fx { font-weight: 700; } .sans-rep .fg-r { border-bottom: .9pt solid #4a4040; height: 1.5em; } .sans-rep .fg-r > * { display: none; } .sans-rep .fg-r { font-size: 0; height: 6.6mm; } .sans-rep .dessous .fg-r { height: 7.4mm; } .sans-rep li.long .fg-r { height: 14.8mm; background: linear-gradient(#4a4040, #4a4040) 0 7.2mm / 100% .9pt no-repeat; }
+  .fg-to { width: .95em; height: .57em; vertical-align: middle; position: relative; top: -.07em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } .fg-r > .fg-to { margin-right: 1.6mm; } .fg-r em.fx { font-weight: 700; } .sans-rep .fg-r > * { display: none; }
+  /* lignes à écrire, posées juste sous la base du texte, un interligne de 7,2 mm sur le papier quelle que soit la réduction (--k) de la page (Augustin, 30/12/2026) */
+  .sans-rep .fg-v ol { row-gap: 0; } .sans-rep .fg-r { font-size: 0; line-height: 0; } .sans-rep .fg-r::before { content: ""; display: inline-block; box-sizing: border-box; width: 100%; font-size: 13pt; height: calc(7.2mm / var(--k, 1) - .22em); vertical-align: -.2em; border-bottom: .9pt solid #4a4040; }
+  .sans-rep .dessous .fg-r::before { height: calc(5.4mm / var(--k, 1)); } .sans-rep .dessous > li { padding-bottom: .5mm; }
+  .sans-rep li.long .fg-r::before { height: 14.2mm; background: linear-gradient(#4a4040, #4a4040) 0 6.7mm / 100% .9pt no-repeat; }
   .fg-t, .fg-t :is(.ct, .fx, b) { color: #1c1c1c; font-weight: 700; } :is(.fx, b) .fg-t.lt { color: var(--m); } .fg-no .fg-t { color: var(--m); } .fg-t.sb { color: inherit; font-weight: inherit; } .etiq .fg-t { color: inherit; } .trous .fg-t { display: inline-block; min-width: 3.6em; border-bottom: .9pt solid #333; line-height: 1.2; text-align: center; } .trous .fg-t > span { visibility: hidden; letter-spacing: .1em; } .trous .etiq .fg-t { min-width: 2.6em; } .fg-mot { white-space: nowrap; } .trous .fg-lien .ent:has(.fg-t) { padding: 0 .55em .22em; } .trous .fg-t.court { min-width: 2em; } .fg-ren { color: inherit; text-decoration: none; } .trous .fg-g small { min-width: 100%; text-align: center; } .trous .fg-g small .fg-t { min-width: 20mm; }
   p, li, td, th, div { text-wrap: pretty; } h3, h4 { text-wrap: balance; } .un, .nw { white-space: nowrap; }
   /* verso « Je m’entraine » */
@@ -6256,8 +6260,8 @@ td:has(.fg-cadre){line-height:2.1}
   const feuille = (nom, corps) => `<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>${esc(nom)}</title><link rel="stylesheet" href="/polices/fiches-d1ccc36c80.css"><${ST}>${CSS}</${ST}>${corps}`;
   /* une page = un A4 : texte à 15 points au plus, réduit si la page dépasse */
   const ajuster = (c, kmax) => {
-    const x = c.querySelector('.in'), H = c.clientHeight, W = c.clientWidth; let k = kmax;
-    for (; k >= .55; k -= .015) { x.style.transform = `scale(${k})`; x.style.width = W / k + 'px'; x.style.minHeight = (H - 2) / k + 'px'; if (x.scrollHeight * k <= H - 1) break; }
+    const x = c.querySelector('.in'), v = x.querySelectorAll('.fg-v ol'), H = c.clientHeight, W = c.clientWidth; let k = kmax;
+    for (; k >= .55; k -= .015) { x.style.transform = `scale(${k})`; v.forEach(o => o.style.setProperty('--k', k)); x.style.width = W / k + 'px'; x.style.minHeight = (H - 2) / k + 'px'; if (x.scrollHeight * k <= H - 1) break; }
     return k;
   };
   /* verso : autant d'exercices que la page peut en contenir sans que le texte descende sous 11 points ; vu = nombre d'exercices et de questions retenus */
@@ -6390,8 +6394,8 @@ td:has(.fg-cadre){line-height:2.1}
           if (v) cors.push(v.cor); return;
         }
         const brut = pg.innerHTML, max = +pg.dataset.max || 1.155, c = pg.querySelector('.zone'); ajuster(c, max); lier(c); const k = ajuster(c, max);
-        /* texte sous 9,6 points : « À retenir » sur la première page, la suite sur la seconde (seulement les fiches de DEUX_PAGES, Augustin, 29/12/2026) */
-        if (k < .74 && pg.dataset.deux) {
+        /* texte sous 9,6 points (10 points pour la phrase complexe) : « À retenir » sur la première page, la suite sur la seconde (seulement les fiches de DEUX_PAGES, Augustin, 29/12/2026) */
+        if (k < +pg.dataset.deux) {
           const p2 = pg.cloneNode(false); delete pg.dataset.deux; delete p2.dataset.deux; pg.innerHTML = brut; p2.innerHTML = brut;
           const garder = (p, f) => { const y = p.querySelector('.in'); y.replaceChildren(...[...y.children].filter(f)); };
           garder(pg, x => x.matches('.fg-def')); garder(p2, x => !x.matches('.fg-def'));
