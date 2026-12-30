@@ -6127,7 +6127,7 @@ const LABO = (function () {
 .fg-mod.nom{grid-template-columns:auto auto;width:fit-content;column-gap:1.6em;margin-left:1.2em}
 /* cartes en tableaux (Augustin, 30/12/2026) */
 .fg-c.a-tab .fg-ct,.fg-c2 .fg-tw{margin-bottom:.4mm}.fg-c .fg-tw table{width:100%;margin:.6mm 0 .4mm}.fg-c .fg-tw :is(th,td){white-space:normal!important;vertical-align:middle!important;padding:.45mm 2mm!important;text-wrap:balance}.fg-c .fg-tw td:is(:first-child,:last-child){white-space:nowrap!important}
-.fg-c2>div{display:flex;flex-direction:column;justify-content:space-between}.fg-c .fg-sl{border-bottom:1.2pt solid var(--m)}.fg-c .fg-tw .fg-lgd,.fg-c .fg-tw .fg-lgd *{color:var(--m)!important}.fg-c .fg-tw .fg-vx td{vertical-align:top!important}.fg-c .fg-vx{table-layout:fixed}.fg-c .fg-tw .fg-vx :is(th,td){text-align:center;white-space:normal!important}.fg-c .fg-vx .ct{white-space:normal!important}
+.fg-c2>div{display:flex;flex-direction:column;justify-content:space-between}.fg-c .fg-sl{border-bottom:1.2pt solid var(--m)}.fg-c .fg-tw .fg-lgd,.fg-c .fg-tw .fg-lgd *{color:var(--m)!important}.fg-c .fg-tw .fg-vx td{vertical-align:top!important}/* la voix, un seul fond (Augustin, 30/12/2026) */.fg-c .fg-vxt tr.pb td{background:#fff}.fg-c .fg-vx{table-layout:fixed}.fg-c .fg-tw .fg-vx :is(th,td){text-align:center;white-space:normal!important}.fg-c .fg-vx .ct{white-space:normal!important}
 .fg-c.large{grid-column:1/-1;grid-row:calc(var(--r2) + 1)}.fg-cs.trois .fg-c.large{grid-row:calc(var(--r3) + 1)}.fg-c2{display:grid;grid-template-columns:1fr 1fr;column-gap:7mm}.fg-cs:has(.large) .fg-im{max-width:20mm}
 .fg-sens.iss{align-items:baseline;column-gap:2em;row-gap:.3em}
 .fg-mod{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1em;row-gap:.1em;align-items:baseline}
