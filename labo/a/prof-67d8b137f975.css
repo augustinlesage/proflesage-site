@@ -2374,6 +2374,23 @@ html.dys .r-ex:has(.r-c){line-height:2.3}
 
 /* très petits téléphones (320 points) : étiquettes et choix à la ligne (audit du 29/12/2026) */
 @media (max-width:360px){.q>span>i{overflow-wrap:anywhere}.g-choix{white-space:normal}.tag{white-space:normal;flex:0 1 auto}.g-phr>*{min-width:0;max-width:100%}}
+/* cartes en tableaux : temps, voix, groupe, modes (Augustin, 30/12/2026) ; de vrais tableaux aussi sur téléphone */
+.fg .fg-c.a-tab{gap:8px}
+.fg .fg-c .fg-tw{overflow:visible}
+.fg .fg-c .fg-tw table{display:table;width:100%;margin:0;font-size:.93rem}
+.fg .fg-c .fg-tw thead{display:table-header-group}.fg .fg-c .fg-tw tbody{display:table-row-group}.fg .fg-c .fg-tw tr{display:table-row}
+.fg .fg-c .fg-tw :is(th,td){display:table-cell;padding:7px 10px;white-space:normal;vertical-align:middle;text-wrap:balance}
+.fg .fg-c .fg-tw :is(th,td){border:0;border-top:1px solid var(--line)}.fg .fg-c .fg-tw thead th{border-top:0}
+.fg .fg-c .fg-tw td[data-l]::before{content:none}
+.fg .fg-c .fg-tw tr.pb td{background:color-mix(in srgb,var(--m,var(--icon)) 7%,var(--sheet))}.fg .fg-c .fg-tw tr.pa td{background:var(--sheet)}
+.fg .fg-c .fg-tw td:is(:first-child,:last-child){white-space:nowrap}
+.fg .fg-c .fg-sl{border-bottom:2px solid var(--m)}.fg .fg-c .fg-tw .fg-lgd,.fg .fg-c .fg-tw .fg-lgd *{color:var(--m)}.fg .fg-c .fg-tw .fg-vx td{vertical-align:top}.fg .fg-c .fg-vxt{margin-top:6px}
+.fg .fg-c2 .fg-tw{margin-top:8px}
+.fg .fg-c .fg-vxt.cache{display:block}.fg .fg-c .fg-vxt.cache .fg-im{display:none}
+.fg .fg-c .fg-vx{table-layout:fixed}.fg .fg-c .fg-tw .fg-vx :is(th,td){text-align:center;white-space:normal}
+@media (max-width:640px){.fg .fg-c.large .fg-c2{grid-template-columns:minmax(0,1fr)}.fg .fg-c .fg-tw :is(th,td){padding:6px}.fg .fg-c .fg-tw table{font-size:.86rem}.fg .fg-c .fg-tw td:last-child{white-space:normal}.fg .fg-cs>.fg-c{min-width:0;padding-inline:10px}}
+.fg .fg-c2>div{display:flex;flex-direction:column;justify-content:space-between}.fg .fg-c2>div>p>span:last-child{display:block}
+@media (max-width:360px){.fg .fg-c .fg-tw :is(th,td){padding:6px 3px}.fg .fg-c .fg-tw th{font-size:.7rem}.fg .fg-c .fg-tw table{font-size:.77rem}.fg .fg-c.a-tab [data-fg-im]{position:static;width:fit-content;margin:0}}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
