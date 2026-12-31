@@ -176,6 +176,24 @@ function biblioEleve(string $action, array $body): void {
       repondre(['liste' => biblioIsbnsListe($rec['lireListe'] ?? [])]);
     });
   }
+  /* biblio-lecture : brouillons des modules « Comptes-rendus et exposés » et du carnet de lecture (31/12/2026).
+     Sans « donnees », renvoie tous les brouillons de l'élève ; avec, remplace celui du module (100 Ko au plus). */
+  if ($action === 'biblio-lecture') {
+    $j = lireJeton($body['jeton'] ?? ''); if (!$j) erreur('Session expirée : reconnecte-toi.', 401);
+    avecVerrou("{$j['cl']}-{$j['el']}", function () use ($j, $body) {
+      $rec = lireJ(recRel($j['cl'], $j['el']));
+      if (!$rec || (int) ($rec['pv'] ?? 0) !== $j['pv']) erreur('Session expirée : reconnecte-toi.', 401);
+      $L = is_array($rec['lecture'] ?? null) ? $rec['lecture'] : [];
+      if (array_key_exists('donnees', $body)) {
+        $m = (string) ($body['module'] ?? '');
+        if (!preg_match('/^[a-z0-9-]{1,30}$/', $m) || !is_array($body['donnees'])) erreur('Données invalides.');
+        if (strlen(json_encode($body['donnees'])) > 100000) erreur('Brouillon trop long.');
+        if (count($L) >= 40 && !isset($L[$m])) erreur('Trop de brouillons.');
+        $L[$m] = $body['donnees']; $rec['lecture'] = $L; ecrireJ(recRel($j['cl'], $j['el']), $rec);
+      }
+      repondre(['lecture' => $L ?: new stdClass()]);
+    });
+  }
 }
 
 /* ---------- notices par ISBN (serveur, avec cache) ---------- */

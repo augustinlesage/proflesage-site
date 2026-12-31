@@ -1647,6 +1647,754 @@
    "ext": "pdf",
    "rub": "Séquence 4 · Au commencement… : les récits des origines",
    "pages": 2
+  },
+  {
+   "id": "l6-s5-sequence",
+   "titre": "Vue d’ensemble de la séquence",
+   "desc": "Objectifs, calendrier, évaluation.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière"
+  },
+  {
+   "id": "l6-s5-seance-01",
+   "titre": "Séance 1 — Comment prendre un fromage sans se battre ?",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière"
+  },
+  {
+   "id": "l6-s5-seance-02",
+   "titre": "Séance 2 — Faire le mort",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière"
+  },
+  {
+   "id": "l6-s5-seance-03",
+   "titre": "Séance 3 — À trompeur, trompeur et demi",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière"
+  },
+  {
+   "id": "l6-s5-seance-04",
+   "titre": "Séance 4 — Chantier C5, étape 1 : comment le Renard parle-t-il ?",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière"
+  },
+  {
+   "id": "l6-s5-seance-05",
+   "titre": "Séance 5 — Chantier C5, étape 2 : la règle et la réplique",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière"
+  },
+  {
+   "id": "l6-s5-seance-06",
+   "titre": "Séance 6 — Un plan, un valet, dix pistoles",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière"
+  },
+  {
+   "id": "l6-s5-seance-07",
+   "titre": "Séance 7 — Le plus grand médecin du monde",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière"
+  },
+  {
+   "id": "l6-s5-seance-08",
+   "titre": "Séance 8 — Parler beaucoup, ne rien dire",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière"
+  },
+  {
+   "id": "l6-s5-seance-09",
+   "titre": "Séance 9 — Narcisse, le frère qui n’existe pas",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière"
+  },
+  {
+   "id": "l6-s5-seance-10",
+   "titre": "Séance 10 — Être deux à la fenêtre",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière"
+  },
+  {
+   "id": "l6-s5-seance-11",
+   "titre": "Séance 11 — Des masques pour faire rire",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière"
+  },
+  {
+   "id": "l6-s5-seance-12",
+   "titre": "Séance 12 — Sept groupes, sept tableaux",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière"
+  },
+  {
+   "id": "l6-s5-seance-13",
+   "titre": "Séance 13 — L’atelier de la voix",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière"
+  },
+  {
+   "id": "l6-s5-seance-14",
+   "titre": "Séance 14 — L’atelier du corps et du masque",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière"
+  },
+  {
+   "id": "l6-s5-seance-15",
+   "titre": "Séance 15 — Dire, demander, ordonner : je m’entraine",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière"
+  },
+  {
+   "id": "l6-s5-seance-16",
+   "titre": "Séance 16 — Répéter, texte su",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière"
+  },
+  {
+   "id": "l6-s5-seance-17",
+   "titre": "Séance 17 — La répétition filmée",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière"
+  },
+  {
+   "id": "l6-s5-seance-18",
+   "titre": "Séance 18 — Raccords, affiche et programme",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière"
+  },
+  {
+   "id": "l6-s5-seance-19",
+   "titre": "Séance 19 — La générale",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière"
+  },
+  {
+   "id": "l6-s5-seance-20",
+   "titre": "Séance 20 — Le festival des ruses",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière"
+  },
+  {
+   "id": "l6-s5-seance-21",
+   "titre": "Séance 21 — Évaluation : Le roi des fourbes",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière"
+  },
+  {
+   "id": "l6-s5-seance-22",
+   "titre": "Séance 22 — Correction et bilan de la séquence",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière"
+  },
+  {
+   "id": "l6-s5-grille-jeu",
+   "titre": "Fiche · Jouer une scène : ma grille",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 1
+  },
+  {
+   "id": "l6-s5-grille-notation",
+   "titre": "Fiche · Jouer une scène : feuille de notation",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 3
+  },
+  {
+   "id": "l6-s5-s01-corbeau",
+   "titre": "Fiche · Comment prendre un fromage sans se battre ?",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 2
+  },
+  {
+   "id": "l6-s5-s02-marchands",
+   "titre": "Fiche · Faire le mort",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 2
+  },
+  {
+   "id": "l6-s5-s03-noiret",
+   "titre": "Fiche · À trompeur, trompeur et demi",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 2
+  },
+  {
+   "id": "l6-s5-s06-plan",
+   "titre": "Fiche · Un plan, un valet, dix pistoles",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 2
+  },
+  {
+   "id": "l6-s5-s07-faux-medecin",
+   "titre": "Fiche · Le plus grand médecin du monde",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 2
+  },
+  {
+   "id": "l6-s5-s08-consultation",
+   "titre": "Fiche · Parler beaucoup, ne rien dire",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 2
+  },
+  {
+   "id": "l6-s5-s09-jumeau",
+   "titre": "Fiche · Narcisse, le frère qui n’existe pas",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 2
+  },
+  {
+   "id": "l6-s5-s10-fenetre",
+   "titre": "Fiche · Être deux à la fenêtre",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 2
+  },
+  {
+   "id": "l6-s5-s11-masques",
+   "titre": "Fiche · Des masques pour faire rire",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 2
+  },
+  {
+   "id": "l6-s5-s12-carnet",
+   "titre": "Fiche · Mon carnet de mise en scène",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 2
+  },
+  {
+   "id": "l6-s5-s12-tableau1-plan",
+   "titre": "Fiche · Le plan",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 2
+  },
+  {
+   "id": "l6-s5-s12-tableau2-medecin",
+   "titre": "Fiche · Le plus grand médecin du monde",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 2
+  },
+  {
+   "id": "l6-s5-s12-tableau3-consultation",
+   "titre": "Fiche · La consultation",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 2
+  },
+  {
+   "id": "l6-s5-s12-tableau4-avocat",
+   "titre": "Fiche · Deux savants",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 2
+  },
+  {
+   "id": "l6-s5-s12-tableau5-jumeau",
+   "titre": "Fiche · Narcisse, le frère jumeau",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 2
+  },
+  {
+   "id": "l6-s5-s12-tableau6-fenetre",
+   "titre": "Fiche · Par la fenêtre",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 2
+  },
+  {
+   "id": "l6-s5-s12-tableau7-demasque",
+   "titre": "Fiche · Démasqué",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 2
+  },
+  {
+   "id": "l6-s5-s13-ateliers",
+   "titre": "Fiche · L’atelier du comédien",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 2
+  },
+  {
+   "id": "l6-s5-s15-phrases",
+   "titre": "Fiche · Dire, demander, ordonner : je m’entraine",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 2
+  },
+  {
+   "id": "l6-s5-s18-festival",
+   "titre": "Fiche · Tout le monde a un rôle au festival",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 1
+  },
+  {
+   "id": "l6-s5-s20-spectateur",
+   "titre": "Fiche · Mon carnet de spectateur",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 1
+  },
+  {
+   "id": "l6-s5-s21-corrige",
+   "titre": "Fiche · Le roi des fourbes : corrigé",
+   "desc": "Corrigé (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 2
+  },
+  {
+   "id": "l6-s5-s21-evaluation-dys",
+   "titre": "Fiche · Le roi des fourbes (version Dys)",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 4
+  },
+  {
+   "id": "l6-s5-s21-evaluation",
+   "titre": "Fiche · Le roi des fourbes",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 2
+  },
+  {
+   "id": "l6-s6-sequence",
+   "titre": "Vue d’ensemble de la séquence",
+   "desc": "Objectifs, calendrier, évaluation.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Le bestiaire enchanté (version courte)"
+  },
+  {
+   "id": "l6-s6-seance-01",
+   "titre": "Séance 1 — Des bêtes qui chantent",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Le bestiaire enchanté (version courte)"
+  },
+  {
+   "id": "l6-s6-seance-02",
+   "titre": "Séance 2 — Un poisson, un mur, une ficelle",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Le bestiaire enchanté (version courte)"
+  },
+  {
+   "id": "l6-s6-seance-03",
+   "titre": "Séance 3 — Voir une bête autrement",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Le bestiaire enchanté (version courte)"
+  },
+  {
+   "id": "l6-s6-seance-04",
+   "titre": "Séance 4 — Le bestiaire d’Apollinaire",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Le bestiaire enchanté (version courte)"
+  },
+  {
+   "id": "l6-s6-seance-05",
+   "titre": "Séance 5 — Des mots qui jouent",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Le bestiaire enchanté (version courte)"
+  },
+  {
+   "id": "l6-s6-seance-06",
+   "titre": "Séance 6 — Mon poème en deux strophes",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Le bestiaire enchanté (version courte)"
+  },
+  {
+   "id": "l6-s6-seance-07",
+   "titre": "Séance 7 — Dire, dessiner, enregistrer",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Le bestiaire enchanté (version courte)"
+  },
+  {
+   "id": "l6-s6-seance-08",
+   "titre": "Séance 8 — Évaluation : Le hérisson",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Le bestiaire enchanté (version courte)"
+  },
+  {
+   "id": "l6-s6-seance-09",
+   "titre": "Séance 9 — Le recueil de la classe",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Le bestiaire enchanté (version courte)"
+  },
+  {
+   "id": "l6-s6-coups-de-pouce",
+   "titre": "Fiche · Pour lancer mon poème",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Le bestiaire enchanté (version courte)",
+   "pages": 1
+  },
+  {
+   "id": "l6-s6-page-recueil",
+   "titre": "Fiche · Mon poème",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Le bestiaire enchanté (version courte)",
+   "pages": 1
+  },
+  {
+   "id": "l6-s6-s01-ecoute",
+   "titre": "Fiche · Des bêtes qui chantent",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Le bestiaire enchanté (version courte)",
+   "pages": 2
+  },
+  {
+   "id": "l6-s6-s02-hareng",
+   "titre": "Fiche · Un poisson, un mur, une ficelle",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Le bestiaire enchanté (version courte)",
+   "pages": 2
+  },
+  {
+   "id": "l6-s6-s03-images",
+   "titre": "Fiche · Voir une bête autrement",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Le bestiaire enchanté (version courte)",
+   "pages": 2
+  },
+  {
+   "id": "l6-s6-s04-bestiaire",
+   "titre": "Fiche · Le bestiaire d’Apollinaire",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Le bestiaire enchanté (version courte)",
+   "pages": 2
+  },
+  {
+   "id": "l6-s6-s05-mots",
+   "titre": "Fiche · Des mots qui jouent",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Le bestiaire enchanté (version courte)",
+   "pages": 2
+  },
+  {
+   "id": "l6-s6-s06-ecriture",
+   "titre": "Fiche · Mon poème en deux strophes",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Le bestiaire enchanté (version courte)",
+   "pages": 2
+  },
+  {
+   "id": "l6-s6-s07-dire",
+   "titre": "Fiche · Dire, dessiner, enregistrer",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Le bestiaire enchanté (version courte)",
+   "pages": 1
+  },
+  {
+   "id": "l6-s6-s08-corrige",
+   "titre": "Fiche · Le hérisson : corrigé",
+   "desc": "Corrigé (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Le bestiaire enchanté (version courte)",
+   "pages": 2
+  },
+  {
+   "id": "l6-s6-s08-evaluation-dys",
+   "titre": "Fiche · Le hérisson (version Dys)",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Le bestiaire enchanté (version courte)",
+   "pages": 4
+  },
+  {
+   "id": "l6-s6-s08-evaluation",
+   "titre": "Fiche · Le hérisson",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Le bestiaire enchanté (version courte)",
+   "pages": 2
   }
  ],
  "p-ma-classe-progressions--chantiers-6": [
@@ -2344,6 +3092,433 @@
    "ext": "pdf",
    "rub": "Séquence 4 · L’audioguide de Pompéi",
    "pages": 2
+  },
+  {
+   "id": "l5-s5-corpus-ovide",
+   "titre": "Corpus de la séquence 5 — Les Métamorphoses de la classe",
+   "desc": "Document de la séquence.",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-rappels-de-langue",
+   "titre": "Rappels de langue de la séquence 5 — du français au latin",
+   "desc": "Document de la séquence.",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-seance-01",
+   "titre": "Séance 1 — Primus amor Phoebi : Apollon et Daphné",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-seance-02",
+   "titre": "Séance 2 — La métamorphose de Daphné",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-seance-03",
+   "titre": "Séance 3 — Dire non",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-seance-04",
+   "titre": "Séance 4 — Prométhée façonne l’homme",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-seance-05",
+   "titre": "Séance 5 — Pyrame et Thisbé",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-seance-06",
+   "titre": "Séance 6 — Écho et Narcisse",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-seance-07",
+   "titre": "Séance 7 — Orphée et Eurydice",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-seance-08",
+   "titre": "Séance 8 — Pygmalion ; choisir son mythe",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-seance-09",
+   "titre": "Séance 9 — Réécrire : le premier jet",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-seance-10",
+   "titre": "Séance 10 — Relire et réécrire",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-seance-11",
+   "titre": "Séance 11 — Illustrer et publier",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-seance-12",
+   "titre": "Séance 12 — Évaluation : comprendre un mythe et réécrire sa fin",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-fiche-01-le-premier-amour-dapollon",
+   "titre": "Fiche · Fiche 1 — Le premier amour d’Apollon",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe",
+   "pages": 2
+  },
+  {
+   "id": "l5-s5-fiche-02-devenir-laurier",
+   "titre": "Fiche · Fiche 2 — Devenir laurier",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe",
+   "pages": 2
+  },
+  {
+   "id": "l5-s5-fiche-03-qui-decide",
+   "titre": "Fiche · Fiche 3 — Qui décide ?",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe",
+   "pages": 2
+  },
+  {
+   "id": "l5-s5-fiche-04-faconner-tourner-sculpter",
+   "titre": "Fiche · Fiche 4 — Façonner, tourner, sculpter",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe",
+   "pages": 2
+  },
+  {
+   "id": "l5-s5-fiche-05-le-mur-et-le-murier",
+   "titre": "Fiche · Fiche 5 — Le mur et le murier",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe",
+   "pages": 2
+  },
+  {
+   "id": "l5-s5-fiche-06-la-voix-et-le-reflet",
+   "titre": "Fiche · Fiche 6 — La voix et le reflet",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe",
+   "pages": 2
+  },
+  {
+   "id": "l5-s5-fiche-07-ne-te-retourne-pas",
+   "titre": "Fiche · Fiche 7 — Ne te retourne pas",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe",
+   "pages": 2
+  },
+  {
+   "id": "l5-s5-fiche-08-le-canevas-de-reecriture",
+   "titre": "Fiche · Fiche 8 — Le canevas de réécriture",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe",
+   "pages": 2
+  },
+  {
+   "id": "l5-s5-fiche-09-evaluation-accompagnee",
+   "titre": "Fiche · Fiche 9 — Évaluation (version accompagnée)",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe",
+   "pages": 2
+  },
+  {
+   "id": "l5-s5-fiche-09-evaluation",
+   "titre": "Fiche · Fiche 9 — Évaluation",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe",
+   "pages": 2
+  },
+  {
+   "id": "l5-s6-corpus-plaute",
+   "titre": "Corpus de la séquence 6 — Plaute sur scène",
+   "desc": "Document de la séquence.",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Plaute sur scène"
+  },
+  {
+   "id": "l5-s6-rappels-de-langue",
+   "titre": "Rappels de langue de la séquence 6 — du français au latin",
+   "desc": "Document de la séquence.",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Plaute sur scène"
+  },
+  {
+   "id": "l5-s6-seance-01",
+   "titre": "Séance 1 — Euclion et sa marmite",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Plaute sur scène"
+  },
+  {
+   "id": "l5-s6-seance-02",
+   "titre": "Séance 2 — Le théâtre à Rome",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Plaute sur scène"
+  },
+  {
+   "id": "l5-s6-seance-03",
+   "titre": "Séance 3 — « Exi, inquam ! »",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Plaute sur scène"
+  },
+  {
+   "id": "l5-s6-seance-04",
+   "titre": "Séance 4 — Harpagon, petit-fils d’Euclion",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Plaute sur scène"
+  },
+  {
+   "id": "l5-s6-seance-05",
+   "titre": "Séance 5 — « Au voleur ! »",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Plaute sur scène"
+  },
+  {
+   "id": "l5-s6-seance-06",
+   "titre": "Séance 6 — Préparer notre scène",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Plaute sur scène"
+  },
+  {
+   "id": "l5-s6-seance-07",
+   "titre": "Séance 7 — Répétition générale",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Plaute sur scène"
+  },
+  {
+   "id": "l5-s6-seance-08",
+   "titre": "Séance 8 — Jouer et dire au revoir",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Plaute sur scène"
+  },
+  {
+   "id": "l5-s6-fiche-01-le-lare-et-la-marmite",
+   "titre": "Fiche · Fiche 1 — Le Lare et la marmite",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Plaute sur scène",
+   "pages": 2
+  },
+  {
+   "id": "l5-s6-fiche-02-au-theatre-a-rome",
+   "titre": "Fiche · Fiche 2 — Au théâtre, à Rome",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Plaute sur scène",
+   "pages": 2
+  },
+  {
+   "id": "l5-s6-fiche-03-exi-inquam",
+   "titre": "Fiche · Fiche 3 — « Exi, inquam ! »",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Plaute sur scène",
+   "pages": 2
+  },
+  {
+   "id": "l5-s6-fiche-04-montre-moi-tes-mains",
+   "titre": "Fiche · Fiche 4 — Montre-moi tes mains",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Plaute sur scène",
+   "pages": 2
+  },
+  {
+   "id": "l5-s6-fiche-05-au-voleur",
+   "titre": "Fiche · Fiche 5 — Au voleur !",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Plaute sur scène",
+   "pages": 2
+  },
+  {
+   "id": "l5-s6-fiche-06-notre-scene",
+   "titre": "Fiche · Fiche 6 — Notre scène",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Plaute sur scène",
+   "pages": 2
+  },
+  {
+   "id": "l5-s6-fiche-07-la-grille-du-spectacle",
+   "titre": "Fiche · Fiche 7 — La grille du spectacle",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Plaute sur scène",
+   "pages": 1
   }
  ],
  "p-langue-evaluations": [

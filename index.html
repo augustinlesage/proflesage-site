@@ -1086,6 +1086,11 @@ html.livret-mesure #impression{display:block;position:absolute;left:-10000px;top
 <p class="note-bas">Clique sur un livre pour voir sa fiche dans <a href="/lire/">Lire au collège</a>. Clique sur « Sélection de <em>Lecture Jeune</em> » pour lire la critique. Pour les autres, ils se trouvent au CDI, à la médiathèque ou en librairie. Sources : <em>Lire au collège</em>, « En vacances, je lis aussi ! » (ministère de l’Éducation nationale, 2026), <em>Lecture Jeune</em> (été 2024 et numéros 106 à 172).</p>
 </template>
 
+<template data-page="p-lecture-comptes-rendus-et-exposes">
+<p class="chapo">Prépare la présentation d’un livre, ton compte rendu de lecture ou ta critique, écran par écran. À la fin, ta feuille est prête à imprimer, comme sur la fiche méthode.</p>
+<div class="lec" data-lecture="expose"><p>Chargement…</p></div>
+</template>
+
 <template data-page="p-lecture-bibliotheque-de-la-classe">
 <div class="bib" data-biblio><p class="bib-compte">Chargement du catalogue…</p></div>
 </template>
@@ -1816,6 +1821,14 @@ function preparerContenu(z){
     if(!document.getElementById("vac-css")){ const l = document.createElement("link"); l.id = "vac-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/vacances.css?v=6"; document.head.appendChild(l); }
     if(window.VACANCES) window.VACANCES.monter(vac, {annee:ANNEE_AB, classe:(COMPTE||{}).classe});
     else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/vacances.js?v=10"; sc.onload = ()=>{ const b = document.querySelector("[data-vacances]"); if(b && window.VACANCES) window.VACANCES.monter(b, {annee:ANNEE_AB, classe:(COMPTE||{}).classe}); }; document.head.appendChild(sc); }
+  }
+  /* Comptes-rendus et exposés (31/12/2026) : module chargé à la demande (bibliotheque/lecture.js + lecture.css) */
+  const lec = z.querySelector("[data-lecture]");
+  if(lec){
+    const R = SUR_SITE ? "" : SITE, ctx = {compte: COMPTE, prof: PROF};
+    if(!document.getElementById("lec-css")){ const l = document.createElement("link"); l.id = "lec-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/lecture.css?v=1"; document.head.appendChild(l); }
+    if(window.LECTURE) window.LECTURE.monter(lec, ctx);
+    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/lecture.js?v=1"; sc.onload = ()=>{ const b = document.querySelector("[data-lecture]"); if(b && window.LECTURE) window.LECTURE.monter(b, ctx); }; document.head.appendChild(sc); }
   }
   /* Documents ouverts classe par classe (22/12/2026) : module chargé à la demande (bibliotheque/documents.js + documents.css, serveur labo/api/documents.php) */
   const doc = z.querySelector("[data-documents]"), ges = z.querySelector("[data-gestion]");
