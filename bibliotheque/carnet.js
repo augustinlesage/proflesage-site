@@ -110,7 +110,42 @@ const teinte = (f, x) => ({a: f.a, b: f.b, t: f.t, u: f.u, w: "#fff", k: ENCRE, 
 function dessin(nom, f, ep = 2.6){
   return (I[nom] || I.livre).map(([c, d]) => d ? `<path d="${d}" fill="${teinte(f, c)}"${c === "k" ? "" : ` stroke="${ENCRE}" stroke-width="${ep}" stroke-linejoin="round" stroke-linecap="round"`} fill-rule="evenodd"/>` : "").join("");
 }
-const icone = (nom, fam) => `<svg viewBox="-2 -2 104 104" aria-hidden="true">${dessin(nom, FAM[fam] || FAM.livre)}</svg>`;
+const icone = (nom, fam) => `<svg viewBox="-2 -2 104 104" aria-hidden="true">${dessin(nom, typeof fam === "object" ? fam : FAM[fam] || FAM.livre)}</svg>`;
+
+/* ---------- polices et couleurs variées (demande d'Augustin, 31/12/2026) ----------
+   Chaque famille a ses polices et cinq palettes, qui tournent d'une activité à l'autre ; certaines activités ont un titre assorti à leur sujet.
+   palette : a principale, b vive, t et u claires, e encre de l'élève */
+const PAL = {
+  brique: ["#b9472f", "#2a9d8f", "#fbe6de", "#d9f0ed", "#1d5c96"], petrole: ["#1f6f73", "#e9a23b", "#dcefee", "#fdf0d8", "#7a3b78"],
+  violet: ["#6a4f9c", "#e07a5f", "#ebe4f5", "#fbe6de", "#1f6b5c"], ocre: ["#a05600", "#3d5a98", "#fdeed2", "#e2e9f7", "#1d5c96"],
+  sapin: ["#3b7350", "#d1495b", "#e1f0e4", "#fbe3e6", "#7a3b78"], bleu: ["#2b5d9b", "#e9a23b", "#dfe9f6", "#fdf0d8", "#8a3357"],
+  prune: ["#a23b62", "#2a9d8f", "#f7e1ea", "#d9f0ed", "#1d5c96"], lagon: ["#0f7180", "#d1495b", "#d9eff2", "#fbe3e6", "#5a3d8f"],
+  indigo: ["#3f3d9e", "#f2b134", "#e4e3f7", "#fdf1d0", "#1f6b5c"], framboise: ["#b3245f", "#f08a4b", "#fbdfe9", "#fdebd8", "#2b4f94"],
+  foret: ["#2f6b2f", "#f2a541", "#e2f1d6", "#fdeecf", "#5a3d8f"], cacao: ["#7a4a2b", "#3aa6a0", "#f3e4d6", "#dcf1ef", "#1d5c96"],
+  nuit: ["#24406e", "#ef6f6c", "#dde6f4", "#fde3e0", "#8a3357"], cerise: ["#b02a30", "#4b8fd0", "#fbdfdc", "#dfecf9", "#1f6b5c"],
+  olive: ["#666312", "#b5509c", "#f2f0cf", "#f6e2f1", "#2b4f94"], orchidee: ["#8a3a9c", "#7cb342", "#f3e0f7", "#e9f4d9", "#1d5c96"]};
+/* fichier, taille par rapport à Caveat Brush. Polices libres (SIL OFL ou Apache 2.0), copiées dans /polices : aucune requête vers Google */
+const POL = {"Almendra": ["almendra", .92], "Audiowide": ["audiowide", .68], "Bangers": ["bangers", .98], "Gluten": ["gluten", .74], "Cabin Sketch": ["cabin-sketch", .88], "Chewy": ["chewy", .9],
+  "Creepster": ["creepster", .95], "Limelight": ["limelight", .76], "Lobster": ["lobster", .92], "Londrina Solid": ["londrina-solid", .98], "Pacifico": ["pacifico", .78], "Permanent Marker": ["permanent-marker", .74], "Pirata One": ["pirata-one", 1.08],
+  "Special Elite": ["special-elite", .78], "Amatic SC": ["amatic-sc", 1.2], "Caveat Brush": ["", 1]};
+/* p : palettes, h : titres (en alternance), l : consignes et libellés, m : écriture de l'élève */
+const HAB = {
+  moi: {p: ["brique", "indigo", "foret", "orchidee", "lagon"], h: ["Chewy", "Gluten", "Caveat Brush"], l: "Baloo 2", m: "Patrick Hand"},
+  livre: {p: ["petrole", "cerise", "violet", "ocre", "bleu"], h: ["Lobster", "Londrina Solid", "Chewy"], l: "Grandstander", m: "Kalam"},
+  perso: {p: ["violet", "framboise", "petrole", "olive", "nuit"], h: ["Gluten", "Pacifico", "Amatic SC"], l: "Fredoka", m: "Handlee"},
+  image: {p: ["ocre", "bleu", "prune", "sapin", "indigo"], h: ["Londrina Solid", "Cabin Sketch", "Chewy"], l: "Mali", m: "Patrick Hand"},
+  mots: {p: ["sapin", "orchidee", "brique", "nuit", "olive"], h: ["Cabin Sketch", "Bangers", "Caveat Brush"], l: "Baloo 2", m: "Kalam"},
+  long: {p: ["bleu", "cacao", "framboise", "foret", "violet"], h: ["Special Elite", "Lobster", "Amatic SC"], l: "Mali", m: "Playpen Sans"},
+  genre: {p: ["prune", "nuit", "cacao", "lagon", "cerise"], h: ["Almendra"], l: "Fredoka", m: "Kalam"},
+  vie: {p: ["lagon", "framboise", "ocre", "indigo", "sapin", "cerise"], h: ["Permanent Marker", "Chewy", "Bangers"], l: "Grandstander", m: "Patrick Hand"}};
+const TITRES = {registre: "Limelight", semaine: "Londrina Solid", blason: "Almendra", ciel: "Pacifico", fiche: "Special Elite", sketchnote: "Cabin Sketch", mur: "Permanent Marker", journal: "Pacifico", interview: "Londrina Solid", sms: "Chewy", carte: "Pacifico", sos: "Pirata One", voeux: "Almendra", lettre: "Lobster", telegramme: "Special Elite",
+  tableau: "Limelight", ile: "Pirata One", scene: "Limelight", bd: "Bangers", illustrateur: "Cabin Sketch", spoiler: "Creepster", annonce: "Special Elite", pub: "Bangers", playlist: "Limelight", jt: "Londrina Solid", enfance: "Pacifico", plume: "Almendra", revelivre: "Pacifico",
+  chevalerie: "Almendra", comedie: "Limelight", famille: "Gluten", voyage: "Permanent Marker", conte: "Lobster", imaginaire: "Pirata One", anticipation: "Audiowide", policier: "Special Elite", bdlue: "Bangers", poesie: "Pacifico",
+  cdi: "Special Elite", cadeaux: "Lobster", prix: "Limelight", vitrine: "Lobster", boussole: "Pirata One", defiroute: "Permanent Marker"};
+const habit = (fam, i = 0, titre) => { const h = HAB[fam] || HAB.livre, [a, b, t, u, e] = PAL[h.p[i % h.p.length]]; return {n: (FAM[fam] || FAM.livre).n, a, b, t, u, e, h: titre || h.h[i % h.h.length], l: h.l, m: h.m}; };
+/* à appeler quand toutes les activités sont déclarées */
+function habiller(A){ const n = {}; for(const k in A){ const d = A[k], i = n[d.fam] = (n[d.fam] ?? -1) + 1; d.f = habit(d.fam, i, TITRES[k]); } }
+const vars = f => `--a:${f.a};--t:${f.t};--b:${f.b};--e:${f.e || "#1d5c96"};--fh:'${f.h || "Caveat Brush"}';--fl:'${f.l || "Nunito"}';--fm:'${f.m || "Playpen Sans"}'`;
 
 /* ---------- les cadres ---------- */
 /* trait à main levée : toujours le même pour un même cadre */
@@ -147,7 +182,7 @@ const FORMES = {
 const larg = t => String(t).length * 1.83;                 /* largeur approchée d'un libellé gras de 9,5 pt, en mm */
 
 class Page {
-  constructor(o, def, fam){ this.o = o || {}; this.def = def; this.f = FAM[fam]; this.fam = fam; this.h = ""; this.n = 0;
+  constructor(o, def, fam){ this.o = o || {}; this.def = def; this.f = def.f || habit(fam); this.fam = fam; this.h = ""; this.n = 0;
     this.k = {}; (def.c || []).forEach(c => this.k[c.k] = c); }
   coul(t){ return t ? teinte(this.f, t) : [this.f.t, this.f.u][this.n % 2]; }
   /* un cadre d'écriture : champ k, position en mm */
@@ -160,7 +195,7 @@ class Page {
     const li = w - mg - md, nl = lab && !pil ? Math.ceil(larg(lab) / li) : 0, haut = mh + (pil ? 3 : 0) + (nl ? nl * 4.6 + .6 : 0), ht = h - haut - mb;
     let lg = "";
     if(!F.sans && o.l !== false && ht > 5){ const n = F.une ? 1 : Math.floor((ht + 1.4) / 8), p = n < 1 ? 1 : n; for(let i = 1; i <= p; i++) lg += `M${mg},${(haut + 8 * i - 1.7).toFixed(1)}H${(w - md).toFixed(1)}`; }
-    this.h += `<div class="cz" style="left:${x}mm;top:${y}mm;width:${w}mm;height:${h}mm${o.r ? `;transform:rotate(${o.r}deg)` : ""}"><svg viewBox="0 0 ${w} ${h}">${F.s}${lg ? `<path class="lg" d="${lg}"/>` : ""}</svg>`
+    this.h += `<div class="cz${o.t === "b" || o.vif ? " vif" : ""}" style="left:${x}mm;top:${y}mm;width:${w}mm;height:${h}mm${o.r ? `;transform:rotate(${o.r}deg)` : ""}"><svg viewBox="0 0 ${w} ${h}">${F.s}${lg ? `<path class="lg" d="${lg}"/>` : ""}</svg>`
       + (pil ? `<b class="cp" style="background:${this.n % 2 ? this.f.a : this.f.a}">${T(lab)}</b>` : lab ? `<b class="cl${F.sans ? " doux" : ""}" style="left:${mg}mm;right:${md}mm;top:${mh}mm${/oval|nuage|etoile|coeur|rond|photo/.test(o.f || "") ? ";text-align:center" : ""}">${T(lab)}</b>` : "")
       + (F.sans ? "" : `<div class="cv" style="left:${mg}mm;right:${md}mm;top:${haut}mm;height:${Math.max(ht, 7)}mm${/oval|nuage|etoile|coeur|rond|photo/.test(o.f || "") ? ";text-align:center" : ""}">${esc(typo(v))}</div>`) + `</div>`;
     return this;
@@ -212,12 +247,12 @@ class Page {
 }
 
 /* l'en-tête : une tache de couleur, le titre au pinceau, le dessin, la ligne du livre */
-function entete(titre, ico, fam, o, livre){
-  const f = FAM[fam], conf = [[70, 6, "b"], [98, 5.5, "a"], [126, 6.5, "b"], [147, 6, "a"], [6, 31, "b"]];
+function entete(titre, ico, f, o, livre){
+  const k = (POL[f.h] || [0, 1])[1], conf = [[70, 6, "b"], [98, 5.5, "a"], [126, 6.5, "b"], [147, 6, "a"], [6, 31, "b"]];
   const L = String(titre).length;
   return `<svg class="ci" style="left:0;top:0;width:210mm;height:52mm" viewBox="0 0 210 52"><path d="M210,0V44Q196,54 178,47Q160,40 154,24Q150,8 160,0z" fill="${f.t}"/><path d="M0,0H34Q30,10 16,10Q4,11 0,20z" fill="${f.u}"/>${conf.map(([x, y, c], i) => `<path d="${i % 2 ? ETO(x, y, 2.4, .3, 4) : C(x, y, 1.1)}" fill="${f[c]}"/>`).join("")}</svg>
     <svg class="ci" style="left:163mm;top:4mm;width:39mm;height:39mm" viewBox="-2 -2 104 104">${dessin(ico, f, 2.2)}</svg>
-    <h1 class="ch" style="--a:${f.a};--t:${f.t};--b:${f.b};font-size:${L > 34 ? 26 : L > 26 ? 29 : 34}pt"><span>${T(titre)}</span></h1>
+    <h1 class="ch" style="--a:${f.a};--t:${f.t};--b:${f.b};font-size:${((L > 34 ? 26 : L > 26 ? 29 : 34) * k).toFixed(1)}pt${f.h === "Cabin Sketch" ? ";-webkit-text-stroke:.18mm" : ""}"><span>${T(titre)}</span></h1>
     ${livre ? `<div class="cb"><span><b>Titre${NB}:</b> <i>${esc(o.titre || "")}</i></span><span><b>Auteur${NB}:</b> ${esc(o.auteur || "")}</span></div>` : ""}`;
 }
 /* une feuille complète */
@@ -227,13 +262,13 @@ function page(def, o, titre, livre){
     p.txt(12, livre ? 45 : 36, livre ? 138 : 140, def.dp || def.d, "cons");
     if(def.p) def.p(p, p.o, y0); else p.auto((def.c || []).map(c => c.k), 12, y0 + 4, 186, def.dessin ? 176 : 280); 
     if(def.dessin && !def.p) p.z("_", 12, 186, 186, 94, {f: "dessin", lab: def.dessin}); }
-  const pages = `<div class="cpg" style="--a:${p.f.a};--t:${p.f.t};--b:${p.f.b}">${def.couv ? "" : entete(t, def.i, p.fam, p.o, livre)}${p.h}${def.couv ? "" : `<span class="cf">Mon carnet de lecture · ${esc(p.f.n)}</span>`}</div>`;
+  const pages = `<div class="cpg" style="${vars(p.f)}">${def.couv ? "" : entete(t, def.i, p.f, p.o, livre)}${p.h}${def.couv ? "" : `<span class="cf">Mon carnet de lecture · ${esc(p.f.n)}</span>`}</div>`;
   if(!def.p2) return pages;
   const q = new Page(o, def, def.fam); def.p2(q, q.o);
-  return pages + `<div class="cpg" style="--a:${q.f.a};--t:${q.f.t};--b:${q.f.b}">${q.h}<span class="cf">Mon carnet de lecture · ${esc(q.f.n)}</span></div>`;
+  return pages + `<div class="cpg" style="${vars(q.f)}">${q.h}<span class="cf">Mon carnet de lecture · ${esc(q.f.n)}</span></div>`;
 }
 /* une feuille au contenu libre (suivi, barème, boite à outils…) */
-const libre = (titre, ico, fam, html, d) => `<div class="cpg" style="--a:${FAM[fam].a};--t:${FAM[fam].t};--b:${FAM[fam].b}">${entete(titre, ico, fam, {}, false)}${d ? `<p class="cx cons" style="left:12mm;top:36mm;width:140mm">${T(d)}</p>` : ""}<div class="clib">${html}</div><span class="cf">Mon carnet de lecture · ${esc(FAM[fam].n)}</span></div>`;
+const libre = (titre, ico, fam, html, d, i = 0) => `<div class="cpg" style="${vars(habit(fam, i))}">${entete(titre, ico, habit(fam, i), {}, false)}${d ? `<p class="cx cons" style="left:12mm;top:36mm;width:140mm">${T(d)}</p>` : ""}<div class="clib">${html}</div><span class="cf">Mon carnet de lecture · ${esc(FAM[fam].n)}</span></div>`;
 
 /* le texte trop long se resserre : d'abord sans les lignes, puis en plus petit (jamais en dessous de 60 %) */
 function ajuster(doc){ doc.querySelectorAll(".cv").forEach(e => {
@@ -241,30 +276,36 @@ function ajuster(doc){ doc.querySelectorAll(".cv").forEach(e => {
   e.classList.add("serre"); let s = 1; while((e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1) && s > .6){ s -= .05; e.style.fontSize = 11.5 * s + "pt"; } });
   doc.querySelectorAll(".ch").forEach(e => { let s = parseFloat(e.style.fontSize); while(e.offsetHeight > e.offsetWidth * .165 && s > 16){ s -= 1; e.style.fontSize = s + "pt"; } }); }
 
-const CSS = `@font-face{font-family:"Playpen Sans";src:url(/polices/playpen-sans-58fbf15e11.woff2) format("woff2");font-weight:100 800}
-.cpg{position:relative;width:210mm;height:297mm;background:#fff;overflow:hidden;break-after:page;color:#2f3450;font:10pt/1.35 "Nunito",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+const FF = (n, f, w) => `@font-face{font-family:"${n}";src:url(/polices/${f}.woff2) format("woff2");font-weight:${w}}`;
+const CSS = Object.entries(POL).filter(([, p]) => p[0]).map(([n, p]) => FF(n, p[0], "400 700")).join("") + FF("Patrick Hand", "patrick-hand", 400) + FF("Handlee", "handlee", 400) + FF("Kalam", "kalam-400", 400)
+  + FF("Baloo 2", "baloo-2-500", 400) + FF("Baloo 2", "baloo-2-700", "700 800") + FF("Mali", "mali-400", 400) + FF("Mali", "mali-700", "700 800")
+  + FF("Grandstander", "grandstander-500", 400) + FF("Grandstander", "grandstander-700", "700 800") + FF("Fredoka", "fredoka-latin-6438e7de08", "300 700") + `
+html.dys .cpg{--fl:"Nunito"!important;--fm:"Playpen Sans"!important}
+@font-face{font-family:"Playpen Sans";src:url(/polices/playpen-sans-58fbf15e11.woff2) format("woff2");font-weight:100 800}
+.cpg{position:relative;width:210mm;height:297mm;background:#fff;overflow:hidden;break-after:page;color:#2f3450;font:10pt/1.35 var(--fl),"Nunito",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .cpg:last-child{break-after:auto}.cpg *{box-sizing:border-box;margin:0}
 .cpg .ci,.cpg .cz,.cpg .ce,.cpg .cx,.cpg .ctab,.cpg .ch,.cpg .cb,.cpg .cf,.cpg .clib{position:absolute}
 .cpg .cz>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.cpg .ci{overflow:visible}
 .cpg .lg{fill:none;stroke:#b9bdcb;stroke-width:.25;stroke-dasharray:.6 .7}
-.cpg .ch{margin:0;max-width:none;left:12mm;top:11mm;width:146mm;font-family:"Caveat Brush",cursive;font-weight:400;line-height:.98;color:var(--a);letter-spacing:.01em;text-shadow:none}
-.cpg .ch span{background:linear-gradient(transparent 62%,var(--t) 62%,var(--t) 92%,transparent 92%);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 1.5mm 0 0}
-.cpg .cb{left:12mm;top:34.5mm;width:140mm;display:flex;gap:5mm;font-size:10pt}.cpg .cb span{border-bottom:.3mm solid var(--a);padding-bottom:.4mm;height:8mm;display:flex;align-items:flex-end;gap:1.5mm;overflow:hidden;white-space:nowrap;color:#1d5c96;font-family:"Playpen Sans","Nunito",sans-serif}.cpg .cb span:first-child{flex:3}.cpg .cb span:last-child{flex:2}.cpg .cb b{color:var(--a);font-family:"Nunito",sans-serif}
+.cpg .ch{margin:0;max-width:none;left:12mm;top:11mm;width:146mm;font-family:var(--fh),"Caveat Brush",cursive;font-weight:400;line-height:.98;color:var(--a);letter-spacing:.01em;text-shadow:none}
+.cpg .ch span{background:linear-gradient(var(--t),var(--t)) 0 88%/100% 32% no-repeat;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 1.5mm 0 0}
+.cpg .cb{left:12mm;top:34.5mm;width:140mm;display:flex;gap:5mm;font-size:10pt}.cpg .cb span{border-bottom:.3mm solid var(--a);padding-bottom:.4mm;height:8mm;display:flex;align-items:flex-end;gap:1.5mm;overflow:hidden;white-space:nowrap;color:var(--e,#1d5c96);font-family:var(--fm),"Playpen Sans","Nunito",sans-serif}.cpg .cb span:first-child{flex:3}.cpg .cb span:last-child{flex:2}.cpg .cb b{color:var(--a);font-family:var(--fl),"Nunito",sans-serif}
 .cpg .cons{font-size:10pt;line-height:1.35;color:#4b506a}
-.cpg .cp{position:absolute;left:4mm;top:-3.4mm;color:#fff;font:800 9.5pt/1 "Nunito",sans-serif;padding:1.5mm 3.2mm 1.7mm;border-radius:2.6mm 3.4mm 2.8mm 3.6mm;white-space:nowrap;transform:rotate(-.6deg)}
-.cpg .cl{position:absolute;font:800 9.5pt/4.6mm "Nunito",sans-serif;color:var(--a)}.cpg .cl.doux{font-weight:600;font-size:9pt}
-.cpg .cv{position:absolute;font:400 11.5pt/8mm "Playpen Sans","Nunito",sans-serif;color:#1d5c96;white-space:pre-wrap;overflow-wrap:break-word;overflow:hidden}.cpg .cv.serre{line-height:1.4}.cpg .cz:has(.serre) .lg{display:none}
+.cpg .cp{position:absolute;left:4mm;top:-3.4mm;color:#fff;font:800 9.5pt/1 var(--fl),"Nunito",sans-serif;padding:1.5mm 3.2mm 1.7mm;border-radius:2.6mm 3.4mm 2.8mm 3.6mm;white-space:nowrap;transform:rotate(-.6deg)}
+.cpg .cl{position:absolute;font:800 9.5pt/4.6mm var(--fl),"Nunito",sans-serif;color:var(--a)}.cpg .cl.doux{font-weight:600;font-size:9pt}
+.cpg .cv{position:absolute;font:400 11.5pt/8mm var(--fm),"Playpen Sans","Nunito",sans-serif;color:var(--e,#1d5c96);white-space:pre-wrap;overflow-wrap:break-word;overflow:hidden}.cpg .cv.serre{line-height:1.4}.cpg .cz:has(.serre) .lg{display:none}
+.cpg .vif .cl,.cpg .vif .cv{color:#20243c}
 .cpg .cc{position:absolute;font-size:10pt}.cpg .ct{display:block;color:var(--a);font-weight:800;font-size:9.5pt;margin-bottom:1mm}
 .cpg .cc span{display:inline-flex;align-items:baseline;gap:1.8mm;margin:0 5mm 1.4mm 0;break-inside:avoid}.cpg .cols span{display:flex;margin-right:0}
-.cpg .cc i{flex:none;width:3.6mm;height:3.6mm;border:.35mm solid var(--a);border-radius:.8mm;align-self:center;background:#fff}.cpg .cc .on i{background:var(--a);box-shadow:inset 0 0 0 .55mm #fff}.cpg .cc .on{color:#1d5c96;font-weight:700}
+.cpg .cc i{flex:none;width:3.6mm;height:3.6mm;border:.35mm solid var(--a);border-radius:.8mm;align-self:center;background:#fff}.cpg .cc .on i{background:var(--a);box-shadow:inset 0 0 0 .55mm #fff}.cpg .cc .on{color:var(--e,#1d5c96);font-weight:700}
 .cpg .ce{display:flex;align-items:center;gap:4mm}.cpg .ce b{color:var(--a);font-size:10pt}
-.cpg .cx{line-height:1.35}.cpg .cx.g{font-weight:800;color:var(--a)}.cpg .cx.c{text-align:center}.cpg .cx.titre{font:400 17pt/1.05 "Caveat Brush",cursive;color:var(--a)}.cpg .cx.enc{background:var(--t);border-radius:3mm;padding:2.4mm 3.5mm}.cpg .cx.pt{font-size:8.5pt;color:#5b6078}
+.cpg .cx{line-height:1.35}.cpg .cx.g{font-weight:800;color:var(--a)}.cpg .cx.c{text-align:center}.cpg .cx.titre{font:400 17pt/1.05 var(--fh),"Caveat Brush",cursive;color:var(--a)}.cpg .cx.enc{background:var(--t);border-radius:3mm;padding:2.4mm 3.5mm}.cpg .cx.pt{font-size:8.5pt;color:#5b6078}
 .cpg .ctab{border-collapse:separate;border-spacing:0;border:.4mm solid #2f3450;border-radius:3mm;overflow:hidden;font-size:9.5pt;table-layout:fixed;background:#fff}
-.cpg .ctab th{background:var(--a);color:#fff;font-weight:800;text-align:left;padding:1.8mm 2.2mm;font-size:9.5pt}.cpg .ctab td{padding:1mm 2mm;border-top:.2mm solid #b9bdcb;border-left:.2mm solid #d6d9e3;font-family:"Playpen Sans","Nunito",sans-serif;color:#1d5c96;overflow-wrap:break-word;vertical-align:middle}.cpg .ctab td:first-child{border-left:0}.cpg .ctab tr:nth-child(even) td{background:color-mix(in srgb,var(--t) 45%,#fff)}.cpg .ctab td b{font-family:"Nunito",sans-serif;color:var(--a)}
+.cpg .ctab th{background:var(--a);color:#fff;font-weight:800;text-align:left;padding:1.8mm 2.2mm;font-size:9.5pt}.cpg .ctab td{padding:1mm 2mm;border-top:.2mm solid #b9bdcb;border-left:.2mm solid #d6d9e3;font-family:var(--fm),"Playpen Sans","Nunito",sans-serif;color:var(--e,#1d5c96);overflow-wrap:break-word;vertical-align:middle}.cpg .ctab td:first-child{border-left:0}.cpg .ctab tr:nth-child(even) td{background:color-mix(in srgb,var(--t) 45%,#fff)}.cpg .ctab td b{font-family:var(--fl),"Nunito",sans-serif;color:var(--a)}
 .cpg .cf{left:12mm;bottom:6mm;font-size:8pt;color:#7a7f94}
 .cpg .clib{left:12mm;top:52mm;width:186mm;bottom:14mm}
 .cpg sup{font-size:.66em;line-height:0}
 .cpg .clib .fm-grille{width:100%;margin-top:0;border-color:#2f3450}.cpg .clib .fm-grille th{background:var(--a);color:#fff}.cpg .clib .fm-bar tr.h td{background:var(--t);color:var(--a)}.cpg .clib .fm-defis,.cpg .clib .fm-cons,.cpg .clib .fm-com,.cpg .clib .fm-h2,.cpg .clib .fm-mots{margin-left:0;margin-right:0}.cpg .clib .fm-h2,.cpg .clib .fm-cons h4,.cpg .clib .fm-defis b,.cpg .clib .fm-com{color:var(--a)}.cpg .clib .fm-defis div{border-color:var(--a)}.cpg .clib .fm-h2{font-size:16pt;margin:7mm 0 2mm}.cpg .clib .fm-mots{font-size:13.5pt;line-height:1.75}.cpg .clib .fm-cons{font-size:12pt}.cpg .clib .fm-cons h4{font-size:14pt;margin:5mm 0 1.5mm}
 @media screen{.fm:not(.imp) .cpg{margin:0 auto 6mm;box-shadow:0 2px 14px rgba(0,0,0,.12)}}`;
-window.CARNET = {FAM, Page, page, libre, icone, dessin, ajuster, CSS, C, R, ETO, COE, main, trait, ENCRE, esc, typo, T, ACT: {}};
+window.CARNET = {FAM, habit, habiller, Page, page, libre, icone, dessin, ajuster, CSS, C, R, ETO, COE, main, trait, ENCRE, esc, typo, T, ACT: {}};
 })();

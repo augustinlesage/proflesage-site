@@ -135,3 +135,6 @@ button.lec-ill:hover{border-color:var(--fa)}
 .lec-suivi td.fx{font-size:.92rem;padding:6px;min-width:200px}
 @media (max-width:980px){.lec-duo{grid-template-columns:minmax(0,1fr)}.lec-feuille{position:static;max-width:520px}}
 .lec-f{min-width:0}.lec-duo .lec-nav{gap:10px}.lec-duo .lec-btns{display:flex;flex-wrap:wrap;gap:8px}
+
+/* titres du carnet aux polices des feuilles (31/12/2026) */
+html:not(.dys) .lec-tk{font-family:var(--tk,var(--f-titre)),var(--f-titre)}html:not(.dys) .lec-fam .lec-tk{font-size:1.4rem;font-weight:400}html:not(.dys) h3.lec-tk{font-weight:400}
