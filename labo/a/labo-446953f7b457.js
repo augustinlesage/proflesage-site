@@ -5676,7 +5676,7 @@ const LABO = (function () {
       ${ligne(470, o.fin[0], o.fin[1])}
       <path d="M131 477v4q0 5 5 5h37q5 0 5 -5v-4M154.5 486v10q0 5 5 5H${a1 + 6.75}q5 0 5 -5V481" stroke="${R}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M${a1 + 7.75} 486.5L${a1 + 11.75} 480.5L${a1 + 15.75} 486.5" stroke="${R}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="154.5" y="516" class="n" text-anchor="middle">${o.note[0]} <tspan class="b">${o.note[1]}</tspan>${NB}: ${o.note[2]}</text>
+      <text x="${(154.5 + a1 + 6.75) / 2}" y="516" class="n" text-anchor="middle">${o.note[0]} <tspan class="b">${o.note[1]}</tspan>${NB}: ${o.note[2]}</text>
     </svg></div>`;
   };
   const TYPES = {
