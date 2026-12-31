@@ -639,5 +639,76 @@
    "ext": "md",
    "afficher": true
   }
+ ],
+ "p-langue-evaluations": [
+  {
+   "id": "ev-contes-sujet",
+   "titre": "Contes et monstres · Sujet",
+   "desc": "Question de bilan, coup de pouce, défi et barème sur 5 (A4 recto verso).",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "6ᵉ · Bilan de séquence 1 : Contes et monstres",
+   "pages": 2
+  },
+  {
+   "id": "ev-contes-dys",
+   "titre": "Contes et monstres · Version Dys",
+   "desc": "Même question et même barème : texte agrandi, étapes numérotées, lignes de 12 mm.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "6ᵉ · Bilan de séquence 1 : Contes et monstres",
+   "pages": 2
+  },
+  {
+   "id": "ev-contes-corrige",
+   "titre": "Contes et monstres · Corrigé",
+   "desc": "Détails attendus par conte, critères, exemple de réponse, erreurs fréquentes.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "6ᵉ · Bilan de séquence 1 : Contes et monstres",
+   "pages": 1
+  },
+  {
+   "id": "ev-homo-cor-a",
+   "titre": "Homophones · Corrigé version A",
+   "desc": "Réponses et manipulations.",
+   "niv": [
+    "6",
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Bilan · Les homophones (versions A, B et C)",
+   "pages": 1
+  },
+  {
+   "id": "ev-homo-cor-b",
+   "titre": "Homophones · Corrigé version B",
+   "desc": "Réponses et manipulations.",
+   "niv": [
+    "6",
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Bilan · Les homophones (versions A, B et C)",
+   "pages": 1
+  },
+  {
+   "id": "ev-homo-cor-c",
+   "titre": "Homophones · Corrigé version C",
+   "desc": "Réponses et manipulations.",
+   "niv": [
+    "6",
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Bilan · Les homophones (versions A, B et C)",
+   "pages": 1
+  }
  ]
 }
