@@ -561,7 +561,1310 @@
    "prof": true
   }
  ],
- "p-ma-classe-progressions--6-litterature": [
+ "p-langue-evaluations": [
+  {
+   "id": "ev-mn1-sujet",
+   "titre": "La course de Plume · Sujet",
+   "desc": "Texte à compléter avec dix mots, barème sur 10 + 2.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "6ᵉ · Mots nouveaux 1 : La course de Plume",
+   "pages": 1
+  },
+  {
+   "id": "ev-mn1-dys",
+   "titre": "La course de Plume · Version Dys",
+   "desc": "Phrase par phrase, police OpenDyslexic, sur deux pages.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "6ᵉ · Mots nouveaux 1 : La course de Plume",
+   "pages": 2
+  },
+  {
+   "id": "ev-mn1-corrige",
+   "titre": "La course de Plume · Corrigé",
+   "desc": "Mots attendus et accords du bonus.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "6ᵉ · Mots nouveaux 1 : La course de Plume",
+   "pages": 1
+  },
+  {
+   "id": "ev-mn1-corrige-dys",
+   "titre": "La course de Plume · Corrigé de la version Dys",
+   "desc": "Même mise en page que la version Dys, réponses en bleu.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "6ᵉ · Mots nouveaux 1 : La course de Plume",
+   "pages": 2
+  },
+  {
+   "id": "ev-mn2-sujet",
+   "titre": "La foire de Beaulieu · Sujet",
+   "desc": "Texte à compléter avec treize mots.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "6ᵉ · Mots nouveaux 2 : La foire de Beaulieu",
+   "pages": 1
+  },
+  {
+   "id": "ev-mn2-dys",
+   "titre": "La foire de Beaulieu · Version Dys",
+   "desc": "Numéros à placer dans les cases, sur deux pages.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "6ᵉ · Mots nouveaux 2 : La foire de Beaulieu",
+   "pages": 2
+  },
+  {
+   "id": "ev-mn2-corrige",
+   "titre": "La foire de Beaulieu · Corrigé",
+   "desc": "Mots attendus et accords.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "6ᵉ · Mots nouveaux 2 : La foire de Beaulieu",
+   "pages": 1
+  },
+  {
+   "id": "ev-mn2-corrige-dys",
+   "titre": "La foire de Beaulieu · Corrigé de la version Dys",
+   "desc": "Numéros attendus et formes à entourer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "6ᵉ · Mots nouveaux 2 : La foire de Beaulieu",
+   "pages": 2
+  },
+  {
+   "id": "ev-homo-sujets",
+   "titre": "Homophones · Sujets (A, A dys, B, C allégée)",
+   "desc": "Le fichier Word des quatre versions.",
+   "niv": [
+    "6"
+   ],
+   "ext": "docx",
+   "rub": "6ᵉ · Bilan 1 : Les homophones"
+  },
+  {
+   "id": "ev-homo-cor-a",
+   "titre": "Homophones · Corrigé version A (et A dys)",
+   "desc": "Réponses et manipulations.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "6ᵉ · Bilan 1 : Les homophones",
+   "pages": 1
+  },
+  {
+   "id": "ev-homo-cor-b",
+   "titre": "Homophones · Corrigé version B",
+   "desc": "Réponses et manipulations.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "6ᵉ · Bilan 1 : Les homophones",
+   "pages": 1
+  },
+  {
+   "id": "ev-homo-cor-c",
+   "titre": "Homophones · Corrigé version C (allégée)",
+   "desc": "Réponses et manipulations.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "6ᵉ · Bilan 1 : Les homophones",
+   "pages": 1
+  }
+ ],
+ "p-methode-fiches-affiches-et-cartes-mentales": [
+  {
+   "id": "homophones-petites-fiches",
+   "titre": "Les homophones : a / à, et / est, sa / ça, son / sont",
+   "desc": "Quatre petites fiches à découper et à coller : la manipulation pour choisir, et un exemple à compléter.",
+   "niv": [
+    "6",
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Homophones",
+   "pages": 1
+  }
+ ],
+ "p-langue-chantiers": [
+  {
+   "id": "chantiers-6e",
+   "titre": "Chantiers de grammaire — 6ᵉ (2026-2027)",
+   "desc": "Les cinq chantiers, la méthode commune et les pistes de la NRP.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "afficher": true
+  },
+  {
+   "id": "c0-conduite",
+   "titre": "C0 · Conduite de l’enseignant",
+   "desc": "Déroulé minuté, corrigés, prolongements.",
+   "ext": "md",
+   "niv": [
+    "6"
+   ],
+   "rub": "C0 · Les mille costumes du son [é]"
+  },
+  {
+   "id": "c0-plan",
+   "titre": "C0 · Plan de travail du groupe (A3 recto verso)",
+   "desc": "Une feuille par groupe.",
+   "ext": "pdf",
+   "niv": [
+    "6"
+   ],
+   "rub": "C0 · Les mille costumes du son [é]",
+   "pages": 2
+  },
+  {
+   "id": "c0-materiel",
+   "titre": "C0 · Matériel : planche du texte et étiquettes (A4)",
+   "desc": "Une planche par groupe, à découper.",
+   "ext": "pdf",
+   "niv": [
+    "6"
+   ],
+   "rub": "C0 · Les mille costumes du son [é]",
+   "pages": 2
+  },
+  {
+   "id": "c0-bilan",
+   "titre": "C0 · Bilan « en 68 graphies » (document de M. Lesage)",
+   "desc": "Un par élève, après la séance 1.",
+   "ext": "pdf",
+   "niv": [
+    "6"
+   ],
+   "rub": "C0 · Les mille costumes du son [é]",
+   "pages": 1
+  },
+  {
+   "id": "c2-conduite",
+   "titre": "C2 · Conduite de l’enseignant",
+   "desc": "Déroulé minuté, rôles, différenciation et corrigés.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "C2 · L’inventaire de la Barbe-Bleue"
+  },
+  {
+   "id": "c2-plan",
+   "titre": "C2 · Plan de travail du groupe (A3 recto verso)",
+   "desc": "Une feuille par groupe.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C2 · L’inventaire de la Barbe-Bleue",
+   "pages": 2
+  },
+  {
+   "id": "c2-fiche",
+   "titre": "C2 · Fiche élève : la règle et le ticket de sortie (A4)",
+   "desc": "Une feuille par élève.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C2 · L’inventaire de la Barbe-Bleue",
+   "pages": 1
+  },
+  {
+   "id": "c2-materiel",
+   "titre": "C2 · Matériel à découper (A4)",
+   "desc": "Étiquettes, cartes et grille de vérification.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C2 · L’inventaire de la Barbe-Bleue",
+   "pages": 2
+  },
+  {
+   "id": "c3-conduite",
+   "titre": "C3 · Conduite de l’enseignant",
+   "desc": "Déroulé minuté, corrigés, différenciation, points de vigilance.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "C3 · Ce que le Cyclope ne peut pas effacer"
+  },
+  {
+   "id": "c3-plan",
+   "titre": "C3 · Plan de travail du groupe (A3 recto verso)",
+   "desc": "Une feuille par groupe.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C3 · Ce que le Cyclope ne peut pas effacer",
+   "pages": 2
+  },
+  {
+   "id": "c3-fiche",
+   "titre": "C3 · Fiche élève : la règle et le ticket de sortie (A4)",
+   "desc": "Une feuille par élève.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C3 · Ce que le Cyclope ne peut pas effacer",
+   "pages": 1
+  },
+  {
+   "id": "c3-materiel",
+   "titre": "C3 · Matériel à découper (A4)",
+   "desc": "Douze étiquettes d’Homère, cartes verbes et cartes compléments.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C3 · Ce que le Cyclope ne peut pas effacer",
+   "pages": 2
+  },
+  {
+   "id": "c4-conduite",
+   "titre": "C4 · Conduite de l’enseignant",
+   "desc": "Déroulé minuté, corrigés, différenciation, points de vigilance.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "C4 · L’enquête de Renart"
+  },
+  {
+   "id": "c4-plan",
+   "titre": "C4 · Plan de travail du groupe (A3 recto verso)",
+   "desc": "Une feuille par groupe.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C4 · L’enquête de Renart",
+   "pages": 2
+  },
+  {
+   "id": "c4-fiche",
+   "titre": "C4 · Fiche élève : la règle et le ticket de sortie (A4)",
+   "desc": "Une feuille par élève.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C4 · L’enquête de Renart",
+   "pages": 1
+  },
+  {
+   "id": "c4-materiel",
+   "titre": "C4 · Matériel à découper (A4)",
+   "desc": "Cartes verbes, mots pour commencer, grilles de vérification.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C4 · L’enquête de Renart",
+   "pages": 2
+  },
+  {
+   "id": "c4-planche",
+   "titre": "C4 · Planche illustrée à projeter (correction)",
+   "desc": "Le décor en rouge, les actions en bleu.",
+   "niv": [
+    "6"
+   ],
+   "ext": "jpg",
+   "rub": "C4 · L’enquête de Renart"
+  },
+  {
+   "id": "c5-conduite",
+   "titre": "C5 · Conduite de l’enseignant",
+   "desc": "Déroulé minuté, corrigés, points de vigilance.",
+   "ext": "md",
+   "niv": [
+    "6"
+   ],
+   "rub": "C5 · Les phrases du Renard"
+  },
+  {
+   "id": "c5-plan",
+   "titre": "C5 · Plan de travail du groupe (A3 recto verso)",
+   "desc": "Une feuille par groupe.",
+   "ext": "pdf",
+   "niv": [
+    "6"
+   ],
+   "rub": "C5 · Les phrases du Renard",
+   "pages": 2
+  },
+  {
+   "id": "c5-materiel",
+   "titre": "C5 · Matériel : étiquettes, situations, tickets (A4)",
+   "desc": "Étiquettes et cartes à découper, tickets de sortie.",
+   "ext": "pdf",
+   "niv": [
+    "6"
+   ],
+   "rub": "C5 · Les phrases du Renard",
+   "pages": 3
+  }
+ ],
+ "p-latin-et-antiquite-progression": [
+  {
+   "id": "prog-5e-lca",
+   "titre": "Progression annuelle de LCA latin — 5ᵉ (2026-2027)",
+   "desc": "Six séquences de civilisation romaine et les rappels de langue.",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "afficher": true
+  },
+  {
+   "id": "l5-s3-corpus-epitaphes",
+   "titre": "Corpus de la séquence 3 — Le musée des stèles",
+   "desc": "Document de la séquence.",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Le musée des stèles"
+  },
+  {
+   "id": "l5-s3-rappels-de-langue",
+   "titre": "Rappels de langue de la séquence 3 — du français au latin",
+   "desc": "Document de la séquence.",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Le musée des stèles"
+  },
+  {
+   "id": "l5-s3-seance-01",
+   "titre": "Séance 1 — Une vie en trois lignes",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Le musée des stèles"
+  },
+  {
+   "id": "l5-s3-seance-02",
+   "titre": "Séance 2 — L’atelier des épigraphistes",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Le musée des stèles"
+  },
+  {
+   "id": "l5-s3-seance-03",
+   "titre": "Séance 3 — Les noms d’une famille",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Le musée des stèles"
+  },
+  {
+   "id": "l5-s3-seance-04",
+   "titre": "Séance 4 — Fils de qui ? Le génitif sur les pierres",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Le musée des stèles"
+  },
+  {
+   "id": "l5-s3-seance-05",
+   "titre": "Séance 5 — Grandir à Rome : la lettre et la pierre",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Le musée des stèles"
+  },
+  {
+   "id": "l5-s3-seance-06",
+   "titre": "Séance 6 — Pour qui est la stèle ? Le datif et le premier jet de l’épitaphe",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Le musée des stèles"
+  },
+  {
+   "id": "l5-s3-seance-07",
+   "titre": "Séance 7 — Maitres et esclaves",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Le musée des stèles"
+  },
+  {
+   "id": "l5-s3-seance-08",
+   "titre": "Séance 8 — Le conseil de famille",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Le musée des stèles"
+  },
+  {
+   "id": "l5-s3-seance-09",
+   "titre": "Séance 9 — Graver et exposer",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Le musée des stèles"
+  },
+  {
+   "id": "l5-s3-seance-10",
+   "titre": "Séance 10 — Évaluation finale : lire une épitaphe inconnue",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Le musée des stèles"
+  },
+  {
+   "id": "l5-s3-fiche-01-la-pierre-qui-parle",
+   "titre": "Fiche · Fiche 1 — La pierre qui parle",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Le musée des stèles",
+   "pages": 2
+  },
+  {
+   "id": "l5-s3-fiche-02-aide-memoire-epigraphiste",
+   "titre": "Fiche · Fiche 2 — L’aide-mémoire de l’épigraphiste",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Le musée des stèles",
+   "pages": 2
+  },
+  {
+   "id": "l5-s3-fiche-03-notre-famille-romaine",
+   "titre": "Fiche · Fiche 3 — Notre famille romaine",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Le musée des stèles",
+   "pages": 2
+  },
+  {
+   "id": "l5-s3-fiche-04-fils-de-qui",
+   "titre": "Fiche · Fiche 4 — Fils de qui ?",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Le musée des stèles",
+   "pages": 2
+  },
+  {
+   "id": "l5-s3-fiche-05-la-lettre-et-la-pierre",
+   "titre": "Fiche · Fiche 5 — La lettre et la pierre",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Le musée des stèles",
+   "pages": 2
+  },
+  {
+   "id": "l5-s3-fiche-06-pour-qui-est-la-stele",
+   "titre": "Fiche · Fiche 6 — Pour qui est la stèle ?",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Le musée des stèles",
+   "pages": 2
+  },
+  {
+   "id": "l5-s3-fiche-07-trois-objets-trois-vies",
+   "titre": "Fiche · Fiche 7 — Trois objets, trois vies",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Le musée des stèles",
+   "pages": 2
+  },
+  {
+   "id": "l5-s3-fiche-08-le-conseil-de-famille",
+   "titre": "Fiche · Fiche 8 — Le conseil de famille",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Le musée des stèles",
+   "pages": 2
+  },
+  {
+   "id": "l5-s3-fiche-09-graver-et-exposer",
+   "titre": "Fiche · Fiche 9 — Graver et exposer",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Le musée des stèles",
+   "pages": 2
+  },
+  {
+   "id": "l5-s3-fiche-10-evaluation-accompagnee",
+   "titre": "Fiche · Fiche 10 — Évaluation (version accompagnée)",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Le musée des stèles",
+   "pages": 2
+  },
+  {
+   "id": "l5-s3-fiche-10-evaluation",
+   "titre": "Fiche · Fiche 10 — Évaluation",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Le musée des stèles",
+   "pages": 2
+  },
+  {
+   "id": "l5-s4-corpus-textes",
+   "titre": "Corpus de la séquence 4 — L’audioguide de Pompéi",
+   "desc": "Document de la séquence.",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-rappels-de-langue",
+   "titre": "Rappels de langue de la séquence 4 — du français au latin",
+   "desc": "Document de la séquence.",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-seance-01",
+   "titre": "Séance 1 — Une ville figée",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-seance-02",
+   "titre": "Séance 2 — Vulcain et le volcan",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-seance-03",
+   "titre": "Séance 3 — Entrer dans une domus",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-seance-04",
+   "titre": "Séance 4 — Cave canem : chez Trimalcion",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-seance-05",
+   "titre": "Séance 5 — Vivre dans une insula",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-seance-06",
+   "titre": "Séance 6 — Débat : pourquoi vivre en ville ?",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-seance-07",
+   "titre": "Séance 7 — La ville publique : forum, thermes, thermopolium",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-seance-08",
+   "titre": "Séance 8 — Les murs parlent : graffitis et mythes peints",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-seance-09",
+   "titre": "Séance 9 — Écrire la piste",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-seance-10",
+   "titre": "Séance 10 — Répéter avec la grille",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-seance-11",
+   "titre": "Séance 11 — Enregistrer et publier",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-seance-12",
+   "titre": "Séance 12 — Oral évalué et écoute collective",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-fiche-01-le-nuage-en-forme-de-pin",
+   "titre": "Fiche · Fiche 1 — Le nuage en forme de pin",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · L’audioguide de Pompéi",
+   "pages": 2
+  },
+  {
+   "id": "l5-s4-fiche-02-vulcain-et-le-volcan",
+   "titre": "Fiche · Fiche 2 — Vulcain et le volcan",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · L’audioguide de Pompéi",
+   "pages": 2
+  },
+  {
+   "id": "l5-s4-fiche-03-le-puzzle-de-la-domus",
+   "titre": "Fiche · Fiche 3 — Le puzzle de la domus",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · L’audioguide de Pompéi",
+   "pages": 2
+  },
+  {
+   "id": "l5-s4-fiche-04-attention-au-chien",
+   "titre": "Fiche · Fiche 4 — Attention au chien !",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · L’audioguide de Pompéi",
+   "pages": 2
+  },
+  {
+   "id": "l5-s4-fiche-05-le-bruit-de-rome",
+   "titre": "Fiche · Fiche 5 — Le bruit de Rome",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · L’audioguide de Pompéi",
+   "pages": 2
+  },
+  {
+   "id": "l5-s4-fiche-06-ou-sommes-nous",
+   "titre": "Fiche · Fiche 6 — Où sommes-nous ?",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · L’audioguide de Pompéi",
+   "pages": 2
+  },
+  {
+   "id": "l5-s4-fiche-07-le-carnet-denquete",
+   "titre": "Fiche · Fiche 7 — Le carnet d’enquête",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · L’audioguide de Pompéi",
+   "pages": 2
+  },
+  {
+   "id": "l5-s4-fiche-08-les-murs-de-pompei",
+   "titre": "Fiche · Fiche 8 — Les murs de Pompéi",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · L’audioguide de Pompéi",
+   "pages": 2
+  },
+  {
+   "id": "l5-s4-fiche-09-le-canevas-de-la-piste",
+   "titre": "Fiche · Fiche 9 — Le canevas de la piste",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · L’audioguide de Pompéi",
+   "pages": 1
+  },
+  {
+   "id": "l5-s4-fiche-10-la-grille-de-loral",
+   "titre": "Fiche · Fiche 10 — La grille de l’oral",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · L’audioguide de Pompéi",
+   "pages": 2
+  },
+  {
+   "id": "l5-s5-corpus-ovide",
+   "titre": "Corpus de la séquence 5 — Les Métamorphoses de la classe",
+   "desc": "Document de la séquence.",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-rappels-de-langue",
+   "titre": "Rappels de langue de la séquence 5 — du français au latin",
+   "desc": "Document de la séquence.",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-seance-01",
+   "titre": "Séance 1 — Primus amor Phoebi : Apollon et Daphné",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-seance-02",
+   "titre": "Séance 2 — La métamorphose de Daphné",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-seance-03",
+   "titre": "Séance 3 — Dire non",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-seance-04",
+   "titre": "Séance 4 — Prométhée façonne l’homme",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-seance-05",
+   "titre": "Séance 5 — Pyrame et Thisbé",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-seance-06",
+   "titre": "Séance 6 — Écho et Narcisse",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-seance-07",
+   "titre": "Séance 7 — Orphée et Eurydice",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-seance-08",
+   "titre": "Séance 8 — Pygmalion ; choisir son mythe",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-seance-09",
+   "titre": "Séance 9 — Réécrire : le premier jet",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-seance-10",
+   "titre": "Séance 10 — Relire et réécrire",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-seance-11",
+   "titre": "Séance 11 — Illustrer et publier",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-seance-12",
+   "titre": "Séance 12 — Évaluation : comprendre un mythe et réécrire sa fin",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe"
+  },
+  {
+   "id": "l5-s5-fiche-01-le-premier-amour-dapollon",
+   "titre": "Fiche · Fiche 1 — Le premier amour d’Apollon",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe",
+   "pages": 2
+  },
+  {
+   "id": "l5-s5-fiche-02-devenir-laurier",
+   "titre": "Fiche · Fiche 2 — Devenir laurier",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe",
+   "pages": 2
+  },
+  {
+   "id": "l5-s5-fiche-03-qui-decide",
+   "titre": "Fiche · Fiche 3 — Qui décide ?",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe",
+   "pages": 2
+  },
+  {
+   "id": "l5-s5-fiche-04-faconner-tourner-sculpter",
+   "titre": "Fiche · Fiche 4 — Façonner, tourner, sculpter",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe",
+   "pages": 2
+  },
+  {
+   "id": "l5-s5-fiche-05-le-mur-et-le-murier",
+   "titre": "Fiche · Fiche 5 — Le mur et le murier",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe",
+   "pages": 2
+  },
+  {
+   "id": "l5-s5-fiche-06-la-voix-et-le-reflet",
+   "titre": "Fiche · Fiche 6 — La voix et le reflet",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe",
+   "pages": 2
+  },
+  {
+   "id": "l5-s5-fiche-07-ne-te-retourne-pas",
+   "titre": "Fiche · Fiche 7 — Ne te retourne pas",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe",
+   "pages": 2
+  },
+  {
+   "id": "l5-s5-fiche-08-le-canevas-de-reecriture",
+   "titre": "Fiche · Fiche 8 — Le canevas de réécriture",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe",
+   "pages": 2
+  },
+  {
+   "id": "l5-s5-fiche-09-evaluation-accompagnee",
+   "titre": "Fiche · Fiche 9 — Évaluation (version accompagnée)",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe",
+   "pages": 2
+  },
+  {
+   "id": "l5-s5-fiche-09-evaluation",
+   "titre": "Fiche · Fiche 9 — Évaluation",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe",
+   "pages": 2
+  },
+  {
+   "id": "l5-s6-corpus-plaute",
+   "titre": "Corpus de la séquence 6 — Plaute sur scène",
+   "desc": "Document de la séquence.",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Plaute sur scène"
+  },
+  {
+   "id": "l5-s6-rappels-de-langue",
+   "titre": "Rappels de langue de la séquence 6 — du français au latin",
+   "desc": "Document de la séquence.",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Plaute sur scène"
+  },
+  {
+   "id": "l5-s6-seance-01",
+   "titre": "Séance 1 — Euclion et sa marmite",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Plaute sur scène"
+  },
+  {
+   "id": "l5-s6-seance-02",
+   "titre": "Séance 2 — Le théâtre à Rome",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Plaute sur scène"
+  },
+  {
+   "id": "l5-s6-seance-03",
+   "titre": "Séance 3 — « Exi, inquam ! »",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Plaute sur scène"
+  },
+  {
+   "id": "l5-s6-seance-04",
+   "titre": "Séance 4 — Harpagon, petit-fils d’Euclion",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Plaute sur scène"
+  },
+  {
+   "id": "l5-s6-seance-05",
+   "titre": "Séance 5 — « Au voleur ! »",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Plaute sur scène"
+  },
+  {
+   "id": "l5-s6-seance-06",
+   "titre": "Séance 6 — Préparer notre scène",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Plaute sur scène"
+  },
+  {
+   "id": "l5-s6-seance-07",
+   "titre": "Séance 7 — Répétition générale",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Plaute sur scène"
+  },
+  {
+   "id": "l5-s6-seance-08",
+   "titre": "Séance 8 — Jouer et dire au revoir",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 6 · Plaute sur scène"
+  },
+  {
+   "id": "l5-s6-fiche-01-le-lare-et-la-marmite",
+   "titre": "Fiche · Fiche 1 — Le Lare et la marmite",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Plaute sur scène",
+   "pages": 2
+  },
+  {
+   "id": "l5-s6-fiche-02-au-theatre-a-rome",
+   "titre": "Fiche · Fiche 2 — Au théâtre, à Rome",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Plaute sur scène",
+   "pages": 2
+  },
+  {
+   "id": "l5-s6-fiche-03-exi-inquam",
+   "titre": "Fiche · Fiche 3 — « Exi, inquam ! »",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Plaute sur scène",
+   "pages": 2
+  },
+  {
+   "id": "l5-s6-fiche-04-montre-moi-tes-mains",
+   "titre": "Fiche · Fiche 4 — Montre-moi tes mains",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Plaute sur scène",
+   "pages": 2
+  },
+  {
+   "id": "l5-s6-fiche-05-au-voleur",
+   "titre": "Fiche · Fiche 5 — Au voleur !",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Plaute sur scène",
+   "pages": 2
+  },
+  {
+   "id": "l5-s6-fiche-06-notre-scene",
+   "titre": "Fiche · Fiche 6 — Notre scène",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Plaute sur scène",
+   "pages": 2
+  },
+  {
+   "id": "l5-s6-fiche-07-la-grille-du-spectacle",
+   "titre": "Fiche · Fiche 7 — La grille du spectacle",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Plaute sur scène",
+   "pages": 1
+  }
+ ],
+ "p-litterature-6--progression": [
   {
    "id": "prog-6e",
    "titre": "Progression annuelle de littérature — 6ᵉ (2026-2027)",
@@ -2428,1309 +3731,6 @@
    "ext": "pdf",
    "rub": "Séquence 6 · Le bestiaire enchanté (version courte)",
    "pages": 2
-  }
- ],
- "p-langue-evaluations": [
-  {
-   "id": "ev-mn1-sujet",
-   "titre": "La course de Plume · Sujet",
-   "desc": "Texte à compléter avec dix mots, barème sur 10 + 2.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "6ᵉ · Mots nouveaux 1 : La course de Plume",
-   "pages": 1
-  },
-  {
-   "id": "ev-mn1-dys",
-   "titre": "La course de Plume · Version Dys",
-   "desc": "Phrase par phrase, police OpenDyslexic, sur deux pages.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "6ᵉ · Mots nouveaux 1 : La course de Plume",
-   "pages": 2
-  },
-  {
-   "id": "ev-mn1-corrige",
-   "titre": "La course de Plume · Corrigé",
-   "desc": "Mots attendus et accords du bonus.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "6ᵉ · Mots nouveaux 1 : La course de Plume",
-   "pages": 1
-  },
-  {
-   "id": "ev-mn1-corrige-dys",
-   "titre": "La course de Plume · Corrigé de la version Dys",
-   "desc": "Même mise en page que la version Dys, réponses en bleu.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "6ᵉ · Mots nouveaux 1 : La course de Plume",
-   "pages": 2
-  },
-  {
-   "id": "ev-mn2-sujet",
-   "titre": "La foire de Beaulieu · Sujet",
-   "desc": "Texte à compléter avec treize mots.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "6ᵉ · Mots nouveaux 2 : La foire de Beaulieu",
-   "pages": 1
-  },
-  {
-   "id": "ev-mn2-dys",
-   "titre": "La foire de Beaulieu · Version Dys",
-   "desc": "Numéros à placer dans les cases, sur deux pages.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "6ᵉ · Mots nouveaux 2 : La foire de Beaulieu",
-   "pages": 2
-  },
-  {
-   "id": "ev-mn2-corrige",
-   "titre": "La foire de Beaulieu · Corrigé",
-   "desc": "Mots attendus et accords.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "6ᵉ · Mots nouveaux 2 : La foire de Beaulieu",
-   "pages": 1
-  },
-  {
-   "id": "ev-mn2-corrige-dys",
-   "titre": "La foire de Beaulieu · Corrigé de la version Dys",
-   "desc": "Numéros attendus et formes à entourer.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "6ᵉ · Mots nouveaux 2 : La foire de Beaulieu",
-   "pages": 2
-  },
-  {
-   "id": "ev-homo-sujets",
-   "titre": "Homophones · Sujets (A, A dys, B, C allégée)",
-   "desc": "Le fichier Word des quatre versions.",
-   "niv": [
-    "6"
-   ],
-   "ext": "docx",
-   "rub": "6ᵉ · Bilan 1 : Les homophones"
-  },
-  {
-   "id": "ev-homo-cor-a",
-   "titre": "Homophones · Corrigé version A (et A dys)",
-   "desc": "Réponses et manipulations.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "6ᵉ · Bilan 1 : Les homophones",
-   "pages": 1
-  },
-  {
-   "id": "ev-homo-cor-b",
-   "titre": "Homophones · Corrigé version B",
-   "desc": "Réponses et manipulations.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "6ᵉ · Bilan 1 : Les homophones",
-   "pages": 1
-  },
-  {
-   "id": "ev-homo-cor-c",
-   "titre": "Homophones · Corrigé version C (allégée)",
-   "desc": "Réponses et manipulations.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "6ᵉ · Bilan 1 : Les homophones",
-   "pages": 1
-  }
- ],
- "p-methode-fiches-affiches-et-cartes-mentales": [
-  {
-   "id": "homophones-petites-fiches",
-   "titre": "Les homophones : a / à, et / est, sa / ça, son / sont",
-   "desc": "Quatre petites fiches à découper et à coller : la manipulation pour choisir, et un exemple à compléter.",
-   "niv": [
-    "6",
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Homophones",
-   "pages": 1
-  }
- ],
- "p-langue-chantiers": [
-  {
-   "id": "chantiers-6e",
-   "titre": "Chantiers de grammaire — 6ᵉ (2026-2027)",
-   "desc": "Les cinq chantiers, la méthode commune et les pistes de la NRP.",
-   "niv": [
-    "6"
-   ],
-   "ext": "md",
-   "afficher": true
-  },
-  {
-   "id": "c0-conduite",
-   "titre": "C0 · Conduite de l’enseignant",
-   "desc": "Déroulé minuté, corrigés, prolongements.",
-   "ext": "md",
-   "niv": [
-    "6"
-   ],
-   "rub": "C0 · Les mille costumes du son [é]"
-  },
-  {
-   "id": "c0-plan",
-   "titre": "C0 · Plan de travail du groupe (A3 recto verso)",
-   "desc": "Une feuille par groupe.",
-   "ext": "pdf",
-   "niv": [
-    "6"
-   ],
-   "rub": "C0 · Les mille costumes du son [é]",
-   "pages": 2
-  },
-  {
-   "id": "c0-materiel",
-   "titre": "C0 · Matériel : planche du texte et étiquettes (A4)",
-   "desc": "Une planche par groupe, à découper.",
-   "ext": "pdf",
-   "niv": [
-    "6"
-   ],
-   "rub": "C0 · Les mille costumes du son [é]",
-   "pages": 2
-  },
-  {
-   "id": "c0-bilan",
-   "titre": "C0 · Bilan « en 68 graphies » (document de M. Lesage)",
-   "desc": "Un par élève, après la séance 1.",
-   "ext": "pdf",
-   "niv": [
-    "6"
-   ],
-   "rub": "C0 · Les mille costumes du son [é]",
-   "pages": 1
-  },
-  {
-   "id": "c2-conduite",
-   "titre": "C2 · Conduite de l’enseignant",
-   "desc": "Déroulé minuté, rôles, différenciation et corrigés.",
-   "niv": [
-    "6"
-   ],
-   "ext": "md",
-   "rub": "C2 · L’inventaire de la Barbe-Bleue"
-  },
-  {
-   "id": "c2-plan",
-   "titre": "C2 · Plan de travail du groupe (A3 recto verso)",
-   "desc": "Une feuille par groupe.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "C2 · L’inventaire de la Barbe-Bleue",
-   "pages": 2
-  },
-  {
-   "id": "c2-fiche",
-   "titre": "C2 · Fiche élève : la règle et le ticket de sortie (A4)",
-   "desc": "Une feuille par élève.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "C2 · L’inventaire de la Barbe-Bleue",
-   "pages": 1
-  },
-  {
-   "id": "c2-materiel",
-   "titre": "C2 · Matériel à découper (A4)",
-   "desc": "Étiquettes, cartes et grille de vérification.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "C2 · L’inventaire de la Barbe-Bleue",
-   "pages": 2
-  },
-  {
-   "id": "c3-conduite",
-   "titre": "C3 · Conduite de l’enseignant",
-   "desc": "Déroulé minuté, corrigés, différenciation, points de vigilance.",
-   "niv": [
-    "6"
-   ],
-   "ext": "md",
-   "rub": "C3 · Ce que le Cyclope ne peut pas effacer"
-  },
-  {
-   "id": "c3-plan",
-   "titre": "C3 · Plan de travail du groupe (A3 recto verso)",
-   "desc": "Une feuille par groupe.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "C3 · Ce que le Cyclope ne peut pas effacer",
-   "pages": 2
-  },
-  {
-   "id": "c3-fiche",
-   "titre": "C3 · Fiche élève : la règle et le ticket de sortie (A4)",
-   "desc": "Une feuille par élève.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "C3 · Ce que le Cyclope ne peut pas effacer",
-   "pages": 1
-  },
-  {
-   "id": "c3-materiel",
-   "titre": "C3 · Matériel à découper (A4)",
-   "desc": "Douze étiquettes d’Homère, cartes verbes et cartes compléments.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "C3 · Ce que le Cyclope ne peut pas effacer",
-   "pages": 2
-  },
-  {
-   "id": "c4-conduite",
-   "titre": "C4 · Conduite de l’enseignant",
-   "desc": "Déroulé minuté, corrigés, différenciation, points de vigilance.",
-   "niv": [
-    "6"
-   ],
-   "ext": "md",
-   "rub": "C4 · L’enquête de Renart"
-  },
-  {
-   "id": "c4-plan",
-   "titre": "C4 · Plan de travail du groupe (A3 recto verso)",
-   "desc": "Une feuille par groupe.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "C4 · L’enquête de Renart",
-   "pages": 2
-  },
-  {
-   "id": "c4-fiche",
-   "titre": "C4 · Fiche élève : la règle et le ticket de sortie (A4)",
-   "desc": "Une feuille par élève.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "C4 · L’enquête de Renart",
-   "pages": 1
-  },
-  {
-   "id": "c4-materiel",
-   "titre": "C4 · Matériel à découper (A4)",
-   "desc": "Cartes verbes, mots pour commencer, grilles de vérification.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "C4 · L’enquête de Renart",
-   "pages": 2
-  },
-  {
-   "id": "c4-planche",
-   "titre": "C4 · Planche illustrée à projeter (correction)",
-   "desc": "Le décor en rouge, les actions en bleu.",
-   "niv": [
-    "6"
-   ],
-   "ext": "jpg",
-   "rub": "C4 · L’enquête de Renart"
-  },
-  {
-   "id": "c5-conduite",
-   "titre": "C5 · Conduite de l’enseignant",
-   "desc": "Déroulé minuté, corrigés, points de vigilance.",
-   "ext": "md",
-   "niv": [
-    "6"
-   ],
-   "rub": "C5 · Les phrases du Renard"
-  },
-  {
-   "id": "c5-plan",
-   "titre": "C5 · Plan de travail du groupe (A3 recto verso)",
-   "desc": "Une feuille par groupe.",
-   "ext": "pdf",
-   "niv": [
-    "6"
-   ],
-   "rub": "C5 · Les phrases du Renard",
-   "pages": 2
-  },
-  {
-   "id": "c5-materiel",
-   "titre": "C5 · Matériel : étiquettes, situations, tickets (A4)",
-   "desc": "Étiquettes et cartes à découper, tickets de sortie.",
-   "ext": "pdf",
-   "niv": [
-    "6"
-   ],
-   "rub": "C5 · Les phrases du Renard",
-   "pages": 3
-  }
- ],
- "p-latin-et-antiquite-progression": [
-  {
-   "id": "prog-5e-lca",
-   "titre": "Progression annuelle de LCA latin — 5ᵉ (2026-2027)",
-   "desc": "Six séquences de civilisation romaine et les rappels de langue.",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "afficher": true
-  },
-  {
-   "id": "l5-s3-corpus-epitaphes",
-   "titre": "Corpus de la séquence 3 — Le musée des stèles",
-   "desc": "Document de la séquence.",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 3 · Le musée des stèles"
-  },
-  {
-   "id": "l5-s3-rappels-de-langue",
-   "titre": "Rappels de langue de la séquence 3 — du français au latin",
-   "desc": "Document de la séquence.",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 3 · Le musée des stèles"
-  },
-  {
-   "id": "l5-s3-seance-01",
-   "titre": "Séance 1 — Une vie en trois lignes",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 3 · Le musée des stèles"
-  },
-  {
-   "id": "l5-s3-seance-02",
-   "titre": "Séance 2 — L’atelier des épigraphistes",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 3 · Le musée des stèles"
-  },
-  {
-   "id": "l5-s3-seance-03",
-   "titre": "Séance 3 — Les noms d’une famille",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 3 · Le musée des stèles"
-  },
-  {
-   "id": "l5-s3-seance-04",
-   "titre": "Séance 4 — Fils de qui ? Le génitif sur les pierres",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 3 · Le musée des stèles"
-  },
-  {
-   "id": "l5-s3-seance-05",
-   "titre": "Séance 5 — Grandir à Rome : la lettre et la pierre",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 3 · Le musée des stèles"
-  },
-  {
-   "id": "l5-s3-seance-06",
-   "titre": "Séance 6 — Pour qui est la stèle ? Le datif et le premier jet de l’épitaphe",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 3 · Le musée des stèles"
-  },
-  {
-   "id": "l5-s3-seance-07",
-   "titre": "Séance 7 — Maitres et esclaves",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 3 · Le musée des stèles"
-  },
-  {
-   "id": "l5-s3-seance-08",
-   "titre": "Séance 8 — Le conseil de famille",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 3 · Le musée des stèles"
-  },
-  {
-   "id": "l5-s3-seance-09",
-   "titre": "Séance 9 — Graver et exposer",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 3 · Le musée des stèles"
-  },
-  {
-   "id": "l5-s3-seance-10",
-   "titre": "Séance 10 — Évaluation finale : lire une épitaphe inconnue",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 3 · Le musée des stèles"
-  },
-  {
-   "id": "l5-s3-fiche-01-la-pierre-qui-parle",
-   "titre": "Fiche · Fiche 1 — La pierre qui parle",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 3 · Le musée des stèles",
-   "pages": 2
-  },
-  {
-   "id": "l5-s3-fiche-02-aide-memoire-epigraphiste",
-   "titre": "Fiche · Fiche 2 — L’aide-mémoire de l’épigraphiste",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 3 · Le musée des stèles",
-   "pages": 2
-  },
-  {
-   "id": "l5-s3-fiche-03-notre-famille-romaine",
-   "titre": "Fiche · Fiche 3 — Notre famille romaine",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 3 · Le musée des stèles",
-   "pages": 2
-  },
-  {
-   "id": "l5-s3-fiche-04-fils-de-qui",
-   "titre": "Fiche · Fiche 4 — Fils de qui ?",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 3 · Le musée des stèles",
-   "pages": 2
-  },
-  {
-   "id": "l5-s3-fiche-05-la-lettre-et-la-pierre",
-   "titre": "Fiche · Fiche 5 — La lettre et la pierre",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 3 · Le musée des stèles",
-   "pages": 2
-  },
-  {
-   "id": "l5-s3-fiche-06-pour-qui-est-la-stele",
-   "titre": "Fiche · Fiche 6 — Pour qui est la stèle ?",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 3 · Le musée des stèles",
-   "pages": 2
-  },
-  {
-   "id": "l5-s3-fiche-07-trois-objets-trois-vies",
-   "titre": "Fiche · Fiche 7 — Trois objets, trois vies",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 3 · Le musée des stèles",
-   "pages": 2
-  },
-  {
-   "id": "l5-s3-fiche-08-le-conseil-de-famille",
-   "titre": "Fiche · Fiche 8 — Le conseil de famille",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 3 · Le musée des stèles",
-   "pages": 2
-  },
-  {
-   "id": "l5-s3-fiche-09-graver-et-exposer",
-   "titre": "Fiche · Fiche 9 — Graver et exposer",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 3 · Le musée des stèles",
-   "pages": 2
-  },
-  {
-   "id": "l5-s3-fiche-10-evaluation-accompagnee",
-   "titre": "Fiche · Fiche 10 — Évaluation (version accompagnée)",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 3 · Le musée des stèles",
-   "pages": 2
-  },
-  {
-   "id": "l5-s3-fiche-10-evaluation",
-   "titre": "Fiche · Fiche 10 — Évaluation",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 3 · Le musée des stèles",
-   "pages": 2
-  },
-  {
-   "id": "l5-s4-corpus-textes",
-   "titre": "Corpus de la séquence 4 — L’audioguide de Pompéi",
-   "desc": "Document de la séquence.",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 4 · L’audioguide de Pompéi"
-  },
-  {
-   "id": "l5-s4-rappels-de-langue",
-   "titre": "Rappels de langue de la séquence 4 — du français au latin",
-   "desc": "Document de la séquence.",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 4 · L’audioguide de Pompéi"
-  },
-  {
-   "id": "l5-s4-seance-01",
-   "titre": "Séance 1 — Une ville figée",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 4 · L’audioguide de Pompéi"
-  },
-  {
-   "id": "l5-s4-seance-02",
-   "titre": "Séance 2 — Vulcain et le volcan",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 4 · L’audioguide de Pompéi"
-  },
-  {
-   "id": "l5-s4-seance-03",
-   "titre": "Séance 3 — Entrer dans une domus",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 4 · L’audioguide de Pompéi"
-  },
-  {
-   "id": "l5-s4-seance-04",
-   "titre": "Séance 4 — Cave canem : chez Trimalcion",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 4 · L’audioguide de Pompéi"
-  },
-  {
-   "id": "l5-s4-seance-05",
-   "titre": "Séance 5 — Vivre dans une insula",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 4 · L’audioguide de Pompéi"
-  },
-  {
-   "id": "l5-s4-seance-06",
-   "titre": "Séance 6 — Débat : pourquoi vivre en ville ?",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 4 · L’audioguide de Pompéi"
-  },
-  {
-   "id": "l5-s4-seance-07",
-   "titre": "Séance 7 — La ville publique : forum, thermes, thermopolium",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 4 · L’audioguide de Pompéi"
-  },
-  {
-   "id": "l5-s4-seance-08",
-   "titre": "Séance 8 — Les murs parlent : graffitis et mythes peints",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 4 · L’audioguide de Pompéi"
-  },
-  {
-   "id": "l5-s4-seance-09",
-   "titre": "Séance 9 — Écrire la piste",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 4 · L’audioguide de Pompéi"
-  },
-  {
-   "id": "l5-s4-seance-10",
-   "titre": "Séance 10 — Répéter avec la grille",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 4 · L’audioguide de Pompéi"
-  },
-  {
-   "id": "l5-s4-seance-11",
-   "titre": "Séance 11 — Enregistrer et publier",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 4 · L’audioguide de Pompéi"
-  },
-  {
-   "id": "l5-s4-seance-12",
-   "titre": "Séance 12 — Oral évalué et écoute collective",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 4 · L’audioguide de Pompéi"
-  },
-  {
-   "id": "l5-s4-fiche-01-le-nuage-en-forme-de-pin",
-   "titre": "Fiche · Fiche 1 — Le nuage en forme de pin",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 4 · L’audioguide de Pompéi",
-   "pages": 2
-  },
-  {
-   "id": "l5-s4-fiche-02-vulcain-et-le-volcan",
-   "titre": "Fiche · Fiche 2 — Vulcain et le volcan",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 4 · L’audioguide de Pompéi",
-   "pages": 2
-  },
-  {
-   "id": "l5-s4-fiche-03-le-puzzle-de-la-domus",
-   "titre": "Fiche · Fiche 3 — Le puzzle de la domus",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 4 · L’audioguide de Pompéi",
-   "pages": 2
-  },
-  {
-   "id": "l5-s4-fiche-04-attention-au-chien",
-   "titre": "Fiche · Fiche 4 — Attention au chien !",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 4 · L’audioguide de Pompéi",
-   "pages": 2
-  },
-  {
-   "id": "l5-s4-fiche-05-le-bruit-de-rome",
-   "titre": "Fiche · Fiche 5 — Le bruit de Rome",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 4 · L’audioguide de Pompéi",
-   "pages": 2
-  },
-  {
-   "id": "l5-s4-fiche-06-ou-sommes-nous",
-   "titre": "Fiche · Fiche 6 — Où sommes-nous ?",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 4 · L’audioguide de Pompéi",
-   "pages": 2
-  },
-  {
-   "id": "l5-s4-fiche-07-le-carnet-denquete",
-   "titre": "Fiche · Fiche 7 — Le carnet d’enquête",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 4 · L’audioguide de Pompéi",
-   "pages": 2
-  },
-  {
-   "id": "l5-s4-fiche-08-les-murs-de-pompei",
-   "titre": "Fiche · Fiche 8 — Les murs de Pompéi",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 4 · L’audioguide de Pompéi",
-   "pages": 2
-  },
-  {
-   "id": "l5-s4-fiche-09-le-canevas-de-la-piste",
-   "titre": "Fiche · Fiche 9 — Le canevas de la piste",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 4 · L’audioguide de Pompéi",
-   "pages": 1
-  },
-  {
-   "id": "l5-s4-fiche-10-la-grille-de-loral",
-   "titre": "Fiche · Fiche 10 — La grille de l’oral",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 4 · L’audioguide de Pompéi",
-   "pages": 2
-  },
-  {
-   "id": "l5-s5-corpus-ovide",
-   "titre": "Corpus de la séquence 5 — Les Métamorphoses de la classe",
-   "desc": "Document de la séquence.",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 5 · Les Métamorphoses de la classe"
-  },
-  {
-   "id": "l5-s5-rappels-de-langue",
-   "titre": "Rappels de langue de la séquence 5 — du français au latin",
-   "desc": "Document de la séquence.",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 5 · Les Métamorphoses de la classe"
-  },
-  {
-   "id": "l5-s5-seance-01",
-   "titre": "Séance 1 — Primus amor Phoebi : Apollon et Daphné",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 5 · Les Métamorphoses de la classe"
-  },
-  {
-   "id": "l5-s5-seance-02",
-   "titre": "Séance 2 — La métamorphose de Daphné",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 5 · Les Métamorphoses de la classe"
-  },
-  {
-   "id": "l5-s5-seance-03",
-   "titre": "Séance 3 — Dire non",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 5 · Les Métamorphoses de la classe"
-  },
-  {
-   "id": "l5-s5-seance-04",
-   "titre": "Séance 4 — Prométhée façonne l’homme",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 5 · Les Métamorphoses de la classe"
-  },
-  {
-   "id": "l5-s5-seance-05",
-   "titre": "Séance 5 — Pyrame et Thisbé",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 5 · Les Métamorphoses de la classe"
-  },
-  {
-   "id": "l5-s5-seance-06",
-   "titre": "Séance 6 — Écho et Narcisse",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 5 · Les Métamorphoses de la classe"
-  },
-  {
-   "id": "l5-s5-seance-07",
-   "titre": "Séance 7 — Orphée et Eurydice",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 5 · Les Métamorphoses de la classe"
-  },
-  {
-   "id": "l5-s5-seance-08",
-   "titre": "Séance 8 — Pygmalion ; choisir son mythe",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 5 · Les Métamorphoses de la classe"
-  },
-  {
-   "id": "l5-s5-seance-09",
-   "titre": "Séance 9 — Réécrire : le premier jet",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 5 · Les Métamorphoses de la classe"
-  },
-  {
-   "id": "l5-s5-seance-10",
-   "titre": "Séance 10 — Relire et réécrire",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 5 · Les Métamorphoses de la classe"
-  },
-  {
-   "id": "l5-s5-seance-11",
-   "titre": "Séance 11 — Illustrer et publier",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 5 · Les Métamorphoses de la classe"
-  },
-  {
-   "id": "l5-s5-seance-12",
-   "titre": "Séance 12 — Évaluation : comprendre un mythe et réécrire sa fin",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 5 · Les Métamorphoses de la classe"
-  },
-  {
-   "id": "l5-s5-fiche-01-le-premier-amour-dapollon",
-   "titre": "Fiche · Fiche 1 — Le premier amour d’Apollon",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 5 · Les Métamorphoses de la classe",
-   "pages": 2
-  },
-  {
-   "id": "l5-s5-fiche-02-devenir-laurier",
-   "titre": "Fiche · Fiche 2 — Devenir laurier",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 5 · Les Métamorphoses de la classe",
-   "pages": 2
-  },
-  {
-   "id": "l5-s5-fiche-03-qui-decide",
-   "titre": "Fiche · Fiche 3 — Qui décide ?",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 5 · Les Métamorphoses de la classe",
-   "pages": 2
-  },
-  {
-   "id": "l5-s5-fiche-04-faconner-tourner-sculpter",
-   "titre": "Fiche · Fiche 4 — Façonner, tourner, sculpter",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 5 · Les Métamorphoses de la classe",
-   "pages": 2
-  },
-  {
-   "id": "l5-s5-fiche-05-le-mur-et-le-murier",
-   "titre": "Fiche · Fiche 5 — Le mur et le murier",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 5 · Les Métamorphoses de la classe",
-   "pages": 2
-  },
-  {
-   "id": "l5-s5-fiche-06-la-voix-et-le-reflet",
-   "titre": "Fiche · Fiche 6 — La voix et le reflet",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 5 · Les Métamorphoses de la classe",
-   "pages": 2
-  },
-  {
-   "id": "l5-s5-fiche-07-ne-te-retourne-pas",
-   "titre": "Fiche · Fiche 7 — Ne te retourne pas",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 5 · Les Métamorphoses de la classe",
-   "pages": 2
-  },
-  {
-   "id": "l5-s5-fiche-08-le-canevas-de-reecriture",
-   "titre": "Fiche · Fiche 8 — Le canevas de réécriture",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 5 · Les Métamorphoses de la classe",
-   "pages": 2
-  },
-  {
-   "id": "l5-s5-fiche-09-evaluation-accompagnee",
-   "titre": "Fiche · Fiche 9 — Évaluation (version accompagnée)",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 5 · Les Métamorphoses de la classe",
-   "pages": 2
-  },
-  {
-   "id": "l5-s5-fiche-09-evaluation",
-   "titre": "Fiche · Fiche 9 — Évaluation",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 5 · Les Métamorphoses de la classe",
-   "pages": 2
-  },
-  {
-   "id": "l5-s6-corpus-plaute",
-   "titre": "Corpus de la séquence 6 — Plaute sur scène",
-   "desc": "Document de la séquence.",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 6 · Plaute sur scène"
-  },
-  {
-   "id": "l5-s6-rappels-de-langue",
-   "titre": "Rappels de langue de la séquence 6 — du français au latin",
-   "desc": "Document de la séquence.",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 6 · Plaute sur scène"
-  },
-  {
-   "id": "l5-s6-seance-01",
-   "titre": "Séance 1 — Euclion et sa marmite",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 6 · Plaute sur scène"
-  },
-  {
-   "id": "l5-s6-seance-02",
-   "titre": "Séance 2 — Le théâtre à Rome",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 6 · Plaute sur scène"
-  },
-  {
-   "id": "l5-s6-seance-03",
-   "titre": "Séance 3 — « Exi, inquam ! »",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 6 · Plaute sur scène"
-  },
-  {
-   "id": "l5-s6-seance-04",
-   "titre": "Séance 4 — Harpagon, petit-fils d’Euclion",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 6 · Plaute sur scène"
-  },
-  {
-   "id": "l5-s6-seance-05",
-   "titre": "Séance 5 — « Au voleur ! »",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 6 · Plaute sur scène"
-  },
-  {
-   "id": "l5-s6-seance-06",
-   "titre": "Séance 6 — Préparer notre scène",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 6 · Plaute sur scène"
-  },
-  {
-   "id": "l5-s6-seance-07",
-   "titre": "Séance 7 — Répétition générale",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 6 · Plaute sur scène"
-  },
-  {
-   "id": "l5-s6-seance-08",
-   "titre": "Séance 8 — Jouer et dire au revoir",
-   "desc": "Déroulé, consignes et corrigés (enseignant).",
-   "niv": [
-    "5"
-   ],
-   "ext": "md",
-   "rub": "Séquence 6 · Plaute sur scène"
-  },
-  {
-   "id": "l5-s6-fiche-01-le-lare-et-la-marmite",
-   "titre": "Fiche · Fiche 1 — Le Lare et la marmite",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 6 · Plaute sur scène",
-   "pages": 2
-  },
-  {
-   "id": "l5-s6-fiche-02-au-theatre-a-rome",
-   "titre": "Fiche · Fiche 2 — Au théâtre, à Rome",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 6 · Plaute sur scène",
-   "pages": 2
-  },
-  {
-   "id": "l5-s6-fiche-03-exi-inquam",
-   "titre": "Fiche · Fiche 3 — « Exi, inquam ! »",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 6 · Plaute sur scène",
-   "pages": 2
-  },
-  {
-   "id": "l5-s6-fiche-04-montre-moi-tes-mains",
-   "titre": "Fiche · Fiche 4 — Montre-moi tes mains",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 6 · Plaute sur scène",
-   "pages": 2
-  },
-  {
-   "id": "l5-s6-fiche-05-au-voleur",
-   "titre": "Fiche · Fiche 5 — Au voleur !",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 6 · Plaute sur scène",
-   "pages": 2
-  },
-  {
-   "id": "l5-s6-fiche-06-notre-scene",
-   "titre": "Fiche · Fiche 6 — Notre scène",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 6 · Plaute sur scène",
-   "pages": 2
-  },
-  {
-   "id": "l5-s6-fiche-07-la-grille-du-spectacle",
-   "titre": "Fiche · Fiche 7 — La grille du spectacle",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "5"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 6 · Plaute sur scène",
-   "pages": 1
   }
  ]
 }

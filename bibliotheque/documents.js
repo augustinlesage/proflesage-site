@@ -79,12 +79,18 @@ const poids = o => o >= 1048576 ? (o / 1048576).toFixed(1).replace(".", ",") + "
    Un .md s'affiche mis en forme : titres, tableaux, listes, citations, gras, italique, liens. Les sections de niveau 3 se déplient.
    La ligne de tableau dont les dates (jj/mm/aaaa – jj/mm/aaaa) contiennent aujourd'hui est surlignée, et rappelée en tête. */
 const MD_RANGE = /(\d{2})\/(\d{2})\/(\d{4})\s*[–—-]\s*(\d{2})\/(\d{2})\/(\d{4})/;
+/* exposants en vrai HTML (Augustin, 31/12/2026 : « revois tous les 1ᵉʳ et 1ʳᵉ qui ne sont pas en exposant html ») :
+   lettres Unicode ᵉ ʳ ˢ… et ordinaux tapés 1er, 1re, 2e… deviennent <sup>, hors balises */
+const SUP_U = {"ᵃ":"a","ᵇ":"b","ᶜ":"c","ᵈ":"d","ᵉ":"e","ᶠ":"f","ᵍ":"g","ʰ":"h","ⁱ":"i","ʲ":"j","ᵏ":"k","ˡ":"l","ᵐ":"m","ⁿ":"n","ᵒ":"o","ᵖ":"p","ʳ":"r","ˢ":"s","ᵗ":"t","ᵘ":"u","ᵛ":"v","ʷ":"w","ˣ":"x","ʸ":"y","ᶻ":"z"};
+const SUP_RE = new RegExp("(<[^>]*>)|([" + Object.keys(SUP_U).join("") + "]+)|\\b(1)(ers?|res?)\\b", "g");
+const mdSup = t => t.replace(SUP_RE, (m, tag, u, n, o) => tag || (u ? "<sup>" + [...u].map(c => SUP_U[c]).join("") + "</sup>" : n + "<sup>" + o + "</sup>"));
 function mdEnLigne(t){
   const echap = []; t = String(t).replace(/\\([\\`*_{}\[\]()#+\-.!|>~])/g, (m, c) => { echap.push(c); return "\u0001" + (echap.length - 1) + "\u0001"; });
   t = esc(t);
   const codes = []; t = t.replace(/`([^`]+)`/g, (m, c) => { codes.push(c); return "\u0000" + (codes.length - 1) + "\u0000"; });
   t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, x, u) => /^https?:\/\//.test(u) ? '<a href="' + u + '" target="_blank" rel="noopener">' + x + '</a>' : x);
   t = t.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*\w])\*(?!\s)(.+?)\*(?!\w)/g, "$1<em>$2</em>").replace(/(^|[^\w])_(?!\s)(.+?)_(?!\w)/g, "$1<em>$2</em>");
+  t = mdSup(t);
   return t.replace(/\u0000(\d+)\u0000/g, (m, i) => "<code>" + codes[+i] + "</code>").replace(/\u0001(\d+)\u0001/g, (m, i) => esc(echap[+i])).replace(/ {2}$/, "<br>");
 }
 function mdAuj(cells){
@@ -405,7 +411,7 @@ function monter(z){
       + (estMeth ? '<label>Fiche<select class="dpg-s" name="fiche"><option value="0">Aucune (autres documents)</option>' + M_PARTIES.map(p => '<optgroup label="' + esc(p[1]) + '">' + p[2].map(f => '<option value="' + f + '"' + (d && mFiche(d) === f ? " selected" : "") + '>' + f + '. ' + esc(M_FICHES[f]) + '</option>').join("") + '</optgroup>').join("") + '</select><small>Le document se range sous cette fiche et prend son numéro.</small></label>'
         + '<label>Sorte de document<select class="dpg-s" name="sorte"><option value="">Fiche de référence</option><option value="Entrainement"' + (d && mEx(d) ? " selected" : "") + '>Entrainement (exercices d’application, par niveau)</option></select></label>'
       : '<label>Description (facultatif)<textarea name="desc" rows="2" maxlength="300">' + esc(d ? d.desc : "") + '</textarea></label>'
-      + '<label>Partie de la page (facultatif)<input type="text" name="rub" maxlength="60" list="dpg-rubs" value="' + esc(d ? d.rub : "") + '"><small>Par exemple «' + "\u00a0" + '1ᵉʳ trimestre' + "\u00a0" + '»' + NB + ': les documents d’une même partie sont regroupés sous ce titre.</small><datalist id="dpg-rubs">' + [...new Set(D.docs.map(x => x.rub).filter(Boolean))].map(r => '<option value="' + esc(r) + '">').join("") + '</datalist></label>')
+      + '<label>Partie de la page (facultatif)<input type="text" name="rub" maxlength="60" list="dpg-rubs" value="' + esc(d ? d.rub : "") + '"><small>Par exemple «' + "\u00a0" + '1<sup>er</sup> trimestre' + "\u00a0" + '»' + NB + ': les documents d’une même partie sont regroupés sous ce titre.</small><datalist id="dpg-rubs">' + [...new Set(D.docs.map(x => x.rub).filter(Boolean))].map(r => '<option value="' + esc(r) + '">').join("") + '</datalist></label>')
       + (!unLien && !estMeth ? '<label class="dpg-ca"><input type="checkbox" name="afficher"' + (d && d.afficher ? " checked" : "") + '>Afficher en pleine page (fichier .md seulement)</label>' : "")
       + '<fieldset><legend>Niveaux</legend>' + NIVEAUX.map(n => '<label class="dpg-ca"><input type="checkbox" name="niv" value="' + n[0] + '"' + (nivs.includes(n[0]) ? " checked" : "") + '>' + n[1] + '</label>').join("") + '</fieldset>'
       + (d || D.seul || !D.classes.length ? "" : '<fieldset><legend>Ouvrir tout de suite pour</legend>' + D.classes.map(c => '<label class="dpg-ca"><input type="checkbox" name="cl" value="' + esc(c.id) + '"' + (c.id === une ? " checked" : "") + '>' + esc(c.nom) + '</label>').join("") + '</fieldset>')
