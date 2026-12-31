@@ -2273,7 +2273,7 @@ window.LABO_METHODE = {"verbe-repere":"Encadre chaque mot par ne… pas, ou chan
    Un champ pas encore chargé, lu par erreur, lève une exception « paquet » : route() charge le paquet puis redessine la vue.
    ==================================================================== */
 window.PAQUETS = (function () {
-  const URLS = {"ceintures": "/labo/a/d-ceintures-25a79071b1ff.json", "fiches": "/labo/a/d-fiches-ccdc9260cbc5.json", "n0": "/labo/a/d-n0-ee9a002c3fbf.json", "n3": "/labo/a/d-n3-c12c2a18c3fe.json", "n4": "/labo/a/d-n4-9b8b3e9d2fc6.json", "n5": "/labo/a/d-n5-2aa807e661d4.json", "n6": "/labo/a/d-n6-cedcebe56a79.json", "nfle": "/labo/a/d-nfle-1cdf34856d97.json", "x-n0": "/labo/a/d-x-n0-05154ab2fd53.json", "x-n3": "/labo/a/d-x-n3-9ed1c4924510.json", "x-n4": "/labo/a/d-x-n4-bc33e0230e81.json", "x-n5": "/labo/a/d-x-n5-aac799896e3d.json", "x-n6": "/labo/a/d-x-n6-fda068560b49.json", "x-nfle": "/labo/a/d-x-nfle-cd7b63382cfc.json"};
+  const URLS = {"ceintures": "/labo/a/d-ceintures-25a79071b1ff.json", "fiches": "/labo/a/d-fiches-cb31656cb55e.json", "n0": "/labo/a/d-n0-ee9a002c3fbf.json", "n3": "/labo/a/d-n3-c12c2a18c3fe.json", "n4": "/labo/a/d-n4-9b8b3e9d2fc6.json", "n5": "/labo/a/d-n5-2aa807e661d4.json", "n6": "/labo/a/d-n6-cedcebe56a79.json", "nfle": "/labo/a/d-nfle-1cdf34856d97.json", "x-n0": "/labo/a/d-x-n0-05154ab2fd53.json", "x-n3": "/labo/a/d-x-n3-9ed1c4924510.json", "x-n4": "/labo/a/d-x-n4-bc33e0230e81.json", "x-n5": "/labo/a/d-x-n5-aac799896e3d.json", "x-n6": "/labo/a/d-x-n6-fda068560b49.json", "x-nfle": "/labo/a/d-x-nfle-cd7b63382cfc.json"};
   const NP = window.NPARC, AP = window.APPRO, la = {}, enCours = {};
   const LOURD_S = ['rappel', 'rappelVers', 'bases', 'observer', 'manip', 'retenir', 'exos'];
   const manque = k => { const e = new Error('paquet ' + k + ' pas encore chargé'); e.paquet = k; throw e; };
@@ -5650,7 +5650,8 @@ const LABO = (function () {
   const complement = ([mot, nature, fonction, test]) => `<span class="mo">${M(mot)}</span><span class="fo"><span>${nature ? M(nature) + ' ' : ''}<b>${M(fonction)}</b></span><small>${M(test)}</small></span>`;
   /* schéma « Choisir entre -er et -é » (d’après la fiche 3 bis d’Augustin, 31/12/2026) : la phrase à trous, le verbe de remplacement,
      les deux branches (participe passé et ses quatre accords, infinitif), puis la phrase complétée ; montré par l’onglet « Schéma » */
-  const aSchema = f => f.b.some(b => b[1] === 'schema');
+  const aSchema = f => f.b.some(b => b[1] === 'onglet');
+  const arbreDe = f => { const b = f.b.find(b => b[1] === 'onglet' && b[2].cols); return b && b[2]; };
   const schema = o => {
     /* au plus près de la fiche 3 bis d’Augustin (31/12/2026) : écriture cursive Playwrite FR Moderne, positions calculées sur cette police (22 px) */
     const R = '#b25751', R2 = '#dba6a2', V = '#8db255', G = '#9a9a9a', B = '#4a7ab8';
@@ -5678,6 +5679,15 @@ const LABO = (function () {
       <path d="M${a1 + 7.75} 486.5L${a1 + 11.75} 480.5L${a1 + 15.75} 486.5" stroke="${R}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="${(154.5 + a1 + 6.75) / 2}" y="516" class="n" text-anchor="middle">${o.note[0]} <tspan class="b">${o.note[1]}</tspan>${NB}: ${o.note[2]}</text>
     </svg></div>`;
+  };
+  /* schéma à embranchements des natures et des fonctions (Augustin, 31/12/2026, d’après ses deux affiches « Quelle est la classe grammaticale / la fonction de ce mot ? ») :
+     une première question, une deuxième, puis trois colonnes où l’on descend : oui → la réponse, non → la question suivante */
+  const embranchements = (o, n) => {
+    const ok = l => l.filter(x => !x[0] || x[0].includes(n)), rep = (nom, ex, l) => `<div class="em-r"><b>${M(nom)}</b>${ex ? `<span>${M(ex)}</span>` : ''}${l ? `<dl>${ok(l).map(x => `<dt>${x[1]}</dt><dd>${M(x[2])}</dd>`).join('')}</dl>` : ''}</div>`;
+    const Q = s => M(s.replace(/\p{L}+(?:-\p{L}+)+/gu, '<span class="em-i">$&</span>')), br = (t, c) => t ? `<span class="em-b ${c}">${M(t)}</span>` : '';
+    const col = ([k, t, l, [f, nom, ex, liste]], i) => `<section class="em-c k${k} e${i + 1}"><h4>${M(t)}</h4><div class="em-l">${ok(l).map(x => `<div class="em-q">${Q(x[1])}</div><div class="em-o">${br('oui', 'o')}${rep(x[2], x[3])}</div>`).join('')}<div class="em-f">${br(f, 'n')}${rep(nom, ex, liste)}</div></div></section>`;
+    const fourche = (c, [a, b], vers) => `<div class="em-k ${c}" aria-hidden="true"><i></i><i></i></div><div class="em-e ${c} d">${br(b, 'n')}<span class="em-v">${NB}: va à «${NB}${vers}${NB}»</span></div><div class="em-e ${c} g">${br(a, 'n')}</div>`;
+    return `<div class="fg-em"><div class="em-q q1">${Q(o.q)}</div>${fourche('k1', o.a, o.cols[2][1])}<div class="em-q q2">${Q(o.q2)}</div>${fourche('k2', o.b, o.cols[1][1])}${o.cols.slice(0, 2).map(col).join('')}<div class="em-d">${col(o.cols[2], 2)}<div class="em-n">${o.notes.map(x => `<p>${M(x)}</p>`).join('')}</div></div></div>`;
   };
   const TYPES = {
     /* h, r : tableau facultatif */
@@ -5866,7 +5876,7 @@ const LABO = (function () {
   const corps = (f, n) => {
     const S = { def: '', pas: '', dif: '', v: '' }, pas = [], dif = []; let ou = 'def';
     blocs(f, n).forEach((b, i, l) => {
-      if (b[1] === 'schema') S.schema = schema(b[2]);
+      if (b[1] === 'onglet') S.schema = b[2].cols ? embranchements(b[2], n) : schema(b[2]);
       else if (b[1] === 'v') S.v += verif(b[2], b[3]);
       else if (b[1] === 'dif') ou = 'dif';
       else if (b[1] === 'pas') { ou = 'pas'; pas.push(...b[2]); }
@@ -5878,7 +5888,7 @@ const LABO = (function () {
     });
     S.dif = casDif(dif);
     S.pas = etapesPas(pas) + S.pas;
-    return (S.schema ? `<section class="fg-schema"><h3 class="fg-lab">Schéma</h3>${S.schema}</section>` : '') + PARTIES.map(([k, t]) => S[k] ? `<section class="fg-${k}${k === 'pas' ? ' cle-box' : ''}"><h3 class="fg-lab">${t}</h3>${S[k]}</section>` : '').join('');
+    return (S.schema ? `<section class="fg-schema"><h3 class="fg-lab">${arbreDe(f) ? M(arbreDe(f).titre) : 'Schéma'}</h3>${S.schema}</section>` : '') + PARTIES.map(([k, t]) => S[k] ? `<section class="fg-${k}${k === 'pas' ? ' cle-box' : ''}"><h3 class="fg-lab">${t}</h3>${S[k]}</section>` : '').join('');
   };
   /* « Voir les réponses », en bas à droite de « Je vérifie » (dernier bloc de la fiche) */
   const avecBouton = h => {
@@ -6107,8 +6117,11 @@ const LABO = (function () {
       cor: `<section class="cor"><h2>${titre(f)}</h2>${R.map(r => r[1]).join('')}</section>` };
   }
   const DEUX_PAGES = ['phrase-complexe', 'homophones-cles'];
-  const page = (f, n, seule) => `<article${DEUX_PAGES.includes(f.id) ? ` data-deux="${f.id === 'phrase-complexe' ? .77 : .74}"` : ''} class="pg${conn(f) ? ' conn' : ''}${seule && enRoue && aRoue(f) ? ' en-roue' : ''}"><div class="cadre"><div class="onglet"><span>${ONGLET(f)}</span></div><h1>${titre(f)}</h1><div class="zone"><div class="in">${corps(f, n)}</div></div></div></article>`;
+  /* « Imprimer » depuis l’onglet Schéma des natures et des fonctions : le schéma seul, sur une page */
+  const page = (f, n, seule) => seule && enSchema() && arbreDe(f) ? `<article class="pg em" data-max="1.22"><div class="cadre"><div class="onglet"><span>${ONGLET(f)}</span></div><h1>${esc(arbreDe(f).titre)}</h1><div class="zone"><div class="in">${embranchements(arbreDe(f), n)}</div></div></div></article>` : `<article${DEUX_PAGES.includes(f.id) ? ` data-deux="${f.id === 'phrase-complexe' ? .77 : .74}"` : ''} class="pg${conn(f) ? ' conn' : ''}${seule && enRoue && aRoue(f) ? ' en-roue' : ''}"><div class="cadre"><div class="onglet"><span>${ONGLET(f)}</span></div><h1>${titre(f)}</h1><div class="zone"><div class="in">${corps(f, n)}</div></div></div></article>`;
   const CSS = `
+/*EM*/.fg-em{--t:#8a93a8;margin-top:.5em;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:.8em;line-height:1.32;print-color-adjust:exact;-webkit-print-color-adjust:exact}.em-q{padding:.45em .7em;border:1.5px solid var(--p,var(--m,#b25751));border-radius:.7em;background:#fff;color:#1c1c1c;text-align:center;text-wrap:balance}.em-q small{display:block;font-size:.86em;color:#636977}.q1{grid-area:1/1/2/7;justify-self:center}.q2{grid-area:4/1/5/5;justify-self:center}.em-k{position:relative;height:1.5em}.em-k.k1{grid-area:2/1/3/7}.em-k.k2{grid-area:5/1/6/5}.em-k i{position:absolute;top:0;bottom:.15em;border:0 solid var(--t)}.em-k i:first-child{left:calc(33.33% - .13em);right:50%;border-width:1.5px 0 0 1.5px;border-top-left-radius:.8em;top:.5em}.em-k i:last-child{left:50%;right:calc(16.67% - .13em);border-width:1.5px 1.5px 0 0;border-top-right-radius:.8em;top:.5em}.em-k.k2 i:first-child{left:calc(25% - .2em)}.em-k.k2 i:last-child{right:calc(25% - .2em)}.em-k::before{content:"";position:absolute;left:calc(50% - .75px);top:0;height:.55em;border-left:1.5px solid var(--t)}.em-k i::after{content:"";position:absolute;bottom:0;width:.42em;height:.42em;border:solid var(--t);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}.em-k i:first-child::after{left:calc(-.21em - 1.5px)}.em-k i:last-child::after{right:calc(-.21em - 1.5px)}.em-v{display:none}.em-q .ct,.em-r .ct,.em-r i,.em-r b,.em-r span{white-space:normal!important}.em-e{justify-self:center;margin:.1em 0 .35em}.em-e.k1{grid-row:3}.em-e.k2{grid-row:6}.em-e.k1.g{grid-column:1/5}.em-e.k1.d{grid-column:5/7}.em-e.k2.g{grid-column:1/3}.em-e.k2.d{grid-column:3/5}.em-b{display:inline-block;font-weight:700;font-size:.92em;color:var(--p,#4b5162);line-height:1.25}.em-c{--p:#3a7389;--pf:#e6f1f5;--pm:#cfe3ea;border-radius:.7em;background:var(--pf);overflow:hidden;color:#1c1c1c;margin:0}.em-c.kn{--p:#587528;--pf:#eef4e2;--pm:#dbe7c4}.em-c.kp{--p:#a85a17;--pf:#fcefe2;--pm:#f8dfc6}.em-c{align-self:start}.em-c.e1{grid-area:7/1/8/3}.em-c.e2{grid-area:7/3/8/5}.em-d{grid-area:4/5/8/7}.em-i{white-space:nowrap}.em-c>h4{margin:0!important;padding:.35em .5em;background:var(--p);color:#fff!important;text-align:center;font-size:1em}.em-l{padding:.6em .6em .7em}.em-l .em-q{text-align:left;border-color:var(--p);padding:.4em .6em;position:relative;z-index:1}.em-o{position:relative;padding:.55em 0 .75em 3.2em;--t:var(--p)}.em-o::before{content:"";position:absolute;left:1em;top:0;bottom:.12em;border-left:1.5px solid var(--p)}.em-o::after{content:"";position:absolute;left:calc(1em - .21em + .5px);bottom:.12em;width:.42em;height:.42em;box-sizing:border-box;border:solid var(--p);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}.em-o>.em-b{position:absolute;left:1em;top:.55em;bottom:.75em;width:2.4em;display:flex;align-items:center;justify-content:center;padding-bottom:1.5em;box-sizing:border-box}.em-o>.em-b::before{content:"";position:absolute;left:0;top:calc(50% - .8em);width:2.1em;height:.8em;box-sizing:border-box;border:solid var(--p);border-width:0 0 1.5px 1.5px;border-bottom-left-radius:.8em}.em-o>.em-b::after{content:"";position:absolute;right:.3em;top:calc(50% - .24em);width:.42em;height:.42em;box-sizing:border-box;border:solid var(--p);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}.em-r{padding:.35em .6em;border-radius:.6em;background:var(--pm);line-height:1.3}.em-r>b{display:block;color:var(--p)}.em-r>span{display:block}.em-r b .fg-t,.em-r b b{color:inherit}.em-f>.em-b{display:block;margin:0 0 .3em .3em}.em-r dl{display:grid;gap:.35em;margin:.5em 0 .1em}.em-r dt{font-weight:600;font-size:.92em}.em-r dd{margin:-.3em 0 0}.em-n{margin-top:1em;display:grid;gap:.6em;padding:0 .2em}.em-n p{margin:0;text-wrap:pretty}/*/EM*/
+.em .fg-em{font-size:10.4pt}
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }

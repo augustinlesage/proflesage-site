@@ -2411,6 +2411,44 @@ html.dys .r-ex:has(.r-c){line-height:2.3}
 .fg-sc .p{font-size:20px}.fg-sc .ou{font-size:15px}.fg-sc .f{font-size:26px}.fg-sc .f2{font-size:24px}.fg-sc .s{font-size:11px;fill:#9a9a9a}
 .fg-sc .n{font:600 11px var(--font-ui,system-ui),sans-serif;fill:#b25751}.fg-sc .n .b{font-style:italic;font-weight:700}
 html.dark .fg-sc rect,[data-theme="dark"] .fg-sc rect{fill:#6b5a2a}
+/* schéma à embranchements des natures et des fonctions (31/12/2026) ; même feuille à l’impression, dans fiches.js */
+/*EM*/.fg-em{--t:#8a93a8;margin-top:.5em;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:.8em;line-height:1.32;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.em-q{padding:.45em .7em;border:1.5px solid var(--p,var(--m,#b25751));border-radius:.7em;background:#fff;color:#1c1c1c;text-align:center;text-wrap:balance}
+.em-q small{display:block;font-size:.86em;color:#636977}
+.q1{grid-area:1/1/2/7;justify-self:center}.q2{grid-area:4/1/5/5;justify-self:center}
+.em-k{position:relative;height:1.5em}.em-k.k1{grid-area:2/1/3/7}.em-k.k2{grid-area:5/1/6/5}
+.em-k i{position:absolute;top:0;bottom:.15em;border:0 solid var(--t)}
+.em-k i:first-child{left:calc(33.33% - .13em);right:50%;border-width:1.5px 0 0 1.5px;border-top-left-radius:.8em;top:.5em}
+.em-k i:last-child{left:50%;right:calc(16.67% - .13em);border-width:1.5px 1.5px 0 0;border-top-right-radius:.8em;top:.5em}
+.em-k.k2 i:first-child{left:calc(25% - .2em)}.em-k.k2 i:last-child{right:calc(25% - .2em)}
+.em-k::before{content:"";position:absolute;left:calc(50% - .75px);top:0;height:.55em;border-left:1.5px solid var(--t)}
+.em-k i::after{content:"";position:absolute;bottom:0;width:.42em;height:.42em;border:solid var(--t);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.em-k i:first-child::after{left:calc(-.21em - 1.5px)}.em-k i:last-child::after{right:calc(-.21em - 1.5px)}
+.em-v{display:none}.em-q .ct,.em-r .ct,.em-r i,.em-r b,.em-r span{white-space:normal!important}.em-e{justify-self:center;margin:.1em 0 .35em}.em-e.k1{grid-row:3}.em-e.k2{grid-row:6}
+.em-e.k1.g{grid-column:1/5}.em-e.k1.d{grid-column:5/7}.em-e.k2.g{grid-column:1/3}.em-e.k2.d{grid-column:3/5}
+.em-b{display:inline-block;font-weight:700;font-size:.92em;color:var(--p,#4b5162);line-height:1.25}
+.em-c{--p:#3a7389;--pf:#e6f1f5;--pm:#cfe3ea;border-radius:.7em;background:var(--pf);overflow:hidden;color:#1c1c1c;margin:0}
+.em-c.kn{--p:#587528;--pf:#eef4e2;--pm:#dbe7c4}.em-c.kp{--p:#a85a17;--pf:#fcefe2;--pm:#f8dfc6}
+.em-c{align-self:start}.em-c.e1{grid-area:7/1/8/3}.em-c.e2{grid-area:7/3/8/5}.em-d{grid-area:4/5/8/7}.em-i{white-space:nowrap}
+.em-c>h4{margin:0!important;padding:.35em .5em;background:var(--p);color:#fff!important;text-align:center;font-size:1em}
+.em-l{padding:.6em .6em .7em}
+.em-l .em-q{text-align:left;border-color:var(--p);padding:.4em .6em;position:relative;z-index:1}
+.em-o{position:relative;padding:.55em 0 .75em 3.2em;--t:var(--p)}
+.em-o::before{content:"";position:absolute;left:1em;top:0;bottom:.12em;border-left:1.5px solid var(--p)}
+.em-o::after{content:"";position:absolute;left:calc(1em - .21em + .5px);bottom:.12em;width:.42em;height:.42em;box-sizing:border-box;border:solid var(--p);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.em-o>.em-b{position:absolute;left:1em;top:.55em;bottom:.75em;width:2.4em;display:flex;align-items:center;justify-content:center;padding-bottom:1.5em;box-sizing:border-box}
+.em-o>.em-b::before{content:"";position:absolute;left:0;top:calc(50% - .8em);width:2.1em;height:.8em;box-sizing:border-box;border:solid var(--p);border-width:0 0 1.5px 1.5px;border-bottom-left-radius:.8em}
+.em-o>.em-b::after{content:"";position:absolute;right:.3em;top:calc(50% - .24em);width:.42em;height:.42em;box-sizing:border-box;border:solid var(--p);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.em-r{padding:.35em .6em;border-radius:.6em;background:var(--pm);line-height:1.3}
+.em-r>b{display:block;color:var(--p)}.em-r>span{display:block}
+.em-r b .fg-t,.em-r b b{color:inherit}
+.em-f>.em-b{display:block;margin:0 0 .3em .3em}
+.em-r dl{display:grid;gap:.35em;margin:.5em 0 .1em}.em-r dt{font-weight:600;font-size:.92em}.em-r dd{margin:-.3em 0 0}
+.em-n{margin-top:1em;display:grid;gap:.6em;padding:0 .2em}.em-n p{margin:0;text-wrap:pretty}/*/EM*/
+.fg .fg-em{font-size:.92rem}
+.fg.en-schema [data-fg-roue]{display:none}
+html.dark .fg .em-q,[data-theme="dark"] .fg .em-q{color:#1c1c1c}
+@media (max-width:760px){.fg .fg-em{display:block}.fg .em-k{display:none}.fg .fg-em .em-q.q1,.fg .fg-em .em-q.q2{display:block}.fg .em-c{margin:0 0 1em}.fg .em-e{margin:.6em 0 .4em;text-align:center}.fg .em-v{display:inline}.fg .em-e.g .em-b::after{content:" ↓"}}
 
 /* styles des pages de l'appli des flashcards (app.html) */
 .res-page{max-width:860px}
