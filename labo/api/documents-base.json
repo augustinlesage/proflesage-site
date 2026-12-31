@@ -763,6 +763,38 @@
    "pages": 1
   },
   {
+   "id": "c1-conduite",
+   "titre": "C1 · Conduite de l’enseignant",
+   "desc": "Déroulé minuté, corrigés, différenciation, points de vigilance.",
+   "ext": "md",
+   "niv": [
+    "6"
+   ],
+   "rub": "C1 · Le mot qui change : le verbe et son sujet"
+  },
+  {
+   "id": "c1-plan",
+   "titre": "C1 · Plan de travail du groupe (A3 recto verso)",
+   "desc": "Une feuille par groupe.",
+   "ext": "pdf",
+   "niv": [
+    "6"
+   ],
+   "rub": "C1 · Le mot qui change : le verbe et son sujet",
+   "pages": 2
+  },
+  {
+   "id": "c1-materiel",
+   "titre": "C1 · Matériel : étiquettes, trace écrite, tickets (A4)",
+   "desc": "Étiquettes à découper, trace écrite à coller, tickets de sortie.",
+   "ext": "pdf",
+   "niv": [
+    "6"
+   ],
+   "rub": "C1 · Le mot qui change : le verbe et son sujet",
+   "pages": 3
+  },
+  {
    "id": "c2-conduite",
    "titre": "C2 · Conduite de l’enseignant",
    "desc": "Déroulé minuté, rôles, différenciation et corrigés.",
@@ -1876,6 +1908,718 @@
    "afficher": true
   },
   {
+   "id": "l6-s1-sequence",
+   "titre": "Vue d’ensemble de la séquence",
+   "desc": "Objectifs, calendrier, évaluation.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-seance-01",
+   "titre": "Séance 1 — Vous avez dit « monstre » ?",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-seance-02",
+   "titre": "Séance 2 — Lire entre les lignes : Yakouba",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-seance-03",
+   "titre": "Séance 3 — Un théâtre de papier",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-seance-04",
+   "titre": "Séance 4 — Lire à voix haute",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-seance-05",
+   "titre": "Séance 5 — Le Petit Poucet (1) : perdus dans la forêt",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-seance-06",
+   "titre": "Séance 6 — Le Petit Poucet (2) : des cailloux aux miettes",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-seance-07",
+   "titre": "Séance 7 — Chantier C0 : les mille costumes du son [é], étape 1",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-seance-08",
+   "titre": "Séance 8 — Chantier C0 : les mille costumes du son [é], étape 2",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-seance-09",
+   "titre": "Séance 9 — Le Petit Poucet (3) : « Je sens la chair fraîche »",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-seance-10",
+   "titre": "Séance 10 — Le Petit Poucet (4) : la nuit des couronnes",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-seance-11",
+   "titre": "Séance 11 — Le Petit Poucet (5) : qui est le plus monstrueux ?",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-seance-12",
+   "titre": "Séance 12 — Raconter sans tout dire",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-seance-13",
+   "titre": "Séance 13 — Huit planches pour un conte",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-seance-14",
+   "titre": "Séance 14 — Chantier C1 : le verbe et son sujet, étape 1",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-seance-15",
+   "titre": "Séance 15 — Chantier C1 : le verbe et son sujet, étape 2",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-seance-16",
+   "titre": "Séance 16 — Notre conte",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-seance-17",
+   "titre": "Séance 17 — Notre conte en huit planches",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-seance-18",
+   "titre": "Séance 18 — Écrire les versos",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-seance-19",
+   "titre": "Séance 19 — Dessiner, monter, relire",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-seance-20",
+   "titre": "Séance 20 — La générale",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-seance-21",
+   "titre": "Séance 21 — La représentation devant les CM2",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-seance-22",
+   "titre": "Séance 22 — La Belle et la Bête, un conte en puzzle",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-seance-23",
+   "titre": "Séance 23 — Évaluation : un conte inconnu",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-seance-24",
+   "titre": "Séance 24 — Correction et bilan de la séquence",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï"
+  },
+  {
+   "id": "l6-s1-d12-trois-resumes",
+   "titre": "Fiche · Trois résumés du Petit Poucet : lequel est le bon ?",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 1
+  },
+  {
+   "id": "l6-s1-d13-petit-poucet-illustre",
+   "titre": "Fiche · Le Petit Poucet, texte complet illustré",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 7
+  },
+  {
+   "id": "l6-s1-d16-barbe-bleue-corriges",
+   "titre": "Fiche · La Barbe bleue : questionnaire corrigé et étapes du conte",
+   "desc": "Corrigé (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "l6-s1-d16-barbe-bleue",
+   "titre": "Fiche · La Barbe bleue, texte annoté",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 4
+  },
+  {
+   "id": "l6-s1-d22-belle-quatre-parties",
+   "titre": "Fiche · La Belle et la Bête en quatre parties",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 8
+  },
+  {
+   "id": "l6-s1-grille-kamishibai",
+   "titre": "Fiche · Raconter avec un kamishibaï : ma grille",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 1
+  },
+  {
+   "id": "l6-s1-grille-notation",
+   "titre": "Fiche · Raconter avec un kamishibaï : feuille de notation",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 3
+  },
+  {
+   "id": "l6-s1-planche-verso",
+   "titre": "Fiche · Texte de la planche n° ……",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 1
+  },
+  {
+   "id": "l6-s1-s01-monstre",
+   "titre": "Fiche · Vous avez dit « monstre » ?",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "l6-s1-s02-yakouba",
+   "titre": "Fiche · Lire entre les lignes",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "l6-s1-s03-kamishibai",
+   "titre": "Fiche · Un théâtre de papier",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "l6-s1-s04-voix",
+   "titre": "Fiche · Lire à voix haute",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "l6-s1-s05-abandon",
+   "titre": "Fiche · Perdus dans la forêt",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "l6-s1-s06-miettes",
+   "titre": "Fiche · Des cailloux aux miettes",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "l6-s1-s09-ogre",
+   "titre": "Fiche · « Je sens la chair fraîche »",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "l6-s1-s10-couronnes",
+   "titre": "Fiche · La nuit des couronnes",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "l6-s1-s11-monstre",
+   "titre": "Fiche · Qui est le plus monstrueux ?",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "l6-s1-s12-resumer",
+   "titre": "Fiche · Raconter sans tout dire",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "l6-s1-s13-huit-moments",
+   "titre": "Fiche · Huit moments dans le désordre",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 1
+  },
+  {
+   "id": "l6-s1-s13-planches",
+   "titre": "Fiche · Huit planches pour un conte",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 1
+  },
+  {
+   "id": "l6-s1-s13-verso",
+   "titre": "Fiche · Derrière la planche",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "l6-s1-s16-chaperon",
+   "titre": "Fiche · Le Petit Chaperon rouge",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "l6-s1-s16-hansel",
+   "titre": "Fiche · Hänsel et Gretel",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 6
+  },
+  {
+   "id": "l6-s1-s16-lecture",
+   "titre": "Fiche · Notre conte",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "l6-s1-s17-decoupage",
+   "titre": "Fiche · Notre conte en huit planches",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "l6-s1-s18-versos",
+   "titre": "Fiche · Écrire les huit versos",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "l6-s1-s19-dessiner-relire",
+   "titre": "Fiche · Dessiner, monter, relire",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "l6-s1-s20-repeter",
+   "titre": "Fiche · La générale",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 1
+  },
+  {
+   "id": "l6-s1-s21-avis-cm2",
+   "titre": "Fiche · Mon avis de spectateur",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 1
+  },
+  {
+   "id": "l6-s1-s21-spectateur",
+   "titre": "Fiche · Mon carnet de spectateur",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 1
+  },
+  {
+   "id": "l6-s1-s22-belle",
+   "titre": "Fiche · Le conte en puzzle",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "l6-s1-s22-morceaux",
+   "titre": "Fiche · Un conte en six morceaux",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "l6-s1-s23-corrige",
+   "titre": "Fiche · Patte blanche : corrigé",
+   "desc": "Corrigé (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "l6-s1-s23-evaluation-dys",
+   "titre": "Fiche · Patte blanche (version Dys)",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 5
+  },
+  {
+   "id": "l6-s1-s23-evaluation",
+   "titre": "Fiche · Patte blanche",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 3
+  },
+  {
+   "id": "l6-s1-s24-bilan",
+   "titre": "Fiche · Ce que les monstres nous apprennent",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 1
+  },
+  {
+   "id": "l6-s1-texte-poucet-1",
+   "titre": "Fiche · Perdus dans la forêt",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "l6-s1-texte-poucet-2",
+   "titre": "Fiche · La seconde fois",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "l6-s1-texte-poucet-3",
+   "titre": "Fiche · La maison de l’ogre",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "l6-s1-texte-poucet-4",
+   "titre": "Fiche · La nuit des couronnes",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 1
+  },
+  {
+   "id": "l6-s1-texte-poucet-5",
+   "titre": "Fiche · Les bottes de sept lieues",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "l6-s1-texte-poucet-6",
+   "titre": "Fiche · Une autre fin",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 1
+  },
+  {
    "id": "ev-contes-sujet",
    "titre": "Contes et monstres · Sujet",
    "desc": "Question de bilan, coup de pouce, défi et barème sur 5 (A4 recto verso).",
@@ -1883,7 +2627,7 @@
     "6"
    ],
    "ext": "pdf",
-   "rub": "Séquence 1 · Contes et monstres : évaluation de fin de séquence",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
    "pages": 2
   },
   {
@@ -1894,7 +2638,7 @@
     "6"
    ],
    "ext": "pdf",
-   "rub": "Séquence 1 · Contes et monstres : évaluation de fin de séquence",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
    "pages": 2
   },
   {
@@ -1905,7 +2649,7 @@
     "6"
    ],
    "ext": "pdf",
-   "rub": "Séquence 1 · Contes et monstres : évaluation de fin de séquence",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
    "pages": 1
   },
   {
@@ -1950,7 +2694,7 @@
   },
   {
    "id": "l6-s2-seance-04",
-   "titre": "Séance 4 — Langue : l’imparfait de l’indicatif",
+   "titre": "Séance 4 — Langue : l’imparfait de l’indicatif",
    "desc": "Déroulé, consignes et corrigés (enseignant).",
    "niv": [
     "6"
@@ -1960,7 +2704,7 @@
   },
   {
    "id": "l6-s2-seance-05",
-   "titre": "Séance 5 — Dans le cabinet d’Archibald : la dent de géant",
+   "titre": "Séance 5 — Dans le cabinet d’Archibald : la dent de géant",
    "desc": "Déroulé, consignes et corrigés (enseignant).",
    "niv": [
     "6"
@@ -1970,7 +2714,7 @@
   },
   {
    "id": "l6-s2-seance-06",
-   "titre": "Séance 6 — Chantier C2, étape 1 : le groupe nominal",
+   "titre": "Séance 6 — Chantier C2, étape 1 : le groupe nominal",
    "desc": "Déroulé, consignes et corrigés (enseignant).",
    "niv": [
     "6"
@@ -1980,7 +2724,7 @@
   },
   {
    "id": "l6-s2-seance-07",
-   "titre": "Séance 7 — Chantier C2, étape 2 : enrichir les noms du cabinet",
+   "titre": "Séance 7 — Chantier C2, étape 2 : enrichir les noms du cabinet",
    "desc": "Déroulé, consignes et corrigés (enseignant).",
    "niv": [
     "6"
@@ -2040,7 +2784,7 @@
   },
   {
    "id": "l6-s2-seance-13",
-   "titre": "Séance 13 — Atelier 1 : décrire un paysage du voyage",
+   "titre": "Séance 13 — Atelier 1 : décrire un paysage du voyage",
    "desc": "Déroulé, consignes et corrigés (enseignant).",
    "niv": [
     "6"
@@ -2060,7 +2804,7 @@
   },
   {
    "id": "l6-s2-seance-15",
-   "titre": "Séance 15 — Langue : les adverbes en -ment",
+   "titre": "Séance 15 — Langue : les adverbes en -ment",
    "desc": "Déroulé, consignes et corrigés (enseignant).",
    "niv": [
     "6"
@@ -2080,7 +2824,7 @@
   },
   {
    "id": "l6-s2-seance-17",
-   "titre": "Séance 17 — Atelier 2 : décrire une coutume des Géants",
+   "titre": "Séance 17 — Atelier 2 : décrire une coutume des Géants",
    "desc": "Déroulé, consignes et corrigés (enseignant).",
    "niv": [
     "6"
@@ -2090,7 +2834,7 @@
   },
   {
    "id": "l6-s2-seance-18",
-   "titre": "Séance 18 — Langue : les fonctions dans la phrase (coloriage magique)",
+   "titre": "Séance 18 — Langue : les fonctions dans la phrase (coloriage magique)",
    "desc": "Déroulé, consignes et corrigés (enseignant).",
    "niv": [
     "6"
@@ -2120,7 +2864,7 @@
   },
   {
    "id": "l6-s2-seance-21",
-   "titre": "Séance 21 — Les peuples amérindiens et les conquistadors ; une lettre à Archibald",
+   "titre": "Séance 21 — Les peuples amérindiens et les conquistadors ; une lettre à Archibald",
    "desc": "Déroulé, consignes et corrigés (enseignant).",
    "niv": [
     "6"
@@ -2140,7 +2884,7 @@
   },
   {
    "id": "l6-s2-seance-23",
-   "titre": "Séance 23 — Devoir sur table : une page du carnet d’Archibald",
+   "titre": "Séance 23 — Devoir sur table : une page du carnet d’Archibald",
    "desc": "Déroulé, consignes et corrigés (enseignant).",
    "niv": [
     "6"
