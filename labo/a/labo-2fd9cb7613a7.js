@@ -2273,7 +2273,7 @@ window.LABO_METHODE = {"verbe-repere":"Encadre chaque mot par ne… pas, ou chan
    Un champ pas encore chargé, lu par erreur, lève une exception « paquet » : route() charge le paquet puis redessine la vue.
    ==================================================================== */
 window.PAQUETS = (function () {
-  const URLS = {"ceintures": "/labo/a/d-ceintures-25a79071b1ff.json", "fiches": "/labo/a/d-fiches-8c0b4fea9365.json", "n0": "/labo/a/d-n0-ee9a002c3fbf.json", "n3": "/labo/a/d-n3-c12c2a18c3fe.json", "n4": "/labo/a/d-n4-9b8b3e9d2fc6.json", "n5": "/labo/a/d-n5-2aa807e661d4.json", "n6": "/labo/a/d-n6-cedcebe56a79.json", "nfle": "/labo/a/d-nfle-1cdf34856d97.json", "x-n0": "/labo/a/d-x-n0-05154ab2fd53.json", "x-n3": "/labo/a/d-x-n3-9ed1c4924510.json", "x-n4": "/labo/a/d-x-n4-bc33e0230e81.json", "x-n5": "/labo/a/d-x-n5-aac799896e3d.json", "x-n6": "/labo/a/d-x-n6-fda068560b49.json", "x-nfle": "/labo/a/d-x-nfle-cd7b63382cfc.json"};
+  const URLS = {"ceintures": "/labo/a/d-ceintures-25a79071b1ff.json", "fiches": "/labo/a/d-fiches-ccdc9260cbc5.json", "n0": "/labo/a/d-n0-ee9a002c3fbf.json", "n3": "/labo/a/d-n3-c12c2a18c3fe.json", "n4": "/labo/a/d-n4-9b8b3e9d2fc6.json", "n5": "/labo/a/d-n5-2aa807e661d4.json", "n6": "/labo/a/d-n6-cedcebe56a79.json", "nfle": "/labo/a/d-nfle-1cdf34856d97.json", "x-n0": "/labo/a/d-x-n0-05154ab2fd53.json", "x-n3": "/labo/a/d-x-n3-9ed1c4924510.json", "x-n4": "/labo/a/d-x-n4-bc33e0230e81.json", "x-n5": "/labo/a/d-x-n5-aac799896e3d.json", "x-n6": "/labo/a/d-x-n6-fda068560b49.json", "x-nfle": "/labo/a/d-x-nfle-cd7b63382cfc.json"};
   const NP = window.NPARC, AP = window.APPRO, la = {}, enCours = {};
   const LOURD_S = ['rappel', 'rappelVers', 'bases', 'observer', 'manip', 'retenir', 'exos'];
   const manque = k => { const e = new Error('paquet ' + k + ' pas encore chargé'); e.paquet = k; throw e; };
@@ -5661,7 +5661,7 @@ const LABO = (function () {
     const ligne = (y, e1, e2) => `<text y="${y}" class="pw" fill="${B}"><tspan x="${x0}">${o.phrase[0]}</tspan><tspan x="${a1 + lp}" xml:space="preserve"> ${o.phrase[1]}</tspan><tspan x="${a2 + lp + 4}">.</tspan></text>
       <path d="M${a1 + 1} ${y + 2}H${a1 + lp - 2}M${a2 + 1} ${y + 2}H${a2 + lp - 2}" ${pt('#1c1c1c', 2.2)}/>${e1 ? `<text y="${y - 1}" x="${a1 + 6}" class="pw" fill="${R}">${e1}</text>` : ''}${e2 ? `<text y="${y - 1}" x="${a2 + 7}" class="pw" fill="${V}">${e2}</text>` : ''}`;
     const acc = [['é', 'masculin', 'singulier', 55], ['és', 'masculin', 'pluriel', 130], ['ée', 'féminin', 'singulier', 205], ['ées', 'féminin', 'pluriel', 280]];
-    return `<div class="fg-sc"><p>${M(o.consigne)}</p><svg viewBox="20 0 470 520" role="img" aria-label="${esc(o.aria)}">
+    return `<div class="fg-sc"><p>${M(o.consigne)}</p><svg viewBox="20 0 470 524" role="img" aria-label="${esc(o.aria)}">
       ${ligne(40)}
       ${fl(`M${c1} 52V70Q${c1} 82 ${c1 - 10} 86Q${c1 - 22} 90 ${c1 - 22} 100`, R)}${fl(`M${c2} 52V66Q${c2} 78 ${c2 - 14} 82H${c2 - 50}Q${c2 - 62} 82 ${c2 - 62} 100`, V)}
       <rect x="196" y="100" width="214" height="44" rx="22" fill="#fde08f"/>
@@ -5674,9 +5674,9 @@ const LABO = (function () {
       ${fl(`M130 354V400Q130 408 138 408H${a1 + 4}Q${a1 + 12} 408 ${a1 + 12} 416V440`, R)}${tip(a1 + 12, 444, R)}
       ${fl(`M452 236V400Q452 408 444 408H${a2 + 20}Q${a2 + 12} 408 ${a2 + 12} 416V440`, V)}${tip(a2 + 12, 444, V)}
       ${ligne(470, o.fin[0], o.fin[1])}
-      <path d="M131 478q0 6 6 6h11l6 5l6 -5h11q6 0 6 -6" stroke="${G}" stroke-width="1.2" fill="none"/>
-      <path d="M180 492Q232 502 ${a1 + 10} 482" stroke="${G}" stroke-width="1.2" fill="none"/>${`<path d="M${a1 + 4} 482l6 0l-2 6" stroke="${G}" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}
-      <text x="154" y="501" class="n" text-anchor="middle">${o.note[0]}</text><text x="154" y="511" class="n b" text-anchor="middle">${o.note[1]}</text><text x="154" y="521" class="n" text-anchor="middle">${o.note[2]}</text>
+      <path d="M131 477v4q0 5 5 5h37q5 0 5 -5v-4M154.5 486v10q0 5 5 5H${a1 + 6.75}q5 0 5 -5V481" stroke="${R}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M${a1 + 7.75} 486.5L${a1 + 11.75} 480.5L${a1 + 15.75} 486.5" stroke="${R}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="154.5" y="516" class="n" text-anchor="middle">${o.note[0]} <tspan class="b">${o.note[1]}</tspan>${NB}: ${o.note[2]}</text>
     </svg></div>`;
   };
   const TYPES = {
