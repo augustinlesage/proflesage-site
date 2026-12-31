@@ -41,8 +41,9 @@ const DOC_TYPES = [
   'pptx' => 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
   'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   'odt' => 'application/vnd.oasis.opendocument.text', 'odp' => 'application/vnd.oasis.opendocument.presentation', 'ods' => 'application/vnd.oasis.opendocument.spreadsheet',
+  'md' => 'text/markdown; charset=utf-8',   /* 31/12/2026 : progressions et séances, mises en forme par la page (documents.js) */
 ];
-const DOC_A_LIRE = ['pdf', 'png', 'jpg', 'webp', 'mp3'];   /* s'ouvrent dans le navigateur ; les autres se téléchargent */
+const DOC_A_LIRE = ['pdf', 'png', 'jpg', 'webp', 'mp3', 'md'];   /* s'ouvrent dans le navigateur ; les autres se téléchargent */
 
 /* ---------- données ---------- */
 function docPage(array $body): string {
@@ -94,7 +95,8 @@ function docVue(array $x, bool $ouvert): array {
   if ($x['ext'] === 'lien') return ['id' => $x['id'], 'titre' => $x['titre'], 'desc' => $x['desc'] ?? '', 'rub' => $x['rub'] ?? '', 'fiche' => (int) ($x['fiche'] ?? 0), 'niv' => array_values($x['niv'] ?? []), 'ext' => 'lien'] + ($ouvert ? ['url' => $x['url']] : []);
   $f = docFichier($x);
   return ['rub' => $x['rub'] ?? '', 'fiche' => (int) ($x['fiche'] ?? 0), 'prof' => docReserve($x), 'id' => $x['id'], 'titre' => $x['titre'], 'desc' => $x['desc'] ?? '', 'niv' => array_values($x['niv'] ?? []), 'ext' => $x['ext'],
-    'pages' => (int) ($x['pages'] ?? 0), 'taille' => is_file($f) ? (int) filesize($f) : 0, 'lire' => in_array($x['ext'], DOC_A_LIRE, true)];
+    'pages' => (int) ($x['pages'] ?? 0), 'taille' => is_file($f) ? (int) filesize($f) : 0, 'lire' => in_array($x['ext'], DOC_A_LIRE, true),
+    'afficher' => !empty($x['afficher'])];   /* .md lu en pleine page, au-dessus des autres documents (fiche de départ ou modifiée) */
 }
 
 /* ---------- passe de lecture ---------- */
@@ -179,13 +181,14 @@ function docListeProf(string $page): array {
 /* le contenu doit correspondre à l'extension : un fichier renommé est refusé */
 function docExt(string $nom, string $b): string {
   $e = strtolower(pathinfo($nom, PATHINFO_EXTENSION)); if ($e === 'jpeg') $e = 'jpg';
-  if (!isset(DOC_TYPES[$e])) erreur('Type de fichier non accepté. Formats possibles : PDF, image (PNG, JPG, WebP), Word, PowerPoint, Excel, OpenDocument ou MP3.');
+  if (!isset(DOC_TYPES[$e])) erreur('Type de fichier non accepté. Formats possibles : PDF, image (PNG, JPG, WebP), Word, PowerPoint, Excel, OpenDocument, MP3 ou texte Markdown (.md).');
   $ok = match ($e) {
     'pdf' => strpos(substr($b, 0, 1024), '%PDF-') !== false,
     'png' => strncmp($b, "\x89PNG\r\n\x1a\n", 8) === 0,
     'jpg' => strncmp($b, "\xff\xd8\xff", 3) === 0,
     'webp' => strncmp($b, 'RIFF', 4) === 0 && substr($b, 8, 4) === 'WEBP',
     'mp3' => strncmp($b, 'ID3', 3) === 0 || (strlen($b) > 1 && $b[0] === "\xff" && (ord($b[1]) & 0xe0) === 0xe0),
+    'md' => $b !== '' && mb_check_encoding($b, 'UTF-8') && strpos($b, "\0") === false,
     default => strncmp($b, "PK\x03\x04", 4) === 0,
   };
   if (!$ok) erreur('Le contenu du fichier ne correspond pas à son extension (.' . $e . ').');
@@ -235,6 +238,8 @@ function docProf(string $action, array $body): void {
     $x = ['titre' => $titre, 'desc' => docTxt($body['desc'] ?? '', 300), 'rub' => docTxt($body['rub'] ?? '', 60), 'niv' => $niv]; $neuf = null;
     /* Méthodes (23/12/2026) : numéro de la fiche de référence (1 à 15, 0 = aucune) */
     if (isset($body['fiche'])) $x['fiche'] = max(0, min(99, (int) $body['fiche']));
+    /* .md lu en pleine page (31/12/2026) : case de la fenêtre « Modifier », pour un .md seulement */
+    if (isset($body['afficher'])) $x['afficher'] = (bool) $body['afficher'];
     $lien = $id !== '' && ((docTous($page, docLire($page))[$id]['ext'] ?? '') === 'lien');
     if ($lien || ($id === '' && isset($body['url']))) {
       $u = docTxt($body['url'] ?? '', 1000);

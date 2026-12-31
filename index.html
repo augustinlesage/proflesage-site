@@ -1042,6 +1042,17 @@ html.livret-mesure #impression{display:block;position:absolute;left:-10000px;top
 <figure class="video"><video controls preload="none" playsinline poster="/ma-classe/tutoriel-pronote.jpg" src="/ma-classe/tutoriel-pronote.mp4"></video><figcaption>Durée : 2 min 34. On se connecte à Pronote avec son compte ÉduConnect.</figcaption></figure>
 </template>
 
+<!-- ===================== MA CLASSE › PROGRESSIONS (enseignant, 31/12/2026) ===================== -->
+<template data-page="p-ma-classe-progressions" data-onglet="Présentation">
+<p class="chapo">Les progressions de l’année et tout ce qu’il faut pour les mener : séquences, séances et documents de travail. Page réservée à l’enseignant.</p>
+<ul>
+<li><a href="#p-ma-classe-progressions--6-litterature"><b>6ᵉ littérature</b></a> : la progression annuelle, puis les séances et les fiches de chaque séquence.</li>
+<li><a href="#p-ma-classe-progressions--chantiers-6"><b>Chantiers 6ᵉ</b></a> : les cinq chantiers de grammaire, la conduite de l’enseignant et les kits à imprimer.</li>
+<li><a href="#p-ma-classe-progressions--5-lca"><b>5ᵉ LCA</b></a> : la progression de latin, les rappels de langue, les séances et les fiches.</li>
+</ul>
+<p>Chaque progression s’ouvre mise en forme. Le bouton « Télécharger le .md » donne le fichier texte, que l’on peut modifier puis déposer de nouveau avec « Modifier ».</p>
+</template>
+
 <!-- ===================== MA CLASSE › TEXTES OFFICIELS ===================== -->
 <template data-page="p-ma-classe-textes-officiels">
 <p class="chapo">Les programmes de français du collège et les documents qui les accompagnent. Choisis un niveau ou un type de document.</p>
@@ -1265,6 +1276,9 @@ var BADGES_CAHIER = {"cats":["Travail","Participation","Coopération","Responsab
 	- Tutoriel Pronote | Comment utiliser Pronote
 - Textes officiels | Cycle 3, cycle 4, français et latin
 - *Progressions [prof] | Progressions annuelles
+	- 6ᵉ littérature [prof] | Progression, séquences et séances
+	- Chantiers 6ᵉ [prof] | Les chantiers de grammaire et leurs kits
+	- 5ᵉ LCA [prof] | Progression de latin, séquences et séances
 # Littérature | sarcelle
 - 6ᵉ | L’Odyssée, contes et monstres, pirates, géants…
 - 5ᵉ | Contes merveilleux, héroïsme, Molière, poésie…
@@ -1813,9 +1827,9 @@ function preparerContenu(z){
     if((await D.pages())[b.dataset.documents]) D.monter(b); };
   if(doc || ges){
     const R = SUR_SITE ? "" : SITE;
-    if(!document.getElementById("doc-css")){ const l = document.createElement("link"); l.id = "doc-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/documents.css?v=8"; document.head.appendChild(l); }
+    if(!document.getElementById("doc-css")){ const l = document.createElement("link"); l.id = "doc-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/documents.css?v=9"; document.head.appendChild(l); }
     if(window.DOCUMENTS) monterDoc();
-    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/documents.js?v=6"; sc.onload = monterDoc; document.head.appendChild(sc); }
+    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/documents.js?v=7"; sc.onload = monterDoc; document.head.appendChild(sc); }
   }
   remplirVitrines(z);
   SemAB.remplir(z);
