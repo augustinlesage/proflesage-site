@@ -560,5 +560,84 @@
    "fiche": 0,
    "prof": true
   }
+ ],
+ "p-ma-classe-progressions--6-litterature": [
+  {
+   "id": "prog-6e",
+   "titre": "Progression annuelle de littérature — 6ᵉ (2026-2027)",
+   "desc": "Six séquences, un projet et une tâche finale par séquence, cinq chantiers de grammaire.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "afficher": true
+  }
+ ],
+ "p-ma-classe-progressions--chantiers-6": [
+  {
+   "id": "chantiers-6e",
+   "titre": "Chantiers de grammaire — 6ᵉ (2026-2027)",
+   "desc": "Les cinq chantiers, la méthode commune et les pistes de la NRP.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "afficher": true
+  },
+  {
+   "id": "c2-conduite",
+   "titre": "C2 · Conduite de l’enseignant",
+   "desc": "Déroulé minuté, rôles, différenciation et corrigés.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "C2 · L’inventaire de la Barbe-Bleue"
+  },
+  {
+   "id": "c2-plan",
+   "titre": "C2 · Plan de travail du groupe (A3 recto verso)",
+   "desc": "Une feuille par groupe.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C2 · L’inventaire de la Barbe-Bleue",
+   "pages": 2
+  },
+  {
+   "id": "c2-fiche",
+   "titre": "C2 · Fiche élève : la règle et le ticket de sortie (A4)",
+   "desc": "Une feuille par élève.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C2 · L’inventaire de la Barbe-Bleue",
+   "pages": 1
+  },
+  {
+   "id": "c2-materiel",
+   "titre": "C2 · Matériel à découper (A4)",
+   "desc": "Étiquettes, cartes et grille de vérification.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C2 · L’inventaire de la Barbe-Bleue",
+   "pages": 2
+  }
+ ],
+ "p-ma-classe-progressions--5-lca": [
+  {
+   "id": "prog-5e-lca",
+   "titre": "Progression annuelle de LCA latin — 5ᵉ (2026-2027)",
+   "desc": "Six séquences de civilisation romaine et les rappels de langue.",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "afficher": true
+  }
  ]
 }

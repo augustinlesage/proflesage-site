@@ -19,7 +19,7 @@ const CADENAS = svg('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="
 const CROIX = svg('<path d="M6 6l12 12M18 6 6 18"/>');
 const NIVEAUX = [["6", "6ᵉ"], ["5", "5ᵉ"], ["4", "4ᵉ"], ["3", "3ᵉ"]];
 const ETATS = [["ouvert", "Ouvert"], ["gris", "Grisé"], ["cache", "Caché"]];
-const TYPES = {pdf: "PDF", docx: "Word", odt: "Texte", pptx: "Diaporama", odp: "Diaporama", xlsx: "Tableur", ods: "Tableur", mp3: "Audio", png: "Image", jpg: "Image", webp: "Image", lien: "Lien"};
+const TYPES = {pdf: "PDF", docx: "Word", odt: "Texte", pptx: "Diaporama", odp: "Diaporama", xlsx: "Tableur", ods: "Tableur", mp3: "Audio", png: "Image", jpg: "Image", webp: "Image", md: "Texte (.md)", lien: "Lien"};
 const TOUTES = "*", CLASSE = "classe.documents.classe";
 
 /* ---------- Méthode › Méthodes : les 15 fiches de référence et leur progression (Augustin, 23/12/2026,
@@ -75,6 +75,97 @@ const compte = () => { try{ return JSON.parse(localStorage.getItem("labo.compte"
 const niveauDe = nom => { const m = /^\s*([3-6])/.exec(nom || ""); return m ? m[1] : ""; };
 const poids = o => o >= 1048576 ? (o / 1048576).toFixed(1).replace(".", ",") + "\u00a0Mo" : Math.max(1, Math.round(o / 1024)) + "\u00a0Ko";
 
+/* ---------- Documents .md (Augustin, 31/12/2026 : « donner accès aux .md dans l’espace enseignant pour les progressions ») ----------
+   Un .md s'affiche mis en forme : titres, tableaux, listes, citations, gras, italique, liens. Les sections de niveau 3 se déplient.
+   La ligne de tableau dont les dates (jj/mm/aaaa – jj/mm/aaaa) contiennent aujourd'hui est surlignée, et rappelée en tête. */
+const MD_RANGE = /(\d{2})\/(\d{2})\/(\d{4})\s*[–—-]\s*(\d{2})\/(\d{2})\/(\d{4})/;
+function mdEnLigne(t){
+  const echap = []; t = String(t).replace(/\\([\\`*_{}\[\]()#+\-.!|>~])/g, (m, c) => { echap.push(c); return "\u0001" + (echap.length - 1) + "\u0001"; });
+  t = esc(t);
+  const codes = []; t = t.replace(/`([^`]+)`/g, (m, c) => { codes.push(c); return "\u0000" + (codes.length - 1) + "\u0000"; });
+  t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, x, u) => /^https?:\/\//.test(u) ? '<a href="' + u + '" target="_blank" rel="noopener">' + x + '</a>' : x);
+  t = t.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*\w])\*(?!\s)(.+?)\*(?!\w)/g, "$1<em>$2</em>").replace(/(^|[^\w])_(?!\s)(.+?)_(?!\w)/g, "$1<em>$2</em>");
+  return t.replace(/\u0000(\d+)\u0000/g, (m, i) => "<code>" + codes[+i] + "</code>").replace(/\u0001(\d+)\u0001/g, (m, i) => esc(echap[+i])).replace(/ {2}$/, "<br>");
+}
+function mdAuj(cells){
+  const n = new Date(), j = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  for(let i = 0; i < cells.length; i++){
+    const m = MD_RANGE.exec(cells[i]); if(!m) continue;
+    const a = new Date(+m[3], +m[2] - 1, +m[1]), b = new Date(+m[6], +m[5] - 1, +m[4]);
+    if(j >= a && j <= b) return i;
+  }
+  return -1;
+}
+/* renvoie {html, maintenant} ; pre : préfixe des ancres */
+function md2html(src, pre){
+  const L = String(src || "").replace(/\r/g, "").split("\n"), out = [];
+  let i = 0, ouvert = false, nTitre = 0, maintenant = "";
+  const fermer = () => { if(ouvert){ out.push("</div></details>"); ouvert = false; } };
+  const cellules = l => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
+  const lst = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
+  while(i < L.length){
+    const l = L[i];
+    if(!l.trim()){ i++; continue; }
+    let m;
+    if((m = /^(#{1,6})\s+(.*?)\s*#*\s*$/.exec(l))){
+      const n = m[1].length, id = pre + "-" + (++nTitre);
+      if(n <= 3) fermer();
+      if(n === 3){ out.push('<details class="dpg-sec" id="' + id + '"><summary><h3>' + mdEnLigne(m[2]) + '</h3></summary><div>'); ouvert = true; }
+      else out.push("<h" + Math.max(2, n) + ' id="' + id + '">' + mdEnLigne(m[2]) + "</h" + Math.max(2, n) + ">");
+      i++; continue;
+    }
+    if(/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)){ out.push("<hr>"); i++; continue; }
+    if(/^\s*\|/.test(l) && i + 1 < L.length && /^\s*\|?\s*:?-{2,}/.test(L[i + 1])){
+      const tete = cellules(l); i += 2; const rangs = [];
+      while(i < L.length && /^\s*\|/.test(L[i])){ rangs.push(cellules(L[i])); i++; }
+      out.push('<div class="dpg-tab"><table><thead><tr>' + tete.map(c => "<th>" + mdEnLigne(c) + "</th>").join("") + "</tr></thead><tbody>" + rangs.map(r => {
+        const k = mdAuj(r); if(k >= 0 && !maintenant) maintenant = mdEnLigne(r[k + 1] || r[k]);
+        return "<tr" + (k >= 0 ? ' class="dpg-auj"' : "") + ">" + r.map(c => "<td>" + mdEnLigne(c) + "</td>").join("") + "</tr>";
+      }).join("") + "</tbody></table></div>");
+      continue;
+    }
+    if(/^\s*>/.test(l)){
+      const q = []; while(i < L.length && /^\s*>/.test(L[i])){ q.push(L[i].replace(/^\s*>\s?/, "")); i++; }
+      out.push("<blockquote>" + md2html(q.join("\n"), pre + "q" + i).html + "</blockquote>"); continue;
+    }
+    if(lst.test(l)){
+      /* listes imbriquées : la profondeur suit le retrait (2 à 4 espaces) */
+      const pile = [];
+      while(i < L.length && (lst.test(L[i]) || (/^\s{2,}\S/.test(L[i]) && pile.length))){
+        const x = lst.exec(L[i]);
+        if(!x){ out.push(" " + mdEnLigne(L[i].trim())); i++; continue; }
+        const r = x[1].replace(/\t/g, "    ").length, ord = /\d/.test(x[2]);
+        while(pile.length && r < pile[pile.length - 1].r){ out.push("</li></" + pile.pop().t + ">"); }
+        if(!pile.length || r > pile[pile.length - 1].r){ const t = ord ? "ol" : "ul"; pile.push({r, t}); out.push("<" + t + ">"); }
+        else out.push("</li>");
+        let txt = x[3], coche = "";
+        if(/^\[[ xX]\]\s/.test(txt)){ coche = txt[1] === " " ? "☐ " : "☑ "; txt = txt.slice(4); }
+        out.push("<li>" + coche + mdEnLigne(txt)); i++;
+      }
+      while(pile.length) out.push("</li></" + pile.pop().t + ">");
+      continue;
+    }
+    const p = [];
+    while(i < L.length && L[i].trim() && !/^(#{1,6}\s|\s*>|\s*\|)/.test(L[i]) && !lst.test(L[i])){ p.push(L[i]); i++; }
+    out.push("<p>" + p.map(mdEnLigne).join("<br>") + "</p>");
+  }
+  fermer();
+  return {html: out.join(""), maintenant};
+}
+const MD_TXT = {};
+async function mdTexte(url, id){
+  if(MD_TXT[id]) return MD_TXT[id];
+  const r = await fetch(url); if(!r.ok) throw new Error("Ce document ne s’ouvre pas pour l’instant.");
+  return MD_TXT[id] = await r.text();
+}
+/* imprime un seul bloc : copié au premier niveau de la page, le reste caché le temps de l'impression */
+function mdImprimer(a){
+  const c = a.cloneNode(true); c.id = "dpg-impr"; c.querySelectorAll("details").forEach(d => { d.open = true; }); c.querySelectorAll(".dpg-mdb").forEach(n => n.remove());
+  document.body.appendChild(c); document.documentElement.classList.add("dpg-impr");
+  const fin = () => { c.remove(); document.documentElement.classList.remove("dpg-impr"); window.removeEventListener("afterprint", fin); };
+  window.addEventListener("afterprint", fin); window.print(); setTimeout(() => { if(c.isConnected && !matchMedia("print").matches) fin(); }, 60000);
+}
+
 async function appel(action, corps){
   const mdp = prof(), h = {"content-type": "application/json"}; if(mdp) h["x-prof"] = mdp; else corps.jeton = compte().jeton || "";
   let r, d = null;
@@ -113,7 +204,8 @@ function monter(z){
     const niv = NIVEAUX.filter(n => d.niv.includes(n[0])).map(n => '<span>' + n[1] + '</span>').join("");
     let bas = "";
     if(d.url) bas = '<a class="dpg-b' + (estProf ? "" : " principal") + '" target="_blank" rel="noopener" href="' + esc(d.url) + '" aria-label="Ouvrir le lien' + nom + '">Ouvrir</a>';
-    if(ouvert && d.taille) bas = (d.lire ? '<a class="dpg-b' + (estProf ? "" : " principal") + '" target="_blank" rel="noopener" href="' + esc(lien(d)) + '" aria-label="Consulter' + NB + ': ' + esc(d.titre) + '">Consulter</a>' : "")
+    if(ouvert && d.taille) bas = (d.ext === "md" ? '<button type="button" class="dpg-b' + (estProf ? "" : " principal") + '" data-lire="' + esc(d.id) + '" aria-label="Lire' + nom + '">Lire</button>'
+      : d.lire ? '<a class="dpg-b' + (estProf ? "" : " principal") + '" target="_blank" rel="noopener" href="' + esc(lien(d)) + '" aria-label="Consulter' + NB + ': ' + esc(d.titre) + '">Consulter</a>' : "")
       + '<a class="dpg-b" download="' + esc(d.titre.replace(/[\\/:*?"<>|]+/g, " ").trim() + "." + d.ext) + '" href="' + esc(lien(d, 1)) + '" aria-label="Télécharger' + NB + ': ' + esc(d.titre) + '">Télécharger</a>';
     if(estProf) bas += '<button type="button" class="dpg-b" data-modifier="' + esc(d.id) + '" aria-label="Modifier' + NB + ': ' + esc(d.titre) + '">Modifier</button>'
       + '<span class="dpg-or"><button type="button" data-monter="' + esc(d.id) + '"' + (i ? "" : " disabled") + ' title="Monter" aria-label="Monter' + nom + '">' + HAUT + '</button><button type="button" data-descendre="' + esc(d.id) + '"' + (i < L.length - 1 ? "" : " disabled") + ' title="Descendre" aria-label="Descendre' + nom + '">' + BAS + '</button></span>';
@@ -171,7 +263,7 @@ function monter(z){
   }
   function dessiner(){
     if(!z.querySelector(".dpg-r")) return;
-    const L = D.docs.filter(dansLeFiltre), vue = z.querySelector(".dpg-r");
+    let L = D.docs.filter(dansLeFiltre); const vue = z.querySelector(".dpg-r");
     z.querySelectorAll("[data-n]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.n === choix.n)));
     z.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === (choix.v || ""))));
     if(!estProf && !estMeth) L.sort((a, b) => (b.etat === "ouvert") - (a.etat === "ouvert"));
@@ -179,10 +271,51 @@ function monter(z){
     z.querySelector(".dpg-k").textContent = !L.length ? "" : estProf ? (visees().length && !D.seul ? [p(nb("ouvert"), "ouvert"), p(nb("gris"), "grisé"), p(nb("cache"), "caché")].join(" · ") : p(L.length, "document"))
       : D.classe ? p(nb("ouvert"), "document") + " ouvert" + (nb("ouvert") > 1 ? "s" : "") + " pour ta classe" : p(L.length, "document");
     if(estMeth){ if(choix.v === "p") z.querySelector(".dpg-k").textContent = ""; return dessinerMeth(L, vue); }
+    /* .md « affiché sur la page » (d.afficher) : lu en pleine largeur, au-dessus des autres documents */
+    const A = L.filter(d => d.afficher && d.ext === "md" && d.taille && (estProf || etat(d) === "ouvert")); L = L.filter(d => !A.includes(d));
+    const hautMd = A.map(d => article(d, true)).join("");
     /* parties : les documents sans partie d'abord, puis chaque partie dans l'ordre de son premier document */
     const P = [""]; L.forEach(d => { if(!P.includes(d.rub || "")) P.push(d.rub); });
-    vue.innerHTML = L.length ? P.map(r => { const l = L.filter(d => (d.rub || "") === r); return l.length ? (r ? '<h3 class="dpg-rub">' + esc(r) + '</h3>' : "") + '<ul class="dpg-l">' + l.map(carte).join("") + '</ul>' : ""; }).join("")
-      : '<p class="dpg-vide">' + (D.docs.length ? "Aucun document pour ce niveau." : "Aucun document sur cette page pour l’instant.") + '</p>';
+    vue.innerHTML = hautMd + (L.length ? P.map(r => { const l = L.filter(d => (d.rub || "") === r); return l.length ? (r ? '<h3 class="dpg-rub">' + esc(r) + '</h3>' : "") + '<ul class="dpg-l">' + l.map(carte).join("") + '</ul>' : ""; }).join("")
+      : A.length ? "" : '<p class="dpg-vide">' + (D.docs.length ? "Aucun document pour ce niveau." : "Aucun document sur cette page pour l’instant.") + '</p>');
+    A.forEach(d => remplir(vue.querySelector('[data-mdid="' + CSS.escape(d.id) + '"]'), d));
+  }
+  /* un .md mis en forme : barre (déplier, télécharger, imprimer, modifier), aujourd'hui, sommaire, texte */
+  function article(d, plein){
+    return '<article class="dpg-md' + (plein ? " plein" : "") + '" data-mdid="' + esc(d.id) + '"><div class="dpg-mdb">' + (plein ? '<h3 class="dpg-mdt">' + esc(d.titre) + '</h3>' : "") + '<span class="dpg-mda">'
+      + '<button type="button" class="dpg-b" data-mddeplier aria-pressed="false">Tout déplier</button>'
+      + '<a class="dpg-b" download="' + esc(d.titre.replace(/[\\/:*?"<>|]+/g, " ").trim() + ".md") + '" href="' + esc(lien(d, 1)) + '">Télécharger le .md</a>'
+      + '<button type="button" class="dpg-b" data-mdimpr>Imprimer</button>'
+      + (estProf && plein ? '<button type="button" class="dpg-b" data-modifier="' + esc(d.id) + '" aria-label="Modifier' + NB + ': ' + esc(d.titre) + '">Modifier</button>' : "")
+      + '</span></div><div class="dpg-mdc"><p class="dpg-x">Chargement…</p></div></article>';
+  }
+  async function remplir(a, d){
+    if(!a) return; const c = a.querySelector(".dpg-mdc");
+    try{
+      const r = md2html(await mdTexte(lien(d), page + "/" + d.id + "/" + (d.taille || 0)), "md-" + d.id.replace(/[^\w-]/g, ""));
+      const div = document.createElement("div"); div.innerHTML = r.html;
+      /* le titre du fichier, déjà dans la barre ou la fenêtre, n'est pas répété */
+      if(div.firstElementChild && div.firstElementChild.tagName === "H2"){ div.firstElementChild.remove(); r.html = div.innerHTML; }
+      const h2 = [...div.querySelectorAll("h2")];
+      c.innerHTML = (r.maintenant ? '<p class="dpg-maint"><b>En ce moment</b>' + r.maintenant + '</p>' : "")
+        + (h2.length >= 3 ? '<nav class="dpg-som" aria-label="Sommaire du document">' + h2.map(h => '<button type="button" data-mdaller="' + h.id + '">' + h.innerHTML + '</button>').join("") + '</nav>' : "") + r.html;
+      const auj = c.querySelector(".dpg-auj"); if(auj){ const s = auj.closest("details"); if(s) s.open = true; }
+    }catch(e){ c.innerHTML = '<p role="alert">' + esc(e.message) + '</p>'; }
+  }
+  function lire(d){
+    const w = document.createElement("dialog"); w.className = "dpg-d dpg-dmd"; w.setAttribute("aria-labelledby", "dpg-dt");
+    w.innerHTML = '<div class="dpg-dh"><h2 id="dpg-dt">' + esc(d.titre) + '</h2><button type="button" class="dpg-dx" aria-label="Fermer">' + CROIX + '</button></div><div class="dpg-db">' + article(d, false) + '</div>';
+    document.body.appendChild(w); w.addEventListener("close", () => w.remove()); w.querySelector(".dpg-dx").addEventListener("click", () => w.close());
+    w.addEventListener("click", clicMd); remplir(w.querySelector(".dpg-md"), d); w.showModal();
+  }
+  function clicMd(e){
+    const b = e.target.closest("button"); if(!b) return;
+    const a = b.closest(".dpg-md");
+    if(b.dataset.mddeplier !== undefined){ const o = b.getAttribute("aria-pressed") !== "true"; a.querySelectorAll("details").forEach(x => { x.open = o; }); b.setAttribute("aria-pressed", String(o)); b.textContent = o ? "Tout replier" : "Tout déplier"; }
+    else if(b.dataset.mdimpr !== undefined) mdImprimer(a);
+    else if(b.dataset.mdaller){ const h = a.querySelector("#" + CSS.escape(b.dataset.mdaller)); if(h) h.scrollIntoView({block: "start", behavior: "smooth"}); }
+    else return;
+    e.stopPropagation();
   }
   const intro = () => D.intro ? '<div class="dpg-intro">' + D.intro.split(/\n{2,}/).map(p => '<p>' + esc(p).replace(/\n/g, "<br>") + '</p>').join("") + '</div>' : "";
   function structure(){
@@ -213,8 +346,10 @@ function monter(z){
   }
 
   /* ---------- actions ---------- */
+  z.addEventListener("click", clicMd);
   z.addEventListener("click", async e => {
-    const b = e.target.closest("button"); if(!b) return;
+    const b = e.target.closest("button"); if(!b || b.closest(".dpg-mda,.dpg-som")) { if(b && b.dataset.modifier) fenetre(D.docs.find(d => d.id === b.dataset.modifier)); return; }
+    if(b.dataset.lire){ const d = D.docs.find(x => x.id === b.dataset.lire); if(d) lire(d); return; }
     if(b.dataset.n !== undefined){ choix.n = b.dataset.n; garder(); dessiner(); }
     else if(b.dataset.v !== undefined){ choix.v = b.dataset.v; garder(); dessiner(); }
     else if(b.dataset.domaine){ const s = z.querySelector('section[data-domaine="' + b.dataset.domaine + '"]'); if(s){ s.scrollIntoView({block: "start", behavior: "smooth"}); s.focus({preventScroll: true}); } }
@@ -265,12 +400,13 @@ function monter(z){
     const w = document.createElement("dialog"); w.className = "dpg-d"; w.setAttribute("aria-labelledby", "dpg-dt");
     const nivs = d ? d.niv : choix.n ? [choix.n] : [], une = choix.c !== TOUTES ? choix.c : "";
     w.innerHTML = '<form><div class="dpg-dh"><h2 id="dpg-dt">' + (d ? "Modifier le " : "Ajouter un ") + quoi + '</h2><button type="button" class="dpg-dx" aria-label="Fermer">' + CROIX + '</button></div><div class="dpg-db">'
-      + (unLien ? '<label>Adresse<input type="url" name="url" maxlength="1000" required placeholder="https://" value="' + esc(d ? d.url : "") + '"></label>' : '<label>' + (d ? "Remplacer le fichier (facultatif)" : "Fichier") + '<input type="file" name="f" accept=".pdf,.png,.jpg,.jpeg,.webp,.mp3,.docx,.pptx,.xlsx,.odt,.odp,.ods"' + (d ? "" : " required") + '><small>PDF, image, Word, PowerPoint, Excel, OpenDocument ou MP3, ' + Math.floor(D.max / 1048576) + '\u00a0Mo au plus</small></label>')
+      + (unLien ? '<label>Adresse<input type="url" name="url" maxlength="1000" required placeholder="https://" value="' + esc(d ? d.url : "") + '"></label>' : '<label>' + (d ? "Remplacer le fichier (facultatif)" : "Fichier") + '<input type="file" name="f" accept=".pdf,.png,.jpg,.jpeg,.webp,.mp3,.docx,.pptx,.xlsx,.odt,.odp,.ods,.md"' + (d ? "" : " required") + '><small>PDF, image, Word, PowerPoint, Excel, OpenDocument, MP3 ou texte .md, ' + Math.floor(D.max / 1048576) + '\u00a0Mo au plus</small></label>')
       + '<label>Titre<input type="text" name="titre" maxlength="120" required value="' + esc(d ? d.titre : "") + '"></label>'
       + (estMeth ? '<label>Fiche<select class="dpg-s" name="fiche"><option value="0">Aucune (autres documents)</option>' + M_PARTIES.map(p => '<optgroup label="' + esc(p[1]) + '">' + p[2].map(f => '<option value="' + f + '"' + (d && mFiche(d) === f ? " selected" : "") + '>' + f + '. ' + esc(M_FICHES[f]) + '</option>').join("") + '</optgroup>').join("") + '</select><small>Le document se range sous cette fiche et prend son numéro.</small></label>'
         + '<label>Sorte de document<select class="dpg-s" name="sorte"><option value="">Fiche de référence</option><option value="Entrainement"' + (d && mEx(d) ? " selected" : "") + '>Entrainement (exercices d’application, par niveau)</option></select></label>'
       : '<label>Description (facultatif)<textarea name="desc" rows="2" maxlength="300">' + esc(d ? d.desc : "") + '</textarea></label>'
       + '<label>Partie de la page (facultatif)<input type="text" name="rub" maxlength="60" list="dpg-rubs" value="' + esc(d ? d.rub : "") + '"><small>Par exemple «' + "\u00a0" + '1ᵉʳ trimestre' + "\u00a0" + '»' + NB + ': les documents d’une même partie sont regroupés sous ce titre.</small><datalist id="dpg-rubs">' + [...new Set(D.docs.map(x => x.rub).filter(Boolean))].map(r => '<option value="' + esc(r) + '">').join("") + '</datalist></label>')
+      + (!unLien && !estMeth ? '<label class="dpg-ca"><input type="checkbox" name="afficher"' + (d && d.afficher ? " checked" : "") + '>Afficher en pleine page (fichier .md seulement)</label>' : "")
       + '<fieldset><legend>Niveaux</legend>' + NIVEAUX.map(n => '<label class="dpg-ca"><input type="checkbox" name="niv" value="' + n[0] + '"' + (nivs.includes(n[0]) ? " checked" : "") + '>' + n[1] + '</label>').join("") + '</fieldset>'
       + (d || D.seul || !D.classes.length ? "" : '<fieldset><legend>Ouvrir tout de suite pour</legend>' + D.classes.map(c => '<label class="dpg-ca"><input type="checkbox" name="cl" value="' + esc(c.id) + '"' + (c.id === une ? " checked" : "") + '>' + esc(c.nom) + '</label>').join("") + '</fieldset>')
       + '<p class="dpg-err" role="alert" hidden></p></div><div class="dpg-df">' + (d ? '<button type="button" class="dpg-b dpg-sup">Supprimer</button>' : "") + '<button type="submit" class="dpg-b principal">' + (d ? "Enregistrer" : "Ajouter") + '</button></div></form>';
@@ -290,7 +426,7 @@ function monter(z){
       occupe(true); const mot = ok.textContent; ok.textContent = x ? "Envoi…" : mot;
       try{
         const corps = estMeth ? {page, id: d ? d.id : "", titre: f.titre.value, rub: f.sorte.value, desc: d ? d.desc : "", fiche: +f.fiche.value, niv: coches("niv"), classes: coches("cl")}
-          : {page, id: d ? d.id : "", titre: f.titre.value, rub: f.rub.value, desc: f.desc.value, niv: coches("niv"), classes: coches("cl")};
+          : {page, id: d ? d.id : "", titre: f.titre.value, rub: f.rub.value, desc: f.desc.value, niv: coches("niv"), classes: coches("cl"), afficher: !!(f.afficher && f.afficher.checked)};
         if(unLien) corps.url = f.url.value.trim();
         if(x){ corps.nom = x.name; corps.contenu = await new Promise((oui, non) => { const l = new FileReader(); l.onload = () => oui(l.result.split(",")[1] || ""); l.onerror = () => non(new Error("Ce fichier ne se lit pas.")); l.readAsDataURL(x); }); }
         D = await appel("documents-enregistrer", corps); structure(); w.close();
