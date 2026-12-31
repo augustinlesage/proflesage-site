@@ -1909,6 +1909,597 @@
    "pages": 1
   },
   {
+   "id": "l6-s2-sequence",
+   "titre": "Vue d’ensemble de la séquence",
+   "desc": "Objectifs, calendrier, évaluation.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-seance-01",
+   "titre": "Séance 1 — Dans la valise d’Archibald",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-seance-02",
+   "titre": "Séance 2 — Les progrès de la navigation",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-seance-03",
+   "titre": "Séance 3 — L’objet qui devait à jamais transformer ma vie",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-seance-04",
+   "titre": "Séance 4 — Langue : l’imparfait de l’indicatif",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-seance-05",
+   "titre": "Séance 5 — Dans le cabinet d’Archibald : la dent de géant",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-seance-06",
+   "titre": "Séance 6 — Chantier C2, étape 1 : le groupe nominal",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-seance-07",
+   "titre": "Séance 7 — Chantier C2, étape 2 : enrichir les noms du cabinet",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-seance-08",
+   "titre": "Séance 8 — Le portrait d’Archibald par Amélia",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-seance-09",
+   "titre": "Séance 9 — Le voyage en mer d’Archibald",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-seance-10",
+   "titre": "Séance 10 — Les conditions de vie à bord",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-seance-11",
+   "titre": "Séance 11 — Un ancien camarade de collège",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-seance-12",
+   "titre": "Séance 12 — Le voyage sur terre",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-seance-13",
+   "titre": "Séance 13 — Atelier 1 : décrire un paysage du voyage",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-seance-14",
+   "titre": "Séance 14 — Arrivée au pays des Géants",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-seance-15",
+   "titre": "Séance 15 — Langue : les adverbes en -ment",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-seance-16",
+   "titre": "Séance 16 — Rencontre avec les Géants",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-seance-17",
+   "titre": "Séance 17 — Atelier 2 : décrire une coutume des Géants",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-seance-18",
+   "titre": "Séance 18 — Langue : les fonctions dans la phrase (coloriage magique)",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-seance-19",
+   "titre": "Séance 19 — Retour parmi les Hommes",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-seance-20",
+   "titre": "Séance 20 — La fin de l’histoire",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-seance-21",
+   "titre": "Séance 21 — Les peuples amérindiens et les conquistadors ; une lettre à Archibald",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-seance-22",
+   "titre": "Séance 22 — Je réécris ma page de carnet",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-seance-23",
+   "titre": "Séance 23 — Devoir sur table : une page du carnet d’Archibald",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-seance-24",
+   "titre": "Séance 24 — Exposer et conclure",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 2 · Voyage au pays des géants"
+  },
+  {
+   "id": "l6-s2-coloriage-magique",
+   "titre": "Fiche · Coloriage magique : le dos d’Antala",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 1
+  },
+  {
+   "id": "l6-s2-d01-navigation",
+   "titre": "Fiche · Les progrès de la navigation et la frise",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 2
+  },
+  {
+   "id": "l6-s2-d03-objet-dent",
+   "titre": "Fiche · Le texte à trous et le début du récit",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 2
+  },
+  {
+   "id": "l6-s2-d04-imparfait",
+   "titre": "Fiche · Leçon : l’imparfait de l’indicatif",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 1
+  },
+  {
+   "id": "l6-s2-d05-cabinet",
+   "titre": "Fiche · La dent (texte) et le cabinet d’Archibald",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 2
+  },
+  {
+   "id": "l6-s2-d06-dominos-dent",
+   "titre": "Fiche · Dominos des expressions avec « dent »",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 1
+  },
+  {
+   "id": "l6-s2-d06-expansions",
+   "titre": "Fiche · Leçon : les expansions du nom",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 1
+  },
+  {
+   "id": "l6-s2-d09-voyage-mer",
+   "titre": "Fiche · La carte du voyage et le schéma du navire",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 2
+  },
+  {
+   "id": "l6-s2-d10-conditions-a-bord",
+   "titre": "Fiche · Les conditions de vie à bord : trois documents",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 3
+  },
+  {
+   "id": "l6-s2-d11-portrait-geant",
+   "titre": "Fiche · Le vocabulaire du portrait",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 1
+  },
+  {
+   "id": "l6-s2-d12-voyage-sur-terre",
+   "titre": "Fiche · Le voyage sur terre et la phrase à analyser",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 2
+  },
+  {
+   "id": "l6-s2-d15-adverbes",
+   "titre": "Fiche · Leçons : les adverbes et la formation en -ment",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 2
+  },
+  {
+   "id": "l6-s2-d16-soiree-geants",
+   "titre": "Fiche · Une soirée avec les Géants",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 1
+  },
+  {
+   "id": "l6-s2-d19-retour",
+   "titre": "Fiche · Deux mondes, et ceux qui croient Archibald",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 3
+  },
+  {
+   "id": "l6-s2-d21-ameriques",
+   "titre": "Fiche · Mayas, Aztèques, Incas et conquistadors",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 2
+  },
+  {
+   "id": "l6-s2-d21-lettre",
+   "titre": "Fiche · Papier à lettre « Cher Archibald »",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 1
+  },
+  {
+   "id": "l6-s2-ds-carnet-corrige",
+   "titre": "Fiche · Une page du carnet d’Archibald : ce qui est attendu",
+   "desc": "Corrigé (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 1
+  },
+  {
+   "id": "l6-s2-ds-carnet-dys",
+   "titre": "Fiche · Une page du carnet d’Archibald (version Dys)",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 2
+  },
+  {
+   "id": "l6-s2-ds-carnet",
+   "titre": "Fiche · Une page du carnet d’Archibald",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 2
+  },
+  {
+   "id": "l6-s2-projet-carnet",
+   "titre": "Fiche · Le carnet d’exploration d’Archibald",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 2
+  },
+  {
+   "id": "l6-s2-s01-valise",
+   "titre": "Fiche · Dans la valise d’Archibald",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 2
+  },
+  {
+   "id": "l6-s2-s03-objet",
+   "titre": "Fiche · L’objet qui devait à jamais transformer ma vie",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 2
+  },
+  {
+   "id": "l6-s2-s05-dent",
+   "titre": "Fiche · Dans le cabinet d’Archibald : la dent de géant",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 2
+  },
+  {
+   "id": "l6-s2-s08-portrait",
+   "titre": "Fiche · Le portrait d’Archibald par Amélia",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 2
+  },
+  {
+   "id": "l6-s2-s09-voyage-mer",
+   "titre": "Fiche · Le voyage en mer d’Archibald",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 2
+  },
+  {
+   "id": "l6-s2-s11-camarade",
+   "titre": "Fiche · Un ancien camarade de collège",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 1
+  },
+  {
+   "id": "l6-s2-s13-atelier-paysage",
+   "titre": "Fiche · Atelier 1 : décrire un paysage du voyage",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 2
+  },
+  {
+   "id": "l6-s2-s14-arrivee",
+   "titre": "Fiche · Arrivée au pays des Géants",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 1
+  },
+  {
+   "id": "l6-s2-s17-atelier-coutume",
+   "titre": "Fiche · Atelier 2 : décrire une coutume des Géants",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 2
+  },
+  {
+   "id": "l6-s2-s20-fin",
+   "titre": "Fiche · La fin de l’histoire",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 1
+  },
+  {
+   "id": "l6-s2-s22-reecrire",
+   "titre": "Fiche · Je réécris ma page de carnet",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 1
+  },
+  {
    "id": "l6-s3-sequence",
    "titre": "Vue d’ensemble de la séquence",
    "desc": "Objectifs, calendrier, évaluation.",
