@@ -626,6 +626,59 @@
    "ext": "pdf",
    "rub": "C2 · L’inventaire de la Barbe-Bleue",
    "pages": 2
+  },
+  {
+   "id": "c4-conduite",
+   "titre": "C4 · Conduite de l’enseignant",
+   "desc": "Déroulé minuté, corrigés, différenciation, points de vigilance.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "C4 · L’enquête de Renart"
+  },
+  {
+   "id": "c4-plan",
+   "titre": "C4 · Plan de travail du groupe (A3 recto verso)",
+   "desc": "Une feuille par groupe.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C4 · L’enquête de Renart",
+   "pages": 2
+  },
+  {
+   "id": "c4-fiche",
+   "titre": "C4 · Fiche élève : la règle et le ticket de sortie (A4)",
+   "desc": "Une feuille par élève.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C4 · L’enquête de Renart",
+   "pages": 1
+  },
+  {
+   "id": "c4-materiel",
+   "titre": "C4 · Matériel à découper (A4)",
+   "desc": "Cartes verbes, mots pour commencer, grilles de vérification.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C4 · L’enquête de Renart",
+   "pages": 2
+  },
+  {
+   "id": "c4-planche",
+   "titre": "C4 · Planche illustrée à projeter (correction)",
+   "desc": "Le décor en rouge, les actions en bleu.",
+   "niv": [
+    "6"
+   ],
+   "ext": "jpg",
+   "rub": "C4 · L’enquête de Renart"
   }
  ],
  "p-ma-classe-progressions--5-lca": [
@@ -675,15 +728,112 @@
    "pages": 1
   },
   {
-   "id": "ev-homo-cor-a",
-   "titre": "Homophones · Corrigé version A",
-   "desc": "Réponses et manipulations.",
+   "id": "ev-mn1-sujet",
+   "titre": "La course de Plume · Sujet",
+   "desc": "Texte à compléter avec dix mots, barème sur 10 + 2.",
    "niv": [
-    "6",
-    "5"
+    "6"
    ],
    "ext": "pdf",
-   "rub": "Bilan · Les homophones (versions A, B et C)",
+   "rub": "6ᵉ · Mots nouveaux 1 : La course de Plume",
+   "pages": 1
+  },
+  {
+   "id": "ev-mn1-dys",
+   "titre": "La course de Plume · Version Dys",
+   "desc": "Phrase par phrase, police OpenDyslexic, sur deux pages.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "6ᵉ · Mots nouveaux 1 : La course de Plume",
+   "pages": 2
+  },
+  {
+   "id": "ev-mn1-corrige",
+   "titre": "La course de Plume · Corrigé",
+   "desc": "Mots attendus et accords du bonus.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "6ᵉ · Mots nouveaux 1 : La course de Plume",
+   "pages": 1
+  },
+  {
+   "id": "ev-mn1-corrige-dys",
+   "titre": "La course de Plume · Corrigé de la version Dys",
+   "desc": "Même mise en page que la version Dys, réponses en bleu.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "6ᵉ · Mots nouveaux 1 : La course de Plume",
+   "pages": 2
+  },
+  {
+   "id": "ev-mn2-sujet",
+   "titre": "La foire de Beaulieu · Sujet",
+   "desc": "Texte à compléter avec treize mots.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "6ᵉ · Mots nouveaux 2 : La foire de Beaulieu",
+   "pages": 1
+  },
+  {
+   "id": "ev-mn2-dys",
+   "titre": "La foire de Beaulieu · Version Dys",
+   "desc": "Numéros à placer dans les cases, sur deux pages.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "6ᵉ · Mots nouveaux 2 : La foire de Beaulieu",
+   "pages": 2
+  },
+  {
+   "id": "ev-mn2-corrige",
+   "titre": "La foire de Beaulieu · Corrigé",
+   "desc": "Mots attendus et accords.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "6ᵉ · Mots nouveaux 2 : La foire de Beaulieu",
+   "pages": 1
+  },
+  {
+   "id": "ev-mn2-corrige-dys",
+   "titre": "La foire de Beaulieu · Corrigé de la version Dys",
+   "desc": "Numéros attendus et formes à entourer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "6ᵉ · Mots nouveaux 2 : La foire de Beaulieu",
+   "pages": 2
+  },
+  {
+   "id": "ev-homo-sujets",
+   "titre": "Homophones · Sujets (A, A dys, B, C allégée)",
+   "desc": "Le fichier Word des quatre versions.",
+   "niv": [
+    "6"
+   ],
+   "ext": "docx",
+   "rub": "6ᵉ · Bilan 1 : Les homophones"
+  },
+  {
+   "id": "ev-homo-cor-a",
+   "titre": "Homophones · Corrigé version A (et A dys)",
+   "desc": "Réponses et manipulations.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "6ᵉ · Bilan 1 : Les homophones",
    "pages": 1
   },
   {
@@ -691,23 +841,21 @@
    "titre": "Homophones · Corrigé version B",
    "desc": "Réponses et manipulations.",
    "niv": [
-    "6",
-    "5"
+    "6"
    ],
    "ext": "pdf",
-   "rub": "Bilan · Les homophones (versions A, B et C)",
+   "rub": "6ᵉ · Bilan 1 : Les homophones",
    "pages": 1
   },
   {
    "id": "ev-homo-cor-c",
-   "titre": "Homophones · Corrigé version C",
+   "titre": "Homophones · Corrigé version C (allégée)",
    "desc": "Réponses et manipulations.",
    "niv": [
-    "6",
-    "5"
+    "6"
    ],
    "ext": "pdf",
-   "rub": "Bilan · Les homophones (versions A, B et C)",
+   "rub": "6ᵉ · Bilan 1 : Les homophones",
    "pages": 1
   }
  ]
