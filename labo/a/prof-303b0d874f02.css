@@ -2401,6 +2401,13 @@ html.dys .r-ex:has(.r-c){line-height:2.3}
 @container (max-width:400px){.fg .fg-pnx{column-gap:9px;font-size:.86em}.fg .fg-pnx .fg-pn>span{padding-inline:.42em}}
 @container (max-width:312px){.fg .fg-pnx{display:block;font-size:.94em}.fg .fg-pnx>.fg-pn{margin-inline:auto}.fg .fg-pnx>.fg-pne{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-bottom:8px}}
 @container (max-width:240px){.fg .fg-pnx{font-size:.8em}.fg .fg-pnx .fg-pn>span{padding-inline:.26em}}
+/* onglet « Schéma » d'une fiche (Augustin, 31/12/2026, fiche -er / -é) : la fiche ou le schéma, jamais les deux */
+.fg:not(.en-schema)>.fg-schema,.fg.en-schema>section:not(.fg-schema){display:none!important}
+.fg-sc>p{margin:0 0 .4em}.fg-sc svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;overflow:visible}
+.fg-sc text{font-family:"Playpen Sans",cursive;letter-spacing:0;word-spacing:0;fill:#1c1c1c}
+.fg-sc .e{font-size:23px;fill:#1d5c96}.fg-sc .p{font-size:22px}.fg-sc .p .l{font-size:16px}.fg-sc .f{font-size:30px}.fg-sc .f2{font-size:25px}
+.fg-sc .s{font:400 13px var(--font-ui,system-ui),sans-serif;fill:#8a8a8a}.fg-sc .n{font:400 12.5px var(--font-ui,system-ui),sans-serif;fill:#8a8a8a}
+html.dark .fg-sc text,[data-theme="dark"] .fg-sc text{fill:#e8e6e3}html.dark .fg-sc .e,[data-theme="dark"] .fg-sc .e{fill:#8fb8e6}
 
 /* Sauvegarde en ligne : écran d'arrivée et pastille de l'élève (version Netlify) */
 #arrivee main{display:flex;flex-direction:column;gap:18px;padding-bottom:40px}
