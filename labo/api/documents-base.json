@@ -571,6 +571,1082 @@
    ],
    "ext": "md",
    "afficher": true
+  },
+  {
+   "id": "l6-s3-sequence",
+   "titre": "Vue d’ensemble de la séquence",
+   "desc": "Objectifs, calendrier, évaluation.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée"
+  },
+  {
+   "id": "l6-s3-seance-01",
+   "titre": "Séance 1 — Raconter comme un aède",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée"
+  },
+  {
+   "id": "l6-s3-seance-02",
+   "titre": "Séance 2 — Le monde d’Ulysse : Troie et les dieux",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée"
+  },
+  {
+   "id": "l6-s3-seance-03",
+   "titre": "Séance 3 — La route d’Ulysse et les Lotophages",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée"
+  },
+  {
+   "id": "l6-s3-seance-04",
+   "titre": "Séance 4 — L’hospitalité : accueillir l’étranger",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée"
+  },
+  {
+   "id": "l6-s3-seance-05",
+   "titre": "Séance 5 — Entrer dans la caverne",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée"
+  },
+  {
+   "id": "l6-s3-seance-06",
+   "titre": "Séance 6 — L’hospitalité refusée",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée"
+  },
+  {
+   "id": "l6-s3-seance-07",
+   "titre": "Séance 7 — La ruse de « Personne »",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée"
+  },
+  {
+   "id": "l6-s3-seance-08",
+   "titre": "Séance 8 — La fuite, le nom crié et le débat",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée"
+  },
+  {
+   "id": "l6-s3-seance-09",
+   "titre": "Séance 9 — Circé : la métamorphose",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée"
+  },
+  {
+   "id": "l6-s3-seance-10",
+   "titre": "Séance 10 — Circé : redevenir humain",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée"
+  },
+  {
+   "id": "l6-s3-seance-11",
+   "titre": "Séance 11 — Les Sirènes : résister à la tentation",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée"
+  },
+  {
+   "id": "l6-s3-seance-12",
+   "titre": "Séance 12 — Chantier C3, étape 1 sur 2",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée"
+  },
+  {
+   "id": "l6-s3-seance-13",
+   "titre": "Séance 13 — Les outils du conteur",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée"
+  },
+  {
+   "id": "l6-s3-seance-14",
+   "titre": "Séance 14 — Chantier C3, étape 2 sur 2",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée"
+  },
+  {
+   "id": "l6-s3-seance-15",
+   "titre": "Séance 15 — Choisir et préparer son épisode",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée"
+  },
+  {
+   "id": "l6-s3-seance-16",
+   "titre": "Séance 16 — Répéter l’épisode en groupe",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée"
+  },
+  {
+   "id": "l6-s3-seance-17",
+   "titre": "Séance 17 — S’entrainer à deux avec la grille",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée"
+  },
+  {
+   "id": "l6-s3-seance-18",
+   "titre": "Séance 18 — Enregistrer le podcast",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée"
+  },
+  {
+   "id": "l6-s3-seance-19",
+   "titre": "Séance 19 — L’épreuve orale (1)",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée"
+  },
+  {
+   "id": "l6-s3-seance-20",
+   "titre": "Séance 20 — L’épreuve orale (2) et l’écoute du podcast",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée"
+  },
+  {
+   "id": "l6-s3-grille-notation",
+   "titre": "Fiche · Raconter un épisode en 2 minutes : feuille de notation",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 3
+  },
+  {
+   "id": "l6-s3-grille-oral",
+   "titre": "Fiche · Raconter comme un aède : ma grille",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 1
+  },
+  {
+   "id": "l6-s3-s01-aede",
+   "titre": "Fiche · Raconter comme un aède",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 2
+  },
+  {
+   "id": "l6-s3-s02-dieux",
+   "titre": "Fiche · Le monde d’Ulysse : Troie et les dieux",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 2
+  },
+  {
+   "id": "l6-s3-s03-carte",
+   "titre": "Fiche · La route d’Ulysse",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 1
+  },
+  {
+   "id": "l6-s3-s03-lotophages",
+   "titre": "Fiche · Les Lotophages : oublier le retour",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 2
+  },
+  {
+   "id": "l6-s3-s04-hospitalite",
+   "titre": "Fiche · L’hospitalité : accueillir l’étranger",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 2
+  },
+  {
+   "id": "l6-s3-s05-caverne",
+   "titre": "Fiche · Entrer dans la caverne",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 2
+  },
+  {
+   "id": "l6-s3-s06-hospitalite-refusee",
+   "titre": "Fiche · L’hospitalité refusée",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 2
+  },
+  {
+   "id": "l6-s3-s07-personne",
+   "titre": "Fiche · La ruse de « Personne »",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 2
+  },
+  {
+   "id": "l6-s3-s08-cinq-images",
+   "titre": "Fiche · Le Cyclope en cinq images",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 1
+  },
+  {
+   "id": "l6-s3-s08-fuite",
+   "titre": "Fiche · La fuite et le nom crié",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 2
+  },
+  {
+   "id": "l6-s3-s09-circe",
+   "titre": "Fiche · Circé : quand des hommes deviennent des porcs",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 2
+  },
+  {
+   "id": "l6-s3-s10-circe-ulysse",
+   "titre": "Fiche · Circé : redevenir humain",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 2
+  },
+  {
+   "id": "l6-s3-s11-sirenes",
+   "titre": "Fiche · Les Sirènes : résister à la tentation",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 2
+  },
+  {
+   "id": "l6-s3-s13-outils-conteur",
+   "titre": "Fiche · Les outils du conteur",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 2
+  },
+  {
+   "id": "l6-s3-s15-carte-memoire",
+   "titre": "Fiche · Notre carte-mémoire",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 1
+  },
+  {
+   "id": "l6-s3-s15-ep1-lotophages",
+   "titre": "Fiche · Les Lotophages",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 1
+  },
+  {
+   "id": "l6-s3-s15-ep2-cyclope-ruse",
+   "titre": "Fiche · Le Cyclope : la ruse de Personne",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 1
+  },
+  {
+   "id": "l6-s3-s15-ep3-cyclope-fuite",
+   "titre": "Fiche · Le Cyclope : la fuite",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 1
+  },
+  {
+   "id": "l6-s3-s15-ep4-eole",
+   "titre": "Fiche · Éole et le sac des vents",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 1
+  },
+  {
+   "id": "l6-s3-s15-ep5-circe",
+   "titre": "Fiche · Circé la magicienne",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 1
+  },
+  {
+   "id": "l6-s3-s15-ep6-sirenes",
+   "titre": "Fiche · Le chant des Sirènes",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 1
+  },
+  {
+   "id": "l6-s3-s15-ep7-charybde-skylla",
+   "titre": "Fiche · Charybde et Skylla",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 1
+  },
+  {
+   "id": "l6-s3-s17-entrainement",
+   "titre": "Fiche · S’entrainer à deux",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 1
+  },
+  {
+   "id": "l6-s3-s18-enregistrement",
+   "titre": "Fiche · Enregistrer notre épisode",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 1
+  },
+  {
+   "id": "l6-s3-s20-ecoute",
+   "titre": "Fiche · Le podcast de la classe : écoute et bilan",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 1
+  },
+  {
+   "id": "l6-s4-sequence",
+   "titre": "Vue d’ensemble de la séquence",
+   "desc": "Objectifs, calendrier, évaluation.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-seance-01",
+   "titre": "Séance 1 — Avant le monde, qu’y avait-il ?",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-seance-02",
+   "titre": "Séance 2 — Les sept jours",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-seance-03",
+   "titre": "Séance 3 — « Et Dieu dit » : créer avec des mots",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-seance-04",
+   "titre": "Séance 4 — Chantier C4, étape 1 : l’enquête de Renart",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-seance-05",
+   "titre": "Séance 5 — Chantier C4, étape 2 : la règle et l’atelier du conteur",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-seance-06",
+   "titre": "Séance 6 — Un être fait de poussière",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-seance-07",
+   "titre": "Séance 7 — Le fruit défendu",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-seance-08",
+   "titre": "Séance 8 — Le Rhinocéros et sa peau",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-seance-09",
+   "titre": "Séance 9 — Le déluge",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-seance-10",
+   "titre": "Séance 10 — Un autre bateau, un autre déluge",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-seance-11",
+   "titre": "Séance 11 — Raconter au passé : je m’entraine",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-seance-12",
+   "titre": "Séance 12 — Ovide : du chaos au monde",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-seance-13",
+   "titre": "Séance 13 — Prométhée, le voleur de feu",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-seance-14",
+   "titre": "Séance 14 — Pandore et le vase",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-seance-15",
+   "titre": "Séance 15 — J’écris un récit qui explique (1)",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-seance-16",
+   "titre": "Séance 16 — J’écris un récit qui explique (2)",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-seance-17",
+   "titre": "Séance 17 — L’enquête (1) : lire notre récit",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-seance-18",
+   "titre": "Séance 18 — L’enquête (2) : la carte d’identité",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-seance-19",
+   "titre": "Séance 19 — L’enquête (3) : préparer nos deux minutes",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-seance-20",
+   "titre": "Séance 20 — Les présentations (1)",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-seance-21",
+   "titre": "Séance 21 — Les présentations (2) et la carte murale",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-seance-22",
+   "titre": "Séance 22 — Ce que les récits ont en commun",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-seance-23",
+   "titre": "Séance 23 — Évaluation",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-seance-24",
+   "titre": "Séance 24 — Correction et lectures (marge)",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines"
+  },
+  {
+   "id": "l6-s4-carte-identite-cases",
+   "titre": "Fiche · La carte d’identité du récit",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 1
+  },
+  {
+   "id": "l6-s4-carte-identite",
+   "titre": "Fiche · La carte d’identité du récit",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 1
+  },
+  {
+   "id": "l6-s4-carte-monde",
+   "titre": "Fiche · La carte des commencements",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 1
+  },
+  {
+   "id": "l6-s4-s01-debuts",
+   "titre": "Fiche · Avant le monde, qu’y avait-il ?",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 2
+  },
+  {
+   "id": "l6-s4-s02-sept-jours",
+   "titre": "Fiche · Les sept jours",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 2
+  },
+  {
+   "id": "l6-s4-s03-parole",
+   "titre": "Fiche · « Et Dieu dit » : créer avec des mots",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 2
+  },
+  {
+   "id": "l6-s4-s06-jardin",
+   "titre": "Fiche · Un être fait de poussière",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 2
+  },
+  {
+   "id": "l6-s4-s07-fruit",
+   "titre": "Fiche · Le fruit défendu",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 2
+  },
+  {
+   "id": "l6-s4-s08-rhinoceros",
+   "titre": "Fiche · Le Rhinocéros et sa peau",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 2
+  },
+  {
+   "id": "l6-s4-s09-noe",
+   "titre": "Fiche · Le déluge",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 2
+  },
+  {
+   "id": "l6-s4-s10-deux-deluges",
+   "titre": "Fiche · Un autre bateau, un autre déluge",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 2
+  },
+  {
+   "id": "l6-s4-s11-temps",
+   "titre": "Fiche · Raconter au passé : je m’entraine",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 2
+  },
+  {
+   "id": "l6-s4-s12-ovide",
+   "titre": "Fiche · Ovide : du chaos au monde",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 2
+  },
+  {
+   "id": "l6-s4-s13-promethee",
+   "titre": "Fiche · Prométhée, le voleur de feu",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 2
+  },
+  {
+   "id": "l6-s4-s14-pandore",
+   "titre": "Fiche · Pandore et le vase",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 2
+  },
+  {
+   "id": "l6-s4-s15-ecriture",
+   "titre": "Fiche · J’écris un récit qui explique",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 3
+  },
+  {
+   "id": "l6-s4-s17-recit1-islande",
+   "titre": "Fiche · Le monde fait avec un géant",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 2
+  },
+  {
+   "id": "l6-s4-s17-recit2-japon",
+   "titre": "Fiche · La lance, l’ile et le rocher",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 2
+  },
+  {
+   "id": "l6-s4-s17-recit3-tahiti",
+   "titre": "Fiche · Taaroa sort de sa coquille",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 2
+  },
+  {
+   "id": "l6-s4-s17-recit4-grande-tortue",
+   "titre": "Fiche · La femme tombée du ciel",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 2
+  },
+  {
+   "id": "l6-s4-s17-recit5-abasi",
+   "titre": "Fiche · Le conseil d’Ataï",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 2
+  },
+  {
+   "id": "l6-s4-s17-recit6-deucalion",
+   "titre": "Fiche · Des pierres qui deviennent des hommes",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 2
+  },
+  {
+   "id": "l6-s4-s17-recit7-lune-saisons",
+   "titre": "Fiche · La lune, le soleil et les saisons",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 2
+  },
+  {
+   "id": "l6-s4-s19-oral",
+   "titre": "Fiche · Deux minutes pour faire voyager la classe",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 1
+  },
+  {
+   "id": "l6-s4-s20-ecoute",
+   "titre": "Fiche · Mon carnet de voyage",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 1
+  },
+  {
+   "id": "l6-s4-s22-bilan",
+   "titre": "Fiche · Ce que les récits ont en commun",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 2
+  },
+  {
+   "id": "l6-s4-s23-corrige",
+   "titre": "Fiche · Deux récits, une même question : corrigé",
+   "desc": "Corrigé (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 2
+  },
+  {
+   "id": "l6-s4-s23-evaluation-dys",
+   "titre": "Fiche · Deux récits, une même question (version Dys)",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 4
+  },
+  {
+   "id": "l6-s4-s23-evaluation",
+   "titre": "Fiche · Deux récits, une même question",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 2
   }
  ],
  "p-ma-classe-progressions--chantiers-6": [
@@ -583,6 +1659,49 @@
    ],
    "ext": "md",
    "afficher": true
+  },
+  {
+   "id": "c0-conduite",
+   "titre": "C0 · Conduite de l’enseignant",
+   "desc": "Déroulé minuté, corrigés, prolongements.",
+   "ext": "md",
+   "niv": [
+    "6"
+   ],
+   "rub": "C0 · Les mille costumes du son [é]"
+  },
+  {
+   "id": "c0-plan",
+   "titre": "C0 · Plan de travail du groupe (A3 recto verso)",
+   "desc": "Une feuille par groupe.",
+   "ext": "pdf",
+   "niv": [
+    "6"
+   ],
+   "rub": "C0 · Les mille costumes du son [é]",
+   "pages": 2
+  },
+  {
+   "id": "c0-materiel",
+   "titre": "C0 · Matériel : planche du texte et étiquettes (A4)",
+   "desc": "Une planche par groupe, à découper.",
+   "ext": "pdf",
+   "niv": [
+    "6"
+   ],
+   "rub": "C0 · Les mille costumes du son [é]",
+   "pages": 2
+  },
+  {
+   "id": "c0-bilan",
+   "titre": "C0 · Bilan « en 68 graphies » (document de M. Lesage)",
+   "desc": "Un par élève, après la séance 1.",
+   "ext": "pdf",
+   "niv": [
+    "6"
+   ],
+   "rub": "C0 · Les mille costumes du son [é]",
+   "pages": 1
   },
   {
    "id": "c2-conduite",
@@ -734,6 +1853,497 @@
    ],
    "ext": "md",
    "afficher": true
+  },
+  {
+   "id": "l5-s3-corpus-epitaphes",
+   "titre": "Corpus de la séquence 3 — Le musée des stèles",
+   "desc": "Document de la séquence.",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Le musée des stèles"
+  },
+  {
+   "id": "l5-s3-rappels-de-langue",
+   "titre": "Rappels de langue de la séquence 3 — du français au latin",
+   "desc": "Document de la séquence.",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Le musée des stèles"
+  },
+  {
+   "id": "l5-s3-seance-01",
+   "titre": "Séance 1 — Une vie en trois lignes",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Le musée des stèles"
+  },
+  {
+   "id": "l5-s3-seance-02",
+   "titre": "Séance 2 — L’atelier des épigraphistes",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Le musée des stèles"
+  },
+  {
+   "id": "l5-s3-seance-03",
+   "titre": "Séance 3 — Les noms d’une famille",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Le musée des stèles"
+  },
+  {
+   "id": "l5-s3-seance-04",
+   "titre": "Séance 4 — Fils de qui ? Le génitif sur les pierres",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Le musée des stèles"
+  },
+  {
+   "id": "l5-s3-seance-05",
+   "titre": "Séance 5 — Grandir à Rome : la lettre et la pierre",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Le musée des stèles"
+  },
+  {
+   "id": "l5-s3-seance-06",
+   "titre": "Séance 6 — Pour qui est la stèle ? Le datif et le premier jet de l’épitaphe",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Le musée des stèles"
+  },
+  {
+   "id": "l5-s3-seance-07",
+   "titre": "Séance 7 — Maitres et esclaves",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Le musée des stèles"
+  },
+  {
+   "id": "l5-s3-seance-08",
+   "titre": "Séance 8 — Le conseil de famille",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Le musée des stèles"
+  },
+  {
+   "id": "l5-s3-seance-09",
+   "titre": "Séance 9 — Graver et exposer",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Le musée des stèles"
+  },
+  {
+   "id": "l5-s3-seance-10",
+   "titre": "Séance 10 — Évaluation finale : lire une épitaphe inconnue",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Le musée des stèles"
+  },
+  {
+   "id": "l5-s3-fiche-01-la-pierre-qui-parle",
+   "titre": "Fiche · Fiche 1 — La pierre qui parle",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Le musée des stèles",
+   "pages": 2
+  },
+  {
+   "id": "l5-s3-fiche-02-aide-memoire-epigraphiste",
+   "titre": "Fiche · Fiche 2 — L’aide-mémoire de l’épigraphiste",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Le musée des stèles",
+   "pages": 2
+  },
+  {
+   "id": "l5-s3-fiche-03-notre-famille-romaine",
+   "titre": "Fiche · Fiche 3 — Notre famille romaine",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Le musée des stèles",
+   "pages": 2
+  },
+  {
+   "id": "l5-s3-fiche-04-fils-de-qui",
+   "titre": "Fiche · Fiche 4 — Fils de qui ?",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Le musée des stèles",
+   "pages": 2
+  },
+  {
+   "id": "l5-s3-fiche-05-la-lettre-et-la-pierre",
+   "titre": "Fiche · Fiche 5 — La lettre et la pierre",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Le musée des stèles",
+   "pages": 2
+  },
+  {
+   "id": "l5-s3-fiche-06-pour-qui-est-la-stele",
+   "titre": "Fiche · Fiche 6 — Pour qui est la stèle ?",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Le musée des stèles",
+   "pages": 2
+  },
+  {
+   "id": "l5-s3-fiche-07-trois-objets-trois-vies",
+   "titre": "Fiche · Fiche 7 — Trois objets, trois vies",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Le musée des stèles",
+   "pages": 2
+  },
+  {
+   "id": "l5-s3-fiche-08-le-conseil-de-famille",
+   "titre": "Fiche · Fiche 8 — Le conseil de famille",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Le musée des stèles",
+   "pages": 2
+  },
+  {
+   "id": "l5-s3-fiche-09-graver-et-exposer",
+   "titre": "Fiche · Fiche 9 — Graver et exposer",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Le musée des stèles",
+   "pages": 2
+  },
+  {
+   "id": "l5-s3-fiche-10-evaluation-accompagnee",
+   "titre": "Fiche · Fiche 10 — Évaluation (version accompagnée)",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Le musée des stèles",
+   "pages": 2
+  },
+  {
+   "id": "l5-s3-fiche-10-evaluation",
+   "titre": "Fiche · Fiche 10 — Évaluation",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Le musée des stèles",
+   "pages": 2
+  },
+  {
+   "id": "l5-s4-corpus-textes",
+   "titre": "Corpus de la séquence 4 — L’audioguide de Pompéi",
+   "desc": "Document de la séquence.",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-rappels-de-langue",
+   "titre": "Rappels de langue de la séquence 4 — du français au latin",
+   "desc": "Document de la séquence.",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-seance-01",
+   "titre": "Séance 1 — Une ville figée",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-seance-02",
+   "titre": "Séance 2 — Vulcain et le volcan",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-seance-03",
+   "titre": "Séance 3 — Entrer dans une domus",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-seance-04",
+   "titre": "Séance 4 — Cave canem : chez Trimalcion",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-seance-05",
+   "titre": "Séance 5 — Vivre dans une insula",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-seance-06",
+   "titre": "Séance 6 — Débat : pourquoi vivre en ville ?",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-seance-07",
+   "titre": "Séance 7 — La ville publique : forum, thermes, thermopolium",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-seance-08",
+   "titre": "Séance 8 — Les murs parlent : graffitis et mythes peints",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-seance-09",
+   "titre": "Séance 9 — Écrire la piste",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-seance-10",
+   "titre": "Séance 10 — Répéter avec la grille",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-seance-11",
+   "titre": "Séance 11 — Enregistrer et publier",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-seance-12",
+   "titre": "Séance 12 — Oral évalué et écoute collective",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 4 · L’audioguide de Pompéi"
+  },
+  {
+   "id": "l5-s4-fiche-01-le-nuage-en-forme-de-pin",
+   "titre": "Fiche · Fiche 1 — Le nuage en forme de pin",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · L’audioguide de Pompéi",
+   "pages": 2
+  },
+  {
+   "id": "l5-s4-fiche-02-vulcain-et-le-volcan",
+   "titre": "Fiche · Fiche 2 — Vulcain et le volcan",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · L’audioguide de Pompéi",
+   "pages": 2
+  },
+  {
+   "id": "l5-s4-fiche-03-le-puzzle-de-la-domus",
+   "titre": "Fiche · Fiche 3 — Le puzzle de la domus",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · L’audioguide de Pompéi",
+   "pages": 2
+  },
+  {
+   "id": "l5-s4-fiche-04-attention-au-chien",
+   "titre": "Fiche · Fiche 4 — Attention au chien !",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · L’audioguide de Pompéi",
+   "pages": 2
+  },
+  {
+   "id": "l5-s4-fiche-05-le-bruit-de-rome",
+   "titre": "Fiche · Fiche 5 — Le bruit de Rome",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · L’audioguide de Pompéi",
+   "pages": 2
+  },
+  {
+   "id": "l5-s4-fiche-06-ou-sommes-nous",
+   "titre": "Fiche · Fiche 6 — Où sommes-nous ?",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · L’audioguide de Pompéi",
+   "pages": 2
+  },
+  {
+   "id": "l5-s4-fiche-07-le-carnet-denquete",
+   "titre": "Fiche · Fiche 7 — Le carnet d’enquête",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · L’audioguide de Pompéi",
+   "pages": 2
+  },
+  {
+   "id": "l5-s4-fiche-08-les-murs-de-pompei",
+   "titre": "Fiche · Fiche 8 — Les murs de Pompéi",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · L’audioguide de Pompéi",
+   "pages": 2
+  },
+  {
+   "id": "l5-s4-fiche-09-le-canevas-de-la-piste",
+   "titre": "Fiche · Fiche 9 — Le canevas de la piste",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · L’audioguide de Pompéi",
+   "pages": 1
+  },
+  {
+   "id": "l5-s4-fiche-10-la-grille-de-loral",
+   "titre": "Fiche · Fiche 10 — La grille de l’oral",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · L’audioguide de Pompéi",
+   "pages": 2
   }
  ],
  "p-langue-evaluations": [
