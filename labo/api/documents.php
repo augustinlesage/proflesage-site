@@ -25,7 +25,7 @@
 declare(strict_types=1);
 
 /* pages réservées à l'enseignant ([prof] et [contenu prof] du plan) : leurs documents ne sont jamais donnés aux élèves */
-const DOC_PROF = ['p-ma-classe-progressions', 'p-langue-evaluations', 'p-ma-classe-vie-de-classe--sequences', 'p-ma-classe-vie-de-classe--responsabilites'];
+const DOC_PROF = ['p-ma-classe-progressions', 'p-langue-evaluations', 'p-langue-chantiers', 'p-ma-classe-vie-de-classe--sequences', 'p-ma-classe-vie-de-classe--responsabilites'];
 /* une page réservée l'est aussi pour ses onglets (« p-…-progressions--6e ») ; une page marquée [prof] ou [contenu prof] dans le plan
    du site doit être ajoutée à DOC_PROF (audit 23/12/2026 : sinon ses documents seraient montrés aux élèves, en grisé aux visiteurs) */
 function docSeulProf(string $p): bool {

@@ -573,6 +573,39 @@
    "afficher": true
   },
   {
+   "id": "ev-contes-sujet",
+   "titre": "Contes et monstres · Sujet",
+   "desc": "Question de bilan, coup de pouce, défi et barème sur 5 (A4 recto verso).",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Contes et monstres : évaluation de fin de séquence",
+   "pages": 2
+  },
+  {
+   "id": "ev-contes-dys",
+   "titre": "Contes et monstres · Version Dys",
+   "desc": "Même question et même barème : texte agrandi, étapes numérotées, lignes de 12 mm.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Contes et monstres : évaluation de fin de séquence",
+   "pages": 2
+  },
+  {
+   "id": "ev-contes-corrige",
+   "titre": "Contes et monstres · Corrigé",
+   "desc": "Détails attendus par conte, critères, exemple de réponse, erreurs fréquentes.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Contes et monstres : évaluation de fin de séquence",
+   "pages": 1
+  },
+  {
    "id": "l6-s3-sequence",
    "titre": "Vue d’ensemble de la séquence",
    "desc": "Objectifs, calendrier, évaluation.",
@@ -2397,200 +2430,6 @@
    "pages": 2
   }
  ],
- "p-ma-classe-progressions--chantiers-6": [
-  {
-   "id": "chantiers-6e",
-   "titre": "Chantiers de grammaire — 6ᵉ (2026-2027)",
-   "desc": "Les cinq chantiers, la méthode commune et les pistes de la NRP.",
-   "niv": [
-    "6"
-   ],
-   "ext": "md",
-   "afficher": true
-  },
-  {
-   "id": "c0-conduite",
-   "titre": "C0 · Conduite de l’enseignant",
-   "desc": "Déroulé minuté, corrigés, prolongements.",
-   "ext": "md",
-   "niv": [
-    "6"
-   ],
-   "rub": "C0 · Les mille costumes du son [é]"
-  },
-  {
-   "id": "c0-plan",
-   "titre": "C0 · Plan de travail du groupe (A3 recto verso)",
-   "desc": "Une feuille par groupe.",
-   "ext": "pdf",
-   "niv": [
-    "6"
-   ],
-   "rub": "C0 · Les mille costumes du son [é]",
-   "pages": 2
-  },
-  {
-   "id": "c0-materiel",
-   "titre": "C0 · Matériel : planche du texte et étiquettes (A4)",
-   "desc": "Une planche par groupe, à découper.",
-   "ext": "pdf",
-   "niv": [
-    "6"
-   ],
-   "rub": "C0 · Les mille costumes du son [é]",
-   "pages": 2
-  },
-  {
-   "id": "c0-bilan",
-   "titre": "C0 · Bilan « en 68 graphies » (document de M. Lesage)",
-   "desc": "Un par élève, après la séance 1.",
-   "ext": "pdf",
-   "niv": [
-    "6"
-   ],
-   "rub": "C0 · Les mille costumes du son [é]",
-   "pages": 1
-  },
-  {
-   "id": "c2-conduite",
-   "titre": "C2 · Conduite de l’enseignant",
-   "desc": "Déroulé minuté, rôles, différenciation et corrigés.",
-   "niv": [
-    "6"
-   ],
-   "ext": "md",
-   "rub": "C2 · L’inventaire de la Barbe-Bleue"
-  },
-  {
-   "id": "c2-plan",
-   "titre": "C2 · Plan de travail du groupe (A3 recto verso)",
-   "desc": "Une feuille par groupe.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "C2 · L’inventaire de la Barbe-Bleue",
-   "pages": 2
-  },
-  {
-   "id": "c2-fiche",
-   "titre": "C2 · Fiche élève : la règle et le ticket de sortie (A4)",
-   "desc": "Une feuille par élève.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "C2 · L’inventaire de la Barbe-Bleue",
-   "pages": 1
-  },
-  {
-   "id": "c2-materiel",
-   "titre": "C2 · Matériel à découper (A4)",
-   "desc": "Étiquettes, cartes et grille de vérification.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "C2 · L’inventaire de la Barbe-Bleue",
-   "pages": 2
-  },
-  {
-   "id": "c3-conduite",
-   "titre": "C3 · Conduite de l’enseignant",
-   "desc": "Déroulé minuté, corrigés, différenciation, points de vigilance.",
-   "niv": [
-    "6"
-   ],
-   "ext": "md",
-   "rub": "C3 · Ce que le Cyclope ne peut pas effacer"
-  },
-  {
-   "id": "c3-plan",
-   "titre": "C3 · Plan de travail du groupe (A3 recto verso)",
-   "desc": "Une feuille par groupe.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "C3 · Ce que le Cyclope ne peut pas effacer",
-   "pages": 2
-  },
-  {
-   "id": "c3-fiche",
-   "titre": "C3 · Fiche élève : la règle et le ticket de sortie (A4)",
-   "desc": "Une feuille par élève.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "C3 · Ce que le Cyclope ne peut pas effacer",
-   "pages": 1
-  },
-  {
-   "id": "c3-materiel",
-   "titre": "C3 · Matériel à découper (A4)",
-   "desc": "Douze étiquettes d’Homère, cartes verbes et cartes compléments.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "C3 · Ce que le Cyclope ne peut pas effacer",
-   "pages": 2
-  },
-  {
-   "id": "c4-conduite",
-   "titre": "C4 · Conduite de l’enseignant",
-   "desc": "Déroulé minuté, corrigés, différenciation, points de vigilance.",
-   "niv": [
-    "6"
-   ],
-   "ext": "md",
-   "rub": "C4 · L’enquête de Renart"
-  },
-  {
-   "id": "c4-plan",
-   "titre": "C4 · Plan de travail du groupe (A3 recto verso)",
-   "desc": "Une feuille par groupe.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "C4 · L’enquête de Renart",
-   "pages": 2
-  },
-  {
-   "id": "c4-fiche",
-   "titre": "C4 · Fiche élève : la règle et le ticket de sortie (A4)",
-   "desc": "Une feuille par élève.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "C4 · L’enquête de Renart",
-   "pages": 1
-  },
-  {
-   "id": "c4-materiel",
-   "titre": "C4 · Matériel à découper (A4)",
-   "desc": "Cartes verbes, mots pour commencer, grilles de vérification.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "C4 · L’enquête de Renart",
-   "pages": 2
-  },
-  {
-   "id": "c4-planche",
-   "titre": "C4 · Planche illustrée à projeter (correction)",
-   "desc": "Le décor en rouge, les actions en bleu.",
-   "niv": [
-    "6"
-   ],
-   "ext": "jpg",
-   "rub": "C4 · L’enquête de Renart"
-  }
- ],
  "p-ma-classe-progressions--5-lca": [
   {
    "id": "prog-5e-lca",
@@ -3523,39 +3362,6 @@
  ],
  "p-langue-evaluations": [
   {
-   "id": "ev-contes-sujet",
-   "titre": "Contes et monstres · Sujet",
-   "desc": "Question de bilan, coup de pouce, défi et barème sur 5 (A4 recto verso).",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "6ᵉ · Bilan de séquence 1 : Contes et monstres",
-   "pages": 2
-  },
-  {
-   "id": "ev-contes-dys",
-   "titre": "Contes et monstres · Version Dys",
-   "desc": "Même question et même barème : texte agrandi, étapes numérotées, lignes de 12 mm.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "6ᵉ · Bilan de séquence 1 : Contes et monstres",
-   "pages": 2
-  },
-  {
-   "id": "ev-contes-corrige",
-   "titre": "Contes et monstres · Corrigé",
-   "desc": "Détails attendus par conte, critères, exemple de réponse, erreurs fréquentes.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "6ᵉ · Bilan de séquence 1 : Contes et monstres",
-   "pages": 1
-  },
-  {
    "id": "ev-mn1-sujet",
    "titre": "La course de Plume · Sujet",
    "desc": "Texte à compléter avec dix mots, barème sur 10 + 2.",
@@ -3699,6 +3505,200 @@
    "ext": "pdf",
    "rub": "Homophones",
    "pages": 1
+  }
+ ],
+ "p-langue-chantiers": [
+  {
+   "id": "chantiers-6e",
+   "titre": "Chantiers de grammaire — 6ᵉ (2026-2027)",
+   "desc": "Les cinq chantiers, la méthode commune et les pistes de la NRP.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "afficher": true
+  },
+  {
+   "id": "c0-conduite",
+   "titre": "C0 · Conduite de l’enseignant",
+   "desc": "Déroulé minuté, corrigés, prolongements.",
+   "ext": "md",
+   "niv": [
+    "6"
+   ],
+   "rub": "C0 · Les mille costumes du son [é]"
+  },
+  {
+   "id": "c0-plan",
+   "titre": "C0 · Plan de travail du groupe (A3 recto verso)",
+   "desc": "Une feuille par groupe.",
+   "ext": "pdf",
+   "niv": [
+    "6"
+   ],
+   "rub": "C0 · Les mille costumes du son [é]",
+   "pages": 2
+  },
+  {
+   "id": "c0-materiel",
+   "titre": "C0 · Matériel : planche du texte et étiquettes (A4)",
+   "desc": "Une planche par groupe, à découper.",
+   "ext": "pdf",
+   "niv": [
+    "6"
+   ],
+   "rub": "C0 · Les mille costumes du son [é]",
+   "pages": 2
+  },
+  {
+   "id": "c0-bilan",
+   "titre": "C0 · Bilan « en 68 graphies » (document de M. Lesage)",
+   "desc": "Un par élève, après la séance 1.",
+   "ext": "pdf",
+   "niv": [
+    "6"
+   ],
+   "rub": "C0 · Les mille costumes du son [é]",
+   "pages": 1
+  },
+  {
+   "id": "c2-conduite",
+   "titre": "C2 · Conduite de l’enseignant",
+   "desc": "Déroulé minuté, rôles, différenciation et corrigés.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "C2 · L’inventaire de la Barbe-Bleue"
+  },
+  {
+   "id": "c2-plan",
+   "titre": "C2 · Plan de travail du groupe (A3 recto verso)",
+   "desc": "Une feuille par groupe.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C2 · L’inventaire de la Barbe-Bleue",
+   "pages": 2
+  },
+  {
+   "id": "c2-fiche",
+   "titre": "C2 · Fiche élève : la règle et le ticket de sortie (A4)",
+   "desc": "Une feuille par élève.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C2 · L’inventaire de la Barbe-Bleue",
+   "pages": 1
+  },
+  {
+   "id": "c2-materiel",
+   "titre": "C2 · Matériel à découper (A4)",
+   "desc": "Étiquettes, cartes et grille de vérification.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C2 · L’inventaire de la Barbe-Bleue",
+   "pages": 2
+  },
+  {
+   "id": "c3-conduite",
+   "titre": "C3 · Conduite de l’enseignant",
+   "desc": "Déroulé minuté, corrigés, différenciation, points de vigilance.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "C3 · Ce que le Cyclope ne peut pas effacer"
+  },
+  {
+   "id": "c3-plan",
+   "titre": "C3 · Plan de travail du groupe (A3 recto verso)",
+   "desc": "Une feuille par groupe.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C3 · Ce que le Cyclope ne peut pas effacer",
+   "pages": 2
+  },
+  {
+   "id": "c3-fiche",
+   "titre": "C3 · Fiche élève : la règle et le ticket de sortie (A4)",
+   "desc": "Une feuille par élève.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C3 · Ce que le Cyclope ne peut pas effacer",
+   "pages": 1
+  },
+  {
+   "id": "c3-materiel",
+   "titre": "C3 · Matériel à découper (A4)",
+   "desc": "Douze étiquettes d’Homère, cartes verbes et cartes compléments.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C3 · Ce que le Cyclope ne peut pas effacer",
+   "pages": 2
+  },
+  {
+   "id": "c4-conduite",
+   "titre": "C4 · Conduite de l’enseignant",
+   "desc": "Déroulé minuté, corrigés, différenciation, points de vigilance.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "C4 · L’enquête de Renart"
+  },
+  {
+   "id": "c4-plan",
+   "titre": "C4 · Plan de travail du groupe (A3 recto verso)",
+   "desc": "Une feuille par groupe.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C4 · L’enquête de Renart",
+   "pages": 2
+  },
+  {
+   "id": "c4-fiche",
+   "titre": "C4 · Fiche élève : la règle et le ticket de sortie (A4)",
+   "desc": "Une feuille par élève.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C4 · L’enquête de Renart",
+   "pages": 1
+  },
+  {
+   "id": "c4-materiel",
+   "titre": "C4 · Matériel à découper (A4)",
+   "desc": "Cartes verbes, mots pour commencer, grilles de vérification.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C4 · L’enquête de Renart",
+   "pages": 2
+  },
+  {
+   "id": "c4-planche",
+   "titre": "C4 · Planche illustrée à projeter (correction)",
+   "desc": "Le décor en rouge, les actions en bleu.",
+   "niv": [
+    "6"
+   ],
+   "ext": "jpg",
+   "rub": "C4 · L’enquête de Renart"
   }
  ]
 }
