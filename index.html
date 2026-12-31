@@ -1606,6 +1606,8 @@ function vuePlan(){
 
 let DIAPOS = null; // page en diaporama (Rentrée) : suite des vues et position
 const ONGLETS_SOMMAIRE = 7; // à partir de 7 sous-onglets : sommaire numéroté sur la page d’entrée, barre d’onglets dans les sous-pages
+/* une page nommée par son seul niveau rappelle sa rubrique dans son titre : « 6ᵉ — Littérature » (le menu garde « 6ᵉ ») */
+const titrePage = it => /^[3-6]ᵉ$/.test(it.t) ? it.t+" — "+it.rub.t : it.t;
 function vuePage(v){
   const [base, sous] = v.split("--");
   const it = PAGES[base]; if(!it) return vueAccueil();
@@ -1618,7 +1620,7 @@ function vuePage(v){
   const qui = actif || it;
   const jaune = document.querySelector('template[data-page="'+it.vue+'"][data-jaune]');
   let h = '<div data-g'+(jaune?' class="en-jaune"':'')+' style="--g:var(--c-'+r.col+')">'+
-    '<div class="page-h"><span class="puce">'+ic(ICO_RUB[r.t.toLowerCase()])+'</span><h2>'+esc(it.t)+'</h2></div>';
+    '<div class="page-h"><span class="puce">'+ic(ICO_RUB[r.t.toLowerCase()])+'</span><h2>'+esc(titrePage(it))+'</h2></div>';
   const long = ongl.length >= ONGLETS_SOMMAIRE;
   if(ongl.length && !(long && !actif)){
     h += '<nav class="onglets'+(long?' long':'')+'" aria-label="Sous-pages"><a href="#'+it.vue+'"'+(actif?'':' aria-current="page"')+'>'+esc((document.querySelector('template[data-page="'+it.vue+'"]')||{dataset:{}}).dataset.onglet||"Présentation")+'</a>'+
@@ -1884,7 +1886,7 @@ function afficher(){
   const cle = page ? page.vue : v;
   document.querySelectorAll("[data-vue]").forEach(a=>{ if(a.dataset.vue===cle) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   if(page){ const d=document.querySelector('details.grp[data-id="'+page.rub.id+'"]'); if(d) d.open=true; }
-  document.title = (page ? page.t+" · " : TITRES[v] ? TITRES[v]+" · " : "") + "La classe de M. Lesage";
+  document.title = (page ? titrePage(page)+" · " : TITRES[v] ? TITRES[v]+" · " : "") + "La classe de M. Lesage";
   if(!DIAPOS) document.documentElement.classList.remove("diaporama");
   fermerMenu();
   window.scrollTo(0,0);
