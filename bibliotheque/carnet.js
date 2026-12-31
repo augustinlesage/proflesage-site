@@ -247,7 +247,7 @@ const CSS = `@font-face{font-family:"Playpen Sans";src:url(/polices/playpen-sans
 .cpg .ci,.cpg .cz,.cpg .ce,.cpg .cx,.cpg .ctab,.cpg .ch,.cpg .cb,.cpg .cf,.cpg .clib{position:absolute}
 .cpg .cz>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.cpg .ci{overflow:visible}
 .cpg .lg{fill:none;stroke:#b9bdcb;stroke-width:.25;stroke-dasharray:.6 .7}
-.cpg .ch{left:12mm;top:11mm;width:146mm;font-family:"Caveat Brush",cursive;font-weight:400;line-height:.98;color:var(--a);letter-spacing:.01em;text-shadow:none}
+.cpg .ch{margin:0;max-width:none;left:12mm;top:11mm;width:146mm;font-family:"Caveat Brush",cursive;font-weight:400;line-height:.98;color:var(--a);letter-spacing:.01em;text-shadow:none}
 .cpg .ch span{background:linear-gradient(transparent 62%,var(--t) 62%,var(--t) 92%,transparent 92%);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 1.5mm 0 0}
 .cpg .cb{left:12mm;top:34.5mm;width:140mm;display:flex;gap:5mm;font-size:10pt}.cpg .cb span{border-bottom:.3mm solid var(--a);padding-bottom:.4mm;height:8mm;display:flex;align-items:flex-end;gap:1.5mm;overflow:hidden;white-space:nowrap;color:#1d5c96;font-family:"Playpen Sans","Nunito",sans-serif}.cpg .cb span:first-child{flex:3}.cpg .cb span:last-child{flex:2}.cpg .cb b{color:var(--a);font-family:"Nunito",sans-serif}
 .cpg .cons{font-size:10pt;line-height:1.35;color:#4b506a}
@@ -264,7 +264,7 @@ const CSS = `@font-face{font-family:"Playpen Sans";src:url(/polices/playpen-sans
 .cpg .cf{left:12mm;bottom:6mm;font-size:8pt;color:#7a7f94}
 .cpg .clib{left:12mm;top:52mm;width:186mm;bottom:14mm}
 .cpg sup{font-size:.66em;line-height:0}
-.cpg .clib .fm-grille{width:100%;margin-top:0;border-color:#2f3450}.cpg .clib .fm-grille th{background:var(--a);color:#fff}.cpg .clib .fm-bar tr.h td{background:var(--t);color:var(--a)}.cpg .clib .fm-defis,.cpg .clib .fm-cons,.cpg .clib .fm-com,.cpg .clib .fm-h2,.cpg .clib .fm-mots{margin-left:0;margin-right:0}.cpg .clib .fm-h2,.cpg .clib .fm-cons h4,.cpg .clib .fm-defis b,.cpg .clib .fm-com{color:var(--a)}.cpg .clib .fm-defis div{border-color:var(--a)}
+.cpg .clib .fm-grille{width:100%;margin-top:0;border-color:#2f3450}.cpg .clib .fm-grille th{background:var(--a);color:#fff}.cpg .clib .fm-bar tr.h td{background:var(--t);color:var(--a)}.cpg .clib .fm-defis,.cpg .clib .fm-cons,.cpg .clib .fm-com,.cpg .clib .fm-h2,.cpg .clib .fm-mots{margin-left:0;margin-right:0}.cpg .clib .fm-h2,.cpg .clib .fm-cons h4,.cpg .clib .fm-defis b,.cpg .clib .fm-com{color:var(--a)}.cpg .clib .fm-defis div{border-color:var(--a)}.cpg .clib .fm-h2{font-size:16pt;margin:7mm 0 2mm}.cpg .clib .fm-mots{font-size:13.5pt;line-height:1.75}.cpg .clib .fm-cons{font-size:12pt}.cpg .clib .fm-cons h4{font-size:14pt;margin:5mm 0 1.5mm}
 @media screen{.fm:not(.imp) .cpg{margin:0 auto 6mm;box-shadow:0 2px 14px rgba(0,0,0,.12)}}`;
 window.CARNET = {FAM, Page, page, libre, icone, dessin, ajuster, CSS, C, R, ETO, COE, main, trait, ENCRE, esc, typo, T, ACT: {}};
 })();

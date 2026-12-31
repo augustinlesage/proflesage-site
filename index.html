@@ -1818,9 +1818,9 @@ function preparerContenu(z){
   const lec = z.querySelector("[data-lecture]");
   if(lec){
     const R = SUR_SITE ? "" : SITE, ctx = {compte: COMPTE, prof: PROF};
-    if(!document.getElementById("lec-css")){ const l = document.createElement("link"); l.id = "lec-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/lecture.css?v=3"; document.head.appendChild(l); }
+    if(!document.getElementById("lec-css")){ const l = document.createElement("link"); l.id = "lec-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/lecture.css?v=4"; document.head.appendChild(l); }
     if(window.LECTURE) window.LECTURE.monter(lec, ctx);
-    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/lecture.js?v=3"; sc.onload = ()=>{ const b = document.querySelector("[data-lecture]"); if(b && window.LECTURE) window.LECTURE.monter(b, ctx); }; document.head.appendChild(sc); }
+    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/lecture.js?v=4"; sc.onload = ()=>{ const b = document.querySelector("[data-lecture]"); if(b && window.LECTURE) window.LECTURE.monter(b, ctx); }; document.head.appendChild(sc); }
   }
   /* Documents ouverts classe par classe (22/12/2026) : module chargé à la demande (bibliotheque/documents.js + documents.css, serveur labo/api/documents.php) */
   const doc = z.querySelector("[data-documents]"), ges = z.querySelector("[data-gestion]");
