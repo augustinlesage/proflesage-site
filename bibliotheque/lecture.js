@@ -270,6 +270,7 @@ function brancher(){
   ZONE.addEventListener("input", e => {
     const el = e.target;
     if(el.matches("[data-lec-cherche]")) return chercher(el.value);
+    if(el.dataset.carDefi !== undefined){ CARNET.defis[el.dataset.carDefi] = el.value; el.closest(".lec-defi").classList.toggle("fait", !!el.value); return sauver(); }
     if(el.dataset.carS !== undefined){ const l = CARNET.suivi[+el.dataset.carS]; l[el.dataset.c] = el.value;
       if(el.dataset.c === "titre") chargerCatalogue().then(C => { const b = C.find(x => x.title === el.value); if(b && !l.auteur){ l.auteur = b.author; if(GENRES[b.shelf]) l.genre = GENRES[b.shelf]; const r = el.closest("tr"); r.querySelector('[data-c="auteur"]').value = l.auteur; r.querySelector('[data-c="genre"]').value = l.genre || ""; sauver(); } });
       return sauver(); }
@@ -332,35 +333,57 @@ const CARNET_SECTIONS = {
     c: [{k: "aime", lab: "J’aime lire…", type: "choix", choix: ["des romans d’aventures", "des enquêtes", "des histoires qui font peur", "de la fantasy", "des BD", "des mangas", "des contes et des mythes", "de la poésie", "des documentaires", "des histoires vraies"]},
       {k: "ou", lab: "Où et quand je lis", type: "area", ph: "le soir dans mon lit, dans le bus…"}, {k: "prefere", lab: "Mon livre préféré, et pourquoi", type: "area"},
       {k: "souvenir", lab: "Mon premier souvenir de lecture", type: "area"}, {k: "perso", lab: "Le personnage que j’aimerais rencontrer", type: "area"},
+      {k: "conditions", lab: "Quand je lis, je suis plutôt…", type: "choix", choix: ["dans le silence", "en musique", "seul", "entouré", "au lit", "dans les transports", "au CDI"]},
+      {k: "autour", lab: "Les personnes qui lisent autour de moi, et ce qu’elles lisent", type: "area"},
+      {k: "evol", lab: "Je lis… qu’avant", type: "seg", choix: ["plus", "autant", "moins"]}, {k: "evolp", lab: "Pourquoi ?", type: "area"},
       {k: "envie", lab: "Cette année, j’aimerais lire…", type: "area"}]},
   bilan: {t: "Mon bilan de l’année", d: "À la fin de l’année, regarde ton carnet : qu’as-tu lu, découvert, aimé ?",
-    c: [{k: "nombre", lab: "Nombre de livres lus", court: true}, {k: "prefere", lab: "Mon livre préféré de l’année, et pourquoi", type: "area"},
+    c: [{k: "nombre", lab: "Nombre de livres lus", court: true}, {k: "pages", lab: "Nombre de pages, environ", court: true},
+      {k: "top1", lab: "Mon top 3 : n° 1"}, {k: "top2", lab: "n° 2"}, {k: "top3", lab: "n° 3"}, {k: "prefere", lab: "Mon livre préféré de l’année, et pourquoi", type: "area"},
       {k: "decouverte", lab: "Une découverte (un auteur, un genre, une manière de lire)", type: "area"}, {k: "difficile", lab: "Un livre qui m’a résisté, et ce que j’en retiens", type: "area"},
       {k: "progres", lab: "Ce qui a changé dans ma façon de lire", type: "area"}, {k: "objectif", lab: "Mon objectif pour l’an prochain", type: "area"}]}
 };
 const LIVRE_C = {k: "livre", type: "livre", lab: "Le livre"};
 const ACTIVITES = {
-  avis: {t: "Donner mon avis et le justifier", d: "Ton avis, une raison, un exemple précis tiré du livre.", c: [{k: "sens", lab: "Mon avis", type: "seg", choix: ["J’ai adoré", "J’ai aimé", "Je suis partagé", "Je n’ai pas aimé"]}, {k: "raison", lab: "… parce que…", type: "area"}, {k: "exemple", lab: "Par exemple,…", type: "area"}, {k: "etoiles", lab: "Ma note", type: "etoiles"}]},
-  abc: {t: "Dresser un abécédaire", d: "Pour chaque lettre, un mot important dans l’histoire. Choisis-en trois et justifie-les.", c: [{k: "abc", type: "abc"}, {k: "just", lab: "Trois mots que je justifie", type: "area", ph: "R comme… parce que…"}]},
-  passage: {t: "Mon passage préféré", d: "Recopie ton passage préféré, puis explique pourquoi tu l’as choisi.", c: [{k: "page", lab: "Page", court: true}, {k: "texte", lab: "Le passage, recopié entre guillemets", type: "area", ph: "« … »"}, {k: "pourquoi", lab: "Je l’ai choisi parce que…", type: "area"}]},
-  lettre: {t: "Écrire une lettre", d: "À l’auteur ou à un personnage : ce que tu as ressenti, une question, un conseil.", c: [{k: "dest", lab: "À qui j’écris", ph: "Cher…, Chère…"}, {k: "lettre", lab: "Ma lettre", type: "area", chips: ["Cher", "Chère", "Je voulais vous dire que…", "Pourquoi avez-vous…?"]}, {k: "signe", lab: "Ma signature", court: true}]},
-  dessin: {t: "Dessiner ou coller des images", d: "La carte des lieux, le plan d’une scène, un personnage, un objet, une autre couverture… Tu dessines sur la page imprimée.", c: [{k: "quoi", lab: "Ce que je dessine", ph: "la carte de l’île, le portrait de…"}, {k: "legende", lab: "Ma légende", type: "area"}], dessin: "Mon dessin"},
-  suite: {t: "Inventer une suite ou une autre fin", d: "Imagine ce qui se passe après la dernière page, ou change la fin.", c: [{k: "choix", lab: "J’écris", type: "seg", choix: ["une suite", "une autre fin"]}, {k: "texte", lab: "Mon texte", type: "area"}]},
-  place: {t: "Me prendre pour un personnage", d: "À sa place, j’aurais… Explique ce que tu aurais fait, et pourquoi.", c: [{k: "perso", lab: "Le personnage"}, {k: "moment", lab: "Le moment de l’histoire", type: "area"}, {k: "place", lab: "À sa place, j’aurais…", type: "area", chips: ["À sa place, j’aurais…", "parce que…"]}]},
-  emotions: {t: "Nommer mes émotions de lecteur", d: "J’ai ri, j’ai été ému, triste… À quels moments ?", c: [{k: "emo", lab: "Ce que j’ai ressenti", type: "choix", choix: ["j’ai ri", "j’ai été ému", "j’ai été triste", "j’ai eu peur", "j’ai été en colère", "j’ai été surpris", "je me suis ennuyé", "j’ai été émerveillé"]}, {k: "moments", lab: "À quels moments ?", type: "area"}]},
-  frise: {t: "La frise des évènements", d: "Les grands moments de l’histoire, dans l’ordre, en quelques mots chacun.", c: [1, 2, 3, 4, 5, 6, 7, 8].map(i => ({k: "f" + i, lab: "Moment " + i + (i > 5 ? " (facultatif)" : "")}))},
-  resume: {t: "Rédiger un court résumé", d: "Cinq lignes au plus, au présent, sans dévoiler la fin.", c: [{k: "texte", lab: "Mon résumé", type: "area", chips: ["Au début,", "Un jour,", "Alors", "Mais"]}]},
-  perso: {t: "Présenter un personnage", d: "Son nom, son portrait, ce qu’il veut, ce qu’il fait de marquant.", c: [{k: "nom", lab: "Son nom"}, {k: "portrait", lab: "Son portrait (physique et caractère)", type: "area"}, {k: "veut", lab: "Ce qu’il veut", type: "area"}, {k: "fait", lab: "Ce qu’il fait de marquant", type: "area"}, {k: "avis", lab: "Ce que je pense de lui", type: "area"}]}
+  fiche: {cat: 1, t: "La fiche du livre", d: "Les références complètes du livre, son thème, un résumé rapide, et ce qu’il t’a rappelé.", c: [{k: "editeur", lab: "Éditeur", court: true}, {k: "collection", lab: "Collection", court: true}, {k: "annee", lab: "Année", court: true}, {k: "genre", lab: "Genre", court: true},
+    {k: "auteurp", lab: "L’auteur en quelques mots (époque, pays, autres livres)", type: "area"}, {k: "theme", lab: "Le thème principal", type: "area"}, {k: "resume", lab: "L’intrigue en trois ou quatre lignes", type: "area"},
+    {k: "conditions", lab: "Comment je l’ai lu (où, quand, seul ou entouré, dans le silence ou en musique)", type: "area"}, {k: "pense", lab: "À quoi il m’a fait penser (un autre livre, un film, une œuvre vue en classe)", type: "area"}, {k: "etoiles", lab: "Ma note", type: "etoiles"}]},
+  avis: {cat: 1, t: "Donner mon avis et le justifier", d: "Ton avis, une raison, un exemple précis tiré du livre.", c: [{k: "sens", lab: "Mon avis", type: "seg", choix: ["J’ai adoré", "J’ai aimé", "Je suis partagé", "Je n’ai pas aimé"]}, {k: "raison", lab: "… parce que…", type: "area"}, {k: "exemple", lab: "Par exemple,…", type: "area"}, {k: "etoiles", lab: "Ma note", type: "etoiles"}]},
+  abc: {cat: 1, t: "Dresser un abécédaire", d: "Pour chaque lettre, un mot important dans l’histoire. Choisis-en trois et justifie-les.", c: [{k: "abc", type: "abc"}, {k: "just", lab: "Trois mots que je justifie", type: "area", ph: "R comme… parce que…"}]},
+  passage: {cat: 1, t: "Mon passage préféré", d: "Recopie ton passage préféré, puis explique pourquoi tu l’as choisi.", c: [{k: "page", lab: "Page", court: true}, {k: "texte", lab: "Le passage, recopié entre guillemets", type: "area", ph: "« … »"}, {k: "pourquoi", lab: "Je l’ai choisi parce que…", type: "area"}]},
+  lettre: {cat: 2, t: "Écrire une lettre", d: "À l’auteur ou à un personnage : ce que tu as ressenti, une question, un conseil.", c: [{k: "dest", lab: "À qui j’écris", ph: "Cher…, Chère…"}, {k: "lettre", lab: "Ma lettre", type: "area", chips: ["Cher", "Chère", "Je voulais vous dire que…", "Pourquoi avez-vous…?"]}, {k: "signe", lab: "Ma signature", court: true}]},
+  dessin: {cat: 3, t: "Dessiner ou coller des images", d: "La carte des lieux, le plan d’une scène, un personnage, un objet, une autre couverture… Tu dessines sur la page imprimée.", c: [{k: "quoi", lab: "Ce que je dessine", ph: "la carte de l’île, le portrait de…"}, {k: "legende", lab: "Ma légende", type: "area"}], dessin: "Mon dessin"},
+  suite: {cat: 3, t: "Inventer une suite ou une autre fin", d: "Imagine ce qui se passe après la dernière page, ou change la fin.", c: [{k: "choix", lab: "J’écris", type: "seg", choix: ["une suite", "une autre fin"]}, {k: "texte", lab: "Mon texte", type: "area"}]},
+  place: {cat: 2, t: "Me prendre pour un personnage", d: "À sa place, j’aurais… Explique ce que tu aurais fait, et pourquoi.", c: [{k: "perso", lab: "Le personnage"}, {k: "moment", lab: "Le moment de l’histoire", type: "area"}, {k: "place", lab: "À sa place, j’aurais…", type: "area", chips: ["À sa place, j’aurais…", "parce que…"]}]},
+  emotions: {cat: 1, t: "Nommer mes émotions de lecteur", d: "J’ai ri, j’ai été ému, triste… À quels moments ?", c: [{k: "emo", lab: "Ce que j’ai ressenti", type: "choix", choix: ["j’ai ri", "j’ai été ému", "j’ai été triste", "j’ai eu peur", "j’ai été en colère", "j’ai été surpris", "je me suis ennuyé", "j’ai été émerveillé"]}, {k: "moments", lab: "À quels moments ?", type: "area"}]},
+  frise: {cat: 1, t: "La frise des évènements", d: "Les grands moments de l’histoire, dans l’ordre, en quelques mots chacun.", c: [1, 2, 3, 4, 5, 6, 7, 8].map(i => ({k: "f" + i, lab: "Moment " + i + (i > 5 ? " (facultatif)" : "")}))},
+  resume: {cat: 1, t: "Rédiger un court résumé", d: "Cinq lignes au plus, au présent, sans dévoiler la fin.", c: [{k: "texte", lab: "Mon résumé", type: "area", chips: ["Au début,", "Un jour,", "Alors", "Mais"]}]},
+  conseil: {cat: 1, t: "Je le conseille… ou pas", d: "À qui ce livre plaira-t-il ? À qui ne le conseillerais-tu pas ? Trouve un slogan.", c: [{k: "oui", lab: "Je le conseille à… parce que…", type: "area"}, {k: "non", lab: "Je ne le conseille pas à… parce que…", type: "area"}, {k: "slogan", lab: "Mon slogan pour donner envie"}]},
+  quatrieme: {cat: 1, t: "Écrire la quatrième de couverture", d: "Le texte au dos du livre : une accroche, le début de l’histoire sans la fin, une question qui donne envie.", c: [{k: "accroche", lab: "Mon accroche"}, {k: "texte", lab: "Le début de l’histoire, sans dévoiler la fin", type: "area"}, {k: "question", lab: "Ma question finale", ph: "Parviendra-t-il à… ?"}]},
+  ingredients: {cat: 1, t: "Les ingrédients du livre", d: "Combien d’aventure, d’humour, de suspense… dans ce livre ? Note chaque ingrédient.", c: ["aventure", "action", "humour", "suspense", "émotion", "imaginaire", "réflexion"].map(x => ({k: "i-" + x, lab: x[0].toUpperCase() + x.slice(1), type: "etoiles"})).concat([{k: "autre", lab: "Un autre ingrédient, et sa dose"}])},
+  fraction: {cat: 1, t: "Lire en plusieurs fois", d: "Pour un livre long : à chaque séance de lecture, les pages lues et ce qui s’y passe.", c: [1, 2, 3, 4, 5].map(i => ({k: "t" + i, lab: "Séance " + i + " : pages … à …, ce qui se passe", type: "area"}))},
+  nuage: {cat: 1, t: "Le nuage de mots", d: "Dix à quinze mots-clés du livre. Sur la page imprimée, écris les plus importants en plus gros.", c: [{k: "mots", lab: "Mes mots-clés", type: "area"}, {k: "trois", lab: "Les trois plus importants, et pourquoi", type: "area"}], dessin: "Mon nuage de mots"},
+  auteur: {cat: 1, t: "Questions à l’auteur", d: "Ce que tu aimerais demander à l’auteur, et ce que tu as appris sur lui.", c: [{k: "q1", lab: "Question 1"}, {k: "q2", lab: "Question 2"}, {k: "q3", lab: "Question 3"}, {k: "appris", lab: "Ce que j’ai appris sur l’auteur", type: "area"}]},
+  journal: {cat: 2, t: "Le journal intime d’un personnage", d: "Le personnage raconte une journée de l’histoire, avec ses mots et ses sentiments.", c: [{k: "perso", lab: "Le personnage"}, {k: "moment", lab: "Le moment de l’histoire"}, {k: "texte", lab: "Sa page de journal", type: "area", chips: ["Cher journal,", "Aujourd’hui,", "J’ai peur que…"]}]},
+  interview: {cat: 2, t: "Interviewer un personnage", d: "Tes questions, et les réponses que le personnage pourrait donner.", c: [{k: "perso", lab: "Le personnage"}].concat([1, 2, 3].flatMap(i => [{k: "q" + i, lab: "Question " + i}, {k: "r" + i, lab: "Sa réponse", type: "area"}]))},
+  sms: {cat: 2, t: "Une conversation par SMS", d: "Deux personnages s’écrivent à un moment de l’histoire.", c: [{k: "qui", lab: "Qui écrit à qui, et à quel moment"}, {k: "texte", lab: "La conversation (une ligne par message : Prénom : message)", type: "area"}]},
+  carte: {cat: 2, t: "Une carte postale", d: "Un personnage écrit depuis un lieu de l’histoire. Tu dessines l’image du lieu sur la page imprimée.", c: [{k: "de", lab: "De", court: true}, {k: "a", lab: "À", court: true}, {k: "lieu", lab: "Le lieu"}, {k: "texte", lab: "Le message", type: "area"}], dessin: "L’image du lieu"},
+  valise: {cat: 2, t: "La valise d’un personnage", d: "Cinq objets que le personnage emporterait, et pourquoi.", c: [{k: "perso", lab: "Le personnage"}].concat([1, 2, 3, 4, 5].map(i => ({k: "o" + i, lab: "Objet " + i + ", et pourquoi"}))), dessin: "Je dessine la valise ouverte"},
+  sisi: {cat: 2, t: "Avec des si…", d: "Et si un détail de l’histoire changeait ? Imagine la suite.", c: [1, 2, 3].map(i => ({k: "s" + i, lab: "Si…, alors…", type: "area"}))},
+  annonce: {cat: 3, t: "Une petite annonce", d: "Un personnage cherche, vend ou a perdu quelque chose… Rédige son annonce.", c: [{k: "type", lab: "Mon annonce", type: "seg", choix: ["Recherche", "À vendre", "Perdu", "Offre d’emploi"]}, {k: "texte", lab: "Le texte de l’annonce", type: "area"}, {k: "contact", lab: "Contact"}]},
+  playlist: {cat: 3, t: "La playlist du livre", d: "Cinq chansons ou musiques pour accompagner des moments du livre.", c: [1, 2, 3, 4, 5].map(i => ({k: "m" + i, lab: "Morceau " + i + " : pour quel moment, et pourquoi"}))},
+  perso: {cat: 2, t: "Présenter un personnage", d: "Son nom, son portrait, ce qu’il veut, ce qu’il fait de marquant.", c: [{k: "nom", lab: "Son nom"}, {k: "portrait", lab: "Son portrait (physique et caractère)", type: "area"}, {k: "veut", lab: "Ce qu’il veut", type: "area"}, {k: "fait", lab: "Ce qu’il fait de marquant", type: "area"}, {k: "avis", lab: "Ce que je pense de lui", type: "area"}]}
 };
-const lireCarnet = () => { const c = lireLocal("carnet"); c.suivi = c.suivi || []; c.acts = c.acts || []; ["couv", "portrait", "bilan"].forEach(k => c[k] = c[k] || {}); return c; };
+const lireCarnet = () => { const c = lireLocal("carnet"); c.suivi = c.suivi || []; c.acts = c.acts || []; c.defis = c.defis || {}; c.bareme = c.bareme || {}; ["couv", "portrait", "bilan"].forEach(k => c[k] = c[k] || {}); return c; };
 const dateFr = s => /^\d{4}-\d{2}-\d{2}$/.test(s || "") ? s.split("-").reverse().join("/") : (s || "");
 function carnetAccueil(){
   MOD = "carnet"; CARNET = lireCarnet(); VUE = null; const C = CARNET, n = C.suivi.filter(l => l.titre).length;
   ZONE.innerHTML = `<div class="lec-car">
     <div class="lec-haut"><span></span><span class="lec-etat" aria-live="polite"></span></div>
     <div class="lec-rem"><b>L’important dans ton carnet</b> : tes impressions et tes émotions de lecture plus qu’un long résumé. Donne ton avis et justifie-le ; donne envie, ou non, de lire ton livre. <i>Bonus</i> : les références précises du livre, le soin, la créativité.</div>
+    <details class="lec-cons"><summary>Comment faire ton carnet ?</summary>${CONSIGNES}</details>
     <div class="lec-cartes">
-      ${[["couv", "Ma couverture", C.couv.titre || "La première page de ton carnet"], ["portrait", "Mon portrait de lecteur", "Qui es-tu quand tu lis ?"], ["suivi", "Mes lectures", n ? n + (n > 1 ? " livres notés" : " livre noté") : "La page de suivi de toutes tes lectures"], ["bilan", "Mon bilan de l’année", "À remplir en fin d’année"]]
+      ${[["couv", "Ma couverture", C.couv.titre || "La première page de ton carnet"], ["portrait", "Mon portrait de lecteur", "Qui es-tu quand tu lis ?"], ["suivi", "Mes lectures", n ? n + (n > 1 ? " livres notés" : " livre noté") : "La page de suivi de toutes tes lectures"], ["defis", "Mes défis de lecture", Object.values(C.defis).filter(Boolean).length + " défis relevés sur " + DEFIS.length], ["bilan", "Mon bilan de l’année", "À remplir en fin d’année"], ["bareme", "Mon barème", "Évalue ton carnet comme le fera ton professeur"], ["outils", "Ma boîte à outils", "Des mots pour parler de tes lectures"]]
         .map(([k, t, d]) => `<button type="button" class="lec-carte lec-sec" data-car-sec="${k}"><h3>${t}</h3><p>${esc(d)}</p></button>`).join("")}
     </div>
     <div class="lec-acts"><div class="lec-acts-h"><h3>Mes activités sur mes livres</h3><button type="button" class="lec-b plein" data-car-nouv>Nouvelle activité</button></div>
@@ -396,7 +419,7 @@ function carnetChoix(){
   ZONE.innerHTML = `<div class="lec-ecran large">
     <div class="lec-haut"><button type="button" class="lec-retour" data-car-retour>‹ Mon carnet</button><span class="lec-etat"></span></div>
     <h3 class="lec-t">Dans ton carnet de lecteur, tu peux…</h3>
-    <div class="lec-cartes petit">${Object.entries(ACTIVITES).map(([k, a]) => `<button type="button" class="lec-carte lec-sec" data-car-type="${k}"><h3>${esc(a.t)}</h3><p>${esc(typo(a.d))}</p></button>`).join("")}</div></div>`;
+    ${[[1, "Parler du livre"], [2, "Me mettre à la place des personnages"], [3, "Inventer et dessiner"]].map(([n, h]) => `<h4 class="lec-cat">${h}</h4><div class="lec-cartes petit">${Object.entries(ACTIVITES).filter(([, a]) => a.cat === n).map(([k, a]) => `<button type="button" class="lec-carte lec-sec" data-car-type="${k}"><h3>${esc(a.t)}</h3><p>${esc(typo(a.d))}</p></button>`).join("")}</div>`).join("")}</div>`;
 }
 /* les pages imprimées du carnet : même cadre que les fiches méthode, onglet « Carnet » */
 function pageCarnet(def, o, titre, livre){
@@ -407,6 +430,54 @@ function pageCarnet(def, o, titre, livre){
     ${livre ? `<p class="fm-livre"><i>${esc(o.titre || "")}</i>${o.auteur ? " · " + esc(o.auteur) : ""}</p>` : ""}
     ${def.c.map(val).join("")}${def.dessin ? `<div class="fm-dessin"><span>${esc(def.dessin)}</span></div>` : ""}</div>`;
 }
+
+/* « Comment faire ton carnet ? », d’après le document de M. Lesage (barème du carnet de lecture) */
+const CONSIGNES = `<div class="lec-cons-c">
+  <p>Ton carnet garde la trace de tous les livres que tu lis au collège. C’est un projet personnel plus qu’un devoir : tu y reviens sur ce que tu as ressenti, aimé ou moins aimé.</p>
+  <h4>Quels livres ?</h4><p>Lis ce qui te fait plaisir, au moins le nombre de livres que ton professeur t’indique. Varie les genres (roman, nouvelles, BD, manga, théâtre, poésie…) et les tailles. Pour trouver des idées, regarde la bibliothèque de la classe et le guide <i>Lire au collège</i>.</p>
+  <h4>Sur quel support ?</h4><p>Celui que tu préfères : les pages de ce carnet, imprimées et rangées dans un classeur, un petit cahier, une affiche à déplier, une boite…</p>
+  <h4>Que mettre dedans ?</h4><ul><li><b>Écrire</b> : un résumé, la carte d’identité d’un personnage, un autre titre, ce que tu aimes ou non…</li><li><b>Recopier</b> : des mots importants, des phrases qui t’ont marqué, la réplique d’un personnage.</li><li><b>Dessiner</b> : un personnage, un moment marquant, le schéma des personnages, une frise, une autre fin.</li><li><b>Coller</b> : la couverture, des images qui te font penser à un personnage ou à un moment, des collages.</li></ul>
+  <h4>Quoi écrire ?</h4><p>D’abord, de quoi identifier le livre : auteur, titre, éditeur, collection, année, genre (activité « La fiche du livre »). Ensuite, ce que tu veux : un résumé rapide et le thème, les conditions de ta lecture, un personnage que tu aimes ou détestes (en citant le texte), ce à quoi le livre t’a fait penser, ton passage préféré…</p>
+  <p class="lec-note">Écris avec tes mots : un texte copié sur internet ne compte pas.</p></div>`;
+const DEFIS = ["un roman d’aventures", "une BD ou un manga", "un recueil de poèmes", "une pièce de théâtre", "un livre conseillé par un ami", "un livre de plus de 200 pages", "un recueil de nouvelles", "un conte ou un mythe",
+  "un livre emprunté au CDI", "un documentaire", "un livre dont le héros a ton âge", "un livre écrit par une autrice", "une histoire qui fait peur", "un livre qui fait rire", "une enquête", "une histoire dans un autre pays"];
+const BAREME = [["Le choix des livres", ["J’ai lu le nombre de livres demandé (bonus si j’en ai lu plus).", "Mes livres sont de genres et de tailles variés.", "J’ai osé lire des livres difficiles."]],
+  ["Mes notes de lecture", ["Chaque livre est bien identifié (auteur, titre, année, éditeur…).", "Mes résumés sont clairs et rapides.", "J’explique bien les thèmes principaux."]],
+  ["Mes impressions de lecture", ["Je dis bien mes émotions et mes impressions.", "Je justifie et j’argumente mes avis.", "Je cite des passages précis."]],
+  ["Mon investissement et ma création", ["Je présente mes livres de façons variées.", "Mon carnet est soigné, créatif et attrayant."]]];
+const NIVEAUX = ["Pas fait", "Fait", "Bien fait", "Très bien fait"];
+const OUTILS = [["Pour donner mon avis", ["captivant", "palpitant", "émouvant", "drôle", "original", "surprenant", "poétique", "inquiétant", "ennuyeux", "lent", "prévisible", "confus"]],
+  ["Pour nommer mes émotions", ["la joie", "l’enthousiasme", "l’amusement", "la tristesse", "la peur", "l’angoisse", "la colère", "l’étonnement", "le soulagement", "la pitié", "l’admiration", "le dégout"]],
+  ["Pour parler de l’histoire", ["l’intrigue", "le personnage principal", "le narrateur", "le cadre (lieu, époque)", "le rebondissement", "le dénouement", "le thème", "le genre"]],
+  ["Pour justifier", ["parce que", "car", "en effet", "par exemple", "notamment", "c’est pourquoi", "pourtant", "cependant"]],
+  ["Pour commencer", ["Ce livre raconte…", "Ce qui m’a le plus plu, c’est…", "J’ai été surpris quand…", "Ce passage m’a ému parce que…", "Je le conseille à…", "À la place du héros, j’aurais…"]]];
+function enteteCarnet(titre, intro){ return `<div class="lec-haut"><button type="button" class="lec-retour" data-car-retour>‹ Mon carnet</button><span class="lec-etat" aria-live="polite"></span></div><h3 class="lec-t">${titre}</h3>${intro ? `<p class="lec-a">${intro}</p>` : ""}`; }
+const navCarnet = () => `<div class="lec-nav"><span></span><span class="lec-btns"><button type="button" class="lec-b" data-car-imp>Imprimer cette page</button> <button type="button" class="lec-b plein" data-car-retour>Enregistrer et revenir</button></span></div>`;
+function carnetDefis(){
+  VUE = {defis: true};
+  ZONE.innerHTML = `<div class="lec-ecran large">${enteteCarnet("Mes défis de lecture", "Relève un maximum de défis dans l’année : écris le titre du livre dans la case du défi.")}
+    <div class="lec-defis">${DEFIS.map((d, i) => `<label class="lec-defi${CARNET.defis[i] ? " fait" : ""}"><span>Lire ${esc(d)}</span><input class="lec-in" data-car-defi="${i}" value="${esc(CARNET.defis[i] || "")}" placeholder="le titre" list="lec-mes"></label>`).join("")}</div>
+    <datalist id="lec-mes">${CARNET.suivi.filter(l => l.titre).map(l => `<option value="${esc(l.titre)}">`).join("")}</datalist>${navCarnet()}</div>`;
+}
+function carnetBareme(){
+  VUE = {bareme: true}; let n = 0;
+  ZONE.innerHTML = `<div class="lec-ecran large">${enteteCarnet("Mon barème", "Avant de rendre ton carnet, évalue-le toi-même : ton professeur utilisera la même grille.")}
+    ${BAREME.map(([h, L]) => `<h4 class="lec-cat">${h}</h4>${L.map(x => { const i = n++; return `<div class="lec-bar"><span>${esc(typo(x))}</span><div class="lec-seg">${NIVEAUX.map(v => `<button type="button" data-car-bar="${i}" data-v="${v}" aria-pressed="${CARNET.bareme[i] === v}">${v}</button>`).join("")}</div></div>`; }).join("")}`).join("")}${navCarnet()}</div>`;
+}
+function carnetOutils(){
+  VUE = {outils: true};
+  ZONE.innerHTML = `<div class="lec-ecran large">${enteteCarnet("Ma boîte à outils", "Des mots pour parler de tes lectures. Imprime la page et garde-la dans ton carnet.")}
+    <div class="lec-outils">${OUTILS.map(([h, L]) => `<div><h4 class="lec-cat">${h}</h4><p>${L.map(esc).join(" · ")}</p></div>`).join("")}</div>
+    <div class="lec-nav"><span></span><span class="lec-btns"><button type="button" class="lec-b" data-car-imp>Imprimer cette page</button> <button type="button" class="lec-b plein" data-car-retour>Revenir</button></span></div></div>`;
+}
+const pageCons = () => `<div class="fm-page"><span class="fm-onglet"><i>Carnet</i></span><h1>Comment faire mon carnet ?</h1><div class="fm-cons">${CONSIGNES}</div></div>`;
+function pageDefis(){ return `<div class="fm-page"><span class="fm-onglet"><i>Carnet</i></span><h1>Mes défis de lecture</h1><p class="fm-intro">J’écris le titre du livre dans la case du défi relevé.</p>
+  <div class="fm-defis">${DEFIS.map((d, i) => `<div><b>Lire ${esc(d)}</b><span>${esc(CARNET.defis[i] || "")}</span></div>`).join("")}</div></div>`; }
+function pageBareme(){ let n = 0; return `<div class="fm-page"><span class="fm-onglet"><i>Carnet</i></span><h1>Barème du carnet</h1>
+  <table class="fm-grille fm-bar"><thead><tr><th></th>${NIVEAUX.map(v => `<th>${v}</th>`).join("")}</tr></thead><tbody>
+  ${BAREME.map(([h, L]) => `<tr class="h"><td colspan="5">${h}</td></tr>` + L.map(x => { const i = n++; return `<tr><td>${esc(typo(x))}</td>${NIVEAUX.map(v => `<td class="c">${CARNET.bareme[i] === v ? "●" : ""}</td>`).join("")}</tr>`; }).join("")).join("")}
+  </tbody></table><div class="fm-com"><b>Commentaire et note du professeur</b></div></div>`; }
+const pageOutils = () => `<div class="fm-page"><span class="fm-onglet"><i>Carnet</i></span><h1>Des mots pour parler de mes lectures</h1>${OUTILS.map(([h, L]) => `<h2 class="fm-h2">${h}</h2><p class="fm-mots">${L.map(esc).join(" · ")}</p>`).join("")}</div>`;
 function pageSuivi(){
   const L2 = CARNET.suivi.filter(l => l.titre), vides = Math.max(0, 18 - L2.length);
   return `<div class="fm-page"><span class="fm-onglet"><i>Carnet</i></span><h1>Mes lectures</h1><table class="fm-grille fm-suivi"><thead><tr><th>Titre</th><th>Auteur</th><th>Genre</th><th>Commencé le</th><th>Fini le</th><th>Mon avis</th></tr></thead><tbody>
@@ -415,13 +486,16 @@ function pageSuivi(){
 function imprimerCarnet(tout){
   const C = CARNET, S = CARNET_SECTIONS;
   if(!tout){ if(VUE.suivi) return imprimerHtml("Mes lectures", pageSuivi());
+    if(VUE.defis) return imprimerHtml("Mes défis de lecture", pageDefis());
+    if(VUE.bareme) return imprimerHtml("Barème du carnet", pageBareme());
+    if(VUE.outils) return imprimerHtml("Ma boîte à outils", pageOutils());
     return imprimerHtml(VUE.titre, pageCarnet(VUE.def, VUE.obj, VUE.titre, VUE.sup)); }
-  imprimerHtml("Mon carnet de lecture", pageCarnet(S.couv, C.couv, C.couv.titre || "Mon carnet de lecture") + pageCarnet(S.portrait, C.portrait, S.portrait.t) + pageSuivi()
-    + C.acts.map(a => pageCarnet(ACTIVITES[a.type], a.d, ACTIVITES[a.type].t, true)).join("") + (Object.keys(C.bilan).length ? pageCarnet(S.bilan, C.bilan, S.bilan.t) : ""));
+  imprimerHtml("Mon carnet de lecture", pageCarnet(S.couv, C.couv, C.couv.titre || "Mon carnet de lecture") + pageCons() + pageCarnet(S.portrait, C.portrait, S.portrait.t) + pageSuivi() + pageDefis()
+    + C.acts.map(a => pageCarnet(ACTIVITES[a.type], a.d, ACTIVITES[a.type].t, true)).join("") + (Object.keys(C.bilan).length ? pageCarnet(S.bilan, C.bilan, S.bilan.t) : "") + pageBareme() + pageOutils());
 }
 function carnetClic(b){
   const ds = b.dataset, C = CARNET;
-  if(ds.carSec){ if(ds.carSec === "suivi") return carnetSuivi(); const s = CARNET_SECTIONS[ds.carSec]; return carnetEcran(s, C[ds.carSec], s.t); }
+  if(ds.carSec){ if(ds.carSec === "suivi") return carnetSuivi(); if(ds.carSec === "defis") return carnetDefis(); if(ds.carSec === "bareme") return carnetBareme(); if(ds.carSec === "outils") return carnetOutils(); const s = CARNET_SECTIONS[ds.carSec]; return carnetEcran(s, C[ds.carSec], s.t); }
   if("carRetour" in ds){ C.suivi = C.suivi.filter(l => Object.values(l).some(Boolean)); sauver(); return carnetAccueil(); }
   if("carNouv" in ds) return carnetChoix();
   if(ds.carType){ const a = {type: ds.carType, d: {}}; C.acts.unshift(a); sauver(); return carnetEcran(ACTIVITES[a.type], a.d, ACTIVITES[a.type].t, true); }
@@ -430,6 +504,7 @@ function carnetClic(b){
   if(ds.carLivre !== undefined){ D.titre = ds.carLivre; D.auteur = ds.aut; sauver(); return carnetEcran(VUE.def, VUE.obj, VUE.titre, VUE.sup); }
   if("carLigne" in ds){ C.suivi.push({}); sauver(); carnetSuivi(); const l = ZONE.querySelectorAll('[data-c="titre"]'); l[l.length - 1].focus(); return; }
   if(ds.carSx){ C.suivi.splice(+ds.carSx, 1); sauver(); return carnetSuivi(); }
+  if(ds.carBar !== undefined){ C.bareme[ds.carBar] = ds.v; b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); sauver(); return; }
   if("carImp" in ds) return imprimerCarnet(false);
   if("carTout" in ds) return imprimerCarnet(true);
   return false;
@@ -485,6 +560,11 @@ const FM_CSS = `@font-face{font-family:"Caveat Brush";src:url(/polices/caveat-br
 .fm-abc{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(13,auto);grid-auto-flow:column;column-gap:8mm;margin:2mm 8.4mm 3mm}.fm-abc span{border-bottom:1px solid #ddd5e8;padding:1.2mm 0;color:var(--bleu);min-height:7.2mm}.fm-abc b{color:var(--v);display:inline-block;width:6mm}
 .fm-dessin{flex:1;min-height:70mm;margin-top:4mm;border:1.5px dashed #b9a9d4;border-radius:4mm;position:relative}.fm-dessin span{position:absolute;top:2mm;left:4mm;font-size:9pt;color:#9a8fb0}
 .fm-page:has(.fm-dessin){display:flex;flex-direction:column}
+.fm-cons{font-size:10.5pt;line-height:1.45;color:#333;margin:0 8.4mm}.fm-cons h4{color:var(--v);font-size:11.5pt;margin:3.5mm 0 1mm}.fm-cons p,.fm-cons li{margin:0 0 1.2mm}.fm-cons ul{padding-left:5mm;margin:0}
+.fm-defis{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin:3mm 8.4mm}.fm-defis div{border:1.2px solid #b9a9d4;border-radius:3mm;height:52mm;padding:2.5mm;display:flex;flex-direction:column;gap:2mm;font-size:10pt}.fm-defis b{color:var(--v)}.fm-defis span{color:var(--bleu);font-style:italic}
+.fm-bar td{font-size:10pt;padding:1.6mm 2mm;height:auto;vertical-align:middle}.fm-bar td.c{text-align:center;width:17mm;color:var(--v)}.fm-bar th{font-size:9pt;text-align:center}.fm-bar tr.h td{font-weight:700;color:var(--v);background:#f1ecf8}
+.fm-com{margin:5mm 8.4mm 0;border:1.2px solid #b9a9d4;border-radius:3mm;height:45mm;padding:2.5mm;font-size:10pt;color:var(--v)}
+.fm-h2{font-size:12.5pt;color:var(--v);margin:4mm 8.4mm 1mm}.fm-mots{margin:0 8.4mm;font-size:11pt;line-height:1.6;color:#333}
 .fm-suivi td{height:11mm;padding:1mm 2mm;font-size:9.5pt;color:var(--bleu)}.fm-suivi th:nth-child(n+3){width:auto;text-align:left}
 @media screen{.fm:not(.imp) .fm-page{height:auto;min-height:0;padding-bottom:12mm;margin:0 auto 6mm;box-shadow:0 2px 14px rgba(0,0,0,.08)}}`;
 
