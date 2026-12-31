@@ -3699,6 +3699,38 @@
    ],
    "ext": "jpg",
    "rub": "C4 · L’enquête de Renart"
+  },
+  {
+   "id": "c5-conduite",
+   "titre": "C5 · Conduite de l’enseignant",
+   "desc": "Déroulé minuté, corrigés, points de vigilance.",
+   "ext": "md",
+   "niv": [
+    "6"
+   ],
+   "rub": "C5 · Les phrases du Renard"
+  },
+  {
+   "id": "c5-plan",
+   "titre": "C5 · Plan de travail du groupe (A3 recto verso)",
+   "desc": "Une feuille par groupe.",
+   "ext": "pdf",
+   "niv": [
+    "6"
+   ],
+   "rub": "C5 · Les phrases du Renard",
+   "pages": 2
+  },
+  {
+   "id": "c5-materiel",
+   "titre": "C5 · Matériel : étiquettes, situations, tickets (A4)",
+   "desc": "Étiquettes et cartes à découper, tickets de sortie.",
+   "ext": "pdf",
+   "niv": [
+    "6"
+   ],
+   "rub": "C5 · Les phrases du Renard",
+   "pages": 3
   }
  ]
 }
