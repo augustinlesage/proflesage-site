@@ -210,6 +210,9 @@ html.dys .dpg-pa,html.dys .dpg-frise button{border-width:2px}
 .dpg-mdc :is(th,td){text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
 .dpg-mdc th{background:color-mix(in srgb,var(--g) 10%,var(--card));font-weight:700}
 .dpg-mdc tr:last-child td{border-bottom:0}
+.dpg-d fieldset[hidden]{display:none}
+.dpg-per{white-space:nowrap}
+.dpg-per small{display:block;margin-top:1px;font-size:.8rem;color:var(--muted)}
 .dpg-mdc tr.dpg-auj td{background:color-mix(in srgb,#e0b100 18%,var(--card))}
 .dpg-maint{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,#e0b100 18%,var(--card));border:1px solid color-mix(in srgb,#e0b100 45%,var(--line))}
 .dpg-maint b{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
