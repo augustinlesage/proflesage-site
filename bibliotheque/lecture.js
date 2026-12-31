@@ -248,7 +248,7 @@ function imprimer(){ imprimerHtml(M[MOD].feuille + (D.titre ? " · " + D.titre :
 function imprimerHtml(titre, pages){
   const css = (FM_CSS + (K ? K.CSS : "")).replace(/url\(\//g, "url(" + (ORIG || location.origin) + "/");
   const f = document.createElement("iframe"); f.style.cssText = "position:fixed;width:0;height:0;border:0;right:0;bottom:0"; f.setAttribute("aria-hidden", "true");
-  f.srcdoc = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>${esc(titre)}</title><style>${css}@page{size:A4;margin:0}body{margin:0}</style></head><body><div class="fm imp">${pages}</div></body></html>`;
+  f.srcdoc = `<!DOCTYPE html><html lang="fr"${document.documentElement.classList.contains("dys") ? ` class="dys"` : ""}><head><meta charset="utf-8"><title>${esc(titre)}</title><style>${css}@page{size:A4;margin:0}body{margin:0}</style></head><body><div class="fm imp">${pages}</div></body></html>`;
   f.onload = () => { const w = f.contentWindow; (w.document.fonts ? w.document.fonts.ready : Promise.resolve()).then(() => { ajuster(w.document); if(K) K.ajuster(w.document); try { w.focus(); w.print(); } catch(e){} }); setTimeout(() => f.remove(), 60000); };
   document.body.append(f);
 }
@@ -347,14 +347,14 @@ const CARNET_SECTIONS = {
 };
 const LIVRE_C = {k: "livre", type: "livre", lab: "Le livre"};
 /* les activités, les dessins et la mise en page des feuilles : carnet.js et carnet-activites.js, chargés avec la page du carnet */
-const BASE = (document.currentScript && document.currentScript.src || "").replace(/lecture\.js.*$/, "") || ORIG + "/bibliotheque/", VC = 1;
+const BASE = (document.currentScript && document.currentScript.src || "").replace(/lecture\.js.*$/, "") || ORIG + "/bibliotheque/", VC = 2;
 let K = null, ACTIVITES = {};
 const script = f => new Promise((ok, non) => { const e = document.createElement("script"); e.src = BASE + f + "?v=" + VC; e.onload = ok; e.onerror = non; document.head.appendChild(e); });
 const chargerCarnet = () => K ? Promise.resolve() : (window.CARNET ? Promise.resolve() : script("carnet.js")).then(() => Object.keys(window.CARNET.ACT).length ? 0 : script("carnet-activites.js")).then(() => { K = window.CARNET; ACTIVITES = K.ACT;
   const st = document.createElement("style"); st.textContent = K.CSS.replace(/url\(\//g, "url(" + ORIG + "/"); document.head.appendChild(st); });
 const lireCarnet = () => { const c = lireLocal("carnet"); c.suivi = c.suivi || []; c.acts = (c.acts || []).filter(a => ACTIVITES[a.type]); c.defis = c.defis || {}; c.bareme = c.bareme || {}; ["couv", "portrait", "bilan"].forEach(k => c[k] = c[k] || {}); return c; };
 const dateFr = s => /^\d{4}-\d{2}-\d{2}$/.test(s || "") ? s.split("-").reverse().join("/") : (s || "");
-const carteK = (attr, i, f, t, d) => `<button type="button" class="lec-carte lec-sec lec-ill" style="--fa:${K.FAM[f].a};--ft:${K.FAM[f].t}" ${attr}><i class="lec-ico">${K.icone(i, f)}</i><span><b>${esc(typo(t))}</b><small>${esc(typo(d))}</small></span></button>`;
+const carteK = (attr, i, f, t, d) => `<button type="button" class="lec-carte lec-sec lec-ill" style="--fa:${(f.a ? f : K.FAM[f]).a};--ft:${(f.a ? f : K.FAM[f]).t}" ${attr}><i class="lec-ico">${K.icone(i, f)}</i><span><b>${esc(typo(t))}</b><small>${esc(typo(d))}</small></span></button>`;
 function carnetAccueil(){
   MOD = "carnet"; CARNET = lireCarnet(); VUE = null; const C = CARNET, n = C.suivi.filter(l => l.titre).length;
   ZONE.innerHTML = `<div class="lec-car">
@@ -366,7 +366,7 @@ function carnetAccueil(){
         .map(([k, t, d, i, f]) => carteK(`data-car-sec="${k}"`, i, f, t, d)).join("")}
     </div>
     <div class="lec-acts"><div class="lec-acts-h"><h3>Mes activités</h3><button type="button" class="lec-b plein" data-car-nouv>Nouvelle activité</button></div>
-      ${C.acts.length ? `<ul class="lec-liste">${C.acts.map((a, i) => `<li><button type="button" data-car-act="${i}"><i class="lec-ico">${K.icone(ACTIVITES[a.type].i, ACTIVITES[a.type].fam)}</i><b>${esc(typo(ACTIVITES[a.type].t))}</b> <span>${esc(ACTIVITES[a.type].sl ? "" : a.d.titre || "livre à préciser")}</span></button></li>`).join("")}</ul>`
+      ${C.acts.length ? `<ul class="lec-liste">${C.acts.map((a, i) => `<li><button type="button" data-car-act="${i}"><i class="lec-ico">${K.icone(ACTIVITES[a.type].i, ACTIVITES[a.type].f)}</i><b>${esc(typo(ACTIVITES[a.type].t))}</b> <span>${esc(ACTIVITES[a.type].sl ? "" : a.d.titre || "livre à préciser")}</span></button></li>`).join("")}</ul>`
         : `<p class="lec-note">${Object.keys(ACTIVITES).length} activités t’attendent : un blason, une bouteille à la mer, un quiz, une bande dessinée, un bingo…</p>`}</div>
     <div class="lec-nav"><a class="lec-b" href="${ORIG}/#p-lecture-comptes-rendus-et-exposes">Faire une fiche de lecture ou un exposé</a><button type="button" class="lec-b" data-car-tout>Imprimer tout mon carnet</button></div>
     <p class="lec-note">Ton carnet est enregistré au fur et à mesure${(CTX.compte || {}).jeton ? ", dans ton espace personnel" : " sur cet appareil. Connecte-toi au Laboratoire pour le retrouver partout"}.</p></div>`;
@@ -375,7 +375,7 @@ function carnetEcran(def, obj, titre, act){
   const sup = act && !def.sl; D = obj; VUE = {def, obj, titre, sup, act};
   ZONE.innerHTML = `<div class="lec-ecran large lec-duo"><div class="lec-form">
     <div class="lec-haut"><button type="button" class="lec-retour" data-car-retour>‹ Mon carnet</button><span class="lec-etat" aria-live="polite"></span></div>
-    <h3 class="lec-t lec-tk"><i class="lec-ico">${K.icone(def.i, def.fam)}</i>${esc(typo(titre))}</h3><p class="lec-a">${esc(typo(def.d))}</p>
+    <h3 class="lec-t lec-tk"${def.f ? ` style="--tk:'${def.f.h}'"` : ""}><i class="lec-ico">${K.icone(def.i, def.f || def.fam)}</i>${esc(typo(titre))}</h3><p class="lec-a">${esc(typo(def.d))}</p>
     ${sup ? `<div class="lec-champs">${champ(LIVRE_C)}${CARNET.suivi.filter(l => l.titre).length ? `<div class="lec-chips" aria-label="Mes lectures">${CARNET.suivi.filter(l => l.titre).map((l, i) => `<button type="button" class="lec-chip" data-car-livre="${esc(l.titre)}" data-aut="${esc(l.auteur || "")}">${esc(l.titre)}</button>`).join("")}</div>` : ""}</div>` : ""}
     <div class="lec-champs">${def.c.filter(c => c.court).length ? `<div class="lec-courts">${def.c.filter(c => c.court).map(champ).join("")}</div>` : ""}${def.c.filter(c => !c.court).map(champ).join("")}</div>${def.res ? `<div class="lec-resz">${def.res(obj)}</div>` : ""}${def.gen ? `<div class="lec-idees" hidden></div>` : ""}
     <div class="lec-nav"><span>${act ? `<button type="button" class="lec-b" data-car-suppr>Supprimer cette activité</button>` : ""}</span><span class="lec-btns"><button type="button" class="lec-b" data-car-vierge>Imprimer la feuille vide</button> <button type="button" class="lec-b" data-car-imp>Imprimer ma feuille</button> <button type="button" class="lec-b plein" data-car-retour>Enregistrer et revenir</button></span></div></div>
@@ -413,7 +413,7 @@ function carnetChoix(){
     <div class="lec-haut"><button type="button" class="lec-retour" data-car-retour>‹ Mon carnet</button><span class="lec-etat"></span></div>
     <h3 class="lec-t">Choisis une activité</h3><p class="lec-a">Tu peux la remplir à l’écran ou imprimer la feuille vide pour écrire et dessiner à la main.</p>
     <div class="lec-puces" role="group" aria-label="Familles d’activités">${[["", "Toutes"]].concat(Object.entries(K.FAM).map(([k, f]) => [k, f.n])).map(([k, n]) => `<button type="button" class="lec-puce" data-car-fam="${k}" aria-pressed="${FAMI === k}">${esc(n)}</button>`).join("")}</div>
-    ${Object.entries(K.FAM).filter(([k]) => !FAMI || k === FAMI).map(([k, f]) => { const L2 = E.filter(([, a]) => a.fam === k); return `<div class="lec-fam"><h4 class="lec-cat" style="color:${f.a}">${esc(f.n)}</h4><button type="button" class="lec-b petit" data-car-famimp="${k}">Imprimer les ${L2.length} feuilles vides</button></div><div class="lec-cartes petit">${L2.map(([t, a]) => carteK(`data-car-type="${t}"`, a.i, k, a.t, a.d)).join("")}</div>`; }).join("")}</div>`;
+    ${Object.entries(K.FAM).filter(([k]) => !FAMI || k === FAMI).map(([k, f]) => { const L2 = E.filter(([, a]) => a.fam === k); return `<div class="lec-fam"><h4 class="lec-cat lec-tk" style="--tk:'${K.habit(k).h}';color:${f.a}">${esc(f.n)}</h4><button type="button" class="lec-b petit" data-car-famimp="${k}">Imprimer les ${L2.length} feuilles vides</button></div><div class="lec-cartes petit">${L2.map(([t, a]) => carteK(`data-car-type="${t}"`, a.i, a.f, a.t, a.d)).join("")}</div>`; }).join("")}</div>`;
 }
 /* les pages imprimées du carnet : feuilles illustrées de carnet.js */
 const pageCarnet = (def, o, titre, livre) => K.page(def, o, titre, livre);
