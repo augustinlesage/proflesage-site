@@ -628,6 +628,49 @@
    "pages": 2
   },
   {
+   "id": "c3-conduite",
+   "titre": "C3 · Conduite de l’enseignant",
+   "desc": "Déroulé minuté, corrigés, différenciation, points de vigilance.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "C3 · Ce que le Cyclope ne peut pas effacer"
+  },
+  {
+   "id": "c3-plan",
+   "titre": "C3 · Plan de travail du groupe (A3 recto verso)",
+   "desc": "Une feuille par groupe.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C3 · Ce que le Cyclope ne peut pas effacer",
+   "pages": 2
+  },
+  {
+   "id": "c3-fiche",
+   "titre": "C3 · Fiche élève : la règle et le ticket de sortie (A4)",
+   "desc": "Une feuille par élève.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C3 · Ce que le Cyclope ne peut pas effacer",
+   "pages": 1
+  },
+  {
+   "id": "c3-materiel",
+   "titre": "C3 · Matériel à découper (A4)",
+   "desc": "Douze étiquettes d’Homère, cartes verbes et cartes compléments.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "C3 · Ce que le Cyclope ne peut pas effacer",
+   "pages": 2
+  },
+  {
    "id": "c4-conduite",
    "titre": "C4 · Conduite de l’enseignant",
    "desc": "Déroulé minuté, corrigés, différenciation, points de vigilance.",
@@ -856,6 +899,20 @@
    ],
    "ext": "pdf",
    "rub": "6ᵉ · Bilan 1 : Les homophones",
+   "pages": 1
+  }
+ ],
+ "p-methode-fiches-affiches-et-cartes-mentales": [
+  {
+   "id": "homophones-petites-fiches",
+   "titre": "Les homophones : a / à, et / est, sa / ça, son / sont",
+   "desc": "Quatre petites fiches à découper et à coller : la manipulation pour choisir, et un exemple à compléter.",
+   "niv": [
+    "6",
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Homophones",
    "pages": 1
   }
  ]
