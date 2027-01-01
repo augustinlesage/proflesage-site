@@ -5344,7 +5344,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
-   "pages": 3
+   "pages": 4
   },
   {
    "id": "l6-s1-s24-bilan",
@@ -6464,7 +6464,7 @@
   },
   {
    "id": "l6-s3-attribut-cod",
-   "titre": "Attribut du sujet ou COD ? Prolongement du chantier C3",
+   "titre": "Attribut du sujet ou COD ? Prolongement du chantier C3",
    "desc": "Document de la séquence.",
    "niv": [
     "6"
