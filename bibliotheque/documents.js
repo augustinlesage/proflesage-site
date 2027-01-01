@@ -10,6 +10,7 @@
 if(window.DOCUMENTS) return;
 const API = (location.hostname.endsWith("proflesage.fr") ? "" : "https://proflesage.fr") + "/labo/api";
 const NB = "\u202f";
+const MOI = (document.currentScript && document.currentScript.src) || "/bibliotheque/documents.js";
 const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"}[c]));
 const svg = d => '<svg class="dpg-p" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
 const FICHE = svg('<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h8M8 17h5"/>');
@@ -272,6 +273,20 @@ function monter(z){
     if(A.length) h += '<section class="dpg-pa"><h3 class="dpg-rub">Autres documents</h3><ol class="dpg-fl dpg-fl0">' + A.map((d, i) => ligne(d, String(i + 1), i, A)).join("") + '</ol></section>';
     vue.innerHTML = (frise ? '<ol class="dpg-frise" aria-label="Les domaines">' + frise + '</ol>' : "") + h;
   }
+  /* progression vue par séance (01/01/2027) : module seances.js, chargé à la demande */
+  const aSea = () => !estMeth && D.docs.some(d => d.sea), parSea = () => aSea() && choix.v !== "d";
+  async function vueSeances(vue){
+    z.querySelectorAll(".dpg-t [data-s]").forEach(b => { b.parentElement.hidden = true; });
+    if(!window.SEANCES){
+      vue.innerHTML = '<p class="dpg-x">Chargement…</p>'; const B = MOI.replace(/documents\.js.*$/, ""), V = "?v=1";
+      if(!document.querySelector("link[data-sea]")){ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = B + "seances.css" + V; l.dataset.sea = ""; document.head.append(l); }
+      try{ await new Promise((oui, non) => { const s = document.createElement("script"); s.src = B + "seances.js" + V; s.onload = oui; s.onerror = non; document.head.append(s); }); }
+      catch(e){ vue.innerHTML = '<p role="alert">La vue par séance ne se charge pas. Recharge la page.</p>'; return; }
+      if(!parSea() || !vue.isConnected) return;
+    }
+    SEANCES.monter(vue, {page, D, choix, garder, outils: {esc, mdSup, md2html, mdTexte},
+      lien: (d, dl) => API + "/documents-fichier?page=" + encodeURIComponent(d.page || page) + "&id=" + encodeURIComponent(d.id) + "&p=" + encodeURIComponent(D.passe) + (dl ? "&dl=1" : "")});
+  }
   function dessiner(){
     if(!z.querySelector(".dpg-r")) return;
     /* la séquence choisie a pu être renommée ou vidée */
@@ -280,10 +295,12 @@ function monter(z){
     z.querySelectorAll("[data-n]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.n === choix.n)));
     z.querySelectorAll("[data-s]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === (choix.s || ""))));
     z.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === (choix.v || ""))));
+    z.querySelectorAll(".dpg-t [data-s]").forEach(b => { b.parentElement.hidden = false; });
     if(!estProf && !estMeth) L.sort((a, b) => (b.etat === "ouvert") - (a.etat === "ouvert"));
     const nb = e => L.filter(d => !d.prof && etat(d) === e).length, p = (n, s) => n + "\u00a0" + s + (n > 1 ? "s" : "");
     z.querySelector(".dpg-k").textContent = !L.length ? "" : estProf ? (visees().length && !D.seul ? [p(nb("ouvert"), "ouvert"), p(nb("gris"), "grisé"), p(nb("cache"), "caché")].join(" · ") : p(L.length, "document"))
       : D.classe ? p(nb("ouvert"), "document") + " ouvert" + (nb("ouvert") > 1 ? "s" : "") + " pour ta classe" : p(L.length, "document");
+    if(parSea()){ z.querySelector(".dpg-k").textContent = ""; return vueSeances(vue); }
     if(estMeth){ if(choix.v === "p") z.querySelector(".dpg-k").textContent = ""; return dessinerMeth(L, vue); }
     /* .md « affiché sur la page » (d.afficher) : lu en pleine largeur, au-dessus des autres documents */
     const A = L.filter(d => d.afficher && d.ext === "md" && d.taille && (estProf || etat(d) === "ouvert")); L = L.filter(d => !A.includes(d));
@@ -349,7 +366,7 @@ function monter(z){
         : '<p class="dpg-x">Crée d’abord une classe dans l’espace enseignant du Laboratoire.</p>') + '<div class="dpg-ga"><button type="button" class="dpg-b dpg-ti">' + (D.intro ? "Modifier le texte" : "Ajouter un texte") + '</button><button type="button" class="dpg-b dpg-ln">Ajouter un lien</button><button type="button" class="dpg-b principal dpg-plus">Ajouter un document</button></div></div>'
       + (D.seul ? "" : '<p class="dpg-x dpg-aide"><b>Ouvert</b>' + NB + ': les élèves de la classe consultent et téléchargent. <b>Grisé</b>' + NB + ': ils voient seulement le titre. <b>Caché</b>' + NB + ': ils ne le voient pas.</p>');
     else if(!D.classe) haut = '<div class="dpg-g"><p>' + (D.expire ? "Ta session a expiré" + NB + ": reconnecte-toi pour ouvrir les documents de ta classe." : "Connecte-toi pour ouvrir les documents de ta classe.") + '</p><button type="button" class="dpg-b principal dpg-co">Se connecter</button></div>';
-    const vues = estMeth ? '<div class="dpg-seg" role="group" aria-label="Affichage"><button type="button" data-v="">Les fiches</button><button type="button" data-v="p">La progression</button></div>' : "";
+    const vues = aSea() ? '<div class="dpg-seg" role="group" aria-label="Présentation"><button type="button" data-v="">Par séance</button><button type="button" data-v="d">Tous les documents</button></div>' : estMeth ? '<div class="dpg-seg" role="group" aria-label="Affichage"><button type="button" data-v="">Les fiches</button><button type="button" data-v="p">La progression</button></div>' : "";
     z.innerHTML = haut + (haut && D.intro ? '<div class="dpg-sep"></div>' : "") + intro() + '<div class="dpg-t">' + vues + seg + '<p class="dpg-k"></p></div><p class="dpg-err" role="alert" hidden></p><div class="dpg-r"></div>'
       + (estProf && D.retires ? '<p class="dpg-ret">' + D.retires + "\u00a0fiche" + (D.retires > 1 ? "s" : "") + ' de départ retirée' + (D.retires > 1 ? "s" : "") + '. <button type="button" class="dpg-lien dpg-remet">Remettre</button></p>' : "");
     const s = z.querySelector(".dpg-s"); if(s) s.value = choix.c;

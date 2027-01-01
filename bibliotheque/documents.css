@@ -32,6 +32,7 @@
 .dpg-g~.dpg-t{margin-top:20px}
 .dpg-k{color:var(--muted);font-size:.9rem}
 .dpg-seg{display:flex;gap:2px;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--g) 9%,var(--card));max-width:100%;box-sizing:border-box;overflow-x:auto;scrollbar-width:none}
+.dpg-seg[hidden]{display:none}
 .dpg-seg::-webkit-scrollbar{display:none}
 .dpg-seg button{flex:none;font:inherit;font-size:.9rem;line-height:1.4;cursor:pointer;color:var(--muted);background:none;border:1px solid transparent;border-radius:999px;padding:5px 14px;white-space:nowrap}
 .dpg-seg button:hover{color:var(--ink)}
