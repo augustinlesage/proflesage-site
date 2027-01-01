@@ -4462,6 +4462,7 @@
    "sea": {
     "n": 2,
     "liens": [
+     "l6-s1-diapo-02",
      "l6-s1-s02-yakouba"
     ],
     "sem": "07/09/2026",
@@ -5005,6 +5006,17 @@
    "pages": 12
   },
   {
+   "id": "l6-s1-diapo-02",
+   "titre": "Diaporama · Lire entre les lignes : Yakouba",
+   "desc": "À projeter pendant la séance 2.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 21
+  },
+  {
    "id": "l6-s1-diapo-03",
    "titre": "Diaporama · Un théâtre de papier",
    "desc": "À projeter pendant la séance 3.",
@@ -5068,7 +5080,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
-   "pages": 17
+   "pages": 28
   },
   {
    "id": "l6-s1-diapo-11",
@@ -6240,7 +6252,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 2 · Voyage au pays des géants",
-   "pages": 13
+   "pages": 19
   },
   {
    "id": "l6-s2-diapo-05",
@@ -7239,7 +7251,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 3 · L’Odyssée, le périple aux mille monstres",
-   "pages": 16
+   "pages": 23
   },
   {
    "id": "l6-s3-diapo-07",
@@ -9156,6 +9168,7 @@
    "sea": {
     "n": 14,
     "liens": [
+     "l6-s5-diapo-14",
      "l6-s5-s13-ateliers"
     ],
     "sem": "10/05/2027",
@@ -9193,6 +9206,7 @@
    "sea": {
     "n": 16,
     "liens": [
+     "l6-s5-diapo-16",
      "l6-s5-grille-jeu"
     ],
     "sem": "17/05/2027",
@@ -9211,6 +9225,7 @@
    "sea": {
     "n": 17,
     "liens": [
+     "l6-s5-diapo-17",
      "l6-s5-grille-jeu"
     ],
     "sem": "17/05/2027",
@@ -9248,6 +9263,7 @@
    "sea": {
     "n": 19,
     "liens": [
+     "l6-s5-diapo-19",
      "l6-s5-grille-jeu"
     ],
     "sem": "24/05/2027",
@@ -9309,6 +9325,7 @@
    "sea": {
     "n": 22,
     "liens": [
+     "l6-s5-diapo-22",
      "l6-s5-s01-corbeau",
      "l6-s5-s20-spectateur"
     ],
@@ -9325,7 +9342,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
-   "pages": 12
+   "pages": 14
   },
   {
    "id": "l6-s5-diapo-02",
@@ -9347,7 +9364,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
-   "pages": 12
+   "pages": 16
   },
   {
    "id": "l6-s5-diapo-06",
@@ -9358,7 +9375,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
-   "pages": 15
+   "pages": 18
   },
   {
    "id": "l6-s5-diapo-07",
@@ -9369,7 +9386,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
-   "pages": 14
+   "pages": 15
   },
   {
    "id": "l6-s5-diapo-08",
@@ -9380,7 +9397,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
-   "pages": 12
+   "pages": 16
   },
   {
    "id": "l6-s5-diapo-09",
@@ -9391,7 +9408,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
-   "pages": 14
+   "pages": 16
   },
   {
    "id": "l6-s5-diapo-10",
@@ -9402,7 +9419,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
-   "pages": 14
+   "pages": 15
   },
   {
    "id": "l6-s5-diapo-11",
@@ -9413,7 +9430,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
-   "pages": 16
+   "pages": 17
   },
   {
    "id": "l6-s5-diapo-12",
@@ -9424,7 +9441,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
-   "pages": 11
+   "pages": 10
   },
   {
    "id": "l6-s5-diapo-13",
@@ -9438,6 +9455,17 @@
    "pages": 10
   },
   {
+   "id": "l6-s5-diapo-14",
+   "titre": "Diaporama · Séance 14",
+   "desc": "À projeter pendant la séance 14.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 12
+  },
+  {
    "id": "l6-s5-diapo-15",
    "titre": "Diaporama · Dire, demander, ordonner : je m’entraine",
    "desc": "À projeter pendant la séance 15.",
@@ -9446,7 +9474,29 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
-   "pages": 15
+   "pages": 13
+  },
+  {
+   "id": "l6-s5-diapo-16",
+   "titre": "Diaporama · Séance 16",
+   "desc": "À projeter pendant la séance 16.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 7
+  },
+  {
+   "id": "l6-s5-diapo-17",
+   "titre": "Diaporama · Séance 17",
+   "desc": "À projeter pendant la séance 17.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 6
   },
   {
    "id": "l6-s5-diapo-18",
@@ -9460,6 +9510,17 @@
    "pages": 9
   },
   {
+   "id": "l6-s5-diapo-19",
+   "titre": "Diaporama · Séance 19",
+   "desc": "À projeter pendant la séance 19.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 7
+  },
+  {
    "id": "l6-s5-diapo-20",
    "titre": "Diaporama · Le festival des ruses",
    "desc": "À projeter pendant la séance 20.",
@@ -9468,7 +9529,18 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
-   "pages": 8
+   "pages": 13
+  },
+  {
+   "id": "l6-s5-diapo-22",
+   "titre": "Diaporama · Séance 22",
+   "desc": "À projeter pendant la séance 22.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
+   "pages": 9
   },
   {
    "id": "l6-s5-grille-jeu",
