@@ -11,7 +11,7 @@ const svg = d => '<svg class="dpg-p" viewBox="0 0 24 24" aria-hidden="true">' + 
 const G = svg('<path d="m15 5-7 7 7 7"/>'), DR = svg('<path d="m9 5 7 7-7 7"/>'), X = svg('<path d="M6 6l12 12M18 6 6 18"/>');
 const PLEIN = svg('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'), LARG = svg('<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>'), TEL = svg('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>');
 /* documents du professeur : en plein écran, les flèches ne les montrent jamais à la classe */
-const RESERVE = d => /corrig|grille-notation|grille de notation|conduite|bilan-68/i.test(d.id + " " + d.titre);
+const RESERVE = d => d.ext === "md" || /corrig|grille-notation|grille de notation|conduite|bilan-68/i.test(d.id + " " + d.titre);
 const court = t => t.replace(/^Fiche · (Fiche \d+ — )?/, "").replace(/^Diaporama · /, "");
 const numFiche = t => (/^Fiche · Fiche (\d+)/.exec(t) || [])[1];
 
