@@ -9,7 +9,7 @@ const ICI = (document.currentScript && document.currentScript.src || "").replace
 const NB = "\u202f", INS = "\u00a0";
 const svg = d => '<svg class="dpg-p" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
 const G = svg('<path d="m15 5-7 7 7 7"/>'), DR = svg('<path d="m9 5 7 7-7 7"/>'), X = svg('<path d="M6 6l12 12M18 6 6 18"/>');
-const PLEIN = svg('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'), LARG = svg('<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>'), TEL = svg('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>');
+const CRAYON = svg('<path d="M4 20l1-4.5L16.5 4a1.8 1.8 0 0 1 2.5 0l1 1a1.8 1.8 0 0 1 0 2.5L8.5 19z"/><path d="M14.5 6l3.5 3.5"/>'), PLEIN = svg('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'), LARG = svg('<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>'), TEL = svg('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>');
 /* documents du professeur : en plein écran, les flèches ne les montrent jamais à la classe */
 const RESERVE = d => d.ext === "md" || /corrig|grille-notation|grille de notation|conduite|bilan-68/i.test(d.id + " " + d.titre);
 /* page Langue › Chantiers (01/01/2027) : une partie « C3 · titre » par chantier, conduite.md en vue d’ensemble, deux séances */
@@ -57,7 +57,7 @@ function monter(z, ctx){
   /* ce qu'une séquence ouvre : sa séance de la semaine ou la prochaine, sinon sa première entrée */
   const entreeDe = r => { const s = SQ.find(x => x.rub === r && x.entrees.length), p = prochaine(); return !s ? null : p && p.s === s ? p : s.entrees[0]; };
   let cour = E.find(e => e.k === choix.e) || (ctx.filtre && choix.s && entreeDe(choix.s)) || prochaine();
-  if(ctx.filtre && choix.s && cour && cour.s.rub !== choix.s) cour = entreeDe(choix.s) || cour;   /* filtre changé dans « Tous les documents » */
+  if(ctx.filtre && choix.s && cour && cour.s.rub !== choix.s) cour = entreeDe(choix.s) || cour;
   let onglet = "", rang = 0, pg = 1, sens = 0, large = false, plein = false, jeton = 0, SEC = [], ITEMS = [];
   if(!cour){ z.innerHTML = '<p class="dpg-vide">Aucune séance sur cette page pour l’instant.</p>'; return null; }
 
@@ -114,6 +114,7 @@ function monter(z, ctx){
     const c = P.querySelector(".sea-c");
     if(o === "docs") return lecteur(c);
     const s = SEC.find(x => x.k === o); c.innerHTML = s ? '<div class="dpg-md"><div class="dpg-mdc">' + md2html(s.corps, "sea-" + cour.k.replace(/[^\w-]/g, "") + s.k).html + '</div></div>' : '<p class="dpg-vide">Cette séance n’a pas de déroulé écrit.</p>';
+    if(s && ctx.prof && cour.md) c.insertAdjacentHTML("beforeend", '<p class="sea-src"><button type="button" class="dpg-lien" data-modifier="' + esc(cour.md.id) + '">Modifier ce texte</button><a class="dpg-lien" href="' + esc(ctx.lien(cour.md, 1)) + '">Télécharger le .md</a></p>');
     /* chaque document cité dans le texte ouvre le document */
     c.querySelectorAll("code").forEach(n => { const k = n.textContent, d = ITEMS.findIndex(x => x.id.endsWith("-" + k)); if(d >= 0){ const b = document.createElement("button"); b.type = "button"; b.className = "dpg-lien"; b.dataset.doc = d; b.innerHTML = sup(nomDoc(ITEMS[d].titre)); n.replaceWith(b); } });
     if(s && /^Déroulé/.test(s.titre) && ITEMS.length){ const l = document.createElement("div"); l.className = "sea-ch"; l.innerHTML = pastilles(-1); c.prepend(l); }
@@ -124,7 +125,7 @@ function monter(z, ctx){
   const MAT = () => cour.mat ? '<div class="sea-mat"><h4>À prévoir</h4><div class="dpg-md"><div class="dpg-mdc">' + md2html(cour.mat.replace(/`([\w-]+)`/g, (m, k) => { const d = ITEMS.find(x => x.id.endsWith("-" + k)); return d ? "**" + court(d.titre) + "**" : m; }), "mat").html + '</div></div></div>' : "";
   function lecteur(c){
     c.innerHTML = '<div class="sea-ch">' + pastilles(rang) + '</div><div class="sea-v" tabindex="0" aria-label="Document affiché. Flèches gauche et droite pour tourner les pages.">'
-      + '<div class="sea-b"><p class="sea-vt"></p><span class="sea-va"><button type="button" data-larg aria-pressed="false" title="Pleine largeur" aria-label="Pleine largeur">' + LARG + '</button><a data-tel title="Télécharger" aria-label="Télécharger">' + TEL + '</a><button type="button" class="sea-pl" data-plein>' + PLEIN + '<span>Plein écran</span></button></span></div>'
+      + '<div class="sea-b"><p class="sea-vt"></p><span class="sea-va"><button type="button" data-larg aria-pressed="false" title="Pleine largeur" aria-label="Pleine largeur">' + LARG + '</button><button type="button" data-mod title="Modifier ou supprimer" aria-label="Modifier ou supprimer ce document">' + CRAYON + '</button><a data-tel title="Télécharger" aria-label="Télécharger">' + TEL + '</a><button type="button" class="sea-pl" data-plein>' + PLEIN + '<span>Plein écran</span></button></span></div>'
       + '<div class="sea-z"></div><div class="sea-f"><button type="button" data-pas="-1" aria-label="Page précédente">' + G + '</button><p class="sea-k" aria-live="polite"></p><button type="button" data-pas="1" aria-label="Page suivante">' + DR + '</button></div></div>' + MAT();
     const v = c.querySelector(".sea-v"), zp = v.querySelector(".sea-z"); let x0 = null;
     zp.addEventListener("touchstart", e => { x0 = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, {passive: true});
@@ -138,7 +139,7 @@ function monter(z, ctx){
   async function montrer(){
     const v = vis(); if(!v) return; const d = ITEMS[rang], moi = ++sens, zp = v.querySelector(".sea-z"), L = onPeut();
     P.querySelectorAll(".sea-ch [data-doc]").forEach(b => { +b.dataset.doc === rang ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"); });
-    v.querySelector(".sea-vt").innerHTML = sup(nomDoc(d.titre)); const tel = v.querySelector("[data-tel]"); tel.hidden = d.ext === "trace"; if(d.ext !== "trace"){ tel.href = ctx.lien(d, 1); tel.download = d.titre.replace(/[\\/:*?"<>|]+/g, " ").trim() + "." + d.ext; }
+    v.querySelector(".sea-vt").innerHTML = sup(nomDoc(d.titre)); const tel = v.querySelector("[data-tel]"); const mod = v.querySelector("[data-mod]"); mod.hidden = !ctx.prof || !parId.has(d.id); mod.dataset.modifier = d.id; tel.hidden = d.ext === "trace" || !!d.url; if(!tel.hidden){ tel.href = ctx.lien(d, 1); tel.download = d.titre.replace(/[\\/:*?"<>|]+/g, " ").trim() + "." + d.ext; }
     const compter = () => { v.querySelector(".sea-k").textContent = (pagesDe(d) > 1 ? "Page" + INS + pg + INS + "sur" + INS + pagesDe(d) : "") + (L.length > 1 && L.includes(rang) ? (pagesDe(d) > 1 ? " · " : "") + "document" + INS + (L.indexOf(rang) + 1) + INS + "sur" + INS + L.length : "");
       v.querySelector('[data-pas="-1"]').disabled = pg <= 1 && !L.some(i => i < rang); v.querySelector('[data-pas="1"]').disabled = pg >= pagesDe(d) && !L.some(i => i > rang); };
     v.classList.toggle("large", large); v.querySelector("[data-larg]").setAttribute("aria-pressed", String(large)); compter();
@@ -155,6 +156,7 @@ function monter(z, ctx){
       } else if(/^(png|jpe?g|webp)$/.test(d.ext)){ n = new Image(); n.alt = d.titre; n.src = ctx.lien(d); await n.decode(); }
       else if(d.ext === "md" || d.ext === "trace"){ const t = d.md || (await mdTexte(ctx.lien(d), (d.page || ctx.page) + "/" + d.id + "/" + (d.taille || 0))).replace(/^# .*$/m, ""); n = document.createElement("div"); n.className = "sea-texte" + (d.ext === "trace" ? " sea-trace" : " dpg-md"); n.innerHTML = (d.ext === "trace" ? "<h3>Trace écrite</h3>" : "") + '<div class="dpg-mdc">' + md2html(t, "doc" + rang).html + '</div>'; n.querySelectorAll("details").forEach(x => { x.open = true; }); }
       else if(d.ext === "mp3"){ n = document.createElement("audio"); n.controls = true; n.src = ctx.lien(d); }
+      else if(d.url){ n = document.createElement("p"); n.className = "sea-dl"; n.innerHTML = '<a class="dpg-b principal" target="_blank" rel="noopener" href="' + esc(d.url) + '">Ouvrir le lien</a>'; }
       else { n = document.createElement("p"); n.className = "sea-dl"; n.textContent = "Ce document ne s’affiche pas ici" + NB + ": télécharge-le pour l’ouvrir."; }
       if(moi !== sens) return; zp.replaceChildren(n); zp.scrollTop = 0; compter();
     }catch(err){ if(moi === sens) zp.innerHTML = '<p role="alert">' + esc(err && err.message && /[éè’]/.test(err.message) ? err.message : "Ce document ne s’affiche pas. Télécharge-le pour l’ouvrir.") + '</p>'; }
