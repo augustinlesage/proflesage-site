@@ -6463,6 +6463,16 @@
    "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée"
   },
   {
+   "id": "l6-s3-attribut-cod",
+   "titre": "Attribut du sujet ou COD ? Prolongement du chantier C3",
+   "desc": "Document de la séquence.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée"
+  },
+  {
    "id": "l6-s3-seance-01",
    "titre": "Séance 1 — Raconter comme un aède",
    "desc": "Déroulé, consignes et corrigés (enseignant).",
@@ -6770,7 +6780,10 @@
       "id": "c3-materiel",
       "titre": "C3 · Matériel à découper (A4)",
       "ext": "pdf"
-     }
+     },
+     "l6-s3-attribut-cod",
+     "l6-s3-s14-attribut",
+     "l6-s3-s14-attribut-dys"
     ],
     "sem": "25/01/2027",
     "du": "55 min"
@@ -7250,6 +7263,28 @@
    "pages": 2
   },
   {
+   "id": "l6-s3-s14-attribut-dys",
+   "titre": "Fiche · Nous sommes tes suppliants (version Dys)",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 4
+  },
+  {
+   "id": "l6-s3-s14-attribut",
+   "titre": "Fiche · Nous sommes tes suppliants",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
+   "pages": 2
+  },
+  {
    "id": "l6-s3-s15-carte-memoire",
    "titre": "Fiche · Notre carte-mémoire",
    "desc": "Fiche à imprimer.",
@@ -7432,7 +7467,7 @@
   },
   {
    "id": "l6-s4-seance-03",
-   "titre": "Séance 3 — « Dieu dit » : créer avec des mots",
+   "titre": "Séance 3 — « Dieu dit » : créer avec des mots",
    "desc": "Déroulé, consignes et corrigés (enseignant).",
    "niv": [
     "6"
