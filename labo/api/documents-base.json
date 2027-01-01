@@ -6212,6 +6212,7 @@
    "sea": {
     "n": 23,
     "liens": [
+     "l6-s2-diapo-23",
      "l6-s2-ds-carnet",
      "l6-s2-ds-carnet-dys",
      "l6-s2-ds-carnet-corrige",
@@ -6317,7 +6318,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 2 · Voyage au pays des géants",
-   "pages": 15
+   "pages": 17
   },
   {
    "id": "l6-s2-diapo-10",
@@ -6372,7 +6373,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 2 · Voyage au pays des géants",
-   "pages": 10
+   "pages": 12
   },
   {
    "id": "l6-s2-diapo-15",
@@ -6394,7 +6395,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 2 · Voyage au pays des géants",
-   "pages": 8
+   "pages": 9
   },
   {
    "id": "l6-s2-diapo-17",
@@ -6438,7 +6439,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 2 · Voyage au pays des géants",
-   "pages": 11
+   "pages": 14
   },
   {
    "id": "l6-s2-diapo-21",
@@ -6461,6 +6462,17 @@
    "ext": "pdf",
    "rub": "Séquence 2 · Voyage au pays des géants",
    "pages": 9
+  },
+  {
+   "id": "l6-s2-diapo-23",
+   "titre": "Diaporama · Séance 23",
+   "desc": "À projeter pendant la séance 23.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "pages": 1
   },
   {
    "id": "l6-s2-diapo-24",
