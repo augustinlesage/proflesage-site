@@ -6917,7 +6917,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
-   "pages": 15
+   "pages": 14
   },
   {
    "id": "l6-s3-diapo-03",
@@ -7005,7 +7005,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
-   "pages": 15
+   "pages": 14
   },
   {
    "id": "l6-s3-diapo-11",
@@ -7016,7 +7016,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
-   "pages": 13
+   "pages": 14
   },
   {
    "id": "l6-s3-diapo-13",
@@ -7328,7 +7328,7 @@
   },
   {
    "id": "l6-s3-s15-ep7-charybde-skylla",
-   "titre": "Fiche · Charybde et Skylla",
+   "titre": "Fiche · Charybde et Scylla",
    "desc": "Fiche à imprimer.",
    "niv": [
     "6"
@@ -9821,6 +9821,798 @@
    "ext": "pdf",
    "rub": "Séquence 6 · Le bestiaire enchanté (version courte)",
    "pages": 2
+  }
+ ],
+ "p-ma-classe-vie-de-classe--sequences": [
+  {
+   "id": "vc-s1-sequence",
+   "titre": "Vue d’ensemble de la séquence",
+   "desc": "Objectifs, calendrier, évaluation.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Vie de classe · 6ᵉ"
+  },
+  {
+   "id": "vc-s1-seance-01",
+   "titre": "Séance 1 — La rentrée : faire connaissance et écrire la charte",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Vie de classe · 6ᵉ",
+   "sea": {
+    "n": 1,
+    "liens": [
+     "vc-s1-diapo-01",
+     "vc-s1-s01-portrait",
+     "vc-s1-s01-charte"
+    ],
+    "sem": "31/08/2026",
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "vc-s1-seance-02",
+   "titre": "Séance 2 — Les outils du collégien",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Vie de classe · 6ᵉ",
+   "sea": {
+    "n": 2,
+    "liens": [
+     "vc-s1-diapo-02",
+     "vc-s1-s02-outils"
+    ],
+    "sem": "07/09/2026",
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "vc-s1-seance-03",
+   "titre": "Séance 3 — Qu’est-ce qu’un délégué ?",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Vie de classe · 6ᵉ",
+   "sea": {
+    "n": 3,
+    "liens": [
+     "vc-s1-diapo-03",
+     "vc-s1-s03-delegue"
+    ],
+    "sem": "21/09/2026",
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "vc-s1-seance-04",
+   "titre": "Séance 4 — L’élection des délégués",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Vie de classe · 6ᵉ",
+   "sea": {
+    "n": 4,
+    "liens": [
+     "vc-s1-diapo-04",
+     "vc-s1-s04-electeur",
+     "vc-s1-s04-bulletins",
+     "vc-s1-s04-proces-verbal"
+    ],
+    "sem": "05/10/2026",
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "vc-s1-seance-05",
+   "titre": "Séance 5 — Présenter sa copie et rédiger un mail",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Vie de classe · 6ᵉ",
+   "sea": {
+    "n": 5,
+    "liens": [
+     "vc-s1-diapo-05",
+     "vc-s1-s05-copie",
+     "vc-s1-s05-mail"
+    ],
+    "sem": "12/10/2026",
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "vc-s1-seance-06",
+   "titre": "Séance 6 — Lutter contre le harcèlement",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Vie de classe · 6ᵉ",
+   "sea": {
+    "n": 6,
+    "liens": [
+     "vc-s1-diapo-06",
+     "vc-s1-s06-harcelement",
+     "vc-s1-s06-emotions"
+    ],
+    "sem": "02/11/2026",
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "vc-s1-seance-07",
+   "titre": "Séance 7 — Le bilan du 1ᵉʳ trimestre",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Vie de classe · 6ᵉ",
+   "sea": {
+    "n": 7,
+    "liens": [
+     "vc-s1-diapo-07",
+     "vc-s1-s07-bilan",
+     "vc-s1-s07-classe",
+     "vc-s1-s07-delegues"
+    ],
+    "sem": "30/11/2026",
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "vc-s1-seance-08",
+   "titre": "Séance 8 — Travailler en autonomie",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Vie de classe · 6ᵉ",
+   "sea": {
+    "n": 8,
+    "liens": [
+     "vc-s1-diapo-08",
+     "vc-s1-s08-autonomie"
+    ],
+    "sem": "11/01/2027",
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "vc-s1-seance-09",
+   "titre": "Séance 9 — Préparer les contrôles",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Vie de classe · 6ᵉ",
+   "sea": {
+    "n": 9,
+    "liens": [
+     "vc-s1-diapo-09",
+     "vc-s1-s09-controle"
+    ],
+    "sem": "25/01/2027",
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "vc-s1-seance-10",
+   "titre": "Séance 10 — Mémoriser et se concentrer",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Vie de classe · 6ᵉ",
+   "sea": {
+    "n": 10,
+    "liens": [
+     "vc-s1-diapo-10",
+     "vc-s1-s10-memoire"
+    ],
+    "sem": "22/02/2027",
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "vc-s1-seance-11",
+   "titre": "Séance 11 — Le bilan du 2ᵉ trimestre",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Vie de classe · 6ᵉ",
+   "sea": {
+    "n": 11,
+    "liens": [
+     "vc-s1-diapo-11",
+     "vc-s1-s11-bilan",
+     "vc-s1-s07-classe",
+     "vc-s1-s07-delegues"
+    ],
+    "sem": "15/03/2027",
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "vc-s1-seance-12",
+   "titre": "Séance 12 — Travailler en équipe",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Vie de classe · 6ᵉ",
+   "sea": {
+    "n": 12,
+    "liens": [
+     "vc-s1-diapo-12",
+     "vc-s1-s12-equipe",
+     "vc-s1-s12-observateur"
+    ],
+    "sem": "19/04/2027",
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "vc-s1-seance-13",
+   "titre": "Séance 13 — L’égalité entre les filles et les garçons",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Vie de classe · 6ᵉ",
+   "sea": {
+    "n": 13,
+    "liens": [
+     "vc-s1-diapo-13",
+     "vc-s1-s13-egalite"
+    ],
+    "sem": "03/05/2027",
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "vc-s1-seance-14",
+   "titre": "Séance 14 — L’estime de soi",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Vie de classe · 6ᵉ",
+   "sea": {
+    "n": 14,
+    "liens": [
+     "vc-s1-diapo-14",
+     "vc-s1-s14-estime",
+     "vc-s1-s14-messages"
+    ],
+    "sem": "24/05/2027",
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "vc-s1-seance-15",
+   "titre": "Séance 15 — Le bilan du 3ᵉ trimestre et de l’année",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Vie de classe · 6ᵉ",
+   "sea": {
+    "n": 15,
+    "liens": [
+     "vc-s1-diapo-15",
+     "vc-s1-s15-bilan",
+     "vc-s1-s07-classe",
+     "vc-s1-s07-delegues"
+    ],
+    "sem": "07/06/2027",
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "vc-s1-seance-16",
+   "titre": "Séance 16 — Le guide de survie pour les 6ᵉ de l’an prochain",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "Vie de classe · 6ᵉ",
+   "sea": {
+    "n": 16,
+    "liens": [
+     "vc-s1-diapo-16",
+     "vc-s1-s16-guide",
+     "vc-s1-s16-page"
+    ],
+    "sem": "21/06/2027",
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "vc-s1-diapo-01",
+   "titre": "Diaporama · La rentrée : faire connaissance et écrire la charte",
+   "desc": "À projeter pendant la séance 1.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 11
+  },
+  {
+   "id": "vc-s1-diapo-02",
+   "titre": "Diaporama · Les outils du collégien",
+   "desc": "À projeter pendant la séance 2.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 12
+  },
+  {
+   "id": "vc-s1-diapo-03",
+   "titre": "Diaporama · Qu’est-ce qu’un délégué ?",
+   "desc": "À projeter pendant la séance 3.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 11
+  },
+  {
+   "id": "vc-s1-diapo-04",
+   "titre": "Diaporama · L’élection des délégués",
+   "desc": "À projeter pendant la séance 4.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 9
+  },
+  {
+   "id": "vc-s1-diapo-05",
+   "titre": "Diaporama · Présenter sa copie et rédiger un mail",
+   "desc": "À projeter pendant la séance 5.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 19
+  },
+  {
+   "id": "vc-s1-diapo-06",
+   "titre": "Diaporama · Lutter contre le harcèlement",
+   "desc": "À projeter pendant la séance 6.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 13
+  },
+  {
+   "id": "vc-s1-diapo-07",
+   "titre": "Diaporama · Le bilan du 1ᵉʳ trimestre",
+   "desc": "À projeter pendant la séance 7.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 17
+  },
+  {
+   "id": "vc-s1-diapo-08",
+   "titre": "Diaporama · Travailler en autonomie",
+   "desc": "À projeter pendant la séance 8.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 15
+  },
+  {
+   "id": "vc-s1-diapo-09",
+   "titre": "Diaporama · Préparer les contrôles",
+   "desc": "À projeter pendant la séance 9.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 13
+  },
+  {
+   "id": "vc-s1-diapo-10",
+   "titre": "Diaporama · Mémoriser et se concentrer",
+   "desc": "À projeter pendant la séance 10.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 15
+  },
+  {
+   "id": "vc-s1-diapo-11",
+   "titre": "Diaporama · Le bilan du 2ᵉ trimestre",
+   "desc": "À projeter pendant la séance 11.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 11
+  },
+  {
+   "id": "vc-s1-diapo-12",
+   "titre": "Diaporama · Travailler en équipe",
+   "desc": "À projeter pendant la séance 12.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 11
+  },
+  {
+   "id": "vc-s1-diapo-13",
+   "titre": "Diaporama · L’égalité entre les filles et les garçons",
+   "desc": "À projeter pendant la séance 13.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 14
+  },
+  {
+   "id": "vc-s1-diapo-14",
+   "titre": "Diaporama · L’estime de soi",
+   "desc": "À projeter pendant la séance 14.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 12
+  },
+  {
+   "id": "vc-s1-diapo-15",
+   "titre": "Diaporama · Le bilan du 3ᵉ trimestre et de l’année",
+   "desc": "À projeter pendant la séance 15.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 11
+  },
+  {
+   "id": "vc-s1-diapo-16",
+   "titre": "Diaporama · Le guide de survie pour les 6ᵉ de l’an prochain",
+   "desc": "À projeter pendant la séance 16.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 9
+  },
+  {
+   "id": "vc-s1-s01-charte",
+   "titre": "Fiche · Notre charte de classe",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 1
+  },
+  {
+   "id": "vc-s1-s01-portrait",
+   "titre": "Fiche · Faire connaissance",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 1
+  },
+  {
+   "id": "vc-s1-s02-outils",
+   "titre": "Fiche · Les outils du collégien",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 2
+  },
+  {
+   "id": "vc-s1-s03-delegue",
+   "titre": "Fiche · Qu’est-ce qu’un délégué ?",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 2
+  },
+  {
+   "id": "vc-s1-s04-bulletins",
+   "titre": "Fiche · Bulletins de vote",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 1
+  },
+  {
+   "id": "vc-s1-s04-electeur",
+   "titre": "Fiche · Je vote",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 1
+  },
+  {
+   "id": "vc-s1-s04-proces-verbal",
+   "titre": "Fiche · Procès-verbal de l’élection",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 1
+  },
+  {
+   "id": "vc-s1-s05-copie",
+   "titre": "Fiche · Une copie qui donne envie d’être lue",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 1
+  },
+  {
+   "id": "vc-s1-s05-mail",
+   "titre": "Fiche · Écrire un mail à un professeur",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 2
+  },
+  {
+   "id": "vc-s1-s06-emotions",
+   "titre": "Fiche · Mes émotions me parlent",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 1
+  },
+  {
+   "id": "vc-s1-s06-harcelement",
+   "titre": "Fiche · Rire de quelqu’un : où est la limite ?",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 2
+  },
+  {
+   "id": "vc-s1-s07-bilan",
+   "titre": "Fiche · Mon bilan du 1ᵉʳ trimestre",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 2
+  },
+  {
+   "id": "vc-s1-s07-classe",
+   "titre": "Fiche · Ce que je veux dire au conseil de classe",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 1
+  },
+  {
+   "id": "vc-s1-s07-delegues",
+   "titre": "Fiche · Préparer et rendre compte du conseil",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 1
+  },
+  {
+   "id": "vc-s1-s08-autonomie",
+   "titre": "Fiche · Travailler seul, sans rester seul",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 2
+  },
+  {
+   "id": "vc-s1-s09-controle",
+   "titre": "Fiche · Se préparer à un contrôle",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 2
+  },
+  {
+   "id": "vc-s1-s10-memoire",
+   "titre": "Fiche · Comment ma mémoire retient",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 2
+  },
+  {
+   "id": "vc-s1-s11-bilan",
+   "titre": "Fiche · Mon bilan du 2ᵉ trimestre",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 2
+  },
+  {
+   "id": "vc-s1-s12-equipe",
+   "titre": "Fiche · La tour de papier",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 1
+  },
+  {
+   "id": "vc-s1-s12-observateur",
+   "titre": "Fiche · J’observe mon équipe",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 1
+  },
+  {
+   "id": "vc-s1-s13-egalite",
+   "titre": "Fiche · Filles, garçons : les mêmes possibilités ?",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 2
+  },
+  {
+   "id": "vc-s1-s14-estime",
+   "titre": "Fiche · Me connaitre et prendre confiance",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 2
+  },
+  {
+   "id": "vc-s1-s14-messages",
+   "titre": "Fiche · Trois messages vrais",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 1
+  },
+  {
+   "id": "vc-s1-s15-bilan",
+   "titre": "Fiche · Mon bilan de l’année",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 2
+  },
+  {
+   "id": "vc-s1-s16-guide",
+   "titre": "Fiche · Le guide de survie du futur 6ᵉ",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 1
+  },
+  {
+   "id": "vc-s1-s16-page",
+   "titre": "Fiche · Le guide de survie du futur 6ᵉ",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Vie de classe · 6ᵉ",
+   "pages": 1
   }
  ]
 }
