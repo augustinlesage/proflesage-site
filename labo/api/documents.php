@@ -25,7 +25,7 @@
 declare(strict_types=1);
 
 /* pages réservées à l'enseignant ([prof] et [contenu prof] du plan) : leurs documents ne sont jamais donnés aux élèves */
-const DOC_PROF = ['p-litterature-6--progression', 'p-langue-evaluations', 'p-langue-chantiers', 'p-latin-et-antiquite-progression', 'p-ma-classe-vie-de-classe--sequences', 'p-ma-classe-vie-de-classe--responsabilites'];
+const DOC_PROF = ['p-litterature-6--progression', 'p-langue-evaluations', 'p-langue-chantiers', 'p-latin-et-antiquite-progression', 'p-ma-classe-vie-de-classe--sequences', 'p-ma-classe-vie-de-classe--responsabilites', 'p-ma-classe-programme-de-l-annee'];
 /* une page réservée l'est aussi pour ses onglets (« p-…-progressions--6e ») ; une page marquée [prof] ou [contenu prof] dans le plan
    du site doit être ajoutée à DOC_PROF (audit 23/12/2026 : sinon ses documents seraient montrés aux élèves, en grisé aux visiteurs) */
 function docSeulProf(string $p): bool {
@@ -41,9 +41,10 @@ const DOC_TYPES = [
   'pptx' => 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
   'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   'odt' => 'application/vnd.oasis.opendocument.text', 'odp' => 'application/vnd.oasis.opendocument.presentation', 'ods' => 'application/vnd.oasis.opendocument.spreadsheet',
+  'json' => 'application/json; charset=utf-8',   /* programme de l'année (01/01/2027) : données de la page, lues par programme.js */
   'md' => 'text/markdown; charset=utf-8',   /* 31/12/2026 : progressions et séances, mises en forme par la page (documents.js) */
 ];
-const DOC_A_LIRE = ['pdf', 'png', 'jpg', 'webp', 'mp3', 'md'];   /* s'ouvrent dans le navigateur ; les autres se téléchargent */
+const DOC_A_LIRE = ['pdf', 'png', 'jpg', 'webp', 'mp3', 'md', 'json'];   /* s'ouvrent dans le navigateur ; les autres se téléchargent */
 
 /* ---------- données ---------- */
 function docPage(array $body): string {

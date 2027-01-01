@@ -201,7 +201,8 @@ function monter(z, ctx){
   let rt = 0, lw = innerWidth; const taille = () => { if(!racine.isConnected) return nettoyer(); if(!plein && innerWidth === lw) return; lw = innerWidth; clearTimeout(rt); rt = setTimeout(montrer, 150); };
   function nettoyer(){ document.removeEventListener("keydown", clavier); document.removeEventListener("fullscreenchange", sortie); window.removeEventListener("resize", taille); document.documentElement.classList.remove("sea-plein"); }
   document.addEventListener("keydown", clavier); document.addEventListener("fullscreenchange", sortie); window.addEventListener("resize", taille);
-  choisir(cour, false);
+  /* adresse directe (programme de l’année) : le panneau de la séance, pas la liste */
+  choisir(cour, !!ctx.direct);
   /* séquence choisie dans le filtre ; sur un écran étroit, la liste de ses séances d'abord */
   return {sequence(r){ const e = cour.s.rub === r ? cour : entreeDe(r); if(e){ choisir(e, false); racine.querySelector(".sea-l").scrollTop = 0; } }};
 }

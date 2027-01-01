@@ -11226,5 +11226,17 @@
    "rub": "Vie de classe · 6ᵉ",
    "pages": 1
   }
+ ],
+ "p-ma-classe-programme-de-l-annee": [
+  {
+   "id": "programme-annee",
+   "titre": "Programme de l’année 2026-2027",
+   "desc": "Données de la page, construites par progressions/programme-annee/programme.py.",
+   "niv": [
+    "6",
+    "5"
+   ],
+   "ext": "json"
+  }
  ]
 }

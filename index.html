@@ -640,6 +640,7 @@ html.livret-mesure #impression{display:block;position:absolute;left:-10000px;top
 </template>
 
 <!-- ===================== MA CLASSE › BADGES ===================== -->
+<template data-page="p-ma-classe-programme-de-l-annee"><div data-programme></div></template>
 <template data-page="p-ma-classe-badges">
 <p class="chapo">Les badges récompensent ton travail, tes progrès et ton comportement en classe. Clique sur une catégorie pour voir les badges à gagner.</p>
 <div class="cartes3">
@@ -1240,6 +1241,7 @@ var BADGES_CAHIER = {"cats":["Travail","Participation","Coopération","Responsab
 # Ma classe | bois
 - *Programme du jour | Le déroulé des dernières séances et la séance du jour en fonction de la classe
 - *Emploi du temps | Les heures de français et les salles
+- Programme de l’année [prof] | Chaque jour de l’année : séances, chantiers, évaluations, demi-groupes et vie de classe
 - Règles | Ce qu’on fait, ce qu’on évite, les sanctions
 	- Si je ne respecte pas les règles
 	- L’échelle des sanctions
@@ -1644,7 +1646,7 @@ function vuePage(v){
   const tpl = document.querySelector('template[data-page="'+qui.vue+'"]');
   let corps = tpl ? tpl.innerHTML : "";
   /* documents ajoutés par l’enseignant sous le contenu de la page (23/12/2026) */
-  if(tpl && !tpl.hasAttribute("data-diaporama") && !tpl.content.querySelector("[data-documents]") && !long && !document.querySelector('template[data-page="'+it.vue+'"][data-diaporama]')) { const res = qui.prof||qui.profContenu, dz = '<div class="dpg" data-documents="'+qui.vue+'" data-suite'+(res?' data-reserve':'')+'></div>'; corps = res ? dz+corps : corps+dz; }   /* page réservée : ses documents d’abord (les séances de vie de classe passaient sous le programme) */
+  if(tpl && !tpl.hasAttribute("data-diaporama") && !tpl.content.querySelector("[data-documents],[data-programme]") && !long && !document.querySelector('template[data-page="'+it.vue+'"][data-diaporama]')) { const res = qui.prof||qui.profContenu, dz = '<div class="dpg" data-documents="'+qui.vue+'" data-suite'+(res?' data-reserve':'')+'></div>'; corps = res ? dz+corps : corps+dz; }   /* page réservée : ses documents d’abord (les séances de vie de classe passaient sous le programme) */
   if(tpl && !PROF && tpl.content.querySelector("[data-prof]")){ const d = document.createElement("div"); d.innerHTML = corps; d.querySelectorAll("[data-prof]").forEach(n=>n.remove()); corps = d.innerHTML; }
   if(long && !actif) corps += '<nav class="som-num" aria-label="Sommaire"><p>Sommaire</p><ol>'+ongl.map(e=>'<li><a href="#'+e.vue+'">'+esc(e.t)+'</a></li>').join("")+'</ol></nav>';
   const tpl0 = document.querySelector('template[data-page="'+it.vue+'"]');
@@ -1843,6 +1845,14 @@ function preparerContenu(z){
     if(window.LECTURE) window.LECTURE.monter(lec, ctx);
     else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/lecture.js?v=7"; sc.onload = ()=>{ const b = document.querySelector("[data-lecture]"); if(b && window.LECTURE) window.LECTURE.monter(b, ctx); }; document.head.appendChild(sc); }
   }
+  /* Programme de l’année (01/01/2027) : module chargé à la demande (bibliotheque/programme.js + programme.css), données dans la base de documents */
+  const pga = z.querySelector("[data-programme]");
+  if(pga){
+    const R = SUR_SITE ? "" : SITE;
+    if(!document.getElementById("pga-css")){ const l = document.createElement("link"); l.id = "pga-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/programme.css?v=1"; document.head.appendChild(l); }
+    if(window.PROGRAMME) window.PROGRAMME.monter(pga);
+    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/programme.js?v=1"; sc.onload = ()=>{ const b = document.querySelector("[data-programme]"); if(b && window.PROGRAMME) window.PROGRAMME.monter(b); }; document.head.appendChild(sc); }
+  }
   /* Documents ouverts classe par classe (22/12/2026) : module chargé à la demande (bibliotheque/documents.js + documents.css, serveur labo/api/documents.php) */
   const doc = z.querySelector("[data-documents]"), ges = z.querySelector("[data-gestion]");
   const monterDoc = async ()=>{ const D = window.DOCUMENTS, g = document.querySelector("[data-gestion]"), b = document.querySelector("[data-documents]"); if(!D) return;
@@ -1855,9 +1865,9 @@ function preparerContenu(z){
     if((await D.pages())[b.dataset.documents]) D.monter(b); };
   if(doc || ges){
     const R = SUR_SITE ? "" : SITE;
-    if(!document.getElementById("doc-css")){ const l = document.createElement("link"); l.id = "doc-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/documents.css?v=13"; document.head.appendChild(l); }
+    if(!document.getElementById("doc-css")){ const l = document.createElement("link"); l.id = "doc-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/documents.css?v=14"; document.head.appendChild(l); }
     if(window.DOCUMENTS) monterDoc();
-    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/documents.js?v=16"; sc.onload = monterDoc; document.head.appendChild(sc); }
+    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/documents.js?v=17"; sc.onload = monterDoc; document.head.appendChild(sc); }
   }
   remplirVitrines(z);
   SemAB.remplir(z);
