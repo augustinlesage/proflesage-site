@@ -1849,9 +1849,9 @@ function preparerContenu(z){
   const pga = z.querySelector("[data-programme]");
   if(pga){
     const R = SUR_SITE ? "" : SITE;
-    if(!document.getElementById("pga-css")){ const l = document.createElement("link"); l.id = "pga-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/programme.css?v=2"; document.head.appendChild(l); }
+    if(!document.getElementById("pga-css")){ const l = document.createElement("link"); l.id = "pga-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/programme.css?v=3"; document.head.appendChild(l); }
     if(window.PROGRAMME) window.PROGRAMME.monter(pga);
-    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/programme.js?v=2"; sc.onload = ()=>{ const b = document.querySelector("[data-programme]"); if(b && window.PROGRAMME) window.PROGRAMME.monter(b); }; document.head.appendChild(sc); }
+    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/programme.js?v=3"; sc.onload = ()=>{ const b = document.querySelector("[data-programme]"); if(b && window.PROGRAMME) window.PROGRAMME.monter(b); }; document.head.appendChild(sc); }
   }
   /* Documents ouverts classe par classe (22/12/2026) : module chargé à la demande (bibliotheque/documents.js + documents.css, serveur labo/api/documents.php) */
   const doc = z.querySelector("[data-documents]"), ges = z.querySelector("[data-gestion]");
