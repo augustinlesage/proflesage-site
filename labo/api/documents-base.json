@@ -2887,6 +2887,9 @@
     "n": 10,
     "liens": [
      "l5-s4-diapo-10",
+     "l5-s4-fiche-10-la-grille-de-loral-adaptee",
+     "l5-s4-fiche-10-la-grille-de-loral-corrige",
+     "l5-s4-fiche-10-la-grille-de-loral-dys",
      "l5-s4-fiche-10-la-grille-de-loral"
     ],
     "sem": "22/03/2027",
@@ -2924,6 +2927,9 @@
     "n": 12,
     "liens": [
      "l5-s4-diapo-12",
+     "l5-s4-fiche-10-la-grille-de-loral-adaptee",
+     "l5-s4-fiche-10-la-grille-de-loral-corrige",
+     "l5-s4-fiche-10-la-grille-de-loral-dys",
      "l5-s4-fiche-10-la-grille-de-loral"
     ],
     "sem": "29/03/2027",
@@ -3160,6 +3166,39 @@
    "ext": "pdf",
    "rub": "Séquence 4 · L’audioguide de Pompéi",
    "pages": 1
+  },
+  {
+   "id": "l5-s4-fiche-10-la-grille-de-loral-adaptee",
+   "titre": "Fiche · Fiche 10 — La grille de l’oral (version adaptée)",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · L’audioguide de Pompéi",
+   "pages": 2
+  },
+  {
+   "id": "l5-s4-fiche-10-la-grille-de-loral-corrige",
+   "titre": "Fiche · Fiche 10 — Attendus de l’oral (corrigé)",
+   "desc": "Corrigé (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · L’audioguide de Pompéi",
+   "pages": 1
+  },
+  {
+   "id": "l5-s4-fiche-10-la-grille-de-loral-dys",
+   "titre": "Fiche · Fiche 10 — La grille de l’oral (version Dys)",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · L’audioguide de Pompéi",
+   "pages": 2
   },
   {
    "id": "l5-s4-fiche-10-la-grille-de-loral",
@@ -3414,6 +3453,9 @@
     "liens": [
      "l5-s5-diapo-12",
      "l5-s5-fiche-09-evaluation-accompagnee",
+     "l5-s5-fiche-09-evaluation-adaptee",
+     "l5-s5-fiche-09-evaluation-corrige",
+     "l5-s5-fiche-09-evaluation-dys",
      "l5-s5-fiche-09-evaluation"
     ],
     "sem": "24/05/2027",
@@ -3652,6 +3694,39 @@
    "pages": 2
   },
   {
+   "id": "l5-s5-fiche-09-evaluation-adaptee",
+   "titre": "Fiche · Fiche 9 — Évaluation (version adaptée)",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe",
+   "pages": 2
+  },
+  {
+   "id": "l5-s5-fiche-09-evaluation-corrige",
+   "titre": "Fiche · Fiche 9 — Évaluation (corrigé)",
+   "desc": "Corrigé (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe",
+   "pages": 1
+  },
+  {
+   "id": "l5-s5-fiche-09-evaluation-dys",
+   "titre": "Fiche · Fiche 9 — Évaluation (version Dys)",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 5 · Les Métamorphoses de la classe",
+   "pages": 4
+  },
+  {
    "id": "l5-s5-fiche-09-evaluation",
    "titre": "Fiche · Fiche 9 — Évaluation",
    "desc": "Fiche à imprimer.",
@@ -3809,6 +3884,9 @@
     "n": 7,
     "liens": [
      "l5-s6-diapo-07",
+     "l5-s6-fiche-07-la-grille-du-spectacle-adaptee",
+     "l5-s6-fiche-07-la-grille-du-spectacle-corrige",
+     "l5-s6-fiche-07-la-grille-du-spectacle-dys",
      "l5-s6-fiche-07-la-grille-du-spectacle"
     ],
     "sem": "21/06/2027",
@@ -3828,6 +3906,9 @@
     "n": 8,
     "liens": [
      "l5-s6-diapo-08",
+     "l5-s6-fiche-07-la-grille-du-spectacle-adaptee",
+     "l5-s6-fiche-07-la-grille-du-spectacle-corrige",
+     "l5-s6-fiche-07-la-grille-du-spectacle-dys",
      "l5-s6-fiche-07-la-grille-du-spectacle"
     ],
     "sem": "21/06/2027",
@@ -3980,6 +4061,39 @@
   {
    "id": "l5-s6-fiche-06-notre-scene",
    "titre": "Fiche · Fiche 6 — Notre scène",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Plaute sur scène",
+   "pages": 2
+  },
+  {
+   "id": "l5-s6-fiche-07-la-grille-du-spectacle-adaptee",
+   "titre": "Fiche · Fiche 7 — La grille du spectacle (version adaptée)",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Plaute sur scène",
+   "pages": 1
+  },
+  {
+   "id": "l5-s6-fiche-07-la-grille-du-spectacle-corrige",
+   "titre": "Fiche · Fiche 7 — Attendus du spectacle (corrigé)",
+   "desc": "Corrigé (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Plaute sur scène",
+   "pages": 1
+  },
+  {
+   "id": "l5-s6-fiche-07-la-grille-du-spectacle-dys",
+   "titre": "Fiche · Fiche 7 — La grille du spectacle (version Dys)",
    "desc": "Fiche à imprimer.",
    "niv": [
     "5"
@@ -4584,8 +4698,8 @@
      "l6-s1-s23-evaluation",
      "l6-s1-s23-evaluation-dys",
      "l6-s1-s23-corrige",
-     "l6-s1-s23-evaluation-adaptee-corrige",
-     "l6-s1-s23-evaluation-adaptee"
+     "l6-s1-s23-evaluation-adaptee",
+     "l6-s1-s23-evaluation-adaptee-corrige"
     ],
     "sem": "12/10/2026",
     "du": "55 min"
@@ -4606,8 +4720,8 @@
      "l6-s1-diapo-24",
      "l6-s1-s24-bilan",
      "l6-s1-s01-monstre",
-     "l6-s1-s24-evaluation-contes-monstres-adaptee-corrige",
      "l6-s1-s24-evaluation-contes-monstres-adaptee",
+     "l6-s1-s24-evaluation-contes-monstres-adaptee-corrige",
      "ev-contes-sujet",
      "ev-contes-dys",
      "ev-contes-corrige"
@@ -4647,7 +4761,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
-   "pages": 12
+   "pages": 11
   },
   {
    "id": "l6-s1-diapo-05",
@@ -4680,7 +4794,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
-   "pages": 21
+   "pages": 20
   },
   {
    "id": "l6-s1-diapo-10",
@@ -4691,7 +4805,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
-   "pages": 18
+   "pages": 17
   },
   {
    "id": "l6-s1-diapo-11",
@@ -4757,7 +4871,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
-   "pages": 9
+   "pages": 8
   },
   {
    "id": "l6-s1-diapo-19",
@@ -4768,7 +4882,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
-   "pages": 11
+   "pages": 12
   },
   {
    "id": "l6-s1-diapo-20",
@@ -4779,7 +4893,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
-   "pages": 8
+   "pages": 7
   },
   {
    "id": "l6-s1-diapo-21",
@@ -4790,7 +4904,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
-   "pages": 6
+   "pages": 5
   },
   {
    "id": "l6-s1-diapo-22",
@@ -4812,7 +4926,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
-   "pages": 8
+   "pages": 7
   },
   {
    "id": "l6-s1-d12-trois-resumes",
@@ -5816,7 +5930,9 @@
     "liens": [
      "l6-s2-ds-carnet",
      "l6-s2-ds-carnet-dys",
-     "l6-s2-ds-carnet-corrige"
+     "l6-s2-ds-carnet-corrige",
+     "l6-s2-ds-carnet-adaptee",
+     "l6-s2-ds-carnet-adaptee-corrige"
     ],
     "sem": "07/12/2026",
     "du": "55 min"
@@ -5872,7 +5988,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 2 · Voyage au pays des géants",
-   "pages": 12
+   "pages": 11
   },
   {
    "id": "l6-s2-diapo-08",
@@ -5883,7 +5999,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 2 · Voyage au pays des géants",
-   "pages": 8
+   "pages": 9
   },
   {
    "id": "l6-s2-diapo-09",
@@ -5905,7 +6021,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 2 · Voyage au pays des géants",
-   "pages": 8
+   "pages": 7
   },
   {
    "id": "l6-s2-diapo-13",
@@ -5916,7 +6032,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 2 · Voyage au pays des géants",
-   "pages": 9
+   "pages": 8
   },
   {
    "id": "l6-s2-diapo-14",
@@ -5938,7 +6054,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 2 · Voyage au pays des géants",
-   "pages": 8
+   "pages": 7
   },
   {
    "id": "l6-s2-diapo-20",
@@ -5960,7 +6076,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 2 · Voyage au pays des géants",
-   "pages": 9
+   "pages": 8
   },
   {
    "id": "l6-s2-coloriage-magique",
@@ -6801,7 +6917,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
-   "pages": 14
+   "pages": 15
   },
   {
    "id": "l6-s3-diapo-03",
@@ -6812,7 +6928,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
-   "pages": 15
+   "pages": 16
   },
   {
    "id": "l6-s3-diapo-04",
@@ -6878,7 +6994,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 3 · Ulysse et les monstres : le podcast de l’Odyssée",
-   "pages": 14
+   "pages": 13
   },
   {
    "id": "l6-s3-diapo-10",
@@ -7808,8 +7924,8 @@
      "l6-s4-s23-evaluation",
      "l6-s4-s23-evaluation-dys",
      "l6-s4-s23-corrige",
-     "l6-s4-s23-evaluation-adaptee-corrige",
-     "l6-s4-s23-evaluation-adaptee"
+     "l6-s4-s23-evaluation-adaptee",
+     "l6-s4-s23-evaluation-adaptee-corrige"
     ],
     "sem": "29/03/2027",
     "du": "55 min"
@@ -7862,7 +7978,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 4 · Au commencement… : les récits des origines",
-   "pages": 12
+   "pages": 11
   },
   {
    "id": "l6-s4-diapo-06",
@@ -7884,7 +8000,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 4 · Au commencement… : les récits des origines",
-   "pages": 13
+   "pages": 11
   },
   {
    "id": "l6-s4-diapo-08",
@@ -7895,7 +8011,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 4 · Au commencement… : les récits des origines",
-   "pages": 15
+   "pages": 14
   },
   {
    "id": "l6-s4-diapo-09",
@@ -7928,7 +8044,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 4 · Au commencement… : les récits des origines",
-   "pages": 14
+   "pages": 13
   },
   {
    "id": "l6-s4-diapo-12",
@@ -7950,7 +8066,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 4 · Au commencement… : les récits des origines",
-   "pages": 15
+   "pages": 13
   },
   {
    "id": "l6-s4-diapo-14",
@@ -7972,7 +8088,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 4 · Au commencement… : les récits des origines",
-   "pages": 13
+   "pages": 12
   },
   {
    "id": "l6-s4-diapo-19",
@@ -7983,7 +8099,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 4 · Au commencement… : les récits des origines",
-   "pages": 8
+   "pages": 7
   },
   {
    "id": "l6-s4-diapo-22",
@@ -8790,8 +8906,8 @@
      "l6-s5-s21-evaluation",
      "l6-s5-s21-evaluation-dys",
      "l6-s5-s21-corrige",
-     "l6-s5-s21-evaluation-adaptee-corrige",
-     "l6-s5-s21-evaluation-adaptee"
+     "l6-s5-s21-evaluation-adaptee",
+     "l6-s5-s21-evaluation-adaptee-corrige"
     ],
     "sem": "24/05/2027",
     "du": "55 min"
@@ -8825,7 +8941,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
-   "pages": 14
+   "pages": 12
   },
   {
    "id": "l6-s5-diapo-02",
@@ -8858,7 +8974,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 5 · Le festival des ruses : Le Médecin volant de Molière",
-   "pages": 14
+   "pages": 15
   },
   {
    "id": "l6-s5-diapo-07",
@@ -9450,8 +9566,8 @@
      "l6-s6-s08-evaluation",
      "l6-s6-s08-evaluation-dys",
      "l6-s6-s08-corrige",
-     "l6-s6-s08-evaluation-adaptee-corrige",
-     "l6-s6-s08-evaluation-adaptee"
+     "l6-s6-s08-evaluation-adaptee",
+     "l6-s6-s08-evaluation-adaptee-corrige"
     ],
     "sem": "07/06/2027",
     "du": "55 min"
@@ -9495,7 +9611,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 6 · Le bestiaire enchanté (version courte)",
-   "pages": 14
+   "pages": 13
   },
   {
    "id": "l6-s6-diapo-03",
@@ -9517,7 +9633,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 6 · Le bestiaire enchanté (version courte)",
-   "pages": 14
+   "pages": 15
   },
   {
    "id": "l6-s6-diapo-05",
