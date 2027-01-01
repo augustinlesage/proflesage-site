@@ -5,8 +5,8 @@
 window.PROGRAMME = (() => {
 "use strict";
 const API = "/labo/api", LABO = "/labo/", ROUTES = {"mots": "/mots/", "lire/poesie": "/lire/poesie/", "histoire-du-francais": "/histoire-du-francais/", "flashcards": "/flashcards/"};
-const PAGE = "p-ma-classe-programme-de-l-annee", CLE = "classe.programme", NB = "\u202f", INS = "\u00a0";
-const JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi"], MOIS = ["janv.", "févr.", "mars", "avril", "mai", "juin", "juil.", "aout", "sept.", "oct.", "nov.", "déc."];
+const PAGE = "p-ma-classe-programme-de-l-annee", CLE = "classe.programme.an", NB = "\u202f", INS = "\u00a0";
+const JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi"], MOIS = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Aout", "Septembre", "Octobre", "Novembre", "Décembre"];
 const TYPES = {inst: "Installation", nat: "Évaluation nationale", labo: "Laboratoire", dg: "Demi-groupe", vdc: "Vie de classe", eval: "Évaluation", marge: "Heure libre", evt: "À noter"};
 const FILTRES = [["", "Tout"], ["ch", "Chantiers"], ["ev", "Évaluations"], ["dg", "Demi-groupes"], ["vdc", "Vie de classe"], ["me", "Fiches méthode"]];
 const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
@@ -19,77 +19,90 @@ const adresse = l => l.k === "labo" ? LABO + l.v : l.k === "route" ? ROUTES[l.v]
 const dehors = l => l.k === "labo" || l.k === "route" || l.k === "ext";
 const lien = (l, c) => '<a' + (c ? ' class="' + c + '"' : "") + ' href="' + esc(adresse(l)) + '"' + (dehors(l) ? ' target="_blank" rel="noopener"' : "") + '>' + mef(l.t) + '</a>';
 
-/* une heure de la journée */
+/* le détail d'une heure, montré seulement en infobulle (Augustin, 01/01/2027 : « une vue beaucoup plus synthétique avec un calendrier de l'année ») */
 const GROUPES = [["chantier", "Chantier"], ["seance", "Séance"], ["eval", "Documents"], ["fiche", "Fiche méthode"], ["labo", "Laboratoire"], ["autre", "À ouvrir"]];
-function heure(e, D, nom){
-  const sq = e.s && D.sequences[e.s], g = {};
+const principal = e => e.se ? {k: "s", t: e.se[0].t, v: e.se[0].v} : (e.l || [])[0];
+function detail(e, D, nom, j){
+  const g = {}, sq = e.s && D.sequences[e.s], d = date(j), p = principal(e);
   (e.l || []).forEach(l => { const k = ["chantier", "seance", "eval", "fiche", "labo"].includes(l.k) ? l.k : "autre"; (g[k] = g[k] || []).push(l); });
-  const quand = e.dg ? e.dg.map(x => x[0] + INS + "(" + x[1].replace(" ", INS) + ")").join(", ") : e.h;
-  const et = [e.ch ? "Chantier" : "", e.ev && e.ty !== "nat" && e.ty !== "eval" ? "Évaluation" : "", e.dg && e.ty !== "dg" ? "Demi-groupes" : "", TYPES[e.ty] || ""].filter(Boolean);
-  const premier = !e.se && (e.l || [])[0];
-  return '<li class="pga-e" data-c="' + e.c + '" data-t="' + [e.ty, e.ch ? "ch" : "", e.ev ? "ev" : "", e.dg ? "dg" : "", g.fiche ? "me" : ""].join(" ") + '"' + (sq ? ' style="--s:' + sq.c + '"' : "") + '>'
-    + '<p class="pga-q"><b>' + mef(nom(e.c)) + '</b> ' + (quand ? esc(quand) : "heure à préciser") + '</p>'
-    + (et.length || e.prop ? '<p class="pga-et">' + et.map(x => '<span>' + x + '</span>').join("") + (e.prop ? '<span class="pga-pr">Heure proposée</span>' : "") + '</p>' : "")
-    + (sq ? '<p class="pga-sq">' + "Séquence" + INS + e.s.slice(-1) + " · séance" + (/et/.test(e.num) ? "s" : "") + INS + e.num + '</p>' : e.ty === "vdc" ? '<p class="pga-sq">' + "Vie de classe · séance" + INS + e.num + '</p>' : "")
-    + '<p class="pga-t">' + (e.se ? e.se.map(s => lien({k: "s", t: s.t, v: s.v})).join('<br>') : premier ? lien(Object.assign({}, premier, {t: e.t})) : mef(e.t)) + '</p>'
-    + (e.lieu ? '<p class="pga-n">' + esc(e.lieu) + '</p>' : "") + (e.n ? '<p class="pga-n">' + mef(e.n.replace(/^Heure proposée, à poser dans Pronote\.\s*/, "")) + '</p>' : "")
-    + GROUPES.filter(x => g[x[0]]).map(x => '<p class="pga-l"><b>' + (x[0] === "fiche" && g.fiche.length > 1 ? "Fiches méthode" : x[1]) + '</b>' + g[x[0]].map(l => lien(l)).join("") + '</p>').join("") + '</li>';
+  const quand = e.dg ? e.dg.map(x => x[0] + INS + "(" + x[1].replace(" ", INS) + ")").join(", ") : e.h || "heure à préciser";
+  const quoi = sq ? "Séquence" + INS + e.s.slice(-1) + " · séance" + (/et/.test(e.num) ? "s" : "") + INS + e.num + (e.ev ? " · évaluation" : "") : e.ty === "vdc" ? "Vie de classe · séance" + INS + e.num : TYPES[e.ty];
+  return '<p class="pga-q"><b>' + mef(nom(e.c)) + '</b> · ' + JOURS[d.getDay() - 1].toLowerCase() + " " + fr(d) + " · " + esc(quand) + '</p><p class="pga-sq">' + quoi + '</p>'
+    + '<p class="pga-t">' + (e.se ? e.se.map(s => lien({k: "s", t: s.t, v: s.v})).join("<br>") : p ? lien(Object.assign({}, p, {t: e.t})) : mef(e.t)) + '</p>'
+    + (e.n || e.lieu ? '<p class="pga-n">' + [e.lieu ? esc(e.lieu) + "." : "", e.n ? mef(e.n) : ""].filter(Boolean).join(" ") + '</p>' : "")
+    + GROUPES.filter(x => g[x[0]]).map(x => '<p class="pga-l"><b>' + (x[0] === "fiche" && g.fiche.length > 1 ? "Fiches méthode" : x[1]) + '</b>' + g[x[0]].map(l => lien(l)).join("") + '</p>').join("");
 }
+/* étiquette d'une heure : numéro de la séance, ou un mot court */
+const court = e => e.ch ? "C" + (/--c(\d)-/.exec(e.l.find(l => l.k === "chantier").v) || [])[1] : e.s ? e.num.replace(" et ", "+") : {inst: "Inst.", nat: "Nat.", labo: "Labo", dg: "½ gr.", vdc: "VC", eval: "Éval.", marge: "•", evt: "!"}[e.ty];
+const genre = e => e.ev ? "ev" : e.ch ? "ch" : e.s ? "se" : e.ty === "labo" || e.ty === "dg" ? "dg" : e.ty;
 
 /* ---------- vue ---------- */
 function dessiner(z, D){
-  let E = {c: "", f: ""}; try{ E = Object.assign(E, JSON.parse(sessionStorage.getItem(CLE))); }catch(e){}
+  let E = {c: D.classes[0].id, f: ""};   /* une classe à la fois : la vue reste courte */ try{ E = Object.assign(E, JSON.parse(sessionStorage.getItem(CLE))); }catch(e){}
   const garder = () => { try{ sessionStorage.setItem(CLE, JSON.stringify(E)); }catch(e){} };
-  const nom = c => (D.classes.find(x => x.id === c) || {}).nom || "", auj = iso(new Date()), SEM = D.semaines;
-  const cette = SEM.find(s => iso(plus(date(s.l), 6)) >= auj) || SEM[SEM.length - 1], enCours = cette.l <= auj;
-  /* frise : une colonne par semaine de cours, une ligne par classe, une barre par séquence */
-  const col = l => SEM.findIndex(s => s.l === l) + 2, lundi = j => { const d = date(j); return iso(plus(d, -((d.getDay() + 6) % 7))); };
-  let tetes = "", m0 = -1, deb = 0; const mois = [];
-  SEM.forEach((s, i) => { const d = plus(date(s.l), 3).getMonth(); if(d !== m0 && i < SEM.length - 1){ mois.push({m: d, i, l: s.l, n: 1}); m0 = d; } else mois[mois.length - 1].n++; });
-  tetes = mois.map(x => '<button type="button" class="pga-m" data-va="' + x.l + '" style="grid-row:1;grid-column:' + (x.i + 2) + ' / span ' + x.n + '">' + MOIS[x.m] + '</button>').join("");
-  const lignes = D.classes.map((c, k) => { const b = {}; Object.keys(D.jours).forEach(j => D.jours[j].forEach(e => { if(e.c === c.id && e.s){ const w = col(lundi(j)); b[e.s] = b[e.s] || [w, w, lundi(j)]; b[e.s][0] = Math.min(b[e.s][0], w); b[e.s][1] = Math.max(b[e.s][1], w); } }));
-    return '<span class="pga-fc" data-fc="' + c.id + '" style="grid-row:' + (k + 2) + '"><span>' + mef(c.nom) + '</span></span>' + Object.keys(b).map(s => '<button type="button" class="pga-b" data-fc="' + c.id + '" data-va="' + b[s][2] + '" title="' + esc(D.sequences[s].t) + '" style="--s:' + D.sequences[s].c + ';grid-row:' + (k + 2) + ';grid-column:' + b[s][0] + ' / ' + (b[s][1] + 1) + '"><b>' + s.slice(-1) + '.</b> ' + mef(D.sequences[s].t) + '</button>').join(""); }).join("");
-  const frise = '<div class="pga-fz" tabindex="0" role="group" aria-label="L’année en une ligne"><div class="pga-f" style="--n:' + SEM.length + '"><span class="pga-ici" style="grid-row:1 / span ' + (D.classes.length + 1) + ';grid-column:' + col(cette.l) + '" title="' + (enCours ? "Cette semaine" : "Prochaine semaine de cours") + '"></span>' + tetes + lignes + '</div></div>';
-  /* semaines */
-  let h = "";
-  SEM.forEach((s, i) => {
-    const l = date(s.l), av = i && D.vacances.find(v => v.du > SEM[i - 1].l && v.au < iso(plus(l, 1)));
-    if(av) h += '<p class="pga-v"><b>' + esc(av.t) + '</b> du ' + fr(date(av.du)) + " au " + fr(date(av.au)) + '</p>';
-    let js = "";
-    for(let k = 0; k < 5; k++){
-      const j = iso(plus(l, k)), L = D.jours[j] || [], F = D.feries[j]; if(k === 4 && !L.length && !F) continue;
-      if(!L.length && !F && s.l === SEM[0].l && k === 0) continue;
-      js += '<section class="pga-d' + (j === auj ? " auj" : "") + '"' + (F ? ' data-ferie' : "") + '><h4>' + JOURS[k] + " " + p2(plus(l, k).getDate()) + "/" + p2(plus(l, k).getMonth() + 1) + (j === auj ? '<span>Aujourd’hui</span>' : "") + '</h4>'
-        + (F ? '<p class="pga-n">' + "Férié" + NB + ": " + esc(F) + '</p>' : "") + (L.length ? '<ol>' + L.map(e => heure(e, D, nom)).join("") + '</ol>' : F ? "" : '<p class="pga-n">Pas de cours.</p>') + '</section>';
+  const nom = c => (D.classes.find(x => x.id === c) || {}).nom || "", auj = iso(new Date()), SEM = new Map(D.semaines.map(s => [s.l, s.s]));
+  const enVac = j => D.vacances.find(v => v.du <= j && j <= v.au), T = [];   /* T : toutes les heures, l'étiquette porte leur rang */
+  const puce = (e, j) => { const p = principal(e), i = T.push([e, j]) - 1, sq = e.s && D.sequences[e.s];
+    const at = ' class="pga-p g-' + genre(e) + '" data-i="' + i + '" data-t="' + [e.ty, e.ch ? "ch" : "", e.ev ? "ev" : "", e.dg ? "dg" : "", (e.l || []).some(l => l.k === "fiche") ? "me" : ""].join(" ") + '"' + (sq ? ' style="--s:' + sq.c + '"' : "") + ' aria-label="' + esc(nom(e.c) + ", " + fr(date(j)) + NB + ": " + (e.se ? e.se.map(x => x.t).join(" ; ") : e.t)) + '"';
+    return p ? '<a' + at + ' href="' + esc(adresse(p)) + '"' + (dehors(p) ? ' target="_blank" rel="noopener"' : "") + '>' + court(e) + '</a>' : '<button type="button"' + at + '>' + court(e) + '</button>'; };
+  /* un mois : une ligne par semaine, du lundi au jeudi (aucun cours le vendredi) */
+  const mois = (a, m) => {
+    let d = new Date(a, m, 1), h = ""; d = plus(d, -((d.getDay() + 6) % 7)); let vac = "";
+    for(; d < new Date(a, m + 1, 1); d = plus(d, 7)){
+      const J = [0, 1, 2, 3].map(k => plus(d, k)), dans = x => x.getMonth() === m || m === 5 && x.getMonth() === 6;
+      if(!J.some(dans)) continue;
+      const v = enVac(iso(J[0])), w = v && J.every(x => !dans(x) || enVac(iso(x)));
+      if(w){ if(vac !== v.t) h += '<p class="pga-v">' + esc(v.t) + '</p>'; vac = v.t; continue; }
+      h += '<span class="pga-ab" title="Semaine ' + (SEM.get(iso(d)) || "") + '">' + (SEM.get(iso(d)) || "") + '</span>' + J.map(x => { const j = iso(x), L = D.jours[j] || [], F = D.feries[j];
+        if(!dans(x)) return '<div class="pga-d hors"></div>';
+        return '<div class="pga-d' + (j === auj ? " auj" : "") + (F ? " ferie" : "") + '"' + (F ? ' title="' + "Férié" + NB + ": " + esc(F) + '"' : "") + '><span class="pga-no">' + (x.getDate() === 1 && x.getMonth() !== m ? "1<sup>er</sup>" + INS + "juil." : x.getDate()) + '</span>'
+          + D.classes.map(c => { const H = L.filter(e => e.c === c.id); return H.length ? '<div class="pga-c" data-c="' + c.id + '"><span class="pga-cn">' + mef(c.nom.replace("Latin 5ᵉ", "Lat.").replace(" ", INS)) + '</span><span class="pga-ps">' + H.map(e => puce(e, j)).join("") + '</span></div>' : ""; }).join("") + '</div>'; }).join("");
     }
-    h += '<section class="pga-s' + (s.l === cette.l && enCours ? " cette" : "") + '" id="pga-' + s.l + '" tabindex="-1"><h3>Semaine du ' + fr(l) + ' <small>semaine ' + s.s + (s.s === "A" ? ", demi-groupes" : "") + (s.l === cette.l && enCours ? " · cette semaine" : "") + '</small></h3><div class="pga-j">' + js + '</div></section>';
-  });
+    return '<section class="pga-m"><h3>' + MOIS[m] + " " + a + '</h3><div class="pga-g"><span></span>' + ["Lun.", "Mar.", "Mer.", "Jeu."].map(x => '<span class="pga-jt">' + x + '</span>').join("") + h + '</div></section>';
+  };
   const seg = (k, t, L) => '<div class="pga-seg" role="group" aria-label="' + t + '">' + L.map(x => '<button type="button" data-' + k + '="' + x[0] + '">' + mef(x[1]) + '</button>').join("") + '</div>';
-  z.innerHTML = '<div class="pga">' + frise + '<div class="pga-o">' + seg("k", "Classe", [["", "Toutes"]].concat(D.classes.map(c => [c.id, c.nom]))) + seg("f", "Contenu", FILTRES)
-    + '<button type="button" class="pga-va" data-va="' + cette.l + '">' + (enCours ? "Cette semaine" : "Semaine du " + fr(date(cette.l))) + '</button></div><p class="pga-vide" role="status" hidden>Aucune heure ne correspond à ces deux choix.</p>' + h + '</div>';
+  const A = +D.semaines[0].l.slice(0, 4), sequences = (pre, c) => '<p class="pga-sl" data-sl="' + c + '">' + Object.keys(D.sequences).filter(s => s.startsWith(pre)).sort().map(s => '<a href="#' + esc(D.sequences[s].v) + '" style="--s:' + D.sequences[s].c + '"><b>' + s.slice(-1) + '</b>' + mef(D.sequences[s].t) + '</a>').join("") + '</p>';
+  z.innerHTML = '<div class="pga"><div class="pga-o">' + seg("k", "Classe", D.classes.map(c => [c.id, c.nom]).concat([["", "Les trois"]])) + seg("f", "Contenu à mettre en valeur", FILTRES) + '</div>'
+    + '<div class="pga-sls">' + sequences("l6", "68 66") + sequences("l5", "5") + '</div>'
+    + '<div class="pga-an">' + [8, 9, 10, 11, 0, 1, 2, 3, 4, 5].map(m => mois(m > 7 ? A : A + 1, m)).join("") + '<p class="pga-le"><span><i class="pga-p g-se">5</i> séance</span><span><i class="pga-p g-ch">C3</i> chantier</span><span><i class="pga-p g-ev">8</i> évaluation</span><span><i class="pga-p g-dg">Labo</i> demi-groupes</span><span><i class="pga-p g-vdc">VC</i> vie de classe</span><span><i class="pga-p g-inst">Inst.</i> installation</span><span><i class="pga-p g-marge">•</i> heure libre</span><span><i class="pga-p g-evt">!</i> sortie, conseil</span><span>A, B : semaines</span></p></div></div>';
   const R = z.firstElementChild;
   function filtrer(){
     if(!D.classes.some(c => c.id === E.c)) E.c = ""; if(!FILTRES.some(f => f[0] === E.f)) E.f = "";
     R.querySelectorAll("[data-k]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === E.c)));
     R.querySelectorAll("button[data-f]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === E.f)));
-    R.querySelectorAll("[data-fc]").forEach(b => b.classList.toggle("pale", !!E.c && b.dataset.fc !== E.c));
-    R.classList.toggle("trie", !!E.f); let n = 0;
-    R.querySelectorAll(".pga-e").forEach(e => { e.hidden = !!E.c && e.dataset.c !== E.c || !!E.f && !e.dataset.t.split(" ").includes(E.f); if(!e.hidden) n++; });
-    R.querySelectorAll(".pga-d").forEach(d => { const v = !!d.querySelector(".pga-e:not([hidden])"); d.classList.toggle("rien", !v); d.hidden = !v && !!E.f; });
-    R.querySelectorAll(".pga-s").forEach(s => { s.hidden = !!E.f && !s.querySelector(".pga-d:not([hidden])"); });
-    R.querySelector(".pga-vide").hidden = n > 0;
+    R.classList.toggle("une", !!E.c);
+    R.querySelectorAll("[data-c]").forEach(d => { d.hidden = !!E.c && d.dataset.c !== E.c; });
+    R.querySelectorAll("[data-sl]").forEach(d => { d.hidden = !!E.c && !d.dataset.sl.split(" ").includes(E.c); });
+    R.querySelectorAll("[data-i]").forEach(p => p.classList.toggle("pale", !!E.f && !p.dataset.t.split(" ").includes(E.f)));
   }
-  function aller(l){ let s = R.querySelector("#pga-" + l); while(s && (s.hidden || !s.matches(".pga-s"))) s = s.nextElementSibling; if(s){ s.scrollIntoView({block: "start"}); s.focus({preventScroll: true}); } }
+  /* ---------- infobulle : au survol, au clavier, ou au premier toucher sur une tablette ---------- */
+  const B = document.createElement("div"); B.className = "pga-i"; B.hidden = true; B.id = "pga-i"; B.setAttribute("role", "group"); B.setAttribute("aria-label", "Détail"); let qui = null, t = 0, doigt = false;
+  const fermer = () => { clearTimeout(t); if(qui) qui.removeAttribute("aria-describedby"); B.hidden = true; qui = null; };
+  function ouvrir(p){
+    clearTimeout(t); if(qui === p) return; fermer(); qui = p; const [e, j] = T[+p.dataset.i], sq = e.s && D.sequences[e.s];
+    B.innerHTML = detail(e, D, nom, j); B.style.setProperty("--s", sq ? sq.c : "var(--muted)"); p.after(B); B.hidden = false; p.setAttribute("aria-describedby", "pga-i");
+    B.style.left = B.style.top = "0"; const o = B.getBoundingClientRect(), r = p.getBoundingClientRect(), lar = document.documentElement.clientWidth, main = R.getBoundingClientRect();
+    const x = Math.max(Math.max(8, main.left), Math.min(r.left + r.width / 2 - o.width / 2, Math.min(lar - 8, main.right) - o.width)), y = r.bottom + o.height + 6 > innerHeight && r.top - o.height - 6 > 0 ? r.top - o.height - 4 : r.bottom + 4;
+    B.style.left = x - o.left + "px"; B.style.top = y - o.top + "px";
+  }
+  const plusTard = () => { clearTimeout(t); t = setTimeout(fermer, 220); };
+  R.addEventListener("pointerover", ev => { if(ev.pointerType === "touch") return; const p = ev.target.closest("[data-i]"); if(p){ clearTimeout(t); if(qui) ouvrir(p); else t = setTimeout(() => ouvrir(p), 90); } else if(ev.target.closest(".pga-i")) clearTimeout(t); });
+  R.addEventListener("pointerout", ev => { if(ev.pointerType !== "touch" && ev.target.closest("[data-i],.pga-i")) plusTard(); });
+  R.addEventListener("pointerdown", ev => { doigt = ev.pointerType === "touch"; });
+  R.addEventListener("focusin", ev => { const p = ev.target.closest("[data-i]"); if(p && p.matches(":focus-visible") && !doigt) ouvrir(p); });
+  R.addEventListener("focusout", ev => { if(!doigt && qui && !(ev.relatedTarget && (B.contains(ev.relatedTarget) || ev.relatedTarget === qui))) plusTard(); });
+  R.addEventListener("keydown", ev => { doigt = false; if(ev.key === "Escape" && qui){ const p = qui; p.focus(); fermer(); } });
   R.addEventListener("click", ev => {
-    const a = ev.target.closest("a"), b = ev.target.closest("button");
+    const p = ev.target.closest("[data-i]"), a = ev.target.closest("a"), b = ev.target.closest("button");
+    if(p && (doigt || !a)){ ev.preventDefault(); if(qui === p && doigt) fermer(); else ouvrir(p); return; }
     /* le bouton Précédent du navigateur ramène au même endroit */
     if(a){ if(a.getAttribute("href")[0] === "#"){ E.y = Math.round(window.scrollY); garder(); } return; }
+    if(!ev.target.closest(".pga-i")) fermer();
     if(!b) return;
-    if(b.dataset.va) aller(b.dataset.va);
-    else { if(b.dataset.k !== undefined) E.c = b.dataset.k; else if(b.dataset.f !== undefined) E.f = b.dataset.f; else return; delete E.y; garder(); filtrer(); }
+    if(b.dataset.k !== undefined) E.c = b.dataset.k; else if(b.dataset.f !== undefined) E.f = b.dataset.f; else return;
+    garder(); filtrer();
   });
   filtrer();
-  const fz = R.querySelector(".pga-fz"), ici = R.querySelector(".pga-ici"); if(fz.scrollWidth > fz.clientWidth) fz.scrollLeft = ici.offsetLeft - fz.clientWidth / 2;
   /* après afficher(), qui remonte en haut de la page */
   if(E.y){ const y = E.y; delete E.y; garder(); setTimeout(() => window.scrollTo(0, y), 30); }
 }
