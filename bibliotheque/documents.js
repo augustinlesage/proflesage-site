@@ -278,7 +278,7 @@ function monter(z){
   async function vueSeances(vue){
     z.querySelectorAll(".dpg-t [data-s]").forEach(b => { b.parentElement.hidden = true; });
     if(!window.SEANCES){
-      vue.innerHTML = '<p class="dpg-x">Chargement…</p>'; const B = MOI.replace(/documents\.js.*$/, ""), V = "?v=3";
+      vue.innerHTML = '<p class="dpg-x">Chargement…</p>'; const B = MOI.replace(/documents\.js.*$/, ""), V = "?v=4";
       if(!document.querySelector("link[data-sea]")){ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = B + "seances.css" + V; l.dataset.sea = ""; document.head.append(l); }
       try{ await new Promise((oui, non) => { const s = document.createElement("script"); s.src = B + "seances.js" + V; s.onload = oui; s.onerror = non; document.head.append(s); }); }
       catch(e){ vue.innerHTML = '<p role="alert">La vue par séance ne se charge pas. Recharge la page.</p>'; return; }
@@ -350,6 +350,7 @@ function monter(z){
   }
   const intro = () => D.intro ? '<div class="dpg-intro">' + D.intro.split(/\n{2,}/).map(p => '<p>' + esc(p).replace(/\n/g, "<br>") + '</p>').join("") + '</div>' : "";
   function structure(){
+    if(estProf && "reserve" in z.dataset && !D.docs.length && !D.intro){ z.innerHTML = ""; return; }   /* page réservée qui a son propre contenu et aucun document */
     if(!estProf && !D.docs.length){
       if(D.intro) z.innerHTML = intro();
       else if(z.dataset.vide === undefined) z.innerHTML = "suite" in z.dataset ? "" : '<p class="dpg-vide">Aucun document sur cette page pour l’instant.</p>';
