@@ -6486,6 +6486,18 @@
    "pages": 6
   },
   {
+   "id": "l6-s2-album-derniers-geants",
+   "titre": "Les Derniers Géants : l’album à lire",
+   "desc": "Ton exemplaire, pour toi seul.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 2 · Voyage au pays des géants",
+   "prof": true,
+   "pages": 37
+  },
+  {
    "id": "l6-s2-coloriage-magique",
    "titre": "Fiche · Coloriage magique : le dos d’Antala",
    "desc": "Fiche à imprimer.",
