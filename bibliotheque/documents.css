@@ -109,6 +109,7 @@ html.dys .dpg-seg button[aria-pressed="true"]{border:2px solid var(--ink)}
 .dpg-or button:disabled{opacity:.35;cursor:default}
 .dpg-or .dpg-p{width:16px;height:16px}
 .contenu>[data-suite]:not(:empty){margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.contenu>[data-suite][data-reserve]:not(:empty){margin:0 0 32px;padding:0;border:0}
 /* espace « Gérer les pages » */
 .dpg-ge{display:grid;gap:20px;container-type:inline-size}
 .dpg-ge p,.dpg-ge ul,.dpg-ge h3{margin:0}

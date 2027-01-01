@@ -1630,7 +1630,7 @@ function vuePage(v){
   const tpl = document.querySelector('template[data-page="'+qui.vue+'"]');
   let corps = tpl ? tpl.innerHTML : "";
   /* documents ajoutés par l’enseignant sous le contenu de la page (23/12/2026) */
-  if(tpl && !tpl.hasAttribute("data-diaporama") && !tpl.content.querySelector("[data-documents]") && !long && !document.querySelector('template[data-page="'+it.vue+'"][data-diaporama]')) corps += '<div class="dpg" data-documents="'+qui.vue+'" data-suite></div>';
+  if(tpl && !tpl.hasAttribute("data-diaporama") && !tpl.content.querySelector("[data-documents]") && !long && !document.querySelector('template[data-page="'+it.vue+'"][data-diaporama]')) { const res = qui.prof||qui.profContenu, dz = '<div class="dpg" data-documents="'+qui.vue+'" data-suite'+(res?' data-reserve':'')+'></div>'; corps = res ? dz+corps : corps+dz; }   /* page réservée : ses documents d’abord (les séances de vie de classe passaient sous le programme) */
   if(tpl && !PROF && tpl.content.querySelector("[data-prof]")){ const d = document.createElement("div"); d.innerHTML = corps; d.querySelectorAll("[data-prof]").forEach(n=>n.remove()); corps = d.innerHTML; }
   if(long && !actif) corps += '<nav class="som-num" aria-label="Sommaire"><p>Sommaire</p><ol>'+ongl.map(e=>'<li><a href="#'+e.vue+'">'+esc(e.t)+'</a></li>').join("")+'</ol></nav>';
   const tpl0 = document.querySelector('template[data-page="'+it.vue+'"]');
@@ -1836,13 +1836,14 @@ function preparerContenu(z){
     if(!b) return;
     /* page en construction, ou page qui a déjà son contenu : seulement si l’enseignant y a mis quelque chose */
     if(!b.hasAttribute("data-vide") && !b.hasAttribute("data-suite")) return D.monter(b);
-    if(PROF && b.hasAttribute("data-vide")) return D.monter(b);
+    /* data-reserve : la liste publique (D.pages) ne nomme jamais les pages réservées à l’enseignant, il faut donc les monter sans elle */
+    if(PROF && (b.hasAttribute("data-vide") || b.hasAttribute("data-reserve"))) return D.monter(b);
     if((await D.pages())[b.dataset.documents]) D.monter(b); };
   if(doc || ges){
     const R = SUR_SITE ? "" : SITE;
-    if(!document.getElementById("doc-css")){ const l = document.createElement("link"); l.id = "doc-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/documents.css?v=12"; document.head.appendChild(l); }
+    if(!document.getElementById("doc-css")){ const l = document.createElement("link"); l.id = "doc-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/documents.css?v=13"; document.head.appendChild(l); }
     if(window.DOCUMENTS) monterDoc();
-    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/documents.js?v=12"; sc.onload = monterDoc; document.head.appendChild(sc); }
+    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/documents.js?v=13"; sc.onload = monterDoc; document.head.appendChild(sc); }
   }
   remplirVitrines(z);
   SemAB.remplir(z);

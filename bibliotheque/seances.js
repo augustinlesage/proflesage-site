@@ -136,7 +136,7 @@ function monter(z, ctx){
       if(d.ext === "pdf"){
         const doc = await pdf(ctx.lien(d), (d.page || ctx.page) + "/" + d.id); if(moi !== sens) return;
         d.nbp = doc.numPages; pg = Math.min(pg, d.nbp); const p = await doc.getPage(pg), u = p.getViewport({scale: 1});
-        const W = Math.max(200, zp.clientWidth - 2), H = plein ? zp.clientHeight : Math.min(innerHeight * .74, W * u.height / u.width), e = large ? W / u.width : Math.min(W / u.width, H / u.height), r = Math.min(3, (devicePixelRatio || 1));
+        const W = Math.max(200, zp.clientWidth - 2 - 2 * parseFloat(getComputedStyle(zp).paddingLeft)), H = plein ? zp.clientHeight : Math.min(innerHeight * .74, W * u.height / u.width), e = large ? W / u.width : Math.min(W / u.width, H / u.height), r = Math.min(3, (devicePixelRatio || 1));
         const t = p.getViewport({scale: e * r}); n = document.createElement("canvas"); n.width = Math.round(t.width); n.height = Math.round(t.height); n.style.width = Math.round(u.width * e) + "px"; n.style.height = Math.round(u.height * e) + "px"; n.setAttribute("role", "img"); n.setAttribute("aria-label", d.titre + ", page " + pg);
         await p.render({canvasContext: n.getContext("2d"), viewport: t}).promise; if(moi !== sens) return;
         if(pg < d.nbp) doc.getPage(pg + 1).catch(() => {}); else { const s = ITEMS[L[L.indexOf(rang) + 1]]; if(s && s.ext === "pdf") pdf(ctx.lien(s), (s.page || ctx.page) + "/" + s.id).catch(() => {}); }
