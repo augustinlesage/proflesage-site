@@ -4187,7 +4187,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 6 · Plaute sur scène",
-   "pages": 4
+   "pages": 17
   },
   {
    "id": "l5-s6-diapo-02",
@@ -4198,7 +4198,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 6 · Plaute sur scène",
-   "pages": 4
+   "pages": 15
   },
   {
    "id": "l5-s6-diapo-03",
@@ -4209,7 +4209,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 6 · Plaute sur scène",
-   "pages": 8
+   "pages": 15
   },
   {
    "id": "l5-s6-diapo-04",
@@ -4220,7 +4220,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 6 · Plaute sur scène",
-   "pages": 5
+   "pages": 14
   },
   {
    "id": "l5-s6-diapo-05",
@@ -4231,7 +4231,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 6 · Plaute sur scène",
-   "pages": 7
+   "pages": 14
   },
   {
    "id": "l5-s6-diapo-06",
@@ -4242,7 +4242,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 6 · Plaute sur scène",
-   "pages": 8
+   "pages": 9
   },
   {
    "id": "l5-s6-diapo-07",
@@ -4253,7 +4253,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 6 · Plaute sur scène",
-   "pages": 2
+   "pages": 8
   },
   {
    "id": "l5-s6-diapo-08",
@@ -4264,7 +4264,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 6 · Plaute sur scène",
-   "pages": 2
+   "pages": 12
   },
   {
    "id": "l5-s6-fiche-01-le-lare-et-la-marmite",
@@ -10041,6 +10041,7 @@
    "sea": {
     "n": 9,
     "liens": [
+     "l6-s6-diapo-09",
      "l6-s6-s01-ecoute"
     ],
     "sem": "14/06/2027",
@@ -10056,7 +10057,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 6 · Le bestiaire enchanté (version courte)",
-   "pages": 15
+   "pages": 14
   },
   {
    "id": "l6-s6-diapo-02",
@@ -10067,7 +10068,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 6 · Le bestiaire enchanté (version courte)",
-   "pages": 13
+   "pages": 16
   },
   {
    "id": "l6-s6-diapo-03",
@@ -10078,7 +10079,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 6 · Le bestiaire enchanté (version courte)",
-   "pages": 13
+   "pages": 23
   },
   {
    "id": "l6-s6-diapo-04",
@@ -10089,7 +10090,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 6 · Le bestiaire enchanté (version courte)",
-   "pages": 15
+   "pages": 21
   },
   {
    "id": "l6-s6-diapo-05",
@@ -10111,12 +10112,23 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 6 · Le bestiaire enchanté (version courte)",
-   "pages": 13
+   "pages": 11
   },
   {
    "id": "l6-s6-diapo-07",
    "titre": "Diaporama · Dire, dessiner, enregistrer",
    "desc": "À projeter pendant la séance 7.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 6 · Le bestiaire enchanté (version courte)",
+   "pages": 5
+  },
+  {
+   "id": "l6-s6-diapo-09",
+   "titre": "Diaporama · Séance 9",
+   "desc": "À projeter pendant la séance 9.",
    "niv": [
     "6"
    ],
