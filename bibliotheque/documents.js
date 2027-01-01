@@ -275,16 +275,20 @@ function monter(z){
   }
   /* progression vue par séance (01/01/2027) : module seances.js, chargé à la demande */
   const aSea = () => !estMeth && D.docs.some(d => d.sea), parSea = () => aSea() && choix.v !== "d";
+  let SEA = null;
   async function vueSeances(vue){
-    z.querySelectorAll(".dpg-t [data-s]").forEach(b => { b.parentElement.hidden = true; });
+    /* le filtre par séquence choisit la séquence montrée ; le filtre par niveau ne sert pas ici */
+    z.querySelectorAll(".dpg-t [data-n]").forEach(b => { b.parentElement.hidden = true; });
+    const annee = z.querySelector('.dpg-t [data-s=""]'); if(annee) annee.textContent = "Progression de l’année";
     if(!window.SEANCES){
-      vue.innerHTML = '<p class="dpg-x">Chargement…</p>'; const B = MOI.replace(/documents\.js.*$/, ""), V = "?v=4";
+      vue.innerHTML = '<p class="dpg-x">Chargement…</p>'; const B = MOI.replace(/documents\.js.*$/, ""), V = "?v=5";
       if(!document.querySelector("link[data-sea]")){ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = B + "seances.css" + V; l.dataset.sea = ""; document.head.append(l); }
       try{ await new Promise((oui, non) => { const s = document.createElement("script"); s.src = B + "seances.js" + V; s.onload = oui; s.onerror = non; document.head.append(s); }); }
       catch(e){ vue.innerHTML = '<p role="alert">La vue par séance ne se charge pas. Recharge la page.</p>'; return; }
       if(!parSea() || !vue.isConnected) return;
     }
-    SEANCES.monter(vue, {page, D, choix, garder, outils: {esc, mdSup, md2html, mdTexte},
+    SEA = SEANCES.monter(vue, {page, D, choix, garder, filtre: !annee ? null : r => annee.parentElement.querySelectorAll("[data-s]").forEach(b => {
+        const o = b.dataset.s === r, g = b.parentElement; b.setAttribute("aria-pressed", String(o)); if(o && g.scrollWidth > g.clientWidth) g.scrollLeft = b.offsetLeft - g.offsetLeft - (g.clientWidth - b.offsetWidth) / 2; }), outils: {esc, mdSup, md2html, mdTexte},
       lien: (d, dl) => API + "/documents-fichier?page=" + encodeURIComponent(d.page || page) + "&id=" + encodeURIComponent(d.id) + "&p=" + encodeURIComponent(D.passe) + (dl ? "&dl=1" : "")});
   }
   function dessiner(){
@@ -295,7 +299,8 @@ function monter(z){
     z.querySelectorAll("[data-n]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.n === choix.n)));
     z.querySelectorAll("[data-s]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === (choix.s || ""))));
     z.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === (choix.v || ""))));
-    z.querySelectorAll(".dpg-t [data-s]").forEach(b => { b.parentElement.hidden = false; });
+    z.querySelectorAll(".dpg-t [data-n]").forEach(b => { b.parentElement.hidden = false; }); SEA = null;
+    const tt = z.querySelector('.dpg-t [data-s=""]'); if(tt) tt.textContent = "Toutes";
     if(!estProf && !estMeth) L.sort((a, b) => (b.etat === "ouvert") - (a.etat === "ouvert"));
     const nb = e => L.filter(d => !d.prof && etat(d) === e).length, p = (n, s) => n + "\u00a0" + s + (n > 1 ? "s" : "");
     z.querySelector(".dpg-k").textContent = !L.length ? "" : estProf ? (visees().length && !D.seul ? [p(nb("ouvert"), "ouvert"), p(nb("gris"), "grisé"), p(nb("cache"), "caché")].join(" · ") : p(L.length, "document"))
@@ -385,6 +390,7 @@ function monter(z){
     const b = e.target.closest("button"); if(!b || b.closest(".dpg-mda,.dpg-som")) { if(b && b.dataset.modifier) fenetre(D.docs.find(d => d.id === b.dataset.modifier)); return; }
     if(b.dataset.lire){ const d = D.docs.find(x => x.id === b.dataset.lire); if(d) lire(d); return; }
     if(b.dataset.n !== undefined){ choix.n = b.dataset.n; garder(); dessiner(); }
+    else if(b.dataset.s !== undefined && SEA) SEA.sequence(b.dataset.s);
     else if(b.dataset.s !== undefined){ choix.s = b.dataset.s; garder(); dessiner(); }
     else if(b.dataset.v !== undefined){ choix.v = b.dataset.v; garder(); dessiner(); }
     else if(b.dataset.domaine){ const s = z.querySelector('section[data-domaine="' + b.dataset.domaine + '"]'); if(s){ s.scrollIntoView({block: "start", behavior: "smooth"}); s.focus({preventScroll: true}); } }

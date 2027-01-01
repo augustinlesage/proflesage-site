@@ -1608,6 +1608,18 @@ let DIAPOS = null; // page en diaporama (Rentrée) : suite des vues et position
 const ONGLETS_SOMMAIRE = 7; // à partir de 7 sous-onglets : sommaire numéroté sur la page d’entrée, barre d’onglets dans les sous-pages
 /* une page nommée par son seul niveau rappelle sa rubrique dans son titre : « 6ᵉ — Littérature » (le menu garde « 6ᵉ ») */
 const titrePage = it => /^[3-6]ᵉ$/.test(it.t) ? it.t+" — "+it.rub.t : it.t;
+/* Page des élèves encore vide, dont les seuls onglets sont réservés à l’enseignant (6ᵉ — Littérature ; Augustin, 01/01/2027) :
+   pas d’onglets, l’enseignant arrive directement sur sa progression. Dès que la page des élèves a un texte ou un document
+   (ajouté par « Gérer les pages »), les onglets reviennent : « Page des élèves » et « Ma progression ». */
+const PAGES_ELEVES = {};
+const sansPageEleves = it => PROF && it.enfants.length>0 && it.enfants.every(e=>e.prof) && !document.querySelector('template[data-page="'+it.vue+'"]');
+async function verifierPageEleves(it){
+  let n = false;
+  try{ const r = await fetch("/labo/api/prof/documents-pages",{method:"POST",headers:{"content-type":"application/json","x-prof":sessionStorage.getItem("labo.prof")||""},body:"{}"}); if(!r.ok) return; n = !!((await r.json()).pages||{})[it.vue]; }catch(e){ return; }
+  if(n===!!PAGES_ELEVES[it.vue]) return;
+  PAGES_ELEVES[it.vue] = n;
+  if(location.hash.slice(1).split("--")[0]===it.vue) afficher();
+}
 function vuePage(v){
   const [base, sous] = v.split("--");
   const it = PAGES[base]; if(!it) return vueAccueil();
@@ -1616,15 +1628,17 @@ function vuePage(v){
   const ongl = it.enfants.filter(visible);
   const cache = sous && it.enfants.find(e=>slug(e.t)===sous && !visible(e));
   if(cache) return '<h2 class="grand">'+esc(cache.t)+'</h2><div class="vide"><b>Page réservée</b>Cette page est réservée à l’enseignant.</div>'+pied();
-  const actif = ongl.find(e=>slug(e.t)===sous) || null;
+  const seule = sansPageEleves(it); if(seule && SUR_SITE) verifierPageEleves(it);
+  const directe = seule && !PAGES_ELEVES[it.vue];
+  const actif = ongl.find(e=>slug(e.t)===sous) || (directe ? ongl[0] : null);
   const qui = actif || it;
   const jaune = document.querySelector('template[data-page="'+it.vue+'"][data-jaune]');
   let h = '<div data-g'+(jaune?' class="en-jaune"':'')+' style="--g:var(--c-'+r.col+')">'+
     '<div class="page-h"><span class="puce">'+ic(ICO_RUB[r.t.toLowerCase()])+'</span><h2>'+esc(titrePage(it))+'</h2></div>';
   const long = ongl.length >= ONGLETS_SOMMAIRE;
-  if(ongl.length && !(long && !actif)){
-    h += '<nav class="onglets'+(long?' long':'')+'" aria-label="Sous-pages"><a href="#'+it.vue+'"'+(actif?'':' aria-current="page"')+'>'+esc((document.querySelector('template[data-page="'+it.vue+'"]')||{dataset:{}}).dataset.onglet||"Présentation")+'</a>'+
-      ongl.map(e=>'<a href="#'+e.vue+'"'+(e===actif?' aria-current="page"':'')+'>'+esc(e.t)+'</a>').join("")+'</nav>';
+  if(ongl.length && !(long && !actif) && !(directe && ongl.length===1)){
+    h += '<nav class="onglets'+(long?' long':'')+'" aria-label="Sous-pages"><a href="#'+it.vue+'"'+(actif?'':' aria-current="page"')+'>'+esc((document.querySelector('template[data-page="'+it.vue+'"]')||{dataset:{}}).dataset.onglet||(seule?"Page des élèves":"Présentation"))+'</a>'+
+      ongl.map(e=>'<a href="#'+e.vue+'"'+(e===actif?' aria-current="page"':'')+'>'+esc(seule && e.t==="Progression" ? "Ma progression" : e.t)+'</a>').join("")+'</nav>';
   }
   if(actif && actif.profContenu && !PROF) return h+'<div class="vide"><b>Contenu réservé</b>Le contenu de cet onglet est réservé à l’enseignant pour l’instant.</div></div>'+pied();
   const tpl = document.querySelector('template[data-page="'+qui.vue+'"]');
@@ -1843,7 +1857,7 @@ function preparerContenu(z){
     const R = SUR_SITE ? "" : SITE;
     if(!document.getElementById("doc-css")){ const l = document.createElement("link"); l.id = "doc-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/documents.css?v=13"; document.head.appendChild(l); }
     if(window.DOCUMENTS) monterDoc();
-    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/documents.js?v=13"; sc.onload = monterDoc; document.head.appendChild(sc); }
+    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/documents.js?v=14"; sc.onload = monterDoc; document.head.appendChild(sc); }
   }
   remplirVitrines(z);
   SemAB.remplir(z);

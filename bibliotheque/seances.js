@@ -27,7 +27,9 @@ function pdf(url, cle){
   return PDFS.get(cle);
 }
 
-/* ctx : {page, D, lien(d, dl), choix, garder, outils:{esc, mdSup, md2html, mdTexte}} */
+/* ctx : {page, D, lien(d, dl), choix, garder, filtre(rub) ou null, outils:{esc, mdSup, md2html, mdTexte}}
+   filtre (Augustin, 01/01/2027) : la page a un filtre par séquence au-dessus de la vue ; la liste ne montre que la séquence choisie.
+   Renvoie {sequence(rub)}, appelé par ce filtre ("" : progression de l'année). */
 function monter(z, ctx){
   const {D, choix, garder} = ctx, {esc, mdSup, md2html, mdTexte} = ctx.outils, sup = t => mdSup(esc(t));
   const parId = new Map(D.docs.map(d => [d.id, d]));
@@ -49,21 +51,28 @@ function monter(z, ctx){
   const auj = new Date(); auj.setHours(0, 0, 0, 0);
   const cette = e => { const d = date(e.sem); return !!d && auj >= d && auj - d < 7 * 864e5; };
   const prochaine = () => E.find(cette) || E.find(e => { const d = date(e.sem); return d && d >= auj; }) || E.find(e => e.n) || E[0];
-  let cour = E.find(e => e.k === choix.e) || prochaine(), onglet = "", rang = 0, pg = 1, sens = 0, large = false, plein = false, jeton = 0, SEC = [], ITEMS = [];
-  if(!cour){ z.innerHTML = '<p class="dpg-vide">Aucune séance sur cette page pour l’instant.</p>'; return; }
+  /* ce qu'une séquence ouvre : sa séance de la semaine ou la prochaine, sinon sa première entrée */
+  const entreeDe = r => { const s = SQ.find(x => x.rub === r && x.entrees.length), p = prochaine(); return !s ? null : p && p.s === s ? p : s.entrees[0]; };
+  let cour = E.find(e => e.k === choix.e) || (ctx.filtre && choix.s && entreeDe(choix.s)) || prochaine();
+  if(ctx.filtre && choix.s && cour && cour.s.rub !== choix.s) cour = entreeDe(choix.s) || cour;   /* filtre changé dans « Tous les documents » */
+  let onglet = "", rang = 0, pg = 1, sens = 0, large = false, plein = false, jeton = 0, SEC = [], ITEMS = [];
+  if(!cour){ z.innerHTML = '<p class="dpg-vide">Aucune séance sur cette page pour l’instant.</p>'; return null; }
 
   z.innerHTML = '<div class="sea"><nav class="sea-l" aria-label="Séances">' + SQ.filter(s => s.entrees.length).map(s => {
       const li = s.entrees.map(e => '<li><button type="button" data-e="' + esc(e.k) + '"><span class="sea-n">' + (e.n || "") + '</span><span class="sea-t">' + sup(e.titre) + (e.sem ? '<small>' + (cette(e) ? "Cette semaine · " : "") + e.sem + '</small>' : "") + '</span></button></li>').join("");
-      if(!s.rub) return '<ol>' + li + '</ol>';
+      if(!s.rub) return '<div class="sea-sq" data-sq=""><ol>' + li + '</ol></div>';
       const [a, b] = s.rub.split(" · ");
-      return '<details data-sq="' + esc(s.rub) + '"><summary><span><b>' + esc(a) + '</b>' + (b ? '<span>' + esc(b) + '</span>' : "") + '</span></summary><ol>' + li + '</ol></details>';
+      return '<div class="sea-sq" data-sq="' + esc(s.rub) + '"><p class="sea-sqt"><b>' + esc(a) + '</b>' + (b ? '<span>' + esc(b) + '</span>' : "") + '</p><ol>' + li + '</ol></div>';
     }).join("") + '</nav><section class="sea-p" tabindex="-1"></section></div>';
   const racine = z.firstElementChild, P = racine.querySelector(".sea-p");
 
   /* ---------- panneau d’une séance ---------- */
   function choisir(e, o){
-    cour = e; choix.e = e.k; garder(); onglet = ""; rang = 0; pg = 1; SEC = [];
-    racine.querySelectorAll("[data-e]").forEach(b => { const c = b.dataset.e === e.k; c ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"); if(c){ const d = b.closest("details"); if(d) d.open = true; } });
+    cour = e; choix.e = e.k; if(ctx.filtre) choix.s = e.s.rub; garder(); onglet = ""; rang = 0; pg = 1; SEC = [];
+    racine.querySelectorAll("[data-e]").forEach(b => { const c = b.dataset.e === e.k; c ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"); });
+    if(ctx.filtre){ racine.querySelectorAll(".sea-sq").forEach(d => { d.hidden = d.dataset.sq !== e.s.rub; }); ctx.filtre(e.s.rub); }
+    /* une seule entrée (progression de l'année) : pas de liste, le panneau prend toute la largeur */
+    const seul = !!ctx.filtre && e.s.entrees.length < 2; racine.classList.toggle("seul", seul); o = o || seul && racine.classList.contains("lu");
     racine.classList.toggle("lu", !!o);
     panneau(); if(o){ const t = racine.getBoundingClientRect().top; if(t < 0 || getComputedStyle(racine.querySelector(".sea-l")).display === "none") racine.scrollIntoView({block: "start"}); }
   }
@@ -188,6 +197,8 @@ function monter(z, ctx){
   function nettoyer(){ document.removeEventListener("keydown", clavier); document.removeEventListener("fullscreenchange", sortie); window.removeEventListener("resize", taille); document.documentElement.classList.remove("sea-plein"); }
   document.addEventListener("keydown", clavier); document.addEventListener("fullscreenchange", sortie); window.addEventListener("resize", taille);
   choisir(cour, false);
+  /* séquence choisie dans le filtre ; sur un écran étroit, la liste de ses séances d'abord */
+  return {sequence(r){ const e = cour.s.rub === r ? cour : entreeDe(r); if(e){ choisir(e, false); racine.querySelector(".sea-l").scrollTop = 0; } }};
 }
 window.SEANCES = {monter};
 })();
