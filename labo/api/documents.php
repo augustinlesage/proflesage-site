@@ -96,7 +96,8 @@ function docVue(array $x, bool $ouvert): array {
   $f = docFichier($x);
   return ['rub' => $x['rub'] ?? '', 'fiche' => (int) ($x['fiche'] ?? 0), 'prof' => docReserve($x), 'id' => $x['id'], 'titre' => $x['titre'], 'desc' => $x['desc'] ?? '', 'niv' => array_values($x['niv'] ?? []), 'ext' => $x['ext'],
     'pages' => (int) ($x['pages'] ?? 0), 'taille' => is_file($f) ? (int) filesize($f) : 0, 'lire' => in_array($x['ext'], DOC_A_LIRE, true),
-    'afficher' => !empty($x['afficher'])];   /* .md lu en pleine page, au-dessus des autres documents (fiche de départ ou modifiée) */
+    'afficher' => !empty($x['afficher'])] + ($ouvert && is_array($x['sea'] ?? null) ? ['sea' => $x['sea']] : []);   /* sea : numéro, semaine et documents liés d'une séance (01/01/2027) */
+    /* .md lu en pleine page, au-dessus des autres documents (fiche de départ ou modifiée) */
 }
 
 /* ---------- passe de lecture ---------- */
