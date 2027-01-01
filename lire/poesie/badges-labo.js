@@ -17,13 +17,13 @@ const LABO_BADGES = (function () {
   const LAB = [
     ["lab-premier", "Premier lot", "Terminer une première série de flashcards", "check", "cercle", "bronze"],
     ["lab-10lots", "Dix lots", "Travailler 10 lots différents", "library", "hexagone", "menthe"],
-    ["lab-assidu", "Assidu", "Travailler 5 jours différents", "list-checks", "octogone", "ciel"],
-    ["lab-regulier", "Régulier", "Travailler 3 semaines de suite", "flame", "bouclier", "orange"],
-    ["lab-1h", "Une heure", "1 h de travail en tout", "clock", "cercle", "argent"],
-    ["lab-5h", "Cinq heures", "5 h de travail en tout", "hourglass", "etoile", "or"],
-    ["lab-parfaite", "Série parfaite", "100 % sur au moins 20 cartes, réponses vérifiées", "star", "etoile", "rouge"],
+    ["lab-assidu", "Assidu", "Travailler 5 jours différents", "list-checks", "octogone", "ciel"],
+    ["lab-regulier", "Régulier", "Travailler 3 semaines de suite", "flame", "bouclier", "orange"],
+    ["lab-1h", "Une heure", "1 h de travail en tout", "clock", "cercle", "argent"],
+    ["lab-5h", "Cinq heures", "5 h de travail en tout", "hourglass", "etoile", "or"],
+    ["lab-parfaite", "Série parfaite", "100 % sur au moins 20 cartes, réponses vérifiées", "star", "etoile", "rouge"],
     ["lab-plume", "Plume", "10 séries en réponse écrite", "feather", "carre", "violet"],
-    ["lab-progres", "Progrès", "Un lot passé de moins de 60 % à 80 % ou plus", "sprout", "hexagone", "vert"],
+    ["lab-progres", "Progrès", "Un lot passé de moins de 60 % à 80 % ou plus", "sprout", "hexagone", "vert"],
     ["lab-test", "Positionné", "Faire le diagnostic d’entrée d’un parcours", "compass", "losange", "bleu"]
   ].map(([id, lib, desc, ic, forme, coul]) => ({ id, lib, desc, ic, forme, coul, cat: "Laboratoire" }));
   /* badges des parcours (Augustin, 07/12/2026 : « ajoute les autres badges ») : étapes, parcours terminé, examen de fin, approfondissement */
@@ -32,18 +32,18 @@ const LABO_BADGES = (function () {
     ["lp-10", "Dix étapes", "Terminer 10 étapes de parcours", "milestone", "hexagone", "menthe"],
     ["lp-moitie", "Mi-parcours", "Terminer la moitié des étapes d’un parcours", "map", "octogone", "ciel"],
     ["lp-fini", "Parcours terminé", "Terminer toutes les étapes d’un parcours", "flag", "bouclier", "vert"],
-    ["lp-examen", "Examen réussi", "Réussir l’examen de fin de parcours à 80 % ou plus", "graduation-cap", "etoile", "or"],
-    ["lp-progres", "Belle progression", "Gagner 20 points entre le diagnostic d’entrée et l’examen de fin de parcours", "trending-up", "losange", "violet"],
+    ["lp-examen", "Examen réussi", "Réussir l’examen de fin de parcours à 80 % ou plus", "graduation-cap", "etoile", "or"],
+    ["lp-progres", "Belle progression", "Gagner 20 points entre le diagnostic d’entrée et l’examen de fin de parcours", "trending-up", "losange", "violet"],
     ["lp-conso", "Consolidation", "Terminer 5 séries de consolidation de l’Approfondissement", "dumbbell", "carre", "orange"],
-    ["lp-defi", "Défi relevé", "Réussir un défi de l’Approfondissement à 80 % ou plus", "zap", "etoile", "rouge"],
+    ["lp-defi", "Défi relevé", "Réussir un défi de l’Approfondissement à 80 % ou plus", "zap", "etoile", "rouge"],
     /* atelier d’ouverture « Les gestes du grammairien » (Augustin, 15/12/2026 : « l’atelier donne un badge ») */
     ["lp-gestes", "Grammairien", "Terminer l’atelier d’ouverture « Les gestes du grammairien » d’un parcours", "microscope", "hexagone", "jaune"],
     ["lp-gammes", "Cinq gammes", "Faire valider 5 gammes d’écriture par le professeur", "pen-line", "bouclier", "rose"],
     /* atelier de fluence (Augustin, 17/12/2026 : « badge à ajouter ») : repère du niveau de la classe, lecture vérifiée (micro ou camarade) ; relectures d’un même texte */
-    ["lp-fluence", "Lecteur fluide", "Atteindre en fluence le repère de son niveau (6ᵉ 120, 5ᵉ 130, 4ᵉ 140, 3ᵉ 150 mots correctement lus par minute), avec le micro ou à deux", "mic", "etoile", "ciel"],
+    ["lp-fluence", "Lecteur fluide", "Atteindre en fluence le repère de son niveau (6ᵉ 120, 5ᵉ 130, 4ᵉ 140, 3ᵉ 150 mots correctement lus par minute), avec le micro ou à deux", "mic", "etoile", "ciel"],
     ["lp-relire", "Lectures répétées", "Lire le même texte de fluence trois jours différents", "repeat", "cercle", "menthe"],
     /* atelier de réécriture (Augustin, 23/12/2026 : « Badge : oui ») */
-    ["lp-reecriture", "Maitre des réécritures", "Réussir 5 passages différents de l’atelier de réécriture à 80 % ou plus", "replace", "bouclier", "bleu"],
+    ["lp-reecriture", "Maitre des réécritures", "Réussir 5 passages différents de l’atelier de réécriture à 80 % ou plus", "replace", "bouclier", "bleu"],
     /* « Mes erreurs » (Augustin, 11/12/2026 : « 3 items oui ») : 3 items de la fiche d’aide à la relecture acquis */
     ["lp-relecture", "Bon relecteur", "Acquérir 3 items de sa fiche « Mes erreurs » (réussis à deux contrôles de suite)", "search-check", "octogone", "bleu"]
   ].map(([id, lib, desc, ic, forme, coul]) => ({ id, lib, desc, ic, forme, coul, cat: "Parcours" }));
@@ -53,10 +53,10 @@ const LABO_BADGES = (function () {
     ["po-premier", "Premier poème", "Ajouter un premier poème à son recueil", "feather", "cercle", "bronze"],
     ["po-10", "Petit recueil", "Garder 10 poèmes dans son recueil", "book-open", "hexagone", "ciel"],
     ["po-25", "Anthologie", "Garder 25 poèmes dans son recueil", "library", "etoile", "or"],
-    ["po-siecles", "Voyageur des siècles", "Garder des poèmes de 5 siècles différents", "hourglass", "octogone", "violet"],
-    ["po-formes", "Toutes les formes", "Garder des poèmes de 4 formes différentes (sonnet, fable, vers libres…)", "shapes", "carre", "menthe"],
+    ["po-siecles", "Voyageur des siècles", "Garder des poèmes de 5 siècles différents", "hourglass", "octogone", "violet"],
+    ["po-formes", "Toutes les formes", "Garder des poèmes de 4 formes différentes (sonnet, fable, vers libres…)", "shapes", "carre", "menthe"],
     ["po-perles", "Chercheur de perles", "Garder 5 poèmes parmi les plus rares", "gem", "losange", "bleu"],
-    ["po-5jours", "Lecteur de poèmes", "Lire des poèmes 5 jours différents", "calendar-check", "bouclier", "vert"],
+    ["po-5jours", "Lecteur de poèmes", "Lire des poèmes 5 jours différents", "calendar-check", "bouclier", "vert"],
     ["po-coeur", "Par cœur", "Réciter un poème par cœur devant son professeur", "heart", "etoile", "rose"]
   ].map(([id, lib, desc, ic, forme, coul]) => ({ id, lib, desc, ic, forme, coul, cat: "Poésie" }));
   const LB = [

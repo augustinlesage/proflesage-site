@@ -978,6 +978,342 @@
    "afficher": true
   },
   {
+   "id": "l5-s1-corpus-virgile",
+   "titre": "Corpus de la séquence 1 — Arma virumque cano : le voyage d’Énée",
+   "desc": "Document de la séquence.",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée"
+  },
+  {
+   "id": "l5-s1-rappels-de-langue",
+   "titre": "Rappels de langue de la séquence 1 — du français au latin",
+   "desc": "Document de la séquence.",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée"
+  },
+  {
+   "id": "l5-s1-seance-01",
+   "titre": "Séance 1 — Salvete, discipuli !",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée"
+  },
+  {
+   "id": "l5-s1-seance-02",
+   "titre": "Séance 2 — Mon identité romaine",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée"
+  },
+  {
+   "id": "l5-s1-seance-03",
+   "titre": "Séance 3 — Retour sur l’Olympe",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée"
+  },
+  {
+   "id": "l5-s1-seance-04",
+   "titre": "Séance 4 — Le jugement de Pâris",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée"
+  },
+  {
+   "id": "l5-s1-seance-05",
+   "titre": "Séance 5 — Arma virumque cano",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée"
+  },
+  {
+   "id": "l5-s1-seance-06",
+   "titre": "Séance 6 — Qui fait quoi ? Les terminaisons",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée"
+  },
+  {
+   "id": "l5-s1-seance-07",
+   "titre": "Séance 7 — La chute de Troie",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée"
+  },
+  {
+   "id": "l5-s1-seance-08",
+   "titre": "Séance 8 — Énée porte son père",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée"
+  },
+  {
+   "id": "l5-s1-seance-09",
+   "titre": "Séance 9 — Carthage : « Sum pius Aeneas »",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée"
+  },
+  {
+   "id": "l5-s1-seance-10",
+   "titre": "Séance 10 — Didon a-t-elle raison de retenir Énée ?",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée"
+  },
+  {
+   "id": "l5-s1-seance-11",
+   "titre": "Séance 11 — Descendre aux Enfers, fonder Rome",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée"
+  },
+  {
+   "id": "l5-s1-seance-12",
+   "titre": "Séance 12 — Fabriquer la carte",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée"
+  },
+  {
+   "id": "l5-s1-seance-13",
+   "titre": "Séance 13 — Exposer et enregistrer",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée"
+  },
+  {
+   "id": "l5-s1-seance-14",
+   "titre": "Séance 14 — Évaluation",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée"
+  },
+  {
+   "id": "l5-s1-fiche-01-salvete-discipuli",
+   "titre": "Fiche · Fiche 1 — Salvete, discipuli !",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée",
+   "pages": 2
+  },
+  {
+   "id": "l5-s1-fiche-02-mon-identite-romaine",
+   "titre": "Fiche · Fiche 2 — Mon identité romaine",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée",
+   "pages": 1
+  },
+  {
+   "id": "l5-s1-fiche-03-les-douze-de-lolympe",
+   "titre": "Fiche · Fiche 3 — Les douze de l’Olympe",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée",
+   "pages": 2
+  },
+  {
+   "id": "l5-s1-fiche-04-la-pomme-dor",
+   "titre": "Fiche · Fiche 4 — La pomme d’or",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée",
+   "pages": 1
+  },
+  {
+   "id": "l5-s1-fiche-05-je-chante-lhomme",
+   "titre": "Fiche · Fiche 5 — Je chante l’homme",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée",
+   "pages": 2
+  },
+  {
+   "id": "l5-s1-fiche-06-la-terminaison-dit-qui-fait-quoi",
+   "titre": "Fiche · Fiche 6 — La terminaison dit qui fait quoi",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée",
+   "pages": 2
+  },
+  {
+   "id": "l5-s1-fiche-07-mefiez-vous-des-cadeaux",
+   "titre": "Fiche · Fiche 7 — Méfiez-vous des cadeaux",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée",
+   "pages": 2
+  },
+  {
+   "id": "l5-s1-fiche-08-le-fils-pieux",
+   "titre": "Fiche · Fiche 8 — Le fils pieux",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée",
+   "pages": 2
+  },
+  {
+   "id": "l5-s1-fiche-09-je-suis-le-pieux-enee",
+   "titre": "Fiche · Fiche 9 — Je suis le pieux Énée",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée",
+   "pages": 2
+  },
+  {
+   "id": "l5-s1-fiche-10-partir-ou-rester",
+   "titre": "Fiche · Fiche 10 — Partir ou rester ?",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée",
+   "pages": 2
+  },
+  {
+   "id": "l5-s1-fiche-11-la-mission-denee",
+   "titre": "Fiche · Fiche 11 — La mission d’Énée",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée",
+   "pages": 1
+  },
+  {
+   "id": "l5-s1-fiche-12-notre-etape-de-la-carte",
+   "titre": "Fiche · Fiche 12 — Notre étape de la carte",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée",
+   "pages": 2
+  },
+  {
+   "id": "l5-s1-fiche-13-evaluation-accompagnee",
+   "titre": "Fiche · Fiche 13 — Évaluation (version accompagnée)",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée",
+   "pages": 2
+  },
+  {
+   "id": "l5-s1-fiche-13-evaluation-corrige",
+   "titre": "Fiche · Fiche 13 — Évaluation (corrigé)",
+   "desc": "Corrigé (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée",
+   "pages": 1
+  },
+  {
+   "id": "l5-s1-fiche-13-evaluation-dys",
+   "titre": "Fiche · Fiche 13 — Évaluation (version Dys)",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée",
+   "pages": 3
+  },
+  {
+   "id": "l5-s1-fiche-13-evaluation",
+   "titre": "Fiche · Fiche 13 — Évaluation",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Arma virumque cano : le voyage d’Énée",
+   "pages": 2
+  },
+  {
    "id": "l5-s3-corpus-epitaphes",
    "titre": "Corpus de la séquence 3 — Le musée des stèles",
    "desc": "Document de la séquence.",
@@ -1908,6 +2244,39 @@
    "afficher": true
   },
   {
+   "id": "ev-contes-sujet",
+   "titre": "Contes et monstres · Sujet",
+   "desc": "Question de bilan, coup de pouce, défi et barème sur 5 (A4 recto verso).",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "ev-contes-dys",
+   "titre": "Contes et monstres · Version Dys",
+   "desc": "Même question et même barème : texte agrandi, étapes numérotées, lignes de 12 mm.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 2
+  },
+  {
+   "id": "ev-contes-corrige",
+   "titre": "Contes et monstres · Corrigé",
+   "desc": "Détails attendus par conte, critères, exemple de réponse, erreurs fréquentes.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 1
+  },
+  {
    "id": "l6-s1-sequence",
    "titre": "Vue d’ensemble de la séquence",
    "desc": "Objectifs, calendrier, évaluation.",
@@ -2049,7 +2418,7 @@
   },
   {
    "id": "l6-s1-seance-14",
-   "titre": "Séance 14 — Chantier C1 : le verbe et son sujet, étape 1",
+   "titre": "Séance 14 — Chantier C1 : le mot qui change",
    "desc": "Déroulé, consignes et corrigés (enseignant).",
    "niv": [
     "6"
@@ -2059,7 +2428,7 @@
   },
   {
    "id": "l6-s1-seance-15",
-   "titre": "Séance 15 — Chantier C1 : le verbe et son sujet, étape 2",
+   "titre": "Séance 15 — Chantier C1 : qui commande le verbe ?",
    "desc": "Déroulé, consignes et corrigés (enseignant).",
    "niv": [
     "6"
@@ -2612,39 +2981,6 @@
    "id": "l6-s1-texte-poucet-6",
    "titre": "Fiche · Une autre fin",
    "desc": "Fiche à imprimer.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
-   "pages": 1
-  },
-  {
-   "id": "ev-contes-sujet",
-   "titre": "Contes et monstres · Sujet",
-   "desc": "Question de bilan, coup de pouce, défi et barème sur 5 (A4 recto verso).",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
-   "pages": 2
-  },
-  {
-   "id": "ev-contes-dys",
-   "titre": "Contes et monstres · Version Dys",
-   "desc": "Même question et même barème : texte agrandi, étapes numérotées, lignes de 12 mm.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
-   "pages": 2
-  },
-  {
-   "id": "ev-contes-corrige",
-   "titre": "Contes et monstres · Corrigé",
-   "desc": "Détails attendus par conte, critères, exemple de réponse, erreurs fréquentes.",
    "niv": [
     "6"
    ],
@@ -3455,7 +3791,7 @@
   },
   {
    "id": "l6-s3-grille-notation",
-   "titre": "Fiche · Raconter un épisode en 2 minutes : feuille de notation",
+   "titre": "Fiche · Raconter un épisode en 2 minutes : feuille de notation",
    "desc": "Fiche à imprimer.",
    "niv": [
     "6"

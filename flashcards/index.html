@@ -9029,7 +9029,10 @@ function frontHTML(c, d, extra = '') {
 const SUP_MAP = { 'ᵃ': 'a', 'ᵇ': 'b', 'ᶜ': 'c', 'ᵈ': 'd', 'ᵉ': 'e', 'ᶠ': 'f', 'ᵍ': 'g', 'ʰ': 'h', 'ⁱ': 'i', 'ʲ': 'j', 'ᵏ': 'k', 'ˡ': 'l', 'ᵐ': 'm', 'ⁿ': 'n', 'ᵒ': 'o', 'ᵖ': 'p', 'ʳ': 'r', 'ˢ': 's', 'ᵗ': 't', 'ᵘ': 'u', 'ᵛ': 'v', 'ʷ': 'w', 'ˣ': 'x', 'ʸ': 'y', 'ᶻ': 'z' };
 /* + ordinaux tapés 1er, 1re, 1ers, 1res (Augustin, 31/12/2026 : « revois tous les 1ᵉʳ et 1ʳᵉ qui ne sont pas en exposant html ») */
 const SUP_RE = new RegExp('(<[^>]*>)|([' + Object.keys(SUP_MAP).join('') + ']+)|\\b(1)(ers?|res?)\\b', 'g');
-const supFix = h => typeof h === 'string' ? h.replace(SUP_RE, (all, tag, m, n, o) => tag || (m ? '<sup class="fc-sup">' + [...m].map(ch => SUP_MAP[ch]).join('') + '</sup>' : n + '<sup class="fc-sup">' + o + '</sup>')) : h;
+/* « 1 h », « 20 % », « M. Seguin » : espace insécable au rendu (Augustin, 01/01/2027), sans toucher aux cartes ni aux balises */
+const INS_RE = /(<[^>]*>)|(^|[^\w.,\/-])(\d+(?:,\d+)?) (?=(?:h|min|s|ans?|minutes?|heures?|secondes?|jours?|semaines?|mois|siècles?|km|cm|mm|kg|points?|pages?|lignes?|vers|mots?|fois|€|%)(?![\wÀ-ÿ’'-]))|(^|[^\wÀ-ÿ])(M\.|MM\.|Mme|Mlle) (?=[A-ZÉÈ])/g;
+const insFix = h => h.replace(INS_RE, (all, tag, a, n, b, m) => tag || (n ? a + n : b + m) + '\u00a0');
+const supFix = h => typeof h === 'string' ? insFix(h).replace(SUP_RE, (all, tag, m, n, o) => tag || (m ? '<sup class="fc-sup">' + [...m].map(ch => SUP_MAP[ch]).join('') + '</sup>' : n + '<sup class="fc-sup">' + o + '</sup>')) : h;
 /* Relief des explications, tous les lots (Augustin, 12/11/2026) : au rendu, sans toucher aux cartes.
    Texte cité = italique + couleur (<i class="ct">) : les <i> existants et les mots entre « » ; commentaires en gras noir (<b class="cm">). */
 const RELIEF_FIELDS = ['explication', 'regle'];

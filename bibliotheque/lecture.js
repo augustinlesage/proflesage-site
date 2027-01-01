@@ -24,7 +24,7 @@ const LIVRE = {k: "livre", type: "livre", lab: "Le livre"};
 const M = {
   expose: {
     titre: "Présenter un livre à la classe", court: "Présenter un livre", niv: "6ᵉ", fiche: "presenter-livre", feuille: "Ma feuille de notes",
-    d: "Tu prépares ta présentation orale de 3 minutes. À la fin, ta feuille de notes est prête à imprimer, avec la grille d’évaluation.",
+    d: "Tu prépares ta présentation orale de 3 minutes. À la fin, ta feuille de notes est prête à imprimer, avec la grille d’évaluation.",
     regle: "La règle d’or : je ne lis pas ma feuille, je parle en regardant la classe. Sur ma feuille, j’écris des mots-clés, jamais des phrases entières.",
     motscles: true,
     etapes: [
@@ -36,7 +36,7 @@ const M = {
       {t: "Le résumé du début, sans la fin", a: "Qui ? Où ? Quand ? Quel problème ? Ne raconte pas la fin.", n: 3,
         c: [{k: "debut", lab: "Au début…", type: "area"}, {k: "unjour", lab: "Un jour…", type: "area"}, {k: "alors", lab: "Alors…", type: "area"}],
         aide2: "Mots de liaison : " + LIAISON.join(" · ")},
-      {t: "L’extrait lu à voix haute", a: "Un passage court, de 5 à 10 lignes, que tu liras lentement et avec expression.", n: 4,
+      {t: "L’extrait lu à voix haute", a: "Un passage court, de 5 à 10 lignes, que tu liras lentement et avec expression.", n: 4,
         c: [{k: "page", lab: "Page", court: true}, {k: "de", lab: "De la ligne", court: true}, {k: "a", lab: "À la ligne", court: true},
           {k: "pourquoi", lab: "J’ai choisi ce passage parce que…", type: "area"}]},
       {t: "Mon avis et mon conseil", a: "Une seule raison suffit, si elle est accompagnée d’un exemple précis tiré du livre.", n: 5,
@@ -347,7 +347,7 @@ const CARNET_SECTIONS = {
 };
 const LIVRE_C = {k: "livre", type: "livre", lab: "Le livre"};
 /* les activités, les dessins et la mise en page des feuilles : carnet.js et carnet-activites.js, chargés avec la page du carnet */
-const BASE = (document.currentScript && document.currentScript.src || "").replace(/lecture\.js.*$/, "") || ORIG + "/bibliotheque/", VC = 2;
+const BASE = (document.currentScript && document.currentScript.src || "").replace(/lecture\.js.*$/, "") || ORIG + "/bibliotheque/", VC = 3;
 let K = null, ACTIVITES = {};
 const script = f => new Promise((ok, non) => { const e = document.createElement("script"); e.src = BASE + f + "?v=" + VC; e.onload = ok; e.onerror = non; document.head.appendChild(e); });
 const chargerCarnet = () => K ? Promise.resolve() : (window.CARNET ? Promise.resolve() : script("carnet.js")).then(() => Object.keys(window.CARNET.ACT).length ? 0 : script("carnet-activites.js")).then(() => { K = window.CARNET; ACTIVITES = K.ACT;
@@ -426,7 +426,7 @@ const CONSIGNES = `<div class="lec-cons-c">
   <h4>Que mettre dedans ?</h4><ul><li><b>Écrire</b> : un résumé, la carte d’identité d’un personnage, un autre titre, ce que tu aimes ou non…</li><li><b>Recopier</b> : des mots importants, des phrases qui t’ont marqué, la réplique d’un personnage.</li><li><b>Dessiner</b> : un personnage, un moment marquant, le schéma des personnages, une frise, une autre fin.</li><li><b>Coller</b> : la couverture, des images qui te font penser à un personnage ou à un moment, des collages.</li></ul>
   <h4>Quoi écrire ?</h4><p>D’abord, de quoi identifier le livre : auteur, titre, éditeur, collection, année, genre (activité « La fiche du livre »). Ensuite, ce que tu veux : un résumé rapide et le thème, les conditions de ta lecture, un personnage que tu aimes ou détestes (en citant le texte), ce à quoi le livre t’a fait penser, ton passage préféré…</p>
   <p class="lec-note">Écris avec tes mots : un texte copié sur internet ne compte pas.</p></div>`;
-const DEFIS = ["un roman d’aventures", "une BD ou un manga", "un recueil de poèmes", "une pièce de théâtre", "un livre conseillé par un ami", "un livre de plus de 200 pages", "un recueil de nouvelles", "un conte ou un mythe",
+const DEFIS = ["un roman d’aventures", "une BD ou un manga", "un recueil de poèmes", "une pièce de théâtre", "un livre conseillé par un ami", "un livre de plus de 200 pages", "un recueil de nouvelles", "un conte ou un mythe",
   "un livre emprunté au CDI", "un documentaire", "un livre dont le héros a ton âge", "un livre écrit par une autrice", "une histoire qui fait peur", "un livre qui fait rire", "une enquête", "une histoire dans un autre pays"];
 const BAREME = [["Le choix des livres", ["J’ai lu le nombre de livres demandé (bonus si j’en ai lu plus).", "Mes livres sont de genres et de tailles variés.", "J’ai osé lire des livres difficiles."]],
   ["Mes notes de lecture", ["Chaque livre est bien identifié (auteur, titre, année, éditeur…).", "Mes résumés sont clairs et rapides.", "J’explique bien les thèmes principaux."]],
