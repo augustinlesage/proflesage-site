@@ -53,7 +53,7 @@ const MODELES = [
   {id: "g", nom: "Grand", ref: "Avery 3657", w: 48.5, h: 25.4, cols: 4, rows: 10, top: 21.5, left: 8, px: 48.5, py: 25.4},
   {id: "tg", nom: "Très grand", ref: "Avery L7160", w: 63.5, h: 38.1, cols: 3, rows: 7, top: 15.15, left: 7.25, px: 66, py: 38.1}];
 const mm = v => String(+v.toFixed(2)).replace(".", ",");
-const nomModele = m => `${m.nom} · ${mm(m.w)} × ${mm(m.h)} mm, ${m.cols * m.rows} par feuille (${m.ref})`;
+const nomModele = m => `${m.nom} · ${mm(m.w)} × ${mm(m.h)} mm, ${m.cols * m.rows} par feuille (${m.ref})`;
 const achatModele = m => "https://www.amazon.fr/s?k=" + encodeURIComponent(m.ref.split(" / ")[0] + " étiquettes " + mm(m.w) + " x " + mm(m.h) + " mm");
 const picto = n => `<svg viewBox="-6 -6 36 36" aria-hidden="true"><circle cx="12" cy="12" r="17.5" fill="${NIVEAUX[n].fond}"/><g fill="none" stroke="#3a3f4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${NIVEAUX[n].svg}</g></svg>`;
 /* trois lettres de l'auteur pour la cote (nom du premier auteur, sinon début du titre sans article) */

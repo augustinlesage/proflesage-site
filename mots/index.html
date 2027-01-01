@@ -688,7 +688,7 @@ select:not([multiple]):is(:not([size]),[size="1"]){appearance:none;-webkit-appea
 
   function confirmerSuppression(ids) {
     var noms = etat.mots.filter(function (m) { return ids.indexOf(m.id) >= 0; }).map(function (m) { return m.mot; });
-    ouvrirFenetre("<h2>Supprimer ?</h2><p style=\"margin:0\">" + (noms.length === 1 ? "Le mot « " + esc(noms[0]) + " » sera retiré de la liste." : noms.length + " mots seront retirés de la liste.") +
+    ouvrirFenetre("<h2>Supprimer ?</h2><p style=\"margin:0\">" + (noms.length === 1 ? "Le mot « " + esc(noms[0]) + " » sera retiré de la liste." : noms.length + " mots seront retirés de la liste.") +
       " Pour les garder de côté, utilisez plutôt « Masquer ».</p>" +
       '<div class="actions"><button type="button" class="btn" id="cNon">Annuler</button><button type="button" class="btn plein" id="cOui">Supprimer</button></div>', function () {
         $("#cNon").addEventListener("click", fermerFenetre);

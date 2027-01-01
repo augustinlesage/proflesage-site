@@ -59,11 +59,11 @@ function carte(b){
 let base = null;
 async function monter(z, o){
   if(!base){
-    try{ const r = await fetch(ORIG + "/bibliotheque/vacances.json?v=5"); if(!r.ok) throw 0; base = await r.json(); }
+    try{ const r = await fetch(ORIG + "/bibliotheque/vacances.json?v=6"); if(!r.ok) throw 0; base = await r.json(); }
     catch(e){ z.innerHTML = '<p>Les conseils ne se chargent pas. Recharge la page.</p>'; return; }
   }
   /* les critiques : sans elles, le cartouche reste un simple texte */
-  if(!window.LECTURE_JEUNE) await new Promise(ok => { const sc = document.createElement("script"); sc.src = ORIG + "/bibliotheque/lecture-jeune.js?v=2"; sc.onload = sc.onerror = ok; document.head.appendChild(sc); });
+  if(!window.LECTURE_JEUNE) await new Promise(ok => { const sc = document.createElement("script"); sc.src = ORIG + "/bibliotheque/lecture-jeune.js?v=3"; sc.onload = sc.onerror = ok; document.head.appendChild(sc); });
   const D = dates((o || {}).annee);
   let choix = null; try{ choix = JSON.parse(sessionStorage.getItem(CLE)); }catch(e){}
   if(!choix || !base.sel[choix.n] || !base.sel[choix.n][choix.p]) choix = {n: niveauDeLEleve((o || {}).classe), p: periodeDuJour(D)};
