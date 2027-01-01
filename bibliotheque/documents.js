@@ -274,20 +274,20 @@ function monter(z){
     vue.innerHTML = (frise ? '<ol class="dpg-frise" aria-label="Les domaines">' + frise + '</ol>' : "") + h;
   }
   /* progression vue par séance (01/01/2027) : module seances.js, chargé à la demande */
-  const aSea = () => !estMeth && D.docs.some(d => d.sea), parSea = () => aSea() && choix.v !== "d";
+  const parSea = () => !estMeth && D.docs.some(d => d.sea);
   let SEA = null;
   async function vueSeances(vue){
     /* le filtre par séquence choisit la séquence montrée ; le filtre par niveau ne sert pas ici */
     z.querySelectorAll(".dpg-t [data-n]").forEach(b => { b.parentElement.hidden = true; });
     const annee = z.querySelector('.dpg-t [data-s=""]'); if(annee) annee.textContent = chant ? "Présentation" : "Progression";
     if(!window.SEANCES){
-      vue.innerHTML = '<p class="dpg-x">Chargement…</p>'; const B = MOI.replace(/documents\.js.*$/, ""), V = "?v=6";
+      vue.innerHTML = '<p class="dpg-x">Chargement…</p>'; const B = MOI.replace(/documents\.js.*$/, ""), V = "?v=7";
       if(!document.querySelector("link[data-sea]")){ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = B + "seances.css" + V; l.dataset.sea = ""; document.head.append(l); }
       try{ await new Promise((oui, non) => { const s = document.createElement("script"); s.src = B + "seances.js" + V; s.onload = oui; s.onerror = non; document.head.append(s); }); }
       catch(e){ vue.innerHTML = '<p role="alert">La vue par séance ne se charge pas. Recharge la page.</p>'; return; }
       if(!parSea() || !vue.isConnected) return;
     }
-    SEA = SEANCES.monter(vue, {page, D, choix, garder, filtre: !annee ? null : r => annee.parentElement.querySelectorAll("[data-s]").forEach(b => {
+    SEA = SEANCES.monter(vue, {page, D, prof: estProf, choix, garder, filtre: !annee ? null : r => annee.parentElement.querySelectorAll("[data-s]").forEach(b => {
         const o = b.dataset.s === r, g = b.parentElement; b.setAttribute("aria-pressed", String(o)); if(o && g.scrollWidth > g.clientWidth) g.scrollLeft = b.offsetLeft - g.offsetLeft - (g.clientWidth - b.offsetWidth) / 2; }), outils: {esc, mdSup, md2html, mdTexte},
       lien: (d, dl) => API + "/documents-fichier?page=" + encodeURIComponent(d.page || page) + "&id=" + encodeURIComponent(d.id) + "&p=" + encodeURIComponent(D.passe) + (dl ? "&dl=1" : "")});
   }
@@ -372,7 +372,7 @@ function monter(z){
         : '<p class="dpg-x">Crée d’abord une classe dans l’espace enseignant du Laboratoire.</p>') + '<div class="dpg-ga"><button type="button" class="dpg-b dpg-ti">' + (D.intro ? "Modifier le texte" : "Ajouter un texte") + '</button><button type="button" class="dpg-b dpg-ln">Ajouter un lien</button><button type="button" class="dpg-b principal dpg-plus">Ajouter un document</button></div></div>'
       + (D.seul ? "" : '<p class="dpg-x dpg-aide"><b>Ouvert</b>' + NB + ': les élèves de la classe consultent et téléchargent. <b>Grisé</b>' + NB + ': ils voient seulement le titre. <b>Caché</b>' + NB + ': ils ne le voient pas.</p>');
     else if(!D.classe) haut = '<div class="dpg-g"><p>' + (D.expire ? "Ta session a expiré" + NB + ": reconnecte-toi pour ouvrir les documents de ta classe." : "Connecte-toi pour ouvrir les documents de ta classe.") + '</p><button type="button" class="dpg-b principal dpg-co">Se connecter</button></div>';
-    const vues = aSea() ? '<div class="dpg-seg" role="group" aria-label="Présentation"><button type="button" data-v="">Par séance</button><button type="button" data-v="d">Tous les documents</button></div>' : estMeth ? '<div class="dpg-seg" role="group" aria-label="Affichage"><button type="button" data-v="">Les fiches</button><button type="button" data-v="p">La progression</button></div>' : "";
+    const vues = estMeth ? '<div class="dpg-seg" role="group" aria-label="Affichage"><button type="button" data-v="">Les fiches</button><button type="button" data-v="p">La progression</button></div>' : "";
     z.innerHTML = haut + (haut && D.intro ? '<div class="dpg-sep"></div>' : "") + intro() + '<div class="dpg-t">' + vues + seg + '<p class="dpg-k"></p></div><p class="dpg-err" role="alert" hidden></p><div class="dpg-r"></div>'
       + (estProf && D.retires ? '<p class="dpg-ret">' + D.retires + "\u00a0fiche" + (D.retires > 1 ? "s" : "") + ' de départ retirée' + (D.retires > 1 ? "s" : "") + '. <button type="button" class="dpg-lien dpg-remet">Remettre</button></p>' : "");
     const s = z.querySelector(".dpg-s"); if(s) s.value = choix.c;
