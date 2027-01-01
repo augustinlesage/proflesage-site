@@ -47,7 +47,7 @@ jobs:
           python3 -c "import json;print('poèmes protégés :', len(json.load(open('labo/api/poesie-textes.json'))))"
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in labo/api/critiques-lj.json.enc -out labo/api/critiques-lj.json -pass env:POESIE_CLE
           python3 -c "import json;print('critiques complètes :', len(json.load(open('labo/api/critiques-lj.json'))))"
-          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in labo/api/documents-base.tar.enc -pass env:POESIE_CLE | tar -xf - -C labo/api
+          for a in labo/api/documents-base*.tar.enc; do openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in "$a" -pass env:POESIE_CLE | tar -xf - -C labo/api; done
           echo "fiches de départ : $(ls labo/api/documents-base | wc -l)"
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in labo/api/fiches-completes.json.enc -out labo/api/fiches-completes.json -pass env:POESIE_CLE
           python3 -c "import json;print('fiches de l’Aide complètes (enseignant) :', len(json.load(open('labo/api/fiches-completes.json'))))"
