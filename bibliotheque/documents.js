@@ -281,13 +281,14 @@ function monter(z){
     z.querySelectorAll(".dpg-t [data-n]").forEach(b => { b.parentElement.hidden = true; });
     const annee = z.querySelector('.dpg-t [data-s=""]'); if(annee) annee.textContent = chant ? "Présentation" : "Progression";
     if(!window.SEANCES){
-      vue.innerHTML = '<p class="dpg-x">Chargement…</p>'; const B = MOI.replace(/documents\.js.*$/, ""), V = "?v=7";
+      vue.innerHTML = '<p class="dpg-x">Chargement…</p>'; const B = MOI.replace(/documents\.js.*$/, ""), V = "?v=8";
       if(!document.querySelector("link[data-sea]")){ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = B + "seances.css" + V; l.dataset.sea = ""; document.head.append(l); }
       try{ await new Promise((oui, non) => { const s = document.createElement("script"); s.src = B + "seances.js" + V; s.onload = oui; s.onerror = non; document.head.append(s); }); }
       catch(e){ vue.innerHTML = '<p role="alert">La vue par séance ne se charge pas. Recharge la page.</p>'; return; }
       if(!parSea() || !vue.isConnected) return;
     }
-    SEA = SEANCES.monter(vue, {page, D, prof: estProf, choix, garder, filtre: !annee ? null : r => annee.parentElement.querySelectorAll("[data-s]").forEach(b => {
+    const direct = !!cible; cible = "";
+    SEA = SEANCES.monter(vue, {page, D, direct, prof: estProf, choix, garder, filtre: !annee ? null : r => annee.parentElement.querySelectorAll("[data-s]").forEach(b => {
         const o = b.dataset.s === r, g = b.parentElement; b.setAttribute("aria-pressed", String(o)); if(o && g.scrollWidth > g.clientWidth) g.scrollLeft = b.offsetLeft - g.offsetLeft - (g.clientWidth - b.offsetWidth) / 2; }), outils: {esc, mdSup, md2html, mdTexte},
       lien: (d, dl) => API + "/documents-fichier?page=" + encodeURIComponent(d.page || page) + "&id=" + encodeURIComponent(d.id) + "&p=" + encodeURIComponent(D.passe) + (dl ? "&dl=1" : "")});
   }
@@ -379,8 +380,20 @@ function monter(z){
     dessiner();
   }
   const dire = m => { const p = z.querySelector(".dpg-err"); if(p){ p.textContent = m || ""; p.hidden = !m; } };
+  /* adresse directe d'un document, #page--onglet--document (programme de l'année, 01/01/2027) : la séance s'ouvre, une fiche est montrée et encadrée */
+  let cible = location.hash.split("--").slice(1).pop() || "";
+  function viser(){
+    const d = D.docs.find(x => x.id === cible); if(!d){ cible = ""; return; }
+    history.replaceState(history.state, "", location.hash.slice(0, -cible.length - 2));
+    if(d.sea){ choix.e = d.id; if(nivPage) choix.s = d.rub || ""; } else { choix.v = ""; if(nivPage) choix.s = d.rub || ""; }
+  }
+  function montrer(){
+    const sel = '.dpg-r [data-id="' + CSS.escape(cible) + '"]'; let n = z.querySelector(sel); if(!n && choix.n){ choix.n = ""; dessiner(); n = z.querySelector(sel); }
+    cible = ""; if(!n) return;
+    n.classList.add("dpg-vise"); n.scrollIntoView({block: "center"}); const a = n.querySelector("a,button"); if(a) a.focus({preventScroll: true});
+  }
   async function charger(){
-    try{ D = await appel("documents", {page}); quand = Date.now(); structure(); }
+    try{ D = await appel("documents", {page}); quand = Date.now(); if(cible) viser(); structure(); if(cible && !parSea()) montrer(); }
     catch(e){ if(!D && !("suite" in z.dataset) && !("vide" in z.dataset)) z.innerHTML = '<p role="alert">' + esc(e.message) + '</p>'; }
   }
 
