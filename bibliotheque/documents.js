@@ -187,7 +187,7 @@ function monter(z){
   if(z.dataset.monte) return; z.dataset.monte = "1";
   const page = z.dataset.documents, estProf = !!prof(), CLE = "classe.documents." + page, estMeth = page === "methodes";
   /* page d'une seule classe (Augustin, 31/12/2026) : un filtre par séquence (la partie du document) remplace le filtre par niveau */
-  const nivPage = page === "p-latin-et-antiquite-progression" ? "5" : (/^p-litterature-([3-6])(?:--|$)/.exec(page) || [])[1] || "";
+  const chant = page === "p-langue-chantiers", nivPage = page === "p-latin-et-antiquite-progression" ? "5" : chant ? "6" : (/^p-litterature-([3-6])(?:--|$)/.exec(page) || [])[1] || "";
   /* groupe où un document se range : sa fiche (Méthodes) ou sa partie */
   const grp = d => estMeth ? mFiche(d) + (mEx(d) ? "e" : "r") : (d.rub || "");
   let D = null, quand = 0, choix = {};
@@ -279,9 +279,9 @@ function monter(z){
   async function vueSeances(vue){
     /* le filtre par séquence choisit la séquence montrée ; le filtre par niveau ne sert pas ici */
     z.querySelectorAll(".dpg-t [data-n]").forEach(b => { b.parentElement.hidden = true; });
-    const annee = z.querySelector('.dpg-t [data-s=""]'); if(annee) annee.textContent = "Progression de l’année";
+    const annee = z.querySelector('.dpg-t [data-s=""]'); if(annee) annee.textContent = chant ? "Présentation" : "Progression";
     if(!window.SEANCES){
-      vue.innerHTML = '<p class="dpg-x">Chargement…</p>'; const B = MOI.replace(/documents\.js.*$/, ""), V = "?v=5";
+      vue.innerHTML = '<p class="dpg-x">Chargement…</p>'; const B = MOI.replace(/documents\.js.*$/, ""), V = "?v=6";
       if(!document.querySelector("link[data-sea]")){ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = B + "seances.css" + V; l.dataset.sea = ""; document.head.append(l); }
       try{ await new Promise((oui, non) => { const s = document.createElement("script"); s.src = B + "seances.js" + V; s.onload = oui; s.onerror = non; document.head.append(s); }); }
       catch(e){ vue.innerHTML = '<p role="alert">La vue par séance ne se charge pas. Recharge la page.</p>'; return; }
@@ -300,7 +300,7 @@ function monter(z){
     z.querySelectorAll("[data-s]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === (choix.s || ""))));
     z.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === (choix.v || ""))));
     z.querySelectorAll(".dpg-t [data-n]").forEach(b => { b.parentElement.hidden = false; }); SEA = null;
-    const tt = z.querySelector('.dpg-t [data-s=""]'); if(tt) tt.textContent = "Toutes";
+    const tt = z.querySelector('.dpg-t [data-s=""]'); if(tt) tt.textContent = chant ? "Tous" : "Toutes";
     if(!estProf && !estMeth) L.sort((a, b) => (b.etat === "ouvert") - (a.etat === "ouvert"));
     const nb = e => L.filter(d => !d.prof && etat(d) === e).length, p = (n, s) => n + "\u00a0" + s + (n > 1 ? "s" : "");
     z.querySelector(".dpg-k").textContent = !L.length ? "" : estProf ? (visees().length && !D.seul ? [p(nb("ouvert"), "ouvert"), p(nb("gris"), "grisé"), p(nb("cache"), "caché")].join(" · ") : p(L.length, "document"))
@@ -364,8 +364,8 @@ function monter(z){
     if(estProf){
       if(choix.c !== TOUTES && !D.classes.some(c => c.id === choix.c)){ choix.c = D.classes.length ? D.classes[0].id : TOUTES; choix.n = niveauDe((D.classes[0] || {}).nom); }
     } else if(choix.n === undefined || choix.de !== (D.classe || "")){ choix.n = niveauDe(D.classe); choix.de = D.classe || ""; }
-    const SQ = nivPage ? [...new Set(D.docs.map(d => d.rub).filter(Boolean))] : [], court = r => (/^Séquence\s\d+/.exec(r) || [r])[0];
-    const seg = nivPage ? (SQ.length > 1 ? '<div class="dpg-seg" role="group" aria-label="Séquence"><button type="button" data-s="">Toutes</button>' + SQ.map(r => '<button type="button" data-s="' + esc(r) + '" title="' + esc(r) + '">' + esc(court(r)) + '</button>').join("") + '</div>' : "")
+    const SQ = nivPage ? [...new Set(D.docs.map(d => d.rub).filter(Boolean))] : [], court = r => chant ? r.replace(/^C(\d) · .*$/, "Chantier\u00a0$1") : (/^Séquence\s\d+/.exec(r) || [r])[0];
+    const seg = nivPage ? (SQ.length > 1 ? '<div class="dpg-seg" role="group" aria-label="' + (chant ? "Chantier" : "Séquence") + '"><button type="button" data-s="">Toutes</button>' + SQ.map(r => '<button type="button" data-s="' + esc(r) + '" title="' + esc(r) + '">' + esc(court(r)) + '</button>').join("") + '</div>' : "")
       : '<div class="dpg-seg" role="group" aria-label="Niveau">' + [["", "Tous"]].concat(NIVEAUX).map(n => '<button type="button" data-n="' + n[0] + '">' + n[1] + '</button>').join("") + '</div>';
     let haut = "";
     if(estProf) haut = '<div class="dpg-g">' + (D.seul ? '<p class="dpg-x">Page réservée à l’enseignant' + NB + ': toi seul vois ces documents.</p>' : D.classes.length ? '<label>Classe<select class="dpg-s">' + D.classes.map(c => '<option value="' + esc(c.id) + '">' + esc(c.nom) + '</option>').join("") + (D.classes.length > 1 ? '<option value="*">Toutes mes classes</option>' : "") + '</select></label>'
@@ -446,7 +446,7 @@ function monter(z){
       + (estMeth ? '<label>Fiche<select class="dpg-s" name="fiche"><option value="0">Aucune (autres documents)</option>' + M_PARTIES.map(p => '<optgroup label="' + esc(p[1]) + '">' + p[2].map(f => '<option value="' + f + '"' + (d && mFiche(d) === f ? " selected" : "") + '>' + f + '. ' + esc(M_FICHES[f]) + '</option>').join("") + '</optgroup>').join("") + '</select><small>Le document se range sous cette fiche et prend son numéro.</small></label>'
         + '<label>Sorte de document<select class="dpg-s" name="sorte"><option value="">Fiche de référence</option><option value="Entrainement"' + (d && mEx(d) ? " selected" : "") + '>Entrainement (exercices d’application, par niveau)</option></select></label>'
       : '<label>Description (facultatif)<textarea name="desc" rows="2" maxlength="300">' + esc(d ? d.desc : "") + '</textarea></label>'
-      + '<label>' + (nivPage ? "Séquence" : "Partie de la page") + ' (facultatif)<input type="text" name="rub" maxlength="60" list="dpg-rubs" value="' + esc(d ? d.rub : nivPage ? choix.s || "" : "") + '"><small>Par exemple «' + "\u00a0" + (nivPage ? "Séquence 2 · Voyage au pays des géants" : '1<sup>er</sup> trimestre') + "\u00a0" + '»' + NB + ': les documents d’une même partie sont regroupés sous ce titre.</small><datalist id="dpg-rubs">' + [...new Set(D.docs.map(x => x.rub).filter(Boolean))].map(r => '<option value="' + esc(r) + '">').join("") + '</datalist></label>')
+      + '<label>' + (chant ? "Chantier" : nivPage ? "Séquence" : "Partie de la page") + ' (facultatif)<input type="text" name="rub" maxlength="60" list="dpg-rubs" value="' + esc(d ? d.rub : nivPage ? choix.s || "" : "") + '"><small>Par exemple «' + "\u00a0" + (chant ? "C4 · L’enquête de Renart" : nivPage ? "Séquence 2 · Voyage au pays des géants" : '1<sup>er</sup> trimestre') + "\u00a0" + '»' + NB + ': les documents d’une même partie sont regroupés sous ce titre.</small><datalist id="dpg-rubs">' + [...new Set(D.docs.map(x => x.rub).filter(Boolean))].map(r => '<option value="' + esc(r) + '">').join("") + '</datalist></label>')
       + (!unLien && !estMeth ? '<label class="dpg-ca"><input type="checkbox" name="afficher"' + (d && d.afficher ? " checked" : "") + '>Afficher en pleine page (fichier .md seulement)</label>' : "")
       + '<fieldset' + (nivPage ? ' hidden' : "") + '><legend>Niveaux</legend>' + NIVEAUX.map(n => '<label class="dpg-ca"><input type="checkbox" name="niv" value="' + n[0] + '"' + (nivs.includes(n[0]) ? " checked" : "") + '>' + n[1] + '</label>').join("") + '</fieldset>'
       + (d || D.seul || !D.classes.length ? "" : '<fieldset><legend>Ouvrir tout de suite pour</legend>' + D.classes.map(c => '<label class="dpg-ca"><input type="checkbox" name="cl" value="' + esc(c.id) + '"' + (c.id === une ? " checked" : "") + '>' + esc(c.nom) + '</label>').join("") + '</fieldset>')

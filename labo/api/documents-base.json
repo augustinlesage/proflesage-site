@@ -730,6 +730,45 @@
    "rub": "C0 · Les mille costumes du son [é]"
   },
   {
+   "id": "c0-seance-01",
+   "titre": "Séance 1 — Un son, beaucoup d’écritures",
+   "desc": "Déroulé, corrigé et documents de la séance.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "C0 · Les mille costumes du son [é]",
+   "sea": {
+    "n": 1,
+    "liens": [
+     "c0-plan",
+     "c0-materiel",
+     "c0-bilan"
+    ],
+    "du": "55 min",
+    "sem": "14/09/2026"
+   }
+  },
+  {
+   "id": "c0-seance-02",
+   "titre": "Séance 2 — Le son [é] au bout du verbe",
+   "desc": "Déroulé, corrigé et documents de la séance.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "C0 · Les mille costumes du son [é]",
+   "sea": {
+    "n": 2,
+    "liens": [
+     "c0-plan",
+     "c0-materiel"
+    ],
+    "du": "55 min",
+    "sem": "14/09/2026"
+   }
+  },
+  {
    "id": "c0-plan",
    "titre": "C0 · Plan de travail du groupe (A3 recto verso)",
    "desc": "Une feuille par groupe.",
@@ -773,6 +812,44 @@
    "rub": "C1 · Le mot qui change : le verbe et son sujet"
   },
   {
+   "id": "c1-seance-01",
+   "titre": "Séance 1 — Trouver le mot qui change",
+   "desc": "Déroulé, corrigé et documents de la séance.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "C1 · Le mot qui change : le verbe et son sujet",
+   "sea": {
+    "n": 1,
+    "liens": [
+     "c1-plan",
+     "c1-materiel"
+    ],
+    "du": "55 min",
+    "sem": "28/09/2026"
+   }
+  },
+  {
+   "id": "c1-seance-02",
+   "titre": "Séance 2 — Trouver qui commande",
+   "desc": "Déroulé, corrigé et documents de la séance.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "C1 · Le mot qui change : le verbe et son sujet",
+   "sea": {
+    "n": 2,
+    "liens": [
+     "c1-plan",
+     "c1-materiel"
+    ],
+    "du": "55 min",
+    "sem": "28/09/2026"
+   }
+  },
+  {
    "id": "c1-plan",
    "titre": "C1 · Plan de travail du groupe (A3 recto verso)",
    "desc": "Une feuille par groupe.",
@@ -803,6 +880,45 @@
    ],
    "ext": "md",
    "rub": "C2 · L’inventaire de la Barbe-Bleue"
+  },
+  {
+   "id": "c2-seance-01",
+   "titre": "Séance 1 — L’énigme et le tri des étiquettes",
+   "desc": "Déroulé, corrigé et documents de la séance.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "C2 · L’inventaire de la Barbe-Bleue",
+   "sea": {
+    "n": 1,
+    "liens": [
+     "c2-plan",
+     "c2-materiel"
+    ],
+    "du": "45 min",
+    "sem": "09/11/2026"
+   }
+  },
+  {
+   "id": "c2-seance-02",
+   "titre": "Séance 2 — La règle et l’inventaire du garde-meuble",
+   "desc": "Déroulé, corrigé et documents de la séance.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "C2 · L’inventaire de la Barbe-Bleue",
+   "sea": {
+    "n": 2,
+    "liens": [
+     "c2-fiche",
+     "c2-plan",
+     "c2-materiel"
+    ],
+    "du": "45 min",
+    "sem": "09/11/2026"
+   }
   },
   {
    "id": "c2-plan",
@@ -848,6 +964,63 @@
    "rub": "C3 · Ce que le Cyclope ne peut pas effacer"
   },
   {
+   "id": "c3-seance-01",
+   "titre": "Séance 1 — Observer et manipuler",
+   "desc": "Déroulé, corrigé et documents de la séance.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "C3 · Ce que le Cyclope ne peut pas effacer",
+   "sea": {
+    "n": 1,
+    "liens": [
+     "c3-plan",
+     "c3-materiel"
+    ],
+    "du": "50 min",
+    "sem": "18/01/2027"
+   }
+  },
+  {
+   "id": "c3-seance-02",
+   "titre": "Séance 2 — Formuler et réinvestir",
+   "desc": "Déroulé, corrigé et documents de la séance.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "C3 · Ce que le Cyclope ne peut pas effacer",
+   "sea": {
+    "n": 2,
+    "liens": [
+     "c3-fiche",
+     "c3-plan",
+     "c3-materiel",
+     {
+      "page": "p-litterature-6--progression",
+      "id": "l6-s3-s14-attribut",
+      "titre": "Fiche · Nous sommes tes suppliants",
+      "ext": "pdf"
+     },
+     {
+      "page": "p-litterature-6--progression",
+      "id": "l6-s3-s14-attribut-dys",
+      "titre": "Fiche · Nous sommes tes suppliants (version Dys)",
+      "ext": "pdf"
+     },
+     {
+      "page": "p-litterature-6--progression",
+      "id": "l6-s3-attribut-cod",
+      "titre": "Attribut du sujet ou COD ? Prolongement du chantier C3",
+      "ext": "md"
+     }
+    ],
+    "du": "50 min",
+    "sem": "25/01/2027"
+   }
+  },
+  {
    "id": "c3-plan",
    "titre": "C3 · Plan de travail du groupe (A3 recto verso)",
    "desc": "Une feuille par groupe.",
@@ -889,6 +1062,52 @@
    ],
    "ext": "md",
    "rub": "C4 · L’enquête de Renart"
+  },
+  {
+   "id": "c4-seance-01",
+   "titre": "Séance 1 — Observer et formuler une hypothèse",
+   "desc": "Déroulé, corrigé et documents de la séance.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "C4 · L’enquête de Renart",
+   "sea": {
+    "n": 1,
+    "liens": [
+     "c4-plan",
+     "c4-materiel"
+    ],
+    "du": "45 min",
+    "sem": "22/02/2027"
+   }
+  },
+  {
+   "id": "c4-seance-02",
+   "titre": "Séance 2 — Formuler la règle et la réinvestir",
+   "desc": "Déroulé, corrigé et documents de la séance.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "C4 · L’enquête de Renart",
+   "sea": {
+    "n": 2,
+    "liens": [
+     "c4-planche",
+     "c4-fiche",
+     "c4-plan",
+     "c4-materiel",
+     {
+      "page": "p-litterature-6--progression",
+      "id": "l6-s4-s11-temps",
+      "titre": "Fiche · Raconter au passé : je m’entraine",
+      "ext": "pdf"
+     }
+    ],
+    "du": "45 min",
+    "sem": "01/03/2027"
+   }
   },
   {
    "id": "c4-plan",
@@ -942,6 +1161,50 @@
     "6"
    ],
    "rub": "C5 · Les phrases du Renard"
+  },
+  {
+   "id": "c5-seance-01",
+   "titre": "Séance 1 — Observer et transformer",
+   "desc": "Déroulé, corrigé et documents de la séance.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "C5 · Les phrases du Renard",
+   "sea": {
+    "n": 1,
+    "liens": [
+     "c5-plan",
+     "c5-materiel"
+    ],
+    "du": "55 min",
+    "sem": "19/04/2027"
+   }
+  },
+  {
+   "id": "c5-seance-02",
+   "titre": "Séance 2 — Formuler et réinvestir",
+   "desc": "Déroulé, corrigé et documents de la séance.",
+   "niv": [
+    "6"
+   ],
+   "ext": "md",
+   "rub": "C5 · Les phrases du Renard",
+   "sea": {
+    "n": 2,
+    "liens": [
+     "c5-plan",
+     "c5-materiel",
+     {
+      "page": "p-litterature-6--progression",
+      "id": "l6-s5-s15-phrases",
+      "titre": "Fiche · Dire, demander, ordonner : je m’entraine",
+      "ext": "pdf"
+     }
+    ],
+    "du": "55 min",
+    "sem": "26/04/2027"
+   }
   },
   {
    "id": "c5-plan",
