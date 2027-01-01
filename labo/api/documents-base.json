@@ -4685,7 +4685,7 @@
   },
   {
    "id": "l6-s1-seance-23",
-   "titre": "Séance 23 — Évaluation : un conte inconnu",
+   "titre": "Séance 23 — Évaluation : un conte de Grimm",
    "desc": "Déroulé, consignes et corrigés (enseignant).",
    "niv": [
     "6"
@@ -5293,7 +5293,7 @@
   },
   {
    "id": "l6-s1-s23-corrige",
-   "titre": "Fiche · Patte blanche : corrigé",
+   "titre": "Fiche · Le Loup et les Sept Chevreaux : corrigé",
    "desc": "Corrigé (enseignant).",
    "niv": [
     "6"
@@ -5304,7 +5304,7 @@
   },
   {
    "id": "l6-s1-s23-evaluation-adaptee-corrige",
-   "titre": "Fiche · Patte blanche : corrigé de la version adaptée",
+   "titre": "Fiche · Le Loup et les Sept Chevreaux : corrigé de la version adaptée",
    "desc": "Corrigé (enseignant).",
    "niv": [
     "6"
@@ -5315,7 +5315,18 @@
   },
   {
    "id": "l6-s1-s23-evaluation-adaptee",
-   "titre": "Fiche · Patte blanche (version adaptée)",
+   "titre": "Fiche · Le Loup et les Sept Chevreaux (version adaptée)",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
+   "pages": 7
+  },
+  {
+   "id": "l6-s1-s23-evaluation-dys",
+   "titre": "Fiche · Le Loup et les Sept Chevreaux (version Dys)",
    "desc": "Fiche à imprimer.",
    "niv": [
     "6"
@@ -5325,19 +5336,8 @@
    "pages": 6
   },
   {
-   "id": "l6-s1-s23-evaluation-dys",
-   "titre": "Fiche · Patte blanche (version Dys)",
-   "desc": "Fiche à imprimer.",
-   "niv": [
-    "6"
-   ],
-   "ext": "pdf",
-   "rub": "Séquence 1 · Le Petit Poucet en kamishibaï",
-   "pages": 5
-  },
-  {
    "id": "l6-s1-s23-evaluation",
-   "titre": "Fiche · Patte blanche",
+   "titre": "Fiche · Le Loup et les Sept Chevreaux",
    "desc": "Fiche à imprimer.",
    "niv": [
     "6"
