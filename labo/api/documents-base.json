@@ -7089,7 +7089,9 @@
    "rub": "Séquence 3 · L’Odyssée, le périple aux mille monstres",
    "sea": {
     "n": 16,
-    "liens": [],
+    "liens": [
+     "l6-s3-diapo-16"
+    ],
     "sem": "25/01/2027",
     "du": "55 min"
    }
@@ -7226,7 +7228,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 3 · L’Odyssée, le périple aux mille monstres",
-   "pages": 14
+   "pages": 15
   },
   {
    "id": "l6-s3-diapo-06",
@@ -7237,7 +7239,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 3 · L’Odyssée, le périple aux mille monstres",
-   "pages": 14
+   "pages": 16
   },
   {
    "id": "l6-s3-diapo-07",
@@ -7248,7 +7250,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 3 · L’Odyssée, le périple aux mille monstres",
-   "pages": 14
+   "pages": 13
   },
   {
    "id": "l6-s3-diapo-08",
@@ -7270,7 +7272,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 3 · L’Odyssée, le périple aux mille monstres",
-   "pages": 13
+   "pages": 12
   },
   {
    "id": "l6-s3-diapo-10",
@@ -7281,7 +7283,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 3 · L’Odyssée, le périple aux mille monstres",
-   "pages": 14
+   "pages": 17
   },
   {
    "id": "l6-s3-diapo-11",
@@ -7292,7 +7294,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 3 · L’Odyssée, le périple aux mille monstres",
-   "pages": 14
+   "pages": 15
   },
   {
    "id": "l6-s3-diapo-13",
@@ -7303,12 +7305,23 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 3 · L’Odyssée, le périple aux mille monstres",
-   "pages": 14
+   "pages": 11
   },
   {
    "id": "l6-s3-diapo-15",
    "titre": "Diaporama · Choisir et préparer son épisode",
    "desc": "À projeter pendant la séance 15.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 3 · L’Odyssée, le périple aux mille monstres",
+   "pages": 8
+  },
+  {
+   "id": "l6-s3-diapo-16",
+   "titre": "Diaporama · Séance 16",
+   "desc": "À projeter pendant la séance 16.",
    "niv": [
     "6"
    ],
@@ -7325,7 +7338,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 3 · L’Odyssée, le périple aux mille monstres",
-   "pages": 9
+   "pages": 7
   },
   {
    "id": "l6-s3-diapo-18",
@@ -7336,7 +7349,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 3 · L’Odyssée, le périple aux mille monstres",
-   "pages": 8
+   "pages": 5
   },
   {
    "id": "l6-s3-diapo-20",
@@ -7347,7 +7360,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 3 · L’Odyssée, le périple aux mille monstres",
-   "pages": 8
+   "pages": 7
   },
   {
    "id": "l6-s3-grille-notation",
