@@ -2735,7 +2735,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 3 · Le musée des stèles",
-   "pages": 13
+   "pages": 15
   },
   {
    "id": "l5-s3-diapo-06",
@@ -2757,7 +2757,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 3 · Le musée des stèles",
-   "pages": 12
+   "pages": 14
   },
   {
    "id": "l5-s3-diapo-08",
@@ -2768,7 +2768,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 3 · Le musée des stèles",
-   "pages": 13
+   "pages": 15
   },
   {
    "id": "l5-s3-diapo-09",
@@ -7272,7 +7272,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 3 · L’Odyssée, le périple aux mille monstres",
-   "pages": 12
+   "pages": 14
   },
   {
    "id": "l6-s3-diapo-10",
@@ -7294,7 +7294,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 3 · L’Odyssée, le périple aux mille monstres",
-   "pages": 15
+   "pages": 17
   },
   {
    "id": "l6-s3-diapo-13",
@@ -8091,6 +8091,7 @@
    "sea": {
     "n": 16,
     "liens": [
+     "l6-s4-diapo-16",
      "l6-s4-s15-ecriture"
     ],
     "sem": "15/03/2027",
@@ -8109,6 +8110,7 @@
    "sea": {
     "n": 17,
     "liens": [
+     "l6-s4-diapo-17",
      "l6-s4-s17-recit1-islande",
      "l6-s4-s17-recit7-lune-saisons",
      "l6-s4-carte-identite",
@@ -8135,6 +8137,7 @@
    "sea": {
     "n": 18,
     "liens": [
+     "l6-s4-diapo-18",
      "l6-s4-carte-identite",
      "l6-s4-carte-identite-cases"
     ],
@@ -8174,6 +8177,7 @@
    "sea": {
     "n": 20,
     "liens": [
+     "l6-s4-diapo-20",
      "l6-s4-s20-ecoute",
      "l6-s4-carte-monde"
     ],
@@ -8193,6 +8197,7 @@
    "sea": {
     "n": 21,
     "liens": [
+     "l6-s4-diapo-21",
      "l6-s4-s20-ecoute",
      "l6-s4-carte-monde"
     ],
@@ -8253,7 +8258,9 @@
    "rub": "Séquence 4 · Au commencement… : les récits des origines",
    "sea": {
     "n": 24,
-    "liens": [],
+    "liens": [
+     "l6-s4-diapo-24"
+    ],
     "sem": "29/03/2027",
     "du": "55 min"
    }
@@ -8267,7 +8274,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 4 · Au commencement… : les récits des origines",
-   "pages": 13
+   "pages": 16
   },
   {
    "id": "l6-s4-diapo-02",
@@ -8278,7 +8285,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 4 · Au commencement… : les récits des origines",
-   "pages": 12
+   "pages": 14
   },
   {
    "id": "l6-s4-diapo-03",
@@ -8289,7 +8296,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 4 · Au commencement… : les récits des origines",
-   "pages": 11
+   "pages": 13
   },
   {
    "id": "l6-s4-diapo-06",
@@ -8300,7 +8307,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 4 · Au commencement… : les récits des origines",
-   "pages": 14
+   "pages": 13
   },
   {
    "id": "l6-s4-diapo-07",
@@ -8311,7 +8318,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 4 · Au commencement… : les récits des origines",
-   "pages": 11
+   "pages": 16
   },
   {
    "id": "l6-s4-diapo-08",
@@ -8322,7 +8329,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 4 · Au commencement… : les récits des origines",
-   "pages": 14
+   "pages": 16
   },
   {
    "id": "l6-s4-diapo-09",
@@ -8333,7 +8340,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 4 · Au commencement… : les récits des origines",
-   "pages": 15
+   "pages": 16
   },
   {
    "id": "l6-s4-diapo-10",
@@ -8344,7 +8351,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 4 · Au commencement… : les récits des origines",
-   "pages": 15
+   "pages": 16
   },
   {
    "id": "l6-s4-diapo-11",
@@ -8366,7 +8373,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 4 · Au commencement… : les récits des origines",
-   "pages": 13
+   "pages": 16
   },
   {
    "id": "l6-s4-diapo-13",
@@ -8377,7 +8384,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 4 · Au commencement… : les récits des origines",
-   "pages": 13
+   "pages": 15
   },
   {
    "id": "l6-s4-diapo-14",
@@ -8388,7 +8395,7 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 4 · Au commencement… : les récits des origines",
-   "pages": 15
+   "pages": 16
   },
   {
    "id": "l6-s4-diapo-15",
@@ -8399,7 +8406,40 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 4 · Au commencement… : les récits des origines",
-   "pages": 12
+   "pages": 5
+  },
+  {
+   "id": "l6-s4-diapo-16",
+   "titre": "Diaporama · Séance 16",
+   "desc": "À projeter pendant la séance 16.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 7
+  },
+  {
+   "id": "l6-s4-diapo-17",
+   "titre": "Diaporama · Séance 17",
+   "desc": "À projeter pendant la séance 17.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 5
+  },
+  {
+   "id": "l6-s4-diapo-18",
+   "titre": "Diaporama · Séance 18",
+   "desc": "À projeter pendant la séance 18.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 7
   },
   {
    "id": "l6-s4-diapo-19",
@@ -8410,7 +8450,29 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 4 · Au commencement… : les récits des origines",
-   "pages": 7
+   "pages": 6
+  },
+  {
+   "id": "l6-s4-diapo-20",
+   "titre": "Diaporama · Séance 20",
+   "desc": "À projeter pendant la séance 20.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 5
+  },
+  {
+   "id": "l6-s4-diapo-21",
+   "titre": "Diaporama · Séance 21",
+   "desc": "À projeter pendant la séance 21.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 6
   },
   {
    "id": "l6-s4-diapo-22",
@@ -8421,7 +8483,18 @@
    ],
    "ext": "pdf",
    "rub": "Séquence 4 · Au commencement… : les récits des origines",
-   "pages": 11
+   "pages": 9
+  },
+  {
+   "id": "l6-s4-diapo-24",
+   "titre": "Diaporama · Séance 24",
+   "desc": "À projeter pendant la séance 24.",
+   "niv": [
+    "6"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 4 · Au commencement… : les récits des origines",
+   "pages": 3
   },
   {
    "id": "l6-s4-carte-identite-cases",
