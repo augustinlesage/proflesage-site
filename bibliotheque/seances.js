@@ -12,6 +12,8 @@ const G = svg('<path d="m15 5-7 7 7 7"/>'), DR = svg('<path d="m9 5 7 7-7 7"/>')
 const PLEIN = svg('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'), LARG = svg('<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>'), TEL = svg('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>');
 /* documents du professeur : en plein écran, les flèches ne les montrent jamais à la classe */
 const RESERVE = d => d.ext === "md" || /corrig|grille-notation|grille de notation|conduite|bilan-68/i.test(d.id + " " + d.titre);
+/* page Langue › Chantiers (01/01/2027) : une partie « C3 · titre » par chantier, conduite.md en vue d’ensemble, deux séances */
+const CH = "p-langue-chantiers", nomRub = r => r.replace(/^C(\d) · /, "Chantier" + INS + "$1 · ");
 const court = t => t.replace(/^Fiche · (Fiche \d+ — )?/, "").replace(/^Diaporama · /, "");
 const numFiche = t => (/^Fiche · Fiche (\d+)/.exec(t) || [])[1];
 
@@ -32,6 +34,7 @@ function pdf(url, cle){
    Renvoie {sequence(rub)}, appelé par ce filtre ("" : progression de l'année). */
 function monter(z, ctx){
   const {D, choix, garder} = ctx, {esc, mdSup, md2html, mdTexte} = ctx.outils, sup = t => mdSup(esc(t));
+  const chant = ctx.page === CH, nomDoc = t => chant ? court(t).replace(/^C\d · /, "") : court(t);
   const parId = new Map(D.docs.map(d => [d.id, d]));
   const lier = x => typeof x === "string" ? parId.get(x) : Object.assign({desc: "", rub: "", taille: 1, lire: true}, x);
   /* ---------- plan : une entrée « Vue d’ensemble » par séquence, puis ses séances ---------- */
@@ -41,9 +44,9 @@ function monter(z, ctx){
   SQ.sort((a, b) => (a.rub ? 1 : 0) - (b.rub ? 1 : 0)).forEach(s => {
     s.seances.sort((a, b) => a.sea.n - b.sea.n);
     const pris = new Set(s.seances.flatMap(d => d.sea.liens.map(x => typeof x === "string" ? x : x.page + x.id)));
-    const reste = s.autres.filter(d => !pris.has(d.id)), vue = reste.find(d => /-sequence$/.test(d.id)) || (s.rub ? null : reste.find(d => d.ext === "md"));
+    const reste = s.autres.filter(d => chant || !pris.has(d.id)), vue = reste.find(d => /-(sequence|conduite)$/.test(d.id)) || (s.rub ? null : reste.find(d => d.ext === "md"));
     s.entrees = [];
-    if(reste.length) s.entrees.push({k: (s.rub ? s.seances[0] ? s.seances[0].id.replace(/-seance-\d+$/, "") : s.rub : "annee") + "-vue", titre: s.rub ? "Vue d’ensemble" : "Progression de l’année", md: vue, docs: reste.filter(d => d !== vue), s});
+    if(reste.length) s.entrees.push({k: (s.rub ? s.seances[0] ? s.seances[0].id.replace(/-seance-\d+$/, "") : s.rub : "annee") + "-vue", titre: s.rub ? "Vue d’ensemble" : chant ? "Chantiers de grammaire" : "Progression", md: vue, docs: reste.filter(d => d !== vue), s});
     s.seances.forEach(d => s.entrees.push({k: d.id, n: d.sea.n, titre: d.titre.replace(/^Séance \d+\s*—\s*/, ""), md: d, docs: d.sea.liens.map(lier).filter(Boolean), sem: d.sea.sem, du: d.sea.du, s}));
     E.push(...s.entrees);
   });
@@ -61,7 +64,7 @@ function monter(z, ctx){
   z.innerHTML = '<div class="sea"><nav class="sea-l" aria-label="Séances">' + SQ.filter(s => s.entrees.length).map(s => {
       const li = s.entrees.map(e => '<li><button type="button" data-e="' + esc(e.k) + '"><span class="sea-n">' + (e.n || "") + '</span><span class="sea-t">' + sup(e.titre) + (e.sem ? '<small>' + (cette(e) ? "Cette semaine · " : "") + e.sem + '</small>' : "") + '</span></button></li>').join("");
       if(!s.rub) return '<div class="sea-sq" data-sq=""><ol>' + li + '</ol></div>';
-      const [a, b] = s.rub.split(" · ");
+      const [a, b] = nomRub(s.rub).split(" · ");
       return '<div class="sea-sq" data-sq="' + esc(s.rub) + '"><p class="sea-sqt"><b>' + esc(a) + '</b>' + (b ? '<span>' + esc(b) + '</span>' : "") + '</p><ol>' + li + '</ol></div>';
     }).join("") + '</nav><section class="sea-p" tabindex="-1"></section></div>';
   const racine = z.firstElementChild, P = racine.querySelector(".sea-p");
@@ -78,7 +81,7 @@ function monter(z, ctx){
   }
   async function panneau(){
     const e = cour, i = E.indexOf(e), moi = ++jeton;
-    const [a] = e.s.rub.split(" · ");
+    const [a] = nomRub(e.s.rub).split(" · ");
     P.innerHTML = '<header class="sea-h"><button type="button" class="dpg-b sea-ret" data-retour>' + "Toutes les séances" + '</button><div class="sea-ht"><p class="sea-m">' + [esc(a), e.n ? "séance" + INS + e.n : "", e.sem ? "semaine du" + INS + e.sem : "", e.du ? esc(e.du).replace(/ /g, INS) : ""].filter(Boolean).join(" · ") + '</p><h3>' + sup(e.titre) + '</h3></div>'
       + '<span class="sea-nav"><button type="button" data-seance="-1"' + (i > 0 ? "" : " disabled") + ' title="Séance précédente" aria-label="Séance précédente">' + G + '</button><button type="button" data-seance="1"' + (i < E.length - 1 ? "" : " disabled") + ' title="Séance suivante" aria-label="Séance suivante">' + DR + '</button></span></header>'
       + '<div class="sea-o"></div><div class="sea-c" aria-live="polite"><p class="dpg-x">Chargement…</p></div>';
@@ -96,7 +99,7 @@ function monter(z, ctx){
       M.forEach(s => { const k = s.indexOf("\n"), titre = s.slice(0, k < 0 ? undefined : k).trim(), corps = k < 0 ? "" : s.slice(k + 1).trim(); SEC.push({titre, corps}); });
       const d = SEC.find(s => /^Documents/.test(s.titre)); SEC = SEC.filter(s => s !== d); cour.mat = d ? d.corps : "";
       const r = SEC.find(s => /^Déroulé/.test(s.titre)); if(r){ SEC = [r].concat(SEC.filter(s => s !== r)); r.titre = "Déroulé"; r.corps = tete + "\n\n" + r.corps; } else if(tete) SEC.unshift({titre: "Présentation", corps: tete});
-    } else SEC.push({titre: /^Vie de classe/.test(cour.s.rub) ? "Programme de l’année" : cour.s.rub ? "Plan de la séquence" : "Calendrier", corps: t.replace(/^# .*$/m, "")});
+    } else SEC.push({titre: /^Vie de classe/.test(cour.s.rub) ? "Programme de l’année" : chant ? (cour.s.rub ? "Conduite du chantier" : "Présentation") : cour.s.rub ? "Plan de la séquence" : "Calendrier", corps: t.replace(/^# .*$/m, "")});
     SEC.forEach((s, i) => { s.k = "s" + i; });
     ITEMS = cour.docs.slice().sort((a, b) => RESERVE(a) - RESERVE(b));
     const tr = SEC.find(s => /^Trace écrite/.test(s.titre));
@@ -112,12 +115,12 @@ function monter(z, ctx){
     if(o === "docs") return lecteur(c);
     const s = SEC.find(x => x.k === o); c.innerHTML = s ? '<div class="dpg-md"><div class="dpg-mdc">' + md2html(s.corps, "sea-" + cour.k.replace(/[^\w-]/g, "") + s.k).html + '</div></div>' : '<p class="dpg-vide">Cette séance n’a pas de déroulé écrit.</p>';
     /* chaque document cité dans le texte ouvre le document */
-    c.querySelectorAll("code").forEach(n => { const k = n.textContent, d = ITEMS.findIndex(x => x.id.endsWith("-" + k)); if(d >= 0){ const b = document.createElement("button"); b.type = "button"; b.className = "dpg-lien"; b.dataset.doc = d; b.innerHTML = sup(court(ITEMS[d].titre)); n.replaceWith(b); } });
+    c.querySelectorAll("code").forEach(n => { const k = n.textContent, d = ITEMS.findIndex(x => x.id.endsWith("-" + k)); if(d >= 0){ const b = document.createElement("button"); b.type = "button"; b.className = "dpg-lien"; b.dataset.doc = d; b.innerHTML = sup(nomDoc(ITEMS[d].titre)); n.replaceWith(b); } });
     if(s && /^Déroulé/.test(s.titre) && ITEMS.length){ const l = document.createElement("div"); l.className = "sea-ch"; l.innerHTML = pastilles(-1); c.prepend(l); }
   }
 
   /* ---------- documents liés : pastilles, page affichée, flèches, plein écran ---------- */
-  const pastilles = r => ITEMS.map((d, i) => '<button type="button" data-doc="' + i + '"' + (i === r ? ' aria-current="true"' : "") + (RESERVE(d) ? ' class="sea-res" title="Pour le professeur"' : "") + '>' + (numFiche(d.titre) ? '<b>' + numFiche(d.titre) + '</b>' : /^Diaporama/.test(d.titre) ? '<b>Diaporama</b>' : "") + '<span>' + sup(court(d.titre)) + '</span></button>').join("");
+  const pastilles = r => ITEMS.map((d, i) => '<button type="button" data-doc="' + i + '"' + (i === r ? ' aria-current="true"' : "") + (RESERVE(d) ? ' class="sea-res" title="Pour le professeur"' : "") + '>' + (numFiche(d.titre) ? '<b>' + numFiche(d.titre) + '</b>' : /^Diaporama/.test(d.titre) ? '<b>Diaporama</b>' : "") + '<span>' + sup(nomDoc(d.titre)) + '</span></button>').join("");
   const MAT = () => cour.mat ? '<div class="sea-mat"><h4>À prévoir</h4><div class="dpg-md"><div class="dpg-mdc">' + md2html(cour.mat.replace(/`([\w-]+)`/g, (m, k) => { const d = ITEMS.find(x => x.id.endsWith("-" + k)); return d ? "**" + court(d.titre) + "**" : m; }), "mat").html + '</div></div></div>' : "";
   function lecteur(c){
     c.innerHTML = '<div class="sea-ch">' + pastilles(rang) + '</div><div class="sea-v" tabindex="0" aria-label="Document affiché. Flèches gauche et droite pour tourner les pages.">'
@@ -135,7 +138,7 @@ function monter(z, ctx){
   async function montrer(){
     const v = vis(); if(!v) return; const d = ITEMS[rang], moi = ++sens, zp = v.querySelector(".sea-z"), L = onPeut();
     P.querySelectorAll(".sea-ch [data-doc]").forEach(b => { +b.dataset.doc === rang ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"); });
-    v.querySelector(".sea-vt").innerHTML = sup(court(d.titre)); const tel = v.querySelector("[data-tel]"); tel.hidden = d.ext === "trace"; if(d.ext !== "trace"){ tel.href = ctx.lien(d, 1); tel.download = d.titre.replace(/[\\/:*?"<>|]+/g, " ").trim() + "." + d.ext; }
+    v.querySelector(".sea-vt").innerHTML = sup(nomDoc(d.titre)); const tel = v.querySelector("[data-tel]"); tel.hidden = d.ext === "trace"; if(d.ext !== "trace"){ tel.href = ctx.lien(d, 1); tel.download = d.titre.replace(/[\\/:*?"<>|]+/g, " ").trim() + "." + d.ext; }
     const compter = () => { v.querySelector(".sea-k").textContent = (pagesDe(d) > 1 ? "Page" + INS + pg + INS + "sur" + INS + pagesDe(d) : "") + (L.length > 1 && L.includes(rang) ? (pagesDe(d) > 1 ? " · " : "") + "document" + INS + (L.indexOf(rang) + 1) + INS + "sur" + INS + L.length : "");
       v.querySelector('[data-pas="-1"]').disabled = pg <= 1 && !L.some(i => i < rang); v.querySelector('[data-pas="1"]').disabled = pg >= pagesDe(d) && !L.some(i => i > rang); };
     v.classList.toggle("large", large); v.querySelector("[data-larg]").setAttribute("aria-pressed", String(large)); compter();
