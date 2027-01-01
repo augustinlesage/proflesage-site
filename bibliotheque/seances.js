@@ -87,7 +87,7 @@ function monter(z, ctx){
       M.forEach(s => { const k = s.indexOf("\n"), titre = s.slice(0, k < 0 ? undefined : k).trim(), corps = k < 0 ? "" : s.slice(k + 1).trim(); SEC.push({titre, corps}); });
       const d = SEC.find(s => /^Documents/.test(s.titre)); SEC = SEC.filter(s => s !== d); cour.mat = d ? d.corps : "";
       const r = SEC.find(s => /^Déroulé/.test(s.titre)); if(r){ SEC = [r].concat(SEC.filter(s => s !== r)); r.titre = "Déroulé"; r.corps = tete + "\n\n" + r.corps; } else if(tete) SEC.unshift({titre: "Présentation", corps: tete});
-    } else SEC.push({titre: cour.s.rub ? "Plan de la séquence" : "Calendrier", corps: t.replace(/^# .*$/m, "")});
+    } else SEC.push({titre: /^Vie de classe/.test(cour.s.rub) ? "Programme de l’année" : cour.s.rub ? "Plan de la séquence" : "Calendrier", corps: t.replace(/^# .*$/m, "")});
     SEC.forEach((s, i) => { s.k = "s" + i; });
     ITEMS = cour.docs.slice().sort((a, b) => RESERVE(a) - RESERVE(b));
     const tr = SEC.find(s => /^Trace écrite/.test(s.titre));
@@ -108,7 +108,7 @@ function monter(z, ctx){
   }
 
   /* ---------- documents liés : pastilles, page affichée, flèches, plein écran ---------- */
-  const pastilles = r => ITEMS.map((d, i) => '<button type="button" data-doc="' + i + '"' + (i === r ? ' aria-current="true"' : "") + (RESERVE(d) ? ' class="sea-res" title="Pour le professeur"' : "") + '>' + (numFiche(d.titre) ? '<b>' + numFiche(d.titre) + '</b>' : /^Diaporama/.test(d.titre) ? '<b>Diaporama</b>' : "") + sup(court(d.titre)) + '</button>').join("");
+  const pastilles = r => ITEMS.map((d, i) => '<button type="button" data-doc="' + i + '"' + (i === r ? ' aria-current="true"' : "") + (RESERVE(d) ? ' class="sea-res" title="Pour le professeur"' : "") + '>' + (numFiche(d.titre) ? '<b>' + numFiche(d.titre) + '</b>' : /^Diaporama/.test(d.titre) ? '<b>Diaporama</b>' : "") + '<span>' + sup(court(d.titre)) + '</span></button>').join("");
   const MAT = () => cour.mat ? '<div class="sea-mat"><h4>À prévoir</h4><div class="dpg-md"><div class="dpg-mdc">' + md2html(cour.mat.replace(/`([\w-]+)`/g, (m, k) => { const d = ITEMS.find(x => x.id.endsWith("-" + k)); return d ? "**" + court(d.titre) + "**" : m; }), "mat").html + '</div></div></div>' : "";
   function lecteur(c){
     c.innerHTML = '<div class="sea-ch">' + pastilles(rang) + '</div><div class="sea-v" tabindex="0" aria-label="Document affiché. Flèches gauche et droite pour tourner les pages.">'

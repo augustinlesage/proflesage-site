@@ -278,7 +278,7 @@ function monter(z){
   async function vueSeances(vue){
     z.querySelectorAll(".dpg-t [data-s]").forEach(b => { b.parentElement.hidden = true; });
     if(!window.SEANCES){
-      vue.innerHTML = '<p class="dpg-x">Chargement…</p>'; const B = MOI.replace(/documents\.js.*$/, ""), V = "?v=1";
+      vue.innerHTML = '<p class="dpg-x">Chargement…</p>'; const B = MOI.replace(/documents\.js.*$/, ""), V = "?v=2";
       if(!document.querySelector("link[data-sea]")){ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = B + "seances.css" + V; l.dataset.sea = ""; document.head.append(l); }
       try{ await new Promise((oui, non) => { const s = document.createElement("script"); s.src = B + "seances.js" + V; s.onload = oui; s.onerror = non; document.head.append(s); }); }
       catch(e){ vue.innerHTML = '<p role="alert">La vue par séance ne se charge pas. Recharge la page.</p>'; return; }
