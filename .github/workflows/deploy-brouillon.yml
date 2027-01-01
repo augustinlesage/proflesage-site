@@ -35,13 +35,13 @@ jobs:
         env:
           POESIE_CLE: ${{ secrets.POESIE_CLE }}
         run: |
-          rm -f _brouillon/labo/api/poesie-textes.json.enc _brouillon/labo/api/critiques-lj.json.enc _brouillon/labo/api/documents-base.tar.enc _brouillon/labo/api/fiches-completes.json.enc
+          rm -f _brouillon/labo/api/poesie-textes.json.enc _brouillon/labo/api/critiques-lj.json.enc _brouillon/labo/api/documents-base*.tar.enc _brouillon/labo/api/fiches-completes.json.enc
           if [ -z "$POESIE_CLE" ]; then echo "Secret POESIE_CLE absent : les textes sous droits restent réservés sans texte."; exit 0; fi
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in labo/api/poesie-textes.json.enc -out _brouillon/labo/api/poesie-textes.json -pass env:POESIE_CLE
           python3 -c "import json;print('poèmes protégés :', len(json.load(open('_brouillon/labo/api/poesie-textes.json'))))"
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in labo/api/critiques-lj.json.enc -out _brouillon/labo/api/critiques-lj.json -pass env:POESIE_CLE
           python3 -c "import json;print('critiques complètes :', len(json.load(open('_brouillon/labo/api/critiques-lj.json'))))"
-          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in labo/api/documents-base.tar.enc -pass env:POESIE_CLE | tar -xf - -C _brouillon/labo/api
+          for a in labo/api/documents-base*.tar.enc; do openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in "$a" -pass env:POESIE_CLE | tar -xf - -C _brouillon/labo/api; done
           echo "fiches de départ : $(ls _brouillon/labo/api/documents-base | wc -l)"
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in labo/api/fiches-completes.json.enc -out _brouillon/labo/api/fiches-completes.json -pass env:POESIE_CLE
           python3 -c "import json;print('fiches de l’Aide complètes (enseignant) :', len(json.load(open('_brouillon/labo/api/fiches-completes.json'))))"
