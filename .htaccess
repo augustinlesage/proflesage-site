@@ -26,7 +26,7 @@ RewriteRule ^(.*)$ https://proflesage.fr/$1 [R=301,L]
     Header set Cache-Control "no-cache"
   </FilesMatch>
   # la barre latérale commune (Lire, Laboratoire, Mots nouveaux) et la fenêtre de connexion : sinon Safari garde l’ancienne version un quart d’heure
-  <FilesMatch "^(classe-nav|connexion)\.js$">
+  <FilesMatch "^(classe-nav|connexion|vue-eleve)\.js$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
