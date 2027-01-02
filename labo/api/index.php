@@ -61,19 +61,24 @@ function avecCode(): bool { return (config()['code_connexion'] ?? true) !== fals
 
 /* ---------------------------- fichiers JSON ---------------------------- */
 function chemin(string $rel): string { return dossier() . '/' . $rel; }
+/* « Vue élève » (Augustin, 02/01/2027) : l'enseignant regarde le site comme un élève, avec un jeton « v1 » donné par prof/vue-eleve.
+   Dès qu'un tel jeton est lu, plus rien n'est écrit : ecrireJ() et ajouterJournal() ne font rien, les réponses restent normales.
+   Un élève qui ne s'est jamais connecté est montré avec une progression vide. */
+function enVue(): bool { return !empty($GLOBALS['VUE_ELEVE']); }
 function lireJ(string $rel, $defaut = null) {
-  $f = chemin($rel); if (!is_file($f)) return $defaut;
+  $f = chemin($rel); if (!is_file($f)) return enVue() && $rel === $GLOBALS['VUE_ELEVE'] ? ['etat' => ['labo' => new stdClass(), 'fc' => new stdClass()], 'pv' => 0] : $defaut;
   $h = fopen($f, 'r'); flock($h, LOCK_SH); $t = stream_get_contents($h); flock($h, LOCK_UN); fclose($h);
   $v = json_decode((string) $t, true); return $v === null ? $defaut : $v;
 }
 function ecrireJ(string $rel, $v): void {
+  if (enVue()) return;
   $f = chemin($rel); if (!is_dir(dirname($f))) mkdir(dirname($f), 0700, true);
   $tmp = $f . '.' . bin2hex(random_bytes(4)) . '.tmp';
   file_put_contents($tmp, json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
   rename($tmp, $f);
 }
 function ajouterJournal(string $cl, string $el, array $evts): void {
-  if (!$evts) return;
+  if (!$evts || enVue()) return;
   $f = chemin("journal/$cl/$el.jsonl"); if (!is_dir(dirname($f))) mkdir(dirname($f), 0700, true);
   $t = ''; foreach ($evts as $e) $t .= json_encode($e, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n";
   file_put_contents($f, $t, FILE_APPEND | LOCK_EX);
@@ -218,8 +223,8 @@ function classeParId($id): ?array { foreach (classes()['list'] as $c) if ($c['id
 function eleveDe(?array $c, $id): ?array { if (!$c) return null; foreach ($c['eleves'] as $e) if ($e['id'] === $id) return $e; return null; }
 function recRel(string $cl, string $el): string { return "eleves/$cl/$el.json"; }
 
-function jeton(string $cl, string $el, int $pv): string {
-  $exp = (int) round(microtime(true) * 1000) + JOURS_JETON * 86400000; $base = "k1.$cl.$el.$pv.$exp";
+function jeton(string $cl, string $el, int $pv, bool $vue = false): string {
+  $exp = (int) round(microtime(true) * 1000) + ($vue ? 4 * 3600000 : JOURS_JETON * 86400000); $base = ($vue ? 'v1' : 'k1') . ".$cl.$el.$pv.$exp";
   return $base . '.' . signe($base);
 }
 /* Code secret de l’élève (un seul, pour la connexion et « Mes bilans », 23/11/2026) : haché avec le secret du serveur.
@@ -243,9 +248,10 @@ function echecCode(array &$rec, float $now): void {
 const MSG_BLOQUE = 'Trop d’essais. Réessaie dans %d min ou demande à ton professeur.';
 function lireJeton($t): ?array {
   /* k1 : jetons donnés après le code secret (23/11/2026) ; les jetons plus anciens, donnés sans code, ne servent plus */
-  $p = explode('.', chaine($t)); if (count($p) !== 6 || $p[0] !== 'k1') return null;
+  $p = explode('.', chaine($t)); if (count($p) !== 6 || ($p[0] !== 'k1' && $p[0] !== 'v1')) return null;
   $base = implode('.', array_slice($p, 0, 5));
   if (!hash_equals(signe($base), $p[5]) || (float) $p[4] < microtime(true) * 1000) return null;
+  if ($p[0] === 'v1') $GLOBALS['VUE_ELEVE'] = recRel($p[1], $p[2]); /* vue élève : lecture seule */
   return ['cl' => $p[1], 'el' => $p[2], 'pv' => (int) $p[3]];
 }
 function etatPropre($e): array {
@@ -943,6 +949,12 @@ function prof(string $action, array $body): void {
     $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; if (!okId($cl) || !okId($el)) erreur('Élève inconnu.');
     $K = lireJ('cahier-comport.json', []);
     repondre(['badges' => badgesEleve($cl, $el), 'comport' => $K['eleves'][$el] ?? null, 'date' => $K['date'] ?? null]);
+  }
+  /* « Vue élève » (02/01/2027) : tout ce qu'il faut pour ouvrir le site comme cet élève ; rien n'est écrit, pas même « vu » */
+  if ($action === 'vue-eleve') {
+    $cl = $body['cl'] ?? ''; $el = $body['el'] ?? ''; $c = okId($cl) ? classeParId($cl) : null; $e = okId($el) ? eleveDe($c, $el) : null; if (!$e) erreur('Élève inconnu.', 404);
+    $rec = lireJ(recRel($cl, $el)) ?: [];
+    repondre(['jeton' => jeton($cl, $el, (int) ($rec['pv'] ?? 0), true), 'etat' => etatPropre($rec['etat'] ?? []), 'prenom' => $e['prenom'], 'classe' => $c['nom'], 'cl' => $cl, 'el' => $el]);
   }
   if ($action === 'nouveautes') {
     $now = maintenant(); $depuis = chaine($body['depuis'] ?? '');
