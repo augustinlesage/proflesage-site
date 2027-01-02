@@ -138,3 +138,26 @@ button.lec-ill:hover{border-color:var(--fa)}
 
 /* titres du carnet aux polices des feuilles (31/12/2026) */
 html:not(.dys) .lec-tk{font-family:var(--tk,var(--f-titre)),var(--f-titre)}html:not(.dys) .lec-fam .lec-tk{font-size:1.4rem;font-weight:400}html:not(.dys) h3.lec-tk{font-weight:400}
+
+/* atelier « Pourquoi faut-il lire ? » (02/01/2027) */
+.al-seg{margin-bottom:14px;scroll-margin-top:72px}
+.al-ecran{gap:16px}
+.al-ecran .lec-nav.haut{background:none;padding:0;border:0}
+.al-texte{margin:0;padding:2px 0 2px 16px;border-left:3px solid var(--g)}
+.al-texte p{font-size:1.06rem;line-height:1.6}
+.al-texte footer{margin-top:6px;font-size:.88rem;color:var(--muted)}
+.al-decale{display:inline-block;padding-left:4em}
+.al-ecran .lec-acts{display:flex;flex-direction:column;gap:12px}
+.al-ecran .lec-acts h3{font:700 1.1rem/1.3 var(--f-titre);color:var(--g)}
+.al-aff{font-size:1rem}
+.al-retour{background:color-mix(in srgb,var(--g) 8%,var(--card));border-radius:10px;padding:10px 14px}
+.al-retour[hidden]{display:none}
+.al-debuts{display:grid;gap:10px}
+.al-debuts .lec-carte{padding:12px 16px;line-height:1.5}
+.al-debuts .lec-carte small{color:var(--muted)}
+.al-debuts .lec-carte[aria-pressed="true"]{border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}
+.al-compare:empty{display:none}
+.al-prof{margin-bottom:16px;max-width:760px}
+.al-prof summary{cursor:pointer}
+.al-prof ul{margin:10px 0;padding-left:20px;display:grid;gap:8px;line-height:1.5}
+@media (max-width:600px){.al-seg button{padding:5px 10px}.al-decale{padding-left:2em}}
