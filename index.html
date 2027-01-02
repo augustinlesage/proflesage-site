@@ -1078,7 +1078,7 @@ html.livret-mesure #impression{display:block;position:absolute;left:-10000px;top
 </template>
 
 <template data-page="p-lecture-quart-d-heure-lecture">
-<p class="chapo">«&#8239;Pourquoi faut-il lire&#8239;?&#8239;» Voilà une vraie question, et elle mérite mieux qu’un «&#8239;parce que&#8239;». Cet atelier de cinq quarts d’heure t’aide à trouver ta réponse.</p>
+<p class="chapo">«&#8239;Pourquoi faut-il lire&#8239;?&#8239;» Voilà une vraie question, et elle mérite mieux qu’un «&#8239;parce que&#8239;». Cet atelier de neuf quarts d’heure t’aide à trouver ta réponse.</p>
 <div class="lec" data-atelier-lire><p>Chargement…</p></div>
 </template>
 <template data-page="p-prolongements-histoire-des-arts">
@@ -1854,7 +1854,7 @@ function preparerContenu(z){
   const lec = z.querySelector("[data-lecture]");
   if(lec){
     const R = SUR_SITE ? "" : SITE, ctx = {compte: COMPTE, prof: PROF};
-    if(!document.getElementById("lec-css")){ const l = document.createElement("link"); l.id = "lec-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/lecture.css?v=6"; document.head.appendChild(l); }
+    if(!document.getElementById("lec-css")){ const l = document.createElement("link"); l.id = "lec-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/lecture.css?v=7"; document.head.appendChild(l); }
     if(window.LECTURE) window.LECTURE.monter(lec, ctx);
     else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/lecture.js?v=7"; sc.onload = ()=>{ const b = document.querySelector("[data-lecture]"); if(b && window.LECTURE) window.LECTURE.monter(b, ctx); }; document.head.appendChild(sc); }
   }
@@ -1862,9 +1862,9 @@ function preparerContenu(z){
   const atl = z.querySelector("[data-atelier-lire]");
   if(atl){
     const R = SUR_SITE ? "" : SITE, ctx = {compte: COMPTE, prof: PROF};
-    if(!document.getElementById("lec-css")){ const l = document.createElement("link"); l.id = "lec-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/lecture.css?v=6"; document.head.appendChild(l); }
+    if(!document.getElementById("lec-css")){ const l = document.createElement("link"); l.id = "lec-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/lecture.css?v=7"; document.head.appendChild(l); }
     if(window.ATELIER_LIRE) window.ATELIER_LIRE.monter(atl, ctx);
-    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/atelier-lire.js?v=1"; sc.onload = ()=>{ const b = document.querySelector("[data-atelier-lire]"); if(b && window.ATELIER_LIRE) window.ATELIER_LIRE.monter(b, ctx); }; document.head.appendChild(sc); }
+    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/atelier-lire.js?v=2"; sc.onload = ()=>{ const b = document.querySelector("[data-atelier-lire]"); if(b && window.ATELIER_LIRE) window.ATELIER_LIRE.monter(b, ctx); }; document.head.appendChild(sc); }
   }
   /* Programme de l’année (01/01/2027) : module chargé à la demande (bibliotheque/programme.js + programme.css), données dans la base de documents */
   const pga = z.querySelector("[data-programme]");
