@@ -1,6 +1,6 @@
 /* « Le cinéma au collège » (demande d'Augustin, 02/01/2027), sur le modèle de « Lire au collège ».
    Données : films.js. Carnet : localStorage « cinema.carnet » et, pour un élève connecté, son dossier (action biblio-lecture, module « cinema »).
-   Aucune affiche ni image de film : les vignettes et les dessins sont faits pour le site. */
+   Une image par film : images/<id>.webp (560 × 350), photogrammes des dossiers pédagogiques et des bandes-annonces (sources dans la page « Sources »). */
 (function(){
 "use strict";
 const F = window.FILMS, NB = "\u202f", $ = s => document.querySelector(s);
@@ -53,8 +53,8 @@ const compteur = () => { $("#count").textContent = F.filter(f => C.f[f.id]).leng
 /* ---------- morceaux ---------- */
 const duree = m => m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + String(m % 60).padStart(2, "0") : "");
 const coul = f => (ENT[f.e[0]] || [])[2] || "#373e56";
-const pel = f => `<span class="pel" style="--c:${coul(f)}"><b>${f.t}</b></span>`;
-const tuile = f => `<a class="tile" href="#film-${f.id}">${pel(f)}<span class="a">${f.r}, ${f.an}</span><span class="n">${f.anim ? "Animation · " : ""}dès la ${CL[f.n]}</span></a>`;
+const pel = f => `<span class="pel" style="--c:${coul(f)}"><img src="images/${f.id}.webp" width="560" height="350" alt="" loading="lazy" decoding="async"></span>`;
+const tuile = f => `<a class="tile" href="#film-${f.id}">${pel(f)}<b class="t">${f.t}</b><span class="a">${f.r}, ${f.an}</span><span class="n">${f.anim ? "Animation · " : ""}dès la ${CL[f.n]}</span></a>`;
 const grille = L => L.length ? `<div class="grid films">${L.map(tuile).join("")}</div>` : `<p class="empty">Aucun film ne correspond. Enlève un filtre.</p>`;
 const ic = {guide: '<path d="M9 9a3 3 0 1 1 4 2.800c-.7.300-1 .9-1 1.700M12 17h0"/><circle cx="12" cy="12" r="10"/>', prog: '<path d="M4 5h16M4 12h16M4 19h10"/>', anim: '<path d="m4 20 4-1L20 7l-3-3L5 16z"/>', muet: '<path d="M4 9v6h4l5 4V5L8 9zM17 9l4 6M21 9l-4 6"/>', oeil: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', de: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h0M15 15h0M12 12h0"/>'};
 const way = (h, i, t, d, m) => `<a class="way${m ? " main" : ""}" href="${h}"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[i]}</svg></span><span><b>${t}</b><span>${d}</span></span></a>`;
@@ -87,7 +87,7 @@ V.films = a => { if(a) R = {q: "", n: "", h: "", g: a === "anime" ? "a" : a === 
 
 V.film = id => { const f = F.find(x => x.id === id); if(!f) return V.films(); const c = C.f[id];
   const src = {e: "École et cinéma 2026-2027", c: "Collège au cinéma", l: "Lycéens et apprentis au cinéma"};
-  return `<article class="card"><div class="film"><div>${pel(f)}<ul class="faits"><li>${f.pays}, ${f.an}</li><li>${duree(f.min)}${f.anim ? ", animation" : ""}${f.muet ? ", muet" : ""}${f.nb ? ", noir et blanc" : ""}</li><li>Conseillé dès la ${CL[f.n]}</li>${f.src ? `<li>Choisi pour les classes : ${[...f.src].map(s => src[s]).join(", ")}</li>` : ""}</ul></div>
+  return `<article class="card"><div class="film"><div>${pel(f).replace('alt=""', `alt="Une image du film"`)}<ul class="faits"><li>${f.pays}, ${f.an}</li><li>${duree(f.min)}${f.anim ? ", animation" : ""}${f.muet ? ", muet" : ""}${f.nb ? ", noir et blanc" : ""}</li><li>Conseillé dès la ${CL[f.n]}</li>${f.src ? `<li>Choisi pour les classes : ${[...f.src].map(s => src[s]).join(", ")}</li>` : ""}</ul></div>
   <div><h1><em>${f.t}</em></h1><p class="by">${f.r}</p><p>${f.p}</p>${f.a ? `<p class="alerte"><b>À savoir avant</b>${f.a}</p>` : ""}
   <div class="oeil"><h3>Ouvre l’œil : ${MOTS[f.mot][0].toLowerCase()}</h3><p>${f.q}</p><p><a href="#regarder-${f.mot}">Revoir ce mot du cinéma</a></p></div>
   <h3>Du film au livre</h3><p>${f.l}</p><h3>En français</h3><p>${f.e.map(e => `<a class="tag" style="text-decoration:none" href="#programme-${e[0]}">${CL[e[0]]} · ${ENT[e][0]}</a>`).join(" ")}</p>
@@ -105,7 +105,7 @@ V.regarder = a => `<div class="card"><h1>Apprendre à regarder</h1><p class="sub
 V["ma-liste"] = () => { const L = F.filter(f => C.f[f.id]), vu = f => C.f[f.id].im || C.f[f.id].av || C.f[f.id].ou; const li = f => `<li><div class="info"><a href="#film-${f.id}"><em>${f.t}</em></a><br><span class="note">${f.r}, ${f.an}</span></div><button type="button" class="x" data-retire="${f.id}">Retirer</button></li>`;
   const A = L.filter(f => !vu(f)), B = L.filter(vu);
   return `<div class="card"><h1>Mon carnet de spectateur</h1>${L.length ? `${A.length ? `<h2>À voir</h2><ul class="list">${A.map(li).join("")}</ul>` : ""}${B.length ? `<h2 style="margin-top:24px">Mes pages remplies</h2><ul class="list">${B.map(li).join("")}</ul>` : ""}` : `<p>Ton carnet est vide. Ouvre un film et clique sur « Ajouter à mon carnet ». Après la séance, tu écriras ici ce que tu en gardes.</p><p class="tools"><a class="btn primary" href="#guide">Trouver un film</a></p>`}</div>`; };
-V.credits = () => `<div class="card credits"><h1>Sources et remarques</h1><p>Les titres, les dates et les durées viennent des catalogues du Centre national du cinéma et d’Unifrance. Les durées sont arrondies. Les textes, les questions et les dessins ont été faits pour ce site. Aucune affiche n’est reproduite.</p>
+V.credits = () => `<div class="card credits"><h1>Sources et remarques</h1><p>Les titres, les dates et les durées viennent des catalogues du Centre national du cinéma et d’Unifrance. Les durées sont arrondies. Les textes, les questions et les dessins ont été faits pour ce site. Les images des films appartiennent à leurs ayants droit. Elles sont montrées en petit format, pour donner envie de voir le film et pour apprendre à le regarder. Elles viennent des dossiers de <a href="https://transmettrelecinema.com/">Transmettre le cinéma</a>, de <a href="https://nanouk-ec.com/">Nanouk</a> et des bandes-annonces.</p>
   <ul><li><a href="https://transmettrelecinema.com/media/2026-27/EEC-2026-2027.pdf">Catalogue <em>École et cinéma</em> 2026-2027</a></li><li><a href="https://www.archipel-lucioles.fr/sites/default/files/2021-01/CNC-catalogue%20coll%C3%A8ge%20et%20cin%C3%A9ma-2021-2022.pdf">Catalogue <em>Collège au cinéma</em> 2021-2022</a></li><li><a href="https://www.cnc.fr/cinema/actualites/ma-classe-au-cinema--les-nouveaux-films-de-la-rentree-20262027_2650188"><em>Ma classe au cinéma</em>, les nouveaux films de 2026-2027</a></li><li><a href="https://www.cnc.fr/professionnels/enseignants/college-au-cinema/dossiers-maitre">Les dossiers du CNC pour les enseignants</a></li></ul>
   <h2>La classe conseillée</h2><p>C’est un conseil de professeur, pas une règle. Lis « À savoir avant », et choisis le film avec un adulte de ta famille.</p><h2>Où voir ces films ?</h2><p>Au cinéma, à la médiathèque, au CDI ou à la télévision. Demande d’abord au professeur documentaliste.</p></div>`;
 

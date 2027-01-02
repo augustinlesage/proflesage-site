@@ -161,14 +161,13 @@ ul.list .info a{text-decoration:none;font-weight:700}
 
 /* ---------- cinéma */
 .hero .ill.nuit{aspect-ratio:4/5;background:#373e56}.hero .ill.nuit svg{width:100%;height:100%;display:block}
-.pel{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--c,#373e56);color:#fff;padding:20px 12px;display:flex;flex-direction:column;justify-content:center;text-align:center;transition:transform .12s}
-.pel::before,.pel::after{content:"";position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,transparent 0 7px,rgba(255,255,255,.55) 7px 15px,transparent 15px 20px);background-size:20px 6px;background-repeat:repeat-x;background-position:0 3px}
-.pel::before{top:0}.pel::after{bottom:0}
-.pel b{font-family:var(--font-display);font-weight:600;font-size:17px;line-height:1.15;overflow-wrap:break-word}
+.pel{position:relative;display:block;aspect-ratio:8/5;border-radius:10px;overflow:hidden;background:var(--c,#373e56);transition:transform .12s}
+.pel img{width:100%;height:100%;object-fit:cover;display:block}
+.tile b.t{font-family:var(--font-display);font-weight:600;font-size:18px;line-height:1.2;overflow-wrap:break-word}
 .tile:hover .pel{transform:translateY(-3px)}
 .films{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
-.film{display:grid;grid-template-columns:260px 1fr;gap:26px;align-items:start}
-.film .pel b{font-size:24px}.film h1{font-size:clamp(28px,4.4vw,38px);margin-bottom:.1em}
+.film{display:grid;grid-template-columns:340px 1fr;gap:26px;align-items:start}
+.film h1{font-size:clamp(28px,4.4vw,38px);margin-bottom:.1em}
 .film .by{color:var(--sage);font-weight:600;margin-bottom:10px}
 .film h3{margin:18px 0 4px;font-size:19px}
 .faits{list-style:none;margin:12px 0 0;padding:0;font-size:15px;color:var(--ink-navy)}.faits li{padding:5px 0;border-top:1px dashed var(--clay)}
@@ -184,7 +183,7 @@ ul.list .info a{text-decoration:none;font-weight:700}
 .choices button.choice:hover{background:var(--sun-bright)}
 .choice .to{flex:none;font-size:14px;color:var(--sage)}
 .nbres{color:var(--sage);margin:0 0 14px}
-@media (max-width:700px){.search{min-width:0;flex-basis:100%}nav.main{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}nav.main a{white-space:nowrap}.film{grid-template-columns:1fr;gap:16px}.film .pel{max-width:300px}.films{grid-template-columns:repeat(auto-fill,minmax(135px,1fr))}.pel b{font-size:15px}}
+@media (max-width:700px){.search{min-width:0;flex-basis:100%}nav.main{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}nav.main a{white-space:nowrap}.film{grid-template-columns:1fr;gap:16px}.films{grid-template-columns:repeat(auto-fill,minmax(135px,1fr))}.tile b.t{font-size:16px}}
 @media print{#side,.cn-menu-b,.toast,.nonimp{display:none!important}.card{border:0;padding:0}.carnet textarea{border-color:#999;min-height:42mm}}
 </style>
 </head>
@@ -197,8 +196,8 @@ ul.list .info a{text-decoration:none;font-weight:700}
 <div class="floor" aria-hidden="true"></div>
 <footer class="foot"><div class="wrap"><span><em>Le cinéma au collège</em> · La classe de M. Lesage · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA</a></span><a href="#credits">Sources et remarques</a></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="/cinema/films.js?v=1"></script>
-<script src="/cinema/cinema.js?v=1"></script>
+<script src="/cinema/films.js?v=2"></script>
+<script src="/cinema/cinema.js?v=2"></script>
 <script src="/classe-nav.js"></script>
 </body>
 </html>
