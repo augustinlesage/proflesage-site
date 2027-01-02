@@ -11791,5 +11791,993 @@
    ],
    "ext": "json"
   }
+ ],
+ "p-litterature-5--progression": [
+  {
+   "id": "l7-s1-sequence",
+   "titre": "Vue d’ensemble de la séquence",
+   "desc": "Objectifs, calendrier, évaluation.",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare"
+  },
+  {
+   "id": "l7-s1-seance-01",
+   "titre": "Séance 1 — Mener l’enquête sur un mot : « avare »",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "sea": {
+    "n": 1,
+    "liens": [
+     "l7-s1-diapo-01",
+     "l7-s1-s01-enquete"
+    ],
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "l7-s1-seance-02",
+   "titre": "Séance 2 — Entrer dans un livre par sa couverture",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "sea": {
+    "n": 2,
+    "liens": [
+     "l7-s1-diapo-02",
+     "l7-s1-s02-couverture"
+    ],
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "l7-s1-seance-03",
+   "titre": "Séance 3 — Qui est qui ? Le schéma des personnages",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "sea": {
+    "n": 3,
+    "liens": [
+     "l7-s1-diapo-03",
+     "l7-s1-s03-personnages"
+    ],
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "l7-s1-seance-04",
+   "titre": "Séance 4 — La comédie classique",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "sea": {
+    "n": 4,
+    "liens": [
+     "l7-s1-diapo-04",
+     "l7-s1-s04-comedie"
+    ],
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "l7-s1-seance-05",
+   "titre": "Séance 5 — « J’aime. » : deux secrets dans la maison",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "sea": {
+    "n": 5,
+    "liens": [
+     "l7-s1-diapo-05",
+     "l7-s1-s05-exposition"
+    ],
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "l7-s1-seance-06",
+   "titre": "Séance 6 — Une dispute entre maitre et valet",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "sea": {
+    "n": 6,
+    "liens": [
+     "l7-s1-diapo-06",
+     "l7-s1-s06-texte",
+     "l7-s1-s06-dispute"
+    ],
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "l7-s1-seance-07",
+   "titre": "Séance 7 — Une scène, trois mises en scène",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "sea": {
+    "n": 7,
+    "liens": [
+     "l7-s1-diapo-07",
+     "l7-s1-s07-mises-en-scene",
+     "l7-s1-s06-texte"
+    ],
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "l7-s1-seance-08",
+   "titre": "Séance 8 — Aux sources : une marmite pleine d’or",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "sea": {
+    "n": 8,
+    "liens": [
+     "l7-s1-diapo-08",
+     "l7-s1-s08-marmite",
+     "l7-s1-s06-texte"
+    ],
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "l7-s1-seance-09",
+   "titre": "Séance 9 — Interroger, ordonner, s’exclamer",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "sea": {
+    "n": 9,
+    "liens": [
+     "l7-s1-diapo-09",
+     "l7-s1-s09-phrases",
+     "l7-s1-s06-texte"
+    ],
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "l7-s1-seance-10",
+   "titre": "Séance 10 — Une réunion de famille qui tourne mal",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "sea": {
+    "n": 10,
+    "liens": [
+     "l7-s1-diapo-10",
+     "l7-s1-s10-texte",
+     "l7-s1-s10-reunion"
+    ],
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "l7-s1-seance-11",
+   "titre": "Séance 11 — Jouer le quiproquo",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "sea": {
+    "n": 11,
+    "liens": [
+     "l7-s1-diapo-11",
+     "l7-s1-s11-jouer",
+     "l7-s1-s10-texte"
+    ],
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "l7-s1-seance-12",
+   "titre": "Séance 12 — « Un diamant qui brille beaucoup »",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "sea": {
+    "n": 12,
+    "liens": [
+     "l7-s1-diapo-12",
+     "l7-s1-s12-bague",
+     "l7-s1-lecture-acte-1-corrige",
+     "l7-s1-lecture-actes-2-5"
+    ],
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "l7-s1-seance-13",
+   "titre": "Séance 13 — Un retour de bâton",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "sea": {
+    "n": 13,
+    "liens": [
+     "l7-s1-diapo-13",
+     "l7-s1-s13-piege"
+    ],
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "l7-s1-seance-14",
+   "titre": "Séance 14 — Les mots de l’argent",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "sea": {
+    "n": 14,
+    "liens": [
+     "l7-s1-diapo-14",
+     "l7-s1-s14-mots"
+    ],
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "l7-s1-seance-15",
+   "titre": "Séance 15 — Évaluation : « Ma cassette ! »",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "sea": {
+    "n": 15,
+    "liens": [
+     "l7-s1-s15-evaluation",
+     "l7-s1-s15-evaluation-dys",
+     "l7-s1-s15-evaluation-adaptee",
+     "l7-s1-s15-corrige",
+     "l7-s1-s15-evaluation-adaptee-corrige"
+    ],
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "l7-s1-seance-16",
+   "titre": "Séance 16 — Évaluation : analyser une mise en scène",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "sea": {
+    "n": 16,
+    "liens": [
+     "l7-s1-diapo-16",
+     "l7-s1-s16-analyse",
+     "l7-s1-s16-analyse-adaptee",
+     "l7-s1-s16-corrige"
+    ],
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "l7-s1-seance-17",
+   "titre": "Séance 17 — Un dialogue de sourds",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "sea": {
+    "n": 17,
+    "liens": [
+     "l7-s1-diapo-17",
+     "l7-s1-s17-sourds"
+    ],
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "l7-s1-seance-18",
+   "titre": "Séance 18 — Tout est bien qui finit bien ?",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "sea": {
+    "n": 18,
+    "liens": [
+     "l7-s1-diapo-18",
+     "l7-s1-s18-denouement"
+    ],
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "l7-s1-seance-19",
+   "titre": "Séance 19 — Le film de la classe : répéter et filmer",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "sea": {
+    "n": 19,
+    "liens": [
+     "l7-s1-diapo-19",
+     "l7-s1-s19-tournage"
+    ],
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "l7-s1-seance-20",
+   "titre": "Séance 20 — Évaluation : langue et écriture",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "sea": {
+    "n": 20,
+    "liens": [
+     "l7-s1-s20-evaluation",
+     "l7-s1-s20-evaluation-adaptee",
+     "l7-s1-s20-corrige",
+     "l7-s1-s15-evaluation"
+    ],
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "l7-s1-seance-21",
+   "titre": "Séance 21 — La première du film, et mon bilan",
+   "desc": "Déroulé, consignes et corrigés (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "md",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "sea": {
+    "n": 21,
+    "liens": [
+     "l7-s1-diapo-21",
+     "l7-s1-s21-bilan"
+    ],
+    "du": "55 min"
+   }
+  },
+  {
+   "id": "l7-s1-diapo-01",
+   "titre": "Diaporama · Mener l’enquête sur un mot : « avare »",
+   "desc": "À projeter pendant la séance 1.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 12
+  },
+  {
+   "id": "l7-s1-diapo-02",
+   "titre": "Diaporama · Entrer dans un livre par sa couverture",
+   "desc": "À projeter pendant la séance 2.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 9
+  },
+  {
+   "id": "l7-s1-diapo-03",
+   "titre": "Diaporama · Qui est qui ? Le schéma des personnages",
+   "desc": "À projeter pendant la séance 3.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 13
+  },
+  {
+   "id": "l7-s1-diapo-04",
+   "titre": "Diaporama · La comédie classique",
+   "desc": "À projeter pendant la séance 4.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 14
+  },
+  {
+   "id": "l7-s1-diapo-05",
+   "titre": "Diaporama · « J’aime. » : deux secrets dans la maison",
+   "desc": "À projeter pendant la séance 5.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 20
+  },
+  {
+   "id": "l7-s1-diapo-06",
+   "titre": "Diaporama · Une dispute entre maitre et valet",
+   "desc": "À projeter pendant la séance 6.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 27
+  },
+  {
+   "id": "l7-s1-diapo-07",
+   "titre": "Diaporama · Une scène, trois mises en scène",
+   "desc": "À projeter pendant la séance 7.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 15
+  },
+  {
+   "id": "l7-s1-diapo-08",
+   "titre": "Diaporama · Aux sources : une marmite pleine d’or",
+   "desc": "À projeter pendant la séance 8.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 16
+  },
+  {
+   "id": "l7-s1-diapo-09",
+   "titre": "Diaporama · Interroger, ordonner, s’exclamer",
+   "desc": "À projeter pendant la séance 9.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 15
+  },
+  {
+   "id": "l7-s1-diapo-10",
+   "titre": "Diaporama · Une réunion de famille qui tourne mal",
+   "desc": "À projeter pendant la séance 10.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 28
+  },
+  {
+   "id": "l7-s1-diapo-11",
+   "titre": "Diaporama · Jouer le quiproquo",
+   "desc": "À projeter pendant la séance 11.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 10
+  },
+  {
+   "id": "l7-s1-diapo-12",
+   "titre": "Diaporama · « Un diamant qui brille beaucoup »",
+   "desc": "À projeter pendant la séance 12.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 21
+  },
+  {
+   "id": "l7-s1-diapo-13",
+   "titre": "Diaporama · Un retour de bâton",
+   "desc": "À projeter pendant la séance 13.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 21
+  },
+  {
+   "id": "l7-s1-diapo-14",
+   "titre": "Diaporama · Les mots de l’argent",
+   "desc": "À projeter pendant la séance 14.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 16
+  },
+  {
+   "id": "l7-s1-diapo-16",
+   "titre": "Diaporama · Évaluation : analyser une mise en scène",
+   "desc": "À projeter pendant la séance 16.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 6
+  },
+  {
+   "id": "l7-s1-diapo-17",
+   "titre": "Diaporama · Un dialogue de sourds",
+   "desc": "À projeter pendant la séance 17.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 22
+  },
+  {
+   "id": "l7-s1-diapo-18",
+   "titre": "Diaporama · Tout est bien qui finit bien ?",
+   "desc": "À projeter pendant la séance 18.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 19
+  },
+  {
+   "id": "l7-s1-diapo-19",
+   "titre": "Diaporama · Le film de la classe : répéter et filmer",
+   "desc": "À projeter pendant la séance 19.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 10
+  },
+  {
+   "id": "l7-s1-diapo-21",
+   "titre": "Diaporama · La première du film, et mon bilan",
+   "desc": "À projeter pendant la séance 21.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 9
+  },
+  {
+   "id": "l7-s1-lecture-acte-1-corrige",
+   "titre": "Fiche · Ai-je bien lu l’acte I ? Corrigé",
+   "desc": "Corrigé (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 1
+  },
+  {
+   "id": "l7-s1-lecture-acte-1",
+   "titre": "Fiche · Ai-je bien lu l’acte I ?",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 2
+  },
+  {
+   "id": "l7-s1-lecture-actes-2-5",
+   "titre": "Fiche · Je lis la pièce en entier : actes II à V",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 2
+  },
+  {
+   "id": "l7-s1-s01-enquete",
+   "titre": "Fiche · Mener l’enquête sur un mot : « avare »",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 2
+  },
+  {
+   "id": "l7-s1-s02-couverture",
+   "titre": "Fiche · Entrer dans un livre par sa couverture",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 1
+  },
+  {
+   "id": "l7-s1-s03-personnages",
+   "titre": "Fiche · Qui est qui ? Le schéma des personnages",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 2
+  },
+  {
+   "id": "l7-s1-s04-comedie",
+   "titre": "Fiche · La comédie classique",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 2
+  },
+  {
+   "id": "l7-s1-s05-exposition",
+   "titre": "Fiche · « J’aime. » : deux secrets dans la maison",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 2
+  },
+  {
+   "id": "l7-s1-s06-dispute",
+   "titre": "Fiche · Texte 1 · Je comprends la dispute",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 1
+  },
+  {
+   "id": "l7-s1-s06-texte",
+   "titre": "Fiche · Texte 1 · Une dispute entre maitre et valet",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 2
+  },
+  {
+   "id": "l7-s1-s07-mises-en-scene",
+   "titre": "Fiche · Une scène, trois mises en scène",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 2
+  },
+  {
+   "id": "l7-s1-s08-marmite",
+   "titre": "Fiche · Aux sources de L’Avare : une marmite pleine d’or",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 2
+  },
+  {
+   "id": "l7-s1-s09-phrases",
+   "titre": "Fiche · Interroger, ordonner, s’exclamer",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 2
+  },
+  {
+   "id": "l7-s1-s10-reunion",
+   "titre": "Fiche · Texte 2 · Je comprends la réunion de famille",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 1
+  },
+  {
+   "id": "l7-s1-s10-texte",
+   "titre": "Fiche · Texte 2 · Une réunion de famille qui tourne mal",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 2
+  },
+  {
+   "id": "l7-s1-s11-jouer",
+   "titre": "Fiche · Jouer le quiproquo",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 2
+  },
+  {
+   "id": "l7-s1-s12-bague",
+   "titre": "Fiche · Texte 3 · « Un diamant qui brille beaucoup »",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 2
+  },
+  {
+   "id": "l7-s1-s13-piege",
+   "titre": "Fiche · Texte 4 · Un retour de bâton",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 2
+  },
+  {
+   "id": "l7-s1-s14-mots",
+   "titre": "Fiche · Les mots de l’argent",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 2
+  },
+  {
+   "id": "l7-s1-s15-corrige",
+   "titre": "Fiche · « Ma cassette ! » : corrigé",
+   "desc": "Corrigé (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 2
+  },
+  {
+   "id": "l7-s1-s15-evaluation-adaptee-corrige",
+   "titre": "Fiche · « Ma cassette ! » : corrigé de la version adaptée",
+   "desc": "Corrigé (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 1
+  },
+  {
+   "id": "l7-s1-s15-evaluation-adaptee",
+   "titre": "Fiche · « Ma cassette ! » : je comprends une scène (version adaptée)",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 4
+  },
+  {
+   "id": "l7-s1-s15-evaluation-dys",
+   "titre": "Fiche · « Ma cassette ! » : je comprends une scène (version Dys)",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 3
+  },
+  {
+   "id": "l7-s1-s15-evaluation",
+   "titre": "Fiche · « Ma cassette ! » : je comprends une scène",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 2
+  },
+  {
+   "id": "l7-s1-s16-analyse-adaptee",
+   "titre": "Fiche · « Ma cassette ! » : j’analyse une mise en scène (version adaptée)",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 2
+  },
+  {
+   "id": "l7-s1-s16-analyse",
+   "titre": "Fiche · « Ma cassette ! » : j’analyse une mise en scène",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 2
+  },
+  {
+   "id": "l7-s1-s16-corrige",
+   "titre": "Fiche · « Ma cassette ! » : analyse, corrigé et grille",
+   "desc": "Corrigé (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 1
+  },
+  {
+   "id": "l7-s1-s17-sourds",
+   "titre": "Fiche · Texte 6 · Un dialogue de sourds",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 2
+  },
+  {
+   "id": "l7-s1-s18-denouement",
+   "titre": "Fiche · Texte 7 · Tout est bien qui finit bien ?",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 2
+  },
+  {
+   "id": "l7-s1-s19-tournage",
+   "titre": "Fiche · Notre feuille de tournage",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 2
+  },
+  {
+   "id": "l7-s1-s20-corrige",
+   "titre": "Fiche · Langue et écriture : corrigé",
+   "desc": "Corrigé (enseignant).",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 2
+  },
+  {
+   "id": "l7-s1-s20-evaluation-adaptee",
+   "titre": "Fiche · Langue et écriture : le père, le fils et l’argent (version adaptée)",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 3
+  },
+  {
+   "id": "l7-s1-s20-evaluation",
+   "titre": "Fiche · Langue et écriture : le père, le fils et l’argent",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 1
+  },
+  {
+   "id": "l7-s1-s21-bilan",
+   "titre": "Fiche · La première du film, et mon bilan",
+   "desc": "Fiche à imprimer.",
+   "niv": [
+    "5"
+   ],
+   "ext": "pdf",
+   "rub": "Séquence 1 · Rire de la famille et critiquer la société dans L’Avare",
+   "pages": 2
+  }
  ]
 }
