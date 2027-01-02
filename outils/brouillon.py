@@ -107,6 +107,11 @@ return [
   'prof_mdp' => %s,
   'code_eleve' => false,
   'donnees' => dirname(__DIR__, 4) . '/labo-donnees-brouillon',
+  'classes_essai' => [
+    ['id' => 'essai-66', 'nom' => '6e6', 'code' => 'ESSAI66', 'eleves' => [['id' => 'essai-a', 'prenom' => 'Essai A'], ['id' => 'essai-b', 'prenom' => 'Essai B']]],
+    ['id' => 'essai-68', 'nom' => '6e8', 'code' => 'ESSAI68', 'eleves' => [['id' => 'essai-c', 'prenom' => 'Essai C'], ['id' => 'essai-d', 'prenom' => 'Essai D']]],
+    ['id' => 'essai-lca', 'nom' => '5e LCA', 'code' => 'ESSAILCA', 'eleves' => [['id' => 'essai-e', 'prenom' => 'Essai E'], ['id' => 'essai-f', 'prenom' => 'Essai F']]],
+  ],
 ];
 """
 

@@ -217,7 +217,7 @@ function ecrireClasses(array $v): void {
   ecrireJ('classes.json', $v);
 }
 function nbEleves(array $list): int { $n = 0; foreach ($list as $c) $n += count($c['eleves'] ?? []); return $n; }
-function classes(): array { $c = lireJ('classes.json', null); return is_array($c) && isset($c['list']) ? $c : ['list' => []]; }
+function classes(): array { $c = lireJ('classes.json', null); return is_array($c) && !empty($c['list']) ? $c : ['list' => config()['classes_essai'] ?? []]; /* classes_essai : site brouillon seulement, quand aucune classe n'y est enregistrée */ }
 function classeParCode($code): ?array { foreach (classes()['list'] as $c) if (!empty($c['code']) && norm($c['code']) === norm($code)) return $c; return null; }
 function classeParId($id): ?array { foreach (classes()['list'] as $c) if ($c['id'] === $id) return $c; return null; }
 function eleveDe(?array $c, $id): ?array { if (!$c) return null; foreach ($c['eleves'] as $e) if ($e['id'] === $id) return $e; return null; }
