@@ -1077,6 +1077,17 @@ html.livret-mesure #impression{display:block;position:absolute;left:-10000px;top
 <p class="note-bas">Clique sur un livre pour voir sa fiche dans <a href="/lire/">Lire au collège</a>. Clique sur « Sélection de <em>Lecture Jeune</em> » pour lire la critique. Pour les autres, ils se trouvent au CDI, à la médiathèque ou en librairie. Sources : <em>Lire au collège</em>, « En vacances, je lis aussi ! » (ministère de l’Éducation nationale, 2026), <em>Lecture Jeune</em> (été 2024 et numéros 106 à 172).</p>
 </template>
 
+<template data-page="p-lecture-quart-d-heure-lecture">
+<p class="chapo">«&#8239;Pourquoi faut-il lire&#8239;?&#8239;» Voilà une vraie question, et elle mérite mieux qu’un «&#8239;parce que&#8239;». Cet atelier de cinq quarts d’heure t’aide à trouver ta réponse.</p>
+<div class="lec" data-atelier-lire><p>Chargement…</p></div>
+</template>
+<template data-page="p-prolongements-histoire-des-arts">
+<p class="chapo">Un tableau, une musique, un film&#8239;: une œuvre d’art se regarde, s’écoute et se raconte avec des mots précis.</p>
+<section class="bloc"><h3>Le cinéma au collège</h3>
+<p>Un guide pour choisir un film et apprendre à le regarder. Tu y trouves des films d’aventures, des comédies, des films muets et beaucoup d’animation. Chaque film a une question à se poser et un lien avec le programme de français.</p>
+<ul class="puces"><li><a href="/cinema/#guide">Me laisser guider</a>&#8239;: trois questions pour trouver un film</li><li><a href="/cinema/#programme">Par classe</a>&#8239;: les films de la 6ᵉ à la 3ᵉ, rangés par thème</li><li><a href="/cinema/#films-anime">Cinéma d’animation</a>&#8239;: dessins, marionnettes, papiers découpés</li><li><a href="/cinema/#regarder">Apprendre à regarder</a>&#8239;: les plans, le son, le montage</li></ul>
+<p><a class="btn" href="/cinema/">Ouvrir le guide</a></p></section>
+</template>
 <template data-page="p-lecture-carnet-de-lecture">
 <p class="chapo">Ton carnet de lecteur pour toute l’année : ta couverture, ton portrait, la liste de tes lectures et des activités sur chaque livre. Tu peux tout faire à l’écran, ou imprimer chaque page pour la coller et la décorer.</p>
 <div class="lec" data-lecture="carnet"><p>Chargement…</p></div>
@@ -1304,7 +1315,7 @@ var BADGES_CAHIER = {"cats":["Travail","Participation","Coopération","Responsab
 - Bibliothèque de la classe | Emprunter un livre ou un jeu de la classe
 - Carnet de lecture | Le carnet et les fiches de lecture
 - Comptes-rendus et exposés | Dépliants, exemples, exposés
-- Quart d’heure lecture | Les textes du quart d’heure
+- Quart d’heure lecture | Un atelier : pourquoi faut-il lire ?
 # Écriture | vert
 - Ateliers d’écriture | Sujets et consignes
 - Joggings d’écriture | Écrire un peu chaque jour
@@ -1323,7 +1334,7 @@ var BADGES_CAHIER = {"cats":["Travail","Participation","Coopération","Responsab
 - Égalité filles-garçons
 - Activités créatives | Marque-pages…
 - Éducation à la vie sexuelle et affective
-- Histoire des arts
+- Histoire des arts | Le cinéma au collège, un guide de films
 - Médias
 	- Revues de presse | L’actualité racontée par la classe
 	- S’informer | Vérifier une information, lire la presse
@@ -1842,9 +1853,17 @@ function preparerContenu(z){
   const lec = z.querySelector("[data-lecture]");
   if(lec){
     const R = SUR_SITE ? "" : SITE, ctx = {compte: COMPTE, prof: PROF};
-    if(!document.getElementById("lec-css")){ const l = document.createElement("link"); l.id = "lec-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/lecture.css?v=5"; document.head.appendChild(l); }
+    if(!document.getElementById("lec-css")){ const l = document.createElement("link"); l.id = "lec-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/lecture.css?v=6"; document.head.appendChild(l); }
     if(window.LECTURE) window.LECTURE.monter(lec, ctx);
     else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/lecture.js?v=7"; sc.onload = ()=>{ const b = document.querySelector("[data-lecture]"); if(b && window.LECTURE) window.LECTURE.monter(b, ctx); }; document.head.appendChild(sc); }
+  }
+  /* Atelier « Pourquoi faut-il lire ? » (02/01/2027) : bibliotheque/atelier-lire.js, styles de lecture.css */
+  const atl = z.querySelector("[data-atelier-lire]");
+  if(atl){
+    const R = SUR_SITE ? "" : SITE, ctx = {compte: COMPTE, prof: PROF};
+    if(!document.getElementById("lec-css")){ const l = document.createElement("link"); l.id = "lec-css"; l.rel = "stylesheet"; l.href = R+"/bibliotheque/lecture.css?v=6"; document.head.appendChild(l); }
+    if(window.ATELIER_LIRE) window.ATELIER_LIRE.monter(atl, ctx);
+    else { const sc = document.createElement("script"); sc.src = R+"/bibliotheque/atelier-lire.js?v=1"; sc.onload = ()=>{ const b = document.querySelector("[data-atelier-lire]"); if(b && window.ATELIER_LIRE) window.ATELIER_LIRE.monter(b, ctx); }; document.head.appendChild(sc); }
   }
   /* Programme de l’année (01/01/2027) : module chargé à la demande (bibliotheque/programme.js + programme.css), données dans la base de documents */
   const pga = z.querySelector("[data-programme]");

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script src="/vue-eleve.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le cinéma au collège</title>
+<link href="/polices/fredoka-70b6c00ba7.css" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf5ee; --sun:#f7cc73; --sun-bright:#ffcf71; --card:#fff; --card-soft:#fafbfb;
+  --ink-navy:#373e56; --sage:#5f706e; --chalkboard:#6b8174; --wood:#94614b; --clay:#b27560;
+  --coral:#e67660; --peach:#f19f81; --blush:#f7e4d5;
+  --font-display: ui-rounded, "Arial Rounded MT Bold", "Fredoka", system-ui, sans-serif;
+  --font-text: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius-card:24px; --radius-panel:12px; --radius-badge:8px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink-navy);font:17px/1.55 var(--font-text);min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit}
+em{font-style:italic}
+:focus-visible{outline:3px solid var(--ink-navy);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:960px;margin:0 auto;padding:0 20px}
+
+/* ---------- en-tête */
+header.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--blush)}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand{font-family:var(--font-display);font-weight:600;font-size:23px;text-decoration:none;letter-spacing:.2px;display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand .logo{width:34px;height:34px;flex:none}
+nav.main{display:flex;gap:4px;flex-wrap:wrap}
+nav.main a{text-decoration:none;font-weight:600;font-size:15px;padding:7px 12px;border-radius:999px;color:var(--ink-navy)}
+nav.main a:hover{background:var(--blush)}
+nav.main a[aria-current="page"]{background:var(--ink-navy);color:#fff}
+.count{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--sun-bright);color:var(--ink-navy);font-size:12px;line-height:20px;text-align:center}
+nav.main a[aria-current="page"] .count{background:#fff}
+
+main{flex:1;padding:28px 0 40px}
+.floor{height:0;margin-top:auto;position:relative}
+.floor::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;background:var(--wood)}
+footer.foot{background:var(--sun);font-size:14px;padding:26px 0 26px}
+footer.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+
+/* ---------- cartes */
+.card{background:var(--card);border:4px solid var(--clay);border-radius:var(--radius-card);padding:28px 30px;margin:0 0 22px}
+.card.soft{border-color:var(--ink-navy);border-width:3px;background:var(--card-soft)}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(30px,5vw,44px)}
+h2{font-size:clamp(24px,3.6vw,30px)}
+h3{font-size:21px}
+.sub{color:var(--sage);font-size:18px;margin:-6px 0 18px}
+p{margin:0 0 .9em}
+
+/* ---------- accueil */
+.hero{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:30px;align-items:center;margin-bottom:26px}
+.hero .ill{border:4px solid var(--clay);border-radius:var(--radius-card);overflow:hidden;background:var(--chalkboard);aspect-ratio:1448/2048}
+.hero .ill img{width:100%;height:100%;object-fit:cover;display:block}
+.hero h1{font-size:clamp(36px,6vw,58px);margin-bottom:.15em}
+.hero .lead{font-size:20px;max-width:34em}
+.ways{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.way{display:flex;gap:14px;align-items:flex-start;text-decoration:none;background:var(--card);border:3px solid var(--clay);border-radius:20px;padding:18px;transition:transform .12s, box-shadow .12s}
+.way:hover{transform:translateY(-2px)}
+.way .ico{flex:none;width:46px;height:46px;border-radius:14px;background:var(--blush);display:grid;place-items:center}
+.way .ico svg{width:28px;height:28px;stroke:var(--ink-navy);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.way b{font-family:var(--font-display);font-weight:600;font-size:19px;display:block;margin-bottom:2px}
+.way span{color:var(--sage);font-size:15px;line-height:1.4;display:block}
+.way.main{background:var(--sun-bright);border-color:var(--ink-navy)}
+.way.main span{color:var(--ink-navy)}
+.way.main .ico{background:#fff}
+
+/* ---------- chapitre */
+.chap-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.badge{font-family:var(--font-display);font-weight:600;background:var(--chalkboard);color:#fff;border-radius:14px;padding:8px 16px;font-size:20px;line-height:1.2;border-bottom:5px solid var(--wood)}
+.tag{display:inline-block;border:2px solid var(--sage);color:var(--sage);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;letter-spacing:.2px;margin-right:6px}
+.tag.simple{border-color:var(--ink-navy);color:var(--ink-navy);background:var(--sun-bright)}
+.tag.classique{border-color:var(--ink-navy);color:var(--ink-navy);background:var(--blush)}
+.text p{font-size:18px}
+.text .dial{padding-left:2px}
+.serie h2{margin-bottom:.1em}
+.book{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:start;padding:18px 0;border-top:2px dashed var(--blush)}
+.text>.book:first-child,.serie+.text .book:first-child{border-top:0;padding-top:0}
+.book h2{margin-bottom:.1em}
+.book .by{color:var(--sage);font-weight:600;margin-bottom:12px}
+.book .resume p{font-size:17px}
+.cover{width:150px;aspect-ratio:2/3;border-radius:6px;overflow:hidden;background:var(--blush);box-shadow:0 0 0 1px rgba(55,62,86,.15)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover.duo{display:flex;flex-direction:column;gap:8px;aspect-ratio:auto;background:none;box-shadow:none;overflow:visible}
+.cover.duo .cover{width:150px}
+.ph{width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:14px 12px 12px 20px;border-left:10px solid var(--clay);background:var(--blush);font-family:var(--font-display);font-weight:600;color:var(--ink-navy);font-size:15px;line-height:1.15;text-align:left;overflow:hidden}
+.ph small{font-family:var(--font-text);font-weight:600;font-size:11px;color:var(--ink-navy);opacity:.85}
+.ph.c1{border-left-color:var(--chalkboard)}.ph.c2{border-left-color:var(--wood)}.ph.c3{border-left-color:var(--coral)}.ph.c4{border-left-color:var(--sage)}
+.save{display:inline-flex;align-items:center;gap:8px;margin-top:4px;font:600 15px var(--font-text);color:var(--ink-navy);background:#fff;border:2px solid var(--ink-navy);border-radius:999px;padding:7px 14px;cursor:pointer}
+.save[aria-pressed="true"]{background:var(--ink-navy);color:#fff}
+.save svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.save[aria-pressed="true"] svg{fill:currentColor}
+.alerte{background:var(--blush);border-left:8px solid var(--coral);border-radius:var(--radius-panel);padding:14px 18px;margin:8px 0 16px;font-size:16px}
+.alerte b{display:block;font-family:var(--font-display);font-weight:600;font-size:18px}
+a.renvoi{display:inline-block;white-space:nowrap;text-decoration:none;font-weight:700;background:var(--sun-bright);border-radius:999px;padding:0 10px;margin-left:4px;border:2px solid var(--ink-navy);font-size:15px;line-height:1.6}
+.choices{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.choices .q{font-family:var(--font-display);font-weight:600;font-size:20px;margin:6px 0 2px}
+a.choice{display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;background:#fff;border:3px solid var(--ink-navy);border-radius:16px;padding:12px 16px;font-size:17px;font-weight:600;line-height:1.35;transition:background .12s}
+a.choice:hover{background:var(--sun-bright)}
+a.choice .to{flex:none;font-family:var(--font-display);font-size:14px;font-weight:600;color:var(--sage);white-space:nowrap}
+a.choice:hover .to{color:var(--ink-navy)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 15px var(--font-text);color:var(--ink-navy);background:#fff;border:2px solid var(--ink-navy);border-radius:999px;padding:8px 16px;cursor:pointer}
+.btn:hover{background:var(--blush)}
+.btn.primary{background:var(--sun-bright)}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.trail{font-size:14px;color:var(--sage);margin:0 0 14px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.trail a{text-decoration:none;font-weight:700;color:var(--sage);padding:0 4px;border-radius:6px}
+.trail a:hover{background:var(--blush);color:var(--ink-navy)}
+.trail .now{color:var(--ink-navy);font-weight:700;padding:0 4px}
+
+.ill-wrap{margin:0}.ill-wrap figcaption{font-size:13px;color:var(--sage);margin-top:6px;text-align:center}
+footer.foot a{color:inherit;font-weight:600}
+.credits dt{font-family:var(--font-display);font-weight:600;font-size:19px;margin-top:18px}.credits dd{margin:4px 0 0}.credits ul{margin:6px 0 0;padding-left:20px}
+/* ---------- catalogue */
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+.search{flex:1 1 260px;font:17px var(--font-text);color:var(--ink-navy);padding:11px 16px;border:3px solid var(--ink-navy);border-radius:999px;background:#fff}
+.chip{font:600 15px var(--font-text);color:var(--ink-navy);background:#fff;border:2px solid var(--ink-navy);border-radius:999px;padding:7px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink-navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px}
+.tile{text-decoration:none;display:flex;flex-direction:column;gap:8px}
+.tile .cover{width:100%;transition:transform .12s}
+.tile:hover .cover{transform:translateY(-3px)}
+.tile .t{font-weight:700;font-size:15px;line-height:1.25}
+.tile .t em{font-style:italic}
+.tile .a{font-size:13px;color:var(--sage);line-height:1.3}
+.tile .n{font-family:var(--font-display);font-size:13px;color:var(--sage)}
+.empty{color:var(--sage);font-size:18px;padding:30px 0;text-align:center}
+.note{color:var(--sage);font-size:15px}
+ul.list{list-style:none;padding:0;margin:0}
+ul.list li{display:flex;gap:16px;align-items:center;padding:12px 0;border-top:2px dashed var(--blush)}
+ul.list li:first-child{border-top:0}
+ul.list .cover{width:64px;flex:none}
+ul.list .ph{border-left-width:6px;padding:0}ul.list .ph span,ul.list .ph small{display:none}
+ul.list .info{flex:1}
+ul.list .info a{text-decoration:none;font-weight:700}
+.x{background:none;border:0;cursor:pointer;color:var(--sage);font:600 14px var(--font-text);padding:6px 8px;border-radius:8px}
+.x:hover{background:var(--blush);color:var(--ink-navy)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink-navy);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+
+@media (max-width:700px){
+  .hero .ill-wrap{max-width:220px;margin:0 auto}
+  .hero .ill{max-width:none}
+  body{font-size:16px}
+  .card{padding:20px 18px;border-width:3px}
+  .hero{grid-template-columns:1fr}
+  .hero .ill{max-width:220px;margin:0 auto;aspect-ratio:3/4}
+  .book{grid-template-columns:1fr;gap:14px}
+  .book>.cover,.cover.duo .cover{width:120px}
+  .cover.duo{flex-direction:row}
+  .text p{font-size:17px}
+  nav.main a{padding:6px 9px;font-size:14px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:18px 14px}
+}
+@media print{header.top,.floor,footer.foot,.tools,.save{display:none}body{background:#fff}.card{border-width:2px}}
+
+/* ---------- cinéma */
+.hero .ill.nuit{aspect-ratio:4/5;background:#373e56}.hero .ill.nuit svg{width:100%;height:100%;display:block}
+.pel{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--c,#373e56);color:#fff;padding:20px 12px;display:flex;flex-direction:column;justify-content:center;text-align:center;transition:transform .12s}
+.pel::before,.pel::after{content:"";position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,transparent 0 7px,rgba(255,255,255,.55) 7px 15px,transparent 15px 20px);background-size:20px 6px;background-repeat:repeat-x;background-position:0 3px}
+.pel::before{top:0}.pel::after{bottom:0}
+.pel b{font-family:var(--font-display);font-weight:600;font-size:17px;line-height:1.15;overflow-wrap:break-word}
+.tile:hover .pel{transform:translateY(-3px)}
+.films{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.film{display:grid;grid-template-columns:260px 1fr;gap:26px;align-items:start}
+.film .pel b{font-size:24px}.film h1{font-size:clamp(28px,4.4vw,38px);margin-bottom:.1em}
+.film .by{color:var(--sage);font-weight:600;margin-bottom:10px}
+.film h3{margin:18px 0 4px;font-size:19px}
+.faits{list-style:none;margin:12px 0 0;padding:0;font-size:15px;color:var(--ink-navy)}.faits li{padding:5px 0;border-top:1px dashed var(--clay)}
+.oeil{background:var(--sun-bright);border-radius:16px;padding:14px 18px;margin:18px 0}
+.oeil h3{margin:0 0 4px}.oeil p:last-child{margin:0}
+.bloc{border:0;padding:0;margin:0 0 26px}
+.carnet label{display:block;font-weight:600;margin:0 0 12px}.carnet textarea{display:block;width:100%;margin-top:5px;font:17px/1.5 var(--font-text);color:var(--ink-navy);border:2px solid var(--sage);border-radius:12px;padding:10px 12px;background:#fff;resize:vertical}
+.plans{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.plan{margin:0}.plan svg{width:100%;aspect-ratio:16/10;border-radius:12px;display:block;background:#2c334b}
+.plan figcaption{margin-top:8px;font-size:16px;line-height:1.45}.plan b{font-family:var(--font-display);font-weight:600;font-size:19px;display:block}
+.mots{margin:0}.mots dt{font-family:var(--font-display);font-weight:600;font-size:19px;margin-top:16px}.mots dd{margin:2px 0 0}
+.choices button.choice{width:100%;text-align:left;font:600 17px/1.35 var(--font-text);color:inherit;display:flex;justify-content:space-between;align-items:center;gap:14px;background:#fff;border:3px solid var(--ink-navy);border-radius:16px;padding:12px 16px;cursor:pointer}
+.choices button.choice:hover{background:var(--sun-bright)}
+.choice .to{flex:none;font-size:14px;color:var(--sage)}
+.nbres{color:var(--sage);margin:0 0 14px}
+@media (max-width:700px){.search{min-width:0;flex-basis:100%}nav.main{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}nav.main a{white-space:nowrap}.film{grid-template-columns:1fr;gap:16px}.film .pel{max-width:300px}.films{grid-template-columns:repeat(auto-fill,minmax(135px,1fr))}.pel b{font-size:15px}}
+@media print{#side,.cn-menu-b,.toast,.nonimp{display:none!important}.card{border:0;padding:0}.carnet textarea{border-color:#999;min-height:42mm}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#accueil" aria-label="Le cinéma au collège, accueil"><svg class="logo" viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="13" width="28" height="18" rx="3" fill="#373e56"/><path d="M3 12 29 4l1.6 5L4.600 17z" fill="#b27560"/><path d="m9 10 3 4M16 8l3 4M23 5.800l3 4" stroke="#fbf5ee" stroke-width="2.400"/><path d="m14 18 7 4-7 4z" fill="#f7cc73"/></svg>Le cinéma au collège</a>
+  <nav class="main" aria-label="Menu"><a href="#accueil" data-nav="accueil">Accueil</a><a href="#guide" data-nav="guide">Le guide</a><a href="#programme" data-nav="programme">Par classe</a><a href="#films" data-nav="films">Tous les films</a><a href="#regarder" data-nav="regarder">Apprendre à regarder</a><a href="#ma-liste" data-nav="ma-liste">Mon carnet<span class="count" id="count">0</span></a></nav>
+</div></header>
+<main id="main" tabindex="-1"><div class="wrap" id="view"></div></main>
+<div class="floor" aria-hidden="true"></div>
+<footer class="foot"><div class="wrap"><span><em>Le cinéma au collège</em> · La classe de M. Lesage · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA</a></span><a href="#credits">Sources et remarques</a></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/cinema/films.js?v=1"></script>
+<script src="/cinema/cinema.js?v=1"></script>
+<script src="/classe-nav.js"></script>
+</body>
+</html>
